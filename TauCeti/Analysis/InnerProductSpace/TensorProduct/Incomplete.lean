@@ -9,33 +9,39 @@ public import TauCeti.Analysis.InnerProductSpace.CompletedTensorPower
 public import TauCeti.Analysis.InnerProductSpace.DirectLimit
 public import TauCeti.Analysis.InnerProductSpace.TensorProduct.Completion
 public import TauCeti.Analysis.Normed.Operator.LinearIsometry.DirectedSystem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reference-vector incomplete Hilbert tensor products
 
-For a sequence of inner product spaces `H n` with specified unit vectors `ξ n`, the incomplete
-Hilbert tensor product is the Hilbert direct limit of finite prefixes under `v ↦ v ⊗ ξ n`.
-Each prefix embeds isometrically, their images have dense union, and their compatible reference
-vectors define a unit vector in the limit. The construction allows different spaces at every
-site and uses the native inner product on algebraic tensors and its uniform completion.
+For a sequence of inner product spaces $`H(n)` with specified unit vectors $`\xi n`, the incomplete
+Hilbert tensor product is the Hilbert direct limit of finite prefixes under
+$`v \mapsto v \otimes \xi n`. Each prefix embeds isometrically, their images have dense union, and
+their compatible reference vectors define a unit vector in the limit. The construction allows
+different spaces at every site and uses the native inner product on algebraic tensors and its
+uniform completion.
 
-`IncompleteTensorProduct.Prefix` builds the finite prefixes recursively, following the bundled
-recursion of `TauCeti.CompletedTensorPower`. Its zero prefix is canonically the scalar field;
-its successor prefix is the completed tensor product of the preceding prefix with `H n`.
-The reference vectors enter the connecting maps, and hence the infinite product itself.
+{forward (full := TauCeti.IncompleteTensorProduct.Prefix)}`IncompleteTensorProduct.Prefix` builds
+the finite prefixes recursively, following the bundled recursion of
+{name}`TauCeti.CompletedTensorPower`. Its zero prefix is canonically the scalar field; its successor
+prefix is the completed tensor product of the preceding prefix with $`H(n)`. The reference vectors
+enter the connecting maps, and hence the infinite product itself.
 
-The universal isometry `IncompleteTensorProduct.lift` extends any compatible family of prefix
-isometries into a complete space. This is the extension principle for isometries initially
-defined on finite-excitation vectors.
+The universal isometry
+{forward (full := TauCeti.IncompleteTensorProduct.lift)}`IncompleteTensorProduct.lift` extends any
+compatible family of prefix isometries into a complete space. This is the extension principle for
+isometries initially defined on finite-excitation vectors.
 
 ## References
 
-* J. von Neumann, [*On infinite direct products*](https://www.numdam.org/item/CM_1939__6__1_0/),
-  Compositio Mathematica **6** (1939), 1–77, §4.1, for incomplete tensor products.
-* A. Guichardet, [*Symmetric Hilbert Spaces and Related Topics*](https://doi.org/10.1007/BFb0070306),
-  Lecture Notes in Mathematics **261**, Springer, 1972, Appendix A, §A.1, pp. 148–149,
-  for the construction as the Hilbert inductive limit of finite tensor products with
-  reference-vector connecting maps.
+* J. von Neumann, [_On infinite direct products_](https://www.numdam.org/item/CM_1939__6__1_0/),
+  Compositio Mathematica *6* (1939), 1–77, §4.1, for incomplete tensor products.
+* A. Guichardet, [_Symmetric Hilbert Spaces and Related
+  Topics_](https://doi.org/10.1007/BFb0070306), Lecture Notes in Mathematics *261*, Springer, 1972,
+  Appendix A, §A.1, pp. 148–149, for the construction as the Hilbert inductive limit of finite
+  tensor products with reference-vector connecting maps.
 -/
 
 public section
@@ -61,7 +67,7 @@ private def prefixAux : ℕ → BundledHilbert.{u, v} 𝕜
   | 0 => ⟨CompletedTensorPower 𝕜 (H 0) 0⟩
   | n + 1 => ⟨Completion ((prefixAux n).carrier ⊗[𝕜] H n)⟩
 
-/-- The completed Hilbert tensor product of the first `n` factors, with scalar zero prefix. -/
+/-- The completed Hilbert tensor product of the first {lean}`n` factors, with scalar zero prefix. -/
 def Prefix (n : ℕ) : Type (max u v) := (prefixAux 𝕜 H n).carrier
 
 @[no_expose]
@@ -132,7 +138,7 @@ theorem inner_tensor (n : ℕ) (x x' : Prefix 𝕜 H n) (y y' : H n) :
   rw [← (succEquiv 𝕜 H n).inner_map_map]
   simp
 
-/-- The pure prefix tensor of a family of vectors, using its first `n` coordinates. -/
+/-- The pure prefix tensor of a family of vectors, using its first {lean}`n` coordinates. -/
 def pure (x : ∀ n, H n) : ∀ n, Prefix 𝕜 H n
   | 0 => (zeroEquiv 𝕜 H).symm 1
   | n + 1 => tensor 𝕜 H n (pure x n) (x n)

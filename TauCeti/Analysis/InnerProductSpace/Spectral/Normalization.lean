@@ -10,76 +10,83 @@ import TauCeti.Algebra.Algebra.StrictPositivity
 import TauCeti.Algebra.Group.Semiconj
 import TauCeti.Analysis.Normed.Operator.Bilinear
 import TauCeti.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Commute
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalizing a nondegenerate form relative to a metric
 
-Let `q` be a symmetric nondegenerate bilinear form on a finite-dimensional real inner product space
-`E` and let `h` be a second inner product on `E`, given as a positive definite bilinear form. The
-negative spectral projection `P = q.negativeSpectralProjection h` splits each vector as
-`u = P u + (u - P u)`, orthogonally for both `h` and `q`, with `q` negative definite on the range
-of `P` and positive definite on its kernel. This file constructs the canonical linear change of
-variables `N` which carries `q` to the difference of the two halves of `h`:
+Let $`q` be a symmetric nondegenerate bilinear form on a finite-dimensional real inner product space
+$`E` and let $`h` be a second inner product on $`E`, given as a positive definite bilinear form. The
+negative spectral projection $`P` = {name}`ContinuousLinearMap.negativeSpectralProjection` of $`q`
+relative to $`h` splits each vector as $`u = P(u) + (u - P(u))`, orthogonally for both $`h` and
+$`q`, with $`q` negative definite on the range of $`P` and positive definite on its kernel. This
+file constructs the canonical linear change of variables $`N` which carries $`q` to the difference
+of the two halves of $`h`:
 
-`q (N u) (N u) = h (u - P u) (u - P u) - h (P u) (P u)`.
+$`q(N(u), N(u)) = h(u - P(u), u - P(u)) - h(P(u), P(u))`.
 
-So in the variable `w = N⁻¹ v`, the value `q v v` reads as `‖w⁺‖² - ‖w⁻‖²` in the norm of `h`,
-which is Sylvester's normal form without any choice of basis. For a field of nondegenerate forms on
-a vector bundle with a fibre metric, such as the normal Hessian of a Morse–Bott critical
-submanifold, it carries the form to its positive-minus-negative fibre quadratic form.
+So in the variable $`w = N^{-1} v`, the value $`q(v, v)` reads as $`\|w^+\|^2 - \|w^-\|^2` in the
+norm of $`h`, which is Sylvester's normal form without any choice of basis. For a field of
+nondegenerate forms on a vector bundle with a fibre metric, such as the normal Hessian of a
+Morse–Bott critical submanifold, it carries the form to its positive-minus-negative fibre quadratic
+form.
 
-The operator is `N = |K|^(-1/2)` for the operator `K = h⁻¹ q`, defined by `h (K u) v = q u v`,
-which is self-adjoint for `h`. It is computed with the metric change transport `T` of `h`
-(`ContinuousLinearMap.metricChangeTransport`), an isometry from the inner product of `E` to `h`:
-if `A` is the Riesz operator of the pulled-back form `q (T ·) (T ·)`, then
-`N = T (A * A) ^ (-(1 / 4)) T⁻¹` (`ContinuousLinearMap.normalizingTransport`). Then
-`(A * A) ^ (-(1 / 4))` commutes with `A` (`Commute.rpow_left`), and the congruence of `A` by it is
-the difference of the positive and negative orthogonal spectral projections of `A`
-(`ContinuousLinearMap.mul_self_rpow_mul_mul_mul_self_rpow`).
+The operator is $`N = |K|^{-1/2}` for the operator $`K = h^{-1} q`, defined by
+$`h(K(u), v) = q(u, v)`, which is self-adjoint for $`h`. It is computed with the metric change
+transport $`T` of $`h` ({name}`ContinuousLinearMap.metricChangeTransport`), an isometry from the
+inner product of $`E` to $`h`: if $`A` is the Riesz operator of the pulled-back form
+$`q (T \cdot) (T \cdot)`, then $`N = T (A \cdot A)^{-(1 / 4)} T^{-1}`
+({forward}`ContinuousLinearMap.normalizingTransport`). Then $`(A \cdot A)^{-(1 / 4)}` commutes with
+$`A` ({name}`Commute.rpow_left`), and the congruence of $`A` by it is the difference of the positive
+and negative orthogonal spectral projections of $`A`
+({name}`ContinuousLinearMap.mul_self_rpow_mul_mul_mul_self_rpow`).
 
-No choice enters: `N` is the unique operator `S` with `0 ≤ h (S u) u` for all `u` that is
-self-adjoint for `q` and normalizes `q` as above
-(`ContinuousLinearMap.eq_normalizingTransport_iff`); self-adjointness for `h` follows.
-Consequently it does not depend on the inner product of `E`, and it is natural under linear
-equivalences (`ContinuousLinearEquiv.normalizingTransport_bilinearComp`): normalizations computed in
-two local trivializations of a vector bundle agree under the transition. It also depends smoothly,
-even real analytically, on the pair `(q, h)` (`ContDiffOn.normalizingTransport`), and so does the
-corresponding operator on a finite-dimensional normed space without a chosen inner product
-(`TauCeti.exists_contDiffOn_apply_eq_of_mem_relativeSpectralSubspace`).
+No choice enters: $`N` is the unique operator $`S` with $`0 \le h(S(u), u)` for all $`u` that is
+self-adjoint for $`q` and normalizes $`q` as above
+({forward}`ContinuousLinearMap.eq_normalizingTransport_iff`); self-adjointness for $`h` follows.
+Consequently it does not depend on the inner product of $`E`, and it is natural under linear
+equivalences ({forward}`ContinuousLinearEquiv.normalizingTransport_bilinearComp`): normalizations
+computed in two local trivializations of a vector bundle agree under the transition. It also depends
+smoothly, even real analytically, on the pair $`(q, h)`
+({forward}`ContDiffOn.normalizingTransport`), and so does the corresponding operator on a
+finite-dimensional normed space without a chosen inner product
+({forward}`TauCeti.exists_contDiffOn_apply_eq_of_mem_relativeSpectralSubspace`).
 
 ## Main declarations
 
-* `ContinuousLinearMap.normalizingTransport q h`: the normalizing transport of `q` relative to
-  `h`.
-* `ContinuousLinearMap.apply_normalizingTransport_normalizingTransport`: the normalization identity
-  `q (N u) (N v) = h u v - 2 * h (P u) (P v)`.
-* `ContinuousLinearMap.commute_normalizingTransport_negativeSpectralProjection`: `N` commutes with
-  `P`, so it preserves the negative and positive spectral subspaces.
-* `ContinuousLinearMap.normalizingTransport_apply_mem_relativeSpectralSubspace_Iio` and
-  `apply_normalizingTransport_normalizingTransport_of_mem_relativeSpectralSubspace_Iio`, with their
-  `Ioi` counterparts: `N` preserves the relative spectral subspaces and carries `q` to `-h` on the
-  negative one and to `h` on the positive one.
-* `ContinuousLinearMap.isUnit_normalizingTransport`: `N` is invertible.
-* `ContinuousLinearMap.metric_apply_normalizingTransport_left_eq_right`,
-  `ContinuousLinearMap.metric_apply_normalizingTransport_self_pos` and
-  `ContinuousLinearMap.apply_normalizingTransport_left_eq_right`: `N` is self-adjoint and positive
-  definite for `h`, and self-adjoint for `q`.
-* `ContinuousLinearMap.eq_normalizingTransport_iff`: the characterization.
-* `ContinuousLinearMap.eq_normalizingTransport_of_mem_relativeSpectralSubspace`: uniqueness, with
-  the normalization identity read on the relative spectral subspaces.
-* `ContinuousLinearEquiv.normalizingTransport_bilinearComp`: naturality.
-* `ContinuousLinearMap.contDiffOn_normalizingTransport`: smooth dependence on `(q, h)`.
-* `LinearEquiv.eq_comp_normalizingTransport_comp`: uniqueness for a pair of bilinear forms on a
-  real vector space without topology, read on a Euclidean model through a linear equivalence.
-* `TauCeti.exists_contDiffOn_apply_eq_of_mem_relativeSpectralSubspace`: the normalization on a
-  finite-dimensional normed space, read through the relative spectral subspaces and determined by
-  its listed properties.
+* {forward}`ContinuousLinearMap.normalizingTransport` $`q` $`h`: the normalizing transport of $`q`
+  relative to $`h`.
+* {forward}`ContinuousLinearMap.apply_normalizingTransport_normalizingTransport`: the normalization
+  identity $`q(N(u), N(v)) = h(u, v) - 2 \cdot h(P(u), P(v))`.
+* {forward}`ContinuousLinearMap.commute_normalizingTransport_negativeSpectralProjection`: $`N`
+  commutes with $`P`, so it preserves the negative and positive spectral subspaces.
+* {forward}`ContinuousLinearMap.normalizingTransport_apply_mem_relativeSpectralSubspace_Iio` and
+  {forward (full := ContinuousLinearMap.apply_normalizingTransport_normalizingTransport_of_mem_relativeSpectralSubspace_Iio)}`apply_normalizingTransport_normalizingTransport_of_mem_relativeSpectralSubspace_Iio`,
+  with their {name}`Set.Ioi` counterparts: $`N` preserves the relative spectral subspaces and
+  carries $`q` to $`-h` on the negative one and to $`h` on the positive one.
+* {forward}`ContinuousLinearMap.isUnit_normalizingTransport`: $`N` is invertible.
+* {forward}`ContinuousLinearMap.metric_apply_normalizingTransport_left_eq_right`,
+  {forward}`ContinuousLinearMap.metric_apply_normalizingTransport_self_pos` and
+  {forward}`ContinuousLinearMap.apply_normalizingTransport_left_eq_right`: $`N` is self-adjoint and
+  positive definite for $`h`, and self-adjoint for $`q`.
+* {forward}`ContinuousLinearMap.eq_normalizingTransport_iff`: the characterization.
+* {forward}`ContinuousLinearMap.eq_normalizingTransport_of_mem_relativeSpectralSubspace`:
+  uniqueness, with the normalization identity read on the relative spectral subspaces.
+* {forward}`ContinuousLinearEquiv.normalizingTransport_bilinearComp`: naturality.
+* {forward}`ContinuousLinearMap.contDiffOn_normalizingTransport`: smooth dependence on $`(q, h)`.
+* {forward}`LinearEquiv.eq_comp_normalizingTransport_comp`: uniqueness for a pair of bilinear forms
+  on a real vector space without topology, read on a Euclidean model through a linear equivalence.
+* {forward}`TauCeti.exists_contDiffOn_apply_eq_of_mem_relativeSpectralSubspace`: the normalization
+  on a finite-dimensional normed space, read through the relative spectral subspaces and determined
+  by its listed properties.
 
 ## References
 
-* R. Bhatia, *Positive Definite Matrices*, Princeton University Press, 2007, Chapter 1.
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* R. L. Cohen, K. Iga and P. Norbury, *Topics in Morse theory: lecture notes*, 2006,
+* R. Bhatia, _Positive Definite Matrices_, Princeton University Press, 2007, Chapter 1.
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* R. L. Cohen, K. Iga and P. Norbury, _Topics in Morse theory: lecture notes_, 2006,
   Theorem 15.1.
 -/
 
@@ -100,13 +107,14 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 /-! ### The normalizing transport -/
 
-/-- The **normalizing transport** of a bilinear form `q` relative to a second inner product `h`:
-when `q` is symmetric and nondegenerate and `h` is positive definite, the operator `|h⁻¹ q|^(-1/2)`,
-which carries `q` to `h` on the positive spectral subspace of `h⁻¹ q` and to `-h` on the negative
-one (`ContinuousLinearMap.apply_normalizingTransport_normalizingTransport`).
+/-- The *normalizing transport* of a bilinear form {lean}`q` relative to a second inner product
+{lean}`h`: when {lean}`q` is symmetric and nondegenerate and {lean}`h` is positive definite, the
+operator $`|h^{-1} q|^{-1/2}`, which carries {lean}`q` to {lean}`h` on the positive spectral
+subspace of $`h^{-1} q` and to $`-h` on the negative one
+({forward}`ContinuousLinearMap.apply_normalizingTransport_normalizingTransport`).
 
-It is `(A * A) ^ (-(1 / 4))` for the Riesz operator `A` of the pulled-back form `q (T ·) (T ·)`,
-conjugated by the metric change transport `T` of `h`. -/
+It is $`(A \cdot A)^{-(1 / 4)}` for the Riesz operator $`A` of the pulled-back form
+$`q (T \cdot) (T \cdot)`, conjugated by the metric change transport $`T` of {lean}`h`. -/
 def normalizingTransport (q h : E →L[ℝ] E →L[ℝ] ℝ) : E →L[ℝ] E :=
   h.metricChangeTransport *
     ((q.bilinearComp h.metricChangeTransport h.metricChangeTransport)♯ *
@@ -121,7 +129,7 @@ theorem normalizingTransport_def (q h : E →L[ℝ] E →L[ℝ] ℝ) :
         CFC.sqrt h♯ :=
   (rfl)
 
-/-- The normalizing transport of `-q` is that of `q`. -/
+/-- The normalizing transport of $`-q` is that of {lean}`q`. -/
 @[simp]
 theorem normalizingTransport_neg (q h : E →L[ℝ] E →L[ℝ] ℝ) :
     (-q).normalizingTransport h = q.normalizingTransport h := by
@@ -132,7 +140,8 @@ theorem normalizingTransport_neg (q h : E →L[ℝ] E →L[ℝ] ℝ) :
     simp only [continuousLinearMapOfBilin_apply, neg_apply, inner_neg_left, bilinearComp_apply]
   rw [normalizingTransport_def, normalizingTransport_def, hneg, neg_mul_neg]
 
-/-- The normalizing transport of a positive definite `h` relative to itself is the identity. -/
+/-- The normalizing transport of a positive definite {lean}`h` relative to itself is the identity.
+-/
 @[simp]
 theorem normalizingTransport_self {h : E →L[ℝ] E →L[ℝ] ℝ} (hh : IsStrictlyPositive h♯) :
     h.normalizingTransport h = 1 := by
@@ -149,7 +158,7 @@ theorem normalizingTransport_self {h : E →L[ℝ] E →L[ℝ] ℝ} (hh : IsStri
 variable {q h : E →L[ℝ] E →L[ℝ] ℝ}
 
 /-- The square of the Riesz operator of the pullback of a symmetric nondegenerate form along the
-transport of a positive definite `h` is strictly positive. -/
+transport of a positive definite {lean}`h` is strictly positive. -/
 private theorem isStrictlyPositive_mul_self_continuousLinearMapOfBilin_bilinearComp
     (hh : IsStrictlyPositive h♯) (hq : ∀ u v, q u v = q v u) (hq' : Function.Injective q) :
     IsStrictlyPositive ((q.bilinearComp h.metricChangeTransport h.metricChangeTransport)♯ *
@@ -159,9 +168,9 @@ private theorem isStrictlyPositive_mul_self_continuousLinearMapOfBilin_bilinearC
   exact hA.isStrictlyPositive_mul_self
     (isUnit_continuousLinearMapOfBilin_bilinearComp_metricChangeTransport hh hq')
 
-/-- **The normalization identity.** The normalizing transport `N` of `q` relative to `h` carries
-`q` to `h` minus twice `h` on the negative spectral subspace:
-`q (N u) (N v) = h u v - 2 * h (P u) (P v)` for the negative spectral projection `P`. -/
+/-- *The normalization identity.* The normalizing transport $`N` of {lean}`q` relative to {lean}`h`
+carries {lean}`q` to {lean}`h` minus twice {lean}`h` on the negative spectral subspace:
+$`q(N(u), N(v)) = h(u, v) - 2 \cdot h(P(u), P(v))` for the negative spectral projection $`P`. -/
 theorem apply_normalizingTransport_normalizingTransport (hh : IsStrictlyPositive h♯)
     (hq : ∀ u v, q u v = q v u) (hq' : Function.Injective q) (u v : E) :
     q (q.normalizingTransport h u) (q.normalizingTransport h v) =
@@ -195,10 +204,10 @@ theorem apply_normalizingTransport_normalizingTransport (hh : IsStrictlyPositive
   rw [← Submodule.inner_starProjection_left_eq_right, ← mul_apply_eq_comp W.starProjection,
     (Submodule.isIdempotentElem_starProjection W).eq]
 
-/-- **The normalized form of a vector.** The normalizing transport `N` of `q` relative to `h`
-carries `q` to the difference of `h` on the positive and the negative components:
-`q (N u) (N u) = h (u - P u) (u - P u) - h (P u) (P u)` for the negative spectral projection
-`P`. -/
+/-- *The normalized form of a vector.* The normalizing transport $`N` of {lean}`q` relative to
+{lean}`h` carries {lean}`q` to the difference of {lean}`h` on the positive and the negative
+components: $`q(N(u), N(u)) = h(u - P(u), u - P(u)) - h(P(u), P(u))` for the negative spectral
+projection $`P`. -/
 theorem apply_normalizingTransport_normalizingTransport_self (hh : IsStrictlyPositive h♯)
     (hq : ∀ u v, q u v = q v u) (hq' : Function.Injective q) (u : E) :
     q (q.normalizingTransport h u) (q.normalizingTransport h u) =
@@ -217,8 +226,8 @@ theorem apply_normalizingTransport_normalizingTransport_self (hh : IsStrictlyPos
   rw [hu]
   ring
 
-/-- **The normalizing transport commutes with the negative spectral projection.** So it maps the
-negative and the positive spectral subspaces of `q` relative to `h` into themselves. -/
+/-- *The normalizing transport commutes with the negative spectral projection.* So it maps the
+negative and the positive spectral subspaces of {lean}`q` relative to {lean}`h` into themselves. -/
 theorem commute_normalizingTransport_negativeSpectralProjection (hh : IsStrictlyPositive h♯)
     (hq : ∀ u v, q u v = q v u) (hq' : Function.Injective q) :
     Commute (q.normalizingTransport h) (q.negativeSpectralProjection h) := by
@@ -265,7 +274,8 @@ theorem normalizingTransport_apply_mem_relativeSpectralSubspace_Ioi (hh : IsStri
   rw [← negativeSpectralProjection_apply_eq_zero_iff hh hq hq'] at hu ⊢
   exact negativeSpectralProjection_normalizingTransport_eq_zero hh hq hq' hu
 
-/-- On the negative relative spectral subspace, the normalizing transport carries `q` to `-h`. -/
+/-- On the negative relative spectral subspace, the normalizing transport carries {lean}`q` to
+$`-h`. -/
 theorem apply_normalizingTransport_normalizingTransport_of_mem_relativeSpectralSubspace_Iio
     (hh : IsStrictlyPositive h♯) (hq : ∀ u v, q u v = q v u) (hq' : Function.Injective q) {u : E}
     (hu : u ∈ h.toBilinForm.relativeSpectralSubspace q.toBilinForm (Iio 0)) :
@@ -274,7 +284,8 @@ theorem apply_normalizingTransport_normalizingTransport_of_mem_relativeSpectralS
     (negativeSpectralProjection_apply_eq_self_iff hh hq).mpr hu]
   ring
 
-/-- On the positive relative spectral subspace, the normalizing transport carries `q` to `h`. -/
+/-- On the positive relative spectral subspace, the normalizing transport carries {lean}`q` to
+{lean}`h`. -/
 theorem apply_normalizingTransport_normalizingTransport_of_mem_relativeSpectralSubspace_Ioi
     (hh : IsStrictlyPositive h♯) (hq : ∀ u v, q u v = q v u) (hq' : Function.Injective q) {u : E}
     (hu : u ∈ h.toBilinForm.relativeSpectralSubspace q.toBilinForm (Ioi 0)) :
@@ -283,15 +294,15 @@ theorem apply_normalizingTransport_normalizingTransport_of_mem_relativeSpectralS
     (negativeSpectralProjection_apply_eq_zero_iff hh hq hq').mpr hu, map_zero]
   ring
 
-/-- **The normalizing transport is invertible.** -/
+/-- *The normalizing transport is invertible.* -/
 theorem isUnit_normalizingTransport (hh : IsStrictlyPositive h♯) (hq : ∀ u v, q u v = q v u)
     (hq' : Function.Injective q) : IsUnit (q.normalizingTransport h) :=
   ((isStrictlyPositive_metricChangeTransport hh).isUnit.mul (IsStrictlyPositive.rpow _ _
     (isStrictlyPositive_mul_self_continuousLinearMapOfBilin_bilinearComp hh hq hq')).isUnit).mul
     hh.isUnit_cfcSqrt
 
-/-- The normalizing transport read through the metric change transport `T`: it sends `T x` to
-`T ((A * A) ^ (-(1 / 4)) x)`. -/
+/-- The normalizing transport read through the metric change transport $`T`: it sends $`T(x)` to
+$`T((A \cdot A)^{-(1 / 4)}(x))`. -/
 private theorem normalizingTransport_apply_metricChangeTransport (hh : IsStrictlyPositive h♯)
     (x : E) :
     q.normalizingTransport h (h.metricChangeTransport x) =
@@ -302,7 +313,7 @@ private theorem normalizingTransport_apply_metricChangeTransport (hh : IsStrictl
   rw [normalizingTransport_def]
   simp only [mul_apply_eq_comp, sqrt_apply_metricChangeTransport_apply hh]
 
-/-- **The normalizing transport is self-adjoint for `h`.** -/
+/-- *The normalizing transport is self-adjoint for {lean}`h`.* -/
 theorem metric_apply_normalizingTransport_left_eq_right (hh : IsStrictlyPositive h♯) (u v : E) :
     h (q.normalizingTransport h u) v = h u (q.normalizingTransport h v) := by
   obtain ⟨x, rfl⟩ : ∃ x, h.metricChangeTransport x = u :=
@@ -315,7 +326,7 @@ theorem metric_apply_normalizingTransport_left_eq_right (hh : IsStrictlyPositive
     apply_metricChangeTransport_metricChangeTransport hh]
   exact isSelfAdjoint_iff_isSymmetric.mp (CFC.rpow_nonneg (a := _ * _) (y := _)).isSelfAdjoint x y
 
-/-- **The normalizing transport is positive definite for `h`.** -/
+/-- *The normalizing transport is positive definite for {lean}`h`.* -/
 theorem metric_apply_normalizingTransport_self_pos (hh : IsStrictlyPositive h♯)
     (hq : ∀ u v, q u v = q v u) (hq' : Function.Injective q) {u : E} (hu : u ≠ 0) :
     0 < h (q.normalizingTransport h u) u := by
@@ -328,7 +339,7 @@ theorem metric_apply_normalizingTransport_self_pos (hh : IsStrictlyPositive h♯
     (isStrictlyPositive_mul_self_continuousLinearMapOfBilin_bilinearComp hh hq hq')).inner_pos_left
       hx
 
-/-- **The normalizing transport is self-adjoint for `q`.** -/
+/-- *The normalizing transport is self-adjoint for {lean}`q`.* -/
 theorem apply_normalizingTransport_left_eq_right (hh : IsStrictlyPositive h♯) (u v : E) :
     q (q.normalizingTransport h u) v = q u (q.normalizingTransport h v) := by
   obtain ⟨x, rfl⟩ : ∃ x, h.metricChangeTransport x = u :=
@@ -346,12 +357,13 @@ theorem apply_normalizingTransport_left_eq_right (hh : IsStrictlyPositive h♯) 
 
 /-! ### Characterization and naturality -/
 
-/-- **Characterization of the normalizing transport.** For a symmetric nondegenerate form `q` and
-a positive definite `h`, an operator `S` is the normalizing transport of `q` relative to `h` exactly
-when `0 ≤ h (S u) u` for all `u`, `S` is self-adjoint for `q`, and it satisfies the normalization
-identity `q (S u) (S v) = h u v - 2 * h (P u) (P v)` for the negative spectral projection `P`.
-Self-adjointness for `h` is not assumed; it follows. In particular the normalizing transport does
-not depend on the inner product of `E`. -/
+/-- *Characterization of the normalizing transport.* For a symmetric nondegenerate form {lean}`q`
+and a positive definite {lean}`h`, an operator {lean}`S` is the normalizing transport of {lean}`q`
+relative to {lean}`h` exactly when $`0 \le h(S(u), u)` for all $`u`, {lean}`S` is self-adjoint for
+{lean}`q`, and it satisfies the normalization identity
+$`q(S(u), S(v)) = h(u, v) - 2 \cdot h(P(u), P(v))` for the negative spectral projection $`P`.
+Self-adjointness for {lean}`h` is not assumed; it follows. In particular the normalizing transport
+does not depend on the inner product of {lean}`E`. -/
 theorem eq_normalizingTransport_iff (hh : IsStrictlyPositive h♯) (hq : ∀ u v, q u v = q v u)
     (hq' : Function.Injective q) {S : E →L[ℝ] E} :
     S = q.normalizingTransport h ↔
@@ -399,11 +411,11 @@ theorem eq_normalizingTransport_iff (hh : IsStrictlyPositive h♯) (hq : ∀ u v
   ext u
   rw [← hTR u, ← hTB, ← hTS', hS'B]
 
-/-- **Uniqueness of the normalizing transport, through the relative spectral subspaces.** For a
-symmetric nondegenerate form `q` and a positive definite `h`, an operator `S` with `0 ≤ h (S u) u`
-for all `u` which is self-adjoint for `q`, maps the negative and the positive
-relative spectral subspaces into themselves, and carries `q` to `-h` on the first and to `h` on
-the second, is the normalizing transport of `q` relative to `h`. -/
+/-- *Uniqueness of the normalizing transport, through the relative spectral subspaces.* For a
+symmetric nondegenerate form {lean}`q` and a positive definite {lean}`h`, an operator {lean}`S` with
+$`0 \le h(S(u), u)` for all $`u` which is self-adjoint for {lean}`q`, maps the negative and the
+positive relative spectral subspaces into themselves, and carries {lean}`q` to $`-h` on the first
+and to {lean}`h` on the second, is the normalizing transport of {lean}`q` relative to {lean}`h`. -/
 theorem eq_normalizingTransport_of_mem_relativeSpectralSubspace (hh : IsStrictlyPositive h♯)
     (hq : ∀ u v, q u v = q v u) (hq' : Function.Injective q) {S : E →L[ℝ] E}
     (hpos : ∀ u, 0 ≤ h (S u) u) (hqS : ∀ u v, q (S u) v = q u (S v))
@@ -451,8 +463,8 @@ theorem eq_normalizingTransport_of_mem_relativeSpectralSubspace (hh : IsStrictly
     hsymm (u - P u) (P v), metric_apply_negativeSpectralProjection_apply_sub_eq_zero (q := q) hh]
   ring
 
-/-- **Naturality of the normalizing transport.** Pulling the form and the metric back along a
-linear equivalence `e` conjugates the normalizing transport by `e`. -/
+/-- *Naturality of the normalizing transport.* Pulling the form and the metric back along a
+linear equivalence {lean}`e` conjugates the normalizing transport by {lean}`e`. -/
 theorem _root_.ContinuousLinearEquiv.normalizingTransport_bilinearComp {F : Type*}
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] (e : F ≃L[ℝ] E)
     (hh : IsStrictlyPositive h♯) (hq : ∀ u v, q u v = q v u) (hq' : Function.Injective q) :
@@ -473,7 +485,7 @@ theorem _root_.ContinuousLinearEquiv.normalizingTransport_bilinearComp {F : Type
 
 /-! ### Smooth dependence -/
 
-/-- **The normalizing transport depends smoothly on the form and the metric**, including real
+/-- *The normalizing transport depends smoothly on the form and the metric*, including real
 analytically, as long as the form stays symmetric and nondegenerate and the metric positive
 definite. Smoothness is within this set of pairs, not on an open subset of all pairs of forms. -/
 theorem contDiffOn_normalizingTransport {n : ℕ∞ω} :
@@ -498,8 +510,8 @@ theorem contDiffOn_normalizingTransport {n : ℕ∞ω} :
     isStrictlyPositive_mul_self_continuousLinearMapOfBilin_bilinearComp hp.2.2 hp.1 hp.2.1
   exact (hT.mul hB).mul hS
 
-/-- **A smooth family of nondegenerate forms and positive definite metrics has a smooth family
-of normalizing transports.** -/
+/-- *A smooth family of nondegenerate forms and positive definite metrics has a smooth family
+of normalizing transports.* -/
 theorem _root_.ContDiffOn.normalizingTransport {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {n : ℕ∞ω} {s : Set F} {q h : F → E →L[ℝ] E →L[ℝ] ℝ}
     (hqd : ContDiffOn ℝ n q s) (hhd : ContDiffOn ℝ n h s) (hq : ∀ x ∈ s, ∀ u v, q x u v = q x v u)
@@ -515,10 +527,10 @@ namespace TauCeti
 
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
 
-/-- Read on a Euclidean model `W` through a linear equivalence `T`, an endomorphism of a real vector
-space `V` with the properties of the normalizing transport of a pair of bilinear forms `(q, h)` on
-`V` is the normalizing transport of the pair `(Q, H)` read on `W`, that is, pulled back along
-`T⁻¹`. -/
+/-- Read on a Euclidean model {lean}`W` through a linear equivalence {lean}`T`, an endomorphism of a
+real vector space {lean}`V` with the properties of the normalizing transport of a pair of bilinear
+forms $`(q, h)` on {lean}`V` is the normalizing transport of the pair $`(Q, H)` read on {lean}`W`,
+that is, pulled back along $`T^{-1}`. -/
 theorem _root_.LinearEquiv.eq_comp_normalizingTransport_comp {V W : Type*} [AddCommGroup V]
     [Module ℝ V] [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
     (T : V ≃ₗ[ℝ] W) {q h : LinearMap.BilinForm ℝ V} {Q H : W →L[ℝ] W →L[ℝ] ℝ}
@@ -553,19 +565,19 @@ theorem _root_.LinearEquiv.eq_comp_normalizingTransport_comp {V W : Type*} [AddC
   simpa using congr(T.symm ($hS (T u)))
 
 open ContinuousLinearMap in
-/-- **Smooth normalization of nondegenerate forms on a finite-dimensional normed space.** There is
-a family `Ψ` of invertible operators of `P`, indexed by the pairs `(q, h)` of a symmetric
-nondegenerate bilinear form `q` and a positive definite symmetric bilinear form `h`, which depends
-real analytically on the pair, is self-adjoint and positive definite for `h` and self-adjoint for
-`q`, maps the negative and the positive relative spectral subspaces of `q` with respect to `h` into
-themselves, and carries `q` to `-h` on the negative one and to `h` on the positive one. As these
-subspaces are complementary and orthogonal for both `q` and `h`, `Ψ` carries `q` to
-`h (u⁺, u⁺) - h (u⁻, u⁻)` for `u = u⁻ + u⁺`. These properties determine `Ψ (q, h)` uniquely, even
-without self-adjointness for `h` and with positive definiteness weakened to `0 ≤ h (S u) u`: any
-operator `S` with them is `Ψ (q, h)`. So `Ψ (q, h)` is the normalizing transport
-`ContinuousLinearMap.normalizingTransport` for any inner product on `P`
-(`ContinuousLinearMap.eq_normalizingTransport_of_mem_relativeSpectralSubspace`), but no inner
-product on `P` is needed. -/
+/-- *Smooth normalization of nondegenerate forms on a finite-dimensional normed space.* There is a
+family $`\Psi` of invertible operators of {lean}`P`, indexed by the pairs $`(q, h)` of a symmetric
+nondegenerate bilinear form $`q` and a positive definite symmetric bilinear form $`h`, which depends
+real analytically on the pair, is self-adjoint and positive definite for $`h` and self-adjoint for
+$`q`, maps the negative and the positive relative spectral subspaces of $`q` with respect to $`h`
+into themselves, and carries $`q` to $`-h` on the negative one and to $`h` on the positive one. As
+these subspaces are complementary and orthogonal for both $`q` and $`h`, $`\Psi` carries $`q` to
+$`h (u^+, u^+) - h (u^-, u^-)` for $`u = u^- + u^+`. These properties determine $`\Psi (q, h)`
+uniquely, even without self-adjointness for $`h` and with positive definiteness weakened to
+$`0 \le h(S(u), u)`: any operator $`S` with them is $`\Psi (q, h)`. So $`\Psi (q, h)` is the
+normalizing transport {name}`ContinuousLinearMap.normalizingTransport` for any inner product on
+{lean}`P` ({name}`ContinuousLinearMap.eq_normalizingTransport_of_mem_relativeSpectralSubspace`), but
+no inner product on {lean}`P` is needed. -/
 theorem exists_contDiffOn_apply_eq_of_mem_relativeSpectralSubspace :
     ∃ Ψ : (P →L[ℝ] P →L[ℝ] ℝ) × (P →L[ℝ] P →L[ℝ] ℝ) → P →L[ℝ] P,
       ContDiffOn ℝ ω Ψ {x | (∀ u v, x.1 u v = x.1 v u) ∧ Function.Injective x.1 ∧

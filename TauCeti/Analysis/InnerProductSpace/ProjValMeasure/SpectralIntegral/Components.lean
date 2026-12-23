@@ -7,26 +7,31 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.ProjValMeasure.SpectralIntegral
 public import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximal real and imaginary spectral components
 
 For a measurable complex symbol, its maximal spectral domain is the intersection
 of the real and imaginary component domains. Its spectral integral equals the
-real-component integral plus `I` times the imaginary-component integral on this
+real-component integral plus $`I` times the imaginary-component integral on this
 full common domain. These identities determine the domain and action when
 separating a complex spectral integral into its real and imaginary components.
 
 ## Main results
 
-* `spectralIntegral_domain_re_inf_im`: equality of the maximal component domains.
-* `spectralIntegral_eq_re_add_I_smul_im`: equality of the entire partial maps.
-* `spectralIntegral_apply_re_add_I_smul_im`: the corresponding identity on every
-  vector in the original spectral domain.
+* {forward (full := TauCeti.ProjValMeasure.spectralIntegral_domain_re_inf_im)}`spectralIntegral_domain_re_inf_im`:
+  equality of the maximal component domains.
+* {forward (full := TauCeti.ProjValMeasure.spectralIntegral_eq_re_add_I_smul_im)}`spectralIntegral_eq_re_add_I_smul_im`:
+  equality of the entire partial maps.
+* {forward (full := TauCeti.ProjValMeasure.spectralIntegral_apply_re_add_I_smul_im)}`spectralIntegral_apply_re_add_I_smul_im`:
+  the corresponding identity on every vector in the original spectral domain.
 
 ## References
 
-* K. Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Chapter 4.
+* K. Schmüdgen, _Unbounded Self-adjoint Operators on Hilbert Space_, Chapter 4.
 -/
 
 public noncomputable section
@@ -82,7 +87,7 @@ theorem spectralIntegral_domain_re_inf_im (P : ProjValMeasure X H) {f : X → �
     · simpa only [Function.comp_apply, RCLike.re_to_complex, RCLike.im_to_complex,
         Complex.ofReal_re] using hslp.re
 
-/-- The spectral integral is its real component plus `I` times its imaginary component,
+/-- The spectral integral is its real component plus $`I` times its imaginary component,
 on the full common domain of the components. -/
 theorem spectralIntegral_eq_re_add_I_smul_im (P : ProjValMeasure X H) {f : X → ℂ}
     (hf : Measurable f) :
@@ -112,7 +117,7 @@ theorem spectralIntegral_eq_re_add_I_smul_im (P : ProjValMeasure X H) {f : X →
   exact (P.spectralIntegral_domain_re_inf_im hf).symm
 
 /-- On every vector in the original spectral domain, the integral is its real-component
-value plus `I` times its imaginary-component value; the vector belongs to both component
+value plus $`I` times its imaginary-component value; the vector belongs to both component
 domains. -/
 theorem spectralIntegral_apply_re_add_I_smul_im (P : ProjValMeasure X H) {f : X → ℂ}
     (hf : Measurable f) (x : (P.spectralIntegral f hf).domain) :

@@ -9,54 +9,67 @@ public import TauCeti.Analysis.InnerProductSpace.HilbertBasis.Projection
 public import TauCeti.Analysis.InnerProductSpace.TensorProduct.GradedTensorSum.Basic
 public import TauCeti.Analysis.Normed.Operator.LinearPMap.GraphSpace
 import TauCeti.Order.Northcott.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral truncation of the graded tensor sum
 
-Let `S` and `T` be self-adjoint operators on Hilbert spaces `E` and `F` with Hilbert bases `b` and
-`c` of eigenvectors and real eigenvalues `λ i` and `μ j`, let `Γ` be a grading of `E` which
-anticommutes with `S`, and let `D = S ⊗ 1 + Γ ⊗ T` be their graded tensor sum on `E ⊗̂ F`
-(`HilbertBasis.gradedTensorSum`), whose square `S² ⊗ 1 + 1 ⊗ T²` is the diagonal operator with
-coefficients `λ i ² + μ j ²` in the product basis `b i ⊗ c j`. The *spectral truncation* of `D` at
-`C` is the coordinate projection
+Let $`S` and $`T` be self-adjoint operators on Hilbert spaces $`E` and $`F` with Hilbert bases $`b`
+and $`c` of eigenvectors and real eigenvalues $`\lambda(i)` and $`\mu j`, let $`\Gamma` be a grading
+of $`E` which anticommutes with $`S`, and let $`D = S \otimes 1 + \Gamma \otimes T` be their graded
+tensor sum on $`E \mathbin{\hat{\otimes}} F` ({name}`HilbertBasis.gradedTensorSum`), whose square
+$`S^2 \otimes 1 + 1 \otimes T^2` is the diagonal operator with coefficients
+$`\lambda(i)^2 + \mu(j)^2` in the product basis $`b i \otimes c j`. The _spectral truncation_ of
+$`D` at $`C` is the coordinate projection
 
-`Π_C = (b ⊗ c).projection {(i, j) | λ i ² + μ j ² ≤ C}`
+$`\Pi_C`, the projection {name}`HilbertBasis.projection` of the product basis $`b \otimes c` onto
+$`\{(i, j) \mid \lambda(i)^2 + \mu(j)^2 \le C\}`
 
-onto the eigenvectors of `D²` with eigenvalues at most `C`. Bounded operators `T'` on `E ⊗̂ F`,
-such as the amplified smoothing remainders `R ⊗ 1` of an elliptic factor, are approximated from
-the graph space of `D` by the finite-rank operators `T' Π_C`. This file shows:
+onto the eigenvectors of $`D^2` with eigenvalues at most $`C`. Bounded operators $`T'` on
+$`E \mathbin{\hat{\otimes}} F`, such as the amplified smoothing remainders $`R \otimes 1` of an
+elliptic factor, are approximated from the graph space of $`D` by the finite-rank operators
+$`T' \Pi_C`. This file shows:
 
-* **Finite rank.** If `S` and `T` have compact resolvent, only finitely many pairs `(i, j)` satisfy
-  `λ i ² + μ j ² ≤ C`, so `Π_C` has finite rank
-  (`HilbertBasis.hasFiniteRange_projection_setOf_sq_add_sq_le`).
-* **Gradings and `D`.** `Π_C` commutes with every tensor product `K ⊗ K'` of operators which only
-  connect basis vectors with the same squared eigenvalue
-  (`HilbertBasis.projection_comp_mapLCompletion`), such as the gradings `Γ ⊗ 1` and `Γ ⊗ Γ'`. It
-  maps every vector into the domain of `D` (`HilbertBasis.projection_mem_gradedTensorSum_domain`)
-  and commutes with `D` (`HilbertBasis.projection_mem_graph_gradedTensorSum`).
-* **The truncation estimate.** For every bounded operator `T'` on `E ⊗̂ F` and every `R ≥ 0`,
+* *Finite rank.* If $`S` and $`T` have compact resolvent, only finitely many pairs $`(i, j)` satisfy
+  $`\lambda(i)^2 + \mu(j)^2 \le C`, so $`\Pi_C` has finite rank
+  ({forward}`HilbertBasis.hasFiniteRange_projection_setOf_sq_add_sq_le`).
+* *Gradings and $`D`.* $`\Pi_C` commutes with every tensor product $`K \otimes K'` of operators
+  which only connect basis vectors with the same squared eigenvalue
+  ({forward}`HilbertBasis.projection_comp_mapLCompletion`), such as the gradings $`\Gamma \otimes 1`
+  and $`\Gamma \otimes \Gamma'`. It maps every vector into the domain of $`D`
+  ({forward}`HilbertBasis.projection_mem_gradedTensorSum_domain`) and commutes with $`D`
+  ({forward}`HilbertBasis.projection_mem_graph_gradedTensorSum`).
+* *The truncation estimate.* For every bounded operator $`T'` on $`E \mathbin{\hat{\otimes}} F` and
+  every $`R \ge 0`,
 
-  `R ‖T' u - T' (Π_{R²} u)‖ ≤ ‖T'‖ ‖D u‖` for `u` in the domain of `D`
+  $`R \|T' u - T' (\Pi_{R^2} u)\| \le \|T'\| \|D u\|` for $`u` in the domain of $`D`
 
-  (`HilbertBasis.mul_norm_apply_sub_apply_projection_le_mul_norm_gradedTensorSum_apply`), since the
-  coordinates of `u - Π_{R²} u` live where `λ i ² + μ j ² > R²` and `‖D u‖²` is the sum of
-  `(λ i ² + μ j ²) |⟪b i ⊗ c j, u⟫|²`. So on the graph space of `D`, with its inclusion
-  `J : dom D → E ⊗̂ F`, `‖T' J - T' Π_{R²} J‖ ≤ ‖T'‖ / R`
-  (`HilbertBasis.norm_comp_graphFst_sub_comp_projection_comp_graphFst_le`), and the finite-rank
-  operators `T' Π_{R²} J` converge to `T' J` in operator norm as `R → ∞`
-  (`HilbertBasis.tendsto_norm_comp_graphFst_sub_comp_projection_comp_graphFst`).
+  ({forward}`HilbertBasis.mul_norm_apply_sub_apply_projection_le_mul_norm_gradedTensorSum_apply`),
+  since the coordinates of $`u - \Pi_{R^2} u` live where $`\lambda(i)^2 + \mu(j)^2 > R^2` and
+  $`\|D u\|^2` is the sum of $`(\lambda(i)^2 + \mu(j)^2) |\langle b(i) \otimes c(j), u \rangle|^2`.
+  So on the graph space of $`D`, with its inclusion
+  $`J : \operatorname{dom} D \to E \mathbin{\hat{\otimes}} F`,
+  $`\|T' J - T' \Pi_{R^2} J\| \le \|T'\| / R`
+  ({forward}`HilbertBasis.norm_comp_graphFst_sub_comp_projection_comp_graphFst_le`), and the
+  finite-rank operators $`T' \Pi_{R^2} J` converge to $`T' J` in operator norm as $`R \to \infty`
+  ({forward}`HilbertBasis.tendsto_norm_comp_graphFst_sub_comp_projection_comp_graphFst`).
 
-For first-order elliptic operators `P` and `Q`, `S` and `T` are the operators `[[0, P†], [P, 0]]`
-and `[[0, Q†], [Q, 0]]`, and the graph space of `D` is the common domain of the amplifications of
-`S` and `T`, with an equivalent norm
-(`HilbertBasis.norm_sq_add_norm_sq_eq_two_mul_norm_sq_add_norm_gradedTensorSum_apply_sq`). Its
-grading `Γ ⊗ Γ'` commutes with `Π_C`, so the truncated operators `T' Π_C` are odd whenever `T'` is.
+For first-order elliptic operators $`P` and $`Q`, $`S` and $`T` are the operators
+$`\begin{pmatrix} 0 & P^\dagger \\ P & 0 \end{pmatrix}` and
+$`\begin{pmatrix} 0 & Q^\dagger \\ Q & 0 \end{pmatrix}`, and the graph space of $`D` is the common
+domain of the amplifications of $`S` and $`T`, with an equivalent norm
+({name (scope := "TauCeti.Analysis.InnerProductSpace.TensorProduct.GradedTensorSum.GraphSpace")}`HilbertBasis.norm_sq_add_norm_sq_eq_two_mul_norm_sq_add_norm_gradedTensorSum_apply_sq`).
+Its grading $`\Gamma \otimes \Gamma'` commutes with $`\Pi_C`, so the truncated operators $`T' \Pi_C`
+are odd whenever $`T'` is.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
-  §9, pp. 526–530, for the graded product `D_P ⊗ 1 + Γ ⊗ D_Q` of two elliptic operators.
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*, Academic
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968), §9,
+  pp. 526–530, for the graded product $`D_P \otimes 1 + \Gamma \otimes D_Q` of two elliptic
+  operators.
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_, Academic
   Press, 1980, §VI.5 (compact operators as norm limits of finite-rank operators).
 -/
 
@@ -75,9 +88,10 @@ variable {ι κ 𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerPro
 
 /-! ### Finite rank -/
 
-/-- **Finitely many eigenvalues of `D²` below every bound.** If the diagonal operators
-`S = b.diagonalPMap λ` and `T = c.diagonalPMap μ` have compact resolvent, then only finitely many
-pairs `(i, j)` satisfy `λ i ² + μ j ² ≤ C`. -/
+/-- *Finitely many eigenvalues of $`D^2` below every bound.* If the diagonal operators $`S`, the
+operator {name}`HilbertBasis.diagonalPMap` of $`b` with eigenvalues $`\lambda` and $`T`, the
+operator {name}`HilbertBasis.diagonalPMap` of $`c` with eigenvalues $`\mu` have compact resolvent,
+then only finitely many pairs $`(i, j)` satisfy $`\lambda(i)^2 + \mu(j)^2 \le C`. -/
 theorem finite_setOf_sq_add_sq_le
     (hS : (b.diagonalPMap fun i ↦ (lam i : 𝕜)).HasCompactResolvent)
     (hT : (c.diagonalPMap fun j ↦ (mu j : 𝕜)).HasCompactResolvent) (C : ℝ) :
@@ -86,9 +100,11 @@ theorem finite_setOf_sq_add_sq_le
   have := northcott_sq_of_hasCompactResolvent_diagonalPMap hT
   (Northcott.prod_add (fun i ↦ lam i ^ 2) fun j ↦ mu j ^ 2).finite_le C
 
-/-- **The spectral truncation has finite rank.** If `S = b.diagonalPMap λ` and
-`T = c.diagonalPMap μ` have compact resolvent, then the projection onto the vectors `b i ⊗ c j`
-of the product basis with `λ i ² + μ j ² ≤ C` has finite rank. -/
+/-- *The spectral truncation has finite rank.* If $`S`, the operator
+{name}`HilbertBasis.diagonalPMap` of $`b` with eigenvalues $`\lambda` and $`T`, the operator
+{name}`HilbertBasis.diagonalPMap` of $`c` with eigenvalues $`\mu` have compact resolvent, then the
+projection onto the vectors $`b i \otimes c j` of the product basis with
+$`\lambda(i)^2 + \mu(j)^2 \le C` has finite rank. -/
 theorem hasFiniteRange_projection_setOf_sq_add_sq_le
     (hS : (b.diagonalPMap fun i ↦ (lam i : 𝕜)).HasCompactResolvent)
     (hT : (c.diagonalPMap fun j ↦ (mu j : 𝕜)).HasCompactResolvent) (C : ℝ) :
@@ -98,11 +114,12 @@ theorem hasFiniteRange_projection_setOf_sq_add_sq_le
 
 /-! ### Commuting with tensor products of operators -/
 
-/-- **The spectral truncation commutes with level-preserving tensor products.** Let `K` on `E` only
-connect basis vectors `b i` and `b k` with `λ k ² = λ i ²`, and `K'` on `F` only connect `c j` and
-`c l` with `μ l ² = μ j ²`. Then `K ⊗ K'` commutes with the projection onto the vectors
-`b i ⊗ c j` with `λ i ² + μ j ² ≤ C`. Gradings anticommuting with `S` and `T`, which connect
-`b i` only to `b k` with `λ k = -λ i`, are examples. -/
+/-- *The spectral truncation commutes with level-preserving tensor products.* Let {lean}`K` on
+{lean}`E` only connect basis vectors $`b(i)` and $`b(k)` with $`\lambda(k)^2 = \lambda(i)^2`, and
+{lean}`K'` on {lean}`F` only connect $`c(j)` and $`c(l)` with $`\mu(l)^2 = \mu(j)^2`. Then
+$`K \otimes K'` commutes with the projection onto the vectors $`b i \otimes c j` with
+$`\lambda(i)^2 + \mu(j)^2 \le C`. Gradings anticommuting with $`S` and $`T`, which connect $`b(i)`
+only to $`b(k)` with $`\lambda(k) = -\lambda(i)`, are examples. -/
 theorem projection_comp_mapLCompletion {K : E →L[𝕜] E} {K' : F →L[𝕜] F}
     (hK : ∀ i k, ⟪b k, K (b i)⟫_𝕜 ≠ 0 → lam k ^ 2 = lam i ^ 2)
     (hK' : ∀ j l, ⟪c l, K' (c j)⟫_𝕜 ≠ 0 → mu l ^ 2 = mu j ^ 2) (C : ℝ) :
@@ -120,9 +137,10 @@ theorem projection_comp_mapLCompletion {K : E →L[𝕜] E} {K' : F →L[𝕜] F
     simp only [hq]
     split_ifs <;> simp
 
-/-- **The spectral truncation commutes with level-preserving amplifications.** If `K` on `E` only
-connects basis vectors `b i` and `b k` with `λ k ² = λ i ²`, then `K ⊗ 1` commutes with the
-projection onto the vectors `b i ⊗ c j` with `λ i ² + μ j ² ≤ C`. -/
+/-- *The spectral truncation commutes with level-preserving amplifications.* If {lean}`K` on
+{lean}`E` only connects basis vectors $`b(i)` and $`b(k)` with $`\lambda(k)^2 = \lambda(i)^2`, then
+$`K \otimes 1` commutes with the projection onto the vectors $`b i \otimes c j` with
+$`\lambda(i)^2 + \mu(j)^2 \le C`. -/
 theorem projection_comp_rTensorCompletion {K : E →L[𝕜] E}
     (hK : ∀ i k, ⟪b k, K (b i)⟫_𝕜 ≠ 0 → lam k ^ 2 = lam i ^ 2) (C : ℝ) :
     (b.tensorProduct c).projection {p | lam p.1 ^ 2 + mu p.2 ^ 2 ≤ C} ∘L K.rTensorCompletion F =
@@ -135,9 +153,10 @@ theorem projection_comp_rTensorCompletion {K : E →L[𝕜] E}
 
 /-! ### The truncation and the graded tensor sum -/
 
-/-- **The spectral truncation maps into the domain of `D`.** For every `C`, the projection onto the
-vectors `b i ⊗ c j` with `λ i ² + μ j ² ≤ C` maps every vector of `E ⊗̂ F` into the domain of the
-graded tensor sum `D = S ⊗ 1 + Γ ⊗ T`. -/
+/-- *The spectral truncation maps into the domain of $`D`.* For every {lean}`C`, the projection onto
+the vectors $`b i \otimes c j` with $`\lambda(i)^2 + \mu(j)^2 \le C` maps every vector of
+$`E \mathbin{\hat{\otimes}} F` into the domain of the graded tensor sum
+$`D = S \otimes 1 + \Gamma \otimes T`. -/
 theorem projection_mem_gradedTensorSum_domain (Γ : E →L[𝕜] E) (C : ℝ) (u : Completion (E ⊗[𝕜] F)) :
     (b.tensorProduct c).projection {p | lam p.1 ^ 2 + mu p.2 ^ 2 ≤ C} u ∈
       (b.gradedTensorSum c lam mu Γ).domain := by
@@ -156,10 +175,11 @@ variable [CompleteSpace E] {Γ : E →L[𝕜] E} (hΓ : IsSelfAdjoint Γ) (hΓ2 
 
 omit [CompleteSpace E] in
 include hΓb in
-/-- **The spectral truncation commutes with `D`.** For a grading `Γ` that only connects `b i` to
-basis vectors `b k` with `λ k = -λ i`, the projection `Π` onto the vectors `b i ⊗ c j` with
-`λ i ² + μ j ² ≤ C` commutes with `D = S ⊗ 1 + Γ ⊗ T`: if `(u, v)` lies on the graph of `D`, so
-does `(Π u, Π v)`. -/
+/-- *The spectral truncation commutes with $`D`.* For a grading {lean}`Γ` that only connects $`b(i)`
+to basis vectors $`b(k)` with $`\lambda(k) = -\lambda(i)`, the projection $`\Pi` onto the vectors
+$`b i \otimes c j` with $`\lambda(i)^2 + \mu(j)^2 \le C` commutes with
+$`D = S \otimes 1 + \Gamma \otimes T`: if $`(u, v)` lies on the graph of $`D`, so does
+$`(\Pi u, \Pi v)`. -/
 theorem projection_mem_graph_gradedTensorSum (C : ℝ) {u v : Completion (E ⊗[𝕜] F)}
     (huv : (u, v) ∈ (b.gradedTensorSum c lam mu Γ).graph) :
     ((b.tensorProduct c).projection {p | lam p.1 ^ 2 + mu p.2 ^ 2 ≤ C} u,
@@ -180,11 +200,12 @@ theorem projection_mem_graph_gradedTensorSum (C : ℝ) {u v : Completion (E ⊗[
 
 include hΓ hΓ2 hΓb
 
-/-- **The truncation estimate for the graded tensor sum.** For a grading `Γ` that only connects
-`b i` to basis vectors `b k` with `λ k = -λ i`, let `Π_{R²}` be the projection onto the vectors
-`b i ⊗ c j` with `λ i ² + μ j ² ≤ R²`. For every bounded operator `T'` on `E ⊗̂ F`, every
-`R ≥ 0` and every `u` in the domain of `D = S ⊗ 1 + Γ ⊗ T`,
-`R ‖T' u - T' (Π_{R²} u)‖ ≤ ‖T'‖ ‖D u‖`. -/
+/-- *The truncation estimate for the graded tensor sum.* For a grading {lean}`Γ` that only connects
+$`b(i)` to basis vectors $`b(k)` with $`\lambda(k) = -\lambda(i)`, let $`\Pi_{R^2}` be the
+projection onto the vectors $`b i \otimes c j` with $`\lambda(i)^2 + \mu(j)^2 \le R^2`. For every
+bounded operator {lean}`T'` on $`E \mathbin{\hat{\otimes}} F`, every $`R \ge 0` and every {lean}`u`
+in the domain of $`D = S \otimes 1 + \Gamma \otimes T`,
+$`R \|T' u - T' (\Pi_{R^2} u)\| \le \|T'\| \|D u\|`. -/
 theorem mul_norm_apply_sub_apply_projection_le_mul_norm_gradedTensorSum_apply {X : Type*}
     [SeminormedAddCommGroup X] [NormedSpace 𝕜 X] (T' : Completion (E ⊗[𝕜] F) →L[𝕜] X) {R : ℝ}
     (hR : 0 ≤ R) (u : (b.gradedTensorSum c lam mu Γ).domain) :
@@ -193,8 +214,8 @@ theorem mul_norm_apply_sub_apply_projection_le_mul_norm_gradedTensorSum_apply {X
   (b.tensorProduct c).mul_norm_apply_sub_apply_projection_le_of_hasSum (fun _ ↦ by positivity) T'
     hR (norm_nonneg _) (hasSum_norm_gradedTensorSum_apply_sq hΓ hΓ2 hΓb u) le_rfl
 
-/-- On the graph space of `D`, the weighted sum `‖D u‖²` of the squared coordinates of `u = J z`
-is at most `‖z‖²`. -/
+/-- On the graph space of $`D`, the weighted sum $`\|D u\|^2` of the squared coordinates of
+$`u = J z` is at most $`\|z\|^2`. -/
 private theorem exists_hasSum_graphFst_le (z : (b.gradedTensorSum c lam mu Γ).graphSpace) :
     ∃ q ≤ ‖z‖ ^ 2, HasSum (fun p : ι × κ ↦ (lam p.1 ^ 2 + mu p.2 ^ 2) *
       ‖⟪b.tensorProduct c p, (b.gradedTensorSum c lam mu Γ).graphFst z⟫_𝕜‖ ^ 2) q :=
@@ -204,11 +225,13 @@ private theorem exists_hasSum_graphFst_le (z : (b.gradedTensorSum c lam mu Γ).g
     hasSum_norm_gradedTensorSum_apply_sq hΓ hΓ2 hΓb
       ⟨_, (graphFst_apply _ z).symm ▸ fst_mem_domain_of_mem_graphSpace _ z.property⟩⟩
 
-/-- **The truncation estimate on the graph space of the graded tensor sum.** For a grading `Γ` that
-only connects `b i` to basis vectors `b k` with `λ k = -λ i`, let `Π_{R²}` be the projection onto
-the vectors `b i ⊗ c j` with `λ i ² + μ j ² ≤ R²`, and `J` the inclusion of the graph space of
-`D = S ⊗ 1 + Γ ⊗ T` into `E ⊗̂ F`. For every bounded operator `T'` on `E ⊗̂ F` and `R > 0`,
-`‖T' J - T' Π_{R²} J‖ ≤ ‖T'‖ / R`. -/
+/-- *The truncation estimate on the graph space of the graded tensor sum.* For a grading {lean}`Γ`
+that only connects $`b(i)` to basis vectors $`b(k)` with $`\lambda(k) = -\lambda(i)`, let
+$`\Pi_{R^2}` be the projection onto the vectors $`b i \otimes c j` with
+$`\lambda(i)^2 + \mu(j)^2 \le R^2`, and $`J` the inclusion of the graph space of
+$`D = S \otimes 1 + \Gamma \otimes T` into $`E \mathbin{\hat{\otimes}} F`. For every bounded
+operator {lean}`T'` on $`E \mathbin{\hat{\otimes}} F` and $`R > 0`,
+$`\|T' J - T' \Pi_{R^2} J\| \le \|T'\| / R`. -/
 theorem norm_comp_graphFst_sub_comp_projection_comp_graphFst_le {X : Type*}
     [SeminormedAddCommGroup X] [NormedSpace 𝕜 X] (T' : Completion (E ⊗[𝕜] F) →L[𝕜] X) {R : ℝ}
     (hR : 0 < R) :
@@ -218,10 +241,11 @@ theorem norm_comp_graphFst_sub_comp_projection_comp_graphFst_le {X : Type*}
   (b.tensorProduct c).norm_comp_sub_comp_projection_comp_le (fun _ ↦ by positivity)
     (exists_hasSum_graphFst_le hΓ hΓ2 hΓb) T' hR
 
-/-- **Norm convergence of the spectral truncations on the graph space.** For a grading `Γ` that only
-connects `b i` to basis vectors `b k` with `λ k = -λ i`, and every bounded operator `T'` on
-`E ⊗̂ F`, the operators `T' Π_{R²} J` converge to `T' J` in operator norm on the graph space of
-`D = S ⊗ 1 + Γ ⊗ T` as `R → ∞`, where `J` is the inclusion of the graph space. -/
+/-- *Norm convergence of the spectral truncations on the graph space.* For a grading {lean}`Γ` that
+only connects $`b(i)` to basis vectors $`b(k)` with $`\lambda(k) = -\lambda(i)`, and every bounded
+operator {lean}`T'` on $`E \mathbin{\hat{\otimes}} F`, the operators $`T' \Pi_{R^2} J` converge to
+$`T' J` in operator norm on the graph space of $`D = S \otimes 1 + \Gamma \otimes T` as
+$`R \to \infty`, where $`J` is the inclusion of the graph space. -/
 theorem tendsto_norm_comp_graphFst_sub_comp_projection_comp_graphFst {X : Type*}
     [SeminormedAddCommGroup X] [NormedSpace 𝕜 X] (T' : Completion (E ⊗[𝕜] F) →L[𝕜] X) :
     Filter.Tendsto (fun R : ℝ ↦ ‖T' ∘L (b.gradedTensorSum c lam mu Γ).graphFst -

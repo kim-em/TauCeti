@@ -11,40 +11,49 @@ public import Mathlib.Analysis.InnerProductSpace.ProdL2
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 public import TauCeti.Analysis.Normed.Lp.ProdLp
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The continuous functional calculus of orthogonal block sums
 
-For operators `T₁` on a Hilbert space `H₁` and `T₂` on `H₂`, the block sum
-`T₁.withLpProdMap 2 T₂` acts by `T₁` on the first summand of the Hilbert direct sum
-`WithLp 2 (H₁ × H₂)` and by `T₂` on the second. Its adjoint is the block sum of the adjoints, so
-`(T₁, T₂) ↦ T₁ ⊕ T₂` is a star algebra homomorphism, and `T₁ ⊕ T₂` is self-adjoint exactly when
-`T₁` and `T₂` are.
+For operators $`T_1` on a Hilbert space $`H_1` and $`T_2` on $`H_2`, the block sum
+$`T_1 \oplus T_2` acts by $`T_1` on the first summand of the Hilbert direct sum
+{forward_lean}`WithLp 2 (H₁ × H₂)` and by $`T_2` on the second. Its adjoint is the block sum of the
+adjoints, so $`(T_1, T_2) \mapsto T_1 \oplus T_2` is a star algebra homomorphism, and
+$`T_1 \oplus T_2` is self-adjoint exactly when $`T_1` and $`T_2` are.
 
-The continuous functional calculus acts block by block: `cfc f (T₁ ⊕ T₂) = cfc f T₁ ⊕ cfc f T₂`
-for self-adjoint `T₁` and `T₂` and `f` continuous on their spectra. The spectrum of `T₁ ⊕ T₂` is
-the union of the two spectra (`ContinuousLinearMap.spectrum_withLpProdMap`), so
-`g ↦ cfc g T₁ ⊕ cfc g T₂` is a continuous star algebra homomorphism on the continuous functions on
-the spectrum of `T₁ ⊕ T₂`. It sends the identity to `T₁ ⊕ T₂`, so by uniqueness of the functional
-calculus it is the functional calculus of `T₁ ⊕ T₂`. In particular the spectral projections of a
-block sum are the block sums of the spectral projections.
+The continuous functional calculus acts block by block:
+$`\operatorname{cfc}(f, T_1 \oplus T_2) = \operatorname{cfc}(f, T_1) \oplus \operatorname{cfc}(f, T_2)`
+for self-adjoint $`T_1` and $`T_2` and $`f` continuous on their spectra. The spectrum of
+$`T_1 \oplus T_2` is the union of the two spectra
+({name}`ContinuousLinearMap.spectrum_withLpProdMap`), so
+$`g \mapsto \operatorname{cfc}(g, T_1) \oplus \operatorname{cfc}(g, T_2)` is a continuous star
+algebra homomorphism on the continuous functions on the spectrum of $`T_1 \oplus T_2`. It sends the
+identity to $`T_1 \oplus T_2`, so by uniqueness of the functional calculus it is the functional
+calculus of $`T_1 \oplus T_2`. In particular the spectral projections of a block sum are the block
+sums of the spectral projections.
 
-The block sum `Γ = 1 ⊕ -1` is the grading of `H₁ ⊕ H₂`: a self-adjoint involution whose
-`±1`-eigenspaces are the two summands.
+The block sum $`\Gamma = 1 \oplus -1` is the grading of $`H_1 \oplus H_2`: a self-adjoint involution
+whose $`\pm1`-eigenspaces are the two summands.
 
 ## Main declarations
 
-* `ContinuousLinearMap.adjoint_withLpProdMap`: `(T₁ ⊕ T₂)† = T₁† ⊕ T₂†`.
-* `ContinuousLinearMap.withLpProdMapStarAlgHom`: the block sum as a star algebra homomorphism.
-* `ContinuousLinearMap.isSelfAdjoint_withLpProdMap_iff`: `T₁ ⊕ T₂` is self-adjoint exactly when
-  `T₁` and `T₂` are.
-* `ContinuousLinearMap.withLpProdMap_id_neg_mul_self`,
-  `ContinuousLinearMap.isSelfAdjoint_withLpProdMap_id_neg`: the grading `Γ = 1 ⊕ -1` of `H₁ ⊕ H₂`
-  is a self-adjoint involution.
-* `ContinuousLinearMap.eigenspace_withLpProdMap_id_neg_one`,
-  `ContinuousLinearMap.eigenspace_withLpProdMap_id_neg_neg_one`: the `±1`-eigenspaces of `Γ` are
-  the summands `H₁` and `H₂`.
-* `ContinuousLinearMap.cfc_withLpProdMap`: `cfc f (T₁ ⊕ T₂) = cfc f T₁ ⊕ cfc f T₂`.
+* {forward}`ContinuousLinearMap.adjoint_withLpProdMap`:
+  $`(T_1 \oplus T_2)^\dagger = T_1^\dagger \oplus T_2^\dagger`.
+* {forward}`ContinuousLinearMap.withLpProdMapStarAlgHom`: the block sum as a star algebra
+  homomorphism.
+* {forward}`ContinuousLinearMap.isSelfAdjoint_withLpProdMap_iff`: $`T_1 \oplus T_2` is self-adjoint
+  exactly when $`T_1` and $`T_2` are.
+* {forward}`ContinuousLinearMap.withLpProdMap_id_neg_mul_self`,
+  {forward}`ContinuousLinearMap.isSelfAdjoint_withLpProdMap_id_neg`: the grading
+  $`\Gamma = 1 \oplus -1` of $`H_1 \oplus H_2` is a self-adjoint involution.
+* {forward}`ContinuousLinearMap.eigenspace_withLpProdMap_id_neg_one`,
+  {forward}`ContinuousLinearMap.eigenspace_withLpProdMap_id_neg_neg_one`: the $`\pm1`-eigenspaces of
+  $`\Gamma` are the summands $`H_1` and $`H_2`.
+* {forward}`ContinuousLinearMap.cfc_withLpProdMap`:
+  $`\operatorname{cfc}(f, T_1 \oplus T_2) = \operatorname{cfc}(f, T_1) \oplus \operatorname{cfc}(f, T_2)`.
 -/
 
 public section
@@ -73,8 +82,8 @@ theorem star_withLpProdMap :
     star (T₁.withLpProdMap 2 T₂) = (star T₁).withLpProdMap 2 (star T₂) :=
   adjoint_withLpProdMap T₁ T₂
 
-/-- The orthogonal block sum `(T₁, T₂) ↦ T₁ ⊕ T₂` as a star algebra homomorphism from pairs of
-operators to operators on the Hilbert direct sum. -/
+/-- The orthogonal block sum $`(T_1, T_2) \mapsto T_1 \oplus T_2` as a star algebra homomorphism
+from pairs of operators to operators on the Hilbert direct sum. -/
 noncomputable def withLpProdMapStarAlgHom :
     (H₁ →L[𝕜] H₁) × (H₂ →L[𝕜] H₂) →⋆ₐ[𝕜] (WithLp 2 (H₁ × H₂) →L[𝕜] WithLp 2 (H₁ × H₂)) where
   toFun T := T.1.withLpProdMap 2 T.2
@@ -103,23 +112,25 @@ theorem isSelfAdjoint_withLpProdMap_iff :
   · ext y
     simpa using congrArg WithLp.snd (DFunLike.congr_fun h (toLp 2 (0, y)))
 
-/-! ### The grading `1 ⊕ -1` -/
+/-! ### The grading $`1 \oplus -1` -/
 
 omit [CompleteSpace H₁] [CompleteSpace H₂] in
-/-- The grading `Γ = 1 ⊕ -1` of `H₁ ⊕ H₂` is an involution: `Γ * Γ = 1`. -/
+/-- The grading $`\Gamma = 1 \oplus -1` of $`H_1 \oplus H_2` is an involution:
+$`\Gamma \cdot \Gamma = 1`. -/
 theorem withLpProdMap_id_neg_mul_self :
     (ContinuousLinearMap.id 𝕜 H₁).withLpProdMap 2 (-ContinuousLinearMap.id 𝕜 H₂) *
       (ContinuousLinearMap.id 𝕜 H₁).withLpProdMap 2 (-ContinuousLinearMap.id 𝕜 H₂) = 1 :=
   ext fun _ ↦ WithLp.ofLp_injective 2 (Prod.ext (by simp) (by simp))
 
-/-- The grading `Γ = 1 ⊕ -1` of `H₁ ⊕ H₂` is self-adjoint. -/
+/-- The grading $`\Gamma = 1 \oplus -1` of $`H_1 \oplus H_2` is self-adjoint. -/
 theorem isSelfAdjoint_withLpProdMap_id_neg :
     IsSelfAdjoint ((ContinuousLinearMap.id 𝕜 H₁).withLpProdMap 2 (-ContinuousLinearMap.id 𝕜 H₂)) :=
   (isSelfAdjoint_withLpProdMap_iff _ _).2
     ⟨IsSelfAdjoint.one _, (IsSelfAdjoint.one _).neg⟩
 
 omit [CompleteSpace H₁] [CompleteSpace H₂] in
-/-- The `1`-eigenspace of the grading `Γ = 1 ⊕ -1` of `H₁ ⊕ H₂` is the even summand `H₁`. -/
+/-- The $`1`-eigenspace of the grading $`\Gamma = 1 \oplus -1` of $`H_1 \oplus H_2` is the even
+summand {lean}`H₁`. -/
 theorem eigenspace_withLpProdMap_id_neg_one :
     Module.End.eigenspace ((ContinuousLinearMap.id 𝕜 H₁).withLpProdMap 2
         (-ContinuousLinearMap.id 𝕜 H₂) : Module.End 𝕜 (WithLp 2 (H₁ × H₂))) 1 =
@@ -136,7 +147,8 @@ theorem eigenspace_withLpProdMap_id_neg_one :
     exact WithLp.ofLp_injective 2 (Prod.ext (by simp) (by simp))
 
 omit [CompleteSpace H₁] [CompleteSpace H₂] in
-/-- The `-1`-eigenspace of the grading `Γ = 1 ⊕ -1` of `H₁ ⊕ H₂` is the odd summand `H₂`. -/
+/-- The $`-1`-eigenspace of the grading $`\Gamma = 1 \oplus -1` of $`H_1 \oplus H_2` is the odd
+summand {lean}`H₂`. -/
 theorem eigenspace_withLpProdMap_id_neg_neg_one :
     Module.End.eigenspace ((ContinuousLinearMap.id 𝕜 H₁).withLpProdMap 2
         (-ContinuousLinearMap.id 𝕜 H₂) : Module.End 𝕜 (WithLp 2 (H₁ × H₂))) (-1) =
@@ -160,9 +172,10 @@ variable [Algebra ℝ (H₁ →L[𝕜] H₁)] [Algebra ℝ (H₂ →L[𝕜] H₂
   [ContinuousFunctionalCalculus ℝ (H₂ →L[𝕜] H₂) IsSelfAdjoint]
   [ContinuousFunctionalCalculus ℝ (WithLp 2 (H₁ × H₂) →L[𝕜] WithLp 2 (H₁ × H₂)) IsSelfAdjoint]
 
-/-- **The continuous functional calculus of an orthogonal block sum acts block by block.** For
-self-adjoint `T₁` and `T₂` and `f` continuous on their spectra,
-`cfc f (T₁ ⊕ T₂) = cfc f T₁ ⊕ cfc f T₂`. -/
+/-- *The continuous functional calculus of an orthogonal block sum acts block by block.* For
+self-adjoint {lean}`T₁` and {lean}`T₂` and {lean}`f` continuous on their spectra,
+$`\operatorname{cfc}(f, T_1 \oplus T_2) = \operatorname{cfc}(f, T_1) \oplus \operatorname{cfc}(f, T_2)`.
+-/
 theorem cfc_withLpProdMap (f : ℝ → ℝ) (h₁ : IsSelfAdjoint T₁) (h₂ : IsSelfAdjoint T₂)
     (hf : ContinuousOn f (spectrum ℝ T₁ ∪ spectrum ℝ T₂)) :
     cfc f (T₁.withLpProdMap 2 T₂) = (cfc f T₁).withLpProdMap 2 (cfc f T₂) := by

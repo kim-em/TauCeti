@@ -39,7 +39,8 @@ frames of the span of $`e`.
 
 ## Main definitions
 
-* `ContinuousAlternatingMap.IsCalibratedFrame φ v`: $`v` is orthonormal and $`\varphi v = 1`.
+* {forward_lean}`ContinuousAlternatingMap.IsCalibratedFrame φ v`: $`v` is orthonormal
+  and $`\varphi v = 1`.
 
 ## Main results
 

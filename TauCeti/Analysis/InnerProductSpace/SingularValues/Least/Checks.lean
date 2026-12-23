@@ -8,21 +8,26 @@ module
 public import TauCeti.Analysis.InnerProductSpace.SingularValues.Least
 public import TauCeti.Analysis.InnerProductSpace.SingularValues.Planar
 
+set_option doc.verso true
+
 /-!
 # Checks for the minimal stretch
 
-Worked examples for `LinearMap.minimalStretch` on a real inner product plane with an orthonormal
-basis `e`, writing `toLin e e M` for the operator with matrix `M` in that basis:
+Worked examples for {name}`LinearMap.minimalStretch` on a real inner product plane with an
+orthonormal basis $`e`, writing $`\operatorname{toLin}(e, e, M)` for the operator with matrix $`M`
+in that basis:
 
-* `diag(3, 1/2)` has minimal stretch `1/2` and operator norm `3`; the minimal stretch is the
-  singular value at the last index `1`, while index `0` gives the norm and index `2` gives `0`;
-* the shear `[[1, 1], [0, 1]]` has minimal stretch `(√5 - 1) / 2`, although its columns both have
-  norm at least `1`, and operator norm `(√5 + 1) / 2`;
-* the zero map and the orthogonal projection `diag(1, 0)` have minimal stretch `0`, the projection
-  with operator norm `1`;
-* in dimension one, `ℓ(a • id) = ‖a • id‖ = |a|`;
-* the perturbation bound `|ℓ(A) - ℓ(B)| ≤ ‖A - B‖` is attained, with value `1/4`, for
-  `A = diag(3, 1/2)` and `B = diag(3, 3/4)`; and scaling by `-2`.
+* $`\operatorname{diag}(3, 1/2)` has minimal stretch $`1/2` and operator norm $`3`; the minimal
+  stretch is the singular value at the last index $`1`, while index $`0` gives the norm and index
+  $`2` gives $`0`;
+* the shear $`[[1, 1], [0, 1]]` has minimal stretch $`(\sqrt{5} - 1) / 2`, although its columns both
+  have norm at least $`1`, and operator norm $`(\sqrt{5} + 1) / 2`;
+* the zero map and the orthogonal projection $`\operatorname{diag}(1, 0)` have minimal stretch $`0`,
+  the projection with operator norm $`1`;
+* in dimension one, $`\mathcal{l}(a \cdot id) = \|a \cdot id\| = |a|`;
+* the perturbation bound $`|\mathcal{l}(A) - \mathcal{l}(B)| \le \|A - B\|` is attained, with value
+  $`1/4`, for $`A = \operatorname{diag}(3, 1/2)` and $`B = \operatorname{diag}(3, 3/4)`; and scaling
+  by $`-2`.
 -/
 
 public section

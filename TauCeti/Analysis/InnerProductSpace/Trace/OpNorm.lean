@@ -9,23 +9,28 @@ public import Mathlib.Analysis.InnerProductSpace.Trace
 public import TauCeti.Topology.Algebra.Module.Trace
 
 import Mathlib.LinearAlgebra.PID
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace of an operator on a finite-dimensional inner product space
 
-On a finite-dimensional inner product space `V` over `ℝ` or `ℂ`, the trace of a continuous
-endomorphism is bounded by the dimension times its operator norm:
-`‖tr T‖ ≤ dim V * ‖T‖` (`ContinuousLinearMap.norm_traceCLM_le`). Expanding the trace in an
-orthonormal basis `(bᵢ)` gives `tr T = ∑ᵢ ⟪bᵢ, T bᵢ⟫`, and each term is at most `‖T‖`. The same
-expansion bounds the trace of a linear map `A` with `‖A v‖ ≤ D ‖v‖` for all `v` by `dim V * D`
-(`LinearMap.norm_trace_le_of_forall_norm_apply_le`).
+On a finite-dimensional inner product space $`V` over $`\mathbb{R}` or $`\mathbb{C}`, the trace of a
+continuous endomorphism is bounded by the dimension times its operator norm:
+$`\|tr T\| \le \dim V \cdot \|T\|` ({forward}`ContinuousLinearMap.norm_traceCLM_le`). Expanding the
+trace in an orthonormal basis $`(b_i)` gives
+$`\operatorname{tr} T = \sum_i \langle b_i, T b_i \rangle`, and each term is at most $`\|T\|`. The
+same expansion bounds the trace of a linear map $`A` with $`\|A v\| \le D \|v\|` for all $`v` by
+$`\dim V \cdot D` ({forward}`LinearMap.norm_trace_le_of_forall_norm_apply_le`).
 
-This is the bound that controls a non-divergence-form operator `tr (A ∘ D²u)` by the operator
-norms of its coefficient field `A` and of the Hessian `D²u`.
+This is the bound that controls a non-divergence-form operator $`tr (A \circ D^2u)` by the operator
+norms of its coefficient field $`A` and of the Hessian $`D^2u`.
 
 Restricting to the range gives the sharper estimate
-`‖tr T‖ ≤ rank T * ‖T‖` (`ContinuousLinearMap.norm_traceCLM_le_finrank_range_mul`).
-It applies without self-adjointness or normality and controls traces of low-rank perturbations.
+$`\|tr T\| \le \operatorname{rank} T \cdot \|T\|`
+({forward}`ContinuousLinearMap.norm_traceCLM_le_finrank_range_mul`). It applies without
+self-adjointness or normality and controls traces of low-rank perturbations.
 -/
 
 public section
@@ -36,8 +41,8 @@ open scoped InnerProductSpace
 variable {𝕜 V : Type*} [RCLike 𝕜] [NormedAddCommGroup V] [InnerProductSpace 𝕜 V]
   [FiniteDimensional 𝕜 V]
 
-/-- If `‖A v‖ ≤ D ‖v‖` for every `v`, the trace of the linear map `A` is bounded by the dimension
-times `D`: `‖tr A‖ ≤ dim V * D`. -/
+/-- If $`\|A v\| \le D \|v\|` for every $`v`, the trace of the linear map {lean}`A` is bounded by
+the dimension times {lean}`D`: $`\|tr A\| \le \dim V \cdot D`. -/
 theorem LinearMap.norm_trace_le_of_forall_norm_apply_le (A : V →ₗ[𝕜] V) {D : ℝ}
     (hA : ∀ v, ‖A v‖ ≤ D * ‖v‖) : ‖trace 𝕜 V A‖ ≤ finrank 𝕜 V * D := by
   set b := stdOrthonormalBasis 𝕜 V
@@ -55,7 +60,7 @@ namespace ContinuousLinearMap
 open TauCeti
 
 /-- The trace of a continuous endomorphism of a finite-dimensional inner product space is bounded
-by the dimension times the operator norm: `‖tr T‖ ≤ dim V * ‖T‖`. -/
+by the dimension times the operator norm: $`\|tr T\| \le \dim V \cdot \|T\|`. -/
 theorem norm_traceCLM_le (T : V →L[𝕜] V) :
     ‖traceCLM 𝕜 V T‖ ≤ finrank 𝕜 V * ‖T‖ := by
   rw [traceCLM_apply]

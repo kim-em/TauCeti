@@ -10,17 +10,19 @@ public import Mathlib.MeasureTheory.OuterMeasure.AE
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import TauCeti.Analysis.InnerProductSpace.Projection.Basic
 
+set_option doc.verso true
+
 /-!
 # Null sets of a projection-valued measure
 
-A projection-valued measure `P` has a diagonal scalar measure `P.diag ξ` for each vector `ξ`.
-The filter `P.ae` records sets that are conull for *every* diagonal measure. A measurable set
-is null for this filter precisely when its spectral projection vanishes. Likewise, a vector is fixed
-by the spectral projection of a measurable set exactly when its diagonal measure does not charge
-the complement, and a subspace `U` contains a vector charged on `B` exactly when `P(B)` does not
-vanish on `U`.
-Consequently, vectors with mutually singular diagonal measures are spectrally orthogonal, and
-their diagonal measures add.
+A projection-valued measure $`P` has a diagonal scalar measure {name}`TauCeti.ProjValMeasure.diag`
+of $`P` at ξ for each vector $`\xi`. The filter {name}`TauCeti.ProjValMeasure.ae` of $`P` records
+sets that are conull for _every_ diagonal measure. A measurable set is null for this filter
+precisely when its spectral projection vanishes. Likewise, a vector is fixed by the spectral
+projection of a measurable set exactly when its diagonal measure does not charge the complement, and
+a subspace $`U` contains a vector charged on $`B` exactly when $`P(B)` does not vanish on $`U`.
+Consequently, vectors with mutually singular diagonal measures are spectrally orthogonal, and their
+diagonal measures add.
 
 The null measurable sets are closed under taking measurable subsets and countable unions.
 This is the shared almost-everywhere interface needed for the bounded Borel spectral integral.
@@ -30,8 +32,10 @@ This is the shared almost-everywhere interface needed for the bounded Borel spec
 The finite diagonal scalar measures and projection identities are from the maintained
 AIQ-Kitware DKPS formalization (Kitware, Inc.; Apache-2.0):
 https://github.com/AIQ-Kitware/aiq-dkps-formalization
-(`ForTauCeti/Analysis/InnerProductSpace/ProjValMeasure/Basic.lean`).
+([ForTauCeti/Analysis/InnerProductSpace/ProjValMeasure/Basic.lean][DKPS-Basic]).
 The filter packages those existing results with Mathlib's native almost-everywhere API.
+
+[DKPS-Basic]: https://github.com/AIQ-Kitware/aiq-dkps-formalization/blob/2e472691cc6b24b2351e47a39d6c57ec031242b3/ForTauCeti/Analysis/InnerProductSpace/ProjValMeasure/Basic.lean
 -/
 
 public section
@@ -121,8 +125,8 @@ private theorem proj_eq_proj_inter_add_proj_sdiff (P : ProjValMeasure X H) {A B 
     Set.inter_subset_right)]
   exact P.proj_congr (Set.inter_union_sdiff A B).symm hA _
 
-/-- **Two measurable sets have the same spectral projection exactly when they agree
-PVM-almost everywhere.** -/
+/-- *Two measurable sets have the same spectral projection exactly when they agree
+PVM-almost everywhere.* -/
 theorem proj_eq_proj_iff_ae_eq (P : ProjValMeasure X H) {A B : Set X}
     (hA : MeasurableSet A) (hB : MeasurableSet B) :
     P.proj A hA = P.proj B hB ↔ A =ᶠ[P.ae] B := by
@@ -155,14 +159,14 @@ theorem proj_eq_zero_of_subset (P : ProjValMeasure X H)
   intro ξ
   exact measure_mono_null hst ((P.proj_eq_zero_iff_forall_diag_apply_eq_zero t ht).1 h ξ)
 
-/-- The diagonal measure of `ξ` vanishes on a measurable set `B` iff the spectral projection of
-`B` kills `ξ`. -/
+/-- The diagonal measure of {lean}`ξ` vanishes on a measurable set {lean}`B` iff the spectral
+projection of {lean}`B` kills {lean}`ξ`. -/
 theorem diag_apply_eq_zero_iff (P : ProjValMeasure X H) {B : Set X} (hB : MeasurableSet B)
     (ξ : H) : P.diag ξ B = 0 ↔ P.proj B hB ξ = 0 := by
   rw [← P.enorm_sq_proj_apply _ hB, pow_eq_zero_iff two_ne_zero, eNorm_eq_zero]
 
-/-- Some vector of a subspace `U` is charged on `B` by its diagonal measure exactly when
-`P(B) Q ≠ 0` for the orthogonal projection `Q` onto `U`. -/
+/-- Some vector of a subspace {lean}`U` is charged on {lean}`B` by its diagonal measure exactly when
+$`P(B) Q \ne 0` for the orthogonal projection $`Q` onto {lean}`U`. -/
 theorem exists_mem_diag_pos_iff (P : ProjValMeasure X H) {U : Submodule ℂ H}
     [U.HasOrthogonalProjection] {B : Set X} (hB : MeasurableSet B) :
     (∃ f ∈ U, 0 < P.diag f B) ↔ P.proj B hB * U.starProjection ≠ 0 := by
@@ -222,15 +226,15 @@ theorem ae_diag_sum_eq_ae_of_dense_span {J : Type*} [Countable J]
   · exact iSup_le fun x =>
       (P.absolutelyContinuous_diag_sum_of_dense_span u htotal x).ae_le
 
-/-- A vector is fixed by the spectral projection of `B` iff its diagonal measure does not charge
-the complement of `B`. -/
+/-- A vector is fixed by the spectral projection of {lean}`B` iff its diagonal measure does not
+charge the complement of {lean}`B`. -/
 theorem proj_apply_eq_self_iff (P : ProjValMeasure X H) {B : Set X} (hB : MeasurableSet B)
     (ξ : H) : P.proj B hB ξ = ξ ↔ P.diag ξ Bᶜ = 0 := by
   rw [P.diag_apply_eq_zero_iff hB.compl, P.proj_compl, sub_apply, ContinuousLinearMap.id_apply,
     sub_eq_zero, eq_comm]
 
-/-- If the spectral projection of a measurable set `B` is nonzero, then `B` is charged by the
-diagonal measure of a vector carried by `B`. -/
+/-- If the spectral projection of a measurable set {lean}`B` is nonzero, then {lean}`B` is charged
+by the diagonal measure of a vector carried by {lean}`B`. -/
 theorem exists_diag_compl_eq_zero_and_ne_zero (P : ProjValMeasure X H) {B : Set X}
     (hB : MeasurableSet B) (h : P.proj B hB ≠ 0) :
     ∃ ξ : H, P.diag ξ Bᶜ = 0 ∧ P.diag ξ B ≠ 0 := by
@@ -240,8 +244,8 @@ theorem exists_diag_compl_eq_zero_and_ne_zero (P : ProjValMeasure X H) {B : Set 
   · rw [diag_proj, Measure.restrict_apply' hB, Set.compl_inter_self, measure_empty]
   · rwa [diag_proj, Measure.restrict_apply' hB, Set.inter_self]
 
-/-- If the diagonal measures of `ξ` and `η` are mutually singular, then `ξ` is orthogonal to
-`P(B) η` for every measurable `B`. -/
+/-- If the diagonal measures of {lean}`ξ` and {lean}`η` are mutually singular, then {lean}`ξ` is
+orthogonal to $`P(B) \eta` for every measurable {lean}`B`. -/
 theorem inner_proj_eq_zero_of_mutuallySingular (P : ProjValMeasure X H) {ξ η : H}
     (h : P.diag ξ ⟂ₘ P.diag η) (B : Set X) (hB : MeasurableSet B) :
     ⟪ξ, P.proj B hB η⟫_ℂ = 0 := by
@@ -262,8 +266,8 @@ theorem inner_proj_eq_zero_of_mutuallySingular (P : ProjValMeasure X H) {ξ η :
           Disjoint h.nullSetᶜ (B ∩ h.nullSet)),
         zero_apply, inner_zero_right]
 
-/-- **Spectral orthogonality of mutually singular vectors.** If the diagonal measures of `ξ` and
-`η` are mutually singular, the diagonal measure of `ξ + η` is their sum. -/
+/-- *Spectral orthogonality of mutually singular vectors.* If the diagonal measures of {lean}`ξ` and
+{lean}`η` are mutually singular, the diagonal measure of $`\xi + \eta` is their sum. -/
 theorem diag_add_of_mutuallySingular (P : ProjValMeasure X H) {ξ η : H}
     (h : P.diag ξ ⟂ₘ P.diag η) : P.diag (ξ + η) = P.diag ξ + P.diag η :=
   P.diag_add_of_forall_inner_proj_eq_zero (P.inner_proj_eq_zero_of_mutuallySingular h)

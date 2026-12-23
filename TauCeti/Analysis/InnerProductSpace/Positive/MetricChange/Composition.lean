@@ -6,23 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.InnerProductSpace.Positive.MetricChange.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition of metric-change transports
 
-For inner products `h` and `k` with strictly positive Riesz operators on a real Hilbert space,
-`h.metricChangeBetween k` is the canonical positive, `h`-self-adjoint isometry from `h` to `k`.
-It is constructed by expressing `k` in the `h`-orthonormal coordinates supplied by
-`h.metricChangeTransport`, applying the native inverse square root there, and conjugating back.
+For inner products $`h` and $`k` with strictly positive Riesz operators on a real Hilbert space,
+{forward}`ContinuousLinearMap.metricChangeBetween` applied to $`h` and $`k` is the canonical
+positive, $`h`-self-adjoint isometry from $`h` to $`k`. It is constructed by expressing $`k` in the
+$`h`-orthonormal coordinates supplied by {name}`ContinuousLinearMap.metricChangeTransport` of $`h`,
+applying the native inverse square root there, and conjugating back.
 
-The successive transport from the reference inner product to `h` and then to `k` need not be
-the direct transport to `k`. `metricChangeCompositionCorrection` constructs their explicit
-orthogonal discrepancy. `metricChangeBetween_mul_metricChangeTransport` gives the comparison,
-and `metricChangeCompositionCorrection_eq_iff` characterizes the correction uniquely.
-`Continuous.metricChangeCompositionCorrection` proves continuous dependence on both metrics.
+The successive transport from the reference inner product to $`h` and then to $`k` need not be the
+direct transport to $`k`. {forward}`ContinuousLinearMap.metricChangeCompositionCorrection`
+constructs their explicit orthogonal discrepancy.
+{forward (full := ContinuousLinearMap.metricChangeBetween_mul_metricChangeTransport)}`metricChangeBetween_mul_metricChangeTransport`
+gives the comparison, and
+{forward (full := ContinuousLinearMap.metricChangeCompositionCorrection_eq_iff)}`metricChangeCompositionCorrection_eq_iff`
+characterizes the correction uniquely. {forward}`Continuous.metricChangeCompositionCorrection`
+proves continuous dependence on both metrics.
 
-The construction uses `ContinuousLinearMap.metricChangeTransport` and its inverse square root
-identities. See R. Bhatia, *Positive Definite Matrices*, Princeton University Press, 2007,
+The construction uses {name}`ContinuousLinearMap.metricChangeTransport` and its inverse square root
+identities. See R. Bhatia, _Positive Definite Matrices_, Princeton University Press, 2007,
 Chapter 1, for positive square roots and congruences of inner products.
 -/
 
@@ -57,9 +64,9 @@ theorem isStrictlyPositive_bilinearComp_metricChangeTransport
   rw [heq, IsStrictlyPositive.iff_of_unital]
   exact ⟨conjugate_nonneg_of_nonneg hK.nonneg hT.nonneg, hT.isUnit.mul hK.isUnit |>.mul hT.isUnit⟩
 
-/-- The canonical metric transport from `h` to `k`, expressed on the original vector space.
-For positive metrics it is positive and self-adjoint with respect to `h` and preserves the
-inner products from `h` to `k`. -/
+/-- The canonical metric transport from {lean}`h` to {lean}`k`, expressed on the original vector
+space. For positive metrics it is positive and self-adjoint with respect to {lean}`h` and preserves
+the inner products from {lean}`h` to {lean}`k`. -/
 noncomputable def metricChangeBetween (h k : E →L[ℝ] E →L[ℝ] ℝ) : E →L[ℝ] E :=
   h.metricChangeTransport *
     (k.bilinearComp h.metricChangeTransport h.metricChangeTransport).metricChangeTransport *
@@ -71,8 +78,8 @@ theorem metricChangeBetween_def (h k : E →L[ℝ] E →L[ℝ] ℝ) :
       (k.bilinearComp h.metricChangeTransport h.metricChangeTransport).metricChangeTransport *
         CFC.sqrt h♯ := (rfl)
 
-/-- In `h`-orthonormal coordinates, transport from `h` to `k` is the inverse square root of
-the pulled-back metric. -/
+/-- In {lean}`h`-orthonormal coordinates, transport from {lean}`h` to {lean}`k` is the inverse
+square root of the pulled-back metric. -/
 theorem sqrt_mul_metricChangeBetween (h k : E →L[ℝ] E →L[ℝ] ℝ)
     (hH : IsStrictlyPositive h♯) :
     CFC.sqrt h♯ * h.metricChangeBetween k =
@@ -80,7 +87,7 @@ theorem sqrt_mul_metricChangeBetween (h k : E →L[ℝ] E →L[ℝ] ℝ)
         CFC.sqrt h♯ := by
   simp [metricChangeBetween_def, ← mul_assoc, sqrt_mul_metricChangeTransport hH]
 
-/-- Pointwise form of the transport equation in `h`-orthonormal coordinates. -/
+/-- Pointwise form of the transport equation in {lean}`h`-orthonormal coordinates. -/
 @[simp]
 theorem sqrt_apply_metricChangeBetween_apply (h k : E →L[ℝ] E →L[ℝ] ℝ)
     (hH : IsStrictlyPositive h♯) (x : E) :
@@ -101,8 +108,8 @@ theorem apply_metricChangeBetween_metricChangeBetween
   simpa only [metricChangeBetween_def, mul_apply_eq_comp, bilinearComp_apply,
     inner_sqrt_apply_sqrt_apply hH.nonneg] using heq
 
-/-- Transport from `h` to `k` is self-adjoint for `h`, not generally for the reference
-inner product. -/
+/-- Transport from {lean}`h` to {lean}`k` is self-adjoint for {lean}`h`, not generally for the
+reference inner product. -/
 theorem apply_metricChangeBetween_left_eq_right (h k : E →L[ℝ] E →L[ℝ] ℝ)
     (hH : IsStrictlyPositive h♯) (u v : E) :
     h (h.metricChangeBetween k u) v = h u (h.metricChangeBetween k v) := by
@@ -115,7 +122,7 @@ theorem apply_metricChangeBetween_left_eq_right (h k : E →L[ℝ] E →L[ℝ] �
     sqrt_apply_metricChangeBetween_apply h k hH]
   exact hT.inner_left_eq_inner_right _ _
 
-/-- Transport from `h` to `k` is strictly positive for `h`. -/
+/-- Transport from {lean}`h` to {lean}`k` is strictly positive for {lean}`h`. -/
 theorem apply_metricChangeBetween_pos (h k : E →L[ℝ] E →L[ℝ] ℝ)
     (hH : IsStrictlyPositive h♯) (hK : IsStrictlyPositive k♯) {x : E} (hx : x ≠ 0) :
     0 < h (h.metricChangeBetween k x) x := by
@@ -136,8 +143,8 @@ theorem apply_metricChangeBetween_pos (h k : E →L[ℝ] E →L[ℝ] ℝ)
   exact (inner_sqrt_apply_sqrt_apply_eq_inner hT.nonneg _ _).symm ▸
     real_inner_self_pos.mpr hne
 
-/-- The transport between metrics is the unique nonnegative `h`-self-adjoint isometry
-from `h` to `k`. Nonnegative, rather than strictly positive, suffices for uniqueness. -/
+/-- The transport between metrics is the unique nonnegative {lean}`h`-self-adjoint isometry
+from {lean}`h` to {lean}`k`. Nonnegative, rather than strictly positive, suffices for uniqueness. -/
 theorem metricChangeBetween_eq_iff (h k : E →L[ℝ] E →L[ℝ] ℝ)
     (hH : IsStrictlyPositive h♯) (hK : IsStrictlyPositive k♯) (S : E →L[ℝ] E) :
     h.metricChangeBetween k = S ↔
@@ -203,11 +210,10 @@ theorem metricChangeBetween_innerSL (k : E →L[ℝ] E →L[ℝ] ℝ) :
     simp
   simp [metricChangeBetween_def, hP]
 
-/-- The explicit orthogonal correction comparing successive metric changes through `h`
-with direct transport to `k`. Its operator is
-`CFC.sqrt k♯ * h.metricChangeTransport *
-(k.bilinearComp h.metricChangeTransport h.metricChangeTransport).metricChangeTransport`,
-where `k♯` is the Riesz operator of `k`. -/
+/-- The explicit orthogonal correction comparing successive metric changes through {lean}`h` with
+direct transport to {lean}`k`. Its operator is
+{lean}`CFC.sqrt k♯ * h.metricChangeTransport * (k.bilinearComp h.metricChangeTransport h.metricChangeTransport).metricChangeTransport`,
+where {lean}`k♯` is the Riesz operator of {lean}`k`. -/
 noncomputable def metricChangeCompositionCorrection
     (h k : E →L[ℝ] E →L[ℝ] ℝ) (hH : IsStrictlyPositive h♯)
     (hK : IsStrictlyPositive k♯) : E ≃ₗᵢ[ℝ] E :=
@@ -277,7 +283,7 @@ theorem metricChangeCompositionCorrection_symm_apply
     sqrt_apply_metricChangeTransport_apply hK]
 
 /-- Two successive canonical metric changes equal the explicit orthogonal correction,
-acting on the reference inner-product space, followed by the direct change to `k`. -/
+acting on the reference inner-product space, followed by the direct change to {lean}`k`. -/
 theorem metricChangeBetween_mul_metricChangeTransport
     (h k : E →L[ℝ] E →L[ℝ] ℝ) (hH : IsStrictlyPositive h♯)
     (hK : IsStrictlyPositive k♯) :

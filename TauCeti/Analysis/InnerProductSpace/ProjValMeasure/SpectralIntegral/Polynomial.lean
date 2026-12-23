@@ -9,19 +9,21 @@ public import TauCeti.Analysis.InnerProductSpace.ProjValMeasure.SpectralIntegral
 public import TauCeti.LinearAlgebra.LinearPMap.DomainPow
 public import TauCeti.MeasureTheory.Function.LpSeminorm.Polynomial
 
+set_option doc.verso true
+
 /-!
 # Polynomial spectral integrals on their full domains
 
-The domain of the `n`-fold iterate of a spectral integral is exactly the domain of the spectral
-integral of the `n`-th power of its symbol. A polynomial spectral integral has the domain indexed
+The domain of the $`n`-fold iterate of a spectral integral is exactly the domain of the spectral
+integral of the $`n`-th power of its symbol. A polynomial spectral integral has the domain indexed
 by its natural degree and acts there by the finite sum of its coefficient-weighted spectral
 powers. Zero coefficients impose no domain restrictions, and the zero polynomial is everywhere
 defined. The existing partial-map and spectral-integral carriers are used throughout.
 
 ## References
 
-* W. Rudin, *Functional Analysis*, second edition, Theorem 13.24.
-* K. Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Theorem 4.16.
+* W. Rudin, _Functional Analysis_, second edition, Theorem 13.24.
+* K. Schmüdgen, _Unbounded Self-adjoint Operators on Hilbert Space_, Theorem 4.16.
 -/
 
 public noncomputable section
@@ -43,7 +45,7 @@ theorem mem_spectralIntegral_polynomial_eval_domain_iff (P : ProjValMeasure X H)
   rw [P.mem_spectralIntegral_domain_iff_memLp, P.mem_spectralIntegral_domain_iff_memLp]
   exact hf.aestronglyMeasurable.memLp_polynomial_eval_iff_pow_natDegree p
 
-/-- The full domain of the `n`-fold iterate of a spectral integral is the highest spectral
+/-- The full domain of the {lean}`n`-fold iterate of a spectral integral is the highest spectral
 moment domain. This uses the actual recursive partial-map domain, not a chosen common core. -/
 theorem domainPow_spectralIntegral (P : ProjValMeasure X H) {f : X → ℂ}
     (hf : Measurable f) (n : ℕ) :
@@ -85,7 +87,7 @@ theorem mem_spectralIntegral_pow_domain_of_le (P : ProjValMeasure X H)
   exact (P.spectralIntegral f hf).domainPow_antitone hjn hx
 
 /-- A polynomial spectral integral has precisely the full iterate domain indexed by its
-natural degree. In particular a constant, including zero, has domain `⊤`. -/
+natural degree. In particular a constant, including zero, has domain {lean}`(⊤ : Submodule ℂ H)`. -/
 theorem spectralIntegral_polynomial_eval_domain (P : ProjValMeasure X H)
     {f : X → ℂ} (hf : Measurable f) (p : Polynomial ℂ) :
     (P.spectralIntegral (fun t ↦ p.eval (f t)) (p.continuous.measurable.comp hf)).domain =

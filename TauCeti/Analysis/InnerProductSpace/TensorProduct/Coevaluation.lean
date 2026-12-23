@@ -7,34 +7,39 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.TensorProduct
 import TauCeti.LinearAlgebra.Trace.Coevaluation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimension bounds from solutions of the zigzag equation
 
-Let `E` and `F` be inner product spaces, and let `c : 𝕜 →L[𝕜] E ⊗ F` and `e : F ⊗ E →L[𝕜] 𝕜`
-satisfy the zigzag equation. Writing `c 1 = ∑ xᵢ ⊗ yᵢ`, the zigzag equation says that the identity
-of `E` is the finite rank operator `x ↦ ∑ e (yᵢ ⊗ x) • xᵢ`, whose trace is `∑ e (yᵢ ⊗ xᵢ)`. Hence
-the Hilbert dimension of `E` is `e` applied to the flip of `c 1`
-(`LinearMap.finrank_eq_apply_comm_of_zigzag`). Since the flip is an isometry, the dimension of
-`E` is at most the product `‖c‖ ‖e‖` of the operator norms.
+Let $`E` and $`F` be inner product spaces, and let $`c`, a continuous $`\Bbbk`-linear map from
+$`\Bbbk` to $`E \otimes F`, and $`e`, a continuous $`\Bbbk`-linear map from $`F \otimes E` to
+$`\Bbbk`, satisfy the zigzag equation. Writing $`c(1) = \sum_i x_i \otimes y_i`, the zigzag equation
+says that the identity of $`E` is the finite rank operator
+$`x \mapsto \sum_i e(y_i \otimes x) \cdot x_i`, whose trace is $`\sum_i e(y_i \otimes x_i)`. Hence
+the Hilbert dimension of $`E` is $`e` applied to the flip of $`c(1)`
+({name}`LinearMap.finrank_eq_apply_comm_of_zigzag`). Since the flip is an isometry, the dimension of
+$`E` is at most the product $`\|c\| \|e\|` of the operator norms.
 
 ## Main statements
 
-* `ContinuousLinearMap.finrank_le_norm_mul_norm_of_zigzag`: the dimension bound for continuous
-  linear maps satisfying the zigzag equation.
+* {forward}`ContinuousLinearMap.finrank_le_norm_mul_norm_of_zigzag`: the dimension bound for
+  continuous linear maps satisfying the zigzag equation.
 
 ## References
 
-* R. Longo and J. E. Roberts, *A theory of dimension*, K-Theory 11 (1997), 103–159, §3.
+* R. Longo and J. E. Roberts, _A theory of dimension_, K-Theory 11 (1997), 103–159, §3.
 -/
 
 public section
 
 open TensorProduct Module
 
-/-- The Hilbert dimension of an inner product space `E` is at most `‖c‖ ‖e‖` when
-`c : 𝕜 →L[𝕜] E ⊗ F` and `e : F ⊗ E →L[𝕜] 𝕜` satisfy the zigzag equation
-`(E ◁ e) ∘ α ∘ (c ▷ E) = ρ⁻¹ ∘ λ`. -/
+/-- The Hilbert dimension of an inner product space {lean}`E` is at most $`\|c\| \|e\|` when
+{lean}`c : 𝕜 →L[𝕜] E ⊗ F` and {lean}`e : F ⊗ E →L[𝕜] 𝕜` satisfy the zigzag equation
+$`(E \triangleleft e) \circ \alpha \circ (c \triangleright E) = \rho^{-1} \circ \lambda`. -/
 theorem ContinuousLinearMap.finrank_le_norm_mul_norm_of_zigzag {𝕜 E F : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
     (c : 𝕜 →L[𝕜] E ⊗[𝕜] F) (e : F ⊗[𝕜] E →L[𝕜] 𝕜)

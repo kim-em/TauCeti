@@ -9,6 +9,8 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import TauCeti.Analysis.Convex.FiniteMean
 import TauCeti.Analysis.InnerProductSpace.Projection.Basic
 
+set_option doc.verso true
+
 /-!
 # Orthogonal projection onto the constant vectors
 
@@ -39,7 +41,8 @@ theorem starProjection_span_const (x : EuclideanSpace 𝕜 ι) :
   rw [Submodule.starProjection_singleton, inner_const_one_left]
   simp [finiteMean_eq_inv_smul_sum, EuclideanSpace.norm_sq_eq, div_eq_mul_inv, mul_comm]
 
-/-- The orthogonal complement of the constant vectors has dimension `card ι - 1`. -/
+/-- The orthogonal complement of the constant vectors has dimension
+$`\operatorname{card} \iota - 1`. -/
 theorem finrank_orthogonal_span_const :
     Module.finrank 𝕜 (𝕜 ∙ (WithLp.toLp 2 (fun _ ↦ 1) : EuclideanSpace 𝕜 ι))ᗮ =
       Fintype.card ι - 1 := by

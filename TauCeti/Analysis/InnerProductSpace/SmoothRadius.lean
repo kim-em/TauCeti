@@ -9,22 +9,25 @@ public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import TauCeti.Analysis.Calculus.FDeriv.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A smooth approximation to distance from a point
 
-On a real inner product space the radius `√(ε² + ‖x - a‖²)` is smooth for nonzero `ε`.
-Its Fréchet derivative has operator norm strictly less than one. The smoothness, derivative and
-bounds specialize the regularized-distance API `TauCeti.contDiff_sqrt_add_norm_sub_sq`,
-`TauCeti.hasFDerivAt_sqrt_add_norm_sub_sq` and `TauCeti.norm_fderiv_sqrt_add_norm_sub_sq_lt_one`
-at `b = ε ^ 2`.
-The regularization is useful in smooth cutoffs for propagation cones.
+On a real inner product space the radius $`\sqrt{\varepsilon^2 + \|x - a\|^2}` is smooth for nonzero
+$`\varepsilon`. Its Fréchet derivative has operator norm strictly less than one. The smoothness,
+derivative and bounds specialize the regularized-distance API
+{name}`TauCeti.contDiff_sqrt_add_norm_sub_sq`, {name}`TauCeti.hasFDerivAt_sqrt_add_norm_sub_sq` and
+{name}`TauCeti.norm_fderiv_sqrt_add_norm_sub_sq_lt_one` at $`b = \varepsilon^2`. The regularization
+is useful in smooth cutoffs for propagation cones.
 
-A smooth radius may also be asked to agree with the norm exactly far out, rather than
-approximately: for `1 ≤ b` there is a smooth function `G ≥ 1` on a real inner product space equal
-to `1` on the closed ball of radius `b` and to `‖x‖` outside the ball of radius `b + 1`
-(`TauCeti.exists_contDiff_one_le_eq_norm`). Such functions are the radial weights of weighted
-function spaces on exteriors of balls.
+A smooth radius may also be asked to agree with the norm exactly far out, rather than approximately:
+for $`1 \le b` there is a smooth function $`G \ge 1` on a real inner product space equal to $`1` on
+the closed ball of radius $`b` and to $`\|x\|` outside the ball of radius $`b + 1`
+({forward}`TauCeti.exists_contDiff_one_le_eq_norm`). Such functions are the radial weights of
+weighted function spaces on exteriors of balls.
 -/
 
 public section
@@ -35,7 +38,7 @@ namespace TauCeti
 
 variable {E : Type*} [SeminormedAddCommGroup E]
 
-/-- Distance to `a` with a squared regularization parameter added under the square root. -/
+/-- Distance to {lean}`a` with a squared regularization parameter added under the square root. -/
 noncomputable def smoothRadius (ε : ℝ) (a x : E) : ℝ :=
   √(ε ^ 2 + ‖x - a‖ ^ 2)
 
@@ -102,9 +105,9 @@ theorem norm_fderiv_smoothRadius_lt_one {ε : ℝ} (hε : ε ≠ 0) (a x : F) :
   rw [funext (smoothRadius_def ε a)]
   exact norm_fderiv_sqrt_add_norm_sub_sq_lt_one (sq_pos_of_ne_zero hε) a x
 
-/-- **A smooth radius equal to the norm far out.** For `1 ≤ b` there is a smooth function `G ≥ 1`
-on a real inner product space that equals `1` on the closed ball of radius `b` and equals `‖x‖`
-outside the open ball of radius `b + 1`. -/
+/-- *A smooth radius equal to the norm far out.* For $`1 \le b` there is a smooth function
+$`G \ge 1` on a real inner product space that equals $`1` on the closed ball of radius {lean}`b` and
+equals $`\|x\|` outside the open ball of radius $`b + 1`. -/
 theorem exists_contDiff_one_le_eq_norm {b : ℝ} (hb : 1 ≤ b) :
     ∃ G : F → ℝ, ContDiff ℝ ∞ G ∧ (∀ x, 1 ≤ G x) ∧ (∀ x, ‖x‖ ≤ b → G x = 1) ∧
       ∀ x, b + 1 ≤ ‖x‖ → G x = ‖x‖ := by

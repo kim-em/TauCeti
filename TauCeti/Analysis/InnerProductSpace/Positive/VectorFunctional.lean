@@ -7,28 +7,32 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Positive
 
+set_option doc.verso true
+
 /-!
 # Vector functionals as positive linear maps
 
-On a real or complex inner product space `E`, pairing an operator against a fixed vector `ξ : E`
-defines the functional `T ↦ ⟪ξ, T ξ⟫_𝕜`. Because a positive operator is symmetric with nonnegative
-quadratic form in the Loewner partial order, this pairing is a `PositiveLinearMap` both on
-algebraic endomorphisms `E →ₗ[𝕜] E` and on bounded operators `E →L[𝕜] E`, without assuming that
-`E` is complete or finite-dimensional.
+On a real or complex inner product space $`E`, pairing an operator against a fixed vector $`\xi : E`
+defines the functional $`T \mapsto \langle \xi, T(\xi) \rangle_{\Bbbk}`. Because a positive operator
+is symmetric with nonnegative quadratic form in the Loewner partial order, this pairing is a
+{name}`PositiveLinearMap` both on algebraic endomorphisms $`\Bbbk`-linear maps from $`E` to $`E` and
+on bounded operators continuous $`\Bbbk`-linear maps from $`E` to $`E`, without assuming that $`E`
+is complete or finite-dimensional.
 
-Evaluating at the identity gives `(‖ξ‖ ^ 2 : 𝕜)`, so a unit vector `‖ξ‖ = 1` determines a
-normalized positive functional (a vector state when `E` is a complex Hilbert space).
+Evaluating at the identity gives $`(\|\xi\|^2 : \mathbb{k})`, so a unit vector $`\|\xi\| = 1`
+determines a normalized positive functional (a vector state when $`E` is a complex Hilbert space).
 
 ## Main definitions
 
-* `LinearMap.innerPositiveLinearMap 𝕜 ξ`: the positive linear functional `T ↦ ⟪ξ, T ξ⟫_𝕜` on
-  `E →ₗ[𝕜] E`.
-* `ContinuousLinearMap.innerPositiveLinearMap 𝕜 ξ`: the positive linear functional `T ↦ ⟪ξ, T ξ⟫_𝕜`
-  on `E →L[𝕜] E`.
+* {forward}`LinearMap.innerPositiveLinearMap` applied to 𝕜 and ξ: the positive linear functional
+  $`T \mapsto \langle \xi, T(\xi) \rangle_{\Bbbk}` on $`\Bbbk`-linear maps from $`E` to $`E`.
+* {forward}`ContinuousLinearMap.innerPositiveLinearMap` applied to 𝕜 and ξ: the positive linear
+  functional $`T \mapsto \langle \xi, T(\xi) \rangle_{\Bbbk}` on continuous $`\Bbbk`-linear maps
+  from $`E` to $`E`.
 
 ## References
 
-* G. J. Murphy, *C⋆-Algebras and Operator Theory*, §3.3.
+* G. J. Murphy, _C⋆-Algebras and Operator Theory_, §3.3.
 -/
 
 public section
@@ -40,8 +44,8 @@ namespace LinearMap
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
 variable (𝕜) in
-/-- The vector functional `T ↦ ⟪ξ, T ξ⟫_𝕜` on `E →ₗ[𝕜] E` as a positive linear map for the
-Loewner order. -/
+/-- The vector functional $`T \mapsto \langle \xi, T(\xi) \rangle_{\Bbbk}` on {lean}`E →ₗ[𝕜] E` as a
+positive linear map for the Loewner order. -/
 def innerPositiveLinearMap (ξ : E) : (E →ₗ[𝕜] E) →ₚ[𝕜] 𝕜 :=
   PositiveLinearMap.mk₀
     { toFun T := ⟪ξ, T ξ⟫_𝕜
@@ -71,9 +75,9 @@ namespace ContinuousLinearMap
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
 variable (𝕜) in
-/-- The vector functional `T ↦ ⟪ξ, T ξ⟫_𝕜` on bounded operators `E →L[𝕜] E` as a positive linear
-map for the Loewner order. When `E` is a complex Hilbert space and `‖ξ‖ = 1`, this is the vector
-state associated with `ξ`. -/
+/-- The vector functional $`T \mapsto \langle \xi, T(\xi) \rangle_{\Bbbk}` on bounded operators
+{lean}`E →L[𝕜] E` as a positive linear map for the Loewner order. When {lean}`E` is a complex
+Hilbert space and $`\|\xi\| = 1`, this is the vector state associated with {lean}`ξ`. -/
 def innerPositiveLinearMap (ξ : E) : (E →L[𝕜] E) →ₚ[𝕜] 𝕜 :=
   PositiveLinearMap.mk₀
     { toFun T := ⟪ξ, T ξ⟫_𝕜
@@ -96,7 +100,7 @@ theorem innerPositiveLinearMap_zero_vector :
   ext T
   simp
 
-/-- The vector functional at `ξ` is bounded by `‖ξ‖ ^ 2` in operator norm. -/
+/-- The vector functional at {lean}`ξ` is bounded by $`\|\xi\|^2` in operator norm. -/
 theorem norm_innerPositiveLinearMap_apply_le (ξ : E) (T : E →L[𝕜] E) :
     ‖innerPositiveLinearMap 𝕜 ξ T‖ ≤ ‖ξ‖ ^ 2 * ‖T‖ := by
   calc ‖⟪ξ, T ξ⟫_𝕜‖ ≤ ‖ξ‖ * ‖T ξ‖ := norm_inner_le_norm ξ (T ξ)

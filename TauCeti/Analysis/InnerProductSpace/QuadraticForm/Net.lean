@@ -8,16 +8,18 @@ module
 public import TauCeti.Analysis.InnerProductSpace.QuadraticForm.OpNorm
 public import Mathlib.Topology.MetricSpace.Cover
 
+set_option doc.verso true
+
 /-!
 # Quadratic-form bounds from sphere nets
 
-A bound for the quadratic form of a symmetric operator on an `η`-net of the unit sphere controls
-its operator norm, with loss `(1 - 2η)⁻¹`.
+A bound for the quadratic form of a symmetric operator on an $`\eta`-net of the unit sphere controls
+its operator norm, with loss $`(1 - 2\eta)^{-1}`.
 
 ## References
 
-* R. Vershynin, *High-Dimensional Probability*, 2018, Lemma 4.4.1 and Exercise 4.4.3.
-* T. Tao, *Topics in Random Matrix Theory*, §2.3.
+* R. Vershynin, _High-Dimensional Probability_, 2018, Lemma 4.4.1 and Exercise 4.4.3.
+* T. Tao, _Topics in Random Matrix Theory_, §2.3.
 -/
 
 public section
@@ -26,8 +28,8 @@ open Metric RCLike
 
 namespace ContinuousLinearMap
 
-/-- The quadratic form of a continuous linear map changes by at most `2η ‖T‖` between vectors
-in the closed unit ball that are within `η` of each other. -/
+/-- The quadratic form of a continuous linear map changes by at most $`2\eta \|T\|` between vectors
+in the closed unit ball that are within {lean}`η` of each other. -/
 theorem norm_inner_map_self_sub_le {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E]
     [InnerProductSpace 𝕜 E] (T : E →L[𝕜] E) {η : ℝ} {x y : E}
     (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) (hxy : ‖x - y‖ ≤ η) :
@@ -53,7 +55,7 @@ theorem norm_inner_map_self_sub_le {𝕜 E : Type*} [RCLike 𝕜] [NormedAddComm
       gcongr
     _ = 2 * η * ‖T‖ := by ring
 
-/-- A bound on the real part of a symmetric operator's quadratic form on an `η`-cover of the
+/-- A bound on the real part of a symmetric operator's quadratic form on an {lean}`η`-cover of the
 unit sphere bounds its operator norm. The cover points may lie anywhere in the closed unit ball.
 -/
 theorem norm_le_of_isSymmetric_of_abs_re_inner_map_self_le_of_isCover

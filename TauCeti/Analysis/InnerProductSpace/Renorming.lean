@@ -7,17 +7,21 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.Variational.EnergySpace
 import TauCeti.Analysis.Normed.Module.Dual.Separable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A coercive form gives an equivalent inner product
 
-Let `B` be a bounded bilinear form on a real normed space `V`. If `B` is coercive,
-`C ‖v‖² ≤ B v v` for some `C > 0`, then its symmetric part `(B x y + B y x) / 2` is a
-coercive Hermitian form (`IsCoercive.coerciveHermitianForm`). It is an inner product on `V`, and the
-norm it defines is equivalent to the given one, so `V` is linearly homeomorphic to its energy space
-(`TauCeti.CoerciveHermitianForm.toEnergySpace`). If `V` is a separable Banach space, the energy
-space is a separable Hilbert space (`IsCoercive.exists_hilbert_continuousLinearEquiv`), so the dual
-of `V` is separable (`IsCoercive.separableSpace_strongDual`).
+Let $`B` be a bounded bilinear form on a real normed space $`V`. If $`B` is coercive,
+$`C \|v\|^2 \le B(v, v)` for some $`C > 0`, then its symmetric part $`(B(x, y) + B(y, x)) / 2` is a
+coercive Hermitian form ({forward}`IsCoercive.coerciveHermitianForm`). It is an inner product on
+$`V`, and the norm it defines is equivalent to the given one, so $`V` is linearly homeomorphic to
+its energy space ({name}`TauCeti.CoerciveHermitianForm.toEnergySpace`). If $`V` is a separable
+Banach space, the energy space is a separable Hilbert space
+({forward}`IsCoercive.exists_hilbert_continuousLinearEquiv`), so the dual of $`V` is separable
+({forward}`IsCoercive.separableSpace_strongDual`).
 
 Sobolev spaces are often given an equivalent norm that does not come from an inner product, for
 example when their derivatives are measured in operator norm. This result lets theorems about
@@ -25,7 +29,7 @@ Hilbert spaces apply to them.
 
 ## References
 
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, §5.3, where
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_, §5.3, where
   the equivalent inner product appears in the symmetric case of the Lax–Milgram theorem.
 -/
 
@@ -35,10 +39,10 @@ open TauCeti TopologicalSpace
 
 universe u
 
-/-- The symmetric part `(B x y + B y x) / 2` of a coercive bounded bilinear form `B` on a real
-normed space, as a coercive Hermitian form. Its energy space is an inner product space, and
-`hB.coerciveHermitianForm.toEnergySpace` is a linear homeomorphism from `V` onto it. If `B` is
-symmetric, the inner product corresponds to `B` itself. -/
+/-- The symmetric part $`(B(x, y) + B(y, x)) / 2` of a coercive bounded bilinear form {lean}`B` on a
+real normed space, as a coercive Hermitian form. Its energy space is an inner product space, and
+{lean}`hB.coerciveHermitianForm.toEnergySpace` is a linear homeomorphism from {lean}`V` onto it. If
+{lean}`B` is symmetric, the inner product corresponds to {lean}`B` itself. -/
 noncomputable def IsCoercive.coerciveHermitianForm {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] {B : V →L[ℝ] V →L[ℝ] ℝ} (hB : IsCoercive B) : CoerciveHermitianForm ℝ V where
   form := ((2⁻¹ : ℝ) • (B + B.flip) : V →L[ℝ] V →L[ℝ] ℝ)
@@ -48,7 +52,7 @@ noncomputable def IsCoercive.coerciveHermitianForm {V : Type*} [NormedAddCommGro
     refine ⟨C, hC, fun x ↦ ?_⟩
     simpa [← two_mul, pow_two, mul_assoc] using hB x
 
-/-- The form of `hB.coerciveHermitianForm` is the symmetric part of `B`. -/
+/-- The form of {lean}`hB.coerciveHermitianForm` is the symmetric part of {lean}`B`. -/
 @[simp]
 theorem IsCoercive.coerciveHermitianForm_form_apply {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] {B : V →L[ℝ] V →L[ℝ] ℝ} (hB : IsCoercive B) (x y : V) :

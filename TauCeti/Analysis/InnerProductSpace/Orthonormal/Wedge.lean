@@ -12,41 +12,48 @@ import TauCeti.Analysis.InnerProductSpace.Orthonormal.Family
 import TauCeti.LinearAlgebra.ExteriorPower.Basis
 import TauCeti.LinearAlgebra.Matrix.OrthogonalGroup.Basic
 import TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comass of wedge products with a one-form
 
 On a real inner product space the operator norm of a real alternating form is its comass, the
 supremum of its absolute values on orthonormal frames
-(`ContinuousAlternatingMap.opNorm_le_iff_le_orthonormal`). For forms of arbitrary degrees the
+({name}`ContinuousAlternatingMap.opNorm_le_iff_le_orthonormal`). For forms of arbitrary degrees the
 comass of a wedge product is only bounded by a binomial multiple of the product of the comasses
-(`ContinuousAlternatingMap.norm_wedge_le`). When the first factor is a one-form `α` the binomial
-coefficient is not needed: `‖α ∧ ψ‖ ≤ ‖α‖ ‖ψ‖`.
+({name}`ContinuousAlternatingMap.norm_wedge_le`). When the first factor is a one-form $`\alpha` the
+binomial coefficient is not needed: $`\|\alpha \land \psi\| \le \|\alpha\| \|\psi\|`.
 
-To see this on an orthonormal frame `w`, reflect the frame within its span so that `α` vanishes
-on all of its vectors but the first. A Householder reflection of the coefficient vector
-`(α(w₀), …, α(wₗ))` onto a multiple of the first basis vector does this
-(`TauCeti.exists_mem_orthogonalGroup_mulVec_eq_smul_single`). The change of frame multiplies the
-value of an alternating form by the determinant `±1` of the reflection, and on the new frame the
-determinant expansion of `α ∧ ψ` along `α` has the single term `α(w₀) ψ(w₁, …, wₗ)`.
+To see this on an orthonormal frame $`w`, reflect the frame within its span so that $`\alpha`
+vanishes on all of its vectors but the first. A Householder reflection of the coefficient vector
+$`(\alpha(w_0), \ldots, \alpha(w_l))` onto a multiple of the first basis vector does this
+({name}`TauCeti.exists_mem_orthogonalGroup_mulVec_eq_smul_single`). The change of frame multiplies
+the value of an alternating form by the determinant $`\pm1` of the reflection, and on the new frame
+the determinant expansion of $`\alpha \land \psi` along $`\alpha` has the single term
+$`\alpha(w_0) \psi(w_1, \ldots, w_l)`.
 
-With the power rule `ι_v (ω ^ (m + 1)) = (m + 1) • (ι_v ω ∧ ω ^ m)` for a two-form `ω`, this
-bounds the comass of the wedge powers of every real two-form: `‖ω ^ m‖ ≤ m! ‖ω‖ ^ m`. For a
-two-form of comass at most one, such as the Kähler form of an orthogonal complex structure, the
-normalized power `ω ^ m / m!` therefore has comass at most one; this is the Wirtinger inequality.
+With the power rule $`\iota_v (\omega^{m + 1}) = (m + 1) \cdot (\iota_v \omega \land \omega^m)` for
+a two-form $`\omega`, this bounds the comass of the wedge powers of every real two-form:
+$`\|\omega^m\| \le m! \|\omega\|^m`. For a two-form of comass at most one, such as the Kähler form
+of an orthogonal complex structure, the normalized power $`\omega^m / m!` therefore has comass at
+most one; this is the Wirtinger inequality.
 
 ## Main results
 
-* `ContinuousAlternatingMap.norm_wedge_le_norm_mul_norm`: `‖α ∧ ψ‖ ≤ ‖α‖ ‖ψ‖` for a one-form `α`.
-* `ContinuousAlternatingMap.norm_wedgePow_succ_le`: `‖ω ^ (m + 1)‖ ≤ (m + 1) ‖ω‖ ‖ω ^ m‖` for a
-  two-form `ω`.
-* `ContinuousAlternatingMap.norm_wedgePow_le`: `‖ω ^ m‖ ≤ m! ‖ω‖ ^ m` for a two-form `ω`.
+* {forward}`ContinuousAlternatingMap.norm_wedge_le_norm_mul_norm`:
+  $`\|\alpha \land \psi\| \le \|\alpha\| \|\psi\|` for a one-form $`\alpha`.
+* {forward}`ContinuousAlternatingMap.norm_wedgePow_succ_le`:
+  $`\|\omega^{m + 1}\| \le (m + 1) \|\omega\| \|\omega^m\|` for a two-form $`\omega`.
+* {forward}`ContinuousAlternatingMap.norm_wedgePow_le`: $`\|\omega^m\| \le m! \|\omega\|^m` for a
+  two-form $`\omega`.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §1.8.1 (comass of products with a covector) and §1.8.2
+* H. Federer, _Geometric Measure Theory_, §1.8.1 (comass of products with a covector) and §1.8.2
   (the Wirtinger inequality).
-* R. Harvey and H. B. Lawson, *Calibrated geometries*, Acta Math. **148** (1982), 47–157,
+* R. Harvey and H. B. Lawson, _Calibrated geometries_, Acta Math. *148* (1982), 47–157,
   §II.6.
 -/
 
@@ -58,7 +65,8 @@ open Matrix
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {l : ℕ}
 
-/-- **The comass of a wedge with a one-form**: `‖α ∧ ψ‖ ≤ ‖α‖ ‖ψ‖`, with no binomial factor. -/
+/-- *The comass of a wedge with a one-form*: $`\|\alpha \land \psi\| \le \|\alpha\| \|\psi\|`, with
+no binomial factor. -/
 theorem norm_wedge_le_norm_mul_norm (α : E [⋀^Fin 1]→L[ℝ] ℝ) (ψ : E [⋀^Fin l]→L[ℝ] ℝ) :
     ‖α.wedge ψ‖ ≤ ‖α‖ * ‖ψ‖ := by
   classical
@@ -98,8 +106,8 @@ theorem norm_wedge_le_norm_mul_norm (α : E [⋀^Fin 1]→L[ℝ] ℝ) (ψ : E [�
     _ = ‖α ![w 0]‖ * ‖ψ (Fin.tail w)‖ := by rw [hval, norm_mul]
     _ ≤ ‖α‖ * ‖ψ‖ := mul_le_mul hα hψ (norm_nonneg _) (norm_nonneg _)
 
-/-- **One step of the Wirtinger bound**: `‖ω ^ (m + 1)‖ ≤ (m + 1) ‖ω‖ ‖ω ^ m‖` for a real
-two-form `ω`. -/
+/-- *One step of the Wirtinger bound*: $`\|\omega^{m + 1}\| \le (m + 1) \|\omega\| \|\omega^m\|` for
+a real two-form {lean}`ω`. -/
 theorem norm_wedgePow_succ_le (ω : E [⋀^Fin 2]→L[ℝ] ℝ) (m : ℕ) :
     ‖ω.wedgePow (m + 1)‖ ≤ (m + 1) * ‖ω‖ * ‖ω.wedgePow m‖ := by
   refine opNorm_le_bound _ (by positivity) fun v ↦ ?_
@@ -124,8 +132,8 @@ theorem norm_wedgePow_succ_le (ω : E [⋀^Fin 2]→L[ℝ] ℝ) (m : ℕ) :
         exact (curryLeft ω).le_opNorm u
     _ = (m + 1) * ‖ω‖ * ‖ω.wedgePow m‖ * (‖u‖ * ∏ i, ‖w i‖) := by ring
 
-/-- **The Wirtinger bound for two-forms**: the `m`-th wedge power of a real two-form `ω` on a real
-inner product space has comass `‖ω ^ m‖ ≤ m! ‖ω‖ ^ m`. -/
+/-- *The Wirtinger bound for two-forms*: the {lean}`m`-th wedge power of a real two-form {lean}`ω`
+on a real inner product space has comass $`\|\omega^m\| \le m! \|\omega\|^m`. -/
 theorem norm_wedgePow_le (ω : E [⋀^Fin 2]→L[ℝ] ℝ) (m : ℕ) :
     ‖ω.wedgePow m‖ ≤ m.factorial * ‖ω‖ ^ m := by
   induction m with

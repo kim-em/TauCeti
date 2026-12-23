@@ -12,37 +12,44 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 public import Mathlib.Analysis.Normed.Module.Normalize
 public import Mathlib.Analysis.SpecialFunctions.Artanh
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conformal maps of Hersch's balancing lemma
 
 Adapted from Giada Franz's local formalization of Hersch's balancing lemma.
 
-For a point `a` of the open unit ball of a real inner product space `E`, Hersch's map is
+For a point $`a` of the open unit ball of a real inner product space $`E`, Hersch's map is
 
-`T_a(x) = (√(1 - ‖a‖²) x + (⟪a, x⟫ / (1 + √(1 - ‖a‖²)) + 1) a) / (1 + ⟪a, x⟫)`.
+$`T_a(x) = \frac{\sqrt{1 - \|a\|^2}\, x + \left(\frac{\langle a, x \rangle}{1 + \sqrt{1 - \|a\|^2}} + 1\right) a}{1 + \langle a, x \rangle}`.
 
-It maps the unit sphere to itself, `T₀` is the identity and `T_a` has inverse `T_(-a)`; it is the
-conformal transformation of the sphere fixing `±a / ‖a‖` that is conjugate, under stereographic
-projection from `-a / ‖a‖`, to the dilation by `√((1 - ‖a‖) / (1 + ‖a‖))`. As `a` tends to a
-point `v` of the unit sphere, `T_a(x)` tends to `v` for every `x ≠ -v` of the sphere: the formula
-at `‖v‖ = 1` gives `T_v(x) = v` whenever `⟪v, x⟫ ≠ -1`, and the map is jointly continuous where
-`⟪a, x⟫ ≠ -1`.
+It maps the unit sphere to itself, $`T_0` is the identity and $`T_a` has inverse $`T_{-a}`; it is
+the conformal transformation of the sphere fixing $`\pm a / \|a\|` that is conjugate, under
+stereographic projection from $`-a / \|a\|`, to the dilation by $`\sqrt{(1 - \|a\|) / (1 + \|a\|)}`.
+As $`a` tends to a point $`v` of the unit sphere, $`T_a(x)` tends to $`v` for every $`x \ne -v` of
+the sphere: the formula at $`\|v\| = 1` gives $`T_v(x) = v` whenever $`\langle v, x \rangle \ne -1`,
+and the map is jointly continuous where $`\langle a, x \rangle \ne -1`.
 
 ## Main definitions and results
 
-* `TauCeti.herschMap`: the map `T_a`, as a map of the ambient space.
-* `TauCeti.herschMap_tanh_smul`: interior Hersch maps are sphere boosts, with parameter `tanh t`.
-* `TauCeti.norm_herschMap`: `T_a` maps the unit sphere to itself.
-* `TauCeti.herschMap_neg_herschMap`: `T_(-a) ∘ T_a = id` where `⟪a, x⟫ ≠ -1`.
-* `TauCeti.herschMap_of_norm_eq_one`: `T_v(x) = v` for `‖v‖ = 1` and `⟪v, x⟫ ≠ -1`.
-* `TauCeti.continuousAt_herschMap`, `TauCeti.contDiffAt_herschMap`: joint continuity where
-  `⟪a, x⟫ ≠ -1`, and smoothness when moreover `‖a‖ < 1`.
-* `TauCeti.tendsto_herschMap`: `T_a(x) → v` as `a → v`, for unit vectors `v` and `x ≠ -v`.
+* {forward}`TauCeti.herschMap`: the map $`T_a`, as a map of the ambient space.
+* {forward}`TauCeti.herschMap_tanh_smul`: interior Hersch maps are sphere boosts, with parameter
+  $`\operatorname{tanh}(t)`.
+* {forward}`TauCeti.norm_herschMap`: $`T_a` maps the unit sphere to itself.
+* {forward}`TauCeti.herschMap_neg_herschMap`: $`T_{-a} \circ T_a = id` where
+  $`\langle a, x \rangle \ne -1`.
+* {forward}`TauCeti.herschMap_of_norm_eq_one`: $`T_v(x) = v` for $`\|v\| = 1` and
+  $`\langle v, x \rangle \ne -1`.
+* {forward}`TauCeti.continuousAt_herschMap`, {forward}`TauCeti.contDiffAt_herschMap`: joint
+  continuity where $`\langle a, x \rangle \ne -1`, and smoothness when moreover $`\|a\| < 1`.
+* {forward}`TauCeti.tendsto_herschMap`: $`T_a(x) \to v` as $`a \to v`, for unit vectors $`v` and
+  $`x \ne -v`.
 
 ## References
 
-* J. Hersch, *Quatre propriétés isopérimétriques de membranes sphériques homogènes*,
+* J. Hersch, _Quatre propriétés isopérimétriques de membranes sphériques homogènes_,
   C. R. Acad. Sci. Paris Sér. A-B 270 (1970), A1645–A1648.
 * P. C. Yang and S.-T. Yau, *Eigenvalues of the Laplacian of compact Riemann surfaces and
   minimal submanifolds*, Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) 7 (1980), 55–63, p. 59.
@@ -56,8 +63,9 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- **Hersch's conformal map** `T_a` of the unit sphere, as a map of the ambient space:
-`T_a(x) = (√(1 - ‖a‖²) x + (⟪a, x⟫ / (1 + √(1 - ‖a‖²)) + 1) a) / (1 + ⟪a, x⟫)`. -/
+/-- *Hersch's conformal map* $`T_a` of the unit sphere, as a map of the ambient space:
+$`T_a(x) = \frac{\sqrt{1 - \|a\|^2}\, x + \left(\frac{\langle a, x \rangle}{1 + \sqrt{1 - \|a\|^2}} + 1\right) a}{1 + \langle a, x \rangle}`.
+-/
 noncomputable def herschMap (a x : E) : E :=
   (1 + ⟪a, x⟫)⁻¹ • (√(1 - ‖a‖ ^ 2) • x + (⟪a, x⟫ / (1 + √(1 - ‖a‖ ^ 2)) + 1) • a)
 
@@ -98,7 +106,7 @@ theorem herschMap_eq_sphereBoost_normalize {a : E} (ha : ‖a‖ < 1) (ha0 : a �
   rw [← herschMap_tanh_smul (NormedSpace.norm_normalize ha0),
     Real.tanh_artanh ⟨by linarith [norm_nonneg a], ha⟩, NormedSpace.norm_smul_normalize]
 
-/-- At a point `v` of the unit sphere, `T_v(x) = v` whenever `⟪v, x⟫ ≠ -1`. -/
+/-- At a point {lean}`v` of the unit sphere, $`T_v(x) = v` whenever {lean}`⟪v, x⟫ ≠ -1`. -/
 theorem herschMap_of_norm_eq_one {v x : E} (hv : ‖v‖ = 1) (h : ⟪v, x⟫ ≠ -1) :
     herschMap v x = v := by
   have hD : 1 + ⟪v, x⟫ ≠ 0 := fun h' ↦ h (by linarith)
@@ -106,7 +114,7 @@ theorem herschMap_of_norm_eq_one {v x : E} (hv : ‖v‖ = 1) (h : ⟪v, x⟫ �
   simp only [one_pow, sub_self, Real.sqrt_zero, zero_smul, zero_add, add_zero, div_one]
   rw [smul_smul, add_comm ⟪v, x⟫ 1, inv_mul_cancel₀ hD, one_smul]
 
-/-- `T_a` maps the unit sphere to itself. -/
+/-- $`T_a` maps the unit sphere to itself. -/
 theorem norm_herschMap {a x : E} (ha : ‖a‖ ≤ 1) (hx : ‖x‖ = 1) (h : ⟪a, x⟫ ≠ -1) :
     ‖herschMap a x‖ = 1 := by
   rcases ha.lt_or_eq with ha | ha
@@ -116,26 +124,26 @@ theorem norm_herschMap {a x : E} (ha : ‖a‖ ≤ 1) (hx : ‖x‖ = 1) (h : �
       exact norm_sphereBoost (NormedSpace.norm_normalize ha0) hx (Real.artanh ‖a‖)
   · rw [herschMap_of_norm_eq_one ha h, ha]
 
-/-- For `x ⊥ a`, `T_a(x) = √(1 - ‖a‖²) x + a`. -/
+/-- For $`x \bot a`, $`T_a(x) = \sqrt{1 - \|a\|^2}\, x + a`. -/
 theorem herschMap_of_inner_eq_zero {a x : E} (h : ⟪a, x⟫ = 0) :
     herschMap a x = √(1 - ‖a‖ ^ 2) • x + a := by
   rw [herschMap_def, h]
   simp
 
-/-- For a unit `x ⊥ a` with `‖a‖ ≤ 1`, `√(1 - ‖a‖²) x + a` is a unit vector. -/
+/-- For a unit $`x \bot a` with $`\|a\| \le 1`, $`\sqrt{1 - \|a\|^2}\, x + a` is a unit vector. -/
 theorem norm_sqrt_smul_add_of_inner_eq_zero {a x : E} (ha : ‖a‖ ≤ 1) (hx : ‖x‖ = 1)
     (h : ⟪a, x⟫ = 0) : ‖√(1 - ‖a‖ ^ 2) • x + a‖ = 1 := by
   rw [← herschMap_of_inner_eq_zero h]
   exact norm_herschMap ha hx (by rw [h]; norm_num)
 
-/-- For `x ⊥ a`, `⟪-a, T_a(x)⟫ = -‖a‖²`. -/
+/-- For $`x \bot a`, $`\langle -a, T_a(x) \rangle = -\|a\|^2`. -/
 theorem inner_neg_herschMap_of_inner_eq_zero {a x : E} (h : ⟪a, x⟫ = 0) :
     ⟪-a, herschMap a x⟫ = -‖a‖ ^ 2 := by
   rw [herschMap_of_inner_eq_zero h, inner_neg_left, inner_add_right, real_inner_smul_right, h,
     real_inner_self_eq_norm_sq]
   ring
 
-/-- `T_(-a)` inverts `T_a` at every `x` with `⟪a, x⟫ ≠ -1`, for `‖a‖ < 1`. -/
+/-- $`T_{-a}` inverts $`T_a` at every {lean}`x` with {lean}`⟪a, x⟫ ≠ -1`, for $`\|a\| < 1`. -/
 theorem herschMap_neg_herschMap {a x : E} (ha : ‖a‖ < 1) (h : ⟪a, x⟫ ≠ -1) :
     herschMap (-a) (herschMap a x) = x := by
   set s := √(1 - ‖a‖ ^ 2) with hs_def
@@ -159,7 +167,7 @@ theorem herschMap_neg_herschMap {a x : E} (ha : ‖a‖ < 1) (h : ⟪a, x⟫ ≠
   match_scalars <;> field_simp [hs2]
   ring
 
-/-- `T_a(x)` is jointly continuous in `(a, x)` where `⟪a, x⟫ ≠ -1`. -/
+/-- $`T_a(x)` is jointly continuous in $`(a, x)` where {lean}`⟪a, x⟫ ≠ -1`. -/
 theorem continuousAt_herschMap {a x : E} (h : ⟪a, x⟫ ≠ -1) :
     ContinuousAt (fun p : E × E ↦ herschMap p.1 p.2) (a, x) := by
   have hD : 1 + ⟪a, x⟫ ≠ 0 := fun h' ↦ h (by linarith)
@@ -172,8 +180,8 @@ theorem continuousAt_herschMap {a x : E} (h : ⟪a, x⟫ ≠ -1) :
       (hs1 _)).add continuousAt_const |>.smul continuousAt_fst))
   exact (continuousAt_const.add (ContinuousAt.inner continuousAt_fst continuousAt_snd)).inv₀ hD
 
-/-- `T_a(x)` is smooth in `(a, x)` where `‖a‖ < 1` and `⟪a, x⟫ ≠ -1`; in particular it is smooth
-across `a = 0`. -/
+/-- $`T_a(x)` is smooth in $`(a, x)` where $`\|a\| < 1` and {lean}`⟪a, x⟫ ≠ -1`; in particular it is
+smooth across $`a = 0`. -/
 theorem contDiffAt_herschMap {n : WithTop ℕ∞} {a x : E} (ha : ‖a‖ < 1) (h : ⟪a, x⟫ ≠ -1) :
     ContDiffAt ℝ n (fun p : E × E ↦ herschMap p.1 p.2) (a, x) := by
   have hD : 1 + ⟪a, x⟫ ≠ 0 := fun h' ↦ h (by linarith)
@@ -187,37 +195,37 @@ theorem contDiffAt_herschMap {n : WithTop ℕ∞} {a x : E} (ha : ‖a‖ < 1) (
       contDiffAt_const).smul contDiffAt_fst))
   exact (contDiffAt_const.add (ContDiffAt.inner ℝ contDiffAt_fst contDiffAt_snd)).inv hD
 
-/-- `T_a(x)` is continuous in `a` where `⟪a, x⟫ ≠ -1`. -/
+/-- $`T_a(x)` is continuous in {lean}`a` where {lean}`⟪a, x⟫ ≠ -1`. -/
 theorem continuousAt_herschMap_left {a x : E} (h : ⟪a, x⟫ ≠ -1) :
     ContinuousAt (fun b ↦ herschMap b x) a :=
   (continuousAt_herschMap h).comp (x := a) (f := fun b : E ↦ (b, x)) (by fun_prop)
 
-/-- As `a → v`, a point of the unit sphere, `T_a(x) → v` for every `x` with `⟪v, x⟫ ≠ -1`, in
-particular for every unit vector `x ≠ -v`. -/
+/-- As $`a \to v`, a point of the unit sphere, $`T_a(x) \to v` for every {lean}`x` with
+{lean}`⟪v, x⟫ ≠ -1`, in particular for every unit vector $`x \ne -v`. -/
 theorem tendsto_herschMap {v x : E} (hv : ‖v‖ = 1) (h : ⟪v, x⟫ ≠ -1) :
     Tendsto (fun a ↦ herschMap a x) (𝓝 v) (𝓝 v) := by
   have := (continuousAt_herschMap_left h).tendsto
   rwa [herschMap_of_norm_eq_one hv h] at this
 
-/-- Where `⟪a, x⟫ = -1` the formula divides by zero, and `T_a(x) = 0`. -/
+/-- Where {lean}`⟪a, x⟫ = -1` the formula divides by zero, and $`T_a(x) = 0`. -/
 theorem herschMap_of_inner_eq_neg_one {a x : E} (h : ⟪a, x⟫ = -1) : herschMap a x = 0 := by
   rw [herschMap, h]
   simp
 
-/-- `‖T_a(x)‖ ≤ 1` for `‖a‖ ≤ 1` and every unit vector `x`. -/
+/-- $`\|T_a(x)\| \le 1` for $`\|a\| \le 1` and every unit vector {lean}`x`. -/
 theorem norm_herschMap_le_one {a x : E} (ha : ‖a‖ ≤ 1) (hx : ‖x‖ = 1) :
     ‖herschMap a x‖ ≤ 1 := by
   by_cases h : ⟪a, x⟫ = -1
   · simp [herschMap_of_inner_eq_neg_one h]
   · exact (norm_herschMap ha hx h).le
 
-/-- For `‖a‖ < 1`, `T_a` maps the unit sphere to itself. -/
+/-- For $`\|a\| < 1`, $`T_a` maps the unit sphere to itself. -/
 theorem herschMap_mem_sphere {a x : E} (ha : ‖a‖ < 1) (hx : x ∈ sphere (0 : E) 1) :
     herschMap a x ∈ sphere (0 : E) 1 := by
   rw [mem_sphere_zero_iff_norm] at hx ⊢
   exact norm_herschMap ha.le hx (inner_ne_neg_one ha hx.le)
 
-/-- For `‖a‖ < 1`, Hersch's map is continuous on the unit sphere. -/
+/-- For $`\|a\| < 1`, Hersch's map is continuous on the unit sphere. -/
 @[fun_prop]
 theorem continuous_herschMap_sphere {a : E} (ha : ‖a‖ < 1) :
     Continuous fun x : sphere (0 : E) 1 ↦ herschMap a x := by
@@ -226,7 +234,7 @@ theorem continuous_herschMap_sphere {a : E} (ha : ‖a‖ < 1) :
     (inner_ne_neg_one ha (mem_sphere_zero_iff_norm.1 x.property).le)).comp
     (f := fun y : sphere (0 : E) 1 ↦ (a, (y : E))) (by fun_prop)
 
-/-- For `‖a‖ < 1`, `T_a` is a homeomorphism of the unit sphere, with inverse `T_(-a)`. -/
+/-- For $`\|a\| < 1`, $`T_a` is a homeomorphism of the unit sphere, with inverse $`T_{-a}`. -/
 noncomputable def herschHomeomorph {a : E} (ha : ‖a‖ < 1) :
     sphere (0 : E) 1 ≃ₜ sphere (0 : E) 1 :=
   have ha' : ‖-a‖ < 1 := by rwa [norm_neg]
@@ -264,7 +272,7 @@ theorem herschHomeomorph_symm {a : E} (ha : ‖a‖ < 1) :
   -- Both forward maps are defined by the same ambient Hersch map at the negative parameter.
   rfl
 
-/-- `T_(ρu)` fixes `u`. -/
+/-- $`T_{\rho u}` fixes {lean}`u`. -/
 theorem herschMap_smul_self {u : E} {ρ : ℝ} (hu : ‖u‖ = 1) (hρ0 : -1 < ρ) (hρ1 : ρ ≤ 1) :
     herschMap (ρ • u) u = u := by
   rcases hρ1.lt_or_eq with hρ1 | rfl
@@ -285,7 +293,7 @@ theorem herschHomeomorph_eq_id_of_finrank_eq_one (hE : Module.finrank ℝ E = 1)
   have hs : |s| < 1 := by simpa only [norm_smul, hx, mul_one, Real.norm_eq_abs] using ha
   exact herschMap_smul_self hx (abs_lt.mp hs).1 (abs_lt.mp hs).2.le
 
-/-- `T_(ρu)` fixes `-u`, for `ρ < 1`. -/
+/-- $`T_{\rho u}` fixes $`-u`, for $`\rho < 1`. -/
 theorem herschMap_smul_neg_self {u : E} {ρ : ℝ} (hu : ‖u‖ = 1) (hρ0 : -1 ≤ ρ) (hρ1 : ρ < 1) :
     herschMap (ρ • u) (-u) = -u := by
   simpa using herschMap_smul_self (u := -u) (ρ := -ρ) (by rwa [norm_neg])

@@ -9,28 +9,34 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.InnerProductSpace.Spectrum
 import TauCeti.Analysis.Normed.Operator.Basic
 import TauCeti.Analysis.Normed.Operator.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetrization of a smoother
 
-For a bounded operator `T` on a Hilbert space, a forward correction has error operator
-`1 - T`. A forward correction followed by its adjoint correction has error operator
-`(1 - T)† * (1 - T)`. The symmetrized correction is therefore `T + T† - T† * T`.
+For a bounded operator $`T` on a Hilbert space, a forward correction has error operator $`1 - T`. A
+forward correction followed by its adjoint correction has error operator
+$`(1 - T)^{\dagger} (1 - T)`. The symmetrized correction is therefore
+$`T + T^{\dagger} - T^{\dagger} T`.
 
 The factorization of its complementary operator relates the quadratic form of the symmetrized
-correction to the decrease in squared error norm under a forward correction. This is the
-algebraic identity used in the convergence theory of two-level subspace correction. In finite
-dimension, strict contraction of the forward error operator is equivalent to positive
-definiteness of the symmetrized correction.
-The bound `ContinuousLinearMap.mul_norm_sq_le_re_inner_symmetrized` holds on any Hilbert space,
-bounding the real quadratic form below by `(1 - ‖1 - T‖ ^ 2) * ‖x‖ ^ 2`.
+correction to the decrease in squared error norm under a forward correction. This is the algebraic
+identity used in the convergence theory of two-level subspace correction. In finite dimension,
+strict contraction of the forward error operator is equivalent to positive definiteness of the
+symmetrized correction. The bound {forward}`ContinuousLinearMap.mul_norm_sq_le_re_inner_symmetrized`
+holds on any Hilbert space, bounding the real quadratic form below by
+$`(1 - \|1 - T\|^2) \cdot \|x\|^2`.
 
 ## References
 
-* J. Xu, L. Zikatanov, *Algebraic multigrid methods*, Acta Numerica 26 (2017), 591–721,
+* J. Xu, L. Zikatanov, _Algebraic multigrid methods_, Acta Numerica 26 (2017), 591–721,
   Theorem 4.1(a) and equations (4.5)–(4.7), p. 610.
 * B. Braams, [lean-NASC](https://github.com/bjbraams/lean-NASC), commit 609a366,
-  `NASC/Multilevel.lean` (prior formalization of the related two-level identity).
+  [NASC/Multilevel.lean][Multilevel] (prior formalization of the related two-level identity).
+
+[Multilevel]: https://github.com/bjbraams/lean-NASC/blob/609a3666274affdcb167952718103215fe94431e/NASC/Multilevel.lean
 -/
 
 public section
@@ -42,7 +48,7 @@ namespace ContinuousLinearMap
 variable {𝕜 V : Type*} [RCLike 𝕜] [NormedAddCommGroup V] [InnerProductSpace 𝕜 V]
   [CompleteSpace V]
 
-/-- The symmetrized smoother `T + T† - T† * T` on a Hilbert space. -/
+/-- The symmetrized smoother $`T + T^{\dagger} - T^{\dagger} T` on a Hilbert space. -/
 noncomputable def symmetrized (T : V →L[𝕜] V) : V →L[𝕜] V :=
   T + adjoint T - adjoint T * T
 

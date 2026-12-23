@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Dual
 
+set_option doc.verso true
+
 /-!
 # Representing a pairing on a finite-dimensional subspace
 
@@ -16,8 +18,8 @@ test space precisely when the pairing vanishes on the orthogonal complement. It 
 precisely when every nonzero test vector in the subspace pairs nontrivially with some source vector.
 
 This is the linear-algebra step of representing a diagonal period by a form of fixed level,
-as in `New.Data.exists_isFlatRestriction_range_eq_top` in
-[`New/Determinant/AuxiliaryForms/FirstPath.lean` of lsernau/grh-lean][source].
+as in the source's lemma that a flat restriction exists with range equal to the whole space in
+[the determinant auxiliary-forms file FirstPath.lean of lsernau/grh-lean][source].
 
 [source]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/FirstPath.lean
 -/
@@ -32,8 +34,9 @@ namespace Submodule
 variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [AddCommGroup F] [Module 𝕜 F] (W : Submodule 𝕜 E) [FiniteDimensional 𝕜 W]
 
-/-- The linear map representing a pairing with the test space `E` on the finite-dimensional
-subspace `W`. The pairing is conjugate-linear in its source variable and linear in the test. -/
+/-- The linear map representing a pairing with the test space {lean}`E` on the finite-dimensional
+subspace {lean}`W`. The pairing is conjugate-linear in its source variable and linear in the test.
+-/
 noncomputable def rieszRestrict (B : F →ₗ⋆[𝕜] E →ₗ[𝕜] 𝕜) : F →ₗ[𝕜] W := by
   letI : CompleteSpace W := FiniteDimensional.completeSpace 𝕜 W
   exact (toDual 𝕜 W).symm.toLinearEquiv.toLinearMap.comp
@@ -46,8 +49,8 @@ noncomputable def rieszRestrict (B : F →ₗ⋆[𝕜] E →ₗ[𝕜] 𝕜) : F 
   rw [← Submodule.coe_inner]
   simp [rieszRestrict]
 
-/-- A map into `W` is the Riesz restriction exactly when its inner products on `W` agree with
-those of the pairing. -/
+/-- A map into {lean}`W` is the Riesz restriction exactly when its inner products on {lean}`W` agree
+with those of the pairing. -/
 theorem eq_rieszRestrict_iff (B : F →ₗ⋆[𝕜] E →ₗ[𝕜] 𝕜) (R : F →ₗ[𝕜] W) :
     R = W.rieszRestrict B ↔ ∀ (v : F) (w : W), ⟪(R v : E), (w : E)⟫_𝕜 = B v w := by
   refine ⟨fun h v w ↦ h.symm ▸ W.inner_rieszRestrict_left B v w,
@@ -55,7 +58,7 @@ theorem eq_rieszRestrict_iff (B : F →ₗ⋆[𝕜] E →ₗ[𝕜] 𝕜) (R : F 
   simp only [Submodule.coe_inner, h, inner_rieszRestrict_left]
 
 /-- The same representative works for all ambient tests if and only if the pairing with this
-source vector vanishes on the orthogonal complement of `W`. -/
+source vector vanishes on the orthogonal complement of {lean}`W`. -/
 theorem forall_inner_rieszRestrict_left_eq_iff (B : F →ₗ⋆[𝕜] E →ₗ[𝕜] 𝕜) (v : F) :
     (∀ y : E, ⟪(W.rieszRestrict B v : E), y⟫_𝕜 = B v y) ↔ ∀ y ∈ Wᗮ, B v y = 0 := by
   let : CompleteSpace W := FiniteDimensional.completeSpace 𝕜 W
@@ -69,7 +72,7 @@ theorem forall_inner_rieszRestrict_left_eq_iff (B : F →ₗ⋆[𝕜] E →ₗ[�
     rw [hproj, ← W.inner_orthogonalProjectionOnto_eq_of_mem_left (W.rieszRestrict B v) y,
       Submodule.coe_inner, inner_rieszRestrict_left, starProjection_apply]
 
-/-- The Riesz restriction is surjective if and only if each vector of `W` pairing to zero with
+/-- The Riesz restriction is surjective if and only if each vector of {lean}`W` pairing to zero with
 every source vector is zero. No finite-dimensionality or norm on the source is needed. -/
 theorem rieszRestrict_surjective_iff (B : F →ₗ⋆[𝕜] E →ₗ[𝕜] 𝕜) :
     Function.Surjective (W.rieszRestrict B) ↔ ∀ w : W, (∀ v, B v w = 0) → w = 0 := by

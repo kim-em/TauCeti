@@ -10,26 +10,29 @@ public import Mathlib.Analysis.InnerProductSpace.Positive
 public import Mathlib.Algebra.Algebra.StrictPositivity
 public import Mathlib.Analysis.Calculus.FDeriv.Mul
 public import Mathlib.Topology.Algebra.Module.Equiv.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive Sylvester equations and the derivative of squaring
 
-For a strictly positive operator `A` and a nonnegative operator `B` on finite-dimensional
-inner product spaces, the equation `A X + X B = C` has a unique solution. We package its
-Sylvester operator as `ContinuousLinearMap.positiveSylvesterEquiv`, whose inverse solves
-the equation, using the existing operator `A.sylvester (-B)`. No eigenbasis choices enter
-this equivalence.
+For a strictly positive operator $`A` and a nonnegative operator $`B` on finite-dimensional inner
+product spaces, the equation $`AX + XB = C` has a unique solution. We package its Sylvester operator
+as {forward}`ContinuousLinearMap.positiveSylvesterEquiv`, whose inverse solves the equation, using
+the existing operator {name}`ContinuousLinearMap.sylvester` of $`A` and $`-B`. No eigenbasis choices
+enter this equivalence.
 
-When `B = A`, the solution commutes with taking adjoints, and hence restricts to an
+When $`B = A`, the solution commutes with taking adjoints, and hence restricts to an
 isomorphism on self-adjoint operators. This is the linear equation obtained by
-differentiating `S² = H`: the derivative of squaring at `S` sends `K` to `S K + K S`.
-Its invertibility at positive `S` is the linear input to the inverse-function argument
+differentiating $`S^2 = H`: the derivative of squaring at $`S` sends $`K` to $`SK + KS`.
+Its invertibility at positive $`S` is the linear input to the inverse-function argument
 for smooth dependence of positive square roots. This file proves that input, not
 smoothness of the square-root map itself.
 
 ## References
 
-* R. Bhatia, *Positive Definite Matrices*, Princeton University Press (2007).
+* R. Bhatia, _Positive Definite Matrices_, Princeton University Press (2007).
 -/
 
 public section
@@ -72,8 +75,8 @@ theorem disjoint_restrictedPointSpectrum_neg_of_isStrictlyPositive [CompleteSpac
 
 variable [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 F]
 
-/-- The positive Sylvester operator `X ↦ A X + X B` as a continuous linear equivalence.
-Only `A` needs to be strictly positive; `B` may have a kernel. -/
+/-- The positive Sylvester operator $`X \mapsto A X + X B` as a continuous linear equivalence.
+Only {lean}`A` needs to be strictly positive; {lean}`B` may have a kernel. -/
 def positiveSylvesterEquiv (hA : IsStrictlyPositive A) (hB : 0 ≤ B) :
     (F →L[𝕜] E) ≃L[𝕜] (F →L[𝕜] E) :=
   letI := FiniteDimensional.completeSpace 𝕜 E
@@ -86,7 +89,7 @@ def positiveSylvesterEquiv (hA : IsStrictlyPositive A) (hB : 0 ≤ B) :
   .ofBijective (A.sylvester (-B)) (LinearMap.ker_eq_bot.mpr h.injective)
     (LinearMap.range_eq_top.mpr h.surjective)
 
-/-- The positive Sylvester equivalence sends `X` to `A X + X B`. -/
+/-- The positive Sylvester equivalence sends {lean}`X` to $`AX + XB`. -/
 @[simp]
 theorem positiveSylvesterEquiv_apply (hA : IsStrictlyPositive A) (hB : 0 ≤ B)
     (X : F →L[𝕜] E) :
@@ -102,7 +105,7 @@ theorem comp_positiveSylvesterEquiv_symm_add (hA : IsStrictlyPositive A) (hB : 0
   simpa only [positiveSylvesterEquiv_apply] using
     (positiveSylvesterEquiv hA hB).apply_symm_apply C
 
-/-- The inverse equivalence recovers `X` from `A X + X B`. -/
+/-- The inverse equivalence recovers {lean}`X` from $`AX + XB`. -/
 @[simp]
 theorem positiveSylvesterEquiv_symm_comp_add_comp (hA : IsStrictlyPositive A) (hB : 0 ≤ B)
     (X : F →L[𝕜] E) :
@@ -119,7 +122,7 @@ section Adjoint
 
 variable [CompleteSpace E]
 
-/-- For the equation `A X + X A = C`, solving commutes with taking adjoints. -/
+/-- For the equation $`AX + XA = C`, solving commutes with taking adjoints. -/
 @[simp]
 theorem adjoint_positiveSylvesterEquiv_symm (hA : IsStrictlyPositive A) (C : E →L[𝕜] E) :
     adjoint ((positiveSylvesterEquiv hA hA.nonneg).symm C) =
@@ -129,7 +132,7 @@ theorem adjoint_positiveSylvesterEquiv_symm (hA : IsStrictlyPositive A) (C : E �
   simpa only [map_add, adjoint_comp,
     ((nonneg_iff_isPositive.mp hA.nonneg).isSelfAdjoint).adjoint_eq, add_comm] using h
 
-/-- The solution of `A X + X A = C` is self-adjoint exactly when `C` is self-adjoint. -/
+/-- The solution of $`AX + XA = C` is self-adjoint exactly when {lean}`C` is self-adjoint. -/
 @[simp]
 theorem isSelfAdjoint_positiveSylvesterEquiv_symm_iff (hA : IsStrictlyPositive A)
     (C : E →L[𝕜] E) :
@@ -160,7 +163,7 @@ def positiveSylvesterSelfAdjointEquiv (hA : IsStrictlyPositive A) :
         (isSelfAdjoint_positiveSylvesterEquiv_symm_iff hA C).mpr hC,
         (positiveSylvesterEquiv hA hA.nonneg).apply_symm_apply C⟩)
 
-/-- The self-adjoint restriction has the same formula `X ↦ A X + X A`. -/
+/-- The self-adjoint restriction has the same formula $`X \mapsto A X + X A`. -/
 @[simp]
 theorem coe_positiveSylvesterSelfAdjointEquiv_apply (hA : IsStrictlyPositive A)
     (X : selfAdjoint.submodule ℝ (E →L[𝕜] E)) :

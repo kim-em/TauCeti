@@ -9,15 +9,19 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 import Mathlib.Analysis.InnerProductSpace.Spectrum
 import TauCeti.Analysis.InnerProductSpace.BilinearForm.End
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal orthonormal bases for real quadratic forms
 
-Every quadratic form `Q` on a finite-dimensional real inner product space `W` of dimension `m`
-admits an orthonormal basis `(b₀, …, bₘ₋₁)` of `W` that is orthogonal for the polar bilinear form
-`QuadraticMap.associated Q` (`QuadraticMap.exists_orthonormalBasis_isOrthoᵢ_associated`), obtained
-from the spectral theorem for the self-adjoint operator representing `QuadraticMap.associated Q` in
-the inner product.
+Every quadratic form $`Q` on a finite-dimensional real inner product space $`W` of dimension $`m`
+admits an orthonormal basis $`(b_0, \ldots, b_{m-1})` of $`W` that is orthogonal for the polar
+bilinear form {name}`QuadraticMap.associated` of $`Q`
+({forward}`QuadraticMap.exists_orthonormalBasis_isOrthoᵢ_associated`), obtained from the spectral
+theorem for the self-adjoint operator representing {name}`QuadraticMap.associated` of $`Q` in the
+inner product.
 -/
 
 public section

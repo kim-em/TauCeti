@@ -8,38 +8,42 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Sphere.Hersch.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.AlgebraicTopology.Singular.BrouwerFixedPoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hersch's conformal balancing lemma
 
 Adapted from Giada Franz's local formalization of Hersch's balancing lemma.
 
-Let `(X, μ)` be a finite measure space and `Φ : X → E` an almost everywhere strongly measurable
-map into a finite-dimensional real inner product space, taking values almost everywhere on the
-unit sphere, whose fibres over its points are null. Then some conformal map `T_a` of Hersch
-(`TauCeti.herschMap`), `‖a‖ < 1`, balances `Φ`: `∫ T_a ∘ Φ dμ = 0`.
+Let $`(X, \mu)` be a finite measure space and $`\Phi : X \to E` an almost everywhere strongly
+measurable map into a finite-dimensional real inner product space, taking values almost everywhere
+on the unit sphere, whose fibres over its points are null. Then some conformal map $`T_a` of Hersch
+({name}`TauCeti.herschMap`), $`\|a\| < 1`, balances $`\Phi`: $`\int T_a \circ \Phi \, d\mu = 0`.
 
-For `μ = 0`, take `a = 0`. Otherwise the proof follows Hersch. The barycentre
-`G(a) = ∫ T_a ∘ Φ dμ` is continuous on the closed unit
-ball by dominated convergence: `‖T_a‖ ≤ 1` there, and `a ↦ T_a(Φ q)` is continuous at `a₀`
-unless `⟪a₀, Φ q⟫ = -1`, which happens only for `‖a₀‖ = 1` and `Φ q = -a₀`, on a null set. On
-the unit sphere `T_v(x) = v` for almost every `x = Φ q`, so `G(v) = μ(X) v`. Applying
-`ContinuousOn.exists_mem_ball_eq_zero_of_not_sameRay` to `-G` gives a zero in the open ball.
+For $`\mu = 0`, take $`a = 0`. Otherwise the proof follows Hersch. The barycentre
+$`G(a) = \int T_a \circ \Phi \, d\mu` is continuous on the closed unit ball by dominated
+convergence: $`\|T_a\| \le 1` there, and $`a \mapsto T_a(\Phi q)` is continuous at $`a_0` unless
+$`\langle a_0, \Phi(q) \rangle = -1`, which happens only for $`\|a_0\| = 1` and $`\Phi q = -a_0`, on
+a null set. On the unit sphere $`T_v(x) = v` for almost every $`x = \Phi q`, so $`G(v) = \mu(X) v`.
+Applying {name}`ContinuousOn.exists_mem_ball_eq_zero_of_not_sameRay` to $`-G` gives a zero in the
+open ball.
 
 For a nonconstant holomorphic map of a compact Riemann surface to the sphere the fibres are
 finite, so the hypothesis holds for its area measure.
 
 ## Main result
 
-* `TauCeti.exists_integral_herschMap_eq_zero`: Hersch's balancing lemma.
+* {forward}`TauCeti.exists_integral_herschMap_eq_zero`: Hersch's balancing lemma.
 
 ## References
 
-* J. Hersch, *Quatre propriétés isopérimétriques de membranes sphériques homogènes*,
+* J. Hersch, _Quatre propriétés isopérimétriques de membranes sphériques homogènes_,
   C. R. Acad. Sci. Paris Sér. A-B 270 (1970), A1645–A1648.
 * P. C. Yang and S.-T. Yau, *Eigenvalues of the Laplacian of compact Riemann surfaces and
   minimal submanifolds*, Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) 7 (1980), 55–63, p. 59.
-* O. Chodosh, *Lecture notes on minimal surfaces*, proof of Theorem 34.5.
+* O. Chodosh, _Lecture notes on minimal surfaces_, proof of Theorem 34.5.
 -/
 
 public section
@@ -51,7 +55,8 @@ namespace TauCeti
 variable {E X : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [MeasurableSpace X] {μ : Measure X} {Φ : X → E}
 
-/-- For each fixed `a` in the closed unit ball, `⟪a, Φ q⟫ ≠ -1` almost everywhere. -/
+/-- For each fixed {lean}`a` in the closed unit ball, $`\langle a, \Phi(q) \rangle \ne -1` almost
+everywhere. -/
 private theorem ae_inner_ne_neg_one (hΦ : ∀ᵐ q ∂μ, Φ q ∈ sphere (0 : E) 1)
     (hfib : ∀ v ∈ sphere (0 : E) 1, μ (Φ ⁻¹' {v}) = 0) {a : E} (ha : ‖a‖ ≤ 1) :
     ∀ᵐ q ∂μ, ⟪a, Φ q⟫ ≠ -1 := by
@@ -65,7 +70,7 @@ private theorem ae_inner_ne_neg_one (hΦ : ∀ᵐ q ∂μ, Φ q ∈ sphere (0 : 
     exact hne ((inner_eq_neg_one_iff_of_norm_eq_one (mem_sphere_zero_iff_norm.1 hq) ha).1
       (by rwa [real_inner_comm]))
 
-/-- On the unit sphere, `∫ T_v ∘ Φ dμ = μ(X) v`. -/
+/-- On the unit sphere, $`\int T_v \circ \Phi \, d\mu = \mu(X) v`. -/
 private theorem integral_herschMap_of_norm_eq_one [CompleteSpace E]
     (hΦ : ∀ᵐ q ∂μ, Φ q ∈ sphere (0 : E) 1)
     (hfib : ∀ v ∈ sphere (0 : E) 1, μ (Φ ⁻¹' {v}) = 0) {v : E} (hv : ‖v‖ = 1) :
@@ -77,7 +82,8 @@ private theorem integral_herschMap_of_norm_eq_one [CompleteSpace E]
 
 variable [FiniteDimensional ℝ E]
 
-/-- The barycentre `a ↦ ∫ T_a ∘ Φ dμ` is continuous on the closed unit ball. -/
+/-- The barycentre $`a \mapsto \int T_a \circ \Phi \, d\mu` is continuous on the closed unit ball.
+-/
 private theorem continuousOn_integral_herschMap [IsFiniteMeasure μ] (hΦm : AEStronglyMeasurable Φ μ)
     (hΦ : ∀ᵐ q ∂μ, Φ q ∈ sphere (0 : E) 1) (hfib : ∀ v ∈ sphere (0 : E) 1, μ (Φ ⁻¹' {v}) = 0) :
     ContinuousOn (fun a ↦ ∫ q, herschMap a (Φ q) ∂μ) (closedBall (0 : E) 1) := by
@@ -94,11 +100,11 @@ private theorem continuousOn_integral_herschMap [IsFiniteMeasure μ] (hΦm : AES
   filter_upwards [ae_inner_ne_neg_one hΦ hfib ha] with q hq
   exact (continuousAt_herschMap_left hq).continuousWithinAt
 
-/-- **Hersch's balancing lemma.** Let `μ` be a finite measure and `Φ` an almost everywhere
+/-- *Hersch's balancing lemma.* Let {lean}`μ` be a finite measure and {lean}`Φ` an almost everywhere
 strongly measurable map into a finite-dimensional real inner product space, taking values on the
-unit sphere almost everywhere, whose fibres over its points are null. Then there is `a` with
-`‖a‖ < 1` such that the composition of `Φ` with Hersch's conformal map `T_a` has barycentre zero:
-`∫ T_a ∘ Φ dμ = 0`. -/
+unit sphere almost everywhere, whose fibres over its points are null. Then there is $`a` with
+$`\|a\| < 1` such that the composition of {lean}`Φ` with Hersch's conformal map $`T_a` has
+barycentre zero: $`\int T_a \circ \Phi \, d\mu = 0`. -/
 theorem exists_integral_herschMap_eq_zero [IsFiniteMeasure μ]
     (hΦm : AEStronglyMeasurable Φ μ) (hΦ : ∀ᵐ q ∂μ, Φ q ∈ sphere (0 : E) 1)
     (hfib : ∀ v ∈ sphere (0 : E) 1, μ (Φ ⁻¹' {v}) = 0) :

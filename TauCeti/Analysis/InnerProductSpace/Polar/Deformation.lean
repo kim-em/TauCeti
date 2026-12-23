@@ -8,26 +8,29 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Polar.Bounded
 public import TauCeti.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm-controlled polar deformation
 
-An invertible operator `T = U P` on a real Hilbert space deforms to its canonical polar
-isometry by `U P^(1-t)`. If `T` expands every vector, the deformation continues to expand
-vectors and never increases their norms beyond their original images under `T`.
-Consequently negative discs can be deformed to orthogonal discs without leaving a prescribed
-coordinate ball or raising the negative quadratic value above its boundary value. The
-deformation is jointly continuous in the operator and the parameter where the modulus is
-strictly positive (`ContinuousLinearMap.continuousOn_polarDeformation`), so it can be performed
-continuously in families of operators.
+An invertible operator $`T = U P` on a real Hilbert space deforms to its canonical polar isometry by
+$`U P^{1-t}`. If $`T` expands every vector, the deformation continues to expand vectors and never
+increases their norms beyond their original images under $`T`. Consequently negative discs can be
+deformed to orthogonal discs without leaving a prescribed coordinate ball or raising the negative
+quadratic value above its boundary value. The deformation is jointly continuous in the operator and
+the parameter where the modulus is strictly positive
+({forward}`ContinuousLinearMap.continuousOn_polarDeformation`), so it can be performed continuously
+in families of operators.
 
-The construction uses `ContinuousLinearMap.polarFactor` and the positive modulus, together
+The construction uses {name}`ContinuousLinearMap.polarFactor` and the positive modulus, together
 with real powers from the continuous functional calculus. It does not require a choice of
 eigenbasis or finite dimensionality.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Princeton University Press, 1963, Sections 2–3.
+* J. Milnor, _Morse Theory_, Princeton University Press, 1963, Sections 2–3.
 -/
 
 public section
@@ -38,7 +41,7 @@ namespace ContinuousLinearMap
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
-/-- The polar deformation `U P^(1-t)`, where `T = U P` is the canonical polar decomposition.
+/-- The polar deformation $`U P^{1-t}`, where $`T = U P` is the canonical polar decomposition.
 It is defined for every real parameter; its norm control holds on the unit interval. -/
 noncomputable def polarDeformation (T : E →L[ℝ] E) (t : ℝ) : E →L[ℝ] E :=
   T.polarFactor ∘L T.modulus ^ (1 - t)

@@ -13,52 +13,57 @@ public import TauCeti.Analysis.InnerProductSpace.NormalOperator
 public import TauCeti.Analysis.InnerProductSpace.Spectrum
 import Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
 import Mathlib.LinearAlgebra.Eigenspace.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectral theorem for compact normal operators
 
-A bounded operator `T` on a Hilbert space is *normal* when it commutes with its adjoint,
-`IsStarNormal T`. Mathlib's spectral theorem for compact self-adjoint operators
-(`ContinuousLinearMap.orthogonalComplement_iSup_eigenspaces_eq_bot`) says that their eigenspaces
-have trivial mutual orthogonal complement. This file extends it to compact normal operators on
-complex Hilbert spaces.
+A bounded operator $`T` on a Hilbert space is _normal_ when it commutes with its adjoint,
+{name}`IsStarNormal` of $`T`. Mathlib's spectral theorem for compact self-adjoint operators
+({name}`ContinuousLinearMap.orthogonalComplement_iSup_eigenspaces_eq_bot`) says that their
+eigenspaces have trivial mutual orthogonal complement. This file extends it to compact normal
+operators on complex Hilbert spaces.
 
-*Eigenspaces of normal operators.* The eigenspaces of a normal operator are mutually orthogonal
-(`IsStarNormal.orthogonalFamily_eigenspaces`), and the orthogonal complement of all of them is
-invariant under both `T` and `T†`. Over `ℂ`, the eigenspace of `T` at `μ` is the joint eigenspace
-of its real part `ℜ T` at `re μ` and its imaginary part `ℑ T` at `im μ`. These general facts live
-in `TauCeti.Analysis.InnerProductSpace.NormalOperator`.
+_Eigenspaces of normal operators._ The eigenspaces of a normal operator are mutually orthogonal
+({name}`IsStarNormal.orthogonalFamily_eigenspaces`), and the orthogonal complement of all of them is
+invariant under both $`T` and $`T^\dagger`. Over $`\mathbb{C}`, the eigenspace of $`T` at $`\mu` is
+the joint eigenspace of its real part $`\mathfrak{R} T` at $`re \mu` and its imaginary part
+$`\mathfrak{I} T` at $`im \mu`. These general facts live in
+{module}`TauCeti.Analysis.InnerProductSpace.NormalOperator`.
 
-*Compact normal operators.* In a C⋆-algebra the spectral radius of a normal element is its norm,
-and the nonzero spectral values of a compact operator are eigenvalues; hence a compact normal
-operator on a complex Hilbert space whose only eigenvalue is `0` vanishes
-(`IsStarNormal.forall_hasEigenvalue_eq_zero_iff`). Restricting a compact normal `T` to the
+_Compact normal operators._ In a C⋆-algebra the spectral radius of a normal element is its norm, and
+the nonzero spectral values of a compact operator are eigenvalues; hence a compact normal operator
+on a complex Hilbert space whose only eigenvalue is $`0` vanishes
+({forward}`IsStarNormal.forall_hasEigenvalue_eq_zero_iff`). Restricting a compact normal $`T` to the
 orthogonal complement of its eigenspaces gives a compact normal operator without eigenvalues, so
-that complement is trivial: **the eigenspaces of a compact normal operator span a dense
-subspace** (`IsStarNormal.orthogonalComplement_iSup_eigenspaces_eq_bot`). This argument follows
-Mathlib's proof of the self-adjoint case. The same statement for the joint eigenspaces of `ℜ T`
-and `ℑ T` is the simultaneous diagonalization of these two commuting self-adjoint operators. It
-follows that a compact normal operator has a Hilbert basis of eigenvectors, and that the closure
-of the span of its eigenspaces at nonzero eigenvalues is the orthogonal complement of its kernel,
-so `E = ker T ⊕ closure (⨆_{μ ≠ 0} E_μ)`.
+that complement is trivial: *the eigenspaces of a compact normal operator span a dense subspace*
+({forward}`IsStarNormal.orthogonalComplement_iSup_eigenspaces_eq_bot`). This argument follows
+Mathlib's proof of the self-adjoint case. The same statement for the joint eigenspaces of
+$`\mathfrak{R} T` and $`\mathfrak{I} T` is the simultaneous diagonalization of these two commuting
+self-adjoint operators. It follows that a compact normal operator has a Hilbert basis of
+eigenvectors, and that the closure of the span of its eigenspaces at nonzero eigenvalues is the
+orthogonal complement of its kernel, so
+$`E = \ker T \oplus \operatorname{closure}\left(\bigvee_{\mu \ne 0} E_\mu\right)`.
 
 The statements are specific to complex scalars: a rotation of the real plane is a compact normal
 operator without eigenvectors.
 
 ## Main results
 
-* `IsStarNormal.orthogonalComplement_iSup_eigenspaces_eq_bot`: **the spectral theorem for compact
-  normal operators**, the eigenspaces have trivial mutual orthogonal complement.
-* `IsStarNormal.orthogonalComplement_iSup_iSup_eigenspace_inf_eigenspace_eq_bot`: the joint
+* {forward}`IsStarNormal.orthogonalComplement_iSup_eigenspaces_eq_bot`: *the spectral theorem for
+  compact normal operators*, the eigenspaces have trivial mutual orthogonal complement.
+* {forward}`IsStarNormal.orthogonalComplement_iSup_iSup_eigenspace_inf_eigenspace_eq_bot`: the joint
   eigenspaces of the real and imaginary parts have trivial mutual orthogonal complement.
-* `IsStarNormal.exists_hilbertBasis_forall_hasEigenvector`: a compact normal operator has a Hilbert
-  basis of eigenvectors.
-* `IsStarNormal.isCompl_ker_topologicalClosure_iSup_eigenspaces_ne_zero`: the kernel and the
-  closed span of the eigenspaces at nonzero eigenvalues are complementary.
+* {forward}`IsStarNormal.exists_hilbertBasis_forall_hasEigenvector`: a compact normal operator has a
+  Hilbert basis of eigenvectors.
+* {forward}`IsStarNormal.isCompl_ker_topologicalClosure_iSup_eigenspaces_ne_zero`: the kernel and
+  the closed span of the eigenspaces at nonzero eigenvalues are complementary.
 
 ## References
 
-* J. B. Conway, *A Course in Functional Analysis*, 2nd ed., Springer GTM 96 (1990), Section II.7
+* J. B. Conway, _A Course in Functional Analysis_, 2nd ed., Springer GTM 96 (1990), Section II.7
   (the spectral theorem for compact normal operators).
 -/
 
@@ -84,7 +89,7 @@ theorem forall_hasEigenvalue_eq_zero_iff (hT : IsStarNormal T) (hc : IsCompactOp
   apply exists_congr
   simp +contextual [hc.hasEigenvalue_iff_mem_spectrum]
 
-/-- **The spectral theorem for compact normal operators**: the eigenspaces of a compact normal
+/-- *The spectral theorem for compact normal operators*: the eigenspaces of a compact normal
 operator on a complex Hilbert space have trivial mutual orthogonal complement. -/
 theorem orthogonalComplement_iSup_eigenspaces_eq_bot (hT : IsStarNormal T)
     (hc : IsCompactOperator T) : (⨆ μ, eigenspace (T : Module.End ℂ E) μ)ᗮ = ⊥ := by
@@ -113,7 +118,7 @@ theorem orthogonalComplement_iSup_eigenspaces_eq_bot (hT : IsStarNormal T)
   by_contra! hV
   simpa [h] using hS 0
 
-/-- **Simultaneous diagonalization** of the real and imaginary parts of a compact normal operator:
+/-- *Simultaneous diagonalization* of the real and imaginary parts of a compact normal operator:
 their joint eigenspaces have trivial mutual orthogonal complement. -/
 theorem orthogonalComplement_iSup_iSup_eigenspace_inf_eigenspace_eq_bot (hT : IsStarNormal T)
     (hc : IsCompactOperator T) :
@@ -125,8 +130,8 @@ theorem orthogonalComplement_iSup_iSup_eigenspace_inf_eigenspace_eq_bot (hT : Is
     (hT.eigenspace_eq_eigenspace_realPart_inf_eigenspace_imaginaryPart μ).le.trans
       (le_iSup₂_of_le (μ.re : ℂ) (μ.im : ℂ) le_rfl)
 
-/-- **A compact normal operator on a complex Hilbert space has an orthonormal basis of
-eigenvectors.** The basis is indexed by a set of vectors of `E`, and no separability is
+/-- *A compact normal operator on a complex Hilbert space has an orthonormal basis of
+eigenvectors.* The basis is indexed by a set of vectors of {lean}`E`, and no separability is
 assumed. -/
 theorem exists_hilbertBasis_forall_hasEigenvector (hT : IsStarNormal T)
     (hc : IsCompactOperator T) :

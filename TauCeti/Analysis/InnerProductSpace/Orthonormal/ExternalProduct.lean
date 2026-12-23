@@ -13,63 +13,71 @@ import TauCeti.Analysis.InnerProductSpace.Orthonormal.Extension
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Prod
 import TauCeti.Analysis.Normed.Module.Multilinear.Basic
 import TauCeti.LinearAlgebra.Basis.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # External products of forms on orthogonal direct sums
 
-The external product `φ ⊠ ψ = pr₁*φ ∧ pr₂*ψ` of a real `k`-form `φ` on `E` and a real `l`-form
-`ψ` on `F` is the `(k + l)`-form `ContinuousAlternatingMap.externalProduct φ ψ` on the `L²`
-product `WithLp 2 (E × F)`; its evaluation on product frames and the comass bounds
-`‖φ‖ ‖ψ‖ ≤ ‖φ ⊠ ψ‖ ≤ binomial(k + l, k) ‖φ‖ ‖ψ‖` hold for normed spaces and are in
-`TauCeti.Analysis.Normed.Module.Alternating.Wedge.ExternalProduct`. This file treats inner
-product spaces, where `E ⊕ F` is the orthogonal direct sum. When one factor is decomposable, the
-form `⟪w₁ ∧ ⋯ ∧ w_l, ·⟫` of a simple `l`-vector, the lower bound is attained:
-`‖φ ⊠ ψ‖ = ‖φ‖ ‖ψ‖`. In particular the external product of a form of comass at most one with a
-unit decomposable form, such as the volume form of an oriented subspace, again has comass at most
-one. The same equality holds when one factor is of top degree, a multiple of a volume form of its
-factor. The product of calibrated frames of the two factors is a calibrated frame of the external
-product. These are the pointwise inputs for products of calibrations on Riemannian products.
+The external product $`\varphi \boxtimes \psi = pr_1\cdot\varphi \land pr_2\cdot\psi` of a real
+$`k`-form $`\varphi` on $`E` and a real $`l`-form $`\psi` on $`F` is the $`(k + l)`-form
+{name}`ContinuousAlternatingMap.externalProduct` φ ψ on the $`L^2` product
+{forward_lean}`WithLp 2 (E × F)`; its evaluation on product frames and the comass bounds
+$`\|\varphi\| \|\psi\| \le \|\varphi \boxtimes \psi\| \le \binom{k + l}{k} \|\varphi\| \|\psi\|`
+hold for normed spaces and are in
+{module}`TauCeti.Analysis.Normed.Module.Alternating.Wedge.ExternalProduct`. This file treats inner
+product spaces, where $`E \oplus F` is the orthogonal direct sum. When one factor is decomposable,
+the form $`\langle w_1 \land \cdots \land w_l, \cdot \rangle` of a simple $`l`-vector, the lower
+bound is attained: $`\|\varphi \boxtimes \psi\| = \|\varphi\| \|\psi\|`. In particular the external
+product of a form of comass at most one with a unit decomposable form, such as the volume form of an
+oriented subspace, again has comass at most one. The same equality holds when one factor is of top
+degree, a multiple of a volume form of its factor. The product of calibrated frames of the two
+factors is a calibrated frame of the external product. These are the pointwise inputs for products
+of calibrations on Riemannian products.
 
-Both cases follow Harvey and Lawson. Suppose `ψ` vanishes as soon as one of its arguments lies
-in the kernel of a linear map `q` from `F` to a space of dimension at most `l`. Let `u` be an
-orthonormal frame of `E ⊕ F` spanning `W`. The vectors of `W` whose second component lies in the
-kernel of `q` form a subspace of dimension at least `k`; choose an orthonormal basis of `W` whose
-first `k` vectors lie in it. On that basis the value of `φ ⊠ ψ` splits as a value of `φ` times a
-value of `ψ`, and its absolute value is at least `|(φ ⊠ ψ)(u)|`, because both frames are
-orthonormal bases of `W`. For the form `ψ` of `w₁ ∧ ⋯ ∧ w_l`, `q` is given by the `l` coordinates
-`⟪wⱼ, ·⟫`; for `ψ` of top degree, `q` is the identity of `F`.
+Both cases follow Harvey and Lawson. Suppose $`\psi` vanishes as soon as one of its arguments lies
+in the kernel of a linear map $`q` from $`F` to a space of dimension at most $`l`. Let $`u` be an
+orthonormal frame of $`E \oplus F` spanning $`W`. The vectors of $`W` whose second component lies in
+the kernel of $`q` form a subspace of dimension at least $`k`; choose an orthonormal basis of $`W`
+whose first $`k` vectors lie in it. On that basis the value of $`\varphi \boxtimes \psi` splits as a
+value of $`\varphi` times a value of $`\psi`, and its absolute value is at least
+$`|(\varphi \boxtimes \psi)(u)|`, because both frames are orthonormal bases of $`W`. For the form
+$`\psi` of $`w_1 \land \cdots \land w_l`, $`q` is given by the $`l` coordinates
+$`\langle w_j, \cdot \rangle`; for $`\psi` of top degree, $`q` is the identity of $`F`.
 
-The same basis gives Harvey and Lawson's product calibration theorem: if `φ` and `ψ` have comass
-at most one and `ψ` vanishes on such a kernel, every equality plane of `φ ⊠ ψ` is a product of
-equality planes of `φ` and of `ψ`. On a calibrated frame `u` the split value has absolute value
-one, so the first components of the first `k` basis vectors, and the second components of the
-last `l`, are unit vectors, and the basis is a product frame. Hence a frame calibrated by `φ ⊠ ψ`
-has the same wedge as a product of a frame calibrated by `φ` and a frame calibrated by `ψ`.
-Positive degrees are needed for general factors: in degree zero the constant `-1` calibrates no
-frame, while `(-1) ⊠ ψ = -ψ` calibrates the reversed calibrated frames of `ψ`.
+The same basis gives Harvey and Lawson's product calibration theorem: if $`\varphi` and $`\psi` have
+comass at most one and $`\psi` vanishes on such a kernel, every equality plane of
+$`\varphi \boxtimes \psi` is a product of equality planes of $`\varphi` and of $`\psi`. On a
+calibrated frame $`u` the split value has absolute value one, so the first components of the first
+$`k` basis vectors, and the second components of the last $`l`, are unit vectors, and the basis is a
+product frame. Hence a frame calibrated by $`\varphi \boxtimes \psi` has the same wedge as a product
+of a frame calibrated by $`\varphi` and a frame calibrated by $`\psi`. Positive degrees are needed
+for general factors: in degree zero the constant $`-1` calibrates no frame, while
+$`(-1) \boxtimes \psi = -\psi` calibrates the reversed calibrated frames of $`\psi`.
 
 ## Main results
 
-* `ContinuousAlternatingMap.norm_externalProduct_of_apply_update_eq_zero`: the comass is the
-  product of the comasses when `ψ` vanishes whenever an argument lies in the kernel of a map to a
-  space of dimension at most its degree.
-* `ContinuousAlternatingMap.norm_externalProduct_alternatingFormEquiv_ιMulti` and
-  `ContinuousAlternatingMap.norm_alternatingFormEquiv_ιMulti_externalProduct`: with a decomposable
-  factor on either side the comass is the product of the comasses.
-* `ContinuousAlternatingMap.norm_externalProduct_of_finrank_le_right` and
-  `ContinuousAlternatingMap.norm_externalProduct_of_finrank_le_left`: the same with a top-degree
-  factor on either side.
-* `ContinuousAlternatingMap.IsCalibratedFrame.externalProduct`: the product of calibrated frames
-  is calibrated by the external product.
-* `ContinuousAlternatingMap.isCalibratedFrame_externalProduct_iff_of_apply_update_eq_zero`,
-  `ContinuousAlternatingMap.isCalibratedFrame_externalProduct_alternatingFormEquiv_ιMulti_iff` and
-  `ContinuousAlternatingMap.isCalibratedFrame_externalProduct_iff_of_finrank_le_right`: the product
-  calibration theorem, when `ψ` vanishes on such a kernel, is unit decomposable, or is of top
-  degree.
+* {forward}`ContinuousAlternatingMap.norm_externalProduct_of_apply_update_eq_zero`: the comass is
+  the product of the comasses when $`\psi` vanishes whenever an argument lies in the kernel of a map
+  to a space of dimension at most its degree.
+* {forward}`ContinuousAlternatingMap.norm_externalProduct_alternatingFormEquiv_ιMulti` and
+  {forward}`ContinuousAlternatingMap.norm_alternatingFormEquiv_ιMulti_externalProduct`: with a
+  decomposable factor on either side the comass is the product of the comasses.
+* {forward}`ContinuousAlternatingMap.norm_externalProduct_of_finrank_le_right` and
+  {forward}`ContinuousAlternatingMap.norm_externalProduct_of_finrank_le_left`: the same with a
+  top-degree factor on either side.
+* {forward}`ContinuousAlternatingMap.IsCalibratedFrame.externalProduct`: the product of calibrated
+  frames is calibrated by the external product.
+* {forward}`ContinuousAlternatingMap.isCalibratedFrame_externalProduct_iff_of_apply_update_eq_zero`,
+  {forward}`ContinuousAlternatingMap.isCalibratedFrame_externalProduct_alternatingFormEquiv_ιMulti_iff`
+  and {forward}`ContinuousAlternatingMap.isCalibratedFrame_externalProduct_iff_of_finrank_le_right`:
+  the product calibration theorem, when $`\psi` vanishes on such a kernel, is unit decomposable, or
+  is of top degree.
 
 ## References
 
-* R. Harvey and H. B. Lawson, *Calibrated geometries*, Acta Math. 148 (1982), §II.7,
+* R. Harvey and H. B. Lawson, _Calibrated geometries_, Acta Math. 148 (1982), §II.7,
   Proposition 7.10.
 -/
 
@@ -85,8 +93,10 @@ section InnerProduct
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup F]
   [InnerProductSpace ℝ F] {k l : ℕ}
 
-/-- **Products of calibrated frames are calibrated**: if `v` is calibrated by `φ` and `w` by
-`ψ`, the product frame `((v₁, 0), …, (v_k, 0), (0, w₁), …, (0, w_l))` is calibrated by `φ ⊠ ψ`. -/
+/-- *Products of calibrated frames are calibrated*: if {lean}`v` is calibrated by {lean}`φ` and
+{lean}`w` by {lean}`ψ`, the product frame
+$`((v_1, 0), \ldots, (v_k, 0), (0, w_1), \ldots, (0, w_l))` is calibrated by
+$`\varphi \boxtimes \psi`. -/
 theorem IsCalibratedFrame.externalProduct {φ : E [⋀^Fin k]→L[ℝ] ℝ} {ψ : F [⋀^Fin l]→L[ℝ] ℝ}
     {v : Fin k → E} {w : Fin l → F} (hv : φ.IsCalibratedFrame v) (hw : ψ.IsCalibratedFrame w) :
     (φ.externalProduct ψ).IsCalibratedFrame (Fin.append (fun i ↦ WithLp.toLp 2 (v i, (0 : F)))
@@ -94,9 +104,10 @@ theorem IsCalibratedFrame.externalProduct {φ : E [⋀^Fin k]→L[ℝ] ℝ} {ψ 
   ⟨TauCeti.orthonormal_append_toLp_iff.2 ⟨hv.orthonormal, hw.orthonormal⟩, by
     simp [hv.apply_eq_one, hw.apply_eq_one]⟩
 
-/-- **The comass of an external product with a form vanishing on a kernel** is the product of
-the comasses: `‖φ ⊠ ψ‖ = ‖φ‖ ‖ψ‖` whenever `ψ` vanishes as soon as one of its arguments lies in the
-kernel of a linear map `q` from `F` to a space of dimension at most `l`. -/
+/-- *The comass of an external product with a form vanishing on a kernel* is the product of the
+comasses: $`\|\varphi \boxtimes \psi\| = \|\varphi\| \|\psi\|` whenever {lean}`ψ` vanishes as soon
+as one of its arguments lies in the kernel of a linear map {lean}`q` from {lean}`F` to a space of
+dimension at most {lean}`l`. -/
 theorem norm_externalProduct_of_apply_update_eq_zero (φ : E [⋀^Fin k]→L[ℝ] ℝ)
     (ψ : F [⋀^Fin l]→L[ℝ] ℝ) {G : Type*} [AddCommGroup G] [Module ℝ G] [FiniteDimensional ℝ G]
     (q : F →ₗ[ℝ] G) (hq : finrank ℝ G ≤ l)
@@ -124,8 +135,8 @@ section Decomposable
 
 variable [FiniteDimensional ℝ F]
 
-/-- The form of `e₁ ∧ ⋯ ∧ e_l` vanishes as soon as one of its arguments lies in the kernel of the
-`l` coordinates `⟪eⱼ, ·⟫`. -/
+/-- The form of $`e_1 \land \cdots \land e_l` vanishes as soon as one of its arguments lies in the
+kernel of the {lean}`l` coordinates $`\langle e_j, \cdot \rangle`. -/
 private theorem alternatingFormEquiv_ιMulti_apply_update_eq_zero_of_pi_inner_eq_zero
     (e : Fin l → F) (x : F) (hx : (LinearMap.pi fun j ↦ (innerSL ℝ (e j)).toLinearMap) x = 0)
     (y : Fin l → F) (j : Fin l) :
@@ -134,8 +145,9 @@ private theorem alternatingFormEquiv_ιMulti_apply_update_eq_zero_of_pi_inner_eq
     fun j' ↦ by simpa only [Function.update_self, LinearMap.pi_apply, ContinuousLinearMap.coe_coe,
       innerSL_apply_apply, Pi.zero_apply] using congr_fun hx j'
 
-/-- **The comass of an external product with a decomposable form** is the product of the
-comasses: `‖φ ⊠ ⟪w₁ ∧ ⋯ ∧ w_l, ·⟫‖ = ‖φ‖ ‖w₁ ∧ ⋯ ∧ w_l‖`. -/
+/-- *The comass of an external product with a decomposable form* is the product of the comasses:
+$`\|\varphi \boxtimes \langle w_1 \land \cdots \land w_l, \cdot \rangle\| = \|\varphi\| \|w_1 \land \cdots \land w_l\|`.
+-/
 theorem norm_externalProduct_alternatingFormEquiv_ιMulti (φ : E [⋀^Fin k]→L[ℝ] ℝ)
     (w : Fin l → F) :
     ‖externalProduct φ (TauCeti.alternatingFormEquiv F l (ιMulti ℝ l w))‖ =
@@ -147,8 +159,10 @@ theorem norm_externalProduct_alternatingFormEquiv_ιMulti (φ : E [⋀^Fin k]→
 
 end Decomposable
 
-/-- **The comass of an external product with a decomposable first factor** is the product of
-the comasses: `‖⟪w₁ ∧ ⋯ ∧ w_k, ·⟫ ⊠ ψ‖ = ‖w₁ ∧ ⋯ ∧ w_k‖ ‖ψ‖`. -/
+/-- *The comass of an external product with a decomposable first factor* is the product of the
+comasses:
+$`\|\langle w_1 \land \cdots \land w_k, \cdot \rangle \boxtimes \psi\| = \|w_1 \land \cdots \land w_k\| \|\psi\|`.
+-/
 theorem norm_alternatingFormEquiv_ιMulti_externalProduct [FiniteDimensional ℝ E] (w : Fin k → E)
     (ψ : F [⋀^Fin l]→L[ℝ] ℝ) :
     ‖externalProduct (TauCeti.alternatingFormEquiv E k (ιMulti ℝ k w)) ψ‖ =
@@ -162,18 +176,19 @@ private theorem apply_update_eq_zero_of_id_eq_zero (ψ : F [⋀^Fin l]→L[ℝ] 
   rw [LinearMap.id_apply] at hx
   rw [hx, ψ.map_update_zero]
 
-/-- **The comass of an external product with a top-degree form.** If the degree of `ψ` is at
-least the dimension of `F`, so that `ψ` is a multiple of a volume form of `F` or zero, then
-`‖φ ⊠ ψ‖ = ‖φ‖ ‖ψ‖`. In particular, for a unit volume form `ψ` the external product has the
-comass of `φ`. -/
+/-- *The comass of an external product with a top-degree form.* If the degree of {lean}`ψ` is at
+least the dimension of {lean}`F`, so that {lean}`ψ` is a multiple of a volume form of {lean}`F` or
+zero, then $`\|\varphi \boxtimes \psi\| = \|\varphi\| \|\psi\|`. In particular, for a unit volume
+form {lean}`ψ` the external product has the comass of {lean}`φ`. -/
 theorem norm_externalProduct_of_finrank_le_right [FiniteDimensional ℝ F] (φ : E [⋀^Fin k]→L[ℝ] ℝ)
     (ψ : F [⋀^Fin l]→L[ℝ] ℝ) (hl : finrank ℝ F ≤ l) :
     ‖externalProduct φ ψ‖ = ‖φ‖ * ‖ψ‖ :=
   norm_externalProduct_of_apply_update_eq_zero φ ψ LinearMap.id hl
     (apply_update_eq_zero_of_id_eq_zero ψ)
 
-/-- **The comass of an external product with a top-degree first factor**: `‖φ ⊠ ψ‖ = ‖φ‖ ‖ψ‖`
-when the degree of `φ` is at least the dimension of `E`. -/
+/-- *The comass of an external product with a top-degree first factor*:
+$`\|\varphi \boxtimes \psi\| = \|\varphi\| \|\psi\|` when the degree of {lean}`φ` is at least the
+dimension of {lean}`E`. -/
 theorem norm_externalProduct_of_finrank_le_left [FiniteDimensional ℝ E] (φ : E [⋀^Fin k]→L[ℝ] ℝ)
     (ψ : F [⋀^Fin l]→L[ℝ] ℝ) (hk : finrank ℝ E ≤ k) :
     ‖externalProduct φ ψ‖ = ‖φ‖ * ‖ψ‖ := by
@@ -183,9 +198,10 @@ theorem norm_externalProduct_of_finrank_le_left [FiniteDimensional ℝ E] (φ : 
 
 section CalibratedFrame
 
-/-- A frame `τ` of unit vectors of `E ⊕ F` on which `φ` and `ψ`, of comass at most one, satisfy
-`|φ v| |ψ w| = 1` for the first components `v` of its first `k` vectors and the second components
-`w` of its last `l` vectors is the product frame `((v₁, 0), …, (v_k, 0), (0, w₁), …, (0, w_l))`. -/
+/-- A frame {lean}`τ` of unit vectors of $`E \oplus F` on which {lean}`φ` and {lean}`ψ`, of comass
+at most one, satisfy $`|\varphi v| |\psi w| = 1` for the first components $`v` of its first
+{lean}`k` vectors and the second components $`w` of its last {lean}`l` vectors is the product frame
+$`((v_1, 0), \ldots, (v_k, 0), (0, w_1), \ldots, (0, w_l))`. -/
 private theorem append_toLp_eq_of_abs_mul_abs_eq_one {φ : E [⋀^Fin k]→L[ℝ] ℝ}
     {ψ : F [⋀^Fin l]→L[ℝ] ℝ} (hφ : ‖φ‖ ≤ 1) (hψ : ‖ψ‖ ≤ 1) {τ : Fin (k + l) → WithLp 2 (E × F)}
     (hτ : ∀ i, ‖τ i‖ = 1)
@@ -224,10 +240,11 @@ private theorem append_toLp_eq_of_abs_mul_abs_eq_one {φ : E [⋀^Fin k]→L[ℝ
     simp only [Fin.append_right]
     exact WithLp.ofLp_injective 2 (Prod.ext h0.symm rfl)
 
-/-- A frame calibrated by `φ ⊠ ψ`, where `φ` and `ψ` have comass at most one and `ψ` vanishes on
-the kernel of a map to a space of dimension at most its degree, spans the same plane as a product
-frame `((v₁, 0), …, (v_k, 0), (0, w₁), …, (0, w_l))` of orthonormal frames on which `φ` and `ψ`
-take the values `±1`; the wedges agree up to the sign `φ v * ψ w`. -/
+/-- A frame calibrated by $`\varphi \boxtimes \psi`, where {lean}`φ` and {lean}`ψ` have comass at
+most one and {lean}`ψ` vanishes on the kernel of a map to a space of dimension at most its degree,
+spans the same plane as a product frame $`((v_1, 0), \ldots, (v_k, 0), (0, w_1), \ldots, (0, w_l))`
+of orthonormal frames on which {lean}`φ` and {lean}`ψ` take the values $`\pm1`; the wedges agree up
+to the sign $`\varphi(v) \cdot \psi(w)`. -/
 private theorem exists_ιMulti_eq_smul_of_isCalibratedFrame_externalProduct
     {φ : E [⋀^Fin k]→L[ℝ] ℝ} {ψ : F [⋀^Fin l]→L[ℝ] ℝ} (hφ : ‖φ‖ ≤ 1) (hψ : ‖ψ‖ ≤ 1)
     {G : Type*} [AddCommGroup G] [Module ℝ G] [FiniteDimensional ℝ G] (q : F →ₗ[ℝ] G)
@@ -272,8 +289,8 @@ private theorem exists_ιMulti_eq_smul_of_isCalibratedFrame_externalProduct
       simp only [h, Int.cast_one, Int.cast_neg, one_mul, neg_one_mul] at hvalu ⊢ <;> linarith
   rw [hιu, hτeq, ← Int.cast_smul_eq_zsmul ℝ, hsign]
 
-/-- Rescaling the `i`-th vector of the first factor of a product frame by `a` rescales its wedge
-by `a`. -/
+/-- Rescaling the {lean}`i`-th vector of the first factor of a product frame by {lean}`a` rescales
+its wedge by {lean}`a`. -/
 private theorem ιMulti_append_update_left_smul (v : Fin k → E) (w : Fin l → F) (i : Fin k)
     (a : ℝ) :
     ιMulti ℝ (k + l) (Fin.append
@@ -292,8 +309,8 @@ private theorem ιMulti_append_update_left_smul (v : Fin k → E) (w : Fin l →
     · simp [P]
   rw [hP, (ιMulti ℝ (k + l)).map_update_smul, Function.update_eq_self]
 
-/-- Rescaling the `j`-th vector of the second factor of a product frame by `b` rescales its wedge
-by `b`. -/
+/-- Rescaling the {lean}`j`-th vector of the second factor of a product frame by {lean}`b` rescales
+its wedge by {lean}`b`. -/
 private theorem ιMulti_append_update_right_smul (v : Fin k → E) (w : Fin l → F) (j : Fin l)
     (b : ℝ) :
     ιMulti ℝ (k + l) (Fin.append (fun i ↦ WithLp.toLp 2 (v i, (0 : F)))
@@ -311,12 +328,13 @@ private theorem ιMulti_append_update_right_smul (v : Fin k → E) (w : Fin l �
       · simp [P, Function.update_of_ne hj, (Fin.natAdd_injective l k).ne hj]
   rw [hP, (ιMulti ℝ (k + l)).map_update_smul, Function.update_eq_self]
 
-/-- **The product calibration theorem.** Let `φ` and `ψ` have comass at most one, and let `ψ`
-vanish as soon as one of its arguments lies in the kernel of a linear map `q` from `F` to a space
-of dimension at most `l`. In positive degrees, a frame of `E ⊕ F` is calibrated by `φ ⊠ ψ` exactly
-when it is orthonormal and has the same wedge as a product
-`((v₁, 0), …, (v_k, 0), (0, w₁), …, (0, w_l))` of a frame `v` calibrated by `φ` and a frame `w`
-calibrated by `ψ`: the equality planes of `φ ⊠ ψ` are the products of those of `φ` and `ψ`. -/
+/-- *The product calibration theorem.* Let {lean}`φ` and {lean}`ψ` have comass at most one, and let
+{lean}`ψ` vanish as soon as one of its arguments lies in the kernel of a linear map {lean}`q` from
+{lean}`F` to a space of dimension at most {lean}`l`. In positive degrees, a frame of $`E \oplus F`
+is calibrated by $`\varphi \boxtimes \psi` exactly when it is orthonormal and has the same wedge as
+a product $`((v_1, 0), \ldots, (v_k, 0), (0, w_1), \ldots, (0, w_l))` of a frame $`v` calibrated by
+{lean}`φ` and a frame $`w` calibrated by {lean}`ψ`: the equality planes of $`\varphi \boxtimes \psi`
+are the products of those of {lean}`φ` and {lean}`ψ`. -/
 theorem isCalibratedFrame_externalProduct_iff_of_apply_update_eq_zero [NeZero k] [NeZero l]
     {φ : E [⋀^Fin k]→L[ℝ] ℝ} {ψ : F [⋀^Fin l]→L[ℝ] ℝ} (hφ : ‖φ‖ ≤ 1) (hψ : ‖ψ‖ ≤ 1)
     {G : Type*} [AddCommGroup G] [Module ℝ G] [FiniteDimensional ℝ G] (q : F →ₗ[ℝ] G)
@@ -339,11 +357,12 @@ section Decomposable
 
 variable [FiniteDimensional ℝ F]
 
-/-- **The product calibration theorem with a unit decomposable factor.** If `φ` has positive
-degree and comass at most one and `‖e₁ ∧ ⋯ ∧ e_l‖ = 1`, a frame of `E ⊕ F` is calibrated by
-`φ ⊠ ⟪e₁ ∧ ⋯ ∧ e_l, ·⟫` exactly when it is orthonormal and has the same wedge as a product of a
-frame calibrated by `φ` and a frame calibrated by `⟪e₁ ∧ ⋯ ∧ e_l, ·⟫`, that is a positively
-oriented orthonormal frame of the span of `e`. -/
+/-- *The product calibration theorem with a unit decomposable factor.* If {lean}`φ` has positive
+degree and comass at most one and $`\|e_1 \land \cdots \land e_l\| = 1`, a frame of $`E \oplus F` is
+calibrated by $`\varphi \boxtimes \langle e_1 \land \cdots \land e_l, \cdot \rangle` exactly when it
+is orthonormal and has the same wedge as a product of a frame calibrated by {lean}`φ` and a frame
+calibrated by $`\langle e_1 \land \cdots \land e_l, \cdot \rangle`, that is a positively oriented
+orthonormal frame of the span of {lean}`e`. -/
 theorem isCalibratedFrame_externalProduct_alternatingFormEquiv_ιMulti_iff [NeZero k]
     {φ : E [⋀^Fin k]→L[ℝ] ℝ} (hφ : ‖φ‖ ≤ 1) {e : Fin l → F} (he : ‖ιMulti ℝ l e‖ = 1)
     {u : Fin (k + l) → WithLp 2 (E × F)} :
@@ -372,10 +391,11 @@ theorem isCalibratedFrame_externalProduct_alternatingFormEquiv_ιMulti_iff [NeZe
 
 end Decomposable
 
-/-- **The product calibration theorem with a top-degree factor.** If `φ` and `ψ` have comass at
-most one and the degree `l` of `ψ` is at least the dimension of `F`, then in positive degrees the
-frames calibrated by `φ ⊠ ψ` are the orthonormal frames with the same wedge as a product of a
-frame calibrated by `φ` and a frame calibrated by `ψ`. -/
+/-- *The product calibration theorem with a top-degree factor.* If {lean}`φ` and {lean}`ψ` have
+comass at most one and the degree {lean}`l` of {lean}`ψ` is at least the dimension of {lean}`F`,
+then in positive degrees the frames calibrated by $`\varphi \boxtimes \psi` are the orthonormal
+frames with the same wedge as a product of a frame calibrated by {lean}`φ` and a frame calibrated by
+{lean}`ψ`. -/
 theorem isCalibratedFrame_externalProduct_iff_of_finrank_le_right [FiniteDimensional ℝ F]
     [NeZero k] [NeZero l] {φ : E [⋀^Fin k]→L[ℝ] ℝ} {ψ : F [⋀^Fin l]→L[ℝ] ℝ} (hφ : ‖φ‖ ≤ 1)
     (hψ : ‖ψ‖ ≤ 1) (hl : finrank ℝ F ≤ l) {u : Fin (k + l) → WithLp 2 (E × F)} :

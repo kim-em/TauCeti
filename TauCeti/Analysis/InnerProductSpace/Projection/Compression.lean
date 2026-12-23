@@ -7,22 +7,25 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Positive
 import TauCeti.Analysis.InnerProductSpace.Positive.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernels of positive operator compressions
 
-For an orthogonal projection `p` and a positive operator `q`, the zero eigenspace of
-`p * q * p` on the range of `p` is `q.ker ⊓ p.range`
-(`LinearMap.IsSymmetricProjection.ker_mul_mul_inf_range`). When `q` is also an orthogonal
-projection, the unit eigenspace is `q.range ⊓ p.range`
-(`LinearMap.IsSymmetricProjection.ker_sub_mul_mul_inf_range`). These are the two intersections
-involving the range of `p` in Halmos's generic-position condition.
-The bounded forms are `IsStarProjection.ker_mul_mul_inf_range` and
-`IsStarProjection.ker_sub_mul_mul_inf_range`.
+For an orthogonal projection $`p` and a positive operator $`q`, the zero eigenspace of
+$`p \cdot q \cdot p` on the range of $`p` is $`\ker q \sqcap \operatorname{range} p`
+({forward}`LinearMap.IsSymmetricProjection.ker_mul_mul_inf_range`). When $`q` is also an orthogonal
+projection, the unit eigenspace is $`\operatorname{range} q \sqcap \operatorname{range} p`
+({forward}`LinearMap.IsSymmetricProjection.ker_sub_mul_mul_inf_range`). These are the two
+intersections involving the range of $`p` in Halmos's generic-position condition. The bounded forms
+are {forward}`IsStarProjection.ker_mul_mul_inf_range` and
+{forward}`IsStarProjection.ker_sub_mul_mul_inf_range`.
 
 ## References
 
-* P. R. Halmos, *Two Subspaces*, Trans. Amer. Math. Soc. **144** (1969), pp. 381–389,
+* P. R. Halmos, _Two Subspaces_, Trans. Amer. Math. Soc. *144* (1969), pp. 381–389,
   Theorem 2 and its proof.
 -/
 
@@ -43,8 +46,8 @@ theorem IsSymmetricProjection.ker_mul_mul_inf_range
   simp only [Submodule.mem_inf, mem_ker, _root_.mul_apply_eq_comp]
   exact and_congr_left fun hx ↦ by rw [(IsIdempotentElem.mem_range_iff hp.isIdempotentElem).mp hx]
 
-/-- For orthogonal projections `p` and `q`, the unit eigenspace of the compression of `q` to the
-range of `p` is the intersection of the two ranges. -/
+/-- For orthogonal projections {lean}`p` and {lean}`q`, the unit eigenspace of the compression of
+{lean}`q` to the range of {lean}`p` is the intersection of the two ranges. -/
 theorem IsSymmetricProjection.ker_sub_mul_mul_inf_range
     (hp : p.IsSymmetricProjection) (hq : q.IsSymmetricProjection) :
     (p - p * q * p).ker ⊓ p.range = q.range ⊓ p.range := by
@@ -71,8 +74,8 @@ theorem ker_mul_mul_inf_range (hp : IsStarProjection p) (hq : q.IsPositive) :
   simpa only [toLinearMap_mul] using
     hp.isSymmetricProjection.ker_mul_mul_inf_range hq.toLinearMap
 
-/-- The unit eigenspace of the compression of a bounded orthogonal projection `q` to the range of a
-bounded orthogonal projection `p` is the intersection of their ranges. -/
+/-- The unit eigenspace of the compression of a bounded orthogonal projection {lean}`q` to the range
+of a bounded orthogonal projection {lean}`p` is the intersection of their ranges. -/
 theorem ker_sub_mul_mul_inf_range (hp : IsStarProjection p) (hq : IsStarProjection q) :
     (p - p * q * p).ker ⊓ p.range = q.range ⊓ p.range := by
   simpa only [toLinearMap_sub, toLinearMap_mul] using

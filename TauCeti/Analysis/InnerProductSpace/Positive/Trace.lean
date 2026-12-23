@@ -10,6 +10,8 @@ public import Mathlib.Analysis.InnerProductSpace.Trace
 import TauCeti.Analysis.InnerProductSpace.QuadraticForm.OpNorm
 import TauCeti.LinearAlgebra.Trace.Basic
 
+set_option doc.verso true
+
 /-!
 # Trace bounds for nonnegative quadratic forms
 
@@ -71,8 +73,8 @@ theorem re_trace_nonneg_of_re_inner_nonneg (A : E →ₗ[𝕜] E)
   · simp [TauCeti.LinearMap.trace_eq_zero_of_not_finite hfinite]
 
 /-- For an endomorphism on a finite-dimensional space with nonnegative real part of its quadratic
-form, that real part at `x` is bounded by the real part of the trace times `‖x‖²`. Symmetry is
-not required. -/
+form, that real part at {lean}`x` is bounded by the real part of the trace times $`\|x\|^2`.
+Symmetry is not required. -/
 theorem re_inner_le_re_trace_mul_norm_sq [FiniteDimensional 𝕜 E] (A : E →ₗ[𝕜] E)
     (hA : ∀ x, 0 ≤ RCLike.re ⟪x, A x⟫_𝕜) (x : E) :
     RCLike.re ⟪x, A x⟫_𝕜 ≤ RCLike.re (A.trace 𝕜 E) * ‖x‖ ^ 2 := by

@@ -10,6 +10,8 @@ public import TauCeti.Analysis.InnerProductSpace.Projection.Gap.Basic
 public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.OpNorm
 public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.SinTheta.Basic
 
+set_option doc.verso true
+
 /-!
 # Equal-rank spectral projector perturbation
 
@@ -21,10 +23,10 @@ Davis--Kahan bound with constant one.
 
 ## References
 
-* C. Davis and W. M. Kahan, *The rotation of eigenvectors by a perturbation. III*,
-  SIAM J. Numer. Anal. **7** (1970), 1--46.
+* C. Davis and W. M. Kahan, _The rotation of eigenvectors by a perturbation. III_,
+  SIAM J. Numer. Anal. *7* (1970), 1--46.
 * Y. Yu, T. Wang and R. J. Samworth, *A useful variant of the Davis--Kahan
-  theorem for statisticians*, Biometrika **102** (2015), 315--323.
+  theorem for statisticians*, Biometrika *102* (2015), 315--323.
 * The corresponding spectral-subspace and perturbation results in the
   AIQ-Kitware DKPS formalization (Apache-2.0).
 -/
@@ -69,7 +71,7 @@ variable {𝕜 E : Type*} [RCLike 𝕜]
 
 /-- The equal-rank spectral-projector Davis--Kahan theorem.
 For equally ranked point-spectral subspaces of self-adjoint operators, an
-interval/exterior gap gives `δ * ‖P_A - P_B‖ ≤ ‖B - A‖`. The selected spectra
+interval/exterior gap gives $`\delta \cdot \|P_A - P_B\| \le \|B - A\|`. The selected spectra
 need not be contiguous; the separation is expressed on the restricted point
 spectra of the selected blocks. -/
 theorem mul_norm_sub_starProjection_pointSpectralSubspace_le

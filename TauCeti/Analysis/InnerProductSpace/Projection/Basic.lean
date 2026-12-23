@@ -10,157 +10,180 @@ public import Mathlib.Analysis.InnerProductSpace.Positive
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 import TauCeti.Algebra.Group.Semiconj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products and norms of orthogonal projections
 
-Orthogonal projections onto submodules `U`, `V` satisfy `‖P_U P_V‖ = ‖P_V P_U‖` by the adjoint
-identity `‖T†‖ = ‖T‖`, without assuming completeness of the ambient inner product space.
+Orthogonal projections onto submodules $`U`, $`V` satisfy $`\|P_U P_V\| = \|P_V P_U\|` by the
+adjoint identity $`\|T^\dagger\| = \|T\|`, without assuming completeness of the ambient inner
+product space.
 
-Composing a linear map with `P_U` bounds its rank by `rank U`. Equal-dimensional finite subspaces
-satisfy `dim (U ⊓ Vᗮ) = dim (V ⊓ Uᗮ)`. The orthogonal complement of a nonzero vector has
-codimension one.
+Composing a linear map with $`P_U` bounds its rank by $`\operatorname{rank} U`. Equal-dimensional
+finite subspaces satisfy $`\dim(U \sqcap V^\perp) = \dim(V \sqcap U^\perp)`. The orthogonal
+complement of a nonzero vector has codimension one.
 
-The orthogonal projection onto `𝕜 ∙ v` is `(‖v‖ ^ 2 : 𝕜)⁻¹ • rankOne 𝕜 v v`.
+The orthogonal projection onto $`\mathbb{k} \cdot v` is
+$`(\|v\|^2)^{-1} \cdot \operatorname{rankOne}(\mathbb{k}, v, v)`.
 
-For finite-dimensional `U` and `V` with `dim V ≤ dim U`, a lower bound `k ‖u‖² ≤ ‖P_V u‖²` for
-`u ∈ U` transfers to the same lower bound `k ‖v‖² ≤ ‖P_U v‖²` for `v ∈ V`.
+For finite-dimensional $`U` and $`V` with $`\dim V \le \dim U`, a lower bound
+$`k \|u\|^2 \le \|P_V(u)\|^2` for $`u \in U` transfers to the same lower bound
+$`k \|v\|^2 \le \|P_U(v)\|^2` for $`v \in V`.
 
-The projection `P_U v` is the point of `v + Uᗮ` of least norm, and it is the only one: a vector
-`w` with `‖w‖ ≤ ‖P_U w‖` equals `P_U w`. Equivalently, `v ∈ U` exactly when adding a vector of
-`Uᗮ` never decreases the norm of `v`. Perturbing a subspace increases the distance from any vector
-to the subspace by at most the operator-norm change in orthogonal projection times the vector's
-norm. Over `ℝ`, Pythagoras splits the squared distance from a
-point `b + c`, with `b ∈ U` and `c ∈ Uᗮ`, into its components along `U` and `Uᗮ`. For the
-projection `P` onto a real line, `⟪P x, y⟫ ⟪P y, z⟫ = ⟪P y, y⟫ ⟪P x, z⟫`, so lying strictly on the
-same side of the orthogonal hyperplane is transitive, and `⟪P x, y⟫² = ⟪P x, x⟫ ⟪P y, y⟫`.
+The projection $`P_U v` is the point of $`v + U^\perp` of least norm, and it is the only one: a
+vector $`w` with $`\|w\| \le \|P_U w\|` equals $`P_U w`. Equivalently, $`v \in U` exactly when
+adding a vector of $`U^\perp` never decreases the norm of $`v`. Perturbing a subspace increases the
+distance from any vector to the subspace by at most the operator-norm change in orthogonal
+projection times the vector's norm. Over $`\mathbb{R}`, Pythagoras splits the squared distance from
+a point $`b + c`, with $`b \in U` and $`c \in U^\perp`, into its components along $`U` and
+$`U^\perp`. For the projection $`P` onto a real line,
+$`\langle P(x), y\rangle \langle P(y), z\rangle = \langle P(y), y\rangle \langle P(x), z\rangle`, so
+lying strictly on the same side of the orthogonal hyperplane is transitive, and
+$`\langle P(x), y\rangle^2 = \langle P(x), x\rangle \langle P(y), y\rangle`.
 
-The orthogonal complement `Kᗮ` has the dimension of the quotient `E ⧸ K`. A linear isometry
-equivalence `e` carries the projection onto `K` to the projection onto its image:
-`⟪P_{e K} (e x), e y⟫ = ⟪P_K x, y⟫`.
+The orthogonal complement $`K^\perp` has the dimension of the quotient $`E / K`. A linear isometry
+equivalence $`e` carries the projection onto $`K` to the projection onto its image:
+$`\langle P_{e(K)}(e(x)), e(y)\rangle = \langle P_K(x), y\rangle`.
 
-Since the kernel of `P_V` is `Vᗮ`, the projection `P_V` is injective on `U` exactly when no
-nonzero vector of `U` is orthogonal to `V`. In that case the rank of `U` is at most that of
-`V`.
+Since the kernel of $`P_V` is $`V^\perp`, the projection $`P_V` is injective on $`U` exactly when no
+nonzero vector of $`U` is orthogonal to $`V`. In that case the rank of $`U` is at most that of
+$`V`.
 
-Compressing the square of the difference `P_U - P_V` to `U`, from either side, gives
-`P_U - P_U P_V P_U`.
+Compressing the square of the difference $`P_U - P_V` to $`U`, from either side, gives
+$`P_U - P_U P_V P_U`.
 
-The complementary projection `1 - P_U` has range `Uᗮ`, and more generally `1 - P` has range
-`(range P)ᗮ` for every star projection `P` of a complete space.
+The complementary projection $`1 - P_U` has range $`U^\perp`, and more generally $`1 - P` has range
+$`(\operatorname{range} P)^\perp` for every star projection $`P` of a complete space.
 
-For `s ⊆ U`, the preimage of `s` under the orthogonal projection onto `U` is the cylinder
-`{y + z | y ∈ s, z ∈ Uᗮ}`.
+For $`s \subseteq U`, the preimage of $`s` under the orthogonal projection onto $`U` is the cylinder
+$`\{y + z \mid y \in s,\ z \in U^\perp\}`.
 
-Conjugating the orthogonal projection onto `V` by a linear isometry equivalence `e` of Hilbert
-spaces gives the orthogonal projection onto `e(V)`.
+Conjugating the orthogonal projection onto $`V` by a linear isometry equivalence $`e` of Hilbert
+spaces gives the orthogonal projection onto $`e(V)`.
 
 ## Provenance
 
 The submodule inclusion-adjoint identity is adapted from
-`ForTauCeti/Analysis/InnerProductSpace/SinTheta/Perturbation.lean` in the
+the file ForTauCeti/Analysis/InnerProductSpace/SinTheta/Perturbation.lean in the
 AIQ-Kitware DKPS formalization (Apache-2.0; Jon Crall and GPT-6).
 
 ## Main results
 
-* `Submodule.starProjection_congr`: equal subspaces have equal orthogonal projections, whatever
-  instances provide them.
-* `Submodule.starProjection_eq_iff_mem_orthogonal_inf`: nested projections of a vector agree
-  exactly when the vector is orthogonal to the complement of the smaller subspace in the larger.
-* `Submodule.starProjection_starProjection_apply`: `P_U (P_U x) = P_U x`.
-* `Submodule.orthogonalProjectionOnto_comp_subtypeL`: restricting the orthogonal projection
-  onto `U` to `U` itself gives the identity map.
-* `Submodule.norm_comp_orthogonalProjectionOnto`,
-  `Submodule.norm_comp_starProjection_eq_norm_comp_subtypeL`: composing with an orthogonal
+* {forward}`Submodule.starProjection_congr`: equal subspaces have equal orthogonal projections,
+  whatever instances provide them.
+* {forward}`Submodule.starProjection_eq_iff_mem_orthogonal_inf`: nested projections of a vector
+  agree exactly when the vector is orthogonal to the complement of the smaller subspace in the
+  larger.
+* {forward}`Submodule.starProjection_starProjection_apply`: $`P_U(P_U(x)) = P_U(x)`.
+* {forward}`Submodule.orthogonalProjectionOnto_comp_subtypeL`: restricting the orthogonal projection
+  onto $`U` to $`U` itself gives the identity map.
+* {forward}`Submodule.norm_comp_orthogonalProjectionOnto`,
+  {forward}`Submodule.norm_comp_starProjection_eq_norm_comp_subtypeL`: composing with an orthogonal
   projection has the operator norm of the restriction to the projected subspace.
-* `Submodule.orthogonalProjectionOnto_coe_add`,
-  `Submodule.orthogonalProjectionOnto_orthogonal_coe_add`: for `x ∈ U` and `y ∈ Uᗮ`, the
-  projections of `x + y` onto `U` and `Uᗮ` are `x` and `y`.
-* `Submodule.prodEquivOfIsCompl_orthogonal_symm_apply`: the inverse of the splitting
-  `U × Uᗮ ≃ E` is the pair of orthogonal projections onto `U` and `Uᗮ`.
-* `Submodule.preimage_orthogonalProjectionOnto_eq`: the preimage of `s ⊆ U` under the
-  orthogonal projection onto `U` is the cylinder `{y + z | y ∈ s, z ∈ Uᗮ}`.
-* `Submodule.preimage_orthogonalProjectionOnto_setOf_inner`: for `u ∈ U` and a predicate `p`,
-  the preimage of `{y ∈ U | p ⟪y, u⟫}` under the orthogonal projection onto `U` is
-  `{x | p ⟪x, u⟫}`.
-* `Submodule.adjoint_subtype`: the adjoint of subspace inclusion is orthogonal projection
+* {forward}`Submodule.orthogonalProjectionOnto_coe_add`,
+  {forward}`Submodule.orthogonalProjectionOnto_orthogonal_coe_add`: for $`x \in U` and
+  $`y \in U^\perp`, the projections of $`x + y` onto $`U` and $`U^\perp` are $`x` and $`y`.
+* {forward}`Submodule.prodEquivOfIsCompl_orthogonal_symm_apply`: the inverse of the splitting
+  $`U \times U^\perp \simeq E` is the pair of orthogonal projections onto $`U` and $`U^\perp`.
+* {forward}`Submodule.preimage_orthogonalProjectionOnto_eq`: the preimage of $`s \subseteq U` under
+  the orthogonal projection onto $`U` is the cylinder $`\{y + z \mid y \in s,\ z \in U^\perp\}`.
+* {forward}`Submodule.preimage_orthogonalProjectionOnto_setOf_inner`: for $`u \in U` and a predicate
+  $`p`, the preimage of $`\{y \in U \mid p(\langle y, u\rangle)\}` under the orthogonal projection
+  onto $`U` is $`\{x \mid p(\langle x, u\rangle)\}`.
+* {forward}`Submodule.adjoint_subtype`: the adjoint of subspace inclusion is orthogonal projection
   onto that subspace.
-* `Submodule.adjoint_orthogonalProjectionOnto_toLinearMap`: the adjoint of restricted
+* {forward}`Submodule.adjoint_orthogonalProjectionOnto_toLinearMap`: the adjoint of restricted
   orthogonal projection is subspace inclusion.
-* `Submodule.norm_starProjection_comp_starProjection_comm`: `‖P_U P_V‖ = ‖P_V P_U‖`.
-* `Submodule.lift_rank_comp_starProjection_le`: `rank (T P_U) ≤ rank U` for a linear map `T`.
-* `Submodule.finrank_range_comp_starProjection_le`: `rank (T P_U) ≤ dim U`.
-* `ContinuousLinearMap.rank_comp_starProjection_le`: a continuous linear map `T P_V` has rank at
-  most `n` when `V` has rank at most `n`.
-* `Submodule.finrank_inf_orthogonal_comm`: `dim (U ⊓ Vᗮ) = dim (V ⊓ Uᗮ)` when `dim U = dim V`.
-* `Submodule.finrank_orthogonal_span_singleton_eq_finrank_sub_one`: `dim (𝕜 ∙ v)ᗮ = dim E - 1`
-  for a nonzero vector `v`.
-* `Submodule.range_one_sub_starProjection`, `IsStarProjection.range_one_sub`: the range of
-  `1 - P_U` is `Uᗮ`, and the range of `1 - P` is `(range P)ᗮ` for every star projection `P`.
-* `IsStarProjection.ker_add_le_ker_left`, `IsStarProjection.ker_add_le_ker_right`: the kernel
-  of a sum of two star projections lies in the kernel of each summand.
-* `Submodule.isCompl_orthogonal_span_of_finite`: the span of finitely many vectors is
+* {forward}`Submodule.norm_starProjection_comp_starProjection_comm`: $`\|P_U P_V\| = \|P_V P_U\|`.
+* {forward}`Submodule.lift_rank_comp_starProjection_le`:
+  $`\operatorname{rank}(T(P_U)) \le \operatorname{rank} U` for a linear map $`T`.
+* {forward}`Submodule.finrank_range_comp_starProjection_le`:
+  $`\operatorname{rank}(T(P_U)) \le \dim U`.
+* {forward}`ContinuousLinearMap.rank_comp_starProjection_le`: a continuous linear map $`T P_V` has
+  rank at most $`n` when $`V` has rank at most $`n`.
+* {forward}`Submodule.finrank_inf_orthogonal_comm`:
+  $`\dim(U \sqcap V^\perp) = \dim(V \sqcap U^\perp)` when $`\dim U = \dim V`.
+* {forward}`Submodule.finrank_orthogonal_span_singleton_eq_finrank_sub_one`:
+  $`\dim (\mathbb{k} \cdot v)^\perp = \dim E - 1` for a nonzero vector $`v`.
+* {forward}`Submodule.range_one_sub_starProjection`, {forward}`IsStarProjection.range_one_sub`: the
+  range of $`1 - P_U` is $`U^\perp`, and the range of $`1 - P` is $`(\operatorname{range} P)^\perp`
+  for every star projection $`P`.
+* {forward}`IsStarProjection.ker_add_le_ker_left`, {forward}`IsStarProjection.ker_add_le_ker_right`:
+  the kernel of a sum of two star projections lies in the kernel of each summand.
+* {forward}`Submodule.isCompl_orthogonal_span_of_finite`: the span of finitely many vectors is
   complemented by its orthogonal complement.
-* `Submodule.mul_norm_sq_le_norm_starProjection_sq_of_finrank_le`: for a finite-dimensional
-  subspace `V` and a subspace `U` with `dim V ≤ dim U`, a lower bound on `‖P_V u‖²` over `U`
-  transfers to the same bound on `‖P_U v‖²` over `V`.
-* `Submodule.eq_starProjection_of_norm_le`: a vector whose norm is at most that of its projection
-  is its projection.
-* `Submodule.mem_iff_forall_mem_orthogonal_norm_le_norm_add`: `v ∈ U` if and only if
-  `‖v‖ ≤ ‖v + w‖` for every `w ∈ Uᗮ`.
-* `Submodule.infDist_le_add_norm_starProjection_sub_mul`:
-  `infDist w U ≤ infDist w V + ‖P_U - P_V‖ * ‖w‖`.
-* `Submodule.norm_sub_add_sq_of_mem_of_mem_orthogonal`: Pythagoras for `‖v - (b + c)‖²` with
-  `b ∈ R` and `c ∈ Rᗮ`, split along `R` and `Rᗮ`.
-* `Submodule.norm_sq_starProjection_eq_inner`: `‖P v‖² = ⟪P v, v⟫` for a real orthogonal
-  projection `P`.
-* `Submodule.inner_sub_starProjection_singleton`:
-  inner product of components orthogonal to a vector `u`.
-* `Submodule.inner_starProjection_mul_inner_starProjection_of_finrank_eq_one`: the sign identity
-  `⟪P x, y⟫ ⟪P y, z⟫ = ⟪P y, y⟫ ⟪P x, z⟫` for the projection `P` onto a real line.
-* `Submodule.inner_starProjection_sq_of_finrank_eq_one`: `⟪P x, y⟫² = ⟪P x, x⟫ ⟪P y, y⟫` for the
-  projection `P` onto a real line.
-* `Submodule.finrank_orthogonal_eq_finrank_quotient`: `dim Kᗮ = dim (E ⧸ K)`.
-* `Submodule.inner_starProjection_map_apply`: `⟪P_{e K} (e x), e y⟫ = ⟪P_K x, y⟫` for a linear
-  isometry equivalence `e`.
-* `Submodule.orthogonalProjectionOnto_orthogonal_span_singleton_eq_iff`: the projection onto
-  `(𝕜 ∙ e)ᗮ` sends `x` to `y` iff `x` lies on the line through `y` parallel to `e`.
-* `Submodule.norm_starProjection_singleton`: the projection of `w` onto the line `𝕜 ∙ v` has
-  norm `‖⟪v, w⟫‖ / ‖v‖`.
-* `Submodule.injOn_starProjection_iff_disjoint`: `P_V` is injective on `U` if and only if
-  `U ⊓ Vᗮ = ⊥`.
-* `Submodule.rank_le_of_disjoint_orthogonal`: if `U ⊓ Vᗮ = ⊥`, then `rank U ≤ rank V`.
-* `Submodule.norm_toLp_toMatrix_orthogonalProjectionOnto_mulVec`: the Euclidean norm of the
+* {forward}`Submodule.mul_norm_sq_le_norm_starProjection_sq_of_finrank_le`: for a finite-dimensional
+  subspace $`V` and a subspace $`U` with $`\dim V \le \dim U`, a lower bound on $`\|P_V(u)\|^2` over
+  $`U` transfers to the same bound on $`\|P_U(v)\|^2` over $`V`.
+* {forward}`Submodule.eq_starProjection_of_norm_le`: a vector whose norm is at most that of its
+  projection is its projection.
+* {forward}`Submodule.mem_iff_forall_mem_orthogonal_norm_le_norm_add`: $`v \in U` if and only if
+  $`\|v\| \le \|v + w\|` for every $`w \in U^\perp`.
+* {forward}`Submodule.infDist_le_add_norm_starProjection_sub_mul`:
+  $`\operatorname{infDist}(w, U) \le \operatorname{infDist}(w, V) + \|P_U - P_V\| \cdot \|w\|`.
+* {forward}`Submodule.norm_sub_add_sq_of_mem_of_mem_orthogonal`: Pythagoras for $`\|v - (b + c)\|^2`
+  with $`b \in R` and $`c \in R^\perp`, split along $`R` and $`R^\perp`.
+* {forward}`Submodule.norm_sq_starProjection_eq_inner`: $`\|P(v)\|^2 = \langle P(v), v\rangle` for a
+  real orthogonal projection $`P`.
+* {forward}`Submodule.inner_sub_starProjection_singleton`:
+  inner product of components orthogonal to a vector $`u`.
+* {forward}`Submodule.inner_starProjection_mul_inner_starProjection_of_finrank_eq_one`: the sign
+  identity
+  $`\langle P(x), y\rangle \langle P(y), z\rangle = \langle P(y), y\rangle \langle P(x), z\rangle`
+  for the projection $`P` onto a real line.
+* {forward}`Submodule.inner_starProjection_sq_of_finrank_eq_one`:
+  $`\langle P(x), y\rangle^2 = \langle P(x), x\rangle \langle P(y), y\rangle` for the projection
+  $`P` onto a real line.
+* {forward}`Submodule.finrank_orthogonal_eq_finrank_quotient`: $`\dim K^\perp = \dim(E / K)`.
+* {forward}`Submodule.inner_starProjection_map_apply`:
+  $`\langle P_{e(K)}(e(x)), e(y)\rangle = \langle P_K(x), y\rangle` for a linear isometry
+  equivalence $`e`.
+* {forward}`Submodule.orthogonalProjectionOnto_orthogonal_span_singleton_eq_iff`: the projection
+  onto $`(\mathbb{k} \cdot e)^\perp` sends $`x` to $`y` iff $`x` lies on the line through $`y`
+  parallel to $`e`.
+* {forward}`Submodule.norm_starProjection_singleton`: the projection of $`w` onto the line
+  $`\mathbb{k} \cdot v` has norm $`\|\langle v, w\rangle\| / \|v\|`.
+* {forward}`Submodule.injOn_starProjection_iff_disjoint`: $`P_V` is injective on $`U` if and only if
+  $`U \sqcap V^\perp = \bot`.
+* {forward}`Submodule.rank_le_of_disjoint_orthogonal`: if $`U \sqcap V^\perp = \bot`, then
+  $`\operatorname{rank} U \le \operatorname{rank} V`.
+* {forward}`Submodule.norm_toLp_toMatrix_orthogonalProjectionOnto_mulVec`: the Euclidean norm of the
   matrix projection in orthonormal coordinates equals the distance to the orthogonal complement.
-* `Submodule.starProjection_sub_starProjection_sq_mul_starProjection`,
-  `Submodule.starProjection_mul_starProjection_sub_starProjection_sq`:
-  `(P_U - P_V)² P_U = P_U (P_U - P_V)² = P_U - P_U P_V P_U`.
-* `Submodule.span_range_starProjection_orthogonal_basis_succ`: if the zeroth coordinate of `v` in
-  a basis is nonzero, the projections onto `(𝕜 ∙ v)ᗮ` of the other basis vectors span it.
-* `Submodule.starProjection_comp_eq_self_iff`: `P_U T = T` if and only if the range of `T` lies
-  in `U`.
-* `ContinuousLinearMap.starProjection_topologicalClosure_range_le_iff`: the projection onto the
-  closure of the range of `a` lies under a star projection `r` if and only if `r * a = a`.
-* `Submodule.apply_starProjection_eq_of_forall_mem_orthogonal`,
-  `Submodule.mul_starProjection_eq_self`, `Submodule.commute_starProjection_orthogonal_iff`,
-  `Submodule.apply_mem_of_commute_starProjection`: additive maps vanishing on `Uᗮ` factor through
-  `U.starProjection`, commutation with `Uᗮ.starProjection` is equivalent to commutation with
-  `U.starProjection`, and operators commuting with `U.starProjection` leave `U` invariant.
-* `Submodule.apply_starProjection_orthogonal_apply_starProjection_orthogonal`: a bilinear map
-  vanishing whenever either argument lies in `K` takes the same values on vectors and on their
-  projections onto `Kᗮ`.
-* `Submodule.starProjection_toLinearMap_comp_self`: orthogonal projection is idempotent as a
-  linear map.
-* `Submodule.id_eq_sum_starProjection_toLinearMap_self_orthogonalComplement`:
-  `id = P_U + P_{Uᗮ}` as linear maps.
-* `Submodule.starProjection_comp_comp_starProjection_idem`: two-sided projection compression
-  `Δ ↦ P_W Δ P_K` is idempotent.
-* `LinearIsometryEquiv.conjStarAlgEquiv_starProjection`: conjugating `P_V` by a linear isometry
-  equivalence `e` gives the orthogonal projection onto `e(V)`.
-* `Submodule.ker_one_sub_starProjection_comp`: the kernel of `(1 - P_W) ∘L T` is
-  `W.comap T`.
-* `Submodule.starProjection_orthogonal_ker_one_sub_mul`: the orthogonal projection onto
-  `(ker ((1 - P_U) * P_V))ᗮ` is `P_V - P_{U ⊓ V}`.
+* {forward}`Submodule.starProjection_sub_starProjection_sq_mul_starProjection`,
+  {forward}`Submodule.starProjection_mul_starProjection_sub_starProjection_sq`:
+  $`(P_U - P_V)^2 P_U = P_U (P_U - P_V)^2 = P_U - P_U P_V P_U`.
+* {forward}`Submodule.span_range_starProjection_orthogonal_basis_succ`: if the zeroth coordinate of
+  $`v` in a basis is nonzero, the projections onto $`(\mathbb{k} \cdot v)^\perp` of the other basis
+  vectors span it.
+* {forward}`Submodule.starProjection_comp_eq_self_iff`: $`P_U T = T` if and only if the range of
+  $`T` lies in $`U`.
+* {forward}`ContinuousLinearMap.starProjection_topologicalClosure_range_le_iff`: the projection onto
+  the closure of the range of $`a` lies under a star projection $`r` if and only if
+  $`r \cdot a = a`.
+* {forward}`Submodule.apply_starProjection_eq_of_forall_mem_orthogonal`,
+  {forward}`Submodule.mul_starProjection_eq_self`,
+  {forward}`Submodule.commute_starProjection_orthogonal_iff`,
+  {forward}`Submodule.apply_mem_of_commute_starProjection`: additive maps vanishing on $`U^\perp`
+  factor through {name}`Submodule.starProjection` of $`U`, commutation with $`P_{U^\perp}` is
+  equivalent to commutation with {name}`Submodule.starProjection` of $`U`, and operators commuting
+  with {name}`Submodule.starProjection` of $`U` leave $`U` invariant.
+* {forward}`Submodule.apply_starProjection_orthogonal_apply_starProjection_orthogonal`: a bilinear
+  map vanishing whenever either argument lies in $`K` takes the same values on vectors and on their
+  projections onto $`K^\perp`.
+* {forward}`Submodule.starProjection_toLinearMap_comp_self`: orthogonal projection is idempotent as
+  a linear map.
+* {forward}`Submodule.id_eq_sum_starProjection_toLinearMap_self_orthogonalComplement`:
+  $`\operatorname{id} = P_U + P_{U^\perp}` as linear maps.
+* {forward}`Submodule.starProjection_comp_comp_starProjection_idem`: two-sided projection
+  compression $`\Delta \mapsto P_W \Delta P_K` is idempotent.
+* {forward}`LinearIsometryEquiv.conjStarAlgEquiv_starProjection`: conjugating $`P_V` by a linear
+  isometry equivalence $`e` gives the orthogonal projection onto $`e(V)`.
+* {forward}`Submodule.ker_one_sub_starProjection_comp`: the kernel of $`(1 - P_W) \circ T` is
+  {name}`Submodule.comap` of $`W` under $`T`.
+* {forward}`Submodule.starProjection_orthogonal_ker_one_sub_mul`: the orthogonal projection onto
+  $`(\ker((1 - P_U) \cdot P_V))^\perp` is $`P_V - P_{U \sqcap V}`.
 -/
 
 public section
@@ -176,17 +199,17 @@ open scoped InnerProductSpace Matrix
 
 variable {𝕜 : Type*} {E : Type u} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- Equal subspaces have equal orthogonal projections. This transports `starProjection` along an
-equation of subspaces, where `rw` fails because the `HasOrthogonalProjection` instance depends on
-the subspace. -/
+/-- Equal subspaces have equal orthogonal projections. This transports {name}`starProjection` along
+an equation of subspaces, where {tactic}`rw` fails because the {name}`HasOrthogonalProjection`
+instance depends on the subspace. -/
 theorem starProjection_congr {K₁ K₂ : Submodule 𝕜 E} [K₁.HasOrthogonalProjection]
     [K₂.HasOrthogonalProjection] (h : K₁ = K₂) (x : E) :
     K₁.starProjection x = K₂.starProjection x := by
   subst h
   rfl
 
-/-- For `Z ≤ V`, the projections of `x` onto `Z` and `V` agree exactly when `x` is orthogonal
-to the complement of `Z` inside `V`. -/
+/-- For $`Z \le V`, the projections of {lean}`x` onto {lean}`Z` and {lean}`V` agree exactly when
+{lean}`x` is orthogonal to the complement of {lean}`Z` inside {lean}`V`. -/
 theorem starProjection_eq_iff_mem_orthogonal_inf {𝕜 E : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] {Z V : Submodule 𝕜 E}
     [Z.HasOrthogonalProjection] [V.HasOrthogonalProjection] (hZ : Z ≤ V) {x : E} :
@@ -211,7 +234,7 @@ theorem starProjection_eq_iff_mem_orthogonal_inf {𝕜 E : Type*} [RCLike 𝕜]
 
 variable (U V : Submodule 𝕜 E) [U.HasOrthogonalProjection] [V.HasOrthogonalProjection]
 
-/-- An orthogonal projection is idempotent, evaluated at a vector: `P_U (P_U x) = P_U x`. -/
+/-- An orthogonal projection is idempotent, evaluated at a vector: $`P_U(P_U(x)) = P_U(x)`. -/
 @[simp]
 theorem starProjection_starProjection_apply (x : E) :
     U.starProjection (U.starProjection x) = U.starProjection x :=
@@ -227,8 +250,8 @@ theorem inner_starProjection_orthogonal_eq_infDist_sq (x : E) :
     _ = (Metric.infDist x (U : Set E) : 𝕜) ^ 2 := by
       rw [inner_self_eq_norm_sq_to_K, Uᗮ.norm_starProjection_eq_infDist, orthogonal_orthogonal]
 
-/-- In orthonormal coordinates, the Euclidean norm of the matrix projection onto `U`
-equals the distance from the vector represented by `x` to `Uᗮ`. -/
+/-- In orthonormal coordinates, the Euclidean norm of the matrix projection onto {lean}`U`
+equals the distance from the vector represented by {lean}`x` to {lean}`Uᗮ`. -/
 theorem norm_toLp_toMatrix_orthogonalProjectionOnto_mulVec {ι κ : Type*}
     [Fintype ι] [Fintype κ] [DecidableEq ι]
     (c : OrthonormalBasis ι 𝕜 E) (b : OrthonormalBasis κ 𝕜 U) (x : ι → 𝕜) :
@@ -251,7 +274,7 @@ theorem norm_toLp_toMatrix_orthogonalProjectionOnto_mulVec {ι κ : Type*}
   rw [heq, LinearIsometryEquiv.norm_map, ← Submodule.norm_coe,
     Submodule.coe_orthogonalProjectionOnto_apply, U.norm_starProjection_eq_infDist]
 
-/-- One half of `norm_starProjection_comp_starProjection_comm`. -/
+/-- One half of {forward}`norm_starProjection_comp_starProjection_comm`. -/
 private theorem norm_starProjection_comp_starProjection_le :
     ‖U.starProjection ∘L V.starProjection‖ ≤ ‖V.starProjection ∘L U.starProjection‖ := by
   -- For `y = P_U P_V x`, `‖y‖² = Re ⟪x, P_V P_U y⟫` because both projections are symmetric and
@@ -279,14 +302,15 @@ private theorem norm_starProjection_comp_starProjection_le :
   · exact le_of_mul_le_mul_right key h
 
 /-- The two products of a pair of orthogonal projections have the same operator norm, that is,
-`‖T‖ = ‖T†‖` for `T = P_U P_V`. No completeness of `E` is assumed. -/
+$`\|T\| = \|T^\dagger\|` for $`T = P_U P_V`. No completeness of {lean}`E` is assumed. -/
 theorem norm_starProjection_comp_starProjection_comm :
     ‖U.starProjection ∘L V.starProjection‖ = ‖V.starProjection ∘L U.starProjection‖ :=
   (norm_starProjection_comp_starProjection_le U V).antisymm
     (norm_starProjection_comp_starProjection_le V U)
 
-/-- A linear map `T P_U` that factors through the projection onto `U` has rank at most
-`rank U`, the two ranks compared in a common universe. The target `F` carries no topology. -/
+/-- A linear map $`T P_U` that factors through the projection onto {lean}`U` has rank at most
+$`\operatorname{rank} U`, the two ranks compared in a common universe. The target {lean}`F` carries
+no topology. -/
 theorem lift_rank_comp_starProjection_le {F : Type v} [AddCommMonoid F] [Module 𝕜 F]
     (T : E →ₗ[𝕜] F) :
     Cardinal.lift.{u} (T ∘ₗ (U.starProjection : E →ₗ[𝕜] E)).rank ≤
@@ -294,7 +318,7 @@ theorem lift_rank_comp_starProjection_le {F : Type v} [AddCommMonoid F] [Module 
   refine (LinearMap.lift_rank_comp_le_right (U.starProjection : E →ₗ[𝕜] E) T).trans_eq ?_
   rw [LinearMap.rank, range_starProjection]
 
-/-- A map `T P_U` that factors through the projection onto `U` has rank at most `dim U`. -/
+/-- A map $`T P_U` that factors through the projection onto {lean}`U` has rank at most $`\dim U`. -/
 theorem finrank_range_comp_starProjection_le {F : Type*} [AddCommMonoid F] [Module 𝕜 F]
     [FiniteDimensional 𝕜 U] (T : E →ₗ[𝕜] F) :
     Module.finrank 𝕜 (LinearMap.range (T ∘ₗ (U.starProjection : E →ₗ[𝕜] E))) ≤
@@ -302,20 +326,21 @@ theorem finrank_range_comp_starProjection_le {F : Type*} [AddCommMonoid F] [Modu
   Module.finrank_le_finrank_of_rank_le_rank (U.lift_rank_comp_starProjection_le T)
     (Module.rank_lt_aleph0 𝕜 U)
 
-/-- Orthogonal projection onto `U` is idempotent as an algebraic linear map. -/
+/-- Orthogonal projection onto {lean}`U` is idempotent as an algebraic linear map. -/
 @[simp]
 theorem starProjection_toLinearMap_comp_self :
     U.starProjection.toLinearMap ∘ₗ U.starProjection.toLinearMap = U.starProjection.toLinearMap :=
   (Module.End.mul_eq_comp _ _).symm.trans
     (ContinuousLinearMap.IsIdempotentElem.toLinearMap U.isIdempotentElem_starProjection).eq
 
-/-- As algebraic linear maps, the orthogonal projections onto `U` and `Uᗮ` sum to the identity. -/
+/-- As algebraic linear maps, the orthogonal projections onto {lean}`U` and {lean}`Uᗮ` sum to the
+identity. -/
 theorem id_eq_sum_starProjection_toLinearMap_self_orthogonalComplement :
     (LinearMap.id : E →ₗ[𝕜] E) = U.starProjection.toLinearMap + Uᗮ.starProjection.toLinearMap :=
   congrArg ContinuousLinearMap.toLinearMap U.id_eq_sum_starProjection_self_orthogonalComplement
 
 omit [U.HasOrthogonalProjection] [V.HasOrthogonalProjection] in
-/-- Two-sided projection compression `Δ ↦ P_W Δ P_K` is idempotent. -/
+/-- Two-sided projection compression $`\Delta \mapsto P_W \Delta P_K` is idempotent. -/
 theorem starProjection_comp_comp_starProjection_idem {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace 𝕜 F] (W : Submodule 𝕜 F) (K : Submodule 𝕜 E)
     [W.HasOrthogonalProjection] [K.HasOrthogonalProjection] (Δ : E →ₗ[𝕜] F) :
@@ -328,8 +353,8 @@ theorem starProjection_comp_comp_starProjection_idem {F : Type*} [NormedAddCommG
     W.starProjection_toLinearMap_comp_self]
 
 omit [U.HasOrthogonalProjection] [V.HasOrthogonalProjection] in
-/-- For finite-dimensional subspaces of the same dimension, `U ⊓ Vᗮ` and `V ⊓ Uᗮ` have the same
-dimension. -/
+/-- For finite-dimensional subspaces of the same dimension, {lean}`U ⊓ Vᗮ` and {lean}`V ⊓ Uᗮ` have
+the same dimension. -/
 theorem finrank_inf_orthogonal_comm [FiniteDimensional 𝕜 U] [FiniteDimensional 𝕜 V]
     (h : Module.finrank 𝕜 U = Module.finrank 𝕜 V) :
     Module.finrank 𝕜 ↥(U ⊓ Vᗮ) = Module.finrank 𝕜 ↥(V ⊓ Uᗮ) := by
@@ -351,7 +376,7 @@ theorem finrank_inf_orthogonal_comm [FiniteDimensional 𝕜 U] [FiniteDimensiona
   omega
 
 /-- In a finite-dimensional inner product space, the orthogonal complement of the span of a
-nonzero vector has codimension one. Unlike `Submodule.finrank_orthogonal_span_singleton`, the
+nonzero vector has codimension one. Unlike {name}`Submodule.finrank_orthogonal_span_singleton`, the
 dimension of the ambient space is not fixed in advance. -/
 theorem finrank_orthogonal_span_singleton_eq_finrank_sub_one [FiniteDimensional 𝕜 E] {v : E}
     (hv : v ≠ 0) : Module.finrank 𝕜 (𝕜 ∙ v)ᗮ = Module.finrank 𝕜 E - 1 := by
@@ -364,9 +389,9 @@ theorem isCompl_orthogonal_span_of_finite {s : Set E} (hs : s.Finite) :
   have : FiniteDimensional 𝕜 (span 𝕜 s) := FiniteDimensional.span_of_finite 𝕜 hs
   (span 𝕜 s).isCompl_orthogonal
 
-/-- For a finite-dimensional subspace `V` and a subspace `U` with `dim V ≤ dim U`, a lower bound
-`k ‖u‖² ≤ ‖P_V u‖²` on the cosines of `U` towards `V` transfers to the same lower bound for `V`
-towards `U`. -/
+/-- For a finite-dimensional subspace {lean}`V` and a subspace {lean}`U` with $`\dim V \le \dim U`,
+a lower bound $`k \|u\|^2 \le \|P_V(u)\|^2` on the cosines of {lean}`U` towards {lean}`V` transfers
+to the same lower bound for {lean}`V` towards {lean}`U`. -/
 theorem mul_norm_sq_le_norm_starProjection_sq_of_finrank_le [FiniteDimensional 𝕜 V]
     (h : Module.finrank 𝕜 V ≤ Module.finrank 𝕜 U) {k : ℝ}
     (hU : ∀ u ∈ U, k * ‖u‖ ^ 2 ≤ ‖V.starProjection u‖ ^ 2) {v : E} (hv : v ∈ V) :
@@ -416,14 +441,16 @@ theorem mul_norm_sq_le_norm_starProjection_sq_of_finrank_le [FiniteDimensional �
     mul_le_mul_of_nonneg_left hw' (sq_nonneg ‖U.starProjection v‖),
     pow_le_pow_left₀ (by positivity) hinner 2]
 
-/-- A vector whose norm is at most that of its orthogonal projection onto `U` is that projection,
-since the projection never increases the norm and only fixes the norm of vectors of `U`. -/
+/-- A vector whose norm is at most that of its orthogonal projection onto {lean}`U` is that
+projection, since the projection never increases the norm and only fixes the norm of vectors of
+{lean}`U`. -/
 theorem eq_starProjection_of_norm_le {w : E} (hw : ‖w‖ ≤ ‖U.starProjection w‖) :
     w = U.starProjection w :=
   (starProjection_eq_self_iff.2 ((U.mem_iff_norm_starProjection w).2
     ((U.norm_starProjection_apply_le w).antisymm hw))).symm
 
-/-- A vector lies in `U` if and only if adding a vector of `Uᗮ` never decreases its norm. -/
+/-- A vector lies in {lean}`U` if and only if adding a vector of {lean}`Uᗮ` never decreases its
+norm. -/
 theorem mem_iff_forall_mem_orthogonal_norm_le_norm_add {v : E} :
     v ∈ U ↔ ∀ w ∈ Uᗮ, ‖v‖ ≤ ‖v + w‖ := by
   refine ⟨fun hv w hw ↦ ?_, fun h ↦ ?_⟩
@@ -438,7 +465,7 @@ theorem mem_iff_forall_mem_orthogonal_norm_le_norm_add {v : E} :
     exact U.starProjection_apply_mem v
 
 /-- Perturbing a subspace in orthogonal-projection operator norm increases the distance from any
-vector `w` to the subspace by at most `‖P_U - P_V‖ * ‖w‖`. -/
+vector {lean}`w` to the subspace by at most $`\|P_U - P_V\| \cdot \|w\|`. -/
 theorem infDist_le_add_norm_starProjection_sub_mul (w : E) :
     Metric.infDist w U ≤ Metric.infDist w V + ‖U.starProjection - V.starProjection‖ * ‖w‖ := by
   rw [← U.dist_starProjection_eq_infDist, ← V.dist_starProjection_eq_infDist,
@@ -453,15 +480,15 @@ theorem infDist_le_add_norm_starProjection_sub_mul (w : E) :
         exact le_opNorm _ w
 
 omit [U.HasOrthogonalProjection] in
-/-- The orthogonal projection onto `V` is injective on `U` exactly when `U ⊓ Vᗮ = ⊥`, since its
-kernel is `Vᗮ`. -/
+/-- The orthogonal projection onto {lean}`V` is injective on {lean}`U` exactly when
+{lean}`U ⊓ Vᗮ = ⊥`, since its kernel is {lean}`Vᗮ`. -/
 theorem injOn_starProjection_iff_disjoint : Set.InjOn V.starProjection U ↔ Disjoint U Vᗮ := by
   simpa using (LinearMap.disjoint_ker_iff_injOn (f := (V.starProjection : E →ₗ[𝕜] E))
     (p := U)).symm
 
 omit [U.HasOrthogonalProjection] in
-/-- If no nonzero vector of `U` is orthogonal to `V`, then the rank of `U` is at most that of `V`:
-the orthogonal projection onto `V` is injective on `U`. -/
+/-- If no nonzero vector of {lean}`U` is orthogonal to {lean}`V`, then the rank of {lean}`U` is at
+most that of {lean}`V`: the orthogonal projection onto {lean}`V` is injective on {lean}`U`. -/
 theorem rank_le_of_disjoint_orthogonal (h : Disjoint U Vᗮ) : Module.rank 𝕜 U ≤ Module.rank 𝕜 V := by
   refine LinearMap.rank_le_of_injective
     ((V.orthogonalProjectionOnto : E →ₗ[𝕜] V) ∘ₗ U.subtype) fun x y hxy ↦ ?_
@@ -470,7 +497,7 @@ theorem rank_le_of_disjoint_orthogonal (h : Disjoint U Vᗮ) : Module.rank 𝕜 
     exact congr_arg ((↑) : V → E) hxy
   exact Subtype.ext <| (injOn_starProjection_iff_disjoint U V).2 h x.property y.property hxy'
 
-/-- Compressing `(P_U - P_V)²` to `U` on the right gives `P_U - P_U P_V P_U`. -/
+/-- Compressing $`(P_U - P_V)^2` to {lean}`U` on the right gives $`P_U - P_U P_V P_U`. -/
 theorem starProjection_sub_starProjection_sq_mul_starProjection :
     (U.starProjection - V.starProjection) ^ 2 * U.starProjection =
       U.starProjection - U.starProjection * V.starProjection * U.starProjection := by
@@ -479,7 +506,7 @@ theorem starProjection_sub_starProjection_sq_mul_starProjection :
   simp only [sq, sub_mul, mul_sub, mul_assoc, hP.eq, hQ.mul_self_mul]
   abel
 
-/-- Compressing `(P_U - P_V)²` to `U` on the left gives `P_U - P_U P_V P_U`. -/
+/-- Compressing $`(P_U - P_V)^2` to {lean}`U` on the left gives $`P_U - P_U P_V P_U`. -/
 theorem starProjection_mul_starProjection_sub_starProjection_sq :
     U.starProjection * (U.starProjection - V.starProjection) ^ 2 =
       U.starProjection - U.starProjection * V.starProjection * U.starProjection := by
@@ -488,14 +515,15 @@ theorem starProjection_mul_starProjection_sub_starProjection_sq :
   simp only [sq, sub_mul, mul_sub, mul_assoc, hP.eq, hQ.eq, hP.mul_self_mul]
   abel
 
-/-- The range of the complementary projection `1 - P_U` is the orthogonal complement `Uᗮ`. -/
+/-- The range of the complementary projection $`1 - P_U` is the orthogonal complement {lean}`Uᗮ`. -/
 @[simp]
 theorem range_one_sub_starProjection :
     LinearMap.range (1 - (U.starProjection : E →ₗ[𝕜] E)) = Uᗮ := by
   rw [← ContinuousLinearMap.toLinearMap_one, ← ContinuousLinearMap.toLinearMap_sub,
     ← starProjection_orthogonal', range_starProjection]
 
-/-- Restricting the orthogonal projection onto `U` to `U` itself gives the identity map. -/
+/-- Restricting the orthogonal projection onto {lean}`U` to {lean}`U` itself gives the identity map.
+-/
 @[simp]
 theorem orthogonalProjectionOnto_comp_subtypeL :
     U.orthogonalProjectionOnto ∘L U.subtypeL = ContinuousLinearMap.id 𝕜 U := by
@@ -529,20 +557,22 @@ theorem norm_comp_starProjection_eq_norm_comp_subtypeL (T : E →L[𝕜] F) :
 
 end Norm
 
-/-- The orthogonal projection onto `U` of `x + y`, with `x ∈ U` and `y ∈ Uᗮ`, is `x`. -/
+/-- The orthogonal projection onto {lean}`U` of $`x + y`, with $`x \in U` and $`y \in U^\perp`, is
+{lean}`x`. -/
 theorem orthogonalProjectionOnto_coe_add (x : U) (y : Uᗮ) :
     U.orthogonalProjectionOnto ((x : E) + y) = x := by
   rw [map_add, U.orthogonalProjectionOnto_mem_subspace_eq_self,
     U.orthogonalProjectionOnto_apply_of_mem_orthogonal y.property, add_zero]
 
-/-- The orthogonal projection onto `Uᗮ` of `x + y`, with `x ∈ U` and `y ∈ Uᗮ`, is `y`. -/
+/-- The orthogonal projection onto {lean}`Uᗮ` of $`x + y`, with $`x \in U` and $`y \in U^\perp`, is
+{lean}`y`. -/
 theorem orthogonalProjectionOnto_orthogonal_coe_add (x : U) (y : Uᗮ) :
     Uᗮ.orthogonalProjectionOnto ((x : E) + y) = y := by
   rw [map_add, U.orthogonalProjectionOnto_orthogonal_apply_eq_zero x.property,
     Uᗮ.orthogonalProjectionOnto_mem_subspace_eq_self, zero_add]
 
-/-- The inverse of the splitting `U × Uᗮ ≃ E` sends `v` to its orthogonal projections onto `U` and
-onto `Uᗮ`. -/
+/-- The inverse of the splitting {lean}`U × Uᗮ ≃ E` sends {lean}`v` to its orthogonal projections
+onto {lean}`U` and onto {lean}`Uᗮ`. -/
 theorem prodEquivOfIsCompl_orthogonal_symm_apply (v : E) :
     (U.prodEquivOfIsCompl Uᗮ U.isCompl_orthogonal).symm v =
       (U.orthogonalProjectionOnto v, Uᗮ.orthogonalProjectionOnto v) := by
@@ -550,8 +580,9 @@ theorem prodEquivOfIsCompl_orthogonal_symm_apply (v : E) :
   rw [LinearEquiv.symm_apply_apply, coe_prodEquivOfIsCompl', orthogonalProjectionOnto_coe_add,
     orthogonalProjectionOnto_orthogonal_coe_add]
 
-/-- The cylinder over `s ⊆ U` along `Uᗮ`, the set `{y + z | y ∈ s, z ∈ Uᗮ}`, is the preimage of
-`s` under the orthogonal projection onto `U`. -/
+/-- The cylinder over $`s \subseteq U` along {lean}`Uᗮ`, the set
+$`\{y + z \mid y \in s,\ z \in U^\perp\}`, is the preimage of {lean}`s` under the orthogonal
+projection onto {lean}`U`. -/
 theorem preimage_orthogonalProjectionOnto_eq (s : Set U) :
     U.orthogonalProjectionOnto ⁻¹' s = {x | ∃ y ∈ s, ∃ z ∈ Uᗮ, (y : E) + z = x} := by
   ext x
@@ -561,15 +592,17 @@ theorem preimage_orthogonalProjectionOnto_eq (s : Set U) :
   rwa [Set.mem_preimage, map_add, U.orthogonalProjectionOnto_mem_subspace_eq_self,
     U.orthogonalProjectionOnto_eq_zero_iff.2 hz, add_zero]
 
-/-- For `u ∈ U` and any predicate `p` on `𝕜`, the cylinder over `{y ∈ U | p ⟪y, u⟫}` is
-`{x ∈ E | p ⟪x, u⟫}`. For instance, over `ℝ` with `p = (· < s)`, the cylinder over the
-half-space `{y ∈ U | ⟪y, u⟫ < s}` of `U` is the half-space `{x ∈ E | ⟪x, u⟫ < s}` of `E`. -/
+/-- For $`u \in U` and any predicate {lean}`p` on {lean}`𝕜`, the cylinder over
+$`\{y \in U \mid p(\langle y, u\rangle)\}` is $`\{x \in E \mid p(\langle x, u\rangle)\}`. For
+instance, over $`\mathbb{R}` with $`p = (\cdot < s)`, the cylinder over the half-space
+$`\{y \in U \mid \langle y, u\rangle < s\}` of {lean}`U` is the half-space
+$`\{x \in E \mid \langle x, u\rangle < s\}` of {lean}`E`. -/
 theorem preimage_orthogonalProjectionOnto_setOf_inner (u : U) (p : 𝕜 → Prop) :
     U.orthogonalProjectionOnto ⁻¹' {y | p ⟪y, u⟫_𝕜} = {x : E | p ⟪x, (u : E)⟫_𝕜} := by
   ext x
   simp only [Set.mem_preimage, Set.mem_ofPred_eq, inner_orthogonalProjectionOnto_eq_of_mem_right]
 
-/-- The adjoint of the inclusion `U → E` is the orthogonal projection `E → U`.
+/-- The adjoint of the inclusion $`U \to E` is the orthogonal projection $`E \to U`.
 Both maps are regarded as finite-dimensional algebraic linear maps. -/
 @[simp]
 theorem adjoint_subtype [FiniteDimensional 𝕜 E] :
@@ -584,16 +617,16 @@ theorem adjoint_subtype [FiniteDimensional 𝕜 E] :
   rw [U.inner_starProjection_left_eq_right,
     U.starProjection_eq_self_iff.mpr y.property]
 
-/-- The algebraic adjoint of the orthogonal projection `E → U` is the inclusion `U → E`.
+/-- The algebraic adjoint of the orthogonal projection $`E \to U` is the inclusion $`U \to E`.
 This is the elementary simplification rule for the adjoints of cross-projections and
-self-adjoint compressions, together with `LinearMap.adjoint_comp`. -/
+self-adjoint compressions, together with {name}`LinearMap.adjoint_comp`. -/
 @[simp]
 theorem adjoint_orthogonalProjectionOnto_toLinearMap [FiniteDimensional 𝕜 E] :
     LinearMap.adjoint U.orthogonalProjectionOnto.toLinearMap = U.subtype := by
   rw [← U.adjoint_subtype, LinearMap.adjoint_adjoint]
 
-/-- If the zeroth coordinate of `v` in a basis `b` is nonzero, then the orthogonal projections onto
-`(𝕜 ∙ v)ᗮ` of the remaining basis vectors span `(𝕜 ∙ v)ᗮ`. -/
+/-- If the zeroth coordinate of {lean}`v` in a basis {lean}`b` is nonzero, then the orthogonal
+projections onto {lean}`(𝕜 ∙ v)ᗮ` of the remaining basis vectors span {lean}`(𝕜 ∙ v)ᗮ`. -/
 theorem span_range_starProjection_orthogonal_basis_succ
     {k : ℕ} (b : Module.Basis (Fin (k + 1)) 𝕜 E) {v : E} (hv : b.repr v 0 ≠ 0) :
     span 𝕜 (Set.range fun j : Fin k ↦ (𝕜 ∙ v)ᗮ.starProjection (b j.succ)) = (𝕜 ∙ v)ᗮ := by
@@ -623,15 +656,15 @@ theorem span_range_starProjection_orthogonal_basis_succ
   rw [hw']
   exact sum_mem fun j _ ↦ smul_mem _ _ (subset_span ⟨j, rfl⟩)
 
-/-- The orthogonal complement of `K` has the dimension of the quotient by `K`; in particular the
-normal space of a hyperplane is a line. -/
+/-- The orthogonal complement of {lean}`K` has the dimension of the quotient by {lean}`K`; in
+particular the normal space of a hyperplane is a line. -/
 theorem finrank_orthogonal_eq_finrank_quotient (K : Submodule 𝕜 E) [K.HasOrthogonalProjection] :
     Module.finrank 𝕜 Kᗮ = Module.finrank 𝕜 (E ⧸ K) :=
   (K.quotientEquivOfIsCompl Kᗮ K.isCompl_orthogonal).finrank_eq.symm
 
-/-- A linear isometry equivalence `e` transports orthogonal projections: projecting `e x` onto
-the image of `K` and pairing with `e y` gives the inner product of the projection of `x` onto `K`
-with `y`. -/
+/-- A linear isometry equivalence {lean}`e` transports orthogonal projections: projecting
+{lean}`e x` onto the image of {lean}`K` and pairing with {lean}`e y` gives the inner product of the
+projection of {lean}`x` onto {lean}`K` with {lean}`y`. -/
 theorem inner_starProjection_map_apply {E' : Type*} [NormedAddCommGroup E']
     [InnerProductSpace 𝕜 E'] (e : E ≃ₗᵢ[𝕜] E') (K : Submodule 𝕜 E) [K.HasOrthogonalProjection]
     (x y : E) :
@@ -639,8 +672,8 @@ theorem inner_starProjection_map_apply {E' : Type*} [NormedAddCommGroup E']
       ⟪K.starProjection x, y⟫_𝕜 := by
   rw [starProjection_map_apply, e.symm_apply_apply, e.inner_map_map]
 
-/-- The orthogonal projection onto `(𝕜 ∙ e)ᗮ` sends `x` to `y` exactly when `x` lies on the line
-through `y` parallel to `e`. -/
+/-- The orthogonal projection onto {lean}`(𝕜 ∙ e)ᗮ` sends {lean}`x` to {lean}`y` exactly when
+{lean}`x` lies on the line through {lean}`y` parallel to {lean}`e`. -/
 theorem orthogonalProjectionOnto_orthogonal_span_singleton_eq_iff {e : E} (y : (𝕜 ∙ e)ᗮ)
     (x : E) : (𝕜 ∙ e)ᗮ.orthogonalProjectionOnto x = y ↔ ∃ t : 𝕜, (y : E) + t • e = x := by
   constructor
@@ -653,8 +686,8 @@ theorem orthogonalProjectionOnto_orthogonal_span_singleton_eq_iff {e : E} (y : (
     rw [map_add, map_smul, orthogonalProjectionOnto_orthogonalComplement_singleton_eq_zero,
       smul_zero, add_zero, orthogonalProjectionOnto_mem_subspace_eq_self]
 
-/-- The norm of the projection of `w` onto the line spanned by `v` is `‖⟪v, w⟫‖ / ‖v‖`. This also
-holds for `v = 0`, by the convention `x / 0 = 0`. -/
+/-- The norm of the projection of {lean}`w` onto the line spanned by {lean}`v` is
+$`\|\langle v, w\rangle\| / \|v\|`. This also holds for $`v = 0`, by the convention $`x / 0 = 0`. -/
 theorem norm_starProjection_singleton (v w : E) :
     ‖(𝕜 ∙ v).starProjection w‖ = ‖⟪v, w⟫_𝕜‖ / ‖v‖ := by
   rcases eq_or_ne v 0 with rfl | hv
@@ -669,9 +702,9 @@ section Real
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   (R : Submodule ℝ F) [R.HasOrthogonalProjection]
 
-/-- Pythagoras for the squared distance from `b + c`, where `b ∈ R` and `c ∈ Rᗮ`: the
-components of `v - (b + c)` along `R` and `Rᗮ` are `P v - b` and `v - P v - c`, where `P` is the
-orthogonal projection onto `R`. -/
+/-- Pythagoras for the squared distance from $`b + c`, where $`b \in R` and {lean}`c ∈ Rᗮ`: the
+components of $`v - (b + c)` along {lean}`R` and {lean}`Rᗮ` are $`P(v) - b` and $`v - P(v) - c`,
+where $`P` is the orthogonal projection onto {lean}`R`. -/
 theorem norm_sub_add_sq_of_mem_of_mem_orthogonal (v : F) {b c : F} (hb : b ∈ R) (hc : c ∈ Rᗮ) :
     ‖v - (b + c)‖ ^ 2 = ‖R.starProjection v‖ ^ 2 + ‖v - R.starProjection v - c‖ ^ 2 -
       2 * ⟪b, R.starProjection v⟫_ℝ + ‖b‖ ^ 2 := by
@@ -683,17 +716,17 @@ theorem norm_sub_add_sq_of_mem_of_mem_orthogonal (v : F) {b c : F} (hb : b ∈ R
     norm_sub_sq_real, real_inner_comm]
   ring
 
-/-- The squared norm of the orthogonal projection `P` onto `R` is the quadratic form of `P`:
-`‖P v‖² = ⟪P v, v⟫`. -/
+/-- The squared norm of the orthogonal projection $`P` onto {lean}`R` is the quadratic form of $`P`:
+$`\|P(v)\|^2 = \langle P(v), v\rangle`. -/
 theorem norm_sq_starProjection_eq_inner (v : F) :
     ‖R.starProjection v‖ ^ 2 = ⟪R.starProjection v, v⟫_ℝ := by
   rw [← RCLike.re_to_real (x := ⟪_, _⟫_ℝ), R.re_inner_starProjection_eq_normSq,
     starProjection_apply, norm_coe]
 
 omit R [R.HasOrthogonalProjection] in
-/-- The inner product of the components of `v` and `w` orthogonal to a vector `u`:
-`⟪v - P_u v, w - P_u w⟫ = ⟪v, w⟫ - ⟪v, u⟫ * ⟪w, u⟫ / ‖u‖²`. Holds for `u = 0` as well by the
-division-by-zero convention `x / 0 = 0`. -/
+/-- The inner product of the components of {lean}`v` and {lean}`w` orthogonal to a vector {lean}`u`:
+$`\langle v - P_u(v), w - P_u(w)\rangle = \langle v, w\rangle - \langle v, u\rangle \cdot \langle w, u\rangle / \|u\|^2`.
+Holds for $`u = 0` as well by the division-by-zero convention $`x / 0 = 0`. -/
 theorem inner_sub_starProjection_singleton (u v w : F) :
     ⟪v - (ℝ ∙ u).starProjection v, w - (ℝ ∙ u).starProjection w⟫_ℝ =
       ⟪v, w⟫_ℝ - ⟪v, u⟫_ℝ * ⟪w, u⟫_ℝ / ‖u‖ ^ 2 := by
@@ -704,9 +737,11 @@ theorem inner_sub_starProjection_singleton (u v w : F) :
     real_inner_comm u w]
   ring
 
-/-- For the orthogonal projection `P` onto a line, `⟪P x, y⟫ ⟪P y, z⟫ = ⟪P y, y⟫ ⟪P x, z⟫`: if `n`
-spans the line, both sides are `⟪n, x⟫ ⟪n, y⟫² ⟪n, z⟫ / ‖n‖⁴`. In particular, lying strictly on the
-same side of the orthogonal hyperplane is a transitive relation. -/
+/-- For the orthogonal projection $`P` onto a line,
+$`\langle P(x), y\rangle \langle P(y), z\rangle = \langle P(y), y\rangle \langle P(x), z\rangle`: if
+$`n` spans the line, both sides are
+$`\langle n, x\rangle \langle n, y\rangle^2 \langle n, z\rangle / \|n\|^4`. In particular, lying
+strictly on the same side of the orthogonal hyperplane is a transitive relation. -/
 theorem inner_starProjection_mul_inner_starProjection_of_finrank_eq_one (L : Submodule ℝ F)
     [L.HasOrthogonalProjection] (hL : Module.finrank ℝ L = 1) (x y z : F) :
     ⟪L.starProjection x, y⟫_ℝ * ⟪L.starProjection y, z⟫_ℝ =
@@ -716,8 +751,9 @@ theorem inner_starProjection_mul_inner_starProjection_of_finrank_eq_one (L : Sub
   simp only [starProjection_singleton, real_inner_smul_left, RCLike.ofReal_real_eq_id, id_eq]
   ring
 
-/-- For the orthogonal projection `P` onto a line, `⟪P x, y⟫² = ⟪P x, x⟫ ⟪P y, y⟫`. In particular
-`⟪P x, y⟫` vanishes exactly when `x` or `y` is orthogonal to the line. -/
+/-- For the orthogonal projection $`P` onto a line,
+$`\langle P(x), y\rangle^2 = \langle P(x), x\rangle \langle P(y), y\rangle`. In particular
+$`\langle P(x), y\rangle` vanishes exactly when {lean}`x` or {lean}`y` is orthogonal to the line. -/
 theorem inner_starProjection_sq_of_finrank_eq_one (L : Submodule ℝ F) [L.HasOrthogonalProjection]
     (hL : Module.finrank ℝ L = 1) (x y : F) :
     ⟪L.starProjection x, y⟫_ℝ ^ 2 = ⟪L.starProjection x, x⟫_ℝ * ⟪L.starProjection y, y⟫_ℝ := by
@@ -731,7 +767,8 @@ end Real
 
 section Commute
 
-/-- If an additive map `T` vanishes on `Uᗮ`, then `T (U.starProjection x) = T x` for every `x`. -/
+/-- If an additive map {lean}`T` vanishes on {lean}`Uᗮ`, then {lean}`T (U.starProjection x) = T x`
+for every {lean}`x`. -/
 theorem apply_starProjection_eq_of_forall_mem_orthogonal
     {F : Type*} [AddZeroClass F] {G : Type*} [FunLike G E F] [AddHomClass G E F]
     {U : Submodule 𝕜 E} [U.HasOrthogonalProjection] {T : G}
@@ -739,8 +776,9 @@ theorem apply_starProjection_eq_of_forall_mem_orthogonal
   have h := congrArg T (sub_add_cancel x (U.starProjection x))
   rwa [map_add, hker _ (U.sub_starProjection_mem_orthogonal x), zero_add] at h
 
-/-- A bilinear map `B` vanishing whenever either argument lies in `K` takes the same values on
-vectors and on their projections onto `Kᗮ`: `B (P_{Kᗮ} x) (P_{Kᗮ} y) = B x y`. -/
+/-- A bilinear map {lean}`B` vanishing whenever either argument lies in {lean}`K` takes the same
+values on vectors and on their projections onto {lean}`Kᗮ`:
+$`B(P_{K^\perp}(x), P_{K^\perp}(y)) = B(x, y)`. -/
 theorem apply_starProjection_orthogonal_apply_starProjection_orthogonal
     {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     {K : Submodule 𝕜 E} [K.HasOrthogonalProjection] {B : E →L[𝕜] E →L[𝕜] F}
@@ -751,21 +789,23 @@ theorem apply_starProjection_orthogonal_apply_starProjection_orthogonal
     Kᗮ.apply_starProjection_eq_of_forall_mem_orthogonal (T := B x) fun k hk ↦
       hright k (K.orthogonal_orthogonal ▸ hk) x]
 
-/-- A bounded operator vanishing on `Uᗮ` is fixed by right multiplication by `U.starProjection`. -/
+/-- A bounded operator vanishing on {lean}`Uᗮ` is fixed by right multiplication by
+{lean}`U.starProjection`. -/
 theorem mul_starProjection_eq_self {U : Submodule 𝕜 E} [U.HasOrthogonalProjection]
     {T : E →L[𝕜] E} (hker : ∀ x ∈ Uᗮ, T x = 0) : T * U.starProjection = T := by
   ext x
   simpa only [_root_.mul_apply_eq_comp] using
     U.apply_starProjection_eq_of_forall_mem_orthogonal hker x
 
-/-- `T * U.starProjection` vanishes exactly when the bounded operator `T` vanishes on `U`. -/
+/-- {lean}`T * U.starProjection` vanishes exactly when the bounded operator {lean}`T` vanishes on
+{lean}`U`. -/
 theorem mul_starProjection_eq_zero_iff {U : Submodule 𝕜 E} [U.HasOrthogonalProjection]
     {T : E →L[𝕜] E} : T * U.starProjection = 0 ↔ ∀ u ∈ U, T u = 0 :=
   ⟨fun h u hu ↦ by simpa [U.starProjection_eq_self_iff.2 hu] using congr($h u),
     fun h ↦ ContinuousLinearMap.ext fun x ↦ h _ (U.starProjection_apply_mem x)⟩
 
-/-- An operator into `E` is fixed by left composition with `U.starProjection` exactly when its
-range lies in `U`. -/
+/-- An operator into {lean}`E` is fixed by left composition with {lean}`U.starProjection` exactly
+when its range lies in {lean}`U`. -/
 theorem starProjection_comp_eq_self_iff {F : Type*} [AddCommMonoid F] [Module 𝕜 F]
     [TopologicalSpace F] {U : Submodule 𝕜 E} [U.HasOrthogonalProjection] {T : F →L[𝕜] E} :
     U.starProjection ∘L T = T ↔ T.range ≤ U := by
@@ -775,8 +815,8 @@ theorem starProjection_comp_eq_self_iff {F : Type*} [AddCommMonoid F] [Module �
   rw [← hT]
   exact U.starProjection_apply_mem _
 
-/-- A bounded operator commutes with `Uᗮ.starProjection` if and only if it commutes with
-`U.starProjection`. -/
+/-- A bounded operator commutes with {lean}`Uᗮ.starProjection` if and only if it commutes with
+{lean}`U.starProjection`. -/
 @[simp]
 theorem commute_starProjection_orthogonal_iff {U : Submodule 𝕜 E} [U.HasOrthogonalProjection]
     {y : E →L[𝕜] E} : Commute Uᗮ.starProjection y ↔ Commute U.starProjection y := by
@@ -786,7 +826,7 @@ theorem commute_starProjection_orthogonal_iff {U : Submodule 𝕜 E} [U.HasOrtho
   · rw [U.starProjection_orthogonal']
     exact (Commute.one_left y).sub_left h
 
-/-- A bounded operator commuting with `U.starProjection` leaves `U` invariant. -/
+/-- A bounded operator commuting with {lean}`U.starProjection` leaves {lean}`U` invariant. -/
 theorem apply_mem_of_commute_starProjection {U : Submodule 𝕜 E} [U.HasOrthogonalProjection]
     {y : E →L[𝕜] E} (hy : Commute U.starProjection y) {x : E} (hx : x ∈ U) :
     y x ∈ U := by
@@ -794,7 +834,8 @@ theorem apply_mem_of_commute_starProjection {U : Submodule 𝕜 E} [U.HasOrthogo
 
 end Commute
 
-/-- The kernel of `(1 - P_W) ∘L T` is the preimage `W.comap T`. -/
+/-- The kernel of $`(1 - P_W) \circ T` is the preimage {name}`Submodule.comap` of $`W` under $`T`.
+-/
 theorem ker_one_sub_starProjection_comp {F : Type*} [AddCommMonoid F] [Module 𝕜 F]
     [TopologicalSpace F] (W : Submodule 𝕜 E) [W.HasOrthogonalProjection] (T : F →L[𝕜] E) :
     ((1 - W.starProjection) ∘L T).ker = W.comap (T : F →ₗ[𝕜] E) := by
@@ -803,7 +844,8 @@ theorem ker_one_sub_starProjection_comp {F : Type*} [AddCommMonoid F] [Module �
     _root_.sub_apply, one_apply_eq_self, Submodule.mem_comap, sub_eq_zero]
   exact eq_comm.trans W.starProjection_eq_self_iff
 
-/-- The orthogonal projection onto `(ker ((1 - P_U) * P_V))ᗮ` is `P_V - P_{U ⊓ V}`. -/
+/-- The orthogonal projection onto $`(\ker((1 - P_U) \cdot P_V))^\perp` is $`P_V - P_{U \sqcap V}`.
+-/
 theorem starProjection_orthogonal_ker_one_sub_mul [CompleteSpace E]
     (U V : Submodule 𝕜 E) [U.HasOrthogonalProjection] [V.HasOrthogonalProjection]
     [(U ⊓ V).HasOrthogonalProjection] :
@@ -835,8 +877,8 @@ namespace ContinuousLinearMap
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- Composing with the projection onto a subspace of rank at most `n` has rank at most `n`.
-The target needs only a topology and a module structure; no target norm is used. -/
+/-- Composing with the projection onto a subspace of rank at most {lean}`n` has rank at most
+{lean}`n`. The target needs only a topology and a module structure; no target norm is used. -/
 theorem rank_comp_starProjection_le {F : Type*} [TopologicalSpace F] [AddCommMonoid F]
     [Module 𝕜 F] (T : E →L[𝕜] F) {n : ℕ} {V : Submodule 𝕜 E}
     [V.HasOrthogonalProjection] (hV : Module.rank 𝕜 V ≤ n) :
@@ -845,8 +887,8 @@ theorem rank_comp_starProjection_le {F : Type*} [TopologicalSpace F] [AddCommMon
   exact Cardinal.lift_le_natCast_iff.mp <|
     (V.lift_rank_comp_starProjection_le (T : E →ₗ[𝕜] F)).trans (by simpa using hV)
 
-/-- The orthogonal projection onto the closure of the range of `a` lies under a star projection
-`r` exactly when `r` fixes `a`: `r * a = a`. -/
+/-- The orthogonal projection onto the closure of the range of {lean}`a` lies under a star
+projection {lean}`r` exactly when {lean}`r` fixes {lean}`a`: $`r \cdot a = a`. -/
 theorem starProjection_topologicalClosure_range_le_iff [CompleteSpace E] {r : E →L[𝕜] E}
     (hr : IsStarProjection r) (a : E →L[𝕜] E) :
     a.range.topologicalClosure.starProjection ≤ r ↔ r * a = a := by
@@ -859,8 +901,8 @@ theorem starProjection_topologicalClosure_range_le_iff [CompleteSpace E] {r : E 
 
 end ContinuousLinearMap
 
-/-- The range of the complementary projection `1 - P` of a star projection `P` is the orthogonal
-complement of the range of `P`. -/
+/-- The range of the complementary projection $`1 - P` of a star projection {lean}`P` is the
+orthogonal complement of the range of {lean}`P`. -/
 theorem IsStarProjection.range_one_sub {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E]
     [InnerProductSpace 𝕜 E] [CompleteSpace E] {P : E →L[𝕜] E} (hP : IsStarProjection P) :
     LinearMap.range (1 - (P : E →ₗ[𝕜] E)) = P.rangeᗮ := by
@@ -897,8 +939,8 @@ open InnerProductSpace
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- The orthogonal projection onto `𝕜 ∙ v` is the rank-one operator of `v` scaled by
-`‖v‖⁻²`. -/
+/-- The orthogonal projection onto $`\mathbb{k} \cdot v` is the rank-one operator of {lean}`v`
+scaled by $`\|v\|^{-2}`. -/
 theorem starProjection_span_singleton_eq_inv_norm_sq_smul_rankOne (v : E) :
     (𝕜 ∙ v).starProjection = (‖v‖ ^ 2 : 𝕜)⁻¹ • rankOne 𝕜 v v := by
   ext1 x
@@ -912,8 +954,8 @@ namespace LinearIsometryEquiv
 variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [CompleteSpace E] [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
 
-/-- Conjugating the orthogonal projection onto `V` by a linear isometry equivalence `e` gives the
-orthogonal projection onto the image of `V` under `e`. -/
+/-- Conjugating the orthogonal projection onto {lean}`V` by a linear isometry equivalence {lean}`e`
+gives the orthogonal projection onto the image of {lean}`V` under {lean}`e`. -/
 theorem conjStarAlgEquiv_starProjection (e : E ≃ₗᵢ[𝕜] F) (V : Submodule 𝕜 E)
     [V.HasOrthogonalProjection] :
     e.conjStarAlgEquiv V.starProjection =

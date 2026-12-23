@@ -9,33 +9,38 @@ public import TauCeti.Analysis.InnerProductSpace.ProjValMeasure.OfSpectralFamily
 public import TauCeti.Analysis.InnerProductSpace.ProjValMeasure.Polarization
 public import Mathlib.MeasureTheory.VectorMeasure.Operations
 import TauCeti.MeasureTheory.Constructions.BorelSpace.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projection-valued measure of a spectral family
 
-Let `E` be a spectral family on a complex Hilbert space (`TauCeti.SpectralFamily`), with polarized
-measures `μ_(ψ,ξ)` and operators `P(B)`, `⟪ψ, P(B) ξ⟫ = μ_(ψ,ξ)(B)`
-(`TauCeti.SpectralFamily.polarizedComplexMeasure`, `TauCeti.SpectralFamily.proj`). This file
-completes the inverse construction from `E` to a projection-valued measure.
+Let $`E` be a spectral family on a complex Hilbert space ({name}`TauCeti.SpectralFamily`), with
+polarized measures $`\mu_{\psi,\xi}` and operators $`P(B)`,
+$`\langle \psi, P(B) \xi \rangle = \mu_{\psi,\xi}(B)`
+({name}`TauCeti.SpectralFamily.polarizedComplexMeasure`, {name}`TauCeti.SpectralFamily.proj`). This
+file completes the inverse construction from $`E` to a projection-valued measure.
 
-Applying `E(s)` to the second vector restricts the polarized measure to `(-∞, s]`: both complex
-measures take the value `⟪ψ, E(min t s) ξ⟫` on `(-∞, t]`
-(`TauCeti.SpectralFamily.polarizedComplexMeasure_apply_right_eq_restrict_Iic`). So
-`P(B) E(s) = P(B ∩ (-∞, s])`, and the Dynkin π-λ theorem on the half-lines extends this to
-multiplicativity `P(B) P(C) = P(B ∩ C)` for all Borel sets
-(`TauCeti.SpectralFamily.proj_mul_proj`): complements use finite additivity, and countable
-disjoint unions the countable additivity of the polarized measures. Each `P(B)` is therefore an
-orthogonal projection, and the `P(B)` form the **projection-valued measure** of `E`
-(`TauCeti.SpectralFamily.toProjValMeasure`), with diagonal measures `μ_ξ`, `P((-∞, t]) = E(t)`
-and `P((a, b]) = E(b) - E(a)`.
+Applying $`E(s)` to the second vector restricts the polarized measure to $`(-\infty, s]`: both
+complex measures take the value $`\langle \psi, E(\min(t, s)) \xi \rangle` on $`(-\infty, t]`
+({forward}`TauCeti.SpectralFamily.polarizedComplexMeasure_apply_right_eq_restrict_Iic`). So
+$`P(B) E(s) = P(B \cap (-\infty, s])`, and the Dynkin π-λ theorem on the half-lines extends this to
+multiplicativity $`P(B) P(C) = P(B \cap C)` for all Borel sets
+({forward}`TauCeti.SpectralFamily.proj_mul_proj`): complements use finite additivity, and countable
+disjoint unions the countable additivity of the polarized measures. Each $`P(B)` is therefore an
+orthogonal projection, and the $`P(B)` form the *projection-valued measure* of $`E`
+({forward}`TauCeti.SpectralFamily.toProjValMeasure`), with diagonal measures $`\mu_{\xi}`,
+$`P((-\infty, t]) = E(t)` and $`P((a, b]) = E(b) - E(a)`.
 
-It is the only projection-valued measure on `ℝ` whose spectral family is `E`
-(`TauCeti.SpectralFamily.eq_toProjValMeasure_iff`), so spectral families and projection-valued
-measures on `ℝ` correspond (`TauCeti.ProjValMeasure.spectralFamilyEquiv`).
+It is the only projection-valued measure on $`\mathbb{R}` whose spectral family is $`E`
+({forward}`TauCeti.SpectralFamily.eq_toProjValMeasure_iff`), so spectral families and
+projection-valued measures on $`\mathbb{R}` correspond
+({forward}`TauCeti.ProjValMeasure.spectralFamilyEquiv`).
 
 ## References
 
-* G. Teschl, *Mathematical Methods in Quantum Mechanics*, 2009, §3.1, equation (3.14) and the
+* G. Teschl, _Mathematical Methods in Quantum Mechanics_, 2009, §3.1, equation (3.14) and the
   inverse construction on p. 89.
 -/
 
@@ -51,7 +56,7 @@ namespace SpectralFamily
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   (E : SpectralFamily H)
 
-/-- Applying `E(s)` to the second vector restricts the polarized measure to `(-∞, s]`. -/
+/-- Applying $`E(s)` to the second vector restricts the polarized measure to $`(-\infty, s]`. -/
 theorem polarizedComplexMeasure_apply_right_eq_restrict_Iic (ψ ξ : H) (s : ℝ) :
     E.polarizedComplexMeasure ψ (E s ξ) = (E.polarizedComplexMeasure ψ ξ).restrict (Iic s) := by
   refine VectorMeasure.ext_of_Iic (fun t ↦ ?_) ?_
@@ -61,20 +66,20 @@ theorem polarizedComplexMeasure_apply_right_eq_restrict_Iic (ψ ξ : H) (s : ℝ
   · rw [polarizedComplexMeasure_univ, VectorMeasure.restrict_apply_univ,
       polarizedComplexMeasure_Iic]
 
-/-- `P(B) E(s) = P(B ∩ (-∞, s])`. -/
+/-- $`P(B) E(s) = P(B \cap (-\infty, s])`. -/
 theorem proj_mul_eq_proj_inter_Iic {B : Set ℝ} (hB : MeasurableSet B) (s : ℝ) :
     E.proj B * E s = E.proj (B ∩ Iic s) :=
   (E.eq_proj_iff _ _).2 fun ψ ξ ↦ by
     rw [mul_apply_eq_comp, inner_proj, polarizedComplexMeasure_apply_right_eq_restrict_Iic,
       VectorMeasure.restrict_apply _ measurableSet_Iic hB]
 
-/-- `P(Cᶜ) = 1 - P(C)`. -/
+/-- $`P(C^c) = 1 - P(C)`. -/
 theorem proj_compl {C : Set ℝ} (hC : MeasurableSet C) :
     E.proj Cᶜ = ContinuousLinearMap.id ℂ H - E.proj C := by
   rw [eq_sub_iff_add_eq', ← E.proj_union hC hC.compl disjoint_compl_right, union_compl_self,
     proj_univ]
 
-/-- **Multiplicativity**: `P(B) P(C) = P(B ∩ C)`. -/
+/-- *Multiplicativity*: $`P(B) P(C) = P(B \cap C)`. -/
 theorem proj_mul_proj {B C : Set ℝ} (hB : MeasurableSet B) (hC : MeasurableSet C) :
     E.proj B * E.proj C = E.proj (B ∩ C) := by
   induction C, hC using MeasurableSpace.induction_on_inter
@@ -101,16 +106,16 @@ theorem proj_mul_proj {B C : Set ℝ} (hB : MeasurableSet B) (hC : MeasurableSet
     refine tsum_congr fun i ↦ ?_
     rw [← E.inner_proj (f i), hsym, ← mul_apply_eq_comp, ih i, inner_proj]
 
-/-- Each `P(B)` of a Borel set `B` is an orthogonal projection. -/
+/-- Each $`P(B)` of a Borel set {lean}`B` is an orthogonal projection. -/
 theorem isStarProjection_proj {B : Set ℝ} (hB : MeasurableSet B) :
     IsStarProjection (E.proj B) where
   isIdempotentElem := by
     rw [IsIdempotentElem, E.proj_mul_proj hB hB, inter_self]
   isSelfAdjoint := E.isSelfAdjoint_proj B
 
-/-- The **projection-valued measure** of a spectral family `E`: the orthogonal projections `P(B)`
-with `⟪ψ, P(B) ξ⟫ = μ_(ψ,ξ)(B)`, whose diagonal measures are the Lebesgue–Stieltjes measures `μ_ξ`
-of `E`. -/
+/-- The *projection-valued measure* of a spectral family {lean}`E`: the orthogonal projections
+$`P(B)` with $`\langle \psi, P(B) \xi \rangle = \mu_{\psi,\xi}(B)`, whose diagonal measures are the
+Lebesgue–Stieltjes measures $`\mu_{\xi}` of {lean}`E`. -/
 noncomputable def toProjValMeasure : ProjValMeasure ℝ H where
   proj B _ := E.proj B
   diag := E.diag
@@ -119,37 +124,39 @@ noncomputable def toProjValMeasure : ProjValMeasure ℝ H where
   proj_univ := E.proj_univ
   proj_inter _ _ hB₁ hB₂ := E.proj_mul_proj hB₁ hB₂
 
-/-- The projections of `E.toProjValMeasure` are the operators `P(B)`. -/
+/-- The projections of {lean}`E.toProjValMeasure` are the operators $`P(B)`. -/
 @[simp]
 theorem toProjValMeasure_proj (B : Set ℝ) (hB : MeasurableSet B) :
     E.toProjValMeasure.proj B hB = E.proj B :=
   (rfl)
 
-/-- The diagonal measures of `E.toProjValMeasure` are the Lebesgue–Stieltjes measures `μ_ξ`. -/
+/-- The diagonal measures of {lean}`E.toProjValMeasure` are the Lebesgue–Stieltjes measures
+$`\mu_{\xi}`. -/
 @[simp]
 theorem toProjValMeasure_diag (ξ : H) : E.toProjValMeasure.diag ξ = E.diag ξ :=
   (rfl)
 
-/-- The polarized measures of `E.toProjValMeasure` are the polarized measures `μ_(ψ,ξ)` of `E`. -/
+/-- The polarized measures of {lean}`E.toProjValMeasure` are the polarized measures
+$`\mu_{\psi,\xi}` of {lean}`E`. -/
 @[simp]
 theorem toProjValMeasure_polarizedComplexMeasure (ψ ξ : H) :
     E.toProjValMeasure.polarizedComplexMeasure ψ ξ = E.polarizedComplexMeasure ψ ξ := by
   ext B hB
   rw [ProjValMeasure.polarizedComplexMeasure_apply _ _ _ B hB, toProjValMeasure_proj, inner_proj]
 
-/-- The projection-valued measure of `E` assigns `E(b) - E(a)` to `(a, b]`. -/
+/-- The projection-valued measure of {lean}`E` assigns $`E(b) - E(a)` to $`(a, b]`. -/
 theorem toProjValMeasure_proj_Ioc {a b : ℝ} (hab : a ≤ b) :
     E.toProjValMeasure.proj (Ioc a b) measurableSet_Ioc = E b - E a :=
   E.proj_Ioc hab
 
-/-- The spectral family of the projection-valued measure of `E` is `E`. -/
+/-- The spectral family of the projection-valued measure of {lean}`E` is {lean}`E`. -/
 @[simp]
 theorem spectralFamily_toProjValMeasure : E.toProjValMeasure.spectralFamily = E :=
   ext fun t ↦ by rw [ProjValMeasure.spectralFamily_apply, toProjValMeasure_proj, proj_Iic]
 
-/-- **Uniqueness of the inverse construction.** A projection-valued measure on `ℝ` is the
-projection-valued measure of `E` iff its spectral family is `E`, that is iff it assigns `E(t)` to
-every half-line `(-∞, t]`. -/
+/-- *Uniqueness of the inverse construction.* A projection-valued measure on $`\mathbb{R}` is the
+projection-valued measure of {lean}`E` iff its spectral family is {lean}`E`, that is iff it assigns
+$`E(t)` to every half-line $`(-\infty, t]`. -/
 theorem eq_toProjValMeasure_iff (P : ProjValMeasure ℝ H) :
     P = E.toProjValMeasure ↔ P.spectralFamily = E :=
   ⟨fun h ↦ h ▸ E.spectralFamily_toProjValMeasure, fun h ↦
@@ -161,27 +168,27 @@ namespace ProjValMeasure
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- The projection-valued measure of the spectral family of `P` is `P`. -/
+/-- The projection-valued measure of the spectral family of {lean}`P` is {lean}`P`. -/
 @[simp]
 theorem toProjValMeasure_spectralFamily (P : ProjValMeasure ℝ H) :
     P.spectralFamily.toProjValMeasure = P :=
   ((P.spectralFamily.eq_toProjValMeasure_iff P).2 rfl).symm
 
-/-- **Spectral families and projection-valued measures on `ℝ` correspond**, by
-`E(t) = P((-∞, t])` and the inverse construction. -/
+/-- *Spectral families and projection-valued measures on $`\mathbb{R}` correspond*, by
+$`E(t) = P((-\infty, t])` and the inverse construction. -/
 noncomputable def spectralFamilyEquiv : ProjValMeasure ℝ H ≃ SpectralFamily H where
   toFun P := P.spectralFamily
   invFun E := E.toProjValMeasure
   left_inv := toProjValMeasure_spectralFamily
   right_inv := SpectralFamily.spectralFamily_toProjValMeasure
 
-/-- `spectralFamilyEquiv` sends `P` to its spectral family. -/
+/-- {name}`spectralFamilyEquiv` sends {lean}`P` to its spectral family. -/
 @[simp]
 theorem spectralFamilyEquiv_apply (P : ProjValMeasure ℝ H) :
     spectralFamilyEquiv P = P.spectralFamily :=
   (rfl)
 
-/-- The inverse of `spectralFamilyEquiv` sends `E` to its projection-valued measure. -/
+/-- The inverse of {name}`spectralFamilyEquiv` sends {lean}`E` to its projection-valued measure. -/
 @[simp]
 theorem spectralFamilyEquiv_symm_apply (E : SpectralFamily H) :
     spectralFamilyEquiv.symm E = E.toProjValMeasure :=

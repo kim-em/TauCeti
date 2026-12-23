@@ -9,64 +9,78 @@ public import TauCeti.Analysis.InnerProductSpace.SubspaceCorrection.Symmetrized
 import TauCeti.Algebra.BigOperators.Finset.Pairs
 import TauCeti.Algebra.Order.BigOperators.Sum.IioIci
 import TauCeti.Analysis.InnerProductSpace.Projection.Inner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Successive subspace correction and the Xu–Zikatanov identity
 
-Successive subspace correction with corrections `P 0, …, P (n - 1)` applied in increasing
-index order has the error operator `sweep P = (1 - P (n - 1)) * ⋯ * (1 - P 0)`. Its first `k`
-steps form `partialSweep P k`. In any ring the defect `1 - partialSweep P i` telescopes into
-the corrections `P j * partialSweep P j`, `j < i`, and when every `P i` is a star projection
-the defect `1 - star (sweep P) * sweep P` is the sum of the positive terms
-`star (partialSweep P i) * P i * partialSweep P i`.
+Successive subspace correction with corrections $`P 0, \ldots, P (n - 1)` applied in increasing
+index order has the error operator
+$`\operatorname{sweep}(P) = (1 - P(n - 1)) \cdot \cdots \cdot (1 - P(0))`. Its first $`k` steps form
+$`\operatorname{partialSweep}(P, k)`. In any ring the defect
+$`1 - \operatorname{partialSweep}(P, i)` telescopes into the corrections
+$`P(j) \cdot \operatorname{partialSweep}(P, j)`, $`j < i`, and when every $`P(i)` is a star
+projection the defect
+$`1 - \operatorname{star}(\operatorname{sweep}(P)) \cdot \operatorname{sweep}(P)` is the sum of the
+positive terms
+$`\operatorname{star}(\operatorname{partialSweep}(P, i)) \cdot P(i) \cdot \operatorname{partialSweep}(P, i)`.
 
-For orthogonal projections onto subspaces `W 0, …, W (n - 1)` that span a finite-dimensional
+For orthogonal projections onto subspaces $`W 0, \ldots, W (n - 1)` that span a finite-dimensional
 inner product space, the Xu–Zikatanov identity computes the norm of the sweep exactly:
-`‖sweep P‖ ^ 2 = 1 - 1 / (1 + c₀)`, where `c₀ = xzConstant W` is the supremum over unit vectors
-`v` of the least value of `∑ i, ‖P i (∑ j > i, w j)‖ ^ 2` over decompositions
-`v = ∑ i, w i` with `w i ∈ W i` (computed in `ℝ`, so it can differ from the mathematical
-value when the `W i` do not span or the supremum is infinite; see `TauCeti.xzConstant`). This
-is the exact convergence rate of the method of alternating projections and of exact successive
-subspace correction, and the sweep is the error operator of multiplicative Schwarz methods.
+$`\|\operatorname{sweep}(P)\|^2 = 1 - 1 / (1 + c_0)`, where $`c_0 = \operatorname{xzConstant}(W)` is
+the supremum over unit vectors $`v` of the least value of
+$`\sum_i \left\|P(i)\left(\sum_{j > i} w(j)\right)\right\|^2` over decompositions $`v = \sum_i w(i)`
+with $`w i \in W i` (computed in $`\mathbb{R}`, so it can differ from the mathematical value when
+the $`W(i)` do not span or the supremum is infinite; see {forward}`TauCeti.xzConstant`). This is the
+exact convergence rate of the method of alternating projections and of exact successive subspace
+correction, and the sweep is the error operator of multiplicative Schwarz methods.
 
 ## Main definitions
 
-* `TauCeti.partialSweep`, `TauCeti.sweep`: the error operator of successive corrections.
-* `TauCeti.xzEnergies`: the energies `∑ i, ‖P i (∑ j > i, w j)‖ ^ 2` of the decompositions of a
-  vector.
-* `TauCeti.xzConstant`: the Xu–Zikatanov constant `c₀`.
+* {forward}`TauCeti.partialSweep`, {forward}`TauCeti.sweep`: the error operator of successive
+  corrections.
+* {forward}`TauCeti.xzEnergies`: the energies
+  $`\sum_i \left\|P(i)\left(\sum_{j > i} w(j)\right)\right\|^2` of the decompositions of a vector.
+* {forward}`TauCeti.xzConstant`: the Xu–Zikatanov constant $`c_0`.
 
 ## Main results
 
-* `TauCeti.one_sub_partialSweep`, `TauCeti.one_sub_star_sweep_mul_sweep`: the telescoping
-  identities of the sweep.
-* `TauCeti.isLeast_xzEnergies`: the least energy of the decompositions of `v` is
-  `re ⟪v, u⟫ - ‖v‖ ^ 2` whenever `(1 - sweep P).symmetrized u = v`.
-* `TauCeti.norm_sweep_sq_eq_xuZikatanov`: the Xu–Zikatanov identity.
+* {forward}`TauCeti.one_sub_partialSweep`, {forward}`TauCeti.one_sub_star_sweep_mul_sweep`: the
+  telescoping identities of the sweep.
+* {forward}`TauCeti.isLeast_xzEnergies`: the least energy of the decompositions of $`v` is
+  $`\operatorname{re}\langle v, u\rangle - \|v\|^2` whenever $`(1 - \operatorname{sweep}(P))`
+  symmetrized maps $`u` to $`v`.
+* {forward}`TauCeti.norm_sweep_sq_eq_xuZikatanov`: the Xu–Zikatanov identity.
 
 ## Implementation notes
 
-The identity is proved through the symmetrized operator `T = (1 - E).symmetrized = 1 - E† E`
-of the sweep `E`, whose quadratic form is `∑ i, ‖P i (E_i x)‖ ^ 2` with `E_i` the partial
-sweeps. For a decomposition `v = ∑ i, w i`, testing `v` against `x` through the sweep gives
-`⟪v, x⟫ = ∑ i, ⟪w i + P i (∑ j > i, w j), P i (E_i x)⟫`, and the Cauchy–Schwarz inequality
-bounds `re ⟪v, x⟫ ^ 2` by `(‖v‖ ^ 2 + energy) * re ⟪T x, x⟫`. Equality is attained by the
-decomposition whose terms `w i + P i (∑ j > i, w j)` equal `P i (E_i u)` for `T u = v`, which
-exists because the map from decompositions to these terms is unipotent upper triangular. The
-least energy is therefore the quadratic form of `T⁻¹` minus `‖v‖ ^ 2`, and the norm of `E`
-follows from `‖E x‖ ^ 2 = ‖x‖ ^ 2 - re ⟪T x, x⟫`.
+The identity is proved through the symmetrized operator $`T = 1 - E^\dagger E` of the sweep $`E`,
+whose quadratic form is $`\sum_i \|P(i)(E_i(x))\|^2` with $`E_i` the partial sweeps. For a
+decomposition $`v = \sum_i w(i)`, testing $`v` against $`x` through the sweep gives
+$`\langle v, x\rangle = \sum_i \left\langle w(i) + P(i)\left(\sum_{j > i} w(j)\right), P(i)(E_i(x))\right\rangle`,
+and the Cauchy–Schwarz inequality bounds $`\operatorname{re}\langle v, x\rangle^2` by
+$`(\|v\|^2 + \text{energy}) \cdot \operatorname{re}\langle T(x), x\rangle`. Equality is attained by
+the decomposition whose terms $`w(i) + P(i)\left(\sum_{j > i} w(j)\right)` equal $`P(i)(E_i(u))` for
+$`T(u) = v`, which exists because the map from decompositions to these terms is unipotent upper
+triangular. The least energy is therefore the quadratic form of $`T^{-1}` minus $`\|v\|^2`, and the
+norm of $`E` follows from $`\|E(x)\|^2 = \|x\|^2 - \operatorname{re}\langle T(x), x\rangle`.
 
 ## References
 
 * J. Xu, L. Zikatanov, *The method of alternating projections and the method of subspace
   corrections in Hilbert space*, J. Amer. Math. Soc. 15 (2002), 573–597.
-* J. Xu, L. Zikatanov, *Algebraic multigrid methods*, Acta Numerica 26 (2017), 591–721,
+* J. Xu, L. Zikatanov, _Algebraic multigrid methods_, Acta Numerica 26 (2017), 591–721,
   equation (4.18) and Theorem 4.5 with (4.22) and (4.26), pp. 613–614.
 * B. Braams, [lean-NASC](https://github.com/bjbraams/lean-NASC), commit 609a366,
-  `NASC/Multilevel.lean`, `NASC.norm_projectionSweep_sq_eq_xuZikatanov` (prior formalization of
-  this identity over `ℝ`). The proof here takes the same minimum-energy route as that
-  formalization and Xu–Zikatanov (2017), restated for `RCLike` scalars, with the sweep defined
-  over any ring and the defect expressed through `ContinuousLinearMap.symmetrized`.
+  [NASC/Multilevel.lean][Multilevel], its theorem stating the Xu–Zikatanov identity (prior
+  formalization of this identity over $`\mathbb{R}`). The proof here takes the same minimum-energy
+  route as that formalization and Xu–Zikatanov (2017), restated for {name}`RCLike` scalars, with the
+  sweep defined over any ring and the defect expressed through
+  {name}`ContinuousLinearMap.symmetrized`.
+
+[Multilevel]: https://github.com/bjbraams/lean-NASC/blob/609a3666274affdcb167952718103215fe94431e/NASC/Multilevel.lean
 -/
 
 public section
@@ -79,14 +93,14 @@ section Ring
 
 variable {R : Type*} [Ring R] {n : ℕ}
 
-/-- The first `k` steps `(1 - P (k - 1)) * ⋯ * (1 - P 0)` of the successive corrections
-`P 0, …, P (n - 1)`; a step with index at least `n` is the identity. -/
+/-- The first $`k` steps $`(1 - P(k - 1)) \cdot \cdots \cdot (1 - P(0))` of the successive
+corrections $`P 0, \ldots, P (n - 1)`; a step with index at least {lean}`n` is the identity. -/
 def partialSweep (P : Fin n → R) : ℕ → R
   | 0 => 1
   | k + 1 => (if h : k < n then 1 - P ⟨k, h⟩ else 1) * partialSweep P k
 
-/-- The error operator `(1 - P (n - 1)) * ⋯ * (1 - P 0)` of the successive corrections
-`P 0, …, P (n - 1)`, applied in increasing index order. -/
+/-- The error operator $`(1 - P(n - 1)) \cdot \cdots \cdot (1 - P(0))` of the successive corrections
+$`P 0, \ldots, P (n - 1)`, applied in increasing index order. -/
 def sweep (P : Fin n → R) : R :=
   partialSweep P n
 
@@ -126,7 +140,7 @@ theorem sweep_succ (P : Fin (n + 1) → R) :
   rw [sweep_def, sweep_def, ← h n le_rfl]
   simpa using partialSweep_succ P (Fin.last n)
 
-/-- The defect of the first `i` steps telescopes into the corrections made so far. -/
+/-- The defect of the first {lean}`i` steps telescopes into the corrections made so far. -/
 theorem one_sub_partialSweep (i : Fin n) :
     1 - partialSweep P i = ∑ j ∈ Iio i, P j * partialSweep P j := by
   have h := sum_map (Iio i) Fin.valEmbedding
@@ -137,8 +151,10 @@ theorem one_sub_partialSweep (i : Fin n) :
   simp only [Fin.valEmbedding_apply, partialSweep_succ]
   noncomm_ring
 
-/-- For star projections `P i`, the defect `1 - star (sweep P) * sweep P` is the sum of the
-positive terms `star (partialSweep P i) * P i * partialSweep P i`. -/
+/-- For star projections $`P(i)`, the defect {lean}`1 - star (sweep P) * sweep P` is the sum of the
+positive terms
+$`\operatorname{star}(\operatorname{partialSweep}(P, i)) \cdot P(i) \cdot \operatorname{partialSweep}(P, i)`.
+-/
 theorem one_sub_star_sweep_mul_sweep [StarRing R] (hP : ∀ i, IsStarProjection (P i)) :
     1 - star (sweep P) * sweep P =
       ∑ i : Fin n, star (partialSweep P i) * P i * partialSweep P i := by
@@ -162,9 +178,9 @@ open RCLike ContinuousLinearMap
 
 variable {𝕜 V : Type*} [RCLike 𝕜] [NormedAddCommGroup V] [InnerProductSpace 𝕜 V] {n : ℕ}
 
-/-- The Xu–Zikatanov energies of `v` for the subspaces `W 0, …, W (n - 1)`: the values of
-`∑ i, ‖P i (∑ j > i, w j)‖ ^ 2`, with `P i` the orthogonal projection onto `W i`, over all
-decompositions `v = ∑ i, w i` with `w i ∈ W i`. -/
+/-- The Xu–Zikatanov energies of {lean}`v` for the subspaces $`W 0, \ldots, W (n - 1)`: the values
+of $`\sum_i \left\|P(i)\left(\sum_{j > i} w(j)\right)\right\|^2`, with $`P(i)` the orthogonal
+projection onto $`W(i)`, over all decompositions $`v = \sum_i w(i)` with $`w i \in W i`. -/
 def xzEnergies (W : Fin n → Submodule 𝕜 V) [∀ i, (W i).HasOrthogonalProjection] (v : V) :
     Set ℝ :=
   {s | ∃ w : ∀ i, W i, v = ∑ i, (w i : V) ∧
@@ -177,15 +193,15 @@ theorem mem_xzEnergies_iff (W : Fin n → Submodule 𝕜 V) [∀ i, (W i).HasOrt
       s = ∑ i, ‖(W i).starProjection (∑ j ∈ Ioi i, (w j : V))‖ ^ 2 :=
   Iff.rfl
 
-/-- The Xu–Zikatanov constant `c₀` of the subspaces `W 0, …, W (n - 1)`: the supremum over unit
-vectors `v` of the least Xu–Zikatanov energy of `v`.
+/-- The Xu–Zikatanov constant $`c_0` of the subspaces $`W 0, \ldots, W (n - 1)`: the supremum over
+unit vectors $`v` of the least Xu–Zikatanov energy of $`v`.
 
-The supremum and infima are taken in `ℝ`, so they can differ from the mathematical `c₀`. A unit
-vector with no decomposition (`xzEnergies W v = ∅`, possible when the `W i` do not span)
-contributes `sInf ∅ = 0` rather than `+∞`, and `xzConstant W` is `0` when the least energies are
-unbounded. For spanning subspaces of a finite-dimensional space, as in
-`TauCeti.norm_sweep_sq_eq_xuZikatanov`, every unit vector has a decomposition, the supremum is
-finite and `xzConstant W` is the mathematical `c₀`. -/
+The supremum and infima are taken in $`\mathbb{R}`, so they can differ from the mathematical $`c_0`.
+A unit vector with no decomposition ($`\operatorname{xzEnergies}(W, v) = \emptyset`, possible when
+the $`W(i)` do not span) contributes {lean}`sInf ∅ = 0` rather than $`+\infty`, and
+{lean}`xzConstant W` is $`0` when the least energies are unbounded. For spanning subspaces of a
+finite-dimensional space, as in {forward}`TauCeti.norm_sweep_sq_eq_xuZikatanov`, every unit vector
+has a decomposition, the supremum is finite and {lean}`xzConstant W` is the mathematical $`c_0`. -/
 noncomputable def xzConstant (W : Fin n → Submodule 𝕜 V) [∀ i, (W i).HasOrthogonalProjection] :
     ℝ :=
   sSup ((fun v : V => sInf (xzEnergies W v)) '' {v : V | ‖v‖ = 1})
@@ -202,7 +218,8 @@ theorem xzConstant_nonneg (W : Fin n → Submodule 𝕜 V) [∀ i, (W i).HasOrth
 
 section Helpers
 
-/-- Applied to a vector, the defect of the first `i` steps is the sum of the corrections made. -/
+/-- Applied to a vector, the defect of the first {lean}`i` steps is the sum of the corrections made.
+-/
 private theorem one_sub_partialSweep_apply (P : Fin n → V →L[𝕜] V) (i : Fin n) (x : V) :
     x - partialSweep P i x = ∑ j ∈ Iio i, P j (partialSweep P j x) := by
   simpa only [sub_apply, one_apply_eq_self, sum_apply, mul_apply_eq_comp] using
@@ -210,7 +227,7 @@ private theorem one_sub_partialSweep_apply (P : Fin n → V →L[𝕜] V) (i : F
 
 variable (W : Fin n → Submodule 𝕜 V) [∀ i, (W i).HasOrthogonalProjection]
 
-/-- Testing a decomposition `v = ∑ i, w i` against `x` through the partial sweeps. -/
+/-- Testing a decomposition $`v = \sum_i w(i)` against {lean}`x` through the partial sweeps. -/
 private theorem inner_sum_eq_sum_inner (w : ∀ i, W i) (x : V) :
     ⟪∑ i, (w i : V), x⟫_𝕜 = ∑ i, ⟪(w i : V) + (W i).starProjection (∑ j ∈ Ioi i, (w j : V)),
       (W i).starProjection (partialSweep (fun j => (W j).starProjection) i x)⟫_𝕜 := by
@@ -260,8 +277,9 @@ private theorem sum_norm_add_starProjection_sq (w : ∀ i, W i) :
     rw [norm_add_sq (𝕜 := 𝕜), Submodule.inner_starProjection_right_of_mem (w i).property]
   rw [sum_congr rfl fun i _ => hterm i, sum_add_distrib, sum_add_distrib, hnorm, ← mul_sum]
 
-/-- Every family of targets `z i ∈ W i` is attained as `w i + P i (∑ j > i, w j)` by some
-decomposition `w`, since this map of decompositions is unipotent upper triangular. -/
+/-- Every family of targets $`z i \in W i` is attained as
+$`w(i) + P(i)\left(\sum_{j > i} w(j)\right)` by some decomposition $`w`, since this map of
+decompositions is unipotent upper triangular. -/
 private theorem exists_add_starProjection_eq : ∀ {n : ℕ} (W : Fin n → Submodule 𝕜 V)
     [∀ i, (W i).HasOrthogonalProjection] (z : ∀ i, W i),
     ∃ w : ∀ i, W i, ∀ i, (w i : V) + (W i).starProjection (∑ j ∈ Ioi i, (w j : V)) = z i
@@ -279,8 +297,8 @@ section CompleteSpace
 
 variable [CompleteSpace V]
 
-/-- The symmetrized operator `1 - E† E` of the sweep, as a sesquilinear form, is the sum over
-the steps of the corrections made. -/
+/-- The symmetrized operator $`1 - E^\dagger E` of the sweep, as a sesquilinear form, is the sum
+over the steps of the corrections made. -/
 private theorem inner_symmetrized_one_sub_sweep (x y : V) :
     ⟪(1 - sweep fun i => (W i).starProjection).symmetrized x, y⟫_𝕜 =
       ∑ i, ⟪(W i).starProjection (partialSweep (fun j => (W j).starProjection) i x),
@@ -339,10 +357,11 @@ private theorem injective_symmetrized_one_sub_sweep (hW : ⨆ i, W i = ⊤) :
   rwa [hW, Submodule.top_orthogonal_eq_bot] at hu'
 
 
-/-- **The minimum-energy characterisation** of the Xu–Zikatanov energies. If
-`(1 - E).symmetrized u = v`, that is `(1 - E† E) u = v`, for the sweep `E` of the orthogonal
-projections onto `W 0, …, W (n - 1)`, then the least Xu–Zikatanov energy of `v` is
-`re ⟪v, u⟫ - ‖v‖ ^ 2`. -/
+/-- *The minimum-energy characterisation* of the Xu–Zikatanov energies. If the
+{name}`ContinuousLinearMap.symmetrized` of $`1 - E` maps $`u` to $`v`, that is
+$`(1 - E^\dagger E)(u) = v`, for the sweep $`E` of the orthogonal projections onto
+$`W 0, \ldots, W (n - 1)`, then the least Xu–Zikatanov energy of {lean}`v` is
+$`\operatorname{re}\langle v, u\rangle - \|v\|^2`. -/
 theorem isLeast_xzEnergies {u v : V}
     (huv : (1 - sweep fun i => (W i).starProjection).symmetrized u = v) :
     IsLeast (xzEnergies W v) (re ⟪v, u⟫_𝕜 - ‖v‖ ^ 2) := by
@@ -380,8 +399,8 @@ section Inverse
 
 variable {S : V →L[𝕜] V}
 
-/-- Through a right inverse `S` of the symmetrized sweep, the least energy of every `v` is at
-most `xzConstant W * ‖v‖ ^ 2`. -/
+/-- Through a right inverse {lean}`S` of the symmetrized sweep, the least energy of every {lean}`v`
+is at most {lean}`xzConstant W * ‖v‖ ^ 2`. -/
 private theorem re_inner_sub_norm_sq_le_xzConstant
     (hS : ∀ v, (1 - sweep fun i => (W i).starProjection).symmetrized (S v) = v) (v : V) :
     re ⟪v, S v⟫_𝕜 - ‖v‖ ^ 2 ≤ xzConstant W * ‖v‖ ^ 2 := by
@@ -418,7 +437,7 @@ private theorem re_inner_sub_norm_sq_le_xzConstant
   exact mul_le_mul_of_nonneg_left hle (sq_nonneg _)
 
 /-- The upper half of the Xu–Zikatanov identity, pointwise:
-`(1 + c₀) ‖E x‖ ^ 2 ≤ c₀ ‖x‖ ^ 2`. -/
+$`(1 + c_0) \|E x\|^2 \le c_0 \|x\|^2`. -/
 private theorem one_add_xzConstant_mul_norm_sweep_apply_sq_le
     (hS : ∀ v, (1 - sweep fun i => (W i).starProjection).symmetrized (S v) = v) (x : V) :
     (1 + xzConstant W) * ‖sweep (fun i => (W i).starProjection) x‖ ^ 2 ≤
@@ -441,7 +460,8 @@ private theorem one_add_xzConstant_mul_norm_sweep_apply_sq_le
   · have h4 : ‖x‖ ^ 2 ≤ (1 + c) * (‖x‖ ^ 2 - ‖E x‖ ^ 2) := by nlinarith
     linarith
 
-/-- The lower half of the Xu–Zikatanov identity: `c₀ (1 - ‖E‖ ^ 2) ≤ ‖E‖ ^ 2` when `‖E‖ < 1`. -/
+/-- The lower half of the Xu–Zikatanov identity: $`c_0 (1 - \|E\|^2) \le \|E\|^2` when $`\|E\| < 1`.
+-/
 private theorem xzConstant_mul_one_sub_norm_sweep_sq_le
     (hS : ∀ v, (1 - sweep fun i => (W i).starProjection).symmetrized (S v) = v)
     (hE : ‖sweep (fun i => (W i).starProjection)‖ ^ 2 < 1) :
@@ -478,10 +498,11 @@ end Helpers
 
 variable (W : Fin n → Submodule 𝕜 V) [FiniteDimensional 𝕜 V]
 
-/-- **The Xu–Zikatanov identity** (Xu–Zikatanov, Theorem 4.5 with the exact-solver form (4.26)
-of `c₀`). For subspaces `W 0, …, W (n - 1)` spanning a finite-dimensional space, the sweep
-`E = (1 - P (n - 1)) * ⋯ * (1 - P 0)` of the orthogonal projections `P i` onto `W i` satisfies
-`‖E‖ ^ 2 = 1 - 1 / (1 + c₀)` with `c₀ = xzConstant W`, and `‖E‖ < 1`. -/
+/-- *The Xu–Zikatanov identity* (Xu–Zikatanov, Theorem 4.5 with the exact-solver form (4.26) of
+$`c_0`). For subspaces $`W 0, \ldots, W (n - 1)` spanning a finite-dimensional space, the sweep
+$`E = (1 - P(n - 1)) \cdot \cdots \cdot (1 - P(0))` of the orthogonal projections $`P(i)` onto
+$`W(i)` satisfies $`\|E\|^2 = 1 - 1 / (1 + c_0)` with $`c_0 = \operatorname{xzConstant}(W)`, and
+$`\|E\| < 1`. -/
 theorem norm_sweep_sq_eq_xuZikatanov (hW : ⨆ i, W i = ⊤) :
     ‖sweep (fun i => (W i).starProjection)‖ ^ 2 = 1 - 1 / (1 + xzConstant W) ∧
       ‖sweep (fun i => (W i).starProjection)‖ < 1 := by

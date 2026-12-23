@@ -10,15 +10,17 @@ public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Frob
 
 import TauCeti.Analysis.InnerProductSpace.HilbertSchmidt.Isometry
 
+set_option doc.verso true
+
 /-!
 # Frobenius and nuclear seminorms of the polar factor
 
-The squared Frobenius seminorm and the nuclear seminorm of the canonical polar factor both equal
-the rank of the map, since its singular values are `1`, repeated `rank A` times, followed by zeros.
-Adding a block from the kernel to the orthogonal complement of the range increases the squared
-Frobenius seminorm by the squared Frobenius seminorm of the block. The Frobenius normalization
-`‖A‖_F⁻¹ A`, the starting point of Newton–Schulz iterations for the polar factor, has the same
-polar factor as `A`.
+The squared Frobenius seminorm and the nuclear seminorm of the canonical polar factor both equal the
+rank of the map, since its singular values are $`1`, repeated $`\operatorname{rank} A` times,
+followed by zeros. Adding a block from the kernel to the orthogonal complement of the range
+increases the squared Frobenius seminorm by the squared Frobenius seminorm of the block. The
+Frobenius normalization $`\|A\|_F^{-1} A`, the starting point of Newton–Schulz iterations for the
+polar factor, has the same polar factor as $`A`.
 -/
 
 public section
@@ -52,7 +54,7 @@ theorem _root_.LinearMap.nuclear_polarFactor (A : E →ₗ[𝕜] F) :
       simp [A.singularValues_polarFactor, Finset.mem_range.1 hi]]
   simp
 
-/-- The Frobenius normalization `‖A‖_F⁻¹ A` has the same polar factor as `A`. -/
+/-- The Frobenius normalization $`\|A\|_F^{-1} A` has the same polar factor as {lean}`A`. -/
 theorem _root_.LinearMap.polarFactor_frobenius_inv_smul (A : E →ₗ[𝕜] F) :
     ((((frobenius 𝕜 E F A)⁻¹ : ℝ) : 𝕜) • A).polarFactor = A.polarFactor := by
   rcases eq_or_ne A 0 with rfl | hA

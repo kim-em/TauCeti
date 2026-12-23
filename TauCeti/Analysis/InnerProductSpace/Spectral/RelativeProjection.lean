@@ -14,77 +14,82 @@ import TauCeti.Analysis.InnerProductSpace.InvariantSubspace
 import TauCeti.LinearAlgebra.QuadraticForm.Signature
 import TauCeti.Analysis.Normed.Operator.Bilinear
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Negative spectral projections of a form relative to a metric
 
-Let `q` be a symmetric bilinear form on a finite-dimensional real inner product space `E` and let
-`h` be a second inner product on `E`, given as a positive definite bilinear form. The operator
-`h⁻¹ q`, defined by `h (h⁻¹ q u) v = q u v`, is self-adjoint for `h`, so `E` splits
-`h`-orthogonally into its negative and nonnegative spectral subspaces. When `q` is nondegenerate
-this is a splitting `E = E⁻ ⊕ E⁺` which is orthogonal both for `h` and for `q`, with `q` negative
-definite on `E⁻` and positive definite on `E⁺`. The dimension of `E⁻` is then the negative index
-of inertia of `q`, and that of `E⁺` the positive one.
+Let $`q` be a symmetric bilinear form on a finite-dimensional real inner product space $`E` and let
+$`h` be a second inner product on $`E`, given as a positive definite bilinear form. The operator
+$`h^{-1} q`, defined by $`h(h^{-1} q(u), v) = q(u, v)`, is self-adjoint for $`h`, so $`E` splits
+$`h`-orthogonally into its negative and nonnegative spectral subspaces. When $`q` is nondegenerate
+this is a splitting $`E = E^- \oplus E^+` which is orthogonal both for $`h` and for $`q`, with $`q`
+negative definite on $`E^-` and positive definite on $`E^+`. The dimension of $`E^-` is then the
+negative index of inertia of $`q`, and that of $`E^+` the positive one.
 
-The projection onto `E⁻` along `E⁺` is `q.negativeSpectralProjection h`. It is constructed with
-the metric change transport `T = H ^ (-(1 / 2))` of `h`, where `H` is the Riesz operator of `h`
-(`ContinuousLinearMap.metricChangeTransport`): `T` is an isometry from the inner product of `E`
-to `h`, so it carries the orthogonal spectral splitting of the pulled-back form `q (T ·) (T ·)`
-to the `h`-orthogonal spectral splitting of `q`. Conjugating the orthogonal spectral projection
-of the pulled-back form by `T` gives the projection. The inner product of `E` only serves as a
-reference: the projection is characterized by `q` and `h` alone
-(`ContinuousLinearMap.eq_negativeSpectralProjection_iff`).
+The projection onto $`E^-` along $`E^+` is {forward}`ContinuousLinearMap.negativeSpectralProjection`
+applied to $`q` and $`h`. It is constructed with the metric change transport $`T = H^{-(1 / 2)}` of
+$`h`, where $`H` is the Riesz operator of $`h` ({name}`ContinuousLinearMap.metricChangeTransport`):
+$`T` is an isometry from the inner product of $`E` to $`h`, so it carries the orthogonal spectral
+splitting of the pulled-back form $`q (T \cdot) (T \cdot)` to the $`h`-orthogonal spectral splitting
+of $`q`. Conjugating the orthogonal spectral projection of the pulled-back form by $`T` gives the
+projection. The inner product of $`E` only serves as a reference: the projection is characterized by
+$`q` and $`h` alone ({forward}`ContinuousLinearMap.eq_negativeSpectralProjection_iff`).
 
-Every step of the construction depends smoothly, even real analytically, on the pair `(q, h)`:
-the transport and its inverse through the functional calculus of positive operators, and the
-spectral projection through `ContDiffOn.starProjection_pointSpectralSubspace_Iio_zero`. Hence
-smooth families of nondegenerate forms and of metrics have smooth families of negative spectral
-projections (`ContDiffOn.negativeSpectralProjection`), without choosing eigenbases. These are
-the local projections onto the negative subbundle of a nondegenerate family of forms on a
-vector bundle with a fibre metric, such as the normal Hessian of a Morse–Bott function.
+Every step of the construction depends smoothly, even real analytically, on the pair $`(q, h)`: the
+transport and its inverse through the functional calculus of positive operators, and the spectral
+projection through {name}`ContDiffOn.starProjection_pointSpectralSubspace_Iio_zero`. Hence smooth
+families of nondegenerate forms and of metrics have smooth families of negative spectral projections
+({forward}`ContDiffOn.negativeSpectralProjection`), without choosing eigenbases. These are the local
+projections onto the negative subbundle of a nondegenerate family of forms on a vector bundle with a
+fibre metric, such as the normal Hessian of a Morse–Bott function.
 
 ## Main declarations
 
-* `ContinuousLinearMap.negativeSpectralProjection q h`: the projection onto the negative spectral
-  subspace of `q` relative to `h`, along the positive one.
-* `ContinuousLinearMap.isIdempotentElem_negativeSpectralProjection`: it is a projection.
-* `ContinuousLinearMap.metric_apply_negativeSpectralProjection_apply_sub_eq_zero` and
-  `ContinuousLinearMap.apply_negativeSpectralProjection_apply_sub_eq_zero`: its range and kernel
-  are orthogonal for `h` and for `q`.
-* `ContinuousLinearMap.apply_negativeSpectralProjection_apply_self_lt_zero` and
-  `ContinuousLinearMap.apply_sub_negativeSpectralProjection_apply_self_pos`: `q` is negative
-  definite on its range and positive definite on its kernel.
-* `ContinuousLinearMap.apply_sub_negativeSpectralProjection_apply_self_nonneg`: even for
-  degenerate `q`, it is positive semidefinite on the kernel.
-* `ContinuousLinearMap.eq_negativeSpectralProjection_iff`: these properties characterize it.
-* `ContinuousLinearMap.range_negativeSpectralProjection` and
-  `ContinuousLinearMap.ker_negativeSpectralProjection`: its range and kernel are the negative and
-  positive relative spectral subspaces of `q` with respect to `h`
-  (`LinearMap.BilinForm.relativeSpectralSubspace`); the range needs no nondegeneracy.
-* `ContinuousLinearMap.negativeSpectralProjection_eq_projection`: for nondegenerate `q`, it is the
-  projection onto the negative relative spectral subspace along the positive one.
-* `ContinuousLinearMap.finrank_range_negativeSpectralProjection` and
-  `ContinuousLinearMap.finrank_ker_negativeSpectralProjection`: the rank is the negative index of
-  inertia of `q` and the nullity is the positive one.
-* `ContinuousLinearMap.negativeSpectralProjection_apply_eq_self_iff` and
-  `ContinuousLinearMap.negativeSpectralProjection_apply_eq_zero_iff`: the vectors fixed and killed
-  by the projection are those of the negative and positive relative spectral subspaces.
-* `ContinuousLinearEquiv.negativeSpectralProjection_bilinearComp`: pulling `q` and `h` back along a
-  linear equivalence conjugates the projection by it.
-* `ContinuousLinearMap.contDiffOn_negativeSpectralProjection` and
-  `ContDiffOn.negativeSpectralProjection`: the projection depends smoothly on `(q, h)`.
-* `ContinuousLinearEquiv.mapsTo_bilinearComp_symm`: pulled back to a Euclidean model, symmetric
-  nondegenerate forms stay so and positive definite forms get strictly positive Riesz operators.
-* `ContinuousLinearEquiv.contDiffOn_conj_bilinearComp`: smooth functions of forms on a Euclidean
-  model give smooth functions of forms on a finite-dimensional normed space.
-* `TauCeti.exists_contDiffOn_range_eq_relativeSpectralSubspace`: on a finite-dimensional normed
-  space without a chosen inner product, there is still a real-analytic family of projections onto
-  the negative relative spectral subspaces along the positive ones.
+* {forward}`ContinuousLinearMap.negativeSpectralProjection` applied to $`q` and $`h`: the projection
+  onto the negative spectral subspace of $`q` relative to $`h`, along the positive one.
+* {forward}`ContinuousLinearMap.isIdempotentElem_negativeSpectralProjection`: it is a projection.
+* {forward}`ContinuousLinearMap.metric_apply_negativeSpectralProjection_apply_sub_eq_zero` and
+  {forward}`ContinuousLinearMap.apply_negativeSpectralProjection_apply_sub_eq_zero`: its range and
+  kernel are orthogonal for $`h` and for $`q`.
+* {forward}`ContinuousLinearMap.apply_negativeSpectralProjection_apply_self_lt_zero` and
+  {forward}`ContinuousLinearMap.apply_sub_negativeSpectralProjection_apply_self_pos`: $`q` is
+  negative definite on its range and positive definite on its kernel.
+* {forward}`ContinuousLinearMap.apply_sub_negativeSpectralProjection_apply_self_nonneg`: even for
+  degenerate $`q`, it is positive semidefinite on the kernel.
+* {forward}`ContinuousLinearMap.eq_negativeSpectralProjection_iff`: these properties characterize
+  it.
+* {forward}`ContinuousLinearMap.range_negativeSpectralProjection` and
+  {forward}`ContinuousLinearMap.ker_negativeSpectralProjection`: its range and kernel are the
+  negative and positive relative spectral subspaces of $`q` with respect to $`h`
+  ({name}`LinearMap.BilinForm.relativeSpectralSubspace`); the range needs no nondegeneracy.
+* {forward}`ContinuousLinearMap.negativeSpectralProjection_eq_projection`: for nondegenerate $`q`,
+  it is the projection onto the negative relative spectral subspace along the positive one.
+* {forward}`ContinuousLinearMap.finrank_range_negativeSpectralProjection` and
+  {forward}`ContinuousLinearMap.finrank_ker_negativeSpectralProjection`: the rank is the negative
+  index of inertia of $`q` and the nullity is the positive one.
+* {forward}`ContinuousLinearMap.negativeSpectralProjection_apply_eq_self_iff` and
+  {forward}`ContinuousLinearMap.negativeSpectralProjection_apply_eq_zero_iff`: the vectors fixed and
+  killed by the projection are those of the negative and positive relative spectral subspaces.
+* {forward}`ContinuousLinearEquiv.negativeSpectralProjection_bilinearComp`: pulling $`q` and $`h`
+  back along a linear equivalence conjugates the projection by it.
+* {forward}`ContinuousLinearMap.contDiffOn_negativeSpectralProjection` and
+  {forward}`ContDiffOn.negativeSpectralProjection`: the projection depends smoothly on $`(q, h)`.
+* {forward}`ContinuousLinearEquiv.mapsTo_bilinearComp_symm`: pulled back to a Euclidean model,
+  symmetric nondegenerate forms stay so and positive definite forms get strictly positive Riesz
+  operators.
+* {forward}`ContinuousLinearEquiv.contDiffOn_conj_bilinearComp`: smooth functions of forms on a
+  Euclidean model give smooth functions of forms on a finite-dimensional normed space.
+* {forward}`TauCeti.exists_contDiffOn_range_eq_relativeSpectralSubspace`: on a finite-dimensional
+  normed space without a chosen inner product, there is still a real-analytic family of projections
+  onto the negative relative spectral subspaces along the positive ones.
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* J. Milnor and J. Stasheff, *Characteristic Classes*, Princeton University Press, 1974, §2.
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* J. Milnor and J. Stasheff, _Characteristic Classes_, Princeton University Press, 1974, §2.
 -/
 
 public section
@@ -104,14 +109,14 @@ namespace ContinuousLinearMap
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- The **negative spectral projection** of a bilinear form `q` relative to a second inner
-product `h`: when `q` is symmetric and nondegenerate and `h` is positive definite, the projection
-onto the negative spectral subspace of `h⁻¹ q` along its positive spectral subspace. These two
-subspaces are orthogonal for both `h` and `q`, with `q` negative definite on the first and positive
-definite on the second.
+/-- The *negative spectral projection* of a bilinear form {lean}`q` relative to a second inner
+product {lean}`h`: when {lean}`q` is symmetric and nondegenerate and {lean}`h` is positive definite,
+the projection onto the negative spectral subspace of $`h^{-1} q` along its positive spectral
+subspace. These two subspaces are orthogonal for both {lean}`h` and {lean}`q`, with {lean}`q`
+negative definite on the first and positive definite on the second.
 
-It is the orthogonal spectral projection of the pulled-back form `q (T ·) (T ·)`, conjugated by
-the metric change transport `T` of `h`. -/
+It is the orthogonal spectral projection of the pulled-back form $`q (T \cdot) (T \cdot)`,
+conjugated by the metric change transport $`T` of {lean}`h`. -/
 def negativeSpectralProjection (q h : E →L[ℝ] E →L[ℝ] ℝ) : E →L[ℝ] E :=
   h.metricChangeTransport *
     (Module.End.pointSpectralSubspace
@@ -130,21 +135,21 @@ theorem negativeSpectralProjection_def (q h : E →L[ℝ] E →L[ℝ] ℝ) :
 
 variable {q h : E →L[ℝ] E →L[ℝ] ℝ}
 
-/-- The Riesz operator of the pullback of `q` along the transport of `h` represents
-`q (T u) (T v)`. -/
+/-- The Riesz operator of the pullback of {lean}`q` along the transport of {lean}`h` represents
+$`q(T u, T v)`. -/
 private theorem inner_continuousLinearMapOfBilin_bilinearComp_apply (u v : E) :
     ⟪(q.bilinearComp h.metricChangeTransport h.metricChangeTransport)♯ u, v⟫_ℝ =
       q (h.metricChangeTransport u) (h.metricChangeTransport v) := by
   rw [continuousLinearMapOfBilin_apply, bilinearComp_apply]
 
-/-- The pullback of a symmetric form along the transport of `h` has a symmetric Riesz
+/-- The pullback of a symmetric form along the transport of {lean}`h` has a symmetric Riesz
 operator. -/
 private theorem isSymmetric_continuousLinearMapOfBilin_bilinearComp (hq : ∀ u v, q u v = q v u) :
     ((q.bilinearComp h.metricChangeTransport h.metricChangeTransport)♯ :
       E →ₗ[ℝ] E).IsSymmetric :=
   isSymmetric_continuousLinearMapOfBilin fun _ _ ↦ hq _ _
 
-/-- The pullback of a nondegenerate form along the transport of a positive definite `h` has an
+/-- The pullback of a nondegenerate form along the transport of a positive definite {lean}`h` has an
 injective Riesz operator. -/
 private theorem ker_continuousLinearMapOfBilin_bilinearComp (hh : IsStrictlyPositive h♯)
     (hq : Function.Injective q) :
@@ -161,7 +166,7 @@ private theorem ker_continuousLinearMapOfBilin_bilinearComp (hh : IsStrictlyPosi
   simpa [sqrt_apply_metricChangeTransport_apply hh] using
     congr(CFC.sqrt h♯ $h0)
 
-/-- The pullback of a nondegenerate form along the transport of a positive definite `h` has an
+/-- The pullback of a nondegenerate form along the transport of a positive definite {lean}`h` has an
 invertible Riesz operator. -/
 theorem isUnit_continuousLinearMapOfBilin_bilinearComp_metricChangeTransport
     (hh : IsStrictlyPositive h♯) (hq : Function.Injective q) :
@@ -176,8 +181,8 @@ theorem isIdempotentElem_negativeSpectralProjection (hh : IsStrictlyPositive h�
   simp only [negativeSpectralProjection, mul_apply_eq_comp, sqrt_apply_metricChangeTransport_apply
     hh, Submodule.starProjection_eq_self_iff.mpr (Submodule.starProjection_apply_mem _ _)]
 
-/-- The complement `v - P v` of the negative spectral projection `P` is the transport of the
-component of `CFC.sqrt h♯ v` orthogonal to the negative spectral subspace. -/
+/-- The complement $`v - P v` of the negative spectral projection $`P` is the transport of the
+component of {lean}`CFC.sqrt h♯ v` orthogonal to the negative spectral subspace. -/
 private theorem sub_negativeSpectralProjection_apply (hh : IsStrictlyPositive h♯) (v : E) :
     v - q.negativeSpectralProjection h v =
       h.metricChangeTransport (CFC.sqrt h♯ v -
@@ -187,8 +192,8 @@ private theorem sub_negativeSpectralProjection_apply (hh : IsStrictlyPositive h�
   rw [map_sub, metricChangeTransport_apply_sqrt_apply hh]
   simp only [negativeSpectralProjection, mul_apply_eq_comp]
 
-/-- **The negative spectral projection is `h`-orthogonal.** Its range and its kernel are
-orthogonal for the metric `h`. -/
+/-- *The negative spectral projection is {lean}`h`-orthogonal.* Its range and its kernel are
+orthogonal for the metric {lean}`h`. -/
 theorem metric_apply_negativeSpectralProjection_apply_sub_eq_zero (hh : IsStrictlyPositive h♯)
     (u v : E) :
     h (q.negativeSpectralProjection h u) (v - q.negativeSpectralProjection h v) = 0 := by
@@ -198,8 +203,8 @@ theorem metric_apply_negativeSpectralProjection_apply_sub_eq_zero (hh : IsStrict
   exact Submodule.inner_right_of_mem_orthogonal (Submodule.starProjection_apply_mem _ _)
     (Submodule.sub_starProjection_mem_orthogonal _)
 
-/-- **The negative spectral projection is `q`-orthogonal.** Its range and its kernel are
-orthogonal for the form `q`. -/
+/-- *The negative spectral projection is {lean}`q`-orthogonal.* Its range and its kernel are
+orthogonal for the form {lean}`q`. -/
 theorem apply_negativeSpectralProjection_apply_sub_eq_zero (hh : IsStrictlyPositive h♯)
     (u v : E) :
     q (q.negativeSpectralProjection h u) (v - q.negativeSpectralProjection h v) = 0 := by
@@ -213,7 +218,7 @@ theorem apply_negativeSpectralProjection_apply_sub_eq_zero (hh : IsStrictlyPosit
     Module.End.map_pointSpectralSubspace_le ⟨_, W.starProjection_apply_mem _, rfl⟩
   exact Submodule.inner_right_of_mem_orthogonal hmem (Submodule.sub_starProjection_mem_orthogonal _)
 
-/-- **`q` is negative definite on the range of its negative spectral projection.** -/
+/-- *{lean}`q` is negative definite on the range of its negative spectral projection.* -/
 theorem apply_negativeSpectralProjection_apply_self_lt_zero
     (hq : ∀ u v, q u v = q v u) {u : E} (hu : q.negativeSpectralProjection h u ≠ 0) :
     q (q.negativeSpectralProjection h u) (q.negativeSpectralProjection h u) < 0 := by
@@ -226,8 +231,8 @@ theorem apply_negativeSpectralProjection_apply_self_lt_zero
   simpa using hA.re_inner_apply_self_lt_zero_of_mem_pointSpectralSubspace subset_rfl
     (W.starProjection_apply_mem _) hne
 
-/-- **`q` is positive semidefinite on the kernel of its negative spectral projection**, which
-consists of the vectors `u - P u`. No nondegeneracy of `q` is needed. -/
+/-- *{lean}`q` is positive semidefinite on the kernel of its negative spectral projection*, which
+consists of the vectors $`u - P u`. No nondegeneracy of {lean}`q` is needed. -/
 theorem apply_sub_negativeSpectralProjection_apply_self_nonneg (hh : IsStrictlyPositive h♯)
     (hq : ∀ u v, q u v = q v u) (u : E) :
     0 ≤ q (u - q.negativeSpectralProjection h u) (u - q.negativeSpectralProjection h u) := by
@@ -243,8 +248,8 @@ theorem apply_sub_negativeSpectralProjection_apply_self_nonneg (hh : IsStrictlyP
     exact W.sub_starProjection_mem_orthogonal _
   simpa using hA.re_inner_apply_self_nonneg_of_mem_pointSpectralSubspace subset_rfl hmem
 
-/-- **A nondegenerate `q` is positive definite on the kernel of its negative spectral
-projection**, which consists of the vectors `u - P u`. -/
+/-- *A nondegenerate {lean}`q` is positive definite on the kernel of its negative spectral
+projection*, which consists of the vectors $`u - P u`. -/
 theorem apply_sub_negativeSpectralProjection_apply_self_pos (hh : IsStrictlyPositive h♯)
     (hq : ∀ u v, q u v = q v u) (hq' : Function.Injective q) {u : E}
     (hu : u - q.negativeSpectralProjection h u ≠ 0) :
@@ -264,11 +269,12 @@ theorem apply_sub_negativeSpectralProjection_apply_self_pos (hh : IsStrictlyPosi
     exact W.sub_starProjection_mem_orthogonal _
   simpa using hA.re_inner_apply_self_pos_of_mem_pointSpectralSubspace subset_rfl hmem hne
 
-/-- **Characterization of the negative spectral projection.** For a symmetric nondegenerate form
-`q` and a positive definite `h`, an operator `p` is the negative spectral projection of `q`
-relative to `h` exactly when it is a projection whose range and kernel are orthogonal both for `h`
-and for `q`, with `q` negative definite on the range and positive definite on the kernel. In
-particular the negative spectral projection does not depend on the inner product of `E`. -/
+/-- *Characterization of the negative spectral projection.* For a symmetric nondegenerate form
+{lean}`q` and a positive definite {lean}`h`, an operator {lean}`p` is the negative spectral
+projection of {lean}`q` relative to {lean}`h` exactly when it is a projection whose range and kernel
+are orthogonal both for {lean}`h` and for {lean}`q`, with {lean}`q` negative definite on the range
+and positive definite on the kernel. In particular the negative spectral projection does not depend
+on the inner product of {lean}`E`. -/
 theorem eq_negativeSpectralProjection_iff (hh : IsStrictlyPositive h♯)
     (hq : ∀ u v, q u v = q v u) (hq' : Function.Injective q) {p : E →L[ℝ] E} :
     p = q.negativeSpectralProjection h ↔
@@ -324,7 +330,7 @@ theorem eq_negativeSpectralProjection_iff (hh : IsStrictlyPositive h♯)
   simp only [negativeSpectralProjection, mul_apply_eq_comp]
   rw [← hsplit, hTp', hTR]
 
-/-- The range and the kernel of the negative spectral projection are complementary, with `q`
+/-- The range and the kernel of the negative spectral projection are complementary, with {lean}`q`
 negative definite on the range and positive semidefinite on the kernel. -/
 private theorem isCompl_range_ker_negativeSpectralProjection (hh : IsStrictlyPositive h♯)
     (hq : ∀ u v, q u v = q v u) :
@@ -346,7 +352,7 @@ private theorem isCompl_range_ker_negativeSpectralProjection (hh : IsStrictlyPos
     rw [← hxP]
     exact apply_sub_negativeSpectralProjection_apply_self_nonneg hh hq x
 
-/-- **The rank of the negative spectral projection is the negative index of inertia of `q`.** -/
+/-- *The rank of the negative spectral projection is the negative index of inertia of {lean}`q`.* -/
 theorem finrank_range_negativeSpectralProjection (hh : IsStrictlyPositive h♯)
     (hq : ∀ u v, q u v = q v u) :
     Module.finrank ℝ ((q.negativeSpectralProjection h).range) =
@@ -357,8 +363,8 @@ theorem finrank_range_negativeSpectralProjection (hh : IsStrictlyPositive h♯)
   have := hneg x x.property (by simpa using hx0)
   simpa [QuadraticMap.restrict_apply] using this
 
-/-- **The nullity of the negative spectral projection is the positive index of inertia of a
-nondegenerate `q`.** -/
+/-- *The nullity of the negative spectral projection is the positive index of inertia of a
+nondegenerate {lean}`q`.* -/
 theorem finrank_ker_negativeSpectralProjection (hh : IsStrictlyPositive h♯)
     (hq : ∀ u v, q u v = q v u) (hq' : Function.Injective q) :
     Module.finrank ℝ ((q.negativeSpectralProjection h).ker) =
@@ -377,8 +383,8 @@ theorem finrank_ker_negativeSpectralProjection (hh : IsStrictlyPositive h♯)
     · simp [hx0]
     · simpa using (hneg x hx hx0).le
 
-/-- **The range of the negative spectral projection is the negative relative spectral subspace**:
-the span of the vectors `v` with `q v = μ h v` for some `μ < 0`. -/
+/-- *The range of the negative spectral projection is the negative relative spectral subspace*:
+the span of the vectors $`v` with $`q v = \mu h v` for some $`\mu < 0`. -/
 theorem range_negativeSpectralProjection (hh : IsStrictlyPositive h♯)
     (hq : ∀ u v, q u v = q v u) :
     (q.negativeSpectralProjection h).range =
@@ -405,9 +411,9 @@ theorem range_negativeSpectralProjection (hh : IsStrictlyPositive h♯)
       LinearMap.BilinForm.finrank_relativeSpectralSubspace_Iio (isSymm_toBilinForm_iff.mpr hhs)
         (fun v hv ↦ hhpos v hv) (isSymm_toBilinForm_iff.mpr hq)]
 
-/-- **The negative spectral projection of a nondegenerate form is the projection onto its negative
-relative spectral subspace along the positive one.** These subspaces are complementary by
-`LinearMap.BilinForm.isCompl_relativeSpectralSubspace_Iio_Ioi`. -/
+/-- *The negative spectral projection of a nondegenerate form is the projection onto its negative
+relative spectral subspace along the positive one.* These subspaces are complementary by
+{name}`LinearMap.BilinForm.isCompl_relativeSpectralSubspace_Iio_Ioi`. -/
 theorem negativeSpectralProjection_eq_projection (hh : IsStrictlyPositive h♯)
     (hq : ∀ u v, q u v = q v u) (hq' : Function.Injective q)
     (hc : IsCompl (h.toBilinForm.relativeSpectralSubspace q.toBilinForm (Iio 0))
@@ -439,8 +445,8 @@ theorem negativeSpectralProjection_eq_projection (hh : IsStrictlyPositive h♯)
   · exact LinearMap.BilinForm.apply_self_pos_of_mem_relativeSpectralSubspace_Ioi hhs' hhpos' hqs
       (hsub u) hu
 
-/-- **The kernel of the negative spectral projection is the positive relative spectral subspace**
-of a nondegenerate `q`: the span of the vectors `v` with `q v = μ h v` for some `μ > 0`. -/
+/-- *The kernel of the negative spectral projection is the positive relative spectral subspace* of a
+nondegenerate {lean}`q`: the span of the vectors $`v` with $`q v = \mu h v` for some $`\mu > 0`. -/
 theorem ker_negativeSpectralProjection (hh : IsStrictlyPositive h♯)
     (hq : ∀ u v, q u v = q v u) (hq' : Function.Injective q) :
     (q.negativeSpectralProjection h).ker =
@@ -472,8 +478,8 @@ theorem negativeSpectralProjection_apply_eq_zero_iff (hh : IsStrictlyPositive h�
       u ∈ h.toBilinForm.relativeSpectralSubspace q.toBilinForm (Ioi 0) := by
   rw [← ker_negativeSpectralProjection hh hq hq', LinearMap.mem_ker, coe_coe]
 
-/-- **Naturality of the negative spectral projection.** Pulling the form and the metric back along
-a linear equivalence `e` conjugates the negative spectral projection by `e`. -/
+/-- *Naturality of the negative spectral projection.* Pulling the form and the metric back along
+a linear equivalence {lean}`e` conjugates the negative spectral projection by {lean}`e`. -/
 theorem _root_.ContinuousLinearEquiv.negativeSpectralProjection_bilinearComp {F : Type*}
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] (e : F ≃L[ℝ] E)
     (hh : IsStrictlyPositive h♯) (hq : ∀ u v, q u v = q v u) (hq' : Function.Injective q) :
@@ -505,7 +511,7 @@ theorem _root_.ContinuousLinearEquiv.negativeSpectralProjection_bilinearComp {F 
 
 /-! ### Smooth dependence -/
 
-/-- **The negative spectral projection depends smoothly on the form and the metric**, including
+/-- *The negative spectral projection depends smoothly on the form and the metric*, including
 real analytically, as long as the form stays symmetric and nondegenerate and the metric positive
 definite. Smoothness is within this set of pairs, not on an open subset of all pairs of forms. -/
 theorem contDiffOn_negativeSpectralProjection {n : ℕ∞ω} :
@@ -530,8 +536,8 @@ theorem contDiffOn_negativeSpectralProjection {n : ℕ∞ω} :
     (fun p hp ↦ isUnit_continuousLinearMapOfBilin_bilinearComp_metricChangeTransport hp.2.2 hp.2.1)
   exact (hT.mul hP).mul hS
 
-/-- **A smooth family of nondegenerate forms and positive definite metrics has a smooth family
-of negative spectral projections.** -/
+/-- *A smooth family of nondegenerate forms and positive definite metrics has a smooth family
+of negative spectral projections.* -/
 theorem _root_.ContDiffOn.negativeSpectralProjection {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {n : ℕ∞ω} {s : Set F} {q h : F → E →L[ℝ] E →L[ℝ] ℝ}
     (hqd : ContDiffOn ℝ n q s) (hhd : ContDiffOn ℝ n h s) (hq : ∀ x ∈ s, ∀ u v, q x u v = q x v u)
@@ -549,10 +555,10 @@ namespace TauCeti
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
 
 omit [FiniteDimensional ℝ P] in
-/-- **Pulling forms back to a Euclidean model.** Let `T : P ≃L[ℝ] W` identify `P` with a
-finite-dimensional inner product space `W`. Pulled back to `W` along `T⁻¹`, a symmetric
-nondegenerate form on `P` stays symmetric and nondegenerate, and a positive definite symmetric form
-on `P` gets a strictly positive Riesz operator. -/
+/-- *Pulling forms back to a Euclidean model.* Let {lean}`T : P ≃L[ℝ] W` identify {lean}`P` with a
+finite-dimensional inner product space {lean}`W`. Pulled back to {lean}`W` along $`T^{-1}`, a
+symmetric nondegenerate form on {lean}`P` stays symmetric and nondegenerate, and a positive definite
+symmetric form on {lean}`P` gets a strictly positive Riesz operator. -/
 theorem _root_.ContinuousLinearEquiv.mapsTo_bilinearComp_symm {W : Type*} [NormedAddCommGroup W]
     [InnerProductSpace ℝ W] [FiniteDimensional ℝ W] (T : P ≃L[ℝ] W) :
     MapsTo (fun x : (P →L[ℝ] P →L[ℝ] ℝ) × (P →L[ℝ] P →L[ℝ] ℝ) ↦
@@ -568,11 +574,12 @@ theorem _root_.ContinuousLinearEquiv.mapsTo_bilinearComp_symm {W : Type*} [Norme
       fun u hu ↦ hh' _ ((map_ne_zero_iff _ T.symm.injective).mpr hu)⟩⟩
 
 omit [FiniteDimensional ℝ P] in
-/-- **Smooth families through a Euclidean model.** Let `T : P ≃L[ℝ] W` identify `P` with a
-finite-dimensional inner product space `W`. A function `Φ` of a symmetric nondegenerate form and a
-positive definite metric on `W`, of class `C^n` on such pairs, gives a `C^n` function of the pairs
-`(q, h)` of a symmetric nondegenerate form and a positive definite symmetric form on `P`: pull `q`
-and `h` back to `W` along `T⁻¹`, apply `Φ`, and conjugate the result back by `T`. -/
+/-- *Smooth families through a Euclidean model.* Let {lean}`T : P ≃L[ℝ] W` identify {lean}`P` with a
+finite-dimensional inner product space {lean}`W`. A function {lean}`Φ` of a symmetric nondegenerate
+form and a positive definite metric on {lean}`W`, of class $`C^n` on such pairs, gives a $`C^n`
+function of the pairs $`(q, h)` of a symmetric nondegenerate form and a positive definite symmetric
+form on {lean}`P`: pull $`q` and $`h` back to {lean}`W` along $`T^{-1}`, apply {lean}`Φ`, and
+conjugate the result back by {lean}`T`. -/
 theorem _root_.ContinuousLinearEquiv.contDiffOn_conj_bilinearComp {W : Type*} [NormedAddCommGroup W]
     [InnerProductSpace ℝ W] [FiniteDimensional ℝ W] (T : P ≃L[ℝ] W) {n : ℕ∞ω}
     {Φ : (W →L[ℝ] W →L[ℝ] ℝ) × (W →L[ℝ] W →L[ℝ] ℝ) → W →L[ℝ] W}
@@ -592,12 +599,12 @@ theorem _root_.ContinuousLinearEquiv.contDiffOn_conj_bilinearComp {W : Type*} [N
   exact contDiffOn_const.clm_comp
     ((hΦ.comp hc.contDiffOn T.mapsTo_bilinearComp_symm).clm_comp contDiffOn_const)
 
-/-- **Smooth negative relative spectral projections on a finite-dimensional normed space.** There
-is a family `Φ` of projections of `P`, indexed by the pairs `(q, h)` of a symmetric nondegenerate
-bilinear form `q` and a positive definite symmetric bilinear form `h`, which depends real
-analytically on the pair, and whose range is the negative relative spectral subspace of `q` with
-respect to `h` (spanned by the vectors `v` with `q v = μ h v` for some `μ < 0`) and whose kernel is
-the positive one. No inner product on `P` is needed. -/
+/-- *Smooth negative relative spectral projections on a finite-dimensional normed space.* There is a
+family $`\Phi` of projections of {lean}`P`, indexed by the pairs $`(q, h)` of a symmetric
+nondegenerate bilinear form $`q` and a positive definite symmetric bilinear form $`h`, which depends
+real analytically on the pair, and whose range is the negative relative spectral subspace of $`q`
+with respect to $`h` (spanned by the vectors $`v` with $`q v = \mu h v` for some $`\mu < 0`) and
+whose kernel is the positive one. No inner product on {lean}`P` is needed. -/
 theorem exists_contDiffOn_range_eq_relativeSpectralSubspace :
     ∃ Φ : (P →L[ℝ] P →L[ℝ] ℝ) × (P →L[ℝ] P →L[ℝ] ℝ) → P →L[ℝ] P,
       ContDiffOn ℝ ω Φ {x | (∀ u v, x.1 u v = x.1 v u) ∧ Function.Injective x.1 ∧

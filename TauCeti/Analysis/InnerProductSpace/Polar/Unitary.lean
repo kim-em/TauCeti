@@ -8,40 +8,45 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Gram.Rigidity
 public import TauCeti.Analysis.InnerProductSpace.Positive.SquareRoot
 import TauCeti.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitary polar decomposition and near-isometries in finite dimension
 
-Let `A : E →ₗ[𝕜] F` be a linear map between finite-dimensional real or complex inner product
-spaces of the same dimension, with modulus `|A| = √(A† A)` (`LinearMap.operatorAbs`). The vectors
-`|A| x` and `A x` have the same Gram data, so Gram rigidity provides a linear isometric equivalence
-`U : E ≃ₗᵢ F` with `A = U |A|`. In particular every endomorphism of a finite-dimensional inner
-product space is a unitary times its modulus.
+Let $`A \colon E \to F` ($`\Bbbk`-linear) be a linear map between finite-dimensional real or complex
+inner product spaces of the same dimension, with modulus $`|A| = \sqrt{A^\dagger A}`
+({name}`LinearMap.operatorAbs`). The vectors $`|A| x` and $`A x` have the same Gram data, so Gram
+rigidity provides a linear isometric equivalence $`U \colon E \simeq_{\ell i} F` with $`A = U |A|`.
+In particular every endomorphism of a finite-dimensional inner product space is a unitary times its
+modulus.
 
-A map `M` is a near-isometry with defect `δ` when `|‖M x‖² - ‖x‖²| ≤ δ ‖x‖²` for all `x`. Then
-every eigenvalue `μ` of `M† M` satisfies `|μ - 1| ≤ δ`, so `|√μ - 1| ≤ δ` and the modulus is within
-`δ` of the identity: `‖|M| x - x‖ ≤ δ ‖x‖`. Consequently every isometric polar factor `U` of `M` is
-within `δ` of `M` itself, `‖M x - U x‖ ≤ δ ‖x‖`. Combined with the unitary polar decomposition,
-this says that a square near-isometry is pointwise `δ`-close to a linear isometric equivalence.
-No smallness assumption on `δ` is needed.
+A map $`M` is a near-isometry with defect $`\delta` when
+$`\bigl|\|M x\|^2 - \|x\|^2\bigr| \le \delta \|x\|^2` for all $`x`. Then every eigenvalue $`\mu` of
+$`M^\dagger M` satisfies $`|\mu - 1| \le \delta`, so $`|\sqrt{\mu} - 1| \le \delta` and the modulus
+is within $`\delta` of the identity: $`\||M| x - x\| \le \delta \|x\|`. Consequently every isometric
+polar factor $`U` of $`M` is within $`\delta` of $`M` itself, $`\|M x - U x\| \le \delta \|x\|`.
+Combined with the unitary polar decomposition, this says that a square near-isometry is pointwise
+$`\delta`-close to a linear isometric equivalence. No smallness assumption on $`\delta` is needed.
 
 ## Main declarations
 
-* `LinearMap.exists_linearIsometryEquiv_comp_operatorAbs_eq`: `A = U |A|` for a linear isometric
-  equivalence `U`, when the source and target have the same dimension.
-* `LinearMap.norm_operatorAbs_apply_sub_le`: the modulus of a near-isometry with defect `δ` is
-  within `δ` of the identity.
-* `LinearMap.norm_apply_sub_le_of_comp_operatorAbs_eq`: a near-isometry with defect `δ` is within
-  `δ` of each of its isometric polar factors.
-* `LinearMap.exists_linearIsometryEquiv_comp_operatorAbs_eq_and_norm_apply_sub_le`: a
-  near-isometry between spaces of the same dimension is `U |M|` for a linear isometric
-  equivalence `U` within `δ` of it.
+* {forward}`LinearMap.exists_linearIsometryEquiv_comp_operatorAbs_eq`: $`A = U |A|` for a linear
+  isometric equivalence $`U`, when the source and target have the same dimension.
+* {forward}`LinearMap.norm_operatorAbs_apply_sub_le`: the modulus of a near-isometry with defect
+  $`\delta` is within $`\delta` of the identity.
+* {forward}`LinearMap.norm_apply_sub_le_of_comp_operatorAbs_eq`: a near-isometry with defect
+  $`\delta` is within $`\delta` of each of its isometric polar factors.
+* {forward}`LinearMap.exists_linearIsometryEquiv_comp_operatorAbs_eq_and_norm_apply_sub_le`: a
+  near-isometry between spaces of the same dimension is $`U |M|` for a linear isometric
+  equivalence $`U` within $`\delta` of it.
 
 ## References
 
-* R. A. Horn and C. R. Johnson, *Matrix Analysis*, second edition, Cambridge University Press,
+* R. A. Horn and C. R. Johnson, _Matrix Analysis_, second edition, Cambridge University Press,
   2013, Theorem 7.3.1.
-* N. J. Higham, *Functions of Matrices: Theory and Computation*, SIAM, 2008,
+* N. J. Higham, _Functions of Matrices: Theory and Computation_, SIAM, 2008,
   §8.1 (approximation properties of the polar factor).
 -/
 
@@ -56,9 +61,9 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
 
-/-- **Unitary polar decomposition.** A linear map between finite-dimensional inner product spaces
+/-- *Unitary polar decomposition.* A linear map between finite-dimensional inner product spaces
 of the same dimension is a linear isometric equivalence composed with its modulus. For an
-endomorphism, take `h := rfl`. -/
+endomorphism, take {lean}`h` to be {name}`rfl`. -/
 theorem exists_linearIsometryEquiv_comp_operatorAbs_eq (A : E →ₗ[𝕜] F)
     (h : finrank 𝕜 E = finrank 𝕜 F) :
     ∃ U : E ≃ₗᵢ[𝕜] F, (U : E →ₗ[𝕜] F) ∘ₗ A.operatorAbs = A := by
@@ -72,8 +77,9 @@ theorem exists_linearIsometryEquiv_comp_operatorAbs_eq (A : E →ₗ[𝕜] F)
   obtain ⟨e, he⟩ := TauCeti.exists_linearIsometryEquiv_of_inner_eq hinner
   exact ⟨e₀.trans e, LinearMap.ext fun x ↦ he x⟩
 
-/-- **Near-isometry square-root estimate.** If `|‖M x‖² - ‖x‖²| ≤ δ ‖x‖²` for every `x`, then the
-modulus `|M| = √(M† M)` satisfies `‖|M| x - x‖ ≤ δ ‖x‖` for every `x`. -/
+/-- *Near-isometry square-root estimate.* If $`\bigl|\|M x\|^2 - \|x\|^2\bigr| \le \delta \|x\|^2`
+for every {lean}`x`, then the modulus $`|M| = \sqrt{M^\dagger M}` satisfies
+$`\||M| x - x\| \le \delta \|x\|` for every {lean}`x`. -/
 theorem norm_operatorAbs_apply_sub_le (M : E →ₗ[𝕜] F) {δ : ℝ}
     (hM : ∀ x, |‖M x‖ ^ 2 - ‖x‖ ^ 2| ≤ δ * ‖x‖ ^ 2) (x : E) :
     ‖M.operatorAbs x - x‖ ≤ δ * ‖x‖ := by
@@ -100,8 +106,9 @@ theorem norm_operatorAbs_apply_sub_le (M : E →ₗ[𝕜] F) {δ : ℝ}
     exact le_of_mul_le_mul_right this hv0
   exact (Real.abs_sqrt_sub_one_le_abs_sub_one μ).trans hμ1
 
-/-- **Near-isometry polar-factor bound.** If `|‖M x‖² - ‖x‖²| ≤ δ ‖x‖²` for every `x` and
-`U` is a linear isometry with `U |M| = M`, then `‖M x - U x‖ ≤ δ ‖x‖` for every `x`. -/
+/-- *Near-isometry polar-factor bound.* If $`\bigl|\|M x\|^2 - \|x\|^2\bigr| \le \delta \|x\|^2` for
+every {lean}`x` and {lean}`U` is a linear isometry with $`U |M| = M`, then
+$`\|M x - U x\| \le \delta \|x\|` for every {lean}`x`. -/
 theorem norm_apply_sub_le_of_comp_operatorAbs_eq (M : E →ₗ[𝕜] F) {δ : ℝ}
     (hM : ∀ x, |‖M x‖ ^ 2 - ‖x‖ ^ 2| ≤ δ * ‖x‖ ^ 2) {U : E →ₗᵢ[𝕜] F}
     (hU : U.toLinearMap ∘ₗ M.operatorAbs = M) (x : E) :
@@ -109,9 +116,9 @@ theorem norm_apply_sub_le_of_comp_operatorAbs_eq (M : E →ₗ[𝕜] F) {δ : �
   rw [← hU, comp_apply, LinearIsometry.coe_toLinearMap, ← map_sub, LinearIsometry.norm_map]
   exact M.norm_operatorAbs_apply_sub_le hM x
 
-/-- **Near-isometry factorization.** A near-isometry with defect `δ` between finite-dimensional
-inner product spaces of the same dimension factors as `M = U |M|` through a linear isometric
-equivalence `U` that is pointwise within `δ` of `M`. -/
+/-- *Near-isometry factorization.* A near-isometry with defect {lean}`δ` between finite-dimensional
+inner product spaces of the same dimension factors as $`M = U |M|` through a linear isometric
+equivalence $`U` that is pointwise within {lean}`δ` of {lean}`M`. -/
 theorem exists_linearIsometryEquiv_comp_operatorAbs_eq_and_norm_apply_sub_le (M : E →ₗ[𝕜] F)
     (h : finrank 𝕜 E = finrank 𝕜 F) {δ : ℝ}
     (hM : ∀ x, |‖M x‖ ^ 2 - ‖x‖ ^ 2| ≤ δ * ‖x‖ ^ 2) :

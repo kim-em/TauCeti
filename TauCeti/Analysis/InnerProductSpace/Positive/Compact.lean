@@ -8,35 +8,40 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Positive.Basic
 public import Mathlib.Analysis.Normed.Operator.Compact.Basic
 public import Mathlib.Topology.UniformSpace.UniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive operators dominated by a compact operator
 
-Let `C` be a compact operator on a real or complex inner product space and let `D i` be a family
-of positive operators with `0 ≤ D i ≤ C` in the Loewner order. If the quadratic forms
-`re ⟪D i x, x⟫` tend to `0` for every `x`, then they tend to `0` uniformly on the closed unit
-ball (`ContinuousLinearMap.tendstoUniformlyOn_re_inner_of_nonneg_of_le`), and the operators
-themselves tend to `0` in operator norm
-(`ContinuousLinearMap.tendsto_norm_of_nonneg_of_le`). No completeness is assumed.
+Let $`C` be a compact operator on a real or complex inner product space and let $`D(i)` be a family
+of positive operators with $`0 \le D i \le C` in the Loewner order. If the quadratic forms
+$`\operatorname{re} \langle D(i)(x), x \rangle` tend to $`0` for every $`x`, then they tend to $`0`
+uniformly on the closed unit ball
+({forward}`ContinuousLinearMap.tendstoUniformlyOn_re_inner_of_nonneg_of_le`), and the operators
+themselves tend to $`0` in operator norm
+({forward}`ContinuousLinearMap.tendsto_norm_of_nonneg_of_le`). No completeness is assumed.
 
-The first statement compares `x` with a point `x'` of a finite net of the unit ball for the
-seminorm `‖C ·‖`: the quadratic form of `D i` is at most `re ⟪C h, h⟫ ≤ ‖C h‖ ‖h‖` on
-`h = x - x'`, and the parallelogram law bounds the form at `x` by twice its values at `x'` and
-at `h`. The second follows from `‖D x‖² ≤ ‖C‖ re ⟪D x, x⟫`
-(`ContinuousLinearMap.norm_apply_sq_le_of_nonneg_of_le`).
+The first statement compares $`x` with a point $`x'` of a finite net of the unit ball for the
+seminorm $`\|C \cdot\|`: the quadratic form of $`D(i)` is at most
+$`\operatorname{re} \langle C(h), h \rangle \le \|C(h)\| \, \|h\|` on $`h = x - x'`, and the
+parallelogram law bounds the form at $`x` by twice its values at $`x'` and at $`h`. The second
+follows from $`\|D(x)\|^2 \le \|C\| \operatorname{re} \langle D(x), x \rangle`
+({name}`ContinuousLinearMap.norm_apply_sq_le_of_nonneg_of_le`).
 
 This is the operator-theoretic core of the fact that pointwise convergence of Galerkin solution
 operators of a symmetric coercive problem implies their norm convergence.
 
 ## Main results
 
-* `ContinuousLinearMap.tendstoUniformlyOn_re_inner_of_nonneg_of_le`: uniform convergence of the
-  quadratic forms on the closed unit ball.
-* `ContinuousLinearMap.tendsto_norm_of_nonneg_of_le`: convergence in operator norm.
+* {forward}`ContinuousLinearMap.tendstoUniformlyOn_re_inner_of_nonneg_of_le`: uniform convergence of
+  the quadratic forms on the closed unit ball.
+* {forward}`ContinuousLinearMap.tendsto_norm_of_nonneg_of_le`: convergence in operator norm.
 
 ## References
 
-* D. Boffi, *Finite element approximation of eigenvalue problems*, Acta Numerica 19 (2010),
+* D. Boffi, _Finite element approximation of eigenvalue problems_, Acta Numerica 19 (2010),
   1–120, Proposition 7.6, pp. 50–51.
 -/
 
@@ -49,9 +54,9 @@ namespace ContinuousLinearMap
 
 variable {𝕜 E ι : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- Let `C` be a compact operator and `0 ≤ D i ≤ C` in the Loewner order. If the quadratic forms
-`re ⟪D i x, x⟫` tend to `0` along `l` for every `x`, they tend to `0` uniformly on the closed unit
-ball. -/
+/-- Let {lean}`C` be a compact operator and $`0 \le D i \le C` in the Loewner order. If the
+quadratic forms $`\operatorname{re} \langle D(i)(x), x \rangle` tend to $`0` along {lean}`l` for
+every $`x`, they tend to $`0` uniformly on the closed unit ball. -/
 theorem tendstoUniformlyOn_re_inner_of_nonneg_of_le {l : Filter ι} {D : ι → E →L[𝕜] E}
     {C : E →L[𝕜] E} (hC : IsCompactOperator C) (hD : ∀ i, 0 ≤ D i) (hDC : ∀ i, D i ≤ C)
     (hlim : ∀ x, Tendsto (fun i ↦ RCLike.re ⟪D i x, x⟫_𝕜) l (𝓝 0)) :
@@ -90,8 +95,10 @@ theorem tendstoUniformlyOn_re_inner_of_nonneg_of_le {l : Filter ι} {D : ι → 
     inner_sub_right] at hpar ⊢
   linarith [hi y hy]
 
-/-- Let `C` be a compact operator and `0 ≤ D i ≤ C` in the Loewner order. If the quadratic forms
-`re ⟪D i x, x⟫` tend to `0` along `l` for every `x`, then `‖D i‖ → 0`. -/
+/-- Let {lean}`C` be a compact operator and $`0 \le D i \le C` in the Loewner order. If the
+quadratic forms $`\operatorname{re} \langle D(i)(x), x \rangle` tend to $`0` along {lean}`l` for
+every $`x`, then $`\|D i\| \to 0`.
+-/
 theorem tendsto_norm_of_nonneg_of_le {l : Filter ι} {D : ι → E →L[𝕜] E} {C : E →L[𝕜] E}
     (hC : IsCompactOperator C) (hD : ∀ i, 0 ≤ D i) (hDC : ∀ i, D i ≤ C)
     (hlim : ∀ x, Tendsto (fun i ↦ RCLike.re ⟪D i x, x⟫_𝕜) l (𝓝 0)) :

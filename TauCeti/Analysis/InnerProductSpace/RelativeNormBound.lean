@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
 
+set_option doc.verso true
+
 /-!
 # Cauchy–Schwarz with a relative norm bound
 
@@ -17,7 +19,7 @@ public section
 
 namespace TauCeti
 
-/-- If `‖a‖ ≤ c * ‖q‖`, then Cauchy–Schwarz bounds the pairing by `c * ‖q‖²`. -/
+/-- If $`\|a\| \le c \cdot \|q\|`, then Cauchy–Schwarz bounds the pairing by $`c \cdot \|q\|^2`. -/
 theorem norm_inner_le_mul_norm_sq_of_norm_le {𝕜 E : Type*} [RCLike 𝕜]
     [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E] {a q : E} {c : ℝ}
     (h : ‖a‖ ≤ c * ‖q‖) : ‖inner 𝕜 a q‖ ≤ c * ‖q‖ ^ 2 := by

@@ -10,61 +10,69 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import TauCeti.Analysis.Normed.Module.Normalize
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conformal boosts of a unit sphere
 
-Fix a unit vector `v` of a real inner product space `E`. For `a : ℝ`, the **boost** of the unit
-sphere toward `v` is the map
+Fix a unit vector $`v` of a real inner product space $`E`. For $`a : \mathbb{R}`, the *boost* of the
+unit sphere toward $`v` is the map
 
-`sphereBoost v a x = (cosh a + sinh a ⟪x, v⟫)⁻¹ • (x + (sinh a + (cosh a - 1) ⟪x, v⟫) • v)`.
+$`\operatorname{sphereBoost}(v, a, x) = (\cosh a + \sinh a \langle x, v\rangle)^{-1} \cdot (x + (\sinh a + (\cosh a - 1) \langle x, v\rangle) \cdot v)`.
 
 It is the action on the unit sphere, viewed as the projectivized future light cone
-`{(1, x) | ‖x‖ = 1}` of `ℝ × E`, of the Lorentz boost of rapidity `a` in the plane spanned by the
-time direction and `v`. Through stereographic projection from `-v` it is the dilation by `e⁻ᵃ`, so
-it is a Möbius transformation of the sphere fixing `v` and `-v`. For `a > 0` every point other
-than `-v` moves toward `v`: the height `⟪x, v⟫ = tanh σ` becomes `tanh (σ + a)`
-(`TauCeti.inner_sphereBoost`).
+$`\{(1, x) \mid \|x\| = 1\}` of $`\mathbb{R} \times E`, of the Lorentz boost of rapidity $`a` in the
+plane spanned by the time direction and $`v`. Through stereographic projection from $`-v` it is the
+dilation by $`e^{-a}`, so it is a Möbius transformation of the sphere fixing $`v` and $`-v`. For
+$`a > 0` every point other than $`-v` moves toward $`v`: the height
+$`\langle x, v\rangle = \tanh \sigma` becomes $`\operatorname{tanh}(\sigma + a)`
+({forward}`TauCeti.inner_sphereBoost`).
 
-The boosts preserve the unit sphere (`TauCeti.norm_sphereBoost`), form a one-parameter group on it
-(`TauCeti.sphereBoost_sphereBoost`, `TauCeti.sphereBoost_zero`) and commute with linear
-isometries (`LinearIsometry.sphereBoost_map`). In particular a boost toward `ι i`, for a
-linear isometry `ι : ℂ →ₗᵢ[ℝ] E`, preserves the great circle `ι` of the unit circle and acts on it
-by the boost of the unit circle toward `i`. Boosting far enough carries a compact set of the
-sphere avoiding `-v` into any open cap `⟪x, v⟫ > r` around `v` with `r < 1`
-(`IsCompact.eventually_forall_lt_inner_sphereBoost`).
+The boosts preserve the unit sphere ({forward}`TauCeti.norm_sphereBoost`), form a one-parameter
+group on it ({forward}`TauCeti.sphereBoost_sphereBoost`, {forward}`TauCeti.sphereBoost_zero`) and
+commute with linear isometries ({forward}`LinearIsometry.sphereBoost_map`). In particular a boost
+toward $`\iota i`, for an $`\mathbb{R}`-linear isometry $`\iota \colon \mathbb{C} \to E`, preserves
+the great circle $`\iota` of the unit circle and acts on it by the boost of the unit circle toward
+$`i`. Boosting far enough carries a compact set of the sphere avoiding $`-v` into any open cap
+$`\langle x, v\rangle > r` around $`v` with $`r < 1`
+({forward}`IsCompact.eventually_forall_lt_inner_sphereBoost`).
 
 A boost depends smoothly on the rapidity and the point together, wherever its denominator does
-not vanish (`TauCeti.contDiffAt_sphereBoost`), in particular on `ℝ × Sⁿ`.
+not vanish ({forward}`TauCeti.contDiffAt_sphereBoost`), in particular on $`\mathbb{R} \times S^n`.
 
-At the repelling fixed point `-v`, the boost of rapidity `a` stretches every tangent vector by
-`eᵃ` (`TauCeti.fderiv_sphereBoost_neg_self_apply`): it maps the line `-v + s w` through `-v` in a
-tangent direction `w` to the line `-v + eᵃ s w`. Boosting thus rescales the velocity of a curve
-through `-v` without moving the point.
+At the repelling fixed point $`-v`, the boost of rapidity $`a` stretches every tangent vector by
+$`e^a` ({forward}`TauCeti.fderiv_sphereBoost_neg_self_apply`): it maps the line $`-v + s w` through
+$`-v` in a tangent direction $`w` to the line $`-v + e^a s w`. Boosting thus rescales the velocity
+of a curve through $`-v` without moving the point.
 
 ## Main definitions
 
-* `TauCeti.sphereBoost v a`: the boost of rapidity `a` toward `v`.
+* {forward}`TauCeti.sphereBoost` applied to $`v` and $`a`: the boost of rapidity $`a` toward $`v`.
 
 ## Main results
 
-* `TauCeti.norm_sphereBoost`: boosts preserve the unit sphere.
-* `TauCeti.sphereBoost_sphereBoost`: on the unit sphere, rapidities add under composition.
-* `TauCeti.inner_sphereBoost`: the height formula `tanh σ ↦ tanh (σ + a)`.
-* `TauCeti.monotone_inner_sphereBoost`: the height of a boosted point is monotone in the rapidity.
-* `LinearIsometry.sphereBoost_map`: boosts commute with linear isometries.
-* `IsCompact.eventually_forall_lt_inner_sphereBoost`: large boosts carry a compact set
-  avoiding `-v` into any open cap around `v`.
-* `TauCeti.contDiffAt_sphereBoost`: a boost is smooth jointly in the rapidity and the point.
-* `TauCeti.fderiv_sphereBoost_neg_self_apply`: at `-v`, the boost of rapidity `a` multiplies
-  tangent vectors by `eᵃ`.
-* `LinearIsometry.fderiv_sphereBoost_log_apply_eq`: the boost toward `-y` of rapidity
-  `log (‖w‖ / ‖v‖)` carries `e v` at `e x` to `w`, for a linear isometry `e` with `e x = y`
-  rotating the direction of `v` to that of `w`.
+* {forward}`TauCeti.norm_sphereBoost`: boosts preserve the unit sphere.
+* {forward}`TauCeti.sphereBoost_sphereBoost`: on the unit sphere, rapidities add under composition.
+* {forward}`TauCeti.inner_sphereBoost`: the height formula
+  $`\tanh \sigma \mapsto \tanh(\sigma + a)`.
+* {forward}`TauCeti.monotone_inner_sphereBoost`: the height of a boosted point is monotone in the
+  rapidity.
+* {forward}`LinearIsometry.sphereBoost_map`: boosts commute with linear isometries.
+* {forward}`IsCompact.eventually_forall_lt_inner_sphereBoost`: large boosts carry a compact set
+  avoiding $`-v` into any open cap around $`v`.
+* {forward}`TauCeti.contDiffAt_sphereBoost`: a boost is smooth jointly in the rapidity and the
+  point.
+* {forward}`TauCeti.fderiv_sphereBoost_neg_self_apply`: at $`-v`, the boost of rapidity $`a`
+  multiplies tangent vectors by $`e^a`.
+* {forward}`LinearIsometry.fderiv_sphereBoost_log_apply_eq`: the boost toward $`-y` of rapidity
+  $`\log (\|w\| / \|v\|)` carries $`e(v)` at $`e(x)` to $`w`, for a linear isometry $`e` with
+  $`e(x) = y` rotating the direction of $`v` to that of $`w`.
 
 ## References
 
-* J. G. Ratcliffe, *Foundations of Hyperbolic Manifolds*, Graduate Texts in Mathematics 149,
+* J. G. Ratcliffe, _Foundations of Hyperbolic Manifolds_, Graduate Texts in Mathematics 149,
   3rd ed., Springer (2019), Sections 4.1 and 4.5 (Lorentz transformations and their action on
   the sphere at infinity as Möbius transformations).
 -/
@@ -81,10 +89,11 @@ namespace TauCeti
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- The **boost** of rapidity `a` toward the vector `v`:
-`x ↦ (cosh a + sinh a ⟪x, v⟫)⁻¹ • (x + (sinh a + (cosh a - 1) ⟪x, v⟫) • v)`. For a unit vector
-`v` it maps the unit sphere to itself, fixing `±v`, and moves every other point of the sphere
-along the great circle through `v` toward `v` when `0 < a`. -/
+/-- The *boost* of rapidity {lean}`a` toward the vector {lean}`v`:
+$`x \mapsto (\cosh a + \sinh a \langle x, v\rangle)^{-1} \cdot (x + (\sinh a + (\cosh a - 1) \langle x, v\rangle) \cdot v)`.
+For a unit vector {lean}`v` it maps the unit sphere to itself, fixing $`\pm v`, and moves every
+other point of the sphere along the great circle through {lean}`v` toward {lean}`v` when $`0 < a`.
+-/
 def sphereBoost (v : E) (a : ℝ) (x : E) : E :=
   (cosh a + sinh a * ⟪x, v⟫)⁻¹ • (x + (sinh a + (cosh a - 1) * ⟪x, v⟫) • v)
 
@@ -115,17 +124,19 @@ theorem cosh_add_sinh_mul_inner_pos {v x : E} (hv : ‖v‖ = 1) (hx : ‖x‖ =
   · nlinarith [exp_pos (-a)]
   · nlinarith [mul_pos (exp_pos a) (by linarith : 0 < 1 + ⟪x, v⟫)]
 
-/-- **The height formula.** Boosting a point of height `s = tanh σ` by `a` gives the height
-`(sinh a + cosh a s) / (cosh a + sinh a s) = tanh (σ + a)`. -/
+/-- *The height formula.* Boosting a point of height {forward_lean}`s = tanh σ` by {lean}`a` gives
+the height
+$`(\operatorname{sinh}(a) + \operatorname{cosh}(a, s)) / (\operatorname{cosh}(a) + \operatorname{sinh}(a, s)) = \operatorname{tanh}(\sigma + a)`.
+-/
 theorem inner_sphereBoost {v : E} (hv : ‖v‖ = 1) (a : ℝ) (x : E) :
     ⟪sphereBoost v a x, v⟫ = (sinh a + cosh a * ⟪x, v⟫) / (cosh a + sinh a * ⟪x, v⟫) := by
   rw [sphereBoost_def, real_inner_smul_left, inner_add_left, real_inner_smul_left,
     real_inner_self_eq_norm_sq, hv, div_eq_inv_mul]
   ring
 
-/-- **Boosting raises the height.** On the unit sphere, the height `⟪sphereBoost v a x, v⟫` is
-monotone in the rapidity `a`: the difference of the heights at rapidities `a ≤ b` is
-`sinh (b - a) (1 - ⟪x, v⟫²)` divided by the two positive denominators. -/
+/-- *Boosting raises the height.* On the unit sphere, the height {lean}`⟪sphereBoost v a x, v⟫` is
+monotone in the rapidity {lean}`a`: the difference of the heights at rapidities $`a \le b` is
+$`\sinh(b - a)(1 - \langle x, v\rangle^2)` divided by the two positive denominators. -/
 theorem monotone_inner_sphereBoost {v x : E} (hv : ‖v‖ = 1) (hx : ‖x‖ = 1) :
     Monotone fun a => ⟪sphereBoost v a x, v⟫ := by
   intro a b hab
@@ -145,7 +156,7 @@ theorem monotone_inner_sphereBoost {v x : E} (hv : ‖v‖ = 1) (hx : ‖x‖ = 
   rw [key]
   exact mul_nonneg hsinh (sub_nonneg.2 hs)
 
-/-- **Boosts preserve the unit sphere.** -/
+/-- *Boosts preserve the unit sphere.* -/
 @[simp]
 theorem norm_sphereBoost {v x : E} (hv : ‖v‖ = 1) (hx : ‖x‖ = 1) (a : ℝ) :
     ‖sphereBoost v a x‖ = 1 := by
@@ -159,8 +170,8 @@ theorem norm_sphereBoost {v x : E} (hv : ‖v‖ = 1) (hx : ‖x‖ = 1) (a : �
   rw [sphereBoost_def, norm_smul, norm_inv, Real.norm_eq_abs, abs_of_pos hD, hN,
     inv_mul_cancel₀ hD.ne']
 
-/-- **Rapidities add.** On the unit sphere, boosting by `b` and then by `a` toward the same unit
-vector is boosting by `a + b`. -/
+/-- *Rapidities add.* On the unit sphere, boosting by {lean}`b` and then by {lean}`a` toward the
+same unit vector is boosting by $`a + b`. -/
 theorem sphereBoost_sphereBoost {v x : E} (hv : ‖v‖ = 1) (hx : ‖x‖ = 1) (a b : ℝ) :
     sphereBoost v a (sphereBoost v b x) = sphereBoost v (a + b) x := by
   have hD := cosh_add_sinh_mul_inner_pos hv hx b
@@ -192,7 +203,7 @@ theorem sphereBoost_sphereBoost {v x : E} (hv : ‖v‖ = 1) (hx : ‖x‖ = 1) 
         rw [hnum, ← mul_assoc (cosh a + sinh a * ((sinh b + cosh b * s) / D))⁻¹ D⁻¹, hden,
           smul_add, smul_smul]
 
-/-- The boost toward `v` fixes `v`. -/
+/-- The boost toward {lean}`v` fixes {lean}`v`. -/
 @[simp]
 theorem sphereBoost_self {v : E} (hv : ‖v‖ = 1) (a : ℝ) : sphereBoost v a v = v := by
   have h : cosh a + sinh a ≠ 0 := by rw [cosh_add_sinh]; positivity
@@ -201,7 +212,7 @@ theorem sphereBoost_self {v : E} (hv : ‖v‖ = 1) (a : ℝ) : sphereBoost v a 
   field_simp
   ring
 
-/-- The boost toward `v` fixes `-v`. -/
+/-- The boost toward {lean}`v` fixes $`-v`. -/
 @[simp]
 theorem sphereBoost_neg_self {v : E} (hv : ‖v‖ = 1) (a : ℝ) : sphereBoost v a (-v) = -v := by
   have h : cosh a - sinh a ≠ 0 := by rw [cosh_sub_sinh]; positivity
@@ -211,14 +222,14 @@ theorem sphereBoost_neg_self {v : E} (hv : ‖v‖ = 1) (a : ℝ) : sphereBoost 
   field_simp
   ring
 
-/-- **Boosts commute with linear isometries.** -/
+/-- *Boosts commute with linear isometries.* -/
 theorem _root_.LinearIsometry.sphereBoost_map (ι : F →ₗᵢ[ℝ] E) (w : F) (a : ℝ) (x : F) :
     sphereBoost (ι w) a (ι x) = ι (sphereBoost w a x) := by
   simp only [sphereBoost_def, ι.inner_map_map, map_smul, map_add]
 
-/-- **Boosts attract toward `v`.** A compact subset of the unit sphere avoiding `-v` is carried
-into the open cap `⟪x, v⟫ > r` around `v`, for any `r < 1`, by every boost toward `v` of large
-enough rapidity. -/
+/-- *Boosts attract toward {lean}`v`.* A compact subset of the unit sphere avoiding $`-v` is carried
+into the open cap $`\langle x, v\rangle > r` around {lean}`v`, for any $`r < 1`, by every boost
+toward {lean}`v` of large enough rapidity. -/
 theorem _root_.IsCompact.eventually_forall_lt_inner_sphereBoost {C : Set E} (hC : IsCompact C)
     {v : E} (hv : ‖v‖ = 1) (hC₁ : ∀ x ∈ C, ‖x‖ = 1) (hCv : -v ∉ C) {r : ℝ} (hr : r < 1) :
     ∀ᶠ a in Filter.atTop, ∀ x ∈ C, r < ⟪sphereBoost v a x, v⟫ := by
@@ -257,7 +268,7 @@ theorem _root_.IsCompact.eventually_forall_lt_inner_sphereBoost {C : Set E} (hC 
   nlinarith
 
 /-- A boost is differentiable at every point where its denominator does not vanish, in
-particular at every point of the unit sphere (`TauCeti.cosh_add_sinh_mul_inner_pos`). -/
+particular at every point of the unit sphere ({name}`TauCeti.cosh_add_sinh_mul_inner_pos`). -/
 theorem differentiableAt_sphereBoost {v x : E} {a : ℝ} (hx : cosh a + sinh a * ⟪x, v⟫ ≠ 0) :
     DifferentiableAt ℝ (sphereBoost v a) x := by
   have hD : DifferentiableAt ℝ (fun y : E => cosh a + sinh a * ⟪y, v⟫) x :=
@@ -270,9 +281,9 @@ theorem differentiableAt_sphereBoost {v x : E} {a : ℝ} (hx : cosh a + sinh a *
       (y + (sinh a + (cosh a - 1) * ⟪y, v⟫) • v) from funext (sphereBoost_def v a)]
   exact (hD.inv hx).smul hN
 
-/-- A boost is `C^k` jointly in the rapidity and the point at every pair `(a, x)` where its
-denominator does not vanish, in particular wherever `x` lies on the unit sphere
-(`TauCeti.cosh_add_sinh_mul_inner_pos`). -/
+/-- A boost is $`C^k` jointly in the rapidity and the point at every pair $`(a, x)` where its
+denominator does not vanish, in particular wherever {lean}`x` lies on the unit sphere
+({name}`TauCeti.cosh_add_sinh_mul_inner_pos`). -/
 theorem contDiffAt_sphereBoost {v x : E} {a : ℝ} {k : WithTop ℕ∞}
     (hx : cosh a + sinh a * ⟪x, v⟫ ≠ 0) :
     ContDiffAt ℝ k (fun p : ℝ × E => sphereBoost v p.1 p.2) (a, x) := by
@@ -285,9 +296,9 @@ theorem contDiffAt_sphereBoost {v x : E} {a : ℝ} {k : WithTop ℕ∞}
     contDiff_snd.add ((hs.add ((hc.sub contDiff_const).mul hi)).smul contDiff_const)
   exact (hD.contDiffAt.inv hx).smul hN.contDiffAt
 
-/-- **The boost stretches tangent vectors at `-v` by `eᵃ`.** For a unit vector `v` and a vector
-`w` orthogonal to `v`, the derivative at `-v` of the boost of rapidity `a` toward `v` sends `w` to
-`eᵃ w`. -/
+/-- *The boost stretches tangent vectors at $`-v` by $`e^a`.* For a unit vector {lean}`v` and a
+vector {lean}`w` orthogonal to {lean}`v`, the derivative at $`-v` of the boost of rapidity {lean}`a`
+toward {lean}`v` sends {lean}`w` to $`e^a w`. -/
 theorem fderiv_sphereBoost_neg_self_apply {v w : E} (hv : ‖v‖ = 1) (a : ℝ) (hw : ⟪w, v⟫ = 0) :
     fderiv ℝ (sphereBoost v a) (-v) w = exp a • w := by
   have hvv : ⟪-v, v⟫ = -1 := by rw [inner_neg_left, real_inner_self_eq_norm_sq, hv, one_pow]
@@ -327,8 +338,9 @@ open TauCeti
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- Rotating the direction of `v` to that of `w` by a linear isometry `e` that moves the point `x`
-to `y`, the boost toward `-y` of rapidity `log (‖w‖ / ‖v‖)` then carries `e v` at `e x` to `w`. -/
+/-- Rotating the direction of {lean}`v` to that of {lean}`w` by a linear isometry {lean}`e` that
+moves the point {lean}`x` to {lean}`y`, the boost toward $`-y` of rapidity {lean}`log (‖w‖ / ‖v‖)`
+then carries {lean}`e v` at {lean}`e x` to {lean}`w`. -/
 theorem fderiv_sphereBoost_log_apply_eq (e : E →ₗᵢ[ℝ] F) {x v : E} {y w : F} (hy : ‖-y‖ = 1)
     (hex : e x = y) (hxv : ⟪x, v⟫ = 0)
     (hev : e (‖v‖⁻¹ • v) = ‖w‖⁻¹ • w) :

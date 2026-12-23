@@ -9,11 +9,13 @@ public import TauCeti.Analysis.InnerProductSpace.StrongUnitary.Basic
 public import TauCeti.MeasureTheory.Constructions.Polish.SeparatesPoints
 import TauCeti.MeasureTheory.MeasurableSpace.Comap
 
+set_option doc.verso true
+
 /-!
 # Borel structure and matrix-coefficient measurability on `StrongUnitary`
 
 This file equips `TauCeti.StrongUnitary 𝕜 H` with its Borel σ-algebra (`borel _`) and `BorelSpace`
-instance, and proves the **matrix-coefficient comparison** (Williams, Lemma D.43).
+instance, and proves the *matrix-coefficient comparison* (Williams, Lemma D.43).
 
 When `H` is separable, `StrongUnitary 𝕜 H` is Polish, hence a `StandardBorelSpace`, with automatic
 `MeasurableMul₂` and `MeasurableInv` instances from Mathlib's Borel-group hierarchy (as well as
@@ -43,9 +45,9 @@ for any map `φ : X → StrongUnitary 𝕜 H` from a measurable space `X`:
 
 ## References
 
-* D. P. Williams, *Crossed Products of C*-Algebras*, Mathematical Surveys and Monographs 134, AMS,
+* D. P. Williams, _Crossed Products of C\*-Algebras_, Mathematical Surveys and Monographs 134, AMS,
   2007, Lemmas D.20 and D.43.
-* A. S. Kechris, *Classical Descriptive Set Theory*, Graduate Texts in Mathematics 156, Springer,
+* A. S. Kechris, _Classical Descriptive Set Theory_, Graduate Texts in Mathematics 156, Springer,
   1995, Theorem 12.2 and Corollary 15.2.
 -/
 
@@ -58,11 +60,12 @@ namespace TauCeti.StrongUnitary
 
 variable {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [CompleteSpace H]
 
-/-- `StrongUnitary 𝕜 H` is equipped with the Borel σ-algebra of its strong operator topology. -/
+/-- {lean}`StrongUnitary 𝕜 H` is equipped with the Borel σ-algebra of its strong operator topology.
+-/
 instance instMeasurableSpace : MeasurableSpace (StrongUnitary 𝕜 H) :=
   borel (StrongUnitary 𝕜 H)
 
-/-- The measurable structure on `StrongUnitary 𝕜 H` is its Borel σ-algebra. -/
+/-- The measurable structure on {lean}`StrongUnitary 𝕜 H` is its Borel σ-algebra. -/
 instance instBorelSpace : BorelSpace (StrongUnitary 𝕜 H) :=
   ⟨rfl⟩
 
@@ -70,7 +73,7 @@ section Inner
 
 variable [MeasurableSpace 𝕜] [BorelSpace 𝕜]
 
-/-- **Countable dense matrix coefficients generate the Borel σ-algebra of `StrongUnitary 𝕜 H`**
+/-- *Countable dense matrix coefficients generate the Borel σ-algebra of {lean}`StrongUnitary 𝕜 H`*
 (Williams, Lemmas D.20 and D.43). -/
 theorem measurableSpace_eq_iSup_comap_inner_of_dense {ι : Type*} [Countable ι] {d : ι → H}
     (hd : DenseRange d) :
@@ -87,9 +90,9 @@ theorem measurableSpace_eq_iSup_comap_inner_of_dense {ι : Type*} [Countable ι]
         funext fun j => hd.eq_of_inner_right 𝕜 fun i => huv (i, j))
   exact hgen.trans iSup_prod
 
-/-- **Coefficient comparison (countable dense subset)** (Williams, Lemma D.43): for a countable
-dense family `d : ι → H`, a map `φ : X → StrongUnitary 𝕜 H` is Borel-measurable if and only if every
-matrix coefficient `x ↦ ⟪d i, φ x (d j)⟫_𝕜` is measurable. -/
+/-- *Coefficient comparison (countable dense subset)* (Williams, Lemma D.43): for a countable dense
+family $`d : \iota \to H`, a map {lean}`φ : X → StrongUnitary 𝕜 H` is Borel-measurable if and only
+if every matrix coefficient {lean}`fun (i j : ι) (x : X) ↦ ⟪d i, φ x (d j)⟫_𝕜` is measurable. -/
 theorem measurable_iff_forall_measurable_inner_of_dense {X ι : Type*} [MeasurableSpace X]
     [Countable ι] {d : ι → H} (hd : DenseRange d) {φ : X → StrongUnitary 𝕜 H} :
     Measurable φ ↔ ∀ i j : ι, Measurable fun x => ⟪d i, φ x (d j)⟫_𝕜 := by
@@ -98,9 +101,9 @@ theorem measurable_iff_forall_measurable_inner_of_dense {X ι : Type*} [Measurab
     ((measurableSpace_eq_iSup_comap_inner_of_dense hd).trans (by simp only [iSup_prod])),
     Prod.forall]
 
-/-- **Coefficient comparison (all matrix coefficients)** (Williams, Lemma D.43): for separable `H`,
-a map `φ : X → StrongUnitary 𝕜 H` is Borel-measurable if and only if every matrix coefficient
-`x ↦ ⟪ξ, φ x η⟫_𝕜` is measurable. -/
+/-- *Coefficient comparison (all matrix coefficients)* (Williams, Lemma D.43): for separable
+{lean}`H`, a map {lean}`φ : X → StrongUnitary 𝕜 H` is Borel-measurable if and only if every matrix
+coefficient {lean}`fun (ξ η : H) (x : X) ↦ ⟪ξ, φ x η⟫_𝕜` is measurable. -/
 theorem measurable_iff_forall_measurable_inner [SeparableSpace H] {X : Type*} [MeasurableSpace X]
     {φ : X → StrongUnitary 𝕜 H} :
     Measurable φ ↔ ∀ ξ η : H, Measurable fun x => ⟪ξ, φ x η⟫_𝕜 := by
@@ -115,9 +118,9 @@ section Apply
 
 variable [MeasurableSpace H] [BorelSpace H]
 
-/-- **Coefficient comparison (dense orbits)** (Williams, Lemma D.43): for a countable dense family
-`d : ι → H`, a map `φ : X → StrongUnitary 𝕜 H` is Borel-measurable if and only if every orbit
-`x ↦ φ x (d i)` is Borel-measurable into `H`. -/
+/-- *Coefficient comparison (dense orbits)* (Williams, Lemma D.43): for a countable dense family
+$`d : \iota \to H`, a map {lean}`φ : X → StrongUnitary 𝕜 H` is Borel-measurable if and only if every
+orbit {lean}`fun (i : ι) (x : X) ↦ φ x (d i)` is Borel-measurable into {lean}`H`. -/
 theorem measurable_iff_forall_measurable_apply_of_dense {X ι : Type*} [MeasurableSpace X]
     [Countable ι] {d : ι → H} (hd : DenseRange d) {φ : X → StrongUnitary 𝕜 H} :
     Measurable φ ↔ ∀ i : ι, Measurable fun x => φ x (d i) := by
@@ -127,9 +130,9 @@ theorem measurable_iff_forall_measurable_apply_of_dense {X ι : Type*} [Measurab
   exact (measurable_iff_forall_measurable_inner_of_dense hd).2 fun i j =>
     (continuous_const.inner continuous_id).measurable.comp (h j)
 
-/-- **Coefficient comparison (all orbits)** (Williams, Lemma D.43): for separable `H`, a map
-`φ : X → StrongUnitary 𝕜 H` is Borel-measurable if and only if every orbit `x ↦ φ x η` is
-Borel-measurable into `H`. -/
+/-- *Coefficient comparison (all orbits)* (Williams, Lemma D.43): for separable {lean}`H`, a map
+{lean}`φ : X → StrongUnitary 𝕜 H` is Borel-measurable if and only if every orbit
+$`x \mapsto \varphi x \eta` is Borel-measurable into {lean}`H`. -/
 theorem measurable_iff_forall_measurable_apply [SeparableSpace H] {X : Type*} [MeasurableSpace X]
     {φ : X → StrongUnitary 𝕜 H} :
     Measurable φ ↔ ∀ η : H, Measurable fun x => φ x η := by

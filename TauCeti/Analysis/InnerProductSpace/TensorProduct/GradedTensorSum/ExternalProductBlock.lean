@@ -13,68 +13,80 @@ import TauCeti.Analysis.InnerProductSpace.Spectral.BlockSum
 import TauCeti.Analysis.InnerProductSpace.TensorProduct.GradedTensorSum.Core
 import TauCeti.Analysis.InnerProductSpace.TensorProduct.GradedTensorSum.Index
 import TauCeti.LinearAlgebra.LinearPMap.Conj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unbounded external product block of the graded tensor sum
 
-Let `T : V₀ → V₁` and `S : W₀ → W₁` be densely defined operators between Hilbert spaces, with
-Hermitian dilations `D_T = [[0, T†], [T, 0]]` on `V₀ ⊕ V₁` and `D_S` on `W₀ ⊕ W₁` which have Hilbert
-bases `b` and `c` of eigenvectors with real eigenvalues `λ` and `μ`, and grade `V₀ ⊕ V₁` by
-`Γ = 1 ⊕ -1`. Atiyah and Singer form the product of `T` and `S` as the graded tensor sum
+Let $`T : V_0 \to V_1` and $`S : W_0 \to W_1` be densely defined operators between Hilbert spaces,
+with Hermitian dilations $`D_T = \begin{pmatrix} 0 & T^\dagger \\ T & 0 \end{pmatrix}` on
+$`V_0 \oplus V_1` and $`D_S` on $`W_0 \oplus W_1` which have Hilbert bases $`b` and $`c` of
+eigenvectors with real eigenvalues $`\lambda` and $`\mu`, and grade $`V_0 \oplus V_1` by
+$`\Gamma = 1 \oplus -1`. Atiyah and Singer form the product of $`T` and $`S` as the graded tensor
+sum
 
-`D = D_T ⊗ 1 + Γ ⊗ D_S`
+$`D = D_T \otimes 1 + \Gamma \otimes D_S`
 
-on `(V₀ ⊕ V₁) ⊗̂ (W₀ ⊕ W₁)` (`HilbertBasis.gradedTensorSum`), an unbounded self-adjoint operator.
-Split this space into its even part `(V₀ ⊗̂ W₀) ⊕ (V₁ ⊗̂ W₁)` and its odd part
-`(V₁ ⊗̂ W₀) ⊕ (V₀ ⊗̂ W₁)` for the total grading `Γ ⊗ Γ` (`TensorProduct.evenOddIsometryCompletion`).
-This file shows that the splitting carries `D` to the Hermitian dilation `[[0, K†], [K, 0]]` of an
-operator
+on $`(V_0 \oplus V_1) \mathbin{\hat{\otimes}} (W_0 \oplus W_1)`
+({name}`HilbertBasis.gradedTensorSum`), an unbounded self-adjoint operator. Split this space into
+its even part $`(V_0 \mathbin{\hat{\otimes}} W_0) \oplus (V_1 \mathbin{\hat{\otimes}} W_1)` and its
+odd part $`(V_1 \mathbin{\hat{\otimes}} W_0) \oplus (V_0 \mathbin{\hat{\otimes}} W_1)` for the total
+grading $`\Gamma \otimes \Gamma` ({name}`TensorProduct.evenOddIsometryCompletion`). This file shows
+that the splitting carries $`D` to the Hermitian dilation
+$`\begin{pmatrix} 0 & K^\dagger \\ K & 0 \end{pmatrix}` of an operator
 
-`K : (V₀ ⊗̂ W₀) ⊕ (V₁ ⊗̂ W₁) → (V₁ ⊗̂ W₀) ⊕ (V₀ ⊗̂ W₁)`
+$`K : (V_0 \mathbin{\hat{\otimes}} W_0) \oplus (V_1 \mathbin{\hat{\otimes}} W_1) \to (V_1 \mathbin{\hat{\otimes}} W_0) \oplus (V_0 \mathbin{\hat{\otimes}} W_1)`
 
-(`HilbertBasis.externalProductBlock`, `HilbertBasis.conj_gradedTensorSum_eq_hermitianDilation`),
-the even-to-odd block of the split `D` (`LinearPMap.evenToOddBlock`), and that on pure tensors `K`
-is the external product block of Atiyah and Singer,
+({forward}`HilbertBasis.externalProductBlock`,
+{forward}`HilbertBasis.conj_gradedTensorSum_eq_hermitianDilation`), the even-to-odd block of the
+split $`D` ({name}`LinearPMap.evenToOddBlock`), and that on pure tensors $`K` is the external
+product block of Atiyah and Singer,
 
-`K = [[T ⊗ 1, -(1 ⊗ S†)], [1 ⊗ S, T† ⊗ 1]]`:
+$`K = \begin{pmatrix} T \otimes 1 & -(1 \otimes S^\dagger) \\ 1 \otimes S & T^\dagger \otimes 1 \end{pmatrix}`:
 
-for `x ∈ dom T`, `y ∈ dom S`, `x' ∈ dom T†` and `y' ∈ dom S†`,
+for $`x \in \operatorname{dom}(T)`, $`y \in \operatorname{dom}(S)`,
+$`x' \in \operatorname{dom}(T^\dagger)` and $`y' \in \operatorname{dom}(S^\dagger)`,
 
-`K (x ⊗ y, x' ⊗ y') = (T x ⊗ y - x' ⊗ S† y', x ⊗ S y + T† x' ⊗ y')`
+$`K (x \otimes y, x' \otimes y') = (T x \otimes y - x' \otimes S^\dagger y', x \otimes S y + T^\dagger x' \otimes y')`
 
-(`HilbertBasis.mem_graph_externalProductBlock`). This is the unbounded form of
-`ContinuousLinearMap.evenOddIsometryCompletion_rTensorCompletion_hermitianDilation_add`, which
-makes the same identification for bounded `T` and `S`, with `K` the bounded block
-`ContinuousLinearMap.externalProductBlockCompletion`.
+({forward}`HilbertBasis.mem_graph_externalProductBlock`). This is the unbounded form of
+{name (scope := "TauCeti.Analysis.InnerProductSpace.ExternalProductBlock.GradedTensorSum")}`ContinuousLinearMap.evenOddIsometryCompletion_rTensorCompletion_hermitianDilation_add`,
+which makes the same identification for bounded $`T` and $`S`, with $`K` the bounded block
+{name (scope := "TauCeti.Analysis.InnerProductSpace.ExternalProductBlock.Completion")}`ContinuousLinearMap.externalProductBlockCompletion`.
 
-The splitting carries `Γ ⊗ Γ` to `1 ⊕ -1`
-(`TensorProduct.evenOddIsometryCompletion_mapLCompletion_withLpProdMap_id_neg`), and `D` is odd
-for `Γ ⊗ Γ` (`HilbertBasis.mapLCompletion_mem_graph_gradedTensorSum`), so the split operator is
-self-adjoint and odd for `1 ⊕ -1`. Such an operator is the Hermitian dilation of its even-to-odd
-block (`LinearPMap.eq_hermitianDilation_evenToOddBlock`). The kernel of a Hermitian dilation splits
-into the kernels of `K` and of `K†` (`LinearPMap.kerHermitianDilationEvenEquiv`,
-`LinearPMap.kerHermitianDilationOddEquiv`), which the splitting identifies with the even and the odd
-part of `ker D`. The action on pure tensors is that of `D`
-(`HilbertBasis.coe_tmul_mem_graph_gradedTensorSum_of_isFormalAdjoint`), read through the splitting.
+The splitting carries $`\Gamma \otimes \Gamma` to $`1 \oplus -1`
+({name}`TensorProduct.evenOddIsometryCompletion_mapLCompletion_withLpProdMap_id_neg`), and $`D` is
+odd for $`\Gamma \otimes \Gamma` ({name}`HilbertBasis.mapLCompletion_mem_graph_gradedTensorSum`), so
+the split operator is self-adjoint and odd for $`1 \oplus -1`. Such an operator is the Hermitian
+dilation of its even-to-odd block ({name}`LinearPMap.eq_hermitianDilation_evenToOddBlock`). The
+kernel of a Hermitian dilation splits into the kernels of $`K` and of $`K^\dagger`
+({name}`LinearPMap.kerHermitianDilationEvenEquiv`, {name}`LinearPMap.kerHermitianDilationOddEquiv`),
+which the splitting identifies with the even and the odd part of $`\ker D`. The action on pure
+tensors is that of $`D`
+({name}`HilbertBasis.coe_tmul_mem_graph_gradedTensorSum_of_isFormalAdjoint`), read through the
+splitting.
 
 ## Main declarations
 
-* `HilbertBasis.externalProductBlock`: the even-to-odd block `K` of the split graded tensor sum.
-* `HilbertBasis.mem_graph_externalProductBlock_iff`: `K x = y` exactly when `D` sends the vector
-  `(x, 0)` of the even part to the vector `(0, y)` of the odd part.
-* `HilbertBasis.dense_externalProductBlock_domain`: `K` is densely defined.
-* `HilbertBasis.conj_gradedTensorSum_eq_hermitianDilation`: the splitting carries `D` to
-  `[[0, K†], [K, 0]]`.
-* `HilbertBasis.mem_graph_externalProductBlock`: `K` on pure tensors is
-  `[[T ⊗ 1, -(1 ⊗ S†)], [1 ⊗ S, T† ⊗ 1]]`.
-* `HilbertBasis.finrank_ker_externalProductBlock`,
-  `HilbertBasis.finrank_ker_adjoint_externalProductBlock`: `ker K` and `ker K†` have the dimensions
-  of the even and the odd part of `ker D`, so that `dim ker K - dim ker K†` is the graded dimension
-  of `ker D`.
+* {forward}`HilbertBasis.externalProductBlock`: the even-to-odd block $`K` of the split graded
+  tensor sum.
+* {forward}`HilbertBasis.mem_graph_externalProductBlock_iff`: $`K x = y` exactly when $`D` sends the
+  vector $`(x, 0)` of the even part to the vector $`(0, y)` of the odd part.
+* {forward}`HilbertBasis.dense_externalProductBlock_domain`: $`K` is densely defined.
+* {forward}`HilbertBasis.conj_gradedTensorSum_eq_hermitianDilation`: the splitting carries $`D` to
+  $`\begin{pmatrix} 0 & K^\dagger \\ K & 0 \end{pmatrix}`.
+* {forward}`HilbertBasis.mem_graph_externalProductBlock`: $`K` on pure tensors is
+  $`\begin{pmatrix} T \otimes 1 & -(1 \otimes S^\dagger) \\ 1 \otimes S & T^\dagger \otimes 1 \end{pmatrix}`.
+* {forward}`HilbertBasis.finrank_ker_externalProductBlock`,
+  {forward}`HilbertBasis.finrank_ker_adjoint_externalProductBlock`: $`\ker K` and $`\ker K^\dagger`
+  have the dimensions of the even and the odd part of $`\ker D`, so that
+  $`\dim \ker K - \dim \ker K^\dagger` is the graded dimension of $`\ker D`.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   §2, p. 490 (the external product of symbol complexes) and §9, pp. 526–530 (the product of two
   elliptic operators).
 -/
@@ -94,14 +106,20 @@ variable {ι κ 𝕜 V₀ V₁ W₀ W₁ : Type*} [RCLike 𝕜]
   [NormedAddCommGroup W₀] [InnerProductSpace 𝕜 W₀]
   [NormedAddCommGroup W₁] [InnerProductSpace 𝕜 W₁]
 
-/-- **The external product block** built from the eigendata `b`, `c`, `λ`, `μ`: the even-to-odd
-block `K : (V₀ ⊗̂ W₀) ⊕ (V₁ ⊗̂ W₁) → (V₁ ⊗̂ W₀) ⊕ (V₀ ⊗̂ W₁)` of the graded tensor sum
-`D = b.gradedTensorSum c λ μ (1 ⊕ -1)`, read through the splitting of `(V₀ ⊕ V₁) ⊗̂ (W₀ ⊕ W₁)` into
-its even and odd parts. When `b` and `c` are Hilbert bases of eigenvectors of the Hermitian
-dilations `D_T` and `D_S` of densely defined operators `T : V₀ → V₁` and `S : W₀ → W₁`, the
-splitting carries `D` to `[[0, K†], [K, 0]]`
-(`HilbertBasis.conj_gradedTensorSum_eq_hermitianDilation`), and `K` acts on pure tensors as
-`[[T ⊗ 1, -(1 ⊗ S†)], [1 ⊗ S, T† ⊗ 1]]` (`HilbertBasis.mem_graph_externalProductBlock`). -/
+/-- *The external product block* built from the eigendata {lean}`b`, {lean}`c`, $`\lambda`, $`\mu`:
+the even-to-odd block
+$`K : (V_0 \mathbin{\hat{\otimes}} W_0) \oplus (V_1 \mathbin{\hat{\otimes}} W_1) \to (V_1 \mathbin{\hat{\otimes}} W_0) \oplus (V_0 \mathbin{\hat{\otimes}} W_1)`
+of the graded tensor sum $`D` ({name}`HilbertBasis.gradedTensorSum` of {lean}`b`, {lean}`c`,
+$`\lambda`, $`\mu` and the grading $`1 \oplus -1`), read through the splitting of
+$`(V_0 \oplus V_1) \mathbin{\hat{\otimes}} (W_0 \oplus W_1)` into its even and odd parts. When
+{lean}`b` and {lean}`c` are Hilbert bases of eigenvectors of the Hermitian dilations $`D_T` and
+$`D_S` of densely defined operators $`T : V_0 \to V_1` and $`S : W_0 \to W_1`, the splitting carries
+$`D` to $`\begin{pmatrix} 0 & K^\dagger \\ K & 0 \end{pmatrix}`
+({forward}`HilbertBasis.conj_gradedTensorSum_eq_hermitianDilation`), and $`K` acts on pure tensors
+as
+$`\begin{pmatrix} T \otimes 1 & -(1 \otimes S^\dagger) \\ 1 \otimes S & T^\dagger \otimes 1 \end{pmatrix}`
+({forward}`HilbertBasis.mem_graph_externalProductBlock`).
+-/
 def externalProductBlock (b : HilbertBasis ι 𝕜 (WithLp 2 (V₀ × V₁)))
     (c : HilbertBasis κ 𝕜 (WithLp 2 (W₀ × W₁))) (lam : ι → ℝ) (mu : κ → ℝ) :
     WithLp 2 (Completion (V₀ ⊗[𝕜] W₀) × Completion (V₁ ⊗[𝕜] W₁)) →ₗ.[𝕜]
@@ -114,9 +132,10 @@ variable {T : V₀ →ₗ.[𝕜] V₁} {S : W₀ →ₗ.[𝕜] W₁}
   {b : HilbertBasis ι 𝕜 (WithLp 2 (V₀ × V₁))} {lam : ι → ℝ}
   {c : HilbertBasis κ 𝕜 (WithLp 2 (W₀ × W₁))} {mu : κ → ℝ}
 
-/-- **The split graded tensor sum is odd** for `1 ⊕ -1`, since `D` is odd for `Γ ⊗ Γ` when the
-gradings only pair basis vectors with opposite eigenvalues. This is the oddness hypothesis of the
-general lemmas on `LinearPMap.evenToOddBlock` for the external product block. -/
+/-- *The split graded tensor sum is odd* for $`1 \oplus -1`, since $`D` is odd for
+$`\Gamma \otimes \Gamma` when the gradings only pair basis vectors with opposite eigenvalues. This
+is the oddness hypothesis of the general lemmas on {name}`LinearPMap.evenToOddBlock` for the
+external product block. -/
 theorem withLpProdMap_id_neg_mem_graph_conj_gradedTensorSum
     (hΓb : ∀ i k, ⟪b k, (ContinuousLinearMap.id 𝕜 V₀).withLpProdMap 2
       (-ContinuousLinearMap.id 𝕜 V₁) (b i)⟫_𝕜 ≠ 0 → lam k = -lam i)
@@ -146,9 +165,9 @@ theorem withLpProdMap_id_neg_mem_graph_conj_gradedTensorSum
   rw [mem_graph_conj_iff] at h ⊢
   convert mapLCompletion_mem_graph_gradedTensorSum hΓb hΓ'c h using 2 <;> simp [hΓ]
 
-/-- **The graph of the external product block.** `K x = y` exactly when the graded tensor sum `D`
-sends the vector of the even part `(x, 0)` to the vector of the odd part `(0, y)`, both read back
-through the splitting `e` of `(V₀ ⊕ V₁) ⊗̂ (W₀ ⊕ W₁)`. -/
+/-- *The graph of the external product block.* $`K x = y` exactly when the graded tensor sum $`D`
+sends the vector of the even part $`(x, 0)` to the vector of the odd part $`(0, y)`, both read back
+through the splitting $`e` of $`(V_0 \oplus V_1) \mathbin{\hat{\otimes}} (W_0 \oplus W_1)`. -/
 theorem mem_graph_externalProductBlock_iff
     (hΓb : ∀ i k, ⟪b k, (ContinuousLinearMap.id 𝕜 V₀).withLpProdMap 2
       (-ContinuousLinearMap.id 𝕜 V₁) (b i)⟫_𝕜 ≠ 0 → lam k = -lam i)
@@ -165,7 +184,7 @@ theorem mem_graph_externalProductBlock_iff
     (withLpProdMap_id_neg_mem_graph_conj_gradedTensorSum hΓb hΓ'c), mem_graph_conj_iff,
     LinearIsometryEquiv.coe_symm_toLinearEquiv]
 
-/-- **The external product block is densely defined.** -/
+/-- *The external product block is densely defined.* -/
 theorem dense_externalProductBlock_domain
     (hΓb : ∀ i k, ⟪b k, (ContinuousLinearMap.id 𝕜 V₀).withLpProdMap 2
       (-ContinuousLinearMap.id 𝕜 V₁) (b i)⟫_𝕜 ≠ 0 → lam k = -lam i)
@@ -178,14 +197,16 @@ theorem dense_externalProductBlock_domain
     ((dense_conj_domain_iff (evenOddIsometryCompletion 𝕜 V₀ V₁ W₀ W₁).toContinuousLinearEquiv).2
       (dense_gradedTensorSum_domain b c lam mu _))
 
-/-- **The graded tensor sum is the Hermitian dilation of the external product block.** Let the
-gradings `Γ = 1 ⊕ -1` only pair basis vectors `b i`, `b k` (and `c j`, `c l`) with opposite
-eigenvalues `λ k = -λ i` (and `μ l = -μ j`), as for Hilbert bases of eigenvectors of the Hermitian
-dilations `D_T` and `D_S` of densely defined operators
-(`LinearPMap.eq_neg_of_inner_withLpProdMap_id_neg_ne_zero`). The splitting of
-`(V₀ ⊕ V₁) ⊗̂ (W₀ ⊕ W₁)` into its even part `(V₀ ⊗̂ W₀) ⊕ (V₁ ⊗̂ W₁)` and its odd part
-`(V₁ ⊗̂ W₀) ⊕ (V₀ ⊗̂ W₁)` carries the graded tensor sum `D = D_T ⊗ 1 + Γ ⊗ D_S` to
-`[[0, K†], [K, 0]]`, for the external product block `K`. -/
+/-- *The graded tensor sum is the Hermitian dilation of the external product block.* Let the
+gradings $`\Gamma = 1 \oplus -1` only pair basis vectors $`b i`, $`b k` (and $`c j`, $`c l`) with
+opposite eigenvalues $`\lambda k = -\lambda i` (and $`\mu l = -\mu j`), as for Hilbert bases of
+eigenvectors of the Hermitian dilations $`D_T` and $`D_S` of densely defined operators
+({name}`LinearPMap.eq_neg_of_inner_withLpProdMap_id_neg_ne_zero`). The splitting of
+$`(V_0 \oplus V_1) \mathbin{\hat{\otimes}} (W_0 \oplus W_1)` into its even part
+$`(V_0 \mathbin{\hat{\otimes}} W_0) \oplus (V_1 \mathbin{\hat{\otimes}} W_1)` and its odd part
+$`(V_1 \mathbin{\hat{\otimes}} W_0) \oplus (V_0 \mathbin{\hat{\otimes}} W_1)` carries the graded
+tensor sum $`D = D_T \otimes 1 + \Gamma \otimes D_S` to
+$`\begin{pmatrix} 0 & K^\dagger \\ K & 0 \end{pmatrix}`, for the external product block $`K`. -/
 theorem conj_gradedTensorSum_eq_hermitianDilation [CompleteSpace V₀] [CompleteSpace V₁]
     (hΓb : ∀ i k, ⟪b k, (ContinuousLinearMap.id 𝕜 V₀).withLpProdMap 2
       (-ContinuousLinearMap.id 𝕜 V₁) (b i)⟫_𝕜 ≠ 0 → lam k = -lam i)
@@ -200,9 +221,9 @@ theorem conj_gradedTensorSum_eq_hermitianDilation [CompleteSpace V₀] [Complete
       ContinuousLinearMap.withLpProdMap_id_neg_mul_self hΓb).conj _)
     (withLpProdMap_id_neg_mem_graph_conj_gradedTensorSum hΓb hΓ'c)
 
-/-- The external product block on a pure tensor `u ⊗ v`, for `u ∈ dom D_T` and `v ∈ dom D_S`,
-whose splitting lies in the even part: `K` sends it to the splitting of `D_T u ⊗ v + Γ u ⊗ D_S v`,
-which lies in the odd part. -/
+/-- The external product block on a pure tensor $`u \otimes v`, for $`u \in \operatorname{dom}(D_T)`
+and $`v \in \operatorname{dom}(D_S)`, whose splitting lies in the even part: $`K` sends it to the
+splitting of $`D_T u \otimes v + \Gamma u \otimes D_S v`, which lies in the odd part. -/
 private theorem mem_graph_externalProductBlock_of_tmul [CompleteSpace V₀] [CompleteSpace W₀]
     (hT : Dense (T.domain : Set V₀))
     (hb : ∀ i, ∃ hi : b i ∈ T.hermitianDilation.domain,
@@ -227,8 +248,9 @@ private theorem mem_graph_externalProductBlock_of_tmul [CompleteSpace V₀] [Com
   exact coe_tmul_mem_graph_gradedTensorSum_of_isFormalAdjoint
     (isFormalAdjoint_hermitianDilation hT) hb (isFormalAdjoint_hermitianDilation hS) hc u v
 
-/-- The external product block on `x ⊗ y ∈ V₀ ⊗̂ W₀`, for `x ∈ dom T` and `y ∈ dom S`:
-`K (x ⊗ y, 0) = (T x ⊗ y, x ⊗ S y)`. -/
+/-- The external product block on $`x \otimes y \in V_0 \mathbin{\hat{\otimes}} W_0`, for
+$`x \in \operatorname{dom}(T)` and $`y \in \operatorname{dom}(S)`:
+$`K (x \otimes y, 0) = (T x \otimes y, x \otimes S y)`. -/
 private theorem mem_graph_externalProductBlock_inl [CompleteSpace V₀] [CompleteSpace W₀]
     (hT : Dense (T.domain : Set V₀))
     (hb : ∀ i, ∃ hi : b i ∈ T.hermitianDilation.domain,
@@ -250,8 +272,9 @@ private theorem mem_graph_externalProductBlock_inl [CompleteSpace V₀] [Complet
   · rw [hermitianDilation_apply_toLp, hermitianDilation_apply_toLp]
     simp [Completion.coe_add, ContinuousLinearMap.withLpProdMap_apply, WithLp.ext_iff, Prod.ext_iff]
 
-/-- The external product block on `x' ⊗ y' ∈ V₁ ⊗̂ W₁`, for `x' ∈ dom T†` and `y' ∈ dom S†`:
-`K (0, x' ⊗ y') = (-(x' ⊗ S† y'), T† x' ⊗ y')`. -/
+/-- The external product block on $`x' \otimes y' \in V_1 \mathbin{\hat{\otimes}} W_1`, for
+$`x' \in \operatorname{dom}(T^\dagger)` and $`y' \in \operatorname{dom}(S^\dagger)`:
+$`K (0, x' \otimes y') = (-(x' \otimes S^\dagger y'), T^\dagger x' \otimes y')`. -/
 private theorem mem_graph_externalProductBlock_inr [CompleteSpace V₀] [CompleteSpace W₀]
     (hT : Dense (T.domain : Set V₀))
     (hb : ∀ i, ∃ hi : b i ∈ T.hermitianDilation.domain,
@@ -274,11 +297,14 @@ private theorem mem_graph_externalProductBlock_inr [CompleteSpace V₀] [Complet
     simp [Completion.coe_add, Completion.coe_neg, TensorProduct.neg_tmul,
       ContinuousLinearMap.withLpProdMap_apply, WithLp.ext_iff, Prod.ext_iff]
 
-/-- **The external product block on pure tensors.** Let `T` and `S` be densely defined operators
-whose Hermitian dilations have Hilbert bases `b` and `c` of eigenvectors with real eigenvalues. For
-`x ∈ dom T`, `y ∈ dom S`, `x' ∈ dom T†` and `y' ∈ dom S†`, the external product block
-`K = [[T ⊗ 1, -(1 ⊗ S†)], [1 ⊗ S, T† ⊗ 1]]` sends `(x ⊗ y, x' ⊗ y')` to
-`(T x ⊗ y - x' ⊗ S† y', x ⊗ S y + T† x' ⊗ y')`. -/
+/-- *The external product block on pure tensors.* Let {lean}`T` and {lean}`S` be densely defined
+operators whose Hermitian dilations have Hilbert bases {lean}`b` and {lean}`c` of eigenvectors with
+real eigenvalues. For $`x \in \operatorname{dom}(T)`, $`y \in \operatorname{dom}(S)`,
+$`x' \in \operatorname{dom}(T^\dagger)` and $`y' \in \operatorname{dom}(S^\dagger)`, the external
+product block
+$`K = \begin{pmatrix} T \otimes 1 & -(1 \otimes S^\dagger) \\ 1 \otimes S & T^\dagger \otimes 1 \end{pmatrix}`
+sends $`(x \otimes y, x' \otimes y')` to
+$`(T x \otimes y - x' \otimes S^\dagger y', x \otimes S y + T^\dagger x' \otimes y')`. -/
 theorem mem_graph_externalProductBlock [CompleteSpace V₀] [CompleteSpace W₀]
     (hT : Dense (T.domain : Set V₀))
     (hb : ∀ i, ∃ hi : b i ∈ T.hermitianDilation.domain,
@@ -299,9 +325,10 @@ theorem mem_graph_externalProductBlock [CompleteSpace V₀] [CompleteSpace W₀]
     (mem_graph_externalProductBlock_inr hT hb hS hc x' y') using 1
   refine Prod.ext ?_ ?_ <;> simp [WithLp.ext_iff, sub_eq_add_neg]
 
-/-- The splitting `e` of `(V₀ ⊕ V₁) ⊗̂ (W₀ ⊕ W₁)` carries the vectors of the kernel of an operator
-`A` in the `r`-eigenspace of the total grading `Γ ⊗ Γ` onto the vectors of the kernel of `e A e⁻¹`
-in the `r`-eigenspace of `1 ⊕ -1`. -/
+/-- The splitting $`e` of $`(V_0 \oplus V_1) \mathbin{\hat{\otimes}} (W_0 \oplus W_1)` carries the
+vectors of the kernel of an operator {lean}`A` in the {lean}`r`-eigenspace of the total grading
+$`\Gamma \otimes \Gamma` onto the vectors of the kernel of $`e A e^{-1}` in the {lean}`r`-eigenspace
+of $`1 \oplus -1`. -/
 private theorem map_ker_inf_eigenspace_evenOddIsometryCompletion
     (A : Completion (WithLp 2 (V₀ × V₁) ⊗[𝕜] WithLp 2 (W₀ × W₁)) →ₗ.[𝕜]
       Completion (WithLp 2 (V₀ × V₁) ⊗[𝕜] WithLp 2 (W₀ × W₁))) (r : 𝕜) :
@@ -326,9 +353,10 @@ private theorem map_ker_inf_eigenspace_evenOddIsometryCompletion
     ← (evenOddIsometryCompletion 𝕜 V₀ V₁ W₀ W₁).injective.eq_iff]
   simp [evenOddIsometryCompletion_mapLCompletion_withLpProdMap_id_neg]
 
-/-- **The kernel of the external product block** is the even part of the kernel of the graded
-tensor sum `D`: `ker K` has the dimension of the vectors of `ker D` fixed by the total grading
-`Γ ⊗ Γ`, whenever the gradings only pair basis vectors with opposite eigenvalues. -/
+/-- *The kernel of the external product block* is the even part of the kernel of the graded tensor
+sum $`D`: $`\ker K` has the dimension of the vectors of $`\ker D` fixed by the total grading
+$`\Gamma \otimes \Gamma`, whenever the gradings only pair basis vectors with opposite eigenvalues.
+-/
 theorem finrank_ker_externalProductBlock [CompleteSpace V₀] [CompleteSpace V₁]
     (hΓb : ∀ i k, ⟪b k, (ContinuousLinearMap.id 𝕜 V₀).withLpProdMap 2
       (-ContinuousLinearMap.id 𝕜 V₁) (b i)⟫_𝕜 ≠ 0 → lam k = -lam i)
@@ -345,9 +373,10 @@ theorem finrank_ker_externalProductBlock [CompleteSpace V₀] [CompleteSpace V�
     ← conj_gradedTensorSum_eq_hermitianDilation hΓb hΓ'c,
     ← map_ker_inf_eigenspace_evenOddIsometryCompletion, LinearEquiv.finrank_map_eq]
 
-/-- **The kernel of the adjoint of the external product block** is the odd part of the kernel of
-the graded tensor sum `D`: `ker K†` has the dimension of the vectors of `ker D` negated by the total
-grading `Γ ⊗ Γ`, whenever the gradings only pair basis vectors with opposite eigenvalues. -/
+/-- *The kernel of the adjoint of the external product block* is the odd part of the kernel of the
+graded tensor sum $`D`: $`\ker K^\dagger` has the dimension of the vectors of $`\ker D` negated by
+the total grading $`\Gamma \otimes \Gamma`, whenever the gradings only pair basis vectors with
+opposite eigenvalues. -/
 theorem finrank_ker_adjoint_externalProductBlock [CompleteSpace V₀] [CompleteSpace V₁]
     (hΓb : ∀ i k, ⟪b k, (ContinuousLinearMap.id 𝕜 V₀).withLpProdMap 2
       (-ContinuousLinearMap.id 𝕜 V₁) (b i)⟫_𝕜 ≠ 0 → lam k = -lam i)

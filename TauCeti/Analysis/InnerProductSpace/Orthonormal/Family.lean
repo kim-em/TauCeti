@@ -8,6 +8,9 @@ module
 public import Mathlib.LinearAlgebra.UnitaryGroup
 public import TauCeti.Analysis.InnerProductSpace.Frame.Basic
 import TauCeti.LinearAlgebra.Matrix.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate isometries of orthonormal families
@@ -17,24 +20,27 @@ the ambient inner-product space. Its coordinate formula and action on the standa
 identified finite-dimensional subspace directly usable in operator constructions. In the other
 direction, Bessel's inequality makes the analysis map of an orthonormal family a contraction.
 
-The orthogonal projection onto the span of a finite orthonormal family is `x ↦ ∑ᵢ ⟪vᵢ, x⟫ vᵢ`,
-synthesis after analysis, that is, the frame operator of the family. So Bessel's inequality
-becomes an equality on the span: `‖P x‖² = ∑ᵢ ‖⟪vᵢ, x⟫‖²`. The same formula shows that the
-projection onto the span of a continuous family of orthonormal families depends continuously on
-the parameter (`Orthonormal.continuous_starProjection`).
+The orthogonal projection onto the span of a finite orthonormal family is
+$`x \mapsto \sum_i \langle v_i, x\rangle v_i`, synthesis after analysis, that is, the frame operator
+of the family. So Bessel's inequality becomes an equality on the span:
+$`\|P(x)\|^2 = \sum_i \|\langle v_i, x\rangle\|^2`. The same formula shows that the projection onto
+the span of a continuous family of orthonormal families depends continuously on the parameter
+({forward}`Orthonormal.continuous_starProjection`).
 
-Combining an orthonormal family with the rows of a matrix `A` gives an orthonormal family exactly
-when `A * Aᴴ = 1` (`Orthonormal.orthonormal_sum_smul_iff`); for square matrices this
-identifies the changes of orthonormal frame with the unitary group
-(`Orthonormal.orthonormal_sum_smul_iff_mem_unitaryGroup`), and a unitary change of frame
-preserves and reflects orthonormality (`TauCeti.orthonormal_sum_smul_iff_of_mem_unitaryGroup`).
-In particular two real orthonormal frames of the same subspace differ by the orthogonal overlap
-matrix `(⟪τ i, τ' j⟫)`, of determinant `±1` (`Orthonormal.det_inner_eq_one_or_eq_neg_one`).
+Combining an orthonormal family with the rows of a matrix $`A` gives an orthonormal family exactly
+when $`A A^{\mathsf{H}} = 1` ({forward}`Orthonormal.orthonormal_sum_smul_iff`); for square matrices
+this identifies the changes of orthonormal frame with the unitary group
+({forward}`Orthonormal.orthonormal_sum_smul_iff_mem_unitaryGroup`), and a unitary change of frame
+preserves and reflects orthonormality
+({forward}`TauCeti.orthonormal_sum_smul_iff_of_mem_unitaryGroup`). In particular two real
+orthonormal frames of the same subspace differ by the orthogonal overlap matrix
+$`(\langle \tau(i), \tau'(j)\rangle)`, of determinant $`\pm1`
+({forward}`Orthonormal.det_inner_eq_one_or_eq_neg_one`).
 
-A `k`-dimensional subspace `U` that meets each member `X j` of a family of subspaces in dimension
-at least `j + 1` is spanned by an orthonormal family `v` with `v j ∈ X j`
-(`TauCeti.exists_orthonormal_mem_span_eq`): choose the vectors one at a time, each orthogonal to
-the ones before.
+A $`k`-dimensional subspace $`U` that meets each member $`X(j)` of a family of subspaces in
+dimension at least $`j + 1` is spanned by an orthonormal family $`v` with $`v j \in X j`
+({forward}`TauCeti.exists_orthonormal_mem_span_eq`): choose the vectors one at a time, each
+orthogonal to the ones before.
 -/
 
 public section
@@ -75,8 +81,8 @@ theorem synthesisMapIsometry_apply (hv : Orthonormal 𝕜 v)
   rw [← LinearIsometry.coe_toLinearMap, synthesisMapIsometry_toLinearMap,
     TauCeti.synthesisMap_apply]
 
-/-- The coordinate isometry sends the single-coordinate vector supported at `i` with coefficient
-`c` to `c • v i`. -/
+/-- The coordinate isometry sends the single-coordinate vector supported at {lean}`i` with
+coefficient {lean}`c` to {lean}`c • v i`. -/
 @[simp high]
 theorem synthesisMapIsometry_single [DecidableEq ι] (hv : Orthonormal 𝕜 v) (i : ι) (c : 𝕜) :
     hv.synthesisMapIsometry (EuclideanSpace.single i c) = c • v i := by
@@ -100,16 +106,16 @@ theorem adjoint_synthesisMapIsometry_apply [CompleteSpace E] (hv : Orthonormal �
   rw [map_one, one_mul, ContinuousLinearMap.adjoint_inner_right] at h
   simpa using h.symm
 
-/-- **Bessel's inequality** for the analysis map of an orthonormal family: the coefficient vector
-`(⟪vᵢ, x⟫)ᵢ` has norm at most `‖x‖`. -/
+/-- *Bessel's inequality* for the analysis map of an orthonormal family: the coefficient vector
+$`(\langle v_i, x\rangle)_i` has norm at most $`\|x\|`. -/
 theorem norm_analysisMap_le (hv : Orthonormal 𝕜 v) (x : E) :
     ‖TauCeti.analysisMap 𝕜 v x‖ ≤ ‖x‖ :=
   (pow_le_pow_iff_left₀ (norm_nonneg _) (norm_nonneg x) two_ne_zero).mp <| by
     rw [TauCeti.norm_analysisMap_sq]
     exact hv.sum_inner_products_le x
 
-/-- The orthogonal projection onto the span `U` of a finite orthonormal family is
-`x ↦ ∑ᵢ ⟪vᵢ, x⟫ vᵢ`. -/
+/-- The orthogonal projection onto the span {lean}`U` of a finite orthonormal family is
+$`x \mapsto \sum_i \langle v_i, x\rangle v_i`. -/
 theorem starProjection_apply_eq_sum (hv : Orthonormal 𝕜 v) {U : Submodule 𝕜 E}
     [U.HasOrthogonalProjection] (hU : Submodule.span 𝕜 (Set.range v) = U) (x : E) :
     U.starProjection x = ∑ i, ⟪v i, x⟫_𝕜 • v i := by
@@ -121,8 +127,8 @@ theorem starProjection_apply_eq_sum (hv : Orthonormal 𝕜 v) {U : Submodule �
   simp [inner_sum, inner_smul_right, inner_sub_left, hv.inner_left_fintype]
 
 omit [Fintype ι] in
-/-- The orthogonal projection onto the spans `U x` of a continuous family of finite orthonormal
-families `f x` depends continuously on `x`. -/
+/-- The orthogonal projection onto the spans $`U(x)` of a continuous family of finite orthonormal
+families $`f(x)` depends continuously on $`x`. -/
 theorem continuous_starProjection [Finite ι] {X : Type*} [TopologicalSpace X]
     {f : X → ι → E} (hf : Continuous f) (ho : ∀ x, Orthonormal 𝕜 (f x))
     {U : X → Submodule 𝕜 E} [∀ x, (U x).HasOrthogonalProjection]
@@ -135,7 +141,7 @@ theorem continuous_starProjection [Finite ι] {X : Type*} [TopologicalSpace X]
   simp only [h]
   fun_prop
 
-/-- The orthogonal projection onto the span `U` of a finite orthonormal family is its frame
+/-- The orthogonal projection onto the span {lean}`U` of a finite orthonormal family is its frame
 operator, synthesis after analysis. -/
 theorem toLinearMap_starProjection_eq_frameOperator (hv : Orthonormal 𝕜 v) {U : Submodule 𝕜 E}
     [U.HasOrthogonalProjection] (hU : Submodule.span 𝕜 (Set.range v) = U) :
@@ -144,11 +150,11 @@ theorem toLinearMap_starProjection_eq_frameOperator (hv : Orthonormal 𝕜 v) {U
   simp [hv.starProjection_apply_eq_sum hU]
 
 omit [Fintype ι] in
-/-- **Bessel's identity**: subtracting from `x` its components `⟪vᵢ, x⟫ vᵢ` along finitely many
-members of an orthonormal family removes their squared lengths `‖⟪vᵢ, x⟫‖²` from `‖x‖²`. This is
-the identity behind Mathlib's Bessel inequality `Orthonormal.sum_inner_products_le`, and the proof
-is the computation inside the proof of that lemma in
-`Mathlib/Analysis/InnerProductSpace/Orthonormal.lean`. -/
+/-- *Bessel's identity*: subtracting from {lean}`x` its components $`\langle v_i, x\rangle v_i`
+along finitely many members of an orthonormal family removes their squared lengths
+$`\|\langle v_i, x\rangle\|^2` from $`\|x\|^2`. This is the identity behind Mathlib's Bessel
+inequality {name}`Orthonormal.sum_inner_products_le`, and the proof is the computation inside the
+proof of that lemma in {module}`Mathlib.Analysis.InnerProductSpace.Orthonormal`. -/
 theorem norm_sub_sum_inner_smul_sq (hv : Orthonormal 𝕜 v) (s : Finset ι) (x : E) :
     ‖x - ∑ i ∈ s, ⟪v i, x⟫_𝕜 • v i‖ ^ 2 = ‖x‖ ^ 2 - ∑ i ∈ s, ‖⟪v i, x⟫_𝕜‖ ^ 2 := by
   have h₂ : (∑ i ∈ s, ∑ j ∈ s, ⟪v i, x⟫_𝕜 * ⟪x, v j⟫_𝕜 * ⟪v j, v i⟫_𝕜) =
@@ -163,21 +169,22 @@ theorem norm_sub_sum_inner_smul_sq (hv : Orthonormal 𝕜 v) (s : Finset ι) (x 
     add_sub_cancel_right, sub_right_inj]
   simp only [map_sum, ← inner_conj_symm x, ← h₃]
 
-/-- Bessel's inequality against a unit vector: the squared lengths `‖⟪x, vᵢ⟫‖²` of the components
-of a unit vector `x` along an orthonormal family add up to at most `1`. -/
+/-- Bessel's inequality against a unit vector: the squared lengths $`\|\langle x, v_i\rangle\|^2` of
+the components of a unit vector {lean}`x` along an orthonormal family add up to at most $`1`. -/
 theorem sum_sq_norm_inner_left_le_one (hv : Orthonormal 𝕜 v) {x : E} (hx : ‖x‖ = 1) :
     ∑ i, ‖⟪x, v i⟫_𝕜‖ ^ 2 ≤ 1 := by
   simpa [norm_inner_symm, hx] using hv.sum_inner_products_le (s := Finset.univ) (x := x)
 
-/-- The squared lengths `‖⟪bⱼ, vᵢ⟫‖²` of the coordinates of the members of an orthonormal family
-`v` in an orthonormal basis `b` add up to the number of members of `v`. -/
+/-- The squared lengths $`\|\langle b_j, v_i\rangle\|^2` of the coordinates of the members of an
+orthonormal family {lean}`v` in an orthonormal basis {lean}`b` add up to the number of members of
+{lean}`v`. -/
 theorem sum_sum_sq_norm_inner_eq_card {κ : Type*} [Fintype κ] (hv : Orthonormal 𝕜 v)
     (b : OrthonormalBasis κ 𝕜 E) : ∑ j, ∑ i, ‖⟪b j, v i⟫_𝕜‖ ^ 2 = Fintype.card ι := by
   rw [Finset.sum_comm]
   simp [b.sum_sq_norm_inner_right, hv.1]
 
-/-- **Parseval's identity** on the span `U` of a finite orthonormal family: the orthogonal
-projection of `x` onto `U` has squared norm `∑ᵢ ‖⟪vᵢ, x⟫‖²`. -/
+/-- *Parseval's identity* on the span {lean}`U` of a finite orthonormal family: the orthogonal
+projection of {lean}`x` onto {lean}`U` has squared norm $`\sum_i \|\langle v_i, x\rangle\|^2`. -/
 theorem norm_starProjection_sq_eq_sum (hv : Orthonormal 𝕜 v) {U : Submodule 𝕜 E}
     [U.HasOrthogonalProjection] (hU : Submodule.span 𝕜 (Set.range v) = U) (x : E) :
     ‖U.starProjection x‖ ^ 2 = ∑ i, ‖⟪v i, x⟫_𝕜‖ ^ 2 := by
@@ -185,9 +192,9 @@ theorem norm_starProjection_sq_eq_sum (hv : Orthonormal 𝕜 v) {U : Submodule �
     simp [hv.starProjection_apply_eq_sum hU, TauCeti.analysisMap_apply]
   rw [h, LinearIsometry.norm_map, TauCeti.norm_analysisMap_sq]
 
-/-- Taking combinations of an orthonormal family with the rows of a matrix `A` produces an
-orthonormal family exactly when `A` has orthonormal rows, that is, `A * Aᴴ = 1`. For a square
-matrix this says that `A` is unitary. -/
+/-- Taking combinations of an orthonormal family with the rows of a matrix {lean}`A` produces an
+orthonormal family exactly when {lean}`A` has orthonormal rows, that is, {lean}`A * Aᴴ = 1`. For a
+square matrix this says that {lean}`A` is unitary. -/
 theorem orthonormal_sum_smul_iff {κ : Type*} [DecidableEq κ] (hv : Orthonormal 𝕜 v)
     (A : Matrix κ ι 𝕜) :
     Orthonormal 𝕜 (fun j ↦ ∑ i, A j i • v i) ↔ A * Aᴴ = 1 := by
@@ -197,8 +204,8 @@ theorem orthonormal_sum_smul_iff {κ : Type*} [DecidableEq κ] (hv : Orthonormal
   simp only [hv.inner_sum, Matrix.mul_apply, Matrix.one_apply, Matrix.conjTranspose_apply,
     RCLike.star_def, mul_comm, eq_comm (a := k)]
 
-/-- Combining an orthonormal family with the rows of a square matrix `A` produces an orthonormal
-family exactly when `A` is unitary. -/
+/-- Combining an orthonormal family with the rows of a square matrix {lean}`A` produces an
+orthonormal family exactly when {lean}`A` is unitary. -/
 theorem orthonormal_sum_smul_iff_mem_unitaryGroup [DecidableEq ι] (hv : Orthonormal 𝕜 v)
     (A : Matrix ι ι 𝕜) :
     Orthonormal 𝕜 (fun j ↦ ∑ i, A j i • v i) ↔ A ∈ Matrix.unitaryGroup ι 𝕜 := by
@@ -211,8 +218,9 @@ theorem sum_inner_smul_eq_of_mem_span (hv : Orthonormal 𝕜 v) {x : E}
   obtain ⟨c, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun 𝕜).1 hx
   simp_rw [hv.inner_right_fintype]
 
-/-- The overlap matrix `(⟪τ i, τ' j⟫)` of two real orthonormal families with the same index, the
-second in the span of the first, is orthogonal, so its determinant is `±1`. -/
+/-- The overlap matrix $`(\langle \tau(i), \tau'(j)\rangle)` of two real orthonormal families with
+the same index, the second in the span of the first, is orthogonal, so its determinant is $`\pm1`.
+-/
 theorem det_inner_eq_one_or_eq_neg_one {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     [DecidableEq ι] {τ τ' : ι → F} (hτ : Orthonormal ℝ τ) (hτ' : Orthonormal ℝ τ')
     (h : ∀ j, τ' j ∈ Submodule.span ℝ (Set.range τ)) :
@@ -235,7 +243,8 @@ namespace TauCeti
 variable {𝕜 E ι : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [Fintype ι] [DecidableEq ι] {v : ι → E}
 
-/-- A unitary change of frame `vⱼ ↦ ∑ i, A j i • vᵢ` preserves and reflects orthonormality. -/
+/-- A unitary change of frame $`v_j \mapsto \sum_i A(j, i) \cdot v_i` preserves and reflects
+orthonormality. -/
 theorem orthonormal_sum_smul_iff_of_mem_unitaryGroup {A : Matrix ι ι 𝕜}
     (hA : A ∈ Matrix.unitaryGroup ι 𝕜) :
     Orthonormal 𝕜 (fun j ↦ ∑ i, A j i • v i) ↔ Orthonormal 𝕜 v := by
@@ -261,9 +270,9 @@ namespace TauCeti
 
 open Module (finrank)
 
-/-- If a `k`-dimensional subspace `U` meets each member of a family `X` of `k` subspaces in
-dimension at least `j + 1`, then `U` is spanned by an orthonormal family `v` with
-`v j ∈ X j`. -/
+/-- If a {lean}`k`-dimensional subspace {lean}`U` meets each member of a family {lean}`X` of
+{lean}`k` subspaces in dimension at least $`j + 1`, then {lean}`U` is spanned by an orthonormal
+family $`v` with $`v j \in X j`. -/
 theorem exists_orthonormal_mem_span_eq :
     ∀ {k : ℕ} {U : Submodule 𝕜 E} [FiniteDimensional 𝕜 U] {X : Fin k → Submodule 𝕜 E},
     (hU : finrank 𝕜 U = k) →

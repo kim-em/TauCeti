@@ -6,29 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Endomorphisms controlled by their values on tangential parts of a basis
 
-Let `b` be an orthonormal basis of a finite-dimensional real inner product space, let `w` be a unit
-vector, and write `τⱼ = bⱼ - ⟪bⱼ, w⟫ w` for the parts of the basis vectors orthogonal to `w`.
-Every vector `h` is `∑ⱼ ⟪bⱼ, h⟫ τⱼ + ⟪w, h⟫ w`. Hence an endomorphism `S` which is symmetric
-between `w` and each `τⱼ`, `⟪S w, τⱼ⟫ = ⟪S τⱼ, w⟫`, is determined by its values `S τⱼ` up to the
-component `⟪S w, w⟫ w ⊗ w`, quantitatively:
+Let $`b` be an orthonormal basis of a finite-dimensional real inner product space, let $`w` be a
+unit vector, and write $`\tau_j = b_j - \langle b_j, w\rangle w` for the parts of the basis vectors
+orthogonal to $`w`. Every vector $`h` is
+$`\sum_j \langle b_j, h\rangle \tau_j + \langle w, h\rangle w`. Hence an endomorphism $`S` which is
+symmetric between $`w` and each $`\tau_j`,
+$`\langle S(w), \tau_j\rangle = \langle S(\tau_j), w\rangle`, is determined by its values
+$`S \tau_j` up to the component $`\langle S(w), w\rangle w \otimes w`, quantitatively:
 
-* `ContinuousLinearMap.norm_apply_sub_inner_smul_le_sum`: `‖S w - ⟪S w, w⟫ w‖ ≤ ∑ⱼ ‖S τⱼ‖`;
-* `ContinuousLinearMap.norm_sub_smul_smulRight_le`: `‖S - ⟪S w, w⟫ w ⊗ w‖ ≤ 2 ∑ⱼ ‖S τⱼ‖`.
+* {forward}`ContinuousLinearMap.norm_apply_sub_inner_smul_le_sum`:
+  $`\|S(w) - \langle S(w), w\rangle w\| \le \sum_j \|S(\tau_j)\|`;
+* {forward}`ContinuousLinearMap.norm_sub_smul_smulRight_le`:
+  $`\|S - \langle S(w), w\rangle w \otimes w\| \le 2 \sum_j \|S(\tau_j)\|`.
 
-At a flat boundary with unit normal `w`, the `S τⱼ` are the tangential columns of a Hessian, so
-these bounds reduce the Hessian to its tangential columns and its normal-normal entry.
+At a flat boundary with unit normal $`w`, the $`S \tau_j` are the tangential columns of a Hessian,
+so these bounds reduce the Hessian to its tangential columns and its normal-normal entry.
 
-The tangential parts themselves satisfy, for every vector `v` of a real inner product space:
+The tangential parts themselves satisfy, for every vector $`v` of a real inner product space:
 
-* `TauCeti.inner_sub_inner_smul_eq_zero`: `v - ⟪v, w⟫ w` is orthogonal to `ν`, for
-  `w = ‖ν‖⁻¹ ν`.
+* {forward}`TauCeti.inner_sub_inner_smul_eq_zero`: $`v - \langle v, w\rangle w` is orthogonal to
+  $`\nu`, for $`w = \|\nu\|^{-1} \nu`.
 
-Their length bound `‖v - ⟪v, w⟫ w‖ ≤ ‖v‖` is `TauCeti.norm_sub_inner_smul_le` in
-`TauCeti.Analysis.InnerProductSpace.UnitVector`.
+Their length bound $`\|v - \langle v, w\rangle w\| \le \|v\|` is
+{name (scope := "TauCeti.Analysis.InnerProductSpace.UnitVector")}`TauCeti.norm_sub_inner_smul_le` in
+{module -checked}`TauCeti.Analysis.InnerProductSpace.UnitVector`.
 -/
 
 public section
@@ -39,7 +47,8 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- For `w = ‖ν‖⁻¹ ν`, the part `v - ⟪v, w⟫ w` of `v` tangential to `w` is orthogonal to `ν`. -/
+/-- For $`w = \|\nu\|^{-1} \nu`, the part $`v - \langle v, w\rangle w` of {lean}`v` tangential to
+$`w` is orthogonal to {lean}`ν`. -/
 theorem inner_sub_inner_smul_eq_zero (ν v : E) :
     ⟪v - ⟪v, ‖ν‖⁻¹ • ν⟫_ℝ • (‖ν‖⁻¹ • ν), ν⟫_ℝ = 0 := by
   rcases eq_or_ne ν 0 with rfl | hν
@@ -56,9 +65,10 @@ namespace ContinuousLinearMap
 
 variable {ι E : Type*} [Fintype ι] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- Let `b` be an orthonormal basis, `w` a unit vector and `τⱼ = bⱼ - ⟪bⱼ, w⟫ w`. If `S` is
-symmetric between `w` and each `τⱼ`, then the coordinates of `S w - ⟪S w, w⟫ w` are the
-`⟪S τⱼ, w⟫`, so its norm is at most `∑ⱼ ‖S τⱼ‖`. -/
+/-- Let {lean}`b` be an orthonormal basis, {lean}`w` a unit vector and
+$`\tau_j = b_j - \langle b_j, w\rangle w`. If {lean}`S` is symmetric between {lean}`w` and each
+$`\tau_j`, then the coordinates of {lean}`S w - ⟪S w, w⟫_ℝ • w` are the
+$`\langle S(\tau_j), w\rangle`, so its norm is at most $`\sum_j \|S(\tau_j)\|`. -/
 theorem norm_apply_sub_inner_smul_le_sum (S : E →L[ℝ] E) (b : OrthonormalBasis ι ℝ E) {w : E}
     (hw : ‖w‖ = 1) {τ : ι → E} (hτ : ∀ j, τ j = b j - ⟪b j, w⟫_ℝ • w)
     (hS : ∀ j, ⟪S w, τ j⟫_ℝ = ⟪S (τ j), w⟫_ℝ) :
@@ -75,9 +85,11 @@ theorem norm_apply_sub_inner_smul_le_sum (S : E →L[ℝ] E) (b : OrthonormalBas
         rw [norm_smul, b.orthonormal.1 j, mul_one, hcoord, Real.norm_eq_abs]
         exact (abs_real_inner_le_norm _ _).trans (by rw [hw, mul_one])
 
-/-- With `b`, `w`, `τⱼ` and `S` as in `ContinuousLinearMap.norm_apply_sub_inner_smul_le_sum`,
-removing the component `⟪S w, w⟫ w ⊗ w` from `S` leaves an operator of norm at most `2 ∑ⱼ ‖S τⱼ‖`,
-since every `h` is `∑ⱼ ⟪bⱼ, h⟫ τⱼ + ⟪w, h⟫ w`. -/
+/-- With {lean}`b`, {lean}`w`, $`\tau_j` and {lean}`S` as in
+{name}`ContinuousLinearMap.norm_apply_sub_inner_smul_le_sum`, removing the component
+$`\langle S(w), w\rangle w \otimes w` from {lean}`S` leaves an operator of norm at most
+$`2 \sum_j \|S(\tau_j)\|`, since every $`h` is
+$`\sum_j \langle b_j, h\rangle \tau_j + \langle w, h\rangle w`. -/
 theorem norm_sub_smul_smulRight_le (S : E →L[ℝ] E) (b : OrthonormalBasis ι ℝ E) {w : E}
     (hw : ‖w‖ = 1) {τ : ι → E} (hτ : ∀ j, τ j = b j - ⟪b j, w⟫_ℝ • w)
     (hS : ∀ j, ⟪S w, τ j⟫_ℝ = ⟪S (τ j), w⟫_ℝ) :

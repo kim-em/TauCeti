@@ -10,35 +10,39 @@ public import TauCeti.Analysis.InnerProductSpace.Sylvester.Basic
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.MeasureTheory.Integral.ExpDecay
 import TauCeti.Analysis.Normed.Algebra.Exponential.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The half-line integral solution of the Sylvester equation
 
-Let `A` and `B` be bounded operators on complex Banach spaces `E` and `F`, and suppose that a
-vertical line `re z = c` separates their spectra: every spectral value of `A` has real part
-greater than `c` and every spectral value of `B` has real part less than `c`. Then the operator
-function `t ↦ exp (-t A) C exp (t B)` is integrable on `(0, ∞)`, and its integral over
-`(0, ∞)` solves the Sylvester equation `A X - X B = C`.
+Let $`A` and $`B` be bounded operators on complex Banach spaces $`E` and $`F`, and suppose that a
+vertical line $`\operatorname{re} z = c` separates their spectra: every spectral value of $`A` has
+real part greater than $`c` and every spectral value of $`B` has real part less than $`c`. Then the
+operator function $`t \mapsto \exp(-t A)\, C \exp(t B)` is integrable on $`(0, \infty)`, and its
+integral over $`(0, \infty)` solves the Sylvester equation $`A X - X B = C`.
 
-The proof differentiates `E t = exp (-t A) C exp (t B)`, whose derivative is
-`-(A E t - E t B)`, and applies the fundamental theorem of calculus on `(0, ∞)`; the Sylvester
-operator commutes with the integral. Integrability follows from exponential bounds on both
-factors, which come from `TauCeti.exists_norm_exp_smul_le_of_re_lt`.
+The proof differentiates $`E(t) = \exp(-t A)\, C \exp(t B)`, whose derivative is
+$`-(A E(t) - E(t) B)`, and applies the fundamental theorem of calculus on $`(0, \infty)`; the
+Sylvester operator commutes with the integral. Integrability follows from exponential bounds on both
+factors, which come from {name}`TauCeti.exists_norm_exp_smul_le_of_re_lt`.
 
 ## Main results
 
-* `ContinuousLinearMap.sylvester_integral`: `t ↦ exp (-t A) C exp (t B)` is integrable on
-  `(0, ∞)`, and its integral `X` satisfies `A X - X B = C`.
+* {forward}`ContinuousLinearMap.sylvester_integral`: $`t \mapsto \exp(-t A)\, C \exp(t B)` is
+  integrable on $`(0, \infty)`, and its integral $`X` satisfies $`A X - X B = C`.
 
 ## References
 
-* W. Hackbusch, *Hierarchical Matrices: Algorithms and Analysis*, Springer, 2015: Lemma 15.1,
-  (15.3), and Remark 15.2, p. 370, for `A X + X B = C` (here with `B` replaced by `-B`).
+* W. Hackbusch, _Hierarchical Matrices: Algorithms and Analysis_, Springer, 2015: Lemma 15.1,
+  (15.3), and Remark 15.2, p. 370, for $`A X + X B = C` (here with $`B` replaced by $`-B`).
 
-The route of the proof is adapted from B. Braams, `lean-NASC`
-(<https://github.com/bjbraams/lean-NASC>), file
-`NASC/MatrixFunctions/FunctionalCalculusAndEquations.lean`
-(`integrableOn_exp_mul_exp_and_tendsto_zero`, `sylvester_integral_spec`).
+The route of the proof is adapted from B. Braams, lean-NASC
+({url}`https://github.com/bjbraams/lean-NASC`), file
+NASC/MatrixFunctions/FunctionalCalculusAndEquations.lean (the source's lemma on integrability of the
+exponential product and its decay at infinity, the source's specification lemma for the Sylvester
+integral).
 -/
 
 public section
@@ -50,8 +54,8 @@ namespace ContinuousLinearMap
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
   [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F]
 
-/-- The derivative of `z ↦ exp (-z A) C exp (z B)` along the real line is
-`-(A.sylvester B)` of its value. -/
+/-- The derivative of $`z \mapsto \exp(-z A)\, C \exp(z B)` along the real line is
+{lean}`-(A.sylvester B)` of its value. -/
 private theorem hasDerivAt_exp_comp_comp_exp (A : E →L[ℂ] E) (B : F →L[ℂ] F) (C : F →L[ℂ] E)
     (t : ℝ) :
     HasDerivAt (fun s : ℝ ↦ exp (-(s : ℂ) • A) ∘L C ∘L exp ((s : ℂ) • B))
@@ -70,10 +74,11 @@ private theorem hasDerivAt_exp_comp_comp_exp (A : E →L[ℂ] E) (B : F →L[ℂ
   simp only [mul_def, neg_comp, zero_comp, zero_add, comp_assoc, sylvester_apply, neg_sub]
   abel
 
-/-- **The half-line solution of the Sylvester equation.** Let `A` and `B` be operators on complex
-Banach spaces whose spectra are separated by the vertical line `re z = c`: `c < re μ` on the
-spectrum of `A` and `re ν < c` on that of `B`. Then `t ↦ exp (-t A) C exp (t B)` is integrable on
-`(0, ∞)`, and its integral `X` solves the Sylvester equation `A X - X B = C`. -/
+/-- *The half-line solution of the Sylvester equation.* Let {lean}`A` and {lean}`B` be operators on
+complex Banach spaces whose spectra are separated by the vertical line $`\operatorname{re} z = c`:
+$`c < re \mu` on the spectrum of {lean}`A` and $`re \nu < c` on that of {lean}`B`. Then
+$`t \mapsto \exp(-t A)\, C \exp(t B)` is integrable on $`(0, \infty)`, and its integral $`X` solves
+the Sylvester equation $`A X - X B = C`. -/
 theorem sylvester_integral (A : E →L[ℂ] E) (B : F →L[ℂ] F) (C : F →L[ℂ] E) {c : ℝ}
     (hA : ∀ μ ∈ spectrum ℂ A, c < μ.re) (hB : ∀ ν ∈ spectrum ℂ B, ν.re < c) :
     IntegrableOn (fun t : ℝ ↦ exp (-(t : ℂ) • A) ∘L C ∘L exp ((t : ℂ) • B)) (Ioi 0) ∧

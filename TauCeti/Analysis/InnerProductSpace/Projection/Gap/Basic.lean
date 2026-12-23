@@ -7,59 +7,64 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 public import TauCeti.Analysis.InnerProductSpace.Projection.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The gap between two subspaces
 
-For submodules `U` and `V` of an inner product space admitting orthogonal projections `P_U` and
-`P_V`, the *gap* between `U` and `V` is the operator norm `‖P_U - P_V‖`, and the *directed gap*
-from `U` to `V` is `‖P_{Vᗮ} P_U‖`, which measures how far vectors of `U` of norm at most one can
-stick out of `V`. The gap is symmetric, bounded by `1`, and vanishes exactly when `U = V`; it is
-the quantity in which perturbation bounds for spectral subspaces are stated.
+For submodules $`U` and $`V` of an inner product space admitting orthogonal projections $`P_U` and
+$`P_V`, the _gap_ between $`U` and $`V` is the operator norm $`\|P_U - P_V\|`, and the _directed
+gap_ from $`U` to $`V` is $`\|P_{V^\perp} P_U\|`, which measures how far vectors of $`U` of norm at
+most one can stick out of $`V`. The gap is symmetric, bounded by $`1`, and vanishes exactly when
+$`U = V`; it is the quantity in which perturbation bounds for spectral subspaces are stated.
 
 The main result is the sharp identity
-`‖P_U - P_V‖ = max ‖P_{Vᗮ} P_U‖ ‖P_{Uᗮ} P_V‖`, with no completeness or dimension hypothesis.
-It reduces gap estimates to estimates of the two directed gaps, and identifies the gap as a
-measure of how far each subspace sticks out of the other. When `U` and `V` are finite-dimensional
-of the same dimension, the two directed gaps coincide, so the gap is the single directed gap
-`‖P_{Vᗮ} P_U‖`: the largest principal sine from `U` to `V`. This holds in an arbitrary ambient
-inner product space, and fails without the dimension hypothesis, for instance for a line inside a
-plane.
+$`\|P_U - P_V\| = \max(\|P_{V^\perp} P_U\|, \|P_{U^\perp} P_V\|)`, with no completeness or dimension
+hypothesis. It reduces gap estimates to estimates of the two directed gaps, and identifies the gap
+as a measure of how far each subspace sticks out of the other. When $`U` and $`V` are
+finite-dimensional of the same dimension, the two directed gaps coincide, so the gap is the single
+directed gap $`\|P_{V^\perp} P_U\|`: the largest principal sine from $`U` to $`V`. This holds in an
+arbitrary ambient inner product space, and fails without the dimension hypothesis, for instance for
+a line inside a plane.
 
 ## Main definitions
 
-* `Submodule.projectionGap U V`: the gap `‖P_U - P_V‖`.
-* `Submodule.directedProjectionGap U V`: the directed gap `‖P_{Vᗮ} P_U‖`.
+* {forward}`Submodule.projectionGap` $`U` $`V`: the gap $`\|P_U - P_V\|`.
+* {forward}`Submodule.directedProjectionGap` $`U` $`V`: the directed gap $`\|P_{V^\perp} P_U\|`.
 
 ## Main results
 
-* `Submodule.projectionGap_comm`: the gap is symmetric.
-* `Submodule.directedProjectionGap_le_projectionGap`: each directed gap is at most the gap.
-* `Submodule.projectionGap_eq_max`: the gap is the larger of the two directed gaps.
-* `Submodule.directedProjectionGap_le_iff`: the directed gap from `U` to `V` is the least
-  `s ≥ 0` with `‖P_{Vᗮ} u‖ ≤ s ‖u‖` for every `u ∈ U`.
-* `Submodule.sqrt_one_sub_directedProjectionGap_sq_mul_norm_le` and
-  `Submodule.directedProjectionGap_mul_le_mul_sqrt_iff`: the tangent form of the directed gap,
-  `s c ≤ t √(1 - s²)` exactly when `c ‖P_{Vᗮ} u‖ ≤ t ‖P_V u‖` for every `u ∈ U`.
-* `Submodule.disjoint_orthogonal_of_directedProjectionGap_lt_one`: if the directed gap from `U`
-  to `V` is less than `1`, then `U ⊓ Vᗮ = ⊥`.
-* `Submodule.rank_eq_of_projectionGap_lt_one`, `Submodule.finrank_eq_of_projectionGap_lt_one`:
-  subspaces at gap less than `1` have the same rank, with no dimension hypothesis.
-* `Submodule.directedProjectionGap_le_directedProjectionGap_of_finrank_le`: for a
+* {forward}`Submodule.projectionGap_comm`: the gap is symmetric.
+* {forward}`Submodule.directedProjectionGap_le_projectionGap`: each directed gap is at most the gap.
+* {forward}`Submodule.projectionGap_eq_max`: the gap is the larger of the two directed gaps.
+* {forward}`Submodule.directedProjectionGap_le_iff`: the directed gap from $`U` to $`V` is the least
+  $`s \ge 0` with $`\|P_{V^\perp} u\| \le s \|u\|` for every $`u \in U`.
+* {forward}`Submodule.sqrt_one_sub_directedProjectionGap_sq_mul_norm_le` and
+  {forward}`Submodule.directedProjectionGap_mul_le_mul_sqrt_iff`: the tangent form of the directed
+  gap, $`s c \le t \sqrt{1 - s^2}` exactly when $`c \|P_{V^\perp} u\| \le t \|P_V u\|` for every
+  $`u \in U`.
+* {forward}`Submodule.disjoint_orthogonal_of_directedProjectionGap_lt_one`: if the directed gap from
+  $`U` to $`V` is less than $`1`, then $`U \sqcap V^\perp = \bot`.
+* {forward}`Submodule.rank_eq_of_projectionGap_lt_one`,
+  {forward}`Submodule.finrank_eq_of_projectionGap_lt_one`: subspaces at gap less than $`1` have the
+  same rank, with no dimension hypothesis.
+* {forward}`Submodule.directedProjectionGap_le_directedProjectionGap_of_finrank_le`: for a
   finite-dimensional subspace and a subspace of at least its dimension, the directed gap from the
   former is at most the directed gap from the latter.
-* `Submodule.directedProjectionGap_comm_of_finrank_eq` and
-  `Submodule.projectionGap_eq_directedProjectionGap_of_finrank_eq`: for finite-dimensional
+* {forward}`Submodule.directedProjectionGap_comm_of_finrank_eq` and
+  {forward}`Submodule.projectionGap_eq_directedProjectionGap_of_finrank_eq`: for finite-dimensional
   subspaces of equal dimension the two directed gaps agree, and the gap equals either of them.
-* `Submodule.directedProjectionGap_eq_zero_iff`: the directed gap from `U` to `V` vanishes
-  exactly when `U ≤ V`; consequently `Submodule.projectionGap_eq_zero_iff`.
+* {forward}`Submodule.directedProjectionGap_eq_zero_iff`: the directed gap from $`U` to $`V`
+  vanishes exactly when $`U \le V`; consequently {forward}`Submodule.projectionGap_eq_zero_iff`.
 
 ## References
 
-* T. Kato, *Perturbation Theory for Linear Operators*, Springer (1995), §I.6.8.
-* C. Davis, W. M. Kahan, *The rotation of eigenvectors by a perturbation. III*,
-  SIAM J. Numer. Anal. **7** (1970).
-* G. W. Stewart, J.-G. Sun, *Matrix Perturbation Theory*, Academic Press (1990), §I.5.
+* T. Kato, _Perturbation Theory for Linear Operators_, Springer (1995), §I.6.8.
+* C. Davis, W. M. Kahan, _The rotation of eigenvectors by a perturbation. III_,
+  SIAM J. Numer. Anal. *7* (1970).
+* G. W. Stewart, J.-G. Sun, _Matrix Perturbation Theory_, Academic Press (1990), §I.5.
 -/
 
 public section
@@ -74,12 +79,12 @@ open scoped InnerProductSpace
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 variable (U V : Submodule 𝕜 E) [U.HasOrthogonalProjection] [V.HasOrthogonalProjection]
 
-/-- The gap `‖P_U - P_V‖` between two subspaces with orthogonal projections. -/
+/-- The gap $`\|P_U - P_V\|` between two subspaces with orthogonal projections. -/
 def projectionGap : ℝ :=
   ‖U.starProjection - V.starProjection‖
 
-/-- The directed gap `‖P_{Vᗮ} P_U‖` from `U` to `V`: the supremum of the norm of the component
-orthogonal to `V` of a vector of `U` with norm at most one. -/
+/-- The directed gap $`\|P_{V^\perp} P_U\|` from {lean}`U` to {lean}`V`: the supremum of the norm of
+the component orthogonal to {lean}`V` of a vector of {lean}`U` with norm at most one. -/
 def directedProjectionGap : ℝ :=
   ‖Vᗮ.starProjection ∘L U.starProjection‖
 
@@ -116,7 +121,7 @@ theorem directedProjectionGap_orthogonal :
   rw [directedProjectionGap, directedProjectionGap, starProjection_orthogonal' Uᗮ,
     starProjection_orthogonal' U, sub_sub_cancel, norm_starProjection_comp_starProjection_comm]
 
-/-- The directed gap from `U` to `V` is at most the gap. -/
+/-- The directed gap from {lean}`U` to {lean}`V` is at most the gap. -/
 theorem directedProjectionGap_le_projectionGap :
     directedProjectionGap U V ≤ projectionGap U V := by
   -- `P_{Vᗮ} P_U = P_{Vᗮ} (P_U - P_V)`, and `P_{Vᗮ}` has norm at most one.
@@ -127,13 +132,13 @@ theorem directedProjectionGap_le_projectionGap :
   exact (opNorm_comp_le _ _).trans
     (mul_le_of_le_one_left (norm_nonneg _) (starProjection_norm_le _))
 
-/-- The directed gap from `U` to `V` is at most `1`. -/
+/-- The directed gap from {lean}`U` to {lean}`V` is at most $`1`. -/
 theorem directedProjectionGap_le_one : directedProjectionGap U V ≤ 1 :=
   (opNorm_comp_le _ _).trans <| (mul_le_mul (starProjection_norm_le _)
     (starProjection_norm_le _) (norm_nonneg _) zero_le_one).trans_eq (mul_one 1)
 
-/-- **The sharp projection-gap identity**: the gap between two subspaces is the larger of the two
-directed gaps, `‖P_U - P_V‖ = max ‖P_{Vᗮ} P_U‖ ‖P_{Uᗮ} P_V‖`. -/
+/-- *The sharp projection-gap identity*: the gap between two subspaces is the larger of the two
+directed gaps, $`\|P_U - P_V\| = \max(\|P_{V^\perp} P_U\|, \|P_{U^\perp} P_V\|)`. -/
 theorem projectionGap_eq_max :
     projectionGap U V = max (directedProjectionGap U V) (directedProjectionGap V U) := by
   -- Each directed term is a compression of `P_U - P_V`, which gives the lower bound. For the
@@ -179,12 +184,13 @@ theorem projectionGap_eq_max :
           rw [mul_pow, mul_pow, mul_pow, ← mul_add, ← norm_sq_eq_add_norm_sq_starProjection]
   exact (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).mp hsq
 
-/-- The gap between two subspaces is at most `1`. -/
+/-- The gap between two subspaces is at most $`1`. -/
 theorem projectionGap_le_one : projectionGap U V ≤ 1 := by
   rw [projectionGap_eq_max]
   exact max_le (directedProjectionGap_le_one U V) (directedProjectionGap_le_one V U)
 
-/-- The directed gap from `U` to `V` vanishes exactly when `U` is contained in `V`. -/
+/-- The directed gap from {lean}`U` to {lean}`V` vanishes exactly when {lean}`U` is contained in
+{lean}`V`. -/
 @[simp]
 theorem directedProjectionGap_eq_zero_iff : directedProjectionGap U V = 0 ↔ U ≤ V := by
   rw [directedProjectionGap, norm_eq_zero, starProjection_comp_starProjection_eq_zero_iff,
@@ -194,7 +200,7 @@ theorem directedProjectionGap_eq_zero_iff : directedProjectionGap U V = 0 ↔ U 
 theorem directedProjectionGap_self : directedProjectionGap U U = 0 :=
   (directedProjectionGap_eq_zero_iff U U).2 le_rfl
 
-/-- The gap between `U` and `V` vanishes exactly when `U = V`. -/
+/-- The gap between {lean}`U` and {lean}`V` vanishes exactly when $`U = V`. -/
 @[simp]
 theorem projectionGap_eq_zero_iff : projectionGap U V = 0 ↔ U = V := by
   rw [projectionGap_eq_max, le_antisymm_iff (b := V)]
@@ -206,8 +212,9 @@ theorem projectionGap_eq_zero_iff : projectionGap U V = 0 ↔ U = V := by
   · rintro ⟨h₁, h₂⟩
     rw [h₁, h₂, max_self]
 
-/-- For `s ≥ 0`, the directed gap from `U` to `V` is at most `s` exactly when every vector of `U`
-has its component orthogonal to `V` bounded by `s` times its norm. -/
+/-- For $`s \ge 0`, the directed gap from {lean}`U` to {lean}`V` is at most {lean}`s` exactly when
+every vector of {lean}`U` has its component orthogonal to {lean}`V` bounded by {lean}`s` times its
+norm. -/
 theorem directedProjectionGap_le_iff {s : ℝ} (hs : 0 ≤ s) :
     directedProjectionGap U V ≤ s ↔ ∀ u ∈ U, ‖Vᗮ.starProjection u‖ ≤ s * ‖u‖ := by
   rw [directedProjectionGap, opNorm_le_iff hs]
@@ -216,9 +223,10 @@ theorem directedProjectionGap_le_iff {s : ℝ} (hs : 0 ≤ s) :
   · exact (h _ (U.starProjection_apply_mem x)).trans
       (mul_le_mul_of_nonneg_left (U.norm_starProjection_apply_le x) hs)
 
-/-- **The tangent form of the directed gap.** With `s` the directed gap from `U` to `V`, every
-vector `u` of `U` satisfies `√(1 - s²) ‖P_{Vᗮ} u‖ ≤ s ‖P_V u‖`: when `s < 1` and `P_V u ≠ 0`, the
-tangent of the angle between `u` and `V` is at most `s / √(1 - s²)`. -/
+/-- *The tangent form of the directed gap.* With $`s` the directed gap from {lean}`U` to {lean}`V`,
+every vector {lean}`u` of {lean}`U` satisfies $`\sqrt{1 - s^2} \|P_{V^\perp} u\| \le s \|P_V u\|`:
+when $`s < 1` and $`P_V u \ne 0`, the tangent of the angle between {lean}`u` and {lean}`V` is at
+most $`s / \sqrt{1 - s^2}`. -/
 theorem sqrt_one_sub_directedProjectionGap_sq_mul_norm_le {u : E} (hu : u ∈ U) :
     √(1 - directedProjectionGap U V ^ 2) * ‖Vᗮ.starProjection u‖ ≤
       directedProjectionGap U V * ‖V.starProjection u‖ := by
@@ -232,11 +240,11 @@ theorem sqrt_one_sub_directedProjectionGap_sq_mul_norm_le {u : E} (hu : u ∈ U)
   rw [mul_pow, mul_pow, Real.sq_sqrt (by nlinarith)]
   nlinarith [mul_self_le_mul_self (norm_nonneg _) hq]
 
-/-- **The directed gap as a tangent bound.** For `t ≥ 0`, the directed gap `s` from `U` to `V`
-satisfies `s c ≤ t √(1 - s²)` exactly when every vector `u` of `U` satisfies
-`c ‖P_{Vᗮ} u‖ ≤ t ‖P_V u‖`. For `c > 0` and `s < 1` both sides say that the tangent
-`s / √(1 - s²)` of the largest principal angle from `U` to `V` is at most `t / c`; for `c < 0`
-both sides hold. -/
+/-- *The directed gap as a tangent bound.* For $`t \ge 0`, the directed gap $`s` from {lean}`U` to
+{lean}`V` satisfies $`s c \le t \sqrt{1 - s^2}` exactly when every vector $`u` of {lean}`U`
+satisfies $`c \|P_{V^\perp} u\| \le t \|P_V u\|`. For $`c > 0` and $`s < 1` both sides say that the
+tangent $`s / \sqrt{1 - s^2}` of the largest principal angle from {lean}`U` to {lean}`V` is at most
+$`t / c`; for $`c < 0` both sides hold. -/
 theorem directedProjectionGap_mul_le_mul_sqrt_iff {c t : ℝ} (ht : 0 ≤ t) :
     directedProjectionGap U V * c ≤ t * √(1 - directedProjectionGap U V ^ 2) ↔
       ∀ u ∈ U, c * ‖Vᗮ.starProjection u‖ ≤ t * ‖V.starProjection u‖ := by
@@ -284,8 +292,8 @@ theorem directedProjectionGap_mul_le_mul_sqrt_iff {c t : ℝ} (ht : 0 ≤ t) :
     rw [mul_pow, mul_pow, hr]
     exact h2
 
-/-- If the directed gap `‖P_{Vᗮ} P_U‖` from `U` to `V` is less than `1`, then no nonzero vector of
-`U` is orthogonal to `V`. -/
+/-- If the directed gap $`\|P_{V^\perp} P_U\|` from {lean}`U` to {lean}`V` is less than $`1`, then
+no nonzero vector of {lean}`U` is orthogonal to {lean}`V`. -/
 theorem disjoint_orthogonal_of_directedProjectionGap_lt_one (h : directedProjectionGap U V < 1) :
     Disjoint U Vᗮ := by
   refine disjoint_def.2 fun x hxU hxV ↦ ?_
@@ -294,7 +302,7 @@ theorem disjoint_orthogonal_of_directedProjectionGap_lt_one (h : directedProject
   rw [starProjection_eq_self_iff.2 hxV] at hx
   exact norm_eq_zero.1 <| le_antisymm (by nlinarith [norm_nonneg x]) (norm_nonneg x)
 
-/-- Two subspaces at gap less than `1` have the same rank. In particular, the rank of the range of
+/-- Two subspaces at gap less than $`1` have the same rank. In particular, the rank of the range of
 an orthogonal projection is locally constant in the operator norm. -/
 theorem rank_eq_of_projectionGap_lt_one (h : projectionGap U V < 1) :
     Module.rank 𝕜 U = Module.rank 𝕜 V :=
@@ -304,14 +312,15 @@ theorem rank_eq_of_projectionGap_lt_one (h : projectionGap U V < 1) :
     (rank_le_of_disjoint_orthogonal V U <| disjoint_orthogonal_of_directedProjectionGap_lt_one V U
       ((directedProjectionGap_le_projectionGap V U).trans_lt (projectionGap_comm U V ▸ h)))
 
-/-- Two subspaces at gap less than `1` have the same `finrank`. Both sides are `0` when the
-subspaces are infinite-dimensional. -/
+/-- Two subspaces at gap less than $`1` have the same {name}`Module.finrank`. Both sides are $`0`
+when the subspaces are infinite-dimensional. -/
 theorem finrank_eq_of_projectionGap_lt_one (h : projectionGap U V < 1) :
     Module.finrank 𝕜 U = Module.finrank 𝕜 V :=
   congr_arg Cardinal.toNat (rank_eq_of_projectionGap_lt_one U V h)
 
-/-- For a finite-dimensional subspace `V` and a subspace `U` with `dim V ≤ dim U`, the directed gap
-from `V` to `U` is at most the directed gap from `U` to `V`: `‖P_{Uᗮ} P_V‖ ≤ ‖P_{Vᗮ} P_U‖`. -/
+/-- For a finite-dimensional subspace {lean}`V` and a subspace {lean}`U` with $`\dim V \le \dim U`,
+the directed gap from {lean}`V` to {lean}`U` is at most the directed gap from {lean}`U` to
+{lean}`V`: $`\|P_{U^\perp} P_V\| \le \|P_{V^\perp} P_U\|`. -/
 theorem directedProjectionGap_le_directedProjectionGap_of_finrank_le [FiniteDimensional 𝕜 V]
     (h : Module.finrank 𝕜 V ≤ Module.finrank 𝕜 U) :
     directedProjectionGap V U ≤ directedProjectionGap U V := by
@@ -328,18 +337,19 @@ theorem directedProjectionGap_le_directedProjectionGap_of_finrank_le [FiniteDime
   have : ‖Uᗮ.starProjection v‖ ^ 2 ≤ (s * ‖v‖) ^ 2 := by nlinarith
   exact (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).mp this
 
-/-- For finite-dimensional subspaces of equal dimension, the directed gap from `U` to `V` equals
-the directed gap from `V` to `U`: `‖P_{Vᗮ} P_U‖ = ‖P_{Uᗮ} P_V‖`. The ambient space is arbitrary.
-Without the dimension hypothesis this fails: for a line `U` inside a plane `V` the first gap is
-`0` and the second is `1`. -/
+/-- For finite-dimensional subspaces of equal dimension, the directed gap from {lean}`U` to
+{lean}`V` equals the directed gap from {lean}`V` to {lean}`U`:
+$`\|P_{V^\perp} P_U\| = \|P_{U^\perp} P_V\|`. The ambient space is arbitrary. Without the dimension
+hypothesis this fails: for a line {lean}`U` inside a plane {lean}`V` the first gap is $`0` and the
+second is $`1`. -/
 theorem directedProjectionGap_comm_of_finrank_eq [FiniteDimensional 𝕜 U]
     [FiniteDimensional 𝕜 V] (h : Module.finrank 𝕜 U = Module.finrank 𝕜 V) :
     directedProjectionGap U V = directedProjectionGap V U :=
   le_antisymm (directedProjectionGap_le_directedProjectionGap_of_finrank_le V U h.le)
     (directedProjectionGap_le_directedProjectionGap_of_finrank_le U V h.ge)
 
-/-- **The equal-rank sine identity**: for finite-dimensional subspaces of equal dimension, the
-gap is the directed gap, `‖P_U - P_V‖ = ‖P_{Vᗮ} P_U‖`. -/
+/-- *The equal-rank sine identity*: for finite-dimensional subspaces of equal dimension, the
+gap is the directed gap, $`\|P_U - P_V\| = \|P_{V^\perp} P_U\|`. -/
 theorem projectionGap_eq_directedProjectionGap_of_finrank_eq [FiniteDimensional 𝕜 U]
     [FiniteDimensional 𝕜 V] (h : Module.finrank 𝕜 U = Module.finrank 𝕜 V) :
     projectionGap U V = directedProjectionGap U V := by

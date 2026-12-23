@@ -19,59 +19,65 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convex projections: nonexpansiveness, nested projections and tail convex combinations
 
-Let `K : ℕ → Set E` be a decreasing sequence of convex subsets of a real inner product space `E`,
-and let `p n ∈ K n` minimize the distance `‖u - w‖` to a fixed point `u : E` over `w ∈ K n`. When
-the distances `‖u - p n‖` are bounded above, the parallelogram identity gives
-`‖p m - p n‖ ^ 2 ≤ 2 * (‖u - p n‖ ^ 2 - ‖u - p m‖ ^ 2)` for `m ≤ n`, so `p` is a Cauchy sequence.
+Let $`K : \mathbb{N} \to \operatorname{Set}(E)` be a decreasing sequence of convex subsets of a real
+inner product space $`E`, and let $`p n \in K n` minimize the distance $`\|u - w\|` to a fixed point
+$`u : E` over $`w \in K n`. When the distances $`\|u - p n\|` are bounded above, the parallelogram
+identity gives $`\|p(m) - p(n)\|^2 \le 2 (\|u - p(n)\|^2 - \|u - p(m)\|^2)` for $`m \le n`, so $`p`
+is a Cauchy sequence.
 
 In particular, in a complete real inner product space a decreasing sequence of nonempty closed
-convex sets, the first of which is bounded, has a common point: the points of least norm converge
-to it. This needs no weak topology. As a consequence, if a continuous linear map `J` out of such a
-space sends points of norm at most `R + ε` to within `ε` of `g`, for every `ε > 0`, then `g = J w`
-for some `w` of norm at most `R`: the sets of approximate preimages are nested, closed, convex and
-bounded. This realizes limits of approximations with controlled norms, for instance in a Sobolev
-space defined as a completion.
+convex sets, the first of which is bounded, has a common point: the points of least norm converge to
+it. This needs no weak topology. As a consequence, if a continuous linear map $`J` out of such a
+space sends points of norm at most $`R + \varepsilon` to within $`\varepsilon` of $`g`, for every
+$`\varepsilon > 0`, then $`g = J(w)` for some $`w` of norm at most $`R`: the sets of approximate
+preimages are nested, closed, convex and bounded. This realizes limits of approximations with
+controlled norms, for instance in a Sobolev space defined as a completion.
 
 Applying the nested-intersection result to the closed tail convex hulls
-`closure (convexHull ℝ (f '' Set.Ici n))`
-of a bounded sequence `f : ℕ → E` in a complete real inner product space yields a Hilbert-space form
-of Mazur's lemma without passing through the weak topology: there exists a sequence `w : ℕ → E` of
-finite tail convex combinations `w n ∈ convexHull ℝ (f '' Set.Ici n)` that converges in norm.
+$`\operatorname{closure}(\operatorname{convexHull}_{\mathbb{R}}(f(\operatorname{Ici}(n))))` of a
+bounded sequence $`f : \mathbb{N} \to E` in a complete real inner product space yields a
+Hilbert-space form of Mazur's lemma without passing through the weak topology: there exists a
+sequence $`w : \mathbb{N} \to E` of finite tail convex combinations
+$`w(n) \in \operatorname{convexHull}_{\mathbb{R}}(f(\operatorname{Ici}(n)))` that converges in norm.
 
-A point `p ∈ K` of a convex set is a nearest point of `K` to `x` exactly when it satisfies the
-variational inequality `⟪x - p, w - p⟫ ≤ 0` for every `w ∈ K` (Mathlib's
-`norm_eq_iInf_iff_real_inner_le_zero`). Two solutions of such variational inequalities are no
+A point $`p \in K` of a convex set is a nearest point of $`K` to $`x` exactly when it satisfies the
+variational inequality $`\langle x - p, w - p \rangle \le 0` for every $`w \in K` (Mathlib's
+{name}`norm_eq_iInf_iff_real_inner_le_zero`). Two solutions of such variational inequalities are no
 farther apart than the points they solve for, so the nearest point is unique and a nonempty
-complete convex set has a `1`-Lipschitz nearest-point map. Lipschitz maps do not increase
+complete convex set has a $`1`-Lipschitz nearest-point map. Lipschitz maps do not increase
 Hausdorff measures, so this map compares the boundary areas of nested convex sets.
 
 ## Main results
 
-* `TauCeti.norm_sub_le_norm_sub_of_inner_sub_le_zero`: solutions of variational inequalities are
-  nonexpansive.
-* `Convex.isMinOn_norm_sub_iff_real_inner_le_zero`: for convex `K` and `v ∈ K`, `v` is a nearest
-  point of `K` to `x` if and only if it satisfies the variational inequality.
-* `Convex.exists_lipschitzWith_one_forall_inner_le_zero`: a nonempty complete convex set has a
-  `1`-Lipschitz nearest-point map.
-* `TauCeti.cauchySeq_of_antitone_convex_norm_sub_le`: metric projections onto a decreasing sequence
-  of convex sets with bounded distances form a Cauchy sequence.
-* `TauCeti.exists_tendsto_of_antitone_isClosed_convex_norm_sub_le`: in a complete real inner product
-  space, those metric projections converge in norm to a point of `⋂ n, K n`.
-* `TauCeti.nonempty_iInter_of_antitone_isClosed_convex`: nested nonempty closed convex sets, the
-  first of which is bounded, have a common point.
-* `ContinuousLinearMap.exists_norm_le_apply_eq_of_forall`: approximate preimages with norms at most
-  `R + ε` for every `ε > 0` give an exact preimage of norm at most `R`.
-* `TauCeti.exists_tendsto_mem_convexHull_image_Ici`: every bounded sequence in a complete real inner
-  product space admits a norm-convergent sequence of finite tail convex combinations.
-* `TauCeti.exists_tendsto_sum_smul_of_isBounded_range`: explicit-coefficient form giving finite sets
-  `s n : Finset ℕ` and nonnegative weights `w n` summing to `1` such that
-  `∑ i ∈ s n, w n i • f (n + i)` converges in norm.
-* `TauCeti.exists_mem_forall_norm_le_of_isComplete_convex`: over any `RCLike` field, a nonempty
-  complete convex set has an element of least norm.
+* {forward}`TauCeti.norm_sub_le_norm_sub_of_inner_sub_le_zero`: solutions of variational
+  inequalities are nonexpansive.
+* {forward}`Convex.isMinOn_norm_sub_iff_real_inner_le_zero`: for convex $`K` and $`v \in K`, $`v` is
+  a nearest point of $`K` to $`x` if and only if it satisfies the variational inequality.
+* {forward}`Convex.exists_lipschitzWith_one_forall_inner_le_zero`: a nonempty complete convex set
+  has a $`1`-Lipschitz nearest-point map.
+* {forward}`TauCeti.cauchySeq_of_antitone_convex_norm_sub_le`: metric projections onto a decreasing
+  sequence of convex sets with bounded distances form a Cauchy sequence.
+* {forward}`TauCeti.exists_tendsto_of_antitone_isClosed_convex_norm_sub_le`: in a complete real
+  inner product space, those metric projections converge in norm to a point of $`\bigcap n, K n`.
+* {forward}`TauCeti.nonempty_iInter_of_antitone_isClosed_convex`: nested nonempty closed convex
+  sets, the first of which is bounded, have a common point.
+* {forward}`ContinuousLinearMap.exists_norm_le_apply_eq_of_forall`: approximate preimages with norms
+  at most $`R + \varepsilon` for every $`\varepsilon > 0` give an exact preimage of norm at most
+  $`R`.
+* {forward}`TauCeti.exists_tendsto_mem_convexHull_image_Ici`: every bounded sequence in a complete
+  real inner product space admits a norm-convergent sequence of finite tail convex combinations.
+* {forward}`TauCeti.exists_tendsto_sum_smul_of_isBounded_range`: explicit-coefficient form giving
+  finite sets $`s(n) : \operatorname{Finset}(\mathbb{N})` and nonnegative weights $`w(n)` summing to
+  $`1` such that $`\sum_{i \in s(n)} w(n, i) \cdot f(n + i)` converges in norm.
+* {forward}`TauCeti.exists_mem_forall_norm_le_of_isComplete_convex`: over any {name}`RCLike` field,
+  a nonempty complete convex set has an element of least norm.
 -/
 
 public section
@@ -85,9 +91,10 @@ section InnerProduct
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- **Solutions of variational inequalities are nonexpansive.** If `p` and `p'` satisfy the
-variational inequalities `⟪x - p, p' - p⟫ ≤ 0` and `⟪x' - p', p - p'⟫ ≤ 0`, as nearest points
-`p` of a convex set to `x` and `p'` to `x'` do, then `‖p - p'‖ ≤ ‖x - x'‖`. -/
+/-- *Solutions of variational inequalities are nonexpansive.* If {lean}`p` and {lean}`p'` satisfy
+the variational inequalities {lean}`⟪x - p, p' - p⟫ ≤ 0` and {lean}`⟪x' - p', p - p'⟫ ≤ 0`, as
+nearest points {lean}`p` of a convex set to {lean}`x` and {lean}`p'` to {lean}`x'` do, then
+$`\|p - p'\| \le \|x - x'\|`. -/
 theorem norm_sub_le_norm_sub_of_inner_sub_le_zero {x x' p p' : E} (h : ⟪x - p, p' - p⟫ ≤ 0)
     (h' : ⟪x' - p', p - p'⟫ ≤ 0) : ‖p - p'‖ ≤ ‖x - x'‖ := by
   have hxx : x - x' = (x - p) - (x' - p') + (p - p') := by abel
@@ -97,9 +104,10 @@ theorem norm_sub_le_norm_sub_of_inner_sub_le_zero {x x' p p' : E} (h : ⟪x - p,
     linarith
   nlinarith [real_inner_le_norm (x - x') (p - p'), norm_nonneg (p - p'), norm_nonneg (x - x')]
 
-/-- **Nearest points of a convex set by the variational inequality.** For a convex set `K` in a
-real inner product space and `v ∈ K`, `v` is a nearest point of `K` to `x` if and only if
-`⟪x - v, w - v⟫ ≤ 0` for every `w ∈ K`. Neither completeness nor closedness is needed. -/
+/-- *Nearest points of a convex set by the variational inequality.* For a convex set {lean}`K` in a
+real inner product space and $`v \in K`, {lean}`v` is a nearest point of {lean}`K` to {lean}`x` if
+and only if $`\langle x - v, w - v \rangle \le 0` for every $`w \in K`. Neither completeness nor
+closedness is needed. -/
 theorem _root_.Convex.isMinOn_norm_sub_iff_real_inner_le_zero {K : Set E} (hK : Convex ℝ K)
     {x v : E} (hv : v ∈ K) :
     IsMinOn (fun c ↦ ‖x - c‖) K v ↔ ∀ w ∈ K, ⟪x - v, w - v⟫ ≤ 0 := by
@@ -110,10 +118,11 @@ theorem _root_.Convex.isMinOn_norm_sub_iff_real_inner_le_zero {K : Set E} (hK : 
   exact ⟨fun h ↦ le_antisymm (le_ciInf fun w ↦ h w w.property) (ciInf_le hbdd ⟨v, hv⟩),
     fun h w hw ↦ h ▸ ciInf_le hbdd ⟨w, hw⟩⟩
 
-/-- **The nearest-point map of a convex set is `1`-Lipschitz.** A nonempty complete convex set
-`K` in a real inner product space admits a `1`-Lipschitz map `P` sending each point `x` to a point
-`P x ∈ K` satisfying the variational inequality `⟪x - P x, w - P x⟫ ≤ 0` for every `w ∈ K`, so
-that `P x` is the nearest point of `K` to `x`. -/
+/-- *The nearest-point map of a convex set is $`1`-Lipschitz.* A nonempty complete convex set
+{lean}`K` in a real inner product space admits a $`1`-Lipschitz map $`P` sending each point $`x` to
+a point $`P x \in K` satisfying the variational inequality
+$`\langle x - P(x), w - P(x) \rangle \le 0` for every $`w \in K`, so that $`P(x)` is the nearest
+point of {lean}`K` to $`x`. -/
 theorem _root_.Convex.exists_lipschitzWith_one_forall_inner_le_zero {K : Set E}
     (hK : Convex ℝ K) (hKc : IsComplete K) (hne : K.Nonempty) :
     ∃ P : E → E, LipschitzWith 1 P ∧ ∀ x, P x ∈ K ∧ ∀ w ∈ K, ⟪x - P x, w - P x⟫ ≤ 0 := by
@@ -124,9 +133,9 @@ theorem _root_.Convex.exists_lipschitzWith_one_forall_inner_le_zero {K : Set E}
   simpa [dist_eq_norm] using
     norm_sub_le_norm_sub_of_inner_sub_le_zero (hvar x _ (hPK y)) (hvar y _ (hPK x))
 
-/-- Let `K : ℕ → Set E` be a decreasing sequence of convex sets in a real inner product space, and
-suppose `p n ∈ K n` minimizes `‖u - w‖` over `w ∈ K n`. If the minimal distances `‖u - p n‖` are
-bounded above, then `p` is a Cauchy sequence. -/
+/-- Let {lean}`K : ℕ → Set E` be a decreasing sequence of convex sets in a real inner product space,
+and suppose $`p n \in K n` minimizes $`\|u - w\|` over $`w \in K n`. If the minimal distances
+$`\|u - p n\|` are bounded above, then {lean}`p` is a Cauchy sequence. -/
 theorem cauchySeq_of_antitone_convex_norm_sub_le {K : ℕ → Set E} (hanti : Antitone K)
     (hconv : ∀ n, Convex ℝ (K n)) {u : E} {p : ℕ → E} (hp_mem : ∀ n, p n ∈ K n)
     (hp_min : ∀ n, ∀ w ∈ K n, ‖u - p n‖ ≤ ‖u - w‖)
@@ -185,7 +194,8 @@ section Complete
 variable [CompleteSpace E]
 
 /-- In a complete real inner product space, metric projections onto a decreasing sequence of closed
-convex sets with bounded distances converge in norm to a point of the intersection `⋂ n, K n`. -/
+convex sets with bounded distances converge in norm to a point of the intersection {lean}`⋂ n, K n`.
+-/
 theorem exists_tendsto_of_antitone_isClosed_convex_norm_sub_le {K : ℕ → Set E}
     (hanti : Antitone K) (hclosed : ∀ n, IsClosed (K n)) (hconv : ∀ n, Convex ℝ (K n)) {u : E}
     {p : ℕ → E} (hp_mem : ∀ n, p n ∈ K n)
@@ -198,7 +208,7 @@ theorem exists_tendsto_of_antitone_isClosed_convex_norm_sub_le {K : ℕ → Set 
   exact (hclosed n).mem_of_tendsto hv
     ((eventually_ge_atTop n).mono fun m hm ↦ hanti hm (hp_mem m))
 
-/-- **Nested closed convex sets in a Hilbert space meet.** In a complete real inner product space,
+/-- *Nested closed convex sets in a Hilbert space meet.* In a complete real inner product space,
 a decreasing sequence of nonempty closed convex sets, the first of which is bounded, has nonempty
 intersection. -/
 theorem nonempty_iInter_of_antitone_isClosed_convex {K : ℕ → Set E} (hanti : Antitone K)
@@ -216,9 +226,10 @@ theorem nonempty_iInter_of_antitone_isClosed_convex {K : ℕ → Set E} (hanti :
   exact ⟨v, hv⟩
 
 open Metric in
-/-- **Exact preimages from approximate ones.** Let `J : E →L[ℝ] F` be a continuous linear map out
-of a complete real inner product space. If for every `ε > 0` some point of norm at most `R + ε` is
-sent within `ε` of `g`, then `g = J w` for some `w` of norm at most `R`. -/
+/-- *Exact preimages from approximate ones.* Let {lean}`J : E →L[ℝ] F` be a continuous linear map
+out of a complete real inner product space. If for every $`\varepsilon > 0` some point of norm at
+most $`R + \varepsilon` is sent within $`\varepsilon` of {lean}`g`, then $`g = J(w)` for some $`w`
+of norm at most {lean}`R`. -/
 theorem _root_.ContinuousLinearMap.exists_norm_le_apply_eq_of_forall {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] (J : E →L[ℝ] F) {g : F} {R : ℝ}
     (h : ∀ ε > 0, ∃ v, ‖v‖ ≤ R + ε ∧ ‖J v - g‖ ≤ ε) : ∃ w, ‖w‖ ≤ R ∧ J w = g := by
@@ -250,10 +261,11 @@ theorem _root_.ContinuousLinearMap.exists_norm_le_apply_eq_of_forall {F : Type*}
     rw [mem_preimage, mem_closedBall, dist_eq_norm] at h2
     linarith
 
-/-- **Norm-convergent tail convex combinations in a Hilbert space.** Every bounded sequence
-`f : ℕ → E` in a complete real inner product space admits a vector `v : E` and a sequence
-`w : ℕ → E` of finite convex combinations `w n ∈ convexHull ℝ (f '' Set.Ici n)` such that `w`
-converges to `v` in norm. -/
+/-- *Norm-convergent tail convex combinations in a Hilbert space.* Every bounded sequence
+$`f : \mathbb{N} \to E` in a complete real inner product space admits a vector $`v : E` and a
+sequence $`w : \mathbb{N} \to E` of finite convex combinations
+$`w(n) \in \operatorname{convexHull}_{\mathbb{R}}(f(\operatorname{Ici}(n)))` such that $`w`
+converges to $`v` in norm. -/
 theorem exists_tendsto_mem_convexHull_image_Ici {f : ℕ → E}
     (hbdd : Bornology.IsBounded (range f)) :
     ∃ (v : E) (w : ℕ → E), (∀ n, w n ∈ convexHull ℝ (f '' Ici n)) ∧
@@ -277,10 +289,12 @@ theorem exists_tendsto_mem_convexHull_image_Ici {f : ℕ → E}
     (fun n ↦ (dist_comm (w n) v).trans_le (hw_dist n).le)
     tendsto_one_div_add_atTop_nhds_zero_nat
 
-/-- **Explicit norm-convergent tail convex combinations in a Hilbert space.** Every bounded
-sequence `f : ℕ → E` in a complete real inner product space admits a vector `v : E`, finite index
-sets `s : ℕ → Finset ℕ`, and weights `w : ℕ → ℕ → ℝ` with `∀ i ∈ s n, 0 ≤ w n i` and
-`∑ i ∈ s n, w n i = 1` such that `∑ i ∈ s n, w n i • f (n + i)` converges to `v` in norm. -/
+/-- *Explicit norm-convergent tail convex combinations in a Hilbert space.* Every bounded sequence
+$`f : \mathbb{N} \to E` in a complete real inner product space admits a vector $`v : E`, finite
+index sets $`s : \mathbb{N} \to \operatorname{Finset}(\mathbb{N})`, and weights
+$`w : \mathbb{N} \to \mathbb{N} \to \mathbb{R}` with $`\forall i \in s(n),\ 0 \le w(n, i)` and
+$`\sum_{i \in s(n)} w(n, i) = 1` such that $`\sum_{i \in s(n)} w(n, i) \cdot f(n + i)` converges to
+$`v` in norm. -/
 theorem exists_tendsto_sum_smul_of_isBounded_range {f : ℕ → E}
     (hbdd : Bornology.IsBounded (range f)) :
     ∃ (v : E) (s : ℕ → Finset ℕ) (w : ℕ → ℕ → ℝ),
@@ -308,10 +322,10 @@ section RCLike
 
 open scoped InnerProductSpace
 
-/-- **Minimal-norm element of a complete convex set.** In an inner product space over an `RCLike`
-field `𝕜`, a nonempty complete set which is convex for a real scalar action compatible with that
-of `𝕜` has an element of least norm. The field `𝕜` is explicit, since only the instances on `E`
-mention it. -/
+/-- *Minimal-norm element of a complete convex set.* In an inner product space over an
+{name}`RCLike` field {lean}`𝕜`, a nonempty complete set which is convex for a real scalar action
+compatible with that of {lean}`𝕜` has an element of least norm. The field {lean}`𝕜` is explicit,
+since only the instances on {lean}`E` mention it. -/
 theorem exists_mem_forall_norm_le_of_isComplete_convex (𝕜 : Type*) {E : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E]
     {C : Set E} (hne : C.Nonempty)

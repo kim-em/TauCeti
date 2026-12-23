@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The strict Cauchy–Schwarz inequality
 
-In an inner product space over `ℝ` or `ℂ`, the Cauchy–Schwarz inequality `‖⟪a, b⟫‖ ≤ ‖a‖ ‖b‖` is
-strict exactly when `a` is nonzero and `b` is not a multiple of `a`
-(`TauCeti.norm_inner_lt_norm_iff`; for real inner products in terms of the absolute value,
-`TauCeti.abs_real_inner_lt_norm_iff`).
+In an inner product space over $`\mathbb{R}` or $`\mathbb{C}`, the Cauchy–Schwarz inequality
+$`\|\langle a, b\rangle\| \le \|a\| \, \|b\|` is strict exactly when $`a` is nonzero and $`b` is not
+a multiple of $`a` ({forward}`TauCeti.norm_inner_lt_norm_iff`; for real inner products in terms of
+the absolute value, {forward}`TauCeti.abs_real_inner_lt_norm_iff`).
 -/
 
 public section
@@ -26,8 +29,8 @@ section RCLike
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] {a b : E}
 
-/-- **Strict Cauchy–Schwarz.** `‖⟪a, b⟫‖ < ‖a‖ ‖b‖` exactly when `a` is nonzero and `b` is not a
-multiple of `a`. -/
+/-- *Strict Cauchy–Schwarz.* $`\|\langle a, b\rangle\| < \|a\| \, \|b\|` exactly when {lean}`a` is
+nonzero and {lean}`b` is not a multiple of {lean}`a`. -/
 theorem norm_inner_lt_norm_iff :
     ‖inner 𝕜 a b‖ < ‖a‖ * ‖b‖ ↔ a ≠ 0 ∧ ∀ c : 𝕜, b ≠ c • a := by
   have h : ‖inner 𝕜 a b‖ = ‖a‖ * ‖b‖ ↔ a = 0 ∨ ∃ c : 𝕜, b = c • a :=
@@ -38,8 +41,8 @@ end RCLike
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {a b : E}
 
-/-- **Strict Cauchy–Schwarz** for a real inner product: `|⟪a, b⟫| < ‖a‖ ‖b‖` exactly when `a` is
-nonzero and `b` is not a multiple of `a`. -/
+/-- *Strict Cauchy–Schwarz* for a real inner product: {lean}`|⟪a, b⟫| < ‖a‖ * ‖b‖` exactly when
+{lean}`a` is nonzero and {lean}`b` is not a multiple of {lean}`a`. -/
 theorem abs_real_inner_lt_norm_iff :
     |⟪a, b⟫| < ‖a‖ * ‖b‖ ↔ a ≠ 0 ∧ ∀ c : ℝ, b ≠ c • a := by
   rw [← Real.norm_eq_abs, norm_inner_lt_norm_iff]

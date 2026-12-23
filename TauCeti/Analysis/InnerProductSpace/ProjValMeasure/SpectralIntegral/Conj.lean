@@ -8,23 +8,28 @@ module
 public import TauCeti.Analysis.InnerProductSpace.ProjValMeasure.Conj
 public import TauCeti.Analysis.InnerProductSpace.ProjValMeasure.SpectralIntegral
 public import TauCeti.LinearAlgebra.LinearPMap.Conj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitary conjugation of unbounded spectral integrals
 
-For a measurable symbol `f`, unitary transport of a normalized PVM preserves its maximal
+For a measurable symbol $`f`, unitary transport of a normalized PVM preserves its maximal
 second-moment domain and transports the entire partial operator. The domain follows from
 the transported diagonal measures; the action follows by transporting each bounded truncation
 and taking its strong limit. No separability or self-adjointness of the symbol is needed.
 
 ## Main declarations
 
-* `mem_spectralIntegral_conj_domain_iff`: the transported maximal domain.
-* `spectralIntegral_conj`: equality of the entire partial spectral integral with its conjugate.
+* {forward (full := TauCeti.ProjValMeasure.mem_spectralIntegral_conj_domain_iff)}`mem_spectralIntegral_conj_domain_iff`:
+  the transported maximal domain.
+* {forward (full := TauCeti.ProjValMeasure.spectralIntegral_conj)}`spectralIntegral_conj`: equality
+  of the entire partial spectral integral with its conjugate.
 
 ## References
 
-* G. Teschl, *Mathematical Methods in Quantum Mechanics*, AMS, 2009, Section 3.1,
+* G. Teschl, _Mathematical Methods in Quantum Mechanics_, AMS, 2009, Section 3.1,
   equations (3.25)–(3.30), for spectral-integral domains and unitary equivalence.
 -/
 

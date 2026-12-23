@@ -8,19 +8,24 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Polar.Bounded
 public import TauCeti.Analysis.InnerProductSpace.Positive.FunctionalCalculus
 import TauCeti.Analysis.InnerProductSpace.Adjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth dependence of the modulus and the polar factor
 
-Let `T : V →L[𝕜] W` be an operator from a finite-dimensional inner product space to a Hilbert
-space over `RCLike 𝕜`. Its modulus `|T| = √(T† T)` is invertible exactly when `T` is injective
-(`ContinuousLinearMap.isUnit_modulus_iff_injective`), and then its polar factor is
-`U = T |T|⁻¹`. On the injective operators both depend smoothly on `T`, as functions of the
-underlying real vector space of operators: `T ↦ T† T` is real-quadratic, the square root is
-smooth on the strictly positive operators (`ContinuousLinearMap.contDiffOn_sqrt`), and inversion
-is smooth on the invertible operators. Smoothness is only real, because over `ℂ` the adjoint is
-conjugate-linear; the spaces carry a real structure compatible with the `𝕜`-action, as they do
-automatically for `𝕜 = ℝ` and `𝕜 = ℂ`.
+Let $`T \colon V \to W` (a continuous $`\mathbb{k}`-linear map) be an operator from a
+finite-dimensional inner product space to a Hilbert space over {forward_lean}`RCLike 𝕜`. Its modulus
+$`|T| = \sqrt{T^\dagger T}` is invertible exactly when $`T` is injective
+({name}`ContinuousLinearMap.isUnit_modulus_iff_injective`), and then its polar factor is
+$`U = T\,|T|^{-1}`. On the injective operators both depend smoothly on $`T`, as functions of the
+underlying real vector space of operators: $`T \mapsto T^\dagger T` is real-quadratic, the square
+root is smooth on the strictly positive operators ({name}`ContinuousLinearMap.contDiffOn_sqrt`), and
+inversion is smooth on the invertible operators. Smoothness is only real, because over $`\mathbb{C}`
+the adjoint is conjugate-linear; the spaces carry a real structure compatible with the
+$`\mathbb{k}`-action, as they do automatically for $`\mathbb{k} = \mathbb{R}` and
+$`\mathbb{k} = \mathbb{C}`.
 
 This is what makes the polar factor usable fibrewise: an operator-valued map that is smooth and
 injective at every point has a smooth polar factor, for instance the unitary part of an elliptic
@@ -28,11 +33,12 @@ principal symbol.
 
 ## Main results
 
-* `ContinuousLinearMap.contDiffOn_modulus`: the modulus is smooth on the injective operators.
-* `ContinuousLinearMap.contDiffOn_polarFactor`: the polar factor is smooth on the injective
+* {forward}`ContinuousLinearMap.contDiffOn_modulus`: the modulus is smooth on the injective
   operators.
-* `ContinuousLinearMap.contDiffOn_rpow_comp_polarFactor_comp_rpow`: the polar factor read in
-  frames whose Gram operators vary smoothly is smooth.
+* {forward}`ContinuousLinearMap.contDiffOn_polarFactor`: the polar factor is smooth on the injective
+  operators.
+* {forward}`ContinuousLinearMap.contDiffOn_rpow_comp_polarFactor_comp_rpow`: the polar factor read
+  in frames whose Gram operators vary smoothly is smooth.
 -/
 
 public section
@@ -48,7 +54,7 @@ variable {𝕜 V W : Type*} [RCLike 𝕜] [NormedAddCommGroup V] [InnerProductSp
   [NormedAddCommGroup W] [InnerProductSpace 𝕜 W] [NormedSpace ℝ W] [IsScalarTower ℝ 𝕜 W]
   [CompleteSpace W]
 
-/-- The modulus `T ↦ |T| = √(T† T)` is smooth on the injective operators out of a
+/-- The modulus $`T \mapsto |T| = \sqrt{T^\dagger T}` is smooth on the injective operators out of a
 finite-dimensional inner product space. -/
 theorem contDiffOn_modulus {n : ℕ∞ω} :
     ContDiffOn ℝ n (modulus : (V →L[𝕜] W) → V →L[𝕜] V) {T | Function.Injective T} := by
@@ -63,7 +69,7 @@ theorem contDiffOn_modulus {n : ℕ∞ω} :
   exact IsStrictlyPositive.iff_of_unital.2 ⟨nonneg_iff_isPositive.2 T.isPositive_adjoint_comp_self,
     (isUnit_adjoint_comp_self_iff T).2 hT⟩
 
-/-- The polar factor `T ↦ T |T|⁻¹` is smooth on the injective operators out of a
+/-- The polar factor $`T \mapsto T\,|T|^{-1}` is smooth on the injective operators out of a
 finite-dimensional inner product space. -/
 theorem contDiffOn_polarFactor {n : ℕ∞ω} :
     ContDiffOn ℝ n (polarFactor : (V →L[𝕜] W) → V →L[𝕜] W) {T | Function.Injective T} := by
@@ -82,13 +88,15 @@ variable {X V W : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCo
   [InnerProductSpace ℂ V] [FiniteDimensional ℂ V] [CompleteSpace V] [NormedAddCommGroup W]
   [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] [CompleteSpace W]
 
-/-- **The polar factor read in smoothly varying frames.** For smooth families `K`, `K'` of
-strictly positive operators on `V` and `W` and a smooth family `B` of operators `V → W` with
-`H = K' ^ (1/2) B K ^ (-1/2)` injective, the family `K' ^ (-1/2) U(H) K ^ (1/2)` is smooth: the
-real powers are smooth on the strictly positive operators (`ContinuousLinearMap.contDiffOn_rpow`)
-and the polar factor on the injective ones (`ContinuousLinearMap.contDiffOn_polarFactor`). When
-`K`, `K'` are the Gram operators of frames, this is the matrix of the polar factor in those frames
-(`ContinuousLinearEquiv.comp_polarFactor_comp_symm`). -/
+/-- *The polar factor read in smoothly varying frames.* For smooth families {lean}`K`, {lean}`K'` of
+strictly positive operators on {lean}`V` and {lean}`W` and a smooth family {lean}`B` of operators
+$`V \to W` with $`H = K'^{1/2} B K^{-1/2}` injective, the family $`K'^{-1/2} U(H) K^{1/2}` is
+smooth: the real powers are smooth on the strictly positive operators
+({name}`ContinuousLinearMap.contDiffOn_rpow`) and the polar factor on the injective ones
+({name}`ContinuousLinearMap.contDiffOn_polarFactor`). When {lean}`K`, {lean}`K'` are the Gram
+operators of frames, this is the matrix of the polar factor in those frames
+({name (scope := "TauCeti.Analysis.InnerProductSpace.Positive.Similarity")}`ContinuousLinearEquiv.comp_polarFactor_comp_symm`).
+-/
 theorem contDiffOn_rpow_comp_polarFactor_comp_rpow {n : ℕ∞ω} {S : Set X} {K : X → V →L[ℂ] V}
     {K' : X → W →L[ℂ] W} {B : X → V →L[ℂ] W} (hK : ContDiffOn ℝ n K S)
     (hK' : ContDiffOn ℝ n K' S) (hB : ContDiffOn ℝ n B S)

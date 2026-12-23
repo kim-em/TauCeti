@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.SingularValues
 
+set_option doc.verso true
+
 /-!
 # Lower bounds for the adjoint on the range
 

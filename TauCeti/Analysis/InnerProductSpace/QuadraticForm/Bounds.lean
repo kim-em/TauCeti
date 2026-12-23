@@ -8,6 +8,9 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Complexification
 public import Mathlib.Analysis.InnerProductSpace.Positive
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.RealAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic-form bounds on subspaces
@@ -16,30 +19,32 @@ Scalar-generic lower and upper bounds for the real part of the quadratic form
 of a bounded operator, restricted to a subspace.  These predicates are useful
 well beyond Davis--Kahan perturbation theory.
 
-The predicates, their monotonicity and the form of a real scalar operator only need a
-seminormed inner product space; the comparison with Mathlib's `IsPositive` uses the normed
-setting in which that predicate is defined.
+The predicates, their monotonicity and the form of a real scalar operator only need a seminormed
+inner product space; the comparison with Mathlib's
+{name (full := ContinuousLinearMap.IsPositive)}`IsPositive` uses the normed setting in which that
+predicate is defined.
 
 The form is homogeneous of degree two under real scalars
-(`ContinuousLinearMap.re_inner_apply_real_smul`), and a lower bound on the unit sphere extends to
-the whole space (`ContinuousLinearMap.mul_norm_sq_le_re_inner_of_forall_mem_sphere`).
+({forward}`ContinuousLinearMap.re_inner_apply_real_smul`), and a lower bound on the unit sphere
+extends to the whole space
+({forward}`ContinuousLinearMap.mul_norm_sq_le_re_inner_of_forall_mem_sphere`).
 
 A single-vector perturbation estimate complements them: the form stays nonnegative at a vector
 close, relative to its norm, to one at which it is coercive
-(`ContinuousLinearMap.re_inner_apply_nonneg_of_norm_sub_le`).
+({forward}`ContinuousLinearMap.re_inner_apply_nonneg_of_norm_sub_le`).
 
 ## Provenance
 
 * Original repository: Davis--Kahan/DKPS formalization (Kitware, Inc.).
-* Original module: `ForMathlib/Analysis/InnerProductSpace/QuadraticFormBounds.lean`
-  in the DKPS formalization at commit `df036cd`.
+* Original module: ForMathlib/Analysis/InnerProductSpace/QuadraticFormBounds.lean
+  in the DKPS formalization at commit df036cd.
 * Authors: Jon Crall and GPT 5.6 High; Copyright (c) 2026 Kitware, Inc.;
   released under Apache 2.0.
 -/
 
 /-!
 The Hilbert complexification form-bound equivalences are adapted from DKPS
-`DavisKahan/SpectralTheory/Complexification/FormTransport.lean`
+DavisKahan/SpectralTheory/Complexification/FormTransport.lean
 (Jon Crall and Claude Opus 5; Kitware 2026, Apache-2.0).
 -/
 
@@ -50,7 +55,7 @@ open scoped InnerProductSpace
 
 variable {𝕜 E : Type*} [RCLike 𝕜]
 
-/-! Form-bound predicates extend the `ContinuousLinearMap` API and support
+/-! Form-bound predicates extend the {name}`ContinuousLinearMap` API and support
 dot notation on bounded operators. -/
 namespace ContinuousLinearMap
 
@@ -79,8 +84,8 @@ theorem upperFormBoundOn_iff (A : E →L[𝕜] E) (U : Submodule 𝕜 E) (c : �
 /-! ### Basic theory
 
 The two ways a form bound weakens -- in the constant and in the subspace -- and the
-identification of the degenerate case with Mathlib's `IsPositive`.  A consumer holding a
-bound on `U` at constant `c` and needing one on a subspace of `U`, or at a worse constant,
+identification of the degenerate case with Mathlib's {name}`IsPositive`.  A consumer holding a
+bound on $`U` at constant $`c` and needing one on a subspace of $`U`, or at a worse constant,
 should not have to reprove it from the definition. -/
 
 /-- A lower form bound weakens as the constant decreases. -/
@@ -109,8 +114,8 @@ theorem UpperFormBoundOn.mono_subspace {A : E →L[𝕜] E} {U U' : Submodule �
   (upperFormBoundOn_iff A U' c).2 fun x hx =>
     (upperFormBoundOn_iff A U c).1 h x (hU hx)
 
-/-- The quadratic form `re ⟪A x, x⟫` is homogeneous of degree two under real scalars:
-`re ⟪A (r • x), r • x⟫ = r ^ 2 re ⟪A x, x⟫`. -/
+/-- The quadratic form {lean}`RCLike.re ⟪A x, x⟫_𝕜` is homogeneous of degree two under real scalars:
+{lean}`RCLike.re ⟪A (r • x), r • x⟫_𝕜 = r ^ 2 * RCLike.re ⟪A x, x⟫_𝕜`. -/
 theorem re_inner_apply_real_smul [Module ℝ E] [IsScalarTower ℝ 𝕜 E] (A : E →L[𝕜] E) (r : ℝ)
     (x : E) : RCLike.re ⟪A (r • x), r • x⟫_𝕜 = r ^ 2 * RCLike.re ⟪A x, x⟫_𝕜 := by
   rw [RCLike.real_smul_eq_coe_smul (K := 𝕜), ← reApplyInnerSelf_apply, reApplyInnerSelf_smul,
@@ -128,8 +133,9 @@ theorem IsPositive.lowerFormBoundOn_top {A : E →L[𝕜] E} (hA : A.IsPositive)
   (lowerFormBoundOn_iff A ⊤ 0).2 fun x _ => by
     simpa [ContinuousLinearMap.reApplyInnerSelf] using hA.2 x
 
-/-- The converse: symmetry plus the zero lower bound on `⊤` is positivity.  Together with
-`IsPositive.lowerFormBoundOn_top` this pins `LowerFormBoundOn _ ⊤ 0` as a generalization of
+/-- The converse: symmetry plus the zero lower bound on {lean}`(⊤ : Submodule 𝕜 E)` is positivity.
+Together with {name}`IsPositive.lowerFormBoundOn_top` this pins
+{lean}`fun A : E →L[𝕜] E => A.LowerFormBoundOn ⊤ 0` as a generalization of
 Mathlib's predicate rather than a competitor to it. -/
 theorem isPositive_of_lowerFormBoundOn_top {A : E →L[𝕜] E} (hsym : A.IsSymmetric)
     (h : A.LowerFormBoundOn ⊤ 0) : A.IsPositive :=
@@ -137,8 +143,8 @@ theorem isPositive_of_lowerFormBoundOn_top {A : E →L[𝕜] E} (hsym : A.IsSymm
     simpa [ContinuousLinearMap.reApplyInnerSelf] using
       (lowerFormBoundOn_iff A ⊤ 0).1 h x Submodule.mem_top⟩
 
-/-- A lower bound `c ≤ re ⟪A x, x⟫` on the unit sphere extends to the whole space: the form is
-quadratic, so `c ‖x‖ ^ 2 ≤ re ⟪A x, x⟫` for every `x`. -/
+/-- A lower bound {lean}`c ≤ RCLike.re ⟪A x, x⟫_𝕜` on the unit sphere extends to the whole space:
+the form is quadratic, so {lean}`c * ‖x‖ ^ 2 ≤ RCLike.re ⟪A x, x⟫_𝕜` for every {lean}`x`. -/
 theorem mul_norm_sq_le_re_inner_of_forall_mem_sphere (A : E →L[𝕜] E) {c : ℝ}
     (h : ∀ x ∈ Metric.sphere (0 : E) 1, c ≤ RCLike.re ⟪A x, x⟫_𝕜) (x : E) :
     c * ‖x‖ ^ 2 ≤ RCLike.re ⟪A x, x⟫_𝕜 := by
@@ -171,9 +177,10 @@ section Perturbation
 
 variable [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- The form `re ⟪B v, v⟫` stays nonnegative under a small relative perturbation of a vector `u`
-on which it is coercive: if `c ‖u‖ ^ 2 ≤ re ⟪B u, u⟫` and `‖u - v‖ ≤ δ ‖v‖` with `δ ≤ 1 / 2` and
-`‖B‖ δ ≤ c / 12`, then `0 ≤ re ⟪B v, v⟫`. -/
+/-- The form {lean}`RCLike.re ⟪B v, v⟫_𝕜` stays nonnegative under a small relative perturbation of a
+vector {lean}`u` on which it is coercive: if {lean}`c * ‖u‖ ^ 2 ≤ RCLike.re ⟪B u, u⟫_𝕜` and
+$`\|u - v\| \le \delta \|v\|` with $`\delta \le 1 / 2` and $`\|B\| \delta \le c / 12`, then
+{lean}`0 ≤ RCLike.re ⟪B v, v⟫_𝕜`. -/
 theorem re_inner_apply_nonneg_of_norm_sub_le {B : E →L[𝕜] E} {c δ : ℝ} (hc : 0 ≤ c)
     (hδ : 0 ≤ δ) (hδ₁ : δ ≤ 1 / 2) (hδ₂ : ‖B‖ * δ ≤ c / 12) {u v : E}
     (hu : c * ‖u‖ ^ 2 ≤ RCLike.re ⟪B u, u⟫_𝕜) (huv : ‖u - v‖ ≤ δ * ‖v‖) :

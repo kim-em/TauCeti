@@ -6,40 +6,45 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.InnerProductSpace.CourantFischer.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tight interlacing for compressions
 
-Let `T` be a symmetric operator on a finite-dimensional inner product space `E` of dimension `n`,
-with decreasing eigenvalues `θ₀ ≥ ⋯ ≥ θₙ₋₁`, and let `S` be its compression along a linear
-isometry `ι : F → E` from a space of dimension `m`, so that `⟪S x, x⟫ = ⟪T (ι x), ι x⟫`, with
-eigenvalues `η₀ ≥ ⋯ ≥ ηₘ₋₁`. Cauchy interlacing
-(`LinearMap.IsSymmetric.eigenvalues_le_eigenvalues_of_isometry` and its primed form) gives
-`θᵢ ≥ ηᵢ ≥ θ_{n-m+i}`. The interlacing is *tight* when, for some `k`,
-`ηᵢ = θᵢ` for `i < k` and `ηᵢ = θ_{n-m+i}` for `i ≥ k`. In that case the range of `ι` is
-invariant under `T`, and `T` acts on it as `S`: `T (ι x) = ι (S x)`
-(`LinearMap.IsSymmetric.apply_isometry_eq_of_eigenvalues_eq`).
+Let $`T` be a symmetric operator on a finite-dimensional inner product space $`E` of dimension $`n`,
+with decreasing eigenvalues $`\theta_0 \ge \cdots \ge \theta_{n-1}`, and let $`S` be its compression
+along a linear isometry $`\iota : F \to E` from a space of dimension $`m`, so that
+$`\langle S(x), x\rangle = \langle T(\iota(x)), \iota(x)\rangle`, with eigenvalues
+$`\eta_0 \ge \cdots \ge \eta_{m-1}`. Cauchy interlacing
+({name}`LinearMap.IsSymmetric.eigenvalues_le_eigenvalues_of_isometry` and its primed form) gives
+$`\theta_i \ge \eta_i \ge \theta_{n-m+i}`. The interlacing is _tight_ when, for some $`k`,
+$`\eta_i = \theta_i` for $`i < k` and $`\eta_i = \theta_{n-m+i}` for $`i \ge k`. In that case the
+range of $`\iota` is invariant under $`T`, and $`T` acts on it as $`S`: $`T(\iota(x)) = \iota(S(x))`
+({forward}`LinearMap.IsSymmetric.apply_isometry_eq_of_eigenvalues_eq`).
 
-The argument runs through the eigenvectors `vᵢ` of `S`. For `i < k`, the vectors `ι vⱼ` with
-`ηⱼ > ηᵢ` are, by induction, as many orthonormal eigenvectors of `T` as `T` has eigenvalues above
-`ηᵢ`, so they span that part of the spectrum; `ι vᵢ` is orthogonal to them and has Rayleigh
-quotient `ηᵢ`, which forces it to be an eigenvector for `ηᵢ`
-(`LinearMap.apply_eq_smul_of_inner_eq_zero_of_eigenbasis`). The indices `i ≥ k` are the same
-argument for `-T`, with the eigenvalues read in reverse.
+The argument runs through the eigenvectors $`v_i` of $`S`. For $`i < k`, the vectors $`\iota v_j`
+with $`\eta_j > \eta_i` are, by induction, as many orthonormal eigenvectors of $`T` as $`T` has
+eigenvalues above $`\eta_i`, so they span that part of the spectrum; $`\iota v_i` is orthogonal to
+them and has Rayleigh quotient $`\eta_i`, which forces it to be an eigenvector for $`\eta_i`
+({forward}`LinearMap.apply_eq_smul_of_inner_eq_zero_of_eigenbasis`). The indices $`i \ge k` are the
+same argument for $`-T`, with the eigenvalues read in reverse.
 
 ## Main results
 
-* `LinearMap.apply_eq_smul_of_inner_eq_zero_of_eigenbasis`: a vector orthogonal to as many
-  orthonormal eigenvectors with eigenvalues above `c` as there are eigenvalues above `c`, with
-  Rayleigh quotient `c`, is an eigenvector for `c`.
-* `LinearMap.apply_eq_smul_of_re_inner_eq_of_antitone`: in an orthonormal family whose Rayleigh
-  quotients agree with the leading sorted eigenvalues, the leading members are eigenvectors.
-* `LinearMap.IsSymmetric.apply_isometry_eq_of_eigenvalues_eq`: tight interlacing makes the
+* {forward}`LinearMap.apply_eq_smul_of_inner_eq_zero_of_eigenbasis`: a vector orthogonal to as many
+  orthonormal eigenvectors with eigenvalues above $`c` as there are eigenvalues above $`c`, with
+  Rayleigh quotient $`c`, is an eigenvector for $`c`.
+* {forward}`LinearMap.apply_eq_smul_of_re_inner_eq_of_antitone`: in an orthonormal family whose
+  Rayleigh quotients agree with the leading sorted eigenvalues, the leading members are
+  eigenvectors.
+* {forward}`LinearMap.IsSymmetric.apply_isometry_eq_of_eigenvalues_eq`: tight interlacing makes the
   range of the isometry invariant.
 
 ## References
 
-* A. E. Brouwer, W. H. Haemers, *Spectra of Graphs*, Universitext, Springer, 2012,
+* A. E. Brouwer, W. H. Haemers, _Spectra of Graphs_, Universitext, Springer, 2012,
   Theorem 2.5.1 (iv) and its proof, pp. 26–27.
 -/
 
@@ -50,10 +55,10 @@ open scoped InnerProductSpace Finset
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] {n m : ℕ}
 
-/-- Let `w` be an orthonormal eigenbasis of `S` with real eigenvalues `μ`, and let `f` be an
-orthonormal family of eigenvectors of `S` with eigenvalues above `c`, at least as many as the
-eigenvalues `μᵢ > c`. If `x` is orthogonal to the family and `re ⟪S x, x⟫ = c ‖x‖²`, then
-`S x = c • x`. -/
+/-- Let {lean}`w` be an orthonormal eigenbasis of {lean}`S` with real eigenvalues {lean}`μ`, and let
+{lean}`f` be an orthonormal family of eigenvectors of {lean}`S` with eigenvalues above {lean}`c`, at
+least as many as the eigenvalues $`\mu_i > c`. If {lean}`x` is orthogonal to the family and
+$`\operatorname{re} \langle S(x), x\rangle = c \|x\|^2`, then $`S x = c \cdot x`. -/
 theorem LinearMap.apply_eq_smul_of_inner_eq_zero_of_eigenbasis
     (S : E →ₗ[𝕜] E) (w : OrthonormalBasis (Fin n) 𝕜 E) {μ : Fin n → ℝ}
     (hw : ∀ i, S (w i) = (μ i : 𝕜) • w i) {c : ℝ} {κ : Type*} [Fintype κ] {f : κ → E}
@@ -89,9 +94,10 @@ theorem LinearMap.apply_eq_smul_of_inner_eq_zero_of_eigenbasis
   exact hortho.inner_eq (heq ▸ w.mem_spanIndices_of_mem (by simpa using hi))
     (Submodule.mem_span_singleton_self x)
 
-/-- Let `b` be an orthonormal eigenbasis of `T` with antitone real eigenvalues `θ`, and `u` an
-orthonormal family with Rayleigh quotients `η`. If `ηᵢ = θᵢ` for every `i < k`, then each `u i`
-with `i < k` is an eigenvector of `T` for `ηᵢ`. -/
+/-- Let {lean}`b` be an orthonormal eigenbasis of {lean}`T` with antitone real eigenvalues
+{lean}`θ`, and {lean}`u` an orthonormal family with Rayleigh quotients {lean}`η`. If
+$`\eta_i = \theta_i` for every $`i < k`, then each {lean}`u i` with $`i < k` is an eigenvector of
+{lean}`T` for $`\eta_i`. -/
 theorem LinearMap.apply_eq_smul_of_re_inner_eq_of_antitone
     (T : E →ₗ[𝕜] E) (b : OrthonormalBasis (Fin n) 𝕜 E) {θ : Fin n → ℝ} (hθ : Antitone θ)
     (hb : ∀ l, T (b l) = (θ l : 𝕜) • b l) {u : Fin m → E} (hu : Orthonormal 𝕜 u)
@@ -130,10 +136,11 @@ namespace LinearMap.IsSymmetric
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 E]
   [FiniteDimensional 𝕜 F] {T : E →ₗ[𝕜] E} {S : F →ₗ[𝕜] F}
 
-/-- **Tight interlacing for a compression.** Let `S` be the compression of the symmetric
-operator `T` along a linear isometry `ι`. If for some `k` the sorted eigenvalues satisfy
-`ηᵢ = θᵢ` for `i < k` and `ηᵢ = θ_{n-m+i}` for `i ≥ k`, then `T (ι x) = ι (S x)`: the range of
-`ι` is invariant under `T`, which acts on it as `S`. -/
+/-- *Tight interlacing for a compression.* Let {lean}`S` be the compression of the symmetric
+operator {lean}`T` along a linear isometry {lean}`ι`. If for some {lean}`k` the sorted eigenvalues
+satisfy $`\eta_i = \theta_i` for $`i < k` and $`\eta_i = \theta_{n-m+i}` for $`i \ge k`, then
+{lean}`T (ι x) = ι (S x)`: the range of {lean}`ι` is invariant under {lean}`T`, which acts on it as
+{lean}`S`. -/
 theorem apply_isometry_eq_of_eigenvalues_eq (hT : T.IsSymmetric) (hS : S.IsSymmetric)
     (hE : finrank 𝕜 E = n) (hF : finrank 𝕜 F = m) (ι : F →ₗᵢ[𝕜] E)
     (hST : ∀ x, ⟪S x, x⟫_𝕜 = ⟪T (ι x), ι x⟫_𝕜) (k : ℕ)

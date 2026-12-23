@@ -7,14 +7,16 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.ProjValMeasure.Integral
 
+set_option doc.verso true
+
 /-!
 # Unitary conjugation of projection-valued measures
 
-A linear isometric equivalence `U : H ≃ₗᵢ[ℂ] H'` transports a projection-valued measure `P` on `H`
-to a projection-valued measure `P.conj U` on `H'`, with projections `U P(B) U*` and diagonal
-measures `ξ ↦ P.diag (U.symm ξ)`. Conjugation respects identity, inverses, and composition, and
-commutes with the bounded Borel integral:
-`(P.conj U).integral f = U.conjStarAlgEquiv (P.integral f)`.
+A linear isometric equivalence $`U` from $`H` to $`H'` transports a projection-valued measure $`P`
+on $`H` to a projection-valued measure {forward}`ProjValMeasure.conj` of $`P` by $`U` on $`H'`, with
+projections $`U P(B) U^{*}` and diagonal measures $`\xi \mapsto \operatorname{diag}_P(U^{-1}(\xi))`.
+Conjugation respects identity, inverses, and composition, and commutes with the bounded Borel
+integral: $`\int f \, d(\operatorname{conj}_U(P)) = U \left(\int f \, dP\right) U^{*}`.
 -/
 
 public section
@@ -28,7 +30,8 @@ variable {X : Type*} [MeasurableSpace X]
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 variable {H' : Type*} [NormedAddCommGroup H'] [InnerProductSpace ℂ H'] [CompleteSpace H']
 
-/-- Transport a projection-valued measure along a linear isometric equivalence `U : H ≃ₗᵢ[ℂ] H'`. -/
+/-- Transport a projection-valued measure along a linear isometric equivalence
+{lean}`U : H ≃ₗᵢ[ℂ] H'`. -/
 noncomputable def conj (P : ProjValMeasure X H) (U : H ≃ₗᵢ[ℂ] H') : ProjValMeasure X H' where
   proj B hB := U.conjStarAlgEquiv (P.proj B hB)
   diag ξ := P.diag (U.symm ξ)
@@ -43,12 +46,12 @@ noncomputable def conj (P : ProjValMeasure X H) (U : H ≃ₗᵢ[ℂ] H') : Proj
   proj_inter B₁ B₂ hB₁ hB₂ := by
     rw [← map_mul, P.proj_inter]
 
-/-- Evaluating the conjugated PVM on a measurable set conjugates the projection by `U`. -/
+/-- Evaluating the conjugated PVM on a measurable set conjugates the projection by {lean}`U`. -/
 @[simp]
 theorem conj_proj (P : ProjValMeasure X H) (U : H ≃ₗᵢ[ℂ] H') (B : Set X) (hB : MeasurableSet B) :
     (P.conj U).proj B hB = U.conjStarAlgEquiv (P.proj B hB) := by rfl
 
-/-- Diagonal scalar measures of the conjugated PVM pull back along `U.symm`. -/
+/-- Diagonal scalar measures of the conjugated PVM pull back along {lean}`U.symm`. -/
 @[simp]
 theorem conj_diag (P : ProjValMeasure X H) (U : H ≃ₗᵢ[ℂ] H') (ξ : H') :
     (P.conj U).diag ξ = P.diag (U.symm ξ) := by rfl
@@ -60,20 +63,20 @@ theorem conj_refl (P : ProjValMeasure X H) :
   ext B hB
   simp
 
-/-- Conjugating by `U` and then by `U.symm` recovers the original PVM. -/
+/-- Conjugating by {lean}`U` and then by {lean}`U.symm` recovers the original PVM. -/
 @[simp]
 theorem conj_conj_symm (P : ProjValMeasure X H) (U : H ≃ₗᵢ[ℂ] H') :
     (P.conj U).conj U.symm = P := by
   ext B hB
   simp [← LinearIsometryEquiv.symm_conjStarAlgEquiv]
 
-/-- Conjugating by `U.symm` and then by `U` recovers the original PVM. -/
+/-- Conjugating by {lean}`U.symm` and then by {lean}`U` recovers the original PVM. -/
 @[simp]
 theorem conj_symm_conj (P : ProjValMeasure X H) (U : H' ≃ₗᵢ[ℂ] H) :
     (P.conj U.symm).conj U = P := by
   simpa using P.conj_conj_symm U.symm
 
-/-- Conjugating by `U` and then by `V` equals conjugating by `U.trans V`. -/
+/-- Conjugating by {lean}`U` and then by {lean}`V` equals conjugating by {lean}`U.trans V`. -/
 theorem conj_trans {H'' : Type*} [NormedAddCommGroup H''] [InnerProductSpace ℂ H'']
     [CompleteSpace H''] (P : ProjValMeasure X H) (U : H ≃ₗᵢ[ℂ] H') (V : H' ≃ₗᵢ[ℂ] H'') :
     (P.conj U).conj V = P.conj (U.trans V) := by

@@ -7,34 +7,38 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Positive
 import TauCeti.Analysis.InnerProductSpace.Positive.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quadratic form of a positive operator on a translate of an orthogonal complement
 
-Let `S` be a symmetric endomorphism of an inner product space `E`, `L` a subspace and `a : E`.
-The vectors `b` with `b - a ∈ Lᗮ` form a translate of `Lᗮ`. On it the condition `S b₀ ∈ L` is
-sufficient for `b₀` to minimise the quadratic form `b ↦ ⟪b, S b⟫` of a positive `S`: if it holds
-at `b₀`, the form at any `b` of the translate is its value at `b₀` plus `⟪b - b₀, S (b - b₀)⟫`.
-Stationarity of the form at `b₀` means `S b₀ ∈ (Lᗮ)ᗮ`, so the two conditions agree when
-`L = (Lᗮ)ᗮ`, for instance when `E` is finite-dimensional.
+Let $`S` be a symmetric endomorphism of an inner product space $`E`, $`L` a subspace and $`a : E`.
+The vectors $`b` with $`b - a \in L^\perp` form a translate of $`L^\perp`. On it the condition
+$`S b_0 \in L` is sufficient for $`b_0` to minimise the quadratic form
+$`b \mapsto \langle b, S(b) \rangle` of a positive $`S`: if it holds at $`b_0`, the form at any $`b`
+of the translate is its value at $`b_0` plus $`\langle b - b_0, S(b - b_0) \rangle`. Stationarity of
+the form at $`b_0` means $`S(b_0) \in (L^\perp)^\perp`, so the two conditions agree when
+$`L = (L^\perp)^\perp`, for instance when $`E` is finite-dimensional.
 
-When `S` is positive and `E` is finite-dimensional, a point `b₀` satisfying the condition exists
-in every translate, also when `S` is singular, and `S b₀` does not depend on the choice of `b₀`.
-When moreover the kernel of `S` meets `Lᗮ` only in zero, for instance when `S` is injective, the
-point itself is unique.
+When $`S` is positive and $`E` is finite-dimensional, a point $`b_0` satisfying the condition exists
+in every translate, also when $`S` is singular, and $`S b_0` does not depend on the choice of
+$`b_0`. When moreover the kernel of $`S` meets $`L^\perp` only in zero, for instance when $`S` is
+injective, the point itself is unique.
 
-In statistics `S` is the covariance operator of the errors of a linear model with mean space
-`L`, the translate consists of the coefficient vectors of the unbiased linear estimators of a
+In statistics $`S` is the covariance operator of the errors of a linear model with mean space
+$`L`, the translate consists of the coefficient vectors of the unbiased linear estimators of a
 linear functional of the mean, and the form is their variance.
 
 ## Main results
 
-* `LinearMap.IsSymmetric.inner_apply_self_eq_add_of_sub_mem_orthogonal`: the expansion of the
-  quadratic form about a point satisfying the first-order condition.
-* `LinearMap.IsPositive.exists_sub_mem_orthogonal_apply_mem`: existence of such a point.
-* `LinearMap.IsPositive.apply_eq_of_sub_mem_orthogonal`,
-  `LinearMap.IsPositive.existsUnique_sub_mem_orthogonal_apply_mem`: uniqueness of its image
-  under `S`, and of the point when the kernel of `S` meets `Lᗮ` only in zero.
+* {forward}`LinearMap.IsSymmetric.inner_apply_self_eq_add_of_sub_mem_orthogonal`: the expansion of
+  the quadratic form about a point satisfying the first-order condition.
+* {forward}`LinearMap.IsPositive.exists_sub_mem_orthogonal_apply_mem`: existence of such a point.
+* {forward}`LinearMap.IsPositive.apply_eq_of_sub_mem_orthogonal`,
+  {forward}`LinearMap.IsPositive.existsUnique_sub_mem_orthogonal_apply_mem`: uniqueness of its image
+  under $`S`, and of the point when the kernel of $`S` meets $`L^\perp` only in zero.
 -/
 
 public section
@@ -46,8 +50,8 @@ namespace LinearMap
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   {S : E →ₗ[𝕜] E} {L : Submodule 𝕜 E}
 
-/-- If `S` is symmetric, `S b₀ ∈ L` and `b - b₀ ∈ Lᗮ`, then the quadratic form of `S` at `b` is
-its value at `b₀` plus its value at the difference `b - b₀`. -/
+/-- If {lean}`S` is symmetric, {lean}`S b₀ ∈ L` and {lean}`b - b₀ ∈ Lᗮ`, then the quadratic form of
+{lean}`S` at {lean}`b` is its value at {lean}`b₀` plus its value at the difference $`b - b_0`. -/
 theorem IsSymmetric.inner_apply_self_eq_add_of_sub_mem_orthogonal (hS : S.IsSymmetric) {b₀ b : E}
     (hb₀ : S b₀ ∈ L) (hb : b - b₀ ∈ Lᗮ) :
     ⟪b, S b⟫_𝕜 = ⟪b₀, S b₀⟫_𝕜 + ⟪b - b₀, S (b - b₀)⟫_𝕜 := by
@@ -58,8 +62,8 @@ theorem IsSymmetric.inner_apply_self_eq_add_of_sub_mem_orthogonal (hS : S.IsSymm
   nth_rw 1 2 [← add_sub_cancel b₀ b]
   rw [map_add, inner_add_left, inner_add_right, inner_add_right, h₁, h₂, add_zero, zero_add]
 
-/-- If `S` is positive, two vectors that differ by an element of `Lᗮ` and are both mapped into
-`L` have the same image under `S`. -/
+/-- If {lean}`S` is positive, two vectors that differ by an element of {lean}`Lᗮ` and are both
+mapped into {lean}`L` have the same image under {lean}`S`. -/
 theorem IsPositive.apply_eq_of_sub_mem_orthogonal (hS : S.IsPositive) {b b' : E} (hb : S b ∈ L)
     (hb' : S b' ∈ L) (h : b - b' ∈ Lᗮ) : S b = S b' := by
   rw [← sub_eq_zero, ← map_sub]
@@ -69,9 +73,9 @@ theorem IsPositive.apply_eq_of_sub_mem_orthogonal (hS : S.IsPositive) {b b' : E}
 
 variable [FiniteDimensional 𝕜 E]
 
-/-- For a positive endomorphism `S` of a finite-dimensional inner product space, a subspace `L`
-and a vector `a`, some `b₀` in the translate `a + Lᗮ` satisfies `S b₀ ∈ L`. The operator `S` may
-be singular. -/
+/-- For a positive endomorphism {lean}`S` of a finite-dimensional inner product space, a subspace
+{lean}`L` and a vector {lean}`a`, some $`b_0` in the translate $`a + L^\perp` satisfies
+$`S b_0 \in L`. The operator {lean}`S` may be singular. -/
 theorem IsPositive.exists_sub_mem_orthogonal_apply_mem (hS : S.IsPositive) (L : Submodule 𝕜 E)
     (a : E) : ∃ b₀, b₀ - a ∈ Lᗮ ∧ S b₀ ∈ L := by
   set p : E →ₗ[𝕜] E := Lᗮ.starProjection.toLinearMap
@@ -93,9 +97,9 @@ theorem IsPositive.exists_sub_mem_orthogonal_apply_mem (hS : S.IsPositive) (L : 
       sub_eq_zero]
     simpa only [p, mul_apply_eq_comp, ContinuousLinearMap.coe_coe] using hx.symm
 
-/-- For a positive endomorphism `S` of a finite-dimensional inner product space and a subspace
-`L` such that the kernel of `S` meets `Lᗮ` only in zero, for instance an injective `S`, exactly one
-`b₀` in each translate `a + Lᗮ` satisfies `S b₀ ∈ L`. -/
+/-- For a positive endomorphism {lean}`S` of a finite-dimensional inner product space and a subspace
+{lean}`L` such that the kernel of {lean}`S` meets {lean}`Lᗮ` only in zero, for instance an injective
+{lean}`S`, exactly one $`b_0` in each translate $`a + L^\perp` satisfies $`S b_0 \in L`. -/
 theorem IsPositive.existsUnique_sub_mem_orthogonal_apply_mem (hS : S.IsPositive)
     {L : Submodule 𝕜 E} (hL : Disjoint Lᗮ S.ker) (a : E) :
     ∃! b₀, b₀ - a ∈ Lᗮ ∧ S b₀ ∈ L := by

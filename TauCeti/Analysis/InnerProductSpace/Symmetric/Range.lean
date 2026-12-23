@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.InnerProductSpace.MoorePenrose
 public import TauCeti.Analysis.InnerProductSpace.Positive.SquareRoot
 
+set_option doc.verso true
+
 /-!
 # Inverting a symmetric operator on its range
 
@@ -20,14 +22,14 @@ These statements allow a singular covariance to be inverted on the subspace on w
 Gaussian law lives. They include the zero operator and the zero-dimensional space: the range
 automorphism then acts on the zero subspace.
 
-The construction uses Mathlib's `LinearMap.IsSymmetric.orthogonal_range` and
-`LinearEquiv.ofBijective`; the comparison uses `LinearMap.IsMoorePenroseInverse.unique`.
+The construction uses Mathlib's {name}`LinearMap.IsSymmetric.orthogonal_range` and
+{name}`LinearEquiv.ofBijective`; the comparison uses {name}`LinearMap.IsMoorePenroseInverse.unique`.
 
 ## References
 
-* A. Ben-Israel, T. N. E. Greville, *Generalized Inverses: Theory and Applications*,
+* A. Ben-Israel, T. N. E. Greville, _Generalized Inverses: Theory and Applications_,
   second edition, Springer (2003), Chapter 1.
-* T. W. Anderson, *An Introduction to Multivariate Statistical Analysis*,
+* T. W. Anderson, _An Introduction to Multivariate Statistical Analysis_,
   third edition, Wiley (2003), Chapter 2.
 -/
 
@@ -63,7 +65,7 @@ section FiniteRange
 variable [FiniteDimensional 𝕜 T.range]
 
 /-- A symmetric operator, restricted to its range, as a linear automorphism. Its inverse solves
-`T x = y` uniquely with `x` in the range of `T`. -/
+$`T(x) = y` uniquely with $`x` in the range of {lean}`T`. -/
 def rangeEquiv (hT : T.IsSymmetric) : T.range ≃ₗ[𝕜] T.range :=
   LinearEquiv.ofBijective (T.restrict (fun x (_ : x ∈ T.range) ↦ T.mem_range_self x))
     ⟨hT.injective_restrict_range,

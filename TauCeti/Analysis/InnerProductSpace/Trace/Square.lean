@@ -9,24 +9,27 @@ public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 public import Mathlib.LinearAlgebra.Trace
 import TauCeti.Analysis.InnerProductSpace.Projection.Trace
 import TauCeti.Analysis.InnerProductSpace.Trace.OpNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quadratic trace invariant near a multiple of a projection
 
-For an endomorphism `S` of a finite-dimensional real inner product space `V`, the quadratic
-invariant `(tr S)² - tr (S²)` is twice the second elementary symmetric function of its
-eigenvalues. For the shape operator `S_ν` of a hypersurface of dimension `m`, it is the second
-fundamental form term `m² |H|² - |B|²` of the scalar Gauss equation, with `H` the normalized mean
-curvature vector and `|B|²` the squared norm of the second fundamental form. This is how principal
-curvature estimates become scalar curvature estimates.
+For an endomorphism $`S` of a finite-dimensional real inner product space $`V`, the quadratic
+invariant $`(tr S)^2 - tr (S^2)` is twice the second elementary symmetric function of its
+eigenvalues. For the shape operator $`S_{\nu}` of a hypersurface of dimension $`m`, it is the second
+fundamental form term $`m^2 |H|^2 - |B|^2` of the scalar Gauss equation, with $`H` the normalized
+mean curvature vector and $`|B|^2` the squared norm of the second fundamental form. This is how
+principal curvature estimates become scalar curvature estimates.
 
-If `S` is the multiple `c P` of the orthogonal projection `P` onto a subspace `K` of dimension `p`,
-then `(tr S)² - tr (S²) = p (p - 1) c²`. This file proves the corresponding lower bound when `S`
-is only close to `c P`: if `‖S v - c P v‖ ≤ C ‖v‖` for every `v`, then
-`(tr S)² - tr (S²) ≥ p (p - 1) c² - 2 (p + 1) m |c| C - m C²`, with `m = dim V`
-(`LinearMap.le_sq_trace_sub_trace_mul_self`). For the shape operator of the distance tube of
-radius `r` about a submanifold of codimension `q`, `p = q - 1` and `c = ± 1 / r`, and the bound
-reads `(q - 1) (q - 2) / r² - O(1 / r) - O(1)`.
+If $`S` is the multiple $`c P` of the orthogonal projection $`P` onto a subspace $`K` of dimension
+$`p`, then $`(tr S)^2 - tr (S^2) = p (p - 1) c^2`. This file proves the corresponding lower bound
+when $`S` is only close to $`c P`: if $`\|S v - c P v\| \le C \|v\|` for every $`v`, then
+$`(tr S)^2 - tr (S^2) \ge p (p - 1) c^2 - 2 (p + 1) m |c| C - m C^2`, with $`m = \dim V`
+({forward}`LinearMap.le_sq_trace_sub_trace_mul_self`). For the shape operator of the distance tube
+of radius $`r` about a submanifold of codimension $`q`, $`p = q - 1` and $`c = \pm 1 / r`, and the
+bound reads $`(q - 1) (q - 2) / r^2 - O(1 / r) - O(1)`.
 -/
 
 public section
@@ -38,10 +41,10 @@ namespace LinearMap
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The quadratic trace invariant near a multiple of a projection.** Let `P` be the orthogonal
-projection onto a subspace `K` of dimension `p` of a real inner product space of dimension `m`.
-If `‖S v - c P v‖ ≤ C ‖v‖` for every `v`, then
-`p (p - 1) c² - 2 (p + 1) m |c| C - m C² ≤ (tr S)² - tr (S²)`. -/
+/-- *The quadratic trace invariant near a multiple of a projection.* Let $`P` be the orthogonal
+projection onto a subspace {lean}`K` of dimension $`p` of a real inner product space of dimension
+$`m`. If $`\|S v - c P v\| \le C \|v\|` for every $`v`, then
+$`p (p - 1) c^2 - 2 (p + 1) m |c| C - m C^2 \le (tr S)^2 - tr (S^2)`. -/
 theorem le_sq_trace_sub_trace_mul_self (S : V →ₗ[ℝ] V) (K : Submodule ℝ V) {c C : ℝ}
     (hS : ∀ v, ‖S v - c • K.starProjection v‖ ≤ C * ‖v‖) :
     (finrank ℝ K : ℝ) * (finrank ℝ K - 1) * c ^ 2 -

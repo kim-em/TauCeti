@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 public import Mathlib.Topology.MetricSpace.Antilipschitz
 
+set_option doc.verso true
+
 /-!
 # Chord bounds and orthogonal projection
 
@@ -40,8 +42,8 @@ theorem dist_le_dist_orthogonalProjectionOnto_add_dist (x y : E) :
   simpa only [S.dist_orthogonalProjectionOnto, Sᗮ.dist_orthogonalProjectionOnto,
     dist_eq_norm] using h
 
-/-- A normal chord bound with constant `θ < 1` makes horizontal projection antilipschitz,
-with inverse Lipschitz constant `(1 - θ)⁻¹`. No finite-dimensionality is required. -/
+/-- A normal chord bound with constant $`\theta < 1` makes horizontal projection antilipschitz,
+with inverse Lipschitz constant $`(1 - \theta)^{-1}`. No finite-dimensionality is required. -/
 theorem antilipschitzWith_domRestrict_orthogonalProjectionOnto_of_normalChord_le_mul_dist
     {A : Set E} {θ : ℝ}
     (hθ : θ < 1)

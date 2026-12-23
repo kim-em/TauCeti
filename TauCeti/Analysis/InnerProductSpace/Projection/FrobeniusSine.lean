@@ -9,35 +9,38 @@ public import TauCeti.Analysis.InnerProductSpace.BasisSpan
 public import TauCeti.Analysis.InnerProductSpace.Projection.PrincipalAngle
 public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Schatten
 public import Mathlib.Data.Finsupp.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Directed Frobenius sine between subspaces
 
-For subspaces `U` and `V` of a finite-dimensional inner product space, the Frobenius sine
-`U.sinThetaFrobenius V` is the Frobenius seminorm of the directed sine map `P_{Vᗮ} P_U`.
-It packages the quantity used in Frobenius subspace perturbation inequalities without
-selecting bases. The quantity is not generally symmetric and vanishes exactly when
-`U ≤ V`, so it is not a distance on arbitrary subspaces.
+For subspaces $`U` and $`V` of a finite-dimensional inner product space, the Frobenius sine
+{forward}`Submodule.sinThetaFrobenius` of $`U` and $`V` is the Frobenius seminorm of the directed
+sine map $`P_{V^\perp} P_U`. It packages the quantity used in Frobenius subspace perturbation
+inequalities without selecting bases. The quantity is not generally symmetric and vanishes exactly
+when $`U \le V`, so it is not a distance on arbitrary subspaces.
 
 The Frobenius sine is the square root of the sum of the squared principal sines.
 The operator norm of the directed sine map sees only the largest principal sine;
 the Frobenius quantity accounts for all of them.
 
-For a finite orthonormal family spanning `U`, the squared Frobenius sine from
-`U` to `V` equals the sum of squared norms of projections onto `Vᗮ`.
+For a finite orthonormal family spanning $`U`, the squared Frobenius sine from
+$`U` to $`V` equals the sum of squared norms of projections onto $`V^\perp`.
 
 ## Main results
 
-* `OrthonormalBasis.sq_sinThetaFrobenius_spanIndices_eq_sum_projection`: the
+* {forward}`OrthonormalBasis.sq_sinThetaFrobenius_spanIndices_eq_sum_projection`: the
   squared Frobenius sine from a selected basis block to an arbitrary subspace.
-* `Submodule.sq_sinThetaFrobenius_eq_sum_projection_of_orthonormal`: the squared
+* {forward}`Submodule.sq_sinThetaFrobenius_eq_sum_projection_of_orthonormal`: the squared
   Frobenius sine expressed through any orthonormal spanning family.
 
 ## Source
 
 * AIQ-Kitware DKPS formalization (Kitware, Inc.; Apache-2.0):
   https://github.com/AIQ-Kitware/aiq-dkps-formalization
-* Source file: `ForTauCeti/Analysis/InnerProductSpace/SinTheta/Frobenius.lean`.
+* Source file: ForTauCeti/Analysis/InnerProductSpace/SinTheta/Frobenius.lean in that repository.
 -/
 
 public section
@@ -54,7 +57,7 @@ noncomputable def sinThetaFrobenius (U V : Submodule 𝕜 E)
   TauCeti.UnitarilyInvariantSeminorm.frobenius 𝕜 E E
     (U.sinThetaMap V : E →ₗ[𝕜] E)
 
-/-- The Frobenius sine is the Frobenius seminorm of the directed sine map `P_{Vᗮ} P_U`. -/
+/-- The Frobenius sine is the Frobenius seminorm of the directed sine map $`P_{V^\perp} P_U`. -/
 theorem sinThetaFrobenius_def (U V : Submodule 𝕜 E)
     [U.HasOrthogonalProjection] [V.HasOrthogonalProjection] :
     U.sinThetaFrobenius V =
@@ -138,9 +141,9 @@ namespace OrthonormalBasis
 variable {𝕜 E ι : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [Fintype ι]
 
-/-- For an arbitrary target subspace `U`, the squared Frobenius sine from a
-coordinate block of an orthonormal basis `b` to `U` is the total squared
-orthogonal projection of the selected vectors onto `Uᗮ`. -/
+/-- For an arbitrary target subspace {lean}`U`, the squared Frobenius sine from a
+coordinate block of an orthonormal basis {lean}`b` to {lean}`U` is the total squared
+orthogonal projection of the selected vectors onto {lean}`Uᗮ`. -/
 theorem sq_sinThetaFrobenius_spanIndices_eq_sum_projection (b : OrthonormalBasis ι 𝕜 E)
     (s : Finset ι) (U : Submodule 𝕜 E) [U.HasOrthogonalProjection] :
     letI : FiniteDimensional 𝕜 E := Module.Finite.of_basis b.toBasis
@@ -183,9 +186,9 @@ namespace Submodule
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [FiniteDimensional 𝕜 E]
 
-/-- For any finite orthonormal family spanning `V`, the squared Frobenius sine
-from `V` to `U` is the sum of the squared orthogonal projections of its vectors
-onto `Uᗮ`. In particular, the value does not depend on the chosen family. -/
+/-- For any finite orthonormal family spanning {lean}`V`, the squared Frobenius sine
+from {lean}`V` to {lean}`U` is the sum of the squared orthogonal projections of its vectors
+onto {lean}`Uᗮ`. In particular, the value does not depend on the chosen family. -/
 theorem sq_sinThetaFrobenius_eq_sum_projection_of_orthonormal
     (V U : Submodule 𝕜 E) [V.HasOrthogonalProjection] [U.HasOrthogonalProjection]
     {κ : Type*} [Fintype κ] {v : κ → E} (hv : Orthonormal 𝕜 v)

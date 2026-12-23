@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.InnerProductSpace.PointSpectrum
 public import TauCeti.Analysis.InnerProductSpace.Spectrum
 
+set_option doc.verso true
+
 /-!
 # Eigenfamilies and corresponding eigenblocks
 
@@ -22,9 +24,9 @@ canonical eigenvector basis gives one instance of the interface.
 ## References
 
 * Y. Yu, T. Wang, R. J. Samworth, *A useful variant of the Davis--Kahan theorem for
-  statisticians*, Biometrika **102** (2015), 315--323.
+  statisticians*, Biometrika *102* (2015), 315--323.
 * Kitware DKPS formalization,
-  `ForTauCeti/Analysis/InnerProductSpace/Spectral/EigenFrame.lean`.
+  the file ForTauCeti/Analysis/InnerProductSpace/Spectral/EigenFrame.lean.
 -/
 
 public section
@@ -37,7 +39,7 @@ namespace Module.End
 variable {𝕜 : Type*} [RCLike 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- An orthonormal family of eigenvectors of `T` with specified real eigenvalues. -/
+/-- An orthonormal family of eigenvectors of {lean}`T` with specified real eigenvalues. -/
 structure IsEigenfamily {ι : Type*} (T : Module.End 𝕜 E) (c : ι → ℝ)
     (y : ι → E) : Prop where
   /-- The eigenvectors form an orthonormal family. -/
@@ -316,7 +318,7 @@ theorem correspondingEigenblocks_eigenvectorBasis (hT : T.IsSymmetric)
 The frame may vary inside repeated eigenspaces, but the separating gap forces
 all indices for any selected eigenvalue to remain within the selected block.
 
-Adapted from `ForTauCeti/Analysis/InnerProductSpace/Spectral/EigenFrame.lean`
+Adapted from the file ForTauCeti/Analysis/InnerProductSpace/Spectral/EigenFrame.lean
 in the Kitware DKPS formalization (Jon Crall, Claude Opus 5, GPT-6; Apache-2.0). -/
 theorem IsOrderedEigenframe.span_eq_spanIndices {hT : T.IsSymmetric}
     {hn : finrank 𝕜 E = n} {e : ι ↪ Fin n} {w : ι → E}

@@ -13,6 +13,8 @@ public import Mathlib.LinearAlgebra.SesquilinearForm.Star
 import Mathlib.Topology.Instances.Matrix
 import TauCeti.LinearAlgebra.Matrix.DotProduct
 
+set_option doc.verso true
+
 /-!
 # Relative eigenvalues of Hermitian matrices
 
@@ -34,7 +36,7 @@ variable {𝕜 ι : Type*} [RCLike 𝕜] [Fintype ι] [DecidableEq ι]
 
 local notation "Hermitian" => selfAdjoint.submodule ℝ (Matrix ι ι 𝕜)
 
-/-- A Hermitian matrix expressed relative to the metric with Gram matrix `G`. -/
+/-- A Hermitian matrix expressed relative to the metric with Gram matrix {lean}`G`. -/
 def relativeHermitianMatrix (G : Matrix ι ι 𝕜) (A : Hermitian) : Hermitian :=
   selfAdjointConjugate ℝ (((CFC.sqrt G)⁻¹)ᴴ) A
 
@@ -45,7 +47,7 @@ theorem coe_relativeHermitianMatrix (G : Matrix ι ι 𝕜) (A : Hermitian) :
       ((CFC.sqrt G)⁻¹)ᴴ * (A : Matrix ι ι 𝕜) * (CFC.sqrt G)⁻¹ := by
   rw [relativeHermitianMatrix, coe_selfAdjointConjugate_apply, conjTranspose_conjTranspose]
 
-/-- The normalizing congruence, as a continuous linear map, is `relativeHermitianMatrix`. -/
+/-- The normalizing congruence, as a continuous linear map, is {name}`relativeHermitianMatrix`. -/
 theorem toContinuousLinearMap_selfAdjointConjugate_apply (G : Matrix ι ι 𝕜) (A : Hermitian) :
     LinearMap.toContinuousLinearMap (selfAdjointConjugate ℝ ((CFC.sqrt G)⁻¹)ᴴ) A =
       relativeHermitianMatrix G A := by

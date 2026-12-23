@@ -10,15 +10,17 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Data.Set.Function
 import TauCeti.Analysis.Normed.Module.Ball.LipschitzExtension
 
+set_option doc.verso true
+
 /-!
 # Orthogonal projection of sets with bounded normal chords
 
-A set whose normal chords are bounded by `L` times its horizontal chords is a Lipschitz graph
+A set whose normal chords are bounded by $`L` times its horizontal chords is a Lipschitz graph
 over its projection onto a subspace. Its canonical height and the inverse of horizontal
 projection are Lipschitz, and a finite-dimensional normal space permits extending the height.
 When the selected heights lie in a fixed closed ball, the extended height can take values in
 that ball with twice the extension constant.
-The stronger bound by `L / (1 + L)` times the full chord length is a sufficient criterion.
+The stronger bound by $`L / (1 + L)` times the full chord length is a sufficient criterion.
 -/
 
 public noncomputable section
@@ -85,7 +87,7 @@ theorem IsOrthogonalLipschitzGraph.lipschitzOnWith_invFunOn_orthogonalProjection
     (h.antilipschitzWith_domRestrict_orthogonalProjectionOnto.to_rightInvOn'
       (surjOn_image _ _).mapsTo_invFunOn (surjOn_image _ _).rightInvOn_invFunOn)
 
-/-- The canonical height is `L`-Lipschitz on the horizontal projection of the set. -/
+/-- The canonical height is {lean}`L`-Lipschitz on the horizontal projection of the set. -/
 theorem IsOrthogonalLipschitzGraph.lipschitzOnWith_orthogonalGraphHeight
     (h : IsOrthogonalLipschitzGraph S A L) :
     LipschitzOnWith L (S.orthogonalGraphHeight A) (S.orthogonalProjectionOnto '' A) := by
@@ -165,8 +167,8 @@ theorem isOrthogonalLipschitzGraph_of_normalChord_le
   simpa only [Subtype.dist_eq, domRestrict_apply, NNReal.coe_add, NNReal.coe_one,
     add_mul, one_mul] using hsum
 
-/-- Bounding the normal part by `L / (1 + L)` times the whole chord is a sufficient
-condition for an `L`-Lipschitz graph. -/
+/-- Bounding the normal part by $`L / (1 + L)` times the whole chord is a sufficient
+condition for an {lean}`L`-Lipschitz graph. -/
 theorem isOrthogonalLipschitzGraph_of_normalChord_le_mul_dist
     (h : ∀ x ∈ A, ∀ y ∈ A,
       ‖Sᗮ.starProjection (x - y)‖ ≤ (L : ℝ) / (1 + L) * dist x y) :

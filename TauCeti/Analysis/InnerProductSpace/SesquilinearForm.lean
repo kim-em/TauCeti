@@ -10,17 +10,21 @@ public import Mathlib.Analysis.Complex.Order
 public import Mathlib.Analysis.InnerProductSpace.GramMatrix
 public import Mathlib.LinearAlgebra.Matrix.SesquilinearForm
 public import Mathlib.LinearAlgebra.SesquilinearForm.Star
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sesquilinear forms on inner product spaces
 
-A linear map `T : E →ₗ[𝕜] F` defines the sesquilinear form `(x, y) ↦ ⟪x, T y⟫`, and when `F` is
-finite-dimensional every sesquilinear form arises from exactly one `T`. This is the linear
-equivalence `LinearMap.toSesqForm`, the algebraic counterpart of Mathlib's
-`ContinuousLinearMap.toSesqForm`. A sesquilinear form on `E` is Hermitian (`LinearMap.IsSymm`)
-exactly when its operator is symmetric (`LinearMap.isSymm_toSesqForm_iff`). In a basis with Gram
-matrix `g`, the matrix of the operator `A_a` of a form `a` is `g⁻¹[a]`
-(`LinearMap.gram_mul_toMatrix_toSesqForm_symm`).
+A linear map $`T` from $`E` to $`F` (linear over $`\Bbbk`) defines the sesquilinear form
+$`(x, y) \mapsto \langle x, T(y) \rangle`, and when $`F` is finite-dimensional every sesquilinear
+form arises from exactly one $`T`. This is the linear equivalence {forward}`LinearMap.toSesqForm`,
+the algebraic counterpart of Mathlib's {name}`ContinuousLinearMap.toSesqForm`. A sesquilinear form
+on $`E` is Hermitian ({name}`LinearMap.IsSymm`) exactly when its operator is symmetric
+({forward}`LinearMap.isSymm_toSesqForm_iff`). In a basis with Gram matrix $`g`, the matrix of the
+operator $`A_a` of a form $`a` is $`g^{-1}[a]`
+({forward}`LinearMap.gram_mul_toMatrix_toSesqForm_symm`).
 
 ## Sesquilinear forms with prescribed adjoints
 
@@ -32,9 +36,9 @@ This is the full-endomorphism-algebra form of the uniqueness of an invariant met
 The comparison uses Mathlib's rank-one operators: their adjoints exchange the two vectors.
 It does not assume that the form being compared is already represented by an operator.
 
-Conversely, a positive definite Hermitian form `h` on a vector space makes it an inner product
-space with inner product `h` (`LinearMap.IsSymm.innerProductCore`), and a sesquilinear form which
-is real diagonal in some basis is Hermitian (`LinearMap.isSymm_of_basis_diag`).
+Conversely, a positive definite Hermitian form $`h` on a vector space makes it an inner product
+space with inner product $`h` ({forward}`LinearMap.IsSymm.innerProductCore`), and a sesquilinear
+form which is real diagonal in some basis is Hermitian ({forward}`LinearMap.isSymm_of_basis_diag`).
 -/
 
 public section
@@ -50,10 +54,11 @@ variable {𝕜 E F : Type*} [RCLike 𝕜] [AddCommGroup E] [Module 𝕜 E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
 
 variable (𝕜 E F) in
-/-- The sesquilinear form `(x, y) ↦ ⟪x, T y⟫` of a linear map `T : E →ₗ[𝕜] F`, as a linear
-equivalence onto the sesquilinear forms on `F × E`. The inverse sends a form `a` to the linear
-map `y ↦ ∑ i, a (b i) y • b i` for an orthonormal basis `b` of `F`; it is characterized by
-`LinearMap.inner_toSesqForm_symm_apply`. -/
+/-- The sesquilinear form $`(x, y) \mapsto \langle x, T(y) \rangle` of a linear map $`T` from $`E`
+to $`F` (linear over $`\Bbbk`), as a linear equivalence onto the sesquilinear forms on
+$`F \times E`. The inverse sends a form $`a` to the linear map
+$`y \mapsto \sum_i a(b(i), y) \cdot b(i)` for an orthonormal basis $`b` of {lean}`F`; it is
+characterized by {forward}`LinearMap.inner_toSesqForm_symm_apply`. -/
 noncomputable def toSesqForm : (E →ₗ[𝕜] F) ≃ₗ[𝕜] (F →ₗ⋆[𝕜] E →ₗ[𝕜] 𝕜) where
   toFun T := (innerₛₗ 𝕜).compl₂ T
   map_add' S T := by ext; simp [inner_add_right]
@@ -67,13 +72,13 @@ noncomputable def toSesqForm : (E →ₗ[𝕜] F) ≃ₗ[𝕜] (F →ₗ⋆[𝕜
     conv_rhs => rw [← (stdOrthonormalBasis 𝕜 F).sum_repr' x]
     simp [mul_comm]
 
-/-- The value of the sesquilinear form of `T` at `(x, y)` is `⟪x, T y⟫`. -/
+/-- The value of the sesquilinear form of {lean}`T` at $`(x, y)` is {lean}`⟪x, T y⟫_𝕜`. -/
 @[simp]
 theorem toSesqForm_apply_apply (T : E →ₗ[𝕜] F) (x : F) (y : E) :
     toSesqForm 𝕜 E F T x y = ⟪x, T y⟫_𝕜 := by
   simp [toSesqForm]
 
-/-- The linear map of a sesquilinear form `a` represents it through the inner product. -/
+/-- The linear map of a sesquilinear form {lean}`a` represents it through the inner product. -/
 @[simp]
 theorem inner_toSesqForm_symm_apply (a : F →ₗ⋆[𝕜] E →ₗ[𝕜] 𝕜) (x : F) (y : E) :
     ⟪x, (toSesqForm 𝕜 E F).symm a y⟫_𝕜 = a x y := by
@@ -109,8 +114,8 @@ theorem IsSymm.isSymmetric_toSesqForm_symm {a : E →ₗ⋆[𝕜] E →ₗ[𝕜]
   rw [← isSymm_toSesqForm_iff, LinearEquiv.apply_symm_apply]
   exact ha
 
-/-- In a basis `b` with Gram matrix `g`, the matrix of the operator `A_a` of a sesquilinear form
-`a` satisfies `g·[A_a] = [a]`, so `[A_a] = g⁻¹[a]`. -/
+/-- In a basis {lean}`b` with Gram matrix $`g`, the matrix of the operator $`A_a` of a sesquilinear
+form {lean}`a` satisfies $`g\cdot[A_a] = [a]`, so $`[A_a] = g^{-1}[a]`. -/
 theorem gram_mul_toMatrix_toSesqForm_symm {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι 𝕜 E) (a : E →ₗ⋆[𝕜] E →ₗ[𝕜] 𝕜) :
     Matrix.gram 𝕜 b * LinearMap.toMatrix b b ((toSesqForm 𝕜 E E).symm a) =
@@ -166,8 +171,8 @@ section InnerProductCore
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [AddCommGroup E] [Module 𝕜 E] {h : E →ₗ⋆[𝕜] E →ₗ[𝕜] 𝕜}
 
-/-- The inner product structure on `E` given by a positive definite Hermitian form `h`: the inner
-product `⟪u, v⟫` is `h u v`. -/
+/-- The inner product structure on {lean}`E` given by a positive definite Hermitian form {lean}`h`:
+the inner product $`\langle u, v \rangle` is $`h(u, v)`. -/
 @[instance_reducible]
 def IsSymm.innerProductCore (hh : h.IsSymm) (hpos : ∀ v, v ≠ 0 → 0 < RCLike.re (h v v)) :
     InnerProductSpace.Core 𝕜 E where
@@ -183,13 +188,13 @@ def IsSymm.innerProductCore (hh : h.IsSymm) (hpos : ∀ v, v ≠ 0 → 0 < RCLik
     by_contra hne
     exact (hpos v hne).ne' (by simpa using congrArg RCLike.re hv)
 
-/-- The inner product of `IsSymm.innerProductCore` is the form. -/
+/-- The inner product of {name}`IsSymm.innerProductCore` is the form. -/
 theorem IsSymm.innerProductCore_inner (hh : h.IsSymm)
     (hpos : ∀ v, v ≠ 0 → 0 < RCLike.re (h v v)) (u v : E) :
     @inner 𝕜 E (hh.innerProductCore hpos).toInner u v = h u v :=
   (rfl)
 
-/-- The inner product of the inner product space built from `IsSymm.innerProductCore` is the
+/-- The inner product of the inner product space built from {name}`IsSymm.innerProductCore` is the
 form. -/
 theorem IsSymm.inner_ofCore_innerProductCore (hh : h.IsSymm)
     (hpos : ∀ v, v ≠ 0 → 0 < RCLike.re (h v v)) (u v : E) :
@@ -198,7 +203,7 @@ theorem IsSymm.inner_ofCore_innerProductCore (hh : h.IsSymm)
     inner 𝕜 u v = h u v :=
   (rfl)
 
-/-- **A sesquilinear form which is real diagonal in a basis is Hermitian.** -/
+/-- *A sesquilinear form which is real diagonal in a basis is Hermitian.* -/
 theorem isSymm_of_basis_diag {ι : Type*} [DecidableEq ι] {B : E →ₗ⋆[𝕜] E →ₗ[𝕜] 𝕜}
     (bs : Module.Basis ι 𝕜 E) {w : ι → ℝ}
     (hB : ∀ i j, B (bs i) (bs j) = if i = j then (w i : 𝕜) else 0) : B.IsSymm := by

@@ -9,6 +9,8 @@ public import TauCeti.Analysis.InnerProductSpace.Projection.NormalKernels
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import TauCeti.Analysis.Normed.Operator.Semilinear
 
+set_option doc.verso true
+
 /-!
 # Conjugate determinant bounds for orthogonal compressions
 
@@ -19,21 +21,22 @@ on the transported size of an operator on the trial subspace gives a determinant
 its compression. For the comparison operator of a theta lift, the complement inside the
 joint kernel is the space of false lifts.
 
-This is the estimate `New.Data.IsComparisonOperator.norm_map_det_liftCompression_le` in
-[lsernau/grh-lean, `New/OneLift/LiftVolumeHeight.lean`][short-proof].
+This is the estimate [New.Data.IsComparisonOperator.norm_map_det_liftCompression_le][short-proof]
+in lsernau/grh-lean, in the file New/OneLift/LiftVolumeHeight.lean.
 
-[short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/OneLift/LiftVolumeHeight.lean
+[short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/OneLift/LiftVolumeHeight.lean#L695
 -/
 
 public section
 
 namespace LinearMap
 
-/-- Let `Z` lie in the joint kernel of normal operators `A i`, and let `f` be an injective
-`σ`-semilinear map intertwining them with normal operators `B i`. If `U` sends `Z` into the
-orthogonal complement of the unwanted part of the joint kernel and expands the transported
-norm on `Z` by at most `r`, then `‖σ (det (pr_Z U |_Z))‖ ≤ r ^ dim Z`. The map `f` need not
-be an isometry. -/
+/-- Let {lean}`Z` lie in the joint kernel of normal operators $`A(i)`, and let {lean}`f` be an
+injective {lean}`σ`-semilinear map intertwining them with normal operators $`B(i)`. If {lean}`U`
+sends {lean}`Z` into the orthogonal complement of the unwanted part of the joint kernel and expands
+the transported norm on {lean}`Z` by at most {lean}`r`, then
+$`\|\sigma(\det(\operatorname{pr}_Z U|_Z))\| \le r^{\dim Z}`. The map {lean}`f` need not be an
+isometry. -/
 theorem norm_map_det_compression_le_of_intertwining_normal
     {E F ι : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E]
     [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]

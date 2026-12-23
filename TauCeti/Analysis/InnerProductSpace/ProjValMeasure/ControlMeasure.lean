@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.InnerProductSpace.ProjValMeasure.Null
 public import Mathlib.MeasureTheory.Measure.WithDensityFinite
 
+set_option doc.verso true
+
 /-!
 # Finite control measures for projection-valued measures
 
@@ -19,7 +21,7 @@ A separable Hilbert space supplies such a family without a nontriviality assumpt
 
 ## References
 
-* G. Teschl, *Mathematical Methods in Quantum Mechanics*, first edition, AMS, 2009,
+* G. Teschl, _Mathematical Methods in Quantum Mechanics_, first edition, AMS, 2009,
   Sections 3.1 and 3.3, Lemma 3.16, for spectral and maximal spectral measures.
 -/
 

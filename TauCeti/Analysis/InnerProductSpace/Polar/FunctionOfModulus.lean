@@ -10,37 +10,45 @@ public import TauCeti.Analysis.InnerProductSpace.Polar.Norm
 public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Frobenius.Basic
 
 import TauCeti.Analysis.InnerProductSpace.Trace.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norms and trace pairing of a function of the modulus behind the polar factor
 
-Let `X : E →ₗ[𝕜] F` be a linear map between finite-dimensional inner product spaces, with
-canonical polar factor `U`, modulus `|X|`, singular values `σᵢ` and rank `r`. For a real function
-`f`, the map `U f(|X|)` sends the `i`-th right singular vector `vᵢ` of `X` to `f(σᵢ) uᵢ`, where
-`uᵢ` is the `i`-th left singular vector; the polar factor itself sends `vᵢ` to `uᵢ`. Since `U`
-vanishes on `ker X`, the map `U f(|X|)` depends only on the values of `f` at the nonzero singular
-values `σ₀, …, σ_{r-1}`, and the left singular vectors `u₀, …, u_{r-1}` are orthonormal. So
+Let $`X`, $`\Bbbk`-linear from $`E` to $`F`, be a linear map between finite-dimensional inner
+product spaces, with canonical polar factor $`U`, modulus $`|X|`, singular values $`\sigma_i` and
+rank $`r`. For a real function $`f`, the map $`U f(|X|)` sends the $`i`-th right singular vector
+$`v_i` of $`X` to $`f(\sigma_i) u_i`, where $`u_i` is the $`i`-th left singular vector; the polar
+factor itself sends $`v_i` to $`u_i`. Since $`U` vanishes on $`\ker X`, the map $`U f(|X|)` depends
+only on the values of $`f` at the nonzero singular values $`\sigma_0, \ldots, \sigma_{r-1}`, and the
+left singular vectors $`u_0, \ldots, u_{r-1}` are orthonormal. So
 
-* `‖U f(|X|)‖_op = maxᵢ<r |f(σᵢ)|`,
-* `‖U f(|X|)‖_F² = ∑ᵢ<r f(σᵢ)²`,
-* `⟪U f(|X|), X⟫ = ∑ᵢ<r σᵢ f(σᵢ)` for the real trace pairing `LinearMap.traceInner`.
+* $`\|U f(|X|)\|_{\mathrm{op}} = \max_{i<r} |f(\sigma_i)|`,
+* $`\|U f(|X|)\|_F^2 = \sum_{i<r} f(\sigma_i)^2`,
+* $`\langle U f(|X|), X\rangle = \sum_{i<r} \sigma_i f(\sigma_i)` for the real trace pairing
+  {name}`LinearMap.traceInner`.
 
-No hypothesis on `f` is needed, not even `f 0 = 0`. Odd polynomial iterations of Newton–Schulz
-type have the form `U p(|X|)`, and so does their deviation from `U`, which is `U (p - 1)(|X|)`;
-these formulas turn their operator-norm and Frobenius errors, and their alignment with `X`, into
+No hypothesis on $`f` is needed, not even $`f(0) = 0`. Odd polynomial iterations of Newton–Schulz
+type have the form $`U p(|X|)`, and so does their deviation from $`U`, which is $`U (p - 1)(|X|)`;
+these formulas turn their operator-norm and Frobenius errors, and their alignment with $`X`, into
 finite computations on the singular values.
 
 ## Main statements
 
-* `LinearMap.polarFactor_rightSingularBasis`: `U vᵢ = uᵢ`.
-* `LinearMap.polarFactor_comp_cfc_congr`: `U f(|X|)` only depends on `f` at the nonzero
-  singular values of `X`.
-* `LinearMap.opNorm_polarFactor_comp_cfc_le_iff`, `LinearMap.opNorm_polarFactor_comp_cfc`: the
-  operator norm of `U f(|X|)` is the largest `|f(σᵢ)|` over the nonzero singular values.
-* `LinearMap.sq_frobenius_polarFactor_comp_cfc`: `‖U f(|X|)‖_F² = ∑ᵢ<r f(σᵢ)²`.
-* `LinearMap.traceInner_polarFactor_comp_cfc`: `⟪U f(|X|), X⟫ = ∑ᵢ<r σᵢ f(σᵢ)`.
-* `LinearMap.mul_nuclear_le_traceInner_polarFactor_comp_cfc`: if `κ ≤ f(σᵢ)` for `i < r`, then
-  `κ ‖X‖₁ ≤ ⟪U f(|X|), X⟫`.
+* {forward}`LinearMap.polarFactor_rightSingularBasis`: $`U v_i = u_i`.
+* {forward}`LinearMap.polarFactor_comp_cfc_congr`: $`U f(|X|)` only depends on $`f` at the nonzero
+  singular values of $`X`.
+* {forward}`LinearMap.opNorm_polarFactor_comp_cfc_le_iff`,
+  {forward}`LinearMap.opNorm_polarFactor_comp_cfc`: the operator norm of $`U f(|X|)` is the largest
+  $`|f(\sigma_i)|` over the nonzero singular values.
+* {forward}`LinearMap.sq_frobenius_polarFactor_comp_cfc`:
+  $`\|U f(|X|)\|_F^2 = \sum_{i<r} f(\sigma_i)^2`.
+* {forward}`LinearMap.traceInner_polarFactor_comp_cfc`:
+  $`\langle U f(|X|), X\rangle = \sum_{i<r} \sigma_i f(\sigma_i)`.
+* {forward}`LinearMap.mul_nuclear_le_traceInner_polarFactor_comp_cfc`: if $`\kappa \le f(\sigma_i)`
+  for $`i < r`, then $`\kappa \|X\|_1 \le \langle U f(|X|), X\rangle`.
 -/
 
 public section
@@ -54,8 +62,8 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
   (X : E →ₗ[𝕜] F) (f : ℝ → ℝ)
 
-/-- The polar factor sends each right singular vector `vᵢ` to the corresponding left singular
-vector `uᵢ`; both sides vanish when `σᵢ = 0`. -/
+/-- The polar factor sends each right singular vector $`v_i` to the corresponding left singular
+vector $`u_i`; both sides vanish when $`\sigma_i = 0`. -/
 @[simp]
 theorem polarFactor_rightSingularBasis (i : Fin (finrank 𝕜 E)) :
     X.polarFactor (X.rightSingularBasis i) = X.leftSingularVector i := by
@@ -65,15 +73,15 @@ theorem polarFactor_rightSingularBasis (i : Fin (finrank 𝕜 E)) :
   · exact (X.comp_operatorAbs_eq_iff_apply_rightSingularBasis _).1 X.polarFactor_comp_operatorAbs
       i hσ
 
-/-- `U f(|X|)` sends the right singular vector `vᵢ` to `f(σᵢ) uᵢ`. -/
+/-- $`U f(|X|)` sends the right singular vector $`v_i` to $`f(\sigma_i) u_i`. -/
 theorem polarFactor_comp_cfc_rightSingularBasis (i : Fin (finrank 𝕜 E)) :
     (X.polarFactor ∘ₗ X.isSymmetric_operatorAbs.cfc f) (X.rightSingularBasis i) =
       (f (X.singularValues i) : 𝕜) • X.leftSingularVector i := by
   rw [comp_apply, X.isSymmetric_operatorAbs.cfc_apply_of_apply_eq_smul f
     (X.operatorAbs_rightSingularBasis i), map_smul, polarFactor_rightSingularBasis]
 
-/-- The map `U f(|X|)` only depends on the values of `f` at the nonzero singular values of `X`:
-the polar factor vanishes on `ker X`, where `|X|` vanishes. -/
+/-- The map $`U f(|X|)` only depends on the values of {lean}`f` at the nonzero singular values of
+{lean}`X`: the polar factor vanishes on {lean}`ker X`, where $`|X|` vanishes. -/
 theorem polarFactor_comp_cfc_congr {f g : ℝ → ℝ}
     (h : ∀ i, X.singularValues i ≠ 0 → f (X.singularValues i) = g (X.singularValues i)) :
     X.polarFactor ∘ₗ X.isSymmetric_operatorAbs.cfc f =
@@ -85,7 +93,8 @@ theorem polarFactor_comp_cfc_congr {f g : ℝ → ℝ}
   · simp [(X.leftSingularVector_eq_zero_iff).2 hσ]
   · rw [h i hσ]
 
-/-- `U f(|X|)` stretches a right singular vector of nonzero singular value `σᵢ` by `|f(σᵢ)|`. -/
+/-- $`U f(|X|)` stretches a right singular vector of nonzero singular value $`\sigma_i` by
+$`|f(\sigma_i)|`. -/
 theorem norm_polarFactor_comp_cfc_rightSingularBasis {i : Fin (finrank 𝕜 E)}
     (hi : X.singularValues i ≠ 0) :
     ‖(X.polarFactor ∘ₗ X.isSymmetric_operatorAbs.cfc f) (X.rightSingularBasis i)‖ =
@@ -93,14 +102,14 @@ theorem norm_polarFactor_comp_cfc_rightSingularBasis {i : Fin (finrank 𝕜 E)}
   rw [polarFactor_comp_cfc_rightSingularBasis, norm_smul, RCLike.norm_ofReal,
     X.norm_leftSingularVector hi, mul_one]
 
-/-- Replacing the value of `f` at `0` by `0` does not change `U f(|X|)`. -/
+/-- Replacing the value of {lean}`f` at $`0` by $`0` does not change $`U f(|X|)`. -/
 private theorem polarFactor_comp_cfc_eq_ite :
     X.polarFactor ∘ₗ X.isSymmetric_operatorAbs.cfc f =
       X.polarFactor ∘ₗ X.isSymmetric_operatorAbs.cfc (fun t ↦ if t = 0 then 0 else f t) :=
   X.polarFactor_comp_cfc_congr fun _ hi ↦ by simp [hi]
 
-/-- **Operator-norm bound.** If `|f(σ)| ≤ C` at every nonzero singular value `σ` of `X`, then
-`‖U f(|X|) x‖ ≤ C ‖x‖`. -/
+/-- *Operator-norm bound.* If $`|f(\sigma)| \le C` at every nonzero singular value $`\sigma` of
+{lean}`X`, then $`\|U f(|X|) x\| \le C \|x\|`. -/
 theorem norm_polarFactor_comp_cfc_apply_le {C : ℝ} (hC : 0 ≤ C)
     (h : ∀ i, X.singularValues i ≠ 0 → |f (X.singularValues i)| ≤ C) (x : E) :
     ‖(X.polarFactor ∘ₗ X.isSymmetric_operatorAbs.cfc f) x‖ ≤ C * ‖x‖ := by
@@ -112,8 +121,8 @@ theorem norm_polarFactor_comp_cfc_apply_le {C : ℝ} (hC : 0 ≤ C)
   · simpa using hC
   · exact h i h0
 
-/-- **The operator norm of `U f(|X|)`**: for `C ≥ 0`, `‖U f(|X|)‖ ≤ C` exactly when
-`|f(σ)| ≤ C` at every nonzero singular value `σ` of `X`. -/
+/-- *The operator norm of $`U f(|X|)`*: for $`C \ge 0`, $`\|U f(|X|)\| \le C` exactly when
+$`|f(\sigma)| \le C` at every nonzero singular value $`\sigma` of {lean}`X`. -/
 theorem opNorm_polarFactor_comp_cfc_le_iff {C : ℝ} (hC : 0 ≤ C) :
     opNorm 𝕜 E F (X.polarFactor ∘ₗ X.isSymmetric_operatorAbs.cfc f) ≤ C ↔
       ∀ i, X.singularValues i ≠ 0 → |f (X.singularValues i)| ≤ C := by
@@ -127,8 +136,8 @@ theorem opNorm_polarFactor_comp_cfc_le_iff {C : ℝ} (hC : 0 ≤ C) :
     exact hle
   · exact opNorm_le_bound _ hC (X.norm_polarFactor_comp_cfc_apply_le f hC h)
 
-/-- **The operator norm of `U f(|X|)`** is the largest value of `|f(σᵢ)|` over the nonzero
-singular values `σ₀, …, σ_{r-1}` of `X`, and `0` when `X = 0`. -/
+/-- *The operator norm of $`U f(|X|)`* is the largest value of $`|f(\sigma_i)|` over the nonzero
+singular values $`\sigma_0, \ldots, \sigma_{r-1}` of {lean}`X`, and $`0` when $`X = 0`. -/
 theorem opNorm_polarFactor_comp_cfc :
     opNorm 𝕜 E F (X.polarFactor ∘ₗ X.isSymmetric_operatorAbs.cfc f) =
       ⨆ i : Fin (finrank 𝕜 (range X)), |f (X.singularValues i)| := by
@@ -142,8 +151,8 @@ theorem opNorm_polarFactor_comp_cfc :
       (⟨i, X.singularValues_ne_zero_iff_lt_finrank_range.1 hi⟩ : Fin _)
   · exact (X.opNorm_polarFactor_comp_cfc_le_iff f (apply_nonneg _ _)).1 le_rfl i (hσ i)
 
-/-- **The Frobenius seminorm of `U f(|X|)`**: `‖U f(|X|)‖_F² = ∑ᵢ<r f(σᵢ)²`, the sum over the
-nonzero singular values `σ₀, …, σ_{r-1}` of `X`. -/
+/-- *The Frobenius seminorm of $`U f(|X|)`*: $`\|U f(|X|)\|_F^2 = \sum_{i<r} f(\sigma_i)^2`, the sum
+over the nonzero singular values $`\sigma_0, \ldots, \sigma_{r-1}` of {lean}`X`. -/
 theorem sq_frobenius_polarFactor_comp_cfc :
     TauCeti.UnitarilyInvariantSeminorm.frobenius 𝕜 E F
         (X.polarFactor ∘ₗ X.isSymmetric_operatorAbs.cfc f) ^ 2 =
@@ -165,9 +174,9 @@ theorem sq_frobenius_polarFactor_comp_cfc :
   simp [hg, hσ]
 
 open scoped InnerProductSpace in
-/-- **The alignment of `U f(|X|)` with `X`**: the real trace pairing is
-`⟪U f(|X|), X⟫ = ∑ᵢ<r σᵢ f(σᵢ)`, the sum over the nonzero singular values `σ₀, …, σ_{r-1}`
-of `X`. -/
+/-- *The alignment of $`U f(|X|)` with {lean}`X`*: the real trace pairing is
+$`\langle U f(|X|), X\rangle = \sum_{i<r} \sigma_i f(\sigma_i)`, the sum over the nonzero singular
+values $`\sigma_0, \ldots, \sigma_{r-1}` of {lean}`X`. -/
 theorem traceInner_polarFactor_comp_cfc :
     traceInner (X.polarFactor ∘ₗ X.isSymmetric_operatorAbs.cfc f) X =
       ∑ i ∈ Finset.range (finrank 𝕜 (range X)), X.singularValues i * f (X.singularValues i) := by
@@ -186,9 +195,9 @@ theorem traceInner_polarFactor_comp_cfc :
   rw [X.sum_fin_singularValues (fun t ↦ t * f t) (zero_mul _), Finsupp.sum,
     support_singularValues]
 
-/-- **Lower bound for the alignment of `U f(|X|)` with `X`.** If `κ ≤ f(σ)` at every nonzero
-singular value `σ` of `X`, then `κ ‖X‖₁ ≤ ⟪U f(|X|), X⟫`, where `‖X‖₁` is the nuclear
-seminorm. -/
+/-- *Lower bound for the alignment of $`U f(|X|)` with {lean}`X`.* If $`\kappa \le f(\sigma)` at
+every nonzero singular value $`\sigma` of {lean}`X`, then
+$`\kappa \|X\|_1 \le \langle U f(|X|), X\rangle`, where $`\|X\|_1` is the nuclear seminorm. -/
 theorem mul_nuclear_le_traceInner_polarFactor_comp_cfc {κ : ℝ}
     (h : ∀ i, X.singularValues i ≠ 0 → κ ≤ f (X.singularValues i)) :
     κ * nuclear 𝕜 E F X ≤ traceInner (X.polarFactor ∘ₗ X.isSymmetric_operatorAbs.cfc f) X := by

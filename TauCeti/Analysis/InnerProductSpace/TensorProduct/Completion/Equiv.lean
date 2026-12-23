@@ -6,43 +6,55 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.InnerProductSpace.TensorProduct.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Structural equivalences of completed Hilbert tensor products
 
 This file constructs the canonical linear isometric equivalences for completed Hilbert tensor
-products `Completion (E ⊗[𝕜] F)`, and the amplifications of isomorphisms of the factors, and
-records how operator tensor products and amplifications interact with them:
+products $`\operatorname{Completion}(E \otimes_{\mathbb{k}} F)`, and the amplifications of
+isomorphisms of the factors, and records how operator tensor products and amplifications interact
+with them:
 
-* **Partial completions**: completing one factor first does not change the completed tensor
-  product (`TensorProduct.denseRange_rTensor_toComplₗᵢ`), yielding unitaries
-  `E ⊗̂ F ≃ Ê ⊗̂ F` and `E ⊗̂ F ≃ E ⊗̂ F̂` (`TensorProduct.completionLeftIsometry`,
-  `TensorProduct.completionRightIsometry`).
-* **Associator**: `TensorProduct.assocIsometryCompletion` extends `TensorProduct.assocIsometry`
-  to `(E ⊗̂ F) ⊗̂ G ≃ E ⊗̂ (F ⊗̂ G)`, is uniquely determined on triple pure tensors
-  (`TensorProduct.completion_ext₃`, `TensorProduct.eq_assocIsometryCompletion_iff`), is natural in
-  each factor (`TensorProduct.mapLCompletion_mapLCompletion_assocIsometryCompletion`), and
-  intertwines iterated amplifications and their `conjStarAlgEquiv` images.
-* **Scalar units**: `TensorProduct.lidIsometryCompletion` and
-  `TensorProduct.ridIsometryCompletion` identify `𝕜 ⊗̂ E` and `E ⊗̂ 𝕜` with `E` when `E` is
-  complete, intertwining amplifications with the identity.
-* **Flip conjugation**: `TensorProduct.conjStarAlgEquiv_commIsometry_completion_rTensorCompletion`
-  and `TensorProduct.conjStarAlgEquiv_commIsometry_completion_lTensorCompletion`.
-* **Amplified isomorphisms**: an isomorphism `S : E ≃ E'` of inner product spaces, not necessarily
-  isometric, amplifies to an isomorphism `S ⊗ 1 : E ⊗̂ F ≃ E' ⊗̂ F` with inverse `S⁻¹ ⊗ 1`
-  (`ContinuousLinearEquiv.rTensorCompletion`), and symmetrically to `1 ⊗ S`
-  (`ContinuousLinearEquiv.lTensorCompletion`). So precomposing a bounded operator `f` with `S`
-  does not change the range of its amplification
-  (`ContinuousLinearMap.range_rTensorCompletion_comp_continuousLinearEquiv`,
-  `ContinuousLinearMap.range_lTensorCompletion_comp_continuousLinearEquiv`): for instance the
-  image of `G_A ⊗̂ F` in `E ⊗̂ F` for the graph space `G_A` of an operator `A` does not change when
-  `G_A` is replaced by an isomorphic space, such as a Sobolev space.
+* *Partial completions*: completing one factor first does not change the completed tensor product
+  ({forward}`TensorProduct.denseRange_rTensor_toComplₗᵢ`), yielding unitaries
+  $`E \hat{\otimes} F \simeq \hat{E} \hat{\otimes} F` and
+  $`E \hat{\otimes} F \simeq E \hat{\otimes} \hat{F}`
+  ({forward}`TensorProduct.completionLeftIsometry`,
+  {forward}`TensorProduct.completionRightIsometry`).
+* *Associator*: {forward}`TensorProduct.assocIsometryCompletion` extends
+  {name}`TensorProduct.assocIsometry` to
+  $`(E \hat{\otimes} F) \hat{\otimes} G \simeq E \hat{\otimes} (F \hat{\otimes} G)`, is uniquely
+  determined on triple pure tensors ({forward}`TensorProduct.completion_ext₃`,
+  {forward}`TensorProduct.eq_assocIsometryCompletion_iff`), is natural in each factor
+  ({forward}`TensorProduct.mapLCompletion_mapLCompletion_assocIsometryCompletion`), and intertwines
+  iterated amplifications and their {name}`LinearIsometryEquiv.conjStarAlgEquiv` images.
+* *Scalar units*: {forward}`TensorProduct.lidIsometryCompletion` and
+  {forward}`TensorProduct.ridIsometryCompletion` identify $`\mathbb{k} \hat{\otimes} E` and
+  $`E \hat{\otimes} \mathbb{k}` with $`E` when $`E` is complete, intertwining amplifications with
+  the identity.
+* *Flip conjugation*:
+  {forward}`TensorProduct.conjStarAlgEquiv_commIsometry_completion_rTensorCompletion` and
+  {forward}`TensorProduct.conjStarAlgEquiv_commIsometry_completion_lTensorCompletion`.
+* *Amplified isomorphisms*: an isomorphism $`S : E \simeq E'` of inner product spaces, not
+  necessarily isometric, amplifies to an isomorphism
+  $`S \otimes 1 : E \hat{\otimes} F \simeq E' \hat{\otimes} F` with inverse $`S^{-1} \otimes 1`
+  ({forward}`ContinuousLinearEquiv.rTensorCompletion`), and symmetrically to $`1 \otimes S`
+  ({forward}`ContinuousLinearEquiv.lTensorCompletion`). So precomposing a bounded operator $`f` with
+  $`S` does not change the range of its amplification
+  ({forward}`ContinuousLinearMap.range_rTensorCompletion_comp_continuousLinearEquiv`,
+  {forward}`ContinuousLinearMap.range_lTensorCompletion_comp_continuousLinearEquiv`): for instance
+  the image of $`G_A \hat{\otimes} F` in $`E \hat{\otimes} F` for the graph space $`G_A` of an
+  operator $`A` does not change when $`G_A` is replaced by an isomorphic space, such as a Sobolev
+  space.
 
 ## References
 
-* R. V. Kadison, J. R. Ringrose, *Fundamentals of the Theory of Operator Algebras*, Vol. I,
+* R. V. Kadison, J. R. Ringrose, _Fundamentals of the Theory of Operator Algebras_, Vol. I,
   Academic Press, 1983, §2.6.
-* M. Takesaki, *Theory of Operator Algebras I*, Springer, 1979, Chapter IV, §1.
+* M. Takesaki, _Theory of Operator Algebras I_, Springer, 1979, Chapter IV, §1.
 -/
 
 public section
@@ -62,8 +74,9 @@ namespace TensorProduct
 section Associator
 
 variable (𝕜 E F) in
-/-- The pure tensors `x ⊗ₜ y` with `x` in `E` have dense span in `Completion E ⊗[𝕜] F`, so the
-algebraic tensor product `E ⊗[𝕜] F` is dense there. -/
+/-- The pure tensors $`x \otimes y` with {lean}`x` in {lean}`E` have dense span in
+{lean}`Completion E ⊗[𝕜] F`, so the algebraic tensor product $`E \otimes_{\mathbb{k}} F` is dense
+there. -/
 theorem denseRange_rTensor_toComplₗᵢ :
     DenseRange ((Completion.toComplₗᵢ (𝕜 := 𝕜) (E := E)).rTensor F) := by
   have := ContinuousLinearMap.denseRange_rTensor F
@@ -73,21 +86,21 @@ theorem denseRange_rTensor_toComplₗᵢ :
 
 variable (𝕜 E F) in
 /-- Completing the left factor does not change the completed tensor product:
-`E ⊗̂ F ≃ Ê ⊗̂ F`, sending `x ⊗ₜ y` to `x ⊗ₜ y`. -/
+$`E \hat{\otimes} F \simeq \hat{E} \hat{\otimes} F`, sending $`x \otimes y` to $`x \otimes y`. -/
 def completionLeftIsometry :
     Completion (E ⊗[𝕜] F) ≃ₗᵢ[𝕜] Completion (Completion E ⊗[𝕜] F) :=
   LinearIsometry.completionEquivOfDenseRange _ (denseRange_rTensor_toComplₗᵢ 𝕜 E F)
 
 variable (𝕜 E F) in
 /-- Completing the right factor does not change the completed tensor product:
-`E ⊗̂ F ≃ E ⊗̂ F̂`, sending `x ⊗ₜ y` to `x ⊗ₜ y`. -/
+$`E \hat{\otimes} F \simeq E \hat{\otimes} \hat{F}`, sending $`x \otimes y` to $`x \otimes y`. -/
 def completionRightIsometry :
     Completion (E ⊗[𝕜] F) ≃ₗᵢ[𝕜] Completion (E ⊗[𝕜] Completion F) :=
   (commIsometry 𝕜 E F).completion.trans <| (completionLeftIsometry 𝕜 F E).trans
     (commIsometry 𝕜 (Completion F) E).completion
 
 /-- On the algebraic tensor product, completing the left factor is
-`LinearIsometry.rTensor` of the inclusion `E → Ê`. -/
+{name}`LinearIsometry.rTensor` of the inclusion {forward_lean}`E → Ê`. -/
 @[simp]
 theorem completionLeftIsometry_coe (u : E ⊗[𝕜] F) :
     completionLeftIsometry 𝕜 E F u =
@@ -106,7 +119,7 @@ theorem completionRightIsometry_coe_tmul (x : E) (y : F) :
   simp [completionRightIsometry]
 
 /-- On the algebraic tensor product, completing the right factor is
-`LinearIsometry.lTensor` of the inclusion `F → F̂`. -/
+{name}`LinearIsometry.lTensor` of the inclusion $`F \to \hat{F}`. -/
 @[simp]
 theorem completionRightIsometry_coe (u : E ⊗[𝕜] F) :
     completionRightIsometry 𝕜 E F u =
@@ -129,14 +142,14 @@ theorem completionRightIsometry_symm_coe_tmul (x : E) (y : F) :
   (LinearIsometryEquiv.symm_apply_eq _).2 (completionRightIsometry_coe_tmul x y).symm
 
 variable (𝕜 E F G) in
-/-- The associator `(E ⊗̂ F) ⊗̂ G ≃ E ⊗̂ (F ⊗̂ G)` of completed tensor products, extending
-`TensorProduct.assocIsometry`. -/
+/-- The associator $`(E \hat{\otimes} F) \hat{\otimes} G \simeq E \hat{\otimes} (F \hat{\otimes} G)`
+of completed tensor products, extending {name}`TensorProduct.assocIsometry`. -/
 def assocIsometryCompletion :
     Completion (Completion (E ⊗[𝕜] F) ⊗[𝕜] G) ≃ₗᵢ[𝕜] Completion (E ⊗[𝕜] Completion (F ⊗[𝕜] G)) :=
   (completionLeftIsometry 𝕜 (E ⊗[𝕜] F) G).symm.trans <|
     (assocIsometry 𝕜 E F G).completion.trans (completionRightIsometry 𝕜 E (F ⊗[𝕜] G))
 
-/-- The associator sends `(x ⊗ₜ y) ⊗ₜ z` to `x ⊗ₜ (y ⊗ₜ z)`. -/
+/-- The associator sends $`(x \otimes y) \otimes z` to $`x \otimes (y \otimes z)`. -/
 @[simp]
 theorem assocIsometryCompletion_coe_tmul (x : E) (y : F) (z : G) :
     assocIsometryCompletion 𝕜 E F G
@@ -146,7 +159,7 @@ theorem assocIsometryCompletion_coe_tmul (x : E) (y : F) (z : G) :
         E ⊗[𝕜] Completion (F ⊗[𝕜] G)) := by
   simp [assocIsometryCompletion]
 
-/-- The inverse associator sends `x ⊗ₜ (y ⊗ₜ z)` to `(x ⊗ₜ y) ⊗ₜ z`. -/
+/-- The inverse associator sends $`x \otimes (y \otimes z)` to $`(x \otimes y) \otimes z`. -/
 @[simp]
 theorem assocIsometryCompletion_symm_coe_tmul (x : E) (y : F) (z : G) :
     (assocIsometryCompletion 𝕜 E F G).symm
@@ -156,8 +169,8 @@ theorem assocIsometryCompletion_symm_coe_tmul (x : E) (y : F) (z : G) :
         Completion (E ⊗[𝕜] F) ⊗[𝕜] G) :=
   (LinearIsometryEquiv.symm_apply_eq _).2 (assocIsometryCompletion_coe_tmul x y z).symm
 
-/-- Two bounded operators from the completed tensor product of `E ⊗̂ F` and `G` to a Hausdorff
-space agree when they agree on the triple pure tensors `(x ⊗ₜ y) ⊗ₜ z`. -/
+/-- Two bounded operators from the completed tensor product of $`E \hat{\otimes} F` and {lean}`G` to
+a Hausdorff space agree when they agree on the triple pure tensors $`(x \otimes y) \otimes z`. -/
 theorem completion_ext₃ {M : Type*} [AddCommGroup M] [Module 𝕜 M] [TopologicalSpace M]
     [T2Space M] {l l' : Completion (Completion (E ⊗[𝕜] F) ⊗[𝕜] G) →L[𝕜] M}
     (h : ∀ x y z, l (((x ⊗ₜ[𝕜] y : E ⊗[𝕜] F) : Completion (E ⊗[𝕜] F)) ⊗ₜ[𝕜] z :
@@ -172,7 +185,8 @@ theorem completion_ext₃ {M : Type*} [AddCommGroup M] [Module 𝕜 M] [Topologi
       completion_ext fun x y ↦ by simpa using h x y z
     simpa using congr($hz c)
 
-/-- The associator is the only bounded operator sending `(x ⊗ₜ y) ⊗ₜ z` to `x ⊗ₜ (y ⊗ₜ z)`. -/
+/-- The associator is the only bounded operator sending $`(x \otimes y) \otimes z` to
+$`x \otimes (y \otimes z)`. -/
 theorem eq_assocIsometryCompletion_iff
     {T : Completion (Completion (E ⊗[𝕜] F) ⊗[𝕜] G) →L[𝕜]
       Completion (E ⊗[𝕜] Completion (F ⊗[𝕜] G))} :
@@ -184,7 +198,8 @@ theorem eq_assocIsometryCompletion_iff
   ⟨fun h x y z ↦ by simp [h], fun h ↦ completion_ext₃ fun x y z ↦ by simp [h]⟩
 
 /-- The associator of completed tensor products is natural in each factor:
-`(f ⊗ (g ⊗ h)) ∘ assoc = assoc ∘ ((f ⊗ g) ⊗ h)`. -/
+$`(f \otimes (g \otimes h)) \circ \operatorname{assoc} = \operatorname{assoc} \circ ((f \otimes g) \otimes h)`.
+-/
 theorem mapLCompletion_mapLCompletion_assocIsometryCompletion (f : E →L[𝕜] E')
     (g : F →L[𝕜] F') (h : G →L[𝕜] G') (u : Completion (Completion (E ⊗[𝕜] F) ⊗[𝕜] G)) :
     mapLCompletion f (mapLCompletion g h) (assocIsometryCompletion 𝕜 E F G u) =
@@ -217,8 +232,8 @@ theorem conjStarAlgEquiv_commIsometry_completion_lTensorCompletion (g : F →L[�
       LinearIsometryEquiv.completion_apply_coe]
 
 variable (𝕜 E) in
-/-- Left scalar unit identification `Completion (𝕜 ⊗[𝕜] E) ≃ₗᵢ[𝕜] E` for complete `E`, extending
-`TensorProduct.lidIsometry`. -/
+/-- Left scalar unit identification {lean}`Completion (𝕜 ⊗[𝕜] E) ≃ₗᵢ[𝕜] E` for complete {lean}`E`,
+extending {name}`TensorProduct.lidIsometry`. -/
 def lidIsometryCompletion [CompleteSpace E] : Completion (𝕜 ⊗[𝕜] E) ≃ₗᵢ[𝕜] E :=
   (lidIsometry 𝕜 E).toLinearEquiv.extendOfIsometry Completion.toComplₗᵢ.toLinearMap LinearMap.id
     Completion.denseRange_coe Function.surjective_id.denseRange fun _ ↦ by simp
@@ -245,8 +260,8 @@ theorem conjStarAlgEquiv_lidIsometryCompletion_lTensorCompletion [CompleteSpace 
   ext; simp [LinearIsometryEquiv.conjStarAlgEquiv_apply_apply]
 
 variable (𝕜 E) in
-/-- Right scalar unit identification `Completion (E ⊗[𝕜] 𝕜) ≃ₗᵢ[𝕜] E` for complete `E`, extending
-`TensorProduct.ridIsometry`. -/
+/-- Right scalar unit identification {lean}`Completion (E ⊗[𝕜] 𝕜) ≃ₗᵢ[𝕜] E` for complete {lean}`E`,
+extending {name}`TensorProduct.ridIsometry`. -/
 def ridIsometryCompletion [CompleteSpace E] : Completion (E ⊗[𝕜] 𝕜) ≃ₗᵢ[𝕜] E :=
   (ridIsometry 𝕜 E).toLinearEquiv.extendOfIsometry Completion.toComplₗᵢ.toLinearMap LinearMap.id
     Completion.denseRange_coe Function.surjective_id.denseRange fun _ ↦ by simp
@@ -337,8 +352,8 @@ end TensorProduct
 namespace ContinuousLinearEquiv
 
 variable (F) in
-/-- The **left amplification** `S ⊗ 1 : E ⊗̂ F ≃ E' ⊗̂ F` of an isomorphism `S : E ≃ E'`, with
-inverse `S⁻¹ ⊗ 1`. -/
+/-- The *left amplification* $`S \otimes 1 : E \hat{\otimes} F \simeq E' \hat{\otimes} F` of an
+isomorphism $`S : E \simeq E'`, with inverse $`S^{-1} \otimes 1`. -/
 def rTensorCompletion (S : E ≃L[𝕜] E') : Completion (E ⊗[𝕜] F) ≃L[𝕜] Completion (E' ⊗[𝕜] F) :=
   .ofContinuousLinearMap ((S : E →L[𝕜] E').rTensorCompletion F)
     ((S.symm : E' →L[𝕜] E).rTensorCompletion F)
@@ -367,8 +382,8 @@ theorem symm_rTensorCompletion (S : E ≃L[𝕜] E') :
   (rfl)
 
 variable (E) in
-/-- The **right amplification** `1 ⊗ S : E ⊗̂ F ≃ E ⊗̂ F'` of an isomorphism `S : F ≃ F'`, with
-inverse `1 ⊗ S⁻¹`. -/
+/-- The *right amplification* $`1 \otimes S : E \hat{\otimes} F \simeq E \hat{\otimes} F'` of an
+isomorphism $`S : F \simeq F'`, with inverse $`1 \otimes S^{-1}`. -/
 def lTensorCompletion (S : F ≃L[𝕜] F') : Completion (E ⊗[𝕜] F) ≃L[𝕜] Completion (E ⊗[𝕜] F') :=
   .ofContinuousLinearMap ((S : F →L[𝕜] F').lTensorCompletion E)
     ((S.symm : F' →L[𝕜] F).lTensorCompletion E)
@@ -402,7 +417,7 @@ namespace ContinuousLinearMap
 
 variable (F) in
 /-- Precomposing with an isomorphism does not change the range of a left amplification:
-`range ((f ∘ S) ⊗ 1) = range (f ⊗ 1)`. -/
+$`\operatorname{range}((f \circ S) \otimes 1) = \operatorname{range}(f \otimes 1)`. -/
 theorem range_rTensorCompletion_comp_continuousLinearEquiv (f : E' →L[𝕜] G) (S : E ≃L[𝕜] E') :
     Set.range ((f ∘L (S : E →L[𝕜] E')).rTensorCompletion F) =
       Set.range (f.rTensorCompletion F) := by
@@ -411,7 +426,7 @@ theorem range_rTensorCompletion_comp_continuousLinearEquiv (f : E' →L[𝕜] G)
 
 variable (E) in
 /-- Precomposing with an isomorphism does not change the range of a right amplification:
-`range (1 ⊗ (g ∘ S)) = range (1 ⊗ g)`. -/
+$`\operatorname{range}(1 \otimes (g \circ S)) = \operatorname{range}(1 \otimes g)`. -/
 theorem range_lTensorCompletion_comp_continuousLinearEquiv (g : F' →L[𝕜] G) (S : F ≃L[𝕜] F') :
     Set.range ((g ∘L (S : F →L[𝕜] F')).lTensorCompletion E) =
       Set.range (g.lTensorCompletion E) := by

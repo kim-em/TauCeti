@@ -10,15 +10,18 @@ public import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth interpolation between symmetric operators
 
-Two bounded symmetric operators `Sm` and `Sp` on a real inner product space are joined by a `C¹`
-family of symmetric operators that equals `Sm` on `(-∞, -R]` and `Sp` on `[R, ∞)`, is locally
-constant off `[-R, R]`, and has norm at most `‖Sm‖ + ‖Sp - Sm‖`
-(`TauCeti.exists_contDiff_isSymmetric_interpolation`). The family interpolates through
-`Real.smoothTransition`.
+Two bounded symmetric operators $`S_m` and $`S_p` on a real inner product space are joined by a
+$`C^1` family of symmetric operators that equals $`S_m` on $`(-\infty, -R]` and $`S_p` on
+$`[R, \infty)`, is locally constant off $`[-R, R]`, and has norm at most $`\|S_m\| + \|S_p - S_m\|`
+({forward}`TauCeti.exists_contDiff_isSymmetric_interpolation`). The family interpolates through
+{name}`Real.smoothTransition`.
 -/
 
 public section
@@ -30,8 +33,9 @@ open scoped InnerProductSpace Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- A `C¹` family of symmetric operators equal to `Sm` on `(-∞, -R]` and to `Sp` on `[R, ∞)`, with
-norm at most `‖Sm‖ + ‖Sp - Sm‖`. It interpolates through `Real.smoothTransition`. -/
+/-- A $`C^1` family of symmetric operators equal to {lean}`Sm` on $`(-\infty, -R]` and to {lean}`Sp`
+on $`[R, \infty)`, with norm at most {lean}`‖Sm‖ + ‖Sp - Sm‖`. It interpolates through
+{name}`Real.smoothTransition`. -/
 theorem exists_contDiff_isSymmetric_interpolation {Sm Sp : E →L[ℝ] E}
     (hSm : (Sm : E →ₗ[ℝ] E).IsSymmetric) (hSp : (Sp : E →ₗ[ℝ] E).IsSymmetric) {R : ℝ}
     (hR : 0 < R) :

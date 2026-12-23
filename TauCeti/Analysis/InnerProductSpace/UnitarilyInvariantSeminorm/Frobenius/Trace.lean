@@ -9,40 +9,50 @@ public import TauCeti.Analysis.InnerProductSpace.Projection.Basic
 public import TauCeti.Analysis.InnerProductSpace.Symmetric.Projection
 public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Frobenius.Basic
 import TauCeti.Analysis.InnerProductSpace.Projection.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Frobenius seminorm through traces
 
-For linear maps `A B : E →ₗ[𝕜] F` between finite-dimensional inner product spaces, the
-Hilbert–Schmidt inner product of `A` and `B` is the trace `tr (A† B)`, and the Frobenius seminorm
-`‖A‖_F` of `TauCeti.UnitarilyInvariantSeminorm.frobenius` is its square root on the diagonal. This
-file records that identity, the Cauchy–Schwarz inequality `‖tr (A† B)‖ ≤ ‖A‖_F ‖B‖_F`, and the
-behaviour of `‖·‖_F` under orthogonal projections, the tools for second-moment arguments with
-linear maps.
+For linear maps $`A` and $`B` from $`E` to $`F` over $`\Bbbk` between finite-dimensional inner
+product spaces, the Hilbert–Schmidt inner product of $`A` and $`B` is the trace
+$`\operatorname{tr}(A^\dagger B)`, and the Frobenius seminorm $`\|A\|_F` of
+{name}`TauCeti.UnitarilyInvariantSeminorm.frobenius` is its square root on the diagonal. This file
+records that identity, the Cauchy–Schwarz inequality
+$`\|\operatorname{tr}(A^\dagger B)\| \le \|A\|_F \|B\|_F`, and the behaviour of $`\|\cdot\|_F` under
+orthogonal projections, the tools for second-moment arguments with linear maps.
 
 ## Main results
 
-* `TauCeti.UnitarilyInvariantSeminorm.sq_frobenius_eq_trace`: `‖A‖_F² = tr (A† A)`.
-* `TauCeti.UnitarilyInvariantSeminorm.norm_trace_adjoint_comp_le`: Cauchy–Schwarz,
-  `‖tr (A† B)‖ ≤ ‖A‖_F ‖B‖_F`.
-* `TauCeti.UnitarilyInvariantSeminorm.sq_frobenius_starProjection`: the orthogonal projection onto
-  `U` has `‖pr_U‖_F² = dim U`.
-* `Submodule.norm_trace_starProjection_comp_le`: `‖tr (pr_U Q)‖ ≤ √(dim U) ‖Q‖_F`.
-* `TauCeti.UnitarilyInvariantSeminorm.sq_frobenius_comp_starProjection` and
-  `TauCeti.UnitarilyInvariantSeminorm.sq_frobenius_starProjection_comp`: `‖A pr_U‖_F²` and
-  `‖pr_U Y‖_F²` as the Hilbert–Schmidt inner products `tr (pr_U† (A† A))` and `tr (pr_U† (Y Y†))`.
-* `TauCeti.UnitarilyInvariantSeminorm.sq_frobenius_eq_sq_frobenius_add_sq_frobenius`: an
-  orthogonal projection `p` splits `‖A‖_F² = ‖p A‖_F² + ‖(1 - p) A‖_F²`.
-* `TauCeti.UnitarilyInvariantSeminorm.sq_frobenius_one_sub_mul_comp_le`: for an orthogonal
-  projection `p` and any endomorphism `q`, `‖(1 - p q) A‖_F² ≤ ‖(1 - p) A‖_F² + ‖(1 - q) A‖_F²`.
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.sq_frobenius_eq_trace`:
+  $`\|A\|_F^2 = \operatorname{tr}(A^\dagger A)`.
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.norm_trace_adjoint_comp_le`: Cauchy–Schwarz,
+  $`\|\operatorname{tr}(A^\dagger B)\| \le \|A\|_F \|B\|_F`.
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.sq_frobenius_starProjection`: the orthogonal
+  projection onto $`U` has $`\|\operatorname{pr}_U\|_F^2 = \dim U`.
+* {forward}`Submodule.norm_trace_starProjection_comp_le`:
+  $`\|tr (pr_U Q)\| \le \sqrt{\dim U} \|Q\|_F`.
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.sq_frobenius_comp_starProjection` and
+  {forward}`TauCeti.UnitarilyInvariantSeminorm.sq_frobenius_starProjection_comp`:
+  $`\|A \operatorname{pr}_U\|_F^2` and $`\|\operatorname{pr}_U Y\|_F^2` as the Hilbert–Schmidt inner
+  products $`\operatorname{tr}(\operatorname{pr}_U^\dagger (A^\dagger A))` and
+  $`\operatorname{tr}(\operatorname{pr}_U^\dagger (Y Y^\dagger))`.
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.sq_frobenius_eq_sq_frobenius_add_sq_frobenius`: an
+  orthogonal projection $`p` splits $`\|A\|_F^2 = \|p A\|_F^2 + \|(1 - p) A\|_F^2`.
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.sq_frobenius_one_sub_mul_comp_le`: for an orthogonal
+  projection $`p` and any endomorphism $`q`,
+  $`\|(1 - p q) A\|_F^2 \le \|(1 - p) A\|_F^2 + \|(1 - q) A\|_F^2`.
 
 ## References
 
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer, 1997, Section IV.2.
-* `sq_frobenius_one_sub_mul_comp_le` is adapted from grh-lean
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC), file
-  `src/New/Spanning/SecondMoment/FewTranslates.lean`,
-  `New.hilbertSchmidtNorm_one_sub_mul_comp_sq_le`.
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer, 1997, Section IV.2.
+* {forward (full := TauCeti.UnitarilyInvariantSeminorm.sq_frobenius_one_sub_mul_comp_le)}`sq_frobenius_one_sub_mul_comp_le`
+  is adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026
+  Anthropic PBC), file
+  [src/New/Spanning/SecondMoment/FewTranslates.lean](https://github.com/lsernau/grh-lean/blob/main/src/New/Spanning/SecondMoment/FewTranslates.lean),
+  the source's lemma bounding the squared Hilbert–Schmidt norm of $`(1 - p q) A`.
 -/
 
 public section
@@ -57,18 +67,19 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
 
-/-- **The Frobenius seminorm through the trace**: `‖A‖_F² = tr (A† A)`. -/
+/-- *The Frobenius seminorm through the trace*: $`\|A\|_F^2 = \operatorname{tr}(A^\dagger A)`. -/
 theorem sq_frobenius_eq_trace (A : E →ₗ[𝕜] F) :
     ((frobenius 𝕜 E F A ^ 2 : ℝ) : 𝕜) = trace 𝕜 E (A.adjoint ∘ₗ A) := by
   rw [A.trace_adjoint_comp_self_eq_sum_norm_apply_sq (stdOrthonormalBasis 𝕜 E),
     sq_frobenius_apply (stdOrthonormalBasis 𝕜 E)]
 
-/-- The real part of `tr (A† A)` is `‖A‖_F²`. -/
+/-- The real part of $`\operatorname{tr}(A^\dagger A)` is $`\|A\|_F^2`. -/
 theorem sq_frobenius_eq_re_trace (A : E →ₗ[𝕜] F) :
     frobenius 𝕜 E F A ^ 2 = RCLike.re (trace 𝕜 E (A.adjoint ∘ₗ A)) := by
   rw [← sq_frobenius_eq_trace, RCLike.ofReal_re]
 
-/-- **Cauchy–Schwarz for the Hilbert–Schmidt inner product**: `‖tr (A† B)‖ ≤ ‖A‖_F ‖B‖_F`. -/
+/-- *Cauchy–Schwarz for the Hilbert–Schmidt inner product*:
+$`\|\operatorname{tr}(A^\dagger B)\| \le \|A\|_F \|B\|_F`. -/
 theorem norm_trace_adjoint_comp_le (A B : E →ₗ[𝕜] F) :
     ‖trace 𝕜 E (A.adjoint ∘ₗ B)‖ ≤ frobenius 𝕜 E F A * frobenius 𝕜 E F B := by
   set b := stdOrthonormalBasis 𝕜 E
@@ -85,21 +96,21 @@ theorem _root_.LinearMap.norm_trace_le_sqrt_finrank_mul_frobenius (A : End 𝕜 
     simp [frobenius_apply (stdOrthonormalBasis 𝕜 E)]
   simpa only [adjoint_id, id_comp, hid] using norm_trace_adjoint_comp_le (.id : End 𝕜 E) A
 
-/-- The real part of the Hilbert–Schmidt inner product is at most `‖A‖_F ‖B‖_F`. -/
+/-- The real part of the Hilbert–Schmidt inner product is at most $`\|A\|_F \|B\|_F`. -/
 theorem re_trace_adjoint_comp_le (A B : E →ₗ[𝕜] F) :
     RCLike.re (trace 𝕜 E (A.adjoint ∘ₗ B)) ≤ frobenius 𝕜 E F A * frobenius 𝕜 E F B :=
   (RCLike.re_le_norm _).trans (norm_trace_adjoint_comp_le A B)
 
 omit [FiniteDimensional 𝕜 F] in
-/-- The squared Frobenius seminorm of the orthogonal projection onto `U` is `dim U`. -/
+/-- The squared Frobenius seminorm of the orthogonal projection onto {lean}`U` is $`\dim U`. -/
 theorem sq_frobenius_starProjection (U : Submodule 𝕜 E) :
     frobenius 𝕜 E E (U.starProjection : E →ₗ[𝕜] E) ^ 2 = finrank 𝕜 U := by
   apply RCLike.ofReal_injective (K := 𝕜)
   rw [sq_frobenius_eq_trace, U.isSymmetricProjection_starProjection.isSymmetric.adjoint_eq,
     U.starProjection_toLinearMap_comp_self, U.trace_starProjection, RCLike.ofReal_natCast]
 
-/-- The trace pairing with the orthogonal projection onto `U` has norm at most
-`√(dim U)` times the Frobenius seminorm of the paired operator. -/
+/-- The trace pairing with the orthogonal projection onto {lean}`U` has norm at most
+$`\sqrt{\dim U}` times the Frobenius seminorm of the paired operator. -/
 theorem _root_.Submodule.norm_trace_starProjection_comp_le (U : Submodule 𝕜 E) (Q : E →ₗ[𝕜] E) :
     ‖trace 𝕜 E (U.starProjection.toLinearMap ∘ₗ Q)‖ ≤
       √(finrank 𝕜 U : ℝ) * frobenius 𝕜 E E Q := by
@@ -108,8 +119,9 @@ theorem _root_.Submodule.norm_trace_starProjection_comp_le (U : Submodule 𝕜 E
   simpa only [U.starProjection_isSymmetric.adjoint_eq, hnorm] using
     norm_trace_adjoint_comp_le U.starProjection.toLinearMap Q
 
-/-- The squared Frobenius seminorm of `A pr_U` is the Hilbert–Schmidt inner product of `pr_U` with
-`A† A`: `‖A pr_U‖_F² = tr (pr_U† (A† A))`. -/
+/-- The squared Frobenius seminorm of $`A pr_U` is the Hilbert–Schmidt inner product of $`pr_U` with
+$`A^\dagger A`:
+$`\|A \operatorname{pr}_U\|_F^2 = \operatorname{tr}(\operatorname{pr}_U^\dagger (A^\dagger A))`. -/
 theorem sq_frobenius_comp_starProjection (A : E →ₗ[𝕜] F) (U : Submodule 𝕜 E) :
     ((frobenius 𝕜 E F (A ∘ₗ (U.starProjection : E →ₗ[𝕜] E)) ^ 2 : ℝ) : 𝕜) =
       trace 𝕜 E ((U.starProjection : E →ₗ[𝕜] E).adjoint ∘ₗ (A.adjoint ∘ₗ A)) := by
@@ -118,8 +130,9 @@ theorem sq_frobenius_comp_starProjection (A : E →ₗ[𝕜] F) (U : Submodule �
     trace_comp_comm', comp_assoc, comp_assoc, U.starProjection_toLinearMap_comp_self,
     ← comp_assoc, trace_comp_comm']
 
-/-- The squared Frobenius seminorm of `pr_U Y` is the Hilbert–Schmidt inner product of `pr_U` with
-`Y Y†`: `‖pr_U Y‖_F² = tr (pr_U† (Y Y†))`. -/
+/-- The squared Frobenius seminorm of $`pr_U Y` is the Hilbert–Schmidt inner product of $`pr_U` with
+$`Y Y^\dagger`:
+$`\|\operatorname{pr}_U Y\|_F^2 = \operatorname{tr}(\operatorname{pr}_U^\dagger (Y Y^\dagger))`. -/
 theorem sq_frobenius_starProjection_comp (U : Submodule 𝕜 F) (Y : E →ₗ[𝕜] F) :
     ((frobenius 𝕜 E F ((U.starProjection : F →ₗ[𝕜] F) ∘ₗ Y) ^ 2 : ℝ) : 𝕜) =
       trace 𝕜 F ((U.starProjection : F →ₗ[𝕜] F).adjoint ∘ₗ (Y ∘ₗ Y.adjoint)) := by
@@ -130,7 +143,7 @@ theorem sq_frobenius_starProjection_comp (U : Submodule 𝕜 F) (Y : E →ₗ[�
 
 omit [FiniteDimensional 𝕜 F] in
 /-- Restricting to a subspace does not increase the Frobenius seminorm:
-`‖A pr_U‖_F ≤ ‖A‖_F`. -/
+$`\|A pr_U\|_F \le \|A\|_F`. -/
 theorem frobenius_comp_starProjection_le [FiniteDimensional 𝕜 F] (A : E →ₗ[𝕜] F)
     (U : Submodule 𝕜 E) :
     frobenius 𝕜 E F (A ∘ₗ (U.starProjection : E →ₗ[𝕜] E)) ≤ frobenius 𝕜 E F A := by
@@ -139,8 +152,8 @@ theorem frobenius_comp_starProjection_le [FiniteDimensional 𝕜 F] (A : E →�
   exact frobenius_le_frobenius_of_norm_le fun x ↦ U.norm_starProjection_apply_le (A.adjoint x)
 
 omit [FiniteDimensional 𝕜 F] in
-/-- **Pythagoras for the Frobenius seminorm.** An orthogonal projection `p` of the target splits
-`‖A‖_F² = ‖p A‖_F² + ‖(1 - p) A‖_F²`. -/
+/-- *Pythagoras for the Frobenius seminorm.* An orthogonal projection {lean}`p` of the target splits
+$`\|A\|_F^2 = \|p A\|_F^2 + \|(1 - p) A\|_F^2`. -/
 theorem sq_frobenius_eq_sq_frobenius_add_sq_frobenius {p : F →ₗ[𝕜] F}
     (hp : p.IsSymmetricProjection) (A : E →ₗ[𝕜] F) :
     frobenius 𝕜 E F A ^ 2 = frobenius 𝕜 E F (p ∘ₗ A) ^ 2 + frobenius 𝕜 E F ((1 - p) ∘ₗ A) ^ 2 := by
@@ -148,9 +161,9 @@ theorem sq_frobenius_eq_sq_frobenius_add_sq_frobenius {p : F →ₗ[𝕜] F}
   exact Finset.sum_congr rfl fun i _ ↦ hp.norm_sq_eq_add_norm_sq _
 
 omit [FiniteDimensional 𝕜 F] in
-/-- For an orthogonal projection `p` and any endomorphism `q` of the target: in squared Frobenius
-seminorm, the part `(1 - p q) A` that `p q` misses is at most the sum of the parts that `p` and `q`
-miss. -/
+/-- For an orthogonal projection {lean}`p` and any endomorphism {lean}`q` of the target: in squared
+Frobenius seminorm, the part $`(1 - p q) A` that $`p q` misses is at most the sum of the parts that
+{lean}`p` and {lean}`q` miss. -/
 theorem sq_frobenius_one_sub_mul_comp_le {p : F →ₗ[𝕜] F} (hp : p.IsSymmetricProjection)
     (q : F →ₗ[𝕜] F) (A : E →ₗ[𝕜] F) :
     frobenius 𝕜 E F ((1 - p * q) ∘ₗ A) ^ 2 ≤

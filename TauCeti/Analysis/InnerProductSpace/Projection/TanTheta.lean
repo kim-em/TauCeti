@@ -6,36 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.InnerProductSpace.Projection.Acute.PrincipalAngle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Directed tangent representatives for subspaces
 
-For subspaces `Z` and `U` of a finite-dimensional real or complex inner product space,
-`Submodule.sinThetaEmbedding Z U` is the orthogonal projection onto `Uᗮ` restricted to `Z`.
-This sine embedding and its singular-value identity are defined in `PrincipalAngle.lean`.
+For subspaces $`Z` and $`U` of a finite-dimensional real or complex inner product space,
+{name}`Submodule.sinThetaEmbedding` of $`Z` and $`U` is the orthogonal projection onto $`U^\perp`
+restricted to $`Z`. This sine embedding and its singular-value identity are defined in
+{module}`TauCeti.Analysis.InnerProductSpace.Projection.PrincipalAngle`.
 
-In the right singular basis of this sine embedding, `Submodule.tanThetaMap Z U`
-scales the `i`-th basis vector by `tan (arcsin (S.singularValues i))`, then includes the
-result into the ambient space. The formula uses a right singular basis, which need
-not be unique; the singular-value identity below does not depend on that choice.
+In the right singular basis of this sine embedding, {forward}`Submodule.tanThetaMap` of $`Z` and
+$`U` scales the $`i`-th basis vector by $`\tan(\arcsin(\sigma_i))`, with $`\sigma_i` the $`i`-th
+singular value of $`S`, then includes the result into the ambient space. The formula uses a right
+singular basis, which need not be unique; the singular-value identity below does not depend on that
+choice.
 
-When the directed gap from `Z` to `U` is less than `1`, the representative has precisely
-the principal tangents from `Z` to `U` as its singular values, including the zero tail.
-No equality between the dimensions of `Z` and `U` is required. This is the tangent
+When the directed gap from $`Z` to $`U` is less than $`1`, the representative has precisely
+the principal tangents from $`Z` to $`U` as its singular values, including the zero tail.
+No equality between the dimensions of $`Z` and $`U` is required. This is the tangent
 representative used in Davis--Kahan tangent-angle estimates.
 
 ## Main results
 
-* `Submodule.tanThetaMap`: a directed tangent representative built from the sine embedding.
-* `Submodule.tanThetaMap_apply_rightSingularBasis`: the diagonal action on the
+* {forward}`Submodule.tanThetaMap`: a directed tangent representative built from the sine embedding.
+* {forward}`Submodule.tanThetaMap_apply_rightSingularBasis`: the diagonal action on the
   right singular basis of the sine embedding.
-* `Submodule.singularValues_tanThetaMap`: the singular values of the tangent
+* {forward}`Submodule.singularValues_tanThetaMap`: the singular values of the tangent
   representative are the principal tangents on the pole-free locus.
 
 ## Reference
 
-C. Davis, W. Kahan, *The rotation of eigenvectors by a perturbation. III*,
-SIAM J. Numer. Anal. **7** (1970), 1--46.
+C. Davis, W. Kahan, _The rotation of eigenvectors by a perturbation. III_,
+SIAM J. Numer. Anal. *7* (1970), 1--46.
 -/
 
 public section
@@ -50,10 +55,11 @@ variable {𝕜 E : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
   (Z U : Submodule 𝕜 E) [Z.HasOrthogonalProjection] [U.HasOrthogonalProjection]
 
-/-- A directed tangent representative in a right singular basis of the sine embedding.
-On the `i`-th right singular vector of `S = Z.sinThetaEmbedding U`, it multiplies by
-`tan (arcsin (S.singularValues i))` and then includes the vector in `E`.
-The formula uses a right singular basis; its singular values are intrinsic. -/
+/-- A directed tangent representative in a right singular basis of the sine embedding. On the
+$`i`-th right singular vector of $`S` = {lean}`Z.sinThetaEmbedding U`, it multiplies by
+$`\tan(\arcsin(\sigma_i))`, with $`\sigma_i` the $`i`-th singular value of $`S` and then includes
+the vector in {lean}`E`. The formula uses a right singular basis; its singular values are intrinsic.
+-/
 def tanThetaMap : Z →ₗ[𝕜] E :=
   let S : Z →ₗ[𝕜] E := Z.sinThetaEmbedding U
   let e := S.rightSingularBasis

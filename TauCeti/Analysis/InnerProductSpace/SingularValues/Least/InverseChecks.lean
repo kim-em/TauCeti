@@ -8,15 +8,19 @@ module
 public import TauCeti.Analysis.InnerProductSpace.SingularValues.Least
 public import TauCeti.Analysis.InnerProductSpace.SingularValues.Planar
 
+set_option doc.verso true
+
 /-!
 # Checks for the minimal stretch: inverses and coordinate swaps
 
-Worked examples for `LinearMap.minimalStretch` on a real inner product plane with an orthonormal
-basis `e`, writing `toLin e e M` for the operator with matrix `M` in that basis:
+Worked examples for {name}`LinearMap.minimalStretch` on a real inner product plane with an
+orthonormal basis $`e`, writing $`\operatorname{toLin}(e, e, M)` for the operator with matrix $`M`
+in that basis:
 
-* `diag(3, 1/2)` has inverse `diag(1/3, 2)` of operator norm `2`, and `ℓ(A) ‖A⁻¹‖ = 1`;
-* composing `diag(3, 1/2)` on either side with the coordinate swap `e₀ ↔ e₁`, an isometry of
-  determinant `-1`, keeps the minimal stretch `1/2`.
+* $`\operatorname{diag}(3, 1/2)` has inverse $`\operatorname{diag}(1/3, 2)` of operator norm $`2`,
+  and $`\mathcal{l}(A) \|A^{-1}\| = 1`;
+* composing $`\operatorname{diag}(3, 1/2)` on either side with the coordinate swap
+  $`e_0 \leftrightarrow e_1`, an isometry of determinant $`-1`, keeps the minimal stretch $`1/2`.
 -/
 
 public section
@@ -28,7 +32,8 @@ namespace TauCeti.Examples.MinimalStretchInverse
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   (e : OrthonormalBasis (Fin 2) ℝ E)
 
-/-- The matrix `diag(1/3, 2)` is a right inverse of `diag(3, 1/2)`. -/
+/-- The matrix $`\operatorname{diag}(1/3, 2)` is a right inverse of $`\operatorname{diag}(3, 1/2)`.
+-/
 private theorem diagonal_three_half_mul_inverse :
     diagonal ![(3 : ℝ), 1 / 2] * diagonal ![1 / 3, 2] = 1 := by
   rw [diagonal_mul_diagonal, ← diagonal_one]
@@ -36,7 +41,7 @@ private theorem diagonal_three_half_mul_inverse :
   ext i
   fin_cases i <;> norm_num
 
-/-- The minimal stretch of `diag(3, 1/2)` is `1/2`. -/
+/-- The minimal stretch of $`\operatorname{diag}(3, 1/2)` is $`1/2`. -/
 theorem minimalStretch_toLin_diagonal_three_half :
     (toLin e.toBasis e.toBasis (diagonal ![3, 1 / 2])).minimalStretch = 1 / 2 := by
   rw [minimalStretch_def, finrank_eq_card_basis e.toBasis,

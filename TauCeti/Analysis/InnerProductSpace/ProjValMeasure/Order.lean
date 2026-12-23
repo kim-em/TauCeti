@@ -7,27 +7,33 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.StarOrder
 public import TauCeti.Analysis.InnerProductSpace.ProjValMeasure.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Loewner order bounds for projection-valued measure integrals
 
-A bounded measurable real-valued function `g : X → ℝ` defines a self-adjoint bounded Borel symbol
-`BoundedBorelFunction.ofRealFunction g hg hbound`. Integrating against any projection-valued
-measure `P : ProjValMeasure X H` preserves positivity
-(`BoundedBorelFunction.exists_star_mul_self_ofRealFunction`), so pointwise bounds `m ≤ g ≤ M` become
-Loewner order inequalities `m • 1 ≤ ∫ g dP ≤ M • 1`.
+A bounded measurable real-valued function $`g : X \to \mathbb{R}` defines a self-adjoint bounded
+Borel symbol
+{name (full := TauCeti.BoundedBorelFunction.ofRealFunction)}`BoundedBorelFunction.ofRealFunction`
+applied to $`g`, $`hg` and $`hbound`. Integrating against any projection-valued measure $`P`, a
+{name (full := TauCeti.ProjValMeasure)}`ProjValMeasure` on $`X` and $`H` preserves positivity
+({name (full := TauCeti.BoundedBorelFunction.exists_star_mul_self_ofRealFunction)}`BoundedBorelFunction.exists_star_mul_self_ofRealFunction`),
+so pointwise bounds $`m \le g \le M` become Loewner order inequalities
+$`m \cdot 1 \le \int g \, dP \le M \cdot 1`.
 
 ## Main declarations
 
-* `TauCeti.ProjValMeasure.integral_ofRealFunction_nonneg`,
-  `TauCeti.ProjValMeasure.smul_one_le_integral_ofRealFunction`,
-  `TauCeti.ProjValMeasure.integral_ofRealFunction_le_smul_one`: Loewner order bounds for
+* {forward}`TauCeti.ProjValMeasure.integral_ofRealFunction_nonneg`,
+  {forward}`TauCeti.ProjValMeasure.smul_one_le_integral_ofRealFunction`,
+  {forward}`TauCeti.ProjValMeasure.integral_ofRealFunction_le_smul_one`: Loewner order bounds for
   integrals of real-valued bounded Borel symbols.
 
 ## References
 
-* J. B. Conway, *A Course in Functional Analysis*, 2nd ed., Springer (1990), §IX.2.
-* W. Rudin, *Functional Analysis*, 2nd ed., McGraw–Hill (1991), Theorem 12.24.
+* J. B. Conway, _A Course in Functional Analysis_, 2nd ed., Springer (1990), §IX.2.
+* W. Rudin, _Functional Analysis_, 2nd ed., McGraw–Hill (1991), Theorem 12.24.
 -/
 
 public section
@@ -52,7 +58,8 @@ theorem integral_ofRealFunction_nonneg (P : ProjValMeasure X H) {g : X → ℝ} 
   rw [hs, map_mul, map_star]
   exact star_mul_self_nonneg (P.integral s)
 
-/-- A pointwise lower bound `m ≤ g x` gives the Loewner lower bound `m • 1 ≤ ∫ g dP`. -/
+/-- A pointwise lower bound $`m \le g x` gives the Loewner lower bound
+$`m \cdot 1 \le \int g \, dP`. -/
 theorem smul_one_le_integral_ofRealFunction (P : ProjValMeasure X H) {g : X → ℝ}
     (hg : Measurable g) (hbound) {m : ℝ} (hm : ∀ x, m ≤ g x) :
     m • (1 : H →L[ℂ] H) ≤ P.integral (BoundedBorelFunction.ofRealFunction g hg hbound) := by
@@ -75,7 +82,8 @@ theorem smul_one_le_integral_ofRealFunction (P : ProjValMeasure X H) {g : X → 
   rw [hop]
   exact P.integral_ofRealFunction_nonneg _ hsub_bound fun x ↦ sub_nonneg.2 (hm x)
 
-/-- A pointwise upper bound `g x ≤ M` gives the Loewner upper bound `∫ g dP ≤ M • 1`. -/
+/-- A pointwise upper bound $`g x \le M` gives the Loewner upper bound
+$`\int g \, dP \le M \cdot 1`. -/
 theorem integral_ofRealFunction_le_smul_one (P : ProjValMeasure X H) {g : X → ℝ}
     (hg : Measurable g) (hbound) {M : ℝ} (hM : ∀ x, g x ≤ M) :
     P.integral (BoundedBorelFunction.ofRealFunction g hg hbound) ≤ M • (1 : H →L[ℂ] H) := by

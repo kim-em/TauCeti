@@ -7,25 +7,29 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.Polar.Bounded
 public import TauCeti.Analysis.InnerProductSpace.Projection.Acute.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Acute pairs of subspaces are unitarily equivalent
 
-The two subspaces of an acute pair (`Submodule.IsAcute`) of complete subspaces are unitarily
-equivalent, in any dimension: the compression `P_V|_U : U → V` is injective with dense range, so
-its polar factor is a surjective isometry `U ≃ₗᵢ V`. This is the Hilbert-space comparison behind
-the constancy of the deficiency subspaces of a symmetric operator on each open half-plane; the
-algebraic rank, which `Submodule.rank_eq_of_projectionGap_lt_one` compares, is the wrong invariant
-in infinite dimension.
+The two subspaces of an acute pair ({name}`Submodule.IsAcute`) of complete subspaces are unitarily
+equivalent, in any dimension: the compression $`P_V|_U : U \to V` is injective with dense range, so
+its polar factor is a surjective isometry linear isometric equivalence from $`U` to $`V`. This is
+the Hilbert-space comparison behind the constancy of the deficiency subspaces of a symmetric
+operator on each open half-plane; the algebraic rank, which
+{name}`Submodule.rank_eq_of_projectionGap_lt_one` compares, is the wrong invariant in infinite
+dimension.
 
 ## Main results
 
-* `Submodule.IsAcute.nonempty_linearIsometryEquiv`: the subspaces of an acute pair of complete
-  subspaces are linearly isometrically equivalent.
+* {forward}`Submodule.IsAcute.nonempty_linearIsometryEquiv`: the subspaces of an acute pair of
+  complete subspaces are linearly isometrically equivalent.
 
 ## References
 
-* T. Kato, *Perturbation Theory for Linear Operators*, Springer (1995), §I.4.6.
+* T. Kato, _Perturbation Theory for Linear Operators_, Springer (1995), §I.4.6.
 -/
 
 public section
@@ -40,9 +44,9 @@ open scoped InnerProductSpace
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 variable {U V : Submodule 𝕜 E} [CompleteSpace U] [CompleteSpace V]
 
-/-- **Acute pairs are unitarily equivalent.** The two subspaces of an acute pair of complete
+/-- *Acute pairs are unitarily equivalent.* The two subspaces of an acute pair of complete
 subspaces are linearly isometrically equivalent, with no dimension hypothesis and no completeness
-of the ambient space. An equivalence is the polar factor of the compression `P_V|_U : U → V`. -/
+of the ambient space. An equivalence is the polar factor of the compression $`P_V|_U : U \to V`. -/
 theorem IsAcute.nonempty_linearIsometryEquiv (h : U.IsAcute V) : Nonempty (U ≃ₗᵢ[𝕜] V) := by
   obtain ⟨hUV, hVU⟩ := isAcute_iff_disjoint.1 h
   set T : U →L[𝕜] V := V.orthogonalProjectionOnto ∘L U.subtypeL

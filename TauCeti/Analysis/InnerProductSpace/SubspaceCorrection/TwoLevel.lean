@@ -8,10 +8,12 @@ module
 public import TauCeti.Analysis.InnerProductSpace.SubspaceCorrection.Symmetrized
 public import TauCeti.Analysis.InnerProductSpace.Projection.InverseQuadratic
 
+set_option doc.verso true
+
 /-!
 # The exact two-level identity
 
-For a smoother with `‖1 - T‖ < 1` and a proper closed coarse subspace of a Hilbert space,
+For a smoother with $`\|1 - T\| < 1` and a proper closed coarse subspace of a Hilbert space,
 the squared norm of the two-level error operator equals one minus the reciprocal of a
 coarse-space approximation constant. The constant measures the worst best approximation in
 the inverse symmetrized
@@ -19,10 +21,12 @@ smoother quadratic form.
 
 ## References
 
-* J. Xu, L. Zikatanov, *Algebraic multigrid methods*, Acta Numerica 26 (2017), 591–721,
+* J. Xu, L. Zikatanov, _Algebraic multigrid methods_, Acta Numerica 26 (2017), 591–721,
   Lemma 5.2 and Theorem 5.3, pp. 619–620.
 * B. Braams, [lean-NASC](https://github.com/bjbraams/lean-NASC), commit 609a366,
-  `NASC/Multilevel.lean` (prior formalization of the related two-level identity).
+  [NASC/Multilevel.lean][Multilevel] (prior formalization of the related two-level identity).
+
+[Multilevel]: https://github.com/bjbraams/lean-NASC/blob/609a3666274affdcb167952718103215fe94431e/NASC/Multilevel.lean
 -/
 
 public section
@@ -39,8 +43,8 @@ section CompleteSpace
 variable [CompleteSpace V]
 
 /-- The worst best approximation from the coarse space on the unit sphere, measured in
-the inverse symmetrized smoother quadratic form using `Ring.inverse`, which is zero for a
-noninvertible operator. When `‖1 - T‖ < 1`, this uses the ordinary inverse and gives
+the inverse symmetrized smoother quadratic form using {name}`Ring.inverse`, which is zero for a
+noninvertible operator. When $`\|1 - T\| < 1`, this uses the ordinary inverse and gives
 the two-level approximation constant. -/
 noncomputable def twoLevelConstant (T : V →L[𝕜] V) (K : Submodule 𝕜 V) : ℝ :=
   sSup ((fun v : V => sInf (Set.range fun w : K =>
@@ -53,7 +57,7 @@ theorem twoLevelConstant_def (T : V →L[𝕜] V) (K : Submodule 𝕜 V) :
         RCLike.re ⟪Ring.inverse T.symmetrized (v - w), v - w⟫_𝕜)) '' {v : V | ‖v‖ = 1}) :=
   (rfl)
 
-/-- For `‖1 - T‖ < 1`, the two-level constant is the
+/-- For $`\|1 - T\| < 1`, the two-level constant is the
 supremum of the inverse-compression quadratic form on projected unit vectors. -/
 theorem twoLevelConstant_eq_sSup_compression (T : V →L[𝕜] V) (hT : ‖1 - T‖ < 1)
     (K : Submodule 𝕜 V) :
@@ -69,7 +73,7 @@ theorem twoLevelConstant_eq_sSup_compression (T : V →L[𝕜] V) (hT : ‖1 - T
   exact T.symmetrized.sInf_re_inner_ringInverse_sub
     T.isSelfAdjoint_symmetrized hc T.mul_norm_sq_le_re_inner_symmetrized K v
 
-/-- For `‖1 - T‖ < 1` and a proper closed coarse subspace of a Hilbert space,
+/-- For $`\|1 - T\| < 1` and a proper closed coarse subspace of a Hilbert space,
 the two-level approximation constant is the reciprocal of one minus the squared norm of
 the forward error operator restricted to the orthogonal
 complement. -/
@@ -121,7 +125,7 @@ theorem twoLevelConstant_eq_inv_one_sub_norm_comp_subtypeL_sq (T : V →L[𝕜] 
   rw [T.twoLevelConstant_eq_sSup_compression hT K]
   exact Kᗮ.sSup_re_inner_ringInverse_orthogonalProjectionOnto B hpos ha hcoer hsharp
 
-/-- The squared norm of the two-level error operator, for `‖1 - T‖ < 1`
+/-- The squared norm of the two-level error operator, for $`\|1 - T\| < 1`
 and a proper closed coarse subspace of a Hilbert space, is one minus the
 reciprocal of the two-level approximation constant. -/
 theorem norm_twoLevel_sq_eq_coarseOptimization (T : V →L[𝕜] V) (hT : ‖1 - T‖ < 1)

@@ -7,21 +7,26 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.HilbertSum
 public import TauCeti.Analysis.InnerProductSpace.TensorProduct.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Vector-valued `ℓ²` coordinates on completed Hilbert tensor products
+# Vector-valued $`\mathcal{l}^2` coordinates on completed Hilbert tensor products
 
-Choosing a Hilbert basis `b` of `F` identifies the completed Hilbert tensor product
-`Completion (E ⊗[𝕜] F)` isometrically with the vector-valued Hilbert sum `ℓ²(ι, E)`
-(`HilbertBasis.tensorCompletionEquiv`), specialized to `ℓ²(ι, 𝕜)` in
-`TensorProduct.lpTensorCompletionEquiv`, intertwining left-factor amplification `f ⊗ 1`
-(`ContinuousLinearMap.rTensorCompletion`) with `lp.ampliation ι 2 f`.
+Choosing a Hilbert basis $`b` of $`F` identifies the completed Hilbert tensor product
+$`\operatorname{Completion}(E \otimes_{\mathbb{k}} F)` isometrically with the vector-valued Hilbert
+sum $`\mathcal{l}^2(\iota, E)` ({forward}`HilbertBasis.tensorCompletionEquiv`), specialized to
+$`\mathcal{l}^2(\iota, \mathbb{k})` in {forward}`TensorProduct.lpTensorCompletionEquiv`,
+intertwining left-factor amplification $`f \otimes 1`
+({name}`ContinuousLinearMap.rTensorCompletion`) with the ampliation of $`f` to
+$`\mathcal{l}^2(\iota, E)` ({name}`lp.ampliation`, at exponent $`2`).
 
 ## References
 
-* R. V. Kadison, J. R. Ringrose, *Fundamentals of the Theory of Operator Algebras*, Vol. I,
+* R. V. Kadison, J. R. Ringrose, _Fundamentals of the Theory of Operator Algebras_, Vol. I,
   Academic Press, 1983, §2.6.
-* M. Reed, B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*, Academic
+* M. Reed, B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_, Academic
   Press, 1980, §II.4.
 -/
 
@@ -43,8 +48,9 @@ section Coordinates
 variable {ι : Type*}
 
 variable (E) in
-/-- The `i`-th fiberwise isometric embedding `x ↦ ↑(x ⊗ₜ b i)` of `E` into `Completion (E ⊗[𝕜] F)`
-associated to a Hilbert basis `b` of `F`. -/
+/-- The {lean}`i`-th fiberwise isometric embedding $`x \mapsto \uparrow(x \otimes b(i))` of
+{lean}`E` into {lean}`Completion (E ⊗[𝕜] F)` associated to a Hilbert basis {lean}`b` of {lean}`F`.
+-/
 def tensorCompletionFiber (b : HilbertBasis ι 𝕜 F) (i : ι) :
     E →ₗᵢ[𝕜] Completion (E ⊗[𝕜] F) :=
   { ((tmulCLM 𝕜 E F).flip (b i)).toLinearMap with norm_map' x := by simp [b.orthonormal.1 i] }
@@ -57,8 +63,9 @@ theorem tensorCompletionFiber_apply (b : HilbertBasis ι 𝕜 F) (i : ι) (x : E
 variable [CompleteSpace E] [CompleteSpace E']
 
 variable (E) in
-/-- For a Hilbert basis `b` of `F`, the fiberwise embeddings `x ↦ ↑(x ⊗ₜ b i)` exhibit
-`Completion (E ⊗[𝕜] F)` as the Hilbert sum of `ι`-indexed copies of `E`. -/
+/-- For a Hilbert basis {lean}`b` of {lean}`F`, the fiberwise embeddings
+$`x \mapsto \uparrow(x \otimes b(i))` exhibit {lean}`Completion (E ⊗[𝕜] F)` as the Hilbert sum of
+{lean}`ι`-indexed copies of {lean}`E`. -/
 theorem isHilbertSum_tensorCompletionFiber (b : HilbertBasis ι 𝕜 F) :
     IsHilbertSum 𝕜 (fun _ : ι ↦ E) (b.tensorCompletionFiber E) := by
   refine IsHilbertSum.mk (fun _ _ hij _ _ ↦ by simp [b.orthonormal.2 hij]) ?_
@@ -73,9 +80,10 @@ theorem isHilbertSum_tensorCompletionFiber (b : HilbertBasis ι 𝕜 F) :
       Submodule.mem_iSup_of_mem i ⟨b.repr y i • x, by simp⟩)
 
 variable (E) in
-/-- **Vector-valued `ℓ²` identification of a completed tensor product.** A Hilbert basis `b` of `F`
-identifies `Completion (E ⊗[𝕜] F)` isometrically with `ℓ²(ι, E)`, sending `(x ⊗ₜ y : E ⊗[𝕜] F)` to
-the sequence `i ↦ ⟪b i, y⟫ • x`. -/
+/-- *Vector-valued $`\mathcal{l}^2` identification of a completed tensor product.* A Hilbert basis
+{lean}`b` of {lean}`F` identifies {lean}`Completion (E ⊗[𝕜] F)` isometrically with
+$`\mathcal{l}^2(\iota, E)`, sending $`x \otimes y \in E \otimes_{\mathbb{k}} F` to the sequence
+$`i \mapsto \langle b(i), y \rangle \cdot x`. -/
 def tensorCompletionEquiv (b : HilbertBasis ι 𝕜 F) :
     Completion (E ⊗[𝕜] F) ≃ₗᵢ[𝕜] ℓ²(ι, E) :=
   (b.isHilbertSum_tensorCompletionFiber E).linearIsometryEquiv
@@ -100,8 +108,9 @@ theorem tensorCompletionEquiv_tmul_apply (b : HilbertBasis ι 𝕜 F) (x : E) (y
         rw [tensorCompletionEquiv_symm_single, Completion.inner_coe, inner_tmul,
           b.repr_apply_apply, inner_smul_right, mul_comm]
 
-/-- Under `HilbertBasis.tensorCompletionEquiv`, left-factor amplification `f.rTensorCompletion F`
-(`f ⊗ 1`) becomes the Hilbert-sum ampliation `lp.ampliation ι 2 f`. -/
+/-- Under {name}`HilbertBasis.tensorCompletionEquiv`, left-factor amplification
+{lean}`f.rTensorCompletion F` ($`f \otimes 1`) becomes the Hilbert-sum ampliation
+{lean}`lp.ampliation ι 2 f`. -/
 theorem tensorCompletionEquiv_comp_rTensorCompletion (b : HilbertBasis ι 𝕜 F) (f : E →L[𝕜] E') :
     (b.tensorCompletionEquiv E' : _ →L[𝕜] _) ∘L f.rTensorCompletion F =
       lp.ampliation ι 2 f ∘L (b.tensorCompletionEquiv E : _ →L[𝕜] _) :=
@@ -115,8 +124,8 @@ namespace TensorProduct
 
 section lpTensor
 
-/-- Canonical isometric identification `Completion (E ⊗[𝕜] ℓ²(ι, 𝕜)) ≃ₗᵢ[𝕜] ℓ²(ι, E)` for a
-Hilbert space `E` and any index type `ι`. -/
+/-- Canonical isometric identification {lean}`Completion (E ⊗[𝕜] ℓ²(ι, 𝕜)) ≃ₗᵢ[𝕜] ℓ²(ι, E)` for a
+Hilbert space {lean}`E` and any index type {lean}`ι`. -/
 def lpTensorCompletionEquiv (𝕜 ι E : Type*) [RCLike 𝕜] [NormedAddCommGroup E]
     [InnerProductSpace 𝕜 E] [CompleteSpace E] : Completion (E ⊗[𝕜] ℓ²(ι, 𝕜)) ≃ₗᵢ[𝕜] ℓ²(ι, E) :=
   (HilbertBasis.ofRepr (.refl 𝕜 ℓ²(ι, 𝕜))).tensorCompletionEquiv E

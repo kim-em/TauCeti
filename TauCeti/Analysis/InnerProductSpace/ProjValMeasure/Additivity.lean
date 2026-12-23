@@ -6,17 +6,20 @@ Authors: Jon Crall, Claude Opus 5
 module
 
 public import TauCeti.Analysis.InnerProductSpace.ProjValMeasure.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal countable splitting for projection-valued measures
 
-For a countable measurable partition, the squared extended norms of the
-spectral projections of a Hilbert-space vector sum to the squared extended norm
-of the original vector (`tsum_enorm_sq_proj`). The identity applies to
-projection-valued measures on arbitrary measurable spaces.
+For a countable measurable partition, the squared extended norms of the spectral projections of a
+Hilbert-space vector sum to the squared extended norm of the original vector
+({forward (full := TauCeti.ProjValMeasure.tsum_enorm_sq_proj)}`tsum_enorm_sq_proj`). The identity
+applies to projection-valued measures on arbitrary measurable spaces.
 
 Adapted from Kitware's DKPS formalization in
-`ForTauCeti/Analysis/InnerProductSpace/ProjValMeasure/Additivity.lean`.
+the file ForTauCeti/Analysis/InnerProductSpace/ProjValMeasure/Additivity.lean of that project.
 -/
 
 public section

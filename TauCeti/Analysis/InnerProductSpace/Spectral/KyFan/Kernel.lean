@@ -8,34 +8,38 @@ module
 public import TauCeti.Analysis.InnerProductSpace.KyFan
 import TauCeti.Algebra.BigOperators.Finset.PartialSum
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Family
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ky Fan's minimum principle orthogonal to a bottom eigenvector
 
-Let `T` be a symmetric operator on an `n`-dimensional inner product space, with eigenvalues
-`λ₀ ≥ ⋯ ≥ λₙ₋₁`, and let `e ≠ 0` be an eigenvector of `T` for an eigenvalue `μ ≤ λₙ₋₁`, so that
-`μ = λₙ₋₁`. For `k + 1 ≤ n`, the least value of `∑ᵢ re ⟪T wᵢ, wᵢ⟫` over orthonormal families
-`w₀, …, wₖ₋₁` orthogonal to `e` is `λₙ₋₂ + ⋯ + λₙ₋₁₋ₖ`, the sum of the `k` smallest eigenvalues
-after the one belonging to `e`. For a positive operator and a kernel vector `e` this applies
-with `μ = 0`.
+Let $`T` be a symmetric operator on an $`n`-dimensional inner product space, with eigenvalues
+$`\lambda_0 \ge \cdots \ge \lambda_{n-1}`, and let $`e \ne 0` be an eigenvector of $`T` for an
+eigenvalue $`\mu \le \lambda_{n-1}`, so that $`\mu = \lambda_{n-1}`. For $`k + 1 \le n`, the least
+value of $`\sum_i \operatorname{re} \langle T w_i, w_i \rangle` over orthonormal families
+$`w_0, \ldots, w_{k-1}` orthogonal to $`e` is $`\lambda_{n-2} + \cdots + \lambda_{n-1-k}`, the sum
+of the $`k` smallest eigenvalues after the one belonging to $`e`. For a positive operator and a
+kernel vector $`e` this applies with $`\mu = 0`.
 
 The lower bound is Ky Fan's minimum principle
-(`LinearMap.IsSymmetric.sum_eigenvalues_rev_le_sum_re_inner_apply_self`) for the orthonormal
-family `e/‖e‖, w₀, …, wₖ₋₁`, in which `e/‖e‖` contributes `μ`. The least value is attained by an
-orthonormal family of `k` vectors in the part orthogonal to `e` of the span of the eigenvectors
-of `λₙ₋₁₋ₖ, …, λₙ₋₁` (a subspace of dimension at least `k`): each of these `k + 1` eigenvalues
-enters the sum with a weight in `[0, 1]`, the weights add up to `k`, and the others enter with
-weight `0`.
+({name}`LinearMap.IsSymmetric.sum_eigenvalues_rev_le_sum_re_inner_apply_self`) for the orthonormal
+family $`e/\|e\|, w_0, \ldots, w_{k-1}`, in which $`e/\|e\|` contributes $`\mu`. The least value is
+attained by an orthonormal family of $`k` vectors in the part orthogonal to $`e` of the span of the
+eigenvectors of $`\lambda_{n-1-k}, \ldots, \lambda_{n-1}` (a subspace of dimension at least $`k`):
+each of these $`k + 1` eigenvalues enters the sum with a weight in $`[0, 1]`, the weights add up to
+$`k`, and the others enter with weight $`0`.
 
 ## Main results
 
-* `LinearMap.IsSymmetric.isLeast_sum_re_inner_apply_self_of_apply_eq`: the least value is
-  `λₙ₋₂ + ⋯ + λₙ₋₁₋ₖ`.
+* {forward}`LinearMap.IsSymmetric.isLeast_sum_re_inner_apply_self_of_apply_eq`: the least value is
+  $`\lambda_{n-2} + \cdots + \lambda_{n-1-k}`.
 
 ## References
 
-* D. A. Spielman, *Spectral and Algebraic Graph Theory*, 2019, Theorem 3.2.1, p. 32.
-* C. Godsil and G. Royle, *Algebraic Graph Theory*, Springer GTM 207, 2001, Theorem 13.4.1,
+* D. A. Spielman, _Spectral and Algebraic Graph Theory_, 2019, Theorem 3.2.1, p. 32.
+* C. Godsil and G. Royle, _Algebraic Graph Theory_, Springer GTM 207, 2001, Theorem 13.4.1,
   p. 287.
 -/
 
@@ -49,7 +53,8 @@ namespace LinearMap.IsSymmetric
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [FiniteDimensional 𝕜 E] {T : E →ₗ[𝕜] E} {n : ℕ}
 
-/-- The sum of the `k + 1` smallest eigenvalues is `λₙ₋₁ + (λₙ₋₂ + ⋯ + λₙ₋₁₋ₖ)`. -/
+/-- The sum of the $`k + 1` smallest eigenvalues is
+$`\lambda_{n-1} + (\lambda_{n-2} + \cdots + \lambda_{n-1-k})`. -/
 private theorem sum_eigenvalues_castLE_rev (hT : T.IsSymmetric) (hn : finrank 𝕜 E = n) {k : ℕ}
     (hk : k + 1 ≤ n) :
     ∑ i : Fin (k + 1), hT.eigenvalues hn (Fin.castLE hk i).rev =
@@ -64,9 +69,10 @@ private theorem sum_eigenvalues_castLE_rev (hT : T.IsSymmetric) (hn : finrank �
   simp only [Fin.val_rev, Fin.val_castLE, Fin.val_succ]
   omega
 
-/-- Ky Fan's minimum principle for the family `e, w₀, …, wₖ₋₁`: if `T e = μ e` for a unit vector
-`e` and `(wᵢ)` is an orthonormal family of `k` vectors orthogonal to `e`, then the sum of the
-`k + 1` smallest eigenvalues of `T` is at most `μ + ∑ᵢ re ⟪T wᵢ, wᵢ⟫`. -/
+/-- Ky Fan's minimum principle for the family $`e, w_0, \ldots, w_{k-1}`: if $`T e = \mu e` for a
+unit vector {lean}`e` and $`(w_i)` is an orthonormal family of {lean}`k` vectors orthogonal to
+{lean}`e`, then the sum of the $`k + 1` smallest eigenvalues of {lean}`T` is at most
+$`\mu + \sum_i \operatorname{re} \langle T w_i, w_i \rangle`. -/
 private theorem sum_eigenvalues_castLE_rev_le (hT : T.IsSymmetric) (hn : finrank 𝕜 E = n)
     {e : E} (he : ‖e‖ = 1) {μ : ℝ} (hTe : T e = (μ : 𝕜) • e) {k : ℕ} (hk : k + 1 ≤ n)
     {w : Fin k → E} (hw : Orthonormal 𝕜 w) (he0 : ∀ i, ⟪e, w i⟫_𝕜 = 0) :
@@ -87,10 +93,10 @@ private theorem sum_eigenvalues_castLE_rev_le (hT : T.IsSymmetric) (hn : finrank
     simp [Fin.sum_univ_succ, hTe, inner_smul_left, inner_self_eq_norm_sq_to_K, he]
   rwa [Fintype.card_fin, ← TauCeti.prefixSum_def, TauCeti.prefixSum_eq_sum_castLE hk, hsum] at h
 
-/-- For a vector `e` and `k + 1 ≤ n`, some orthonormal family of `k` vectors orthogonal to `e` has
-`∑ᵢ re ⟪T wᵢ, wᵢ⟫` at most the sum of the `k + 1` smallest eigenvalues of `T` minus the smallest
-one: take an orthonormal family in the part orthogonal to `e` of the span of their
-eigenvectors. -/
+/-- For a vector {lean}`e` and $`k + 1 \le n`, some orthonormal family of {lean}`k` vectors
+orthogonal to {lean}`e` has $`\sum_i \operatorname{re} \langle T w_i, w_i \rangle` at most the sum
+of the $`k + 1` smallest eigenvalues of {lean}`T` minus the smallest one: take an orthonormal family
+in the part orthogonal to {lean}`e` of the span of their eigenvectors. -/
 private theorem exists_orthonormal_sum_le_sum_eigenvalues_castLE_rev_sub (hT : T.IsSymmetric)
     (hn : finrank 𝕜 E = n) (e : E) {k : ℕ} (hk : k + 1 ≤ n) :
     ∃ w : Fin k → E, Orthonormal 𝕜 w ∧ (∀ i, ⟪e, w i⟫_𝕜 = 0) ∧
@@ -146,10 +152,12 @@ private theorem exists_orthonormal_sum_le_sum_eigenvalues_castLE_rev_sub (hT : T
     _ ≤ ∑ j ∈ J, lam j - lam ⟨n - 1, by omega⟩ := by linarith
     _ = _ := by rw [sum_image fun _ _ _ _ h ↦ hinj h]
 
-/-- **Ky Fan's minimum principle orthogonal to a bottom eigenvector**: let `T` be symmetric on an
-`n`-dimensional space with eigenvalues `λ₀ ≥ ⋯ ≥ λₙ₋₁`, and `e ≠ 0` a vector with `T e = μ e` for
-some `μ ≤ λₙ₋₁` (so `μ = λₙ₋₁`). For `k + 1 ≤ n`, the least value of `∑ᵢ re ⟪T wᵢ, wᵢ⟫` over
-orthonormal families `(wᵢ)` with `k` members, all orthogonal to `e`, is `λₙ₋₂ + ⋯ + λₙ₋₁₋ₖ`. -/
+/-- *Ky Fan's minimum principle orthogonal to a bottom eigenvector*: let {lean}`T` be symmetric on
+an {lean}`n`-dimensional space with eigenvalues $`\lambda_0 \ge \cdots \ge \lambda_{n-1}`, and
+$`e \ne 0` a vector with $`T e = \mu e` for some $`\mu \le \lambda_{n-1}` (so
+$`\mu = \lambda_{n-1}`). For $`k + 1 \le n`, the least value of
+$`\sum_i \operatorname{re} \langle T w_i, w_i \rangle` over orthonormal families $`(w_i)` with
+{lean}`k` members, all orthogonal to {lean}`e`, is $`\lambda_{n-2} + \cdots + \lambda_{n-1-k}`. -/
 theorem isLeast_sum_re_inner_apply_self_of_apply_eq (hT : T.IsSymmetric) (hn : finrank 𝕜 E = n)
     {e : E} (he : e ≠ 0) {μ : ℝ} (hμ : ∀ i, μ ≤ hT.eigenvalues hn i) (hTe : T e = (μ : 𝕜) • e)
     {k : ℕ} (hk : k + 1 ≤ n) :

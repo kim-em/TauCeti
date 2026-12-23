@@ -9,6 +9,9 @@ public import TauCeti.Analysis.InnerProductSpace.Positive.MetricChange.Orientati
 public import Mathlib.Analysis.Convex.PathConnected
 public import Mathlib.Topology.Homotopy.Basic
 import TauCeti.Analysis.InnerProductSpace.Positive.MetricChange.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy compatibility of canonical metric changes
@@ -25,16 +28,19 @@ gives a homotopy between direct and successive transport through linear isometri
 final metric. No commutation of Riesz operators, choice of eigenbasis, or positive-dimension
 hypothesis is required.
 
-The constructions use `ContinuousLinearMap.metricChangeCompositionCorrection` and the native
-operator-norm topology on `unitary (E →L[ℝ] E)`. In finite dimension,
-`metricChangeCompositionCorrectionSpecialOrthogonalPath` restricts this path to
-`TauCeti.specialOrthogonalGroup`. The composition homotopy also commutes with linear isometric
-coordinate changes (`metricChangeCompositionHomotopy_bilinearComp`) and acts continuously on
-continuously varying times, metrics and vectors (`Continuous.metricChangeCompositionHomotopy`).
+The constructions use {name}`ContinuousLinearMap.metricChangeCompositionCorrection` and the native
+operator-norm topology on the unitary group of continuous $`\mathbb{R}`-linear maps from $`E` to
+$`E`. In finite dimension,
+{forward (full := ContinuousLinearMap.metricChangeCompositionCorrectionSpecialOrthogonalPath)}`metricChangeCompositionCorrectionSpecialOrthogonalPath`
+restricts this path to {name}`TauCeti.specialOrthogonalGroup`. The composition homotopy also
+commutes with linear isometric coordinate changes
+({forward (full := ContinuousLinearMap.metricChangeCompositionHomotopy_bilinearComp)}`metricChangeCompositionHomotopy_bilinearComp`)
+and acts continuously on continuously varying times, metrics and vectors
+({forward}`Continuous.metricChangeCompositionHomotopy`).
 
 ## References
 
-* R. Bhatia, *Positive Definite Matrices*, Princeton University Press, 2007, Chapter 1
+* R. Bhatia, _Positive Definite Matrices_, Princeton University Press, 2007, Chapter 1
   (positive square roots and congruences of inner products).
 -/
 
@@ -52,8 +58,8 @@ local postfix:1024 "♯" => continuousLinearMapOfBilin (𝕜 := ℝ)
 variable [CompleteSpace E]
 
 /-- The canonical path from the identity to the discrepancy between successive transport
-through `h` and direct transport to `k`. At time `t`, its intermediate metric is
-`(1 - t) • k + t • h`. The entire path consists of orthogonal operators. -/
+through {lean}`h` and direct transport to {lean}`k`. At time $`t`, its intermediate metric is
+$`(1 - t) \cdot k + t \cdot h`. The entire path consists of orthogonal operators. -/
 noncomputable def metricChangeCompositionCorrectionPath (h k : E →L[ℝ] E →L[ℝ] ℝ)
     (hH : IsStrictlyPositive h♯) (hK : IsStrictlyPositive k♯) :
     Path (1 : unitary (E →L[ℝ] E))
@@ -102,8 +108,8 @@ theorem metricChangeCompositionCorrectionPath_self_apply (h : E →L[ℝ] E →L
   ext v
   simp [metricChangeCompositionCorrectionPath_apply]
 
-/-- A homotopy from direct transport to `k` to successive transport through `h`, obtained
-by composing the canonical orthogonal correction path with the direct transport. -/
+/-- A homotopy from direct transport to {lean}`k` to successive transport through {lean}`h`,
+obtained by composing the canonical orthogonal correction path with the direct transport. -/
 noncomputable def metricChangeCompositionHomotopy (h k : E →L[ℝ] E →L[ℝ] ℝ)
     (hH : IsStrictlyPositive h♯) (hK : IsStrictlyPositive k♯) :
     ContinuousMap.Homotopy
@@ -189,7 +195,7 @@ theorem metricChangeCompositionHomotopy_bilinearComp
   simp
 
 /-- Every slice of the composition homotopy is an isometry from the reference inner product
-to `k`, not merely a linear homotopy of maps. -/
+to {lean}`k`, not merely a linear homotopy of maps. -/
 theorem apply_metricChangeCompositionHomotopy (h k : E →L[ℝ] E →L[ℝ] ℝ)
     (hH : IsStrictlyPositive h♯) (hK : IsStrictlyPositive k♯)
     (t : unitInterval) (u v : E) :

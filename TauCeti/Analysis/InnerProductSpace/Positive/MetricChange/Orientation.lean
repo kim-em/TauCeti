@@ -10,22 +10,25 @@ public import TauCeti.Analysis.InnerProductSpace.SpecialOrthogonal
 public import TauCeti.Analysis.InnerProductSpace.Spectrum
 public import Mathlib.LinearAlgebra.Orientation
 
+set_option doc.verso true
+
 /-!
 # Orientations and canonical changes of metric
 
-The canonical inverse-square-root transport from the fixed inner product to a positive metric
-`h`, and its inverse, fix every orientation of the underlying finite-dimensional real vector
-space, including either sign in dimension zero. Thus this transport does not exchange the sheets
-of the orientation cover. The transport `metricChangeBetween h k` between two positive metrics
-has positive determinant.
+The canonical inverse-square-root transport from the fixed inner product to a positive metric $`h`,
+and its inverse, fix every orientation of the underlying finite-dimensional real vector space,
+including either sign in dimension zero. Thus this transport does not exchange the sheets of the
+orientation cover. The transport $`\operatorname{metricChangeBetween}(h, k)` between two positive
+metrics has positive determinant.
 
-The orthogonal discrepancy between successive canonical metric changes and direct transport
-also preserves orientation: it belongs to the special orthogonal group
-`TauCeti.specialOrthogonalGroup E`. This is the comparison needed when using metric transports to
-compare positively oriented frames; the transports themselves need not compose literally.
+The orthogonal discrepancy between successive canonical metric changes and direct transport also
+preserves orientation: it belongs to the special orthogonal group
+{name}`TauCeti.specialOrthogonalGroup` of $`E`. This is the comparison needed when using metric
+transports to compare positively oriented frames; the transports themselves need not compose
+literally.
 
-See Milnor and Stasheff, *Characteristic Classes*, §9, for orientations, and Bhatia,
-*Positive Definite Matrices*, Chapter 1, for positive square roots.
+See Milnor and Stasheff, _Characteristic Classes_, §9, for orientations, and Bhatia,
+_Positive Definite Matrices_, Chapter 1, for positive square roots.
 -/
 
 public section

@@ -7,28 +7,33 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.SkewSymmetric.Basic
 import TauCeti.Analysis.InnerProductSpace.TwoDim
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Skew-symmetric maps of a Euclidean plane
 
-Let `f` be a skew-symmetric map of a two-dimensional real inner product space. For a nonzero
-vector `x`, `f x` is orthogonal to `x`, and the two-form `⟪f a, b⟫` is read off from the components
-of `a` and `b` along `x` and along `f x`:
+Let $`f` be a skew-symmetric map of a two-dimensional real inner product space. For a nonzero vector
+$`x`, $`f(x)` is orthogonal to $`x`, and the two-form $`\langle f(a), b \rangle` is read off from
+the components of $`a` and $`b` along $`x` and along $`f(x)`:
 
-`‖x‖² ⟪f a, b⟫ = ⟪x, a⟫ ⟪f x, b⟫ - ⟪x, b⟫ ⟪f x, a⟫`
+$`\|x\|^2 \langle f(a), b \rangle = \langle x, a \rangle \langle f(x), b \rangle - \langle x, b \rangle \langle f(x), a \rangle`
 
-(`TauCeti.norm_sq_mul_inner_apply_of_skew`), which also holds for `x = 0`. For the quarter turn of
-an oriented plane, where `⟪f a, b⟫` is the area form, this is Mathlib's
-`Orientation.inner_mul_areaForm_sub`; the statement here chooses no orientation, which suits a
+({forward}`TauCeti.norm_sq_mul_inner_apply_of_skew`), which also holds for $`x = 0`. For the quarter
+turn of an oriented plane, where $`\langle f(a), b \rangle` is the area form, this is Mathlib's
+{name}`Orientation.inner_mul_areaForm_sub`; the statement here chooses no orientation, which suits a
 field of complex structures on the fibres of a vector bundle. On the fibres of a Hermitian line,
-with `f = J` and `x = α` a section, this rewrites the wedge product of the differential
-`ds = 2 ⟪α, ∇α⟫` of `s = |α|²` with the phase form `τ = ⟪J α, ∇α⟫ / s` as
-`(ds ∧ τ)(v, w) = 2 ⟪J ∇_v α, ∇_w α⟫`
-(`CovariantDerivative.IsHermitianLine.cutoffCurrent_apply_pair`).
+with $`f = J` and $`x = \alpha` a section, this rewrites the wedge product of the differential
+$`ds = 2 \langle \alpha, \nabla\alpha \rangle` of $`s = |\alpha|^2` with the phase form
+$`\tau = \langle J(\alpha), \nabla\alpha \rangle / s` as
+$`(ds \wedge \tau)(v, w) = 2 \langle J(\nabla_v \alpha), \nabla_w \alpha \rangle`
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.Bundle.CutoffCurrent")}`CovariantDerivative.IsHermitianLine.cutoffCurrent_apply_pair`).
 
 ## Main results
 
-* `TauCeti.norm_sq_mul_inner_apply_of_skew`: the two-form `⟪f a, b⟫` in the frame of a vector `x`.
+* {forward}`TauCeti.norm_sq_mul_inner_apply_of_skew`: the two-form $`\langle f(a), b \rangle` in the
+  frame of a vector $`x`.
 -/
 
 public section
@@ -37,10 +42,11 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- **A skew-symmetric map of a Euclidean plane in the frame of a vector.** Let `f` be a
-skew-symmetric map of a two-dimensional real inner product space. For every vector `x`,
-`‖x‖² ⟪f a, b⟫ = ⟪x, a⟫ ⟪f x, b⟫ - ⟪x, b⟫ ⟪f x, a⟫`: the two-form `⟪f a, b⟫` is read off from the
-components of `a` and `b` along `x` and along `f x`. -/
+/-- *A skew-symmetric map of a Euclidean plane in the frame of a vector.* Let {lean}`f` be a
+skew-symmetric map of a two-dimensional real inner product space. For every vector {lean}`x`,
+$`\|x\|^2 \langle f(a), b \rangle = \langle x, a \rangle \langle f(x), b \rangle - \langle x, b \rangle \langle f(x), a \rangle`:
+the two-form $`\langle f(a), b \rangle` is read off from the components of {lean}`a` and {lean}`b`
+along {lean}`x` and along {lean}`f x`. -/
 theorem norm_sq_mul_inner_apply_of_skew (hE : Module.finrank ℝ E = 2) {f : E → E}
     (hf : ∀ x y, inner ℝ (f x) y = -inner ℝ x (f y)) (x a b : E) :
     ‖x‖ ^ 2 * inner ℝ (f a) b =

@@ -10,63 +10,75 @@ public import Mathlib.Analysis.InnerProductSpace.ProdL2
 public import TauCeti.Analysis.InnerProductSpace.Projection.Basic
 public import TauCeti.Analysis.InnerProductSpace.Reflection
 import TauCeti.Analysis.InnerProductSpace.InvariantSubspace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonal and off-diagonal blocks of an operator
 
-Let `U` be a submodule of an inner product space `E` admitting an orthogonal projection `P_U`.
-Relative to the orthogonal decomposition `E = U ⊕ Uᗮ`, a bounded operator `A` on `E` is a
-`2 × 2` block operator. Its *diagonal part* `U.diagBlock A = P_U A P_U + P_{Uᗮ} A P_{Uᗮ}` keeps
-the `U → U` and `Uᗮ → Uᗮ` blocks, and its *off-diagonal part*
-`U.offDiagBlock A = P_U A P_{Uᗮ} + P_{Uᗮ} A P_U` keeps the `Uᗮ → U` and `U → Uᗮ` blocks.
+Let $`U` be a submodule of an inner product space $`E` admitting an orthogonal projection $`P_U`.
+Relative to the orthogonal decomposition $`E = U \oplus U^\perp`, a bounded operator $`A` on $`E` is
+a $`2 \times 2` block operator. Its _diagonal part_
+$`\operatorname{diagBlock}_U(A) = P_U A P_U + P_{U^\perp} A P_{U^\perp}` keeps the $`U \to U` and
+$`U^\perp \to U^\perp` blocks, and its _off-diagonal part_
+$`\operatorname{offDiagBlock}_U(A) = P_U A P_{U^\perp} + P_{U^\perp} A P_U` keeps the
+$`U^\perp \to U` and $`U \to U^\perp` blocks.
 
-Both parts are expressed through the reflection `R_U = 2 P_U - 1` across `U`: conjugating by
-`R_U` fixes the diagonal blocks and negates the off-diagonal ones, so the two parts are the
-average and the half-difference of `A` and `R_U A R_U`. Since `R_U` is an isometry, these
-formulas turn operator-norm estimates for `A` into estimates for its blocks.
+Both parts are expressed through the reflection $`R_U = 2 P_U - 1` across $`U`: conjugating by
+$`R_U` fixes the diagonal blocks and negates the off-diagonal ones, so the two parts are the
+average and the half-difference of $`A` and $`R_U A R_U`. Since $`R_U` is an isometry, these
+formulas turn operator-norm estimates for $`A` into estimates for its blocks.
 
-The reduced extension `A.reducedExtension U κ` applies `A` on `U` and extends it by scalar
-multiplication by `κ` on `Uᗮ`. Its quadratic form splits orthogonally when `U` is invariant.
+The reduced extension {forward}`ContinuousLinearMap.reducedExtension` of $`A`, $`U` and κ applies
+$`A` on $`U` and extends it by scalar multiplication by $`\kappa` on $`U^\perp`. Its quadratic form
+splits orthogonally when $`U` is invariant.
 
 ## Main definitions
 
-* `ContinuousLinearMap.reducedExtension A U κ`: the reduced extension from `U` with
-  scalar `κ` on `Uᗮ`.
-* `Submodule.diagBlock U A`: the block-diagonal part of `A` relative to `U ⊕ Uᗮ`.
-* `Submodule.offDiagBlock U A`: the off-diagonal part of `A` relative to `U ⊕ Uᗮ`.
+* {forward}`ContinuousLinearMap.reducedExtension` of $`A`, $`U` and κ: the reduced extension from
+  $`U` with scalar $`\kappa` on $`U^\perp`.
+* {forward}`Submodule.diagBlock` of $`U` and $`A`: the block-diagonal part of $`A` relative to
+  $`U \oplus U^\perp`.
+* {forward}`Submodule.offDiagBlock` of $`U` and $`A`: the off-diagonal part of $`A` relative to
+  $`U \oplus U^\perp`.
 
 ## Main results
 
-* `Submodule.diagBlock_add_offDiagBlock`: the two parts sum to `A`.
-* `Submodule.diagBlock_diagBlock`, `Submodule.offDiagBlock_offDiagBlock`,
-  `Submodule.diagBlock_offDiagBlock`, `Submodule.offDiagBlock_diagBlock`: taking either part is
-  idempotent, and each part annihilates the other.
-* `Submodule.two_smul_diagBlock`: `2 • U.diagBlock A = A + R_U A R_U`.
-* `Submodule.two_smul_offDiagBlock`: `2 • U.offDiagBlock A = A - R_U A R_U`.
-* `Submodule.commute_reflection_iff`: `R_U` commutes with `A` exactly when `P_U` does.
-* `Submodule.offDiagBlock_eq_zero_iff`, `Submodule.diagBlock_eq_self_iff`: `A` is block
-  diagonal exactly when `P_U` commutes with `A`.
-* `ContinuousLinearMap.reducedExtension_def`, `ContinuousLinearMap.eq_reducedExtension_iff`:
-  its operator equation and characterization by its actions on the two blocks.
-* `ContinuousLinearMap.re_inner_reducedExtension_self`: its orthogonal form splitting.
-* `ContinuousLinearMap.le_re_inner_reducedExtension_self`,
-  `ContinuousLinearMap.re_inner_reducedExtension_self_le`: a local lower (upper)
-  bound `r` extends to the whole space when `r ≤ κ` (respectively `κ ≤ r`).
+* {forward}`Submodule.diagBlock_add_offDiagBlock`: the two parts sum to $`A`.
+* {forward}`Submodule.diagBlock_diagBlock`, {forward}`Submodule.offDiagBlock_offDiagBlock`,
+  {forward}`Submodule.diagBlock_offDiagBlock`, {forward}`Submodule.offDiagBlock_diagBlock`: taking
+  either part is idempotent, and each part annihilates the other.
+* {forward}`Submodule.two_smul_diagBlock`: $`2 \cdot \operatorname{diagBlock}_U(A) = A + R_U A R_U`.
+* {forward}`Submodule.two_smul_offDiagBlock`:
+  $`2 \cdot \operatorname{offDiagBlock}_U(A) = A - R_U A R_U`.
+* {forward}`Submodule.commute_reflection_iff`: $`R_U` commutes with $`A` exactly when $`P_U` does.
+* {forward}`Submodule.offDiagBlock_eq_zero_iff`, {forward}`Submodule.diagBlock_eq_self_iff`: $`A` is
+  block diagonal exactly when $`P_U` commutes with $`A`.
+* {forward}`ContinuousLinearMap.reducedExtension_def`,
+  {forward}`ContinuousLinearMap.eq_reducedExtension_iff`: its operator equation and characterization
+  by its actions on the two blocks.
+* {forward}`ContinuousLinearMap.re_inner_reducedExtension_self`: its orthogonal form splitting.
+* {forward}`ContinuousLinearMap.le_re_inner_reducedExtension_self`,
+  {forward}`ContinuousLinearMap.re_inner_reducedExtension_self_le`: a local lower (upper)
+  bound $`r` extends to the whole space when $`r \le \kappa` (respectively $`\kappa \le r`).
 
 ## References
 
-* C. Davis, W. M. Kahan, *The rotation of eigenvectors by a perturbation. III*,
-  SIAM J. Numer. Anal. **7** (1970).
+* C. Davis, W. M. Kahan, _The rotation of eigenvectors by a perturbation. III_,
+  SIAM J. Numer. Anal. *7* (1970).
 
 ## Acknowledgements
 
-The block-diagonal extension lemmas belong to the `sin Θ` lineage adapted from the
-[Spectra Formalization Project](https://github.com/adambornemann-glitch/Spectra)
-(Adam Bornemann; Apache-2.0) at upstream revision `8dbaaf6728d1342ae16acf79fd7eef7c59b37e63`.
-The reduced-extension specialization is also present in the maintained
-[AIQ-Kitware DKPS formalization](https://github.com/AIQ-Kitware/aiq-dkps-formalization)
-(Kitware, Inc.; Apache-2.0), at
-`ForTauCeti/Analysis/InnerProductSpace/ReducedExtension.lean`.
+The block-diagonal extension lemmas belong to the $`\sin \Theta` lineage adapted from the [Spectra
+Formalization Project](https://github.com/adambornemann-glitch/Spectra) (Adam Bornemann; Apache-2.0)
+at upstream revision [8dbaaf6728d1342ae16acf79fd7eef7c59b37e63][Spectra-8dbaaf6]. The
+reduced-extension specialization is also present in the maintained [AIQ-Kitware DKPS
+formalization](https://github.com/AIQ-Kitware/aiq-dkps-formalization) (Kitware, Inc.; Apache-2.0),
+at
+[ForTauCeti/Analysis/InnerProductSpace/ReducedExtension.lean](https://github.com/AIQ-Kitware/aiq-dkps-formalization/blob/HEAD/ForTauCeti/Analysis/InnerProductSpace/ReducedExtension.lean).
+
+[Spectra-8dbaaf6]: https://github.com/adambornemann-glitch/Spectra/tree/8dbaaf6728d1342ae16acf79fd7eef7c59b37e63
 -/
 
 public section
@@ -77,14 +89,14 @@ namespace ContinuousLinearMap
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- Extend `A` from the selected block `U` by the scalar `κ` on `Uᗮ`.
-It agrees with `A` on `U` and acts as scalar multiplication by `κ` on `Uᗮ`. -/
+/-- Extend {lean}`A` from the selected block {lean}`U` by the scalar {lean}`κ` on {lean}`Uᗮ`. It
+agrees with {lean}`A` on {lean}`U` and acts as scalar multiplication by {lean}`κ` on {lean}`Uᗮ`. -/
 def reducedExtension (A : E →L[𝕜] E) (U : Submodule 𝕜 E)
     [U.HasOrthogonalProjection] (κ : ℝ) : E →L[𝕜] E :=
   A ∘L U.starProjection + (κ : 𝕜) • Uᗮ.starProjection
 
-/-- The reduced extension applies `A` after projection onto `U`, plus `κ` times the
-projection onto `Uᗮ`. -/
+/-- The reduced extension applies {lean}`A` after projection onto {lean}`U`, plus {lean}`κ` times
+the projection onto {lean}`Uᗮ`. -/
 theorem reducedExtension_def (A : E →L[𝕜] E) (U : Submodule 𝕜 E)
     [U.HasOrthogonalProjection] (κ : ℝ) :
     A.reducedExtension U κ = A ∘L U.starProjection + (κ : 𝕜) • Uᗮ.starProjection := by
@@ -106,7 +118,7 @@ theorem reducedExtension_apply_of_mem (A : E →L[𝕜] E) (U : Submodule 𝕜 E
     U.starProjection_orthogonal_apply_eq_zero hx]
   simp
 
-/-- On the orthogonal block, the reduced extension acts by the scalar `κ`. -/
+/-- On the orthogonal block, the reduced extension acts by the scalar {lean}`κ`. -/
 @[simp]
 theorem reducedExtension_apply_of_mem_orthogonal (A : E →L[𝕜] E)
     (U : Submodule 𝕜 E) [U.HasOrthogonalProjection] (κ : ℝ)
@@ -116,8 +128,8 @@ theorem reducedExtension_apply_of_mem_orthogonal (A : E →L[𝕜] E)
     Uᗮ.starProjection_eq_self_iff.mpr hx]
   simp
 
-/-- A continuous linear map is the reduced extension of `A` precisely when it agrees with
-`A` on `U` and acts as multiplication by `κ` on `Uᗮ`. -/
+/-- A continuous linear map is the reduced extension of {lean}`A` precisely when it agrees with
+{lean}`A` on {lean}`U` and acts as multiplication by {lean}`κ` on {lean}`Uᗮ`. -/
 theorem eq_reducedExtension_iff (B A : E →L[𝕜] E) (U : Submodule 𝕜 E)
     [U.HasOrthogonalProjection] (κ : ℝ) :
     B = A.reducedExtension U κ ↔
@@ -140,8 +152,8 @@ section Extension
 
 open scoped InnerProductSpace
 
-/-- For an invariant block `U`, the form of `A P_U + κ P_{Uᗮ}` splits
-orthogonally into the form of `A` on `U` and the scalar form on `Uᗮ`. -/
+/-- For an invariant block {lean}`U`, the form of $`A P_U + \kappa P_{U^\perp}` splits
+orthogonally into the form of {lean}`A` on {lean}`U` and the scalar form on {lean}`Uᗮ`. -/
 theorem re_inner_reducedExtension_self (A : E →L[𝕜] E)
     (U : Submodule 𝕜 E) [U.HasOrthogonalProjection]
     (hU : ∀ x ∈ U, A x ∈ U) (κ : ℝ) (x : E) :
@@ -162,8 +174,8 @@ theorem re_inner_reducedExtension_self (A : E →L[𝕜] E)
   simp [inner_add_left, inner_add_right, inner_smul_left, hAuv, hvu,
     inner_self_eq_norm_sq_to_K]
 
-/-- A local lower bound `r` extends to the reduced extension whenever the
-complementary-block scalar satisfies `r ≤ κ`. -/
+/-- A local lower bound {lean}`r` extends to the reduced extension whenever the
+complementary-block scalar satisfies $`r \le \kappa`. -/
 theorem le_re_inner_reducedExtension_self (A : E →L[𝕜] E)
     (U : Submodule 𝕜 E) [U.HasOrthogonalProjection]
     (hU : ∀ x ∈ U, A x ∈ U) {r κ : ℝ} (hκ : r ≤ κ)
@@ -174,8 +186,8 @@ theorem le_re_inner_reducedExtension_self (A : E →L[𝕜] E)
   exact add_le_add (hA _ (U.starProjection_apply_mem x))
     (mul_le_mul_of_nonneg_right hκ (sq_nonneg _))
 
-/-- A local upper bound `r` extends to the reduced extension whenever the
-complementary-block scalar satisfies `κ ≤ r`. -/
+/-- A local upper bound {lean}`r` extends to the reduced extension whenever the
+complementary-block scalar satisfies $`\kappa \le r`. -/
 theorem re_inner_reducedExtension_self_le (B : E →L[𝕜] E)
     (U : Submodule 𝕜 E) [U.HasOrthogonalProjection]
     (hU : ∀ x ∈ U, B x ∈ U) {r κ : ℝ} (hκ : κ ≤ r)
@@ -195,13 +207,13 @@ namespace Submodule
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 variable (U : Submodule 𝕜 E) [U.HasOrthogonalProjection]
 
-/-- The block-diagonal part `P_U A P_U + P_{Uᗮ} A P_{Uᗮ}` of an operator `A` relative to the
-orthogonal decomposition `E = U ⊕ Uᗮ`. -/
+/-- The block-diagonal part $`P_U A P_U + P_{U^\perp} A P_{U^\perp}` of an operator {lean}`A`
+relative to the orthogonal decomposition $`E = U \oplus U^\perp`. -/
 def diagBlock (A : E →L[𝕜] E) : E →L[𝕜] E :=
   U.starProjection ∘L A ∘L U.starProjection + Uᗮ.starProjection ∘L A ∘L Uᗮ.starProjection
 
-/-- The off-diagonal part `P_U A P_{Uᗮ} + P_{Uᗮ} A P_U` of an operator `A` relative to the
-orthogonal decomposition `E = U ⊕ Uᗮ`. -/
+/-- The off-diagonal part $`P_U A P_{U^\perp} + P_{U^\perp} A P_U` of an operator {lean}`A` relative
+to the orthogonal decomposition $`E = U \oplus U^\perp`. -/
 def offDiagBlock (A : E →L[𝕜] E) : E →L[𝕜] E :=
   U.starProjection ∘L A ∘L Uᗮ.starProjection + Uᗮ.starProjection ∘L A ∘L U.starProjection
 
@@ -277,24 +289,24 @@ theorem diagBlock_add_offDiagBlock (A : E →L[𝕜] E) :
   simp only [diagBlock, offDiagBlock, starProjection_orthogonal', ← ContinuousLinearMap.mul_def]
   noncomm_ring
 
-/-- The diagonal part of `A` is the average of `A` and its conjugate `R_U A R_U` by the
-reflection across `U`. -/
+/-- The diagonal part of {lean}`A` is the average of {lean}`A` and its conjugate $`R_U A R_U` by the
+reflection across {lean}`U`. -/
 theorem two_smul_diagBlock (A : E →L[𝕜] E) :
     2 • U.diagBlock A = A + (U.reflection : E →L[𝕜] E) ∘L A ∘L (U.reflection : E →L[𝕜] E) := by
   simp only [diagBlock, coe_reflection, starProjection_orthogonal',
     ← ContinuousLinearMap.mul_def]
   noncomm_ring
 
-/-- The off-diagonal part of `A` is half the difference of `A` and its conjugate `R_U A R_U` by
-the reflection across `U`. -/
+/-- The off-diagonal part of {lean}`A` is half the difference of {lean}`A` and its conjugate
+$`R_U A R_U` by the reflection across {lean}`U`. -/
 theorem two_smul_offDiagBlock (A : E →L[𝕜] E) :
     2 • U.offDiagBlock A = A - (U.reflection : E →L[𝕜] E) ∘L A ∘L (U.reflection : E →L[𝕜] E) := by
   simp only [offDiagBlock, coe_reflection, starProjection_orthogonal',
     ← ContinuousLinearMap.mul_def]
   noncomm_ring
 
-/-- The reflection across `U` commutes with an operator exactly when the orthogonal projection
-onto `U` does, that is, exactly when `U` reduces the operator. -/
+/-- The reflection across {lean}`U` commutes with an operator exactly when the orthogonal projection
+onto {lean}`U` does, that is, exactly when {lean}`U` reduces the operator. -/
 theorem commute_reflection_iff {A : E →L[𝕜] E} :
     Commute (U.reflection : E →L[𝕜] E) A ↔ Commute U.starProjection A := by
   rw [coe_reflection]
@@ -311,8 +323,8 @@ theorem _root_.LinearMap.IsSymmetric.commute_reflection {A : E →L[𝕜] E}
     (Submodule.isReducing_coe_iff_commute_starProjection.mp
       ((hA.isReducing_iff_mem_invtSubmodule U).2 hU))
 
-/-- The off-diagonal part of `A` vanishes exactly when `A` commutes with the orthogonal
-projection onto `U`, that is, when `A` is block diagonal relative to `U ⊕ Uᗮ`. -/
+/-- The off-diagonal part of {lean}`A` vanishes exactly when {lean}`A` commutes with the orthogonal
+projection onto {lean}`U`, that is, when {lean}`A` is block diagonal relative to {lean}`U ⊕ Uᗮ`. -/
 @[simp]
 theorem offDiagBlock_eq_zero_iff {A : E →L[𝕜] E} :
     U.offDiagBlock A = 0 ↔ Commute U.starProjection A := by
@@ -339,14 +351,14 @@ theorem offDiagBlock_eq_zero_iff {A : E →L[𝕜] E} :
     rw [h'.eq, ← h.eq, ← mul_assoc, ← mul_assoc, h0, h1, zero_mul, add_zero]
 
 /-- An operator equals its diagonal part exactly when it commutes with the orthogonal projection
-onto `U`. -/
+onto {lean}`U`. -/
 @[simp]
 theorem diagBlock_eq_self_iff {A : E →L[𝕜] E} :
     U.diagBlock A = A ↔ Commute U.starProjection A := by
   rw [← offDiagBlock_eq_zero_iff, ← add_eq_left (a := U.diagBlock A),
     diagBlock_add_offDiagBlock, eq_comm]
 
-/-- The diagonal part of any operator commutes with the orthogonal projection onto `U`. -/
+/-- The diagonal part of any operator commutes with the orthogonal projection onto {lean}`U`. -/
 theorem commute_starProjection_diagBlock (A : E →L[𝕜] E) :
     Commute U.starProjection (U.diagBlock A) := by
   simp only [diagBlock, starProjection_orthogonal', ← ContinuousLinearMap.mul_def]
@@ -360,44 +372,46 @@ theorem commute_starProjection_diagBlock (A : E →L[𝕜] E) :
   rw [commute_iff_eq]
   simp only [mul_add, add_mul, mul_assoc, hP.eq, h1, hPP, h0', mul_zero, add_zero]
 
-/-- The diagonal part of the diagonal part of `A` is the diagonal part of `A`. -/
+/-- The diagonal part of the diagonal part of {lean}`A` is the diagonal part of {lean}`A`. -/
 @[simp]
 theorem diagBlock_diagBlock (A : E →L[𝕜] E) : U.diagBlock (U.diagBlock A) = U.diagBlock A :=
   (U.diagBlock_eq_self_iff).2 (U.commute_starProjection_diagBlock A)
 
-/-- The off-diagonal part of the diagonal part of `A` vanishes. -/
+/-- The off-diagonal part of the diagonal part of {lean}`A` vanishes. -/
 @[simp]
 theorem offDiagBlock_diagBlock (A : E →L[𝕜] E) : U.offDiagBlock (U.diagBlock A) = 0 :=
   (U.offDiagBlock_eq_zero_iff).2 (U.commute_starProjection_diagBlock A)
 
-/-- The diagonal part of the off-diagonal part of `A` vanishes. -/
+/-- The diagonal part of the off-diagonal part of {lean}`A` vanishes. -/
 @[simp]
 theorem diagBlock_offDiagBlock (A : E →L[𝕜] E) : U.diagBlock (U.offDiagBlock A) = 0 := by
   have h := congrArg U.diagBlock (U.diagBlock_add_offDiagBlock A)
   rwa [diagBlock_add, diagBlock_diagBlock, add_eq_left] at h
 
-/-- The off-diagonal part of the off-diagonal part of `A` is the off-diagonal part of `A`. -/
+/-- The off-diagonal part of the off-diagonal part of {lean}`A` is the off-diagonal part of
+{lean}`A`. -/
 @[simp]
 theorem offDiagBlock_offDiagBlock (A : E →L[𝕜] E) :
     U.offDiagBlock (U.offDiagBlock A) = U.offDiagBlock A := by
   have h := congrArg U.offDiagBlock (U.diagBlock_add_offDiagBlock A)
   rwa [offDiagBlock_add, offDiagBlock_diagBlock, zero_add] at h
 
-/-- The diagonal part of `A` relative to `Uᗮ ⊕ Uᗮᗮ` is its diagonal part relative to `U ⊕ Uᗮ`. -/
+/-- The diagonal part of {lean}`A` relative to {lean}`Uᗮ ⊕ Uᗮᗮ` is its diagonal part relative to
+{lean}`U ⊕ Uᗮ`. -/
 @[simp]
 theorem diagBlock_orthogonal (A : E →L[𝕜] E) : Uᗮ.diagBlock A = U.diagBlock A := by
   simp only [diagBlock, starProjection_orthogonal', ← ContinuousLinearMap.mul_def]
   noncomm_ring
 
-/-- The off-diagonal part of `A` relative to `Uᗮ ⊕ Uᗮᗮ` is its off-diagonal part relative to
-`U ⊕ Uᗮ`. -/
+/-- The off-diagonal part of {lean}`A` relative to {lean}`Uᗮ ⊕ Uᗮᗮ` is its off-diagonal part
+relative to {lean}`U ⊕ Uᗮ`. -/
 @[simp]
 theorem offDiagBlock_orthogonal (A : E →L[𝕜] E) : Uᗮ.offDiagBlock A = U.offDiagBlock A := by
   simp only [offDiagBlock, starProjection_orthogonal', ← ContinuousLinearMap.mul_def]
   noncomm_ring
 
-/-- The two-block lift of the cross-projections `P_{Vᗮ} |_U` and `-(P_{Uᗮ} |_V)ᴴ` through the
-orthogonal decompositions is the difference of the projections `P_U - P_V`. -/
+/-- The two-block lift of the cross-projections $`P_{V^\perp}|_U` and $`-(P_{U^\perp}|_V)^{H}`
+through the orthogonal decompositions is the difference of the projections $`P_U - P_V`. -/
 theorem lift_crossBlocks_eq_starProjection_sub [FiniteDimensional 𝕜 E]
     (V : Submodule 𝕜 E) [V.HasOrthogonalProjection] :
     ((V.orthogonalDecomposition.trans (LinearIsometryEquiv.withLpProdComm 2 𝕜 V Vᗮ)).symm :
@@ -411,9 +425,9 @@ theorem lift_crossBlocks_eq_starProjection_sub [FiniteDimensional 𝕜 E]
   simp [WithLp.map, LinearMap.prodMap_apply, LinearMap.comp_apply,
     Submodule.orthogonalDecomposition_apply]
 
-/-- The two-block lift of the residual blocks `P_{Vᗮ} (B - A) |_U` and
-`(P_{Uᗮ} (A - B) |_V)ᴴ` through the orthogonal decompositions is the checkerboard residual
-`(B - A) P_U - P_V (B - A)`. -/
+/-- The two-block lift of the residual blocks $`P_{V^\perp} (B - A)|_U` and
+$`(P_{U^\perp} (A - B)|_V)^{H}` through the orthogonal decompositions is the checkerboard residual
+$`(B - A) P_U - P_V (B - A)`. -/
 theorem lift_residualBlocks_eq_comp_sub [FiniteDimensional 𝕜 E]
     {A B : E →L[𝕜] E} (hAB : ((A - B : E →L[𝕜] E) : E →ₗ[𝕜] E).IsSymmetric)
     (V : Submodule 𝕜 E) [V.HasOrthogonalProjection] :

@@ -8,79 +8,93 @@ module
 public import TauCeti.Analysis.InnerProductSpace.OpNormDefect
 public import TauCeti.Analysis.InnerProductSpace.Orthonormal.Sum
 public import TauCeti.Analysis.InnerProductSpace.PointSpectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Sylvester operator: dimension-free bounds and the finite-dimensional equation
 
-For bounded operators `A : E →L[𝕜] E` and `B : F →L[𝕜] F`, the *Sylvester operator*
-`A.sylvester B` sends `X : F →L[𝕜] E` to `A ∘L X - X ∘L B`. The Sylvester equation
-`A X - X B = C` is the linear equation through which spectral gaps control the motion of spectral
+For bounded operators $`A`, a continuous $`\mathbb{k}`-linear map from $`E` to $`E`, and $`B`, a
+continuous $`\mathbb{k}`-linear map from $`F` to $`F`,, the _Sylvester operator_
+{forward}`ContinuousLinearMap.sylvester` of $`A` and $`B` sends $`X`, a continuous
+$`\mathbb{k}`-linear map from $`F` to $`E`, to $`A \circ X - X \circ B`. The Sylvester equation
+$`A X - X B = C` is the linear equation through which spectral gaps control the motion of spectral
 subspaces under perturbation (Davis–Kahan, Bhatia–Davis–McIntosh).
 
 Quadratic-form separation bounds solutions in operator norm, in every dimension. If
-`re ⟪A x, x⟫ ≥ α ‖x‖²` and `re ⟪B y, y⟫ ≥ β ‖y‖²`, then `(α + β) ‖X‖ ≤ ‖A X + X B‖`; this needs
-neither symmetry, completeness nor finite dimension. Taking `α = β = δ > 0` gives the Lyapunov
-bound `‖X‖ ≤ ‖A X + X B‖ / (2 δ)`. Replacing `B` by `-B` gives the separated Sylvester bound: if
-the form of `A` is at least `c + g` and that of `B` at most `c`, then `g ‖X‖ ≤ ‖A X - X B‖`. The
-reverse orientation follows in the same way. The proof evaluates the equation on unit vectors `v`
-with `‖X v‖` close to `‖X‖`. For such `v`, the Cauchy–Schwarz inequality for the positive
-semidefinite form `‖X‖² ⟪·, ·⟫ - ⟪X ·, X ·⟫`
-(`ContinuousLinearMap.sq_mul_re_inner_sub_re_inner_sq_le_of_opNorm_le`) makes `re ⟪X (B v), X v⟫`
-close to `‖X‖² re ⟪B v, v⟫`.
+$`\operatorname{re} \langle A x, x \rangle \ge \alpha \|x\|^2` and
+$`\operatorname{re} \langle B y, y \rangle \ge \beta \|y\|^2`, then
+$`(\alpha + \beta) \|X\| \le \|A X + X B\|`; this needs neither symmetry, completeness nor finite
+dimension. Taking $`\alpha = \beta = \delta > 0` gives the Lyapunov bound
+$`\|X\| \le \|A X + X B\| / (2 \delta)`. Replacing $`B` by $`-B` gives the separated Sylvester
+bound: if the form of $`A` is at least $`c + g` and that of $`B` at most $`c`, then
+$`g \|X\| \le \|A X - X B\|`. The reverse orientation follows in the same way. The proof evaluates
+the equation on unit vectors $`v` with $`\|X v\|` close to $`\|X\|`. For such $`v`, the
+Cauchy–Schwarz inequality for the positive semidefinite form
+$`\|X\|^2 \langle \cdot, \cdot \rangle - \langle X \cdot, X \cdot \rangle`
+({name}`ContinuousLinearMap.sq_mul_re_inner_sub_re_inner_sq_le_of_opNorm_le`) makes
+$`\operatorname{re} \langle X(B v), X v \rangle` close to
+$`\|X\|^2 \operatorname{re} \langle B v, v \rangle`.
 
-When `A` is symmetric, the equation diagonalises on eigenvectors: if `A u = α u` and `B v = β v`
-with `α` real and `β : 𝕜`, then `⟪u, (A X - X B) v⟫ = (α - β) ⟪u, X v⟫`. Only `E` needs an
-inner product for this identity. Dually, when `B` is symmetric, the rank-one operator formed from
-eigenvectors of `A` and `B` has Sylvester eigenvalue `α - β`; here only `F` needs an inner product,
-and `α : 𝕜` may be arbitrary. In finite dimension, choosing
-orthonormal eigenbases `(uᵢ)` of `A` and `(vⱼ)` of `B` turns the equation into the scalar equations
-`(αᵢ - βⱼ) Xᵢⱼ = Cᵢⱼ` on the matrix coefficients `Xᵢⱼ = ⟪uᵢ, X vⱼ⟫`. If no eigenvalue of `A` is an
-eigenvalue of `B`, every `αᵢ - βⱼ` is nonzero, so the Sylvester operator is bijective and the
-unique solution is obtained by dividing each coefficient of `C` by the corresponding eigenvalue
-difference.
+When $`A` is symmetric, the equation diagonalises on eigenvectors: if $`A u = \alpha u` and
+$`B v = \beta v` with $`\alpha` real and $`\beta : \mathbb{k}`, then
+$`\langle u, (A X - X B) v \rangle = (\alpha - \beta) \langle u, X v \rangle`. Only $`E` needs an
+inner product for this identity. Dually, when $`B` is symmetric, the rank-one operator formed from
+eigenvectors of $`A` and $`B` has Sylvester eigenvalue $`\alpha - \beta`; here only $`F` needs an
+inner product, and $`\alpha : \mathbb{k}` may be arbitrary. In finite dimension, choosing
+orthonormal eigenbases $`(u_i)` of $`A` and $`(v_j)` of $`B` turns the equation into the scalar
+equations $`(\alpha_i - \beta_j) X_{ij} = C_{ij}` on the matrix coefficients
+$`X_{ij} = \langle u_i, X v_j \rangle`. If no eigenvalue of $`A` is an eigenvalue of $`B`, every
+$`\alpha_i - \beta_j` is nonzero, so the Sylvester operator is bijective and the unique solution is
+obtained by dividing each coefficient of $`C` by the corresponding eigenvalue difference.
 
 The spectral hypothesis is phrased as disjointness of the real point spectra
-`Module.End.restrictedPointSpectrum A ⊤` and `Module.End.restrictedPointSpectrum B ⊤`. A positive
-separation `Module.End.PointSpectraSeparated A ⊤ B ⊤ δ` with `0 < δ` supplies it through
-`Module.End.PointSpectraSeparated.disjoint`.
+{name}`Module.End.restrictedPointSpectrum` of $`A` on $`\top` and of $`B` on $`\top`. A positive
+separation {name}`Module.End.PointSpectraSeparated` of $`A`, $`\top`, $`B`, $`\top` and δ with
+$`0 < \delta` supplies it through {name}`Module.End.PointSpectraSeparated.disjoint`.
 
 ## Main definitions
 
-* `ContinuousLinearMap.sylvester A B`: the continuous linear map `X ↦ A ∘L X - X ∘L B` on
-  `F →L[𝕜] E`.
+* {forward}`ContinuousLinearMap.sylvester` of $`A` and $`B`: the continuous linear map
+  $`X \mapsto A \circ X - X \circ B` on the continuous $`\mathbb{k}`-linear maps from $`F` to $`E`.
 
 ## Main statements
 
-* `ContinuousLinearMap.mul_sub_mul_eq_sylvester`: multiplication form
-  `A * X - X * B = A.sylvester B X` for endomorphisms.
-* `ContinuousLinearMap.sub_smul_one_sylvester_sub_smul_one`: the Sylvester operator is unchanged
-  when `A` and `B` are shifted by the same scalar.
-* `ContinuousLinearMap.add_mul_norm_le_norm_comp_add_comp`: if the forms of `A` and `B` are
-  bounded below by `α` and `β`, then `(α + β) ‖X‖ ≤ ‖A X + X B‖`.
-* `ContinuousLinearMap.mul_norm_le_norm_sylvester_apply_of_le_re_inner_of_re_inner_le`,
-  `ContinuousLinearMap.mul_norm_le_norm_sylvester_apply_of_re_inner_le_of_le_re_inner`: if the
-  forms of `A` and `B` are separated by `g`, in either order, then `g ‖X‖ ≤ ‖A X - X B‖`.
-* `ContinuousLinearMap.inner_sylvester_apply_of_apply_eq_smul`: for symmetric `A` and eigenvectors
-  `A u = α u`, `B v = β v`, `⟪u, A.sylvester B X v⟫ = (α - β) ⟪u, X v⟫`.
-* `ContinuousLinearMap.sylvester_rankOne_of_apply_eq_smul`: for symmetric `B` and eigenvectors
-  `A u = α u`, `B v = β v`, the Sylvester operator acts on `rankOne 𝕜 u v` as the scalar `α - β`.
-* `ContinuousLinearMap.inner_sylvester_apply_eigenvectorBasis`: the same identity on the matrix
-  coefficients in ordered eigenbases.
-* `ContinuousLinearMap.sylvester_injective`: for symmetric `B` on a finite-dimensional space and `A`
-  with point spectrum disjoint from that of `B`, the Sylvester operator is injective.
-* `ContinuousLinearMap.sylvester_sum_eigenvectorBasis`: for symmetric `A` and `B` with disjoint
-  point spectra, dividing the eigenbasis coefficients of `C` by the eigenvalue differences gives a
-  solution of `A X - X B = C`.
-* `ContinuousLinearMap.sylvester_bijective`, `ContinuousLinearMap.sylvester_apply_eq_iff`: the
-  Sylvester operator is bijective (already for symmetric `B` alone), and that coefficient formula
-  gives the unique solution.
+* {forward}`ContinuousLinearMap.mul_sub_mul_eq_sylvester`: multiplication form
+  $`A * X - X * B = \operatorname{sylvester}(A, B)(X)` for endomorphisms.
+* {forward}`ContinuousLinearMap.sub_smul_one_sylvester_sub_smul_one`: the Sylvester operator is
+  unchanged when $`A` and $`B` are shifted by the same scalar.
+* {forward}`ContinuousLinearMap.add_mul_norm_le_norm_comp_add_comp`: if the forms of $`A` and $`B`
+  are bounded below by $`\alpha` and $`\beta`, then $`(\alpha + \beta) \|X\| \le \|A X + X B\|`.
+* {forward}`ContinuousLinearMap.mul_norm_le_norm_sylvester_apply_of_le_re_inner_of_re_inner_le`,
+  {forward}`ContinuousLinearMap.mul_norm_le_norm_sylvester_apply_of_re_inner_le_of_le_re_inner`: if
+  the forms of $`A` and $`B` are separated by $`g`, in either order, then
+  $`g \|X\| \le \|A X - X B\|`.
+* {forward}`ContinuousLinearMap.inner_sylvester_apply_of_apply_eq_smul`: for symmetric $`A` and
+  eigenvectors $`A u = \alpha u`, $`B v = \beta v`,
+  $`\langle u, \operatorname{sylvester}(A, B)(X)(v) \rangle = (\alpha - \beta) \langle u, X v \rangle`.
+* {forward}`ContinuousLinearMap.sylvester_rankOne_of_apply_eq_smul`: for symmetric $`B` and
+  eigenvectors $`A u = \alpha u`, $`B v = \beta v`, the Sylvester operator acts on
+  $`\operatorname{rankOne}(\mathbb{k}, u, v)` as the scalar $`\alpha - \beta`.
+* {forward}`ContinuousLinearMap.inner_sylvester_apply_eigenvectorBasis`: the same identity on the
+  matrix coefficients in ordered eigenbases.
+* {forward}`ContinuousLinearMap.sylvester_injective`: for symmetric $`B` on a finite-dimensional
+  space and $`A` with point spectrum disjoint from that of $`B`, the Sylvester operator is
+  injective.
+* {forward}`ContinuousLinearMap.sylvester_sum_eigenvectorBasis`: for symmetric $`A` and $`B` with
+  disjoint point spectra, dividing the eigenbasis coefficients of $`C` by the eigenvalue differences
+  gives a solution of $`A X - X B = C`.
+* {forward}`ContinuousLinearMap.sylvester_bijective`,
+  {forward}`ContinuousLinearMap.sylvester_apply_eq_iff`: the Sylvester operator is bijective
+  (already for symmetric $`B` alone), and that coefficient formula gives the unique solution.
 
 ## References
 
-* J. J. Sylvester, *Sur l'équation en matrices `px = xq`*, C. R. Acad. Sci. Paris **99** (1884).
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer (1997), §VII.2.
+* J. J. Sylvester, _Sur l'équation en matrices $`px = xq`_, C. R. Acad. Sci. Paris *99* (1884).
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer (1997), §VII.2.
 * R. Bhatia, C. Davis, A. McIntosh, *Perturbation of spectral subspaces and solution of linear
-  operator equations*, Linear Algebra Appl. **52/53** (1983), 45–67.
+  operator equations*, Linear Algebra Appl. *52/53* (1983), 45–67.
 -/
 
 public section
@@ -96,9 +110,10 @@ section Normed
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- The *Sylvester operator* of `A : E →L[𝕜] E` and `B : F →L[𝕜] F`: the continuous linear map
-`X ↦ A ∘L X - X ∘L B` on `F →L[𝕜] E`. Its equation `A.sylvester B X = C` is the Sylvester
-equation `A X - X B = C`, and its kernel consists of the intertwiners `A X = X B`. -/
+/-- The _Sylvester operator_ of {lean}`A : E →L[𝕜] E` and {lean}`B : F →L[𝕜] F`: the continuous
+linear map $`X \mapsto A \circ X - X \circ B` on {lean}`F →L[𝕜] E`. Its equation
+$`\operatorname{sylvester}(A, B)(X) = C` is the Sylvester equation $`A X - X B = C`, and its kernel
+consists of the intertwiners $`A X = X B`. -/
 noncomputable def sylvester (A : E →L[𝕜] E) (B : F →L[𝕜] F) : (F →L[𝕜] E) →L[𝕜] F →L[𝕜] E :=
   compL 𝕜 F E E A - (compL 𝕜 F F E).flip B
 
@@ -107,14 +122,14 @@ theorem sylvester_apply (A : E →L[𝕜] E) (B : F →L[𝕜] F) (X : F →L[�
     A.sylvester B X = A ∘L X - X ∘L B := by
   simp [sylvester]
 
-/-- Multiplication form of `ContinuousLinearMap.sylvester_apply` for endomorphisms on a
+/-- Multiplication form of {name}`ContinuousLinearMap.sylvester_apply` for endomorphisms on a
 seminormed space. -/
 theorem mul_sub_mul_eq_sylvester (A B X : E →L[𝕜] E) :
     A * X - X * B = A.sylvester B X := by
   rw [mul_def, mul_def, sylvester_apply]
 
 /-- The Sylvester operator is unchanged when both operators are shifted by the same scalar:
-`(A - c) X - X (B - c) = A X - X B`. -/
+$`(A - c) X - X (B - c) = A X - X B`. -/
 @[simp]
 theorem sub_smul_one_sylvester_sub_smul_one (A : E →L[𝕜] E) (B : F →L[𝕜] F) (c : 𝕜) :
     (A - c • 1).sylvester (B - c • 1) = A.sylvester B := by
@@ -129,11 +144,13 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E] [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
   {A : E →L[𝕜] E} {B : F →L[𝕜] F}
 
-/-- **The coercivity bound for `A X + X B`.** If the real parts of the quadratic forms of `A` and
-`B` are bounded below by `α` and `β`, then `(α + β) ‖X‖ ≤ ‖A X + X B‖` for every bounded operator
-`X`. Neither symmetry of `A` and `B`, completeness, nor finite dimension is assumed, and `α`, `β`
-may have any sign. The codomain `E` may be seminormed. For `α = β = δ > 0` this is the Lyapunov
-bound: every solution of `A X + X B = Y` satisfies `‖X‖ ≤ ‖Y‖ / (2 δ)`. -/
+/-- *The coercivity bound for $`A X + X B`.* If the real parts of the quadratic forms of {lean}`A`
+and {lean}`B` are bounded below by {lean}`α` and {lean}`β`, then
+$`(\alpha + \beta) \|X\| \le \|A X + X B\|` for every bounded operator {lean}`X`. Neither symmetry
+of {lean}`A` and {lean}`B`, completeness, nor finite dimension is assumed, and {lean}`α`, {lean}`β`
+may have any sign. The codomain {lean}`E` may be seminormed. For $`\alpha = \beta = \delta > 0` this
+is the Lyapunov bound: every solution of $`A X + X B = Y` satisfies $`\|X\| \le \|Y\| / (2 \delta)`.
+-/
 theorem add_mul_norm_le_norm_comp_add_comp {α β : ℝ}
     (hA : ∀ x, α * ‖x‖ ^ 2 ≤ RCLike.re ⟪A x, x⟫_𝕜) (hB : ∀ y, β * ‖y‖ ^ 2 ≤ RCLike.re ⟪B y, y⟫_𝕜)
     (X : F →L[𝕜] E) : (α + β) * ‖X‖ ≤ ‖A ∘L X + X ∘L B‖ := by
@@ -183,9 +200,10 @@ theorem add_mul_norm_le_norm_comp_add_comp {α β : ℝ}
   simp only [Set.mem_ofPred_eq, sub_self, Real.sqrt_zero, mul_zero] at hlim
   exact le_of_mul_le_mul_right (by linarith) hX
 
-/-- **The separated Sylvester bound.** If the real part of the quadratic form of `A` is at least
-`c + g` and that of `B` is at most `c`, then `g ‖X‖ ≤ ‖A X - X B‖` for every bounded operator `X`.
-For `g > 0`, every solution of `A X - X B = Y` therefore satisfies `‖X‖ ≤ ‖Y‖ / g`. -/
+/-- *The separated Sylvester bound.* If the real part of the quadratic form of {lean}`A` is at least
+$`c + g` and that of {lean}`B` is at most {lean}`c`, then $`g \|X\| \le \|A X - X B\|` for every
+bounded operator {lean}`X`. For $`g > 0`, every solution of $`A X - X B = Y` therefore satisfies
+$`\|X\| \le \|Y\| / g`. -/
 theorem mul_norm_le_norm_sylvester_apply_of_le_re_inner_of_re_inner_le {c g : ℝ}
     (hA : ∀ x, (c + g) * ‖x‖ ^ 2 ≤ RCLike.re ⟪A x, x⟫_𝕜)
     (hB : ∀ y, RCLike.re ⟪B y, y⟫_𝕜 ≤ c * ‖y‖ ^ 2) (X : F →L[𝕜] E) :
@@ -194,9 +212,10 @@ theorem mul_norm_le_norm_sylvester_apply_of_le_re_inner_of_re_inner_le {c g : �
     simpa [inner_neg_left] using hB y
   simpa [sub_eq_add_neg] using add_mul_norm_le_norm_comp_add_comp hA hB' X
 
-/-- **The reverse separated Sylvester bound.** If the real part of the quadratic form of `A` is at
-most `c` and that of `B` is at least `c + g`, then `g ‖X‖ ≤ ‖A X - X B‖` for every bounded operator
-`X`. For `g > 0`, every solution of `A X - X B = Y` therefore satisfies `‖X‖ ≤ ‖Y‖ / g`. -/
+/-- *The reverse separated Sylvester bound.* If the real part of the quadratic form of {lean}`A` is
+at most {lean}`c` and that of {lean}`B` is at least $`c + g`, then $`g \|X\| \le \|A X - X B\|` for
+every bounded operator {lean}`X`. For $`g > 0`, every solution of $`A X - X B = Y` therefore
+satisfies $`\|X\| \le \|Y\| / g`. -/
 theorem mul_norm_le_norm_sylvester_apply_of_re_inner_le_of_le_re_inner {c g : ℝ}
     (hA : ∀ x, RCLike.re ⟪A x, x⟫_𝕜 ≤ c * ‖x‖ ^ 2)
     (hB : ∀ y, (c + g) * ‖y‖ ^ 2 ≤ RCLike.re ⟪B y, y⟫_𝕜) (X : F →L[𝕜] E) :
@@ -216,9 +235,10 @@ section Eigenvectors
 variable {𝕜 E F : Type*} [RCLike 𝕜]
   [SeminormedAddCommGroup E] [SeminormedAddCommGroup F]
 
-/-- **The Sylvester equation on eigenvectors.** If `A` is symmetric, `A u = α u` and `B v = β v`
-with `α` real and `β : 𝕜`, then the coefficient of `A X - X B` between `v` and `u` is `α - β`
-times that of `X`. Only the space containing `u` needs an inner product. -/
+/-- *The Sylvester equation on eigenvectors.* If {lean}`A` is symmetric, $`A u = \alpha u` and
+$`B v = \beta v` with {lean}`α` real and $`\beta : \mathbb{k}`, then the coefficient of $`A X - X B`
+between {lean}`v` and {lean}`u` is $`\alpha - \beta` times that of {lean}`X`. Only the space
+containing {lean}`u` needs an inner product. -/
 theorem inner_sylvester_apply_of_apply_eq_smul [InnerProductSpace 𝕜 E] [NormedSpace 𝕜 F]
     {A : E →L[𝕜] E} {B : F →L[𝕜] F} (hA : (A : E →ₗ[𝕜] E).IsSymmetric)
     (X : F →L[𝕜] E) {α : ℝ} {β : 𝕜} {u : E} {v : F} (hu : A u = (α : 𝕜) • u)
@@ -228,10 +248,10 @@ theorem inner_sylvester_apply_of_apply_eq_smul [InnerProductSpace 𝕜 E] [Norme
     rw [← hA.apply_clm u (X v), hu, inner_smul_left, RCLike.conj_ofReal]
   simp [hAu, hv, inner_sub_right, inner_smul_right, sub_mul]
 
-/-- **The Sylvester operator on rank-one operators.** If `B` is symmetric, `A u = α u` and
-`B v = β v` with `α : 𝕜` and `β` real, then the Sylvester operator acts on
-`rankOne 𝕜 u v : x ↦ ⟪v, x⟫ u` as the scalar `α - β`. Only the space containing `v` needs an
-inner product. -/
+/-- *The Sylvester operator on rank-one operators.* If {lean}`B` is symmetric, $`A u = \alpha u` and
+$`B v = \beta v` with $`\alpha : \mathbb{k}` and {lean}`β` real, then the Sylvester operator acts on
+{lean}`rankOne 𝕜 u v`, the map $`x \mapsto \langle v, x \rangle u`, as the scalar $`\alpha - \beta`.
+Only the space containing {lean}`v` needs an inner product. -/
 theorem sylvester_rankOne_of_apply_eq_smul [NormedSpace 𝕜 E] [InnerProductSpace 𝕜 F]
     {A : E →L[𝕜] E} {B : F →L[𝕜] F} (hB : (B : F →ₗ[𝕜] F).IsSymmetric) {α : 𝕜} {β : ℝ}
     {u : E} {v : F} (hu : A u = α • u) (hv : B v = (β : 𝕜) • v) :
@@ -249,9 +269,9 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
   [FiniteDimensional 𝕜 F] {A : E →L[𝕜] E} {B : F →L[𝕜] F}
 
-/-- **Uniqueness for the Sylvester equation.** If `B` is symmetric on a finite-dimensional space
-and no real eigenvalue of `A` is an eigenvalue of `B`, the Sylvester operator `X ↦ A X - X B` is
-injective. -/
+/-- *Uniqueness for the Sylvester equation.* If {lean}`B` is symmetric on a finite-dimensional space
+and no real eigenvalue of {lean}`A` is an eigenvalue of {lean}`B`, the Sylvester operator
+$`X \mapsto A X - X B` is injective. -/
 theorem sylvester_injective (hB : (B : F →ₗ[𝕜] F).IsSymmetric)
     (h : Disjoint (End.restrictedPointSpectrum (A : E →ₗ[𝕜] E) ⊤)
       (End.restrictedPointSpectrum (B : F →ₗ[𝕜] F) ⊤)) :
@@ -272,9 +292,9 @@ theorem sylvester_injective (hB : (B : F →ₗ[𝕜] F).IsSymmetric)
     exact hB.hasEigenvalue_eigenvalues rfl j
   exact ContinuousLinearMap.coe_injective (v.toBasis.ext fun j ↦ by simpa using hv j)
 
-/-- **Bijectivity of the Sylvester operator.** In finite dimension, if `B` is symmetric
-and no real eigenvalue of `A` is an eigenvalue of `B`, then for every `C` the Sylvester equation
-`A X - X B = C` has exactly one solution. -/
+/-- *Bijectivity of the Sylvester operator.* In finite dimension, if {lean}`B` is symmetric and no
+real eigenvalue of {lean}`A` is an eigenvalue of {lean}`B`, then for every $`C` the Sylvester
+equation $`A X - X B = C` has exactly one solution. -/
 theorem sylvester_bijective [FiniteDimensional 𝕜 E] (hB : (B : F →ₗ[𝕜] F).IsSymmetric)
     (h : Disjoint (End.restrictedPointSpectrum (A : E →ₗ[𝕜] E) ⊤)
       (End.restrictedPointSpectrum (B : F →ₗ[𝕜] F) ⊤)) :
@@ -290,9 +310,10 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
   {A : E →L[𝕜] E} {B : F →L[𝕜] F} [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 F] {n m : ℕ}
 
-/-- **The Sylvester equation in eigenbases.** For symmetric `A` and `B` with ordered orthonormal
-eigenbases `(uᵢ)`, `(vⱼ)` and eigenvalues `(αᵢ)`, `(βⱼ)`, the matrix coefficients of
-`C = A X - X B` are `Cᵢⱼ = (αᵢ - βⱼ) Xᵢⱼ`, where `Xᵢⱼ = ⟪uᵢ, X vⱼ⟫`. -/
+/-- *The Sylvester equation in eigenbases.* For symmetric {lean}`A` and {lean}`B` with ordered
+orthonormal eigenbases $`(u_i)`, $`(v_j)` and eigenvalues $`(\alpha_i)`, $`(\beta_j)`, the matrix
+coefficients of $`C = A X - X B` are $`C_{ij} = (\alpha_i - \beta_j) X_{ij}`, where
+$`X_{ij} = \langle u_i, X v_j \rangle`. -/
 theorem inner_sylvester_apply_eigenvectorBasis (hA : (A : E →ₗ[𝕜] E).IsSymmetric)
     (hB : (B : F →ₗ[𝕜] F).IsSymmetric) (hn : finrank 𝕜 E = n) (hm : finrank 𝕜 F = m)
     (X : F →L[𝕜] E) (i : Fin n) (j : Fin m) :
@@ -303,9 +324,10 @@ theorem inner_sylvester_apply_eigenvectorBasis (hA : (A : E →ₗ[𝕜] E).IsSy
     inner_sylvester_apply_of_apply_eq_smul hA X (hA.apply_eigenvectorBasis hn i)
       (hB.apply_eigenvectorBasis hm j)
 
-/-- **The solved form of the Sylvester equation in eigenbases.** For symmetric `A` and `B`, the
-matrix coefficient `Xᵢⱼ = ⟪uᵢ, X vⱼ⟫` is `(αᵢ - βⱼ)⁻¹` times the coefficient `Cᵢⱼ` of
-`C = A X - X B`, provided `αᵢ ≠ βⱼ`. -/
+/-- *The solved form of the Sylvester equation in eigenbases.* For symmetric {lean}`A` and
+{lean}`B`, the matrix coefficient $`X_{ij} = \langle u_i, X v_j \rangle` is
+$`(\alpha_i - \beta_j)^{-1}` times the coefficient $`C_{ij}` of $`C = A X - X B`, provided
+$`\alpha_i \ne \beta_j`. -/
 theorem inner_eigenvectorBasis_apply_eq_inv_mul_inner_sylvester_apply
     (hA : (A : E →ₗ[𝕜] E).IsSymmetric) (hB : (B : F →ₗ[𝕜] F).IsSymmetric)
     (hn : finrank 𝕜 E = n) (hm : finrank 𝕜 F = m) (X : F →L[𝕜] E) (i : Fin n) (j : Fin m)
@@ -319,11 +341,14 @@ theorem inner_eigenvectorBasis_apply_eq_inv_mul_inner_sylvester_apply
   push_cast at hij' ⊢
   field_simp
 
-/-- **The canonical solution of the Sylvester equation.** In finite dimension, let `A` and `B` be
-symmetric with ordered orthonormal eigenbases `(uᵢ)`, `(vⱼ)` and eigenvalues `(αᵢ)`, `(βⱼ)`, and
-suppose no real eigenvalue of `A` is an eigenvalue of `B`. Then the operator whose coefficients are
-`⟪uᵢ, C vⱼ⟫ / (αᵢ - βⱼ)`, namely the sum of `(αᵢ - βⱼ)⁻¹ ⟪uᵢ, C vⱼ⟫` times the rank-one operators
-`rankOne 𝕜 uᵢ vⱼ : x ↦ ⟪vⱼ, x⟫ uᵢ`, solves `A X - X B = C`. -/
+/-- *The canonical solution of the Sylvester equation.* In finite dimension, let {lean}`A` and
+{lean}`B` be symmetric with ordered orthonormal eigenbases $`(u_i)`, $`(v_j)` and eigenvalues
+$`(\alpha_i)`, $`(\beta_j)`, and suppose no real eigenvalue of {lean}`A` is an eigenvalue of
+{lean}`B`. Then the operator whose coefficients are
+$`\langle u_i, C v_j \rangle / (\alpha_i - \beta_j)`, namely the sum of
+$`(\alpha_i - \beta_j)^{-1} \langle u_i, C v_j \rangle` times the rank-one operators
+$`\operatorname{rankOne}(\mathbb{k}, u_i, v_j) : x \mapsto \langle v_j, x \rangle u_i`, solves
+$`A X - X B = C`. -/
 theorem sylvester_sum_eigenvectorBasis (hA : (A : E →ₗ[𝕜] E).IsSymmetric)
     (hB : (B : F →ₗ[𝕜] F).IsSymmetric) (hn : finrank 𝕜 E = n) (hm : finrank 𝕜 F = m)
     (h : Disjoint (End.restrictedPointSpectrum (A : E →ₗ[𝕜] E) ⊤)
@@ -343,10 +368,10 @@ theorem sylvester_sum_eigenvectorBasis (hA : (A : E →ₗ[𝕜] E).IsSymmetric)
   push_cast
   field_simp
 
-/-- **The solution of the Sylvester equation.** In finite dimension, if `A` and `B` are symmetric
-and no real eigenvalue of `A` is an eigenvalue of `B`, then `X` solves `A X - X B = C` exactly when
-its coefficients in ordered orthonormal eigenbases `(uᵢ)`, `(vⱼ)` of `A` and `B` are
-`⟪uᵢ, C vⱼ⟫ / (αᵢ - βⱼ)`. -/
+/-- *The solution of the Sylvester equation.* In finite dimension, if {lean}`A` and {lean}`B` are
+symmetric and no real eigenvalue of {lean}`A` is an eigenvalue of {lean}`B`, then {lean}`X` solves
+$`A X - X B = C` exactly when its coefficients in ordered orthonormal eigenbases $`(u_i)`, $`(v_j)`
+of {lean}`A` and {lean}`B` are $`\langle u_i, C v_j \rangle / (\alpha_i - \beta_j)`. -/
 theorem sylvester_apply_eq_iff (hA : (A : E →ₗ[𝕜] E).IsSymmetric) (hB : (B : F →ₗ[𝕜] F).IsSymmetric)
     (hn : finrank 𝕜 E = n) (hm : finrank 𝕜 F = m)
     (h : Disjoint (End.restrictedPointSpectrum (A : E →ₗ[𝕜] E) ⊤)

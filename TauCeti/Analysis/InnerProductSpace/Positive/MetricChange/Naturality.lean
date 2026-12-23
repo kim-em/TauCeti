@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.InnerProductSpace.Positive.MetricChange.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate independence and inverses of canonical metric transports
@@ -15,21 +18,21 @@ changes of coordinates, not just isometries of the reference inner product. In p
 inverse-square-root construction in different bundle frames gives the same fibre map. The
 coordinate maps need not preserve either metric: both metrics are pulled back together.
 
-`ContinuousLinearMap.metricChangeBetween_bilinearComp` is the coordinate-change equation.
-`ContinuousLinearMap.metricChangeBetweenEquiv` bundles the existing transport as a continuous
-linear equivalence. Its inverse is exactly the canonical transport with the two metrics
-exchanged, even when their Riesz operators do not commute. These statements include dimension
-zero. They do not assert a strict composition law for three metrics.
+{forward}`ContinuousLinearMap.metricChangeBetween_bilinearComp` is the coordinate-change equation.
+{forward}`ContinuousLinearMap.metricChangeBetweenEquiv` bundles the existing transport as a
+continuous linear equivalence. Its inverse is exactly the canonical transport with the two metrics
+exchanged, even when their Riesz operators do not commute. These statements include dimension zero.
+They do not assert a strict composition law for three metrics.
 
 The proofs use the uniqueness characterization of the positive source-self-adjoint isometry
-in `ContinuousLinearMap.metricChangeBetween_eq_iff`, rather than covariance of a square root
+in {name}`ContinuousLinearMap.metricChangeBetween_eq_iff`, rather than covariance of a square root
 under arbitrary congruence (which is false for the reference inner product).
 
 ## References
 
-* R. Bhatia, *Positive Definite Matrices*, Princeton University Press, 2007, Chapter 1
+* R. Bhatia, _Positive Definite Matrices_, Princeton University Press, 2007, Chapter 1
   (positive square roots and congruences of metrics).
-* J. Milnor and J. Stasheff, *Characteristic Classes*, Princeton University Press, 1974,
+* J. Milnor and J. Stasheff, _Characteristic Classes_, Princeton University Press, 1974,
   §§2, 9 (Euclidean bundles and orientations).
 -/
 
@@ -87,8 +90,8 @@ theorem metricChangeBetweenEquiv_innerSL (k : E →L[ℝ] E →L[ℝ] ℝ)
   ext x
   simp
 
-/-- The inverse of transport from `h` to `k` is the canonical transport from `k` to `h`.
-This holds without any commutation assumption on the two Riesz operators. -/
+/-- The inverse of transport from {lean}`h` to {lean}`k` is the canonical transport from {lean}`k`
+to {lean}`h`. This holds without any commutation assumption on the two Riesz operators. -/
 @[simp]
 theorem metricChangeBetweenEquiv_symm (h k : E →L[ℝ] E →L[ℝ] ℝ)
     (hH : IsStrictlyPositive h♯) (hK : IsStrictlyPositive k♯) :

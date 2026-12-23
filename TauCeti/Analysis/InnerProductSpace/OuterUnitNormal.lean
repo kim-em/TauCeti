@@ -11,53 +11,62 @@ import Mathlib.Analysis.InnerProductSpace.Continuous
 import Mathlib.Analysis.InnerProductSpace.LinearMap
 import TauCeti.Analysis.Normed.Affine.Isometry.Basic
 import TauCeti.Topology.Algebra.Module.AddSMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pointwise outer unit normal of a set
 
-A vector `n` of a real inner product space is an **outer unit normal** of a set `Ω` at a point `x`
-(`Set.IsOuterUnitNormalAt`) if
+A vector $`n` of a real inner product space is an *outer unit normal* of a set $`\Omega` at a point
+$`x` ({forward}`Set.IsOuterUnitNormalAt`) if
 
-* `‖n‖ = 1`;
-* `n` points out of `Ω`: for small `t > 0` the point `x - t n` lies in `Ω` and `x + t n` lies
-  outside the closure of `Ω`;
-* `n` is orthogonal to the frontier of `Ω` at `x`: `⟪n, y - x⟫ / ‖y - x‖ → 0` as `y → x` along
-  `frontier Ω`.
+* $`\|n\| = 1`;
+* $`n` points out of $`\Omega`: for small $`t > 0` the point $`x - t n` lies in $`\Omega` and
+  $`x + t n` lies outside the closure of $`\Omega`;
+* $`n` is orthogonal to the frontier of $`\Omega` at $`x`:
+  $`\langle n, y - x\rangle / \|y - x\| \to 0` as $`y \to x` along
+  $`\operatorname{frontier}(\Omega)`.
 
-`Set.outerUnitNormal Ω x` chooses an outer unit normal at `x`, and is `0` where there is none.
-This is the classical normal of a boundary, defined at every point. It is distinct from the
-measure-theoretic outer normal `TauCeti.outerNormal` of a set of finite perimeter, which is
-defined through the perimeter measure and only almost everywhere on the reduced boundary.
+$`\operatorname{outerUnitNormal}(\Omega, x)` chooses an outer unit normal at $`x`, and is $`0` where
+there is none. This is the classical normal of a boundary, defined at every point. It is distinct
+from the measure-theoretic outer normal
+{name (scope := "TauCeti.Analysis.BoundedVariation.ReducedBoundary.Basic")}`TauCeti.outerNormal` of
+a set of finite perimeter, which is defined through the perimeter measure and only almost everywhere
+on the reduced boundary.
 
-The direction condition singles out one of the two unit normals of a hypersurface: `n` and `-n`
-are never both outer unit normals (`Set.IsOuterUnitNormalAt.not_isOuterUnitNormalAt_neg`). The
-orthogonality condition makes an outer unit normal orthogonal to every tangent vector of the
-frontier: if `c s` lies in `frontier Ω` and `(c s - x) / s → d` as `s → 0⁺`, then `⟪n, d⟫ = 0`
-(`Set.IsOuterUnitNormalAt.inner_eq_zero_of_tendsto`). When the frontier is a hypersurface these
-two facts pin the outer unit normal down. Outer unit normals are transported by affine isometries
-(`AffineIsometryEquiv.isOuterUnitNormalAt_preimage_iff`), so they can be computed in boundary
-charts. The outer unit normal of a ball at a point of its sphere is the radial unit vector
-(`TauCeti.isOuterUnitNormalAt_ball`).
+The direction condition singles out one of the two unit normals of a hypersurface: $`n` and $`-n`
+are never both outer unit normals ({forward}`Set.IsOuterUnitNormalAt.not_isOuterUnitNormalAt_neg`).
+The orthogonality condition makes an outer unit normal orthogonal to every tangent vector of the
+frontier: if $`c(s)` lies in $`\operatorname{frontier}(\Omega)` and $`(c s - x) / s \to d` as
+$`s \to 0^+`, then $`\langle n, d\rangle = 0`
+({forward}`Set.IsOuterUnitNormalAt.inner_eq_zero_of_tendsto`). When the frontier is a hypersurface
+these two facts pin the outer unit normal down. Outer unit normals are transported by affine
+isometries ({forward}`AffineIsometryEquiv.isOuterUnitNormalAt_preimage_iff`), so they can be
+computed in boundary charts. The outer unit normal of a ball at a point of its sphere is the radial
+unit vector ({forward}`TauCeti.isOuterUnitNormalAt_ball`).
 
 ## Main declarations
 
-* `Set.IsOuterUnitNormalAt`: `n` is an outer unit normal of `Ω` at `x`.
-* `Set.outerUnitNormal`: the outer unit normal of `Ω` at `x`, and `0` where there is none.
-* `Set.IsOuterUnitNormalAt.outerUnitNormal_eq`, `Set.outerUnitNormal_eq_of_iff`: an outer unit
-  normal which is the only one is `Set.outerUnitNormal Ω x`.
-* `Set.IsOuterUnitNormalAt.mem_frontier`: outer unit normals only exist on the frontier, so
-  `Set.outerUnitNormal Ω x = 0` off it (`Set.outerUnitNormal_eq_zero_of_notMem_frontier`).
-* `Set.IsOuterUnitNormalAt.inner_eq_zero_of_tendsto`: an outer unit normal is orthogonal to the
-  tangent vectors of the frontier.
-* `Set.IsOuterUnitNormalAt.eq_one_of_smul`: an outer unit normal is the only outer unit normal in
-  its own direction.
-* `AffineIsometryEquiv.isOuterUnitNormalAt_preimage_iff`: transport by affine isometries.
+* {forward}`Set.IsOuterUnitNormalAt`: $`n` is an outer unit normal of $`\Omega` at $`x`.
+* {forward}`Set.outerUnitNormal`: the outer unit normal of $`\Omega` at $`x`, and $`0` where there
+  is none.
+* {forward}`Set.IsOuterUnitNormalAt.outerUnitNormal_eq`, {forward}`Set.outerUnitNormal_eq_of_iff`:
+  an outer unit normal which is the only one is $`\operatorname{outerUnitNormal}(\Omega, x)`.
+* {forward}`Set.IsOuterUnitNormalAt.mem_frontier`: outer unit normals only exist on the frontier, so
+  $`\operatorname{outerUnitNormal}(\Omega, x) = 0` off it
+  ({forward}`Set.outerUnitNormal_eq_zero_of_notMem_frontier`).
+* {forward}`Set.IsOuterUnitNormalAt.inner_eq_zero_of_tendsto`: an outer unit normal is orthogonal to
+  the tangent vectors of the frontier.
+* {forward}`Set.IsOuterUnitNormalAt.eq_one_of_smul`: an outer unit normal is the only outer unit
+  normal in its own direction.
+* {forward}`AffineIsometryEquiv.isOuterUnitNormalAt_preimage_iff`: transport by affine isometries.
 
 ## References
 
-* R. Kress, *Linear Integral Equations*, 3rd ed., Springer, 2014, §2.5 (the normal of a `C²`
+* R. Kress, _Linear Integral Equations_, 3rd ed., Springer, 2014, §2.5 (the normal of a $`C^2`
   boundary).
-* S. A. Sauter and C. Schwab, *Boundary Element Methods*, Springer, 2011, §2.7 (the normal of a
+* S. A. Sauter and C. Schwab, _Boundary Element Methods_, Springer, 2011, §2.7 (the normal of a
   Lipschitz boundary).
 -/
 
@@ -73,15 +82,15 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
 namespace Set
 
-/-- `n` is an **outer unit normal** of `Ω` at `x`: it is a unit vector, for small `t > 0` the
-point `x - t n` lies in `Ω` and `x + t n` lies outside the closure of `Ω`, and `n` is orthogonal
-to the frontier of `Ω` at `x`, in the sense that `⟪n, y - x⟫ / ‖y - x‖ → 0` as `y → x` along
-`frontier Ω`. -/
+/-- {lean}`n` is an *outer unit normal* of {lean}`Ω` at {lean}`x`: it is a unit vector, for small
+$`t > 0` the point $`x - t n` lies in {lean}`Ω` and $`x + t n` lies outside the closure of
+{lean}`Ω`, and {lean}`n` is orthogonal to the frontier of {lean}`Ω` at {lean}`x`, in the sense that
+$`\langle n, y - x\rangle / \|y - x\| \to 0` as $`y \to x` along {lean}`frontier Ω`. -/
 def IsOuterUnitNormalAt (Ω : Set F) (x n : F) : Prop :=
   ‖n‖ = 1 ∧ (∀ᶠ t in 𝓝[>] (0 : ℝ), x - t • n ∈ Ω ∧ x + t • n ∉ closure Ω) ∧
     Tendsto (fun y ↦ ⟪n, y - x⟫ / ‖y - x‖) (𝓝[frontier Ω \ {x}] x) (𝓝 0)
 
-/-- Unfolding `Set.IsOuterUnitNormalAt` into its three conditions. -/
+/-- Unfolding {name}`Set.IsOuterUnitNormalAt` into its three conditions. -/
 theorem isOuterUnitNormalAt_iff {Ω : Set F} {x n : F} :
     Ω.IsOuterUnitNormalAt x n ↔
       ‖n‖ = 1 ∧ (∀ᶠ t in 𝓝[>] (0 : ℝ), x - t • n ∈ Ω ∧ x + t • n ∉ closure Ω) ∧
@@ -89,50 +98,52 @@ theorem isOuterUnitNormalAt_iff {Ω : Set F} {x n : F} :
   Iff.rfl
 
 open Classical in
-/-- **The outer unit normal** of `Ω` at `x`: an outer unit normal at `x` when one exists
-(`Set.IsOuterUnitNormalAt`), and `0` otherwise. Where the outer unit normal is unique, for
-instance at every boundary point of a domain with `C¹` boundary charts, this is that normal
-(`Set.IsOuterUnitNormalAt.outerUnitNormal_eq`). -/
+/-- *The outer unit normal* of {lean}`Ω` at {lean}`x`: an outer unit normal at {lean}`x` when one
+exists ({name}`Set.IsOuterUnitNormalAt`), and $`0` otherwise. Where the outer unit normal is unique,
+for instance at every boundary point of a domain with $`C^1` boundary charts, this is that normal
+({forward}`Set.IsOuterUnitNormalAt.outerUnitNormal_eq`). -/
 def outerUnitNormal (Ω : Set F) (x : F) : F :=
   if h : ∃ n, Ω.IsOuterUnitNormalAt x n then h.choose else 0
 
 variable {Ω : Set F} {x n : F}
 
-/-- Where an outer unit normal exists, `Set.outerUnitNormal Ω x` is one. -/
+/-- Where an outer unit normal exists, {lean}`Set.outerUnitNormal Ω x` is one. -/
 theorem isOuterUnitNormalAt_outerUnitNormal (h : ∃ n, Ω.IsOuterUnitNormalAt x n) :
     Ω.IsOuterUnitNormalAt x (Ω.outerUnitNormal x) := by
   simp only [outerUnitNormal, h, ↓reduceDIte]
   exact h.choose_spec
 
-/-- Where there is no outer unit normal, `Set.outerUnitNormal Ω x` takes the junk value `0`. -/
+/-- Where there is no outer unit normal, {lean}`Set.outerUnitNormal Ω x` takes the junk value $`0`.
+-/
 theorem outerUnitNormal_eq_zero (h : ¬∃ n, Ω.IsOuterUnitNormalAt x n) :
     Ω.outerUnitNormal x = 0 := by
   simp only [outerUnitNormal, h, ↓reduceDIte]
 
 namespace IsOuterUnitNormalAt
 
-/-- An outer unit normal has norm `1`. -/
+/-- An outer unit normal has norm $`1`. -/
 theorem norm_eq_one (hn : Ω.IsOuterUnitNormalAt x n) : ‖n‖ = 1 :=
   hn.1
 
-/-- For small `t > 0`, the point `x - t n` lies in `Ω`. -/
+/-- For small $`t > 0`, the point $`x - t n` lies in {lean}`Ω`. -/
 theorem eventually_sub_smul_mem (hn : Ω.IsOuterUnitNormalAt x n) :
     ∀ᶠ t in 𝓝[>] (0 : ℝ), x - t • n ∈ Ω :=
   hn.2.1.mono fun _ ht ↦ ht.1
 
-/-- For small `t > 0`, the point `x + t n` lies outside the closure of `Ω`. -/
+/-- For small $`t > 0`, the point $`x + t n` lies outside the closure of {lean}`Ω`. -/
 theorem eventually_add_smul_notMem_closure (hn : Ω.IsOuterUnitNormalAt x n) :
     ∀ᶠ t in 𝓝[>] (0 : ℝ), x + t • n ∉ closure Ω :=
   hn.2.1.mono fun _ ht ↦ ht.2
 
-/-- An outer unit normal is orthogonal to the frontier: `⟪n, y - x⟫ / ‖y - x‖ → 0` as `y → x`
-along `frontier Ω`. -/
+/-- An outer unit normal is orthogonal to the frontier: $`\langle n, y - x\rangle / \|y - x\| \to 0`
+as $`y \to x` along {lean}`frontier Ω`. -/
 theorem tendsto_inner_div_norm (hn : Ω.IsOuterUnitNormalAt x n) :
     Tendsto (fun y ↦ ⟪n, y - x⟫ / ‖y - x‖) (𝓝[frontier Ω \ {x}] x) (𝓝 0) :=
   hn.2.2
 
-/-- **A point with an outer unit normal lies on the frontier**: the points `x - t n ∈ Ω` tend to
-`x`, and the points `x + t n ∉ closure Ω` keep `x` out of the interior of `Ω`. -/
+/-- *A point with an outer unit normal lies on the frontier*: the points $`x - t n \in \Omega` tend
+to {lean}`x`, and the points $`x + t(n) \notin \operatorname{closure}(\Omega)` keep {lean}`x` out of
+the interior of {lean}`Ω`. -/
 theorem mem_frontier (hn : Ω.IsOuterUnitNormalAt x n) : x ∈ frontier Ω := by
   have hsub : Tendsto (fun t : ℝ ↦ x - t • n) (𝓝[>] 0) (𝓝 x) :=
     (Continuous.tendsto' (by fun_prop) 0 x (by simp)).mono_left nhdsWithin_le_nhds
@@ -144,13 +155,14 @@ theorem mem_frontier (hn : Ω.IsOuterUnitNormalAt x n) : x ∈ frontier Ω := by
       hn.eventually_add_smul_notMem_closure).exists
   exact hout (subset_closure (interior_subset hin))
 
-/-- An outer unit normal which is the only one at `x` is `Set.outerUnitNormal Ω x`. -/
+/-- An outer unit normal which is the only one at {lean}`x` is {lean}`Set.outerUnitNormal Ω x`. -/
 theorem outerUnitNormal_eq (hn : Ω.IsOuterUnitNormalAt x n)
     (h : ∀ m, Ω.IsOuterUnitNormalAt x m → m = n) : Ω.outerUnitNormal x = n :=
   h _ (isOuterUnitNormalAt_outerUnitNormal ⟨n, hn⟩)
 
-/-- **The two unit normals are distinguished.** If `n` is an outer unit normal, then `-n` is not:
-`x - t n` lies in `Ω` for small `t > 0`, while for `-n` it would lie outside the closure of `Ω`. -/
+/-- *The two unit normals are distinguished.* If {lean}`n` is an outer unit normal, then $`-n` is
+not: $`x - t n` lies in {lean}`Ω` for small $`t > 0`, while for $`-n` it would lie outside the
+closure of {lean}`Ω`. -/
 theorem not_isOuterUnitNormalAt_neg (hn : Ω.IsOuterUnitNormalAt x n) :
     ¬Ω.IsOuterUnitNormalAt x (-n) := fun hn' ↦ by
   obtain ⟨t, hin, hout⟩ :=
@@ -158,9 +170,9 @@ theorem not_isOuterUnitNormalAt_neg (hn : Ω.IsOuterUnitNormalAt x n) :
   rw [smul_neg, ← sub_eq_add_neg] at hout
   exact hout (subset_closure hin)
 
-/-- **An outer unit normal is the only one in its direction**: if `a • n` is also an outer unit
-normal, then `a = 1`. Indeed `|a| = 1`, and `a = -1` is excluded by
-`Set.IsOuterUnitNormalAt.not_isOuterUnitNormalAt_neg`. -/
+/-- *An outer unit normal is the only one in its direction*: if $`a \cdot n` is also an outer unit
+normal, then $`a = 1`. Indeed $`|a| = 1`, and $`a = -1` is excluded by
+{name}`Set.IsOuterUnitNormalAt.not_isOuterUnitNormalAt_neg`. -/
 theorem eq_one_of_smul {a : ℝ} (hn : Ω.IsOuterUnitNormalAt x n)
     (ha : Ω.IsOuterUnitNormalAt x (a • n)) : a = 1 := by
   have h : |a| = 1 := by
@@ -170,8 +182,9 @@ theorem eq_one_of_smul {a : ℝ} (hn : Ω.IsOuterUnitNormalAt x n)
   · rw [h, neg_one_smul] at ha
     exact absurd ha hn.not_isOuterUnitNormalAt_neg
 
-/-- **An outer unit normal is orthogonal to the tangent vectors of the frontier.** If `c s` lies in
-`frontier Ω` for small `s > 0` and `(c s - x) / s → d` as `s → 0⁺`, then `⟪n, d⟫ = 0`. -/
+/-- *An outer unit normal is orthogonal to the tangent vectors of the frontier.* If $`c(s)` lies in
+{lean}`frontier Ω` for small $`s > 0` and $`(c s - x) / s \to d` as $`s \to 0^+`, then
+{lean}`⟪n, d⟫ = 0`. -/
 theorem inner_eq_zero_of_tendsto (hn : Ω.IsOuterUnitNormalAt x n) {c : ℝ → F} {d : F}
     (hc : ∀ᶠ s in 𝓝[>] (0 : ℝ), c s ∈ frontier Ω)
     (hd : Tendsto (fun s ↦ s⁻¹ • (c s - x)) (𝓝[>] 0) (𝓝 d)) : ⟪n, d⟫ = 0 := by
@@ -201,12 +214,13 @@ theorem inner_eq_zero_of_tendsto (hn : Ω.IsOuterUnitNormalAt x n) {c : ℝ → 
 
 end IsOuterUnitNormalAt
 
-/-- Off the frontier there is no outer unit normal, so `Set.outerUnitNormal Ω x` is `0`. -/
+/-- Off the frontier there is no outer unit normal, so {lean}`Set.outerUnitNormal Ω x` is $`0`. -/
 theorem outerUnitNormal_eq_zero_of_notMem_frontier (hx : x ∉ frontier Ω) :
     Ω.outerUnitNormal x = 0 :=
   outerUnitNormal_eq_zero fun ⟨_, hn⟩ ↦ hx hn.mem_frontier
 
-/-- If `n` is the only outer unit normal of `Ω` at `x`, then `Set.outerUnitNormal Ω x = n`. -/
+/-- If {lean}`n` is the only outer unit normal of {lean}`Ω` at {lean}`x`, then
+{lean}`Set.outerUnitNormal Ω x = n`. -/
 theorem outerUnitNormal_eq_of_iff (h : ∀ m, Ω.IsOuterUnitNormalAt x m ↔ m = n) :
     Ω.outerUnitNormal x = n :=
   ((h n).2 rfl).outerUnitNormal_eq fun m hm ↦ (h m).1 hm
@@ -217,8 +231,8 @@ namespace AffineIsometryEquiv
 
 variable {Ω : Set G} {x n : F}
 
-/-- An outer unit normal of `Ω` at `e x` pulls back along an affine isometry `e` to an outer unit
-normal of `e ⁻¹' Ω` at `x`. -/
+/-- An outer unit normal of {lean}`Ω` at {lean}`e x` pulls back along an affine isometry {lean}`e`
+to an outer unit normal of {lean}`e ⁻¹' Ω` at {lean}`x`. -/
 private theorem isOuterUnitNormalAt_preimage (e : F ≃ᵃⁱ[ℝ] G)
     (h : Ω.IsOuterUnitNormalAt (e x) (e.linearIsometryEquiv n)) :
     (e ⁻¹' Ω).IsOuterUnitNormalAt x n := by
@@ -240,9 +254,9 @@ private theorem isOuterUnitNormalAt_preimage (e : F ≃ᵃⁱ[ℝ] G)
     rw [Function.comp_apply, hmap, LinearIsometryEquiv.inner_map_map,
       LinearIsometryEquiv.norm_map]
 
-/-- **Outer unit normals are transported by affine isometries**: `n` is an outer unit normal of
-`e ⁻¹' Ω` at `x` exactly when its image under the linear part of `e` is an outer unit normal of
-`Ω` at `e x`. -/
+/-- *Outer unit normals are transported by affine isometries*: {lean}`n` is an outer unit normal of
+{lean}`e ⁻¹' Ω` at {lean}`x` exactly when its image under the linear part of {lean}`e` is an outer
+unit normal of {lean}`Ω` at {lean}`e x`. -/
 theorem isOuterUnitNormalAt_preimage_iff (e : F ≃ᵃⁱ[ℝ] G) :
     (e ⁻¹' Ω).IsOuterUnitNormalAt x n ↔ Ω.IsOuterUnitNormalAt (e x) (e.linearIsometryEquiv n) := by
   refine ⟨fun h ↦ ?_, isOuterUnitNormalAt_preimage e⟩
@@ -257,8 +271,9 @@ namespace TauCeti
 
 open Metric
 
-/-- **The outer unit normal of a ball** at a point `x` of its sphere is the radial unit vector
-`(x - c) / r`. Along the sphere `⟪x - c, y - x⟫ = -‖y - x‖² / 2`, which gives the orthogonality. -/
+/-- *The outer unit normal of a ball* at a point {lean}`x` of its sphere is the radial unit vector
+$`(x - c) / r`. Along the sphere $`\langle x - c, y - x\rangle = -\|y - x\|^2 / 2`, which gives the
+orthogonality. -/
 theorem isOuterUnitNormalAt_ball {c x : F} {r : ℝ} (hr : 0 < r) (hx : x ∈ sphere c r) :
     (ball c r).IsOuterUnitNormalAt x (r⁻¹ • (x - c)) := by
   rw [mem_sphere_iff_norm] at hx

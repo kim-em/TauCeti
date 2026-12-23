@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.Projection.MetricProj
 public import TauCeti.Topology.MetricSpace.SetConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kuratowski convergence through nearest points
@@ -16,14 +19,14 @@ of eventually nonempty closed sets to a nonempty closed convex set can be tested
 point of the ambient space. Convexity of the limit makes its nearest points unique.
 The approximating sets may have ties.
 
-* `TauCeti.isKuratowskiLimit_iff_tendsto_metricProj` tests pointwise convergence of the
-  projections chosen by `TauCeti.metricProj`.
-* `TauCeti.isKuratowskiLimit_iff_tendsto_nearestPoints` allows arbitrary choices of nearest
+* {forward}`TauCeti.isKuratowskiLimit_iff_tendsto_metricProj` tests pointwise convergence of the
+  projections chosen by {name}`TauCeti.metricProj`.
+* {forward}`TauCeti.isKuratowskiLimit_iff_tendsto_nearestPoints` allows arbitrary choices of nearest
   points, so it applies directly to minimizers given by membership and distance equalities.
 
 ## References
 
-* R. T. Rockafellar and R. J.-B. Wets, *Variational Analysis*, Grundlehren 317, Springer, 1998,
+* R. T. Rockafellar and R. J.-B. Wets, _Variational Analysis_, Grundlehren 317, Springer, 1998,
   Proposition 4.9 (p. 114), for sequences of closed convex sets in Euclidean space.
 -/
 
@@ -36,7 +39,7 @@ namespace TauCeti
 variable {E ι : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [ProperSpace E]
   {l : Filter ι} {C : ι → Set E} {D : Set E}
 
-/-- **Metric projection criterion.** Eventually nonempty closed sets converge in the sense
+/-- *Metric projection criterion.* Eventually nonempty closed sets converge in the sense
 of Kuratowski to a nonempty closed convex set exactly when the metric projections converge
 pointwise to the projection onto that set. -/
 theorem isKuratowskiLimit_iff_tendsto_metricProj
@@ -51,9 +54,10 @@ theorem isKuratowskiLimit_iff_tendsto_metricProj
   · exact fun h ↦ isKuratowskiLimit_of_tendsto_nearestPoints hD fun x ↦
       ⟨_, _, hp x, hD.metricProj_mem_nearestPoints hDn x, h x⟩
 
-/-- **Nearest-point criterion.** Eventually nonempty closed sets converge in the sense of
-Kuratowski to a nonempty closed convex set `D` exactly when, for every `x`, every family `p` with
-`p i` eventually nearest to `x` in `C i` converges to the point of `D` nearest to `x`. -/
+/-- *Nearest-point criterion.* Eventually nonempty closed sets converge in the sense of Kuratowski
+to a nonempty closed convex set {lean}`D` exactly when, for every $`x`, every family $`p` with
+$`p(i)` eventually nearest to $`x` in $`C(i)` converges to the point of {lean}`D` nearest to $`x`.
+-/
 theorem isKuratowskiLimit_iff_tendsto_nearestPoints
     (hC : ∀ᶠ i in l, IsClosed (C i) ∧ (C i).Nonempty)
     (hD : IsClosed D) (hDc : Convex ℝ D) (hDn : D.Nonempty) :

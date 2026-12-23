@@ -9,30 +9,35 @@ public import Mathlib.Analysis.InnerProductSpace.Spectrum
 public import Mathlib.Analysis.Normed.Algebra.Exponential
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import TauCeti.Analysis.Normed.Operator.Exponential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exponential of a symmetric operator bounds the norm from below
 
-Let `A` be a symmetric operator on a finite-dimensional real inner product space `E`. In an
-orthonormal eigenbasis of `A`, with eigenvalues `λᵢ` and coordinates `cᵢ` of `v`, one has
-`‖exp A v‖² = ∑ᵢ e^{2λᵢ} cᵢ²`, `⟪A v, v⟫ = ∑ᵢ λᵢ cᵢ²` and `‖v‖² = ∑ᵢ cᵢ²`. The scalar
-inequality `1 + 2λ ≤ e^{2λ}` therefore gives `‖v‖² + 2 ⟪A v, v⟫ ≤ ‖exp A v‖²`: the convex
-function `t ↦ ‖exp (t A) v‖²` lies above its tangent line at `t = 0`. In particular, if
-`⟪A v, v⟫ = 0` then `exp A` does not decrease the norm of `v`.
+Let $`A` be a symmetric operator on a finite-dimensional real inner product space $`E`. In an
+orthonormal eigenbasis of $`A`, with eigenvalues $`\lambda_i` and coordinates $`c_i` of $`v`, one
+has $`\|\exp A\, v\|^2 = \sum_i e^{2\lambda_i} c_i^2`,
+$`\langle A v, v \rangle = \sum_i \lambda_i c_i^2` and $`\|v\|^2 = \sum_i c_i^2`. The scalar
+inequality $`1 + 2\lambda \le e^{2\lambda}` therefore gives
+$`\|v\|^2 + 2 \langle A v, v \rangle \le \|\exp A\, v\|^2`: the convex function
+$`t \mapsto \|\exp(t A)\, v\|^2` lies above its tangent line at $`t = 0`. In particular, if
+$`\langle A v, v \rangle = 0` then $`\exp A` does not decrease the norm of $`v`.
 
 This is the estimate behind the characterization of minimal vectors of a real reductive linear
 group as the vectors of least norm in their orbit (Böhm–Lafuente, Lemma 5.1).
 
 ## Main results
 
-* `LinearMap.IsSymmetric.norm_sq_add_two_mul_inner_le_norm_exp_apply_sq`:
-  `‖v‖² + 2 ⟪A v, v⟫ ≤ ‖exp A v‖²` for a symmetric `A`.
-* `LinearMap.IsSymmetric.norm_le_norm_exp_apply_of_inner_eq_zero`: `‖v‖ ≤ ‖exp A v‖` when
-  `⟪A v, v⟫ = 0`.
+* {forward}`LinearMap.IsSymmetric.norm_sq_add_two_mul_inner_le_norm_exp_apply_sq`:
+  $`\|v\|^2 + 2 \langle A v, v \rangle \le \|\exp A\, v\|^2` for a symmetric $`A`.
+* {forward}`LinearMap.IsSymmetric.norm_le_norm_exp_apply_of_inner_eq_zero`:
+  $`\|v\| \le \|\exp A v\|` when $`\langle A v, v \rangle = 0`.
 
 ## References
 
-* C. Böhm and R. A. Lafuente, *Real geometric invariant theory*, in *Differential geometry in
+* C. Böhm and R. A. Lafuente, _Real geometric invariant theory_, in *Differential geometry in
   the large*, London Math. Soc. Lecture Note Ser. 463, Cambridge University Press (2021),
   Lemma 5.1.
 -/
@@ -47,9 +52,9 @@ namespace LinearMap.IsSymmetric
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {A : E →L[ℝ] E}
 
-/-- **The exponential of a symmetric operator lies above its tangent line.** For a symmetric
-operator `A` on a finite-dimensional real inner product space,
-`‖v‖² + 2 ⟪A v, v⟫ ≤ ‖exp A v‖²`. -/
+/-- *The exponential of a symmetric operator lies above its tangent line.* For a symmetric
+operator {lean}`A` on a finite-dimensional real inner product space,
+$`\|v\|^2 + 2 \langle A v, v \rangle \le \|\exp A\, v\|^2`. -/
 theorem norm_sq_add_two_mul_inner_le_norm_exp_apply_sq (hA : (A : E →ₗ[ℝ] E).IsSymmetric)
     (v : E) : ‖v‖ ^ 2 + 2 * ⟪A v, v⟫_ℝ ≤ ‖exp A v‖ ^ 2 := by
   set b := hA.eigenvectorBasis rfl
@@ -76,8 +81,8 @@ theorem norm_sq_add_two_mul_inner_le_norm_exp_apply_sq (hA : (A : E →ₗ[ℝ] 
   rw [hcexp, mul_pow, ← Real.exp_natCast_mul, Nat.cast_ofNat]
   nlinarith [mul_le_mul_of_nonneg_right (Real.add_one_le_exp (2 * μ i)) (sq_nonneg ⟪b i, v⟫_ℝ)]
 
-/-- If `⟪A v, v⟫ = 0` for a symmetric operator `A` on a finite-dimensional real inner product
-space, then `exp A` does not decrease the norm of `v`. -/
+/-- If $`\langle A v, v \rangle = 0` for a symmetric operator {lean}`A` on a finite-dimensional real
+inner product space, then {lean}`exp A` does not decrease the norm of {lean}`v`. -/
 theorem norm_le_norm_exp_apply_of_inner_eq_zero (hA : (A : E →ₗ[ℝ] E).IsSymmetric) {v : E}
     (hv : ⟪A v, v⟫_ℝ = 0) : ‖v‖ ≤ ‖exp A v‖ := by
   have h := hA.norm_sq_add_two_mul_inner_le_norm_exp_apply_sq v

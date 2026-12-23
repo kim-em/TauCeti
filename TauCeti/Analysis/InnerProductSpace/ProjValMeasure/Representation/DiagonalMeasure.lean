@@ -14,32 +14,37 @@ public import TauCeti.MeasureTheory.Integral.ContinuousMap
 public import TauCeti.Topology.ContinuousMap.CompactlySupported
 import Mathlib.Analysis.InnerProductSpace.StarOrder
 import TauCeti.Analysis.InnerProductSpace.StarHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonal Riesz measures for continuous-function representations
 
-Let `π : C(K, ℂ) →⋆ₐ[ℂ] (H →L[ℂ] H)` be a unital star representation on a complex
-Hilbert space, with `K` compact Hausdorff. For each `ξ : H`, the positive functional
-`f ↦ ⟪ξ, π(f) ξ⟫` determines a finite regular Borel measure on `K`.
+Let $`\pi`, a $`\mathbb{C}`-linear star algebra homomorphism from $`C(K, \mathbb{C})` to the
+continuous linear operators on $`H`, be a unital star representation on a complex Hilbert space,
+with $`K` compact Hausdorff. For each $`\xi : H`, the positive functional
+$`f \mapsto \langle \xi, \pi(f) \xi \rangle` determines a finite regular Borel measure on $`K`.
 
-The measure is determined by the identity
-`∫ f dμ_ξ = ⟪ξ, π f ξ⟫` for each continuous `f`. Its total mass is `‖ξ‖²`, and
-`∫ ‖f‖² dμ_ξ = ‖π f ξ‖²`. The continuous functional calculus of a normal operator
-specializes this construction: `ContinuousLinearMap.diagMeasure` is the
-`StarAlgHom.representationDiagMeasure` of `cfcHom`.
+The measure is determined by the identity $`\int f \, d\mu_{\xi} = \langle \xi, \pi(f) \xi \rangle`
+for each continuous $`f`. Its total mass is $`\|\xi\|^2`, and
+$`\int \|f\|^2 \, d\mu_{\xi} = \|\pi(f) \xi\|^2`. The continuous functional calculus of a normal
+operator specializes this construction:
+{name (scope := "TauCeti.Analysis.InnerProductSpace.BorelCalculus.DiagonalMeasure")}`ContinuousLinearMap.diagMeasure`
+is the {forward}`StarAlgHom.representationDiagMeasure` of {name}`cfcHom`.
 
 ## Main results
 
-* `StarAlgHom.representationDiagMeasure`: the finite regular Riesz measure at a vector.
-* `StarAlgHom.integral_representationDiagMeasure`: the continuous scalar integral identity.
-* `StarAlgHom.eq_representationDiagMeasure_iff`: characterization among regular measures.
-* `StarAlgHom.representationDiagMeasure_real_univ` and
-  `StarAlgHom.representationDiagMeasure_univ`: total mass `‖ξ‖²`.
-* `StarAlgHom.integral_norm_sq_representationDiagMeasure`: the squared `L²` identity.
-* `StarAlgHom.representationDiagMeasure_smul`: scaling the vector by `c` scales the measure by
-  `‖c‖²`.
+* {forward}`StarAlgHom.representationDiagMeasure`: the finite regular Riesz measure at a vector.
+* {forward}`StarAlgHom.integral_representationDiagMeasure`: the continuous scalar integral identity.
+* {forward}`StarAlgHom.eq_representationDiagMeasure_iff`: characterization among regular measures.
+* {forward}`StarAlgHom.representationDiagMeasure_real_univ` and
+  {forward}`StarAlgHom.representationDiagMeasure_univ`: total mass $`\|\xi\|^2`.
+* {forward}`StarAlgHom.integral_norm_sq_representationDiagMeasure`: the squared $`L^2` identity.
+* {forward}`StarAlgHom.representationDiagMeasure_smul`: scaling the vector by $`c` scales the
+  measure by $`\|c\|^2`.
 
-The final identity uses `StarHomClass.norm_sq_apply_eq_re_inner_star_mul`, a
+The final identity uses {name}`StarHomClass.norm_sq_apply_eq_re_inner_star_mul`, a
 quadratic identity for arbitrary multiplicative star-preserving maps.
 -/
 
@@ -92,8 +97,9 @@ private theorem representationDiagFunctional_apply (ξ : H) (g : C_c(K, ℝ)) :
   rfl
 
 /-- The finite regular Riesz measure of the positive functional
-`f ↦ ⟪ξ, π f ξ⟫`. For continuous `f`, it satisfies
-`∫ f dμ_ξ = ⟪ξ, π f ξ⟫` and is unique among regular Borel measures. -/
+{lean}`fun f : C(K, ℂ) => ⟪ξ, π f ξ⟫_ℂ`. For continuous $`f`, it satisfies
+$`\int f \, d\mu_{\xi} = \langle \xi, \pi(f) \xi \rangle` and is unique among regular Borel
+measures. -/
 def representationDiagMeasure (ξ : H) : Measure K :=
   RealRMK.rieszMeasure (representationDiagFunctional π ξ)
 
@@ -119,7 +125,7 @@ private theorem ofReal_integral_representationDiagMeasure (ξ : H) (g : C(K, ℝ
   exact RCLike.conj_eq_iff_re.mp ((inner_conj_symm _ _).trans (hsa.isSymmetric ξ ξ))
 
 /-- Integrating a continuous function against the diagonal measure gives the scalar
-matrix coefficient `⟪ξ, π f ξ⟫` for the fixed vector `ξ`. -/
+matrix coefficient {lean}`⟪ξ, π f ξ⟫_ℂ` for the fixed vector {lean}`ξ`. -/
 theorem integral_representationDiagMeasure (ξ : H) (f : C(K, ℂ)) :
     ∫ x, f x ∂(representationDiagMeasure π ξ) = ⟪ξ, π f ξ⟫_ℂ := by
   let φ : C(K, ℂ) →ₗ[ℂ] ℂ :=
@@ -129,8 +135,8 @@ theorem integral_representationDiagMeasure (ξ : H) (f : C(K, ℂ)) :
   exact (φ.apply_eq_integral_of_forall_realToRCLike
     (fun g => (ofReal_integral_representationDiagMeasure π ξ g).symm) f).symm
 
-/-- A regular measure `μ` equals the diagonal measure `μ_ξ` iff
-`∫ f dμ = ⟪ξ, π f ξ⟫` for every continuous complex-valued `f`. -/
+/-- A regular measure {lean}`μ` equals the diagonal measure $`\mu_{\xi}` iff
+$`\int f \, d\mu = \langle \xi, \pi(f) \xi \rangle` for every continuous complex-valued $`f`. -/
 theorem eq_representationDiagMeasure_iff (ξ : H) (μ : Measure K)
     [μ.Regular] :
     μ = representationDiagMeasure π ξ ↔
@@ -155,7 +161,7 @@ theorem representationDiagMeasure_univ (ξ : H) :
   rw [← ofReal_measureReal, representationDiagMeasure_real_univ,
     ENNReal.ofReal_pow (norm_nonneg ξ), ofReal_norm]
 
-/-- Scaling the vector by `c` scales the diagonal measure by `‖c‖²`. -/
+/-- Scaling the vector by {lean}`c` scales the diagonal measure by $`\|c\|^2`. -/
 theorem representationDiagMeasure_smul (c : ℂ) (ξ : H) :
     representationDiagMeasure π (c • ξ) = (‖c‖₊ ^ 2) • representationDiagMeasure π ξ := by
   refine ((eq_representationDiagMeasure_iff π (c • ξ) _).2 fun f => ?_).symm
@@ -176,8 +182,8 @@ theorem representationDiagMeasure_neg (ξ : H) :
     representationDiagMeasure π (-ξ) = representationDiagMeasure π ξ := by
   simpa using representationDiagMeasure_smul_of_norm_eq_one π (c := -1) (by simp) ξ
 
-/-- For every continuous symbol `f`, the squared `L²(μ_ξ)` norm equals
-`‖π(f) ξ‖²`: explicitly, `∫ ‖f‖² dμ_ξ = ‖π(f) ξ‖²`. -/
+/-- For every continuous symbol {lean}`f`, the squared $`L^2(\mu_{\xi})` norm equals
+$`\|\pi(f) \xi\|^2`: explicitly, $`\int \|f\|^2 \, d\mu_{\xi} = \|\pi(f) \xi\|^2`. -/
 theorem integral_norm_sq_representationDiagMeasure (ξ : H) (f : C(K, ℂ)) :
     ∫ x, ‖f x‖ ^ 2 ∂(representationDiagMeasure π ξ) = ‖π f ξ‖ ^ 2 := by
   rw [StarHomClass.norm_sq_apply_eq_re_inner_star_mul π ξ f,

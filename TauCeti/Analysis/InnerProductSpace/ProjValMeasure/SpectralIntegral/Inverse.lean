@@ -9,6 +9,8 @@ public import TauCeti.Analysis.InnerProductSpace.ProjValMeasure.SpectralIntegral
 import TauCeti.Analysis.InnerProductSpace.ProjValMeasure.Null
 import TauCeti.LinearAlgebra.LinearPMap.Basic
 
+set_option doc.verso true
+
 /-!
 # Reciprocals of unbounded spectral integrals
 
@@ -29,9 +31,9 @@ nonvanishing is not required.
 
 ## References
 
-* K. Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Section 4.3,
+* K. Schmüdgen, _Unbounded Self-adjoint Operators on Hilbert Space_, Section 4.3,
   the spectral-calculus corollaries of Theorem 4.16.
-* W. Rudin, *Functional Analysis*, second edition, Chapter 13.
+* W. Rudin, _Functional Analysis_, second edition, Chapter 13.
 -/
 
 public noncomputable section

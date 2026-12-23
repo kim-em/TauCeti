@@ -7,25 +7,32 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.ProjValMeasure.Integral
 public import TauCeti.Analysis.InnerProductSpace.ProjValMeasure.Null
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurable reindexing of projection-valued measures
 
-A measurable map `f : X → Y` transports a projection-valued measure on `X` to one on `Y`:
-the projection of a measurable set `B` is the original projection of its preimage under `f`.
+A measurable map $`f : X \to Y` transports a projection-valued measure on $`X` to one on $`Y`:
+the projection of a measurable set $`B` is the original projection of its preimage under $`f`.
 The diagonal scalar measures are the corresponding pushforward measures.
 
-Identity and composition of measurable maps are respected by this construction. Integration
-against the transported measure is the change of variables `∫ f d(P.map κ) = ∫ (f ∘ κ) dP` for
-bounded Borel symbols `f` (`integral_map`); this is how a spectral integral over one parameter
-space is rewritten as one over another, for instance from a compact spectrum to the real line.
+Identity and composition of measurable maps are respected by this construction. Integration against
+the transported measure is the change of variables
+$`\int f \, d(P.\operatorname{map} \kappa) = \int (f \circ \kappa) \, dP` for bounded Borel
+symbols $`f` ({forward (full := TauCeti.ProjValMeasure.integral_map)}`integral_map`); this is how a
+spectral integral over one parameter space is rewritten as one over another, for instance from a
+compact spectrum to the real line.
 
-Measurable maps that agree PVM-almost everywhere transport the same PVM (`map_congr_ae`); for a
-countably separated target this characterizes equality of transported PVMs (`map_eq_map_iff`,
-`map_eq_self_iff`).
+Measurable maps that agree PVM-almost everywhere transport the same PVM
+({forward (full := TauCeti.ProjValMeasure.map_congr_ae)}`map_congr_ae`); for a countably separated
+target this characterizes equality of transported PVMs
+({forward (full := TauCeti.ProjValMeasure.map_eq_map_iff)}`map_eq_map_iff`,
+{forward (full := TauCeti.ProjValMeasure.map_eq_self_iff)}`map_eq_self_iff`).
 
 The underlying projection-valued measure and its diagonal-measure representation come from
-`TauCeti.Analysis.InnerProductSpace.ProjValMeasure.Basic`, adapted from the Kitware DKPS
+{module}`TauCeti.Analysis.InnerProductSpace.ProjValMeasure.Basic`, adapted from the Kitware DKPS
 formalization and the Spectra formalization; see that module for source references.
 -/
 
@@ -117,9 +124,9 @@ theorem map_map (P : ProjValMeasure X H) (f : X → Y) (g : Y → Z)
   intro B hB
   simp only [map_proj, Set.preimage_comp]
 
-/-- **Change of variables** for the integral against a projection-valued measure: integrating a
-bounded Borel symbol `f` on `Y` against the transported measure `P.map κ hκ` is integrating its
-pullback `f ∘ κ` against `P`. -/
+/-- *Change of variables* for the integral against a projection-valued measure: integrating a
+bounded Borel symbol {lean}`f` on {lean}`Y` against the transported measure {lean}`P.map κ hκ` is
+integrating its pullback $`f \circ \kappa` against {lean}`P`. -/
 theorem integral_map (P : ProjValMeasure X H) (κ : X → Y) (hκ : Measurable κ)
     (f : BoundedBorelFunction Y) :
     (P.map κ hκ).integral f = P.integral (BoundedBorelFunction.compStarAlgHom' κ hκ f) := by

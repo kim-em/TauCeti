@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.ProjValMeasure.SpectralIntegral
 
+set_option doc.verso true
+
 /-!
 # Everywhere-defined perturbations of spectral integrals
 
@@ -14,20 +16,21 @@ Adding a measurable symbol whose spectral integral is everywhere defined preserv
 the maximal second-moment domain. The original sum extension gives equality of entire
 partial maps. Bounded Borel perturbations specialize this result.
 
-The finite-moment and sum-extension laws in `SpectralIntegral.lean` supply the proof;
-L² addition and subtraction are reused from Mathlib.
+The finite-moment and sum-extension laws in
+{module}`TauCeti.Analysis.InnerProductSpace.ProjValMeasure.SpectralIntegral` supply the proof; L²
+addition and subtraction are reused from Mathlib.
 
 The full-domain premise is necessary. On the complex square-summable sequence space,
-let the diagonal PVM have spectral values `2^n`. The coordinate symbol `g(t) = t` has
-domain `D = {x | sum_n 4^n * |x_n|^2 < infinity}`. The vector `x_n = 2^(-n)` is
-square-summable, but its coordinate moment is the divergent sum of ones, so `D` is proper.
-Taking `f = 0` disproves domain preservation without the premise. Taking `f = -g`
+let the diagonal PVM have spectral values $`2^n`. The coordinate symbol $`g(t) = t` has
+domain $`D = \{x \mid \sum_n 4^n |x_n|^2 < \infty\}`. The vector $`x_n = 2^{-n}` is
+square-summable, but its coordinate moment is the divergent sum of ones, so $`D` is proper.
+Taking $`f = 0` disproves domain preservation without the premise. Taking $`f = -g`
 makes the sum symbol zero on the whole space, while the original operator sum is zero
-only on `D`; equality of actions on `D` does not give equality of partial operators.
+only on $`D`; equality of actions on $`D` does not give equality of partial operators.
 
 ## References
 
-* G. Teschl, *Mathematical Methods in Quantum Mechanics* (2009), Lemma 3.5, equation (3.38).
+* G. Teschl, _Mathematical Methods in Quantum Mechanics_ (2009), Lemma 3.5, equation (3.38).
 -/
 
 public noncomputable section

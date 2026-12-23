@@ -8,14 +8,18 @@ module
 public import TauCeti.Analysis.InnerProductSpace.ProjValMeasure.SpectralIntegral
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Intertwining
 import TauCeti.Analysis.VonNeumannAlgebra.Affiliated.Spectral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded commutants on maximal spectral domains
 
-`intertwines_spectralIntegral_of_commute` turns commutation with every measurable-set
-projection into `LinearPMap.Intertwines` on the original maximal spectral domain.
-Its `mem_domain` field admits the transformed vector; its `apply_eq` field then
-identifies the original spectral action. Both fields concern the original partial map.
+{forward (full := TauCeti.ProjValMeasure.intertwines_spectralIntegral_of_commute)}`intertwines_spectralIntegral_of_commute`
+turns commutation with every measurable-set projection into {name}`LinearPMap.Intertwines` on the
+original maximal spectral domain. Its {name}`LinearPMap.Intertwines.mem_domain` field admits the
+transformed vector; its {name}`LinearPMap.Intertwines.apply_eq` field then identifies the original
+spectral action. Both fields concern the original partial map.
 
 The bounded map preserves the maximal domain and commutes with the spectral integral there.
 This is forward domain preservation: the domain need not equal its inverse image under the
@@ -24,7 +28,7 @@ even when the original maximal spectral domain is proper.
 
 ## References
 
-* K. Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Section 5.5.
+* K. Schmüdgen, _Unbounded Self-adjoint Operators on Hilbert Space_, Section 5.5.
 -/
 
 public noncomputable section
@@ -36,8 +40,9 @@ namespace TauCeti.ProjValMeasure
 variable {X H : Type*} [MeasurableSpace X]
   [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- A bounded projection commutant intertwines the original maximal spectral integral.
-Use `mem_domain` for domain admission and `apply_eq` for the resulting action identity. -/
+/-- A bounded projection commutant intertwines the original maximal spectral integral. Use
+{name}`LinearPMap.Intertwines.mem_domain` for domain admission and
+{name}`LinearPMap.Intertwines.apply_eq` for the resulting action identity. -/
 theorem intertwines_spectralIntegral_of_commute (P : ProjValMeasure X H)
     {f : X → ℂ} (hf : Measurable f) (T : H →L[ℂ] H)
     (hT : ∀ B hB, Commute T (P.proj B hB)) :

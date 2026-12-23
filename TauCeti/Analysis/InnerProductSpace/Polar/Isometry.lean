@@ -7,52 +7,56 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.FanDominance
 public import TauCeti.Analysis.InnerProductSpace.Polar.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The polar factorization of an injective map
 
-Let `A : E → F` be an injective linear map between finite-dimensional real or complex inner
-product spaces.  Its modulus `|A| = √(A† A)` (`LinearMap.operatorAbs`) has the same pointwise norms
-as `A`, so it is injective, hence invertible.  The map `W = A |A|⁻¹` is then an isometric
-embedding of `E` into `F`, and `A = W |A|`.  In other words `A` factors as an isometric embedding,
-the *orthonormalization* of `A`, after an invertible positive coordinate change on its source.
-The isometric factor is the canonical polar factor `LinearMap.polarFactor`, bundled as an
-isometry. It has the same range as `A`, and the factorization is unique among factorizations
-`A = W C` with `W` isometric and `C` positive.
+Let $`A : E \to F` be an injective linear map between finite-dimensional real or complex inner
+product spaces. Its modulus $`|A| = \sqrt{A^\dagger A}` ({name}`LinearMap.operatorAbs`) has the same
+pointwise norms as $`A`, so it is injective, hence invertible. The map $`W = A |A|^{-1}` is then an
+isometric embedding of $`E` into $`F`, and $`A = W |A|`. In other words $`A` factors as an isometric
+embedding, the _orthonormalization_ of $`A`, after an invertible positive coordinate change on its
+source. The isometric factor is the canonical polar factor {name}`LinearMap.polarFactor`, bundled as
+an isometry. It has the same range as $`A`, and the factorization is unique among factorizations
+$`A = W C` with $`W` isometric and $`C` positive.
 
-A lower frame bound `‖x‖ ≤ c ‖A x‖` controls the inverse coordinate change:
-`‖|A|⁻¹ y‖ ≤ c ‖y‖`.  Consequently, composing with `|A|⁻¹` on the right costs at most a factor `c`
-in every unitarily invariant seminorm.  This is how estimates proved for isometric embeddings
-transfer to arbitrary injective maps, such as a basis of a trial subspace in subspace
+A lower frame bound $`\|x\| \le c \|A x\|` controls the inverse coordinate change:
+$`\| |A|^{-1} y \| \le c \|y\|`. Consequently, composing with $`|A|^{-1}` on the right costs at most
+a factor $`c` in every unitarily invariant seminorm. This is how estimates proved for isometric
+embeddings transfer to arbitrary injective maps, such as a basis of a trial subspace in subspace
 perturbation theory.
 
 ## Main declarations
 
-* `LinearMap.operatorAbsEquiv`: the modulus of an injective map, as a linear automorphism.
-* `LinearMap.isUnit_operatorAbs`: the modulus of an injective map is invertible.
-* `LinearMap.polarIsometry`: the canonical polar factor `A |A|⁻¹` of an injective map, as an
-  isometric embedding.
-* `LinearMap.polarFactor_mul_self_of_adjoint_eq_neg`: the polar factor of an injective
-  skew-adjoint endomorphism is a complex structure, `U² = -1`.
-* `LinearMap.coe_polarIsometry`: the isometric factor is `LinearMap.polarFactor`, so the
-  factorization `A = W |A|` comes from the polar-factor API.
-* `LinearMap.range_polarIsometry`: the isometric factor has the same range as `A`.
-* `LinearMap.exists_linearIsometry_eq_polarFactor_iff`: the canonical polar factor is an isometric
-  embedding exactly when `A` is injective.
-* `LinearMap.IsPositive.eq_operatorAbs_of_comp_eq`, `LinearMap.eq_polarIsometry_of_comp_eq`:
-  uniqueness of the factorization, including the invertible endomorphism case `A = U P`
-  with `U` unitary and `P` positive.
-* `LinearMap.norm_operatorAbsEquiv_symm_apply_le`: a lower frame bound for `A` bounds `|A|⁻¹`.
-* `TauCeti.UnitarilyInvariantSeminorm.map_comp_operatorAbsEquiv_symm_le`: the resulting cost
-  of composing with `|A|⁻¹` in a unitarily invariant seminorm.
+* {forward}`LinearMap.operatorAbsEquiv`: the modulus of an injective map, as a linear automorphism.
+* {forward}`LinearMap.isUnit_operatorAbs`: the modulus of an injective map is invertible.
+* {forward}`LinearMap.polarIsometry`: the canonical polar factor $`A |A|^{-1}` of an injective map,
+  as an isometric embedding.
+* {forward}`LinearMap.polarFactor_mul_self_of_adjoint_eq_neg`: the polar factor of an injective
+  skew-adjoint endomorphism is a complex structure, $`U^2 = -1`.
+* {forward}`LinearMap.coe_polarIsometry`: the isometric factor is {name}`LinearMap.polarFactor`, so
+  the factorization $`A = W |A|` comes from the polar-factor API.
+* {forward}`LinearMap.range_polarIsometry`: the isometric factor has the same range as $`A`.
+* {forward}`LinearMap.exists_linearIsometry_eq_polarFactor_iff`: the canonical polar factor is an
+  isometric embedding exactly when $`A` is injective.
+* {forward}`LinearMap.IsPositive.eq_operatorAbs_of_comp_eq`,
+  {forward}`LinearMap.eq_polarIsometry_of_comp_eq`: uniqueness of the factorization, including the
+  invertible endomorphism case $`A = U P` with $`U` unitary and $`P` positive.
+* {forward}`LinearMap.norm_operatorAbsEquiv_symm_apply_le`: a lower frame bound for $`A` bounds
+  $`|A|^{-1}`.
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.map_comp_operatorAbsEquiv_symm_le`: the resulting
+  cost of composing with $`|A|^{-1}` in a unitarily invariant seminorm.
 
 ## References
 
-* R. A. Horn and C. R. Johnson, *Matrix Analysis*, second edition, Cambridge University Press,
+* R. A. Horn and C. R. Johnson, _Matrix Analysis_, second edition, Cambridge University Press,
   2013, Theorem 7.3.1.
 * The invertible unitary uniqueness statement also appears as
-  `TauCeti.polarFactor_eq_of_isUnit_eq_comp_positive` in
-  `ForTauCeti/Analysis/InnerProductSpace/Polar/Decomposition.lean` of the
+  the source's uniqueness theorem for the polar factor of an invertible map in
+  the source's polar decomposition file of the
   [AIQ-Kitware DKPS formalization](https://github.com/AIQ-Kitware/aiq-dkps-formalization)
   (Apache-2.0; Copyright (c) 2026 Kitware, Inc.; Jon Crall and Claude Opus 4.8).
 -/
@@ -67,7 +71,7 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
 
 variable (A : E →ₗ[𝕜] F) (hA : Function.Injective A)
 
-/-- The modulus `|A|` of an injective map `A`, as a linear automorphism of the source. -/
+/-- The modulus $`|A|` of an injective map {lean}`A`, as a linear automorphism of the source. -/
 noncomputable def operatorAbsEquiv : E ≃ₗ[𝕜] E :=
   LinearEquiv.ofInjectiveEndo A.operatorAbs (operatorAbs_injective_iff.2 hA)
 
@@ -94,8 +98,8 @@ include hA in
 theorem isUnit_operatorAbs : IsUnit A.operatorAbs :=
   (Module.End.isUnit_iff _).mpr (A.operatorAbsEquiv hA).bijective
 
-/-- The isometric polar factor `A |A|⁻¹` of an injective map `A`: the canonical polar factor
-`A.polarFactor`, bundled as an isometric embedding. -/
+/-- The isometric polar factor $`A |A|^{-1}` of an injective map {lean}`A`: the canonical polar
+factor {lean}`A.polarFactor`, bundled as an isometric embedding. -/
 noncomputable def polarIsometry : E →ₗᵢ[𝕜] F where
   toLinearMap := A.polarFactor
   norm_map' y := A.norm_polarFactor_apply <| by
@@ -109,7 +113,7 @@ theorem polarIsometry_toLinearMap : (A.polarIsometry hA).toLinearMap = A.polarFa
 theorem coe_polarIsometry : ⇑(A.polarIsometry hA) = A.polarFactor :=
   (rfl)
 
-/-- The isometric polar factor of `A` has the same range as `A`. -/
+/-- The isometric polar factor of {lean}`A` has the same range as {lean}`A`. -/
 theorem range_polarIsometry : Set.range (A.polarIsometry hA) = Set.range A := by
   rw [coe_polarIsometry, ← coe_range, range_polarFactor, coe_range]
 
@@ -127,9 +131,9 @@ theorem exists_linearIsometry_eq_polarFactor_iff :
 
 variable {A}
 
-/-- **Uniqueness of the positive factor.** If `A = W C` with `W` an isometric embedding and `C`
-positive, then `C = A.operatorAbs`. In particular, this identifies the positive factor in an
-invertible unitary-positive factorization `A = U P`. -/
+/-- *Uniqueness of the positive factor.* If $`A = W C` with {lean}`W` an isometric embedding and
+{lean}`C` positive, then {lean}`C = A.operatorAbs`. In particular, this identifies the positive
+factor in an invertible unitary-positive factorization $`A = U P`. -/
 theorem IsPositive.eq_operatorAbs_of_comp_eq {C : E →ₗ[𝕜] E} (hC : C.IsPositive) (W : E →ₗᵢ[𝕜] F)
     (hWC : W.toLinearMap ∘ₗ C = A) : C = A.operatorAbs := by
   have hT := isPositive_adjoint_comp_self A
@@ -138,10 +142,11 @@ theorem IsPositive.eq_operatorAbs_of_comp_eq {C : E →ₗ[𝕜] E} (hC : C.IsPo
   rw [← hWC, adjoint_comp, comp_assoc, ← comp_assoc C, LinearIsometry.adjoint_comp_self', id_comp,
     hC.isSymmetric.adjoint_eq]
 
-/-- **Uniqueness of the isometric factor.** If `A = W C` with `W` an isometric embedding and `C`
-positive, then `W` is the isometric polar factor of `A`. For an injective endomorphism factored
-as `A = U P` with `U` a linear isometric equivalence and `P` positive, applying this to
-`U.toLinearIsometry` gives `U.toLinearMap = A.polarFactor` via `polarIsometry_toLinearMap`. -/
+/-- *Uniqueness of the isometric factor.* If $`A = W C` with {lean}`W` an isometric embedding and
+{lean}`C` positive, then {lean}`W` is the isometric polar factor of {lean}`A`. For an injective
+endomorphism factored as $`A = U P` with $`U` a linear isometric equivalence and $`P` positive,
+applying this to {name}`LinearIsometryEquiv.toLinearIsometry` of $`U` gives that the underlying
+linear map of $`U` equals {lean}`A.polarFactor` via {name}`polarIsometry_toLinearMap`. -/
 theorem eq_polarIsometry_of_comp_eq {C : E →ₗ[𝕜] E} (hC : C.IsPositive) (W : E →ₗᵢ[𝕜] F)
     (hWC : W.toLinearMap ∘ₗ C = A) : W = A.polarIsometry hA := by
   obtain rfl := hC.eq_operatorAbs_of_comp_eq W hWC
@@ -149,8 +154,8 @@ theorem eq_polarIsometry_of_comp_eq {C : E →ₗ[𝕜] E} (hC : C.IsPositive) (
   obtain ⟨x, rfl⟩ := (A.operatorAbsEquiv hA).surjective y
   simpa using congr($hWC x)
 
-/-- **Polar factors of skew-adjoint maps.** The canonical polar factor `U` of an injective
-skew-adjoint endomorphism `A` squares to `-1`: it is an orthogonal complex structure. -/
+/-- *Polar factors of skew-adjoint maps.* The canonical polar factor $`U` of an injective
+skew-adjoint endomorphism {lean}`A` squares to $`-1`: it is an orthogonal complex structure. -/
 theorem polarFactor_mul_self_of_adjoint_eq_neg {A : E →ₗ[𝕜] E} (hA : Function.Injective A)
     (hS : A.adjoint = -A) : A.polarFactor * A.polarFactor = -1 := by
   -- With `P = |A|`, `P² = A† A = -A²`, and `U` commutes with `P`, so
@@ -171,9 +176,9 @@ theorem polarFactor_mul_self_of_adjoint_eq_neg {A : E →ₗ[𝕜] E} (hA : Func
       _ = -1 * (P * P) := by rw [hPP, neg_one_mul, neg_neg]
   exact (hP.mul hP).mul_left_inj.mp h
 
-/-- **Inverse-coordinate bound.** If `A` satisfies the lower frame bound `‖x‖ ≤ c ‖A x‖`, then the
-inverse of its modulus satisfies `‖|A|⁻¹ y‖ ≤ c ‖y‖`.  For `ε > 0`, the frame bound
-`ε ‖x‖ ≤ ‖A x‖` is the case `c = ε⁻¹`. -/
+/-- *Inverse-coordinate bound.* If {lean}`A` satisfies the lower frame bound $`\|x\| \le c \|A x\|`,
+then the inverse of its modulus satisfies $`\| |A|^{-1} y \| \le c \|y\|`. For $`\varepsilon > 0`,
+the frame bound $`\varepsilon \|x\| \le \|A x\|` is the case $`c = \varepsilon^{-1}`. -/
 theorem norm_operatorAbsEquiv_symm_apply_le {c : ℝ} (hc : ∀ x, ‖x‖ ≤ c * ‖A x‖) (y : E) :
     ‖(A.operatorAbsEquiv hA).symm y‖ ≤ c * ‖y‖ := by
   simpa [← A.norm_operatorAbs_apply] using hc ((A.operatorAbsEquiv hA).symm y)
@@ -187,9 +192,9 @@ variable {𝕜 E F G : Type*} [RCLike 𝕜]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
   [NormedAddCommGroup G] [InnerProductSpace 𝕜 G] [FiniteDimensional 𝕜 G]
 
-/-- **Composition cost of the inverse modulus.** If the injective map `A : E → F` satisfies the
-lower frame bound `‖x‖ ≤ c ‖A x‖`, then `N (B |A|⁻¹) ≤ c N(B)` for every map `B : E → G` and every
-unitarily invariant seminorm `N`. -/
+/-- *Composition cost of the inverse modulus.* If the injective map $`A : E \to F` satisfies the
+lower frame bound $`\|x\| \le c \|A x\|`, then $`N(B |A|^{-1}) \le c N(B)` for every map
+$`B : E \to G` and every unitarily invariant seminorm {lean}`N`. -/
 theorem map_comp_operatorAbsEquiv_symm_le (N : UnitarilyInvariantSeminorm 𝕜 E G) (B : E →ₗ[𝕜] G)
     {A : E →ₗ[𝕜] F} (hA : Function.Injective A) {c : ℝ} (hc : ∀ x, ‖x‖ ≤ c * ‖A x‖) :
     N (B ∘ₗ ((A.operatorAbsEquiv hA).symm : E →ₗ[𝕜] E)) ≤ c * N B :=

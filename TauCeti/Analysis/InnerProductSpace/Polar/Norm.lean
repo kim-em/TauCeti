@@ -10,6 +10,8 @@ public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.OpNo
 
 import TauCeti.Analysis.CStarAlgebra.Basic
 
+set_option doc.verso true
+
 /-!
 # Operator norms of polar factors and their extensions
 
@@ -36,7 +38,7 @@ theorem opNorm_polarFactor_le_one (A : E →ₗ[𝕜] F) :
   rw [opNorm_apply, A.toContinuousLinearMap_polarFactor]
   exact ContinuousLinearMap.norm_factorThru_le zero_le_one fun x ↦ by simp
 
-/-- The canonical polar factor does not increase norms: `‖U x‖ ≤ ‖x‖`. -/
+/-- The canonical polar factor does not increase norms: $`\|U x\| \le \|x\|`. -/
 theorem norm_polarFactor_apply_le (A : E →ₗ[𝕜] F) (x : E) : ‖A.polarFactor x‖ ≤ ‖x‖ :=
   (norm_apply_le_opNorm_mul _ x).trans
     (mul_le_of_le_one_left (norm_nonneg x) A.opNorm_polarFactor_le_one)
@@ -57,7 +59,7 @@ theorem opNorm_polarFactor_of_ne_zero {A : E →ₗ[𝕜] F} (hA : A ≠ 0) :
   refine le_antisymm A.opNorm_polarFactor_le_one (le_of_sq_le_sq ?_ (apply_nonneg _ _))
   simpa only [one_pow] using h.ge
 
-/-- A contraction factoring `A` through its modulus maps the kernel of `A` into
+/-- A contraction factoring {lean}`A` through its modulus maps the kernel of {lean}`A` into
 the orthogonal complement of its range. -/
 theorem mapsTo_ker_orthogonal_range_of_comp_operatorAbs_eq (A : E →ₗ[𝕜] F)
     {D : E →ₗ[𝕜] F} (hD : opNorm 𝕜 E F D ≤ 1) (h : D ∘ₗ A.operatorAbs = A) :
@@ -84,7 +86,7 @@ theorem mapsTo_ker_orthogonal_range_of_comp_operatorAbs_eq (A : E →ₗ[𝕜] F
   rw [← hy, ← adjoint_inner_left, hgram]
   exact Submodule.inner_left_of_mem_orthogonal hx (A.range_operatorAbs ▸ mem_range_self _ y)
 
-/-- A contraction factoring `A` through its modulus is the sum of the polar factor
+/-- A contraction factoring {lean}`A` through its modulus is the sum of the polar factor
 and a contraction from the kernel to the orthogonal complement of the range,
 extended by zero on the orthogonal complement of the kernel. -/
 theorem exists_contraction_on_ker_of_comp_operatorAbs_eq (A : E →ₗ[𝕜] F)

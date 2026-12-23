@@ -7,26 +7,30 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.TensorProduct.Completion
 import TauCeti.Analysis.InnerProductSpace.Adjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vector-functional slice maps (Fubini maps) on completed Hilbert tensor products
 
-Vector-functional *slice maps* (Fubini maps) `TensorProduct.sliceRight` and
-`TensorProduct.sliceLeft` contract one factor of an operator
-`T : Completion (E₁ ⊗[𝕜] F₁) →L[𝕜] Completion (E₂ ⊗[𝕜] F₂)` against a pair of vectors, satisfy
+Vector-functional _slice maps_ (Fubini maps) {forward}`TensorProduct.sliceRight` and
+{forward}`TensorProduct.sliceLeft` contract one factor of an operator $`T`, a continuous
+$`\Bbbk`-linear map from $`\operatorname{Completion}(E_1 \otimes_{\Bbbk} F_1)` to
+$`\operatorname{Completion}(E_2 \otimes_{\Bbbk} F_2)` against a pair of vectors, satisfy
 sesquilinearity, bimodule, flip, and adjoint covariance, separate all bounded operators
-(`TensorProduct.ext_of_sliceRight`, `TensorProduct.ext_of_sliceLeft`), and characterize operators
-commuting with amplified rank-one operators
-(`TensorProduct.eq_rTensorCompletion_sliceRight_of_commute_rankOne`,
-`TensorProduct.eq_lTensorCompletion_sliceLeft_of_commute_rankOne`). Ultraweak continuity is proved
-in `TauCeti.Analysis.InnerProductSpace.TensorProduct.Ultraweak`.
+({forward}`TensorProduct.ext_of_sliceRight`, {forward}`TensorProduct.ext_of_sliceLeft`), and
+characterize operators commuting with amplified rank-one operators
+({forward}`TensorProduct.eq_rTensorCompletion_sliceRight_of_commute_rankOne`,
+{forward}`TensorProduct.eq_lTensorCompletion_sliceLeft_of_commute_rankOne`). Ultraweak continuity is
+proved in {module -checked}`TauCeti.Analysis.InnerProductSpace.TensorProduct.Ultraweak`.
 
 ## References
 
-* J. Dixmier, *Von Neumann Algebras*, North-Holland, 1981, Part I, Chapter 2, §4.
-* R. V. Kadison, J. R. Ringrose, *Fundamentals of the Theory of Operator Algebras*, Vol. II,
+* J. Dixmier, _Von Neumann Algebras_, North-Holland, 1981, Part I, Chapter 2, §4.
+* R. V. Kadison, J. R. Ringrose, _Fundamentals of the Theory of Operator Algebras_, Vol. II,
   Academic Press, 1986, §11.2.
-* M. Takesaki, *Theory of Operator Algebras I*, Springer, 1979, Chapter IV, §5.
+* M. Takesaki, _Theory of Operator Algebras I_, Springer, 1979, Chapter IV, §5.
 -/
 
 public section
@@ -43,8 +47,10 @@ variable {𝕜 E₁ E₂ E₃ F₁ F₂ F₃ : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E₃] [InnerProductSpace 𝕜 E₃] [NormedAddCommGroup F₁] [InnerProductSpace 𝕜 F₁]
   [NormedAddCommGroup F₂] [InnerProductSpace 𝕜 F₂] [NormedAddCommGroup F₃] [InnerProductSpace 𝕜 F₃]
 
-/-- **Right slice map** `R_{ξ, η}` (for complete `E₂`): contracts the right tensor factor against
-`ξ ∈ F₁` and `η ∈ F₂`, characterized by `⟪x₂, sliceRight ξ η T x₁⟫ = ⟪↑(x₂ ⊗ₜ η), T ↑(x₁ ⊗ₜ ξ)⟫`. -/
+/-- *Right slice map* $`R_{\xi, \eta}` (for complete {lean}`E₂`): contracts the right tensor factor
+against $`\xi \in F_1` and $`\eta \in F_2`, characterized by
+$`\langle x_2, \operatorname{sliceRight}(\xi, \eta, T)(x_1) \rangle = \langle x_2 \otimes \eta, T(x_1 \otimes \xi) \rangle`.
+-/
 def sliceRight [CompleteSpace E₂] (ξ : F₁) (η : F₂) :
     (Completion (E₁ ⊗[𝕜] F₁) →L[𝕜] Completion (E₂ ⊗[𝕜] F₂)) →L[𝕜] (E₁ →L[𝕜] E₂) :=
   LinearMap.mkContinuous
@@ -54,9 +60,10 @@ def sliceRight [CompleteSpace E₂] (ξ : F₁) (η : F₂) :
       rw [mul_comm ‖ξ‖, mul_right_comm]
       gcongr; exacts [norm_flip_tmulCLM_apply_le η, norm_flip_tmulCLM_apply_le ξ]
 
-/-- **Left slice map** `L_{e₁, e₂}` (for complete `F₂`): contracts the left tensor factor against
-`e₁ ∈ E₁` and `e₂ ∈ E₂`, characterized by
-`⟪y₂, sliceLeft e₁ e₂ T y₁⟫ = ⟪↑(e₂ ⊗ₜ y₂), T ↑(e₁ ⊗ₜ y₁)⟫`. -/
+/-- *Left slice map* $`L_{e_1, e_2}` (for complete {lean}`F₂`): contracts the left tensor factor
+against $`e_1 \in E_1` and $`e_2 \in E_2`, characterized by
+$`\langle y_2, \operatorname{sliceLeft}(e_1, e_2, T)(y_1) \rangle = \langle e_2 \otimes y_2, T(e_1 \otimes y_1) \rangle`.
+-/
 def sliceLeft [CompleteSpace F₂] (e₁ : E₁) (e₂ : E₂) :
     (Completion (E₁ ⊗[𝕜] F₁) →L[𝕜] Completion (E₂ ⊗[𝕜] F₂)) →L[𝕜] (F₁ →L[𝕜] F₂) :=
   LinearMap.mkContinuous
@@ -293,23 +300,24 @@ theorem star_sliceLeft [CompleteSpace F₁] (e₁ e₂ : E₁) :
 
 end EndSlice
 
-/-- When `E₂` is complete, right slice maps separate all bounded operators between completed tensor
-products. -/
+/-- When {lean}`E₂` is complete, right slice maps separate all bounded operators between completed
+tensor products. -/
 theorem ext_of_sliceRight [CompleteSpace E₂]
     {S T : Completion (E₁ ⊗[𝕜] F₁) →L[𝕜] Completion (E₂ ⊗[𝕜] F₂)}
     (h : ∀ (ξ : F₁) (η : F₂), sliceRight ξ η S = sliceRight ξ η T) : S = T :=
   completion_ext fun x₁ ξ ↦ ext_iff_completion_inner_tmul_left.2 fun x₂ η ↦ by
     rw [← inner_sliceRight_apply, ← inner_sliceRight_apply, h]
 
-/-- When `F₂` is complete, left slice maps separate all bounded operators between completed tensor
-products. -/
+/-- When {lean}`F₂` is complete, left slice maps separate all bounded operators between completed
+tensor products. -/
 theorem ext_of_sliceLeft [CompleteSpace F₂]
     {S T : Completion (E₁ ⊗[𝕜] F₁) →L[𝕜] Completion (E₂ ⊗[𝕜] F₂)}
     (h : ∀ (e₁ : E₁) (e₂ : E₂), sliceLeft e₁ e₂ S = sliceLeft e₁ e₂ T) : S = T :=
   completion_ext fun e₁ y₁ ↦ ext_iff_completion_inner_tmul_left.2 fun e₂ y₂ ↦ by
     rw [← inner_sliceLeft_apply, ← inner_sliceLeft_apply, h]
 
-/-- An operator commuting with all `1 ⊗ |y⟩⟨ξ₀|` (`‖ξ₀‖ = 1`) equals `(sliceRight ξ₀ ξ₀ T) ⊗ 1`. -/
+/-- An operator commuting with all $`1 \otimes |y\rangle\langle\xi_0|` ($`\|\xi_0\| = 1`) equals
+$`(\operatorname{sliceRight}(\xi_0, \xi_0, T)) \otimes 1`. -/
 theorem eq_rTensorCompletion_sliceRight_of_commute_rankOne [CompleteSpace E₁]
     {T : Completion (E₁ ⊗[𝕜] F₁) →L[𝕜] Completion (E₁ ⊗[𝕜] F₁)} {ξ₀ : F₁} (hξ₀ : ‖ξ₀‖ = 1)
     (hcomm : ∀ y : F₁, (InnerProductSpace.rankOne 𝕜 y ξ₀).lTensorCompletion E₁ * T =
@@ -322,7 +330,8 @@ theorem eq_rTensorCompletion_sliceRight_of_commute_rankOne [CompleteSpace E₁]
   rw [hy, ← mul_apply_eq_comp, ← hcomm y, mul_apply_eq_comp, ← flip_tmulCLM_comp_adjoint]
   simp [sliceRight_apply]
 
-/-- An operator commuting with all `|x⟩⟨e₀| ⊗ 1` (`‖e₀‖ = 1`) equals `1 ⊗ (sliceLeft e₀ e₀ T)`. -/
+/-- An operator commuting with all $`|x\rangle\langle e_0| \otimes 1` ($`\|e_0\| = 1`) equals
+$`1 \otimes (\operatorname{sliceLeft}(e_0, e_0, T))`. -/
 theorem eq_lTensorCompletion_sliceLeft_of_commute_rankOne [CompleteSpace F₁]
     {T : Completion (E₁ ⊗[𝕜] F₁) →L[𝕜] Completion (E₁ ⊗[𝕜] F₁)} {e₀ : E₁} (he₀ : ‖e₀‖ = 1)
     (hcomm : ∀ x : E₁, (InnerProductSpace.rankOne 𝕜 x e₀).rTensorCompletion F₁ * T =

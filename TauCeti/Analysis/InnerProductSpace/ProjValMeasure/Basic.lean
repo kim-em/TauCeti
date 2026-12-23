@@ -21,58 +21,90 @@ public import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
 public import TauCeti.MeasureTheory.Measure.DisjointUnion
 import TauCeti.Analysis.InnerProductSpace.Parallelogram
 import TauCeti.MeasureTheory.Measure.Typeclasses.NullSingletonClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projection-valued measures
 
 A projection-valued measure on the measurable sets of an arbitrary measurable
-space `X`, acting on a complex Hilbert space `H`.
+space $`X`, acting on a complex Hilbert space $`H`.
 
-The finite diagonal scalar measures `diag ξ`, `B ↦ ⟪ξ, P(B)ξ⟫`, are carried by the structure as
-data, and are determined by `proj`. Their measure-theoretic countable additivity supplies strong
-countable additivity of the projections.
-Idempotence, self-adjointness, positivity, and finite additivity are proved
-from the structure's laws.
+The finite diagonal scalar measures $`\operatorname{diag}(\xi)`,
+$`B \mapsto \langle \xi, P(B)\xi \rangle`, are carried by the structure as data, and are determined
+by {forward (full := TauCeti.ProjValMeasure.proj)}`proj`. Their measure-theoretic countable
+additivity supplies strong countable additivity of the projections. Idempotence, self-adjointness,
+positivity, and finite additivity are proved from the structure's laws.
 
 ## Main declarations
 
-* `ProjValMeasure X H`: the structure — a map `proj` from measurable sets to
-  operators, the diagonal measures `diag : H → Measure X`, the relation
-  `inner_proj` between them and `proj`, the normalization `proj_univ : P(X) = 1`, and the
-  multiplicativity law `proj_inter`.
-* `proj_idem`, `isSelfAdjoint_proj`, `isPositive_proj`, `proj_mul_eq_left_of_subset`,
-  `range_proj_mono`, `proj_eq_zero_iff_range_eq_bot`, `proj_union`, `proj_compl`,
-  `norm_proj_apply_le`:
-  the classical PVM laws, recovered from the structure.
-* `instCompleteSpaceRangeProj`, `starProjection_range_proj`: the range of `P(B)` is complete, and
-  `P(B)` is the orthogonal projection onto it.
-* `hasSum_proj_of_pairwise_disjoint`: unconditional strong countable additivity
-  (`HasSum`) on a pairwise-disjoint measurable family; `tendsto_sum_proj_of_pairwise_disjoint`
+* {forward}`TauCeti.ProjValMeasure` on $`X` and $`H`: the structure — a map
+  {forward (full := TauCeti.ProjValMeasure.proj)}`proj` from measurable sets to operators, the
+  diagonal measures {forward (full := TauCeti.ProjValMeasure.diag)}`diag`
+  $`: H \to \operatorname{Measure}(X)`, the relation
+  {forward (full := TauCeti.ProjValMeasure.inner_proj)}`inner_proj` between them and
+  {forward (full := TauCeti.ProjValMeasure.proj)}`proj`, the normalization
+  {forward (full := TauCeti.ProjValMeasure.proj_univ)}`proj_univ`, $`P(X) = 1`, and the
+  multiplicativity law {forward (full := TauCeti.ProjValMeasure.proj_inter)}`proj_inter`.
+* {forward (full := TauCeti.ProjValMeasure.proj_idem)}`proj_idem`,
+  {forward (full := TauCeti.ProjValMeasure.isSelfAdjoint_proj)}`isSelfAdjoint_proj`,
+  {forward (full := TauCeti.ProjValMeasure.isPositive_proj)}`isPositive_proj`,
+  {forward (full := TauCeti.ProjValMeasure.proj_mul_eq_left_of_subset)}`proj_mul_eq_left_of_subset`,
+  {forward (full := TauCeti.ProjValMeasure.range_proj_mono)}`range_proj_mono`,
+  {forward (full := TauCeti.ProjValMeasure.proj_eq_zero_iff_range_eq_bot)}`proj_eq_zero_iff_range_eq_bot`,
+  {forward (full := TauCeti.ProjValMeasure.proj_union)}`proj_union`,
+  {forward (full := TauCeti.ProjValMeasure.proj_compl)}`proj_compl`,
+  {forward (full := TauCeti.ProjValMeasure.norm_proj_apply_le)}`norm_proj_apply_le`: the classical
+  PVM laws, recovered from the structure.
+* {forward (full := TauCeti.ProjValMeasure.instCompleteSpaceRangeProj)}`instCompleteSpaceRangeProj`,
+  {forward (full := TauCeti.ProjValMeasure.starProjection_range_proj)}`starProjection_range_proj`:
+  the range of $`P(B)` is complete, and $`P(B)` is the orthogonal projection onto it.
+* {forward (full := TauCeti.ProjValMeasure.hasSum_proj_of_pairwise_disjoint)}`hasSum_proj_of_pairwise_disjoint`:
+  unconditional strong countable additivity ({name}`HasSum`) on a pairwise-disjoint measurable
+  family;
+  {forward (full := TauCeti.ProjValMeasure.tendsto_sum_proj_of_pairwise_disjoint)}`tendsto_sum_proj_of_pairwise_disjoint`
   gives convergence of the natural-order partial sums.
-* `diag`, `enorm_sq_proj_apply`, `diag_real_univ`, `diag_univ`, `diag_zero`, `diag_smul`,
-  `diag_neg`, `diag_add_add_diag_sub`, `diag_add_le`, `diag_proj`: the finite diagonal scalar
-  measures carried by the structure, their real/extended-real total masses, and
-  their behavior under vector operations and spectral projections.
-* `diag_add_of_forall_inner_proj_eq_zero`: spectral orthogonality, if `⟪ξ, P(B) η⟫ = 0` for
-  every measurable `B` then `diag (ξ + η) = diag ξ + diag η`; `nullSingletonClass_diag_add` and
-  `mutuallySingular_diag_add`: zero singleton masses and mutual singularity to a fixed measure
-  pass to sums of vectors.
-* `ext_of_diag`, `ext`, `ext_iff_diag`, `ext_iff`: extensionality from either
-  data field.
+* {forward (full := TauCeti.ProjValMeasure.diag)}`diag`,
+  {forward (full := TauCeti.ProjValMeasure.enorm_sq_proj_apply)}`enorm_sq_proj_apply`,
+  {forward (full := TauCeti.ProjValMeasure.diag_real_univ)}`diag_real_univ`,
+  {forward (full := TauCeti.ProjValMeasure.diag_univ)}`diag_univ`,
+  {forward (full := TauCeti.ProjValMeasure.diag_zero)}`diag_zero`,
+  {forward (full := TauCeti.ProjValMeasure.diag_smul)}`diag_smul`,
+  {forward (full := TauCeti.ProjValMeasure.diag_neg)}`diag_neg`,
+  {forward (full := TauCeti.ProjValMeasure.diag_add_add_diag_sub)}`diag_add_add_diag_sub`,
+  {forward (full := TauCeti.ProjValMeasure.diag_add_le)}`diag_add_le`,
+  {forward (full := TauCeti.ProjValMeasure.diag_proj)}`diag_proj`: the finite diagonal scalar
+  measures carried by the structure, their real/extended-real total masses, and their behavior under
+  vector operations and spectral projections.
+* {forward (full := TauCeti.ProjValMeasure.diag_add_of_forall_inner_proj_eq_zero)}`diag_add_of_forall_inner_proj_eq_zero`:
+  spectral orthogonality, if $`\langle \xi, P(B) \eta \rangle = 0` for every measurable $`B` then
+  $`\operatorname{diag}(\xi + \eta) = \operatorname{diag}(\xi) + \operatorname{diag}(\eta)`;
+  {forward (full := TauCeti.ProjValMeasure.nullSingletonClass_diag_add)}`nullSingletonClass_diag_add`
+  and
+  {forward (full := TauCeti.ProjValMeasure.mutuallySingular_diag_add)}`mutuallySingular_diag_add`:
+  zero singleton masses and mutual singularity to a fixed measure pass to sums of vectors.
+* {forward (full := TauCeti.ProjValMeasure.ext_of_diag)}`ext_of_diag`,
+  {forward (full := TauCeti.ProjValMeasure.ext)}`ext`,
+  {forward (full := TauCeti.ProjValMeasure.ext_iff_diag)}`ext_iff_diag`,
+  {forward (full := TauCeti.ProjValMeasure.ext_iff)}`ext_iff`: extensionality from either data
+  field.
 
 ## References
 
-* B. C. Hall, *Quantum Theory for Mathematicians*, Springer GTM 267, Chapter 7 (projection-valued
+* B. C. Hall, _Quantum Theory for Mathematicians_, Springer GTM 267, Chapter 7 (projection-valued
   measures).
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*,
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_,
   Chapter VII.
-* Adam Bornemann, *Spectra*, `Spectra/ProjValMeasure/Basic.lean`,
+* Adam Bornemann, _Spectra_, [Spectra/ProjValMeasure/Basic.lean][Basic],
   https://github.com/adambornemann-glitch/Spectra
-  (commit `8dbaaf6728d1342ae16acf79fd7eef7c59b37e63`).
-* AIQ-Kitware, *DKPS formalization*,
-  `ForTauCeti/Analysis/InnerProductSpace/ProjValMeasure/Basic.lean`,
+  (commit [8dbaaf6728d1342ae16acf79fd7eef7c59b37e63][Spectra-8dbaaf6]).
+* AIQ-Kitware, _DKPS formalization_,
+  ForTauCeti/Analysis/InnerProductSpace/ProjValMeasure/Basic.lean,
   https://github.com/AIQ-Kitware/aiq-dkps-formalization.
 
+[Basic]: https://github.com/adambornemann-glitch/Spectra/blob/8dbaaf6728d1342ae16acf79fd7eef7c59b37e63/Spectra/ProjValMeasure/Basic.lean
+[Spectra-8dbaaf6]: https://github.com/adambornemann-glitch/Spectra/tree/8dbaaf6728d1342ae16acf79fd7eef7c59b37e63
 -/
 
 public section
@@ -87,21 +119,23 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteS
 
 /-! ## The structure -/
 
-/-- A **projection-valued measure** on the measurable sets of `X`, acting on a
-complex Hilbert space `H`.
+/-- A *projection-valued measure* on the measurable sets of {lean}`X`, acting on a
+complex Hilbert space {lean}`H`.
 
-The diagonal scalar measures `diag ξ` are supplied as finite measures,
-related to the projections by `inner_proj`. They are carried as data but are
-uniquely determined by `proj` (see `ext`). Idempotence, self-adjointness,
-positivity, finite additivity, contraction, and strong countable additivity
-follow from these laws. -/
+The diagonal scalar measures $`\operatorname{diag}(\xi)` are supplied as finite measures, related to
+the projections by {forward (full := TauCeti.ProjValMeasure.inner_proj)}`inner_proj`. They are
+carried as data but are uniquely determined by {forward (full := TauCeti.ProjValMeasure.proj)}`proj`
+(see {forward (full := TauCeti.ProjValMeasure.ext)}`ext`). Idempotence, self-adjointness,
+positivity, finite additivity, contraction, and strong countable additivity follow from these laws.
+-/
 structure ProjValMeasure (X : Type*) [MeasurableSpace X] (H : Type*)
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] where
   /-- The projection assigned to each measurable set. -/
   proj : ∀ B : Set X, MeasurableSet B → (H →L[ℂ] H)
   /-- The diagonal scalar measures, carried as data. -/
   diag : H → Measure X
-  /-- Each diagonal measure is finite (its mass is `‖ξ‖ ^ 2`, by `diag_real_univ`). -/
+  /-- Each diagonal measure is finite (its mass is $`\|\xi\|^2`, by
+  {forward (full := TauCeti.ProjValMeasure.diag_real_univ)}`diag_real_univ`). -/
   diag_finite : ∀ ξ : H, IsFiniteMeasure (diag ξ)
   /-- Diagonal matrix elements of the projections are the diagonal measures. -/
   inner_proj : ∀ (B : Set X) (hB : MeasurableSet B) (ξ : H),
@@ -118,8 +152,8 @@ namespace ProjValMeasure
 
 /-! ## The classical axioms, recovered as theorems -/
 
-/-- Each scalar diagonal measure is finite, as witnessed by the `diag_finite`
-field. Its total mass is computed by `diag_univ`. -/
+/-- Each scalar diagonal measure is finite, as witnessed by the {name}`diag_finite`
+field. Its total mass is computed by {forward}`diag_univ`. -/
 instance instIsFiniteMeasureDiag (P : ProjValMeasure X H) (ξ : H) :
     IsFiniteMeasure (P.diag ξ) :=
   P.diag_finite ξ
@@ -179,7 +213,7 @@ lemma inner_proj_eq_inner_proj_proj (P : ProjValMeasure X H)
     _ = ⟪T (T ψ), ξ⟫_ℂ := by rw [P.proj_apply_proj]
     _ = ⟪T ψ, T ξ⟫_ℂ := hsym (T ψ) ξ
 
-/-- Each measurable-set value of a PVM is an orthogonal (`star`) projection. -/
+/-- Each measurable-set value of a PVM is an orthogonal ({name}`star`) projection. -/
 theorem isStarProjection_proj (P : ProjValMeasure X H) (B : Set X)
     (hB : MeasurableSet B) : IsStarProjection (P.proj B hB) := by
   exact (isStarProjection_iff' (p := P.proj B hB)).2
@@ -198,7 +232,7 @@ theorem starProjection_range_proj (P : ProjValMeasure X H) (B : Set X)
     (hB : MeasurableSet B) : (P.proj B hB).range.starProjection = P.proj B hB :=
   (isStarProjection_iff_eq_starProjection_range.mp (P.isStarProjection_proj B hB)).2.symm
 
-/-- For each measurable set `B`, the operator `P(B)` is positive. -/
+/-- For each measurable set {lean}`B`, the operator $`P(B)` is positive. -/
 theorem isPositive_proj (P : ProjValMeasure X H) (B : Set X) (hB : MeasurableSet B) :
     (P.proj B hB).IsPositive :=
   .of_isStarProjection (P.isStarProjection_proj B hB)
@@ -223,22 +257,22 @@ theorem proj_mul_eq_zero_of_disjoint (P : ProjValMeasure X H)
     P.proj_congr (Disjoint.inter_eq hd) (hB.inter hC) MeasurableSet.empty,
     P.proj_empty]
 
-/-- For measurable `B ⊆ C`, the projection product `P(B) * P(C)` is `P(B)`. -/
+/-- For measurable $`B \subseteq C`, the projection product $`P(B) \cdot P(C)` is $`P(B)`. -/
 theorem proj_mul_eq_left_of_subset (P : ProjValMeasure X H) {B C : Set X} (hBC : B ⊆ C)
     (hB : MeasurableSet B) (hC : MeasurableSet C) :
     P.proj B hB * P.proj C hC = P.proj B hB := by
   rw [P.proj_inter B C hB hC]
   exact P.proj_congr (Set.inter_eq_left.mpr hBC) (hB.inter hC) hB
 
-/-- Right absorption: if `B ⊆ C`, then `P(C) * P(B) = P(B)`. -/
+/-- Right absorption: if $`B \subseteq C`, then $`P(C) \cdot P(B) = P(B)`. -/
 theorem proj_mul_eq_right_of_subset (P : ProjValMeasure X H) {B C : Set X}
     (hBC : B ⊆ C) (hB : MeasurableSet B) (hC : MeasurableSet C) :
     P.proj C hC * P.proj B hB = P.proj B hB := by
   rw [P.proj_mul_comm C B hC hB]
   exact P.proj_mul_eq_left_of_subset hBC hB hC
 
-/-- If measurable `B ⊆ C`, then the range of `P(B)` is contained in the
-range of `P(C)`. -/
+/-- If measurable $`B \subseteq C`, then the range of $`P(B)` is contained in the
+range of $`P(C)`. -/
 theorem range_proj_mono (P : ProjValMeasure X H) {B C : Set X}
     (hBC : B ⊆ C) (hB : MeasurableSet B) (hC : MeasurableSet C) :
     (P.proj B hB).range ≤ (P.proj C hC).range := by
@@ -267,7 +301,7 @@ lemma proj_union (P : ProjValMeasure X H) {B₁ B₂ : Set X}
     ring
   exact ContinuousLinearMap.eq_of_diagonal _ _ hdiag
 
-/-- **Complementation**: the projection of a complement is the complementary
+/-- *Complementation*: the projection of a complement is the complementary
 projection. -/
 @[simp]
 lemma proj_compl (P : ProjValMeasure X H) (B : Set X) (hB : MeasurableSet B) :
@@ -277,7 +311,7 @@ lemma proj_compl (P : ProjValMeasure X H) (B : Set X) (hB : MeasurableSet B) :
     P.proj_univ] at hsum
   linear_combination (norm := module) -hsum
 
-/-- The squared norm of the projection of `ξ` equals its diagonal measure
+/-- The squared norm of the projection of {lean}`ξ` equals its diagonal measure
 on the measurable set, interpreted as a real number. -/
 lemma norm_sq_proj_apply (P : ProjValMeasure X H) (B : Set X) (hB : MeasurableSet B)
     (ξ : H) :
@@ -311,7 +345,7 @@ theorem diag_real_univ (P : ProjValMeasure X H) (ξ : H) :
   simpa [measureReal_def, P.proj_univ] using
     (P.norm_sq_proj_apply Set.univ MeasurableSet.univ ξ).symm
 
-/-- The total mass of the diagonal measure in `ℝ≥0∞`. -/
+/-- The total mass of the diagonal measure in $`\mathbb{R}\ge0\infty`. -/
 @[simp]
 theorem diag_univ (P : ProjValMeasure X H) (ξ : H) :
     P.diag ξ Set.univ = ‖ξ‖ₑ ^ 2 := by
@@ -330,7 +364,7 @@ theorem diag_zero (P : ProjValMeasure X H) : P.diag 0 = 0 := by
   rw [← P.enorm_sq_proj_apply B hB 0]
   simp
 
-/-- Scaling a vector by `c` scales its diagonal scalar measure by `‖c‖ₑ ^ 2`. -/
+/-- Scaling a vector by {lean}`c` scales its diagonal scalar measure by {lean}`‖c‖ₑ ^ 2`. -/
 theorem diag_smul (P : ProjValMeasure X H) (c : ℂ) (ξ : H) :
     P.diag (c • ξ) = (‖c‖ₑ ^ 2) • P.diag ξ := by
   ext B hB
@@ -342,8 +376,8 @@ theorem diag_smul (P : ProjValMeasure X H) (c : ℂ) (ξ : H) :
 theorem diag_neg (P : ProjValMeasure X H) (ξ : H) : P.diag (-ξ) = P.diag ξ := by
   simpa using P.diag_smul (-1 : ℂ) ξ
 
-/-- **Parallelogram law for diagonal measures**: the sum of the diagonal measures of `ξ + η` and
-`ξ - η` equals twice the sum of the diagonal measures of `ξ` and `η`. -/
+/-- *Parallelogram law for diagonal measures*: the sum of the diagonal measures of $`\xi + \eta` and
+$`\xi - \eta` equals twice the sum of the diagonal measures of {lean}`ξ` and {lean}`η`. -/
 theorem diag_add_add_diag_sub (P : ProjValMeasure X H) (ξ η : H) :
     P.diag (ξ + η) + P.diag (ξ - η) = (2 : ℝ≥0∞) • P.diag ξ + (2 : ℝ≥0∞) • P.diag η := by
   refine Measure.ext fun B hB => ?_
@@ -359,8 +393,9 @@ theorem diag_add_le (P : ProjValMeasure X H) (ξ η : H) :
     rw [← P.diag_add_add_diag_sub ξ η, add_apply]
     exact le_self_add
 
-/-- **Spectral orthogonality.** If `ξ` is orthogonal to `P(B) η` for every measurable `B`, the
-diagonal measure of `ξ + η` is the sum of the diagonal measures of `ξ` and `η`. -/
+/-- *Spectral orthogonality.* If {lean}`ξ` is orthogonal to $`P(B) \eta` for every measurable $`B`,
+the diagonal measure of $`\xi + \eta` is the sum of the diagonal measures of {lean}`ξ` and
+{lean}`η`. -/
 theorem diag_add_of_forall_inner_proj_eq_zero (P : ProjValMeasure X H) {ξ η : H}
     (h : ∀ (B : Set X) (hB : MeasurableSet B), ⟪ξ, P.proj B hB η⟫_ℂ = 0) :
     P.diag (ξ + η) = P.diag ξ + P.diag η := by
@@ -381,8 +416,8 @@ instance nullSingletonClass_diag_add (P : ProjValMeasure X H) (ξ η : H)
     NullSingletonClass (P.diag (ξ + η)) :=
   NullSingletonClass.of_absolutelyContinuous (P.diag_add_le ξ η).absolutelyContinuous
 
-/-- Adding vectors whose diagonal measures are mutually singular to `ν` gives a vector with the
-same property. -/
+/-- Adding vectors whose diagonal measures are mutually singular to {lean}`ν` gives a vector with
+the same property. -/
 theorem mutuallySingular_diag_add (P : ProjValMeasure X H) {ν : Measure X} {ξ η : H}
     (hξ : P.diag ξ ⟂ₘ ν) (hη : P.diag η ⟂ₘ ν) : P.diag (ξ + η) ⟂ₘ ν :=
   ((hξ.smul 2).add_left (hη.smul 2)).mono_ac (P.diag_add_le ξ η).absolutelyContinuous .rfl
@@ -396,7 +431,7 @@ theorem diag_proj (P : ProjValMeasure X H) (B : Set X) (hB : MeasurableSet B) (�
     ← mul_apply_eq_comp, P.proj_inter C B hC hB,
     P.enorm_sq_proj_apply (C ∩ B) (hC.inter hB) ξ]
 
-/-- For every measurable set `B`, `P(B)` is a contraction on vectors. -/
+/-- For every measurable set {lean}`B`, $`P(B)` is a contraction on vectors. -/
 lemma norm_proj_apply_le (P : ProjValMeasure X H) (B : Set X) (hB : MeasurableSet B)
     (ξ : H) :
     ‖P.proj B hB ξ‖ ≤ ‖ξ‖ := by
@@ -404,12 +439,12 @@ lemma norm_proj_apply_le (P : ProjValMeasure X H) (B : Set X) (hB : MeasurableSe
 
 /-! ## Strong countable additivity
 
-For a pairwise-disjoint measurable family `(B_k)` with measurable union `B`,
-write `S n = ∑_{k < n} P(B_k)`.  The diagonal measures are genuine measures,
-so `μ(B) = ∑' μ(B_k)` for every `ξ`; the squared distance
-`‖(S n) ξ - P(B) ξ‖²` then equals `μ(B) - ∑_{k < n} μ(B_k)` — the mass of
-`B` not yet covered — and that tends to `0`.  This is strong countable
-additivity: the partial sums converge strongly to `P(B)`. -/
+For a pairwise-disjoint measurable family $`(B_k)` with measurable union $`B`,
+write $`S n = \sum_{k < n} P(B_k)`.  The diagonal measures are genuine measures,
+so $`\mu(B) = \sum' \mu(B_k)` for every $`\xi`; the squared distance
+$`\|S(n)\,\xi - P(B)\,\xi\|^2` then equals $`\mu(B) - \sum_{k < n} \mu(B_k)` — the mass of
+$`B` not yet covered — and that tends to $`0`.  This is strong countable
+additivity: the partial sums converge strongly to $`P(B)`. -/
 
 private def partialSum (P : ProjValMeasure X H) (f : ℕ → Set X)
     (hf : ∀ n, MeasurableSet (f n)) (n : ℕ) : H →L[ℂ] H :=
@@ -471,8 +506,8 @@ private theorem partialSum_mul_univ (P : ProjValMeasure X H) {f : ℕ → Set X}
       (hf n) (MeasurableSet.iUnion hf)]
 
 
-/-- The diagonal-measure mass `∑_{k < n} μ_ξ(B_k)` of the first `n` sets equals the squared norm of
-`(∑_{k < n} P(B_k)) ξ`. -/
+/-- The diagonal-measure mass $`\sum_{k < n} \mu_{\xi}(B_k)` of the first {lean}`n` sets equals the
+squared norm of $`(\sum_{k < n} P(B_k)) \xi`. -/
 private theorem norm_sq_partialSum (P : ProjValMeasure X H) {f : ℕ → Set X}
     (hf : ∀ n, MeasurableSet (f n)) (hdisj : Pairwise (Disjoint on f)) (ξ : H) (n : ℕ) :
     ‖partialSum P f hf n ξ‖ ^ 2 = (∑ k ∈ Finset.range n, P.diag ξ (f k)).toReal := by
@@ -496,8 +531,8 @@ private theorem norm_sq_partialSum (P : ProjValMeasure X H) {f : ℕ → Set X}
   rw [norm_sq_eq_re_inner (𝕜 := ℂ), hself]
   simp
 
-/-- The squared distance from `(∑_{k < n} P(B_k)) ξ` to `P(⋃ B_k) ξ` is the mass of the union not
-yet covered by the first `n` sets. -/
+/-- The squared distance from $`(\sum_{k < n} P(B_k)) \xi` to $`P(\bigcup B_k) \xi` is the mass of
+the union not yet covered by the first {lean}`n` sets. -/
 private theorem norm_sq_partialSum_sub (P : ProjValMeasure X H) {f : ℕ → Set X}
     (hf : ∀ n, MeasurableSet (f n)) (hdisj : Pairwise (Disjoint on f)) (ξ : H) (n : ℕ) :
     ‖partialSum P f hf n ξ - P.proj (⋃ k, f k) (MeasurableSet.iUnion hf) ξ‖ ^ 2 =
@@ -529,7 +564,7 @@ theorem tendsto_sum_proj_of_pairwise_disjoint {P : ProjValMeasure X H} {f : ℕ 
   simp only [Function.comp_apply]
   rw [← norm_sq_partialSum_sub P hf hdisj ξ n, Real.sqrt_sq (norm_nonneg _), partialSum]
 
-/-- **Unconditional** strong countable additivity: disjoint measurable-set
+/-- *Unconditional* strong countable additivity: disjoint measurable-set
 projections form a summable family of vectors, and their sum is the projection
 of the union. -/
 theorem hasSum_proj_of_pairwise_disjoint {P : ProjValMeasure X H} {f : ℕ → Set X}
@@ -575,8 +610,8 @@ theorem hasSum_proj_of_pairwise_disjoint {P : ProjValMeasure X H} {f : ℕ → S
 
 /-! ## Extensionality
 
-A `ProjValMeasure` is determined by either its projection field or its
-finite diagonal scalar measures. The identity `inner_proj` relates these
+A {forward}`ProjValMeasure` is determined by either its projection field or its
+finite diagonal scalar measures. The identity {forward}`inner_proj` relates these
 fields; finite measure values are recovered from their real embeddings. -/
 
 /-- Two PVMs with the same data fields are equal; the remaining fields are

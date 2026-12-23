@@ -10,18 +10,21 @@ public import TauCeti.Topology.Algebra.Module.WeakSpace.DiagonalNet
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.WeakSpace
 import TauCeti.Analysis.Normed.Module.WeakSpace.Bounded
 
+set_option doc.verso true
+
 /-!
 # Weak closure and sequential closure along an orthonormal sequence
 
-For an orthonormal sequence `e`, the set of vectors `e m + m • e n` with `1 ≤ m < n`
+For an orthonormal sequence $`e`, the set of vectors $`e m + m \cdot e n` with $`1 \le m < n`
 has zero in its weak closure. The orthonormal sequence is weakly null
-(`Orthonormal.tendsto_toWeakSpace_atTop`), supplying the input to the diagonal net.
+({name}`Orthonormal.tendsto_toWeakSpace_atTop`), supplying the input to the diagonal net.
 Every weakly convergent sequence of the displayed vectors is norm bounded
-(`Filter.Tendsto.isBounded_range_of_toWeakSpace`). Only finitely many first indices can then
+({name}`Filter.Tendsto.isBounded_range_of_toWeakSpace`). Only finitely many first indices can then
 occur, so one coordinate equals one infinitely often.
 
-Taking `e n = lp.single 2 n 1` gives the example in real or complex `ℓ²(ℕ)`. The
-general statement applies to orthonormal sequences in seminormed inner product spaces.
+Taking $`e(n)` equal to {name}`lp.single` with exponent $`2` at index $`n` with value $`1` gives the
+example in real or complex $`\mathcal{l}^2(\mathbb{N})`. The general statement applies to
+orthonormal sequences in seminormed inner product spaces.
 -/
 
 public section
@@ -29,7 +32,7 @@ public section
 open Bornology Filter Set Topology
 open scoped InnerProductSpace
 
-/-- Zero belongs to the weak closure of the vectors `e m + m • e n` with `0 < m < n`
+/-- Zero belongs to the weak closure of the vectors $`e m + m \cdot e n` with $`0 < m < n`
 in an orthonormal sequence, and lies outside their weak sequential closure. -/
 theorem Orthonormal.zero_mem_closure_sdiff_seqClosure_toWeakSpace_add_natCast_smul
     {𝕜 E : Type*} [RCLike 𝕜] [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E]

@@ -7,25 +7,29 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.SingularValues
 import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.EckartYoung
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The second singular value off a top singular vector
 
-The largest singular value `σ₀` of a linear map `A` bounds its stretch `‖A x‖ / ‖x‖` everywhere.
-If a nonzero vector `w` attains a bound `c` on this stretch, with `A† A w = c² w`, then on the
-orthogonal complement of `w` the stretch of `A` is at most the second singular value `σ₁`. Unlike
-`LinearMap.norm_apply_le_singularValues_mul_norm`, the vector `w` need not belong to the
-right singular basis chosen by `LinearMap.rightSingularBasis`, which matters when `σ₀` is a
-repeated singular value. This is the form of the min-max principle behind spectral expansion of
-regular graphs, where `w` is the constant vector.
+The largest singular value $`\sigma_0` of a linear map $`A` bounds its stretch $`\|A x\| / \|x\|`
+everywhere. If a nonzero vector $`w` attains a bound $`c` on this stretch, with
+$`A^\dagger A w = c^2 w`, then on the orthogonal complement of $`w` the stretch of $`A` is at most
+the second singular value $`\sigma_1`. Unlike
+{name}`LinearMap.norm_apply_le_singularValues_mul_norm`, the vector $`w` need not belong to the
+right singular basis chosen by {name}`LinearMap.rightSingularBasis`, which matters when $`\sigma_0`
+is a repeated singular value. This is the form of the min-max principle behind spectral expansion of
+regular graphs, where $`w` is the constant vector.
 
 ## Main results
 
-* `LinearMap.norm_apply_le_singularValues_one_mul_norm_of_inner_eq_zero`: if `‖A y‖ ≤ c ‖y‖`
-  for every `y`, `A† A w = c² w` with `w ≠ 0`, and `x` is orthogonal to `w`, then
-  `‖A x‖ ≤ σ₁ ‖x‖`.
-* `LinearMap.singularValues_one_le_of_norm_apply_le_of_inner_eq_zero`: conversely, if `A`
-  stretches every vector orthogonal to some `w` by at most `c ≥ 0`, then `σ₁ ≤ c`.
+* {forward}`LinearMap.norm_apply_le_singularValues_one_mul_norm_of_inner_eq_zero`: if
+  $`\|A y\| \le c \|y\|` for every $`y`, $`A^\dagger A w = c^2 w` with $`w \ne 0`, and $`x` is
+  orthogonal to $`w`, then $`\|A x\| \le \sigma_1 \|x\|`.
+* {forward}`LinearMap.singularValues_one_le_of_norm_apply_le_of_inner_eq_zero`: conversely, if $`A`
+  stretches every vector orthogonal to some $`w` by at most $`c \ge 0`, then $`\sigma_1 \le c`.
 -/
 
 public section
@@ -40,9 +44,9 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
 
 omit [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 F] in
-/-- On the plane spanned by orthogonal vectors `w` and `x` whose images are orthogonal, if `A`
-stretches `w` by `c` and `x` by more than `s`, with `0 ≤ s < c`, then it stretches every nonzero
-vector of the plane by more than `s`. -/
+/-- On the plane spanned by orthogonal vectors {lean}`w` and {lean}`x` whose images are orthogonal,
+if {lean}`A` stretches {lean}`w` by {lean}`c` and {lean}`x` by more than {lean}`s`, with
+$`0 \le s < c`, then it stretches every nonzero vector of the plane by more than {lean}`s`. -/
 private theorem mul_norm_lt_norm_apply_of_mem_span_pair (A : E →ₗ[𝕜] F) {s c : ℝ} {w x v : E}
     (hs : 0 ≤ s) (hsc : s < c) (hx : ⟪w, x⟫_𝕜 = 0) (hAwx : ⟪A w, A x⟫_𝕜 = 0)
     (hAw : ‖A w‖ ^ 2 = c ^ 2 * ‖w‖ ^ 2) (hAx : s * ‖x‖ < ‖A x‖)
@@ -76,10 +80,10 @@ private theorem mul_norm_lt_norm_apply_of_mem_span_pair (A : E →ₗ[𝕜] F) {
   have : ‖a • w + b • x‖ * ‖a • w + b • x‖ = 0 := by nlinarith [hα, hβ, hnv]
   exact hv0 (norm_eq_zero.mp (mul_self_eq_zero.mp this))
 
-/-- **The second singular value off a top singular vector.** Let `c` bound the stretch of `A`,
-`‖A y‖ ≤ c ‖y‖` for every `y`, and let `w ≠ 0` satisfy `A† A w = c² w`, so that `w` attains
-the bound and `c` is the largest singular value. Then every `x` orthogonal to `w` satisfies
-`‖A x‖ ≤ σ₁ ‖x‖`. -/
+/-- *The second singular value off a top singular vector.* Let {lean}`c` bound the stretch of
+{lean}`A`, $`\|A y\| \le c \|y\|` for every $`y`, and let $`w \ne 0` satisfy
+$`A^\dagger A w = c^2 w`, so that {lean}`w` attains the bound and {lean}`c` is the largest singular
+value. Then every {lean}`x` orthogonal to {lean}`w` satisfies $`\|A x\| \le \sigma_1 \|x\|`. -/
 theorem norm_apply_le_singularValues_one_mul_norm_of_inner_eq_zero (A : E →ₗ[𝕜] F) {c : ℝ}
     (hc : ∀ y, ‖A y‖ ≤ c * ‖y‖) {w x : E} (hw0 : w ≠ 0)
     (hw : adjoint A (A w) = ((c ^ 2 : ℝ) : 𝕜) • w) (hx : ⟪w, x⟫_𝕜 = 0) :
@@ -117,9 +121,9 @@ theorem norm_apply_le_singularValues_one_mul_norm_of_inner_eq_zero (A : E →ₗ
   rw [hv1, mul_one] at this
   exact this.not_ge hAv
 
-/-- **The second singular value from a bound off one vector.** If `A` stretches every vector
-orthogonal to a fixed vector `w` by at most `c ≥ 0`, then the second singular value of `A` is at
-most `c`. -/
+/-- *The second singular value from a bound off one vector.* If {lean}`A` stretches every vector
+orthogonal to a fixed vector {lean}`w` by at most $`c \ge 0`, then the second singular value of
+{lean}`A` is at most {lean}`c`. -/
 theorem singularValues_one_le_of_norm_apply_le_of_inner_eq_zero (A : E →ₗ[𝕜] F) {c : ℝ}
     (hc : 0 ≤ c) (w : E) (h : ∀ x, ⟪w, x⟫_𝕜 = 0 → ‖A x‖ ≤ c * ‖x‖) :
     A.singularValues 1 ≤ c := by

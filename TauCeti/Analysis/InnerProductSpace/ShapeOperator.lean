@@ -11,67 +11,75 @@ public import TauCeti.Analysis.InnerProductSpace.SecondFundamentalForm
 public import TauCeti.Analysis.InnerProductSpace.SquaredDistance
 public import TauCeti.LinearAlgebra.Eigenspace.Anticommute
 import TauCeti.LinearAlgebra.Eigenspace.Smul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The shape operator of a map into a real inner product space
 
-Let `i : V → E` be a map from a finite-dimensional real normed space into a real inner product
-space whose derivative `L = Di(x)` is injective, so that `g(v, w) = ⟪L v, L w⟫` is a metric on
-`V`, the metric induced by `i`. For a vector `ν : E`, the **shape operator** `S_ν` is the
-endomorphism of `V` determined by
+Let $`i : V \to E` be a map from a finite-dimensional real normed space into a real inner product
+space whose derivative $`L = Di(x)` is injective, so that $`g(v, w) = \langle L v, L w \rangle` is a
+metric on $`V`, the metric induced by $`i`. For a vector $`\nu : E`, the *shape operator* $`S_{\nu}`
+is the endomorphism of $`V` determined by
 
-`g(S_ν v, w) = ⟪ν, B(v, w)⟫`,
+$`g(S_{\nu} v, w) = \langle \nu, B(v, w) \rangle`,
 
-where `B` is the second fundamental form `TauCeti.secondFundamentalForm ℝ i x`. It depends
-linearly on `ν`, only through the normal component of `ν`, and it is `g`-self-adjoint for a `C²`
-map.
+where $`B` is the second fundamental form {name}`TauCeti.secondFundamentalForm` of $`i` at $`x` over
+{lean}`ℝ`. It depends linearly on $`\nu`, only through the normal component of $`\nu`, and it is
+$`g`-self-adjoint for a $`C^2` map.
 
-The shape operator controls the squared-distance function `ρ_a(y) = ‖i y - a‖²`. At a critical
-point `x`, where `a - i x` is normal, the Hessian of `ρ_a` is `2 g((1 - S_{a - i x}) v, w)`, so its
-null space is the `1`-eigenspace of `S_{a - i x}`. Along the normal line `a = i x + t ν` with
-`t ≠ 0` this is the `t⁻¹`-eigenspace of `S_ν`: such a point `i x + t ν` is a focal point of `i`
-at `x` exactly when `t⁻¹` is an eigenvalue of `S_ν`, with multiplicity the dimension of that
-eigenspace. A zero eigenvalue of `S_ν` gives no focal point, and `i x` itself (`t = 0`) is never
-one.
+The shape operator controls the squared-distance function $`\rho_a(y) = \|i y - a\|^2`. At a
+critical point $`x`, where $`a - i x` is normal, the Hessian of $`\rho_a` is
+$`2 g((1 - S_{a - i x}) v, w)`, so its null space is the $`1`-eigenspace of $`S_{a - i x}`. Along
+the normal line $`a = i x + t \nu` with $`t \ne 0` this is the $`t^{-1}`-eigenspace of $`S_{\nu}`:
+such a point $`i x + t \nu` is a focal point of $`i` at $`x` exactly when $`t^{-1}` is an eigenvalue
+of $`S_{\nu}`, with multiplicity the dimension of that eigenspace. A zero eigenvalue of $`S_{\nu}`
+gives no focal point, and $`i x` itself ($`t = 0`) is never one.
 
 For a holomorphic immersion into a complex inner product space, with the real inner product
-`re ⟪x, y⟫`, the complex identities of the second fundamental form give
+$`\operatorname{re} \langle x, y \rangle`, the complex identities of the second fundamental form
+give
 
-`S_ν J = -J S_ν` and `S_{Jν} = J S_ν`,
+$`S_{\nu} J = -J S_{\nu}` and $`S_{J \nu} = J S_{\nu}`,
 
-where `J` is multiplication by `I`. Hence `J` identifies the `κ`- and `-κ`-eigenspaces of `S_ν`
-and preserves its generalized `0`-eigenspaces: the principal curvatures of a complex submanifold
-come in pairs `±κ` with equal multiplicities, and on every normal line the focal points at
-distances `t` and `-t` have the same multiplicity.
+where $`J` is multiplication by $`I`. Hence $`J` identifies the $`\kappa`- and
+$`-\kappa`-eigenspaces of $`S_{\nu}` and preserves its generalized $`0`-eigenspaces: the principal
+curvatures of a complex submanifold come in pairs $`\pm\kappa` with equal multiplicities, and on
+every normal line the focal points at distances $`t` and $`-t` have the same multiplicity.
 
 ## Main definitions
 
-* `TauCeti.shapeOperator i x ν`: the shape operator `S_ν` of `i` at `x`.
+* {forward}`TauCeti.shapeOperator`: the shape operator $`S_{\nu}` of $`i` at $`x` in the normal
+  direction $`\nu` (its arguments in that order).
 
 ## Main results
 
-* `TauCeti.inner_fderiv_shapeOperator_apply`: the defining identity `g(S_ν v, w) = ⟪ν, B(v, w)⟫`.
-* `TauCeti.eq_shapeOperator_iff`: the shape operator is the unique endomorphism satisfying it.
-* `ContDiffAt.inner_fderiv_shapeOperator_apply_comm` and
-  `ContDiffAt.isSymmetric_conj_shapeOperator`: the shape operator is `g`-self-adjoint, and
-  conjugating it onto `(Di(x)).range` yields a symmetric operator.
-* `TauCeti.fderiv_fderiv_norm_sq_sub_comp_apply_eq_inner_shapeOperator`: the Hessian of squared
-  distance at a critical point is `2 g((1 - S_{a - i x}) v, w)`.
-* `TauCeti.ker_fderiv_fderiv_norm_sq_sub_comp`: the null space of that Hessian is the
-  `1`-eigenspace of `S_{a - i x}`.
-* `TauCeti.ker_fderiv_fderiv_norm_sq_sub_add_smul_comp`: at the point `i x + t ν` of a normal
-  line with `t ≠ 0`, this is the `t⁻¹`-eigenspace of `S_ν`.
-* `ContDiffAt.shapeOperator_apply_I_smul`, `ContDiffAt.shapeOperator_I_smul_apply`: the identities
-  `S_ν J = -J S_ν` and `S_{Jν} = J S_ν` for a holomorphic immersion.
-* `ContDiffAt.finrank_genEigenspace_shapeOperator_neg`: the paired principal curvatures.
-* `ContDiffAt.I_smul_mem_genEigenspace_shapeOperator_zero`: the zero principal curvature has a
-  complex eigenspace.
-* `ContDiffAt.finrank_ker_fderiv_fderiv_norm_sq_sub_sub_comp`: the symmetric focal points.
+* {forward}`TauCeti.inner_fderiv_shapeOperator_apply`: the defining identity
+  $`g(S_{\nu} v, w) = \langle \nu, B(v, w) \rangle`.
+* {forward}`TauCeti.eq_shapeOperator_iff`: the shape operator is the unique endomorphism satisfying
+  it.
+* {forward}`ContDiffAt.inner_fderiv_shapeOperator_apply_comm` and
+  {forward}`ContDiffAt.isSymmetric_conj_shapeOperator`: the shape operator is $`g`-self-adjoint, and
+  conjugating it onto $`\operatorname{range}(Di(x))` yields a symmetric operator.
+* {forward}`TauCeti.fderiv_fderiv_norm_sq_sub_comp_apply_eq_inner_shapeOperator`: the Hessian of
+  squared distance at a critical point is $`2 g((1 - S_{a - i x}) v, w)`.
+* {forward}`TauCeti.ker_fderiv_fderiv_norm_sq_sub_comp`: the null space of that Hessian is the
+  $`1`-eigenspace of $`S_{a - i x}`.
+* {forward}`TauCeti.ker_fderiv_fderiv_norm_sq_sub_add_smul_comp`: at the point $`i x + t \nu` of a
+  normal line with $`t \ne 0`, this is the $`t^{-1}`-eigenspace of $`S_{\nu}`.
+* {forward}`ContDiffAt.shapeOperator_apply_I_smul`,
+  {forward}`ContDiffAt.shapeOperator_I_smul_apply`: the identities $`S_{\nu} J = -J S_{\nu}` and
+  $`S_{J \nu} = J S_{\nu}` for a holomorphic immersion.
+* {forward}`ContDiffAt.finrank_genEigenspace_shapeOperator_neg`: the paired principal curvatures.
+* {forward}`ContDiffAt.I_smul_mem_genEigenspace_shapeOperator_zero`: the zero principal curvature
+  has a complex eigenspace.
+* {forward}`ContDiffAt.finrank_ker_fderiv_fderiv_norm_sq_sub_sub_comp`: the symmetric focal points.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Princeton University Press, 1963, Sections 6 and 7.
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. II, Chapter IX.
+* J. Milnor, _Morse Theory_, Princeton University Press, 1963, Sections 6 and 7.
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. II, Chapter IX.
 -/
 
 public section
@@ -87,10 +95,11 @@ variable {V E : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensi
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] {i : V → E} {x : V}
 
 open scoped Classical in
-/-- The **shape operator** `S_ν` of `i : V → E` at `x` in the direction `ν`: the endomorphism of
-`V` with `⟪Di(x) (S_ν v), Di(x) w⟫ = ⟪ν, B(v, w)⟫` for all `v` and `w`, where `B` is the second
-fundamental form. It is defined when `Di(x)` is injective, so that the induced metric
-`⟪Di(x) v, Di(x) w⟫` is nondegenerate, and is `0` otherwise. -/
+/-- The *shape operator* $`S_{\nu}` of $`i : V \to E` at {lean}`x` in the direction {lean}`ν`: the
+endomorphism of {lean}`V` with
+$`\langle Di(x)(S_{\nu} v), Di(x) w \rangle = \langle \nu, B(v, w) \rangle` for all $`v` and $`w`,
+where $`B` is the second fundamental form. It is defined when $`Di(x)` is injective, so that the
+induced metric $`\langle Di(x) v, Di(x) w \rangle` is nondegenerate, and is $`0` otherwise. -/
 noncomputable def shapeOperator (i : V → E) (x : V) (ν : E) : Module.End ℝ V :=
   if h : Injective (fderiv ℝ i x) then
     LinearMap.BilinForm.symmCompOfNondegenerate
@@ -99,8 +108,8 @@ noncomputable def shapeOperator (i : V → E) (x : V) (ν : E) : Module.End ℝ 
       (nondegenerate_inner_comp (L := (fderiv ℝ i x : V →ₗ[ℝ] E)) h)
   else 0
 
-/-- **The defining identity of the shape operator.** For an immersion, the induced metric pairs
-`S_ν v` with `w` as `ν` pairs with the second fundamental form `B(v, w)`. -/
+/-- *The defining identity of the shape operator.* For an immersion, the induced metric pairs
+$`S_{\nu} v` with {lean}`w` as {lean}`ν` pairs with the second fundamental form $`B(v, w)`. -/
 theorem inner_fderiv_shapeOperator_apply (h : Injective (fderiv ℝ i x)) (ν : E) (v w : V) :
     ⟪fderiv ℝ i x (shapeOperator i x ν v), fderiv ℝ i x w⟫ =
       ⟪ν, secondFundamentalForm ℝ i x v w⟫ := by
@@ -111,13 +120,14 @@ theorem inner_fderiv_shapeOperator_apply (h : Injective (fderiv ℝ i x)) (ν : 
     LinearMap.compr₂_apply, ContinuousLinearMap.toLinearMap₁₂_apply_apply_apply] at key
   simpa only [shapeOperator, h, ↓reduceDIte] using key
 
-/-- The shape operator of a map whose derivative is not injective is `0` by convention. -/
+/-- The shape operator of a map whose derivative is not injective is $`0` by convention. -/
 theorem shapeOperator_of_not_injective (h : ¬Injective (fderiv ℝ i x)) (ν : E) :
     shapeOperator i x ν = 0 := by
   simp [shapeOperator, h]
 
-/-- **Uniqueness of the shape operator.** For an immersion, `S_ν` is the only endomorphism `S`
-with `⟪Di(x) (S v), Di(x) w⟫ = ⟪ν, B(v, w)⟫` for all `v` and `w`. -/
+/-- *Uniqueness of the shape operator.* For an immersion, $`S_{\nu}` is the only endomorphism
+{lean}`S` with $`\langle Di(x)(S v), Di(x) w \rangle = \langle \nu, B(v, w) \rangle` for all $`v`
+and $`w`. -/
 theorem eq_shapeOperator_iff (h : Injective (fderiv ℝ i x)) {ν : E} {S : Module.End ℝ V} :
     S = shapeOperator i x ν ↔
       ∀ v w, ⟪fderiv ℝ i x (S v), fderiv ℝ i x w⟫ = ⟪ν, secondFundamentalForm ℝ i x v w⟫ := by
@@ -156,8 +166,8 @@ theorem shapeOperator_sub (ν ν' : E) :
     shapeOperator i x (ν - ν') = shapeOperator i x ν - shapeOperator i x ν' := by
   simp [sub_eq_add_neg]
 
-/-- The shape operator depends only on the normal component of `ν`: tangent vectors have shape
-operator `0`. -/
+/-- The shape operator depends only on the normal component of {lean}`ν`: tangent vectors have shape
+operator $`0`. -/
 theorem shapeOperator_of_mem_range {ν : E} (hν : ν ∈ (fderiv ℝ i x).range) :
     shapeOperator i x ν = 0 := by
   by_cases h : Injective (fderiv ℝ i x)
@@ -166,8 +176,8 @@ theorem shapeOperator_of_mem_range {ν : E} (hν : ν ∈ (fderiv ℝ i x).range
       (secondFundamentalForm_apply_mem_orthogonal i x v w)]
   · exact shapeOperator_of_not_injective h ν
 
-/-- The shape operator of a `C²` map is self-adjoint for the induced metric:
-`g(S_ν v, w) = g(v, S_ν w)`. -/
+/-- The shape operator of a $`C^2` map is self-adjoint for the induced metric:
+$`g(S_{\nu} v, w) = g(v, S_{\nu} w)`. -/
 theorem _root_.ContDiffAt.inner_fderiv_shapeOperator_apply_comm (hi : ContDiffAt ℝ 2 i x)
     (ν : E) (v w : V) :
     ⟪fderiv ℝ i x (shapeOperator i x ν v), fderiv ℝ i x w⟫ =
@@ -178,8 +188,8 @@ theorem _root_.ContDiffAt.inner_fderiv_shapeOperator_apply_comm (hi : ContDiffAt
   rw [real_inner_comm (fderiv ℝ i x (shapeOperator i x ν w)), inner_fderiv_shapeOperator_apply h,
     inner_fderiv_shapeOperator_apply h, hi.secondFundamentalForm_apply_comm]
 
-/-- Conjugating `shapeOperator i x ν` along `Di(x)` onto `(Di(x)).range` produces a symmetric
-endomorphism when `i` is `C²` at `x` with injective derivative. -/
+/-- Conjugating $`S_{\nu}` along $`Di(x)` onto $`\operatorname{range}(Di(x))` produces a symmetric
+endomorphism when {lean}`i` is $`C^2` at {lean}`x` with injective derivative. -/
 theorem _root_.ContDiffAt.isSymmetric_conj_shapeOperator (hi : ContDiffAt ℝ 2 i x)
     (h : Injective (fderiv ℝ i x)) (ν : E) :
     ((LinearEquiv.ofInjective (fderiv ℝ i x : V →ₗ[ℝ] E) h).conj
@@ -201,8 +211,9 @@ theorem _root_.ContDiffAt.isSymmetric_conj_shapeOperator (hi : ContDiffAt ℝ 2 
 
 variable {a : E}
 
-/-- **The Hessian of squared distance at a critical point.** If `i x - a` is normal, the Hessian
-of `y ↦ ‖i y - a‖²` at `x` is `2 g((1 - S_{a - i x}) v, w)`, for the induced metric `g`. -/
+/-- *The Hessian of squared distance at a critical point.* If {lean}`i x - a` is normal, the Hessian
+of $`y \mapsto \|i y - a\|^2` at {lean}`x` is $`2 g((1 - S_{a - i x}) v, w)`, for the induced metric
+$`g`. -/
 theorem fderiv_fderiv_norm_sq_sub_comp_apply_eq_inner_shapeOperator (hi : ContDiffAt ℝ 2 i x)
     (h : Injective (fderiv ℝ i x)) (ha : i x - a ∈ (fderiv ℝ i x).rangeᗮ) (v w : V) :
     fderiv ℝ (fderiv ℝ fun y ↦ ‖i y - a‖ ^ 2) x v w =
@@ -214,9 +225,10 @@ theorem fderiv_fderiv_norm_sq_sub_comp_apply_eq_inner_shapeOperator (hi : ContDi
     ← neg_sub a, inner_neg_left]
   ring
 
-/-- **The null space of the squared-distance Hessian.** If `i x - a` is normal, the kernel of the
-Hessian of `y ↦ ‖i y - a‖²` at `x` is the `1`-eigenspace of the shape operator `S_{a - i x}`.
-Its dimension is the multiplicity of `a` as a focal point of `i` at `x`. -/
+/-- *The null space of the squared-distance Hessian.* If {lean}`i x - a` is normal, the kernel of
+the Hessian of $`y \mapsto \|i y - a\|^2` at {lean}`x` is the $`1`-eigenspace of the shape operator
+$`S_{a - i x}`. Its dimension is the multiplicity of {lean}`a` as a focal point of {lean}`i` at
+{lean}`x`. -/
 theorem ker_fderiv_fderiv_norm_sq_sub_comp (hi : ContDiffAt ℝ 2 i x)
     (h : Injective (fderiv ℝ i x)) (ha : i x - a ∈ (fderiv ℝ i x).rangeᗮ) :
     LinearMap.ker (fderiv ℝ (fderiv ℝ fun y ↦ ‖i y - a‖ ^ 2) x : V →ₗ[ℝ] V →L[ℝ] ℝ) =
@@ -234,10 +246,10 @@ theorem ker_fderiv_fderiv_norm_sq_sub_comp (hi : ContDiffAt ℝ 2 i x)
     rw [fderiv_fderiv_norm_sq_sub_comp_apply_eq_inner_shapeOperator hi h ha, hv]
     simp
 
-/-- **Focal points on a normal line.** For a normal vector `ν` and `t ≠ 0`, the kernel of the
-Hessian at `x` of squared distance from `i x + t • ν` is the `t⁻¹`-eigenspace of `S_ν`. Thus
-`i x + t • ν` is a focal point of `i` at `x` exactly when `t⁻¹` is an eigenvalue of `S_ν`, with
-multiplicity the dimension of that eigenspace. -/
+/-- *Focal points on a normal line.* For a normal vector {lean}`ν` and $`t \ne 0`, the kernel of the
+Hessian at {lean}`x` of squared distance from {lean}`i x + t • ν` is the $`t^{-1}`-eigenspace of
+$`S_{\nu}`. Thus {lean}`i x + t • ν` is a focal point of {lean}`i` at {lean}`x` exactly when
+$`t^{-1}` is an eigenvalue of $`S_{\nu}`, with multiplicity the dimension of that eigenspace. -/
 theorem ker_fderiv_fderiv_norm_sq_sub_add_smul_comp (hi : ContDiffAt ℝ 2 i x)
     (h : Injective (fderiv ℝ i x)) {ν : E} (hν : ν ∈ (fderiv ℝ i x).rangeᗮ) {t : ℝ}
     (ht : t ≠ 0) :
@@ -247,8 +259,8 @@ theorem ker_fderiv_fderiv_norm_sq_sub_add_smul_comp (hi : ContDiffAt ℝ 2 i x)
   rw [ker_fderiv_fderiv_norm_sq_sub_comp hi h (by simpa using Submodule.smul_mem _ (-t) hν),
     add_sub_cancel_left, shapeOperator_smul, eigenspace_smul_eq_div _ ht, one_div]
 
-/-- The base point is not a focal point: squared distance from `i x` has nondegenerate Hessian
-at `x` along an immersion. -/
+/-- The base point is not a focal point: squared distance from {lean}`i x` has nondegenerate Hessian
+at {lean}`x` along an immersion. -/
 theorem ker_fderiv_fderiv_norm_sq_sub_self_comp (hi : ContDiffAt ℝ 2 i x)
     (h : Injective (fderiv ℝ i x)) :
     LinearMap.ker (fderiv ℝ (fderiv ℝ fun y ↦ ‖i y - i x‖ ^ 2) x : V →ₗ[ℝ] V →L[ℝ] ℝ) = ⊥ := by
@@ -262,16 +274,16 @@ section Complex
 
 /-! ### Holomorphic immersions
 
-The real inner product `re ⟪x, y⟫` on a complex inner product space is enabled locally; the shape
-operators below are taken with respect to it. -/
+The real inner product $`\operatorname{re} \langle x, y \rangle` on a complex inner product space is
+enabled locally; the shape operators below are taken with respect to it. -/
 
 attribute [local instance] InnerProductSpace.complexToReal
 
 variable {V E : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℂ V]
   [NormedAddCommGroup E] [InnerProductSpace ℂ E] {i : V → E} {x : V}
 
-/-- **The shape operator anticommutes with `J`.** For a `C²` holomorphic map,
-`S_ν (I • v) = -(I • S_ν v)`. -/
+/-- *The shape operator anticommutes with $`J`.* For a $`C^2` holomorphic map,
+$`S_{\nu} (I \cdot v) = -(I \cdot S_{\nu} v)`. -/
 theorem _root_.ContDiffAt.shapeOperator_apply_I_smul (hi : ContDiffAt ℂ 2 i x) (ν : E) (v : V) :
     shapeOperator i x ν (I • v) = -(I • shapeOperator i x ν v) := by
   by_cases hR : Injective (fderiv ℝ i x)
@@ -285,8 +297,8 @@ theorem _root_.ContDiffAt.shapeOperator_apply_I_smul (hi : ContDiffAt ℂ 2 i x)
     ← hi.secondFundamentalForm_I_smul_right, ← hw, map_neg, hI, hI]
   simp [real_inner_eq_re_inner, inner_smul_left, inner_smul_right]
 
-/-- **Rotating the normal vector by `J`.** For a `C²` holomorphic map,
-`S_{I • ν} v = I • S_ν v`. -/
+/-- *Rotating the normal vector by $`J`.* For a $`C^2` holomorphic map,
+$`S_{I \cdot \nu} v = I \cdot S_{\nu} v`. -/
 theorem _root_.ContDiffAt.shapeOperator_I_smul_apply (hi : ContDiffAt ℂ 2 i x) (ν : E) (v : V) :
     shapeOperator i x (I • ν) v = I • shapeOperator i x ν v := by
   by_cases hR : Injective (fderiv ℝ i x)
@@ -304,7 +316,7 @@ theorem _root_.ContDiffAt.shapeOperator_I_smul_apply (hi : ContDiffAt ℂ 2 i x)
   linarith
 
 /-- In the form used by the eigenspace API: the shape operator anticommutes with the real linear
-equivalence given by multiplication by `I`. -/
+equivalence given by multiplication by {name}`I`. -/
 private theorem shapeOperator_mul_add_mul_eq_zero (hi : ContDiffAt ℂ 2 i x) (ν : E) :
     shapeOperator i x ν * ((LinearEquiv.smulOfNeZero ℂ V I I_ne_zero).restrictScalars ℝ :
         Module.End ℝ V) +
@@ -313,25 +325,25 @@ private theorem shapeOperator_mul_add_mul_eq_zero (hi : ContDiffAt ℂ 2 i x) (�
   ext v
   simp [hi.shapeOperator_apply_I_smul]
 
-/-- **Paired principal curvatures.** For a `C²` holomorphic map, multiplication by `I` identifies
-the generalized `κ`- and `-κ`-eigenspaces of each shape operator, so they have the same
-dimension. For `k = 1` these are the geometric multiplicities of the principal curvatures `κ`
-and `-κ`. -/
+/-- *Paired principal curvatures.* For a $`C^2` holomorphic map, multiplication by {name}`I`
+identifies the generalized {lean}`κ`- and $`-\kappa`-eigenspaces of each shape operator, so they
+have the same dimension. For $`k = 1` these are the geometric multiplicities of the principal
+curvatures {lean}`κ` and $`-\kappa`. -/
 theorem _root_.ContDiffAt.finrank_genEigenspace_shapeOperator_neg (hi : ContDiffAt ℂ 2 i x)
     (ν : E) (κ : ℝ) (k : ℕ∞) :
     finrank ℝ (genEigenspace (shapeOperator i x ν) (-κ) k) =
       finrank ℝ (genEigenspace (shapeOperator i x ν) κ k) :=
   finrank_genEigenspace_neg_of_anticommute _ (shapeOperator_mul_add_mul_eq_zero hi ν) κ k
 
-/-- For a `C²` holomorphic map, `-κ` is a principal curvature in the direction `ν` exactly when
-`κ` is. -/
+/-- For a $`C^2` holomorphic map, $`-\kappa` is a principal curvature in the direction {lean}`ν`
+exactly when {lean}`κ` is. -/
 theorem _root_.ContDiffAt.hasEigenvalue_shapeOperator_neg_iff (hi : ContDiffAt ℂ 2 i x)
     (ν : E) {κ : ℝ} :
     (shapeOperator i x ν).HasEigenvalue (-κ) ↔ (shapeOperator i x ν).HasEigenvalue κ :=
   hasEigenvalue_neg_iff_of_anticommute _ (shapeOperator_mul_add_mul_eq_zero hi ν)
 
-/-- **The zero principal curvature.** For a `C²` holomorphic map, the generalized
-`0`-eigenspaces of a shape operator, in particular its kernel, are complex subspaces. -/
+/-- *The zero principal curvature.* For a $`C^2` holomorphic map, the generalized
+$`0`-eigenspaces of a shape operator, in particular its kernel, are complex subspaces. -/
 theorem _root_.ContDiffAt.I_smul_mem_genEigenspace_shapeOperator_zero (hi : ContDiffAt ℂ 2 i x)
     (ν : E) (k : ℕ∞) {v : V}
     (hv : v ∈ genEigenspace (shapeOperator i x ν) 0 k) :
@@ -339,10 +351,10 @@ theorem _root_.ContDiffAt.I_smul_mem_genEigenspace_shapeOperator_zero (hi : Cont
   simpa using mapsTo_genEigenspace_neg_of_anticommute
     (shapeOperator_mul_add_mul_eq_zero hi ν) 0 k hv
 
-/-- **Symmetric focal points.** For a holomorphic immersion and a normal vector `ν`, the points
-`i x + ν` and `i x - ν` have the same focal multiplicity, possibly zero: one is a focal point of
-`i` at `x` exactly when the other is, and the Hessians at `x` of squared distance from them have
-null spaces of the same dimension. -/
+/-- *Symmetric focal points.* For a holomorphic immersion and a normal vector {lean}`ν`, the points
+{lean}`i x + ν` and {lean}`i x - ν` have the same focal multiplicity, possibly zero: one is a focal
+point of {lean}`i` at {lean}`x` exactly when the other is, and the Hessians at {lean}`x` of squared
+distance from them have null spaces of the same dimension. -/
 theorem _root_.ContDiffAt.finrank_ker_fderiv_fderiv_norm_sq_sub_sub_comp
     (hi : ContDiffAt ℂ 2 i x) (h : Injective (fderiv ℂ i x)) {ν : E}
     (hν : ν ∈ (fderiv ℝ i x).rangeᗮ) :

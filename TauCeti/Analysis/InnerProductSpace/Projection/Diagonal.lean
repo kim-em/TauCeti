@@ -8,62 +8,70 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import TauCeti.Analysis.InnerProductSpace.Projection.Basic
 import TauCeti.Analysis.InnerProductSpace.Projection.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The diagonal of an orthogonal projector
 
-For a subspace `U` of the standard Hermitian space `EuclideanSpace 𝕜 ι`, the *projector diagonal*
-`Submodule.projectorDiagonal U : ι → ℝ` is the diagonal of the matrix of the orthogonal projector
-`P_U` in the standard basis `(eᵢ)`. Its entries are real, since
+For a subspace $`U` of the standard Hermitian space {forward_lean}`EuclideanSpace 𝕜 ι`, the
+_projector diagonal_ {forward}`Submodule.projectorDiagonal` $`U`, a function
+$`\iota \to \mathbb{R}`, is the diagonal of the matrix of the orthogonal projector $`P_U` in the
+standard basis $`(e_i)`. Its entries are real, since
 
-`(P_U eᵢ)ᵢ = ⟪eᵢ, P_U eᵢ⟫ = ‖P_U eᵢ‖²`.
+$`(P_U e_i)_i = \langle e_i, P_U e_i \rangle = \|P_U e_i\|^2`.
 
-They lie in `[0, 1]`, vanish exactly when `eᵢ ⊥ U` and equal `1` exactly when `eᵢ ∈ U`. They sum to
-the trace of `P_U`, which is the dimension of `U`. A coordinate subspace spanned by the `eᵢ` with
-`i ∈ s` has the indicator of `s` as its diagonal, and conjugating `P_U` by a diagonal unitary, that
-is moving `U` by the action of the diagonal torus, does not change the diagonal.
+They lie in $`[0, 1]`, vanish exactly when $`e_i \bot U` and equal $`1` exactly when $`e_i \in U`.
+They sum to the trace of $`P_U`, which is the dimension of $`U`. A coordinate subspace spanned by
+the $`e_i` with $`i \in s` has the indicator of $`s` as its diagonal, and conjugating $`P_U` by a
+diagonal unitary, that is moving $`U` by the action of the diagonal torus, does not change the
+diagonal.
 
 The coordinate subspaces are exactly the subspaces fixed by the diagonal unitary group, and a
 diagonal unitary fixes every subspace exactly when it is a scalar.
 
-On a Grassmannian of `r`-dimensional subspaces, identified with the coadjoint orbit of rank-`r`
+On a Grassmannian of $`r`-dimensional subspaces, identified with the coadjoint orbit of rank-$`r`
 projectors, the projector diagonal is the moment map of the diagonal torus action. The facts above
-place its image in the hypersimplex `{x ∈ [0, 1]^ι | ∑ xᵢ = r}`, with the coordinate subspaces, the
-fixed points of the torus, mapped to its vertices.
+place its image in the hypersimplex $`\{x \in [0, 1]^{\iota} \mid \sum_i x_i = r\}`, with the
+coordinate subspaces, the fixed points of the torus, mapped to its vertices.
 
 ## Main definitions
 
-* `Submodule.projectorDiagonal U`: the real diagonal of the orthogonal projector onto `U`.
+* {forward}`Submodule.projectorDiagonal` $`U`: the real diagonal of the orthogonal projector onto
+  $`U`.
 
 ## Main results
 
-* `Submodule.projectorDiagonal_eq_norm_sq`: the entries are `‖P_U eᵢ‖²`.
-* `Submodule.projectorDiagonal_nonneg`, `Submodule.projectorDiagonal_le_one`: they lie in `[0, 1]`.
-* `Submodule.projectorDiagonal_eq_zero_iff`, `Submodule.projectorDiagonal_eq_one_iff`: the
-  extreme values `0` and `1` are attained exactly when `eᵢ ∈ Uᗮ`, respectively `eᵢ ∈ U`.
-* `Submodule.sum_projectorDiagonal`: the entries sum to the dimension of `U`.
-* `Submodule.projectorDiagonal_span_single`: the diagonal of a coordinate subspace is the
+* {forward}`Submodule.projectorDiagonal_eq_norm_sq`: the entries are $`\|P_U e_i\|^2`.
+* {forward}`Submodule.projectorDiagonal_nonneg`, {forward}`Submodule.projectorDiagonal_le_one`: they
+  lie in $`[0, 1]`.
+* {forward}`Submodule.projectorDiagonal_eq_zero_iff`,
+  {forward}`Submodule.projectorDiagonal_eq_one_iff`: the extreme values $`0` and $`1` are attained
+  exactly when $`e_i \in U^\perp`, respectively $`e_i \in U`.
+* {forward}`Submodule.sum_projectorDiagonal`: the entries sum to the dimension of $`U`.
+* {forward}`Submodule.projectorDiagonal_span_single`: the diagonal of a coordinate subspace is the
   indicator of its coordinates.
-* `Submodule.projectorDiagonal_orthogonal`: the diagonal for `Uᗮ` is one minus the diagonal for
-  `U`.
-* `Submodule.projectorDiagonal_span_singleton`: the diagonal of the line spanned by `v` is
-  `(‖vᵢ‖² / ‖v‖²)ᵢ`.
-* `Submodule.finrank_span_image_single`: as a consequence, a coordinate subspace has dimension
-  the number of its coordinates.
-* `Submodule.projectorDiagonal_map_piLpCongrRight`: the diagonal is invariant under the diagonal
-  unitary group.
-* `Submodule.span_image_single_le_span_image_single_iff`,
-  `Submodule.span_image_single_injective`: coordinate subspaces are ordered by inclusion of their
-  coordinate sets, and determine them.
-* `Submodule.forall_map_piLpCongrRight_eq_iff`: the subspaces fixed by the diagonal unitary group
-  are the coordinate subspaces.
-* `Submodule.map_piLpCongrRight_of_forall_eq`,
-  `Submodule.eq_of_map_piLpCongrRight_span_singleton_le`: scalars fix every subspace, and a diagonal
-  unitary fixing the line spanned by `eᵢ + eⱼ` has equal `i`-th and `j`-th entries.
+* {forward}`Submodule.projectorDiagonal_orthogonal`: the diagonal for $`U^\perp` is one minus the
+  diagonal for $`U`.
+* {forward}`Submodule.projectorDiagonal_span_singleton`: the diagonal of the line spanned by $`v` is
+  $`(\|v_i\|^2 / \|v\|^2)_i`.
+* {forward}`Submodule.finrank_span_image_single`: as a consequence, a coordinate subspace has
+  dimension the number of its coordinates.
+* {forward}`Submodule.projectorDiagonal_map_piLpCongrRight`: the diagonal is invariant under the
+  diagonal unitary group.
+* {forward}`Submodule.span_image_single_le_span_image_single_iff`,
+  {forward}`Submodule.span_image_single_injective`: coordinate subspaces are ordered by inclusion of
+  their coordinate sets, and determine them.
+* {forward}`Submodule.forall_map_piLpCongrRight_eq_iff`: the subspaces fixed by the diagonal unitary
+  group are the coordinate subspaces.
+* {forward}`Submodule.map_piLpCongrRight_of_forall_eq`,
+  {forward}`Submodule.eq_of_map_piLpCongrRight_span_singleton_le`: scalars fix every subspace, and a
+  diagonal unitary fixing the line spanned by $`e_i + e_j` has equal $`i`-th and $`j`-th entries.
 
 ## References
 
-* V. Guillemin and S. Sternberg, *Convexity properties of the moment mapping*, Invent. Math. 67
+* V. Guillemin and S. Sternberg, _Convexity properties of the moment mapping_, Invent. Math. 67
   (1982), 491–513 (moment maps of torus actions on coadjoint orbits).
 * I. M. Gelfand, R. M. Goresky, R. D. MacPherson and V. V. Serganova, *Combinatorial geometries,
   convex polyhedra, and Schubert cells*, Adv. Math. 63 (1987), 301–316 (the diagonal of the
@@ -81,16 +89,18 @@ open Module
 variable {𝕜 ι : Type*} [RCLike 𝕜] [Fintype ι] [DecidableEq ι]
 variable (U : Submodule 𝕜 (EuclideanSpace 𝕜 ι))
 
-/-- The diagonal of the orthogonal projector `P_U` onto a subspace `U` of `EuclideanSpace 𝕜 ι` in
-the standard basis: its `i`-th entry is the real part of the `i`-th coordinate of `P_U eᵢ`, which
-is the real number `⟪eᵢ, P_U eᵢ⟫ = ‖P_U eᵢ‖²` (`Submodule.projectorDiagonal_eq_norm_sq`). -/
+/-- The diagonal of the orthogonal projector $`P_U` onto a subspace {lean}`U` of
+{lean}`EuclideanSpace 𝕜 ι` in the standard basis: its {lean}`i`-th entry is the real part of the
+{lean}`i`-th coordinate of $`P_U e_i`, which is the real number
+$`\langle e_i, P_U e_i \rangle = \|P_U e_i\|^2` ({forward}`Submodule.projectorDiagonal_eq_norm_sq`).
+-/
 def projectorDiagonal (i : ι) : ℝ :=
   RCLike.re (U.starProjection (EuclideanSpace.single i 1) i)
 
 theorem projectorDiagonal_def (i : ι) :
     U.projectorDiagonal i = RCLike.re (U.starProjection (EuclideanSpace.single i 1) i) := (rfl)
 
-/-- The `i`-th coordinate of `P_U eᵢ` is the squared norm of `P_U eᵢ`. -/
+/-- The {lean}`i`-th coordinate of $`P_U e_i` is the squared norm of $`P_U e_i`. -/
 theorem starProjection_single_apply_self (i : ι) :
     U.starProjection (EuclideanSpace.single i 1) i =
       (‖U.starProjection (EuclideanSpace.single i (1 : 𝕜))‖ ^ 2 : ℝ) := by
@@ -107,8 +117,8 @@ theorem projectorDiagonal_eq_norm_sq (i : ι) :
     U.projectorDiagonal i = ‖U.starProjection (EuclideanSpace.single i (1 : 𝕜))‖ ^ 2 := by
   rw [projectorDiagonal_def, starProjection_single_apply_self, RCLike.ofReal_re]
 
-/-- The diagonal entries of `P_U` are real: as an element of `𝕜`, the `i`-th one is the `i`-th
-coordinate of `P_U eᵢ`. -/
+/-- The diagonal entries of $`P_U` are real: as an element of {lean}`𝕜`, the {lean}`i`-th one is the
+{lean}`i`-th coordinate of $`P_U e_i`. -/
 theorem ofReal_projectorDiagonal (i : ι) :
     (U.projectorDiagonal i : 𝕜) = U.starProjection (EuclideanSpace.single i 1) i := by
   rw [projectorDiagonal_eq_norm_sq, starProjection_single_apply_self]
@@ -122,16 +132,16 @@ theorem projectorDiagonal_le_one (i : ι) : U.projectorDiagonal i ≤ 1 := by
   refine pow_le_one₀ (norm_nonneg _) ?_
   simpa using U.norm_starProjection_apply_le (EuclideanSpace.single i (1 : 𝕜))
 
-/-- A diagonal entry of `P_U` vanishes exactly when the corresponding basis vector is orthogonal
-to `U`. -/
+/-- A diagonal entry of $`P_U` vanishes exactly when the corresponding basis vector is orthogonal
+to {lean}`U`. -/
 @[simp]
 theorem projectorDiagonal_eq_zero_iff {i : ι} :
     U.projectorDiagonal i = 0 ↔ EuclideanSpace.single i (1 : 𝕜) ∈ Uᗮ := by
   rw [projectorDiagonal_eq_norm_sq, sq_eq_zero_iff, norm_eq_zero,
     starProjection_apply_eq_zero_iff]
 
-/-- A diagonal entry of `P_U` equals `1` exactly when the corresponding basis vector lies
-in `U`. -/
+/-- A diagonal entry of $`P_U` equals $`1` exactly when the corresponding basis vector lies
+in {lean}`U`. -/
 @[simp]
 theorem projectorDiagonal_eq_one_iff {i : ι} :
     U.projectorDiagonal i = 1 ↔ EuclideanSpace.single i (1 : 𝕜) ∈ U := by
@@ -141,8 +151,8 @@ theorem projectorDiagonal_eq_one_iff {i : ι} :
     exact U.starProjection_apply_mem _
   · simp [starProjection_eq_self_iff.2 h]
 
-/-- The diagonal entries of the orthogonal projector onto `U` sum to the dimension of `U`, the
-trace of the projector. -/
+/-- The diagonal entries of the orthogonal projector onto {lean}`U` sum to the dimension of
+{lean}`U`, the trace of the projector. -/
 theorem sum_projectorDiagonal : ∑ i, U.projectorDiagonal i = finrank 𝕜 U := by
   simp_rw [projectorDiagonal_eq_norm_sq]
   simpa only [EuclideanSpace.basisFun_apply] using
@@ -158,23 +168,23 @@ theorem projectorDiagonal_top : (⊤ : Submodule 𝕜 (EuclideanSpace 𝕜 ι)).
   ext i
   exact (projectorDiagonal_eq_one_iff _).2 mem_top
 
-/-- The diagonal of the projector onto the orthogonal complement `Uᗮ` is `1 - diag(P_U)`, since
-`P_{Uᗮ} = 1 - P_U`. -/
+/-- The diagonal of the projector onto the orthogonal complement {lean}`Uᗮ` is
+$`1 - \operatorname{diag}(P_U)`, since $`P_{U^\perp} = 1 - P_U`. -/
 @[simp]
 theorem projectorDiagonal_orthogonal : Uᗮ.projectorDiagonal = 1 - U.projectorDiagonal := by
   ext i
   simp [projectorDiagonal_def]
 
-/-- The diagonal of the projector onto the line spanned by a vector `v` is
-`(‖vᵢ‖² / ‖v‖²)ᵢ`. For `v = 0` both sides vanish. -/
+/-- The diagonal of the projector onto the line spanned by a vector {lean}`v` is
+$`(\|v_i\|^2 / \|v\|^2)_i`. For $`v = 0` both sides vanish. -/
 theorem projectorDiagonal_span_singleton (v : EuclideanSpace 𝕜 ι) (i : ι) :
     (𝕜 ∙ v).projectorDiagonal i = ‖v i‖ ^ 2 / ‖v‖ ^ 2 := by
   simp [projectorDiagonal_def, starProjection_singleton, EuclideanSpace.inner_single_right,
     div_mul_eq_mul_div, RCLike.conj_mul]
   norm_cast
 
-/-- The diagonal of the projector onto the coordinate subspace spanned by the basis vectors `eᵢ`
-with `i ∈ s` is the indicator function of `s`. -/
+/-- The diagonal of the projector onto the coordinate subspace spanned by the basis vectors $`e_i`
+with $`i \in s` is the indicator function of {lean}`s`. -/
 @[simp]
 theorem projectorDiagonal_span_single (s : Set ι) :
     (span 𝕜 ((fun i ↦ EuclideanSpace.single i (1 : 𝕜)) '' s)).projectorDiagonal =
@@ -191,9 +201,10 @@ theorem projectorDiagonal_span_single (s : Set ι) :
     rintro rfl
     exact absurd hj hi
 
-/-- The projector diagonal is invariant under the diagonal unitary group: moving `U` by a linear
-isometry of `EuclideanSpace 𝕜 ι` acting on each coordinate separately, such as multiplication of
-the coordinates by scalars of norm one, does not change the diagonal of its projector. -/
+/-- The projector diagonal is invariant under the diagonal unitary group: moving {lean}`U` by a
+linear isometry of {lean}`EuclideanSpace 𝕜 ι` acting on each coordinate separately, such as
+multiplication of the coordinates by scalars of norm one, does not change the diagonal of its
+projector. -/
 theorem projectorDiagonal_map_piLpCongrRight (e : ι → 𝕜 ≃ₗᵢ[𝕜] 𝕜) :
     (U.map ((LinearIsometryEquiv.piLpCongrRight 2 e :
       EuclideanSpace 𝕜 ι ≃ₗᵢ[𝕜] EuclideanSpace 𝕜 ι).toLinearEquiv :
@@ -211,8 +222,8 @@ theorem projectorDiagonal_map_piLpCongrRight (e : ι → 𝕜 ≃ₗᵢ[𝕜] �
   rw [hsymm, map_smul, norm_smul, LinearIsometryEquiv.norm_map, norm_one, one_mul]
 
 omit [Fintype ι] in
-/-- The coordinate subspace spanned by the basis vectors `eᵢ` with `i ∈ s` has dimension the
-cardinality of `s`. -/
+/-- The coordinate subspace spanned by the basis vectors $`e_i` with $`i \in s` has dimension the
+cardinality of {lean}`s`. -/
 @[simp]
 theorem finrank_span_image_single [Finite ι] (s : Finset ι) :
     finrank 𝕜 (span 𝕜 ((fun i ↦ EuclideanSpace.single i (1 : 𝕜)) '' (s : Set ι))) = s.card := by
@@ -244,17 +255,19 @@ theorem span_image_single_injective [Finite ι] :
 
 /-! ### Subspaces fixed by the diagonal unitary group
 
-The diagonal unitary group of `EuclideanSpace 𝕜 ι` consists of the linear isometries
-`LinearIsometryEquiv.piLpCongrRight 2 e` acting on each coordinate separately, for
-`e : ι → 𝕜 ≃ₗᵢ[𝕜] 𝕜`; for `𝕜 = ℂ` it is the torus `U(1)^ι` of diagonal matrices with entries of
-norm one. Its fixed subspaces are exactly the coordinate subspaces. Already the elements that
-negate a single coordinate detect this: if `u ∈ U` has `uᵢ ≠ 0` and `U` is stable under negating
-the `i`-th coordinate, then `U` contains the difference `2 uᵢ eᵢ`, hence `eᵢ`. An element acts
-trivially on all subspaces when it is a scalar, and only then: the line spanned by `eᵢ + eⱼ`
-is fixed exactly when the `i`-th and `j`-th entries agree. -/
+The diagonal unitary group of {forward_lean}`EuclideanSpace 𝕜 ι` consists of the linear isometries
+{name}`LinearIsometryEquiv.piLpCongrRight` applied to $`2` and $`e` acting on each coordinate
+separately, for $`e` a family, indexed by $`\iota`, of $`\mathbb{k}`-linear isometric equivalences
+of $`\mathbb{k}` with itself; for $`\mathbb{k} = \mathbb{C}` it is the torus $`U(1)^{\iota}` of
+diagonal matrices with entries of norm one. Its fixed subspaces are exactly the coordinate
+subspaces. Already the elements that negate a single coordinate detect this: if $`u \in U` has
+$`u_i \ne 0` and $`U` is stable under negating the $`i`-th coordinate, then $`U` contains the
+difference $`2 u_i e_i`, hence $`e_i`. An element acts trivially on all subspaces when it is a
+scalar, and only then: the line spanned by $`e_i + e_j` is fixed exactly when the $`i`-th and
+$`j`-th entries agree. -/
 
-/-- If `U` is stable under the diagonal unitary group and `u ∈ U` has a nonzero `i`-th coordinate,
-then `eᵢ ∈ U`. -/
+/-- If {lean}`U` is stable under the diagonal unitary group and $`u \in U` has a nonzero
+{lean}`i`-th coordinate, then $`e_i \in U`. -/
 theorem single_mem_of_forall_map_piLpCongrRight_le
     (h : ∀ e : ι → 𝕜 ≃ₗᵢ[𝕜] 𝕜, U.map ((LinearIsometryEquiv.piLpCongrRight 2 e :
       EuclideanSpace 𝕜 ι ≃ₗᵢ[𝕜] EuclideanSpace 𝕜 ι).toLinearEquiv :
@@ -312,8 +325,8 @@ theorem map_piLpCongrRight_span_image_single (e : ι → 𝕜 ≃ₗᵢ[𝕜] �
     LinearIsometryEquiv.coe_toLinearEquiv, hsingle]
   exact smul_mem _ _ (subset_span ⟨i, hi, rfl⟩)
 
-/-- **Fixed subspaces of the diagonal unitary group.** A subspace of `EuclideanSpace 𝕜 ι` is fixed
-by every diagonal unitary exactly when it is a coordinate subspace. -/
+/-- *Fixed subspaces of the diagonal unitary group.* A subspace of {lean}`EuclideanSpace 𝕜 ι` is
+fixed by every diagonal unitary exactly when it is a coordinate subspace. -/
 theorem forall_map_piLpCongrRight_eq_iff :
     (∀ e : ι → 𝕜 ≃ₗᵢ[𝕜] 𝕜, U.map ((LinearIsometryEquiv.piLpCongrRight 2 e :
       EuclideanSpace 𝕜 ι ≃ₗᵢ[𝕜] EuclideanSpace 𝕜 ι).toLinearEquiv :
@@ -340,8 +353,8 @@ theorem map_piLpCongrRight_of_forall_eq {e : ι → 𝕜 ≃ₗᵢ[𝕜] 𝕜} (
       simp [he j k, hk (u j), mul_comm]
     simpa [hu'] using U.smul_mem (e k 1) hu
 
-/-- If a diagonal unitary fixes the line spanned by `eᵢ + eⱼ`, then its `i`-th and `j`-th entries
-agree. For `i = j` there is nothing to prove. -/
+/-- If a diagonal unitary fixes the line spanned by $`e_i + e_j`, then its {lean}`i`-th and
+{lean}`j`-th entries agree. For $`i = j` there is nothing to prove. -/
 theorem eq_of_map_piLpCongrRight_span_singleton_le {e : ι → 𝕜 ≃ₗᵢ[𝕜] 𝕜} {i j : ι}
     (h : (span 𝕜 {EuclideanSpace.single i (1 : 𝕜) + EuclideanSpace.single j 1}).map
         ((LinearIsometryEquiv.piLpCongrRight 2 e :

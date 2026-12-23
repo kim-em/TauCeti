@@ -6,27 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projecting the second block of a basis to an orthogonal complement
 
-Let `b` be a basis of an inner product space `E` indexed by `ι ⊕ κ` whose first block
-`b ∘ Sum.inl` spans a subspace `W` admitting an orthogonal projection. The orthogonal projection
-to `Wᗮ` kills the first block, and its kernel `W` meets the span of the second block trivially, so
-the projections to `Wᗮ` of the second block form a basis of `Wᗮ`
-(`Module.Basis.orthogonalProjectionInr`).
+Let $`b` be a basis of an inner product space $`E` indexed by $`\iota \oplus \kappa` whose first
+block {forward_lean}`b ∘ Sum.inl` spans a subspace $`W` admitting an orthogonal projection. The
+orthogonal projection to $`W^\perp` kills the first block, and its kernel $`W` meets the span of the
+second block trivially, so the projections to $`W^\perp` of the second block form a basis of
+$`W^\perp` ({forward}`Module.Basis.orthogonalProjectionInr`).
 
-For a lattice basis whose first block is a basis of the intersection of the lattice with `W`, this
-basis spans the projection of the lattice to `Wᗮ`, and it computes the covolume of that projection.
+For a lattice basis whose first block is a basis of the intersection of the lattice with $`W`, this
+basis spans the projection of the lattice to $`W^\perp`, and it computes the covolume of that
+projection.
 
 ## Main definitions
 
-* `Module.Basis.orthogonalProjectionInr`: the basis `j ↦ Wᗮ.orthogonalProjectionOnto (b (inr j))`
-  of `Wᗮ`, for a basis `b` of `E` indexed by `ι ⊕ κ` whose first block spans `W`.
+* {forward}`Module.Basis.orthogonalProjectionInr`: the basis
+  $`j \mapsto \operatorname{orthogonalProjectionOnto}_{W^\perp}(b(\operatorname{inr}(j)))` of
+  $`W^\perp`, for a basis $`b` of $`E` indexed by $`\iota \oplus \kappa` whose first block spans
+  $`W`.
 
 ## References
 
-* T. Horesh and Y. Karasik, *Equidistribution of primitive lattices in ℝⁿ*, Q. J. Math. 74
+* T. Horesh and Y. Karasik, _Equidistribution of primitive lattices in ℝⁿ_, Q. J. Math. 74
   (2023), 1253–1294, Proposition B.4, p. 1290.
 -/
 
@@ -39,8 +45,8 @@ namespace Module.Basis
 variable {𝕜 E ι κ : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   {W : Submodule 𝕜 E} [W.HasOrthogonalProjection]
 
-/-- If the first block of a basis spans `W`, the projections to `Wᗮ` of the second block are
-linearly independent. -/
+/-- If the first block of a basis spans {lean}`W`, the projections to {lean}`Wᗮ` of the second block
+are linearly independent. -/
 theorem linearIndependent_orthogonalProjectionOnto_inr (b : Basis (ι ⊕ κ) 𝕜 E)
     (hW : span 𝕜 (Set.range (b ∘ Sum.inl)) = W) :
     LinearIndependent 𝕜 fun j ↦ Wᗮ.orthogonalProjectionOnto (b (.inr j)) := by
@@ -51,8 +57,8 @@ theorem linearIndependent_orthogonalProjectionOnto_inr (b : Basis (ι ⊕ κ) �
   rw [hker, ← hW]
   exact hdisj.symm
 
-/-- If the first block of a basis spans `W`, the projections to `Wᗮ` of the second block span
-`Wᗮ`. -/
+/-- If the first block of a basis spans {lean}`W`, the projections to {lean}`Wᗮ` of the second block
+span {lean}`Wᗮ`. -/
 theorem span_orthogonalProjectionOnto_inr (b : Basis (ι ⊕ κ) 𝕜 E)
     (hW : span 𝕜 (Set.range (b ∘ Sum.inl)) = W) :
     span 𝕜 (Set.range fun j ↦ Wᗮ.orthogonalProjectionOnto (b (.inr j))) = ⊤ := by
@@ -70,8 +76,9 @@ theorem span_orthogonalProjectionOnto_inr (b : Basis (ι ⊕ κ) 𝕜 E)
     exact zero_mem _
   · exact subset_span ⟨j, rfl⟩
 
-/-- The basis of `Wᗮ` formed by the orthogonal projections of the second block of a basis `b` of
-`E` indexed by `ι ⊕ κ`, when the first block of `b` spans `W`. -/
+/-- The basis of {lean}`Wᗮ` formed by the orthogonal projections of the second block of a basis
+{lean}`b` of {lean}`E` indexed by $`\iota \oplus \kappa`, when the first block of {lean}`b` spans
+{lean}`W`. -/
 noncomputable def orthogonalProjectionInr (b : Basis (ι ⊕ κ) 𝕜 E)
     (hW : span 𝕜 (Set.range (b ∘ Sum.inl)) = W) : Basis κ 𝕜 Wᗮ :=
   .mk (b.linearIndependent_orthogonalProjectionOnto_inr hW)

@@ -7,87 +7,98 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.GraphSpace
 public import TauCeti.Analysis.InnerProductSpace.TensorProduct.HilbertBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graph spaces of amplified operators on completed tensor products
 
-Let `A : E →ₗ.[𝕜] E'` be a partial linear map between inner product spaces, with graph space
-`G_A = {(x, A x)}` carrying the graph inner product (`LinearPMap.graphSpace`), and let `F` be a
-third inner product space. The completed Hilbert tensor product `G_A ⊗̂ F` maps to `E ⊗̂ F` and to
-`E' ⊗̂ F` by the amplifications `A_fst ⊗ 1` and `A_snd ⊗ 1` of the two graph projections
-`A_fst = LinearPMap.graphFst` and `A_snd = LinearPMap.graphSnd`, and
+Let $`A : E \to E'` be a partial linear map between inner product spaces, with graph space
+$`G_A = \{(x, A(x))\}` carrying the graph inner product ({name}`LinearPMap.graphSpace`), and let
+$`F` be a third inner product space. The completed Hilbert tensor product $`G_A \hat{\otimes} F`
+maps to $`E \hat{\otimes} F` and to $`E' \hat{\otimes} F` by the amplifications
+$`A_{\mathrm{fst}} \otimes 1` and $`A_{\mathrm{snd}} \otimes 1` of the two graph projections
+$`A_{\mathrm{fst}}` = {name}`LinearPMap.graphFst` and $`A_{\mathrm{snd}}` =
+{name}`LinearPMap.graphSnd`, and
 
-`‖(A_fst ⊗ 1) w‖² + ‖(A_snd ⊗ 1) w‖² = ‖w‖²`
+$`\|(A_{\mathrm{fst}} \otimes 1)(w)\|^2 + \|(A_{\mathrm{snd}} \otimes 1)(w)\|^2 = \|w\|^2`
 
-(`LinearPMap.norm_rTensorCompletion_graphFst_sq_add_norm_rTensorCompletion_graphSnd_sq`), since
-the graph inner product is the sum of the inner products of the two coordinates. The same holds for
-the amplifications `1 ⊗ B_fst` and `1 ⊗ B_snd` on `F ⊗̂ G_B`.
+({forward}`LinearPMap.norm_rTensorCompletion_graphFst_sq_add_norm_rTensorCompletion_graphSnd_sq`),
+since the graph inner product is the sum of the inner products of the two coordinates. The same
+holds for the amplifications $`1 \otimes B_{\mathrm{fst}}` and $`1 \otimes B_{\mathrm{snd}}` on
+$`F \hat{\otimes} G_B`.
 
-Let `A = b.diagonalPMap d` be a diagonal operator in a Hilbert basis `b` of `E`, for instance a
-self-adjoint operator with a Hilbert basis of eigenvectors (`IsSelfAdjoint.eq_diagonalPMap`), and
-let `c` be a Hilbert basis of `F`. Write `A ⊗ 1` for the diagonal operator with coefficients `d i`
-in the product basis `b i ⊗ c j` (`HilbertBasis.tensorProduct`); it sends `x ⊗ y` to `A x ⊗ y`.
-This file shows that `G_A ⊗̂ F` *is* the graph space of `A ⊗ 1`: the pair
-`((A_fst ⊗ 1) w, (A_snd ⊗ 1) w)` lies in the graph of `A ⊗ 1` for every `w` in `G_A ⊗̂ F`
-(`HilbertBasis.rTensorCompletion_graphFst_graphSnd_mem_graph_diagonalPMap_tensorProduct`), and
-`A_fst ⊗ 1` maps `G_A ⊗̂ F` onto the domain of `A ⊗ 1`
-(`HilbertBasis.mem_range_rTensorCompletion_graphFst_iff`). In coordinates,
+Let $`A` (that is, {name}`HilbertBasis.diagonalPMap` of $`b` and $`d`) be a diagonal operator in a
+Hilbert basis $`b` of $`E`, for instance a self-adjoint operator with a Hilbert basis of
+eigenvectors ({name}`IsSelfAdjoint.eq_diagonalPMap`), and let $`c` be a Hilbert basis of $`F`. Write
+$`A \otimes 1` for the diagonal operator with coefficients $`d(i)` in the product basis
+$`b i \otimes c j` ({name}`HilbertBasis.tensorProduct`); it sends $`x \otimes y` to
+$`A x \otimes y`. This file shows that $`G_A \hat{\otimes} F` _is_ the graph space of
+$`A \otimes 1`: the pair $`((A_{\mathrm{fst}} \otimes 1)(w), (A_{\mathrm{snd}} \otimes 1)(w))` lies
+in the graph of $`A \otimes 1` for every $`w` in $`G_A \hat{\otimes} F`
+({forward}`HilbertBasis.rTensorCompletion_graphFst_graphSnd_mem_graph_diagonalPMap_tensorProduct`),
+and $`A_{\mathrm{fst}} \otimes 1` maps $`G_A \hat{\otimes} F` onto the domain of $`A \otimes 1`
+({forward}`HilbertBasis.mem_range_rTensorCompletion_graphFst_iff`). In coordinates,
 
-`u ∈ range (A_fst ⊗ 1) ↔ ∑ (1 + ‖d i‖²) ‖⟪b i ⊗ c j, u⟫‖² < ∞`,
+$`u \in \operatorname{range}(A_{\mathrm{fst}} \otimes 1) \iff \sum (1 + \|d(i)\|^2) \|\langle b(i) \otimes c(j), u\rangle\|^2 < \infty`,
 
-and this sum is the squared norm of the preimage of `u`
-(`HilbertBasis.hasSum_mul_norm_inner_sq_rTensorCompletion_graphFst`). The mirror statements
-describe `1 ⊗ B` on `E ⊗̂ F` for a diagonal operator `B = c.diagonalPMap e` on `F`, through
-`E ⊗̂ G_B` (`HilbertBasis.mem_range_lTensorCompletion_graphFst_iff`).
+and this sum is the squared norm of the preimage of $`u`
+({forward}`HilbertBasis.hasSum_mul_norm_inner_sq_rTensorCompletion_graphFst`). The mirror statements
+describe $`1 \otimes B` on $`E \hat{\otimes} F` for a diagonal operator $`B` (that is,
+{name}`HilbertBasis.diagonalPMap` of $`c` and $`e`) on $`F`, through $`E \hat{\otimes} G_B`
+({forward}`HilbertBasis.mem_range_lTensorCompletion_graphFst_iff`).
 
 Intersecting the two gives the domain of a product operator such as
-`D = D_P ⊗ 1 + Γ ⊗ D_Q`, whose squared norm is `∑ (‖λ i‖² + ‖μ j‖²) ‖⟪b i ⊗ c j, u⟫‖²`:
+$`D = D_P \otimes 1 + \Gamma \otimes D_Q`, whose squared norm is
+$`\sum (\|\lambda(i)\|^2 + \|\mu(j)\|^2) \|\langle b(i) \otimes c(j), u\rangle\|^2`:
 
-`u ∈ range (A_fst ⊗ 1) ∩ range (1 ⊗ B_fst) ↔ ∑ (‖d i‖² + ‖e j‖²) ‖⟪b i ⊗ c j, u⟫‖² < ∞`
+$`u \in \operatorname{range}(A_{\mathrm{fst}} \otimes 1) \cap \operatorname{range}(1 \otimes B_{\mathrm{fst}}) \iff \sum (\|d(i)\|^2 + \|e(j)\|^2) \|\langle b(i) \otimes c(j), u\rangle\|^2 < \infty`
 
-(`HilbertBasis.mem_range_rTensorCompletion_graphFst_and_mem_range_lTensorCompletion_graphFst_iff`).
-When `A` and `B` are self-adjoint first-order elliptic operators on closed manifolds `X` and `Y`,
-whose graph spaces are the Sobolev spaces `H¹(X)` and `H¹(Y)` up to equivalent norms, the left side
-is `(H¹(X) ⊗̂ L²(Y)) ∩ (L²(X) ⊗̂ H¹(Y))`, the Sobolev space `H¹` of the product written through the
-two factors. The real scalar case of this
-picture, for the Laplacian of a product of Riemannian manifolds, is
-`TauCeti.Manifold.SobolevH1.mem_range_toLp_prod_iff`.
+({forward}`HilbertBasis.mem_range_rTensorCompletion_graphFst_and_mem_range_lTensorCompletion_graphFst_iff`).
+When $`A` and $`B` are self-adjoint first-order elliptic operators on closed manifolds $`X` and
+$`Y`, whose graph spaces are the Sobolev spaces $`H^1(X)` and $`H^1(Y)` up to equivalent norms, the
+left side is $`(H^1(X) \hat{\otimes} L^2(Y)) \cap (L^2(X) \hat{\otimes} H^1(Y))`, the Sobolev space
+$`H^1` of the product written through the two factors. The real scalar case of this picture, for the
+Laplacian of a product of Riemannian manifolds, is
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Prod.Sobolev")}`TauCeti.Manifold.SobolevH1.mem_range_toLp_prod_iff`.
 
-The surjectivity onto the domain of `A ⊗ 1` comes from a closed range: the map
-`w ↦ ((A_fst ⊗ 1) w, (A_snd ⊗ 1) w)` is bounded below by the norm identity, so its range is closed,
-and it contains every pair `(b i ⊗ c j, d i • (b i ⊗ c j))`, the image of `(b i, d i • b i) ⊗ c j`.
-The pair `(u, (A ⊗ 1) u)` is the sum of these pairs weighted by the coordinates of `u`.
+The surjectivity onto the domain of $`A \otimes 1` comes from a closed range: the map
+$`w \mapsto ((A_{\mathrm{fst}} \otimes 1)(w), (A_{\mathrm{snd}} \otimes 1)(w))` is bounded below by
+the norm identity, so its range is closed, and it contains every pair
+$`(b i \otimes c j, d i \cdot (b i \otimes c j))`, the image of $`(b i, d i \cdot b i) \otimes c j`.
+The pair $`(u, (A \otimes 1) u)` is the sum of these pairs weighted by the coordinates of $`u`.
 
 ## Main results
 
-* `ContinuousLinearMap.inner_rTensorCompletion_add_inner_rTensorCompletion`,
-  `ContinuousLinearMap.inner_lTensorCompletion_add_inner_lTensorCompletion` and the norm forms
-  `ContinuousLinearMap.norm_rTensorCompletion_sq_add_norm_rTensorCompletion_sq`,
-  `ContinuousLinearMap.norm_lTensorCompletion_sq_add_norm_lTensorCompletion_sq`: amplifying a
-  jointly isometric pair of maps `P`, `Q` gives a jointly isometric pair.
-* `LinearPMap.inner_rTensorCompletion_graphFst_add_inner_rTensorCompletion_graphSnd`,
-  `LinearPMap.norm_rTensorCompletion_graphFst_sq_add_norm_rTensorCompletion_graphSnd_sq`: the
-  graph inner product and norm on `G_A ⊗̂ F`, and
-  `LinearPMap.inner_lTensorCompletion_graphFst_add_inner_lTensorCompletion_graphSnd`,
-  `LinearPMap.norm_lTensorCompletion_graphFst_sq_add_norm_lTensorCompletion_graphSnd_sq` on
-  `F ⊗̂ G_A`.
-* `HilbertBasis.rTensorCompletion_graphFst_graphSnd_mem_graph_diagonalPMap_tensorProduct`,
-  `HilbertBasis.mem_range_rTensorCompletion_graphFst_iff`,
-  `HilbertBasis.hasSum_mul_norm_inner_sq_rTensorCompletion_graphFst`: `G_A ⊗̂ F` is the graph
-  space of `A ⊗ 1`, with its norm.
-* `HilbertBasis.lTensorCompletion_graphFst_graphSnd_mem_graph_diagonalPMap_tensorProduct`,
-  `HilbertBasis.mem_range_lTensorCompletion_graphFst_iff`,
-  `HilbertBasis.hasSum_mul_norm_inner_sq_lTensorCompletion_graphFst`: `E ⊗̂ G_B` is the graph
-  space of `1 ⊗ B`, with its norm.
-* `HilbertBasis.mem_range_rTensorCompletion_graphFst_and_mem_range_lTensorCompletion_graphFst_iff`:
+* {forward}`ContinuousLinearMap.inner_rTensorCompletion_add_inner_rTensorCompletion`,
+  {forward}`ContinuousLinearMap.inner_lTensorCompletion_add_inner_lTensorCompletion` and the norm
+  forms {forward}`ContinuousLinearMap.norm_rTensorCompletion_sq_add_norm_rTensorCompletion_sq`,
+  {forward}`ContinuousLinearMap.norm_lTensorCompletion_sq_add_norm_lTensorCompletion_sq`: amplifying
+  a jointly isometric pair of maps $`P`, $`Q` gives a jointly isometric pair.
+* {forward}`LinearPMap.inner_rTensorCompletion_graphFst_add_inner_rTensorCompletion_graphSnd`,
+  {forward}`LinearPMap.norm_rTensorCompletion_graphFst_sq_add_norm_rTensorCompletion_graphSnd_sq`:
+  the graph inner product and norm on $`G_A \hat{\otimes} F`, and
+  {forward}`LinearPMap.inner_lTensorCompletion_graphFst_add_inner_lTensorCompletion_graphSnd`,
+  {forward}`LinearPMap.norm_lTensorCompletion_graphFst_sq_add_norm_lTensorCompletion_graphSnd_sq` on
+  $`F \hat{\otimes} G_A`.
+* {forward}`HilbertBasis.rTensorCompletion_graphFst_graphSnd_mem_graph_diagonalPMap_tensorProduct`,
+  {forward}`HilbertBasis.mem_range_rTensorCompletion_graphFst_iff`,
+  {forward}`HilbertBasis.hasSum_mul_norm_inner_sq_rTensorCompletion_graphFst`:
+  $`G_A \hat{\otimes} F` is the graph space of $`A \otimes 1`, with its norm.
+* {forward}`HilbertBasis.lTensorCompletion_graphFst_graphSnd_mem_graph_diagonalPMap_tensorProduct`,
+  {forward}`HilbertBasis.mem_range_lTensorCompletion_graphFst_iff`,
+  {forward}`HilbertBasis.hasSum_mul_norm_inner_sq_lTensorCompletion_graphFst`:
+  $`E \hat{\otimes} G_B` is the graph space of $`1 \otimes B`, with its norm.
+* {forward}`HilbertBasis.mem_range_rTensorCompletion_graphFst_and_mem_range_lTensorCompletion_graphFst_iff`:
   the intersection of the two ranges.
 
 ## References
 
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*, Academic
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_, Academic
   Press, 1980, §II.4 (tensor products of Hilbert spaces) and §VIII.10 (tensor products of
   unbounded operators, defined on tensor products of their domains).
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   §9, for the product of two elliptic operators.
 -/
 
@@ -104,16 +115,16 @@ variable {ι κ 𝕜 E E' F G : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [Inn
 
 /-! ### Jointly isometric pairs of maps
 
-The arguments run over an abstract inner product space `G` with maps `P : G → E` and `Q : G → E'`
-such that `g ↦ (P g, Q g)` preserves inner products; the graph space with its two projections is
-the case of interest. -/
+The arguments run over an abstract inner product space $`G` with maps $`P : G \to E` and
+$`Q : G \to E'` such that $`g \mapsto (P g, Q g)` preserves inner products; the graph space with its
+two projections is the case of interest. -/
 
 namespace ContinuousLinearMap
 
 variable {P : G →L[𝕜] E} {Q : G →L[𝕜] E'}
 
-/-- If `⟪P g, P g'⟫ + ⟪Q g, Q g'⟫ = ⟪g, g'⟫`, the same holds for the amplifications `P ⊗ 1` and
-`Q ⊗ 1` on `G ⊗̂ F`. -/
+/-- If {lean}`∀ g g', ⟪P g, P g'⟫_𝕜 + ⟪Q g, Q g'⟫_𝕜 = ⟪g, g'⟫_𝕜`, the same holds for the
+amplifications $`P \otimes 1` and $`Q \otimes 1` on $`G \hat{\otimes} F`. -/
 theorem inner_rTensorCompletion_add_inner_rTensorCompletion
     (hPQ : ∀ g g', ⟪P g, P g'⟫_𝕜 + ⟪Q g, Q g'⟫_𝕜 = ⟪g, g'⟫_𝕜) (w w' : Completion (G ⊗[𝕜] F)) :
     ⟪P.rTensorCompletion F w, P.rTensorCompletion F w'⟫_𝕜 +
@@ -142,15 +153,16 @@ theorem inner_rTensorCompletion_add_inner_rTensorCompletion
       exact inner_conj_symm w _
   simpa using congr($h w')
 
-/-- If `⟪P g, P g'⟫ + ⟪Q g, Q g'⟫ = ⟪g, g'⟫`, then `‖(P ⊗ 1) w‖² + ‖(Q ⊗ 1) w‖² = ‖w‖²`. -/
+/-- If {lean}`∀ g g', ⟪P g, P g'⟫_𝕜 + ⟪Q g, Q g'⟫_𝕜 = ⟪g, g'⟫_𝕜`, then
+$`\|(P \otimes 1)(w)\|^2 + \|(Q \otimes 1)(w)\|^2 = \|w\|^2`. -/
 theorem norm_rTensorCompletion_sq_add_norm_rTensorCompletion_sq
     (hPQ : ∀ g g', ⟪P g, P g'⟫_𝕜 + ⟪Q g, Q g'⟫_𝕜 = ⟪g, g'⟫_𝕜) (w : Completion (G ⊗[𝕜] F)) :
     ‖P.rTensorCompletion F w‖ ^ 2 + ‖Q.rTensorCompletion F w‖ ^ 2 = ‖w‖ ^ 2 := by
   simp only [← inner_self_eq_norm_sq (𝕜 := 𝕜), ← _root_.map_add,
     inner_rTensorCompletion_add_inner_rTensorCompletion hPQ]
 
-/-- If `⟪P g, P g'⟫ + ⟪Q g, Q g'⟫ = ⟪g, g'⟫`, the same holds for the amplifications `1 ⊗ P` and
-`1 ⊗ Q` on `F ⊗̂ G`. -/
+/-- If {lean}`∀ g g', ⟪P g, P g'⟫_𝕜 + ⟪Q g, Q g'⟫_𝕜 = ⟪g, g'⟫_𝕜`, the same holds for the
+amplifications $`1 \otimes P` and $`1 \otimes Q` on $`F \hat{\otimes} G`. -/
 theorem inner_lTensorCompletion_add_inner_lTensorCompletion
     (hPQ : ∀ g g', ⟪P g, P g'⟫_𝕜 + ⟪Q g, Q g'⟫_𝕜 = ⟪g, g'⟫_𝕜) (w w' : Completion (F ⊗[𝕜] G)) :
     ⟪P.lTensorCompletion F w, P.lTensorCompletion F w'⟫_𝕜 +
@@ -161,7 +173,8 @@ theorem inner_lTensorCompletion_add_inner_lTensorCompletion
   simpa only [rTensorCompletion_commIsometry_completion, LinearIsometryEquiv.inner_map_map]
     using h
 
-/-- If `⟪P g, P g'⟫ + ⟪Q g, Q g'⟫ = ⟪g, g'⟫`, then `‖(1 ⊗ P) w‖² + ‖(1 ⊗ Q) w‖² = ‖w‖²`. -/
+/-- If {lean}`∀ g g', ⟪P g, P g'⟫_𝕜 + ⟪Q g, Q g'⟫_𝕜 = ⟪g, g'⟫_𝕜`, then
+$`\|(1 \otimes P)(w)\|^2 + \|(1 \otimes Q)(w)\|^2 = \|w\|^2`. -/
 theorem norm_lTensorCompletion_sq_add_norm_lTensorCompletion_sq
     (hPQ : ∀ g g', ⟪P g, P g'⟫_𝕜 + ⟪Q g, Q g'⟫_𝕜 = ⟪g, g'⟫_𝕜) (w : Completion (F ⊗[𝕜] G)) :
     ‖P.lTensorCompletion F w‖ ^ 2 + ‖Q.lTensorCompletion F w‖ ^ 2 = ‖w‖ ^ 2 := by
@@ -176,33 +189,35 @@ namespace LinearPMap
 
 variable (A : E →ₗ.[𝕜] E')
 
-/-- **The graph inner product on `G_A ⊗̂ F`.** The inner product of the completed tensor product of
-the graph space of `A` with `F` is the sum of the inner products of the images under the
-amplifications of the two graph projections. -/
+/-- *The graph inner product on $`G_A \hat{\otimes} F`.* The inner product of the completed tensor
+product of the graph space of {lean}`A` with {lean}`F` is the sum of the inner products of the
+images under the amplifications of the two graph projections. -/
 theorem inner_rTensorCompletion_graphFst_add_inner_rTensorCompletion_graphSnd
     (w w' : Completion (A.graphSpace ⊗[𝕜] F)) :
     ⟪A.graphFst.rTensorCompletion F w, A.graphFst.rTensorCompletion F w'⟫_𝕜 +
       ⟪A.graphSnd.rTensorCompletion F w, A.graphSnd.rTensorCompletion F w'⟫_𝕜 = ⟪w, w'⟫_𝕜 :=
   inner_rTensorCompletion_add_inner_rTensorCompletion A.inner_graphFst_add_inner_graphSnd w w'
 
-/-- **The graph norm on `G_A ⊗̂ F`.** `‖(A_fst ⊗ 1) w‖² + ‖(A_snd ⊗ 1) w‖² = ‖w‖²` for every `w` in
-the completed tensor product of the graph space of `A` with `F`. -/
+/-- *The graph norm on $`G_A \hat{\otimes} F`.*
+$`\|(A_{\mathrm{fst}} \otimes 1)(w)\|^2 + \|(A_{\mathrm{snd}} \otimes 1)(w)\|^2 = \|w\|^2` for every
+{lean}`w` in the completed tensor product of the graph space of {lean}`A` with {lean}`F`. -/
 theorem norm_rTensorCompletion_graphFst_sq_add_norm_rTensorCompletion_graphSnd_sq
     (w : Completion (A.graphSpace ⊗[𝕜] F)) :
     ‖A.graphFst.rTensorCompletion F w‖ ^ 2 + ‖A.graphSnd.rTensorCompletion F w‖ ^ 2 = ‖w‖ ^ 2 :=
   norm_rTensorCompletion_sq_add_norm_rTensorCompletion_sq A.inner_graphFst_add_inner_graphSnd w
 
-/-- **The graph inner product on `F ⊗̂ G_A`.** The inner product of the completed tensor product of
-`F` with the graph space of `A` is the sum of the inner products of the images under the
-amplifications of the two graph projections. -/
+/-- *The graph inner product on $`F \hat{\otimes} G_A`.* The inner product of the completed tensor
+product of {lean}`F` with the graph space of {lean}`A` is the sum of the inner products of the
+images under the amplifications of the two graph projections. -/
 theorem inner_lTensorCompletion_graphFst_add_inner_lTensorCompletion_graphSnd
     (w w' : Completion (F ⊗[𝕜] A.graphSpace)) :
     ⟪A.graphFst.lTensorCompletion F w, A.graphFst.lTensorCompletion F w'⟫_𝕜 +
       ⟪A.graphSnd.lTensorCompletion F w, A.graphSnd.lTensorCompletion F w'⟫_𝕜 = ⟪w, w'⟫_𝕜 :=
   inner_lTensorCompletion_add_inner_lTensorCompletion A.inner_graphFst_add_inner_graphSnd w w'
 
-/-- **The graph norm on `F ⊗̂ G_A`.** `‖(1 ⊗ A_fst) w‖² + ‖(1 ⊗ A_snd) w‖² = ‖w‖²` for every `w` in
-the completed tensor product of `F` with the graph space of `A`. -/
+/-- *The graph norm on $`F \hat{\otimes} G_A`.*
+$`\|(1 \otimes A_{\mathrm{fst}})(w)\|^2 + \|(1 \otimes A_{\mathrm{snd}})(w)\|^2 = \|w\|^2` for every
+{lean}`w` in the completed tensor product of {lean}`F` with the graph space of {lean}`A`. -/
 theorem norm_lTensorCompletion_graphFst_sq_add_norm_lTensorCompletion_graphSnd_sq
     (w : Completion (F ⊗[𝕜] A.graphSpace)) :
     ‖A.graphFst.lTensorCompletion F w‖ ^ 2 + ‖A.graphSnd.lTensorCompletion F w‖ ^ 2 = ‖w‖ ^ 2 :=
@@ -214,11 +229,11 @@ namespace HilbertBasis
 
 /-! ### Diagonal operators -/
 
-/-- **The domain of a diagonal operator as a range.** Let `T, S : X → H` be bounded operators from
-a complete space with `‖T w‖² + ‖S w‖² = ‖w‖²`, such that `(T w, S w)` lies in the graph of the
-diagonal operator `β.diagonalPMap m` for every `w`, and such that every eigenpair
-`(β p, m p • β p)` is of the form `(T g, S g)`. Then the range of `T` is the domain of
-`β.diagonalPMap m`. -/
+/-- *The domain of a diagonal operator as a range.* Let $`T, S : X \to H` be bounded operators from
+a complete space with $`\|T(w)\|^2 + \|S(w)\|^2 = \|w\|^2`, such that $`(T(w), S(w))` lies in the
+graph of the diagonal operator {lean}`β.diagonalPMap m` for every $`w`, and such that every
+eigenpair $`(\beta p, m p \cdot \beta p)` is of the form $`(T(g), S(g))`. Then the range of
+{lean}`T` is the domain of {lean}`β.diagonalPMap m`. -/
 private theorem mem_range_iff_mem_diagonalPMap_domain {ι' X H : Type*} [NormedAddCommGroup X]
     [NormedSpace 𝕜 X] [CompleteSpace X] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
     (β : HilbertBasis ι' 𝕜 H) (m : ι' → 𝕜) (T S : X →L[𝕜] H)
@@ -254,8 +269,9 @@ private theorem mem_range_iff_mem_diagonalPMap_domain {ι' X H : Type*} [NormedA
   obtain ⟨w, hw⟩ := hmem
   exact ⟨w, congrArg Prod.fst hw⟩
 
-/-- **Norms through a diagonal operator.** If `‖T w‖² + ‖S w‖² = ‖w‖²` and the coordinates of
-`S w` are those of `T w` multiplied by `m`, then `‖w‖² = ∑ (1 + ‖m p‖²) ‖⟪β p, T w⟫‖²`. -/
+/-- *Norms through a diagonal operator.* If $`\|T(w)\|^2 + \|S(w)\|^2 = \|w\|^2` and the coordinates
+of {lean}`S w` are those of {lean}`T w` multiplied by {lean}`m`, then
+$`\|w\|^2 = \sum (1 + \|m(p)\|^2) \|\langle \beta(p), T(w)\rangle\|^2`. -/
 private theorem hasSum_mul_norm_inner_sq_of_inner {ι' X H : Type*} [NormedAddCommGroup X]
     [NormedSpace 𝕜 X] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
     (β : HilbertBasis ι' 𝕜 H) (m : ι' → 𝕜) {T S : X →L[𝕜] H} {w : X}
@@ -278,20 +294,22 @@ private theorem inner_graphSnd_diagonalPMap (d : ι → 𝕜) (z : (b.diagonalPM
   rw [graphFst_apply, graphSnd_apply]
   exact (b.mem_graph_diagonalPMap_iff d).1 ((mem_graphSpace_iff _).1 z.property) i
 
-/-- Every eigenpair `(b i, d i • b i)` of a diagonal operator is a vector of its graph space. -/
+/-- Every eigenpair {lean}`(b i, d i • b i)` of a diagonal operator is a vector of its graph space.
+-/
 private theorem exists_graphFst_eq_and_graphSnd_eq (d : ι → 𝕜) (i : ι) :
     ∃ z, (b.diagonalPMap d).graphFst z = b i ∧ (b.diagonalPMap d).graphSnd z = d i • b i :=
   ⟨(b.diagonalPMap d).toGraphSpace ⟨b i, b.self_mem_diagonalPMap_domain d i⟩,
     graphFst_toGraphSpace _ _, by rw [graphSnd_toGraphSpace, diagonalPMap_apply_self]⟩
 
-/-! ### The amplification `A ⊗ 1` -/
+/-! ### The amplification $`A \otimes 1` -/
 
 section rTensor
 
 variable (d : ι → 𝕜) {P Q : G →L[𝕜] E}
 
-/-- If the coordinates of `Q g` are those of `P g` multiplied by `d`, then the coordinates of
-`(Q ⊗ 1) w` in the product basis are those of `(P ⊗ 1) w` multiplied by `d`. -/
+/-- If the coordinates of $`Q(g)` are those of $`P(g)` multiplied by {lean}`d`, then the coordinates
+of $`(Q \otimes 1) w` in the product basis are those of $`(P \otimes 1) w` multiplied by {lean}`d`.
+-/
 private theorem inner_tensorProduct_rTensorCompletion_of_inner
     (hQ : ∀ g i, ⟪b i, Q g⟫_𝕜 = d i * ⟪b i, P g⟫_𝕜) (w : Completion (G ⊗[𝕜] F)) (p : ι × κ) :
     ⟪b.tensorProduct c p, Q.rTensorCompletion F w⟫_𝕜 =
@@ -304,9 +322,9 @@ private theorem inner_tensorProduct_rTensorCompletion_of_inner
       ring
   simpa using congr($h w)
 
-/-- The range of `P ⊗ 1` is the domain of the amplified diagonal operator, for `P` and `Q` jointly
-isometric, with the coordinates of `Q g` those of `P g` multiplied by `d`, and with every eigenpair
-`(b i, d i • b i)` of the form `(P g, Q g)`. -/
+/-- The range of $`P \otimes 1` is the domain of the amplified diagonal operator, for {lean}`P` and
+{lean}`Q` jointly isometric, with the coordinates of $`Q(g)` those of $`P(g)` multiplied by
+{lean}`d`, and with every eigenpair $`(b i, d i \cdot b i)` of the form $`(P(g), Q(g))`. -/
 private theorem mem_range_rTensorCompletion_iff_of_inner
     (hPQ : ∀ g g', ⟪P g, P g'⟫_𝕜 + ⟪Q g, Q g'⟫_𝕜 = ⟪g, g'⟫_𝕜)
     (hQ : ∀ g i, ⟪b i, Q g⟫_𝕜 = d i * ⟪b i, P g⟫_𝕜)
@@ -322,8 +340,9 @@ private theorem mem_range_rTensorCompletion_iff_of_inner
   · rw [rTensorCompletion_tmul, hPg, tensorProduct_apply']
   · rw [rTensorCompletion_tmul, hQg, ← smul_tmul', Completion.coe_smul, tensorProduct_apply']
 
-/-- If `P` and `Q` are jointly isometric and the coordinates of `Q g` are those of `P g` multiplied
-by `d`, then `‖w‖² = ∑ (1 + ‖d i‖²) ‖⟪b i ⊗ c j, (P ⊗ 1) w⟫‖²`. -/
+/-- If {lean}`P` and {lean}`Q` are jointly isometric and the coordinates of $`Q(g)` are those of
+$`P(g)` multiplied by {lean}`d`, then
+$`\|w\|^2 = \sum (1 + \|d(i)\|^2) \|\langle b(i) \otimes c(j), (P \otimes 1)(w)\rangle\|^2`. -/
 private theorem hasSum_mul_norm_inner_sq_rTensorCompletion_of_inner
     (hPQ : ∀ g g', ⟪P g, P g'⟫_𝕜 + ⟪Q g, Q g'⟫_𝕜 = ⟪g, g'⟫_𝕜)
     (hQ : ∀ g i, ⟪b i, Q g⟫_𝕜 = d i * ⟪b i, P g⟫_𝕜) (w : Completion (G ⊗[𝕜] F)) :
@@ -333,8 +352,9 @@ private theorem hasSum_mul_norm_inner_sq_rTensorCompletion_of_inner
     (norm_rTensorCompletion_sq_add_norm_rTensorCompletion_sq hPQ w)
     (b.inner_tensorProduct_rTensorCompletion_of_inner c d hQ w)
 
-/-- The coordinates of `(A_snd ⊗ 1) w` in the product basis are those of `(A_fst ⊗ 1) w` multiplied
-by the coefficients of the diagonal operator `A = b.diagonalPMap d`. -/
+/-- The coordinates of $`(A_{\mathrm{snd}} \otimes 1)(w)` in the product basis are those of
+$`(A_{\mathrm{fst}} \otimes 1)(w)` multiplied by the coefficients of the diagonal operator $`A`
+(that is, {name}`HilbertBasis.diagonalPMap` of $`b` and $`d`). -/
 @[simp]
 theorem inner_tensorProduct_rTensorCompletion_graphSnd
     (w : Completion ((b.diagonalPMap d).graphSpace ⊗[𝕜] F)) (p : ι × κ) :
@@ -342,9 +362,10 @@ theorem inner_tensorProduct_rTensorCompletion_graphSnd
       d p.1 * ⟪b.tensorProduct c p, (b.diagonalPMap d).graphFst.rTensorCompletion F w⟫_𝕜 :=
   b.inner_tensorProduct_rTensorCompletion_of_inner c d (b.inner_graphSnd_diagonalPMap d) w p
 
-/-- **`G_A ⊗̂ F` lies in the graph of `A ⊗ 1`.** For the diagonal operator `A = b.diagonalPMap d`,
-the pair `((A_fst ⊗ 1) w, (A_snd ⊗ 1) w)` lies in the graph of the diagonal operator with
-coefficients `d i` in the product basis `b i ⊗ c j`. -/
+/-- *$`G_A \hat{\otimes} F` lies in the graph of $`A \otimes 1`.* For the diagonal operator $`A`
+(that is, {name}`HilbertBasis.diagonalPMap` of $`b` and $`d`), the pair
+$`((A_{\mathrm{fst}} \otimes 1)(w), (A_{\mathrm{snd}} \otimes 1)(w))` lies in the graph of the
+diagonal operator with coefficients $`d(i)` in the product basis $`b i \otimes c j`. -/
 theorem rTensorCompletion_graphFst_graphSnd_mem_graph_diagonalPMap_tensorProduct
     (w : Completion ((b.diagonalPMap d).graphSpace ⊗[𝕜] F)) :
     ((b.diagonalPMap d).graphFst.rTensorCompletion F w,
@@ -353,11 +374,12 @@ theorem rTensorCompletion_graphFst_graphSnd_mem_graph_diagonalPMap_tensorProduct
   ((b.tensorProduct c).mem_graph_diagonalPMap_iff _).2
     (b.inner_tensorProduct_rTensorCompletion_graphSnd c d w)
 
-/-- **The domain of `A ⊗ 1` is `G_A ⊗̂ F`.** For the diagonal operator `A = b.diagonalPMap d`, a
-vector of `E ⊗̂ F` is the image of `G_A ⊗̂ F` under the amplification of the inclusion
-`A_fst : G_A → E` if and only if it lies in the domain of the diagonal operator with coefficients
-`d i` in the product basis `b i ⊗ c j`, that is, if and only if
-`∑ (1 + ‖d i‖²) ‖⟪b i ⊗ c j, u⟫‖² < ∞`. -/
+/-- *The domain of $`A \otimes 1` is $`G_A \hat{\otimes} F`.* For the diagonal operator $`A` (that
+is, {name}`HilbertBasis.diagonalPMap` of $`b` and $`d`), a vector of $`E \hat{\otimes} F` is the
+image of $`G_A \hat{\otimes} F` under the amplification of the inclusion
+$`A_{\mathrm{fst}} : G_A \to E` if and only if it lies in the domain of the diagonal operator with
+coefficients $`d(i)` in the product basis $`b i \otimes c j`, that is, if and only if
+$`\sum (1 + \|d(i)\|^2) \|\langle b(i) \otimes c(j), u\rangle\|^2 < \infty`. -/
 theorem mem_range_rTensorCompletion_graphFst_iff {u : Completion (E ⊗[𝕜] F)} :
     u ∈ Set.range ((b.diagonalPMap d).graphFst.rTensorCompletion F) ↔
       u ∈ ((b.tensorProduct c).diagonalPMap fun p ↦ d p.1).domain :=
@@ -365,9 +387,10 @@ theorem mem_range_rTensorCompletion_graphFst_iff {u : Completion (E ⊗[𝕜] F)
     (b.diagonalPMap d).inner_graphFst_add_inner_graphSnd (b.inner_graphSnd_diagonalPMap d)
     (b.exists_graphFst_eq_and_graphSnd_eq d)
 
-/-- **The norm of `G_A ⊗̂ F` in the product basis.** For the diagonal operator
-`A = b.diagonalPMap d`, `‖w‖² = ∑ (1 + ‖d i‖²) ‖⟪b i ⊗ c j, (A_fst ⊗ 1) w⟫‖²` for every `w` in
-`G_A ⊗̂ F`. -/
+/-- *The norm of $`G_A \hat{\otimes} F` in the product basis.* For the diagonal operator $`A` (that
+is, {name}`HilbertBasis.diagonalPMap` of $`b` and $`d`),
+$`\|w\|^2 = \sum (1 + \|d(i)\|^2) \|\langle b(i) \otimes c(j), (A_{\mathrm{fst}} \otimes 1)(w)\rangle\|^2`
+for every {lean}`w` in $`G_A \hat{\otimes} F`. -/
 theorem hasSum_mul_norm_inner_sq_rTensorCompletion_graphFst
     (w : Completion ((b.diagonalPMap d).graphSpace ⊗[𝕜] F)) :
     HasSum (fun p : ι × κ ↦ (1 + ‖d p.1‖ ^ 2) *
@@ -378,14 +401,15 @@ theorem hasSum_mul_norm_inner_sq_rTensorCompletion_graphFst
 
 end rTensor
 
-/-! ### The amplification `1 ⊗ B` -/
+/-! ### The amplification $`1 \otimes B` -/
 
 section lTensor
 
 variable (e : κ → 𝕜) {P Q : G →L[𝕜] F}
 
-/-- If the coordinates of `Q g` are those of `P g` multiplied by `e`, then the coordinates of
-`(1 ⊗ Q) w` in the product basis are those of `(1 ⊗ P) w` multiplied by `e`. -/
+/-- If the coordinates of $`Q(g)` are those of $`P(g)` multiplied by {lean}`e`, then the coordinates
+of $`(1 \otimes Q) w` in the product basis are those of $`(1 \otimes P) w` multiplied by {lean}`e`.
+-/
 private theorem inner_tensorProduct_lTensorCompletion_of_inner
     (hQ : ∀ g j, ⟪c j, Q g⟫_𝕜 = e j * ⟪c j, P g⟫_𝕜) (w : Completion (E ⊗[𝕜] G)) (p : ι × κ) :
     ⟪b.tensorProduct c p, Q.lTensorCompletion E w⟫_𝕜 =
@@ -398,9 +422,9 @@ private theorem inner_tensorProduct_lTensorCompletion_of_inner
       ring
   simpa using congr($h w)
 
-/-- The range of `1 ⊗ P` is the domain of the amplified diagonal operator, for `P` and `Q` jointly
-isometric, with the coordinates of `Q g` those of `P g` multiplied by `e`, and with every eigenpair
-`(c j, e j • c j)` of the form `(P g, Q g)`. -/
+/-- The range of $`1 \otimes P` is the domain of the amplified diagonal operator, for {lean}`P` and
+{lean}`Q` jointly isometric, with the coordinates of $`Q(g)` those of $`P(g)` multiplied by
+{lean}`e`, and with every eigenpair $`(c j, e j \cdot c j)` of the form $`(P(g), Q(g))`. -/
 private theorem mem_range_lTensorCompletion_iff_of_inner
     (hPQ : ∀ g g', ⟪P g, P g'⟫_𝕜 + ⟪Q g, Q g'⟫_𝕜 = ⟪g, g'⟫_𝕜)
     (hQ : ∀ g j, ⟪c j, Q g⟫_𝕜 = e j * ⟪c j, P g⟫_𝕜)
@@ -416,8 +440,9 @@ private theorem mem_range_lTensorCompletion_iff_of_inner
   · rw [lTensorCompletion_tmul, hPg, tensorProduct_apply']
   · rw [lTensorCompletion_tmul, hQg, tmul_smul, Completion.coe_smul, tensorProduct_apply']
 
-/-- If `P` and `Q` are jointly isometric and the coordinates of `Q g` are those of `P g` multiplied
-by `e`, then `‖w‖² = ∑ (1 + ‖e j‖²) ‖⟪b i ⊗ c j, (1 ⊗ P) w⟫‖²`. -/
+/-- If {lean}`P` and {lean}`Q` are jointly isometric and the coordinates of $`Q(g)` are those of
+$`P(g)` multiplied by {lean}`e`, then
+$`\|w\|^2 = \sum (1 + \|e(j)\|^2) \|\langle b(i) \otimes c(j), (1 \otimes P)(w)\rangle\|^2`. -/
 private theorem hasSum_mul_norm_inner_sq_lTensorCompletion_of_inner
     (hPQ : ∀ g g', ⟪P g, P g'⟫_𝕜 + ⟪Q g, Q g'⟫_𝕜 = ⟪g, g'⟫_𝕜)
     (hQ : ∀ g j, ⟪c j, Q g⟫_𝕜 = e j * ⟪c j, P g⟫_𝕜) (w : Completion (E ⊗[𝕜] G)) :
@@ -427,8 +452,9 @@ private theorem hasSum_mul_norm_inner_sq_lTensorCompletion_of_inner
     (norm_lTensorCompletion_sq_add_norm_lTensorCompletion_sq hPQ w)
     (b.inner_tensorProduct_lTensorCompletion_of_inner c e hQ w)
 
-/-- The coordinates of `(1 ⊗ B_snd) w` in the product basis are those of `(1 ⊗ B_fst) w` multiplied
-by the coefficients of the diagonal operator `B = c.diagonalPMap e`. -/
+/-- The coordinates of $`(1 \otimes B_{\mathrm{snd}})(w)` in the product basis are those of
+$`(1 \otimes B_{\mathrm{fst}})(w)` multiplied by the coefficients of the diagonal operator $`B`
+(that is, {name}`HilbertBasis.diagonalPMap` of $`c` and $`e`). -/
 @[simp]
 theorem inner_tensorProduct_lTensorCompletion_graphSnd
     (w : Completion (E ⊗[𝕜] (c.diagonalPMap e).graphSpace)) (p : ι × κ) :
@@ -436,9 +462,10 @@ theorem inner_tensorProduct_lTensorCompletion_graphSnd
       e p.2 * ⟪b.tensorProduct c p, (c.diagonalPMap e).graphFst.lTensorCompletion E w⟫_𝕜 :=
   b.inner_tensorProduct_lTensorCompletion_of_inner c e (c.inner_graphSnd_diagonalPMap e) w p
 
-/-- **`E ⊗̂ G_B` lies in the graph of `1 ⊗ B`.** For the diagonal operator `B = c.diagonalPMap e`,
-the pair `((1 ⊗ B_fst) w, (1 ⊗ B_snd) w)` lies in the graph of the diagonal operator with
-coefficients `e j` in the product basis `b i ⊗ c j`. -/
+/-- *$`E \hat{\otimes} G_B` lies in the graph of $`1 \otimes B`.* For the diagonal operator $`B`
+(that is, {name}`HilbertBasis.diagonalPMap` of $`c` and $`e`), the pair
+$`((1 \otimes B_{\mathrm{fst}})(w), (1 \otimes B_{\mathrm{snd}})(w))` lies in the graph of the
+diagonal operator with coefficients $`e(j)` in the product basis $`b i \otimes c j`. -/
 theorem lTensorCompletion_graphFst_graphSnd_mem_graph_diagonalPMap_tensorProduct
     (w : Completion (E ⊗[𝕜] (c.diagonalPMap e).graphSpace)) :
     ((c.diagonalPMap e).graphFst.lTensorCompletion E w,
@@ -447,11 +474,12 @@ theorem lTensorCompletion_graphFst_graphSnd_mem_graph_diagonalPMap_tensorProduct
   ((b.tensorProduct c).mem_graph_diagonalPMap_iff _).2
     (b.inner_tensorProduct_lTensorCompletion_graphSnd c e w)
 
-/-- **The domain of `1 ⊗ B` is `E ⊗̂ G_B`.** For the diagonal operator `B = c.diagonalPMap e`, a
-vector of `E ⊗̂ F` is the image of `E ⊗̂ G_B` under the amplification of the inclusion
-`B_fst : G_B → F` if and only if it lies in the domain of the diagonal operator with coefficients
-`e j` in the product basis `b i ⊗ c j`, that is, if and only if
-`∑ (1 + ‖e j‖²) ‖⟪b i ⊗ c j, u⟫‖² < ∞`. -/
+/-- *The domain of $`1 \otimes B` is $`E \hat{\otimes} G_B`.* For the diagonal operator $`B` (that
+is, {name}`HilbertBasis.diagonalPMap` of $`c` and $`e`), a vector of $`E \hat{\otimes} F` is the
+image of $`E \hat{\otimes} G_B` under the amplification of the inclusion
+$`B_{\mathrm{fst}} : G_B \to F` if and only if it lies in the domain of the diagonal operator with
+coefficients $`e(j)` in the product basis $`b i \otimes c j`, that is, if and only if
+$`\sum (1 + \|e(j)\|^2) \|\langle b(i) \otimes c(j), u\rangle\|^2 < \infty`. -/
 theorem mem_range_lTensorCompletion_graphFst_iff {u : Completion (E ⊗[𝕜] F)} :
     u ∈ Set.range ((c.diagonalPMap e).graphFst.lTensorCompletion E) ↔
       u ∈ ((b.tensorProduct c).diagonalPMap fun p ↦ e p.2).domain :=
@@ -459,9 +487,10 @@ theorem mem_range_lTensorCompletion_graphFst_iff {u : Completion (E ⊗[𝕜] F)
     (c.diagonalPMap e).inner_graphFst_add_inner_graphSnd (c.inner_graphSnd_diagonalPMap e)
     (c.exists_graphFst_eq_and_graphSnd_eq e)
 
-/-- **The norm of `E ⊗̂ G_B` in the product basis.** For the diagonal operator
-`B = c.diagonalPMap e`, `‖w‖² = ∑ (1 + ‖e j‖²) ‖⟪b i ⊗ c j, (1 ⊗ B_fst) w⟫‖²` for every `w` in
-`E ⊗̂ G_B`. -/
+/-- *The norm of $`E \hat{\otimes} G_B` in the product basis.* For the diagonal operator $`B` (that
+is, {name}`HilbertBasis.diagonalPMap` of $`c` and $`e`),
+$`\|w\|^2 = \sum (1 + \|e(j)\|^2) \|\langle b(i) \otimes c(j), (1 \otimes B_{\mathrm{fst}})(w)\rangle\|^2`
+for every {lean}`w` in $`E \hat{\otimes} G_B`. -/
 theorem hasSum_mul_norm_inner_sq_lTensorCompletion_graphFst
     (w : Completion (E ⊗[𝕜] (c.diagonalPMap e).graphSpace)) :
     HasSum (fun p : ι × κ ↦ (1 + ‖e p.2‖ ^ 2) *
@@ -474,9 +503,11 @@ end lTensor
 
 /-! ### The intersection of the two domains -/
 
-/-- **The common domain of `A ⊗ 1` and `1 ⊗ B`.** For diagonal operators `A = b.diagonalPMap d` and
-`B = c.diagonalPMap e`, a vector `u` of `E ⊗̂ F` lies both in the image of `G_A ⊗̂ F` and in the
-image of `E ⊗̂ G_B` if and only if `∑ (‖d i‖² + ‖e j‖²) ‖⟪b i ⊗ c j, u⟫‖² < ∞`. -/
+/-- *The common domain of $`A \otimes 1` and $`1 \otimes B`.* For diagonal operators
+$`A = \operatorname{diagonalPMap}(b, d)` and $`B = \operatorname{diagonalPMap}(c, e)`, a vector
+{lean}`u` of $`E \hat{\otimes} F` lies both in the image of $`G_A \hat{\otimes} F` and in the image
+of $`E \hat{\otimes} G_B` if and only if
+$`\sum (\|d(i)\|^2 + \|e(j)\|^2) \|\langle b(i) \otimes c(j), u\rangle\|^2 < \infty`. -/
 theorem mem_range_rTensorCompletion_graphFst_and_mem_range_lTensorCompletion_graphFst_iff
     (d : ι → 𝕜) (e : κ → 𝕜) {u : Completion (E ⊗[𝕜] F)} :
     u ∈ Set.range ((b.diagonalPMap d).graphFst.rTensorCompletion F) ∧

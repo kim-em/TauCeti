@@ -9,23 +9,27 @@ public import TauCeti.Analysis.InnerProductSpace.Projection.Block
 public import TauCeti.Analysis.InnerProductSpace.InvariantSubspace
 public import TauCeti.Analysis.InnerProductSpace.PointSpectrum
 
+set_option doc.verso true
+
 /-!
 # Symmetry and spectral bounds for reduced extensions
 
-`ContinuousLinearMap.reducedExtension` is defined in `Projection.Block`, together with its
-block actions, quadratic-form splitting and global bounds from local quadratic-form bounds.
-This module proves symmetry of the extension for invariant symmetric blocks, without a
-completeness assumption, and obtains the global form bounds from finite-dimensional
-restricted point-spectrum containment. For an invariant block, every real eigenvalue of the
-extension is either the scalar `κ` or an eigenvalue of the original operator carried by the
-block, so the extension can move the spectrum off the block wherever it is convenient.
+{name}`ContinuousLinearMap.reducedExtension` is defined in
+{module}`TauCeti.Analysis.InnerProductSpace.Projection.Block`, together with its block actions,
+quadratic-form splitting and global bounds from local quadratic-form bounds. This module proves
+symmetry of the extension for invariant symmetric blocks, without a completeness assumption, and
+obtains the global form bounds from finite-dimensional restricted point-spectrum containment. For an
+invariant block, every real eigenvalue of the extension is either the scalar $`\kappa` or an
+eigenvalue of the original operator carried by the block, so the extension can move the spectrum off
+the block wherever it is convenient.
 
 ## Provenance
 
-The spectral consequences are adapted from the maintained
-[AIQ-Kitware DKPS formalization](https://github.com/AIQ-Kitware/aiq-dkps-formalization)
-(Kitware, Inc.; Apache-2.0), `ForTauCeti/Analysis/InnerProductSpace/ReducedExtension.lean`.
-The common block splitting and bounds reuse `Projection.Block` rather than duplicating them.
+The spectral consequences are adapted from the maintained [AIQ-Kitware DKPS
+formalization](https://github.com/AIQ-Kitware/aiq-dkps-formalization) (Kitware, Inc.; Apache-2.0),
+[ForTauCeti/Analysis/InnerProductSpace/ReducedExtension.lean](https://github.com/AIQ-Kitware/aiq-dkps-formalization/blob/main/ForTauCeti/Analysis/InnerProductSpace/ReducedExtension.lean).
+The common block splitting and bounds reuse
+{module}`TauCeti.Analysis.InnerProductSpace.Projection.Block` rather than duplicating them.
 -/
 
 public section
@@ -55,8 +59,8 @@ theorem isSymmetric_reducedExtension (T : E →L[𝕜] E)
     ContinuousLinearMap.toLinearMap_smul, ContinuousLinearMap.toLinearMap_comp,
     ← Module.End.mul_eq_comp] using hblock.add hscalar
 
-/-- Restricted point-spectrum containment in `(-∞, c]` gives an upper bound
-for a reduced extension with scalar `κ ≤ c`. -/
+/-- Restricted point-spectrum containment in $`(-\infty, c]` gives an upper bound
+for a reduced extension with scalar $`\kappa \le c`. -/
 theorem re_inner_reducedExtension_self_le_of_pointSpectrumIn (T : E →L[𝕜] E)
     {W : Submodule 𝕜 E} [W.HasOrthogonalProjection] [FiniteDimensional 𝕜 W]
     (hT : (T : E →ₗ[𝕜] E).IsSymmetric) (hW : ∀ x ∈ W, T x ∈ W)
@@ -67,8 +71,8 @@ theorem re_inner_reducedExtension_self_le_of_pointSpectrumIn (T : E →L[𝕜] E
     (r := c) (κ := κ) hκ
     (fun _ hy => hT.re_inner_apply_self_le_of_pointSpectrumIn hW hspec hy) x
 
-/-- Restricted point-spectrum containment in `[c, ∞)` gives a lower bound
-for a reduced extension with scalar `κ ≥ c`. -/
+/-- Restricted point-spectrum containment in $`[c, \infty)` gives a lower bound
+for a reduced extension with scalar $`\kappa \ge c`. -/
 theorem le_re_inner_reducedExtension_self_of_pointSpectrumIn (T : E →L[𝕜] E)
     {W : Submodule 𝕜 E} [W.HasOrthogonalProjection] [FiniteDimensional 𝕜 W]
     (hT : (T : E →ₗ[𝕜] E).IsSymmetric) (hW : ∀ x ∈ W, T x ∈ W)
@@ -79,8 +83,9 @@ theorem le_re_inner_reducedExtension_self_of_pointSpectrumIn (T : E →L[𝕜] E
     (r := c) (κ := κ) hκ
     (fun _ hy => hT.le_re_inner_apply_self_of_pointSpectrumIn hW hspec hy) x
 
-/-- Along an invariant subspace `W`, every real eigenvalue of the reduced extension
-`A P_W + κ P_{Wᗮ}` is either `κ` or an eigenvalue of `A` with an eigenvector in `W`. -/
+/-- Along an invariant subspace {lean}`W`, every real eigenvalue of the reduced extension
+$`A P_W + \kappa P_{W^\perp}` is either {lean}`κ` or an eigenvalue of {lean}`A` with an eigenvector
+in {lean}`W`. -/
 theorem restrictedPointSpectrum_reducedExtension_subset (A : E →L[𝕜] E)
     {W : Submodule 𝕜 E} [W.HasOrthogonalProjection] (hW : ∀ x ∈ W, A x ∈ W) (κ : ℝ) :
     Module.End.restrictedPointSpectrum (A.reducedExtension W κ : E →ₗ[𝕜] E) ⊤ ⊆

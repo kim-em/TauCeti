@@ -12,38 +12,41 @@ import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 import TauCeti.Analysis.Normed.Operator.SpectralPower
 import TauCeti.LinearAlgebra.Eigenspace.Decomposition
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subspace iteration
 
 For an endomorphism of a finite-dimensional complex inner product space,
-`Module.End.exists_projectionGap_map_pow_dominantSubspace_le` bounds the projection gap
-between the $k$th iterate of a starting subspace and the dominant subspace by $C r^k$.
+{forward}`Module.End.exists_projectionGap_map_pow_dominantSubspace_le` bounds the projection gap
+between the $k$th iterate of a starting subspace and the dominant subspace by $`C r^k`.
 The starting subspace must have the same dimension as the dominant subspace and be disjoint
 from the subdominant subspace, and every eigenvalue of modulus below the positive threshold
-$\alpha$ must have modulus strictly less than $r\alpha$. For $0 \le r < 1$, this gives
-convergence to the dominant subspace with an $O(r^k)$ gap bound.
+$`\alpha` must have modulus strictly less than $`r\alpha`. For $`0 \le r < 1`, this gives
+convergence to the dominant subspace with an $`O(r^k)` gap bound.
 
-`Module.End.exists_projectionGap_map_pow_le` gives a general projection-gap bound in terms
+{forward}`Module.End.exists_projectionGap_map_pow_le` gives a general projection-gap bound in terms
 of the power norms of the restrictions to complementary invariant subspaces.
 
 The exact tangent bound for an endomorphism with an orthonormal eigenbasis,
-`Module.End.directedProjectionGap_map_pow_mul_sqrt_le`, is in
-`TauCeti.Analysis.InnerProductSpace.SubspaceIteration.Tangent`.
+{name (scope := "TauCeti.Analysis.InnerProductSpace.SubspaceIteration.Tangent")}`Module.End.directedProjectionGap_map_pow_mul_sqrt_le`,
+is in {module -checked}`TauCeti.Analysis.InnerProductSpace.SubspaceIteration.Tangent`.
 
 ## References
 
-* Yousef Saad, *Numerical Methods for Large Eigenvalue Problems*, 2nd edition, SIAM (2011),
+* Yousef Saad, _Numerical Methods for Large Eigenvalue Problems_, 2nd edition, SIAM (2011),
   §5.1, Theorem 5.1, p. 116.
 -/
 public section
 
 namespace Module.End
 
-/-- For invariant subspaces `U` and `V` with invertible restriction to `U`, suppose
-`U ≤ W ⊔ V` and `dim W ≤ dim U`. The projection gap of the iterates of `W` to `U`
-is bounded by a constant independent of the iteration count times the product of the
-power norms of the restriction to `V` and the inverse restriction to `U`. -/
+/-- For invariant subspaces {lean}`U` and {lean}`V` with invertible restriction to {lean}`U`,
+suppose $`U \le W \sqcup V` and $`\dim W \le \dim U`. The projection gap of the iterates of
+{lean}`W` to {lean}`U` is bounded by a constant independent of the iteration count times the product
+of the power norms of the restriction to {lean}`V` and the inverse restriction to {lean}`U`. -/
 theorem exists_projectionGap_map_pow_le {𝕜 F : Type*} [RCLike 𝕜]
     [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
     (T : Module.End 𝕜 F) {U V W : Submodule 𝕜 F}
@@ -104,9 +107,9 @@ theorem exists_projectionGap_map_pow_le {𝕜 F : Type*} [RCLike 𝕜]
           mul_le_mul_of_nonneg_left (ContinuousLinearMap.le_opNorm _ _) (norm_nonneg _)
     _ = _ := by ring
 
-/-- Subspace iteration from a subspace `W` of the dominant dimension, disjoint from the
-subdominant subspace, has projection gap bounded by `C * r ^ k` whenever the subdominant
-eigenvalue moduli are strictly below `r * α`. Compare Saad (2011), Theorem 5.1. -/
+/-- Subspace iteration from a subspace {lean}`W` of the dominant dimension, disjoint from the
+subdominant subspace, has projection gap bounded by $`C \cdot r^k` whenever the subdominant
+eigenvalue moduli are strictly below $`r \cdot \alpha`. Compare Saad (2011), Theorem 5.1. -/
 theorem exists_projectionGap_map_pow_dominantSubspace_le {E : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E]
     (T : Module.End ℂ E)

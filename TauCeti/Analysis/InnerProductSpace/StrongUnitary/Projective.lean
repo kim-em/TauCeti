@@ -13,76 +13,88 @@ import Mathlib.Topology.GDelta.MetrizableSpace
 import Mathlib.Topology.Metrizable.Urysohn
 import Mathlib.Topology.Homeomorph.Lemmas
 import TauCeti.Topology.MetricSpace.Polish.OpenCover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projective unitary group in the strong operator topology
 
-For a complex Hilbert space `H`, the scalar unitaries `z • 1` with `z` in the circle `𝕋` form a
-closed central subgroup of the strong unitary group `U(H)_s = TauCeti.StrongUnitary ℂ H`
-(`TauCeti.StrongUnitary.scalarHom`). The **projective unitary group** is the quotient
+For a complex Hilbert space $`H`, the scalar unitaries $`z \cdot 1` with $`z` in the circle
+$`\mathbb{T}` form a closed central subgroup of the strong unitary group $`U(H)_s`, that is
+{name}`TauCeti.StrongUnitary` over $`\mathbb{C}` and $`H` ({name}`TauCeti.StrongUnitary.scalarHom`).
+The *projective unitary group* is the quotient
 
-`PU(H) = U(H)_s ⧸ 𝕋`
+$`PU(H) = U(H)_s / \mathbb{T}`
 
-(`TauCeti.ProjectiveUnitary H`) with the quotient topology. It is a Hausdorff topological group, and
-two unitaries have the same class exactly when they differ by a phase `z ∈ 𝕋`. Projective unitary
-representations of a group are homomorphisms into `PU(H)`, and lifting them to unitary operators
-is the source of the multipliers `U_g U_h = ω(g, h) U_{gh}`.
+({forward}`TauCeti.ProjectiveUnitary` $`H`) with the quotient topology. It is a Hausdorff
+topological group, and two unitaries have the same class exactly when they differ by a phase
+$`z \in \mathbb{T}`. Projective unitary representations of a group are homomorphisms into $`PU(H)`,
+and lifting them to unitary operators is the source of the multipliers
+$`U_g U_h = \omega(g, h) U_{gh}`.
 
 ## The local section
 
-For `ξ : H`, the coefficient `⟪ξ, U ξ⟫` of a unitary `U` is multiplied by `z` when `U` is replaced
-by `z • U`, so the set `W_ξ` of classes `[U]` with `⟪ξ, U ξ⟫ ≠ 0`
-(`TauCeti.ProjectiveUnitary.localSectionDomain ξ`) is well defined; it is open and, for `ξ ≠ 0`, a
-neighbourhood of the identity. On it the formula
+For $`\xi : H`, the coefficient $`\langle \xi, U \xi \rangle` of a unitary $`U` is multiplied by
+$`z` when $`U` is replaced by $`z \cdot U`, so the set $`W_{\xi}` of classes $`[U]` with
+$`\langle \xi, U \xi \rangle \ne 0` ({forward}`TauCeti.ProjectiveUnitary.localSectionDomain` ξ) is
+well defined; it is open and, for $`\xi \ne 0`, a neighbourhood of the identity. On it the formula
 
-`s_ξ [U] = (conj ⟪ξ, U ξ⟫ / ‖⟪ξ, U ξ⟫‖) • U`
+$`s_{\xi}[U] = (\operatorname{conj}(\langle \xi, U \xi \rangle) / \|\langle \xi, U \xi \rangle\|) \cdot U`
 
-is independent of the representative, because replacing `U` by `z • U` multiplies the prefactor by
-`conj z`. It defines a continuous section `TauCeti.ProjectiveUnitary.localSection ξ` of the quotient
-map over `W_ξ`, normalized by `s_ξ 1 = 1` and by `0 < ⟪ξ, s_ξ [U] ξ⟫`. It is a homeomorphism from
-`W_ξ` onto the set of unitaries `U` with `0 < ⟪ξ, U ξ⟫`
-(`TauCeti.ProjectiveUnitary.localSectionHomeomorph`). In general no single continuous section
-exists: for `H = ℂ²` it would make `U(2)` homeomorphic to `𝕋 × PU(2)`, which is excluded by their
-fundamental groups `ℤ` and `ℤ × ℤ/2`.
+is independent of the representative, because replacing $`U` by $`z \cdot U` multiplies the
+prefactor by $`\operatorname{conj}(z)`. It defines a continuous section
+{forward}`TauCeti.ProjectiveUnitary.localSection` ξ of the quotient map over $`W_{\xi}`, normalized
+by $`s_{\xi} 1 = 1` and by $`0 < \langle \xi, s_{\xi}[U] \xi \rangle`. It is a homeomorphism from
+$`W_{\xi}` onto the set of unitaries $`U` with $`0 < \langle \xi, U \xi \rangle`
+({forward}`TauCeti.ProjectiveUnitary.localSectionHomeomorph`). In general no single continuous
+section exists: for $`H = \mathbb{C}^2` it would make $`U(2)` homeomorphic to
+$`\mathbb{T} \times PU(2)`, which is excluded by their fundamental groups $`\mathbb{Z}` and
+$`\mathbb{Z} \times \mathbb{Z}/2`.
 
-The phase is written `Circle.exp (-arg ⟪ξ, U ξ⟫)`, whose value in `ℂ` is
-`conj ⟪ξ, U ξ⟫ / ‖⟪ξ, U ξ⟫‖` when `⟪ξ, U ξ⟫ ≠ 0`; outside `W_ξ` the section takes the junk value
-`1`.
+The phase is written with {name}`Circle.exp` as
+$`\operatorname{Circle.exp}(-\arg \langle \xi, U \xi \rangle)`, whose value in $`\mathbb{C}` is
+$`\operatorname{conj}(\langle \xi, U \xi \rangle) / \|\langle \xi, U \xi \rangle\|` when
+$`\langle \xi, U \xi \rangle \ne 0`; outside $`W_{\xi}` the section takes the junk value $`1`.
 
 ## Polishness
 
-For separable `H`, `U(H)_s` is Polish, the set of unitaries with `0 < ⟪ξ, U ξ⟫` is a Gδ subset of
-it, and the sets `W_ξ` cover `PU(H)` (for nonzero `H`, a nonzero unitary has a nonzero diagonal
-coefficient by polarization). Hence every point of the metrizable second-countable group `PU(H)`
-has a completely metrizable open neighbourhood, and `PU(H)` is Polish
-(`TauCeti.ProjectiveUnitary.instPolishSpace`). Its quotient Borel structure is then its Borel
-structure, by Mathlib's `QuotientGroup.borelSpace`, once `U(H)_s` carries its Borel σ-algebra
-`TauCeti.StrongUnitary.instMeasurableSpace`.
+For separable $`H`, $`U(H)_s` is Polish, the set of unitaries with $`0 < \langle \xi, U \xi \rangle`
+is a Gδ subset of it, and the sets $`W_{\xi}` cover $`PU(H)` (for nonzero $`H`, a nonzero unitary
+has a nonzero diagonal coefficient by polarization). Hence every point of the metrizable
+second-countable group $`PU(H)` has a completely metrizable open neighbourhood, and $`PU(H)` is
+Polish ({forward}`TauCeti.ProjectiveUnitary.instPolishSpace`). Its quotient Borel structure is then
+its Borel structure, by Mathlib's
+{name (scope := "Mathlib.MeasureTheory.Constructions.Polish.Basic")}`QuotientGroup.borelSpace`, once
+$`U(H)_s` carries its Borel σ-algebra
+{name (scope := "TauCeti.Analysis.InnerProductSpace.StrongUnitary.Borel")}`TauCeti.StrongUnitary.instMeasurableSpace`.
 
 ## Main definitions
 
-* `TauCeti.ProjectiveUnitary H`: the projective unitary group `PU(H) = U(H)_s ⧸ 𝕋`.
-* `TauCeti.ProjectiveUnitary.localSectionDomain ξ`: the open set `W_ξ`.
-* `TauCeti.ProjectiveUnitary.localSection ξ`: the local section `s_ξ`.
-* `TauCeti.ProjectiveUnitary.localSectionHomeomorph ξ`: `s_ξ` as a homeomorphism from `W_ξ` onto
-  `{U | 0 < ⟪ξ, U ξ⟫}`.
+* {forward}`TauCeti.ProjectiveUnitary` $`H`: the projective unitary group
+  $`PU(H) = U(H)_s / \mathbb{T}`.
+* {forward}`TauCeti.ProjectiveUnitary.localSectionDomain` ξ: the open set $`W_{\xi}`.
+* {forward}`TauCeti.ProjectiveUnitary.localSection` ξ: the local section $`s_{\xi}`.
+* {forward}`TauCeti.ProjectiveUnitary.localSectionHomeomorph` ξ: $`s_{\xi}` as a homeomorphism from
+  $`W_{\xi}` onto $`\{U \mid 0 < \langle \xi, U \xi \rangle\}`.
 
 ## Main statements
 
-* `TauCeti.ProjectiveUnitary.mk_eq_mk_iff`: two unitaries have the same class exactly when they
-  differ by a phase.
-* `TauCeti.ProjectiveUnitary.continuousOn_localSection`,
-  `TauCeti.ProjectiveUnitary.mk_localSection`, `TauCeti.ProjectiveUnitary.localSection_one`,
-  `TauCeti.ProjectiveUnitary.inner_localSection_pos`:
-  `s_ξ` is a continuous section over `W_ξ`, normalized at the identity and by positivity of the
-  diagonal coefficient at `ξ`.
-* `TauCeti.ProjectiveUnitary.iUnion_localSectionDomain`: the sets `W_ξ` cover `PU(H)` when
-  `H ≠ 0`.
-* `TauCeti.ProjectiveUnitary.instPolishSpace`: `PU(H)` is Polish for separable `H`.
+* {forward}`TauCeti.ProjectiveUnitary.mk_eq_mk_iff`: two unitaries have the same class exactly when
+  they differ by a phase.
+* {forward}`TauCeti.ProjectiveUnitary.continuousOn_localSection`,
+  {forward}`TauCeti.ProjectiveUnitary.mk_localSection`,
+  {forward}`TauCeti.ProjectiveUnitary.localSection_one`,
+  {forward}`TauCeti.ProjectiveUnitary.inner_localSection_pos`: $`s_{\xi}` is a continuous section
+  over $`W_{\xi}`, normalized at the identity and by positivity of the diagonal coefficient at
+  $`\xi`.
+* {forward}`TauCeti.ProjectiveUnitary.iUnion_localSectionDomain`: the sets $`W_{\xi}` cover $`PU(H)`
+  when $`H \ne 0`.
+* {forward}`TauCeti.ProjectiveUnitary.instPolishSpace`: $`PU(H)` is Polish for separable $`H`.
 
 ## References
 
-* A. S. Kechris, *Classical Descriptive Set Theory*, Graduate Texts in Mathematics 156, Springer,
+* A. S. Kechris, _Classical Descriptive Set Theory_, Graduate Texts in Mathematics 156, Springer,
   1995, Theorem 3.11.
 -/
 
@@ -98,8 +110,8 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteS
 /-! ### The projective unitary group -/
 
 variable (H) in
-/-- The **projective unitary group** `PU(H) = U(H)_s ⧸ 𝕋` of a complex Hilbert space: the quotient
-of the strong unitary group by the scalar circle, with the quotient topology. -/
+/-- The *projective unitary group* $`PU(H) = U(H)_s / \mathbb{T}` of a complex Hilbert space: the
+quotient of the strong unitary group by the scalar circle, with the quotient topology. -/
 abbrev ProjectiveUnitary : Type _ :=
   StrongUnitary ℂ H ⧸ (StrongUnitary.scalarHom (H := H)).range
 
@@ -121,8 +133,8 @@ theorem mk_circle_smul (z : Circle) (u : StrongUnitary ℂ H) :
 
 /-! ### The domain of the local section -/
 
-/-- The open set `W_ξ` of classes `[U]` with `⟪ξ, U ξ⟫ ≠ 0`, the domain of the local section
-`TauCeti.ProjectiveUnitary.localSection ξ`. -/
+/-- The open set $`W_{\xi}` of classes $`[U]` with $`\langle \xi, U \xi \rangle \ne 0`, the domain
+of the local section {lean}`TauCeti.ProjectiveUnitary.localSection ξ`. -/
 def localSectionDomain (ξ : H) : Set (ProjectiveUnitary H) :=
   (↑) '' {u : StrongUnitary ℂ H | ⟪ξ, u ξ⟫_ℂ ≠ 0}
 
@@ -137,12 +149,13 @@ theorem mk_mem_localSectionDomain_iff {ξ : H} {u : StrongUnitary ℂ H} :
 theorem isOpen_localSectionDomain (ξ : H) : IsOpen (localSectionDomain ξ) :=
   QuotientGroup.isOpenMap_coe _ <| (continuous_inner_apply ξ ξ).isOpen_preimage _ isOpen_ne
 
-/-- For `ξ ≠ 0`, the identity lies in `W_ξ`, so `W_ξ` is an identity neighbourhood. -/
+/-- For $`\xi \ne 0`, the identity lies in $`W_{\xi}`, so $`W_{\xi}` is an identity neighbourhood.
+-/
 theorem one_mem_localSectionDomain {ξ : H} (hξ : ξ ≠ 0) : 1 ∈ localSectionDomain ξ := by
   rw [← QuotientGroup.mk_one, mk_mem_localSectionDomain_iff]
   simpa using hξ
 
-/-- For `H ≠ 0` the sets `W_ξ` cover the projective unitary group. -/
+/-- For $`H \ne 0` the sets $`W_{\xi}` cover the projective unitary group. -/
 theorem iUnion_localSectionDomain [Nontrivial H] :
     ⋃ ξ : H, localSectionDomain ξ = univ := by
   refine eq_univ_of_forall fun p => ?_
@@ -157,8 +170,8 @@ theorem iUnion_localSectionDomain [Nontrivial H] :
 
 /-! ### The local section -/
 
-/-- The phase-normalized representative `(conj c / ‖c‖) • u` for `c = ⟪ξ, u ξ⟫ ≠ 0`, and `1` when
-`c = 0`. -/
+/-- The phase-normalized representative $`(\operatorname{conj}(c) / \|c\|) \cdot u` for
+$`c = \langle \xi, u \xi \rangle \ne 0`, and $`1` when $`c = 0`. -/
 private def normalize (ξ : H) (u : StrongUnitary ℂ H) : StrongUnitary ℂ H :=
   if ⟪ξ, u ξ⟫_ℂ = 0 then 1 else Circle.exp (-Complex.arg ⟪ξ, u ξ⟫_ℂ) • u
 
@@ -175,9 +188,12 @@ private theorem normalize_circle_smul (ξ : H) (z : Circle) (u : StrongUnitary �
   simp only [Circle.coe_mul, mul_assoc, Circle.exp_neg_arg_mul_self, norm_mul, Circle.norm_coe,
     one_mul]
 
-/-- The **local section** `s_ξ [U] = (conj ⟪ξ, U ξ⟫ / ‖⟪ξ, U ξ⟫‖) • U` of the quotient map
-`U(H)_s → PU(H)` over `W_ξ = TauCeti.ProjectiveUnitary.localSectionDomain ξ`. The phase is written
-`Circle.exp (-arg ⟪ξ, U ξ⟫)`; outside `W_ξ` the section takes the junk value `1`. -/
+/-- The *local section*
+$`s_{\xi}[U] = (\operatorname{conj}(\langle \xi, U \xi \rangle) / \|\langle \xi, U \xi \rangle\|) \cdot U`
+of the quotient map $`U(H)_s \to PU(H)` over $`W_{\xi} =`
+{lean}`TauCeti.ProjectiveUnitary.localSectionDomain ξ`. The phase is written
+with {name}`Circle.exp` as $`\operatorname{Circle.exp}(-\arg \langle \xi, U \xi \rangle)`;
+outside $`W_{\xi}` the section takes the junk value $`1`. -/
 def localSection (ξ : H) (p : ProjectiveUnitary H) : StrongUnitary ℂ H :=
   Quotient.liftOn' p (normalize ξ) fun u v h => by
     obtain ⟨z, rfl⟩ := mk_eq_mk_iff.1 (Quotient.sound' h)
@@ -198,7 +214,7 @@ theorem localSection_of_notMem {ξ : H} {p : ProjectiveUnitary H}
   induction p using QuotientGroup.induction_on with | H u => ?_
   simp_all [localSection_mk, normalize]
 
-/-- The diagonal coefficient of the local section at `ξ` is the modulus of that of any
+/-- The diagonal coefficient of the local section at {lean}`ξ` is the modulus of that of any
 representative. -/
 @[simp]
 theorem inner_localSection_mk {ξ : H} {u : StrongUnitary ℂ H} (h : ⟪ξ, u ξ⟫_ℂ ≠ 0) :
@@ -206,8 +222,8 @@ theorem inner_localSection_mk {ξ : H} {u : StrongUnitary ℂ H} (h : ⟪ξ, u �
   rw [localSection_mk_of_inner_ne_zero h, circle_smul_apply, inner_smul_right,
     Circle.exp_neg_arg_mul_self]
 
-/-- On a unitary whose diagonal coefficient at `ξ` is already positive, the local section is the
-identity. -/
+/-- On a unitary whose diagonal coefficient at {lean}`ξ` is already positive, the local section is
+the identity. -/
 @[simp]
 theorem localSection_mk_of_pos {ξ : H} {u : StrongUnitary ℂ H} (h : 0 < ⟪ξ, u ξ⟫_ℂ) :
     localSection ξ u = u := by
@@ -215,14 +231,14 @@ theorem localSection_mk_of_pos {ξ : H} {u : StrongUnitary ℂ H} (h : 0 < ⟪ξ
   rw [localSection_mk_of_inner_ne_zero h.ne', Complex.arg_eq_zero_iff.2 ⟨hre.le, him.symm⟩]
   simp
 
-/-- `s_ξ` is a section of the quotient map over `W_ξ`. -/
+/-- $`s_{\xi}` is a section of the quotient map over $`W_{\xi}`. -/
 @[simp]
 theorem mk_localSection {ξ : H} {p : ProjectiveUnitary H} (hp : p ∈ localSectionDomain ξ) :
     (localSection ξ p : ProjectiveUnitary H) = p := by
   induction p using QuotientGroup.induction_on with | H u => ?_
   rw [localSection_mk_of_inner_ne_zero (mk_mem_localSectionDomain_iff.1 hp), mk_circle_smul]
 
-/-- `s_ξ` is normalized: it sends the identity class to the identity. -/
+/-- $`s_{\xi}` is normalized: it sends the identity class to the identity. -/
 @[simp]
 theorem localSection_one (ξ : H) : localSection ξ (1 : ProjectiveUnitary H) = 1 := by
   rcases eq_or_ne ξ 0 with rfl | hξ
@@ -231,7 +247,7 @@ theorem localSection_one (ξ : H) : localSection ξ (1 : ProjectiveUnitary H) = 
   rw [StrongUnitary.one_apply, inner_self_eq_norm_sq_to_K]
   simpa [← Complex.ofReal_pow] using Complex.zero_lt_real.2 (pow_pos (norm_pos_iff.2 hξ) 2)
 
-/-- The diagonal coefficient at `ξ` of the local section is positive on `W_ξ`. -/
+/-- The diagonal coefficient at {lean}`ξ` of the local section is positive on $`W_{\xi}`. -/
 theorem inner_localSection_pos {ξ : H} {p : ProjectiveUnitary H}
     (hp : p ∈ localSectionDomain ξ) : 0 < ⟪ξ, localSection ξ p ξ⟫_ℂ := by
   induction p using QuotientGroup.induction_on with | H u => ?_
@@ -239,7 +255,7 @@ theorem inner_localSection_pos {ξ : H} {p : ProjectiveUnitary H}
   rw [inner_localSection_mk h]
   exact_mod_cast norm_pos_iff.2 h
 
-/-- `s_ξ` is continuous on `W_ξ`. -/
+/-- $`s_{\xi}` is continuous on $`W_{\xi}`. -/
 theorem continuousOn_localSection (ξ : H) :
     ContinuousOn (localSection ξ) (localSectionDomain ξ) := by
   refine (isOpen_localSectionDomain ξ).continuousOn_iff.2 fun p hp => ?_
@@ -255,8 +271,8 @@ theorem continuousOn_localSection (ξ : H) :
   exact (((Circle.continuousAt_exp_neg_arg h).comp_of_eq hc.continuousAt rfl).smul
     continuousAt_id).congr heq
 
-/-- The image of `W_ξ` under the local section is the set of unitaries whose diagonal coefficient
-at `ξ` is positive. -/
+/-- The image of $`W_{\xi}` under the local section is the set of unitaries whose diagonal
+coefficient at {lean}`ξ` is positive. -/
 theorem image_localSection_localSectionDomain (ξ : H) :
     localSection ξ '' localSectionDomain ξ = {u : StrongUnitary ℂ H | 0 < ⟪ξ, u ξ⟫_ℂ} := by
   refine Subset.antisymm ?_ fun u hu => ⟨u, ?_, localSection_mk_of_pos hu⟩
@@ -264,8 +280,8 @@ theorem image_localSection_localSectionDomain (ξ : H) :
     exact inner_localSection_pos hp
   · exact mk_mem_localSectionDomain_iff.2 (ne_of_gt hu)
 
-/-- The local section `s_ξ` as a homeomorphism from `W_ξ` onto the unitaries with positive diagonal
-coefficient at `ξ`, with inverse the quotient map. -/
+/-- The local section $`s_{\xi}` as a homeomorphism from $`W_{\xi}` onto the unitaries with positive
+diagonal coefficient at {lean}`ξ`, with inverse the quotient map. -/
 def localSectionHomeomorph (ξ : H) :
     localSectionDomain ξ ≃ₜ {u : StrongUnitary ℂ H // 0 < ⟪ξ, u ξ⟫_ℂ} where
   toFun p := ⟨localSection ξ p, inner_localSection_pos p.property⟩
@@ -289,7 +305,8 @@ theorem coe_localSectionHomeomorph_symm_apply (ξ : H)
 
 /-! ### Polishness -/
 
-/-- The set of unitaries with positive diagonal coefficient at `ξ` is a Gδ subset of `U(H)_s`. -/
+/-- The set of unitaries with positive diagonal coefficient at {lean}`ξ` is a Gδ subset of
+$`U(H)_s`. -/
 theorem isGδ_setOf_inner_pos (ξ : H) : IsGδ {u : StrongUnitary ℂ H | 0 < ⟪ξ, u ξ⟫_ℂ} := by
   have hpos : IsGδ {z : ℂ | 0 < z} := by
     simp_rw [Complex.pos_iff]
@@ -297,7 +314,7 @@ theorem isGδ_setOf_inner_pos (ξ : H) : IsGδ {u : StrongUnitary ℂ H | 0 < �
       (isClosed_eq continuous_const Complex.continuous_im).isGδ
   exact hpos.preimage (continuous_inner_apply ξ ξ)
 
-/-- For separable `H` the projective unitary group `PU(H)` is a Polish space, hence, being a
+/-- For separable {lean}`H` the projective unitary group $`PU(H)` is a Polish space, hence, being a
 topological group, a Polish group. -/
 instance instPolishSpace [SeparableSpace H] : PolishSpace (ProjectiveUnitary H) := by
   rcases subsingleton_or_nontrivial H with hH | hH

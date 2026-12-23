@@ -24,7 +24,8 @@ set_option doc.verso true
 
 For real inner product spaces $`V` and $`W` of the same finite dimension $`n`, equipped with
 orientations $`o_V` and $`o_W`, an $`\mathbb{R}`-linear map $`A \colon V \to W` pulls the target
-oriented volume form $`\mathrm{vol}_{o_W}` back to a scalar multiple of $`\mathrm{vol}_{o_V}`. That scalar is the
+oriented volume form $`\mathrm{vol}_{o_W}` back to a scalar multiple of $`\mathrm{vol}_{o_V}`.
+That scalar is the
 *oriented Jacobian* $`J_{o_V, o_W}(A)` ($`J_{o_V, o_W}(A)`): for every $`n`-tuple
 $`v \colon \operatorname{Fin}(n) \to V`,
 $$`\mathrm{vol}_{o_W}(A v_0, \dots, A v_{n-1}) = J_{o_V, o_W}(A) \, \mathrm{vol}_{o_V}(v_0, \dots, v_{n-1}).`

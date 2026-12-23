@@ -7,41 +7,45 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Continuous
 public import Mathlib.Analysis.Normed.Group.BallSphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rays leaving the closed unit ball
 
-Let `x` and `y` be distinct points of a real inner product space `E`, with `x` in the closed unit
-ball. The ray `t ↦ x + t • (x - y)`, `t ≥ 0`, starts at `x` and points away from `y`; it meets the
-unit sphere at the time `TauCeti.unitSphereRayTime y x`, the larger root of the quadratic equation
-`‖x + t • (x - y)‖ ^ 2 = 1`, which is nonnegative. That root is given by an explicit formula, so it
-depends continuously on `x` and `y`, and it vanishes when `x` already lies on the unit sphere and
-`y` lies in the closed ball.
+Let $`x` and $`y` be distinct points of a real inner product space $`E`, with $`x` in the closed
+unit ball. The ray $`t \mapsto x + t \cdot (x - y)`, $`t \ge 0`, starts at $`x` and points away from
+$`y`; it meets the unit sphere at the time {forward}`TauCeti.unitSphereRayTime` applied to $`y` and
+$`x`, the larger root of the quadratic equation $`\|x + t \cdot (x - y)\|^2 = 1`, which is
+nonnegative. That root is given by an explicit formula, so it depends continuously on $`x` and $`y`,
+and it vanishes when $`x` already lies on the unit sphere and $`y` lies in the closed ball.
 
-For a self-map `f` of the closed unit ball without fixed points, following the ray from `f x`
-through `x` therefore gives a retraction of the ball onto its boundary sphere
-(`ContinuousMap.closedBallRayRetraction`). This is the geometric half of the classical deduction
-of Brouwer's fixed-point theorem from the no-retraction theorem.
+For a self-map $`f` of the closed unit ball without fixed points, following the ray from $`f(x)`
+through $`x` therefore gives a retraction of the ball onto its boundary sphere
+({forward}`ContinuousMap.closedBallRayRetraction`). This is the geometric half of the classical
+deduction of Brouwer's fixed-point theorem from the no-retraction theorem.
 
 ## Main definitions
 
-* `TauCeti.unitSphereRayTime y x`: the time at which the ray from `y` through `x` meets the unit
-  sphere, beyond `x`.
-* `ContinuousMap.closedBallRayRetraction f hf`: the retraction of the closed unit ball onto the
-  unit sphere along the rays from `f x` through `x`.
+* {forward}`TauCeti.unitSphereRayTime` applied to $`y` and $`x`: the time at which the ray from $`y`
+  through $`x` meets the unit sphere, beyond $`x`.
+* {forward}`ContinuousMap.closedBallRayRetraction` applied to $`f` and hf: the retraction of the
+  closed unit ball onto the unit sphere along the rays from $`f(x)` through $`x`.
 
 ## Main results
 
-* `TauCeti.norm_add_unitSphereRayTime_smul_sub`: `x + unitSphereRayTime y x • (x - y)` lies on
-  the unit sphere when `‖x‖ ≤ 1` and `x ≠ y`.
-* `TauCeti.unitSphereRayTime_eq_zero`: the time vanishes when `x` lies on the unit sphere and
-  `‖y‖ ≤ 1`.
-* `ContinuousMap.closedBallRayRetraction_apply_of_mem_sphere`: the retraction fixes the unit
-  sphere.
+* {forward}`TauCeti.norm_add_unitSphereRayTime_smul_sub`:
+  $`x + \operatorname{unitSphereRayTime}(y, x) \cdot (x - y)` lies on the unit sphere when
+  $`\|x\| \le 1` and $`x \ne y`.
+* {forward}`TauCeti.unitSphereRayTime_eq_zero`: the time vanishes when $`x` lies on the unit sphere
+  and $`\|y\| \le 1`.
+* {forward}`ContinuousMap.closedBallRayRetraction_apply_of_mem_sphere`: the retraction fixes the
+  unit sphere.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.1, Corollary 2.15.
+* A. Hatcher, _Algebraic Topology_, Section 2.1, Corollary 2.15.
 -/
 
 public section
@@ -55,14 +59,14 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 namespace TauCeti
 
-/-- The time `t ≥ 0` at which the ray `t ↦ x + t • (x - y)` from `x`, pointing away from `y`,
-meets the unit sphere: the larger root of `‖x + t • (x - y)‖ ^ 2 = 1`, a root when `‖x‖ ≤ 1` and
-`x ≠ y` (`TauCeti.norm_add_unitSphereRayTime_smul_sub`). -/
+/-- The time $`t \ge 0` at which the ray $`t \mapsto x + t \cdot (x - y)` from {lean}`x`, pointing
+away from {lean}`y`, meets the unit sphere: the larger root of $`\|x + t \cdot (x - y)\|^2 = 1`, a
+root when $`\|x\| \le 1` and $`x \ne y` ({forward}`TauCeti.norm_add_unitSphereRayTime_smul_sub`). -/
 def unitSphereRayTime (y x : E) : ℝ :=
   (√(⟪x, x - y⟫ ^ 2 + ‖x - y‖ ^ 2 * (1 - ‖x‖ ^ 2)) - ⟪x, x - y⟫) / ‖x - y‖ ^ 2
 
-/-- The quadratic formula for the time at which the ray from `y` through `x` meets the unit
-sphere. -/
+/-- The quadratic formula for the time at which the ray from {lean}`y` through {lean}`x` meets the
+unit sphere. -/
 theorem unitSphereRayTime_def (y x : E) :
     unitSphereRayTime y x =
       (√(⟪x, x - y⟫ ^ 2 + ‖x - y‖ ^ 2 * (1 - ‖x‖ ^ 2)) - ⟪x, x - y⟫) / ‖x - y‖ ^ 2 :=
@@ -78,8 +82,8 @@ theorem unitSphereRayTime_nonneg (y : E) {x : E} (hx : ‖x‖ ≤ 1) : 0 ≤ un
     _ = √(⟪x, x - y⟫ ^ 2) := (Real.sqrt_sq_eq_abs _).symm
     _ ≤ _ := Real.sqrt_le_sqrt (le_add_of_nonneg_right (mul_nonneg (sq_nonneg _) h1))
 
-/-- **The ray from `y` through a point `x ≠ y` of the closed unit ball meets the unit sphere at
-time `TauCeti.unitSphereRayTime y x`.** -/
+/-- *The ray from {lean}`y` through a point $`x \ne y` of the closed unit ball meets the unit sphere
+at time {lean}`TauCeti.unitSphereRayTime y x`.* -/
 @[simp]
 theorem norm_add_unitSphereRayTime_smul_sub {x y : E} (hxy : x ≠ y) (hx : ‖x‖ ≤ 1) :
     ‖x + unitSphereRayTime y x • (x - y)‖ = 1 := by
@@ -96,9 +100,9 @@ theorem norm_add_unitSphereRayTime_smul_sub {x y : E} (hxy : x ≠ y) (hx : ‖x
     linear_combination hs
   exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 hsq
 
-/-- **A ray from a point `x` of the unit sphere pointing away from a point `y` of the closed unit
-ball leaves the ball at once**: when `‖x‖ = 1` and `‖y‖ ≤ 1`, the time
-`TauCeti.unitSphereRayTime y x` vanishes. -/
+/-- *A ray from a point {lean}`x` of the unit sphere pointing away from a point {lean}`y` of the
+closed unit ball leaves the ball at once*: when $`\|x\| = 1` and $`\|y\| \le 1`, the time
+{lean}`TauCeti.unitSphereRayTime y x` vanishes. -/
 @[simp]
 theorem unitSphereRayTime_eq_zero {x y : E} (hx : ‖x‖ = 1) (hy : ‖y‖ ≤ 1) :
     unitSphereRayTime y x = 0 := by
@@ -110,9 +114,10 @@ theorem unitSphereRayTime_eq_zero {x y : E} (hx : ‖x‖ = 1) (hy : ‖y‖ ≤
 
 end TauCeti
 
-/-- The formula `TauCeti.unitSphereRayTime (f z) (g z)` depends continuously on `z` when `f` and
-`g` are continuous and `g z ≠ f z` everywhere. Where moreover `‖g z‖ ≤ 1`, it is the time at which
-the ray from `f z` through `g z` meets the unit sphere. -/
+/-- The formula {lean}`fun z ↦ TauCeti.unitSphereRayTime (f z) (g z)` depends continuously on $`z`
+when {lean}`f` and {lean}`g` are continuous and $`g z \ne f z` everywhere. Where moreover
+$`\|g z\| \le 1`, it is the time at which the ray from $`f(z)` through $`g(z)` meets the unit
+sphere. -/
 theorem Continuous.unitSphereRayTime {X : Type*} [TopologicalSpace X] {f g : X → E}
     (hf : Continuous f) (hg : Continuous g) (h : ∀ z, g z ≠ f z) :
     Continuous fun z ↦ TauCeti.unitSphereRayTime (f z) (g z) := by
@@ -124,10 +129,10 @@ namespace ContinuousMap
 
 variable (f : C(closedBall (0 : E) 1, closedBall (0 : E) 1)) (hf : ∀ x, f x ≠ x)
 
-/-- **The ray retraction of the closed unit ball onto the unit sphere** determined by a self-map
-`f` of the ball without fixed points: a point `x` goes to the point where the ray from `f x`
-through `x` meets the unit sphere. It fixes the unit sphere
-(`ContinuousMap.closedBallRayRetraction_apply_of_mem_sphere`). -/
+/-- *The ray retraction of the closed unit ball onto the unit sphere* determined by a self-map
+{lean}`f` of the ball without fixed points: a point $`x` goes to the point where the ray from
+$`f(x)` through $`x` meets the unit sphere. It fixes the unit sphere
+({forward}`ContinuousMap.closedBallRayRetraction_apply_of_mem_sphere`). -/
 def closedBallRayRetraction : C(closedBall (0 : E) 1, sphere (0 : E) 1) where
   toFun x := ⟨x + TauCeti.unitSphereRayTime (f x : E) x • ((x : E) - f x),
     mem_sphere_zero_iff_norm.2 <| TauCeti.norm_add_unitSphereRayTime_smul_sub
@@ -137,8 +142,8 @@ def closedBallRayRetraction : C(closedBall (0 : E) 1, sphere (0 : E) 1) where
       fun x h ↦ hf x (Subtype.ext h.symm)
     fun_prop
 
-/-- The ray retraction sends `x` to `x + t • (x - f x)`, with `t` the time at which the ray from
-`f x` through `x` meets the unit sphere. -/
+/-- The ray retraction sends {lean}`x` to $`x + t \cdot (x - f x)`, with $`t` the time at which the
+ray from {lean}`f x` through {lean}`x` meets the unit sphere. -/
 @[simp]
 lemma coe_closedBallRayRetraction_apply (x : closedBall (0 : E) 1) :
     (closedBallRayRetraction f hf x : E) =

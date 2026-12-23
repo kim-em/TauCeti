@@ -12,64 +12,70 @@ public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
 import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.Analysis.InnerProductSpace.Projection.Basic
 import TauCeti.MeasureTheory.Measure.Typeclasses.NullSingletonClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral types and the Lebesgue decomposition of diagonal measures
 
-Let `P` be a projection-valued measure on a measurable space `X`, for instance the spectral
-measure of a self-adjoint operator on `ℝ`, and let `ν` be a reference measure with zero singleton
-masses, for instance Lebesgue measure. A vector is of *absolutely continuous*,
-*singular continuous* or *pure point* type when its diagonal measure `μ_f = P.diag f` is
-absolutely continuous with respect to `ν`, is mutually singular to `ν` with zero singleton masses,
-or is carried by a countable set.
+Let $`P` be a projection-valued measure on a measurable space $`X`, for instance the spectral
+measure of a self-adjoint operator on $`\mathbb{R}`, and let $`\nu` be a reference measure with zero
+singleton masses, for instance Lebesgue measure. A vector is of _absolutely continuous_, _singular
+continuous_ or _pure point_ type when its diagonal measure $`\mu_f = \operatorname{diag}_P(f)` is
+absolutely continuous with respect to $`\nu`, is mutually singular to $`\nu` with zero singleton
+masses, or is carried by a countable set.
 
-This file shows that the three types realise the Lebesgue decomposition of the diagonal measures:
-if `f = f_ac + f_sc + f_pp` with each `f_xx` of type `xx`, then `μ_f` is the sum of the three
-component measures, `μ_{f_ac}` is the absolutely continuous part of `μ_f`, `μ_{f_sc} + μ_{f_pp}` is
-its singular part, `μ_{f_pp}` is its atomic part (the restriction of `μ_f` to its atoms) and
-`μ_{f_sc}` is its singular continuous part. The scalar split of `μ_f` is
-`MeasureTheory.Measure.atomicPart_add_withDensity_rnDeriv_add_singularContinuousPart`; the work
-here is the additivity of `μ` over the vector decomposition, which rests on the spectral
+This file shows that the three types realise the Lebesgue decomposition of the diagonal measures: if
+$`f = f_{ac} + f_{sc} + f_{pp}` with each $`f_{xx}` of type $`xx`, then $`\mu_f` is the sum of the
+three component measures, $`\mu_{f_{ac}}` is the absolutely continuous part of $`\mu_f`,
+$`\mu_{f_{sc}} + \mu_{f_{pp}}` is its singular part, $`\mu_{f_{pp}}` is its atomic part (the
+restriction of $`\mu_f` to its atoms) and $`\mu_{f_{sc}}` is its singular continuous part. The
+scalar split of $`\mu_f` is
+{name}`MeasureTheory.Measure.atomicPart_add_withDensity_rnDeriv_add_singularContinuousPart`; the
+work here is the additivity of $`\mu` over the vector decomposition, which rests on the spectral
 orthogonality of vectors with mutually singular diagonal measures. The three-type statements are
-assembled from two-component splits, absolutely continuous plus singular and diffuse plus
-countably carried, which hold under weaker hypotheses.
+assembled from two-component splits, absolutely continuous plus singular and diffuse plus countably
+carried, which hold under weaker hypotheses.
 
 ## Main results
 
-* `TauCeti.ProjValMeasure.diag_add_of_mem_orthogonal`: spectral orthogonality for subspaces,
-  `μ_{ξ + η} = μ_ξ + μ_η` for `ξ ∈ U`, `η ∈ Uᗮ`, where the orthogonal projection onto `U`
-  commutes with every `P(B)`. It specialises
-  `TauCeti.ProjValMeasure.diag_add_of_forall_inner_proj_eq_zero`; the case of mutually singular
-  diagonal measures is `TauCeti.ProjValMeasure.diag_add_of_mutuallySingular`.
-* `TauCeti.ProjValMeasure.withDensity_rnDeriv_diag_add`,
-  `TauCeti.ProjValMeasure.singularPart_diag_add`: for `μ_ξ ≪ ν` and `μ_η ⟂ₘ ν`, the Lebesgue
-  decomposition of `μ_{ξ + η}` relative to `ν` is `μ_ξ + μ_η`.
-* `TauCeti.ProjValMeasure.atomicPart_diag_add`, `TauCeti.ProjValMeasure.diffusePart_diag_add`:
-  for `μ_ξ` with zero singleton masses and `μ_η` carried by a countable set, the atomic and
-  diffuse parts of `μ_{ξ + η}` are `μ_η` and `μ_ξ`.
-* `TauCeti.ProjValMeasure.exists_diag_eq_withDensity_rnDeriv`,
-  `TauCeti.ProjValMeasure.exists_diag_eq_singularPart`,
-  `TauCeti.ProjValMeasure.exists_diag_eq_singularContinuousPart`: the absolutely continuous,
-  singular and singular continuous parts of every diagonal measure are diagonal measures of
-  vectors.
-* `TauCeti.ProjValMeasure.exists_diag_absolutelyContinuous_sum_restrict_forall_diag_ne_zero`:
+* {forward}`TauCeti.ProjValMeasure.diag_add_of_mem_orthogonal`: spectral orthogonality for
+  subspaces, $`\mu_{\xi + \eta} = \mu_{\xi} + \mu_{\eta}` for $`\xi \in U`, $`\eta \in U^\perp`,
+  where the orthogonal projection onto $`U` commutes with every $`P(B)`. It specialises
+  {name}`TauCeti.ProjValMeasure.diag_add_of_forall_inner_proj_eq_zero`; the case of mutually
+  singular diagonal measures is {name}`TauCeti.ProjValMeasure.diag_add_of_mutuallySingular`.
+* {forward}`TauCeti.ProjValMeasure.withDensity_rnDeriv_diag_add`,
+  {forward}`TauCeti.ProjValMeasure.singularPart_diag_add`: for $`\mu_{\xi} \ll \nu` and
+  $`\mu_{\eta} \perp_m \nu`, the Lebesgue decomposition of $`\mu_{\xi + \eta}` relative to $`\nu` is
+  $`\mu_{\xi} + \mu_{\eta}`.
+* {forward}`TauCeti.ProjValMeasure.atomicPart_diag_add`,
+  {forward}`TauCeti.ProjValMeasure.diffusePart_diag_add`: for $`\mu_{\xi}` with zero singleton
+  masses and $`\mu_{\eta}` carried by a countable set, the atomic and diffuse parts of
+  $`\mu_{\xi + \eta}` are $`\mu_{\eta}` and $`\mu_{\xi}`.
+* {forward}`TauCeti.ProjValMeasure.exists_diag_eq_withDensity_rnDeriv`,
+  {forward}`TauCeti.ProjValMeasure.exists_diag_eq_singularPart`,
+  {forward}`TauCeti.ProjValMeasure.exists_diag_eq_singularContinuousPart`: the absolutely
+  continuous, singular and singular continuous parts of every diagonal measure are diagonal measures
+  of vectors.
+* {forward}`TauCeti.ProjValMeasure.exists_diag_absolutelyContinuous_sum_restrict_forall_diag_ne_zero`:
   vectors charging countably many pairwise disjoint sets glue to a single vector charging all of
   them, whose diagonal measure is dominated by the pieces of the glued diagonal measures.
-  `TauCeti.ProjValMeasure.exists_diag_absolutelyContinuous_forall_diag_ne_zero` keeps absolute
-  continuity with respect to a reference measure.
-* `TauCeti.ProjValMeasure.diag_add_add_of_spectralType`: `μ_f` is the sum of the measures of the
-  three type components.
-* `TauCeti.ProjValMeasure.withDensity_rnDeriv_diag_of_spectralType`,
-  `TauCeti.ProjValMeasure.singularPart_diag_of_spectralType`,
-  `TauCeti.ProjValMeasure.atomicPart_diag_of_spectralType`,
-  `TauCeti.ProjValMeasure.singularContinuousPart_diag_of_spectralType`: the components realise the
-  absolutely continuous, singular, atomic and singular continuous parts of `μ_f`.
+  {forward}`TauCeti.ProjValMeasure.exists_diag_absolutelyContinuous_forall_diag_ne_zero` keeps
+  absolute continuity with respect to a reference measure.
+* {forward}`TauCeti.ProjValMeasure.diag_add_add_of_spectralType`: $`\mu_f` is the sum of the
+  measures of the three type components.
+* {forward}`TauCeti.ProjValMeasure.withDensity_rnDeriv_diag_of_spectralType`,
+  {forward}`TauCeti.ProjValMeasure.singularPart_diag_of_spectralType`,
+  {forward}`TauCeti.ProjValMeasure.atomicPart_diag_of_spectralType`,
+  {forward}`TauCeti.ProjValMeasure.singularContinuousPart_diag_of_spectralType`: the components
+  realise the absolutely continuous, singular, atomic and singular continuous parts of $`\mu_f`.
 
 ## References
 
-* G. Teschl, *Mathematical Methods in Quantum Mechanics*, Graduate Studies in Mathematics 99,
+* G. Teschl, _Mathematical Methods in Quantum Mechanics_, Graduate Studies in Mathematics 99,
   AMS 2009, Section 3.3, (3.83) and Lemma 3.19.
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*,
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_,
   Section VII.2.
 -/
 
@@ -86,8 +92,8 @@ variable {X H : Type*} [MeasurableSpace X]
 
 /-! ### Spectral orthogonality -/
 
-/-- Spectral orthogonality for orthogonal subspaces: if the orthogonal projection onto `U`
-commutes with every `P(B)`, then the diagonal measures add over `ξ ∈ U` and `η ∈ Uᗮ`. -/
+/-- Spectral orthogonality for orthogonal subspaces: if the orthogonal projection onto {lean}`U`
+commutes with every $`P(B)`, then the diagonal measures add over $`\xi \in U` and {lean}`η ∈ Uᗮ`. -/
 theorem diag_add_of_mem_orthogonal (P : ProjValMeasure X H) (U : Submodule ℂ H)
     [U.HasOrthogonalProjection]
     (hU : ∀ (B : Set X) (hB : MeasurableSet B), Commute U.starProjection (P.proj B hB))
@@ -99,34 +105,34 @@ theorem diag_add_of_mem_orthogonal (P : ProjValMeasure X H) (U : Submodule ℂ H
 
 /-! ### Two-component splits -/
 
-/-- If the diagonal measure of `ξ` has zero singleton masses and that of `η` is carried by a
-countable set, the diagonal measure of `ξ + η` is the sum of the two. -/
+/-- If the diagonal measure of {lean}`ξ` has zero singleton masses and that of {lean}`η` is carried
+by a countable set, the diagonal measure of $`\xi + \eta` is the sum of the two. -/
 theorem diag_add_of_countable (P : ProjValMeasure X H) {ξ η : H} {S : Set X}
     [NullSingletonClass (P.diag ξ)] (hS : S.Countable) (hη : P.diag η Sᶜ = 0) :
     P.diag (ξ + η) = P.diag ξ + P.diag η :=
   P.diag_add_of_mutuallySingular (MutuallySingular.of_countable hS hη).symm
 
-/-- If the diagonal measure of `ξ` has zero singleton masses and that of `η` is carried by a
-countable set, the atomic part of the diagonal measure of `ξ + η` is the diagonal measure of
-`η`. -/
+/-- If the diagonal measure of {lean}`ξ` has zero singleton masses and that of {lean}`η` is carried
+by a countable set, the atomic part of the diagonal measure of $`\xi + \eta` is the diagonal measure
+of {lean}`η`. -/
 theorem atomicPart_diag_add (P : ProjValMeasure X H) {ξ η : H}
     {S : Set X} [NullSingletonClass (P.diag ξ)] (hS : S.Countable) (hη : P.diag η Sᶜ = 0) :
     atomicPart (P.diag (ξ + η)) = P.diag η :=
   (eq_atomicPart_and_eq_diffusePart_of_eq_add hS hη
     ((P.diag_add_of_countable hS hη).trans (add_comm _ _))).1.symm
 
-/-- If the diagonal measure of `ξ` has zero singleton masses and that of `η` is carried by a
-countable set, the diffuse part of the diagonal measure of `ξ + η` is the diagonal measure of
-`ξ`. -/
+/-- If the diagonal measure of {lean}`ξ` has zero singleton masses and that of {lean}`η` is carried
+by a countable set, the diffuse part of the diagonal measure of $`\xi + \eta` is the diagonal
+measure of {lean}`ξ`. -/
 theorem diffusePart_diag_add (P : ProjValMeasure X H) {ξ η : H}
     {S : Set X} [NullSingletonClass (P.diag ξ)] (hS : S.Countable) (hη : P.diag η Sᶜ = 0) :
     diffusePart (P.diag (ξ + η)) = P.diag ξ :=
   (eq_atomicPart_and_eq_diffusePart_of_eq_add hS hη
     ((P.diag_add_of_countable hS hη).trans (add_comm _ _))).2.symm
 
-/-- If the diagonal measure of `ξ` is absolutely continuous with respect to `ν` and that of `η` is
-mutually singular to `ν`, the absolutely continuous part of the diagonal measure of `ξ + η` is the
-diagonal measure of `ξ`. -/
+/-- If the diagonal measure of {lean}`ξ` is absolutely continuous with respect to {lean}`ν` and that
+of {lean}`η` is mutually singular to {lean}`ν`, the absolutely continuous part of the diagonal
+measure of $`\xi + \eta` is the diagonal measure of {lean}`ξ`. -/
 theorem withDensity_rnDeriv_diag_add (P : ProjValMeasure X H) {ν : Measure X} [SigmaFinite ν]
     {ξ η : H} (hξ : P.diag ξ ≪ ν) (hη : P.diag η ⟂ₘ ν) :
     ν.withDensity ((P.diag (ξ + η)).rnDeriv ν) = P.diag ξ := by
@@ -135,9 +141,9 @@ theorem withDensity_rnDeriv_diag_add (P : ProjValMeasure X H) {ν : Measure X} [
   rw [P.diag_add_of_mutuallySingular (hη.mono_ac .rfl hξ).symm,
     (P.diag ξ).withDensity_rnDeriv_eq ν hξ, add_comm]
 
-/-- If the diagonal measure of `ξ` is absolutely continuous with respect to `ν` and that of `η` is
-mutually singular to `ν`, the singular part of the diagonal measure of `ξ + η` is the diagonal
-measure of `η`. -/
+/-- If the diagonal measure of {lean}`ξ` is absolutely continuous with respect to {lean}`ν` and that
+of {lean}`η` is mutually singular to {lean}`ν`, the singular part of the diagonal measure of
+$`\xi + \eta` is the diagonal measure of {lean}`η`. -/
 theorem singularPart_diag_add (P : ProjValMeasure X H) {ν : Measure X} [SigmaFinite ν]
     {ξ η : H} (hξ : P.diag ξ ≪ ν) (hη : P.diag η ⟂ₘ ν) :
     (P.diag (ξ + η)).singularPart ν = P.diag η := by
@@ -146,7 +152,7 @@ theorem singularPart_diag_add (P : ProjValMeasure X H) {ν : Measure X} [SigmaFi
     (P.diag ξ).withDensity_rnDeriv_eq ν hξ, add_comm]
 
 /-- The absolutely continuous part of every diagonal measure is itself a diagonal measure: some
-vector `g` has diagonal measure `ν.withDensity ((P.diag f).rnDeriv ν)`. -/
+vector $`g` has diagonal measure {lean}`ν.withDensity ((P.diag f).rnDeriv ν)`. -/
 theorem exists_diag_eq_withDensity_rnDeriv (P : ProjValMeasure X H) (ν : Measure X) (f : H) :
     ∃ g : H, P.diag g = ν.withDensity ((P.diag f).rnDeriv ν) := by
   -- With a Lebesgue decomposition, `g` is the projection of `f` onto the null set `S` of the
@@ -166,8 +172,8 @@ theorem exists_diag_eq_withDensity_rnDeriv (P : ProjValMeasure X H) (ν : Measur
         simpa using hx)]
   · exact ⟨0, by simp [rnDeriv_of_not_haveLebesgueDecomposition hdec]⟩
 
-/-- The singular part of every diagonal measure is itself a diagonal measure: some vector `g` has
-diagonal measure `(P.diag f).singularPart ν`. -/
+/-- The singular part of every diagonal measure is itself a diagonal measure: some vector $`g` has
+diagonal measure {lean}`(P.diag f).singularPart ν`. -/
 theorem exists_diag_eq_singularPart (P : ProjValMeasure X H) (ν : Measure X) (f : H) :
     ∃ g : H, P.diag g = (P.diag f).singularPart ν := by
   -- With a Lebesgue decomposition, `g` is the projection of `f` onto the `ν`-null set `Sᶜ`, where
@@ -179,7 +185,8 @@ theorem exists_diag_eq_singularPart (P : ProjValMeasure X H) (ν : Measure X) (f
   · exact ⟨0, by simp [singularPart_of_not_haveLebesgueDecomposition hdec]⟩
 
 /-- With measurable singletons, the singular continuous part of every diagonal measure is itself a
-diagonal measure: some vector `g` has diagonal measure `singularContinuousPart (P.diag f) ν`. -/
+diagonal measure: some vector $`g` has diagonal measure {lean}`singularContinuousPart (P.diag f) ν`.
+-/
 theorem exists_diag_eq_singularContinuousPart [MeasurableSingletonClass X]
     (P : ProjValMeasure X H) (ν : Measure X) (f : H) :
     ∃ g : H, P.diag g = singularContinuousPart (P.diag f) ν := by
@@ -188,10 +195,10 @@ theorem exists_diag_eq_singularContinuousPart [MeasurableSingletonClass X]
   exact ⟨g, by rw [hg, P.diag_proj, singularContinuousPart_def, diffusePart_def]⟩
 
 open Function in
-/-- Spectrally disjoint vectors glue: if `A i`, for `i` in a countable type, are pairwise disjoint
-measurable sets and each `g i` charges `A i`, then a single vector charges every `A i`, and its
+/-- Spectrally disjoint vectors glue: if $`A_i`, for $`i` in a countable type, are pairwise disjoint
+measurable sets and each $`g_i` charges $`A_i`, then a single vector charges every $`A_i`, and its
 diagonal measure is absolutely continuous with respect to the sum of the restrictions of the
-diagonal measures of the `g i` to the `A i`. -/
+diagonal measures of the $`g_i` to the $`A_i`. -/
 theorem exists_diag_absolutelyContinuous_sum_restrict_forall_diag_ne_zero
     (P : ProjValMeasure X H) {ι : Type*} [Countable ι] {A : ι → Set X}
     (hA : ∀ i, MeasurableSet (A i)) (hd : Pairwise (Disjoint on A)) {g : ι → H}
@@ -240,10 +247,10 @@ theorem exists_diag_absolutelyContinuous_sum_restrict_forall_diag_ne_zero
     simp [c, hw j]
 
 open Function in
-/-- Spectrally disjoint vectors glue: if `A i`, for `i` in a countable type, are pairwise disjoint
-measurable sets and each `g i` has diagonal measure absolutely continuous with respect to `ν` and
-charging `A i`, then a single vector with diagonal measure absolutely continuous with respect to
-`ν` charges every `A i`. -/
+/-- Spectrally disjoint vectors glue: if $`A_i`, for $`i` in a countable type, are pairwise disjoint
+measurable sets and each $`g_i` has diagonal measure absolutely continuous with respect to {lean}`ν`
+and charging $`A_i`, then a single vector with diagonal measure absolutely continuous with respect
+to {lean}`ν` charges every $`A_i`. -/
 theorem exists_diag_absolutelyContinuous_forall_diag_ne_zero (P : ProjValMeasure X H)
     {ν : Measure X} {ι : Type*} [Countable ι] {A : ι → Set X}
     (hA : ∀ i, MeasurableSet (A i)) (hd : Pairwise (Disjoint on A)) {g : ι → H}
@@ -256,9 +263,11 @@ theorem exists_diag_absolutelyContinuous_forall_diag_ne_zero (P : ProjValMeasure
 
 /-! ### The three spectral types
 
-Throughout, `ν` is a reference measure with zero singleton masses, `f_ac` has diagonal measure
-absolutely continuous with respect to `ν`, `f_sc` has diagonal measure mutually singular to `ν`
-with zero singleton masses, and `f_pp` has diagonal measure carried by a countable set `S`. -/
+Throughout, $`\nu` is a reference measure with zero singleton masses, $`f_{ac}` has diagonal measure
+absolutely continuous with respect to $`\nu`, $`f_{sc}` has diagonal measure mutually singular to
+$`\nu` with zero singleton masses, and $`f_{pp}` has diagonal measure carried by a countable set
+$`S`.
+-/
 
 variable {ν : Measure X} [NullSingletonClass ν]
 
@@ -271,8 +280,8 @@ theorem diag_add_add_of_spectralType (P : ProjValMeasure X H) {fac fsc fpp : H} 
   have := NullSingletonClass.of_absolutelyContinuous hac
   rw [P.diag_add_of_countable hS hpp, P.diag_add_of_mutuallySingular (hsc.mono_ac .rfl hac).symm]
 
-/-- The absolutely continuous component realises the absolutely continuous part of the
-diagonal measure: `ν.withDensity (μ_f.rnDeriv ν) = μ_{f_ac}`. -/
+/-- The absolutely continuous component realises the absolutely continuous part of the diagonal
+measure: $`\operatorname{withDensity}(\nu, \operatorname{rnDeriv}(\mu_f, \nu)) = \mu_{f_{ac}}`. -/
 theorem withDensity_rnDeriv_diag_of_spectralType [SigmaFinite ν] (P : ProjValMeasure X H)
     {fac fsc fpp : H} {S : Set X} (hac : P.diag fac ≪ ν) (hsc : P.diag fsc ⟂ₘ ν)
     (hS : S.Countable) (hpp : P.diag fpp Sᶜ = 0) :
@@ -282,7 +291,7 @@ theorem withDensity_rnDeriv_diag_of_spectralType [SigmaFinite ν] (P : ProjValMe
     (P.mutuallySingular_diag_add hsc (.of_countable hS hpp))
 
 /-- The singular continuous and pure point components together realise the singular part of the
-diagonal measure: `μ_f.singularPart ν = μ_{f_sc} + μ_{f_pp}`. -/
+diagonal measure: $`\operatorname{singularPart}(\mu_f, \nu) = \mu_{f_{sc}} + \mu_{f_{pp}}`. -/
 theorem singularPart_diag_of_spectralType [SigmaFinite ν] (P : ProjValMeasure X H)
     {fac fsc fpp : H} {S : Set X} (hac : P.diag fac ≪ ν) (hsc : P.diag fsc ⟂ₘ ν)
     [NullSingletonClass (P.diag fsc)] (hS : S.Countable) (hpp : P.diag fpp Sᶜ = 0) :
@@ -292,7 +301,7 @@ theorem singularPart_diag_of_spectralType [SigmaFinite ν] (P : ProjValMeasure X
     P.diag_add_of_countable hS hpp]
 
 /-- The pure point component realises the atomic part of the diagonal measure, its restriction to
-the points of positive mass: `atomicPart μ_f = μ_{f_pp}`. -/
+the points of positive mass: $`\operatorname{atomicPart}(\mu_f) = \mu_{f_{pp}}`. -/
 theorem atomicPart_diag_of_spectralType (P : ProjValMeasure X H)
     {fac fsc fpp : H} {S : Set X} (hac : P.diag fac ≪ ν) [NullSingletonClass (P.diag fsc)]
     (hS : S.Countable) (hpp : P.diag fpp Sᶜ = 0) :
@@ -300,10 +309,10 @@ theorem atomicPart_diag_of_spectralType (P : ProjValMeasure X H)
   have := NullSingletonClass.of_absolutelyContinuous hac
   exact P.atomicPart_diag_add hS hpp
 
-/-- The singular continuous component realises the singular continuous part of the diagonal
-measure: `singularContinuousPart μ_f ν = μ_{f_sc}`. By
-`MeasureTheory.Measure.singularContinuousPart_eq_restrict_singularPart` this is the restriction of
-`μ_f.singularPart ν` to the points of zero mass. -/
+/-- The singular continuous component realises the singular continuous part of the diagonal measure:
+$`\operatorname{singularContinuousPart}(\mu_f, \nu) = \mu_{f_{sc}}`. By
+{name}`MeasureTheory.Measure.singularContinuousPart_eq_restrict_singularPart` this is the
+restriction of $`\operatorname{singularPart}(\mu_f, \nu)` to the points of zero mass. -/
 theorem singularContinuousPart_diag_of_spectralType [SigmaFinite ν]
     (P : ProjValMeasure X H) {fac fsc fpp : H} {S : Set X} (hac : P.diag fac ≪ ν)
     (hsc : P.diag fsc ⟂ₘ ν) [NullSingletonClass (P.diag fsc)] (hS : S.Countable)

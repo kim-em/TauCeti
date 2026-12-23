@@ -10,29 +10,32 @@ public import TauCeti.Analysis.InnerProductSpace.Positive.FunctionalCalculus
 import TauCeti.Algebra.Algebra.StrictPositivity
 import TauCeti.Analysis.InnerProductSpace.FunctionalCalculusComparison
 import TauCeti.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Commute
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth positive and negative spectral projections
 
-For an invertible self-adjoint operator `A` on a finite-dimensional real inner product space,
+For an invertible self-adjoint operator $`A` on a finite-dimensional real inner product space,
 the orthogonal projections onto its negative and positive spectral subspaces are
-`(1 - A * (A * A) ^ (-(1 / 2))) / 2` and
-`(1 + A * (A * A) ^ (-(1 / 2))) / 2`, respectively.
+$`(1 - A \cdot (A \cdot A)^{-(1 / 2)}) / 2` and
+$`(1 + A \cdot (A \cdot A)^{-(1 / 2)}) / 2`, respectively.
 Consequently these native spectral projections depend smoothly, even real analytically, on
-`A` as long as it remains self-adjoint and invertible. No smoothly varying eigenbasis is needed.
+$`A` as long as it remains self-adjoint and invertible. No smoothly varying eigenbasis is needed.
 
-These formulas supply smooth local projections for splitting a nondegenerate symmetric form
-into its positive and negative subbundles. They concern the existing
-`Module.End.pointSpectralSubspace` and `Submodule.starProjection`, not new choices of subspaces
-or projections. The invertibility hypothesis excludes eigenvalues crossing zero; dimension zero
-is allowed. The same formula shows that the congruence `B * A * B` by `B = (A * A) ^ (-(1 / 4))`
-is the difference `1 - 2 Π` of the positive and negative spectral projections, where `Π` is the
-negative one (`ContinuousLinearMap.mul_self_rpow_mul_mul_mul_self_rpow`).
+These formulas supply smooth local projections for splitting a nondegenerate symmetric form into its
+positive and negative subbundles. They concern the existing {name}`Module.End.pointSpectralSubspace`
+and {name}`Submodule.starProjection`, not new choices of subspaces or projections. The invertibility
+hypothesis excludes eigenvalues crossing zero; dimension zero is allowed. The same formula shows
+that the congruence $`B \cdot A \cdot B` by $`B = (A \cdot A)^{-(1 / 4)}` is the difference
+$`1 - 2 \Pi` of the positive and negative spectral projections, where $`\Pi` is the negative one
+({forward}`ContinuousLinearMap.mul_self_rpow_mul_mul_mul_self_rpow`).
 
 ## References
 
-* R. Bhatia, *Matrix Analysis*, Springer, 1997, Chapter V (matrix functions).
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
+* R. Bhatia, _Matrix Analysis_, Springer, 1997, Chapter V (matrix functions).
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
 -/
 
 public section
@@ -100,9 +103,9 @@ theorem starProjection_pointSpectralSubspace_Ioi_zero_eq (A : E →L[ℝ] E) (hA
     neg_mul_neg, neg_mul, mul_neg, neg_neg, sub_neg_eq_add] using
     starProjection_pointSpectralSubspace_Iio_zero_eq (-A) hA.neg hunit.neg
 
-/-- For an invertible self-adjoint operator `A`, the congruence `B * A * B` by
-`B = (A * A) ^ (-(1 / 4))` is the difference `1 - 2 Π` of the orthogonal spectral projections, where
-`Π` projects onto the negative spectral subspace. -/
+/-- For an invertible self-adjoint operator {lean}`A`, the congruence $`B \cdot A \cdot B` by
+$`B = (A \cdot A)^{-(1 / 4)}` is the difference $`1 - 2 \Pi` of the orthogonal spectral projections,
+where $`\Pi` projects onto the negative spectral subspace. -/
 theorem mul_self_rpow_mul_mul_mul_self_rpow (A : E →L[ℝ] E) (hA : IsSelfAdjoint A)
     (hunit : IsUnit A) :
     (A * A) ^ (-(1 / 4) : ℝ) * A * (A * A) ^ (-(1 / 4) : ℝ) =
@@ -114,8 +117,8 @@ theorem mul_self_rpow_mul_mul_mul_self_rpow (A : E →L[ℝ] E) (hA : IsSelfAdjo
     (hc _).eq]
   norm_num
 
-/-- A real power of `A * A` commutes with the orthogonal projection onto the negative spectral
-subspace of an invertible self-adjoint operator `A`. -/
+/-- A real power of $`A \cdot A` commutes with the orthogonal projection onto the negative spectral
+subspace of an invertible self-adjoint operator {lean}`A`. -/
 theorem commute_mul_self_rpow_starProjection (A : E →L[ℝ] E) (hA : IsSelfAdjoint A)
     (hunit : IsUnit A) (s : ℝ) :
     Commute ((A * A) ^ s)

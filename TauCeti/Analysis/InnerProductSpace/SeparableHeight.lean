@@ -13,13 +13,15 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.CompContinuousLinearEquiv
 import Mathlib.Analysis.Calculus.FDeriv.WithLp
 import TauCeti.Analysis.Calculus.SecondDerivative
 
+set_option doc.verso true
+
 /-!
 # Calculus of separated heights on the Euclidean plane
 
-For a height `f (x 0) + g (x 1)` on `EuclideanSpace ℝ (Fin 2)`, the gradient consists
-of the profile derivatives, the Hessian is diagonal, and the Laplacian is the sum
-of the profile second derivatives. These formulas reduce planar differential operators
-to one-variable calculus.
+For a height {lean}`fun (f g : ℝ → ℝ) (x : EuclideanSpace ℝ (Fin 2)) => f (x 0) + g (x 1)` on
+{lean}`EuclideanSpace ℝ (Fin 2)`, the gradient consists of the profile derivatives, the Hessian is
+diagonal, and the Laplacian is the sum of the profile second derivatives. These formulas reduce
+planar differential operators to one-variable calculus.
 -/
 
 public noncomputable section

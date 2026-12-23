@@ -8,14 +8,17 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.LinearAlgebra.Dimension.LinearMap
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-rank operators as sums of rank-one operators
 
-A bounded operator `Y` of finite rank between Hilbert spaces is a finite sum of rank-one
-operators `InnerProductSpace.rankOne 𝕜 (w i) (u i)` (`TauCeti.exists_eq_sum_rankOne_of_rank_le`).
-The proof expands `Y x` in an orthonormal basis `(eᵢ)` of the range of `Y`, which gives
-`Y = Σᵢ eᵢ ⊗ (Y† eᵢ)*`.
+A bounded operator $`Y` of finite rank between Hilbert spaces is a finite sum of rank-one operators
+{name}`InnerProductSpace.rankOne` over 𝕜 applied to $`w(i)` and $`u(i)` (w, u, i)
+({forward}`TauCeti.exists_eq_sum_rankOne_of_rank_le`). The proof expands $`Y(x)` in an orthonormal
+basis $`(e_i)` of the range of $`Y`, which gives $`Y = \sum_i e_i \otimes (Y^\dagger e_i)^*`.
 -/
 
 public section
@@ -28,8 +31,8 @@ variable {𝕜 : Type*} [RCLike 𝕜] {E F : Type*}
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
 
-/-- **Finite-rank operators are sums of rank-one operators.** A finite-rank operator between
-Hilbert spaces is a finite sum of rank-one operators `w i ⊗ (u i)*`. -/
+/-- *Finite-rank operators are sums of rank-one operators.* A finite-rank operator between
+Hilbert spaces is a finite sum of rank-one operators $`w i \otimes (u i)^*`. -/
 theorem exists_eq_sum_rankOne_of_rank_le {Y : E →L[𝕜] F} {k : ℕ} (hY : Y.rank ≤ k) :
     ∃ (n : ℕ) (w : Fin n → F) (u : Fin n → E),
       Y = ∑ i, InnerProductSpace.rankOne 𝕜 (w i) (u i) := by

@@ -6,14 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projections along orthogonal complements
 
-For topologically complementary submodules `K` and `L` of an inner product space, the projection
-`K.projectionOntoL L` onto `K` along `L` is the orthogonal projection onto `K` as soon as `L` is
-orthogonal to `K` (`Submodule.coe_projectionOntoL_apply_eq_starProjection`). This applies to both
-projections of a decomposition `E = K ⊕ Kᗮ`, since `K ≤ Kᗮᗮ`.
+For topologically complementary submodules $`K` and $`L` of an inner product space, the projection
+{name}`Submodule.projectionOntoL` of $`K` and $`L` onto $`K` along $`L` is the orthogonal projection
+onto $`K` as soon as $`L` is orthogonal to $`K`
+({forward}`Submodule.coe_projectionOntoL_apply_eq_starProjection`). This applies to both projections
+of a decomposition $`E = K \oplus K^\perp`, since $`K \le K^{\perp\perp}`.
 -/
 
 public section
@@ -22,8 +26,8 @@ namespace Submodule
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- The projection onto `K` along a topological complement `L` orthogonal to `K` is the orthogonal
-projection onto `K`. -/
+/-- The projection onto {lean}`K` along a topological complement {lean}`L` orthogonal to {lean}`K`
+is the orthogonal projection onto {lean}`K`. -/
 theorem coe_projectionOntoL_apply_eq_starProjection {K L : Submodule 𝕜 E}
     [K.HasOrthogonalProjection] (h : IsTopCompl K L) (hL : L ≤ Kᗮ) (x : E) :
     (K.projectionOntoL L h x : E) = K.starProjection x :=

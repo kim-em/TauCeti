@@ -12,63 +12,69 @@ public import TauCeti.Analysis.InnerProductSpace.HilbertBasis.Basic
 public import TauCeti.Analysis.InnerProductSpace.OrthogonalFamily
 public import TauCeti.Analysis.InnerProductSpace.Parseval
 public import TauCeti.Analysis.InnerProductSpace.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schmidt series of a compact operator
 
-Let `T : E →L[𝕜] F` be a bounded map between inner product spaces over `ℝ` or `ℂ` and let `(bᵢ)`
-be a Hilbert basis of `E` whose images `T bᵢ` are pairwise orthogonal. Expanding `x` in the
-basis gives the Schmidt series
-`T x = ∑ᵢ ⟪bᵢ, x⟫ T bᵢ = ∑ᵢ sᵢ ⟪bᵢ, x⟫ fᵢ`, where `sᵢ = ‖T bᵢ‖` and the unit vectors
-`fᵢ = sᵢ⁻¹ T bᵢ`, for `sᵢ ≠ 0`, form an orthonormal family of `F`. Orthogonality of the images
-gives Pythagoras, `‖T x‖² = ∑ᵢ ‖⟪bᵢ, x⟫‖² sᵢ²`, from which the norm of `T` on vectors supported
-on a set of indices is controlled by the values `sᵢ` on that set. In particular, truncating the
-series to a finite set `s` of indices leaves an error of operator norm at most the largest `sᵢ`
-with `i ∉ s`, and each `bᵢ` with `sᵢ ≠ 0` is orthogonal to the kernel of `T`.
+Let $`T \colon E \to F` (a continuous $`\Bbbk`-linear map) be a bounded map between inner product
+spaces over $`\mathbb{R}` or $`\mathbb{C}` and let $`(b_i)` be a Hilbert basis of $`E` whose images
+$`T b_i` are pairwise orthogonal. Expanding $`x` in the basis gives the Schmidt series
+$`T x = \sum_i \langle b_i, x \rangle T b_i = \sum_i s_i \langle b_i, x \rangle f_i`, where
+$`s_i = \|T b_i\|` and the unit vectors $`f_i = s_i^{-1} T b_i`, for $`s_i \ne 0`, form an
+orthonormal family of $`F`. Orthogonality of the images gives Pythagoras,
+$`\|T x\|^2 = \sum_i \|\langle b_i, x \rangle\|^2 s_i^2`, from which the norm of $`T` on vectors
+supported on a set of indices is controlled by the values $`s_i` on that set. In particular,
+truncating the series to a finite set $`s` of indices leaves an error of operator norm at most the
+largest $`s_i` with $`i \notin s`, and each $`b_i` with $`s_i \ne 0` is orthogonal to the kernel of
+$`T`.
 
-If `T` is compact, the images of any orthonormal family `(vᵢ)` lie in a totally bounded set.
-Cover it by finitely many balls of radius `ε / 2` centred at points `y`. A large image `T vᵢ` has
-a large inner product with its centre, and by Bessel's inequality for the functional `⟪y, T ·⟫`
-this happens for only finitely many `i`. So only finitely many `‖T vᵢ‖` exceed any positive
-threshold, the values `sᵢ` tend to zero along the cofinite filter, and the Schmidt series
-converges to `T` in operator norm.
+If $`T` is compact, the images of any orthonormal family $`(v_i)` lie in a totally bounded set.
+Cover it by finitely many balls of radius $`\varepsilon / 2` centred at points $`y`. A large image
+$`T v_i` has a large inner product with its centre, and by Bessel's inequality for the functional
+$`\langle y, T \cdot \rangle` this happens for only finitely many $`i`. So only finitely many
+$`\|T v_i\|` exceed any positive threshold, the values $`s_i` tend to zero along the cofinite
+filter, and the Schmidt series converges to $`T` in operator norm.
 
 Such a basis exists for every compact operator from a Hilbert space: an orthonormal basis of
-eigenvectors of the compact positive operator `T† T`, provided by
-`ContinuousLinearMap.exists_hilbertBasis_forall_hasEigenvector`, has pairwise orthogonal images,
-since `⟪T bᵢ, T bⱼ⟫ = ⟪bᵢ, T† T bⱼ⟫`. The target need not be complete: the adjoint is taken
-after embedding `F` in its completion, which does not change inner products. The `sᵢ` are then
-the square roots of the eigenvalues of `T† T`, the singular values of `T`, and `(bᵢ)` and `(fᵢ)`
-are its right and left singular vectors.
+eigenvectors of the compact positive operator $`T^\dagger T`, provided by
+{name}`ContinuousLinearMap.exists_hilbertBasis_forall_hasEigenvector`, has pairwise orthogonal
+images, since $`\langle T b_i, T b_j \rangle = \langle b_i, T^\dagger T b_j \rangle`. The target
+need not be complete: the adjoint is taken after embedding $`F` in its completion, which does not
+change inner products. The $`s_i` are then the square roots of the eigenvalues of $`T^\dagger T`,
+the singular values of $`T`, and $`(b_i)` and $`(f_i)` are its right and left singular vectors.
 
 ## Main declarations
 
-* `HilbertBasis.hasSum_norm_sq_inner_mul_norm_sq_apply`: Pythagoras,
-  `‖T x‖² = ∑ᵢ ‖⟪bᵢ, x⟫‖² ‖T bᵢ‖²`, for pairwise orthogonal images.
-* `HilbertBasis.norm_apply_le_of_forall_inner_eq_zero` and
-  `HilbertBasis.mul_norm_le_norm_apply_of_forall_inner_eq_zero`: upper and lower bounds for `T`
-  on vectors whose coordinates vanish outside or inside a set of indices.
-* `HilbertBasis.inner_eq_zero_of_apply_eq_zero`: the basis vectors with nonzero image are
-  orthogonal to the kernel of `T`.
-* `HilbertBasis.adjoint_apply_apply`: between Hilbert spaces, each `bᵢ` is an eigenvector of
-  `T† T` with eigenvalue `‖T bᵢ‖²`.
-* `HilbertBasis.norm_sub_sum_rankOne_le`: the error of a finite truncation of the Schmidt series.
-* `Orthonormal.finite_setOf_le_norm_apply` and `Orthonormal.tendsto_norm_apply_cofinite`: for
-  compact `T` and an orthonormal family `(vᵢ)`, only finitely many `‖T vᵢ‖` exceed any positive
-  threshold.
-* `HilbertBasis.hasSum_rankOne`: for compact `T`, the Schmidt series
-  `∑ᵢ ⟪bᵢ, ·⟫ T bᵢ` converges to `T` in operator norm.
-* `IsCompactOperator.exists_hilbertBasis_pairwise_inner_eq_zero`: a compact operator from a
+* {forward}`HilbertBasis.hasSum_norm_sq_inner_mul_norm_sq_apply`: Pythagoras,
+  $`\|T x\|^2 = \sum_i \|\langle b_i, x \rangle\|^2 \|T b_i\|^2`, for pairwise orthogonal images.
+* {forward}`HilbertBasis.norm_apply_le_of_forall_inner_eq_zero` and
+  {forward}`HilbertBasis.mul_norm_le_norm_apply_of_forall_inner_eq_zero`: upper and lower bounds for
+  $`T` on vectors whose coordinates vanish outside or inside a set of indices.
+* {forward}`HilbertBasis.inner_eq_zero_of_apply_eq_zero`: the basis vectors with nonzero image are
+  orthogonal to the kernel of $`T`.
+* {forward}`HilbertBasis.adjoint_apply_apply`: between Hilbert spaces, each $`b_i` is an eigenvector
+  of $`T^\dagger T` with eigenvalue $`\|T b_i\|^2`.
+* {forward}`HilbertBasis.norm_sub_sum_rankOne_le`: the error of a finite truncation of the Schmidt
+  series.
+* {forward}`Orthonormal.finite_setOf_le_norm_apply` and
+  {forward}`Orthonormal.tendsto_norm_apply_cofinite`: for compact $`T` and an orthonormal family
+  $`(v_i)`, only finitely many $`\|T v_i\|` exceed any positive threshold.
+* {forward}`HilbertBasis.hasSum_rankOne`: for compact $`T`, the Schmidt series
+  $`\sum_i \langle b_i, \cdot \rangle T b_i` converges to $`T` in operator norm.
+* {forward}`IsCompactOperator.exists_hilbertBasis_pairwise_inner_eq_zero`: a compact operator from a
   Hilbert space sends some Hilbert basis to pairwise orthogonal vectors.
 
 ## References
 
 * E. Schmidt, *Zur Theorie der linearen und nichtlinearen Integralgleichungen. I. Teil:
-  Entwicklung willkürlicher Funktionen nach Systemen vorgeschriebener*, Math. Ann. **63**
+  Entwicklung willkürlicher Funktionen nach Systemen vorgeschriebener*, Math. Ann. *63*
   (1907), 433–476.
-* I. C. Gohberg, M. G. Krein, *Introduction to the Theory of Linear Nonselfadjoint Operators*,
+* I. C. Gohberg, M. G. Krein, _Introduction to the Theory of Linear Nonselfadjoint Operators_,
   Translations of Mathematical Monographs 18, AMS (1969), Chapter II, §2.
-* A. Pietsch, *Eigenvalues and s-Numbers*, Cambridge Studies in Advanced Mathematics 13,
+* A. Pietsch, _Eigenvalues and s-Numbers_, Cambridge Studies in Advanced Mathematics 13,
   Cambridge University Press (1987), §2.11.
 -/
 
@@ -85,8 +91,8 @@ namespace Orthonormal
 variable {v : ι → E} (hv : Orthonormal 𝕜 v) {T : E →L[𝕜] F}
 include hv
 
-/-- **Finitely many large images.** If `T` is compact and `(vᵢ)` is an orthonormal family, then
-only finitely many `‖T vᵢ‖` are at least a given `ε > 0`. -/
+/-- *Finitely many large images.* If {lean}`T` is compact and $`(v_i)` is an orthonormal family,
+then only finitely many $`\|T v_i\|` are at least a given $`\varepsilon > 0`. -/
 theorem finite_setOf_le_norm_apply (hTc : IsCompactOperator T) {ε : ℝ} (hε : 0 < ε) :
     {i | ε ≤ ‖T (v i)‖}.Finite := by
   -- The images lie in the totally bounded set `T (closedBall 0 1)`, which is covered by
@@ -118,8 +124,8 @@ theorem finite_setOf_le_norm_apply (hTc : IsCompactOperator T) {ε : ℝ} (hε :
   have h2 : ε ^ 2 / 2 ≤ ‖⟪g i, T (v i)⟫_𝕜‖ := by nlinarith [norm_nonneg (T (v i) - g i)]
   exact pow_le_pow_left₀ (by positivity) h2 2
 
-/-- **The images of an orthonormal family under a compact operator tend to zero.** If `T` is
-compact and `(vᵢ)` is an orthonormal family, then `‖T vᵢ‖ → 0` along the cofinite filter. -/
+/-- *The images of an orthonormal family under a compact operator tend to zero.* If {lean}`T` is
+compact and $`(v_i)` is an orthonormal family, then $`\|T v_i\| \to 0` along the cofinite filter. -/
 theorem tendsto_norm_apply_cofinite (hTc : IsCompactOperator T) :
     Tendsto (fun i ↦ ‖T (v i)‖) cofinite (𝓝 0) :=
   tendsto_order.2 ⟨fun _ ha ↦ Eventually.of_forall fun _ ↦ ha.trans_le (norm_nonneg _),
@@ -132,8 +138,9 @@ namespace HilbertBasis
 
 variable (b : HilbertBasis ι 𝕜 E) {T : E →L[𝕜] F}
 
-/-- **Pythagoras for an operator with orthogonal basis images.** If `T` sends the Hilbert basis
-`(bᵢ)` to pairwise orthogonal vectors, then `‖T x‖² = ∑ᵢ ‖⟪bᵢ, x⟫‖² ‖T bᵢ‖²`. -/
+/-- *Pythagoras for an operator with orthogonal basis images.* If {lean}`T` sends the Hilbert basis
+$`(b_i)` to pairwise orthogonal vectors, then
+$`\|T x\|^2 = \sum_i \|\langle b_i, x \rangle\|^2 \|T b_i\|^2`. -/
 theorem hasSum_norm_sq_inner_mul_norm_sq_apply
     (hT : Pairwise fun i j ↦ ⟪T (b i), T (b j)⟫_𝕜 = 0) (x : E) :
     HasSum (fun i ↦ ‖⟪b i, x⟫_𝕜‖ ^ 2 * ‖T (b i)‖ ^ 2) (‖T x‖ ^ 2) := by
@@ -142,9 +149,9 @@ theorem hasSum_norm_sq_inner_mul_norm_sq_apply
   simpa only [norm_smul, mul_pow] using
     TauCeti.hasSum_norm_sq_of_pairwise_inner_eq_zero hv (b.hasSum_inner_smul_apply T x)
 
-/-- **Upper bound on vectors supported off a set of indices.** Let `T` send the Hilbert basis
-`(bᵢ)` to pairwise orthogonal vectors, and let `‖T bᵢ‖ ≤ c` for `i ∉ s`. If the coordinates of
-`x` vanish on `s`, then `‖T x‖ ≤ c ‖x‖`. -/
+/-- *Upper bound on vectors supported off a set of indices.* Let {lean}`T` send the Hilbert basis
+$`(b_i)` to pairwise orthogonal vectors, and let $`\|T b_i\| \le c` for $`i \notin s`. If the
+coordinates of {lean}`x` vanish on {lean}`s`, then $`\|T x\| \le c \|x\|`. -/
 theorem norm_apply_le_of_forall_inner_eq_zero
     (hT : Pairwise fun i j ↦ ⟪T (b i), T (b j)⟫_𝕜 = 0) {s : Set ι} {c : ℝ}
     (hc : ∀ i ∉ s, ‖T (b i)‖ ≤ c) {x : E} (hx : ∀ i ∈ s, ⟪b i, x⟫_𝕜 = 0) :
@@ -168,9 +175,9 @@ theorem norm_apply_le_of_forall_inner_eq_zero
       exact hc i hi
   exact (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).mp hsq
 
-/-- **Lower bound on vectors supported on a set of indices.** Let `T` send the Hilbert basis
-`(bᵢ)` to pairwise orthogonal vectors, and let `c ≤ ‖T bᵢ‖` for `i ∈ s`. If the coordinates of
-`x` vanish off `s`, then `c ‖x‖ ≤ ‖T x‖`. -/
+/-- *Lower bound on vectors supported on a set of indices.* Let {lean}`T` send the Hilbert basis
+$`(b_i)` to pairwise orthogonal vectors, and let $`c \le \|T b_i\|` for $`i \in s`. If the
+coordinates of {lean}`x` vanish off {lean}`s`, then $`c \|x\| \le \|T x\|`. -/
 theorem mul_norm_le_norm_apply_of_forall_inner_eq_zero
     (hT : Pairwise fun i j ↦ ⟪T (b i), T (b j)⟫_𝕜 = 0) {s : Set ι} {c : ℝ}
     (hc : ∀ i ∈ s, c ≤ ‖T (b i)‖) {x : E} (hx : ∀ i ∉ s, ⟪b i, x⟫_𝕜 = 0) :
@@ -188,18 +195,20 @@ theorem mul_norm_le_norm_apply_of_forall_inner_eq_zero
     · simp [hx i hi]
   exact (pow_le_pow_iff_left₀ (by positivity) (norm_nonneg _) two_ne_zero).mp hsq
 
-/-- **The singular vectors are orthogonal to the kernel.** If `T` sends the Hilbert basis `(bᵢ)`
-to pairwise orthogonal vectors, then every `bᵢ` with `T bᵢ ≠ 0` is orthogonal to every `x` with
-`T x = 0`. -/
+/-- *The singular vectors are orthogonal to the kernel.* If {lean}`T` sends the Hilbert basis
+$`(b_i)` to pairwise orthogonal vectors, then every $`b_i` with $`T b_i \ne 0` is orthogonal to
+every {lean}`x` with {lean}`T x = 0`. -/
 theorem inner_eq_zero_of_apply_eq_zero (hT : Pairwise fun i j ↦ ⟪T (b i), T (b j)⟫_𝕜 = 0)
     {x : E} (hx : T x = 0) {i : ι} (hi : T (b i) ≠ 0) : ⟪b i, x⟫_𝕜 = 0 := by
   have h := b.hasSum_norm_sq_inner_mul_norm_sq_apply hT x
   rw [hx, norm_zero, zero_pow two_ne_zero, hasSum_zero_iff_of_nonneg fun _ ↦ by positivity] at h
   simpa [hi] using congrFun h i
 
-/-- **Truncation error of the Schmidt series.** Let `T` send the Hilbert basis `(bᵢ)` to pairwise
-orthogonal vectors. If `‖T bᵢ‖ ≤ c` for every `i ∉ s`, then the truncation of the series
-`∑ᵢ ⟪bᵢ, ·⟫ T bᵢ` to `s` approximates `T` within `c` in operator norm. -/
+/-- *Truncation error of the Schmidt series.* Let {lean}`T` send the Hilbert basis $`(b_i)` to
+pairwise orthogonal vectors. If $`\|T b_i\| \le c` for every $`i \notin s`, then the truncation of
+the series $`\sum_i \langle b_i, \cdot \rangle T b_i` to {lean}`s` approximates {lean}`T` within
+{lean}`c` in operator norm.
+-/
 theorem norm_sub_sum_rankOne_le (hT : Pairwise fun i j ↦ ⟪T (b i), T (b j)⟫_𝕜 = 0)
     {s : Finset ι} {c : ℝ} (hc0 : 0 ≤ c) (hc : ∀ i ∉ s, ‖T (b i)‖ ≤ c) :
     ‖T - ∑ i ∈ s, rankOne 𝕜 (T (b i)) (b i)‖ ≤ c := by
@@ -228,9 +237,9 @@ theorem norm_sub_sum_rankOne_le (hT : Pairwise fun i j ↦ ⟪T (b i), T (b j)�
   rw [hy]
   exact hTy.trans (by gcongr)
 
-/-- **The Schmidt series converges in operator norm.** If `T` is compact and sends the Hilbert
-basis `(bᵢ)` to pairwise orthogonal vectors, then `T = ∑ᵢ ⟪bᵢ, ·⟫ T bᵢ`, the sum converging in
-the operator norm along finite sets of indices. -/
+/-- *The Schmidt series converges in operator norm.* If {lean}`T` is compact and sends the Hilbert
+basis $`(b_i)` to pairwise orthogonal vectors, then $`T = \sum_i \langle b_i, \cdot \rangle T b_i`,
+the sum converging in the operator norm along finite sets of indices. -/
 theorem hasSum_rankOne (hTc : IsCompactOperator T)
     (hT : Pairwise fun i j ↦ ⟪T (b i), T (b j)⟫_𝕜 = 0) :
     HasSum (fun i ↦ rankOne 𝕜 (T (b i)) (b i)) T := by
@@ -247,9 +256,9 @@ theorem hasSum_rankOne (hTc : IsCompactOperator T)
   rw [← Finset.mem_coe, hN]
   exact h
 
-/-- **The basis vectors are eigenvectors of `T† T`.** If `T` sends the Hilbert basis `(bᵢ)` to
-pairwise orthogonal vectors, then `T† T bᵢ = ‖T bᵢ‖² bᵢ`. So whenever `T bᵢ ≠ 0`, `‖T bᵢ‖` is a
-singular value of `T` with right singular vector `bᵢ`. -/
+/-- *The basis vectors are eigenvectors of $`T^\dagger T`.* If {lean}`T` sends the Hilbert basis
+$`(b_i)` to pairwise orthogonal vectors, then $`T^\dagger T b_i = \|T b_i\|^2 b_i`. So whenever
+$`T b_i \ne 0`, $`\|T b_i\|` is a singular value of {lean}`T` with right singular vector $`b_i`. -/
 theorem adjoint_apply_apply [CompleteSpace E] [CompleteSpace F]
     (hT : Pairwise fun i j ↦ ⟪T (b i), T (b j)⟫_𝕜 = 0) (i : ι) :
     ContinuousLinearMap.adjoint T (T (b i)) = ((‖T (b i)‖ ^ 2 : ℝ) : 𝕜) • b i := by
@@ -264,10 +273,11 @@ theorem adjoint_apply_apply [CompleteSpace E] [CompleteSpace F]
 
 end HilbertBasis
 
-/-- **Existence of a Schmidt basis.** A compact operator from a Hilbert space to an inner
-product space sends some Hilbert basis of its source to pairwise orthogonal vectors: any
-orthonormal basis of eigenvectors of `T† T` does, because `⟪T bᵢ, T bⱼ⟫ = ⟪bᵢ, T† T bⱼ⟫`. The
-adjoint is taken after embedding the target in its completion. -/
+/-- *Existence of a Schmidt basis.* A compact operator from a Hilbert space to an inner product
+space sends some Hilbert basis of its source to pairwise orthogonal vectors: any orthonormal basis
+of eigenvectors of $`T^\dagger T` does, because
+$`\langle T b_i, T b_j \rangle = \langle b_i, T^\dagger T b_j \rangle`. The adjoint is taken after
+embedding the target in its completion. -/
 theorem IsCompactOperator.exists_hilbertBasis_pairwise_inner_eq_zero [CompleteSpace E]
     {T : E →L[𝕜] F} (hT : IsCompactOperator T) :
     ∃ (s : Set E) (b : HilbertBasis s 𝕜 E), ⇑b = ((↑) : s → E) ∧

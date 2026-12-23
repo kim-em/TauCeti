@@ -6,15 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Orthonormal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthonormal triples
 
-The relations of an orthonormal triple `![a, b, c]`, read off by index: each vector is a unit
-vector (`Orthonormal.norm_eq_one_vecCons_zero`, `Orthonormal.norm_eq_one_vecCons_one`,
-`Orthonormal.norm_eq_one_vecCons_two`) and any two distinct vectors are orthogonal
-(`Orthonormal.inner_eq_zero_vecCons_zero_one`, `Orthonormal.inner_eq_zero_vecCons_zero_two`,
-`Orthonormal.inner_eq_zero_vecCons_one_two`).
+The relations of an orthonormal triple {forward_lean}`![a, b, c]`, read off by index: each vector is
+a unit vector ({forward}`Orthonormal.norm_eq_one_vecCons_zero`,
+{forward}`Orthonormal.norm_eq_one_vecCons_one`, {forward}`Orthonormal.norm_eq_one_vecCons_two`) and
+any two distinct vectors are orthogonal ({forward}`Orthonormal.inner_eq_zero_vecCons_zero_one`,
+{forward}`Orthonormal.inner_eq_zero_vecCons_zero_two`,
+{forward}`Orthonormal.inner_eq_zero_vecCons_one_two`).
 -/
 
 public section

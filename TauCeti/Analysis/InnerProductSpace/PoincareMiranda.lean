@@ -8,42 +8,46 @@ module
 public import TauCeti.AlgebraicTopology.Singular.BrouwerFixedPoint
 public import TauCeti.Analysis.InnerProductSpace.Sphere.Basic
 public import TauCeti.Analysis.Normed.Module.Ball.Retraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zeros of fields on a product of balls, and intersecting fillings of two balls
 
-Let `E` and `F` be finite-dimensional real inner product spaces, and `D_E ⊆ E`, `D_F ⊆ F` closed
-balls about the origin of positive radii. A continuous map `Φ = (Φ₁, Φ₂) : D_E × D_F → E × F`
-whose first component points weakly outward on `∂D_E × D_F`, `0 ≤ ⟪Φ₁ (x, y), x⟫` there, and
-whose second component points weakly outward on `D_E × ∂D_F`, has a zero
-(`TauCeti.exists_mem_closedBall_prod_eq_zero_of_inner_nonneg`). This is the Poincaré–Miranda
-theorem with balls in place of intervals; for `F = 0` it is the classical statement that a vector
-field on a ball pointing weakly outward along the boundary sphere vanishes somewhere. The proof
-applies Brouwer's fixed-point theorem (`TauCeti.brouwerFixedPoint_compactConvex_continuousOn`) to
-the step `z ↦ z - Φ z`, followed by the radial retraction onto each ball factor
-(`TauCeti.radialRetraction`): at a fixed point a nonzero component of `Φ` would have to point
-strictly inward at a boundary point.
+Let $`E` and $`F` be finite-dimensional real inner product spaces, and $`D_E \subseteq E`,
+$`D_F \subseteq F` closed balls about the origin of positive radii. A continuous map
+$`\Phi = (\Phi_1, \Phi_2) : D_E \times D_F \to E \times F` whose first component points weakly
+outward on $`\partial D_E \times D_F`, $`0 \le \langle \Phi_1(x, y), x \rangle` there, and whose
+second component points weakly outward on $`D_E \times \partial D_F`, has a zero
+({forward}`TauCeti.exists_mem_closedBall_prod_eq_zero_of_inner_nonneg`). This is the
+Poincaré–Miranda theorem with balls in place of intervals; for $`F = 0` it is the classical
+statement that a vector field on a ball pointing weakly outward along the boundary sphere vanishes
+somewhere. The proof applies Brouwer's fixed-point theorem
+({name}`TauCeti.brouwerFixedPoint_compactConvex_continuousOn`) to the step $`z \mapsto z - \Phi z`,
+followed by the radial retraction onto each ball factor ({name}`TauCeti.radialRetraction`): at a
+fixed point a nonzero component of $`\Phi` would have to point strictly inward at a boundary point.
 
-As a consequence, two continuous fillings `f : D_E → D_E × D_F` and `g : D_F → D_E × D_F` of the
-coordinate factors, with `f x = (x, 0)` on the unit sphere of `E` and `g y = (0, y)` on the unit
-sphere of `F`, have a common image point (`TauCeti.productBallImages_intersect`): the difference
-`(f₁ x - g₁ y, g₂ y - f₂ x)` satisfies the two boundary conditions. No embedding, smoothness or
-transversality is assumed, and either space may be zero, in which case its unit ball is a point
-with empty sphere. Both theorems fail in infinite dimensions, where the unit sphere of a Hilbert
-space is a retract of the unit ball.
+As a consequence, two continuous fillings $`f : D_E \to D_E \times D_F` and
+$`g : D_F \to D_E \times D_F` of the coordinate factors, with $`f(x) = (x, 0)` on the unit sphere of
+$`E` and $`g(y) = (0, y)` on the unit sphere of $`F`, have a common image point
+({forward}`TauCeti.productBallImages_intersect`): the difference $`(f_1 x - g_1 y, g_2 y - f_2 x)`
+satisfies the two boundary conditions. No embedding, smoothness or transversality is assumed, and
+either space may be zero, in which case its unit ball is a point with empty sphere. Both theorems
+fail in infinite dimensions, where the unit sphere of a Hilbert space is a retract of the unit ball.
 
 ## Main results
 
-* `TauCeti.exists_mem_closedBall_prod_eq_zero_of_inner_nonneg`: a field on a product of two balls
-  whose components point weakly outward on the corresponding boundary faces has a zero.
-* `TauCeti.productBallImages_intersect`: fillings of the two coordinate factors of a product of
-  unit balls, fixed to the coordinate inclusions on the boundary spheres, intersect.
+* {forward}`TauCeti.exists_mem_closedBall_prod_eq_zero_of_inner_nonneg`: a field on a product of two
+  balls whose components point weakly outward on the corresponding boundary faces has a zero.
+* {forward}`TauCeti.productBallImages_intersect`: fillings of the two coordinate factors of a
+  product of unit balls, fixed to the coordinate inclusions on the boundary spheres, intersect.
 
 ## References
 
-* C. Miranda, *Un'osservazione su un teorema di Brouwer*, Boll. Un. Mat. Ital. (2) **3** (1940),
+* C. Miranda, _Un'osservazione su un teorema di Brouwer_, Boll. Un. Mat. Ital. (2) *3* (1940),
   5–7.
-* W. Kulpa, *The Poincaré–Miranda theorem*, Amer. Math. Monthly **104** (1997), no. 6, 545–550.
+* W. Kulpa, _The Poincaré–Miranda theorem_, Amer. Math. Monthly *104* (1997), no. 6, 545–550.
 -/
 
 public section
@@ -56,8 +60,9 @@ namespace TauCeti
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- If retracting `x - w` radially onto the closed ball of radius `r > 0` gives back `x`, and `w`
-points weakly outward at `x` whenever `x` lies on the boundary sphere, then `w = 0`. -/
+/-- If retracting $`x - w` radially onto the closed ball of radius $`r > 0` gives back {lean}`x`,
+and {lean}`w` points weakly outward at {lean}`x` whenever {lean}`x` lies on the boundary sphere,
+then $`w = 0`. -/
 private theorem eq_zero_of_radialRetraction_sub_eq {r : ℝ} (hr : 0 < r) {x w : E}
     (hw : ‖x‖ = r → 0 ≤ ⟪w, x⟫) (h : radialRetraction r (x - w) = x) : w = 0 := by
   rcases le_or_gt ‖x - w‖ r with hle | hlt
@@ -77,12 +82,12 @@ private theorem eq_zero_of_radialRetraction_sub_eq {r : ℝ} (hr : 0 < r) {x w :
     simpa [real_inner_smul_left, real_inner_self_eq_norm_sq, hx] using congrArg (⟪·, x⟫) hcw
   nlinarith [mul_nonneg hc0.le (hw hx), mul_neg_of_neg_of_pos (sub_neg.2 hc1) (pow_pos hr 2)]
 
-/-- **Poincaré–Miranda theorem for a product of two balls**: let `Φ` be continuous on the product
-`closedBall 0 r ×ˢ closedBall 0 s` of closed balls of positive radii in finite-dimensional real
-inner product spaces. If the first component of `Φ` points weakly outward on
-`sphere 0 r ×ˢ closedBall 0 s`, `0 ≤ ⟪(Φ (x, y)).1, x⟫`, and the second component points weakly
-outward on `closedBall 0 r ×ˢ sphere 0 s`, `0 ≤ ⟪(Φ (x, y)).2, y⟫`, then `Φ` vanishes somewhere on
-the product. -/
+/-- *Poincaré–Miranda theorem for a product of two balls*: let {lean}`Φ` be continuous on the
+product {lean}`closedBall 0 r ×ˢ closedBall 0 s` of closed balls of positive radii in
+finite-dimensional real inner product spaces. If the first component of {lean}`Φ` points weakly
+outward on {lean}`sphere 0 r ×ˢ closedBall 0 s`, {lean}`∀ x y, 0 ≤ ⟪(Φ (x, y)).1, x⟫`, and the
+second component points weakly outward on {lean}`closedBall 0 r ×ˢ sphere 0 s`,
+{lean}`∀ x y, 0 ≤ ⟪(Φ (x, y)).2, y⟫`, then {lean}`Φ` vanishes somewhere on the product. -/
 theorem exists_mem_closedBall_prod_eq_zero_of_inner_nonneg [FiniteDimensional ℝ E]
     [FiniteDimensional ℝ F] {r s : ℝ} (hr : 0 < r) (hs : 0 < s) {Φ : E × F → E × F}
     (hΦ : ContinuousOn Φ (closedBall (0 : E) r ×ˢ closedBall (0 : F) s))
@@ -106,12 +111,12 @@ theorem exists_mem_closedBall_prod_eq_zero_of_inner_nonneg [FiniteDimensional �
   · exact eq_zero_of_radialRetraction_sub_eq hs
       (fun hys ↦ h₂ x hx y (mem_sphere_zero_iff_norm.2 hys)) (congrArg Prod.snd hfix)
 
-/-- **Product-ball intersection**: let `D_E` and `D_F` be the closed unit balls of
-finite-dimensional real inner product spaces `E` and `F`. Continuous fillings
-`f : D_E → D_E × D_F` and `g : D_F → D_E × D_F` of the two coordinate factors, with `f x = (x, 0)`
-on the unit sphere of `E` and `g y = (0, y)` on the unit sphere of `F`, have a common image point.
-No embedding, smoothness or transversality is assumed, and `E` or `F` may be zero, in which case
-its unit ball is a point with empty sphere. -/
+/-- *Product-ball intersection*: let $`D_E` and $`D_F` be the closed unit balls of
+finite-dimensional real inner product spaces {lean}`E` and {lean}`F`. Continuous fillings
+$`f : D_E \to D_E \times D_F` and $`g : D_F \to D_E \times D_F` of the two coordinate factors, with
+$`f(x) = (x, 0)` on the unit sphere of {lean}`E` and $`g(y) = (0, y)` on the unit sphere of
+{lean}`F`, have a common image point. No embedding, smoothness or transversality is assumed, and
+{lean}`E` or {lean}`F` may be zero, in which case its unit ball is a point with empty sphere. -/
 theorem productBallImages_intersect [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
     (f : C(closedBall (0 : E) 1, closedBall (0 : E) 1 × closedBall (0 : F) 1))
     (g : C(closedBall (0 : F) 1, closedBall (0 : E) 1 × closedBall (0 : F) 1))

@@ -8,49 +8,55 @@ module
 public import TauCeti.Analysis.InnerProductSpace.SingularSubspace.Basic
 public import TauCeti.Analysis.InnerProductSpace.Projection.PrincipalAngle
 public import Mathlib.Analysis.CStarAlgebra.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Wedin's `sin Θ` theorem
+# Wedin's $`\sin \Theta` theorem
 
-Let `A, B : E →ₗ[𝕜] F` be linear maps between finite-dimensional real or complex inner product
-spaces, `a ≥ 0` and `δ` real. Let `V_B`, `U_B` be the right and left singular subspaces of `B`
-for the singular values at least `a + δ`, and `V_A`, `U_A` those of `A` for the singular values
-above `a`. Wedin's theorem bounds both directed sines by the perturbation:
+Let $`A, B` (maps from $`E` to $`F`, linear over $`\Bbbk`) be linear maps between finite-dimensional
+real or complex inner product spaces, $`a \ge 0` and $`\delta` real. Let $`V_B`, $`U_B` be the right
+and left singular subspaces of $`B` for the singular values at least $`a + \delta`, and $`V_A`,
+$`U_A` those of $`A` for the singular values above $`a`. Wedin's theorem bounds both directed sines
+by the perturbation:
 
-`δ * max ‖sin Θ(V_B, V_A)‖ ‖sin Θ(U_B, U_A)‖ ≤ ‖B - A‖`,
+$`\delta \cdot \max \|\sin \Theta(V_B, V_A)\| \|\sin \Theta(U_B, U_A)\| \le \|B - A\|`,
 
-where `sin Θ(U, V)` is the directed sine map `Submodule.sinThetaMap U V = P_{Vᗮ} P_U`.
+where $`\sin \Theta(U, V)` is the directed sine map
+$`\operatorname{sinThetaMap}(U, V) = P_{V^\perp} P_U`.
 
-The subspaces are selected by a gap, not by a number of singular values, so no rank or
-dimension hypothesis is needed and ties among singular values are allowed. The selections may
-be any sets of squared singular values contained in `[(a + δ)², ∞)` for `B` and containing
-`(a², ∞)` for `A`.
+The subspaces are selected by a gap, not by a number of singular values, so no rank or dimension
+hypothesis is needed and ties among singular values are allowed. The selections may be any sets of
+squared singular values contained in $`[(a + \delta)^2, \infty)` for $`B` and containing
+$`(a^2, \infty)` for $`A`.
 
 ## Proof outline
 
-With `P`, `P'` the projections onto `V_Aᗮ` and `U_Aᗮ`, the adjoint `B†` expands
-`U_B` by at least `a + δ`, `A†` maps `U_Aᗮ` into `V_Aᗮ` with norm at most `a`, and the singular
-subspace projections intertwine `B†`. Hence `(a + δ) ‖P_(U_B) P'‖ ≤ a ‖P_(V_B) P‖ + ‖B - A‖`,
-and the same with the roles of the left and right subspaces exchanged; the two inequalities
-together give the bound.
+With $`P`, $`P'` the projections onto $`V_A^\perp` and $`U_A^\perp`, the adjoint $`B^\dagger`
+expands $`U_B` by at least $`a + \delta`, $`A^\dagger` maps $`U_A^\perp` into $`V_A^\perp` with norm
+at most $`a`, and the singular subspace projections intertwine $`B^\dagger`. Hence
+$`(a + \delta) \|P_{U_B} P'\| \le a \|P_{V_B} P\| + \|B - A\|`, and the same with the roles of the
+left and right subspaces exchanged; the two inequalities together give the bound.
 
 ## Main results
 
-* `LinearMap.mul_norm_starProjection_leftSingularSubspace_le`: the vector form of the one-sided
-  inequality, `b ‖P_(U_B) y‖ ≤ (a ‖P_(V_B) P_(V_Aᗮ)‖ + ‖B - A‖) ‖y‖` for `y ∈ U_Aᗮ`.
-* `LinearMap.mul_norm_sinThetaMap_leftSingularSubspace_le_add`: the one-sided inequality
-  `b ‖sin Θ(U_B, U_A)‖ ≤ a ‖sin Θ(V_B, V_A)‖ + ‖B - A‖`.
-* `LinearMap.mul_max_norm_sinThetaMap_singularSubspace_le`: Wedin's `sin Θ` theorem for linear
-  maps.
-* `Matrix.mul_max_norm_sinThetaMap_singularSubspace_le`: Wedin's `sin Θ` theorem for matrices,
-  with the spectral norm.
+* {forward}`LinearMap.mul_norm_starProjection_leftSingularSubspace_le`: the vector form of the
+  one-sided inequality, $`b \|P_{U_B} y\| \le (a \|P_{V_B} P_{V_A^\perp}\| + \|B - A\|) \|y\|` for
+  $`y \in U_A^\perp`.
+* {forward}`LinearMap.mul_norm_sinThetaMap_leftSingularSubspace_le_add`: the one-sided inequality
+  $`b \|\sin \Theta(U_B, U_A)\| \le a \|\sin \Theta(V_B, V_A)\| + \|B - A\|`.
+* {forward}`LinearMap.mul_max_norm_sinThetaMap_singularSubspace_le`: Wedin's $`\sin \Theta` theorem
+  for linear maps.
+* {forward}`Matrix.mul_max_norm_sinThetaMap_singularSubspace_le`: Wedin's $`\sin \Theta` theorem for
+  matrices, with the spectral norm.
 
 ## References
 
-* G. W. Stewart, J.-G. Sun, *Matrix Perturbation Theory*, Academic Press (1990),
+* G. W. Stewart, J.-G. Sun, _Matrix Perturbation Theory_, Academic Press (1990),
   Theorem V.4.4, p. 262, with (4.1) and Theorem V.4.1, p. 260.
-* P.-Å. Wedin, *Perturbation bounds in connection with singular value decomposition*,
-  BIT **12** (1972), 99–111.
+* P.-Å. Wedin, _Perturbation bounds in connection with singular value decomposition_,
+  BIT *12* (1972), 99–111.
 -/
 
 public section
@@ -61,11 +67,11 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
 
-/-- **Vector form of the one-sided Wedin inequality.** Let `a ≥ 0` and `b` be real, let the
-singular subspaces `U_B`, `V_B` of `B` be selected by a set `s` of squared singular values at
-least `b²`, and those `U_A`, `V_A` of `A` by a set `t` containing every squared singular value
-above `a²`. Then every `y ∈ U_Aᗮ` satisfies
-`b ‖P_(U_B) y‖ ≤ (a ‖P_(V_B) P_(V_Aᗮ)‖ + ‖B - A‖) ‖y‖`. -/
+/-- *Vector form of the one-sided Wedin inequality.* Let $`a \ge 0` and {lean}`b` be real, let the
+singular subspaces $`U_B`, $`V_B` of {lean}`B` be selected by a set {lean}`s` of squared singular
+values at least $`b^2`, and those $`U_A`, $`V_A` of {lean}`A` by a set {lean}`t` containing every
+squared singular value above $`a^2`. Then every $`y \in U_A^\perp` satisfies
+$`b \|P_{U_B} y\| \le (a \|P_{V_B} P_{V_A^\perp}\| + \|B - A\|) \|y\|`. -/
 theorem mul_norm_starProjection_leftSingularSubspace_le (A B : E →ₗ[𝕜] F) {s t : Set ℝ}
     {a b : ℝ} (ha : 0 ≤ a) (hs : s ⊆ Set.Ici (b ^ 2)) (ht : tᶜ ⊆ Set.Iic (a ^ 2)) {y : F}
     (hy : y ∈ (A.leftSingularSubspace t)ᗮ) :
@@ -105,10 +111,10 @@ theorem mul_norm_starProjection_leftSingularSubspace_le (A B : E →ₗ[𝕜] F)
   rw [hsplit, map_add] at h1
   linarith [norm_add_le (VB.starProjection (A.adjoint y)) (VB.starProjection ((B - A).adjoint y))]
 
-/-- **One-sided Wedin inequality.** Let `a ≥ 0` and `b` be real, let the left and right singular
-subspaces of `B` be selected by a set `s` of squared singular values at least `b²`, and those of
-`A` by a set `t` containing every squared singular value above `a²`. Then
-`b ‖sin Θ(U_B, U_A)‖ ≤ a ‖sin Θ(V_B, V_A)‖ + ‖B - A‖`. -/
+/-- *One-sided Wedin inequality.* Let $`a \ge 0` and {lean}`b` be real, let the left and right
+singular subspaces of {lean}`B` be selected by a set {lean}`s` of squared singular values at least
+$`b^2`, and those of {lean}`A` by a set {lean}`t` containing every squared singular value above
+$`a^2`. Then $`b \|\sin \Theta(U_B, U_A)\| \le a \|\sin \Theta(V_B, V_A)\| + \|B - A\|`. -/
 theorem mul_norm_sinThetaMap_leftSingularSubspace_le_add (A B : E →ₗ[𝕜] F) {s t : Set ℝ}
     {a b : ℝ} (ha : 0 ≤ a) (hs : s ⊆ Set.Ici (b ^ 2)) (ht : tᶜ ⊆ Set.Iic (a ^ 2)) :
     b * ‖(B.leftSingularSubspace s).sinThetaMap (A.leftSingularSubspace t)‖ ≤
@@ -128,10 +134,11 @@ theorem mul_norm_sinThetaMap_leftSingularSubspace_le_add (A B : E →ₗ[𝕜] F
   gcongr
   exact Submodule.norm_starProjection_apply_le _ y
 
-/-- **Wedin's `sin Θ` theorem.** Let `a ≥ 0` and `δ` be real, let the left and right singular
-subspaces `U_B`, `V_B` of `B` be selected by a set `s` of squared singular values at least
-`(a + δ)²`, and those `U_A`, `V_A` of `A` by a set `t` containing every squared singular value
-above `a²`. Then `δ * max ‖sin Θ(V_B, V_A)‖ ‖sin Θ(U_B, U_A)‖ ≤ ‖B - A‖`. -/
+/-- *Wedin's $`\sin \Theta` theorem.* Let $`a \ge 0` and {lean}`δ` be real, let the left and right
+singular subspaces $`U_B`, $`V_B` of {lean}`B` be selected by a set {lean}`s` of squared singular
+values at least $`(a + \delta)^2`, and those $`U_A`, $`V_A` of {lean}`A` by a set {lean}`t`
+containing every squared singular value above $`a^2`. Then
+$`\delta \cdot \max \|\sin \Theta(V_B, V_A)\| \|\sin \Theta(U_B, U_A)\| \le \|B - A\|`. -/
 theorem mul_max_norm_sinThetaMap_singularSubspace_le (A B : E →ₗ[𝕜] F) {s t : Set ℝ}
     {a δ : ℝ} (ha : 0 ≤ a) (hs : s ⊆ Set.Ici ((a + δ) ^ 2)) (ht : tᶜ ⊆ Set.Iic (a ^ 2)) :
     δ * max ‖(B.rightSingularSubspace s).sinThetaMap (A.rightSingularSubspace t)‖
@@ -149,10 +156,12 @@ theorem mul_max_norm_sinThetaMap_singularSubspace_le (A B : E →ₗ[𝕜] F) {s
 end LinearMap
 
 open scoped Matrix.Norms.L2Operator in
-/-- **Wedin's `sin Θ` theorem** for matrices. Let `A`, `B` be `m × n` matrices over `ℝ` or `ℂ`,
-`a ≥ 0` and `δ` real. Let `V_B`, `U_B` be the right and left singular subspaces of `B` for the
-singular values at least `a + δ`, and `V_A`, `U_A` those of `A` for the singular values above
-`a`. Then `δ * max ‖sin Θ(V_B, V_A)‖ ‖sin Θ(U_B, U_A)‖ ≤ ‖B - A‖` in the spectral norm. -/
+/-- *Wedin's $`\sin \Theta` theorem* for matrices. Let {lean}`A`, {lean}`B` be $`m \times n`
+matrices over $`\mathbb{R}` or $`\mathbb{C}`, $`a \ge 0` and {lean}`δ` real. Let $`V_B`, $`U_B` be
+the right and left singular subspaces of {lean}`B` for the singular values at least $`a + \delta`,
+and $`V_A`, $`U_A` those of {lean}`A` for the singular values above {lean}`a`. Then
+$`\delta \cdot \max \|\sin \Theta(V_B, V_A)\| \|\sin \Theta(U_B, U_A)\| \le \|B - A\|` in the
+spectral norm. -/
 theorem Matrix.mul_max_norm_sinThetaMap_singularSubspace_le {𝕜 : Type*} [RCLike 𝕜]
     {m n : Type*} [Fintype m] [Fintype n] [DecidableEq n] (A B : Matrix m n 𝕜) {a δ : ℝ}
     (ha : 0 ≤ a) :

@@ -13,13 +13,15 @@ import TauCeti.Analysis.InnerProductSpace.Projection.Nested
 import TauCeti.LinearAlgebra.Basis.Basic
 import TauCeti.LinearAlgebra.LinearIndependent.SpanEq
 
+set_option doc.verso true
+
 /-!
 # A basis for the orthogonal difference of two coordinate subspaces
 
-For finite sets of indices `I ⊆ J` of a basis `b`, the subspace spanned by `J` and orthogonal
-to the span of `I` has a basis indexed by `J \ I`. Its basis vectors are the projections of
-the corresponding vectors of `b`, and its coordinates are the restrictions of the corresponding
-coordinates of `b`. This works for oblique bases in an arbitrary inner product space.
+For finite sets of indices $`I \subseteq J` of a basis $`b`, the subspace spanned by $`J` and
+orthogonal to the span of $`I` has a basis indexed by $`J \setminus I`. Its basis vectors are the
+projections of the corresponding vectors of $`b`, and its coordinates are the restrictions of the
+corresponding coordinates of $`b`. This works for oblique bases in an arbitrary inner product space.
 
 For a simple coroot basis, this gives the relative coroots and their dual weights for
 an interval of standard parabolics.
@@ -35,12 +37,12 @@ namespace Module.Basis
 variable {ι 𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   (b : Basis ι 𝕜 E) {I J : Finset ι}
 
-/-- The orthogonal complement of the span of `I` inside the span of `J`. -/
+/-- The orthogonal complement of the span of {lean}`I` inside the span of {lean}`J`. -/
 abbrev relativeSpan (I J : Finset ι) : Submodule 𝕜 E :=
   (span 𝕜 (b '' (I : Set ι)))ᗮ ⊓ span 𝕜 (b '' (J : Set ι))
 
 /-- A vector lies in the relative span exactly when its pairings with the basis vectors in
-`I` vanish and its coordinates outside `J` vanish. -/
+{lean}`I` vanish and its coordinates outside {lean}`J` vanish. -/
 -- Apply the coordinate test before `Submodule.mem_inf` splits the intersection.
 @[simp high]
 theorem mem_relativeSpan_iff {x : E} :
@@ -56,8 +58,8 @@ theorem starProjection_relativeSpan_apply (h : I ⊆ J) (x : E) :
       (span 𝕜 (b '' (I : Set ι))).starProjection x := by
   rw [← sub_apply, starProjection_sub_starProjection_of_le (by gcongr)]
 
-/-- For an index outside `I`, subtracting the projection onto the span of `I` leaves the
-coordinate of the projection onto the span of `J` unchanged. -/
+/-- For an index outside {lean}`I`, subtracting the projection onto the span of {lean}`I` leaves the
+coordinate of the projection onto the span of {lean}`J` unchanged. -/
 theorem repr_starProjection_relativeSpan (h : I ⊆ J) (x : E) {i : ι} (hi : i ∉ I) :
     b.repr ((b.relativeSpan I J).starProjection x) i =
       b.repr ((span 𝕜 (b '' (J : Set ι))).starProjection x) i := by
@@ -87,14 +89,14 @@ def relativeBasis (h : I ⊆ J) : Basis ↥(J \ I) 𝕜 (b.relativeSpan I J) :=
     · exact (b.mem_relativeSpan_iff.mp x.property).2 i hj)
     (by simp [b.finrank_relativeSpan h]))
 
-/-- Relative coordinates are ambient coordinates restricted to `J \ I`. -/
+/-- Relative coordinates are ambient coordinates restricted to {lean}`J \ I`. -/
 @[simp]
 theorem relativeBasis_repr (h : I ⊆ J) (x : b.relativeSpan I J) (i : ↥(J \ I)) :
     (b.relativeBasis h).repr x i = b.repr (x : E) i.val := by
   simp [relativeBasis, ofEquivFun_repr_apply]
 
-/-- The relative coordinates of the projection of `x` are the new coordinates of its
-projection onto the span of `J`. -/
+/-- The relative coordinates of the projection of {lean}`x` are the new coordinates of its
+projection onto the span of {lean}`J`. -/
 theorem relativeBasis_repr_orthogonalProjectionOnto (h : I ⊆ J) (x : E) (i : ↥(J \ I)) :
     (b.relativeBasis h).repr ((b.relativeSpan I J).orthogonalProjectionOnto x) i =
       b.repr ((span 𝕜 (b '' (J : Set ι))).starProjection x) i.val := by
@@ -112,7 +114,7 @@ theorem relativeBasis_apply (h : I ⊆ J) (i : ↥(J \ I)) :
   simp only [Subtype.val_inj]
 
 /-- Pairing with a relative basis vector first removes the component in the smaller span.
-Only indices in `J` are tested, so no projection onto the larger span is needed. -/
+Only indices in {lean}`J` are tested, so no projection onto the larger span is needed. -/
 theorem inner_orthogonalProjectionOnto_relativeBasis (h : I ⊆ J) (x : E) (i : ↥(J \ I)) :
     ⟪(b.relativeSpan I J).orthogonalProjectionOnto x, b.relativeBasis h i⟫_𝕜 =
       ⟪x - (span 𝕜 (b '' (I : Set ι))).starProjection x, b i.val⟫_𝕜 := by
@@ -130,7 +132,7 @@ theorem coe_relativeBasis_apply (h : I ⊆ J) (i : ↥(J \ I)) :
 
 /-- In the ambient space, a vector of the inner-product dual basis depends only on the
 upper endpoint. Indeed, its pairing with any vector is a coordinate of the projection
-onto the span of `J`. -/
+onto the span of {lean}`J`. -/
 theorem coe_dualBasis_relativeBasis_eq {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     (c : Basis ι ℝ F)
     {M : Finset ι} (h : I ⊆ J) (h' : M ⊆ J) {i : ι} (hi : i ∈ J \ I) (hi' : i ∈ J \ M) :

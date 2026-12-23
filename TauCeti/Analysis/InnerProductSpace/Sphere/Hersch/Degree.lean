@@ -10,18 +10,20 @@ public import TauCeti.Geometry.Manifold.Degree.Global
 import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Orientation
 import TauCeti.Geometry.Sphere.Connected
 
+set_option doc.verso true
+
 /-!
 # The mapping degree of Hersch's sphere transformation
 
-Hersch's sphere transformation `T_a` has degree one, and postcomposing a smooth map from a
-closed oriented manifold with `T_a` preserves its signed mapping degree for positive-dimensional
+Hersch's sphere transformation $`T_a` has degree one, and postcomposing a smooth map from a
+closed oriented manifold with $`T_a` preserves its signed mapping degree for positive-dimensional
 targets. Thus Hersch balancing preserves the degree in eigenvalue estimates for maps to the sphere.
-On the zero-sphere, `T_a` fixes both points, so postcomposition leaves the map unchanged and
+On the zero-sphere, $`T_a` fixes both points, so postcomposition leaves the map unchanged and
 preserves the library's signed count at a chosen regular value.
 
-For nonzero `a`, the sphere-boost diffeotopy joins the identity to `T_a`. Its final map preserves
+For nonzero $`a`, the sphere-boost diffeotopy joins the identity to $`T_a`. Its final map preserves
 every orientation, giving degree one via
-`Diffeomorph.degree_comp_diffeomorph_of_isOrientationPreservingAt`.
+{name}`Diffeomorph.degree_comp_diffeomorph_of_isOrientationPreservingAt`.
 -/
 
 public section

@@ -11,48 +11,54 @@ import TauCeti.Analysis.InnerProductSpace.Coercive
 import TauCeti.Analysis.InnerProductSpace.Adjoint
 import TauCeti.Analysis.Normed.Operator.Basic
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized resolvents of positive self-adjoint operators on sectors
 
-Let `P` be a self-adjoint operator on a complex Hilbert space `V`, bounded below by `w ≥ 0`:
-`w ‖v‖² ≤ re ⟪P v, v⟫` for every `v`. Its spectrum lies in `[w, ∞)`, so for a reciprocal
-spectral parameter `r = 1 / λ` in a sector `Re r ≤ c ‖r‖` with `c < 1`, which avoids the positive
-real axis, the operator `1 - r P = -r (P - λ)` is invertible. This file proves this with the
-quantitative bound
+Let $`P` be a self-adjoint operator on a complex Hilbert space $`V`, bounded below by $`w \ge 0`:
+$`w \|v\|^2 \le \operatorname{re} \langle P(v), v \rangle` for every $`v`. Its spectrum lies in
+$`[w, \infty)`, so for a reciprocal spectral parameter $`r = 1 / \lambda` in a sector
+$`\operatorname{Re} r \le c \|r\|` with $`c < 1`, which avoids the positive real axis, the operator
+$`1 - r P = -r (P - \lambda)` is invertible. This file proves this with the quantitative bound
 
-`(1 - max c (-1)) / 2 * (1 + ‖r‖ w) * ‖(1 - r P)⁻¹‖ ≤ 1`,
+$`(1 - \max(c, -1)) / 2 \cdot (1 + \|r\| w) \cdot \|(1 - r P)^{-1}\| \le 1`,
 
-uniform in `r` on the sector and in `P` with the given lower bound `w`. It is the operator form of
-the scalar inequality `(1 - max c (-1)) / 2 * (1 + ‖r‖ t) ≤ ‖1 - r t‖` for real `t ≥ 0`
-(`Complex.mul_one_add_le_norm_one_sub_mul`): for a unit vector `v`, the number
-`⟪v, (1 - r P) v⟫ = 1 - r ⟪v, P v⟫` is of that form with `t = ⟪v, P v⟫ ≥ w`. This is the estimate
-that makes Hermitian positive matrix-valued symbols parameter-elliptic
-(`TauCeti.Symbol.isParameterElliptic_of_isSelfAdjoint`).
+uniform in $`r` on the sector and in $`P` with the given lower bound $`w`. It is the operator form
+of the scalar inequality $`(1 - \max(c, -1)) / 2 \cdot (1 + \|r\| t) \le \|1 - r t\|` for real
+$`t \ge 0` ({name}`Complex.mul_one_add_le_norm_one_sub_mul`): for a unit vector $`v`, the number
+$`\langle v, (1 - r P)(v) \rangle = 1 - r \langle v, P(v) \rangle` is of that form with
+$`t = \langle v, P(v) \rangle \ge w`. This is the estimate that makes Hermitian positive
+matrix-valued symbols parameter-elliptic
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Symbol.WeakParameter.ParameterElliptic")}`TauCeti.Symbol.isParameterElliptic_of_isSelfAdjoint`).
 
 The same holds for operators self-adjoint and positive for an equivalent inner product
-`⟪G v, u⟫`, where `G` is self-adjoint with `γ ‖v‖² ≤ re ⟪G v, v⟫`, `γ > 0`: if `G P` is
-self-adjoint with `w ‖v‖² ≤ re ⟪G P v, v⟫`, then
+$`\langle G(v), u \rangle`, where $`G` is self-adjoint with
+$`\gamma \|v\|^2 \le \operatorname{re} \langle G(v), v \rangle`, $`\gamma > 0`: if $`G P` is
+self-adjoint with $`w \|v\|^2 \le \operatorname{re} \langle G(P(v)), v \rangle`, then
 
-`(1 - max c (-1)) / 2 * (γ + ‖r‖ w) * ‖(1 - r P)⁻¹‖ ≤ ‖G‖`.
+$`(1 - \max(c, -1)) / 2 \cdot (\gamma + \|r\| w) \cdot \|(1 - r P)^{-1}\| \le \|G\|`.
 
-Here `⟪v, G (1 - r P) v⟫ = g (1 - r t)` with `g = ⟪v, G v⟫ ≥ γ ‖v‖²` and `t = ⟪v, G P v⟫ / g ≥ 0`,
-and the scalar bound applies as before. The unweighted statements are the case `G = 1`. Such
+Here $`\langle v, G((1 - r P)(v)) \rangle = g (1 - r t)` with
+$`g = \langle v, G(v) \rangle \ge \gamma \|v\|^2` and $`t = \langle v, G(P(v)) \rangle / g \ge 0`,
+and the scalar bound applies as before. The unweighted statements are the case $`G = 1`. Such
 weights arise for matrices read in a frame that is not orthonormal, as the principal symbols of
 positive operators on Hermitian bundles are.
 
 ## Main results
 
-* `IsSelfAdjoint.mul_norm_le_norm_mul_norm_one_sub_smul_apply`: the weighted lower bound
-  `(1 - max c (-1)) / 2 * (γ + ‖r‖ w) ‖v‖ ≤ ‖G‖ ‖(1 - r P) v‖`.
-* `IsSelfAdjoint.isInvertible_one_sub_smul_of_mul`: `1 - r P` is invertible for `c < 1` when
-  `G P` is self-adjoint and positive.
-* `IsSelfAdjoint.mul_norm_inverse_one_sub_smul_le_norm`: the weighted bound on the norm of its
-  inverse.
-* `IsSelfAdjoint.mul_norm_le_norm_one_sub_smul_apply`: the lower bound
-  `(1 - max c (-1)) / 2 * (1 + ‖r‖ w) ‖v‖ ≤ ‖(1 - r P) v‖`.
-* `IsSelfAdjoint.isInvertible_one_sub_smul`: `1 - r P` is invertible for `c < 1`.
-* `IsSelfAdjoint.mul_norm_inverse_one_sub_smul_le`: the bound on the norm of its inverse.
+* {forward}`IsSelfAdjoint.mul_norm_le_norm_mul_norm_one_sub_smul_apply`: the weighted lower bound
+  $`(1 - \max(c, -1)) / 2 \cdot (\gamma + \|r\| w) \|v\| \le \|G\| \|(1 - r P)(v)\|`.
+* {forward}`IsSelfAdjoint.isInvertible_one_sub_smul_of_mul`: $`1 - r P` is invertible for $`c < 1`
+  when $`G P` is self-adjoint and positive.
+* {forward}`IsSelfAdjoint.mul_norm_inverse_one_sub_smul_le_norm`: the weighted bound on the norm of
+  its inverse.
+* {forward}`IsSelfAdjoint.mul_norm_le_norm_one_sub_smul_apply`: the lower bound
+  $`(1 - \max(c, -1)) / 2 \cdot (1 + \|r\| w) \|v\| \le \|(1 - r P)(v)\|`.
+* {forward}`IsSelfAdjoint.isInvertible_one_sub_smul`: $`1 - r P` is invertible for $`c < 1`.
+* {forward}`IsSelfAdjoint.mul_norm_inverse_one_sub_smul_le`: the bound on the norm of its inverse.
 -/
 
 public section
@@ -66,12 +72,15 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteS
 
 /-! ### Operators self-adjoint for a weighted inner product -/
 
-/-- **The normalized resolvent of an operator positive for a weighted inner product is bounded
-below on sectors.** Let `G` be self-adjoint with `γ ‖v‖² ≤ re ⟪G v, v⟫` for some `γ > 0`, so that
-`⟪G v, u⟫` is an inner product equivalent to `⟪v, u⟫`, and let `P` be self-adjoint for it, that is
-`G P` self-adjoint, with `w ‖v‖² ≤ re ⟪G P v, v⟫` for some `w ≥ 0`. If `r` lies in the sector
-`Re r ≤ c ‖r‖`, then `(1 - max c (-1)) / 2 * (γ + ‖r‖ w) ‖v‖ ≤ ‖G‖ ‖(1 - r P) v‖` for every
-`v`. -/
+/-- *The normalized resolvent of an operator positive for a weighted inner product is bounded below
+on sectors.* Let {lean}`G` be self-adjoint with
+$`\gamma \|v\|^2 \le \operatorname{re} \langle G(v), v \rangle` for some $`\gamma > 0`, so that
+$`\langle G(v), u \rangle` is an inner product equivalent to $`\langle v, u \rangle`, and let
+{lean}`P` be self-adjoint for it, that is $`G P` self-adjoint, with
+$`w \|v\|^2 \le \operatorname{re} \langle G(P(v)), v \rangle` for some $`w \ge 0`. If {lean}`r` lies
+in the sector $`\operatorname{Re} r \le c \|r\|`, then
+$`(1 - \max(c, -1)) / 2 \cdot (\gamma + \|r\| w) \|v\| \le \|G\| \|(1 - r P)(v)\|` for every
+{lean}`v`. -/
 theorem mul_norm_le_norm_mul_norm_one_sub_smul_apply (hGP : IsSelfAdjoint (G * P))
     (hG : IsSelfAdjoint G) (hγ : 0 < γ) (hGγ : ∀ v, γ * ‖v‖ ^ 2 ≤ RCLike.re ⟪G v, v⟫_ℂ)
     (hw : 0 ≤ w) (hPw : ∀ v, w * ‖v‖ ^ 2 ≤ RCLike.re ⟪G (P v), v⟫_ℂ) (hr : r.re ≤ c * ‖r‖)
@@ -117,10 +126,12 @@ theorem mul_norm_le_norm_mul_norm_one_sub_smul_apply (hGP : IsSelfAdjoint (G * P
       _ ≤ ‖v‖ * (‖G‖ * ‖(1 - r • P) v‖) := by gcongr; exact G.le_opNorm _
   exact le_of_mul_le_mul_right (by linarith) hv'
 
-/-- **Operators positive for a weighted inner product have invertible normalized resolvents on
-sectors.** Let `G` be self-adjoint with `γ ‖v‖² ≤ re ⟪G v, v⟫` for some `γ > 0`, and let `G P` be
-self-adjoint with `w ‖v‖² ≤ re ⟪G P v, v⟫` for some `w ≥ 0`. Then `1 - r P` is invertible for
-every `r` in a sector `Re r ≤ c ‖r‖` with `c < 1`. -/
+/-- *Operators positive for a weighted inner product have invertible normalized resolvents on
+sectors.* Let {lean}`G` be self-adjoint with
+$`\gamma \|v\|^2 \le \operatorname{re} \langle G(v), v \rangle` for some $`\gamma > 0`, and let
+$`G P` be self-adjoint with $`w \|v\|^2 \le \operatorname{re} \langle G(P(v)), v \rangle` for some
+$`w \ge 0`. Then $`1 - r P` is invertible for every {lean}`r` in a sector
+$`\operatorname{Re} r \le c \|r\|` with $`c < 1`. -/
 theorem isInvertible_one_sub_smul_of_mul (hGP : IsSelfAdjoint (G * P)) (hG : IsSelfAdjoint G)
     (hγ : 0 < γ) (hGγ : ∀ v, γ * ‖v‖ ^ 2 ≤ RCLike.re ⟪G v, v⟫_ℂ) (hw : 0 ≤ w)
     (hPw : ∀ v, w * ‖v‖ ^ 2 ≤ RCLike.re ⟪G (P v), v⟫_ℂ) (hc : c < 1) (hr : r.re ≤ c * ‖r‖) :
@@ -155,10 +166,13 @@ theorem isInvertible_one_sub_smul_of_mul (hGP : IsSelfAdjoint (G * P)) (hG : IsS
     (ContinuousLinearMap.isUnit_and_norm_ringInverse_le_of_forall_norm_le
       (mul_nonneg (inv_nonneg.2 hκ.le) (norm_nonneg G)) (hbelow r hr rfl) hinj).1
 
-/-- **The normalized resolvent bound of an operator positive for a weighted inner product.** Let
-`G` be self-adjoint with `γ ‖v‖² ≤ re ⟪G v, v⟫` for some `γ > 0`, and let `G P` be self-adjoint
-with `w ‖v‖² ≤ re ⟪G P v, v⟫` for some `w ≥ 0`. If `r` lies in the sector `Re r ≤ c ‖r‖`, then
-`(1 - max c (-1)) / 2 * (γ + ‖r‖ w) * ‖(1 - r P)⁻¹‖ ≤ ‖G‖`. -/
+/-- *The normalized resolvent bound of an operator positive for a weighted inner product.* Let
+{lean}`G` be self-adjoint with $`\gamma \|v\|^2 \le \operatorname{re} \langle G(v), v \rangle` for
+some $`\gamma > 0`, and let $`G P` be self-adjoint with
+$`w \|v\|^2 \le \operatorname{re} \langle G(P(v)), v \rangle` for some $`w \ge 0`. If {lean}`r` lies
+in the sector $`\operatorname{Re} r \le c \|r\|`, then
+$`(1 - \max(c, -1)) / 2 \cdot (\gamma + \|r\| w) \cdot \|(1 - r P)^{-1}\| \le \|G\|`.
+-/
 theorem mul_norm_inverse_one_sub_smul_le_norm (hGP : IsSelfAdjoint (G * P))
     (hG : IsSelfAdjoint G) (hγ : 0 < γ) (hGγ : ∀ v, γ * ‖v‖ ^ 2 ≤ RCLike.re ⟪G v, v⟫_ℂ)
     (hw : 0 ≤ w) (hPw : ∀ v, w * ‖v‖ ^ 2 ≤ RCLike.re ⟪G (P v), v⟫_ℂ) (hr : r.re ≤ c * ‖r‖) :
@@ -176,10 +190,11 @@ theorem mul_norm_inverse_one_sub_smul_le_norm (hGP : IsSelfAdjoint (G * P))
 
 /-! ### Self-adjoint operators -/
 
-/-- **The normalized resolvent of a positive self-adjoint operator is bounded below on sectors.**
-If `P` is self-adjoint with `w ‖v‖² ≤ re ⟪P v, v⟫` for some `w ≥ 0`, and `r` lies in the sector
-`Re r ≤ c ‖r‖`, then `(1 - max c (-1)) / 2 * (1 + ‖r‖ w) ‖v‖ ≤ ‖(1 - r P) v‖` for every `v`. This
-is the case `G = 1` of `IsSelfAdjoint.mul_norm_le_norm_mul_norm_one_sub_smul_apply`. -/
+/-- *The normalized resolvent of a positive self-adjoint operator is bounded below on sectors.* If
+{lean}`P` is self-adjoint with $`w \|v\|^2 \le \operatorname{re} \langle P(v), v \rangle` for some
+$`w \ge 0`, and {lean}`r` lies in the sector $`\operatorname{Re} r \le c \|r\|`, then
+$`(1 - \max(c, -1)) / 2 \cdot (1 + \|r\| w) \|v\| \le \|(1 - r P)(v)\|` for every {lean}`v`. This is
+the case $`G = 1` of {name}`IsSelfAdjoint.mul_norm_le_norm_mul_norm_one_sub_smul_apply`. -/
 theorem mul_norm_le_norm_one_sub_smul_apply (hP : IsSelfAdjoint P) (hw : 0 ≤ w)
     (hPw : ∀ v, w * ‖v‖ ^ 2 ≤ RCLike.re ⟪P v, v⟫_ℂ) (hr : r.re ≤ c * ‖r‖) (v : V) :
     (1 - max c (-1)) / 2 * (1 + ‖r‖ * w) * ‖v‖ ≤ ‖(1 - r • P) v‖ :=
@@ -188,18 +203,21 @@ theorem mul_norm_le_norm_one_sub_smul_apply (hP : IsSelfAdjoint P) (hw : 0 ≤ w
     hr v |>.trans <|
     mul_le_of_le_one_left (norm_nonneg _) ContinuousLinearMap.norm_id_le
 
-/-- **Positive self-adjoint operators have invertible normalized resolvents on sectors.** If `P` is
-self-adjoint with `w ‖v‖² ≤ re ⟪P v, v⟫` for some `w ≥ 0`, then `1 - r P` is invertible for every
-`r` in a sector `Re r ≤ c ‖r‖` with `c < 1`. -/
+/-- *Positive self-adjoint operators have invertible normalized resolvents on sectors.* If {lean}`P`
+is self-adjoint with $`w \|v\|^2 \le \operatorname{re} \langle P(v), v \rangle` for some $`w \ge 0`,
+then $`1 - r P` is invertible for every {lean}`r` in a sector $`\operatorname{Re} r \le c \|r\|`
+with $`c < 1`. -/
 theorem isInvertible_one_sub_smul (hP : IsSelfAdjoint P) (hw : 0 ≤ w)
     (hPw : ∀ v, w * ‖v‖ ^ 2 ≤ RCLike.re ⟪P v, v⟫_ℂ) (hc : c < 1) (hr : r.re ≤ c * ‖r‖) :
     (1 - r • P).IsInvertible :=
   ((one_mul P).symm ▸ hP).isInvertible_one_sub_smul_of_mul (IsSelfAdjoint.one _) one_pos
     ContinuousLinearMap.one_mul_norm_sq_le_re_inner_one_apply hw (by simpa using hPw) hc hr
 
-/-- **The normalized resolvent bound of a positive self-adjoint operator on sectors.** If `P` is
-self-adjoint with `w ‖v‖² ≤ re ⟪P v, v⟫` for some `w ≥ 0`, and `r` lies in the sector
-`Re r ≤ c ‖r‖`, then `(1 - max c (-1)) / 2 * (1 + ‖r‖ w) * ‖(1 - r P)⁻¹‖ ≤ 1`. -/
+/-- *The normalized resolvent bound of a positive self-adjoint operator on sectors.* If {lean}`P` is
+self-adjoint with $`w \|v\|^2 \le \operatorname{re} \langle P(v), v \rangle` for some $`w \ge 0`,
+and {lean}`r` lies in the sector $`\operatorname{Re} r \le c \|r\|`, then
+$`(1 - \max(c, -1)) / 2 \cdot (1 + \|r\| w) \cdot \|(1 - r P)^{-1}\| \le 1`.
+-/
 theorem mul_norm_inverse_one_sub_smul_le (hP : IsSelfAdjoint P) (hw : 0 ≤ w)
     (hPw : ∀ v, w * ‖v‖ ^ 2 ≤ RCLike.re ⟪P v, v⟫_ℂ) (hr : r.re ≤ c * ‖r‖) :
     (1 - max c (-1)) / 2 * (1 + ‖r‖ * w) * ‖(1 - r • P).inverse‖ ≤ 1 :=

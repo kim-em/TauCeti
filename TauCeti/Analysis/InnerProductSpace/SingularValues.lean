@@ -17,159 +17,172 @@ public import TauCeti.LinearAlgebra.Eigenspace.Comp
 import TauCeti.Analysis.InnerProductSpace.Spectrum
 
 import Mathlib.Analysis.InnerProductSpace.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Singular values, the two Gram spectra, and the singular system
 
-Mathlib defines the singular values of a linear map `A : E →ₗ[𝕜] F` between finite-dimensional
-inner product spaces from the source Gram operator `A† A` (`LinearMap.singularValues`). This file
-shows that the target Gram operator `A A†` carries the same information: the nonzero eigenvalues
-of `A† A` and `A A†` agree with multiplicity, so their sorted eigenvalue lists agree through the
-common dimension and vanish beyond the rank of `A`. Equivalently, `A` and `A†` have the same
-singular values.
+Mathlib defines the singular values of a linear map $`A \colon E \to F` over $`\Bbbk` between
+finite-dimensional inner product spaces from the source Gram operator $`A^\dagger A`
+({name}`LinearMap.singularValues`). This file shows that the target Gram operator $`A A^\dagger`
+carries the same information: the nonzero eigenvalues of $`A^\dagger A` and $`A A^\dagger` agree
+with multiplicity, so their sorted eigenvalue lists agree through the common dimension and vanish
+beyond the rank of $`A`. Equivalently, $`A` and $`A^\dagger` have the same singular values.
 
-The multiplicity statement is `Module.End.finrank_eigenspace_comp_comm` applied to `A` and `A†`.
-A positive value `s` occurs among the singular values of `A` as often as `s²` occurs among the
-eigenvalues of `A† A` (`LinearMap.ncard_ofPred_singularValues_eq`), and a sorted zero-padded
-sequence is determined by these multiplicities (`Finsupp.eq_of_antitone_of_ncard_eq`).
+The multiplicity statement is {name}`Module.End.finrank_eigenspace_comp_comm` applied to $`A` and
+$`A^\dagger`. A positive value $`s` occurs among the singular values of $`A` as often as $`s^2`
+occurs among the eigenvalues of $`A^\dagger A`
+({forward}`LinearMap.ncard_ofPred_singularValues_eq`), and a sorted zero-padded sequence is
+determined by these multiplicities ({name}`Finsupp.eq_of_antitone_of_ncard_eq`).
 
 ## Main declarations
 
-* `LinearMap.ncard_ofPred_singularValues_eq`: the multiplicity of a positive singular value `s`
-  is the dimension of the `s²`-eigenspace of `A† A`.
-* `LinearMap.singularValues_adjoint`: `A†` has the same singular values as `A`.
-* `LinearMap.sq_singularValues_eq_eigenvalues_self_comp_adjoint`: the squared singular values
-  are also the sorted eigenvalues of `A A†`.
-* `LinearMap.eigenvalues_adjoint_comp_self_eq_eigenvalues_self_comp_adjoint`: the sorted
-  eigenvalues of `A† A` and `A A†` agree at every index below both dimensions.
-* `LinearMap.eigenvalues_adjoint_comp_self_eq_zero_iff`,
-  `LinearMap.eigenvalues_self_comp_adjoint_eq_zero_iff`: both sorted eigenvalue lists vanish
-  exactly from the rank of `A` on.
+* {forward}`LinearMap.ncard_ofPred_singularValues_eq`: the multiplicity of a positive singular value
+  $`s` is the dimension of the $`s^2`-eigenspace of $`A^\dagger A`.
+* {forward}`LinearMap.singularValues_adjoint`: $`A^\dagger` has the same singular values as $`A`.
+* {forward}`LinearMap.sq_singularValues_eq_eigenvalues_self_comp_adjoint`: the squared singular
+  values are also the sorted eigenvalues of $`A A^\dagger`.
+* {forward}`LinearMap.eigenvalues_adjoint_comp_self_eq_eigenvalues_self_comp_adjoint`: the sorted
+  eigenvalues of $`A^\dagger A` and $`A A^\dagger` agree at every index below both dimensions.
+* {forward}`LinearMap.eigenvalues_adjoint_comp_self_eq_zero_iff`,
+  {forward}`LinearMap.eigenvalues_self_comp_adjoint_eq_zero_iff`: both sorted eigenvalue lists
+  vanish exactly from the rank of $`A` on.
 
 ## The singular system
 
-The second half of the file builds the singular system of `A` from these spectra. The right
-singular basis `(vᵢ) = A.rightSingularBasis` is the ordered orthonormal eigenbasis of `A† A`, in
-whose order the singular values are listed (`LinearMap.sq_singularValues_fin`), and the left
-singular vectors are `uᵢ = σᵢ⁻¹ A vᵢ = A.leftSingularVector i`, using total field inversion so
-that `uᵢ = 0` when `σᵢ = 0`. The singular relations hold at every index, which lets the expansion
-of `A` run over the whole basis without splitting off the kernel.
+The second half of the file builds the singular system of $`A` from these spectra. The right
+singular basis $`(v_i)`, given by {forward}`LinearMap.rightSingularBasis` of $`A`, is the ordered
+orthonormal eigenbasis of $`A^\dagger A`, in whose order the singular values are listed
+({name}`LinearMap.sq_singularValues_fin`), and the left singular vectors are
+$`u_i = \sigma_i^{-1} A v_i`, given by {forward}`LinearMap.leftSingularVector` of $`A` at $`i`,,
+using total field inversion so that $`u_i = 0` when $`\sigma_i = 0`. The singular relations hold at
+every index, which lets the expansion of $`A` run over the whole basis without splitting off the
+kernel.
 
-* `LinearMap.sq_singularValues_antitone`: the squared singular values are nonincreasing.
-* `LinearMap.prod_singularValues_le_prod_range`: a product `σ_{f 0} ⋯ σ_{f (k-1)}` of singular
-  values at indices `f j ≥ j` is at most the product `σ₀ ⋯ σ_{k-1}` of the `k` largest ones.
-* `LinearMap.sq_singularValues_eq_of_adjoint_comp_self_eigenbasis`: any sorted orthonormal
+* {forward}`LinearMap.sq_singularValues_antitone`: the squared singular values are nonincreasing.
+* {forward}`LinearMap.prod_singularValues_le_prod_range`: a product
+  $`\sigma_{f 0} \cdots \sigma_{f (k-1)}` of singular values at indices $`f j \ge j` is at most the
+  product $`\sigma_0 \cdots \sigma_{k-1}` of the $`k` largest ones.
+* {forward}`LinearMap.sq_singularValues_eq_of_adjoint_comp_self_eigenbasis`: any sorted orthonormal
   Gram eigenbasis recovers the squared singular values, with a zero tail.
-* `LinearMap.IsPositive.eigenvalues_eq_singularValues`: the sorted eigenvalues of a positive
-  endomorphism are its singular values.
-* `LinearMap.norm_apply_le_of_mem_spanIndices_of_adjoint_comp_self_eigenbasis`: an upper bound
-  for `‖A x‖` on a span of Gram eigenvectors with bounded eigenvalues.
-* `LinearMap.adjoint_comp_self_rightSingularBasis`: `A† A vᵢ = σᵢ² vᵢ`.
-* `LinearMap.operatorAbs_rightSingularBasis`: `|A| vᵢ = σᵢ vᵢ`.
-* `LinearMap.singularValues_eq_single_of_finrank_eq_one`: on a one-dimensional source the only
-  singular value is `‖A x‖` for a unit vector `x`.
-* `LinearMap.singularValues_mul_norm_le_norm_apply`,
-  `LinearMap.norm_apply_le_singularValues_mul_norm`: `σₙ ‖x‖ ≤ ‖A x‖` on the span of the `vᵢ`
-  with `i ≤ n`, and `‖A x‖ ≤ σₙ ‖x‖` on the span of the `vᵢ` with `n ≤ i`.
-* `LinearMap.exists_unit_vector_norm_apply_le_singularValues`: every subspace of dimension at
-  least `k + 1` contains a unit vector `x` with `‖A x‖ ≤ σₖ`.
-* `LinearMap.apply_rightSingularBasis`: `A vᵢ = σᵢ uᵢ`.
-* `LinearMap.adjoint_leftSingularVector`: `A† uᵢ = σᵢ vᵢ`.
-* `LinearMap.self_comp_adjoint_leftSingularVector`: `A A† uᵢ = σᵢ² uᵢ`.
-* `LinearMap.orthonormal_leftSingularVector`: the `uᵢ` with `σᵢ ≠ 0` are orthonormal.
-* `LinearMap.sum_norm_inner_leftSingularVector_sq_le`: Bessel's inequality for the whole family
-  `(uᵢ)`, zero vectors included.
-* `LinearMap.apply_eq_sum_singularValues_smul`: `A x = ∑ᵢ σᵢ ⟪vᵢ, x⟫ uᵢ`.
-* `LinearMap.eq_sum_singularValues_smul_rankOne`: `A = ∑ᵢ σᵢ uᵢ ⊗ vᵢ`, the singular value
-  decomposition in rank-one form.
-* `LinearMap.exists_orthonormalBasis_apply_eq_leftSingularVector`: the nonzero left singular
-  vectors extend, index by index, to an orthonormal basis of the codomain.
-* `LinearMap.trace_adjoint_comp_eq_sum_singularValues_mul_inner`:
-  `tr (A† B) = ∑ᵢ σᵢ(B) ⟪A vᵢ, uᵢ⟫`.
+* {forward}`LinearMap.IsPositive.eigenvalues_eq_singularValues`: the sorted eigenvalues of a
+  positive endomorphism are its singular values.
+* {forward}`LinearMap.norm_apply_le_of_mem_spanIndices_of_adjoint_comp_self_eigenbasis`: an upper
+  bound for $`\|A x\|` on a span of Gram eigenvectors with bounded eigenvalues.
+* {forward}`LinearMap.adjoint_comp_self_rightSingularBasis`: $`A^\dagger A v_i = \sigma_i^2 v_i`.
+* {forward}`LinearMap.operatorAbs_rightSingularBasis`: $`|A| v_i = \sigma_i v_i`.
+* {forward}`LinearMap.singularValues_eq_single_of_finrank_eq_one`: on a one-dimensional source the
+  only singular value is $`\|A x\|` for a unit vector $`x`.
+* {forward}`LinearMap.singularValues_mul_norm_le_norm_apply`,
+  {forward}`LinearMap.norm_apply_le_singularValues_mul_norm`: $`\sigma_n \|x\| \le \|A x\|` on the
+  span of the $`v_i` with $`i \le n`, and $`\|A x\| \le \sigma_n \|x\|` on the span of the $`v_i`
+  with $`n \le i`.
+* {forward}`LinearMap.exists_unit_vector_norm_apply_le_singularValues`: every subspace of dimension
+  at least $`k + 1` contains a unit vector $`x` with $`\|A x\| \le \sigma_k`.
+* {forward}`LinearMap.apply_rightSingularBasis`: $`A v_i = \sigma_i u_i`.
+* {forward}`LinearMap.adjoint_leftSingularVector`: $`A^\dagger u_i = \sigma_i v_i`.
+* {forward}`LinearMap.self_comp_adjoint_leftSingularVector`: $`A A^\dagger u_i = \sigma_i^2 u_i`.
+* {forward}`LinearMap.orthonormal_leftSingularVector`: the $`u_i` with $`\sigma_i \ne 0` are
+  orthonormal.
+* {forward}`LinearMap.sum_norm_inner_leftSingularVector_sq_le`: Bessel's inequality for the whole
+  family $`(u_i)`, zero vectors included.
+* {forward}`LinearMap.apply_eq_sum_singularValues_smul`:
+  $`A x = \sum_i \sigma_i \langle v_i, x\rangle u_i`.
+* {forward}`LinearMap.eq_sum_singularValues_smul_rankOne`: $`A = \sum_i \sigma_i u_i \otimes v_i`,
+  the singular value decomposition in rank-one form.
+* {forward}`LinearMap.exists_orthonormalBasis_apply_eq_leftSingularVector`: the nonzero left
+  singular vectors extend, index by index, to an orthonormal basis of the codomain.
+* {forward}`LinearMap.trace_adjoint_comp_eq_sum_singularValues_mul_inner`:
+  $`\operatorname{tr}(A^\dagger B) = \sum_i \sigma_i(B) \langle A v_i, u_i\rangle`.
 
 ## Comparison of singular values
 
 The comparison section compares the singular values of two maps with the same source through the
 Courant–Fischer min–max principle for their source Gram operators.
 
-* `LinearMap.singularValues_le_mul_of_norm_apply_le`: if `‖B x‖ ≤ c ‖A x‖` for every `x`, then
-  `σᵢ(B) ≤ c σᵢ(A)` for every `i`.
-* `LinearMap.singularValues_comp_le`: if `‖C y‖ ≤ c ‖y‖` for every `y`, then
-  `σᵢ(C A) ≤ c σᵢ(A)` for every `i`.
-* `LinearMap.singularValues_comp_le_right`: if `‖C x‖ ≤ c ‖x‖` for every `x`, with `c ≥ 0`, then
-  `σᵢ(A C) ≤ c σᵢ(A)` for every `i`.
-* `LinearMap.singularValues_le_of_norm_apply_le`: if `‖A x‖ ≤ c ‖x‖` for every `x`, with
-  `c ≥ 0`, then `σᵢ(A) ≤ c` for every `i`.
-* `LinearMap.singularValues_eq_of_norm_apply_eq`: if `‖B x‖ = ‖A x‖` for every `x`, then `A` and
-  `B` have the same singular values.
-* `LinearMap.singularValues_operatorAbs`: the modulus `|A| = √(A† A)` has the same singular values
-  as `A`.
-* `LinearMap.singularValues_linearIsometry_comp`,
-  `LinearMap.singularValues_comp_adjoint_linearIsometry`: composing on the left with a linear
-  isometry, or on the right with the adjoint of one, leaves the singular values unchanged.
-* `LinearMap.singularValues_linearIsometryEquiv_comp`,
-  `LinearMap.singularValues_comp_linearIsometryEquiv`: composing with isometric isomorphisms on
-  either side leaves the singular values unchanged.
-* `LinearMap.eigenvalues_conj_operatorAbs_eq_singularValues`: the sorted eigenvalues of a
-  unitary conjugate `U |A| U⁻¹` of the modulus of `A` are the singular values of `A`.
-* `ContinuousLinearMap.singularValues_comp_starProjection_range`: an operator into any finite-
-  dimensional inner product space has the same singular values after a range projection as
+* {forward}`LinearMap.singularValues_le_mul_of_norm_apply_le`: if $`\|B x\| \le c \|A x\|` for every
+  $`x`, then $`\sigma_i(B) \le c \sigma_i(A)` for every $`i`.
+* {forward}`LinearMap.singularValues_comp_le`: if $`\|C y\| \le c \|y\|` for every $`y`, then
+  $`\sigma_i(C A) \le c \sigma_i(A)` for every $`i`.
+* {forward}`LinearMap.singularValues_comp_le_right`: if $`\|C x\| \le c \|x\|` for every $`x`, with
+  $`c \ge 0`, then $`\sigma_i(A C) \le c \sigma_i(A)` for every $`i`.
+* {forward}`LinearMap.singularValues_le_of_norm_apply_le`: if $`\|A x\| \le c \|x\|` for every $`x`,
+  with $`c \ge 0`, then $`\sigma_i(A) \le c` for every $`i`.
+* {forward}`LinearMap.singularValues_eq_of_norm_apply_eq`: if $`\|B x\| = \|A x\|` for every $`x`,
+  then $`A` and $`B` have the same singular values.
+* {forward}`LinearMap.singularValues_operatorAbs`: the modulus $`|A| = \sqrt{A^\dagger A}` has the
+  same singular values as $`A`.
+* {forward}`LinearMap.singularValues_linearIsometry_comp`,
+  {forward}`LinearMap.singularValues_comp_adjoint_linearIsometry`: composing on the left with a
+  linear isometry, or on the right with the adjoint of one, leaves the singular values unchanged.
+* {forward}`LinearMap.singularValues_linearIsometryEquiv_comp`,
+  {forward}`LinearMap.singularValues_comp_linearIsometryEquiv`: composing with isometric
+  isomorphisms on either side leaves the singular values unchanged.
+* {forward}`LinearMap.eigenvalues_conj_operatorAbs_eq_singularValues`: the sorted eigenvalues of a
+  unitary conjugate $`U |A| U^{-1}` of the modulus of $`A` are the singular values of $`A`.
+* {forward}`ContinuousLinearMap.singularValues_comp_starProjection_range`: an operator into any
+  finite- dimensional inner product space has the same singular values after a range projection as
   after the corresponding isometric trial map.
-* `LinearMap.singularValues_rpow_sum_le_mul`, `LinearMap.singularValues_rpow_sum_eq_mul`:
-  lifting pointwise singular-value comparison and scaling to rooted `Lᵖ` sums for `0 < p`.
+* {forward}`LinearMap.singularValues_rpow_sum_le_mul`,
+  {forward}`LinearMap.singularValues_rpow_sum_eq_mul`: lifting pointwise singular-value comparison
+  and scaling to rooted $`L^p` sums for $`0 < p`.
 
 ## Diagonal models
 
-For an orthonormal basis `(eᵢ)` of `E` and scalars `(dᵢ)`, the diagonal operator with `eᵢ` as
-eigenvectors and diagonal entries `dᵢ` is Mathlib's
-`Matrix.toLin e.toBasis e.toBasis (Matrix.diagonal d)`. Its additivity in `d`
-(`Matrix.diagonal_add`), its adjoint (`Matrix.toLin_conjTranspose` with
-`Matrix.diagonal_conjTranspose`) and its symmetry for real entries (`Matrix.isSymmetric_toLin_iff`)
+For an orthonormal basis $`(e_i)` of $`E` and scalars $`(d_i)`, the diagonal operator with $`e_i` as
+eigenvectors and diagonal entries $`d_i` is Mathlib's {name}`Matrix.toLin` applied to the basis
+{name}`OrthonormalBasis.toBasis` of $`e` on both sides and to the matrix {name}`Matrix.diagonal` of
+$`d`. Its additivity in $`d` ({name}`Matrix.diagonal_add`), its adjoint
+({name}`Matrix.toLin_conjTranspose` with {name}`Matrix.diagonal_conjTranspose`) and its symmetry for
+real entries ({name (scope := "Mathlib.Analysis.Matrix.Hermitian")}`Matrix.isSymmetric_toLin_iff`)
 are in Mathlib. The diagonal section computes its singular values and shows that every map is a
 diagonal map up to isometries on both sides.
 
-* `Matrix.toLin_diagonal_apply_self`: the diagonal operator sends `eᵢ` to `dᵢ eᵢ`.
-* `Matrix.adjoint_comp_self_toLin_diagonal_apply`: the Gram operator sends `eᵢ` to
-  `‖dᵢ‖² eᵢ`.
-* `OrthonormalBasis.adjoint_comp_self_toLin_diagonal_reindex_apply`: the same Gram relation
+* {forward}`Matrix.toLin_diagonal_apply_self`: the diagonal operator sends $`e_i` to $`d_i e_i`.
+* {forward}`Matrix.adjoint_comp_self_toLin_diagonal_apply`: the Gram operator sends $`e_i` to
+  $`\|d_i\|^2 e_i`.
+* {forward}`OrthonormalBasis.adjoint_comp_self_toLin_diagonal_reindex_apply`: the same Gram relation
   in a reordered diagonal basis.
-* `Matrix.singularValues_toLin_diagonal`: the singular values of the diagonal operator are the
-  norms `‖dᵢ‖` listed in nonincreasing order.
-* `Matrix.toLin_of_ite_val_eq_apply`: the rectangular diagonal map with entries `dₖ` sends `eᵢ` to
-  `dᵢ fᵢ` when `i` is also an index of `(fⱼ)`, and to `0` otherwise.
-* `LinearMap.exists_linearIsometryEquiv_eq_comp_toLin_comp`: every map `A : E →ₗ[𝕜] F` is `U D V`
-  for linear isometric equivalences `U` of `F` and `V` of `E` and the rectangular diagonal map `D`
-  with the singular values of `A` on its diagonal, in any prescribed orthonormal bases.
-* `LinearMap.exists_linearIsometryEquiv_eq_comp_toLin_diagonal_comp`: every endomorphism `A` is
-  `U D V` for linear isometric equivalences `U`, `V` and the diagonal operator `D` with the
-  singular values of `A` as entries, in any prescribed orthonormal basis.
-* `LinearMap.exists_orthonormal_eq_sum_singularValues_smul_rankOne`: the compact singular value
-  decomposition `A = ∑_{i < p} σᵢ wᵢ ⊗ vᵢ`, with `p = min (dim E) (dim F)` and both families
-  orthonormal.
+* {forward}`Matrix.singularValues_toLin_diagonal`: the singular values of the diagonal operator are
+  the norms $`\|d_i\|` listed in nonincreasing order.
+* {forward}`Matrix.toLin_of_ite_val_eq_apply`: the rectangular diagonal map with entries $`d_k`
+  sends $`e_i` to $`d_i f_i` when $`i` is also an index of $`(f_j)`, and to $`0` otherwise.
+* {forward}`LinearMap.exists_linearIsometryEquiv_eq_comp_toLin_comp`: every map $`A \colon E \to F`
+  over $`\Bbbk` is $`U D V` for linear isometric equivalences $`U` of $`F` and $`V` of $`E` and the
+  rectangular diagonal map $`D` with the singular values of $`A` on its diagonal, in any prescribed
+  orthonormal bases.
+* {forward}`LinearMap.exists_linearIsometryEquiv_eq_comp_toLin_diagonal_comp`: every endomorphism
+  $`A` is $`U D V` for linear isometric equivalences $`U`, $`V` and the diagonal operator $`D` with
+  the singular values of $`A` as entries, in any prescribed orthonormal basis.
+* {forward}`LinearMap.exists_orthonormal_eq_sum_singularValues_smul_rankOne`: the compact singular
+  value decomposition $`A = \sum_{i < p} \sigma_i w_i \otimes v_i`, with $`p = \min(\dim E, \dim F)`
+  and both families orthonormal.
 
 ## Orthogonal-tail bound for bounded maps
 
 The final section transfers the Gram-eigenbasis estimate to bounded maps, supplying the tail
 bound used in the Eckart–Young and attainment theorems.
 
-* `ContinuousLinearMap.norm_comp_orthogonal_spanIndices_le_of_adjoint_comp_self_eigenbasis`:
-  the norm on the orthogonal complement of the first `n` vectors of a sorted Gram eigenbasis
-  is at most the `n`-th singular value, including indices beyond the source dimension.
+* {forward}`ContinuousLinearMap.norm_comp_orthogonal_spanIndices_le_of_adjoint_comp_self_eigenbasis`:
+  the norm on the orthogonal complement of the first $`n` vectors of a sorted Gram eigenbasis is at
+  most the $`n`-th singular value, including indices beyond the source dimension.
 
 ## Source
 
-The singular-system definitions `LinearMap.rightSingularBasis` and
-`LinearMap.leftSingularVector` are adapted from the
+The singular-system definitions {forward}`LinearMap.rightSingularBasis` and
+{forward}`LinearMap.leftSingularVector` are adapted from the
 [AIQ-Kitware DKPS formalization](https://github.com/AIQ-Kitware/aiq-dkps-formalization).
 Original copyright (c) 2026 Kitware, Inc.; Apache-2.0.
 
 ## References
 
-* R. A. Horn and C. R. Johnson, *Matrix Analysis*, second edition, Cambridge University Press,
+* R. A. Horn and C. R. Johnson, _Matrix Analysis_, second edition, Cambridge University Press,
   2013, Theorem 1.3.22, Theorem 2.6.3 and Section 7.3.
-* R. A. Horn and C. R. Johnson, *Topics in Matrix Analysis*, Cambridge University Press, 1991,
+* R. A. Horn and C. R. Johnson, _Topics in Matrix Analysis_, Cambridge University Press, 1991,
   Section 3.3.
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer, 1997, Section I.2
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer, 1997, Section I.2
   (the singular value decomposition).
 -/
 
@@ -183,8 +196,8 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
 
-/-- A positive value `s` occurs among the singular values of `T` as many times as the dimension
-of the `s²`-eigenspace of `T† T`. -/
+/-- A positive value {lean}`s` occurs among the singular values of {lean}`T` as many times as the
+dimension of the $`s^2`-eigenspace of $`T^\dagger T`. -/
 theorem ncard_ofPred_singularValues_eq (T : E →ₗ[𝕜] F) {s : ℝ} (hs : 0 < s) :
     {i | T.singularValues i = s}.ncard =
       finrank 𝕜 (eigenspace (adjoint T ∘ₗ T) ((s ^ 2 : ℝ) : 𝕜)) := by
@@ -203,8 +216,8 @@ theorem ncard_ofPred_singularValues_eq (T : E →ₗ[𝕜] F) {s : ℝ} (hs : 0 
   rw [hset, Set.ncard_image_of_injective _ Fin.val_injective, ← hT.card_filter_eigenvalues_eq rfl,
     ← Set.ncard_coe_finset, Finset.coe_filter_univ]
 
-/-- A value `s ≤ 0` occurs among the singular values of `T` either never (`s < 0`) or infinitely
-often (`s = 0`), so its `ncard` is `0`. -/
+/-- A value $`s \le 0` occurs among the singular values of {lean}`T` either never ($`s < 0`) or
+infinitely often ($`s = 0`), so its {name}`Set.ncard` is $`0`. -/
 @[simp]
 theorem ncard_ofPred_singularValues_eq_zero_of_nonpos (T : E →ₗ[𝕜] F) {s : ℝ} (hs : s ≤ 0) :
     {i | T.singularValues i = s}.ncard = 0 :=
@@ -219,19 +232,19 @@ theorem singularValues_adjoint (A : E →ₗ[𝕜] F) :
   rw [ncard_ofPred_singularValues_eq _ hs, ncard_ofPred_singularValues_eq _ hs, adjoint_adjoint,
     finrank_eigenspace_comp_comm A (adjoint A) (by simpa using hs.ne')]
 
-/-- The singular values of `A : E →ₗ[𝕜] F` vanish from the dimension of the target on. -/
+/-- The singular values of {lean}`A : E →ₗ[𝕜] F` vanish from the dimension of the target on. -/
 theorem singularValues_of_finrank_le_right (A : E →ₗ[𝕜] F) {i : ℕ} (hi : finrank 𝕜 F ≤ i) :
     A.singularValues i = 0 := by
   rw [← singularValues_adjoint]
   exact (adjoint A).singularValues_of_finrank_le hi
 
-/-- A singular value of `A` is nonzero exactly at the indices below the rank of `A`. -/
+/-- A singular value of {lean}`A` is nonzero exactly at the indices below the rank of {lean}`A`. -/
 theorem singularValues_ne_zero_iff_lt_finrank_range (A : E →ₗ[𝕜] F) {n : ℕ} :
     A.singularValues n ≠ 0 ↔ n < finrank 𝕜 (range A) := by
   rw [← singularValues_pos_iff_ne_zero, singularValues_pos_iff_lt_finrank_range]
 
-/-- A sum `∑ᵢ f(σᵢ(A))` over the first `dim E` singular values is the `Finsupp` sum of `f` over
-all singular values, provided `f 0 = 0`. -/
+/-- A sum $`\sum_i f(\sigma_i(A))` over the first $`\dim E` singular values is the {name}`Finsupp`
+sum of {lean}`f` over all singular values, provided {lean}`f 0 = 0`. -/
 theorem sum_fin_singularValues {M : Type*} [AddCommMonoid M] (A : E →ₗ[𝕜] F) (f : ℝ → M)
     (hf : f 0 = 0) :
     ∑ i : Fin (finrank 𝕜 E), f (A.singularValues i) = A.singularValues.sum fun _ s ↦ f s := by
@@ -239,32 +252,32 @@ theorem sum_fin_singularValues {M : Type*} [AddCommMonoid M] (A : E →ₗ[𝕜]
     Finsupp.sum_of_support_subset _ (A.support_singularValues ▸
       Finset.range_subset_range.mpr A.finrank_range_le) _ fun _ _ ↦ hf]
 
-/-- The squared singular values of `A` are the sorted eigenvalues of the target Gram operator
-`A A†`, at every index below the dimension of the target. -/
+/-- The squared singular values of {lean}`A` are the sorted eigenvalues of the target Gram operator
+$`A A^\dagger`, at every index below the dimension of the target. -/
 theorem sq_singularValues_eq_eigenvalues_self_comp_adjoint (A : E →ₗ[𝕜] F) {n : ℕ}
     (hn : finrank 𝕜 F = n) {i : ℕ} (hin : i < n) :
     A.singularValues i ^ 2 = A.isSymmetric_self_comp_adjoint.eigenvalues hn ⟨i, hin⟩ := by
   simpa only [adjoint_adjoint, singularValues_adjoint] using
     (adjoint A).sq_singularValues_of_lt hn hin
 
-/-- The sorted eigenvalues of the source Gram operator `A† A` and the target Gram operator `A A†`
-agree at every index below both dimensions. -/
+/-- The sorted eigenvalues of the source Gram operator $`A^\dagger A` and the target Gram operator
+$`A A^\dagger` agree at every index below both dimensions. -/
 theorem eigenvalues_adjoint_comp_self_eq_eigenvalues_self_comp_adjoint (A : E →ₗ[𝕜] F)
     {m n : ℕ} (hm : finrank 𝕜 E = m) (hn : finrank 𝕜 F = n) {i : ℕ} (him : i < m) (hin : i < n) :
     A.isSymmetric_adjoint_comp_self.eigenvalues hm ⟨i, him⟩ =
       A.isSymmetric_self_comp_adjoint.eigenvalues hn ⟨i, hin⟩ := by
   rw [← A.sq_singularValues_of_lt hm him, A.sq_singularValues_eq_eigenvalues_self_comp_adjoint]
 
-/-- The sorted eigenvalues of the source Gram operator `A† A` vanish exactly from the rank of `A`
-on. -/
+/-- The sorted eigenvalues of the source Gram operator $`A^\dagger A` vanish exactly from the rank
+of {lean}`A` on. -/
 theorem eigenvalues_adjoint_comp_self_eq_zero_iff (A : E →ₗ[𝕜] F) {m : ℕ}
     (hm : finrank 𝕜 E = m) {i : ℕ} (him : i < m) :
     A.isSymmetric_adjoint_comp_self.eigenvalues hm ⟨i, him⟩ = 0 ↔ finrank 𝕜 (range A) ≤ i := by
   rw [← A.sq_singularValues_of_lt hm him, sq_eq_zero_iff,
     singularValues_eq_zero_iff_le_finrank_range]
 
-/-- The sorted eigenvalues of the target Gram operator `A A†` vanish exactly from the rank of `A`
-on. -/
+/-- The sorted eigenvalues of the target Gram operator $`A A^\dagger` vanish exactly from the rank
+of {lean}`A` on. -/
 theorem eigenvalues_self_comp_adjoint_eq_zero_iff (A : E →ₗ[𝕜] F) {n : ℕ}
     (hn : finrank 𝕜 F = n) {i : ℕ} (hin : i < n) :
     A.isSymmetric_self_comp_adjoint.eigenvalues hn ⟨i, hin⟩ = 0 ↔ finrank 𝕜 (range A) ≤ i := by
@@ -284,9 +297,9 @@ theorem sq_singularValues_antitone : Antitone fun i : ℕ ↦ A.singularValues i
   fun _ _ hij ↦ pow_le_pow_left₀ (A.singularValues_nonneg _)
     (A.singularValues_antitone hij) 2
 
-/-- A product `σ_{f 0} ⋯ σ_{f (k-1)}` of singular values at indices `f j ≥ j`, such as the
-singular values indexed by a `k`-subset, is at most the product `σ₀ ⋯ σ_{k-1}` of the `k`
-largest singular values. -/
+/-- A product $`\sigma_{f 0} \cdots \sigma_{f (k-1)}` of singular values at indices $`f j \ge j`,
+such as the singular values indexed by a {lean}`k`-subset, is at most the product
+$`\sigma_0 \cdots \sigma_{k-1}` of the {lean}`k` largest singular values. -/
 theorem prod_singularValues_le_prod_range {k : ℕ} {f : Fin k → ℕ}
     (hf : ∀ j : Fin k, (j : ℕ) ≤ f j) :
     ∏ j, A.singularValues (f j) ≤ ∏ i ∈ Finset.range k, A.singularValues i := by
@@ -294,35 +307,37 @@ theorem prod_singularValues_le_prod_range {k : ℕ} {f : Fin k → ℕ}
   exact Finset.prod_le_prod₀ (fun j _ ↦ A.singularValues_nonneg _)
     fun j _ ↦ A.singularValues_antitone (hf j)
 
-/-- The **right singular basis** of `A`: the orthonormal eigenbasis `(vᵢ)` of the source Gram
-operator `A† A`, ordered so that `A† A vᵢ = σᵢ² vᵢ` for the singular values
-`σᵢ = A.singularValues i` of `A`, listed in nonincreasing order. -/
+/-- The *right singular basis* of {lean}`A`: the orthonormal eigenbasis $`(v_i)` of the source Gram
+operator $`A^\dagger A`, ordered so that $`A^\dagger A v_i = \sigma_i^2 v_i` for the singular values
+$`\sigma_i` of {lean}`A` (the values of {lean}`A.singularValues`), listed in nonincreasing order. -/
 noncomputable def rightSingularBasis : OrthonormalBasis (Fin (finrank 𝕜 E)) 𝕜 E :=
   A.isSymmetric_adjoint_comp_self.eigenvectorBasis rfl
 
-/-- The right singular basis is Mathlib's ordered eigenbasis of `A† A`; this connects it to the
-`LinearMap.IsSymmetric.eigenvectorBasis` API. -/
+/-- The right singular basis is Mathlib's ordered eigenbasis of $`A^\dagger A`; this connects it to
+the {name}`LinearMap.IsSymmetric.eigenvectorBasis` API. -/
 theorem rightSingularBasis_def :
     A.rightSingularBasis = A.isSymmetric_adjoint_comp_self.eigenvectorBasis rfl :=
   (rfl)
 
-/-- The right singular vectors are eigenvectors of `A† A` for the squared singular values. -/
+/-- The right singular vectors are eigenvectors of $`A^\dagger A` for the squared singular values.
+-/
 theorem adjoint_comp_self_rightSingularBasis (i : Fin (finrank 𝕜 E)) :
     (adjoint A ∘ₗ A) (A.rightSingularBasis i) =
       ((A.singularValues i ^ 2 : ℝ) : 𝕜) • A.rightSingularBasis i := by
   rw [A.sq_singularValues_fin rfl, rightSingularBasis_def]
   exact A.isSymmetric_adjoint_comp_self.apply_eigenvectorBasis rfl i
 
-/-- Inner products of `A vᵢ` against the range of `A`: `⟪A vᵢ, A x⟫ = σᵢ² ⟪vᵢ, x⟫` for a right
-singular vector `vᵢ`. -/
+/-- Inner products of $`A v_i` against the range of {lean}`A`:
+$`\langle A v_i, A x\rangle = \sigma_i^2 \langle v_i, x\rangle` for a right singular vector $`v_i`.
+-/
 theorem inner_apply_rightSingularBasis (i : Fin (finrank 𝕜 E)) (x : E) :
     ⟪A (A.rightSingularBasis i), A x⟫ =
       ((A.singularValues i ^ 2 : ℝ) : 𝕜) * ⟪A.rightSingularBasis i, x⟫ := by
   rw [← adjoint_inner_left, ← comp_apply, adjoint_comp_self_rightSingularBasis, inner_smul_left,
     RCLike.conj_ofReal]
 
-/-- `A` stretches the `i`-th right singular vector by the `i`-th singular value:
-`‖A vᵢ‖ = σᵢ`. -/
+/-- {lean}`A` stretches the {lean}`i`-th right singular vector by the {lean}`i`-th singular value:
+$`\|A v_i\| = \sigma_i`. -/
 @[simp]
 theorem norm_apply_rightSingularBasis (i : Fin (finrank 𝕜 E)) :
     ‖A (A.rightSingularBasis i)‖ = A.singularValues i := by
@@ -332,8 +347,8 @@ theorem norm_apply_rightSingularBasis (i : Fin (finrank 𝕜 E)) :
   norm_cast at h
   exact (sq_eq_sq₀ (norm_nonneg _) (A.singularValues_nonneg _)).mp h
 
-/-- On a one-dimensional source, the singular values of `A` are `‖A x‖` for any unit vector `x`,
-followed by zeros. -/
+/-- On a one-dimensional source, the singular values of {lean}`A` are {lean}`‖A x‖` for any unit
+vector {lean}`x`, followed by zeros. -/
 theorem singularValues_eq_single_of_finrank_eq_one (hE : finrank 𝕜 E = 1) {x : E}
     (hx : ‖x‖ = 1) : A.singularValues = Finsupp.single 0 ‖A x‖ := by
   ext i
@@ -350,15 +365,15 @@ theorem singularValues_eq_single_of_finrank_eq_one (hE : finrank 𝕜 E = 1) {x 
     rw [Finsupp.single_eq_same, h]
   · rw [Finsupp.single_eq_of_ne (by omega), A.singularValues_of_finrank_le (by omega)]
 
-/-- A right singular vector lies in the kernel of `A` exactly when its singular value
+/-- A right singular vector lies in the kernel of {lean}`A` exactly when its singular value
 vanishes. -/
 @[simp]
 theorem apply_rightSingularBasis_eq_zero_iff {i : Fin (finrank 𝕜 E)} :
     A (A.rightSingularBasis i) = 0 ↔ A.singularValues i = 0 := by
   rw [← norm_eq_zero, norm_apply_rightSingularBasis]
 
-/-- Applying the operator modulus `|A| = √(A† A)` to a right singular vector `vᵢ` scales it by
-the singular value `σᵢ`. -/
+/-- Applying the operator modulus $`|A| = \sqrt{A^\dagger A}` to a right singular vector $`v_i`
+scales it by the singular value $`\sigma_i`. -/
 theorem operatorAbs_rightSingularBasis (i : Fin (finrank 𝕜 E)) :
     A.operatorAbs (A.rightSingularBasis i) =
       ((A.singularValues i : ℝ) : 𝕜) • A.rightSingularBasis i := by
@@ -366,8 +381,8 @@ theorem operatorAbs_rightSingularBasis (i : Fin (finrank 𝕜 E)) :
     (isPositive_adjoint_comp_self A).sqrt_apply_of_apply_eq_smul
       (A.adjoint_comp_self_rightSingularBasis i), Real.sqrt_sq (A.singularValues_nonneg i)]
 
-/-- On the span of the right singular vectors `vᵢ` with `i ≤ n`, `A` stretches every vector by at
-least the `n`-th singular value: `σₙ ‖x‖ ≤ ‖A x‖`. -/
+/-- On the span of the right singular vectors $`v_i` with $`i \le n`, {lean}`A` stretches every
+vector by at least the {lean}`n`-th singular value: $`\sigma_n \|x\| \le \|A x\|`. -/
 theorem singularValues_mul_norm_le_norm_apply {n : ℕ} {x : E}
     (hx : x ∈ A.rightSingularBasis.spanIndices {i | (i : ℕ) ≤ n}) :
     A.singularValues n * ‖x‖ ≤ ‖A x‖ := by
@@ -378,7 +393,7 @@ theorem singularValues_mul_norm_le_norm_apply {n : ℕ} {x : E}
   exact (pow_le_pow_iff_left₀ (mul_nonneg (A.singularValues_nonneg n) (norm_nonneg x))
     (norm_nonneg _) two_ne_zero).mp h
 
-/-- An upper bound on the Gram eigenvalues of a selected span bounds the norm of `A` there. -/
+/-- An upper bound on the Gram eigenvalues of a selected span bounds the norm of {lean}`A` there. -/
 theorem norm_apply_le_of_mem_spanIndices_of_adjoint_comp_self_eigenbasis
     (A : E →ₗ[𝕜] F) {m : ℕ} (e : OrthonormalBasis (Fin m) 𝕜 E) {μ : Fin m → ℝ}
     (he : ∀ i, (adjoint A ∘ₗ A) (e i) = (μ i : 𝕜) • e i)
@@ -413,8 +428,8 @@ theorem IsPositive.eigenvalues_eq_singularValues {P : E →ₗ[𝕜] E} (hP : P.
       simp [hP.isSymmetric.adjoint_eq, hP.isSymmetric.apply_eigenvectorBasis, smul_smul, sq]) j
   exact (sq_eq_sq₀ (hP.nonneg_eigenvalues hn j) (P.singularValues_nonneg j)).mp hsq.symm
 
-/-- On the span of the right singular vectors `vᵢ` with `n ≤ i`, `A` stretches every vector by at
-most the `n`-th singular value: `‖A x‖ ≤ σₙ ‖x‖`. -/
+/-- On the span of the right singular vectors $`v_i` with $`n \le i`, {lean}`A` stretches every
+vector by at most the {lean}`n`-th singular value: $`\|A x\| \le \sigma_n \|x\|`. -/
 theorem norm_apply_le_singularValues_mul_norm {n : ℕ} {x : E}
     (hx : x ∈ A.rightSingularBasis.spanIndices {i | n ≤ (i : ℕ)}) :
     ‖A x‖ ≤ A.singularValues n * ‖x‖ := by
@@ -422,8 +437,8 @@ theorem norm_apply_le_singularValues_mul_norm {n : ℕ} {x : E}
     A.rightSingularBasis A.adjoint_comp_self_rightSingularBasis (A.singularValues_nonneg n)
     (fun i hi ↦ A.sq_singularValues_antitone hi) hx
 
-/-- **Courant–Fischer for singular values, upper direction.** Every subspace `V` of dimension at
-least `k + 1` contains a unit vector `x` with `‖A x‖ ≤ σₖ(A)`. -/
+/-- *Courant–Fischer for singular values, upper direction.* Every subspace {lean}`V` of dimension at
+least $`k + 1` contains a unit vector $`x` with $`\|A x\| \le \sigma_k(A)`. -/
 theorem exists_unit_vector_norm_apply_le_singularValues {k : ℕ} (V : Submodule 𝕜 E)
     (hV : k + 1 ≤ finrank 𝕜 V) : ∃ x ∈ V, ‖x‖ = 1 ∧ ‖A x‖ ≤ A.singularValues k := by
   have hk : k < finrank 𝕜 E := hV.trans (Submodule.finrank_le V)
@@ -435,8 +450,8 @@ theorem exists_unit_vector_norm_apply_le_singularValues {k : ℕ} (V : Submodule
     inner_self_eq_norm_sq] at hx
   exact (pow_le_pow_iff_left₀ (norm_nonneg _) (A.singularValues_nonneg k) two_ne_zero).mp hx
 
-/-- A right singular vector with singular value zero lies in the kernel, so `A vᵢ` is fixed by
-the scalar `σᵢ⁻² σᵢ²` (with total field inversion) even when `σᵢ = 0`. -/
+/-- A right singular vector with singular value zero lies in the kernel, so $`A v_i` is fixed by
+the scalar $`\sigma_i^{-2} \sigma_i^2` (with total field inversion) even when $`\sigma_i = 0`. -/
 theorem inv_mul_smul_apply_rightSingularBasis (i : Fin (finrank 𝕜 E)) :
     (((A.singularValues i ^ 2 : ℝ) : 𝕜)⁻¹ * ((A.singularValues i ^ 2 : ℝ) : 𝕜)) •
       A (A.rightSingularBasis i) = A (A.rightSingularBasis i) := by
@@ -444,19 +459,20 @@ theorem inv_mul_smul_apply_rightSingularBasis (i : Fin (finrank 𝕜 E)) :
   · rw [(A.apply_rightSingularBasis_eq_zero_iff).mpr hc, smul_zero]
   · rw [inv_mul_cancel₀ (by simpa using hc), one_smul]
 
-/-- The **left singular vectors** of `A`: `uᵢ = σᵢ⁻¹ A vᵢ` for the right singular basis `(vᵢ)`,
-with total field inversion, so that `uᵢ = 0` when `σᵢ = 0`. The vectors with `σᵢ ≠ 0` form an
-orthonormal family (`LinearMap.orthonormal_leftSingularVector`). -/
+/-- The *left singular vectors* of {lean}`A`: $`u_i = \sigma_i^{-1} A v_i` for the right singular
+basis $`(v_i)`, with total field inversion, so that $`u_i = 0` when $`\sigma_i = 0`. The vectors
+with $`\sigma_i \ne 0` form an orthonormal family
+({forward}`LinearMap.orthonormal_leftSingularVector`). -/
 noncomputable def leftSingularVector (i : Fin (finrank 𝕜 E)) : F :=
   ((A.singularValues i : ℝ) : 𝕜)⁻¹ • A (A.rightSingularBasis i)
 
-/-- Unfolds the left singular vector `uᵢ = σᵢ⁻¹ A vᵢ`. -/
+/-- Unfolds the left singular vector $`u_i = \sigma_i^{-1} A v_i`. -/
 theorem leftSingularVector_def (i : Fin (finrank 𝕜 E)) :
     A.leftSingularVector i = ((A.singularValues i : ℝ) : 𝕜)⁻¹ • A (A.rightSingularBasis i) :=
   (rfl)
 
-/-- The singular relation `A vᵢ = σᵢ uᵢ`, valid at every index, including those with
-`σᵢ = 0`. -/
+/-- The singular relation $`A v_i = \sigma_i u_i`, valid at every index, including those with
+$`\sigma_i = 0`. -/
 theorem apply_rightSingularBasis (i : Fin (finrank 𝕜 E)) :
     A (A.rightSingularBasis i) = ((A.singularValues i : ℝ) : 𝕜) • A.leftSingularVector i := by
   rw [leftSingularVector_def, smul_smul]
@@ -464,7 +480,7 @@ theorem apply_rightSingularBasis (i : Fin (finrank 𝕜 E)) :
   · rw [(A.apply_rightSingularBasis_eq_zero_iff).mpr hc, smul_zero]
   · rw [mul_inv_cancel₀ (by simpa using hc), one_smul]
 
-/-- A map factors `A` through its modulus exactly when it sends each right singular
+/-- A map factors {lean}`A` through its modulus exactly when it sends each right singular
 vector of nonzero singular value to its corresponding left singular vector. -/
 theorem comp_operatorAbs_eq_iff_apply_rightSingularBasis (D : E →ₗ[𝕜] F) :
     D ∘ₗ A.operatorAbs = A ↔
@@ -487,7 +503,7 @@ theorem comp_operatorAbs_eq_iff_apply_rightSingularBasis (D : E →ₗ[𝕜] F) 
     · rw [h i hi]
 
 /-- The left singular vectors are orthonormal up to the zero vectors at the vanishing singular
-values: `⟪uᵢ, uⱼ⟫` is `1` if `i = j` and `σᵢ ≠ 0`, and `0` otherwise. -/
+values: $`\langle u_i, u_j\rangle` is $`1` if $`i = j` and $`\sigma_i \ne 0`, and $`0` otherwise. -/
 theorem inner_leftSingularVector (i j : Fin (finrank 𝕜 E)) :
     ⟪A.leftSingularVector i, A.leftSingularVector j⟫ =
       if i = j ∧ A.singularValues i ≠ 0 then 1 else 0 := by
@@ -528,8 +544,9 @@ theorem norm_leftSingularVector_le_one (i : Fin (finrank 𝕜 E)) : ‖A.leftSin
   · simp [(A.leftSingularVector_eq_zero_iff).mpr hσ]
   · exact (A.norm_leftSingularVector hσ).le
 
-/-- **Bessel's inequality** for the left singular vectors: `∑ᵢ ‖⟪uᵢ, x⟫‖² ≤ ‖x‖²`. The vectors at
-the vanishing singular values are zero, so the orthonormal subfamily carries the whole sum. -/
+/-- *Bessel's inequality* for the left singular vectors:
+$`\sum_i \|\langle u_i, x\rangle\|^2 \le \|x\|^2`. The vectors at the vanishing singular values are
+zero, so the orthonormal subfamily carries the whole sum. -/
 theorem sum_norm_inner_leftSingularVector_sq_le (x : F) :
     ∑ i, ‖⟪A.leftSingularVector i, x⟫‖ ^ 2 ≤ ‖x‖ ^ 2 := by
   classical
@@ -542,8 +559,8 @@ theorem sum_norm_inner_leftSingularVector_sq_le (x : F) :
         exact Finset.sum_subtype _ (by simp) _
     _ ≤ ‖x‖ ^ 2 := A.orthonormal_leftSingularVector.sum_inner_products_le x
 
-/-- The adjoint singular relation `A† uᵢ = σᵢ vᵢ`, valid at every index, including those with
-`σᵢ = 0`. -/
+/-- The adjoint singular relation $`A^\dagger u_i = \sigma_i v_i`, valid at every index, including
+those with $`\sigma_i = 0`. -/
 @[simp]
 theorem adjoint_leftSingularVector (i : Fin (finrank 𝕜 E)) :
     adjoint A (A.leftSingularVector i) =
@@ -551,14 +568,15 @@ theorem adjoint_leftSingularVector (i : Fin (finrank 𝕜 E)) :
   rw [leftSingularVector_def, map_smul, ← comp_apply, adjoint_comp_self_rightSingularBasis]
   simp [smul_smul, sq, ← mul_assoc]
 
-/-- The eigenvalue equation `A A† uᵢ = σᵢ² uᵢ` for the target Gram operator, at every index.
-When `σᵢ ≠ 0`, `uᵢ` is an eigenvector of `A A†` for `σᵢ²`; when `σᵢ = 0`, `uᵢ = 0`. -/
+/-- The eigenvalue equation $`A A^\dagger u_i = \sigma_i^2 u_i` for the target Gram operator, at
+every index. When $`\sigma_i \ne 0`, $`u_i` is an eigenvector of $`A A^\dagger` for $`\sigma_i^2`;
+when $`\sigma_i = 0`, $`u_i = 0`. -/
 theorem self_comp_adjoint_leftSingularVector (i : Fin (finrank 𝕜 E)) :
     (A ∘ₗ adjoint A) (A.leftSingularVector i) =
       ((A.singularValues i ^ 2 : ℝ) : 𝕜) • A.leftSingularVector i := by
   simp [adjoint_leftSingularVector, apply_rightSingularBasis, smul_smul, sq]
 
-/-- The **singular expansion** of a vector: `A x = ∑ᵢ σᵢ ⟪vᵢ, x⟫ uᵢ`. -/
+/-- The *singular expansion* of a vector: $`A x = \sum_i \sigma_i \langle v_i, x\rangle u_i`. -/
 theorem apply_eq_sum_singularValues_smul (x : E) :
     A x = ∑ i : Fin (finrank 𝕜 E), ((A.singularValues i : ℝ) : 𝕜) • ⟪A.rightSingularBasis i, x⟫ •
       A.leftSingularVector i := by
@@ -566,8 +584,8 @@ theorem apply_eq_sum_singularValues_smul (x : E) :
   simp only [map_sum, map_smul, apply_rightSingularBasis]
   exact Finset.sum_congr rfl fun i _ ↦ smul_comm _ _ _
 
-/-- The **singular value decomposition** in rank-one form: `A = ∑ᵢ σᵢ uᵢ ⊗ vᵢ`, where
-`u ⊗ v` is the rank-one map `x ↦ ⟪v, x⟫ u`. -/
+/-- The *singular value decomposition* in rank-one form: $`A = \sum_i \sigma_i u_i \otimes v_i`,
+where $`u \otimes v` is the rank-one map $`x \mapsto \langle v, x\rangle u`. -/
 theorem eq_sum_singularValues_smul_rankOne :
     A = ∑ i : Fin (finrank 𝕜 E), ((A.singularValues i : ℝ) : 𝕜) •
       (rankOne 𝕜 (A.leftSingularVector i) (A.rightSingularBasis i)).toLinearMap := by
@@ -575,9 +593,10 @@ theorem eq_sum_singularValues_smul_rankOne :
   simp [A.apply_eq_sum_singularValues_smul x]
 
 /-- The left singular vectors with nonzero singular value extend to an orthonormal basis of the
-codomain, indexed compatibly with the right singular basis: there is an orthonormal basis `(wⱼ)`
-of `F` with `wᵢ = uᵢ` whenever `σᵢ ≠ 0`. Together with `LinearMap.apply_rightSingularBasis`
-this gives `A vᵢ = σᵢ wᵢ` at every index below both dimensions. -/
+codomain, indexed compatibly with the right singular basis: there is an orthonormal basis $`(w_j)`
+of {lean}`F` with $`w_i = u_i` whenever $`\sigma_i \ne 0`. Together with
+{name}`LinearMap.apply_rightSingularBasis` this gives $`A v_i = \sigma_i w_i` at every index below
+both dimensions. -/
 theorem exists_orthonormalBasis_apply_eq_leftSingularVector :
     ∃ w : OrthonormalBasis (Fin (finrank 𝕜 F)) 𝕜 F, ∀ (i : Fin (finrank 𝕜 E))
       (j : Fin (finrank 𝕜 F)), (i : ℕ) = j → A.singularValues i ≠ 0 →
@@ -603,8 +622,9 @@ theorem exists_orthonormalBasis_apply_eq_leftSingularVector :
   rw [hw j hj]
   simp [u, ← hij]
 
-/-- The Hilbert–Schmidt trace pairing `tr (A† B)` expanded in the singular system of `B`:
-`tr (A† B) = ∑ᵢ σᵢ(B) ⟪A vᵢ, uᵢ⟫`. -/
+/-- The Hilbert–Schmidt trace pairing $`\operatorname{tr}(A^\dagger B)` expanded in the singular
+system of {lean}`B`:
+$`\operatorname{tr}(A^\dagger B) = \sum_i \sigma_i(B) \langle A v_i, u_i\rangle`. -/
 theorem trace_adjoint_comp_eq_sum_singularValues_mul_inner (B : E →ₗ[𝕜] F) :
     trace 𝕜 E (adjoint A ∘ₗ B) =
       ∑ i : Fin (finrank 𝕜 E), ((B.singularValues i : ℝ) : 𝕜) *
@@ -619,8 +639,8 @@ section Comparison
 
 variable {G : Type*} [NormedAddCommGroup G] [InnerProductSpace 𝕜 G] [FiniteDimensional 𝕜 G]
 
-/-- If `‖B x‖ ≤ c * ‖A x‖` for every `x`, then every singular value of `B` is at most `c` times the
-corresponding singular value of `A`. -/
+/-- If $`\|B x\| \le c \cdot \|A x\|` for every $`x`, then every singular value of {lean}`B` is at
+most {lean}`c` times the corresponding singular value of {lean}`A`. -/
 theorem singularValues_le_mul_of_norm_apply_le {A : E →ₗ[𝕜] F} {B : E →ₗ[𝕜] G} {c : ℝ}
     (h : ∀ x, ‖B x‖ ≤ c * ‖A x‖) (i : ℕ) :
     B.singularValues i ≤ c * A.singularValues i := by
@@ -647,23 +667,25 @@ theorem singularValues_le_mul_of_norm_apply_le {A : E →ₗ[𝕜] F} {B : E →
     _ ≤ c * ‖A x‖ := h x
     _ ≤ c * A.singularValues i := mul_le_mul_of_nonneg_left hAx hc
 
-/-- **Bounded-factor domination.** If `‖C y‖ ≤ c * ‖y‖` for every `y` (for `c ≥ 0`: if `C` has
-operator norm at most `c`), then `σᵢ(C A) ≤ c σᵢ(A)` for every `i`. -/
+/-- *Bounded-factor domination.* If $`\|C y\| \le c \cdot \|y\|` for every $`y` (for $`c \ge 0`: if
+{lean}`C` has operator norm at most {lean}`c`), then $`\sigma_i(C A) \le c \sigma_i(A)` for every
+{lean}`i`.
+-/
 theorem singularValues_comp_le (C : F →ₗ[𝕜] G) (A : E →ₗ[𝕜] F) {c : ℝ}
     (hC : ∀ y, ‖C y‖ ≤ c * ‖y‖) (i : ℕ) :
     (C ∘ₗ A).singularValues i ≤ c * A.singularValues i :=
   singularValues_le_mul_of_norm_apply_le (fun x ↦ hC (A x)) i
 
-/-- **Bounded-factor domination on the right.** If `‖C x‖ ≤ c * ‖x‖` for every `x` and `0 ≤ c`,
-then `σᵢ(A C) ≤ c σᵢ(A)` for every `i`. -/
+/-- *Bounded-factor domination on the right.* If $`\|C x\| \le c \cdot \|x\|` for every $`x` and
+$`0 \le c`, then $`\sigma_i(A C) \le c \sigma_i(A)` for every {lean}`i`. -/
 theorem singularValues_comp_le_right (A : F →ₗ[𝕜] G) (C : E →ₗ[𝕜] F) {c : ℝ} (hc : 0 ≤ c)
     (hC : ∀ x, ‖C x‖ ≤ c * ‖x‖) (i : ℕ) :
     (A ∘ₗ C).singularValues i ≤ c * A.singularValues i := by
   rw [← singularValues_adjoint, adjoint_comp, ← A.singularValues_adjoint]
   exact singularValues_comp_le _ _ (norm_adjoint_apply_le hc hC) i
 
-/-- If `‖A x‖ ≤ c * ‖x‖` for every `x` (for `c ≥ 0`: if `A` has operator norm at most `c`), then
-every singular value of `A` is at most `c`. -/
+/-- If $`\|A x\| \le c \cdot \|x\|` for every $`x` (for $`c \ge 0`: if {lean}`A` has operator norm
+at most {lean}`c`), then every singular value of {lean}`A` is at most {lean}`c`. -/
 theorem singularValues_le_of_norm_apply_le {A : E →ₗ[𝕜] F} {c : ℝ} (hc : 0 ≤ c)
     (h : ∀ x, ‖A x‖ ≤ c * ‖x‖) (i : ℕ) : A.singularValues i ≤ c := by
   rcases lt_or_ge i (finrank 𝕜 E) with hi | hi
@@ -671,7 +693,7 @@ theorem singularValues_le_of_norm_apply_le {A : E →ₗ[𝕜] F} {c : ℝ} (hc 
   · rw [A.singularValues_of_finrank_le hi]
     exact hc
 
-/-- Two maps with the same source and `‖B x‖ = ‖A x‖` for every `x` have the same singular
+/-- Two maps with the same source and $`\|B x\| = \|A x\|` for every $`x` have the same singular
 values. -/
 theorem singularValues_eq_of_norm_apply_eq {A : E →ₗ[𝕜] F} {B : E →ₗ[𝕜] G}
     (h : ∀ x, ‖B x‖ = ‖A x‖) : B.singularValues = A.singularValues := by
@@ -680,13 +702,14 @@ theorem singularValues_eq_of_norm_apply_eq {A : E →ₗ[𝕜] F} {B : E →ₗ[
     (by simpa using singularValues_le_mul_of_norm_apply_le (c := 1) (by simp [h]) i)
     (by simpa using singularValues_le_mul_of_norm_apply_le (c := 1) (by simp [h]) i)
 
-/-- The modulus `|A| = √(A† A)` of a map has the same singular values as the map itself. -/
+/-- The modulus $`|A| = \sqrt{A^\dagger A}` of a map has the same singular values as the map itself.
+-/
 @[simp]
 theorem singularValues_operatorAbs (A : E →ₗ[𝕜] F) :
     A.operatorAbs.singularValues = A.singularValues :=
   singularValues_eq_of_norm_apply_eq A.norm_operatorAbs_apply
 
-/-- Every eigenvalue of the modulus `|A|` is a singular value of `A`. -/
+/-- Every eigenvalue of the modulus $`|A|` is a singular value of {lean}`A`. -/
 theorem exists_singularValues_eq_of_hasEigenvalue_operatorAbs (A : E →ₗ[𝕜] F) {μ : ℝ}
     (hμ : Module.End.HasEigenvalue A.operatorAbs (μ : 𝕜)) :
     ∃ i : Fin (finrank 𝕜 E), A.singularValues i = μ := by
@@ -723,8 +746,8 @@ theorem singularValues_comp_linearIsometryEquiv (A : E →ₗ[𝕜] F) (V : G �
   rw [← singularValues_adjoint, adjoint_comp, V.adjoint_coe_eq_symm,
     singularValues_linearIsometryEquiv_comp, singularValues_adjoint]
 
-/-- The sorted eigenvalues of a unitary conjugate `U |A| U⁻¹` of the modulus of `A` are the
-singular values of `A`. -/
+/-- The sorted eigenvalues of a unitary conjugate $`U |A| U^{-1}` of the modulus of {lean}`A` are
+the singular values of {lean}`A`. -/
 theorem eigenvalues_conj_operatorAbs_eq_singularValues (A : E →ₗ[𝕜] F) (U : E ≃ₗᵢ[𝕜] G)
     (hG : ((U : E →ₗ[𝕜] G) ∘ₗ A.operatorAbs ∘ₗ (U.symm : G →ₗ[𝕜] E)).IsPositive) {n : ℕ}
     (hn : finrank 𝕜 G = n) (j : Fin n) :
@@ -732,7 +755,7 @@ theorem eigenvalues_conj_operatorAbs_eq_singularValues (A : E →ₗ[𝕜] F) (U
   rw [hG.eigenvalues_eq_singularValues, ← comp_assoc, singularValues_comp_linearIsometryEquiv,
     singularValues_linearIsometryEquiv_comp, singularValues_operatorAbs]
 
-/-- Scaling a map by `c` scales its singular values by `‖c‖`. -/
+/-- Scaling a map by {lean}`c` scales its singular values by $`\|c\|`. -/
 @[simp]
 theorem singularValues_smul (c : 𝕜) (A : E →ₗ[𝕜] F) :
     (c • A).singularValues = ‖c‖ • A.singularValues := by
@@ -746,8 +769,8 @@ theorem singularValues_smul (c : 𝕜) (A : E →ₗ[𝕜] F) :
     (fun x ↦ by simp [norm_smul, inv_mul_cancel_left₀ hc'.ne']) i
   rwa [le_inv_mul_iff₀ hc'] at h
 
-/-- Lifting a pointwise singular-value bound `σᵢ(A) ≤ c * σᵢ(B)` (with `0 ≤ c`) to the rooted
-singular-value `Lᵖ` sums for any `0 < p` (including `0 < p < 1`). -/
+/-- Lifting a pointwise singular-value bound $`\sigma_i(A) \le c \cdot \sigma_i(B)` (with
+$`0 \le c`) to the rooted singular-value $`L^p` sums for any $`0 < p` (including $`0 < p < 1`). -/
 theorem singularValues_rpow_sum_le_mul {p : ℝ} (hp : 0 < p) (A : E →ₗ[𝕜] F) (B : E →ₗ[𝕜] G)
     {c : ℝ} (hc : 0 ≤ c) (hσ : ∀ i : ℕ, A.singularValues i ≤ c * B.singularValues i) :
     (A.singularValues.sum fun _ s ↦ s ^ p) ^ (1 / p) ≤
@@ -766,8 +789,8 @@ theorem singularValues_rpow_sum_le_mul {p : ℝ} (hp : 0 < p) (A : E →ₗ[𝕜
   refine (Real.rpow_le_rpow hA hsum (by positivity)).trans_eq ?_
   rw [Real.mul_rpow (Real.rpow_nonneg hc _) hB, one_div, Real.rpow_rpow_inv hc hp.ne']
 
-/-- Lifting a pointwise singular-value scaling `σᵢ(A) = c * σᵢ(B)` (with `0 ≤ c`) to the rooted
-singular-value `Lᵖ` sums for any `0 < p` (including `0 < p < 1`). -/
+/-- Lifting a pointwise singular-value scaling $`\sigma_i(A) = c \cdot \sigma_i(B)` (with
+$`0 \le c`) to the rooted singular-value $`L^p` sums for any $`0 < p` (including $`0 < p < 1`). -/
 theorem singularValues_rpow_sum_eq_mul {p : ℝ} (hp : 0 < p) (A : E →ₗ[𝕜] F) (B : E →ₗ[𝕜] G)
     {c : ℝ} (hc : 0 ≤ c) (hσ : ∀ i : ℕ, A.singularValues i = c * B.singularValues i) :
     (A.singularValues.sum fun _ s ↦ s ^ p) ^ (1 / p) =
@@ -787,8 +810,8 @@ section Diagonal
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 omit [FiniteDimensional 𝕜 E] in
-/-- The diagonal operator of an orthonormal basis `(eᵢ)` with entries `(dᵢ)` has `eᵢ` as an
-eigenvector with eigenvalue `dᵢ`. -/
+/-- The diagonal operator of an orthonormal basis $`(e_i)` with entries $`(d_i)` has $`e_i` as an
+eigenvector with eigenvalue $`d_i`. -/
 @[simp]
 theorem _root_.Matrix.toLin_diagonal_apply_self (e : OrthonormalBasis ι 𝕜 E) (d : ι → 𝕜)
     (i : ι) : Matrix.toLin e.toBasis e.toBasis (Matrix.diagonal d) (e i) = d i • e i := by
@@ -821,10 +844,10 @@ theorem _root_.OrthonormalBasis.adjoint_comp_self_toLin_diagonal_reindex_apply
   simpa only [OrthonormalBasis.reindex_apply, Equiv.symm_symm] using
     Matrix.adjoint_comp_self_toLin_diagonal_apply e d (π i)
 
-/-- **Singular values of a diagonal operator.** If `π` lists the indices so that the norms
-`‖d (π k)‖` are nonincreasing, then the `k`-th singular value of the diagonal operator with entries
-`d` in an orthonormal basis is `‖d (π k)‖`. The singular values from `Fintype.card ι` on vanish
-(`LinearMap.singularValues_of_finrank_le`). -/
+/-- *Singular values of a diagonal operator.* If {lean}`π` lists the indices so that the norms
+{lean}`‖d (π k)‖` are nonincreasing, then the {lean}`k`-th singular value of the diagonal operator
+with entries {lean}`d` in an orthonormal basis is {lean}`‖d (π k)‖`. The singular values from
+{lean}`Fintype.card ι` on vanish ({name}`LinearMap.singularValues_of_finrank_le`). -/
 theorem _root_.Matrix.singularValues_toLin_diagonal (e : OrthonormalBasis ι 𝕜 E) (d : ι → 𝕜)
     {n : ℕ} (π : Fin n ≃ ι) (hπ : Antitone fun k ↦ ‖d (π k)‖) (k : Fin n) :
     (Matrix.toLin e.toBasis e.toBasis (Matrix.diagonal d)).singularValues k = ‖d (π k)‖ := by
@@ -835,8 +858,8 @@ theorem _root_.Matrix.singularValues_toLin_diagonal (e : OrthonormalBasis ι �
     (e.adjoint_comp_self_toLin_diagonal_reindex_apply d π) k
 
 omit [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 F] in
-/-- The rectangular diagonal map with entries `d` in orthonormal bases `(eᵢ)_{i < m}` and
-`(fⱼ)_{j < n}` sends `eᵢ` to `dᵢ fᵢ` when `i < n`, and to `0` otherwise. -/
+/-- The rectangular diagonal map with entries {lean}`d` in orthonormal bases $`(e_i)_{i < m}` and
+$`(f_j)_{j < n}` sends $`e_i` to $`d_i f_i` when $`i < n`, and to $`0` otherwise. -/
 theorem _root_.Matrix.toLin_of_ite_val_eq_apply {m n : ℕ} (e : OrthonormalBasis (Fin m) 𝕜 E)
     (f : OrthonormalBasis (Fin n) 𝕜 F) (d : ℕ → 𝕜) (i : Fin m) :
     Matrix.toLin e.toBasis f.toBasis (Matrix.of fun (j : Fin n) (i : Fin m) ↦
@@ -850,11 +873,12 @@ theorem _root_.Matrix.toLin_of_ite_val_eq_apply {m n : ℕ} (e : OrthonormalBasi
   · refine Finset.sum_eq_zero fun j _ ↦ ?_
     simp [show (j : ℕ) ≠ i from fun h' ↦ h (h' ▸ j.isLt)]
 
-/-- **Rectangular singular-value factorization.** Every linear map `A : E →ₗ[𝕜] F` between
-finite-dimensional inner product spaces factors as `A = U D V`, where `U` and `V` are linear
-isometric equivalences of `F` and `E`, and `D` is the rectangular diagonal map whose matrix in
-prescribed orthonormal bases `(eᵢ)` of `E` and `(fⱼ)` of `F` has the singular values of `A` on its
-diagonal: `D eᵢ = σᵢ fᵢ` when `i` is also an index of `(fⱼ)`, and `D eᵢ = 0` otherwise. -/
+/-- *Rectangular singular-value factorization.* Every linear map {lean}`A : E →ₗ[𝕜] F` between
+finite-dimensional inner product spaces factors as $`A = U D V`, where $`U` and $`V` are linear
+isometric equivalences of {lean}`F` and {lean}`E`, and $`D` is the rectangular diagonal map whose
+matrix in prescribed orthonormal bases $`(e_i)` of {lean}`E` and $`(f_j)` of {lean}`F` has the
+singular values of {lean}`A` on its diagonal: $`D e_i = \sigma_i f_i` when $`i` is also an index of
+$`(f_j)`, and $`D e_i = 0` otherwise. -/
 theorem exists_linearIsometryEquiv_eq_comp_toLin_comp (A : E →ₗ[𝕜] F) {m n : ℕ}
     (e : OrthonormalBasis (Fin m) 𝕜 E) (f : OrthonormalBasis (Fin n) 𝕜 F) :
     ∃ (U : F ≃ₗᵢ[𝕜] F) (V : E ≃ₗᵢ[𝕜] E), A = (U : F →ₗ[𝕜] F) ∘ₗ
@@ -881,10 +905,10 @@ theorem exists_linearIsometryEquiv_eq_comp_toLin_comp (A : E →ₗ[𝕜] F) {m 
     · simp [hw i ⟨i, hi⟩ rfl hσ]
   · simp [A.singularValues_of_finrank_le_right (not_lt.mp hi)]
 
-/-- **Singular-value diagonal factorization.** Every endomorphism `A` of a finite-dimensional
-inner product space factors as `A = U D V`, where `U` and `V` are linear isometric equivalences
-and `D` is the diagonal operator whose entries in a prescribed orthonormal basis `(eᵢ)` are the
-singular values of `A`. -/
+/-- *Singular-value diagonal factorization.* Every endomorphism {lean}`A` of a finite-dimensional
+inner product space factors as $`A = U D V`, where $`U` and $`V` are linear isometric equivalences
+and $`D` is the diagonal operator whose entries in a prescribed orthonormal basis $`(e_i)` are the
+singular values of {lean}`A`. -/
 theorem exists_linearIsometryEquiv_eq_comp_toLin_diagonal_comp (A : E →ₗ[𝕜] E) {n : ℕ}
     (e : OrthonormalBasis (Fin n) 𝕜 E) :
     ∃ U V : E ≃ₗᵢ[𝕜] E, A = (U : E →ₗ[𝕜] E) ∘ₗ
@@ -899,11 +923,11 @@ theorem exists_linearIsometryEquiv_eq_comp_toLin_diagonal_comp (A : E →ₗ[�
   rw [hD]
   exact A.exists_linearIsometryEquiv_eq_comp_toLin_comp e e
 
-/-- **Compact singular value decomposition.** With `p = min (dim E) (dim F)`, every map
-`A : E →ₗ[𝕜] F` is `∑_{i < p} σᵢ wᵢ ⊗ vᵢ` for orthonormal families `(vᵢ)` in `E` and `(wᵢ)` in
-`F`, where `u ⊗ v` is the rank-one map `x ↦ ⟪v, x⟫ u`. Unlike
-`LinearMap.eq_sum_singularValues_smul_rankOne`, both families are orthonormal, including at the
-indices where `σᵢ = 0`. -/
+/-- *Compact singular value decomposition.* With $`p = \min(\dim E, \dim F)`, every map
+{lean}`A : E →ₗ[𝕜] F` is $`\sum_{i < p} \sigma_i w_i \otimes v_i` for orthonormal families $`(v_i)`
+in {lean}`E` and $`(w_i)` in {lean}`F`, where $`u \otimes v` is the rank-one map
+$`x \mapsto \langle v, x\rangle u`. Unlike {name}`LinearMap.eq_sum_singularValues_smul_rankOne`,
+both families are orthonormal, including at the indices where $`\sigma_i = 0`. -/
 theorem exists_orthonormal_eq_sum_singularValues_smul_rankOne (A : E →ₗ[𝕜] F) :
     ∃ (v : Fin (min (finrank 𝕜 E) (finrank 𝕜 F)) → E)
       (w : Fin (min (finrank 𝕜 E) (finrank 𝕜 F)) → F), Orthonormal 𝕜 v ∧ Orthonormal 𝕜 w ∧
@@ -951,8 +975,8 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
 
-/-- For a sorted orthonormal eigenbasis of `T† T`, the norm on the orthogonal complement
-of its first `n` vectors is at most the `n`-th singular value, including the zero tail. -/
+/-- For a sorted orthonormal eigenbasis of $`T^\dagger T`, the norm on the orthogonal complement of
+its first {lean}`n` vectors is at most the {lean}`n`-th singular value, including the zero tail. -/
 theorem norm_comp_orthogonal_spanIndices_le_of_adjoint_comp_self_eigenbasis
     (T : E →L[𝕜] F) {m : ℕ} (e : OrthonormalBasis (Fin m) 𝕜 E) {μ : Fin m → ℝ}
     (hμ : Antitone μ)
@@ -981,8 +1005,10 @@ section RangeProjection
 
 variable {G : Type*} [NormedAddCommGroup G] [InnerProductSpace 𝕜 G] [FiniteDimensional 𝕜 G]
 
-/-- For an isometry `X`, an operator `T` has the same singular values after the projection onto
-`range X` as after `X` itself: `T P_{range X} = (T X) X†` and `X†` is the adjoint of an isometry. -/
+/-- For an isometry {lean}`X`, an operator {lean}`T` has the same singular values after the
+projection onto $`\operatorname{range}(X)` as after {lean}`X` itself:
+$`T P_{\operatorname{range}(X)} = (T X) X^\dagger` and $`X^\dagger` is the adjoint of an isometry.
+-/
 theorem singularValues_comp_starProjection_range {X : F →L[𝕜] E}
     (hX : Isometry X) (T : E →L[𝕜] G) :
     ((T ∘L X.range.starProjection : E →L[𝕜] G) : E →ₗ[𝕜] G).singularValues =

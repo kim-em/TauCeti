@@ -7,47 +7,56 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Positive
 public import TauCeti.Analysis.InnerProductSpace.Symmetric.FunctionalCalculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive square roots and the finite-dimensional operator modulus
 
 A positive endomorphism of a finite-dimensional real or complex inner product space has a unique
-positive square root.  It is obtained by applying the finite symmetric functional calculus to
-`Real.sqrt`.  This file develops its kernel, range, norm, and uniqueness properties, then applies
-the construction to the source Gram operator `A† A` of a rectangular map.
+positive square root. It is obtained by applying the finite symmetric functional calculus to
+{name}`Real.sqrt`. This file develops its kernel, range, norm, and uniqueness properties, then
+applies the construction to the source Gram operator $`A^\dagger A` of a rectangular map.
 
-The resulting `LinearMap.operatorAbs A` is the finite-dimensional operator modulus.  Its square is
-`A† A`, it has the same pointwise norms and kernel as `A`, its range is `(ker A)ᗮ`, and it scales
-by `‖z‖` when `A` is scaled by `z`.  A normal endomorphism commutes with its modulus.  These facts
-are the spectral input to finite-dimensional polar decomposition.
+The resulting {forward}`LinearMap.operatorAbs` applied to $`A` is the finite-dimensional operator
+modulus. Its square is $`A^\dagger A`, it has the same pointwise norms and kernel as $`A`, its range
+is $`(\ker A)^\perp`, and it scales by $`\|z\|` when $`A` is scaled by $`z`. A normal endomorphism
+commutes with its modulus. These facts are the spectral input to finite-dimensional polar
+decomposition.
 
 ## Main declarations
 
-* `LinearMap.IsPositive.sqrt`: the positive square root of a positive endomorphism.
-* `LinearMap.IsPositive.sqrt_sq`: its square is the original endomorphism.
-* `LinearMap.IsPositive.sqrt_unique`: uniqueness among positive square roots.
-* `LinearMap.IsPositive.sqrt_eq_iff`: the positive square root is the positive endomorphism whose
-  square is the original endomorphism.
-* `LinearMap.IsPositive.commute_sqrt`: an endomorphism commuting with `T` commutes with `sqrt T`.
-* `LinearMap.operatorAbs`: the modulus `sqrt (A† A)` of a rectangular linear map.
-* `LinearMap.IsPositive.eq_operatorAbs`: uniqueness among positive square roots of `A† A`.
-* `LinearMap.cfc_adjoint_comp_self_eq_cfc_operatorAbs`: `f(A† A) = (s ↦ f (s²))(|A|)`.
-* `LinearMap.norm_operatorAbs_apply`: `‖|A|x‖ = ‖Ax‖`.
-* `LinearMap.ker_operatorAbs`, `LinearMap.range_operatorAbs`: the kernel and range of the modulus.
-* `LinearMap.operatorAbs_injective_iff`: the modulus is injective exactly when the map is.
-* `LinearMap.operatorAbs_smul`, `LinearMap.operatorAbs_neg`: `|z A| = ‖z‖ |A|` and `|-A| = |A|`.
-* `LinearMap.commute_operatorAbs_of_commute`: an endomorphism commuting with `A† A` commutes
-  with `|A|`.
-* `LinearMap.commute_operatorAbs`: a normal endomorphism commutes with its modulus.
-* `LinearMap.operatorAbs_mul_self_of_adjoint_eq_neg`,
-  `LinearMap.commute_operatorAbs_of_adjoint_eq_neg`: a skew-adjoint endomorphism `A` satisfies
-  `|A|² = -A²` and commutes with `|A|`.
-* `LinearMap.operatorAbs_comp_of_commute`: `|A P| = |A| P` for an orthogonal projection `P`
-  commuting with `A† A`.
+* {forward}`LinearMap.IsPositive.sqrt`: the positive square root of a positive endomorphism.
+* {forward}`LinearMap.IsPositive.sqrt_sq`: its square is the original endomorphism.
+* {forward}`LinearMap.IsPositive.sqrt_unique`: uniqueness among positive square roots.
+* {forward}`LinearMap.IsPositive.sqrt_eq_iff`: the positive square root is the positive endomorphism
+  whose square is the original endomorphism.
+* {forward}`LinearMap.IsPositive.commute_sqrt`: an endomorphism commuting with $`T` commutes with
+  $`\sqrt{T}`.
+* {forward}`LinearMap.operatorAbs`: the modulus $`\sqrt{A^\dagger A}` of a rectangular linear map.
+* {forward}`LinearMap.IsPositive.eq_operatorAbs`: uniqueness among positive square roots of
+  $`A^\dagger A`.
+* {forward}`LinearMap.cfc_adjoint_comp_self_eq_cfc_operatorAbs`:
+  $`f(A^\dagger A) = (s \mapsto f(s^2))(|A|)`.
+* {forward}`LinearMap.norm_operatorAbs_apply`: $`\||A|x\| = \|Ax\|`.
+* {forward}`LinearMap.ker_operatorAbs`, {forward}`LinearMap.range_operatorAbs`: the kernel and range
+  of the modulus.
+* {forward}`LinearMap.operatorAbs_injective_iff`: the modulus is injective exactly when the map is.
+* {forward}`LinearMap.operatorAbs_smul`, {forward}`LinearMap.operatorAbs_neg`: $`|z A| = \|z\| |A|`
+  and $`|-A| = |A|`.
+* {forward}`LinearMap.commute_operatorAbs_of_commute`: an endomorphism commuting with $`A^\dagger A`
+  commutes with $`|A|`.
+* {forward}`LinearMap.commute_operatorAbs`: a normal endomorphism commutes with its modulus.
+* {forward}`LinearMap.operatorAbs_mul_self_of_adjoint_eq_neg`,
+  {forward}`LinearMap.commute_operatorAbs_of_adjoint_eq_neg`: a skew-adjoint endomorphism $`A`
+  satisfies $`|A|^2 = -A^2` and commutes with $`|A|`.
+* {forward}`LinearMap.operatorAbs_comp_of_commute`: $`|A P| = |A| P` for an orthogonal projection
+  $`P` commuting with $`A^\dagger A`.
 
 ## References
 
-* R. A. Horn and C. R. Johnson, *Matrix Analysis*, second edition, Cambridge University Press,
+* R. A. Horn and C. R. Johnson, _Matrix Analysis_, second edition, Cambridge University Press,
   2013, Theorems 7.2.6 and 7.3.1.
 -/
 
@@ -66,7 +75,7 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
 namespace IsPositive
 
 /-- The positive square root of a positive endomorphism, defined by the finite symmetric
-functional calculus at `Real.sqrt`. -/
+functional calculus at {name}`Real.sqrt`. -/
 noncomputable def sqrt (hT : T.IsPositive) : E →ₗ[𝕜] E :=
   hT.isSymmetric.cfc Real.sqrt
 
@@ -98,7 +107,7 @@ theorem sqrt_sq (hT : T.IsPositive) : hT.sqrt ∘ₗ hT.sqrt = T := by
   simp [smul_smul, ← RCLike.ofReal_mul, Real.mul_self_sqrt (hT.nonneg_eigenvalues rfl i),
     hT.isSymmetric.apply_eigenvectorBasis]
 
-/-- The squared norm of `sqrt T x` is the quadratic form of `T` at `x`. -/
+/-- The squared norm of $`\sqrt{T}\,x` is the quadratic form of {lean}`T` at {lean}`x`. -/
 theorem norm_sqrt_apply_sq (hT : T.IsPositive) (x : E) :
     ‖hT.sqrt x‖ ^ 2 = RCLike.re ⟪T x, x⟫_𝕜 := by
   rw [@InnerProductSpace.norm_sq_eq_re_inner 𝕜 E, ← hT.sqrt_isSymmetric (hT.sqrt x) x,
@@ -141,7 +150,7 @@ theorem range_sqrt (hT : T.IsPositive) : hT.sqrt.range = T.range := by
 theorem sqrt_isUnit_iff (hT : T.IsPositive) : IsUnit hT.sqrt ↔ IsUnit T := by
   rw [LinearMap.isUnit_iff_ker_eq_bot, LinearMap.isUnit_iff_ker_eq_bot, hT.ker_sqrt]
 
-/-- The positive square root is unique among positive endomorphisms whose square is `T`. -/
+/-- The positive square root is unique among positive endomorphisms whose square is {lean}`T`. -/
 theorem sqrt_unique (hT : T.IsPositive) (hS : S.IsPositive) (hST : S ∘ₗ S = T) :
     S = hT.sqrt := by
   refine (hS.isSymmetric.eigenvectorBasis rfl).toBasis.ext fun i ↦ ?_
@@ -151,7 +160,8 @@ theorem sqrt_unique (hT : T.IsPositive) (hS : S.IsPositive) (hST : S ∘ₗ S = 
     simp [← hST, hSe, smul_smul, sq]
   simp [hSe, hT.sqrt_apply_of_apply_eq_smul hTe, Real.sqrt_sq (hS.nonneg_eigenvalues rfl i)]
 
-/-- The positive square root is characterized as the positive endomorphism whose square is `T`. -/
+/-- The positive square root is characterized as the positive endomorphism whose square is
+{lean}`T`. -/
 theorem sqrt_eq_iff (hT : T.IsPositive) : hT.sqrt = S ↔ S.IsPositive ∧ S ∘ₗ S = T :=
   ⟨fun h ↦ h ▸ ⟨hT.sqrt_isPositive, hT.sqrt_sq⟩, fun h ↦ (hT.sqrt_unique h.1 h.2).symm⟩
 
@@ -171,14 +181,14 @@ theorem sqrt_eq_zero_iff (hT : T.IsPositive) : hT.sqrt = 0 ↔ T = 0 := by
   rw [sqrt_eq_iff, zero_comp, eq_comm]
   exact and_iff_right isPositive_zero
 
-/-- Every endomorphism commuting with `T` commutes with its positive square root. -/
+/-- Every endomorphism commuting with {lean}`T` commutes with its positive square root. -/
 theorem commute_sqrt (hT : T.IsPositive) (hS : Commute S T) : Commute S hT.sqrt :=
   hT.isSymmetric.commute_cfc hS Real.sqrt
 
 end IsPositive
 
 /-- The finite-dimensional modulus of a rectangular linear map is the positive square root of
-its source Gram operator `A† A`. -/
+its source Gram operator $`A^\dagger A`. -/
 noncomputable def operatorAbs (A : E →ₗ[𝕜] F) : E →ₗ[𝕜] E :=
   (isPositive_adjoint_comp_self A).sqrt
 
@@ -197,14 +207,14 @@ theorem operatorAbs_sq (A : E →ₗ[𝕜] F) :
   (isPositive_adjoint_comp_self A).sqrt_sq
 
 /-- A function of the source Gram operator is a function of the modulus:
-`f(A† A) = (s ↦ f (s²))(|A|)`. -/
+$`f(A^\dagger A) = (s \mapsto f(s^2))(|A|)`. -/
 theorem cfc_adjoint_comp_self_eq_cfc_operatorAbs (A : E →ₗ[𝕜] F) (f : ℝ → ℝ) :
     (isSymmetric_adjoint_comp_self A).cfc f =
       A.isSymmetric_operatorAbs.cfc (fun s ↦ f (s ^ 2)) :=
   (A.isSymmetric_operatorAbs.cfc_comp_sq _ A.operatorAbs_sq f).symm
 
 /-- The modulus is the unique positive endomorphism whose square is the source Gram operator
-`A† A`. -/
+$`A^\dagger A`. -/
 theorem IsPositive.eq_operatorAbs {A : E →ₗ[𝕜] F} {S : E →ₗ[𝕜] E} (hS : S.IsPositive)
     (h : S ∘ₗ S = A.adjoint ∘ₗ A) : S = A.operatorAbs :=
   (isPositive_adjoint_comp_self A).sqrt_unique hS h
@@ -235,7 +245,7 @@ theorem range_operatorAbs (A : E →ₗ[𝕜] F) : A.operatorAbs.range = A.ker�
   rw [operatorAbs, (isPositive_adjoint_comp_self A).range_sqrt,
     range_adjoint_comp_self, ← orthogonal_ker]
 
-/-- Scaling a map by `z` scales its modulus by `‖z‖`: `|z A| = ‖z‖ |A|`. -/
+/-- Scaling a map by {lean}`z` scales its modulus by $`\|z\|`: $`|z A| = \|z\| |A|`. -/
 @[simp]
 theorem operatorAbs_smul (z : 𝕜) (A : E →ₗ[𝕜] F) :
     (z • A).operatorAbs = (‖z‖ : 𝕜) • A.operatorAbs := by
@@ -247,7 +257,8 @@ theorem operatorAbs_smul (z : 𝕜) (A : E →ₗ[𝕜] F) :
 theorem operatorAbs_neg (A : E →ₗ[𝕜] F) : (-A).operatorAbs = A.operatorAbs :=
   (A.isPositive_operatorAbs.eq_operatorAbs (by simp)).symm
 
-/-- An endomorphism commuting with the source Gram operator `A† A` commutes with the modulus. -/
+/-- An endomorphism commuting with the source Gram operator $`A^\dagger A` commutes with the
+modulus. -/
 theorem commute_operatorAbs_of_commute {A : E →ₗ[𝕜] F} {S : E →ₗ[𝕜] E}
     (h : Commute S (A.adjoint ∘ₗ A)) : Commute S A.operatorAbs := by
   simpa only [operatorAbs, IsPositive.sqrt] using
@@ -260,7 +271,7 @@ theorem commute_operatorAbs (A : E →ₗ[𝕜] E) [IsStarNormal A] :
   simpa only [Module.End.mul_eq_comp, star_eq_adjoint] using
     star_comm_self.symm.mul_right (Commute.refl A)
 
-/-- The modulus of a skew-adjoint finite-dimensional endomorphism squares to `-A²`. -/
+/-- The modulus of a skew-adjoint finite-dimensional endomorphism squares to $`-A^2`. -/
 theorem operatorAbs_mul_self_of_adjoint_eq_neg {A : E →ₗ[𝕜] E} (h : A.adjoint = -A) :
     A.operatorAbs * A.operatorAbs = -(A * A) := by
   rw [Module.End.mul_eq_comp, operatorAbs_sq, h, neg_comp, Module.End.mul_eq_comp]
@@ -272,8 +283,8 @@ theorem commute_operatorAbs_of_adjoint_eq_neg {A : E →ₗ[𝕜] E} (h : A.adjo
     rw [h, neg_comp, ← Module.End.mul_eq_comp]
     exact ((Commute.refl A).mul_right (Commute.refl A)).neg_right
 
-/-- If an orthogonal projection `P` commutes with the source Gram operator `A† A`, then the
-modulus of `A P` is `|A| P`. -/
+/-- If an orthogonal projection {lean}`P` commutes with the source Gram operator $`A^\dagger A`,
+then the modulus of {lean}`A ∘ₗ P` is $`|A| P`. -/
 theorem operatorAbs_comp_of_commute {A : E →ₗ[𝕜] F} {P : E →ₗ[𝕜] E}
     (hP : P.IsSymmetricProjection) (h : Commute P (A.adjoint ∘ₗ A)) :
     (A ∘ₗ P).operatorAbs = A.operatorAbs ∘ₗ P := by

@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 import Mathlib.Analysis.InnerProductSpace.JointEigenspace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Common orthonormal eigenbases
@@ -18,8 +21,8 @@ The direct sum of joint eigenspaces supplies the basis.
 
 ## Main result
 
-* `LinearMap.IsSymmetric.exists_orthonormalBasis_apply_eq_smul_of_pairwise_commute` gives the
-  common eigenbasis and its eigenvalue for each operator.
+* {forward}`LinearMap.IsSymmetric.exists_orthonormalBasis_apply_eq_smul_of_pairwise_commute` gives
+  the common eigenbasis and its eigenvalue for each operator.
 -/
 
 public section

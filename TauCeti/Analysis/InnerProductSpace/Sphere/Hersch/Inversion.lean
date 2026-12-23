@@ -9,19 +9,21 @@ public import Mathlib.Geometry.Euclidean.Inversion.Basic
 public import TauCeti.Analysis.InnerProductSpace.Sphere.Hersch.Basic
 import TauCeti.Analysis.Real.Sqrt
 
+set_option doc.verso true
+
 /-!
 # Hersch transformations as translated inversions
 
 On the unit sphere, Hersch's map agrees with a spherical inversion followed by a translation
-wherever `1 + ⟪a, x⟫ ≠ 0`. The inversion's squared radius-to-distance ratio is
-`√(1 - ‖a‖²) / (1 + ⟪a, x⟫)`. For `‖a‖ < 1` this is the positive length factor used to
-track round metric distortion when balancing sphere-valued test functions.
+wherever $`1 + \langle a, x \rangle \neq 0`. The inversion's squared radius-to-distance ratio is
+$`\sqrt{1 - \|a\|^2} / (1 + \langle a, x \rangle)`. For $`\|a\| < 1` this is the positive length
+factor used to track round metric distortion when balancing sphere-valued test functions.
 
-The ambient formula uses `TauCeti.herschMap_def`.
+The ambient formula uses {name}`TauCeti.herschMap_def`.
 
 ## References
 
-* J. Hersch, *Quatre propriétés isopérimétriques de membranes sphériques homogènes*,
+* J. Hersch, _Quatre propriétés isopérimétriques de membranes sphériques homogènes_,
   C. R. Acad. Sci. Paris Sér. A-B 270 (1970), A1645–A1648.
 -/
 

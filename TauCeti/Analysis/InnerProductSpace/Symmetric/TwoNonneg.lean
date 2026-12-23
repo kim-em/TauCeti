@@ -7,34 +7,38 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Spectrum
 public import TauCeti.Analysis.InnerProductSpace.CourantFischer.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric operators with 2-nonnegative quadratic form
 
-An operator `T` on a finite-dimensional real inner product space is *2-nonnegative* if
-`⟪T x, x⟫ + ⟪T y, y⟫ ≥ 0` for every orthonormal pair `x, y`, that is, if its two smallest
-eigenvalues have nonnegative sum when `T` is symmetric. Such a symmetric operator has at most one
-negative eigenvalue `λ`, and every other eigenvalue is at least `-λ`. In terms of quadratic forms:
-there are `μ ≥ 0` and a vector `v` with `‖v‖ ≤ 1` such that
+An operator $`T` on a finite-dimensional real inner product space is _2-nonnegative_ if
+$`\langle T(x), x \rangle + \langle T(y), y \rangle \ge 0` for every orthonormal pair $`x, y`, that
+is, if its two smallest eigenvalues have nonnegative sum when $`T` is symmetric. Such a symmetric
+operator has at most one negative eigenvalue $`\lambda`, and every other eigenvalue is at least
+$`-\lambda`. In terms of quadratic forms: there are $`\mu \ge 0` and a vector $`v` with
+$`\|v\| \le 1` such that
 
-`⟪T x, x⟫ ≥ μ (‖x‖² - 2 ⟪v, x⟫²)` for all `x`,
+$`\langle T(x), x \rangle \ge \mu (\|x\|^2 - 2 \langle v, x \rangle^2)` for all $`x`,
 
-namely `μ = max 0 (-λ)` and `v` a unit eigenvector for the smallest eigenvalue; a general
-operator has the quadratic form of its symmetric part `(T + T†) / 2`. Summing this
-bound over orthonormal families gives lower bounds on partial traces of `T` through Bessel's
+namely $`\mu = \max(0, -\lambda)` and $`v` a unit eigenvector for the smallest eigenvalue; a general
+operator has the quadratic form of its symmetric part $`(T + T^\dagger) / 2`. Summing this
+bound over orthonormal families gives lower bounds on partial traces of $`T` through Bessel's
 inequality, which is how Böhm and Wilking estimate the Ricci and scalar curvature of a curvature
 operator from its smallest eigenvalue.
 
 ## Main results
 
-* `LinearMap.exists_mul_le_inner_map_self_of_twoNonneg`: the quadratic-form bound above, for
-  any operator whose quadratic form is 2-nonnegative.
-* `LinearMap.inner_selfAdjointPart_apply_self`: an operator and its symmetric part have the same
-  quadratic form.
+* {forward}`LinearMap.exists_mul_le_inner_map_self_of_twoNonneg`: the quadratic-form bound above,
+  for any operator whose quadratic form is 2-nonnegative.
+* {forward}`LinearMap.inner_selfAdjointPart_apply_self`: an operator and its symmetric part have the
+  same quadratic form.
 
 ## References
 
-* C. Böhm and B. Wilking, *Manifolds with positive curvature operators are space forms*,
+* C. Böhm and B. Wilking, _Manifolds with positive curvature operators are space forms_,
   Ann. of Math. 167 (2008), 1079–1097, Section 3.
 -/
 
@@ -46,15 +50,16 @@ namespace LinearMap
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- An operator `T` has the same quadratic form as its symmetric part `(T + T†) / 2`. -/
+/-- An operator {lean}`T` has the same quadratic form as its symmetric part $`(T + T^\dagger) / 2`.
+-/
 theorem inner_selfAdjointPart_apply_self (T : E →ₗ[ℝ] E) (x : E) :
     ⟪(selfAdjointPart ℝ T : E →ₗ[ℝ] E) x, x⟫ = ⟪T x, x⟫ := by
   simp [selfAdjointPart_apply_coe, inner_add_left, real_inner_smul_left,
     LinearMap.star_eq_adjoint, adjoint_inner_left, real_inner_comm (T x)]
   ring
 
-/-- The symmetric case of `LinearMap.exists_mul_le_inner_map_self_of_twoNonneg`, read off an
-orthonormal eigenbasis. -/
+/-- The symmetric case of {forward}`LinearMap.exists_mul_le_inner_map_self_of_twoNonneg`, read off
+an orthonormal eigenbasis. -/
 private theorem IsSymmetric.exists_mul_le_inner_map_self_of_twoNonneg {T : E →ₗ[ℝ] E}
     (hT : T.IsSymmetric)
     (h2 : ∀ x y, Orthonormal ℝ ![x, y] → 0 ≤ ⟪T x, x⟫ + ⟪T y, y⟫) :
@@ -100,10 +105,11 @@ private theorem IsSymmetric.exists_mul_le_inner_map_self_of_twoNonneg {T : E →
   nlinarith [mul_le_mul_of_nonneg_right h0 (sq_nonneg ⟪e i₀, x⟫), le_max_left 0 (-α i₀),
     sq_nonneg ⟪e i₀, x⟫]
 
-/-- An operator `T` whose quadratic form has nonnegative sum on every orthonormal pair satisfies
-`μ (‖x‖² - 2 ⟪v, x⟫²) ≤ ⟪T x, x⟫` for all `x`, for some `μ ≥ 0` and some `v` with `‖v‖ ≤ 1`. For
-symmetric `T` one can take for `-μ` the smallest eigenvalue of `T` when it is negative, and for
-`v` a unit eigenvector for it; in general, those of the symmetric part of `T`. -/
+/-- An operator {lean}`T` whose quadratic form has nonnegative sum on every orthonormal pair
+satisfies $`\mu (\|x\|^2 - 2 \langle v, x \rangle^2) \le \langle T(x), x \rangle` for all $`x`, for
+some $`\mu \ge 0` and some $`v` with $`\|v\| \le 1`. For symmetric {lean}`T` one can take for
+$`-\mu` the smallest eigenvalue of {lean}`T` when it is negative, and for $`v` a unit eigenvector
+for it; in general, those of the symmetric part of {lean}`T`. -/
 theorem exists_mul_le_inner_map_self_of_twoNonneg {T : E →ₗ[ℝ] E}
     (h2 : ∀ x y, Orthonormal ℝ ![x, y] → 0 ≤ ⟪T x, x⟫ + ⟪T y, y⟫) :
     ∃ μ : ℝ, 0 ≤ μ ∧ ∃ v : E, ‖v‖ ≤ 1 ∧ ∀ x, μ * (‖x‖ ^ 2 - 2 * ⟪v, x⟫ ^ 2) ≤ ⟪T x, x⟫ := by

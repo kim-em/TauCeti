@@ -9,23 +9,26 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import TauCeti.Analysis.InnerProductSpace.Operator.OrthogonalSum
 import Mathlib.Analysis.CStarAlgebra.Basic
 
+set_option doc.verso true
+
 /-!
 # The zero-compression projection averaging estimate
 
-Let `P i` be pairwise orthogonal orthogonal projections and `T i` bounded operators of
-norm at most `C`. If `(1 - P i) * T i * (1 - P i) = 0`, then
-`‖∑ i ∈ s, T i‖ ≤ 2 * √s.card * C`. Consequently their average has norm at most
-`2 * C / √s.card`. The empty average is zero. The operators `T i` need not be self-adjoint.
+Let $`P(i)` be pairwise orthogonal orthogonal projections and $`T(i)` bounded operators of norm at
+most $`C`. If $`(1 - P(i)) \cdot T(i) \cdot (1 - P(i)) = 0`, then
+$`\left\|\sum_{i \in s} T(i)\right\| \le 2 \cdot \sqrt{\# s} \cdot C`. Consequently their average
+has norm at most $`2 \cdot C / \sqrt{\# s}`. The empty average is zero. The operators $`T(i)` need
+not be self-adjoint.
 
 This is the Hilbert-space estimate used in Powers averaging for reduced group C⋆-algebras.
-The two summands in `T i = P i * T i + (1 - P i) * T i * P i` have, respectively,
+The two summands in $`T(i) = P(i) \cdot T(i) + (1 - P(i)) \cdot T(i) \cdot P(i)` have, respectively,
 orthogonal ranges and orthogonal adjoint ranges. The projections may be arbitrary
 bounded operators satisfying the projection laws; they need not lie in the C⋆-algebra
 being averaged.
 
 ## References
 
-Pierre de la Harpe, *On simplicity of reduced C⋆-algebras of groups*,
+Pierre de la Harpe, _On simplicity of reduced C⋆-algebras of groups_,
 arXiv:math/0509450, proof of Theorem 14, pp. 10–11. Here the projection estimate is
 stated for arbitrary bounded operators, rather than only conjugates of one operator.
 -/
@@ -40,7 +43,7 @@ variable {𝕜 H ι : Type*} [RCLike 𝕜]
   [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [CompleteSpace H]
 
 /-- Left multiplication by mutually orthogonal projections makes a uniformly bounded
-operator family have a sum bounded by `√s.card * C`. -/
+operator family have a sum bounded by {lean}`√s.card * C`. -/
 theorem norm_sum_mul_le_sqrt_card_mul_of_isStarProjection
     (P T : ι → H →L[𝕜] H) (s : Finset ι)
     (hP : ∀ i ∈ s, IsStarProjection (P i))
@@ -58,9 +61,9 @@ theorem norm_sum_mul_le_sqrt_card_mul_of_isStarProjection
       _ ≤ 1 * ‖T i‖ := mul_le_mul_of_nonneg_right (hP i hi).norm_le (norm_nonneg _)
       _ ≤ C := by simpa using hbound i hi
 
-/-- **The Powers projection estimate.** A family of operators whose compressions to the
+/-- *The Powers projection estimate.* A family of operators whose compressions to the
 complements of mutually orthogonal projections vanish has sum of norm at most
-`2 * √s.card * C`. There is no self-adjointness hypothesis on `T`. -/
+{lean}`2 * √s.card * C`. There is no self-adjointness hypothesis on {lean}`T`. -/
 theorem norm_sum_le_two_mul_sqrt_card_mul_of_compression_eq_zero
     (P T : ι → H →L[𝕜] H) (s : Finset ι)
     (hP : ∀ i ∈ s, IsStarProjection (P i))
@@ -94,8 +97,8 @@ theorem norm_sum_le_two_mul_sqrt_card_mul_of_compression_eq_zero
   rw [hdecomp]
   exact (norm_add_le _ _).trans (by nlinarith)
 
-/-- Averaging `N` operators with the zero-compression property gives the bound
-`2 * C / √N`. For the empty family both sides are zero. -/
+/-- Averaging $`N` operators with the zero-compression property gives the bound
+$`2 \cdot C / \sqrt{N}`. For the empty family both sides are zero. -/
 theorem norm_average_le_two_mul_div_sqrt_card_of_compression_eq_zero
     (P T : ι → H →L[𝕜] H) (s : Finset ι)
     (hP : ∀ i ∈ s, IsStarProjection (P i))

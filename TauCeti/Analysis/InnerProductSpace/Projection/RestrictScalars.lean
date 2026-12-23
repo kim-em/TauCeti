@@ -6,25 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal complements and projections under restriction of scalars
 
-A complex inner product space `E` is a real inner product space for the inner product
-`re ⟪x, y⟫` (`InnerProductSpace.complexToReal`). This file compares the two orthogonality
-relations on complex subspaces. For a complex subspace `K`, a vector is real-orthogonal to `K`
-exactly when it is complex-orthogonal to `K`, since `K` is stable under multiplication by `I`.
-Consequently the real orthogonal complement of `K` is again a complex subspace, and the real and
-complex orthogonal projections onto `K` agree.
+A complex inner product space $`E` is a real inner product space for the inner product
+$`\operatorname{re} \langle x, y \rangle` ({name}`InnerProductSpace.complexToReal`). This file
+compares the two orthogonality relations on complex subspaces. For a complex subspace $`K`, a vector
+is real-orthogonal to $`K` exactly when it is complex-orthogonal to $`K`, since $`K` is stable under
+multiplication by $`I`. Consequently the real orthogonal complement of $`K` is again a complex
+subspace, and the real and complex orthogonal projections onto $`K` agree.
 
 The real inner product is not a global instance in Mathlib, so it is enabled locally here; the
 statements below are about that real structure.
 
 ## Main results
 
-* `Submodule.orthogonal_restrictScalars`: `(K.restrictScalars ℝ)ᗮ = Kᗮ.restrictScalars ℝ`.
-* `Submodule.starProjection_restrictScalars_apply`: the real orthogonal projection onto `K` is the
-  complex one.
+* {forward}`Submodule.orthogonal_restrictScalars`:
+  $`(K_{\mathbb{R}})^{\perp} = (K^{\perp})_{\mathbb{R}}`, where $`K_{\mathbb{R}}`
+  is $`K` viewed as a real subspace.
+* {forward}`Submodule.starProjection_restrictScalars_apply`: the real orthogonal projection onto
+  $`K` is the complex one.
 -/
 
 public section
@@ -35,8 +40,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
 
 attribute [local instance] InnerProductSpace.complexToReal
 
-/-- For the real inner product `re ⟪x, y⟫`, the orthogonal complement of a complex subspace is
-the complex orthogonal complement. In particular it is stable under multiplication by `I`. -/
+/-- For the real inner product $`\operatorname{re} \langle x, y \rangle`, the orthogonal complement
+of a complex subspace is the complex orthogonal complement. In particular it is stable under
+multiplication by $`I`. -/
 @[simp]
 theorem orthogonal_restrictScalars (K : Submodule ℂ E) :
     (K.restrictScalars ℝ)ᗮ = Kᗮ.restrictScalars ℝ := by

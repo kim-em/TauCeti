@@ -10,48 +10,54 @@ public import TauCeti.Analysis.InnerProductSpace.PartialIsometry
 public import TauCeti.Analysis.InnerProductSpace.Positive.SquareRoot
 
 import TauCeti.Analysis.InnerProductSpace.PiL2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical finite-dimensional polar factor
 
-Every linear map `A` between finite-dimensional real or complex inner product spaces factors as
-`A = U |A|`, where `|A|` is its positive modulus and `U` is a partial isometry. The canonical
-factor `A.polarFactor` extends the isometric rule `|A| x ↦ A x` by zero on `ker A`. It has the
-same kernel and range as `A`, and is the unique factor through the modulus that vanishes on
-`ker A`. This normalization distinguishes it from unitary extensions of the polar factor.
+Every linear map $`A` between finite-dimensional real or complex inner product spaces factors as
+$`A = U |A|`, where $`|A|` is its positive modulus and $`U` is a partial isometry. The canonical
+factor {forward}`LinearMap.polarFactor` of $`A` extends the isometric rule $`|A| x \mapsto A x` by
+zero on $`\ker A`. It has the same kernel and range as $`A`, and is the unique factor through the
+modulus that vanishes on $`\ker A`. This normalization distinguishes it from unitary extensions of
+the polar factor.
 
-The construction uses `ContinuousLinearMap.factorThru` and the finite-dimensional modulus;
+The construction uses {name}`ContinuousLinearMap.factorThru` and the finite-dimensional modulus;
 it applies to rectangular maps, including maps with nontrivial kernel. Its initial space is
-`(ker A)ᗮ` and its final space is `range A`.
+$`(\ker A)^\perp` and its final space is $`\operatorname{range} A`.
 
-Scaling `A` by `z` multiplies `U` by the phase `z / ‖z‖`; in particular positive real multiples
-of `A` have the same polar factor and `-A` has polar factor `-U`. Since `U` is a partial isometry
-with range `range A`, its singular values are `1`, repeated `rank A` times, followed by zeros.
+Scaling $`A` by $`z` multiplies $`U` by the phase $`z / \|z\|`; in particular positive real
+multiples of $`A` have the same polar factor and $`-A` has polar factor $`-U`. Since $`U` is a
+partial isometry with range $`\operatorname{range} A`, its singular values are $`1`, repeated
+$`\operatorname{rank} A` times, followed by zeros.
 
-The adjoint of the polar factor inverts it on the modulus, `U† A = |A|`, and conjugates the two
-moduli into each other, `|A†| = A U† = U |A| U†`. Consequently the canonical polar factor of `A†`
-is `U†`, and `A = |A†| U` is the left polar decomposition. When the source has dimension at most
-that of the target, `U` agrees on `(ker A)ᗮ` with a linear isometry, and between spaces of the
-same dimension with a linear isometric equivalence. It is itself a linear isometric equivalence
-exactly when `A` is bijective.
+The adjoint of the polar factor inverts it on the modulus, $`U^\dagger A = |A|`, and conjugates the
+two moduli into each other, $`|A^\dagger| = A U^\dagger = U |A| U^\dagger`. Consequently the
+canonical polar factor of $`A^\dagger` is $`U^\dagger`, and $`A = |A^\dagger| U` is the left polar
+decomposition. When the source has dimension at most that of the target, $`U` agrees on
+$`(\ker A)^\perp` with a linear isometry, and between spaces of the same dimension with a linear
+isometric equivalence. It is itself a linear isometric equivalence exactly when $`A` is bijective.
 
-The modulus and the polar factor are natural for isometries: `|W A| = |A|` and the polar factor of
-`W A` is `W U` for an isometric embedding `W`, and conjugating `A` by a linear isometric
-equivalence conjugates `|A|` and `U`. When an endomorphism `A` commutes with `|A|`, for example
-when `A` is normal, its polar factor commutes with both `|A|` and `A`.
+The modulus and the polar factor are natural for isometries: $`|W A| = |A|` and the polar factor of
+$`W A` is $`W U` for an isometric embedding $`W`, and conjugating $`A` by a linear isometric
+equivalence conjugates $`|A|` and $`U`. When an endomorphism $`A` commutes with $`|A|`, for example
+when $`A` is normal, its polar factor commutes with both $`|A|` and $`A`.
 
-Functions of the modulus compose with the polar factor: for a real function `f` with `f 0 = 0`,
-the map `Y = U f(|A|)` has source Gram operator `Y† Y = f²(|A|)`
-(`LinearMap.adjoint_comp_self_polarFactor_comp_cfc`), because the projection `U† U` onto
-`(ker A)ᗮ` fixes `f(|A|)`. Hence its modulus is `|f|(|A|)`
-(`LinearMap.operatorAbs_polarFactor_comp_cfc`), and its polar factor is again `U` when `f` is
-positive at the nonzero eigenvalues of `|A|` (`LinearMap.polarFactor_polarFactor_comp_cfc`).
+Functions of the modulus compose with the polar factor: for a real function $`f` with $`f(0) = 0`,
+the map $`Y = U f(|A|)` has source Gram operator $`Y^\dagger Y = f^2(|A|)`
+({forward}`LinearMap.adjoint_comp_self_polarFactor_comp_cfc`), because the projection $`U^\dagger U`
+onto $`(\ker A)^\perp` fixes $`f(|A|)`. Hence its modulus is $`|f|(|A|)`
+({forward}`LinearMap.operatorAbs_polarFactor_comp_cfc`), and its polar factor is again $`U` when
+$`f` is positive at the nonzero eigenvalues of $`|A|`
+({forward}`LinearMap.polarFactor_polarFactor_comp_cfc`).
 
 ## References
 
-* R. A. Horn and C. R. Johnson, *Matrix Analysis*, second edition, Cambridge University Press,
+* R. A. Horn and C. R. Johnson, _Matrix Analysis_, second edition, Cambridge University Press,
   2013, Theorem 7.3.1.
-* J. B. Conway, *A Course in Functional Analysis*, second edition, Springer, 1990, §VI.3.
+* J. B. Conway, _A Course in Functional Analysis_, second edition, Springer, 1990, §VI.3.
 -/
 
 public section
@@ -65,7 +71,7 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
 
 /-- The canonical polar partial isometry of a finite-dimensional linear map. It sends
-`|A| x` to `A x` and vanishes on `ker A`. -/
+$`|A| x` to $`A x` and vanishes on {lean}`ker A`. -/
 def polarFactor (A : E →ₗ[𝕜] F) : E →ₗ[𝕜] F :=
   letI := FiniteDimensional.completeSpace 𝕜 E
   letI := FiniteDimensional.completeSpace 𝕜 F
@@ -92,7 +98,7 @@ theorem polarFactor_operatorAbs_apply (A : E →ₗ[𝕜] F) (x : E) :
     (T := A.toContinuousLinearMap) (A := A.operatorAbs.toContinuousLinearMap)
     ⟨1, fun x ↦ by simp⟩ x
 
-/-- **Finite-dimensional polar decomposition:** `A = U |A|` for its canonical polar factor. -/
+/-- *Finite-dimensional polar decomposition:* $`A = U |A|` for its canonical polar factor. -/
 @[simp]
 theorem polarFactor_comp_operatorAbs (A : E →ₗ[𝕜] F) :
     A.polarFactor ∘ₗ A.operatorAbs = A :=
@@ -109,7 +115,7 @@ theorem polarFactor_apply_of_mem_ker (A : E →ₗ[𝕜] F) {x : E} (hx : x ∈ 
     (T := A.toContinuousLinearMap) (A := A.operatorAbs.toContinuousLinearMap)
   simpa using hx
 
-/-- The canonical polar factor preserves norms on the initial space `(ker A)ᗮ`. -/
+/-- The canonical polar factor preserves norms on the initial space {lean}`(ker A)ᗮ`. -/
 theorem norm_polarFactor_apply (A : E →ₗ[𝕜] F) {x : E} (hx : x ∈ A.kerᗮ) :
     ‖A.polarFactor x‖ = ‖x‖ := by
   rw [← A.range_operatorAbs] at hx
@@ -150,8 +156,8 @@ theorem range_polarFactor (A : E →ₗ[𝕜] F) : A.polarFactor.range = A.range
   · rintro _ ⟨x, rfl⟩
     exact ⟨A.operatorAbs x, A.polarFactor_operatorAbs_apply x⟩
 
-/-- The singular values of the canonical polar factor are `1`, repeated `rank A` times, followed
-by zeros. -/
+/-- The singular values of the canonical polar factor are $`1`, repeated {lean}`rank A` times,
+followed by zeros. -/
 theorem singularValues_polarFactor (A : E →ₗ[𝕜] F) (i : ℕ) :
     A.polarFactor.singularValues i = if i < Module.finrank 𝕜 A.range then 1 else 0 := by
   rw [A.isPartialIsometry_polarFactor.singularValues_eq, A.range_polarFactor]
@@ -182,7 +188,7 @@ theorem normalPart_polarFactor_subtype_comp (A : E →ₗ[𝕜] F)
     A.ker.orthogonalProjectionOnto_mem_subspace_eq_self]
   exact (LinearMap.range A)ᗮ.starProjection_mem_subspace_eq_self _
 
-/-- The factorization through the modulus and vanishing on `ker A` characterize the canonical
+/-- The factorization through the modulus and vanishing on {lean}`ker A` characterize the canonical
 polar factor, without assuming that the competing factor is a partial isometry. -/
 theorem eq_polarFactor (A : E →ₗ[𝕜] F) {V : E →ₗ[𝕜] F}
     (hV : V ∘ₗ A.operatorAbs = A) (hV₀ : ∀ x ∈ A.ker, V x = 0) : V = A.polarFactor := by
@@ -211,8 +217,8 @@ theorem polarFactor_zero : (0 : E →ₗ[𝕜] F).polarFactor = 0 := by
   ext x
   exact (0 : E →ₗ[𝕜] F).polarFactor_apply_of_mem_ker (by simp)
 
-/-- Scaling a map by `z` scales its canonical polar factor by the phase `z / ‖z‖`, which is `0`
-when `z = 0`. -/
+/-- Scaling a map by {lean}`z` scales its canonical polar factor by the phase $`z / \|z\|`, which is
+$`0` when $`z = 0`. -/
 @[simp]
 theorem polarFactor_smul (z : 𝕜) (A : E →ₗ[𝕜] F) :
     (z • A).polarFactor = (z / ‖z‖ : 𝕜) • A.polarFactor := by
@@ -229,7 +235,7 @@ theorem polarFactor_ofReal_smul {c : ℝ} (hc : 0 < c) (A : E →ₗ[𝕜] F) :
     ((c : 𝕜) • A).polarFactor = A.polarFactor := by
   simp [abs_of_pos hc, hc.ne']
 
-/-- The canonical polar factor of `-A` is the negative of that of `A`. -/
+/-- The canonical polar factor of $`-A` is the negative of that of {lean}`A`. -/
 @[simp]
 theorem polarFactor_neg (A : E →ₗ[𝕜] F) : (-A).polarFactor = -A.polarFactor := by
   simpa using polarFactor_smul (-1 : 𝕜) A
@@ -237,7 +243,7 @@ theorem polarFactor_neg (A : E →ₗ[𝕜] F) : (-A).polarFactor = -A.polarFact
 /-! ### The adjoint of the polar factor -/
 
 /-- The adjoint of the canonical polar factor carries the image of a vector back to its
-modulus: `U† (A x) = |A| x`. -/
+modulus: $`U^\dagger (A x) = |A| x`. -/
 @[simp]
 theorem adjoint_polarFactor_apply_apply (A : E →ₗ[𝕜] F) (x : E) :
     A.polarFactor.adjoint (A x) = A.operatorAbs x := by
@@ -249,27 +255,28 @@ theorem adjoint_polarFactor_apply_apply (A : E →ₗ[𝕜] F) (x : E) :
   simpa [adjoint_eq_toCLM_adjoint] using congr($h x)
 
 /-- The adjoint of the canonical polar factor carries the original map back to its modulus:
-`U† A = |A|`. -/
+$`U^\dagger A = |A|`. -/
 @[simp]
 theorem adjoint_polarFactor_comp (A : E →ₗ[𝕜] F) :
     A.polarFactor.adjoint ∘ₗ A = A.operatorAbs :=
   LinearMap.ext A.adjoint_polarFactor_apply_apply
 
-/-- The adjoint of the polar decomposition: `A† = |A| U†`. -/
+/-- The adjoint of the polar decomposition: $`A^\dagger = |A| U^\dagger`. -/
 @[simp]
 theorem operatorAbs_comp_adjoint_polarFactor (A : E →ₗ[𝕜] F) :
     A.operatorAbs ∘ₗ A.polarFactor.adjoint = A.adjoint := by
   conv_rhs => rw [← A.polarFactor_comp_operatorAbs]
   rw [adjoint_comp, A.isPositive_operatorAbs.adjoint_eq]
 
-/-- The adjoint of the polar decomposition, applied to a vector: `|A| (U† y) = A† y`. -/
+/-- The adjoint of the polar decomposition, applied to a vector: $`|A| (U^\dagger y) = A^\dagger y`.
+-/
 @[simp]
 theorem operatorAbs_apply_adjoint_polarFactor_apply (A : E →ₗ[𝕜] F) (y : F) :
     A.operatorAbs (A.polarFactor.adjoint y) = A.adjoint y :=
   LinearMap.congr_fun A.operatorAbs_comp_adjoint_polarFactor y
 
 /-- The modulus of the adjoint is the original map composed with the adjoint of its canonical
-polar factor: `|A†| = A U†`, equivalently `|A†| = U |A| U†`. -/
+polar factor: $`|A^\dagger| = A U^\dagger`, equivalently $`|A^\dagger| = U |A| U^\dagger`. -/
 theorem operatorAbs_adjoint (A : E →ₗ[𝕜] F) :
     A.adjoint.operatorAbs = A ∘ₗ A.polarFactor.adjoint := by
   symm
@@ -295,13 +302,14 @@ theorem polarFactor_adjoint (A : E →ₗ[𝕜] F) : A.adjoint.polarFactor = A.p
     exact mem_ker.mp hy'
 
 /-- The polar decomposition of the adjoint, in terms of the adjoint of the polar factor:
-`A† = U† |A†|`. -/
+$`A^\dagger = U^\dagger |A^\dagger|`. -/
 @[simp]
 theorem adjoint_polarFactor_comp_operatorAbs_adjoint (A : E →ₗ[𝕜] F) :
     A.polarFactor.adjoint ∘ₗ A.adjoint.operatorAbs = A.adjoint := by
   rw [← polarFactor_adjoint, polarFactor_comp_operatorAbs]
 
-/-- The polar decomposition of the adjoint, applied to a vector: `U† (|A†| y) = A† y`. -/
+/-- The polar decomposition of the adjoint, applied to a vector:
+$`U^\dagger (|A^\dagger| y) = A^\dagger y`. -/
 @[simp]
 theorem adjoint_polarFactor_apply_operatorAbs_adjoint_apply (A : E →ₗ[𝕜] F) (y : F) :
     A.polarFactor.adjoint (A.adjoint.operatorAbs y) = A.adjoint y :=
@@ -318,7 +326,8 @@ theorem range_adjoint_polarFactor (A : E →ₗ[𝕜] F) :
     A.polarFactor.adjoint.range = A.adjoint.range := by
   rw [← polarFactor_adjoint, range_polarFactor]
 
-/-- **Left polar decomposition:** `A = |A†| U` for the canonical polar factor `U` of `A`. -/
+/-- *Left polar decomposition:* $`A = |A^\dagger| U` for the canonical polar factor $`U` of
+{lean}`A`. -/
 @[simp]
 theorem operatorAbs_adjoint_comp_polarFactor (A : E →ₗ[𝕜] F) :
     A.adjoint.operatorAbs ∘ₗ A.polarFactor = A := by
@@ -326,7 +335,7 @@ theorem operatorAbs_adjoint_comp_polarFactor (A : E →ₗ[𝕜] F) :
   rwa [polarFactor_adjoint, adjoint_comp, adjoint_adjoint, adjoint_adjoint,
     A.adjoint.isPositive_operatorAbs.adjoint_eq] at h
 
-/-- The left polar decomposition, applied to a vector: `|A†| (U x) = A x`. -/
+/-- The left polar decomposition, applied to a vector: $`|A^\dagger| (U x) = A x`. -/
 @[simp]
 theorem operatorAbs_adjoint_apply_polarFactor_apply (A : E →ₗ[𝕜] F) (x : E) :
     A.adjoint.operatorAbs (A.polarFactor x) = A x :=
@@ -335,7 +344,7 @@ theorem operatorAbs_adjoint_apply_polarFactor_apply (A : E →ₗ[𝕜] F) (x : 
 /-! ### Commutation with the modulus -/
 
 /-- If an endomorphism commutes with its modulus, for example a normal one
-(`LinearMap.commute_operatorAbs`), then so does its canonical polar factor. -/
+({name}`LinearMap.commute_operatorAbs`), then so does its canonical polar factor. -/
 theorem commute_polarFactor_operatorAbs_of_commute {A : E →ₗ[𝕜] E}
     (h : Commute A A.operatorAbs) : Commute A.polarFactor A.operatorAbs := by
   -- Check `U |A| = |A| U` separately on `ker A`, where both sides vanish, and on
@@ -350,7 +359,7 @@ theorem commute_polarFactor_operatorAbs_of_commute {A : E →ₗ[𝕜] E}
   exact LinearMap.congr_fun h.eq y
 
 /-- If an endomorphism commutes with its modulus, for example a normal one
-(`LinearMap.commute_operatorAbs`), then it commutes with its canonical polar factor. -/
+({name}`LinearMap.commute_operatorAbs`), then it commutes with its canonical polar factor. -/
 theorem commute_polarFactor_of_commute {A : E →ₗ[𝕜] E} (h : Commute A A.operatorAbs) :
     Commute A.polarFactor A := by
   have hA : A.polarFactor * A.operatorAbs = A := A.polarFactor_comp_operatorAbs
@@ -364,7 +373,7 @@ section Isometry
 variable {G : Type*} [NormedAddCommGroup G] [InnerProductSpace 𝕜 G] [FiniteDimensional 𝕜 G]
 
 /-- Composing with an isometric embedding on the left does not change the modulus:
-`|W A| = |A|`. -/
+$`|W A| = |A|`. -/
 @[simp]
 theorem operatorAbs_linearIsometry_comp (W : F →ₗᵢ[𝕜] G) (A : E →ₗ[𝕜] F) :
     (W.toLinearMap ∘ₗ A).operatorAbs = A.operatorAbs := by
@@ -373,7 +382,7 @@ theorem operatorAbs_linearIsometry_comp (W : F →ₗᵢ[𝕜] G) (A : E →ₗ[
     id_comp]
 
 /-- Composing with a linear isometric equivalence on the right conjugates the modulus:
-`|A e| = e⁻¹ |A| e`. -/
+$`|A e| = e^{-1} |A| e`. -/
 theorem operatorAbs_comp_linearIsometryEquiv (A : F →ₗ[𝕜] G) (e : E ≃ₗᵢ[𝕜] F) :
     (A ∘ₗ e.toLinearMap).operatorAbs = e.symm.toLinearMap ∘ₗ A.operatorAbs ∘ₗ e.toLinearMap := by
   have he := e.adjoint_toLinearMap_eq_symm
@@ -387,7 +396,7 @@ theorem operatorAbs_comp_linearIsometryEquiv (A : F →ₗ[𝕜] G) (e : E ≃�
     simp [hx]
 
 /-- Composing with an isometric embedding on the left composes the canonical polar factor:
-the polar factor of `W A` is `W U`. -/
+the polar factor of $`W A` is $`W U`. -/
 @[simp]
 theorem polarFactor_linearIsometry_comp (W : F →ₗᵢ[𝕜] G) (A : E →ₗ[𝕜] F) :
     (W.toLinearMap ∘ₗ A).polarFactor = W.toLinearMap ∘ₗ A.polarFactor := by
@@ -397,7 +406,7 @@ theorem polarFactor_linearIsometry_comp (W : F →ₗᵢ[𝕜] G) (A : E →ₗ[
     simp [A.polarFactor_apply_of_mem_ker hx']
 
 /-- Composing with a linear isometric equivalence on the right composes the canonical polar
-factor: the polar factor of `A e` is `U e`. -/
+factor: the polar factor of $`A e` is $`U e`. -/
 @[simp]
 theorem polarFactor_comp_linearIsometryEquiv (A : F →ₗ[𝕜] G) (e : E ≃ₗᵢ[𝕜] F) :
     (A ∘ₗ e.toLinearMap).polarFactor = A.polarFactor ∘ₗ e.toLinearMap := by
@@ -433,8 +442,8 @@ end Isometry
 
 /-! ### Unitary extensions -/
 
-/-- **Unitary extension of the polar factor.** Between spaces of the same dimension, the canonical
-polar factor agrees on its initial space `(ker A)ᗮ` with a linear isometric equivalence. -/
+/-- *Unitary extension of the polar factor.* Between spaces of the same dimension, the canonical
+polar factor agrees on its initial space {lean}`(ker A)ᗮ` with a linear isometric equivalence. -/
 theorem exists_linearIsometryEquiv_eqOn_polarFactor (A : E →ₗ[𝕜] F)
     (h : Module.finrank 𝕜 E = Module.finrank 𝕜 F) :
     ∃ U : E ≃ₗᵢ[𝕜] F, Set.EqOn U A.polarFactor A.kerᗮ := by
@@ -446,7 +455,7 @@ theorem exists_linearIsometryEquiv_eqOn_polarFactor (A : E →ₗ[𝕜] F)
   have hL : L.extend x = e (A.polarFactor x) := L.extend_apply ⟨x, hx⟩
   simp [hL]
 
-/-- **Invertible polar unitary.** Between spaces of the same dimension, the canonical polar
+/-- *Invertible polar unitary.* Between spaces of the same dimension, the canonical polar
 factor of an injective map is a linear isometric equivalence. -/
 theorem exists_linearIsometryEquiv_eq_polarFactor {A : E →ₗ[𝕜] F} (hA : Function.Injective A)
     (h : Module.finrank 𝕜 E = Module.finrank 𝕜 F) :
@@ -466,8 +475,8 @@ theorem exists_linearIsometryEquiv_eq_polarFactor_iff {A : E →ₗ[𝕜] F} :
   · exact A.exists_linearIsometryEquiv_eq_polarFactor hA.1
       (LinearEquiv.ofBijective A hA).finrank_eq
 
-/-- **Isometric extension of the polar factor.** If the source has dimension at most that of
-the target, the canonical polar factor agrees on its initial space `(ker A)ᗮ` with a linear
+/-- *Isometric extension of the polar factor.* If the source has dimension at most that of
+the target, the canonical polar factor agrees on its initial space {lean}`(ker A)ᗮ` with a linear
 isometry. -/
 theorem exists_linearIsometry_eqOn_polarFactor (A : E →ₗ[𝕜] F)
     (h : Module.finrank 𝕜 E ≤ Module.finrank 𝕜 F) :
@@ -512,15 +521,15 @@ open Module.End
 
 variable (X : E →ₗ[𝕜] F) {f : ℝ → ℝ}
 
-/-- The projection `U† U` onto `(ker X)ᗮ` fixes every function `f(|X|)` of the modulus with
-`f 0 = 0`, whose range lies in `(ker X)ᗮ`. -/
+/-- The projection $`U^\dagger U` onto {lean}`(ker X)ᗮ` fixes every function $`f(|X|)` of the
+modulus with {lean}`f 0 = 0`, whose range lies in {lean}`(ker X)ᗮ`. -/
 theorem adjoint_polarFactor_comp_polarFactor_comp_cfc (hf : f 0 = 0) :
     X.polarFactor.adjoint ∘ₗ X.polarFactor ∘ₗ X.isSymmetric_operatorAbs.cfc f =
       X.isSymmetric_operatorAbs.cfc f := by
   rw [X.isSymmetric_operatorAbs.cfc_eq_comp_cfc_div hf, ← comp_assoc _ X.operatorAbs X.polarFactor,
     polarFactor_comp_operatorAbs, ← comp_assoc, adjoint_polarFactor_comp]
 
-/-- The source Gram operator of `U f(|X|)` is `f²(|X|)` when `f 0 = 0`. -/
+/-- The source Gram operator of $`U f(|X|)` is $`f^2(|X|)` when {lean}`f 0 = 0`. -/
 theorem adjoint_comp_self_polarFactor_comp_cfc (hf : f 0 = 0) :
     (X.polarFactor ∘ₗ X.isSymmetric_operatorAbs.cfc f).adjoint ∘ₗ
         (X.polarFactor ∘ₗ X.isSymmetric_operatorAbs.cfc f) =
@@ -529,7 +538,7 @@ theorem adjoint_comp_self_polarFactor_comp_cfc (hf : f 0 = 0) :
     X.adjoint_polarFactor_comp_polarFactor_comp_cfc hf, ← mul_eq_comp, ← IsSymmetric.cfc_mul,
     sq]
 
-/-- The modulus of `U f(|X|)` is `|f|(|X|)` when `f 0 = 0`. -/
+/-- The modulus of $`U f(|X|)` is $`|f|(|X|)` when {lean}`f 0 = 0`. -/
 theorem operatorAbs_polarFactor_comp_cfc (hf : f 0 = 0) :
     (X.polarFactor ∘ₗ X.isSymmetric_operatorAbs.cfc f).operatorAbs =
       X.isSymmetric_operatorAbs.cfc (fun t ↦ |f t|) := by
@@ -540,8 +549,8 @@ theorem operatorAbs_polarFactor_comp_cfc (hf : f 0 = 0) :
   funext t
   simp [sq]
 
-/-- If `f 0 = 0` and `f` is positive at every nonzero eigenvalue of `|X|`, then `U f(|X|)` has
-the same canonical polar factor `U` as `X`. -/
+/-- If {lean}`f 0 = 0` and {lean}`f` is positive at every nonzero eigenvalue of $`|X|`, then
+$`U f(|X|)` has the same canonical polar factor $`U` as {lean}`X`. -/
 theorem polarFactor_polarFactor_comp_cfc (hf : f 0 = 0)
     (hpos : ∀ μ : ℝ, HasEigenvalue X.operatorAbs (μ : 𝕜) → μ ≠ 0 → 0 < f μ) :
     (X.polarFactor ∘ₗ X.isSymmetric_operatorAbs.cfc f).polarFactor = X.polarFactor := by

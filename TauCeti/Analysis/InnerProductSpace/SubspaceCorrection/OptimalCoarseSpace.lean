@@ -9,22 +9,26 @@ public import TauCeti.Analysis.InnerProductSpace.SubspaceCorrection.Symmetrized
 public import TauCeti.Analysis.InnerProductSpace.CourantFischer.Basic
 public import TauCeti.Analysis.Normed.Operator.Basic
 
+set_option doc.verso true
+
 /-!
 # Optimal coarse spaces for two-level correction
 
-For a smoother `T`, the two-level error operator with coarse space `K` is
-`(1 - T) * (1 - K.starProjection)`. Among subspaces of a prescribed dimension
-strictly smaller than the ambient dimension, an optimal coarse space is the span of the
-eigenvectors of the symmetrized smoother corresponding to its smallest eigenvalues.
-The optimal squared norm is one minus the next eigenvalue, even if the smoother is not
-contracting.
+For a smoother $`T`, the two-level error operator with coarse space $`K` is
+{lean}`fun {𝕜 V : Type} [RCLike 𝕜] [NormedAddCommGroup V] [InnerProductSpace 𝕜 V] (T : V →L[𝕜] V) (K : Submodule 𝕜 V) [K.HasOrthogonalProjection] => (1 - T) * (1 - K.starProjection)`.
+Among subspaces of a prescribed dimension strictly smaller than the ambient dimension, an optimal
+coarse space is the span of the eigenvectors of the symmetrized smoother corresponding to its
+smallest eigenvalues. The optimal squared norm is one minus the next eigenvalue, even if the
+smoother is not contracting.
 
 ## References
 
-* J. Xu, L. Zikatanov, *Algebraic multigrid methods*, Acta Numerica 26 (2017), 591–721,
+* J. Xu, L. Zikatanov, _Algebraic multigrid methods_, Acta Numerica 26 (2017), 591–721,
   Theorem 5.6, equations (5.19)–(5.20), pp. 622–623.
 * B. Braams, [lean-NASC](https://github.com/bjbraams/lean-NASC), commit 609a366,
-  `NASC/Multilevel.lean` (prior formalization of the related two-level identity).
+  [NASC/Multilevel.lean][Multilevel] (prior formalization of the related two-level identity).
+
+[Multilevel]: https://github.com/bjbraams/lean-NASC/blob/609a3666274affdcb167952718103215fe94431e/NASC/Multilevel.lean
 -/
 
 public section
@@ -37,8 +41,9 @@ namespace ContinuousLinearMap
 variable {𝕜 V : Type*} [RCLike 𝕜] [NormedAddCommGroup V] [InnerProductSpace 𝕜 V]
   [CompleteSpace V] [FiniteDimensional 𝕜 V] {n : ℕ}
 
-/-- For a coarse space of codimension at least `k + 1`, the squared two-level error norm is at least
-one minus the eigenvalue at index `k` in decreasing order of the symmetrized smoother. -/
+/-- For a coarse space of codimension at least $`k + 1`, the squared two-level error norm is at
+least one minus the eigenvalue at index {lean}`k` in decreasing order of the symmetrized smoother.
+-/
 theorem one_sub_eigenvalue_le_norm_twoLevel_sq (T : V →L[𝕜] V)
     (hn : finrank 𝕜 V = n) (k : Fin n) (K : Submodule 𝕜 V)
     (hK : (k : ℕ) + 1 ≤ finrank 𝕜 Kᗮ) :
@@ -56,7 +61,7 @@ theorem one_sub_eigenvalue_le_norm_twoLevel_sq (T : V →L[𝕜] V)
   have hsq := (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mpr hnorm
   linarith
 
-/-- The eigenvector span with indices strictly greater than `k` attains the lower bound
+/-- The eigenvector span with indices strictly greater than {lean}`k` attains the lower bound
 on the squared two-level error norm. Eigenvalues are enumerated in decreasing order. -/
 theorem norm_twoLevel_sq_eq_one_sub_eigenvalue (T : V →L[𝕜] V)
     (hn : finrank 𝕜 V = n) (k : Fin n) :
@@ -92,10 +97,10 @@ theorem norm_twoLevel_sq_eq_one_sub_eigenvalue (T : V →L[𝕜] V)
   simpa only [Real.sq_sqrt hc] using
     (sq_le_sq₀ (norm_nonneg _) (Real.sqrt_nonneg _)).mpr hnorm
 
-/-- **Optimal coarse space** (Xu–Zikatanov): for a prescribed coarse dimension `nc < n`,
-where `n` is the ambient dimension, the least squared two-level error norm is one minus
-the `(nc + 1)`-st smallest eigenvalue of the symmetrized smoother. The span of the
-eigenvectors corresponding to the `nc` smallest eigenvalues attains this value. -/
+/-- *Optimal coarse space* (Xu–Zikatanov): for a prescribed coarse dimension {lean}`nc < n`,
+where {lean}`n` is the ambient dimension, the least squared two-level error norm is one minus
+the {lean}`(nc + 1)`-st smallest eigenvalue of the symmetrized smoother. The span of the
+eigenvectors corresponding to the {lean}`nc` smallest eigenvalues attains this value. -/
 theorem isLeast_twoLevel_coarseSpace (T : V →L[𝕜] V) {nc : ℕ}
     (hn : finrank 𝕜 V = n) (hnc : nc < n) :
     IsLeast ((fun K : Submodule 𝕜 V ↦ ‖(1 - T) * (1 - K.starProjection)‖ ^ 2) ''

@@ -9,62 +9,81 @@ public import Mathlib.Analysis.InnerProductSpace.TensorProduct
 public import TauCeti.Analysis.InnerProductSpace.Dual
 public import TauCeti.Analysis.InnerProductSpace.SesquilinearForm
 public import Mathlib.Analysis.InnerProductSpace.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of inner product spaces
 
-Mathlib's `ContinuousLinearMap.norm_rTensor_le` and `ContinuousLinearMap.norm_lTensor_le` bound the
-norm of `f ⊗ id` and `id ⊗ f` by the norm of `f`. Together with additivity in `f` this says that
-`f ↦ f.rTensor H` and `f ↦ f.lTensor H` are contractions, hence continuous in `f`, which is the
-form in which the bound is used to make an operator-valued map into a tensor product continuous.
+Mathlib's {name}`ContinuousLinearMap.norm_rTensor_le` and
+{name}`ContinuousLinearMap.norm_lTensor_le` bound the norm of $`f \otimes id` and $`id \otimes f` by
+the norm of $`f`. Together with additivity in $`f` this says that
+$`f \mapsto \operatorname{rTensor}(f, H)` and $`f \mapsto \operatorname{lTensor}(f, H)` are
+contractions, hence continuous in $`f`, which is the form in which the bound is used to make an
+operator-valued map into a tensor product continuous.
 
-Mathlib's inner product on `E ⊗[𝕜] F` also says that the tensor product of two positive definite
-Hermitian forms is positive definite. `TauCeti.apply_self_pos_of_apply_tmul_tmul` states this for
-sesquilinear forms on vector spaces carrying no inner product space structure of their own, such as
-the Hodge forms of polarized Hodge structures: a sesquilinear form on `W₁ ⊗[𝕜] W₂` whose value on
-pure tensors is the product of the values of two positive definite Hermitian forms is positive
-definite.
+Mathlib's inner product on $`E \otimes_{\mathbb{k}} F` also says that the tensor product of two
+positive definite Hermitian forms is positive definite.
+{forward}`TauCeti.apply_self_pos_of_apply_tmul_tmul` states this for sesquilinear forms on vector
+spaces carrying no inner product space structure of their own, such as the Hodge forms of polarized
+Hodge structures: a sesquilinear form on $`W_1 \otimes_{\mathbb{k}} W_2` whose value on pure tensors
+is the product of the values of two positive definite Hermitian forms is positive definite.
 
-`InnerProductSpace.tensorDualMetric` puts the ordinary product metric on `F ⊗ E*`, with
-`E*` carrying the Riesz-transported algebraic dual metric. Evaluation carries this form to
-the unnormalized Hilbert–Schmidt pairing `tr(A† B)`. This fixes the metric normalization
-when endomorphisms are identified with tensors, without adding an instance on the dual.
+{forward}`InnerProductSpace.tensorDualMetric` puts the ordinary product metric on $`F \otimes E^*`,
+with $`E^*` carrying the Riesz-transported algebraic dual metric. Evaluation carries this form to
+the unnormalized Hilbert–Schmidt pairing $`\operatorname{tr}(A^\dagger B)`. This fixes the metric
+normalization when endomorphisms are identified with tensors, without adding an instance on the
+dual.
 
 ## Main statements
 
-* `TauCeti.lipschitzWith_one_rTensor` and `TauCeti.lipschitzWith_one_lTensor`: tensoring with the
-  identity, on either side, is `1`-Lipschitz in the operator.
-* `TauCeti.apply_self_pos_of_apply_tmul_tmul`: the tensor product of two positive definite
+* {forward}`TauCeti.lipschitzWith_one_rTensor` and {forward}`TauCeti.lipschitzWith_one_lTensor`:
+  tensoring with the identity, on either side, is $`1`-Lipschitz in the operator.
+* {forward}`TauCeti.apply_self_pos_of_apply_tmul_tmul`: the tensor product of two positive definite
   Hermitian forms is positive definite.
-* `LinearMap.sesqTmul`: the tensor product of two sesquilinear forms, Hermitian when both
-  factors are (`LinearMap.IsSymm.sesqTmul`) and positive definite when both factors are
-  (`LinearMap.sesqTmul_apply_self_pos`).
-* `TensorProduct.instCompleteSpaceOfFiniteDimensional`: the tensor product of two
+* {forward}`LinearMap.sesqTmul`: the tensor product of two sesquilinear forms, Hermitian when both
+  factors are ({forward}`LinearMap.IsSymm.sesqTmul`) and positive definite when both factors are
+  ({forward}`LinearMap.sesqTmul_apply_self_pos`).
+* {forward}`TensorProduct.instCompleteSpaceOfFiniteDimensional`: the tensor product of two
   finite-dimensional inner product spaces is complete, which discharges completeness hypotheses
   on tensor products in adjoint statements for finite-dimensional factors.
-* `TensorProduct.norm_mapL` and `TensorProduct.denseRange_mapL`: the tensor product `f ⊗ g` of
-  bounded operators has norm `‖f‖ * ‖g‖` and preserves dense range;
-  `ContinuousLinearMap.norm_rTensor` and `ContinuousLinearMap.norm_lTensor` (`rTensorₗᵢ`,
-  `lTensorₗᵢ`, `rTensor_inj`, `lTensor_inj`) are the cases `f ⊗ 1` and `1 ⊗ g` for a nonzero other
-  factor (`rTensor_of_subsingleton`, `lTensor_of_subsingleton` on subsingletons).
-* `TensorProduct.inner_mapL_left`: if `f'` and `g'` are formal adjoints of `f` and `g`, then
-  `mapL f' g'` is a formal adjoint of `mapL f g`.
-* `ContinuousLinearMap.rTensor_lTensor_apply_comm`: `f ⊗ 1` and `1 ⊗ g` commute.
-* `ContinuousLinearMap.rTensor_adjoint_inner_left` and
-  `ContinuousLinearMap.lTensor_adjoint_inner_left`, with their `_right` forms: `f† ⊗ 1` and
-  `1 ⊗ g†` are formal adjoints of `f ⊗ 1` and `1 ⊗ g` on the algebraic tensor product, which
-  need not be complete, so that Mathlib's `ContinuousLinearMap.adjoint_rTensor` does not apply.
-* `rTensor_adjoint_comp_self_apply_add_lTensor_adjoint_comp_self_apply_eq_zero_iff`, in the
-  `ContinuousLinearMap` namespace: the positive tensor sum `A†A ⊗ 1 + 1 ⊗ B†B` vanishes exactly
-  on the common kernel of `A ⊗ 1` and `1 ⊗ B`.
-* `ContinuousLinearMap.denseRange_rTensor` and `ContinuousLinearMap.denseRange_lTensor`: if `f` has
-  dense range then so do `f ⊗ 1` and `1 ⊗ f`.
-* `InnerProductSpace.tensorDualMetric_tmul`: on pure tensors, the metric on `F ⊗ E*` is the
-  product of the inner product of `F` and the dual metric of `E`.
-* `InnerProductSpace.tensorDualMetric_eq_trace`: evaluation carries this metric to the
-  unnormalized Hilbert–Schmidt pairing `tr(A† B)`.
-* `InnerProductSpace.isPosSemidef_tensorDualMetric` and
-  `InnerProductSpace.tensorDualMetric_self_pos`: this metric is Hermitian and positive definite.
+* {forward}`TensorProduct.norm_mapL` and {forward}`TensorProduct.denseRange_mapL`: the tensor
+  product $`f \otimes g` of bounded operators has norm $`\|f\| \cdot \|g\|` and preserves dense
+  range; {forward}`ContinuousLinearMap.norm_rTensor` and {forward}`ContinuousLinearMap.norm_lTensor`
+  ({forward (full := ContinuousLinearMap.rTensorₗᵢ)}`rTensorₗᵢ`,
+  {forward (full := ContinuousLinearMap.lTensorₗᵢ)}`lTensorₗᵢ`,
+  {forward (full := ContinuousLinearMap.rTensor_inj)}`rTensor_inj`,
+  {forward (full := ContinuousLinearMap.lTensor_inj)}`lTensor_inj`) are the cases $`f \otimes 1` and
+  $`1 \otimes g` for a nonzero other factor
+  ({forward (full := ContinuousLinearMap.rTensor_of_subsingleton)}`rTensor_of_subsingleton`,
+  {forward (full := ContinuousLinearMap.lTensor_of_subsingleton)}`lTensor_of_subsingleton` on
+  subsingletons).
+* {forward}`TensorProduct.inner_mapL_left`: if $`f'` and $`g'` are formal adjoints of $`f` and $`g`,
+  then $`\operatorname{mapL}(f', g')` is a formal adjoint of $`\operatorname{mapL}(f, g)`.
+* {forward}`ContinuousLinearMap.rTensor_lTensor_apply_comm`: $`f \otimes 1` and $`1 \otimes g`
+  commute.
+* {forward}`ContinuousLinearMap.rTensor_adjoint_inner_left` and
+  {forward}`ContinuousLinearMap.lTensor_adjoint_inner_left`, with their right forms
+  {forward}`ContinuousLinearMap.rTensor_adjoint_inner_right` and
+  {forward}`ContinuousLinearMap.lTensor_adjoint_inner_right`:
+  $`f^\dagger \otimes 1` and $`1 \otimes g^\dagger` are formal adjoints of $`f \otimes 1` and
+  $`1 \otimes g` on the algebraic tensor product, which need not be complete, so that Mathlib's
+  {name}`ContinuousLinearMap.adjoint_rTensor` does not apply.
+* {forward (full := ContinuousLinearMap.rTensor_adjoint_comp_self_apply_add_lTensor_adjoint_comp_self_apply_eq_zero_iff)}`rTensor_adjoint_comp_self_apply_add_lTensor_adjoint_comp_self_apply_eq_zero_iff`,
+  in the {name}`ContinuousLinearMap` namespace: the positive tensor sum
+  $`A^\dagger A \otimes 1 + 1 \otimes B^\dagger B` vanishes exactly on the common kernel of
+  $`A \otimes 1` and $`1 \otimes B`.
+* {forward}`ContinuousLinearMap.denseRange_rTensor` and
+  {forward}`ContinuousLinearMap.denseRange_lTensor`: if $`f` has dense range then so do
+  $`f \otimes 1` and $`1 \otimes f`.
+* {forward}`InnerProductSpace.tensorDualMetric_tmul`: on pure tensors, the metric on
+  $`F \otimes E^*` is the product of the inner product of $`F` and the dual metric of $`E`.
+* {forward}`InnerProductSpace.tensorDualMetric_eq_trace`: evaluation carries this metric to the
+  unnormalized Hilbert–Schmidt pairing $`\operatorname{tr}(A^\dagger B)`.
+* {forward}`InnerProductSpace.isPosSemidef_tensorDualMetric` and
+  {forward}`InnerProductSpace.tensorDualMetric_self_pos`: this metric is Hermitian and positive
+  definite.
 -/
 
 public section
@@ -80,7 +99,7 @@ variable {𝕜 E F H : Type*} [RCLike 𝕜]
 
 /-- Tensoring a continuous linear map with the identity on the right is a contraction, hence
 continuous in the map. This is the elementary continuity statement that Mathlib's
-`ContinuousLinearMap.norm_rTensor_le` and additivity give together. -/
+{name}`ContinuousLinearMap.norm_rTensor_le` and additivity give together. -/
 theorem lipschitzWith_one_rTensor :
     LipschitzWith 1 fun f : E →L[𝕜] F ↦ f.rTensor H :=
   LipschitzWith.of_dist_le_mul fun f f' ↦ by
@@ -99,9 +118,10 @@ section Sesquilinear
 
 variable {W₁ W₂ : Type*} [AddCommGroup W₁] [Module 𝕜 W₁] [AddCommGroup W₂] [Module 𝕜 W₂]
 
-/-- **The tensor product of two positive definite Hermitian forms is positive definite.** A
-sesquilinear form `H` on `W₁ ⊗[𝕜] W₂` with `H (a ⊗ b) (c ⊗ d) = h₁ a c * h₂ b d`, for positive
-definite Hermitian forms `h₁` and `h₂`, is positive on every nonzero vector. -/
+/-- *The tensor product of two positive definite Hermitian forms is positive definite.* A
+sesquilinear form {lean}`H` on $`W_1 \otimes_{\mathbb{k}} W_2` with
+$`H(a \otimes b, c \otimes d) = h_1(a, c) \cdot h_2(b, d)`, for positive definite Hermitian forms
+{lean}`h₁` and {lean}`h₂`, is positive on every nonzero vector. -/
 theorem apply_self_pos_of_apply_tmul_tmul {h₁ : W₁ →ₗ⋆[𝕜] W₁ →ₗ[𝕜] 𝕜}
     {h₂ : W₂ →ₗ⋆[𝕜] W₂ →ₗ[𝕜] 𝕜} {H : W₁ ⊗[𝕜] W₂ →ₗ⋆[𝕜] W₁ ⊗[𝕜] W₂ →ₗ[𝕜] 𝕜}
     (hH : ∀ a b c d, H (a ⊗ₜ b) (c ⊗ₜ d) = h₁ a c * h₂ b d) (hh₁ : h₁.IsSymm)
@@ -140,8 +160,9 @@ section SesqTmul
 variable {R W₁ W₂ : Type*} [CommSemiring R] [StarRing R] [AddCommMonoid W₁] [Module R W₁]
   [AddCommMonoid W₂] [Module R W₂]
 
-/-- The **tensor product** of two sesquilinear forms `h₁` on `W₁` and `h₂` on `W₂`: the
-sesquilinear form on `W₁ ⊗[R] W₂` determined by `(a ⊗ b, c ⊗ d) ↦ h₁(a, c) h₂(b, d)`. -/
+/-- The *tensor product* of two sesquilinear forms {lean}`h₁` on {lean}`W₁` and {lean}`h₂` on
+{lean}`W₂`: the sesquilinear form on $`W_1 \otimes_{R} W_2` determined by
+$`(a \otimes b, c \otimes d) \mapsto h_1(a, c) h_2(b, d)`. -/
 noncomputable def sesqTmul (h₁ : W₁ →ₗ⋆[R] W₁ →ₗ[R] R) (h₂ : W₂ →ₗ⋆[R] W₂ →ₗ[R] R) :
     W₁ ⊗[R] W₂ →ₗ⋆[R] W₁ ⊗[R] W₂ →ₗ[R] R :=
   (TensorProduct.map₂ h₁ h₂).compr₂ₛₗ (TensorProduct.lid R R).toLinearMap
@@ -149,7 +170,8 @@ noncomputable def sesqTmul (h₁ : W₁ →ₗ⋆[R] W₁ →ₗ[R] R) (h₂ : W
 variable {h₁ : W₁ →ₗ⋆[R] W₁ →ₗ[R] R} {h₂ : W₂ →ₗ⋆[R] W₂ →ₗ[R] R}
 
 variable (h₁ h₂) in
-/-- On pure tensors, the tensor product form is `(a ⊗ b, c ⊗ d) ↦ h₁(a, c) h₂(b, d)`. -/
+/-- On pure tensors, the tensor product form is
+$`(a \otimes b, c \otimes d) \mapsto h_1(a, c) h_2(b, d)`. -/
 @[simp]
 theorem sesqTmul_tmul_tmul (a : W₁) (b : W₂) (c : W₁) (d : W₂) :
     h₁.sesqTmul h₂ (a ⊗ₜ b) (c ⊗ₜ d) = h₁ a c * h₂ b d := by
@@ -171,7 +193,7 @@ variable {𝕜 W₁ W₂ : Type*} [RCLike 𝕜] [AddCommGroup W₁] [Module 𝕜
   [Module 𝕜 W₂] {h₁ : W₁ →ₗ⋆[𝕜] W₁ →ₗ[𝕜] 𝕜} {h₂ : W₂ →ₗ⋆[𝕜] W₂ →ₗ[𝕜] 𝕜}
 
 /-- The tensor product of two positive definite Hermitian forms is positive definite: the case
-`H = h₁.sesqTmul h₂` of `TauCeti.apply_self_pos_of_apply_tmul_tmul`. -/
+$`H` equal to {lean}`h₁.sesqTmul h₂` of {name}`TauCeti.apply_self_pos_of_apply_tmul_tmul`. -/
 theorem sesqTmul_apply_self_pos (hh₁ : h₁.IsSymm) (hh₂ : h₂.IsSymm)
     (hpos₁ : ∀ x, x ≠ 0 → 0 < h₁ x x) (hpos₂ : ∀ x, x ≠ 0 → 0 < h₂ x x) {x : W₁ ⊗[𝕜] W₂}
     (hx : x ≠ 0) : 0 < h₁.sesqTmul h₂ x x :=
@@ -187,8 +209,8 @@ variable {𝕜 E E' F F' : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerPro
   [NormedAddCommGroup E'] [InnerProductSpace 𝕜 E'] [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
   [NormedAddCommGroup F'] [InnerProductSpace 𝕜 F']
 
-/-- The tensor product `f ⊗ g` of bounded operators has norm `‖f‖ * ‖g‖`, sharpening Mathlib's
-`TensorProduct.norm_mapL_le`. -/
+/-- The tensor product $`f \otimes g` of bounded operators has norm $`\|f\| \cdot \|g\|`, sharpening
+Mathlib's {name}`TensorProduct.norm_mapL_le`. -/
 @[simp]
 theorem norm_mapL (f : E →L[𝕜] E') (g : F →L[𝕜] F') : ‖mapL f g‖ = ‖f‖ * ‖g‖ := by
   refine le_antisymm (norm_mapL_le f g) ?_
@@ -213,8 +235,8 @@ theorem norm_mapL (f : E →L[𝕜] E') (g : F →L[𝕜] F') : ‖mapL f g‖ =
     rw [div_mul_eq_mul_div, le_div_iff₀ hpos]
     exact (mul_comm _ _).trans_le (hy y)
 
-/-- If `f'` and `g'` are formal adjoints of `f` and `g`, then `mapL f' g'` is a formal adjoint of
-`mapL f g`. No completeness is needed. -/
+/-- If {lean}`f'` and {lean}`g'` are formal adjoints of {lean}`f` and {lean}`g`, then
+{lean}`mapL f' g'` is a formal adjoint of {lean}`mapL f g`. No completeness is needed. -/
 theorem inner_mapL_left {f : E →L[𝕜] E'} {f' : E' →L[𝕜] E} {g : F →L[𝕜] F'} {g' : F' →L[𝕜] F}
     (hf : ∀ x y, ⟪f x, y⟫_𝕜 = ⟪x, f' y⟫_𝕜) (hg : ∀ x y, ⟪g x, y⟫_𝕜 = ⟪x, g' y⟫_𝕜)
     (u : E ⊗[𝕜] F) (v : E' ⊗[𝕜] F') : ⟪mapL f g u, v⟫_𝕜 = ⟪u, mapL f' g' v⟫_𝕜 := by
@@ -260,20 +282,21 @@ variable {𝕜 X₀ X₁ Y₀ Y₁ : Type*} [RCLike 𝕜] [NormedAddCommGroup X�
   [NormedAddCommGroup X₁] [InnerProductSpace 𝕜 X₁] [NormedAddCommGroup Y₀] [InnerProductSpace 𝕜 Y₀]
   [NormedAddCommGroup Y₁] [InnerProductSpace 𝕜 Y₁]
 
-/-- `f ⊗ 1` and `1 ⊗ g` commute: the pointwise form of Mathlib's
-`ContinuousLinearMap.rTensor_comp_lTensor` and `ContinuousLinearMap.lTensor_comp_rTensor`. -/
+/-- $`f \otimes 1` and $`1 \otimes g` commute: the pointwise form of Mathlib's
+{name}`ContinuousLinearMap.rTensor_comp_lTensor` and
+{name}`ContinuousLinearMap.lTensor_comp_rTensor`. -/
 theorem rTensor_lTensor_apply_comm (f : X₀ →L[𝕜] X₁) (g : Y₀ →L[𝕜] Y₁) (x : X₀ ⊗[𝕜] Y₀) :
     f.rTensor Y₁ (g.lTensor X₀ x) = g.lTensor X₁ (f.rTensor Y₀ x) := by
   rw [← comp_apply, rTensor_comp_lTensor, ← comp_apply, lTensor_comp_rTensor]
 
-/-- Tensoring with a nonzero space `Y₀` on the right preserves the operator norm, sharpening
-Mathlib's `ContinuousLinearMap.norm_rTensor_le`. -/
+/-- Tensoring with a nonzero space {lean}`Y₀` on the right preserves the operator norm, sharpening
+Mathlib's {name}`ContinuousLinearMap.norm_rTensor_le`. -/
 @[simp]
 theorem norm_rTensor [Nontrivial Y₀] (f : X₀ →L[𝕜] X₁) : ‖f.rTensor Y₀‖ = ‖f‖ := by
   rw [rTensor_eq_mapL, TensorProduct.norm_mapL, norm_id, mul_one]
 
-/-- Tensoring with a nonzero space `X₀` on the left preserves the operator norm, sharpening
-Mathlib's `ContinuousLinearMap.norm_lTensor_le`. -/
+/-- Tensoring with a nonzero space {lean}`X₀` on the left preserves the operator norm, sharpening
+Mathlib's {name}`ContinuousLinearMap.norm_lTensor_le`. -/
 @[simp]
 theorem norm_lTensor [Nontrivial X₀] (g : Y₀ →L[𝕜] Y₁) : ‖g.lTensor X₀‖ = ‖g‖ := by
   rw [lTensor_eq_mapL, TensorProduct.norm_mapL, norm_id, one_mul]
@@ -323,14 +346,14 @@ theorem lTensor_of_subsingleton [Subsingleton X₀] (g : Y₀ →L[𝕜] Y₁) :
   Subsingleton.elim _ _
 
 variable (Y₀) in
-/-- If `f` has dense range then so does `f ⊗ 1`. -/
+/-- If {lean}`f` has dense range then so does $`f \otimes 1`. -/
 theorem denseRange_rTensor {f : X₀ →L[𝕜] X₁} (hf : DenseRange f) :
     DenseRange (f.rTensor Y₀) := by
   rw [rTensor_eq_mapL]
   exact TensorProduct.denseRange_mapL hf denseRange_id
 
 variable (X₀) in
-/-- If `g` has dense range then so does `1 ⊗ g`. -/
+/-- If {lean}`g` has dense range then so does $`1 \otimes g`. -/
 theorem denseRange_lTensor {g : Y₀ →L[𝕜] Y₁} (hg : DenseRange g) :
     DenseRange (g.lTensor X₀) := by
   rw [lTensor_eq_mapL]
@@ -340,7 +363,9 @@ section Adjoint
 
 open scoped InnerProductSpace
 
-/-- `f† ⊗ 1` is a formal adjoint of `f ⊗ 1`, even when the tensor products are not complete. -/
+/-- $`f^\dagger \otimes 1` is a formal adjoint of $`f \otimes 1`, even when the tensor products are
+not complete.
+-/
 theorem rTensor_adjoint_inner_left [CompleteSpace X₀] [CompleteSpace X₁] (f : X₀ →L[𝕜] X₁)
     (x : X₁ ⊗[𝕜] Y₀) (y : X₀ ⊗[𝕜] Y₀) :
     ⟪f.adjoint.rTensor Y₀ x, y⟫_𝕜 = ⟪x, f.rTensor Y₀ y⟫_𝕜 := by
@@ -351,13 +376,17 @@ theorem rTensor_adjoint_inner_left [CompleteSpace X₀] [CompleteSpace X₁] (f 
     | add y₁ y₂ h₁ h₂ => simp only [map_add, inner_add_right, h₁, h₂]
     | tmul c d => simp [adjoint_inner_left]
 
-/-- `f† ⊗ 1` is a formal adjoint of `f ⊗ 1`, even when the tensor products are not complete. -/
+/-- $`f^\dagger \otimes 1` is a formal adjoint of $`f \otimes 1`, even when the tensor products are
+not complete.
+-/
 theorem rTensor_adjoint_inner_right [CompleteSpace X₀] [CompleteSpace X₁] (f : X₀ →L[𝕜] X₁)
     (x : X₀ ⊗[𝕜] Y₀) (y : X₁ ⊗[𝕜] Y₀) :
     ⟪x, f.adjoint.rTensor Y₀ y⟫_𝕜 = ⟪f.rTensor Y₀ x, y⟫_𝕜 := by
   rw [← inner_conj_symm, rTensor_adjoint_inner_left, inner_conj_symm]
 
-/-- `1 ⊗ g†` is a formal adjoint of `1 ⊗ g`, even when the tensor products are not complete. -/
+/-- $`1 \otimes g^\dagger` is a formal adjoint of $`1 \otimes g`, even when the tensor products are
+not complete.
+-/
 theorem lTensor_adjoint_inner_left [CompleteSpace Y₀] [CompleteSpace Y₁] (g : Y₀ →L[𝕜] Y₁)
     (x : X₀ ⊗[𝕜] Y₁) (y : X₀ ⊗[𝕜] Y₀) :
     ⟪g.adjoint.lTensor X₀ x, y⟫_𝕜 = ⟪x, g.lTensor X₀ y⟫_𝕜 := by
@@ -368,14 +397,16 @@ theorem lTensor_adjoint_inner_left [CompleteSpace Y₀] [CompleteSpace Y₁] (g 
     | add y₁ y₂ h₁ h₂ => simp only [map_add, inner_add_right, h₁, h₂]
     | tmul c d => simp [adjoint_inner_left]
 
-/-- `1 ⊗ g†` is a formal adjoint of `1 ⊗ g`, even when the tensor products are not complete. -/
+/-- $`1 \otimes g^\dagger` is a formal adjoint of $`1 \otimes g`, even when the tensor products are
+not complete.
+-/
 theorem lTensor_adjoint_inner_right [CompleteSpace Y₀] [CompleteSpace Y₁] (g : Y₀ →L[𝕜] Y₁)
     (x : X₀ ⊗[𝕜] Y₀) (y : X₀ ⊗[𝕜] Y₁) :
     ⟪x, g.adjoint.lTensor X₀ y⟫_𝕜 = ⟪g.lTensor X₀ x, y⟫_𝕜 := by
   rw [← inner_conj_symm, lTensor_adjoint_inner_left, inner_conj_symm]
 
-/-- The positive tensor sum `A†A ⊗ 1 + 1 ⊗ B†B` vanishes exactly on the common kernel of `A ⊗ 1`
-and `1 ⊗ B`. The tensor products need not be complete. -/
+/-- The positive tensor sum $`A^\dagger A \otimes 1 + 1 \otimes B^\dagger B` vanishes exactly on the
+common kernel of $`A \otimes 1` and $`1 \otimes B`. The tensor products need not be complete. -/
 theorem rTensor_adjoint_comp_self_apply_add_lTensor_adjoint_comp_self_apply_eq_zero_iff
     [CompleteSpace X₀] [CompleteSpace X₁] [CompleteSpace Y₀] [CompleteSpace Y₁]
     (A : X₀ →L[𝕜] X₁) (B : Y₀ →L[𝕜] Y₁) (x : X₀ ⊗[𝕜] Y₀) :
@@ -400,7 +431,7 @@ variable (𝕜 E F : Type*) [RCLike 𝕜]
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
 
-/-- The ordinary tensor metric on `F ⊗ E*`, using the Riesz-transported positive dual
+/-- The ordinary tensor metric on $`F \otimes E^*`, using the Riesz-transported positive dual
 metric. No norm or inner product instance on the algebraic dual is installed. -/
 noncomputable def tensorDualMetric :
     F ⊗[𝕜] Module.Dual 𝕜 E →ₗ⋆[𝕜] F ⊗[𝕜] Module.Dual 𝕜 E →ₗ[𝕜] 𝕜 :=

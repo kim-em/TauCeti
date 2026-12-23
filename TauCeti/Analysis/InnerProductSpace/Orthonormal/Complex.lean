@@ -61,7 +61,7 @@ of $`b`, whose underlying basis is {name}`Module.Basis.complexToReal` of the bas
   family $`v` is real orthonormal.
 * {forward}`OrthonormalBasis.complexToReal_apply`,
   {forward}`OrthonormalBasis.complexToReal_repr_apply`: the vectors and coordinates of
-  `b.complexToReal`.
+  {forward}`OrthonormalBasis.complexToReal` of a complex orthonormal basis $`b`.
 -/
 
 public section

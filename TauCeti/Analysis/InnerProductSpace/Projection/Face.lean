@@ -10,12 +10,15 @@ public import TauCeti.Data.Finset.Equiv
 public import TauCeti.LinearAlgebra.Span.Range
 import TauCeti.Analysis.InnerProductSpace.OrthonormalSplitting
 import TauCeti.Analysis.InnerProductSpace.Projection.DualNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projection onto a common kernel of inner products
 
 A finite family of vectors defines coordinates by pairing with each vector. For a set
-`t` of free coordinates, `TauCeti.faceProjection` projects onto the subspace where all
+$`t` of free coordinates, {forward}`TauCeti.faceProjection` projects onto the subspace where all
 other coordinates vanish. It depends only on the span of the omitted vectors.
 -/
 
@@ -29,7 +32,7 @@ variable {E ι : Type*} [NormedAddCommGroup E] [Fintype ι] [DecidableEq ι]
 
 namespace TauCeti
 
-/-- Orthogonal projection to the subspace on which the coordinates outside `t` vanish. -/
+/-- Orthogonal projection to the subspace on which the coordinates outside {lean}`t` vanish. -/
 def faceProjection (𝕜 : Type*) [RCLike 𝕜] [InnerProductSpace 𝕜 E] (v : ι → E) (t : Finset ι) :
     E →L[𝕜] E :=
   (span 𝕜 (Set.range (v ∘ (Subtype.val : ↥(tᶜ) → ι))))ᗮ.starProjection

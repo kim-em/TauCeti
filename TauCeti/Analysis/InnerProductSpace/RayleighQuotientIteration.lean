@@ -8,62 +8,68 @@ module
 public import TauCeti.Analysis.InnerProductSpace.InverseIteration
 public import TauCeti.Analysis.InnerProductSpace.Spectral.RayleighQuotient
 import Mathlib.Analysis.SpecificLimits.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local cubic convergence of Rayleigh quotient iteration
 
-Rayleigh quotient iteration is shifted inverse iteration in which the shift is the Rayleigh
-quotient of the current vector: starting from `x₀`, it sets
-`x_{k+1} = (T - T.rayleigh x_k)⁻¹ x_k`. The inverse is Mathlib's `Ring.inverse`, so that
-`x_{k+1} = 0` when the shift is an eigenvalue; the iterates are not normalized, which changes
-neither the shifts (`ContinuousLinearMap.rayleigh_apply_smul`) nor the angles with an eigenspace
-(`ContinuousLinearMap.tanToEigenspace_apply_smul`).
+Rayleigh quotient iteration is shifted inverse iteration in which the shift is the Rayleigh quotient
+of the current vector: starting from $`x_0`, it sets
+$`x_{k+1} = (T - \operatorname{rayleigh}(T, x_k))^{-1} x_k`. The inverse is Mathlib's
+{name}`Ring.inverse`, so that $`x_{k+1} = 0` when the shift is an eigenvalue; the iterates are not
+normalized, which changes neither the shifts ({name}`ContinuousLinearMap.rayleigh_apply_smul`) nor
+the angles with an eigenspace ({forward}`ContinuousLinearMap.tanToEigenspace_apply_smul`).
 
-Let `T` have an orthonormal basis `b` of eigenvectors, `T (b i) = d i • b i`, let `P` be the
-orthogonal projection onto the eigenspace of `λ`, and measure the angle between `x` and that
-eigenspace by its tangent `t(x) = ‖x - P x‖ / ‖P x‖` (`ContinuousLinearMap.tanToEigenspace`).
-Suppose that every eigenvalue `d i ≠ λ` lies within `c` of `λ` and at distance at least `δ` from
-`λ`, and that the starting vector satisfies `2 c ‖x₀ - P x₀‖² < δ ‖P x₀‖²`, that is
-`2 c t(x₀)² < δ`. Then the tangents `t_k` of the iterates satisfy
+Let $`T` have an orthonormal basis $`b` of eigenvectors, $`T(b(i)) = d(i) \cdot b(i)`, let $`P` be
+the orthogonal projection onto the eigenspace of $`\lambda`, and measure the angle between $`x` and
+that eigenspace by its tangent $`t(x) = \|x - P x\| / \|P x\|`
+({forward}`ContinuousLinearMap.tanToEigenspace`). Suppose that every eigenvalue $`d(i) \ne \lambda`
+lies within $`c` of $`\lambda` and at distance at least $`\delta` from $`\lambda`, and that the
+starting vector satisfies $`2 c \|x_0 - P x_0\|^2 < \delta \|P x_0\|^2`, that is
+$`2 c t(x_0)^2 < \delta`. Then the tangents $`t_k` of the iterates satisfy
 
-  `t_{k+1} ≤ (2 c / δ) t_k³`,
+  $`t_{k+1} \le (2 c / \delta) t_k^3`,
 
-and they tend to `0`, at least as fast as `qᵏ t₀` with `q = 2 c t₀² / δ < 1`. The eigenvalue `λ`
-may be multiple: the tangents measure the angle to its whole eigenspace. Inside the basin an
-iterate can still be `0`, when a shift equals an eigenvalue exactly; no angle is defined there,
-and the bounds hold for it only through the convention `t(0) = 0`.
+and they tend to $`0`, at least as fast as $`q^k t_0` with $`q = 2 c t_0^2 / \delta < 1`. The
+eigenvalue $`\lambda` may be multiple: the tangents measure the angle to its whole eigenspace.
+Inside the basin an iterate can still be $`0`, when a shift equals an eigenvalue exactly; no angle
+is defined there, and the bounds hold for it only through the convention $`t(0) = 0`.
 
-One step combines two earlier bounds. With `σ` the Rayleigh quotient of `x`, its quadratic
-accuracy (`ContinuousLinearMap.sq_norm_mul_norm_rayleigh_sub_le`) gives `‖σ - λ‖ ≤ c t(x)²`,
-which is less than `δ / 2` inside the basin; the bound for one step of shifted inverse iteration
-(`ContinuousLinearMap.sub_mul_norm_starProjection_mul_norm_inverse_apply_sub_le`) then multiplies
-the tangent by at most `‖λ - σ‖ / (δ - ‖λ - σ‖) ≤ (2 c / δ) t(x)²`.
+One step combines two earlier bounds. With $`\sigma` the Rayleigh quotient of $`x`, its quadratic
+accuracy ({name}`ContinuousLinearMap.sq_norm_mul_norm_rayleigh_sub_le`) gives
+$`\|\sigma - \lambda\| \le c\, t(x)^2`, which is less than $`\delta / 2` inside the basin; the bound
+for one step of shifted inverse iteration
+({name}`ContinuousLinearMap.sub_mul_norm_starProjection_mul_norm_inverse_apply_sub_le`) then
+multiplies the tangent by at most
+$`\|\lambda - \sigma\| / (\delta - \|\lambda - \sigma\|) \le (2 c / \delta)\, t(x)^2`.
 
-For `T = diag(0, 1)`, `λ = 0` and `c = δ = 1`, one step maps the tangent `t` to exactly `t³`;
-from `x₀ = (1, 1/2)` the tangents are `1/2, 1/8, 1/512, …`.
+For $`T = \operatorname{diag}(0, 1)`, $`\lambda = 0` and $`c = \delta = 1`, one step maps the
+tangent $`t` to exactly $`t^3`; from $`x_0 = (1, 1/2)` the tangents are $`1/2, 1/8, 1/512, \ldots`.
 
 ## Main definitions
 
-* `ContinuousLinearMap.rqiSeq`: the sequence of Rayleigh quotient iterates.
-* `ContinuousLinearMap.tanToEigenspace`: the tangent `‖x - P x‖ / ‖P x‖` of the angle between `x`
-  and the eigenspace of `λ`, with the value `0` when `P x = 0`.
+* {forward}`ContinuousLinearMap.rqiSeq`: the sequence of Rayleigh quotient iterates.
+* {forward}`ContinuousLinearMap.tanToEigenspace`: the tangent $`\|x - P x\| / \|P x\|` of the angle
+  between $`x` and the eigenspace of $`\lambda`, with the value $`0` when $`P x = 0`.
 
 ## Main statements
 
-* `ContinuousLinearMap.norm_rayleigh_sub_le_mul_tanToEigenspace_sq`: the error of the Rayleigh
-  quotient is at most `c t²`.
-* `ContinuousLinearMap.tanToEigenspace_rqiSeq_succ_le`: the local cubic bound
-  `t_{k+1} ≤ (2 c / δ) t_k³`.
-* `ContinuousLinearMap.tanToEigenspace_rqiSeq_le`: the geometric bound
-  `t_k ≤ (2 c t₀² / δ)ᵏ t₀`.
-* `ContinuousLinearMap.tendsto_tanToEigenspace_rqiSeq`: the tangents tend to `0`.
+* {forward}`ContinuousLinearMap.norm_rayleigh_sub_le_mul_tanToEigenspace_sq`: the error of the
+  Rayleigh quotient is at most $`c t^2`.
+* {forward}`ContinuousLinearMap.tanToEigenspace_rqiSeq_succ_le`: the local cubic bound
+  $`t_{k+1} \le (2 c / \delta) t_k^3`.
+* {forward}`ContinuousLinearMap.tanToEigenspace_rqiSeq_le`: the geometric bound
+  $`t_k \le (2 c t_0^2 / \delta)^k t_0`.
+* {forward}`ContinuousLinearMap.tendsto_tanToEigenspace_rqiSeq`: the tangents tend to $`0`.
 
 ## References
 
-* Peter Arbenz, *Lecture Notes on Solving Large Scale Eigenvalue Problems*, ETH Zürich (2016),
+* Peter Arbenz, _Lecture Notes on Solving Large Scale Eigenvalue Problems_, ETH Zürich (2016),
   Theorem 7.14 and its proof, pp. 141–142, for the cubic rate for Hermitian matrices under the
   assumption that the iterates converge to an eigenvector.
-* Yousef Saad, *Numerical Methods for Large Eigenvalue Problems*, 2nd edition, SIAM (2011),
+* Yousef Saad, _Numerical Methods for Large Eigenvalue Problems_, 2nd edition, SIAM (2011),
   p. 90, recalling the cubic convergence of Rayleigh quotient iteration after Parlett.
 -/
 
@@ -75,15 +81,17 @@ namespace ContinuousLinearMap
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- The Rayleigh quotient iterates of `T` from `x₀`, left unnormalized: `x 0 = x₀` and
-`x (k + 1) = (T - T.rayleigh (x k))⁻¹ (x k)`, with Mathlib's `Ring.inverse`, so that
-`x (k + 1) = 0` when the shift `T.rayleigh (x k)` is an eigenvalue of `T`. -/
+/-- The Rayleigh quotient iterates of {lean}`T` from {lean}`x₀`, left unnormalized: $`x 0 = x_0` and
+$`x(k + 1) = (T - \operatorname{rayleigh}(T, x(k)))^{-1} (x(k))`, with Mathlib's
+{name}`Ring.inverse`, so that $`x(k + 1) = 0` when the shift $`\operatorname{rayleigh}(T, x(k))` is
+an eigenvalue of {lean}`T`. -/
 noncomputable def rqiSeq (T : E →L[𝕜] E) (x₀ : E) : ℕ → E
   | 0 => x₀
   | k + 1 => Ring.inverse (T - T.rayleigh (rqiSeq T x₀ k) • 1) (rqiSeq T x₀ k)
 
-/-- The tangent `‖x - P x‖ / ‖P x‖` of the angle between `x` and the eigenspace of `T` for `lam`,
-where `P` is the orthogonal projection onto that eigenspace; it is `0` when `P x = 0`. -/
+/-- The tangent $`\|x - P x\| / \|P x\|` of the angle between {lean}`x` and the eigenspace of
+{lean}`T` for {lean}`lam`, where $`P` is the orthogonal projection onto that eigenspace; it is $`0`
+when $`P x = 0`. -/
 noncomputable def tanToEigenspace (T : E →L[𝕜] E) (lam : 𝕜)
     [(eigenspace (T : E →ₗ[𝕜] E) lam).HasOrthogonalProjection] (x : E) : ℝ :=
   ‖x - (eigenspace (T : E →ₗ[𝕜] E) lam).starProjection x‖ /
@@ -99,7 +107,7 @@ theorem rqiSeq_succ (x₀ : E) (k : ℕ) :
     T.rqiSeq x₀ (k + 1) = Ring.inverse (T - T.rayleigh (T.rqiSeq x₀ k) • 1) (T.rqiSeq x₀ k) :=
   (rfl)
 
-/-- The iterates from `0` all vanish. -/
+/-- The iterates from $`0` all vanish. -/
 @[simp]
 theorem rqiSeq_zero_left (k : ℕ) : T.rqiSeq 0 k = 0 := by
   induction k with
@@ -123,13 +131,13 @@ theorem tanToEigenspace_nonneg (x : E) : 0 ≤ T.tanToEigenspace lam x := by
 theorem tanToEigenspace_apply_zero : T.tanToEigenspace lam 0 = 0 := by
   simp [tanToEigenspace_def]
 
-/-- A vector whose projection onto the eigenspace vanishes has tangent `0`, by convention. -/
+/-- A vector whose projection onto the eigenspace vanishes has tangent $`0`, by convention. -/
 theorem tanToEigenspace_of_starProjection_eq_zero {x : E}
     (hx : (eigenspace (T : E →ₗ[𝕜] E) lam).starProjection x = 0) :
     T.tanToEigenspace lam x = 0 := by
   rw [tanToEigenspace_def, hx, norm_zero, div_zero]
 
-/-- The tangent vanishes exactly for the vectors of the eigenspace, where the angle is `0`, and
+/-- The tangent vanishes exactly for the vectors of the eigenspace, where the angle is $`0`, and
 for the vectors whose projection onto the eigenspace vanishes, by convention. -/
 theorem tanToEigenspace_eq_zero_iff {x : E} :
     T.tanToEigenspace lam x = 0 ↔
@@ -138,7 +146,7 @@ theorem tanToEigenspace_eq_zero_iff {x : E} :
   rw [tanToEigenspace_def, div_eq_zero_iff, norm_eq_zero, norm_eq_zero, sub_eq_zero, eq_comm,
     Submodule.starProjection_eq_self_iff]
 
-/-- A vector of the eigenspace makes the angle `0` with it. -/
+/-- A vector of the eigenspace makes the angle $`0` with it. -/
 theorem tanToEigenspace_of_mem_eigenspace {x : E} (hx : x ∈ eigenspace (T : E →ₗ[𝕜] E) lam) :
     T.tanToEigenspace lam x = 0 := by
   rw [tanToEigenspace_def, Submodule.starProjection_eq_self_iff.2 hx, sub_self, norm_zero,
@@ -150,7 +158,7 @@ theorem tanToEigenspace_apply_smul (x : E) {a : 𝕜} (ha : a ≠ 0) :
   rw [tanToEigenspace_def, tanToEigenspace_def, map_smul, ← smul_sub, norm_smul, norm_smul,
     mul_div_mul_left _ _ (norm_ne_zero_iff.2 ha)]
 
-/-- Multiplying the tangent back by `‖P x‖` recovers `‖x - P x‖` when `P x ≠ 0`. -/
+/-- Multiplying the tangent back by $`\|P x\|` recovers $`\|x - P x\|` when $`P x \ne 0`. -/
 theorem norm_starProjection_mul_tanToEigenspace {x : E}
     (hx : (eigenspace (T : E →ₗ[𝕜] E) lam).starProjection x ≠ 0) :
     ‖(eigenspace (T : E →ₗ[𝕜] E) lam).starProjection x‖ * T.tanToEigenspace lam x =
@@ -166,8 +174,9 @@ variable {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι 𝕜 E) (d : ι → 
   [(eigenspace (T : E →ₗ[𝕜] E) lam).HasOrthogonalProjection]
 
 include hbd in
-/-- If every eigenvalue `d i ≠ λ` lies within a negative `c` of `λ`, there is no such eigenvalue,
-so every vector lies in the eigenspace of `λ` and makes the angle `0` with it. -/
+/-- If every eigenvalue $`d(i) \ne \lambda` lies within a negative {lean}`c` of $`\lambda`, there is
+no such eigenvalue, so every vector lies in the eigenspace of $`\lambda` and makes the angle $`0`
+with it. -/
 private theorem tanToEigenspace_eq_zero_of_neg (hc : ∀ i, d i ≠ lam → ‖d i - lam‖ ≤ c)
     (hc0 : c < 0) (x : E) : T.tanToEigenspace lam x = 0 := by
   have h0 : 0 ≤ c * ‖x - (eigenspace (T : E →ₗ[𝕜] E) lam).starProjection x‖ ^ 2 :=
@@ -177,8 +186,9 @@ private theorem tanToEigenspace_eq_zero_of_neg (hc : ∀ i, d i ≠ lam → ‖d
     (nonpos_of_mul_nonneg_right h0 hc0).antisymm (sq_nonneg _)
   rw [tanToEigenspace_def, pow_eq_zero_iff two_ne_zero |>.1 hz, zero_div]
 
-/-- In the basin `2 c ‖x - P x‖² < δ ‖P x‖²` with `0 ≤ c`, the projection `P x` is nonzero and
-the tangent `t` of the angle between `x` and the eigenspace satisfies `2 c t² < δ`. -/
+/-- In the basin $`2 c \|x - P x\|^2 < \delta \|P x\|^2` with $`0 \le c`, the projection $`P x` is
+nonzero and the tangent $`t` of the angle between {lean}`x` and the eigenspace satisfies
+$`2 c t^2 < \delta`. -/
 private theorem pos_and_lt_of_basin (hc0 : 0 ≤ c) {x : E}
     (hx : 2 * c * ‖x - (eigenspace (T : E →ₗ[𝕜] E) lam).starProjection x‖ ^ 2 <
       δ * ‖(eigenspace (T : E →ₗ[𝕜] E) lam).starProjection x‖ ^ 2) :
@@ -194,10 +204,11 @@ private theorem pos_and_lt_of_basin (hc0 : 0 ≤ c) {x : E}
   linarith
 
 include hbd in
-/-- **The Rayleigh quotient error in terms of the tangent.** Let `T` have an orthonormal
-eigenbasis `(b, d)` and let every eigenvalue `d i ≠ λ` lie within `c` of `λ`. If the projection
-`P x` of `x` onto the eigenspace of `λ` is nonzero, then `‖T.rayleigh x - λ‖ ≤ c t²`, where `t` is
-the tangent of the angle between `x` and the eigenspace. -/
+/-- *The Rayleigh quotient error in terms of the tangent.* Let {lean}`T` have an orthonormal
+eigenbasis $`(b, d)` and let every eigenvalue $`d(i) \ne \lambda` lie within {lean}`c` of
+$`\lambda`. If the projection $`P x` of {lean}`x` onto the eigenspace of $`\lambda` is nonzero, then
+$`\|\operatorname{rayleigh}(T, x) - \lambda\| \le c t^2`, where $`t` is the tangent of the angle
+between {lean}`x` and the eigenspace. -/
 theorem norm_rayleigh_sub_le_mul_tanToEigenspace_sq (hc : ∀ i, d i ≠ lam → ‖d i - lam‖ ≤ c)
     {x : E} (hx : (eigenspace (T : E →ₗ[𝕜] E) lam).starProjection x ≠ 0) :
     ‖T.rayleigh x - lam‖ ≤ c * T.tanToEigenspace lam x ^ 2 := by
@@ -211,9 +222,9 @@ theorem norm_rayleigh_sub_le_mul_tanToEigenspace_sq (hc : ∀ i, d i ≠ lam →
   nlinarith [norm_nonneg (T.rayleigh x - lam), sq_nonneg (‖P x‖ * T.tanToEigenspace lam x)]
 
 include hbd in
-/-- One step of Rayleigh quotient iteration from a vector `x` in the basin
-`2 c ‖x - P x‖² < δ ‖P x‖²`: the tangent satisfies the cubic bound, and the next iterate is `0` or
-again lies in the basin. -/
+/-- One step of Rayleigh quotient iteration from a vector {lean}`x` in the basin
+$`2 c \|x - P x\|^2 < \delta \|P x\|^2`: the tangent satisfies the cubic bound, and the next iterate
+is $`0` or again lies in the basin. -/
 private theorem rqi_step (hc : ∀ i, d i ≠ lam → ‖d i - lam‖ ≤ c)
     (hδ : ∀ i, d i ≠ lam → δ ≤ ‖d i - lam‖) (hc0 : 0 ≤ c) {x : E}
     (hx : 2 * c * ‖x - (eigenspace (T : E →ₗ[𝕜] E) lam).starProjection x‖ ^ 2 <
@@ -275,7 +286,7 @@ private theorem rqi_step (hc : ∀ i, d i ≠ lam → ‖d i - lam‖ ≤ c)
     positivity
 
 include hbd in
-/-- Inside the basin, every iterate is `0` or again lies in the basin. -/
+/-- Inside the basin, every iterate is $`0` or again lies in the basin. -/
 private theorem rqiSeq_basin (hc : ∀ i, d i ≠ lam → ‖d i - lam‖ ≤ c)
     (hδ : ∀ i, d i ≠ lam → δ ≤ ‖d i - lam‖) (hc0 : 0 ≤ c) {x₀ : E}
     (h₀ : 2 * c * ‖x₀ - (eigenspace (T : E →ₗ[𝕜] E) lam).starProjection x₀‖ ^ 2 <
@@ -294,13 +305,14 @@ private theorem rqiSeq_basin (hc : ∀ i, d i ≠ lam → ‖d i - lam‖ ≤ c)
     · exact (T.rqi_step b d hbd hc hδ hc0 h).2
 
 include hbd in
-/-- **Local cubic convergence of Rayleigh quotient iteration.** Let `T` have an orthonormal
-eigenbasis `(b, d)`, let every eigenvalue `d i ≠ λ` lie within `c` of `λ` and at distance at least
-`δ` from `λ`, and let `P` be the orthogonal projection onto the eigenspace of `λ`. If
-`2 c ‖x₀ - P x₀‖² < δ ‖P x₀‖²`, then the tangents `t_k = T.tanToEigenspace lam (T.rqiSeq x₀ k)`
-of the Rayleigh quotient iterates satisfy `t_{k+1} ≤ (2 c / δ) t_k³` for every `k`
-(Arbenz, Theorem 7.14). An iterate can be `0`, when a shift equals an eigenvalue exactly; it makes
-no angle with the eigenspace, and its tangent is `0` only by convention. -/
+/-- *Local cubic convergence of Rayleigh quotient iteration.* Let {lean}`T` have an orthonormal
+eigenbasis $`(b, d)`, let every eigenvalue $`d(i) \ne \lambda` lie within {lean}`c` of $`\lambda`
+and at distance at least {lean}`δ` from $`\lambda`, and let $`P` be the orthogonal projection onto
+the eigenspace of $`\lambda`. If $`2 c \|x_0 - P x_0\|^2 < \delta \|P x_0\|^2`, then the tangents
+$`t_k` = {lean}`T.tanToEigenspace lam (T.rqiSeq x₀ k)` of the Rayleigh quotient iterates satisfy
+$`t_{k+1} \le (2 c / \delta) t_k^3` for every {lean}`k` (Arbenz, Theorem 7.14). An iterate can be
+$`0`, when a shift equals an eigenvalue exactly; it makes no angle with the eigenspace, and its
+tangent is $`0` only by convention. -/
 theorem tanToEigenspace_rqiSeq_succ_le (hc : ∀ i, d i ≠ lam → ‖d i - lam‖ ≤ c)
     (hδ : ∀ i, d i ≠ lam → δ ≤ ‖d i - lam‖) {x₀ : E}
     (h₀ : 2 * c * ‖x₀ - (eigenspace (T : E →ₗ[𝕜] E) lam).starProjection x₀‖ ^ 2 <
@@ -315,9 +327,9 @@ theorem tanToEigenspace_rqiSeq_succ_le (hc : ∀ i, d i ≠ lam → ‖d i - lam
   · exact (T.rqi_step b d hbd hc hδ hc0 h).1
 
 include hbd in
-/-- Under the hypotheses of `ContinuousLinearMap.tanToEigenspace_rqiSeq_succ_le`, the tangents of
-the Rayleigh quotient iterates decay at least geometrically, with ratio `2 c t₀² / δ < 1`:
-`t_k ≤ (2 c t₀² / δ)ᵏ t₀`. -/
+/-- Under the hypotheses of {name}`ContinuousLinearMap.tanToEigenspace_rqiSeq_succ_le`, the tangents
+of the Rayleigh quotient iterates decay at least geometrically, with ratio
+$`2 c t_0^2 / \delta < 1`: $`t_k \le (2 c t_0^2 / \delta)^k t_0`. -/
 theorem tanToEigenspace_rqiSeq_le (hc : ∀ i, d i ≠ lam → ‖d i - lam‖ ≤ c)
     (hδ : ∀ i, d i ≠ lam → δ ≤ ‖d i - lam‖) {x₀ : E}
     (h₀ : 2 * c * ‖x₀ - (eigenspace (T : E →ₗ[𝕜] E) lam).starProjection x₀‖ ^ 2 <
@@ -349,9 +361,9 @@ theorem tanToEigenspace_rqiSeq_le (hc : ∀ i, d i ≠ lam → ‖d i - lam‖ �
       _ = (2 * c * t₀ ^ 2 / δ) ^ (k + 1) * t₀ := by ring
 
 include hbd in
-/-- Under the hypotheses of `ContinuousLinearMap.tanToEigenspace_rqiSeq_succ_le`, the tangents
-`T.tanToEigenspace lam (T.rqiSeq x₀ k)` tend to `0`. An iterate can be `0`, when a shift equals
-an eigenvalue exactly; its tangent is then `0` only by convention. -/
+/-- Under the hypotheses of {name}`ContinuousLinearMap.tanToEigenspace_rqiSeq_succ_le`, the tangents
+{lean}`fun k : ℕ => T.tanToEigenspace lam (T.rqiSeq x₀ k)` tend to $`0`. An iterate can be $`0`,
+when a shift equals an eigenvalue exactly; its tangent is then $`0` only by convention. -/
 theorem tendsto_tanToEigenspace_rqiSeq (hc : ∀ i, d i ≠ lam → ‖d i - lam‖ ≤ c)
     (hδ : ∀ i, d i ≠ lam → δ ≤ ‖d i - lam‖) {x₀ : E}
     (h₀ : 2 * c * ‖x₀ - (eigenspace (T : E →ₗ[𝕜] E) lam).starProjection x₀‖ ^ 2 <

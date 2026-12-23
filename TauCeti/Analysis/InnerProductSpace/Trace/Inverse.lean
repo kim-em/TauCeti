@@ -9,6 +9,8 @@ public import TauCeti.Analysis.InnerProductSpace.Trace.Basic
 public import TauCeti.Topology.Algebra.Module.Trace
 import TauCeti.Analysis.InnerProductSpace.BilinearForm.End
 
+set_option doc.verso true
+
 /-!
 # Inverse-metric traces of bilinear forms
 
@@ -18,7 +20,7 @@ the square of the raised endomorphism is the sum of squared coefficients in any 
 
 ## References
 
-* P. Topping, *Lectures on the Ricci Flow*, LMS Lecture Note Series 325, CUP (2006), §2.3.
+* P. Topping, _Lectures on the Ricci Flow_, LMS Lecture Note Series 325, CUP (2006), §2.3.
 * [Poincaré Conjecture](https://github.com/frenzymath/PoincareConjecture).
 * [Lean evaluation submissions](https://github.com/frenzymath/lean-eval-submissions).
 -/
@@ -36,7 +38,7 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 local instance traceInverseCompleteSpace : CompleteSpace F :=
   FiniteDimensional.completeSpace ℝ F
 
-/-- If `g` is the inner product, raising one index of a bilinear form and taking
+/-- If {lean}`g` is the inner product, raising one index of a bilinear form and taking
 the endomorphism trace gives its metric trace. -/
 theorem _root_.ContinuousLinearMap.traceCLM_inverse_comp_eq_metricTrace
     (g : F →L[ℝ] F →L[ℝ] ℝ) (hg : ∀ v w, g v w = inner ℝ v w)

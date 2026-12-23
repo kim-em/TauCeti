@@ -11,50 +11,65 @@ public import Mathlib.Analysis.InnerProductSpace.Orthonormal
 public import Mathlib.Analysis.Normed.Operator.Compact.Basic
 public import Mathlib.LinearAlgebra.Dimension.LinearMap
 import Mathlib.Analysis.RCLike.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rank-one operators
 
-The operators `rankOne 𝕜 u u` and `rankOne 𝕜 v v` are equal exactly when `u = c • v` for some
-scalar `c` with `‖c‖ = 1`.
+The operators $`\operatorname{rankOne}_{\mathbb{k}}(u, u)` and
+$`\operatorname{rankOne}_{\mathbb{k}}(v, v)` are equal exactly when $`u = c \cdot v` for some scalar
+$`c` with $`\|c\| = 1`.
 
-`rankOneDivNormSq 𝕜 y x` is the native rank-one operator `v ↦ ⟪x,v⟫ • y`, divided by `‖x‖²`.
-It sends a nonzero `x` to `y` and is zero when `x = 0`. Its exact operator norm is `‖y‖ / ‖x‖`,
-using total division also at zero.
+$`\operatorname{rankOneDivNormSq}_{\mathbb{k}}(y, x)` is the native rank-one operator
+$`v \mapsto \langle x, v\rangle \cdot y`, divided by $`\|x\|^2`. It sends a nonzero $`x` to $`y` and
+is zero when $`x = 0`. Its exact operator norm is $`\|y\| / \|x\|`, using total division also at
+zero.
 
-In particular, for a bounded real-linear map `C`, the `𝕜`-linear operator
-`rankOneDivNormSq 𝕜 (C x) x` agrees with `C` on `x` and has norm at most `‖C‖`. At `x = 0`,
-linearity gives `C x = 0`, so the agreement holds without excluding the zero set. This is the
-pointwise coefficient reduction used in vector similarity principles. It follows the replacement
-of a real-linear coefficient by a complex-linear one along the solution in Step 2 of the proof
-of McDuff–Salamon's Theorem 2.3.5.
+In particular, for a bounded real-linear map $`C`, the $`\mathbb{k}`-linear operator
+$`\operatorname{rankOneDivNormSq}_{\mathbb{k}}(C(x), x)` agrees with $`C` on $`x` and has norm at
+most $`\|C\|`. At $`x = 0`, linearity gives $`C(x) = 0`, so the agreement holds without excluding
+the zero set. This is the pointwise coefficient reduction used in vector similarity principles. It
+follows the replacement of a real-linear coefficient by a complex-linear one along the solution in
+Step 2 of the proof of McDuff–Salamon's Theorem 2.3.5.
 
-Sandwiching any continuous linear map `T` with `T x ≠ 0` between `rankOneDivNormSq 𝕜 u (T x)` and
-`rankOne 𝕜 x v` recovers `rankOne 𝕜 u v` (`TauCeti.rankOneDivNormSq_comp_comp_rankOne`,
-`TauCeti.rankOneDivNormSq_mul_mul_rankOne`). Both `rankOne` and `rankOneDivNormSq`
-are compact operators (`InnerProductSpace.isCompactOperator_rankOne`,
-`TauCeti.isCompactOperator_rankOneDivNormSq`). A rank-one operator has rank at most one
-(`ContinuousLinearMap.rank_smulRight_le`, `InnerProductSpace.rank_rankOne_le`), so a sum of
-`n` of them has rank at most `n` (`InnerProductSpace.rank_sum_rankOne_le`). For orthonormal
-families `(eᵢ)` and `(fᵢ)` the finite partial isometries `Σ_{i ∈ s} eᵢ ⊗ fᵢ*` are contractions
-(`Orthonormal.norm_sum_rankOne_le_one`), and an operator `T = Σᵢ cᵢ fᵢ ⊗ eᵢ*` sends `eₖ` to `cₖ fₖ`
-(`Orthonormal.apply_eq_of_hasSum_smul_rankOne`).
+Sandwiching any continuous linear map $`T` with $`T x \ne 0` between
+$`\operatorname{rankOneDivNormSq}_{\mathbb{k}}(u, T(x))` and
+$`\operatorname{rankOne}_{\mathbb{k}}(x, v)` recovers $`\operatorname{rankOne}_{\mathbb{k}}(u, v)`
+({forward}`TauCeti.rankOneDivNormSq_comp_comp_rankOne`,
+{forward}`TauCeti.rankOneDivNormSq_mul_mul_rankOne`). Both
+{forward (full := Continuous.rankOne)}`rankOne` and
+{forward (full := TauCeti.rankOneDivNormSq)}`rankOneDivNormSq` are compact operators
+({forward}`InnerProductSpace.isCompactOperator_rankOne`,
+{forward}`TauCeti.isCompactOperator_rankOneDivNormSq`). A rank-one operator has rank at most one
+({forward}`ContinuousLinearMap.rank_smulRight_le`, {forward}`InnerProductSpace.rank_rankOne_le`), so
+a sum of $`n` of them has rank at most $`n` ({forward}`InnerProductSpace.rank_sum_rankOne_le`). For
+orthonormal families $`(e_i)` and $`(f_i)` the finite partial isometries
+$`\Sigma_{i \in s} e_i \otimes f_i^*` are contractions
+({forward}`Orthonormal.norm_sum_rankOne_le_one`), and an operator
+$`T = \Sigma_i c_i f_i \otimes e_i^*` sends $`e_k` to $`c_k f_k`
+({forward}`Orthonormal.apply_eq_of_hasSum_smul_rankOne`).
 
-For orthogonal `x` and `y`, the symmetrized operator `ξ ↦ ⟪y, ξ⟫ x + ⟪x, ξ⟫ y` has operator norm
-`‖x‖ ‖y‖` (`InnerProductSpace.norm_rankOne_add_rankOne_of_inner_eq_zero`); this is the norm of the
+For orthogonal $`x` and $`y`, the symmetrized operator
+$`\xi \mapsto \langle y, \xi\rangle x + \langle x, \xi\rangle y` has operator norm $`\|x\| \|y\|`
+({forward}`InnerProductSpace.norm_rankOne_add_rankOne_of_inner_eq_zero`); this is the norm of the
 derivative of the projection onto a moving line.
 
-Over the reals, the symmetric operator `u ↦ ⟪a, u⟫ b + ⟪b, u⟫ a` sends a nonzero `a` to a vector
-pairing positively with a nonzero `b` (`TauCeti.inner_rankOne_add_rankOne_apply_pos`). This
-is the symmetric operator used to build metric variations pairing positively with a given vector.
+Over the reals, the symmetric operator $`u \mapsto \langle a, u\rangle b + \langle b, u\rangle a`
+sends a nonzero $`a` to a vector pairing positively with a nonzero $`b`
+({forward}`TauCeti.inner_rankOne_add_rankOne_apply_pos`). This is the symmetric operator used to
+build metric variations pairing positively with a given vector.
 
-A finite sum `∑ⱼ rankOne 𝕜 (f j) (g j)`, the operator `u ↦ ∑ⱼ ⟪gⱼ, u⟫ fⱼ`, has norm at most
-`∑ⱼ ‖fⱼ‖ ‖gⱼ‖` (`TauCeti.norm_sum_rankOne_le`), takes values in the span of the `fⱼ`
-(`TauCeti.range_sum_rankOne_le`) and so has finite rank (`TauCeti.hasFiniteRange_sum_rankOne`).
+A finite sum $`\sum_j \operatorname{rankOne}_{\mathbb{k}}(f(j), g(j))`, the operator
+$`u \mapsto \sum_j \langle g_j, u\rangle f_j`, has norm at most $`\sum_j \|f_j\| \|g_j\|`
+({forward}`TauCeti.norm_sum_rankOne_le`), takes values in the span of the $`f_j`
+({forward}`TauCeti.range_sum_rankOne_le`) and so has finite rank
+({forward}`TauCeti.hasFiniteRange_sum_rankOne`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem 2.3.5, proof, Step 2 (coefficient reduction).
 -/
 
@@ -96,8 +111,8 @@ open InnerProductSpace
 variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- The rank-one operator `rankOne 𝕜 (f a) (g a)` depends continuously on `a` when `f` and `g`
-do. -/
+/-- The rank-one operator {lean}`fun a ↦ InnerProductSpace.rankOne 𝕜 (f a) (g a)` depends
+continuously on $`a` when {lean}`f` and {lean}`g` do. -/
 @[fun_prop]
 theorem rankOne {α : Type*} [TopologicalSpace α] {f : α → F} {g : α → E}
     (hf : Continuous f) (hg : Continuous g) :
@@ -158,7 +173,7 @@ end TauCeti
 
 namespace ContinuousLinearMap
 
-/-- The rank-one operator `z ↦ f z • y` has rank at most one. -/
+/-- The rank-one operator $`z \mapsto f z \cdot y` has rank at most one. -/
 theorem rank_smulRight_le {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
     [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
     [SeminormedAddCommGroup F] [NormedSpace 𝕜 F] (f : StrongDual 𝕜 E) (y : F) :
@@ -182,14 +197,15 @@ theorem isCompactOperator_rankOne {𝕜 E F : Type*} [RCLike 𝕜]
   exact (isCompactOperator_of_locallyCompactSpace_rng
     (ContinuousLinearMap.toSpanSingleton 𝕜 x)).comp_clm _
 
-/-- A rank-one operator `x ⊗ y*` has rank at most one. -/
+/-- A rank-one operator $`x \otimes y^*` has rank at most one. -/
 theorem rank_rankOne_le {𝕜 E F : Type*} [RCLike 𝕜]
     [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
     [SeminormedAddCommGroup F] [InnerProductSpace 𝕜 F] (x : E) (y : F) :
     (rankOne 𝕜 x y).rank ≤ 1 :=
   (innerSL 𝕜 y).rank_smulRight_le x
 
-/-- A finite sum `Σ_{i ∈ s} xᵢ ⊗ yᵢ*` of rank-one operators has rank at most `|s|`. -/
+/-- A finite sum $`\Sigma_{i \in s} x_i \otimes y_i^*` of rank-one operators has rank at most
+$`|s|`. -/
 theorem rank_sum_rankOne_le {𝕜 E F ι : Type*} [RCLike 𝕜]
     [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
     [SeminormedAddCommGroup F] [InnerProductSpace 𝕜 F] (s : Finset ι) (x : ι → E) (y : ι → F) :
@@ -206,8 +222,9 @@ namespace Orthonormal
 open InnerProductSpace
 open scoped InnerProductSpace
 
-/-- **Partial isometries from orthonormal families are contractions.** For orthonormal families
-`(eᵢ)` and `(fᵢ)` and a finite set `s`, `‖Σ_{i ∈ s} eᵢ ⊗ fᵢ*‖ ≤ 1`, by Bessel's inequality. -/
+/-- *Partial isometries from orthonormal families are contractions.* For orthonormal families
+$`(e_i)` and $`(f_i)` and a finite set {lean}`s`,
+$`\left\|\sum_{i \in s} e_i \otimes f_i^*\right\| \le 1`, by Bessel's inequality. -/
 theorem norm_sum_rankOne_le_one {𝕜 E F ι : Type*} [RCLike 𝕜]
     [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E]
     [SeminormedAddCommGroup F] [InnerProductSpace 𝕜 F] {e : ι → F} {f : ι → E}
@@ -222,7 +239,8 @@ theorem norm_sum_rankOne_le_one {𝕜 E F ι : Type*} [RCLike 𝕜]
   exact (pow_le_pow_iff_left₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1
     (hsq ▸ hf.sum_inner_products_le x)
 
-/-- If `T = Σᵢ cᵢ fᵢ ⊗ eᵢ*` for an orthonormal family `(eᵢ)`, then `T eₖ = cₖ fₖ`. -/
+/-- If $`T = \Sigma_i c_i f_i \otimes e_i^*` for an orthonormal family $`(e_i)`, then
+$`T e_k = c_k f_k`. -/
 theorem apply_eq_of_hasSum_smul_rankOne {𝕜 E F ι : Type*} [RCLike 𝕜]
     [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E]
     [NormedAddCommGroup F] [NormedSpace 𝕜 F] {e : ι → E} (he : Orthonormal 𝕜 e)
@@ -241,8 +259,9 @@ end Orthonormal
 namespace InnerProductSpace
 
 open scoped InnerProductSpace in
-/-- For orthogonal vectors `x` and `y`, the symmetrized rank-one operator
-`ξ ↦ ⟪y, ξ⟫ x + ⟪x, ξ⟫ y` has operator norm `‖x‖ ‖y‖`, the norm of each of its two terms. -/
+/-- For orthogonal vectors {lean}`x` and {lean}`y`, the symmetrized rank-one operator
+$`\xi \mapsto \langle y, \xi\rangle x + \langle x, \xi\rangle y` has operator norm $`\|x\| \|y\|`,
+the norm of each of its two terms. -/
 theorem norm_rankOne_add_rankOne_of_inner_eq_zero {𝕜 E : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] {x y : E} (h : ⟪x, y⟫_𝕜 = 0) :
     ‖rankOne 𝕜 x y + rankOne 𝕜 y x‖ = ‖x‖ * ‖y‖ := by
@@ -278,8 +297,9 @@ theorem norm_rankOne_add_rankOne_of_inner_eq_zero {𝕜 E : Type*} [RCLike 𝕜]
     exact le_of_mul_le_mul_right (by linear_combination hle) (norm_pos_iff.2 hy)
 
 open scoped InnerProductSpace in
-/-- For `a ⊥ v`, the symmetrized rank-one operator divided by `‖v‖²`,
-`ξ ↦ ‖v‖⁻² (⟪v, ξ⟫ a + ⟪a, ξ⟫ v)`, has operator norm `‖a‖ / ‖v‖`. -/
+/-- For $`a \bot v`, the symmetrized rank-one operator divided by $`\|v\|^2`,
+$`\xi \mapsto \|v\|^{-2} (\langle v, \xi\rangle a + \langle a, \xi\rangle v)`, has operator norm
+$`\|a\| / \|v\|`. -/
 theorem norm_inv_norm_sq_smul_rankOne_add_rankOne {𝕜 E : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] {a v : E} (h : ⟪a, v⟫_𝕜 = 0) :
     ‖((‖v‖ : 𝕜) ^ 2)⁻¹ • (rankOne 𝕜 a v + rankOne 𝕜 v a)‖ = ‖a‖ / ‖v‖ := by
@@ -298,7 +318,7 @@ open InnerProductSpace
 variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- Every normalized rank-one operator `TauCeti.rankOneDivNormSq 𝕜 y x` is compact. -/
+/-- Every normalized rank-one operator {lean}`TauCeti.rankOneDivNormSq 𝕜 y x` is compact. -/
 theorem isCompactOperator_rankOneDivNormSq (y : F) (x : E) :
     IsCompactOperator (rankOneDivNormSq 𝕜 y x) := by
   rw [rankOneDivNormSq_def]
@@ -315,7 +335,7 @@ variable {𝕜 𝕜' E F : Type*} [RCLike 𝕜] [NontriviallyNormedField 𝕜']
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [NormedSpace 𝕜' E] [NormedSpace 𝕜' F]
 
 /-- Normalizing the output of a linear map over an independent scalar field preserves its action,
-including at zero. The resulting operator is linear over `𝕜`. -/
+including at zero. The resulting operator is linear over {lean}`𝕜`. -/
 @[simp]
 theorem rankOneDivNormSq_apply_map (C : E →L[𝕜'] F) (x : E) :
     rankOneDivNormSq 𝕜 (C x) x x = C x := by
@@ -335,9 +355,9 @@ namespace TauCeti
 
 open InnerProductSpace
 
-/-- Sandwiching a continuous linear map `T` with `T x ≠ 0` between
-`rankOneDivNormSq 𝕜 u (T x)` and `InnerProductSpace.rankOne 𝕜 x v` produces
-`InnerProductSpace.rankOne 𝕜 u v`. -/
+/-- Sandwiching a continuous linear map {lean}`T` with {lean}`T x ≠ 0` between
+{lean}`rankOneDivNormSq 𝕜 u (T x)` and {lean}`InnerProductSpace.rankOne 𝕜 x v` produces
+{lean}`InnerProductSpace.rankOne 𝕜 u v`. -/
 theorem rankOneDivNormSq_comp_comp_rankOne {𝕜 E₁ E₂ E₃ E₄ : Type*} [RCLike 𝕜]
     [SeminormedAddCommGroup E₁] [InnerProductSpace 𝕜 E₁]
     [SeminormedAddCommGroup E₂] [NormedSpace 𝕜 E₂]
@@ -349,8 +369,8 @@ theorem rankOneDivNormSq_comp_comp_rankOne {𝕜 E₁ E₂ E₃ E₄ : Type*} [R
   ext w
   simp [map_smul, rankOneDivNormSq_apply_self u hx]
 
-/-- Multiplication form of `rankOneDivNormSq_comp_comp_rankOne` for endomorphisms of an inner
-product space `H`. -/
+/-- Multiplication form of {name}`rankOneDivNormSq_comp_comp_rankOne` for endomorphisms of an inner
+product space {lean}`H`. -/
 theorem rankOneDivNormSq_mul_mul_rankOne {𝕜 H : Type*} [RCLike 𝕜]
     [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
     {T : H →L[𝕜] H} {x : H} (hx : T x ≠ 0) (u v : H) :
@@ -363,8 +383,9 @@ open scoped RealInnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The symmetric operator `u ↦ ⟪a, u⟫ b + ⟪b, u⟫ a` carries `a` to a vector pairing positively
-with `b`, for nonzero `a` and `b`: the pairing is `‖a‖² ‖b‖² + ⟪a, b⟫²`. -/
+/-- The symmetric operator $`u \mapsto \langle a, u\rangle b + \langle b, u\rangle a` carries
+{lean}`a` to a vector pairing positively with {lean}`b`, for nonzero {lean}`a` and {lean}`b`: the
+pairing is $`\|a\|^2 \|b\|^2 + \langle a, b\rangle^2`. -/
 theorem inner_rankOne_add_rankOne_apply_pos {a b : E} (ha : a ≠ 0) (hb : b ≠ 0) :
     0 < ⟪(rankOne ℝ b a + rankOne ℝ a b) a, b⟫ := by
   simp only [add_apply, rankOne_apply, inner_add_left, real_inner_smul_left,
@@ -381,12 +402,14 @@ open InnerProductSpace
 variable {𝕜 E F ι : Type*} [RCLike 𝕜] [Fintype ι]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [InnerProductSpace 𝕜 F]
 
-/-- The operator `u ↦ ∑ⱼ ⟪gⱼ, u⟫ fⱼ` has norm at most `∑ⱼ ‖fⱼ‖ ‖gⱼ‖`. -/
+/-- The operator $`u \mapsto \sum_j \langle g_j, u\rangle f_j` has norm at most
+$`\sum_j \|f_j\| \|g_j\|`. -/
 theorem norm_sum_rankOne_le (f : ι → E) (g : ι → F) :
     ‖∑ j, rankOne 𝕜 (f j) (g j)‖ ≤ ∑ j, ‖f j‖ * ‖g j‖ :=
   (norm_sum_le _ _).trans_eq (by simp)
 
-/-- The operator `u ↦ ∑ⱼ ⟪gⱼ, u⟫ fⱼ` takes values in the span of the `fⱼ`. -/
+/-- The operator $`u \mapsto \sum_j \langle g_j, u\rangle f_j` takes values in the span of the
+$`f_j`. -/
 theorem range_sum_rankOne_le (f : ι → E) (g : ι → F) :
     LinearMap.range ((∑ j, rankOne 𝕜 (f j) (g j) : F →L[𝕜] E) : F →ₗ[𝕜] E) ≤
       Submodule.span 𝕜 (Set.range f) := by
@@ -394,7 +417,7 @@ theorem range_sum_rankOne_le (f : ι → E) (g : ι → F) :
   simpa using Submodule.sum_mem _ fun j _ ↦
     Submodule.smul_mem _ (inner 𝕜 (g j) u) (Submodule.subset_span (Set.mem_range_self j))
 
-/-- The operator `u ↦ ∑ⱼ ⟪gⱼ, u⟫ fⱼ` has finite rank. -/
+/-- The operator $`u \mapsto \sum_j \langle g_j, u\rangle f_j` has finite rank. -/
 theorem hasFiniteRange_sum_rankOne (f : ι → E) (g : ι → F) :
     LinearMap.HasFiniteRange ((∑ j, rankOne 𝕜 (f j) (g j) : F →L[𝕜] E) : F →ₗ[𝕜] E) :=
   (Submodule.fg_span (Set.finite_range f)).of_le (range_sum_rankOne_le f g)

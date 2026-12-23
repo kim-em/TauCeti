@@ -11,49 +11,53 @@ public import Mathlib.Topology.MetricSpace.Holder
 public import Mathlib.Topology.MetricSpace.HolderNorm
 import TauCeti.Topology.MetricSpace.Holder
 import TauCeti.Analysis.Normed.Module.Multilinear.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The norm of a multilinear map on an orthonormal basis
 
-A continuous multilinear map `M` on finite-dimensional inner product spaces is determined by its
-values on tuples of vectors of orthonormal bases `b j`, and its operator norm is controlled by
-them: `‖M‖ ≤ ∑_r ‖M (fun j => b j (r j))‖`, the sum running over all tuples `r` of basis indices
-(`ContinuousMultilinearMap.opNorm_le_sum_norm_apply_orthonormalBasis`). This is the case of the
-bound `ContinuousMultilinearMap.opNorm_le_prod_mul_sum_norm_apply_basis` for arbitrary bases in
-which the coordinate isomorphisms have norm at most one. For a second derivative, this bounds the
-norm of the Hessian by the sum of the absolute values of its matrix entries.
-The linear case, `‖L‖ ≤ ∑ i, ‖L (b i)‖`, is
-`ContinuousLinearMap.opNorm_le_sum_norm_apply_orthonormalBasis`; for a first derivative it bounds
-the norm of the gradient by the sum of the absolute values of the partial derivatives. If `G` also
-has an orthonormal basis `c`, then `‖L‖ ≤ ∑ i, ∑ j, ‖⟪c j, L (b i)⟫‖`, the sum of the norms of the
-matrix entries (`ContinuousLinearMap.opNorm_le_sum_sum_norm_inner_orthonormalBasis`). The square
-form `‖L‖² ≤ ∑ i, ‖L (b i)‖²` of the linear case
-(`ContinuousLinearMap.opNorm_sq_le_sum_norm_apply_sq_orthonormalBasis`) bounds the squared operator
-norm by the sum of the squared norms of the values on the basis (the squared Hilbert–Schmidt norm
-when `G` is an inner product space), and hence the norm of a matrix by its columns in square mean,
-`‖L‖² ≤ (card ι) ∑ i, ‖L (b i)‖²`
-(`ContinuousLinearMap.opNorm_sq_le_card_mul_sum_norm_apply_sq_orthonormalBasis`). For a bilinear
-map `B`, the square form in each slot bounds `‖B v w‖` by `‖v‖ ‖w‖` times the Hilbert–Schmidt norm
-`(∑ i, ∑ j, ‖B (b i) (b' j)‖²)^(1/2)`
-(`LinearMap.norm_apply_apply_le_mul_mul_sqrt_sum_sum_sq_orthonormalBasis`), and on a vector of an
-orthonormal basis a continuous bilinear map is bounded by its norm
-(`ContinuousLinearMap.norm_apply_orthonormalBasis_apply_le`).
-In the last slot alone: a multilinear map `M` that reads its last argument through the orthogonal
-projection onto a subspace `K` is bounded by the sum of the norms of the maps it induces with the
-vectors of an orthonormal basis of `K` in that slot
-(`ContinuousMultilinearMap.opNorm_le_sum_of_apply_snoc_orthonormalBasis`).
+A continuous multilinear map $`M` on finite-dimensional inner product spaces is determined by its
+values on tuples of vectors of orthonormal bases $`b(j)`, and its operator norm is controlled by
+them: $`\|M\| \le \sum_r \|M(j \mapsto b(j)(r(j)))\|`, the sum running over all tuples $`r` of basis
+indices ({forward}`ContinuousMultilinearMap.opNorm_le_sum_norm_apply_orthonormalBasis`). This is the
+case of the bound {name}`ContinuousMultilinearMap.opNorm_le_prod_mul_sum_norm_apply_basis` for
+arbitrary bases in which the coordinate isomorphisms have norm at most one. For a second derivative,
+this bounds the norm of the Hessian by the sum of the absolute values of its matrix entries. The
+linear case, $`\|L\| \le \sum_i \|L(b(i))\|`, is
+{forward}`ContinuousLinearMap.opNorm_le_sum_norm_apply_orthonormalBasis`; for a first derivative it
+bounds the norm of the gradient by the sum of the absolute values of the partial derivatives. If
+$`G` also has an orthonormal basis $`c`, then
+$`\|L\| \le \sum_i \sum_j \|\langle c(j), L(b(i)) \rangle\|`, the sum of the norms of the matrix
+entries ({forward}`ContinuousLinearMap.opNorm_le_sum_sum_norm_inner_orthonormalBasis`). The square
+form $`\|L\|^2 \le \sum_i \|L(b(i))\|^2` of the linear case
+({forward}`ContinuousLinearMap.opNorm_sq_le_sum_norm_apply_sq_orthonormalBasis`) bounds the squared
+operator norm by the sum of the squared norms of the values on the basis (the squared
+Hilbert–Schmidt norm when $`G` is an inner product space), and hence the norm of a matrix by its
+columns in square mean, $`\|L\|^2 \le (\operatorname{card} \iota) \sum_i \|L(b(i))\|^2`
+({forward}`ContinuousLinearMap.opNorm_sq_le_card_mul_sum_norm_apply_sq_orthonormalBasis`). For a
+bilinear map $`B`, the square form in each slot bounds $`\|B v w\|` by $`\|v\| \|w\|` times the
+Hilbert–Schmidt norm $`\left(\sum_i \sum_j \|B(b(i), b'(j))\|^2\right)^{1/2}`
+({forward}`LinearMap.norm_apply_apply_le_mul_mul_sqrt_sum_sum_sq_orthonormalBasis`), and on a vector
+of an orthonormal basis a continuous bilinear map is bounded by its norm
+({forward}`ContinuousLinearMap.norm_apply_orthonormalBasis_apply_le`). In the last slot alone: a
+multilinear map $`M` that reads its last argument through the orthogonal projection onto a subspace
+$`K` is bounded by the sum of the norms of the maps it induces with the vectors of an orthonormal
+basis of $`K` in that slot
+({forward}`ContinuousMultilinearMap.opNorm_le_sum_of_apply_snoc_orthonormalBasis`).
 
-Conversely, the value of a multilinear map on a tuple of vectors of orthonormal bases is bounded
-by its operator norm (`ContinuousMultilinearMap.norm_apply_orthonormalBasis_le_opNorm`). For a
-bilinear map `H` on a space with an orthonormal basis indexed by `ι`, an entry bound
-`‖H ![b i, b j]‖ ≤ B` gives `‖H‖ ≤ (card ι)² B`
-(`ContinuousMultilinearMap.opNorm_le_card_sq_mul_of_norm_apply_le`).
-A family of multilinear maps which is Hölder on a set has values on each such tuple which are
-Hölder there with the same constant (`HolderOnWith.apply_orthonormalBasis`), so their Hölder
-seminorms are at most that of the family (`eHolderNorm_apply_orthonormalBasis_le`), and conversely a
-family whose values on the tuples `w` are Hölder with constants `C w` is Hölder with constant
-`∑ w, C w` (`HolderOnWith.of_apply_orthonormalBasis`). For bilinear maps these are the bounds
-relating a Hessian to its matrix entries.
+Conversely, the value of a multilinear map on a tuple of vectors of orthonormal bases is bounded by
+its operator norm ({forward}`ContinuousMultilinearMap.norm_apply_orthonormalBasis_le_opNorm`). For a
+bilinear map $`H` on a space with an orthonormal basis indexed by $`\iota`, an entry bound
+$`\|H(b(i), b(j))\| \le B` gives $`\|H\| \le (\operatorname{card} \iota)^2 B`
+({forward}`ContinuousMultilinearMap.opNorm_le_card_sq_mul_of_norm_apply_le`). A family of
+multilinear maps which is Hölder on a set has values on each such tuple which are Hölder there with
+the same constant ({forward}`HolderOnWith.apply_orthonormalBasis`), so their Hölder seminorms are at
+most that of the family ({forward}`eHolderNorm_apply_orthonormalBasis_le`), and conversely a family
+whose values on the tuples $`w` are Hölder with constants $`C(w)` is Hölder with constant
+$`\sum_w C(w)` ({forward}`HolderOnWith.of_apply_orthonormalBasis`). For bilinear maps these are the
+bounds relating a Hessian to its matrix entries.
 -/
 
 public section
@@ -122,7 +126,7 @@ theorem opNorm_sq_le_sum_norm_apply_sq_orthonormalBasis (L : E →L[𝕜] G)
 /-- The squared operator norm of a continuous linear map on an inner product space is at most the
 number of vectors of an orthonormal basis times the sum of the squared norms of its values on
 them. It is a weakening of
-`ContinuousLinearMap.opNorm_sq_le_sum_norm_apply_sq_orthonormalBasis`. -/
+{name}`ContinuousLinearMap.opNorm_sq_le_sum_norm_apply_sq_orthonormalBasis`. -/
 theorem opNorm_sq_le_card_mul_sum_norm_apply_sq_orthonormalBasis (L : E →L[𝕜] G)
     (b : OrthonormalBasis ι 𝕜 E) : ‖L‖ ^ 2 ≤ Fintype.card ι * ∑ i, ‖L (b i)‖ ^ 2 := by
   refine (L.opNorm_sq_le_sum_norm_apply_sq_orthonormalBasis b).trans ?_
@@ -132,7 +136,7 @@ theorem opNorm_sq_le_card_mul_sum_norm_apply_sq_orthonormalBasis (L : E →L[�
       (by exact_mod_cast Fintype.card_pos)
 
 /-- On a vector of an orthonormal basis, a bilinear map is bounded by its norm:
-`‖L (b i) w‖ ≤ ‖L‖ ‖w‖`. -/
+$`\|L (b i) w\| \le \|L\| \|w\|`. -/
 theorem norm_apply_orthonormalBasis_apply_le {G' : Type*} [SeminormedAddCommGroup G']
     [NormedSpace 𝕜 G'] (L : E →L[𝕜] G →L[𝕜] G') (b : OrthonormalBasis ι 𝕜 E) (i : ι) (w : G) :
     ‖L (b i) w‖ ≤ ‖L‖ * ‖w‖ := by
@@ -146,9 +150,10 @@ variable {𝕜 E E' G ι κ : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [Inner
   [NormedAddCommGroup E'] [InnerProductSpace 𝕜 E'] [SeminormedAddCommGroup G] [NormedSpace 𝕜 G]
   [Fintype ι] [Fintype κ]
 
-/-- **The Hilbert–Schmidt bound for a bilinear map.** For orthonormal bases `b` and `b'`, the value
-of a bilinear map `B` at `(v, w)` is at most `‖v‖ ‖w‖` times the Hilbert–Schmidt norm
-`(∑ i, ∑ j, ‖B (b i) (b' j)‖²)^(1/2)` of `B` in these bases. -/
+/-- *The Hilbert–Schmidt bound for a bilinear map.* For orthonormal bases {lean}`b` and {lean}`b'`,
+the value of a bilinear map {lean}`B` at $`(v, w)` is at most $`\|v\| \|w\|` times the
+Hilbert–Schmidt norm $`\left(\sum_i \sum_j \|B(b(i), b'(j))\|^2\right)^{1/2}` of {lean}`B` in these
+bases. -/
 theorem norm_apply_apply_le_mul_mul_sqrt_sum_sum_sq_orthonormalBasis
     (B : E →ₗ[𝕜] E' →ₗ[𝕜] G) (b : OrthonormalBasis ι 𝕜 E) (b' : OrthonormalBasis κ 𝕜 E')
     (v : E) (w : E') :
@@ -202,20 +207,21 @@ theorem opNorm_le_sum_norm_apply_orthonormalBasis
   refine (pi_norm_le_iff_of_nonneg (norm_nonneg x)).2 fun i => ?_
   simpa using (PiLp.norm_apply_le ((b j).repr x) i).trans_eq ((b j).repr.norm_map x)
 
-/-- Conversely to `ContinuousMultilinearMap.opNorm_le_sum_norm_apply_orthonormalBasis`, the value
-of a continuous multilinear map on a tuple of vectors of orthonormal bases, one for each argument,
-has norm at most the operator norm. -/
+/-- Conversely to {name}`ContinuousMultilinearMap.opNorm_le_sum_norm_apply_orthonormalBasis`, the
+value of a continuous multilinear map on a tuple of vectors of orthonormal bases, one for each
+argument, has norm at most the operator norm. -/
 theorem norm_apply_orthonormalBasis_le_opNorm (M : ContinuousMultilinearMap 𝕜 E G)
     (b : ∀ j, OrthonormalBasis (ι j) 𝕜 (E j)) (r : ∀ j, ι j) :
     ‖M fun j => b j (r j)‖ ≤ ‖M‖ := by
   simpa [(b _).orthonormal.1] using M.le_opNorm fun j => b j (r j)
 
-/-- A continuous multilinear map `M` that reads its last argument through the orthogonal
-projection onto a subspace `K`, `M m = M (init m, P_K (m last))`, is bounded by the maps `N i` it
-induces with the vectors of an orthonormal basis `b` of `K` in the last slot: if
-`M (p, b i) = N i p` for all `i` and `p`, then `‖M‖ ≤ ∑ i, ‖N i‖`. This extends
-`ContinuousLinearMap.opNorm_le_sum_norm_apply_orthonormalBasis` to the last slot of a multilinear
-map. -/
+/-- A continuous multilinear map {lean}`M` that reads its last argument through the orthogonal
+projection onto a subspace {lean}`K`,
+$`M(m) = M(\operatorname{init}(m), P_K(m(\operatorname{last})))`, is bounded by the maps $`N(i)` it
+induces with the vectors of an orthonormal basis {lean}`b` of {lean}`K` in the last slot: if
+$`M(p, b(i)) = N(i)(p)` for all $`i` and $`p`, then {lean}`‖M‖ ≤ ∑ i, ‖N i‖`. This extends
+{name}`ContinuousLinearMap.opNorm_le_sum_norm_apply_orthonormalBasis` to the last slot of a
+multilinear map. -/
 theorem opNorm_le_sum_of_apply_snoc_orthonormalBasis {F ι : Type*} [NormedAddCommGroup F]
     [InnerProductSpace 𝕜 F] [Fintype ι] {n : ℕ}
     (M : ContinuousMultilinearMap 𝕜 (fun _ : Fin (n + 1) ↦ F) G) (K : Submodule 𝕜 F)
@@ -276,9 +282,10 @@ theorem eHolderNorm_apply_orthonormalBasis_le (b : ∀ j, OrthonormalBasis (ι j
   exact (holderOnWith_univ.1
     ((holderOnWith_univ.2 hC).apply_orthonormalBasis b w)).eHolderNorm_le
 
-/-- A family of continuous multilinear maps whose values on each tuple `w` of vectors of
-orthonormal bases, one for each argument, are Hölder on a set with constant `C w` is Hölder there
-with constant `∑ w, C w`. This is the converse of `HolderOnWith.apply_orthonormalBasis`. -/
+/-- A family of continuous multilinear maps whose values on each tuple $`w` of vectors of
+orthonormal bases, one for each argument, are Hölder on a set with constant $`C(w)` is Hölder there
+with constant {lean}`∑ w, C w`. This is the converse of {name}`HolderOnWith.apply_orthonormalBasis`.
+-/
 theorem HolderOnWith.of_apply_orthonormalBasis [DecidableEq κ]
     (b : ∀ j, OrthonormalBasis (ι j) 𝕜 (E j)) {C : (∀ j, ι j) → NNReal}
     (h : ∀ w, HolderOnWith (C w) r (fun x => H x fun j => b j (w j)) s) :
@@ -304,8 +311,8 @@ variable {𝕜 E G ι : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProduc
 
 namespace ContinuousMultilinearMap
 
-/-- A bilinear map whose entries `H ![b i, b j]` on an orthonormal basis `b` are bounded by `B`
-has operator norm at most `(card ι)² B`. -/
+/-- A bilinear map whose entries $`H(b(i), b(j))` on an orthonormal basis {lean}`b` are bounded by
+{lean}`B` has operator norm at most $`(\operatorname{card} \iota)^2 B`. -/
 theorem opNorm_le_card_sq_mul_of_norm_apply_le
     (H : ContinuousMultilinearMap 𝕜 (fun _ : Fin 2 => E) G) (b : OrthonormalBasis ι 𝕜 E) {B : ℝ}
     (hB : ∀ i j, ‖H ![b i, b j]‖ ≤ B) : ‖H‖ ≤ (Fintype.card ι : ℝ) ^ 2 * B := by

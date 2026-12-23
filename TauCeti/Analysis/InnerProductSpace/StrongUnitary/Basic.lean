@@ -14,53 +14,69 @@ import TauCeti.Analysis.InnerProductSpace.Continuous
 import TauCeti.Analysis.InnerProductSpace.Gram.Rigidity
 import TauCeti.Analysis.Normed.Operator.Dense
 import TauCeti.Topology.Separation.Hausdorff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unitary group in the strong operator topology
 
-For a complete real or complex inner product space `H` over `𝕜`, `TauCeti.StrongUnitary 𝕜 H` is a
-type synonym of `unitary (H →L[𝕜] H)` equipped with the strong operator topology, defined as the
-topology induced via `ContinuousLinearMap.toPointwiseConvergenceCLM` from `H →Lₚₜ[𝕜] H`. Keeping a
-separate type leaves Mathlib's operator-norm topology on `unitary (H →L[𝕜] H)` intact (the norm
-topology is strictly finer whenever `H` is infinite-dimensional).
+For a complete real or complex inner product space $`H` over $`\Bbbk`,
+$`\operatorname{StrongUnitary}(\Bbbk, H)` ({forward}`TauCeti.StrongUnitary`) is a
+type synonym of $`\operatorname{unitary}(H \to_{L[\Bbbk]} H)` equipped with the strong operator
+topology, defined as the topology induced via {name}`ContinuousLinearMap.toPointwiseConvergenceCLM`
+from $`H \to_{L_{\mathrm{pt}}[\Bbbk]} H` ({name}`PointwiseConvergenceCLM`). Keeping a
+separate type leaves Mathlib's operator-norm topology on
+$`\operatorname{unitary}(H \to_{L[\Bbbk]} H)` intact (the norm topology is strictly finer whenever
+$`H` is infinite-dimensional).
 
 On unitary operators, the squared-norm identity
-`‖u ξ - v ξ‖ ^ 2 = 2 * ‖ξ‖ ^ 2 - 2 * RCLike.re ⟪u ξ, v ξ⟫_𝕜`
+$`\|u \xi - v \xi\|^2 = 2 \|\xi\|^2 - 2 \operatorname{Re} \langle u \xi, v \xi \rangle_{\Bbbk}`
 implies that the strong and weak operator topologies coincide: a filter converges strongly in
-`StrongUnitary 𝕜 H` if and only if all matrix coefficients `⟪ξ, u η⟫_𝕜` converge. Joint continuity
-of evaluation `(u, ξ) ↦ u ξ` makes multiplication jointly continuous, and continuity of the adjoint
-in `H →WOT[𝕜] H` makes inversion continuous; thus `StrongUnitary 𝕜 H` is a Hausdorff topological
-group whose action on `H` is jointly continuous.
+$`\operatorname{StrongUnitary}(\Bbbk, H)` if and only if all matrix coefficients
+$`\langle \xi, u \eta \rangle_{\Bbbk}` converge. Joint continuity of evaluation
+$`(u, \xi) \mapsto u \xi` makes multiplication jointly continuous, and continuity of the adjoint
+in $`H \to_{\mathrm{WOT}[\Bbbk]} H` ({name}`ContinuousLinearMapWOT`) makes inversion continuous;
+thus $`\operatorname{StrongUnitary}(\Bbbk, H)` is a Hausdorff topological group whose action on $`H`
+is jointly continuous.
 
-When `H` is separable with dense sequence `d : ℕ → H`, the strong* evaluation map
-`u ↦ (fun n => u (d n), fun n => u⁻¹ (d n))` embeds `StrongUnitary 𝕜 H` as the closed subset of
-`(ℕ → H) × (ℕ → H)` cut out by isometricity on `d` and the adjoint relation
-`⟪u (d m), d n⟫_𝕜 = ⟪d m, u⁻¹ (d n)⟫_𝕜`, making `StrongUnitary 𝕜 H` a `PolishSpace`.
+When $`H` is separable with dense sequence $`d : \mathbb{N} \to H`, the strong\* evaluation map
+$`u \mapsto \bigl((u(d_n))_n, (u^{-1}(d_n))_n\bigr)` embeds
+$`\operatorname{StrongUnitary}(\Bbbk, H)` as the closed subset of
+$`(\mathbb{N} \to H) \times (\mathbb{N} \to H)` cut out by isometricity on $`d` and the adjoint
+relation
+$`\langle u(d_m), d_n \rangle_{\Bbbk} = \langle d_m, u^{-1}(d_n) \rangle_{\Bbbk}`, making
+$`\operatorname{StrongUnitary}(\Bbbk, H)` a {name}`PolishSpace`.
 
 ## Main definitions and results
 
-* `TauCeti.StrongUnitary 𝕜 H`: unitary operators on `H` with the strong operator topology, carrying
-  `Group`, `IsTopologicalGroup`, `T2Space`, `LinearIsometryClass`, `ContinuousEval`, scalar actions
-  of `unitary 𝕜` and (for `𝕜 = ℂ`) `Circle`, and `[SeparableSpace H] → PolishSpace`.
-* `TauCeti.StrongUnitary.scalarHom`: the scalar unitaries `z • 1`, `z ∈ Circle`, as a group
-  morphism `Circle →* StrongUnitary ℂ H` with closed, normal (indeed central) range.
-* `TauCeti.StrongUnitary.tendsto_iff_forall_inner_tendsto` and
-  `TauCeti.StrongUnitary.isEmbedding_toWOT`: strong and weak operator topologies agree on unitaries.
-* `TauCeti.StrongUnitary.tendsto_iff_forall_tendsto_of_dense`: strong convergence of unitaries is
-  tested on any dense subset of `H`.
-* `TauCeti.StrongUnitary.continuous_iff_forall_continuous_inner_of_dense_span`: continuity into
-  `StrongUnitary 𝕜 H` is tested on matrix coefficients `⟪ζ, f x η⟫_𝕜` with `ζ` in a set whose span
-  is dense.
-* `TauCeti.StrongUnitary.unitaryEquivStrongUnitary` and
-  `TauCeti.StrongUnitary.circleEquivStrongUnitary`: topological group isomorphisms identifying the
-  one-dimensional strong unitary group `StrongUnitary 𝕜 𝕜` with `unitary 𝕜` and `StrongUnitary ℂ ℂ`
-  with `Circle`.
+* {forward}`TauCeti.StrongUnitary`: unitary operators on $`H` with the strong operator topology,
+  carrying {name}`Group`, {name}`IsTopologicalGroup`, {name}`T2Space`, {name}`LinearIsometryClass`,
+  {name}`ContinuousEval`, scalar actions of $`\operatorname{unitary}(\Bbbk)` and (for
+  $`\Bbbk = \mathbb{C}`) {name}`Circle`, and, when $`H` is
+  {name (full := TopologicalSpace.SeparableSpace)}`SeparableSpace`, {name}`PolishSpace`.
+* {forward}`TauCeti.StrongUnitary.scalarHom`: the scalar unitaries $`z \cdot 1`,
+  $`z \in` {name}`Circle`, as a group morphism from {name}`Circle` to
+  $`\operatorname{StrongUnitary}(\mathbb{C}, H)` with closed, normal (indeed central) range.
+* {forward}`TauCeti.StrongUnitary.tendsto_iff_forall_inner_tendsto` and
+  {forward}`TauCeti.StrongUnitary.isEmbedding_toWOT`: strong and weak operator topologies agree on
+  unitaries.
+* {forward}`TauCeti.StrongUnitary.tendsto_iff_forall_tendsto_of_dense`: strong convergence of
+  unitaries is tested on any dense subset of $`H`.
+* {forward}`TauCeti.StrongUnitary.continuous_iff_forall_continuous_inner_of_dense_span`:
+  continuity into $`\operatorname{StrongUnitary}(\Bbbk, H)` is tested on matrix coefficients
+  $`\langle \zeta, f(x) \eta \rangle_{\Bbbk}` with $`\zeta` in a set whose span is dense.
+* {forward}`TauCeti.StrongUnitary.unitaryEquivStrongUnitary` and
+  {forward}`TauCeti.StrongUnitary.circleEquivStrongUnitary`: topological group isomorphisms
+  identifying the one-dimensional strong unitary group $`\operatorname{StrongUnitary}(\Bbbk, \Bbbk)`
+  with $`\operatorname{unitary}(\Bbbk)` and {forward_lean (ns := TauCeti)}`StrongUnitary ℂ ℂ` with
+  {name}`Circle`.
 
 ## References
 
-* D. P. Williams, *Crossed Products of C*-Algebras*, Mathematical Surveys and Monographs 134, AMS,
+* D. P. Williams, _Crossed Products of C\*-Algebras_, Mathematical Surveys and Monographs 134, AMS,
   2007, Lemmas D.37 and D.42.
-* A. S. Kechris, *Classical Descriptive Set Theory*, Graduate Texts in Mathematics 156, Springer,
+* A. S. Kechris, _Classical Descriptive Set Theory_, Graduate Texts in Mathematics 156, Springer,
   1995, §9.B(6).
 -/
 
@@ -71,17 +87,17 @@ open scoped InnerProductSpace ComplexConjugate
 
 namespace TauCeti
 
-/-- The unitary group `U(H)_s` of a complete real or complex inner product space `H`, equipped with
-the strong operator topology (the topology of pointwise convergence induced via
-`ContinuousLinearMap.toPointwiseConvergenceCLM`).
+/-- The unitary group $`U(H)_s` of a complete real or complex inner product space {lean}`H`,
+equipped with the strong operator topology (the topology of pointwise convergence induced via
+{name}`ContinuousLinearMap.toPointwiseConvergenceCLM`).
 
-This is a type synonym of `unitary (H →L[𝕜] H)`, leaving the operator-norm topology on
-`unitary (H →L[𝕜] H)` unchanged. -/
+This is a type synonym of {lean}`unitary (H →L[𝕜] H)`, leaving the operator-norm topology on
+{lean}`unitary (H →L[𝕜] H)` unchanged. -/
 structure StrongUnitary (𝕜 H : Type*) [RCLike 𝕜] [NormedAddCommGroup H]
     [InnerProductSpace 𝕜 H] [CompleteSpace H] where
   /-- Equip a unitary operator with the strong operator topology. -/
   ofUnitary ::
-  /-- The underlying element of `unitary (H →L[𝕜] H)`. -/
+  /-- The underlying element of {lean}`unitary (H →L[𝕜] H)`. -/
   toUnitary : unitary (H →L[𝕜] H)
 
 namespace StrongUnitary
@@ -101,7 +117,7 @@ theorem ofUnitary_toUnitary (u : StrongUnitary 𝕜 H) : ofUnitary u.toUnitary =
 theorem toUnitary_ofUnitary (u : unitary (H →L[𝕜] H)) : (ofUnitary u).toUnitary = u :=
   (rfl)
 
-/-! ### Group and operator structure -/
+/-! # Group and operator structure -/
 
 instance : One (StrongUnitary 𝕜 H) := ⟨⟨1⟩⟩
 instance : Mul (StrongUnitary 𝕜 H) := ⟨fun u v => ⟨u.toUnitary * v.toUnitary⟩⟩
@@ -139,7 +155,7 @@ instance : Inhabited (StrongUnitary 𝕜 H) := ⟨1⟩
 @[simp] theorem ofUnitary_zpow (u : unitary (H →L[𝕜] H)) (n : ℤ) :
     ofUnitary (u ^ n) = ofUnitary u ^ n := (rfl)
 
-/-- Multiplicative isomorphism between `StrongUnitary 𝕜 H` and `unitary (H →L[𝕜] H)`. -/
+/-- Multiplicative isomorphism between {lean}`StrongUnitary 𝕜 H` and {lean}`unitary (H →L[𝕜] H)`. -/
 def mulEquivUnitary : StrongUnitary 𝕜 H ≃* unitary (H →L[𝕜] H) where
   toFun := toUnitary
   invFun := ofUnitary
@@ -156,12 +172,12 @@ theorem mulEquivUnitary_symm_apply (u : unitary (H →L[𝕜] H)) :
     mulEquivUnitary.symm u = ofUnitary u :=
   (rfl)
 
-/-- Multiplicative isomorphism between `StrongUnitary 𝕜 H` and the group `H ≃ₗᵢ[𝕜] H` of linear
-isometric equivalences of `H`. -/
+/-- Multiplicative isomorphism between {lean}`StrongUnitary 𝕜 H` and the group {lean}`H ≃ₗᵢ[𝕜] H` of
+linear isometric equivalences of {lean}`H`. -/
 def linearIsometryEquiv : StrongUnitary 𝕜 H ≃* (H ≃ₗᵢ[𝕜] H) :=
   mulEquivUnitary.trans Unitary.linearIsometryEquiv
 
-/-- The underlying continuous linear operator of `u : StrongUnitary 𝕜 H`. -/
+/-- The underlying continuous linear operator of {lean}`u : StrongUnitary 𝕜 H`. -/
 def toCLM (u : StrongUnitary 𝕜 H) : H →L[𝕜] H :=
   (u.toUnitary : H →L[𝕜] H)
 
@@ -207,7 +223,7 @@ theorem toCLM_pow (u : StrongUnitary 𝕜 H) (n : ℕ) : (u ^ n).toCLM = u.toCLM
   | zero => simp
   | succ n ih => rw [pow_succ, pow_succ, toCLM_mul, ih]
 
-/-- Evaluation into `H →L[𝕜] H` as a monoid homomorphism on `StrongUnitary 𝕜 H`. -/
+/-- Evaluation into {lean}`H →L[𝕜] H` as a monoid homomorphism on {lean}`StrongUnitary 𝕜 H`. -/
 def toCLMMonoidHom : StrongUnitary 𝕜 H →* (H →L[𝕜] H) where
   toFun := toCLM
   map_one' := toCLM_one
@@ -237,11 +253,12 @@ theorem linearIsometryEquiv_symm_apply (e : H ≃ₗᵢ[𝕜] H) (ξ : H) :
     linearIsometryEquiv.symm e ξ = e ξ := by
   rw [← toCLM_apply, toCLM_linearIsometryEquiv_symm, LinearIsometryEquiv.coe_coe'']
 
-/-- The star of `u.toCLM` in `H →L[𝕜] H` is `u⁻¹.toCLM`. -/
+/-- The star of {lean}`u.toCLM` in {lean}`H →L[𝕜] H` is {lean}`u⁻¹.toCLM`. -/
 theorem star_toCLM (u : StrongUnitary 𝕜 H) : star u.toCLM = u⁻¹.toCLM := by
   rw [← coe_toUnitary, ← coe_toUnitary, toUnitary_inv, ← Unitary.star_eq_inv, Unitary.coe_star]
 
-/-- The underlying continuous linear map of `u⁻¹` is the Hilbert-space adjoint of `u.toCLM`. -/
+/-- The underlying continuous linear map of $`u^{-1}` is the Hilbert-space adjoint of
+{lean}`u.toCLM`. -/
 theorem toCLM_inv (u : StrongUnitary 𝕜 H) :
     u⁻¹.toCLM = ContinuousLinearMap.adjoint u.toCLM := by
   rw [← ContinuousLinearMap.star_eq_adjoint, star_toCLM]
@@ -257,7 +274,7 @@ theorem inv_apply_self (u : StrongUnitary 𝕜 H) (ξ : H) : u⁻¹ (u ξ) = ξ 
 theorem apply_inv_self (u : StrongUnitary 𝕜 H) (ξ : H) : u (u⁻¹ ξ) = ξ := by
   rw [← mul_apply, mul_inv_cancel, one_apply]
 
-/-- Every unitary operator has operator norm at most `1`. -/
+/-- Every unitary operator has operator norm at most $`1`. -/
 theorem norm_toCLM_le_one (u : StrongUnitary 𝕜 H) : ‖u.toCLM‖ ≤ 1 :=
   u.toCLM.opNorm_le_bound zero_le_one fun ξ => by
     rw [one_mul, toCLM_apply, SemilinearIsometryClass.norm_map]
@@ -278,7 +295,7 @@ theorem inner_map_right (u : StrongUnitary 𝕜 H) (ξ η : H) : ⟪ξ, u η⟫_
   rw [← u.inner_map_map (u⁻¹ ξ) η, u.apply_inv_self]
 
 /-- The squared-norm identity on unitaries:
-`‖u ξ - v ξ‖ ^ 2 = 2 * ‖ξ‖ ^ 2 - 2 * RCLike.re ⟪u ξ, v ξ⟫_𝕜`. -/
+{lean}`‖u ξ - v ξ‖ ^ 2 = 2 * ‖ξ‖ ^ 2 - 2 * RCLike.re ⟪u ξ, v ξ⟫_𝕜`. -/
 theorem norm_sub_sq (u v : StrongUnitary 𝕜 H) (ξ : H) :
     ‖u ξ - v ξ‖ ^ 2 = 2 * ‖ξ‖ ^ 2 - 2 * RCLike.re ⟪u ξ, v ξ⟫_𝕜 := by
   rw [_root_.norm_sub_sq (𝕜 := 𝕜), SemilinearIsometryClass.norm_map,
@@ -289,10 +306,10 @@ instance [Subsingleton H] : Unique (StrongUnitary 𝕜 H) where
   default := 1
   uniq _ := ext fun _ => Subsingleton.elim _ _
 
-/-! ### Strong operator topology and agreement with WOT -/
+/-! # Strong operator topology and agreement with WOT -/
 
-/-- Inclusion of `StrongUnitary 𝕜 H` into `H →Lₚₜ[𝕜] H` (continuous linear maps with the topology
-of pointwise convergence). -/
+/-- Inclusion of {lean}`StrongUnitary 𝕜 H` into {lean}`H →Lₚₜ[𝕜] H` (continuous linear maps with the
+topology of pointwise convergence). -/
 def toPointwiseConvergenceCLM (u : StrongUnitary 𝕜 H) : H →Lₚₜ[𝕜] H :=
   ContinuousLinearMap.toPointwiseConvergenceCLM 𝕜 (RingHom.id 𝕜) H H u.toCLM
 
@@ -305,8 +322,8 @@ theorem toPointwiseConvergenceCLM_injective :
     Function.Injective (toPointwiseConvergenceCLM (𝕜 := 𝕜) (H := H)) :=
   fun _ _ h => ext fun ξ => congrArg (fun f : H →Lₚₜ[𝕜] H => f ξ) h
 
-/-- `StrongUnitary 𝕜 H` carries the strong operator topology, induced via
-`toPointwiseConvergenceCLM` from `H →Lₚₜ[𝕜] H`. -/
+/-- {lean}`StrongUnitary 𝕜 H` carries the strong operator topology, induced via
+{name}`toPointwiseConvergenceCLM` from {lean}`H →Lₚₜ[𝕜] H`. -/
 instance : TopologicalSpace (StrongUnitary 𝕜 H) :=
   TopologicalSpace.induced toPointwiseConvergenceCLM inferInstance
 
@@ -323,15 +340,15 @@ theorem continuous_toPointwiseConvergenceCLM :
     Continuous (toPointwiseConvergenceCLM (𝕜 := 𝕜) (H := H)) :=
   isInducing_toPointwiseConvergenceCLM.continuous
 
-/-- The identity map from `unitary (H →L[𝕜] H)` (operator-norm topology) to `StrongUnitary 𝕜 H`
-(strong operator topology) is continuous. -/
+/-- The identity map from {lean}`unitary (H →L[𝕜] H)` (operator-norm topology) to
+{lean}`StrongUnitary 𝕜 H` (strong operator topology) is continuous. -/
 @[continuity, fun_prop]
 theorem continuous_ofUnitary : Continuous (ofUnitary (𝕜 := 𝕜) (H := H)) :=
   isInducing_toPointwiseConvergenceCLM.continuous_iff.2 <|
     (ContinuousLinearMap.toPointwiseConvergenceCLM 𝕜 (RingHom.id 𝕜) H H).continuous.comp
       continuous_subtypeVal
 
-/-- Forgetting to `H → H` with the product topology is a topological embedding: the strong
+/-- Forgetting to $`H \to H` with the product topology is a topological embedding: the strong
 operator topology is the topology of pointwise convergence. -/
 theorem isEmbedding_coe : IsEmbedding fun u : StrongUnitary 𝕜 H => ⇑u := by
   have h : (fun u : StrongUnitary 𝕜 H => ⇑u) = (⇑) ∘ toPointwiseConvergenceCLM :=
@@ -343,7 +360,7 @@ theorem isEmbedding_coe : IsEmbedding fun u : StrongUnitary 𝕜 H => ⇑u := by
 instance : T2Space (StrongUnitary 𝕜 H) :=
   isEmbedding_toPointwiseConvergenceCLM.t2Space
 
-/-- Convergence in `StrongUnitary 𝕜 H` is pointwise convergence on every vector `ξ : H`. -/
+/-- Convergence in {lean}`StrongUnitary 𝕜 H` is pointwise convergence on every vector $`\xi : H`. -/
 theorem tendsto_iff_forall_tendsto {α : Type*} {l : Filter α} {f : α → StrongUnitary 𝕜 H}
     {u : StrongUnitary 𝕜 H} :
     Tendsto f l (𝓝 u) ↔ ∀ ξ, Tendsto (fun a => f a ξ) l (𝓝 (u ξ)) := by
@@ -351,7 +368,8 @@ theorem tendsto_iff_forall_tendsto {α : Type*} {l : Filter α} {f : α → Stro
     PointwiseConvergenceCLM.tendsto_iff_forall_tendsto, Function.comp_apply,
     toPointwiseConvergenceCLM_apply]
 
-/-- Continuity of a map into `StrongUnitary 𝕜 H` is continuity of every orbit `x ↦ f x ξ`. -/
+/-- Continuity of a map into {lean}`StrongUnitary 𝕜 H` is continuity of every orbit
+$`x \mapsto f x \xi`. -/
 theorem continuous_iff_forall_continuous {X : Type*} [TopologicalSpace X]
     {f : X → StrongUnitary 𝕜 H} :
     Continuous f ↔ ∀ ξ, Continuous fun x => f x ξ := by
@@ -361,15 +379,15 @@ theorem continuous_iff_forall_continuous {X : Type*} [TopologicalSpace X]
 instance : ContinuousEvalConst (StrongUnitary 𝕜 H) H H where
   continuous_eval_const ξ := continuous_iff_forall_continuous.1 continuous_id ξ
 
-/-- Evaluation `(u, ξ) ↦ u ξ` is jointly continuous on `StrongUnitary 𝕜 H × H`. -/
+/-- Evaluation $`(u, \xi) \mapsto u \xi` is jointly continuous on {lean}`StrongUnitary 𝕜 H × H`. -/
 instance : ContinuousEval (StrongUnitary 𝕜 H) H H where
   continuous_eval :=
     continuous_prod_of_continuous_lipschitzWith' _ 1
       (fun u => SemilinearIsometryClass.lipschitzWith u)
       fun ξ => continuous_eval_const ξ
 
-/-- Strong convergence in `StrongUnitary 𝕜 H` is determined by pointwise convergence along any dense
-family in `H`. -/
+/-- Strong convergence in {lean}`StrongUnitary 𝕜 H` is determined by pointwise convergence along any
+dense family in {lean}`H`. -/
 theorem tendsto_iff_forall_tendsto_of_dense {ι α : Type*} {d : ι → H} (hd : DenseRange d)
     {l : Filter α} {f : α → StrongUnitary 𝕜 H} {u : StrongUnitary 𝕜 H} :
     Tendsto f l (𝓝 u) ↔ ∀ i, Tendsto (fun a => f a (d i)) l (𝓝 (u (d i))) :=
@@ -379,17 +397,18 @@ theorem tendsto_iff_forall_tendsto_of_dense {ι α : Type*} {d : ι → H} (hd :
         (Eventually.of_forall fun a => (f a).norm_toCLM_le_one)
         (by rintro _ ⟨i, rfl⟩; exact h i) ξ⟩
 
-/-- Continuity into `StrongUnitary 𝕜 H` is determined by continuity of orbits along any dense
-family in `H`. -/
+/-- Continuity into {lean}`StrongUnitary 𝕜 H` is determined by continuity of orbits along any dense
+family in {lean}`H`. -/
 theorem continuous_iff_forall_continuous_of_dense {ι X : Type*} [TopologicalSpace X] {d : ι → H}
     (hd : DenseRange d) {f : X → StrongUnitary 𝕜 H} :
     Continuous f ↔ ∀ i, Continuous fun x => f x (d i) := by
   simp_rw [continuous_iff_continuousAt, ContinuousAt, tendsto_iff_forall_tendsto_of_dense hd]
   exact forall_comm
 
-/-- **Strong and weak operator topologies agree on unitaries** (Williams, Lemma D.42): a filter
-tends to `u` in `StrongUnitary 𝕜 H` if and only if every matrix coefficient `⟪ξ, f a η⟫_𝕜` tends
-to `⟪ξ, u η⟫_𝕜`. -/
+/-- *Strong and weak operator topologies agree on unitaries* (Williams, Lemma D.42): a filter tends
+to {lean}`u` in {lean}`StrongUnitary 𝕜 H` if and only if every matrix coefficient
+{lean}`fun (ξ η : H) a => ⟪ξ, f a η⟫_𝕜` tends to
+{lean}`fun (u : StrongUnitary 𝕜 H) (ξ η : H) => ⟪ξ, u η⟫_𝕜`. -/
 theorem tendsto_iff_forall_inner_tendsto {α : Type*} {l : Filter α} {f : α → StrongUnitary 𝕜 H}
     {u : StrongUnitary 𝕜 H} :
     Tendsto f l (𝓝 u) ↔ ∀ ξ η, Tendsto (fun a => ⟪ξ, f a η⟫_𝕜) l (𝓝 ⟪ξ, u η⟫_𝕜) :=
@@ -399,21 +418,23 @@ theorem tendsto_iff_forall_inner_tendsto {α : Type*} {l : Filter α} {f : α �
         (Eventually.of_forall fun a => by simp only [SemilinearIsometryClass.norm_map])
         (h (u η) η)⟩
 
-/-- Continuity into `StrongUnitary 𝕜 H` is equivalent to continuity of all matrix coefficients
-`x ↦ ⟪ξ, f x η⟫_𝕜`. -/
+/-- Continuity into {lean}`StrongUnitary 𝕜 H` is equivalent to continuity of all matrix coefficients
+{lean}`fun (ξ η : H) x ↦ ⟪ξ, f x η⟫_𝕜`. -/
 theorem continuous_iff_forall_continuous_inner {X : Type*} [TopologicalSpace X]
     {f : X → StrongUnitary 𝕜 H} :
     Continuous f ↔ ∀ ξ η, Continuous fun x => ⟪ξ, f x η⟫_𝕜 := by
   simp_rw [continuous_iff_continuousAt, ContinuousAt, tendsto_iff_forall_inner_tendsto]
   exact ⟨fun h ξ η x => h x ξ η, fun h x ξ η => h ξ η x⟩
 
-/-- The matrix coefficients `⟪ξ, u η⟫_𝕜` are continuous on the strong unitary group. -/
+/-- The matrix coefficients {lean}`fun (u : StrongUnitary 𝕜 H) (ξ η : H) => ⟪ξ, u η⟫_𝕜` are
+continuous on the strong unitary group. -/
 @[fun_prop]
 theorem continuous_inner_apply (ξ η : H) : Continuous fun u : StrongUnitary 𝕜 H => ⟪ξ, u η⟫_𝕜 :=
   continuous_iff_forall_continuous_inner.1 continuous_id ξ η
 
-/-- Continuity into `StrongUnitary 𝕜 H` is equivalent to continuity of the matrix coefficients
-`x ↦ ⟪ζ, f x η⟫_𝕜` for `ζ` in any set `S` whose span is dense in `H`. -/
+/-- Continuity into {lean}`StrongUnitary 𝕜 H` is equivalent to continuity of the matrix coefficients
+{lean}`fun (ζ η : H) x ↦ ⟪ζ, f x η⟫_𝕜` for $`\zeta` in any set {lean}`S` whose span is dense in
+{lean}`H`. -/
 theorem continuous_iff_forall_continuous_inner_of_dense_span {X : Type*} [TopologicalSpace X]
     {S : Set H} (hS : Dense (Submodule.span 𝕜 S : Set H)) {f : X → StrongUnitary 𝕜 H} :
     Continuous f ↔ ∀ ζ ∈ S, ∀ η, Continuous fun x => ⟪ζ, f x η⟫_𝕜 := by
@@ -425,7 +446,7 @@ theorem continuous_iff_forall_continuous_inner_of_dense_span {X : Type*} [Topolo
   rw [innerSLFlip_apply_apply, mul_comm, ← SemilinearIsometryClass.norm_map (f x) η]
   exact norm_inner_le_norm ζ (f x η)
 
-/-- Inclusion of `StrongUnitary 𝕜 H` into `H →WOT[𝕜] H` (the weak operator topology). -/
+/-- Inclusion of {lean}`StrongUnitary 𝕜 H` into {lean}`H →WOT[𝕜] H` (the weak operator topology). -/
 def toWOT (u : StrongUnitary 𝕜 H) : H →WOT[𝕜] H :=
   ContinuousLinearMapWOT.ofCLM u.toCLM
 
@@ -445,8 +466,8 @@ theorem toWOT_inv (u : StrongUnitary 𝕜 H) : u⁻¹.toWOT = star u.toWOT :=
   ContinuousLinearMapWOT.ext_iff.2 fun ξ => by
     rw [ContinuousLinearMapWOT.star_apply, toCLM_toWOT, star_toCLM, toWOT_apply, toCLM_apply]
 
-/-- Inclusion into `H →WOT[𝕜] H` is a topological embedding: the strong and weak operator
-topologies coincide on `StrongUnitary 𝕜 H`. -/
+/-- Inclusion into {lean}`H →WOT[𝕜] H` is a topological embedding: the strong and weak operator
+topologies coincide on {lean}`StrongUnitary 𝕜 H`. -/
 theorem isEmbedding_toWOT : IsEmbedding (toWOT (𝕜 := 𝕜) (H := H)) := by
   refine ⟨isInducing_iff_nhds.2 fun u => le_antisymm ?_ ?_,
     fun _ _ h => toCLM_injective (congrArg ContinuousLinearMapWOT.toCLM h)⟩
@@ -459,12 +480,12 @@ theorem isEmbedding_toWOT : IsEmbedding (toWOT (𝕜 := 𝕜) (H := H)) := by
         (tendsto_iff_comap.2 le_rfl)) η ξ
     rwa [Tendsto, map_id] at hlim
 
-/-- Inclusion of `StrongUnitary 𝕜 H` into `H →WOT[𝕜] H` is continuous. -/
+/-- Inclusion of {lean}`StrongUnitary 𝕜 H` into {lean}`H →WOT[𝕜] H` is continuous. -/
 @[continuity, fun_prop]
 theorem continuous_toWOT : Continuous (toWOT (𝕜 := 𝕜) (H := H)) :=
   isEmbedding_toWOT.continuous
 
-/-! ### Topological group and scalar actions -/
+/-! # Topological group and scalar actions -/
 
 instance : ContinuousMul (StrongUnitary 𝕜 H) where
   continuous_mul := continuous_iff_forall_continuous.2 fun ξ => by
@@ -474,7 +495,7 @@ instance : ContinuousInv (StrongUnitary 𝕜 H) where
   continuous_inv := isEmbedding_toWOT.continuous_iff.2 <| by
     simpa only [Function.comp_def, toWOT_inv] using continuous_star.comp continuous_toWOT
 
-/-- `StrongUnitary 𝕜 H` is a topological group under composition (Williams, Lemma D.42). -/
+/-- {lean}`StrongUnitary 𝕜 H` is a topological group under composition (Williams, Lemma D.42). -/
 instance : IsTopologicalGroup (StrongUnitary 𝕜 H) := {}
 
 /-- The pointwise adjoint of a strongly continuous family of unitary operators is strongly
@@ -489,11 +510,12 @@ theorem continuous_adjoint_apply_of_mem_unitary {X : Type*} [TopologicalSpace X]
   simpa only [Function.comp_apply, ← toCLM_apply, toCLM_inv, u, toCLM_ofUnitary] using
     continuous_iff_forall_continuous.1 (continuous_inv.comp hu) v
 
-/-- Scalar multiplication of `StrongUnitary 𝕜 H` by `unitary 𝕜`. -/
+/-- Scalar multiplication of {lean}`StrongUnitary 𝕜 H` by {lean}`unitary 𝕜`. -/
 instance : SMul (unitary 𝕜) (StrongUnitary 𝕜 H) :=
   ⟨fun α u => ofUnitary (α • u.toUnitary)⟩
 
-/-- Scalar action of `unitary 𝕜` on `StrongUnitary 𝕜 H` by scalar multiplication of operators. -/
+/-- Scalar action of {lean}`unitary 𝕜` on {lean}`StrongUnitary 𝕜 H` by scalar multiplication of
+operators. -/
 instance : MulAction (unitary 𝕜) (StrongUnitary 𝕜 H) :=
   toUnitary_injective.mulAction toUnitary fun _ _ => rfl
 
@@ -528,7 +550,8 @@ section CircleAction
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- Scalar action of `Circle` on the complex strong unitary group `StrongUnitary ℂ H`. -/
+/-- Scalar action of {name}`Circle` on the complex strong unitary group {lean}`StrongUnitary ℂ H`.
+-/
 instance : MulAction Circle (StrongUnitary ℂ H) :=
   MulAction.compHom (StrongUnitary ℂ H) circleEquivUnitary.toMonoidHom
 
@@ -556,10 +579,10 @@ instance : ContinuousSMul Circle (StrongUnitary ℂ H) :=
   MulAction.continuousSMul_compHom (f := circleEquivUnitary.toMonoidHom)
     circleEquivUnitary.continuous
 
-/-! ### The scalar circle -/
+/-! # The scalar circle -/
 
-/-- The scalar unitaries `z • 1`, for `z` in the circle `𝕋`, as a group morphism into the strong
-unitary group. -/
+/-- The scalar unitaries $`z \cdot 1`, for $`z` in the circle $`\mathbb{T}`, as a group morphism
+into the strong unitary group. -/
 def scalarHom : Circle →* StrongUnitary ℂ H :=
   MonoidHom.smulOneHom
 
@@ -592,12 +615,12 @@ instance normal_range_scalarHom : (scalarHom (H := H)).range.Normal :=
 
 end CircleAction
 
-/-! ### One-dimensional identifications -/
+/-! # One-dimensional identifications -/
 
 section OneDim
 
-/-- Topological group isomorphism `unitary 𝕜 ≃ₜ* StrongUnitary 𝕜 𝕜` sending `α` to `α • 1`, with
-inverse `u ↦ u 1`. -/
+/-- Topological group isomorphism {lean}`unitary 𝕜 ≃ₜ* StrongUnitary 𝕜 𝕜` sending $`\alpha` to
+$`\alpha \cdot 1`, with inverse $`u \mapsto u 1`. -/
 def unitaryEquivStrongUnitary (𝕜 : Type*) [RCLike 𝕜] :
     unitary 𝕜 ≃ₜ* StrongUnitary 𝕜 𝕜 where
   toFun α := α • 1
@@ -624,8 +647,8 @@ theorem coe_unitaryEquivStrongUnitary_symm {𝕜 : Type*} [RCLike 𝕜] (u : Str
     ((unitaryEquivStrongUnitary 𝕜).symm u : 𝕜) = u 1 :=
   (rfl)
 
-/-- For the one-dimensional complex Hilbert space `ℂ`, `StrongUnitary ℂ ℂ` is topologically
-isomorphic as a group to `Circle`. -/
+/-- For the one-dimensional complex Hilbert space $`\mathbb{C}`, {lean}`StrongUnitary ℂ ℂ` is
+topologically isomorphic as a group to {name}`Circle`. -/
 def circleEquivStrongUnitary : Circle ≃ₜ* StrongUnitary ℂ ℂ :=
   circleEquivUnitary.trans (unitaryEquivStrongUnitary ℂ)
 
@@ -641,14 +664,15 @@ theorem coe_circleEquivStrongUnitary_symm (u : StrongUnitary ℂ ℂ) :
 
 end OneDim
 
-/-! ### Polish structure for separable `H` -/
+/-! # Polish structure for separable $`H` -/
 
 section Polish
 
 variable {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [CompleteSpace H]
 
-/-- Auxiliary construction of an element of `StrongUnitary 𝕜 H` from two linear isometries
-`U, V : H →ₗᵢ[𝕜] H` satisfying the adjoint identity `⟪U ξ, η⟫_𝕜 = ⟪ξ, V η⟫_𝕜`. -/
+/-- Auxiliary construction of an element of {lean}`StrongUnitary 𝕜 H` from two linear isometries
+{lean}`U` and {lean}`V` of type {lean}`H →ₗᵢ[𝕜] H` satisfying the adjoint identity
+{lean}`∀ ξ η, ⟪U ξ, η⟫_𝕜 = ⟪ξ, V η⟫_𝕜`. -/
 private def ofAdjointPair (U V : H →ₗᵢ[𝕜] H) (hadj : ∀ ξ η, ⟪U ξ, η⟫_𝕜 = ⟪ξ, V η⟫_𝕜) :
     { u : StrongUnitary 𝕜 H // (∀ ξ, u ξ = U ξ) ∧ ∀ ξ, u⁻¹ ξ = V ξ } := by
   let e : H ≃ₗᵢ[𝕜] H :=
@@ -667,8 +691,8 @@ private def ofAdjointPair (U V : H →ₗᵢ[𝕜] H) (hadj : ∀ ξ η, ⟪U ξ
       ← LinearIsometryEquiv.coe_symm_toLinearEquiv]
     simp [e]
 
-/-- Strong* evaluation `u ↦ (fun n => u (d n), fun n => u⁻¹ (d n))` along a dense sequence
-`d : ℕ → H` is a topological embedding into `(ℕ → H) × (ℕ → H)`. -/
+/-- Strong\* evaluation {lean}`fun u : StrongUnitary 𝕜 H => (fun n => u (d n), fun n => u⁻¹ (d n))`
+along a dense sequence {lean}`d` is a topological embedding into {lean}`(ℕ → H) × (ℕ → H)`. -/
 private theorem isEmbedding_strongStarEval_of_dense {d : ℕ → H} (hd : DenseRange d) :
     IsEmbedding (fun u : StrongUnitary 𝕜 H => (fun n => u (d n), fun n => u⁻¹ (d n))) := by
   let Φ : StrongUnitary 𝕜 H → (ℕ → H) × (ℕ → H) :=
@@ -686,8 +710,8 @@ private theorem isEmbedding_strongStarEval_of_dense {d : ℕ → H} (hd : DenseR
     ext n
     exact congrFun (congrArg Prod.fst h) n
 
-/-- Strong* evaluation `u ↦ (fun n => u (d n), fun n => u⁻¹ (d n))` along a dense sequence
-`d : ℕ → H` is a closed embedding into `(ℕ → H) × (ℕ → H)`. -/
+/-- Strong\* evaluation {lean}`fun u : StrongUnitary 𝕜 H => (fun n => u (d n), fun n => u⁻¹ (d n))`
+along a dense sequence {lean}`d` is a closed embedding into {lean}`(ℕ → H) × (ℕ → H)`. -/
 private theorem isClosedEmbedding_strongStarEval_of_dense {d : ℕ → H} (hd : DenseRange d) :
     IsClosedEmbedding (fun u : StrongUnitary 𝕜 H => (fun n => u (d n), fun n => u⁻¹ (d n))) := by
   let Φ : StrongUnitary 𝕜 H → (ℕ → H) × (ℕ → H) :=
@@ -728,8 +752,8 @@ private theorem isClosedEmbedding_strongStarEval_of_dense {d : ℕ → H} (hd : 
     exact ⟨u, Prod.ext (funext fun n => (hu (d n)).trans (hUd n))
       (funext fun n => (hu_inv (d n)).trans (hVd n))⟩
 
-/-- When `H` is separable, `StrongUnitary 𝕜 H` is a `PolishSpace` (Williams, Lemmas D.37 and
-D.42). -/
+/-- When {lean}`H` is separable, {lean}`StrongUnitary 𝕜 H` is a {name}`PolishSpace` (Williams,
+Lemmas D.37 and D.42). -/
 instance [SeparableSpace H] : PolishSpace (StrongUnitary 𝕜 H) := by
   obtain ⟨d, hd⟩ := TopologicalSpace.exists_dense_seq H
   exact (isClosedEmbedding_strongStarEval_of_dense hd).polishSpace

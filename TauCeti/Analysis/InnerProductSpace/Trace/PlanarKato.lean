@@ -11,42 +11,49 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The planar Kato equality and Codazzi-defect inequality
 
-`OrthonormalBasis.planar_kato_identity_of_codazzi` states
-`∑ᵢ (2 ⟪S, D eᵢ⟫_HS)² = 2 ⟪S, S⟫_HS · D.bilinearHilbertSchmidtEnergy`
-for a symmetric trace-free endomorphism `S` of a real plane and a symmetric trace-free
-endomorphism-valued map `D` satisfying `D u v = D v u`.
+{forward}`OrthonormalBasis.planar_kato_identity_of_codazzi` states
+$`\sum_i (2 \langle S, D(e_i) \rangle_{HS})^2 = 2 \langle S, S \rangle_{HS} \cdot \operatorname{bilinearHilbertSchmidtEnergy}(D)`
+for a symmetric trace-free endomorphism $`S` of a real plane and a symmetric trace-free
+endomorphism-valued map $`D` satisfying $`D(u)(v) = D(v)(u)`.
 
-For the scalar second fundamental form `S = A` and its covariant derivative `D = ∇A` on a
-minimal surface in ℝ³, this reads `|∇|A|²|² = 2 |A|² |∇A|²`. Hence
-`|∇|A||² = |∇A|² / 2` wherever `A ≠ 0`, the sharp Kato equality used in the
+For the scalar second fundamental form $`S = A` and its covariant derivative $`D = \nabla A` on a
+minimal surface in ℝ³, this reads $`|\nabla |A|^2|^2 = 2 |A|^2 |\nabla A|^2`. Hence
+$`|\nabla |A||^2 = |\nabla A|^2 / 2` wherever $`A \ne 0`, the sharp Kato equality used in the
 surface-dimensional Simons formula. The energy uses the existing full two-slot tensor norm,
 summed over an orthonormal basis in each input.
 
-`OrthonormalBasis.planar_kato_le_of_codazzi_defect` replaces the equality when Codazzi holds
-only up to a defect bounded by `Λ`: for every `ε > 0`,
-`(1 - ε) ∑ᵢ (2 ⟪S, D eᵢ⟫_HS)² ≤ 2 |S|² |D|² + (40 / ε + 16) Λ² |S|²`.
-Here `|S|² = ⟪S, S⟫_HS` and `|D|² = D.bilinearHilbertSchmidtEnergy`.
-For the shape operator of a minimal surface in a curved ambient manifold, this is the Kato
-estimate used in the surface Simons inequality, with ambient curvature controlling the defect.
+{forward}`OrthonormalBasis.planar_kato_le_of_codazzi_defect` replaces the equality when Codazzi
+holds only up to a defect bounded by $`\Lambda`: for every $`\varepsilon > 0`,
+$`(1 - \varepsilon) \sum_i (2 \langle S, D(e_i) \rangle_{HS})^2 \le 2 |S|^2 |D|^2 + (40 / \varepsilon + 16) \Lambda^2 |S|^2`.
+Here $`|S|^2 = \langle S, S \rangle_{HS}` and
+$`|D|^2 = \operatorname{bilinearHilbertSchmidtEnergy}(D)`. For the shape operator of a minimal
+surface in a curved ambient manifold, this is the Kato estimate used in the surface Simons
+inequality, with ambient curvature controlling the defect.
 
 ## References
 
-* R. Schoen, L. Simon and S.-T. Yau, *Curvature estimates for minimal hypersurfaces*,
-  Acta Math. **134** (1975), 275–288, §1, equations (1.29)–(1.33), for the underlying sharp
+* R. Schoen, L. Simon and S.-T. Yau, _Curvature estimates for minimal hypersurfaces_,
+  Acta Math. *134* (1975), 275–288, §1, equations (1.29)–(1.33), for the underlying sharp
   Kato estimate and its use in Simons' inequality (1.34).
   https://doi.org/10.1007/BF02392104
 
 Adapted from Otis Chodosh's formalization in
-`ForTauCeti/Analysis/InnerProductSpace/Trace/PlanarCodazzi.lean` in
-[ColdingMinicozziTheory](https://github.com/riccardobrasca/ColdingMinicozziTheory)
-(commit `4f5bbcbfa5d49bbeb92fbcbf68f501a23bc56b0f`).
-The Codazzi-defect inequality is adapted from Giada Franz's formalization in
-`ForTauCeti/Analysis/InnerProductSpace/Trace/PlanarCodazziDefect.lean`
-in ColdingMinicozziTheory (commit `0a9f5eea1f85be13ee1bf6afea32c007bcf37442`).
+[ForTauCeti/Analysis/InnerProductSpace/Trace/PlanarCodazzi.lean](https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/4f5bbcbfa5d49bbeb92fbcbf68f501a23bc56b0f/ForTauCeti/Analysis/InnerProductSpace/Trace/PlanarCodazzi.lean)
+in [ColdingMinicozziTheory](https://github.com/riccardobrasca/ColdingMinicozziTheory) (commit
+[4f5bbcbfa5d49bbeb92fbcbf68f501a23bc56b0f][CMT-4f5bbcb]). The Codazzi-defect inequality is adapted
+from Giada Franz's formalization in
+[ForTauCeti/Analysis/InnerProductSpace/Trace/PlanarCodazziDefect.lean](https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/0a9f5eea1f85be13ee1bf6afea32c007bcf37442/ForTauCeti/Analysis/InnerProductSpace/Trace/PlanarCodazziDefect.lean)
+in ColdingMinicozziTheory (commit [0a9f5eea1f85be13ee1bf6afea32c007bcf37442][CMT-0a9f5ee]).
+
+[CMT-4f5bbcb]: https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/4f5bbcbfa5d49bbeb92fbcbf68f501a23bc56b0f
+[CMT-0a9f5ee]: https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/0a9f5eea1f85be13ee1bf6afea32c007bcf37442
 -/
 
 public noncomputable section
@@ -83,11 +90,12 @@ private theorem planar_coefficient_identity (a : Fin 2 → Fin 2 → ℝ)
   simp only [Fin.sum_univ_two, ha10, ha11, ht010, ht011, ht100, ht101, ht110, ht111]
   ring
 
-/-- For a symmetric trace-free endomorphism `S` of a real plane and an endomorphism-valued
-map `D` with symmetric trace-free values and `D u v = D v u`, the exact Kato contraction is
-`∑ᵢ (2 ⟪S, D eᵢ⟫_HS)² = 2 ⟪S, S⟫_HS · D.bilinearHilbertSchmidtEnergy`.
-For `S = A` and `D = ∇A` on a minimal surface in ℝ³, this gives
-`|∇|A|²|² = 2 |A|² |∇A|²`, hence `|∇|A||² = |∇A|² / 2` wherever `A ≠ 0`. -/
+/-- For a symmetric trace-free endomorphism {lean}`S` of a real plane and an endomorphism-valued map
+{lean}`D` with symmetric trace-free values and $`D(u)(v) = D(v)(u)`, the exact Kato contraction is
+$`\sum_i (2 \langle S, D(e_i) \rangle_{HS})^2 = 2 \langle S, S \rangle_{HS} \cdot \operatorname{bilinearHilbertSchmidtEnergy}(D)`.
+For $`S = A` and $`D = \nabla A` on a minimal surface in ℝ³, this gives
+$`|\nabla |A|^2|^2 = 2 |A|^2 |\nabla A|^2`, hence $`|\nabla |A||^2 = |\nabla A|^2 / 2` wherever
+$`A \ne 0`. -/
 theorem planar_kato_identity_of_codazzi (b : OrthonormalBasis (Fin 2) ℝ V)
     (S : V →L[ℝ] V) (D : V →L[ℝ] (V →L[ℝ] V)) (hS : S.toLinearMap.IsSymmetric)
     (hStrace : LinearMap.trace ℝ V S.toLinearMap = 0)
@@ -156,10 +164,12 @@ private theorem planar_coefficient_le_of_defect (a : Fin 2 → Fin 2 → ℝ)
   simp only [Fin.sum_univ_two, ha10, ha11, ht010, ht011, ht110, ht111]
   linear_combination 8 * h
 
-/-- **The planar Kato inequality with a Codazzi defect.** Let `S` be a symmetric trace-free
-endomorphism of a real plane and `D` a linear map with symmetric trace-free values whose Codazzi
-defect `D u v - D v u` is bounded by `Λ`. Then for `ε > 0`,
-`(1 - ε) ∑ᵢ (2 ⟨S, D eᵢ⟩)² ≤ 2 |S|² |D|² + (40 / ε + 16) Λ² |S|²`. -/
+/-- *The planar Kato inequality with a Codazzi defect.* Let {lean}`S` be a symmetric trace-free
+endomorphism of a real plane and {lean}`D` a linear map with symmetric trace-free values whose
+Codazzi defect {lean}`fun u v => D u v - D v u` is bounded by {lean}`Λ`. Then for
+$`\varepsilon > 0`,
+$`(1 - \varepsilon) \sum_i (2 \langle S, D(e_i) \rangle)^2 \le 2 |S|^2 |D|^2 + (40 / \varepsilon + 16) \Lambda^2 |S|^2`.
+-/
 theorem planar_kato_le_of_codazzi_defect (b : OrthonormalBasis (Fin 2) ℝ V)
     (S : V →L[ℝ] V) (D : V →L[ℝ] (V →L[ℝ] V)) (hS : S.toLinearMap.IsSymmetric)
     (hStrace : LinearMap.trace ℝ V S.toLinearMap = 0)

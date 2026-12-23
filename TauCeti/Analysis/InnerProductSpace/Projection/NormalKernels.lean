@@ -9,22 +9,32 @@ public import TauCeti.Analysis.InnerProductSpace.Projection.LinearMap
 
 import TauCeti.Analysis.InnerProductSpace.Adjoint
 import TauCeti.LinearAlgebra.LinearMap.Ker
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal projection and semilinear transport of joint kernels
 
-For `Z` contained in the source joint kernel, the projections to `Z` and to the joint kernel
-agree on vectors orthogonal to the complement of `Z` inside that kernel. Combining
-`Submodule.starProjection_eq_iff_mem_orthogonal_inf` with
-`LinearMap.map_starProjection_eq_of_le_comap` and the joint-kernel complement transport in
-`TauCeti.Analysis.InnerProductSpace.Adjoint` gives
-`LinearMap.map_starProjection_eq_of_intertwining_normal`.
-`LinearMap.norm_map_starProjection_le_of_intertwining_normal` then bounds the norm of the
+For $`Z` contained in the source joint kernel, the projections to $`Z` and to the joint kernel
+agree on vectors orthogonal to the complement of $`Z` inside that kernel. Combining
+{name}`Submodule.starProjection_eq_iff_mem_orthogonal_inf` with
+{name}`LinearMap.map_starProjection_eq_of_le_comap` and the joint-kernel complement transport in
+{module}`TauCeti.Analysis.InnerProductSpace.Adjoint` gives
+{forward}`LinearMap.map_starProjection_eq_of_intertwining_normal`.
+{forward}`LinearMap.norm_map_starProjection_le_of_intertwining_normal` then bounds the norm of the
 projection measured after transport.
 
-This is the linear-algebra step of `New.DescentPair.normSqAt_starProjection_le` in
-`grh/src/New/OneLift/TestedForms.lean` of [grh-lean](https://github.com/lsernau/grh-lean)
-at revision `72fead102f663d5c7a407964a13dc0cf9d977207` (Apache 2.0, Copyright 2026 Anthropic, PBC).
+This is the linear-algebra step of
+[New.DescentPair.normSqAt_starProjection_le][TestedForms-591] in
+[grh/src/New/OneLift/TestedForms.lean][TestedForms] of
+[grh-lean](https://github.com/lsernau/grh-lean) at revision
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1] (Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[TestedForms]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/OneLift/TestedForms.lean
+[TestedForms-591]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/OneLift/TestedForms.lean#L591
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -40,8 +50,8 @@ variable {𝕜 𝕝 E F ι : Type*} [RCLike 𝕜] [RCLike 𝕝]
   (f : E →ₛₗ[σ] F) {A : ι → E →ₗ[𝕜] E} {B : ι → F →ₗ[𝕝] F}
 
 /-- A semilinear map intertwining two families of normal operators carries the projection to
-`Z` to the projection to the target joint kernel for vectors orthogonal to the complement of
-`Z` inside the source joint kernel. -/
+{lean}`Z` to the projection to the target joint kernel for vectors orthogonal to the complement of
+{lean}`Z` inside the source joint kernel. -/
 theorem map_starProjection_eq_of_intertwining_normal
     (hA : ∀ i, IsStarNormal (A i)) (hB : ∀ i, IsStarNormal (B i))
     (hintertwine : ∀ i x, f (A i x) = B i (f x)) {Z : Submodule 𝕜 E}
@@ -56,8 +66,8 @@ theorem map_starProjection_eq_of_intertwining_normal
   exact f.map_starProjection_eq_of_le_comap hker
     (f.orthogonal_iInf_ker_le_comap_of_isStarNormal hA hB hintertwine) x
 
-/-- Projection to `Z` is contractive after semilinear transport intertwining normal operators,
-on vectors orthogonal to the complement of `Z` inside their joint kernel. -/
+/-- Projection to {lean}`Z` is contractive after semilinear transport intertwining normal operators,
+on vectors orthogonal to the complement of {lean}`Z` inside their joint kernel. -/
 theorem norm_map_starProjection_le_of_intertwining_normal
     (hA : ∀ i, IsStarNormal (A i)) (hB : ∀ i, IsStarNormal (B i))
     (hintertwine : ∀ i x, f (A i x) = B i (f x)) {Z : Submodule 𝕜 E}

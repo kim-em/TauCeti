@@ -8,13 +8,15 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Sphere.Hersch.Basic
 public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.SphereBoost
 
+set_option doc.verso true
+
 /-!
 # Smoothness of Hersch's sphere homeomorphism
 
-Hersch's sphere homeomorphism is analytic. For a nonzero parameter `a` in the open unit ball,
-it is the final slice of the sphere-boost diffeotopy toward `normalize a` with rapidity
-`Real.artanh ‖a‖`. This identification supplies both its regularity and a smooth deformation
-from the identity, as used to compute its mapping degree.
+Hersch's sphere homeomorphism is analytic. For a nonzero parameter $`a` in the open unit ball, it is
+the final slice of the sphere-boost diffeotopy toward $`\operatorname{normalize}(a)` with rapidity
+{name}`Real.artanh` of $`\|a\|`. This identification supplies both its regularity and a smooth
+deformation from the identity, as used to compute its mapping degree.
 -/
 
 public section
@@ -39,7 +41,7 @@ theorem sphereBoostDiffeotopy_final_eq_herschHomeomorph {a : E} (ha : ‖a‖ < 
   rw [coe_sphereBoostDiffeotopy_final_apply, coe_herschHomeomorph,
     herschMap_eq_sphereBoost_normalize ha ha0]
 
-/-- Hersch's transformation is analytic, and hence `C^m`, on the unit sphere. -/
+/-- Hersch's transformation is analytic, and hence $`C^m`, on the unit sphere. -/
 theorem contMDiff_herschHomeomorph {a : E} (ha : ‖a‖ < 1) :
     ContMDiff (𝓡 n) (𝓡 n) m (herschHomeomorph ha) := by
   by_cases ha0 : a = 0

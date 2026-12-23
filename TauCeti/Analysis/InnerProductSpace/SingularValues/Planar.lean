@@ -6,52 +6,61 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Frobenius.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Singular values in dimension two
 
 A linear map out of a two-dimensional inner product space has at most two nonzero singular values,
-`σ₀ ≥ σ₁ ≥ 0`. This file computes them in closed form, which makes planar operators usable as
-explicit models when testing whether a singular-value or unitarily-invariant-norm estimate is
-sharp.
+$`\sigma_0 \ge \sigma_1 \ge 0`. This file computes them in closed form, which makes planar operators
+usable as explicit models when testing whether a singular-value or unitarily-invariant-norm estimate
+is sharp.
 
-For `A : E →ₗ[𝕜] F` with `dim E = 2`, the squared singular values are the two eigenvalues of the
-source Gram operator `A† A`, so their sum is `tr (A† A)` and their product is `det (A† A)`. Since
-`σ₀² - σ₁² = √(tr (A† A)² - 4 det (A† A))`, the ordered pair `(σ₀², σ₁²)`, and hence the whole
-singular-value sequence, is recovered from these two numbers.
+For a $`\Bbbk`-linear map $`A` from $`E` to $`F` with $`\dim E = 2`, the squared singular values are
+the two eigenvalues of the source Gram operator $`A^\dagger A`, so their sum is
+$`\operatorname{tr}(A^\dagger A)` and their product is $`\det(A^\dagger A)`. Since
+$`\sigma_0^2 - \sigma_1^2 = \sqrt{\operatorname{tr}(A^\dagger A)^2 - 4 \det(A^\dagger A)}`, the
+ordered pair $`(\sigma_0^2, \sigma_1^2)`, and hence the whole singular-value sequence, is recovered
+from these two numbers.
 
-For an orthonormal basis `(e₀, e₁)` of a two-dimensional space and the operators whose matrices in
-that basis are `diag(d₀, d₁)` and `[[0, b], [c, 0]]`, the singular values are listed explicitly.
-The symmetric off-diagonal matrix `[[0, r], [r, 0]]` has singular values `(‖r‖, ‖r‖)`, while the
-one-sided triangular matrix `[[0, 0], [r, 0]]` has singular values `(‖r‖, 0, 0, …)`. Over `ℝ`, the
-shear `[[1, t], [0, 1]]` has squared singular values `(2 + t² ± |t| √(t² + 4)) / 2`.
+For an orthonormal basis $`(e_0, e_1)` of a two-dimensional space and the operators whose matrices
+in that basis are $`\operatorname{diag}(d_0, d_1)` and $`[[0, b], [c, 0]]`, the singular values are
+listed explicitly. The symmetric off-diagonal matrix $`[[0, r], [r, 0]]` has singular values
+$`(\|r\|, \|r\|)`, while the one-sided triangular matrix $`[[0, 0], [r, 0]]` has singular values
+$`(\|r\|, 0, 0, \ldots)`. Over $`\mathbb{R}`, the shear $`[[1, t], [0, 1]]` has squared singular
+values $`(2 + t^2 \pm |t| \sqrt{t^2 + 4}) / 2`.
 
 ## Main declarations
 
-* `LinearMap.singularValues_eq_single_add_single_of_finrank_eq_two`: on a two-dimensional source,
-  the singular-value sequence is `(σ₀, σ₁, 0, 0, …)`.
-* `LinearMap.trace_adjoint_comp_self_eq_of_finrank_eq_two`,
-  `LinearMap.det_adjoint_comp_self_eq_of_finrank_eq_two`: `tr (A† A) = σ₀² + σ₁²` and
-  `det (A† A) = σ₀² σ₁²`.
-* `LinearMap.sq_singularValues_zero_of_finrank_eq_two`,
-  `LinearMap.sq_singularValues_one_of_finrank_eq_two`: `σ₀², σ₁² = (t ± √(t² - 4δ)) / 2` with
-  `t = tr (A† A)` and `δ = det (A† A)`.
-* `LinearMap.singularValues_eq_iff_trace_eq_and_det_eq`: two maps out of two-dimensional spaces have
-  the same singular values exactly when their Gram operators have the same trace and determinant.
-* `Matrix.singularValues_toLin_diagonal_fin_two`: the singular values of `diag(d₀, d₁)` are
-  `(‖d₀‖, ‖d₁‖, 0, …)` when `‖d₁‖ ≤ ‖d₀‖`.
-* `Matrix.singularValues_toLin_offDiag_fin_two`: the singular values of `[[0, b], [c, 0]]` are
-  `(‖c‖, ‖b‖, 0, …)` when `‖b‖ ≤ ‖c‖`, with the special cases
-  `Matrix.singularValues_toLin_offDiag_self_fin_two` (`[[0, r], [r, 0]]`) and
-  `Matrix.singularValues_toLin_offDiag_zero_fin_two` (`[[0, 0], [r, 0]]`).
-* `Matrix.sq_singularValues_toLin_shear_fin_two`: the real shear `[[1, t], [0, 1]]` has squared
-  singular values `(2 + t² ± |t| √(t² + 4)) / 2`.
+* {forward}`LinearMap.singularValues_eq_single_add_single_of_finrank_eq_two`: on a two-dimensional
+  source, the singular-value sequence is $`(\sigma_0, \sigma_1, 0, 0, \ldots)`.
+* {forward}`LinearMap.trace_adjoint_comp_self_eq_of_finrank_eq_two`,
+  {forward}`LinearMap.det_adjoint_comp_self_eq_of_finrank_eq_two`:
+  $`\operatorname{tr}(A^\dagger A) = \sigma_0^2 + \sigma_1^2` and
+  $`\det(A^\dagger A) = \sigma_0^2 \sigma_1^2`.
+* {forward}`LinearMap.sq_singularValues_zero_of_finrank_eq_two`,
+  {forward}`LinearMap.sq_singularValues_one_of_finrank_eq_two`:
+  $`\sigma_0^2, \sigma_1^2 = (t \pm \sqrt{t^2 - 4\delta}) / 2` with
+  $`t = \operatorname{tr}(A^\dagger A)` and $`\delta = \det(A^\dagger A)`.
+* {forward}`LinearMap.singularValues_eq_iff_trace_eq_and_det_eq`: two maps out of two-dimensional
+  spaces have the same singular values exactly when their Gram operators have the same trace and
+  determinant.
+* {forward}`Matrix.singularValues_toLin_diagonal_fin_two`: the singular values of
+  $`\operatorname{diag}(d_0, d_1)` are $`(\|d_0\|, \|d_1\|, 0, \ldots)` when $`\|d_1\| \le \|d_0\|`.
+* {forward}`Matrix.singularValues_toLin_offDiag_fin_two`: the singular values of $`[[0, b], [c, 0]]`
+  are $`(\|c\|, \|b\|, 0, \ldots)` when $`\|b\| \le \|c\|`, with the special cases
+  {forward}`Matrix.singularValues_toLin_offDiag_self_fin_two` ($`[[0, r], [r, 0]]`) and
+  {forward}`Matrix.singularValues_toLin_offDiag_zero_fin_two` ($`[[0, 0], [r, 0]]`).
+* {forward}`Matrix.sq_singularValues_toLin_shear_fin_two`: the real shear $`[[1, t], [0, 1]]` has
+  squared singular values $`(2 + t^2 \pm |t| \sqrt{t^2 + 4}) / 2`.
 
 ## References
 
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer, 1997, Section I.2
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer, 1997, Section I.2
   (singular values) and Section IV.2 (unitarily invariant norms).
-* R. A. Horn and C. R. Johnson, *Matrix Analysis*, second edition, Cambridge University Press,
+* R. A. Horn and C. R. Johnson, _Matrix Analysis_, second edition, Cambridge University Press,
   2013, Section 7.3.
 -/
 
@@ -67,7 +76,8 @@ variable {𝕜 E F E' F' : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E'] [InnerProductSpace 𝕜 E'] [FiniteDimensional 𝕜 E']
   [NormedAddCommGroup F'] [InnerProductSpace 𝕜 F'] [FiniteDimensional 𝕜 F']
 
-/-- On a two-dimensional source, the singular-value sequence of `A` is `(σ₀, σ₁, 0, 0, …)`. -/
+/-- On a two-dimensional source, the singular-value sequence of {lean}`A` is
+$`(\sigma_0, \sigma_1, 0, 0, \ldots)`. -/
 theorem singularValues_eq_single_add_single_of_finrank_eq_two (A : E →ₗ[𝕜] F)
     (hE : finrank 𝕜 E = 2) :
     A.singularValues =
@@ -78,7 +88,8 @@ theorem singularValues_eq_single_add_single_of_finrank_eq_two (A : E →ₗ[𝕜
   · simp
   · simp [A.singularValues_of_finrank_le (hE ▸ by omega : finrank 𝕜 E ≤ i + 2)]
 
-/-- On a two-dimensional source, the trace of the Gram operator `A† A` is `σ₀² + σ₁²`. -/
+/-- On a two-dimensional source, the trace of the Gram operator $`A^\dagger A` is
+$`\sigma_0^2 + \sigma_1^2`. -/
 theorem trace_adjoint_comp_self_eq_of_finrank_eq_two (A : E →ₗ[𝕜] F) (hE : finrank 𝕜 E = 2) :
     trace 𝕜 E (adjoint A ∘ₗ A) =
       ((A.singularValues 0 ^ 2 + A.singularValues 1 ^ 2 : ℝ) : 𝕜) := by
@@ -88,15 +99,17 @@ theorem trace_adjoint_comp_self_eq_of_finrank_eq_two (A : E →ₗ[𝕜] F) (hE 
       exact A.finrank_range_le) _ fun _ _ ↦ by simp]
   simp [Finset.sum_range_succ]
 
-/-- On a two-dimensional source, the determinant of the Gram operator `A† A` is `σ₀² σ₁²`. -/
+/-- On a two-dimensional source, the determinant of the Gram operator $`A^\dagger A` is
+$`\sigma_0^2 \sigma_1^2`. -/
 theorem det_adjoint_comp_self_eq_of_finrank_eq_two (A : E →ₗ[𝕜] F) (hE : finrank 𝕜 E = 2) :
     (adjoint A ∘ₗ A).det = ((A.singularValues 0 ^ 2 * A.singularValues 1 ^ 2 : ℝ) : 𝕜) := by
   rw [A.isSymmetric_adjoint_comp_self.det_eq_prod_eigenvalues hE, Fin.prod_univ_two,
     ← A.sq_singularValues_fin hE, ← A.sq_singularValues_fin hE]
   simp
 
-/-- On a two-dimensional source, the gap `σ₀² - σ₁²` between the squared singular values is the
-square root of the discriminant `tr (A† A)² - 4 det (A† A)`. -/
+/-- On a two-dimensional source, the gap $`\sigma_0^2 - \sigma_1^2` between the squared singular
+values is the square root of the discriminant
+$`\operatorname{tr}(A^\dagger A)^2 - 4 \det(A^\dagger A)`. -/
 private theorem sqrt_discrim_eq_of_finrank_eq_two (A : E →ₗ[𝕜] F) (hE : finrank 𝕜 E = 2) :
     √(RCLike.re (trace 𝕜 E (adjoint A ∘ₗ A)) ^ 2 - 4 * RCLike.re (adjoint A ∘ₗ A).det) =
       A.singularValues 0 ^ 2 - A.singularValues 1 ^ 2 := by
@@ -108,8 +121,9 @@ private theorem sqrt_discrim_eq_of_finrank_eq_two (A : E →ₗ[𝕜] F) (hE : f
   congr 1
   ring
 
-/-- **Largest singular value in dimension two.** On a two-dimensional source,
-`σ₀² = (t + √(t² - 4δ)) / 2` with `t = tr (A† A)` and `δ = det (A† A)`. -/
+/-- *Largest singular value in dimension two.* On a two-dimensional source,
+$`\sigma_0^2 = (t + \sqrt{t^2 - 4\delta}) / 2` with $`t = \operatorname{tr}(A^\dagger A)` and
+$`\delta = \det(A^\dagger A)`. -/
 theorem sq_singularValues_zero_of_finrank_eq_two (A : E →ₗ[𝕜] F) (hE : finrank 𝕜 E = 2) :
     A.singularValues 0 ^ 2 = (RCLike.re (trace 𝕜 E (adjoint A ∘ₗ A)) +
       √(RCLike.re (trace 𝕜 E (adjoint A ∘ₗ A)) ^ 2 - 4 * RCLike.re (adjoint A ∘ₗ A).det)) / 2 := by
@@ -117,8 +131,9 @@ theorem sq_singularValues_zero_of_finrank_eq_two (A : E →ₗ[𝕜] F) (hE : fi
     RCLike.ofReal_re]
   ring
 
-/-- **Smallest singular value in dimension two.** On a two-dimensional source,
-`σ₁² = (t - √(t² - 4δ)) / 2` with `t = tr (A† A)` and `δ = det (A† A)`. -/
+/-- *Smallest singular value in dimension two.* On a two-dimensional source,
+$`\sigma_1^2 = (t - \sqrt{t^2 - 4\delta}) / 2` with $`t = \operatorname{tr}(A^\dagger A)` and
+$`\delta = \det(A^\dagger A)`. -/
 theorem sq_singularValues_one_of_finrank_eq_two (A : E →ₗ[𝕜] F) (hE : finrank 𝕜 E = 2) :
     A.singularValues 1 ^ 2 = (RCLike.re (trace 𝕜 E (adjoint A ∘ₗ A)) -
       √(RCLike.re (trace 𝕜 E (adjoint A ∘ₗ A)) ^ 2 - 4 * RCLike.re (adjoint A ∘ₗ A).det)) / 2 := by
@@ -126,9 +141,9 @@ theorem sq_singularValues_one_of_finrank_eq_two (A : E →ₗ[𝕜] F) (hE : fin
     RCLike.ofReal_re]
   ring
 
-/-- **Trace-determinant recovery in dimension two.** Two maps out of two-dimensional spaces have
-the same singular values if and only if their Gram operators `A† A` and `B† B` have the same trace
-and the same determinant. -/
+/-- *Trace-determinant recovery in dimension two.* Two maps out of two-dimensional spaces have the
+same singular values if and only if their Gram operators $`A^\dagger A` and {lean}`adjoint B ∘ₗ B`
+have the same trace and the same determinant. -/
 theorem singularValues_eq_iff_trace_eq_and_det_eq (A : E →ₗ[𝕜] F) (B : E' →ₗ[𝕜] F')
     (hE : finrank 𝕜 E = 2) (hE' : finrank 𝕜 E' = 2) :
     A.singularValues = B.singularValues ↔
@@ -160,9 +175,10 @@ open LinearMap
 variable {𝕜 E : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
 
-/-- **Diagonal planar model.** If `‖d₁‖ ≤ ‖d₀‖`, the operator whose matrix in an orthonormal basis
-`(e₀, e₁)` is `diag(d₀, d₁)` has singular-value sequence `(‖d₀‖, ‖d₁‖, 0, 0, …)`. For real
-`s₀ ≥ s₁ ≥ 0` this is `(s₀, s₁, 0, 0, …)`. -/
+/-- *Diagonal planar model.* If $`\|d_1\| \le \|d_0\|`, the operator whose matrix in an orthonormal
+basis $`(e_0, e_1)` is $`\operatorname{diag}(d_0, d_1)` has singular-value sequence
+$`(\|d_0\|, \|d_1\|, 0, 0, \ldots)`. For real $`s_0 \ge s_1 \ge 0` this is
+$`(s_0, s_1, 0, 0, \ldots)`. -/
 theorem singularValues_toLin_diagonal_fin_two (e : OrthonormalBasis (Fin 2) 𝕜 E) {d₀ d₁ : 𝕜}
     (h : ‖d₁‖ ≤ ‖d₀‖) :
     (toLin e.toBasis e.toBasis (diagonal ![d₀, d₁])).singularValues =
@@ -176,9 +192,10 @@ theorem singularValues_toLin_diagonal_fin_two (e : OrthonormalBasis (Fin 2) 𝕜
   · simpa using singularValues_toLin_diagonal e ![d₀, d₁] (Equiv.refl _) hanti 0
   · simpa using singularValues_toLin_diagonal e ![d₀, d₁] (Equiv.refl _) hanti 1
 
-/-- **Off-diagonal planar model.** If `‖b‖ ≤ ‖c‖`, the operator whose matrix in an orthonormal
-basis `(e₀, e₁)` is `[[0, b], [c, 0]]` has singular-value sequence `(‖c‖, ‖b‖, 0, 0, …)`: it is the
-diagonal operator `diag(c, b)` followed by the isometry exchanging `e₀` and `e₁`. -/
+/-- *Off-diagonal planar model.* If $`\|b\| \le \|c\|`, the operator whose matrix in an orthonormal
+basis $`(e_0, e_1)` is $`[[0, b], [c, 0]]` has singular-value sequence
+$`(\|c\|, \|b\|, 0, 0, \ldots)`: it is the diagonal operator $`\operatorname{diag}(c, b)` followed
+by the isometry exchanging $`e_0` and $`e_1`. -/
 theorem singularValues_toLin_offDiag_fin_two (e : OrthonormalBasis (Fin 2) 𝕜 E) {b c : 𝕜}
     (h : ‖b‖ ≤ ‖c‖) :
     (toLin e.toBasis e.toBasis !![0, b; c, 0]).singularValues =
@@ -190,16 +207,16 @@ theorem singularValues_toLin_offDiag_fin_two (e : OrthonormalBasis (Fin 2) 𝕜 
     fin_cases i <;> simp [Fin.sum_univ_two]
   rw [hswap, singularValues_linearIsometryEquiv_comp, singularValues_toLin_diagonal_fin_two e h]
 
-/-- **Symmetric off-diagonal planar model.** The operator whose matrix in an orthonormal basis
-`(e₀, e₁)` is `[[0, r], [r, 0]]` has singular-value sequence `(‖r‖, ‖r‖, 0, 0, …)`. -/
+/-- *Symmetric off-diagonal planar model.* The operator whose matrix in an orthonormal basis
+$`(e_0, e_1)` is $`[[0, r], [r, 0]]` has singular-value sequence $`(\|r\|, \|r\|, 0, 0, \ldots)`. -/
 @[simp]
 theorem singularValues_toLin_offDiag_self_fin_two (e : OrthonormalBasis (Fin 2) 𝕜 E) (r : 𝕜) :
     (toLin e.toBasis e.toBasis !![0, r; r, 0]).singularValues =
       Finsupp.single 0 ‖r‖ + Finsupp.single 1 ‖r‖ :=
   singularValues_toLin_offDiag_fin_two e le_rfl
 
-/-- **One-sided triangular planar model.** The operator whose matrix in an orthonormal basis
-`(e₀, e₁)` is `[[0, 0], [r, 0]]` has singular-value sequence `(‖r‖, 0, 0, …)`. -/
+/-- *One-sided triangular planar model.* The operator whose matrix in an orthonormal basis
+$`(e_0, e_1)` is $`[[0, 0], [r, 0]]` has singular-value sequence $`(\|r\|, 0, 0, \ldots)`. -/
 @[simp]
 theorem singularValues_toLin_offDiag_zero_fin_two (e : OrthonormalBasis (Fin 2) 𝕜 E) (r : 𝕜) :
     (toLin e.toBasis e.toBasis !![0, 0; r, 0]).singularValues = Finsupp.single 0 ‖r‖ := by
@@ -209,10 +226,11 @@ section Shear
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **Shear planar model.** The operator whose matrix in an orthonormal basis `(e₀, e₁)` of a real
-plane is the shear `[[1, t], [0, 1]]` has squared singular values
-`σ₀² = (2 + t² + |t| √(t² + 4)) / 2` and `σ₁² = (2 + t² - |t| √(t² + 4)) / 2`: its Gram operator
-has trace `2 + t²` and determinant `1`. -/
+/-- *Shear planar model.* The operator whose matrix in an orthonormal basis $`(e_0, e_1)` of a real
+plane is the shear $`[[1, t], [0, 1]]` has squared singular values
+$`\sigma_0^2 = (2 + t^2 + |t| \sqrt{t^2 + 4}) / 2` and
+$`\sigma_1^2 = (2 + t^2 - |t| \sqrt{t^2 + 4}) / 2`: its Gram operator has trace $`2 + t^2` and
+determinant $`1`. -/
 theorem sq_singularValues_toLin_shear_fin_two (e : OrthonormalBasis (Fin 2) ℝ E) (t : ℝ) :
     (toLin e.toBasis e.toBasis !![1, t; 0, 1]).singularValues 0 ^ 2 =
         (2 + t ^ 2 + |t| * √(t ^ 2 + 4)) / 2 ∧

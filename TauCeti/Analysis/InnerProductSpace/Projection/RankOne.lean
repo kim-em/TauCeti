@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.Projection.Basic
 import TauCeti.Analysis.InnerProductSpace.Frame.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Line projections and orthonormal bases
@@ -15,26 +18,28 @@ A symmetric projection has one-dimensional range exactly when it is the rank-one
 a unit vector. In a complete space this also characterizes star projections of rank one.
 
 The line projections of a finitely indexed orthonormal basis sum to the identity
-(`OrthonormalBasis.sum_rankOne_eq_id`). Conversely, a finite family of line projections summing
-to the identity comes from an orthonormal basis (`
-exists_orthonormalBasis_eq_rankOne_iff_isSymmetricProjection_and_finrank_range_eq_one_and_sum_eq_one
-`).
-In a complete space the characterization can be expressed using star projections.
-This is a finite operator-sum characterization. An infinite-dimensional basis would require a
-convergence statement for partial sums. For a specified finite family of unit vectors,
-`TauCeti.exists_orthonormalBasis_of_sum_rankOne_eq_one` recovers the basis with exactly those
-vectors. The frame-operator formulation is `TauCeti.exists_orthonormalBasis_of_frameOperator_eq_id`.
+({name}`OrthonormalBasis.sum_rankOne_eq_id`). Conversely, a finite family of line projections
+summing to the identity comes from an orthonormal basis
+({forward}`TauCeti.exists_orthonormalBasis_eq_rankOne_iff_isSymmetricProjection_and_finrank_range_eq_one_and_sum_eq_one`).
+In a complete space the characterization can be expressed using star projections. This is a finite
+operator-sum characterization. An infinite-dimensional basis would require a convergence statement
+for partial sums. For a specified finite family of unit vectors,
+{forward}`TauCeti.exists_orthonormalBasis_of_sum_rankOne_eq_one` recovers the basis with exactly
+those vectors. The frame-operator formulation is
+{name}`TauCeti.exists_orthonormalBasis_of_frameOperator_eq_id`.
 
 Two unit vectors defining the same line projection differ by a scalar of norm one
-(`InnerProductSpace.rankOne_self_eq_rankOne_self_iff`). Thus a phase-invariant function on unit
-vectors has a well-defined value on each line projection, and the characterization expresses its
-basis-sum condition in terms of projections. For this frame-function condition, see A. M. Gleason,
-*Measures on the Closed Subspaces of a Hilbert Space*, 1957, §1.
+({name (scope := "TauCeti.Analysis.InnerProductSpace.RankOne")}`InnerProductSpace.rankOne_self_eq_rankOne_self_iff`).
+Thus a phase-invariant function on unit vectors has a well-defined value on each line projection,
+and the characterization expresses its basis-sum condition in terms of projections. For this
+frame-function condition, see A. M. Gleason, _Measures on the Closed Subspaces of a Hilbert Space_,
+1957, §1.
 
-The projection of `w` onto the line `𝕜 ∙ v` has norm `‖⟪v, w⟫‖ / ‖v‖`
-(`Submodule.norm_starProjection_singleton_apply`). Composed with a symmetric operator `T`, it is
-`x ↦ ‖v‖⁻² ⟪T v, x⟫ v`, of operator norm `‖T v‖ / ‖v‖`
-(`LinearMap.IsSymmetric.norm_starProjection_singleton_comp`).
+The projection of $`w` onto the line $`\mathbb{k} \cdot v` has norm
+$`\|\langle v, w\rangle\| / \|v\|` ({forward}`Submodule.norm_starProjection_singleton_apply`).
+Composed with a symmetric operator $`T`, it is $`x \mapsto \|v\|^{-2} \langle T(v), x\rangle v`, of
+operator norm $`\|T v\| / \|v\|`
+({forward}`LinearMap.IsSymmetric.norm_starProjection_singleton_comp`).
 -/
 
 public section
@@ -135,7 +140,8 @@ open scoped InnerProductSpace
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- The projection of `w` onto the line `𝕜 ∙ v` has norm `‖⟪v, w⟫‖ / ‖v‖`. -/
+/-- The projection of {lean}`w` onto the line $`\mathbb{k} \cdot v` has norm
+$`\|\langle v, w\rangle\| / \|v\|`. -/
 theorem norm_starProjection_singleton_apply (v w : E) :
     ‖(𝕜 ∙ v).starProjection w‖ = ‖⟪v, w⟫_𝕜‖ / ‖v‖ := by
   rcases eq_or_ne v 0 with rfl | hv
@@ -153,9 +159,9 @@ open scoped InnerProductSpace
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- **The longitudinal part of a symmetric operator.** For a symmetric operator `T`, the projection
-onto the line `𝕜 ∙ v` composed with `T` has operator norm `‖T v‖ / ‖v‖`: it is
-`x ↦ ‖v‖⁻² ⟪T v, x⟫ v`. -/
+/-- *The longitudinal part of a symmetric operator.* For a symmetric operator {lean}`T`, the
+projection onto the line $`\mathbb{k} \cdot v` composed with {lean}`T` has operator norm
+{lean}`‖T v‖ / ‖v‖`: it is $`x \mapsto \|v\|^{-2} \langle T(v), x\rangle v`. -/
 theorem norm_starProjection_singleton_comp {T : E →L[𝕜] E} (hT : (T : E →ₗ[𝕜] E).IsSymmetric)
     (v : E) : ‖(𝕜 ∙ v).starProjection ∘L T‖ = ‖T v‖ / ‖v‖ := by
   rcases eq_or_ne v 0 with rfl | hv

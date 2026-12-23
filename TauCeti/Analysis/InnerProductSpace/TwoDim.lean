@@ -16,66 +16,80 @@ import TauCeti.Analysis.InnerProductSpace.SkewSymmetric.Basic
 import TauCeti.Analysis.InnerProductSpace.StrictCauchySchwarz
 import TauCeti.LinearAlgebra.Matrix.Alternating.Basic
 import TauCeti.LinearAlgebra.Matrix.Determinant.Skew
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Oriented Euclidean planes
 
-The quarter turn `J = o.rightAngleRotation` of an oriented Euclidean plane carries the first vector
-of every positively oriented orthonormal basis `(e₀, e₁)` to the second, `J e₀ = e₁`, and hence
-`J e₁ = -e₀`. So in any such basis `J` is the standard quarter turn,
-`J z = ⟪z, e₀⟫ e₁ - ⟪z, e₁⟫ e₀` (`Orientation.rightAngleRotation_eq_inner_smul_sub_inner_smul`).
-The area form `ω(x, y)` is nonzero exactly when `x` is nonzero and `y` is not a multiple of `x`
-(`Orientation.areaForm_ne_zero_iff`). A linear map `S` is symmetric exactly when `J S` is skew for
-`ω` (`Orientation.areaForm_rightAngleRotation_add_areaForm_rightAngleRotation_eq_zero_iff`).
+The quarter turn $`J` ({name}`Orientation.rightAngleRotation`) of an oriented Euclidean plane
+carries the first vector of every positively oriented orthonormal basis $`(e_0, e_1)` to the
+second, $`J e_0 = e_1`, and hence $`J e_1 = -e_0`. So in any such basis $`J` is the standard
+quarter turn,
+$`J(z) = \langle z, e_0\rangle e_1 - \langle z, e_1\rangle e_0`
+({forward}`Orientation.rightAngleRotation_eq_inner_smul_sub_inner_smul`). The area form
+$`\omega(x, y)` is nonzero exactly when $`x` is nonzero and $`y` is not a multiple of $`x`
+({forward}`Orientation.areaForm_ne_zero_iff`). A linear map $`S` is symmetric exactly when $`J S` is
+skew for $`\omega`
+({forward}`Orientation.areaForm_rightAngleRotation_add_areaForm_rightAngleRotation_eq_zero_iff`).
 
-For unit vectors `a`, `b` the inner product and the area form `ω` are the cosine and the sine of
-the angle from `a` to `b`: `√(1 - ⟪a, b⟫²) = |ω(a, b)|`, so `⟪a, b⟫ ∈ (-1, 1)` whenever
-`ω(a, b) ≠ 0`.
+For unit vectors $`a`, $`b` the inner product and the area form $`\omega` are the cosine and the
+sine of the angle from $`a` to $`b`: $`\sqrt{1 - \langle a, b\rangle^2} = |\omega(a, b)|`, so
+$`\langle a, b\rangle \in (-1, 1)` whenever $`\omega(a, b) \ne 0`.
 
-For a unit vector `e`, the pair `(e, J e)` is a positively oriented orthonormal frame. Every vector
-expands in it (`Orientation.eq_inner_smul_add_inner_smul`, the quarter-turn case of the expansion
-in any orthonormal pair of a plane, `Orthonormal.eq_inner_smul_add_inner_smul`, whose coordinates
-satisfy Parseval's identity `Orthonormal.inner_sq_add_inner_sq_eq_norm_sq`), an operator is
-determined by its matrix entries in it (`Orientation.ext_inner_frame`), and the trace is the sum
-of its diagonal entries (`Orientation.trace_eq_inner_add_inner`, the quarter-turn case of the
-same formula in any orthonormal pair of a plane, `Orthonormal.trace_eq_inner_add_inner`).
-Products of two values of the area form satisfy the Binet–Cauchy identity
-`ω(a, b) ω(u, v) = ⟪a, u⟫ ⟪b, v⟫ - ⟪a, v⟫ ⟪b, u⟫` (`Orientation.areaForm_mul_areaForm`). The
-quarter turn is trace-free (`Orientation.trace_rightAngleRotation`), and every operator `A`
-satisfies `J A + A† J = (trace A) J`
-(`Orientation.rightAngleRotation_comp_add_adjoint_comp_eq_trace_smul_rightAngleRotation`). The
-skew-adjoint part of `A` is a multiple of `J`: `A - A† = -(trace (J A)) J`
-(`Orientation.sub_adjoint_eq_neg_trace_smul_rightAngleRotation`).
+For a unit vector $`e`, the pair $`(e, J(e))` is a positively oriented orthonormal frame. Every
+vector expands in it ({forward}`Orientation.eq_inner_smul_add_inner_smul`, the quarter-turn case of
+the expansion in any orthonormal pair of a plane,
+{forward}`Orthonormal.eq_inner_smul_add_inner_smul`, whose coordinates satisfy Parseval's identity
+{forward}`Orthonormal.inner_sq_add_inner_sq_eq_norm_sq`), an operator is determined by its matrix
+entries in it ({forward}`Orientation.ext_inner_frame`), and the trace is the sum of its diagonal
+entries ({forward}`Orientation.trace_eq_inner_add_inner`, the quarter-turn case of the same formula
+in any orthonormal pair of a plane, {forward}`Orthonormal.trace_eq_inner_add_inner`). Products of
+two values of the area form satisfy the Binet–Cauchy identity
+$`\omega(a, b)\,\omega(u, v) = \langle a, u\rangle \langle b, v\rangle - \langle a, v\rangle \langle b, u\rangle`
+({forward}`Orientation.areaForm_mul_areaForm`). The quarter turn is trace-free
+({forward}`Orientation.trace_rightAngleRotation`), and every operator $`A` satisfies
+$`J A + A^\dagger J = \operatorname{trace}(A)\, J`
+({forward}`Orientation.rightAngleRotation_comp_add_adjoint_comp_eq_trace_smul_rightAngleRotation`).
+The skew-adjoint part of $`A` is a multiple of $`J`:
+$`A - A^\dagger = -\operatorname{trace}(J A)\, J`
+({forward}`Orientation.sub_adjoint_eq_neg_trace_smul_rightAngleRotation`).
 
 On the complex plane, the continuous oriented volume form is normalized on the standard complex
-basis `(1, I)`. On a pair of vectors it is the area form `dx ∧ dy`, `(v, w) ↦ Im (conj v * w)`, and
-every real two-form on `ℂ` is a multiple of it
-(`ContinuousAlternatingMap.apply_eq_apply_one_I_mul_im`). So multiplying both vectors by `c`
-scales it by `|c|²` (`ContinuousAlternatingMap.apply_mul_mul`); in particular it is invariant under
-multiplication by `I` (`ContinuousAlternatingMap.apply_I_mul_I_mul`). Contracting `(dx ∧ dy) c`
-with a vector `w` gives the one-form `(w.re dy - w.im dx) c`
-(`Complex.orientation_volumeFormL_smulRight_curryLeft`).
+basis $`(1, I)`. On a pair of vectors it is the area form $`dx \land dy`,
+$`(v, w) \mapsto \operatorname{Im}(\overline{v} w)`, and every real two-form on $`\mathbb{C}` is a
+multiple of it ({forward}`ContinuousAlternatingMap.apply_eq_apply_one_I_mul_im`). So multiplying
+both vectors by $`c` scales it by $`|c|^2` ({forward}`ContinuousAlternatingMap.apply_mul_mul`); in
+particular it is invariant under multiplication by $`I`
+({forward}`ContinuousAlternatingMap.apply_I_mul_I_mul`). Contracting $`(dx \land dy) c` with a
+vector $`w` gives the one-form $`(\operatorname{re}(w)\, dy - \operatorname{im}(w)\, dx)\, c`
+({forward}`Complex.orientation_volumeFormL_smulRight_curryLeft`).
 
-An orthonormal basis `b` of a Euclidean plane identifies the plane with `ℂ` by
-`Complex.isometryOfOrthonormal b`, whose inverse sends `x` to `⟪x, b₀⟫ + i ⟪x, b₁⟫`
-(`Complex.isometryOfOrthonormal_symm_apply_eq_mk`), and the complex coordinate so defined carries
-the orientation of `b` to the standard orientation of `ℂ`
-(`Complex.map_isometryOfOrthonormal_symm_orientation`). This
-is the hypothesis under which Mathlib computes the area form, the quarter turn, the Kähler form,
-the oriented angle and the rotations of an oriented plane in a complex coordinate
-(`Orientation.areaForm_map_complex`, `Orientation.rightAngleRotation_map_complex`,
-`Orientation.kahler_map_complex`, `Orientation.oangle_map_complex`,
-`Orientation.rotation_map_complex`).
+An orthonormal basis $`b` of a Euclidean plane identifies the plane with $`\mathbb{C}` by
+{name}`Complex.isometryOfOrthonormal` applied to $`b`, whose inverse sends $`x` to
+$`\langle x, b_0\rangle + i \langle x, b_1\rangle`
+({forward}`Complex.isometryOfOrthonormal_symm_apply_eq_mk`), and the complex coordinate so defined
+carries the orientation of $`b` to the standard orientation of $`\mathbb{C}`
+({forward}`Complex.map_isometryOfOrthonormal_symm_orientation`). This is the hypothesis under which
+Mathlib computes the area form, the quarter turn, the Kähler form, the oriented angle and the
+rotations of an oriented plane in a complex coordinate ({name}`Orientation.areaForm_map_complex`,
+{name}`Orientation.rightAngleRotation_map_complex`, {name}`Orientation.kahler_map_complex`,
+{name (scope := "Mathlib.Geometry.Euclidean.Angle.Oriented.Basic")}`Orientation.oangle_map_complex`,
+{name (scope := "Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation")}`Orientation.rotation_map_complex`).
 
-Congruence by an operator `T` multiplies a skew-adjoint operator `A` of a Euclidean plane by the
-determinant, `T A T⋆ = det T • A` (`ContinuousLinearMap.mul_mul_star_eq_det_smul`). In an
-orthonormal basis this is the identity `M S Mᵀ = det M • S` for `2 × 2` skew-symmetric matrices
-(`Matrix.mul_mul_transpose_eq_det_smul_of_transpose_eq_neg_of_diag_eq_zero`). So an orthogonal
+Congruence by an operator $`T` multiplies a skew-adjoint operator $`A` of a Euclidean plane by the
+determinant, $`T A T^\star = \det T \cdot A`
+({forward}`ContinuousLinearMap.mul_mul_star_eq_det_smul`). In an orthonormal basis this is the
+identity $`M S M^T = \det M \cdot S` for $`2 \times 2` skew-symmetric matrices
+({name}`Matrix.mul_mul_transpose_eq_det_smul_of_transpose_eq_neg_of_diag_eq_zero`). So an orthogonal
 transformation commutes with every skew-adjoint operator when it preserves the orientation and
-anticommutes with it when it reverses the orientation. A trace-free operator `A` of a Euclidean
-plane satisfies `trace (A⋆ A A) = 0` (`ContinuousLinearMap.trace_star_mul_mul_eq_zero`), since
-`A² = -(det A) • 1` by the Cayley–Hamilton theorem; in an orthonormal basis `(eᵢ)` this reads
-`∑ᵢ ⟪A (A eᵢ), A eᵢ⟫ = 0` (`ContinuousLinearMap.sum_inner_apply_apply_eq_zero_of_trace_eq_zero`).
+anticommutes with it when it reverses the orientation. A trace-free operator $`A` of a Euclidean
+plane satisfies $`\operatorname{trace}(A^\star A A) = 0`
+({forward}`ContinuousLinearMap.trace_star_mul_mul_eq_zero`), since $`A^2 = -(\det A) \cdot 1` by the
+Cayley–Hamilton theorem; in an orthonormal basis $`(e_i)` this reads
+$`\sum_i \langle A(A(e_i)), A(e_i)\rangle = 0`
+({forward}`ContinuousLinearMap.sum_inner_apply_apply_eq_zero_of_trace_eq_zero`).
 -/
 
 public section
@@ -88,8 +102,8 @@ namespace Orthonormal
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- In a real inner product plane, an orthonormal pair `(e, e')` is an orthonormal basis: every
-vector is `⟪e, v⟫ e + ⟪e', v⟫ e'`. -/
+/-- In a real inner product plane, an orthonormal pair $`(e, e')` is an orthonormal basis: every
+vector is {lean}`inner ℝ e v • e + inner ℝ e' v • e'`. -/
 theorem eq_inner_smul_add_inner_smul {e e' : E} (h : Orthonormal ℝ ![e, e'])
     (hE : Module.finrank ℝ E = 2) (v : E) : v = inner ℝ e v • e + inner ℝ e' v • e' := by
   let b := (basisOfOrthonormalOfCardEqFinrank h (by simp [hE])).toOrthonormalBasis
@@ -100,7 +114,7 @@ theorem eq_inner_smul_add_inner_smul {e e' : E} (h : Orthonormal ℝ ![e, e'])
   exact hv.symm
 
 /-- In a real inner product plane, the trace is the sum of the diagonal entries in an orthonormal
-pair `(e, e')`: `trace T = ⟪e, T e⟫ + ⟪e', T e'⟫`. -/
+pair $`(e, e')`: {lean}`LinearMap.trace ℝ E T = inner ℝ e (T e) + inner ℝ e' (T e')`. -/
 theorem trace_eq_inner_add_inner {e e' : E} (h : Orthonormal ℝ ![e, e'])
     (hE : Module.finrank ℝ E = 2) (T : E →ₗ[ℝ] E) :
     LinearMap.trace ℝ E T = inner ℝ e (T e) + inner ℝ e' (T e') := by
@@ -109,8 +123,9 @@ theorem trace_eq_inner_add_inner {e e' : E} (h : Orthonormal ℝ ![e, e'])
   rw [LinearMap.trace_eq_sum_inner T b, Fin.sum_univ_two]
   simp [b]
 
-/-- **Parseval's identity in a plane.** In a real inner product plane, the coordinates of `v` in an
-orthonormal pair `(e, e')` satisfy `⟪e, v⟫² + ⟪e', v⟫² = ‖v‖²`. -/
+/-- *Parseval's identity in a plane.* In a real inner product plane, the coordinates of {lean}`v` in
+an orthonormal pair $`(e, e')` satisfy $`\langle e, v\rangle^2 + \langle e', v\rangle^2 = \|v\|^2`.
+-/
 theorem inner_sq_add_inner_sq_eq_norm_sq {e e' : E} (h : Orthonormal ℝ ![e, e'])
     (hE : Module.finrank ℝ E = 2) (v : E) :
     inner ℝ e v ^ 2 + inner ℝ e' v ^ 2 = ‖v‖ ^ 2 := by
@@ -125,10 +140,11 @@ end Orthonormal
 
 namespace TauCeti
 
-/-- **The direction of the frame coordinates of a vector.** If the coordinates
-`⟪e, v / ‖v‖⟫ + ⟪e', v / ‖v‖⟫ i` of the direction of `v` in a pair `(e, e')` form a unit complex
-number `z`, then `z` is the direction `c / ‖c‖` of the coordinates `c = ⟪e, v⟫ + ⟪e', v⟫ i` of `v`;
-in particular `‖c‖ = ‖v‖`. -/
+/-- *The direction of the frame coordinates of a vector.* If the coordinates
+$`\langle e, v / \|v\|\rangle + \langle e', v / \|v\|\rangle i` of the direction of {lean}`v` in a
+pair $`(e, e')` form a unit complex number {lean}`z`, then {lean}`z` is the direction $`c / \|c\|`
+of the coordinates $`c = \langle e, v\rangle + \langle e', v\rangle i` of {lean}`v`; in particular
+$`\|c\| = \|v\|`. -/
 theorem eq_inner_add_inner_mul_I_div_norm_of_norm_eq_one {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] {e e' v : E} {z : ℂ} (hz : ‖z‖ = 1)
     (h : z = inner ℝ e (‖v‖⁻¹ • v) + inner ℝ e' (‖v‖⁻¹ • v) * Complex.I) :
@@ -169,32 +185,33 @@ theorem rightAngleRotation_basis_one (hb : b.toBasis.orientation = o) :
     o.rightAngleRotation (b 1) = -b 0 := by
   rw [← o.rightAngleRotation_basis_zero hb, rightAngleRotation_rightAngleRotation]
 
-/-- In a positively oriented orthonormal basis `(e₀, e₁)`, the quarter turn of an oriented plane
-is `z ↦ ⟪z, e₀⟫ e₁ - ⟪z, e₁⟫ e₀`. -/
+/-- In a positively oriented orthonormal basis $`(e_0, e_1)`, the quarter turn of an oriented plane
+is $`z \mapsto \langle z, e_0\rangle e_1 - \langle z, e_1\rangle e_0`. -/
 theorem rightAngleRotation_eq_inner_smul_sub_inner_smul (hb : b.toBasis.orientation = o)
     (z : E) : o.rightAngleRotation z = inner ℝ z (b 0) • b 1 - inner ℝ z (b 1) • b 0 := by
   conv_lhs => rw [← b.sum_repr' z, Fin.sum_univ_two]
   simp [o.rightAngleRotation_basis_zero hb, o.rightAngleRotation_basis_one hb,
     real_inner_comm z, sub_eq_add_neg]
 
-/-- In an oriented plane, `o.areaForm a x = 0` implies the scaled identity
-`‖a‖ ^ 2 • x = ⟪a, x⟫ • a`, including when `a = 0`. -/
+/-- In an oriented plane, {lean}`o.areaForm a x = 0` implies the scaled identity
+{lean}`‖a‖ ^ 2 • x = inner ℝ a x • a`, including when $`a = 0`. -/
 theorem sq_norm_smul_eq_of_areaForm_eq_zero {a x : E} (h : o.areaForm a x = 0) :
     ‖a‖ ^ 2 • x = inner ℝ a x • a := by
   refine ext_inner_right ℝ fun y ↦ ?_
   rw [real_inner_smul_left, real_inner_smul_left, ← o.inner_mul_inner_add_areaForm_mul_areaForm,
     h, zero_mul, add_zero]
 
-/-- The area form `ω(x, y)` is nonzero exactly when `x` is nonzero and `y` is not a multiple of
-`x`. -/
+/-- The area form $`\omega(x, y)` is nonzero exactly when {lean}`x` is nonzero and {lean}`y` is not
+a multiple of {lean}`x`. -/
 theorem areaForm_ne_zero_iff {x y : E} :
     o.areaForm x y ≠ 0 ↔ x ≠ 0 ∧ ∀ c : ℝ, y ≠ c • x := by
   rw [← TauCeti.abs_real_inner_lt_norm_iff,
     ← pow_lt_pow_iff_left₀ (abs_nonneg _) (by positivity) two_ne_zero, sq_abs, mul_pow,
     ← o.inner_sq_add_areaForm_sq x y, lt_add_iff_pos_right, sq_pos_iff]
 
-/-- For unit vectors `a`, `b` of an oriented plane, `√(1 - ⟪a, b⟫²) = |ω(a, b)|`: the inner
-product and the area form are the cosine and the sine of the angle from `a` to `b`. -/
+/-- For unit vectors {lean}`a`, {lean}`b` of an oriented plane,
+$`\sqrt{1 - \langle a, b\rangle^2} = |\omega(a, b)|`: the inner product and the area form are the
+cosine and the sine of the angle from {lean}`a` to {lean}`b`. -/
 theorem sqrt_one_sub_inner_sq_eq_abs_areaForm {a b : E} (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) :
     √(1 - inner ℝ a b ^ 2) = |o.areaForm a b| := by
   have h := o.inner_sq_add_areaForm_sq a b
@@ -202,7 +219,7 @@ theorem sqrt_one_sub_inner_sq_eq_abs_areaForm {a b : E} (ha : ‖a‖ = 1) (hb :
   rw [← Real.sqrt_sq_eq_abs, ← h, add_sub_cancel_left]
 
 /-- Two unit vectors of an oriented plane with nonzero area form are not parallel, so their inner
-product lies in `(-1, 1)`. -/
+product lies in $`(-1, 1)`. -/
 theorem inner_mem_Ioo_of_areaForm_ne_zero {a b : E} (ha : ‖a‖ = 1) (hb : ‖b‖ = 1)
     (h : o.areaForm a b ≠ 0) : inner ℝ a b ∈ Set.Ioo (-1) 1 := by
   have hsq := o.inner_sq_add_areaForm_sq a b
@@ -210,9 +227,9 @@ theorem inner_mem_Ioo_of_areaForm_ne_zero {a b : E} (ha : ‖a‖ = 1) (hb : ‖
   have hlt : inner ℝ a b ^ 2 < 1 := by nlinarith [sq_pos_of_ne_zero h]
   exact abs_lt.1 ((sq_lt_one_iff_abs_lt_one _).1 hlt)
 
-/-- **Symmetric maps are the skew maps for the area form, rotated.** A linear map `S` of an
-oriented Euclidean plane is symmetric exactly when `J S`, for the quarter turn `J`, is skew for the
-area form: `ω (J (S v)) w + ω v (J (S w)) = 0`. -/
+/-- *Symmetric maps are the skew maps for the area form, rotated.* A linear map {lean}`S` of an
+oriented Euclidean plane is symmetric exactly when $`J S`, for the quarter turn $`J`, is skew for
+the area form: $`\omega(J(S(v)), w) + \omega(v, J(S(w))) = 0`. -/
 theorem areaForm_rightAngleRotation_add_areaForm_rightAngleRotation_eq_zero_iff
     (S : E →ₗ[ℝ] E) :
     (∀ v w, o.areaForm (o.rightAngleRotation (S v)) w +
@@ -232,15 +249,15 @@ attribute [local instance] FiniteDimensional.of_fact_finrank_eq_two
 
 local notation "J" => o.rightAngleRotation
 
-/-- The trace in the positively oriented orthonormal frame `(e, J e)` of an oriented plane:
-`trace T = ⟪e, T e⟫ + ⟪J e, T (J e)⟫`. -/
+/-- The trace in the positively oriented orthonormal frame $`(e, J(e))` of an oriented plane:
+$`\operatorname{trace}(T) = \langle e, T(e)\rangle + \langle J(e), T(J(e))\rangle`. -/
 theorem trace_eq_inner_add_inner {e : E} (he : ‖e‖ = 1) (T : E →ₗ[ℝ] E) :
     LinearMap.trace ℝ E T = ⟪e, T e⟫_ℝ + ⟪J e, T (J e)⟫_ℝ :=
   (TauCeti.orthonormal_self_apply_of_skew_of_sq_neg_id o.inner_rightAngleRotation_swap'
     o.rightAngleRotation_rightAngleRotation he).trace_eq_inner_add_inner Fact.out T
 
-/-- Two linear maps of an oriented plane agree once their matrix entries in the frame `(e, J e)`
-agree, for any nonzero `e`. -/
+/-- Two linear maps of an oriented plane agree once their matrix entries in the frame $`(e, J(e))`
+agree, for any nonzero {lean}`e`. -/
 theorem ext_inner_frame {e : E} (he : e ≠ 0) {X Y : E →ₗ[ℝ] E}
     (h : ∀ v ∈ ({e, J e} : Set E), ∀ w ∈ ({e, J e} : Set E), ⟪X v, w⟫_ℝ = ⟪Y v, w⟫_ℝ) :
     X = Y := by
@@ -250,7 +267,7 @@ theorem ext_inner_frame {e : E} (he : e ≠ 0) {X Y : E →ₗ[ℝ] E}
   exact h _ (hb i) _ (hb j)
 
 /-- Every vector of an oriented plane expands in the positively oriented orthonormal frame
-`(e, J e)`: `v = ⟪e, v⟫ e + ⟪J e, v⟫ J e`. -/
+$`(e, J(e))`: $`v = \langle e, v\rangle e + \langle J(e), v\rangle J(e)`. -/
 theorem eq_inner_smul_add_inner_smul {e : E} (he : ‖e‖ = 1) (v : E) :
     v = ⟪e, v⟫_ℝ • e + ⟪J e, v⟫_ℝ • J e :=
   (TauCeti.orthonormal_self_apply_of_skew_of_sq_neg_id o.inner_rightAngleRotation_swap'
@@ -262,8 +279,9 @@ theorem trace_rightAngleRotation :
     LinearMap.trace ℝ E ((J : E ≃L[ℝ] E) : E →ₗ[ℝ] E) = 0 := by
   simp [LinearMap.trace_eq_sum_inner _ (stdOrthonormalBasis ℝ E)]
 
-/-- **The Binet–Cauchy identity in an oriented plane**:
-`ω(a, b) ω(u, v) = ⟪a, u⟫ ⟪b, v⟫ - ⟪a, v⟫ ⟪b, u⟫`, where `ω` is the area form. -/
+/-- *The Binet–Cauchy identity in an oriented plane*:
+$`\omega(a, b)\,\omega(u, v) = \langle a, u\rangle \langle b, v\rangle - \langle a, v\rangle \langle b, u\rangle`,
+where $`\omega` is the area form. -/
 theorem areaForm_mul_areaForm (a b u v : E) :
     o.areaForm a b * o.areaForm u v = ⟪a, u⟫_ℝ * ⟪b, v⟫_ℝ - ⟪a, v⟫_ℝ * ⟪b, u⟫_ℝ := by
   obtain ⟨e, he⟩ : ∃ e : E, ‖e‖ = 1 :=
@@ -276,7 +294,8 @@ theorem areaForm_mul_areaForm (a b u v : E) :
   simp [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, he]
   ring
 
-/-- In an oriented plane, `J A + A† J = (trace A) J` for every operator `A`. -/
+/-- In an oriented plane, $`J A + A^\dagger J = \operatorname{trace}(A)\, J` for every operator
+{lean}`A`. -/
 theorem rightAngleRotation_comp_add_adjoint_comp_eq_trace_smul_rightAngleRotation (A : E →L[ℝ] E) :
     (J : E →L[ℝ] E) ∘L A + ContinuousLinearMap.adjoint A ∘L (J : E →L[ℝ] E) =
       LinearMap.trace ℝ E (A : E →ₗ[ℝ] E) • (J : E →L[ℝ] E) := by
@@ -293,9 +312,10 @@ theorem rightAngleRotation_comp_add_adjoint_comp_eq_trace_smul_rightAngleRotatio
   simp [ContinuousLinearMap.adjoint_inner_left, h₁, h₂, inner_add_left, inner_add_right,
     inner_smul_left, inner_smul_right, he, real_inner_comm e (J e)]
 
-/-- **The skew-adjoint part of an operator of an oriented plane is a multiple of the quarter
-turn**: `A - A† = -(trace (J A)) J`. In the frame `(e, J e)` the coefficient
-`-trace (J A) = ⟪J e, A e⟫ - ⟪e, A (J e)⟫` is the difference of the off-diagonal entries of `A`. -/
+/-- *The skew-adjoint part of an operator of an oriented plane is a multiple of the quarter turn*:
+$`A - A^\dagger = -\operatorname{trace}(J A)\, J`. In the frame $`(e, J(e))` the coefficient
+$`-\operatorname{trace}(J A) = \langle J(e), A(e)\rangle - \langle e, A(J(e))\rangle` is the
+difference of the off-diagonal entries of {lean}`A`. -/
 theorem sub_adjoint_eq_neg_trace_smul_rightAngleRotation (A : E →L[ℝ] E) :
     A - ContinuousLinearMap.adjoint A =
       -LinearMap.trace ℝ E ((J : E →L[ℝ] E) ∘L A : E →L[ℝ] E) • (J : E →L[ℝ] E) := by
@@ -317,17 +337,17 @@ end Orientation
 namespace Complex
 
 open scoped InnerProductSpace in
-/-- The complex coordinate of `x` given by `Complex.isometryOfOrthonormal b` is
-`⟪x, b₀⟫ + i ⟪x, b₁⟫`. -/
+/-- The complex coordinate of {lean}`x` given by {lean}`Complex.isometryOfOrthonormal b` is
+$`\langle x, b_0\rangle + i \langle x, b_1\rangle`. -/
 theorem isometryOfOrthonormal_symm_apply_eq_mk {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] (b : OrthonormalBasis (Fin 2) ℝ E) (x : E) :
     (Complex.isometryOfOrthonormal b).symm x = ⟨⟪x, b 0⟫_ℝ, ⟪x, b 1⟫_ℝ⟩ := by
   rw [Complex.isometryOfOrthonormal_symm_apply]
   apply Complex.ext <;> simp [b.coe_toBasis_repr_apply, b.repr_apply_apply, real_inner_comm]
 
-/-- The complex coordinate of a Euclidean plane given by an orthonormal basis `b`, the inverse of
-`Complex.isometryOfOrthonormal b`, carries the orientation of `b` to the standard orientation of
-`ℂ`. -/
+/-- The complex coordinate of a Euclidean plane given by an orthonormal basis {lean}`b`, the inverse
+of {lean}`Complex.isometryOfOrthonormal b`, carries the orientation of {lean}`b` to the standard
+orientation of $`\mathbb{C}`. -/
 theorem map_isometryOfOrthonormal_symm_orientation {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] (b : OrthonormalBasis (Fin 2) ℝ E) :
     Orientation.map (Fin 2) (Complex.isometryOfOrthonormal b).symm.toLinearEquiv
@@ -339,14 +359,14 @@ theorem map_isometryOfOrthonormal_symm_orientation {E : Type*} [NormedAddCommGro
 
 attribute [local instance] Complex.finrank_real_complex_fact
 
-/-- The normalized complex volume form evaluates to one on the basis `(1, I)`. -/
+/-- The normalized complex volume form evaluates to one on the basis $`(1, I)`. -/
 theorem orientation_volumeFormL_one_I :
     Complex.orientation.volumeFormL ![1, I] = 1 := by
   simpa [coe_basisOneI] using
     Complex.orientation.volumeFormL_apply_orthonormal Complex.orthonormalBasisOneI rfl
 
-/-- The continuous volume form of `ℂ` is the area form `dx ∧ dy`: on a pair of vectors `(v, w)` it
-is `Im (conj v * w)`. -/
+/-- The continuous volume form of $`\mathbb{C}` is the area form $`dx \land dy`: on a pair of
+vectors $`(v, w)` it is $`\operatorname{Im}(\operatorname{conj}(v) \cdot w)`. -/
 theorem orientation_volumeFormL_apply (v : Fin 2 → ℂ) :
     Complex.orientation.volumeFormL v = (conj (v 0) * v 1).im := by
   rw [Orientation.volumeFormL_apply, ← Complex.areaForm, Orientation.areaForm_to_volumeForm]
@@ -354,8 +374,8 @@ theorem orientation_volumeFormL_apply (v : Fin 2 → ℂ) :
   ext i
   fin_cases i <;> rfl
 
-/-- Contracting the area form `dx ∧ dy` of `ℂ`, scaled by `c`, with a vector `w` gives the
-one-form `(w.re dy - w.im dx) c`. -/
+/-- Contracting the area form $`dx \land dy` of $`\mathbb{C}`, scaled by {lean}`c`, with a vector
+{lean}`w` gives the one-form $`(\operatorname{re}(w)\, dy - \operatorname{im}(w)\, dx)\, c`. -/
 theorem orientation_volumeFormL_smulRight_curryLeft {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] (c : F) (w : ℂ) :
     (Complex.orientation.volumeFormL.smulRight c).curryLeft w =
@@ -375,8 +395,9 @@ namespace ContinuousAlternatingMap
 
 open Complex
 
-/-- Every real two-form on `ℂ` is a multiple of the area form `dx ∧ dy`: on a pair of vectors
-`(v, w)` it is its value on the basis `(1, I)` times `Im (conj v * w)`. -/
+/-- Every real two-form on $`\mathbb{C}` is a multiple of the area form $`dx \land dy`: on a pair of
+vectors $`(v, w)` it is its value on the basis $`(1, I)` times
+$`\operatorname{Im}(\operatorname{conj}(v) \cdot w)`. -/
 theorem apply_eq_apply_one_I_mul_im (α : ℂ [⋀^Fin 2]→L[ℝ] ℝ) (v : Fin 2 → ℂ) :
     α v = α ![1, I] * (conj (v 0) * v 1).im := by
   have h := congrArg (· v) (α.toAlternatingMap.eq_smul_basis_det basisOneI)
@@ -387,8 +408,8 @@ theorem apply_eq_apply_one_I_mul_im (α : ℂ [⋀^Fin 2]→L[ℝ] ℝ) (v : Fin
   simp only [mul_im, conj_re, conj_im]
   ring
 
-/-- Multiplying both vectors by `c` scales a real two-form on `ℂ` by `|c|²`:
-`α(c u, c v) = |c|² α(u, v)`. -/
+/-- Multiplying both vectors by {lean}`c` scales a real two-form on $`\mathbb{C}` by $`|c|^2`:
+$`\alpha(c u, c v) = |c|^2 \alpha(u, v)`. -/
 theorem apply_mul_mul (α : ℂ [⋀^Fin 2]→L[ℝ] ℝ) (c u v : ℂ) :
     α ![c * u, c * v] = ‖c‖ ^ 2 * α ![u, v] := by
   rw [apply_eq_apply_one_I_mul_im, apply_eq_apply_one_I_mul_im α ![u, v], ← normSq_eq_norm_sq,
@@ -396,14 +417,15 @@ theorem apply_mul_mul (α : ℂ [⋀^Fin 2]→L[ℝ] ℝ) (c u v : ℂ) :
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, mul_im, mul_re, conj_re, conj_im]
   ring
 
-/-- Every real two-form on `ℂ` is invariant under multiplication by `I`:
-`α(I u, I v) = α(u, v)`. -/
+/-- Every real two-form on $`\mathbb{C}` is invariant under multiplication by {name}`I`:
+$`\alpha(I u, I v) = \alpha(u, v)`. -/
 @[simp]
 theorem apply_I_mul_I_mul (α : ℂ [⋀^Fin 2]→L[ℝ] ℝ) (u v : ℂ) :
     α ![I * u, I * v] = α ![u, v] := by
   rw [apply_mul_mul, norm_I, one_pow, one_mul]
 
-/-- A real two-form on `ℂ` takes the value `α(1, I) |u|²` on the pair `(u, I u)`. -/
+/-- A real two-form on $`\mathbb{C}` takes the value $`\alpha(1, I)\, |u|^2` on the pair
+$`(u, I u)`. -/
 theorem apply_I_mul_eq_apply_one_I_mul_norm_sq (α : ℂ [⋀^Fin 2]→L[ℝ] ℝ) (u : ℂ) :
     α ![u, I * u] = α ![1, I] * ‖u‖ ^ 2 := by
   rw [mul_comm I, mul_comm (α _), ← apply_mul_mul, mul_one]
@@ -417,10 +439,11 @@ open scoped InnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **Congruence multiplies a skew-adjoint operator of a Euclidean plane by the determinant.** For
-a skew-adjoint operator `A` of a two-dimensional real inner product space and any operator `T`,
-`T A T⋆ = det T • A`. In particular an orthogonal transformation commutes with `A` when it
-preserves the orientation and anticommutes with it when it reverses the orientation. -/
+/-- *Congruence multiplies a skew-adjoint operator of a Euclidean plane by the determinant.* For a
+skew-adjoint operator {lean}`A` of a two-dimensional real inner product space and any operator
+{lean}`T`, $`T A T^\star = \det T \cdot A`. In particular an orthogonal transformation commutes with
+{lean}`A` when it preserves the orientation and anticommutes with it when it reverses the
+orientation. -/
 theorem mul_mul_star_eq_det_smul (hE : Module.finrank ℝ E = 2) {A : E →L[ℝ] E}
     (hA : A ∈ skewAdjoint (E →L[ℝ] E)) (T : E →L[ℝ] E) : T * A * star T = T.det • A := by
   -- Read both sides as matrices in an orthonormal basis, through the star algebra equivalence
@@ -439,10 +462,11 @@ theorem mul_mul_star_eq_det_smul (hE : Module.finrank ℝ E = 2) {A : E →L[ℝ
     Matrix.star_eq_conjTranspose, Matrix.conjTranspose_eq_transpose_of_trivial] using
     Matrix.mul_mul_transpose_eq_det_smul_of_transpose_eq_neg_of_diag_eq_zero (φ T) hA' hd
 
-/-- **A trace-free operator of a Euclidean plane**: if `trace A = 0` in dimension two, then
-`trace (A⋆ A A) = 0`, as `A² = -(det A) • 1`. In an orthonormal basis `(eᵢ)` this reads
-`∑ᵢ ⟪A eᵢ, A (A eᵢ)⟫ = 0`, the pointwise cancellation behind the orthogonality of the convective
-term and the Laplacian of a planar divergence-free field. -/
+/-- *A trace-free operator of a Euclidean plane*: if {tactic}`trace A = 0` in dimension two, then
+$`\operatorname{trace}(A^\star A A) = 0`, as $`A^2 = -(\det A) \cdot 1`. In an orthonormal basis
+$`(e_i)` this reads $`\sum_i \langle A(e_i), A(A(e_i))\rangle = 0`, the pointwise cancellation
+behind the orthogonality of the convective term and the Laplacian of a planar divergence-free field.
+-/
 theorem trace_star_mul_mul_eq_zero (hE : Module.finrank ℝ E = 2) {A : E →L[ℝ] E}
     (hA : LinearMap.trace ℝ E A = 0) : LinearMap.trace ℝ E (star A * A * A) = 0 := by
   -- Read the traces as matrix traces in an orthonormal basis, through the star algebra
@@ -460,9 +484,10 @@ theorem trace_star_mul_mul_eq_zero (hE : Module.finrank ℝ E = 2) {A : E →L[�
   rw [h₁₁]
   ring
 
-/-- For a trace-free operator `A` of a Euclidean plane, `∑ᵢ ⟪A (A eᵢ), A eᵢ⟫ = 0` in every
-orthonormal basis `(eᵢ)`: this is `trace (A⋆ A A) = 0`
-(`ContinuousLinearMap.trace_star_mul_mul_eq_zero`) written in the basis. -/
+/-- For a trace-free operator {lean}`A` of a Euclidean plane,
+$`\sum_i \langle A(A(e_i)), A(e_i)\rangle = 0` in every orthonormal basis $`(e_i)`: this is
+$`\operatorname{trace}(A^\star A A) = 0` ({name}`ContinuousLinearMap.trace_star_mul_mul_eq_zero`)
+written in the basis. -/
 theorem sum_inner_apply_apply_eq_zero_of_trace_eq_zero {ι : Type*} [Fintype ι]
     (hE : Module.finrank ℝ E = 2) {A : E →L[ℝ] E} (hA : LinearMap.trace ℝ E A = 0)
     (e : OrthonormalBasis ι ℝ E) : ∑ i, ⟪A (A (e i)), A (e i)⟫_ℝ = 0 := by

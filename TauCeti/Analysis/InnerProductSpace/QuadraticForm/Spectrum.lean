@@ -9,17 +9,19 @@ public import TauCeti.Analysis.InnerProductSpace.ContinuousFunctionalCalculus
 public import TauCeti.Analysis.InnerProductSpace.Projection.Completeness
 public import TauCeti.Analysis.InnerProductSpace.QuadraticForm.Bounds
 
+set_option doc.verso true
+
 /-!
 # Spectral bounds and quadratic forms
 
-For bounded self-adjoint operators on complete Hilbert spaces over `RCLike`, a spectral
+For bounded self-adjoint operators on complete Hilbert spaces over {name}`RCLike`, a spectral
 half-line gives the corresponding quadratic-form bound. Applied to an invariant orthogonally
 complemented subspace, this turns the spectrum of the actual restriction into a form bound on
 that subspace. These bridges allow spectral separation hypotheses to be used in form estimates.
 
 ## Provenance
 
-Adapted from `ForTauCeti/Analysis/InnerProductSpace/SpectralOrder.lean` in the Kitware DKPS
+Adapted from the file ForTauCeti/Analysis/InnerProductSpace/SpectralOrder.lean in the Kitware DKPS
 formalization, Jon Crall, Claude Opus 4.8 and GPT 5.6 High, Apache-2.0. The original spectral-order
 and restriction argument is retained; the continuous functional calculus and form-bound
 predicates are the native APIs.

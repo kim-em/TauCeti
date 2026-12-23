@@ -7,24 +7,28 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 import TauCeti.Analysis.InnerProductSpace.Projection.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Splitting `B B†` along a subspace
+# Splitting $`B B^\dagger` along a subspace
 
-Let `A` and `B` be linear maps between finite-dimensional inner product spaces that agree on a
-subspace `L`, and let `P_L` be the orthogonal projection onto `L`. Then `B = A P_L + C` with
-`C = B - A P_L`, and `C` vanishes on `L`, so the cross terms of `B B†` vanish:
-`B B† = (A P_L) (A P_L)† + C C†`. The second summand is zero exactly when `C = 0`, that is when
-`B = A P_L`.
+Let $`A` and $`B` be linear maps between finite-dimensional inner product spaces that agree on a
+subspace $`L`, and let $`P_L` be the orthogonal projection onto $`L`. Then $`B = A P_L + C` with
+$`C = B - A P_L`, and $`C` vanishes on $`L`, so the cross terms of $`B B^\dagger` vanish:
+$`B B^\dagger = (A P_L) (A P_L)^\dagger + C C^\dagger`. The second summand is zero exactly when
+$`C = 0`, that is when $`B = A P_L`.
 
-In statistics, `B B†` is the covariance operator of `B ε` for white noise `ε` of unit variance,
-and this splitting is the operator form of the Gauss–Markov theorem
-(`TauCeti.IsCenteredWithCovariance.comp_of_eqOn`).
+In statistics, $`B B^\dagger` is the covariance operator of $`B \varepsilon` for white noise
+$`\varepsilon` of unit variance, and this splitting is the operator form of the Gauss–Markov theorem
+({name (scope := "TauCeti.Statistics.LinearModel.GaussMarkov")}`TauCeti.IsCenteredWithCovariance.comp_of_eqOn`).
 
 ## Main results
 
-* `Set.EqOn.comp_adjoint_eq_add`: the splitting of `B B†`.
-* `Set.EqOn.comp_adjoint_eq_iff`: `B B† = (A P_L) (A P_L)†` exactly when `B = A P_L`.
+* {forward}`Set.EqOn.comp_adjoint_eq_add`: the splitting of $`B B^\dagger`.
+* {forward}`Set.EqOn.comp_adjoint_eq_iff`: $`B B^\dagger = (A P_L) (A P_L)^\dagger` exactly when
+  $`B = A P_L`.
 -/
 
 public section
@@ -36,8 +40,8 @@ variable {𝕜 F G : Type*} [RCLike 𝕜] [NormedAddCommGroup F] [InnerProductSp
 
 open LinearMap
 
-/-- If the linear maps `A` and `B` agree on the subspace `L`, then
-`B B† = (A P_L) (A P_L)† + (B - A P_L) (B - A P_L)†`. -/
+/-- If the linear maps {lean}`A` and {lean}`B` agree on the subspace {lean}`L`, then
+$`B B^\dagger = (A P_L) (A P_L)^\dagger + (B - A P_L) (B - A P_L)^\dagger`. -/
 theorem comp_adjoint_eq_add {A B : F →ₗ[𝕜] G} {L : Submodule 𝕜 F} (hAB : Set.EqOn B A L) :
     B ∘ₗ B.adjoint =
       (A ∘ₗ L.starProjection.toLinearMap) ∘ₗ (A ∘ₗ L.starProjection.toLinearMap).adjoint +
@@ -58,8 +62,8 @@ theorem comp_adjoint_eq_add {A B : F →ₗ[𝕜] G} {L : Submodule 𝕜 F} (hAB
   simp only [map_sub, adjoint_comp, hpa, comp_sub, sub_comp, comp_assoc, hpB, h₁, h₂]
   abel
 
-/-- If the linear maps `A` and `B` agree on the subspace `L`, then `B B† = (A P_L) (A P_L)†`
-exactly when `B = A P_L`. -/
+/-- If the linear maps {lean}`A` and {lean}`B` agree on the subspace {lean}`L`, then
+$`B B^\dagger = (A P_L) (A P_L)^\dagger` exactly when $`B = A P_L`. -/
 theorem comp_adjoint_eq_iff {A B : F →ₗ[𝕜] G} {L : Submodule 𝕜 F} (hAB : Set.EqOn B A L) :
     B ∘ₗ B.adjoint =
         (A ∘ₗ L.starProjection.toLinearMap) ∘ₗ (A ∘ₗ L.starProjection.toLinearMap).adjoint ↔

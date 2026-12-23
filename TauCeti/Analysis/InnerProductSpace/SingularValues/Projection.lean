@@ -7,21 +7,24 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.SingularValues
 import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Frobenius.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The part of a linear map captured by a subspace
 
-Let `A : E →ₗ[𝕜] F` be a linear map between finite-dimensional inner product spaces and let `W` be
-a subspace of `F` of dimension `k`. For every orthonormal basis `b` of `E`, the squared norms of
-the orthogonal projections of the vectors `A (b i)` to `W` add up to at most `σ₀² + ⋯ + σₖ₋₁²`, the
-sum of the `k` largest squared singular values of `A`
-(`LinearMap.sum_sq_norm_starProjection_apply_le`). In the language of principal component
-analysis, no `k`-dimensional subspace captures more of the total squared length of the vectors
-`A (b i)` than the `k` leading singular directions do.
+Let $`A`, a $`\Bbbk`-linear map from $`E` to $`F`, be a linear map between finite-dimensional inner
+product spaces and let $`W` be a subspace of $`F` of dimension $`k`. For every orthonormal basis
+$`b` of $`E`, the squared norms of the orthogonal projections of the vectors $`A(b(i))` to $`W` add
+up to at most $`\sigma_0^2 + \cdots + \sigma_{k-1}^2`, the sum of the $`k` largest squared singular
+values of $`A` ({forward}`LinearMap.sum_sq_norm_starProjection_apply_le`). In the language of
+principal component analysis, no $`k`-dimensional subspace captures more of the total squared length
+of the vectors $`A(b(i))` than the $`k` leading singular directions do.
 
 ## References
 
-* R. A. Horn and C. R. Johnson, *Matrix Analysis*, second edition, Cambridge University Press,
+* R. A. Horn and C. R. Johnson, _Matrix Analysis_, second edition, Cambridge University Press,
   2013, Section 7.4.
 -/
 
@@ -35,9 +38,9 @@ variable {𝕜 E F ι : Type*} [RCLike 𝕜] [Fintype ι]
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
 
-/-- The squared norms of the projections to a subspace `W` of the images under `A` of an
-orthonormal basis add up to at most the sum of the `dim W` largest squared singular values
-of `A`. -/
+/-- The squared norms of the projections to a subspace {lean}`W` of the images under {lean}`A` of an
+orthonormal basis add up to at most the sum of the $`\dim W` largest squared singular values
+of {lean}`A`. -/
 theorem sum_sq_norm_starProjection_apply_le (A : E →ₗ[𝕜] F) (b : OrthonormalBasis ι 𝕜 E)
     (W : Submodule 𝕜 F) :
     ∑ i, ‖W.starProjection (A (b i))‖ ^ 2 ≤

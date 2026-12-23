@@ -10,19 +10,22 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Analysis.Normed.Group.BallSphere
 public import Mathlib.Topology.ContinuousMap.Algebra
 public import Mathlib.Topology.Homotopy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trigonometric combinations of orthogonal unit vectors
 
-For orthogonal unit vectors `p, q` in a real inner product space, the combination
-`cos(t) p + sin(t) q` has norm one. This supplies the unit-sphere membership needed
+For orthogonal unit vectors $`p, q` in a real inner product space, the combination
+$`\cos(t) p + \sin(t) q` has norm one. This supplies the unit-sphere membership needed
 to parametrize great circles without any manifold or finite-dimensional assumptions.
 
-Following the half great circles `t ↦ cos (π t) • f x + sin (π t) • v x` from `f x` to `-f x`, a
-map `f` into the unit sphere is homotopic to its antipode `-f` as soon as it has a unit normal
-field `v`, a map into the unit sphere with `v x` orthogonal to `f x` for every `x`
-(`ContinuousMap.homotopic_neg_of_inner_eq_zero`). For `f` the identity of the sphere, `v` is a
-unit tangent vector field; this is the homotopy behind the hairy ball theorem.
+Following the half great circles $`t \mapsto \cos(\pi t) \cdot f(x) + \sin(\pi t) \cdot v(x)` from
+$`f(x)` to $`-f(x)`, a map $`f` into the unit sphere is homotopic to its antipode $`-f` as soon as
+it has a unit normal field $`v`, a map into the unit sphere with $`v(x)` orthogonal to $`f(x)` for
+every $`x` ({forward}`ContinuousMap.homotopic_neg_of_inner_eq_zero`). For $`f` the identity of the
+sphere, $`v` is a unit tangent vector field; this is the homotopy behind the hairy ball theorem.
 -/
 
 public section
@@ -58,10 +61,10 @@ open TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {X : Type*}
   [TopologicalSpace X]
 
-/-- **A map into the sphere with a unit normal field is homotopic to its antipode.** If
-`f, v : X → S` are maps into the unit sphere `S` of a real inner product space with `v x`
-orthogonal to `f x` for every `x`, then `f` is homotopic to `-f`, through the half great circles
-`t ↦ cos (π t) • f x + sin (π t) • v x`. -/
+/-- *A map into the sphere with a unit normal field is homotopic to its antipode.* If
+$`f, v : X \to S` are maps into the unit sphere $`S` of a real inner product space with $`v(x)`
+orthogonal to $`f(x)` for every $`x`, then {lean}`f` is homotopic to $`-f`, through the half great
+circles $`t \mapsto \cos(\pi t) \cdot f(x) + \sin(\pi t) \cdot v(x)`. -/
 theorem homotopic_neg_of_inner_eq_zero (f v : C(X, sphere (0 : E) 1))
     (h : ∀ x, inner ℝ (f x : E) (v x : E) = 0) : f.Homotopic (-f) :=
   ⟨{ toFun p := ⟨Real.cos (Real.pi * p.1) • (f p.2 : E) + Real.sin (Real.pi * p.1) • (v p.2 : E),

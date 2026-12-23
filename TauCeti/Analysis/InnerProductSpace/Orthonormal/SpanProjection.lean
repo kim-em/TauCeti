@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.BasisSpan
 public import TauCeti.Analysis.InnerProductSpace.Orthonormal.Family
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projections onto selected orthonormal-basis spans
@@ -17,13 +20,13 @@ spans the orthogonal complement of the selected span.
 
 ## Main result
 
-* `OrthonormalBasis.norm_starProjection_orthogonal_spanIndices_sq`: the
+* {forward}`OrthonormalBasis.norm_starProjection_orthogonal_spanIndices_sq`: the
   complementary projection norm as a sum of squared inner products.
 
 ## Source
 
 The selected-span construction is adapted from the AIQ-Kitware DKPS
-formalization (`ForTauCeti/Analysis/InnerProductSpace/BasisSpan.lean`,
+formalization (file ForTauCeti/Analysis/InnerProductSpace/BasisSpan.lean,
 Apache-2.0). This proof specializes the orthonormal-family Parseval identity.
 -/
 

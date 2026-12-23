@@ -8,37 +8,42 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import TauCeti.Algebra.Quaternion.ComplexMatrix
 public import TauCeti.LinearAlgebra.UnitaryGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The standard quaternionic structure of `ℂ²`
+# The standard quaternionic structure of $`\mathbb{C}^2`
 
-On `ℂ²` the standard quaternionic structure is `j (z₀, z₁) = (-conj z₁, conj z₀)`: a
-conjugate-linear isometry squaring to `-1`, which is left multiplication by `j` under
-`ℂ² = ℍ`. It carries a complex matrix `A` to the conjugate transpose of the adjugate of `A`, which
-for a unitary matrix `U` is `conj (det U) • U`. So `j` commutes with `SU(2)` and twists `U(2)` by
-the inverse determinant. The matrices commuting with `j` are exactly the real quaternions,
-embedded by `Quaternion.toComplexMatrix`.
+On $`\mathbb{C}^2` the standard quaternionic structure is
+$`j(z_0, z_1) = (-\operatorname{conj}(z_1), \operatorname{conj}(z_0))`: a conjugate-linear isometry
+squaring to $`-1`, which is left multiplication by $`j` under $`\mathbb{C}^2 = \mathbb{H}`. It
+carries a complex matrix $`A` to the conjugate transpose of the adjugate of $`A`, which for a
+unitary matrix $`U` is $`\operatorname{conj}(\det U) \cdot U`. So $`j` commutes with
+$`\operatorname{SU}(2)` and twists $`U(2)` by the inverse determinant. The matrices commuting with
+$`j` are exactly the real quaternions, embedded by {name}`Quaternion.toComplexMatrix`.
 
 ## Main definitions
 
-* `TauCeti.stdQuaternionicStructure`: the quaternionic structure `(z₀, z₁) ↦ (-conj z₁, conj z₀)`
-  of `ℂ²`.
+* {forward}`TauCeti.stdQuaternionicStructure`: the quaternionic structure
+  $`(z_0, z_1) \mapsto (-\operatorname{conj}(z_1), \operatorname{conj}(z_0))` of $`\mathbb{C}^2`.
 
 ## Main results
 
-* `TauCeti.stdQuaternionicStructure_stdQuaternionicStructure`: the standard structure squares
-  to `-1`.
-* `TauCeti.stdQuaternionicStructure_toEuclideanLin`: `j ∘ A = (star (adjugate A)) ∘ j`.
-* `TauCeti.stdQuaternionicStructure_toEuclideanLin_of_mem_unitaryGroup`: for unitary `U`,
-  `j ∘ U = conj (det U) • U ∘ j`.
-* `TauCeti.stdQuaternionicStructure_toEuclideanLin_of_mem_specialUnitaryGroup`: `j` commutes with
-  `SU(2)`.
-* `TauCeti.stdQuaternionicStructure_comm_iff_mem_range`: a complex `2 × 2` matrix commutes with
-  `j` exactly when it is the matrix of a real quaternion.
+* {forward}`TauCeti.stdQuaternionicStructure_stdQuaternionicStructure`: the standard structure
+  squares to $`-1`.
+* {forward}`TauCeti.stdQuaternionicStructure_toEuclideanLin`:
+  $`j \circ A = (\operatorname{star}(\operatorname{adjugate}(A))) \circ j`.
+* {forward}`TauCeti.stdQuaternionicStructure_toEuclideanLin_of_mem_unitaryGroup`: for unitary $`U`,
+  $`j \circ U = \operatorname{conj}(\det U) \cdot U \circ j`.
+* {forward}`TauCeti.stdQuaternionicStructure_toEuclideanLin_of_mem_specialUnitaryGroup`: $`j`
+  commutes with $`\operatorname{SU}(2)`.
+* {forward}`TauCeti.stdQuaternionicStructure_comm_iff_mem_range`: a complex $`2 \times 2` matrix
+  commutes with $`j` exactly when it is the matrix of a real quaternion.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989.
 -/
 
 public section
@@ -51,10 +56,11 @@ namespace TauCeti
 
 open Matrix
 
-/-- The standard quaternionic structure `j (z₀, z₁) = (-conj z₁, conj z₀)` of `ℂ²`. Identifying
-`ℂ²` with the quaternions by `(z₀, z₁) ↦ z₀ + z₁ j`, it is left multiplication by `j`. It is a
-conjugate-linear isometry squaring to `-1`
-(`TauCeti.stdQuaternionicStructure_stdQuaternionicStructure`). -/
+/-- The standard quaternionic structure
+$`j(z_0, z_1) = (-\operatorname{conj}(z_1), \operatorname{conj}(z_0))` of $`\mathbb{C}^2`.
+Identifying $`\mathbb{C}^2` with the quaternions by $`(z_0, z_1) \mapsto z_0 + z_1 j`, it is left
+multiplication by $`j`. It is a conjugate-linear isometry squaring to $`-1`
+({forward}`TauCeti.stdQuaternionicStructure_stdQuaternionicStructure`). -/
 def stdQuaternionicStructure : EuclideanSpace ℂ (Fin 2) →ₗᵢ⋆[ℂ] EuclideanSpace ℂ (Fin 2) where
   toFun z := !₂[-conj (z 1), conj (z 0)]
   map_add' z w := by
@@ -71,27 +77,27 @@ theorem stdQuaternionicStructure_apply (z : EuclideanSpace ℂ (Fin 2)) :
     stdQuaternionicStructure z = !₂[-conj (z 1), conj (z 0)] :=
   (rfl)
 
-/-- The first coordinate of `j z` is `-conj z₁`. -/
+/-- The first coordinate of $`j(z)` is {forward_lean}`-conj z₁`. -/
 @[simp]
 theorem stdQuaternionicStructure_apply_zero (z : EuclideanSpace ℂ (Fin 2)) :
     stdQuaternionicStructure z 0 = -conj (z 1) :=
   (rfl)
 
-/-- The second coordinate of `j z` is `conj z₀`. -/
+/-- The second coordinate of $`j(z)` is $`\operatorname{conj}(z_0)`. -/
 @[simp]
 theorem stdQuaternionicStructure_apply_one (z : EuclideanSpace ℂ (Fin 2)) :
     stdQuaternionicStructure z 1 = conj (z 0) :=
   (rfl)
 
-/-- The standard quaternionic structure squares to `-1`. -/
+/-- The standard quaternionic structure squares to $`-1`. -/
 @[simp]
 theorem stdQuaternionicStructure_stdQuaternionicStructure (z : EuclideanSpace ℂ (Fin 2)) :
     stdQuaternionicStructure (stdQuaternionicStructure z) = -z := by
   ext i
   fin_cases i <;> simp
 
-/-- The standard quaternionic structure carries a complex matrix `A` to the conjugate transpose
-of its adjugate: `j (A z) = (star (adjugate A)) (j z)`. -/
+/-- The standard quaternionic structure carries a complex matrix {lean}`A` to the conjugate
+transpose of its adjugate: $`j(A(z)) = (\operatorname{star}(\operatorname{adjugate}(A)))(j(z))`. -/
 theorem stdQuaternionicStructure_toEuclideanLin (A : Matrix (Fin 2) (Fin 2) ℂ)
     (z : EuclideanSpace ℂ (Fin 2)) :
     stdQuaternionicStructure (A.toEuclideanLin z) =
@@ -99,8 +105,8 @@ theorem stdQuaternionicStructure_toEuclideanLin (A : Matrix (Fin 2) (Fin 2) ℂ)
   ext i
   fin_cases i <;> simp [adjugate_fin_two, mulVec, dotProduct, Fin.sum_univ_two, add_comm]
 
-/-- For a unitary matrix `U`, `j (U z) = conj (det U) • U (j z)`: charge conjugation twists the
-standard representation of `U(2)` by the inverse determinant. -/
+/-- For a unitary matrix {lean}`U`, $`j(U(z)) = \operatorname{conj}(\det U) \cdot U(j(z))`: charge
+conjugation twists the standard representation of $`U(2)` by the inverse determinant. -/
 theorem stdQuaternionicStructure_toEuclideanLin_of_mem_unitaryGroup {U : Matrix (Fin 2) (Fin 2) ℂ}
     (hU : U ∈ unitaryGroup (Fin 2) ℂ) (z : EuclideanSpace ℂ (Fin 2)) :
     stdQuaternionicStructure (U.toEuclideanLin z) =
@@ -109,7 +115,7 @@ theorem stdQuaternionicStructure_toEuclideanLin_of_mem_unitaryGroup {U : Matrix 
     adjugate_eq_det_smul_of_mul_eq_one (mem_unitaryGroup_iff.mp hU), star_smul, star_star,
     map_smul, LinearMap.smul_apply, Complex.star_def]
 
-/-- The standard quaternionic structure commutes with `SU(2)`. -/
+/-- The standard quaternionic structure commutes with $`\operatorname{SU}(2)`. -/
 theorem stdQuaternionicStructure_toEuclideanLin_of_mem_specialUnitaryGroup
     {U : Matrix (Fin 2) (Fin 2) ℂ} (hU : U ∈ specialUnitaryGroup (Fin 2) ℂ)
     (z : EuclideanSpace ℂ (Fin 2)) :
@@ -118,9 +124,9 @@ theorem stdQuaternionicStructure_toEuclideanLin_of_mem_specialUnitaryGroup
   rw [mem_specialUnitaryGroup_iff] at hU
   rw [stdQuaternionicStructure_toEuclideanLin_of_mem_unitaryGroup hU.1, hU.2, map_one, one_smul]
 
-/-- A complex `2 × 2` matrix commutes with the standard quaternionic structure exactly when it is
-the matrix of a real quaternion: the complex-linear endomorphisms of `ℂ²` commuting with `j` are
-the quaternions. -/
+/-- A complex $`2 \times 2` matrix commutes with the standard quaternionic structure exactly when it
+is the matrix of a real quaternion: the complex-linear endomorphisms of $`\mathbb{C}^2` commuting
+with $`j` are the quaternions. -/
 theorem stdQuaternionicStructure_comm_iff_mem_range (M : Matrix (Fin 2) (Fin 2) ℂ) :
     (∀ z, stdQuaternionicStructure (M.toEuclideanLin z) =
       M.toEuclideanLin (stdQuaternionicStructure z)) ↔

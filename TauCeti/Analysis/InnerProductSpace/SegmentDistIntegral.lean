@@ -9,30 +9,34 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.PowerBounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Negative powers of the distance to a point, integrated along a segment
 
-A function with an algebraic singularity at a point `p` is still integrable along a segment
-passing arbitrarily close to `p`, provided the exponent is larger than `-1`. This file proves
-the quantitative form of that statement in a real inner product space; in `ℂ` it feeds the
+A function with an algebraic singularity at a point $`p` is still integrable along a segment
+passing arbitrarily close to $`p`, provided the exponent is larger than $`-1`. This file proves
+the quantitative form of that statement in a real inner product space; in $`\mathbb{C}` it feeds the
 Schwarz--Christoffel boundary theory.
 
-The geometric input is that on the segment from `w` to `z`, parametrized by `[0, 1]`, the
-distance to `p` is at least the length of the segment times the distance of the parameter to a
-fixed parameter `c`, namely the foot of the perpendicular from `p` clamped to `[0, 1]`; the
-Cauchy--Schwarz inequality is what makes the comparison work.  Both pieces of the parameter
-interval then compare with a power of the distance to `c`, through the one-sided estimates
-`TauCeti.intervalIntegral.norm_integral_le_of_norm_le_mul_sub_rpow_right` and `..._left` of
-`TauCeti.MeasureTheory.Integral.IntervalIntegral.PowerBounds`, and the singularity contributes
-only the finite constant `2 / (u + 1)`.
+The geometric input is that on the segment from $`w` to $`z`, parametrized by $`[0, 1]`, the
+distance to $`p` is at least the length of the segment times the distance of the parameter to a
+fixed parameter $`c`, namely the foot of the perpendicular from $`p` clamped to $`[0, 1]`; the
+Cauchy--Schwarz inequality is what makes the comparison work. Both pieces of the parameter interval
+then compare with a power of the distance to $`c`, through the one-sided estimates
+{name}`TauCeti.intervalIntegral.norm_integral_le_of_norm_le_mul_sub_rpow_right` and its left-hand
+counterpart of {module}`TauCeti.MeasureTheory.Integral.IntervalIntegral.PowerBounds`, and the
+singularity contributes only the finite constant $`2 / (u + 1)`.
 
 ## Main results
 
-* `TauCeti.exists_mem_Icc_mul_abs_sub_le_dist` -- the lower bound for the distance to `p` along
-  a segment.
-* `TauCeti.integral_dist_rpow_segment_le` -- the arclength integral of `dist ⬝ p ^ u` along a
-  segment of length `L` is at most `2 / (u + 1) * L ^ (u + 1)` when `-1 < u ≤ 0`.
+* {forward}`TauCeti.exists_mem_Icc_mul_abs_sub_le_dist` -- the lower bound for the distance to $`p`
+  along a segment.
+* {forward}`TauCeti.integral_dist_rpow_segment_le` -- the arclength integral of
+  $`\operatorname{dist} \cdot p^u` along a segment of length $`L` is at most
+  $`2 / (u + 1) \cdot L^{u + 1}` when $`-1 < u \le 0`.
 -/
 
 public section
@@ -43,9 +47,10 @@ namespace TauCeti
 
 variable {E : Type*} [SeminormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- On the segment from `w` to `z`, the distance to a point `p` is bounded below by the length of
-the segment times the distance of the parameter to a fixed parameter `c ∈ [0, 1]`.  Geometrically
-`c` is the foot of the perpendicular from `p`, clamped to the parameter interval. -/
+/-- On the segment from {lean}`w` to {lean}`z`, the distance to a point {lean}`p` is bounded below
+by the length of the segment times the distance of the parameter to a fixed parameter
+$`c \in [0, 1]`. Geometrically $`c` is the foot of the perpendicular from {lean}`p`, clamped to the
+parameter interval. -/
 theorem exists_mem_Icc_mul_abs_sub_le_dist (p z w : E) :
     ∃ c ∈ Icc (0 : ℝ) 1, ∀ s ∈ Icc (0 : ℝ) 1,
       ‖z - w‖ * |s - c| ≤ dist (w + s • (z - w)) p := by
@@ -70,10 +75,11 @@ theorem exists_mem_Icc_mul_abs_sub_le_dist (p z w : E) :
       rw [dist_eq_norm, mul_comm]
       exact abs_real_inner_le_norm _ _
 
-/-- The arclength integral of a nonpositive power of the distance to `p` along the segment from
-`w` to `z`: the parameter integral over `[0, 1]` is multiplied by the length `‖z - w‖` of the
-segment.  For `-1 < u ≤ 0`, the bound `2 / (u + 1) * ‖z - w‖ ^ (u + 1)` is uniform in the
-position of `p`; in particular `p` is allowed to lie on the segment. -/
+/-- The arclength integral of a nonpositive power of the distance to {lean}`p` along the segment
+from {lean}`w` to {lean}`z`: the parameter integral over $`[0, 1]` is multiplied by the length
+$`\|z - w\|` of the segment. For $`-1 < u \le 0`, the bound $`2 / (u + 1) \cdot \|z - w\|^{u + 1}`
+is uniform in the position of {lean}`p`; in particular {lean}`p` is allowed to lie on the segment.
+-/
 theorem integral_dist_rpow_segment_le {p : E} {u : ℝ} (hu : -1 < u) (hu0 : u ≤ 0) {z w : E} :
     (∫ s in (0 : ℝ)..1, dist (w + s • (z - w)) p ^ u) * ‖z - w‖
       ≤ 2 / (u + 1) * ‖z - w‖ ^ (u + 1) := by

@@ -6,20 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Side lengths of a triangle in a real inner product space
 
-The squared sides of the triangle with vertices `a, b, c` sum to
-`3 (‖a‖² + ‖b‖² + ‖c‖²) - ‖a + b + c‖²`. In particular, a triangle inscribed in the sphere of
-radius `R` whose centroid is the centre is equilateral, with sides `√3 R`.
+The squared sides of the triangle with vertices $`a, b, c` sum to
+$`3(\|a\|^2 + \|b\|^2 + \|c\|^2) - \|a + b + c\|^2`. In particular, a triangle inscribed in the
+sphere of radius $`R` whose centroid is the centre is equilateral, with sides $`\sqrt{3} R`.
 
 ## Main results
 
-* `TauCeti.norm_sub_sq_add_norm_sub_sq_add_norm_sub_sq`: the sum of the squared sides of a
+* {forward}`TauCeti.norm_sub_sq_add_norm_sub_sq_add_norm_sub_sq`: the sum of the squared sides of a
   triangle in terms of the norms of its vertices and of their sum.
-* `TauCeti.norm_sub_eq_sqrt_three_mul_of_add_add_eq_zero`: three vectors of norm `R` with sum
-  zero are pairwise at distance `√3 R`.
+* {forward}`TauCeti.norm_sub_eq_sqrt_three_mul_of_add_add_eq_zero`: three vectors of norm $`R` with
+  sum zero are pairwise at distance $`\sqrt{3} R`.
 -/
 
 public section
@@ -30,8 +33,8 @@ namespace TauCeti
 
 variable {F : Type*} [SeminormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- The sum of the squared sides of the triangle with vertices `a, b, c` is
-`3 (‖a‖ ^ 2 + ‖b‖ ^ 2 + ‖c‖ ^ 2) - ‖a + b + c‖ ^ 2`. -/
+/-- The sum of the squared sides of the triangle with vertices $`a, b, c` is
+$`3 (\|a\|^2 + \|b\|^2 + \|c\|^2) - \|a + b + c\|^2`. -/
 theorem norm_sub_sq_add_norm_sub_sq_add_norm_sub_sq (a b c : F) :
     ‖b - a‖ ^ 2 + ‖c - b‖ ^ 2 + ‖a - c‖ ^ 2 =
       3 * (‖a‖ ^ 2 + ‖b‖ ^ 2 + ‖c‖ ^ 2) - ‖a + b + c‖ ^ 2 := by
@@ -39,8 +42,8 @@ theorem norm_sub_sq_add_norm_sub_sq_add_norm_sub_sq (a b c : F) :
     inner_add_left, real_inner_comm a b, real_inner_comm b c]
   ring
 
-/-- Two vertices of a triangle inscribed in the sphere of radius `R`, with centroid at the
-centre, are at distance `√3 R`. -/
+/-- Two vertices of a triangle inscribed in the sphere of radius {lean}`R`, with centroid at the
+centre, are at distance $`\sqrt{3} R`. -/
 theorem norm_sub_eq_sqrt_three_mul_of_add_add_eq_zero {R : ℝ} {a b c : F} (ha : ‖a‖ = R)
     (hb : ‖b‖ = R) (hc : ‖c‖ = R) (habc : a + b + c = 0) : ‖b - a‖ = √3 * R := by
   have hR : 0 ≤ R := ha ▸ norm_nonneg a

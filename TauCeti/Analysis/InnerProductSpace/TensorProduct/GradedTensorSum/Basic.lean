@@ -9,78 +9,93 @@ public import TauCeti.Analysis.InnerProductSpace.LinearPMap.SquareResolvent
 public import TauCeti.Analysis.InnerProductSpace.TensorProduct.HilbertBasis
 public import TauCeti.LinearAlgebra.LinearPMap.DomainPow
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The graded tensor sum `S ⊗ 1 + Γ ⊗ T` of two self-adjoint operators
+# The graded tensor sum $`S \otimes 1 + \Gamma \otimes T` of two self-adjoint operators
 
-Let `S` and `T` be self-adjoint operators on Hilbert spaces `E` and `F` with Hilbert bases `b` and
-`c` of eigenvectors and real eigenvalues `λ i` and `μ j`, so that `S = b.diagonalPMap λ` and
-`T = c.diagonalPMap μ` (`IsSelfAdjoint.eq_diagonalPMap`), and let `Γ` be a grading of `E`: a
-self-adjoint operator with `Γ² = 1` which anticommutes with `S`. This is the situation of the
-operators `D_P = [[0, P†], [P, 0]]` (`LinearPMap.hermitianDilation`) of an elliptic operator `P`,
-graded by `Γ = 1 ⊕ -1`. Atiyah and Singer multiply two such operators by the graded tensor product
+Let $`S` and $`T` be self-adjoint operators on Hilbert spaces $`E` and $`F` with Hilbert bases $`b`
+and $`c` of eigenvectors and real eigenvalues $`\lambda i` and $`\mu j`, so that
+$`S = \operatorname{diagonalPMap}(b, \lambda)` and $`T = \operatorname{diagonalPMap}(c, \mu)`
+({name}`IsSelfAdjoint.eq_diagonalPMap`), and let $`\Gamma` be a grading of $`E`: a self-adjoint
+operator with $`\Gamma^2 = 1` which anticommutes with $`S`. This is the situation of the operators
+$`D_P = \begin{pmatrix} 0 & P^\dagger \\ P & 0 \end{pmatrix}`
+({name (scope := "TauCeti.Analysis.InnerProductSpace.LinearPMap.HermitianDilation")}`LinearPMap.hermitianDilation`)
+of an elliptic operator $`P`, graded by $`\Gamma = 1 \oplus -1`. Atiyah and Singer multiply two such
+operators by the graded tensor product
 
-`D = S ⊗ 1 + Γ ⊗ T`
+$`D = S \otimes 1 + \Gamma \otimes T`
 
-on the completed Hilbert tensor product `E ⊗̂ F`, whose square is the tensor sum
-`S² ⊗ 1 + 1 ⊗ T²`, since `Γ` anticommutes with `S` and commutes with `T`.
+on the completed Hilbert tensor product $`E \mathbin{\hat{\otimes}} F`, whose square is the tensor
+sum $`S^2 \otimes 1 + 1 \otimes T^2`, since $`\Gamma` anticommutes with $`S` and commutes with $`T`.
 
-This file constructs `D` (`HilbertBasis.gradedTensorSum`) on the domain of the vectors `u` with
-`∑ (λ i ² + μ j ²) |⟪b i ⊗ c j, u⟫|² < ∞` (`HilbertBasis.mem_gradedTensorSum_domain_iff`), as
-`A + (Γ ⊗ 1) B` for the diagonal operators `A` and `B` with coefficients `λ i` and `μ j` in the
-product basis `b i ⊗ c j` (`HilbertBasis.tensorProduct`). It acts on pure tensors by
-`x ⊗ y ↦ S x ⊗ y + Γ x ⊗ T y` (`HilbertBasis.coe_tmul_mem_graph_gradedTensorSum`). The
-anticommutation enters only through the hypothesis that `Γ` connects `b i` only to basis vectors
-`b k` with `λ k = -λ i`, which holds when `Γ` maps each eigenvector `b i` of `S` to an eigenvector
-for `-λ i` (`LinearPMap.IsFormalAdjoint.inner_eq_zero_of_apply_eq_smul`). Then `Γ ⊗ 1` commutes
-with `1 ⊗ T` and anticommutes with `S ⊗ 1`, by `HilbertBasis.map_mem_graph_diagonalPMap`.
+This file constructs $`D` ({forward}`HilbertBasis.gradedTensorSum`) on the domain of the vectors
+$`u` with $`\sum ((\lambda i)^2 + (\mu j)^2) |\langle b i \otimes c j, u \rangle|^2 < \infty`
+({forward}`HilbertBasis.mem_gradedTensorSum_domain_iff`), as $`A + (\Gamma \otimes 1) B` for the
+diagonal operators $`A` and $`B` with coefficients $`\lambda i` and $`\mu j` in the product basis
+$`b i \otimes c j` ({name}`HilbertBasis.tensorProduct`). It acts on pure tensors by
+$`x \otimes y \mapsto S x \otimes y + \Gamma x \otimes T y`
+({forward}`HilbertBasis.coe_tmul_mem_graph_gradedTensorSum`). The anticommutation enters only
+through the hypothesis that $`\Gamma` connects $`b i` only to basis vectors $`b k` with
+$`\lambda k = -\lambda i`, which holds when $`\Gamma` maps each eigenvector $`b i` of $`S` to an
+eigenvector for $`-\lambda i` ({name}`LinearPMap.IsFormalAdjoint.inner_eq_zero_of_apply_eq_smul`).
+Then $`\Gamma \otimes 1` commutes with $`1 \otimes T` and anticommutes with $`S \otimes 1`, by
+{name}`HilbertBasis.map_mem_graph_diagonalPMap`.
 
-* **The norm identity.** The cross terms cancel:
-  `‖D u‖² = ‖(S ⊗ 1) u‖² + ‖(1 ⊗ T) u‖² = ∑ (λ i ² + μ j ²) |⟪b i ⊗ c j, u⟫|²`
-  (`HilbertBasis.hasSum_norm_gradedTensorSum_apply_sq`).
-* **Self-adjointness.** `D` is symmetric and its adjoint has the same domain, so `D` is
-  self-adjoint (`HilbertBasis.isSelfAdjoint_gradedTensorSum`). For a vector `v` of the domain of
-  `D†`, the truncations of `v` to the spectral regions `λ i ² + μ j ² ≤ R`, which `Γ ⊗ 1`
-  preserves, lie in the domain of `D`, and the norm identity bounds their energies by `‖D† v‖²`.
-* **The square.** `D² = S² ⊗ 1 + 1 ⊗ T²`, the diagonal operator with coefficients `λ i ² + μ j ²`
-  in the product basis, with the same domain
-  (`HilbertBasis.mem_domainPow_two_gradedTensorSum`,
-  `HilbertBasis.gradedTensorSum_apply_gradedTensorSum`).
-* **The kernel.** `D u = 0` exactly when `(S ⊗ 1) u = 0` and `(1 ⊗ T) u = 0`, so the kernel of `D`
-  is the closed span of the `b i ⊗ c j` with `λ i = 0` and `μ j = 0`
-  (`HilbertBasis.ker_gradedTensorSum`), and `dim ker D = dim ker S · dim ker T`
-  (`HilbertBasis.finrank_ker_gradedTensorSum`).
-* **Compact resolvent.** If `S` and `T` have compact resolvent, so has `D`
-  (`HilbertBasis.hasCompactResolvent_gradedTensorSum`). The square `D² = S² ⊗ 1 + 1 ⊗ T²` is a
-  diagonal operator whose coefficients `λ i ² + μ j ²` have only finitely many members below every
-  bound, so it has compact resolvent, and a symmetric operator whose square has compact
-  resolvent has compact resolvent
-  (`LinearPMap.IsFormalAdjoint.hasCompactResolvent_of_hasCompactResolvent_sq`).
+* *The norm identity.* The cross terms cancel:
+  $`\|D u\|^2 = \|(S \otimes 1) u\|^2 + \|(1 \otimes T) u\|^2 = \sum ((\lambda i)^2 + (\mu j)^2) |\langle b i \otimes c j, u \rangle|^2`
+  ({forward}`HilbertBasis.hasSum_norm_gradedTensorSum_apply_sq`).
+* *Self-adjointness.* $`D` is symmetric and its adjoint has the same domain, so $`D` is self-adjoint
+  ({forward}`HilbertBasis.isSelfAdjoint_gradedTensorSum`). For a vector $`v` of the domain of
+  $`D^\dagger`, the truncations of $`v` to the spectral regions $`(\lambda i)^2 + (\mu j)^2 \le R`,
+  which $`\Gamma \otimes 1` preserves, lie in the domain of $`D`, and the norm identity bounds their
+  energies by $`\|D^\dagger v\|^2`.
+* *The square.* $`D^2 = S^2 \otimes 1 + 1 \otimes T^2`, the diagonal operator with coefficients
+  $`(\lambda i)^2 + (\mu j)^2` in the product basis, with the same domain
+  ({forward}`HilbertBasis.mem_domainPow_two_gradedTensorSum`,
+  {forward}`HilbertBasis.gradedTensorSum_apply_gradedTensorSum`).
+* *The kernel.* $`D u = 0` exactly when $`(S \otimes 1) u = 0` and $`(1 \otimes T) u = 0`, so the
+  kernel of $`D` is the closed span of the $`b i \otimes c j` with $`\lambda i = 0` and $`\mu j = 0`
+  ({forward}`HilbertBasis.ker_gradedTensorSum`), and $`\dim \ker D = \dim \ker S \cdot \dim \ker T`
+  ({forward}`HilbertBasis.finrank_ker_gradedTensorSum`).
+* *Compact resolvent.* If $`S` and $`T` have compact resolvent, so has $`D`
+  ({forward}`HilbertBasis.hasCompactResolvent_gradedTensorSum`). The square
+  $`D^2 = S^2 \otimes 1 + 1 \otimes T^2` is a diagonal operator whose coefficients
+  $`(\lambda i)^2 + (\mu j)^2` have only finitely many members below every bound, so it has compact
+  resolvent, and a symmetric operator whose square has compact resolvent has compact resolvent
+  ({name}`LinearPMap.IsFormalAdjoint.hasCompactResolvent_of_hasCompactResolvent_sq`).
 
 ## Main definitions
 
-* `HilbertBasis.gradedTensorSum b c λ μ Γ`: the operator `D = S ⊗ 1 + Γ ⊗ T`.
+* {forward}`HilbertBasis.gradedTensorSum` applied to b, c, λ, μ, Γ: the operator
+  $`D = S \otimes 1 + \Gamma \otimes T`.
 
 ## Main results
 
-* `HilbertBasis.mem_gradedTensorSum_domain_iff`: the domain of `D`.
-* `HilbertBasis.coe_tmul_mem_graph_gradedTensorSum`: `D (x ⊗ y) = S x ⊗ y + Γ x ⊗ T y`.
-* `HilbertBasis.hasSum_norm_gradedTensorSum_apply_sq`: the norm identity.
-* `HilbertBasis.isFormalAdjoint_gradedTensorSum`, `HilbertBasis.isSelfAdjoint_gradedTensorSum`:
-  `D` is symmetric and self-adjoint.
-* `HilbertBasis.mem_domainPow_two_gradedTensorSum`,
-  `HilbertBasis.gradedTensorSum_apply_gradedTensorSum`: `D² = S² ⊗ 1 + 1 ⊗ T²`.
-* `HilbertBasis.ker_gradedTensorSum`, `HilbertBasis.ker_gradedTensorSum_eq_ker_diagonalPMap`,
-  `HilbertBasis.finrank_ker_gradedTensorSum`: the kernel of `D`, which is that of `D²`, and its
-  dimension.
-* `HilbertBasis.hasCompactResolvent_gradedTensorSum`: `D` has compact resolvent when `S` and `T`
-  have.
+* {forward}`HilbertBasis.mem_gradedTensorSum_domain_iff`: the domain of $`D`.
+* {forward}`HilbertBasis.coe_tmul_mem_graph_gradedTensorSum`:
+  $`D (x \otimes y) = S x \otimes y + \Gamma x \otimes T y`.
+* {forward}`HilbertBasis.hasSum_norm_gradedTensorSum_apply_sq`: the norm identity.
+* {forward}`HilbertBasis.isFormalAdjoint_gradedTensorSum`,
+  {forward}`HilbertBasis.isSelfAdjoint_gradedTensorSum`: $`D` is symmetric and self-adjoint.
+* {forward}`HilbertBasis.mem_domainPow_two_gradedTensorSum`,
+  {forward}`HilbertBasis.gradedTensorSum_apply_gradedTensorSum`:
+  $`D^2 = S^2 \otimes 1 + 1 \otimes T^2`.
+* {forward}`HilbertBasis.ker_gradedTensorSum`,
+  {forward}`HilbertBasis.ker_gradedTensorSum_eq_ker_diagonalPMap`,
+  {forward}`HilbertBasis.finrank_ker_gradedTensorSum`: the kernel of $`D`, which is that of $`D^2`,
+  and its dimension.
+* {forward}`HilbertBasis.hasCompactResolvent_gradedTensorSum`: $`D` has compact resolvent when $`S`
+  and $`T` have.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
-  §9, pp. 526–530, for the graded product `D_P ⊗ 1 + Γ ⊗ D_Q` of two elliptic operators.
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*, Academic
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968), §9,
+  pp. 526–530, for the graded product $`D_P \otimes 1 + \Gamma \otimes D_Q` of two elliptic
+  operators.
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_, Academic
   Press, 1980, §VIII.10 (tensor products of unbounded operators).
 -/
 
@@ -99,19 +114,21 @@ variable {ι κ 𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerPro
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
   (b : HilbertBasis ι 𝕜 E) (c : HilbertBasis κ 𝕜 F) (lam : ι → ℝ) (mu : κ → ℝ) (Γ : E →L[𝕜] E)
 
-/-- **The graded tensor sum** `D = S ⊗ 1 + Γ ⊗ T` of the diagonal operators `S` and `T` with real
-coefficients `λ` and `μ` in the Hilbert bases `b` and `c`, for an operator `Γ` on `E`, on the
-completed tensor product `E ⊗̂ F`. It is `A + (Γ ⊗ 1) B`, for the diagonal operators `A` and `B`
-with coefficients `λ i` and `μ j` in the product basis `b i ⊗ c j`, on the intersection of their
-domains (`HilbertBasis.mem_gradedTensorSum_domain_iff`). When `Γ` is a grading anticommuting with
-`S` it is self-adjoint (`HilbertBasis.isSelfAdjoint_gradedTensorSum`). -/
+/-- *The graded tensor sum* $`D = S \otimes 1 + \Gamma \otimes T` of the diagonal operators $`S` and
+$`T` with real coefficients $`\lambda` and $`\mu` in the Hilbert bases {lean}`b` and {lean}`c`, for
+an operator {lean}`Γ` on {lean}`E`, on the completed tensor product $`E \mathbin{\hat{\otimes}} F`.
+It is $`A + (\Gamma \otimes 1) B`, for the diagonal operators $`A` and $`B` with coefficients
+$`\lambda i` and $`\mu j` in the product basis $`b i \otimes c j`, on the intersection of their
+domains ({forward}`HilbertBasis.mem_gradedTensorSum_domain_iff`). When {lean}`Γ` is a grading
+anticommuting with $`S` it is self-adjoint ({forward}`HilbertBasis.isSelfAdjoint_gradedTensorSum`).
+-/
 def gradedTensorSum : Completion (E ⊗[𝕜] F) →ₗ.[𝕜] Completion (E ⊗[𝕜] F) :=
   (b.tensorProduct c).diagonalPMap (fun p ↦ (lam p.1 : 𝕜)) +
     (Γ.rTensorCompletion F : Completion (E ⊗[𝕜] F) →ₗ[𝕜] Completion (E ⊗[𝕜] F)).compPMap
       ((b.tensorProduct c).diagonalPMap fun p ↦ (mu p.2 : 𝕜))
 
-/-- The domain of `D = S ⊗ 1 + Γ ⊗ T` is the intersection of the domains of the diagonal operators
-`S ⊗ 1` and `1 ⊗ T`. -/
+/-- The domain of $`D = S \otimes 1 + \Gamma \otimes T` is the intersection of the domains of the
+diagonal operators $`S \otimes 1` and $`1 \otimes T`. -/
 theorem gradedTensorSum_domain :
     (b.gradedTensorSum c lam mu Γ).domain =
       ((b.tensorProduct c).diagonalPMap fun p ↦ (lam p.1 : 𝕜)).domain ⊓
@@ -119,20 +136,23 @@ theorem gradedTensorSum_domain :
   (rfl)
 
 variable {b c lam mu Γ} in
-/-- A vector of the domain of `D = S ⊗ 1 + Γ ⊗ T` lies in the domain of `S ⊗ 1`. -/
+/-- A vector of the domain of $`D = S \otimes 1 + \Gamma \otimes T` lies in the domain of
+$`S \otimes 1`. -/
 theorem mem_diagonalPMap_fst_domain_of_mem_gradedTensorSum_domain {u : Completion (E ⊗[𝕜] F)}
     (hu : u ∈ (b.gradedTensorSum c lam mu Γ).domain) :
     u ∈ ((b.tensorProduct c).diagonalPMap fun p ↦ (lam p.1 : 𝕜)).domain :=
   (Submodule.mem_inf.1 (b.gradedTensorSum_domain c lam mu Γ ▸ hu)).1
 
 variable {b c lam mu Γ} in
-/-- A vector of the domain of `D = S ⊗ 1 + Γ ⊗ T` lies in the domain of `1 ⊗ T`. -/
+/-- A vector of the domain of $`D = S \otimes 1 + \Gamma \otimes T` lies in the domain of
+$`1 \otimes T`. -/
 theorem mem_diagonalPMap_snd_domain_of_mem_gradedTensorSum_domain {u : Completion (E ⊗[𝕜] F)}
     (hu : u ∈ (b.gradedTensorSum c lam mu Γ).domain) :
     u ∈ ((b.tensorProduct c).diagonalPMap fun p ↦ (mu p.2 : 𝕜)).domain :=
   (Submodule.mem_inf.1 (b.gradedTensorSum_domain c lam mu Γ ▸ hu)).2
 
-/-- `D = S ⊗ 1 + Γ ⊗ T` evaluates as `D u = (S ⊗ 1) u + (Γ ⊗ 1) ((1 ⊗ T) u)`. -/
+/-- $`D = S \otimes 1 + \Gamma \otimes T` evaluates as
+$`D u = (S \otimes 1) u + (\Gamma \otimes 1) ((1 \otimes T) u)`. -/
 theorem gradedTensorSum_apply (u : (b.gradedTensorSum c lam mu Γ).domain) :
     b.gradedTensorSum c lam mu Γ u =
       (b.tensorProduct c).diagonalPMap (fun p ↦ (lam p.1 : 𝕜))
@@ -142,7 +162,8 @@ theorem gradedTensorSum_apply (u : (b.gradedTensorSum c lam mu Γ).domain) :
   (rfl)
 
 variable {b c lam mu Γ} in
-/-- A vector `u` of the domain of `D = S ⊗ 1 + Γ ⊗ T` and its image under `S ⊗ 1`. -/
+/-- A vector {lean}`u` of the domain of $`D = S \otimes 1 + \Gamma \otimes T` and its image under
+$`S \otimes 1`. -/
 private theorem coe_mem_graph_diagonalPMap_fst (u : (b.gradedTensorSum c lam mu Γ).domain) :
     ((u : Completion (E ⊗[𝕜] F)), (b.tensorProduct c).diagonalPMap (fun p ↦ (lam p.1 : 𝕜))
       ⟨u, mem_diagonalPMap_fst_domain_of_mem_gradedTensorSum_domain u.property⟩) ∈
@@ -150,15 +171,17 @@ private theorem coe_mem_graph_diagonalPMap_fst (u : (b.gradedTensorSum c lam mu 
   mem_graph _ ⟨_, mem_diagonalPMap_fst_domain_of_mem_gradedTensorSum_domain u.property⟩
 
 variable {b c lam mu Γ} in
-/-- A vector `u` of the domain of `D = S ⊗ 1 + Γ ⊗ T` and its image under `1 ⊗ T`. -/
+/-- A vector {lean}`u` of the domain of $`D = S \otimes 1 + \Gamma \otimes T` and its image under
+$`1 \otimes T`. -/
 private theorem coe_mem_graph_diagonalPMap_snd (u : (b.gradedTensorSum c lam mu Γ).domain) :
     ((u : Completion (E ⊗[𝕜] F)), (b.tensorProduct c).diagonalPMap (fun p ↦ (mu p.2 : 𝕜))
       ⟨u, mem_diagonalPMap_snd_domain_of_mem_gradedTensorSum_domain u.property⟩) ∈
         ((b.tensorProduct c).diagonalPMap fun p ↦ (mu p.2 : 𝕜)).graph :=
   mem_graph _ ⟨_, mem_diagonalPMap_snd_domain_of_mem_gradedTensorSum_domain u.property⟩
 
-/-- **The domain of the graded tensor sum.** A vector `u` lies in the domain of
-`D = S ⊗ 1 + Γ ⊗ T` if and only if `∑ (λ i ² + μ j ²) |⟪b i ⊗ c j, u⟫|²` is finite. -/
+/-- *The domain of the graded tensor sum.* A vector {lean}`u` lies in the domain of
+$`D = S \otimes 1 + \Gamma \otimes T` if and only if
+$`\sum ((\lambda i)^2 + (\mu j)^2) |\langle b i \otimes c j, u \rangle|^2` is finite. -/
 theorem mem_gradedTensorSum_domain_iff {u : Completion (E ⊗[𝕜] F)} :
     u ∈ (b.gradedTensorSum c lam mu Γ).domain ↔
       Summable fun p : ι × κ ↦ (lam p.1 ^ 2 + mu p.2 ^ 2) * ‖⟪b.tensorProduct c p, u⟫_𝕜‖ ^ 2 := by
@@ -169,8 +192,9 @@ theorem mem_gradedTensorSum_domain_iff {u : Completion (E ⊗[𝕜] F)} :
   · exact le_add_of_nonneg_right (by positivity)
   · exact le_add_of_nonneg_left (by positivity)
 
-/-- A vector `u` in the domains of `S ⊗ 1` and `1 ⊗ T`, with images `a` and `β`, lies in the domain
-of `D = S ⊗ 1 + Γ ⊗ T`, with `D u = a + (Γ ⊗ 1) β`. -/
+/-- A vector {lean}`u` in the domains of $`S \otimes 1` and $`1 \otimes T`, with images {lean}`a`
+and {lean}`β`, lies in the domain of $`D = S \otimes 1 + \Gamma \otimes T`, with
+$`D u = a + (\Gamma \otimes 1) \beta`. -/
 theorem mem_graph_gradedTensorSum {u a β : Completion (E ⊗[𝕜] F)}
     (ha : (u, a) ∈ ((b.tensorProduct c).diagonalPMap fun p ↦ (lam p.1 : 𝕜)).graph)
     (hβ : (u, β) ∈ ((b.tensorProduct c).diagonalPMap fun p ↦ (mu p.2 : 𝕜)).graph) :
@@ -180,9 +204,11 @@ theorem mem_graph_gradedTensorSum {u a β : Completion (E ⊗[𝕜] F)}
     exact ⟨mem_domain_of_mem_graph ha, mem_domain_of_mem_graph hβ⟩
   rw [← image_iff hu, gradedTensorSum_apply, (image_iff _).2 ha, (image_iff _).2 hβ]
 
-/-- **The graded tensor sum on pure tensors.** For `x` in the domain of `S = b.diagonalPMap λ` and
-`y` in the domain of `T = c.diagonalPMap μ`, the pure tensor `x ⊗ y` lies in the domain of
-`D = S ⊗ 1 + Γ ⊗ T`, and `D (x ⊗ y) = S x ⊗ y + Γ x ⊗ T y`. -/
+/-- *The graded tensor sum on pure tensors.* For {lean}`x` in the domain of
+$`S = \operatorname{diagonalPMap}(b, \lambda)` and {lean}`y` in the domain of
+$`T = \operatorname{diagonalPMap}(c, \mu)`, the pure tensor $`x \otimes y` lies in the domain of
+$`D = S \otimes 1 + \Gamma \otimes T`, and
+$`D (x \otimes y) = S x \otimes y + \Gamma x \otimes T y`. -/
 theorem coe_tmul_mem_graph_gradedTensorSum (x : (b.diagonalPMap fun i ↦ (lam i : 𝕜)).domain)
     (y : (c.diagonalPMap fun j ↦ (mu j : 𝕜)).domain) :
     ((((x : E) ⊗ₜ[𝕜] (y : F) : E ⊗[𝕜] F) : Completion (E ⊗[𝕜] F)),
@@ -196,8 +222,9 @@ theorem coe_tmul_mem_graph_gradedTensorSum (x : (b.diagonalPMap fun i ↦ (lam i
     simp only [inner_tensorProduct_coe_tmul, inner_diagonalPMap_apply] <;>
     ring
 
-/-- Every vector of the product basis lies in the domain of `D = S ⊗ 1 + Γ ⊗ T`, with
-`D (b i ⊗ c j) = λ i (b i ⊗ c j) + μ j (Γ ⊗ 1) (b i ⊗ c j)`. -/
+/-- Every vector of the product basis lies in the domain of $`D = S \otimes 1 + \Gamma \otimes T`,
+with
+$`D(b i \otimes c j) = \lambda i (b i \otimes c j) + \mu j (\Gamma \otimes 1)(b i \otimes c j)`. -/
 theorem tensorProduct_mem_graph_gradedTensorSum (p : ι × κ) :
     (b.tensorProduct c p, (lam p.1 : 𝕜) • b.tensorProduct c p +
       Γ.rTensorCompletion F ((mu p.2 : 𝕜) • b.tensorProduct c p)) ∈
@@ -214,8 +241,8 @@ theorem dense_gradedTensorSum_domain :
   rintro _ ⟨p, rfl⟩
   exact mem_domain_of_mem_graph (b.tensorProduct_mem_graph_gradedTensorSum c lam mu Γ p)
 
-/-- **Cauchy–Schwarz for two terms.** `‖a x + b y‖² ≤ (a² + b²) (‖x‖² + ‖y‖²)` for real `a` and
-`b`. -/
+/-- *Cauchy–Schwarz for two terms.* $`\|a x + b y\|^2 \le (a^2 + b^2)(\|x\|^2 + \|y\|^2)` for real
+{lean}`a` and {lean}`b`. -/
 private theorem norm_ofReal_mul_add_ofReal_mul_sq_le (a b : ℝ) (x y : 𝕜) :
     ‖(a : 𝕜) * x + (b : 𝕜) * y‖ ^ 2 ≤ (a ^ 2 + b ^ 2) * (‖x‖ ^ 2 + ‖y‖ ^ 2) := by
   have hn : ‖(a : 𝕜) * x + (b : 𝕜) * y‖ ≤ |a| * ‖x‖ + |b| * ‖y‖ := by
@@ -224,19 +251,20 @@ private theorem norm_ofReal_mul_add_ofReal_mul_sq_le (a b : ℝ) (x y : 𝕜) :
   refine (pow_le_pow_left₀ (norm_nonneg _) hn 2).trans ?_
   nlinarith [sq_nonneg (|a| * ‖y‖ - |b| * ‖x‖), sq_abs a, sq_abs b]
 
-/-- `‖(a + b) z‖² = (a + b)² ‖z‖²` for real `a` and `b`. -/
+/-- $`\|(a + b) z\|^2 = (a + b)^2 \|z\|^2` for real {lean}`a` and {lean}`b`. -/
 private theorem norm_ofReal_add_ofReal_mul_sq (a b : ℝ) (z : 𝕜) :
     ‖((a : 𝕜) + (b : 𝕜)) * z‖ ^ 2 = (a + b) ^ 2 * ‖z‖ ^ 2 := by
   rw [← RCLike.ofReal_add, norm_mul, RCLike.norm_ofReal, mul_pow, sq_abs]
 
-/-! ### Gradings anticommuting with `S` -/
+/-! ### Gradings anticommuting with $`S` -/
 
 section Grading
 
 variable {b c lam mu Γ}
 
-/-- If `Γ` only connects `b i` to `b k` with `λ k = -λ i`, then `Γ ⊗ 1` only connects `b i ⊗ c j`
-to `b k ⊗ c j` with `λ k = -λ i`. -/
+/-- If {lean}`Γ` only connects $`b i` to $`b k` with $`\lambda k = -\lambda i`, then
+$`\Gamma \otimes 1` only connects $`b i \otimes c j` to $`b k \otimes c j` with
+$`\lambda k = -\lambda i`. -/
 private theorem eq_of_inner_tensorProduct_rTensorCompletion_ne_zero
     (hΓb : ∀ i k, ⟪b k, Γ (b i)⟫_𝕜 ≠ 0 → lam k = -lam i) {p q : ι × κ}
     (h : ⟪b.tensorProduct c p, Γ.rTensorCompletion F (b.tensorProduct c q)⟫_𝕜 ≠ 0) :
@@ -245,9 +273,10 @@ private theorem eq_of_inner_tensorProduct_rTensorCompletion_ne_zero
   refine ⟨hΓb _ _ (left_ne_zero_of_mul h), by_contra fun hpq ↦ right_ne_zero_of_mul h ?_⟩
   exact c.orthonormal.inner_eq_zero hpq
 
-/-- If `Γ` only connects `b i` to basis vectors `b k` with `λ k = -λ i`, then `Γ ⊗ 1` commutes with
-every diagonal operator in the product basis `b i ⊗ c j` whose coefficients only depend on `λ i ²`
-and `j`: it maps the graph of such an operator into itself. -/
+/-- If {lean}`Γ` only connects $`b i` to basis vectors $`b k` with $`\lambda k = -\lambda i`, then
+$`\Gamma \otimes 1` commutes with every diagonal operator in the product basis $`b i \otimes c j`
+whose coefficients only depend on $`(\lambda i)^2` and $`j`: it maps the graph of such an operator
+into itself. -/
 theorem rTensorCompletion_mem_graph_diagonalPMap
     (hΓb : ∀ i k, ⟪b k, Γ (b i)⟫_𝕜 ≠ 0 → lam k = -lam i) {f : ι × κ → 𝕜}
     (hf : ∀ p q : ι × κ, lam p.1 ^ 2 = lam q.1 ^ 2 → p.2 = q.2 → f p = f q)
@@ -258,8 +287,9 @@ theorem rTensorCompletion_mem_graph_diagonalPMap
     have hpq' := eq_of_inner_tensorProduct_rTensorCompletion_ne_zero hΓb hpq
     hf p q (by rw [hpq'.1, neg_sq]) hpq'.2) h
 
-/-- If `Γ` only connects `b i` to basis vectors `b k` with `λ k = -λ i`, then `Γ ⊗ 1` commutes with
-`1 ⊗ T`: if `(1 ⊗ T) u = β` then `(1 ⊗ T) ((Γ ⊗ 1) u) = (Γ ⊗ 1) β`. -/
+/-- If {lean}`Γ` only connects $`b i` to basis vectors $`b k` with $`\lambda k = -\lambda i`, then
+$`\Gamma \otimes 1` commutes with $`1 \otimes T`: if $`(1 \otimes T) u = \beta` then
+$`(1 \otimes T) ((\Gamma \otimes 1) u) = (\Gamma \otimes 1) \beta`. -/
 theorem rTensorCompletion_mem_graph_snd
     (hΓb : ∀ i k, ⟪b k, Γ (b i)⟫_𝕜 ≠ 0 → lam k = -lam i) {u β : Completion (E ⊗[𝕜] F)}
     (h : (u, β) ∈ ((b.tensorProduct c).diagonalPMap fun p ↦ (mu p.2 : 𝕜)).graph) :
@@ -267,9 +297,9 @@ theorem rTensorCompletion_mem_graph_snd
       ((b.tensorProduct c).diagonalPMap fun p ↦ (mu p.2 : 𝕜)).graph :=
   rTensorCompletion_mem_graph_diagonalPMap hΓb (fun _ _ _ h ↦ by simp only [h]) h
 
-/-- If `Γ` only connects `b i` to basis vectors `b k` with `λ k = -λ i`, as when `Γ` anticommutes
-with `S`, then `Γ ⊗ 1` anticommutes with `S ⊗ 1`: if `(S ⊗ 1) u = a` then
-`(S ⊗ 1) ((Γ ⊗ 1) u) = -(Γ ⊗ 1) a`. -/
+/-- If {lean}`Γ` only connects $`b i` to basis vectors $`b k` with $`\lambda k = -\lambda i`, as
+when {lean}`Γ` anticommutes with $`S`, then $`\Gamma \otimes 1` anticommutes with $`S \otimes 1`: if
+$`(S \otimes 1) u = a` then $`(S \otimes 1) ((\Gamma \otimes 1) u) = -(\Gamma \otimes 1) a`. -/
 theorem rTensorCompletion_mem_graph_fst
     (hΓb : ∀ i k, ⟪b k, Γ (b i)⟫_𝕜 ≠ 0 → lam k = -lam i) {u a : Completion (E ⊗[𝕜] F)}
     (h : (u, a) ∈ ((b.tensorProduct c).diagonalPMap fun p ↦ (lam p.1 : 𝕜)).graph) :
@@ -278,7 +308,8 @@ theorem rTensorCompletion_mem_graph_fst
   (b.tensorProduct c).map_neg_mem_graph_diagonalPMap _ (fun _ _ hpq ↦ by
     rw [(eq_of_inner_tensorProduct_rTensorCompletion_ne_zero hΓb hpq).1, RCLike.ofReal_neg]) h
 
-/-- `Γ ⊗ 1` is an involution when `Γ` is: `(Γ ⊗ 1) ((Γ ⊗ 1) x) = x` if `Γ * Γ = 1`. -/
+/-- $`\Gamma \otimes 1` is an involution when {lean}`Γ` is:
+$`(\Gamma \otimes 1) ((\Gamma \otimes 1) x) = x` if $`\Gamma \cdot \Gamma = 1`. -/
 private theorem rTensorCompletion_rTensorCompletion_apply (hΓ2 : Γ * Γ = 1)
     (x : Completion (E ⊗[𝕜] F)) : Γ.rTensorCompletion F (Γ.rTensorCompletion F x) = x :=
   ContinuousLinearMap.involutive_of_mul_self_eq_one (by
@@ -287,7 +318,8 @@ private theorem rTensorCompletion_rTensorCompletion_apply (hΓ2 : Γ * Γ = 1)
 
 variable [CompleteSpace E]
 
-/-- The cross term of `‖D u‖²` vanishes: `re ⟪(S ⊗ 1) u, (Γ ⊗ 1) (1 ⊗ T) u⟫ = 0`. -/
+/-- The cross term of $`\|D u\|^2` vanishes:
+$`\operatorname{re} \langle (S \otimes 1) u, (\Gamma \otimes 1)(1 \otimes T) u \rangle = 0`. -/
 private theorem re_inner_rTensorCompletion_eq_zero (hΓ : IsSelfAdjoint Γ)
     (hΓb : ∀ i k, ⟪b k, Γ (b i)⟫_𝕜 ≠ 0 → lam k = -lam i) {u a β : Completion (E ⊗[𝕜] F)}
     (ha : (u, a) ∈ ((b.tensorProduct c).diagonalPMap fun p ↦ (lam p.1 : 𝕜)).graph)
@@ -310,9 +342,9 @@ variable (hΓ : IsSelfAdjoint Γ) (hΓ2 : Γ * Γ = 1)
   (hΓb : ∀ i k, ⟪b k, Γ (b i)⟫_𝕜 ≠ 0 → lam k = -lam i)
 include hΓ hΓ2 hΓb
 
-/-- **The norm identity.** For a grading `Γ` that only connects `b i` to basis vectors `b k` with
-`λ k = -λ i`, the cross terms of `D = S ⊗ 1 + Γ ⊗ T` cancel:
-`‖D u‖² = ‖(S ⊗ 1) u‖² + ‖(1 ⊗ T) u‖²`. -/
+/-- *The norm identity.* For a grading {lean}`Γ` that only connects $`b i` to basis vectors $`b k`
+with $`\lambda k = -\lambda i`, the cross terms of $`D = S \otimes 1 + \Gamma \otimes T` cancel:
+$`\|D u\|^2 = \|(S \otimes 1) u\|^2 + \|(1 \otimes T) u\|^2`. -/
 theorem norm_gradedTensorSum_apply_sq (u : (b.gradedTensorSum c lam mu Γ).domain) :
     ‖b.gradedTensorSum c lam mu Γ u‖ ^ 2 =
       ‖(b.tensorProduct c).diagonalPMap (fun p ↦ (lam p.1 : 𝕜))
@@ -326,8 +358,9 @@ theorem norm_gradedTensorSum_apply_sq (u : (b.gradedTensorSum c lam mu Γ).domai
       (coe_mem_graph_diagonalPMap_snd u)]
   ring
 
-/-- **The norm identity in coordinates.**
-`‖D u‖² = ∑ (λ i ² + μ j ²) |⟪b i ⊗ c j, u⟫|²` for `D = S ⊗ 1 + Γ ⊗ T`. -/
+/-- *The norm identity in coordinates.*
+$`\|D u\|^2 = \sum ((\lambda i)^2 + (\mu j)^2) |\langle b i \otimes c j, u \rangle|^2` for
+$`D = S \otimes 1 + \Gamma \otimes T`. -/
 theorem hasSum_norm_gradedTensorSum_apply_sq (u : (b.gradedTensorSum c lam mu Γ).domain) :
     HasSum (fun p : ι × κ ↦ (lam p.1 ^ 2 + mu p.2 ^ 2) * ‖⟪b.tensorProduct c p, (u : _)⟫_𝕜‖ ^ 2)
       (‖b.gradedTensorSum c lam mu Γ u‖ ^ 2) := by
@@ -338,8 +371,10 @@ theorem hasSum_norm_gradedTensorSum_apply_sq (u : (b.gradedTensorSum c lam mu Γ
   ring
 
 omit hΓ2 in
-/-- **The graded tensor sum is symmetric.** For a self-adjoint `Γ` that only connects `b i` to basis
-vectors `b k` with `λ k = -λ i`, `⟪D u, v⟫ = ⟪u, D v⟫` on the domain of `D = S ⊗ 1 + Γ ⊗ T`. -/
+/-- *The graded tensor sum is symmetric.* For a self-adjoint {lean}`Γ` that only connects $`b i` to
+basis vectors $`b k` with $`\lambda k = -\lambda i`,
+$`\langle D u, v \rangle = \langle u, D v \rangle` on the domain of
+$`D = S \otimes 1 + \Gamma \otimes T`. -/
 theorem isFormalAdjoint_gradedTensorSum :
     (b.gradedTensorSum c lam mu Γ).IsFormalAdjoint (b.gradedTensorSum c lam mu Γ) := by
   have hA := ((b.tensorProduct c).isSelfAdjoint_diagonalPMap
@@ -359,8 +394,10 @@ theorem isFormalAdjoint_gradedTensorSum :
   exact hB _ ⟨_, mem_domain_of_mem_graph hv⟩
 
 omit hΓ2 hΓb in
-/-- The coordinates of `D† v`: pairing the adjoint of `D = S ⊗ 1 + Γ ⊗ T` with the eigenvectors
-`b i ⊗ c j` of `D` gives `λ i ⟪b i ⊗ c j, v⟫ + μ j ⟪b i ⊗ c j, (Γ ⊗ 1) v⟫`. -/
+/-- The coordinates of $`D^\dagger v`: pairing the adjoint of $`D = S \otimes 1 + \Gamma \otimes T`
+with the eigenvectors $`b i \otimes c j` of $`D` gives
+$`\lambda i \langle b i \otimes c j, v \rangle + \mu j \langle b i \otimes c j, (\Gamma \otimes 1) v \rangle`.
+-/
 private theorem inner_adjoint_gradedTensorSum_apply (v : (b.gradedTensorSum c lam mu Γ)†.domain)
     (q : ι × κ) :
     ⟪b.tensorProduct c q, (b.gradedTensorSum c lam mu Γ)† v⟫_𝕜 =
@@ -379,8 +416,9 @@ private theorem inner_adjoint_gradedTensorSum_apply (v : (b.gradedTensorSum c la
   simp [inner_smul_right, inner_conj_symm]
 
 omit hΓ2 in
-/-- **Spectral truncations.** For `v` in the domain of `D†` and `R : ℝ`, the truncation `w` of `v`
-to the coordinates with `λ i ² + μ j ² ≤ R` lies in the domain of `D`, and `‖D w‖ ≤ ‖D† v‖`. -/
+/-- *Spectral truncations.* For {lean}`v` in the domain of $`D^\dagger` and $`R : \mathbb{R}`, the
+truncation $`w` of {lean}`v` to the coordinates with $`(\lambda i)^2 + (\mu j)^2 \le R` lies in the
+domain of $`D`, and $`\|D w\| \le \|D^\dagger v\|`. -/
 private theorem exists_truncation (v : (b.gradedTensorSum c lam mu Γ)†.domain) (R : ℝ) :
     ∃ w : (b.gradedTensorSum c lam mu Γ).domain,
       (∀ p, ⟪b.tensorProduct c p, (w : Completion (E ⊗[𝕜] F))⟫_𝕜 =
@@ -422,8 +460,9 @@ private theorem exists_truncation (v : (b.gradedTensorSum c lam mu Γ)†.domain
   rw [hDw, norm_mul, mul_pow]
   exact mul_le_of_le_one_left (by positivity) (pow_le_one₀ (norm_nonneg _) (hχ q))
 
-/-- The domain of `D†` is contained in the domain of `D = S ⊗ 1 + Γ ⊗ T`: the energies
-`∑ (λ i ² + μ j ²) |⟪b i ⊗ c j, v⟫|²` over finite sets of coordinates are bounded by `‖D† v‖²`. -/
+/-- The domain of $`D^\dagger` is contained in the domain of $`D = S \otimes 1 + \Gamma \otimes T`:
+the energies $`\sum ((\lambda i)^2 + (\mu j)^2) |\langle b i \otimes c j, v \rangle|^2` over finite
+sets of coordinates are bounded by $`\|D^\dagger v\|^2`. -/
 private theorem mem_gradedTensorSum_domain_of_mem_adjoint_domain {v : Completion (E ⊗[𝕜] F)}
     (hv : v ∈ (b.gradedTensorSum c lam mu Γ)†.domain) :
     v ∈ (b.gradedTensorSum c lam mu Γ).domain := by
@@ -439,9 +478,11 @@ private theorem mem_gradedTensorSum_domain_of_mem_adjoint_domain {v : Completion
     Finset.single_le_sum (f := fun p ↦ lam p.1 ^ 2 + mu p.2 ^ 2) (fun _ _ ↦ by positivity) hp
   simp only [hw, hle, ite_true, one_mul]
 
-/-- **The graded tensor sum is self-adjoint.** Let `Γ` be a grading, a self-adjoint operator with
-`Γ² = 1`, that only connects `b i` to basis vectors `b k` with `λ k = -λ i`, as when `Γ`
-anticommutes with `S = b.diagonalPMap λ`. Then `D = S ⊗ 1 + Γ ⊗ T` is self-adjoint. -/
+/-- *The graded tensor sum is self-adjoint.* Let {lean}`Γ` be a grading, a self-adjoint operator
+with $`\Gamma^2 = 1`, that only connects $`b i` to basis vectors $`b k` with
+$`\lambda k = -\lambda i`, as when {lean}`Γ` anticommutes with $`S` (the operator
+{name}`HilbertBasis.diagonalPMap` of $`b` and $`\lambda`). Then
+$`D = S \otimes 1 + \Gamma \otimes T` is self-adjoint. -/
 theorem isSelfAdjoint_gradedTensorSum : IsSelfAdjoint (b.gradedTensorSum c lam mu Γ) := by
   have hle := (isFormalAdjoint_gradedTensorSum hΓ hΓb).le_adjoint
     (b.dense_gradedTensorSum_domain c lam mu Γ)
@@ -449,8 +490,9 @@ theorem isSelfAdjoint_gradedTensorSum : IsSelfAdjoint (b.gradedTensorSum c lam m
   exact (eq_of_le_of_domain_eq hle (le_antisymm hle.1 fun _ hv ↦
     mem_gradedTensorSum_domain_of_mem_adjoint_domain hΓ hΓ2 hΓb hv)).symm
 
-/-- **The kernel of the graded tensor sum.** `D u = 0` for `D = S ⊗ 1 + Γ ⊗ T` exactly when `u` only
-has coordinates `⟪b i ⊗ c j, u⟫ ≠ 0` with `λ i = 0` and `μ j = 0`. -/
+/-- *The kernel of the graded tensor sum.* $`D u = 0` for $`D = S \otimes 1 + \Gamma \otimes T`
+exactly when {lean}`u` only has coordinates $`\langle b i \otimes c j, u \rangle \ne 0` with
+$`\lambda i = 0` and $`\mu j = 0`. -/
 theorem mem_ker_gradedTensorSum_iff {u : Completion (E ⊗[𝕜] F)} :
     u ∈ (b.gradedTensorSum c lam mu Γ).ker ↔
       ∀ p, ⟪b.tensorProduct c p, u⟫_𝕜 ≠ 0 → lam p.1 = 0 ∧ mu p.2 = 0 := by
@@ -476,8 +518,9 @@ theorem mem_ker_gradedTensorSum_iff {u : Completion (E ⊗[𝕜] F)} :
     rw [hf0] at h'
     exact norm_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 (h'.unique hasSum_zero))
 
-/-- The kernel of `D = S ⊗ 1 + Γ ⊗ T` is that of the tensor sum `S² ⊗ 1 + 1 ⊗ T²`, the diagonal
-operator with coefficients `λ i ² + μ j ²` in the product basis. -/
+/-- The kernel of $`D = S \otimes 1 + \Gamma \otimes T` is that of the tensor sum
+$`S^2 \otimes 1 + 1 \otimes T^2`, the diagonal operator with coefficients
+$`(\lambda i)^2 + (\mu j)^2` in the product basis. -/
 theorem ker_gradedTensorSum_eq_ker_diagonalPMap :
     (b.gradedTensorSum c lam mu Γ).ker =
       ((b.tensorProduct c).diagonalPMap fun p ↦
@@ -487,8 +530,9 @@ theorem ker_gradedTensorSum_eq_ker_diagonalPMap :
   refine forall_congr' fun p ↦ ?_
   rw [not_imp_comm, ← RCLike.ofReal_add, RCLike.ofReal_ne_zero, ne_eq, sq_add_sq_eq_zero]
 
-/-- **The kernel of the graded tensor sum** `D = S ⊗ 1 + Γ ⊗ T` is the closed span of the pure
-tensors `b i ⊗ c j` with `λ i = 0` and `μ j = 0`, that is `ker S ⊗ ker T`. -/
+/-- *The kernel of the graded tensor sum* $`D = S \otimes 1 + \Gamma \otimes T` is the closed span
+of the pure tensors $`b i \otimes c j` with $`\lambda i = 0` and $`\mu j = 0`, that is
+$`\ker S \otimes \ker T`. -/
 theorem ker_gradedTensorSum :
     (b.gradedTensorSum c lam mu Γ).ker =
       (Submodule.span 𝕜
@@ -499,9 +543,10 @@ theorem ker_gradedTensorSum :
       (fun _ ↦ RCLike.ofReal_nonneg.2 (sq_nonneg _))]
   simp
 
-/-- **The dimension of the kernel of the graded tensor sum.**
-`dim ker (S ⊗ 1 + Γ ⊗ T) = dim ker S · dim ker T` for `S = b.diagonalPMap λ` and
-`T = c.diagonalPMap μ`. When a kernel is infinite-dimensional both sides are `0`. -/
+/-- *The dimension of the kernel of the graded tensor sum.*
+$`\dim \ker (S \otimes 1 + \Gamma \otimes T) = \dim \ker S \cdot \dim \ker T` for
+$`S = \operatorname{diagonalPMap}(b, \lambda)` and $`T = \operatorname{diagonalPMap}(c, \mu)`. When
+a kernel is infinite-dimensional both sides are $`0`. -/
 theorem finrank_ker_gradedTensorSum :
     Module.finrank 𝕜 (b.gradedTensorSum c lam mu Γ).ker =
       Module.finrank 𝕜 (b.diagonalPMap fun i ↦ (lam i : 𝕜)).ker *
@@ -515,8 +560,10 @@ theorem finrank_ker_gradedTensorSum :
 /-! ### The square of the graded tensor sum -/
 
 omit [CompleteSpace E] hΓ hΓ2 in
-/-- The coordinates of `D u` for `D = S ⊗ 1 + Γ ⊗ T`, when `Γ` only connects `b i` to basis vectors
-`b k` with `λ k = -λ i`: `⟪b i ⊗ c j, D u⟫ = λ i ⟪b i ⊗ c j, u⟫ + μ j ⟪b i ⊗ c j, (Γ ⊗ 1) u⟫`. -/
+/-- The coordinates of $`D u` for $`D = S \otimes 1 + \Gamma \otimes T`, when {lean}`Γ` only
+connects $`b i` to basis vectors $`b k` with $`\lambda k = -\lambda i`:
+$`\langle b i \otimes c j, D u \rangle = \lambda i \langle b i \otimes c j, u \rangle + \mu j \langle b i \otimes c j, (\Gamma \otimes 1) u \rangle`.
+-/
 theorem inner_gradedTensorSum_apply (u : (b.gradedTensorSum c lam mu Γ).domain)
     (q : ι × κ) :
     ⟪b.tensorProduct c q, b.gradedTensorSum c lam mu Γ u⟫_𝕜 =
@@ -527,8 +574,9 @@ theorem inner_gradedTensorSum_apply (u : (b.gradedTensorSum c lam mu Γ).domain)
   rw [gradedTensorSum_apply, inner_add_right, inner_diagonalPMap_apply, hGβ]
 
 omit [CompleteSpace E] hΓ in
-/-- The coordinates of `(Γ ⊗ 1) D u` for `D = S ⊗ 1 + Γ ⊗ T`:
-`-λ i ⟪b i ⊗ c j, (Γ ⊗ 1) u⟫ + μ j ⟪b i ⊗ c j, u⟫`, since `Γ² = 1`. -/
+/-- The coordinates of $`(\Gamma \otimes 1) D u` for $`D = S \otimes 1 + \Gamma \otimes T`:
+$`-\lambda i \langle b i \otimes c j, (\Gamma \otimes 1) u \rangle + \mu j \langle b i \otimes c j, u \rangle`,
+since $`\Gamma^2 = 1`. -/
 private theorem inner_rTensorCompletion_gradedTensorSum_apply
     (u : (b.gradedTensorSum c lam mu Γ).domain) (q : ι × κ) :
     ⟪b.tensorProduct c q, Γ.rTensorCompletion F (b.gradedTensorSum c lam mu Γ u)⟫_𝕜 =
@@ -542,8 +590,9 @@ private theorem inner_rTensorCompletion_gradedTensorSum_apply
     inner_neg_right, hGa, inner_diagonalPMap_apply]
 
 omit [CompleteSpace E] hΓ in
-/-- The square of `D = S ⊗ 1 + Γ ⊗ T` in coordinates: if `u` and `D u` lie in the domain of `D`,
-then `(u, D (D u))` lies in the graph of the tensor sum `S² ⊗ 1 + 1 ⊗ T²`. -/
+/-- The square of $`D = S \otimes 1 + \Gamma \otimes T` in coordinates: if {lean}`u` and $`D u` lie
+in the domain of $`D`, then $`(u, D(D u))` lies in the graph of the tensor sum
+$`S^2 \otimes 1 + 1 \otimes T^2`. -/
 private theorem mem_graph_diagonalPMap_gradedTensorSum_apply
     (u : (b.gradedTensorSum c lam mu Γ).domain)
     (hu : (b.gradedTensorSum c lam mu Γ u : Completion (E ⊗[𝕜] F)) ∈
@@ -558,9 +607,10 @@ private theorem mem_graph_diagonalPMap_gradedTensorSum_apply
   ring
 
 omit [CompleteSpace E] hΓ in
-/-- **The domain of the square of the graded tensor sum.** `u` lies in the domain of `D²` for
-`D = S ⊗ 1 + Γ ⊗ T` if and only if it lies in the domain of the tensor sum `S² ⊗ 1 + 1 ⊗ T²`, the
-diagonal operator with coefficients `λ i ² + μ j ²` in the product basis. -/
+/-- *The domain of the square of the graded tensor sum.* {lean}`u` lies in the domain of $`D^2` for
+$`D = S \otimes 1 + \Gamma \otimes T` if and only if it lies in the domain of the tensor sum
+$`S^2 \otimes 1 + 1 \otimes T^2`, the diagonal operator with coefficients
+$`(\lambda i)^2 + (\mu j)^2` in the product basis. -/
 theorem mem_domainPow_two_gradedTensorSum {u : Completion (E ⊗[𝕜] F)} :
     u ∈ (b.gradedTensorSum c lam mu Γ).domainPow 2 ↔
       u ∈ ((b.tensorProduct c).diagonalPMap fun p ↦
@@ -595,9 +645,10 @@ theorem mem_domainPow_two_gradedTensorSum {u : Completion (E ⊗[𝕜] F)} :
     _ = _ := by ring
 
 omit [CompleteSpace E] hΓ in
-/-- **The square of the graded tensor sum is the tensor sum of the squares.** For
-`D = S ⊗ 1 + Γ ⊗ T`, `D² = S² ⊗ 1 + 1 ⊗ T²`: on the domain of `D²`, `D (D u)` is the diagonal
-operator with coefficients `λ i ² + μ j ²` in the product basis applied to `u`. -/
+/-- *The square of the graded tensor sum is the tensor sum of the squares.* For
+$`D = S \otimes 1 + \Gamma \otimes T`, $`D^2 = S^2 \otimes 1 + 1 \otimes T^2`: on the domain of
+$`D^2`, $`D(D u)` is the diagonal operator with coefficients $`(\lambda i)^2 + (\mu j)^2` in the
+product basis applied to {lean}`u`. -/
 theorem gradedTensorSum_apply_gradedTensorSum {u : Completion (E ⊗[𝕜] F)}
     (hu : u ∈ (b.gradedTensorSum c lam mu Γ).domainPow 2) :
     b.gradedTensorSum c lam mu Γ ⟨b.gradedTensorSum c lam mu Γ
@@ -611,10 +662,11 @@ theorem gradedTensorSum_apply_gradedTensorSum {u : Completion (E ⊗[𝕜] F)}
 
 /-! ### Compact resolvent -/
 
-/-- **Compact resolvent of the graded tensor sum.** If `S = b.diagonalPMap λ` and
-`T = c.diagonalPMap μ` have compact resolvent, then so has `D = S ⊗ 1 + Γ ⊗ T`, for a grading `Γ`
-that only connects `b i` to basis vectors `b k` with `λ k = -λ i`: its square
-`S² ⊗ 1 + 1 ⊗ T²` has compact resolvent. -/
+/-- *Compact resolvent of the graded tensor sum.* If $`S = \operatorname{diagonalPMap}(b, \lambda)`
+and $`T = \operatorname{diagonalPMap}(c, \mu)` have compact resolvent, then so has
+$`D = S \otimes 1 + \Gamma \otimes T`, for a grading {lean}`Γ` that only connects $`b i` to basis
+vectors $`b k` with $`\lambda k = -\lambda i`: its square $`S^2 \otimes 1 + 1 \otimes T^2` has
+compact resolvent. -/
 theorem hasCompactResolvent_gradedTensorSum
     (hS : (b.diagonalPMap fun i ↦ (lam i : 𝕜)).HasCompactResolvent)
     (hT : (c.diagonalPMap fun j ↦ (mu j : 𝕜)).HasCompactResolvent) :

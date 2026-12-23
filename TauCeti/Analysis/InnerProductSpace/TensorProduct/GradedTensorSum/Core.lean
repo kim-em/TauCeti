@@ -8,51 +8,63 @@ module
 public import TauCeti.Analysis.InnerProductSpace.TensorProduct.GradedTensorSum.Basic
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.SelfAdjointMaximal
 import TauCeti.Topology.Algebra.Module.LinearPMap.GraphCore
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness and cores of the graded tensor sum
 
-Let `A` and `B` be symmetric operators on Hilbert spaces `E` and `F` with Hilbert bases `b` and `c`
-of eigenvectors and real eigenvalues `λ i` and `μ j`, and let `Γ` be a grading of `E` which only
-connects `b i` to basis vectors `b k` with `λ k = -λ i`. The graded tensor sum
-`D = A ⊗ 1 + Γ ⊗ B` (`HilbertBasis.gradedTensorSum`) is built from the eigenbases, as
-`b.diagonalPMap λ ⊗ 1 + Γ ⊗ c.diagonalPMap μ`. This file shows that it is determined by `A`, `B`
-and `Γ` alone, through its action
+Let $`A` and $`B` be symmetric operators on Hilbert spaces $`E` and $`F` with Hilbert bases $`b` and
+$`c` of eigenvectors and real eigenvalues $`\lambda i` and $`\mu j`, and let $`\Gamma` be a grading
+of $`E` which only connects $`b i` to basis vectors $`b k` with $`\lambda k = -\lambda i`. The
+graded tensor sum $`D = A \otimes 1 + \Gamma \otimes B` ({name}`HilbertBasis.gradedTensorSum`) is
+built from the eigenbases, as
+$`\operatorname{diagonalPMap}(b, \lambda) \otimes 1 + \Gamma \otimes \operatorname{diagonalPMap}(c, \mu)`.
+This file shows that it is determined by $`A`, $`B` and $`\Gamma` alone, through its action
 
-`D (x ⊗ y) = A x ⊗ y + Γ x ⊗ B y`
+$`D (x \otimes y) = A x \otimes y + \Gamma x \otimes B y`
 
-on pure tensors of vectors `x` and `y` of the domains of `A` and `B`.
+on pure tensors of vectors $`x` and $`y` of the domains of $`A` and $`B`.
 
-* **Closed extensions.** A closed operator `T` with this action on pure tensors contains `D`
-  (`LinearPMap.IsClosed.gradedTensorSum_le`): every vector `u` of the domain of `D` is the sum of
-  its expansion `∑ ⟪b i ⊗ c j, u⟫ b i ⊗ c j` in the product basis, and `D u` is the sum of the
-  images `∑ ⟪b i ⊗ c j, u⟫ D (b i ⊗ c j)` (`HilbertBasis.hasSum_gradedTensorSum_apply`).
-* **Uniqueness.** Since `D` is self-adjoint, a closed symmetric operator with this action on pure
-  tensors is `D` (`LinearPMap.IsFormalAdjoint.eq_gradedTensorSum`). In particular, `D` does not
-  depend on the eigenbases: two Hilbert bases of eigenvectors of `A`, and two of `B`, give the same
-  graded tensor sum (`HilbertBasis.gradedTensorSum_eq_gradedTensorSum`).
-* **Cores.** If `C₁` and `C₂` are cores of `A` and `B`, the span of the pure tensors `x ⊗ y` with
-  `x ∈ C₁` and `y ∈ C₂` is a core of `D` (`HilbertBasis.hasCore_gradedTensorSum`): `D` is the
-  closure of its restriction to these finite sums of pure tensors. For the Hermitian dilations
-  `D_P = [[0, P†], [P, 0]]` of elliptic operators, whose smooth sections form cores, this makes the
-  pure tensors of smooth sections a core of `D_P ⊗ 1 + Γ ⊗ D_Q`.
+* *Closed extensions.* A closed operator $`T` with this action on pure tensors contains $`D`
+  ({forward}`LinearPMap.IsClosed.gradedTensorSum_le`): every vector $`u` of the domain of $`D` is
+  the sum of its expansion $`\sum \langle b(i) \otimes c(j), u \rangle \, b(i) \otimes c(j)` in the
+  product basis, and $`D(u)` is the sum of the images
+  $`\sum \langle b(i) \otimes c(j), u \rangle \, D(b(i) \otimes c(j))`
+  ({forward}`HilbertBasis.hasSum_gradedTensorSum_apply`).
+* *Uniqueness.* Since $`D` is self-adjoint, a closed symmetric operator with this action on pure
+  tensors is $`D` ({forward}`LinearPMap.IsFormalAdjoint.eq_gradedTensorSum`). In particular, $`D`
+  does not depend on the eigenbases: two Hilbert bases of eigenvectors of $`A`, and two of $`B`,
+  give the same graded tensor sum ({forward}`HilbertBasis.gradedTensorSum_eq_gradedTensorSum`).
+* *Cores.* If $`C_1` and $`C_2` are cores of $`A` and $`B`, the span of the pure tensors
+  $`x \otimes y` with $`x \in C_1` and $`y \in C_2` is a core of $`D`
+  ({forward}`HilbertBasis.hasCore_gradedTensorSum`): $`D` is the closure of its restriction to these
+  finite sums of pure tensors. For the Hermitian dilations
+  $`D_P = \begin{pmatrix} 0 & P^\dagger \\ P & 0 \end{pmatrix}` of elliptic operators, whose smooth
+  sections form cores, this makes the pure tensors of smooth sections a core of
+  $`D_P \otimes 1 + \Gamma \otimes D_Q`.
 
 ## Main results
 
-* `HilbertBasis.hasSum_gradedTensorSum_apply`: the expansion of `D u` in the product basis.
-* `LinearPMap.IsClosed.gradedTensorSum_le`: a closed operator acting on pure tensors as `D` does
-  contains `D`.
-* `LinearPMap.IsFormalAdjoint.eq_gradedTensorSum`: a closed symmetric such operator is `D`.
-* `HilbertBasis.gradedTensorSum_eq_gradedTensorSum`: `D` does not depend on the eigenbases.
-* `HilbertBasis.hasCore_gradedTensorSum`: pure tensors of vectors of cores of `A` and `B` span a
-  core of `D`.
+* {forward}`HilbertBasis.hasSum_gradedTensorSum_apply`: the expansion of $`D(u)` in the product
+  basis.
+* {forward}`LinearPMap.IsClosed.gradedTensorSum_le`: a closed operator acting on pure tensors as
+  $`D` does contains $`D`.
+* {forward}`LinearPMap.IsFormalAdjoint.eq_gradedTensorSum`: a closed symmetric such operator is
+  $`D`.
+* {forward}`HilbertBasis.gradedTensorSum_eq_gradedTensorSum`: $`D` does not depend on the
+  eigenbases.
+* {forward}`HilbertBasis.hasCore_gradedTensorSum`: pure tensors of vectors of cores of $`A` and $`B`
+  span a core of $`D`.
 
 ## References
 
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*, Academic
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_, Academic
   Press, 1980, §VIII.10 (tensor products of unbounded operators and their cores).
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
-  §9, pp. 526–530, for the graded product `D_P ⊗ 1 + Γ ⊗ D_Q` of two elliptic operators.
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968), §9,
+  pp. 526–530, for the graded product $`D_P \otimes 1 + \Gamma \otimes D_Q` of two elliptic
+  operators.
 -/
 
 public section
@@ -66,9 +78,11 @@ variable {ι κ 𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerPro
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
   (b : HilbertBasis ι 𝕜 E) (c : HilbertBasis κ 𝕜 F) (lam : ι → ℝ) (mu : κ → ℝ) (Γ : E →L[𝕜] E)
 
-/-- **The expansion of the graded tensor sum in the product basis.** For `u` in the domain of
-`D = b.diagonalPMap λ ⊗ 1 + Γ ⊗ c.diagonalPMap μ`, `D u = ∑ ⟪b i ⊗ c j, u⟫ D (b i ⊗ c j)`, with
-`D (b i ⊗ c j) = λ i (b i ⊗ c j) + μ j (Γ ⊗ 1) (b i ⊗ c j)`. -/
+/-- *The expansion of the graded tensor sum in the product basis.* For {lean}`u` in the domain of
+$`D = \operatorname{diagonalPMap}(b, \lambda) \otimes 1 + \Gamma \otimes \operatorname{diagonalPMap}(c, \mu)`,
+$`D(u) = \sum \langle b(i) \otimes c(j), u \rangle \, D(b(i) \otimes c(j))`, with
+$`D(b(i) \otimes c(j)) = \lambda(i) \, (b(i) \otimes c(j)) + \mu(j) \, (\Gamma \otimes 1)(b(i) \otimes c(j))`.
+-/
 theorem hasSum_gradedTensorSum_apply (u : (b.gradedTensorSum c lam mu Γ).domain) :
     HasSum (fun p : ι × κ ↦ ⟪b.tensorProduct c p, (u : Completion (E ⊗[𝕜] F))⟫_𝕜 •
         ((lam p.1 : 𝕜) • b.tensorProduct c p +
@@ -80,8 +94,10 @@ theorem hasSum_gradedTensorSum_apply (u : (b.gradedTensorSum c lam mu Γ).domain
     |>.congr_fun fun p ↦ ?_
   simp only [_root_.map_smul, smul_add, smul_smul, mul_comm]
 
-/-- A closed operator `T` containing the vectors `b i ⊗ c j` of the product basis with their images
-under `D = b.diagonalPMap λ ⊗ 1 + Γ ⊗ c.diagonalPMap μ` contains `D`. -/
+/-- A closed operator {lean}`T` containing the vectors $`b i \otimes c j` of the product basis with
+their images under
+$`D = \operatorname{diagonalPMap}(b, \lambda) \otimes 1 + \Gamma \otimes \operatorname{diagonalPMap}(c, \mu)`
+contains $`D`. -/
 theorem gradedTensorSum_le_of_isClosed
     {T : Completion (E ⊗[𝕜] F) →ₗ.[𝕜] Completion (E ⊗[𝕜] F)} (hT : T.IsClosed)
     (h : ∀ p : ι × κ, (b.tensorProduct c p, (lam p.1 : 𝕜) • b.tensorProduct c p +
@@ -110,11 +126,12 @@ variable {ι κ 𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerPro
   {A : E →ₗ.[𝕜] E} {B : F →ₗ.[𝕜] F}
   {T : Completion (E ⊗[𝕜] F) →ₗ.[𝕜] Completion (E ⊗[𝕜] F)}
 
-/-- **Every closed operator acting on pure tensors as the graded tensor sum contains it.** Let `A`
-and `B` have Hilbert bases `b` and `c` of eigenvectors, with real eigenvalues `λ i` and `μ j`. A
-closed operator `T` on the completed tensor product that sends `x ⊗ y` to `A x ⊗ y + Γ x ⊗ B y`
-for `x` in the domain of `A` and `y` in the domain of `B` contains the graded tensor sum
-`D = A ⊗ 1 + Γ ⊗ B`. -/
+/-- *Every closed operator acting on pure tensors as the graded tensor sum contains it.* Let
+{lean}`A` and {lean}`B` have Hilbert bases {lean}`b` and {lean}`c` of eigenvectors, with real
+eigenvalues $`\lambda i` and $`\mu j`. A closed operator {lean}`T` on the completed tensor product
+that sends $`x \otimes y` to $`A x \otimes y + \Gamma x \otimes B y` for $`x` in the domain of
+{lean}`A` and $`y` in the domain of {lean}`B` contains the graded tensor sum
+$`D = A \otimes 1 + \Gamma \otimes B`. -/
 theorem IsClosed.gradedTensorSum_le (hT : T.IsClosed)
     (hb : ∀ i, ∃ hi : b i ∈ A.domain, A ⟨b i, hi⟩ = (lam i : 𝕜) • b i)
     (hc : ∀ j, ∃ hj : c j ∈ B.domain, B ⟨c j, hj⟩ = (mu j : 𝕜) • c j)
@@ -134,11 +151,12 @@ theorem IsClosed.gradedTensorSum_le (hT : T.IsClosed)
 
 variable [CompleteSpace E]
 
-/-- **Uniqueness of the graded tensor sum.** Let `A` and `B` have Hilbert bases `b` and `c` of
-eigenvectors, with real eigenvalues `λ i` and `μ j`, and let `Γ` be a grading which only connects
-`b i` to basis vectors `b k` with `λ k = -λ i`. A closed symmetric operator `T` on the completed
-tensor product that sends `x ⊗ y` to `A x ⊗ y + Γ x ⊗ B y` for `x` in the domain of `A` and `y` in
-the domain of `B` is the graded tensor sum `D = A ⊗ 1 + Γ ⊗ B`. -/
+/-- *Uniqueness of the graded tensor sum.* Let {lean}`A` and {lean}`B` have Hilbert bases {lean}`b`
+and {lean}`c` of eigenvectors, with real eigenvalues $`\lambda i` and $`\mu j`, and let {lean}`Γ` be
+a grading which only connects $`b i` to basis vectors $`b k` with $`\lambda k = -\lambda i`. A
+closed symmetric operator {lean}`T` on the completed tensor product that sends $`x \otimes y` to
+$`A x \otimes y + \Gamma x \otimes B y` for $`x` in the domain of {lean}`A` and $`y` in the domain
+of {lean}`B` is the graded tensor sum $`D = A \otimes 1 + \Gamma \otimes B`. -/
 theorem IsFormalAdjoint.eq_gradedTensorSum (hT : T.IsFormalAdjoint T) (hcl : T.IsClosed)
     (hb : ∀ i, ∃ hi : b i ∈ A.domain, A ⟨b i, hi⟩ = (lam i : 𝕜) • b i)
     (hc : ∀ j, ∃ hj : c j ∈ B.domain, B ⟨c j, hj⟩ = (mu j : 𝕜) • c j)
@@ -160,8 +178,9 @@ variable {ι κ ι' κ' 𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [
   {A : E →ₗ.[𝕜] E} {B : F →ₗ.[𝕜] F}
 
 omit [CompleteSpace E] in
-/-- The graded tensor sum `D = A ⊗ 1 + Γ ⊗ B` acts on pure tensors of vectors of the domains of the
-symmetric operators `A` and `B` with eigenbases `b` and `c`: `D (x ⊗ y) = A x ⊗ y + Γ x ⊗ B y`. -/
+/-- The graded tensor sum $`D = A \otimes 1 + \Gamma \otimes B` acts on pure tensors of vectors of
+the domains of the symmetric operators {lean}`A` and {lean}`B` with eigenbases {lean}`b` and
+{lean}`c`: $`D (x \otimes y) = A x \otimes y + \Gamma x \otimes B y`. -/
 theorem coe_tmul_mem_graph_gradedTensorSum_of_isFormalAdjoint (hA : A.IsFormalAdjoint A)
     (hb : ∀ i, ∃ hi : b i ∈ A.domain, A ⟨b i, hi⟩ = (lam i : 𝕜) • b i)
     (hB : B.IsFormalAdjoint B) (hc : ∀ j, ∃ hj : c j ∈ B.domain, B ⟨c j, hj⟩ = (mu j : 𝕜) • c j)
@@ -175,11 +194,12 @@ theorem coe_tmul_mem_graph_gradedTensorSum_of_isFormalAdjoint (hA : A.IsFormalAd
     ⟨y, hBc.1 y.property⟩
   rwa [← hAb.2 rfl, ← hBc.2 rfl] at h
 
-/-- **Independence of the eigenbases.** Let `A` and `B` be symmetric operators, with Hilbert bases
-`b` and `b'` of eigenvectors of `A` and `c` and `c'` of eigenvectors of `B`, all with real
-eigenvalues, and let `Γ` be a grading which only connects eigenvectors of `A` in `b`, and in `b'`,
-with opposite eigenvalues. Then the graded tensor sums `A ⊗ 1 + Γ ⊗ B` built from the bases `b` and
-`c` and from the bases `b'` and `c'` coincide. -/
+/-- *Independence of the eigenbases.* Let {lean}`A` and {lean}`B` be symmetric operators, with
+Hilbert bases {lean}`b` and {lean}`b'` of eigenvectors of {lean}`A` and {lean}`c` and {lean}`c'` of
+eigenvectors of {lean}`B`, all with real eigenvalues, and let {lean}`Γ` be a grading which only
+connects eigenvectors of {lean}`A` in {lean}`b`, and in {lean}`b'`, with opposite eigenvalues. Then
+the graded tensor sums $`A \otimes 1 + \Gamma \otimes B` built from the bases {lean}`b` and
+{lean}`c` and from the bases {lean}`b'` and {lean}`c'` coincide. -/
 theorem gradedTensorSum_eq_gradedTensorSum (hA : A.IsFormalAdjoint A)
     (hb : ∀ i, ∃ hi : b i ∈ A.domain, A ⟨b i, hi⟩ = (lam i : 𝕜) • b i)
     {b' : HilbertBasis ι' 𝕜 E} {lam' : ι' → ℝ}
@@ -194,11 +214,12 @@ theorem gradedTensorSum_eq_gradedTensorSum (hA : A.IsFormalAdjoint A)
   exact (hD'.isFormalAdjoint.eq_gradedTensorSum hD'.isClosed hb hc hΓ hΓ2 hΓb
     (coe_tmul_mem_graph_gradedTensorSum_of_isFormalAdjoint hA hb' hB hc')).symm
 
-/-- **Cores of the graded tensor sum.** Let `A` and `B` be symmetric operators with Hilbert bases
-`b` and `c` of eigenvectors, with real eigenvalues, and let `Γ` be a grading which only connects
-`b i` to basis vectors `b k` with `λ k = -λ i`. If `C₁` and `C₂` are cores of `A` and `B`, then the
-span of the pure tensors `x ⊗ y` with `x ∈ C₁` and `y ∈ C₂` is a core of the graded tensor sum
-`D = A ⊗ 1 + Γ ⊗ B`. -/
+/-- *Cores of the graded tensor sum.* Let {lean}`A` and {lean}`B` be symmetric operators with
+Hilbert bases {lean}`b` and {lean}`c` of eigenvectors, with real eigenvalues, and let {lean}`Γ` be a
+grading which only connects $`b i` to basis vectors $`b k` with $`\lambda k = -\lambda i`. If
+{lean}`C₁` and {lean}`C₂` are cores of {lean}`A` and {lean}`B`, then the span of the pure tensors
+$`x \otimes y` with $`x \in C_1` and $`y \in C_2` is a core of the graded tensor sum
+$`D = A \otimes 1 + \Gamma \otimes B`. -/
 theorem hasCore_gradedTensorSum (hA : A.IsFormalAdjoint A)
     (hb : ∀ i, ∃ hi : b i ∈ A.domain, A ⟨b i, hi⟩ = (lam i : 𝕜) • b i)
     (hB : B.IsFormalAdjoint B) (hc : ∀ j, ∃ hj : c j ∈ B.domain, B ⟨c j, hj⟩ = (mu j : 𝕜) • c j)

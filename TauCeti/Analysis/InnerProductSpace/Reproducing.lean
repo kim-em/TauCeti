@@ -9,30 +9,37 @@ public import Mathlib.Analysis.InnerProductSpace.Reproducing
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Function.L2Space
 import TauCeti.Analysis.Normed.Module.Dual.Interpolation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar reproducing kernels and minimal-norm interpolation
 
-The scalar reproducing kernel `RKHS.kernel H x y 1` of a real or complex RKHS is conjugate
-symmetric (`RKHS.kernel_one_eq_conj`), and its diagonal value at `x` is the squared norm of the
-kernel vector `RKHS.kerFun H x 1` (`RKHS.kernel_self_one_eq_norm_sq`).
+The scalar reproducing kernel $`K(x, y) = \operatorname{kernel}_H(x, y)(1)` ({name}`RKHS.kernel`)
+of a real or complex RKHS is conjugate symmetric ({forward}`RKHS.kernel_one_eq_conj`), and its
+diagonal value at $`x` is the squared norm of the kernel vector
+$`K_x = \operatorname{kerFun}_H(x)(1)` ({name}`RKHS.kerFun`)
+({forward}`RKHS.kernel_self_one_eq_norm_sq`).
 
-Its expansion over an orthonormal or Hilbert basis is Mathlib's `RKHS.sum_outerKernel` and
-`RKHS.hasSum_outerKernel_apply`, evaluated at `1`.
+Its expansion over an orthonormal or Hilbert basis is Mathlib's {name}`RKHS.sum_outerKernel` and
+{name}`RKHS.hasSum_outerKernel_apply`, evaluated at $`1`.
 
-A scalar function `m` is a function of the space of norm at most `M` if and only if
-`|∑ aₓ conj(m x)| ≤ M ‖∑ aₓ K(·, x)‖` for every finite linear combination of the kernel vectors
-(`RKHS.exists_norm_le_and_coe_eq_iff`).
+A scalar function $`m` is a function of the space of norm at most $`M` if and only if
+$`\left|\sum a_x \operatorname{conj}(m(x))\right| \le M \left\|\sum a_x K(\cdot, x)\right\|` for
+every finite linear combination of the kernel vectors
+({forward}`RKHS.exists_norm_le_and_coe_eq_iff`).
 
-For a real RKHS on a measure space whose kernel vectors `x ↦ RKHS.kerFun H x 1` are Bochner
-integrable, every function of the space is integrable (`RKHS.integrable_apply`), its integral is
-its inner product with the integral of the kernel vectors (`RKHS.inner_integral_kerFun`), and that
-integral is the function `y ↦ ∫ K(y, x) dx` (`RKHS.integral_kerFun_apply`).
+For a real RKHS on a measure space whose kernel vectors $`x \mapsto K_x` are Bochner
+integrable, every function of the space is integrable ({forward}`RKHS.integrable_apply`), its
+integral is its inner product with the integral of the kernel vectors
+({forward}`RKHS.inner_integral_kerFun`), and that integral is the function
+$`y \mapsto \int K(y, x)\, dx` ({forward}`RKHS.integral_kerFun_apply`).
 
-For an RKHS `H` of functions `X → V` with values in any Hilbert space `V`, among the functions of
-`H` with prescribed values at finitely many points, a combination
-`∑ᵢ K_{xᵢ} bᵢ` of kernel vectors at these points has the least norm, and it is the only one of that
-norm (`RKHS.norm_sum_kerFun_le`, `RKHS.eq_sum_kerFun_of_norm_le`).
+For an RKHS $`H` of functions $`X \to V` with values in any Hilbert space $`V`, among the functions
+of $`H` with prescribed values at finitely many points, a combination $`\sum_i K_{x_i} b_i` of
+kernel vectors at these points has the least norm, and it is the only one of that norm
+({forward}`RKHS.norm_sum_kerFun_le`, {forward}`RKHS.eq_sum_kerFun_of_norm_le`).
 -/
 
 public section
@@ -49,21 +56,23 @@ theorem inner_kerFun_one_kerFun_one (x y : X) :
     ⟪kerFun H x 1, kerFun H y 1⟫_𝕜 = kernel H x y 1 := by
   simp only [kerFun_inner, kerFun_apply, RCLike.inner_apply, map_one, mul_one]
 
-/-- **Conjugate symmetry of a scalar reproducing kernel**: `K(x, y) = conj K(y, x)`. -/
+/-- *Conjugate symmetry of a scalar reproducing kernel*: $`K(x, y) = \operatorname{conj} K(y, x)`.
+-/
 theorem kernel_one_eq_conj (x y : X) : kernel H x y 1 = conj (kernel H y x 1) := by
   simpa only [kerFun_inner, kerFun_apply, RCLike.inner_apply, map_one, one_mul, mul_one] using
     (inner_conj_symm (𝕜 := 𝕜) (kerFun H x 1) (kerFun H y 1)).symm
 
-/-- The diagonal value of a scalar reproducing kernel at `x` is the squared norm of the kernel
-vector at `x`. -/
+/-- The diagonal value of a scalar reproducing kernel at {lean}`x` is the squared norm of the kernel
+vector at {lean}`x`. -/
 theorem kernel_self_one_eq_norm_sq (x : X) : kernel H x x 1 = (‖kerFun H x 1‖ : 𝕜) ^ 2 := by
   simpa only [kerFun_inner, kerFun_apply, RCLike.inner_apply, map_one, one_mul, mul_one] using
     inner_self_eq_norm_sq_to_K (𝕜 := 𝕜) (kerFun H x 1)
 
-/-- **Membership in a reproducing kernel Hilbert space.** For `0 ≤ M`, a scalar function `m` is a
-function of the space `H` of norm at most `M` if and only if
-`‖∑ x, a x * conj (m x)‖ ≤ M * ‖∑ x, a x • kerFun H x 1‖` for all finitely supported scalars
-`a`. -/
+/-- *Membership in a reproducing kernel Hilbert space.* For $`0 \le M`, a scalar function {lean}`m`
+is a function of the space {lean}`H` of norm at most {lean}`M` if and only if
+$`\left\|\sum_x a(x) \operatorname{conj}(m(x))\right\| \le M \left\|\sum_x a(x) \cdot \operatorname{kerFun}(H, x, 1)\right\|`
+for all finitely supported scalars $`a`.
+-/
 theorem exists_norm_le_and_coe_eq_iff (m : X → 𝕜) {M : ℝ} (hM : 0 ≤ M) :
     (∃ h : H, ‖h‖ ≤ M ∧ ⇑h = m) ↔
       ∀ a : X →₀ 𝕜, ‖Finsupp.linearCombination 𝕜 (fun x ↦ conj (m x)) a‖ ≤
@@ -83,9 +92,9 @@ variable {𝕜 H X V ι : Type*} [RCLike 𝕜] [NormedAddCommGroup V] [InnerProd
   [CompleteSpace V] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [CompleteSpace H]
   [RKHS 𝕜 H X V] [Fintype ι] {x : ι → X} {b : ι → V} {h : H}
 
-/-- **Pythagoras for interpolation.** If `h` takes the same values as the combination of kernel
-vectors `g = ∑ᵢ K_{xᵢ} bᵢ` at the points `xᵢ`, then `‖h‖² = ‖g‖² + ‖h - g‖²`: the difference
-`h - g` vanishes at the `xᵢ`, hence is orthogonal to the kernel vectors there. -/
+/-- *Pythagoras for interpolation.* If {lean}`h` takes the same values as the combination of kernel
+vectors $`g = \sum_i K_{x_i} b_i` at the points $`x_i`, then $`\|h\|^2 = \|g\|^2 + \|h - g\|^2`: the
+difference $`h - g` vanishes at the $`x_i`, hence is orthogonal to the kernel vectors there. -/
 theorem norm_sq_eq_norm_sum_kerFun_sq_add
     (hb : ∀ i, h (x i) = (∑ j, kerFun H (x j) (b j)) (x i)) :
     ‖h‖ ^ 2 = ‖∑ j, kerFun H (x j) (b j)‖ ^ 2 + ‖h - ∑ j, kerFun H (x j) (b j)‖ ^ 2 := by
@@ -96,17 +105,17 @@ theorem norm_sq_eq_norm_sum_kerFun_sq_add
   simpa only [add_sub_cancel, sq] using norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero
     (𝕜 := 𝕜) _ _ horth
 
-/-- **Minimal-norm interpolation.** Among the functions of a reproducing kernel Hilbert space with
-given values at the points `xᵢ`, a combination `∑ᵢ K_{xᵢ} bᵢ` of the kernel vectors at these points
-has the least norm. -/
+/-- *Minimal-norm interpolation.* Among the functions of a reproducing kernel Hilbert space with
+given values at the points $`x_i`, a combination $`\sum_i K_{x_i} b_i` of the kernel vectors at
+these points has the least norm. -/
 theorem norm_sum_kerFun_le (hb : ∀ i, h (x i) = (∑ j, kerFun H (x j) (b j)) (x i)) :
     ‖∑ j, kerFun H (x j) (b j)‖ ≤ ‖h‖ := by
   refine le_of_sq_le_sq ?_ (norm_nonneg _)
   rw [norm_sq_eq_norm_sum_kerFun_sq_add hb]
   exact le_add_of_nonneg_right (sq_nonneg _)
 
-/-- **Uniqueness of the minimal-norm interpolant**: a function with the same values as
-`∑ᵢ K_{xᵢ} bᵢ` at the points `xᵢ`, and of at most the same norm, is equal to it. -/
+/-- *Uniqueness of the minimal-norm interpolant*: a function with the same values as
+$`\sum_i K_{x_i} b_i` at the points $`x_i`, and of at most the same norm, is equal to it. -/
 theorem eq_sum_kerFun_of_norm_le (hb : ∀ i, h (x i) = (∑ j, kerFun H (x j) (b j)) (x i))
     (hle : ‖h‖ ≤ ‖∑ j, kerFun H (x j) (b j)‖) : h = ∑ j, kerFun H (x j) (b j) := by
   have hsq := norm_sq_eq_norm_sum_kerFun_sq_add hb
@@ -130,16 +139,16 @@ theorem integrable_apply (hint : Integrable (fun x ↦ kerFun H x 1) μ) (f : H)
     Integrable (fun x ↦ f x) μ :=
   (hint.const_inner f).congr (.of_forall fun x ↦ by simp)
 
-/-- **The integral as an inner product.** If the kernel vectors of a real RKHS are Bochner
-integrable, the integral of every function `f` of the space is its inner product with the integral
-of the kernel vectors. -/
+/-- *The integral as an inner product.* If the kernel vectors of a real RKHS are Bochner integrable,
+the integral of every function {lean}`f` of the space is its inner product with the integral of the
+kernel vectors. -/
 theorem inner_integral_kerFun (hint : Integrable (fun x ↦ kerFun H x 1) μ) (f : H) :
     ⟪∫ x, kerFun H x 1 ∂μ, f⟫_ℝ = ∫ x, f x ∂μ := by
   rw [real_inner_comm, ← integral_inner hint f]
   simp
 
 /-- If the kernel vectors of a real RKHS are Bochner integrable, their integral is the function
-`y ↦ ∫ K(y, x) dx` of the space. -/
+$`y \mapsto \int K(y, x)\, dx` of the space. -/
 theorem integral_kerFun_apply (hint : Integrable (fun x ↦ kerFun H x 1) μ) (y : X) :
     (∫ x, kerFun H x 1 ∂μ) y = ∫ x, kernel H y x 1 ∂μ := by
   rw [← eval_apply, ← (eval H y).integral_comp_comm hint]

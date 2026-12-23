@@ -7,22 +7,27 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.FirmlyNonexpansive
 public import TauCeti.Analysis.InnerProductSpace.Minty
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Resolvents of monotone sets
 
-For `Γ ⊆ E × E` in a real inner product space and `γ : ℝ`, the resolvent `J_{γΓ} z` is the
-point `x` with `(x, γ⁻¹ • (z - x)) ∈ Γ` when there is exactly one such `x`; for `γ ≠ 0` this
-relation says `z ∈ x + γ Γ x`. Elsewhere it is `z`. Resolvents are the building blocks of the
-proximal-point, forward–backward and Douglas–Rachford iterations, and for subdifferentials they
-are proximal maps.
+For $`\Gamma \subseteq E \times E` in a real inner product space and $`\gamma : \mathbb{R}`, the
+resolvent $`J_{\gamma\Gamma}(z)` is the point $`x` with $`(x, \gamma^{-1} \cdot (z - x)) \in \Gamma`
+when there is exactly one such $`x`; for $`\gamma \ne 0` this relation says
+$`z \in x + \gamma \Gamma x`. Elsewhere it is $`z`. Resolvents are the building blocks of the
+proximal-point, forward–backward and Douglas–Rachford iterations, and for subdifferentials they are
+proximal maps.
 
-For monotone `Γ` and `γ > 0` the defining point is unique whenever it exists
-(`TauCeti.IsMonotoneSet.resolvent_eq`), and the resolvent is firmly nonexpansive on the set of
-`z` where it exists (`TauCeti.IsMonotoneSet.firmlyNonexpansiveOn_resolvent`). By Minty's theorem
-it exists everywhere when `Γ` is maximal monotone and `E` is complete (`TauCeti.resolvent_spec`).
-Conversely every firmly nonexpansive map `T` of `E` is the resolvent of the maximal monotone set
-`{(T z, z - T z)}` (`TauCeti.maximal_graph_resolvent_eq`).
+For monotone $`\Gamma` and $`\gamma > 0` the defining point is unique whenever it exists
+({forward}`TauCeti.IsMonotoneSet.resolvent_eq`), and the resolvent is firmly nonexpansive on the set
+of $`z` where it exists ({forward}`TauCeti.IsMonotoneSet.firmlyNonexpansiveOn_resolvent`). By
+Minty's theorem it exists everywhere when $`\Gamma` is maximal monotone and $`E` is complete
+({forward}`TauCeti.resolvent_spec`). Conversely every firmly nonexpansive map $`T` of $`E` is the
+resolvent of the maximal monotone set $`\{(T(z), z - T(z))\}`
+({forward}`TauCeti.maximal_graph_resolvent_eq`).
 
 ## References
 
@@ -42,8 +47,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {Γ : Set 
   {γ : ℝ} {x y z : E}
 
 open scoped Classical in
-/-- The resolvent `J_{γΓ} z` of `Γ ⊆ E × E`: the unique `x` with `(x, γ⁻¹ • (z - x)) ∈ Γ` when
-there is exactly one, and `z` otherwise (Bauschke–Combettes, Proposition 23.2(ii)). -/
+/-- The resolvent $`J_{\gamma\Gamma}(z)` of $`\Gamma \subseteq E \times E`: the unique $`x` with
+$`(x, \gamma^{-1} \cdot (z - x)) \in \Gamma` when there is exactly one, and {lean}`z` otherwise
+(Bauschke–Combettes, Proposition 23.2(ii)). -/
 noncomputable def resolvent (Γ : Set (E × E)) (γ : ℝ) (z : E) : E :=
   if h : ∃! x, (x, γ⁻¹ • (z - x)) ∈ Γ then h.choose else z
 
@@ -64,7 +70,8 @@ theorem resolvent_eq_of_existsUnique (h : ∃! x, (x, γ⁻¹ • (z - x)) ∈ �
 theorem resolvent_eq_self (h : ¬∃! x, (x, γ⁻¹ • (z - x)) ∈ Γ) : resolvent Γ γ z = z := by
   simp [resolvent, h]
 
-/-- For monotone `Γ` and `γ > 0`, at most one `x` satisfies `(x, γ⁻¹ • (z - x)) ∈ Γ`. -/
+/-- For monotone {lean}`Γ` and $`\gamma > 0`, at most one {lean}`x` satisfies
+$`(x, \gamma^{-1} \cdot (z - x)) \in \Gamma`. -/
 theorem IsMonotoneSet.resolvent_unique (hΓ : IsMonotoneSet (innerₗ E) Γ) (hγ : 0 < γ)
     (hx : (x, γ⁻¹ • (z - x)) ∈ Γ) (hy : (y, γ⁻¹ • (z - y)) ∈ Γ) : x = y := by
   -- The monotonicity gap of the two points is `-γ⁻¹ ‖x - y‖²`, so it is nonnegative only if
@@ -76,14 +83,15 @@ theorem IsMonotoneSet.resolvent_unique (hΓ : IsMonotoneSet (innerₗ E) Γ) (h�
   have h' : 0 ≤ -‖x - y‖ ^ 2 := (mul_nonneg_iff_of_pos_left (inv_pos.2 hγ)).1 h
   exact sub_eq_zero.1 (norm_le_zero_iff.1 (by nlinarith [norm_nonneg (x - y)]))
 
-/-- For monotone `Γ` and `γ > 0`, the resolvent at `z` is any `x` with
-`(x, γ⁻¹ • (z - x)) ∈ Γ`. -/
+/-- For monotone {lean}`Γ` and $`\gamma > 0`, the resolvent at {lean}`z` is any {lean}`x` with
+$`(x, \gamma^{-1} \cdot (z - x)) \in \Gamma`. -/
 theorem IsMonotoneSet.resolvent_eq (hΓ : IsMonotoneSet (innerₗ E) Γ) (hγ : 0 < γ)
     (hx : (x, γ⁻¹ • (z - x)) ∈ Γ) : resolvent Γ γ z = x :=
   resolvent_eq_of_existsUnique ⟨x, hx, fun _ hy ↦ hΓ.resolvent_unique hγ hy hx⟩ hx
 
-/-- For monotone `Γ` and `γ > 0`, the resolvent is firmly nonexpansive on the set of `z` for
-which some `x` has `(x, γ⁻¹ • (z - x)) ∈ Γ` (Bauschke–Combettes, Proposition 23.8). -/
+/-- For monotone {lean}`Γ` and $`\gamma > 0`, the resolvent is firmly nonexpansive on the set of
+$`z` for which some {lean}`x` has $`(x, \gamma^{-1} \cdot (z - x)) \in \Gamma` (Bauschke–Combettes,
+Proposition 23.8). -/
 theorem IsMonotoneSet.firmlyNonexpansiveOn_resolvent (hΓ : IsMonotoneSet (innerₗ E) Γ)
     (hγ : 0 < γ) :
     FirmlyNonexpansiveOn (resolvent Γ γ) {z | ∃ x, (x, γ⁻¹ • (z - x)) ∈ Γ} := by
@@ -94,9 +102,10 @@ theorem IsMonotoneSet.firmlyNonexpansiveOn_resolvent (hΓ : IsMonotoneSet (inner
   rw [innerₗ_apply_apply, ← smul_sub, inner_smul_right] at h
   exact nonneg_of_mul_nonneg_right (by linarith) (inv_pos.2 hγ)
 
-/-- **Resolvents of maximal monotone sets** (Bauschke–Combettes, Corollary 23.11(i)): for
-maximal monotone `Γ` in a real Hilbert space and `γ > 0`, every `z` has exactly one `x` with
-`(x, γ⁻¹ • (z - x)) ∈ Γ`, and the resolvent `J_{γΓ}` is firmly nonexpansive on `E`. -/
+/-- *Resolvents of maximal monotone sets* (Bauschke–Combettes, Corollary 23.11(i)): for maximal
+monotone {lean}`Γ` in a real Hilbert space and $`\gamma > 0`, every $`z` has exactly one $`x` with
+$`(x, \gamma^{-1} \cdot (z - x)) \in \Gamma`, and the resolvent $`J_{\gamma\Gamma}` is firmly
+nonexpansive on {lean}`E`. -/
 theorem resolvent_spec [CompleteSpace E] (hΓ : Maximal (IsMonotoneSet (innerₗ E)) Γ)
     (hγ : 0 < γ) :
     (∀ z, ∃! x, (x, γ⁻¹ • (z - x)) ∈ Γ) ∧ FirmlyNonexpansiveOn (resolvent Γ γ) univ := by
@@ -109,9 +118,9 @@ theorem resolvent_spec [CompleteSpace E] (hΓ : Maximal (IsMonotoneSet (innerₗ
   obtain ⟨x, hx⟩ := hex z
   exact ⟨x, hx, fun _ hy ↦ hΓ.prop.resolvent_unique hγ hy hx⟩
 
-/-- **Every firmly nonexpansive map is a resolvent** (Bauschke–Combettes, Proposition 23.8 and
-Corollary 23.9): for `T` firmly nonexpansive on `E`, the set `{(T z, z - T z)}` is maximal
-monotone and its resolvent at `γ = 1` is `T`. -/
+/-- *Every firmly nonexpansive map is a resolvent* (Bauschke–Combettes, Proposition 23.8 and
+Corollary 23.9): for {lean}`T` firmly nonexpansive on {lean}`E`, the set $`\{(T(z), z - T(z))\}` is
+maximal monotone and its resolvent at $`\gamma = 1` is {lean}`T`. -/
 theorem maximal_graph_resolvent_eq {T : E → E} (hT : FirmlyNonexpansiveOn T univ) :
     Maximal (IsMonotoneSet (innerₗ E)) (range fun z ↦ (T z, z - T z)) ∧
       resolvent (range fun z ↦ (T z, z - T z)) 1 = T := by

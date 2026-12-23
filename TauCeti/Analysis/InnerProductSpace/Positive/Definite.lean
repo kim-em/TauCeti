@@ -14,64 +14,77 @@ import TauCeti.Analysis.InnerProductSpace.Orthonormal.Coordinates
 import TauCeti.Analysis.InnerProductSpace.Positive.SquareRoot
 import TauCeti.Analysis.InnerProductSpace.Reflection
 import TauCeti.Analysis.Normed.Operator.ContinuousLinearEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A positive-definite form is the standard one in suitable coordinates
 
-Let `S` be a symmetric operator on a finite-dimensional inner product space `V` whose associated
-Hermitian form `⟪S v, w⟫` is positive definite. This file produces a linear automorphism of `V`
-along which that form pulls back to the inner product `V` already carries:
+Let $`S` be a symmetric operator on a finite-dimensional inner product space $`V` whose associated
+Hermitian form $`\langle S v, w\rangle` is positive definite. This file produces a linear
+automorphism of $`V` along which that form pulls back to the inner product $`V` already carries:
 
-`TauCeti.exists_continuousLinearEquiv_inner_map_map` gives `e : V ≃L[𝕜] V` with
-`⟪S (e x), e y⟫ = ⟪x, y⟫` for all `x` and `y`.
+{forward}`TauCeti.exists_continuousLinearEquiv_inner_map_map` gives $`e`, a continuous linear
+automorphism of $`V`, with $`\langle S(e(x)), e(y)\rangle = \langle x, y\rangle` for all $`x` and
+$`y`.
 
-Equivalently `e` is an isometry from `(V, ⟪·,·⟫)` onto `(V, ⟪S ·, ·⟫)`. One such `e` is the
-inverse of the positive square root `√S` (`LinearMap.IsPositive.sqrt`), which is invertible because
-the form is definite: `√S` is symmetric with `√S ∘ √S = S`, so `⟪S u, v⟫ = ⟪√S u, √S v⟫`.
+Equivalently $`e` is an isometry from $`(V, \langle \cdot, \cdot \rangle)` onto
+$`(V, \langle S \cdot, \cdot \rangle)`. One such $`e` is the inverse of the positive square root
+$`\sqrt{S}` ({name}`LinearMap.IsPositive.sqrt`), which is invertible because the form is definite:
+$`\sqrt{S}` is symmetric with $`\sqrt{S} \circ \sqrt{S} = S`, so
+$`\langle S u, v\rangle = \langle \sqrt{S} u, \sqrt{S} v\rangle`.
 
-A related factorization can be chosen compatibly with a prescribed direction `ν`:
-`ContinuousLinearMap.exists_continuousLinearEquiv_comp_adjoint_eq_of_isSymmetric` factors a
-positive-definite symmetric operator as `A = e e†`, so that `⟪A x, y⟫ = ⟪e† x, e† y⟫`, with
-`e† ν` a positive real multiple of `ν`. Over the reals, composing with such an `e` turns the
-second-order operator `u ↦ tr (A D²u)` into the Laplacian, since `D²(u ∘ e) = e† (D²u ∘ e) e`,
-while `e⁻¹` maps each half-space `{⟪x, ν⟫ > a}` onto another half-space with the same normal. This
-is how constant-coefficient elliptic equations on a half-space reduce to Poisson's equation on a
+A related factorization can be chosen compatibly with a prescribed direction $`\nu`:
+{forward}`ContinuousLinearMap.exists_continuousLinearEquiv_comp_adjoint_eq_of_isSymmetric` factors a
+positive-definite symmetric operator as $`A = e e^\dagger`, so that
+$`\langle A x, y\rangle = \langle e^\dagger x, e^\dagger y\rangle`, with $`e^\dagger \nu` a positive
+real multiple of $`\nu`. Over the reals, composing with such an $`e` turns the second-order operator
+$`u \mapsto \operatorname{tr}(A D^2 u)` into the Laplacian, since
+$`D^2(u \circ e) = e^\dagger (D^2 u \circ e) e`, while $`e^{-1}` maps each half-space
+$`\{\langle x, \nu\rangle > a\}` onto another half-space with the same normal. This is how
+constant-coefficient elliptic equations on a half-space reduce to Poisson's equation on a
 half-space.
 
 ## Main statements
 
-* `TauCeti.exists_continuousLinearEquiv_inner_map_map`: a positive-definite symmetric operator's
-  form becomes the standard inner product after a change of coordinates.
-* `ContinuousLinearMap.exists_continuousLinearEquiv_comp_adjoint_eq_of_isSymmetric`: a
-  positive-definite symmetric operator factors as `e e†`, with `e†` fixing the direction of a
-  given vector.
-* `ContinuousLinearMap.exists_continuousLinearEquiv_comp_adjoint_eq_two_inv_smul_add`: the same
-  factorization for the symmetric part `(A + A†) / 2` of a coercive operator `A` that need not be
-  symmetric (`ContinuousLinearMap.isSymmetric_two_inv_smul_add_adjoint`), which has the same real
-  quadratic form as `A` (`ContinuousLinearMap.re_inner_two_inv_smul_add_adjoint_apply`).
-* `ContinuousLinearMap.posDef_toMatrix_symmPart`: over the reals, the matrix of the symmetric part
-  of a positive-definite operator in an orthonormal basis is positive definite, and
-  `ContinuousLinearMap.det_two_inv_smul_add_adjoint_pos`: so its determinant is positive.
-* `ContinuousLinearMap.pow_finrank_le_det_two_inv_smul_add_adjoint`: if `λ ‖ξ‖² ≤ ⟪A ξ, ξ⟫`, the
-  determinant of the symmetric part is at least `λ ^ n`.
-* `ContinuousLinearMap.min_one_mul_norm_sq_le_inner_one_sub_smul_id_add_smul_apply`: if
-  `λ ‖ξ‖² ≤ ⟪a ξ, ξ⟫`, then `(1 - t) I + t a` is elliptic with constant `min 1 λ` for `t ∈ [0, 1]`.
-  `ContinuousLinearMap.norm_one_sub_smul_id_add_smul_le`: if `‖a‖ ≤ Λ`, then
-  `‖(1 - t) I + t a‖ ≤ max 1 Λ` for `t ∈ [0, 1]`.
-* `ContinuousLinearMap.norm_conj_symmPart_sub_id_le`: over the reals, after the change of
-  variables `e` with `e e† = (A + A†) / 2` and `‖e⁻¹‖ ≤ λ^{-1/2}`, the symmetric part of `a` becomes
-  `e⁻¹ ((a + a†) / 2) e⁻†`, within `‖a - A‖ / λ` of the identity;
-  `ContinuousLinearMap.norm_conj_symmPart_sub_id_le_of_norm_sub_le` is the form used with
-  `‖a - A‖ ≤ δ λ`, and `ContinuousLinearMap.continuous_conj_symmPart` gives the continuity of
-  `X ↦ N ((X + X†) / 2) N†`.
-* `TauCeti.exists_linearEquiv_inner_eq_of_posDef`: a symmetric positive-definite bilinear form on a
-  finite-dimensional real vector space transfers along a linear equivalence to the inner product of
-  any real inner product space of the same dimension.
-* `TauCeti.exists_linearEquiv_norm_sq_eq_apply_of_posDef`: for a symmetric positive-definite
-  `L : W* → W`, the quadratic form `l ↦ l (L l)` on `W*` is a Euclidean norm square.
+* {forward}`TauCeti.exists_continuousLinearEquiv_inner_map_map`: a positive-definite symmetric
+  operator's form becomes the standard inner product after a change of coordinates.
+* {forward}`ContinuousLinearMap.exists_continuousLinearEquiv_comp_adjoint_eq_of_isSymmetric`: a
+  positive-definite symmetric operator factors as $`e e^\dagger`, with $`e^\dagger` fixing the
+  direction of a given vector.
+* {forward}`ContinuousLinearMap.exists_continuousLinearEquiv_comp_adjoint_eq_two_inv_smul_add`: the
+  same factorization for the symmetric part $`(A + A^\dagger) / 2` of a coercive operator $`A` that
+  need not be symmetric ({name}`ContinuousLinearMap.isSymmetric_two_inv_smul_add_adjoint`), which
+  has the same real quadratic form as $`A`
+  ({name}`ContinuousLinearMap.re_inner_two_inv_smul_add_adjoint_apply`).
+* {forward}`ContinuousLinearMap.posDef_toMatrix_symmPart`: over the reals, the matrix of the
+  symmetric part of a positive-definite operator in an orthonormal basis is positive definite, and
+  {forward}`ContinuousLinearMap.det_two_inv_smul_add_adjoint_pos`: so its determinant is positive.
+* {forward}`ContinuousLinearMap.pow_finrank_le_det_two_inv_smul_add_adjoint`: if
+  $`\lambda \|\xi\|^2 \le \langle A \xi, \xi\rangle`, the determinant of the symmetric part is at
+  least $`\lambda ^ n`.
+* {forward}`ContinuousLinearMap.min_one_mul_norm_sq_le_inner_one_sub_smul_id_add_smul_apply`: if
+  $`\lambda \|\xi\|^2 \le \langle a \xi, \xi\rangle`, then $`(1 - t) I + t a` is elliptic with
+  constant $`\min(1, \lambda)` for $`t \in [0, 1]`.
+  {forward}`ContinuousLinearMap.norm_one_sub_smul_id_add_smul_le`: if $`\|a\| \le \Lambda`, then
+  $`\|(1 - t) I + t a\| \le \max 1 \Lambda` for $`t \in [0, 1]`.
+* {forward}`ContinuousLinearMap.norm_conj_symmPart_sub_id_le`: over the reals, after the change of
+  variables $`e` with $`e e^\dagger = (A + A^\dagger) / 2` and $`\|e^{-1}\| \le \lambda^{-1/2}`, the
+  symmetric part of $`a` becomes $`e^{-1} ((a + a^\dagger) / 2) e^{-\dagger}`, within
+  $`\|a - A\| / \lambda` of the identity;
+  {forward}`ContinuousLinearMap.norm_conj_symmPart_sub_id_le_of_norm_sub_le` is the form used with
+  $`\|a - A\| \le \delta \lambda`, and {forward}`ContinuousLinearMap.continuous_conj_symmPart` gives
+  the continuity of $`X \mapsto N ((X + X^\dagger) / 2) N^\dagger`.
+* {forward}`TauCeti.exists_linearEquiv_inner_eq_of_posDef`: a symmetric positive-definite bilinear
+  form on a finite-dimensional real vector space transfers along a linear equivalence to the inner
+  product of any real inner product space of the same dimension.
+* {forward}`TauCeti.exists_linearEquiv_norm_sq_eq_apply_of_posDef`: for a symmetric
+  positive-definite $`L : W^* \to W`, the quadratic form $`l \mapsto l(L(l))` on $`W^*` is a
+  Euclidean norm square.
 
-Only the existence of `e` is exported, since `e` is determined only up to a unitary automorphism:
-with `e`, every `e ∘ U` for a unitary `U` works as well. The operator is
+Only the existence of $`e` is exported, since $`e` is determined only up to a unitary automorphism:
+with $`e`, every $`e \circ U` for a unitary $`U` works as well. The operator is
 taken continuous and the change of coordinates produced is a continuous linear equivalence; on a
 finite-dimensional space that is no restriction either way, and it is the form the consumer both
 supplies and wants.
@@ -79,7 +92,7 @@ supplies and wants.
 The intended consumer is Weyl's unitarian trick: applied to the Gram operator of the Haar-averaged
 inner product of a representation of a compact group, this is what turns the invariant form into
 an honest unitary structure, in
-`TauCeti/RepresentationTheory/Compact/UnitaryModel.lean`.
+{module -checked}`TauCeti.RepresentationTheory.Compact.UnitaryModel`.
 -/
 
 public section
@@ -92,12 +105,13 @@ namespace TauCeti
 variable {𝕜 V : Type*} [RCLike 𝕜] [NormedAddCommGroup V] [InnerProductSpace 𝕜 V]
   [FiniteDimensional 𝕜 V]
 
-/-- **A positive-definite form is standard in suitable coordinates.** If `S` is a symmetric
-operator on a finite-dimensional inner product space whose form `⟪S ·, ·⟫` is positive definite,
-then there is a continuous linear automorphism `e` with `⟪S (e x), e y⟫ = ⟪x, y⟫`.
+/-- *A positive-definite form is standard in suitable coordinates.* If {lean}`S` is a symmetric
+operator on a finite-dimensional inner product space whose form $`\langle S \cdot, \cdot \rangle` is
+positive definite, then there is a continuous linear automorphism $`e` with
+$`\langle S(e(x)), e(y)\rangle = \langle x, y\rangle`.
 
-One can take `e` to be the inverse of the positive square root `√S`
-(`LinearMap.IsPositive.sqrt`), which is injective because the form is definite. -/
+One can take $`e` to be the inverse of the positive square root $`\sqrt{S}`
+({name}`LinearMap.IsPositive.sqrt`), which is injective because the form is definite. -/
 theorem exists_continuousLinearEquiv_inner_map_map (S : V →L[𝕜] V)
     (hsymm : (S : V →ₗ[𝕜] V).IsSymmetric) (hpos : ∀ v : V, v ≠ 0 → 0 < re ⟪S v, v⟫_𝕜) :
     ∃ e : V ≃L[𝕜] V, ∀ x y : V, ⟪S (e x), e y⟫_𝕜 = ⟪x, y⟫_𝕜 := by
@@ -122,18 +136,21 @@ theorem exists_continuousLinearEquiv_inner_map_map (S : V →L[𝕜] V)
   rw [← ContinuousLinearMap.coe_coe, ← hT.sqrt_sq, LinearMap.comp_apply, hT.sqrt_isSymmetric,
     hRc, hRc]
 
-/-- **Factoring a positive-definite operator through a prescribed direction.** Let `A` be a
-symmetric operator on a finite-dimensional inner product space with `λ ‖ξ‖² ≤ re ⟪A ξ, ξ⟫` for
-some `λ > 0`, and let `ν` be a vector. Then there is a continuous linear automorphism `e` with
-`e e† = A`, whose adjoint maps `ν` to a positive real multiple of `ν`, and with
-`‖e⁻¹ x‖ ≤ ‖x‖ / √λ`.
+/-- *Factoring a positive-definite operator through a prescribed direction.* Let {lean}`A` be a
+symmetric operator on a finite-dimensional inner product space with
+$`\lambda \|\xi\|^2 \le \operatorname{re} \langle A \xi, \xi\rangle` for some $`\lambda > 0`, and
+let {lean}`ν` be a vector. Then there is a continuous linear automorphism $`e` with
+$`e e^\dagger = A`, whose adjoint maps {lean}`ν` to a positive real multiple of {lean}`ν`, and with
+$`\|e^{-1}(x)\| \le \|x\| / \sqrt{\lambda}`.
 
-One can take `e = √A ∘ R`, where `√A` is the positive square root of `A` and `R` is the reflection
-exchanging `ν` and the vector of the same length in the direction of `√A ν`. That reflection
-exists over `ℂ` as well because `⟪ν, √A ν⟫` is real.
+One can take $`e = \sqrt{A} \circ R`, where $`\sqrt{A}` is the positive square root of {lean}`A` and
+$`R` is the reflection exchanging {lean}`ν` and the vector of the same length in the direction of
+$`\sqrt{A} \nu`. That reflection exists over $`\mathbb{C}` as well because
+$`\langle \nu, \sqrt{A} \nu\rangle` is real.
 
-The `CompleteSpace V` argument is automatic for a finite-dimensional space; it is there so that the
-adjoint `e†` of a continuous linear map can be formed, and instance search finds it over `ℝ`. -/
+The {lean}`CompleteSpace V` argument is automatic for a finite-dimensional space; it is there so
+that the adjoint $`e^\dagger` of a continuous linear map can be formed, and instance search finds it
+over $`\mathbb{R}`. -/
 theorem _root_.ContinuousLinearMap.exists_continuousLinearEquiv_comp_adjoint_eq_of_isSymmetric
     [CompleteSpace V] (A : V →L[𝕜] V) (hA : (A : V →ₗ[𝕜] V).IsSymmetric) {lam : ℝ}
     (hlam : 0 < lam)
@@ -198,11 +215,12 @@ theorem _root_.ContinuousLinearMap.exists_continuousLinearEquiv_comp_adjoint_eq_
     have h := hRn (O y)
     rwa [← he, O.norm_map] at h
 
-/-- **Factoring the symmetric part of a coercive operator through a prescribed direction.** Let
-`A` be an operator on a finite-dimensional inner product space, not necessarily symmetric, with
-`λ ‖ξ‖² ≤ re ⟪A ξ, ξ⟫` for some `λ > 0`, and let `ν` be a vector. Then there is a continuous linear
-automorphism `e` with `e e† = (A + A†) / 2`, whose adjoint maps `ν` to a positive real multiple
-of `ν`, and with `‖e⁻¹ x‖ ≤ ‖x‖ / √λ`. -/
+/-- *Factoring the symmetric part of a coercive operator through a prescribed direction.* Let
+{lean}`A` be an operator on a finite-dimensional inner product space, not necessarily symmetric,
+with $`\lambda \|\xi\|^2 \le \operatorname{re} \langle A \xi, \xi\rangle` for some $`\lambda > 0`,
+and let {lean}`ν` be a vector. Then there is a continuous linear automorphism $`e` with
+$`e e^\dagger = (A + A^\dagger) / 2`, whose adjoint maps {lean}`ν` to a positive real multiple of
+{lean}`ν`, and with $`\|e^{-1}(x)\| \le \|x\| / \sqrt{\lambda}`. -/
 theorem _root_.ContinuousLinearMap.exists_continuousLinearEquiv_comp_adjoint_eq_two_inv_smul_add
     [CompleteSpace V] (A : V →L[𝕜] V) {lam : ℝ} (hlam : 0 < lam)
     (hpos : ∀ ξ : V, lam * ‖ξ‖ ^ 2 ≤ re ⟪A ξ, ξ⟫_𝕜) {ν : V} :
@@ -214,9 +232,9 @@ theorem _root_.ContinuousLinearMap.exists_continuousLinearEquiv_comp_adjoint_eq_
     A.isSymmetric_two_inv_smul_add_adjoint hlam fun ξ =>
       (hpos ξ).trans_eq (A.re_inner_two_inv_smul_add_adjoint_apply ξ).symm
 
-/-- A symmetric positive-definite bilinear form on a finite-dimensional real vector space `W`
-transfers along a linear equivalence to the inner product of any real inner product space `E` of
-the same finite dimension. -/
+/-- A symmetric positive-definite bilinear form on a finite-dimensional real vector space {lean}`W`
+transfers along a linear equivalence to the inner product of any real inner product space {lean}`E`
+of the same finite dimension. -/
 theorem exists_linearEquiv_inner_eq_of_posDef {W E : Type*} [AddCommGroup W] [Module ℝ W]
     [FiniteDimensional ℝ W] [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     (hdim : Module.finrank ℝ W = Module.finrank ℝ E) {B : LinearMap.BilinForm ℝ W}
@@ -237,11 +255,12 @@ theorem exists_linearEquiv_inner_eq_of_posDef {W E : Type*} [AddCommGroup W] [Mo
   rw [LinearIsometryEquiv.coe_toLinearEquiv]
   exact φ.inner_map_map x y
 
-/-- A symmetric positive-definite linear map `L : W* → W` on a finite-dimensional real vector space
-`W` makes `l ↦ l (L l)` the square of a Euclidean norm: for any real inner product space `E` of the
-dimension of `W*`, some linear equivalence `φ : W* ≃ E` has `‖φ l‖ ^ 2 = l (L l)`. For instance
-`L` may be the inverse of an inner product on `W`, and then `l ↦ l (L l)` is the dual norm square
-on `W*`. -/
+/-- A symmetric positive-definite linear map $`L : W^* \to W` on a finite-dimensional real vector
+space {lean}`W` makes $`l \mapsto l(L(l))` the square of a Euclidean norm: for any real inner
+product space {lean}`E` of the dimension of $`W^*`, some linear equivalence
+$`\varphi : W^* \simeq E` has $`\|\varphi l\|^2 = l (L l)`. For instance {lean}`L` may be the
+inverse of an inner product on {lean}`W`, and then $`l \mapsto l(L(l))` is the dual norm square on
+$`W^*`. -/
 theorem exists_linearEquiv_norm_sq_eq_apply_of_posDef {W E : Type*} [AddCommGroup W]
     [Module ℝ W] [FiniteDimensional ℝ W] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] (hdim : Module.finrank ℝ (Module.Dual ℝ W) = Module.finrank ℝ E)
@@ -260,8 +279,8 @@ end TauCeti
 namespace ContinuousLinearMap
 
 open scoped Matrix in
-/-- The matrix of the symmetric part `(A + A†) / 2` of a positive definite endomorphism `A` of a
-real inner product space in an orthonormal basis is positive definite. -/
+/-- The matrix of the symmetric part $`(A + A^\dagger) / 2` of a positive definite endomorphism
+{lean}`A` of a real inner product space in an orthonormal basis is positive definite. -/
 theorem posDef_toMatrix_symmPart {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] {A : V →L[ℝ] V} (hA : ∀ ξ, ξ ≠ 0 → 0 < ⟪A ξ, ξ⟫_ℝ) {ι : Type*}
     [Fintype ι] [DecidableEq ι] (b : OrthonormalBasis ι ℝ V) :
@@ -285,17 +304,18 @@ theorem posDef_toMatrix_symmPart {V : Type*} [NormedAddCommGroup V] [InnerProduc
         simp only [dotProduct, Matrix.mulVec, star_trivial,
           LinearMap.toMatrix_orthonormalBasis_apply, coe_coe, ← hS, hxv, real_inner_comm v]
 
-/-- The determinant of the symmetric part `(A + A†) / 2` of a positive definite endomorphism `A`
-of a finite-dimensional real inner product space is positive. -/
+/-- The determinant of the symmetric part $`(A + A^\dagger) / 2` of a positive definite endomorphism
+{lean}`A` of a finite-dimensional real inner product space is positive. -/
 theorem det_two_inv_smul_add_adjoint_pos {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] {A : V →L[ℝ] V}
     (hA : ∀ ξ, ξ ≠ 0 → 0 < ⟪A ξ, ξ⟫_ℝ) : 0 < ((2⁻¹ : ℝ) • (A + A.adjoint)).det := by
   rw [ContinuousLinearMap.det, ← LinearMap.det_toMatrix (stdOrthonormalBasis ℝ V).toBasis]
   exact (posDef_toMatrix_symmPart hA _).det_pos
 
-/-- If `A` is elliptic with constant `λ ≥ 0`, that is `λ ‖ξ‖² ≤ ⟪A ξ, ξ⟫` for every `ξ`, then the
-determinant of its symmetric part `(A + A†) / 2` is at least `λ ^ n`, where `n` is the dimension:
-every eigenvalue of the symmetric part is at least `λ`. -/
+/-- If {lean}`A` is elliptic with constant $`\lambda \ge 0`, that is
+$`\lambda \|\xi\|^2 \le \langle A \xi, \xi\rangle` for every $`\xi`, then the determinant of its
+symmetric part $`(A + A^\dagger) / 2` is at least $`\lambda ^ n`, where $`n` is the dimension: every
+eigenvalue of the symmetric part is at least $`\lambda`. -/
 theorem pow_finrank_le_det_two_inv_smul_add_adjoint {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] {A : V →L[ℝ] V} {lam : ℝ} (hlam : 0 ≤ lam)
     (hA : ∀ ξ, lam * ‖ξ‖ ^ 2 ≤ ⟪A ξ, ξ⟫_ℝ) :
@@ -317,8 +337,9 @@ theorem pow_finrank_le_det_two_inv_smul_add_adjoint {V : Type*} [NormedAddCommGr
   calc lam ^ Module.finrank ℝ V = ∏ _i : Fin (Module.finrank ℝ V), lam := by simp
     _ ≤ ∏ i, hS.eigenvalues rfl i := Finset.prod_le_prod₀ (fun _ _ => hlam) fun i _ => hμ i
 
-/-- **Ellipticity along the segment from the identity.** If `λ ‖ξ‖² ≤ ⟪a ξ, ξ⟫` for every `ξ`, then
-for `t ∈ [0, 1]` the operator `(1 - t) I + t a` is elliptic with constant `min 1 λ`. -/
+/-- *Ellipticity along the segment from the identity.* If
+$`\lambda \|\xi\|^2 \le \langle a \xi, \xi\rangle` for every {lean}`ξ`, then for $`t \in [0, 1]` the
+operator $`(1 - t) I + t a` is elliptic with constant $`\min(1, \lambda)`. -/
 theorem min_one_mul_norm_sq_le_inner_one_sub_smul_id_add_smul_apply {V : Type*}
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] {a : V →L[ℝ] V} {lam : ℝ}
     (ha : ∀ ξ, lam * ‖ξ‖ ^ 2 ≤ ⟪a ξ, ξ⟫_ℝ) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1) (ξ : V) :
@@ -332,8 +353,8 @@ theorem min_one_mul_norm_sq_le_inner_one_sub_smul_id_add_smul_apply {V : Type*}
   nlinarith [mul_le_mul_of_nonneg_left hm₁ (sub_nonneg.2 ht.2),
     mul_le_mul_of_nonneg_left hm₂ ht.1]
 
-/-- **Boundedness along the segment from the identity.** If `‖a‖ ≤ Λ`, then for `t ∈ [0, 1]` the
-operator `(1 - t) I + t a` has norm at most `max 1 Λ`. -/
+/-- *Boundedness along the segment from the identity.* If $`\|a\| \le \Lambda`, then for
+$`t \in [0, 1]` the operator $`(1 - t) I + t a` has norm at most {lean}`max 1 Λ`. -/
 theorem norm_one_sub_smul_id_add_smul_le {V : Type*} [SeminormedAddCommGroup V] [NormedSpace ℝ V]
     {a : V →L[ℝ] V} {Λ : ℝ} (ha : ‖a‖ ≤ Λ) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1) :
     ‖(1 - t) • ContinuousLinearMap.id ℝ V + t • a‖ ≤ max 1 Λ :=
@@ -347,8 +368,9 @@ section ConjSymmPart
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
 
-/-- After the change of variables `e` with `e e† = (A + A†) / 2` and `‖e⁻¹‖ ≤ λ^{-1/2}`, the
-symmetric part of `a` becomes `e⁻¹ ((a + a†) / 2) e⁻†`, which lies within `‖a - A‖ / λ` of the
+/-- After the change of variables {lean}`e` with $`e e^\dagger = (A + A^\dagger) / 2` and
+$`\|e^{-1}\| \le \lambda^{-1/2}`, the symmetric part of {lean}`a` becomes
+$`e^{-1} ((a + a^\dagger) / 2) e^{-\dagger}`, which lies within $`\|a - A\| / \lambda` of the
 identity. -/
 theorem norm_conj_symmPart_sub_id_le (a : V →L[ℝ] V) {lam : ℝ} (hlam : 0 < lam)
     {A : V →L[ℝ] V} (e : V ≃L[ℝ] V)
@@ -387,8 +409,9 @@ theorem norm_conj_symmPart_sub_id_le (a : V →L[ℝ] V) {lam : ℝ} (hlam : 0 <
     _ = lam⁻¹ * ‖B‖ := by
         rw [mul_comm ‖B‖, ← mul_assoc, ← mul_inv, Real.mul_self_sqrt hlam.le]
 
-/-- In the setting of `ContinuousLinearMap.norm_conj_symmPart_sub_id_le`, if `‖a - A‖ ≤ δ λ`, then
-the transformed coefficient `e⁻¹ ((a + a†) / 2) e⁻†` lies within `δ` of the identity. -/
+/-- In the setting of {name}`ContinuousLinearMap.norm_conj_symmPart_sub_id_le`, if
+$`\|a - A\| \le \delta \lambda`, then the transformed coefficient
+$`e^{-1} ((a + a^\dagger) / 2) e^{-\dagger}` lies within {lean}`δ` of the identity. -/
 theorem norm_conj_symmPart_sub_id_le_of_norm_sub_le {a A : V →L[ℝ] V} {lam δ : ℝ}
     (hlam : 0 < lam) (e : V ≃L[ℝ] V)
     (hee : (e : V →L[ℝ] V) ∘L (e : V →L[ℝ] V).adjoint = (2⁻¹ : ℝ) • (A + A.adjoint))
@@ -398,8 +421,9 @@ theorem norm_conj_symmPart_sub_id_le_of_norm_sub_le {a A : V →L[ℝ] V} {lam �
   (a.norm_conj_symmPart_sub_id_le hlam e hee he).trans
     ((inv_mul_le_iff₀ hlam).2 (by rwa [mul_comm]))
 
-/-- The coefficient `N ((X + X†) / 2) N†` of an equation `tr (X D²u) = f` after a linear change of
-variables depends continuously on `X`. -/
+/-- The coefficient $`N ((X + X^\dagger) / 2) N^\dagger` of an equation
+$`\operatorname{tr}(X D^2 u) = f` after a linear change of variables depends continuously on $`X`.
+-/
 theorem continuous_conj_symmPart (N : V →L[ℝ] V) :
     Continuous fun X : V →L[ℝ] V ↦ N ∘L ((2⁻¹ : ℝ) • (X + X.adjoint)) ∘L N.adjoint :=
   continuous_const.clm_comp

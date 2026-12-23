@@ -10,32 +10,41 @@ public import Mathlib.MeasureTheory.VectorMeasure.Variation.Basic
 import Mathlib.Analysis.Complex.OperatorNorm
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.MeasureTheory.VectorMeasure.Variation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sharp variation estimate for polarized spectral measures
 
-For the complex measure `P.polarizedComplexMeasure ψ ξ` associated with a normalized
-projection-valued measure, we prove
+For the complex measure $`\operatorname{polarizedComplexMeasure}(P, \psi, \xi)` associated with a
+normalized projection-valued measure, we prove
 
-`(P.polarizedComplexMeasure ψ ξ).variation univ ≤ ofReal (‖ψ‖ * ‖ξ‖)`.
+$`\operatorname{variation}(\operatorname{polarizedComplexMeasure}(P, \psi, \xi))(\operatorname{univ}) \le \operatorname{ofReal}(\|\psi\| \cdot \|\xi\|)`.
 
 This sharp bound makes the polarized complex measure a finite-variation measure, with
 its total variation controlled by the product of the norms of the two vectors. It gives
 uniform norm control for integration against polarized spectral measures: integrating
 a bounded measurable function is bounded in absolute value by its supremum norm times
-`‖ψ‖ * ‖ξ‖`.
+$`\|\psi\| \cdot \|\xi\|`.
 
-On the diagonal, the variation of `P.polarizedComplexMeasure ξ ξ` is exactly `P.diag ξ`, and in
-general the variation is symmetric in the two vectors (`variation_polarizedComplexMeasure_comm`)
-and absolutely continuous with respect to both `P.diag ξ` and `P.diag ψ`
-(`variation_polarizedComplexMeasure_absolutelyContinuous_diag`,
-`variation_polarizedComplexMeasure_absolutelyContinuous_diag_left`).
+On the diagonal, the variation of $`\operatorname{polarizedComplexMeasure}(P, \xi, \xi)` is exactly
+$`\operatorname{diag}(P, \xi)`, and in general the variation is symmetric in the two vectors
+({forward (full := TauCeti.ProjValMeasure.variation_polarizedComplexMeasure_comm)}`variation_polarizedComplexMeasure_comm`)
+and absolutely continuous with respect to both $`\operatorname{diag}(P, \xi)` and
+$`\operatorname{diag}(P, \psi)`
+({forward (full := TauCeti.ProjValMeasure.variation_polarizedComplexMeasure_absolutelyContinuous_diag)}`variation_polarizedComplexMeasure_absolutelyContinuous_diag`,
+{forward (full := TauCeti.ProjValMeasure.variation_polarizedComplexMeasure_absolutelyContinuous_diag_left)}`variation_polarizedComplexMeasure_absolutelyContinuous_diag_left`).
 
-For every set `B` (not necessarily measurable), the local Cauchy–Schwarz variation estimate
-`(P.polarizedComplexMeasure ψ ξ).variation B ≤ (P.diag ψ B) ^ (1 / 2) * (P.diag ξ B) ^ (1 / 2)`
-holds (`polarizedComplexMeasure_variation_apply_le`), and summing over simple functions yields the
-variation Cauchy–Schwarz inequalities `lintegral_variation_polarizedComplexMeasure_le` and
-`lintegral_variation_polarizedComplexMeasure_le_left` for every `g : X → ℝ≥0∞`.
+For every set $`B` (not necessarily measurable), the local Cauchy–Schwarz variation estimate
+$`\operatorname{variation}(\operatorname{polarizedComplexMeasure}(P, \psi, \xi))(B) \le \operatorname{diag}(P, \psi)(B)^{1/2} \cdot \operatorname{diag}(P, \xi)(B)^{1/2}`
+holds
+({forward (full := TauCeti.ProjValMeasure.polarizedComplexMeasure_variation_apply_le)}`polarizedComplexMeasure_variation_apply_le`),
+and summing over simple functions yields the variation Cauchy–Schwarz inequalities
+{forward (full := TauCeti.ProjValMeasure.lintegral_variation_polarizedComplexMeasure_le)}`lintegral_variation_polarizedComplexMeasure_le`
+and
+{forward (full := TauCeti.ProjValMeasure.lintegral_variation_polarizedComplexMeasure_le_left)}`lintegral_variation_polarizedComplexMeasure_le_left`
+for every $`g : X \to \mathbb{R}\ge0\infty`.
 
 The finite-variation instance makes this property available to the vector-measure
 integration API and subsequent spectral-integral estimates.
@@ -122,7 +131,8 @@ theorem variation_polarizedComplexMeasure_comm (P : ProjValMeasure X H) (ψ ξ :
         (P.polarizedComplexMeasure v u)
   exact le_antisymm (hle ψ ξ) (hle ξ ψ)
 
-/-- Local variation bound on a measurable set: `|μ_(ψ,ξ)|(B) ≤ ‖P(B) ψ‖ₑ * ‖P(B) ξ‖ₑ`. -/
+/-- Local variation bound on a measurable set:
+$`|\mu_{(\psi,\xi)}|(B) \le \|P(B) \psi\|_e \cdot \|P(B) \xi\|_e`. -/
 theorem polarizedComplexMeasure_variation_apply_le_enorm (P : ProjValMeasure X H) (ψ ξ : H)
     (B : Set X) (hB : MeasurableSet B) :
     (P.polarizedComplexMeasure ψ ξ).variation B ≤
@@ -139,8 +149,9 @@ theorem polarizedComplexMeasure_variation_apply_le_enorm (P : ProjValMeasure X H
     _ = ‖P.proj B hB ψ‖ₑ * ‖P.proj B hB ξ‖ₑ := by
         rw [ENNReal.ofReal_mul (norm_nonneg _), ofReal_norm, ofReal_norm]
 
-/-- Local variation bound on any set `B` (not necessarily measurable):
-`|μ_(ψ,ξ)|(B) ≤ (P.diag ψ B) ^ (1 / 2) * (P.diag ξ B) ^ (1 / 2)`. -/
+/-- Local variation bound on any set {lean}`B` (not necessarily measurable):
+$`|\mu_{(\psi,\xi)}|(B) \le \operatorname{diag}(P, \psi)(B)^{1/2} \cdot \operatorname{diag}(P, \xi)(B)^{1/2}`.
+-/
 theorem polarizedComplexMeasure_variation_apply_le (P : ProjValMeasure X H) (ψ ξ : H)
     (B : Set X) :
     (P.polarizedComplexMeasure ψ ξ).variation B ≤
@@ -164,8 +175,8 @@ theorem polarizedComplexMeasure_variation_apply_le (P : ProjValMeasure X H) (ψ 
     _ ≤ (P.diag ψ B) ^ (1 / 2 : ℝ) * (P.diag ξ B) ^ (1 / 2 : ℝ) := by
         gcongr
 
-/-- The variation of `P.polarizedComplexMeasure ψ ξ` is absolutely continuous with respect to the
-diagonal measure `P.diag ξ`. -/
+/-- The variation of {lean}`P.polarizedComplexMeasure ψ ξ` is absolutely continuous with respect to
+the diagonal measure {lean}`P.diag ξ`. -/
 theorem variation_polarizedComplexMeasure_absolutelyContinuous_diag (P : ProjValMeasure X H)
     (ψ ξ : H) :
     (P.polarizedComplexMeasure ψ ξ).variation ≪ P.diag ξ := by
@@ -174,8 +185,8 @@ theorem variation_polarizedComplexMeasure_absolutelyContinuous_diag (P : ProjVal
   rw [h0, ENNReal.zero_rpow_of_pos (by positivity), mul_zero, nonpos_iff_eq_zero] at h
   exact h
 
-/-- The variation of `P.polarizedComplexMeasure ψ ξ` is absolutely continuous with respect to the
-diagonal measure `P.diag ψ`. -/
+/-- The variation of {lean}`P.polarizedComplexMeasure ψ ξ` is absolutely continuous with respect to
+the diagonal measure {lean}`P.diag ψ`. -/
 theorem variation_polarizedComplexMeasure_absolutelyContinuous_diag_left (P : ProjValMeasure X H)
     (ψ ξ : H) :
     (P.polarizedComplexMeasure ψ ξ).variation ≪ P.diag ψ := by
@@ -224,9 +235,10 @@ private theorem simpleFunc_lintegral_variation_le (P : ProjValMeasure X H) (ψ �
         · exact hhalf_sq _
         · rw [ENNReal.mul_rpow_of_nonneg _ _ (by positivity), ENNReal.rpow_two, hhalf_sq]
 
-/-- **Cauchy–Schwarz inequality for the variation of a polarized spectral measure** (in the right
-vector): for every `g : X → ℝ≥0∞` (with no measurability hypothesis),
-`∫⁻ t, g t ∂|μ_(ψ,ξ)| ≤ ‖ψ‖ₑ * (∫⁻ t, g t ^ 2 ∂(P.diag ξ)) ^ (1 / 2)`. -/
+/-- *Cauchy–Schwarz inequality for the variation of a polarized spectral measure* (in the right
+vector): for every $`g : X \to \mathbb{R}\ge0\infty` (with no measurability hypothesis),
+$`\int^- g(t) \, \partial|\mu_{(\psi,\xi)}| \le \|\psi\|_e \cdot \left(\int^- g(t)^2 \, \partial \operatorname{diag}(P, \xi)\right)^{1/2}`.
+-/
 theorem lintegral_variation_polarizedComplexMeasure_le (P : ProjValMeasure X H) (ψ ξ : H)
     (g : X → ℝ≥0∞) :
     ∫⁻ t, g t ∂(P.polarizedComplexMeasure ψ ξ).variation ≤
@@ -236,9 +248,10 @@ theorem lintegral_variation_polarizedComplexMeasure_le (P : ProjValMeasure X H) 
   gcongr with t
   exact hs t
 
-/-- **Cauchy–Schwarz inequality for the variation of a polarized spectral measure** (in the left
-vector): for every `g : X → ℝ≥0∞`,
-`∫⁻ t, g t ∂|μ_(ψ,ξ)| ≤ (∫⁻ t, g t ^ 2 ∂(P.diag ψ)) ^ (1 / 2) * ‖ξ‖ₑ`. -/
+/-- *Cauchy–Schwarz inequality for the variation of a polarized spectral measure* (in the left
+vector): for every $`g : X \to \mathbb{R}\ge0\infty`,
+$`\int^- g(t) \, \partial|\mu_{(\psi,\xi)}| \le \left(\int^- g(t)^2 \, \partial \operatorname{diag}(P, \psi)\right)^{1/2} \cdot \|\xi\|_e`.
+-/
 theorem lintegral_variation_polarizedComplexMeasure_le_left (P : ProjValMeasure X H) (ψ ξ : H)
     (g : X → ℝ≥0∞) :
     ∫⁻ t, g t ∂(P.polarizedComplexMeasure ψ ξ).variation ≤

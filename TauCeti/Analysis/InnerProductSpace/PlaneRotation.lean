@@ -8,38 +8,45 @@ module
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import TauCeti.Analysis.InnerProductSpace.Reflection
 import Mathlib.Analysis.InnerProductSpace.NormDet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rotations of an isometrically embedded complex plane
 
-A linear isometry `ι : ℂ →ₗᵢ[ℝ] E` into a real inner product space distinguishes the plane `ι ℂ`
-of `E`. Every point `c` of the unit circle rotates that plane by multiplication, `ι w ↦ ι (c w)`,
-and this rotation extends to a linear isometry of `E` fixing the orthogonal complement of the
-plane pointwise. These extensions form a homomorphism
-`LinearIsometry.planeRotation ι : Circle →* E ≃ₗᵢ[ℝ] E`, the extension of Mathlib's `rotation` of
-`ℂ` to `E`.
+A linear isometry $`\iota : \mathbb{C} \to E` into a real inner product space distinguishes the
+plane $`\iota \mathbb{C}` of $`E`. Every point $`c` of the unit circle rotates that plane by
+multiplication, $`\iota(w) \mapsto \iota(c w)`, and this rotation extends to a linear isometry of
+$`E` fixing the orthogonal complement of the plane pointwise. These extensions form a homomorphism
+{forward}`LinearIsometry.planeRotation` $`\iota` from {name}`Circle` to the group of real linear
+isometry equivalences of $`E`, the extension of Mathlib's
+{name (scope := "Mathlib.Analysis.Complex.Isometry")}`rotation` of $`\mathbb{C}` to $`E`.
 
-Explicitly, `planeRotation ι c x = x + ι ((c - 1) w)`, where `w = ⟪ι 1, x⟫ + ⟪ι i, x⟫ i` is the
-complex coordinate of the orthogonal projection of `x` onto the plane. The rotation by `-1` is the
-half-turn of the plane, the reflection across its orthogonal complement
-(`LinearIsometry.planeRotation_neg_one`), and the rotation depends smoothly on the angle and the
-point (`LinearIsometry.contMDiff_planeRotation`). Rotating the plane moves a great circle of the
-unit sphere of `E` along itself; this is how knotted arcs are slid along a great circle.
+Explicitly, $`\operatorname{planeRotation}(\iota, c, x) = x + \iota((c - 1) w)`, where
+$`w = \langle \iota(1), x\rangle + \langle \iota(i), x\rangle i` is the complex coordinate of the
+orthogonal projection of $`x` onto the plane. The rotation by $`-1` is the half-turn of the plane,
+the reflection across its orthogonal complement ({forward}`LinearIsometry.planeRotation_neg_one`),
+and the rotation depends smoothly on the angle and the point
+({forward}`LinearIsometry.contMDiff_planeRotation`). Rotating the plane moves a great circle of the
+unit sphere of $`E` along itself; this is how knotted arcs are slid along a great circle.
 
 ## Main definitions
 
-* `LinearIsometry.planeRotation ι`: the rotations of `E` in the plane `ι ℂ`.
+* $`\operatorname{planeRotation}(\iota)`: the rotations of $`E` in the plane $`\iota \mathbb{C}`.
 
 ## Main results
 
-* `LinearIsometry.planeRotation_apply_map`: the rotation by `c` multiplies the plane by `c`.
-* `LinearIsometry.planeRotation_apply_of_mem_orthogonal`: it fixes the orthogonal complement of
-  the plane.
-* `LinearIsometry.planeRotation_neg_one`: the rotation by `-1` is the reflection across that
-  complement.
-* `LinearIsometry.det_planeRotation`: the rotation has determinant `1`.
-* `LinearIsometry.contMDiff_planeRotation`: the rotation is smooth in the angle and the point.
-* `Continuous.planeRotation`: the rotation depends continuously on the plane and the angle.
+* {forward}`LinearIsometry.planeRotation_apply_map`: the rotation by $`c` multiplies the plane by
+  $`c`.
+* {forward}`LinearIsometry.planeRotation_apply_of_mem_orthogonal`: it fixes the orthogonal
+  complement of the plane.
+* {forward}`LinearIsometry.planeRotation_neg_one`: the rotation by $`-1` is the reflection across
+  that complement.
+* {forward}`LinearIsometry.det_planeRotation`: the rotation has determinant $`1`.
+* {forward}`LinearIsometry.contMDiff_planeRotation`: the rotation is smooth in the angle and the
+  point.
+* {forward}`Continuous.planeRotation`: the rotation depends continuously on the plane and the angle.
 -/
 
 public section
@@ -55,8 +62,8 @@ attribute [local instance] finrank_real_complex_fact'
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (ι : ℂ →ₗᵢ[ℝ] E)
 
-/-- The complex coordinate of the orthogonal projection onto the plane `ι ℂ`: the adjoint of `ι`,
-written through the orthonormal pair `ι 1`, `ι i`. -/
+/-- The complex coordinate of the orthogonal projection onto the plane $`\iota \mathbb{C}`: the
+adjoint of {lean}`ι`, written through the orthonormal pair {lean}`ι 1`, $`\iota i`. -/
 private def planeCoord : E →L[ℝ] ℂ :=
   (innerSL ℝ (ι 1)).smulRight (1 : ℂ) + (innerSL ℝ (ι I)).smulRight I
 
@@ -68,7 +75,7 @@ private theorem planeCoord_map (w : ℂ) : planeCoord ι (ι w) = w := by
   rw [planeCoord_apply, ι.inner_map_map, ι.inner_map_map]
   apply Complex.ext <;> simp [Complex.inner]
 
-/-- `planeCoord ι` is the adjoint of `ι`. -/
+/-- {lean}`planeCoord ι` is the adjoint of {lean}`ι`. -/
 private theorem inner_map_left_eq (v : ℂ) (x : E) : ⟪ι v, x⟫ = ⟪v, planeCoord ι x⟫ := by
   have hv : v = v.re • (1 : ℂ) + v.im • I := by
     apply Complex.ext <;> simp
@@ -84,7 +91,7 @@ private theorem planeCoord_add_map (x : E) (d : ℂ) :
     planeCoord ι (x + ι d) = planeCoord ι x + d := by
   rw [map_add, planeCoord_map]
 
-/-- The underlying map of the rotation by `c`. -/
+/-- The underlying map of the rotation by {lean}`c`. -/
 private def rotFun (c : ℂ) (x : E) : E := x + ι ((c - 1) * planeCoord ι x)
 
 private theorem planeCoord_rotFun (c : ℂ) (x : E) :
@@ -117,9 +124,10 @@ private theorem norm_rotFun (c : Circle) (x : E) : ‖rotFun ι c x‖ = ‖x‖
     linear_combination (w.re * w.re + w.im * w.im) * hc
   exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).1 hsq
 
-/-- The **rotations of `E` in the plane `ι ℂ`**: `planeRotation ι c` multiplies the plane `ι ℂ` by
-the point `c` of the unit circle (`LinearIsometry.planeRotation_apply_map`) and fixes its
-orthogonal complement pointwise (`LinearIsometry.planeRotation_apply_of_mem_orthogonal`). -/
+/-- The *rotations of {lean}`E` in the plane $`\iota \mathbb{C}`*:
+$`\operatorname{planeRotation}(\iota, c)` multiplies the plane $`\iota \mathbb{C}` by the point $`c`
+of the unit circle ({forward}`LinearIsometry.planeRotation_apply_map`) and fixes its orthogonal
+complement pointwise ({forward}`LinearIsometry.planeRotation_apply_of_mem_orthogonal`). -/
 def planeRotation : Circle →* E ≃ₗᵢ[ℝ] E where
   toFun c :=
     { toFun := rotFun ι c
@@ -144,7 +152,7 @@ private theorem planeRotation_apply_eq (c : Circle) (x : E) :
     ι.planeRotation c x = x + ι ((c - 1) * planeCoord ι x) :=
   (rfl)
 
-/-- **The rotation by `c` multiplies the plane `ι ℂ` by `c`.** -/
+/-- *The rotation by {lean}`c` multiplies the plane $`\iota \mathbb{C}` by {lean}`c`.* -/
 @[simp]
 theorem planeRotation_apply_map (c : Circle) (w : ℂ) :
     ι.planeRotation c (ι w) = ι (c * w) := by
@@ -152,7 +160,7 @@ theorem planeRotation_apply_map (c : Circle) (w : ℂ) :
   congr 1
   ring
 
-/-- **The rotation fixes the orthogonal complement of the plane `ι ℂ`.** -/
+/-- *The rotation fixes the orthogonal complement of the plane $`\iota \mathbb{C}`.* -/
 @[simp]
 theorem planeRotation_apply_of_mem_orthogonal (c : Circle) {x : E} (hx : x ∈ ι.rangeᗮ) :
     ι.planeRotation c x = x := by
@@ -163,8 +171,8 @@ theorem planeRotation_apply_of_mem_orthogonal (c : Circle) {x : E} (hx : x ∈ �
     simp
   rw [planeRotation_apply_eq, h0, mul_zero, map_zero, add_zero]
 
-/-- **The rotation by `-1` is the half-turn of the plane `ι ℂ`**, the reflection across its
-orthogonal complement. -/
+/-- *The rotation by $`-1` is the half-turn of the plane $`\iota \mathbb{C}`*, the reflection across
+its orthogonal complement. -/
 theorem planeRotation_neg_one : ι.planeRotation (-1) = ι.rangeᗮ.reflection := by
   ext x
   -- Split `x` into its part `ι w` in the plane and a part `q` orthogonal to the plane.
@@ -179,7 +187,7 @@ theorem planeRotation_neg_one : ι.planeRotation (-1) = ι.rangeᗮ.reflection :
     reflection_orthogonal_range_apply, Submodule.reflection_mem_subspace_eq_self hq,
     Circle.coe_neg, Circle.coe_one, neg_one_mul, map_neg]
 
-/-- **A rotation of the plane `ι ℂ` has determinant `1`.** -/
+/-- *A rotation of the plane $`\iota \mathbb{C}` has determinant $`1`.* -/
 @[simp]
 theorem det_planeRotation (c : Circle) : LinearMap.det (ι.planeRotation c).toLinearMap = 1 := by
   -- The rotation by `c` is the square of the rotation by a square root `d` of `c`, and a linear
@@ -196,8 +204,9 @@ theorem det_planeRotation (c : Circle) : LinearMap.det (ι.planeRotation c).toLi
     LinearMap.ext fun x ↦ by simp [map_mul]
   rw [hmul, LinearMap.det_comp, ← abs_mul_abs_self, habs, one_mul]
 
-/-- **The rotation is smooth in the angle and the point**: the map `(c, x) ↦ planeRotation ι c x`
-from `Circle × E` to `E` is analytic. -/
+/-- *The rotation is smooth in the angle and the point*: the map
+{lean}`fun ((c, x) : Circle × E) ↦ planeRotation ι c x` from {lean}`Circle × E` to {lean}`E` is
+analytic. -/
 theorem contMDiff_planeRotation {m : ℕ∞ω} :
     ContMDiff ((𝓡 1).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) m fun p : Circle × E => ι.planeRotation p.1 p.2 := by
   simp_rw [planeRotation_apply_eq]
@@ -212,10 +221,10 @@ theorem contMDiff_planeRotation {m : ℕ∞ω} :
     contDiff_mul.contMDiff.comp ((hc.sub contMDiff_const).prodMk_space hw)
   exact hx.add (ι.toContinuousLinearMap.contDiff.contMDiff.comp hmul)
 
-/-- **The rotation depends continuously on the plane and the angle**: for a family of planes
-`ι x` depending continuously on `x`, in the operator norm, and a continuous family of points `c x`
-of the unit circle, the rotation `planeRotation (ι x) (c x)` depends continuously on `x` in the
-operator norm. -/
+/-- *The rotation depends continuously on the plane and the angle*: for a family of planes
+$`\iota x` depending continuously on $`x`, in the operator norm, and a continuous family of points
+$`c(x)` of the unit circle, the rotation $`\operatorname{planeRotation}(\iota(x), c(x))` depends
+continuously on $`x` in the operator norm. -/
 theorem _root_.Continuous.planeRotation {X : Type*} [TopologicalSpace X] {ι : X → ℂ →ₗᵢ[ℝ] E}
     {c : X → Circle} (hι : Continuous fun x ↦ (ι x).toContinuousLinearMap) (hc : Continuous c) :
     Continuous fun x ↦ (((ι x).planeRotation (c x)).toContinuousLinearEquiv : E →L[ℝ] E) := by

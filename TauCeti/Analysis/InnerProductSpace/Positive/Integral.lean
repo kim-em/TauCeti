@@ -9,14 +9,17 @@ public import Mathlib.Analysis.InnerProductSpace.Positive
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 
 import Mathlib.MeasureTheory.Function.L2Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of positive operators
 
 The Bochner integral of a family of positive operators on an inner product space is a positive
-operator (`ContinuousLinearMap.isPositive_integral`). No integrability or completeness
-assumption is needed, since otherwise the integral is `0`. Covariance operators of probability
-laws, written as integrals of rank-one operators `(x - m) ⊗ (x - m)`, are positive for this
+operator ({forward}`ContinuousLinearMap.isPositive_integral`). No integrability or completeness
+assumption is needed, since otherwise the integral is $`0`. Covariance operators of probability
+laws, written as integrals of rank-one operators $`(x - m) \otimes (x - m)`, are positive for this
 reason.
 -/
 

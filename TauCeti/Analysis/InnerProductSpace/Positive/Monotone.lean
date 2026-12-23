@@ -10,33 +10,38 @@ public import TauCeti.Analysis.LocallyConvex.StrongOperatorTopology.Basic
 public import Mathlib.Analysis.Normed.Operator.Completeness
 public import Mathlib.Order.ConditionallyCompletePartialOrder.Indexed
 public import Mathlib.Topology.Algebra.Module.Spaces.PointwiseConvergenceCLM
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vigier's monotone convergence theorem
 
-On a complete real or complex inner product space `E`, a monotone net of bounded operators that
-is bounded above in the Loewner order converges in the strong operator topology, and its strong
-limit is its least upper bound; dually for antitone nets bounded below. Consequently the Loewner
-order makes `E →L[𝕜] E` a `ConditionallyCompletePartialOrder`: every nonempty directed set that
-is bounded above has a supremum (`ContinuousLinearMap.instConditionallyCompletePartialOrder`),
-and monotone nets converge strongly to it
-(`ContinuousLinearMap.tendsto_toPointwiseConvergenceCLM_ciSup`,
-`ContinuousLinearMap.tendsto_toPointwiseConvergenceCLM_ciInf`). Conversely, the strong limit of
-a monotone net, when it exists, is its least upper bound
-(`ContinuousLinearMap.isLUB_of_tendsto_pointwise`), so the monotone nets that converge strongly
-are exactly the bounded ones, with their suprema as limits. This order completeness is what
+On a complete real or complex inner product space $`E`, a monotone net of bounded operators that is
+bounded above in the Loewner order converges in the strong operator topology, and its strong limit
+is its least upper bound; dually for antitone nets bounded below. Consequently the Loewner order
+makes the space of continuous $`𝕜`-linear operators on $`E` a
+{name}`ConditionallyCompletePartialOrder`: every nonempty directed set that is bounded above has a
+supremum ({forward}`ContinuousLinearMap.instConditionallyCompletePartialOrder`), and monotone nets
+converge strongly to it ({forward}`ContinuousLinearMap.tendsto_toPointwiseConvergenceCLM_ciSup`,
+{forward}`ContinuousLinearMap.tendsto_toPointwiseConvergenceCLM_ciInf`). Conversely, the strong
+limit of a monotone net, when it exists, is its least upper bound
+({forward}`ContinuousLinearMap.isLUB_of_tendsto_pointwise`), so the monotone nets that converge
+strongly are exactly the bounded ones, with their suprema as limits. This order completeness is what
 projection lattices and normal functionals on von Neumann algebras are built on.
 
-The convergence rests on the inequality `‖D x‖² ≤ ‖C‖ re ⟪D x, x⟫` for `0 ≤ D ≤ C`
-(`ContinuousLinearMap.norm_apply_sq_le_of_nonneg_of_le`): applied to the increments of the net,
-it makes the net pointwise Cauchy, since the increasing quadratic forms `re ⟪f i x, x⟫` converge.
-Positivity passes to strong limits (`ContinuousLinearMap.IsPositive.of_tendsto_pointwise`, in
-`TauCeti.Analysis.LocallyConvex.StrongOperatorTopology.Basic`), which identifies the limit as the
-least upper bound.
+The convergence rests on the inequality
+$`\|D(x)\|^2 \le \|C\| \operatorname{re} \langle D(x), x\rangle` for $`0 \le D \le C`
+({name}`ContinuousLinearMap.norm_apply_sq_le_of_nonneg_of_le`): applied to the increments of the
+net, it makes the net pointwise Cauchy, since the increasing quadratic forms
+$`\operatorname{re} \langle f(i)(x), x\rangle` converge. Positivity passes to strong limits
+({name}`ContinuousLinearMap.IsPositive.of_tendsto_pointwise`, in
+{module}`TauCeti.Analysis.LocallyConvex.StrongOperatorTopology.Basic`), which identifies the limit
+as the least upper bound.
 
 ## References
 
-* Kadison–Ringrose, *Fundamentals of the Theory of Operator Algebras I*, Lemma 5.1.4.
+* Kadison–Ringrose, _Fundamentals of the Theory of Operator Algebras I_, Lemma 5.1.4.
 -/
 
 public section
@@ -48,8 +53,8 @@ namespace ContinuousLinearMap
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- A monotone net of operators converging strongly to `T` has `T` as its least upper bound in
-the Loewner order. -/
+/-- A monotone net of operators converging strongly to {lean}`T` has {lean}`T` as its least upper
+bound in the Loewner order. -/
 theorem isLUB_of_tendsto_pointwise {ι : Type*} [Preorder ι] [IsDirectedOrder ι] [Nonempty ι]
     {f : ι → E →L[𝕜] E} (hf : Monotone f) {T : E →L[𝕜] E}
     (hT : ∀ x, Tendsto (fun i => f i x) atTop (𝓝 (T x))) : IsLUB (range f) T := by
@@ -62,8 +67,8 @@ theorem isLUB_of_tendsto_pointwise {ι : Type*} [Preorder ι] [IsDirectedOrder �
       (Eventually.of_forall fun j => le_def.mp (hS (mem_range_self j)))
       fun x => by simpa using (tendsto_const_nhds (x := S x)).sub (hT x)
 
-/-- An antitone net of operators converging strongly to `T` has `T` as its greatest lower bound
-in the Loewner order. -/
+/-- An antitone net of operators converging strongly to {lean}`T` has {lean}`T` as its greatest
+lower bound in the Loewner order. -/
 theorem isGLB_of_tendsto_pointwise {ι : Type*} [Preorder ι] [IsDirectedOrder ι] [Nonempty ι]
     {f : ι → E →L[𝕜] E} (hf : Antitone f) {T : E →L[𝕜] E}
     (hT : ∀ x, Tendsto (fun i => f i x) atTop (𝓝 (T x))) : IsGLB (range f) T := by
@@ -79,8 +84,9 @@ theorem isGLB_of_tendsto_pointwise {ι : Type*} [Preorder ι] [IsDirectedOrder �
 variable [CompleteSpace E]
 
 /-- A monotone net bounded above converges pointwise: the increasing quadratic forms
-`re ⟪f i x, x⟫` converge, and `‖D x‖² ≤ ‖B - f i₀‖ re ⟪D x, x⟫` for the increments
-`D = f j - f i` with `i₀ ≤ i ≤ j` makes `f i x` a Cauchy net. -/
+$`\operatorname{re} \langle f(i)(x), x\rangle` converge, and
+$`\|D(x)\|^2 \le \|B - f(i_0)\| \operatorname{re} \langle D(x), x\rangle` for the increments
+$`D = f(j) - f(i)` with $`i_0 \le i \le j` makes $`f(i)(x)` a Cauchy net. -/
 private theorem exists_tendsto_apply_of_monotone {ι : Type*} [Preorder ι] [IsDirectedOrder ι]
     [Nonempty ι] {f : ι → E →L[𝕜] E} (hf : Monotone f) {B : E →L[𝕜] E} (hB : ∀ i, f i ≤ B)
     (i₀ : ι) (x : E) : ∃ y, Tendsto (fun i => f i x) atTop (𝓝 y) := by
@@ -138,7 +144,7 @@ private theorem exists_isLUB_tendsto_of_monotone {ι : Type*} [Preorder ι] [IsD
     fun x => by simpa only [ofMemClosureImageCoeBounded_apply] using hy x
   exact ⟨_, isLUB_of_tendsto_pointwise hf hT, hT⟩
 
-/-- The antitone form of `exists_isLUB_tendsto_of_monotone`, by negation. -/
+/-- The antitone form of {name}`exists_isLUB_tendsto_of_monotone`, by negation. -/
 private theorem exists_isGLB_tendsto_of_antitone {ι : Type*} [Preorder ι] [IsDirectedOrder ι]
     [Nonempty ι] {f : ι → E →L[𝕜] E} (hf : Antitone f) (hbdd : BddBelow (range f)) :
     ∃ T, IsGLB (range f) T ∧ ∀ x, Tendsto (fun i => f i x) atTop (𝓝 (T x)) := by
@@ -151,10 +157,11 @@ private theorem exists_isGLB_tendsto_of_antitone {ι : Type*} [Preorder ι] [IsD
   exact ⟨-T, isGLB_of_tendsto_pointwise hf hT, hT⟩
 
 open Classical in
-/-- **Vigier's theorem**, order-theoretic form: with the Loewner order, the bounded operators on
-a complete inner product space form a conditionally complete partial order. Every nonempty set
-of operators that is directed upwards and bounded above has a least upper bound `sSup`, and
-dually for `sInf`. On a set without least upper bound `sSup` is `0`, and likewise for `sInf`. -/
+/-- *Vigier's theorem*, order-theoretic form: with the Loewner order, the bounded operators on a
+complete inner product space form a conditionally complete partial order. Every nonempty set of
+operators that is directed upwards and bounded above has a least upper bound {name}`sSup`, and
+dually for {name}`sInf`. On a set without least upper bound {name}`sSup` is $`0`, and likewise for
+{name}`sInf`. -/
 noncomputable instance instConditionallyCompletePartialOrder :
     ConditionallyCompletePartialOrder (E →L[𝕜] E) where
   sSup s := if h : ∃ T, IsLUB s T then h.choose else 0
@@ -176,7 +183,7 @@ noncomputable instance instConditionallyCompletePartialOrder :
     have hex : ∃ T, IsGLB s T := ⟨T, hrange ▸ hT⟩
     simpa [hex] using hex.choose_spec
 
-/-- **Vigier's theorem**: a monotone net of operators bounded above in the Loewner order
+/-- *Vigier's theorem*: a monotone net of operators bounded above in the Loewner order
 converges in the strong operator topology to its supremum. -/
 theorem tendsto_toPointwiseConvergenceCLM_ciSup {ι : Type*} [Preorder ι] {f : ι → E →L[𝕜] E}
     (hf : Monotone f) (hbdd : BddAbove (range f)) :
@@ -192,7 +199,7 @@ theorem tendsto_toPointwiseConvergenceCLM_ciSup {ι : Type*} [Preorder ι] {f : 
   simp only [toPointwiseConvergenceCLM_apply]
   exact hlim
 
-/-- **Vigier's theorem** for decreasing nets: an antitone net of operators bounded below in the
+/-- *Vigier's theorem* for decreasing nets: an antitone net of operators bounded below in the
 Loewner order converges in the strong operator topology to its infimum. -/
 theorem tendsto_toPointwiseConvergenceCLM_ciInf {ι : Type*} [Preorder ι] {f : ι → E →L[𝕜] E}
     (hf : Antitone f) (hbdd : BddBelow (range f)) :

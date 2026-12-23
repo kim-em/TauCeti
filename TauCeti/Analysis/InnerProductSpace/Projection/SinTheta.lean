@@ -10,56 +10,63 @@ public import TauCeti.Analysis.InnerProductSpace.InvariantSubspace
 public import TauCeti.Analysis.InnerProductSpace.Projection.Block
 public import TauCeti.Analysis.InnerProductSpace.Projection.Gap.Basic
 public import TauCeti.Analysis.InnerProductSpace.Sylvester.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The dimension-free Davis–Kahan `sin Θ` theorem
+# The dimension-free Davis–Kahan $`\sin \Theta` theorem
 
-Let `A` and `B` be bounded operators on an inner product space `E`, let `U` be invariant under `A`
-and `W` invariant under `B`, with `B` symmetric. If the quadratic form of `A` on `U` lies above
-that of `B` on `W` with a margin `g`,
+Let $`A` and $`B` be bounded operators on an inner product space $`E`, let $`U` be invariant under
+$`A` and $`W` invariant under $`B`, with $`B` symmetric. If the quadratic form of $`A` on $`U` lies
+above that of $`B` on $`W` with a margin $`g`,
 
-  `(c + g) ‖u‖² ≤ re ⟪A u, u⟫` for `u ∈ U` and `re ⟪B w, w⟫ ≤ c ‖w‖²` for `w ∈ W`,
+  $`(c + g) \|u\|^2 \le \operatorname{re} \langle A u, u \rangle` for $`u \in U` and
+  $`\operatorname{re} \langle B w, w \rangle \le c \|w\|^2` for $`w \in W`,
 
-then `g ‖P_W P_U‖ ≤ ‖B - A‖`. Taking `W = Vᗮ` for a `B`-invariant subspace `V` bounds the directed
-gap `‖P_{Vᗮ} P_U‖`, the operator norm of the directed sine from `U` towards `V`: for `g > 0`, the
-`A`-invariant subspace `U` sticks out of the `B`-invariant subspace `V` by at most `‖B - A‖ / g`,
-as long as the part of `A` on `U` stays separated by `g` from the part of `B` on `Vᗮ`. With the
-separation hypotheses in both orientations, the sharp gap identity
-`Submodule.projectionGap_eq_max` turns the two directed bounds into the bound
-`g ‖P_U - P_V‖ ≤ ‖B - A‖` on the gap between `U` and `V`.
+then $`g \|P_W P_U\| \le \|B - A\|`. Taking $`W = V^\perp` for a $`B`-invariant subspace $`V` bounds
+the directed gap $`\|P_{V^\perp} P_U\|`, the operator norm of the directed sine from $`U` towards
+$`V`: for $`g > 0`, the $`A`-invariant subspace $`U` sticks out of the $`B`-invariant subspace $`V`
+by at most $`\|B - A\| / g`, as long as the part of $`A` on $`U` stays separated by $`g` from the
+part of $`B` on $`V^\perp`. With the separation hypotheses in both orientations, the sharp gap
+identity {name}`Submodule.projectionGap_eq_max` turns the two directed bounds into the bound
+$`g \|P_U - P_V\| \le \|B - A\|` on the gap between $`U` and $`V`.
 
 No completeness, finite dimension, or spectral theorem is used; the hypotheses are quadratic-form
 bounds, which on invariant subspaces of symmetric operators on finite-dimensional spaces are
-equivalent to spectral containment (`LinearMap.IsSymmetric.pointSpectrumIn_Iic_iff`,
-`LinearMap.IsSymmetric.pointSpectrumIn_Ici_iff`). The theorem is a consequence of the separated
-Sylvester bound
-`ContinuousLinearMap.mul_norm_le_norm_sylvester_apply_of_re_inner_le_of_le_re_inner`.
+equivalent to spectral containment ({name}`LinearMap.IsSymmetric.pointSpectrumIn_Iic_iff`,
+{name}`LinearMap.IsSymmetric.pointSpectrumIn_Ici_iff`). The theorem is a consequence of the
+separated Sylvester bound
+{name}`ContinuousLinearMap.mul_norm_le_norm_sylvester_apply_of_re_inner_le_of_le_re_inner`.
 
 ## Main results
 
-* `Submodule.mul_norm_starProjection_comp_starProjection_le_norm_sub`: the directed `sin Θ` bound
-  `g ‖P_W P_U‖ ≤ ‖B - A‖`.
-* `Submodule.mul_directedProjectionGap_le_norm_sub`: the same bound for the directed gap
-  `‖P_{Vᗮ} P_U‖` between an `A`-invariant subspace `U` and a `B`-invariant subspace `V`.
-* `Submodule.mul_projectionGap_le_norm_sub`: under the separation hypotheses in both orientations,
-  `g ‖P_U - P_V‖ ≤ ‖B - A‖`.
-* `Submodule.norm_starProjection_comp_starProjection_le_norm_sub_div`,
-  `Submodule.directedProjectionGap_le_norm_sub_div`, `Submodule.projectionGap_le_norm_sub_div`:
-  for `g > 0`, the same bounds in the form `‖·‖ ≤ ‖B - A‖ / g`.
+* {forward}`Submodule.mul_norm_starProjection_comp_starProjection_le_norm_sub`: the directed
+  $`\sin \Theta` bound $`g \|P_W P_U\| \le \|B - A\|`.
+* {forward}`Submodule.mul_directedProjectionGap_le_norm_sub`: the same bound for the directed gap
+  $`\|P_{V^\perp} P_U\|` between an $`A`-invariant subspace $`U` and a $`B`-invariant subspace $`V`.
+* {forward}`Submodule.mul_projectionGap_le_norm_sub`: under the separation hypotheses in both
+  orientations, $`g \|P_U - P_V\| \le \|B - A\|`.
+* {forward}`Submodule.norm_starProjection_comp_starProjection_le_norm_sub_div`,
+  {forward}`Submodule.directedProjectionGap_le_norm_sub_div`,
+  {forward}`Submodule.projectionGap_le_norm_sub_div`: for $`g > 0`, the same bounds in the form
+  $`\|\cdot\| \le \|B - A\| / g`.
 
 ## References
 
-* C. Davis, W. M. Kahan, *The rotation of eigenvectors by a perturbation. III*,
-  SIAM J. Numer. Anal. **7** (1970), 1–46.
+* C. Davis, W. M. Kahan, _The rotation of eigenvectors by a perturbation. III_,
+  SIAM J. Numer. Anal. *7* (1970), 1–46.
 * R. Bhatia, C. Davis, A. McIntosh, *Perturbation of spectral subspaces and solution of linear
-  operator equations*, Linear Algebra Appl. **52/53** (1983), 45–67.
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer (1997), §VII.3.
+  operator equations*, Linear Algebra Appl. *52/53* (1983), 45–67.
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer (1997), §VII.3.
 
 ## Acknowledgements
 
-Material in the Sylvester and `sin Θ` lineage was adapted from the
-[Spectra Formalization Project](https://github.com/adambornemann-glitch/Spectra)
-(Adam Bornemann; Apache-2.0) at upstream revision `8dbaaf6728d1342ae16acf79fd7eef7c59b37e63`.
+Material in the Sylvester and $`\sin \Theta` lineage was adapted from the [Spectra Formalization
+Project](https://github.com/adambornemann-glitch/Spectra) (Adam Bornemann; Apache-2.0) at upstream
+revision [8dbaaf6728d1342ae16acf79fd7eef7c59b37e63][Spectra-8dbaaf6].
+
+[Spectra-8dbaaf6]: https://github.com/adambornemann-glitch/Spectra/tree/8dbaaf6728d1342ae16acf79fd7eef7c59b37e63
 -/
 
 public section
@@ -71,10 +78,11 @@ open scoped InnerProductSpace
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- **The dimension-free directed Davis–Kahan `sin Θ` theorem.** Let `U` be invariant under `A`
-and `W` invariant under the symmetric operator `B`. If the quadratic form of `A` on `U` is at
-least `c + g` and that of `B` on `W` is at most `c`, then `g ‖P_W P_U‖ ≤ ‖B - A‖`. For `g > 0`
-this bounds `‖P_W P_U‖` by `‖B - A‖ / g`. Neither completeness nor finite dimension is assumed. -/
+/-- *The dimension-free directed Davis–Kahan $`\sin \Theta` theorem.* Let {lean}`U` be invariant
+under {lean}`A` and {lean}`W` invariant under the symmetric operator {lean}`B`. If the quadratic
+form of {lean}`A` on {lean}`U` is at least $`c + g` and that of {lean}`B` on {lean}`W` is at most
+{lean}`c`, then $`g \|P_W P_U\| \le \|B - A\|`. For $`g > 0` this bounds $`\|P_W P_U\|` by
+$`\|B - A\| / g`. Neither completeness nor finite dimension is assumed. -/
 theorem mul_norm_starProjection_comp_starProjection_le_norm_sub {A B : E →L[𝕜] E}
     (U W : Submodule 𝕜 E) [U.HasOrthogonalProjection] [W.HasOrthogonalProjection]
     (hB : (B : E →ₗ[𝕜] E).IsSymmetric) (hU : ∀ x ∈ U, A x ∈ U) (hW : ∀ x ∈ W, B x ∈ W) {c g : ℝ}
@@ -121,8 +129,9 @@ theorem mul_norm_starProjection_comp_starProjection_le_norm_sub {A B : E →L[�
     (A.le_re_inner_reducedExtension_self U hU
       (r := c + g) (κ := c + g) le_rfl hAU) X).trans hbound
 
-/-- The directed Davis–Kahan `sin Θ` theorem in division form: for `g > 0`, under the hypotheses
-of `mul_norm_starProjection_comp_starProjection_le_norm_sub`, `‖P_W P_U‖ ≤ ‖B - A‖ / g`. -/
+/-- The directed Davis–Kahan $`\sin \Theta` theorem in division form: for $`g > 0`, under the
+hypotheses of {name}`mul_norm_starProjection_comp_starProjection_le_norm_sub`,
+$`\|P_W P_U\| \le \|B - A\| / g`. -/
 theorem norm_starProjection_comp_starProjection_le_norm_sub_div {A B : E →L[𝕜] E}
     (U W : Submodule 𝕜 E) [U.HasOrthogonalProjection] [W.HasOrthogonalProjection]
     (hB : (B : E →ₗ[𝕜] E).IsSymmetric) (hU : ∀ x ∈ U, A x ∈ U) (hW : ∀ x ∈ W, B x ∈ W) {c g : ℝ}
@@ -132,10 +141,11 @@ theorem norm_starProjection_comp_starProjection_le_norm_sub_div {A B : E →L[�
   (le_div_iff₀' hg).mpr
     (U.mul_norm_starProjection_comp_starProjection_le_norm_sub W hB hU hW hAU hBW)
 
-/-- **The directed Davis–Kahan `sin Θ` theorem for the directed gap.** Let `U` be invariant
-under `A` and `V` invariant under the symmetric operator `B`. If the quadratic form of `A` on `U`
-is at least `c + g` and that of `B` on `Vᗮ` is at most `c`, then the directed gap
-`‖P_{Vᗮ} P_U‖` from `U` to `V` satisfies `g ‖P_{Vᗮ} P_U‖ ≤ ‖B - A‖`. -/
+/-- *The directed Davis–Kahan $`\sin \Theta` theorem for the directed gap.* Let {lean}`U` be
+invariant under {lean}`A` and {lean}`V` invariant under the symmetric operator {lean}`B`. If the
+quadratic form of {lean}`A` on {lean}`U` is at least $`c + g` and that of {lean}`B` on {lean}`Vᗮ` is
+at most {lean}`c`, then the directed gap $`\|P_{V^\perp} P_U\|` from {lean}`U` to {lean}`V`
+satisfies $`g \|P_{V^\perp} P_U\| \le \|B - A\|`. -/
 theorem mul_directedProjectionGap_le_norm_sub {A B : E →L[𝕜] E}
     (U V : Submodule 𝕜 E) [U.HasOrthogonalProjection] [V.HasOrthogonalProjection]
     (hB : (B : E →ₗ[𝕜] E).IsSymmetric) (hU : ∀ x ∈ U, A x ∈ U) (hV : ∀ x ∈ V, B x ∈ V) {c g : ℝ}
@@ -148,9 +158,9 @@ theorem mul_directedProjectionGap_le_norm_sub {A B : E →L[𝕜] E}
   rw [directedProjectionGap_def]
   exact U.mul_norm_starProjection_comp_starProjection_le_norm_sub Vᗮ hB hU hV' hAU hBV
 
-/-- The directed Davis–Kahan `sin Θ` theorem for the directed gap in division form: for `g > 0`,
-under the hypotheses of `mul_directedProjectionGap_le_norm_sub`, the directed gap from `U` to `V`
-is at most `‖B - A‖ / g`. -/
+/-- The directed Davis–Kahan $`\sin \Theta` theorem for the directed gap in division form: for
+$`g > 0`, under the hypotheses of {name}`mul_directedProjectionGap_le_norm_sub`, the directed gap
+from {lean}`U` to {lean}`V` is at most $`\|B - A\| / g`. -/
 theorem directedProjectionGap_le_norm_sub_div {A B : E →L[𝕜] E}
     (U V : Submodule 𝕜 E) [U.HasOrthogonalProjection] [V.HasOrthogonalProjection]
     (hB : (B : E →ₗ[𝕜] E).IsSymmetric) (hU : ∀ x ∈ U, A x ∈ U) (hV : ∀ x ∈ V, B x ∈ V) {c g : ℝ}
@@ -159,11 +169,12 @@ theorem directedProjectionGap_le_norm_sub_div {A B : E →L[𝕜] E}
     directedProjectionGap U V ≤ ‖B - A‖ / g :=
   (le_div_iff₀' hg).mpr (U.mul_directedProjectionGap_le_norm_sub V hB hU hV hAU hBV)
 
-/-- **The dimension-free Davis–Kahan `sin Θ` theorem for the gap.** Let `U` be invariant under
-the symmetric operator `A` and `V` invariant under the symmetric operator `B`. Suppose that the
-quadratic form of `A` on `U` is at least `c + g` while that of `B` on `Vᗮ` is at most `c`, and
-that the quadratic form of `B` on `V` is at least `c' + g` while that of `A` on `Uᗮ` is at
-most `c'`. Then the gap between `U` and `V` satisfies `g ‖P_U - P_V‖ ≤ ‖B - A‖`. -/
+/-- *The dimension-free Davis–Kahan $`\sin \Theta` theorem for the gap.* Let {lean}`U` be invariant
+under the symmetric operator {lean}`A` and {lean}`V` invariant under the symmetric operator
+{lean}`B`. Suppose that the quadratic form of {lean}`A` on {lean}`U` is at least $`c + g` while that
+of {lean}`B` on {lean}`Vᗮ` is at most {lean}`c`, and that the quadratic form of {lean}`B` on
+{lean}`V` is at least $`c' + g` while that of {lean}`A` on {lean}`Uᗮ` is at most {lean}`c'`. Then
+the gap between {lean}`U` and {lean}`V` satisfies $`g \|P_U - P_V\| \le \|B - A\|`. -/
 theorem mul_projectionGap_le_norm_sub {A B : E →L[𝕜] E}
     (U V : Submodule 𝕜 E) [U.HasOrthogonalProjection] [V.HasOrthogonalProjection]
     (hA : (A : E →ₗ[𝕜] E).IsSymmetric) (hB : (B : E →ₗ[𝕜] E).IsSymmetric)
@@ -181,8 +192,8 @@ theorem mul_projectionGap_le_norm_sub {A B : E →L[𝕜] E}
   · rwa [max_eq_right h]
   · rwa [max_eq_left h]
 
-/-- The Davis–Kahan `sin Θ` theorem for the gap in division form: for `g > 0`, under the
-hypotheses of `mul_projectionGap_le_norm_sub`, `‖P_U - P_V‖ ≤ ‖B - A‖ / g`. -/
+/-- The Davis–Kahan $`\sin \Theta` theorem for the gap in division form: for $`g > 0`, under the
+hypotheses of {name}`mul_projectionGap_le_norm_sub`, $`\|P_U - P_V\| \le \|B - A\| / g`. -/
 theorem projectionGap_le_norm_sub_div {A B : E →L[𝕜] E}
     (U V : Submodule 𝕜 E) [U.HasOrthogonalProjection] [V.HasOrthogonalProjection]
     (hA : (A : E →ₗ[𝕜] E).IsSymmetric) (hB : (B : E →ₗ[𝕜] E).IsSymmetric)

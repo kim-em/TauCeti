@@ -9,60 +9,69 @@ public import TauCeti.Analysis.InnerProductSpace.StrongUnitary.Projective
 public import TauCeti.Analysis.Normed.Operator.LinearIsometryEquiv.UnitaryAntiunitary.Topology
 import Mathlib.Topology.Metrizable.Urysohn
 import TauCeti.Topology.MetricSpace.Polish.OpenCover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unitary–antiunitary group and its projective quotient as Polish groups
 
-For a complex Hilbert space `H`, the unitary–antiunitary group `UA(H)`
-(`TauCeti.unitaryAntiunitary H`) carries the strong operator topology. This file compares it with
-the strong unitary group `U(H)_s` (`TauCeti.StrongUnitary ℂ H`) and proves that it is Polish when
-`H` is separable. It then compares the projective unitary group `PU(H)` with the projective
-unitary–antiunitary group `PUA(H)` (`TauCeti.ProjectiveUnitaryAntiunitary H`) and proves that
-`PUA(H)` is Polish when `H` is separable.
+For a complex Hilbert space $`H`, the unitary–antiunitary group $`\operatorname{UA}(H)`
+({name}`TauCeti.unitaryAntiunitary` $`H`) carries the strong operator topology. This file compares
+it with the strong unitary group $`U(H)_s` ({name}`TauCeti.StrongUnitary` $`\mathbb{C}` $`H`) and
+proves that it is Polish when $`H` is separable. It then compares the projective unitary group
+$`\operatorname{PU}(H)` with the projective unitary–antiunitary group $`\operatorname{PUA}(H)`
+({name}`TauCeti.ProjectiveUnitaryAntiunitary` $`H`) and proves that $`\operatorname{PUA}(H)` is
+Polish when $`H` is separable.
 
-The inclusion `U(H)_s → UA(H)` of the unitary operators is a homomorphism onto the even part, the
-kernel of the grade, which is clopen; and both groups carry the topology of pointwise convergence.
-Hence the inclusion is an open and closed embedding: `UA(H)` is topologically the union of two
-open copies of `U(H)_s`, the even elements and, if `H ≠ 0`, the odd ones.
+The inclusion $`U(H)_s \to \operatorname{UA}(H)` of the unitary operators is a homomorphism onto the
+even part, the kernel of the grade, which is clopen; and both groups carry the topology of pointwise
+convergence. Hence the inclusion is an open and closed embedding: $`\operatorname{UA}(H)` is
+topologically the union of two open copies of $`U(H)_s`, the even elements and, if $`H \ne 0`, the
+odd ones.
 
-Forgetting the complex structure, `UA(H)` is a subgroup of the real-linear isometric
-equivalences of `H`, that is of the strong unitary group of the underlying real Hilbert space
-`H_ℝ`. In that group it is closed, being cut out by complex linearity or conjugate linearity,
-both closed conditions under pointwise convergence. Since `U(H_ℝ)_s` is Polish for separable `H`,
-so is `UA(H)`.
+Forgetting the complex structure, $`\operatorname{UA}(H)` is a subgroup of the real-linear isometric
+equivalences of $`H`, that is of the strong unitary group of the underlying real Hilbert space
+$`H_{\mathbb{R}}`. In that group it is closed, being cut out by complex linearity or conjugate
+linearity, both closed conditions under pointwise convergence. Since $`U(H_{\mathbb{R}})_s` is
+Polish for separable $`H`, so is $`\operatorname{UA}(H)`.
 
 Passing to the quotients by the scalar circle, the inclusion descends to an injective homomorphism
-`PU(H) → PUA(H)` from the projective unitary group onto the even part of the projective
-unitary–antiunitary group, again an open and closed embedding. Translating its image, which is
-Polish for separable `H`, gives every point of `PUA(H)` a completely metrizable open
-neighbourhood, so `PUA(H)` is Polish too.
+$`\operatorname{PU}(H) \to \operatorname{PUA}(H)` from the projective unitary group onto the even
+part of the projective unitary–antiunitary group, again an open and closed embedding. Translating
+its image, which is Polish for separable $`H`, gives every point of $`\operatorname{PUA}(H)` a
+completely metrizable open neighbourhood, so $`\operatorname{PUA}(H)` is Polish too.
 
 ## Main definitions
 
-* `TauCeti.unitaryAntiunitary.ofStrongUnitary`: the inclusion `U(H)_s →* UA(H)`.
-* `TauCeti.ProjectiveUnitary.toProjectiveUnitaryAntiunitary`: the induced map `PU(H) →* PUA(H)`.
+* {forward}`TauCeti.unitaryAntiunitary.ofStrongUnitary`: the inclusion from $`U(H)_s` to
+  $`\operatorname{UA}(H)`, a monoid homomorphism.
+* {forward}`TauCeti.ProjectiveUnitary.toProjectiveUnitaryAntiunitary`: the induced map
+  from $`\operatorname{PU}(H)` to $`\operatorname{PUA}(H)`, a monoid homomorphism,.
 
 ## Main statements
 
-* `TauCeti.unitaryAntiunitary.range_ofStrongUnitary`: its range is the even part.
-* `TauCeti.unitaryAntiunitary.grade_ofStrongUnitary`: its values are even.
-* `TauCeti.unitaryAntiunitary.isOpenEmbedding_ofStrongUnitary`,
-  `TauCeti.unitaryAntiunitary.isClosedEmbedding_ofStrongUnitary`: it is an open and closed
+* {forward}`TauCeti.unitaryAntiunitary.range_ofStrongUnitary`: its range is the even part.
+* {forward}`TauCeti.unitaryAntiunitary.grade_ofStrongUnitary`: its values are even.
+* {forward}`TauCeti.unitaryAntiunitary.isOpenEmbedding_ofStrongUnitary`,
+  {forward}`TauCeti.unitaryAntiunitary.isClosedEmbedding_ofStrongUnitary`: it is an open and closed
   embedding.
-* The instance `PolishSpace (TauCeti.unitaryAntiunitary H)` for separable `H`.
-* `TauCeti.ProjectiveUnitary.toProjectiveUnitaryAntiunitary_injective`,
-  `TauCeti.ProjectiveUnitary.range_toProjectiveUnitaryAntiunitary`: `PU(H)` is isomorphic to the
-  even part of `PUA(H)`.
-* `TauCeti.ProjectiveUnitary.grade_toProjectiveUnitaryAntiunitary`: the image of `PU(H)` is even.
-* `TauCeti.ProjectiveUnitary.isOpenEmbedding_toProjectiveUnitaryAntiunitary`,
-  `TauCeti.ProjectiveUnitary.isClosedEmbedding_toProjectiveUnitaryAntiunitary`: it is an open and
-  closed embedding.
-* The instance `PolishSpace (TauCeti.ProjectiveUnitaryAntiunitary H)` for separable `H`.
+* The instance {name}`PolishSpace` on {name}`TauCeti.unitaryAntiunitary` $`H` for separable $`H`.
+* {forward}`TauCeti.ProjectiveUnitary.toProjectiveUnitaryAntiunitary_injective`,
+  {forward}`TauCeti.ProjectiveUnitary.range_toProjectiveUnitaryAntiunitary`: $`\operatorname{PU}(H)`
+  is isomorphic to the even part of $`\operatorname{PUA}(H)`.
+* {forward}`TauCeti.ProjectiveUnitary.grade_toProjectiveUnitaryAntiunitary`: the image of
+  $`\operatorname{PU}(H)` is even.
+* {forward}`TauCeti.ProjectiveUnitary.isOpenEmbedding_toProjectiveUnitaryAntiunitary`,
+  {forward}`TauCeti.ProjectiveUnitary.isClosedEmbedding_toProjectiveUnitaryAntiunitary`: it is an
+  open and closed embedding.
+* The instance {name}`PolishSpace` on {name}`TauCeti.ProjectiveUnitaryAntiunitary` $`H` for
+  separable $`H`.
 
 ## References
 
-* D. S. Freed, *On Wigner's theorem*, Geometry & Topology Monographs 18 (2012), 83–89.
-* A. S. Kechris, *Classical Descriptive Set Theory*, Graduate Texts in Mathematics 156, Springer,
+* D. S. Freed, _On Wigner's theorem_, Geometry & Topology Monographs 18 (2012), 83–89.
+* A. S. Kechris, _Classical Descriptive Set Theory_, Graduate Texts in Mathematics 156, Springer,
   1995, Theorem 3.11.
 -/
 
@@ -80,7 +89,8 @@ namespace unitaryAntiunitary
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
 variable (H) in
-/-- The inclusion of the strong unitary group `U(H)_s` into `UA(H)` as its even part. -/
+/-- The inclusion of the strong unitary group $`U(H)_s` into $`\operatorname{UA}(H)` as its even
+part. -/
 def ofStrongUnitary : StrongUnitary ℂ H →* unitaryAntiunitary H :=
   (ofLinearIsometryEquiv H).comp StrongUnitary.linearIsometryEquiv.toMonoidHom
 
@@ -89,12 +99,12 @@ theorem ofStrongUnitary_apply (u : StrongUnitary ℂ H) (x : H) :
     (ofStrongUnitary H u : H ≃ₗᵢ[ℝ] H) x = u x := by
   simp [ofStrongUnitary]
 
-/-- Every element of `UA(H)` coming from `U(H)_s` is even. -/
+/-- Every element of $`\operatorname{UA}(H)` coming from $`U(H)_s` is even. -/
 @[simp]
 theorem grade_ofStrongUnitary (u : StrongUnitary ℂ H) : grade H (ofStrongUnitary H u) = 1 := by
   simp [ofStrongUnitary]
 
-/-- The image of `U(H)_s` in `UA(H)` is the even part. -/
+/-- The image of $`U(H)_s` in $`\operatorname{UA}(H)` is the even part. -/
 theorem range_ofStrongUnitary : (ofStrongUnitary H).range = (grade H).ker := by
   rw [← range_ofLinearIsometryEquiv]
   ext g
@@ -103,26 +113,28 @@ theorem range_ofStrongUnitary : (ofStrongUnitary H).range = (grade H).ker := by
   exact (StrongUnitary.linearIsometryEquiv.surjective.exists
     (p := (ofLinearIsometryEquiv H · = g))).symm
 
-/-- The strong topology on `U(H)_s` is the subspace topology induced from `UA(H)`. -/
+/-- The strong topology on $`U(H)_s` is the subspace topology induced from $`\operatorname{UA}(H)`.
+-/
 theorem isEmbedding_ofStrongUnitary : IsEmbedding (ofStrongUnitary H) := by
   refine (isEmbedding_coe.of_comp_iff).1 ?_
   convert StrongUnitary.isEmbedding_coe (𝕜 := ℂ) (H := H) using 1
   ext u x
   exact ofStrongUnitary_apply u x
 
-/-- The inclusion `U(H)_s → UA(H)` is an open embedding onto the even part. -/
+/-- The inclusion $`U(H)_s \to \operatorname{UA}(H)` is an open embedding onto the even part. -/
 theorem isOpenEmbedding_ofStrongUnitary : IsOpenEmbedding (ofStrongUnitary H) :=
   ⟨isEmbedding_ofStrongUnitary, by
     rw [← MonoidHom.coe_range, range_ofStrongUnitary]
     exact isClopen_ker_grade.isOpen⟩
 
-/-- The inclusion `U(H)_s → UA(H)` is a closed embedding onto the even part. -/
+/-- The inclusion $`U(H)_s \to \operatorname{UA}(H)` is a closed embedding onto the even part. -/
 theorem isClosedEmbedding_ofStrongUnitary : IsClosedEmbedding (ofStrongUnitary H) :=
   ⟨isEmbedding_ofStrongUnitary, by
     rw [← MonoidHom.coe_range, range_ofStrongUnitary]
     exact isClopen_ker_grade.isClosed⟩
 
-/-- For a separable complex Hilbert space `H`, the unitary–antiunitary group `UA(H)` is Polish. -/
+/-- For a separable complex Hilbert space {lean}`H`, the unitary–antiunitary group
+$`\operatorname{UA}(H)` is Polish. -/
 instance [TopologicalSpace.SeparableSpace H] : PolishSpace (unitaryAntiunitary H) := by
   -- Embed `UA(H)` in the strong unitary group of the underlying real Hilbert space.
   let _ : InnerProductSpace ℝ H := InnerProductSpace.complexToReal
@@ -146,18 +158,19 @@ instance [TopologicalSpace.SeparableSpace H] : PolishSpace (unitaryAntiunitary H
     ((isClosed_setOfPred_map_smul H H id).preimage StrongUnitary.isEmbedding_coe.continuous)
     ((isClosed_setOfPred_map_smul H H conj).preimage StrongUnitary.isEmbedding_coe.continuous)
 
-/-- The inclusion `U(H)_s → UA(H)` sends the scalar unitary `z • 1` to the scalar `z`. -/
+/-- The inclusion $`U(H)_s \to \operatorname{UA}(H)` sends the scalar unitary $`z \cdot 1` to the
+scalar {lean}`z`. -/
 @[simp]
 theorem ofStrongUnitary_scalarHom (z : Circle) :
     ofStrongUnitary H (StrongUnitary.scalarHom z) = scalar H z := by
   ext x
   simp [StrongUnitary.scalarHom_apply, scalar_apply]
 
-/-- The inclusion `U(H)_s → UA(H)` is injective. -/
+/-- The inclusion $`U(H)_s \to \operatorname{UA}(H)` is injective. -/
 theorem ofStrongUnitary_injective : Function.Injective (ofStrongUnitary H) :=
   isEmbedding_ofStrongUnitary.injective
 
-/-- A unitary is a scalar in `UA(H)` exactly when it is a scalar in `U(H)_s`. -/
+/-- A unitary is a scalar in $`\operatorname{UA}(H)` exactly when it is a scalar in $`U(H)_s`. -/
 theorem comap_ofStrongUnitary_range_scalar :
     (scalar H).range.comap (ofStrongUnitary H) = (StrongUnitary.scalarHom (H := H)).range := by
   ext u
@@ -176,8 +189,9 @@ open unitaryAntiunitary
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
 variable (H) in
-/-- The homomorphism `PU(H) →* PUA(H)` induced by the inclusion `U(H)_s → UA(H)`. It is injective
-with image the even part (`TauCeti.ProjectiveUnitary.range_toProjectiveUnitaryAntiunitary`). -/
+/-- The homomorphism {lean}`ProjectiveUnitary H →* ProjectiveUnitaryAntiunitary H` induced by the
+inclusion $`U(H)_s \to \operatorname{UA}(H)`. It is injective with image the even part
+({forward}`TauCeti.ProjectiveUnitary.range_toProjectiveUnitaryAntiunitary`). -/
 def toProjectiveUnitaryAntiunitary : ProjectiveUnitary H →* ProjectiveUnitaryAntiunitary H :=
   QuotientGroup.map _ _ (ofStrongUnitary H) comap_ofStrongUnitary_range_scalar.ge
 
@@ -187,12 +201,12 @@ theorem toProjectiveUnitaryAntiunitary_mk (u : StrongUnitary ℂ H) :
       (ofStrongUnitary H u : ProjectiveUnitaryAntiunitary H) :=
   (rfl)
 
-/-- The map `PU(H) → PUA(H)` is injective. -/
+/-- The map $`\operatorname{PU}(H) \to \operatorname{PUA}(H)` is injective. -/
 theorem toProjectiveUnitaryAntiunitary_injective :
     Function.Injective (toProjectiveUnitaryAntiunitary H) :=
   (QuotientGroup.map_injective_iff _ _ _ _).2 comap_ofStrongUnitary_range_scalar.le
 
-/-- The image of `PU(H)` in `PUA(H)` is the even part. -/
+/-- The image of $`\operatorname{PU}(H)` in $`\operatorname{PUA}(H)` is the even part. -/
 theorem range_toProjectiveUnitaryAntiunitary :
     (toProjectiveUnitaryAntiunitary H).range = (ProjectiveUnitaryAntiunitary.grade H).ker := by
   -- Both sides are the image in `PUA(H)` of the even part of `UA(H)`.
@@ -205,7 +219,7 @@ theorem range_toProjectiveUnitaryAntiunitary :
         rw [ProjectiveUnitaryAntiunitary.ker_grade, MonoidHom.range_comp, MonoidHom.range_comp,
           range_ofStrongUnitary, range_ofLinearIsometryEquiv]
 
-/-- Every element of `PUA(H)` coming from `PU(H)` is even. -/
+/-- Every element of $`\operatorname{PUA}(H)` coming from $`\operatorname{PU}(H)` is even. -/
 @[simp]
 theorem grade_toProjectiveUnitaryAntiunitary (p : ProjectiveUnitary H) :
     ProjectiveUnitaryAntiunitary.grade H (toProjectiveUnitaryAntiunitary H p) = 1 :=
@@ -218,7 +232,7 @@ theorem continuous_toProjectiveUnitaryAntiunitary :
   (QuotientGroup.isQuotientMap_mk _).continuous_iff.2 <|
     QuotientGroup.continuous_mk.comp isEmbedding_ofStrongUnitary.continuous
 
-/-- The map `PU(H) → PUA(H)` is open. -/
+/-- The map $`\operatorname{PU}(H) \to \operatorname{PUA}(H)` is open. -/
 theorem isOpenMap_toProjectiveUnitaryAntiunitary :
     IsOpenMap (toProjectiveUnitaryAntiunitary H) := by
   -- Its composite with the quotient map `U(H)_s → PU(H)` is the composite of two open maps
@@ -230,13 +244,15 @@ theorem isOpenMap_toProjectiveUnitaryAntiunitary :
   rw [h]
   exact QuotientGroup.isOpenMap_coe.comp isOpenEmbedding_ofStrongUnitary.isOpenMap
 
-/-- The map `PU(H) → PUA(H)` is an open embedding onto the even part. -/
+/-- The map $`\operatorname{PU}(H) \to \operatorname{PUA}(H)` is an open embedding onto the even
+part. -/
 theorem isOpenEmbedding_toProjectiveUnitaryAntiunitary :
     IsOpenEmbedding (toProjectiveUnitaryAntiunitary H) :=
   .of_continuous_injective_isOpenMap continuous_toProjectiveUnitaryAntiunitary
     toProjectiveUnitaryAntiunitary_injective isOpenMap_toProjectiveUnitaryAntiunitary
 
-/-- The map `PU(H) → PUA(H)` is a closed embedding onto the even part. -/
+/-- The map $`\operatorname{PU}(H) \to \operatorname{PUA}(H)` is a closed embedding onto the even
+part. -/
 theorem isClosedEmbedding_toProjectiveUnitaryAntiunitary :
     IsClosedEmbedding (toProjectiveUnitaryAntiunitary H) :=
   ⟨isOpenEmbedding_toProjectiveUnitaryAntiunitary.isEmbedding, by
@@ -251,8 +267,8 @@ open ProjectiveUnitary
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- For a separable complex Hilbert space `H`, the projective unitary–antiunitary group `PUA(H)` is
-a Polish space, hence, being a topological group, a Polish group. -/
+/-- For a separable complex Hilbert space {lean}`H`, the projective unitary–antiunitary group
+$`\operatorname{PUA}(H)` is a Polish space, hence, being a topological group, a Polish group. -/
 instance [TopologicalSpace.SeparableSpace H] : PolishSpace (ProjectiveUnitaryAntiunitary H) := by
   -- Each point `p` has the open neighbourhood `p · PU(H)`, homeomorphic to the Polish `PU(H)`.
   refine TauCeti.polishSpace_of_forall_exists_isOpen fun p ↦ ?_

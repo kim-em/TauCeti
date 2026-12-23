@@ -65,7 +65,7 @@ namespace Orthonormal
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
 /-- In dimension at least four, every orthonormal pair {lean}`![u, v]` extends to an orthonormal
-four-frame $`f` with `f 0 = u` and `f 2 = v`. -/
+four-frame $`f` with $`f(0) = u` and $`f(2) = v`. -/
 theorem exists_fin_four_extension {u v : E} (huv : Orthonormal 𝕜 ![u, v])
     (hn : 4 ≤ Module.finrank 𝕜 E) :
     ∃ f : Fin 4 → E, Orthonormal 𝕜 f ∧ f 0 = u ∧ f 2 = v := by

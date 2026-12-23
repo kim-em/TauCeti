@@ -8,14 +8,16 @@ module
 public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Frobenius.Trace
 import TauCeti.Analysis.InnerProductSpace.Projection.Trace
 
+set_option doc.verso true
+
 /-!
 # Frobenius energy on subspaces controlled by Gram defects
 
-The Frobenius energy `‖A pr_U‖_F²` of a map on a subspace differs from `dim U` by at most
-`√(dim U)` times the Frobenius size of the Gram defect `A† A - 1`, by the projection–trace
-bound `Submodule.norm_trace_starProjection_comp_le`. Summed over a finite family of maps and
-subspaces, the total energy is controlled by the Gram defects of the original maps, not by
-their operator norms.
+The Frobenius energy $`\|A \operatorname{pr}_U\|_F^2` of a map on a subspace differs from $`\dim U`
+by at most $`\sqrt{\dim U}` times the Frobenius size of the Gram defect $`A^\dagger A - 1`, by the
+projection–trace bound {name}`Submodule.norm_trace_starProjection_comp_le`. Summed over a finite
+family of maps and subspaces, the total energy is controlled by the Gram defects of the original
+maps, not by their operator norms.
 -/
 
 public section
@@ -30,8 +32,8 @@ variable {𝕜 V H : Type*} [RCLike 𝕜]
 
 namespace LinearMap
 
-/-- The Frobenius energy of `A` on a subspace differs from its dimension by at most
-`√(dim U)` times the Frobenius size of the Gram defect `A† A - 1`. -/
+/-- The Frobenius energy of {lean}`A` on a subspace differs from its dimension by at most
+$`\sqrt{\dim U}` times the Frobenius size of the Gram defect $`A^\dagger A - 1`. -/
 theorem abs_sq_frobenius_comp_starProjection_sub_finrank_le (A : V →ₗ[𝕜] H)
     (U : Submodule 𝕜 V) :
     |UnitarilyInvariantSeminorm.frobenius 𝕜 V H (A ∘ₗ U.starProjection.toLinearMap) ^ 2 -

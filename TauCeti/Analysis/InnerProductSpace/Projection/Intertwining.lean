@@ -8,46 +8,50 @@ module
 public import TauCeti.RingTheory.Idempotents.Module
 public import TauCeti.Analysis.InnerProductSpace.Gram.Rigidity
 public import TauCeti.Analysis.InnerProductSpace.Positive.SquareRoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Davis's intertwining unitary
 
-A complete family of orthogonal projections on an inner product space `E` is a finite family
-`(Pⱼ)` of symmetric idempotents with `∑ⱼ Pⱼ = 1`. Such a family is automatically orthogonal,
-`Pᵢ Pⱼ = 0` for `i ≠ j`, so distinct ranges are orthogonal and the family is a family of
-`CompleteOrthogonalIdempotents` in `Module.End 𝕜 E`.
+A complete family of orthogonal projections on an inner product space $`E` is a finite family
+$`(P_j)` of symmetric idempotents with $`\sum_j P_j = 1`. Such a family is automatically orthogonal,
+$`P_i P_j = 0` for $`i \ne j`, so distinct ranges are orthogonal and the family is a family of
+{name}`CompleteOrthogonalIdempotents` in the endomorphism ring {name}`Module.End` of $`E`.
 
-Let `(Pⱼ)` and `(P'ⱼ)` be two such families on a finite-dimensional real or complex inner product
-space, indexed by the same type, and suppose that `P'ⱼ` is injective on `range Pⱼ` for every `j`
-(Davis's non-degeneracy condition). Then there is exactly one unitary `U` that is simultaneously a
-polar factor of every overlap `P'ⱼ Pⱼ`, that is `U |P'ⱼ Pⱼ| = P'ⱼ Pⱼ` for every `j`. On `range Pⱼ`
-it is the polar factor of the block `P'ⱼ Pⱼ`, and it intertwines the two families:
-`U Pⱼ = P'ⱼ U` for every `j`. This is the unitary used by Davis to compare the spectral
-subspaces of two self-adjoint operators.
+Let $`(P_j)` and $`(P'_j)` be two such families on a finite-dimensional real or complex inner
+product space, indexed by the same type, and suppose that $`P'_j` is injective on
+$`\operatorname{range} P_j` for every $`j` (Davis's non-degeneracy condition). Then there is exactly
+one unitary $`U` that is simultaneously a polar factor of every overlap $`P'_j P_j`, that is
+$`U |P'_j P_j| = P'_j P_j` for every $`j`. On $`\operatorname{range} P_j` it is the polar factor of
+the block $`P'_j P_j`, and it intertwines the two families: $`U P_j = P'_j U` for every $`j`. This
+is the unitary used by Davis to compare the spectral subspaces of two self-adjoint operators.
 
-The unitary is the polar factor of the assembled overlap `T = ∑ⱼ P'ⱼ Pⱼ`, which satisfies
-`T Pⱼ = P'ⱼ Pⱼ = P'ⱼ T`; the non-degeneracy condition makes `T` injective. In the case of two
-complementary pairs of projections this is Kato's unitary `U = T (T† T)^(-1/2)` for
-`T = Q P + (1 - Q) (1 - P)`.
+The unitary is the polar factor of the assembled overlap $`T = \sum_j P'_j P_j`, which satisfies
+$`T P_j = P'_j P_j = P'_j T`; the non-degeneracy condition makes $`T` injective. In the case of two
+complementary pairs of projections this is Kato's unitary $`U = T (T^\dagger T)^{-1/2}` for
+$`T = Q P + (1 - Q) (1 - P)`.
 
 ## Main results
 
-* `CompleteOrthogonalIdempotents.of_isSymmetricProjection`: symmetric idempotents summing to the
-  identity are complete orthogonal idempotents.
-* `TauCeti.forall_comp_operatorAbs_eq_iff`: the block polar-factor equations are equivalent to
-  the polar-factor equation for the assembled overlap.
-* `TauCeti.existsUnique_linearIsometryEquiv_comp_operatorAbs_eq`: under Davis's non-degeneracy
-  condition, there is a unique unitary `U` with `U |P'ⱼ Pⱼ| = P'ⱼ Pⱼ` for every `j`.
-* `TauCeti.comp_eq_comp_of_forall_comp_operatorAbs_eq`: this unitary satisfies `U Pⱼ = P'ⱼ U`;
-  so does every linear map that is a polar factor of each overlap.
-* `TauCeti.exists_linearIsometryEquiv_comp_eq_comp`: a unitary intertwining the two families
-  exists.
+* {forward}`CompleteOrthogonalIdempotents.of_isSymmetricProjection`: symmetric idempotents summing
+  to the identity are complete orthogonal idempotents.
+* {forward}`TauCeti.forall_comp_operatorAbs_eq_iff`: the block polar-factor equations are equivalent
+  to the polar-factor equation for the assembled overlap.
+* {forward}`TauCeti.existsUnique_linearIsometryEquiv_comp_operatorAbs_eq`: under Davis's
+  non-degeneracy condition, there is a unique unitary $`U` with $`U |P'_j P_j| = P'_j P_j` for every
+  $`j`.
+* {forward}`TauCeti.comp_eq_comp_of_forall_comp_operatorAbs_eq`: this unitary satisfies
+  $`U P_j = P'_j U`; so does every linear map that is a polar factor of each overlap.
+* {forward}`TauCeti.exists_linearIsometryEquiv_comp_eq_comp`: a unitary intertwining the two
+  families exists.
 
 ## References
 
-* C. Davis, *The rotation of eigenvectors by a perturbation*, J. Math. Anal. Appl. **6** (1963),
+* C. Davis, _The rotation of eigenvectors by a perturbation_, J. Math. Anal. Appl. *6* (1963),
   159–173.
-* T. Kato, *Perturbation Theory for Linear Operators*, Springer, 1966, Chapter I, §4.6.
+* T. Kato, _Perturbation Theory for Linear Operators_, Springer, 1966, Chapter I, §4.6.
 -/
 
 public section
@@ -88,14 +92,15 @@ section Overlap
 variable (hP : CompleteOrthogonalIdempotents P) (hP' : OrthogonalIdempotents P')
 include hP
 
-/-- The assembled overlap `T = ∑ⱼ P'ⱼ Pⱼ` restricts to the block overlap on `range Pⱼ`. -/
+/-- The assembled overlap $`T = \sum_j P'_j P_j` restricts to the block overlap on
+$`\operatorname{range} P_j`. -/
 private theorem overlap_comp (j : ι) : (∑ k, P' k ∘ₗ P k) ∘ₗ P j = P' j ∘ₗ P j := by
   simpa only [projectionFamilyOverlap_def, Module.End.mul_eq_comp] using
     hP.toOrthogonalIdempotents.projectionFamilyOverlap_mul P' j
 
 include hP'
 
-/-- The assembled overlap intertwines the two families: `T Pⱼ = P'ⱼ T`. -/
+/-- The assembled overlap intertwines the two families: $`T P_j = P'_j T`. -/
 private theorem overlap_comp_eq_comp (j : ι) :
     (∑ k, P' k ∘ₗ P k) ∘ₗ P j = P' j ∘ₗ ∑ k, P' k ∘ₗ P k := by
   -- The block identities use multiplication in the endomorphism ring; convert their result
@@ -108,7 +113,7 @@ private theorem overlap_comp_eq_comp (j : ι) :
 variable [FiniteDimensional 𝕜 E] (hPs : ∀ j, (P j).IsSymmetric) (hP's : ∀ j, (P' j).IsSymmetric)
 include hPs hP's
 
-/-- Each `Pⱼ` commutes with the source Gram operator of the assembled overlap. -/
+/-- Each $`P_j` commutes with the source Gram operator of the assembled overlap. -/
 private theorem commute_adjoint_overlap_comp_overlap (j : ι) :
     Commute (P j) ((∑ k, P' k ∘ₗ P k).adjoint ∘ₗ ∑ k, P' k ∘ₗ P k) := by
   set T := ∑ k, P' k ∘ₗ P k
@@ -119,7 +124,7 @@ private theorem commute_adjoint_overlap_comp_overlap (j : ι) :
   rw [commute_iff_eq, Module.End.mul_eq_comp, Module.End.mul_eq_comp, ← comp_assoc, hadj,
     comp_assoc, ← h, comp_assoc]
 
-/-- The modulus of the block overlap `P'ⱼ Pⱼ` is the restriction `|T| Pⱼ` of the modulus of the
+/-- The modulus of the block overlap $`P'_j P_j` is the restriction $`|T| P_j` of the modulus of the
 assembled overlap. -/
 private theorem operatorAbs_comp (j : ι) :
     (P' j ∘ₗ P j).operatorAbs = (∑ k, P' k ∘ₗ P k).operatorAbs ∘ₗ P j := by
@@ -161,10 +166,10 @@ variable (hP : ∀ j, (P j).IsSymmetricProjection) (hPsum : ∑ j, P j = 1)
   (hnd : ∀ j, Disjoint (range (P j)) (ker (P' j)))
 include hP hPsum hP' hP'sum hnd
 
-/-- **Davis's intertwining unitary.** Let `(Pⱼ)` and `(P'ⱼ)` be complete families of orthogonal
-projections such that `P'ⱼ` is injective on `range Pⱼ` for every `j`. Then the polar factors of
-the overlaps `P'ⱼ Pⱼ` assemble to a unique unitary `U`: it is the only unitary with
-`U |P'ⱼ Pⱼ| = P'ⱼ Pⱼ` for every `j`. -/
+/-- *Davis's intertwining unitary.* Let $`(P_j)` and $`(P'_j)` be complete families of orthogonal
+projections such that $`P'_j` is injective on $`\operatorname{range} P_j` for every $`j`. Then the
+polar factors of the overlaps $`P'_j P_j` assemble to a unique unitary $`U`: it is the only unitary
+with $`U |P'_j P_j| = P'_j P_j` for every $`j`. -/
 theorem existsUnique_linearIsometryEquiv_comp_operatorAbs_eq :
     ∃! U : E ≃ₗᵢ[𝕜] E, ∀ j, (U : E →ₗ[𝕜] E) ∘ₗ (P' j ∘ₗ P j).operatorAbs = P' j ∘ₗ P j := by
   have hc := CompleteOrthogonalIdempotents.of_isSymmetricProjection hP hPsum
@@ -182,9 +187,9 @@ theorem existsUnique_linearIsometryEquiv_comp_operatorAbs_eq :
     (cancel_right (surjective_operatorAbs_overlap hc hc' hnd)).1 ?_
   exact hV.trans (LinearMap.ext hU).symm
 
-/-- **Davis's intertwining equation.** A map that is a polar factor of every overlap `P'ⱼ Pⱼ`,
-such as the unitary of `existsUnique_linearIsometryEquiv_comp_operatorAbs_eq`, intertwines the
-two families of projections: `V Pⱼ = P'ⱼ V`. -/
+/-- *Davis's intertwining equation.* A map that is a polar factor of every overlap $`P'_j P_j`,
+such as the unitary of {name}`existsUnique_linearIsometryEquiv_comp_operatorAbs_eq`, intertwines the
+two families of projections: $`V P_j = P'_j V`. -/
 theorem comp_eq_comp_of_forall_comp_operatorAbs_eq {V : E →ₗ[𝕜] E}
     (hV : ∀ j, V ∘ₗ (P' j ∘ₗ P j).operatorAbs = P' j ∘ₗ P j) (j : ι) :
     V ∘ₗ P j = P' j ∘ₗ V := by
@@ -202,7 +207,7 @@ theorem comp_eq_comp_of_forall_comp_operatorAbs_eq {V : E →ₗ[𝕜] E}
     overlap_comp_eq_comp hc hc'.toOrthogonalIdempotents, comp_assoc, hV]
 
 /-- Under Davis's non-degeneracy condition, some unitary intertwines the two complete families of
-orthogonal projections: `U Pⱼ = P'ⱼ U` for every `j`. -/
+orthogonal projections: $`U P_j = P'_j U` for every $`j`. -/
 theorem exists_linearIsometryEquiv_comp_eq_comp :
     ∃ U : E ≃ₗᵢ[𝕜] E, ∀ j, (U : E →ₗ[𝕜] E) ∘ₗ P j = P' j ∘ₗ (U : E →ₗ[𝕜] E) := by
   obtain ⟨U, hU, -⟩ := existsUnique_linearIsometryEquiv_comp_operatorAbs_eq hP hPsum hP' hP'sum hnd

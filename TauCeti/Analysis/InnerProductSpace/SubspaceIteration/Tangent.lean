@@ -10,29 +10,33 @@ public import TauCeti.Analysis.InnerProductSpace.Projection.Gap.Basic
 public import TauCeti.LinearAlgebra.Eigenspace.Dominant
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Coordinates
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Family
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tangent bound for subspace iteration
 
-For an operator with an orthonormal eigenbasis, the dominant subspace at level `α` consists
-of the coordinates with eigenvalue modulus at least `α`. If the remaining moduli are at most
-`ρ * α`, then `Module.End.directedProjectionGap_map_pow_mul_sqrt_le` bounds the largest
-principal tangent to the dominant subspace after `k` iterations by `ρ ^ k` times its initial
-value when both gaps are less than one. The directed-gap formulation also covers right angles
-and a singular operator that lowers the dimension of the iterated subspace.
+For an operator with an orthonormal eigenbasis, the dominant subspace at level $`\alpha` consists of
+the coordinates with eigenvalue modulus at least $`\alpha`. If the remaining moduli are at most
+$`\rho \cdot \alpha`, then {forward}`Module.End.directedProjectionGap_map_pow_mul_sqrt_le` bounds
+the largest principal tangent to the dominant subspace after $`k` iterations by $`\rho^k` times its
+initial value when both gaps are less than one. The directed-gap formulation also covers right
+angles and a singular operator that lowers the dimension of the iterated subspace.
 
-The proof works vector by vector. In the eigenbasis, `U` and `Uᗮ` are spanned by the basis vectors
-with `α ≤ ‖d i‖` and with `‖d i‖ < α`, so $T^k$ stretches the `U`-component of every vector by at
-least $\alpha^k$ and the `Uᗮ`-component by at most $(\rho\alpha)^k$. By
-`Submodule.directedProjectionGap_mul_le_mul_sqrt_iff`, the tangent bound is equivalent to the
-corresponding inequality between the two components of each vector.
+The proof works vector by vector. In the eigenbasis, $`U` and $`U^\perp` are spanned by the basis
+vectors with $`\alpha \le \|d i\|` and with $`\|d i\| < \alpha`, so $`T^k` stretches the
+$`U`-component of every vector by at least $`\alpha^k` and the $`U^\perp`-component by at most
+$`(\rho\alpha)^k`. By {name}`Submodule.directedProjectionGap_mul_le_mul_sqrt_iff`, the tangent bound
+is equivalent to the corresponding inequality between the two components of each vector.
 
-For `T = diag(2, 1, 1/2)`, `α = 2`, `ρ = 1/2` and `W` the line of `e₁ + e₂`, the iterate
-$T^k W$ is the line of $(2^k, 1, 0)$, whose tangent is $2^{-k}$, so the bound is attained.
+For $`T = \operatorname{diag}(2, 1, 1/2)`, $`\alpha = 2`, $`\rho = 1/2` and $`W` the line of
+$`e_1 + e_2`, the iterate $`T^k W` is the line of $`(2^k, 1, 0)`, whose tangent is $`2^{-k}`, so the
+bound is attained.
 
 ## References
 
-* Peter Arbenz, *Lecture Notes on Solving Large Scale Eigenvalue Problems*, ETH Zürich
+* Peter Arbenz, _Lecture Notes on Solving Large Scale Eigenvalue Problems_, ETH Zürich
   (2016), Theorem 8.6, p. 149, for the equal-dimensional Hermitian case.
 * [TauCetiProject/TauCeti#56744](https://github.com/TauCetiProject/TauCeti/pull/56744)
   introduced the pointwise directed-gap argument used here.
@@ -47,11 +51,11 @@ namespace Module.End
 variable {𝕜 E ι : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [Fintype ι]
 
-/-- **Subspace iteration, tangent bound.** Suppose `T` has an orthonormal eigenbasis and every
-eigenvalue of modulus below `α` has modulus at most `ρ * α`. The largest principal tangent from
-the image of `W` under `T ^ k` to the dominant subspace is at most `ρ ^ k` times that from `W`
-when both directed gaps are less than one.
-The cross-multiplied inequality holds for every starting subspace `W`. -/
+/-- *Subspace iteration, tangent bound.* Suppose {lean}`T` has an orthonormal eigenbasis and every
+eigenvalue of modulus below {lean}`α` has modulus at most $`\rho \cdot \alpha`. The largest
+principal tangent from the image of {lean}`W` under $`T^k` to the dominant subspace is at most
+$`\rho^k` times that from {lean}`W` when both directed gaps are less than one. The cross-multiplied
+inequality holds for every starting subspace {lean}`W`. -/
 theorem directedProjectionGap_map_pow_mul_sqrt_le (T : End 𝕜 E) (b : OrthonormalBasis ι 𝕜 E)
     {d : ι → 𝕜} (hbd : ∀ i, T (b i) = d i • b i) {α ρ : ℝ}
     (hρ : ∀ i, ‖d i‖ < α → ‖d i‖ ≤ ρ * α) (W : Submodule 𝕜 E) (k : ℕ) :

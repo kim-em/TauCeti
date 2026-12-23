@@ -9,33 +9,39 @@ public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import TauCeti.Analysis.Normed.Group.Prod
 import TauCeti.Analysis.InnerProductSpace.Projection.Completeness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projection onto a subspace enlarged by finitely many vectors
 
-Let `W` be a subspace of an inner product space `E` and `s` a set of vectors. A vector `y` is
-orthogonal to `W ⊔ span s` exactly when it is orthogonal to `W` and to every vector of `s`
-(`Submodule.mem_orthogonal_sup_span_iff`). Adjoining a finite family to `W` lowers the dimension
-of `Wᗮ` by at most the number of vectors
-(`Submodule.finrank_orthogonal_sub_card_le_finrank_orthogonal_sup_span`).
+Let $`W` be a subspace of an inner product space $`E` and $`s` a set of vectors. A vector $`y` is
+orthogonal to $`W \sqcup \operatorname{span}(s)` exactly when it is orthogonal to $`W` and to every
+vector of $`s` ({forward}`Submodule.mem_orthogonal_sup_span_iff`). Adjoining a finite family to $`W`
+lowers the dimension of $`W^\perp` by at most the number of vectors
+({forward}`Submodule.finrank_orthogonal_sub_card_le_finrank_orthogonal_sup_span`).
 
-In a finite-dimensional real inner product space, the projection onto `K = W ⊔ span {aᵢ | i ∈ N}`
-is controlled by the projection onto `W` and the pairings with the `aᵢ`: there is `C` with
-`‖P_K y‖² ≤ C (‖P_W y‖² + ∑_{i ∈ N} ⟪y, aᵢ⟫²)` for all `y`
-(`Submodule.exists_sq_norm_starProjection_sup_span_le`). Equivalently, the quadratic form
-`‖P_W y‖² + ∑_{i ∈ N} ⟪y, aᵢ⟫²` is positive definite on `K`.
+In a finite-dimensional real inner product space, the projection onto
+$`K = W \sqcup \operatorname{span}\{a_i \mid i \in N\}` is controlled by the projection onto $`W`
+and the pairings with the $`a_i`: there is $`C` with
+$`\|P_K(y)\|^2 \le C \left(\|P_W(y)\|^2 + \sum_{i \in N} \langle y, a_i \rangle^2\right)` for all
+$`y` ({forward}`Submodule.exists_sq_norm_starProjection_sup_span_le`). Equivalently, the quadratic
+form $`\|P_W(y)\|^2 + \sum_{i \in N} \langle y, a_i \rangle^2` is positive definite on $`K`.
 
 ## Main results
 
-* `Submodule.mem_orthogonal_sup_span_iff`: membership in `(W ⊔ span s)ᗮ`.
-* `Submodule.finrank_orthogonal_sub_card_le_finrank_orthogonal_sup_span`:
-  `finrank (W ⊔ span (range v))ᗮ ≥ finrank Wᗮ - card ι` for a finite family `v : ι → E`. In a
-  finite-dimensional space these finranks are codimensions, so adjoining `v` lowers the
-  codimension of `W` by at most `card ι`.
-* `Submodule.norm_starProjection_sup_span_singleton_sq`: for `g ∈ Kᗮ`,
-  `‖P_{K ⊔ ℝ ∙ g} ε‖² = ‖P_K ε‖² + ⟪g, ε⟫² / ‖g‖²`.
-* `Submodule.exists_sq_norm_starProjection_sup_span_le`: the coercivity bound on
-  `W ⊔ span {aᵢ | i ∈ N}`.
+* {forward}`Submodule.mem_orthogonal_sup_span_iff`: membership in
+  $`(W \sqcup \operatorname{span}(s))^\perp`.
+* {forward}`Submodule.finrank_orthogonal_sub_card_le_finrank_orthogonal_sup_span`:
+  $`\operatorname{finrank}((W \sqcup \operatorname{span}(\operatorname{range}(v)))^\perp) \ge \operatorname{finrank}(W^\perp) - \operatorname{card}(\iota)`
+  for a finite family $`v : \iota \to E`. In a finite-dimensional space these finranks are
+  codimensions, so adjoining $`v` lowers the codimension of $`W` by at most
+  $`\operatorname{card} \iota`.
+* {forward}`Submodule.norm_starProjection_sup_span_singleton_sq`: for $`g \in K^\perp`,
+  $`\|P_{K \sqcup \mathbb{R} \cdot g}(\varepsilon)\|^2 = \|P_K(\varepsilon)\|^2 + \langle g, \varepsilon \rangle^2 / \|g\|^2`.
+* {forward}`Submodule.exists_sq_norm_starProjection_sup_span_le`: the coercivity bound on
+  $`W \sqcup \operatorname{span}\{a_i \mid i \in N\}`.
 -/
 
 public section
@@ -49,8 +55,8 @@ section RCLike
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- A vector is orthogonal to `W ⊔ span s` exactly when it is orthogonal to `W` and to every
-vector of `s`. -/
+/-- A vector is orthogonal to $`W \sqcup \operatorname{span}(s)` exactly when it is orthogonal to
+{lean}`W` and to every vector of {lean}`s`. -/
 theorem mem_orthogonal_sup_span_iff {W : Submodule 𝕜 E} {s : Set E} {y : E} :
     y ∈ (W ⊔ span 𝕜 s)ᗮ ↔ y ∈ Wᗮ ∧ ∀ u ∈ s, ⟪y, u⟫_𝕜 = 0 := by
   rw [← inf_orthogonal, mem_inf, mem_orthogonal' (span 𝕜 s)]
@@ -59,8 +65,8 @@ theorem mem_orthogonal_sup_span_iff {W : Submodule 𝕜 E} {s : Set E} {y : E} :
     span_le.2 fun v hv ↦ mem_orthogonal_singleton_iff_inner_right.2 (h v hv)
   exact mem_orthogonal_singleton_iff_inner_right.1 (this hu)
 
-/-- Adjoining a finite family `v` to a subspace `W` lowers the dimension of the orthogonal
-complement by at most the number of vectors. -/
+/-- Adjoining a finite family {lean}`v` to a subspace {lean}`W` lowers the dimension of the
+orthogonal complement by at most the number of vectors. -/
 theorem finrank_orthogonal_sub_card_le_finrank_orthogonal_sup_span {ι : Type*} [Fintype ι]
     (W : Submodule 𝕜 E) (v : ι → E) :
     Module.finrank 𝕜 Wᗮ - Fintype.card ι ≤
@@ -91,8 +97,10 @@ section OrthogonalDirection
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (K : Submodule ℝ E) [K.HasOrthogonalProjection]
 
-/-- Adjoining to `K` a direction `g` orthogonal to it: the squared norm of the projection onto
-`K ⊔ ℝ ∙ g` is `‖P_K ε‖² + ⟪g, ε⟫² / ‖g‖²` (the second term is `0` when `g = 0`). -/
+/-- Adjoining to {lean}`K` a direction {lean}`g` orthogonal to it: the squared norm of the
+projection onto $`K \sqcup \mathbb{R} \cdot g` is
+$`\|P_K(\varepsilon)\|^2 + \langle g, \varepsilon \rangle^2 / \|g\|^2` (the second term is $`0` when
+$`g = 0`). -/
 theorem norm_starProjection_sup_span_singleton_sq {g : E}
     [(K ⊔ ℝ ∙ g).HasOrthogonalProjection] (hg : g ∈ Kᗮ) (ε : E) :
     ‖(K ⊔ ℝ ∙ g).starProjection ε‖ ^ 2 = ‖K.starProjection ε‖ ^ 2 + ⟪g, ε⟫ ^ 2 / ‖g‖ ^ 2 := by
@@ -114,9 +122,10 @@ end OrthogonalDirection
 
 variable {E ι : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- On the span `K` of a subspace `W` and of finitely many vectors `a i`, `i ∈ N`, of a
-finite-dimensional real inner product space, the quadratic form `‖P_W y‖² + ∑_{i ∈ N} ⟪y, aᵢ⟫²`
-dominates a multiple of `‖P_K y‖²`. -/
+/-- On the span $`K` of a subspace {lean}`W` and of finitely many vectors $`a(i)`, $`i \in N`, of a
+finite-dimensional real inner product space, the quadratic form
+$`\|P_W(y)\|^2 + \sum_{i \in N} \langle y, a_i \rangle^2` dominates a multiple of $`\|P_K(y)\|^2`.
+-/
 theorem exists_sq_norm_starProjection_sup_span_le (W : Submodule ℝ E) (a : ι → E)
     (N : Finset ι) :
     ∃ C, ∀ y : E, ‖(W ⊔ span ℝ (a '' N)).starProjection y‖ ^ 2 ≤

@@ -10,6 +10,8 @@ public import TauCeti.Analysis.InnerProductSpace.Compression
 public import TauCeti.Analysis.Normed.Module.Bases.CoordinateLattice
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 
+set_option doc.verso true
+
 /-!
 # Determinants of lattice-preserving orthogonal compressions
 
@@ -18,8 +20,9 @@ bound for the compression, in terms of the lower bound on the auxiliary determin
 
 ## References
 
-* L. Sernau, `lsernau/grh-lean` at commit `72fead1`, `New/OneLift/LiftVolumeHeight.lean`
-  (`New.Data.IsComparisonOperator.norm_padic_det_liftCompression_le`).
+* L. Sernau, [lsernau/grh-lean](https://github.com/lsernau/grh-lean) at commit 72fead1,
+  [New/OneLift/LiftVolumeHeight.lean](https://github.com/lsernau/grh-lean/blob/72fead1/New/OneLift/LiftVolumeHeight.lean)
+  (the source's lemma bounding the $`p`-adic norm of the determinant of the lift compression).
 -/
 
 public section
@@ -28,9 +31,9 @@ namespace RingHom
 
 open TauCeti
 
-/-- If applying `Λ` after compressing `U` to `Z` preserves the coordinate lattice on `Z`,
-then the lower bound `exp (-c) ≤ ‖place (det Λ)‖` gives the upper bound `exp c` for the
-determinant norm of the compression. -/
+/-- If applying {lean}`Λ` after compressing {lean}`U` to {lean}`Z` preserves the coordinate lattice
+on {lean}`Z`, then the lower bound {lean}`Real.exp (-c) ≤ ‖place (LinearMap.det Λ)‖` gives the upper
+bound $`\exp c` for the determinant norm of the compression. -/
 theorem norm_det_orthogonalCompression_le {ι 𝕜 E K : Type*}
     [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
     [NormedField K] [IsUltrametricDist K] (place : 𝕜 →+* K) (b : Module.Basis ι 𝕜 E)

@@ -8,21 +8,24 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthonormal eigenbases through a prescribed eigenvector
 
-Let `T` be a linear operator on a real inner product space with an orthonormal basis `b` of
-eigenvectors, `T (b i) = μ i • b i`; such an operator is symmetric. Any unit eigenvector `u` of `T`
-can be made a member of such a basis without changing the eigenvalue attached to each index
-(`OrthonormalBasis.exists_apply_eq_of_apply_eq_smul`). This is how one puts a known eigenvector,
-such as the constant function for a stochastic matrix, into the eigenbasis given by the spectral
-theorem, where the basis vectors of a repeated eigenvalue are an arbitrary choice.
+Let $`T` be a linear operator on a real inner product space with an orthonormal basis $`b` of
+eigenvectors, $`T(b(i)) = \mu(i) \cdot b(i)`; such an operator is symmetric. Any unit eigenvector
+$`u` of $`T` can be made a member of such a basis without changing the eigenvalue attached to each
+index ({forward}`OrthonormalBasis.exists_apply_eq_of_apply_eq_smul`). This is how one puts a known
+eigenvector, such as the constant function for a stochastic matrix, into the eigenbasis given by the
+spectral theorem, where the basis vectors of a repeated eigenvalue are an arbitrary choice.
 
-The new basis is the image of `b` under the reflection in the hyperplane orthogonal to `b i₀ - u`,
-where `b i₀` is a basis vector not orthogonal to `u`. That index has the eigenvalue of `u`, the
-reflection exchanges `b i₀` and `u` (`Submodule.reflection_sub`), and it commutes with `T` on
-eigenvectors because `b i₀ - u` lies in a single eigenspace.
+The new basis is the image of $`b` under the reflection in the hyperplane orthogonal to
+$`b i_0 - u`, where $`b i_0` is a basis vector not orthogonal to $`u`. That index has the eigenvalue
+of $`u`, the reflection exchanges $`b i_0` and $`u` ({name}`Submodule.reflection_sub`), and it
+commutes with $`T` on eigenvectors because $`b i_0 - u` lies in a single eigenspace.
 -/
 
 public section
@@ -34,9 +37,9 @@ namespace OrthonormalBasis
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] {ι : Type*} [Fintype ι]
 
 /-- A unit eigenvector of an operator with an orthonormal eigenbasis belongs to an orthonormal
-eigenbasis with the same eigenvalues: if `T (b i) = μ i • b i` for an orthonormal basis `b` and
-`T u = c • u` with `‖u‖ = 1`, then some orthonormal basis `b'` has `T (b' i) = μ i • b' i` for
-every `i` and `b' i₀ = u` at an index with `μ i₀ = c`. -/
+eigenbasis with the same eigenvalues: if $`T(b(i)) = \mu(i) \cdot b(i)` for an orthonormal basis
+{lean}`b` and {lean}`T u = c • u` with $`\|u\| = 1`, then some orthonormal basis $`b'` has
+$`T (b' i) = \mu i \cdot b' i` for every $`i` and $`b' i_0 = u` at an index with $`\mu i_0 = c`. -/
 theorem exists_apply_eq_of_apply_eq_smul (b : OrthonormalBasis ι ℝ F) {T : F →ₗ[ℝ] F}
     {μ : ι → ℝ} (hb : ∀ i, T (b i) = μ i • b i) {u : F} (hu : ‖u‖ = 1) {c : ℝ}
     (hTu : T u = c • u) :

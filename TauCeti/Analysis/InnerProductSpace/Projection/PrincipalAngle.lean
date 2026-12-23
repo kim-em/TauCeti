@@ -10,94 +10,105 @@ import TauCeti.Analysis.InnerProductSpace.Projection.Compression
 public import TauCeti.Analysis.InnerProductSpace.Projection.Gap.Basic
 public import TauCeti.Analysis.InnerProductSpace.SingularValues
 public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.EckartYoung
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Principal angles between two subspaces
 
-For subspaces `U` and `V` of an inner product space with orthogonal projections `P_U` and `P_V`,
-the relative position of `U` and `V` is recorded by the two cross-projections
+For subspaces $`U` and $`V` of an inner product space with orthogonal projections $`P_U` and $`P_V`,
+the relative position of $`U` and $`V` is recorded by the two cross-projections
 
-* the *cosine map* `P_V P_U`, which projects vectors of `U` onto `V`, and
-* the *directed sine map* `P_{Vᗮ} P_U`, which keeps the component of a vector of `U` orthogonal
-  to `V`,
+* the _cosine map_ $`P_V P_U`, which projects vectors of $`U` onto $`V`, and
+* the _directed sine map_ $`P_{V^\perp} P_U`, which keeps the component of a vector of $`U`
+  orthogonal to $`V`,
 
-together with the *double-angle operator* `2 P_{Uᗮ} P_V P_U`, the off-diagonal `U → Uᗮ` block of
-`2 P_V`, in which `sin 2Θ` bounds are stated.
+together with the _double-angle operator_ $`2 P_{U^\perp} P_V P_U`, the off-diagonal
+$`U \to U^\perp` block of $`2 P_V`, in which $`\sin 2\Theta` bounds are stated.
 
 In finite dimension the singular values of the cosine map and of the directed sine map are the
-*principal cosines* and the *principal sines* of `U` and `V`, each listed in nonincreasing order
-and padded with zeros, and the *principal angles* are the arcsines of the principal sines, so they
-lie in `[0, π/2]`. These are the quantities in which perturbation bounds for spectral subspaces
-(the Davis–Kahan `sin Θ` theorems) are stated; the operator norm of the directed sine map is the
-directed gap `Submodule.directedProjectionGap U V`.
+_principal cosines_ and the _principal sines_ of $`U` and $`V`, each listed in nonincreasing order
+and padded with zeros, and the _principal angles_ are the arcsines of the principal sines, so they
+lie in $`[0, \pi/2]`. These are the quantities in which perturbation bounds for spectral subspaces
+(the Davis–Kahan $`\sin \Theta` theorems) are stated; the operator norm of the directed sine map is
+the directed gap {name}`Submodule.directedProjectionGap` of $`U` and $`V`.
 
-The map `Submodule.sinThetaEmbedding Z U` restricts the directed sine projection to a
-subspace `Z`, so it has source `Z` rather than the ambient space. Its singular values are
-the directed principal sines, including the zero tail.
+The map {forward}`Submodule.sinThetaEmbedding` of $`Z` and $`U` restricts the directed sine
+projection to a subspace $`Z`, so it has source $`Z` rather than the ambient space. Its singular
+values are the directed principal sines, including the zero tail.
 
-The principal cosines are symmetric in `U` and `V`. The principal sines are symmetric only when
-`U` and `V` have the same finite dimension (`Submodule.principalSines_comm`), the main result of
-this file. Without the dimension hypothesis the statement fails: for a line `U` inside a plane
-`V`, all principal sines of `U` and `V` vanish but one principal sine of `V` and `U` is `1`.
+The principal cosines are symmetric in $`U` and $`V`. The principal sines are symmetric only when
+$`U` and $`V` have the same finite dimension ({forward}`Submodule.principalSines_comm`), the main
+result of this file. Without the dimension hypothesis the statement fails: for a line $`U` inside a
+plane $`V`, all principal sines of $`U` and $`V` vanish but one principal sine of $`V` and $`U` is
+$`1`.
 
-When `U` is the range of an isometry `X : F →L[𝕜] E`, for instance the trial map of the
-Rayleigh–Ritz procedure, the angles are read off `X` directly: the *sine embedding* `P_{Vᗮ} X` and
-the *cosine embedding* `P_V X` have as singular values the principal sines and cosines of `U` and
-`V`, and the operator norm of the sine embedding is the directed gap from `U` to `V`.
+When $`U` is the range of an isometry $`X`, a continuous $`\Bbbk`-linear map from $`F` to $`E`, for
+instance the trial map of the Rayleigh–Ritz procedure, the angles are read off $`X` directly: the
+_sine embedding_ $`P_{V^\perp} X` and the _cosine embedding_ $`P_V X` have as singular values the
+principal sines and cosines of $`U` and $`V`, and the operator norm of the sine embedding is the
+directed gap from $`U` to $`V`.
 
 ## Main definitions
 
-* `Submodule.cosThetaMap U V`: the cosine map `P_V P_U`.
-* `Submodule.sinThetaMap U V`: the directed sine map `P_{Vᗮ} P_U`.
-* `Submodule.sinThetaEmbedding Z U`: the projection onto `Uᗮ` restricted to `Z`,
-  viewed as a continuous linear map from `Z` into the ambient space.
-* `Submodule.sinTwoAngleOperator U V`: the double-angle operator `2 P_{Uᗮ} P_V P_U`.
-* `Submodule.principalCosines U V`, `Submodule.principalSines U V`: the singular values of the
-  cosine map and of the directed sine map.
-* `Submodule.principalAngles U V`: the arcsines of the principal sines.
+* {forward}`Submodule.cosThetaMap` of $`U` and $`V`: the cosine map $`P_V P_U`.
+* {forward}`Submodule.sinThetaMap` of $`U` and $`V`: the directed sine map $`P_{V^\perp} P_U`.
+* {forward}`Submodule.sinThetaEmbedding` of $`Z` and $`U`: the projection onto $`U^\perp` restricted
+  to $`Z`, viewed as a continuous linear map from $`Z` into the ambient space.
+* {forward}`Submodule.sinTwoAngleOperator` of $`U` and $`V`: the double-angle operator
+  $`2 P_{U^\perp} P_V P_U`.
+* {forward}`Submodule.principalCosines` of $`U` and $`V`, {forward}`Submodule.principalSines` of
+  $`U` and $`V`: the singular values of the cosine map and of the directed sine map.
+* {forward}`Submodule.principalAngles` of $`U` and $`V`: the arcsines of the principal sines.
 
 ## Main results
 
-* `Submodule.sinThetaEmbedding_apply`, `Submodule.singularValues_sinThetaEmbedding`:
-  the sine embedding acts by projection onto `Uᗮ` and has directed principal sines
-  as its singular values, without an equal-dimension assumption.
-* `Submodule.principalSines_range_eq_singularValues`,
-  `Submodule.principalCosines_range_eq_singularValues`: for an isometry `X`, the principal sines
-  and cosines of `range X` and `V` are the singular values of the sine and cosine embeddings.
-* `Submodule.norm_starProjection_orthogonal_comp`: the operator norm of the sine embedding of an
-  isometry is the directed gap.
-* `Submodule.principalCosines_comm`: the principal cosines are symmetric in `U` and `V`.
-* `Submodule.principalSines_comm`, `Submodule.principalAngles_comm`: for subspaces of the same
-  dimension, the principal sines and the principal angles are symmetric in `U` and `V`.
-* `Submodule.principalSines_eq_zero_iff`, `Submodule.principalAngles_eq_zero_iff`: all principal
-  angles of `U` and `V` vanish exactly when `U ≤ V`; in particular the principal angles of a
-  subspace with itself vanish (`Submodule.principalAngles_self`).
-* `Submodule.principalCosines_eq_zero_iff`: all principal cosines vanish exactly when `U ⟂ V`.
-* `Submodule.sin_principalAngles`: the sine of the `i`-th principal angle is the `i`-th principal
-  sine.
-* `Submodule.principalSines_zero`: the largest principal sine is the directed gap `‖P_{Vᗮ} P_U‖`;
-  hence `Submodule.forall_principalSines_lt_iff`: all principal sines are below `c` exactly when
-  the directed gap is.
-* `Submodule.ncard_ofPred_principalAngles_eq_pi_div_two`: the number of principal angles from `U`
-  to `V` equal to `π/2` is `dim (U ⊓ Vᗮ)`; hence
-  `Submodule.forall_principalAngles_lt_pi_div_two_iff`: all of them are strictly below `π/2`
-  exactly when no nonzero vector of `U` is orthogonal to `V`.
-* `Submodule.directedProjectionGap_lt_one_iff`: the directed gap from `U` to `V` is less than `1`
-  exactly when no nonzero vector of `U` is orthogonal to `V`.
-* `Submodule.forall_principalAngles_lt_iff`: all principal angles are below a threshold
-  `θ ∈ [-π/2, π/2]` exactly when the directed gap is less than `sin θ`; in particular
-  (`Submodule.forall_principalAngles_lt_pi_div_four_iff`) they are below `π/4` exactly when the
-  directed gap is less than `√2/2`.
-* `Submodule.norm_sinTwoAngleOperator_le_one`: the double-angle operator is a contraction, and
-  `Submodule.sinTwoAngleOperator_eq_zero_iff`: it vanishes exactly when `P_U` and `P_V` commute.
+* {forward}`Submodule.sinThetaEmbedding_apply`,
+  {forward}`Submodule.singularValues_sinThetaEmbedding`: the sine embedding acts by projection onto
+  $`U^\perp` and has directed principal sines as its singular values, without an equal-dimension
+  assumption.
+* {forward}`Submodule.principalSines_range_eq_singularValues`,
+  {forward}`Submodule.principalCosines_range_eq_singularValues`: for an isometry $`X`, the principal
+  sines and cosines of $`\operatorname{range}(X)` and $`V` are the singular values of the sine and
+  cosine embeddings.
+* {forward}`Submodule.norm_starProjection_orthogonal_comp`: the operator norm of the sine embedding
+  of an isometry is the directed gap.
+* {forward}`Submodule.principalCosines_comm`: the principal cosines are symmetric in $`U` and $`V`.
+* {forward}`Submodule.principalSines_comm`, {forward}`Submodule.principalAngles_comm`: for subspaces
+  of the same dimension, the principal sines and the principal angles are symmetric in $`U` and
+  $`V`.
+* {forward}`Submodule.principalSines_eq_zero_iff`, {forward}`Submodule.principalAngles_eq_zero_iff`:
+  all principal angles of $`U` and $`V` vanish exactly when $`U \le V`; in particular the principal
+  angles of a subspace with itself vanish ({forward}`Submodule.principalAngles_self`).
+* {forward}`Submodule.principalCosines_eq_zero_iff`: all principal cosines vanish exactly when
+  $`U \perp V`.
+* {forward}`Submodule.sin_principalAngles`: the sine of the $`i`-th principal angle is the $`i`-th
+  principal sine.
+* {forward}`Submodule.principalSines_zero`: the largest principal sine is the directed gap
+  $`\|P_{V^\perp} P_U\|`; hence {forward}`Submodule.forall_principalSines_lt_iff`: all principal
+  sines are below $`c` exactly when the directed gap is.
+* {forward}`Submodule.ncard_ofPred_principalAngles_eq_pi_div_two`: the number of principal angles
+  from $`U` to $`V` equal to $`\pi/2` is $`\dim(U \sqcap V^\perp)`; hence
+  {forward}`Submodule.forall_principalAngles_lt_pi_div_two_iff`: all of them are strictly below
+  $`\pi/2` exactly when no nonzero vector of $`U` is orthogonal to $`V`.
+* {forward}`Submodule.directedProjectionGap_lt_one_iff`: the directed gap from $`U` to $`V` is less
+  than $`1` exactly when no nonzero vector of $`U` is orthogonal to $`V`.
+* {forward}`Submodule.forall_principalAngles_lt_iff`: all principal angles are below a threshold
+  $`\theta \in [-\pi/2, \pi/2]` exactly when the directed gap is less than $`\sin \theta`; in
+  particular ({forward}`Submodule.forall_principalAngles_lt_pi_div_four_iff`) they are below
+  $`\pi/4` exactly when the directed gap is less than $`\sqrt{2}/2`.
+* {forward}`Submodule.norm_sinTwoAngleOperator_le_one`: the double-angle operator is a contraction,
+  and {forward}`Submodule.sinTwoAngleOperator_eq_zero_iff`: it vanishes exactly when $`P_U` and
+  $`P_V` commute.
 
 ## References
 
-* Å. Björck, G. H. Golub, *Numerical methods for computing angles between linear subspaces*,
-  Math. Comp. **27** (1973), 579–594.
-* C. Davis, W. M. Kahan, *The rotation of eigenvectors by a perturbation. III*,
-  SIAM J. Numer. Anal. **7** (1970), 1–46.
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer (1997), §VII.1.
+* Å. Björck, G. H. Golub, _Numerical methods for computing angles between linear subspaces_,
+  Math. Comp. *27* (1973), 579–594.
+* C. Davis, W. M. Kahan, _The rotation of eigenvectors by a perturbation. III_,
+  SIAM J. Numer. Anal. *7* (1970), 1–46.
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer (1997), §VII.1.
 -/
 
 public section
@@ -114,12 +125,12 @@ variable (U V : Submodule 𝕜 E) [U.HasOrthogonalProjection] [V.HasOrthogonalPr
 
 /-! ### The cross-projections -/
 
-/-- The cosine map `P_V P_U` of two subspaces with orthogonal projections. -/
+/-- The cosine map $`P_V P_U` of two subspaces with orthogonal projections. -/
 def cosThetaMap : E →L[𝕜] E :=
   V.starProjection ∘L U.starProjection
 
-/-- The directed sine map `P_{Vᗮ} P_U` of two subspaces with orthogonal projections: it keeps the
-component orthogonal to `V` of the projection of a vector onto `U`. -/
+/-- The directed sine map $`P_{V^\perp} P_U` of two subspaces with orthogonal projections: it keeps
+the component orthogonal to {lean}`V` of the projection of a vector onto {lean}`U`. -/
 def sinThetaMap : E →L[𝕜] E :=
   Vᗮ.starProjection ∘L U.starProjection
 
@@ -139,13 +150,14 @@ theorem sinThetaMap_apply (x : E) :
     U.sinThetaMap V x = Vᗮ.starProjection (U.starProjection x) :=
   (rfl)
 
-/-- The cosine and sine maps split the projection onto `U`: `P_V P_U + P_{Vᗮ} P_U = P_U`. -/
+/-- The cosine and sine maps split the projection onto {lean}`U`:
+$`P_V P_U + P_{V^\perp} P_U = P_U`. -/
 theorem cosThetaMap_add_sinThetaMap :
     U.cosThetaMap V + U.sinThetaMap V = U.starProjection := by
   ext x
   simp
 
-/-- The operator norm of the directed sine map is the directed gap from `U` to `V`. -/
+/-- The operator norm of the directed sine map is the directed gap from {lean}`U` to {lean}`V`. -/
 theorem norm_sinThetaMap : ‖U.sinThetaMap V‖ = U.directedProjectionGap V := by
   rw [sinThetaMap_def, directedProjectionGap_def]
 
@@ -156,12 +168,12 @@ theorem norm_cosThetaMap_le_one : ‖U.cosThetaMap V‖ ≤ 1 :=
 theorem norm_sinThetaMap_le_one : ‖U.sinThetaMap V‖ ≤ 1 :=
   norm_sinThetaMap U V ▸ directedProjectionGap_le_one U V
 
-/-- The cosine map vanishes exactly when `U` and `V` are orthogonal. -/
+/-- The cosine map vanishes exactly when {lean}`U` and {lean}`V` are orthogonal. -/
 @[simp]
 theorem cosThetaMap_eq_zero_iff : U.cosThetaMap V = 0 ↔ U ⟂ V := by
   rw [cosThetaMap_def, starProjection_comp_starProjection_eq_zero_iff, isOrtho_comm]
 
-/-- The directed sine map vanishes exactly when `U ≤ V`. -/
+/-- The directed sine map vanishes exactly when $`U \le V`. -/
 @[simp]
 theorem sinThetaMap_eq_zero_iff : U.sinThetaMap V = 0 ↔ U ≤ V := by
   rw [← norm_eq_zero, norm_sinThetaMap, directedProjectionGap_eq_zero_iff]
@@ -170,7 +182,7 @@ theorem sinThetaMap_eq_zero_iff : U.sinThetaMap V = 0 ↔ U ≤ V := by
 theorem sinThetaMap_self : U.sinThetaMap U = 0 :=
   (sinThetaMap_eq_zero_iff U U).2 le_rfl
 
-/-- The adjoint of the directed sine map `P_{Vᗮ} P_U` is `P_U P_{Vᗮ}`. -/
+/-- The adjoint of the directed sine map $`P_{V^\perp} P_U` is $`P_U P_{V^\perp}`. -/
 theorem adjoint_sinThetaMap [CompleteSpace E] :
     ContinuousLinearMap.adjoint (U.sinThetaMap V) = U.starProjection ∘L Vᗮ.starProjection := by
   rw [sinThetaMap_def, ContinuousLinearMap.adjoint_comp,
@@ -178,9 +190,9 @@ theorem adjoint_sinThetaMap [CompleteSpace E] :
 
 /-! ### The double-angle operator -/
 
-/-- The double-angle operator `2 P_{Uᗮ} P_V P_U` of two subspaces with orthogonal projections: the
-off-diagonal `U → Uᗮ` block of `2 P_V` relative to `E = U ⊕ Uᗮ`. It is the operator in which
-`sin 2Θ` perturbation bounds for spectral subspaces are stated. -/
+/-- The double-angle operator $`2 P_{U^\perp} P_V P_U` of two subspaces with orthogonal projections:
+the off-diagonal {lean}`U → Uᗮ` block of $`2 P_V` relative to $`E = U \oplus U^\perp`. It is the
+operator in which $`\sin 2\Theta` perturbation bounds for spectral subspaces are stated. -/
 def sinTwoAngleOperator : E →L[𝕜] E :=
   (2 : 𝕜) • (Uᗮ.starProjection ∘L V.starProjection ∘L U.starProjection)
 
@@ -195,15 +207,16 @@ theorem sinTwoAngleOperator_apply (x : E) :
       (2 : 𝕜) • Uᗮ.starProjection (V.starProjection (U.starProjection x)) :=
   (rfl)
 
-/-- The double-angle operator is twice the directed sine map from `V` to `U` composed with the
-cosine map from `U` to `V`: `2 P_{Uᗮ} P_V P_U = 2 (P_{Uᗮ} P_V) (P_V P_U)`. -/
+/-- The double-angle operator is twice the directed sine map from {lean}`V` to {lean}`U` composed
+with the cosine map from {lean}`U` to {lean}`V`:
+$`2 P_{U^\perp} P_V P_U = 2 (P_{U^\perp} P_V) (P_V P_U)`. -/
 theorem sinTwoAngleOperator_eq_smul_sinThetaMap_comp_cosThetaMap :
     U.sinTwoAngleOperator V = (2 : 𝕜) • (V.sinThetaMap U ∘L U.cosThetaMap V) := by
   ext x
   simp [starProjection_eq_self_iff.2 (V.starProjection_apply_mem _)]
 
-/-- **The double-angle operator is a contraction**: `‖2 P_{Uᗮ} P_V P_U‖ ≤ 1`, the operator form of
-`sin 2θ ≤ 1`. -/
+/-- *The double-angle operator is a contraction*: $`\|2 P_{U^\perp} P_V P_U\| \le 1`, the operator
+form of $`\sin 2\theta \le 1`. -/
 theorem norm_sinTwoAngleOperator_le_one : ‖U.sinTwoAngleOperator V‖ ≤ 1 := by
   refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun x ↦ ?_
   set u := U.starProjection x
@@ -229,7 +242,7 @@ theorem norm_sinTwoAngleOperator_le_one : ‖U.sinTwoAngleOperator V‖ ≤ 1 :=
   rw [sinTwoAngleOperator_apply, norm_smul, RCLike.norm_ofNat, one_mul]
   exact h2.trans hu
 
-/-- The double-angle operator vanishes when `U ≤ V`. -/
+/-- The double-angle operator vanishes when $`U \le V`. -/
 theorem sinTwoAngleOperator_eq_zero_of_le (h : U ≤ V) : U.sinTwoAngleOperator V = 0 := by
   have hVU : V.starProjection ∘L U.starProjection = U.starProjection := by
     ext x
@@ -237,7 +250,7 @@ theorem sinTwoAngleOperator_eq_zero_of_le (h : U ≤ V) : U.sinTwoAngleOperator 
   rw [sinTwoAngleOperator_def, hVU,
     (isOrtho_orthogonal_left U).starProjection_comp_starProjection, smul_zero]
 
-/-- The double-angle operator vanishes when `U` and `V` are orthogonal. -/
+/-- The double-angle operator vanishes when {lean}`U` and {lean}`V` are orthogonal. -/
 theorem sinTwoAngleOperator_eq_zero_of_isOrtho (h : U ⟂ V) : U.sinTwoAngleOperator V = 0 := by
   rw [sinTwoAngleOperator_eq_smul_sinThetaMap_comp_cosThetaMap,
     (cosThetaMap_eq_zero_iff U V).2 h, ContinuousLinearMap.comp_zero, smul_zero]
@@ -246,8 +259,8 @@ theorem sinTwoAngleOperator_eq_zero_of_isOrtho (h : U ⟂ V) : U.sinTwoAngleOper
 theorem sinTwoAngleOperator_self : U.sinTwoAngleOperator U = 0 :=
   sinTwoAngleOperator_eq_zero_of_le U U le_rfl
 
-/-- The double-angle operator vanishes exactly when the orthogonal projections onto `U` and `V`
-commute. -/
+/-- The double-angle operator vanishes exactly when the orthogonal projections onto {lean}`U` and
+{lean}`V` commute. -/
 @[simp]
 theorem sinTwoAngleOperator_eq_zero_iff :
     U.sinTwoAngleOperator V = 0 ↔ Commute U.starProjection V.starProjection := by
@@ -288,24 +301,24 @@ open scoped InnerProductSpace
 section FiniteDimensional
 
 /-! In a finite-dimensional space every submodule has an orthogonal projection
-(`Submodule.HasOrthogonalProjection.ofCompleteSpace`), so the principal cosines, sines and angles
-take their two subspaces without that hypothesis. -/
+({name}`Submodule.HasOrthogonalProjection.ofCompleteSpace`), so the principal cosines, sines and
+angles take their two subspaces without that hypothesis. -/
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [FiniteDimensional 𝕜 E] (U V : Submodule 𝕜 E)
 
-/-- The principal cosines of `U` and `V`: the singular values of the cosine map `P_V P_U`, in
-nonincreasing order and padded with zeros. -/
+/-- The principal cosines of {lean}`U` and {lean}`V`: the singular values of the cosine map
+$`P_V P_U`, in nonincreasing order and padded with zeros. -/
 def principalCosines : ℕ →₀ ℝ :=
   (U.cosThetaMap V : E →ₗ[𝕜] E).singularValues
 
-/-- The principal sines of `U` and `V`: the singular values of the directed sine map
-`P_{Vᗮ} P_U`, in nonincreasing order and padded with zeros. -/
+/-- The principal sines of {lean}`U` and {lean}`V`: the singular values of the directed sine map
+$`P_{V^\perp} P_U`, in nonincreasing order and padded with zeros. -/
 def principalSines : ℕ →₀ ℝ :=
   (U.sinThetaMap V : E →ₗ[𝕜] E).singularValues
 
-/-- The principal angles of `U` and `V`: the arcsines of the principal sines. They lie in
-`[0, π/2]` and are listed in nonincreasing order. -/
+/-- The principal angles of {lean}`U` and {lean}`V`: the arcsines of the principal sines. They lie
+in $`[0, \pi/2]` and are listed in nonincreasing order. -/
 def principalAngles : ℕ →₀ ℝ :=
   (U.principalSines V).mapRange Real.arcsin Real.arcsin_zero
 
@@ -355,54 +368,56 @@ theorem principalAngles_nonneg (i : ℕ) : 0 ≤ U.principalAngles V i := by
 theorem principalAngles_le_pi_div_two (i : ℕ) : U.principalAngles V i ≤ Real.pi / 2 := by
   simpa only [principalAngles_apply] using Real.arcsin_le_pi_div_two _
 
-/-- The sine of the `i`-th principal angle is the `i`-th principal sine. -/
+/-- The sine of the {lean}`i`-th principal angle is the {lean}`i`-th principal sine. -/
 @[simp]
 theorem sin_principalAngles (i : ℕ) : Real.sin (U.principalAngles V i) = U.principalSines V i := by
   rw [principalAngles_apply, Real.sin_arcsin (by linarith [principalSines_nonneg U V i])
     (principalSines_le_one U V i)]
 
-/-- The largest principal sine from `U` to `V` is the directed gap `‖P_{Vᗮ} P_U‖`. -/
+/-- The largest principal sine from {lean}`U` to {lean}`V` is the directed gap
+$`\|P_{V^\perp} P_U\|`. -/
 theorem principalSines_zero : U.principalSines V 0 = U.directedProjectionGap V := by
   rw [principalSines_def, ← ContinuousLinearMap.singularValue_eq_linearMap_singularValues,
     ContinuousLinearMap.singularValue_zero, coe_nnNorm, norm_sinThetaMap]
 
-/-- All principal sines from `U` to `V` are below `c` exactly when the largest one, the directed
-gap `‖P_{Vᗮ} P_U‖`, is. -/
+/-- All principal sines from {lean}`U` to {lean}`V` are below {lean}`c` exactly when the largest
+one, the directed gap $`\|P_{V^\perp} P_U\|`, is. -/
 theorem forall_principalSines_lt_iff {c : ℝ} :
     (∀ i, U.principalSines V i < c) ↔ U.directedProjectionGap V < c := by
   rw [← principalSines_zero]
   exact ⟨fun h ↦ h 0, fun h i ↦ (principalSines_antitone U V (Nat.zero_le i)).trans_lt h⟩
 
-/-- There are at most `dim U` nonzero principal cosines. -/
+/-- There are at most $`\dim U` nonzero principal cosines. -/
 theorem principalCosines_of_finrank_le {i : ℕ} (hi : finrank 𝕜 U ≤ i) :
     U.principalCosines V i = 0 := by
   rw [principalCosines_def, LinearMap.singularValues_eq_zero_iff_le_finrank_range]
   exact (finrank_range_comp_starProjection_le U _).trans hi
 
-/-- There are at most `dim U` nonzero principal sines. -/
+/-- There are at most $`\dim U` nonzero principal sines. -/
 theorem principalSines_of_finrank_le {i : ℕ} (hi : finrank 𝕜 U ≤ i) :
     U.principalSines V i = 0 := by
   rw [principalSines_def, LinearMap.singularValues_eq_zero_iff_le_finrank_range]
   exact (finrank_range_comp_starProjection_le U _).trans hi
 
-/-- There are at most `dim U` nonzero principal angles. -/
+/-- There are at most $`\dim U` nonzero principal angles. -/
 theorem principalAngles_of_finrank_le {i : ℕ} (hi : finrank 𝕜 U ≤ i) :
     U.principalAngles V i = 0 := by
   rw [principalAngles_apply, principalSines_of_finrank_le U V hi, Real.arcsin_zero]
 
-/-- The principal cosines of `U` and `V` all vanish exactly when `U` and `V` are orthogonal. -/
+/-- The principal cosines of {lean}`U` and {lean}`V` all vanish exactly when {lean}`U` and {lean}`V`
+are orthogonal. -/
 @[simp]
 theorem principalCosines_eq_zero_iff : U.principalCosines V = 0 ↔ U ⟂ V := by
   rw [principalCosines_def, LinearMap.singularValues_eq_zero_iff,
     ← ContinuousLinearMap.toLinearMap_zero, ContinuousLinearMap.coe_inj, cosThetaMap_eq_zero_iff]
 
-/-- The principal sines of `U` and `V` all vanish exactly when `U ≤ V`. -/
+/-- The principal sines of {lean}`U` and {lean}`V` all vanish exactly when $`U \le V`. -/
 @[simp]
 theorem principalSines_eq_zero_iff : U.principalSines V = 0 ↔ U ≤ V := by
   rw [principalSines_def, LinearMap.singularValues_eq_zero_iff,
     ← ContinuousLinearMap.toLinearMap_zero, ContinuousLinearMap.coe_inj, sinThetaMap_eq_zero_iff]
 
-/-- The principal angles of `U` and `V` all vanish exactly when `U ≤ V`. -/
+/-- The principal angles of {lean}`U` and {lean}`V` all vanish exactly when $`U \le V`. -/
 @[simp]
 theorem principalAngles_eq_zero_iff : U.principalAngles V = 0 ↔ U ≤ V := by
   simp only [← principalSines_eq_zero_iff, Finsupp.ext_iff, principalAngles_apply,
@@ -426,7 +441,7 @@ theorem principalCosines_comm : U.principalCosines V = V.principalCosines U := b
 
 /-! ### Symmetry of the principal sines -/
 
-/-- The Gram operator of the directed sine map is `P_U P_{Vᗮ} P_U = P_U - P_U P_V P_U`. -/
+/-- The Gram operator of the directed sine map is $`P_U P_{V^\perp} P_U = P_U - P_U P_V P_U`. -/
 private theorem adjoint_comp_sinThetaMap_apply (x : E) :
     (LinearMap.adjoint (U.sinThetaMap V : E →ₗ[𝕜] E) ∘ₗ (U.sinThetaMap V : E →ₗ[𝕜] E)) x =
       U.starProjection x - U.starProjection (V.starProjection (U.starProjection x)) := by
@@ -437,8 +452,8 @@ private theorem adjoint_comp_sinThetaMap_apply (x : E) :
     starProjection_eq_self_iff.2 (K.starProjection_apply_mem y)
   simp [map_sub, hP]
 
-/-- For `t ≠ 0`, the `t`-eigenvectors of the Gram operator `P_U P_{Vᗮ} P_U` of the directed sine
-map are the vectors `x ∈ U` with `P_U P_V x = (1 - t) x`. -/
+/-- For $`t \ne 0`, the {lean}`t`-eigenvectors of the Gram operator $`P_U P_{V^\perp} P_U` of the
+directed sine map are the vectors $`x \in U` with $`P_U P_V x = (1 - t) x`. -/
 private theorem mem_eigenspace_sinThetaMap_iff {t : 𝕜} (ht : t ≠ 0) (x : E) :
     x ∈ eigenspace (LinearMap.adjoint (U.sinThetaMap V : E →ₗ[𝕜] E) ∘ₗ
         (U.sinThetaMap V : E →ₗ[𝕜] E)) t ↔
@@ -458,8 +473,8 @@ private theorem mem_eigenspace_sinThetaMap_iff {t : 𝕜} (ht : t ≠ 0) (x : E)
   · rintro ⟨hx, h⟩
     rw [starProjection_eq_self_iff.2 hx, h, sub_smul, one_smul, sub_sub_cancel]
 
-/-- Away from `0` and `1`, the `t`-eigenspace of the Gram operator `P_U P_{Vᗮ} P_U` of the directed
-sine map is the `(1 - t)`-eigenspace of `P_U P_V`. -/
+/-- Away from $`0` and $`1`, the {lean}`t`-eigenspace of the Gram operator $`P_U P_{V^\perp} P_U` of
+the directed sine map is the $`(1 - t)`-eigenspace of $`P_U P_V`. -/
 private theorem eigenspace_sinThetaMap_of_ne {t : 𝕜} (ht₀ : t ≠ 0) (ht₁ : t ≠ 1) :
     eigenspace (LinearMap.adjoint (U.sinThetaMap V : E →ₗ[𝕜] E) ∘ₗ
         (U.sinThetaMap V : E →ₗ[𝕜] E)) t =
@@ -472,8 +487,8 @@ private theorem eigenspace_sinThetaMap_of_ne {t : 𝕜} (ht₀ : t ≠ 0) (ht₁
   rw [← inv_smul_smul₀ (sub_ne_zero.2 ht₁.symm) x, ← h]
   exact U.smul_mem _ (U.starProjection_apply_mem _)
 
-/-- The `1`-eigenspace of the Gram operator `P_U P_{Vᗮ} P_U` of the directed sine map is
-`U ⊓ Vᗮ`. -/
+/-- The $`1`-eigenspace of the Gram operator $`P_U P_{V^\perp} P_U` of the directed sine map is
+{lean}`U ⊓ Vᗮ`. -/
 private theorem eigenspace_sinThetaMap_one :
     eigenspace (LinearMap.adjoint (U.sinThetaMap V : E →ₗ[𝕜] E) ∘ₗ
         (U.sinThetaMap V : E →ₗ[𝕜] E)) 1 = U ⊓ Vᗮ := by
@@ -487,8 +502,8 @@ private theorem eigenspace_sinThetaMap_one :
   simpa only [Submodule.mem_inf, and_iff_left hx, LinearMap.mem_ker, ContinuousLinearMap.coe_coe,
     _root_.mul_apply_eq_comp, starProjection_eq_self_iff.mpr hx] using SetLike.ext_iff.mp hker x
 
-/-- **Equal-rank symmetry of the principal sines.** For subspaces of the same dimension, the
-principal sines of `U` and `V` are those of `V` and `U`. -/
+/-- *Equal-rank symmetry of the principal sines.* For subspaces of the same dimension, the
+principal sines of {lean}`U` and {lean}`V` are those of {lean}`V` and {lean}`U`. -/
 theorem principalSines_comm (h : finrank 𝕜 U = finrank 𝕜 V) :
     U.principalSines V = V.principalSines U := by
   -- The `t`-eigenvectors of the Gram operator `P_U P_{Vᗮ} P_U` of the sine map are, for
@@ -506,16 +521,17 @@ theorem principalSines_comm (h : finrank 𝕜 U = finrank 𝕜 V) :
   · rw [eigenspace_sinThetaMap_of_ne U V ht₀ ht₁, eigenspace_sinThetaMap_of_ne V U ht₀ ht₁]
     exact finrank_eigenspace_comp_comm _ _ (sub_ne_zero.2 (Ne.symm ht₁)).isUnit
 
-/-- **Equal-rank symmetry of the principal angles.** For subspaces of the same dimension, the
-principal angles of `U` and `V` are those of `V` and `U`. -/
+/-- *Equal-rank symmetry of the principal angles.* For subspaces of the same dimension, the
+principal angles of {lean}`U` and {lean}`V` are those of {lean}`V` and {lean}`U`. -/
 theorem principalAngles_comm (h : finrank 𝕜 U = finrank 𝕜 V) :
     U.principalAngles V = V.principalAngles U := by
   rw [principalAngles, principalAngles, principalSines_comm U V h]
 
 /-! ### Right principal angles -/
 
-/-- **Counting right principal angles.** The number of principal angles from `U` to `V` equal to
-`π/2` is the dimension of `U ⊓ Vᗮ`, the subspace of vectors of `U` orthogonal to `V`. -/
+/-- *Counting right principal angles.* The number of principal angles from {lean}`U` to {lean}`V`
+equal to $`\pi/2` is the dimension of {lean}`U ⊓ Vᗮ`, the subspace of vectors of {lean}`U`
+orthogonal to {lean}`V`. -/
 theorem ncard_ofPred_principalAngles_eq_pi_div_two :
     {i | U.principalAngles V i = Real.pi / 2}.ncard = finrank 𝕜 ↥(U ⊓ Vᗮ) := by
   have hset : {i | U.principalAngles V i = Real.pi / 2} = {i | U.principalSines V i = 1} := by
@@ -525,8 +541,8 @@ theorem ncard_ofPred_principalAngles_eq_pi_div_two :
   rw [hset, principalSines_def, LinearMap.ncard_ofPred_singularValues_eq _ one_pos, one_pow,
     RCLike.ofReal_one, eigenspace_sinThetaMap_one]
 
-/-- All principal angles from `U` to `V` are strictly below `π/2` exactly when no nonzero vector
-of `U` is orthogonal to `V`. -/
+/-- All principal angles from {lean}`U` to {lean}`V` are strictly below $`\pi/2` exactly when no
+nonzero vector of {lean}`U` is orthogonal to {lean}`V`. -/
 theorem forall_principalAngles_lt_pi_div_two_iff :
     (∀ i, U.principalAngles V i < Real.pi / 2) ↔ Disjoint U Vᗮ := by
   have hfin : {i | U.principalAngles V i = Real.pi / 2}.Finite :=
@@ -537,9 +553,9 @@ theorem forall_principalAngles_lt_pi_div_two_iff :
     Set.ncard_eq_zero hfin, Set.eq_empty_iff_forall_notMem]
   exact forall_congr' fun i ↦ (principalAngles_le_pi_div_two U V i).lt_iff_ne
 
-/-- For a threshold `θ ∈ [-π/2, π/2]`, all principal angles from `U` to `V` are strictly below
-`θ` exactly when the directed gap `‖P_{Vᗮ} P_U‖`, the largest principal sine, is less than
-`sin θ`. -/
+/-- For a threshold $`\theta \in [-\pi/2, \pi/2]`, all principal angles from {lean}`U` to {lean}`V`
+are strictly below {lean}`θ` exactly when the directed gap $`\|P_{V^\perp} P_U\|`, the largest
+principal sine, is less than $`\sin \theta`. -/
 theorem forall_principalAngles_lt_iff {θ : ℝ} (hθ : θ ∈ Set.Icc (-(Real.pi / 2)) (Real.pi / 2)) :
     (∀ i, U.principalAngles V i < θ) ↔ U.directedProjectionGap V < Real.sin θ := by
   have hs (i : ℕ) : U.principalSines V i ∈ Set.Icc (-1 : ℝ) 1 :=
@@ -547,20 +563,20 @@ theorem forall_principalAngles_lt_iff {θ : ℝ} (hθ : θ ∈ Set.Icc (-(Real.p
   simp only [principalAngles_apply, Real.arcsin_lt_iff_lt_sin (hs _) hθ]
   exact forall_principalSines_lt_iff U V
 
-/-- All principal angles from `U` to `V` are strictly below `π/2` exactly when the directed gap
-`‖P_{Vᗮ} P_U‖`, the largest principal sine, is less than `1`. -/
+/-- All principal angles from {lean}`U` to {lean}`V` are strictly below $`\pi/2` exactly when the
+directed gap $`\|P_{V^\perp} P_U\|`, the largest principal sine, is less than $`1`. -/
 theorem forall_principalAngles_lt_pi_div_two_iff_directedProjectionGap_lt_one :
     (∀ i, U.principalAngles V i < Real.pi / 2) ↔ U.directedProjectionGap V < 1 := by
   rw [forall_principalAngles_lt_iff U V ⟨by linarith [Real.pi_pos], le_rfl⟩, Real.sin_pi_div_two]
 
-/-- In finite dimension, the directed gap `‖P_{Vᗮ} P_U‖` from `U` to `V` is less than `1` exactly
-when no nonzero vector of `U` is orthogonal to `V`. -/
+/-- In finite dimension, the directed gap $`\|P_{V^\perp} P_U\|` from {lean}`U` to {lean}`V` is less
+than $`1` exactly when no nonzero vector of {lean}`U` is orthogonal to {lean}`V`. -/
 theorem directedProjectionGap_lt_one_iff : U.directedProjectionGap V < 1 ↔ Disjoint U Vᗮ := by
   rw [← forall_principalAngles_lt_pi_div_two_iff_directedProjectionGap_lt_one,
     forall_principalAngles_lt_pi_div_two_iff]
 
-/-- All principal angles from `U` to `V` are strictly below `π/4` exactly when the directed gap
-`‖P_{Vᗮ} P_U‖` is less than `√2/2`. -/
+/-- All principal angles from {lean}`U` to {lean}`V` are strictly below $`\pi/4` exactly when the
+directed gap $`\|P_{V^\perp} P_U\|` is less than $`\sqrt{2}/2`. -/
 theorem forall_principalAngles_lt_pi_div_four_iff :
     (∀ i, U.principalAngles V i < Real.pi / 4) ↔ U.directedProjectionGap V < √2 / 2 := by
   rw [forall_principalAngles_lt_iff U V ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩,
@@ -584,8 +600,8 @@ open ContinuousLinearMap
 
 variable (V : Submodule 𝕜 E) [V.HasOrthogonalProjection]
 
-/-- The operator norm of the sine embedding `P_{Vᗮ} X` of an isometry `X` is the directed gap
-from `range X` to `V`. -/
+/-- The operator norm of the sine embedding $`P_{V^\perp} X` of an isometry {lean}`X` is the
+directed gap from $`\operatorname{range}(X)` to {lean}`V`. -/
 theorem norm_starProjection_orthogonal_comp (hX : Isometry X) [X.range.HasOrthogonalProjection] :
     ‖Vᗮ.starProjection ∘L X‖ = X.range.directedProjectionGap V := by
   have hXn : ‖X‖ ≤ 1 := X.opNorm_le_bound zero_le_one fun x ↦ by
@@ -625,15 +641,15 @@ open ContinuousLinearMap
 
 variable (V : Submodule 𝕜 E)
 
-/-- The principal cosines of the range of an isometry `X` and of `V` are the singular values of
-the cosine embedding `P_V X`. -/
+/-- The principal cosines of the range of an isometry {lean}`X` and of {lean}`V` are the singular
+values of the cosine embedding $`P_V X`. -/
 theorem principalCosines_range_eq_singularValues (hX : Isometry X) :
     X.range.principalCosines V =
       ((V.starProjection ∘L X : F →L[𝕜] E) : F →ₗ[𝕜] E).singularValues := by
   rw [principalCosines_def, cosThetaMap_def, singularValues_comp_starProjection_range hX]
 
-/-- The principal sines of the range of an isometry `X` and of `V` are the singular values of the
-sine embedding `P_{Vᗮ} X`. -/
+/-- The principal sines of the range of an isometry {lean}`X` and of {lean}`V` are the singular
+values of the sine embedding $`P_{V^\perp} X`. -/
 theorem principalSines_range_eq_singularValues (hX : Isometry X) :
     X.range.principalSines V =
       ((Vᗮ.starProjection ∘L X : F →L[𝕜] E) : F →ₗ[𝕜] E).singularValues := by
@@ -650,17 +666,17 @@ namespace Submodule
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   (Z U : Submodule 𝕜 E) [U.HasOrthogonalProjection]
 
-/-- The directed sine embedding from `Z` to `U`: orthogonally project `Z` onto `Uᗮ`,
-viewed as a map into the ambient space. -/
+/-- The directed sine embedding from {lean}`Z` to {lean}`U`: orthogonally project {lean}`Z` onto
+{lean}`Uᗮ`, viewed as a map into the ambient space. -/
 def sinThetaEmbedding : Z →L[𝕜] E :=
   Uᗮ.starProjection ∘L Z.subtypeL
 
-/-- The directed sine embedding is orthogonal projection onto `Uᗮ`
-composed with the inclusion of `Z` into `E`. -/
+/-- The directed sine embedding is orthogonal projection onto {lean}`Uᗮ`
+composed with the inclusion of {lean}`Z` into {lean}`E`. -/
 theorem sinThetaEmbedding_def :
     Z.sinThetaEmbedding U = Uᗮ.starProjection ∘L Z.subtypeL := (rfl)
 
-/-- The directed sine embedding acts by projection onto `Uᗮ`. -/
+/-- The directed sine embedding acts by projection onto {lean}`Uᗮ`. -/
 @[simp]
 theorem sinThetaEmbedding_apply (x : Z) :
     Z.sinThetaEmbedding U x = Uᗮ.starProjection (x : E) := by
@@ -676,7 +692,7 @@ variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpac
   [FiniteDimensional 𝕜 E] (Z U : Submodule 𝕜 E)
 
 /-- The singular values of the directed sine embedding are the principal sines
-from `Z` to `U`, including the zero tail. No equality of subspace ranks is required. -/
+from {lean}`Z` to {lean}`U`, including the zero tail. No equality of subspace ranks is required. -/
 theorem singularValues_sinThetaEmbedding :
     (Z.sinThetaEmbedding U : Z →ₗ[𝕜] E).singularValues = Z.principalSines U := by
   simpa only [sinThetaEmbedding, toLinearMap_subtypeL, range_subtype] using
@@ -698,7 +714,7 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
 by the same singular relation, including at a zero singular value.
 
 Adapted from the Kitware DKPS formalization,
-`DavisKahan/FiniteDimensional/TanTheta/RitzResidual.lean` (Jon Crall and GPT 5.6 High;
+the file DavisKahan/FiniteDimensional/TanTheta/RitzResidual.lean (Jon Crall and GPT 5.6 High;
 Apache-2.0). -/
 theorem adjoint_apply_leftSingularVector_starProjection_orthogonal_comp
     (U : Submodule 𝕜 E) (X : F →ₗ[𝕜] E) {i : Fin (finrank 𝕜 F)} :
@@ -729,8 +745,8 @@ theorem adjoint_apply_leftSingularVector_starProjection_orthogonal_comp
     _ = ⟪((S.singularValues i : ℝ) : 𝕜) •
           LinearMap.rightSingularBasis S i, z⟫_𝕜 := by rw [hSadj]
 
-/-- Each Ritz vector `X vᵢ` is orthogonal to the unnormalized residual direction
-`y_j - σ_j • X v_j`. -/
+/-- Each Ritz vector $`X v_i` is orthogonal to the unnormalized residual direction
+$`y_j - \sigma_j \cdot X v_j`. -/
 @[simp] theorem inner_map_sub_leftSingularVector_eq_zero
     (U : Submodule 𝕜 E) [U.HasOrthogonalProjection] (X : F →ₗᵢ[𝕜] E)
     (i j : Fin (finrank 𝕜 F)) :
@@ -750,8 +766,8 @@ theorem adjoint_apply_leftSingularVector_starProjection_orthogonal_comp
   rw [inner_sub_right, inner_smul_right, hXX, ← LinearMap.adjoint_inner_right, hadj,
     inner_smul_right, sub_self]
 
-/-- For nonzero sines, the unnormalized residual directions `yᵢ - σᵢ • X vᵢ` are pairwise
-orthogonal, with squared norm `1 - σᵢ²`. -/
+/-- For nonzero sines, the unnormalized residual directions $`y_i - \sigma_i \cdot X v_i` are
+pairwise orthogonal, with squared norm $`1 - \sigma_i^2`. -/
 theorem inner_sub_leftSingularVector_eq_ite
     (U : Submodule 𝕜 E) [U.HasOrthogonalProjection] (X : F →ₗᵢ[𝕜] E)
     {i j : Fin (finrank 𝕜 F)}

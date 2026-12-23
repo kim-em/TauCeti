@@ -18,97 +18,106 @@ import Mathlib.Topology.MetricSpace.HausdorffDimension
 import TauCeti.Analysis.Normed.Operator.LinearIsometryEquiv.Determinant
 import TauCeti.Analysis.InnerProductSpace.Projection.Basic
 import TauCeti.Analysis.InnerProductSpace.OrthogonalSpanSingleton
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reflections in inner product spaces
 
-For a submodule `K` admitting an orthogonal projection, `Submodule.coe_reflection` expresses the
-reflection across `K`, as a bounded operator, as `2 P_K - 1`, and a linear isometry fixing `K`
-pointwise commutes with that reflection (`Submodule.reflection_apply_of_eqOn`).
-Reflecting either of two points gives the same distance (`Submodule.norm_sub_reflection`).
+For a submodule $`K` admitting an orthogonal projection, {forward}`Submodule.coe_reflection`
+expresses the reflection across $`K`, as a bounded operator, as $`2 P_K - 1`, and a linear isometry
+fixing $`K` pointwise commutes with that reflection ({forward}`Submodule.reflection_apply_of_eqOn`).
+Reflecting either of two points gives the same distance ({forward}`Submodule.norm_sub_reflection`).
 Equal-norm vectors are related by a linear isometry
-(`TauCeti.exists_linearIsometryEquiv_apply_eq_of_norm_eq`), and when they share the same inner
-product against a fixed vector the isometry can be chosen to fix that vector
-(`TauCeti.exists_linearIsometryEquiv_apply_eq_self_and_apply_eq`).
-This fixed-vector isometry theorem is adapted from Giada Franz's local formalization and builds on
-`Submodule.reflection_sub_of_inner_comm` and `Submodule.orthogonalDecomposition`. Two vectors of
-the same norm with a real inner product are exchanged by the reflection in the hyperplane
-orthogonal to their difference (`Submodule.reflection_sub_of_inner_comm`). In Euclidean
-space, the reflection in the axis spanned by a basis vector `eᵢ` keeps the `i`-th coordinate and
-negates the others (`EuclideanSpace.reflection_singleton_single_apply`), and the reflection in the
-hyperplane orthogonal to `eᵢ` negates the `i`-th coordinate and keeps the others
-(`EuclideanSpace.reflection_orthogonal_singleton_single_apply`).
+({forward}`TauCeti.exists_linearIsometryEquiv_apply_eq_of_norm_eq`), and when they share the same
+inner product against a fixed vector the isometry can be chosen to fix that vector
+({forward}`TauCeti.exists_linearIsometryEquiv_apply_eq_self_and_apply_eq`). This fixed-vector
+isometry theorem is adapted from Giada Franz's local formalization and builds on
+{forward}`Submodule.reflection_sub_of_inner_comm` and {name}`Submodule.orthogonalDecomposition`. Two
+vectors of the same norm with a real inner product are exchanged by the reflection in the hyperplane
+orthogonal to their difference ({forward}`Submodule.reflection_sub_of_inner_comm`). In Euclidean
+space, the reflection in the axis spanned by a basis vector $`e_i` keeps the $`i`-th coordinate and
+negates the others ({forward}`EuclideanSpace.reflection_singleton_single_apply`), and the reflection
+in the hyperplane orthogonal to $`e_i` negates the $`i`-th coordinate and keeps the others
+({forward}`EuclideanSpace.reflection_orthogonal_singleton_single_apply`).
 
-Reflecting `x` across `K` changes its squared distance to `y` by `4 re ⟪P x, y⟫`, where `P` is the
-orthogonal projection onto `Kᗮ` (`Submodule.norm_reflection_sub_sq`). A real linear map preserving
-the inner product whose fixed vectors form a hyperplane admitting an orthogonal projection (for
-instance in finite dimension) is the reflection in that hyperplane
-(`LinearMap.reflection_fixedSubmodule_apply`).
+Reflecting $`x` across $`K` changes its squared distance to $`y` by
+$`4 \operatorname{re} \langle P(x), y\rangle`, where $`P` is the orthogonal projection onto
+$`K^\perp` ({forward}`Submodule.norm_reflection_sub_sq`). A real linear map preserving the inner
+product whose fixed vectors form a hyperplane admitting an orthogonal projection (for instance in
+finite dimension) is the reflection in that hyperplane
+({forward}`LinearMap.reflection_fixedSubmodule_apply`).
 
 The remaining lemmas describe reflection across the hyperplane perpendicular to a vector; the
 half-space comparisons among them need a real inner product space. They supply the reflection
 identities used by the half-space Green kernel, and the splitting of the squared distance from a
 point of the hyperplane into the squared distance to the foot of a point and its squared height
-(`TauCeti.norm_sub_sq_eq_of_inner_eq_zero`). For a
-linear isometry `ι : ℂ → F`, the reflection in the hyperplane perpendicular to `ι i` is complex
-conjugation on the plane `ι ℂ` (`LinearIsometry.reflection_orthogonal_singleton_map_I`).
+({forward}`TauCeti.norm_sub_sq_eq_of_inner_eq_zero`). For a linear isometry
+$`\iota : \mathbb{C} \to F`, the reflection in the hyperplane perpendicular to $`\iota i` is complex
+conjugation on the plane $`\iota \mathbb{C}`
+({forward}`LinearIsometry.reflection_orthogonal_singleton_map_I`).
 
-In dimension at least two, every vector `v` is sent to `-v` by a linear isometry of determinant
-`1` (`TauCeti.exists_det_eq_one_apply_eq_neg`). For nonzero `v`, this is the composition of the
-reflections in the hyperplanes orthogonal to `v` and to a nonzero vector orthogonal to `v`.
-The second reflection alone is a linear isometry of determinant `-1` fixing `v`
-(`TauCeti.exists_det_eq_neg_one_apply_eq_self`).
-In every nonzero finite dimension, the reflection in the hyperplane orthogonal to a nonzero vector
-is a linear isometry of determinant `-1` (`TauCeti.exists_det_eq_neg_one`), so, over `ℝ`, of
-negative determinant as a continuous linear map (`TauCeti.exists_det_neg`).
+In dimension at least two, every vector $`v` is sent to $`-v` by a linear isometry of determinant
+$`1` ({forward}`TauCeti.exists_det_eq_one_apply_eq_neg`). For nonzero $`v`, this is the composition
+of the reflections in the hyperplanes orthogonal to $`v` and to a nonzero vector orthogonal to $`v`.
+The second reflection alone is a linear isometry of determinant $`-1` fixing $`v`
+({forward}`TauCeti.exists_det_eq_neg_one_apply_eq_self`). In every nonzero finite dimension, the
+reflection in the hyperplane orthogonal to a nonzero vector is a linear isometry of determinant
+$`-1` ({forward}`TauCeti.exists_det_eq_neg_one`), so, over $`\mathbb{R}`, of negative determinant as
+a continuous linear map ({forward}`TauCeti.exists_det_neg`).
 
-`LinearIsometry.exists_contDiff_path_reflection_orthogonal_range` gives a smooth path from the
-identity to a half-turn in any distinguished complex plane, by composing two hyperplane
+{forward}`LinearIsometry.exists_contDiff_path_reflection_orthogonal_range` gives a smooth path from
+the identity to a half-turn in any distinguished complex plane, by composing two hyperplane
 reflections. It supplies the sphere motion which interchanges the two halves of a connected sum.
 
-In the same way, two unit vectors `a` and `b` with `a ≠ -b` are joined by a rotation in the plane
-they span: reflecting in the hyperplane orthogonal to `a` and then in the one orthogonal to `a + b`
-(`TauCeti.pairRotation`) sends `a` to `b` and fixes every vector orthogonal to both. Away from
-`b = -a` this rotation depends continuously on `b` (`ContinuousOn.pairRotation_apply`), so it
-moves a fixed point of a sphere continuously to every point of the complement of its antipode, as
-local trivializations of bundles of frames over the sphere need. Moving the second normal from `a`
-to `a + b` connects this rotation to the identity by an analytic path of linear isometries
-(`TauCeti.exists_contDiff_path_apply_eq`).
+In the same way, two unit vectors $`a` and $`b` with $`a \ne -b` are joined by a rotation in the
+plane they span: reflecting in the hyperplane orthogonal to $`a` and then in the one orthogonal to
+$`a + b` ({forward}`TauCeti.pairRotation`) sends $`a` to $`b` and fixes every vector orthogonal to
+both. Away from $`b = -a` this rotation depends continuously on $`b`
+({forward}`ContinuousOn.pairRotation_apply`), so it moves a fixed point of a sphere continuously to
+every point of the complement of its antipode, as local trivializations of bundles of frames over
+the sphere need. Moving the second normal from $`a` to $`a + b` connects this rotation to the
+identity by an analytic path of linear isometries
+({forward}`TauCeti.exists_contDiff_path_apply_eq`).
 
-In every dimension other than one, linear isometries of determinant `1` act transitively on each
-sphere (`TauCeti.exists_det_eq_one_apply_eq`). In finite dimension at least two, the rotation
-carrying `x` to `y` has determinant `1` when `y ≠ -x`, and `-x` is reached by
-`TauCeti.exists_det_eq_one_apply_eq_neg`. In dimension
-zero, which includes infinite dimension, every determinant is `1`, so the reflection in the
-hyperplane orthogonal to `x - y` alone sends `x` to `y`.
+In every dimension other than one, linear isometries of determinant $`1` act transitively on each
+sphere ({forward}`TauCeti.exists_det_eq_one_apply_eq`). In finite dimension at least two, the
+rotation carrying $`x` to $`y` has determinant $`1` when $`y \ne -x`, and $`-x` is reached by
+{forward}`TauCeti.exists_det_eq_one_apply_eq_neg`. In dimension zero, which includes infinite
+dimension, every determinant is $`1`, so the reflection in the hyperplane orthogonal to $`x - y`
+alone sends $`x` to $`y`.
 
-Composing four such reflections rotates a whole `C^k` path `u` of unit vectors orthogonal to a
-vector `v` back to its value `u s₀`, by a `C^k` family of linear isometries fixing `v`, as soon as
-the orthogonal complement of `v` has dimension at least three
-(`TauCeti.exists_contDiff_linearIsometryEquiv_apply_eq`). The rotations pass through an auxiliary
-unit vector `p` orthogonal to `v` with `u s + p ≠ 0` for every `s`
-(`TauCeti.exists_forall_add_ne_zero`), which exists because the cone `(s, r) ↦ -r • u s` is the
-image of a plane and so misses a point of the orthogonal complement.
+Composing four such reflections rotates a whole $`C^k` path $`u` of unit vectors orthogonal to a
+vector $`v` back to its value $`u s_0`, by a $`C^k` family of linear isometries fixing $`v`, as soon
+as the orthogonal complement of $`v` has dimension at least three
+({forward}`TauCeti.exists_contDiff_linearIsometryEquiv_apply_eq`). The rotations pass through an
+auxiliary unit vector $`p` orthogonal to $`v` with $`u s + p \ne 0` for every $`s`
+({forward}`TauCeti.exists_forall_add_ne_zero`), which exists because the cone
+$`(s, r) \mapsto -r \cdot u s` is the image of a plane and so misses a point of the orthogonal
+complement.
 
-More generally, every linear isometry of determinant `1` of a finite-dimensional real inner product
+More generally, every linear isometry of determinant $`1` of a finite-dimensional real inner product
 space is the time-one map of an analytic path of linear isometries starting at the identity
-(`LinearIsometryEquiv.exists_contDiff_path_of_det_eq_one`). By the Cartan–Dieudonné theorem
-(`LinearIsometryEquiv.reflections_generate_dim`) such an isometry is a product of hyperplane
+({forward}`LinearIsometryEquiv.exists_contDiff_path_of_det_eq_one`). By the Cartan–Dieudonné theorem
+({name}`LinearIsometryEquiv.reflections_generate_dim`) such an isometry is a product of hyperplane
 reflections, an even number of them nontrivial, since each hyperplane reflection has determinant
-`-1` (`TauCeti.linearEquiv_det_reflection_orthogonal_singleton`). The product of the reflections in
-the hyperplanes orthogonal to unit vectors `a` and `b` is joined to the identity by moving the
-normal of the reflection applied second from `a` to `b` along the segment between them, which
-avoids `0` unless `b = -a`; the remaining reflections are absorbed by conjugation.
+$`-1` ({forward}`TauCeti.linearEquiv_det_reflection_orthogonal_singleton`). The product of the
+reflections in the hyperplanes orthogonal to unit vectors $`a` and $`b` is joined to the identity by
+moving the normal of the reflection applied second from $`a` to $`b` along the segment between them,
+which avoids $`0` unless $`b = -a`; the remaining reflections are absorbed by conjugation.
 
-A bounded operator exchanging a subspace `K` with its orthogonal complement anticommutes with the
-reflection in `K` (`Submodule.reflection_mul_eq_neg_mul_of_maps_orthogonal`). In finite dimension,
-when `K` has half the dimension of `E`, a linear map `A` with `A² = -1` mapping `K` into `Kᗮ`
-already maps `Kᗮ` into `K`, so `reflection K (A v) = -A (reflection K v)`
-(`Submodule.reflection_apply_eq_neg_apply_reflection`). For a complex structure compatible with the
-inner product this says that a Lagrangian subspace, such as `ℝⁿ ⊆ ℂⁿ` for multiplication by `i`,
-has a reflection anticommuting with it; total reality, `A K ∩ K = 0`, alone does not suffice. This
-is the form in which elliptic estimates up to a totally real boundary condition, which reflect a
-solution across the boundary, take the boundary condition.
+A bounded operator exchanging a subspace $`K` with its orthogonal complement anticommutes with the
+reflection in $`K` ({forward}`Submodule.reflection_mul_eq_neg_mul_of_maps_orthogonal`). In finite
+dimension, when $`K` has half the dimension of $`E`, a linear map $`A` with $`A^2 = -1` mapping $`K`
+into $`K^\perp` already maps $`K^\perp` into $`K`, so
+$`\operatorname{reflection}(K, A(v)) = -A(\operatorname{reflection}(K, v))`
+({forward}`Submodule.reflection_apply_eq_neg_apply_reflection`). For a complex structure compatible
+with the inner product this says that a Lagrangian subspace, such as
+$`\mathbb{R}^n \subseteq \mathbb{C}^n` for multiplication by $`i`, has a reflection anticommuting
+with it; total reality, $`A K \cap K = 0`, alone does not suffice. This is the form in which
+elliptic estimates up to a totally real boundary condition, which reflect a solution across the
+boundary, take the boundary condition.
 -/
 
 public section
@@ -119,13 +128,14 @@ namespace Submodule
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- The reflection across `K`, as a bounded operator, is `2 P_K - 1`. -/
+/-- The reflection across {lean}`K`, as a bounded operator, is $`2 P_K - 1`. -/
 theorem coe_reflection (K : Submodule 𝕜 E) [K.HasOrthogonalProjection] :
     (K.reflection : E →L[𝕜] E) = 2 • K.starProjection - 1 := by
   ext x
   simp [reflection_apply]
 
-/-- A linear isometry equivalence fixing `K` pointwise commutes with reflection across `K`. -/
+/-- A linear isometry equivalence fixing {lean}`K` pointwise commutes with reflection across
+{lean}`K`. -/
 theorem reflection_apply_of_eqOn (K : Submodule 𝕜 E) [K.HasOrthogonalProjection]
     {e : E ≃ₗᵢ[𝕜] E} (he : Set.EqOn e id K) (x : E) :
     K.reflection (e x) = e (K.reflection x) := by
@@ -133,14 +143,15 @@ theorem reflection_apply_of_eqOn (K : Submodule 𝕜 E) [K.HasOrthogonalProjecti
     SetLike.coe_injective (by simpa using he.image_eq_self)
   simpa [hK] using reflection_map_apply e K (e x)
 
-/-- A linear isometry equivalence fixing `K` pointwise commutes with reflection across `Kᗮ`. -/
+/-- A linear isometry equivalence fixing {lean}`K` pointwise commutes with reflection across
+{lean}`Kᗮ`. -/
 theorem reflection_orthogonal_apply_of_eqOn (K : Submodule 𝕜 E) [K.HasOrthogonalProjection]
     {e : E ≃ₗᵢ[𝕜] E} (he : Set.EqOn e id K) (x : E) :
     Kᗮ.reflection (e x) = e (Kᗮ.reflection x) := by
   rw [reflection_orthogonal_apply, reflection_apply_of_eqOn K he,
     reflection_orthogonal_apply, map_neg]
 
-/-- Reflection across `Kᗮ` negates the inner product with any vector in `K`. -/
+/-- Reflection across {lean}`Kᗮ` negates the inner product with any vector in {lean}`K`. -/
 theorem inner_reflection_orthogonal_of_mem (K : Submodule 𝕜 E) [K.HasOrthogonalProjection]
     (x : E) {v : E} (hv : v ∈ K) :
     inner 𝕜 (Kᗮ.reflection x) v = -inner 𝕜 x v := by
@@ -153,9 +164,10 @@ theorem norm_sub_reflection (K : Submodule 𝕜 E) [K.HasOrthogonalProjection] (
     ‖y - K.reflection x‖ = ‖K.reflection y - x‖ := by
   rw [← K.reflection.norm_map, map_sub, reflection_reflection]
 
-/-- The reflection in the hyperplane orthogonal to `v - w` sends `v` to `w` when `v` and `w` have
-the same norm and a real inner product. This generalizes Mathlib's `Submodule.reflection_sub` from
-real inner product spaces to inner product spaces over `ℝ` or `ℂ`. -/
+/-- The reflection in the hyperplane orthogonal to $`v - w` sends {lean}`v` to {lean}`w` when
+{lean}`v` and {lean}`w` have the same norm and a real inner product. This generalizes Mathlib's
+{name}`Submodule.reflection_sub` from real inner product spaces to inner product spaces over
+$`\mathbb{R}` or $`\mathbb{C}`. -/
 theorem reflection_sub_of_inner_comm {v w : E} (h : ‖v‖ = ‖w‖)
     (hvw : inner 𝕜 v w = inner 𝕜 w v) : (𝕜 ∙ (v - w))ᗮ.reflection v = w := by
   set R : E ≃ₗᵢ[𝕜] E := (𝕜 ∙ (v - w))ᗮ.reflection
@@ -171,9 +183,9 @@ theorem reflection_sub_of_inner_comm {v w : E} (h : ‖v‖ = ‖w‖)
   · simp
   · abel
 
-/-- Reflecting `x` across `K` changes its squared distance to `y` by four times the real part of
-the inner product of the `Kᗮ`-component of `x` with `y`, so the reflection brings `x` nearer to `y`
-exactly when that real part is negative. -/
+/-- Reflecting {lean}`x` across {lean}`K` changes its squared distance to {lean}`y` by four times
+the real part of the inner product of the {lean}`Kᗮ`-component of {lean}`x` with {lean}`y`, so the
+reflection brings {lean}`x` nearer to {lean}`y` exactly when that real part is negative. -/
 theorem norm_reflection_sub_sq (K : Submodule 𝕜 E) [K.HasOrthogonalProjection] (x y : E) :
     ‖K.reflection x - y‖ ^ 2 =
       ‖x - y‖ ^ 2 + 4 * RCLike.re (inner 𝕜 (Kᗮ.starProjection x) y) := by
@@ -230,8 +242,8 @@ end LinearMap
 
 namespace EuclideanSpace
 
-/-- The reflection of Euclidean space in the coordinate axis spanned by the basis vector `eᵢ`
-keeps the `i`-th coordinate and negates all the others. -/
+/-- The reflection of Euclidean space in the coordinate axis spanned by the basis vector $`e_i`
+keeps the {lean}`i`-th coordinate and negates all the others. -/
 @[simp]
 theorem reflection_singleton_single_apply {𝕜 ι : Type*} [RCLike 𝕜] [Fintype ι] [DecidableEq ι]
     (i : ι) (w : EuclideanSpace 𝕜 ι) (j : ι) :
@@ -244,7 +256,7 @@ theorem reflection_singleton_single_apply {𝕜 ι : Type*} [RCLike 𝕜] [Finty
   · simp [EuclideanSpace.inner_single_left, h]
 
 /-- The reflection of Euclidean space in the coordinate hyperplane orthogonal to the basis vector
-`eᵢ` negates the `i`-th coordinate and keeps all the others. -/
+$`e_i` negates the {lean}`i`-th coordinate and keeps all the others. -/
 @[simp]
 theorem reflection_orthogonal_singleton_single_apply {𝕜 ι : Type*} [RCLike 𝕜] [Fintype ι]
     [DecidableEq ι] (i : ι) (w : EuclideanSpace 𝕜 ι) (j : ι) :
@@ -262,7 +274,7 @@ section RCLike
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- Reflection through the hyperplane perpendicular to a unit normal `v` has this explicit
+/-- Reflection through the hyperplane perpendicular to a unit normal {lean}`v` has this explicit
 formula. -/
 theorem reflection_orthogonal_singleton_apply {v : E} (hv : ‖v‖ = 1) (x : E) :
     (𝕜 ∙ v)ᗮ.reflection x = x - (2 * ⟪v, x⟫_𝕜) • v := by
@@ -276,8 +288,8 @@ theorem reflection_orthogonal_singleton_apply {v : E} (hv : ‖v‖ = 1) (x : E)
     Submodule.reflection_reflection,
     Submodule.reflection_orthogonalComplement_singleton_eq_neg, inner_neg_left]
 
-/-- A point is fixed by the reflection in the hyperplane perpendicular to `v` exactly when it lies
-on that hyperplane. -/
+/-- A point is fixed by the reflection in the hyperplane perpendicular to {lean}`v` exactly when it
+lies on that hyperplane. -/
 theorem reflection_orthogonal_singleton_eq_self_iff {v x : E} :
     (𝕜 ∙ v)ᗮ.reflection x = x ↔ ⟪v, x⟫_𝕜 = 0 := by
   rw [Submodule.reflection_eq_self_iff, Submodule.mem_orthogonal_singleton_iff_inner_right]
@@ -288,7 +300,7 @@ theorem norm_sub_reflection_orthogonal_singleton_eq_of_inner_eq_zero {v : E}
     ‖y - (𝕜 ∙ v)ᗮ.reflection x‖ = ‖y - x‖ := by
   rw [Submodule.norm_sub_reflection, reflection_orthogonal_singleton_eq_self_iff.2 hy]
 
-/-- A point whose normal component differs from the negated component of `x` is not its
+/-- A point whose normal component differs from the negated component of {lean}`x` is not its
 reflection. -/
 theorem ne_reflection_orthogonal_singleton_of_inner_ne_neg {v x y : E}
     (hinner : ⟪v, y⟫_𝕜 ≠ -⟪v, x⟫_𝕜) :
@@ -296,16 +308,16 @@ theorem ne_reflection_orthogonal_singleton_of_inner_ne_neg {v x y : E}
   rintro rfl
   exact hinner (inner_reflection_orthogonal_singleton x)
 
-/-- Reflection in the hyperplane orthogonal to a nonzero vector has determinant `-1`. -/
+/-- Reflection in the hyperplane orthogonal to a nonzero vector has determinant $`-1`. -/
 theorem linearEquiv_det_reflection_orthogonal_singleton [FiniteDimensional 𝕜 E] {v : E}
     (hv : v ≠ 0) : (LinearEquiv.det (𝕜 ∙ v)ᗮ.reflection.toLinearEquiv : 𝕜) = -1 := by
   rw [Submodule.linearEquiv_det_reflection, Submodule.orthogonal_orthogonal,
     finrank_span_singleton hv]
   simp
 
-/-- In dimension at least two, every vector `v` is sent to `-v` by a linear isometry of
-determinant `1`. For nonzero `v`, take the product of the reflections in the hyperplanes
-orthogonal to `v` and to a nonzero vector orthogonal to `v`. -/
+/-- In dimension at least two, every vector {lean}`v` is sent to $`-v` by a linear isometry of
+determinant $`1`. For nonzero {lean}`v`, take the product of the reflections in the hyperplanes
+orthogonal to {lean}`v` and to a nonzero vector orthogonal to {lean}`v`. -/
 theorem exists_det_eq_one_apply_eq_neg (hE : 2 ≤ Module.finrank 𝕜 E) (v : E) :
     ∃ r : E ≃ₗᵢ[𝕜] E, (LinearEquiv.det r.toLinearEquiv : 𝕜) = 1 ∧ r v = -v := by
   have : FiniteDimensional 𝕜 E := Module.finite_of_finrank_pos (by omega)
@@ -321,8 +333,8 @@ theorem exists_det_eq_one_apply_eq_neg (hE : 2 ≤ Module.finrank 𝕜 E) (v : E
       map_neg, reflection_orthogonal_singleton_eq_self_iff.2
         (Submodule.mem_orthogonal_singleton_iff_inner_left.1 hw)]
 
-/-- In dimension at least two, every vector `v` is fixed by a linear isometry of determinant
-`-1`: the reflection in the hyperplane orthogonal to a nonzero vector orthogonal to `v`. -/
+/-- In dimension at least two, every vector {lean}`v` is fixed by a linear isometry of determinant
+$`-1`: the reflection in the hyperplane orthogonal to a nonzero vector orthogonal to {lean}`v`. -/
 theorem exists_det_eq_neg_one_apply_eq_self (hE : 2 ≤ Module.finrank 𝕜 E) (v : E) :
     ∃ r : E ≃ₗᵢ[𝕜] E, (LinearEquiv.det r.toLinearEquiv : 𝕜) = -1 ∧ r v = v := by
   have : FiniteDimensional 𝕜 E := Module.finite_of_finrank_pos (by omega)
@@ -332,7 +344,7 @@ theorem exists_det_eq_neg_one_apply_eq_self (hE : 2 ≤ Module.finrank 𝕜 E) (
       (Submodule.mem_orthogonal_singleton_iff_inner_left.1 hw)⟩
 
 variable (𝕜 E) in
-/-- A nontrivial finite-dimensional inner product space has a linear isometry of determinant `-1`:
+/-- A nontrivial finite-dimensional inner product space has a linear isometry of determinant $`-1`:
 the reflection in the hyperplane orthogonal to a nonzero vector. -/
 theorem exists_det_eq_neg_one [Nontrivial E] [FiniteDimensional 𝕜 E] :
     ∃ r : E ≃ₗᵢ[𝕜] E, (LinearEquiv.det r.toLinearEquiv : 𝕜) = -1 := by
@@ -340,8 +352,8 @@ theorem exists_det_eq_neg_one [Nontrivial E] [FiniteDimensional 𝕜 E] :
   exact ⟨(𝕜 ∙ v)ᗮ.reflection, linearEquiv_det_reflection_orthogonal_singleton hv⟩
 
 variable (𝕜) in
-/-- In an inner product space over `ℝ` or `ℂ`, two vectors of equal norm are related by a linear
-isometry equivalence. -/
+/-- In an inner product space over $`\mathbb{R}` or $`\mathbb{C}`, two vectors of equal norm are
+related by a linear isometry equivalence. -/
 theorem exists_linearIsometryEquiv_apply_eq_of_norm_eq {v w : E} (hnorm : ‖v‖ = ‖w‖) :
     ∃ e : E ≃ₗᵢ[𝕜] E, e v = w := by
   -- Choose a unit scalar `α` making the inner product of `α • v` with `w` real.
@@ -362,8 +374,8 @@ theorem exists_linearIsometryEquiv_apply_eq_of_norm_eq {v w : E} (hnorm : ‖v�
     (by rw [norm_smul, CStarRing.norm_coe_unitary, one_mul, hnorm]) ?_
   rw [inner_smul_left, inner_smul_right, hα, ← inner_conj_symm w v]
 
-/-- Equal-norm vectors with the same inner product against `x` are related by an ambient
-linear isometry fixing `x`. -/
+/-- Equal-norm vectors with the same inner product against {lean}`x` are related by an ambient
+linear isometry fixing {lean}`x`. -/
 theorem exists_linearIsometryEquiv_apply_eq_self_and_apply_eq (x v w : E)
     (hnorm : ‖v‖ = ‖w‖) (hinner : ⟪x, v⟫_𝕜 = ⟪x, w⟫_𝕜) :
     ∃ e : E ≃ₗᵢ[𝕜] E, e x = x ∧ e v = w := by
@@ -393,8 +405,8 @@ end RCLike
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- Reflection through the hyperplane perpendicular to an arbitrary normal `u` has this explicit
-formula; for `u = 0` both sides are `x`. -/
+/-- Reflection through the hyperplane perpendicular to an arbitrary normal {lean}`u` has this
+explicit formula; for $`u = 0` both sides are {lean}`x`. -/
 theorem reflection_orthogonal_singleton_apply_div_norm_sq (u x : F) :
     (ℝ ∙ u)ᗮ.reflection x = x - (2 * (⟪u, x⟫_ℝ / ‖u‖ ^ 2)) • u := by
   rw [Submodule.reflection_orthogonal_apply, Submodule.reflection_singleton_apply]
@@ -410,9 +422,9 @@ theorem norm_sub_reflection_orthogonal_singleton_sq {v : F} (hv : ‖v‖ = 1) (
     real_inner_smul_left, RCLike.ofReal_real_eq_id, RCLike.re_to_real, id_eq, one_pow, div_one]
   ring
 
-/-- For a point `y` of the hyperplane perpendicular to a unit vector `v`, the squared distance
-from `y` to `x` splits into the squared distance from `y` to the foot `x - ⟪v, x⟫ v` of `x` and
-the squared height of `x`. -/
+/-- For a point {lean}`y` of the hyperplane perpendicular to a unit vector {lean}`v`, the squared
+distance from {lean}`y` to {lean}`x` splits into the squared distance from {lean}`y` to the foot
+{lean}`x - ⟪v, x⟫_ℝ • v` of {lean}`x` and the squared height of {lean}`x`. -/
 theorem norm_sub_sq_eq_of_inner_eq_zero {E : Type*} [SeminormedAddCommGroup E]
     [InnerProductSpace ℝ E] {v : E} (hv : ‖v‖ = 1) (x : E) {y : E} (hy : ⟪v, y⟫_ℝ = 0) :
     ‖y - x‖ ^ 2 = ‖y - (x - ⟪v, x⟫_ℝ • v)‖ ^ 2 + ⟪v, x⟫_ℝ ^ 2 := by
@@ -422,8 +434,8 @@ theorem norm_sub_sq_eq_of_inner_eq_zero {E : Type*} [SeminormedAddCommGroup E]
   rw [real_inner_comm x v]
   ring
 
-/-- For a linear isometry `ι : ℂ → F`, the reflection in the hyperplane perpendicular to `ι i`
-acts on the plane `ι ℂ` by complex conjugation. -/
+/-- For a linear isometry $`\iota : \mathbb{C} \to F`, the reflection in the hyperplane
+perpendicular to $`\iota i` acts on the plane $`\iota \mathbb{C}` by complex conjugation. -/
 theorem _root_.LinearIsometry.reflection_orthogonal_singleton_map_I (ι : ℂ →ₗᵢ[ℝ] F) (w : ℂ) :
     (ℝ ∙ ι Complex.I)ᗮ.reflection (ι w) = ι ((starRingEnd ℂ) w) := by
   rw [reflection_orthogonal_singleton_apply (by simp), ι.inner_map_map, ← ι.map_smul, ← map_sub]
@@ -451,8 +463,9 @@ theorem norm_sub_lt_norm_sub_reflection_orthogonal_singleton {v x y : F}
   nlinarith [norm_nonneg (y - x), norm_nonneg (y - (ℝ ∙ v)ᗮ.reflection x),
     mul_pos hxw hyw]
 
-/-- If `x` and `y` both lie in the closed half-space `⟪v, ·⟫ ≥ 0`, then `y` is at least as close
-to `x` as to the reflection of `x` in the hyperplane `⟪v, ·⟫ = 0`. -/
+/-- If {lean}`x` and {lean}`y` both lie in the closed half-space $`\langle v, \cdot\rangle \ge 0`,
+then {lean}`y` is at least as close to {lean}`x` as to the reflection of {lean}`x` in the hyperplane
+$`\langle v, \cdot\rangle = 0`. -/
 theorem norm_sub_le_norm_sub_reflection_orthogonal_singleton {v x y : F}
     (hx : 0 ≤ ⟪v, x⟫_ℝ) (hy : 0 ≤ ⟪v, y⟫_ℝ) :
     ‖y - x‖ ≤ ‖y - (ℝ ∙ v)ᗮ.reflection x‖ := by
@@ -574,8 +587,9 @@ open scoped RealInnerProductSpace ContDiff
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- Reflecting in the hyperplane orthogonal to `a + b`, for vectors `a` and `b` of the same norm,
-sends `-a` to `b`. This is `Submodule.reflection_sub` for `-a` and `b`. -/
+/-- Reflecting in the hyperplane orthogonal to $`a + b`, for vectors {lean}`a` and {lean}`b` of the
+same norm, sends $`-a` to {lean}`b`. This is {name}`Submodule.reflection_sub` for $`-a` and
+{lean}`b`. -/
 theorem reflection_orthogonal_singleton_add_apply_neg {a b : F} (h : ‖a‖ = ‖b‖) :
     (ℝ ∙ (a + b))ᗮ.reflection (-a) = b := by
   have hspan : (ℝ ∙ (-a - b)) = ℝ ∙ (a + b) := by
@@ -583,8 +597,8 @@ theorem reflection_orthogonal_singleton_add_apply_neg {a b : F} (h : ‖a‖ = �
   have h' := Submodule.reflection_sub (v := -a) (w := b) (by rw [norm_neg, h])
   simpa only [hspan] using h'
 
-/-- Reflection in the hyperplane orthogonal to a nonvanishing `C^k` normal `c p`, applied to a
-`C^k` vector `y p`, depends `C^k` on the parameter `p`. -/
+/-- Reflection in the hyperplane orthogonal to a nonvanishing $`C^k` normal $`c(p)`, applied to a
+$`C^k` vector $`y(p)`, depends $`C^k` on the parameter $`p`. -/
 theorem contDiff_reflection_orthogonal_singleton_apply {X : Type*} [NormedAddCommGroup X]
     [NormedSpace ℝ X] {k : ℕ∞ω} {c y : X → F} (hc : ContDiff ℝ k c) (hy : ContDiff ℝ k y)
     (hc₀ : ∀ p, c p ≠ 0) :
@@ -596,8 +610,8 @@ theorem contDiff_reflection_orthogonal_singleton_apply {X : Type*} [NormedAddCom
   exact hy.sub ((contDiff_const.mul ((hc.inner ℝ hy).div ((contDiff_norm_sq ℝ).comp hc)
     fun p => pow_ne_zero 2 (norm_ne_zero_iff.2 (hc₀ p)))).smul hc)
 
-/-- Reflection in the hyperplane orthogonal to a normal `c x`, applied to a vector `y x`, depends
-continuously on a parameter `x` wherever the normal does not vanish. -/
+/-- Reflection in the hyperplane orthogonal to a normal {lean}`c x`, applied to a vector
+{lean}`y x`, depends continuously on a parameter {lean}`x` wherever the normal does not vanish. -/
 theorem _root_.ContinuousOn.reflection_orthogonal_singleton_apply {X : Type*} [TopologicalSpace X]
     {s : Set X} {c y : X → F} (hc : ContinuousOn c s) (hy : ContinuousOn y s)
     (hc₀ : ∀ x ∈ s, c x ≠ 0) : ContinuousOn (fun x => (ℝ ∙ c x)ᗮ.reflection (y x)) s := by
@@ -605,19 +619,21 @@ theorem _root_.ContinuousOn.reflection_orthogonal_singleton_apply {X : Type*} [T
   exact hy.sub ((continuousOn_const.mul ((hc.inner hy).div (hc.norm.pow 2)
     fun x hx => pow_ne_zero 2 (norm_ne_zero_iff.2 (hc₀ x hx)))).smul hc)
 
-/-- Reflecting in the hyperplane orthogonal to `a` and then in the hyperplane orthogonal to a
-nonvanishing analytic normal `c t` is analytic jointly in the time and the vector. -/
+/-- Reflecting in the hyperplane orthogonal to {lean}`a` and then in the hyperplane orthogonal to a
+nonvanishing analytic normal $`c(t)` is analytic jointly in the time and the vector. -/
 private theorem contDiff_reflection_trans_reflection {a : F} {c : ℝ → F} (hc : ContDiff ℝ ω c)
     (hc₀ : ∀ t, c t ≠ 0) :
     ContDiff ℝ ω fun p : ℝ × F => ((ℝ ∙ a)ᗮ.reflection.trans (ℝ ∙ c p.1)ᗮ.reflection) p.2 :=
   contDiff_reflection_orthogonal_singleton_apply (hc.comp contDiff_fst)
     ((ℝ ∙ a)ᗮ.reflection.toContinuousLinearEquiv.contDiff.comp contDiff_snd) fun p => hc₀ p.1
 
-/-- **The rotation carrying `a` to `b`**: the reflection in the hyperplane orthogonal to `a`,
-followed by the reflection in the hyperplane orthogonal to `a + b`. When `a` and `b` have the same
-norm it sends `a` to `b` (`TauCeti.pairRotation_apply_self`), and it fixes every vector
-orthogonal to both (`TauCeti.pairRotation_apply_of_inner_eq_zero`). It depends continuously on `b`
-away from `b = -a` (`ContinuousOn.pairRotation_apply`), where the second hyperplane degenerates. -/
+/-- *The rotation carrying {lean}`a` to {lean}`b`*: the reflection in the hyperplane orthogonal to
+{lean}`a`, followed by the reflection in the hyperplane orthogonal to $`a + b`. When {lean}`a` and
+{lean}`b` have the same norm it sends {lean}`a` to {lean}`b`
+({forward}`TauCeti.pairRotation_apply_self`), and it fixes every vector orthogonal to both
+({forward}`TauCeti.pairRotation_apply_of_inner_eq_zero`). It depends continuously on {lean}`b` away
+from $`b = -a` ({forward}`ContinuousOn.pairRotation_apply`), where the second hyperplane
+degenerates. -/
 def pairRotation (a b : F) : F ≃ₗᵢ[ℝ] F :=
   (ℝ ∙ a)ᗮ.reflection.trans (ℝ ∙ (a + b))ᗮ.reflection
 
@@ -625,8 +641,8 @@ theorem pairRotation_apply (a b x : F) :
     pairRotation a b x = (ℝ ∙ (a + b))ᗮ.reflection ((ℝ ∙ a)ᗮ.reflection x) :=
   (rfl)
 
-/-- The rotation carrying `a` to `b` is the product of its two reflections, the reflection in
-the hyperplane orthogonal to `a` acting first. -/
+/-- The rotation carrying {lean}`a` to {lean}`b` is the product of its two reflections, the
+reflection in the hyperplane orthogonal to {lean}`a` acting first. -/
 theorem pairRotation_eq_mul (a b : F) :
     pairRotation a b = (ℝ ∙ (a + b))ᗮ.reflection * (ℝ ∙ a)ᗮ.reflection :=
   (LinearIsometryEquiv.mul_def _ _).symm
@@ -635,30 +651,32 @@ theorem pairRotation_symm_apply (a b x : F) :
     (pairRotation a b).symm x = (ℝ ∙ a)ᗮ.reflection ((ℝ ∙ (a + b))ᗮ.reflection x) :=
   (rfl)
 
-/-- The rotation carrying `a` to a vector `b` of the same norm sends `a` to `b`. -/
+/-- The rotation carrying {lean}`a` to a vector {lean}`b` of the same norm sends {lean}`a` to
+{lean}`b`. -/
 theorem pairRotation_apply_self {a b : F} (h : ‖a‖ = ‖b‖) : pairRotation a b a = b := by
   rw [pairRotation_apply, Submodule.reflection_orthogonalComplement_singleton_eq_neg]
   exact reflection_orthogonal_singleton_add_apply_neg h
 
-/-- The rotation carrying `a` to `b` fixes every vector orthogonal to both `a` and `b`. -/
+/-- The rotation carrying {lean}`a` to {lean}`b` fixes every vector orthogonal to both {lean}`a` and
+{lean}`b`. -/
 theorem pairRotation_apply_of_inner_eq_zero {a b x : F} (hax : ⟪a, x⟫ = 0) (hbx : ⟪b, x⟫ = 0) :
     pairRotation a b x = x := by
   rw [pairRotation_apply, reflection_orthogonal_singleton_eq_self_iff.2 hax,
     reflection_orthogonal_singleton_eq_self_iff.2 (by rw [inner_add_left, hax, hbx,
       add_zero])]
 
-/-- The rotation carrying `a` to itself is the identity. -/
+/-- The rotation carrying {lean}`a` to itself is the identity. -/
 @[simp]
 theorem pairRotation_self (a : F) : pairRotation a a = LinearIsometryEquiv.refl ℝ F := by
   have hspan : (ℝ ∙ (a + a)) = ℝ ∙ a := by
     rw [← two_smul ℝ a, Submodule.span_singleton_smul_eq (isUnit_of_invertible (2 : ℝ))]
   simp only [pairRotation, hspan, Submodule.reflection_trans_reflection]
 
-/-- **Linear isometries of determinant `1` act transitively on spheres.** Unless `F` has
-dimension one, a linear isometry of determinant `1` carries any vector `x` to any vector `y` of
-the same norm. This includes infinite-dimensional spaces, where every linear endomorphism has
-determinant `1`. In dimension one the statement fails: `1` and `-1` have the same norm, but the
-only linear isometry of determinant `1` is the identity. -/
+/-- *Linear isometries of determinant $`1` act transitively on spheres.* Unless {lean}`F` has
+dimension one, a linear isometry of determinant $`1` carries any vector {lean}`x` to any vector
+{lean}`y` of the same norm. This includes infinite-dimensional spaces, where every linear
+endomorphism has determinant $`1`. In dimension one the statement fails: $`1` and $`-1` have the
+same norm, but the only linear isometry of determinant $`1` is the identity. -/
 theorem exists_det_eq_one_apply_eq (hF : Module.finrank ℝ F ≠ 1) {x y : F} (h : ‖x‖ = ‖y‖) :
     ∃ r : F ≃ₗᵢ[ℝ] F, (LinearEquiv.det r.toLinearEquiv : ℝ) = 1 ∧ r x = y := by
   rcases eq_or_ne x y with rfl | hxy
@@ -679,8 +697,8 @@ theorem exists_det_eq_one_apply_eq (hF : Module.finrank ℝ F ≠ 1) {x y : F} (
     linearEquiv_det_reflection_orthogonal_singleton hx]
   norm_num
 
-/-- The rotation carrying `a` to `b x`, applied to `y x`, depends continuously on a parameter `x`
-wherever `a + b x ≠ 0`. -/
+/-- The rotation carrying {lean}`a` to {lean}`b x`, applied to {lean}`y x`, depends continuously on
+a parameter {lean}`x` wherever {lean}`a + b x ≠ 0`. -/
 theorem _root_.ContinuousOn.pairRotation_apply {X : Type*} [TopologicalSpace X] {s : Set X}
     {a : F} {b y : X → F} (hb : ContinuousOn b s) (hy : ContinuousOn y s)
     (h : ∀ x ∈ s, a + b x ≠ 0) : ContinuousOn (fun x => pairRotation a (b x) (y x)) s := by
@@ -688,8 +706,8 @@ theorem _root_.ContinuousOn.pairRotation_apply {X : Type*} [TopologicalSpace X] 
   exact (continuousOn_const.add hb).reflection_orthogonal_singleton_apply
     ((ℝ ∙ a)ᗮ.reflection.continuous.comp_continuousOn hy) h
 
-/-- The inverse of the rotation carrying `a` to `b x`, applied to `y x`, depends continuously on a
-parameter `x` wherever `a + b x ≠ 0`. -/
+/-- The inverse of the rotation carrying {lean}`a` to {lean}`b x`, applied to {lean}`y x`, depends
+continuously on a parameter {lean}`x` wherever {lean}`a + b x ≠ 0`. -/
 theorem _root_.ContinuousOn.pairRotation_symm_apply {X : Type*} [TopologicalSpace X] {s : Set X}
     {a : F} {b y : X → F} (hb : ContinuousOn b s) (hy : ContinuousOn y s)
     (h : ∀ x ∈ s, a + b x ≠ 0) : ContinuousOn (fun x => (pairRotation a (b x)).symm (y x)) s := by
@@ -697,9 +715,9 @@ theorem _root_.ContinuousOn.pairRotation_symm_apply {X : Type*} [TopologicalSpac
   exact (ℝ ∙ a)ᗮ.reflection.continuous.comp_continuousOn
     ((continuousOn_const.add hb).reflection_orthogonal_singleton_apply hy h)
 
-/-- **Rotating one unit vector to another.** Two unit vectors `a` and `b` with `a ≠ -b` are
-joined by an analytic path of linear isometries, starting at the identity, whose time-one map
-sends `a` to `b` and fixes every vector orthogonal to both `a` and `b`. -/
+/-- *Rotating one unit vector to another.* Two unit vectors {lean}`a` and {lean}`b` with $`a \ne -b`
+are joined by an analytic path of linear isometries, starting at the identity, whose time-one map
+sends {lean}`a` to {lean}`b` and fixes every vector orthogonal to both {lean}`a` and {lean}`b`. -/
 theorem exists_contDiff_path_apply_eq {a b : F} (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) (hab : a ≠ -b) :
     ∃ R : ℝ → F ≃ₗᵢ[ℝ] F, ContDiff ℝ ω (fun p : ℝ × F => R p.1 p.2) ∧ (∀ x, R 0 x = x) ∧
       R 1 a = b ∧ ∀ x, ⟪a, x⟫ = 0 → ⟪b, x⟫ = 0 → R 1 x = x := by
@@ -720,10 +738,10 @@ theorem exists_contDiff_path_apply_eq {a b : F} (ha : ‖a‖ = 1) (hb : ‖b‖
   · simpa only [one_pow, one_smul] using pairRotation_apply_self (ha.trans hb.symm)
   · simpa only [one_pow, one_smul] using pairRotation_apply_of_inner_eq_zero hax hbx
 
-/-- A differentiable path `u`, in a space where the orthogonal complement of `v` has dimension at
-least three, avoids the antipode of some unit vector `p` orthogonal to `v`: `u s + p ≠ 0` for
-every `s`. This auxiliary vector supplies an intermediate direction for smoothly rotating a path
-of unit vectors. -/
+/-- A differentiable path {lean}`u`, in a space where the orthogonal complement of {lean}`v` has
+dimension at least three, avoids the antipode of some unit vector $`p` orthogonal to {lean}`v`:
+$`u s + p \ne 0` for every $`s`. This auxiliary vector supplies an intermediate direction for
+smoothly rotating a path of unit vectors. -/
 theorem exists_forall_add_ne_zero {v : F}
     (hF : 2 < Module.finrank ℝ (ℝ ∙ v)ᗮ) {u : ℝ → F} (hu : Differentiable ℝ u) :
     ∃ p : F, ‖p‖ = 1 ∧ ⟪p, v⟫ = 0 ∧ ∀ s, u s + p ≠ 0 := by
@@ -753,14 +771,15 @@ theorem exists_forall_add_ne_zero {v : F}
       K.orthogonalProjectionOnto_mem_subspace_eq_self ⟨-u s, hmem⟩]
     exact hqs.symm
 
-/-- **Rotating a path of unit vectors back to its base value.** Let `u` be a `C^k` path, `k ≠ 0`,
-of unit vectors orthogonal to `v`, in a real inner product space where the orthogonal complement
-of `v` has dimension at least three. Then a `C^k` family `Q` of linear isometries, each fixing
-`v`, carries `u s` to `u s₀` for every `s`, and `Q s` is the identity whenever `u s = u s₀`.
+/-- *Rotating a path of unit vectors back to its base value.* Let {lean}`u` be a $`C^k` path,
+$`k \ne 0`, of unit vectors orthogonal to {lean}`v`, in a real inner product space where the
+orthogonal complement of {lean}`v` has dimension at least three. Then a $`C^k` family $`Q` of linear
+isometries, each fixing {lean}`v`, carries $`u(s)` to {lean}`u s₀` for every $`s`, and $`Q(s)` is
+the identity whenever $`u s = u s_0`.
 
-`Q s` composes four hyperplane reflections: a rotation in the plane of `u s` and an auxiliary unit
-vector `p` (`TauCeti.exists_forall_add_ne_zero`), sending `u s` to `p`, followed by the inverse of
-the rotation sending `u s₀` to `p`. -/
+$`Q(s)` composes four hyperplane reflections: a rotation in the plane of $`u(s)` and an auxiliary
+unit vector $`p` ({name}`TauCeti.exists_forall_add_ne_zero`), sending $`u(s)` to $`p`, followed by
+the inverse of the rotation sending {lean}`u s₀` to $`p`. -/
 theorem exists_contDiff_linearIsometryEquiv_apply_eq {k : ℕ∞ω}
     (hk : k ≠ 0) {v : F} (hF : 2 < Module.finrank ℝ (ℝ ∙ v)ᗮ) {u : ℝ → F}
     (hu : ContDiff ℝ k u) (hu₁ : ∀ s, ‖u s‖ = 1) (hv : ∀ s, ⟪u s, v⟫ = 0) (s₀ : ℝ) :
@@ -799,7 +818,8 @@ open scoped RealInnerProductSpace ContDiff
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- `e` is the time-one map of an analytic path of linear isometries starting at the identity. -/
+/-- {lean}`e` is the time-one map of an analytic path of linear isometries starting at the identity.
+-/
 private def IsJoinedToOne (e : F ≃ₗᵢ[ℝ] F) : Prop :=
   ∃ R : ℝ → F ≃ₗᵢ[ℝ] F, ContDiff ℝ ω (fun p : ℝ × F => R p.1 p.2) ∧ (∀ x, R 0 x = x) ∧
     ∀ x, R 1 x = e x
@@ -830,10 +850,10 @@ private theorem IsJoinedToOne.conj {e : F ≃ₗᵢ[ℝ] F} (he : IsJoinedToOne 
   · simp [hR₀]
   · simp [hR₁]
 
-/-- The product of the reflections in the hyperplanes orthogonal to two unit vectors `a` and `b`
-is joined to the identity, by moving the normal of the second reflection from `a` to `b` along the
-segment between them. That segment avoids `0` unless `b = -a`, when the product is the
-identity. -/
+/-- The product of the reflections in the hyperplanes orthogonal to two unit vectors {lean}`a` and
+{lean}`b` is joined to the identity, by moving the normal of the second reflection from {lean}`a` to
+{lean}`b` along the segment between them. That segment avoids $`0` unless $`b = -a`, when the
+product is the identity. -/
 private theorem isJoinedToOne_reflection_mul_reflection_of_norm_eq_one {a b : F} (ha : ‖a‖ = 1)
     (hb : ‖b‖ = 1) : IsJoinedToOne ((ℝ ∙ b)ᗮ.reflection * (ℝ ∙ a)ᗮ.reflection) := by
   by_cases hab : b = -a
@@ -874,8 +894,8 @@ private theorem isJoinedToOne_reflection_mul_reflection {u w : F} (hu : u ≠ 0)
   simp only [hua, hwb]
   exact isJoinedToOne_reflection_mul_reflection_of_norm_eq_one hb ha
 
-/-- A product of hyperplane reflections of determinant `1` is joined to the identity, and one of
-determinant `-1` is joined to the identity after multiplying by any further hyperplane
+/-- A product of hyperplane reflections of determinant $`1` is joined to the identity, and one of
+determinant $`-1` is joined to the identity after multiplying by any further hyperplane
 reflection. -/
 private theorem isJoinedToOne_list_prod [FiniteDimensional ℝ F] (l : List F) :
     ((LinearEquiv.det (l.map fun v => (ℝ ∙ v)ᗮ.reflection).prod.toLinearEquiv : ℝ) = 1 →
@@ -913,8 +933,8 @@ private theorem isJoinedToOne_list_prod [FiniteDimensional ℝ F] (l : List F) :
       rwa [show g * φ * g⁻¹ * (g * (ℝ ∙ a)ᗮ.reflection) = g * φ * (ℝ ∙ a)ᗮ.reflection by group]
         at this
 
-/-- **Linear isometries of determinant `1` are joined to the identity.** A linear isometry of a
-finite-dimensional real inner product space of determinant `1` is the time-one map of an analytic
+/-- *Linear isometries of determinant $`1` are joined to the identity.* A linear isometry of a
+finite-dimensional real inner product space of determinant $`1` is the time-one map of an analytic
 path of linear isometries starting at the identity. -/
 theorem exists_contDiff_path_of_det_eq_one [FiniteDimensional ℝ F] (e : F ≃ₗᵢ[ℝ] F)
     (he : (LinearEquiv.det e.toLinearEquiv : ℝ) = 1) :
@@ -952,9 +972,10 @@ theorem reflection_mem_unitary [CompleteSpace E]
 
 /-- Full off-diagonality is anticommutation with the source reflection.
 
-Adapted from `reflection_anticommutes_of_maps_orthogonal` in
-`DavisKahan/InfiniteDimensional/TanTwoTheta/QuarterAcuteFormGap.lean`, Kitware DKPS
-(Jon Crall, OpenAI GPT-5.6 Thinking and Claude Opus 5; Apache-2.0). -/
+Adapted from the source's lemma that a reflection anticommutes with a map exchanging a subspace and
+its orthogonal complement in the source file
+DavisKahan/InfiniteDimensional/TanTwoTheta/QuarterAcuteFormGap.lean, Kitware DKPS (Jon Crall, OpenAI
+GPT-5.6 Thinking and Claude Opus 5; Apache-2.0). -/
 theorem reflection_mul_eq_neg_mul_of_maps_orthogonal
     (U : Submodule 𝕜 E) [U.HasOrthogonalProjection] (H : E →L[𝕜] E)
     (hHU : ∀ x ∈ U, H x ∈ Uᗮ)
@@ -997,10 +1018,11 @@ theorem reflection_mul_eq_neg_mul_of_maps_orthogonal
         module
       rw [hJx]
 
-/-- **A complex structure exchanging a half-dimensional subspace with its orthogonal complement
-anticommutes with the reflection in it.** Let `K` be a subspace of half the dimension of `E` and
-`A` a linear map with `A (A v) = -v` mapping `K` into `Kᗮ`. Then `A` maps `K` onto `Kᗮ`, hence
-`Kᗮ` into `K`, and so `reflection K (A v) = -A (reflection K v)` for every `v`. -/
+/-- *A complex structure exchanging a half-dimensional subspace with its orthogonal complement
+anticommutes with the reflection in it.* Let {lean}`K` be a subspace of half the dimension of
+{lean}`E` and {lean}`A` a linear map with {lean}`A (A v) = -v` mapping {lean}`K` into {lean}`Kᗮ`.
+Then {lean}`A` maps {lean}`K` onto {lean}`Kᗮ`, hence {lean}`Kᗮ` into {lean}`K`, and so
+{lean}`reflection K (A v) = -A (reflection K v)` for every {lean}`v`. -/
 theorem reflection_apply_eq_neg_apply_reflection [FiniteDimensional 𝕜 E] (K : Submodule 𝕜 E)
     {A : E →ₗ[𝕜] E} (hA : ∀ v, A (A v) = -v) (hAK : ∀ v ∈ K, A v ∈ Kᗮ)
     (hK : Module.finrank 𝕜 E = 2 * Module.finrank 𝕜 K) (v : E) :
@@ -1020,10 +1042,10 @@ theorem reflection_apply_eq_neg_apply_reflection [FiniteDimensional 𝕜 E] (K :
     (K.reflection_mul_eq_neg_mul_of_maps_orthogonal (LinearMap.toContinuousLinearMap A) hAK hAKo)
 
 /-- The symmetric product of two subspace reflections is
-`R_V R_U + R_U R_V = 2 I - 4 (P_U - P_V)²`.
+$`R_V R_U + R_U R_V = 2 I - 4 (P_U - P_V)^2`.
 
 Extracted from the reflection-product calculation in
-`DavisKahan/InfiniteDimensional/TanTwoTheta/QuarterAcuteFormGap.lean`, Kitware DKPS
+the source file DavisKahan/InfiniteDimensional/TanTwoTheta/QuarterAcuteFormGap.lean, Kitware DKPS
 (Jon Crall, OpenAI GPT-5.6 Thinking and Claude Opus 5; Apache-2.0). -/
 theorem reflection_mul_add_mul_reflection
     (U V : Submodule 𝕜 E) [U.HasOrthogonalProjection] [V.HasOrthogonalProjection] :

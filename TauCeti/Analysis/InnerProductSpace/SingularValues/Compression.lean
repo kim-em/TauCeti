@@ -8,44 +8,52 @@ module
 public import TauCeti.Analysis.Convex.LogMajorization
 public import TauCeti.Analysis.InnerProductSpace.NormDet.Basic
 public import TauCeti.Analysis.InnerProductSpace.Orthonormal.Family
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinants of compressions and Horn's product inequality
 
-For a linear map `A : E →ₗ[𝕜] F` between finite-dimensional inner product spaces and orthonormal
-families `v : Fin k → F` and `w : Fin k → E`, the `k × k` matrix `(⟪vᵢ, A wⱼ⟫)` is the compression
-of `A` to these families. Its determinant has norm at most the product `∏_{i < k} σᵢ(A)` of the
-`k` largest singular values of `A`. The bound is sharp: cutting `A` down along the first `k` right
-singular vectors attains it.
+For a $`\mathbb{k}`-linear map $`A : E \to F` between finite-dimensional inner product spaces and
+orthonormal families $`v : \operatorname{Fin}(k) \to F` and $`w : \operatorname{Fin}(k) \to E`, the
+$`k \times k` matrix $`(\langle v_i, A w_j \rangle)` is the compression of $`A` to these families.
+Its determinant has norm at most the product $`\prod_{i < k} \sigma_i(A)` of the $`k` largest
+singular values of $`A`. The bound is sharp: cutting $`A` down along the first $`k` right singular
+vectors attains it.
 
-The compression `V† A W` is the composite of `A` with the analysis map of `v` and the synthesis map
-of `w`, both contractions, so the bound is `LinearMap.normDet_comp_comp_le_prod_singularValues`.
-These products of singular values are the volume factors that multiplicative eigenvalue and
-singular value inequalities compare. The first of them is Horn's product inequality
-`∏_{i < k} σᵢ(A B) ≤ ∏_{i < k} σᵢ(A) σᵢ(B)`: cutting `A B` down along the top `k` right singular
-vectors of `A B` realizes the left side as `normDet`, and `normDet` of a composite factors through
-the image of `B`.
+The compression $`V^\dagger A W` is the composite of $`A` with the analysis map of $`v` and the
+synthesis map of $`w`, both contractions, so the bound is
+{name}`LinearMap.normDet_comp_comp_le_prod_singularValues`. These products of singular values are
+the volume factors that multiplicative eigenvalue and singular value inequalities compare. The first
+of them is Horn's product inequality
+$`\prod_{i < k} \sigma_i(A B) \le \prod_{i < k} \sigma_i(A) \sigma_i(B)`: cutting $`A B` down along
+the top $`k` right singular vectors of $`A B` realizes the left side as {name}`LinearMap.normDet`,
+and {name}`LinearMap.normDet` of a composite factors through the image of $`B`.
 
 ## Main results
 
-* `LinearMap.exists_linearIsometry_normDet_comp_eq_prod_singularValues`: for `k ≤ dim E`, some
-  linear isometry `W` from `𝕜ᵏ` into `E` has `normDet (A W) = ∏_{i < k} σᵢ(A)`.
-* `LinearMap.norm_det_compression_le`: `‖det (⟪vᵢ, A wⱼ⟫)‖ ≤ ∏_{i < k} σᵢ(A)` for orthonormal
-  `v` and `w`.
-* `LinearMap.norm_det_restrict_le`: the determinant of the restriction of `T` to an invariant
-  subspace `V` has norm at most the product of the `dim V` largest singular values.
-* `LinearMap.exists_orthonormal_norm_det_compression_eq_prod_singularValues`: for `k` at most both
-  dimensions, some orthonormal families attain this bound.
-* `LinearMap.prod_singularValues_comp_le`: **Horn's product inequality**
-  `∏_{i < k} σᵢ(A B) ≤ ∏_{i < k} σᵢ(A) σᵢ(B)`, for every `k` and maps between different spaces.
-* `LinearMap.isWeaklyLogMajorizedBy_singularValues_comp`: Horn's inequality restated as the weak
-  log-majorization of the singular values of `A B` by the products `σᵢ(A) σᵢ(B)`.
-* `LinearMap.sum_singularValues_comp_le`: the resulting weak majorization
-  `∑_{i < k} σᵢ(A B) ≤ ∑_{i < k} σᵢ(A) σᵢ(B)`.
+* {forward}`LinearMap.exists_linearIsometry_normDet_comp_eq_prod_singularValues`: for
+  $`k \le \dim E`, some linear isometry $`W` from $`\mathbb{k}^k` into $`E` has
+  $`\operatorname{normDet}(A W) = \prod_{i < k} \sigma_i(A)`.
+* {forward}`LinearMap.norm_det_compression_le`:
+  $`\|\det(\langle v_i, A w_j \rangle)\| \le \prod_{i < k} \sigma_i(A)` for orthonormal $`v` and
+  $`w`.
+* {forward}`LinearMap.norm_det_restrict_le`: the determinant of the restriction of $`T` to an
+  invariant subspace $`V` has norm at most the product of the $`\dim V` largest singular values.
+* {forward}`LinearMap.exists_orthonormal_norm_det_compression_eq_prod_singularValues`: for $`k` at
+  most both dimensions, some orthonormal families attain this bound.
+* {forward}`LinearMap.prod_singularValues_comp_le`: *Horn's product inequality*
+  $`\prod_{i < k} \sigma_i(A B) \le \prod_{i < k} \sigma_i(A) \sigma_i(B)`, for every $`k` and maps
+  between different spaces.
+* {forward}`LinearMap.isWeaklyLogMajorizedBy_singularValues_comp`: Horn's inequality restated as the
+  weak log-majorization of the singular values of $`A B` by the products $`\sigma_i(A) \sigma_i(B)`.
+* {forward}`LinearMap.sum_singularValues_comp_le`: the resulting weak majorization
+  $`\sum_{i < k} \sigma_i(A B) \le \sum_{i < k} \sigma_i(A) \sigma_i(B)`.
 
 ## References
 
-* R. A. Horn and C. R. Johnson, *Topics in Matrix Analysis*, Cambridge University Press, 1991,
+* R. A. Horn and C. R. Johnson, _Topics in Matrix Analysis_, Cambridge University Press, 1991,
   Lemma 3.3.1, Theorem 3.3.4 and Theorem 3.3.14.
 * A. W. Marshall, I. Olkin and B. C. Arnold, *Inequalities: Theory of Majorization and Its
   Applications*, 2nd ed., Springer, 2011, 9.H.1.
@@ -65,9 +73,9 @@ variable {𝕜 E F G : Type*} [RCLike 𝕜]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
   [NormedAddCommGroup G] [InnerProductSpace 𝕜 G] [FiniteDimensional 𝕜 G]
 
-/-- Cutting `A` down along its first `k` right singular vectors attains the bound
-`LinearMap.normDet_comp_comp_le_prod_singularValues`: some linear isometry `W` from `𝕜ᵏ` into `E`
-has `normDet (A W) = ∏_{i < k} σᵢ(A)`. -/
+/-- Cutting {lean}`A` down along its first {lean}`k` right singular vectors attains the bound
+{name}`LinearMap.normDet_comp_comp_le_prod_singularValues`: some linear isometry $`W` from
+$`\mathbb{k}^k` into {lean}`E` has $`\operatorname{normDet}(A W) = \prod_{i < k} \sigma_i(A)`. -/
 theorem exists_linearIsometry_normDet_comp_eq_prod_singularValues (A : E →ₗ[𝕜] F) {k : ℕ}
     (hk : k ≤ finrank 𝕜 E) :
     ∃ W : EuclideanSpace 𝕜 (Fin k) →ₗᵢ[𝕜] E,
@@ -96,10 +104,10 @@ theorem exists_linearIsometry_normDet_comp_eq_prod_singularValues (A : E →ₗ[
   exact (pow_left_inj₀ (normDet_nonneg _) (prod_nonneg fun j _ ↦ A.singularValues_nonneg j)
     two_ne_zero).1 hsq
 
-/-- **Determinants of compressions.** For orthonormal families `v` in `F` and `w` in `E` with `k`
-members, the determinant of the compressed matrix `(⟪vᵢ, A wⱼ⟫)` has norm at most the product of
-the `k` largest singular values of `A` (Horn–Johnson, *Topics in Matrix Analysis*,
-Lemma 3.3.1(b)). -/
+/-- *Determinants of compressions.* For orthonormal families {lean}`v` in {lean}`F` and {lean}`w` in
+{lean}`E` with {lean}`k` members, the determinant of the compressed matrix
+$`(\langle v_i, A w_j \rangle)` has norm at most the product of the {lean}`k` largest singular
+values of {lean}`A` (Horn–Johnson, _Topics in Matrix Analysis_, Lemma 3.3.1(b)). -/
 theorem norm_det_compression_le {k : ℕ} (A : E →ₗ[𝕜] F) {v : Fin k → F} {w : Fin k → E}
     (hv : Orthonormal 𝕜 v) (hw : Orthonormal 𝕜 w) :
     ‖(Matrix.of fun i j ↦ ⟪v i, A (w j)⟫_𝕜).det‖ ≤ ∏ i ∈ Finset.range k, A.singularValues i := by
@@ -115,8 +123,8 @@ theorem norm_det_compression_le {k : ℕ} (A : E →ₗ[𝕜] F) {v : Fin k → 
     normDet_comp_comp_le_prod_singularValues _ A _ hv.norm_analysisMap_le fun x ↦
       (hw.synthesisMapIsometry.norm_map x).le
 
-/-- The determinant of the restriction of `T` to an invariant subspace `V` has norm at most the
-product of the `dim V` largest singular values of `T`. -/
+/-- The determinant of the restriction of {lean}`T` to an invariant subspace {lean}`V` has norm at
+most the product of the $`\dim V` largest singular values of {lean}`T`. -/
 theorem norm_det_restrict_le (T : E →ₗ[𝕜] E) {V : Submodule 𝕜 E} (hV : ∀ x ∈ V, T x ∈ V) :
     ‖(T.restrict hV).det‖ ≤ ∏ i ∈ Finset.range (finrank 𝕜 V), T.singularValues i := by
   set b := stdOrthonormalBasis 𝕜 V
@@ -128,9 +136,9 @@ theorem norm_det_restrict_le (T : E →ₗ[𝕜] E) {V : Submodule 𝕜 E} (hV :
     simp [toMatrix_apply, b.repr_apply_apply]
   exact hdet ▸ T.norm_det_compression_le hb hb
 
-/-- The bound `LinearMap.norm_det_compression_le` is attained: when `k` is at most the dimensions
-of `E` and `F`, some orthonormal families `v` and `w` with `k` members have
-`‖det (⟪vᵢ, A wⱼ⟫)‖ = ∏_{i < k} σᵢ(A)`. -/
+/-- The bound {name}`LinearMap.norm_det_compression_le` is attained: when {lean}`k` is at most the
+dimensions of {lean}`E` and {lean}`F`, some orthonormal families $`v` and $`w` with {lean}`k`
+members have $`\|\det(\langle v_i, A w_j \rangle)\| = \prod_{i < k} \sigma_i(A)`. -/
 theorem exists_orthonormal_norm_det_compression_eq_prod_singularValues (A : E →ₗ[𝕜] F)
     {k : ℕ} (hkE : k ≤ finrank 𝕜 E) (hkF : k ≤ finrank 𝕜 F) :
     ∃ v : Fin k → F, ∃ w : Fin k → E, Orthonormal 𝕜 v ∧ Orthonormal 𝕜 w ∧
@@ -158,9 +166,10 @@ theorem exists_orthonormal_norm_det_compression_eq_prod_singularValues (A : E �
     Fin.prod_univ_eq_prod_range (fun j ↦ A.singularValues j)]
   exact abs_of_nonneg (prod_nonneg fun j _ ↦ A.singularValues_nonneg j)
 
-/-- **Horn's product inequality.** For `A : F →ₗ[𝕜] G` and `B : E →ₗ[𝕜] F`, the product of the
-`k` largest singular values of `A B` is at most `∏_{i < k} σᵢ(A) σᵢ(B)`, for every `k`
-(Horn–Johnson, *Topics in Matrix Analysis*, Theorem 3.3.4; Marshall–Olkin–Arnold, 9.H.1). -/
+/-- *Horn's product inequality.* For {lean}`A : F →ₗ[𝕜] G` and {lean}`B : E →ₗ[𝕜] F`, the product of
+the {lean}`k` largest singular values of $`A B` is at most $`\prod_{i < k} \sigma_i(A) \sigma_i(B)`,
+for every {lean}`k` (Horn–Johnson, _Topics in Matrix Analysis_, Theorem 3.3.4;
+Marshall–Olkin–Arnold, 9.H.1). -/
 theorem prod_singularValues_comp_le (A : F →ₗ[𝕜] G) (B : E →ₗ[𝕜] F) (k : ℕ) :
     ∏ i ∈ Finset.range k, (A ∘ₗ B).singularValues i ≤
       ∏ i ∈ Finset.range k, A.singularValues i * B.singularValues i := by
@@ -191,9 +200,9 @@ theorem prod_singularValues_comp_le (A : F →ₗ[𝕜] G) (B : E →ₗ[𝕜] F
   · rw [normDet_eq_zero_iff_ker_ne_bot.2 hker, mul_zero]
     exact mul_nonneg hA hB
 
-/-- **Horn's product inequality as weak log-majorization.** For every length `n`, the first `n`
-singular values of `A B` are weakly log-majorized by the coordinatewise products of the first `n`
-singular values of `A` and of `B`. -/
+/-- *Horn's product inequality as weak log-majorization.* For every length {lean}`n`, the first
+{lean}`n` singular values of $`A B` are weakly log-majorized by the coordinatewise products of the
+first {lean}`n` singular values of {lean}`A` and of {lean}`B`. -/
 theorem isWeaklyLogMajorizedBy_singularValues_comp (A : F →ₗ[𝕜] G) (B : E →ₗ[𝕜] F) (n : ℕ) :
     TauCeti.IsWeaklyLogMajorizedBy (fun i : Fin n ↦ (A ∘ₗ B).singularValues i)
       (fun i : Fin n ↦ A.singularValues i * B.singularValues i) where
@@ -214,10 +223,10 @@ theorem isWeaklyLogMajorizedBy_singularValues_comp (A : F →ₗ[𝕜] G) (B : E
     rw [hrange (A ∘ₗ B).singularValues, hrange fun i ↦ A.singularValues i * B.singularValues i]
     exact prod_singularValues_comp_le A B _
 
-/-- **Weak majorization of the singular values of a product.** For `A : F →ₗ[𝕜] G` and
-`B : E →ₗ[𝕜] F`, the sum of the `k` largest singular values of `A B` is at most
-`∑_{i < k} σᵢ(A) σᵢ(B)`, for every `k` (Horn–Johnson, *Topics in Matrix Analysis*,
-Theorem 3.3.14). -/
+/-- *Weak majorization of the singular values of a product.* For {lean}`A : F →ₗ[𝕜] G` and
+{lean}`B : E →ₗ[𝕜] F`, the sum of the {lean}`k` largest singular values of $`A B` is at most
+$`\sum_{i < k} \sigma_i(A) \sigma_i(B)`, for every {lean}`k` (Horn–Johnson, _Topics in Matrix
+Analysis_, Theorem 3.3.14). -/
 theorem sum_singularValues_comp_le (A : F →ₗ[𝕜] G) (B : E →ₗ[𝕜] F) (k : ℕ) :
     ∑ i ∈ Finset.range k, (A ∘ₗ B).singularValues i ≤
       ∑ i ∈ Finset.range k, A.singularValues i * B.singularValues i := by

@@ -7,28 +7,32 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.Positive.Monotone
 public import TauCeti.Analysis.InnerProductSpace.Projection.Completeness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Von Neumann's alternating projection theorem
 
-For closed subspaces `K` and `L` of a complete real or complex inner product space, with
-orthogonal projections `p` and `q`, the alternating products converge in the strong operator
-topology to the orthogonal projection onto `K ⊓ L`:
-`(p q p)ⁿ → P_(K ⊓ L)` (`Submodule.tendsto_toPointwiseConvergenceCLM_starProjection_mul_mul_pow`)
-and `(p q)ⁿ → P_(K ⊓ L)` (`Submodule.tendsto_toPointwiseConvergenceCLM_starProjection_mul_pow`).
-In the projection lattice this expresses the meet `p ⊓ q` as a strong limit of products. For
-two lines in `ℝ²` at angle `θ` one has `p q p = cos² θ • p`, so the rate of convergence depends
-on the angle between the subspaces.
+For closed subspaces $`K` and $`L` of a complete real or complex inner product space, with
+orthogonal projections $`p` and $`q`, the alternating products converge in the strong operator
+topology to the orthogonal projection onto $`K \sqcap L`: $`(p q p)^n \to P_{K \sqcap L}`
+({forward}`Submodule.tendsto_toPointwiseConvergenceCLM_starProjection_mul_mul_pow`) and
+$`(p q)^n \to P_{K \sqcap L}`
+({forward}`Submodule.tendsto_toPointwiseConvergenceCLM_starProjection_mul_pow`). In the projection
+lattice this expresses the meet $`p \sqcap q` as a strong limit of products. For two lines in
+$`\mathbb{R}^2` at angle $`\theta` one has $`p q p = \cos^2 \theta \cdot p`, so the rate of
+convergence depends on the angle between the subspaces.
 
 Both statements follow from the strong convergence of the powers of a positive contraction
-`0 ≤ T ≤ 1` to the orthogonal projection onto its fixed vectors, the kernel of `1 - T`
-(`ContinuousLinearMap.tendsto_toPointwiseConvergenceCLM_pow`). The powers decrease in the
+$`0 \le T \le 1` to the orthogonal projection onto its fixed vectors, the kernel of $`1 - T`
+({forward}`ContinuousLinearMap.tendsto_toPointwiseConvergenceCLM_pow`). The powers decrease in the
 Loewner order, so Vigier's theorem gives a strong limit, which is identified by testing it
 against the fixed vectors.
 
 ## References
 
-* J. von Neumann, *Functional Operators, Vol. II: The Geometry of Orthogonal Spaces*,
+* J. von Neumann, _Functional Operators, Vol. II: The Geometry of Orthogonal Spaces_,
   Annals of Mathematics Studies 22 (1950), Theorem 13.7.
 -/
 
@@ -76,8 +80,8 @@ private theorem tendsto_pow_of_forall_mem_iff {T : E →L[𝕜] E} (h0 : 0 ≤ T
         (by simp [hpow])).symm
   exact hP ▸ hlim x
 
-/-- The powers of a positive contraction `0 ≤ T ≤ 1` converge in the strong operator topology to
-the orthogonal projection onto the fixed vectors of `T`, the kernel of `1 - T`. -/
+/-- The powers of a positive contraction $`0 \le T \le 1` converge in the strong operator topology
+to the orthogonal projection onto the fixed vectors of {lean}`T`, the kernel of $`1 - T`. -/
 theorem tendsto_toPointwiseConvergenceCLM_pow {T : E →L[𝕜] E} (h0 : 0 ≤ T) (h1 : T ≤ 1) :
     Tendsto (fun n => toPointwiseConvergenceCLM 𝕜 (RingHom.id 𝕜) E E (T ^ n)) atTop
       (𝓝 (toPointwiseConvergenceCLM 𝕜 (RingHom.id 𝕜) E E
@@ -94,9 +98,9 @@ open ContinuousLinearMap
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [CompleteSpace E] (K L : Submodule 𝕜 E) [K.HasOrthogonalProjection] [L.HasOrthogonalProjection]
 
-/-- **Von Neumann's alternating projection theorem**, symmetric form: if `p` and `q` are the
-orthogonal projections onto closed subspaces `K` and `L`, then `(p q p)ⁿ` converges in the strong
-operator topology to the orthogonal projection onto `K ⊓ L`. -/
+/-- *Von Neumann's alternating projection theorem*, symmetric form: if $`p` and $`q` are the
+orthogonal projections onto closed subspaces {lean}`K` and {lean}`L`, then $`(p q p)^n` converges in
+the strong operator topology to the orthogonal projection onto $`K \sqcap L`. -/
 theorem tendsto_toPointwiseConvergenceCLM_starProjection_mul_mul_pow :
     Tendsto (fun n => toPointwiseConvergenceCLM 𝕜 (RingHom.id 𝕜) E E
       ((K.starProjection * L.starProjection * K.starProjection) ^ n)) atTop
@@ -130,9 +134,9 @@ theorem tendsto_toPointwiseConvergenceCLM_starProjection_mul_mul_pow :
   calc ‖v‖ = ‖K.starProjection (L.starProjection v)‖ := by rw [hv]
     _ ≤ ‖L.starProjection v‖ := K.norm_starProjection_apply_le _
 
-/-- **Von Neumann's alternating projection theorem**: if `p` and `q` are the orthogonal
-projections onto closed subspaces `K` and `L`, then `(p q)ⁿ` converges in the strong operator
-topology to the orthogonal projection onto `K ⊓ L`. -/
+/-- *Von Neumann's alternating projection theorem*: if $`p` and $`q` are the orthogonal projections
+onto closed subspaces {lean}`K` and {lean}`L`, then $`(p q)^n` converges in the strong operator
+topology to the orthogonal projection onto $`K \sqcap L`. -/
 theorem tendsto_toPointwiseConvergenceCLM_starProjection_mul_pow :
     Tendsto (fun n => toPointwiseConvergenceCLM 𝕜 (RingHom.id 𝕜) E E
       ((K.starProjection * L.starProjection) ^ n)) atTop

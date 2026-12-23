@@ -7,23 +7,31 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Orthogonal
 public import Mathlib.Analysis.InnerProductSpace.Orthonormal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting off the span of a finite orthonormal family
 
-For a finite orthonormal family `v : ι → E` in an inner product space, every vector `u` is
-`∑ i, ⟪v i, u⟫ • v i` plus a vector orthogonal to the family, and the coefficients and the
-orthogonal part are determined by `u`. So `(c, w) ↦ ∑ i, c i • v i + w` is an isomorphism of
-topological vector spaces `(ι → 𝕜) × (span 𝕜 (range v))ᗮ ≃L[𝕜] E`
-(`Orthonormal.prodOrthogonalEquiv`), with inverse
-`u ↦ (fun i ↦ ⟪v i, u⟫, u - ∑ i, ⟪v i, u⟫ • v i)`.
+For a finite orthonormal family $`v : \iota \to E` in an inner product space, every vector $`u` is
+$`\sum_i \langle v(i), u\rangle \cdot v(i)` plus a vector orthogonal to the family, and the
+coefficients and the orthogonal part are determined by $`u`. So
+$`(c, w) \mapsto \sum_i c(i) \cdot v(i) + w` is an isomorphism of topological vector spaces a
+continuous $`\Bbbk`-linear equivalence from
+$`(\iota \to \Bbbk) \times (\operatorname{span}_{\Bbbk}(\operatorname{range}(v)))^{\perp}` to $`E`
+({forward}`Orthonormal.prodOrthogonalEquiv`), with inverse
+$`u \mapsto \left((i \mapsto \langle v(i), u\rangle), u - \sum_i \langle v(i), u\rangle \cdot v(i)\right)`.
 
 ## Main definitions and results
 
-* `Submodule.mem_orthogonal_span_range_iff`: a vector is orthogonal to the span of a family iff it
-  is orthogonal to every member.
-* `Orthonormal.prodOrthogonalEquiv`: the isomorphism `(ι → 𝕜) × (span 𝕜 (range v))ᗮ ≃L[𝕜] E`,
-  with `Orthonormal.prodOrthogonalEquiv_apply` and `Orthonormal.prodOrthogonalEquiv_symm_apply`.
+* {forward}`Submodule.mem_orthogonal_span_range_iff`: a vector is orthogonal to the span of a family
+  iff it is orthogonal to every member.
+* {forward}`Orthonormal.prodOrthogonalEquiv`: the isomorphism a continuous $`\Bbbk`-linear
+  equivalence from
+  $`(\iota \to \Bbbk) \times (\operatorname{span}_{\Bbbk}(\operatorname{range}(v)))^{\perp}` to
+  $`E`, with {forward}`Orthonormal.prodOrthogonalEquiv_apply` and
+  {forward}`Orthonormal.prodOrthogonalEquiv_symm_apply`.
 -/
 
 public section
@@ -45,17 +53,18 @@ theorem Submodule.mem_orthogonal_span_range_iff {w : E} :
 
 namespace Orthonormal
 
-/-- Removing from `u` its components along an orthonormal family leaves a vector orthogonal to
+/-- Removing from {lean}`u` its components along an orthonormal family leaves a vector orthogonal to
 the family. -/
 theorem sub_sum_inner_smul_mem_orthogonal (hv : Orthonormal 𝕜 v) (u : E) :
     u - ∑ i, ⟪v i, u⟫_𝕜 • v i ∈ (span 𝕜 (range v))ᗮ :=
   Submodule.mem_orthogonal_span_range_iff.2 fun i ↦ by
     rw [inner_sub_right, hv.inner_right_fintype, sub_self]
 
-/-- **Splitting off the span of a finite orthonormal family.** For a finite orthonormal family
-`v`, the map `(c, w) ↦ ∑ i, c i • v i + w` is an isomorphism of topological vector spaces from
-`(ι → 𝕜) × (span 𝕜 (range v))ᗮ` onto `E`. Its inverse sends `u` to its coefficients `⟪v i, u⟫`
-and to `u - ∑ i, ⟪v i, u⟫ • v i`. -/
+/-- *Splitting off the span of a finite orthonormal family.* For a finite orthonormal family
+{lean}`v`, the map $`(c, w) \mapsto \sum_i c(i) \cdot v(i) + w` is an isomorphism of topological
+vector spaces from {lean}`(ι → 𝕜) × (span 𝕜 (range v))ᗮ` onto {lean}`E`. Its inverse sends $`u` to
+its coefficients $`\langle v(i), u\rangle` and to $`u - \sum_i \langle v(i), u\rangle \cdot v(i)`.
+-/
 def prodOrthogonalEquiv (hv : Orthonormal 𝕜 v) :
     ((ι → 𝕜) × (span 𝕜 (range v))ᗮ) ≃L[𝕜] E :=
   { toLinearEquiv :=
@@ -78,15 +87,15 @@ def prodOrthogonalEquiv (hv : Orthonormal 𝕜 v) :
     continuous_toFun := by fun_prop
     continuous_invFun := by fun_prop }
 
-/-- `Orthonormal.prodOrthogonalEquiv` sends `(c, w)` to `∑ i, c i • v i + w`. -/
+/-- {name}`Orthonormal.prodOrthogonalEquiv` sends $`(c, w)` to $`\sum_i c(i) \cdot v(i) + w`. -/
 @[simp]
 theorem prodOrthogonalEquiv_apply (hv : Orthonormal 𝕜 v)
     (p : (ι → 𝕜) × (span 𝕜 (range v))ᗮ) :
     hv.prodOrthogonalEquiv p = ∑ i, p.1 i • v i + (p.2 : E) := by
   rfl
 
-/-- The inverse of `Orthonormal.prodOrthogonalEquiv` sends `u` to its coefficients `⟪v i, u⟫`
-and to `u - ∑ i, ⟪v i, u⟫ • v i`. -/
+/-- The inverse of {name}`Orthonormal.prodOrthogonalEquiv` sends {lean}`u` to its coefficients
+$`\langle v(i), u\rangle` and to $`u - \sum_i \langle v(i), u\rangle \cdot v(i)`. -/
 @[simp]
 theorem prodOrthogonalEquiv_symm_apply (hv : Orthonormal 𝕜 v) (u : E) :
     hv.prodOrthogonalEquiv.symm u =

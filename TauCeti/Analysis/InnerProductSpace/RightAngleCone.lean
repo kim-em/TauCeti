@@ -7,21 +7,25 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.LinearAlgebra.Basis.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit vectors in a right-angle cone
 
-Let `u` and `w` be orthogonal vectors of a real inner product space. The vectors
-`a • u + b • w` with `0 ≤ a` and `0 ≤ b` form the closed right-angle cone spanned by `u` and `w`.
-A unit vector `v` of this cone with `⟪u, v⟫ ≤ 0` is the unit vector `‖w‖⁻¹ • w` along the second
-side (`TauCeti.eq_inv_norm_smul_of_eq_smul_add_smul_of_inner_nonpos`): the pairing with `u` is
-`a * ‖u‖ ^ 2`, so `a • u` vanishes. The ambient space may have any dimension.
+Let $`u` and $`w` be orthogonal vectors of a real inner product space. The vectors
+$`a \cdot u + b \cdot w` with $`0 \le a` and $`0 \le b` form the closed right-angle cone spanned by
+$`u` and $`w`. A unit vector $`v` of this cone with $`\langle u, v\rangle \le 0` is the unit vector
+$`\|w\|^{-1} \cdot w` along the second side
+({forward}`TauCeti.eq_inv_norm_smul_of_eq_smul_add_smul_of_inner_nonpos`): the pairing with $`u` is
+$`a \cdot \|u\|^2`, so $`a \cdot u` vanishes. The ambient space may have any dimension.
 
-When `B` is a basis indexed by `Fin 2` with `B 0 ⊥ B 1`, the cone consists of the vectors with
-nonnegative coordinates in `B`, and the statement reads
-`Module.Basis.eq_inv_norm_smul_of_repr_nonneg_of_inner_nonpos`.
+When $`B` is a basis indexed by {lean}`Fin 2` with $`B 0 \bot B 1`, the cone consists of the vectors
+with nonnegative coordinates in $`B`, and the statement reads
+{forward}`Module.Basis.eq_inv_norm_smul_of_repr_nonneg_of_inner_nonpos`.
 
-At a corner of a domain where two boundary curves meet at a right angle, with `B 0` and `B 1`
+At a corner of a domain where two boundary curves meet at a right angle, with $`B(0)` and $`B(1)`
 their directions at the corner, the cone is the set of directions into the domain, and the
 statement says that a unit direction into the domain making a non-acute angle with the first curve
 is the direction of the second curve.
@@ -35,8 +39,8 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 namespace TauCeti
 
-/-- If `u ⊥ w`, a unit vector `v = a • u + b • w` with `0 ≤ a`, `0 ≤ b` and
-nonpositive inner product with `u` is the unit vector `‖w‖⁻¹ • w`. -/
+/-- If $`u \bot w`, a unit vector $`v = a \cdot u + b \cdot w` with $`0 \le a`, $`0 \le b` and
+nonpositive inner product with {lean}`u` is the unit vector {lean}`‖w‖⁻¹ • w`. -/
 theorem eq_inv_norm_smul_of_eq_smul_add_smul_of_inner_nonpos {u w v : V} {a b : ℝ}
     (horth : ⟪u, w⟫_ℝ = 0) (ha : 0 ≤ a) (hb : 0 ≤ b) (hv : v = a • u + b • w)
     (hnorm : ‖v‖ = 1) (hinner : ⟪u, v⟫_ℝ ≤ 0) :
@@ -56,8 +60,8 @@ end TauCeti
 
 namespace Module.Basis
 
-/-- If `B 0 ⊥ B 1`, a unit vector with nonnegative coordinates in the basis `B` and nonpositive
-inner product with `B 0` is the unit vector `‖B 1‖⁻¹ • B 1`. -/
+/-- If $`B 0 \bot B 1`, a unit vector with nonnegative coordinates in the basis {lean}`B` and
+nonpositive inner product with {lean}`B 0` is the unit vector {lean}`‖B 1‖⁻¹ • B 1`. -/
 theorem eq_inv_norm_smul_of_repr_nonneg_of_inner_nonpos (B : Basis (Fin 2) ℝ V) {v : V}
     (horth : ⟪B 0, B 1⟫_ℝ = 0) (hnorm : ‖v‖ = 1) (hcoord : ∀ i, 0 ≤ B.repr v i)
     (hinner : ⟪B 0, v⟫_ℝ ≤ 0) :

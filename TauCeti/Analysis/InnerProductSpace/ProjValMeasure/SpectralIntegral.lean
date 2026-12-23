@@ -16,88 +16,117 @@ import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.MeasureTheory.VectorMeasure.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unbounded spectral integration against a projection-valued measure
 
-Let `P` be a normalized projection-valued measure on an arbitrary measurable space `X` acting on a
-complex Hilbert space `H`, with finite diagonal scalar measures `P.diag x` and polarized complex
-measures `P.polarizedComplexMeasure y x`. For an arbitrary measurable symbol `f : X → ℂ`, this file
-constructs the unbounded spectral integral `P.spectralIntegral f hf : H →ₗ.[ℂ] H` on its maximal
-second-moment domain
+Let $`P` be a normalized projection-valued measure on an arbitrary measurable space $`X` acting on a
+complex Hilbert space $`H`, with finite diagonal scalar measures {name}`TauCeti.ProjValMeasure.diag`
+of $`P` at $`x` and polarized complex measures
+{name}`TauCeti.ProjValMeasure.polarizedComplexMeasure` of $`P` at $`y` and $`x`. For an arbitrary
+measurable symbol $`f : X \to \mathbb{C}`, this file constructs the unbounded spectral integral
+$`\operatorname{spectralIntegral}_P(f, hf)`, a partial $`\mathbb{C}`-linear operator from $`H` to
+$`H`, on its maximal second-moment domain
 
-`{x : H | ∫⁻ t, ‖f t‖ₑ ^ 2 ∂(P.diag x) < ∞}`
+$`\{x \in H \mid \int^{-} \|f(t)\|_e^2 \, d\operatorname{diag}_P(x)(t) < \infty\}`
 
-as the strong limit of the bounded Borel integrals `P.integral` of the level-set truncations
-`BoundedBorelFunction.truncate f hf M` as `M → ∞` (`tendsto_integral_truncate_spectralIntegral`). No
-topological or countability assumption is placed on `X`, and no separability assumption is placed
-on `H`.
+as the strong limit of the bounded Borel integrals $`\int \cdot \, dP` of the level-set truncations
+{name (full := TauCeti.BoundedBorelFunction.truncate)}`BoundedBorelFunction.truncate` of $`f`, $`hf`
+at level $`M` as $`M \to \infty`
+({forward (full := TauCeti.ProjValMeasure.tendsto_integral_truncate_spectralIntegral)}`tendsto_integral_truncate_spectralIntegral`).
+No topological or countability assumption is placed on $`X`, and no separability assumption is
+placed on $`H`.
 
 ## Main declarations
 
-* `ProjValMeasure.spectralIntegral`: the unbounded partial linear operator `∫ f dP` of a measurable
-  symbol `f : X → ℂ`, with domain `{x : H | ∫⁻ t, ‖f t‖ₑ ^ 2 ∂(P.diag x) < ∞}`
-  (`mem_spectralIntegral_domain_iff`, `spectralIntegral_star_domain`,
-  `mem_spectralIntegral_domain_iff_memLp`, and
-  `mem_spectralIntegral_domain_iff_integrable_norm_sq`).
-* `ProjValMeasure.spectralIntegral_domain_le_of_ae_norm_sq_le` and
-  `ProjValMeasure.spectralIntegral_domain_le_of_ae_norm_le`: almost-everywhere affine growth
-  bounds give inclusion of full spectral domains, without sign conditions on the coefficients.
-* `ProjValMeasure.dense_spectralIntegral_domain`,
-  `ProjValMeasure.spectralIntegral_hasCore_iSup_range_proj`, and
-  `ProjValMeasure.spectralIntegral_hasCore_iSup_range_proj_norm_le`: the domain of
-  `P.spectralIntegral f hf` is dense in `H`, and the supremum of the ranges of any family of
-  spectral projections converging strongly to the identity along a nontrivial (`NeBot`) filter and
-  mapping into the domain (in particular `⨆ n : ℕ, LinearMap.range (P.proj {‖f‖ ≤ n} _)`)
-  is a graph core for `P.spectralIntegral f hf`.
-* `ProjValMeasure.norm_sq_spectralIntegral_apply` and `ProjValMeasure.diag_spectralIntegral`: the
-  second-moment norm identity `‖P.spectralIntegral f hf x‖ ^ 2 = ∫ t, ‖f t‖ ^ 2 ∂(P.diag x)` and
-  the diagonal measure density `P.diag (P.spectralIntegral f hf x) = (P.diag x).withDensity _`.
-* `ProjValMeasure.integrable_polarizedComplexMeasure_of_mem_spectralIntegral_domain` and
-  `ProjValMeasure.integrable_polarizedComplexMeasure_of_mem_spectralIntegral_domain_left`: when
-  either vector belongs to the domain, `f` is integrable against `P.polarizedComplexMeasure y x`.
-* `ProjValMeasure.inner_spectralIntegral_apply`,
-  `ProjValMeasure.inner_spectralIntegral_apply_left`,
-  `ProjValMeasure.spectralIntegral_apply_eq_of_inner`,
-  `ProjValMeasure.polarizedComplexMeasure_spectralIntegral_right`,
-  `ProjValMeasure.polarizedComplexMeasure_spectralIntegral_left`, and
-  `ProjValMeasure.eq_spectralIntegral_of_domain_of_inner`: matrix-element and weighted-measure
-  formulas for `P.spectralIntegral f hf`, and uniqueness from the domain and matrix elements.
-* `ProjValMeasure.mem_spectralIntegral_domain_congr_ae`,
-  `ProjValMeasure.spectralIntegral_apply_congr_ae`,
-  `ProjValMeasure.spectralIntegral_coe_boundedBorelFunction`,
-  `ProjValMeasure.mem_spectralIntegral_domain_of_ae_eq_boundedBorelFunction`,
-  `ProjValMeasure.spectralIntegral_apply_of_ae_eq_boundedBorelFunction`,
-  `ProjValMeasure.integral_apply_mem_spectralIntegral_domain`,
-  `ProjValMeasure.spectralIntegral_integral_apply`,
-  `ProjValMeasure.spectralIntegral_proj_apply`,
-  `ProjValMeasure.proj_mem_spectralIntegral_domain_of_bound`,
-  `ProjValMeasure.spectralIntegral_proj_eq_integral_indicator_of_ae_eq`, and
-  `ProjValMeasure.spectralIntegral_proj_norm_le_eq_integral_truncate`: vectorwise a.e. congruence,
-  compatibility and intertwining with the bounded Borel integral `P.integral`, spectral
-  projections `P.proj`, and level-set truncations.
-* `ProjValMeasure.spectralIntegral_eq_zero_iff`,
-  `ProjValMeasure.spectralIntegral_eq_spectralIntegral_iff`, and
-  `ProjValMeasure.spectralIntegral_map`: `P`-almost-everywhere characterizations of vanishing and
-  equality, and change of variables along measurable maps.
-* `ProjValMeasure.adjoint_spectralIntegral`, `ProjValMeasure.isClosed_spectralIntegral`,
-  `ProjValMeasure.norm_adjoint_spectralIntegral_apply`,
-  `ProjValMeasure.isSelfAdjoint_spectralIntegral_iff`,
-  `ProjValMeasure.isSelfAdjoint_spectralIntegral_iff_proj_im_ne_zero_eq_zero`, and
-  `ProjValMeasure.isSelfAdjoint_spectralIntegral_ofReal`: the Hilbert adjoint
-  is the spectral integral of `star f` (with the same domain), every spectral integral is closed and
-  normal, and it is self-adjoint if and only if `star f =ᶠ[P.ae] f` (equivalently, the projection
-  of `{t | (f t).im ≠ 0}` vanishes).
-* `ProjValMeasure.existsUnique_spectralIntegral`: existence and uniqueness of the closed densely
-  defined partial operator with the second-moment domain and polarized-measure matrix elements,
-  together with its norm-square and adjoint laws.
+* {forward (full := TauCeti.ProjValMeasure.spectralIntegral)}`ProjValMeasure.spectralIntegral`: the
+  unbounded partial linear operator $`\int f \, dP` of a measurable symbol $`f : X \to \mathbb{C}`,
+  with domain $`\{x \in H \mid \int^{-} \|f(t)\|_e^2 \, d\operatorname{diag}_P(x)(t) < \infty\}`
+  ({forward (full := TauCeti.ProjValMeasure.mem_spectralIntegral_domain_iff)}`mem_spectralIntegral_domain_iff`,
+  {forward (full := TauCeti.ProjValMeasure.spectralIntegral_star_domain)}`spectralIntegral_star_domain`,
+  {forward (full := TauCeti.ProjValMeasure.mem_spectralIntegral_domain_iff_memLp)}`mem_spectralIntegral_domain_iff_memLp`,
+  and
+  {forward (full := TauCeti.ProjValMeasure.mem_spectralIntegral_domain_iff_integrable_norm_sq)}`mem_spectralIntegral_domain_iff_integrable_norm_sq`).
+* {forward (full := TauCeti.ProjValMeasure.spectralIntegral_domain_le_of_ae_norm_sq_le)}`ProjValMeasure.spectralIntegral_domain_le_of_ae_norm_sq_le`
+  and
+  {forward (full := TauCeti.ProjValMeasure.spectralIntegral_domain_le_of_ae_norm_le)}`ProjValMeasure.spectralIntegral_domain_le_of_ae_norm_le`:
+  almost-everywhere affine growth bounds give inclusion of full spectral domains, without sign
+  conditions on the coefficients.
+* {forward (full := TauCeti.ProjValMeasure.dense_spectralIntegral_domain)}`ProjValMeasure.dense_spectralIntegral_domain`,
+  {forward (full := TauCeti.ProjValMeasure.spectralIntegral_hasCore_iSup_range_proj)}`ProjValMeasure.spectralIntegral_hasCore_iSup_range_proj`,
+  and
+  {forward (full := TauCeti.ProjValMeasure.spectralIntegral_hasCore_iSup_range_proj_norm_le)}`ProjValMeasure.spectralIntegral_hasCore_iSup_range_proj_norm_le`:
+  the domain of $`\operatorname{spectralIntegral}_P(f, hf)` is dense in $`H`, and the supremum of
+  the ranges of any family of spectral projections converging strongly to the identity along a
+  nontrivial ({name}`Filter.NeBot`) filter and mapping into the domain (in particular
+  $`\sup_{n \in \mathbb{N}} \operatorname{range}(\operatorname{proj}_P(\{\|f\| \le n\}))`) is a
+  graph core for {forward}`TauCeti.ProjValMeasure.spectralIntegral` (of $`P`, $`f` and $`hf`).
+* {forward (full := TauCeti.ProjValMeasure.norm_sq_spectralIntegral_apply)}`ProjValMeasure.norm_sq_spectralIntegral_apply`
+  and
+  {forward (full := TauCeti.ProjValMeasure.diag_spectralIntegral)}`ProjValMeasure.diag_spectralIntegral`:
+  the second-moment norm identity
+  $`\|\operatorname{spectralIntegral}_P(f, hf)(x)\|^2 = \int \|f(t)\|^2 \, d\operatorname{diag}_P(x)(t)`
+  and the diagonal measure density
+  $`\operatorname{diag}_P(\operatorname{spectralIntegral}_P(f, hf)(x)) = \operatorname{withDensity}(\operatorname{diag}_P(x), \ldots)`.
+* {forward (full := TauCeti.ProjValMeasure.integrable_polarizedComplexMeasure_of_mem_spectralIntegral_domain)}`ProjValMeasure.integrable_polarizedComplexMeasure_of_mem_spectralIntegral_domain`
+  and
+  {forward (full := TauCeti.ProjValMeasure.integrable_polarizedComplexMeasure_of_mem_spectralIntegral_domain_left)}`ProjValMeasure.integrable_polarizedComplexMeasure_of_mem_spectralIntegral_domain_left`:
+  when either vector belongs to the domain, $`f` is integrable against
+  {name}`TauCeti.ProjValMeasure.polarizedComplexMeasure` of $`P` at $`y` and $`x`.
+* {forward (full := TauCeti.ProjValMeasure.inner_spectralIntegral_apply)}`ProjValMeasure.inner_spectralIntegral_apply`,
+  {forward (full := TauCeti.ProjValMeasure.inner_spectralIntegral_apply_left)}`ProjValMeasure.inner_spectralIntegral_apply_left`,
+  {forward (full := TauCeti.ProjValMeasure.spectralIntegral_apply_eq_of_inner)}`ProjValMeasure.spectralIntegral_apply_eq_of_inner`,
+  {forward (full := TauCeti.ProjValMeasure.polarizedComplexMeasure_spectralIntegral_right)}`ProjValMeasure.polarizedComplexMeasure_spectralIntegral_right`,
+  {forward (full := TauCeti.ProjValMeasure.polarizedComplexMeasure_spectralIntegral_left)}`ProjValMeasure.polarizedComplexMeasure_spectralIntegral_left`,
+  and
+  {forward (full := TauCeti.ProjValMeasure.eq_spectralIntegral_of_domain_of_inner)}`ProjValMeasure.eq_spectralIntegral_of_domain_of_inner`:
+  matrix-element and weighted-measure formulas for $`\operatorname{spectralIntegral}_P(f, hf)`, and
+  uniqueness from the domain and matrix elements.
+* {forward (full := TauCeti.ProjValMeasure.mem_spectralIntegral_domain_congr_ae)}`ProjValMeasure.mem_spectralIntegral_domain_congr_ae`,
+  {forward (full := TauCeti.ProjValMeasure.spectralIntegral_apply_congr_ae)}`ProjValMeasure.spectralIntegral_apply_congr_ae`,
+  {forward (full := TauCeti.ProjValMeasure.spectralIntegral_coe_boundedBorelFunction)}`ProjValMeasure.spectralIntegral_coe_boundedBorelFunction`,
+  {forward (full := TauCeti.ProjValMeasure.mem_spectralIntegral_domain_of_ae_eq_boundedBorelFunction)}`ProjValMeasure.mem_spectralIntegral_domain_of_ae_eq_boundedBorelFunction`,
+  {forward (full := TauCeti.ProjValMeasure.spectralIntegral_apply_of_ae_eq_boundedBorelFunction)}`ProjValMeasure.spectralIntegral_apply_of_ae_eq_boundedBorelFunction`,
+  {forward (full := TauCeti.ProjValMeasure.integral_apply_mem_spectralIntegral_domain)}`ProjValMeasure.integral_apply_mem_spectralIntegral_domain`,
+  {forward (full := TauCeti.ProjValMeasure.spectralIntegral_integral_apply)}`ProjValMeasure.spectralIntegral_integral_apply`,
+  {forward (full := TauCeti.ProjValMeasure.spectralIntegral_proj_apply)}`ProjValMeasure.spectralIntegral_proj_apply`,
+  {forward (full := TauCeti.ProjValMeasure.proj_mem_spectralIntegral_domain_of_bound)}`ProjValMeasure.proj_mem_spectralIntegral_domain_of_bound`,
+  {forward (full := TauCeti.ProjValMeasure.spectralIntegral_proj_eq_integral_indicator_of_ae_eq)}`ProjValMeasure.spectralIntegral_proj_eq_integral_indicator_of_ae_eq`,
+  and
+  {forward (full := TauCeti.ProjValMeasure.spectralIntegral_proj_norm_le_eq_integral_truncate)}`ProjValMeasure.spectralIntegral_proj_norm_le_eq_integral_truncate`:
+  vectorwise a.e. congruence, compatibility and intertwining with the bounded Borel integral
+  {name}`TauCeti.ProjValMeasure.integral` of $`P`, spectral projections
+  {name}`TauCeti.ProjValMeasure.proj` of $`P`, and level-set truncations.
+* {forward (full := TauCeti.ProjValMeasure.spectralIntegral_eq_zero_iff)}`ProjValMeasure.spectralIntegral_eq_zero_iff`,
+  {forward (full := TauCeti.ProjValMeasure.spectralIntegral_eq_spectralIntegral_iff)}`ProjValMeasure.spectralIntegral_eq_spectralIntegral_iff`,
+  and
+  {forward (full := TauCeti.ProjValMeasure.spectralIntegral_map)}`ProjValMeasure.spectralIntegral_map`:
+  $`P`-almost-everywhere characterizations of vanishing and equality, and change of variables along
+  measurable maps.
+* {forward (full := TauCeti.ProjValMeasure.adjoint_spectralIntegral)}`ProjValMeasure.adjoint_spectralIntegral`,
+  {forward (full := TauCeti.ProjValMeasure.isClosed_spectralIntegral)}`ProjValMeasure.isClosed_spectralIntegral`,
+  {forward (full := TauCeti.ProjValMeasure.norm_adjoint_spectralIntegral_apply)}`ProjValMeasure.norm_adjoint_spectralIntegral_apply`,
+  {forward (full := TauCeti.ProjValMeasure.isSelfAdjoint_spectralIntegral_iff)}`ProjValMeasure.isSelfAdjoint_spectralIntegral_iff`,
+  {forward (full := TauCeti.ProjValMeasure.isSelfAdjoint_spectralIntegral_iff_proj_im_ne_zero_eq_zero)}`ProjValMeasure.isSelfAdjoint_spectralIntegral_iff_proj_im_ne_zero_eq_zero`,
+  and
+  {forward (full := TauCeti.ProjValMeasure.isSelfAdjoint_spectralIntegral_ofReal)}`ProjValMeasure.isSelfAdjoint_spectralIntegral_ofReal`:
+  the Hilbert adjoint is the spectral integral of $`\operatorname{star}(f)` (with the same domain),
+  every spectral integral is closed and normal, and it is self-adjoint if and only if
+  $`\operatorname{star}(f) = f` almost everywhere with respect to $`P` (equivalently, the projection
+  of $`\{t \mid \operatorname{im}(f(t)) \ne 0\}` vanishes).
+* {forward (full := TauCeti.ProjValMeasure.existsUnique_spectralIntegral)}`ProjValMeasure.existsUnique_spectralIntegral`:
+  existence and uniqueness of the closed densely defined partial operator with the second-moment
+  domain and polarized-measure matrix elements, together with its norm-square and adjoint laws.
 
 ## References
 
-* G. Teschl, *Mathematical Methods in Quantum Mechanics*, Graduate Studies in Mathematics 99,
+* G. Teschl, _Mathematical Methods in Quantum Mechanics_, Graduate Studies in Mathematics 99,
   American Mathematical Society, 2009, Section 3.1, Theorem 3.2.
-* W. Rudin, *Functional Analysis*, 2nd ed., McGraw–Hill, 1991, Theorem 13.24.
-* K. Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Graduate Texts in
+* W. Rudin, _Functional Analysis_, 2nd ed., McGraw–Hill, 1991, Theorem 13.24.
+* K. Schmüdgen, _Unbounded Self-adjoint Operators on Hilbert Space_, Graduate Texts in
   Mathematics 265, Springer, 2012, Section 4.3.
 
 ## Kernels and spectral atoms
@@ -123,7 +152,7 @@ variable {X H : Type*} [MeasurableSpace X]
 
 /-! ## Construction of the unbounded spectral integral -/
 
-/-- The maximal second-moment submodule `{x : H | ∫⁻ t, ‖f t‖ₑ ^ 2 ∂(P.diag x) < ∞}`. -/
+/-- The maximal second-moment submodule {lean}`{x : H | ∫⁻ t, ‖f t‖ₑ ^ 2 ∂(P.diag x) < ∞}`. -/
 private def spectralIntegralDomain (P : ProjValMeasure X H) (f : X → ℂ) : Submodule ℂ H where
   carrier := {x : H | ∫⁻ t, ‖f t‖ₑ ^ 2 ∂(P.diag x) < ∞}
   zero_mem' := by simp [P.diag_zero]
@@ -140,7 +169,7 @@ private def spectralIntegralDomain (P : ProjValMeasure X H) (f : X → ℂ) : Su
     exact ENNReal.mul_lt_top (ENNReal.pow_lt_top eNorm_lt_top) hx
 
 /-- On the second-moment domain, the bounded integrals of the real-threshold level-set truncations
-form a Cauchy filter in `H`. -/
+form a Cauchy filter in {lean}`H`. -/
 private theorem cauchy_map_integral_truncate (P : ProjValMeasure X H) {f : X → ℂ}
     (hf : Measurable f) (x : spectralIntegralDomain P f) :
     Cauchy (Filter.map (fun M : ℝ =>
@@ -178,11 +207,12 @@ private def spectralIntegralAux (P : ProjValMeasure X H) (f : X → ℂ) (hf : M
     (x : spectralIntegralDomain P f) : H :=
   limUnder (atTop : Filter ℝ) fun M : ℝ => P.integral (BoundedBorelFunction.truncate f hf M) x
 
-/-- The **unbounded spectral integral** `P.spectralIntegral f hf` of a measurable symbol
-`f : X → ℂ` against a projection-valued measure `P`, as a partial linear operator `H →ₗ.[ℂ] H`.
-Its domain is the maximal second-moment subspace `{x : H | ∫⁻ t, ‖f t‖ₑ ^ 2 ∂(P.diag x) < ∞}`
-(`mem_spectralIntegral_domain_iff`), and its matrix elements are the integrals of `f` against the
-polarized complex measures (`inner_spectralIntegral_apply`). -/
+/-- The *unbounded spectral integral* {lean}`P.spectralIntegral f hf` of a measurable symbol
+$`f : X \to \mathbb{C}` against a projection-valued measure {lean}`P`, as a partial linear operator
+{lean}`H →ₗ.[ℂ] H`. Its domain is the maximal second-moment subspace
+{lean}`{x : H | ∫⁻ t, ‖f t‖ₑ ^ 2 ∂(P.diag x) < ∞}` ({forward}`mem_spectralIntegral_domain_iff`), and
+its matrix elements are the integrals of {lean}`f` against the polarized complex measures
+({forward}`inner_spectralIntegral_apply`). -/
 def spectralIntegral (P : ProjValMeasure X H) (f : X → ℂ) (hf : Measurable f) : H →ₗ.[ℂ] H where
   domain := spectralIntegralDomain P f
   toFun :=
@@ -205,8 +235,9 @@ def spectralIntegral (P : ProjValMeasure X H) (f : X → ℂ) (hf : Measurable f
             (((hlim x).const_smul c).congr fun M =>
               (map_smul (P.integral (BoundedBorelFunction.truncate f hf M)) c (x : H)).symm) }
 
-/-- On the domain of `P.spectralIntegral f hf`, the bounded integrals of the level-set truncations
-`BoundedBorelFunction.truncate f hf M` converge to `P.spectralIntegral f hf x` as `M → ∞`. -/
+/-- On the domain of {lean}`P.spectralIntegral f hf`, the bounded integrals of the level-set
+truncations {name (full := TauCeti.BoundedBorelFunction.truncate)}`BoundedBorelFunction.truncate` of
+$`f`, $`hf` at level $`M` converge to {lean}`P.spectralIntegral f hf x` as $`M \to \infty`. -/
 theorem tendsto_integral_truncate_spectralIntegral (P : ProjValMeasure X H) {f : X → ℂ}
     (hf : Measurable f) (x : (P.spectralIntegral f hf).domain) :
     Tendsto (fun M : ℝ => P.integral (BoundedBorelFunction.truncate f hf M) x) atTop
@@ -215,8 +246,8 @@ theorem tendsto_integral_truncate_spectralIntegral (P : ProjValMeasure X H) {f :
 
 /-! ## Domain, spectral cutoffs, and density -/
 
-/-- A vector `x : H` belongs to the domain of `P.spectralIntegral f hf` if and only if `f` has
-finite second moment against the diagonal measure `P.diag x`. -/
+/-- A vector $`x : H` belongs to the domain of {lean}`P.spectralIntegral f hf` if and only if
+{lean}`f` has finite second moment against the diagonal measure {lean}`P.diag x`. -/
 @[simp]
 theorem mem_spectralIntegral_domain_iff (P : ProjValMeasure X H) {f : X → ℂ} (hf : Measurable f)
     (x : H) :
@@ -253,16 +284,16 @@ theorem spectralIntegral_star_domain (P : ProjValMeasure X H) {f : X → ℂ}
   exact P.spectralIntegral_domain_eq_of_ae_norm_eq hsf _
     (Filter.Eventually.of_forall fun t => norm_star (f t))
 
-/-- A vector `x : H` belongs to the domain of `P.spectralIntegral f hf` if and only if `f` belongs
-to `L²(P.diag x)` (`MemLp f 2 (P.diag x)`). -/
+/-- A vector $`x : H` belongs to the domain of {lean}`P.spectralIntegral f hf` if and only if
+{lean}`f` belongs to $`L^2` of {lean}`P.diag x` ({lean}`MemLp f 2 (P.diag x)`). -/
 theorem mem_spectralIntegral_domain_iff_memLp (P : ProjValMeasure X H) {f : X → ℂ}
     (hf : Measurable f) (x : H) :
     x ∈ (P.spectralIntegral f hf).domain ↔ MemLp f 2 (P.diag x) :=
   (P.mem_spectralIntegral_domain_iff hf x).trans
     hf.aestronglyMeasurable.memLp_two_iff_lintegral_enorm_sq_lt_top.symm
 
-/-- A vector `x : H` belongs to the domain of `P.spectralIntegral f hf` if and only if
-`t ↦ ‖f t‖ ^ 2` is Bochner integrable against `P.diag x`. -/
+/-- A vector $`x : H` belongs to the domain of {lean}`P.spectralIntegral f hf` if and only if
+$`t \mapsto \|f t\|^2` is Bochner integrable against {lean}`P.diag x`. -/
 theorem mem_spectralIntegral_domain_iff_integrable_norm_sq (P : ProjValMeasure X H) {f : X → ℂ}
     (hf : Measurable f) (x : H) :
     x ∈ (P.spectralIntegral f hf).domain ↔ Integrable (fun t => ‖f t‖ ^ 2) (P.diag x) :=
@@ -313,8 +344,8 @@ theorem spectralIntegral_domain_le_of_ae_norm_le (P : ProjValMeasure X H)
   intro x hx
   exact P.mem_spectralIntegral_domain_of_ae_norm_le hf hg hx (P.ae_diag_of_ae x h)
 
-/-- Every bounded Borel operator `P.integral g` leaves the domain of `P.spectralIntegral f hf`
-invariant. -/
+/-- Every bounded Borel operator {lean}`P.integral g` leaves the domain of
+{lean}`P.spectralIntegral f hf` invariant. -/
 theorem integral_apply_mem_spectralIntegral_domain (P : ProjValMeasure X H) {f : X → ℂ}
     (hf : Measurable f) (g : BoundedBorelFunction X) {x : H}
     (hx : x ∈ (P.spectralIntegral f hf).domain) :
@@ -327,16 +358,17 @@ theorem integral_apply_mem_spectralIntegral_domain (P : ProjValMeasure X H) {f :
   exact (((P.mem_spectralIntegral_domain_iff_memLp hf x).1 hx).smul_measure
     (ENNReal.pow_lt_top eNorm_lt_top).ne).mono_measure hle
 
-/-- Every spectral projection `P.proj B hB` leaves the domain of `P.spectralIntegral f hf`
-invariant. -/
+/-- Every spectral projection {lean}`P.proj B hB` leaves the domain of
+{lean}`P.spectralIntegral f hf` invariant. -/
 theorem proj_mem_spectralIntegral_domain (P : ProjValMeasure X H) {f : X → ℂ} (hf : Measurable f)
     (B : Set X) (hB : MeasurableSet B) {x : H} (hx : x ∈ (P.spectralIntegral f hf).domain) :
     P.proj B hB x ∈ (P.spectralIntegral f hf).domain := by
   simpa only [P.integral_indicator hB] using
     P.integral_apply_mem_spectralIntegral_domain hf (BoundedBorelFunction.indicator B hB 1) hx
 
-/-- If `f` is bounded in norm by `M` `P.diag x`-almost everywhere on a measurable set `B`, then
-`P.proj B hB x` belongs to the domain of `P.spectralIntegral f hf`. -/
+/-- If {lean}`f` is bounded in norm by {lean}`M` {lean}`P.diag x`-almost everywhere on a measurable
+set {lean}`B`, then {lean}`P.proj B hB x` belongs to the domain of {lean}`P.spectralIntegral f hf`.
+-/
 theorem proj_mem_spectralIntegral_domain_of_bound (P : ProjValMeasure X H) {f : X → ℂ}
     (hf : Measurable f) {B : Set X} (hB : MeasurableSet B) {x : H} {M : ℝ}
     (hM : ∀ᵐ t ∂P.diag x, t ∈ B → ‖f t‖ ≤ M) :
@@ -344,8 +376,9 @@ theorem proj_mem_spectralIntegral_domain_of_bound (P : ProjValMeasure X H) {f : 
   rw [P.mem_spectralIntegral_domain_iff_memLp hf, P.diag_proj B hB x]
   exact MemLp.of_bound hf.aestronglyMeasurable M ((ae_restrict_iff' hB).2 hM)
 
-/-- If `f` agrees on a measurable set `B` with a bounded Borel symbol `g`, then `P.proj B hB` maps
-every vector of `H` into the domain of `P.spectralIntegral f hf`. -/
+/-- If {lean}`f` agrees on a measurable set {lean}`B` with a bounded Borel symbol {lean}`g`, then
+{lean}`P.proj B hB` maps every vector of {lean}`H` into the domain of
+{lean}`P.spectralIntegral f hf`. -/
 theorem proj_mem_spectralIntegral_domain_of_eqOn (P : ProjValMeasure X H) {f : X → ℂ}
     (hf : Measurable f) {B : Set X} (hB : MeasurableSet B) {g : BoundedBorelFunction X}
     (hfg : Set.EqOn f g B) (x : H) :
@@ -353,8 +386,8 @@ theorem proj_mem_spectralIntegral_domain_of_eqOn (P : ProjValMeasure X H) {f : X
   P.proj_mem_spectralIntegral_domain_of_bound hf hB
     (Eventually.of_forall fun t ht => (hfg ht).symm ▸ g.norm_coe_le_norm t)
 
-/-- The spectral projection of any bounded-symbol window `{t | ‖f t‖ ≤ M}` maps all of `H` into
-the domain of `P.spectralIntegral f hf`. -/
+/-- The spectral projection of any bounded-symbol window {lean}`{t | ‖f t‖ ≤ M}` maps all of
+{lean}`H` into the domain of {lean}`P.spectralIntegral f hf`. -/
 theorem proj_norm_le_mem_spectralIntegral_domain (P : ProjValMeasure X H) {f : X → ℂ}
     (hf : Measurable f) (M : ℝ) (x : H) :
     P.proj {t | ‖f t‖ ≤ M} (measurableSet_le hf.norm measurable_const) x ∈
@@ -362,7 +395,7 @@ theorem proj_norm_le_mem_spectralIntegral_domain (P : ProjValMeasure X H) {f : X
   P.proj_mem_spectralIntegral_domain_of_bound hf (measurableSet_le hf.norm measurable_const)
     (Eventually.of_forall fun _ ht => ht)
 
-/-- The second-moment domain of `P.spectralIntegral f hf` is dense in `H`. -/
+/-- The second-moment domain of {lean}`P.spectralIntegral f hf` is dense in {lean}`H`. -/
 theorem dense_spectralIntegral_domain (P : ProjValMeasure X H) {f : X → ℂ} (hf : Measurable f) :
     Dense ((P.spectralIntegral f hf).domain : Set H) := fun x =>
   mem_closure_of_tendsto (P.tendsto_proj_norm_le_apply hf x)
@@ -370,8 +403,9 @@ theorem dense_spectralIntegral_domain (P : ProjValMeasure X H) {f : X → ℂ} (
 
 /-! ## Norm-square identity, diagonal and polarized densities, and matrix elements -/
 
-/-- **Second-moment norm identity** for the unbounded spectral integral: for `x` in the domain of
-`P.spectralIntegral f hf`, `‖P.spectralIntegral f hf x‖ ^ 2 = ∫ t, ‖f t‖ ^ 2 ∂(P.diag x)`. -/
+/-- *Second-moment norm identity* for the unbounded spectral integral: for {lean}`x` in the domain
+of {lean}`P.spectralIntegral f hf`,
+{lean}`‖P.spectralIntegral f hf x‖ ^ 2 = ∫ t, ‖f t‖ ^ 2 ∂(P.diag x)`. -/
 theorem norm_sq_spectralIntegral_apply (P : ProjValMeasure X H) {f : X → ℂ} (hf : Measurable f)
     (x : (P.spectralIntegral f hf).domain) :
     ‖P.spectralIntegral f hf x‖ ^ 2 = ∫ t, ‖f t‖ ^ 2 ∂(P.diag x) := by
@@ -396,8 +430,9 @@ theorem norm_sq_spectralIntegral_apply (P : ProjValMeasure X H) {f : X → ℂ} 
   exact hdom.congr fun M =>
     (P.norm_sq_integral_apply (BoundedBorelFunction.truncate f hf M) x).symm
 
-/-- For `x` in the domain of `P.spectralIntegral f hf`, `P.spectralIntegral f hf x = 0` if and
-only if `f = 0` almost everywhere for `P.diag x`. -/
+/-- For {lean}`x` in the domain of {lean}`P.spectralIntegral f hf`,
+{lean}`P.spectralIntegral f hf x = 0` if and only if $`f = 0` almost everywhere for
+{lean}`P.diag x`. -/
 theorem spectralIntegral_apply_eq_zero_iff (P : ProjValMeasure X H) {f : X → ℂ}
     (hf : Measurable f) (x : (P.spectralIntegral f hf).domain) :
     P.spectralIntegral f hf x = 0 ↔ f =ᵐ[P.diag x] 0 := by
@@ -407,8 +442,9 @@ theorem spectralIntegral_apply_eq_zero_iff (P : ProjValMeasure X H) {f : X → �
     integral_eq_zero_iff_of_nonneg (fun _ => sq_nonneg _) hint]
   simp [EventuallyEq]
 
-/-- For `x` in the domain of `P.spectralIntegral f hf` and every `y : H`, the symbol `f` is
-integrable against the polarized complex measure `P.polarizedComplexMeasure y x`. -/
+/-- For {lean}`x` in the domain of {lean}`P.spectralIntegral f hf` and every $`y : H`, the symbol
+{lean}`f` is integrable against the polarized complex measure {lean}`P.polarizedComplexMeasure y x`.
+-/
 theorem integrable_polarizedComplexMeasure_of_mem_spectralIntegral_domain
     (P : ProjValMeasure X H) {f : X → ℂ} (hf : Measurable f)
     {x : H} (hx : x ∈ (P.spectralIntegral f hf).domain) (y : H) :
@@ -416,8 +452,9 @@ theorem integrable_polarizedComplexMeasure_of_mem_spectralIntegral_domain
   P.integrable_polarizedComplexMeasure_of_memLp
     ((P.mem_spectralIntegral_domain_iff_memLp hf x).1 hx) y
 
-/-- For `y` in the domain of `P.spectralIntegral f hf` and every `x : H`, the symbol `f` is
-integrable against the polarized complex measure `P.polarizedComplexMeasure y x`. -/
+/-- For {lean}`y` in the domain of {lean}`P.spectralIntegral f hf` and every $`x : H`, the symbol
+{lean}`f` is integrable against the polarized complex measure {lean}`P.polarizedComplexMeasure y x`.
+-/
 theorem integrable_polarizedComplexMeasure_of_mem_spectralIntegral_domain_left
     (P : ProjValMeasure X H) {f : X → ℂ} (hf : Measurable f)
     {y : H} (hy : y ∈ (P.spectralIntegral f hf).domain) (x : H) :
@@ -425,9 +462,9 @@ theorem integrable_polarizedComplexMeasure_of_mem_spectralIntegral_domain_left
   P.integrable_polarizedComplexMeasure_of_memLp_left
     ((P.mem_spectralIntegral_domain_iff_memLp hf y).1 hy) x
 
-/-- **Matrix elements of the unbounded spectral integral.** For `x` in the domain of
-`P.spectralIntegral f hf` and any `y : H`, `⟪y, P.spectralIntegral f hf x⟫_ℂ` is the scalar
-integral of `f` against `P.polarizedComplexMeasure y x`. -/
+/-- *Matrix elements of the unbounded spectral integral.* For {lean}`x` in the domain of
+{lean}`P.spectralIntegral f hf` and any $`y : H`, {lean}`⟪y, P.spectralIntegral f hf x⟫_ℂ` is the
+scalar integral of {lean}`f` against {lean}`P.polarizedComplexMeasure y x`. -/
 theorem inner_spectralIntegral_apply (P : ProjValMeasure X H) {f : X → ℂ} (hf : Measurable f)
     (x : (P.spectralIntegral f hf).domain) (y : H) :
     ⟪y, P.spectralIntegral f hf x⟫_ℂ =
@@ -451,7 +488,8 @@ theorem inner_spectralIntegral_apply (P : ProjValMeasure X H) {f : X → ℂ} (h
     P.integral_polarizedComplexMeasure_eq_inner_integral
       (BoundedBorelFunction.truncate f hf M) y x
 
-/-- Characterization of `P.spectralIntegral f hf x` by its matrix elements against all `y : H`. -/
+/-- Characterization of {lean}`P.spectralIntegral f hf x` by its matrix elements against all
+$`y : H`. -/
 theorem spectralIntegral_apply_eq_of_inner (P : ProjValMeasure X H) {f : X → ℂ}
     (hf : Measurable f) (x : (P.spectralIntegral f hf).domain) {w : H}
     (h : ∀ y : H, ⟪y, w⟫_ℂ =
@@ -461,9 +499,9 @@ theorem spectralIntegral_apply_eq_of_inner (P : ProjValMeasure X H) {f : X → �
   intro y
   rw [P.inner_spectralIntegral_apply hf x y, h y]
 
-/-- **Left-slot matrix elements of the unbounded spectral integral.** For `y` in the domain of
-`P.spectralIntegral f hf` and any `x : H`, `⟪P.spectralIntegral f hf y, x⟫_ℂ` is the scalar
-integral of `star (f t)` against `P.polarizedComplexMeasure y x`. -/
+/-- *Left-slot matrix elements of the unbounded spectral integral.* For {lean}`y` in the domain of
+{lean}`P.spectralIntegral f hf` and any $`x : H`, {lean}`⟪P.spectralIntegral f hf y, x⟫_ℂ` is the
+scalar integral of $`\operatorname{star}(f(t))` against {lean}`P.polarizedComplexMeasure y x`. -/
 theorem inner_spectralIntegral_apply_left (P : ProjValMeasure X H) {f : X → ℂ} (hf : Measurable f)
     (y : (P.spectralIntegral f hf).domain) (x : H) :
     ⟪P.spectralIntegral f hf y, x⟫_ℂ =
@@ -472,8 +510,8 @@ theorem inner_spectralIntegral_apply_left (P : ProjValMeasure X H) {f : X → �
     ← P.integral_polarizedComplexMeasure_star f x y]
   simp only [RCLike.star_def]
 
-/-- **Intertwining with bounded Borel operators**: `P.spectralIntegral f hf` commutes with
-`P.integral g` on its domain. -/
+/-- *Intertwining with bounded Borel operators*: {lean}`P.spectralIntegral f hf` commutes with
+{lean}`P.integral g` on its domain. -/
 theorem spectralIntegral_integral_apply (P : ProjValMeasure X H) {f : X → ℂ} (hf : Measurable f)
     (g : BoundedBorelFunction X) (x : (P.spectralIntegral f hf).domain) :
     P.spectralIntegral f hf
@@ -488,8 +526,8 @@ theorem spectralIntegral_integral_apply (P : ProjValMeasure X H) {f : X → ℂ}
   rw [P.inner_spectralIntegral_apply, hpol, ← P.inner_spectralIntegral_apply,
     P.inner_integral_star_left]
 
-/-- Every spectral projection `P.proj B hB` commutes with `P.spectralIntegral f hf` on its
-domain. -/
+/-- Every spectral projection {lean}`P.proj B hB` commutes with {lean}`P.spectralIntegral f hf` on
+its domain. -/
 theorem spectralIntegral_proj_apply (P : ProjValMeasure X H) {f : X → ℂ} (hf : Measurable f)
     (B : Set X) (hB : MeasurableSet B) (x : (P.spectralIntegral f hf).domain) :
     P.spectralIntegral f hf ⟨P.proj B hB x, P.proj_mem_spectralIntegral_domain hf B hB x.property⟩ =
@@ -497,8 +535,8 @@ theorem spectralIntegral_proj_apply (P : ProjValMeasure X H) {f : X → ℂ} (hf
   simpa only [P.integral_indicator hB] using
     P.spectralIntegral_integral_apply hf (BoundedBorelFunction.indicator B hB 1) x
 
-/-- The diagonal scalar measure of `P.spectralIntegral f hf x` is `P.diag x` weighted by
-`t ↦ ‖f t‖ₑ ^ 2`. -/
+/-- The diagonal scalar measure of {lean}`P.spectralIntegral f hf x` is {lean}`P.diag x` weighted by
+{lean}`fun t => ‖f t‖ₑ ^ 2`. -/
 @[simp]
 theorem diag_spectralIntegral (P : ProjValMeasure X H) {f : X → ℂ} (hf : Measurable f)
     (x : (P.spectralIntegral f hf).domain) :
@@ -522,8 +560,8 @@ theorem diag_spectralIntegral (P : ProjValMeasure X H) {f : X → ℂ} (hf : Mea
         MeasureTheory.ofReal_setIntegral_norm_sq_eq hint.integrableOn
     _ = ((P.diag x).withDensity fun t => ‖f t‖ₑ ^ 2) B := (withDensity_apply _ hB).symm
 
-/-- Applying `P.spectralIntegral f hf` in the linear argument weights the polarized complex measure
-by `f`. -/
+/-- Applying {lean}`P.spectralIntegral f hf` in the linear argument weights the polarized complex
+measure by {lean}`f`. -/
 theorem polarizedComplexMeasure_spectralIntegral_right (P : ProjValMeasure X H) {f : X → ℂ}
     (hf : Measurable f) (y : H) (x : (P.spectralIntegral f hf).domain) :
     P.polarizedComplexMeasure y (P.spectralIntegral f hf x) =
@@ -534,8 +572,8 @@ theorem polarizedComplexMeasure_spectralIntegral_right (P : ProjValMeasure X H) 
     ← VectorMeasure.withDensity_apply
       (P.integrable_polarizedComplexMeasure_of_mem_spectralIntegral_domain hf x.property y)]
 
-/-- Applying `P.spectralIntegral f hf` in the conjugate-linear argument weights the polarized
-complex measure by `star f`. -/
+/-- Applying {lean}`P.spectralIntegral f hf` in the conjugate-linear argument weights the polarized
+complex measure by {lean}`star f`. -/
 theorem polarizedComplexMeasure_spectralIntegral_left (P : ProjValMeasure X H) {f : X → ℂ}
     (hf : Measurable f) (y : (P.spectralIntegral f hf).domain) (x : H) :
     P.polarizedComplexMeasure (P.spectralIntegral f hf y) x =
@@ -551,9 +589,9 @@ theorem polarizedComplexMeasure_spectralIntegral_left (P : ProjValMeasure X H) {
       (P.integrable_polarizedComplexMeasure_of_mem_spectralIntegral_domain_left hsf hy' x)]
   simp only [Pi.star_apply]
 
-/-- A partial linear operator whose domain is the second-moment subspace of `f` and whose matrix
-elements are the integrals of `f` against `P.polarizedComplexMeasure` equals
-`P.spectralIntegral f hf`. -/
+/-- A partial linear operator whose domain is the second-moment subspace of {lean}`f` and whose
+matrix elements are the integrals of {lean}`f` against {lean}`P.polarizedComplexMeasure` equals
+{lean}`P.spectralIntegral f hf`. -/
 theorem eq_spectralIntegral_of_domain_of_inner (P : ProjValMeasure X H) {f : X → ℂ}
     (hf : Measurable f) {T : H →ₗ.[ℂ] H}
     (hdom : ∀ x : H, x ∈ T.domain ↔ ∫⁻ t, ‖f t‖ₑ ^ 2 ∂(P.diag x) < ∞)
@@ -563,19 +601,21 @@ theorem eq_spectralIntegral_of_domain_of_inner (P : ProjValMeasure X H) {f : X �
   LinearPMap.ext (Submodule.ext hdom) fun x hx₁ hx₂ =>
     (P.spectralIntegral_apply_eq_of_inner hf ⟨x, hx₂⟩ (hinner ⟨x, hx₁⟩)).symm
 
-/-! ## Bounded calculus comparison, algebraic properties, `P.ae`-invariance, and reindexing -/
+/-! ## Bounded calculus comparison, algebraic properties, {name}`TauCeti.ProjValMeasure.ae` of
+$`P`-invariance, and reindexing -/
 
-/-- If two measurable symbols agree `P.diag x`-almost everywhere, then `x` belongs to the domain of
-`P.spectralIntegral f hf` if and only if it belongs to the domain of `P.spectralIntegral g hg`. -/
+/-- If two measurable symbols agree {lean}`P.diag x`-almost everywhere, then {lean}`x` belongs to
+the domain of {lean}`P.spectralIntegral f hf` if and only if it belongs to the domain of
+{lean}`P.spectralIntegral g hg`. -/
 theorem mem_spectralIntegral_domain_congr_ae (P : ProjValMeasure X H) {f g : X → ℂ}
     (hf : Measurable f) (hg : Measurable g) {x : H} (h : f =ᵐ[P.diag x] g) :
     x ∈ (P.spectralIntegral f hf).domain ↔ x ∈ (P.spectralIntegral g hg).domain := by
   rw [P.mem_spectralIntegral_domain_iff_memLp hf, P.mem_spectralIntegral_domain_iff_memLp hg]
   exact memLp_congr_ae h
 
-/-- If two measurable symbols agree `P.diag x`-almost everywhere and `x` lies in the domain of
-`P.spectralIntegral f hf`, then `x` also lies in the domain of `P.spectralIntegral g hg` and the
-two spectral integrals agree at `x`. -/
+/-- If two measurable symbols agree {lean}`P.diag x`-almost everywhere and {lean}`x` lies in the
+domain of {lean}`P.spectralIntegral f hf`, then {lean}`x` also lies in the domain of
+{lean}`P.spectralIntegral g hg` and the two spectral integrals agree at {lean}`x`. -/
 theorem spectralIntegral_apply_congr_ae (P : ProjValMeasure X H) {f g : X → ℂ}
     (hf : Measurable f) (hg : Measurable g) {x : H} (h : f =ᵐ[P.diag x] g)
     (hx : x ∈ (P.spectralIntegral f hf).domain) :
@@ -587,8 +627,9 @@ theorem spectralIntegral_apply_congr_ae (P : ProjValMeasure X H) {f g : X → �
   exact VectorMeasure.integral_congr_ae
     ((P.variation_polarizedComplexMeasure_absolutelyContinuous_diag y x) h.symm)
 
-/-- For a bounded Borel symbol `g`, the unbounded spectral integral `P.spectralIntegral g _` is
-everywhere defined and coincides with the bounded Borel integral `P.integral g`. -/
+/-- For a bounded Borel symbol {lean}`g`, the unbounded spectral integral
+{lean}`P.spectralIntegral g _` is everywhere defined and coincides with the bounded Borel integral
+{lean}`P.integral g`. -/
 @[simp]
 theorem spectralIntegral_coe_boundedBorelFunction (P : ProjValMeasure X H)
     (g : BoundedBorelFunction X) :
@@ -604,8 +645,8 @@ theorem spectralIntegral_coe_boundedBorelFunction (P : ProjValMeasure X H)
     rw [hx, ContinuousLinearMap.coe_coe]
     exact (P.integral_polarizedComplexMeasure_eq_inner_integral g y x).symm
 
-/-- If `f` agrees `P.diag x`-almost everywhere with a bounded Borel symbol `g`, then `x` lies in
-the domain of `P.spectralIntegral f hf`. -/
+/-- If {lean}`f` agrees {lean}`P.diag x`-almost everywhere with a bounded Borel symbol {lean}`g`,
+then {lean}`x` lies in the domain of {lean}`P.spectralIntegral f hf`. -/
 theorem mem_spectralIntegral_domain_of_ae_eq_boundedBorelFunction (P : ProjValMeasure X H)
     {f : X → ℂ} (hf : Measurable f) {g : BoundedBorelFunction X} {x : H}
     (h : f =ᵐ[P.diag x] g) :
@@ -613,8 +654,9 @@ theorem mem_spectralIntegral_domain_of_ae_eq_boundedBorelFunction (P : ProjValMe
   (P.mem_spectralIntegral_domain_congr_ae hf g.measurable h).2
     (by rw [P.spectralIntegral_coe_boundedBorelFunction g]; simp)
 
-/-- If `f` agrees `P.diag x`-almost everywhere with a bounded Borel symbol `g`, then
-`P.spectralIntegral f hf` acts on `x` as the bounded operator `P.integral g`. -/
+/-- If {lean}`f` agrees {lean}`P.diag x`-almost everywhere with a bounded Borel symbol {lean}`g`,
+then {lean}`P.spectralIntegral f hf` acts on {lean}`x` as the bounded operator {lean}`P.integral g`.
+-/
 theorem spectralIntegral_apply_of_ae_eq_boundedBorelFunction (P : ProjValMeasure X H)
     {f : X → ℂ} (hf : Measurable f) {g : BoundedBorelFunction X} {x : H}
     (h : f =ᵐ[P.diag x] g) :
@@ -641,9 +683,9 @@ theorem spectralIntegral_coe_boundedBorelFunction_apply (P : ProjValMeasure X H)
   exact P.spectralIntegral_apply_of_ae_eq_boundedBorelFunction
     g.measurable (Filter.Eventually.of_forall fun _ => rfl)
 
-/-- If `f` agrees with a bounded Borel symbol `g` `P.diag x`-almost everywhere on a measurable set
-`B`, then `P.spectralIntegral f hf` acts on `P.proj B hB x` as the bounded Borel integral of
-`BoundedBorelFunction.indicator B hB g` applied to `x`. -/
+/-- If {lean}`f` agrees with a bounded Borel symbol {lean}`g` {lean}`P.diag x`-almost everywhere on
+a measurable set {lean}`B`, then {lean}`P.spectralIntegral f hf` acts on {lean}`P.proj B hB x` as
+the bounded Borel integral of {lean}`BoundedBorelFunction.indicator B hB g` applied to {lean}`x`. -/
 theorem spectralIntegral_proj_eq_integral_indicator_of_ae_eq (P : ProjValMeasure X H) {f : X → ℂ}
     (hf : Measurable f) {B : Set X} (hB : MeasurableSet B) {g : BoundedBorelFunction X} {x : H}
     (hfg : ∀ᵐ t ∂P.diag x, t ∈ B → f t = g t) :
@@ -657,9 +699,9 @@ theorem spectralIntegral_proj_eq_integral_indicator_of_ae_eq (P : ProjValMeasure
   exact (P.spectralIntegral_apply_of_ae_eq_boundedBorelFunction hf hfg').trans
     (P.integral_proj_apply g hB x)
 
-/-- If `f` agrees on a measurable set `B` with a bounded Borel symbol `g`, then
-`P.spectralIntegral f hf` acts on `P.proj B hB x` as the bounded Borel integral of
-`BoundedBorelFunction.indicator B hB g` applied to `x`. -/
+/-- If {lean}`f` agrees on a measurable set {lean}`B` with a bounded Borel symbol {lean}`g`, then
+{lean}`P.spectralIntegral f hf` acts on {lean}`P.proj B hB x` as the bounded Borel integral of
+{lean}`BoundedBorelFunction.indicator B hB g` applied to {lean}`x`. -/
 theorem spectralIntegral_proj_eq_integral_indicator_of_eqOn (P : ProjValMeasure X H) {f : X → ℂ}
     (hf : Measurable f) {B : Set X} (hB : MeasurableSet B) {g : BoundedBorelFunction X}
     (hfg : Set.EqOn f g B) (x : H) :
@@ -668,8 +710,9 @@ theorem spectralIntegral_proj_eq_integral_indicator_of_eqOn (P : ProjValMeasure 
       P.integral (BoundedBorelFunction.indicator B hB g) x :=
   P.spectralIntegral_proj_eq_integral_indicator_of_ae_eq hf hB (Eventually.of_forall hfg)
 
-/-- On the spectral cutoff `P.proj {t | ‖f t‖ ≤ M} _ x`, `P.spectralIntegral f hf` evaluates to the
-bounded Borel integral `P.integral (BoundedBorelFunction.truncate f hf M) x`. -/
+/-- On the spectral cutoff {lean}`P.proj {t | ‖f t‖ ≤ M} _ x`, {lean}`P.spectralIntegral f hf`
+evaluates to the bounded Borel integral {lean}`P.integral (BoundedBorelFunction.truncate f hf M) x`.
+-/
 theorem spectralIntegral_proj_norm_le_eq_integral_truncate (P : ProjValMeasure X H) {f : X → ℂ}
     (hf : Measurable f) (M : ℝ) (x : H) :
     P.spectralIntegral f hf ⟨P.proj {t | ‖f t‖ ≤ M}
@@ -682,9 +725,10 @@ theorem spectralIntegral_proj_norm_le_eq_integral_truncate (P : ProjValMeasure X
       (g := BoundedBorelFunction.truncate f hf M)
       (fun _ ht => by simp [Set.indicator_of_mem ht]) x
 
-/-- For `x` in the domain of `P.spectralIntegral f hf`, the values of `P.spectralIntegral f hf` on
-the spectral cutoffs `P.proj {t | ‖f t‖ ≤ M} _ x` converge to `P.spectralIntegral f hf x` as
-`M → ∞`. -/
+/-- For {lean}`x` in the domain of {lean}`P.spectralIntegral f hf`, the values of
+{lean}`P.spectralIntegral f hf` on the spectral cutoffs
+$`\operatorname{proj}_P(\{t \mid \|f(t)\| \le M\})(x)` converge to {lean}`P.spectralIntegral f hf x`
+as $`M \to \infty`. -/
 theorem tendsto_spectralIntegral_proj_norm_le_apply (P : ProjValMeasure X H) {f : X → ℂ}
     (hf : Measurable f) (x : (P.spectralIntegral f hf).domain) :
     Tendsto (fun M : ℝ => P.spectralIntegral f hf ⟨P.proj {t | ‖f t‖ ≤ M}
@@ -694,7 +738,7 @@ theorem tendsto_spectralIntegral_proj_norm_le_apply (P : ProjValMeasure X H) {f 
   simpa only [spectralIntegral_proj_norm_le_eq_integral_truncate] using
     P.tendsto_integral_truncate_spectralIntegral hf x
 
-/-- The unbounded spectral integral of `0` is the everywhere-defined zero partial operator. -/
+/-- The unbounded spectral integral of $`0` is the everywhere-defined zero partial operator. -/
 @[simp]
 theorem spectralIntegral_zero (P : ProjValMeasure X H) :
     P.spectralIntegral 0 measurable_const = 0 := by
@@ -703,15 +747,15 @@ theorem spectralIntegral_zero (P : ProjValMeasure X H) :
   refine h.trans (LinearPMap.ext (by simp) ?_)
   simp
 
-/-- The unbounded spectral integral of `1` is the everywhere-defined identity operator. -/
+/-- The unbounded spectral integral of $`1` is the everywhere-defined identity operator. -/
 @[simp]
 theorem spectralIntegral_one (P : ProjValMeasure X H) :
     P.spectralIntegral 1 measurable_const = (ContinuousLinearMap.id ℂ H).toPMap ⊤ := by
   simpa only [FunLike.coe_one, map_one, ContinuousLinearMap.one_def] using
     P.spectralIntegral_coe_boundedBorelFunction 1
 
-/-- The unbounded spectral integral of the indicator of a measurable set `B` is the everywhere
-defined projection `P.proj B hB`. -/
+/-- The unbounded spectral integral of the indicator of a measurable set {lean}`B` is the everywhere
+defined projection {lean}`P.proj B hB`. -/
 theorem spectralIntegral_indicator_one (P : ProjValMeasure X H) {B : Set X}
     (hB : MeasurableSet B) :
     P.spectralIntegral (B.indicator 1) (measurable_const.indicator hB) =
@@ -720,8 +764,8 @@ theorem spectralIntegral_indicator_one (P : ProjValMeasure X H) {B : Set X}
     P.integral_indicator hB] using
     P.spectralIntegral_coe_boundedBorelFunction (BoundedBorelFunction.indicator B hB 1)
 
-/-- Scaling the symbol by a nonzero scalar `c : ℂ` scales the unbounded spectral integral by `c`,
-preserving the domain. -/
+/-- Scaling the symbol by a nonzero scalar $`c : \mathbb{C}` scales the unbounded spectral integral
+by {lean}`c`, preserving the domain. -/
 theorem spectralIntegral_smul (P : ProjValMeasure X H) {c : ℂ} (hc : c ≠ 0) {f : X → ℂ}
     (hf : Measurable f) :
     P.spectralIntegral (c • f) (hf.const_smul c) = c • P.spectralIntegral f hf := by
@@ -746,8 +790,8 @@ theorem spectralIntegral_neg (P : ProjValMeasure X H) {f : X → ℂ} {hnf : Mea
   congr 1
   exact (neg_one_smul ℂ f).symm
 
-/-- The spectral integral of `f + g` extends the operator sum
-`P.spectralIntegral f hf + P.spectralIntegral g hg` on the intersection of their domains. -/
+/-- The spectral integral of $`f + g` extends the operator sum
+{lean}`P.spectralIntegral f hf + P.spectralIntegral g hg` on the intersection of their domains. -/
 theorem add_le_spectralIntegral_add (P : ProjValMeasure X H) {f g : X → ℂ} (hf : Measurable f)
     (hg : Measurable g) :
     P.spectralIntegral f hf + P.spectralIntegral g hg ≤
@@ -766,8 +810,8 @@ theorem add_le_spectralIntegral_add (P : ProjValMeasure X H) {f g : X → ℂ} (
       P.inner_spectralIntegral_apply (hf.add hg) y z, ← hxy]
     exact (VectorMeasure.integral_fun_add hintf hintg).symm
 
-/-- The spectral integral of `f - g` extends the operator difference
-`P.spectralIntegral f hf - P.spectralIntegral g hg` on the intersection of their domains. -/
+/-- The spectral integral of $`f - g` extends the operator difference
+{lean}`P.spectralIntegral f hf - P.spectralIntegral g hg` on the intersection of their domains. -/
 theorem sub_le_spectralIntegral_sub (P : ProjValMeasure X H) {f g : X → ℂ} (hf : Measurable f)
     (hg : Measurable g) :
     P.spectralIntegral f hf - P.spectralIntegral g hg ≤
@@ -775,7 +819,8 @@ theorem sub_le_spectralIntegral_sub (P : ProjValMeasure X H) {f g : X → ℂ} (
   simpa only [sub_eq_add_neg, P.spectralIntegral_neg] using
     P.add_le_spectralIntegral_add hf hg.neg
 
-/-- Measurable symbols that agree `P`-almost everywhere have equal unbounded spectral integrals. -/
+/-- Measurable symbols that agree {lean}`P`-almost everywhere have equal unbounded spectral
+integrals. -/
 theorem spectralIntegral_congr_ae (P : ProjValMeasure X H) {f g : X → ℂ} (hf : Measurable f)
     (hg : Measurable g) (h : f =ᶠ[P.ae] g) :
     P.spectralIntegral f hf = P.spectralIntegral g hg :=
@@ -783,8 +828,8 @@ theorem spectralIntegral_congr_ae (P : ProjValMeasure X H) {f g : X → ℂ} (hf
     (Submodule.ext fun x => P.mem_spectralIntegral_domain_congr_ae hf hg (P.ae_diag_of_ae x h))
     fun x hx₁ _ => P.spectralIntegral_apply_congr_ae hf hg (P.ae_diag_of_ae x h) hx₁
 
-/-- Two measurable symbols have the same unbounded spectral integral against `P` if and only if
-they agree `P`-almost everywhere. -/
+/-- Two measurable symbols have the same unbounded spectral integral against {lean}`P` if and only
+if they agree {lean}`P`-almost everywhere. -/
 theorem spectralIntegral_eq_spectralIntegral_iff (P : ProjValMeasure X H) {f g : X → ℂ}
     (hf : Measurable f) (hg : Measurable g) :
     P.spectralIntegral f hf = P.spectralIntegral g hg ↔ f =ᶠ[P.ae] g := by
@@ -824,15 +869,16 @@ theorem spectralIntegral_eq_spectralIntegral_iff (P : ProjValMeasure X H) {f g :
     ⟨(le_max_left _ _).trans hN, (le_max_right _ _).trans hN⟩
   simpa [Set.indicator_of_mem htB] using ht N
 
-/-- The unbounded spectral integral `P.spectralIntegral f hf` is the zero partial operator if and
-only if `f` vanishes `P`-almost everywhere. -/
+/-- The unbounded spectral integral {lean}`P.spectralIntegral f hf` is the zero partial operator if
+and only if {lean}`f` vanishes {lean}`P`-almost everywhere. -/
 @[simp]
 theorem spectralIntegral_eq_zero_iff (P : ProjValMeasure X H) {f : X → ℂ} (hf : Measurable f) :
     P.spectralIntegral f hf = 0 ↔ f =ᶠ[P.ae] 0 := by
   simpa using P.spectralIntegral_eq_spectralIntegral_iff hf (g := 0) measurable_zero
 
-/-- **Change of variables** for the unbounded spectral integral: integrating `f` against
-`P.map κ hκ` equals integrating `f ∘ κ` against `P`, with equality of domains and actions. -/
+/-- *Change of variables* for the unbounded spectral integral: integrating {lean}`f` against
+{lean}`P.map κ hκ` equals integrating $`f \circ \kappa` against {lean}`P`, with equality of domains
+and actions. -/
 @[simp]
 theorem spectralIntegral_map {Y : Type*} [MeasurableSpace Y] (P : ProjValMeasure X H)
     (κ : X → Y) (hκ : Measurable κ) {f : Y → ℂ} (hf : Measurable f) :
@@ -854,8 +900,8 @@ theorem spectralIntegral_map {Y : Type*} [MeasurableSpace Y] (P : ProjValMeasure
 
 /-! ## Hilbert adjoint, closedness, normality, self-adjointness, and uniqueness -/
 
-/-- Every vector in the domain of `(P.spectralIntegral f hf).adjoint` belongs to the second-moment
-domain of `star f`. -/
+/-- Every vector in the domain of {lean}`(P.spectralIntegral f hf).adjoint` belongs to the
+second-moment domain of {lean}`star f`. -/
 private theorem adjoint_domain_le_spectralIntegral_star (P : ProjValMeasure X H) {f : X → ℂ}
     (hf : Measurable f) :
     (P.spectralIntegral f hf).adjoint.domain ≤
@@ -894,8 +940,8 @@ private theorem adjoint_domain_le_spectralIntegral_star (P : ProjValMeasure X H)
   rw [hdiag, hproj_eq n]
   exact pow_le_pow_left (eNorm_le_iff_norm_le.2 (P.norm_proj_apply_le _ _ _)) 2
 
-/-- **Hilbert adjoint of the unbounded spectral integral.** The adjoint of `P.spectralIntegral f hf`
-is `P.spectralIntegral (star f) _`. -/
+/-- *Hilbert adjoint of the unbounded spectral integral.* The adjoint of
+{lean}`P.spectralIntegral f hf` is {lean}`P.spectralIntegral (star f) _`. -/
 @[simp]
 theorem adjoint_spectralIntegral (P : ProjValMeasure X H) {f : X → ℂ} (hf : Measurable f) :
     (P.spectralIntegral f hf).adjoint =
@@ -911,9 +957,9 @@ theorem adjoint_spectralIntegral (P : ProjValMeasure X H) {f : X → ℂ} (hf : 
   exact (LinearPMap.eq_of_le_of_domain_eq hle
     (le_antisymm hle.1 (P.adjoint_domain_le_spectralIntegral_star hf))).symm
 
-/-- Matrix elements of `(P.spectralIntegral f hf).adjoint`: for `x` in the adjoint domain and
-`y : H`, `⟪y, (P.spectralIntegral f hf).adjoint x⟫_ℂ` is the integral of `star (f t)` against
-`P.polarizedComplexMeasure y x`. -/
+/-- Matrix elements of {lean}`(P.spectralIntegral f hf).adjoint`: for {lean}`x` in the adjoint
+domain and $`y : H`, {lean}`⟪y, (P.spectralIntegral f hf).adjoint x⟫_ℂ` is the integral of
+$`\operatorname{star}(f(t))` against {lean}`P.polarizedComplexMeasure y x`. -/
 theorem inner_adjoint_spectralIntegral_apply (P : ProjValMeasure X H) {f : X → ℂ}
     (hf : Measurable f) (x : (P.spectralIntegral f hf).adjoint.domain) (y : H) :
     ⟪y, (P.spectralIntegral f hf).adjoint x⟫_ℂ =
@@ -923,8 +969,8 @@ theorem inner_adjoint_spectralIntegral_apply (P : ProjValMeasure X H) {f : X →
   intro x
   exact P.inner_spectralIntegral_apply (continuous_star.measurable.comp hf) x y
 
-/-- The unbounded spectral integral `P.spectralIntegral f hf` is a closed operator (its graph is
-closed in `H × H`). -/
+/-- The unbounded spectral integral {lean}`P.spectralIntegral f hf` is a closed operator (its graph
+is closed in $`H \times H`). -/
 theorem isClosed_spectralIntegral (P : ProjValMeasure X H) {f : X → ℂ} (hf : Measurable f) :
     (P.spectralIntegral f hf).IsClosed := by
   let hsf : Measurable (star f) := continuous_star.measurable.comp hf
@@ -935,9 +981,10 @@ theorem isClosed_spectralIntegral (P : ProjValMeasure X H) {f : X → ℂ} (hf :
   rw [heq]
   exact LinearPMap.adjoint_isClosed (P.dense_spectralIntegral_domain hsf)
 
-/-- Any family of spectral projections `P.proj (B i) (hB i)` converging strongly to the identity
-along a `NeBot` filter and mapping into `(P.spectralIntegral f hf).domain` generates a graph core
-`⨆ i, LinearMap.range (P.proj (B i) (hB i))` for `P.spectralIntegral f hf`. -/
+/-- Any family of spectral projections {lean}`fun i => P.proj (B i) (hB i)` converging strongly to
+the identity along a {name}`NeBot` filter and mapping into {lean}`(P.spectralIntegral f hf).domain`
+generates a graph core {lean}`⨆ i, LinearMap.range (P.proj (B i) (hB i) : H →ₗ[ℂ] H)` for
+{lean}`P.spectralIntegral f hf`. -/
 theorem spectralIntegral_hasCore_iSup_range_proj {ι : Type*} {l : Filter ι} [l.NeBot]
     (P : ProjValMeasure X H) {f : X → ℂ} (hf : Measurable f) {B : ι → Set X}
     (hB : ∀ i, MeasurableSet (B i))
@@ -972,8 +1019,9 @@ theorem spectralIntegral_hasCore_iSup_range_proj {ι : Type*} {l : Filter ι} [l
   rw [← happly]
   exact ((P.spectralIntegral f hf).domRestrict S).mem_graph ⟨_, hmemD⟩
 
-/-- The supremum of the spectral cutoff ranges `LinearMap.range (P.proj {t | ‖f t‖ ≤ n} _)` is a
-graph core for `P.spectralIntegral f hf`. -/
+/-- The supremum of the spectral cutoff ranges
+$`\operatorname{range}(\operatorname{proj}_P(\{t \mid \|f(t)\| \le n\}))` is a graph core for
+{lean}`P.spectralIntegral f hf`. -/
 theorem spectralIntegral_hasCore_iSup_range_proj_norm_le (P : ProjValMeasure X H) {f : X → ℂ}
     (hf : Measurable f) :
     (P.spectralIntegral f hf).HasCore
@@ -985,9 +1033,9 @@ theorem spectralIntegral_hasCore_iSup_range_proj_norm_le (P : ProjValMeasure X H
     (fun n x => P.proj_norm_le_mem_spectralIntegral_domain hf n x)
     (fun x => (P.tendsto_proj_norm_le_apply hf x).comp tendsto_natCast_atTop_atTop)
 
-/-- **Normality of the unbounded spectral integral:** on their common domain,
-`(P.spectralIntegral f hf).adjoint` and `P.spectralIntegral f hf` have equal norms at every
-vector. -/
+/-- *Normality of the unbounded spectral integral:* on their common domain,
+{lean}`(P.spectralIntegral f hf).adjoint` and {lean}`P.spectralIntegral f hf` have equal norms at
+every vector. -/
 theorem norm_adjoint_spectralIntegral_apply (P : ProjValMeasure X H) {f : X → ℂ}
     (hf : Measurable f) (x : (P.spectralIntegral f hf).domain) :
     ‖(P.spectralIntegral f hf).adjoint ⟨x, by simp⟩‖ =
@@ -1001,8 +1049,8 @@ theorem norm_adjoint_spectralIntegral_apply (P : ProjValMeasure X H) {f : X → 
     P.norm_sq_spectralIntegral_apply hsf ⟨x, hx'⟩, P.norm_sq_spectralIntegral_apply hf x]
   simp
 
-/-- The unbounded spectral integral `P.spectralIntegral f hf` is self-adjoint if and only if
-`star f =ᶠ[P.ae] f`. -/
+/-- The unbounded spectral integral {lean}`P.spectralIntegral f hf` is self-adjoint if and only if
+{lean}`star f =ᶠ[P.ae] f`. -/
 @[simp]
 theorem isSelfAdjoint_spectralIntegral_iff (P : ProjValMeasure X H) {f : X → ℂ}
     (hf : Measurable f) :
@@ -1011,8 +1059,8 @@ theorem isSelfAdjoint_spectralIntegral_iff (P : ProjValMeasure X H) {f : X → �
     P.spectralIntegral_eq_spectralIntegral_iff (f := star f)
       (continuous_star.measurable.comp hf) hf]
 
-/-- The unbounded spectral integral `P.spectralIntegral f hf` is self-adjoint if and only if the
-spectral projection of `{t | (f t).im ≠ 0}` vanishes. -/
+/-- The unbounded spectral integral {lean}`P.spectralIntegral f hf` is self-adjoint if and only if
+the spectral projection of {lean}`{t | (f t).im ≠ 0}` vanishes. -/
 theorem isSelfAdjoint_spectralIntegral_iff_proj_im_ne_zero_eq_zero (P : ProjValMeasure X H)
     {f : X → ℂ} (hf : Measurable f) :
     IsSelfAdjoint (P.spectralIntegral f hf) ↔
@@ -1047,13 +1095,14 @@ theorem re_inner_spectralIntegral_ofReal_nonneg (P : ProjValMeasure X H)
     integral_complex_ofReal, Complex.ofReal_re]
   exact integral_nonneg_of_ae hpos
 
-/-- **Existence and uniqueness of the unbounded spectral integral.** For a normalized
-projection-valued measure `P` on an arbitrary measurable space `X` and a measurable symbol
-`f : X → ℂ`, there is a unique partial linear operator `T : H →ₗ.[ℂ] H` whose domain is the
-second-moment subspace `{x | ∫⁻ t, ‖f t‖ₑ ^ 2 ∂(P.diag x) < ∞}` and whose matrix elements are the
-scalar integrals of `f` against `P.polarizedComplexMeasure`; moreover `T` is densely defined and
-closed, satisfies `‖T x‖ ^ 2 = ∫ t, ‖f t‖ ^ 2 ∂(P.diag x)`, and its Hilbert adjoint has the same
-domain and the matrix elements of `star f`. -/
+/-- *Existence and uniqueness of the unbounded spectral integral.* For a normalized
+projection-valued measure {lean}`P` on an arbitrary measurable space {lean}`X` and a measurable
+symbol $`f : X \to \mathbb{C}`, there is a unique partial linear operator $`T` from $`H` to $`H` (a
+partial $`\mathbb{C}`-linear map, {name}`LinearPMap`) whose domain is the second-moment subspace
+{lean}`{x | ∫⁻ t, ‖f t‖ₑ ^ 2 ∂(P.diag x) < ∞}` and whose matrix elements are the scalar integrals of
+{lean}`f` against {lean}`P.polarizedComplexMeasure`; moreover $`T` is densely defined and closed,
+satisfies $`\|T x\|^2 = \int \|f(t)\|^2 \, d\operatorname{diag}_P(x)(t)`, and its Hilbert adjoint
+has the same domain and the matrix elements of {lean}`star f`. -/
 theorem existsUnique_spectralIntegral (P : ProjValMeasure X H) (f : X → ℂ) (hf : Measurable f) :
     ∃! T : H →ₗ.[ℂ] H,
       (∀ x : H, x ∈ T.domain ↔ ∫⁻ t, ‖f t‖ₑ ^ 2 ∂(P.diag x) < ∞) ∧

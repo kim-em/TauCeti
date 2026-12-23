@@ -7,14 +7,17 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import TauCeti.Analysis.InnerProductSpace.UnitVector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dual norm of a restricted inner product
 
-A uniform bound on the inner product with vectors in a subspace is equivalent to the
-same bound on the norm of the orthogonal projection onto that subspace. Over `ℝ`, the supremum of
-`⟪g, u⟫` over the unit sphere of a subspace `L` is the norm of the orthogonal projection of `g`
-onto `L` (`Submodule.iSup_inner_inter_sphere`).
+A uniform bound on the inner product with vectors in a subspace is equivalent to the same bound on
+the norm of the orthogonal projection onto that subspace. Over $`\mathbb{R}`, the supremum of
+$`\langle g, u \rangle` over the unit sphere of a subspace $`L` is the norm of the orthogonal
+projection of $`g` onto $`L` ({forward}`Submodule.iSup_inner_inter_sphere`).
 -/
 
 public section
@@ -25,8 +28,8 @@ namespace Submodule
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- Pairing with `x` after projection onto `K` vanishes identically exactly when
-`x` is orthogonal to `K`. -/
+/-- Pairing with {lean}`x` after projection onto {lean}`K` vanishes identically exactly when
+{lean}`x` is orthogonal to {lean}`K`. -/
 @[simp]
 theorem innerSL_comp_starProjection_eq_zero_iff (K : Submodule 𝕜 E)
     [K.HasOrthogonalProjection] {x : E} :
@@ -36,8 +39,8 @@ theorem innerSL_comp_starProjection_eq_zero_iff (K : Submodule 𝕜 E)
     ← inner_starProjection_left_eq_right]
   exact ⟨fun h ↦ inner_self_eq_zero.mp (h _), fun h y ↦ by rw [h, inner_zero_left]⟩
 
-/-- The norm of the projection of `x` onto `K` is at most `c` exactly when the inner product
-with `x` has norm at most `c ‖u‖` for every `u ∈ K`. -/
+/-- The norm of the projection of {lean}`x` onto {lean}`K` is at most {lean}`c` exactly when the
+inner product with {lean}`x` has norm at most $`c \|u\|` for every $`u \in K`. -/
 theorem norm_starProjection_le_iff_forall_norm_inner_le (K : Submodule 𝕜 E)
     [K.HasOrthogonalProjection] (x : E) {c : ℝ} (hc : 0 ≤ c) :
     ‖K.starProjection x‖ ≤ c ↔ ∀ u ∈ K, ‖⟪u, x⟫_𝕜‖ ≤ c * ‖u‖ := by
@@ -48,11 +51,11 @@ theorem norm_starProjection_le_iff_forall_norm_inner_le (K : Submodule 𝕜 E)
   simp only [innerSL_apply_apply, inner_orthogonalProjectionOnto_eq_of_mem_right, ← norm_coe,
     norm_inner_symm x]
 
-/-- For nested subspaces `S ≤ L` and any vector `m`, the pairings of `P_L x - m` with `S` are
-uniformly bounded, `‖⟪u, P_L x - m⟫‖ ≤ c ‖u‖` for all `u ∈ S`, exactly when
-`‖P_S (x - m)‖ ≤ c`. In statistical terms, with `L` the fitted subspace, `S ≤ L` a contrast
-subspace and `m` a hypothesised mean, the error of the fit `P_L x` has the same contrast bound as
-the original error `x - m`. -/
+/-- For nested subspaces $`S \le L` and any vector {lean}`m`, the pairings of $`P_L x - m` with
+{lean}`S` are uniformly bounded, $`\|\langle u, P_L x - m \rangle\| \le c \|u\|` for all $`u \in S`,
+exactly when $`\|P_S (x - m)\| \le c`. In statistical terms, with {lean}`L` the fitted subspace,
+$`S \le L` a contrast subspace and {lean}`m` a hypothesised mean, the error of the fit $`P_L x` has
+the same contrast bound as the original error $`x - m`. -/
 theorem forall_norm_inner_starProjection_sub_le_iff (S : Submodule 𝕜 E) {L : Submodule 𝕜 E}
     [S.HasOrthogonalProjection] [L.HasOrthogonalProjection] (hSL : S ≤ L) (x m : E)
     {c : ℝ} (hc : 0 ≤ c) :
@@ -68,9 +71,10 @@ section Real
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- On the unit sphere of a subspace `L`, the supremum of `⟪g, u⟫` is the length of the
-orthogonal projection of `g` onto `L`. It is attained at `P_L g / ‖P_L g‖`, or at any unit vector
-of `L` when `P_L g = 0`. For `L = ⊥` both sides are `0`. -/
+/-- On the unit sphere of a subspace {lean}`L`, the supremum of $`\langle g, u \rangle` is the
+length of the orthogonal projection of {lean}`g` onto {lean}`L`. It is attained at
+$`P_L g / \|P_L g\|`, or at any unit vector of {lean}`L` when $`P_L g = 0`. For $`L = \bot` both
+sides are $`0`. -/
 theorem iSup_inner_inter_sphere (L : Submodule ℝ F) [L.HasOrthogonalProjection] (g : F) :
     ⨆ u : ((L : Set F) ∩ Metric.sphere 0 1 : Set F), ⟪g, (u : F)⟫ =
       ‖L.orthogonalProjectionOnto g‖ := by

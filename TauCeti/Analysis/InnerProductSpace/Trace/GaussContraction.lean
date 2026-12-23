@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Trace
 
+set_option doc.verso true
+
 /-!
 # The curvature contraction in the hypersurface Gauss equation
 

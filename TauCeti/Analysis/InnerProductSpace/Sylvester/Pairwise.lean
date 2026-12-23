@@ -11,64 +11,68 @@ import TauCeti.Analysis.Fourier.HaagerupZsido.Fourier
 import TauCeti.Analysis.Fourier.HaagerupZsido.Mass
 import TauCeti.Analysis.InnerProductSpace.BorelCalculus.FiniteResolution
 import TauCeti.Analysis.InnerProductSpace.OrthogonalFamily
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pairwise Sylvester bound in operator norm, in every dimension
 
-Let `A` and `B` be bounded self-adjoint operators on complex Hilbert spaces `E` and `F`, of any
-dimension, and suppose that every point of the spectrum of `A` is at distance at least `δ` from
-every point of the spectrum of `B`. No ordering or interval structure of the two spectra is
+Let $`A` and $`B` be bounded self-adjoint operators on complex Hilbert spaces $`E` and $`F`, of any
+dimension, and suppose that every point of the spectrum of $`A` is at distance at least $`\delta`
+from every point of the spectrum of $`B`. No ordering or interval structure of the two spectra is
 assumed. This file proves the theorem of Bhatia, Davis and McIntosh that every solution of the
-Sylvester equation `A X - X B = C` satisfies
+Sylvester equation $`A X - X B = C` satisfies
 
-`δ ‖X‖ ≤ (π / 2) ‖C‖`.
+$`\delta \|X\| \le (\pi / 2) \|C\|`.
 
 In finite dimension, and for every unitarily invariant norm, this is
-`TauCeti.UnitarilyInvariantSeminorm.mul_map_le_pi_div_two_mul_map_sylvester_apply`.
+{name (scope := "TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Sylvester.Pairwise")}`TauCeti.UnitarilyInvariantSeminorm.mul_map_le_pi_div_two_mul_map_sylvester_apply`.
 
 ## The finite-spectrum case
 
-The constant is the mass `∫ |r| = π / 2` of the real Haagerup–Zsidó kernel `r`, which inverts
-the variable outside the unit interval: `∫ r(t) sin (a t / δ) dt = δ / a` for `|a| ≥ δ`
-(`TauCeti.HaagerupZsido.integral_realKernel_mul_sin_mul_div`), so finite combinations of the
-reciprocals `(αᵢ - βⱼ)⁻¹` are kernel integrals of sines
-(`TauCeti.HaagerupZsido.sum_sum_inv_sub_mul_eq_inv_mul_integral_realKernel_mul`). For pairwise
-orthogonal finite families `(uᵢ)` and `(vⱼ)` and real numbers with `|αᵢ - βⱼ| ≥ δ`, expanding
-`sin (a - b) = sin a cos b - cos a sin b` and using `sin² + cos² = 1` gives the Hilbert-type
-inequality
+The constant is the mass $`\int |r| = \pi / 2` of the real Haagerup–Zsidó kernel $`r`, which inverts
+the variable outside the unit interval: $`\int r(t) \sin(a t / \delta) \, dt = \delta / a` for
+$`|a| \ge \delta` ({name}`TauCeti.HaagerupZsido.integral_realKernel_mul_sin_mul_div`), so finite
+combinations of the reciprocals $`(\alpha_i - \beta_j)^{-1}` are kernel integrals of sines
+({name}`TauCeti.HaagerupZsido.sum_sum_inv_sub_mul_eq_inv_mul_integral_realKernel_mul`). For pairwise
+orthogonal finite families $`(u_i)` and $`(v_j)` and real numbers with
+$`|\alpha_i - \beta_j| \ge \delta`, expanding $`\sin(a - b) = \sin a \cos b - \cos a \sin b` and
+using $`\sin^2 + \cos^2 = 1` gives the Hilbert-type inequality
 
-`δ ‖∑ᵢ ∑ⱼ (αᵢ - βⱼ)⁻¹ ⟪uᵢ, C vⱼ⟫‖ ≤ (π / 2) ‖C‖ ‖∑ᵢ uᵢ‖ ‖∑ⱼ vⱼ‖`
+$`\delta \|\sum_i \sum_j (\alpha_i - \beta_j)^{-1} \langle u_i, C v_j \rangle\| \le (\pi / 2) \|C\| \|\sum_i u_i\| \|\sum_j v_j\|`
 
-(`ContinuousLinearMap.mul_norm_sum_sum_inv_sub_mul_inner_le`). If `A = ∑ᵢ αᵢ Pᵢ` and
-`B = ∑ⱼ βⱼ Qⱼ` are finite combinations of mutually orthogonal projections summing to the
-identity, the coefficients of `X` are `⟪Pᵢ x, X Qⱼ y⟫ = (αᵢ - βⱼ)⁻¹ ⟪Pᵢ x, C Qⱼ y⟫`, so this
-inequality with `uᵢ = Pᵢ x` and `vⱼ = Qⱼ y` bounds `⟪x, X y⟫`. This step works over `ℝ` or `ℂ`
-and needs neither completeness nor finite dimension.
+({forward}`ContinuousLinearMap.mul_norm_sum_sum_inv_sub_mul_inner_le`). If
+$`A = \sum_i \alpha_i P_i` and $`B = \sum_j \beta_j Q_j` are finite combinations of mutually
+orthogonal projections summing to the identity, the coefficients of $`X` are
+$`\langle P_i x, X Q_j y \rangle = (\alpha_i - \beta_j)^{-1} \langle P_i x, C Q_j y \rangle`, so
+this inequality with $`u_i = P_i x` and $`v_j = Q_j y` bounds $`\langle x, X y \rangle`. This step
+works over $`\mathbb{R}` or $`\mathbb{C}` and needs neither completeness nor finite dimension.
 
 ## Approximation
 
-A self-adjoint operator `A` is the norm limit of finite sums `∑ t • P t` over finite spectral
-resolutions `(P t)` labelled by points `t` of its spectrum
-(`IsSelfAdjoint.exists_seq_tendsto_sum_smul_cfc`). The labels of the approximants of `A` and `B`
-stay separated by `δ`, so the finite bound applies, and it passes to the limit.
+A self-adjoint operator $`A` is the norm limit of finite sums $`\sum t \cdot P(t)` over finite
+spectral resolutions $`(P(t))` labelled by points $`t` of its spectrum
+({name}`IsSelfAdjoint.exists_seq_tendsto_sum_smul_cfc`). The labels of the approximants of $`A` and
+$`B` stay separated by $`\delta`, so the finite bound applies, and it passes to the limit.
 
 ## Main statements
 
-* `ContinuousLinearMap.mul_norm_sum_sum_inv_sub_mul_inner_le`: the Hilbert-type inequality with
-  constant `π / 2`.
-* `ContinuousLinearMap.mul_norm_le_pi_div_two_mul_norm_sum_smul_sylvester_sum_smul_apply`: the
-  pairwise Sylvester bound for finite combinations of orthogonal projections.
-* `ContinuousLinearMap.mul_norm_le_pi_div_two_mul_norm_sylvester_apply`: the pairwise Sylvester
-  bound `δ ‖X‖ ≤ (π / 2) ‖A X - X B‖` for bounded self-adjoint operators.
+* {forward}`ContinuousLinearMap.mul_norm_sum_sum_inv_sub_mul_inner_le`: the Hilbert-type inequality
+  with constant $`\pi / 2`.
+* {forward}`ContinuousLinearMap.mul_norm_le_pi_div_two_mul_norm_sum_smul_sylvester_sum_smul_apply`:
+  the pairwise Sylvester bound for finite combinations of orthogonal projections.
+* {forward}`ContinuousLinearMap.mul_norm_le_pi_div_two_mul_norm_sylvester_apply`: the pairwise
+  Sylvester bound $`\delta \|X\| \le (\pi / 2) \|A X - X B\|` for bounded self-adjoint operators.
 
 ## References
 
 * R. Bhatia, C. Davis, A. McIntosh, *Perturbation of spectral subspaces and solution of linear
-  operator equations*, Linear Algebra Appl. **52/53** (1983), 45–67.
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer (1997), §VII.2.
-* U. Haagerup, L. Zsidó, the extremal kernel attaining the constant `π / 2`; see the account in
-  S. Albeverio, K. A. Makarov, A. K. Motovilov, *Graph subspaces and the spectral shift function*,
-  Canad. J. Math. **55** (2003), 449–503.
+  operator equations*, Linear Algebra Appl. *52/53* (1983), 45–67.
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer (1997), §VII.2.
+* U. Haagerup, L. Zsidó, the extremal kernel attaining the constant $`\pi / 2`; see the account in
+  S. Albeverio, K. A. Makarov, A. K. Motovilov, _Graph subspaces and the spectral shift function_,
+  Canad. J. Math. *55* (2003), 449–503.
 -/
 
 public section
@@ -84,8 +88,9 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
   {ι κ : Type*} {s : Finset ι} {t : Finset κ}
 
-/-- Rotating each vector of a pairwise orthogonal family by an angle splits its squared norm
-between the sine and cosine sums: `‖∑ sin aᵢ • uᵢ‖² + ‖∑ cos aᵢ • uᵢ‖² = ‖∑ uᵢ‖²`. -/
+/-- Rotating each vector of a pairwise orthogonal family by an angle splits its squared norm between
+the sine and cosine sums:
+$`\|\sum \sin a_i \cdot u_i\|^2 + \|\sum \cos a_i \cdot u_i\|^2 = \|\sum u_i\|^2`. -/
 private theorem norm_sum_sin_smul_sq_add_norm_sum_cos_smul_sq {u : ι → E}
     (hu : (s : Set ι).Pairwise fun i j ↦ ⟪u i, u j⟫_𝕜 = 0) (a : ι → ℝ) :
     ‖∑ i ∈ s, (Real.sin (a i) : 𝕜) • u i‖ ^ 2 + ‖∑ i ∈ s, (Real.cos (a i) : 𝕜) • u i‖ ^ 2 =
@@ -99,8 +104,9 @@ private theorem norm_sum_sin_smul_sq_add_norm_sum_cos_smul_sq {u : ι → E}
   rw [norm_smul, norm_smul, RCLike.norm_ofReal, RCLike.norm_ofReal, mul_pow, mul_pow, sq_abs,
     sq_abs, ← add_mul, Real.sin_sq_add_cos_sq, one_mul]
 
-/-- The phase-twisted coefficient sum `∑ᵢ ∑ⱼ sin (aᵢ - bⱼ) ⟪uᵢ, C vⱼ⟫` of pairwise orthogonal
-families is bounded by `‖C‖ ‖∑ uᵢ‖ ‖∑ vⱼ‖`, since `sin² + cos² = 1`. -/
+/-- The phase-twisted coefficient sum $`\sum_i \sum_j \sin(a_i - b_j) \langle u_i, C v_j \rangle` of
+pairwise orthogonal families is bounded by $`\|C\| \|\sum u_i\| \|\sum v_j\|`, since
+$`\sin^2 + \cos^2 = 1`. -/
 private theorem norm_sum_sum_sin_sub_mul_inner_le {u : ι → E} {v : κ → F}
     (hu : (s : Set ι).Pairwise fun i j ↦ ⟪u i, u j⟫_𝕜 = 0)
     (hv : (t : Set κ).Pairwise fun i j ↦ ⟪v i, v j⟫_𝕜 = 0) (a : ι → ℝ) (b : κ → ℝ)
@@ -138,14 +144,16 @@ private theorem norm_sum_sum_sin_sub_mul_inner_le {u : ι → E} {v : κ → F}
     _ = ‖C‖ * (‖p‖ * ‖p'‖ + ‖q‖ * ‖q'‖) := by ring
     _ ≤ ‖C‖ * (‖∑ i ∈ s, u i‖ * ‖∑ j ∈ t, v j‖) := by gcongr
 
-/-- **A Hilbert-type inequality with constant `π / 2`.** Let `(uᵢ)` and `(vⱼ)` be finite
-pairwise orthogonal families, and let the real numbers `αᵢ` and `βⱼ` satisfy `|αᵢ - βⱼ| ≥ δ`.
-Then for every bounded operator `C`,
+/-- *A Hilbert-type inequality with constant $`\pi / 2`.* Let $`(u_i)` and $`(v_j)` be finite
+pairwise orthogonal families, and let the real numbers $`\alpha_i` and $`\beta_j` satisfy
+$`|\alpha_i - \beta_j| \ge \delta`. Then for every bounded operator {lean}`C`,
 
-`δ ‖∑ᵢ ∑ⱼ (αᵢ - βⱼ)⁻¹ ⟪uᵢ, C vⱼ⟫‖ ≤ (π / 2) ‖C‖ ‖∑ᵢ uᵢ‖ ‖∑ⱼ vⱼ‖`.
+$`\delta \|\sum_i \sum_j (\alpha_i - \beta_j)^{-1} \langle u_i, C v_j \rangle\| \le (\pi / 2) \|C\| \|\sum_i u_i\| \|\sum_j v_j\|`.
 
-The coefficients `⟪uᵢ, C vⱼ⟫ / (αᵢ - βⱼ)` are those of the solution of a Sylvester equation
-`A X - X B = C` in which `A` acts on `uᵢ` by `αᵢ` and `B` acts on `vⱼ` by `βⱼ`. -/
+The coefficients $`\langle u_i, C v_j \rangle / (\alpha_i - \beta_j)` are those of the solution of a
+Sylvester equation $`A X - X B = C` in which $`A` acts on $`u_i` by $`\alpha_i` and $`B` acts on
+$`v_j` by $`\beta_j`.
+-/
 theorem mul_norm_sum_sum_inv_sub_mul_inner_le {u : ι → E} {v : κ → F}
     (hu : (s : Set ι).Pairwise fun i j ↦ ⟪u i, u j⟫_𝕜 = 0)
     (hv : (t : Set κ).Pairwise fun i j ↦ ⟪v i, v j⟫_𝕜 = 0) {α : ι → ℝ} {β : κ → ℝ} {δ : ℝ}
@@ -167,12 +175,13 @@ theorem mul_norm_sum_sum_inv_sub_mul_inner_le {u : ι → E} {v : κ → F}
               (norm_sum_sum_sin_sub_mul_inner_le hu hv _ _ C) (abs_nonneg _))
     _ = π / 2 * K := by rw [integral_mul_const, integral_abs_realKernel]
 
-/-- **The pairwise Sylvester bound for finite spectral decompositions.** Let
-`A = ∑ᵢ αᵢ Pᵢ` and `B = ∑ⱼ βⱼ Qⱼ` be finite real combinations of symmetric operators `Pᵢ` and `Qⱼ`
-with pairwise zero products, each family summing to the identity, so that `Pᵢ` and `Qⱼ` are
-orthogonal projections onto mutually orthogonal subspaces. If `|αᵢ - βⱼ| ≥ δ` for all `i` and
-`j`, then every `X` satisfies `δ ‖X‖ ≤ (π / 2) ‖A X - X B‖`. The spaces need not be complete or
-finite-dimensional. -/
+/-- *The pairwise Sylvester bound for finite spectral decompositions.* Let
+$`A = \sum_i \alpha_i P_i` and $`B = \sum_j \beta_j Q_j` be finite real combinations of symmetric
+operators $`P_i` and $`Q_j` with pairwise zero products, each family summing to the identity, so
+that $`P_i` and $`Q_j` are orthogonal projections onto mutually orthogonal subspaces. If
+$`|\alpha_i - \beta_j| \ge \delta` for all $`i` and $`j`, then every {lean}`X` satisfies
+$`\delta \|X\| \le (\pi / 2) \|A X - X B\|`. The spaces need not be complete or finite-dimensional.
+-/
 theorem mul_norm_le_pi_div_two_mul_norm_sum_smul_sylvester_sum_smul_apply {P : ι → E →L[𝕜] E}
     {Q : κ → F →L[𝕜] F} (hP : ∀ i ∈ s, (P i : E →ₗ[𝕜] E).IsSymmetric)
     (hQ : ∀ j ∈ t, (Q j : F →ₗ[𝕜] F).IsSymmetric)
@@ -239,11 +248,12 @@ section SelfAdjoint
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
   [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
 
-/-- **The pairwise Sylvester bound** of Bhatia, Davis and McIntosh. Let `A` and `B` be bounded
-self-adjoint operators on complex Hilbert spaces of any dimension. If every point of the spectrum
-of `A` is at distance at least `δ` from every point of the spectrum of `B`, then
-`δ ‖X‖ ≤ (π / 2) ‖A X - X B‖` for every bounded `X`. In particular every solution of the Sylvester
-equation `A X - X B = C` satisfies `δ ‖X‖ ≤ (π / 2) ‖C‖`. -/
+/-- *The pairwise Sylvester bound* of Bhatia, Davis and McIntosh. Let {lean}`A` and {lean}`B` be
+bounded self-adjoint operators on complex Hilbert spaces of any dimension. If every point of the
+spectrum of {lean}`A` is at distance at least {lean}`δ` from every point of the spectrum of
+{lean}`B`, then $`\delta \|X\| \le (\pi / 2) \|A X - X B\|` for every bounded {lean}`X`. In
+particular every solution of the Sylvester equation $`A X - X B = C` satisfies
+$`\delta \|X\| \le (\pi / 2) \|C\|`. -/
 theorem mul_norm_le_pi_div_two_mul_norm_sylvester_apply {A : E →L[ℂ] E} {B : F →L[ℂ] F}
     (hA : IsSelfAdjoint A) (hB : IsSelfAdjoint B) {δ : ℝ}
     (h : ∀ z ∈ spectrum ℂ A, ∀ w ∈ spectrum ℂ B, δ ≤ ‖z - w‖) (X : F →L[ℂ] E) :

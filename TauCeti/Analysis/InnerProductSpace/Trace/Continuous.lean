@@ -11,30 +11,38 @@ import TauCeti.Analysis.InnerProductSpace.Dual
 import TauCeti.Analysis.InnerProductSpace.LinearMap
 import TauCeti.Analysis.Normed.Operator.Bilinear
 import TauCeti.Topology.Algebra.Module.Spaces.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The metric trace of continuous bilinear maps
 
-On a finite-dimensional real inner product space `E`, the metric trace
-`LinearMap.BilinMap.metricTrace` of a continuous bilinear map `H : E →L E →L F` is bounded by
-`dim E * ‖H‖`, so it is a continuous linear map `TauCeti.traceL` on the space of continuous
-bilinear maps. In an orthonormal basis `eᵢ` it is `H ↦ ∑ᵢ H eᵢ eᵢ`. The Laplacian is the trace of
-the second Fréchet derivative (`TauCeti.laplacian_eq_traceL`).
+On a finite-dimensional real inner product space $`E`, the metric trace
+{name}`LinearMap.BilinMap.metricTrace` of a continuous bilinear map $`H : E \to L E \to L F` is
+bounded by $`\dim E \cdot \|H\|`, so it is a continuous linear map {forward}`TauCeti.traceL` on the
+space of continuous bilinear maps. In an orthonormal basis $`e_i` it is
+$`H \mapsto \sum_i H(e_i, e_i)`. The Laplacian is the trace of the second Fréchet derivative
+({name (scope := "TauCeti.Analysis.InnerProductSpace.Laplacian.Basic")}`TauCeti.laplacian_eq_traceL`).
 
 ## Main declarations
 
-* `TauCeti.traceL`: the trace `H ↦ ∑ᵢ H eᵢ eᵢ` of a continuous bilinear map, as a continuous
-  linear map.
-* `ContinuousLinearMap.traceL_apply_eq_metricTrace`: it is the metric trace
-  `LinearMap.BilinMap.metricTrace` of the underlying bilinear map.
-* `ContinuousLinearMap.traceL_apply`, `ContinuousLinearMap.traceL_apply_eq_sum`: in the standard
-  orthonormal basis, or in any orthonormal basis, it is the sum of the diagonal values.
-* `ContinuousLinearMap.norm_traceL_apply_le`: `‖traceL H‖ ≤ dim E * ‖H‖`.
-* `ContinuousLinearMap.traceL_flip`, `ContinuousLinearMap.traceL_bilinearComp_linearIsometryEquiv`,
-  `TauCeti.traceL_innerSL`: the trace is invariant under transposition and pullback along a linear
-  isometric equivalence, and the trace of the inner product is the dimension.
-* `ContinuousLinearMap.traceL_smulRight`: the trace of the rank-one map `f.smulRight A` is `A`
-  evaluated at the Riesz representative of `f`.
+* {forward}`TauCeti.traceL`: the trace $`H \mapsto \sum_i H(e_i, e_i)` of a continuous bilinear map,
+  as a continuous linear map.
+* {forward}`ContinuousLinearMap.traceL_apply_eq_metricTrace`: it is the metric trace
+  {name}`LinearMap.BilinMap.metricTrace` of the underlying bilinear map.
+* {forward}`ContinuousLinearMap.traceL_apply`, {forward}`ContinuousLinearMap.traceL_apply_eq_sum`:
+  in the standard orthonormal basis, or in any orthonormal basis, it is the sum of the diagonal
+  values.
+* {forward}`ContinuousLinearMap.norm_traceL_apply_le`:
+  $`\|\operatorname{traceL}(H)\| \le \dim E \cdot \|H\|`.
+* {forward}`ContinuousLinearMap.traceL_flip`,
+  {forward}`ContinuousLinearMap.traceL_bilinearComp_linearIsometryEquiv`,
+  {forward}`TauCeti.traceL_innerSL`: the trace is invariant under transposition and pullback along a
+  linear isometric equivalence, and the trace of the inner product is the dimension.
+* {forward}`ContinuousLinearMap.traceL_smulRight`: the trace of the rank-one map
+  {name}`ContinuousLinearMap.smulRight` of $`f` and $`A` is $`A` evaluated at the Riesz
+  representative of $`f`.
 -/
 
 public section
@@ -45,7 +53,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {F : Type*} [SeminormedAddCommGroup F] [NormedSpace ℝ F]
 
 /-- The metric trace of a continuous bilinear map is bounded by the dimension times its norm. This
-is the bound making `TauCeti.traceL` continuous; use `ContinuousLinearMap.norm_traceL_apply_le`. -/
+is the bound making {forward}`TauCeti.traceL` continuous; use
+{forward}`ContinuousLinearMap.norm_traceL_apply_le`. -/
 private theorem norm_metricTrace_toLinearMap₁₂_le (H : E →L[ℝ] E →L[ℝ] F) :
     ‖LinearMap.BilinMap.metricTrace (ContinuousLinearMap.toLinearMap₁₂ H)‖ ≤
       Module.finrank ℝ E * ‖H‖ := by
@@ -54,10 +63,12 @@ private theorem norm_metricTrace_toLinearMap₁₂_le (H : E →L[ℝ] E →L[�
   rw [mul_comm] at h
   simpa [LinearMap.BilinMap.metricTrace_eq_sum _ (stdOrthonormalBasis ℝ E)] using h
 
-/-- The metric trace `H ↦ ∑ᵢ H eᵢ eᵢ` of a continuous bilinear map, as a continuous linear map:
-`LinearMap.BilinMap.metricTrace` of the underlying bilinear map, which is bounded by the dimension
-of `E` times the norm of `H`. The Laplacian is the trace of the second Fréchet derivative
-(`TauCeti.laplacian_eq_traceL`). -/
+/-- The metric trace $`H \mapsto \sum_i H(e_i, e_i)` of a continuous bilinear map, as a continuous
+linear map: {name}`LinearMap.BilinMap.metricTrace` of the underlying bilinear map, which is bounded
+by the dimension of {lean}`E` times the norm of $`H`. The Laplacian is the trace of the second
+Fréchet derivative
+({name (scope := "TauCeti.Analysis.InnerProductSpace.Laplacian.Basic")}`TauCeti.laplacian_eq_traceL`).
+-/
 noncomputable def traceL : (E →L[ℝ] E →L[ℝ] F) →L[ℝ] F :=
   (LinearMap.BilinMap.metricTrace ∘ₗ ContinuousLinearMap.toLinearMap₁₂).mkContinuous
     (Module.finrank ℝ E) fun H : E →L[ℝ] E →L[ℝ] F ↦ norm_metricTrace_toLinearMap₁₂_le H
@@ -67,8 +78,8 @@ theorem _root_.ContinuousLinearMap.traceL_apply_eq_metricTrace (H : E →L[ℝ] 
     traceL H = LinearMap.BilinMap.metricTrace (ContinuousLinearMap.toLinearMap₁₂ H) := by
   rw [traceL, LinearMap.mkContinuous_apply, LinearMap.comp_apply]
 
-/-- In any orthonormal basis `b`, the trace of a bilinear map is the sum of its diagonal values
-`∑ᵢ H bᵢ bᵢ`. -/
+/-- In any orthonormal basis {lean}`b`, the trace of a bilinear map is the sum of its diagonal
+values $`\sum_i H(b_i, b_i)`. -/
 theorem _root_.ContinuousLinearMap.traceL_apply_eq_sum {ι : Type*} [Fintype ι]
     (H : E →L[ℝ] E →L[ℝ] F) (b : OrthonormalBasis ι ℝ E) :
     traceL H = ∑ i, H (b i) (b i) := by
@@ -81,8 +92,8 @@ theorem _root_.ContinuousLinearMap.traceL_apply (H : E →L[ℝ] E →L[ℝ] F) 
     traceL H = ∑ i, H (stdOrthonormalBasis ℝ E i) (stdOrthonormalBasis ℝ E i) :=
   H.traceL_apply_eq_sum (stdOrthonormalBasis ℝ E)
 
-/-- The trace of a continuous bilinear map is bounded by the dimension of `E` times its norm:
-`‖traceL H‖ ≤ dim E * ‖H‖`. -/
+/-- The trace of a continuous bilinear map is bounded by the dimension of {lean}`E` times its norm:
+$`\|\operatorname{traceL}(H)\| \le \dim E \cdot \|H\|`. -/
 theorem _root_.ContinuousLinearMap.norm_traceL_apply_le (H : E →L[ℝ] E →L[ℝ] F) :
     ‖traceL H‖ ≤ Module.finrank ℝ E * ‖H‖ := by
   rw [H.traceL_apply_eq_metricTrace]
@@ -95,7 +106,7 @@ theorem _root_.ContinuousLinearMap.norm_traceL_apply_le (H : E →L[ℝ] E →L[
     ContinuousLinearMap.toLinearMap₁₂_flip, LinearMap.BilinMap.metricTrace_flip]
 
 /-- The trace of a continuous bilinear map is invariant under pulling back along a linear
-isometric equivalence `e : E ≃ₗᵢ[ℝ] E'`. -/
+isometric equivalence {lean}`e : E ≃ₗᵢ[ℝ] E'`. -/
 @[simp] theorem _root_.ContinuousLinearMap.traceL_bilinearComp_linearIsometryEquiv
     {E' : Type*} [NormedAddCommGroup E'] [InnerProductSpace ℝ E'] [FiniteDimensional ℝ E']
     (H : E' →L[ℝ] E' →L[ℝ] F) (e : E ≃ₗᵢ[ℝ] E') :
@@ -116,8 +127,8 @@ isometric equivalence `e : E ≃ₗᵢ[ℝ] E'`. -/
   rw [ContinuousLinearMap.traceL_apply_eq_metricTrace, ContinuousLinearMap.toLinearMap₁₂_innerSL,
     ← innerₗ, LinearMap.BilinMap.metricTrace_inner]
 
-/-- The trace of the rank-one bilinear map `(v, w) ↦ f v • A w` is `A` evaluated at the Riesz
-representative of `f`. -/
+/-- The trace of the rank-one bilinear map $`(v, w) \mapsto f v \cdot A w` is {lean}`A` evaluated at
+the Riesz representative of {lean}`f`. -/
 @[simp] theorem _root_.ContinuousLinearMap.traceL_smulRight (f : E →L[ℝ] ℝ) (A : E →L[ℝ] F) :
     traceL (f.smulRight A) = A ((InnerProductSpace.toDual ℝ E).symm f) := by
   -- The functional `f` is the inner product with its Riesz representative.

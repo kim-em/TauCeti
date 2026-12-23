@@ -10,14 +10,18 @@ public import TauCeti.MeasureTheory.VectorMeasure.WithDensity
 public import Mathlib.MeasureTheory.Measure.WithDensity
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.AdjointComp
 public import TauCeti.LinearAlgebra.LinearPMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 
 /-!
 # Products of unbounded spectral integrals
 
-The adjoint product of a complex spectral integral is the integral of `star f * f`
-on the full fourth-moment domain of `‖f‖`, equivalently the second-moment domain of
-`‖star f * f‖`, against the vector's diagonal measure. Bounded-product identities give graph points.
+The adjoint product of a complex spectral integral is the integral of
+$`\operatorname{star}(f) \cdot f` on the full fourth-moment domain of $`\|f\|`, equivalently the
+second-moment domain of $`\|\operatorname{star}(f) \cdot f\|`, against the vector's diagonal
+measure. Bounded-product identities give graph points.
 
 The composition of two spectral integrals has domain equal to the domain of the
 right factor intersected with the domain of their product symbol. Its action there equals
@@ -26,16 +30,17 @@ the spectral integral of the product symbol.
 For a bounded right factor this is the entire product-symbol domain. A bounded
 left factor retains the original unbounded domain.
 
-* `integral_apply_mem_spectralIntegral_domain_iff`: the natural domain of `f(P) ∘ b(P)`
-  is the domain of the spectral integral of `f * b`.
-* `spectralIntegral_apply_integral_apply`: its action on that domain is `(f * b)(P)`.
-* `integral_compPMap_spectralIntegral`: `b(P) ∘ f(P)` is the spectral integral of `b * f`
-  restricted to the domain of `f(P)`.
+* {forward (full := TauCeti.ProjValMeasure.integral_apply_mem_spectralIntegral_domain_iff)}`integral_apply_mem_spectralIntegral_domain_iff`:
+  the natural domain of $`f(P) \circ b(P)` is the domain of the spectral integral of $`f \cdot b`.
+* {forward (full := TauCeti.ProjValMeasure.spectralIntegral_apply_integral_apply)}`spectralIntegral_apply_integral_apply`:
+  its action on that domain is $`(f \cdot b)(P)`.
+* {forward (full := TauCeti.ProjValMeasure.integral_compPMap_spectralIntegral)}`integral_compPMap_spectralIntegral`:
+  $`b(P) \circ f(P)` is the spectral integral of $`b \cdot f` restricted to the domain of $`f(P)`.
 
 ## References
 
-* W. Rudin, *Functional Analysis*, 2nd ed., McGraw–Hill (1991), Theorem 13.24.
-* K. Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, GTM 265,
+* W. Rudin, _Functional Analysis_, 2nd ed., McGraw–Hill (1991), Theorem 13.24.
+* K. Schmüdgen, _Unbounded Self-adjoint Operators on Hilbert Space_, GTM 265,
   Springer (2012), §§4.3.2–4.3.3, pp. 75–83 (unbounded spectral integrals and
   their properties).
 -/
@@ -49,8 +54,9 @@ namespace TauCeti.ProjValMeasure
 variable {X H : Type*} [MeasurableSpace X]
   [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- For `x ∈ Dom(g(P))`, `g(P) x ∈ Dom(f(P))` if and only if `x ∈ Dom((f * g)(P))`.
-Thus the domain of the composition is `Dom(g(P)) ∩ Dom((f * g)(P))`. -/
+/-- For $`x \in \operatorname{Dom}(g(P))`, $`g(P)\, x \in \operatorname{Dom}(f(P))` if and only if
+$`x \in \operatorname{Dom}((f \cdot g)(P))`. Thus the domain of the composition is
+$`\operatorname{Dom}(g(P)) \cap \operatorname{Dom}((f \cdot g)(P))`. -/
 theorem spectralIntegral_apply_mem_spectralIntegral_domain_iff (P : ProjValMeasure X H)
     {f g : X → ℂ} (hf : Measurable f) (hg : Measurable g)
     (x : (P.spectralIntegral g hg).domain) :
@@ -63,8 +69,8 @@ theorem spectralIntegral_apply_mem_spectralIntegral_domain_iff (P : ProjValMeasu
     (hg.eNorm.pow_const 2) (hf.eNorm.pow_const 2)]
   simp only [Pi.mul_apply, eNorm_mul, mul_pow, mul_comm]
 
-/-- For `x ∈ Dom(g(P))` with `g(P) x ∈ Dom(f(P))`, the composition acts as
-`f(P) (g(P) x) = (f * g)(P) x`. Both symbols may be unbounded. -/
+/-- For $`x \in \operatorname{Dom}(g(P))` with $`g(P)\, x \in \operatorname{Dom}(f(P))`, the
+composition acts as $`f(P)\,(g(P)\, x) = (f \cdot g)(P)\, x`. Both symbols may be unbounded. -/
 theorem spectralIntegral_apply_spectralIntegral_apply (P : ProjValMeasure X H)
     {f g : X → ℂ} (hf : Measurable f) (hg : Measurable g)
     (x : (P.spectralIntegral g hg).domain)
@@ -152,8 +158,9 @@ theorem integral_compPMap_spectralIntegral (P : ProjValMeasure X H)
         ⟨x, hx'⟩ (hmem ⟨x, hx'⟩)
   exact hcomp.trans (hproduct.trans hrestrict.symm)
 
-/-- The fourth-moment domain of `‖f‖`, equivalently the second-moment domain of
-`‖star f * f‖` against the diagonal measure, is contained in the second-moment domain of `f`. -/
+/-- The fourth-moment domain of $`\|f\|`, equivalently the second-moment domain of
+$`\|\operatorname{star}(f) \cdot f\|` against the diagonal measure, is contained in the
+second-moment domain of {lean}`f`. -/
 theorem spectralIntegral_star_mul_self_domain_le (P : ProjValMeasure X H)
     {f : X → ℂ} (hf : Measurable f) :
     (P.spectralIntegral (star f * f) ((continuous_star.measurable.comp hf).mul hf)).domain ≤
@@ -165,7 +172,7 @@ theorem spectralIntegral_star_mul_self_domain_le (P : ProjValMeasure X H)
   nlinarith [sq_nonneg (‖f t‖ ^ 2 - 1 / 2)]
 
 /-- The adjoint product of a complex spectral integral equals the spectral integral
-of `star f * f` on its full natural domain. -/
+of {lean}`star f * f` on its full natural domain. -/
 @[simp]
 theorem adjointComp_spectralIntegral (P : ProjValMeasure X H)
     {f : X → ℂ} (hf : Measurable f) :
@@ -207,8 +214,10 @@ theorem adjointComp_spectralIntegral_ofReal (P : ProjValMeasure X H)
   simp only [Pi.mul_apply, Pi.star_apply, Complex.star_def, Complex.conj_ofReal,
     pow_two, Complex.ofReal_mul]
 
-/-- Bounded symbols `r` and `g` with `f * r = g` almost everywhere for `P.diag x` give
-graph points of the full spectral integral: `(r(P) x, g(P) x) ∈ graph(f(P))`. -/
+/-- Bounded symbols {lean}`r` and {lean}`g` with $`f \cdot r = g` almost everywhere for
+{lean}`P.diag x` give graph points of the full spectral integral:
+$`(r(P)\, x, g(P)\, x) \in \operatorname{graph}(f(P))`.
+-/
 theorem mk_integral_mem_graph_spectralIntegral_of_ae_mul_eq (P : ProjValMeasure X H)
     {f : X → ℂ} (hf : Measurable f) (r g : BoundedBorelFunction X)
     (x : H) (hfg : f * ⇑r =ᵐ[P.diag x] ⇑g) :

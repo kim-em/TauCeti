@@ -8,24 +8,27 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Trace.Basic
 import TauCeti.Analysis.InnerProductSpace.BilinearForm.End
 import TauCeti.Analysis.InnerProductSpace.Positive.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Metric trace of positive semidefinite forms
 
-A bilinear form on a finite-dimensional real inner product space that is nonnegative on the
-diagonal has nonnegative metric trace, and its diagonal values are bounded by the trace:
-`B u u ≤ tr B ‖u‖²`. So it vanishes on the diagonal when its metric trace is zero, and it is zero
-when it is moreover symmetric.
+A bilinear form on a finite-dimensional real inner product space that is nonnegative on the diagonal
+has nonnegative metric trace, and its diagonal values are bounded by the trace:
+$`B(u, u) \le \operatorname{tr} B \, \|u\|^2`. So it vanishes on the diagonal when its metric trace
+is zero, and it is zero when it is moreover symmetric.
 
 ## Main results
 
-* `LinearMap.BilinMap.metricTrace_nonneg`: a form that is nonnegative on the diagonal has
+* {forward}`LinearMap.BilinMap.metricTrace_nonneg`: a form that is nonnegative on the diagonal has
   nonnegative metric trace.
-* `LinearMap.BilinMap.apply_self_le_metricTrace_mul_norm_sq`: its diagonal values are bounded by
-  the trace, `B u u ≤ tr B ‖u‖²`.
-* `LinearMap.BilinMap.apply_self_eq_zero_of_metricTrace_eq_zero`: such a form with zero metric
-  trace vanishes on the diagonal.
-* `LinearMap.BilinMap.eq_zero_of_isSymm_of_metricTrace_eq_zero`: a symmetric form that is
+* {forward}`LinearMap.BilinMap.apply_self_le_metricTrace_mul_norm_sq`: its diagonal values are
+  bounded by the trace, $`B(u, u) \le \operatorname{tr} B \, \|u\|^2`.
+* {forward}`LinearMap.BilinMap.apply_self_eq_zero_of_metricTrace_eq_zero`: such a form with zero
+  metric trace vanishes on the diagonal.
+* {forward}`LinearMap.BilinMap.eq_zero_of_isSymm_of_metricTrace_eq_zero`: a symmetric form that is
   nonnegative on the diagonal and has zero metric trace is zero.
 -/
 
@@ -43,7 +46,7 @@ theorem metricTrace_nonneg (hB : ∀ u, 0 ≤ B u u) : 0 ≤ metricTrace B := by
   rwa [LinearMap.BilinForm.trace_bilinFormToEnd] at h
 
 /-- A bilinear form that is nonnegative on the diagonal is bounded on the diagonal by its metric
-trace: `B u u ≤ tr B ‖u‖²`. Symmetry is not required. -/
+trace: $`B(u, u) \le \operatorname{tr} B \, \|u\|^2`. Symmetry is not required. -/
 theorem apply_self_le_metricTrace_mul_norm_sq (hB : ∀ u, 0 ≤ B u u) (u : W) :
     B u u ≤ metricTrace B * ‖u‖ ^ 2 := by
   have h := LinearMap.re_inner_le_re_trace_mul_norm_sq (TauCeti.bilinFormToEnd B)

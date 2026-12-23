@@ -9,41 +9,48 @@ public import TauCeti.Analysis.InnerProductSpace.Spectral.ContinuousFunctionalCa
 import TauCeti.Analysis.Normed.Operator.Compact.Finite.Rank
 import TauCeti.Analysis.Normed.Operator.Compact.Spectrum
 import TauCeti.LinearAlgebra.End.Idempotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral projections of finite rank
 
-Let `T` be a self-adjoint operator on a real or complex Hilbert space, and `Ω ⊆ ℝ` a set whose
-frontier avoids the spectrum of `T`, so that the continuous functional calculus defines the
-spectral projection `cfc (Ω.indicator 1) T`. This file relates these projections for different
+Let $`T` be a self-adjoint operator on a real or complex Hilbert space, and
+$`\Omega \subseteq \mathbb{R}` a set whose frontier avoids the spectrum of $`T`, so that the
+continuous functional calculus defines the spectral projection
+$`\operatorname{cfc}(\mathbf{1}_{\Omega}, T)`. This file relates these projections for different
 sets, and their finite ranks:
 
-* **Monotonicity.** For `Ω ⊆ Ω'` the range of the projection for `Ω` lies in the range of the
-  projection for `Ω'`, since the second projection fixes the first.
-* **Additivity.** For disjoint `Ω₁` and `Ω₂` the projections are orthogonal and add up to the
-  projection for `Ω₁ ∪ Ω₂`, so the ranks of finite-rank projections add.
-* **Finiteness of the spectrum.** If the spectral projection for `Ω` has finite rank, the spectrum
-  of `T` meets `Ω` in finitely many points. The operator
-  `cfc (x ↦ Ω.indicator 1 x * (x - m + 1)) T`, for a lower bound `m` of the spectrum, has finite
-  rank and so is compact, and by the spectral mapping theorem its spectrum contains the shifted
-  points `x - m + 1 ≥ 1` of the spectrum of `T` in `Ω`. A compact operator has only finitely many
-  spectral values of norm at least `1`.
+* *Monotonicity.* For $`\Omega \subseteq \Omega'` the range of the projection for $`\Omega` lies in
+  the range of the projection for $`\Omega'`, since the second projection fixes the first.
+* *Additivity.* For disjoint $`\Omega_1` and $`\Omega_2` the projections are orthogonal and add up
+  to the projection for $`\Omega_1 \cup \Omega_2`, so the ranks of finite-rank projections add.
+* *Finiteness of the spectrum.* If the spectral projection for $`\Omega` has finite rank, the
+  spectrum of $`T` meets $`\Omega` in finitely many points. The operator
+  $`\operatorname{cfc}(x \mapsto \mathbf{1}_{\Omega}(x) \cdot (x - m + 1), T)`, for a lower bound
+  $`m` of the spectrum, has finite rank and so is compact, and by the spectral mapping theorem its
+  spectrum contains the shifted points $`x - m + 1 \ge 1` of the spectrum of $`T` in $`\Omega`. A
+  compact operator has only finitely many spectral values of norm at least $`1`.
 
-Together with `Set.Finite.continuousOn_indicator`, finiteness shows that the indicator of a
-subset of `Ω`, such as `[0, c]` inside `[-c, c]`, is continuous on the spectrum even when its
-own frontier meets it: these are the spectral projections counting eigenvalues in `[0, c]` from
-which the spectral flow of a path of self-adjoint Fredholm operators is built.
+Together with
+{name (scope := "TauCeti.Topology.Algebra.Indicator")}`Set.Finite.continuousOn_indicator`,
+finiteness shows that the indicator of a subset of $`\Omega`, such as $`[0, c]` inside $`[-c, c]`,
+is continuous on the spectrum even when its own frontier meets it: these are the spectral
+projections counting eigenvalues in $`[0, c]` from which the spectral flow of a path of self-adjoint
+Fredholm operators is built.
 
 ## Main results
 
-* `ContinuousLinearMap.range_cfc_indicator_le_of_subset`: monotonicity of spectral projections.
-* `ContinuousLinearMap.finrank_range_cfc_indicator_union`: additivity of their ranks.
-* `IsSelfAdjoint.finite_spectrum_inter_of_finiteDimensional_range_cfc_indicator`: a spectral
-  projection of finite rank sees finitely many spectral values.
+* {forward}`ContinuousLinearMap.range_cfc_indicator_le_of_subset`: monotonicity of spectral
+  projections.
+* {forward}`ContinuousLinearMap.finrank_range_cfc_indicator_union`: additivity of their ranks.
+* {forward}`IsSelfAdjoint.finite_spectrum_inter_of_finiteDimensional_range_cfc_indicator`: a
+  spectral projection of finite rank sees finitely many spectral values.
 
 ## References
 
-* J. Phillips, *Self-adjoint Fredholm operators and spectral flow*, Canad. Math. Bull. **39**
+* J. Phillips, _Self-adjoint Fredholm operators and spectral flow_, Canad. Math. Bull. *39*
   (1996), 460--467.
 -/
 
@@ -56,8 +63,8 @@ variable {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpac
 
 namespace ContinuousLinearMap
 
-/-- For `Ω ⊆ Ω'`, the spectral projection for `Ω` has range inside that for `Ω'`, provided both
-indicators are continuous on the spectrum. -/
+/-- For $`\Omega \subseteq \Omega'`, the spectral projection for {lean}`Ω` has range inside that for
+{lean}`Ω'`, provided both indicators are continuous on the spectrum. -/
 theorem range_cfc_indicator_le_of_subset (T : H →L[𝕜] H) {Ω Ω' : Set ℝ} (hΩ : Ω ⊆ Ω')
     (hf : ContinuousOn (Ω.indicator (1 : ℝ → ℝ)) (spectrum ℝ T))
     (hf' : ContinuousOn (Ω'.indicator (1 : ℝ → ℝ)) (spectrum ℝ T)) :
@@ -65,9 +72,9 @@ theorem range_cfc_indicator_le_of_subset (T : H →L[𝕜] H) {Ω Ω' : Set ℝ}
   rw [← inter_eq_right.2 hΩ, ← TauCeti.cfc_indicator_mul_cfc_indicator T hf' hf]
   exact LinearMap.range_comp_le_range _ _
 
-/-- For disjoint `Ω₁` and `Ω₂` whose indicators are continuous on the spectrum, the rank of the
-spectral projection for `Ω₁ ∪ Ω₂` is the sum of the ranks of the projections for `Ω₁` and `Ω₂`,
-when these are finite. -/
+/-- For disjoint {lean}`Ω₁` and {lean}`Ω₂` whose indicators are continuous on the spectrum, the rank
+of the spectral projection for $`\Omega_1 \cup \Omega_2` is the sum of the ranks of the projections
+for {lean}`Ω₁` and {lean}`Ω₂`, when these are finite. -/
 theorem finrank_range_cfc_indicator_union (T : H →L[𝕜] H) {Ω₁ Ω₂ : Set ℝ} (h : Disjoint Ω₁ Ω₂)
     (hf₁ : ContinuousOn (Ω₁.indicator (1 : ℝ → ℝ)) (spectrum ℝ T))
     (hf₂ : ContinuousOn (Ω₂.indicator (1 : ℝ → ℝ)) (spectrum ℝ T))
@@ -106,10 +113,10 @@ namespace IsSelfAdjoint
 
 variable [IsScalarTower ℝ 𝕜 (H →L[𝕜] H)]
 
-/-- **A spectral projection of finite rank sees finitely many spectral values.** If the indicator
-of `Ω` is continuous on the spectrum of a self-adjoint operator `T` (for instance, if the frontier
-of `Ω` avoids the spectrum) and the spectral projection of `T` for `Ω` has finite rank, then the
-spectrum of `T` meets `Ω` in finitely many points. -/
+/-- *A spectral projection of finite rank sees finitely many spectral values.* If the indicator of
+{lean}`Ω` is continuous on the spectrum of a self-adjoint operator {lean}`T` (for instance, if the
+frontier of {lean}`Ω` avoids the spectrum) and the spectral projection of {lean}`T` for {lean}`Ω`
+has finite rank, then the spectrum of {lean}`T` meets {lean}`Ω` in finitely many points. -/
 theorem finite_spectrum_inter_of_finiteDimensional_range_cfc_indicator {T : H →L[𝕜] H}
     (hT : IsSelfAdjoint T) {Ω : Set ℝ} (hf : ContinuousOn (Ω.indicator (1 : ℝ → ℝ)) (spectrum ℝ T))
     (hP : FiniteDimensional 𝕜 (cfc (Ω.indicator (1 : ℝ → ℝ)) T).range) :

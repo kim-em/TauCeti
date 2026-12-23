@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 import Mathlib.Analysis.Normed.Module.RCLike.Real
 
+set_option doc.verso true
+
 /-!
 # Common perpendiculars in finite dimension
 
@@ -21,8 +23,8 @@ open Module
 
 namespace Submodule
 
-/-- If the dimensions of `U` and `V` sum to less than the ambient dimension, there is a vector of
-norm `r` perpendicular to both. -/
+/-- If the dimensions of {lean}`U` and {lean}`V` sum to less than the ambient dimension, there is a
+vector of norm {lean}`r` perpendicular to both. -/
 theorem exists_mem_orthogonal_inf_norm_eq_of_finrank_add_lt {𝕜 E : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
     (U V : Submodule 𝕜 E) (h : finrank 𝕜 U + finrank 𝕜 V < finrank 𝕜 E)

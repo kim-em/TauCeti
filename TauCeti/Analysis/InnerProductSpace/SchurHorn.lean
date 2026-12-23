@@ -13,92 +13,99 @@ public import TauCeti.Analysis.InnerProductSpace.CourantFischer.Basic
 
 import Mathlib.Analysis.Convex.Mul
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schur–Horn theorem
 
-Let `T` be a symmetric endomorphism of a finite-dimensional inner product space over `ℝ` or `ℂ`,
-with eigenvalues `λᵢ` and orthonormal eigenbasis `(vᵢ)`, and let `(eₖ)` be any orthonormal basis.
-The diagonal entries `dₖ = Re⟪T eₖ, eₖ⟫` of `T` in the basis `(eₖ)` are averages of the
-eigenvalues:
+Let $`T` be a symmetric endomorphism of a finite-dimensional inner product space over $`\mathbb{R}`
+or $`\mathbb{C}`, with eigenvalues $`\lambda_i` and orthonormal eigenbasis $`(v_i)`, and let
+$`(e_k)` be any orthonormal basis. The diagonal entries
+$`d_k = \operatorname{Re}\langle T e_k, e_k\rangle` of $`T` in the basis $`(e_k)` are averages of
+the eigenvalues:
 
-`dₖ = ∑ᵢ wᵢₖ λᵢ`,   where `wᵢₖ = ‖⟪vᵢ, eₖ⟫‖²`.
+$`d_k = \sum_i w_{ik} \lambda_i`,   where $`w_{ik} = \|\langle v_i, e_k\rangle\|^2`.
 
-The *Schur weight matrix* `w` of two orthonormal bases is doubly stochastic: its entries are
-nonnegative, and each row and each column sums to `1` by Parseval's identity. So the diagonal
+The _Schur weight matrix_ $`w` of two orthonormal bases is doubly stochastic: its entries are
+nonnegative, and each row and each column sums to $`1` by Parseval's identity. So the diagonal
 is the image of the spectrum under a doubly stochastic matrix, and Jensen's inequality gives the
-forward Schur–Horn inequality in Karamata form: for every convex `φ`,
+forward Schur–Horn inequality in Karamata form: for every convex $`\varphi`,
 
-`∑ₖ φ(dₖ) ≤ ∑ᵢ φ(λᵢ)`.
+$`\sum_k \varphi(d_k) \le \sum_i \varphi(\lambda_i)`.
 
 By Birkhoff's theorem the doubly stochastic matrices are the convex combinations of permutation
 matrices, so the diagonal lies in the convex hull of the rearrangements of the spectrum.
 
-The case `φ = x²` says that the Euclidean norm of the diagonal is at most that of the spectrum.
-The sum of the diagonal entries is the trace, so it equals the sum of the eigenvalues in every
-orthonormal basis.
+The case $`\varphi = x^2` says that the Euclidean norm of the diagonal is at most that of the
+spectrum. The sum of the diagonal entries is the trace, so it equals the sum of the eigenvalues in
+every orthonormal basis.
 
-Applied in the eigenbasis of a convex combination `T = ∑ⱼ wⱼ Sⱼ` of symmetric operators, whose
-diagonal is the average of the diagonals of the `Sⱼ`, it gives Jensen's inequality for trace
-functions: `∑ᵢ φ(λᵢ(T)) ≤ ∑ⱼ wⱼ ∑ᵢ φ(λᵢ(Sⱼ))` for convex `φ`, that is, `A ↦ tr φ(A)` is convex,
-and the reverse inequality for concave `φ`.
+Applied in the eigenbasis of a convex combination $`T = \sum_j w_j S_j` of symmetric operators,
+whose diagonal is the average of the diagonals of the $`S_j`, it gives Jensen's inequality for trace
+functions: $`\sum_i \varphi(\lambda_i(T)) \le \sum_j w_j \sum_i \varphi(\lambda_i(S_j))` for convex
+$`\varphi`, that is, $`A \mapsto tr \varphi(A)` is convex, and the reverse inequality for concave
+$`\varphi`.
 
-Conversely (Horn), every point of that convex hull is the diagonal of `T` in some orthonormal
-basis. Rotating two basis vectors `eᵢ, eⱼ` in the plane they span moves the diagonal entry at `i`
-continuously from `dᵢ` to `dⱼ` while keeping `dᵢ + dⱼ` and the other entries fixed, so the
-diagonals of `T` are closed under Robin Hood transfers. Since they contain the spectrum, the
-transfer closure theorem of `TauCeti.Analysis.Convex.Majorization` and Rado's description of the
-permutohedron by majorization show that they fill the convex hull. Thus the diagonals of `T` are
-exactly the tuples majorized by its spectrum.
+Conversely (Horn), every point of that convex hull is the diagonal of $`T` in some orthonormal
+basis. Rotating two basis vectors $`e_i, e_j` in the plane they span moves the diagonal entry at
+$`i` continuously from $`d_i` to $`d_j` while keeping $`d_i + d_j` and the other entries fixed, so
+the diagonals of $`T` are closed under Robin Hood transfers. Since they contain the spectrum, the
+transfer closure theorem of {module}`TauCeti.Analysis.Convex.Majorization` and Rado's description of
+the permutohedron by majorization show that they fill the convex hull. Thus the diagonals of $`T`
+are exactly the tuples majorized by its spectrum.
 
 ## Main definitions
 
-* `OrthonormalBasis.schurWeight v e`: the matrix of squared overlaps `‖⟪v i, e k⟫‖²` of two
-  orthonormal bases.
+* {forward}`OrthonormalBasis.schurWeight` of $`v` and $`e`: the matrix of squared overlaps
+  $`\|\langle v(i), e(k)\rangle\|^2` of two orthonormal bases.
 
 ## Main results
 
-* `OrthonormalBasis.sum_schurWeight_row`, `OrthonormalBasis.sum_schurWeight_col`: the rows and
-  columns of a Schur weight matrix sum to `1`.
-* `OrthonormalBasis.schurWeight_mem_doublyStochastic`: a Schur weight matrix of two orthonormal
-  bases with a common index type is doubly stochastic.
-* `LinearMap.IsSymmetric.re_inner_apply_self_eq_sum_schurWeight_mul_eigenvalues`: the diagonal
-  entries of a symmetric operator are Schur-weighted averages of its eigenvalues;
-  `LinearMap.IsSymmetric.re_inner_apply_self_eq_schurWeight_mulVec_eigenvalues` is the same
+* {forward}`OrthonormalBasis.sum_schurWeight_row`, {forward}`OrthonormalBasis.sum_schurWeight_col`:
+  the rows and columns of a Schur weight matrix sum to $`1`.
+* {forward}`OrthonormalBasis.schurWeight_mem_doublyStochastic`: a Schur weight matrix of two
+  orthonormal bases with a common index type is doubly stochastic.
+* {forward}`LinearMap.IsSymmetric.re_inner_apply_self_eq_sum_schurWeight_mul_eigenvalues`: the
+  diagonal entries of a symmetric operator are Schur-weighted averages of its eigenvalues;
+  {forward}`LinearMap.IsSymmetric.re_inner_apply_self_eq_schurWeight_mulVec_eigenvalues` is the same
   statement as a matrix-vector product.
-* `LinearMap.IsSymmetric.re_inner_apply_self_mem_convexHull_eigenvalues_comp_perm`: by
+* {forward}`LinearMap.IsSymmetric.re_inner_apply_self_mem_convexHull_eigenvalues_comp_perm`: by
   Birkhoff's theorem, the diagonal lies in the convex hull of the rearrangements of the spectrum.
-* `LinearMap.IsSymmetric.sum_map_re_inner_apply_self_le_sum_map_eigenvalues`: the forward
-  Schur–Horn inequality `∑ₖ φ(dₖ) ≤ ∑ᵢ φ(λᵢ)` for convex `φ`.
-* `LinearMap.IsSymmetric.sum_re_inner_apply_self_eq_sum_eigenvalues`: the diagonal entries sum to
-  the sum of the eigenvalues in every orthonormal basis.
-* `LinearMap.IsSymmetric.sum_map_eigenvalues_le_sum_mul_sum_map_eigenvalues`,
-  `LinearMap.IsSymmetric.sum_mul_sum_map_eigenvalues_le_sum_map_eigenvalues`: Jensen's inequality
-  for convex and for concave trace functions.
-* `LinearMap.IsSymmetric.sum_sq_re_inner_apply_self_le_sum_sq_eigenvalues`:
-  `∑ₖ dₖ² ≤ ∑ᵢ λᵢ²`.
-* `LinearMap.IsSymmetric.sum_mul_re_inner_apply_self_le_sum_mul_eigenvalues`: for a decreasing
-  weight sequence `c`, `∑ₖ cₖ dₖ ≤ ∑ₖ cₖ λₖ`, with the eigenvalues listed in decreasing order.
-* `LinearMap.IsSymmetric.exists_orthonormalBasis_re_inner_apply_self_eq_robinHood`: a rotation in
-  a coordinate plane realizes any Robin Hood transfer from a diagonal entry to a smaller one.
-* `LinearMap.IsSymmetric.exists_orthonormalBasis_re_inner_apply_self_eq_of_mem_convexHull`:
-  Horn's theorem, every point of the permutohedron of the spectrum is a diagonal of `T`.
-* `LinearMap.IsSymmetric.range_re_inner_apply_self_eq_convexHull_eigenvalues_comp_perm`: the
-  Schur–Horn theorem, the diagonals of `T` are exactly the permutohedron of its spectrum.
-* `LinearMap.IsSymmetric.exists_orthonormalBasis_re_inner_apply_self_eq_iff`: the Schur–Horn
-  theorem in majorization form.
+* {forward}`LinearMap.IsSymmetric.sum_map_re_inner_apply_self_le_sum_map_eigenvalues`: the forward
+  Schur–Horn inequality $`\sum_k \varphi(d_k) \le \sum_i \varphi(\lambda_i)` for convex $`\varphi`.
+* {forward}`LinearMap.IsSymmetric.sum_re_inner_apply_self_eq_sum_eigenvalues`: the diagonal entries
+  sum to the sum of the eigenvalues in every orthonormal basis.
+* {forward}`LinearMap.IsSymmetric.sum_map_eigenvalues_le_sum_mul_sum_map_eigenvalues`,
+  {forward}`LinearMap.IsSymmetric.sum_mul_sum_map_eigenvalues_le_sum_map_eigenvalues`: Jensen's
+  inequality for convex and for concave trace functions.
+* {forward}`LinearMap.IsSymmetric.sum_sq_re_inner_apply_self_le_sum_sq_eigenvalues`:
+  $`\sum_k d_k^2 \le \sum_i \lambda_i^2`.
+* {forward}`LinearMap.IsSymmetric.sum_mul_re_inner_apply_self_le_sum_mul_eigenvalues`: for a
+  decreasing weight sequence $`c`, $`\sum_k c_k d_k \le \sum_k c_k \lambda_k`, with the eigenvalues
+  listed in decreasing order.
+* {forward}`LinearMap.IsSymmetric.exists_orthonormalBasis_re_inner_apply_self_eq_robinHood`: a
+  rotation in a coordinate plane realizes any Robin Hood transfer from a diagonal entry to a smaller
+  one.
+* {forward}`LinearMap.IsSymmetric.exists_orthonormalBasis_re_inner_apply_self_eq_of_mem_convexHull`:
+  Horn's theorem, every point of the permutohedron of the spectrum is a diagonal of $`T`.
+* {forward}`LinearMap.IsSymmetric.range_re_inner_apply_self_eq_convexHull_eigenvalues_comp_perm`:
+  the Schur–Horn theorem, the diagonals of $`T` are exactly the permutohedron of its spectrum.
+* {forward}`LinearMap.IsSymmetric.exists_orthonormalBasis_re_inner_apply_self_eq_iff`: the
+  Schur–Horn theorem in majorization form.
 
 ## References
 
 * I. Schur, *Über eine Klasse von Mittelbildungen mit Anwendungen auf die
-  Determinantentheorie*, Sitzungsber. Berl. Math. Ges. **22** (1923), 9–20.
-* A. Horn, *Doubly stochastic matrices and the diagonal of a rotation matrix*, Amer. J. Math.
-  **76** (1954), 620–630.
+  Determinantentheorie*, Sitzungsber. Berl. Math. Ges. *22* (1923), 9–20.
+* A. Horn, _Doubly stochastic matrices and the diagonal of a rotation matrix_, Amer. J. Math.
+  *76* (1954), 620–630.
 * A. W. Marshall, I. Olkin, B. C. Arnold, *Inequalities: Theory of Majorization and Its
   Applications*, 2nd ed., Springer (2011), Theorems 9.B.1 and 9.B.2.
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer (1997), §II.1.
-* E. A. Carlen, *Trace inequalities and quantum entropy: an introductory course*, in *Entropy and
-  the Quantum*, Contemp. Math. **529** (2010), 73–140 (Peierls's inequality and the convexity of
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer (1997), §II.1.
+* E. A. Carlen, _Trace inequalities and quantum entropy: an introductory course_, in *Entropy and
+  the Quantum*, Contemp. Math. *529* (2010), 73–140 (Peierls's inequality and the convexity of
   trace functions).
 -/
 
@@ -112,9 +119,10 @@ variable {𝕜 E ι κ : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProdu
 
 namespace OrthonormalBasis
 
-/-- The **Schur weight matrix** of two orthonormal bases `v` and `e`: its `(i, k)` entry is the
-squared overlap `‖⟪v i, e k⟫‖²`. When `v` is an eigenbasis of a symmetric operator, it expresses
-the diagonal of the operator in the basis `e` as an average of the eigenvalues. -/
+/-- The *Schur weight matrix* of two orthonormal bases {lean}`v` and {lean}`e`: its $`(i, k)` entry
+is the squared overlap $`\|\langle v(i), e(k)\rangle\|^2`. When {lean}`v` is an eigenbasis of a
+symmetric operator, it expresses the diagonal of the operator in the basis {lean}`e` as an average
+of the eigenvalues. -/
 noncomputable def schurWeight (v : OrthonormalBasis ι 𝕜 E) (e : OrthonormalBasis κ 𝕜 E) :
     Matrix ι κ ℝ :=
   Matrix.of fun i k ↦ ‖⟪v i, e k⟫_𝕜‖ ^ 2
@@ -134,11 +142,11 @@ theorem transpose_schurWeight : (v.schurWeight e).transpose = e.schurWeight v :=
   ext k i
   simp [norm_inner_symm]
 
-/-- Each row of a Schur weight matrix sums to `1`. -/
+/-- Each row of a Schur weight matrix sums to $`1`. -/
 theorem sum_schurWeight_row (i : ι) : ∑ k, v.schurWeight e i k = 1 := by
   simp [e.sum_sq_norm_inner_left]
 
-/-- Each column of a Schur weight matrix sums to `1`. -/
+/-- Each column of a Schur weight matrix sums to $`1`. -/
 theorem sum_schurWeight_col (k : κ) : ∑ i, v.schurWeight e i k = 1 := by
   simp [v.sum_sq_norm_inner_right]
 
@@ -155,9 +163,10 @@ namespace LinearMap.IsSymmetric
 
 variable [FiniteDimensional 𝕜 E] {T : E →ₗ[𝕜] E} {n : ℕ}
 
-/-- **The diagonal of a symmetric operator is a Schur-weighted average of its spectrum.** For
-every orthonormal basis `e`, the diagonal entry `Re⟪T (e k), e k⟫` equals `∑ᵢ wᵢₖ λᵢ`, where `w`
-is the Schur weight matrix of the eigenbasis of `T` and `e`. -/
+/-- *The diagonal of a symmetric operator is a Schur-weighted average of its spectrum.* For every
+orthonormal basis {lean}`e`, the diagonal entry $`\operatorname{Re}\langle T(e(k)), e(k)\rangle`
+equals $`\sum_i w_{ik} \lambda_i`, where $`w` is the Schur weight matrix of the eigenbasis of
+{lean}`T` and {lean}`e`. -/
 theorem re_inner_apply_self_eq_sum_schurWeight_mul_eigenvalues (hT : T.IsSymmetric)
     (hn : finrank 𝕜 E = n) (e : OrthonormalBasis κ 𝕜 E) (k : κ) :
     RCLike.re ⟪T (e k), e k⟫_𝕜 =
@@ -165,9 +174,10 @@ theorem re_inner_apply_self_eq_sum_schurWeight_mul_eigenvalues (hT : T.IsSymmetr
   simp [hT.re_inner_apply_self_eq_sum_eigenvalues_mul_sq hn, OrthonormalBasis.repr_apply_apply,
     mul_comm]
 
-/-- **The diagonal of a symmetric operator is the image of its spectrum under a Schur weight
-matrix.** For every orthonormal basis `e`, the vector of diagonal entries `Re⟪T (e k), e k⟫` is
-`w *ᵥ λ`, where `w` is the Schur weight matrix of `e` and the eigenbasis of `T`. -/
+/-- *The diagonal of a symmetric operator is the image of its spectrum under a Schur weight matrix.*
+For every orthonormal basis {lean}`e`, the vector of diagonal entries
+$`\operatorname{Re}\langle T(e(k)), e(k)\rangle` is $`w \mathbin{*_v} \lambda`, where $`w` is the
+Schur weight matrix of {lean}`e` and the eigenbasis of {lean}`T`. -/
 theorem re_inner_apply_self_eq_schurWeight_mulVec_eigenvalues (hT : T.IsSymmetric)
     (hn : finrank 𝕜 E = n) (e : OrthonormalBasis κ 𝕜 E) :
     (fun k ↦ RCLike.re ⟪T (e k), e k⟫_𝕜) =
@@ -177,9 +187,10 @@ theorem re_inner_apply_self_eq_schurWeight_mulVec_eigenvalues (hT : T.IsSymmetri
     ← OrthonormalBasis.transpose_schurWeight]
   simp [Matrix.mulVec, dotProduct]
 
-/-- **Forward Schur–Horn inequality**, Karamata form. If `φ` is convex on a set `s` containing
-the eigenvalues of a symmetric operator `T`, then for every orthonormal basis `e`, the sum of
-`φ` over the diagonal entries `Re⟪T (e k), e k⟫` is at most the sum of `φ` over the
+/-- *Forward Schur–Horn inequality*, Karamata form. If {lean}`φ` is convex on a set {lean}`s`
+containing the eigenvalues of a symmetric operator {lean}`T`, then for every orthonormal basis
+{lean}`e`, the sum of {lean}`φ` over the diagonal entries
+$`\operatorname{Re}\langle T(e(k)), e(k)\rangle` is at most the sum of {lean}`φ` over the
 eigenvalues. -/
 theorem sum_map_re_inner_apply_self_le_sum_map_eigenvalues (hT : T.IsSymmetric)
     (hn : finrank 𝕜 E = n) (e : OrthonormalBasis κ 𝕜 E) {s : Set ℝ} {φ : ℝ → ℝ}
@@ -201,26 +212,28 @@ theorem sum_map_re_inner_apply_self_le_sum_map_eigenvalues (hT : T.IsSymmetric)
         hφ.sum_map_mulVec_le_of_mem_doublyStochastic
           (e'.schurWeight_mem_doublyStochastic _) hs
 
-/-- **The trace in an orthonormal basis.** For every orthonormal basis `e`, the diagonal entries
-`Re⟪T (e k), e k⟫` of a symmetric operator sum to the sum of its eigenvalues. -/
+/-- *The trace in an orthonormal basis.* For every orthonormal basis {lean}`e`, the diagonal entries
+$`\operatorname{Re}\langle T(e(k)), e(k)\rangle` of a symmetric operator sum to the sum of its
+eigenvalues. -/
 theorem sum_re_inner_apply_self_eq_sum_eigenvalues (hT : T.IsSymmetric) (hn : finrank 𝕜 E = n)
     (e : OrthonormalBasis κ 𝕜 E) :
     ∑ k, RCLike.re ⟪T (e k), e k⟫_𝕜 = ∑ i, hT.eigenvalues hn i := by
   rw [← hT.re_trace_eq_sum_eigenvalues hn, T.trace_eq_sum_inner e, map_sum]
   simp_rw [inner_re_symm (T _)]
 
-/-- **The diagonal is shorter than the spectrum.** For every orthonormal basis `e`, the squared
-diagonal entries `Re⟪T (e k), e k⟫` of a symmetric operator sum to at most the sum of the
-squared eigenvalues. -/
+/-- *The diagonal is shorter than the spectrum.* For every orthonormal basis {lean}`e`, the squared
+diagonal entries $`\operatorname{Re}\langle T(e(k)), e(k)\rangle` of a symmetric operator sum to at
+most the sum of the squared eigenvalues. -/
 theorem sum_sq_re_inner_apply_self_le_sum_sq_eigenvalues (hT : T.IsSymmetric)
     (hn : finrank 𝕜 E = n) (e : OrthonormalBasis κ 𝕜 E) :
     ∑ k, RCLike.re ⟪T (e k), e k⟫_𝕜 ^ 2 ≤ ∑ i, hT.eigenvalues hn i ^ 2 :=
   hT.sum_map_re_inner_apply_self_le_sum_map_eigenvalues hn e (Even.convexOn_pow even_two)
     fun _ ↦ Set.mem_univ _
 
-/-- **The diagonal lies in the permutohedron of the spectrum.** For every orthonormal basis `e`
-indexed by `Fin n`, the vector of diagonal entries `Re⟪T (e k), e k⟫` of a symmetric operator `T`
-lies in the convex hull of the rearrangements `λ ∘ σ` of its eigenvalues. -/
+/-- *The diagonal lies in the permutohedron of the spectrum.* For every orthonormal basis {lean}`e`
+indexed by {lean}`Fin n`, the vector of diagonal entries
+$`\operatorname{Re}\langle T(e(k)), e(k)\rangle` of a symmetric operator {lean}`T` lies in the
+convex hull of the rearrangements $`\lambda \circ \sigma` of its eigenvalues. -/
 theorem re_inner_apply_self_mem_convexHull_eigenvalues_comp_perm (hT : T.IsSymmetric)
     (hn : finrank 𝕜 E = n) (e : OrthonormalBasis (Fin n) 𝕜 E) :
     (fun k ↦ RCLike.re ⟪T (e k), e k⟫_𝕜) ∈
@@ -228,9 +241,10 @@ theorem re_inner_apply_self_mem_convexHull_eigenvalues_comp_perm (hT : T.IsSymme
   rw [hT.re_inner_apply_self_eq_schurWeight_mulVec_eigenvalues hn]
   exact Matrix.mulVec_mem_convexHull_range_comp_perm (e.schurWeight_mem_doublyStochastic _) _
 
-/-- **Sorted weights of the diagonal.** For a symmetric `T`, an orthonormal basis `e`, and a
-decreasing weight sequence `c`, the `c`-weighted sum of the diagonal entries `Re⟪T eₖ, eₖ⟫` is
-at most the `c`-weighted sum of the eigenvalues of `T`, listed in decreasing order. -/
+/-- *Sorted weights of the diagonal.* For a symmetric {lean}`T`, an orthonormal basis {lean}`e`, and
+a decreasing weight sequence {lean}`c`, the {lean}`c`-weighted sum of the diagonal entries
+$`\operatorname{Re}\langle T e_k, e_k\rangle` is at most the {lean}`c`-weighted sum of the
+eigenvalues of {lean}`T`, listed in decreasing order. -/
 theorem sum_mul_re_inner_apply_self_le_sum_mul_eigenvalues (hT : T.IsSymmetric)
     (hn : finrank 𝕜 E = n) (e : OrthonormalBasis (Fin n) 𝕜 E) {c : Fin n → ℝ}
     (hc : Antitone c) :
@@ -244,10 +258,11 @@ theorem sum_mul_re_inner_apply_self_le_sum_mul_eigenvalues (hT : T.IsSymmetric)
   exact (hc.monovary (hT.eigenvalues_antitone hn)).dotProduct_mulVec_le_of_mem_doublyStochastic
     (e.schurWeight_mem_doublyStochastic _)
 
-/-- **Jensen's inequality for convex trace functions.** Let `T = ∑ⱼ wⱼ Sⱼ` be a convex
-combination of symmetric operators `Sⱼ`, and let `φ` be convex on a set `s` containing the
-eigenvalues of every `Sⱼ`. Then `∑ᵢ φ(λᵢ(T)) ≤ ∑ⱼ wⱼ ∑ᵢ φ(λᵢ(Sⱼ))`, that is
-`tr φ(∑ⱼ wⱼ Sⱼ) ≤ ∑ⱼ wⱼ tr φ(Sⱼ)`. -/
+/-- *Jensen's inequality for convex trace functions.* Let $`T = \sum_j w_j S_j` be a convex
+combination of symmetric operators $`S_j`, and let {lean}`φ` be convex on a set {lean}`s` containing
+the eigenvalues of every $`S_j`. Then
+$`\sum_i \varphi(\lambda_i(T)) \le \sum_j w_j \sum_i \varphi(\lambda_i(S_j))`, that is
+$`\operatorname{tr} \varphi(\sum_j w_j S_j) \le \sum_j w_j \operatorname{tr} \varphi(S_j)`. -/
 theorem sum_map_eigenvalues_le_sum_mul_sum_map_eigenvalues (hT : T.IsSymmetric)
     (hn : finrank 𝕜 E = n) {S : ι → E →ₗ[𝕜] E} (hS : ∀ j, (S j).IsSymmetric) {w : ι → ℝ}
     (hw₀ : ∀ j, 0 ≤ w j) (hw₁ : ∑ j, w j = 1) (hTS : T = ∑ j, (w j : 𝕜) • S j) {s : Set ℝ}
@@ -280,10 +295,11 @@ theorem sum_map_eigenvalues_le_sum_mul_sum_map_eigenvalues (hT : T.IsSymmetric)
         Finset.sum_le_sum fun j _ ↦ mul_le_mul_of_nonneg_left
           ((hS j).sum_map_re_inner_apply_self_le_sum_map_eigenvalues hn e hφ (hs j)) (hw₀ j)
 
-/-- **Jensen's inequality for concave trace functions**: the reverse of
-`LinearMap.IsSymmetric.sum_map_eigenvalues_le_sum_mul_sum_map_eigenvalues`. If `T = ∑ⱼ wⱼ Sⱼ` is a
-convex combination of symmetric operators and `φ` is concave on a set containing the eigenvalues
-of every `Sⱼ`, then `∑ⱼ wⱼ tr φ(Sⱼ) ≤ tr φ(T)`. -/
+/-- *Jensen's inequality for concave trace functions*: the reverse of
+{name}`LinearMap.IsSymmetric.sum_map_eigenvalues_le_sum_mul_sum_map_eigenvalues`. If
+$`T = \sum_j w_j S_j` is a convex combination of symmetric operators and {lean}`φ` is concave on a
+set containing the eigenvalues of every $`S_j`, then
+$`\sum_j w_j \operatorname{tr} \varphi(S_j) \le \operatorname{tr} \varphi(T)`. -/
 theorem sum_mul_sum_map_eigenvalues_le_sum_map_eigenvalues (hT : T.IsSymmetric)
     (hn : finrank 𝕜 E = n) {S : ι → E →ₗ[𝕜] E} (hS : ∀ j, (S j).IsSymmetric) {w : ι → ℝ}
     (hw₀ : ∀ j, 0 ≤ w j) (hw₁ : ∑ j, w j = 1) (hTS : T = ∑ j, (w j : 𝕜) • S j) {s : Set ℝ}
@@ -301,8 +317,8 @@ namespace OrthonormalBasis
 
 variable [DecidableEq ι]
 
-/-- The family obtained from `e` by rotating the pair `e i, e j` through the angle `θ` in the
-plane they span, fixing the other vectors. -/
+/-- The family obtained from {lean}`e` by rotating the pair {lean}`e i`, {lean}`e j` through the
+angle {lean}`θ` in the plane they span, fixing the other vectors. -/
 private noncomputable def planeRotation (e : OrthonormalBasis ι 𝕜 E) (i j : ι) (θ : ℝ) :
     ι → E := fun k ↦
   if k = i then (Real.cos θ : 𝕜) • e i + (Real.sin θ : 𝕜) • e j
@@ -394,11 +410,12 @@ open TauCeti
 
 variable {T : E →ₗ[𝕜] E} {n : ℕ}
 
-/-- **A plane rotation realizes a Robin Hood transfer of the diagonal.** Let `dₖ = Re⟪T eₖ, eₖ⟫`
-be the diagonal of a symmetric operator `T` in an orthonormal basis `e`. For `0 ≤ δ ≤ dᵢ - dⱼ`,
-rotating `eᵢ` and `eⱼ` in the plane they span gives an orthonormal basis in which the diagonal of
-`T` is `robinHood d i j δ`: the entry at `i` drops by `δ`, the entry at `j` rises by `δ`, and the
-other entries are unchanged. -/
+/-- *A plane rotation realizes a Robin Hood transfer of the diagonal.* Let
+$`d_k = \operatorname{Re}\langle T e_k, e_k\rangle` be the diagonal of a symmetric operator
+{lean}`T` in an orthonormal basis {lean}`e`. For $`0 \le \delta \le d_i - d_j`, rotating $`e_i` and
+$`e_j` in the plane they span gives an orthonormal basis in which the diagonal of {lean}`T` is
+$`\operatorname{robinHood}(d, i, j, \delta)`: the entry at {lean}`i` drops by {lean}`δ`, the entry
+at {lean}`j` rises by {lean}`δ`, and the other entries are unchanged. -/
 theorem exists_orthonormalBasis_re_inner_apply_self_eq_robinHood [DecidableEq ι]
     (hT : T.IsSymmetric) (e : OrthonormalBasis ι 𝕜 E) (i j : ι) {δ : ℝ} (hδ : 0 ≤ δ)
     (hδ' : δ ≤ RCLike.re ⟪T (e i), e i⟫_𝕜 - RCLike.re ⟪T (e j), e j⟫_𝕜) :
@@ -432,9 +449,10 @@ theorem exists_orthonormalBasis_re_inner_apply_self_eq_robinHood [DecidableEq ι
 
 variable [FiniteDimensional 𝕜 E]
 
-/-- **Horn's theorem.** Every point `d` of the convex hull of the rearrangements of the spectrum
-of a symmetric operator `T` is the diagonal of `T` in some orthonormal basis: there is an
-orthonormal basis `e` with `Re⟪T eₖ, eₖ⟫ = dₖ` for every `k`. -/
+/-- *Horn's theorem.* Every point {lean}`d` of the convex hull of the rearrangements of the spectrum
+of a symmetric operator {lean}`T` is the diagonal of {lean}`T` in some orthonormal basis: there is
+an orthonormal basis $`e` with $`\operatorname{Re}\langle T e_k, e_k\rangle = d_k` for every $`k`.
+-/
 theorem exists_orthonormalBasis_re_inner_apply_self_eq_of_mem_convexHull (hT : T.IsSymmetric)
     (hn : finrank 𝕜 E = n) {d : Fin n → ℝ}
     (hd : d ∈ convexHull ℝ (Set.range fun σ : Equiv.Perm (Fin n) ↦ hT.eigenvalues hn ∘ σ)) :
@@ -455,9 +473,9 @@ theorem exists_orthonormalBasis_re_inner_apply_self_eq_of_mem_convexHull (hT : T
   refine ⟨e.reindex (Tuple.sortDesc d), fun k ↦ ?_⟩
   simpa using congrFun he ((Tuple.sortDesc d).symm k)
 
-/-- **The Schur–Horn theorem.** The diagonals `(Re⟪T eₖ, eₖ⟫)ₖ` of a symmetric operator `T` in
-the orthonormal bases `e` indexed by `Fin n` form exactly the convex hull of the rearrangements of
-the spectrum of `T`. -/
+/-- *The Schur–Horn theorem.* The diagonals $`(\operatorname{Re}\langle T e_k, e_k\rangle)_k` of a
+symmetric operator {lean}`T` in the orthonormal bases $`e` indexed by {lean}`Fin n` form exactly the
+convex hull of the rearrangements of the spectrum of {lean}`T`. -/
 theorem range_re_inner_apply_self_eq_convexHull_eigenvalues_comp_perm (hT : T.IsSymmetric)
     (hn : finrank 𝕜 E = n) :
     (Set.range fun (e : OrthonormalBasis (Fin n) 𝕜 E) (k : Fin n) ↦ RCLike.re ⟪T (e k), e k⟫_𝕜) =
@@ -469,10 +487,11 @@ theorem range_re_inner_apply_self_eq_convexHull_eigenvalues_comp_perm (hT : T.Is
   · obtain ⟨e, he⟩ := hT.exists_orthonormalBasis_re_inner_apply_self_eq_of_mem_convexHull hn hd
     exact ⟨e, funext he⟩
 
-/-- **The Schur–Horn theorem**, majorization form. A real tuple `d` is the diagonal
-`(Re⟪T eₖ, eₖ⟫)ₖ` of a symmetric operator `T` in some orthonormal basis `e` exactly when `d` is
-majorized by the spectrum of `T`: the prefix sums of the decreasing rearrangement of `d` are at
-most the corresponding sums of the largest eigenvalues, and the sum of `d` is the trace. -/
+/-- *The Schur–Horn theorem*, majorization form. A real tuple {lean}`d` is the diagonal
+$`(\operatorname{Re}\langle T e_k, e_k\rangle)_k` of a symmetric operator {lean}`T` in some
+orthonormal basis $`e` exactly when {lean}`d` is majorized by the spectrum of {lean}`T`: the prefix
+sums of the decreasing rearrangement of {lean}`d` are at most the corresponding sums of the largest
+eigenvalues, and the sum of {lean}`d` is the trace. -/
 theorem exists_orthonormalBasis_re_inner_apply_self_eq_iff (hT : T.IsSymmetric)
     (hn : finrank 𝕜 E = n) {d : Fin n → ℝ} :
     (∃ e : OrthonormalBasis (Fin n) 𝕜 E, ∀ k, RCLike.re ⟪T (e k), e k⟫_𝕜 = d k) ↔

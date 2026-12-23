@@ -12,65 +12,75 @@ public import TauCeti.Analysis.InnerProductSpace.Dual
 import Mathlib.Analysis.InnerProductSpace.LaxMilgram
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Isometric
 import TauCeti.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the inner product by the inverse square root
 
-Let `E` be a real Hilbert space with inner product `⟪·, ·⟫`, and let `h : E →L[ℝ] E →L[ℝ] ℝ` be a
-second inner product on `E`, given as a bounded bilinear form, as the fibrewise inner products of a
-Riemannian vector bundle are. The Riesz representation turns `h` into the operator
-`H = InnerProductSpace.continuousLinearMapOfBilin h`, characterized by `⟪H u, v⟫ = h u v`. When
-`H` is strictly positive (in finite dimension: exactly when `h` is symmetric and positive definite)
-the inverse square root
+Let $`E` be a real Hilbert space with inner product $`\langle \cdot, \cdot \rangle`, and let $`h`, a
+continuous linear map from $`E` to the continuous linear maps from $`E` to $`\mathbb{R}`, be a
+second inner product on $`E`, given as a bounded bilinear form, as the fibrewise inner products of a
+Riemannian vector bundle are. The Riesz representation turns $`h` into the operator $`H` =
+{name}`InnerProductSpace.continuousLinearMapOfBilin` $`h`, characterized by
+$`\langle H(u), v \rangle = h(u, v)`. When $`H` is strictly positive (in finite dimension: exactly
+when $`h` is symmetric and positive definite) the inverse square root
 
-`h.metricChangeTransport = H ^ (-(1 / 2))`
+{forward}`ContinuousLinearMap.metricChangeTransport` of $`h` equals $`H^{-(1 / 2)}`
 
-of the continuous functional calculus is an isometry from `(E, ⟪·, ·⟫)` to `(E, h)`. It therefore
-carries orthonormal frames for the original inner product to orthonormal frames for `h`, and its
-inverse, the square root `CFC.sqrt H`, carries `h`-orthonormal frames back.
+of the continuous functional calculus is an isometry from $`(E, \langle \cdot, \cdot \rangle)` to
+$`(E, h)`. It therefore carries orthonormal frames for the original inner product to orthonormal
+frames for $`h`, and its inverse, the square root {name}`CFC.sqrt` $`H`, carries $`h`-orthonormal
+frames back.
 
-Unlike `TauCeti.exists_continuousLinearEquiv_inner_map_map`, which only asserts existence, this
-transport is a specific operator. It is characterized as the unique positive operator `S` with
-`S * H * S = 1`, and it is natural: pulling `h` back along a linear isometry equivalence `e`
-conjugates the transport by `e`, and likewise its inverse. The transport and its inverse depend
-continuously on `h`, because the real continuous functional calculus is isometric. When `E` is
-finite-dimensional, every other isometry from `(E, ⟪·, ·⟫)` to `(E, h)` is the transport composed
-with an orthogonal automorphism of `E`. This classification is the tool for comparing the
-composite of the transports of two successive changes of inner product with the transport of the
-composite change; that comparison is not formalized here, since every result in this file is
-relative to the fixed inner product of `E`.
+Unlike
+{name (scope := "TauCeti.Analysis.InnerProductSpace.Positive.Definite")}`TauCeti.exists_continuousLinearEquiv_inner_map_map`,
+which only asserts existence, this transport is a specific operator. It is characterized as the
+unique positive operator $`S` with $`S \cdot H \cdot S = 1`, and it is natural: pulling $`h` back
+along a linear isometry equivalence $`e` conjugates the transport by $`e`, and likewise its inverse.
+The transport and its inverse depend continuously on $`h`, because the real continuous functional
+calculus is isometric. When $`E` is finite-dimensional, every other isometry from
+$`(E, \langle \cdot, \cdot \rangle)` to $`(E, h)` is the transport composed with an orthogonal
+automorphism of $`E`. This classification is the tool for comparing the composite of the transports
+of two successive changes of inner product with the transport of the composite change; that
+comparison is not formalized here, since every result in this file is relative to the fixed inner
+product of $`E`.
 
 ## Main declarations
 
-* `InnerProductSpace.isStrictlyPositive_continuousLinearMapOfBilin_iff`: in finite dimension,
-  the Riesz operator of `h` is strictly positive exactly when `h` is symmetric and positive
-  definite; `InnerProductSpace.isStrictlyPositive_continuousLinearMapOfBilin_of_injective`: in
+* {forward}`InnerProductSpace.isStrictlyPositive_continuousLinearMapOfBilin_iff`: in finite
+  dimension, the Riesz operator of $`h` is strictly positive exactly when $`h` is symmetric and
+  positive definite;
+  {forward}`InnerProductSpace.isStrictlyPositive_continuousLinearMapOfBilin_of_injective`: in
   particular for an inner product pulled back along an injective linear map.
-* `IsCoercive.isStrictlyPositive_continuousLinearMapOfBilin`: in any dimension, the Riesz
+* {forward}`IsCoercive.isStrictlyPositive_continuousLinearMapOfBilin`: in any dimension, the Riesz
   operator of a symmetric coercive form is strictly positive.
-* `ContinuousLinearMap.metricChangeTransport`: the inverse square root of the Riesz operator.
-* `ContinuousLinearMap.metricChangeEquiv`: the same transport as a continuous linear equivalence,
-  with the positive square root as inverse.
-* `ContinuousLinearMap.metricChangeTransport_eq_iff`: it is the unique positive `S` with
-  `S * H * S = 1`.
-* `ContinuousLinearMap.apply_metricChangeTransport_metricChangeTransport`: it is an isometry from
-  `⟪·, ·⟫` to `h`; `ContinuousLinearMap.apply_metricChangeTransport_of_orthonormal` is the frame
-  version.
-* `ContinuousLinearMap.inner_sqrt_apply_sqrt_apply`, `ContinuousLinearMap.orthonormal_sqrt_apply`:
-  the inverse transport `CFC.sqrt H` is an isometry from `h` back to `⟪·, ·⟫`.
-* `ContinuousLinearMap.metricChangeTransport_bilinearComp`,
-  `ContinuousLinearMap.sqrt_continuousLinearMapOfBilin_bilinearComp`: naturality of the transport
-  and of its inverse under linear isometry equivalences.
-* `ContinuousLinearMap.continuousOn_metricChangeTransport`,
-  `ContinuousLinearMap.continuousOn_sqrt_continuousLinearMapOfBilin`: the transport and its inverse
-  depend continuously on `h`.
-* `ContinuousLinearMap.forall_apply_apply_eq_inner_iff_exists_linearIsometryEquiv`: in finite
-  dimension, the isometries from `⟪·, ·⟫` to `h` are exactly the transport composed with
-  orthogonal automorphisms.
+* {forward}`ContinuousLinearMap.metricChangeTransport`: the inverse square root of the Riesz
+  operator.
+* {forward}`ContinuousLinearMap.metricChangeEquiv`: the same transport as a continuous linear
+  equivalence, with the positive square root as inverse.
+* {forward}`ContinuousLinearMap.metricChangeTransport_eq_iff`: it is the unique positive $`S` with
+  $`S \cdot H \cdot S = 1`.
+* {forward}`ContinuousLinearMap.apply_metricChangeTransport_metricChangeTransport`: it is an
+  isometry from $`\langle \cdot, \cdot \rangle` to $`h`;
+  {forward}`ContinuousLinearMap.apply_metricChangeTransport_of_orthonormal` is the frame version.
+* {forward}`ContinuousLinearMap.inner_sqrt_apply_sqrt_apply`,
+  {forward}`ContinuousLinearMap.orthonormal_sqrt_apply`: the inverse transport {name}`CFC.sqrt` $`H`
+  is an isometry from $`h` back to $`\langle \cdot, \cdot \rangle`.
+* {forward}`ContinuousLinearMap.metricChangeTransport_bilinearComp`,
+  {forward}`ContinuousLinearMap.sqrt_continuousLinearMapOfBilin_bilinearComp`: naturality of the
+  transport and of its inverse under linear isometry equivalences.
+* {forward}`ContinuousLinearMap.continuousOn_metricChangeTransport`,
+  {forward}`ContinuousLinearMap.continuousOn_sqrt_continuousLinearMapOfBilin`: the transport and its
+  inverse depend continuously on $`h`.
+* {forward}`ContinuousLinearMap.forall_apply_apply_eq_inner_iff_exists_linearIsometryEquiv`: in
+  finite dimension, the isometries from $`\langle \cdot, \cdot \rangle` to $`h` are exactly the
+  transport composed with orthogonal automorphisms.
 
 ## References
 
-* J. Milnor and J. Stasheff, *Characteristic Classes*, Princeton University Press, 1974, §2
+* J. Milnor and J. Stasheff, _Characteristic Classes_, Princeton University Press, 1974, §2
   (Euclidean vector bundles and their orthonormal frames).
 -/
 
@@ -90,10 +100,11 @@ namespace ContinuousLinearMap
 
 variable [CompleteSpace E] [CompleteSpace F]
 
-/-- The **metric change transport** of a second inner product `h` on a real Hilbert space: the
-inverse square root `H ^ (-(1 / 2))` of its Riesz operator `H`, characterized by
-`⟪H u, v⟫ = h u v`. When `H` is strictly positive it is an isometry from the original inner
-product to `h` (`ContinuousLinearMap.apply_metricChangeTransport_metricChangeTransport`). -/
+/-- The *metric change transport* of a second inner product {lean}`h` on a real Hilbert space: the
+inverse square root $`H^{-(1 / 2)}` of its Riesz operator $`H`, characterized by
+$`\langle H(u), v \rangle = h(u, v)`. When $`H` is strictly positive it is an isometry from the
+original inner product to {lean}`h`
+({forward}`ContinuousLinearMap.apply_metricChangeTransport_metricChangeTransport`). -/
 noncomputable def metricChangeTransport (h : E →L[ℝ] E →L[ℝ] ℝ) : E →L[ℝ] E :=
   h♯ ^ (-(1 / 2) : ℝ)
 
@@ -107,8 +118,8 @@ theorem isStrictlyPositive_metricChangeTransport (hH : IsStrictlyPositive h♯) 
     IsStrictlyPositive h.metricChangeTransport :=
   metricChangeTransport_def h ▸ IsStrictlyPositive.rpow _ _ hH
 
-/-- The defining identity of the metric change transport `T`: `T * H * T = 1` for the Riesz
-operator `H` of `h`. -/
+/-- The defining identity of the metric change transport $`T`: $`T \cdot H \cdot T = 1` for the
+Riesz operator $`H` of {lean}`h`. -/
 theorem metricChangeTransport_mul_mul_self (hH : IsStrictlyPositive h♯) :
     h.metricChangeTransport * h♯ * h.metricChangeTransport = 1 := by
   have hTH : h.metricChangeTransport * h♯ = h♯ ^ (1 / 2 : ℝ) := by
@@ -117,16 +128,16 @@ theorem metricChangeTransport_mul_mul_self (hH : IsStrictlyPositive h♯) :
     norm_num
   rw [hTH, metricChangeTransport_def, CFC.rpow_mul_rpow_neg]
 
-/-- The square of the metric change transport `T` is a left inverse of the Riesz operator `H` of
-`h`: `T * T * H = 1`. -/
+/-- The square of the metric change transport $`T` is a left inverse of the Riesz operator $`H` of
+{lean}`h`: $`T \cdot T \cdot H = 1`. -/
 theorem metricChangeTransport_mul_self_mul (hH : IsStrictlyPositive h♯) :
     h.metricChangeTransport * h.metricChangeTransport * h♯ = 1 := by
   conv_lhs => rhs; rw [← CFC.rpow_one h♯ hH.nonneg]
   rw [metricChangeTransport_def, ← CFC.rpow_add hH.isUnit, ← CFC.rpow_add hH.isUnit]
   norm_num [CFC.rpow_zero h♯ hH.nonneg]
 
-/-- The metric change transport is the unique positive operator `S` with `S * H * S = 1`, for the
-Riesz operator `H` of `h`. -/
+/-- The metric change transport is the unique positive operator {lean}`S` with
+$`S \cdot H \cdot S = 1`, for the Riesz operator $`H` of {lean}`h`. -/
 theorem metricChangeTransport_eq_iff (hH : IsStrictlyPositive h♯) {S : E →L[ℝ] E} :
     h.metricChangeTransport = S ↔ 0 ≤ S ∧ S * h♯ * S = 1 := by
   refine ⟨fun hT ↦ hT ▸ ⟨(isStrictlyPositive_metricChangeTransport hH).nonneg,
@@ -139,7 +150,7 @@ theorem metricChangeTransport_eq_iff (hH : IsStrictlyPositive h♯) {S : E →L[
   exact left_inv_eq_right_inv (metricChangeTransport_mul_self_mul hH)
     (by rw [← mul_assoc, ← hcomm, hSHS])
 
-/-- The metric change transport is an isometry from the original inner product to `h`. -/
+/-- The metric change transport is an isometry from the original inner product to {lean}`h`. -/
 @[simp]
 theorem apply_metricChangeTransport_metricChangeTransport (hH : IsStrictlyPositive h♯) (u v : E) :
     h (h.metricChangeTransport u) (h.metricChangeTransport v) = ⟪u, v⟫_ℝ := by
@@ -149,18 +160,19 @@ theorem apply_metricChangeTransport_metricChangeTransport (hH : IsStrictlyPositi
   rw [← continuousLinearMapOfBilin_apply (𝕜 := ℝ) h, ← hT.inner_left_eq_inner_right, h1]
 
 /-- The metric change transport carries an orthonormal family for the original inner product to
-a family that is orthonormal for `h`. -/
+a family that is orthonormal for {lean}`h`. -/
 theorem apply_metricChangeTransport_of_orthonormal (hH : IsStrictlyPositive h♯) {ι : Type*}
     [DecidableEq ι] {b : ι → E} (hb : Orthonormal ℝ b) (i j : ι) :
     h (h.metricChangeTransport (b i)) (h.metricChangeTransport (b j)) = if i = j then 1 else 0 := by
   rw [apply_metricChangeTransport_metricChangeTransport hH, orthonormal_iff_ite.mp hb]
 
-/-- The inverse transport `CFC.sqrt H` is a left inverse of the metric change transport. -/
+/-- The inverse transport {name}`CFC.sqrt` $`H` is a left inverse of the metric change transport. -/
 theorem sqrt_mul_metricChangeTransport (hH : IsStrictlyPositive h♯) :
     CFC.sqrt h♯ * h.metricChangeTransport = 1 := by
   rw [CFC.sqrt_eq_rpow, metricChangeTransport_def, CFC.rpow_mul_rpow_neg]
 
-/-- The inverse transport `CFC.sqrt H` is a right inverse of the metric change transport. -/
+/-- The inverse transport {name}`CFC.sqrt` $`H` is a right inverse of the metric change transport.
+-/
 theorem metricChangeTransport_mul_sqrt (hH : IsStrictlyPositive h♯) :
     h.metricChangeTransport * CFC.sqrt h♯ = 1 := by
   rw [CFC.sqrt_eq_rpow, metricChangeTransport_def, CFC.rpow_neg_mul_rpow]
@@ -181,7 +193,7 @@ theorem metricChangeTransport_apply_sqrt_apply (hH : IsStrictlyPositive h♯) (x
 
 /-- The canonical metric transport as a continuous linear equivalence, with inverse the
 positive square root of the Riesz operator. This equivalence is linear on the underlying space;
-its isometry property compares the original inner product with `h`. -/
+its isometry property compares the original inner product with {lean}`h`. -/
 noncomputable def metricChangeEquiv (h : E →L[ℝ] E →L[ℝ] ℝ)
     (hH : IsStrictlyPositive h♯) : E ≃L[ℝ] E :=
   ContinuousLinearEquiv.ofUnit
@@ -212,15 +224,15 @@ theorem metricChangeEquiv_symm_apply (hH : IsStrictlyPositive h♯) (x : E) :
     (h.metricChangeEquiv hH).symm x = CFC.sqrt h♯ x :=
   (rfl)
 
-/-- The square root of a positive Riesz operator `H` of `h` is an isometry from `h` to the
-original inner product. -/
+/-- The square root of a positive Riesz operator $`H` of {lean}`h` is an isometry from {lean}`h` to
+the original inner product. -/
 @[simp]
 theorem inner_sqrt_apply_sqrt_apply (hH : 0 ≤ h♯) (u v : E) :
     ⟪CFC.sqrt h♯ u, CFC.sqrt h♯ v⟫_ℝ = h u v := by
   rw [inner_sqrt_apply_sqrt_apply_eq_inner hH, continuousLinearMapOfBilin_apply]
 
-/-- The square root of a positive Riesz operator `H` of `h` carries a family that is orthonormal
-for `h` to an orthonormal family for the original inner product. -/
+/-- The square root of a positive Riesz operator $`H` of {lean}`h` carries a family that is
+orthonormal for {lean}`h` to an orthonormal family for the original inner product. -/
 theorem orthonormal_sqrt_apply (hH : 0 ≤ h♯) {ι : Type*} [DecidableEq ι] {f : ι → E}
     (hf : ∀ i j, h (f i) (f j) = if i = j then 1 else 0) :
     Orthonormal ℝ fun i ↦ CFC.sqrt h♯ (f i) := by
@@ -243,8 +255,9 @@ theorem metricChangeEquiv_innerSL
   ext x
   simp
 
-/-- **Naturality of the metric change transport.** Pulling an inner product `k` on `F` back along
-a linear isometry equivalence `e : E ≃ₗᵢ[ℝ] F` conjugates its metric change transport by `e`. -/
+/-- *Naturality of the metric change transport.* Pulling an inner product {lean}`k` on {lean}`F`
+back along a linear isometry equivalence {lean}`e : E ≃ₗᵢ[ℝ] F` conjugates its metric change
+transport by {lean}`e`. -/
 theorem metricChangeTransport_bilinearComp (e : E ≃ₗᵢ[ℝ] F) {k : F →L[ℝ] F →L[ℝ] ℝ}
     (hK : IsStrictlyPositive k♯) (x : E) :
     (k.bilinearComp (e : E →L[ℝ] F) (e : E →L[ℝ] F)).metricChangeTransport x =
@@ -261,10 +274,10 @@ theorem metricChangeTransport_bilinearComp (e : E ≃ₗᵢ[ℝ] F) {k : F →L[
     metricChangeTransport_mul_mul_self hK, map_one]
   exact ⟨map_nonneg _ (isStrictlyPositive_metricChangeTransport hK).nonneg, rfl⟩
 
-/-- **Naturality of the inverse transport.** Pulling a bilinear form `k` on `F` back along a linear
-isometry equivalence `e : E ≃ₗᵢ[ℝ] F` conjugates the square root of its Riesz operator by `e`. This
-holds for every `k`; when the Riesz operator `k♯` is not nonnegative both sides are `0`, as
-`CFC.sqrt` is `0` there. -/
+/-- *Naturality of the inverse transport.* Pulling a bilinear form {lean}`k` on {lean}`F` back along
+a linear isometry equivalence {lean}`e : E ≃ₗᵢ[ℝ] F` conjugates the square root of its Riesz
+operator by {lean}`e`. This holds for every {lean}`k`; when the Riesz operator {lean}`k♯` is not
+nonnegative both sides are $`0`, as {name}`CFC.sqrt` is $`0` there. -/
 theorem sqrt_continuousLinearMapOfBilin_bilinearComp (e : E ≃ₗᵢ[ℝ] F) {k : F →L[ℝ] F →L[ℝ] ℝ}
     (x : E) :
     CFC.sqrt (k.bilinearComp (e : E →L[ℝ] F) (e : E →L[ℝ] F))♯ x =
@@ -280,10 +293,10 @@ theorem sqrt_continuousLinearMapOfBilin_bilinearComp (e : E ≃ₗᵢ[ℝ] F) {k
       rwa [show e.conjStarAlgEquiv (e.symm.conjStarAlgEquiv k♯) = k♯ by ext; simp] at h'
     rw [CFC.sqrt_of_not_nonneg hK, CFC.sqrt_of_not_nonneg hK', map_zero]
 
-/-- **Isometries onto a second inner product.** On a finite-dimensional space, the linear maps
-`S` that are isometries from the original inner product to `h` are exactly the composites of the
-metric change transport with an orthogonal automorphism. In particular any two such isometries
-differ by an orthogonal automorphism. -/
+/-- *Isometries onto a second inner product.* On a finite-dimensional space, the linear maps
+{lean}`S` that are isometries from the original inner product to {lean}`h` are exactly the
+composites of the metric change transport with an orthogonal automorphism. In particular any two
+such isometries differ by an orthogonal automorphism. -/
 theorem forall_apply_apply_eq_inner_iff_exists_linearIsometryEquiv [FiniteDimensional ℝ E]
     (hH : IsStrictlyPositive h♯) {S : E →L[ℝ] E} :
     (∀ u v, h (S u) (S v) = ⟪u, v⟫_ℝ) ↔
@@ -304,9 +317,9 @@ end ContinuousLinearMap
 
 namespace InnerProductSpace
 
-/-- The Riesz operator of a real bilinear form `h` on a finite-dimensional inner product space is
-strictly positive exactly when `h` is symmetric and positive definite, that is, when `h` is an
-inner product. -/
+/-- The Riesz operator of a real bilinear form {lean}`h` on a finite-dimensional inner product space
+is strictly positive exactly when {lean}`h` is symmetric and positive definite, that is, when
+{lean}`h` is an inner product. -/
 theorem isStrictlyPositive_continuousLinearMapOfBilin_iff [FiniteDimensional ℝ E]
     {h : E →L[ℝ] E →L[ℝ] ℝ} :
     IsStrictlyPositive h♯ ↔ (∀ u v, h u v = h v u) ∧ ∀ v, v ≠ 0 → 0 < h v v := by
@@ -334,8 +347,8 @@ theorem isStrictlyPositive_continuousLinearMapOfBilin_iff [FiniteDimensional ℝ
       rw [← continuousLinearMapOfBilin_apply (𝕜 := ℝ) h, hv, inner_zero_left]
     exact ⟨hinj, (LinearMap.injective_iff_surjective (f := (h♯ : E →ₗ[ℝ] E))).mp hinj⟩
 
-/-- The inner product of `F` pulled back along an injective linear map `K : E → F` has strictly
-positive Riesz operator. -/
+/-- The inner product of {lean}`F` pulled back along an injective linear map $`K : E \to F` has
+strictly positive Riesz operator. -/
 theorem isStrictlyPositive_continuousLinearMapOfBilin_of_injective [FiniteDimensional ℝ E]
     {K : E →ₗ[ℝ] F} (hK : Function.Injective K) {h : E →L[ℝ] E →L[ℝ] ℝ}
     (hh : ∀ u v, h u v = ⟪K u, K v⟫_ℝ) : IsStrictlyPositive h♯ :=
@@ -346,8 +359,8 @@ theorem isStrictlyPositive_continuousLinearMapOfBilin_of_injective [FiniteDimens
 
 /-- The Riesz operator of a symmetric coercive bilinear form on a real Hilbert space, of any
 dimension, is strictly positive: it is positive, and invertible by the Lax–Milgram theorem. So
-`h` is an inner product equivalent to the original one, and `ContinuousLinearMap.metricChangeEquiv`
-applies to it. -/
+{lean}`h` is an inner product equivalent to the original one, and
+{name}`ContinuousLinearMap.metricChangeEquiv` applies to it. -/
 theorem _root_.IsCoercive.isStrictlyPositive_continuousLinearMapOfBilin [CompleteSpace E]
     {h : E →L[ℝ] E →L[ℝ] ℝ} (hh : IsCoercive h) (hsymm : ∀ u v, h u v = h v u) :
     IsStrictlyPositive h♯ := by
@@ -443,8 +456,8 @@ theorem isStrictlyPositive_continuousLinearMapOfBilin_bilinearComp
 
 variable [CompleteSpace E]
 
-/-- **Continuity of the metric change transport.** The metric change transport depends
-continuously on the inner product `h`, among the bilinear forms with strictly positive Riesz
+/-- *Continuity of the metric change transport.* The metric change transport depends
+continuously on the inner product $`h`, among the bilinear forms with strictly positive Riesz
 operator. -/
 theorem continuousOn_metricChangeTransport :
     ContinuousOn (fun h : E →L[ℝ] E →L[ℝ] ℝ ↦ h.metricChangeTransport)
@@ -453,8 +466,8 @@ theorem continuousOn_metricChangeTransport :
   exact (CFC.continuousOn_rpow _).comp continuous_continuousLinearMapOfBilin.continuousOn
     fun _ hH ↦ hH
 
-/-- The inverse transport `CFC.sqrt h♯` depends continuously on the bilinear form `h`, among those
-with positive Riesz operator. -/
+/-- The inverse transport {name}`CFC.sqrt` $`h^\sharp` depends continuously on the bilinear form
+$`h`, among those with positive Riesz operator. -/
 theorem continuousOn_sqrt_continuousLinearMapOfBilin :
     ContinuousOn (fun h : E →L[ℝ] E →L[ℝ] ℝ ↦ CFC.sqrt h♯) {h | 0 ≤ h♯} :=
   CFC.continuousOn_sqrt.comp continuous_continuousLinearMapOfBilin.continuousOn fun _ hH ↦ hH

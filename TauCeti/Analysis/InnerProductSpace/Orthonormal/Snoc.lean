@@ -6,17 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Orthonormal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending an orthonormal family by one vector
 
 Appending a unit vector orthogonal to every member of a finite orthonormal family
-`v₀, …, vₖ₋₁` gives an orthonormal family `v₀, …, vₖ₋₁, z` (`Orthonormal.snoc`). Conversely, if
-`v₀, …, vₖ₋₁, z` is orthonormal then so is `v₀, …, vₖ₋₁`, and `z` is a unit vector orthogonal to
-each `vᵢ`; `orthonormal_snoc_iff` states both directions, as Mathlib's `orthonormal_vecCons_iff`
-does for prepending. `Orthonormal.snoc` is the step used to build an orthonormal family one
-vector at a time, each chosen in the orthogonal complement of the span of the previous ones, as
-in the proof of the Dvoretzky–Rogers lemma.
+$`v_0, \ldots, v_{k-1}` gives an orthonormal family $`v_0, \ldots, v_{k-1}, z`
+({forward}`Orthonormal.snoc`). Conversely, if $`v_0, \ldots, v_{k-1}, z` is orthonormal then so is
+$`v_0, \ldots, v_{k-1}`, and $`z` is a unit vector orthogonal to each $`v_i`;
+{forward}`orthonormal_snoc_iff` states both directions, as Mathlib's {name}`orthonormal_vecCons_iff`
+does for prepending. {forward}`Orthonormal.snoc` is the step used to build an orthonormal family one
+vector at a time, each chosen in the orthogonal complement of the span of the previous ones, as in
+the proof of the Dvoretzky–Rogers lemma.
 -/
 
 public section
@@ -27,8 +31,8 @@ variable {𝕜 E : Type*} [RCLike 𝕜] [SeminormedAddCommGroup E] [InnerProduct
 
 namespace Orthonormal
 
-/-- Appending to an orthonormal family `v` a unit vector `z` orthogonal to every `v i` gives an
-orthonormal family. -/
+/-- Appending to an orthonormal family {lean}`v` a unit vector {lean}`z` orthogonal to every $`v(i)`
+gives an orthonormal family. -/
 theorem snoc {k : ℕ} {v : Fin k → E} (hv : Orthonormal 𝕜 v) {z : E} (hz : ‖z‖ = 1)
     (hvz : ∀ i, ⟪v i, z⟫_𝕜 = 0) : Orthonormal 𝕜 (Fin.snoc v z : Fin (k + 1) → E) := by
   classical
@@ -39,8 +43,8 @@ theorem snoc {k : ℕ} {v : Fin k → E} (hv : Orthonormal 𝕜 v) {z : E} (hz :
 
 end Orthonormal
 
-/-- `Fin.snoc v z` is orthonormal if and only if `v` is orthonormal and `z` is a unit vector
-orthogonal to every `v i`. -/
+/-- {forward_lean}`Fin.snoc v z` is orthonormal if and only if {lean}`v` is orthonormal and
+{lean}`z` is a unit vector orthogonal to every $`v(i)`. -/
 @[simp]
 theorem orthonormal_snoc_iff {k : ℕ} {v : Fin k → E} {z : E} :
     Orthonormal 𝕜 (Fin.snoc v z : Fin (k + 1) → E) ↔

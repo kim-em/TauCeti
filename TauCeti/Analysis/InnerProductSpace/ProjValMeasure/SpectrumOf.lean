@@ -8,52 +8,60 @@ module
 public import TauCeti.Analysis.InnerProductSpace.ProjValMeasure.SpectralType
 public import Mathlib.MeasureTheory.Measure.Support
 public import Mathlib.Topology.Perfect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectrum of a projection-valued measure on a class of vectors
 
-Let `P` be a projection-valued measure on a topological measurable space `X` and let `p` be a
-property of vectors. The spectrum of `P` on the vectors satisfying `p` is the support of `P` on
-these vectors: `t` lies in it when every neighbourhood of `t` is charged by the diagonal measure
-`μ_f = P.diag f` of some vector `f` satisfying `p`. The absolutely continuous, singular
-continuous and pure point spectra `TauCeti.ProjValMeasure.acSpectrum`,
-`TauCeti.ProjValMeasure.scSpectrum` and `TauCeti.ProjValMeasure.ppSpectrum` are instances, for
-`p` the property of being of absolutely continuous, singular continuous or pure point type.
+Let $`P` be a projection-valued measure on a topological measurable space $`X` and let $`p` be a
+property of vectors. The spectrum of $`P` on the vectors satisfying $`p` is the support of $`P` on
+these vectors: $`t` lies in it when every neighbourhood of $`t` is charged by the diagonal measure
+$`\mu_f = \operatorname{diag}_P(f)` of some vector $`f` satisfying $`p`. The absolutely continuous,
+singular continuous and pure point spectra
+{name (scope := "TauCeti.Analysis.InnerProductSpace.ProjValMeasure.AcSpectrum")}`TauCeti.ProjValMeasure.acSpectrum`,
+{name (scope := "TauCeti.Analysis.InnerProductSpace.ProjValMeasure.ScSpectrum")}`TauCeti.ProjValMeasure.scSpectrum`
+and
+{name (scope := "TauCeti.Analysis.InnerProductSpace.ProjValMeasure.PpSpectrum")}`TauCeti.ProjValMeasure.ppSpectrum`
+are instances, for $`p` the property of being of absolutely continuous, singular continuous or pure
+point type.
 
 ## Main results
 
-* `TauCeti.ProjValMeasure.spectrumOf`: the spectrum of `P` on the vectors satisfying `p`.
-* `TauCeti.ProjValMeasure.isClosed_spectrumOf`: it is closed.
-* `TauCeti.ProjValMeasure.spectrumOf_eq_empty_iff`: on a hereditarily Lindelöf space, it is empty
-  exactly when `0` is the only vector satisfying `p`.
-* `Filter.HasBasis.mem_spectrumOf_iff` and `TauCeti.ProjValMeasure.mem_spectrumOf_iff_forall_Ioo`:
-  membership can be tested on a basis of neighbourhoods, for instance on the intervals
-  `(t - ε, t + ε)` on the real line.
-* `TauCeti.ProjValMeasure.mem_spectrumOf_mem_iff_forall_Ioo`: on the real line, `t` lies in the
-  spectrum of `P` on a subspace `U` exactly when `P((t - ε, t + ε))` does not vanish on `U` for
-  every `ε > 0`.
-* `TauCeti.ProjValMeasure.perfect_spectrumOf`: on a hereditarily Lindelöf space, if no diagonal
-  measure of a vector satisfying `p` charges a singleton, the spectrum is a perfect set.
-* `TauCeti.ProjValMeasure.mem_spectrumOf_iff_exists_mem_support`: on a first countable `T₁`
-  opens-measurable space, if `p` passes to every vector whose diagonal measure is absolutely
-  continuous with respect to a countable sum of diagonal measures of vectors satisfying `p`, a
-  single vector satisfying `p` witnesses membership.
+* {forward}`TauCeti.ProjValMeasure.spectrumOf`: the spectrum of $`P` on the vectors satisfying $`p`.
+* {forward}`TauCeti.ProjValMeasure.isClosed_spectrumOf`: it is closed.
+* {forward}`TauCeti.ProjValMeasure.spectrumOf_eq_empty_iff`: on a hereditarily Lindelöf space, it is
+  empty exactly when $`0` is the only vector satisfying $`p`.
+* {forward}`Filter.HasBasis.mem_spectrumOf_iff` and
+  {forward}`TauCeti.ProjValMeasure.mem_spectrumOf_iff_forall_Ioo`: membership can be tested on a
+  basis of neighbourhoods, for instance on the intervals $`(t - \varepsilon, t + \varepsilon)` on
+  the real line.
+* {forward}`TauCeti.ProjValMeasure.mem_spectrumOf_mem_iff_forall_Ioo`: on the real line, $`t` lies
+  in the spectrum of $`P` on a subspace $`U` exactly when $`P((t - \varepsilon, t + \varepsilon))`
+  does not vanish on $`U` for every $`\varepsilon > 0`.
+* {forward}`TauCeti.ProjValMeasure.perfect_spectrumOf`: on a hereditarily Lindelöf space, if no
+  diagonal measure of a vector satisfying $`p` charges a singleton, the spectrum is a perfect set.
+* {forward}`TauCeti.ProjValMeasure.mem_spectrumOf_iff_exists_mem_support`: on a first countable
+  $`T_1` opens-measurable space, if $`p` passes to every vector whose diagonal measure is absolutely
+  continuous with respect to a countable sum of diagonal measures of vectors satisfying $`p`, a
+  single vector satisfying $`p` witnesses membership.
 
 ## Implementation notes
 
-The single-vector characterisation glues countably many vectors. If some vector satisfying `p`
-charges `{t}`, it is the witness. Otherwise, given a decreasing open neighbourhood basis `V_n` of
-`t`, each `V_n` is charged by some vector satisfying `p`, which then charges an annulus
-`V_n \ V_m` because it does not charge `{t}`. The annuli along a suitable subsequence are pairwise
-disjoint, and
-`TauCeti.ProjValMeasure.exists_diag_absolutelyContinuous_sum_restrict_forall_diag_ne_zero`
+The single-vector characterisation glues countably many vectors. If some vector satisfying $`p`
+charges $`\{t\}`, it is the witness. Otherwise, given a decreasing open neighbourhood basis $`V_n`
+of $`t`, each $`V_n` is charged by some vector satisfying $`p`, which then charges an annulus
+$`V_n \setminus V_m` because it does not charge $`\{t\}`. The annuli along a suitable subsequence
+are pairwise disjoint, and
+{name}`TauCeti.ProjValMeasure.exists_diag_absolutelyContinuous_sum_restrict_forall_diag_ne_zero`
 produces one vector charging all of them, whose diagonal measure is dominated by the glued ones.
 
 ## References
 
-* G. Teschl, *Mathematical Methods in Quantum Mechanics*, Graduate Studies in Mathematics 99,
+* G. Teschl, _Mathematical Methods in Quantum Mechanics_, Graduate Studies in Mathematics 99,
   AMS 2009, Section 3.3, (3.85).
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*,
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_,
   Section VII.2.
 -/
 
@@ -67,20 +75,20 @@ namespace ProjValMeasure
 variable {X H : Type*} [TopologicalSpace X] [MeasurableSpace X]
   [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- The spectrum of a projection-valued measure `P` on the vectors satisfying `p`: the points `t`
-every neighbourhood of which is charged by the diagonal measure `P.diag f` of some vector `f`
-satisfying `p`. -/
+/-- The spectrum of a projection-valued measure {lean}`P` on the vectors satisfying {lean}`p`: the
+points $`t` every neighbourhood of which is charged by the diagonal measure {lean}`P.diag` at $`f`
+of some vector $`f` satisfying {lean}`p`. -/
 def spectrumOf (P : ProjValMeasure X H) (p : H → Prop) : Set X :=
   {t | ∀ U ∈ 𝓝 t, ∃ f : H, p f ∧ 0 < P.diag f U}
 
 variable {P : ProjValMeasure X H} {p : H → Prop} {t : X}
 
-/-- Unfolding lemma for `TauCeti.ProjValMeasure.spectrumOf`. -/
+/-- Unfolding lemma for {name}`TauCeti.ProjValMeasure.spectrumOf`. -/
 theorem mem_spectrumOf_iff :
     t ∈ P.spectrumOf p ↔ ∀ U ∈ 𝓝 t, ∃ f : H, p f ∧ 0 < P.diag f U :=
   Iff.rfl
 
-/-- Membership in `P.spectrumOf p` can be tested on a basis of neighbourhoods. -/
+/-- Membership in {lean}`P.spectrumOf p` can be tested on a basis of neighbourhoods. -/
 theorem _root_.Filter.HasBasis.mem_spectrumOf_iff {ι : Sort*} {q : ι → Prop} {s : ι → Set X}
     (hs : (𝓝 t).HasBasis q s) :
     t ∈ P.spectrumOf p ↔ ∀ i, q i → ∃ f : H, p f ∧ 0 < P.diag f (s i) := by
@@ -89,12 +97,13 @@ theorem _root_.Filter.HasBasis.mem_spectrumOf_iff {ι : Sort*} {q : ι → Prop}
   obtain ⟨f, hf, hpos⟩ := h i hi
   exact ⟨f, hf, hpos.trans_le (measure_mono hiU)⟩
 
-/-- The support of the diagonal measure of a vector satisfying `p` lies in `P.spectrumOf p`. -/
+/-- The support of the diagonal measure of a vector satisfying {lean}`p` lies in
+{lean}`P.spectrumOf p`. -/
 theorem support_diag_subset_spectrumOf {f : H} (hf : p f) :
     (P.diag f).support ⊆ P.spectrumOf p :=
   fun _ ht U hU ↦ ⟨f, hf, (mem_support_iff_forall _).1 ht U hU⟩
 
-/-- The spectrum of `P` on the vectors satisfying `p` is closed. -/
+/-- The spectrum of {lean}`P` on the vectors satisfying {lean}`p` is closed. -/
 theorem isClosed_spectrumOf (P : ProjValMeasure X H) (p : H → Prop) :
     IsClosed (P.spectrumOf p) := by
   refine isOpen_compl_iff.1 (isOpen_iff_mem_nhds.2 fun t ht ↦ ?_)
@@ -105,8 +114,8 @@ theorem isClosed_spectrumOf (P : ProjValMeasure X H) (p : H → Prop) :
   obtain ⟨f, hf, hpos⟩ := hsσ U hs
   exact hpos.ne' (hU0 f hf)
 
-/-- On a hereditarily Lindelöf space, the spectrum of `P` on the vectors satisfying `p` is empty
-exactly when `0` is the only vector satisfying `p`. -/
+/-- On a hereditarily Lindelöf space, the spectrum of {lean}`P` on the vectors satisfying {lean}`p`
+is empty exactly when $`0` is the only vector satisfying {lean}`p`. -/
 theorem spectrumOf_eq_empty_iff [HereditarilyLindelofSpace X] :
     P.spectrumOf p = ∅ ↔ ∀ f : H, p f → f = 0 := by
   refine ⟨fun h f hf ↦ ?_, fun h ↦ eq_empty_iff_forall_notMem.2 fun t ht ↦ ?_⟩
@@ -118,9 +127,9 @@ theorem spectrumOf_eq_empty_iff [HereditarilyLindelofSpace X] :
   · obtain ⟨f, hf, hpos⟩ := ht univ univ_mem
     simp [h f hf] at hpos
 
-/-- On a hereditarily Lindelöf space, if no diagonal measure of a vector satisfying `p` charges a
-singleton, the spectrum of `P` on these vectors is a perfect set: it is closed and has no isolated
-points. -/
+/-- On a hereditarily Lindelöf space, if no diagonal measure of a vector satisfying {lean}`p`
+charges a singleton, the spectrum of {lean}`P` on these vectors is a perfect set: it is closed and
+has no isolated points. -/
 theorem perfect_spectrumOf [HereditarilyLindelofSpace X]
     (hp : ∀ f : H, p f → ∀ x : X, P.diag f {x} = 0) : Perfect (P.spectrumOf p) := by
   refine ⟨isClosed_spectrumOf P p, preperfect_iff_nhds.2 fun t ht U hU ↦ ?_⟩
@@ -136,9 +145,10 @@ section SingleVector
 
 variable [OpensMeasurableSpace X]
 
-/-- If no diagonal measure of a vector satisfying `p` charges `{t}` and `t ∈ P.spectrumOf p`, then
-for a decreasing open neighbourhood basis `V` of `t` each `V n` contains an annulus `V n \ V m`,
-with `n < m`, charged by the diagonal measure of a vector satisfying `p`. -/
+/-- If no diagonal measure of a vector satisfying {lean}`p` charges $`\{t\}` and
+{lean}`t ∈ P.spectrumOf p`, then for a decreasing open neighbourhood basis {lean}`V` of {lean}`t`
+each {lean}`V n` contains an annulus $`V(n) \setminus V(m)`, with $`n < m`, charged by the diagonal
+measure of a vector satisfying {lean}`p`. -/
 private theorem exists_lt_diag_sdiff_ne_zero [T1Space X] (ht : t ∈ P.spectrumOf p)
     (hatom : ∀ g : H, p g → P.diag g {t} = 0) {V : ℕ → Set X}
     (hVo : ∀ n, IsOpen (V n)) (hV : (𝓝 t).HasAntitoneBasis V) (n : ℕ) :
@@ -155,11 +165,11 @@ private theorem exists_lt_diag_sdiff_ne_zero [T1Space X] (ht : t ∈ P.spectrumO
     (measure_ne_top _ _)]
   exact (tsub_pos_of_lt hm).ne'
 
-/-- On a first countable `T₁` opens-measurable space a single vector witnesses membership in the
-spectrum of `P` on the vectors satisfying `p`, provided `p` passes to every vector whose diagonal
-measure is absolutely continuous with respect to a countable sum of diagonal measures of vectors
-satisfying `p`: then `t ∈ P.spectrumOf p` exactly when `t` lies in the support of `P.diag f` for
-some `f` satisfying `p`. -/
+/-- On a first countable $`T_1` opens-measurable space a single vector witnesses membership in the
+spectrum of {lean}`P` on the vectors satisfying {lean}`p`, provided {lean}`p` passes to every vector
+whose diagonal measure is absolutely continuous with respect to a countable sum of diagonal measures
+of vectors satisfying {lean}`p`: then {lean}`t ∈ P.spectrumOf p` exactly when {lean}`t` lies in the
+support of {lean}`P.diag` at $`f` for some $`f` satisfying {lean}`p`. -/
 theorem mem_spectrumOf_iff_exists_mem_support [FirstCountableTopology X] [T1Space X]
     (hp : ∀ (g : ℕ → H) (f : H), (∀ n, p (g n)) → P.diag f ≪ Measure.sum (fun n ↦ P.diag (g n)) →
       p f) :
@@ -197,15 +207,17 @@ theorem mem_spectrumOf_iff_exists_mem_support [FirstCountableTopology X] [T1Spac
 
 end SingleVector
 
-/-- On the real line, `t ∈ P.spectrumOf p` exactly when for every `ε > 0` the interval
-`(t - ε, t + ε)` is charged by the diagonal measure of a vector satisfying `p`. -/
+/-- On the real line, {lean}`t ∈ P.spectrumOf p` exactly when for every $`\varepsilon > 0` the
+interval $`(t - \varepsilon, t + \varepsilon)` is charged by the diagonal measure of a vector
+satisfying {lean}`p`. -/
 theorem mem_spectrumOf_iff_forall_Ioo {P : ProjValMeasure ℝ H} {t : ℝ} :
     t ∈ P.spectrumOf p ↔ ∀ ε > 0, ∃ f : H, p f ∧ 0 < P.diag f (Ioo (t - ε) (t + ε)) := by
   simpa [Real.ball_eq_Ioo] using Metric.nhds_basis_ball.mem_spectrumOf_iff (P := P) (p := p)
 
-/-- On the real line, `t` lies in the spectrum of `P` on a subspace `U` exactly when for every
-`ε > 0` the projection of `(t - ε, t + ε)` does not vanish on `U`, that is, `P((t - ε, t + ε)) Q`
-is nonzero for the orthogonal projection `Q` onto `U`. -/
+/-- On the real line, {lean}`t` lies in the spectrum of {lean}`P` on a subspace {lean}`U` exactly
+when for every $`\varepsilon > 0` the projection of $`(t - \varepsilon, t + \varepsilon)` does not
+vanish on {lean}`U`, that is, $`P((t - \varepsilon, t + \varepsilon)) Q` is nonzero for the
+orthogonal projection $`Q` onto {lean}`U`. -/
 theorem mem_spectrumOf_mem_iff_forall_Ioo {P : ProjValMeasure ℝ H} {U : Submodule ℂ H}
     [U.HasOrthogonalProjection] {t : ℝ} :
     t ∈ P.spectrumOf (· ∈ U) ↔

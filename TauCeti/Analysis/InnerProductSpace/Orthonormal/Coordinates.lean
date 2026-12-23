@@ -21,61 +21,65 @@ coordinates in a complex inner product space, and complex coordinates in an orth
 even-dimensional real inner product space.
 
 For an orthonormal basis $`b`, the $`i`-th coordinate functional of the underlying basis is the
-inner product with `b i`.
+inner product with $`b(i)`.
 
 In a finite-dimensional inner product space, an orthonormal coordinate system can be chosen so
 that the inner product with a given vector is its norm times any prescribed coordinate.
 
 For an orthonormal basis $`b` of a complex inner product space $`E`, indexed by a finite type
 $`\iota`, and complex scalars $`\omega j` of modulus one, the real and imaginary parts of the
-rotated coordinates `conj (ω j) ⟪b j, v⟫` are real coordinates on $`E`: they form a real linear
-equivalence `E ≃ₗ[ℝ] (ι ⊕ ι → ℝ)`. Rotating each coordinate so that $`c j \omega j^2` is real
-diagonalizes the real quadratic form `Re (∑ⱼ c j ⟪b j, v⟫²)` in these real coordinates.
+rotated coordinates $`\overline{\omega(j)}\,\langle b(j), v\rangle` are real coordinates on $`E`:
+they form a real linear equivalence $`E \simeq_{\mathbb{R}} (\iota \oplus \iota \to \mathbb{R})`.
+Rotating each coordinate so that $`c j \omega j^2` is real diagonalizes the real quadratic form
+$`\operatorname{Re}\left(\sum_j c(j)\,\langle b(j), v\rangle^2\right)` in these real coordinates.
 
 ## Main definitions
 
 * {forward}`OrthonormalBasis.rotatedRealCoords`: the real and imaginary parts of the rotated
-  coordinates `conj (ω j) ⟪b j, v⟫`, as a real linear equivalence `E ≃ₗ[ℝ] (ι ⊕ ι → ℝ)`.
+  coordinates $`\overline{\omega(j)}\,\langle b(j), v\rangle`, as a real linear equivalence
+  $`E \simeq_{\mathbb{R}} (\iota \oplus \iota \to \mathbb{R})`.
 * {forward}`OrthonormalBasis.complexCoords`: for an orthonormal basis $`b` of a real inner product
-  space of dimension $`2 \cdot n`, the complex coordinates `⟪b (2 * j), v⟫ + ⟪b (2 * j + 1), v⟫ i`,
-  as a real linear equivalence `V ≃ₗ[ℝ] ℂⁿ`. In dimension four these are
-  `(⟪b₀, v⟫ + ⟪b₁, v⟫ i, ⟪b₂, v⟫ + ⟪b₃, v⟫ i)`
+  space of dimension $`2 \cdot n`, the complex coordinates
+  $`\langle b(2 \cdot j), v\rangle + \langle b(2 \cdot j + 1), v\rangle\, i`, as a real linear
+  equivalence $`V \simeq_{\mathbb{R}} \mathbb{C}^n`. In dimension four these are
+  $`(\langle b_0, v\rangle + \langle b_1, v\rangle\, i, \langle b_2, v\rangle + \langle b_3, v\rangle\, i)`
   ({forward}`OrthonormalBasis.complexCoords_two_apply`). They preserve norms
   ({forward}`OrthonormalBasis.norm_toLp_complexCoords`) and are natural under linear isometries
   ({forward}`OrthonormalBasis.complexCoords_map_apply`).
 
 ## Main statements
 
-* {forward}`OrthonormalBasis.toBasis_coord`: the coordinate functional `b.toBasis.coord i` is
-  `innerₛₗ 𝕜 (b i)`.
+* {forward}`OrthonormalBasis.toBasis_coord`: the coordinate functional {name}`Module.Basis.coord`
+  $`i` of {name}`OrthonormalBasis.toBasis` of $`b` is {name}`innerₛₗ` over 𝕜 applied to $`b(i)`.
 * {forward}`OrthonormalBasis.toContinuousLinearMap_toBasis_coord`: as a continuous linear map on a
-  finite-dimensional space, `b.toBasis.coord i` is $`\operatorname{innerSL}(\mathbb{k}, b(i))`.
+  finite-dimensional space, {name}`Module.Basis.coord` $`i` of {name}`OrthonormalBasis.toBasis` of
+  $`b` is $`\operatorname{innerSL}(\mathbb{k}, b(i))`.
 * {forward}`OrthonormalBasis.toLinearMapₛₗ₂_one_eq_innerₛₗ`: the sesquilinear form making
-  `b.toBasis` orthonormal is `innerₛₗ 𝕜`.
+  {name}`OrthonormalBasis.toBasis` of $`b` orthonormal is {name}`innerₛₗ` over 𝕜.
 * {forward}`OrthonormalBasis.exists_clm_norm_le_one_and_repr_eq`: each coordinate of a real
   orthonormal basis is a complex-valued continuous real-linear form of norm at most one.
 * {forward}`OrthonormalBasis.subsingleton_of_isEmpty`: a space with an orthonormal basis indexed by
   an empty type is trivial.
 * {forward}`OrthonormalBasis.repr_apply_of_eigenbasis`: in an orthonormal eigenbasis of a linear map
-  $`S`, the coordinates of `S x` are those of $`x` scaled by the eigenvalues.
+  $`S`, the coordinates of $`S(x)` are those of $`x` scaled by the eigenvalues.
 * {forward}`OrthonormalBasis.linearMap_eq_of_forall_inner_ne_zero_imp_eigenvalues_eq`: linear maps
   agree if pairs from a chosen orthonormal eigenbasis of the first map and a chosen
   eigenbasis of the second with nonzero inner product have equal eigenvalues.
 * {forward}`OrthonormalBasis.eq_of_repr_ne_zero_of_apply_eq_smul`: a nonzero coordinate of an
   eigenvector in an orthonormal eigenbasis identifies its eigenvalue.
 * {forward}`OrthonormalBasis.norm_sq_smul_eq_inner_smul`: if the coordinates of $`x` and $`y`
-  satisfy $`x_i y_j = x_j y_i`, then `‖x‖² y = ⟪x, y⟫ x`.
+  satisfy $`x_i y_j = x_j y_i`, then $`\|x\|^2 y = \langle x, y\rangle x`.
 * {forward}`OrthonormalBasis.toBasis_equiv_refl`: for two finite orthonormal bases over the same
   index type, {name (full := Module.Basis.equiv)}`Basis.equiv` along {name}`Equiv.refl` agrees with
-  `d₀.repr.trans c.repr.symm`.
+  $`\operatorname{repr}_c^{-1} \circ \operatorname{repr}_{d_0}`.
 * {forward}`LinearMap.toMatrix_orthonormalBasis_apply`: the entries of the matrix of a linear map in
-  orthonormal bases $`(b_j)` and $`(c_i)` are `⟪cᵢ, T bⱼ⟫`.
+  orthonormal bases $`(b_j)` and $`(c_i)` are $`\langle c_i, T(b_j)\rangle`.
 * {forward}`TauCeti.exists_linearIsometryEquiv_inner_eq_norm_mul_eval`: for a vector $`v` and a
   prescribed coordinate $`i`, there is a linear isometry equivalence $`f` with
-  `⟪v, x⟫ = ‖v‖ * f x i` for all $`x`.
+  $`\langle v, x\rangle = \|v\| \cdot f(x)(i)` for all $`x`.
 * {forward}`LinearIsometryEquiv.symm_apply_eq_sum_inner`: the coordinates of $`\varphi^{-1} w` in an
   orthonormal basis $`(o_i)`, for a linear isometric equivalence $`\varphi`, are the inner products
-  `⟪φ oᵢ, w⟫`.
+  $`\langle \varphi(o_i), w\rangle`.
 -/
 
 public section
@@ -86,7 +90,7 @@ namespace TauCeti
 
 /-- Choose orthonormal coordinates in which the inner product with {lean}`v` is its norm times the
 prescribed coordinate {lean}`i`. This also holds for $`v = 0`. For $`v \ne 0`, coordinate {lean}`i`
-is therefore the inner product with the unit vector `‖v‖⁻¹ • v`. -/
+is therefore the inner product with the unit vector {lean}`(‖v‖⁻¹ : 𝕜) • v`. -/
 theorem exists_linearIsometryEquiv_inner_eq_norm_mul_eval {𝕜 E : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] (v : E) (i : Fin (Module.finrank 𝕜 E)) :
     ∃ f : E ≃ₗᵢ[𝕜] EuclideanSpace 𝕜 (Fin (Module.finrank 𝕜 E)),
@@ -133,7 +137,7 @@ theorem toContinuousLinearMap_toBasis_coord [FiniteDimensional 𝕜 E]
   ext v; simp
 
 /-- The sesquilinear form making the underlying basis of an orthonormal basis orthonormal is the
-inner product `innerₛₗ 𝕜`. -/
+inner product {name}`innerₛₗ` over 𝕜. -/
 @[simp]
 theorem toLinearMapₛₗ₂_one_eq_innerₛₗ [DecidableEq ι] (b : OrthonormalBasis ι 𝕜 E) :
     Matrix.toLinearMapₛₗ₂ (starRingEnd 𝕜) b.toBasis b.toBasis (1 : Matrix ι ι 𝕜) =
@@ -191,7 +195,7 @@ theorem eq_of_repr_ne_zero_of_apply_eq_smul (b : OrthonormalBasis ι 𝕜 E) {S 
   simp only [OrthonormalBasis.repr_apply_apply, inner_smul_right]
 
 /-- If the coordinates of {lean}`x` and {lean}`y` in an orthonormal basis satisfy
-$`x_i y_j = x_j y_i`, then `‖x‖² y = ⟪x, y⟫ x`. -/
+$`x_i y_j = x_j y_i`, then $`\|x\|^2 y = \langle x, y\rangle x`. -/
 theorem norm_sq_smul_eq_inner_smul (b : OrthonormalBasis ι 𝕜 E) {x y : E}
     (h : ∀ i j, ⟪b i, x⟫_𝕜 * ⟪b j, y⟫_𝕜 = ⟪b j, x⟫_𝕜 * ⟪b i, y⟫_𝕜) :
     ((‖x‖ : 𝕜) ^ 2) • y = ⟪x, y⟫_𝕜 • x := by
@@ -221,8 +225,9 @@ namespace OrthonormalBasis
 
 variable {E ι : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [Fintype ι]
 
-/-- The real and imaginary parts of the coordinates `conj (ω j) ⟪b j, v⟫` in an orthonormal basis
-{lean}`b`, rotated by complex scalars $`\omega j` of modulus one, as a real linear equivalence. -/
+/-- The real and imaginary parts of the coordinates $`\overline{\omega(j)}\,\langle b(j), v\rangle`
+in an orthonormal basis {lean}`b`, rotated by complex scalars $`\omega j` of modulus one, as a real
+linear equivalence. -/
 noncomputable def rotatedRealCoords (b : OrthonormalBasis ι ℂ E) (ω : ι → ℂ)
     (hω : ∀ j, ω j * conj (ω j) = 1) : E ≃ₗ[ℝ] (ι ⊕ ι → ℝ) where
   toFun v := Sum.elim (fun j ↦ (conj (ω j) * ⟪b j, v⟫_ℂ).re) (fun j ↦ (conj (ω j) * ⟪b j, v⟫_ℂ).im)
@@ -241,7 +246,7 @@ noncomputable def rotatedRealCoords (b : OrthonormalBasis ι ℂ E) (ω : ι →
     ext (j | j) <;> simp only [hk, Sum.elim_inl, Sum.elim_inr]
 
 /-- The {lean}`Sum.inl j` coordinate of {name}`rotatedRealCoords` is the real part of
-`conj (ω j) ⟪b j, v⟫`. -/
+$`\overline{\omega(j)}\,\langle b(j), v\rangle`. -/
 @[simp]
 theorem rotatedRealCoords_apply_inl (b : OrthonormalBasis ι ℂ E) (ω : ι → ℂ)
     (hω : ∀ j, ω j * conj (ω j) = 1) (v : E) (j : ι) :
@@ -249,7 +254,7 @@ theorem rotatedRealCoords_apply_inl (b : OrthonormalBasis ι ℂ E) (ω : ι →
   rfl
 
 /-- The {lean}`Sum.inr j` coordinate of {name}`rotatedRealCoords` is the imaginary part of
-`conj (ω j) ⟪b j, v⟫`. -/
+$`\overline{\omega(j)}\,\langle b(j), v\rangle`. -/
 @[simp]
 theorem rotatedRealCoords_apply_inr (b : OrthonormalBasis ι ℂ E) (ω : ι → ℂ)
     (hω : ∀ j, ω j * conj (ω j) = 1) (v : E) (j : ι) :
@@ -257,7 +262,8 @@ theorem rotatedRealCoords_apply_inr (b : OrthonormalBasis ι ℂ E) (ω : ι →
   rfl
 
 /-- The inverse of {name}`rotatedRealCoords` sends real coordinates {lean}`u` to the vector whose
-rotated coordinate `conj (ω j) ⟪b j, v⟫` is `u (Sum.inl j) + u (Sum.inr j) i`. -/
+rotated coordinate $`\overline{\omega(j)}\,\langle b(j), v\rangle` is
+$`u(\operatorname{inl} j) + u(\operatorname{inr} j)\, i`. -/
 @[simp]
 theorem rotatedRealCoords_symm_apply (b : OrthonormalBasis ι ℂ E) (ω : ι → ℂ)
     (hω : ∀ j, ω j * conj (ω j) = 1) (u : ι ⊕ ι → ℝ) :
@@ -273,9 +279,10 @@ open TauCeti (complexRealIndexEquiv)
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 /-- *Complex coordinates in a frame.* For an orthonormal basis {lean}`b` of a real inner product
-space of dimension $`2 \cdot n`, the complex coordinates `⟪b (2 * j), v⟫ + ⟪b (2 * j + 1), v⟫ i` of
-a vector $`v`. They identify {lean}`V` with $`\mathbb{C}^n`, turning the complex structure
-`b (2 * j) ↦ b (2 * j + 1)` into multiplication by $`i`. They are the frame coordinates
+space of dimension $`2 \cdot n`, the complex coordinates
+$`\langle b(2 \cdot j), v\rangle + \langle b(2 \cdot j + 1), v\rangle\, i` of a vector $`v`. They
+identify {lean}`V` with $`\mathbb{C}^n`, turning the complex structure
+$`b(2 \cdot j) \mapsto b(2 \cdot j + 1)` into multiplication by $`i`. They are the frame coordinates
 {lean}`b.repr` read through the inverse of the interleaved real coordinates
 {lean}`TauCeti.complexEuclideanRealLinearIsometryEquiv n` of $`\mathbb{C}^n`. -/
 noncomputable def complexCoords (n : ℕ) (b : OrthonormalBasis (Fin (2 * n)) ℝ V) :
@@ -283,7 +290,8 @@ noncomputable def complexCoords (n : ℕ) (b : OrthonormalBasis (Fin (2 * n)) �
   (b.repr.trans (TauCeti.complexEuclideanRealLinearIsometryEquiv n).symm).toLinearEquiv.trans
     (WithLp.linearEquiv 2 ℝ (Fin n → ℂ))
 
-/-- The {lean}`j`-th complex coordinate of {lean}`v` is `⟪b (2 * j), v⟫ + ⟪b (2 * j + 1), v⟫ i`. -/
+/-- The {lean}`j`-th complex coordinate of {lean}`v` is
+$`\langle b(2 \cdot j), v\rangle + \langle b(2 \cdot j + 1), v\rangle\, i`. -/
 @[simp]
 theorem complexCoords_apply {n : ℕ} (b : OrthonormalBasis (Fin (2 * n)) ℝ V) (v : V)
     (j : Fin n) :
@@ -296,7 +304,7 @@ theorem complexCoords_apply {n : ℕ} (b : OrthonormalBasis (Fin (2 * n)) ℝ V)
     b.repr_apply_apply]
 
 /-- The inverse of {name}`complexCoords` sends {lean}`z` to
-`∑ⱼ (re zⱼ) b (2 * j) + (im zⱼ) b (2 * j + 1)`. -/
+$`\sum_j \operatorname{re}(z_j)\, b(2 \cdot j) + \operatorname{im}(z_j)\, b(2 \cdot j + 1)`. -/
 theorem complexCoords_symm_apply {n : ℕ} (b : OrthonormalBasis (Fin (2 * n)) ℝ V)
     (z : Fin n → ℂ) :
     (b.complexCoords n).symm z =
@@ -309,7 +317,9 @@ theorem complexCoords_symm_apply {n : ℕ} (b : OrthonormalBasis (Fin (2 * n)) �
     simp [inner_sum, inner_add_right, real_inner_smul_right, b.inner_eq_ite,
       (complexRealIndexEquiv n).injective.eq_iff]
 
-/-- In dimension four, the complex coordinates are `(⟪b₀, v⟫ + ⟪b₁, v⟫ i, ⟪b₂, v⟫ + ⟪b₃, v⟫ i)`. -/
+/-- In dimension four, the complex coordinates are
+$`(\langle b_0, v\rangle + \langle b_1, v\rangle\, i, \langle b_2, v\rangle + \langle b_3, v\rangle\, i)`.
+-/
 @[simp]
 theorem complexCoords_two_apply (b : OrthonormalBasis (Fin 4) ℝ V) (v : V) :
     b.complexCoords 2 v =
@@ -321,8 +331,8 @@ theorem complexCoords_two_apply (b : OrthonormalBasis (Fin 4) ℝ V) (v : V) :
   fin_cases i <;> rw [TauCeti.complexRealIndexEquiv_apply_zero,
     TauCeti.complexRealIndexEquiv_apply_one] <;> rfl
 
-/-- The complex coordinates preserve norms: `v ↦ toLp (b.complexCoords n v)` is a real isometry
-from {lean}`V` onto {lean}`EuclideanSpace ℂ (Fin n)`. -/
+/-- The complex coordinates preserve norms: {lean}`fun v ↦ WithLp.toLp 2 (b.complexCoords n v)` is a
+real isometry from {lean}`V` onto {lean}`EuclideanSpace ℂ (Fin n)`. -/
 @[simp]
 theorem norm_toLp_complexCoords {n : ℕ} (b : OrthonormalBasis (Fin (2 * n)) ℝ V) (v : V) :
     ‖WithLp.toLp 2 (b.complexCoords n v)‖ = ‖v‖ :=
@@ -353,7 +363,7 @@ end OrthonormalBasis
 namespace LinearMap
 
 /-- The $`(i, j)` entry of the matrix of $`T : V \to W` with respect to orthonormal bases $`(b_j)`
-of {lean}`V` and $`(c_i)` of {lean}`W` is `⟪cᵢ, T bⱼ⟫`. -/
+of {lean}`V` and $`(c_i)` of {lean}`W` is $`\langle c_i, T(b_j)\rangle`. -/
 theorem toMatrix_orthonormalBasis_apply {𝕜 V W : Type*} [RCLike 𝕜] [NormedAddCommGroup V]
     [InnerProductSpace 𝕜 V] [NormedAddCommGroup W] [InnerProductSpace 𝕜 W] {ι κ : Type*}
     [Fintype ι] [DecidableEq ι] [Fintype κ] (b : OrthonormalBasis ι 𝕜 V)
@@ -365,8 +375,9 @@ end LinearMap
 
 namespace LinearIsometryEquiv
 
-/-- A vector read back through a linear isometric equivalence `φ : V ≃ₗᵢ W`: the coordinates of
-$`\varphi^{-1} w` in an orthonormal basis $`(o_i)` of {lean}`V` are the inner products `⟪φ oᵢ, w⟫`.
+/-- A vector read back through a linear isometric equivalence {lean}`(φ : V ≃ₗᵢ[𝕜] W)`: the
+coordinates of $`\varphi^{-1} w` in an orthonormal basis $`(o_i)` of {lean}`V` are the inner
+products $`\langle \varphi(o_i), w\rangle`.
 -/
 theorem symm_apply_eq_sum_inner {𝕜 V W ι : Type*} [RCLike 𝕜] [NormedAddCommGroup V]
     [InnerProductSpace 𝕜 V] [NormedAddCommGroup W] [InnerProductSpace 𝕜 W] [Fintype ι]

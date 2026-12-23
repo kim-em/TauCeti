@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.ProjValMeasure.SpectralIntegral
 
+set_option doc.verso true
+
 /-!
 # Recovery after measurable spectral reindexing
 
@@ -21,8 +23,8 @@ coordinate maps or Hilbert space.
 
 The corresponding criteria for the transported projection-valued measure itself hold for every
 countably separated target and are in
-`TauCeti.Analysis.InnerProductSpace.ProjValMeasure.Map`
-(`TauCeti.ProjValMeasure.map_eq_map_iff`, `TauCeti.ProjValMeasure.map_eq_self_iff`).
+{module}`TauCeti.Analysis.InnerProductSpace.ProjValMeasure.Map`
+({name}`TauCeti.ProjValMeasure.map_eq_map_iff`, {name}`TauCeti.ProjValMeasure.map_eq_self_iff`).
 
 ## References
 

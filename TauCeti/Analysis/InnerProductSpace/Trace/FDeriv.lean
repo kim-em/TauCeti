@@ -14,29 +14,40 @@ import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 import Mathlib.Analysis.InnerProductSpace.Trace
 import TauCeti.Analysis.Calculus.FDeriv.Equiv
 import TauCeti.Analysis.InnerProductSpace.Adjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The divergence of an operator field
 
-On a finite-dimensional real inner product space `E`, the divergence of an operator field
-`σ : E → E →L[ℝ] E` at `x` is the trace `TauCeti.traceL (fderiv ℝ σ x) = ∑ᵢ (∂_{eᵢ} σ)(x) eᵢ` of
-its derivative, for any orthonormal basis `eᵢ` (`ContinuousLinearMap.traceL_apply_eq_sum`). In
-coordinates it is the row divergence `(Div σ)ᵢ = ∑ⱼ ∂ⱼ σᵢⱼ`, as in the momentum equation of a
-continuum, `Div σ + f = 0`.
+On a finite-dimensional real inner product space $`E`, the divergence of an operator field
+$`\sigma : E \to (E \to E)`, a map sending each point of $`E` to a continuous $`\mathbb{R}`-linear
+map from $`E` to $`E` at $`x` is the trace
+$`\operatorname{traceL}(\operatorname{fderiv}(\mathbb{R}, \sigma, x)) = \sum_i (\partial_{e_i} \sigma)(x) e_i`
+of its derivative, for any orthonormal basis $`e_i`
+({name}`ContinuousLinearMap.traceL_apply_eq_sum`). In coordinates it is the row divergence
+$`(\operatorname{Div} \sigma)_i = \sum_j \partial_j \sigma_{ij}`, as in the momentum equation of a
+continuum, $`\operatorname{Div} \sigma + f = 0`.
 
-This file computes its components. Along a constant vector `a`, the divergence of `σ` is the
-divergence `LinearMap.trace ℝ E (fderiv ℝ (fun y => σ(y)† a) x)` of the vector field `σ† a`
-(`DifferentiableAt.inner_traceL_fderiv`). For a field of self-adjoint operators, such as a
-stress, this is `(Div σ) · a = div (σ a)` (`DifferentiableAt.inner_traceL_fderiv_of_isSelfAdjoint`),
-which lets a divergence theorem for vector fields be applied to `σ a`. For such a field and a
-vector field `v`, the product rule reads `div (σ v) = (Div σ) · v + tr (σ Dv)`
-(`DifferentiableAt.trace_fderiv_clm_apply_of_isSelfAdjoint`, a case of
-`DifferentiableAt.trace_fderiv_clm_apply` for arbitrary fields); this is the pointwise identity
-behind the work of a stress against a velocity.
+This file computes its components. Along a constant vector $`a`, the divergence of $`\sigma` is the
+divergence
+$`\operatorname{trace}_{\mathbb{R}}(\operatorname{fderiv}(\mathbb{R}, y \mapsto \sigma(y)^\dagger a, x))`
+of the vector field $`\sigma^\dagger a` ({forward}`DifferentiableAt.inner_traceL_fderiv`). For a
+field of self-adjoint operators, such as a stress, this is
+$`(\operatorname{Div} \sigma) \cdot a = \operatorname{div}(\sigma(a))`
+({forward}`DifferentiableAt.inner_traceL_fderiv_of_isSelfAdjoint`), which lets a divergence theorem
+for vector fields be applied to $`\sigma a`. For such a field and a vector field $`v`, the product
+rule reads
+$`\operatorname{div}(\sigma v) = (\operatorname{Div} \sigma) \cdot v + \operatorname{tr}(\sigma D v)`
+({forward}`DifferentiableAt.trace_fderiv_clm_apply_of_isSelfAdjoint`, a case of
+{forward}`DifferentiableAt.trace_fderiv_clm_apply` for arbitrary fields); this is the pointwise
+identity behind the work of a stress against a velocity.
 
-The divergence is covariant under a rigid motion `T x = O x + c` with `O` a linear isometric
-equivalence: the operator field `y ↦ O σ(O⁻¹ (y - c)) O⁻¹` has divergence `O (Div σ)(x)` at `T x`,
-with no regularity assumption on `σ` (`LinearIsometryEquiv.traceL_fderiv_rigidMotion`).
+The divergence is covariant under a rigid motion $`T(x) = O(x) + c` with $`O` a linear isometric
+equivalence: the operator field $`y \mapsto O \sigma(O^{-1} (y - c)) O^{-1}` has divergence
+$`O((\operatorname{Div} \sigma)(x))` at $`T(x)`, with no regularity assumption on $`\sigma`
+({forward}`LinearIsometryEquiv.traceL_fderiv_rigidMotion`).
 -/
 
 public section
@@ -47,8 +58,10 @@ open scoped InnerProductSpace Topology
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {σ : E → E →L[ℝ] E} {x : E}
 
-/-- For an operator field differentiable at `x`, the component of its divergence along a
-constant vector `a` is the divergence of the vector field `σ† a`: `(Div σ) · a = div (σ† a)`. -/
+/-- For an operator field differentiable at {lean}`x`, the component of its divergence along a
+constant vector {lean}`a` is the divergence of the vector field $`\sigma^\dagger a`:
+$`(\operatorname{Div} \sigma) \cdot a = \operatorname{div}(\sigma^\dagger a)`.
+-/
 theorem DifferentiableAt.inner_traceL_fderiv (hσ : DifferentiableAt ℝ σ x) (a : E) :
     ⟪traceL (fderiv ℝ σ x), a⟫_ℝ =
       LinearMap.trace ℝ E (fderiv ℝ (fun y => adjoint (σ y) a) x) := by
@@ -59,9 +72,9 @@ theorem DifferentiableAt.inner_traceL_fderiv (hσ : DifferentiableAt ℝ σ x) (
     LinearMap.trace_eq_sum_inner _ (stdOrthonormalBasis ℝ E)]
   simp [adjoint_inner_right]
 
-/-- For an operator field that is self-adjoint near `x` and differentiable at `x`, the component
-of its divergence along a constant vector `a` is the divergence of the vector field `σ a`:
-`(Div σ) · a = div (σ a)`. -/
+/-- For an operator field that is self-adjoint near {lean}`x` and differentiable at {lean}`x`, the
+component of its divergence along a constant vector {lean}`a` is the divergence of the vector field
+{lean}`σ a`: $`(\operatorname{Div} \sigma) \cdot a = \operatorname{div}(\sigma(a))`. -/
 theorem DifferentiableAt.inner_traceL_fderiv_of_isSelfAdjoint (hσ : DifferentiableAt ℝ σ x)
     (hsa : ∀ᶠ y in 𝓝 x, IsSelfAdjoint (σ y)) (a : E) :
     ⟪traceL (fderiv ℝ σ x), a⟫_ℝ = LinearMap.trace ℝ E (fderiv ℝ (fun y => σ y a) x) := by
@@ -69,9 +82,10 @@ theorem DifferentiableAt.inner_traceL_fderiv_of_isSelfAdjoint (hσ : Differentia
     hsa.mono fun y hy => by simp only [← star_eq_adjoint, hy.star_eq]
   rw [hadj.fderiv_eq, hσ.inner_traceL_fderiv]
 
-/-- **Product rule for the divergence.** For an operator field `σ` and a vector field `v`, both
-differentiable at `x`, the divergence of the vector field `σ v` is
-`div (σ v) = (Div σ†) · v + tr (σ Dv)`. -/
+/-- *Product rule for the divergence.* For an operator field {lean}`σ` and a vector field {lean}`v`,
+both differentiable at {lean}`x`, the divergence of the vector field $`\sigma v` is
+$`\operatorname{div}(\sigma v) = (\operatorname{Div} \sigma^\dagger) \cdot v + \operatorname{tr}(\sigma D v)`.
+-/
 theorem DifferentiableAt.trace_fderiv_clm_apply (hσ : DifferentiableAt ℝ σ x) {v : E → E}
     (hv : DifferentiableAt ℝ v x) :
     LinearMap.trace ℝ E (fderiv ℝ (fun y => σ y (v y)) x) =
@@ -82,9 +96,11 @@ theorem DifferentiableAt.trace_fderiv_clm_apply (hσ : DifferentiableAt ℝ σ x
   rw [h, fderiv_clm_apply hσ hv, fderiv_clm_apply hσ (differentiableAt_const (v x))]
   simp [add_comm]
 
-/-- **Product rule for the divergence of a self-adjoint field.** For an operator field `σ` that is
-self-adjoint near `x` and a vector field `v`, both differentiable at `x`, the divergence of the
-vector field `σ v` is `div (σ v) = (Div σ) · v + tr (σ Dv)`. -/
+/-- *Product rule for the divergence of a self-adjoint field.* For an operator field {lean}`σ` that
+is self-adjoint near {lean}`x` and a vector field {lean}`v`, both differentiable at {lean}`x`, the
+divergence of the vector field $`\sigma v` is
+$`\operatorname{div}(\sigma v) = (\operatorname{Div} \sigma) \cdot v + \operatorname{tr}(\sigma D v)`.
+-/
 theorem DifferentiableAt.trace_fderiv_clm_apply_of_isSelfAdjoint (hσ : DifferentiableAt ℝ σ x)
     (hsa : ∀ᶠ y in 𝓝 x, IsSelfAdjoint (σ y)) {v : E → E} (hv : DifferentiableAt ℝ v x) :
     LinearMap.trace ℝ E (fderiv ℝ (fun y => σ y (v y)) x) =
@@ -93,9 +109,11 @@ theorem DifferentiableAt.trace_fderiv_clm_apply_of_isSelfAdjoint (hσ : Differen
     hsa.mono fun y hy => by simp only [← star_eq_adjoint, hy.star_eq]
   rw [hσ.trace_fderiv_clm_apply hv, hadj.fderiv_eq]
 
-/-- **Covariance of the divergence of an operator field.** For a linear isometric equivalence `O`
-between finite-dimensional spaces, the transported field `y ↦ O σ(O⁻¹ (y - c)) O⁻¹` has divergence
-`O (TauCeti.traceL (fderiv ℝ σ x))` at `O x + c`. No regularity of `σ` is needed. -/
+/-- *Covariance of the divergence of an operator field.* For a linear isometric equivalence
+{lean}`O` between finite-dimensional spaces, the transported field
+$`y \mapsto O \sigma(O^{-1} (y - c)) O^{-1}` has divergence
+{lean}`O (TauCeti.traceL (fderiv ℝ σ x))` at {lean}`O x + c`. No regularity of {lean}`σ` is needed.
+-/
 theorem LinearIsometryEquiv.traceL_fderiv_rigidMotion {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] (O : E ≃ₗᵢ[ℝ] F) (σ : E → E →L[ℝ] E) (c : F)
     (x : E) :

@@ -6,44 +6,53 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kato–Temple bound
 
-Let `T` be a symmetric operator on a finite-dimensional inner product space over `𝕜 = ℝ` or `ℂ`,
-and let `x ≠ 0` have Rayleigh quotient `R = T.rayleighQuotient x` and residual `r = T x - R x`.
-The classical residual bound, `|R - λ| ≤ ‖r‖ / ‖x‖` for some eigenvalue `λ`, is linear in the
-residual. The Kato–Temple bound is quadratic: with `ε² = ‖r‖² / ‖x‖²`, if the open interval
-`(a, b)` contains `R` and no eigenvalue of `T` other than `λ`, then
+Let $`T` be a symmetric operator on a finite-dimensional inner product space over
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, and let $`x \ne 0` have Rayleigh quotient $`R` =
+{name}`ContinuousLinearMap.rayleighQuotient` of $`T` at $`x` and residual $`r = T(x) - R x`. The
+classical residual bound, $`|R - \lambda| \le \|r\| / \|x\|` for some eigenvalue $`\lambda`, is
+linear in the residual. The Kato–Temple bound is quadratic: with
+$`\varepsilon^2 = \|r\|^2 / \|x\|^2`, if the open interval $`(a, b)` contains $`R` and no eigenvalue
+of $`T` other than $`\lambda`, then
 
-  `-ε² / (R - a) ≤ R - λ ≤ ε² / (b - R)`.
+  $`-\varepsilon^2 / (R - a) \le R - \lambda \le \varepsilon^2 / (b - R)`.
 
-It rests on Temple's inequality: if no eigenvalue of `T` lies in the open interval `(α, β)`, then
-`(β - R) (R - α) ≤ ε²`. Indeed the residual is orthogonal to `x`, which gives the identity
-`re ⟪(T - α) x, (T - β) x⟫ = ‖r‖² + (R - α) (R - β) ‖x‖²` for every operator, and for a
-symmetric operator the left side is `∑ i, (μᵢ - α) (μᵢ - β) |cᵢ|²` in an orthonormal eigenbasis,
-a sum of nonnegative terms when no eigenvalue `μᵢ` lies in `(α, β)`.
+It rests on Temple's inequality: if no eigenvalue of $`T` lies in the open interval
+$`(\alpha, \beta)`, then $`(\beta - R) (R - \alpha) \le \varepsilon^2`. Indeed the residual is
+orthogonal to $`x`, which gives the identity
+$`\operatorname{re} \langle (T - \alpha) x, (T - \beta) x \rangle = \|r\|^2 + (R - \alpha) (R - \beta) \|x\|^2`
+for every operator, and for a symmetric operator the left side is
+$`\sum_i (\mu_i - \alpha) (\mu_i - \beta) |c_i|^2` in an orthonormal eigenbasis, a sum of
+nonnegative terms when no eigenvalue $`\mu_i` lies in $`(\alpha, \beta)`.
 
-For `T = diag(0, 1)` and `x = (1, 1/2)`, `R = 1/5` and `ε² = 4/25`; with `(a, b) = (-1, 1)` the
-upper bound `(4/25) / (4/5) = 1/5 = R - 0` is attained, while the residual bound only gives
-`|R - 0| ≤ 2/5`. The uniqueness of the eigenvalue in `(a, b)` is needed: with `(a, b) = (-1, 2)`
-neither eigenvalue satisfies both inequalities.
+For $`T = \operatorname{diag}(0, 1)` and $`x = (1, 1/2)`, $`R = 1/5` and $`\varepsilon^2 = 4/25`;
+with $`(a, b) = (-1, 1)` the upper bound $`(4/25) / (4/5) = 1/5 = R - 0` is attained, while the
+residual bound only gives $`|R - 0| \le 2/5`. The uniqueness of the eigenvalue in $`(a, b)` is
+needed: with $`(a, b) = (-1, 2)` neither eigenvalue satisfies both inequalities.
 
-The theorem does not use that `λ` is an eigenvalue: it holds for every `λ ∈ [a, b]` such that every
-eigenvalue in `(a, b)` equals `λ`. When `(a, b)` contains an eigenvalue, that eigenvalue is the
-only such `λ` in `(a, b)`.
+The theorem does not use that $`\lambda` is an eigenvalue: it holds for every $`\lambda \in [a, b]`
+such that every eigenvalue in $`(a, b)` equals $`\lambda`. When $`(a, b)` contains an eigenvalue,
+that eigenvalue is the only such $`\lambda` in $`(a, b)`.
 
 ## Main results
 
-* `ContinuousLinearMap.re_inner_sub_smul_sub_smul`: the identity
-  `re ⟪T x - α x, T x - β x⟫ = ‖T x - R x‖² + (R - α) (R - β) ‖x‖²`, for every operator.
-* `ContinuousLinearMap.sq_norm_mul_sub_rayleighQuotient_mul_rayleighQuotient_sub_le`: Temple's
-  inequality `‖x‖² (β - R) (R - α) ≤ ‖T x - R x‖²` when no eigenvalue lies in `(α, β)`.
-* `ContinuousLinearMap.kato_temple`: the Kato–Temple bound.
+* {forward}`ContinuousLinearMap.re_inner_sub_smul_sub_smul`: the identity
+  $`\operatorname{re} \langle T(x) - \alpha x, T(x) - \beta x \rangle = \|T(x) - R x\|^2 + (R - \alpha) (R - \beta) \|x\|^2`,
+  for every operator.
+* {forward}`ContinuousLinearMap.sq_norm_mul_sub_rayleighQuotient_mul_rayleighQuotient_sub_le`:
+  Temple's inequality $`\|x\|^2 (\beta - R) (R - \alpha) \le \|T(x) - R x\|^2` when no eigenvalue
+  lies in $`(\alpha, \beta)`.
+* {forward}`ContinuousLinearMap.kato_temple`: the Kato–Temple bound.
 
 ## References
 
-* Yousef Saad, *Numerical Methods for Large Eigenvalue Problems*, 2nd edition, SIAM (2011),
+* Yousef Saad, _Numerical Methods for Large Eigenvalue Problems_, 2nd edition, SIAM (2011),
   Lemma 3.2 and Theorem 3.8, p. 62, for a unit vector and a Hermitian matrix; the bound is due to
   Tosio Kato and George Temple.
 -/
@@ -57,9 +66,10 @@ namespace ContinuousLinearMap
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- For every operator `T`, real `α, β` and vector `x` with Rayleigh quotient `R`,
-`re ⟪T x - α x, T x - β x⟫ = ‖T x - R x‖² + (R - α) (R - β) ‖x‖²`: the residual `T x - R x` is
-orthogonal to `x` in the real inner product. -/
+/-- For every operator {lean}`T`, real $`\alpha, \beta` and vector {lean}`x` with Rayleigh quotient
+$`R`,
+$`\operatorname{re} \langle T(x) - \alpha x, T(x) - \beta x \rangle = \|T(x) - R x\|^2 + (R - \alpha) (R - \beta) \|x\|^2`:
+the residual $`T(x) - R x` is orthogonal to {lean}`x` in the real inner product. -/
 theorem re_inner_sub_smul_sub_smul (T : E →L[𝕜] E) (x : E) (α β : ℝ) :
     re ⟪T x - (α : 𝕜) • x, T x - (β : 𝕜) • x⟫_𝕜 =
       ‖T x - (T.rayleighQuotient x : 𝕜) • x‖ ^ 2 +
@@ -85,9 +95,9 @@ theorem re_inner_sub_smul_sub_smul (T : E →L[𝕜] E) (x : E) (α β : ℝ) :
 
 variable [FiniteDimensional 𝕜 E]
 
-/-- **Temple's inequality.** Let `T` be symmetric and `α ≤ β` such that no eigenvalue of `T` lies
-in the open interval `(α, β)`. Then for every `x`, with `R` its Rayleigh quotient,
-`‖x‖² (β - R) (R - α) ≤ ‖T x - R x‖²`. -/
+/-- *Temple's inequality.* Let {lean}`T` be symmetric and $`\alpha \le \beta` such that no
+eigenvalue of {lean}`T` lies in the open interval $`(\alpha, \beta)`. Then for every {lean}`x`, with
+$`R` its Rayleigh quotient, $`\|x\|^2 (\beta - R) (R - \alpha) \le \|T(x) - R x\|^2`. -/
 theorem sq_norm_mul_sub_rayleighQuotient_mul_rayleighQuotient_sub_le (T : E →L[𝕜] E)
     (hT : (T : E →ₗ[𝕜] E).IsSymmetric) {α β : ℝ} (hαβ : α ≤ β)
     (h : ∀ μ : ℝ, HasEigenvalue (T : E →ₗ[𝕜] E) (μ : 𝕜) → μ ∉ Set.Ioo α β) (x : E) :
@@ -119,10 +129,12 @@ theorem sq_norm_mul_sub_rayleighQuotient_mul_rayleighQuotient_sub_le (T : E →L
   rw [re_inner_sub_smul_sub_smul] at hnonneg
   linarith
 
-/-- **The Kato–Temple bound.** Let `T` be symmetric, `x ≠ 0` with Rayleigh quotient `R` and
-`ε² = ‖T x - R x‖² / ‖x‖²`, and let `a < R < b`. If `λ ∈ [a, b]` and every eigenvalue of `T` in
-`(a, b)` equals `λ`, then `-ε² / (R - a) ≤ R - λ ≤ ε² / (b - R)`. In particular this holds when
-`λ` is the only eigenvalue of `T` in `(a, b)` (Saad, Lemma 3.2 and Theorem 3.8). -/
+/-- *The Kato–Temple bound.* Let {lean}`T` be symmetric, $`x \ne 0` with Rayleigh quotient $`R` and
+$`\varepsilon^2 = \|T(x) - R x\|^2 / \|x\|^2`, and let $`a < R < b`. If $`\lambda \in [a, b]` and
+every eigenvalue of {lean}`T` in $`(a, b)` equals $`\lambda`, then
+$`-\varepsilon^2 / (R - a) \le R - \lambda \le \varepsilon^2 / (b - R)`. In particular this holds
+when $`\lambda` is the only eigenvalue of {lean}`T` in $`(a, b)` (Saad, Lemma 3.2 and Theorem 3.8).
+-/
 theorem kato_temple (T : E →L[𝕜] E) (hT : (T : E →ₗ[𝕜] E).IsSymmetric) {x : E} (hx : x ≠ 0)
     {a b lam : ℝ} (ha : a < T.rayleighQuotient x) (hb : T.rayleighQuotient x < b)
     (hlam : lam ∈ Set.Icc a b)

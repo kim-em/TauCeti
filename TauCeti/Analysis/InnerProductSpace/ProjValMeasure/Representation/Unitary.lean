@@ -6,13 +6,16 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.InnerProductSpace.ProjValMeasure.Representation.OfRepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitary transport of representation projection-valued measures
 
-For a representation `π` of `C(K, ℂ)` and a Hilbert space isometry equivalence `U`, conjugating
-`π` by `U` conjugates its projection-valued measure and its bounded Borel integrals by the same
-map. The source and target Hilbert spaces may differ.
+For a representation $`\pi` of $`C(K, \mathbb{C})` and a Hilbert space isometry equivalence $`U`,
+conjugating $`\pi` by $`U` conjugates its projection-valued measure and its bounded Borel integrals
+by the same map. The source and target Hilbert spaces may differ.
 
 The comparison uses the uniqueness of the regular diagonal and polarized measures on
 continuous test functions. Their matrix-element equations then identify the existing Borel
@@ -23,16 +26,16 @@ multiplication models.
 
 ## Main declarations
 
-* `StarAlgHom.representationDiagMeasure_conj`: transport of diagonal measures.
-* `StarAlgHom.representationPolarizedMeasure_conj`: transport of polarized measures.
-* `StarAlgHom.representationBorelOperator_conj`: conjugation of the Borel extension.
-* `StarAlgHom.ofRepresentation_proj_conj`: conjugation of spectral projections.
-* `StarAlgHom.integral_ofRepresentation_conj`: conjugation of Borel integrals.
+* {forward}`StarAlgHom.representationDiagMeasure_conj`: transport of diagonal measures.
+* {forward}`StarAlgHom.representationPolarizedMeasure_conj`: transport of polarized measures.
+* {forward}`StarAlgHom.representationBorelOperator_conj`: conjugation of the Borel extension.
+* {forward}`StarAlgHom.ofRepresentation_proj_conj`: conjugation of spectral projections.
+* {forward}`StarAlgHom.integral_ofRepresentation_conj`: conjugation of Borel integrals.
 
 ## References
 
-* J. B. Conway, *A Course in Functional Analysis*, 2nd ed., Springer (1990), §IX.1.
-* W. Rudin, *Functional Analysis*, 2nd ed., McGraw–Hill (1991), Theorem 12.22.
+* J. B. Conway, _A Course in Functional Analysis_, 2nd ed., Springer (1990), §IX.1.
+* W. Rudin, _Functional Analysis_, 2nd ed., McGraw–Hill (1991), Theorem 12.22.
 -/
 
 public section

@@ -6,20 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact boxes adapted to an orthogonal splitting
 
-Let `K` be a subspace of a finite-dimensional inner product space `E`, so that every point splits
-as `y = P_K y + P_{Kᗮ} y`. A set on which both components are bounded is bounded, since
-`‖y‖ ≤ ‖P_K y‖ + ‖P_{Kᗮ} y‖`. This file records the resulting compactness of the closed *box*
-`‖P_{Kᗮ} (y - x₀)‖ ≤ L`, `‖P_K y‖ ≤ R`, the domain of barrier arguments that treat the two
-components separately.
+Let $`K` be a subspace of a finite-dimensional inner product space $`E`, so that every point splits
+as $`y = P_K y + P_{K^\perp} y`. A set on which both components are bounded is bounded, since
+$`\|y\| \le \|P_K y\| + \|P_{K^\perp} y\|`. This file records the resulting compactness of the
+closed _box_ $`\|P_{K^\perp} (y - x_0)\| \le L`, $`\|P_K y\| \le R`, the domain of barrier arguments
+that treat the two components separately.
 
 ## Main results
 
-* `Submodule.isCompact_starProjection_box`: the box `‖P_{Kᗮ} (y - x₀)‖ ≤ L`, `‖P_K y‖ ≤ R` is
-  compact.
+* {forward}`Submodule.isCompact_starProjection_box`: the box $`\|P_{K^\perp} (y - x_0)\| \le L`,
+  $`\|P_K y\| \le R` is compact.
 -/
 
 public section
@@ -29,8 +32,8 @@ namespace Submodule
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [FiniteDimensional 𝕜 E]
 
-/-- The box `‖P_{Kᗮ} (y - x₀)‖ ≤ L`, `‖P_K y‖ ≤ R` is compact: it is closed, and bounded because
-`y - x₀ = P_K (y - x₀) + P_{Kᗮ} (y - x₀)`. -/
+/-- The box $`\|P_{K^\perp} (y - x_0)\| \le L`, $`\|P_K y\| \le R` is compact: it is closed, and
+bounded because $`y - x_0 = P_K (y - x_0) + P_{K^\perp} (y - x_0)`. -/
 theorem isCompact_starProjection_box (K : Submodule 𝕜 E) (x₀ : E) (L R : ℝ) :
     IsCompact ({y | ‖Kᗮ.starProjection (y - x₀)‖ ≤ L} ∩ {y | ‖K.starProjection y‖ ≤ R}) := by
   have := FiniteDimensional.proper_rclike 𝕜 E

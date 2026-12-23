@@ -9,53 +9,62 @@ public import Mathlib.Topology.UnitInterval
 public import TauCeti.Analysis.InnerProductSpace.Indefinite
 public import TauCeti.Analysis.InnerProductSpace.Polar.Bounded
 public import TauCeti.Analysis.Normed.Module.NegativeSubspace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polar factors of negative blocks along a composition
 
-On the product `E × F` of a finite-dimensional real inner product space `E` and a real normed
-space `F`, consider the split quadratic form `Q(u, v) = -‖u‖² + ‖v‖²`. Let `A` be an operator
-mapping the open negative cone `‖v‖ < ‖u‖` into itself, for instance one preserving `Q`, and let
-`C : E →L[ℝ] E × F` be an *isometric negative column*, `‖(C u).1‖² - ‖(C u).2‖² = ‖u‖²`, such as
-the negative column `u ↦ B (u, 0)` of another operator `B` preserving `Q`. The negative blocks
-`fst ∘ A ∘ inl`, `fst ∘ C` and `fst ∘ A ∘ C` are invertible, and their polar factors `h`, `g` and
-`k` are orthogonal. In general `k ≠ h g`: polar factors are not multiplicative. The two have
-determinants of the same sign (`ContinuousLinearMap.sign_det_fst_comp_comp_of_norm_snd_lt`), but
-over a parameter space that only gives a path for each value of the parameter, chosen
+On the product $`E \times F` of a finite-dimensional real inner product space $`E` and a real normed
+space $`F`, consider the split quadratic form $`Q(u, v) = -\|u\|^2 + \|v\|^2`. Let $`A` be an
+operator mapping the open negative cone $`\|v\| < \|u\|` into itself, for instance one preserving
+$`Q`, and let $`C`, a continuous $`\mathbb{R}`-linear map from $`E` to $`E \times F`, be an
+_isometric negative column_, $`\|(C(u))_1\|^2 - \|(C(u))_2\|^2 = \|u\|^2`, such as the negative
+column $`u \mapsto B (u, 0)` of another operator $`B` preserving $`Q`. The negative blocks
+$`\operatorname{fst} \circ A \circ \operatorname{inl}`, $`\operatorname{fst} \circ C` and
+$`\operatorname{fst} \circ A \circ C` are invertible, and their polar factors $`h`, $`g` and $`k`
+are orthogonal. In general $`k \ne h g`: polar factors are not multiplicative. The two have
+determinants of the same sign ({name}`ContinuousLinearMap.sign_det_fst_comp_comp_of_norm_snd_lt`),
+but over a parameter space that only gives a path for each value of the parameter, chosen
 independently.
 
-This file joins `h g` to `k` by an explicit path of polar factors, continuous in the operators
-(`ContinuousLinearMap.exists_path_polarFactor_fst_comp_comp`). The path is the polar factor of the
-segment of operators
+This file joins $`h g` to $`k` by an explicit path of polar factors, continuous in the operators
+({forward}`ContinuousLinearMap.exists_path_polarFactor_fst_comp_comp`). The path is the polar factor
+of the segment of operators
 
-`(1 - t) • (fst ∘ A ∘ inl) ∘ g + t • (fst ∘ A ∘ C)`, `0 ≤ t ≤ 1`,
+$`(1 - t) \cdot (\operatorname{fst} \circ A \circ \operatorname{inl}) \circ g + t \cdot (\operatorname{fst} \circ A \circ C)`,
+$`0 \le t \le 1`,
 
-which is `fst ∘ A` applied to the segment of columns `(1 - t) • (inl ∘ g) + t • C`. These columns
-stay strictly negative for `Q` (`ContinuousLinearMap.norm_smul_snd_lt_norm_segment_polarFactor`):
-writing `fst ∘ C = g P` with `P = |fst ∘ C|` positive, the first component is
-`g ((1 - t) u + t P u)`, while `Q (C u) = -‖u‖²` bounds the second component. Since `A` maps the
-open negative cone into itself, it keeps these columns off `0 × F`, so every operator of the
-segment is invertible, and the polar factor depends continuously on invertible operators
-(`ContinuousLinearMap.continuousOn_polarFactor`). At `t = 0` the polar factor of
-`(fst ∘ A ∘ inl) ∘ g` is `h g` because `g` is orthogonal
-(`ContinuousLinearMap.polarFactor_comp_linearIsometryEquiv`).
+which is $`\operatorname{fst} \circ A` applied to the segment of columns
+$`(1 - t) \cdot (\operatorname{inl} \circ g) + t \cdot C`. These columns stay strictly negative for
+$`Q` ({forward}`ContinuousLinearMap.norm_smul_snd_lt_norm_segment_polarFactor`): writing
+$`\operatorname{fst} \circ C = g P` with $`P = |\operatorname{fst} \circ C|` positive, the first
+component is $`g((1 - t) u + t P u)`, while $`Q(C(u)) = -\|u\|^2` bounds the second component. Since
+$`A` maps the open negative cone into itself, it keeps these columns off $`0 \times F`, so every
+operator of the segment is invertible, and the polar factor depends continuously on invertible
+operators ({name}`ContinuousLinearMap.continuousOn_polarFactor`). At $`t = 0` the polar factor of
+$`(\operatorname{fst} \circ A \circ \operatorname{inl}) \circ g` is $`h g` because $`g` is
+orthogonal ({name}`ContinuousLinearMap.polarFactor_comp_linearIsometryEquiv`).
 
-For the derivatives `A₀₁` and `A₁₂` at the centre of the transitions between three Morse charts,
-with `C = A₁₂ ∘ inl`, this joins the composite `h₀₁ h₁₂` of the chart comparisons to the direct
-comparison `h₀₂` of the first and last chart, through linear isometries depending continuously on
-the charts.
+For the derivatives $`A_{01}` and $`A_{12}` at the centre of the transitions between three Morse
+charts, with $`C = A_{12} \circ \operatorname{inl}`, this joins the composite $`h_{01} h_{12}` of
+the chart comparisons to the direct comparison $`h_{02}` of the first and last chart, through linear
+isometries depending continuously on the charts.
 
 ## Main results
 
-* `ContinuousLinearMap.norm_smul_snd_lt_norm_segment_polarFactor`: the segment from
-  `inl ∘ polar (fst ∘ C)` to an isometric negative column `C` stays in the negative cone.
-* `ContinuousLinearMap.exists_path_polarFactor_fst_comp_comp`: a path of linear isometries,
-  continuous in a parameter, from `polar (fst ∘ A ∘ inl) ∘ polar (fst ∘ C)` to
-  `polar (fst ∘ A ∘ C)`.
+* {forward}`ContinuousLinearMap.norm_smul_snd_lt_norm_segment_polarFactor`: the segment from
+  $`\operatorname{inl} \circ \operatorname{polar}(\operatorname{fst} \circ C)` to an isometric
+  negative column $`C` stays in the negative cone.
+* {forward}`ContinuousLinearMap.exists_path_polarFactor_fst_comp_comp`: a path of linear isometries,
+  continuous in a parameter, from
+  $`\operatorname{polar}(\operatorname{fst} \circ A \circ \operatorname{inl}) \circ \operatorname{polar}(\operatorname{fst} \circ C)`
+  to $`\operatorname{polar}(\operatorname{fst} \circ A \circ C)`.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   §3, Lemma 3.6 and Remark 3.3, the comparison of the negative discs of two Morse charts.
 -/
 
@@ -75,10 +84,11 @@ variable (C : E →L[ℝ] E × F) (hC : ∀ u, ‖(C u).1‖ ^ 2 - ‖(C u).2‖
 
 include hC
 
-/-- **The segment from the polar factor to an isometric negative column stays negative.** Let `C`
-be an isometric negative column, `‖(C u).1‖² - ‖(C u).2‖² = ‖u‖²`, with negative block
-`N = fst ∘ C` and polar factor `g` of `N`. For `0 ≤ t ≤ 1` and `u ≠ 0`, the column
-`(1 - t) • (g u, 0) + t • C u` lies in the open negative cone `‖v‖ < ‖w‖` of `(w, v) ∈ E × F`. -/
+/-- *The segment from the polar factor to an isometric negative column stays negative.* Let
+{lean}`C` be an isometric negative column, $`\|(C(u))_1\|^2 - \|(C(u))_2\|^2 = \|u\|^2`, with
+negative block $`N = \operatorname{fst} \circ C` and polar factor $`g` of $`N`. For $`0 \le t \le 1`
+and $`u \ne 0`, the column $`(1 - t) \cdot (g u, 0) + t \cdot C u` lies in the open negative cone
+$`\|v\| < \|w\|` of $`(w, v) \in E \times F`. -/
 theorem norm_smul_snd_lt_norm_segment_polarFactor {t : ℝ} (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1) {u : E}
     (hu : u ≠ 0) :
     ‖t • (C u).2‖ < ‖(1 - t) • (fst ℝ E F ∘L C).polarFactor u + t • (C u).1‖ := by
@@ -104,14 +114,15 @@ theorem norm_smul_snd_lt_norm_segment_polarFactor {t : ℝ} (ht₀ : 0 ≤ t) (h
 
 end Column
 
-/-- **A path from the composite of two polar factors to the polar factor of the composite.** Let
-`A x` be operators of `E × F` mapping the open negative cone `‖v‖ < ‖u‖` into itself, such as
-operators preserving `Q(u, v) = -‖u‖² + ‖v‖²`, and let `C x` be isometric negative columns,
-`‖(C x u).1‖² - ‖(C x u).2‖² = ‖u‖²`, both continuous in a parameter `x`. Write `h x`, `g x` and
-`k x` for the polar factors of the negative blocks `fst ∘ A x ∘ inl`, `fst ∘ C x` and
-`fst ∘ A x ∘ C x`. Then there are linear isometric equivalences `γ x t`, `t ∈ [0, 1]`, of `E`,
-jointly continuous in `x` and `t` for the operator norm, with `γ x 0 = h x ∘ g x` and
-`γ x 1 = k x`. -/
+/-- *A path from the composite of two polar factors to the polar factor of the composite.* Let
+$`A(x)` be operators of $`E \times F` mapping the open negative cone $`\|v\| < \|u\|` into itself,
+such as operators preserving $`Q(u, v) = -\|u\|^2 + \|v\|^2`, and let $`C(x)` be isometric negative
+columns, $`\|(C(x)(u))_1\|^2 - \|(C(x)(u))_2\|^2 = \|u\|^2`, both continuous in a parameter $`x`.
+Write $`h(x)`, $`g(x)` and $`k(x)` for the polar factors of the negative blocks
+$`\operatorname{fst} \circ A(x) \circ \operatorname{inl}`, $`\operatorname{fst} \circ C(x)` and
+$`\operatorname{fst} \circ A(x) \circ C(x)`. Then there are linear isometric equivalences
+$`\gamma x t`, $`t \in [0, 1]`, of {lean}`E`, jointly continuous in $`x` and $`t` for the operator
+norm, with $`\gamma x 0 = h x \circ g x` and $`\gamma x 1 = k x`. -/
 theorem exists_path_polarFactor_fst_comp_comp {X : Type*} [TopologicalSpace X]
     {A : X → E × F →L[ℝ] E × F} (hAc : Continuous A)
     (hA : ∀ x (z : E × F), ‖z.2‖ < ‖z.1‖ → ‖(A x z).2‖ < ‖(A x z).1‖)

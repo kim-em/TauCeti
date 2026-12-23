@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.InnerProductSpace.Coercive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimizing an inverse quadratic form over a subspace
@@ -17,11 +20,11 @@ projection.
 For arbitrary subspaces the corresponding infimum is unchanged by closure.
 For a positive operator on a closed subspace with a sharp positive coercivity constant,
 the supremum of its inverse quadratic form on projected unit vectors is the reciprocal of
-that constant (`Submodule.sSup_re_inner_ringInverse_orthogonalProjectionOnto`).
+that constant ({forward}`Submodule.sSup_re_inner_ringInverse_orthogonalProjectionOnto`).
 
 ## References
 
-* J. Xu, L. Zikatanov, *Algebraic multigrid methods*, Acta Numerica 26 (2017), 591–721,
+* J. Xu, L. Zikatanov, _Algebraic multigrid methods_, Acta Numerica 26 (2017), 591–721,
   Lemma 5.2, p. 619.
 -/
 
@@ -120,7 +123,7 @@ theorem sInf_re_inner_ringInverse_sub (A : E →L[𝕜] E) (hA : IsSelfAdjoint A
 
 omit [CompleteSpace E] in
 /-- For a positive operator on a closed subspace with sharp positive coercivity constant
-`a`, the supremum of its inverse quadratic form on projected unit vectors is `a⁻¹`. -/
+{lean}`a`, the supremum of its inverse quadratic form on projected unit vectors is $`a^{-1}`. -/
 theorem _root_.Submodule.sSup_re_inner_ringInverse_orthogonalProjectionOnto
     (K : Submodule 𝕜 E) [CompleteSpace K] (B : K →L[𝕜] K) (hB : B.IsPositive)
     {a : ℝ} (ha : 0 < a)

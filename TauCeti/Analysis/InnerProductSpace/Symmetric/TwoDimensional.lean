@@ -10,25 +10,29 @@ public import Mathlib.Analysis.InnerProductSpace.Trace
 public import Mathlib.LinearAlgebra.Determinant
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Identities for symmetric operators in dimension two
 
 For a symmetric endomorphism of a two-dimensional real inner product space, its squared
-Hilbert–Schmidt norm times `‖v‖²` is
-`2 ‖A v‖² - 2 ⟪A v, v⟫ tr A + (tr A)² ‖v‖²`.
+Hilbert–Schmidt norm times $`\|v\|^2` is
+$`2 \|A v\|^2 - 2 \langle A v, v\rangle \operatorname{tr} A + (\operatorname{tr} A)^2 \|v\|^2`.
 
 The Hilbert–Schmidt norm is expressed as the double sum of squared matrix coefficients in an
 arbitrary orthonormal basis. The identity holds for every vector, including zero.
 
 Its determinant is read off any pair of vectors through their Gram determinant:
-`⟪A u, u⟫ ⟪A v, v⟫ - ⟪A u, v⟫² = det A · det Gram(u, v)`
-(`LinearMap.IsSymmetric.inner_mul_inner_sub_inner_sq_eq_det_mul_det_gram`), for all `u, v`.
+$`\langle A u, u\rangle \langle A v, v\rangle - \langle A u, v\rangle^2 = \det A \cdot \det \operatorname{Gram}(u, v)`
+({forward}`LinearMap.IsSymmetric.inner_mul_inner_sub_inner_sq_eq_det_mul_det_gram`), for all
+$`u, v`.
 
 Adapted from Otis Chodosh's formalization in
-`ForTauCeti/Analysis/InnerProductSpace/Symmetric/TwoDimensional.lean` in
-[ColdingMinicozziTheory](https://github.com/riccardobrasca/ColdingMinicozziTheory)
-(commit `4c7bbc449a836e5e574058ccf0ac3f5110a99bd4`).
+[ForTauCeti/Analysis/InnerProductSpace/Symmetric/TwoDimensional.lean](https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/4c7bbc449a836e5e574058ccf0ac3f5110a99bd4/ForTauCeti/Analysis/InnerProductSpace/Symmetric/TwoDimensional.lean)
+in [ColdingMinicozziTheory](https://github.com/riccardobrasca/ColdingMinicozziTheory) (commit
+4c7bbc449a836e5e574058ccf0ac3f5110a99bd4).
 -/
 
 public section
@@ -64,7 +68,8 @@ theorem sum_sq_inner_apply_mul_norm_sq_eq (hA : A.IsSymmetric)
   ring
 
 /-- The independent case of
-`LinearMap.IsSymmetric.inner_mul_inner_sub_inner_sq_eq_det_mul_det_gram`, in the basis `u, v`. -/
+{forward}`LinearMap.IsSymmetric.inner_mul_inner_sub_inner_sq_eq_det_mul_det_gram`, in the basis
+$`u, v`. -/
 private theorem inner_mul_inner_sub_inner_sq_eq_det_mul_det_gram_of_linearIndependent
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (hV : finrank ℝ V = 2)
     {S : V →ₗ[ℝ] V} (hS : S.IsSymmetric) {u v : V} (huv : LinearIndependent ℝ ![u, v]) :
@@ -90,10 +95,10 @@ private theorem inner_mul_inner_sub_inner_sq_eq_det_mul_det_gram_of_linearIndepe
   rw [real_inner_comm u v]
   ring
 
-/-- **The determinant of a self-adjoint operator on a plane, through any pair of vectors.** If `V`
-has dimension two and `S` is self-adjoint, then
-`⟪S u, u⟫ ⟪S v, v⟫ - ⟪S u, v⟫² = det S · det Gram(u, v)` for all `u, v`; both sides vanish when
-`u, v` are linearly dependent. -/
+/-- *The determinant of a self-adjoint operator on a plane, through any pair of vectors.* If
+{lean}`V` has dimension two and {lean}`S` is self-adjoint, then
+$`\langle S u, u\rangle \langle S v, v\rangle - \langle S u, v\rangle^2 = \det S \cdot \det \operatorname{Gram}(u, v)`
+for all $`u, v`; both sides vanish when $`u, v` are linearly dependent. -/
 theorem inner_mul_inner_sub_inner_sq_eq_det_mul_det_gram
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (hV : finrank ℝ V = 2)
     {S : V →ₗ[ℝ] V} (hS : S.IsSymmetric) (u v : V) :

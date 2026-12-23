@@ -6,32 +6,41 @@ Authors: Jon Crall, Claude Fable 5
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Symmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-vector quadratic-form identities in real or complex inner-product spaces
 
 Eight elementary lemmas useful for block-operator perturbation estimates and planar motions:
 
-* `LinearMap.IsSymmetric.re_inner_map_symm`: the real mixed coefficients agree for symmetric maps;
-* `LinearMap.re_inner_smul_add_smul_map`: expand the real quadratic form of a two-vector
+* {forward}`LinearMap.IsSymmetric.re_inner_map_symm`: the real mixed coefficients agree for
+  symmetric maps;
+* {forward}`LinearMap.re_inner_smul_add_smul_map`: expand the real quadratic form of a two-vector
   real-linear combination;
-* `LinearMap.norm_inner_map_sub_inner_map_le`: bound the change of a quadratic form
+* {forward}`LinearMap.norm_inner_map_sub_inner_map_le`: bound the change of a quadratic form
   in terms of a bound on the operator;
-* `TauCeti.abs_re_inner_le_of_norm_le`: `‖w‖ ≤ ε * ‖v‖` bounds `|re ⟪u, w⟫|` by `‖u‖ * ‖v‖ * ε`,
-  so an operator bound `‖H v‖ ≤ ε * ‖v‖` bounds the real part of every coefficient `⟪u, H v⟫`;
-* `TauCeti.abs_re_inner_le_mul_norm_of_norm_le`: `‖v‖ ≤ B` bounds `|re ⟪v, w⟫|` by `B * ‖w‖`;
-* `TauCeti.norm_smul_add_smul_sq`: the Pythagorean norm formula for a two-vector
+* {forward}`TauCeti.abs_re_inner_le_of_norm_le`: $`\|w\| \le \varepsilon \cdot \|v\|` bounds
+  $`|\operatorname{re} \langle u, w \rangle|` by $`\|u\| \cdot \|v\| \cdot \varepsilon`, so an
+  operator bound $`\|H(v)\| \le \varepsilon \cdot \|v\|` bounds the real part of every coefficient
+  $`\langle u, H(v) \rangle`;
+* {forward}`TauCeti.abs_re_inner_le_mul_norm_of_norm_le`: $`\|v\| \le B` bounds
+  $`|\operatorname{re} \langle v, w \rangle|` by $`B \cdot \|w\|`;
+* {forward}`TauCeti.norm_smul_add_smul_sq`: the Pythagorean norm formula for a two-vector
   real-linear combination when the real part of the mixed inner product vanishes;
-* `TauCeti.norm_smul_add_smul_eq_one_iff`: its unit-circle case: for unit vectors `y, z` with
-  `re ⟪y, z⟫ = 0`, `‖γ y + σ z‖ = 1` exactly when `γ² + σ² = 1`;
-* `TauCeti.norm_add_norm_le_two_mul_norm_smul_add_smul`: for orthonormal `x, y`, the norm of a
-  `𝕜`-linear combination controls both coefficients, `‖a‖ + ‖b‖ ≤ 2 ‖a x + b y‖`.
+* {forward}`TauCeti.norm_smul_add_smul_eq_one_iff`: its unit-circle case: for unit vectors $`y, z`
+  with $`\operatorname{re} \langle y, z \rangle = 0`, $`\|\gamma y + \sigma z\| = 1` exactly when
+  $`\gamma^2 + \sigma^2 = 1`;
+* {forward}`TauCeti.norm_add_norm_le_two_mul_norm_smul_add_smul`: for orthonormal $`x, y`, the norm
+  of a $`\mathbb{k}`-linear combination controls both coefficients,
+  $`\|a\| + \|b\| \le 2 \|a x + b y\|`.
 
 No finite-dimensionality, spectral-gap, or eigenvector assumptions are needed. The results
-are used by the per-eigenvector double-angle estimates in `DoubleAngle.Vector`, by the
+are used by the per-eigenvector double-angle estimates in the double-angle vector module, by the
 circular motions of the central-force radial reduction, by the slice pairings of
-`Sobolev.Cylinder.Slice.Basic` and by the pencils of pseudoholomorphic discs of
-`JHolomorphic.Disc.Pencil`.
+the Sobolev cylinder slice module and by the pencils of pseudoholomorphic discs of
+the pseudoholomorphic disc pencil module.
 
 Adapted from the Apache-2.0 DKPS formalization (Kitware, Inc.).
 -/
@@ -85,8 +94,10 @@ end LinearMap
 
 namespace TauCeti
 
-/-- If `‖w‖ ≤ ε * ‖v‖`, then `|re ⟪u, w⟫| ≤ ‖u‖ * ‖v‖ * ε`. For `w = H v` this says that an
-operator bound `‖H v‖ ≤ ε * ‖v‖` bounds the real part of every coefficient `⟪u, H v⟫`. -/
+/-- If $`\|w\| \le \varepsilon \cdot \|v\|`, then {lean}`|RCLike.re ⟪u, w⟫_𝕜| ≤ ‖u‖ * ‖v‖ * ε`. For
+$`w = H(v)` this says that an operator bound $`\|H(v)\| \le \varepsilon \cdot \|v\|` bounds the real
+part of every coefficient $`\langle u, H(v) \rangle`.
+-/
 theorem abs_re_inner_le_of_norm_le (u : E) {v w : E} {ε : ℝ} (hw : ‖w‖ ≤ ε * ‖v‖) :
     |RCLike.re ⟪u, w⟫_𝕜| ≤ ‖u‖ * ‖v‖ * ε :=
   calc |RCLike.re ⟪u, w⟫_𝕜| ≤ ‖⟪u, w⟫_𝕜‖ := RCLike.abs_re_le_norm _
@@ -94,7 +105,7 @@ theorem abs_re_inner_le_of_norm_le (u : E) {v w : E} {ε : ℝ} (hw : ‖w‖ �
     _ ≤ ‖u‖ * (ε * ‖v‖) := by gcongr
     _ = ‖u‖ * ‖v‖ * ε := by ring
 
-/-- If `‖v‖ ≤ B`, then `|re ⟪v, w⟫| ≤ B * ‖w‖`. -/
+/-- If $`\|v\| \le B`, then {lean}`|RCLike.re ⟪v, w⟫_𝕜| ≤ B * ‖w‖`. -/
 theorem abs_re_inner_le_mul_norm_of_norm_le {v : E} (w : E) {B : ℝ} (hv : ‖v‖ ≤ B) :
     |RCLike.re ⟪v, w⟫_𝕜| ≤ B * ‖w‖ :=
   ((RCLike.abs_re_le_norm _).trans (norm_inner_le_norm _ _)).trans
@@ -107,17 +118,17 @@ theorem norm_smul_add_smul_sq {y z : E} (hyz : RCLike.re ⟪y, z⟫_𝕜 = 0) (�
   rw [norm_add_sq (𝕜 := 𝕜)]
   simp [inner_smul_left, inner_smul_right, hyz, norm_smul, mul_pow, sq_abs]
 
-/-- For unit vectors `y, z` orthogonal with respect to the real part of the inner product, the
-real linear combination `γ y + σ z` is a unit vector exactly when `γ² + σ² = 1`; this is
-`norm_smul_add_smul_sq` read on the unit circle. -/
+/-- For unit vectors $`y, z` orthogonal with respect to the real part of the inner product, the real
+linear combination $`\gamma y + \sigma z` is a unit vector exactly when $`\gamma^2 + \sigma^2 = 1`;
+this is {name}`norm_smul_add_smul_sq` read on the unit circle. -/
 theorem norm_smul_add_smul_eq_one_iff {y z : E} (hy : ‖y‖ = 1) (hz : ‖z‖ = 1)
     (hyz : RCLike.re ⟪y, z⟫_𝕜 = 0) {γ σ : ℝ} :
     ‖(γ : 𝕜) • y + (σ : 𝕜) • z‖ = 1 ↔ γ ^ 2 + σ ^ 2 = 1 := by
   rw [← pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero, norm_smul_add_smul_sq hyz, hy, hz]
   simp only [one_pow, mul_one]
 
-/-- For orthonormal `x, y`, the norm of a linear combination controls both coefficients:
-`‖a‖ + ‖b‖ ≤ 2 ‖a x + b y‖`. -/
+/-- For orthonormal $`x, y`, the norm of a linear combination controls both coefficients:
+$`\|a\| + \|b\| \le 2 \|a x + b y\|`. -/
 theorem norm_add_norm_le_two_mul_norm_smul_add_smul {x y : E} (hx : ‖x‖ = 1) (hy : ‖y‖ = 1)
     (hxy : ⟪x, y⟫_𝕜 = 0) (a b : 𝕜) : ‖a‖ + ‖b‖ ≤ 2 * ‖a • x + b • y‖ := by
   have hab : ⟪a • x, b • y⟫_𝕜 = 0 := by simp [inner_smul_left, inner_smul_right, hxy]

@@ -10,53 +10,59 @@ public import Mathlib.Topology.Compactness.Compact
 import TauCeti.Analysis.InnerProductSpace.CourantFischer.Basic
 import TauCeti.Analysis.InnerProductSpace.Spectrum
 import TauCeti.LinearAlgebra.Eigenspace.Isolated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform spectral gaps at zero for symmetric operators of constant nullity
 
-A symmetric operator `T` on a finite-dimensional inner product space has finitely many
-eigenvalues, so its nonzero eigenvalues are bounded away from zero: there is `g > 0` with
-`g ≤ ‖μ‖` for every nonzero eigenvalue `μ` of `T`. This file asks when such a gap can be chosen
-uniformly along a continuous family of symmetric operators.
+A symmetric operator $`T` on a finite-dimensional inner product space has finitely many eigenvalues,
+so its nonzero eigenvalues are bounded away from zero: there is $`g > 0` with $`g \le \|\mu\|` for
+every nonzero eigenvalue $`\mu` of $`T`. This file asks when such a gap can be chosen uniformly
+along a continuous family of symmetric operators.
 
-Small eigenvalues may appear under perturbation, as for the family `t • id` at `t = 0`, but only at
-the expense of the kernel. By Weyl's inequality the sorted eigenvalues of `T` and of a symmetric `S`
-differ by at most `‖S - T‖`. If `‖S - T‖` is smaller than the gap `g` of `T`, the eigenvalues of
-`S` that vanish therefore sit at indices where those of `T` vanish, so the nullity of `S` is at
-most that of `T` (`LinearMap.IsSymmetric.finrank_ker_le_of_norm_sub_lt`). When the two nullities
-are equal, the zero eigenvalues of `S` occupy exactly those indices, and every nonzero eigenvalue
-`μ` of `S` satisfies `g - ‖S - T‖ ≤ ‖μ‖`
-(`LinearMap.IsSymmetric.sub_norm_sub_le_norm_of_hasEigenvalue`).
+Small eigenvalues may appear under perturbation, as for the family $`t \cdot id` at $`t = 0`, but
+only at the expense of the kernel. By Weyl's inequality the sorted eigenvalues of $`T` and of a
+symmetric $`S` differ by at most $`\|S - T\|`. If $`\|S - T\|` is smaller than the gap $`g` of $`T`,
+the eigenvalues of $`S` that vanish therefore sit at indices where those of $`T` vanish, so the
+nullity of $`S` is at most that of $`T`
+({forward}`LinearMap.IsSymmetric.finrank_ker_le_of_norm_sub_lt`). When the two nullities are equal,
+the zero eigenvalues of $`S` occupy exactly those indices, and every nonzero eigenvalue $`\mu` of
+$`S` satisfies $`g - \|S - T\| \le \|\mu\|`
+({forward}`LinearMap.IsSymmetric.sub_norm_sub_le_norm_of_hasEigenvalue`).
 
-For a family `T : X → E →L[𝕜] E`, continuous within `s` at `x`, a gap holds uniformly near `x`
-exactly when the nullity is eventually equal to its value at `x`
-(`ContinuousWithinAt.exists_pos_eventually_le_norm_of_hasEigenvalue_iff_eventually_finrank_ker_eq`).
-By compactness, a family continuous on a compact set `K`, with nullity locally constant on `K`, has
-one gap `δ > 0` valid at every point of `K`
-(`IsCompact.exists_pos_forall_le_norm_of_hasEigenvalue`).
+For a family $`T \colon X \to (E \to_{L[\Bbbk]} E)` of continuous linear maps, continuous within
+$`s` at $`x`, a gap holds uniformly near $`x` exactly
+when the nullity is eventually equal to its value at $`x`
+({forward}`ContinuousWithinAt.exists_pos_eventually_le_norm_of_hasEigenvalue_iff_eventually_finrank_ker_eq`).
+By compactness, a family continuous on a compact set $`K`, with nullity locally constant on $`K`,
+has one gap $`\delta > 0` valid at every point of $`K`
+({forward}`IsCompact.exists_pos_forall_le_norm_of_hasEigenvalue`).
 
 This is the uniform choice of exponential weights for Morse–Bott trajectories. Along a critical
-manifold `C` of a Morse–Bott function, the kernel of the Hessian is the tangent space of `C`, of
+manifold $`C` of a Morse–Bott function, the kernel of the Hessian is the tangent space of $`C`, of
 locally constant dimension, so the nonzero eigenvalues of the Hessian, which are those of the normal
-Hessian, are bounded away from zero uniformly on compact subsets of `C`. Weights below this gap
+Hessian, are bounded away from zero uniformly on compact subsets of $`C`. Weights below this gap
 then work for all trajectories with ends in such a set at once.
 
 ## Main results
 
-* `LinearMap.IsSymmetric.finrank_ker_le_of_norm_sub_lt`: a symmetric operator closer to `T` than
-  the gap of `T` has nullity at most that of `T`.
-* `LinearMap.IsSymmetric.sub_norm_sub_le_norm_of_hasEigenvalue`: if it has the same nullity, its
-  nonzero eigenvalues have norm at least the gap of `T` minus the distance.
-* `ContinuousWithinAt.exists_pos_eventually_le_norm_of_hasEigenvalue_iff_eventually_finrank_ker_eq`:
-  a family has a gap uniformly near `x` if and only if its nullity is eventually constant near `x`.
-* `IsCompact.exists_pos_forall_le_norm_of_hasEigenvalue`: a uniform gap on a compact set on which
-  the nullity is locally constant.
+* {forward}`LinearMap.IsSymmetric.finrank_ker_le_of_norm_sub_lt`: a symmetric operator closer to
+  $`T` than the gap of $`T` has nullity at most that of $`T`.
+* {forward}`LinearMap.IsSymmetric.sub_norm_sub_le_norm_of_hasEigenvalue`: if it has the same
+  nullity, its nonzero eigenvalues have norm at least the gap of $`T` minus the distance.
+* {forward}`ContinuousWithinAt.exists_pos_eventually_le_norm_of_hasEigenvalue_iff_eventually_finrank_ker_eq`:
+  a family has a gap uniformly near $`x` if and only if its nullity is eventually constant near
+  $`x`.
+* {forward}`IsCompact.exists_pos_forall_le_norm_of_hasEigenvalue`: a uniform gap on a compact set on
+  which the nullity is locally constant.
 
 ## References
 
 * H. Weyl, *Das asymptotische Verteilungsgesetz der Eigenwerte linearer partieller
   Differentialgleichungen*, Math. Ann. 71 (1912), 441–479.
-* T. Kato, *Perturbation theory for linear operators*, 2nd ed., Springer, 1976, Chapter II, §5.
+* T. Kato, _Perturbation theory for linear operators_, 2nd ed., Springer, 1976, Chapter II, §5.
 -/
 
 public section
@@ -70,8 +76,8 @@ namespace LinearMap.IsSymmetric
 
 variable {T S : E →L[𝕜] E}
 
-/-- Weyl's inequality at an index where the eigenvalue of `T` is nonzero, and hence at least the
-gap `g` of `T` in absolute value. -/
+/-- Weyl's inequality at an index where the eigenvalue of {lean}`T` is nonzero, and hence at least
+the gap {lean}`g` of {lean}`T` in absolute value. -/
 private theorem sub_norm_sub_le_abs_eigenvalues (hT : (T : E →ₗ[𝕜] E).IsSymmetric)
     (hS : (S : E →ₗ[𝕜] E).IsSymmetric) {n : ℕ} (hn : finrank 𝕜 E = n) {g : ℝ}
     (hg : ∀ μ : 𝕜, HasEigenvalue (T : E →ₗ[𝕜] E) μ → μ ≠ 0 → g ≤ ‖μ‖) {i : Fin n}
@@ -84,7 +90,8 @@ private theorem sub_norm_sub_le_abs_eigenvalues (hT : (T : E →ₗ[𝕜] E).IsS
   rw [abs_sub_comm] at habs
   linarith
 
-/-- Closer to `T` than its gap, the eigenvalues of `S` vanish only where those of `T` do. -/
+/-- Closer to {lean}`T` than its gap, the eigenvalues of {lean}`S` vanish only where those of
+{lean}`T` do. -/
 private theorem filter_eigenvalues_eq_zero_subset (hT : (T : E →ₗ[𝕜] E).IsSymmetric)
     (hS : (S : E →ₗ[𝕜] E).IsSymmetric) {n : ℕ} (hn : finrank 𝕜 E = n) {g : ℝ}
     (hg : ∀ μ : 𝕜, HasEigenvalue (T : E →ₗ[𝕜] E) μ → μ ≠ 0 → g ≤ ‖μ‖) (h : ‖S - T‖ < g) :
@@ -97,9 +104,9 @@ private theorem filter_eigenvalues_eq_zero_subset (hT : (T : E →ₗ[𝕜] E).I
   rw [hi, abs_zero] at this
   linarith
 
-/-- **Nullity cannot grow within the spectral gap.** Let `T` be a symmetric operator on a
-finite-dimensional inner product space whose nonzero eigenvalues all have norm at least `g`. A
-symmetric operator `S` with `‖S - T‖ < g` has nullity at most that of `T`. -/
+/-- *Nullity cannot grow within the spectral gap.* Let {lean}`T` be a symmetric operator on a
+finite-dimensional inner product space whose nonzero eigenvalues all have norm at least {lean}`g`. A
+symmetric operator {lean}`S` with $`\|S - T\| < g` has nullity at most that of {lean}`T`. -/
 theorem finrank_ker_le_of_norm_sub_lt (hT : (T : E →ₗ[𝕜] E).IsSymmetric)
     (hS : (S : E →ₗ[𝕜] E).IsSymmetric) {g : ℝ}
     (hg : ∀ μ : 𝕜, HasEigenvalue (T : E →ₗ[𝕜] E) μ → μ ≠ 0 → g ≤ ‖μ‖) (h : ‖S - T‖ < g) :
@@ -107,11 +114,11 @@ theorem finrank_ker_le_of_norm_sub_lt (hT : (T : E →ₗ[𝕜] E).IsSymmetric)
   rw [← card_filter_eigenvalues_eq_zero hS rfl, ← card_filter_eigenvalues_eq_zero hT rfl]
   exact Finset.card_le_card (filter_eigenvalues_eq_zero_subset hT hS rfl hg h)
 
-/-- **Perturbing a spectral gap at constant nullity.** Let `T` be a symmetric operator on a
-finite-dimensional inner product space whose nonzero eigenvalues all have norm at least `g`, and
-let `S` be a symmetric operator with `‖S - T‖ < g` whose nullity is at least that of `T` (hence
-equal to it, by `LinearMap.IsSymmetric.finrank_ker_le_of_norm_sub_lt`). Then every nonzero
-eigenvalue `μ` of `S` satisfies `g - ‖S - T‖ ≤ ‖μ‖`. -/
+/-- *Perturbing a spectral gap at constant nullity.* Let {lean}`T` be a symmetric operator on a
+finite-dimensional inner product space whose nonzero eigenvalues all have norm at least {lean}`g`,
+and let {lean}`S` be a symmetric operator with $`\|S - T\| < g` whose nullity is at least that of
+{lean}`T` (hence equal to it, by {name}`LinearMap.IsSymmetric.finrank_ker_le_of_norm_sub_lt`). Then
+every nonzero eigenvalue {lean}`μ` of {lean}`S` satisfies $`g - \|S - T\| \le \|\mu\|`. -/
 theorem sub_norm_sub_le_norm_of_hasEigenvalue (hT : (T : E →ₗ[𝕜] E).IsSymmetric)
     (hS : (S : E →ₗ[𝕜] E).IsSymmetric) {g : ℝ}
     (hg : ∀ μ : 𝕜, HasEigenvalue (T : E →ₗ[𝕜] E) μ → μ ≠ 0 → g ≤ ‖μ‖) (h : ‖S - T‖ < g)
@@ -134,10 +141,11 @@ variable {X : Type*} [TopologicalSpace X] {T : X → E →L[𝕜] E} {s : Set X}
 
 namespace ContinuousWithinAt
 
-/-- **A spectral gap near a point of constant nullity.** Let `T` be a family of symmetric
-operators on a finite-dimensional inner product space, continuous within `s` at `x ∈ s`, whose
-nullity near `x` within `s` is eventually at least its value at `x`. Then the nonzero eigenvalues
-of `T y` are bounded away from zero uniformly for `y` near `x` within `s`. -/
+/-- *A spectral gap near a point of constant nullity.* Let {lean}`T` be a family of symmetric
+operators on a finite-dimensional inner product space, continuous within {lean}`s` at $`x \in s`,
+whose nullity near {lean}`x` within {lean}`s` is eventually at least its value at {lean}`x`. Then
+the nonzero eigenvalues of $`T(y)` are bounded away from zero uniformly for $`y` near {lean}`x`
+within {lean}`s`. -/
 theorem exists_pos_eventually_le_norm_of_hasEigenvalue (hT : ContinuousWithinAt T s x)
     (hsym : ∀ y ∈ s, (T y : E →ₗ[𝕜] E).IsSymmetric) (hx : x ∈ s)
     (hker : ∀ᶠ y in 𝓝[s] x,
@@ -154,10 +162,11 @@ theorem exists_pos_eventually_le_norm_of_hasEigenvalue (hT : ContinuousWithinAt 
     (hy.trans (half_lt_self hg)) hky hμ hμ0
   linarith
 
-/-- **Spectral gaps near a point are governed by the nullity.** Let `T` be a family of symmetric
-operators on a finite-dimensional inner product space, continuous within `s` at `x ∈ s`. The
-nonzero eigenvalues of `T y` are bounded away from zero uniformly for `y` near `x` within `s` if
-and only if the nullity of `T y` is eventually equal to that of `T x`. -/
+/-- *Spectral gaps near a point are governed by the nullity.* Let {lean}`T` be a family of symmetric
+operators on a finite-dimensional inner product space, continuous within {lean}`s` at $`x \in s`.
+The nonzero eigenvalues of $`T(y)` are bounded away from zero uniformly for $`y` near {lean}`x`
+within {lean}`s` if and only if the nullity of $`T(y)` is eventually equal to that of {lean}`T x`.
+-/
 theorem exists_pos_eventually_le_norm_of_hasEigenvalue_iff_eventually_finrank_ker_eq
     (hT : ContinuousWithinAt T s x)
     (hsym : ∀ y ∈ s, (T y : E →ₗ[𝕜] E).IsSymmetric) (hx : x ∈ s) :
@@ -178,11 +187,13 @@ theorem exists_pos_eventually_le_norm_of_hasEigenvalue_iff_eventually_finrank_ke
 
 end ContinuousWithinAt
 
-/-- **A uniform spectral gap on a compact set of constant nullity.** Let `T` be a family of
-symmetric operators on a finite-dimensional inner product space, continuous on a compact set `K`,
-whose nullity is locally constant on `K` (it suffices that near each `x ∈ K` within `K` it is
-eventually at least its value at `x`). Then there is one `δ > 0` such that every nonzero
-eigenvalue `μ` of every `T x` with `x ∈ K` satisfies `δ ≤ ‖μ‖`. -/
+/-- *A uniform spectral gap on a compact set of constant nullity.* Let {lean}`T` be a family of
+symmetric operators on a finite-dimensional inner product space, continuous on a compact set
+{lean}`K`, whose nullity is locally constant on {lean}`K` (it suffices that near each $`x \in K`
+within {lean}`K` it is eventually at least its value at $`x`). Then there is one $`\delta > 0` such
+that every nonzero eigenvalue $`\mu` of every $`T(x)` with $`x \in K` satisfies
+$`\delta \le \|\mu\|`.
+-/
 theorem IsCompact.exists_pos_forall_le_norm_of_hasEigenvalue {K : Set X} (hK : IsCompact K)
     (hT : ContinuousOn T K) (hsym : ∀ x ∈ K, (T x : E →ₗ[𝕜] E).IsSymmetric)
     (hker : ∀ x ∈ K, ∀ᶠ y in 𝓝[K] x,

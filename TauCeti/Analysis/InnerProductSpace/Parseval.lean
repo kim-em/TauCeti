@@ -9,46 +9,55 @@ public import Mathlib.Analysis.InnerProductSpace.l2Space
 import Mathlib.Analysis.InnerProductSpace.Completion
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Topology.Algebra.LinearMapCompletion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parseval identities for functionals and coisometric contractions
 
-Mathlib (`Mathlib.Analysis.InnerProductSpace.l2Space`) provides the norm-square Parseval identities
-for a Hilbert basis (`HilbertBasis.hasSum_norm_inner_sq`, `HilbertBasis.tsum_norm_inner_sq`,
-`HilbertBasis.summable_norm_inner_sq`, and `HilbertBasis.tsum_eNorm_inner_sq`). This file supplies
-the functional Parseval identity, a Bessel-type summability statement for functionals, finite
-coisometric contractions, and a Cauchy–Schwarz bound for Hilbert basis coordinates:
+Mathlib ({module}`Mathlib.Analysis.InnerProductSpace.l2Space`) provides the norm-square Parseval
+identities for a Hilbert basis ({name}`HilbertBasis.hasSum_norm_inner_sq`,
+{name}`HilbertBasis.tsum_norm_inner_sq`, {name}`HilbertBasis.summable_norm_inner_sq`, and
+{name}`HilbertBasis.tsum_eNorm_inner_sq`). This file supplies the functional Parseval identity, a
+Bessel-type summability statement for functionals, finite coisometric contractions, and a
+Cauchy–Schwarz bound for Hilbert basis coordinates:
 
-* For a continuous linear functional `A` on a finite orthonormal basis, the squared values
-  `‖A (b i)‖ ^ 2` sum to `‖A‖ ^ 2` (`OrthonormalBasis.sum_sq_norm_apply_eq_norm_sq`).
-* On finite orthonormal bases, if `f : E → F` has an inner-product-preserving adjoint `g : F → E`
-  (`⟪f x, y⟫ = ⟪x, g y⟫` and `⟪g x, g y⟫ = ⟪x, y⟫`), then pulling linear or bilinear maps into an
-  inner product space back along `f` preserves their inner-product contractions over orthonormal
+* For a continuous linear functional $`A` on a finite orthonormal basis, the squared values
+  $`\|A (b i)\|^2` sum to $`\|A\|^2` ({forward}`OrthonormalBasis.sum_sq_norm_apply_eq_norm_sq`).
+* On finite orthonormal bases, if $`f : E \to F` has an inner-product-preserving adjoint
+  $`g : F \to E` ($`\langle f(x), y\rangle = \langle x, g(y)\rangle` and
+  $`\langle g(x), g(y)\rangle = \langle x, y\rangle`), then pulling linear or bilinear maps into an
+  inner product space back along $`f` preserves their inner-product contractions over orthonormal
   bases.
-* For a continuous linear functional `φ` on an orthonormal family in a (possibly incomplete,
-  seminormed) inner product space, `‖φ (v i)‖ ^ 2` is summable
-  (`Orthonormal.summable_norm_apply_sq`).
-* For a Hilbert basis `b`, the products `⟪x, b i⟫ ⟪b i, y⟫` are absolutely summable with sum of
-  norms at most `‖x‖ ‖y‖` (`HilbertBasis.tsum_norm_inner_mul_inner_le`).
-* The coefficients of a convergent expansion `∑ⱼ cⱼ vⱼ = x` along an orthonormal family are the
-  inner products `⟪vᵢ, x⟫` (`Orthonormal.inner_eq_of_hasSum`).
+* For a continuous linear functional $`\varphi` on an orthonormal family in a (possibly incomplete,
+  seminormed) inner product space, $`\|\varphi (v i)\|^2` is summable
+  ({forward}`Orthonormal.summable_norm_apply_sq`).
+* For a Hilbert basis $`b`, the products $`\langle x, b(i)\rangle \langle b(i), y\rangle` are
+  absolutely summable with sum of norms at most $`\|x\| \|y\|`
+  ({forward}`HilbertBasis.tsum_norm_inner_mul_inner_le`).
+* The coefficients of a convergent expansion $`\sum_j c_j v_j = x` along an orthonormal family are
+  the inner products $`\langle v_i, x\rangle` ({forward}`Orthonormal.inner_eq_of_hasSum`).
 
 ## Main declarations
 
-* `OrthonormalBasis.sum_sq_norm_apply_eq_norm_sq` — the squared values of a continuous linear
-  functional on a finite orthonormal basis sum to the square of its operator norm.
-* `OrthonormalBasis.sum_inner_comp_eq_of_inner_eq` — coisometric Parseval contraction of two
-  linear maps along a map whose adjoint preserves inner products.
-* `OrthonormalBasis.sum_sum_inner_comp_eq_of_inner_eq` — double coisometric Parseval contraction
-  of two bilinear maps along a map whose adjoint preserves inner products.
-* `HilbertBasis.summable_norm_inner_mul_inner` and `HilbertBasis.tsum_norm_inner_mul_inner_le` —
-  the products `⟪x, bᵢ⟫ ⟪bᵢ, y⟫` are absolutely summable, with sum of norms at most `‖x‖ ‖y‖`.
-* `Orthonormal.summable_norm_apply_sq` — Bessel's inequality for a functional: the squared values
-  of a continuous linear functional on an orthonormal family are summable.
-* `Orthonormal.inner_eq_of_hasSum` — the coefficients of a convergent orthonormal expansion.
-* `TauCeti.sum_norm_sq_le_of_forall_sum_norm_inner_sq_le` — if the square function
-  `z ↦ ∑ⱼ ‖⟪z, uⱼ⟫‖²` of a finite family is dominated by that of another, so is its square sum
-  `∑ⱼ ‖uⱼ‖²`.
+* {forward}`OrthonormalBasis.sum_sq_norm_apply_eq_norm_sq` — the squared values of a continuous
+  linear functional on a finite orthonormal basis sum to the square of its operator norm.
+* {forward}`OrthonormalBasis.sum_inner_comp_eq_of_inner_eq` — coisometric Parseval contraction of
+  two linear maps along a map whose adjoint preserves inner products.
+* {forward}`OrthonormalBasis.sum_sum_inner_comp_eq_of_inner_eq` — double coisometric Parseval
+  contraction of two bilinear maps along a map whose adjoint preserves inner products.
+* {forward}`HilbertBasis.summable_norm_inner_mul_inner` and
+  {forward}`HilbertBasis.tsum_norm_inner_mul_inner_le` — the products
+  $`\langle x, b_i\rangle \langle b_i, y\rangle` are absolutely summable, with sum of norms at most
+  $`\|x\| \|y\|`.
+* {forward}`Orthonormal.summable_norm_apply_sq` — Bessel's inequality for a functional: the squared
+  values of a continuous linear functional on an orthonormal family are summable.
+* {forward}`Orthonormal.inner_eq_of_hasSum` — the coefficients of a convergent orthonormal
+  expansion.
+* {forward}`TauCeti.sum_norm_sq_le_of_forall_sum_norm_inner_sq_le` — if the square function
+  $`z \mapsto \sum_j \|\langle z, u_j\rangle\|^2` of a finite family is dominated by that of
+  another, so is its square sum $`\sum_j \|u_j\|^2`.
 -/
 
 public section
@@ -61,22 +70,24 @@ section Normed
 
 variable [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- The products `⟪x, bᵢ⟫ ⟪bᵢ, y⟫` of the coordinates of two vectors in a Hilbert basis are
-absolutely summable; `HilbertBasis.hasSum_inner_mul_inner` computes their sum. -/
+/-- The products $`\langle x, b_i\rangle \langle b_i, y\rangle` of the coordinates of two vectors in
+a Hilbert basis are absolutely summable; {name}`HilbertBasis.hasSum_inner_mul_inner` computes their
+sum. -/
 theorem _root_.HilbertBasis.summable_norm_inner_mul_inner (b : _root_.HilbertBasis ι 𝕜 E)
     (x y : E) : Summable fun i ↦ ‖inner 𝕜 x (b i) * inner 𝕜 (b i) y‖ := by
   simpa only [b.repr_apply_apply, norm_mul, norm_inner_symm x] using
     lp.summable_mul (p := 2) (q := 2) (by simpa using Real.HolderConjugate.two_two)
       (b.repr x) (b.repr y)
 
-/-- **Cauchy–Schwarz for Hilbert basis coordinates.** `∑ᵢ ‖⟪x, bᵢ⟫ ⟪bᵢ, y⟫‖ ≤ ‖x‖ ‖y‖`. -/
+/-- *Cauchy–Schwarz for Hilbert basis coordinates.*
+$`\sum_i \|\langle x, b_i\rangle \langle b_i, y\rangle\| \le \|x\| \|y\|`. -/
 theorem _root_.HilbertBasis.tsum_norm_inner_mul_inner_le (b : _root_.HilbertBasis ι 𝕜 E)
     (x y : E) : ∑' i, ‖inner 𝕜 x (b i) * inner 𝕜 (b i) y‖ ≤ ‖x‖ * ‖y‖ := by
   simpa only [b.repr_apply_apply, b.repr.norm_map, norm_mul, norm_inner_symm x] using
     lp.tsum_mul_le_mul_norm' (p := 2) (q := 2) (by simpa using Real.HolderConjugate.two_two)
       (b.repr x) (b.repr y)
 
-/-- **Parseval's identity for a functional.** The squared values of a continuous linear functional
+/-- *Parseval's identity for a functional.* The squared values of a continuous linear functional
 on a finite orthonormal basis sum to the square of its operator norm: by the Riesz representation,
 they are the squared coordinates of the representing vector. -/
 theorem _root_.OrthonormalBasis.sum_sq_norm_apply_eq_norm_sq [Fintype ι]
@@ -87,11 +98,12 @@ theorem _root_.OrthonormalBasis.sum_sq_norm_apply_eq_norm_sq [Fintype ι]
   rw [← (InnerProductSpace.toDual 𝕜 E).symm.norm_map A, ← b.sum_sq_norm_inner_left]
   simp_rw [InnerProductSpace.toDual_symm_apply]
 
-/-- **Coisometric Parseval contraction for linear maps.** If `f : E → F` has an
-inner-product-preserving adjoint `g : F → E` (`⟪f x, y⟫ = ⟪x, g y⟫` and `⟪g x, g y⟫ = ⟪x, y⟫`),
-then pulling two linear maps `φ, ψ : F →ₗ[𝕜] G` back along `f` preserves their inner-product
-contraction over orthonormal bases:
-`∑ p, ⟪φ (f (bE p)), ψ (f (bE p))⟫ = ∑ a, ⟪φ (bF a), ψ (bF a)⟫`. -/
+/-- *Coisometric Parseval contraction for linear maps.* If $`f : E \to F` has an
+inner-product-preserving adjoint $`g : F \to E` ($`\langle f(x), y\rangle = \langle x, g(y)\rangle`
+and $`\langle g(x), g(y)\rangle = \langle x, y\rangle`), then pulling two linear maps {lean}`φ` and
+{lean}`ψ` of type {lean}`F →ₗ[𝕜] G` back along {lean}`f` preserves their inner-product contraction
+over orthonormal bases:
+{lean}`∑ p, inner 𝕜 (φ (f (bE p))) (ψ (f (bE p))) = ∑ a, inner 𝕜 (φ (bF a)) (ψ (bF a))`. -/
 theorem _root_.OrthonormalBasis.sum_inner_comp_eq_of_inner_eq [Fintype ι] {κ F G : Type*}
     [Fintype κ] [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
     [SeminormedAddCommGroup G] [InnerProductSpace 𝕜 G]
@@ -129,12 +141,13 @@ theorem _root_.OrthonormalBasis.sum_inner_comp_eq_of_inner_eq [Fintype ι] {κ F
   simp_rw [hsum, orthonormal_iff_ite.mp bF.orthonormal]
   simp
 
-/-- **Double coisometric Parseval contraction for bilinear maps.** If `f : E → F` has an
-inner-product-preserving adjoint `g : F → E` (`⟪f x, y⟫ = ⟪x, g y⟫` and `⟪g x, g y⟫ = ⟪x, y⟫`),
-then pulling two bilinear maps `M, N : F →ₗ[𝕜] F →ₗ[𝕜] G` back along `f` preserves their double
+/-- *Double coisometric Parseval contraction for bilinear maps.* If $`f : E \to F` has an
+inner-product-preserving adjoint $`g : F \to E` ($`\langle f(x), y\rangle = \langle x, g(y)\rangle`
+and $`\langle g(x), g(y)\rangle = \langle x, y\rangle`), then pulling two bilinear maps {lean}`M`
+and {lean}`N` of type {lean}`F →ₗ[𝕜] F →ₗ[𝕜] G` back along {lean}`f` preserves their double
 inner-product contraction over orthonormal bases:
-`∑ p, ∑ q, ⟪M (f (bE p)) (f (bE q)), N (f (bE p)) (f (bE q))⟫ =
-  ∑ a, ∑ c, ⟪M (bF a) (bF c), N (bF a) (bF c)⟫`. -/
+{lean}`∑ p, ∑ q, inner 𝕜 (M (f (bE p)) (f (bE q))) (N (f (bE p)) (f (bE q))) = ∑ a, ∑ c, inner 𝕜 (M (bF a) (bF c)) (N (bF a) (bF c))`.
+-/
 theorem _root_.OrthonormalBasis.sum_sum_inner_comp_eq_of_inner_eq [Fintype ι] {κ F G : Type*}
     [Fintype κ] [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
     [SeminormedAddCommGroup G] [InnerProductSpace 𝕜 G]
@@ -157,8 +170,9 @@ theorem _root_.OrthonormalBasis.sum_sum_inner_comp_eq_of_inner_eq [Fintype ι] {
   simp_rw [houter]
   exact Finset.sum_comm
 
-/-- If the scalar square function `∑ⱼ ‖⟪z, uⱼ⟫‖²` of a finite family `u` in an inner product space
-is dominated by that of `w` at every vector `z`, then `∑ⱼ ‖uⱼ‖² ≤ ∑ᵢ ‖wᵢ‖²`. -/
+/-- If the scalar square function $`\sum_j \|\langle z, u_j\rangle\|^2` of a finite family {lean}`u`
+in an inner product space is dominated by that of {lean}`w` at every vector $`z`, then
+$`\sum_j \|u_j\|^2 \le \sum_i \|w_i\|^2`. -/
 theorem sum_norm_sq_le_of_forall_sum_norm_inner_sq_le {κ : Type*} [Fintype ι] [Fintype κ]
     (w : ι → E) (u : κ → E)
     (h : ∀ z : E, ∑ j, ‖inner 𝕜 z (u j)‖ ^ 2 ≤ ∑ i, ‖inner 𝕜 z (w i)‖ ^ 2) :
@@ -186,8 +200,8 @@ section Seminormed
 
 variable [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- **Bessel's inequality for a functional.** The values of a continuous linear functional `φ` on
-an orthonormal family are square summable. The space need not be complete, and its seminorm need
+/-- *Bessel's inequality for a functional.* The values of a continuous linear functional {lean}`φ`
+on an orthonormal family are square summable. The space need not be complete, and its seminorm need
 not be a norm. -/
 theorem _root_.Orthonormal.summable_norm_apply_sq {v : ι → E} (hv : Orthonormal 𝕜 v)
     (φ : StrongDual 𝕜 E) : Summable fun i ↦ ‖φ (v i)‖ ^ 2 := by
@@ -201,8 +215,8 @@ theorem _root_.Orthonormal.summable_norm_apply_sq {v : ι → E} (hv : Orthonorm
   simpa only [hu, Function.comp_apply, UniformSpace.Completion.coe_toComplₗᵢ] using
     hv'.inner_products_summable u
 
-/-- **Coefficients of a convergent orthonormal expansion.** If `∑ⱼ cⱼ vⱼ` converges to `x` along an
-orthonormal family `v`, then `⟪vᵢ, x⟫ = cᵢ`. -/
+/-- *Coefficients of a convergent orthonormal expansion.* If $`\sum_j c_j v_j` converges to
+{lean}`x` along an orthonormal family {lean}`v`, then $`\langle v_i, x\rangle = c_i`. -/
 theorem _root_.Orthonormal.inner_eq_of_hasSum {v : ι → E} (hv : Orthonormal 𝕜 v) {c : ι → 𝕜}
     {x : E} (h : HasSum (fun j ↦ c j • v j) x) (i : ι) : inner 𝕜 (v i) x = c i := by
   classical

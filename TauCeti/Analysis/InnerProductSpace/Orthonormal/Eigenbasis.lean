@@ -17,34 +17,35 @@ set_option doc.verso true
 /-!
 # Projections onto eigenspaces in an orthonormal eigenbasis
 
-For an orthonormal eigenbasis $`b` of $`T`, with `T (b i) = d i • b i`, the orthogonal projection
-onto the eigenspace of `λ` keeps the coordinates of index $`i` with `d i = λ` and kills the others,
-so it commutes with $`T`. Likewise, the orthogonal projection onto the dominant subspace at level
-$`\alpha` keeps the coordinates of index $`i` with $`\alpha \le \|d i\|` and kills the others.
+For an orthonormal eigenbasis $`b` of $`T`, with $`T(b(i)) = d(i) \cdot b(i)`, the orthogonal
+projection onto the eigenspace of $`\lambda` keeps the coordinates of index $`i` with
+$`d(i) = \lambda` and kills the others, so it commutes with $`T`. Likewise, the orthogonal
+projection onto the dominant subspace at level $`\alpha` keeps the coordinates of index $`i` with
+$`\alpha \le \|d i\|` and kills the others.
 
 ## Main results
 
 * {forward}`OrthonormalBasis.repr_pow_apply_of_eigenbasis`: in an orthonormal eigenbasis, the
   coordinates of $`(T^k) x` are those of $`x` scaled by $`d i^k`.
 * {forward}`OrthonormalBasis.repr_starProjection_eigenspace_apply_of_eigenbasis`: in an orthonormal
-  eigenbasis, the projection onto the eigenspace of `λ` keeps the coordinates of index $`i` with
-  `d i = λ` and kills the others.
+  eigenbasis, the projection onto the eigenspace of $`\lambda` keeps the coordinates of index $`i`
+  with $`d(i) = \lambda` and kills the others.
 * {forward}`OrthonormalBasis.repr_sub_starProjection_eigenspace_apply_of_eigenbasis`: coordinates of
   the residual after projection onto the eigenspace.
 * {forward}`OrthonormalBasis.starProjection_eigenspace_apply_apply_of_eigenbasis`: with an
-  orthonormal eigenbasis, `P (T y) = λ • P y`.
+  orthonormal eigenbasis, $`P(T(y)) = \lambda \cdot P(y)`.
 * {forward}`OrthonormalBasis.starProjection_eigenspace_pow_apply_apply_of_eigenbasis`: the
   corresponding formula for powers of $`T`.
 * {forward}`OrthonormalBasis.sum_starProjection_eigenspace_apply_of_eigenbasis`: resolution of the
-  identity, `∑_λ P_λ x = x`, over any finset containing every `d i`.
+  identity, $`\sum_\lambda P_\lambda(x) = x`, over any finset containing every $`d(i)`.
 * {forward}`OrthonormalBasis.pow_apply_eq_sum_starProjection_eigenspace_of_eigenbasis`: spectral
-  decomposition of the powers, `Tᵏ x = ∑_λ λᵏ P_λ x`.
+  decomposition of the powers, $`T^k(x) = \sum_\lambda \lambda^k P_\lambda(x)`.
 * {forward}`OrthonormalBasis.repr_starProjection_dominantSubspace_apply_of_eigenbasis`: in an
   orthonormal eigenbasis, the projection onto the dominant subspace at level $`\alpha` keeps the
   coordinates of index $`i` with $`\alpha \le \|d i\|` and kills the others;
   {forward}`OrthonormalBasis.repr_starProjection_orthogonal_dominantSubspace_apply_of_eigenbasis` is
   the same for its orthogonal complement.
-* {forward}`OrthonormalBasis.dominantSubspace_eq_top_of_eigenbasis`: if every `d i` has modulus at
+* {forward}`OrthonormalBasis.dominantSubspace_eq_top_of_eigenbasis`: if every $`d(i)` has modulus at
   least $`\alpha`, the dominant subspace at level $`\alpha` is the whole space.
 * {forward}`OrthonormalBasis.pow_mul_norm_starProjection_dominantSubspace_le_of_eigenbasis` and
   {forward}`OrthonormalBasis.norm_starProjection_orthogonal_dominantSubspace_pow_apply_le_of_eigenbasis`:
@@ -71,8 +72,8 @@ theorem repr_pow_apply_of_eigenbasis (b : OrthonormalBasis ι 𝕜 E) {T : E →
     (fun j ↦ HasEigenvector.pow_apply ⟨mem_eigenspace_iff.2 (hbd j), b.toBasis.ne_zero j⟩ k) x i
 
 /-- In an orthonormal eigenbasis {lean}`b` of {lean}`T`, with {lean}`T (b i) = d i • b i`, the
-orthogonal projection onto the eigenspace of `λ` keeps the coordinates of index {lean}`i` with
-`d i = λ` and kills the others. -/
+orthogonal projection onto the eigenspace of $`\lambda` keeps the coordinates of index {lean}`i`
+with $`d(i) = \lambda` and kills the others. -/
 theorem repr_starProjection_eigenspace_apply_of_eigenbasis (b : OrthonormalBasis ι 𝕜 E)
     {T : E →ₗ[𝕜] E} {d : ι → 𝕜} (hbd : ∀ i, T (b i) = d i • b i) (lam : 𝕜)
     [(eigenspace T lam).HasOrthogonalProjection] (x : E) (i : ι) :
@@ -90,7 +91,7 @@ theorem repr_starProjection_eigenspace_apply_of_eigenbasis (b : OrthonormalBasis
       PiLp.smul_apply, smul_eq_mul] at hc
     exact (mul_eq_mul_right_iff.1 hc).resolve_left (Ne.symm h)
 
-/-- Coordinates of the residual after projecting onto the `λ`-eigenspace. -/
+/-- Coordinates of the residual after projecting onto the $`\lambda`-eigenspace. -/
 theorem repr_sub_starProjection_eigenspace_apply_of_eigenbasis
     (b : OrthonormalBasis ι 𝕜 E) {T : E →ₗ[𝕜] E} {d : ι → 𝕜}
     (hbd : ∀ i, T (b i) = d i • b i) (lam : 𝕜)
@@ -100,8 +101,8 @@ theorem repr_sub_starProjection_eigenspace_apply_of_eigenbasis
   simp only [map_sub, PiLp.sub_apply, b.repr_starProjection_eigenspace_apply_of_eigenbasis hbd]
   split_ifs <;> simp
 
-/-- With an orthonormal eigenbasis, the orthogonal projection $`P` onto the eigenspace of `λ`
-satisfies `P (T y) = λ • P y`; in particular it commutes with {lean}`T`. -/
+/-- With an orthonormal eigenbasis, the orthogonal projection $`P` onto the eigenspace of $`\lambda`
+satisfies $`P(T(y)) = \lambda \cdot P(y)`; in particular it commutes with {lean}`T`. -/
 theorem starProjection_eigenspace_apply_apply_of_eigenbasis (b : OrthonormalBasis ι 𝕜 E)
     {T : E →ₗ[𝕜] E} {d : ι → 𝕜} (hbd : ∀ i, T (b i) = d i • b i) (lam : 𝕜)
     [(eigenspace T lam).HasOrthogonalProjection] (y : E) :
@@ -113,8 +114,8 @@ theorem starProjection_eigenspace_apply_apply_of_eigenbasis (b : OrthonormalBasi
   · rw [h]
   · rw [mul_zero]
 
-/-- If {lean}`T` has an orthonormal eigenbasis, projecting $`(T^k) y` onto the `λ`-eigenspace
-gives `λ ^ k` times the projection of {lean}`y`. -/
+/-- If {lean}`T` has an orthonormal eigenbasis, projecting $`(T^k) y` onto the $`\lambda`-eigenspace
+gives $`\lambda^k` times the projection of {lean}`y`. -/
 theorem starProjection_eigenspace_pow_apply_apply_of_eigenbasis
     (b : OrthonormalBasis ι 𝕜 E) {T : E →ₗ[𝕜] E} {d : ι → 𝕜}
     (hbd : ∀ i, T (b i) = d i • b i) (lam : 𝕜)
@@ -133,8 +134,8 @@ theorem starProjection_eigenspace_pow_apply_apply_of_eigenbasis
           rw [ih, smul_smul, pow_succ']
 
 /-- *Resolution of the identity.* If {lean}`T` has an orthonormal eigenbasis {lean}`b`, with
-`T (b i) = d i • b i`, a vector is the sum of its orthogonal projections onto the eigenspaces of
-{lean}`T`, over any finset containing every `d i`. -/
+$`T(b(i)) = d(i) \cdot b(i)`, a vector is the sum of its orthogonal projections onto the eigenspaces
+of {lean}`T`, over any finset containing every $`d(i)`. -/
 theorem sum_starProjection_eigenspace_apply_of_eigenbasis (b : OrthonormalBasis ι 𝕜 E)
     {T : E →ₗ[𝕜] E} {d : ι → 𝕜} (hbd : ∀ i, T (b i) = d i • b i) {s : Finset 𝕜}
     (hs : ∀ i, d i ∈ s) [∀ lam, (eigenspace T lam).HasOrthogonalProjection] (x : E) :
@@ -143,8 +144,9 @@ theorem sum_starProjection_eigenspace_apply_of_eigenbasis (b : OrthonormalBasis 
   simp [b.repr_starProjection_eigenspace_apply_of_eigenbasis hbd, hs i]
 
 /-- *Spectral decomposition of the powers.* If {lean}`T` has an orthonormal eigenbasis {lean}`b`,
-with `T (b i) = d i • b i`, then `Tᵏ x = ∑ λᵏ • P_λ x`, where `P_λ` is the orthogonal projection
-onto the eigenspace of `λ`, over any finset containing every `d i`. -/
+with $`T(b(i)) = d(i) \cdot b(i)`, then $`T^k(x) = \sum \lambda^k \cdot P_\lambda(x)`, where
+$`P_\lambda` is the orthogonal projection onto the eigenspace of $`\lambda`, over any finset
+containing every $`d(i)`. -/
 theorem pow_apply_eq_sum_starProjection_eigenspace_of_eigenbasis (b : OrthonormalBasis ι 𝕜 E)
     {T : E →ₗ[𝕜] E} {d : ι → 𝕜} (hbd : ∀ i, T (b i) = d i • b i) {s : Finset 𝕜}
     (hs : ∀ i, d i ∈ s) [∀ lam, (eigenspace T lam).HasOrthogonalProjection] (k : ℕ) (x : E) :
@@ -199,9 +201,9 @@ theorem repr_starProjection_orthogonal_dominantSubspace_apply_of_eigenbasis
     b.repr_starProjection_dominantSubspace_apply_of_eigenbasis hbd]
   split_ifs <;> simp
 
-/-- If {lean}`T` has an orthonormal eigenbasis {lean}`b`, with `T (b i) = d i • b i`, and every
-`d i` has modulus at least {lean}`α`, then the dominant subspace of {lean}`T` at level {lean}`α` is
-the whole space. -/
+/-- If {lean}`T` has an orthonormal eigenbasis {lean}`b`, with $`T(b(i)) = d(i) \cdot b(i)`, and
+every $`d(i)` has modulus at least {lean}`α`, then the dominant subspace of {lean}`T` at level
+{lean}`α` is the whole space. -/
 theorem dominantSubspace_eq_top_of_eigenbasis (b : OrthonormalBasis ι 𝕜 E) {T : E →ₗ[𝕜] E}
     {d : ι → 𝕜} (hbd : ∀ i, T (b i) = d i • b i) {α : ℝ} (hα : ∀ i, α ≤ ‖d i‖) :
     dominantSubspace T α = ⊤ :=
@@ -227,7 +229,7 @@ theorem pow_mul_norm_starProjection_dominantSubspace_le_of_eigenbasis
     gcongr
   · simp
 
-/-- In an orthonormal eigenbasis of {lean}`T`, if every eigenvalue `d i` of modulus less than
+/-- In an orthonormal eigenbasis of {lean}`T`, if every eigenvalue $`d(i)` of modulus less than
 {lean}`α` has modulus at most {lean}`r`, the power $`T^k` shrinks the component of a vector
 orthogonal to the dominant subspace at level {lean}`α` by a factor of at most $`r^k`. -/
 theorem norm_starProjection_orthogonal_dominantSubspace_pow_apply_le_of_eigenbasis

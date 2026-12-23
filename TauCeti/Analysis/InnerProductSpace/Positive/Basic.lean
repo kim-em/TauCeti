@@ -9,62 +9,72 @@ public import Mathlib.Analysis.InnerProductSpace.Positive
 public import Mathlib.Analysis.InnerProductSpace.StarOrder
 public import Mathlib.Analysis.InnerProductSpace.Trace
 import Mathlib.LinearAlgebra.Center
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary inequalities for positive operators
 
-For a positive operator `T` on a possibly infinite-dimensional Hilbert space and real `α > 0`,
-`α • 1 + T` is invertible (`ContinuousLinearMap.IsPositive.isUnit_smul_one_add`), because
-`re ⟪(α • 1 + T) x, x⟫ ≥ α ‖x‖²` bounds it below. This applies in particular to `T = X†X`,
-which makes `(1 + X†X)⁻¹` available in formulas such as the orthogonal projection onto a
-graph subspace.
+For a positive operator $`T` on a possibly infinite-dimensional Hilbert space and real
+$`\alpha > 0`, $`\alpha \cdot 1 + T` is invertible
+({forward}`ContinuousLinearMap.IsPositive.isUnit_smul_one_add`), because
+$`\operatorname{re} \langle (\alpha \cdot 1 + T)(x), x \rangle \ge \alpha \|x\|^2` bounds it below.
+This applies in particular to $`T = X^\dagger X`, which makes $`(1 + X^\dagger X)^{-1}` available in
+formulas such as the orthogonal projection onto a graph subspace.
 
-The quadratic form of a positive endomorphism `A` controls its off-diagonal entries,
-`2 re ⟪x, A y⟫ ≤ re ⟪x, A x⟫ + re ⟪y, A y⟫`
-(`LinearMap.IsPositive.two_mul_re_inner_le`), and if `-K ≤ A ≤ K`, then
-`2 |re ⟪x, A y⟫| ≤ re ⟪x, K x⟫ + re ⟪y, K y⟫`
-(`LinearMap.two_mul_abs_re_inner_le_of_isPositive_add_of_isPositive_sub`).
+The quadratic form of a positive endomorphism $`A` controls its off-diagonal entries,
+$`2 \operatorname{re} \langle x, A y \rangle \le \operatorname{re} \langle x, A x \rangle + \operatorname{re} \langle y, A y \rangle`
+({forward}`LinearMap.IsPositive.two_mul_re_inner_le`), and if $`-K \le A \le K`, then
+$`2 |\operatorname{re} \langle x, A y \rangle| \le \operatorname{re} \langle x, K x \rangle + \operatorname{re} \langle y, K y \rangle`
+({forward}`LinearMap.two_mul_abs_re_inner_le_of_isPositive_add_of_isPositive_sub`).
 
-A positive endomorphism with trace zero is zero (`LinearMap.IsPositive.trace_eq_zero_iff`), so
-endomorphisms `S ≤ T` with the same trace are equal (`LinearMap.eq_of_le_of_trace_eq`); in
-particular symmetric endomorphisms `S ≤ T` with the same eigenvalues are equal
-(`LinearMap.IsSymmetric.eq_of_re_inner_le_of_eigenvalues_eq`).
+A positive endomorphism with trace zero is zero ({forward}`LinearMap.IsPositive.trace_eq_zero_iff`),
+so endomorphisms $`S \le T` with the same trace are equal
+({forward}`LinearMap.eq_of_le_of_trace_eq`); in particular symmetric endomorphisms $`S \le T` with
+the same eigenvalues are equal
+({forward}`LinearMap.IsSymmetric.eq_of_re_inner_le_of_eigenvalues_eq`).
 
-An operator `D` between real or complex Hilbert spaces satisfies `D D† ≤ 1` in the Loewner
-order exactly when it is a contraction (`ContinuousLinearMap.self_comp_adjoint_le_one_iff`), so
-the defect operator `1 - D D†` of a contraction is positive.
+An operator $`D` between real or complex Hilbert spaces satisfies $`D D^\dagger \le 1` in the
+Loewner order exactly when it is a contraction
+({forward}`ContinuousLinearMap.self_comp_adjoint_le_one_iff`), so the defect operator
+$`1 - D D^\dagger` of a contraction is positive.
 
 Scaling a nonzero positive bounded operator preserves positivity iff the scalar is nonnegative
-(`ContinuousLinearMap.IsPositive.isPositive_smul_iff`, `ContinuousLinearMap.smul_one_nonneg_iff`),
-and left multiplication `a ↦ T * a` preserves the positive cone iff `T` is a nonnegative scalar
-multiple of `1` (`ContinuousLinearMap.forall_nonneg_mul_nonneg_iff`).
+({forward}`ContinuousLinearMap.IsPositive.isPositive_smul_iff`,
+{forward}`ContinuousLinearMap.smul_one_nonneg_iff`), and left multiplication $`a \mapsto T \cdot a`
+preserves the positive cone iff $`T` is a nonnegative scalar multiple of $`1`
+({forward}`ContinuousLinearMap.forall_nonneg_mul_nonneg_iff`).
 
-If `0 ≤ D ≤ C` in the Loewner order then `‖D x‖² ≤ ‖C‖ re ⟪D x, x⟫`
-(`ContinuousLinearMap.norm_apply_sq_le_of_nonneg_of_le`), obtained without square roots by
-expanding `re ⟪D (c x - D x), c x - D x⟫ ≥ 0` with `c = ‖C‖`. Hence the operator norm is monotone
-on positive operators (`ContinuousLinearMap.norm_le_norm_of_nonneg_of_le`), for real as well as
-complex scalars. Conjugating a positive operator by a symmetric one keeps it positive
-(`ContinuousLinearMap.IsPositive.conj_of_isSymmetric`), with no completeness assumption. Powers
-of a positive operator are positive (`ContinuousLinearMap.IsPositive.pow`), and the powers of a
-positive contraction `0 ≤ T ≤ 1` decrease (`ContinuousLinearMap.pow_le_pow_of_le_one`), because
-`T - T²` is the positive sum `(1 - T) T (1 - T) + T (1 - T) T`. These inequalities drive Vigier's
-monotone convergence theorem.
+If $`0 \le D \le C` in the Loewner order then
+$`\|D x\|^2 \le \|C\| \operatorname{re} \langle D x, x \rangle`
+({forward}`ContinuousLinearMap.norm_apply_sq_le_of_nonneg_of_le`), obtained without square roots by
+expanding $`\operatorname{re} \langle D(c x - D x), c x - D x \rangle \ge 0` with $`c = \|C\|`.
+Hence the operator norm is monotone on positive operators
+({forward}`ContinuousLinearMap.norm_le_norm_of_nonneg_of_le`), for real as well as complex scalars.
+Conjugating a positive operator by a symmetric one keeps it positive
+({forward}`ContinuousLinearMap.IsPositive.conj_of_isSymmetric`), with no completeness assumption.
+Powers of a positive operator are positive ({forward}`ContinuousLinearMap.IsPositive.pow`), and the
+powers of a positive contraction $`0 \le T \le 1` decrease
+({forward}`ContinuousLinearMap.pow_le_pow_of_le_one`), because $`T - T^2` is the positive sum
+$`(1 - T) T (1 - T) + T (1 - T) T`. These inequalities drive Vigier's monotone convergence theorem.
 
-Compressing a positive operator to `Kᗮ` keeps it positive
-(`ContinuousLinearMap.one_sub_starProjection_mul_mul_nonneg`). An operator `B ≤ 1` whose range
-lies in a closed subspace `K` satisfies
-`B ≤ K.starProjection` (`ContinuousLinearMap.le_starProjection_of_range_le`), and conjugation by
-an isometric isomorphism of Hilbert spaces is an order embedding
-(`LinearIsometryEquiv.conjStarAlgEquiv_le_conjStarAlgEquiv_iff`).
+Compressing a positive operator to $`K^\perp` keeps it positive
+({forward}`ContinuousLinearMap.one_sub_starProjection_mul_mul_nonneg`). An operator $`B \le 1` whose
+range lies in a closed subspace $`K` satisfies $`B \le P` with $`P` the
+{name}`Submodule.starProjection` of $`K`
+({forward}`ContinuousLinearMap.le_starProjection_of_range_le`), and conjugation by an isometric
+isomorphism of Hilbert spaces is an order embedding
+({forward}`LinearIsometryEquiv.conjStarAlgEquiv_le_conjStarAlgEquiv_iff`).
 
 A vector on which the quadratic form of a positive endomorphism vanishes lies in its kernel
-(`LinearMap.IsPositive.apply_eq_zero_of_inner_map_self_eq_zero`), so the quadratic form is
-strictly positive outside the kernel (`LinearMap.IsPositive.re_inner_pos_left_of_apply_ne_zero`).
-For a symmetric endomorphism
-`p` and a positive endomorphism `q`, the kernels of `p * q * p` and `q * p` agree
-(`LinearMap.IsSymmetric.ker_mul_mul_of_isPositive`). In finite dimension an
-endomorphism is strictly positive exactly when it is positive and injective
-(`LinearMap.isStrictlyPositive_toContinuousLinearMap_iff`).
+({forward}`LinearMap.IsPositive.apply_eq_zero_of_inner_map_self_eq_zero`), so the quadratic form is
+strictly positive outside the kernel
+({forward}`LinearMap.IsPositive.re_inner_pos_left_of_apply_ne_zero`). For a symmetric endomorphism
+$`p` and a positive endomorphism $`q`, the kernels of $`p \cdot q \cdot p` and $`q \cdot p` agree
+({forward}`LinearMap.IsSymmetric.ker_mul_mul_of_isPositive`). In finite dimension an endomorphism is
+strictly positive exactly when it is positive and injective
+({forward}`LinearMap.isStrictlyPositive_toContinuousLinearMap_iff`).
 -/
 
 public section
@@ -75,7 +85,9 @@ open scoped InnerProductSpace
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- For a positive endomorphism `A`, `2 re ⟪x, A y⟫ ≤ re ⟪x, A x⟫ + re ⟪y, A y⟫`. -/
+/-- For a positive endomorphism {lean}`A`,
+$`2 \operatorname{re} \langle x, A y \rangle \le \operatorname{re} \langle x, A x \rangle + \operatorname{re} \langle y, A y \rangle`.
+-/
 theorem IsPositive.two_mul_re_inner_le {A : E →ₗ[𝕜] E} (hA : A.IsPositive) (x y : E) :
     2 * RCLike.re ⟪x, A y⟫_𝕜 ≤ RCLike.re ⟪x, A x⟫_𝕜 + RCLike.re ⟪y, A y⟫_𝕜 := by
   have h := hA.re_inner_nonneg_right (x - y)
@@ -84,9 +96,10 @@ theorem IsPositive.two_mul_re_inner_le {A : E →ₗ[𝕜] E} (hA : A.IsPositive
   simp only [map_sub, inner_sub_left, inner_sub_right] at h
   linarith
 
-/-- If `K + A` and `K - A` are positive, the quadratic form of `K` controls the off-diagonal
-entries of `A`: `2 |re ⟪x, A y⟫| ≤ re ⟪x, K x⟫ + re ⟪y, K y⟫`. In the Loewner order of bounded
-operators, the hypothesis is `-K ≤ A ≤ K`. -/
+/-- If $`K + A` and $`K - A` are positive, the quadratic form of {lean}`K` controls the off-diagonal
+entries of {lean}`A`:
+$`2 |\operatorname{re} \langle x, A y \rangle| \le \operatorname{re} \langle x, K x \rangle + \operatorname{re} \langle y, K y \rangle`.
+In the Loewner order of bounded operators, the hypothesis is $`-K \le A \le K`. -/
 theorem two_mul_abs_re_inner_le_of_isPositive_add_of_isPositive_sub {A K : E →ₗ[𝕜] E}
     (h₁ : (K + A).IsPositive) (h₂ : (K - A).IsPositive) (x y : E) :
     2 * |RCLike.re ⟪x, A y⟫_𝕜| ≤ RCLike.re ⟪x, K x⟫_𝕜 + RCLike.re ⟪y, K y⟫_𝕜 := by
@@ -109,14 +122,14 @@ theorem IsPositive.trace_eq_zero_iff [FiniteDimensional 𝕜 E] {A : E →ₗ[�
   exact (hA.isSymmetric.eigenvectorBasis rfl).toBasis.ext fun i ↦ by
     simp [hA.isSymmetric.apply_eigenvectorBasis, hzero]
 
-/-- Two endomorphisms `S ≤ T` in the Loewner order of a finite-dimensional space with the same
-trace are equal: `T - S` is positive with trace zero. -/
+/-- Two endomorphisms $`S \le T` in the Loewner order of a finite-dimensional space with the same
+trace are equal: $`T - S` is positive with trace zero. -/
 theorem eq_of_le_of_trace_eq [FiniteDimensional 𝕜 E] {S T : E →ₗ[𝕜] E} (hST : S ≤ T)
     (htr : S.trace 𝕜 E = T.trace 𝕜 E) : S = T :=
   (sub_eq_zero.mp ((le_def.mp hST).trace_eq_zero_iff.mp (by rw [map_sub, htr, sub_self]))).symm
 
-/-- Two symmetric endomorphisms `S ≤ T` in the Loewner order of a finite-dimensional space with the
-same sorted eigenvalues are equal, since they have the same trace. -/
+/-- Two symmetric endomorphisms $`S \le T` in the Loewner order of a finite-dimensional space with
+the same sorted eigenvalues are equal, since they have the same trace. -/
 theorem IsSymmetric.eq_of_re_inner_le_of_eigenvalues_eq [FiniteDimensional 𝕜 E]
     {S T : E →ₗ[𝕜] E} (hS : S.IsSymmetric) (hT : T.IsSymmetric) {n : ℕ}
     (hn : Module.finrank 𝕜 E = n) (hST : ∀ x, RCLike.re ⟪S x, x⟫_𝕜 ≤ RCLike.re ⟪T x, x⟫_𝕜)
@@ -168,8 +181,8 @@ theorem isStrictlyPositive_toContinuousLinearMap_iff [FiniteDimensional 𝕜 E] 
     LinearMap.coe_toContinuousLinearMap, LinearMap.coe_toContinuousLinearMap']
   exact and_congr Iff.rfl ⟨fun h ↦ h.1, fun h ↦ ⟨h, LinearMap.injective_iff_surjective.mp h⟩⟩
 
-/-- For symmetric `p` and positive `q`, left multiplication by `p` leaves the kernel of
-`q * p` unchanged. -/
+/-- For symmetric {lean}`p` and positive {lean}`q`, left multiplication by {lean}`p` leaves the
+kernel of $`q \cdot p` unchanged. -/
 theorem IsSymmetric.ker_mul_mul_of_isPositive {p q : E →ₗ[𝕜] E}
     (hp : p.IsSymmetric) (hq : q.IsPositive) :
     (p * q * p).ker = (q * p).ker := by
@@ -186,28 +199,28 @@ open scoped InnerProductSpace InnerProduct ComplexOrder
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- Scaling a nonzero positive bounded operator by `α : 𝕜` preserves positivity if and only if
-`0 ≤ α`. -/
+/-- Scaling a nonzero positive bounded operator by $`\alpha : \mathbb{k}` preserves positivity if
+and only if $`0 \le \alpha`. -/
 theorem IsPositive.isPositive_smul_iff {T : E →L[𝕜] E} (hT : T.IsPositive) (hT' : T ≠ 0)
     {α : 𝕜} : (α • T).IsPositive ↔ 0 ≤ α :=
   (isPositive_toLinearMap_iff _).symm.trans <|
     hT.toLinearMap.isPositive_smul_iff (ContinuousLinearMap.coe_injective.ne hT')
 
-/-- On a nontrivial inner product space, `c • 1` is nonnegative in the Loewner order if and only if
-`0 ≤ c`. -/
+/-- On a nontrivial inner product space, $`c \cdot 1` is nonnegative in the Loewner order if and
+only if $`0 \le c`. -/
 @[simp]
 theorem smul_one_nonneg_iff [Nontrivial E] {c : 𝕜} :
     0 ≤ c • (1 : E →L[𝕜] E) ↔ 0 ≤ c := by
   simpa only [nonneg_iff_isPositive] using
     isPositive_one.isPositive_smul_iff (E := E) (𝕜 := 𝕜) one_ne_zero (α := c)
 
-/-- An operator bounded below by a nonnegative real multiple of `1` is positive. -/
+/-- An operator bounded below by a nonnegative real multiple of $`1` is positive. -/
 theorem IsPositive.of_smul_one_le {c : ℝ} (hc : 0 ≤ c) {T : E →L[𝕜] E}
     (hT : (c : 𝕜) • (1 : E →L[𝕜] E) ≤ T) : T.IsPositive :=
   nonneg_iff_isPositive.mp <|
     (smul_nonneg (RCLike.ofReal_nonneg.mpr hc) (nonneg_iff_isPositive.mpr isPositive_one)).trans hT
 
-/-- If `T ≤ b • 1` with `b ≤ 1`, then `1 - T` is positive. -/
+/-- If $`T \le b \cdot 1` with $`b \le 1`, then $`1 - T` is positive. -/
 theorem IsPositive.one_sub_of_le_smul_one {b : ℝ} (hb : b ≤ 1) {T : E →L[𝕜] E}
     (hT : T ≤ (b : 𝕜) • (1 : E →L[𝕜] E)) : (1 - T).IsPositive := by
   have h1 : (0 : E →L[𝕜] E) ≤ 1 := nonneg_iff_isPositive.mpr isPositive_one
@@ -216,24 +229,24 @@ theorem IsPositive.one_sub_of_le_smul_one {b : ℝ} (hb : b ≤ 1) {T : E →L[�
     simpa only [RCLike.ofReal_one] using (RCLike.ofReal_le_ofReal (K := 𝕜)).mpr hb
   simpa only [one_smul] using smul_le_smul_of_nonneg_right hb' h1
 
-/-- A Loewner lower bound `c • 1 ≤ T` gives the quadratic-form lower bound
-`c ‖v‖² ≤ Re ⟪T v, v⟫`. -/
+/-- A Loewner lower bound $`c \cdot 1 \le T` gives the quadratic-form lower bound
+$`c \|v\|^2 \le \operatorname{Re} \langle T v, v \rangle`. -/
 theorem mul_norm_sq_le_re_inner_of_smul_one_le {c : ℝ} {T : E →L[𝕜] E}
     (hT : (c : 𝕜) • (1 : E →L[𝕜] E) ≤ T) (v : E) :
     c * ‖v‖ ^ 2 ≤ RCLike.re ⟪T v, v⟫_𝕜 := by
   simpa [inner_sub_left, inner_smul_left, inner_self_eq_norm_sq_to_K] using
     (le_def.mp hT).re_inner_nonneg_left v
 
-/-- A Loewner upper bound `T ≤ c • 1` gives the quadratic-form upper bound
-`Re ⟪T v, v⟫ ≤ c ‖v‖²`. -/
+/-- A Loewner upper bound $`T \le c \cdot 1` gives the quadratic-form upper bound
+$`\operatorname{Re} \langle T v, v \rangle \le c \|v\|^2`. -/
 theorem re_inner_le_mul_norm_sq_of_le_smul_one {c : ℝ} {T : E →L[𝕜] E}
     (hT : T ≤ (c : 𝕜) • (1 : E →L[𝕜] E)) (v : E) :
     RCLike.re ⟪T v, v⟫_𝕜 ≤ c * ‖v‖ ^ 2 := by
   simpa [inner_sub_left, inner_smul_left, inner_self_eq_norm_sq_to_K] using
     (le_def.mp hT).re_inner_nonneg_left v
 
-/-- Left multiplication `a ↦ T * a` on `E →L[𝕜] E` preserves the Loewner positive cone if and only
-if `T = c • 1` for some nonnegative scalar `c : 𝕜`. -/
+/-- Left multiplication $`a \mapsto T \cdot a` on {lean}`E →L[𝕜] E` preserves the Loewner positive
+cone if and only if $`T = c \cdot 1` for some nonnegative scalar $`c : \mathbb{k}`. -/
 theorem forall_nonneg_mul_nonneg_iff {T : E →L[𝕜] E} :
     (∀ a : E →L[𝕜] E, 0 ≤ a → 0 ≤ T * a) ↔ ∃ c : 𝕜, 0 ≤ c ∧ T = c • 1 := by
   refine ⟨fun h => ?_, ?_⟩
@@ -268,8 +281,8 @@ theorem forall_nonneg_mul_nonneg_iff {T : E →L[𝕜] E} :
     rw [smul_mul_assoc, one_mul]
     exact smul_nonneg hc ha
 
-/-- A positive operator dominated by `C` in the Loewner order satisfies
-`‖D x‖² ≤ ‖C‖ re ⟪D x, x⟫`. -/
+/-- A positive operator dominated by {lean}`C` in the Loewner order satisfies
+$`\|D x\|^2 \le \|C\| \operatorname{re} \langle D x, x \rangle`. -/
 theorem norm_apply_sq_le_of_nonneg_of_le {D C : E →L[𝕜] E} (hD : 0 ≤ D) (hDC : D ≤ C)
     (x : E) : ‖D x‖ ^ 2 ≤ ‖C‖ * RCLike.re ⟪D x, x⟫_𝕜 := by
   have hpos := nonneg_iff_isPositive.mp hD
@@ -304,15 +317,15 @@ theorem norm_le_norm_of_nonneg_of_le {D C : E →L[𝕜] E} (hD : 0 ≤ D) (hDC 
     refine le_of_mul_le_mul_left ?_ h0
     nlinarith [norm_nonneg C]
 
-/-- Rewrites `T ^ k * T * T ^ k` as a single power. -/
+/-- Rewrites $`T^k \cdot T \cdot T^k` as a single power. -/
 private theorem pow_mul_mul_pow (T : E →L[𝕜] E) (k : ℕ) :
     T ^ k * T * T ^ k = T ^ (2 * k + 1) := by
   rw [← pow_succ, ← pow_add]
   congr 1
   ring
 
-/-- Conjugating a positive operator by a symmetric one gives a positive operator. Unlike
-Mathlib's `ContinuousLinearMap.IsPositive.conj_adjoint`, this needs no completeness of `E`. -/
+/-- Conjugating a positive operator by a symmetric one gives a positive operator. Unlike Mathlib's
+{name}`ContinuousLinearMap.IsPositive.conj_adjoint`, this needs no completeness of {lean}`E`. -/
 @[aesop safe apply]
 theorem IsPositive.conj_of_isSymmetric {S A : E →L[𝕜] E} (hA : A.IsPositive)
     (hS : (S : E →ₗ[𝕜] E).IsSymmetric) : (S * A * S).IsPositive := by
@@ -363,13 +376,13 @@ theorem IsPositive.pow {T : E →L[𝕜] E} (hT : T.IsPositive) (n : ℕ) : (T ^
   · rw [← pow_mul_mul_pow]
     exact hT.conj_of_isSymmetric (isSymmetric_pow hT k)
 
-/-- The powers of a positive contraction `0 ≤ T ≤ 1` decrease in the Loewner order. -/
+/-- The powers of a positive contraction $`0 \le T \le 1` decrease in the Loewner order. -/
 theorem pow_le_pow_of_le_one {T : E →L[𝕜] E} (h0 : 0 ≤ T) (h1 : T ≤ 1) {m n : ℕ}
     (hmn : m ≤ n) : T ^ n ≤ T ^ m :=
   antitone_nat_of_succ_le (pow_succ_le_pow h0 h1) hmn
 
-/-- Compressing a positive operator to the orthogonal complement of a subspace `K` keeps it
-positive: `0 ≤ (1 - P) R (1 - P)` for `P = K.starProjection`. -/
+/-- Compressing a positive operator to the orthogonal complement of a subspace {lean}`K` keeps it
+positive: $`0 \le (1 - P) R (1 - P)` for $`P =` {lean}`K.starProjection`. -/
 theorem one_sub_starProjection_mul_mul_nonneg (K : Submodule 𝕜 E) [K.HasOrthogonalProjection]
     {R : E →L[𝕜] E} (hR0 : 0 ≤ R) :
     0 ≤ (1 - K.starProjection) * R * (1 - K.starProjection) := by
@@ -379,8 +392,8 @@ theorem one_sub_starProjection_mul_mul_nonneg (K : Submodule 𝕜 E) [K.HasOrtho
 
 variable [CompleteSpace E]
 
-/-- On a complete space, `α • 1 + T` is invertible for every positive operator `T` and
-real `α > 0`, since its quadratic form is bounded below by `α ‖x‖²`. -/
+/-- On a complete space, $`\alpha \cdot 1 + T` is invertible for every positive operator {lean}`T`
+and real $`\alpha > 0`, since its quadratic form is bounded below by $`\alpha \|x\|^2`. -/
 theorem IsPositive.isUnit_smul_one_add {T : E →L[𝕜] E} (hT : T.IsPositive) {α : ℝ}
     (hα : 0 < α) : IsUnit ((α : 𝕜) • 1 + T) := by
   refine isUnit_of_forall_le_norm_inner_map _ (c := ⟨α, hα.le⟩) hα fun x => ?_
@@ -391,13 +404,13 @@ theorem IsPositive.isUnit_smul_one_add {T : E →L[𝕜] E} (hT : T.IsPositive) 
         linarith [hT.re_inner_nonneg_left x]
     _ ≤ ‖⟪((α : 𝕜) • 1 + T) x, x⟫_𝕜‖ := RCLike.re_le_norm _
 
-/-- On a complete space, `1 + T` is invertible for every positive operator `T`. For instance
-`1 + X†X` is invertible, by `ContinuousLinearMap.isPositive_adjoint_comp_self`. -/
+/-- On a complete space, $`1 + T` is invertible for every positive operator {lean}`T`. For instance
+$`1 + X^\dagger X` is invertible, by {name}`ContinuousLinearMap.isPositive_adjoint_comp_self`. -/
 theorem IsPositive.isUnit_one_add {T : E →L[𝕜] E} (hT : T.IsPositive) : IsUnit (1 + T) := by
   simpa using hT.isUnit_smul_one_add zero_lt_one
 
-/-- An operator `B ≤ 1` whose range lies in a closed subspace `K` is dominated by the orthogonal
-projection onto `K`. -/
+/-- An operator $`B \le 1` whose range lies in a closed subspace {lean}`K` is dominated by the
+orthogonal projection onto {lean}`K`. -/
 theorem le_starProjection_of_range_le {B : E →L[𝕜] E} (hB1 : B ≤ 1) (K : Submodule 𝕜 E)
     [K.HasOrthogonalProjection] (hBK : LinearMap.range (B : E →ₗ[𝕜] E) ≤ K) :
     B ≤ K.starProjection := by
@@ -417,9 +430,9 @@ theorem le_starProjection_of_range_le {B : E →L[𝕜] E} (hB1 : B ≤ 1) (K : 
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
 
-/-- An operator `D` composed with its adjoint is bounded above by the identity in the Loewner
-order exactly when `D` is a contraction, `‖D‖ ≤ 1`; that is, the defect operator `1 - D D†` is
-positive exactly for contractions. -/
+/-- An operator {lean}`D` composed with its adjoint is bounded above by the identity in the Loewner
+order exactly when {lean}`D` is a contraction, $`\|D\| \le 1`; that is, the defect operator
+$`1 - D D^\dagger` is positive exactly for contractions. -/
 theorem self_comp_adjoint_le_one_iff (D : F →L[𝕜] E) : D ∘L D.adjoint ≤ 1 ↔ ‖D‖ ≤ 1 := by
   have hsa : IsSelfAdjoint (1 - D ∘L D.adjoint) :=
     (IsSelfAdjoint.one _).sub (isPositive_self_comp_adjoint D).isSelfAdjoint
@@ -440,9 +453,10 @@ variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSp
   [CompleteSpace E] [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
 
 /-- Conjugation by a linear isometric equivalence of Hilbert spaces is an order embedding for the
-Loewner order. Over `ℂ` or `ℝ` this is an instance of `map_le_map_iff`, since the operators then
-form a `StarOrderedRing`; for a general `RCLike` field no such instance is synthesized (it needs an
-`Algebra ℝ (E →L[𝕜] E)` structure), and this statement covers that case. -/
+Loewner order. Over $`\mathbb{C}` or $`\mathbb{R}` this is an instance of {name}`map_le_map_iff`,
+since the operators then form a {name}`StarOrderedRing`; for a general {name}`RCLike` field no such
+instance is synthesized (it needs an {lean}`Algebra ℝ (E →L[𝕜] E)` structure), and this statement
+covers that case. -/
 @[simp]
 theorem conjStarAlgEquiv_le_conjStarAlgEquiv_iff (e : E ≃ₗᵢ[𝕜] F) {A B : E →L[𝕜] E} :
     e.conjStarAlgEquiv A ≤ e.conjStarAlgEquiv B ↔ A ≤ B := by

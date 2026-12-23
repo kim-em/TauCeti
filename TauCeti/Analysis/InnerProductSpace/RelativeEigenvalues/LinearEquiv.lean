@@ -6,15 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.InnerProductSpace.RelativeEigenvalues.Sorted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative eigenvalues under a linear change of variables
 
-Relative eigenvalues do not depend on coordinates: for a linear equivalence `B` of `E`, the
-forms `h(B ·, B ·)` and `a(B ·, B ·)` have the same eigenvalue vectors as `h` and `a`
-(`TauCeti.isRelEigenvalueVector_comp_linearEquiv_iff`), hence the same sorted eigenvalue vector
-(`TauCeti.relEigenvalueVector_comp_linearEquiv`). An `h`-orthonormal family diagonalizing `a` is
-carried to one for the pulled-back forms by `B⁻¹`.
+Relative eigenvalues do not depend on coordinates: for a linear equivalence $`B` of $`E`, the forms
+$`h(B \cdot, B \cdot)` and $`a(B \cdot, B \cdot)` have the same eigenvalue vectors as $`h` and $`a`
+({forward}`TauCeti.isRelEigenvalueVector_comp_linearEquiv_iff`), hence the same sorted eigenvalue
+vector ({forward}`TauCeti.relEigenvalueVector_comp_linearEquiv`). An $`h`-orthonormal family
+diagonalizing $`a` is carried to one for the pulled-back forms by $`B^{-1}`.
 -/
 
 public section
@@ -25,7 +28,7 @@ namespace TauCeti
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [AddCommGroup E] [Module 𝕜 E]
 
-/-- **Eigenvalue vectors are invariant under a linear change of variables.** -/
+/-- *Eigenvalue vectors are invariant under a linear change of variables.* -/
 theorem isRelEigenvalueVector_comp_linearEquiv_iff (B : E ≃ₗ[𝕜] E) {h a : E → E → 𝕜}
     {μ : Fin (finrank 𝕜 E) → ℝ} :
     IsRelEigenvalueVector (fun u v ↦ h (B u) (B v)) (fun u v ↦ a (B u) (B v)) μ ↔
@@ -35,8 +38,8 @@ theorem isRelEigenvalueVector_comp_linearEquiv_iff (B : E ≃ₗ[𝕜] E) {h a :
   simpa only [LinearEquiv.apply_symm_apply] using hb
 
 open Classical in
-/-- **The sorted eigenvalue vector is invariant under a linear change of variables**:
-`λ_{h(B ·, B ·)}[a(B ·, B ·)] = λ_h[a]`. -/
+/-- *The sorted eigenvalue vector is invariant under a linear change of variables*:
+$`\lambda_{h(B \cdot, B \cdot)}[a(B \cdot, B \cdot)] = \lambda_h[a]`. -/
 theorem relEigenvalueVector_comp_linearEquiv (B : E ≃ₗ[𝕜] E) (h a : E → E → 𝕜) :
     relEigenvalueVector (fun u v ↦ h (B u) (B v)) (fun u v ↦ a (B u) (B v)) =
       relEigenvalueVector h a := by

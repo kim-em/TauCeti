@@ -9,11 +9,13 @@ public import TauCeti.Analysis.InnerProductSpace.Radial.Rescale
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Inv
 
+set_option doc.verso true
+
 /-!
 # Reflection of the radial coordinate
 
-Radial reflection sends a point of radius `r` on a ray to the point of radius `2L - r`
-on the same ray when `0 < r < 2L`. The derivative controls metric gluing across reflected
+Radial reflection sends a point of radius $`r` on a ray to the point of radius $`2L - r`
+on the same ray when $`0 < r < 2L`. The derivative controls metric gluing across reflected
 annular collars.
 
 ## References
@@ -30,25 +32,25 @@ namespace TauCeti
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- Multiply `x` by the signed scalar `(2L - ‖x‖) / ‖x‖`. On `0 < ‖x‖ < 2 * L`,
+/-- Multiply $`x` by the signed scalar $`(2L - \|x\|) / \|x\|`. On $`0 < \|x\| < 2 \cdot L`,
 the scalar is positive, so the reflection stays on the same ray. -/
 def radialReflect (L : ℝ) : V → V :=
   radialRescale (fun r : ℝ ↦ (2 * L - r) / r)
 
 /-- The signed scalar formula for radial reflection; it preserves the ray when
-`0 < ‖x‖ < 2 * L`. -/
+$`0 < \|x\| < 2 \cdot L`. -/
 theorem radialReflect_apply (L : ℝ) (x : V) :
     radialReflect L x = ((2 * L - ‖x‖) / ‖x‖) • x :=
   radialRescale_apply _ x
 
-/-- The reflected point has radius `2L - ‖x‖` on the positive radial interval. -/
+/-- The reflected point has radius $`2L - \|x\|` on the positive radial interval. -/
 theorem norm_radialReflect (L : ℝ) {x : V} (hx : 0 < ‖x‖)
     (h : ‖x‖ ≤ 2 * L) : ‖radialReflect L x‖ = 2 * L - ‖x‖ := by
   rw [radialReflect, norm_radialRescale]
   exact (congrArg (· * ‖x‖) (abs_of_nonneg (div_nonneg (sub_nonneg.mpr h) hx.le))).trans
     (div_mul_cancel₀ _ hx.ne')
 
-/-- Radial reflection is involutive between the radii zero and `2L`. -/
+/-- Radial reflection is involutive between the radii zero and $`2L`. -/
 @[simp]
 theorem radialReflect_radialReflect (L : ℝ) {x : V} (hx : 0 < ‖x‖)
     (h : ‖x‖ < 2 * L) : radialReflect L (radialReflect L x) = x := by

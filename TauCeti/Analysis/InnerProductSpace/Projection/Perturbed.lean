@@ -6,27 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projections of a perturbed point
 
-For a subspace `K` of a real inner product space with orthogonal projection `P`, and points
-`f`, `ε`, the residual and the error of the projection of the perturbed point `f + ε` split
-into the corresponding quantities for `f` and terms in `ε` alone. If two points are almost
-orthogonal and each lies near `K`, the length of the projection of their sum is bounded below by
-a multiple of the sum of their lengths.
+For a subspace $`K` of a real inner product space with orthogonal projection $`P`, and points $`f`,
+$`\varepsilon`, the residual and the error of the projection of the perturbed point
+$`f + \varepsilon` split into the corresponding quantities for $`f` and terms in $`\varepsilon`
+alone. If two points are almost orthogonal and each lies near $`K`, the length of the projection of
+their sum is bounded below by a multiple of the sum of their lengths.
 
 ## Main results
 
-* `Submodule.norm_sub_starProjection_add_sq`: the residual expansion
-  `‖(f + ε) - P (f + ε)‖² = ‖f - P f‖² + 2 ⟪f - P f, ε⟫ + ‖ε‖² - ‖P ε‖²`.
-* `Submodule.norm_starProjection_add_sub_sq`: the risk expansion
-  `‖P (f + ε) - f‖² = ‖f - P f‖² + ‖P ε‖²`.
-* `Submodule.mul_add_le_two_mul_norm_starProjection_add`: a lower bound for the projection of a
-  sum of two almost orthogonal points, each close to `K`.
+* {forward}`Submodule.norm_sub_starProjection_add_sq`: the residual expansion
+  $`\|(f + \varepsilon) - P(f + \varepsilon)\|^2 = \|f - P(f)\|^2 + 2 \langle f - P(f), \varepsilon \rangle + \|\varepsilon\|^2 - \|P(\varepsilon)\|^2`.
+* {forward}`Submodule.norm_starProjection_add_sub_sq`: the risk expansion
+  $`\|P(f + \varepsilon) - f\|^2 = \|f - P(f)\|^2 + \|P(\varepsilon)\|^2`.
+* {forward}`Submodule.mul_add_le_two_mul_norm_starProjection_add`: a lower bound for the projection
+  of a sum of two almost orthogonal points, each close to $`K`.
 
-Both expansions are adapted from B. Braams, `lean-CKSD` (https://github.com/bjbraams/lean-CKSD),
-`CKSD/Nonparametric/GaussianProjection.lean`.
+Both expansions are adapted from B. Braams, lean-CKSD (https://github.com/bjbraams/lean-CKSD),
+file GaussianProjection.lean in its CKSD/Nonparametric directory.
 -/
 
 public section
@@ -39,7 +42,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (K : Submo
   [K.HasOrthogonalProjection]
 
 /-- Residual expansion for a perturbed point:
-`‖(f + ε) - P (f + ε)‖² = ‖f - P f‖² + 2 ⟪f - P f, ε⟫ + ‖ε‖² - ‖P ε‖²`. -/
+$`\|(f + \varepsilon) - P(f + \varepsilon)\|^2 = \|f - P(f)\|^2 + 2 \langle f - P(f), \varepsilon \rangle + \|\varepsilon\|^2 - \|P(\varepsilon)\|^2`.
+-/
 theorem norm_sub_starProjection_add_sq (f ε : E) :
     ‖(f + ε) - K.starProjection (f + ε)‖ ^ 2 =
       ‖f - K.starProjection f‖ ^ 2 + 2 * ⟪f - K.starProjection f, ε⟫ + ‖ε‖ ^ 2 -
@@ -54,7 +58,8 @@ theorem norm_sub_starProjection_add_sq (f ε : E) :
   rw [h1, norm_add_sq_real, inner_sub_right, h2, sub_zero]
   linarith
 
-/-- Risk expansion for a perturbed point: `‖P (f + ε) - f‖² = ‖f - P f‖² + ‖P ε‖²`. -/
+/-- Risk expansion for a perturbed point:
+$`\|P(f + \varepsilon) - f\|^2 = \|f - P(f)\|^2 + \|P(\varepsilon)\|^2`. -/
 theorem norm_starProjection_add_sub_sq (f ε : E) :
     ‖K.starProjection (f + ε) - f‖ ^ 2 =
       ‖f - K.starProjection f‖ ^ 2 + ‖K.starProjection ε‖ ^ 2 := by
@@ -65,9 +70,9 @@ theorem norm_starProjection_add_sub_sq (f ε : E) :
     exact starProjection_inner_eq_zero f _ (K.starProjection_apply_mem ε)
   rw [h1, norm_sub_sq_real, h2]; ring
 
-/-- The real inequality behind `Submodule.mul_add_le_two_mul_norm_starProjection_add`: if
-`a ≤ v₁ + η a`, `b ≤ v₂ + η b`, `v₁² + v₂² - 2 ζ a b ≤ N²` and `N ≤ P + θ (a + b)`, then
-`(1 - (2η + ζ) - 2θ) (a + b) ≤ 2P`. -/
+/-- The real inequality behind {forward}`Submodule.mul_add_le_two_mul_norm_starProjection_add`: if
+$`a \le v_1 + \eta a`, $`b \le v_2 + \eta b`, $`v_1^2 + v_2^2 - 2 \zeta a b \le N^2` and
+$`N \le P + \theta (a + b)`, then $`(1 - (2\eta + \zeta) - 2\theta) (a + b) \le 2P`. -/
 private theorem mul_add_le_two_mul_of_le {a b v₁ v₂ N P η ζ θ : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
     (hv₁ : 0 ≤ v₁) (hv₂ : 0 ≤ v₂) (hN : 0 ≤ N) (hη : 0 ≤ η) (hζ : 0 ≤ ζ)
     (h₁ : a ≤ v₁ + η * a) (h₂ : b ≤ v₂ + η * b) (hN2 : v₁ ^ 2 + v₂ ^ 2 - 2 * (ζ * a * b) ≤ N ^ 2)
@@ -92,9 +97,11 @@ private theorem mul_add_le_two_mul_of_le {a b v₁ v₂ N P η ζ θ : ℝ} (ha 
         sq_nonneg N]
   linarith
 
-/-- **The projection of a sum of almost orthogonal vectors near `K`.** Let `u₁` and `u₂` satisfy
-`a ≤ ‖u₁‖ + η a`, `b ≤ ‖u₂‖ + η b` and `|⟪u₁, u₂⟫| ≤ ζ a b`, and lie within `θ a` and `θ b` of `K`.
-Then the projection of their sum satisfies `(1 - (2η + ζ) - 2θ) (a + b) ≤ 2 ‖P (u₁ + u₂)‖`. -/
+/-- *The projection of a sum of almost orthogonal vectors near {lean}`K`.* Let {lean}`u₁` and
+{lean}`u₂` satisfy $`a \le \|u_1\| + \eta a`, $`b \le \|u_2\| + \eta b` and
+{lean}`|⟪u₁, u₂⟫| ≤ ζ * a * b`, and lie within $`\theta a` and $`\theta b` of {lean}`K`. Then the
+projection of their sum satisfies
+$`(1 - (2\eta + \zeta) - 2\theta) (a + b) \le 2 \|P (u_1 + u_2)\|`. -/
 theorem mul_add_le_two_mul_norm_starProjection_add {u₁ u₂ : E} {a b η ζ θ : ℝ} (ha₀ : 0 ≤ a)
     (hb₀ : 0 ≤ b) (hη : 0 ≤ η) (hζ : 0 ≤ ζ) (ha : a ≤ ‖u₁‖ + η * a) (hb : b ≤ ‖u₂‖ + η * b)
     (hinner : |⟪u₁, u₂⟫| ≤ ζ * a * b) (h₁ : ‖u₁ - K.starProjection u₁‖ ≤ θ * a)

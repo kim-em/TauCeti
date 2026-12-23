@@ -8,21 +8,30 @@ module
 public import TauCeti.Analysis.InnerProductSpace.ProjValMeasure.Basic
 public import TauCeti.Analysis.InnerProductSpace.PolarizedMeasure
 import TauCeti.MeasureTheory.VectorMeasure.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polarized complex measures of a projection-valued measure
 
-A normalized projection-valued measure `P` carries a finite diagonal positive measure
-`P.diag ξ` for every vector `ξ`. Complex polarization produces a genuine complex vector measure
-`P.polarizedComplexMeasure ψ ξ` whose value on a measurable set `B` is
-`⟪ψ, P.proj B hB ξ⟫_ℂ`, the four-term polarization of the diagonal measures
-(`inner_proj_eq_polarization`). Its dependence on `ψ` is conjugate-linear and on `ξ` linear,
-swapping the two vectors conjugates the values (`mapRangeL_conjCLE_polarizedComplexMeasure`), and
-applying `P.proj B hB` in either vector argument restricts the measure to `B`
-(`polarizedComplexMeasure_proj_left`, `polarizedComplexMeasure_proj_right`). On the diagonal,
-`P.polarizedComplexMeasure ξ ξ` is `P.diag ξ` with the constant complex density `1`.
+A normalized projection-valued measure $`P` carries a finite diagonal positive measure
+$`\operatorname{diag}_P(\xi)` for every vector $`\xi`. Complex polarization produces a
+genuine complex vector measure
+$`\operatorname{polarizedComplexMeasure}_P(\psi, \xi)` whose value on a measurable set $`B` is
+$`\langle \psi, \operatorname{proj}_P(B, hB)(\xi) \rangle_{\mathbb{C}}`, the four-term polarization
+of the diagonal measures
+({forward (full := TauCeti.ProjValMeasure.inner_proj_eq_polarization)}`inner_proj_eq_polarization`).
+Its dependence on $`\psi` is conjugate-linear and on $`\xi` linear, swapping the two vectors
+conjugates the values
+({forward (full := TauCeti.ProjValMeasure.mapRangeL_conjCLE_polarizedComplexMeasure)}`mapRangeL_conjCLE_polarizedComplexMeasure`),
+and applying $`\operatorname{proj}_P(B, hB)` in either vector argument restricts the measure to $`B`
+({forward (full := TauCeti.ProjValMeasure.polarizedComplexMeasure_proj_left)}`polarizedComplexMeasure_proj_left`,
+{forward (full := TauCeti.ProjValMeasure.polarizedComplexMeasure_proj_right)}`polarizedComplexMeasure_proj_right`).
+On the diagonal, $`\operatorname{polarizedComplexMeasure}_P(\xi, \xi)` is the diagonal measure
+$`\operatorname{diag}_P(\xi)` with the constant complex density $`1`.
 
-The construction is the polarization `TauCeti.polarizedMeasure` of the family of diagonal
+The construction is the polarization {name}`TauCeti.polarizedMeasure` of the family of diagonal
 measures: countable additivity comes from the existing diagonal measures, not a second PVM
 construction.
 
@@ -31,10 +40,11 @@ construction.
 Adapted from the four-term polarization formula in the maintained Kitware DKPS formalization
 (AIQ-Kitware, Apache-2.0):
 https://github.com/AIQ-Kitware/aiq-dkps-formalization
-(`ForTauCeti/Analysis/InnerProductSpace/BorelCalculus/Polarization.lean`).
+(the file ForTauCeti/Analysis/InnerProductSpace/BorelCalculus/Polarization.lean).
 
-The underlying `ProjValMeasure` diagonal measures were originally adapted from Adam Bornemann's
-Spectra (Apache-2.0); see `ProjValMeasure/Basic.lean` for the retained notices.
+The underlying {forward_lean (ns := TauCeti.ProjValMeasure)}`ProjValMeasure` diagonal measures were
+originally adapted from Adam Bornemann's Spectra (Apache-2.0); see
+{module}`TauCeti.Analysis.InnerProductSpace.ProjValMeasure.Basic` for the retained notices.
 -/
 
 public section
@@ -49,7 +59,7 @@ variable {X H : Type*} [MeasurableSpace X]
   [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
 /-- The polarized complex measure associated to a pair of vectors: the polarization
-`TauCeti.polarizedMeasure` of the diagonal measures of `P`. -/
+{name}`TauCeti.polarizedMeasure` of the diagonal measures of {lean}`P`. -/
 noncomputable def polarizedComplexMeasure (P : ProjValMeasure X H) (ψ ξ : H) :
     ComplexMeasure X :=
   polarizedMeasure P.diag ψ ξ
@@ -80,8 +90,8 @@ theorem polarizedComplexMeasure_diag (P : ProjValMeasure X H) (ξ : H)
     P.polarizedComplexMeasure ξ ξ B = (((P.diag ξ) B).toReal : ℂ) := by
   rw [P.polarizedComplexMeasure_apply ξ ξ B hB, P.inner_proj B hB ξ]
 
-/-- On the diagonal, the polarized measure is the diagonal measure `P.diag ξ` regarded as a
-complex measure, that is, with the constant complex density `1`. -/
+/-- On the diagonal, the polarized measure is the diagonal measure {lean}`P.diag ξ` regarded as a
+complex measure, that is, with the constant complex density $`1`. -/
 theorem polarizedComplexMeasure_self_eq_withDensityᵥ (P : ProjValMeasure X H) (ξ : H) :
     P.polarizedComplexMeasure ξ ξ = (P.diag ξ).withDensityᵥ fun _ => (1 : ℂ) := by
   ext B hB
@@ -155,7 +165,7 @@ theorem mapRangeL_conjCLE_polarizedComplexMeasure (P : ProjValMeasure X H) (ψ �
     inner_conj_symm, ← ContinuousLinearMap.adjoint_inner_right,
     (P.isSelfAdjoint_proj B hB).adjoint_eq]
 
-/-- Applying `P(B)` in the linear argument restricts the polarized complex measure to `B`. -/
+/-- Applying $`P(B)` in the linear argument restricts the polarized complex measure to {lean}`B`. -/
 @[simp]
 theorem polarizedComplexMeasure_proj_right (P : ProjValMeasure X H) (B : Set X)
     (hB : MeasurableSet B) (ψ ξ : H) :
@@ -165,8 +175,8 @@ theorem polarizedComplexMeasure_proj_right (P : ProjValMeasure X H) (B : Set X)
     ← mul_apply_eq_comp, P.proj_inter C B hC hB,
     P.polarizedComplexMeasure_apply _ _ (C ∩ B) (hC.inter hB)]
 
-/-- Applying `P(B)` in the conjugate-linear argument restricts the polarized complex measure to
-`B`. -/
+/-- Applying $`P(B)` in the conjugate-linear argument restricts the polarized complex measure to
+{lean}`B`. -/
 @[simp]
 theorem polarizedComplexMeasure_proj_left (P : ProjValMeasure X H) (B : Set X)
     (hB : MeasurableSet B) (ψ ξ : H) :

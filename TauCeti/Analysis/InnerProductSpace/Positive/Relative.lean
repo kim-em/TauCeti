@@ -7,17 +7,21 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positivity relative to a vector or a bijection
 
-A vector `b` closer to `a` than `a` is to the origin makes an acute angle with `a`:
-`0 < re ⟪a, b⟫` when `‖b - a‖ < ‖a‖` (`TauCeti.re_inner_pos_of_norm_sub_lt`). Correspondingly, a
-linear map `L : X → Y` with `0 < re ⟪A v, L v⟫` for every `v ≠ 0`, relative to a linear bijection
-`A` onto a finite-dimensional inner product space, is a bijection as well
-(`TauCeti.bijective_of_re_inner_pos`). The condition is convex in `L` and is preserved by unitary
-changes of the target and by averaging, which is how it is used to show that averages of maps
-close to an invariant bijection are bijections.
+A vector $`b` closer to $`a` than $`a` is to the origin makes an acute angle with $`a`:
+$`0 < \operatorname{re} \langle a, b \rangle` when $`\|b - a\| < \|a\|`
+({forward}`TauCeti.re_inner_pos_of_norm_sub_lt`). Correspondingly, a linear map $`L : X \to Y` with
+$`0 < \operatorname{re} \langle A(v), L(v) \rangle` for every $`v \ne 0`, relative to a linear
+bijection $`A` onto a finite-dimensional inner product space, is a bijection as well
+({forward}`TauCeti.bijective_of_re_inner_pos`). The condition is convex in $`L` and is preserved by
+unitary changes of the target and by averaging, which is how it is used to show that averages of
+maps close to an invariant bijection are bijections.
 -/
 
 public section
@@ -28,8 +32,8 @@ namespace TauCeti
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- **A vector closer to `a` than the origin makes an acute angle with `a`.** If
-`‖b - a‖ < ‖a‖`, then `0 < re ⟪a, b⟫`. -/
+/-- *A vector closer to {lean}`a` than the origin makes an acute angle with {lean}`a`.* If
+$`\|b - a\| < \|a\|`, then {lean}`0 < RCLike.re ⟪a, b⟫_𝕜`. -/
 theorem re_inner_pos_of_norm_sub_lt {E : Type*} [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
     {a b : E} (h : ‖b - a‖ < ‖a‖) : 0 < RCLike.re ⟪a, b⟫_𝕜 := by
   have hre : RCLike.re ⟪a, b⟫_𝕜 = ‖a‖ ^ 2 + RCLike.re ⟪a, b - a⟫_𝕜 := by
@@ -41,9 +45,9 @@ theorem re_inner_pos_of_norm_sub_lt {E : Type*} [NormedAddCommGroup E] [InnerPro
   rw [hre]
   nlinarith [norm_nonneg (b - a), mul_lt_mul_of_pos_left h ((norm_nonneg (b - a)).trans_lt h)]
 
-/-- **Maps positive relative to a bijection are bijective.** Let `A : X → Y` be a linear bijection
-onto a finite-dimensional inner product space. A linear map `L : X → Y` with
-`0 < re ⟪A v, L v⟫` for every `v ≠ 0` is a bijection. -/
+/-- *Maps positive relative to a bijection are bijective.* Let $`A : X \to Y` be a linear bijection
+onto a finite-dimensional inner product space. A linear map $`L : X \to Y` with
+$`0 < \operatorname{re} \langle A(v), L(v) \rangle` for every $`v \ne 0` is a bijection. -/
 theorem bijective_of_re_inner_pos {X Y : Type*} [AddCommGroup X] [Module 𝕜 X]
     [NormedAddCommGroup Y] [InnerProductSpace 𝕜 Y] [FiniteDimensional 𝕜 Y] {A L : X →ₗ[𝕜] Y}
     (hA : Function.Bijective A) (hL : ∀ v, v ≠ 0 → 0 < RCLike.re ⟪A v, L v⟫_𝕜) :

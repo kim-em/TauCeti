@@ -9,6 +9,8 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.InnerProductSpace.Symmetric
 public import TauCeti.LinearAlgebra.Matrix.Trace.Hermitian
 
+set_option doc.verso true
+
 /-!
 # Contraction of skew and symmetric operators
 

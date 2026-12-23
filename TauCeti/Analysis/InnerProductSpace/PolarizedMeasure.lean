@@ -9,38 +9,44 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.MeasureTheory.Measure.Complex
 public import Mathlib.MeasureTheory.VectorMeasure.Variation.Basic
 public import TauCeti.MeasureTheory.VectorMeasure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polarized complex measures of a family of measures
 
-Let `H` be a complex vector space and `μ : H → Measure X` a family of finite measures indexed by
-the vectors of `H`, such as the diagonal measures `B ↦ ⟪ξ, P(B) ξ⟫` of a projection-valued
-measure, of a representation of `C(K, ℂ)`, or of a spectral family. Complex polarization gives,
-for every pair of vectors, the complex measure
+Let $`H` be a complex vector space and $`\mu : H \to \operatorname{Measure}(X)` a family of finite
+measures indexed by the vectors of $`H`, such as the diagonal measures
+$`B \mapsto \langle \xi, P(B) \xi \rangle` of a projection-valued measure, of a representation of
+$`C(K, \mathbb{C})`, or of a spectral family. Complex polarization gives, for every pair of vectors,
+the complex measure
 
-`μ_(ψ,ξ) = ¼ (μ_(ξ+ψ) + i μ_(ξ+iψ) - μ_(ξ-ψ) - i μ_(ξ-iψ))`
+$`\mu_{\psi,\xi} = \tfrac{1}{4} (\mu_{\xi+\psi} + i \mu_{\xi+i\psi} - \mu_{\xi-\psi} - i \mu_{\xi-i\psi})`
 
-(`TauCeti.polarizedMeasure`), each `μ_v` regarded as a complex measure with constant density `1`.
-This file collects what holds for every such family:
+({forward}`TauCeti.polarizedMeasure`), each $`\mu_v` regarded as a complex measure with constant
+density $`1`. This file collects what holds for every such family:
 
-* the polarization formula for the values (`TauCeti.polarizedMeasure_apply`);
-* the variation of `μ_(ψ,ξ)` is dominated by the average of the four measures in the formula
-  (`TauCeti.variation_polarizedMeasure_le`);
-* if `μ_(c v) = μ_v` for `|c| = 1`, swapping the vectors conjugates the values
-  (`TauCeti.polarizedMeasure_swap_apply`);
-* if `H` is an inner product space and `μ_v` has total mass `‖v‖²`, the total variation is at most
-  `‖ψ‖² + ‖ξ‖²` (`TauCeti.variation_real_univ_polarizedMeasure_le_add`), and at most
-  `2 ‖ψ‖ ‖ξ‖` when moreover `μ_(ψ,ξ)` is sesquilinear in the scalars
-  (`TauCeti.variation_polarizedMeasure_univ_le`).
+* the polarization formula for the values ({forward}`TauCeti.polarizedMeasure_apply`);
+* the variation of $`\mu_{\psi,\xi}` is dominated by the average of the four measures in the formula
+  ({forward}`TauCeti.variation_polarizedMeasure_le`);
+* if $`\mu_{c v} = \mu_v` for $`|c| = 1`, swapping the vectors conjugates the values
+  ({forward}`TauCeti.polarizedMeasure_swap_apply`);
+* if $`H` is an inner product space and $`\mu_v` has total mass $`\|v\|^2`, the total variation is
+  at most $`\|\psi\|^2 + \|\xi\|^2`
+  ({forward}`TauCeti.variation_real_univ_polarizedMeasure_le_add`), and at most
+  $`2 \|\psi\| \|\xi\|` when moreover $`\mu_{\psi,\xi}` is sesquilinear in the scalars
+  ({forward}`TauCeti.variation_polarizedMeasure_univ_le`).
 
 ## Provenance
 
-The four-term formula was adapted, for `TauCeti.ProjValMeasure.polarizedComplexMeasure`, from the
-maintained Kitware DKPS formalization (AIQ-Kitware, Apache-2.0):
-https://github.com/AIQ-Kitware/aiq-dkps-formalization
-(`ForTauCeti/Analysis/InnerProductSpace/BorelCalculus/Polarization.lean`). The variation bounds
-and the conjugate symmetry were first proved for
-`TauCeti.StarAlgHom.representationPolarizedMeasure`.
+The four-term formula was adapted, for
+{name (scope := "TauCeti.Analysis.InnerProductSpace.ProjValMeasure.Polarization")}`TauCeti.ProjValMeasure.polarizedComplexMeasure`,
+from the maintained Kitware DKPS formalization (AIQ-Kitware, Apache-2.0):
+https://github.com/AIQ-Kitware/aiq-dkps-formalization (file
+ForTauCeti/Analysis/InnerProductSpace/BorelCalculus/Polarization.lean). The variation bounds and the
+conjugate symmetry were first proved for
+{name (scope := "TauCeti.Analysis.InnerProductSpace.ProjValMeasure.Representation.PolarizedMeasure")}`TauCeti.StarAlgHom.representationPolarizedMeasure`.
 -/
 
 public section
@@ -54,16 +60,17 @@ section Module
 
 variable {X H : Type*} [MeasurableSpace X] [AddCommGroup H] [Module ℂ H] (μ : H → Measure X)
 
-/-- The **polarized complex measure** `μ_(ψ,ξ) = ¼ (μ_(ξ+ψ) + i μ_(ξ+iψ) - μ_(ξ-ψ) - i μ_(ξ-iψ))`
-of a family of measures `μ` indexed by the vectors of a complex vector space, each `μ_v` regarded
-as a complex measure with constant density `1`. -/
+/-- The *polarized complex measure*
+$`\mu_{\psi,\xi} = \tfrac{1}{4} (\mu_{\xi+\psi} + i \mu_{\xi+i\psi} - \mu_{\xi-\psi} - i \mu_{\xi-i\psi})`
+of a family of measures {lean}`μ` indexed by the vectors of a complex vector space, each $`\mu_v`
+regarded as a complex measure with constant density $`1`. -/
 noncomputable def polarizedMeasure (ψ ξ : H) : ComplexMeasure X :=
   (1 / 4 : ℂ) •
     ((μ (ξ + ψ)).withDensityᵥ (fun _ ↦ (1 : ℂ)) + I • (μ (ξ + I • ψ)).withDensityᵥ (fun _ ↦ 1) -
       (μ (ξ - ψ)).withDensityᵥ (fun _ ↦ 1) - I • (μ (ξ - I • ψ)).withDensityᵥ (fun _ ↦ 1))
 
-/-- The polarized measure is the four-term polarization of the measures `μ_v`, each regarded as a
-complex measure with constant density `1`. -/
+/-- The polarized measure is the four-term polarization of the measures $`\mu_v`, each regarded as a
+complex measure with constant density $`1`. -/
 theorem polarizedMeasure_def (ψ ξ : H) :
     polarizedMeasure μ ψ ξ = (1 / 4 : ℂ) •
       ((μ (ξ + ψ)).withDensityᵥ (fun _ ↦ (1 : ℂ)) + I • (μ (ξ + I • ψ)).withDensityᵥ (fun _ ↦ 1) -
@@ -92,8 +99,8 @@ theorem variation_polarizedMeasure_le (ψ ξ : H) :
   grw [variation_sub_le, variation_sub_le, variation_add_le]
   simp [variation_smul]
 
-/-- **Conjugate symmetry.** If `μ_(c v) = μ_v` for every unimodular scalar `c`, exchanging the two
-vectors conjugates the values of the polarized measure. -/
+/-- *Conjugate symmetry.* If $`\mu_{c v} = \mu_v` for every unimodular scalar $`c`, exchanging the
+two vectors conjugates the values of the polarized measure. -/
 theorem polarizedMeasure_swap_apply (hμ : ∀ (c : ℂ) v, ‖c‖ = 1 → μ (c • v) = μ v) (ψ ξ : H)
     (B : Set X) : polarizedMeasure μ ξ ψ B = starRingEnd ℂ (polarizedMeasure μ ψ ξ B) := by
   by_cases hB : MeasurableSet B
@@ -116,9 +123,9 @@ section InnerProductSpace
 variable {X H : Type*} [MeasurableSpace X] [NormedAddCommGroup H] [InnerProductSpace ℂ H]
   (μ : H → Measure X) [∀ v, IsFiniteMeasure (μ v)]
 
-/-- If each `μ_v` has total mass `‖v‖²`, the total variation of the polarized measure is at most
-`‖ψ‖² + ‖ξ‖²`, the average of the masses `‖ξ + iᵏ ψ‖²` of the four measures in the polarization
-formula. -/
+/-- If each $`\mu_v` has total mass $`\|v\|^2`, the total variation of the polarized measure is at
+most $`\|\psi\|^2 + \|\xi\|^2`, the average of the masses $`\|\xi + i^k \psi\|^2` of the four
+measures in the polarization formula. -/
 theorem variation_real_univ_polarizedMeasure_le_add (hμ : ∀ v, (μ v).real univ = ‖v‖ ^ 2)
     (ψ ξ : H) : (polarizedMeasure μ ψ ξ).variation.real univ ≤ ‖ψ‖ ^ 2 + ‖ξ‖ ^ 2 := by
   refine (ENNReal.toReal_mono (measure_ne_top _ univ)
@@ -131,10 +138,10 @@ theorem variation_real_univ_polarizedMeasure_le_add (hμ : ∀ v, (μ v).real un
   simp only [hμ, NNReal.coe_inv, NNReal.coe_ofNat]
   linear_combination (1 / 4 : ℝ) * h1 + (1 / 4 : ℝ) * h2
 
-/-- If each `μ_v` has total mass `‖v‖²` and the polarized measures are conjugate-homogeneous in
-the first vector and homogeneous in the second, the total variation of `μ_(ψ,ξ)` is at most
-`2 ‖ψ‖ ‖ξ‖`. Rescaling `ψ` and `ξ` by reciprocal positive factors does not change `μ_(ψ,ξ)`, and
-optimizes the bound `‖ψ‖² + ‖ξ‖²`. -/
+/-- If each $`\mu_v` has total mass $`\|v\|^2` and the polarized measures are conjugate-homogeneous
+in the first vector and homogeneous in the second, the total variation of $`\mu_{\psi,\xi}` is at
+most $`2 \|\psi\| \|\xi\|`. Rescaling {lean}`ψ` and {lean}`ξ` by reciprocal positive factors does
+not change $`\mu_{\psi,\xi}`, and optimizes the bound $`\|\psi\|^2 + \|\xi\|^2`. -/
 theorem variation_polarizedMeasure_univ_le (hμ : ∀ v, (μ v).real univ = ‖v‖ ^ 2)
     (hl : ∀ (c : ℂ) ψ ξ, polarizedMeasure μ (c • ψ) ξ = star c • polarizedMeasure μ ψ ξ)
     (hr : ∀ (c : ℂ) ψ ξ, polarizedMeasure μ ψ (c • ξ) = c • polarizedMeasure μ ψ ξ) (ψ ξ : H) :

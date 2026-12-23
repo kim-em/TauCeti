@@ -10,6 +10,8 @@ public import TauCeti.MeasureTheory.Function.BoundedBorel.Phase
 public import TauCeti.Analysis.InnerProductSpace.PartialIsometry
 import TauCeti.LinearAlgebra.LinearPMap.Basic
 
+set_option doc.verso true
+
 /-!
 # Phase factorization of spectral integrals
 
@@ -21,10 +23,14 @@ nonzero set, which identifies its initial and final spaces.
 
 ## References
 
-* K. Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Chapter 4.
-* `SpectralIntegral/Mul.lean`: the original product-domain and product-action laws.
-* `PartialIsometry.lean`: `adjoint_comp_self_eq_starProjection` and
-  `comp_adjoint_eq_starProjection` identify the initial and final projections.
+* K. Schmüdgen, _Unbounded Self-adjoint Operators on Hilbert Space_, Chapter 4.
+* {module}`TauCeti.Analysis.InnerProductSpace.ProjValMeasure.SpectralIntegral.Mul`: the original
+  product-domain and product-action laws.
+* {module}`TauCeti.Analysis.InnerProductSpace.PartialIsometry`:
+  {name (full := ContinuousLinearMap.IsPartialIsometry.adjoint_comp_self_eq_starProjection)}`adjoint_comp_self_eq_starProjection`
+  and
+  {name (full := ContinuousLinearMap.IsPartialIsometry.comp_adjoint_eq_starProjection)}`comp_adjoint_eq_starProjection`
+  identify the initial and final projections.
 -/
 
 public noncomputable section

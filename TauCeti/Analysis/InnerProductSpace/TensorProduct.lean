@@ -10,6 +10,9 @@ public import Mathlib.Analysis.InnerProductSpace.TensorProduct
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.LinearAlgebra.TensorProduct.Finiteness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gram matrices of tensor products
@@ -17,14 +20,15 @@ import Mathlib.LinearAlgebra.TensorProduct.Finiteness
 The Gram matrix of the pairwise tensor products of two families is the Kronecker product of
 their Gram matrices. In particular this holds for the tensor product of two bases.
 
-Every element of `M ⊗[𝕜] V`, for a module `M` and an inner product space `V`, is a finite sum of
-elementary tensors `m i ⊗ₜ e i` whose second factors form an orthonormal family
-(`TensorProduct.exists_orthonormal_sum_tmul_eq`): expand the second factors of any finite
-representation in an orthonormal basis of their span.
+Every element of $`M \otimes_{\mathbb{k}} V`, for a module $`M` and an inner product space $`V`, is
+a finite sum of elementary tensors $`m(i) \otimes e(i)` whose second factors form an orthonormal
+family ({forward}`TensorProduct.exists_orthonormal_sum_tmul_eq`): expand the second factors of any
+finite representation in an orthonormal basis of their span.
 
-If `sᵢ` and `tⱼ` are Parseval frames of `V` and `W`, so that `v = ∑ᵢ ⟪sᵢ, v⟫ sᵢ` and
-`w = ∑ⱼ ⟪tⱼ, w⟫ tⱼ`, then the pure tensors `sᵢ ⊗ tⱼ` are a Parseval frame of `V ⊗[𝕜] W`
-(`TensorProduct.sum_inner_tmul_smul_tmul`).
+If $`s_i` and $`t_j` are Parseval frames of $`V` and $`W`, so that
+$`v = \sum_i \langle s_i, v \rangle s_i` and $`w = \sum_j \langle t_j, w \rangle t_j`, then the pure
+tensors $`s_i \otimes t_j` are a Parseval frame of $`V \otimes_{\mathbb{k}} W`
+({forward}`TensorProduct.sum_inner_tmul_smul_tmul`).
 -/
 
 public section
@@ -52,8 +56,8 @@ theorem Module.Basis.gram_tensorProduct
   rw [h]
   exact Matrix.gram_tensorProduct b c
 
-/-- Every element of `M ⊗[𝕜] V` is a finite sum of elementary tensors `m i ⊗ₜ e i` whose second
-factors `e i` form an orthonormal family. -/
+/-- Every element of $`M \otimes_{\mathbb{k}} V` is a finite sum of elementary tensors
+$`m(i) \otimes e(i)` whose second factors $`e(i)` form an orthonormal family. -/
 theorem TensorProduct.exists_orthonormal_sum_tmul_eq {M : Type*} [AddCommMonoid M] [Module 𝕜 M]
     (x : M ⊗[𝕜] V) :
     ∃ (n : ℕ) (m : Fin n → M) (e : Fin n → V), Orthonormal 𝕜 e ∧ x = ∑ i, m i ⊗ₜ[𝕜] e i := by
@@ -77,9 +81,11 @@ theorem TensorProduct.exists_orthonormal_sum_tmul_eq {M : Type*} [AddCommMonoid 
           TensorProduct.smul_tmul']
         exact Finset.sum_comm
 
-/-- **Pure tensors of Parseval frames are a Parseval frame.** If `v = ∑ᵢ ⟪sᵢ, v⟫ sᵢ` for every
-`v ∈ V` and `w = ∑ⱼ ⟪tⱼ, w⟫ tⱼ` for every `w ∈ W`, then `z = ∑ᵢⱼ ⟪sᵢ ⊗ tⱼ, z⟫ (sᵢ ⊗ tⱼ)` for
-every `z ∈ V ⊗[𝕜] W`. -/
+/-- *Pure tensors of Parseval frames are a Parseval frame.* If
+$`v = \sum_i \langle s_i, v \rangle s_i` for every $`v \in V` and
+$`w = \sum_j \langle t_j, w \rangle t_j` for every $`w \in W`, then
+$`z = \sum_{i,j} \langle s_i \otimes t_j, z \rangle (s_i \otimes t_j)` for every
+$`z \in V \otimes_{\mathbb{k}} W`. -/
 theorem TensorProduct.sum_inner_tmul_smul_tmul [Fintype ι] [Fintype κ] {s : ι → V} {t : κ → W}
     (hs : ∀ v, ∑ i, ⟪s i, v⟫_𝕜 • s i = v) (ht : ∀ w, ∑ j, ⟪t j, w⟫_𝕜 • t j = w)
     (z : V ⊗[𝕜] W) :

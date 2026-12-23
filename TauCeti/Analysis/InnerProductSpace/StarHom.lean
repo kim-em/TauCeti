@@ -6,17 +6,21 @@ Authors: The Tau Ceti contributors, Jon Crall, GPT-6
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inner-product and quadratic norm identities for star-preserving maps
 
-A multiplicative star-preserving map `π` from any type with multiplication and `star` into
-bounded operators on a real or complex Hilbert space sends `star f * g` to `(π f)† (π g)`.
-Consequently its matrix elements satisfy `⟪ξ, π (star f * g) η⟫ = ⟪π f ξ, π g η⟫`
-(`StarHomClass.inner_star_mul_right`), and on the diagonal the squared norm of `π f ξ` equals
-`RCLike.re ⟪ξ, π (star f * f) ξ⟫` (`StarHomClass.norm_sq_apply_eq_re_inner_star_mul`).
-These identities require no topology, addition, scalar action, unitality, commutativity, or
-C⋆-norm on the domain.
+A multiplicative star-preserving map $`\pi` from any type with multiplication and {name}`star` into
+bounded operators on a real or complex Hilbert space sends $`\operatorname{star}(f) \cdot g` to
+$`(\pi(f))^\dagger \, \pi(g)`. Consequently its matrix elements satisfy
+$`\langle \xi, \pi(\operatorname{star}(f) \cdot g)(\eta) \rangle = \langle \pi(f)(\xi), \pi(g)(\eta) \rangle`
+({forward}`StarHomClass.inner_star_mul_right`), and on the diagonal the squared norm of $`\pi f \xi`
+equals $`\operatorname{re} \langle \xi, \pi(\operatorname{star}(f) \cdot f)(\xi) \rangle`
+({forward}`StarHomClass.norm_sq_apply_eq_re_inner_star_mul`). These identities require no topology,
+addition, scalar action, unitality, commutativity, or C⋆-norm on the domain.
 -/
 
 public section
@@ -29,8 +33,10 @@ variable {𝕜 A H F : Type*} [RCLike 𝕜] [Mul A] [Star A]
   [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [CompleteSpace H]
   [FunLike F A (H →L[𝕜] H)] [MulHomClass F A (H →L[𝕜] H)] [StarHomClass F A (H →L[𝕜] H)]
 
-/-- Moving the left factor of a multiplicative star-preserving map across an inner product
-takes its `star`: `⟪ξ, π (star f * g) η⟫ = ⟪π f ξ, π g η⟫`. -/
+/-- Moving the left factor of a multiplicative star-preserving map across an inner product takes its
+{name}`star`:
+$`\langle \xi, \pi(\operatorname{star}(f) \cdot g)(\eta) \rangle = \langle \pi(f)(\xi), \pi(g)(\eta) \rangle`.
+-/
 theorem inner_star_mul_right (π : F) (ξ η : H) (f g : A) :
     ⟪ξ, π (star f * g) η⟫_𝕜 = ⟪π f ξ, π g η⟫_𝕜 := by
   simp [map_star, ContinuousLinearMap.star_eq_adjoint, ContinuousLinearMap.adjoint_inner_right]

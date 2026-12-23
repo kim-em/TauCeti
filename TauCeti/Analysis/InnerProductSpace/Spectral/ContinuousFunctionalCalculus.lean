@@ -16,54 +16,62 @@ import Mathlib.Topology.LocallyConstant.Basic
 import Mathlib.Analysis.CStarAlgebra.Spectrum
 import TauCeti.Topology.Algebra.Indicator
 import TauCeti.Topology.Order.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral projections of self-adjoint operators
 
-Let `T` be a self-adjoint operator on a real or complex Hilbert space `H`, over `RCLike 𝕜`. For a
-set `Ω ⊆ ℝ` whose frontier avoids the spectrum of `T`, the indicator of `Ω` is continuous on the
-spectrum, so the continuous functional calculus gives the spectral projection
-`cfc (Ω.indicator 1) T` onto the part of the spectrum in `Ω`. This file proves the facts about
-these projections from which the spectral flow of a path of self-adjoint Fredholm operators is
-built:
+Let $`T` be a self-adjoint operator on a real or complex Hilbert space $`H`, over
+{forward_lean}`RCLike 𝕜`. For a set $`\Omega \subseteq \mathbb{R}` whose frontier avoids the
+spectrum of $`T`, the indicator of $`\Omega` is continuous on the spectrum, so the continuous
+functional calculus gives the spectral projection
+$`\operatorname{cfc}(\Omega.\operatorname{indicator}(1), T)` onto the part of the spectrum in
+$`\Omega`. This file proves the facts about these projections from which the spectral flow of a path
+of self-adjoint Fredholm operators is built:
 
-* **The kernel projection.** If `0 ∈ Ω`, the spectrum meets `Ω` at most in `0` and the frontier of
-  `Ω` avoids the spectrum, then the spectral projection for `Ω` is the orthogonal projection onto
-  the kernel of `T`.
-* **Stability.** Under the frontier condition, the spectral projection for `Ω` depends
-  continuously on the self-adjoint operator (`IsSelfAdjoint.continuousWithinAt_cfc_indicator`,
+* *The kernel projection.* If $`0 \in \Omega`, the spectrum meets $`\Omega` at most in $`0` and the
+  frontier of $`\Omega` avoids the spectrum, then the spectral projection for $`\Omega` is the
+  orthogonal projection onto the kernel of $`T`.
+* *Stability.* Under the frontier condition, the spectral projection for $`\Omega` depends
+  continuously on the self-adjoint operator ({name}`IsSelfAdjoint.continuousWithinAt_cfc_indicator`,
   proved for C⋆-algebras), so the rank of its range is locally constant, and it
   is constant along a continuous path of self-adjoint operators over a preconnected parameter space
-  as long as the frontier of `Ω` avoids every spectrum along the path.
+  as long as the frontier of $`\Omega` avoids every spectrum along the path.
 
-The real functional calculus on `H →L[𝕜] H` is taken as an assumption, as is its isometry for the
-stability results. Mathlib provides both over `ℂ`, and
-`TauCeti.Analysis.InnerProductSpace.ContinuousFunctionalCalculus` provides them over `ℝ`.
+The real functional calculus on the continuous $`\Bbbk`-linear operators on $`H` is taken as an
+assumption, as is its isometry for the stability results. Mathlib provides both over
+$`\mathbb{C}`, and
+{module -checked}`TauCeti.Analysis.InnerProductSpace.ContinuousFunctionalCalculus` provides them
+over $`\mathbb{R}`.
 
-Sets `Ω` meeting the spectrum at most in `0` come from the spectral gap of a normal operator
-with closed range (`IsStarNormal.exists_pos_spectrum_inter_ball_subset_of_isClosed_range`).
+Sets $`\Omega` meeting the spectrum at most in $`0` come from the spectral gap of a normal operator
+with closed range ({name}`IsStarNormal.exists_pos_spectrum_inter_ball_subset_of_isClosed_range`).
 
 ## Main results
 
-* `ContinuousLinearMap.cfc_indicator_eq_starProjection_range`: a spectral projection is the
+* {forward}`ContinuousLinearMap.cfc_indicator_eq_starProjection_range`: a spectral projection is the
   orthogonal projection onto its range.
-* `IsSelfAdjoint.cfc_indicator_eq_starProjection_ker`: the spectral projection for a set meeting the
-  spectrum only at `0` is the projection onto the kernel.
-* `IsSelfAdjoint.cfc_indicator_singleton_zero_eq_starProjection_ker`: when `0` is not an
-  accumulation point of the spectrum, the spectral projection for `{0}` is the projection onto the
-  kernel.
-* `ContinuousLinearMap.re_inner_apply_self_nonneg_of_mem_range_cfc_indicator` and
-  `ContinuousLinearMap.re_inner_apply_self_neg_of_mem_range_cfc_indicator`: the quadratic form
-  `x ↦ re ⟪S x, x⟫` of an operator is nonnegative on its spectral subspace for a set of
-  nonnegative numbers, and negative definite on that for a set of negative numbers.
-* `IsSelfAdjoint.eventually_rank_range_cfc_indicator_eq` and
-  `IsPreconnected.rank_range_cfc_indicator_eq`: the rank of the spectral projection is locally
-  constant, and constant along paths; `IsPreconnected.finrank_range_cfc_indicator_eq` is the
-  `Module.finrank` form of the latter.
+* {forward}`IsSelfAdjoint.cfc_indicator_eq_starProjection_ker`: the spectral projection for a set
+  meeting the spectrum only at $`0` is the projection onto the kernel.
+* {forward}`IsSelfAdjoint.cfc_indicator_singleton_zero_eq_starProjection_ker`: when $`0` is not an
+  accumulation point of the spectrum, the spectral projection for {lean}`({0} : Set ℝ)` is the
+  projection onto the kernel.
+* {forward}`ContinuousLinearMap.re_inner_apply_self_nonneg_of_mem_range_cfc_indicator` and
+  {forward}`ContinuousLinearMap.re_inner_apply_self_neg_of_mem_range_cfc_indicator`: the quadratic
+  form $`x \mapsto \operatorname{re}\langle S x, x\rangle` of an operator is nonnegative on its
+  spectral subspace for a set of nonnegative numbers, and negative definite on that for a set of
+  negative numbers.
+* {forward}`IsSelfAdjoint.eventually_rank_range_cfc_indicator_eq` and
+  {forward}`IsPreconnected.rank_range_cfc_indicator_eq`: the rank of the spectral projection is
+  locally constant, and constant along paths;
+  {forward}`IsPreconnected.finrank_range_cfc_indicator_eq` is the {name}`Module.finrank` form of the
+  latter.
 
 ## References
 
-* J. Phillips, *Self-adjoint Fredholm operators and spectral flow*, Canad. Math. Bull. **39**
+* J. Phillips, _Self-adjoint Fredholm operators and spectral flow_, Canad. Math. Bull. *39*
   (1996), 460--467.
 -/
 
@@ -94,9 +102,9 @@ theorem ContinuousLinearMap.cfc_indicator_eq_starProjection_range (T : H →L[�
 
 /-! ### The spectral projection onto the kernel -/
 
-/-- If `0 ∈ Ω`, the spectrum of a self-adjoint operator `T` meets `Ω` at most in `0`, and the
-frontier of `Ω` avoids the spectrum, then the spectral projection of `T` for `Ω` is the orthogonal
-projection onto the kernel of `T`. -/
+/-- If $`0 \in \Omega`, the spectrum of a self-adjoint operator {lean}`T` meets {lean}`Ω` at most in
+$`0`, and the frontier of {lean}`Ω` avoids the spectrum, then the spectral projection of {lean}`T`
+for {lean}`Ω` is the orthogonal projection onto the kernel of {lean}`T`. -/
 theorem IsSelfAdjoint.cfc_indicator_eq_starProjection_ker {T : H →L[𝕜] H} (hT : IsSelfAdjoint T)
     {Ω : Set ℝ} (h0 : (0 : ℝ) ∈ Ω) (hΩ : spectrum ℝ T ∩ Ω ⊆ {0})
     (hfr : Disjoint (frontier Ω) (spectrum ℝ T)) :
@@ -146,8 +154,9 @@ theorem IsSelfAdjoint.cfc_indicator_eq_starProjection_ker {T : H →L[𝕜] H} (
       exact (sub_eq_zero.1 h).symm
   exact (T.cfc_indicator_eq_starProjection_range Ω).trans (Submodule.starProjection_inj.2 hrange)
 
-/-- If `0` is not an accumulation point of the spectrum of a self-adjoint operator `T`, the spectral
-projection of `T` for `{0}` is the orthogonal projection onto the kernel of `T`. -/
+/-- If $`0` is not an accumulation point of the spectrum of a self-adjoint operator {lean}`T`, the
+spectral projection of {lean}`T` for {lean}`({0} : Set ℝ)` is the orthogonal projection onto the
+kernel of {lean}`T`. -/
 theorem IsSelfAdjoint.cfc_indicator_singleton_zero_eq_starProjection_ker {T : H →L[𝕜] H}
     (hT : IsSelfAdjoint T) (h0 : ∀ᶠ x in 𝓝[≠] (0 : ℝ), x ∉ spectrum ℝ T) :
     cfc (({0} : Set ℝ).indicator (1 : ℝ → ℝ)) T = T.ker.starProjection := by
@@ -174,17 +183,18 @@ namespace ContinuousLinearMap
 
 variable (S : H →L[𝕜] H) {Ω : Set ℝ} {x : H}
 
-/-- The spectral projection `E` of `S` for `Ω`, applied twice, is `E`. -/
+/-- The spectral projection $`E` of {lean}`S` for {lean}`Ω`, applied twice, is $`E`. -/
 @[simp]
 theorem cfc_indicator_cfc_indicator_apply (Ω : Set ℝ) (y : H) :
     cfc (Ω.indicator (1 : ℝ → ℝ)) S (cfc (Ω.indicator (1 : ℝ → ℝ)) S y) =
       cfc (Ω.indicator (1 : ℝ → ℝ)) S y := by
   simpa using congr($((TauCeti.isStarProjection_cfc_indicator S Ω).isIdempotentElem.eq) y)
 
-/-- **The form of a self-adjoint operator on a nonnegative spectral subspace.** On the range of
-the spectral projection `cfc (Ω.indicator 1) S` of an operator `S` for a set `Ω` of nonnegative
-numbers, the quadratic form `x ↦ re ⟪S x, x⟫` is nonnegative. (When `S` is not self-adjoint, or
-the indicator is not continuous on its spectrum, the projection is `0`.) -/
+/-- *The form of a self-adjoint operator on a nonnegative spectral subspace.* On the range of the
+spectral projection {lean}`cfc (Ω.indicator 1) S` of an operator {lean}`S` for a set {lean}`Ω` of
+nonnegative numbers, the quadratic form $`x \mapsto \operatorname{re}\langle S x, x\rangle` is
+nonnegative. (When {lean}`S` is not self-adjoint, or the indicator is not continuous on its
+spectrum, the projection is $`0`.) -/
 theorem re_inner_apply_self_nonneg_of_mem_range_cfc_indicator (hΩ : Ω ⊆ Ici 0)
     (hx : x ∈ (cfc (Ω.indicator (1 : ℝ → ℝ)) S).range) : 0 ≤ RCLike.re ⟪S x, x⟫_𝕜 := by
   by_cases h : IsSelfAdjoint S ∧ ContinuousOn (Ω.indicator (1 : ℝ → ℝ)) (spectrum ℝ S)
@@ -217,9 +227,10 @@ theorem re_inner_apply_self_nonneg_of_mem_range_cfc_indicator (hΩ : Ω ⊆ Ici 
       exact congrArg _ (hR _ _).symm
     _ = _ := by rw [mul_def, ContinuousLinearMap.comp_apply, cfc_indicator_cfc_indicator_apply]
 
-/-- **The form of a self-adjoint operator on a negative spectral subspace.** On the range of the
-spectral projection `cfc (Ω.indicator 1) S` of an operator `S` for a set `Ω` of negative numbers,
-the quadratic form `x ↦ re ⟪S x, x⟫` is negative definite. -/
+/-- *The form of a self-adjoint operator on a negative spectral subspace.* On the range of the
+spectral projection {lean}`cfc (Ω.indicator 1) S` of an operator {lean}`S` for a set {lean}`Ω` of
+negative numbers, the quadratic form $`x \mapsto \operatorname{re}\langle S x, x\rangle` is negative
+definite. -/
 theorem re_inner_apply_self_neg_of_mem_range_cfc_indicator (hΩ : Ω ⊆ Iio 0)
     (hx : x ∈ (cfc (Ω.indicator (1 : ℝ → ℝ)) S).range) (hx0 : x ≠ 0) :
     RCLike.re ⟪S x, x⟫_𝕜 < 0 := by
@@ -285,9 +296,9 @@ namespace IsSelfAdjoint
 
 variable {T : H →L[𝕜] H}
 
-/-- The rank of the spectral projection for a set `Ω` is locally constant on the self-adjoint
-operators whose spectrum avoids the frontier of `Ω`: nearby spectral projections are at distance
-less than `1`. -/
+/-- The rank of the spectral projection for a set {lean}`Ω` is locally constant on the self-adjoint
+operators whose spectrum avoids the frontier of {lean}`Ω`: nearby spectral projections are at
+distance less than $`1`. -/
 theorem eventually_rank_range_cfc_indicator_eq (hT : IsSelfAdjoint T) {Ω : Set ℝ}
     (hΩ : Disjoint (frontier Ω) (spectrum ℝ T)) :
     ∀ᶠ S in 𝓝[{S | IsSelfAdjoint S}] T,
@@ -302,9 +313,9 @@ theorem eventually_rank_range_cfc_indicator_eq (hT : IsSelfAdjoint T) {Ω : Set 
 
 end IsSelfAdjoint
 
-/-- The rank of the spectral projection for a set `Ω` is constant along a continuous path of
+/-- The rank of the spectral projection for a set {lean}`Ω` is constant along a continuous path of
 self-adjoint operators over a preconnected parameter set, as long as no spectrum along the path
-meets the frontier of `Ω`. -/
+meets the frontier of {lean}`Ω`. -/
 theorem IsPreconnected.rank_range_cfc_indicator_eq {X : Type*} [TopologicalSpace X]
     {s : Set X} (hs : IsPreconnected s) {A : X → H →L[𝕜] H} (hA : ContinuousOn A s)
     (hsa : ∀ x ∈ s, IsSelfAdjoint (A x)) {Ω : Set ℝ}
@@ -324,9 +335,9 @@ theorem IsPreconnected.rank_range_cfc_indicator_eq {X : Type*} [TopologicalSpace
         (hΩ z z.property))
   exact hg.apply_eq_of_preconnectedSpace ⟨x, hx⟩ ⟨y, hy⟩
 
-/-- The finite rank of the spectral projection for a set `Ω` is constant along a continuous path of
-self-adjoint operators over a preconnected parameter set, as long as no spectrum along the path
-meets the frontier of `Ω`. -/
+/-- The finite rank of the spectral projection for a set {lean}`Ω` is constant along a continuous
+path of self-adjoint operators over a preconnected parameter set, as long as no spectrum along the
+path meets the frontier of {lean}`Ω`. -/
 theorem IsPreconnected.finrank_range_cfc_indicator_eq {X : Type*} [TopologicalSpace X]
     {s : Set X} (hs : IsPreconnected s) {A : X → H →L[𝕜] H} (hA : ContinuousOn A s)
     (hsa : ∀ x ∈ s, IsSelfAdjoint (A x)) {Ω : Set ℝ}

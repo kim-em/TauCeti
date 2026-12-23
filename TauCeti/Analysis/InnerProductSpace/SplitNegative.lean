@@ -10,51 +10,57 @@ public import Mathlib.Analysis.Convex.Contractible
 public import TauCeti.Analysis.InnerProductSpace.Indefinite
 public import TauCeti.Analysis.Normed.Module.NegativeSubspace
 public import TauCeti.LinearAlgebra.Orientation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Negative subspaces of the split form `-‖u‖² + ‖v‖²`
+# Negative subspaces of the split form $`-\|u\|^2 + \|v\|^2`
 
-On a product `E × F` of real normed spaces consider the split indefinite form
-`Q(u, v) = -‖u‖² + ‖v‖²`. It is the quadratic part of a Morse function in normalized coordinates,
-with negative coordinates `u` and positive coordinates `v`. A submodule `W ≤ E × F` is
-*split-negative* (`Submodule.IsSplitNegative`) if `Q` is negative on its nonzero vectors, that is
-`‖v‖ < ‖u‖` for every nonzero `(u, v) ∈ W`. The predicate and its graph-coordinate
-classification live in `TauCeti.Analysis.Normed.Module.NegativeSubspace`: such a `W` projects
-injectively to `E`, so `dim W ≤ dim E` (`Submodule.IsSplitNegative.finrank_le`), and the graph of
-`T : E →L[ℝ] F` is split-negative exactly when `‖T‖ < 1`
-(`ContinuousLinearMap.opNorm_lt_one_iff_isSplitNegative_graph`).
+On a product $`E \times F` of real normed spaces consider the split indefinite form
+$`Q(u, v) = -\|u\|^2 + \|v\|^2`. It is the quadratic part of a Morse function in normalized
+coordinates, with negative coordinates $`u` and positive coordinates $`v`. A submodule
+$`W \le E \times F` is _split-negative_ ({name}`Submodule.IsSplitNegative`) if $`Q` is negative on
+its nonzero vectors, that is $`\|v\| < \|u\|` for every nonzero $`(u, v) \in W`. The predicate and
+its graph-coordinate classification live in
+{module}`TauCeti.Analysis.Normed.Module.NegativeSubspace`: such a $`W` projects injectively to $`E`,
+so $`\dim W \le \dim E` ({name}`Submodule.IsSplitNegative.finrank_le`), and the graph of a
+continuous $`\mathbb{R}`-linear map $`T : E \to F` is split-negative exactly when $`\|T\| < 1`
+({name}`ContinuousLinearMap.opNorm_lt_one_iff_isSplitNegative_graph`).
 
-When `E` is a finite-dimensional inner product space, a split-negative subspace is maximal exactly
-when its dimension is `dim E` (`Submodule.maximal_isSplitNegative_iff`): a split-negative
-subspace of smaller dimension stays split-negative after adding a nonzero vector `(u, 0)` with `u`
+When $`E` is a finite-dimensional inner product space, a split-negative subspace is maximal exactly
+when its dimension is $`\dim E` ({forward}`Submodule.maximal_isSplitNegative_iff`): a split-negative
+subspace of smaller dimension stays split-negative after adding a nonzero vector $`(u, 0)` with $`u`
 orthogonal to its projection. The maximal split-negative subspaces are exactly the graphs of the
-continuous linear maps `T : E → F` with `‖T‖ < 1`
-(`Submodule.maximal_isSplitNegative_iff_exists_eq_graph`), and `T ↦ graph T` is a bijection from
-the open unit ball of `E →L[ℝ] F` onto the set of maximal split-negative subspaces
-(`TauCeti.splitNegativeGraphEquiv`). These are the graph coordinates on the space of maximal
-negative subspaces of `Q`. Topologized through them (`TauCeti.splitNegativeGraphTopology`, an
-instance scoped as `TauCeti.SplitNegativeGraph`), that space is homeomorphic to the open unit ball
-(`TauCeti.splitNegativeGraphHomeomorph`), a convex set, hence contractible
-(`TauCeti.contractibleSpace_maximal_isSplitNegative`).
+continuous linear maps $`T : E \to F` with $`\|T\| < 1`
+({forward}`Submodule.maximal_isSplitNegative_iff_exists_eq_graph`), and
+$`T \mapsto \operatorname{graph}(T)` is a bijection from the open unit ball of the continuous
+$`\mathbb{R}`-linear maps from $`E` to $`F` onto the set of maximal split-negative subspaces
+({forward}`TauCeti.splitNegativeGraphEquiv`). These are the graph coordinates on the space of
+maximal negative subspaces of $`Q`. Topologized through them
+({forward}`TauCeti.splitNegativeGraphTopology`, an instance scoped as TauCeti.SplitNegativeGraph),
+that space is homeomorphic to the open unit ball ({forward}`TauCeti.splitNegativeGraphHomeomorph`),
+a convex set, hence contractible ({forward}`TauCeti.contractibleSpace_maximal_isSplitNegative`).
 
-In graph coordinates every maximal split-negative subspace `W` is identified with `E` by the
-projection to the first factor (`Submodule.splitNegativeFstEquiv`), whose inverse is
-`u ↦ (u, T u)`. Through this identification, an orientation of `E` carried to `W` by a linear
-isomorphism `e : E ≃ W` agrees with the orientation carried by the graph coordinates exactly when
-the first component of `e` has positive determinant
-(`Submodule.orientation_map_eq_map_splitNegativeFstEquiv_symm_iff`).
+In graph coordinates every maximal split-negative subspace $`W` is identified with $`E` by the
+projection to the first factor ({forward}`Submodule.splitNegativeFstEquiv`), whose inverse is
+$`u \mapsto (u, T u)`. Through this identification, an orientation of $`E` carried to $`W` by a
+linear isomorphism $`e : E \simeq W` agrees with the orientation carried by the graph coordinates
+exactly when the first component of $`e` has positive determinant
+({forward}`Submodule.orientation_map_eq_map_splitNegativeFstEquiv_symm_iff`).
 
-The negative column `u ↦ (A u, B u)` of the derivative of a transition between two Morse charts
-pulls `Q` back to `-‖u‖²` (`PartialDiffeomorph.norm_sq_sub_fderiv_transition`). Its range is a
-maximal split-negative subspace
-(`ContinuousLinearMap.maximal_isSplitNegative_range_of_norm_sq_sub`). So the two charts induce
-the same orientation on their common negative subspace, compared through graph coordinates,
-exactly when the negative block `A` of the transition has positive determinant
-(`ContinuousLinearMap.orientation_map_ofInjective_eq_iff_det_pos`).
+The negative column $`u \mapsto (A u, B u)` of the derivative of a transition between two Morse
+charts pulls $`Q` back to $`-\|u\|^2`
+({name (scope := "TauCeti.Geometry.Manifold.Morse.ChartTransition")}`PartialDiffeomorph.norm_sq_sub_fderiv_transition`).
+Its range is a maximal split-negative subspace
+({forward}`ContinuousLinearMap.maximal_isSplitNegative_range_of_norm_sq_sub`). So the two charts
+induce the same orientation on their common negative subspace, compared through graph coordinates,
+exactly when the negative block $`A` of the transition has positive determinant
+({forward}`ContinuousLinearMap.orientation_map_ofInjective_eq_iff_det_pos`).
 
 ## References
 
-* J. Milnor, *Morse Theory*, Princeton University Press, 1963, §3, Remark 3.3.
+* J. Milnor, _Morse Theory_, Princeton University Press, 1963, §3, Remark 3.3.
 -/
 
 public section
@@ -71,8 +77,8 @@ variable [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ
   [SeminormedAddCommGroup F] [NormedSpace ℝ F] {W : Submodule ℝ (E × F)}
 
 omit [FiniteDimensional ℝ E] in
-/-- If a nonzero vector `u` is orthogonal to the projection of a split-negative subspace `W` to
-`E`, then adding `(u, 0)` to `W` keeps it split-negative. -/
+/-- If a nonzero vector {lean}`u` is orthogonal to the projection of a split-negative subspace
+{lean}`W` to {lean}`E`, then adding $`(u, 0)` to {lean}`W` keeps it split-negative. -/
 private theorem IsSplitNegative.sup_span_inl (hW : W.IsSplitNegative) {u : E}
     (hu : u ∈ (LinearMap.range ((LinearMap.fst ℝ E F).comp W.subtype))ᗮ) (hu0 : u ≠ 0) :
     (W ⊔ span ℝ {((u, 0) : E × F)}).IsSplitNegative := by
@@ -95,8 +101,8 @@ private theorem IsSplitNegative.sup_span_inl (hW : W.IsSplitNegative) {u : E}
       nlinarith [norm_nonneg (w.1 + t • u), norm_nonneg w.1, mul_self_nonneg ‖t • u‖]
     exact h1.trans_le h2
 
-/-- Over a finite-dimensional inner product space `E`, a split-negative subspace of `E × F` is
-maximal exactly when its dimension is `dim E`. -/
+/-- Over a finite-dimensional inner product space {lean}`E`, a split-negative subspace of
+$`E \times F` is maximal exactly when its dimension is $`\dim E`. -/
 theorem maximal_isSplitNegative_iff :
     Maximal IsSplitNegative W ↔ W.IsSplitNegative ∧ finrank ℝ W = finrank ℝ E := by
   refine ⟨fun h ↦ ⟨h.prop, le_antisymm h.prop.finrank_le (not_lt.1 fun hlt ↦ ?_)⟩,
@@ -122,8 +128,9 @@ theorem bijective_fst_of_maximal_isSplitNegative (hW : Maximal IsSplitNegative W
   exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
     (maximal_isSplitNegative_iff.1 hW).2).1 hinj⟩
 
-/-- Over a finite-dimensional inner product space `E`, the maximal split-negative subspaces of
-`E × F` are exactly the graphs of the continuous linear maps `T : E → F` with `‖T‖ < 1`. -/
+/-- Over a finite-dimensional inner product space {lean}`E`, the maximal split-negative subspaces of
+$`E \times F` are exactly the graphs of the continuous linear maps $`T : E \to F` with $`\|T\| < 1`.
+-/
 theorem maximal_isSplitNegative_iff_exists_eq_graph :
     Maximal IsSplitNegative W ↔
       ∃ T : E →L[ℝ] F, ‖T‖ < 1 ∧ W = LinearMap.graph (T : E →ₗ[ℝ] F) := by
@@ -134,9 +141,9 @@ theorem maximal_isSplitNegative_iff_exists_eq_graph :
     exact maximal_isSplitNegative_iff.2
       ⟨T.opNorm_lt_one_iff_isSplitNegative_graph.1 hT, LinearMap.finrank_graph _⟩
 
-/-- The projection to the negative factor `E` of a maximal split-negative subspace `W` of `E × F`,
-as a linear equivalence. If `W` is the graph of `T`, its inverse is `u ↦ (u, T u)`
-(`Submodule.coe_splitNegativeFstEquiv_symm_apply`). -/
+/-- The projection to the negative factor {lean}`E` of a maximal split-negative subspace {lean}`W`
+of $`E \times F`, as a linear equivalence. If {lean}`W` is the graph of $`T`, its inverse is
+$`u \mapsto (u, T u)` ({forward}`Submodule.coe_splitNegativeFstEquiv_symm_apply`). -/
 noncomputable def splitNegativeFstEquiv (hW : Maximal IsSplitNegative W) : W ≃ₗ[ℝ] E :=
   LinearEquiv.ofBijective ((LinearMap.fst ℝ E F).comp W.subtype)
     (bijective_fst_of_maximal_isSplitNegative hW)
@@ -156,8 +163,8 @@ theorem fst_splitNegativeFstEquiv_symm_apply (hW : Maximal IsSplitNegative W) (u
     ((splitNegativeFstEquiv hW).symm u : E × F).1 = u := by
   rw [← splitNegativeFstEquiv_apply hW, LinearEquiv.apply_symm_apply]
 
-/-- If a maximal split-negative subspace is the graph of `T`, the inverse of its projection to
-the negative factor is `u ↦ (u, T u)`. -/
+/-- If a maximal split-negative subspace is the graph of {lean}`T`, the inverse of its projection to
+the negative factor is $`u \mapsto (u, T u)`. -/
 theorem coe_splitNegativeFstEquiv_symm_apply (hW : Maximal IsSplitNegative W) {T : E →ₗ[ℝ] F}
     (hT : W = LinearMap.graph T) (u : E) :
     ((splitNegativeFstEquiv hW).symm u : E × F) = (u, T u) := by
@@ -166,10 +173,11 @@ theorem coe_splitNegativeFstEquiv_symm_apply (hW : Maximal IsSplitNegative W) {T
   have h2 : (w : E × F).2 = T (w : E × F).1 := (LinearMap.mem_graph_iff _ _).1 (hT ▸ w.property)
   exact Prod.ext h1 (h2.trans (h1 ▸ rfl))
 
-/-- **Comparison of orientations of a maximal negative subspace.** Let `e : E ≃ W` identify `E`
-with a maximal split-negative subspace `W`. An orientation of `E` carried to `W` along `e` agrees
-with the orientation carried along the graph coordinates of `W` exactly when the first component
-`u ↦ (e u).1` of `e` has positive determinant. -/
+/-- *Comparison of orientations of a maximal negative subspace.* Let $`e : E \simeq W` identify
+{lean}`E` with a maximal split-negative subspace {lean}`W`. An orientation of {lean}`E` carried to
+{lean}`W` along {lean}`e` agrees with the orientation carried along the graph coordinates of
+{lean}`W` exactly when the first component {lean}`fun u ↦ (e u : E × F).1` of {lean}`e` has positive
+determinant. -/
 theorem orientation_map_eq_map_splitNegativeFstEquiv_symm_iff {ι : Type*} [Fintype ι]
     (hW : Maximal IsSplitNegative W) (e : E ≃ₗ[ℝ] W) (o : Orientation ℝ E ι)
     (hι : Fintype.card ι = finrank ℝ E) :
@@ -190,8 +198,8 @@ open Submodule
 variable (E F) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [SeminormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- Taking graphs is a bijection from the open unit ball of `E →L[ℝ] F` onto the maximal
-split-negative subspaces of `E × F`. -/
+/-- Taking graphs is a bijection from the open unit ball of {lean}`E →L[ℝ] F` onto the maximal
+split-negative subspaces of $`E \times F`. -/
 private theorem bijective_graph_ball :
     Function.Bijective fun T : Metric.ball (0 : E →L[ℝ] F) 1 ↦
       (⟨LinearMap.graph ((T : E →L[ℝ] F) : E →ₗ[ℝ] F),
@@ -209,9 +217,10 @@ private theorem bijective_graph_ball :
   · obtain ⟨T, hT, hW⟩ := maximal_isSplitNegative_iff_exists_eq_graph.1 W.property
     exact ⟨⟨T, mem_ball_zero_iff.2 hT⟩, Subtype.ext hW.symm⟩
 
-/-- **Graph coordinates on maximal negative subspaces.** Over a finite-dimensional inner product
-space `E`, taking graphs is a bijection from the open unit ball of `E →L[ℝ] F` onto the maximal
-split-negative subspaces of `E × F`, those on which `-‖u‖² + ‖v‖²` is negative definite. -/
+/-- *Graph coordinates on maximal negative subspaces.* Over a finite-dimensional inner product space
+{lean}`E`, taking graphs is a bijection from the open unit ball of {lean}`E →L[ℝ] F` onto the
+maximal split-negative subspaces of $`E \times F`, those on which $`-\|u\|^2 + \|v\|^2` is negative
+definite. -/
 noncomputable def splitNegativeGraphEquiv :
     Metric.ball (0 : E →L[ℝ] F) 1 ≃ {W : Submodule ℝ (E × F) // Maximal IsSplitNegative W} :=
   Equiv.ofBijective _ (bijective_graph_ball E F)
@@ -226,9 +235,9 @@ theorem coe_splitNegativeGraphEquiv_apply (T : Metric.ball (0 : E →L[ℝ] F) 1
 
 variable (E F)
 
-/-- The graph-coordinate topology on the maximal split-negative subspaces of `E × F`: the
-topology induced from the open unit ball of `E →L[ℝ] F` by the inverse of
-`TauCeti.splitNegativeGraphEquiv`. The instance is scoped as `TauCeti.SplitNegativeGraph`. -/
+/-- The graph-coordinate topology on the maximal split-negative subspaces of $`E \times F`: the
+topology induced from the open unit ball of {lean}`E →L[ℝ] F` by the inverse of
+{name}`TauCeti.splitNegativeGraphEquiv`. The instance is scoped as TauCeti.SplitNegativeGraph. -/
 @[instance_reducible]
 noncomputable def splitNegativeGraphTopology :
     TopologicalSpace {W : Submodule ℝ (E × F) // Maximal IsSplitNegative W} :=
@@ -238,8 +247,8 @@ scoped[TauCeti.SplitNegativeGraph] attribute [instance] TauCeti.splitNegativeGra
 
 open scoped TauCeti.SplitNegativeGraph
 
-/-- Graph coordinates as a homeomorphism from the open unit ball of `E →L[ℝ] F` onto the maximal
-split-negative subspaces of `E × F`, with the graph-coordinate topology. -/
+/-- Graph coordinates as a homeomorphism from the open unit ball of {lean}`E →L[ℝ] F` onto the
+maximal split-negative subspaces of $`E \times F`, with the graph-coordinate topology. -/
 noncomputable def splitNegativeGraphHomeomorph :
     Metric.ball (0 : E →L[ℝ] F) 1 ≃ₜ {W : Submodule ℝ (E × F) // Maximal IsSplitNegative W} :=
   ((splitNegativeGraphEquiv E F).symm.toHomeomorphOfIsInducing ⟨rfl⟩).symm
@@ -250,9 +259,9 @@ theorem coe_splitNegativeGraphHomeomorph :
   ext
   simp [splitNegativeGraphHomeomorph]
 
-/-- **Contractibility of the space of maximal negative subspaces.** In graph coordinates, the
-space of maximal split-negative subspaces of `E × F` is contractible: it is homeomorphic to the
-open unit ball of `E →L[ℝ] F`, a convex set. -/
+/-- *Contractibility of the space of maximal negative subspaces.* In graph coordinates, the space of
+maximal split-negative subspaces of $`E \times F` is contractible: it is homeomorphic to the open
+unit ball of {lean}`E →L[ℝ] F`, a convex set. -/
 theorem contractibleSpace_maximal_isSplitNegative :
     ContractibleSpace {W : Submodule ℝ (E × F) // Maximal IsSplitNegative W} :=
   haveI : ContractibleSpace (Metric.ball (0 : E →L[ℝ] F) 1) :=
@@ -294,11 +303,11 @@ theorem maximal_isSplitNegative_range_of_norm_sq_sub :
   Submodule.maximal_isSplitNegative_iff.2 ⟨L.isSplitNegative_range_of_norm_sq_sub hL,
     LinearMap.finrank_range_of_inj (L.injective_of_norm_sq_sub hL)⟩
 
-/-- **Chart-induced orientations of a negative subspace.** Let `u ↦ (A u, B u)` be an isometric
+/-- *Chart-induced orientations of a negative subspace.* Let $`u \mapsto (A u, B u)` be an isometric
 negative column, for instance the negative column of the derivative of a transition between two
-Morse charts, and let `o` be an orientation of `E`. The orientation `o` carried to its range
-along the column agrees with `o` carried along the graph coordinates of the range exactly when
-the negative block `A` has positive determinant. -/
+Morse charts, and let {lean}`o` be an orientation of {lean}`E`. The orientation {lean}`o` carried to
+its range along the column agrees with {lean}`o` carried along the graph coordinates of the range
+exactly when the negative block $`A` has positive determinant. -/
 theorem orientation_map_ofInjective_eq_iff_det_pos {ι : Type*} [Fintype ι]
     (o : Orientation ℝ E ι) (hι : Fintype.card ι = finrank ℝ E) :
     Orientation.map ι (LinearEquiv.ofInjective (L : E →ₗ[ℝ] E × F)

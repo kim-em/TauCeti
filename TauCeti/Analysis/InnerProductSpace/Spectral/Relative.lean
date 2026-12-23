@@ -14,83 +14,88 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 import TauCeti.Analysis.InnerProductSpace.Nondegenerate
 import TauCeti.Analysis.Normed.Operator.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral subspaces of a symmetric bilinear form relative to an inner product
 
-Let `g` and `q` be bilinear forms on a finite-dimensional real vector space `V`, with `g`
-symmetric and positive definite and `q` symmetric. The relative eigenspaces
-`g.relativeEigenspace q μ` and spectral subspaces `g.relativeSpectralSubspace q Ω` of
-`TauCeti.LinearAlgebra.BilinearForm.RelativeEigenspace` need no inner product space structure on
-`V`. This is the form in which a fibre metric splits a symmetric form on the fibres of a vector
-bundle, such as the normal Hessian along a critical submanifold, into its positive and negative
-parts: the bundle fibres carry the two forms but no inner product space structure of their own.
+Let $`g` and $`q` be bilinear forms on a finite-dimensional real vector space $`V`, with $`g`
+symmetric and positive definite and $`q` symmetric. The relative eigenspaces
+{name}`LinearMap.BilinForm.relativeEigenspace` of $`g` with respect to $`q` for $`μ` and spectral
+subspaces $`\operatorname{relativeSpectralSubspace}(g, q, \Omega)` of
+{module}`TauCeti.LinearAlgebra.BilinearForm.RelativeEigenspace` need no inner product space
+structure on $`V`. This is the form in which a fibre metric splits a symmetric form on the fibres of
+a vector bundle, such as the normal Hessian along a critical submanifold, into its positive and
+negative parts: the bundle fibres carry the two forms but no inner product space structure of their
+own.
 
 An isometry from Euclidean space identifies the relative spectral subspaces with the
-point-spectral subspaces of a symmetric operator. Hence the relative eigenvectors span `V`, the
-negative spectral subspace is negative definite for `q` and the nonnegative one is positive
+point-spectral subspaces of a symmetric operator. Hence the relative eigenvectors span $`V`, the
+negative spectral subspace is negative definite for $`q` and the nonnegative one is positive
 semidefinite, and by Sylvester's law of inertia the dimension of the negative spectral subspace is
-the negative index of inertia of `q`, whatever positive definite `g` is used. When `q` is
+the negative index of inertia of $`q`, whatever positive definite $`g` is used. When $`q` is
 nondegenerate the negative and positive spectral subspaces are complementary.
 
-Conversely, every subspace `W` on which `q` is negative definite and whose dimension is the
-negative index of inertia is the negative spectral subspace for some `g`: take `g = -q` on `W` and
-any inner product on the `q`-orthogonal complement of `W`, the two being `g`-orthogonal. So the
-negative spectral subspace depends on `g` unless it is `0` or the whole space, that is unless the
-negative index of inertia is `0` or the dimension of `V`.
+Conversely, every subspace $`W` on which $`q` is negative definite and whose dimension is the
+negative index of inertia is the negative spectral subspace for some $`g`: take $`g = -q` on $`W`
+and any inner product on the $`q`-orthogonal complement of $`W`, the two being $`g`-orthogonal. So
+the negative spectral subspace depends on $`g` unless it is $`0` or the whole space, that is unless
+the negative index of inertia is $`0` or the dimension of $`V`.
 
-Applied to the symmetrization `s = g + g.flip` and the form `(v, w) ↦ s (f v) w`, this gives the
-spectral theorem for an endomorphism `f` self-adjoint for a positive definite, not necessarily
-symmetric, form `g`: its eigenspaces span `V`. This is how operators such as `ad X`, for `X` in
-the `-1`-eigenspace of a Cartan involution, are diagonalized without choosing an inner product
-space structure.
+Applied to the symmetrization $`s = g + \operatorname{flip}(g)` and the form
+$`(v, w) \mapsto s(f(v), w)`, this gives the spectral theorem for an endomorphism $`f` self-adjoint
+for a positive definite, not necessarily symmetric, form $`g`: its eigenspaces span $`V`. This is
+how operators such as $`\operatorname{ad}(X)`, for $`X` in the $`-1`-eigenspace of a Cartan
+involution, are diagonalized without choosing an inner product space structure.
 
 ## Main declarations
 
-* `LinearMap.BilinForm.exists_linearEquiv_euclideanSpace_apply_apply`: `g` is the pullback of the
-  Euclidean inner product along a linear equivalence.
-* `LinearMap.BilinForm.exists_continuousLinearEquiv_euclideanSpace_apply_self`: on a
+* {forward}`LinearMap.BilinForm.exists_linearEquiv_euclideanSpace_apply_apply`: $`g` is the pullback
+  of the Euclidean inner product along a linear equivalence.
+* {forward}`LinearMap.BilinForm.exists_continuousLinearEquiv_euclideanSpace_apply_self`: on a
   finite-dimensional Hausdorff topological vector space, that linear equivalence is continuous.
-* `LinearMap.BilinForm.relativeEigenspace_innerₗ`: relative to an inner product, the relative
-  eigenspaces are the eigenspaces of the operator representing `q`.
-* `LinearMap.BilinForm.relativeSpectralSubspace_univ`: the relative eigenvectors span.
-* `LinearMap.BilinForm.isCompl_relativeSpectralSubspace_compl`: the relative spectral subspaces
-  selected by `Ω` and by its complement are complementary.
-* `LinearMap.BilinForm.exists_neg_relativeSpectralSubspace_Iio_eq_Iic`: the negative relative
-  eigenvalues are bounded away from `0`.
-* `LinearMap.BilinForm.apply_self_neg_of_mem_relativeSpectralSubspace_Iio` and
-  `LinearMap.BilinForm.apply_self_pos_of_mem_relativeSpectralSubspace_Ioi`: definiteness of `q` on
-  the negative and positive spectral subspaces.
-* `LinearMap.BilinForm.finrank_relativeSpectralSubspace_Iio` and
-  `LinearMap.BilinForm.finrank_relativeSpectralSubspace_Ioi`: their dimensions are the negative
-  and positive indices of inertia of `q`.
-* `LinearMap.BilinForm.isCompl_relativeSpectralSubspace_Iio_Ioi`: for nondegenerate `q`, the
-  negative and positive spectral subspaces are complementary.
-* `LinearMap.BilinForm.exists_relativeSpectralSubspace_Iio_eq_iff`: the negative spectral
-  subspaces of `q`, as `g` varies, are exactly the subspaces of dimension the negative index of
-  inertia on which `q` is negative definite.
-* `LinearMap.BilinForm.exists_relativeSpectralSubspace_Ioi_eq_iff`: likewise, the positive
-  spectral subspaces are the subspaces of dimension the positive index of inertia on which `q` is
+* {forward}`LinearMap.BilinForm.relativeEigenspace_innerₗ`: relative to an inner product, the
+  relative eigenspaces are the eigenspaces of the operator representing $`q`.
+* {forward}`LinearMap.BilinForm.relativeSpectralSubspace_univ`: the relative eigenvectors span.
+* {forward}`LinearMap.BilinForm.isCompl_relativeSpectralSubspace_compl`: the relative spectral
+  subspaces selected by $`\Omega` and by its complement are complementary.
+* {forward}`LinearMap.BilinForm.exists_neg_relativeSpectralSubspace_Iio_eq_Iic`: the negative
+  relative eigenvalues are bounded away from $`0`.
+* {forward}`LinearMap.BilinForm.apply_self_neg_of_mem_relativeSpectralSubspace_Iio` and
+  {forward}`LinearMap.BilinForm.apply_self_pos_of_mem_relativeSpectralSubspace_Ioi`: definiteness of
+  $`q` on the negative and positive spectral subspaces.
+* {forward}`LinearMap.BilinForm.finrank_relativeSpectralSubspace_Iio` and
+  {forward}`LinearMap.BilinForm.finrank_relativeSpectralSubspace_Ioi`: their dimensions are the
+  negative and positive indices of inertia of $`q`.
+* {forward}`LinearMap.BilinForm.isCompl_relativeSpectralSubspace_Iio_Ioi`: for nondegenerate $`q`,
+  the negative and positive spectral subspaces are complementary.
+* {forward}`LinearMap.BilinForm.exists_relativeSpectralSubspace_Iio_eq_iff`: the negative spectral
+  subspaces of $`q`, as $`g` varies, are exactly the subspaces of dimension the negative index of
+  inertia on which $`q` is negative definite.
+* {forward}`LinearMap.BilinForm.exists_relativeSpectralSubspace_Ioi_eq_iff`: likewise, the positive
+  spectral subspaces are the subspaces of dimension the positive index of inertia on which $`q` is
   positive definite.
-* `LinearMap.BilinForm.exists_ne_negDef_finrank_eq`: shearing a subspace on which `q` is negative
-  definite towards a `q`-orthogonal vector outside it with `q (p, p) ≥ 0` gives another such
-  subspace of the same dimension.
-* `LinearMap.BilinForm.exists_relativeSpectralSubspace_Iio_ne_iff` and
-  `LinearMap.BilinForm.exists_relativeSpectralSubspace_Ioi_ne_iff`: the negative spectral subspace
-  depends on `g` exactly when the negative index of inertia is neither `0` nor `dim V`, and
-  likewise for the positive spectral subspace and the positive index of inertia.
-* `LinearMap.IsSelfAdjoint.iSup_eigenspace_eq_top`: an endomorphism self-adjoint for a positive
-  definite form is diagonalizable.
-* `ContinuousLinearEquiv.map_relativeSpectralSubspace_bilinearComp`: pulling continuous forms back
-  along a continuous linear equivalence pulls back their relative spectral subspaces.
+* {forward}`LinearMap.BilinForm.exists_ne_negDef_finrank_eq`: shearing a subspace on which $`q` is
+  negative definite towards a $`q`-orthogonal vector outside it with $`q (p, p) \ge 0` gives another
+  such subspace of the same dimension.
+* {forward}`LinearMap.BilinForm.exists_relativeSpectralSubspace_Iio_ne_iff` and
+  {forward}`LinearMap.BilinForm.exists_relativeSpectralSubspace_Ioi_ne_iff`: the negative spectral
+  subspace depends on $`g` exactly when the negative index of inertia is neither $`0` nor $`\dim V`,
+  and likewise for the positive spectral subspace and the positive index of inertia.
+* {forward}`LinearMap.IsSelfAdjoint.iSup_eigenspace_eq_top`: an endomorphism self-adjoint for a
+  positive definite form is diagonalizable.
+* {forward}`ContinuousLinearEquiv.map_relativeSpectralSubspace_bilinearComp`: pulling continuous
+  forms back along a continuous linear equivalence pulls back their relative spectral subspaces.
 
-The Euclidean isometry is built from a `g`-orthogonal basis
-(`LinearMap.BilinForm.exists_orthogonal_basis`), and the spectral input is the point-spectral
-theory of symmetric operators in `TauCeti.Analysis.InnerProductSpace.PointSpectrum`.
+The Euclidean isometry is built from a $`g`-orthogonal basis
+({name}`LinearMap.BilinForm.exists_orthogonal_basis`), and the spectral input is the point-spectral
+theory of symmetric operators in {module}`TauCeti.Analysis.InnerProductSpace.PointSpectrum`.
 
 ## References
 
-* R. A. Horn and C. R. Johnson, *Matrix Analysis*, second edition, Cambridge University Press,
+* R. A. Horn and C. R. Johnson, _Matrix Analysis_, second edition, Cambridge University Press,
   2013, §7.6 (simultaneous diagonalization of a positive definite and a Hermitian form).
 -/
 
@@ -147,8 +152,8 @@ theorem exists_continuousLinearEquiv_euclideanSpace_apply_self [TopologicalSpace
   obtain ⟨x, rfl⟩ := e.surjective v
   simp [he]
 
-/-- Over a Euclidean space, the eigenspaces of `q` relative to the inner product are the
-eigenspaces of an operator `T` representing `q`. -/
+/-- Over a Euclidean space, the eigenspaces of {lean}`q` relative to the inner product are the
+eigenspaces of an operator {lean}`T` representing {lean}`q`. -/
 theorem relativeEigenspace_innerₗ {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] {q : LinearMap.BilinForm ℝ E} {T : E →ₗ[ℝ] E}
     (hT : ∀ x y, q x y = ⟪T x, y⟫_ℝ)
@@ -159,9 +164,9 @@ theorem relativeEigenspace_innerₗ {E : Type*} [NormedAddCommGroup E]
   exact ⟨fun h ↦ ext_inner_right ℝ fun y ↦ by rw [h, real_inner_smul_left],
     fun h y ↦ by rw [h, real_inner_smul_left]⟩
 
-/-- **Euclidean model.** For positive definite symmetric `g` and symmetric `q`, a linear isometry
-from Euclidean space carries the point-spectral subspaces of a symmetric operator representing the
-pulled-back `q` onto the relative spectral subspaces of `q`. -/
+/-- *Euclidean model.* For positive definite symmetric {lean}`g` and symmetric {lean}`q`, a linear
+isometry from Euclidean space carries the point-spectral subspaces of a symmetric operator
+representing the pulled-back {lean}`q` onto the relative spectral subspaces of {lean}`q`. -/
 private theorem exists_euclidean_model (hg : g.IsSymm) (hpos : ∀ v, v ≠ 0 → 0 < g v v)
     (hq : q.IsSymm) :
     ∃ e : EuclideanSpace ℝ (Fin (finrank ℝ V)) ≃ₗ[ℝ] V,
@@ -192,29 +197,30 @@ private theorem exists_euclidean_model (hg : g.IsSymm) (hpos : ∀ v, v ≠ 0 �
 variable (hg : g.IsSymm) (hpos : ∀ v, v ≠ 0 → 0 < g v v) (hq : q.IsSymm)
 include hg hpos hq
 
-/-- **The relative eigenvectors span.** For a positive definite symmetric `g` and a symmetric
-`q` on a finite-dimensional real space, the relative spectral subspaces selected by `Ω` and by its
-complement span the whole space. -/
+/-- *The relative eigenvectors span.* For a positive definite symmetric {lean}`g` and a symmetric
+{lean}`q` on a finite-dimensional real space, the relative spectral subspaces selected by {lean}`Ω`
+and by its complement span the whole space. -/
 theorem relativeSpectralSubspace_sup_compl_eq_top :
     g.relativeSpectralSubspace q Ω ⊔ g.relativeSpectralSubspace q Ωᶜ = ⊤ := by
   obtain ⟨e, T, hT, -, -, hΩ⟩ := exists_euclidean_model hg hpos hq
   rw [hΩ, hΩ, ← Submodule.map_sup, hT.pointSpectralSubspace_sup_compl_eq_top,
     Submodule.map_top, LinearEquiv.range]
 
-/-- For a positive definite symmetric `g` and a symmetric `q` on a finite-dimensional real space,
-the relative eigenvectors of `q` span the space. -/
+/-- For a positive definite symmetric {lean}`g` and a symmetric {lean}`q` on a finite-dimensional
+real space, the relative eigenvectors of {lean}`q` span the space. -/
 theorem relativeSpectralSubspace_univ : g.relativeSpectralSubspace q univ = ⊤ := by
   simpa using relativeSpectralSubspace_sup_compl_eq_top hg hpos hq (Ω := univ)
 
-/-- For a positive definite symmetric `g` and a symmetric `q` on a finite-dimensional real space,
-the relative spectral subspaces selected by `Ω` and by its complement are complementary. -/
+/-- For a positive definite symmetric {lean}`g` and a symmetric {lean}`q` on a finite-dimensional
+real space, the relative spectral subspaces selected by {lean}`Ω` and by its complement are
+complementary. -/
 theorem isCompl_relativeSpectralSubspace_compl :
     IsCompl (g.relativeSpectralSubspace q Ω) (g.relativeSpectralSubspace q Ωᶜ) :=
   ⟨disjoint_relativeSpectralSubspace_of_pos hg hpos hq disjoint_compl_right,
     codisjoint_iff.mpr (relativeSpectralSubspace_sup_compl_eq_top hg hpos hq)⟩
 
-/-- **Upper form bound.** If every eigenvalue in `Ω` is at most `c`, then `q v v ≤ c * g v v` on
-the relative spectral subspace selected by `Ω`. -/
+/-- *Upper form bound.* If every eigenvalue in {lean}`Ω` is at most {lean}`c`, then
+{lean}`q v v ≤ c * g v v` on the relative spectral subspace selected by {lean}`Ω`. -/
 theorem apply_self_le_mul_apply_self_of_mem_relativeSpectralSubspace (c : ℝ) (hΩ : Ω ⊆ Iic c)
     (hv : v ∈ g.relativeSpectralSubspace q Ω) : q v v ≤ c * g v v := by
   obtain ⟨e, T, hT, he, hTq, hΩ'⟩ := exists_euclidean_model hg hpos hq
@@ -225,10 +231,10 @@ theorem apply_self_le_mul_apply_self_of_mem_relativeSpectralSubspace (c : ℝ) (
     (hT.apply_eigenvectorBasis rfl) (fun i hi ↦ hΩ hi) hx
   simpa [hTq, he, real_inner_self_eq_norm_sq] using key
 
-/-- **The negative relative eigenvalues are bounded away from `0`.** For a positive definite
-symmetric `g` and a symmetric `q` on a finite-dimensional real space, there are only finitely many
-relative eigenvalues, so the relative spectral subspace selected by the negative reals is the one
-selected by `(-∞, c]` for some `c < 0`. -/
+/-- *The negative relative eigenvalues are bounded away from $`0`.* For a positive definite
+symmetric {lean}`g` and a symmetric {lean}`q` on a finite-dimensional real space, there are only
+finitely many relative eigenvalues, so the relative spectral subspace selected by the negative reals
+is the one selected by $`(-\infty, c]` for some $`c < 0`. -/
 theorem exists_neg_relativeSpectralSubspace_Iio_eq_Iic :
     ∃ c < 0, g.relativeSpectralSubspace q (Iio 0) = g.relativeSpectralSubspace q (Iic c) := by
   obtain ⟨e, T, -, -, -, hΩ⟩ := exists_euclidean_model hg hpos hq
@@ -247,9 +253,9 @@ theorem exists_neg_relativeSpectralSubspace_Iio_eq_Iic :
   refine Finset.mem_insert_of_mem (hs.mem_toFinset.mpr ⟨?_, hμ⟩)
   exact Module.End.mem_restrictedPointSpectrum_iff_inf_eigenspace_ne_bot.mpr (by simpa using h)
 
-/-- **The negative spectral subspace is negative definite.** For a positive definite symmetric
-`g` and a symmetric `q` on a finite-dimensional real space, `q v v < 0` for every nonzero `v` in
-the relative spectral subspace selected by the negative reals. -/
+/-- *The negative spectral subspace is negative definite.* For a positive definite symmetric
+{lean}`g` and a symmetric {lean}`q` on a finite-dimensional real space, {lean}`q v v < 0` for every
+nonzero {lean}`v` in the relative spectral subspace selected by the negative reals. -/
 theorem apply_self_neg_of_mem_relativeSpectralSubspace_Iio
     (hv : v ∈ g.relativeSpectralSubspace q (Iio 0)) (hv0 : v ≠ 0) : q v v < 0 := by
   obtain ⟨c, hc, hΩ⟩ := exists_neg_relativeSpectralSubspace_Iio_eq_Iic hg hpos hq
@@ -257,16 +263,16 @@ theorem apply_self_neg_of_mem_relativeSpectralSubspace_Iio
   exact (apply_self_le_mul_apply_self_of_mem_relativeSpectralSubspace hg hpos hq c subset_rfl
     hv).trans_lt (mul_neg_of_neg_of_pos hc (hpos v hv0))
 
-/-- **The positive spectral subspace is positive definite.** For a positive definite symmetric
-`g` and a symmetric `q` on a finite-dimensional real space, `0 < q v v` for every nonzero `v` in
-the relative spectral subspace selected by the positive reals. -/
+/-- *The positive spectral subspace is positive definite.* For a positive definite symmetric
+{lean}`g` and a symmetric {lean}`q` on a finite-dimensional real space, {lean}`0 < q v v` for every
+nonzero {lean}`v` in the relative spectral subspace selected by the positive reals. -/
 theorem apply_self_pos_of_mem_relativeSpectralSubspace_Ioi
     (hv : v ∈ g.relativeSpectralSubspace q (Ioi 0)) (hv0 : v ≠ 0) : 0 < q v v := by
   have hv' : v ∈ g.relativeSpectralSubspace (-q) (Iio 0) := by simpa using hv
   simpa using apply_self_neg_of_mem_relativeSpectralSubspace_Iio hg hpos hq.neg hv' hv0
 
-/-- The negative index of inertia of `q` is the dimension of its relative spectral subspace
-selected by the negative reals, for every positive definite symmetric `g`. -/
+/-- The negative index of inertia of {lean}`q` is the dimension of its relative spectral subspace
+selected by the negative reals, for every positive definite symmetric {lean}`g`. -/
 theorem finrank_relativeSpectralSubspace_Iio :
     finrank ℝ (g.relativeSpectralSubspace q (Iio 0)) = sigNeg q.toQuadraticMap := by
   set N := g.relativeSpectralSubspace q (Iio 0)
@@ -285,15 +291,15 @@ theorem finrank_relativeSpectralSubspace_Iio :
     rw [sigPos_neg, ← Submodule.finrank_add_eq_of_isCompl hNP] at h
     omega
 
-/-- The positive index of inertia of `q` is the dimension of its relative spectral subspace
-selected by the positive reals, for every positive definite symmetric `g`. -/
+/-- The positive index of inertia of {lean}`q` is the dimension of its relative spectral subspace
+selected by the positive reals, for every positive definite symmetric {lean}`g`. -/
 theorem finrank_relativeSpectralSubspace_Ioi :
     finrank ℝ (g.relativeSpectralSubspace q (Ioi 0)) = sigPos q.toQuadraticMap := by
   have h := finrank_relativeSpectralSubspace_Iio hg hpos hq.neg
   rw [relativeSpectralSubspace_neg, neg_Iio, neg_zero] at h
   simpa using h
 
-/-- For nondegenerate `q`, the negative and positive relative spectral subspaces are
+/-- For nondegenerate {lean}`q`, the negative and positive relative spectral subspaces are
 complementary. -/
 theorem isCompl_relativeSpectralSubspace_Iio_Ioi (hker : LinearMap.ker q = ⊥) :
     IsCompl (g.relativeSpectralSubspace q (Iio 0)) (g.relativeSpectralSubspace q (Ioi 0)) := by
@@ -315,10 +321,10 @@ section Realization
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
   {g q : LinearMap.BilinForm ℝ V}
 
-/-- If `q` is negative definite on `W`, then for every positive definite symmetric `g` the form
-`(x, y) ↦ -q (π x) (π y) + g (x - π x) (y - π y)`, where `π` projects onto `W` along its
-`q`-orthogonal complement, is positive definite and symmetric, and `q` acts on `W` as `-1` times
-it. -/
+/-- If {lean}`q` is negative definite on {lean}`W`, then for every positive definite symmetric
+{lean}`g` the form $`(x, y) \mapsto -q(\pi(x), \pi(y)) + g(x - \pi(x), y - \pi(y))`, where $`\pi`
+projects onto {lean}`W` along its {lean}`q`-orthogonal complement, is positive definite and
+symmetric, and {lean}`q` acts on {lean}`W` as $`-1` times it. -/
 private theorem exists_le_relativeEigenspace_neg_one (hg : g.IsSymm)
     (hpos : ∀ v, v ≠ 0 → 0 < g v v) (hq : q.IsSymm) {W : Submodule ℝ V}
     (hW : ∀ v ∈ W, v ≠ 0 → q v v < 0) :
@@ -359,10 +365,11 @@ private theorem exists_le_relativeEigenspace_neg_one (hg : g.IsSymm)
     conv_lhs => rw [← hπ y]
     simp [hπw, hπ'w, hy]
 
-/-- **The negative spectral subspaces of a symmetric form.** For a symmetric bilinear form `q` on a
-finite-dimensional real space, a subspace `W` is the negative spectral subspace of `q` relative to
-some positive definite symmetric `g` exactly when `q` is negative definite on `W` and the
-dimension of `W` is the negative index of inertia of `q`. -/
+/-- *The negative spectral subspaces of a symmetric form.* For a symmetric bilinear form {lean}`q`
+on a finite-dimensional real space, a subspace {lean}`W` is the negative spectral subspace of
+{lean}`q` relative to some positive definite symmetric $`g` exactly when {lean}`q` is negative
+definite on {lean}`W` and the dimension of {lean}`W` is the negative index of inertia of {lean}`q`.
+-/
 theorem exists_relativeSpectralSubspace_Iio_eq_iff (hq : q.IsSymm) {W : Submodule ℝ V} :
     (∃ g : LinearMap.BilinForm ℝ V, g.IsSymm ∧ (∀ v, v ≠ 0 → 0 < g v v) ∧
         g.relativeSpectralSubspace q (Iio 0) = W) ↔
@@ -384,10 +391,11 @@ theorem exists_relativeSpectralSubspace_Iio_eq_iff (hq : q.IsSymm) {W : Submodul
       (relativeEigenspace_le_relativeSpectralSubspace (by norm_num))) ?_).symm⟩
     rw [hWr, finrank_relativeSpectralSubspace_Iio hg hpos hq]
 
-/-- **The positive spectral subspaces of a symmetric form.** For a symmetric bilinear form `q` on a
-finite-dimensional real space, a subspace `W` is the positive spectral subspace of `q` relative to
-some positive definite symmetric `g` exactly when `q` is positive definite on `W` and the
-dimension of `W` is the positive index of inertia of `q`. -/
+/-- *The positive spectral subspaces of a symmetric form.* For a symmetric bilinear form {lean}`q`
+on a finite-dimensional real space, a subspace {lean}`W` is the positive spectral subspace of
+{lean}`q` relative to some positive definite symmetric $`g` exactly when {lean}`q` is positive
+definite on {lean}`W` and the dimension of {lean}`W` is the positive index of inertia of {lean}`q`.
+-/
 theorem exists_relativeSpectralSubspace_Ioi_eq_iff (hq : q.IsSymm) {W : Submodule ℝ V} :
     (∃ g : LinearMap.BilinForm ℝ V, g.IsSymm ∧ (∀ v, v ≠ 0 → 0 < g v v) ∧
         g.relativeSpectralSubspace q (Ioi 0) = W) ↔
@@ -397,10 +405,11 @@ theorem exists_relativeSpectralSubspace_Ioi_eq_iff (hq : q.IsSymm) {W : Submodul
   simpa using h
 
 omit [FiniteDimensional ℝ V] in
-/-- **Shearing a negative definite subspace.** Let `q` be symmetric and negative definite on `N`,
-let `n ∈ N` be nonzero, and let `p ∉ N` be `q`-orthogonal to `N` with `0 ≤ q p p`. For small
-`t > 0`, the image of `N` under `x ↦ x + t q (n, x) p` is a subspace of the same dimension, other
-than `N`, on which `q` is negative definite. -/
+/-- *Shearing a negative definite subspace.* Let {lean}`q` be symmetric and negative definite on
+{lean}`N`, let $`n \in N` be nonzero, and let $`p \notin N` be {lean}`q`-orthogonal to {lean}`N`
+with {lean}`0 ≤ q p p`. For small $`t > 0`, the image of {lean}`N` under
+$`x \mapsto x + t q (n, x) p` is a subspace of the same dimension, other than {lean}`N`, on which
+{lean}`q` is negative definite. -/
 theorem exists_ne_negDef_finrank_eq (hq : q.IsSymm) {N : Submodule ℝ V}
     (hN : ∀ v ∈ N, v ≠ 0 → q v v < 0) {n p : V} (hn : n ∈ N) (hn0 : n ≠ 0) (hp : p ∉ N)
     (hxp : ∀ x ∈ N, q x p = 0) (hpp : 0 ≤ q p p) :
@@ -450,9 +459,10 @@ theorem exists_ne_negDef_finrank_eq (hq : q.IsSymm) {N : Submodule ℝ V}
       nlinarith
     nlinarith
 
-/-- If the negative spectral subspace `N` of `q` relative to `g` is neither `0` nor everything,
-shearing it towards a nonzero vector of the complementary nonnegative spectral subspace gives
-another subspace of dimension the negative index of inertia on which `q` is negative definite. -/
+/-- If the negative spectral subspace $`N` of {lean}`q` relative to {lean}`g` is neither $`0` nor
+everything, shearing it towards a nonzero vector of the complementary nonnegative spectral subspace
+gives another subspace of dimension the negative index of inertia on which {lean}`q` is negative
+definite. -/
 private theorem exists_ne_relativeSpectralSubspace_Iio (hg : g.IsSymm)
     (hpos : ∀ v, v ≠ 0 → 0 < g v v) (hq : q.IsSymm) (hN : g.relativeSpectralSubspace q (Iio 0) ≠ ⊥)
     (hN' : g.relativeSpectralSubspace q (Iio 0) ≠ ⊤) :
@@ -477,12 +487,12 @@ private theorem exists_ne_relativeSpectralSubspace_Iio (hg : g.IsSymm)
       hp).2) hpp
   exact ⟨W, hW, hWneg, hWr.trans (finrank_relativeSpectralSubspace_Iio hg hpos hq)⟩
 
-/-- **The negative spectral subspace depends on the positive definite form.** For a symmetric
-bilinear form `q` on a finite-dimensional real space and a positive definite symmetric `g`, some
-other positive definite symmetric `g'` has a different negative spectral subspace of `q` exactly
-when the negative index of inertia of `q` is neither `0` nor the dimension of the space. In the
-two excluded cases the negative spectral subspace is `0`, respectively the whole space, for every
-`g`. -/
+/-- *The negative spectral subspace depends on the positive definite form.* For a symmetric bilinear
+form {lean}`q` on a finite-dimensional real space and a positive definite symmetric {lean}`g`, some
+other positive definite symmetric $`g'` has a different negative spectral subspace of {lean}`q`
+exactly when the negative index of inertia of {lean}`q` is neither $`0` nor the dimension of the
+space. In the two excluded cases the negative spectral subspace is $`0`, respectively the whole
+space, for every {lean}`g`. -/
 theorem exists_relativeSpectralSubspace_Iio_ne_iff (hg : g.IsSymm)
     (hpos : ∀ v, v ≠ 0 → 0 < g v v) (hq : q.IsSymm) :
     (∃ g' : LinearMap.BilinForm ℝ V, g'.IsSymm ∧ (∀ v, v ≠ 0 → 0 < g' v v) ∧
@@ -502,10 +512,11 @@ theorem exists_relativeSpectralSubspace_Iio_ne_iff (hg : g.IsSymm)
     obtain ⟨g', hg', hpos', rfl⟩ := (exists_relativeSpectralSubspace_Iio_eq_iff hq).mpr ⟨hWneg, hWr⟩
     exact ⟨g', hg', hpos', hW⟩
 
-/-- **The positive spectral subspace depends on the positive definite form.** For a symmetric
-bilinear form `q` on a finite-dimensional real space and a positive definite symmetric `g`, some
-other positive definite symmetric `g'` has a different positive spectral subspace of `q` exactly
-when the positive index of inertia of `q` is neither `0` nor the dimension of the space. -/
+/-- *The positive spectral subspace depends on the positive definite form.* For a symmetric bilinear
+form {lean}`q` on a finite-dimensional real space and a positive definite symmetric {lean}`g`, some
+other positive definite symmetric $`g'` has a different positive spectral subspace of {lean}`q`
+exactly when the positive index of inertia of {lean}`q` is neither $`0` nor the dimension of the
+space. -/
 theorem exists_relativeSpectralSubspace_Ioi_ne_iff (hg : g.IsSymm)
     (hpos : ∀ v, v ≠ 0 → 0 < g v v) (hq : q.IsSymm) :
     (∃ g' : LinearMap.BilinForm ℝ V, g'.IsSymm ∧ (∀ v, v ≠ 0 → 0 < g' v v) ∧
@@ -526,7 +537,7 @@ open LinearMap.BilinForm
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
   {g : LinearMap.BilinForm ℝ V} {f : Module.End ℝ V}
 
-/-- **Self-adjoint endomorphisms are diagonalizable.** On a finite-dimensional real space, the
+/-- *Self-adjoint endomorphisms are diagonalizable.* On a finite-dimensional real space, the
 eigenspaces of an endomorphism self-adjoint for a positive definite bilinear form span the space.
 The form need not be symmetric. -/
 theorem iSup_eigenspace_eq_top (hpos : ∀ v, v ≠ 0 → 0 < g v v) (hf : g.IsSelfAdjoint f) :
@@ -554,9 +565,9 @@ namespace ContinuousLinearEquiv
 variable {𝕜 V W : Type*} [NontriviallyNormedField 𝕜] [SeminormedAddCommGroup V] [NormedSpace 𝕜 V]
   [SeminormedAddCommGroup W] [NormedSpace 𝕜 W]
 
-/-- Pulling a form and a metric back along a linear equivalence `e` pulls back their relative
-spectral subspaces: these are carried by `e` to the relative spectral subspaces of the original
-pair. -/
+/-- Pulling a form and a metric back along a linear equivalence {lean}`e` pulls back their relative
+spectral subspaces: these are carried by {lean}`e` to the relative spectral subspaces of the
+original pair. -/
 @[simp]
 theorem map_relativeSpectralSubspace_bilinearComp (e : W ≃L[𝕜] V) (q h : V →L[𝕜] V →L[𝕜] 𝕜)
     (Ω : Set 𝕜) :

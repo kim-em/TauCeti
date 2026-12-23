@@ -11,149 +11,163 @@ public import TauCeti.Analysis.InnerProductSpace.Spectrum
 public import TauCeti.Analysis.InnerProductSpace.Symmetric.FunctionalCalculus
 public import TauCeti.LinearAlgebra.Eigenspace.Nonneg
 import TauCeti.LinearAlgebra.Dimension.DirectSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricted point spectra and point-spectral subspaces
 
-Let `A` be an endomorphism of a vector space `E` over `𝕜 = ℝ` or `ℂ`. This file sets up the
-basis-free vocabulary in which spectral-subspace perturbation estimates are stated.
+Let $`A` be an endomorphism of a vector space $`E` over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`.
+This file sets up the basis-free vocabulary in which spectral-subspace perturbation estimates are
+stated.
 
-* The *restricted point spectrum* `A.restrictedPointSpectrum U` of `A` on a subspace `U` is the
-  set of real `λ` for which some nonzero `x ∈ U` satisfies `A x = λ x`. The subspace `U` need not
-  be invariant under `A`.
-* `A.PointSpectrumIn U Ω` says that this restricted point spectrum is contained in a set
-  `Ω ⊆ ℝ`.
-* The *point-spectral subspace* `A.pointSpectralSubspace Ω` is the sum of the eigenspaces of `A`
-  at the eigenvalues `λ ∈ Ω`, that is, the span of the eigenvectors with eigenvalue in `Ω`.
+* The _restricted point spectrum_ {forward}`Module.End.restrictedPointSpectrum` of $`A` on a
+  subspace $`U` is the set of real $`\lambda` for which some nonzero $`x \in U` satisfies
+  $`A x = \lambda x`. The subspace $`U` need not be invariant under $`A`.
+* {forward}`Module.End.PointSpectrumIn` of $`A`, $`U` and $`\Omega` says that this restricted point
+  spectrum is contained in a set $`\Omega \subseteq \mathbb{R}`.
+* The _point-spectral subspace_ $`\operatorname{pointSpectralSubspace}(A, \Omega)` is the sum of the
+  eigenspaces of $`A` at the eigenvalues $`\lambda \in \Omega`, that is, the span of the
+  eigenvectors with eigenvalue in $`\Omega`.
 
 Eigenspaces for distinct eigenvalues are independent, so an eigenvector lying in
-`A.pointSpectralSubspace Ω` has its eigenvalue in `Ω`: the point-spectral subspace selected by `Ω`
-carries only point spectrum in `Ω` (`Module.End.pointSpectrumIn_pointSpectralSubspace`). This holds
-for every endomorphism, in any dimension.
+$`\operatorname{pointSpectralSubspace}(A, \Omega)` has its eigenvalue in $`\Omega`: the
+point-spectral subspace selected by $`\Omega` carries only point spectrum in $`\Omega`
+({forward}`Module.End.pointSpectrumIn_pointSpectralSubspace`). This holds for every endomorphism, in
+any dimension.
 
 For a symmetric operator on a finite-dimensional inner product space, the eigenspaces at real
-eigenvalues are mutually orthogonal and span `E`. Hence the point-spectral subspaces selected by
-`Ω` and by its complement are orthogonal complements of each other, the point-spectral subspace is
-the span of the vectors of an ordered eigenbasis whose eigenvalues lie in `Ω`, and its orthogonal
-projection is the functional calculus `𝟙_Ω(A)` of the indicator function of `Ω`. When `A` is
-moreover injective, its negative and positive spectral subspaces are complementary. The quadratic
-form `x ↦ re ⟪A x, x⟫` is negative definite on the negative spectral subspace
-`A.pointSpectralSubspace (Iio 0)` and positive definite on the positive spectral subspace
-`A.pointSpectralSubspace (Ioi 0)`.
+eigenvalues are mutually orthogonal and span $`E`. Hence the point-spectral subspaces selected by
+$`\Omega` and by its complement are orthogonal complements of each other, the point-spectral
+subspace is the span of the vectors of an ordered eigenbasis whose eigenvalues lie in $`\Omega`, and
+its orthogonal projection is the functional calculus $`𝟙_{\Omega}(A)` of the indicator function of
+$`\Omega`. When $`A` is moreover injective, its negative and positive spectral subspaces are
+complementary. The quadratic form $`x \mapsto \operatorname{re} \langle A x, x \rangle` is negative
+definite on the negative spectral subspace $`\operatorname{pointSpectralSubspace}(A, (-\infty, 0))`
+and positive definite on the positive spectral subspace
+$`\operatorname{pointSpectralSubspace}(A, (0, \infty))`.
 
-On a finite-dimensional subspace invariant under a symmetric operator, point-spectral containment
-is equivalent to a quadratic-form bound: the restricted point spectrum lies in `(-∞, a]` exactly
-when `re ⟪A x, x⟫ ≤ a ‖x‖²` on the subspace, and in `[a, ∞)` exactly when
-`a ‖x‖² ≤ re ⟪A x, x⟫` there. The implication from the form bound to the spectral containment
-needs neither symmetry, invariance, nor finite dimensionality.
+On a finite-dimensional subspace invariant under a symmetric operator, point-spectral containment is
+equivalent to a quadratic-form bound: the restricted point spectrum lies in $`(-\infty, a]` exactly
+when $`\operatorname{re} \langle A x, x \rangle \le a \|x\|^2` on the subspace, and in
+$`[a, \infty)` exactly when $`a \|x\|^2 \le \operatorname{re} \langle A x, x \rangle` there. The
+implication from the form bound to the spectral containment needs neither symmetry, invariance, nor
+finite dimensionality.
 
 Perturbation bounds for spectral subspaces assume that the spectral data being compared are
 separated. Three forms of this hypothesis are named here, all stated over restricted point spectra
-of two operators `A` on `E` and `B` on `F`: a *separation* `δ ≤ |μ - ν|` with no ordering, an
-*ordered gap* `μ + δ ≤ ν`, and an *interval/exterior gap*, where the spectrum of `A` lies in
-`[a, b]` and that of `B` outside `(a - δ, b + δ)`. The latter two imply the first.
-An *internal gap* additionally records invariance of a subspace and separation of its point
-spectrum from that of its orthogonal complement.
+of two operators $`A` on $`E` and $`B` on $`F`: a _separation_ $`\delta \le |\mu - \nu|` with no
+ordering, an _ordered gap_ $`\mu + \delta \le \nu`, and an _interval/exterior gap_, where the
+spectrum of $`A` lies in $`[a, b]` and that of $`B` outside $`(a - \delta, b + \delta)`. The latter
+two imply the first. An _internal gap_ additionally records invariance of a subspace and separation
+of its point spectrum from that of its orthogonal complement.
 
 ## Main definitions
 
-* `Module.End.restrictedPointSpectrum A U`: the real eigenvalues of `A` with an eigenvector in `U`.
-* `Module.End.PointSpectrumIn A U Ω`: the restricted point spectrum of `A` on `U` lies in `Ω`.
-* `Module.End.pointSpectralSubspace A Ω`: the sum of the eigenspaces of `A` at eigenvalues in `Ω`.
-* `Module.End.PointSpectraSeparated A U B V δ`: the restricted point spectra of `A` on `U` and of
-  `B` on `V` are at distance at least `δ`.
-* `Module.End.PointOrderedGap A U B V δ`: the first lies below the second with margin `δ`.
-* `Module.End.PointIntervalExteriorGap A U B V a b δ`: the first lies in `[a, b]` and the second
-  outside `(a - δ, b + δ)`.
-* `Module.End.PointInternalGap A U δ`: invariance of `U` together with spectral separation
-  between `U` and its orthogonal complement.
+* {forward}`Module.End.restrictedPointSpectrum` of $`A` and $`U`: the real eigenvalues of $`A` with
+  an eigenvector in $`U`.
+* {forward}`Module.End.PointSpectrumIn` of $`A`, $`U` and $`\Omega`: the restricted point spectrum
+  of $`A` on $`U` lies in $`\Omega`.
+* {forward}`Module.End.pointSpectralSubspace` of $`A` and $`\Omega`: the sum of the eigenspaces of
+  $`A` at eigenvalues in $`\Omega`.
+* {forward}`Module.End.PointSpectraSeparated` of $`A`, $`U`, $`B`, $`V` and $`\delta`: the
+  restricted point spectra of $`A` on $`U` and of $`B` on $`V` are at distance at least $`\delta`.
+* {forward}`Module.End.PointOrderedGap` of $`A`, $`U`, $`B`, $`V` and $`\delta`: the first lies
+  below the second with margin $`\delta`.
+* {forward}`Module.End.PointIntervalExteriorGap` of $`A`, $`U`, $`B`, $`V`, $`a`, $`b` and
+  $`\delta`: the first lies in $`[a, b]` and the second outside $`(a - \delta, b + \delta)`.
+* {forward}`Module.End.PointInternalGap` of $`A`, $`U` and $`\delta`: invariance of $`U` together
+  with spectral separation between $`U` and its orthogonal complement.
 
 ## Main statements
 
-* `Module.End.mem_restrictedPointSpectrum_iff`: `λ` lies in the restricted point spectrum on `U`
-  exactly when `A x = λ x` for some nonzero `x ∈ U`.
-* `Module.End.pointSpectrumIn_pointSpectralSubspace`: the point-spectral subspace selected by `Ω`
-  has restricted point spectrum in `Ω`.
-* `Module.End.pointSpectralSubspace_conj`: conjugating by a linear equivalence transports the
-  point-spectral subspaces.
-* `Module.End.map_pointSpectralSubspace_le_of_commute`: an endomorphism commuting with `A`
-  preserves the point-spectral subspaces of `A`.
-* `Module.End.pointSpectralSubspace_sub_smul_id`: the point-spectral subspaces of `A - c` are those
-  of `A` with the selected set shifted by `c`.
-* `Module.End.pointSpectralSubspace_eq_eigenspace`: if `μ` is the only eigenvalue in `Ω`, the
-  point-spectral subspace selected by `Ω` is the eigenspace at `μ`;
-  `Module.End.pointSpectralSubspace_Ico_eq_eigenspace` specialises this to `[a, b)`.
-* `Module.End.finrank_pointSpectralSubspace_eq_finsum_finrank_eigenspace`: in finite dimension, the
-  dimension of `A.pointSpectralSubspace Ω` is the sum of the dimensions of `A.eigenspace μ` over
-  `μ ∈ Ω`.
-* `Module.End.finrank_pointSpectralSubspace_union` and
-  `Module.End.finrank_pointSpectralSubspace_Iio_eq_add`: in finite dimension, these dimensions are
-  additive over disjoint unions, so the eigenvalues below `b` are those below `a` and those in
-  `[a, b)`.
-* `LinearMap.IsSymmetric.orthogonal_pointSpectralSubspace`: for symmetric `A` in finite dimension,
-  `(A.pointSpectralSubspace Ω)ᗮ = A.pointSpectralSubspace Ωᶜ`.
-* `LinearMap.IsSymmetric.finrank_pointSpectralSubspace_add_finrank_pointSpectralSubspace_compl`:
-  the dimensions of the point-spectral subspaces selected by `Ω` and `Ωᶜ` add up to `dim E`; for
-  injective `A` the same holds for `Iio 0` and `Ioi 0`
-  (`IsSymmetric.finrank_pointSpectralSubspace_Iio_zero_add_finrank_pointSpectralSubspace_Ioi_zero`).
-* `LinearMap.IsSymmetric.orthogonal_pointSpectralSubspace_Iio_zero` and
-  `LinearMap.IsSymmetric.orthogonal_pointSpectralSubspace_Ioi_zero`: for injective symmetric `A`,
-  the negative and positive spectral subspaces are orthogonal complements.
-* `LinearMap.IsSymmetric.pointSpectralSubspace_eq_eigenvectorSpan`: the point-spectral subspace is
-  spanned by the vectors of the ordered eigenbasis whose eigenvalues lie in `Ω`.
-* `LinearMap.IsSymmetric.coe_starProjection_pointSpectralSubspace`: its orthogonal projection is
-  the functional calculus of the indicator function of `Ω`.
-* `LinearMap.IsSymmetric.re_inner_apply_self_lt_zero_of_mem_pointSpectralSubspace` and
-  `LinearMap.IsSymmetric.re_inner_apply_self_pos_of_mem_pointSpectralSubspace`: the quadratic form
-  of a symmetric operator is negative definite on its point-spectral subspaces selected by negative
-  reals, and positive definite on those selected by positive reals.
-* `LinearMap.IsSymmetric.eq_starProjection_pointSpectralSubspace_Iio_zero`: for injective
-  symmetric `A`, an idempotent commuting with `A`, with the form of `A` negative definite on its
+* {forward}`Module.End.mem_restrictedPointSpectrum_iff`: $`\lambda` lies in the restricted point
+  spectrum on $`U` exactly when $`A x = \lambda x` for some nonzero $`x \in U`.
+* {forward}`Module.End.pointSpectrumIn_pointSpectralSubspace`: the point-spectral subspace selected
+  by $`\Omega` has restricted point spectrum in $`\Omega`.
+* {forward}`Module.End.pointSpectralSubspace_conj`: conjugating by a linear equivalence transports
+  the point-spectral subspaces.
+* {forward}`Module.End.map_pointSpectralSubspace_le_of_commute`: an endomorphism commuting with $`A`
+  preserves the point-spectral subspaces of $`A`.
+* {forward}`Module.End.pointSpectralSubspace_sub_smul_id`: the point-spectral subspaces of $`A - c`
+  are those of $`A` with the selected set shifted by $`c`.
+* {forward}`Module.End.pointSpectralSubspace_eq_eigenspace`: if $`\mu` is the only eigenvalue in
+  $`\Omega`, the point-spectral subspace selected by $`\Omega` is the eigenspace at $`\mu`;
+  {forward}`Module.End.pointSpectralSubspace_Ico_eq_eigenspace` specialises this to $`[a, b)`.
+* {forward}`Module.End.finrank_pointSpectralSubspace_eq_finsum_finrank_eigenspace`: in finite
+  dimension, the dimension of $`\operatorname{pointSpectralSubspace}(A, \Omega)` is the sum of the
+  dimensions of $`\operatorname{eigenspace}(A, \mu)` over $`\mu \in \Omega`.
+* {forward}`Module.End.finrank_pointSpectralSubspace_union` and
+  {forward}`Module.End.finrank_pointSpectralSubspace_Iio_eq_add`: in finite dimension, these
+  dimensions are additive over disjoint unions, so the eigenvalues below $`b` are those below $`a`
+  and those in $`[a, b)`.
+* {forward}`LinearMap.IsSymmetric.orthogonal_pointSpectralSubspace`: for symmetric $`A` in finite
+  dimension,
+  $`(\operatorname{pointSpectralSubspace}(A, \Omega))^\perp = \operatorname{pointSpectralSubspace}(A, \Omega^c)`.
+* {forward}`LinearMap.IsSymmetric.finrank_pointSpectralSubspace_add_finrank_pointSpectralSubspace_compl`:
+  the dimensions of the point-spectral subspaces selected by $`\Omega` and $`\Omega^c` add up to
+  $`\dim E`; for injective $`A` the same holds for {lean}`Set.Iio (0 : ℝ)` and
+  {lean}`Set.Ioi (0 : ℝ)`
+  ({forward (full := LinearMap.IsSymmetric.finrank_pointSpectralSubspace_Iio_zero_add_finrank_pointSpectralSubspace_Ioi_zero)}`IsSymmetric.finrank_pointSpectralSubspace_Iio_zero_add_finrank_pointSpectralSubspace_Ioi_zero`).
+* {forward}`LinearMap.IsSymmetric.orthogonal_pointSpectralSubspace_Iio_zero` and
+  {forward}`LinearMap.IsSymmetric.orthogonal_pointSpectralSubspace_Ioi_zero`: for injective
+  symmetric $`A`, the negative and positive spectral subspaces are orthogonal complements.
+* {forward}`LinearMap.IsSymmetric.pointSpectralSubspace_eq_eigenvectorSpan`: the point-spectral
+  subspace is spanned by the vectors of the ordered eigenbasis whose eigenvalues lie in $`\Omega`.
+* {forward}`LinearMap.IsSymmetric.coe_starProjection_pointSpectralSubspace`: its orthogonal
+  projection is the functional calculus of the indicator function of $`\Omega`.
+* {forward}`LinearMap.IsSymmetric.re_inner_apply_self_lt_zero_of_mem_pointSpectralSubspace` and
+  {forward}`LinearMap.IsSymmetric.re_inner_apply_self_pos_of_mem_pointSpectralSubspace`: the
+  quadratic form of a symmetric operator is negative definite on its point-spectral subspaces
+  selected by negative reals, and positive definite on those selected by positive reals.
+* {forward}`LinearMap.IsSymmetric.eq_starProjection_pointSpectralSubspace_Iio_zero`: for injective
+  symmetric $`A`, an idempotent commuting with $`A`, with the form of $`A` negative definite on its
   range and positive definite on its kernel, is the orthogonal projection onto the negative
   spectral subspace.
-* `ContinuousLinearMap.abs_le_norm_of_mem_restrictedPointSpectrum`: every real eigenvalue of a
-  bounded operator `T` has absolute value at most `‖T‖`.
-* `ContinuousLinearMap.pointSpectralSubspace_inter_closedBall_norm`: consequently the
-  point-spectral subspaces of `T` only see the selected reals in `[-‖T‖, ‖T‖]`.
-* `ContinuousLinearMap.ker_sub_smul_id_eq_bot_of_not_hasEigenvalue`: if `μ` is not an eigenvalue
-  of a bounded operator `T`, then `T - μ • id` is injective.
-* `ContinuousLinearMap.isSymmetric_sub_smul_id`: shifting a symmetric bounded operator by a real
-  multiple of the identity keeps it symmetric.
-* `LinearMap.IsSymmetric.pointSpectrumIn_Iic_iff`, `LinearMap.IsSymmetric.pointSpectrumIn_Ici_iff`:
-  on a finite-dimensional invariant subspace, point-spectral containment in a half-line is a
-  quadratic-form bound.
-* `LinearMap.IsSymmetric.re_inner_apply_self_nonneg_of_mem_pointSpectralSubspace`: in finite
-  dimensions, the quadratic form of a symmetric operator is positive semidefinite on its
+* {forward}`ContinuousLinearMap.abs_le_norm_of_mem_restrictedPointSpectrum`: every real eigenvalue
+  of a bounded operator $`T` has absolute value at most $`\|T\|`.
+* {forward}`ContinuousLinearMap.pointSpectralSubspace_inter_closedBall_norm`: consequently the
+  point-spectral subspaces of $`T` only see the selected reals in $`[-\|T\|, \|T\|]`.
+* {forward}`ContinuousLinearMap.ker_sub_smul_id_eq_bot_of_not_hasEigenvalue`: if $`\mu` is not an
+  eigenvalue of a bounded operator $`T`, then $`T - \mu \cdot id` is injective.
+* {forward}`ContinuousLinearMap.isSymmetric_sub_smul_id`: shifting a symmetric bounded operator by a
+  real multiple of the identity keeps it symmetric.
+* {forward}`LinearMap.IsSymmetric.pointSpectrumIn_Iic_iff`,
+  {forward}`LinearMap.IsSymmetric.pointSpectrumIn_Ici_iff`: on a finite-dimensional invariant
+  subspace, point-spectral containment in a half-line is a quadratic-form bound.
+* {forward}`LinearMap.IsSymmetric.re_inner_apply_self_nonneg_of_mem_pointSpectralSubspace`: in
+  finite dimensions, the quadratic form of a symmetric operator is positive semidefinite on its
   point-spectral subspaces selected by nonnegative reals.
-* `LinearMap.IsSymmetric.norm_apply_sub_smul_le_of_pointSpectrumIn`,
-  `LinearMap.IsSymmetric.mul_norm_le_norm_apply_sub_smul_of_pointSpectrumIn`: on a
-  finite-dimensional invariant subspace, if every eigenvalue lies within `r` of `c` then
-  `‖T x - c x‖ ≤ r ‖x‖`, and if every eigenvalue is at distance at least `r` from `c` then
-  `r ‖x‖ ≤ ‖T x - c x‖`.
-* `Module.End.PointOrderedGap.pointSpectraSeparated`,
-  `Module.End.PointIntervalExteriorGap.pointSpectraSeparated`: ordered and interval/exterior gaps
-  are separations.
-* `Module.End.pointSpectrumIn_orthogonal_pointSpectralSubspace`: the orthogonal complement
+* {forward}`LinearMap.IsSymmetric.norm_apply_sub_smul_le_of_pointSpectrumIn`,
+  {forward}`LinearMap.IsSymmetric.mul_norm_le_norm_apply_sub_smul_of_pointSpectrumIn`: on a
+  finite-dimensional invariant subspace, if every eigenvalue lies within $`r` of $`c` then
+  $`\|T x - c x\| \le r \|x\|`, and if every eigenvalue is at distance at least $`r` from $`c` then
+  $`r \|x\| \le \|T x - c x\|`.
+* {forward}`Module.End.PointOrderedGap.pointSpectraSeparated`,
+  {forward}`Module.End.PointIntervalExteriorGap.pointSpectraSeparated`: ordered and
+  interval/exterior gaps are separations.
+* {forward}`Module.End.pointSpectrumIn_orthogonal_pointSpectralSubspace`: the orthogonal complement
   of a point-spectral subspace has no eigenvectors with eigenvalues in the selected set.
-* `Module.End.pointInternalGap_pointSpectralSubspace`: a point-spectral subspace of any
-  endomorphism has an internal gap when its selected and complementary *actual eigenvalues*
+* {forward}`Module.End.pointInternalGap_pointSpectralSubspace`: a point-spectral subspace of any
+  endomorphism has an internal gap when its selected and complementary _actual eigenvalues_
   are separated by the stated margin.
-* `Module.End.PointOrderedGap.of_pointSpectrumIn`,
-  `Module.End.PointOrderedGap.of_re_inner_apply_self`: containment on opposite sides of a cut, or
-  opposite quadratic-form bounds, give an ordered gap.
-* `Module.End.PointIntervalExteriorGap.of_re_inner_apply_self`: an upper quadratic-form bound
-  for a bounded operator `T` on `U` and a lower one for `B` on `V` give an interval/exterior gap
-  with interval `[-‖T‖, a]`.
-* `Module.End.exists_pos_pointSpectraSeparated_iff_disjoint`: in finite dimension, two restricted
-  point spectra are separated by a positive distance exactly when they are disjoint.
-* `LinearMap.IsSymmetric.eigenvalues_ne_eigenvalues_of_disjoint`: for symmetric `A` and `B` with
-  disjoint point spectra, eigenbasis eigenvalues of `A` and of `B` are distinct.
+* {forward}`Module.End.PointOrderedGap.of_pointSpectrumIn`,
+  {forward}`Module.End.PointOrderedGap.of_re_inner_apply_self`: containment on opposite sides of a
+  cut, or opposite quadratic-form bounds, give an ordered gap.
+* {forward}`Module.End.PointIntervalExteriorGap.of_re_inner_apply_self`: an upper quadratic-form
+  bound for a bounded operator $`T` on $`U` and a lower one for $`B` on $`V` give an
+  interval/exterior gap with interval $`[-\|T\|, a]`.
+* {forward}`Module.End.exists_pos_pointSpectraSeparated_iff_disjoint`: in finite dimension, two
+  restricted point spectra are separated by a positive distance exactly when they are disjoint.
+* {forward}`LinearMap.IsSymmetric.eigenvalues_ne_eigenvalues_of_disjoint`: for symmetric $`A` and
+  $`B` with disjoint point spectra, eigenbasis eigenvalues of $`A` and of $`B` are distinct.
 
 ## References
 
-* C. Davis, W. M. Kahan, *The rotation of eigenvectors by a perturbation. III*,
-  SIAM J. Numer. Anal. **7** (1970), 1–46.
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer (1997), §VII.3.
+* C. Davis, W. M. Kahan, _The rotation of eigenvectors by a perturbation. III_,
+  SIAM J. Numer. Anal. *7* (1970), 1–46.
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer (1997), §VII.3.
 -/
 
 public section
@@ -168,27 +182,28 @@ variable {𝕜 E : Type*} [RCLike 𝕜] [AddCommGroup E] [Module 𝕜 E]
 
 /-! ### The restricted point spectrum -/
 
-/-- The *restricted point spectrum* of `A` on a subspace `U`: the real numbers `λ` for which `A`
-has an eigenvector in `U` with eigenvalue `λ`. The subspace `U` need not be invariant. -/
+/-- The _restricted point spectrum_ of {lean}`A` on a subspace {lean}`U`: the real numbers
+$`\lambda` for which {lean}`A` has an eigenvector in {lean}`U` with eigenvalue $`\lambda`. The
+subspace {lean}`U` need not be invariant. -/
 def restrictedPointSpectrum (A : Module.End 𝕜 E) (U : Submodule 𝕜 E) : Set ℝ :=
   {μ | ∃ x ∈ U, A.HasEigenvector (μ : 𝕜) x}
 
 variable {A : Module.End 𝕜 E} {U V : Submodule 𝕜 E} {μ : ℝ}
 
-/-- A real number lies in the restricted point spectrum of `A` on `U` exactly when `A x = μ x`
-for some nonzero `x ∈ U`. -/
+/-- A real number lies in the restricted point spectrum of {lean}`A` on {lean}`U` exactly when
+$`A x = \mu x` for some nonzero $`x \in U`. -/
 theorem mem_restrictedPointSpectrum_iff :
     μ ∈ A.restrictedPointSpectrum U ↔ ∃ x ∈ U, x ≠ 0 ∧ A x = (μ : 𝕜) • x := by
   simp [restrictedPointSpectrum, hasEigenvector_iff, and_comm]
 
-/-- A nonzero vector `x ∈ U` with `A x = μ x` places `μ` in the restricted point spectrum of `A`
-on `U`. -/
+/-- A nonzero vector $`x \in U` with $`A x = \mu x` places {lean}`μ` in the restricted point
+spectrum of {lean}`A` on {lean}`U`. -/
 theorem mem_restrictedPointSpectrum {x : E} (hxU : x ∈ U) (hx0 : x ≠ 0)
     (hx : A x = (μ : 𝕜) • x) : μ ∈ A.restrictedPointSpectrum U :=
   mem_restrictedPointSpectrum_iff.mpr ⟨x, hxU, hx0, hx⟩
 
-/-- A real number lies in the restricted point spectrum of `A` on `U` exactly when `U` meets the
-corresponding eigenspace of `A` nontrivially. -/
+/-- A real number lies in the restricted point spectrum of {lean}`A` on {lean}`U` exactly when
+{lean}`U` meets the corresponding eigenspace of {lean}`A` nontrivially. -/
 theorem mem_restrictedPointSpectrum_iff_inf_eigenspace_ne_bot :
     μ ∈ A.restrictedPointSpectrum U ↔ U ⊓ A.eigenspace (μ : 𝕜) ≠ ⊥ := by
   simp [restrictedPointSpectrum, Submodule.ne_bot_iff, hasEigenvector_iff, and_assoc]
@@ -216,19 +231,19 @@ theorem restrictedPointSpectrum_top :
 
 /-! ### Point-spectral containment -/
 
-/-- `A.PointSpectrumIn U Ω` says that every real eigenvalue of `A` carried by an eigenvector in
-`U` lies in `Ω`. -/
+/-- {lean}`A.PointSpectrumIn U Ω` says that every real eigenvalue of {lean}`A` carried by an
+eigenvector in {lean}`U` lies in {lean}`Ω`. -/
 def PointSpectrumIn (A : Module.End 𝕜 E) (U : Submodule 𝕜 E) (Ω : Set ℝ) : Prop :=
   A.restrictedPointSpectrum U ⊆ Ω
 
-/-- Point-spectral containment is equivalent to inclusion of the restricted point spectrum.
-This provides the subset characterization without unfolding `PointSpectrumIn` in client modules. -/
+/-- Point-spectral containment is equivalent to inclusion of the restricted point spectrum. This
+provides the subset characterization without unfolding {name}`PointSpectrumIn` in client modules. -/
 theorem pointSpectrumIn_iff_restrictedPointSpectrum_subset {Ω : Set ℝ} :
     A.PointSpectrumIn U Ω ↔ A.restrictedPointSpectrum U ⊆ Ω :=
   Iff.rfl
 
-/-- Point-spectral containment in `Ω` says that `A x = μ x` with `x ∈ U` nonzero forces
-`μ ∈ Ω`. -/
+/-- Point-spectral containment in {lean}`Ω` says that $`A x = \mu x` with $`x \in U` nonzero forces
+$`\mu \in \Omega`. -/
 theorem pointSpectrumIn_iff {Ω : Set ℝ} :
     A.PointSpectrumIn U Ω ↔ ∀ x ∈ U, x ≠ 0 → ∀ μ : ℝ, A x = (μ : 𝕜) • x → μ ∈ Ω :=
   ⟨fun h _ hxU hx0 _ hx ↦ h (mem_restrictedPointSpectrum hxU hx0 hx), fun h _ hμ ↦
@@ -242,33 +257,35 @@ theorem PointSpectrumIn.mono {Ω Ω' : Set ℝ} (h : A.PointSpectrumIn V Ω) (hU
 
 /-! ### Point-spectral subspaces -/
 
-/-- The *point-spectral subspace* of `A` selected by `Ω ⊆ ℝ`: the sum of the eigenspaces of `A`
-at the eigenvalues in `Ω`, that is, the span of the eigenvectors whose eigenvalue lies in `Ω`
-(`Module.End.pointSpectralSubspace_eq_span`). -/
+/-- The _point-spectral subspace_ of {lean}`A` selected by $`\Omega \subseteq \mathbb{R}`: the sum
+of the eigenspaces of {lean}`A` at the eigenvalues in {lean}`Ω`, that is, the span of the
+eigenvectors whose eigenvalue lies in {lean}`Ω`
+({forward}`Module.End.pointSpectralSubspace_eq_span`). -/
 def pointSpectralSubspace (A : Module.End 𝕜 E) (Ω : Set ℝ) : Submodule 𝕜 E :=
   ⨆ μ ∈ Ω, A.eigenspace (μ : 𝕜)
 
 variable {Ω Ω' : Set ℝ}
 
-/-- The point-spectral subspace selected by `Ω` is the supremum of the eigenspaces of `A` at the
-eigenvalues in `Ω`. -/
+/-- The point-spectral subspace selected by {lean}`Ω` is the supremum of the eigenspaces of
+{lean}`A` at the eigenvalues in {lean}`Ω`. -/
 theorem pointSpectralSubspace_eq_iSup :
     A.pointSpectralSubspace Ω = ⨆ μ ∈ Ω, A.eigenspace (μ : 𝕜) :=
   (rfl)
 
-/-- The point-spectral subspace selected by `Ω` lies in `V` exactly when every eigenspace of `A`
-at an eigenvalue in `Ω` does. -/
+/-- The point-spectral subspace selected by {lean}`Ω` lies in {lean}`V` exactly when every
+eigenspace of {lean}`A` at an eigenvalue in {lean}`Ω` does. -/
 theorem pointSpectralSubspace_le_iff :
     A.pointSpectralSubspace Ω ≤ V ↔ ∀ μ ∈ Ω, A.eigenspace (μ : 𝕜) ≤ V :=
   iSup₂_le_iff
 
-/-- The eigenspace of `A` at an eigenvalue in `Ω` lies in the point-spectral subspace. -/
+/-- The eigenspace of {lean}`A` at an eigenvalue in {lean}`Ω` lies in the point-spectral subspace.
+-/
 theorem eigenspace_le_pointSpectralSubspace (hμ : μ ∈ Ω) :
     A.eigenspace (μ : 𝕜) ≤ A.pointSpectralSubspace Ω :=
   le_biSup (fun ν : ℝ ↦ A.eigenspace (ν : 𝕜)) hμ
 
-/-- The point-spectral subspace selected by `Ω` is the span of the eigenvectors of `A` whose
-eigenvalues lie in `Ω`. -/
+/-- The point-spectral subspace selected by {lean}`Ω` is the span of the eigenvectors of {lean}`A`
+whose eigenvalues lie in {lean}`Ω`. -/
 theorem pointSpectralSubspace_eq_span :
     A.pointSpectralSubspace Ω =
       Submodule.span 𝕜 {x | ∃ μ ∈ Ω, A.HasEigenvector (μ : 𝕜) x} := by
@@ -294,8 +311,8 @@ theorem pointSpectralSubspace_mono (h : Ω ⊆ Ω') :
 theorem pointSpectralSubspace_empty : A.pointSpectralSubspace ∅ = ⊥ := by
   simp [pointSpectralSubspace]
 
-/-- The point-spectral subspace selected by `Ω` vanishes exactly when `A` has no eigenvalue in
-`Ω`. -/
+/-- The point-spectral subspace selected by {lean}`Ω` vanishes exactly when {lean}`A` has no
+eigenvalue in {lean}`Ω`. -/
 @[simp]
 theorem pointSpectralSubspace_eq_bot_iff :
     A.pointSpectralSubspace Ω = ⊥ ↔ ∀ μ ∈ Ω, ¬A.HasEigenvalue (μ : 𝕜) := by
@@ -308,8 +325,8 @@ theorem pointSpectralSubspace_union :
     A.pointSpectralSubspace (Ω ∪ Ω') = A.pointSpectralSubspace Ω ⊔ A.pointSpectralSubspace Ω' :=
   iSup_union
 
-/-- An endomorphism commuting with `A` maps each point-spectral subspace of `A` into itself,
-since it maps each eigenspace of `A` into itself. -/
+/-- An endomorphism commuting with {lean}`A` maps each point-spectral subspace of {lean}`A` into
+itself, since it maps each eigenspace of {lean}`A` into itself. -/
 theorem map_pointSpectralSubspace_le_of_commute {B : Module.End 𝕜 E} (h : Commute A B) :
     (A.pointSpectralSubspace Ω).map B ≤ A.pointSpectralSubspace Ω := by
   refine Submodule.map_le_iff_le_comap.mpr (iSup₂_le fun μ hμ x hx ↦ ?_)
@@ -349,8 +366,8 @@ theorem disjoint_pointSpectralSubspace (h : Disjoint Ω Ω') :
     Disjoint (A.pointSpectralSubspace Ω) (A.pointSpectralSubspace Ω') :=
   (A.eigenspaces_iSupIndep.comp RCLike.ofReal_injective).disjoint_biSup_biSup h
 
-/-- **Spectral containment of point-spectral subspaces.** An eigenvector of `A` lying in the
-point-spectral subspace selected by `Ω` has its eigenvalue in `Ω`. -/
+/-- *Spectral containment of point-spectral subspaces.* An eigenvector of {lean}`A` lying in the
+point-spectral subspace selected by {lean}`Ω` has its eigenvalue in {lean}`Ω`. -/
 theorem pointSpectrumIn_pointSpectralSubspace (A : Module.End 𝕜 E) (Ω : Set ℝ) :
     A.PointSpectrumIn (A.pointSpectralSubspace Ω) Ω := by
   intro μ hμ
@@ -359,8 +376,8 @@ theorem pointSpectrumIn_pointSpectralSubspace (A : Module.End 𝕜 E) (Ω : Set 
   exact hx0 ((disjoint_pointSpectralSubspace (Set.disjoint_singleton_left.mpr hμΩ)).le_bot
     ⟨eigenspace_le_pointSpectralSubspace (Set.mem_singleton μ) (mem_eigenspace_iff.mpr hx), hxΩ⟩)
 
-/-- The point-spectral subspace of `-A` selected by `Ω` is the point-spectral subspace of `A`
-selected by `-Ω`. -/
+/-- The point-spectral subspace of $`-A` selected by {lean}`Ω` is the point-spectral subspace of
+{lean}`A` selected by $`-\Omega`. -/
 @[simp]
 theorem pointSpectralSubspace_neg :
     (-A).pointSpectralSubspace Ω = A.pointSpectralSubspace (-Ω) := by
@@ -374,8 +391,9 @@ theorem pointSpectralSubspace_neg :
   · simpa only [h, neg_neg] using
       eigenspace_le_pointSpectralSubspace (A := -A) (Set.mem_neg.mp hμ)
 
-/-- The point-spectral subspace of `A - c` selected by `Ω` is the point-spectral subspace of `A`
-selected by `Ω + c`: shifting an endomorphism by a real scalar shifts its eigenvalues. -/
+/-- The point-spectral subspace of $`A - c` selected by {lean}`Ω` is the point-spectral subspace of
+{lean}`A` selected by $`\Omega + c`: shifting an endomorphism by a real scalar shifts its
+eigenvalues. -/
 @[simp]
 theorem pointSpectralSubspace_sub_smul_id (c : ℝ) :
     (A - (c : 𝕜) • LinearMap.id).pointSpectralSubspace Ω =
@@ -393,8 +411,8 @@ theorem pointSpectralSubspace_sub_smul_id (c : ℝ) :
     rw [← hμc]
     exact eigenspace_le_pointSpectralSubspace hμ
 
-/-- If `μ ∈ Ω` is the only eigenvalue of `A` in `Ω`, the point-spectral subspace selected by `Ω`
-is the eigenspace at `μ`. -/
+/-- If $`\mu \in \Omega` is the only eigenvalue of {lean}`A` in {lean}`Ω`, the point-spectral
+subspace selected by {lean}`Ω` is the eigenspace at {lean}`μ`. -/
 theorem pointSpectralSubspace_eq_eigenspace (hμ : μ ∈ Ω)
     (h : ∀ ν ∈ Ω, ν ≠ μ → A.eigenspace (ν : 𝕜) = ⊥) :
     A.pointSpectralSubspace Ω = A.eigenspace (μ : 𝕜) := by
@@ -403,8 +421,8 @@ theorem pointSpectralSubspace_eq_eigenspace (hμ : μ ∈ Ω)
   · exact le_rfl
   · simp [h ν hν hνμ]
 
-/-- If `μ ∈ [a, b)` is the only eigenvalue of `A` in `(a, b)` and `a` is not an eigenvalue, the
-point-spectral subspace selected by `[a, b)` is the eigenspace at `μ`. -/
+/-- If $`\mu \in [a, b)` is the only eigenvalue of {lean}`A` in $`(a, b)` and {lean}`a` is not an
+eigenvalue, the point-spectral subspace selected by $`[a, b)` is the eigenspace at {lean}`μ`. -/
 theorem pointSpectralSubspace_Ico_eq_eigenspace {a b : ℝ} (hμ : μ ∈ Set.Ico a b)
     (ha : ¬A.HasEigenvalue (a : 𝕜))
     (h : ∀ ν ∈ Set.Ioo a b, ν ≠ μ → ¬A.HasEigenvalue (ν : 𝕜)) :
@@ -415,13 +433,14 @@ theorem pointSpectralSubspace_Ico_eq_eigenspace {a b : ℝ} (hμ : μ ∈ Set.Ic
   · exact ha
   · exact h ν ⟨hν₁, hν.2⟩ hνμ
 
-/-- The point-spectral subspace of the scalar `c` selected by a set containing `c` is the whole
-space. -/
+/-- The point-spectral subspace of the scalar {lean}`c` selected by a set containing {lean}`c` is
+the whole space. -/
 theorem pointSpectralSubspace_smul_id_of_mem {c : ℝ} (hc : c ∈ Ω) :
     ((c : 𝕜) • LinearMap.id : Module.End 𝕜 E).pointSpectralSubspace Ω = ⊤ :=
   eq_top_iff.mpr fun _ _ ↦ eigenspace_le_pointSpectralSubspace hc (mem_eigenspace_iff.mpr rfl)
 
-/-- The point-spectral subspace of the scalar `c` selected by a set not containing `c` is zero. -/
+/-- The point-spectral subspace of the scalar {lean}`c` selected by a set not containing {lean}`c`
+is zero. -/
 theorem pointSpectralSubspace_smul_id_of_notMem {c : ℝ} (hc : c ∉ Ω) :
     ((c : 𝕜) • LinearMap.id : Module.End 𝕜 E).pointSpectralSubspace Ω = ⊥ := by
   refine eq_bot_iff.mpr (iSup₂_le fun μ hμ x hx ↦ ?_)
@@ -434,23 +453,23 @@ theorem pointSpectralSubspace_smul_id_of_notMem {c : ℝ} (hc : c ∉ Ω) :
   by_contra hx0
   exact hμc (smul_left_injective 𝕜 hx0 hx.symm)
 
-/-- The point-spectral subspace of the identity selected by a set containing `1` is the whole
-space. With `Module.End.pointSpectralSubspace_neg` this also computes it for `-1`. -/
+/-- The point-spectral subspace of the identity selected by a set containing $`1` is the whole
+space. With {name}`Module.End.pointSpectralSubspace_neg` this also computes it for $`-1`. -/
 @[simp]
 theorem pointSpectralSubspace_one_of_mem (h : 1 ∈ Ω) :
     (1 : Module.End 𝕜 E).pointSpectralSubspace Ω = ⊤ := by
   simpa [Module.End.one_eq_id] using pointSpectralSubspace_smul_id_of_mem (𝕜 := 𝕜) (E := E) h
 
-/-- The point-spectral subspace of the identity selected by a set not containing `1` is zero.
-With `Module.End.pointSpectralSubspace_neg` this also computes it for `-1`. -/
+/-- The point-spectral subspace of the identity selected by a set not containing $`1` is zero.
+With {name}`Module.End.pointSpectralSubspace_neg` this also computes it for $`-1`. -/
 @[simp]
 theorem pointSpectralSubspace_one_of_notMem (h : 1 ∉ Ω) :
     (1 : Module.End 𝕜 E).pointSpectralSubspace Ω = ⊥ := by
   simpa [Module.End.one_eq_id] using pointSpectralSubspace_smul_id_of_notMem (𝕜 := 𝕜) (E := E) h
 
-/-- Conjugating an endomorphism by a linear equivalence transports its point-spectral subspaces:
-the point-spectral subspace of `e ∘ A ∘ e⁻¹` selected by `Ω` is the image under `e` of that of
-`A`. -/
+/-- Conjugating an endomorphism by a linear equivalence transports its point-spectral subspaces: the
+point-spectral subspace of $`e \circ A \circ e^{-1}` selected by {lean}`Ω` is the image under
+{lean}`e` of that of {lean}`A`. -/
 theorem pointSpectralSubspace_conj {E' : Type*} [AddCommGroup E'] [Module 𝕜 E']
     (e : E ≃ₗ[𝕜] E') :
     (e.conj A).pointSpectralSubspace Ω = (A.pointSpectralSubspace Ω).map (e : E →ₗ[𝕜] E') := by
@@ -461,16 +480,16 @@ theorem pointSpectralSubspace_conj {E' : Type*} [AddCommGroup E'] [Module 𝕜 E
     simp [LinearEquiv.conj_apply, ← e.symm.injective.eq_iff]
   simp only [pointSpectralSubspace, Submodule.map_iSup, h]
 
-/-- For an injective endomorphism, also selecting the eigenvalue `0` does not change a
+/-- For an injective endomorphism, also selecting the eigenvalue $`0` does not change a
 point-spectral subspace. -/
 theorem pointSpectralSubspace_insert_zero (hA : LinearMap.ker A = ⊥) :
     A.pointSpectralSubspace (insert 0 Ω) = A.pointSpectralSubspace Ω := by
   rw [Set.insert_eq, pointSpectralSubspace_union]
   simp [pointSpectralSubspace, eigenspace_zero, hA]
 
-/-- **Spectral dimension sum formula.** For any endomorphism of a finite-dimensional space, the
-dimension of the point-spectral subspace selected by `Ω` is the sum of the dimensions of its
-eigenspaces at eigenvalues in `Ω` (only finitely many of which are nonzero). -/
+/-- *Spectral dimension sum formula.* For any endomorphism of a finite-dimensional space, the
+dimension of the point-spectral subspace selected by {lean}`Ω` is the sum of the dimensions of its
+eigenspaces at eigenvalues in {lean}`Ω` (only finitely many of which are nonzero). -/
 theorem finrank_pointSpectralSubspace_eq_finsum_finrank_eigenspace [FiniteDimensional 𝕜 E]
     (A : Module.End 𝕜 E) (Ω : Set ℝ) :
     Module.finrank 𝕜 (A.pointSpectralSubspace Ω) =
@@ -509,8 +528,8 @@ theorem finrank_pointSpectralSubspace_union [FiniteDimensional 𝕜 E] (h : Disj
   rw [pointSpectralSubspace_union, ← Submodule.finrank_sup_add_finrank_inf_eq,
     (disjoint_pointSpectralSubspace (A := A) h).eq_bot, finrank_bot, add_zero]
 
-/-- In finite dimension, for `a ≤ b` the eigenvalues of `A` below `b`, counted with multiplicity,
-are those below `a` together with those in `[a, b)`. -/
+/-- In finite dimension, for $`a \le b` the eigenvalues of {lean}`A` below {lean}`b`, counted with
+multiplicity, are those below {lean}`a` together with those in $`[a, b)`. -/
 theorem finrank_pointSpectralSubspace_Iio_eq_add [FiniteDimensional 𝕜 E] {a b : ℝ} (hab : a ≤ b) :
     Module.finrank 𝕜 (A.pointSpectralSubspace (Set.Iio b)) =
       Module.finrank 𝕜 (A.pointSpectralSubspace (Set.Iio a)) +
@@ -518,9 +537,9 @@ theorem finrank_pointSpectralSubspace_Iio_eq_add [FiniteDimensional 𝕜 E] {a b
   rw [← finrank_pointSpectralSubspace_union, Set.Iio_union_Ico_eq_Iio hab]
   exact Set.disjoint_left.mpr fun _ hx hx' ↦ (Set.mem_Iio.mp hx).not_ge hx'.1
 
-/-- Over `ℝ`, the point-spectral subspace selected by `[0, ∞)` is the sum
-`Module.End.nonnegEigenspaces` of the eigenspaces with non-negative eigenvalue, which is defined
-over any ordered ring. -/
+/-- Over $`\mathbb{R}`, the point-spectral subspace selected by $`[0, \infty)` is the sum
+{name}`Module.End.nonnegEigenspaces` of the eigenspaces with non-negative eigenvalue, which is
+defined over any ordered ring. -/
 theorem pointSpectralSubspace_Ici_zero {M : Type*} [AddCommGroup M] [Module ℝ M]
     (f : Module.End ℝ M) : f.pointSpectralSubspace (Set.Ici 0) = nonnegEigenspaces f := by
   simp [pointSpectralSubspace_eq_iSup, nonnegEigenspaces_def]
@@ -547,7 +566,7 @@ theorem isOrtho_pointSpectralSubspace (hA : A.IsSymmetric) {Ω Ω' : Set ℝ} (h
 variable [FiniteDimensional 𝕜 E]
 
 /-- For a symmetric operator on a finite-dimensional space, the point-spectral subspaces selected by
-`Ω` and by its complement together span the space. -/
+{lean}`Ω` and by its complement together span the space. -/
 theorem pointSpectralSubspace_sup_compl_eq_top (hA : A.IsSymmetric) (Ω : Set ℝ) :
     A.pointSpectralSubspace Ω ⊔ A.pointSpectralSubspace Ωᶜ = ⊤ := by
   rw [← Module.End.pointSpectralSubspace_union, Set.union_compl_self, eq_top_iff,
@@ -570,7 +589,8 @@ theorem isCompl_pointSpectralSubspace_Iio_zero_Ioi_zero (hA : A.IsSymmetric)
   exact hA.pointSpectralSubspace_sup_compl_eq_top _
 
 /-- For a symmetric operator on a finite-dimensional space, the orthogonal complement of the
-point-spectral subspace selected by `Ω` is the point-spectral subspace selected by `Ωᶜ`. -/
+point-spectral subspace selected by {lean}`Ω` is the point-spectral subspace selected by
+$`\Omega^c`. -/
 theorem orthogonal_pointSpectralSubspace (hA : A.IsSymmetric) (Ω : Set ℝ) :
     (A.pointSpectralSubspace Ω)ᗮ = A.pointSpectralSubspace Ωᶜ := by
   set P := A.pointSpectralSubspace Ω
@@ -582,7 +602,7 @@ theorem orthogonal_pointSpectralSubspace (hA : A.IsSymmetric) (Ω : Set ℝ) :
         rw [sup_inf_assoc_of_le _ hle, Submodule.inf_orthogonal_eq_bot, sup_bot_eq]
 
 /-- For a symmetric operator on a finite-dimensional space, the dimensions of the point-spectral
-subspaces selected by `Ω` and by its complement add up to the dimension of the space. -/
+subspaces selected by {lean}`Ω` and by its complement add up to the dimension of the space. -/
 theorem finrank_pointSpectralSubspace_add_finrank_pointSpectralSubspace_compl (hA : A.IsSymmetric)
     (Ω : Set ℝ) :
     Module.finrank 𝕜 (A.pointSpectralSubspace Ω) + Module.finrank 𝕜 (A.pointSpectralSubspace Ωᶜ) =
@@ -616,7 +636,7 @@ theorem orthogonal_pointSpectralSubspace_Ioi_zero (hA : A.IsSymmetric)
     Module.End.pointSpectralSubspace_insert_zero hA']
 
 /-- For a symmetric operator on a finite-dimensional space, the point-spectral subspace selected by
-`Ω` is spanned by the vectors of an ordered eigenbasis whose eigenvalues lie in `Ω`. -/
+{lean}`Ω` is spanned by the vectors of an ordered eigenbasis whose eigenvalues lie in {lean}`Ω`. -/
 theorem pointSpectralSubspace_eq_eigenvectorSpan (hA : A.IsSymmetric) {n : ℕ}
     (hn : Module.finrank 𝕜 E = n) (Ω : Set ℝ) :
     A.pointSpectralSubspace Ω = hA.eigenvectorSpan hn {i | hA.eigenvalues hn i ∈ Ω} := by
@@ -643,15 +663,16 @@ theorem pointSpectralSubspace_eq_eigenvectorSpan (hA : A.IsSymmetric) {n : ℕ}
     _ = S := by rw [sup_inf_assoc_of_le _ (hle Ω), hbot, sup_bot_eq]
 
 /-- For a symmetric operator on a finite-dimensional space, the dimension of the point-spectral
-subspace selected by `Ω` is the number of eigenvalues in `Ω`, counted with multiplicity. -/
+subspace selected by {lean}`Ω` is the number of eigenvalues in {lean}`Ω`, counted with multiplicity.
+-/
 theorem finrank_pointSpectralSubspace (hA : A.IsSymmetric) {n : ℕ} (hn : Module.finrank 𝕜 E = n)
     (Ω : Set ℝ) :
     Module.finrank 𝕜 (A.pointSpectralSubspace Ω) = {i | hA.eigenvalues hn i ∈ Ω}.ncard := by
   rw [hA.pointSpectralSubspace_eq_eigenvectorSpan hn, finrank_eigenvectorSpan]
 
-/-- **The point-spectral projector.** For a symmetric operator `A` on a finite-dimensional space,
-the orthogonal projection onto the point-spectral subspace selected by `Ω` is the functional
-calculus `𝟙_Ω(A)` of the indicator function of `Ω`. -/
+/-- *The point-spectral projector.* For a symmetric operator {lean}`A` on a finite-dimensional
+space, the orthogonal projection onto the point-spectral subspace selected by {lean}`Ω` is the
+functional calculus $`𝟙_{\Omega}(A)` of the indicator function of {lean}`Ω`. -/
 theorem coe_starProjection_pointSpectralSubspace (hA : A.IsSymmetric) (Ω : Set ℝ) :
     ((A.pointSpectralSubspace Ω).starProjection : E →ₗ[𝕜] E) = hA.cfc (Ω.indicator 1) := by
   refine (hA.eq_cfc_iff _).mpr fun μ x hx ↦ ?_
@@ -664,8 +685,8 @@ theorem coe_starProjection_pointSpectralSubspace (hA : A.IsSymmetric) (Ω : Set 
       Submodule.starProjection_apply_eq_zero_iff, hA.orthogonal_pointSpectralSubspace]
     exact Module.End.eigenspace_le_pointSpectralSubspace hμ hxμ
 
-/-- **The quadratic form of a symmetric operator is negative definite on a point-spectral
-subspace selected by negative reals**, in particular on its negative spectral subspace. -/
+/-- *The quadratic form of a symmetric operator is negative definite on a point-spectral
+subspace selected by negative reals*, in particular on its negative spectral subspace. -/
 theorem re_inner_apply_self_lt_zero_of_mem_pointSpectralSubspace (hA : A.IsSymmetric)
     {Ω : Set ℝ} (hΩ : Ω ⊆ Set.Iio 0) {v : E} (hv : v ∈ A.pointSpectralSubspace Ω)
     (hv0 : v ≠ 0) :
@@ -691,8 +712,8 @@ theorem re_inner_apply_self_lt_zero_of_mem_pointSpectralSubspace (hA : A.IsSymme
   exact Finset.sum_neg' (fun j _ ↦ hterm j) ⟨i, Finset.mem_univ _,
     mul_neg_of_neg_of_pos (hΩ hiΩ) (by positivity)⟩
 
-/-- **The quadratic form of a symmetric operator is positive definite on a point-spectral
-subspace selected by positive reals**, in particular on its positive spectral subspace. -/
+/-- *The quadratic form of a symmetric operator is positive definite on a point-spectral
+subspace selected by positive reals*, in particular on its positive spectral subspace. -/
 theorem re_inner_apply_self_pos_of_mem_pointSpectralSubspace (hA : A.IsSymmetric)
     {Ω : Set ℝ} (hΩ : Ω ⊆ Set.Ioi 0) {v : E} (hv : v ∈ A.pointSpectralSubspace Ω)
     (hv0 : v ≠ 0) :
@@ -704,10 +725,10 @@ theorem re_inner_apply_self_pos_of_mem_pointSpectralSubspace (hA : A.IsSymmetric
     (fun x hx ↦ by simpa using hΩ (Set.mem_neg.mp hx)) hneg hv0
   simpa only [LinearMap.neg_apply, inner_neg_left, map_neg, neg_lt_zero] using this
 
-/-- **Characterization of the negative spectral projection of an injective symmetric
-operator.** An idempotent `p` commuting with `A`, such that the quadratic form of `A` is negative
-definite on the range of `p` and positive definite on its kernel, is the orthogonal projection onto
-the negative spectral subspace of `A`. -/
+/-- *Characterization of the negative spectral projection of an injective symmetric operator.* An
+idempotent {lean}`p` commuting with {lean}`A`, such that the quadratic form of {lean}`A` is negative
+definite on the range of {lean}`p` and positive definite on its kernel, is the orthogonal projection
+onto the negative spectral subspace of {lean}`A`. -/
 theorem eq_starProjection_pointSpectralSubspace_Iio_zero (hA : A.IsSymmetric)
     (hA' : LinearMap.ker A = ⊥) {p : Module.End 𝕜 E} (hp : IsIdempotentElem p)
     (hcomm : Commute A p) (hneg : ∀ x, p x ≠ 0 → RCLike.re ⟪A (p x), p x⟫_𝕜 < 0)
@@ -744,8 +765,8 @@ namespace Module.End
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   {A : Module.End 𝕜 E} {U : Submodule 𝕜 E} {a : ℝ}
 
-/-- An upper quadratic-form bound `re ⟪A x, x⟫ ≤ a ‖x‖²` on `U` confines the restricted point
-spectrum of `A` on `U` to `(-∞, a]`. -/
+/-- An upper quadratic-form bound $`\operatorname{re} \langle A x, x \rangle \le a \|x\|^2` on
+{lean}`U` confines the restricted point spectrum of {lean}`A` on {lean}`U` to $`(-\infty, a]`. -/
 theorem pointSpectrumIn_Iic_of_re_inner_apply_self_le
     (h : ∀ x ∈ U, RCLike.re ⟪A x, x⟫_𝕜 ≤ a * ‖x‖ ^ 2) : A.PointSpectrumIn U (Set.Iic a) := by
   refine pointSpectrumIn_iff.mpr fun x hxU hx0 μ hx ↦ ?_
@@ -754,8 +775,8 @@ theorem pointSpectrumIn_Iic_of_re_inner_apply_self_le
   norm_cast at this
   exact le_of_mul_le_mul_right this (by positivity)
 
-/-- A lower quadratic-form bound `a ‖x‖² ≤ re ⟪A x, x⟫` on `U` confines the restricted point
-spectrum of `A` on `U` to `[a, ∞)`. -/
+/-- A lower quadratic-form bound $`a \|x\|^2 \le \operatorname{re} \langle A x, x \rangle` on
+{lean}`U` confines the restricted point spectrum of {lean}`A` on {lean}`U` to $`[a, \infty)`. -/
 theorem pointSpectrumIn_Ici_of_le_re_inner_apply_self
     (h : ∀ x ∈ U, a * ‖x‖ ^ 2 ≤ RCLike.re ⟪A x, x⟫_𝕜) : A.PointSpectrumIn U (Set.Ici a) := by
   refine pointSpectrumIn_iff.mpr fun x hxU hx0 μ hx ↦ ?_
@@ -772,7 +793,7 @@ variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpac
   {A : Module.End 𝕜 E} {U : Submodule 𝕜 E} [FiniteDimensional 𝕜 U] {a : ℝ}
 
 /-- The eigenvalues of the restriction of a symmetric operator to a finite-dimensional invariant
-subspace `U` lie in the restricted point spectrum on `U`. -/
+subspace {lean}`U` lie in the restricted point spectrum on {lean}`U`. -/
 private theorem eigenvalues_restrict_mem (hA : A.IsSymmetric) (hU : ∀ x ∈ U, A x ∈ U)
     (i : Fin (Module.finrank 𝕜 U)) :
     (hA.restrict_invariant hU).eigenvalues rfl i ∈ A.restrictedPointSpectrum U := by
@@ -781,9 +802,10 @@ private theorem eigenvalues_restrict_mem (hA : A.IsSymmetric) (hU : ∀ x ∈ U,
   · exact_mod_cast (hB.eigenvectorBasis rfl).orthonormal.ne_zero i
   · exact congrArg Subtype.val (hB.apply_eigenvectorBasis rfl i)
 
-/-- **Upper form bound from point spectrum.** If `U` is a finite-dimensional subspace invariant
-under a symmetric operator `A`, and the restricted point spectrum of `A` on `U` lies in `(-∞, a]`,
-then `re ⟪A x, x⟫ ≤ a ‖x‖²` for every `x ∈ U`. -/
+/-- *Upper form bound from point spectrum.* If {lean}`U` is a finite-dimensional subspace invariant
+under a symmetric operator {lean}`A`, and the restricted point spectrum of {lean}`A` on {lean}`U`
+lies in $`(-\infty, a]`, then $`\operatorname{re} \langle A x, x \rangle \le a \|x\|^2` for every
+$`x \in U`. -/
 theorem re_inner_apply_self_le_of_pointSpectrumIn (hA : A.IsSymmetric) (hU : ∀ x ∈ U, A x ∈ U)
     (h : A.PointSpectrumIn U (Set.Iic a)) {x : E} (hx : x ∈ U) :
     RCLike.re ⟪A x, x⟫_𝕜 ≤ a * ‖x‖ ^ 2 := by
@@ -794,9 +816,10 @@ theorem re_inner_apply_self_le_of_pointSpectrumIn (hA : A.IsSymmetric) (hU : ∀
     ((OrthonormalBasis.mem_spanIndices_iff _).mpr fun i hi ↦ (hi (Set.mem_univ i)).elim)
   simpa [Submodule.coe_inner] using key
 
-/-- **Lower form bound from point spectrum.** If `U` is a finite-dimensional subspace invariant
-under a symmetric operator `A`, and the restricted point spectrum of `A` on `U` lies in `[a, ∞)`,
-then `a ‖x‖² ≤ re ⟪A x, x⟫` for every `x ∈ U`. -/
+/-- *Lower form bound from point spectrum.* If {lean}`U` is a finite-dimensional subspace invariant
+under a symmetric operator {lean}`A`, and the restricted point spectrum of {lean}`A` on {lean}`U`
+lies in $`[a, \infty)`, then $`a \|x\|^2 \le \operatorname{re} \langle A x, x \rangle` for every
+$`x \in U`. -/
 theorem le_re_inner_apply_self_of_pointSpectrumIn (hA : A.IsSymmetric) (hU : ∀ x ∈ U, A x ∈ U)
     (h : A.PointSpectrumIn U (Set.Ici a)) {x : E} (hx : x ∈ U) :
     a * ‖x‖ ^ 2 ≤ RCLike.re ⟪A x, x⟫_𝕜 := by
@@ -807,22 +830,26 @@ theorem le_re_inner_apply_self_of_pointSpectrumIn (hA : A.IsSymmetric) (hU : ∀
     ((OrthonormalBasis.mem_spanIndices_iff _).mpr fun i hi ↦ (hi (Set.mem_univ i)).elim)
   simpa [Submodule.coe_inner] using key
 
-/-- On a finite-dimensional subspace `U` invariant under a symmetric operator `A`, the restricted
-point spectrum lies in `(-∞, a]` exactly when `re ⟪A x, x⟫ ≤ a ‖x‖²` on `U`. -/
+/-- On a finite-dimensional subspace {lean}`U` invariant under a symmetric operator {lean}`A`, the
+restricted point spectrum lies in $`(-\infty, a]` exactly when
+$`\operatorname{re} \langle A x, x \rangle \le a \|x\|^2` on {lean}`U`.
+-/
 theorem pointSpectrumIn_Iic_iff (hA : A.IsSymmetric) (hU : ∀ x ∈ U, A x ∈ U) :
     A.PointSpectrumIn U (Set.Iic a) ↔ ∀ x ∈ U, RCLike.re ⟪A x, x⟫_𝕜 ≤ a * ‖x‖ ^ 2 :=
   ⟨fun h _ hx ↦ hA.re_inner_apply_self_le_of_pointSpectrumIn hU h hx,
     Module.End.pointSpectrumIn_Iic_of_re_inner_apply_self_le⟩
 
-/-- On a finite-dimensional subspace `U` invariant under a symmetric operator `A`, the restricted
-point spectrum lies in `[a, ∞)` exactly when `a ‖x‖² ≤ re ⟪A x, x⟫` on `U`. -/
+/-- On a finite-dimensional subspace {lean}`U` invariant under a symmetric operator {lean}`A`, the
+restricted point spectrum lies in $`[a, \infty)` exactly when
+$`a \|x\|^2 \le \operatorname{re} \langle A x, x \rangle` on {lean}`U`.
+-/
 theorem pointSpectrumIn_Ici_iff (hA : A.IsSymmetric) (hU : ∀ x ∈ U, A x ∈ U) :
     A.PointSpectrumIn U (Set.Ici a) ↔ ∀ x ∈ U, a * ‖x‖ ^ 2 ≤ RCLike.re ⟪A x, x⟫_𝕜 :=
   ⟨fun h _ hx ↦ hA.le_re_inner_apply_self_of_pointSpectrumIn hU h hx,
     Module.End.pointSpectrumIn_Ici_of_le_re_inner_apply_self⟩
 
-/-- **The quadratic form of a symmetric operator is positive semidefinite on a point-spectral
-subspace selected by nonnegative reals**, in particular on its nonnegative spectral subspace. -/
+/-- *The quadratic form of a symmetric operator is positive semidefinite on a point-spectral
+subspace selected by nonnegative reals*, in particular on its nonnegative spectral subspace. -/
 theorem re_inner_apply_self_nonneg_of_mem_pointSpectralSubspace [FiniteDimensional 𝕜 E]
     (hA : A.IsSymmetric) {Ω : Set ℝ} (hΩ : Ω ⊆ Set.Ici 0) {v : E}
     (hv : v ∈ A.pointSpectralSubspace Ω) :
@@ -840,7 +867,7 @@ namespace LinearMap.IsSymmetric
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   {T : Module.End 𝕜 E} {U : Submodule 𝕜 E} [FiniteDimensional 𝕜 U] {c r : ℝ}
 
-/-- `‖T x - c x‖²` and `‖x‖²` in an ordered eigenbasis of a symmetric `T`. -/
+/-- $`\|T x - c x\|^2` and $`\|x\|^2` in an ordered eigenbasis of a symmetric {lean}`T`. -/
 private theorem sq_norm_apply_sub_smul_eq_sum [FiniteDimensional 𝕜 E] (hT : T.IsSymmetric) (c : ℝ)
     (x : E) :
     ‖T x - (c : 𝕜) • x‖ ^ 2 = ∑ i, (hT.eigenvalues rfl i - c) ^ 2 *
@@ -854,9 +881,9 @@ private theorem sq_norm_apply_sub_smul_eq_sum [FiniteDimensional 𝕜 E] (hT : T
   refine ⟨by simpa using h, ?_⟩
   rw [← (hT.eigenvectorBasis rfl).repr.norm_map, EuclideanSpace.norm_sq_eq]
 
-/-- **Norm bound from point spectrum.** If `U` is a finite-dimensional subspace invariant under a
-symmetric operator `T`, and every eigenvalue of `T` on `U` lies within `r` of `c`, then
-`‖T x - c x‖ ≤ r ‖x‖` for every `x ∈ U`. -/
+/-- *Norm bound from point spectrum.* If {lean}`U` is a finite-dimensional subspace invariant under
+a symmetric operator {lean}`T`, and every eigenvalue of {lean}`T` on {lean}`U` lies within {lean}`r`
+of {lean}`c`, then $`\|T x - c x\| \le r \|x\|` for every $`x \in U`. -/
 theorem norm_apply_sub_smul_le_of_pointSpectrumIn (hT : T.IsSymmetric) (hU : ∀ x ∈ U, T x ∈ U)
     (h : T.PointSpectrumIn U (Metric.closedBall c r)) {x : E} (hxU : x ∈ U) :
     ‖T x - (c : 𝕜) • x‖ ≤ r * ‖x‖ := by
@@ -879,9 +906,9 @@ theorem norm_apply_sub_smul_le_of_pointSpectrumIn (hT : T.IsSymmetric) (hU : ∀
   refine Finset.sum_le_sum fun i _ ↦ mul_le_mul_of_nonneg_right ?_ (sq_nonneg _)
   simpa only [sq_abs] using pow_le_pow_left₀ (abs_nonneg _) (hev i) 2
 
-/-- **Lower norm bound from point spectrum.** If `U` is a finite-dimensional subspace invariant
-under a symmetric operator `T`, and every eigenvalue of `T` on `U` is at distance at least `r`
-from `c`, then `r ‖x‖ ≤ ‖T x - c x‖` for every `x ∈ U`. -/
+/-- *Lower norm bound from point spectrum.* If {lean}`U` is a finite-dimensional subspace invariant
+under a symmetric operator {lean}`T`, and every eigenvalue of {lean}`T` on {lean}`U` is at distance
+at least {lean}`r` from {lean}`c`, then $`r \|x\| \le \|T x - c x\|` for every $`x \in U`. -/
 theorem mul_norm_le_norm_apply_sub_smul_of_pointSpectrumIn (hT : T.IsSymmetric)
     (hU : ∀ x ∈ U, T x ∈ U) (h : T.PointSpectrumIn U (Metric.ball c r)ᶜ) {x : E} (hxU : x ∈ U) :
     r * ‖x‖ ≤ ‖T x - (c : 𝕜) • x‖ := by
@@ -905,8 +932,8 @@ namespace ContinuousLinearMap
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- Every real eigenvalue of a bounded operator `T`, carried by any subspace, has absolute value
-at most `‖T‖`. -/
+/-- Every real eigenvalue of a bounded operator {lean}`T`, carried by any subspace, has absolute
+value at most $`\|T\|`. -/
 theorem abs_le_norm_of_mem_restrictedPointSpectrum {T : E →L[𝕜] E} {U : Submodule 𝕜 E} {μ : ℝ}
     (hμ : μ ∈ restrictedPointSpectrum (T : E →ₗ[𝕜] E) U) : |μ| ≤ ‖T‖ := by
   obtain ⟨x, -, hx0, hx⟩ := mem_restrictedPointSpectrum_iff.mp hμ
@@ -914,16 +941,16 @@ theorem abs_le_norm_of_mem_restrictedPointSpectrum {T : E →L[𝕜] E} {U : Sub
   rw [← coe_coe, hx, norm_smul, RCLike.norm_ofReal] at h
   exact le_of_mul_le_mul_right h (norm_pos_iff.mpr hx0)
 
-/-- A bounded operator `T` has no eigenvector for a real eigenvalue of absolute value larger than
-`‖T‖`. -/
+/-- A bounded operator {lean}`T` has no eigenvector for a real eigenvalue of absolute value larger
+than $`\|T\|`. -/
 theorem eigenspace_eq_bot_of_norm_lt_abs {T : E →L[𝕜] E} {μ : ℝ} (hμ : ‖T‖ < |μ|) :
     eigenspace (T : E →ₗ[𝕜] E) (μ : 𝕜) = ⊥ := by
   by_contra h
   refine hμ.not_ge (abs_le_norm_of_mem_restrictedPointSpectrum (U := ⊤) ?_)
   rwa [mem_restrictedPointSpectrum_iff_inf_eigenspace_ne_bot, top_inf_eq]
 
-/-- The point-spectral subspace of a bounded operator `T` selected by `Ω` only depends on the
-reals of `Ω` in `[-‖T‖, ‖T‖]`, where all real eigenvalues of `T` lie. -/
+/-- The point-spectral subspace of a bounded operator {lean}`T` selected by {lean}`Ω` only depends
+on the reals of {lean}`Ω` in $`[-\|T\|, \|T\|]`, where all real eigenvalues of {lean}`T` lie. -/
 @[simp]
 theorem pointSpectralSubspace_inter_closedBall_norm (T : E →L[𝕜] E) (Ω : Set ℝ) :
     pointSpectralSubspace (T : E →ₗ[𝕜] E) (Ω ∩ Metric.closedBall 0 ‖T‖) =
@@ -936,7 +963,7 @@ theorem pointSpectralSubspace_inter_closedBall_norm (T : E →L[𝕜] E) (Ω : S
   · rw [eigenspace_eq_bot_of_norm_lt_abs (not_le.1 h)]
     exact bot_le
 
-/-- If `μ` is not an eigenvalue of `T`, then `T - μ • id` has trivial kernel. -/
+/-- If {lean}`μ` is not an eigenvalue of {lean}`T`, then $`T - \mu \cdot id` has trivial kernel. -/
 theorem ker_sub_smul_id_eq_bot_of_not_hasEigenvalue {T : E →L[𝕜] E} {μ : 𝕜}
     (hT : ¬HasEigenvalue (T : E →ₗ[𝕜] E) μ) :
     LinearMap.ker ((T - μ • ContinuousLinearMap.id 𝕜 E : E →L[𝕜] E) : E →ₗ[𝕜] E) = ⊥ := by
@@ -952,8 +979,8 @@ namespace ContinuousLinearMap
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
 open scoped ComplexConjugate in
-/-- Shifting a symmetric operator by a real multiple `c` of the identity, given as a scalar fixed
-by conjugation, keeps it symmetric. -/
+/-- Shifting a symmetric operator by a real multiple {lean}`c` of the identity, given as a scalar
+fixed by conjugation, keeps it symmetric. -/
 theorem isSymmetric_sub_smul_id {T : E →L[𝕜] E} (hT : (T : E →ₗ[𝕜] E).IsSymmetric) {c : 𝕜}
     (hc : conj c = c) :
     ((T - c • ContinuousLinearMap.id 𝕜 E : E →L[𝕜] E) : E →ₗ[𝕜] E).IsSymmetric := by
@@ -971,21 +998,22 @@ variable {𝕜 E F : Type*} [RCLike 𝕜] [AddCommGroup E] [Module 𝕜 E] [AddC
   {A : Module.End 𝕜 E} {B : Module.End 𝕜 F} {U U' : Submodule 𝕜 E} {V V' : Submodule 𝕜 F}
   {a b δ δ' : ℝ}
 
-/-- `A.PointSpectraSeparated U B V δ` says that the restricted point spectra of `A` on `U` and of
-`B` on `V` are at distance at least `δ`: `δ ≤ |μ - ν|` for every eigenvalue `μ` of `A` carried by
-`U` and every eigenvalue `ν` of `B` carried by `V`. No ordering of the two spectra is implied. -/
+/-- {lean}`A.PointSpectraSeparated U B V δ` says that the restricted point spectra of {lean}`A` on
+{lean}`U` and of {lean}`B` on {lean}`V` are at distance at least {lean}`δ`:
+$`\delta \le |\mu - \nu|` for every eigenvalue $`\mu` of {lean}`A` carried by {lean}`U` and every
+eigenvalue $`\nu` of {lean}`B` carried by {lean}`V`. No ordering of the two spectra is implied. -/
 def PointSpectraSeparated (A : Module.End 𝕜 E) (U : Submodule 𝕜 E) (B : Module.End 𝕜 F)
     (V : Submodule 𝕜 F) (δ : ℝ) : Prop :=
   ∀ μ ∈ A.restrictedPointSpectrum U, ∀ ν ∈ B.restrictedPointSpectrum V, δ ≤ |μ - ν|
 
-/-- Restatement of `Module.End.PointSpectraSeparated` in terms of the restricted point
+/-- Restatement of {name}`Module.End.PointSpectraSeparated` in terms of the restricted point
 spectra. -/
 theorem pointSpectraSeparated_iff :
     A.PointSpectraSeparated U B V δ ↔
       ∀ μ ∈ A.restrictedPointSpectrum U, ∀ ν ∈ B.restrictedPointSpectrum V, δ ≤ |μ - ν| :=
   Iff.rfl
 
-/-- Eigenvalues carried by separated subspaces are at distance at least `δ`. -/
+/-- Eigenvalues carried by separated subspaces are at distance at least {lean}`δ`. -/
 theorem PointSpectraSeparated.le_abs_sub (h : A.PointSpectraSeparated U B V δ) {μ ν : ℝ}
     (hμ : μ ∈ A.restrictedPointSpectrum U) (hν : ν ∈ B.restrictedPointSpectrum V) :
     δ ≤ |μ - ν| :=
@@ -1007,8 +1035,8 @@ theorem PointSpectraSeparated.mono (h : A.PointSpectraSeparated U B V δ) (hU : 
   fun μ hμ ν hν ↦
     hδ.trans (h μ (restrictedPointSpectrum_mono hU hμ) ν (restrictedPointSpectrum_mono hV hν))
 
-/-- Restricted point spectra lying in sets `Ω` and `Ω'` at distance at least `δ` from each other
-are separated by `δ`. -/
+/-- Restricted point spectra lying in sets {lean}`Ω` and {lean}`Ω'` at distance at least {lean}`δ`
+from each other are separated by {lean}`δ`. -/
 theorem PointSpectraSeparated.of_pointSpectrumIn {Ω Ω' : Set ℝ} (hA : A.PointSpectrumIn U Ω)
     (hB : B.PointSpectrumIn V Ω') (hΩ : ∀ μ ∈ Ω, ∀ ν ∈ Ω', δ ≤ |μ - ν|) :
     A.PointSpectraSeparated U B V δ :=
@@ -1019,29 +1047,30 @@ theorem PointSpectraSeparated.disjoint (h : A.PointSpectraSeparated U B V δ) (h
     Disjoint (A.restrictedPointSpectrum U) (B.restrictedPointSpectrum V) :=
   Set.disjoint_left.mpr fun μ hμ hν ↦ (h μ hμ μ hν).not_gt (by simpa using hδ)
 
-/-- Point-spectral subspaces selected by sets `Ω` and `Ω'` at distance at least `δ` from each other
-carry point spectra separated by `δ`. -/
+/-- Point-spectral subspaces selected by sets {lean}`Ω` and {lean}`Ω'` at distance at least
+{lean}`δ` from each other carry point spectra separated by {lean}`δ`. -/
 theorem pointSpectraSeparated_pointSpectralSubspace (A : Module.End 𝕜 E) (B : Module.End 𝕜 F)
     {Ω Ω' : Set ℝ} (hΩ : ∀ μ ∈ Ω, ∀ ν ∈ Ω', δ ≤ |μ - ν|) :
     A.PointSpectraSeparated (A.pointSpectralSubspace Ω) B (B.pointSpectralSubspace Ω') δ :=
   .of_pointSpectrumIn (A.pointSpectrumIn_pointSpectralSubspace Ω)
     (B.pointSpectrumIn_pointSpectralSubspace Ω') hΩ
 
-/-- `A.PointOrderedGap U B V δ` says that the restricted point spectrum of `A` on `U` lies below
-that of `B` on `V` with margin `δ`: `μ + δ ≤ ν` for every eigenvalue `μ` of `A` carried by `U` and
-every eigenvalue `ν` of `B` carried by `V`. -/
+/-- {lean}`A.PointOrderedGap U B V δ` says that the restricted point spectrum of {lean}`A` on
+{lean}`U` lies below that of {lean}`B` on {lean}`V` with margin {lean}`δ`: $`\mu + \delta \le \nu`
+for every eigenvalue $`\mu` of {lean}`A` carried by {lean}`U` and every eigenvalue $`\nu` of
+{lean}`B` carried by {lean}`V`. -/
 def PointOrderedGap (A : Module.End 𝕜 E) (U : Submodule 𝕜 E) (B : Module.End 𝕜 F)
     (V : Submodule 𝕜 F) (δ : ℝ) : Prop :=
   ∀ μ ∈ A.restrictedPointSpectrum U, ∀ ν ∈ B.restrictedPointSpectrum V, μ + δ ≤ ν
 
-/-- Restatement of `Module.End.PointOrderedGap` in terms of the restricted point spectra. -/
+/-- Restatement of {name}`Module.End.PointOrderedGap` in terms of the restricted point spectra. -/
 theorem pointOrderedGap_iff :
     A.PointOrderedGap U B V δ ↔
       ∀ μ ∈ A.restrictedPointSpectrum U, ∀ ν ∈ B.restrictedPointSpectrum V, μ + δ ≤ ν :=
   Iff.rfl
 
-/-- An eigenvalue of `A` carried by `U` lies at least `δ` below every eigenvalue of `B`
-carried by `V`. -/
+/-- An eigenvalue of {lean}`A` carried by {lean}`U` lies at least {lean}`δ` below every eigenvalue
+of {lean}`B` carried by {lean}`V`. -/
 theorem PointOrderedGap.add_le (h : A.PointOrderedGap U B V δ) {μ ν : ℝ}
     (hμ : μ ∈ A.restrictedPointSpectrum U) (hν : ν ∈ B.restrictedPointSpectrum V) : μ + δ ≤ ν :=
   h μ hμ ν hν
@@ -1052,15 +1081,16 @@ theorem PointOrderedGap.mono (h : A.PointOrderedGap U B V δ) (hU : U' ≤ U) (h
   have := h μ (restrictedPointSpectrum_mono hU hμ) ν (restrictedPointSpectrum_mono hV hν)
   linarith
 
-/-- **An ordered gap is a separation.** If the restricted point spectrum of `A` on `U` lies below
-that of `B` on `V` with margin `δ`, the two are separated by `δ`. -/
+/-- *An ordered gap is a separation.* If the restricted point spectrum of {lean}`A` on {lean}`U`
+lies below that of {lean}`B` on {lean}`V` with margin {lean}`δ`, the two are separated by {lean}`δ`.
+-/
 theorem PointOrderedGap.pointSpectraSeparated (h : A.PointOrderedGap U B V δ) :
     A.PointSpectraSeparated U B V δ := fun μ hμ ν hν ↦
   (le_sub_iff_add_le'.mpr (h μ hμ ν hν)).trans ((le_abs_self _).trans_eq (abs_sub_comm ν μ))
 
-/-- **Opposite-side containment gives an ordered gap.** If the restricted point spectrum of `A`
-on `U` lies in `(-∞, a]` and that of `B` on `V` lies in `[a + δ, ∞)`, then they are ordered with
-margin `δ`. -/
+/-- *Opposite-side containment gives an ordered gap.* If the restricted point spectrum of {lean}`A`
+on {lean}`U` lies in $`(-\infty, a]` and that of {lean}`B` on {lean}`V` lies in
+$`[a + \delta, \infty)`, then they are ordered with margin {lean}`δ`. -/
 theorem PointOrderedGap.of_pointSpectrumIn (hA : A.PointSpectrumIn U (Set.Iic a))
     (hB : B.PointSpectrumIn V (Set.Ici (a + δ))) : A.PointOrderedGap U B V δ :=
   fun μ hμ ν hν ↦ by
@@ -1068,22 +1098,22 @@ theorem PointOrderedGap.of_pointSpectrumIn (hA : A.PointSpectrumIn U (Set.Iic a)
     have h₂ : a + δ ≤ ν := hB hν
     linarith
 
-/-- The point-spectral subspaces of `A` selected by `(-∞, a]` and by `[a + δ, ∞)` carry point
-spectra ordered with margin `δ`. -/
+/-- The point-spectral subspaces of {lean}`A` selected by $`(-\infty, a]` and by
+$`[a + \delta, \infty)` carry point spectra ordered with margin {lean}`δ`. -/
 theorem pointOrderedGap_pointSpectralSubspace (A : Module.End 𝕜 E) (a δ : ℝ) :
     A.PointOrderedGap (A.pointSpectralSubspace (Set.Iic a)) A
       (A.pointSpectralSubspace (Set.Ici (a + δ))) δ :=
   .of_pointSpectrumIn (A.pointSpectrumIn_pointSpectralSubspace _)
     (A.pointSpectrumIn_pointSpectralSubspace _)
 
-/-- `A.PointIntervalExteriorGap U B V a b δ` says that the restricted point spectrum of `A` on
-`U` lies in the interval `[a, b]`, while that of `B` on `V` lies outside its enlargement
-`(a - δ, b + δ)`. -/
+/-- {lean}`A.PointIntervalExteriorGap U B V a b δ` says that the restricted point spectrum of
+{lean}`A` on {lean}`U` lies in the interval $`[a, b]`, while that of {lean}`B` on {lean}`V` lies
+outside its enlargement $`(a - \delta, b + \delta)`. -/
 structure PointIntervalExteriorGap (A : Module.End 𝕜 E) (U : Submodule 𝕜 E)
     (B : Module.End 𝕜 F) (V : Submodule 𝕜 F) (a b δ : ℝ) : Prop where
-  /-- The restricted point spectrum of `A` on `U` lies in `[a, b]`. -/
+  /-- The restricted point spectrum of {lean}`A` on {lean}`U` lies in $`[a, b]`. -/
   pointSpectrumIn_Icc : A.PointSpectrumIn U (Set.Icc a b)
-  /-- The restricted point spectrum of `B` on `V` avoids `(a - δ, b + δ)`. -/
+  /-- The restricted point spectrum of {lean}`B` on {lean}`V` avoids $`(a - \delta, b + \delta)`. -/
   pointSpectrumIn_compl_Ioo : B.PointSpectrumIn V (Set.Ioo (a - δ) (b + δ))ᶜ
 
 /-- An interval/exterior gap passes to smaller subspaces and smaller margins. -/
@@ -1093,9 +1123,9 @@ theorem PointIntervalExteriorGap.mono (h : A.PointIntervalExteriorGap U B V a b 
   pointSpectrumIn_compl_Ioo := h.pointSpectrumIn_compl_Ioo.mono hV
     (Set.compl_subset_compl.mpr (Set.Ioo_subset_Ioo (by linarith) (by linarith)))
 
-/-- **An interval/exterior gap is a separation.** If the restricted point spectrum of `A` on `U`
-lies in `[a, b]` and that of `B` on `V` lies outside `(a - δ, b + δ)`, the two are separated
-by `δ`. -/
+/-- *An interval/exterior gap is a separation.* If the restricted point spectrum of {lean}`A` on
+{lean}`U` lies in $`[a, b]` and that of {lean}`B` on {lean}`V` lies outside
+$`(a - \delta, b + \delta)`, the two are separated by {lean}`δ`. -/
 theorem PointIntervalExteriorGap.pointSpectraSeparated
     (h : A.PointIntervalExteriorGap U B V a b δ) : A.PointSpectraSeparated U B V δ := by
   refine .of_pointSpectrumIn h.pointSpectrumIn_Icc h.pointSpectrumIn_compl_Ioo ?_
@@ -1105,8 +1135,8 @@ theorem PointIntervalExteriorGap.pointSpectraSeparated
   · exact le_abs.mpr (Or.inl (by linarith))
   · exact le_abs.mpr (Or.inr (by linarith))
 
-/-- The point-spectral subspaces of `A` selected by `[a, b]` and by the complement of
-`(a - δ, b + δ)` satisfy the interval/exterior gap. -/
+/-- The point-spectral subspaces of {lean}`A` selected by $`[a, b]` and by the complement of
+$`(a - \delta, b + \delta)` satisfy the interval/exterior gap. -/
 theorem pointIntervalExteriorGap_pointSpectralSubspace (A : Module.End 𝕜 E) (a b δ : ℝ) :
     A.PointIntervalExteriorGap (A.pointSpectralSubspace (Set.Icc a b)) A
       (A.pointSpectralSubspace (Set.Ioo (a - δ) (b + δ))ᶜ) a b δ :=
@@ -1147,7 +1177,7 @@ section Separation
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   {A : Module.End 𝕜 E} {U : Submodule 𝕜 E} {δ δ' : ℝ}
 
-/-- An invariant subspace whose restricted point spectrum is separated by at least `δ`
+/-- An invariant subspace whose restricted point spectrum is separated by at least {lean}`δ`
 from the restricted point spectrum of its orthogonal complement. -/
 structure PointInternalGap (A : Module.End 𝕜 E) (U : Submodule 𝕜 E) (δ : ℝ) : Prop where
   /-- The selected subspace is preserved by the operator. -/
@@ -1172,8 +1202,8 @@ theorem PointInternalGap.of_pointSpectrumIn {s t : Set ℝ}
     (hsep : ∀ a ∈ s, ∀ b ∈ t, δ ≤ |a - b|) : A.PointInternalGap U δ :=
   ⟨hU, PointSpectraSeparated.of_pointSpectrumIn hs ht hsep⟩
 
-/-- The orthogonal complement of the point-spectral subspace selected by `Ω` carries
-no eigenvalues belonging to `Ω`. No symmetry or finite-dimensionality assumption is needed. -/
+/-- The orthogonal complement of the point-spectral subspace selected by {lean}`Ω` carries
+no eigenvalues belonging to {lean}`Ω`. No symmetry or finite-dimensionality assumption is needed. -/
 theorem pointSpectrumIn_orthogonal_pointSpectralSubspace (A : Module.End 𝕜 E) (Ω : Set ℝ) :
     A.PointSpectrumIn (A.pointSpectralSubspace Ω)ᗮ Ωᶜ := by
   refine pointSpectrumIn_iff.mpr fun x hxOrth hx0 μ hxEig ↦ ?_
@@ -1187,9 +1217,9 @@ theorem pointSpectrumIn_orthogonal_pointSpectralSubspace (A : Module.End 𝕜 E)
     simpa only [Submodule.inf_orthogonal_eq_bot, Submodule.mem_bot] using hxbot
   exact hx0 hxzero
 
-/-- A spectral subspace of any endomorphism has an internal point-spectrum gap if the
-*actual eigenvalues* selected by `Ω` are separated from those in `Ωᶜ` by at least `δ`.
-The separation hypothesis only quantifies over eigenvalues of `A`, not all real numbers. -/
+/-- A spectral subspace of any endomorphism has an internal point-spectrum gap if the _actual
+eigenvalues_ selected by {lean}`Ω` are separated from those in $`\Omega^c` by at least {lean}`δ`.
+The separation hypothesis only quantifies over eigenvalues of {lean}`A`, not all real numbers. -/
 theorem pointInternalGap_pointSpectralSubspace (A : Module.End 𝕜 E) (Ω : Set ℝ)
     (hΩ : ∀ μ ∈ Ω ∩ A.restrictedPointSpectrum ⊤,
       ∀ ν ∈ Ωᶜ ∩ A.restrictedPointSpectrum ⊤, δ ≤ |μ - ν|) :
@@ -1212,18 +1242,21 @@ variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSp
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] {A : Module.End 𝕜 E} {B : Module.End 𝕜 F}
   {U : Submodule 𝕜 E} {V : Submodule 𝕜 F} {a δ : ℝ}
 
-/-- **Form bounds give an ordered gap.** If `re ⟪A x, x⟫ ≤ a ‖x‖²` on `U` and
-`(a + δ) ‖y‖² ≤ re ⟪B y, y⟫` on `V`, then the restricted point spectra of `A` on `U` and of `B` on
-`V` are ordered with margin `δ`. -/
+/-- *Form bounds give an ordered gap.* If $`\operatorname{re} \langle A x, x \rangle \le a \|x\|^2`
+on {lean}`U` and $`(a + \delta) \|y\|^2 \le \operatorname{re} \langle B y, y \rangle` on {lean}`V`,
+then the restricted point spectra of {lean}`A` on {lean}`U` and of {lean}`B` on {lean}`V` are
+ordered with margin {lean}`δ`. -/
 theorem PointOrderedGap.of_re_inner_apply_self
     (hA : ∀ x ∈ U, RCLike.re ⟪A x, x⟫_𝕜 ≤ a * ‖x‖ ^ 2)
     (hB : ∀ y ∈ V, (a + δ) * ‖y‖ ^ 2 ≤ RCLike.re ⟪B y, y⟫_𝕜) : A.PointOrderedGap U B V δ :=
   .of_pointSpectrumIn (pointSpectrumIn_Iic_of_re_inner_apply_self_le hA)
     (pointSpectrumIn_Ici_of_le_re_inner_apply_self hB)
 
-/-- **Form bounds give an interval/exterior gap.** If `re ⟪T x, x⟫ ≤ a ‖x‖²` on `U` and
-`b ‖y‖² ≤ re ⟪B y, y⟫` on `V`, then the restricted point spectrum of `T` on `U` lies in
-`[-‖T‖, a]` and that of `B` on `V` avoids `(-‖T‖ - (b - a), b)`. -/
+/-- *Form bounds give an interval/exterior gap.* If
+$`\operatorname{re} \langle T x, x \rangle \le a \|x\|^2` on {lean}`U` and
+$`b \|y\|^2 \le \operatorname{re} \langle B y, y \rangle` on {lean}`V`, then the restricted point
+spectrum of {lean}`T` on {lean}`U` lies in $`[-\|T\|, a]` and that of {lean}`B` on {lean}`V` avoids
+$`(-\|T\| - (b - a), b)`. -/
 theorem PointIntervalExteriorGap.of_re_inner_apply_self {T : E →L[𝕜] E} {b : ℝ}
     (hT : ∀ x ∈ U, RCLike.re ⟪T x, x⟫_𝕜 ≤ a * ‖x‖ ^ 2)
     (hB : ∀ y ∈ V, b * ‖y‖ ^ 2 ≤ RCLike.re ⟪B y, y⟫_𝕜) :
@@ -1249,8 +1282,8 @@ variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSp
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 F]
   {A : E →ₗ[𝕜] E} {B : F →ₗ[𝕜] F} {n m : ℕ}
 
-/-- If the real point spectra of symmetric `A` and `B` are disjoint, then no eigenvalue of an
-ordered eigenbasis of `A` equals one of an ordered eigenbasis of `B`. -/
+/-- If the real point spectra of symmetric {lean}`A` and {lean}`B` are disjoint, then no eigenvalue
+of an ordered eigenbasis of {lean}`A` equals one of an ordered eigenbasis of {lean}`B`. -/
 theorem eigenvalues_ne_eigenvalues_of_disjoint (hA : A.IsSymmetric) (hB : B.IsSymmetric)
     (hn : Module.finrank 𝕜 E = n) (hm : Module.finrank 𝕜 F = m)
     (h : Disjoint (restrictedPointSpectrum A ⊤) (restrictedPointSpectrum B ⊤)) (i : Fin n)
@@ -1260,7 +1293,8 @@ theorem eigenvalues_ne_eigenvalues_of_disjoint (hA : A.IsSymmetric) (hB : B.IsSy
     (hij ▸ hB.hasEigenvalue_eigenvalues hm j)
 
 
-/-- The trial-space spectral bound on the Ritz compression `X† A X`, in quadratic-form shape. -/
+/-- The trial-space spectral bound on the Ritz compression $`X^\dagger A X`, in quadratic-form
+shape. -/
 theorem re_inner_ritz_le_of_pointSpectrumIn (hA : A.IsSymmetric) (X : F →ₗ[𝕜] E) {α : ℝ}
     (h : Module.End.PointSpectrumIn
       (X.adjoint ∘ₗ A ∘ₗ X) ⊤ (Set.Iic α)) (y : F) :

@@ -7,35 +7,39 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Antiunitary quaternionic structures
 
-A quaternionic structure on an inner product space `E` is a conjugate-linear isometry
-`j : E →ₗᵢ⋆[𝕜] E` with `j (j x) = -x`. On the positive half-spinors `ℂ² = ℍ` of a four-manifold
-it is multiplication by the quaternion `j`, and it implements charge conjugation of the
-Seiberg–Witten equations.
+A quaternionic structure on an inner product space $`E` is a conjugate-linear isometry
+$`j \colon E \to E` with $`j(j(x)) = -x`. On the positive half-spinors $`\mathbb{C}^2 = \mathbb{H}`
+of a four-manifold it is multiplication by the quaternion $`j`, and it implements charge conjugation
+of the Seiberg–Witten equations.
 
 A conjugate-linear isometry conjugates inner products, so a quaternionic structure moves every
-vector to an orthogonal vector of the same length. In dimension two `x` and `j x` therefore span
-the space when `x ≠ 0`, and the rank-one operators `x x*` and `(j x)(j x)*` sum to `‖x‖² Id`
-(equivalently, for `x ≠ 0` the orthogonal projections onto `x` and `j x` sum to the identity).
+vector to an orthogonal vector of the same length. In dimension two $`x` and $`j(x)` therefore span
+the space when $`x \ne 0`, and the rank-one operators $`x x^*` and $`(j(x))(j(x))^*` sum to
+$`\|x\|^2 \operatorname{Id}` (equivalently, for $`x \ne 0` the orthogonal projections onto $`x` and
+$`j(x)` sum to the identity).
 
-The standard quaternionic structure of `ℂ²` is
-`TauCeti.Analysis.InnerProductSpace.QuaternionicStructure.Standard`.
+The standard quaternionic structure of $`\mathbb{C}^2` is
+{module -checked}`TauCeti.Analysis.InnerProductSpace.QuaternionicStructure.Standard`.
 
 ## Main results
 
-* `LinearIsometry.inner_map_map_eq_conj`: a conjugate-linear isometry conjugates the inner
+* {forward}`LinearIsometry.inner_map_map_eq_conj`: a conjugate-linear isometry conjugates the inner
   product.
-* `LinearIsometry.inner_map_self_eq_zero`: a quaternionic structure moves every vector to an
-  orthogonal vector.
-* `LinearIsometry.rankOne_self_add_rankOne_map_self`: in dimension two,
-  `x x* + (j x)(j x)* = ‖x‖² Id`.
+* {forward}`LinearIsometry.inner_map_self_eq_zero`: a quaternionic structure moves every vector to
+  an orthogonal vector.
+* {forward}`LinearIsometry.rankOne_self_add_rankOne_map_self`: in dimension two,
+  $`x x^* + (j(x))(j(x))^* = \|x\|^2 \operatorname{Id}`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996.
 -/
@@ -54,7 +58,8 @@ section Seminormed
 variable {𝕜 E E' : Type*} [RCLike 𝕜] [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [SeminormedAddCommGroup E'] [InnerProductSpace 𝕜 E']
 
-/-- A conjugate-linear isometry conjugates the inner product: `⟪f x, f y⟫ = conj ⟪x, y⟫`. -/
+/-- A conjugate-linear isometry conjugates the inner product: {lean}`⟪f x, f y⟫_𝕜 = conj ⟪x, y⟫_𝕜`.
+-/
 @[simp]
 theorem inner_map_map_eq_conj (f : E →ₗᵢ⋆[𝕜] E') (x y : E) :
     ⟪f x, f y⟫_𝕜 = conj ⟪x, y⟫_𝕜 := by
@@ -69,14 +74,18 @@ theorem inner_map_map_eq_conj (f : E →ₗᵢ⋆[𝕜] E') (x y : E) :
     map_ofNat]
   ring
 
-/-- A quaternionic structure `j` moves every vector to an orthogonal vector: `⟪j x, x⟫ = 0`. -/
+/-- A quaternionic structure {lean}`j` moves every vector to an orthogonal vector:
+{lean}`⟪j x, x⟫_𝕜 = 0`.
+-/
 theorem inner_map_self_eq_zero (j : E →ₗᵢ⋆[𝕜] E) (hj : ∀ x, j (j x) = -x) (x : E) :
     ⟪j x, x⟫_𝕜 = 0 := by
   have h := j.inner_map_map_eq_conj x (j x)
   rw [hj, inner_neg_right, inner_conj_symm] at h
   exact CharZero.neg_eq_self_iff.mp h
 
-/-- A quaternionic structure `j` moves every vector to an orthogonal vector: `⟪x, j x⟫ = 0`. -/
+/-- A quaternionic structure {lean}`j` moves every vector to an orthogonal vector:
+{lean}`⟪x, j x⟫_𝕜 = 0`.
+-/
 theorem inner_self_map_eq_zero (j : E →ₗᵢ⋆[𝕜] E) (hj : ∀ x, j (j x) = -x) (x : E) :
     ⟪x, j x⟫_𝕜 = 0 :=
   inner_eq_zero_symm.mp (j.inner_map_self_eq_zero hj x)
@@ -85,9 +94,10 @@ end Seminormed
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- In dimension two, the rank-one operators of a vector `x` and of its image under a quaternionic
-structure `j` sum to `‖x‖² Id`: `x x* + (j x)(j x)* = ‖x‖² Id`. For unit `x` these are the
-orthogonal projections onto `x` and `j x`, which then add up to the identity. -/
+/-- In dimension two, the rank-one operators of a vector {lean}`x` and of its image under a
+quaternionic structure {lean}`j` sum to $`\|x\|^2 \operatorname{Id}`:
+$`x x^* + (j(x))(j(x))^* = \|x\|^2 \operatorname{Id}`. For unit {lean}`x` these are the orthogonal
+projections onto {lean}`x` and {lean}`j x`, which then add up to the identity. -/
 theorem rankOne_self_add_rankOne_map_self (j : E →ₗᵢ⋆[𝕜] E) (hj : ∀ x, j (j x) = -x)
     (h₂ : Module.finrank 𝕜 E = 2) (x : E) :
     rankOne 𝕜 x x + rankOne 𝕜 (j x) (j x) = (‖x‖ : 𝕜) ^ 2 • ContinuousLinearMap.id 𝕜 E := by

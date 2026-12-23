@@ -10,22 +10,26 @@ import TauCeti.Analysis.InnerProductSpace.Adjoint.LeftInverse
 import TauCeti.Analysis.InnerProductSpace.Coercive
 import TauCeti.Analysis.Normed.Operator.Banach
 
+set_option doc.verso true
+
 /-!
 # BDDC averaging bounds
 
-For balancing domain decomposition by constraints (BDDC), the assembled interface space `H`
-embeds isometrically into the partially assembled space `W` in the respective energy inner
-products. The averaging map `E : W →L[ℝ] H` returns the original vector on the embedded space,
-and `E ∘L E.adjoint` represents the preconditioned interface operator in these inner products.
+For balancing domain decomposition by constraints (BDDC), the assembled interface space $`H`
+embeds isometrically into the partially assembled space $`W` in the respective energy inner
+products. The continuous real-linear averaging map $`E \colon W \to H` returns the original
+vector on the embedded space, and $`E \circ E^*` represents the preconditioned interface operator
+in these inner products.
 The bounds use only that the inclusion is a contractive right inverse and hold on real and complex
 Hilbert spaces.
 
 ## References
 
-* S. C. Brenner and L. R. Scott, *The Mathematical Theory of Finite Element Methods*, 3rd ed.,
+* S. C. Brenner and L. R. Scott, _The Mathematical Theory of Finite Element Methods_, 3rd ed.,
   Springer, 2008, (7.8.9)–(7.8.11) and the proof of Lemma 7.8.13, pp. 207–208.
-* B. J. Braams, [lean-NASC](https://github.com/bjbraams/lean-NASC/blob/609a366/NASC/Multilevel.lean),
-  `NASC.bddc_averaging_spectral_bounds`, which formalizes the quadratic-form bounds with a
+* B. J. Braams,
+  [lean-NASC](https://github.com/bjbraams/lean-NASC/blob/609a366/NASC/Multilevel.lean),
+  its theorem on BDDC averaging spectral bounds, which formalizes the quadratic-form bounds with a
   logarithmic averaging constant.
 -/
 
@@ -40,9 +44,9 @@ variable {𝕜 H W : Type*} [RCLike 𝕜]
   [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [CompleteSpace H]
   [NormedAddCommGroup W] [InnerProductSpace 𝕜 W] [CompleteSpace W]
 
-/-- If the averaging map `E` between Hilbert spaces has a contractive right inverse `J` and
-`‖E w‖ ≤ c * ‖w‖` for every `w`, then the real part of the quadratic form of `E ∘L E.adjoint`
-at `u` lies between `‖u‖²` and `c² * ‖u‖²`. -/
+/-- If the averaging map {lean}`E` between Hilbert spaces has a contractive right inverse {lean}`J`
+and $`\|E(w)\| \le c \cdot \|w\|` for every $`w`, then the real part of the quadratic form of
+{lean}`E ∘L E.adjoint` at {lean}`u` lies between $`\|u\|^2` and $`c^2 \cdot \|u\|^2`. -/
 theorem bddc_averaging_spectral_bounds (E : W →L[𝕜] H) (J : H →L[𝕜] W)
     (hJ : Function.LeftInverse E J) (hJnorm : ‖J‖ ≤ 1) {c : ℝ}
     (hE : ∀ w, ‖E w‖ ≤ c * ‖w‖) (u : H) :
@@ -61,9 +65,9 @@ theorem bddc_averaging_spectral_bounds (E : W →L[𝕜] H) (J : H →L[𝕜] W)
   simpa only [mul_pow, sq_abs] using
     pow_le_pow_left₀ (norm_nonneg _) (E.adjoint.le_of_opNorm_le hadjoint u) 2
 
-/-- If the averaging map `E` between Hilbert spaces has a contractive right inverse `J` and
-`‖E w‖ ≤ c * ‖w‖` for every `w`, then the real spectrum of `E ∘L E.adjoint`
-lies in `[1, c²]`. -/
+/-- If the averaging map {lean}`E` between Hilbert spaces has a contractive right inverse {lean}`J`
+and $`\|E(w)\| \le c \cdot \|w\|` for every $`w`, then the real spectrum of {lean}`E ∘L E.adjoint`
+lies in $`[1, c^2]`. -/
 theorem spectrum_bddc_averaging_subset
     [Algebra ℝ (H →L[𝕜] H)] [IsScalarTower ℝ 𝕜 (H →L[𝕜] H)] (E : W →L[𝕜] H) (J : H →L[𝕜] W)
     (hJ : Function.LeftInverse E J) (hJnorm : ‖J‖ ≤ 1) {c : ℝ}

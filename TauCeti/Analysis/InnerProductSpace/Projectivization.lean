@@ -8,46 +8,52 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.LinearAlgebra.Projectivization.Action
 public import TauCeti.Analysis.InnerProductSpace.QuaternionicStructure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transition probability between rays
 
-For an inner product space `E` over `𝕜 = ℝ` or `ℂ`, the points of the projectivization `ℙ 𝕜 E` are
-the rays of `E`; when `E` is a complex Hilbert space they are the pure states of quantum
-mechanics. The transition probability between the rays of nonzero vectors `v` and `w` is
-`‖⟪v, w⟫‖² / (‖v‖² ‖w‖²)`, the squared modulus of the inner product of unit representatives.
+For an inner product space $`E` over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, the points of the
+projectivization $`\mathbb{P} \mathbb{k} E` are the rays of $`E`; when $`E` is a complex Hilbert
+space they are the pure states of quantum mechanics. The transition probability between the rays of
+nonzero vectors $`v` and $`w` is $`\|\langle v, w\rangle\|^2 / (\|v\|^2 \|w\|^2)`, the squared
+modulus of the inner product of unit representatives.
 
-It does not depend on the chosen representatives, is symmetric, takes values in `[0, 1]`, equals
-`1` exactly on equal rays and `0` exactly on orthogonal rays. Linear isometries, conjugate-linear
+It does not depend on the chosen representatives, is symmetric, takes values in $`[0, 1]`, equals
+$`1` exactly on equal rays and $`0` exactly on orthogonal rays. Linear isometries, conjugate-linear
 isometries and unitary operators preserve it. These are the symmetries of the ray space appearing
 in Wigner's theorem, which asserts conversely that every bijection of the rays of a complex
 Hilbert space preserving the transition probability comes from a unitary or antiunitary operator.
 
 ## Main definitions
 
-* `Projectivization.rayTransitionProbability p q`: the transition probability
-  `‖⟪p.rep, q.rep⟫‖² / (‖p.rep‖² ‖q.rep‖²)` between two rays.
-* `TauCeti.rayTransitionAut 𝕜 E`: the group of bijections of `ℙ 𝕜 E` preserving the transition
-  probability.
+* {forward}`Projectivization.rayTransitionProbability` of $`p` and $`q`: the transition probability
+  $`\|\langle \operatorname{rep}(p), \operatorname{rep}(q)\rangle\|^2 / (\|\operatorname{rep}(p)\|^2 \|\operatorname{rep}(q)\|^2)`
+  between two rays.
+* {forward}`TauCeti.rayTransitionAut` of 𝕜 and $`E`: the group of bijections of
+  $`\mathbb{P} \mathbb{k} E` preserving the transition probability.
 
 ## Main results
 
-* `Projectivization.rayTransitionProbability_mk`: the same formula holds for arbitrary nonzero
-  representatives.
-* `Projectivization.rayTransitionProbability_comm`,
-  `Projectivization.rayTransitionProbability_nonneg` and
-  `Projectivization.rayTransitionProbability_le_one`: symmetry and values in `[0, 1]`.
-* `Projectivization.rayTransitionProbability_eq_one_iff`: the value is `1` exactly for equal rays.
-* `Projectivization.rayTransitionProbability_eq_zero_iff`: the value is `0` exactly for
+* {forward}`Projectivization.rayTransitionProbability_mk`: the same formula holds for arbitrary
+  nonzero representatives.
+* {forward}`Projectivization.rayTransitionProbability_comm`,
+  {forward}`Projectivization.rayTransitionProbability_nonneg` and
+  {forward}`Projectivization.rayTransitionProbability_le_one`: symmetry and values in $`[0, 1]`.
+* {forward}`Projectivization.rayTransitionProbability_eq_one_iff`: the value is $`1` exactly for
+  equal rays.
+* {forward}`Projectivization.rayTransitionProbability_eq_zero_iff`: the value is $`0` exactly for
   orthogonal rays.
-* `Projectivization.rayTransitionProbability_map_linearIsometry`,
-  `Projectivization.rayTransitionProbability_map_conjLinearIsometry` and
-  `Projectivization.rayTransitionProbability_unitary_smul`: invariance under linear and
+* {forward}`Projectivization.rayTransitionProbability_map_linearIsometry`,
+  {forward}`Projectivization.rayTransitionProbability_map_conjLinearIsometry` and
+  {forward}`Projectivization.rayTransitionProbability_unitary_smul`: invariance under linear and
   conjugate-linear isometries and under the action of unitary operators.
 
 ## References
 
-* D. S. Freed, *On Wigner's theorem*, Geometry & Topology Monographs 18 (2012), 83–89.
+* D. S. Freed, _On Wigner's theorem_, Geometry & Topology Monographs 18 (2012), 83–89.
 -/
 
 public section
@@ -62,9 +68,10 @@ section Seminormed
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- The transition probability `‖⟪v, w⟫‖² / (‖v‖² ‖w‖²)` between the rays `p = [v]` and `q = [w]`
-of an inner product space, computed on the chosen representatives `p.rep` and `q.rep`; see
-`Projectivization.rayTransitionProbability_mk` for arbitrary representatives. -/
+/-- The transition probability $`\|\langle v, w\rangle\|^2 / (\|v\|^2 \|w\|^2)` between the rays
+$`p = [v]` and $`q = [w]` of an inner product space, computed on the chosen representatives
+{lean}`p.rep` and {lean}`q.rep`; see {forward}`Projectivization.rayTransitionProbability_mk` for
+arbitrary representatives. -/
 def rayTransitionProbability (p q : ℙ 𝕜 E) : ℝ :=
   ‖⟪p.rep, q.rep⟫_𝕜‖ ^ 2 / (‖p.rep‖ ^ 2 * ‖q.rep‖ ^ 2)
 
@@ -91,14 +98,14 @@ theorem rayTransitionProbability_nonneg (p q : ℙ 𝕜 E) : 0 ≤ p.rayTransiti
   rw [rayTransitionProbability]
   positivity
 
-/-- The transition probability is at most `1`, by the Cauchy–Schwarz inequality. -/
+/-- The transition probability is at most $`1`, by the Cauchy–Schwarz inequality. -/
 theorem rayTransitionProbability_le_one (p q : ℙ 𝕜 E) : p.rayTransitionProbability q ≤ 1 := by
   rw [rayTransitionProbability, ← mul_pow]
   exact div_le_one_of_le₀ (pow_le_pow_left₀ (norm_nonneg _) (norm_inner_le_norm _ _) 2)
     (by positivity)
 
-/-- The transition probability between the rays of `v` and `w` vanishes exactly when `v` and `w`
-are orthogonal. -/
+/-- The transition probability between the rays of {lean}`v` and {lean}`w` vanishes exactly when
+{lean}`v` and {lean}`w` are orthogonal. -/
 theorem rayTransitionProbability_mk_eq_zero_iff {v w : E} (hv : v ≠ 0) (hw : w ≠ 0) :
     (mk 𝕜 v hv).rayTransitionProbability (mk 𝕜 w hw) = 0 ↔ ⟪v, w⟫_𝕜 = 0 := by
   have h₀ : ‖v‖ = 0 ∨ ‖w‖ = 0 → ⟪v, w⟫_𝕜 = 0 := fun h ↦
@@ -113,7 +120,7 @@ section Normed
 variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
 
-/-- The transition probability between two rays is `1` exactly when they are equal, by the
+/-- The transition probability between two rays is $`1` exactly when they are equal, by the
 equality case of the Cauchy–Schwarz inequality. -/
 @[simp]
 theorem rayTransitionProbability_eq_one_iff {p q : ℙ 𝕜 E} :
@@ -181,8 +188,9 @@ namespace TauCeti
 
 variable (𝕜 E : Type*) [RCLike 𝕜] [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- The group `Aut(ℙ 𝕜 E, p)` of bijections of the rays of `E` preserving the transition
-probability `Projectivization.rayTransitionProbability`. -/
+/-- The group $`\operatorname{Aut}(\mathbb{P} \mathbb{k} E, p)` of bijections of the rays of
+{lean}`E` preserving the transition probability {name}`Projectivization.rayTransitionProbability`.
+-/
 def rayTransitionAut : Subgroup (Equiv.Perm (ℙ 𝕜 E)) where
   carrier := {Φ | ∀ p q, (Φ p).rayTransitionProbability (Φ q) = p.rayTransitionProbability q}
   one_mem' _ _ := rfl
@@ -198,7 +206,7 @@ theorem mem_rayTransitionAut_iff {Φ : Equiv.Perm (ℙ 𝕜 E)} :
       ∀ p q, (Φ p).rayTransitionProbability (Φ q) = p.rayTransitionProbability q :=
   Iff.rfl
 
-/-- An element of `rayTransitionAut 𝕜 E` preserves the transition probability. -/
+/-- An element of {lean}`rayTransitionAut 𝕜 E` preserves the transition probability. -/
 @[simp]
 theorem rayTransitionAut.rayTransitionProbability_apply (Φ : rayTransitionAut 𝕜 E)
     (p q : ℙ 𝕜 E) :

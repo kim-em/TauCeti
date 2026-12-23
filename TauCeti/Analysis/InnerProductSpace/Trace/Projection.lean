@@ -8,46 +8,50 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Trace
 public import TauCeti.Analysis.InnerProductSpace.Projection.LinearMap
 import TauCeti.LinearAlgebra.Trace.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Traces of compressions to subspaces
 
-The compression of an operator `T` on an inner product space `E` to a subspace `W` with an
-orthogonal projection is the operator `P_W ∘ T ∘ ι_W` on `W`. Along an orthonormal basis of `W`
-its trace is the sum of the diagonal entries of `T` along that basis.
+The compression of an operator $`T` on an inner product space $`E` to a subspace $`W` with an
+orthogonal projection is the operator $`P_W \circ T \circ \iota_W` on $`W`. Along an orthonormal
+basis of $`W` its trace is the sum of the diagonal entries of $`T` along that basis.
 
-This lets conditions on the diagonal sums `∑ᵢ ⟪wᵢ, T wᵢ⟫` along orthonormal families of `k`
-vectors, such as `k`-nonnegativity and `k`-positivity of an operator, be restated as
-basis-independent conditions on the traces of the compressions of `T` to `k`-dimensional
-subspaces, without assuming that `E` itself is finite-dimensional.
+This lets conditions on the diagonal sums $`\sum_i \langle w_i, T w_i \rangle` along orthonormal
+families of $`k` vectors, such as $`k`-nonnegativity and $`k`-positivity of an operator, be restated
+as basis-independent conditions on the traces of the compressions of $`T` to $`k`-dimensional
+subspaces, without assuming that $`E` itself is finite-dimensional.
 
-For a rectangular map `Δ : E →ₗ[𝕜] F` between finite-dimensional inner product spaces, the
-tangent–normal split `Δ = (Δ - P_W Δ P_K) + P_W Δ P_K` is orthogonal for the Hilbert–Schmidt
-trace pairing `tr (A† B)`.
+For a rectangular $`\Bbbk`-linear map $`\Delta : E \to F` between finite-dimensional inner
+product spaces, the tangent–normal split $`\Delta = (\Delta - P_W \Delta P_K) + P_W \Delta P_K` is
+orthogonal for the Hilbert–Schmidt trace pairing $`\operatorname{tr}(A^\dagger B)`.
 
 ## Main statements
 
-* `LinearMap.trace_orthogonalProjectionOnto_comp_comp_subtype_eq_sum_inner`: the trace of the
-  compression of `T` to `W` is its diagonal sum along an orthonormal basis of `W`.
-* `LinearMap.re_trace_orthogonalProjectionOnto_comp_comp_subtype_eq_sum_re_inner`: the same
-  identity for real parts, written with the diagonal entries `re ⟪T bᵢ, bᵢ⟫`.
-* `LinearMap.trace_orthogonalProjectionOnto_comp_comp_subtype_eq_sum_inner_of_span_eq`: the same
-  identity along a finite orthonormal family that spans `W`.
-* `Orthonormal.sum_inner_apply_self_eq_of_span_eq`: two finite orthonormal families with the same
-  span give the same diagonal sum `∑ᵢ ⟪T xᵢ, xᵢ⟫`.
-* `LinearMap.trace_eq_trace_orthogonalProjectionOnto_comp_comp_subtype_add_orthogonal`: on a
-  finite-dimensional space, the trace of `T` is the sum of the traces of its compressions to a
+* {forward}`LinearMap.trace_orthogonalProjectionOnto_comp_comp_subtype_eq_sum_inner`: the trace of
+  the compression of $`T` to $`W` is its diagonal sum along an orthonormal basis of $`W`.
+* {forward}`LinearMap.re_trace_orthogonalProjectionOnto_comp_comp_subtype_eq_sum_re_inner`: the same
+  identity for real parts, written with the diagonal entries
+  $`\operatorname{re} \langle T b_i, b_i \rangle`.
+* {forward}`LinearMap.trace_orthogonalProjectionOnto_comp_comp_subtype_eq_sum_inner_of_span_eq`: the
+  same identity along a finite orthonormal family that spans $`W`.
+* {forward}`Orthonormal.sum_inner_apply_self_eq_of_span_eq`: two finite orthonormal families with
+  the same span give the same diagonal sum $`\sum_i \langle T x_i, x_i \rangle`.
+* {forward}`LinearMap.trace_eq_trace_orthogonalProjectionOnto_comp_comp_subtype_add_orthogonal`: on
+  a finite-dimensional space, the trace of $`T` is the sum of the traces of its compressions to a
   subspace and to its orthogonal complement.
-* `LinearMap.forall_orthonormal_sum_inner_iff_forall_trace`: a condition on the diagonal sums
-  `∑ᵢ ⟪wᵢ, T wᵢ⟫` along all orthonormal families of `k` vectors is the same condition on the
-  traces of the compressions of `T` to all `k`-dimensional subspaces.
-* `LinearMap.forall_orthonormal_sum_re_inner_iff_forall_re_trace`: the same statement for a
-  condition on the real parts `∑ᵢ re ⟪T wᵢ, wᵢ⟫` of the diagonal sums and the real parts of the
-  traces.
-* `LinearMap.trace_adjoint_comp_starProjection_comp_comm`,
-  `LinearMap.trace_adjoint_sub_starProjection_comp_eq_zero`,
-  `LinearMap.trace_adjoint_sub_normalPart_comp_normalPart_eq_zero`: self-adjointness and trace
-  orthogonality of the tangent–normal projection split.
+* {forward}`LinearMap.forall_orthonormal_sum_inner_iff_forall_trace`: a condition on the diagonal
+  sums $`\sum_i \langle w_i, T w_i \rangle` along all orthonormal families of $`k` vectors is the
+  same condition on the traces of the compressions of $`T` to all $`k`-dimensional subspaces.
+* {forward}`LinearMap.forall_orthonormal_sum_re_inner_iff_forall_re_trace`: the same statement for a
+  condition on the real parts $`\sum_i \operatorname{re} \langle T w_i, w_i \rangle` of the diagonal
+  sums and the real parts of the traces.
+* {forward}`LinearMap.trace_adjoint_comp_starProjection_comp_comm`,
+  {forward}`LinearMap.trace_adjoint_sub_starProjection_comp_eq_zero`,
+  {forward}`LinearMap.trace_adjoint_sub_normalPart_comp_normalPart_eq_zero`: self-adjointness and
+  trace orthogonality of the tangent–normal projection split.
 -/
 
 public section
@@ -60,8 +64,9 @@ variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpac
 
 local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
 
-/-- Along an orthonormal basis `b` of a subspace `W`, the trace of the compression
-`P_W ∘ T ∘ ι_W` of `T` to `W` is the sum of the diagonal entries `⟪bᵢ, T bᵢ⟫` of `T` along `b`. -/
+/-- Along an orthonormal basis {lean}`b` of a subspace {lean}`W`, the trace of the compression
+$`P_W \circ T \circ \iota_W` of {lean}`T` to {lean}`W` is the sum of the diagonal entries
+$`\langle b_i, T b_i \rangle` of {lean}`T` along {lean}`b`. -/
 theorem trace_orthogonalProjectionOnto_comp_comp_subtype_eq_sum_inner (T : E →ₗ[𝕜] E)
     (W : Submodule 𝕜 E) [W.HasOrthogonalProjection] {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι 𝕜 W) :
@@ -72,9 +77,9 @@ theorem trace_orthogonalProjectionOnto_comp_comp_subtype_eq_sum_inner (T : E →
   simp only [coe_comp, Function.comp_apply, Submodule.coe_subtype, ContinuousLinearMap.coe_coe,
     Submodule.inner_orthogonalProjectionOnto_eq_of_mem_left]
 
-/-- Along an orthonormal basis `b` of a subspace `W`, the real part of the trace of the
-compression of `T` to `W` is the sum of the real diagonal entries `re ⟪T bᵢ, bᵢ⟫` of `T`
-along `b`. -/
+/-- Along an orthonormal basis {lean}`b` of a subspace {lean}`W`, the real part of the trace of the
+compression of {lean}`T` to {lean}`W` is the sum of the real diagonal entries
+$`\operatorname{re} \langle T b_i, b_i \rangle` of {lean}`T` along {lean}`b`. -/
 theorem re_trace_orthogonalProjectionOnto_comp_comp_subtype_eq_sum_re_inner (T : E →ₗ[𝕜] E)
     (W : Submodule 𝕜 E) [W.HasOrthogonalProjection] {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι 𝕜 W) :
@@ -83,8 +88,9 @@ theorem re_trace_orthogonalProjectionOnto_comp_comp_subtype_eq_sum_re_inner (T :
   rw [trace_orthogonalProjectionOnto_comp_comp_subtype_eq_sum_inner T W b, map_sum]
   exact sum_congr rfl fun i _ ↦ inner_re_symm _ _
 
-/-- For a finite orthonormal family `w` that spans a subspace `W`, the trace of the compression
-`P_W ∘ T ∘ ι_W` of `T` to `W` is the sum of the diagonal entries `⟪wᵢ, T wᵢ⟫` of `T` along `w`. -/
+/-- For a finite orthonormal family {lean}`w` that spans a subspace {lean}`W`, the trace of the
+compression $`P_W \circ T \circ \iota_W` of {lean}`T` to {lean}`W` is the sum of the diagonal
+entries $`\langle w_i, T w_i \rangle` of {lean}`T` along {lean}`w`. -/
 theorem trace_orthogonalProjectionOnto_comp_comp_subtype_eq_sum_inner_of_span_eq
     (T : E →ₗ[𝕜] E) {W : Submodule 𝕜 E} [W.HasOrthogonalProjection] {ι : Type*} [Fintype ι]
     {w : ι → E} (hw : Orthonormal 𝕜 w) (hW : Submodule.span 𝕜 (Set.range w) = W) :
@@ -99,8 +105,8 @@ theorem trace_orthogonalProjectionOnto_comp_comp_subtype_eq_sum_inner_of_span_eq
   have hb (i : ι) : (b i : E) = w i := by simp [b, Basis.span_apply]
   simp [trace_orthogonalProjectionOnto_comp_comp_subtype_eq_sum_inner T _ b, hb]
 
-/-- Two finite orthonormal families `v` and `w` with the same span give the same sum of diagonal
-entries `⟪T x, x⟫` of a linear map `T`. -/
+/-- Two finite orthonormal families {lean}`v` and {lean}`w` with the same span give the same sum of
+diagonal entries $`\langle T x, x \rangle` of a linear map {lean}`T`. -/
 theorem _root_.Orthonormal.sum_inner_apply_self_eq_of_span_eq {ι κ : Type*} [Fintype ι]
     [Fintype κ] {v : ι → E} {w : κ → E} (hv : Orthonormal 𝕜 v) (hw : Orthonormal 𝕜 w)
     (h : Submodule.span 𝕜 (Set.range v) = Submodule.span 𝕜 (Set.range w)) (T : E →ₗ[𝕜] E) :
@@ -112,8 +118,9 @@ theorem _root_.Orthonormal.sum_inner_apply_self_eq_of_span_eq {ι κ : Type*} [F
     (T.trace_orthogonalProjectionOnto_comp_comp_subtype_eq_sum_inner_of_span_eq hw rfl)
   simpa [map_sum] using congrArg (starRingEnd 𝕜) hvw
 
-/-- On a finite-dimensional space, the trace of `T` is the sum of the traces of its compressions
-`P_K ∘ T ∘ ι_K` and `P_Kᗮ ∘ T ∘ ι_Kᗮ` to a subspace `K` and to its orthogonal complement. -/
+/-- On a finite-dimensional space, the trace of {lean}`T` is the sum of the traces of its
+compressions $`P_K \circ T \circ \iota_K` and $`P_{K^\perp} \circ T \circ \iota_{K^\perp}` to a
+subspace {lean}`K` and to its orthogonal complement. -/
 theorem trace_eq_trace_orthogonalProjectionOnto_comp_comp_subtype_add_orthogonal
     [FiniteDimensional 𝕜 E] (T : E →ₗ[𝕜] E) (K : Submodule 𝕜 E) :
     trace 𝕜 E T =
@@ -125,9 +132,9 @@ theorem trace_eq_trace_orthogonalProjectionOnto_comp_comp_subtype_add_orthogonal
   congr 2 <;> ext <;>
     simp [e, K.prodEquivOfIsCompl_orthogonal_symm_apply, Submodule.coe_prodEquivOfIsCompl']
 
-/-- A condition on the diagonal sums `∑ᵢ ⟪wᵢ, T wᵢ⟫` of `T` along all orthonormal families of `k`
-vectors is the same condition on the traces of the compressions of `T` to all `k`-dimensional
-subspaces. -/
+/-- A condition on the diagonal sums $`\sum_i \langle w_i, T w_i \rangle` of {lean}`T` along all
+orthonormal families of {lean}`k` vectors is the same condition on the traces of the compressions of
+{lean}`T` to all {lean}`k`-dimensional subspaces. -/
 theorem forall_orthonormal_sum_inner_iff_forall_trace (T : E →ₗ[𝕜] E) {k : ℕ} (P : 𝕜 → Prop) :
     (∀ w : Fin k → E, Orthonormal 𝕜 w → P (∑ i, ⟪w i, T (w i)⟫)) ↔
       ∀ (W : Submodule 𝕜 E) [FiniteDimensional 𝕜 W], finrank 𝕜 W = k →
@@ -142,9 +149,10 @@ theorem forall_orthonormal_sum_inner_iff_forall_trace (T : E →ₗ[𝕜] E) {k 
     have := h _ ((finrank_span_eq_card hw.linearIndependent).trans (Fintype.card_fin k))
     rwa [trace_orthogonalProjectionOnto_comp_comp_subtype_eq_sum_inner_of_span_eq T hw rfl] at this
 
-/-- A condition on the real parts `∑ᵢ re ⟪T wᵢ, wᵢ⟫` of the diagonal sums of `T` along all
-orthonormal families of `k` vectors is the same condition on the real parts of the traces of the
-compressions of `T` to all `k`-dimensional subspaces. -/
+/-- A condition on the real parts $`\sum_i \operatorname{re} \langle T w_i, w_i \rangle` of the
+diagonal sums of {lean}`T` along all orthonormal families of {lean}`k` vectors is the same condition
+on the real parts of the traces of the compressions of {lean}`T` to all {lean}`k`-dimensional
+subspaces. -/
 theorem forall_orthonormal_sum_re_inner_iff_forall_re_trace (T : E →ₗ[𝕜] E) {k : ℕ}
     (P : ℝ → Prop) :
     (∀ w : Fin k → E, Orthonormal 𝕜 w → P (∑ i, RCLike.re ⟪T (w i), w i⟫)) ↔
@@ -162,8 +170,9 @@ section NormalPart
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
   [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 F]
 
-/-- Two-sided projection compression `B ↦ P_W B P_K` is self-adjoint for the Hilbert–Schmidt
-trace pairing: `tr (A† (P_W B P_K)) = tr ((P_W A P_K)† B)`. -/
+/-- Two-sided projection compression $`B \mapsto P_W B P_K` is self-adjoint for the Hilbert–Schmidt
+trace pairing:
+$`\operatorname{tr}(A^\dagger (P_W B P_K)) = \operatorname{tr}((P_W A P_K)^\dagger B)`. -/
 theorem trace_adjoint_comp_starProjection_comp_comm (A B : E →ₗ[𝕜] F)
     (W : Submodule 𝕜 F) (K : Submodule 𝕜 E) :
     trace 𝕜 E
@@ -183,8 +192,9 @@ theorem trace_adjoint_comp_starProjection_comp_comm (A B : E →ₗ[𝕜] F)
         simp only [adjoint_comp, W.starProjection_isSymmetric.adjoint_eq,
           K.starProjection_isSymmetric.adjoint_eq, comp_assoc]
 
-/-- The tangent part `Δ - P_W Δ P_K` and the normal part `P_W Δ P_K` are orthogonal for the
-Hilbert–Schmidt trace pairing: `tr ((Δ - P_W Δ P_K)† (P_W Δ P_K)) = 0`. -/
+/-- The tangent part $`\Delta - P_W \Delta P_K` and the normal part $`P_W \Delta P_K` are orthogonal
+for the Hilbert–Schmidt trace pairing:
+$`\operatorname{tr}((\Delta - P_W \Delta P_K)^\dagger (P_W \Delta P_K)) = 0`. -/
 theorem trace_adjoint_sub_starProjection_comp_eq_zero (Δ : E →ₗ[𝕜] F) (W : Submodule 𝕜 F)
     (K : Submodule 𝕜 E) :
     trace 𝕜 E
@@ -201,9 +211,10 @@ theorem trace_adjoint_sub_starProjection_comp_eq_zero (Δ : E →ₗ[𝕜] F) (W
           trace_adjoint_comp_starProjection_comp_comm Δ Δ₂ W K
   rw [map_sub, sub_comp, map_sub, htr, sub_self]
 
-/-- The canonical tangent part `Δ - Θ.normalPart Δ` and normal part `Θ.normalPart Δ` are
+/-- The canonical tangent part {lean}`Δ - Θ.normalPart Δ` and normal part {lean}`Θ.normalPart Δ` are
 orthogonal for the Hilbert–Schmidt trace pairing:
-`tr ((Δ - Θ.normalPart Δ)† (Θ.normalPart Δ)) = 0`. -/
+$`\operatorname{tr}((\Delta - \operatorname{normalPart}(\Theta, \Delta))^\dagger (\operatorname{normalPart}(\Theta, \Delta))) = 0`.
+-/
 theorem trace_adjoint_sub_normalPart_comp_normalPart_eq_zero (Θ Δ : E →ₗ[𝕜] F) :
     trace 𝕜 E (adjoint (Δ - Θ.normalPart Δ) ∘ₗ Θ.normalPart Δ) = 0 := by
   rw [normalPart_def]

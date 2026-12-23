@@ -7,18 +7,23 @@ module
 
 public import Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
 public import TauCeti.Analysis.InnerProductSpace.SpecialOrthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The special orthogonal group of a plane
 
-Let `V` be a two-dimensional real inner product space, with special orthogonal group
-`SO(V) = TauCeti.specialOrthogonalGroup V`. For an orientation of `V`, every special orthogonal
-transformation is a rotation `R_θ` (`Orientation.exists_rotation_of_mem_specialOrthogonalGroup`),
-so the rotations parametrize `SO(V)` (`Orientation.range_rotation_eq_specialOrthogonalGroup`).
-Hence `SO(V)` is connected (`TauCeti.isConnected_specialOrthogonalGroup_of_finrank_eq_two`), as
-the continuous image of `ℝ` under `t ↦ R_t`, and commutative
-(`TauCeti.isMulCommutative_specialOrthogonalGroup_of_finrank_eq_two`), since rotations compose by
-adding their angles.
+Let $`V` be a two-dimensional real inner product space, with special orthogonal group
+$`\operatorname{SO}(V)` = {name}`TauCeti.specialOrthogonalGroup` $`V`. For an orientation of $`V`,
+every special orthogonal transformation is a rotation $`R_{\theta}`
+({forward}`Orientation.exists_rotation_of_mem_specialOrthogonalGroup`), so the rotations parametrize
+$`\operatorname{SO}(V)` ({forward}`Orientation.range_rotation_eq_specialOrthogonalGroup`). Hence
+$`\operatorname{SO}(V)` is connected
+({forward}`TauCeti.isConnected_specialOrthogonalGroup_of_finrank_eq_two`), as the continuous image
+of $`\mathbb{R}` under $`t \mapsto R_t`, and commutative
+({forward}`TauCeti.isMulCommutative_specialOrthogonalGroup_of_finrank_eq_two`), since rotations
+compose by adding their angles.
 -/
 
 public section
@@ -43,7 +48,7 @@ theorem exists_rotation_of_mem_specialOrthogonalGroup {g : unitary (V →L[ℝ] 
     (by simp [← LinearEquiv.coe_det, ← Unitary.det_coe_symm_linearIsometryEquiv, hg])
   exact ⟨θ, by rw [← hθ, MulEquiv.symm_apply_apply]⟩
 
-/-- **The rotations of an oriented plane are its special orthogonal transformations.** -/
+/-- *The rotations of an oriented plane are its special orthogonal transformations.* -/
 theorem range_rotation_eq_specialOrthogonalGroup :
     range (fun θ : Real.Angle ↦ Unitary.linearIsometryEquiv.symm (o.rotation θ)) =
       TauCeti.specialOrthogonalGroup V := by
@@ -61,8 +66,8 @@ namespace TauCeti
 variable (hV : finrank ℝ V = 2)
 include hV
 
-/-- In a plane, the special orthogonal group is connected: it is the continuous image of `ℝ`
-under `t ↦ R_t`. -/
+/-- In a plane, the special orthogonal group is connected: it is the continuous image of
+$`\mathbb{R}` under $`t \mapsto R_t`. -/
 theorem isConnected_specialOrthogonalGroup_of_finrank_eq_two :
     IsConnected (specialOrthogonalGroup V : Set (unitary (V →L[ℝ] V))) := by
   have : FiniteDimensional ℝ V := Module.finite_of_finrank_eq_succ hV

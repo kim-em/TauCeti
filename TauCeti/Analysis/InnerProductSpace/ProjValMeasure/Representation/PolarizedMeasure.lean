@@ -10,48 +10,57 @@ public import TauCeti.Analysis.InnerProductSpace.PolarizedMeasure
 public import TauCeti.Analysis.InnerProductSpace.ProjValMeasure.Representation.DiagonalMeasure
 public import TauCeti.MeasureTheory.VectorMeasure.Uniqueness
 public import TauCeti.MeasureTheory.VectorMeasure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polarized complex measures of a continuous-function representation
 
-Let `π : C(K, ℂ) →⋆ₐ[ℂ] (H →L[ℂ] H)` be a unital star representation on a complex Hilbert space,
-with `K` compact Hausdorff. Each vector `ξ` has a finite regular diagonal measure `μ_ξ`, with
-`∫ f dμ_ξ = ⟪ξ, π f ξ⟫` for continuous `f` (`StarAlgHom.representationDiagMeasure`). Complex
-polarization of these diagonal measures gives, for every pair of vectors, a complex measure
+Let $`\pi`, a unital star algebra homomorphism from $`C(K, \mathbb{C})` to the continuous
+$`\mathbb{C}`-linear operators on $`H`, be a unital star representation on a complex Hilbert space,
+with $`K` compact Hausdorff. Each vector $`\xi` has a finite regular diagonal measure $`\mu_{\xi}`,
+with $`\int f \, d\mu_{\xi} = \langle \xi, \pi(f)\, \xi \rangle` for continuous $`f`
+({name}`StarAlgHom.representationDiagMeasure`). Complex polarization of these diagonal measures
+gives, for every pair of vectors, a complex measure
 
-`μ_(ψ,ξ) = ¼ (μ_(ξ+ψ) + i μ_(ξ+iψ) - μ_(ξ-ψ) - i μ_(ξ-iψ))`
+$`\mu_{\psi,\xi} = \frac{1}{4} \left(\mu_{\xi+\psi} + i \mu_{\xi+i\psi} - \mu_{\xi-\psi} - i \mu_{\xi-i\psi}\right)`
 
-with `∫ f dμ_(ψ,ξ) = ⟪ψ, π f ξ⟫` for every continuous `f`, the integral being taken through the
-multiplication pairing `ℂ × ℂ → ℂ`. Its variation is dominated by the average of the four
-diagonal measures, so it is finite and regular. By the uniqueness theorem for scalar measures of
-regular variation on a compact Hausdorff space
-(`MeasureTheory.VectorMeasure.ext_of_integral_eq_on_continuousMap`), `μ_(ψ,ξ)` is the only such
-measure. Uniqueness gives its algebraic laws: it is conjugate-linear in `ψ`, linear in `ξ`,
-conjugate-symmetric, and on the diagonal it is `μ_ξ` regarded as a complex measure.
+with $`\int f \, d\mu_{\psi,\xi} = \langle \psi, \pi(f)\, \xi \rangle` for every continuous $`f`,
+the integral being taken through the multiplication pairing
+$`\mathbb{C} \times \mathbb{C} \to \mathbb{C}`. Its variation is dominated by the average of the
+four diagonal measures, so it is finite and regular. By the uniqueness theorem for scalar measures
+of regular variation on a compact Hausdorff space
+({name}`MeasureTheory.VectorMeasure.ext_of_integral_eq_on_continuousMap`), $`\mu_{\psi,\xi}` is the
+only such measure. Uniqueness gives its algebraic laws: it is conjugate-linear in $`\psi`, linear in
+$`\xi`, conjugate-symmetric, and on the diagonal it is $`\mu_{\xi}` regarded as a complex measure.
 
-Integrating a bounded Borel symbol `f` against these measures defines the matrix elements
-`⟪ψ, T_f ξ⟫ = ∫ f dμ_(ψ,ξ)` of an operator `T_f` that extends `π` from continuous to bounded Borel
-symbols (`StarAlgHom.representationBorelOperator`). The total variation bound
-`|μ_(ψ,ξ)|(K) ≤ 2 ‖ψ‖ ‖ξ‖` makes this sesquilinear form bounded.
+Integrating a bounded Borel symbol $`f` against these measures defines the matrix elements
+$`\langle \psi, T_f \xi \rangle = \int f \, d\mu_{\psi,\xi}` of an operator $`T_f` that extends
+$`\pi` from continuous to bounded Borel symbols
+({name (scope := "TauCeti.Analysis.InnerProductSpace.ProjValMeasure.Representation.BorelOperator")}`StarAlgHom.representationBorelOperator`).
+The total variation bound $`|\mu_{\psi,\xi}|(K) \le 2 \|\psi\| \|\xi\|` makes this sesquilinear form
+bounded.
 
 ## Main declarations
 
-* `StarAlgHom.representationPolarizedMeasure π ψ ξ`: the polarized complex measure `μ_(ψ,ξ)`.
-* `StarAlgHom.integral_representationPolarizedMeasure`: `∫ f dμ_(ψ,ξ) = ⟪ψ, π f ξ⟫` for continuous
-  `f`.
-* `StarAlgHom.eq_representationPolarizedMeasure_iff`: characterization among complex measures of
-  regular variation.
-* `StarAlgHom.regular_variation_representationPolarizedMeasure`: the variation is regular.
-* `StarAlgHom.variation_representationPolarizedMeasure_univ_le`: the total variation is at most
-  `2 ‖ψ‖ ‖ξ‖`.
-* `StarAlgHom.representationPolarizedMeasure_self`: the diagonal case.
-* `StarAlgHom.representationPolarizedMeasure_add_left` and its companions: sesquilinearity.
-* `StarAlgHom.representationPolarizedMeasure_swap_apply`: conjugate symmetry.
+* {forward_lean}`StarAlgHom.representationPolarizedMeasure π ψ ξ`: the polarized complex measure
+  $`\mu_{\psi,\xi}`.
+* {forward}`StarAlgHom.integral_representationPolarizedMeasure`:
+  $`\int f \, d\mu_{\psi,\xi} = \langle \psi, \pi(f)\, \xi \rangle` for continuous $`f`.
+* {forward}`StarAlgHom.eq_representationPolarizedMeasure_iff`: characterization among complex
+  measures of regular variation.
+* {forward}`StarAlgHom.regular_variation_representationPolarizedMeasure`: the variation is regular.
+* {forward}`StarAlgHom.variation_representationPolarizedMeasure_univ_le`: the total variation is at
+  most $`2 \|\psi\| \|\xi\|`.
+* {forward}`StarAlgHom.representationPolarizedMeasure_self`: the diagonal case.
+* {forward}`StarAlgHom.representationPolarizedMeasure_add_left` and its companions: sesquilinearity.
+* {forward}`StarAlgHom.representationPolarizedMeasure_swap_apply`: conjugate symmetry.
 
 ## References
 
-* W. Rudin, *Real and Complex Analysis*, 3rd ed., McGraw-Hill (1987), Theorem 6.19.
-* J. B. Conway, *A Course in Functional Analysis*, 2nd ed., Springer (1990), §IX.1.
+* W. Rudin, _Real and Complex Analysis_, 3rd ed., McGraw-Hill (1987), Theorem 6.19.
+* J. B. Conway, _A Course in Functional Analysis_, 2nd ed., Springer (1990), §IX.1.
 -/
 
 public section
@@ -68,15 +77,17 @@ variable {K : Type*} [TopologicalSpace K] [CompactSpace K] [T2Space K] [Measurab
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 variable (π : C(K, ℂ) →⋆ₐ[ℂ] (H →L[ℂ] H))
 
-/-- The diagonal measure at `v`, regarded as a complex measure with constant density `1`. -/
+/-- The diagonal measure at {lean}`v`, regarded as a complex measure with constant density $`1`. -/
 private abbrev diagComplex (v : H) : ComplexMeasure K :=
   (representationDiagMeasure π v).withDensityᵥ fun _ => (1 : ℂ)
 
-/-- The **polarized complex measure** `μ_(ψ,ξ)` of a representation of `C(K, ℂ)`, the complex
-polarization `¼ (μ_(ξ+ψ) + i μ_(ξ+iψ) - μ_(ξ-ψ) - i μ_(ξ-iψ))` of the diagonal measures
-(`TauCeti.polarizedMeasure`). It is the unique complex measure of regular variation with
-`∫ f dμ_(ψ,ξ) = ⟪ψ, π f ξ⟫` for every continuous `f` (`eq_representationPolarizedMeasure_iff`). It
-is conjugate-linear in `ψ` and linear in `ξ`. -/
+/-- The *polarized complex measure* $`\mu_{\psi,\xi}` of a representation of $`C(K, \mathbb{C})`,
+the complex polarization
+$`\frac{1}{4} \left(\mu_{\xi+\psi} + i \mu_{\xi+i\psi} - \mu_{\xi-\psi} - i \mu_{\xi-i\psi}\right)`
+of the diagonal measures ({name}`TauCeti.polarizedMeasure`). It is the unique complex measure of
+regular variation with $`\int f \, d\mu_{\psi,\xi} = \langle \psi, \pi(f)\, \xi \rangle` for every
+continuous $`f` ({forward}`eq_representationPolarizedMeasure_iff`). It is conjugate-linear in
+{lean}`ψ` and linear in {lean}`ξ`. -/
 def representationPolarizedMeasure (ψ ξ : H) : ComplexMeasure K :=
   TauCeti.polarizedMeasure (representationDiagMeasure π) ψ ξ
 
@@ -102,7 +113,7 @@ private theorem integral_diagComplex (v : H) (f : C(K, ℂ)) :
   rw [integral_mul_withDensityᵥ_one, integral_representationDiagMeasure]
 
 /-- Integrating a continuous function against the polarized measure gives the matrix coefficient
-`⟪ψ, π f ξ⟫`. -/
+{lean}`⟪ψ, π f ξ⟫_ℂ`. -/
 theorem integral_representationPolarizedMeasure (ψ ξ : H) (f : C(K, ℂ)) :
     ∫ᵛ x, f x ∂[ContinuousLinearMap.mul ℝ ℂ; representationPolarizedMeasure π ψ ξ] =
       ⟪ψ, π f ξ⟫_ℂ := by
@@ -113,8 +124,8 @@ theorem integral_representationPolarizedMeasure (ψ ξ : H) (f : C(K, ℂ)) :
   simp only [integral_smul_vectorMeasure_mul, integral_diagComplex]
   exact (π f).inner_polarization ψ ξ
 
-/-- A complex measure of regular variation equals the polarized measure `μ_(ψ,ξ)` iff its
-integral of every continuous `f` is `⟪ψ, π f ξ⟫`. -/
+/-- A complex measure of regular variation equals the polarized measure $`\mu_{\psi,\xi}` iff its
+integral of every continuous $`f` is $`\langle \psi, \pi(f)\, \xi \rangle`. -/
 theorem eq_representationPolarizedMeasure_iff (ψ ξ : H) (μ : ComplexMeasure K)
     [μ.variation.Regular] :
     μ = representationPolarizedMeasure π ψ ξ ↔
@@ -123,8 +134,8 @@ theorem eq_representationPolarizedMeasure_iff (ψ ξ : H) (μ : ComplexMeasure K
     ext_of_integral_eq_on_continuousMap fun f => by
       rw [h, integral_representationPolarizedMeasure]⟩
 
-/-- On the diagonal, the polarized measure is the diagonal measure `μ_ξ` regarded as a complex
-measure, that is, with constant complex density `1`. -/
+/-- On the diagonal, the polarized measure is the diagonal measure $`\mu_{\xi}` regarded as a
+complex measure, that is, with constant complex density $`1`. -/
 theorem representationPolarizedMeasure_self (ξ : H) :
     representationPolarizedMeasure π ξ ξ =
       (representationDiagMeasure π ξ).withDensityᵥ fun _ => (1 : ℂ) := by
@@ -189,14 +200,15 @@ theorem representationPolarizedMeasure_zero_right (ψ : H) :
     representationPolarizedMeasure π ψ 0 = 0 := by
   simpa using representationPolarizedMeasure_add_right π ψ 0 0
 
-/-- The total variation of the polarized measure `μ_(ψ,ξ)` is at most `2 ‖ψ‖ ‖ξ‖`. -/
+/-- The total variation of the polarized measure $`\mu_{\psi,\xi}` is at most $`2 \|\psi\| \|\xi\|`.
+-/
 theorem variation_representationPolarizedMeasure_univ_le (ψ ξ : H) :
     (representationPolarizedMeasure π ψ ξ).variation Set.univ ≤
       ENNReal.ofReal (2 * ‖ψ‖ * ‖ξ‖) :=
   TauCeti.variation_polarizedMeasure_univ_le _ (representationDiagMeasure_real_univ π)
     (representationPolarizedMeasure_smul_left π) (representationPolarizedMeasure_smul_right π) ψ ξ
 
-/-- **Conjugate symmetry.** Exchanging the two vectors conjugates the polarized measure. -/
+/-- *Conjugate symmetry.* Exchanging the two vectors conjugates the polarized measure. -/
 theorem representationPolarizedMeasure_swap_apply (ψ ξ : H) (B : Set K) :
     representationPolarizedMeasure π ξ ψ B =
       starRingEnd ℂ (representationPolarizedMeasure π ψ ξ B) :=

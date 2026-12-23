@@ -8,71 +8,80 @@ module
 public import TauCeti.Analysis.InnerProductSpace.TensorProduct.Completion
 import TauCeti.Analysis.Fredholm.Adjoint
 import TauCeti.Analysis.InnerProductSpace.Projection.LinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernels of amplified operators on completed tensor products
 
-Let `f : E →L[𝕜] E'` and `g : F →L[𝕜] F'` be bounded operators between Hilbert spaces, and let
-`f ⊗ 1` and `1 ⊗ g` be their amplifications to the completed Hilbert tensor products
-`E ⊗̂ F = UniformSpace.Completion (E ⊗[𝕜] F)` (`ContinuousLinearMap.rTensorCompletion` and
-`ContinuousLinearMap.lTensorCompletion`). This file computes their kernels in terms of the
-kernels of `f` and `g`.
+Let $`f`, a continuous $`\Bbbk`-linear map from $`E` to $`E'`, and $`g`, a continuous
+$`\Bbbk`-linear map from $`F` to $`F'`, be bounded operators between Hilbert spaces, and let
+$`f \otimes 1` and $`1 \otimes g` be their amplifications to the completed Hilbert tensor products
+$`E \hat{\otimes} F` = {name}`UniformSpace.Completion` of $`E \otimes_{\Bbbk} F`
+({name}`ContinuousLinearMap.rTensorCompletion` and {name}`ContinuousLinearMap.lTensorCompletion`).
+This file computes their kernels in terms of the kernels of $`f` and $`g`.
 
-For the algebraic tensor product over a field, `ker (f ⊗ 1)` is the image of `ker f ⊗ F`, since
-tensoring with `F` is exact. On the completion this description is replaced by projections: `f ⊗ 1`
-and `Πᗮ ⊗ 1` have the same kernel, where `Πᗮ` is the orthogonal projection onto `(ker f)ᗮ`
-(`ContinuousLinearMap.rTensorCompletion_apply_eq_zero_iff`), so the kernel of `f ⊗ 1` is the set of
-fixed points of `Π ⊗ 1` for the orthogonal projection `Π` onto `ker f`
-(`ContinuousLinearMap.rTensorCompletion_apply_eq_zero_iff_eq`). The proof
-uses that `(ker f)ᗮ` is the closure of the range of `f†`, and that `f† ⊗ 1` is the adjoint of
-`f ⊗ 1`: a vector killed by `f ⊗ 1` is orthogonal to every `f† x ⊗ y`, hence to every `z ⊗ y` with
-`z ∈ (ker f)ᗮ`.
+For the algebraic tensor product over a field, $`\ker (f \otimes 1)` is the image of
+$`\ker f \otimes F`, since tensoring with $`F` is exact. On the completion this description is
+replaced by projections: $`f \otimes 1` and $`\Pi^\perp \otimes 1` have the same kernel, where
+$`\Pi^\perp` is the orthogonal projection onto $`(\ker f)^\perp`
+({forward}`ContinuousLinearMap.rTensorCompletion_apply_eq_zero_iff`), so the kernel of
+$`f \otimes 1` is the set of fixed points of $`\Pi \otimes 1` for the orthogonal projection $`\Pi`
+onto $`\ker f` ({forward}`ContinuousLinearMap.rTensorCompletion_apply_eq_zero_iff_eq`). The proof
+uses that $`(\ker f)^\perp` is the closure of the range of $`f^\dagger`, and that
+$`f^\dagger \otimes 1` is the adjoint of $`f \otimes 1`: a vector killed by $`f \otimes 1` is
+orthogonal to every $`f^\dagger(x) \otimes y`, hence to every $`z \otimes y` with
+$`z \in (\ker f)^\perp`.
 
-So the common kernel of `f ⊗ 1` and `1 ⊗ g` is the range of the tensor product `Π_f ⊗ Π_g` of the
-two kernel projections
-(`ContinuousLinearMap.rTensorCompletion_apply_eq_zero_and_lTensorCompletion_apply_eq_zero_iff`).
+So the common kernel of $`f \otimes 1` and $`1 \otimes g` is the range of the tensor product
+$`\Pi_f \otimes \Pi_g` of the two kernel projections
+({forward}`ContinuousLinearMap.rTensorCompletion_apply_eq_zero_and_lTensorCompletion_apply_eq_zero_iff`).
 When both kernels are finite-dimensional, this range is the image of the algebraic tensor product
-`ker f ⊗ ker g`, embedded isometrically in `E ⊗̂ F`, so that
+$`\ker f \otimes \ker g`, embedded isometrically in $`E \hat{\otimes} F`, so that
 
-`ker (f ⊗ 1) ∩ ker (1 ⊗ g) ≃ ker f ⊗ ker g`
+$`\ker (f \otimes 1) \cap \ker (1 \otimes g) \simeq \ker f \otimes \ker g`
 
-(`ContinuousLinearMap.ker_rTensorCompletion_inf_ker_lTensorCompletion`), the completed form of
-`LinearMap.ker_rTensor_inf_ker_lTensor`, with dimension `dim ker f · dim ker g`. It is the step
-that computes the kernel and the cokernel of the product of two Fredholm operators.
+({forward}`ContinuousLinearMap.ker_rTensorCompletion_inf_ker_lTensorCompletion`), the completed form
+of
+{name (scope := "TauCeti.LinearAlgebra.TensorProduct.Intersection")}`LinearMap.ker_rTensor_inf_ker_lTensor`,
+with dimension $`\dim \ker f \cdot \dim \ker g`. It is the step that computes the kernel and the
+cokernel of the product of two Fredholm operators.
 
-When `f` has closed range, `f ⊗ 1` is moreover bounded below on the orthogonal complement of its
-kernel (`ContinuousLinearMap.exists_norm_rTensorCompletion_starProjection_apply_le`): `f` has a
-bounded left inverse there, and so does `f ⊗ 1`. For closed-range `f` and `g`, every vector then
-lies within `C (‖(f ⊗ 1) w‖ + ‖(1 ⊗ g) w‖)` of the common kernel
-(`ContinuousLinearMap.exists_norm_sub_mapLCompletion_starProjection_apply_le`), which is what makes
-ranges of operators built from `f ⊗ 1` and `1 ⊗ g` closed.
+When $`f` has closed range, $`f \otimes 1` is moreover bounded below on the orthogonal complement of
+its kernel ({forward}`ContinuousLinearMap.exists_norm_rTensorCompletion_starProjection_apply_le`):
+$`f` has a bounded left inverse there, and so does $`f \otimes 1`. For closed-range $`f` and $`g`,
+every vector then lies within $`C (\|(f \otimes 1) w\| + \|(1 \otimes g) w\|)` of the common kernel
+({forward}`ContinuousLinearMap.exists_norm_sub_mapLCompletion_starProjection_apply_le`), which is
+what makes ranges of operators built from $`f \otimes 1` and $`1 \otimes g` closed.
 
 ## Main declarations
 
-* `ContinuousLinearMap.rTensorCompletion_apply_eq_zero_iff`,
-  `ContinuousLinearMap.lTensorCompletion_apply_eq_zero_iff` (and the submodule forms
-  `ContinuousLinearMap.ker_rTensorCompletion`, `ContinuousLinearMap.ker_lTensorCompletion`): the
-  kernels of `f ⊗ 1` and `1 ⊗ g`, also as the fixed points of `Π ⊗ 1` and `1 ⊗ Π`
-  (`ContinuousLinearMap.rTensorCompletion_apply_eq_zero_iff_eq`,
-  `ContinuousLinearMap.lTensorCompletion_apply_eq_zero_iff_eq`).
-* `ContinuousLinearMap.rTensorCompletion_injective`,
-  `ContinuousLinearMap.lTensorCompletion_injective`: amplifications of injective operators are
-  injective.
-* `ContinuousLinearMap.rTensorCompletion_apply_eq_zero_and_lTensorCompletion_apply_eq_zero_iff`:
-  the common kernel of `f ⊗ 1` and `1 ⊗ g` is the range of the tensor product of the kernel
-  projections.
-* `ContinuousLinearMap.ker_rTensorCompletion_inf_ker_lTensorCompletion` and
-  `ContinuousLinearMap.finrank_ker_rTensorCompletion_inf_ker_lTensorCompletion`: for
-  finite-dimensional kernels, the common kernel is the image of `ker f ⊗ ker g`, of dimension
-  `dim ker f · dim ker g`.
-* `ContinuousLinearMap.exists_norm_rTensorCompletion_starProjection_apply_le`,
-  `ContinuousLinearMap.exists_norm_lTensorCompletion_starProjection_apply_le` and
-  `ContinuousLinearMap.exists_norm_sub_mapLCompletion_starProjection_apply_le`: lower bounds for
-  amplifications of closed-range operators.
+* {forward}`ContinuousLinearMap.rTensorCompletion_apply_eq_zero_iff`,
+  {forward}`ContinuousLinearMap.lTensorCompletion_apply_eq_zero_iff` (and the submodule forms
+  {forward}`ContinuousLinearMap.ker_rTensorCompletion`,
+  {forward}`ContinuousLinearMap.ker_lTensorCompletion`): the kernels of $`f \otimes 1` and
+  $`1 \otimes g`, also as the fixed points of $`\Pi \otimes 1` and $`1 \otimes \Pi`
+  ({forward}`ContinuousLinearMap.rTensorCompletion_apply_eq_zero_iff_eq`,
+  {forward}`ContinuousLinearMap.lTensorCompletion_apply_eq_zero_iff_eq`).
+* {forward}`ContinuousLinearMap.rTensorCompletion_injective`,
+  {forward}`ContinuousLinearMap.lTensorCompletion_injective`: amplifications of injective operators
+  are injective.
+* {forward}`ContinuousLinearMap.rTensorCompletion_apply_eq_zero_and_lTensorCompletion_apply_eq_zero_iff`:
+  the common kernel of $`f \otimes 1` and $`1 \otimes g` is the range of the tensor product of the
+  kernel projections.
+* {forward}`ContinuousLinearMap.ker_rTensorCompletion_inf_ker_lTensorCompletion` and
+  {forward}`ContinuousLinearMap.finrank_ker_rTensorCompletion_inf_ker_lTensorCompletion`: for
+  finite-dimensional kernels, the common kernel is the image of $`\ker f \otimes \ker g`, of
+  dimension $`\dim \ker f \cdot \dim \ker g`.
+* {forward}`ContinuousLinearMap.exists_norm_rTensorCompletion_starProjection_apply_le`,
+  {forward}`ContinuousLinearMap.exists_norm_lTensorCompletion_starProjection_apply_le` and
+  {forward}`ContinuousLinearMap.exists_norm_sub_mapLCompletion_starProjection_apply_le`: lower
+  bounds for amplifications of closed-range operators.
 
 ## References
 
-* M. Reed, B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*, Academic
+* M. Reed, B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_, Academic
   Press, 1980, §II.4 and §VIII.10.
 -/
 
@@ -93,8 +102,8 @@ section rTensor
 
 variable [CompleteSpace E] [CompleteSpace E']
 
-/-- A vector killed by `f ⊗ 1` is orthogonal to every pure tensor whose first factor lies in the
-orthogonal complement of `ker f`, the closure of the range of `f†`. -/
+/-- A vector killed by $`f \otimes 1` is orthogonal to every pure tensor whose first factor lies in
+the orthogonal complement of $`\ker f`, the closure of the range of $`f^\dagger`. -/
 private theorem inner_coe_tmul_eq_zero_of_rTensorCompletion_apply_eq_zero (f : E →L[𝕜] E')
     {w : Completion (E ⊗[𝕜] F)} (hw : f.rTensorCompletion F w = 0) {z : E} (hz : z ∈ f.kerᗮ)
     (y : F) : ⟪((z ⊗ₜ[𝕜] y : E ⊗[𝕜] F) : Completion (E ⊗[𝕜] F)), w⟫_𝕜 = 0 := by
@@ -112,10 +121,11 @@ private theorem inner_coe_tmul_eq_zero_of_rTensorCompletion_apply_eq_zero (f : E
   rw [LinearMap.mem_ker, coe_coe, hφ] at hzφ
   rw [← inner_conj_symm, hzφ, map_zero]
 
-/-- **The kernel of an amplification.** `f ⊗ 1` kills `w` exactly when `Πᗮ ⊗ 1` does, where `Πᗮ`
-is the orthogonal projection onto the orthogonal complement of `ker f`. Equivalently, `w` is fixed
-by `Π ⊗ 1` for the orthogonal projection `Π` onto `ker f`
-(`ContinuousLinearMap.rTensorCompletion_apply_eq_zero_iff_eq`). -/
+/-- *The kernel of an amplification.* $`f \otimes 1` kills {lean}`w` exactly when
+$`\Pi^\perp \otimes 1` does, where $`\Pi^\perp` is the orthogonal projection onto the orthogonal
+complement of $`\ker f`. Equivalently, {lean}`w` is fixed by $`\Pi \otimes 1` for the orthogonal
+projection $`\Pi` onto $`\ker f`
+({forward}`ContinuousLinearMap.rTensorCompletion_apply_eq_zero_iff_eq`). -/
 theorem rTensorCompletion_apply_eq_zero_iff (f : E →L[𝕜] E') (w : Completion (E ⊗[𝕜] F)) :
     f.rTensorCompletion F w = 0 ↔ f.kerᗮ.starProjection.rTensorCompletion F w = 0 := by
   constructor
@@ -129,14 +139,15 @@ theorem rTensorCompletion_apply_eq_zero_iff (f : E →L[𝕜] E') (w : Completio
     -- `f` vanishes on `ker f`, so `f ⊗ 1 = (f ∘ Πᗮ) ⊗ 1 = (f ⊗ 1) ∘ (Πᗮ ⊗ 1)`.
     rw [← f.comp_starProjection_orthogonal_ker, rTensorCompletion_comp, comp_apply, hw, map_zero]
 
-/-- The kernel of `f ⊗ 1` is the kernel of `Πᗮ ⊗ 1` for the orthogonal projection `Πᗮ` onto the
-orthogonal complement of `ker f`. -/
+/-- The kernel of $`f \otimes 1` is the kernel of $`\Pi^\perp \otimes 1` for the orthogonal
+projection $`\Pi^\perp` onto the orthogonal complement of $`\ker f`. -/
 theorem ker_rTensorCompletion (f : E →L[𝕜] E') :
     (f.rTensorCompletion F).ker = (f.kerᗮ.starProjection.rTensorCompletion F).ker :=
   Submodule.ext fun w ↦ rTensorCompletion_apply_eq_zero_iff f w
 
-/-- `f ⊗ 1` kills `w` exactly when `w` is fixed by `Π ⊗ 1`, for the orthogonal projection `Π`
-onto `ker f`: the kernel of `f ⊗ 1` is the set of fixed points, that is the range, of `Π ⊗ 1`. -/
+/-- $`f \otimes 1` kills {lean}`w` exactly when {lean}`w` is fixed by $`\Pi \otimes 1`, for the
+orthogonal projection $`\Pi` onto $`\ker f`: the kernel of $`f \otimes 1` is the set of fixed
+points, that is the range, of $`\Pi \otimes 1`. -/
 theorem rTensorCompletion_apply_eq_zero_iff_eq (f : E →L[𝕜] E') (w : Completion (E ⊗[𝕜] F)) :
     f.rTensorCompletion F w = 0 ↔ f.ker.starProjection.rTensorCompletion F w = w := by
   have hsum := DFunLike.congr_fun
@@ -145,9 +156,9 @@ theorem rTensorCompletion_apply_eq_zero_iff_eq (f : E →L[𝕜] E') (w : Comple
   rw [rTensorCompletion_apply_eq_zero_iff]
   exact ⟨fun h ↦ by simpa [h] using hsum, fun h ↦ by simpa [h] using hsum⟩
 
-/-- **Amplifications of injective operators are injective.** If `f` is injective, so is `f ⊗ 1` on
-the completed tensor product: its kernel is the range of `Π ⊗ 1` for the projection `Π` onto
-`ker f = 0`. -/
+/-- *Amplifications of injective operators are injective.* If {lean}`f` is injective, so is
+$`f \otimes 1` on the completed tensor product: its kernel is the range of $`\Pi \otimes 1` for the
+projection $`\Pi` onto $`\ker f = 0`. -/
 theorem rTensorCompletion_injective {f : E →L[𝕜] E'} (hf : Function.Injective f) :
     Function.Injective (f.rTensorCompletion F) := by
   refine (injective_iff_map_eq_zero _).2 fun w hw ↦ ?_
@@ -162,22 +173,24 @@ section lTensor
 
 variable [CompleteSpace F] [CompleteSpace F']
 
-/-- **The kernel of an amplification.** `1 ⊗ g` kills `w` exactly when `1 ⊗ Πᗮ` does, where `Πᗮ`
-is the orthogonal projection onto the orthogonal complement of `ker g`. -/
+/-- *The kernel of an amplification.* $`1 \otimes g` kills {lean}`w` exactly when
+$`1 \otimes \Pi^\perp` does, where $`\Pi^\perp` is the orthogonal projection onto the orthogonal
+complement of $`\ker g`. -/
 theorem lTensorCompletion_apply_eq_zero_iff (g : F →L[𝕜] F') (w : Completion (E ⊗[𝕜] F)) :
     g.lTensorCompletion E w = 0 ↔ g.kerᗮ.starProjection.lTensorCompletion E w = 0 := by
   -- The flip `E ⊗̂ F ≃ F ⊗̂ E` turns `1 ⊗ g` into `g ⊗ 1`.
   simpa only [rTensorCompletion_commIsometry_completion, LinearIsometryEquiv.map_eq_zero_iff]
     using rTensorCompletion_apply_eq_zero_iff g ((commIsometry 𝕜 E F).completion w)
 
-/-- The kernel of `1 ⊗ g` is the kernel of `1 ⊗ Πᗮ` for the orthogonal projection `Πᗮ` onto the
-orthogonal complement of `ker g`. -/
+/-- The kernel of $`1 \otimes g` is the kernel of $`1 \otimes \Pi^\perp` for the orthogonal
+projection $`\Pi^\perp` onto the orthogonal complement of $`\ker g`. -/
 theorem ker_lTensorCompletion (g : F →L[𝕜] F') :
     (g.lTensorCompletion E).ker = (g.kerᗮ.starProjection.lTensorCompletion E).ker :=
   Submodule.ext fun w ↦ lTensorCompletion_apply_eq_zero_iff g w
 
-/-- `1 ⊗ g` kills `w` exactly when `w` is fixed by `1 ⊗ Π`, for the orthogonal projection `Π`
-onto `ker g`: the kernel of `1 ⊗ g` is the set of fixed points, that is the range, of `1 ⊗ Π`. -/
+/-- $`1 \otimes g` kills {lean}`w` exactly when {lean}`w` is fixed by $`1 \otimes \Pi`, for the
+orthogonal projection $`\Pi` onto $`\ker g`: the kernel of $`1 \otimes g` is the set of fixed
+points, that is the range, of $`1 \otimes \Pi`. -/
 theorem lTensorCompletion_apply_eq_zero_iff_eq (g : F →L[𝕜] F') (w : Completion (E ⊗[𝕜] F)) :
     g.lTensorCompletion E w = 0 ↔ g.ker.starProjection.lTensorCompletion E w = w := by
   have hsum := DFunLike.congr_fun
@@ -186,8 +199,8 @@ theorem lTensorCompletion_apply_eq_zero_iff_eq (g : F →L[𝕜] F') (w : Comple
   rw [lTensorCompletion_apply_eq_zero_iff]
   exact ⟨fun h ↦ by simpa [h] using hsum, fun h ↦ by simpa [h] using hsum⟩
 
-/-- **Amplifications of injective operators are injective.** If `g` is injective, so is `1 ⊗ g` on
-the completed tensor product. -/
+/-- *Amplifications of injective operators are injective.* If {lean}`g` is injective, so is
+$`1 \otimes g` on the completed tensor product. -/
 theorem lTensorCompletion_injective {g : F →L[𝕜] F'} (hg : Function.Injective g) :
     Function.Injective (g.lTensorCompletion E) := by
   refine (injective_iff_map_eq_zero _).2 fun w hw ↦ ?_
@@ -203,7 +216,7 @@ section CommonKernel
 variable [CompleteSpace E] [CompleteSpace E'] [CompleteSpace F] [CompleteSpace F']
 
 omit [CompleteSpace E'] [CompleteSpace F'] in
-/-- `Π_f ⊗ Π_g` maps into the kernel of `f ⊗ 1`. -/
+/-- $`\Pi_f \otimes \Pi_g` maps into the kernel of $`f \otimes 1`. -/
 theorem rTensorCompletion_mapLCompletion_starProjection_apply_eq_zero (f : E →L[𝕜] E')
     (g : F →L[𝕜] F')
     (w : Completion (E ⊗[𝕜] F)) :
@@ -213,7 +226,7 @@ theorem rTensorCompletion_mapLCompletion_starProjection_apply_eq_zero (f : E →
     mapLCompletion_zero_left, zero_apply]
 
 omit [CompleteSpace E'] [CompleteSpace F'] in
-/-- `Π_f ⊗ Π_g` maps into the kernel of `1 ⊗ g`. -/
+/-- $`\Pi_f \otimes \Pi_g` maps into the kernel of $`1 \otimes g`. -/
 theorem lTensorCompletion_mapLCompletion_starProjection_apply_eq_zero (f : E →L[𝕜] E')
     (g : F →L[𝕜] F')
     (w : Completion (E ⊗[𝕜] F)) :
@@ -222,9 +235,9 @@ theorem lTensorCompletion_mapLCompletion_starProjection_apply_eq_zero (f : E →
   rw [lTensorCompletion_eq_mapLCompletion, ← comp_apply, ← mapLCompletion_comp, hg,
     mapLCompletion_zero_right, zero_apply]
 
-/-- **The common kernel of two amplifications.** `f ⊗ 1` and `1 ⊗ g` both kill `w` exactly when
-`w` is fixed by `Π_f ⊗ Π_g`, the tensor product of the orthogonal projections onto `ker f` and
-`ker g`. -/
+/-- *The common kernel of two amplifications.* $`f \otimes 1` and $`1 \otimes g` both kill {lean}`w`
+exactly when {lean}`w` is fixed by $`\Pi_f \otimes \Pi_g`, the tensor product of the orthogonal
+projections onto $`\ker f` and $`\ker g`. -/
 theorem rTensorCompletion_apply_eq_zero_and_lTensorCompletion_apply_eq_zero_iff (f : E →L[𝕜] E')
     (g : F →L[𝕜] F') (w : Completion (E ⊗[𝕜] F)) :
     f.rTensorCompletion F w = 0 ∧ g.lTensorCompletion E w = 0 ↔
@@ -245,10 +258,12 @@ theorem rTensorCompletion_apply_eq_zero_and_lTensorCompletion_apply_eq_zero_iff 
   · rw [← h, hPQ, hP]
   · rw [← h, hQP, hQ]
 
-/-- **The common kernel of two amplifications, for finite-dimensional kernels.** If `ker f` and
-`ker g` are finite-dimensional, the common kernel of `f ⊗ 1` and `1 ⊗ g` on `E ⊗̂ F` is the image
-of `ker f ⊗ ker g` under its isometric inclusion. This is the completed form of
-`LinearMap.ker_rTensor_inf_ker_lTensor`. -/
+/-- *The common kernel of two amplifications, for finite-dimensional kernels.* If $`\ker f` and
+$`\ker g` are finite-dimensional, the common kernel of $`f \otimes 1` and $`1 \otimes g` on
+$`E \hat{\otimes} F` is the image of $`\ker f \otimes \ker g` under its isometric inclusion. This is
+the completed form of
+{name (scope := "TauCeti.LinearAlgebra.TensorProduct.Intersection")}`LinearMap.ker_rTensor_inf_ker_lTensor`.
+-/
 theorem ker_rTensorCompletion_inf_ker_lTensorCompletion (f : E →L[𝕜] E') (g : F →L[𝕜] F')
     [FiniteDimensional 𝕜 f.ker] [FiniteDimensional 𝕜 g.ker] :
     (f.rTensorCompletion F).ker ⊓ (g.lTensorCompletion E).ker =
@@ -273,8 +288,8 @@ theorem ker_rTensorCompletion_inf_ker_lTensorCompletion (f : E →L[𝕜] E') (g
   · rintro ⟨t, rfl⟩
     exact congr($hfix t)
 
-/-- The common kernel of `f ⊗ 1` and `1 ⊗ g`, for finite-dimensional kernels, has dimension
-`dim ker f · dim ker g`. -/
+/-- The common kernel of $`f \otimes 1` and $`1 \otimes g`, for finite-dimensional kernels, has
+dimension $`\dim \ker f \cdot \dim \ker g`. -/
 theorem finrank_ker_rTensorCompletion_inf_ker_lTensorCompletion (f : E →L[𝕜] E')
     (g : F →L[𝕜] F') [FiniteDimensional 𝕜 f.ker] [FiniteDimensional 𝕜 g.ker] :
     Module.finrank 𝕜 ↥((f.rTensorCompletion F).ker ⊓ (g.lTensorCompletion E).ker) =
@@ -290,9 +305,10 @@ end CommonKernel
 
 section LowerBound
 
-/-- **Amplification of a closed-range operator.** If `f` has closed range, then `f ⊗ 1` controls
-the component orthogonal to its kernel: `‖(Πᗮ ⊗ 1) w‖ ≤ C ‖(f ⊗ 1) w‖`, where `Πᗮ` is the
-orthogonal projection onto the orthogonal complement of `ker f`. -/
+/-- *Amplification of a closed-range operator.* If {lean}`f` has closed range, then $`f \otimes 1`
+controls the component orthogonal to its kernel:
+$`\|(\Pi^\perp \otimes 1)(w)\| \le C \|(f \otimes 1)(w)\|`, where $`\Pi^\perp` is the orthogonal
+projection onto the orthogonal complement of $`\ker f`. -/
 theorem exists_norm_rTensorCompletion_starProjection_apply_le [CompleteSpace E] [CompleteSpace E']
     (f : E →L[𝕜] E') (hf : IsClosed (f.range : Set E')) :
     ∃ C, 0 ≤ C ∧ ∀ w : Completion (E ⊗[𝕜] F),
@@ -302,9 +318,10 @@ theorem exists_norm_rTensorCompletion_starProjection_apply_le [CompleteSpace E] 
   rw [← hR, rTensorCompletion_comp, comp_apply]
   exact (le_opNorm _ _).trans (by gcongr; exact norm_rTensorCompletion_le R)
 
-/-- **Amplification of a closed-range operator.** If `g` has closed range, then `1 ⊗ g` controls
-the component orthogonal to its kernel: `‖(1 ⊗ Πᗮ) w‖ ≤ C ‖(1 ⊗ g) w‖`, where `Πᗮ` is the
-orthogonal projection onto the orthogonal complement of `ker g`. -/
+/-- *Amplification of a closed-range operator.* If {lean}`g` has closed range, then $`1 \otimes g`
+controls the component orthogonal to its kernel:
+$`\|(1 \otimes \Pi^\perp)(w)\| \le C \|(1 \otimes g)(w)\|`, where $`\Pi^\perp` is the orthogonal
+projection onto the orthogonal complement of $`\ker g`. -/
 theorem exists_norm_lTensorCompletion_starProjection_apply_le [CompleteSpace F] [CompleteSpace F']
     (g : F →L[𝕜] F') (hg : IsClosed (g.range : Set F')) :
     ∃ C, 0 ≤ C ∧ ∀ w : Completion (E ⊗[𝕜] F),
@@ -315,10 +332,11 @@ theorem exists_norm_lTensorCompletion_starProjection_apply_le [CompleteSpace F] 
   simpa only [rTensorCompletion_commIsometry_completion, LinearIsometryEquiv.norm_map]
     using h ((commIsometry 𝕜 E F).completion w)
 
-/-- **Distance to the common kernel.** If `f` and `g` have closed range, then the distance from
-`w` to its image under `Π_f ⊗ Π_g`, a vector of the common kernel of `f ⊗ 1` and `1 ⊗ g`
-(`ContinuousLinearMap.rTensorCompletion_mapLCompletion_starProjection_apply_eq_zero`), is at most
-`C (‖(f ⊗ 1) w‖ + ‖(1 ⊗ g) w‖)`. -/
+/-- *Distance to the common kernel.* If {lean}`f` and {lean}`g` have closed range, then the distance
+from $`w` to its image under $`\Pi_f \otimes \Pi_g`, a vector of the common kernel of $`f \otimes 1`
+and $`1 \otimes g`
+({name}`ContinuousLinearMap.rTensorCompletion_mapLCompletion_starProjection_apply_eq_zero`), is at
+most $`C (\|(f \otimes 1) w\| + \|(1 \otimes g) w\|)`. -/
 theorem exists_norm_sub_mapLCompletion_starProjection_apply_le [CompleteSpace E]
     [CompleteSpace E'] [CompleteSpace F] [CompleteSpace F'] (f : E →L[𝕜] E') (g : F →L[𝕜] F')
     (hf : IsClosed (f.range : Set E')) (hg : IsClosed (g.range : Set F')) :

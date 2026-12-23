@@ -7,16 +7,19 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.Orthonormal.Eigenbasis
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power iteration in an orthonormal eigenbasis
 
-`LinearMap.norm_pow_apply_sub_starProjection_le` bounds the residual using the
-`OrthonormalBasis` coordinates of the eigenspace projection.
-`LinearMap.norm_starProjection_mul_norm_pow_apply_sub_le` bounds the tangent of the angle
-to an eigenspace after power iteration when the operator admits an `OrthonormalBasis` of
-eigenvectors. The cross-multiplied form uses `Submodule.starProjection` and does not require the
-projected vectors to be nonzero.
+{forward}`LinearMap.norm_pow_apply_sub_starProjection_le` bounds the residual using the
+{name}`OrthonormalBasis` coordinates of the eigenspace projection.
+{forward}`LinearMap.norm_starProjection_mul_norm_pow_apply_sub_le` bounds the tangent of the angle
+to an eigenspace after power iteration when the operator admits an {name}`OrthonormalBasis` of
+eigenvectors. The cross-multiplied form uses {name}`Submodule.starProjection` and does not require
+the projected vectors to be nonzero.
 -/
 
 public section
@@ -27,8 +30,9 @@ namespace LinearMap
 
 variable {𝕜 E ι : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [Fintype ι]
 
-/-- In an orthonormal eigenbasis `b` of `T`, if all eigenvalues `d i ≠ lam` have norm at
-most `r`, then `k` applications of `T` increase the residual by at most a factor of `r ^ k`. -/
+/-- In an orthonormal eigenbasis {lean}`b` of {lean}`T`, if all eigenvalues
+$`d(i) \neq \mathrm{lam}` have norm at most {lean}`r`, then {lean}`k` applications of {lean}`T`
+increase the residual by at most a factor of $`r^k`. -/
 theorem norm_pow_apply_sub_starProjection_le (T : E →ₗ[𝕜] E)
     (b : OrthonormalBasis ι 𝕜 E) {d : ι → 𝕜} (hbd : ∀ i, T (b i) = d i • b i)
     {lam : 𝕜} {r : ℝ} (hrd : ∀ i, d i ≠ lam → ‖d i‖ ≤ r)
@@ -57,10 +61,11 @@ theorem norm_pow_apply_sub_starProjection_le (T : E →ₗ[𝕜] E)
     have hdk : ‖d i‖ ^ k ≤ r ^ k := pow_le_pow_left₀ (norm_nonneg _) (hrd i hi) _
     gcongr
 
-/-- If `T` has an orthonormal eigenbasis `b` with eigenvalues `d`, and every `d i ≠ lam`
-has norm at most `ρ * ‖lam‖`, then the tangent of the angle to the `lam`-eigenspace after
-`k` steps is at most `ρ ^ k` times its initial value, whenever the two tangents are defined.
-The cross-multiplied estimate also holds when either projected vector is zero. -/
+/-- If {lean}`T` has an orthonormal eigenbasis {lean}`b` with eigenvalues {lean}`d`, and every
+$`d(i) \neq \mathrm{lam}` has norm at most {lean}`ρ * ‖lam‖`, then the tangent of the angle to the
+{lean}`lam`-eigenspace after {lean}`k` steps is at most $`\rho^k` times its initial value, whenever
+the two tangents are defined. The cross-multiplied estimate also holds when either projected vector
+is zero. -/
 theorem norm_starProjection_mul_norm_pow_apply_sub_le (T : E →ₗ[𝕜] E)
     (b : OrthonormalBasis ι 𝕜 E) {d : ι → 𝕜} (hbd : ∀ i, T (b i) = d i • b i)
     {lam : 𝕜} {ρ : ℝ} (hρ : ∀ i, d i ≠ lam → ‖d i‖ ≤ ρ * ‖lam‖)

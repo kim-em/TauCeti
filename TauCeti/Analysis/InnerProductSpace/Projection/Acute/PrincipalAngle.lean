@@ -8,49 +8,56 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 public import TauCeti.Analysis.InnerProductSpace.Projection.Acute.Basic
 public import TauCeti.Analysis.InnerProductSpace.Projection.PrincipalAngle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Acute pairs in finite dimension, principal tangents and the quarter turn
 
-Let `U` and `V` be subspaces of a finite-dimensional inner product space with orthogonal
-projections `P_U` and `P_V`. The pair `(U, V)` is acute (`Submodule.IsAcute`) when no nonzero
-vector of one subspace is orthogonal to the other. In finite dimension, `P_V` is injective on `U`
-exactly when every principal angle from `U` to `V` is strictly below `π/2`, exactly when the
-directed gap `‖P_{Vᗮ} P_U‖` is less than `1`; so for subspaces of equal dimension, acuteness is the
-condition `‖P_U - P_V‖ < 1`.
+Let $`U` and $`V` be subspaces of a finite-dimensional inner product space with orthogonal
+projections $`P_U` and $`P_V`. The pair $`(U, V)` is acute ({name}`Submodule.IsAcute`) when no
+nonzero vector of one subspace is orthogonal to the other. In finite dimension, $`P_V` is injective
+on $`U` exactly when every principal angle from $`U` to $`V` is strictly below $`\pi/2`, exactly
+when the directed gap $`\|P_{V^\perp} P_U\|` is less than $`1`; so for subspaces of equal dimension,
+acuteness is the condition $`\|P_U - P_V\| < 1`.
 
-On this pole-free locus the *principal tangents* (`Submodule.principalTangents`) are the tangents
-of the principal angles; a right angle records the junk value `Real.tan (π / 2) = 0`. They are the
-quantities in which `tan Θ` perturbation bounds for spectral subspaces are stated.
+On this pole-free locus the _principal tangents_ ({forward}`Submodule.principalTangents`) are the
+tangents of the principal angles; a right angle records the junk value
+{forward_lean}`Real.tan (π / 2) = 0`. They are the quantities in which $`\tan \Theta` perturbation
+bounds for spectral subspaces are stated.
 
-A pair *avoids the quarter turn* (`Submodule.AvoidsQuarterTurn`) when no principal angle equals
-`π/4`; this holds in particular when all principal angles are below `π/4`, which happens exactly
-when the directed gap is less than `√2/2`.
+A pair _avoids the quarter turn_ ({forward}`Submodule.AvoidsQuarterTurn`) when no principal angle
+equals $`\pi/4`; this holds in particular when all principal angles are below $`\pi/4`, which
+happens exactly when the directed gap is less than $`\sqrt{2}/2`.
 
 ## Main definitions
 
-* `Submodule.principalTangents U V`: the tangents of the principal angles from `U` to `V`.
-* `Submodule.AvoidsQuarterTurn U V`: no principal angle from `U` to `V` is `π/4`.
+* {forward}`Submodule.principalTangents` applied to $`U` and $`V`: the tangents of the principal
+  angles from $`U` to $`V`.
+* {forward}`Submodule.AvoidsQuarterTurn` applied to $`U` and $`V`: no principal angle from $`U` to
+  $`V` is $`\pi/4`.
 
 ## Main results
 
-* `Submodule.isAcute_iff_forall_principalAngles_lt_pi_div_two`: in finite dimension, a pair is acute
-  exactly when all principal angles in both directions are strictly below `π/2`;
-  `Submodule.isAcute_iff_projectionGap_lt_one_of_finrank_eq` for subspaces of equal dimension.
-* `Submodule.principalTangents_apply_eq_div`: `tan θᵢ = sᵢ / √(1 - sᵢ²)` for the principal
-  sines `sᵢ`.
-* `Submodule.arctan_principalTangents`, `Submodule.principalTangents_antitone`: the principal
-  tangents recover the principal angles below `π/2`, and are nonincreasing on the pole-free
-  locus.
-* `Submodule.AvoidsQuarterTurn.of_projectionGap_lt`: a pair with gap less than `√2/2` avoids the
-  quarter turn, since then all principal angles are below `π/4`
-  (`Submodule.forall_principalAngles_lt_pi_div_four_iff`).
+* {forward}`Submodule.isAcute_iff_forall_principalAngles_lt_pi_div_two`: in finite dimension, a pair
+  is acute exactly when all principal angles in both directions are strictly below $`\pi/2`;
+  {forward}`Submodule.isAcute_iff_projectionGap_lt_one_of_finrank_eq` for subspaces of equal
+  dimension.
+* {forward}`Submodule.principalTangents_apply_eq_div`: $`\tan \theta_i = s_i / \sqrt{1 - s_i^2}` for
+  the principal sines $`s_i`.
+* {forward}`Submodule.arctan_principalTangents`, {forward}`Submodule.principalTangents_antitone`:
+  the principal tangents recover the principal angles below $`\pi/2`, and are nonincreasing on the
+  pole-free locus.
+* {forward}`Submodule.AvoidsQuarterTurn.of_projectionGap_lt`: a pair with gap less than
+  $`\sqrt{2}/2` avoids the quarter turn, since then all principal angles are below $`\pi/4`
+  ({name}`Submodule.forall_principalAngles_lt_pi_div_four_iff`).
 
 ## References
 
-* C. Davis, W. M. Kahan, *The rotation of eigenvectors by a perturbation. III*,
-  SIAM J. Numer. Anal. **7** (1970), 1–46.
-* T. Kato, *Perturbation Theory for Linear Operators*, Springer (1995), §I.6.8.
+* C. Davis, W. M. Kahan, _The rotation of eigenvectors by a perturbation. III_,
+  SIAM J. Numer. Anal. *7* (1970), 1–46.
+* T. Kato, _Perturbation Theory for Linear Operators_, Springer (1995), §I.6.8.
 -/
 
 public section
@@ -64,13 +71,13 @@ open Module
 section FiniteDimensional
 
 /-! In a finite-dimensional space every submodule has an orthogonal projection, so the statements
-below take `U` and `V` without that hypothesis. -/
+below take $`U` and $`V` without that hypothesis. -/
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [FiniteDimensional 𝕜 E] (U V : Submodule 𝕜 E)
 
-/-- In finite dimension, a pair of subspaces is acute exactly when all principal angles from `U`
-to `V` and from `V` to `U` are strictly below `π/2`. -/
+/-- In finite dimension, a pair of subspaces is acute exactly when all principal angles from
+{lean}`U` to {lean}`V` and from {lean}`V` to {lean}`U` are strictly below $`\pi/2`. -/
 theorem isAcute_iff_forall_principalAngles_lt_pi_div_two :
     U.IsAcute V ↔
       (∀ i, U.principalAngles V i < Real.pi / 2) ∧ ∀ i, V.principalAngles U i < Real.pi / 2 := by
@@ -78,13 +85,13 @@ theorem isAcute_iff_forall_principalAngles_lt_pi_div_two :
     forall_principalAngles_lt_pi_div_two_iff]
 
 /-- For subspaces of the same dimension, the pair is acute exactly when all principal angles from
-`U` to `V` are strictly below `π/2`. -/
+{lean}`U` to {lean}`V` are strictly below $`\pi/2`. -/
 theorem isAcute_iff_forall_principalAngles_lt_pi_div_two_of_finrank_eq
     (h : finrank 𝕜 U = finrank 𝕜 V) :
     U.IsAcute V ↔ ∀ i, U.principalAngles V i < Real.pi / 2 := by
   rw [isAcute_iff_forall_principalAngles_lt_pi_div_two, principalAngles_comm V U h.symm, and_self]
 
-/-- For subspaces of the same dimension, the pair is acute exactly when `‖P_U - P_V‖ < 1`. -/
+/-- For subspaces of the same dimension, the pair is acute exactly when $`\|P_U - P_V\| < 1`. -/
 theorem isAcute_iff_projectionGap_lt_one_of_finrank_eq (h : finrank 𝕜 U = finrank 𝕜 V) :
     U.IsAcute V ↔ U.projectionGap V < 1 := by
   rw [isAcute_iff_forall_principalAngles_lt_pi_div_two_of_finrank_eq U V h,
@@ -93,11 +100,11 @@ theorem isAcute_iff_projectionGap_lt_one_of_finrank_eq (h : finrank 𝕜 U = fin
 
 /-! ### Principal tangents -/
 
-/-- The principal tangents of `U` and `V`: the tangents of the principal angles from `U` to `V`,
-in the order of the principal angles and padded with zeros. They are meaningful on the pole-free
-locus where every principal angle is strictly below `π/2`
-(`Submodule.forall_principalAngles_lt_pi_div_two_iff`); a principal angle equal to `π/2` contributes
-`Real.tan (π / 2) = 0`. -/
+/-- The principal tangents of {lean}`U` and {lean}`V`: the tangents of the principal angles from
+{lean}`U` to {lean}`V`, in the order of the principal angles and padded with zeros. They are
+meaningful on the pole-free locus where every principal angle is strictly below $`\pi/2`
+({name}`Submodule.forall_principalAngles_lt_pi_div_two_iff`); a principal angle equal to $`\pi/2`
+contributes {forward_lean}`Real.tan (π / 2) = 0`. -/
 def principalTangents : ℕ →₀ ℝ :=
   (U.principalAngles V).mapRange Real.tan Real.tan_zero
 
@@ -109,7 +116,8 @@ theorem principalTangents_apply (i : ℕ) :
     U.principalTangents V i = Real.tan (U.principalAngles V i) := by
   rw [principalTangents, Finsupp.mapRange_apply]
 
-/-- The principal tangents in terms of the principal sines: `tan θᵢ = sᵢ / √(1 - sᵢ²)`. -/
+/-- The principal tangents in terms of the principal sines:
+$`\tan \theta_i = s_i / \sqrt{1 - s_i^2}`. -/
 theorem principalTangents_apply_eq_div (i : ℕ) :
     U.principalTangents V i = U.principalSines V i / √(1 - U.principalSines V i ^ 2) := by
   rw [principalTangents_apply, principalAngles_apply, Real.tan_arcsin]
@@ -119,7 +127,7 @@ theorem principalTangents_nonneg (i : ℕ) : 0 ≤ U.principalTangents V i := by
   exact Real.tan_nonneg_of_nonneg_of_le_pi_div_two (principalAngles_nonneg U V i)
     (principalAngles_le_pi_div_two U V i)
 
-/-- Where the principal angle is strictly below `π/2`, the arctangent of the principal tangent
+/-- Where the principal angle is strictly below $`\pi/2`, the arctangent of the principal tangent
 is the principal angle. -/
 theorem arctan_principalTangents {i : ℕ} (hi : U.principalAngles V i < Real.pi / 2) :
     Real.arctan (U.principalTangents V i) = U.principalAngles V i := by
@@ -133,7 +141,7 @@ theorem principalTangents_antitone (h : ∀ i, U.principalAngles V i < Real.pi /
     arctan_principalTangents U V (h j)]
   exact principalAngles_antitone U V hij
 
-/-- On the pole-free locus, the principal tangents all vanish exactly when `U ≤ V`. -/
+/-- On the pole-free locus, the principal tangents all vanish exactly when $`U \le V`. -/
 theorem principalTangents_eq_zero_iff (h : ∀ i, U.principalAngles V i < Real.pi / 2) :
     U.principalTangents V = 0 ↔ U ≤ V := by
   rw [← principalAngles_eq_zero_iff, Finsupp.ext_iff, Finsupp.ext_iff]
@@ -147,54 +155,56 @@ theorem principalTangents_self : U.principalTangents U = 0 := by
   rw [principalTangents_apply, principalAngles_self, FunLike.coe_zero, Pi.zero_apply,
     Real.tan_zero]
 
-/-- There are at most `dim U` nonzero principal tangents. -/
+/-- There are at most $`\dim U` nonzero principal tangents. -/
 theorem principalTangents_of_finrank_le {i : ℕ} (hi : finrank 𝕜 U ≤ i) :
     U.principalTangents V i = 0 := by
   rw [principalTangents_apply, principalAngles_of_finrank_le U V hi, Real.tan_zero]
 
-/-- For subspaces of the same dimension, the principal tangents are symmetric in `U` and `V`. -/
+/-- For subspaces of the same dimension, the principal tangents are symmetric in {lean}`U` and
+{lean}`V`. -/
 theorem principalTangents_comm (h : finrank 𝕜 U = finrank 𝕜 V) :
     U.principalTangents V = V.principalTangents U := by
   rw [principalTangents, principalTangents, principalAngles_comm U V h]
 
 /-! ### Quarter-turn avoidance -/
 
-/-- The pair `(U, V)` *avoids the quarter turn* when no principal angle from `U` to `V` equals
-`π/4`. -/
+/-- The pair $`(U, V)` _avoids the quarter turn_ when no principal angle from {lean}`U` to {lean}`V`
+equals $`\pi/4`. -/
 def AvoidsQuarterTurn : Prop :=
   ∀ i, U.principalAngles V i ≠ Real.pi / 4
 
-/-- The pair avoids the quarter turn exactly when no principal angle equals `π/4`. -/
+/-- The pair avoids the quarter turn exactly when no principal angle equals $`\pi/4`. -/
 theorem avoidsQuarterTurn_iff_principalAngles :
     U.AvoidsQuarterTurn V ↔ ∀ i, U.principalAngles V i ≠ Real.pi / 4 :=
   Iff.rfl
 
-/-- The pair avoids the quarter turn exactly when no principal sine equals `√2/2`. -/
+/-- The pair avoids the quarter turn exactly when no principal sine equals $`\sqrt{2}/2`. -/
 theorem avoidsQuarterTurn_iff : U.AvoidsQuarterTurn V ↔ ∀ i, U.principalSines V i ≠ √2 / 2 := by
   rw [avoidsQuarterTurn_iff_principalAngles]
   refine forall_congr' fun i ↦ not_congr ?_
   rw [principalAngles_apply, Real.arcsin_eq_iff_eq_sin
       ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩, Real.sin_pi_div_four]
 
-/-- **Quarter-turn avoidance on the diagonal.** Every subspace avoids the quarter turn with
+/-- *Quarter-turn avoidance on the diagonal.* Every subspace avoids the quarter turn with
 itself. -/
 theorem avoidsQuarterTurn_self : U.AvoidsQuarterTurn U := by
   refine (avoidsQuarterTurn_iff_principalAngles U U).2 fun i ↦ ?_
   rw [principalAngles_self, FunLike.coe_zero, Pi.zero_apply]
   exact (div_pos Real.pi_pos four_pos).ne
 
-/-- A pair whose directed gap is less than `√2/2` avoids the quarter turn. -/
+/-- A pair whose directed gap is less than $`\sqrt{2}/2` avoids the quarter turn. -/
 theorem AvoidsQuarterTurn.of_directedProjectionGap_lt (h : U.directedProjectionGap V < √2 / 2) :
     U.AvoidsQuarterTurn V :=
   (avoidsQuarterTurn_iff_principalAngles U V).2 fun i ↦
     ((forall_principalAngles_lt_pi_div_four_iff U V).2 h i).ne
 
-/-- A pair whose gap `‖P_U - P_V‖` is less than `√2/2` avoids the quarter turn. -/
+/-- A pair whose gap $`\|P_U - P_V\|` is less than $`\sqrt{2}/2` avoids the quarter turn. -/
 theorem AvoidsQuarterTurn.of_projectionGap_lt (h : U.projectionGap V < √2 / 2) :
     U.AvoidsQuarterTurn V :=
   .of_directedProjectionGap_lt U V ((directedProjectionGap_le_projectionGap U V).trans_lt h)
 
-/-- For subspaces of the same dimension, quarter-turn avoidance is symmetric in `U` and `V`. -/
+/-- For subspaces of the same dimension, quarter-turn avoidance is symmetric in {lean}`U` and
+{lean}`V`. -/
 theorem avoidsQuarterTurn_comm (h : finrank 𝕜 U = finrank 𝕜 V) :
     U.AvoidsQuarterTurn V ↔ V.AvoidsQuarterTurn U := by
   rw [avoidsQuarterTurn_iff_principalAngles, avoidsQuarterTurn_iff_principalAngles,
@@ -215,7 +225,7 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
 /-- Transversality makes every singular value of the directed sine block strictly less than one.
 
 Adapted from the Kitware DKPS formalization,
-`DavisKahan/FiniteDimensional/TanTheta/RitzResidual.lean` (Jon Crall and GPT 5.6 High;
+the file DavisKahan/FiniteDimensional/TanTheta/RitzResidual.lean (Jon Crall and GPT 5.6 High;
 Apache-2.0). -/
 theorem singularValues_starProjection_orthogonal_comp_lt_one_of_disjoint
     (U : Submodule 𝕜 E)
@@ -234,8 +244,8 @@ theorem singularValues_starProjection_orthogonal_comp_lt_one_of_disjoint
   rw [heq'] at hsin
   exact hsin
 
-/-- A principal tangent of the trial subspace against `U` is the sine over the cosine, with the
-sines read off the singular values of the projection onto `Uᗮ`. -/
+/-- A principal tangent of the trial subspace against {lean}`U` is the sine over the cosine, with
+the sines read off the singular values of the projection onto {lean}`Uᗮ`. -/
 theorem principalTangents_range_apply_eq_div_singularValues
     (U : Submodule 𝕜 E) (X : F →ₗᵢ[𝕜] E) (i : ℕ) :
     (LinearMap.range X.toLinearMap).principalTangents U i =

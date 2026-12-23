@@ -11,63 +11,75 @@ public import TauCeti.Analysis.InnerProductSpace.Graph.Patch
 import Mathlib.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.Calculus.FDeriv.ConstantDirection
 import TauCeti.Analysis.Normed.Module.InfDist
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reifenberg-flat domains
 
-A set `Ω` in a real inner product space is **`(δ, R)`-Reifenberg flat**
-(`Set.IsReifenbergFlat Ω δ R`) if at every point `x` of its frontier and at every scale
-`0 < r ≤ R` it is trapped between two parallel half-spaces at distance `δ r` from `x`: there is a
-unit vector `ν`, depending on `x` and `r`, with
+A set $`\Omega` in a real inner product space is *$`(\delta, R)`-Reifenberg flat*
+({forward}`Set.IsReifenbergFlat` applied to $`\Omega`, $`\delta`, $`R`) if at every point $`x`
+of its frontier and at every scale $`0 < r \le R` it is trapped between two parallel half-spaces
+at distance $`\delta r` from $`x`:
+there is a unit vector $`\nu`, depending on $`x` and $`r`, with
 
-`B(x, r) ∩ {z | δ r < ⟪z - x, ν⟫} ⊆ Ω` and `B(x, r) ∩ Ω ⊆ {z | -δ r < ⟪z - x, ν⟫}`.
+$`B(x, r) \cap \{z \mid \delta r < \langle z - x, \nu \rangle\} \subseteq \Omega` and
+$`B(x, r) \cap \Omega \subseteq \{z \mid -\delta r < \langle z - x, \nu \rangle\}`.
 
-So at every scale up to `R` the frontier near `x` lies in the slab `|⟪z - x, ν⟫| ≤ δ r`, and `Ω`
-lies on one side of it. This is the class of domains of Byun and Wang, on which the global
-`W^{1,p}` estimate for divergence-form equations holds for every `1 < p < ∞` when the coefficients
-have small mean oscillation; for small `δ` it is much larger than the class of `C¹` domains,
-containing domains with fractal boundaries.
+So at every scale up to $`R` the frontier near $`x` lies in the slab
+$`|\langle z - x, \nu \rangle| \le \delta r`, and $`\Omega` lies on one side of it. This is the
+class of domains of Byun and Wang, on which the global $`W^{1,p}` estimate for divergence-form
+equations holds for every $`1 < p < \infty` when the coefficients have small mean oscillation; for
+small $`\delta` it is much larger than the class of $`C^1` domains, containing domains with fractal
+boundaries.
 
 This file proves two properties of these domains.
 
-* **Measure density.** For `δ < 1` a ball centred on the frontier contains balls of radius
-  `(1 - δ) r / 2` inside `Ω` and outside it (`Set.IsReifenbergFlat.exists_ball_subset_inter_ball`,
-  `Set.IsReifenbergFlat.exists_ball_subset_ball_diff`), so for an additive Haar measure `μ` on a
-  finite-dimensional space of dimension `n`,
+* *Measure density.* For $`\delta < 1` a ball centred on the frontier contains balls of radius
+  $`(1 - \delta) r / 2` inside $`\Omega` and outside it
+  ({forward}`Set.IsReifenbergFlat.exists_ball_subset_inter_ball`,
+  {forward}`Set.IsReifenbergFlat.exists_ball_subset_ball_diff`), so for an additive Haar measure
+  $`\mu` on a finite-dimensional space of dimension $`n`,
 
-  `((1 - δ) / 2)ⁿ μ(B(x, r)) ≤ μ(B(x, r) ∩ Ω)` and `((1 - δ) / 2)ⁿ μ(B(x, r)) ≤ μ(B(x, r) \ Ω)`
+  $`((1 - \delta) / 2)^n \mu(B(x, r)) \le \mu(B(x, r) \cap \Omega)` and
+  $`((1 - \delta) / 2)^n \mu(B(x, r)) \le \mu(B(x, r) \setminus \Omega)`
 
-  (`Set.IsReifenbergFlat.ofReal_mul_measure_ball_le_measure_ball_inter`,
-  `Set.IsReifenbergFlat.ofReal_mul_measure_ball_le_measure_ball_diff`). Every ball `B(z, r)` with
-  `z ∉ Ω` and `r ≤ 2 R`, centred on the frontier or not, has
-  `((1 - δ) / 4)ⁿ μ(B(z, r)) ≤ μ(B(z, r) \ Ω)` when `0 ≤ δ < 1`
-  (`Set.IsReifenbergFlat.ofReal_mul_measure_ball_le_measure_ball_diff_of_notMem`, with the
+  ({forward}`Set.IsReifenbergFlat.ofReal_mul_measure_ball_le_measure_ball_inter`,
+  {forward}`Set.IsReifenbergFlat.ofReal_mul_measure_ball_le_measure_ball_diff`). Every ball
+  $`B(z, r)` with $`z \notin \Omega` and $`r \le 2 R`, centred on the frontier or not, has
+  $`((1 - \delta) / 4)^n \mu(B(z, r)) \le \mu(B(z, r) \setminus \Omega)` when $`0 \le \delta < 1`
+  ({forward}`Set.IsReifenbergFlat.ofReal_mul_measure_ball_le_measure_ball_diff_of_notMem`, with the
   real-valued form
-  `Set.IsReifenbergFlat.mul_measureReal_ball_le_measureReal_ball_diff_of_notMem`). This exterior
-  density condition is the geometric hypothesis of Meyers' higher integrability of the
-  gradient up to the boundary (in the namespace `TauCeti.PDE`,
-  `exists_setLAverage_enorm_indicator_gradient_rpow_le_divergence`). Symmetrically, every ball
-  `B(z, r)` with `z ∈ Ω` and `r ≤ 2 R` has `((1 - δ) / 4)ⁿ μ(B(z, r)) ≤ μ(B(z, r) ∩ Ω)`
-  (`Set.IsReifenbergFlat.ofReal_mul_measure_ball_le_measure_ball_inter_of_mem`): `Ω` has density
-  at least `((1 - δ) / 4)ⁿ` at each of its points, the density hypothesis of the Byun–Wang
-  covering lemma `TauCeti.mul_measure_le_mul_measure_of_forall_ball` on `S = Ω`. For
-  `δ ≤ 1/2` this density is at least `8⁻ⁿ`, independently of `δ`
-  (`Set.IsReifenbergFlat.ofReal_mul_measure_ball_le_measure_ball_inter_of_mem_of_le_half`).
-* **`C¹` domains are Reifenberg flat with every `δ`.** If `Ω` has `C¹` graph boundary
-  (`Set.HasC1GraphBoundary`) and compact frontier, then for every `δ > 0` it is `(δ, R)`-Reifenberg
-  flat for some `R > 0` (`Set.HasC1GraphBoundary.exists_isReifenbergFlat`). Near a frontier point
-  `x` the boundary is the graph `⟪z, ν⟫ = γ z` of a `C¹` function, and on a ball where `Dγ` differs
-  from `Dγ(x)` by at most `δ` the mean value theorem traps the graph within `δ r` of its tangent
-  hyperplane at `x`, whose unit normal is the normalization of `ν - ∇γ(x)`. Uniform continuity
-  of the derivatives on the compact frontier, through a Lebesgue number of the cover by such balls,
-  makes the scale uniform.
+  {forward}`Set.IsReifenbergFlat.mul_measureReal_ball_le_measureReal_ball_diff_of_notMem`). This
+  exterior density condition is the geometric hypothesis of Meyers' higher integrability of the
+  gradient up to the boundary (in the namespace TauCeti.PDE,
+  {name (scope := "TauCeti.Analysis.PDE.Regularity.HigherIntegrability")}`TauCeti.PDE.exists_setLAverage_enorm_indicator_gradient_rpow_le_divergence`).
+  Symmetrically, every ball $`B(z, r)` with $`z \in \Omega` and $`r \le 2 R` has
+  $`((1 - \delta) / 4)^n \mu(B(z, r)) \le \mu(B(z, r) \cap \Omega)`
+  ({forward}`Set.IsReifenbergFlat.ofReal_mul_measure_ball_le_measure_ball_inter_of_mem`): $`\Omega`
+  has density at least $`((1 - \delta) / 4)^n` at each of its points, the density hypothesis of the
+  Byun–Wang covering lemma
+  {name (scope := "TauCeti.MeasureTheory.Covering.LevelSetDecay")}`TauCeti.mul_measure_le_mul_measure_of_forall_ball`
+  on $`S = \Omega`. For $`\delta \le 1/2` this density is at least $`8^{-n}`, independently of
+  $`\delta`
+  ({forward}`Set.IsReifenbergFlat.ofReal_mul_measure_ball_le_measure_ball_inter_of_mem_of_le_half`).
+* *$`C^1` domains are Reifenberg flat with every $`\delta`.* If $`\Omega` has $`C^1` graph boundary
+  ({name}`Set.HasC1GraphBoundary`) and compact frontier, then for every $`\delta > 0` it is
+  $`(\delta, R)`-Reifenberg flat for some $`R > 0`
+  ({forward}`Set.HasC1GraphBoundary.exists_isReifenbergFlat`). Near a frontier point $`x` the
+  boundary is the graph $`\langle z, \nu \rangle = \gamma(z)` of a $`C^1` function, and on a ball
+  where $`D\gamma` differs from $`D\gamma(x)` by at most $`\delta` the mean value theorem traps the
+  graph within $`\delta r` of its tangent hyperplane at $`x`, whose unit normal is the normalization
+  of $`\nu - \nabla\gamma(x)`. Uniform continuity of the derivatives on the compact frontier,
+  through a Lebesgue number of the cover by such balls, makes the scale uniform.
 
 ## References
 
-* E. R. Reifenberg, *Solution of the Plateau problem for `m`-dimensional surfaces of varying
-  topological type*, Acta Math. **104** (1960), 1–92.
-* S.-S. Byun, L. Wang, *Elliptic equations with BMO coefficients in Reifenberg domains*, Comm.
-  Pure Appl. Math. **57** (2004), 1283–1310, Section 1 (the definition and the measure density of
+* E. R. Reifenberg, *Solution of the Plateau problem for $`m`-dimensional surfaces of varying
+  topological type*, Acta Math. *104* (1960), 1–92.
+* S.-S. Byun, L. Wang, _Elliptic equations with BMO coefficients in Reifenberg domains_, Comm.
+  Pure Appl. Math. *57* (2004), 1283–1310, Section 1 (the definition and the measure density of
   Reifenberg-flat domains).
 -/
 
@@ -80,16 +92,17 @@ namespace Set
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {Ω : Set E} {δ R : ℝ}
 
-/-- A set `Ω` is **`(δ, R)`-Reifenberg flat** if at every point `x` of its frontier and every
-scale `0 < r ≤ R` there is a unit vector `ν` such that `Ω` contains the part of the ball `B(x, r)`
-above the hyperplane `{z | ⟪z - x, ν⟫ = δ r}` and lies, inside `B(x, r)`, above the hyperplane
-`{z | ⟪z - x, ν⟫ = -δ r}`. The vector `ν` may depend on `x` and `r`. -/
+/-- A set {lean}`Ω` is *$`(\delta, R)`-Reifenberg flat* if at every point $`x` of its frontier and
+every scale $`0 < r \le R` there is a unit vector $`\nu` such that {lean}`Ω` contains the part of
+the ball $`B(x, r)` above the hyperplane $`\{z \mid \langle z - x, \nu \rangle = \delta r\}` and
+lies, inside $`B(x, r)`, above the hyperplane $`\{z \mid \langle z - x, \nu \rangle = -\delta r\}`.
+The vector $`\nu` may depend on $`x` and $`r`. -/
 def IsReifenbergFlat (Ω : Set E) (δ R : ℝ) : Prop :=
   ∀ x ∈ frontier Ω, ∀ r, 0 < r → r ≤ R → ∃ ν : E, ‖ν‖ = 1 ∧
     ball x r ∩ {z | δ * r < ⟪z - x, ν⟫_ℝ} ⊆ Ω ∧ ball x r ∩ Ω ⊆ {z | -(δ * r) < ⟪z - x, ν⟫_ℝ}
 
-/-- A set is `(δ, R)`-Reifenberg flat exactly when every ball of radius `0 < r ≤ R` about a
-frontier point traps it between two hyperplanes at distance `δ r` from the centre. -/
+/-- A set is $`(\delta, R)`-Reifenberg flat exactly when every ball of radius $`0 < r \le R` about a
+frontier point traps it between two hyperplanes at distance $`\delta r` from the centre. -/
 theorem isReifenbergFlat_iff :
     Ω.IsReifenbergFlat δ R ↔ ∀ x ∈ frontier Ω, ∀ r, 0 < r → r ≤ R → ∃ ν : E, ‖ν‖ = 1 ∧
       ball x r ∩ {z | δ * r < ⟪z - x, ν⟫_ℝ} ⊆ Ω ∧ ball x r ∩ Ω ⊆ {z | -(δ * r) < ⟪z - x, ν⟫_ℝ} :=
@@ -97,7 +110,7 @@ theorem isReifenbergFlat_iff :
 
 namespace IsReifenbergFlat
 
-/-- Reifenberg flatness is weaker for a larger `δ` and a smaller scale `R`. -/
+/-- Reifenberg flatness is weaker for a larger {lean}`δ` and a smaller scale {lean}`R`. -/
 theorem mono (h : Ω.IsReifenbergFlat δ R) {δ' R' : ℝ} (hδ : δ ≤ δ') (hR : R' ≤ R) :
     Ω.IsReifenbergFlat δ' R' := by
   intro x hx r hr hrR
@@ -108,7 +121,7 @@ theorem mono (h : Ω.IsReifenbergFlat δ R) {δ' R' : ℝ} (hδ : δ ≤ δ') (h
   simp only [mem_ofPred_eq] at this ⊢
   linarith
 
-/-- A set with a frontier point is Reifenberg flat at a positive scale only for `δ ≥ 0`: the
+/-- A set with a frontier point is Reifenberg flat at a positive scale only for $`\delta \ge 0`: the
 frontier point itself lies between the two hyperplanes. -/
 theorem nonneg (h : Ω.IsReifenbergFlat δ R) {x : E} (hx : x ∈ frontier Ω) (hR : 0 < R) :
     0 ≤ δ := by
@@ -121,8 +134,9 @@ theorem nonneg (h : Ω.IsReifenbergFlat δ R) {x : E} (hx : x ∈ frontier Ω) (
   simp only [mem_ofPred_eq, sub_self, inner_zero_left] at this
   nlinarith
 
-/-- The point at height `c` along a unit vector `ν` above `x`: every point within `ρ` of it is
-within `c + ρ` of `x` and has height above `x` within `ρ` of `c`. -/
+/-- The point at height {lean}`c` along a unit vector {lean}`ν` above {lean}`x`: every point within
+{lean}`ρ` of it is within $`c + \rho` of {lean}`x` and has height above {lean}`x` within {lean}`ρ`
+of {lean}`c`. -/
 private theorem norm_sub_lt_and_abs_inner_sub_lt {x ν z : E} (hν : ‖ν‖ = 1) {c ρ : ℝ}
     (hc : 0 ≤ c) (hz : z ∈ ball (x + c • ν) ρ) :
     ‖z - x‖ < c + ρ ∧ |⟪z - x, ν⟫_ℝ - c| < ρ := by
@@ -136,9 +150,9 @@ private theorem norm_sub_lt_and_abs_inner_sub_lt {x ν z : E} (hν : ‖ν‖ = 
   · rw [hsplit, inner_add_left, real_inner_smul_left, real_inner_self_eq_norm_sq, hν]
     simpa using (abs_real_inner_le_norm _ ν).trans_lt (by rwa [hν, mul_one])
 
-/-- **The interior corkscrew condition.** A ball `B(x, r)` centred on the frontier of a
-`(δ, R)`-Reifenberg flat set, with `0 < r ≤ R`, contains a ball of radius `(1 - δ) r / 2` lying
-in `Ω`. -/
+/-- *The interior corkscrew condition.* A ball $`B(x, r)` centred on the frontier of a
+$`(\delta, R)`-Reifenberg flat set, with $`0 < r \le R`, contains a ball of radius
+$`(1 - \delta) r / 2` lying in {lean}`Ω`. -/
 theorem exists_ball_subset_inter_ball (h : Ω.IsReifenbergFlat δ R) {x : E} (hx : x ∈ frontier Ω)
     {r : ℝ} (hr : 0 < r) (hrR : r ≤ R) : ∃ y, ball y ((1 - δ) / 2 * r) ⊆ ball x r ∩ Ω := by
   have hδ₀ := h.nonneg hx (hr.trans_le hrR)
@@ -149,9 +163,9 @@ theorem exists_ball_subset_inter_ball (h : Ω.IsReifenbergFlat δ R) {x : E} (hx
   exact ⟨hzb, h₁ ⟨hzb, by simp only [mem_ofPred_eq]; linarith [neg_abs_le (⟪z - x, ν⟫_ℝ -
     (1 + δ) / 2 * r)]⟩⟩
 
-/-- **The exterior corkscrew condition.** A ball `B(x, r)` centred on the frontier of a
-`(δ, R)`-Reifenberg flat set, with `0 < r ≤ R`, contains a ball of radius `(1 - δ) r / 2`
-disjoint from `Ω`. -/
+/-- *The exterior corkscrew condition.* A ball $`B(x, r)` centred on the frontier of a
+$`(\delta, R)`-Reifenberg flat set, with $`0 < r \le R`, contains a ball of radius
+$`(1 - \delta) r / 2` disjoint from {lean}`Ω`. -/
 theorem exists_ball_subset_ball_diff (h : Ω.IsReifenbergFlat δ R) {x : E} (hx : x ∈ frontier Ω)
     {r : ℝ} (hr : 0 < r) (hrR : r ≤ R) : ∃ y, ball y ((1 - δ) / 2 * r) ⊆ ball x r \ Ω := by
   have hδ₀ := h.nonneg hx (hr.trans_le hrR)
@@ -166,9 +180,9 @@ theorem exists_ball_subset_ball_diff (h : Ω.IsReifenbergFlat δ R) {x : E} (hx 
   simp only [mem_ofPred_eq] at this
   linarith [neg_abs_le (-⟪z - x, ν⟫_ℝ - (1 + δ) / 2 * r)]
 
-/-- **The exterior corkscrew condition away from the frontier.** For a `(δ, R)`-Reifenberg flat
-set with `0 ≤ δ`, every ball `B(z, r)` with `z ∉ Ω` and `0 < r ≤ 2 R` contains a ball of radius
-`(1 - δ) r / 4` disjoint from `Ω`. -/
+/-- *The exterior corkscrew condition away from the frontier.* For a $`(\delta, R)`-Reifenberg flat
+set with $`0 \le \delta`, every ball $`B(z, r)` with $`z \notin \Omega` and $`0 < r \le 2 R`
+contains a ball of radius $`(1 - \delta) r / 4` disjoint from {lean}`Ω`. -/
 theorem exists_ball_subset_ball_diff_of_notMem (h : Ω.IsReifenbergFlat δ R) (hδ : 0 ≤ δ)
     {z : E} (hz : z ∉ Ω) {r : ℝ} (hr : 0 < r) (hrR : r ≤ 2 * R) :
     ∃ y, ball y ((1 - δ) / 4 * r) ⊆ ball z r \ Ω := by
@@ -179,9 +193,9 @@ theorem exists_ball_subset_ball_diff_of_notMem (h : Ω.IsReifenbergFlat δ R) (h
     (subset_closure hz) hr hrR
   rwa [div_div, show (2 : ℝ) * 2 = 4 by norm_num, ← sdiff_eq] at this
 
-/-- **The interior corkscrew condition away from the frontier.** For a `(δ, R)`-Reifenberg flat
-set with `0 ≤ δ`, every ball `B(z, r)` with `z ∈ Ω` and `0 < r ≤ 2 R` contains a ball of radius
-`(1 - δ) r / 4` lying in `Ω`. -/
+/-- *The interior corkscrew condition away from the frontier.* For a $`(\delta, R)`-Reifenberg flat
+set with $`0 \le \delta`, every ball $`B(z, r)` with $`z \in \Omega` and $`0 < r \le 2 R` contains a
+ball of radius $`(1 - \delta) r / 4` lying in {lean}`Ω`. -/
 theorem exists_ball_subset_inter_ball_of_mem (h : Ω.IsReifenbergFlat δ R) (hδ : 0 ≤ δ)
     {z : E} (hz : z ∈ Ω) {r : ℝ} (hr : 0 < r) (hrR : r ≤ 2 * R) :
     ∃ y, ball y ((1 - δ) / 4 * r) ⊆ ball z r ∩ Ω := by
@@ -194,9 +208,9 @@ section Measure
 variable [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E] (μ : Measure E)
   [μ.IsAddHaarMeasure]
 
-/-- **The measure density of a Reifenberg-flat set.** For a `(δ, R)`-Reifenberg flat set with
-`δ < 1`, an additive Haar measure `μ` on a space of dimension `n`, a frontier point `x` and
-`0 < r ≤ R`, `((1 - δ) / 2)ⁿ μ(B(x, r)) ≤ μ(B(x, r) ∩ Ω)`. -/
+/-- *The measure density of a Reifenberg-flat set.* For a $`(\delta, R)`-Reifenberg flat set with
+$`\delta < 1`, an additive Haar measure {lean}`μ` on a space of dimension $`n`, a frontier point
+{lean}`x` and $`0 < r \le R`, $`((1 - \delta) / 2)^n \mu(B(x, r)) \le \mu(B(x, r) \cap \Omega)`. -/
 theorem ofReal_mul_measure_ball_le_measure_ball_inter (h : Ω.IsReifenbergFlat δ R) (hδ : δ < 1)
     {x : E} (hx : x ∈ frontier Ω) {r : ℝ} (hr : 0 < r) (hrR : r ≤ R) :
     ENNReal.ofReal (((1 - δ) / 2) ^ finrank ℝ E) * μ (ball x r) ≤ μ (ball x r ∩ Ω) := by
@@ -204,9 +218,10 @@ theorem ofReal_mul_measure_ball_le_measure_ball_inter (h : Ω.IsReifenbergFlat �
   rw [Measure.addHaar_ball_center μ x, ← Measure.addHaar_ball_mul_of_pos μ y (by linarith)]
   exact measure_mono hy
 
-/-- **The exterior measure density of a Reifenberg-flat set at its frontier.** For a
-`(δ, R)`-Reifenberg flat set with `δ < 1`, an additive Haar measure `μ` on a space of dimension
-`n`, a frontier point `x` and `0 < r ≤ R`, `((1 - δ) / 2)ⁿ μ(B(x, r)) ≤ μ(B(x, r) \ Ω)`. -/
+/-- *The exterior measure density of a Reifenberg-flat set at its frontier.* For a
+$`(\delta, R)`-Reifenberg flat set with $`\delta < 1`, an additive Haar measure {lean}`μ` on a space
+of dimension $`n`, a frontier point {lean}`x` and $`0 < r \le R`,
+$`((1 - \delta) / 2)^n \mu(B(x, r)) \le \mu(B(x, r) \setminus \Omega)`. -/
 theorem ofReal_mul_measure_ball_le_measure_ball_diff (h : Ω.IsReifenbergFlat δ R) (hδ : δ < 1)
     {x : E} (hx : x ∈ frontier Ω) {r : ℝ} (hr : 0 < r) (hrR : r ≤ R) :
     ENNReal.ofReal (((1 - δ) / 2) ^ finrank ℝ E) * μ (ball x r) ≤ μ (ball x r \ Ω) := by
@@ -214,9 +229,10 @@ theorem ofReal_mul_measure_ball_le_measure_ball_diff (h : Ω.IsReifenbergFlat δ
   rw [Measure.addHaar_ball_center μ x, ← Measure.addHaar_ball_mul_of_pos μ y (by linarith)]
   exact measure_mono hy
 
-/-- **The exterior measure density of a Reifenberg-flat set.** For a `(δ, R)`-Reifenberg flat set
-with `0 ≤ δ < 1` and an additive Haar measure `μ` on a space of dimension `n`, every ball `B(z, r)`
-with `z ∉ Ω` and `0 < r ≤ 2 R` satisfies `((1 - δ) / 4)ⁿ μ(B(z, r)) ≤ μ(B(z, r) \ Ω)`. -/
+/-- *The exterior measure density of a Reifenberg-flat set.* For a $`(\delta, R)`-Reifenberg flat
+set with $`0 \le \delta < 1` and an additive Haar measure {lean}`μ` on a space of dimension $`n`,
+every ball $`B(z, r)` with $`z \notin \Omega` and $`0 < r \le 2 R` satisfies
+$`((1 - \delta) / 4)^n \mu(B(z, r)) \le \mu(B(z, r) \setminus \Omega)`. -/
 theorem ofReal_mul_measure_ball_le_measure_ball_diff_of_notMem (h : Ω.IsReifenbergFlat δ R)
     (hδ₀ : 0 ≤ δ) (hδ : δ < 1) {z : E} (hz : z ∉ Ω) {r : ℝ} (hr : 0 < r) (hrR : r ≤ 2 * R) :
     ENNReal.ofReal (((1 - δ) / 4) ^ finrank ℝ E) * μ (ball z r) ≤ μ (ball z r \ Ω) := by
@@ -224,13 +240,15 @@ theorem ofReal_mul_measure_ball_le_measure_ball_diff_of_notMem (h : Ω.IsReifenb
   rw [Measure.addHaar_ball_center μ z, ← Measure.addHaar_ball_mul_of_pos μ y (by linarith)]
   exact measure_mono hy
 
-/-- **The measure density of a Reifenberg-flat set at its points.** For a `(δ, R)`-Reifenberg
-flat set with `0 ≤ δ < 1` and an additive Haar measure `μ` on a space of dimension `n`, every ball
-`B(z, r)` with `z ∈ Ω` and `0 < r ≤ 2 R` satisfies `((1 - δ) / 4)ⁿ μ(B(z, r)) ≤ μ(B(z, r) ∩ Ω)`.
-This is the density hypothesis on `S = Ω` of the Byun–Wang covering lemma
-(`TauCeti.mul_measure_le_mul_measure_of_forall_ball`) and of the `Lᵖ` bound drawn from it
-(`TauCeti.setLIntegral_rpow_le_of_forall_ball`), with `c = ((1 - δ) / 4)ⁿ` at every scale
-up to `2 R`. -/
+/-- *The measure density of a Reifenberg-flat set at its points.* For a $`(\delta, R)`-Reifenberg
+flat set with $`0 \le \delta < 1` and an additive Haar measure {lean}`μ` on a space of dimension
+$`n`, every ball $`B(z, r)` with $`z \in \Omega` and $`0 < r \le 2 R` satisfies
+$`((1 - \delta) / 4)^n \mu(B(z, r)) \le \mu(B(z, r) \cap \Omega)`. This is the density hypothesis on
+$`S = \Omega` of the Byun–Wang covering lemma
+({name (scope := "TauCeti.MeasureTheory.Covering.LevelSetDecay")}`TauCeti.mul_measure_le_mul_measure_of_forall_ball`)
+and of the $`L^p` bound drawn from it
+({name (scope := "TauCeti.MeasureTheory.Covering.LevelSetDecay")}`TauCeti.setLIntegral_rpow_le_of_forall_ball`),
+with $`c = ((1 - \delta) / 4)^n` at every scale up to $`2 R`. -/
 theorem ofReal_mul_measure_ball_le_measure_ball_inter_of_mem (h : Ω.IsReifenbergFlat δ R)
     (hδ₀ : 0 ≤ δ) (hδ : δ < 1) {z : E} (hz : z ∈ Ω) {r : ℝ} (hr : 0 < r) (hrR : r ≤ 2 * R) :
     ENNReal.ofReal (((1 - δ) / 4) ^ finrank ℝ E) * μ (ball z r) ≤ μ (ball z r ∩ Ω) := by
@@ -238,12 +256,13 @@ theorem ofReal_mul_measure_ball_le_measure_ball_inter_of_mem (h : Ω.IsReifenber
   rw [Measure.addHaar_ball_center μ z, ← Measure.addHaar_ball_mul_of_pos μ y (by linarith)]
   exact measure_mono hy
 
-/-- **The measure density of a Reifenberg-flat set at its points, uniformly in `δ ≤ 1/2`.** For a
-`(δ, R)`-Reifenberg flat set with `0 ≤ δ ≤ 1/2` and an additive Haar measure `μ` on a space of
-dimension `n`, every ball `B(z, r)` with `z ∈ Ω` and `0 < r ≤ 2 R` satisfies
-`8⁻ⁿ μ(B(z, r)) ≤ μ(B(z, r) ∩ Ω)`: the density constant `((1 - δ) / 4)ⁿ` of
-`Set.IsReifenbergFlat.ofReal_mul_measure_ball_le_measure_ball_inter_of_mem` is at least `8⁻ⁿ`,
-independently of `δ`. -/
+/-- *The measure density of a Reifenberg-flat set at its points, uniformly in $`\delta \le 1/2`.*
+For a $`(\delta, R)`-Reifenberg flat set with $`0 \le \delta \le 1/2` and an additive Haar measure
+{lean}`μ` on a space of dimension $`n`, every ball $`B(z, r)` with $`z \in \Omega` and
+$`0 < r \le 2 R` satisfies $`8^{-n} \mu(B(z, r)) \le \mu(B(z, r) \cap \Omega)`: the density constant
+$`((1 - \delta) / 4)^n` of
+{name}`Set.IsReifenbergFlat.ofReal_mul_measure_ball_le_measure_ball_inter_of_mem` is at least
+$`8^{-n}`, independently of {lean}`δ`. -/
 theorem ofReal_mul_measure_ball_le_measure_ball_inter_of_mem_of_le_half
     (h : Ω.IsReifenbergFlat δ R) (hδ₀ : 0 ≤ δ) (hδ : δ ≤ 1 / 2) {z : E} (hz : z ∈ Ω) {r : ℝ}
     (hr : 0 < r) (hrR : r ≤ 2 * R) :
@@ -253,12 +272,12 @@ theorem ofReal_mul_measure_ball_le_measure_ball_inter_of_mem_of_le_half
   gcongr ENNReal.ofReal (?_ ^ _) * _
   linarith
 
-/-- **The exterior measure density of a Reifenberg-flat set, in real form.** For a
-`(δ, R)`-Reifenberg flat set with `0 ≤ δ < 1` and an additive Haar measure `μ` on a space of
-dimension `n`, every ball `B(z, r)` with `z ∉ Ω` and `0 < r ≤ 2 R` satisfies
-`((1 - δ) / 4)ⁿ μ(B(z, r)) ≤ μ(B(z, r) \ Ω)`, with real-valued measures. This is the exterior
-density hypothesis of Meyers' estimates up to the boundary, with `θ = ((1 - δ) / 4)ⁿ` and
-`r₀ = 2 R`. -/
+/-- *The exterior measure density of a Reifenberg-flat set, in real form.* For a
+$`(\delta, R)`-Reifenberg flat set with $`0 \le \delta < 1` and an additive Haar measure {lean}`μ`
+on a space of dimension $`n`, every ball $`B(z, r)` with $`z \notin \Omega` and $`0 < r \le 2 R`
+satisfies $`((1 - \delta) / 4)^n \mu(B(z, r)) \le \mu(B(z, r) \setminus \Omega)`, with real-valued
+measures. This is the exterior density hypothesis of Meyers' estimates up to the boundary, with
+$`\theta = ((1 - \delta) / 4)^n` and $`r_0 = 2 R`. -/
 theorem mul_measureReal_ball_le_measureReal_ball_diff_of_notMem (h : Ω.IsReifenbergFlat δ R)
     (hδ₀ : 0 ≤ δ) (hδ : δ < 1) {z : E} (hz : z ∉ Ω) {r : ℝ} (hr : 0 < r) (hrR : r ≤ 2 * R) :
     ((1 - δ) / 4) ^ finrank ℝ E * μ.real (ball z r) ≤ μ.real (ball z r \ Ω) := by
@@ -271,11 +290,12 @@ end Measure
 
 end IsReifenbergFlat
 
-/-- **A `C¹` graph patch is flat at the scale where the derivative barely varies.** Let `Ω` agree
-on `B(x, ρ)` with the region `{z | γ z < ⟪z, ν⟫}` above the graph of a function `γ`, invariant
-along the unit vector `ν` and differentiable on `B(x, ρ)`, through the point `x` of the graph. If
-`‖Dγ(z) - Dγ(x)‖ ≤ δ` on `B(x, ρ)`, then `Ω` is trapped in `B(x, ρ)` between the hyperplanes at
-distance `δ ρ` from `x` parallel to the tangent hyperplane at `x`. -/
+/-- *A $`C^1` graph patch is flat at the scale where the derivative barely varies.* Let {lean}`Ω`
+agree on $`B(x, \rho)` with the region {lean}`{z | γ z < ⟪z, ν⟫_ℝ}` above the graph of a function
+{lean}`γ`, invariant along the unit vector {lean}`ν` and differentiable on $`B(x, \rho)`, through
+the point {lean}`x` of the graph. If $`\|D\gamma(z) - D\gamma(x)\| \le \delta` on $`B(x, \rho)`,
+then {lean}`Ω` is trapped in $`B(x, \rho)` between the hyperplanes at distance $`\delta \rho` from
+{lean}`x` parallel to the tangent hyperplane at {lean}`x`. -/
 private theorem exists_flat_of_norm_fderiv_sub_le [CompleteSpace E] {x ν : E} {γ : E → ℝ} {ρ : ℝ}
     (hρ : 0 < ρ)
     (hν : ‖ν‖ = 1) (hγ : ∀ z ∈ ball x ρ, DifferentiableAt ℝ γ z)
@@ -323,9 +343,10 @@ private theorem exists_flat_of_norm_fderiv_sub_le [CompleteSpace E] {x ν : E} {
     simp only [mem_ofPred_eq, hinner]
     nlinarith [mul_nonneg hδ hρ.le]
 
-/-- **A domain with `C¹` boundary is Reifenberg flat with every `δ > 0`.** If `Ω` has `C¹` graph
-boundary and compact frontier, for instance if it is bounded in a finite-dimensional space, then
-for every `δ > 0` there is `R > 0` such that `Ω` is `(δ, R)`-Reifenberg flat. -/
+/-- *A domain with $`C^1` boundary is Reifenberg flat with every $`\delta > 0`.* If {lean}`Ω` has
+$`C^1` graph boundary and compact frontier, for instance if it is bounded in a finite-dimensional
+space, then for every $`\delta > 0` there is $`R > 0` such that {lean}`Ω` is
+$`(\delta, R)`-Reifenberg flat. -/
 theorem HasC1GraphBoundary.exists_isReifenbergFlat [CompleteSpace E] (hΩ : Ω.HasC1GraphBoundary)
     (hK : IsCompact (frontier Ω)) (hδ : 0 < δ) : ∃ R, 0 < R ∧ Ω.IsReifenbergFlat δ R := by
   choose! ν γ G r hν hγ hγν _ hr hpatch using hasC1GraphBoundary_iff.1 hΩ

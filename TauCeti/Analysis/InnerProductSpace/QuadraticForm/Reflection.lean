@@ -9,14 +9,16 @@ public import TauCeti.Analysis.InnerProductSpace.Reflection
 public import TauCeti.Analysis.InnerProductSpace.InvariantSubspace
 public import TauCeti.Analysis.InnerProductSpace.QuadraticForm.Bounds
 
+set_option doc.verso true
+
 /-!
 # Reflected quadratic-form bounds
 
 Centering between two form bounds and reflecting across the invariant upper subspace
-gives the quadratic-form lower bound `(b - a) / 2`. A positive gap therefore gives uniform
+gives the quadratic-form lower bound $`(b - a) / 2`. A positive gap therefore gives uniform
 coercivity. Together with reflection anticommutation, this is the quarter-angle input.
 
-Adapted from `DavisKahan/InfiniteDimensional/TanTwoTheta/QuarterAcuteFormGap.lean`
+Adapted from the file DavisKahan/InfiniteDimensional/TanTwoTheta/QuarterAcuteFormGap.lean
 in the Kitware DKPS formalization (Jon Crall, OpenAI GPT-5.6 Thinking and Claude Opus 5;
 Apache-2.0). No completeness or finite-dimensionality is required here.
 -/
@@ -29,7 +31,7 @@ namespace Submodule
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- The reflected centered operator has quadratic-form lower bound `(b - a) / 2`. -/
+/-- The reflected centered operator has quadratic-form lower bound $`(b - a) / 2`. -/
 theorem reflection_centered_form_lower
     (U : Submodule 𝕜 E) [U.HasOrthogonalProjection] (A : E →L[𝕜] E)
     (hA : A.toLinearMap.IsSymmetric) (hAU : ∀ x ∈ U, A x ∈ U)

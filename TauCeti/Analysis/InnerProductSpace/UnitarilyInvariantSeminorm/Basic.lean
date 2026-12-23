@@ -9,89 +9,97 @@ public import Mathlib.Analysis.Normed.Module.Seminorm.Basic
 public import TauCeti.Analysis.InnerProductSpace.SingularValues
 import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitarily invariant seminorms on rectangular linear maps
 
-A seminorm `N` on the linear maps `E →ₗ[𝕜] F` between two inner product spaces is *unitarily
-invariant* when `N (U A V) = N A` for all unitaries `U` of `F` and `V` of `E`, acting
-independently on the target and the source. Square operators are the case `E = F`. Unitaries are
-represented as linear isometric equivalences `F ≃ₗᵢ[𝕜] F` and `E ≃ₗᵢ[𝕜] E`. The structure
-itself assumes neither finite-dimensionality nor boundedness: it is a seminorm on all algebraic
-linear maps `E →ₗ[𝕜] F`.
+A seminorm $`N` on the linear maps $`E \to F` ($`\mathbb{k}`-linear) between two inner product
+spaces is *unitarily invariant* when $`N(U A V) = N(A)` for all unitaries $`U` of $`F` and $`V` of
+$`E`, acting independently on the target and the source. Square operators are the case $`E = F`.
+Unitaries are represented as linear isometric equivalences of $`F` and of $`E`. The structure itself
+assumes neither finite-dimensionality nor boundedness: it is a seminorm on all algebraic linear maps
+$`E \to F` ($`\mathbb{k}`-linear).
 
-When `E` and `F` are finite-dimensional, the operator norm, the Frobenius norm, the Ky Fan norms
+When $`E` and $`F` are finite-dimensional, the operator norm, the Frobenius norm, the Ky Fan norms
 and the nuclear norm are the standard examples; they are constructed in the neighbouring files
-`OpNorm`, `Frobenius` and `KyFan` of this directory.
+{module}`TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.OpNorm`,
+{module}`TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Frobenius` and
+{module}`TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.KyFan` of this directory.
 
 This file sets up the structure together with the elementary vocabulary for comparing its
 values:
 
-* the two-sided unitary orbit `U C V` of a map `C`, on which every unitarily invariant seminorm
-  is constant; when `E` and `F` are finite-dimensional, the orbit of `C` consists exactly of the
-  maps with the same singular values as `C`, so a unitarily invariant seminorm depends only on the
+* the two-sided unitary orbit $`U C V` of a map $`C`, on which every unitarily invariant seminorm
+  is constant; when $`E` and $`F` are finite-dimensional, the orbit of $`C` consists exactly of the
+  maps with the same singular values as $`C`, so a unitarily invariant seminorm depends only on the
   singular values of its argument;
 * the convex hull of the two-sided unitary orbit, on which every unitarily invariant seminorm is
-  bounded by its value at `C`;
-* finite orbit certificates, which write `X` as a combination `∑ᵢ aᵢ • Uᵢ C Vᵢ` of points of the
-  orbit of `C`, and bound `N X` by the coefficient mass `∑ᵢ ‖aᵢ‖` times `N C`;
+  bounded by its value at $`C`;
+* finite orbit certificates, which write $`X` as a combination $`\sum_i a_i \cdot U_i C V_i` of
+  points of the orbit of $`C`, and bound $`N(X)` by the coefficient mass $`\sum_i \|a_i\|` times
+  $`N(C)`;
 * transport of a unitarily invariant seminorm along isometric isomorphisms of the source and the
-  target, and, for finite-dimensional `E` and `F`, to the adjoint maps;
-* invariance under replacing an endomorphism `A` by its operator modulus `|A| = √(A† A)`, which
-  has the same singular values as `A`.
+  target, and, for finite-dimensional $`E` and $`F`, to the adjoint maps;
+* invariance under replacing an endomorphism $`A` by its operator modulus
+  $`|A| = \sqrt{A^\dagger A}`, which has the same singular values as $`A`.
 
 ## Main declarations
 
-* `TauCeti.UnitarilyInvariantSeminorm`: seminorms on `E →ₗ[𝕜] F` invariant under unitaries of
-  the source and of the target.
-* `LinearMap.twoSidedUnitaryOrbit`: the set of maps `U C V` with `U`, `V` unitary.
-* `LinearMap.mem_twoSidedUnitaryOrbit_iff_singularValues_eq`: two maps lie in the same orbit
-  exactly when they have the same singular values.
-* `TauCeti.UnitarilyInvariantSeminorm.map_eq_of_singularValues_eq`: a unitarily invariant
+* {forward}`TauCeti.UnitarilyInvariantSeminorm`: seminorms on {lean}`E →ₗ[𝕜] F` invariant under
+  unitaries of the source and of the target.
+* {forward}`LinearMap.twoSidedUnitaryOrbit`: the set of maps $`U C V` with $`U`, $`V` unitary.
+* {forward}`LinearMap.mem_twoSidedUnitaryOrbit_iff_singularValues_eq`: two maps lie in the same
+  orbit exactly when they have the same singular values.
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.map_eq_of_singularValues_eq`: a unitarily invariant
   seminorm is determined by the singular values of its argument.
-* `LinearMap.twoSidedUnitaryOrbitHull`: the convex combinations of points of the orbit;
-  `LinearMap.twoSidedUnitaryOrbitHull_eq_convexHull` identifies it with `convexHull ℝ` of the orbit
-  whenever the latter makes sense.
-* `LinearMap.twoSidedUnitaryOrbitHull_subset`: the orbit hull is the smallest set containing the
-  orbit and closed under convex combinations.
-* `TauCeti.UnitaryOrbitCertificate`: a representation `X = ∑ᵢ aᵢ • Uᵢ C Vᵢ`, with its
-  coefficient mass `TauCeti.UnitaryOrbitCertificate.mass`.
-* `TauCeti.UnitaryOrbitCertificate.apply_le_mass_mul`: `N X ≤ mass * N C`.
-* `TauCeti.UnitaryOrbitCertificate.exists_mass_eq_one_of_mem_twoSidedUnitaryOrbitHull`: points of
-  the orbit hull have certificates of mass one, so
-  `TauCeti.UnitarilyInvariantSeminorm.map_le_of_mem_twoSidedUnitaryOrbitHull`: `N X ≤ N C` on the
-  hull.
-* `TauCeti.UnitarilyInvariantSeminorm.map_le_of_eigenvalues_mem_convexHull`: eigenvalue
+* {forward}`LinearMap.twoSidedUnitaryOrbitHull`: the convex combinations of points of the orbit;
+  {forward}`LinearMap.twoSidedUnitaryOrbitHull_eq_convexHull` identifies it with
+  $`\operatorname{convexHull}(\mathbb{R})` of the orbit whenever the latter makes sense.
+* {forward}`LinearMap.twoSidedUnitaryOrbitHull_subset`: the orbit hull is the smallest set
+  containing the orbit and closed under convex combinations.
+* {forward}`TauCeti.UnitaryOrbitCertificate`: a representation $`X = \sum_i a_i \cdot U_i C V_i`,
+  with its coefficient mass {forward}`TauCeti.UnitaryOrbitCertificate.mass`.
+* {forward}`TauCeti.UnitaryOrbitCertificate.apply_le_mass_mul`:
+  $`N(X) \le \operatorname{mass} \cdot N(C)`.
+* {forward}`TauCeti.UnitaryOrbitCertificate.exists_mass_eq_one_of_mem_twoSidedUnitaryOrbitHull`:
+  points of the orbit hull have certificates of mass one, so
+  {forward}`TauCeti.UnitarilyInvariantSeminorm.map_le_of_mem_twoSidedUnitaryOrbitHull`:
+  $`N X \le N C` on the hull.
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.map_le_of_eigenvalues_mem_convexHull`: eigenvalue
   majorization between self-adjoint operators gives the inequality in every unitarily invariant
   seminorm.
-* `TauCeti.UnitarilyInvariantSeminorm.arrowCongr`: transport along isometric isomorphisms of the
-  source and the target.
-* `TauCeti.UnitarilyInvariantSeminorm.compAdjoint`: the seminorm `B ↦ N B†` on the adjoint maps.
-* `TauCeti.UnitarilyInvariantSeminorm.map_operatorAbs`: on endomorphisms, `N |A| = N A` for the
-  operator modulus `|A| = √(A† A)`.
-* `TauCeti.UnitarilyInvariantSeminorm.map_comp_starProjection_sub_starProjection_comp_le`: the
-  checkerboard contraction `N (H P_U - P_V H) ≤ N H`; composing with an orthogonal projection on
-  either side does not increase `N`
-  (`TauCeti.UnitarilyInvariantSeminorm.map_starProjection_comp_le`,
-  `TauCeti.UnitarilyInvariantSeminorm.map_comp_starProjection_le`).
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.arrowCongr`: transport along isometric isomorphisms
+  of the source and the target.
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.compAdjoint`: the seminorm $`B \mapsto N(B^\dagger)`
+  on the adjoint maps.
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.map_operatorAbs`: on endomorphisms, $`N(|A|) = N(A)`
+  for the operator modulus $`|A| = \sqrt{A^\dagger A}`.
+* {forward}`TauCeti.UnitarilyInvariantSeminorm.map_comp_starProjection_sub_starProjection_comp_le`:
+  the checkerboard contraction $`N(H P_U - P_V H) \le N(H)`; composing with an orthogonal projection
+  on either side does not increase $`N`
+  ({forward}`TauCeti.UnitarilyInvariantSeminorm.map_starProjection_comp_le`,
+  {forward}`TauCeti.UnitarilyInvariantSeminorm.map_comp_starProjection_le`).
 
 ## Source
 
-The structure `UnitarilyInvariantSeminorm`, the two-sided unitary orbit and the finite orbit
-certificates are adapted from the
-[AIQ-Kitware DKPS formalization](https://github.com/AIQ-Kitware/aiq-dkps-formalization)
-(`ForTauCeti/Analysis/InnerProductSpace/UnitarilyInvariantSeminorm/Basic.lean`).
-Original copyright (c) 2026 Kitware, Inc.; Apache-2.0.
+The structure {forward (full := TauCeti.UnitarilyInvariantSeminorm)}`UnitarilyInvariantSeminorm`,
+the two-sided unitary orbit and the finite orbit certificates are adapted from the [AIQ-Kitware DKPS
+formalization](https://github.com/AIQ-Kitware/aiq-dkps-formalization)
+(ForTauCeti/Analysis/InnerProductSpace/UnitarilyInvariantSeminorm/Basic.lean). Original copyright
+(c) 2026 Kitware, Inc.; Apache-2.0.
 
 The checkerboard contraction was factored from the symmetric two-orientation proof adapted from
-`ForTauCeti/Analysis/InnerProductSpace/SinTheta/Perturbation.lean` in the same formalization
-(Apache-2.0; copyright 2026 Kitware, Inc.; Jon Crall, GPT-6).
+[ForTauCeti/Analysis/InnerProductSpace/SinTheta/Perturbation.lean](https://github.com/AIQ-Kitware/aiq-dkps-formalization/blob/main/ForTauCeti/Analysis/InnerProductSpace/SinTheta/Perturbation.lean)
+in the same formalization (Apache-2.0; copyright 2026 Kitware, Inc.; Jon Crall, GPT-6).
 
 ## References
 
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer, 1997, Section IV.2.
-* L. Mirsky, *Symmetric gauge functions and unitarily invariant norms*, Quart. J. Math. Oxford
-  Ser. (2) **11** (1960), 50–59.
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer, 1997, Section IV.2.
+* L. Mirsky, _Symmetric gauge functions and unitarily invariant norms_, Quart. J. Math. Oxford
+  Ser. (2) *11* (1960), 50–59.
 -/
 
 public section
@@ -105,8 +113,8 @@ variable {𝕜 E F E' F' : Type*} [RCLike 𝕜]
 
 namespace LinearMap
 
-/-- The **two-sided unitary orbit** of `C : E →ₗ[𝕜] F`: the maps `U ∘ C ∘ V` for unitaries `U`
-of the target and `V` of the source. -/
+/-- The *two-sided unitary orbit* of {lean}`C : E →ₗ[𝕜] F`: the maps $`U \circ C \circ V` for
+unitaries $`U` of the target and $`V` of the source. -/
 def twoSidedUnitaryOrbit (C : E →ₗ[𝕜] F) : Set (E →ₗ[𝕜] F) :=
   {X | ∃ (U : F ≃ₗᵢ[𝕜] F) (V : E ≃ₗᵢ[𝕜] E), (U : F →ₗ[𝕜] F) ∘ₗ C ∘ₗ (V : E →ₗ[𝕜] E) = X}
 
@@ -143,7 +151,7 @@ theorem singularValues_eq_of_mem_twoSidedUnitaryOrbit [FiniteDimensional 𝕜 E]
   obtain ⟨U, V, rfl⟩ := h
   simp
 
-/-- **Determination of the orbit by singular values.** Two maps between finite-dimensional inner
+/-- *Determination of the orbit by singular values.* Two maps between finite-dimensional inner
 product spaces lie in the same two-sided unitary orbit exactly when they have the same singular
 values. -/
 theorem mem_twoSidedUnitaryOrbit_iff_singularValues_eq [FiniteDimensional 𝕜 E]
@@ -164,10 +172,11 @@ theorem mem_twoSidedUnitaryOrbit_iff_singularValues_eq [FiniteDimensional 𝕜 E
 
 /-! ### The convex hull of the two-sided unitary orbit -/
 
-/-- The **convex hull of the two-sided unitary orbit** of `C`: the convex combinations
-`∑ᵢ tᵢ • Xᵢ` of maps `Xᵢ` in the two-sided unitary orbit of `C`, with real weights `tᵢ ≥ 0`
-summing to `1`. The weights act through `ℝ → 𝕜`: for a general `RCLike` field `𝕜` the space
-`E →ₗ[𝕜] F` carries no `ℝ`-module instance to which `convexHull ℝ` could be applied. -/
+/-- The *convex hull of the two-sided unitary orbit* of {lean}`C`: the convex combinations
+$`\sum_i t_i \cdot X_i` of maps $`X_i` in the two-sided unitary orbit of {lean}`C`, with real
+weights $`t_i \ge 0` summing to $`1`. The weights act through $`\mathbb{R} \to \mathbb{k}`: for a
+general {name}`RCLike` field {lean}`𝕜` the space {lean}`E →ₗ[𝕜] F` carries no $`\mathbb{R}`-module
+instance to which $`\operatorname{convexHull}(\mathbb{R})` could be applied. -/
 def twoSidedUnitaryOrbitHull (C : E →ₗ[𝕜] F) : Set (E →ₗ[𝕜] F) :=
   {X | ∃ (n : ℕ) (t : Fin n → ℝ) (Y : Fin n → E →ₗ[𝕜] F), (∀ i, 0 ≤ t i) ∧ ∑ i, t i = 1 ∧
     (∀ i, Y i ∈ C.twoSidedUnitaryOrbit) ∧ ∑ i, (t i : 𝕜) • Y i = X}
@@ -187,8 +196,9 @@ theorem twoSidedUnitaryOrbit_subset_twoSidedUnitaryOrbitHull (C : E →ₗ[𝕜]
 theorem self_mem_twoSidedUnitaryOrbitHull (C : E →ₗ[𝕜] F) : C ∈ C.twoSidedUnitaryOrbitHull :=
   C.twoSidedUnitaryOrbit_subset_twoSidedUnitaryOrbitHull C.self_mem_twoSidedUnitaryOrbit
 
-/-- When `F` is also a real vector space compatibly with its `𝕜`-structure (for instance when `𝕜`
-is `ℝ` or `ℂ`), the orbit hull is the convex hull `convexHull ℝ` of the two-sided unitary orbit. -/
+/-- When {lean}`F` is also a real vector space compatibly with its {lean}`𝕜`-structure (for instance
+when {lean}`𝕜` is $`\mathbb{R}` or $`\mathbb{C}`), the orbit hull is the convex hull
+$`\operatorname{convexHull}(\mathbb{R})` of the two-sided unitary orbit. -/
 theorem twoSidedUnitaryOrbitHull_eq_convexHull [Module ℝ F] [IsScalarTower ℝ 𝕜 F]
     (C : E →ₗ[𝕜] F) : C.twoSidedUnitaryOrbitHull = convexHull ℝ C.twoSidedUnitaryOrbit := by
   have hsmul (t : ℝ) (Y : E →ₗ[𝕜] F) : (t : 𝕜) • Y = t • Y := by
@@ -239,8 +249,9 @@ theorem linearIsometryEquiv_comp_comp_mem_twoSidedUnitaryOrbitHull {C X : E →�
   · ext x
     simp
 
-/-- **Minimality of the orbit hull.** The orbit hull of `C` is contained in every set that contains
-the two-sided unitary orbit of `C` and is closed under convex combinations of two of its points. -/
+/-- *Minimality of the orbit hull.* The orbit hull of {lean}`C` is contained in every set that
+contains the two-sided unitary orbit of {lean}`C` and is closed under convex combinations of two of
+its points. -/
 theorem twoSidedUnitaryOrbitHull_subset {C : E →ₗ[𝕜] F} {S : Set (E →ₗ[𝕜] F)}
     (hS : C.twoSidedUnitaryOrbit ⊆ S)
     (hconv : ∀ X ∈ S, ∀ Y ∈ S, ∀ a b : ℝ, 0 ≤ a → 0 ≤ b → a + b = 1 →
@@ -266,7 +277,8 @@ theorem twoSidedUnitaryOrbitHull_subset {C : E →ₗ[𝕜] F} {S : Set (E →�
       refine Finset.sum_congr rfl fun i _ ↦ ?_
       rw [mul_div_cancel₀ _ (RCLike.ofReal_ne_zero.mpr hs.ne')]
 
-/-- The orbit hull of a point of the orbit hull of `C` is contained in the orbit hull of `C`. -/
+/-- The orbit hull of a point of the orbit hull of {lean}`C` is contained in the orbit hull of
+{lean}`C`. -/
 theorem twoSidedUnitaryOrbitHull_subset_of_mem {C X : E →ₗ[𝕜] F}
     (h : X ∈ C.twoSidedUnitaryOrbitHull) :
     X.twoSidedUnitaryOrbitHull ⊆ C.twoSidedUnitaryOrbitHull := by
@@ -279,9 +291,9 @@ end LinearMap
 
 namespace TauCeti
 
-/-- A **unitarily invariant seminorm** on the linear maps `E →ₗ[𝕜] F`: a seminorm `N` with
-`N (U ∘ A ∘ V) = N A` for every unitary `U` of the target `F` and every unitary `V` of the source
-`E`, acting independently. Square operators are the case `E = F`. -/
+/-- A *unitarily invariant seminorm* on the linear maps {lean}`E →ₗ[𝕜] F`: a seminorm $`N` with
+$`N (U \circ A \circ V) = N A` for every unitary $`U` of the target {lean}`F` and every unitary $`V`
+of the source {lean}`E`, acting independently. Square operators are the case $`E = F`. -/
 structure UnitarilyInvariantSeminorm (𝕜 E F : Type*) [RCLike 𝕜]
     [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [NormedAddCommGroup F]
     [InnerProductSpace 𝕜 F] extends Seminorm 𝕜 (E →ₗ[𝕜] F) where
@@ -314,8 +326,8 @@ theorem coe_toSeminorm (N : UnitarilyInvariantSeminorm 𝕜 E F) : ⇑N.toSemino
 
 variable (N : UnitarilyInvariantSeminorm 𝕜 E F)
 
-/-- **Unitary invariance**: `N (U ∘ A ∘ V) = N A` for unitaries `U` of the target and `V` of the
-source. -/
+/-- *Unitary invariance*: $`N (U \circ A \circ V) = N A` for unitaries {lean}`U` of the target and
+{lean}`V` of the source. -/
 theorem map_linearIsometryEquiv_comp_comp (U : F ≃ₗᵢ[𝕜] F) (V : E ≃ₗᵢ[𝕜] E)
     (A : E →ₗ[𝕜] F) : N ((U : F →ₗ[𝕜] F) ∘ₗ A ∘ₗ (V : E →ₗ[𝕜] E)) = N A :=
   N.map_linearIsometryEquiv_comp_comp' U V A
@@ -338,7 +350,7 @@ theorem map_eq_of_mem_twoSidedUnitaryOrbit {C X : E →ₗ[𝕜] F}
   obtain ⟨U, V, rfl⟩ := h
   exact N.map_linearIsometryEquiv_comp_comp U V C
 
-/-- **Determination by singular values.** On maps between finite-dimensional inner product spaces,
+/-- *Determination by singular values.* On maps between finite-dimensional inner product spaces,
 a unitarily invariant seminorm takes equal values at maps with the same singular values. -/
 theorem map_eq_of_singularValues_eq [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 F]
     {A B : E →ₗ[𝕜] F} (h : A.singularValues = B.singularValues) : N A = N B :=
@@ -347,8 +359,9 @@ theorem map_eq_of_singularValues_eq [FiniteDimensional 𝕜 E] [FiniteDimensiona
 
 /-! ### Transport along isometric isomorphisms -/
 
-/-- The value of `N` on maps `E' →ₗ[𝕜] F'` read through isometric isomorphisms `E ≃ E'` and
-`F ≃ F'`; `UnitarilyInvariantSeminorm.arrowCongr` packages it as an equivalence. -/
+/-- The value of {lean}`N` on maps {lean}`E' →ₗ[𝕜] F'` read through isometric isomorphisms
+$`E \simeq E'` and $`F \simeq F'`; {forward}`UnitarilyInvariantSeminorm.arrowCongr` packages it as
+an equivalence. -/
 private noncomputable def transport (eE : E ≃ₗᵢ[𝕜] E') (eF : F ≃ₗᵢ[𝕜] F')
     (N : UnitarilyInvariantSeminorm 𝕜 E F) : UnitarilyInvariantSeminorm 𝕜 E' F' where
   toSeminorm := N.toSeminorm.comp
@@ -366,9 +379,10 @@ private theorem transport_apply (eE : E ≃ₗᵢ[𝕜] E') (eF : F ≃ₗᵢ[�
     transport eE eF N A = N ((eF.symm : F' →ₗ[𝕜] F) ∘ₗ A ∘ₗ (eE : E →ₗ[𝕜] E')) :=
   (rfl)
 
-/-- **Transport** of unitarily invariant seminorms along isometric isomorphisms `eE : E ≃ E'` of
-the sources and `eF : F ≃ F'` of the targets: `N` corresponds to the seminorm
-`A ↦ N (eF⁻¹ ∘ A ∘ eE)` on `E' →ₗ[𝕜] F'`, which is again unitarily invariant. -/
+/-- *Transport* of unitarily invariant seminorms along isometric isomorphisms {lean}`eE : E ≃ E'` of
+the sources and {lean}`eF : F ≃ F'` of the targets: $`N` corresponds to the seminorm
+$`A \mapsto N(\mathit{eF}^{-1} \circ A \circ \mathit{eE})` on {lean}`E' →ₗ[𝕜] F'`, which is again
+unitarily invariant. -/
 noncomputable def arrowCongr (eE : E ≃ₗᵢ[𝕜] E') (eF : F ≃ₗᵢ[𝕜] F') :
     UnitarilyInvariantSeminorm 𝕜 E F ≃ UnitarilyInvariantSeminorm 𝕜 E' F' where
   toFun := transport eE eF
@@ -399,8 +413,8 @@ section Adjoint
 
 variable [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 F]
 
-/-- The **adjoint transport** of a unitarily invariant seminorm `N` on `E →ₗ[𝕜] F`: the seminorm
-`B ↦ N B†` on `F →ₗ[𝕜] E`, again unitarily invariant. -/
+/-- The *adjoint transport* of a unitarily invariant seminorm {lean}`N` on {lean}`E →ₗ[𝕜] F`: the
+seminorm $`B \mapsto N(B^\dagger)` on {lean}`F →ₗ[𝕜] E`, again unitarily invariant. -/
 noncomputable def compAdjoint : UnitarilyInvariantSeminorm 𝕜 F E where
   toSeminorm := N.toSeminorm.comp (LinearMap.adjoint (𝕜 := 𝕜) (E := F) (F := E)).toLinearMap
   map_linearIsometryEquiv_comp_comp' U V B := by
@@ -421,9 +435,9 @@ end Adjoint
 
 /-! ### The operator modulus -/
 
-/-- **Modulus invariance.** A unitarily invariant seminorm on the endomorphisms of a
-finite-dimensional inner product space takes the same value at an endomorphism `A` and at its
-modulus `|A| = √(A† A)`. -/
+/-- *Modulus invariance.* A unitarily invariant seminorm on the endomorphisms of a
+finite-dimensional inner product space takes the same value at an endomorphism {lean}`A` and at its
+modulus $`|A| = \sqrt{A^\dagger A}`. -/
 @[simp]
 theorem map_operatorAbs [FiniteDimensional 𝕜 E] (N : UnitarilyInvariantSeminorm 𝕜 E E)
     (A : E →ₗ[𝕜] E) : N A.operatorAbs = N A :=
@@ -431,9 +445,9 @@ theorem map_operatorAbs [FiniteDimensional 𝕜 E] (N : UnitarilyInvariantSemino
 
 /-! ### Orthogonal projections -/
 
-/-- **Checkerboard contraction.** For any `H`, the off-diagonal difference
-`H P_U - P_V H` has no larger unitarily invariant seminorm than `H`.
-No symmetry, invariance or spectral-gap hypotheses on `H` are needed. -/
+/-- *Checkerboard contraction.* For any {lean}`H`, the off-diagonal difference
+$`H P_U - P_V H` has no larger unitarily invariant seminorm than {lean}`H`.
+No symmetry, invariance or spectral-gap hypotheses on {lean}`H` are needed. -/
 theorem map_comp_starProjection_sub_starProjection_comp_le
     (N : UnitarilyInvariantSeminorm 𝕜 E F)
     (U : Submodule 𝕜 E) (V : Submodule 𝕜 F)
@@ -490,20 +504,20 @@ end UnitarilyInvariantSeminorm
 
 /-! ### Finite orbit certificates -/
 
-/-- A **finite unitary orbit certificate** for `X` over `C`, indexed by a finite type `ι`: a
-representation `X = ∑ᵢ aᵢ • Uᵢ ∘ C ∘ Vᵢ` of `X` as a linear combination of points of the
-two-sided unitary orbit of `C`. Its coefficient mass `∑ᵢ ‖aᵢ‖` bounds every unitarily invariant
-seminorm of `X` by the same seminorm of `C`
-(`TauCeti.UnitaryOrbitCertificate.apply_le_mass_mul`). -/
+/-- A *finite unitary orbit certificate* for {lean}`X` over {lean}`C`, indexed by a finite type
+{lean}`ι`: a representation $`X = \sum_i a_i \cdot U_i \circ C \circ V_i` of {lean}`X` as a linear
+combination of points of the two-sided unitary orbit of {lean}`C`. Its coefficient mass
+$`\sum_i \|a_i\|` bounds every unitarily invariant seminorm of {lean}`X` by the same seminorm of
+{lean}`C` ({forward}`TauCeti.UnitaryOrbitCertificate.apply_le_mass_mul`). -/
 @[ext]
 structure UnitaryOrbitCertificate (ι : Type*) [Fintype ι] (C X : E →ₗ[𝕜] F) where
-  /-- The coefficients `aᵢ`. -/
+  /-- The coefficients $`a_i`. -/
   coeff : ι → 𝕜
-  /-- The unitaries `Uᵢ` of the target. -/
+  /-- The unitaries $`U_i` of the target. -/
   left : ι → F ≃ₗᵢ[𝕜] F
-  /-- The unitaries `Vᵢ` of the source. -/
+  /-- The unitaries $`V_i` of the source. -/
   right : ι → E ≃ₗᵢ[𝕜] E
-  /-- The representation `∑ᵢ aᵢ • Uᵢ ∘ C ∘ Vᵢ = X`. -/
+  /-- The representation $`\sum_i a_i \cdot U_i \circ C \circ V_i = X`. -/
   sum_smul_comp_comp_eq :
     ∑ i, coeff i • ((left i : F →ₗ[𝕜] F) ∘ₗ C ∘ₗ (right i : E →ₗ[𝕜] E)) = X
 
@@ -512,7 +526,7 @@ namespace UnitaryOrbitCertificate
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] {C X : E →ₗ[𝕜] F}
   (c : UnitaryOrbitCertificate ι C X)
 
-/-- The **coefficient mass** `∑ᵢ ‖aᵢ‖` of an orbit certificate. -/
+/-- The *coefficient mass* $`\sum_i \|a_i\|` of an orbit certificate. -/
 noncomputable def mass : ℝ :=
   ∑ i, ‖c.coeff i‖
 
@@ -522,8 +536,8 @@ theorem mass_def : c.mass = ∑ i, ‖c.coeff i‖ :=
 theorem mass_nonneg : 0 ≤ c.mass :=
   Finset.sum_nonneg fun _ _ ↦ norm_nonneg _
 
-/-- **Certificate bound**: if `X` has an orbit certificate over `C` of mass `m`, then
-`N X ≤ m * N C` for every unitarily invariant seminorm `N`. -/
+/-- *Certificate bound*: if {lean}`X` has an orbit certificate over {lean}`C` of mass $`m`, then
+$`N(X) \le m \cdot N(C)` for every unitarily invariant seminorm {lean}`N`. -/
 theorem apply_le_mass_mul (N : UnitarilyInvariantSeminorm 𝕜 E F) : N X ≤ c.mass * N C := by
   calc N X = N (∑ i, c.coeff i • ((c.left i : F →ₗ[𝕜] F) ∘ₗ C ∘ₗ (c.right i : E →ₗ[𝕜] E))) := by
         rw [c.sum_smul_comp_comp_eq]
@@ -532,7 +546,7 @@ theorem apply_le_mass_mul (N : UnitarilyInvariantSeminorm 𝕜 E F) : N X ≤ c.
     _ = c.mass * N C := by
         simp [mass_def, Finset.sum_mul, map_smul_eq_mul, N.map_linearIsometryEquiv_comp_comp]
 
-/-- **Reindexing** an orbit certificate along an equivalence of its finite index types. -/
+/-- *Reindexing* an orbit certificate along an equivalence of its finite index types. -/
 def reindex (e : ι ≃ κ) : UnitaryOrbitCertificate κ C X where
   coeff := c.coeff ∘ e.symm
   left := c.left ∘ e.symm
@@ -560,8 +574,9 @@ theorem mass_reindex (e : ι ≃ κ) : (c.reindex e).mass = c.mass := by
 
 end UnitaryOrbitCertificate
 
-/-- **Certificates from convex combinations.** Every point `X = ∑ᵢ tᵢ • Uᵢ C Vᵢ` of the convex hull
-of the two-sided unitary orbit of `C` has an orbit certificate over `C` of mass one. -/
+/-- *Certificates from convex combinations.* Every point $`X = \sum_i t_i \cdot U_i C V_i` of the
+convex hull of the two-sided unitary orbit of {lean}`C` has an orbit certificate over {lean}`C` of
+mass one. -/
 theorem UnitaryOrbitCertificate.exists_mass_eq_one_of_mem_twoSidedUnitaryOrbitHull
     {C X : E →ₗ[𝕜] F} (h : X ∈ C.twoSidedUnitaryOrbitHull) :
     ∃ (n : ℕ) (c : UnitaryOrbitCertificate (Fin n) C X), c.mass = 1 := by
@@ -571,16 +586,16 @@ theorem UnitaryOrbitCertificate.exists_mass_eq_one_of_mem_twoSidedUnitaryOrbitHu
   simp [mass_def, abs_of_nonneg (ht _), htsum]
 
 /-- A unitarily invariant seminorm is bounded on the convex hull of the two-sided unitary orbit of
-`C` by its value at `C`. -/
+{lean}`C` by its value at {lean}`C`. -/
 theorem UnitarilyInvariantSeminorm.map_le_of_mem_twoSidedUnitaryOrbitHull
     (N : UnitarilyInvariantSeminorm 𝕜 E F) {C X : E →ₗ[𝕜] F}
     (h : X ∈ C.twoSidedUnitaryOrbitHull) : N X ≤ N C := by
   obtain ⟨n, c, hc⟩ := UnitaryOrbitCertificate.exists_mass_eq_one_of_mem_twoSidedUnitaryOrbitHull h
   simpa [hc] using c.apply_le_mass_mul N
 
-/-- **Eigenvalue majorization gives the norm inequality.** If `P` and `H` are self-adjoint and
-the eigenvalues of `P` lie in the convex hull of the rearrangements of the eigenvalues of `H`,
-then `N P ≤ N H` for every unitarily invariant seminorm `N`. -/
+/-- *Eigenvalue majorization gives the norm inequality.* If {lean}`P` and {lean}`H` are self-adjoint
+and the eigenvalues of {lean}`P` lie in the convex hull of the rearrangements of the eigenvalues of
+{lean}`H`, then {lean}`N P ≤ N H` for every unitarily invariant seminorm {lean}`N`. -/
 theorem UnitarilyInvariantSeminorm.map_le_of_eigenvalues_mem_convexHull
     [FiniteDimensional 𝕜 E] (N : UnitarilyInvariantSeminorm 𝕜 E E)
     {P H : E →ₗ[𝕜] E} (hP : P.IsSymmetric) (hH : H.IsSymmetric) {n : ℕ} (hn : finrank 𝕜 E = n)

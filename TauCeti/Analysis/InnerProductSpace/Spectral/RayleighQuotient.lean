@@ -9,46 +9,55 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 public import Mathlib.Analysis.InnerProductSpace.Rayleigh
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The scalar-valued Rayleigh quotient and its quadratic accuracy
 
-For a continuous linear operator `T` on an inner product space `E` over `𝕜 = ℝ` or `ℂ`, the
-Rayleigh quotient `T.rayleigh x = ⟪x, T x⟫ / ‖x‖²` takes values in `𝕜`, with the value `0` at
-`x = 0`. Its real part is Mathlib's real-valued `ContinuousLinearMap.rayleighQuotient`, and for a
-symmetric operator the two agree. For a normal operator on a complex space the quotient is a
-point of the numerical range, which the real part alone does not determine. It is the shift used
-by Rayleigh quotient iteration.
+For a continuous linear operator $`T` on an inner product space $`E` over $`\mathbb{k} = \mathbb{R}`
+or $`\mathbb{C}`, the Rayleigh quotient
+$`\operatorname{rayleigh}(T, x) = \langle x, T x\rangle / \|x\|^2` takes values in $`\mathbb{k}`,
+with the value $`0` at $`x = 0`. Its real part is Mathlib's real-valued
+{name}`ContinuousLinearMap.rayleighQuotient`, and for a symmetric operator the two agree. For a
+normal operator on a complex space the quotient is a point of the numerical range, which the real
+part alone does not determine. It is the shift used by Rayleigh quotient iteration.
 
-The main result is the quadratic accuracy of the Rayleigh quotient as an eigenvalue estimate.
-Let `T` have an orthonormal basis `b` of eigenvectors, `T (b i) = d i • b i`, let `P` be the
-orthogonal projection onto the eigenspace of `λ`, and let every eigenvalue `d i ≠ λ` lie within
-`c` of `λ`. Then `‖x‖² ‖T.rayleigh x - λ‖ ≤ c ‖x - P x‖²` for every `x`: if `x ≠ 0` makes the
-angle `θ` with the eigenspace of `λ`, the Rayleigh quotient differs from `λ` by at most
-`c sin² θ`. A vector at angle `θ` from an eigenvector thus gives the eigenvalue to order `θ²`.
-The orthonormal eigenbasis is needed: for `T = [[0, 1], [0, 1]]`, `λ = 0`, `c = 1` and
-`x = (1, 1/2)`, the left side is `3/4` and the right side `1/4`.
+The main result is the quadratic accuracy of the Rayleigh quotient as an eigenvalue estimate. Let
+$`T` have an orthonormal basis $`b` of eigenvectors, $`T(b(i)) = d(i) \cdot b(i)`, let $`P` be the
+orthogonal projection onto the eigenspace of $`\lambda`, and let every eigenvalue
+$`d(i) \ne \lambda` lie within $`c` of $`\lambda`. Then
+$`\|x\|^2 \, \|\operatorname{rayleigh}(T, x) - \lambda\| \le c \, \|x - P x\|^2` for every $`x`: if
+$`x \ne 0` makes the angle $`\theta` with the eigenspace of $`\lambda`, the Rayleigh quotient
+differs from $`\lambda` by at most $`c \sin^2 \theta`. A vector at angle $`\theta` from an
+eigenvector thus gives the eigenvalue to order $`\theta^2`. The orthonormal eigenbasis is needed:
+for $`T = [[0, 1], [0, 1]]`, $`\lambda = 0`, $`c = 1` and $`x = (1, 1/2)`, the left side is $`3/4`
+and the right side $`1/4`.
 
 ## Main definitions
 
-* `ContinuousLinearMap.rayleigh`: the `𝕜`-valued Rayleigh quotient `⟪x, T x⟫ / ‖x‖²`.
+* {forward}`ContinuousLinearMap.rayleigh`: the $`\mathbb{k}`-valued Rayleigh quotient
+  $`\langle x, T x\rangle / \|x\|^2`.
 
 ## Main statements
 
-* `ContinuousLinearMap.sq_norm_mul_rayleigh_sub`: `‖x‖² (T.rayleigh x - μ) = ⟪x, T x - μ • x⟫`,
-  including at `x = 0`.
-* `ContinuousLinearMap.re_rayleigh`, `ContinuousLinearMap.rayleigh_eq_ofReal_rayleighQuotient`:
-  the comparison with Mathlib's real Rayleigh quotient.
-* `ContinuousLinearMap.rayleigh_eq_of_mem_eigenspace`: at an eigenvector, the Rayleigh quotient is
-  its eigenvalue.
-* `ContinuousLinearMap.sq_norm_mul_norm_rayleigh_sub_le`: the quadratic error bound
-  `‖x‖² ‖T.rayleigh x - λ‖ ≤ c ‖x - P x‖²`.
+* {forward}`ContinuousLinearMap.sq_norm_mul_rayleigh_sub`:
+  $`\|x\|^2 (\operatorname{rayleigh}(T, x) - \mu) = \langle x, T x - \mu \cdot x\rangle`, including
+  at $`x = 0`.
+* {forward}`ContinuousLinearMap.re_rayleigh`,
+  {forward}`ContinuousLinearMap.rayleigh_eq_ofReal_rayleighQuotient`: the comparison with Mathlib's
+  real Rayleigh quotient.
+* {forward}`ContinuousLinearMap.rayleigh_eq_of_mem_eigenspace`: at an eigenvector, the Rayleigh
+  quotient is its eigenvalue.
+* {forward}`ContinuousLinearMap.sq_norm_mul_norm_rayleigh_sub_le`: the quadratic error bound
+  $`\|x\|^2 \, \|\operatorname{rayleigh}(T, x) - \lambda\| \le c \, \|x - P x\|^2`.
 
 ## References
 
-* Peter Arbenz, *Lecture Notes on Solving Large Scale Eigenvalue Problems*, ETH Zürich (2016),
+* Peter Arbenz, _Lecture Notes on Solving Large Scale Eigenvalue Problems_, ETH Zürich (2016),
   (7.21)–(7.23), pp. 132–133, for the largest eigenvalue of a symmetric matrix, and the identity
-  `λ − ρ_k = (λ − ρ(u_k)) sin² φ_k` on p. 141.
+  $`\lambda - \rho_k = (\lambda - \rho(u_k)) \sin^2 \varphi_k` on p. 141.
 -/
 
 public section
@@ -60,8 +69,9 @@ namespace ContinuousLinearMap
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- The Rayleigh quotient `⟪x, T x⟫ / ‖x‖²` of `T` at `x`, with values in `𝕜`; it is `0` at
-`x = 0`. Its real part is `T.rayleighQuotient x` (`ContinuousLinearMap.re_rayleigh`). -/
+/-- The Rayleigh quotient $`\langle x, T x\rangle / \|x\|^2` of {lean}`T` at {lean}`x`, with values
+in {lean}`𝕜`; it is $`0` at $`x = 0`. Its real part is {lean}`T.rayleighQuotient x`
+({forward}`ContinuousLinearMap.re_rayleigh`). -/
 noncomputable def rayleigh (T : E →L[𝕜] E) (x : E) : 𝕜 :=
   ⟪x, T x⟫_𝕜 / (‖x‖ : 𝕜) ^ 2
 
@@ -93,7 +103,8 @@ theorem rayleigh_apply_neg (x : E) : T.rayleigh (-x) = T.rayleigh x := by
 theorem rayleigh_smul_apply (a : 𝕜) (x : E) : (a • T).rayleigh x = a * T.rayleigh x := by
   simp [rayleigh_def, inner_smul_right, mul_div_assoc]
 
-/-- `‖x‖² (T.rayleigh x - μ) = ⟪x, T x - μ • x⟫` for every `x`, including `x = 0`. -/
+/-- $`\|x\|^2 (\operatorname{rayleigh}(T, x) - \mu) = \langle x, T x - \mu \cdot x\rangle` for every
+{lean}`x`, including $`x = 0`. -/
 theorem sq_norm_mul_rayleigh_sub (x : E) (μ : 𝕜) :
     (‖x‖ : 𝕜) ^ 2 * (T.rayleigh x - μ) = ⟪x, T x - μ • x⟫_𝕜 := by
   rcases eq_or_ne x 0 with rfl | hx
@@ -102,7 +113,8 @@ theorem sq_norm_mul_rayleigh_sub (x : E) (μ : 𝕜) :
   rw [rayleigh_def, mul_sub, mul_div_cancel₀ _ hx', inner_sub_right, inner_smul_right,
     inner_self_eq_norm_sq_to_K, mul_comm]
 
-/-- `‖x‖² T.rayleigh x = ⟪x, T x⟫` for every `x`, including `x = 0`. -/
+/-- $`\|x\|^2 \operatorname{rayleigh}(T, x) = \langle x, T x\rangle` for every {lean}`x`, including
+$`x = 0`. -/
 theorem sq_norm_mul_rayleigh (x : E) : (‖x‖ : 𝕜) ^ 2 * T.rayleigh x = ⟪x, T x⟫_𝕜 := by
   simpa using T.sq_norm_mul_rayleigh_sub x 0
 
@@ -113,13 +125,13 @@ theorem rayleigh_apply_smul (x : E) {c : 𝕜} (hc : c ≠ 0) : T.rayleigh (c �
     mul_pow, ← mul_assoc, RCLike.mul_conj]
   field_simp
 
-/-- The real part of the `𝕜`-valued Rayleigh quotient is Mathlib's real Rayleigh quotient. -/
+/-- The real part of the {lean}`𝕜`-valued Rayleigh quotient is Mathlib's real Rayleigh quotient. -/
 @[simp]
 theorem re_rayleigh (x : E) : re (T.rayleigh x) = T.rayleighQuotient x := by
   rw [rayleigh_def, ← ofReal_pow, div_re_ofReal, inner_re_symm, rayleighQuotient,
     reApplyInnerSelf_apply]
 
-/-- For a symmetric operator, the `𝕜`-valued Rayleigh quotient is the real one. -/
+/-- For a symmetric operator, the {lean}`𝕜`-valued Rayleigh quotient is the real one. -/
 theorem rayleigh_eq_ofReal_rayleighQuotient (hT : (T : E →ₗ[𝕜] E).IsSymmetric) (x : E) :
     T.rayleigh x = (T.rayleighQuotient x : 𝕜) := by
   have hsymm : ⟪T x, x⟫_𝕜 = ⟪x, T x⟫_𝕜 := hT x x
@@ -145,12 +157,14 @@ theorem norm_rayleigh_le (x : E) : ‖T.rayleigh x‖ ≤ ‖T‖ := by
         (norm_inner_le_norm x (T x)).trans (by gcongr; exact T.le_opNorm x)
     _ = ‖T‖ * ‖x‖ ^ 2 := by ring
 
-/-- **The Rayleigh quotient is quadratically accurate.** Let `T` have an orthonormal basis `b` of
-eigenvectors, `T (b i) = d i • b i`, and let every eigenvalue `d i ≠ λ` lie within `c` of `λ`.
-With `P` the orthogonal projection onto the eigenspace of `λ`,
-`‖x‖² ‖T.rayleigh x - λ‖ ≤ c ‖x - P x‖²` for every `x`. For `x ≠ 0` this says that the Rayleigh
-quotient differs from `λ` by at most `c sin² θ`, where `θ` is the angle between `x` and the
-eigenspace of `λ`. -/
+/-- *The Rayleigh quotient is quadratically accurate.* Let {lean}`T` have an orthonormal basis
+{lean}`b` of eigenvectors, $`T(b(i)) = d(i) \cdot b(i)`, and let every eigenvalue
+$`d(i) \ne \lambda` lie within {lean}`c` of $`\lambda`. With $`P` the orthogonal projection onto the
+eigenspace of $`\lambda`,
+$`\|x\|^2 \, \|\operatorname{rayleigh}(T, x) - \lambda\| \le c \, \|x - P x\|^2` for every
+{lean}`x`. For $`x \ne 0` this says that the Rayleigh quotient differs from $`\lambda` by at most
+$`c \sin^2 \theta`, where $`\theta` is the angle between {lean}`x` and the eigenspace of $`\lambda`.
+-/
 theorem sq_norm_mul_norm_rayleigh_sub_le {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι 𝕜 E)
     (d : ι → 𝕜) (hbd : ∀ i, T (b i) = d i • b i) {lam : 𝕜} {c : ℝ}
     (hc : ∀ i, d i ≠ lam → ‖d i - lam‖ ≤ c)

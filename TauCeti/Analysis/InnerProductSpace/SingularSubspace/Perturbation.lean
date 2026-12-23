@@ -9,6 +9,8 @@ public import TauCeti.Analysis.InnerProductSpace.SingularSubspace.Basic
 public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.SinTheta.Corollaries
 public import TauCeti.Analysis.InnerProductSpace.Gram.Perturbation
 
+set_option doc.verso true
+
 /-!
 # Gram perturbation bounds for singular subspaces
 
@@ -17,7 +19,7 @@ of its source and target Gram operators. An interval/exterior spectral gap for t
 corresponding Gram subspaces therefore bounds their directed sine by the change in
 the rectangular map:
 
-`delta * norm(sinTheta) <= (norm B + norm A) * norm(B - A)`.
+$`\delta \cdot \|\sin\Theta\| \le (\|B\| + \|A\|) \cdot \|B - A\|`.
 
 The proof combines the interval/exterior Davis--Kahan theorem with the Gram
 perturbation estimate. The spectral sets select squared singular values and may
@@ -26,9 +28,9 @@ be arbitrary and different for the two maps.
 ## References
 
 * Y. Yu, T. Wang, R. J. Samworth, *A useful variant of the Davis--Kahan
-  theorem for statisticians*, Biometrika **102** (2015), 315--323.
+  theorem for statisticians*, Biometrika *102* (2015), 315--323.
 * Adapted from the Kitware DKPS formalization (Apache-2.0),
-  `YuWangSamworth2015/Core/SingularSubspace.lean`.
+  the source file YuWangSamworth2015/Core/SingularSubspace.lean.
 -/
 
 public section

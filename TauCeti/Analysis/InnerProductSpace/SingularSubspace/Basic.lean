@@ -8,15 +8,17 @@ module
 public import TauCeti.Analysis.InnerProductSpace.PointSpectrum
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 
+set_option doc.verso true
+
 /-!
 # Left and right singular subspaces
 
-A linear map `A : E →ₗ[𝕜] F` between finite-dimensional real or complex inner product
-spaces has two positive Gram operators: `A† ∘ₗ A` on `E` and `A ∘ₗ A†` on `F`.
-Their point-spectral subspaces, selected by a set of **squared** singular values
-`Ω ⊆ ℝ`, are the right and left singular subspaces of `A`.
+A linear map $`A` from $`E` to $`F` (over $`\Bbbk`) between finite-dimensional real or complex inner
+product spaces has two positive Gram operators: $`A^\dagger \circ A` on $`E` and
+$`A \circ A^\dagger` on $`F`. Their point-spectral subspaces, selected by a set of *squared*
+singular values $`\Omega \subseteq \mathbb{R}`, are the right and left singular subspaces of $`A`.
 
-The definitions reuse `Module.End.pointSpectralSubspace`, rather than creating a
+The definitions reuse {name}`Module.End.pointSpectralSubspace`, rather than creating a
 second spectral-subspace construction or naming duplicate Gram operators.
 Consequently the general point-spectrum API supplies monotonicity, operator
 invariance, and restricted-spectrum containment.
@@ -24,10 +26,10 @@ invariance, and restricted-spectrum containment.
 ## References
 
 * Y. Yu, T. Wang, R. J. Samworth, *A useful variant of the Davis--Kahan
-  theorem for statisticians*, Biometrika **102** (2015), 315--323.
+  theorem for statisticians*, Biometrika *102* (2015), 315--323.
 * Adapted from the AIQ-Kitware DKPS formalization (Kitware, Inc.; Apache-2.0):
-  https://github.com/AIQ-Kitware/aiq-dkps-formalization
-  at `YuWangSamworth2015/YuWangSamworth2015/Core/SingularSubspace.lean`.
+  https://github.com/AIQ-Kitware/aiq-dkps-formalization at
+  [YuWangSamworth2015/YuWangSamworth2015/Core/SingularSubspace.lean](https://github.com/AIQ-Kitware/aiq-dkps-formalization/blob/HEAD/YuWangSamworth2015/YuWangSamworth2015/Core/SingularSubspace.lean).
 -/
 
 public section
@@ -38,14 +40,14 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
 
-/-- The right singular subspace of `A`, selected by the squared singular
-values in `Ω`, is the point-spectral subspace of `A† A` on its source. -/
+/-- The right singular subspace of {lean}`A`, selected by the squared singular
+values in {lean}`Ω`, is the point-spectral subspace of {lean}`A.adjoint ∘ₗ A` on its source. -/
 noncomputable def rightSingularSubspace (A : E →ₗ[𝕜] F) (Ω : Set ℝ) :
     Submodule 𝕜 E :=
   Module.End.pointSpectralSubspace (A.adjoint ∘ₗ A) Ω
 
-/-- The left singular subspace of `A`, selected by the squared singular
-values in `Ω`, is the point-spectral subspace of `A A†` on its target. -/
+/-- The left singular subspace of {lean}`A`, selected by the squared singular
+values in {lean}`Ω`, is the point-spectral subspace of {lean}`A ∘ₗ A.adjoint` on its target. -/
 noncomputable def leftSingularSubspace (A : E →ₗ[𝕜] F) (Ω : Set ℝ) :
     Submodule 𝕜 F :=
   Module.End.pointSpectralSubspace (A ∘ₗ A.adjoint) Ω
@@ -104,40 +106,40 @@ theorem map_leftSingularSubspace_le (A : E →ₗ[𝕜] F) (Ω : Set ℝ) :
   simpa only [leftSingularSubspace_eq_pointSpectralSubspace] using
     (Module.End.map_pointSpectralSubspace_le (A := A ∘ₗ A.adjoint) (Ω := Ω))
 
-/-- All real eigenvalues carried by the right singular block lie in `Ω`. -/
+/-- All real eigenvalues carried by the right singular block lie in {lean}`Ω`. -/
 theorem pointSpectrumIn_rightSingularSubspace (A : E →ₗ[𝕜] F) (Ω : Set ℝ) :
     Module.End.PointSpectrumIn (A.adjoint ∘ₗ A) (A.rightSingularSubspace Ω) Ω := by
   simpa only [rightSingularSubspace_eq_pointSpectralSubspace] using
     Module.End.pointSpectrumIn_pointSpectralSubspace (A.adjoint ∘ₗ A) Ω
 
-/-- All real eigenvalues carried by the left singular block lie in `Ω`. -/
+/-- All real eigenvalues carried by the left singular block lie in {lean}`Ω`. -/
 theorem pointSpectrumIn_leftSingularSubspace (A : E →ₗ[𝕜] F) (Ω : Set ℝ) :
     Module.End.PointSpectrumIn (A ∘ₗ A.adjoint) (A.leftSingularSubspace Ω) Ω := by
   simpa only [leftSingularSubspace_eq_pointSpectralSubspace] using
     Module.End.pointSpectrumIn_pointSpectralSubspace (A ∘ₗ A.adjoint) Ω
 
-/-- The orthogonal complement of the right singular subspace selected by `Ω` is the right
-singular subspace selected by the complement of `Ω`. -/
+/-- The orthogonal complement of the right singular subspace selected by {lean}`Ω` is the right
+singular subspace selected by the complement of {lean}`Ω`. -/
 @[simp]
 theorem orthogonal_rightSingularSubspace (A : E →ₗ[𝕜] F) (Ω : Set ℝ) :
     (A.rightSingularSubspace Ω)ᗮ = A.rightSingularSubspace Ωᶜ :=
   A.isSymmetric_adjoint_comp_self.orthogonal_pointSpectralSubspace Ω
 
-/-- The orthogonal complement of the left singular subspace selected by `Ω` is the left singular
-subspace selected by the complement of `Ω`. -/
+/-- The orthogonal complement of the left singular subspace selected by {lean}`Ω` is the left
+singular subspace selected by the complement of {lean}`Ω`. -/
 @[simp]
 theorem orthogonal_leftSingularSubspace (A : E →ₗ[𝕜] F) (Ω : Set ℝ) :
     (A.leftSingularSubspace Ω)ᗮ = A.leftSingularSubspace Ωᶜ := by
   simpa only [rightSingularSubspace_adjoint] using A.adjoint.orthogonal_rightSingularSubspace Ω
 
-/-- `A` maps the right singular subspace selected by `Ω` into the left singular subspace selected
-by `Ω`. -/
+/-- {lean}`A` maps the right singular subspace selected by {lean}`Ω` into the left singular subspace
+selected by {lean}`Ω`. -/
 theorem map_rightSingularSubspace_le_leftSingularSubspace (A : E →ₗ[𝕜] F) (Ω : Set ℝ) :
     (A.rightSingularSubspace Ω).map A ≤ A.leftSingularSubspace Ω :=
   Module.End.map_pointSpectralSubspace_le_of_comp_eq A (comp_assoc _ _ _) Ω
 
-/-- The adjoint `A†` maps the left singular subspace selected by `Ω` into the right singular
-subspace selected by `Ω`. -/
+/-- The adjoint {lean}`A.adjoint` maps the left singular subspace selected by {lean}`Ω` into the
+right singular subspace selected by {lean}`Ω`. -/
 theorem map_adjoint_leftSingularSubspace_le_rightSingularSubspace (A : E →ₗ[𝕜] F)
     (Ω : Set ℝ) :
     (A.leftSingularSubspace Ω).map A.adjoint ≤ A.rightSingularSubspace Ω := by
@@ -145,7 +147,7 @@ theorem map_adjoint_leftSingularSubspace_le_rightSingularSubspace (A : E →ₗ[
     A.adjoint.map_rightSingularSubspace_le_leftSingularSubspace Ω
 
 /-- The orthogonal projections onto the right and the left singular subspaces selected by the
-same set `Ω` intertwine `A`: `P_U A = A P_V`. -/
+same set {lean}`Ω` intertwine {lean}`A`: $`P_U A = A P_V`. -/
 theorem starProjection_leftSingularSubspace_apply (A : E →ₗ[𝕜] F) (Ω : Set ℝ) (x : E) :
     (A.leftSingularSubspace Ω).starProjection (A x) =
       A ((A.rightSingularSubspace Ω).starProjection x) := by
@@ -158,15 +160,15 @@ theorem starProjection_leftSingularSubspace_apply (A : E →ₗ[𝕜] F) (Ω : S
   exact Submodule.sub_starProjection_mem_orthogonal x
 
 /-- The orthogonal projections onto the right and the left singular subspaces selected by the
-same set `Ω` intertwine the adjoint: `P_V A† = A† P_U`. -/
+same set {lean}`Ω` intertwine the adjoint: $`P_V A^\dagger = A^\dagger P_U`. -/
 theorem starProjection_rightSingularSubspace_adjoint_apply (A : E →ₗ[𝕜] F) (Ω : Set ℝ) (y : F) :
     (A.rightSingularSubspace Ω).starProjection (A.adjoint y) =
       A.adjoint ((A.leftSingularSubspace Ω).starProjection y) := by
   simpa only [leftSingularSubspace_adjoint, rightSingularSubspace_adjoint] using
     A.adjoint.starProjection_leftSingularSubspace_apply Ω y
 
-/-- If the selected squared singular values are at least `c²`, then `A` expands the right singular
-subspace by at least `c`: `c ‖x‖ ≤ ‖A x‖`. -/
+/-- If the selected squared singular values are at least $`c^2`, then {lean}`A` expands the right
+singular subspace by at least {lean}`c`: $`c \|x\| \le \|A x\|`. -/
 theorem mul_norm_le_norm_apply_of_mem_rightSingularSubspace (A : E →ₗ[𝕜] F)
     {Ω : Set ℝ} {c : ℝ} (hΩ : Ω ⊆ Set.Ici (c ^ 2)) {x : E} (hx : x ∈ A.rightSingularSubspace Ω) :
     c * ‖x‖ ≤ ‖A x‖ := by
@@ -176,8 +178,8 @@ theorem mul_norm_le_norm_apply_of_mem_rightSingularSubspace (A : E →ₗ[𝕜] 
   rw [comp_apply, adjoint_inner_left, inner_self_eq_norm_sq, ← mul_pow] at h
   exact le_of_sq_le_sq h (norm_nonneg _)
 
-/-- If `c ≥ 0` and the selected squared singular values are at most `c²`, then `A` has norm at
-most `c` on the right singular subspace: `‖A x‖ ≤ c ‖x‖`. -/
+/-- If $`c \ge 0` and the selected squared singular values are at most $`c^2`, then {lean}`A` has
+norm at most {lean}`c` on the right singular subspace: $`\|A x\| \le c \|x\|`. -/
 theorem norm_apply_le_mul_norm_of_mem_rightSingularSubspace (A : E →ₗ[𝕜] F)
     {Ω : Set ℝ} {c : ℝ} (hc : 0 ≤ c) (hΩ : Ω ⊆ Set.Iic (c ^ 2)) {x : E}
     (hx : x ∈ A.rightSingularSubspace Ω) :
@@ -188,16 +190,17 @@ theorem norm_apply_le_mul_norm_of_mem_rightSingularSubspace (A : E →ₗ[𝕜] 
   rw [comp_apply, adjoint_inner_left, inner_self_eq_norm_sq, ← mul_pow] at h
   exact le_of_sq_le_sq h (by positivity)
 
-/-- If the selected squared singular values are at least `c²`, then the adjoint `A†` expands the
-left singular subspace by at least `c`: `c ‖y‖ ≤ ‖A† y‖`. -/
+/-- If the selected squared singular values are at least $`c^2`, then the adjoint {lean}`A.adjoint`
+expands the left singular subspace by at least {lean}`c`: {lean}`c * ‖y‖ ≤ ‖A.adjoint y‖`. -/
 theorem mul_norm_le_norm_adjoint_apply_of_mem_leftSingularSubspace (A : E →ₗ[𝕜] F)
     {Ω : Set ℝ} {c : ℝ} (hΩ : Ω ⊆ Set.Ici (c ^ 2)) {y : F} (hy : y ∈ A.leftSingularSubspace Ω) :
     c * ‖y‖ ≤ ‖A.adjoint y‖ :=
   A.adjoint.mul_norm_le_norm_apply_of_mem_rightSingularSubspace hΩ
     (by rwa [rightSingularSubspace_adjoint])
 
-/-- If `c ≥ 0` and the selected squared singular values are at most `c²`, then the adjoint `A†`
-has norm at most `c` on the left singular subspace: `‖A† y‖ ≤ c ‖y‖`. -/
+/-- If $`c \ge 0` and the selected squared singular values are at most $`c^2`, then the adjoint
+{lean}`A.adjoint` has norm at most {lean}`c` on the left singular subspace:
+{lean}`‖A.adjoint y‖ ≤ c * ‖y‖`. -/
 theorem norm_adjoint_apply_le_mul_norm_of_mem_leftSingularSubspace (A : E →ₗ[𝕜] F)
     {Ω : Set ℝ} {c : ℝ} (hc : 0 ≤ c) (hΩ : Ω ⊆ Set.Iic (c ^ 2)) {y : F}
     (hy : y ∈ A.leftSingularSubspace Ω) :

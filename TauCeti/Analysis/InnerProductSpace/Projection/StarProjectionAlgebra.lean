@@ -11,48 +11,62 @@ public import TauCeti.LinearAlgebra.Eigenspace.JointEigenspace
 public import TauCeti.LinearAlgebra.End.Preserving
 import TauCeti.Algebra.Module.Lattice
 import TauCeti.Algebra.Ring.Idempotent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The algebra of an orthogonal projection preserving a submodule, and its augmentation
 
-Let `𝔬` be a commutative ring with an algebra map to `𝕜 = ℝ` or `ℂ`, `V` an inner product space
-over `𝕜` that is also an `𝔬`-module through `𝕜`, `Z` a subspace with orthogonal projection
-`pr_Z`, and `L` an `𝔬`-submodule of `V`. The maps `a • pr_Z + b • (1 - pr_Z)` with `a, b ∈ 𝔬`
-that preserve `L` form a commutative `𝔬`-subalgebra `ℋ_Z` of `Module.End 𝕜 V`
-(`Submodule.starProjectionAlgebra`). When `Z ≠ 0` and `𝔬 → 𝕜` is injective, the coefficient `a`
-is determined by the map, and `a • pr_Z + b • (1 - pr_Z) ↦ a` is a surjective augmentation
-`aug_Z : ℋ_Z →ₐ[𝔬] 𝔬` (`Submodule.starProjectionAugmentation`).
+Let $`\mathfrak{o}` be a commutative ring with an algebra map to $`\mathbb{k} = \mathbb{R}` or
+$`\mathbb{C}`, $`V` an inner product space over $`\mathbb{k}` that is also an $`\mathfrak{o}`-module
+through $`\mathbb{k}`, $`Z` a subspace with orthogonal projection $`pr_Z`, and $`L` an
+$`\mathfrak{o}`-submodule of $`V`. The maps $`a \cdot pr_Z + b \cdot (1 - pr_Z)` with
+$`a, b \in \mathfrak{o}` that preserve $`L` form a commutative $`\mathfrak{o}`-subalgebra
+$`\mathcal{H}_Z` of $`\operatorname{End}_{\mathbb{k}}(V)`
+({forward}`Submodule.starProjectionAlgebra`). When $`Z \ne 0` and $`\mathfrak{o} \to \mathbb{k}` is
+injective, the coefficient $`a` is determined by the map, and
+$`a \cdot pr_Z + b \cdot (1 - pr_Z) \mapsto a` is a surjective augmentation $`\operatorname{aug}_Z`,
+an $`\mathfrak{o}`-algebra homomorphism from $`\mathcal{H}_Z` to $`\mathfrak{o}`
+({forward}`Submodule.starProjectionAugmentation`).
 
-For `V` finite-dimensional, the `𝕜`-span of the action of `ℋ_Z` is stable under adjoints. If
-`δ • (1 - pr_Z) ∈ ℋ_Z` for a nonzero `δ ∈ 𝔬`, the joint eigenspace of `aug_Z` is `Z`. Such a `δ`
-exists, together with `δ • pr_Z ∈ ℋ_Z`, when `𝔬` has fraction field `𝕜` and `L` is finitely
-generated and spans `V` (for instance a full lattice).
+For $`V` finite-dimensional, the $`\mathbb{k}`-span of the action of $`\mathcal{H}_Z` is stable
+under adjoints. If $`\delta \cdot (1 - pr_Z) \in \mathcal{H}_Z` for a nonzero
+$`\delta \in \mathfrak{o}`, the joint eigenspace of $`\operatorname{aug}_Z` is $`Z`. Such a
+$`\delta` exists, together with $`\delta \cdot pr_Z \in \mathcal{H}_Z`, when $`\mathfrak{o}` has
+fraction field $`\mathbb{k}` and $`L` is finitely generated and spans $`V` (for instance a full
+lattice).
 
 ## Main definitions
 
-* `Submodule.starProjectionAlgebra Z L`: the `𝔬`-algebra `ℋ_Z` of the maps
-  `a • pr_Z + b • (1 - pr_Z)` preserving `L`; it is commutative.
-* `Submodule.starProjectionAugmentation Z L hZ`: the augmentation
-  `a • pr_Z + b • (1 - pr_Z) ↦ a` of `ℋ_Z`, for `Z ≠ 0` and `𝔬 → 𝕜` injective.
+* {forward}`Submodule.starProjectionAlgebra` $`Z` $`L`: the $`\mathfrak{o}`-algebra $`\mathcal{H}_Z`
+  of the maps $`a \cdot pr_Z + b \cdot (1 - pr_Z)` preserving $`L`; it is commutative.
+* {forward}`Submodule.starProjectionAugmentation` $`Z` $`L` $`hZ`: the augmentation
+  $`a \cdot pr_Z + b \cdot (1 - pr_Z) \mapsto a` of $`\mathcal{H}_Z`, for $`Z \ne 0` and
+  $`\mathfrak{o} \to \mathbb{k}` injective.
 
 ## Main results
 
-* `Submodule.starProjectionAugmentation_apply`, `Submodule.starProjectionAugmentation_surjective`:
-  `aug_Z (a • pr_Z + b • (1 - pr_Z)) = a`, and `aug_Z` is surjective.
-* `Submodule.adjoint_mem_span_starProjectionAlgebra`: for `V` finite-dimensional, the `𝕜`-span
-  of the action of `ℋ_Z` is stable under adjoints.
-* `Submodule.jointEigenspace_starProjectionAugmentation_of_smul_one_sub_mem`: for `Z ≠ 0`,
-  `𝔬 → 𝕜` injective and `δ • (1 - pr_Z) ∈ ℋ_Z` with `δ ≠ 0`, the joint eigenspace of `aug_Z`
-  is `Z`.
-* `Submodule.exists_smul_starProjection_mem_starProjectionAlgebra`,
-  `Submodule.jointEigenspace_starProjectionAugmentation`: for `𝔬` with fraction field `𝕜` and a
-  finitely generated `L` spanning `V`, some nonzero `δ` has `δ • pr_Z` and `δ • (1 - pr_Z)` in
-  `ℋ_Z`, so for `Z ≠ 0` the joint eigenspace of `aug_Z` is `Z`.
+* {forward}`Submodule.starProjectionAugmentation_apply`,
+  {forward}`Submodule.starProjectionAugmentation_surjective`:
+  $`\operatorname{aug}_Z(a \cdot pr_Z + b \cdot (1 - pr_Z)) = a`, and $`\operatorname{aug}_Z` is
+  surjective.
+* {forward}`Submodule.adjoint_mem_span_starProjectionAlgebra`: for $`V` finite-dimensional, the
+  $`\mathbb{k}`-span of the action of $`\mathcal{H}_Z` is stable under adjoints.
+* {forward}`Submodule.jointEigenspace_starProjectionAugmentation_of_smul_one_sub_mem`: for
+  $`Z \ne 0`, $`\mathfrak{o} \to \mathbb{k}` injective and
+  $`\delta \cdot (1 - pr_Z) \in \mathcal{H}_Z` with $`\delta \ne 0`, the joint eigenspace of
+  $`\operatorname{aug}_Z` is $`Z`.
+* {forward}`Submodule.exists_smul_starProjection_mem_starProjectionAlgebra`,
+  {forward}`Submodule.jointEigenspace_starProjectionAugmentation`: for $`\mathfrak{o}` with fraction
+  field $`\mathbb{k}` and a finitely generated $`L` spanning $`V`, some nonzero $`\delta` has
+  $`\delta \cdot pr_Z` and $`\delta \cdot (1 - pr_Z)` in $`\mathcal{H}_Z`, so for $`Z \ne 0` the
+  joint eigenspace of $`\operatorname{aug}_Z` is $`Z`.
 
 ## References
 
-The congruence module of `Z` in `L` defined with `ℋ_Z` and `aug_Z` is in
-`TauCeti.Analysis.InnerProductSpace.Spectral.CanonicalAugmentation`.
+The congruence module of $`Z` in $`L` defined with $`\mathcal{H}_Z` and $`\operatorname{aug}_Z` is
+in {module -checked}`TauCeti.Analysis.InnerProductSpace.Spectral.CanonicalAugmentation`.
 -/
 
 public section
@@ -65,8 +79,9 @@ variable {𝔬 𝕜 V : Type*} [CommRing 𝔬] [RCLike 𝕜] [Algebra 𝔬 𝕜]
   [InnerProductSpace 𝕜 V] [Module 𝔬 V] [IsScalarTower 𝔬 𝕜 V]
   (Z : Submodule 𝕜 V) [Z.HasOrthogonalProjection] (L : Submodule 𝔬 V)
 
-/-- The `𝔬`-algebra `ℋ_Z` of the endomorphisms `a • pr_Z + b • (1 - pr_Z)`, `a, b ∈ 𝔬`, of `V`
-that preserve the `𝔬`-submodule `L`, where `pr_Z` is the orthogonal projection onto `Z`. -/
+/-- The {lean}`𝔬`-algebra $`\mathcal{H}_Z` of the endomorphisms
+$`a \cdot pr_Z + b \cdot (1 - pr_Z)`, $`a, b \in \mathfrak{o}`, of {lean}`V` that preserve the
+{lean}`𝔬`-submodule {lean}`L`, where $`pr_Z` is the orthogonal projection onto {lean}`Z`. -/
 def starProjectionAlgebra : Subalgebra 𝔬 (Module.End 𝕜 V) where
   carrier := {f | f ∈ L.endPreserving 𝕜 ∧ ∃ a b : 𝔬,
     f = a • (Z.starProjection : Module.End 𝕜 V) + b • (1 - (Z.starProjection : Module.End 𝕜 V))}
@@ -82,20 +97,21 @@ def starProjectionAlgebra : Subalgebra 𝔬 (Module.End 𝕜 V) where
     rw [Algebra.algebraMap_eq_smul_one]; module⟩
 
 variable {Z L} in
-/-- An endomorphism lies in `ℋ_Z` exactly when it preserves `L` and has the form
-`a • pr_Z + b • (1 - pr_Z)` with `a, b ∈ 𝔬`. -/
+/-- An endomorphism lies in $`\mathcal{H}_Z` exactly when it preserves {lean}`L` and has the form
+$`a \cdot pr_Z + b \cdot (1 - pr_Z)` with $`a, b \in \mathfrak{o}`. -/
 theorem mem_starProjectionAlgebra_iff {f : Module.End 𝕜 V} :
     f ∈ Z.starProjectionAlgebra L ↔ (∀ x ∈ L, f x ∈ L) ∧ ∃ a b : 𝔬,
       f = a • (Z.starProjection : Module.End 𝕜 V) +
         b • (1 - (Z.starProjection : Module.End 𝕜 V)) :=
   and_congr (mem_endPreserving 𝕜) Iff.rfl
 
-/-- Every element of `ℋ_Z` preserves `L`: `ℋ_Z` is contained in `L.endPreserving 𝕜`. -/
+/-- Every element of $`\mathcal{H}_Z` preserves {lean}`L`: $`\mathcal{H}_Z` is contained in
+{lean}`L.endPreserving 𝕜`. -/
 theorem starProjectionAlgebra_le_endPreserving :
     Z.starProjectionAlgebra L ≤ L.endPreserving 𝕜 :=
   fun _ hf => hf.1
 
-/-- The algebra `ℋ_Z` is commutative: its elements multiply coefficientwise. -/
+/-- The algebra $`\mathcal{H}_Z` is commutative: its elements multiply coefficientwise. -/
 instance instCommRingStarProjectionAlgebra : CommRing (Z.starProjectionAlgebra L) :=
   { (Z.starProjectionAlgebra L).toRing with
     mul_comm f g := by
@@ -116,7 +132,8 @@ variable {𝔬 𝕜 V : Type*} [CommRing 𝔬] [RCLike 𝕜] [Algebra 𝔬 𝕜]
   (Z : Submodule 𝕜 V) [Z.HasOrthogonalProjection] (L : Submodule 𝔬 V)
 
 variable {Z} in
-/-- For `Z ≠ 0` and `𝔬 → 𝕜` injective, `a ↦ a • pr_Z` is injective. -/
+/-- For $`Z \ne 0` and $`\mathfrak{o} \to \mathbb{k}` injective, $`a \mapsto a \cdot pr_Z` is
+injective. -/
 theorem smul_starProjection_injective (hZ : Z ≠ ⊥) :
     Function.Injective fun a : 𝔬 => a • (Z.starProjection : Module.End 𝕜 V) := by
   intro a c (h : a • _ = c • _)
@@ -127,8 +144,8 @@ theorem smul_starProjection_injective (hZ : Z ≠ ⊥) :
   exact FaithfulSMul.algebraMap_injective 𝔬 𝕜 (smul_left_injective 𝕜 hz0 hz')
 
 variable {Z L} in
-/-- The coefficient of `pr_Z` chosen for an element of `ℋ_Z` is the coefficient of any of its
-presentations, when `Z ≠ 0`. -/
+/-- The coefficient of $`pr_Z` chosen for an element of $`\mathcal{H}_Z` is the coefficient of any
+of its presentations, when $`Z \ne 0`. -/
 private theorem choose_eq (hZ : Z ≠ ⊥) (f : Z.starProjectionAlgebra L)
     {a b : 𝔬} (hf : (f : Module.End 𝕜 V) = a • (Z.starProjection : Module.End 𝕜 V) +
       b • (1 - (Z.starProjection : Module.End 𝕜 V))) :
@@ -138,10 +155,11 @@ private theorem choose_eq (hZ : Z ≠ ⊥) (f : Z.starProjectionAlgebra L)
     (smul_starProjection_injective hZ)
     ((mem_starProjectionAlgebra_iff.1 f.property).2.choose_spec.choose_spec.symm.trans hf)
 
-/-- For `Z ≠ 0` and `𝔬 → 𝕜` injective, the augmentation `aug_Z : ℋ_Z →ₐ[𝔬] 𝔬` sending
-`a • pr_Z + b • (1 - pr_Z)` to `a`. The coefficient `a` is chosen from the membership of the
-element in `ℋ_Z`; `Submodule.starProjectionAugmentation_apply` computes it from any
-presentation. -/
+/-- For $`Z \ne 0` and $`\mathfrak{o} \to \mathbb{k}` injective, the augmentation
+$`\operatorname{aug}_Z`, an $`\mathfrak{o}`-algebra homomorphism from $`\mathcal{H}_Z` to
+$`\mathfrak{o}` sending $`a \cdot pr_Z + b \cdot (1 - pr_Z)` to $`a`. The coefficient $`a` is chosen
+from the membership of the element in $`\mathcal{H}_Z`;
+{forward}`Submodule.starProjectionAugmentation_apply` computes it from any presentation. -/
 noncomputable def starProjectionAugmentation (hZ : Z ≠ ⊥) :
     Z.starProjectionAlgebra L →ₐ[𝔬] 𝔬 where
   toFun f := (mem_starProjectionAlgebra_iff.1 f.property).2.choose
@@ -164,7 +182,7 @@ noncomputable def starProjectionAugmentation (hZ : Z ≠ ⊥) :
     rw [Subalgebra.coe_algebraMap, Algebra.algebraMap_eq_smul_one]; module)
 
 variable {Z L} in
-/-- `aug_Z (a • pr_Z + b • (1 - pr_Z)) = a`. -/
+/-- $`\operatorname{aug}_Z(a \cdot pr_Z + b \cdot (1 - pr_Z)) = a`. -/
 theorem starProjectionAugmentation_apply (hZ : Z ≠ ⊥)
     (f : Z.starProjectionAlgebra L) {a b : 𝔬}
     (hf : (f : Module.End 𝕜 V) = a • (Z.starProjection : Module.End 𝕜 V) +
@@ -173,7 +191,9 @@ theorem starProjectionAugmentation_apply (hZ : Z ≠ ⊥)
   choose_eq hZ f hf
 
 variable {Z L} in
-/-- `aug_Z` sends the element `a • pr_Z + b • (1 - pr_Z)` of `ℋ_Z` to `a`. -/
+/-- $`\operatorname{aug}_Z` sends the element $`a \cdot pr_Z + b \cdot (1 - pr_Z)` of
+$`\mathcal{H}_Z` to {lean}`a`.
+-/
 @[simp]
 theorem starProjectionAugmentation_mk (hZ : Z ≠ ⊥) {a b : 𝔬}
     (hmem : a • (Z.starProjection : Module.End 𝕜 V) +
@@ -181,7 +201,9 @@ theorem starProjectionAugmentation_mk (hZ : Z ≠ ⊥) {a b : 𝔬}
     Z.starProjectionAugmentation L hZ ⟨_, hmem⟩ = a :=
   starProjectionAugmentation_apply hZ _ rfl
 
-/-- The augmentation `aug_Z` is surjective: `a • 1 ∈ ℋ_Z` has `aug_Z (a • 1) = a`. -/
+/-- The augmentation $`\operatorname{aug}_Z` is surjective: $`a \cdot 1 \in \mathcal{H}_Z` has
+$`\operatorname{aug}_Z(a \cdot 1) = a`.
+-/
 theorem starProjectionAugmentation_surjective (hZ : Z ≠ ⊥) :
     Function.Surjective (Z.starProjectionAugmentation L hZ) :=
   fun a => ⟨algebraMap 𝔬 _ a, AlgHom.commutes _ a⟩
@@ -194,8 +216,8 @@ variable {𝔬 𝕜 V : Type*} [CommRing 𝔬] [RCLike 𝕜] [Algebra 𝔬 𝕜]
   [InnerProductSpace 𝕜 V] [FiniteDimensional 𝕜 V] [Module 𝔬 V] [IsScalarTower 𝔬 𝕜 V]
   {Z : Submodule 𝕜 V} {L : Submodule 𝔬 V}
 
-/-- For `V` finite-dimensional, the adjoint of the action of each element of `ℋ_Z` lies in the
-`𝕜`-span of the action of `ℋ_Z`. -/
+/-- For {lean}`V` finite-dimensional, the adjoint of the action of each element of $`\mathcal{H}_Z`
+lies in the {lean}`𝕜`-span of the action of $`\mathcal{H}_Z`. -/
 theorem adjoint_mem_span_starProjectionAlgebra (f : Z.starProjectionAlgebra L) :
     LinearMap.adjoint (Module.toModuleEnd 𝕜 (S := Z.starProjectionAlgebra L) V f) ∈
       span 𝕜 (Set.range (Module.toModuleEnd 𝕜 (S := Z.starProjectionAlgebra L) V)) := by
@@ -233,14 +255,16 @@ variable {𝔬 𝕜 V : Type*} [CommRing 𝔬] [RCLike 𝕜] [Algebra 𝔬 𝕜]
   [InnerProductSpace 𝕜 V] [Module 𝔬 V] [IsScalarTower 𝔬 𝕜 V]
   {Z : Submodule 𝕜 V} [Z.HasOrthogonalProjection] {L : Submodule 𝔬 V}
 
-/-- `δ • (1 - pr_Z)` sends `x` to `δ • (x - pr_Z x)`. -/
+/-- $`\delta \cdot (1 - pr_Z)` sends {lean}`x` to $`\delta \cdot (x - pr_Z x)`. -/
 private theorem smul_one_sub_starProjection_apply (δ : 𝔬) (x : V) :
     (δ • (1 - (Z.starProjection : Module.End 𝕜 V))) x = δ • (x - Z.starProjection x) := by
   rw [LinearMap.smul_apply, LinearMap.sub_apply, one_apply_eq_self,
     ContinuousLinearMap.coe_coe]
 
-/-- For `Z ≠ 0` and `𝔬 → 𝕜` injective, if `δ • (1 - pr_Z) ∈ ℋ_Z` for a nonzero `δ ∈ 𝔬`, the joint
-eigenspace of `aug_Z`, the vectors `y` with `h y = aug_Z h • y` for every `h ∈ ℋ_Z`, is `Z`. -/
+/-- For $`Z \ne 0` and $`\mathfrak{o} \to \mathbb{k}` injective, if
+$`\delta \cdot (1 - pr_Z) \in \mathcal{H}_Z` for a nonzero $`\delta \in \mathfrak{o}`, the joint
+eigenspace of $`\operatorname{aug}_Z`, the vectors $`y` with
+$`h(y) = \operatorname{aug}_Z(h) \cdot y` for every $`h \in \mathcal{H}_Z`, is {lean}`Z`. -/
 theorem jointEigenspace_starProjectionAugmentation_of_smul_one_sub_mem [FaithfulSMul 𝔬 𝕜]
     (hZ : Z ≠ ⊥) {δ : 𝔬} (hδ : δ ≠ 0)
     (hmem : δ • (1 - (Z.starProjection : Module.End 𝕜 V)) ∈ Z.starProjectionAlgebra L) :
@@ -261,8 +285,9 @@ theorem jointEigenspace_starProjectionAugmentation_of_smul_one_sub_mem [Faithful
 
 variable [IsFractionRing 𝔬 𝕜]
 
-/-- For `𝔬` with fraction field `𝕜` and a finitely generated `L` spanning `V`, some nonzero
-`δ ∈ 𝔬` has `δ • pr_Z ∈ ℋ_Z` and `δ • (1 - pr_Z) ∈ ℋ_Z`. -/
+/-- For {lean}`𝔬` with fraction field {lean}`𝕜` and a finitely generated {lean}`L` spanning
+{lean}`V`, some nonzero $`\delta \in \mathfrak{o}` has $`\delta \cdot pr_Z \in \mathcal{H}_Z` and
+$`\delta \cdot (1 - pr_Z) \in \mathcal{H}_Z`. -/
 theorem exists_smul_starProjection_mem_starProjectionAlgebra (hfg : L.FG)
     (hL : span 𝕜 (L : Set V) = ⊤) : ∃ δ : 𝔬, δ ≠ 0 ∧
       δ • (Z.starProjection : Module.End 𝕜 V) ∈ Z.starProjectionAlgebra L ∧
@@ -284,8 +309,9 @@ theorem exists_smul_starProjection_mem_starProjectionAlgebra (hfg : L.FG)
   rw [hP]
   exact sub_mem (Subalgebra.algebraMap_mem _ δ) hsub
 
-/-- For `Z ≠ 0`, `𝔬` with fraction field `𝕜` and a finitely generated `L` spanning `V`, the joint
-eigenspace of `aug_Z`, the vectors `y` with `h y = aug_Z h • y` for every `h ∈ ℋ_Z`, is `Z`. -/
+/-- For $`Z \ne 0`, {lean}`𝔬` with fraction field {lean}`𝕜` and a finitely generated {lean}`L`
+spanning {lean}`V`, the joint eigenspace of $`\operatorname{aug}_Z`, the vectors $`y` with
+$`h(y) = \operatorname{aug}_Z(h) \cdot y` for every $`h \in \mathcal{H}_Z`, is {lean}`Z`. -/
 theorem jointEigenspace_starProjectionAugmentation (hZ : Z ≠ ⊥) (hfg : L.FG)
     (hL : span 𝕜 (L : Set V) = ⊤) :
     (Z.starProjectionAugmentation L hZ).jointEigenspace 𝕜 V = Z := by

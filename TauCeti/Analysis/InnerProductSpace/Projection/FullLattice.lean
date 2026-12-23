@@ -7,31 +7,38 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 public import TauCeti.Algebra.Module.Lattice.ValuationRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal projections of full lattices over a valuation ring
 
-Let `R` be a valuation ring with fraction field `𝕜 = ℝ` or `ℂ`, for instance the integral scalars
-`place.integralScalarSubring` of a place of `𝕜` with values in an ultrametric normed field. For a
-full lattice `L` of an inner product space `E` over `R` and subspaces `Z ≤ A` of `E`, the
-orthogonal projection to `Z` of the part `L ∩ A` of `L` lying in `A` is a full lattice of `Z`.
-It contains `L ∩ Z` (`Submodule.comap_subtype_le_map_inf_of_le` with
-`orthogonalProjectionOnto_mem_subspace_eq_self`).
+Let $`R` be a valuation ring with fraction field $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, for
+instance the integral scalars $`\operatorname{integralScalarSubring}(\operatorname{place})` of a
+place of $`\mathbb{k}` with values in an ultrametric normed field. For a full lattice $`L` of an
+inner product space $`E` over $`R` and subspaces $`Z \le A` of $`E`, the orthogonal projection to
+$`Z` of the part $`L \cap A` of $`L` lying in $`A` is a full lattice of $`Z`. It contains
+$`L \cap Z`
+({name (scope := "TauCeti.LinearAlgebra.Projection.LeftInverse")}`Submodule.comap_subtype_le_map_inf_of_le`
+with
+{name (full := Submodule.orthogonalProjectionOnto_mem_subspace_eq_self)}`orthogonalProjectionOnto_mem_subspace_eq_self`).
 
 ## Main results
 
-* `Submodule.isFullLattice_map_orthogonalProjectionOnto_inf`: for subspaces `Z ≤ A` of an inner
-  product space and a full lattice `L` over a valuation ring with fraction field `𝕜`, the
-  orthogonal projection of `L ∩ A` to `Z` is a full lattice of `Z`.
+* {forward}`Submodule.isFullLattice_map_orthogonalProjectionOnto_inf`: for subspaces $`Z \le A` of
+  an inner product space and a full lattice $`L` over a valuation ring with fraction field
+  $`\mathbb{k}`, the orthogonal projection of $`L \cap A` to $`Z` is a full lattice of $`Z`.
 -/
 
 public section
 
 namespace Submodule
 
-/-- Let `R` be a valuation ring with fraction field `𝕜 = ℝ` or `ℂ`, `L` a full lattice of an inner
-product space `E` over `R`, and `Z ≤ A` subspaces of `E` with `Z` admitting an orthogonal
-projection. Then the orthogonal projection of `L ∩ A` to `Z` is a full lattice of `Z`. -/
+/-- Let {lean}`R` be a valuation ring with fraction field $`\mathbb{k} = \mathbb{R}` or
+$`\mathbb{C}`, {lean}`L` a full lattice of an inner product space {lean}`E` over {lean}`R`, and
+$`Z \le A` subspaces of {lean}`E` with {lean}`Z` admitting an orthogonal projection. Then the
+orthogonal projection of $`L \cap A` to {lean}`Z` is a full lattice of {lean}`Z`. -/
 theorem isFullLattice_map_orthogonalProjectionOnto_inf {R 𝕜 E : Type*} [CommRing R] [IsDomain R]
     [ValuationRing R] [RCLike 𝕜] [Algebra R 𝕜] [IsFractionRing R 𝕜] [NormedAddCommGroup E]
     [InnerProductSpace 𝕜 E] [Module R E] [IsScalarTower R 𝕜 E] (L : Submodule R E)

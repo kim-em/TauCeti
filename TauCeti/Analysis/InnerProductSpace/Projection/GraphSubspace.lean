@@ -8,51 +8,58 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Arsinh
 public import TauCeti.Analysis.InnerProductSpace.Positive.Basic
 public import TauCeti.Analysis.InnerProductSpace.Projection.Gap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Angular operators and graph subspaces
 
-Let `U` be a subspace of an inner product space `E` admitting an orthogonal projection `P_U`. An
-*angular operator* from `U` to `Uᗮ` is a bounded operator `X` on `E` with `X P_U = X` and
-`P_U X = 0`: it vanishes on `Uᗮ` and takes values in `Uᗮ`. Its *graph subspace* is
-`graph(U, X) = {u + X u | u ∈ U}`, the subspace obtained by tilting `U` towards `Uᗮ` along `X`.
+Let $`U` be a subspace of an inner product space $`E` admitting an orthogonal projection $`P_U`. An
+_angular operator_ from $`U` to $`U^\perp` is a bounded operator $`X` on $`E` with $`X P_U = X` and
+$`P_U X = 0`: it vanishes on $`U^\perp` and takes values in $`U^\perp`. Its _graph subspace_ is
+$`\operatorname{graph}(U, X) = \{u + X u \mid u \in U\}`, the subspace obtained by tilting $`U`
+towards $`U^\perp` along $`X`.
 
-Graph subspaces are the standard coordinates for subspaces close to `U`: they turn statements
+Graph subspaces are the standard coordinates for subspaces close to $`U`: they turn statements
 about the position of a subspace into statements about an operator, so that invariance of a graph
-subspace becomes an operator Riccati equation and the angle it makes with `U` is measured by the
-norm of `X`. This file computes the two quantities this description rests on.
+subspace becomes an operator Riccati equation and the angle it makes with $`U` is measured by the
+norm of $`X`. This file computes the two quantities this description rests on.
 
-* The gap between `U` and its graph subspace is `‖P_U - P_graph‖ = ‖X‖ / √(1 + ‖X‖²)`. In
-  particular it is always less than `1`. The directed gap from the graph subspace to `U` attains
-  this value, and the directed gap from `U` to the graph subspace is at most it. These are
-  elementary distance computations; no completeness of `E` is needed.
+* The gap between $`U` and its graph subspace is
+  $`\|P_U - P_{\operatorname{graph}}\| = \|X\| / \sqrt{1 + \|X\|^2}`. In particular it is always
+  less than $`1`. The directed gap from the graph subspace to $`U` attains this value, and the
+  directed gap from $`U` to the graph subspace is at most it. These are elementary distance
+  computations; no completeness of $`E` is needed.
 * On a complete space, the orthogonal projection onto the graph subspace is
-  `P_graph = A (1 + X†X)⁻¹ A†` with `A = P_U + X`, where `1 + X†X` is invertible because
-  `⟪(1 + X†X) x, x⟫ = ‖x‖² + ‖X x‖²`.
+  $`P_{\operatorname{graph}} = A (1 + X^\dagger X)^{-1} A^\dagger` with $`A = P_U + X`, where
+  $`1 + X^\dagger X` is invertible because
+  $`\langle (1 + X^\dagger X) x, x \rangle = \|x\|^2 + \|X x\|^2`.
 
-The graph subspace is closed when `U` is complete, since `u ↦ u + X u` does not decrease norms on
-`U` (`Submodule.IsAngularOperator.completeSpace_graphSubspace`).
+The graph subspace is closed when $`U` is complete, since $`u \mapsto u + X u` does not decrease
+norms on $`U` ({forward}`Submodule.IsAngularOperator.completeSpace_graphSubspace`).
 
 ## Main definitions
 
-* `Submodule.IsAngularOperator U X`: `X` is an angular operator from `U` to `Uᗮ`.
-* `Submodule.graphSubspace U X`: the graph subspace `{u + X u | u ∈ U}`.
+* {forward}`Submodule.IsAngularOperator` applied to $`U` and $`X`: $`X` is an angular operator from
+  $`U` to $`U^\perp`.
+* {forward_lean}`Submodule.graphSubspace U X`: the graph subspace $`\{u + X u \mid u \in U\}`.
 
 ## Main results
 
-* `Submodule.IsAngularOperator.mem_graphSubspace_iff`: `y` lies in the graph subspace exactly when
-  `P_{Uᗮ} y = X y`.
-* `Submodule.IsAngularOperator.projectionGap_graphSubspace`: the exact gap
-  `‖P_U - P_graph‖ = ‖X‖ / √(1 + ‖X‖²)`.
-* `Submodule.IsAngularOperator.starProjection_graphSubspace`: the projection formula
-  `P_graph = A (1 + X†X)⁻¹ A†`.
+* {forward}`Submodule.IsAngularOperator.mem_graphSubspace_iff`: $`y` lies in the graph subspace
+  exactly when $`P_{U^\perp} y = X y`.
+* {forward}`Submodule.IsAngularOperator.projectionGap_graphSubspace`: the exact gap
+  $`\|P_U - P_{\operatorname{graph}}\| = \|X\| / \sqrt{1 + \|X\|^2}`.
+* {forward}`Submodule.IsAngularOperator.starProjection_graphSubspace`: the projection formula
+  $`P_{\operatorname{graph}} = A (1 + X^\dagger X)^{-1} A^\dagger`.
 
 ## References
 
-* C. Davis, W. M. Kahan, *The rotation of eigenvectors by a perturbation. III*,
-  SIAM J. Numer. Anal. **7** (1970), 1–46.
+* C. Davis, W. M. Kahan, _The rotation of eigenvectors by a perturbation. III_,
+  SIAM J. Numer. Anal. *7* (1970), 1–46.
 * V. Kostrykin, K. A. Makarov, A. K. Motovilov, *Existence and uniqueness of solutions to the
-  operator Riccati equation. A geometric approach*, Contemp. Math. **327** (2003), 181–198.
+  operator Riccati equation. A geometric approach*, Contemp. Math. *327* (2003), 181–198.
 -/
 
 public section
@@ -71,8 +78,8 @@ section GraphSubspace
 variable {U : Submodule 𝕜 E} {X : E →L[𝕜] E}
 
 variable (U) in
-/-- The graph subspace `{u + X u | u ∈ U}` of an operator `X` over a subspace `U`. It is the image
-of `U` under `1 + X`. -/
+/-- The graph subspace {lean}`{u + X u | u ∈ U}` of an operator {lean}`X` over a subspace {lean}`U`.
+It is the image of {lean}`U` under $`1 + X`. -/
 def graphSubspace (X : E →L[𝕜] E) : Submodule 𝕜 E :=
   U.map ((1 + X : E →L[𝕜] E) : E →ₗ[𝕜] E)
 
@@ -94,9 +101,9 @@ section Angular
 
 variable (U : Submodule 𝕜 E) [U.HasOrthogonalProjection]
 
-/-- An *angular operator* from `U` to `Uᗮ` is a bounded operator `X` on `E` with `X P_U = X` and
-`P_U X = 0`, that is, `X` vanishes on `Uᗮ` and takes values in `Uᗮ`
-(`Submodule.isAngularOperator_iff`). -/
+/-- An _angular operator_ from {lean}`U` to {lean}`Uᗮ` is a bounded operator {lean}`X` on {lean}`E`
+with $`X P_U = X` and $`P_U X = 0`, that is, {lean}`X` vanishes on {lean}`Uᗮ` and takes values in
+{lean}`Uᗮ` ({forward}`Submodule.isAngularOperator_iff`). -/
 structure IsAngularOperator (X : E →L[𝕜] E) : Prop where
   comp_starProjection : X ∘L U.starProjection = X
   starProjection_comp : U.starProjection ∘L X = 0
@@ -134,7 +141,7 @@ theorem starProjection_orthogonal_add_apply {u : E} (hu : u ∈ U) :
     Uᗮ.starProjection (u + X u) = X u := by
   rw [starProjection_orthogonal_val, hX.starProjection_add_apply hu, add_sub_cancel_left]
 
-/-- Pythagoras on the graph subspace: `‖u + X u‖² = ‖u‖² + ‖X u‖²` for `u ∈ U`. -/
+/-- Pythagoras on the graph subspace: $`\|u + X u\|^2 = \|u\|^2 + \|X u\|^2` for $`u \in U`. -/
 theorem norm_add_apply_sq {u : E} (hu : u ∈ U) : ‖u + X u‖ ^ 2 = ‖u‖ ^ 2 + ‖X u‖ ^ 2 := by
   rw [sq, sq, sq, norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero (𝕜 := 𝕜) _ _
     (inner_right_of_mem_orthogonal hu (hX.apply_mem_orthogonal u))]
@@ -144,8 +151,8 @@ theorem norm_le_norm_add_apply {u : E} (hu : u ∈ U) : ‖u‖ ≤ ‖u + X u�
   rw [hX.norm_add_apply_sq hu]
   exact le_add_of_nonneg_right (sq_nonneg _)
 
-/-- A vector lies in the graph subspace exactly when its component in `Uᗮ` is the image under `X`
-of its component in `U`. -/
+/-- A vector lies in the graph subspace exactly when its component in {lean}`Uᗮ` is the image under
+{lean}`X` of its component in {lean}`U`. -/
 @[grind =]
 theorem mem_graphSubspace_iff {y : E} : y ∈ U.graphSubspace X ↔ Uᗮ.starProjection y = X y := by
   constructor
@@ -156,8 +163,8 @@ theorem mem_graphSubspace_iff {y : E} : y ∈ U.graphSubspace X ↔ Uᗮ.starPro
     refine mem_graphSubspace.2 ⟨U.starProjection y, U.starProjection_apply_mem y, ?_⟩
     rw [hX.apply_starProjection, ← h, starProjection_add_starProjection_orthogonal]
 
-/-- The graph subspace over a complete subspace is complete: `u ↦ u + X u` does not decrease
-norms on `U`. -/
+/-- The graph subspace over a complete subspace is complete: $`u \mapsto u + X u` does not decrease
+norms on {lean}`U`. -/
 theorem completeSpace_graphSubspace [CompleteSpace U] : CompleteSpace (U.graphSubspace X) := by
   let f : U →L[𝕜] E := (1 + X) ∘L U.subtypeL
   have hf : AntilipschitzWith 1 f := AddMonoidHomClass.antilipschitz_of_bound f fun u => by
@@ -169,8 +176,8 @@ theorem completeSpace_graphSubspace [CompleteSpace U] : CompleteSpace (U.graphSu
 
 end IsAngularOperator
 
-/-- An operator is an angular operator from `U` to `Uᗮ` exactly when it vanishes on `Uᗮ` and takes
-values in `Uᗮ`. -/
+/-- An operator is an angular operator from {lean}`U` to {lean}`Uᗮ` exactly when it vanishes on
+{lean}`Uᗮ` and takes values in {lean}`Uᗮ`. -/
 theorem isAngularOperator_iff :
     U.IsAngularOperator X ↔ (∀ x ∈ Uᗮ, X x = 0) ∧ ∀ x, X x ∈ Uᗮ := by
   refine ⟨fun hX => ⟨fun _ hx => hX.apply_eq_zero_of_mem_orthogonal hx, hX.apply_mem_orthogonal⟩,
@@ -185,7 +192,7 @@ variable (U) in
 theorem isAngularOperator_zero : U.IsAngularOperator 0 :=
   ⟨by simp, by simp⟩
 
-/-- Every bounded operator `Y : U → Uᗮ` defines an angular operator `x ↦ Y (P_U x)`. -/
+/-- Every bounded operator {lean}`Y : U → Uᗮ` defines an angular operator $`x \mapsto Y(P_U x)`. -/
 theorem isAngularOperator_subtypeL_comp_comp_orthogonalProjectionOnto (Y : U →L[𝕜] Uᗮ) :
     U.IsAngularOperator (Uᗮ.subtypeL ∘L Y ∘L U.orthogonalProjectionOnto) := by
   rw [isAngularOperator_iff]
@@ -202,16 +209,16 @@ namespace IsAngularOperator
 variable (hX : U.IsAngularOperator X)
 include hX
 
-/-- The key estimate for a vector of the graph subspace: its `Uᗮ`-component `X u` satisfies
-`‖X u‖ √(1 + ‖X‖²) ≤ ‖X‖ ‖u + X u‖`. -/
+/-- The key estimate for a vector of the graph subspace: its {lean}`Uᗮ`-component {lean}`X u`
+satisfies $`\|X u\| \sqrt{1 + \|X\|^2} \le \|X\| \|u + X u\|`. -/
 private theorem norm_apply_mul_sqrt_le {u : E} (hu : u ∈ U) :
     ‖X u‖ * √(1 + ‖X‖ ^ 2) ≤ ‖X‖ * ‖u + X u‖ := by
   refine (pow_le_pow_iff_left₀ (by positivity) (by positivity) two_ne_zero).mp ?_
   rw [mul_pow, mul_pow, Real.sq_sqrt (by positivity), hX.norm_add_apply_sq hu]
   nlinarith [mul_self_le_mul_self (norm_nonneg _) (le_opNorm X u)]
 
-/-- Conversely, a bound `‖X u‖ ≤ d ‖u + X u‖` on the graph subspace with `0 ≤ d < 1` forces
-`‖X‖ / √(1 + ‖X‖²) ≤ d`. -/
+/-- Conversely, a bound $`\|X u\| \le d \|u + X u\|` on the graph subspace with $`0 \le d < 1`
+forces $`\|X\| / \sqrt{1 + \|X\|^2} \le d`. -/
 private theorem div_sqrt_le_of_forall_norm_apply_le {d : ℝ} (hd0 : 0 ≤ d) (hd1 : d < 1)
     (h : ∀ u ∈ U, ‖X u‖ ≤ d * ‖u + X u‖) : ‖X‖ / √(1 + ‖X‖ ^ 2) ≤ d := by
   have hs : 0 < √(1 + ‖X‖ ^ 2) := Real.sqrt_pos.2 (by positivity)
@@ -238,7 +245,7 @@ private theorem div_sqrt_le_of_forall_norm_apply_le {d : ℝ} (hd0 : 0 ≤ d) (h
   rw [mul_pow, Real.sq_sqrt (by positivity)]
   nlinarith
 
-/-- The directed gap from the graph subspace to `U` is `‖X‖ / √(1 + ‖X‖²)`. -/
+/-- The directed gap from the graph subspace to {lean}`U` is $`\|X\| / \sqrt{1 + \|X\|^2}`. -/
 theorem directedProjectionGap_graphSubspace_left
     [(U.graphSubspace X).HasOrthogonalProjection] :
     directedProjectionGap (U.graphSubspace X) U = ‖X‖ / √(1 + ‖X‖ ^ 2) := by
@@ -257,8 +264,9 @@ theorem directedProjectionGap_graphSubspace_left
       (add_apply_mem_graphSubspace hu)
     rwa [hX.starProjection_orthogonal_add_apply hu] at h
 
-/-- The distance from a vector `u ∈ U` to the graph subspace is at most
-`‖X‖ / √(1 + ‖X‖²) ‖u‖`, witnessed by the vector `(1 + ‖X‖²)⁻¹ (u + X u)` of the graph subspace. -/
+/-- The distance from a vector $`u \in U` to the graph subspace is at most
+$`\|X\| / \sqrt{1 + \|X\|^2} \, \|u\|`, witnessed by the vector $`(1 + \|X\|^2)^{-1} (u + X u)` of
+the graph subspace. -/
 private theorem norm_sub_starProjection_graphSubspace_mul_sqrt_le
     [(U.graphSubspace X).HasOrthogonalProjection] {u : E} (hu : u ∈ U) :
     ‖u - (U.graphSubspace X).starProjection u‖ * √(1 + ‖X‖ ^ 2) ≤ ‖X‖ * ‖u‖ := by
@@ -298,7 +306,8 @@ private theorem norm_sub_starProjection_graphSubspace_mul_sqrt_le
         field_simp
         nlinarith [mul_self_le_mul_self (norm_nonneg _) (le_opNorm X u)]
 
-/-- The directed gap from `U` to its graph subspace is at most `‖X‖ / √(1 + ‖X‖²)`. -/
+/-- The directed gap from {lean}`U` to its graph subspace is at most $`\|X\| / \sqrt{1 + \|X\|^2}`.
+-/
 theorem directedProjectionGap_graphSubspace_right_le
     [(U.graphSubspace X).HasOrthogonalProjection] :
     directedProjectionGap U (U.graphSubspace X) ≤ ‖X‖ / √(1 + ‖X‖ ^ 2) := by
@@ -307,13 +316,14 @@ theorem directedProjectionGap_graphSubspace_right_le
     le_div_iff₀ (Real.sqrt_pos.2 (by positivity))]
   exact hX.norm_sub_starProjection_graphSubspace_mul_sqrt_le hu
 
-/-- **The exact gap of a graph subspace**: `‖P_U - P_graph‖ = ‖X‖ / √(1 + ‖X‖²)`. -/
+/-- *The exact gap of a graph subspace*:
+$`\|P_U - P_{\operatorname{graph}}\| = \|X\| / \sqrt{1 + \|X\|^2}`. -/
 theorem projectionGap_graphSubspace [(U.graphSubspace X).HasOrthogonalProjection] :
     projectionGap U (U.graphSubspace X) = ‖X‖ / √(1 + ‖X‖ ^ 2) := by
   rw [projectionGap_eq_max, hX.directedProjectionGap_graphSubspace_left]
   exact max_eq_right hX.directedProjectionGap_graphSubspace_right_le
 
-/-- The gap between `U` and a graph subspace over it is less than `1`. -/
+/-- The gap between {lean}`U` and a graph subspace over it is less than $`1`. -/
 theorem projectionGap_graphSubspace_lt_one [(U.graphSubspace X).HasOrthogonalProjection] :
     projectionGap U (U.graphSubspace X) < 1 := by
   rw [hX.projectionGap_graphSubspace]
@@ -334,21 +344,21 @@ namespace IsAngularOperator
 variable (hX : U.IsAngularOperator X)
 include hX
 
-/-- The adjoint of `X P_U = X`: an angular operator's adjoint takes values in `U`. -/
+/-- The adjoint of $`X P_U = X`: an angular operator's adjoint takes values in {lean}`U`. -/
 @[simp]
 theorem starProjection_comp_adjoint : U.starProjection ∘L X† = X† := by
   rw [← (isSelfAdjoint_starProjection U).adjoint_eq, ← adjoint_comp, hX.comp_starProjection]
 
-/-- The adjoint of `P_U X = 0`: an angular operator's adjoint vanishes on `U`. -/
+/-- The adjoint of $`P_U X = 0`: an angular operator's adjoint vanishes on {lean}`U`. -/
 @[simp]
 theorem adjoint_comp_starProjection : X† ∘L U.starProjection = 0 := by
   rw [← (isSelfAdjoint_starProjection U).adjoint_eq, ← adjoint_comp, hX.starProjection_comp,
     map_zero]
 
 
-/-- **The graph projection formula**: on a complete space, the orthogonal projection onto the graph
-subspace is `A (1 + X†X)⁻¹ A†` with `A = P_U + X`. The operator `1 + X†X` is invertible by
-`ContinuousLinearMap.IsPositive.isUnit_one_add`. -/
+/-- *The graph projection formula*: on a complete space, the orthogonal projection onto the graph
+subspace is $`A (1 + X^\dagger X)^{-1} A^\dagger` with $`A = P_U + X`. The operator
+$`1 + X^\dagger X` is invertible by {name}`ContinuousLinearMap.IsPositive.isUnit_one_add`. -/
 theorem starProjection_graphSubspace [(U.graphSubspace X).HasOrthogonalProjection] :
     (U.graphSubspace X).starProjection =
       (U.starProjection + X) ∘L Ring.inverse (1 + X† ∘L X) ∘L (U.starProjection + X)† := by

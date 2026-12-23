@@ -6,44 +6,50 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.InnerProductSpace.ProjValMeasure.SpectrumOf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The singular continuous spectrum of a projection-valued measure
 
-Let `P` be a projection-valued measure on a topological measurable space `X`, for instance the
-spectral measure of a self-adjoint operator on `ℝ`, and let `ν` be a reference measure, for
-instance Lebesgue measure. A vector `f` is of singular continuous type when its diagonal measure
-`μ_f = P.diag f` is mutually singular to `ν` and gives zero mass to every singleton. The
-*singular continuous spectrum* `σ_sc(P)` is the support of `P` on these vectors: `t ∈ σ_sc(P)`
-when every neighbourhood of `t` is charged by `μ_f` for some `f` of singular continuous type. For
-the spectral measure of a self-adjoint operator `A` and `ν` Lebesgue measure, this is expected to
-be the spectrum of the singular continuous part of `A`; that identification is not proved here.
+Let $`P` be a projection-valued measure on a topological measurable space $`X`, for instance the
+spectral measure of a self-adjoint operator on $`\mathbb{R}`, and let $`\nu` be a reference measure,
+for instance Lebesgue measure. A vector $`f` is of singular continuous type when its diagonal
+measure $`\mu_f = \operatorname{diag}_P(f)` is mutually singular to $`\nu` and gives zero mass to
+every singleton. The _singular continuous spectrum_ $`\sigma_{\mathrm{sc}}(P)` is the support of
+$`P` on these vectors: $`t \in \sigma_{\mathrm{sc}}(P)` when every neighbourhood of $`t` is charged
+by $`\mu_f` for some $`f` of singular continuous type. For the spectral measure of a self-adjoint
+operator $`A` and $`\nu` Lebesgue measure, this is expected to be the spectrum of the singular
+continuous part of $`A`; that identification is not proved here.
 
 No separability of the Hilbert space is assumed. The vectors of singular continuous type need not
 be the range of a spectral projection, and the definition quantifies over them directly.
 
 ## Main results
 
-* `TauCeti.ProjValMeasure.scSpectrum`: the singular continuous spectrum, an instance of
-  `TauCeti.ProjValMeasure.spectrumOf`. Its closedness, emptiness criterion and neighbourhood
-  basis tests are the general `TauCeti.ProjValMeasure.isClosed_spectrumOf`,
-  `TauCeti.ProjValMeasure.spectrumOf_eq_empty_iff`, `Filter.HasBasis.mem_spectrumOf_iff` and
-  `TauCeti.ProjValMeasure.mem_spectrumOf_iff_forall_Ioo`.
-* `TauCeti.ProjValMeasure.mem_scSpectrum_iff_forall_exists_singularContinuousPart`: with
-  measurable singletons, `t ∈ σ_sc(P)` exactly when every neighbourhood of `t` carries mass of the
-  singular continuous part `singularContinuousPart μ_f ν` of some diagonal measure.
-* `TauCeti.ProjValMeasure.perfect_scSpectrum`: on a hereditarily Lindelöf space, `σ_sc(P)` is
-  closed with no isolated points, whatever the reference measure.
-* `TauCeti.ProjValMeasure.mem_scSpectrum_iff_exists_mem_support` and
-  `TauCeti.ProjValMeasure.mem_scSpectrum_iff_exists_mem_support_singularContinuousPart`: on a
-  first countable `T₁` opens-measurable space a single vector witnesses membership, and `σ_sc(P)`
-  is the union of the supports of the singular continuous parts of the diagonal measures.
+* {forward}`TauCeti.ProjValMeasure.scSpectrum`: the singular continuous spectrum, an instance of
+  {name}`TauCeti.ProjValMeasure.spectrumOf`. Its closedness, emptiness criterion and neighbourhood
+  basis tests are the general {name}`TauCeti.ProjValMeasure.isClosed_spectrumOf`,
+  {name}`TauCeti.ProjValMeasure.spectrumOf_eq_empty_iff`, {name}`Filter.HasBasis.mem_spectrumOf_iff`
+  and {name}`TauCeti.ProjValMeasure.mem_spectrumOf_iff_forall_Ioo`.
+* {forward}`TauCeti.ProjValMeasure.mem_scSpectrum_iff_forall_exists_singularContinuousPart`: with
+  measurable singletons, $`t \in \sigma_{\mathrm{sc}}(P)` exactly when every neighbourhood of $`t`
+  carries mass of the singular continuous part $`\operatorname{singularContinuousPart}(\mu_f, \nu)`
+  of some diagonal measure.
+* {forward}`TauCeti.ProjValMeasure.perfect_scSpectrum`: on a hereditarily Lindelöf space,
+  $`\sigma_{\mathrm{sc}}(P)` is closed with no isolated points, whatever the reference measure.
+* {forward}`TauCeti.ProjValMeasure.mem_scSpectrum_iff_exists_mem_support` and
+  {forward}`TauCeti.ProjValMeasure.mem_scSpectrum_iff_exists_mem_support_singularContinuousPart`: on
+  a first countable $`T_1` opens-measurable space a single vector witnesses membership, and
+  $`\sigma_{\mathrm{sc}}(P)` is the union of the supports of the singular continuous parts of the
+  diagonal measures.
 
 ## References
 
-* G. Teschl, *Mathematical Methods in Quantum Mechanics*, Graduate Studies in Mathematics 99,
+* G. Teschl, _Mathematical Methods in Quantum Mechanics_, Graduate Studies in Mathematics 99,
   AMS 2009, Section 3.3, (3.85).
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*,
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_,
   Section VII.2.
 -/
 
@@ -57,10 +63,10 @@ namespace ProjValMeasure
 variable {X H : Type*} [TopologicalSpace X] [MeasurableSpace X]
   [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- The **singular continuous spectrum** of a projection-valued measure `P` relative to a
-reference measure `ν`: the points `t` every neighbourhood of which is charged by the diagonal
-measure `P.diag f` of some vector `f` whose diagonal measure is mutually singular to `ν` and gives
-zero mass to every singleton. -/
+/-- The *singular continuous spectrum* of a projection-valued measure {lean}`P` relative to a
+reference measure {lean}`ν`: the points $`t` every neighbourhood of which is charged by the diagonal
+measure $`\mu_f` of some vector $`f` whose diagonal measure is mutually singular to {lean}`ν` and
+gives zero mass to every singleton. -/
 abbrev scSpectrum (P : ProjValMeasure X H) (ν : Measure X) : Set X :=
   P.spectrumOf fun f ↦ P.diag f ⟂ₘ ν ∧ NullSingletonClass (P.diag f)
 
@@ -115,10 +121,10 @@ section SingleVector
 
 variable [OpensMeasurableSpace X] [FirstCountableTopology X] [T1Space X]
 
-/-- On a first countable `T₁` opens-measurable space a single vector witnesses membership in the
-singular continuous spectrum: `t ∈ σ_sc(P)` exactly when `t` lies in the support of `P.diag f` for
-some `f` whose diagonal measure is mutually singular to `ν` and gives zero mass to every
-singleton. -/
+/-- On a first countable $`T_1` opens-measurable space a single vector witnesses membership in the
+singular continuous spectrum: $`t \in \sigma_{\mathrm{sc}}(P)` exactly when {lean}`t` lies in the
+support of $`\mu_f` for some $`f` whose diagonal measure is mutually singular to {lean}`ν` and gives
+zero mass to every singleton. -/
 theorem mem_scSpectrum_iff_exists_mem_support :
     t ∈ P.scSpectrum ν ↔
       ∃ f : H, (P.diag f ⟂ₘ ν ∧ NullSingletonClass (P.diag f)) ∧ t ∈ (P.diag f).support := by
@@ -126,9 +132,9 @@ theorem mem_scSpectrum_iff_exists_mem_support :
     ⟨(MutuallySingular.sum_left.2 fun n ↦ (hg n).1).mono_ac hf .rfl, ⟨fun x ↦ hf ?_⟩⟩
   exact sum_apply_eq_zero.2 fun n ↦ (hg n).2.measure_singleton x
 
-/-- On a first countable `T₁` opens-measurable space, `t ∈ σ_sc(P)` exactly when `t` lies in the
-support of the singular continuous part `singularContinuousPart μ_f ν` of a single diagonal
-measure. -/
+/-- On a first countable $`T_1` opens-measurable space, $`t \in \sigma_{\mathrm{sc}}(P)` exactly
+when {lean}`t` lies in the support of the singular continuous part
+$`\operatorname{singularContinuousPart}(\mu_f, \nu)` of a single diagonal measure. -/
 theorem mem_scSpectrum_iff_exists_mem_support_singularContinuousPart :
     t ∈ P.scSpectrum ν ↔ ∃ f : H, t ∈ (singularContinuousPart (P.diag f) ν).support := by
   refine ⟨fun ht ↦ ?_, fun ⟨f, hf⟩ ↦ support_singularContinuousPart_diag_subset_scSpectrum f hf⟩

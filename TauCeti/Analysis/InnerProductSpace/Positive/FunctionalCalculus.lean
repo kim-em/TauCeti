@@ -8,18 +8,20 @@ module
 public import TauCeti.Analysis.InnerProductSpace.ContinuousFunctionalCalculus
 public import TauCeti.Analysis.Matrix.Exponential.Log
 
+set_option doc.verso true
+
 /-!
 # Smooth functional calculus for positive operators in finite dimension
 
-Real powers and the positive square root depend smoothly on a strictly positive operator
-on a finite-dimensional inner product space over `ℝ` or `ℂ`. These statements use the native
-continuous functional calculus on operators, rather than a choice of eigenvectors, and allow
+Real powers and the positive square root depend smoothly on a strictly positive operator on a
+finite-dimensional inner product space over $`\mathbb{R}` or $`\mathbb{C}`. These statements use the
+native continuous functional calculus on operators, rather than a choice of eigenvectors, and allow
 dimension zero. They permit smooth changes of fibre metrics without choosing smoothly varying
-eigenbases. Over `ℂ` the smoothness is complex, and `ContDiffOn.restrict_scalars` gives the real
-statement.
+eigenbases. Over $`\mathbb{C}` the smoothness is complex, and {name}`ContDiffOn.restrict_scalars`
+gives the real statement.
 
-The proof transports `Matrix.contDiffOn_rpow` through an orthonormal basis. See B. C. Hall,
-*Lie Groups, Lie Algebras, and Representations*, second edition, §§2.3 and 2.5, for the
+The proof transports {name}`Matrix.contDiffOn_rpow` through an orthonormal basis. See B. C. Hall,
+_Lie Groups, Lie Algebras, and Representations_, second edition, §§2.3 and 2.5, for the
 exponential and logarithm description of positive matrix powers.
 -/
 
@@ -35,9 +37,9 @@ variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpac
 
 open scoped ContDiff NNReal MatrixOrder ComplexOrder Matrix.Norms.L2Operator
 
-/-- Every real power is smooth on the strictly positive operators in finite dimension,
-including analyticity over `𝕜` (real over `ℝ`, complex over `ℂ`). Smoothness is within the
-positive cone, not on an open subset of all operators. -/
+/-- Every real power is smooth on the strictly positive operators in finite dimension, including
+analyticity over {lean}`𝕜` (real over $`\mathbb{R}`, complex over $`\mathbb{C}`). Smoothness is
+within the positive cone, not on an open subset of all operators. -/
 theorem contDiffOn_rpow (s : ℝ) {n : ℕ∞ω} :
     ContDiffOn 𝕜 n (fun A : E →L[𝕜] E ↦ A ^ s) {A | IsStrictlyPositive A} := by
   let b := stdOrthonormalBasis 𝕜 E
@@ -71,8 +73,9 @@ theorem contDiffOn_rpow (s : ℝ) {n : ℕ∞ω} :
       intro hx0
       exact spectrum.zero_notMem ℝ≥0 (hA.isUnit.map e.symm) (hx0 ▸ hx)))).continuousWithinAt)
 
-/-- The native positive square root is smooth on the strictly positive operators in
-finite dimension, including analyticity over `𝕜` (real over `ℝ`, complex over `ℂ`). -/
+/-- The native positive square root is smooth on the strictly positive operators in finite
+dimension, including analyticity over {lean}`𝕜` (real over $`\mathbb{R}`, complex over
+$`\mathbb{C}`). -/
 theorem contDiffOn_sqrt {n : ℕ∞ω} :
     ContDiffOn 𝕜 n (CFC.sqrt : (E →L[𝕜] E) → (E →L[𝕜] E))
       {A | IsStrictlyPositive A} := by

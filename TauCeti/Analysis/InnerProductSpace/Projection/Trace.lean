@@ -11,24 +11,27 @@ public import Mathlib.LinearAlgebra.Trace
 public import TauCeti.Analysis.Matrix.Frobenius
 import Mathlib.Analysis.InnerProductSpace.Trace
 import Mathlib.Analysis.Matrix.Hermitian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Traces, determinants and matrix norms of orthogonal projections
 
-`Submodule.trace_starProjection` identifies the trace of an orthogonal projection with the
+{forward}`Submodule.trace_starProjection` identifies the trace of an orthogonal projection with the
 dimension of its range. In orthonormal coordinates, the same dimension is the sum of the squared
-entry norms (`Submodule.sum_norm_sq_toMatrix_starProjection`). These identities identify the
-mean and the Frobenius parameter in quadratic-form estimates for distances to subspaces.
-`Submodule.sum_norm_sq_starProjection` gives the same dimension as the sum of the squared norms
-of the projected basis vectors, the leverage scores when `U` is the range of a design.
-The Euclidean-coordinate forms give the trace, squared Frobenius norm, and operator-norm bound
-`≤ 1` for any orthogonal projection. The orthogonal projection onto a proper subspace has
-determinant zero (`Submodule.det_starProjection_eq_zero`). The quadratic form of the
-orthogonal-complement projection is squared distance to the original subspace.
+entry norms ({forward}`Submodule.sum_norm_sq_toMatrix_starProjection`). These identities identify
+the mean and the Frobenius parameter in quadratic-form estimates for distances to subspaces.
+{forward}`Submodule.sum_norm_sq_starProjection` gives the same dimension as the sum of the squared
+norms of the projected basis vectors, the leverage scores when $`U` is the range of a design. The
+Euclidean-coordinate forms give the trace, squared Frobenius norm, and operator-norm bound $`\le 1`
+for any orthogonal projection. The orthogonal projection onto a proper subspace has determinant zero
+({forward}`Submodule.det_starProjection_eq_zero`). The quadratic form of the orthogonal-complement
+projection is squared distance to the original subspace.
 
 ## References
 
-* R. Vershynin, *High-Dimensional Probability*, 2018, §6.3.
+* R. Vershynin, _High-Dimensional Probability_, 2018, §6.3.
 -/
 
 public section
@@ -44,7 +47,7 @@ variable {𝕜 E ι : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductS
 
 variable [FiniteDimensional 𝕜 E]
 
-/-- The trace of the orthogonal projection onto `U` is its dimension. -/
+/-- The trace of the orthogonal projection onto {lean}`U` is its dimension. -/
 @[simp]
 theorem trace_starProjection :
     LinearMap.trace 𝕜 E U.starProjection.toLinearMap = (Module.finrank 𝕜 U : 𝕜) := by
@@ -55,8 +58,8 @@ theorem trace_starProjection :
   rwa [hr] at h
 
 variable {U} in
-/-- The orthogonal projection onto a proper subspace `U` has determinant zero: its kernel is
-`Uᗮ ≠ 0`. -/
+/-- The orthogonal projection onto a proper subspace {lean}`U` has determinant zero: its kernel is
+{lean}`Uᗮ ≠ 0`. -/
 theorem det_starProjection_eq_zero (hU : U ≠ ⊤) :
     LinearMap.det ((U.starProjection : E →L[𝕜] E) : E →ₗ[𝕜] E) = 0 :=
   LinearMap.det_eq_zero_iff_ker_ne_bot.2 <|
@@ -80,8 +83,8 @@ theorem sum_norm_sq_toMatrix_starProjection [U.HasOrthogonalProjection] [Fintype
   simp
 
 omit [FiniteDimensional 𝕜 E] in
-/-- The squared norms of the projections of a finite orthonormal basis onto `U` sum to
-`Module.finrank 𝕜 U`. For a design range these squared norms are the leverage scores. -/
+/-- The squared norms of the projections of a finite orthonormal basis onto {lean}`U` sum to
+{lean}`Module.finrank 𝕜 U`. For a design range these squared norms are the leverage scores. -/
 theorem sum_norm_sq_starProjection (U : Submodule 𝕜 E) [U.HasOrthogonalProjection]
     [Fintype ι] (b : OrthonormalBasis ι 𝕜 E) :
     ∑ i, ‖U.starProjection (b i)‖ ^ 2 = (Module.finrank 𝕜 U : ℝ) := by

@@ -7,20 +7,25 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.PiL2
 public import TauCeti.Analysis.InnerProductSpace.Polar.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polar factors of coordinate blocks of Euclidean operators
 
-Let `ι : 𝕜ᵏ → 𝕜ⁿ` be the zero extension onto the first `k` coordinates. For an operator `A` of
-`𝕜ⁿ`, the block `ι† A ι` is the first diagonal block of `A` in the splitting
-`𝕜ⁿ ≃ 𝕜ᵏ × 𝕜ⁿ⁻ᵏ` along `j < k` (`EuclideanSpace.sumComplEquivProd`), read on `𝕜ᵏ` through
-`EuclideanSpace.finCastLEEquiv`. By naturality of polar factors under linear isometric
-equivalences (`ContinuousLinearMap.polarFactor_conj`), the same holds for its polar factor.
+Let $`\iota : \mathbb{k}^k \to \mathbb{k}^n` be the zero extension onto the first $`k` coordinates.
+For an operator $`A` of $`\mathbb{k}^n`, the block $`\iota^\dagger A \iota` is the first diagonal
+block of $`A` in the splitting $`\mathbb{k}^n \simeq \mathbb{k}^k \times \mathbb{k}^{n-k}` along
+$`j < k` ({name}`EuclideanSpace.sumComplEquivProd`), read on $`\mathbb{k}^k` through
+{name}`EuclideanSpace.finCastLEEquiv`. By naturality of polar factors under linear isometric
+equivalences ({name}`ContinuousLinearMap.polarFactor_conj`), the same holds for its polar factor.
 
 ## Main declarations
 
-* `EuclideanSpace.polarFactor_adjoint_comp_comp_piLpExtendByZero`: the polar factor of `ι† A ι`
-  is that of the first diagonal block of `A` in the splitting along `j < k`.
+* {forward}`EuclideanSpace.polarFactor_adjoint_comp_comp_piLpExtendByZero`: the polar factor of
+  $`\iota^\dagger A \iota` is that of the first diagonal block of $`A` in the splitting along
+  $`j < k`.
 -/
 
 public section
@@ -31,9 +36,9 @@ namespace EuclideanSpace
 
 variable {𝕜 : Type*} [RCLike 𝕜] {n k : ℕ}
 
-/-- The block `ι† A ι` of an operator `A` of `𝕜ⁿ`, for the zero extension `ι : 𝕜ᵏ → 𝕜ⁿ`, is the
-first diagonal block of `A` in the splitting of `𝕜ⁿ` along `j < k`, read on `𝕜ᵏ`; so is its
-polar factor. -/
+/-- The block $`\iota^\dagger A \iota` of an operator {lean}`A` of $`\mathbb{k}^n`, for the zero
+extension $`\iota : \mathbb{k}^k \to \mathbb{k}^n`, is the first diagonal block of {lean}`A` in the
+splitting of $`\mathbb{k}^n` along $`j < k`, read on $`\mathbb{k}^k`; so is its polar factor. -/
 theorem polarFactor_adjoint_comp_comp_piLpExtendByZero (hk : k ≤ n)
     (A : EuclideanSpace 𝕜 (Fin n) →L[𝕜] EuclideanSpace 𝕜 (Fin n)) :
     (ContinuousLinearMap.adjoint

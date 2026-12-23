@@ -7,26 +7,31 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.Sphere.Hersch.Basic
 public import Mathlib.Geometry.Manifold.Instances.Sphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hersch's maps in stereographic coordinates
 
 Adapted from Giada Franz's local formalization of Hersch's balancing lemma.
 
-Write `a = ρ u` with `u` a unit vector and `-1 < ρ < 1`. Hersch's map `T_a`
-(`TauCeti.herschMap`) fixes the two points `±u` of the unit sphere, and under the stereographic
-projection from `-u` (Mathlib's `stereographic`) it is the dilation of the hyperplane `uᗮ` by the
-factor `√((1 - ρ) / (1 + ρ))`. In particular `T_a` is a conformal diffeomorphism of the sphere.
+Write $`a = \rho u` with $`u` a unit vector and $`-1 < \rho < 1`. Hersch's map $`T_a`
+({name}`TauCeti.herschMap`) fixes the two points $`\pm u` of the unit sphere, and under the
+stereographic projection from $`-u` (Mathlib's {name}`stereographic`) it is the dilation of the
+hyperplane $`u^{\perp}` by the factor {forward_lean}`√((1 - ρ) / (1 + ρ))`. In particular $`T_a` is
+a conformal diffeomorphism of the sphere.
 
 ## Main results
 
-* `TauCeti.herschMap_smul_self`, `TauCeti.herschMap_smul_neg_self`: `T_(ρu)` fixes `u` and `-u`.
-* `TauCeti.stereographic_herschHomeomorph`: the stereographic conjugate of `T_(ρu)` is the
-  dilation by `√((1 - ρ) / (1 + ρ))`.
+* {name}`TauCeti.herschMap_smul_self`, {name}`TauCeti.herschMap_smul_neg_self`: $`T_{\rho u}` fixes
+  $`u` and $`-u`.
+* {forward}`TauCeti.stereographic_herschHomeomorph`: the stereographic conjugate of $`T_{\rho u}` is
+  the dilation by {forward_lean}`√((1 - ρ) / (1 + ρ))`.
 
 ## References
 
-* J. Hersch, *Quatre propriétés isopérimétriques de membranes sphériques homogènes*,
+* J. Hersch, _Quatre propriétés isopérimétriques de membranes sphériques homogènes_,
   C. R. Acad. Sci. Paris Sér. A-B 270 (1970), A1645–A1648.
 -/
 
@@ -38,8 +43,8 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {u : E} {ρ : ℝ}
 
-/-- **Hersch's maps in stereographic coordinates.** Under the stereographic projection from `-u`,
-the map `T_(ρu)` of the unit sphere becomes the dilation by `√((1 - ρ) / (1 + ρ))`. -/
+/-- *Hersch's maps in stereographic coordinates.* Under the stereographic projection from $`-u`,
+the map $`T_{\rho u}` of the unit sphere becomes the dilation by {lean}`√((1 - ρ) / (1 + ρ))`. -/
 theorem stereographic_herschHomeomorph (hu : ‖u‖ = 1) (hρ0 : -1 < ρ) (hρ1 : ρ < 1)
     (x : sphere (0 : E) 1) :
     stereographic (v := -u) (by rwa [norm_neg])

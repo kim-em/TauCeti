@@ -9,17 +9,22 @@ public import TauCeti.Analysis.InnerProductSpace.TensorProduct.Completion.Slice
 public import TauCeti.Analysis.InnerProductSpace.UltraweakTopology
 import TauCeti.Analysis.InnerProductSpace.TensorProduct.Completion.Equiv
 import TauCeti.Analysis.InnerProductSpace.TensorProduct.Completion.HilbertSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ultraweak continuity of tensor-product amplifications and slice maps
 
-Conjugating operator amplifications into Hilbert-sum ampliations `lp.ampliation` via a Hilbert basis
-of the completed passive factor, and expressing slice maps via pure-tensor creation maps and their
-adjoints, this file proves ultraweak continuity on completed Hilbert tensor products:
-* `TauCeti.ContinuousLinearMapUltraweak.continuous_rTensorCompletion` and
-  `continuous_lTensorCompletion`: `A ↦ A ⊗ 1` and `A ↦ 1 ⊗ A` are ultraweakly continuous with no
+Conjugating operator amplifications into Hilbert-sum ampliations {name}`lp.ampliation` via a Hilbert
+basis of the completed passive factor, and expressing slice maps via pure-tensor creation maps and
+their adjoints, this file proves ultraweak continuity on completed Hilbert tensor products:
+* {forward}`TauCeti.ContinuousLinearMapUltraweak.continuous_rTensorCompletion` and
+  {forward (full := TauCeti.ContinuousLinearMapUltraweak.continuous_lTensorCompletion)}`continuous_lTensorCompletion`:
+  $`A \mapsto A \otimes 1` and $`A \mapsto 1 \otimes A` are ultraweakly continuous with no
   completeness, separability, or nontriviality on the passive factor.
-* `TauCeti.ContinuousLinearMapUltraweak.continuous_sliceRight` and `continuous_sliceLeft`.
+* {forward}`TauCeti.ContinuousLinearMapUltraweak.continuous_sliceRight` and
+  {forward (full := TauCeti.ContinuousLinearMapUltraweak.continuous_sliceLeft)}`continuous_sliceLeft`.
 -/
 
 public section
@@ -32,9 +37,10 @@ variable {𝕜 E E₁ E₂ F F₁ F₂ G : Type*} [RCLike 𝕜]
   [NormedAddCommGroup G] [InnerProductSpace 𝕜 G]
   [NormedAddCommGroup E₁] [InnerProductSpace 𝕜 E₁] [NormedAddCommGroup E₂] [InnerProductSpace 𝕜 E₂]
   [NormedAddCommGroup F₁] [InnerProductSpace 𝕜 F₁] [NormedAddCommGroup F₂] [InnerProductSpace 𝕜 F₂]
-/-- Left-factor amplification `A ↦ A ⊗ 1` (`ContinuousLinearMap.rTensorCompletion G`) between
-complete spaces `E` and `F` is ultraweakly continuous for any inner product space `G` (without
-separability, nontriviality, or completeness assumptions on `G`). -/
+/-- Left-factor amplification $`A \mapsto A \otimes 1`
+({name}`ContinuousLinearMap.rTensorCompletion` applied to {lean}`G`) between complete spaces
+{lean}`E` and {lean}`F` is ultraweakly continuous for any inner product space {lean}`G` (without
+separability, nontriviality, or completeness assumptions on {lean}`G`). -/
 @[fun_prop] theorem continuous_rTensorCompletion [CompleteSpace E] [CompleteSpace F] (G : Type*)
     [NormedAddCommGroup G] [InnerProductSpace 𝕜 G] :
     Continuous fun A : ContinuousLinearMapUltraweak 𝕜 E F ↦
@@ -49,9 +55,10 @@ separability, nontriviality, or completeness assumptions on `G`). -/
   simpa [uE, uF] using
     (congr($(b.tensorCompletionEquiv_comp_rTensorCompletion A.toCLM)
       ((x ⊗ₜ[𝕜] (z : Completion G) : E ⊗[𝕜] Completion G) : Completion (E ⊗[𝕜] Completion G)))).symm
-/-- Right-factor amplification `A ↦ 1 ⊗ A` (`ContinuousLinearMap.lTensorCompletion E`) between
-complete spaces `F` and `G` is ultraweakly continuous for any inner product space `E` (without
-separability, nontriviality, or completeness assumptions on `E`). -/
+/-- Right-factor amplification $`A \mapsto 1 \otimes A`
+({name}`ContinuousLinearMap.lTensorCompletion` applied to {lean}`E`) between complete spaces
+{lean}`F` and {lean}`G` is ultraweakly continuous for any inner product space {lean}`E` (without
+separability, nontriviality, or completeness assumptions on {lean}`E`). -/
 @[fun_prop] theorem continuous_lTensorCompletion (E : Type*) [NormedAddCommGroup E]
     [InnerProductSpace 𝕜 E] [CompleteSpace F] [CompleteSpace G] :
     Continuous fun A : ContinuousLinearMapUltraweak 𝕜 F G ↦
@@ -62,14 +69,18 @@ separability, nontriviality, or completeness assumptions on `E`). -/
     ((continuous_precomp cEF.toLinearIsometry.toContinuousLinearMap).comp
       (continuous_rTensorCompletion E))).congr fun _ ↦
     congrArg ofCLM <| completion_ext fun _ _ ↦ by simp [cEF, cGE]
-/-- Every right slice map `T ↦ sliceRight ξ η T` (with `E₂` complete) is ultraweakly continuous. -/
+/-- Every right slice map
+{lean}`fun T : Completion (E₁ ⊗[𝕜] F₁) →L[𝕜] Completion (E₂ ⊗[𝕜] F₂) ↦ sliceRight ξ η T` (with
+{lean}`E₂` complete) is ultraweakly continuous. -/
 @[fun_prop] theorem continuous_sliceRight [CompleteSpace E₂] (ξ : F₁) (η : F₂) :
     Continuous fun A : ContinuousLinearMapUltraweak 𝕜 (Completion (E₁ ⊗[𝕜] F₁))
         (Completion (E₂ ⊗[𝕜] F₂)) ↦ ofCLM (sliceRight ξ η A.toCLM) :=
   ((continuous_postcomp ((tmulCLM 𝕜 E₂ F₂).flip η).adjoint).comp
     (continuous_precomp ((tmulCLM 𝕜 E₁ F₁).flip ξ))).congr fun _ ↦
       congrArg ofCLM (sliceRight_apply _ _ _).symm
-/-- Every left slice map `T ↦ sliceLeft e₁ e₂ T` (with `F₂` complete) is ultraweakly continuous. -/
+/-- Every left slice map
+{lean}`fun T : Completion (E₁ ⊗[𝕜] F₁) →L[𝕜] Completion (E₂ ⊗[𝕜] F₂) ↦ sliceLeft e₁ e₂ T` (with
+{lean}`F₂` complete) is ultraweakly continuous. -/
 @[fun_prop] theorem continuous_sliceLeft [CompleteSpace F₂] (e₁ : E₁) (e₂ : E₂) :
     Continuous fun A : ContinuousLinearMapUltraweak 𝕜 (Completion (E₁ ⊗[𝕜] F₁))
         (Completion (E₂ ⊗[𝕜] F₂)) ↦ ofCLM (sliceLeft e₁ e₂ A.toCLM) :=

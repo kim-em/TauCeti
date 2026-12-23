@@ -11,54 +11,68 @@ public import TauCeti.MeasureTheory.VectorMeasure.WithDensity
 import Mathlib.MeasureTheory.Function.L2Space
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix elements of the integral against a projection-valued measure
 
-Let `P` be a projection-valued measure on `X` acting on a complex Hilbert space `H`. For vectors
-`ψ ξ : H`, the polarized complex measure `μ_(ψ,ξ) = P.polarizedComplexMeasure ψ ξ` takes the value
-`⟪ψ, P(B) ξ⟫` on a measurable set `B`, and has finite variation. This file identifies the matrix
-elements of the operator integral `P.integral f = ∫ f dP` of a bounded Borel symbol `f` with
-Mathlib's integral against this complex measure, through the multiplication pairing `ℂ × ℂ → ℂ`:
+Let $`P` be a projection-valued measure on $`X` acting on a complex Hilbert space $`H`. For vectors
+$`\psi \xi : H`, the polarized complex measure
+$`\mu_{\psi,\xi} = \operatorname{polarizedComplexMeasure}(P, \psi, \xi)` takes the value
+$`\langle \psi, P(B)\, \xi \rangle` on a measurable set $`B`, and has finite variation. This file
+identifies the matrix elements of the operator integral
+$`\operatorname{integral}(P, f) = \int f \, dP` of a bounded Borel symbol $`f` with Mathlib's
+integral against this complex measure, through the multiplication pairing
+$`\mathbb{C} \times \mathbb{C} \to \mathbb{C}`:
 
-`⟪ψ, (∫ f dP) ξ⟫ = ∫ᵛ x, f x ∂[mul ℝ ℂ; μ_(ψ,ξ)]`.
+$`\langle \psi, (\int f \, dP)\, \xi \rangle = \int f(x) \, \partial[\operatorname{mul}_{\mathbb{R},\mathbb{C}}; \mu_{\psi,\xi}](x)`.
 
 So the operator integral is determined by scalar integration against the polarized measures, and
 the scalar integration theory of complex measures applies to its matrix elements.
 
-On the diagonal, the variation of the polarized measure `μ_(ξ,ξ)` is the finite positive measure
-`P.diag ξ` (`variation_polarizedComplexMeasure_self`), and integrating any complex function
-against `μ_(ξ,ξ)` gives the Bochner integral against `P.diag ξ`.
+On the diagonal, the variation of the polarized measure $`\mu_{\xi,\xi}` is the finite positive
+measure $`\operatorname{diag}(P, \xi)`
+({name (full := TauCeti.ProjValMeasure.variation_polarizedComplexMeasure_self)}`variation_polarizedComplexMeasure_self`),
+and integrating any complex function against $`\mu_{\xi,\xi}` gives the Bochner integral against
+$`\operatorname{diag}(P, \xi)`.
 
 ## Main declarations
 
-* `ProjValMeasure.integral_polarizedComplexMeasure_eq_inner_integral`: the matrix element
-  `⟪ψ, (∫ f dP) ξ⟫` is the integral of `f` against `μ_(ψ,ξ)`.
-* `ProjValMeasure.integral_polarizedComplexMeasure_self`: integration of any `f : X → ℂ` against
-  `μ_(ξ,ξ)` is the Bochner integral against `P.diag ξ`.
-* `ProjValMeasure.polarizedComplexMeasure_integral_right` and
-  `ProjValMeasure.polarizedComplexMeasure_integral_left`: applying `∫ g dP` to either vector
-  weights `μ_(ψ,ξ)` by `g` or `star g`.
-* `ProjValMeasure.lintegral_enorm_variation_polarizedComplexMeasure_le`,
-  `ProjValMeasure.lintegral_enorm_variation_polarizedComplexMeasure_le_left`,
-  `ProjValMeasure.lintegral_enorm_variation_polarizedComplexMeasure_le_eLpNorm`,
-  `ProjValMeasure.lintegral_enorm_variation_polarizedComplexMeasure_le_eLpNorm_left`,
-  `ProjValMeasure.integrable_polarizedComplexMeasure_of_memLp`,
-  `ProjValMeasure.integrable_polarizedComplexMeasure_of_memLp_left`,
-  `ProjValMeasure.integral_abs_variation_polarizedComplexMeasure_le`,
-  `ProjValMeasure.integral_abs_variation_polarizedComplexMeasure_le_left`,
-  `ProjValMeasure.eNorm_integral_polarizedComplexMeasure_le`,
-  `ProjValMeasure.eNorm_integral_polarizedComplexMeasure_le_left`,
-  `ProjValMeasure.norm_integral_polarizedComplexMeasure_le`, and
-  `ProjValMeasure.norm_integral_polarizedComplexMeasure_le_left`: Cauchy–Schwarz estimates and
-  `L²`-to-`L¹(|μ_(ψ,ξ)|)` integrability for polarized spectral measures.
-* `ProjValMeasure.integral_polarizedComplexMeasure_star`: conjugate symmetry of polarized
-  integrals.
+* {forward (full := TauCeti.ProjValMeasure.integral_polarizedComplexMeasure_eq_inner_integral)}`ProjValMeasure.integral_polarizedComplexMeasure_eq_inner_integral`:
+  the matrix element $`\langle \psi, (\int f \, dP)\, \xi \rangle` is the integral of $`f` against
+  $`\mu_{\psi,\xi}`.
+* {forward (full := TauCeti.ProjValMeasure.integral_polarizedComplexMeasure_self)}`ProjValMeasure.integral_polarizedComplexMeasure_self`:
+  integration of any $`f : X \to \mathbb{C}` against $`\mu_{\xi,\xi}` is the Bochner integral
+  against $`\operatorname{diag}(P, \xi)`.
+* {forward (full := TauCeti.ProjValMeasure.polarizedComplexMeasure_integral_right)}`ProjValMeasure.polarizedComplexMeasure_integral_right`
+  and
+  {forward (full := TauCeti.ProjValMeasure.polarizedComplexMeasure_integral_left)}`ProjValMeasure.polarizedComplexMeasure_integral_left`:
+  applying $`\int g \, dP` to either vector weights $`\mu_{\psi,\xi}` by $`g` or
+  $`\operatorname{star}(g)`.
+* {forward (full := TauCeti.ProjValMeasure.lintegral_enorm_variation_polarizedComplexMeasure_le)}`ProjValMeasure.lintegral_enorm_variation_polarizedComplexMeasure_le`,
+  {forward (full := TauCeti.ProjValMeasure.lintegral_enorm_variation_polarizedComplexMeasure_le_left)}`ProjValMeasure.lintegral_enorm_variation_polarizedComplexMeasure_le_left`,
+  {forward (full := TauCeti.ProjValMeasure.lintegral_enorm_variation_polarizedComplexMeasure_le_eLpNorm)}`ProjValMeasure.lintegral_enorm_variation_polarizedComplexMeasure_le_eLpNorm`,
+  {forward (full := TauCeti.ProjValMeasure.lintegral_enorm_variation_polarizedComplexMeasure_le_eLpNorm_left)}`ProjValMeasure.lintegral_enorm_variation_polarizedComplexMeasure_le_eLpNorm_left`,
+  {forward (full := TauCeti.ProjValMeasure.integrable_polarizedComplexMeasure_of_memLp)}`ProjValMeasure.integrable_polarizedComplexMeasure_of_memLp`,
+  {forward (full := TauCeti.ProjValMeasure.integrable_polarizedComplexMeasure_of_memLp_left)}`ProjValMeasure.integrable_polarizedComplexMeasure_of_memLp_left`,
+  {forward (full := TauCeti.ProjValMeasure.integral_abs_variation_polarizedComplexMeasure_le)}`ProjValMeasure.integral_abs_variation_polarizedComplexMeasure_le`,
+  {forward (full := TauCeti.ProjValMeasure.integral_abs_variation_polarizedComplexMeasure_le_left)}`ProjValMeasure.integral_abs_variation_polarizedComplexMeasure_le_left`,
+  {forward (full := TauCeti.ProjValMeasure.eNorm_integral_polarizedComplexMeasure_le)}`ProjValMeasure.eNorm_integral_polarizedComplexMeasure_le`,
+  {forward (full := TauCeti.ProjValMeasure.eNorm_integral_polarizedComplexMeasure_le_left)}`ProjValMeasure.eNorm_integral_polarizedComplexMeasure_le_left`,
+  {forward (full := TauCeti.ProjValMeasure.norm_integral_polarizedComplexMeasure_le)}`ProjValMeasure.norm_integral_polarizedComplexMeasure_le`,
+  and
+  {forward (full := TauCeti.ProjValMeasure.norm_integral_polarizedComplexMeasure_le_left)}`ProjValMeasure.norm_integral_polarizedComplexMeasure_le_left`:
+  Cauchy–Schwarz estimates and $`L^2`-to-$`L^1(|\mu_{\psi,\xi}|)` integrability for polarized
+  spectral measures.
+* {forward (full := TauCeti.ProjValMeasure.integral_polarizedComplexMeasure_star)}`ProjValMeasure.integral_polarizedComplexMeasure_star`:
+  conjugate symmetry of polarized integrals.
 
 ## References
 
-* W. Rudin, *Functional Analysis*, 2nd ed., McGraw–Hill, 1991, Theorem 12.21.
-* K. Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Springer GTM 265, 2012,
+* W. Rudin, _Functional Analysis_, 2nd ed., McGraw–Hill, 1991, Theorem 12.21.
+* K. Schmüdgen, _Unbounded Self-adjoint Operators on Hilbert Space_, Springer GTM 265, 2012,
   Section 4.2.
 -/
 
@@ -97,10 +111,10 @@ private theorem integral_polarizedComplexMeasure_ofSimpleFunc (P : ProjValMeasur
       (SimpleFunc.integrable_of_isFiniteMeasure t), hs, ht]
     simp [inner_add_right]
 
-/-- **Matrix elements of the integral against a projection-valued measure.** For a bounded Borel
-symbol `f`, `⟪ψ, (∫ f dP) ξ⟫` is the integral of `f` against the polarized complex measure
-`μ_(ψ,ξ)`, whose value on a measurable set `B` is `⟪ψ, P(B) ξ⟫`, through the multiplication
-pairing. -/
+/-- *Matrix elements of the integral against a projection-valued measure.* For a bounded Borel
+symbol {lean}`f`, $`\langle \psi, (\int f \, dP)\, \xi \rangle` is the integral of {lean}`f` against
+the polarized complex measure $`\mu_{\psi,\xi}`, whose value on a measurable set $`B` is
+$`\langle \psi, P(B)\, \xi \rangle`, through the multiplication pairing. -/
 theorem integral_polarizedComplexMeasure_eq_inner_integral (P : ProjValMeasure X H)
     (f : BoundedBorelFunction X) (ψ ξ : H) :
     ∫ᵛ x, f x ∂[ContinuousLinearMap.mul ℝ ℂ; P.polarizedComplexMeasure ψ ξ] =
@@ -123,7 +137,7 @@ theorem integral_polarizedComplexMeasure_eq_inner_integral (P : ProjValMeasure X
 
 /-- Integration of a complex function against the diagonal polarized measure through the
 multiplication pairing is the Bochner integral against the diagonal measure. Both sides vanish
-when `f` is not integrable, since the variation of the polarized measure is the diagonal
+when {lean}`f` is not integrable, since the variation of the polarized measure is the diagonal
 measure. -/
 @[simp]
 theorem integral_polarizedComplexMeasure_self (P : ProjValMeasure X H) (f : X → ℂ) (ξ : H) :
@@ -131,7 +145,8 @@ theorem integral_polarizedComplexMeasure_self (P : ProjValMeasure X H) (f : X �
       ∫ x, f x ∂(P.diag ξ) := by
   rw [polarizedComplexMeasure_self_eq_withDensityᵥ, VectorMeasure.integral_mul_withDensityᵥ_one]
 
-/-- Applying `∫ g dP` in the linear argument weights the polarized complex measure by `g`. -/
+/-- Applying $`\int g \, dP` in the linear argument weights the polarized complex measure by
+{lean}`g`. -/
 theorem polarizedComplexMeasure_integral_right (P : ProjValMeasure X H)
     (g : BoundedBorelFunction X) (ψ ξ : H) :
     P.polarizedComplexMeasure ψ (P.integral g ξ) =
@@ -142,8 +157,8 @@ theorem polarizedComplexMeasure_integral_right (P : ProjValMeasure X H)
     BoundedBorelFunction.coe_indicator, VectorMeasure.integral_indicator hB,
     VectorMeasure.withDensity_apply (g.integrable _)]
 
-/-- Applying `∫ g dP` in the conjugate-linear argument weights the polarized complex measure by
-`star g`. -/
+/-- Applying $`\int g \, dP` in the conjugate-linear argument weights the polarized complex measure
+by {lean}`star g`. -/
 theorem polarizedComplexMeasure_integral_left (P : ProjValMeasure X H)
     (g : BoundedBorelFunction X) (ψ ξ : H) :
     P.polarizedComplexMeasure (P.integral g ψ) ξ =
@@ -156,8 +171,9 @@ theorem polarizedComplexMeasure_integral_left (P : ProjValMeasure X H)
       ← map_star, P.integral_proj_apply (star g) hB ξ, P.proj_integral_apply hB (star g) ξ]
   rw [heq, P.polarizedComplexMeasure_integral_right (star g) ψ ξ, BoundedBorelFunction.coe_star]
 
-/-- **Conjugate symmetry of polarized integrals.** Integrating `star f` against `μ_(ξ,ψ)` is the
-conjugate of integrating `f` against `μ_(ψ,ξ)`, with no integrability hypothesis on `f`. -/
+/-- *Conjugate symmetry of polarized integrals.* Integrating {lean}`star f` against
+$`\mu_{\xi,\psi}` is the conjugate of integrating {lean}`f` against $`\mu_{\psi,\xi}`, with no
+integrability hypothesis on {lean}`f`. -/
 @[simp]
 theorem integral_polarizedComplexMeasure_star (P : ProjValMeasure X H) (f : X → ℂ) (ψ ξ : H) :
     ∫ᵛ t, starRingEnd ℂ (f t) ∂[ContinuousLinearMap.mul ℝ ℂ; P.polarizedComplexMeasure ξ ψ] =
@@ -184,8 +200,8 @@ theorem integral_polarizedComplexMeasure_star (P : ProjValMeasure X H) (f : X �
         (Complex.conjCLE : ℂ →L[ℝ] ℂ).integrable_comp h)
     rw [VectorMeasure.integral_undef hf, VectorMeasure.integral_undef hfs, map_zero]
 
-/-- For a bounded Borel symbol `g`, the lower Lebesgue integral of `‖g‖ₑ` against the variation of
-`μ_(ψ,ξ)` is bounded by `‖ψ‖ * ‖(∫ g dP) ξ‖`. -/
+/-- For a bounded Borel symbol {lean}`g`, the lower Lebesgue integral of {lean}`‖g‖ₑ` against the
+variation of $`\mu_{\psi,\xi}` is bounded by $`\|\psi\| \cdot \|(\int g \, dP)\, \xi\|`. -/
 theorem lintegral_enorm_variation_polarizedComplexMeasure_le (P : ProjValMeasure X H)
     (g : BoundedBorelFunction X) (ψ ξ : H) :
     ∫⁻ t, ‖g t‖ₑ ∂(P.polarizedComplexMeasure ψ ξ).variation ≤
@@ -194,9 +210,9 @@ theorem lintegral_enorm_variation_polarizedComplexMeasure_le (P : ProjValMeasure
   rw [← P.enorm_sq_integral_apply g ξ, ENNReal.sq_rpow_one_half,
     ← ofReal_norm, ← ofReal_norm, ENNReal.ofReal_mul (norm_nonneg _)]
 
-/-- Left-slot version of `lintegral_enorm_variation_polarizedComplexMeasure_le`: for a bounded
-Borel symbol `g`, the lower Lebesgue integral of `‖g‖ₑ` against the variation of `μ_(ψ,ξ)` is
-bounded by `‖ξ‖ * ‖(∫ g dP) ψ‖`. -/
+/-- Left-slot version of {name}`lintegral_enorm_variation_polarizedComplexMeasure_le`: for a bounded
+Borel symbol {lean}`g`, the lower Lebesgue integral of {lean}`‖g‖ₑ` against the variation of
+$`\mu_{\psi,\xi}` is bounded by $`\|\xi\| \cdot \|(\int g \, dP)\, \psi\|`. -/
 theorem lintegral_enorm_variation_polarizedComplexMeasure_le_left (P : ProjValMeasure X H)
     (g : BoundedBorelFunction X) (ψ ξ : H) :
     ∫⁻ t, ‖g t‖ₑ ∂(P.polarizedComplexMeasure ψ ξ).variation ≤
@@ -204,9 +220,9 @@ theorem lintegral_enorm_variation_polarizedComplexMeasure_le_left (P : ProjValMe
   rw [P.variation_polarizedComplexMeasure_comm ψ ξ]
   exact P.lintegral_enorm_variation_polarizedComplexMeasure_le g ξ ψ
 
-/-- For any function `f : X → E` (with no measurability hypothesis), the lower Lebesgue integral of
-`‖f‖ₑ` against the variation of `P.polarizedComplexMeasure ψ ξ` is bounded by
-`‖ψ‖ₑ * eLpNorm f 2 (P.diag ξ)`. -/
+/-- For any function $`f : X \to E` (with no measurability hypothesis), the lower Lebesgue integral
+of {lean}`fun t => ‖f t‖ₑ` against the variation of {lean}`P.polarizedComplexMeasure ψ ξ` is bounded
+by {lean}`‖ψ‖ₑ * eLpNorm f 2 (P.diag ξ)`. -/
 theorem lintegral_enorm_variation_polarizedComplexMeasure_le_eLpNorm {E : Type*}
     [TopologicalSpace E] [ENorm E] (P : ProjValMeasure X H) (f : X → E) (ψ ξ : H) :
     ∫⁻ t, ‖f t‖ₑ ∂(P.polarizedComplexMeasure ψ ξ).variation ≤
@@ -221,10 +237,10 @@ theorem lintegral_enorm_variation_polarizedComplexMeasure_le_eLpNorm {E : Type*}
     · rw [eLpNorm_of_not_aestronglyMeasurable hf, ENNReal.mul_top (by simp [hψ])]
       exact le_top
 
-/-- Left-slot version of `lintegral_enorm_variation_polarizedComplexMeasure_le_eLpNorm`: for any
-function `f : X → E` (with no measurability hypothesis), the lower Lebesgue integral of `‖f‖ₑ`
-against the variation of `P.polarizedComplexMeasure ψ ξ` is bounded by
-`‖ξ‖ₑ * eLpNorm f 2 (P.diag ψ)`. -/
+/-- Left-slot version of {name}`lintegral_enorm_variation_polarizedComplexMeasure_le_eLpNorm`: for
+any function $`f : X \to E` (with no measurability hypothesis), the lower Lebesgue integral of
+{lean}`fun t => ‖f t‖ₑ` against the variation of {lean}`P.polarizedComplexMeasure ψ ξ` is bounded by
+{lean}`‖ξ‖ₑ * eLpNorm f 2 (P.diag ψ)`. -/
 theorem lintegral_enorm_variation_polarizedComplexMeasure_le_eLpNorm_left {E : Type*}
     [TopologicalSpace E] [ENorm E] (P : ProjValMeasure X H) (f : X → E) (ψ ξ : H) :
     ∫⁻ t, ‖f t‖ₑ ∂(P.polarizedComplexMeasure ψ ξ).variation ≤
@@ -232,7 +248,8 @@ theorem lintegral_enorm_variation_polarizedComplexMeasure_le_eLpNorm_left {E : T
   rw [P.variation_polarizedComplexMeasure_comm ψ ξ]
   exact P.lintegral_enorm_variation_polarizedComplexMeasure_le_eLpNorm f ξ ψ
 
-/-- Every function in `L²(P.diag ξ)` is integrable against `P.polarizedComplexMeasure ψ ξ`. -/
+/-- Every function in $`L^2` of {lean}`P.diag ξ` is integrable against
+{lean}`P.polarizedComplexMeasure ψ ξ`. -/
 theorem integrable_polarizedComplexMeasure_of_memLp {E : Type*} [NormedAddCommGroup E]
     (P : ProjValMeasure X H) {f : X → E} {ξ : H} (hf : MemLp f 2 (P.diag ξ)) (ψ : H) :
     (P.polarizedComplexMeasure ψ ξ).Integrable f :=
@@ -241,16 +258,18 @@ theorem integrable_polarizedComplexMeasure_of_memLp {E : Type*} [NormedAddCommGr
     (P.lintegral_enorm_variation_polarizedComplexMeasure_le_eLpNorm f ψ ξ).trans_lt
       (ENNReal.mul_lt_top eNorm_lt_top hf.eLpNorm_lt_top)⟩
 
-/-- Every function in `L²(P.diag ψ)` is integrable against `P.polarizedComplexMeasure ψ ξ`. -/
+/-- Every function in $`L^2` of {lean}`P.diag ψ` is integrable against
+{lean}`P.polarizedComplexMeasure ψ ξ`. -/
 theorem integrable_polarizedComplexMeasure_of_memLp_left {E : Type*} [NormedAddCommGroup E]
     (P : ProjValMeasure X H) {f : X → E} {ψ : H} (hf : MemLp f 2 (P.diag ψ)) (ξ : H) :
     (P.polarizedComplexMeasure ψ ξ).Integrable f := by
   rw [VectorMeasure.Integrable, P.variation_polarizedComplexMeasure_comm ψ ξ]
   exact P.integrable_polarizedComplexMeasure_of_memLp hf ξ
 
-/-- **Cauchy–Schwarz variation estimate** for the polarized spectral measure: if `a ^ 2` is
-integrable for `P.diag ξ`, then for any `ψ : H`,
-`∫ t, |a t| ∂|μ_(ψ,ξ)| ≤ ‖ψ‖ * √(∫ t, a t ^ 2 ∂(P.diag ξ))`. -/
+/-- *Cauchy–Schwarz variation estimate* for the polarized spectral measure: if $`a^2` is integrable
+for {lean}`P.diag ξ`, then for any $`\psi : H`,
+$`\int |a(t)| \, \partial|\mu_{\psi,\xi}|(t) \le \|\psi\| \cdot \sqrt{\int a(t)^2 \, \partial(\operatorname{diag}(P, \xi))(t)}`.
+-/
 theorem integral_abs_variation_polarizedComplexMeasure_le (P : ProjValMeasure X H) {a : X → ℝ}
     {ξ : H} (ha : Integrable (fun t => a t ^ 2) (P.diag ξ)) (ψ : H) :
     ∫ t, |a t| ∂(P.polarizedComplexMeasure ψ ξ).variation ≤
@@ -275,9 +294,10 @@ theorem integral_abs_variation_polarizedComplexMeasure_le (P : ProjValMeasure X 
             ← ENNReal.ofReal_mul (norm_nonneg ψ)]
           simp [Real.norm_eq_abs, sq_abs]
 
-/-- **Left-slot Cauchy–Schwarz variation estimate** for the polarized spectral measure: if `a ^ 2`
-is integrable for `P.diag ψ`, then for any `ξ : H`,
-`∫ t, |a t| ∂|μ_(ψ,ξ)| ≤ ‖ξ‖ * √(∫ t, a t ^ 2 ∂(P.diag ψ))`. -/
+/-- *Left-slot Cauchy–Schwarz variation estimate* for the polarized spectral measure: if $`a^2` is
+integrable for {lean}`P.diag ψ`, then for any $`\xi : H`,
+$`\int |a(t)| \, \partial|\mu_{\psi,\xi}|(t) \le \|\xi\| \cdot \sqrt{\int a(t)^2 \, \partial(\operatorname{diag}(P, \psi))(t)}`.
+-/
 theorem integral_abs_variation_polarizedComplexMeasure_le_left (P : ProjValMeasure X H)
     {a : X → ℝ} {ψ : H} (ha : Integrable (fun t => a t ^ 2) (P.diag ψ)) (ξ : H) :
     ∫ t, |a t| ∂(P.polarizedComplexMeasure ψ ξ).variation ≤

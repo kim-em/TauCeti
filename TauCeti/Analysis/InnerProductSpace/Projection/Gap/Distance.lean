@@ -7,25 +7,29 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.Projection.Gap.Basic
 public import TauCeti.Analysis.Normed.Module.Submodule.DistanceGap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The distance gap equals the projection gap
 
-In an inner product space, the distance from a vector `u` to a subspace `W` with an orthogonal
-projection is the norm `‖P_{Wᗮ} u‖` of its component orthogonal to `W`. Hence the directed
-distance gap `sup {dist(u, W) : u ∈ U, ‖u‖ = 1}` from `U` to `W` is the operator norm
-`‖P_{Wᗮ} P_U‖`, the directed projection gap, and the distance gap is `‖P_U - P_W‖`.
+In an inner product space, the distance from a vector $`u` to a subspace $`W` with an orthogonal
+projection is the norm $`\|P_{W^\perp} u\|` of its component orthogonal to $`W`. Hence the directed
+distance gap $`\sup \{\operatorname{dist}(u, W) : u \in U, \|u\| = 1\}` from $`U` to $`W` is the
+operator norm $`\|P_{W^\perp} P_U\|`, the directed projection gap, and the distance gap is
+$`\|P_U - P_W\|`.
 
 ## Main results
 
-* `Submodule.directedGap_eq_directedProjectionGap`: `δ(U, W) = ‖P_{Wᗮ} P_U‖`.
-* `Submodule.gap_eq_projectionGap`: `max (δ(U, W)) (δ(W, U)) = ‖P_U - P_W‖`.
+* {forward}`Submodule.directedGap_eq_directedProjectionGap`: $`\delta(U, W) = \|P_{W^\perp} P_U\|`.
+* {forward}`Submodule.gap_eq_projectionGap`: $`\max (\delta(U, W)) (\delta(W, U)) = \|P_U - P_W\|`.
 
 ## References
 
-* D. Boffi, *Finite element approximation of eigenvalue problems*, Acta Numerica 19 (2010),
+* D. Boffi, _Finite element approximation of eigenvalue problems_, Acta Numerica 19 (2010),
   1–120, the definitions of the gap and of the directed gap, p. 49.
-* A. Ern, J.-L. Guermond, *Finite Elements II*, Texts in Applied Mathematics 73, Springer, 2021,
+* A. Ern, J.-L. Guermond, _Finite Elements II_, Texts in Applied Mathematics 73, Springer, 2021,
   §48.1.1, p. 334.
 -/
 
@@ -36,9 +40,10 @@ namespace Submodule
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 variable (U W : Submodule 𝕜 E) [W.HasOrthogonalProjection]
 
-/-- **The distance gap is the projection gap**: for subspaces `U` and `W` of an inner product
-space with orthogonal projections, the directed distance gap
-`sup {dist(u, W) : u ∈ U, ‖u‖ = 1}` equals the directed projection gap `‖P_{Wᗮ} P_U‖`. -/
+/-- *The distance gap is the projection gap*: for subspaces {lean}`U` and {lean}`W` of an inner
+product space with orthogonal projections, the directed distance gap
+$`\sup \{\operatorname{dist}(u, W) : u \in U, \|u\| = 1\}` equals the directed projection gap
+$`\|P_{W^\perp} P_U\|`. -/
 theorem directedGap_eq_directedProjectionGap [U.HasOrthogonalProjection] :
     directedGap U W = directedProjectionGap U W := by
   let := NormedSpace.restrictScalars ℝ 𝕜 E
@@ -54,7 +59,7 @@ theorem directedGap_eq_directedProjectionGap [U.HasOrthogonalProjection] :
     exact infDist_le_directedGap_mul_norm hu
 
 /-- The distance gap between two subspaces of an inner product space with orthogonal projections
-is the projection gap `‖P_U - P_W‖`. -/
+is the projection gap $`\|P_U - P_W\|`. -/
 theorem gap_eq_projectionGap [U.HasOrthogonalProjection] : gap U W = projectionGap U W := by
   rw [gap_def, projectionGap_eq_max, directedGap_eq_directedProjectionGap,
     directedGap_eq_directedProjectionGap]

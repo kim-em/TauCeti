@@ -10,38 +10,49 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.InnerProductSpace.ProdL2
 public import Mathlib.Analysis.Normed.Operator.Compact.Basic
 public import TauCeti.Analysis.Normed.Lp.ProdLp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Coordinate embeddings and block operators on the `L²` direct sum `WithLp 2 (E × F)`
+# Coordinate embeddings and block operators on the $`L^2` direct sum
+{forward_lean}`WithLp 2 (E × F)`
 
-For inner product spaces `E` and `F` over `𝕜` (`[RCLike 𝕜]`), the coordinate embeddings
-`WithLp.inlL2 𝕜 E F` and `WithLp.inrL2 𝕜 E F`, `x ↦ (x, 0)` and `y ↦ (0, y)` into
-`WithLp 2 (E × F)`, which `TauCeti.Analysis.Normed.Lp.ProdLp` defines for all normed spaces, are
-linear isometries (`WithLp.isometry_inlL2`, `WithLp.isometry_inrL2`) of operator norm `1` on
-nontrivial spaces (`WithLp.norm_inlL2`, `WithLp.norm_inrL2`). When `E` and `F` are complete, they
-are the Hilbert-space adjoints of the coordinate projections `WithLp.fstL 2 𝕜 E F` and
-`WithLp.sndL 2 𝕜 E F` (`WithLp.adjoint_fstL`, `WithLp.adjoint_sndL`, `WithLp.adjoint_inlL2`,
-`WithLp.adjoint_inrL2`). The diagonal embedding `WithLp.diagL2 𝕜 E`,
-`x ↦ (x, x)`, has adjoint `(x, y) ↦ x + y` (`WithLp.adjoint_diagL2`); being continuous linear,
-the map `x ↦ (x, x)` is smooth (`WithLp.contDiff_toLp_diag`) and the transpose of its derivative
-is again `(x, y) ↦ x + y` (`WithLp.adjoint_fderiv_toLp_diag_apply`).
+For inner product spaces $`E` and $`F` over $`\mathbb{k}` ({forward_lean}`[RCLike 𝕜]`), the
+coordinate embeddings {name}`WithLp.inlL2` 𝕜 $`E` $`F` and {name}`WithLp.inrL2` 𝕜 $`E` $`F`,
+$`x \mapsto (x, 0)` and $`y \mapsto (0, y)` into {forward_lean}`WithLp 2 (E × F)`, which
+{module}`TauCeti.Analysis.Normed.Lp.ProdLp` defines for all normed spaces, are linear isometries
+({forward}`WithLp.isometry_inlL2`, {forward}`WithLp.isometry_inrL2`) of operator norm $`1` on
+nontrivial spaces ({forward}`WithLp.norm_inlL2`, {forward}`WithLp.norm_inrL2`). When $`E` and $`F`
+are complete, they are the Hilbert-space adjoints of the coordinate projections {name}`WithLp.fstL`
+$`2` 𝕜 $`E` $`F` and {name}`WithLp.sndL` $`2` 𝕜 $`E` $`F` ({forward}`WithLp.adjoint_fstL`,
+{forward}`WithLp.adjoint_sndL`, {forward}`WithLp.adjoint_inlL2`, {forward}`WithLp.adjoint_inrL2`).
+The diagonal embedding {forward}`WithLp.diagL2` 𝕜 $`E`, $`x \mapsto (x, x)`, has adjoint
+$`(x, y) \mapsto x + y` ({forward}`WithLp.adjoint_diagL2`); being continuous linear, the map
+$`x \mapsto (x, x)` is smooth ({forward}`WithLp.contDiff_toLp_diag`) and the transpose of its
+derivative is again $`(x, y) \mapsto x + y` ({forward}`WithLp.adjoint_fderiv_toLp_diag_apply`).
 
-An operator on `WithLp 2 (E × F)` is a `2 × 2` block matrix of operators between the factors:
-`WithLp.blockL2 a b c d` is the operator `(x, y) ↦ (a x + b y, c x + d y)`, and every operator is
-the block operator of its four blocks (`WithLp.blockL2_eta`), and the blocks of
-`WithLp.blockL2 a b c d` are `a`, `b`, `c` and `d` (`WithLp.fstL_comp_blockL2_comp_inlL2` and its
-three siblings). Block operators multiply as matrices (`WithLp.blockL2_mul_blockL2`), their
-adjoint is the conjugate transpose (`WithLp.adjoint_blockL2`), and a block operator with compact
-entries is compact (`WithLp.isCompactOperator_blockL2`). The block diagonal operators are the
-block sums `ContinuousLinearMap.withLpProdMap` (`WithLp.blockL2_zero_zero`).
+An operator on {forward_lean}`WithLp 2 (E × F)` is a $`2 \times 2` block matrix of operators between
+the factors: {forward}`WithLp.blockL2` $`a` $`b` $`c` $`d` is the operator
+$`(x, y) \mapsto (a x + b y, c x + d y)`, and every operator is the block operator of its four
+blocks ({forward}`WithLp.blockL2_eta`), and the blocks of {forward}`WithLp.blockL2` $`a` $`b` $`c`
+$`d` are $`a`, $`b`, $`c` and $`d` ({forward}`WithLp.fstL_comp_blockL2_comp_inlL2` and its three
+siblings). Block operators multiply as matrices ({forward}`WithLp.blockL2_mul_blockL2`), their
+adjoint is the conjugate transpose ({forward}`WithLp.adjoint_blockL2`), and a block operator with
+compact entries is compact ({forward}`WithLp.isCompactOperator_blockL2`). The block diagonal
+operators are the block sums {name}`ContinuousLinearMap.withLpProdMap`
+({forward}`WithLp.blockL2_zero_zero`).
 
-The orthogonal complement of the diagonal `WithLp.diagonal 2 𝕜 E` of `WithLp 2 (E × E)` consists
-of the antidiagonal vectors `(η, -η)` (`WithLp.mem_orthogonal_diagonal_iff`). The product
-`p × q` of two subspaces with orthogonal projections, the subspace
-`(p.prod q).comap (WithLp.linearEquiv 2 𝕜 (E × F)).toLinearMap`, has an orthogonal projection,
-which projects each component (`WithLp.starProjection_comap_prod`). For a subspace `q` of `F`, the
-vectors `(0, v)` and `(x, v)` with `v ∈ q` form the product subspaces `0 × q` and `E × q`
-(`Submodule.map_inrL2_eq_comap_bot_prod`, `Submodule.comap_sndₗ_eq_comap_top_prod`).
+The orthogonal complement of the diagonal {name}`WithLp.diagonal` $`2` 𝕜 $`E` of
+{forward_lean}`WithLp 2 (E × E)` consists of the antidiagonal vectors $`(\eta, -\eta)`
+({forward}`WithLp.mem_orthogonal_diagonal_iff`). The product $`p \times q` of two subspaces with
+orthogonal projections, the subspace {name}`Submodule.comap` of {name}`Submodule.prod` $`p` $`q`
+(written p.prod q) along {name}`LinearEquiv.toLinearMap` (toLinearMap) of {name}`WithLp.linearEquiv`
+$`2` 𝕜 $`(E \times F)`, has an orthogonal projection, which projects each component
+({forward}`WithLp.starProjection_comap_prod`). For a subspace $`q` of $`F`, the vectors $`(0, v)`
+and $`(x, v)` with $`v \in q` form the product subspaces $`0 \times q` and $`E \times q`
+({forward}`Submodule.map_inrL2_eq_comap_bot_prod`,
+{forward}`Submodule.comap_sndₗ_eq_comap_top_prod`).
 -/
 
 public section
@@ -52,34 +63,37 @@ variable (𝕜 E F : Type*) [RCLike 𝕜]
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
 
-/-- `WithLp.inlL2 𝕜 E F` is an isometry. -/
+/-- {lean}`WithLp.inlL2 𝕜 E F` is an isometry. -/
 theorem isometry_inlL2 : Isometry (inlL2 𝕜 E F) :=
   AddMonoidHomClass.isometry_of_norm _ fun _ => by simp
 
-/-- `WithLp.inrL2 𝕜 E F` is an isometry. -/
+/-- {lean}`WithLp.inrL2 𝕜 E F` is an isometry. -/
 theorem isometry_inrL2 : Isometry (inrL2 𝕜 E F) :=
   AddMonoidHomClass.isometry_of_norm _ fun _ => by simp
 
-/-- On a nontrivial inner product space `E`, `WithLp.inlL2 𝕜 E F` has operator norm `1`. -/
+/-- On a nontrivial inner product space {lean}`E`, {lean}`WithLp.inlL2 𝕜 E F` has operator norm
+$`1`. -/
 @[simp] theorem norm_inlL2 [Nontrivial E] : ‖inlL2 𝕜 E F‖ = 1 :=
   (inlL2 𝕜 E F).homothety_norm fun _ => by simp
 
-/-- On a nontrivial inner product space `F`, `WithLp.inrL2 𝕜 E F` has operator norm `1`. -/
+/-- On a nontrivial inner product space {lean}`F`, {lean}`WithLp.inrL2 𝕜 E F` has operator norm
+$`1`. -/
 @[simp] theorem norm_inrL2 [Nontrivial F] : ‖inrL2 𝕜 E F‖ = 1 :=
   (inrL2 𝕜 E F).homothety_norm fun _ => by simp
 
-/-- The diagonal embedding `x ↦ (x, x)` of `E` into the `L²` direct sum `WithLp 2 (E × E)`. -/
+/-- The diagonal embedding $`x \mapsto (x, x)` of {lean}`E` into the $`L^2` direct sum
+{lean}`WithLp 2 (E × E)`. -/
 def diagL2 : E →L[𝕜] WithLp 2 (E × E) :=
   (WithLp.prodContinuousLinearEquiv 2 𝕜 E E).symm.toContinuousLinearMap.comp
     ((ContinuousLinearMap.id 𝕜 E).prod (ContinuousLinearMap.id 𝕜 E))
 
 @[simp] theorem diagL2_apply (x : E) : diagL2 𝕜 E x = WithLp.toLp 2 (x, x) := by rfl
 
-/-- The diagonal embedding `WithLp.diagL2 𝕜 E`, as a function, is `x ↦ (x, x)`. -/
+/-- The diagonal embedding {lean}`WithLp.diagL2 𝕜 E`, as a function, is $`x \mapsto (x, x)`. -/
 theorem coe_diagL2 : ⇑(diagL2 𝕜 E) = fun x ↦ WithLp.toLp 2 (x, x) := by rfl
 
-/-- The diagonal map `x ↦ (x, x)` into `WithLp 2 (E × E)` is smooth, being the continuous linear
-map `WithLp.diagL2 𝕜 E`. -/
+/-- The diagonal map $`x \mapsto (x, x)` into {lean}`WithLp 2 (E × E)` is smooth, being the
+continuous linear map {lean}`WithLp.diagL2 𝕜 E`. -/
 theorem contDiff_toLp_diag {n : WithTop ℕ∞} : ContDiff 𝕜 n fun x : E ↦ WithLp.toLp 2 (x, x) :=
   coe_diagL2 𝕜 E ▸ (diagL2 𝕜 E).contDiff
 
@@ -99,7 +113,7 @@ variable [CompleteSpace E] [CompleteSpace F]
 @[simp] theorem adjoint_inrL2 : (inrL2 𝕜 E F).adjoint = WithLp.sndL 2 𝕜 E F := by
   rw [← adjoint_sndL, ContinuousLinearMap.adjoint_adjoint]
 
-/-- The adjoint of the diagonal embedding is the sum of the coordinates, `(x, y) ↦ x + y`. -/
+/-- The adjoint of the diagonal embedding is the sum of the coordinates, $`(x, y) \mapsto x + y`. -/
 theorem adjoint_diagL2 : (diagL2 𝕜 E).adjoint = WithLp.fstL 2 𝕜 E E + WithLp.sndL 2 𝕜 E E :=
   ((ContinuousLinearMap.eq_adjoint_iff _ _).mpr fun _ _ => by
     simp [WithLp.prod_inner_apply, inner_add_left]).symm
@@ -108,17 +122,18 @@ theorem adjoint_diagL2 : (diagL2 𝕜 E).adjoint = WithLp.fstL 2 𝕜 E E + With
     (diagL2 𝕜 E).adjoint z = z.fst + z.snd := by
   simp [adjoint_diagL2]
 
-/-- The transpose of the derivative of the diagonal map `x ↦ (x, x)` is `(x, y) ↦ x + y`. -/
+/-- The transpose of the derivative of the diagonal map $`x \mapsto (x, x)` is
+$`(x, y) \mapsto x + y`. -/
 theorem adjoint_fderiv_toLp_diag_apply (x : E) (z : WithLp 2 (E × E)) :
     (fderiv 𝕜 (fun x : E ↦ WithLp.toLp 2 (x, x)) x).adjoint z = z.fst + z.snd := by
   rw [← coe_diagL2 𝕜 E, (diagL2 𝕜 E).fderiv, adjoint_diagL2_apply]
 
 end Adjoint
 
-/-! ### The diagonal -/
+/-! ## The diagonal -/
 
 variable {𝕜 E} in
-/-- The vectors orthogonal to the diagonal of `WithLp 2 (E × E)` are the `(η, -η)`. -/
+/-- The vectors orthogonal to the diagonal of {lean}`WithLp 2 (E × E)` are the $`(\eta, -\eta)`. -/
 @[simp]
 theorem mem_orthogonal_diagonal_iff {ζ : WithLp 2 (E × E)} :
     ζ ∈ (diagonal 2 𝕜 E)ᗮ ↔ ζ.snd = -ζ.fst := by
@@ -137,8 +152,8 @@ section ProdSubmodule
 
 variable {𝕜 E F}
 
-/-- The subspace of vectors `(0, v)`, `v ∈ q`, of `WithLp 2 (E × F)` is the product subspace
-`0 × q`. -/
+/-- The subspace of vectors $`(0, v)`, $`v \in q`, of {lean}`WithLp 2 (E × F)` is the product
+subspace $`0 \times q`. -/
 theorem _root_.Submodule.map_inrL2_eq_comap_bot_prod (q : Submodule 𝕜 F) :
     q.map (inrL2 𝕜 E F).toLinearMap =
       ((⊥ : Submodule 𝕜 E).prod q).comap (WithLp.linearEquiv 2 𝕜 (E × F)).toLinearMap := by
@@ -151,8 +166,8 @@ theorem _root_.Submodule.map_inrL2_eq_comap_bot_prod (q : Submodule 𝕜 F) :
   · rintro ⟨hx, hv⟩
     exact ⟨x.snd, hv, WithLp.ofLp_injective 2 (Prod.ext hx.symm rfl)⟩
 
-/-- The subspace of vectors `(x, v)`, `v ∈ q`, of `WithLp 2 (E × F)` is the product subspace
-`E × q`. -/
+/-- The subspace of vectors $`(x, v)`, $`v \in q`, of {lean}`WithLp 2 (E × F)` is the product
+subspace $`E \times q`. -/
 theorem _root_.Submodule.comap_sndₗ_eq_comap_top_prod (q : Submodule 𝕜 F) :
     q.comap (WithLp.sndₗ 2 𝕜 E F) =
       ((⊤ : Submodule 𝕜 E).prod q).comap (WithLp.linearEquiv 2 𝕜 (E × F)).toLinearMap := by
@@ -162,8 +177,8 @@ theorem _root_.Submodule.comap_sndₗ_eq_comap_top_prod (q : Submodule 𝕜 F) :
 variable (p : Submodule 𝕜 E) (q : Submodule 𝕜 F) [p.HasOrthogonalProjection]
   [q.HasOrthogonalProjection]
 
-/-- Projecting the two components of `x` gives a vector of `p × q` whose difference with `x` is
-orthogonal to `p × q`. -/
+/-- Projecting the two components of {lean}`x` gives a vector of $`p \times q` whose difference with
+{lean}`x` is orthogonal to $`p \times q`. -/
 private theorem toLp_starProjection_mem_and_sub_mem_orthogonal (x : WithLp 2 (E × F)) :
     toLp 2 (p.starProjection x.fst, q.starProjection x.snd) ∈
         (p.prod q).comap (WithLp.linearEquiv 2 𝕜 (E × F)).toLinearMap ∧
@@ -176,14 +191,14 @@ private theorem toLp_starProjection_mem_and_sub_mem_orthogonal (x : WithLp 2 (E 
     (p.sub_starProjection_mem_orthogonal x.fst w.fst hw.1)
     (q.sub_starProjection_mem_orthogonal x.snd w.snd hw.2)
 
-/-- The product `p × q` of two subspaces with orthogonal projections, as a subspace of
-`WithLp 2 (E × F)`, has an orthogonal projection. -/
+/-- The product $`p \times q` of two subspaces with orthogonal projections, as a subspace of
+{lean}`WithLp 2 (E × F)`, has an orthogonal projection. -/
 instance : ((p.prod q).comap (WithLp.linearEquiv 2 𝕜 (E × F)).toLinearMap).HasOrthogonalProjection
     where
   exists_orthogonal x := ⟨_, toLp_starProjection_mem_and_sub_mem_orthogonal p q x⟩
 
-/-- The orthogonal projection onto the product subspace `p × q` of `WithLp 2 (E × F)` projects
-each component: `P_{p × q} (x, y) = (P_p x, P_q y)`. -/
+/-- The orthogonal projection onto the product subspace $`p \times q` of {lean}`WithLp 2 (E × F)`
+projects each component: $`P_{p \times q} (x, y) = (P_p x, P_q y)`. -/
 theorem starProjection_comap_prod (x : WithLp 2 (E × F)) :
     ((p.prod q).comap (WithLp.linearEquiv 2 𝕜 (E × F)).toLinearMap).starProjection x =
       toLp 2 (p.starProjection x.fst, q.starProjection x.snd) :=
@@ -199,8 +214,8 @@ section Block
 
 variable {𝕜 E F}
 
-/-- The operator on `WithLp 2 (E × F)` with the block matrix `[[a, b], [c, d]]`, that is
-`(x, y) ↦ (a x + b y, c x + d y)`. -/
+/-- The operator on {lean}`WithLp 2 (E × F)` with the block matrix $`[[a, b], [c, d]]`, that is
+$`(x, y) \mapsto (a x + b y, c x + d y)`. -/
 def blockL2 (a : E →L[𝕜] E) (b : F →L[𝕜] E) (c : E →L[𝕜] F) (d : F →L[𝕜] F) :
     WithLp 2 (E × F) →L[𝕜] WithLp 2 (E × F) :=
   inlL2 𝕜 E F ∘L (a ∘L WithLp.fstL 2 𝕜 E F + b ∘L WithLp.sndL 2 𝕜 E F) +
@@ -223,31 +238,31 @@ theorem blockL2_inj {a a' : E →L[𝕜] E} {b b' : F →L[𝕜] E} {c c' : E �
   · simpa using congr(($h (WithLp.toLp 2 (x, 0))).snd)
   · simpa using congr(($h (WithLp.toLp 2 (0, x))).snd)
 
-/-- The upper left block of `blockL2 a b c d` is `a`. -/
+/-- The upper left block of {lean}`blockL2 a b c d` is {lean}`a`. -/
 @[simp]
 theorem fstL_comp_blockL2_comp_inlL2 (a : E →L[𝕜] E) (b : F →L[𝕜] E) (c : E →L[𝕜] F)
     (d : F →L[𝕜] F) : WithLp.fstL 2 𝕜 E F ∘L blockL2 a b c d ∘L inlL2 𝕜 E F = a :=
   ContinuousLinearMap.ext fun _ => by simp
 
-/-- The upper right block of `blockL2 a b c d` is `b`. -/
+/-- The upper right block of {lean}`blockL2 a b c d` is {lean}`b`. -/
 @[simp]
 theorem fstL_comp_blockL2_comp_inrL2 (a : E →L[𝕜] E) (b : F →L[𝕜] E) (c : E →L[𝕜] F)
     (d : F →L[𝕜] F) : WithLp.fstL 2 𝕜 E F ∘L blockL2 a b c d ∘L inrL2 𝕜 E F = b :=
   ContinuousLinearMap.ext fun _ => by simp
 
-/-- The lower left block of `blockL2 a b c d` is `c`. -/
+/-- The lower left block of {lean}`blockL2 a b c d` is {lean}`c`. -/
 @[simp]
 theorem sndL_comp_blockL2_comp_inlL2 (a : E →L[𝕜] E) (b : F →L[𝕜] E) (c : E →L[𝕜] F)
     (d : F →L[𝕜] F) : WithLp.sndL 2 𝕜 E F ∘L blockL2 a b c d ∘L inlL2 𝕜 E F = c :=
   ContinuousLinearMap.ext fun _ => by simp
 
-/-- The lower right block of `blockL2 a b c d` is `d`. -/
+/-- The lower right block of {lean}`blockL2 a b c d` is {lean}`d`. -/
 @[simp]
 theorem sndL_comp_blockL2_comp_inrL2 (a : E →L[𝕜] E) (b : F →L[𝕜] E) (c : E →L[𝕜] F)
     (d : F →L[𝕜] F) : WithLp.sndL 2 𝕜 E F ∘L blockL2 a b c d ∘L inrL2 𝕜 E F = d :=
   ContinuousLinearMap.ext fun _ => by simp
 
-/-- Every operator on `WithLp 2 (E × F)` is the block operator of its four blocks. -/
+/-- Every operator on {lean}`WithLp 2 (E × F)` is the block operator of its four blocks. -/
 theorem blockL2_eta (T : WithLp 2 (E × F) →L[𝕜] WithLp 2 (E × F)) :
     blockL2 (WithLp.fstL 2 𝕜 E F ∘L T ∘L inlL2 𝕜 E F) (WithLp.fstL 2 𝕜 E F ∘L T ∘L inrL2 𝕜 E F)
       (WithLp.sndL 2 𝕜 E F ∘L T ∘L inlL2 𝕜 E F) (WithLp.sndL 2 𝕜 E F ∘L T ∘L inrL2 𝕜 E F) = T := by
@@ -263,7 +278,7 @@ theorem blockL2_zero_zero (a : E →L[𝕜] E) (d : F →L[𝕜] F) :
     blockL2 a 0 0 d = a.withLpProdMap 2 d :=
   ContinuousLinearMap.ext fun _ => by simp
 
-/-- Block operators multiply as `2 × 2` matrices. -/
+/-- Block operators multiply as $`2 \times 2` matrices. -/
 theorem blockL2_mul_blockL2 (a a' : E →L[𝕜] E) (b b' : F →L[𝕜] E) (c c' : E →L[𝕜] F)
     (d d' : F →L[𝕜] F) :
     blockL2 a b c d * blockL2 a' b' c' d' =
@@ -330,20 +345,20 @@ section VerticalUnit
 
 variable {V : Type*} [NormedAddCommGroup V]
 
-/-- The vertical unit vector `(0, 1)` of `WithLp 2 (V × ℝ)` has norm `1`. -/
+/-- The vertical unit vector $`(0, 1)` of {lean}`WithLp 2 (V × ℝ)` has norm $`1`. -/
 theorem norm_toLp_zero_one : ‖(WithLp.toLp 2 ((0 : V), (1 : ℝ)) : WithLp 2 (V × ℝ))‖ = 1 := by
   simp
 
 variable [InnerProductSpace ℝ V]
 
-/-- Pairing with the vertical unit vector `(0, 1)` of `WithLp 2 (V × ℝ)` reads off the last
+/-- Pairing with the vertical unit vector $`(0, 1)` of {lean}`WithLp 2 (V × ℝ)` reads off the last
 coordinate. -/
 theorem inner_toLp_zero_one_right (p : WithLp 2 (V × ℝ)) :
     inner ℝ p (WithLp.toLp 2 ((0 : V), (1 : ℝ))) = p.snd := by
   simp
 
-/-- Pairing the vertical unit vector `(0, 1)` of `WithLp 2 (V × ℝ)` with a vector reads off its
-last coordinate. -/
+/-- Pairing the vertical unit vector $`(0, 1)` of {lean}`WithLp 2 (V × ℝ)` with a vector reads off
+its last coordinate. -/
 theorem inner_toLp_zero_one_left (p : WithLp 2 (V × ℝ)) :
     inner ℝ (WithLp.toLp 2 ((0 : V), (1 : ℝ))) p = p.snd := by
   simp

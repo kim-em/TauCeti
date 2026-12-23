@@ -10,53 +10,58 @@ public import TauCeti.Analysis.InnerProductSpace.Frame.Basic
 public import TauCeti.Analysis.InnerProductSpace.PointSpectrum
 import TauCeti.Analysis.InnerProductSpace.Dual
 import TauCeti.Analysis.InnerProductSpace.Symmetric.Signature
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of inertia of a symmetric form and the spectrum of its Riesz operator
 
-On a finite-dimensional real inner product space, a symmetric bilinear form `B` is represented by
-the self-adjoint Riesz operator `continuousLinearMapOfBilin B`, with `⟪B♯ v, w⟫ = B v w`. In an
-orthonormal eigenbasis of that operator the form is diagonal, with the eigenvalues as weights, so
-by Sylvester's law of inertia (`LinearMap.IsSymmetric.sigNeg_eq_finrank_pointSpectralSubspace`)
-its negative index of inertia `sigNeg` is the number of negative eigenvalues counted with
-multiplicity: the dimension of the negative point-spectral subspace of the Riesz operator
-(`InnerProductSpace.finrank_pointSpectralSubspace_Iio_continuousLinearMapOfBilin`). Likewise its
-positive index of inertia `sigPos` is the dimension of the positive point-spectral subspace
-(`InnerProductSpace.finrank_pointSpectralSubspace_Ioi_continuousLinearMapOfBilin`). Negating the
-form exchanges the two spectral subspaces
-(`InnerProductSpace.pointSpectralSubspace_Iio_continuousLinearMapOfBilin_neg`).
+On a finite-dimensional real inner product space, a symmetric bilinear form $`B` is represented by
+the self-adjoint Riesz operator $`\operatorname{continuousLinearMapOfBilin}(B)`, with
+$`\langle B^\sharp v, w\rangle = B(v, w)`. In an orthonormal eigenbasis of that operator the form is
+diagonal, with the eigenvalues as weights, so by Sylvester's law of inertia
+({name}`LinearMap.IsSymmetric.sigNeg_eq_finrank_pointSpectralSubspace`) its negative index of
+inertia {name}`sigNeg` is the number of negative eigenvalues counted with multiplicity: the
+dimension of the negative point-spectral subspace of the Riesz operator
+({forward}`InnerProductSpace.finrank_pointSpectralSubspace_Iio_continuousLinearMapOfBilin`).
+Likewise its positive index of inertia {name}`sigPos` is the dimension of the positive
+point-spectral subspace
+({forward}`InnerProductSpace.finrank_pointSpectralSubspace_Ioi_continuousLinearMapOfBilin`).
+Negating the form exchanges the two spectral subspaces
+({forward}`InnerProductSpace.pointSpectralSubspace_Iio_continuousLinearMapOfBilin_neg`).
 
-The spectral subspaces depend on the inner product, but they are natural for isometries: pulling
-the form back along a linear isometry equivalence pulls them back
-(`InnerProductSpace.pointSpectralSubspace_continuousLinearMapOfBilin_bilinearComp`), so in the
-coordinates of an orthonormal basis they are the spectral subspaces of the form in coordinates
-(`InnerProductSpace.pointSpectralSubspace_continuousLinearMapOfBilin_eq_map_synthesisMap`).
+The spectral subspaces depend on the inner product, but they are natural for isometries: pulling the
+form back along a linear isometry equivalence pulls them back
+({forward}`InnerProductSpace.pointSpectralSubspace_continuousLinearMapOfBilin_bilinearComp`), so in
+the coordinates of an orthonormal basis they are the spectral subspaces of the form in coordinates
+({forward}`InnerProductSpace.pointSpectralSubspace_continuousLinearMapOfBilin_eq_map_synthesisMap`).
 
 Their dimensions do not depend on the inner product. This identifies, for
 instance, the ranks of the negative and positive spectral subbundles of a field of symmetric forms
 with the index and coindex of the form.
 
-For the Riesz operator `B♯` of a real bilinear form `B`, the form `B` itself is negative definite
-on the negative spectral subspace of `B♯` and positive definite on the positive one. Together with
-the smooth dependence of the spectral projections on an invertible self-adjoint operator
-(`TauCeti.Analysis.InnerProductSpace.Spectral.Projection`), this splits a smooth family of
-nondegenerate symmetric bilinear forms into smooth families of negative and positive definite
-subspaces of the dimensions prescribed by Sylvester's law of inertia.
+For the Riesz operator $`B^\sharp` of a real bilinear form $`B`, the form $`B` itself is negative
+definite on the negative spectral subspace of $`B^\sharp` and positive definite on the positive one.
+Together with the smooth dependence of the spectral projections on an invertible self-adjoint
+operator ({module -checked}`TauCeti.Analysis.InnerProductSpace.Spectral.Projection`), this splits a
+smooth family of nondegenerate symmetric bilinear forms into smooth families of negative and
+positive definite subspaces of the dimensions prescribed by Sylvester's law of inertia.
 
 ## Main results
 
-* `InnerProductSpace.finrank_pointSpectralSubspace_Iio_continuousLinearMapOfBilin`,
-  `InnerProductSpace.finrank_pointSpectralSubspace_Ioi_continuousLinearMapOfBilin`: the negative
-  and positive indices of inertia of a symmetric form are the dimensions of the negative and
-  positive spectral subspaces of its Riesz operator.
-* `InnerProductSpace.pointSpectralSubspace_Iio_continuousLinearMapOfBilin_neg`: negating the form
-  exchanges the negative and positive spectral subspaces.
-* `InnerProductSpace.pointSpectralSubspace_continuousLinearMapOfBilin_bilinearComp`,
-  `InnerProductSpace.pointSpectralSubspace_continuousLinearMapOfBilin_eq_map_synthesisMap`: the
-  spectral subspaces are natural for linear isometry equivalences, in particular for the
+* {forward}`InnerProductSpace.finrank_pointSpectralSubspace_Iio_continuousLinearMapOfBilin`,
+  {forward}`InnerProductSpace.finrank_pointSpectralSubspace_Ioi_continuousLinearMapOfBilin`: the
+  negative and positive indices of inertia of a symmetric form are the dimensions of the negative
+  and positive spectral subspaces of its Riesz operator.
+* {forward}`InnerProductSpace.pointSpectralSubspace_Iio_continuousLinearMapOfBilin_neg`: negating
+  the form exchanges the negative and positive spectral subspaces.
+* {forward}`InnerProductSpace.pointSpectralSubspace_continuousLinearMapOfBilin_bilinearComp`,
+  {forward}`InnerProductSpace.pointSpectralSubspace_continuousLinearMapOfBilin_eq_map_synthesisMap`:
+  the spectral subspaces are natural for linear isometry equivalences, in particular for the
   coordinates of an orthonormal basis.
-* `InnerProductSpace.apply_self_neg_of_mem_pointSpectralSubspace_Iio_continuousLinearMapOfBilin`,
-  `InnerProductSpace.apply_self_pos_of_mem_pointSpectralSubspace_Ioi_continuousLinearMapOfBilin`:
+* {forward}`InnerProductSpace.apply_self_neg_of_mem_pointSpectralSubspace_Iio_continuousLinearMapOfBilin`,
+  {forward}`InnerProductSpace.apply_self_pos_of_mem_pointSpectralSubspace_Ioi_continuousLinearMapOfBilin`:
   a real bilinear form with a self-adjoint Riesz operator is negative definite on the negative
   spectral subspace of that operator and positive definite on the positive one.
 
@@ -84,8 +89,8 @@ theorem pointSpectralSubspace_Iio_continuousLinearMapOfBilin_neg [CompleteSpace 
   rw [continuousLinearMapOfBilin_neg, ContinuousLinearMap.toLinearMap_neg,
     Module.End.pointSpectralSubspace_neg, neg_Iio, neg_zero]
 
-/-- Pulling a real bilinear form back along a linear isometry equivalence `e` pulls the
-point-spectral subspaces of its Riesz operator back along `e`. -/
+/-- Pulling a real bilinear form back along a linear isometry equivalence {lean}`e` pulls the
+point-spectral subspaces of its Riesz operator back along {lean}`e`. -/
 theorem pointSpectralSubspace_continuousLinearMapOfBilin_bilinearComp [CompleteSpace W]
     {W' : Type*} [NormedAddCommGroup W'] [InnerProductSpace ℝ W'] [CompleteSpace W']
     (e : W' ≃ₗᵢ[ℝ] W) (B : W →L[ℝ] W →L[ℝ] ℝ) (Ω : Set ℝ) :
@@ -128,7 +133,7 @@ theorem pointSpectralSubspace_continuousLinearMapOfBilin_eq_map_synthesisMap [Co
 
 variable [FiniteDimensional ℝ W]
 
-/-- **Sylvester's law of inertia, spectrally.** The negative index of inertia of a symmetric real
+/-- *Sylvester's law of inertia, spectrally.* The negative index of inertia of a symmetric real
 bilinear form on a finite-dimensional inner product space is the dimension of the negative
 spectral subspace of its Riesz operator. -/
 theorem finrank_pointSpectralSubspace_Iio_continuousLinearMapOfBilin
@@ -140,7 +145,7 @@ theorem finrank_pointSpectralSubspace_Iio_continuousLinearMapOfBilin
     |>.sigNeg_eq_finrank_pointSpectralSubspace
       (fun v ↦ by simp [continuousLinearMapOfBilin_apply]) |>.symm
 
-/-- **Sylvester's law of inertia, spectrally, positive part.** The positive index of inertia of a
+/-- *Sylvester's law of inertia, spectrally, positive part.* The positive index of inertia of a
 symmetric real bilinear form on a finite-dimensional inner product space is the dimension of the
 positive spectral subspace of its Riesz operator. -/
 theorem finrank_pointSpectralSubspace_Ioi_continuousLinearMapOfBilin

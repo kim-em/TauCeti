@@ -8,35 +8,47 @@ module
 public import TauCeti.Analysis.InnerProductSpace.RelativeEigenvalues.Vector
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Basic
 import TauCeti.LinearAlgebra.Dimension.CardEqFinrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sorted eigenvalue vector of a form relative to another
 
-For forms `h a : E → E → 𝕜`, `TauCeti.relEigenvalueVector h a` is the decreasingly sorted eigenvalue
-vector of `a` relative to `h`: the antitone `μ` with `TauCeti.IsRelEigenvalueVector h a μ`. For a
-positive definite Hermitian `h` and a Hermitian `a` on a finite-dimensional space it exists
-(`TauCeti.exists_isRelEigenvalueVector`) and is unique
-(`TauCeti.IsRelEigenvalueVector.eq_of_antitone`); otherwise the definition returns `0`. Unlike
-`LinearMap.IsSymm.relEigenvalues`, which is relative to a fixed inner product, the reference form
-`h` is an argument, so that it may vary, as a Hermitian metric does from point to point.
+For forms $`h a : E \to E \to \mathbb{k}`, {forward}`TauCeti.relEigenvalueVector` applied to $`h`
+and $`a` is the decreasingly sorted eigenvalue vector of $`a` relative to $`h`: the antitone $`\mu`
+such that {name}`TauCeti.IsRelEigenvalueVector` holds of $`h`, $`a` and $`\mu`. For a positive
+definite Hermitian $`h` and a Hermitian $`a` on a finite-dimensional space it exists
+({name}`TauCeti.exists_isRelEigenvalueVector`) and is unique
+({name}`TauCeti.IsRelEigenvalueVector.eq_of_antitone`); otherwise the definition returns $`0`.
+Unlike {name}`LinearMap.IsSymm.relEigenvalues`, which is relative to a fixed inner product, the
+reference form $`h` is an argument, so that it may vary, as a Hermitian metric does from point to
+point.
 
 ## Main definitions
 
-* `TauCeti.relEigenvalueVector h a`: the sorted eigenvalue vector `λ_h[a]`.
+* {forward}`TauCeti.relEigenvalueVector` applied to $`h` and $`a`: the sorted eigenvalue vector
+  $`\lambda_h[a]`.
 
 ## Main results
 
-* `TauCeti.IsRelEigenvalueVector.relEigenvalueVector_eq`: an antitone eigenvalue vector is
-  `λ_h[a]`.
-* `TauCeti.isRelEigenvalueVector_relEigenvalueVector`: `λ_h[a]` is an eigenvalue vector.
-* `TauCeti.relEigenvalueVector_mono`: quadratic-form order implies componentwise spectral order.
-* `TauCeti.relEigenvalueVector_self`, `TauCeti.relEigenvalueVector_zero`,
-  `TauCeti.relEigenvalueVector_smul_right`, `TauCeti.relEigenvalueVector_add_smul_self`,
-  `TauCeti.relEigenvalueVector_smul_left`: `λ_h[h] = e`, `λ_h[0] = 0`, `λ_h[s·a] = s·λ_h[a]` for
-  `s ≥ 0`, `λ_h[a + t·h] = λ_h[a] + t·e` and `λ_{s·h}[a] = s⁻¹·λ_h[a]` for `s > 0`; the scaling
-  laws need no hypothesis on `h` and `a` beyond sesquilinearity, and `λ_h[0] = 0` none.
-* `TauCeti.sum_relEigenvalueVector_eq_sum_re_apply`: `Σ λ_i = Σ_j Re a(b_j, b_j)` for any
-  `h`-orthonormal family `b`, the trace of `a` relative to `h`.
+* {forward}`TauCeti.IsRelEigenvalueVector.relEigenvalueVector_eq`: an antitone eigenvalue vector is
+  $`\lambda_h[a]`.
+* {forward}`TauCeti.isRelEigenvalueVector_relEigenvalueVector`: $`\lambda_h[a]` is an eigenvalue
+  vector.
+* {forward}`TauCeti.relEigenvalueVector_mono`: quadratic-form order implies componentwise spectral
+  order.
+* {forward}`TauCeti.relEigenvalueVector_self`, {forward}`TauCeti.relEigenvalueVector_zero`,
+  {forward}`TauCeti.relEigenvalueVector_smul_right`,
+  {forward}`TauCeti.relEigenvalueVector_add_smul_self`,
+  {forward}`TauCeti.relEigenvalueVector_smul_left`: $`\lambda_h[h] = e`, $`\lambda_h[0] = 0`,
+  $`\lambda_h[s \cdot a] = s \cdot \lambda_h[a]` for $`s \ge 0`,
+  $`\lambda_h[a + t \cdot h] = \lambda_h[a] + t \cdot e` and
+  $`\lambda_{s \cdot h}[a] = s^{-1} \cdot \lambda_h[a]` for $`s > 0`; the scaling laws need no
+  hypothesis on $`h` and $`a` beyond sesquilinearity, and $`\lambda_h[0] = 0` none.
+* {forward}`TauCeti.sum_relEigenvalueVector_eq_sum_re_apply`:
+  $`\sum \lambda_i = \sum_j \operatorname{Re} a(b_j, b_j)` for any $`h`-orthonormal family $`b`, the
+  trace of $`a` relative to $`h`.
 -/
 
 public section
@@ -50,14 +62,15 @@ namespace TauCeti
 variable {𝕜 E : Type*} [RCLike 𝕜] [AddCommGroup E] [Module 𝕜 E]
 
 open Classical in
-/-- The **sorted eigenvalue vector** `λ_h[a]` of a form `a` relative to a form `h`: the antitone
-`μ` with `IsRelEigenvalueVector h a μ`, which exists and is unique when `h` is positive definite
-Hermitian, `a` is Hermitian and `E` is finite-dimensional. It is `0` when there is none. -/
+/-- The *sorted eigenvalue vector* $`\lambda_h[a]` of a form {lean}`a` relative to a form {lean}`h`:
+the antitone $`\mu` with {lean}`IsRelEigenvalueVector h a` holding at μ, which exists and is unique
+when {lean}`h` is positive definite Hermitian, {lean}`a` is Hermitian and {lean}`E` is
+finite-dimensional. It is $`0` when there is none. -/
 def relEigenvalueVector (h a : E → E → 𝕜) : Fin (finrank 𝕜 E) → ℝ :=
   if hμ : ∃ μ, Antitone μ ∧ IsRelEigenvalueVector h a μ then hμ.choose else 0
 
 open Classical in
-/-- Unfolding lemma for `relEigenvalueVector`. -/
+/-- Unfolding lemma for {name}`relEigenvalueVector`. -/
 theorem relEigenvalueVector_def (h a : E → E → 𝕜) :
     relEigenvalueVector h a =
       if hμ : ∃ μ, Antitone μ ∧ IsRelEigenvalueVector h a μ then hμ.choose else 0 :=
@@ -70,14 +83,14 @@ theorem antitone_relEigenvalueVector (h a : E → E → 𝕜) : Antitone (relEig
   · exact hμ.choose_spec.1
   · exact fun _ _ _ ↦ le_rfl
 
-/-- If some antitone eigenvalue vector exists, `λ_h[a]` is one. -/
+/-- If some antitone eigenvalue vector exists, $`\lambda_h[a]` is one. -/
 theorem isRelEigenvalueVector_relEigenvalueVector_of_exists {h a : E → E → 𝕜}
     (hμ : ∃ μ, Antitone μ ∧ IsRelEigenvalueVector h a μ) :
     IsRelEigenvalueVector h a (relEigenvalueVector h a) := by
   simp only [relEigenvalueVector_def, hμ, ↓reduceDIte]
   exact hμ.choose_spec.2
 
-/-- **`λ_h[0] = 0`** for any form `h`. -/
+/-- *$`\lambda_h[0] = 0`* for any form {lean}`h`. -/
 @[simp]
 theorem relEigenvalueVector_zero (h : E → E → 𝕜) : relEigenvalueVector h (fun _ _ ↦ 0) = 0 := by
   rw [relEigenvalueVector_def]
@@ -89,15 +102,15 @@ theorem relEigenvalueVector_zero (h : E → E → 𝕜) : relEigenvalueVector h 
 
 variable {h a : E →ₗ⋆[𝕜] E →ₗ[𝕜] 𝕜}
 
-/-- **The sorted eigenvalue vector is the antitone eigenvalue vector.** -/
+/-- *The sorted eigenvalue vector is the antitone eigenvalue vector.* -/
 theorem IsRelEigenvalueVector.relEigenvalueVector_eq {μ : Fin (finrank 𝕜 E) → ℝ}
     (hμ : IsRelEigenvalueVector (h · ·) (a · ·) μ) (hμa : Antitone μ) :
     relEigenvalueVector (h · ·) (a · ·) = μ :=
   (isRelEigenvalueVector_relEigenvalueVector_of_exists ⟨μ, hμa, hμ⟩).eq_of_antitone
     (antitone_relEigenvalueVector _ _) hμ hμa
 
-/-- For a positive definite Hermitian `h` and a Hermitian `a`, `λ_h[a]` is an eigenvalue vector of
-`a` relative to `h`. -/
+/-- For a positive definite Hermitian {lean}`h` and a Hermitian {lean}`a`, $`\lambda_h[a]` is an
+eigenvalue vector of {lean}`a` relative to {lean}`h`. -/
 theorem isRelEigenvalueVector_relEigenvalueVector (hh : h.IsSymm)
     (hpos : ∀ v, v ≠ 0 → 0 < RCLike.re (h v v)) (ha : a.IsSymm) :
     IsRelEigenvalueVector (h · ·) (a · ·) (relEigenvalueVector (h · ·) (a · ·)) :=
@@ -121,14 +134,14 @@ theorem relEigenvalueVector_mono [FiniteDimensional 𝕜 E] {b : E →ₗ⋆[�
     hEb.relEigenvalueVector_eq (hb.relEigenvalues_antitone rfl)]
   exact ha.relEigenvalues_mono hb rfl hab
 
-/-- **`λ_h[h] = e`** for a positive definite Hermitian form `h`. -/
+/-- *$`\lambda_h[h] = e`* for a positive definite Hermitian form {lean}`h`. -/
 theorem relEigenvalueVector_self (hh : h.IsSymm) (hpos : ∀ v, v ≠ 0 → 0 < RCLike.re (h v v)) :
     relEigenvalueVector (h · ·) (h · ·) = 1 := by
   obtain ⟨μ, hμa, hμ⟩ := exists_isRelEigenvalueVector hh hpos hh
   rw [hμ.relEigenvalueVector_eq hμa, ← isRelEigenvalueVector_self_iff hh hpos]
   exact hμ
 
-/-- **`λ_h[s·a] = s·λ_h[a]`** for `s ≥ 0`. -/
+/-- *$`\lambda_h[s \cdot a] = s \cdot \lambda_h[a]`* for $`s \ge 0`. -/
 theorem relEigenvalueVector_smul_right {s : ℝ} (hs : 0 ≤ s) :
     relEigenvalueVector (h · ·) (((s : 𝕜) • a) · ·) =
       s • relEigenvalueVector (h · ·) (a · ·) := by
@@ -151,7 +164,8 @@ theorem relEigenvalueVector_smul_right {s : ℝ} (hs : 0 ≤ s) :
       simpa only [ha] using hν.smul_right s⁻¹
     simp only [relEigenvalueVector_def, hν, hμ, ↓reduceDIte, smul_zero]
 
-/-- **`λ_h[a + t·h] = λ_h[a] + t·e`** for a positive definite Hermitian `h` and a Hermitian `a`. -/
+/-- *$`\lambda_h[a + t \cdot h] = \lambda_h[a] + t \cdot e`* for a positive definite Hermitian
+{lean}`h` and a Hermitian {lean}`a`. -/
 theorem relEigenvalueVector_add_smul_self (hh : h.IsSymm)
     (hpos : ∀ v, v ≠ 0 → 0 < RCLike.re (h v v)) (ha : a.IsSymm) (t : ℝ) :
     relEigenvalueVector (h · ·) ((a + (t : 𝕜) • h) · ·) =
@@ -162,7 +176,7 @@ theorem relEigenvalueVector_add_smul_self (hh : h.IsSymm)
     (by simpa [RCLike.real_smul_eq_coe_mul] using hμ.add_smul_self t)
     (hμa.add_const t)
 
-/-- **`λ_{s·h}[a] = s⁻¹·λ_h[a]`** for `s > 0`. -/
+/-- *$`\lambda_{s \cdot h}[a] = s^{-1} \cdot \lambda_h[a]`* for $`s > 0`. -/
 theorem relEigenvalueVector_smul_left {s : ℝ} (hs : 0 < s) :
     relEigenvalueVector (((s : 𝕜) • h) · ·) (a · ·) =
       s⁻¹ • relEigenvalueVector (h · ·) (a · ·) := by
@@ -183,9 +197,9 @@ theorem relEigenvalueVector_smul_left {s : ℝ} (hs : 0 < s) :
       simpa only [hh, inv_inv] using hν.smul_left (inv_pos.2 hs)
     simp only [relEigenvalueVector_def, hν, hμ, ↓reduceDIte, smul_zero]
 
-/-- **The sum of the relative eigenvalues is the relative trace.** For a positive definite
-Hermitian `h`, a Hermitian `a` and any family `b` that is orthonormal for `h`, `Σ_i λ_i[a]` is
-`Σ_j Re a(b_j, b_j)`. -/
+/-- *The sum of the relative eigenvalues is the relative trace.* For a positive definite Hermitian
+{lean}`h`, a Hermitian {lean}`a` and any family {lean}`b` that is orthonormal for {lean}`h`,
+$`\sum_i \lambda_i[a]` is $`\Sigma_j \operatorname{Re} a(b_j, b_j)`. -/
 theorem sum_relEigenvalueVector_eq_sum_re_apply (hh : h.IsSymm)
     (hpos : ∀ v, v ≠ 0 → 0 < RCLike.re (h v v)) (ha : a.IsSymm) (b : Fin (finrank 𝕜 E) → E)
     (hb : ∀ i j, h (b i) (b j) = if i = j then 1 else 0) :

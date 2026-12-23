@@ -8,6 +8,9 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Positive.FunctionalCalculus
 public import TauCeti.Analysis.InnerProductSpace.Positive.MetricChange.Composition
 public import TauCeti.Analysis.Calculus.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth dependence of metric-change transports
@@ -17,14 +20,15 @@ square-root inverse, depend smoothly on that form in finite dimension. Consequen
 family of positive metrics gives a smooth family of transports. The same holds for transport
 between two varying metrics, including noncommuting ones.
 
-These results apply in fixed local bundle coordinates. They concern the existing native
-operators `ContinuousLinearMap.metricChangeTransport` and `metricChangeBetween`; they do not
-choose eigenbases or install a new inner product. Smoothness is within the positive cone,
-so a parameterized statement retains positivity throughout the parameter set.
+These results apply in fixed local bundle coordinates. They concern the existing native operators
+{name}`ContinuousLinearMap.metricChangeTransport` and
+{forward (full := ContDiffOn.metricChangeBetween)}`metricChangeBetween`; they do not choose
+eigenbases or install a new inner product. Smoothness is within the positive cone, so a
+parameterized statement retains positivity throughout the parameter set.
 
 The construction uses the inverse-square-root metric transport and its composition comparison,
 and the exponential/logarithm proof of smooth matrix powers. See R. Bhatia,
-*Positive Definite Matrices*, Chapter 1, for positive square roots and congruences of metrics.
+_Positive Definite Matrices_, Chapter 1, for positive square roots and congruences of metrics.
 -/
 
 public section

@@ -21236,3 +21236,384 @@ TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Bessel/PlaceData.lean: {'math': 9
 TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Bessel/SchurBound.lean: {'math': 62, 'todo': 36, 'forward': 12, 'link': 2, 'lean': 21, 'name': 2} tables=0 remaining=21 todo=36 long=0
 TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Bessel/StandardPosition.lean: {'math': 66, 'name': 11, 'todo': 15, 'forward': 4, 'link': 2, 'forward_lean': 1, 'lean': 6} tables=0 remaining=11 todo=15 long=0
 TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Bessel/TopFloor/Cartan.lean: {'math': 99, 'todo': 26, 'forward': 11, 'link': 1, 'forward_lean': 1, 'lean': 8} tables=0 remaining=9 todo=26 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Bessel/Tube.lean: {'math': 56, 'todo': 19, 'forward': 3, 'name': 3, 'link': 2, 'lean': 7} tables=0 remaining=6 todo=19 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Bessel/System.lean: {'math': 82, 'todo': 47, 'forward': 19, 'name': 17, 'lean': 11, 'forward_lean': 5} tables=0 remaining=16 todo=47 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Bessel/Unipotent/FrameCoordinates.lean: {'math': 3, 'forward_lean': 1, 'todo': 2} tables=0 remaining=1 todo=2 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Bessel/Unipotent/DualColumnGaussian.lean: {'todo': 34, 'forward_lean': 1, 'math': 17, 'forward': 8, 'lean': 9, 'name': 2} tables=0 remaining=26 todo=34 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Bessel/TopFloor/Hyperboloid.lean: {'math': 85, 'forward': 27, 'todo': 58, 'name': 25, 'link': 1, 'lean': 27} tables=0 remaining=26 todo=58 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Bessel/Unipotent/HeisenbergConvolution.lean: {'math': 13, 'todo': 6, 'lean': 2} tables=0 remaining=5 todo=6 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Bessel/Unipotent/FreeEntries.lean: {'math': 110, 'todo': 23, 'forward': 22, 'forward_lean': 2, 'name': 5, 'link': 3, 'lean': 37} tables=0 remaining=13 todo=23 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Bessel/Unipotent/Volume.lean: {'math': 56, 'todo': 7, 'name': 5, 'forward_lean': 3, 'forward': 9, 'module': 1, 'link': 3, 'lean': 11} tables=0 remaining=3 todo=7 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Biholomorphism.lean: {'todo': 6, 'math': 45, 'forward_lean': 2, 'forward': 7, 'name': 6, 'lean': 5} tables=0 remaining=6 todo=6 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Bessel/Unipotent/Haar.lean: {'math': 118, 'todo': 24, 'name': 10, 'forward': 8, 'link': 4, 'lean': 3} tables=0 remaining=9 todo=24 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/BlockBounds.lean: {'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/CoefficientSlice.lean: {'lean': 4, 'math': 7} tables=0 remaining=1 todo=0 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/CosetNorm.lean: {'todo': 2, 'math': 1, 'lean': 1} tables=0 remaining=2 todo=2 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Counting.lean: {'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/CompactPart.lean: {'math': 16, 'todo': 14, 'name': 3, 'forward': 2, 'link': 1, 'lean': 1} tables=0 remaining=6 todo=14 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Frame/Stabilizer.lean: {'math': 1} tables=0 remaining=1 todo=0 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Graded.lean: {'math': 17, 'forward': 2, 'todo': 1, 'link': 2, 'name': 1, 'lean': 2} tables=0 remaining=0 todo=1 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Frame/Gram.lean: {'math': 56, 'name': 4, 'todo': 14, 'forward': 5, 'module': 1, 'link': 2, 'lean': 12} tables=0 remaining=5 todo=14 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Dilation.lean: {'math': 61, 'name': 9, 'todo': 11, 'forward': 2, 'lean': 7} tables=0 remaining=6 todo=11 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Cayley.lean: {'math': 109, 'todo': 28, 'forward': 27, 'name': 9, 'lean': 38} tables=0 remaining=5 todo=28 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Gram/Section.lean: {'math': 42, 'todo': 13, 'forward': 5, 'module-unchecked': 1, 'lean': 21} tables=0 remaining=5 todo=13 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Gram/Fiber.lean: {'lean': 67, 'math': 53, 'todo': 14} tables=0 remaining=12 todo=14 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Haar/Basic.lean: {'math': 67, 'todo': 25, 'name': 5, 'forward': 14, 'link': 2, 'lean': 36} tables=0 remaining=9 todo=25 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Haar/Chart.lean: {'math': 23, 'todo': 8, 'name': 1, 'forward': 3, 'link': 2, 'lean': 4} tables=0 remaining=1 todo=8 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Gram/Polar.lean: {'math': 83, 'todo': 48, 'forward': 3, 'forward_lean': 2, 'name': 6, 'module': 1, 'lean': 9} tables=0 remaining=24 todo=48 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Haar/Polar.lean: {'math': 51, 'todo': 25, 'forward': 8, 'name': 7, 'lean': 11} tables=0 remaining=12 todo=25 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Haar/TotalMass.lean: {'math': 23, 'name': 5, 'todo': 7, 'forward_lean': 1, 'forward': 3, 'lean': 1} tables=0 remaining=1 todo=7 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Haar/Transport.lean: {'math': 33, 'todo': 10, 'name': 7, 'forward': 8, 'lean': 6} tables=0 remaining=3 todo=10 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Haar/SphereFibres.lean: {'math': 44, 'todo': 30, 'forward': 8, 'lean': 18, 'name': 2} tables=0 remaining=21 todo=30 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Heisenberg.lean: {'math': 1, 'forward_lean': 1, 'todo': 1, 'name': 2, 'forward': 1, 'lean': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Isometry.lean: {'math': 10, 'forward_lean': 1, 'name': 5, 'todo': 3, 'forward': 1} tables=0 remaining=3 todo=3 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/HomogeneousBall.lean: {'math': 43, 'name': 1, 'todo': 14, 'forward_lean': 2, 'forward': 7, 'lean': 1} tables=0 remaining=2 todo=14 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/KahlerPotential.lean: {'math': 16, 'todo': 8, 'name': 1, 'forward': 2, 'lean': 9} tables=0 remaining=0 todo=8 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Laplace/Datum.lean: {'math': 60, 'todo': 19, 'name': 9, 'forward': 9, 'link': 1, 'lean': 23} tables=0 remaining=14 todo=19 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Localization.lean: {'math': 3, 'todo': 2, 'link': 2, 'name': 1, 'lean': 1} tables=0 remaining=1 todo=2 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Laplace/VolumeBound.lean: {'math': 40, 'todo': 14, 'name': 3, 'forward': 1, 'link': 2, 'module': 2, 'lean': 5} tables=0 remaining=7 todo=14 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/LevelDilation.lean: {'math': 42, 'name': 3, 'todo': 3, 'forward': 2, 'lean': 4} tables=0 remaining=2 todo=3 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/MatrixDomain.lean: {'math': 4, 'todo': 1, 'lean': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/MeasurePreserving.lean: {'math': 11, 'todo': 1, 'name': 1, 'forward': 2, 'lean': 3} tables=0 remaining=1 todo=1 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/OrbitalDecay.lean: {'math': 2, 'lean': 4} tables=0 remaining=1 todo=0 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/NoncompactPart.lean: {'todo': 37, 'math': 27, 'name': 4, 'forward': 7, 'link': 1, 'lean': 22} tables=0 remaining=33 todo=37 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/NormBall.lean: {'lean': 42, 'name': 10, 'math': 28, 'todo': 24} tables=0 remaining=18 todo=24 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/PeriodDetection.lean: {'todo': 3, 'lean': 6, 'math': 4} tables=0 remaining=1 todo=3 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/OpenCell.lean: {'math': 79, 'todo': 24, 'forward': 14, 'name': 5, 'link': 2, 'lean': 19} tables=0 remaining=7 todo=24 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/PSL2R.lean: {'todo': 13, 'math': 47, 'forward_lean': 5, 'name': 5, 'forward': 7, 'lean': 9} tables=0 remaining=5 todo=13 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/PoincareSeries.lean: {'math': 16, 'todo': 3, 'link': 2, 'forward_lean': 1, 'lean': 1} tables=0 remaining=2 todo=3 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Polar.lean: {'math': 55, 'forward_lean': 2, 'todo': 7, 'name': 7, 'forward': 10, 'lean': 10} tables=0 remaining=6 todo=7 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/ReducedExponential.lean: {'todo': 12, 'math': 13, 'name': 1, 'link': 1, 'lean': 2} tables=0 remaining=4 todo=12 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/SchwarzPick.lean: {'math': 15, 'forward_lean': 2, 'name': 5, 'todo': 1, 'forward': 1, 'lean': 6} tables=0 remaining=1 todo=1 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Projective.lean: {'todo': 26, 'math': 19, 'name': 4, 'module': 1, 'forward': 4, 'lean': 1} tables=0 remaining=19 todo=26 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/SubmatrixGram.lean: {'math': 16, 'todo': 11, 'forward': 1, 'link': 1, 'lean': 3} tables=0 remaining=8 todo=11 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/StableDepth.lean: {'name': 1, 'math': 39, 'todo': 28, 'module': 1, 'forward': 5, 'lean': 6} tables=0 remaining=18 todo=28 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/TransvectionFactorization/UpperHalfPlane.lean: {'name': 2, 'forward_lean': 2, 'math': 9, 'todo': 10, 'forward': 1, 'lean': 1} tables=0 remaining=9 todo=10 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/StableDepth/RealPlace.lean: {'name': 3, 'math': 60, 'todo': 16, 'forward': 2, 'link': 2, 'lean': 20} tables=0 remaining=1 todo=16 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/TransvectionFactorization/Basic.lean: {'todo': 42, 'math': 38, 'name': 10, 'forward': 4, 'lean': 4} tables=0 remaining=35 todo=42 long=0
+TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Witt.lean: {'math': 21, 'todo': 3, 'forward': 2, 'link': 1, 'lean': 2, 'forward_lean': 3} tables=0 remaining=0 todo=3 long=0
+TauCeti/Analysis/Matrix/InverseSegment.lean: {'math': 4, 'forward': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/InfiniteDeterminant.lean: {'math': 39, 'name': 3, 'forward': 4, 'todo': 2, 'lean': 9} tables=0 remaining=2 todo=2 long=0
+TauCeti/Analysis/Matrix/InversionCondition.lean: {'name': 1, 'math': 7, 'todo': 1, 'forward': 1, 'lean': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Analysis/Matrix/InnerProductSup.lean: {'todo': 10, 'math': 29, 'forward_lean': 2, 'forward': 12, 'lean': 9} tables=0 remaining=5 todo=10 long=0
+TauCeti/Analysis/Matrix/IterativeMethods/CoarseGridBound.lean: {'math': 6, 'forward': 1, 'todo': 2, 'name': 1, 'lean': 1} tables=0 remaining=0 todo=2 long=0
+TauCeti/Analysis/Matrix/IterativeMethods/Chebyshev.lean: {'todo': 3, 'forward': 3, 'math': 14, 'lean': 5, 'name': 1} tables=0 remaining=3 todo=3 long=0
+TauCeti/Analysis/Matrix/IsotropicSparsification.lean: {'math': 35, 'todo': 6, 'forward': 2, 'name': 1, 'lean': 1} tables=0 remaining=2 todo=6 long=0
+TauCeti/Analysis/Matrix/IterativeMethods/Galerkin.lean: {'math': 3, 'todo': 2, 'forward': 8} tables=0 remaining=0 todo=2 long=0
+TauCeti/Analysis/Matrix/IterativeMethods/FullMultigrid.lean: {'forward_lean': 2, 'math': 46, 'todo': 16, 'forward': 4, 'link': 1, 'lean': 7} tables=0 remaining=7 todo=16 long=0
+TauCeti/Analysis/Matrix/IterativeMethods/ConjugateGradient.lean: {'math': 74, 'todo': 5, 'forward': 7, 'lean': 31, 'name': 1} tables=0 remaining=4 todo=5 long=0
+TauCeti/Analysis/Matrix/IterativeMethods/HouseholderJohn.lean: {'math': 28, 'todo': 7, 'forward': 4, 'name': 3, 'module-unchecked': 1, 'lean': 7} tables=0 remaining=1 todo=7 long=0
+TauCeti/Analysis/Matrix/IterativeMethods/Multigrid.lean: {'math': 45, 'forward_lean': 1, 'todo': 10, 'name': 1, 'forward': 8, 'lean': 16} tables=0 remaining=6 todo=10 long=0
+TauCeti/Analysis/Matrix/IterativeMethods/Reusken.lean: {'math': 11, 'todo': 4, 'forward': 1, 'name': 1, 'lean': 1} tables=0 remaining=2 todo=4 long=0
+TauCeti/Analysis/Matrix/IterativeMethods/MinimalResidual/NonnormalBounds.lean: {'math': 48, 'todo': 17, 'name': 1, 'forward': 5, 'lean': 12} tables=0 remaining=6 todo=17 long=0
+TauCeti/Analysis/Matrix/IterativeMethods/MinimalResidual.lean: {'math': 86, 'todo': 14, 'name': 2, 'forward': 7, 'lean': 26} tables=0 remaining=13 todo=14 long=0
+TauCeti/Analysis/Matrix/IterativeMethods/SymmetricSmoothing.lean: {'math': 14, 'lean': 6} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/IterativeMethods/SmoothingProperty.lean: {'math': 35, 'todo': 15, 'forward': 3, 'link': 1, 'lean': 1} tables=0 remaining=4 todo=15 long=0
+TauCeti/Analysis/Matrix/IterativeMethods/Richardson.lean: {'math': 70, 'todo': 5, 'forward_lean': 1, 'forward': 7, 'lean': 8} tables=0 remaining=3 todo=5 long=0
+TauCeti/Analysis/Matrix/IterativeMethods/TwoGrid.lean: {'forward_lean': 5, 'math': 50, 'todo': 13, 'name': 2, 'forward': 8, 'link': 1, 'lean': 9} tables=0 remaining=0 todo=13 long=0
+TauCeti/Analysis/Matrix/IterativeMethods/WeightedApproximation.lean: {'math': 12} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/IterativeMethods/WCycle.lean: {'math': 26, 'todo': 6, 'forward': 3, 'lean': 6} tables=0 remaining=4 todo=6 long=0
+TauCeti/Analysis/Matrix/JacobiSOR/Kahan.lean: {'math': 26, 'todo': 4, 'name': 2, 'forward': 2, 'lean': 6} tables=0 remaining=4 todo=4 long=0
+TauCeti/Analysis/Matrix/JacobiSOR/ConsistentlyOrdered.lean: {'math': 63, 'forward': 12, 'todo': 14, 'name': 1, 'lean': 18} tables=0 remaining=7 todo=14 long=0
+TauCeti/Analysis/Matrix/JacobiSOR/DiagonalDominance.lean: {'math': 53, 'todo': 17, 'name': 8, 'lean': 29, 'forward': 14} tables=0 remaining=17 todo=17 long=0
+TauCeti/Analysis/Matrix/JacobiSOR.lean: {'math': 92, 'todo': 31, 'name': 7, 'forward': 17, 'lean': 50} tables=0 remaining=27 todo=31 long=0
+TauCeti/Analysis/Matrix/JacobiSOR/MMatrix/Basic.lean: {'math': 34, 'name': 4, 'todo': 1, 'forward': 3} tables=0 remaining=1 todo=1 long=0
+TauCeti/Analysis/Matrix/JacobiSOR/MMatrix/Splitting.lean: {'math': 26, 'name': 2, 'forward': 3, 'lean': 9} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/JacobiSOR/PosDef.lean: {'math': 15, 'todo': 5, 'name': 1, 'forward': 2, 'lean': 2} tables=0 remaining=3 todo=5 long=0
+TauCeti/Analysis/Matrix/JacobiSOR/OptimalRelaxation.lean: {'math': 18, 'todo': 22, 'name': 2, 'forward': 1, 'lean': 1} tables=0 remaining=17 todo=22 long=0
+TauCeti/Analysis/Matrix/JacobiSOR/OstrowskiReich.lean: {'math': 43, 'name': 4, 'todo': 14, 'forward': 5, 'lean': 13} tables=0 remaining=9 todo=14 long=0
+TauCeti/Analysis/Matrix/Kronecker.lean: {'math': 10, 'name': 1, 'todo': 11, 'module-unchecked': 1, 'forward': 4} tables=0 remaining=1 todo=11 long=0
+TauCeti/Analysis/Matrix/JacobiSOR/YoungFormula.lean: {'math': 39, 'todo': 10, 'name': 1, 'forward': 3, 'lean': 8} tables=0 remaining=7 todo=10 long=0
+TauCeti/Analysis/Matrix/JacobiSOR/SteinRosenberg.lean: {'math': 153, 'forward': 11, 'name': 3, 'lean': 13, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Analysis/Matrix/LDL.lean: {'math': 25, 'todo': 19, 'name': 3, 'forward': 7, 'lean': 1} tables=0 remaining=11 todo=19 long=0
+TauCeti/Analysis/Matrix/LeftMulMatrixRpow.lean: {'math': 57, 'todo': 9, 'name': 2, 'forward': 10, 'lean': 16} tables=0 remaining=5 todo=9 long=0
+TauCeti/Analysis/Matrix/LinftyOpMulVec.lean: {'todo': 5, 'math': 3, 'forward': 1, 'link': 2} tables=0 remaining=1 todo=5 long=0
+TauCeti/Analysis/Matrix/LiebConcavity.lean: {'math': 23, 'todo': 7, 'name': 1, 'forward': 4, 'lean': 5} tables=0 remaining=0 todo=7 long=0
+TauCeti/Analysis/Matrix/LogDet/Segment.lean: {'forward': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/LocallyLinearEmbedding.lean: {'math': 7, 'forward': 2, 'name': 2, 'todo': 1, 'lean': 2} tables=0 remaining=0 todo=1 long=0
+TauCeti/Analysis/Matrix/LogDet/TraceInequality.lean: {'math': 25, 'forward': 4, 'todo': 1, 'lean': 6} tables=0 remaining=1 todo=1 long=0
+TauCeti/Analysis/Matrix/Logarithm.lean: {'math': 10, 'name': 5, 'todo': 4, 'forward': 2, 'link': 2, 'lean': 3} tables=0 remaining=2 todo=4 long=0
+TauCeti/Analysis/Matrix/MatrixFunction.lean: {'math': 29, 'todo': 2, 'name': 3, 'forward': 1, 'lean': 10} tables=0 remaining=2 todo=2 long=0
+TauCeti/Analysis/Matrix/L2OpNorm.lean: {'math': 121, 'todo': 35, 'forward_lean': 4, 'name': 24, 'forward': 47, 'lean': 65} tables=0 remaining=4 todo=35 long=0
+TauCeti/Analysis/Matrix/MatrixFunction/CircleIntegral.lean: {'math': 24, 'name': 2, 'todo': 5, 'forward': 7, 'lean': 11} tables=0 remaining=2 todo=5 long=0
+TauCeti/Analysis/Matrix/MeasurableSpace.lean: {'name': 14, 'math': 21, 'todo': 4, 'forward_lean': 1, 'forward': 13, 'lean': 1} tables=0 remaining=2 todo=4 long=0
+TauCeti/Analysis/Matrix/MatrixFunction/SylvesterContour.lean: {'math': 25, 'todo': 7, 'forward': 4, 'lean': 5, 'name': 1} tables=0 remaining=5 todo=7 long=0
+TauCeti/Analysis/Matrix/MaxAbsRowSum.lean: {'todo': 13, 'name': 9, 'math': 43, 'forward': 15, 'module': 1, 'lean': 12} tables=0 remaining=4 todo=13 long=0
+TauCeti/Analysis/Matrix/MulVecNorm.lean: {'math': 19, 'forward': 2, 'lean': 10} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/MinkowskiDeterminant.lean: {'math': 30, 'todo': 3, 'name': 1, 'forward': 4, 'lean': 3} tables=0 remaining=1 todo=3 long=0
+TauCeti/Analysis/Matrix/MoorePenrose.lean: {'todo': 26, 'name': 5, 'math': 14, 'forward': 15, 'lean': 11} tables=0 remaining=17 todo=26 long=0
+TauCeti/Analysis/Matrix/NegativeSecondMoment.lean: {'name': 1, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Analysis/Matrix/MurrayVonNeumann.lean: {'math': 15, 'forward': 2, 'todo': 2, 'name': 1, 'lean': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/Analysis/Matrix/NonBacktracking.lean: {'math': 42, 'name': 4, 'todo': 13, 'forward': 4, 'lean': 15} tables=0 remaining=11 todo=13 long=0
+TauCeti/Analysis/Matrix/Normal.lean: {'math': 20, 'todo': 2, 'forward': 5, 'lean': 2} tables=0 remaining=1 todo=2 long=0
+TauCeti/Analysis/Matrix/Nuclear.lean: {'todo': 30, 'module-unchecked': 1, 'name': 1, 'forward_lean': 1, 'math': 11, 'forward': 10, 'lean': 6} tables=0 remaining=9 todo=30 long=0
+TauCeti/Analysis/Matrix/Normed.lean: {'todo': 33, 'forward': 26, 'name': 8, 'math': 51, 'lean': 14} tables=0 remaining=7 todo=33 long=0
+TauCeti/Analysis/Matrix/OperatorJensen.lean: {'math': 23, 'todo': 15, 'forward': 8, 'name': 2, 'lean': 33} tables=0 remaining=6 todo=15 long=0
+TauCeti/Analysis/Matrix/OperatorMonotone/ChoiDavisJensen.lean: {'math': 30, 'forward': 5, 'todo': 5, 'name': 1, 'lean': 21} tables=0 remaining=0 todo=5 long=0
+TauCeti/Analysis/Matrix/OperatorMonotone/BendatSherman.lean: {'math': 76, 'todo': 19, 'forward': 2, 'lean': 22} tables=0 remaining=9 todo=19 long=0
+TauCeti/Analysis/Matrix/OperatorMonotone/Continuity.lean: {'math': 36, 'forward': 1, 'forward_lean': 1, 'lean': 6} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/OperatorMonotone/Counterexamples.lean: {'math': 7, 'forward': 1, 'forward_lean': 2, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Analysis/Matrix/OperatorMonotone/Basic.lean: {'math': 97, 'todo': 1, 'forward_lean': 8, 'forward': 11, 'lean': 122, 'name': 11} tables=0 remaining=1 todo=1 long=0
+TauCeti/Analysis/Matrix/OperatorMonotone/Inverse.lean: {'math': 29, 'forward': 3, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/OperatorMonotone/DaleckiiKrein.lean: {'math': 52, 'todo': 17, 'forward': 3, 'name': 2, 'lean': 21} tables=0 remaining=7 todo=17 long=0
+TauCeti/Analysis/Matrix/OperatorMonotone/HalfLine.lean: {'math': 71, 'forward': 5, 'todo': 15, 'name': 2, 'lean': 26} tables=0 remaining=2 todo=15 long=0
+TauCeti/Analysis/Matrix/OperatorMonotone/Log.lean: {'todo': 4, 'math': 24, 'name': 9, 'forward': 4, 'lean': 2} tables=0 remaining=4 todo=4 long=0
+TauCeti/Analysis/Matrix/OperatorMonotone/LoewnerCriterion.lean: {'math': 49, 'todo': 6, 'forward': 3, 'name': 3, 'lean': 22} tables=0 remaining=3 todo=6 long=0
+TauCeti/Analysis/Matrix/OperatorMonotone/Rpow.lean: {'math': 25, 'name': 2, 'forward': 2, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/Order/SupNorm.lean: {'math': 8, 'name': 1, 'todo': 3, 'lean': 3} tables=0 remaining=2 todo=3 long=0
+TauCeti/Analysis/Matrix/OperatorPerspective.lean: {'math': 31, 'todo': 10, 'forward': 3, 'name': 2, 'lean': 8} tables=0 remaining=4 todo=10 long=0
+TauCeti/Analysis/Matrix/Order.lean: {'math': 30, 'todo': 11, 'forward': 9, 'forward_lean': 1, 'lean': 11} tables=0 remaining=6 todo=11 long=0
+TauCeti/Analysis/Matrix/OrthogonalRows.lean: {'todo': 12, 'math': 21, 'forward_lean': 1, 'forward': 3, 'lean': 4} tables=0 remaining=10 todo=12 long=0
+TauCeti/Analysis/Matrix/OstrowskiTaussky.lean: {'forward': 4, 'todo': 7, 'math': 6, 'link': 4, 'lean': 11} tables=0 remaining=1 todo=7 long=0
+TauCeti/Analysis/Matrix/PartialCorrelation/GramPowers.lean: {'math': 5, 'name': 1, 'forward_lean': 1, 'todo': 2, 'forward': 1, 'lean': 1} tables=0 remaining=2 todo=2 long=0
+TauCeti/Analysis/Matrix/PartialCorrelation/Basic.lean: {'math': 15, 'forward': 3, 'todo': 4, 'lean': 13, 'name': 1} tables=0 remaining=1 todo=4 long=0
+TauCeti/Analysis/Matrix/PartialCorrelation/Polynomial.lean: {'math': 2, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/PartialCorrelation/Powers.lean: {'math': 7, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/PartialCorrelation/Submatrix.lean: {'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/Polar/Deformation.lean: {'todo': 3, 'math': 6, 'forward': 1, 'module': 2, 'name': 2} tables=0 remaining=3 todo=3 long=0
+TauCeti/Analysis/Matrix/Polar/EuclideanLin.lean: {'math': 3, 'todo': 3, 'forward_lean': 2, 'name': 1, 'lean': 1} tables=0 remaining=3 todo=3 long=0
+TauCeti/Analysis/Matrix/Polar.lean: {'math': 47, 'todo': 23, 'module': 1, 'name': 1, 'forward': 13, 'lean': 14} tables=0 remaining=15 todo=23 long=0
+TauCeti/Analysis/Matrix/Polar/Frobenius.lean: {'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Analysis/Matrix/Polar/GLSymplectic.lean: {'module': 1, 'todo': 6, 'name': 5, 'math': 14, 'forward': 7, 'lean': 1} tables=0 remaining=5 todo=6 long=0
+TauCeti/Analysis/Matrix/Polar/NearestUnitary.lean: {'math': 6, 'todo': 13, 'forward': 7, 'name': 1, 'lean': 8} tables=0 remaining=6 todo=13 long=0
+TauCeti/Analysis/Matrix/Polar/FinTwo.lean: {'math': 80, 'todo': 45, 'name': 6, 'forward': 13, 'module': 2, 'lean': 8} tables=0 remaining=24 todo=45 long=0
+TauCeti/Analysis/Matrix/Polar/Orthogonal.lean: {'math': 27, 'todo': 5, 'name': 1, 'forward': 3} tables=0 remaining=3 todo=5 long=0
+TauCeti/Analysis/Matrix/Polar/Diffeomorph.lean: {'math': 68, 'todo': 62, 'name': 22, 'forward': 22, 'lean': 24} tables=0 remaining=37 todo=62 long=0
+TauCeti/Analysis/Matrix/Polar/Realify.lean: {'math': 22, 'todo': 7, 'name': 6, 'forward': 5} tables=0 remaining=5 todo=7 long=0
+TauCeti/Analysis/Matrix/PolynomialIdentity.lean: {'math': 4, 'module': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/PosDef/Correlation.lean: {'math': 11, 'forward': 1, 'todo': 3, 'lean': 4} tables=0 remaining=3 todo=3 long=0
+TauCeti/Analysis/Matrix/Polar/SpecialLinear.lean: {'math': 71, 'todo': 19, 'name': 2, 'forward': 15, 'lean': 7} tables=0 remaining=15 todo=19 long=0
+TauCeti/Analysis/Matrix/PosDef.lean: {'math': 19, 'todo': 13, 'forward': 19, 'lean': 10} tables=0 remaining=6 todo=13 long=0
+TauCeti/Analysis/Matrix/Polar/Symplectic.lean: {'math': 46, 'todo': 14, 'module': 1, 'name': 9, 'forward': 7, 'lean': 8} tables=0 remaining=8 todo=14 long=0
+TauCeti/Analysis/Matrix/PosDef/Pencil.lean: {'math': 25, 'todo': 7, 'forward': 2, 'lean': 7} tables=0 remaining=3 todo=7 long=0
+TauCeti/Analysis/Matrix/PosSemidef/Block.lean: {'math': 1, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/PosDef/Similitude.lean: {'math': 17, 'todo': 6, 'forward': 2, 'link': 2, 'lean': 6} tables=0 remaining=2 todo=6 long=0
+TauCeti/Analysis/Matrix/PosSemidef/Basic.lean: {'module': 1, 'name': 5, 'math': 25, 'forward': 15, 'todo': 11, 'lean': 21} tables=0 remaining=9 todo=11 long=0
+TauCeti/Analysis/Matrix/PosSemidef/Exponential.lean: {'math': 2, 'forward': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/PosSemidef/EqualityConstrained.lean: {'math': 41, 'forward': 6, 'todo': 5, 'name': 1, 'lean': 18} tables=0 remaining=5 todo=5 long=0
+TauCeti/Analysis/Matrix/PosSemidef/FinTwo.lean: {'math': 29, 'forward': 1, 'todo': 1, 'lean': 3} tables=0 remaining=0 todo=1 long=0
+TauCeti/Analysis/Matrix/PosSemidef/HadamardEigenvalue.lean: {'math': 25, 'name': 1, 'todo': 3, 'forward': 2, 'lean': 5} tables=0 remaining=1 todo=3 long=0
+TauCeti/Analysis/Matrix/PosSemidef/Kronecker.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/PosSemidef/WeightedBound.lean: {'math': 6, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/PosSemidef/LowRankApprox.lean: {'math': 27, 'todo': 13, 'name': 4, 'forward': 6, 'lean': 17} tables=0 remaining=1 todo=13 long=0
+TauCeti/Analysis/Matrix/PosSemidef/Oppenheim.lean: {'math': 21, 'todo': 7, 'forward': 4, 'name': 2, 'forward_lean': 1, 'lean': 9} tables=0 remaining=2 todo=7 long=0
+TauCeti/Analysis/Matrix/PosSemidef/Determinant.lean: {'math': 67, 'todo': 27, 'forward': 12, 'name': 7, 'link': 4, 'lean': 42} tables=0 remaining=9 todo=27 long=0
+TauCeti/Analysis/Matrix/PositiveDeterminant.lean: {'math': 2, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/PrincipalMinorProd.lean: {'name': 4, 'forward': 3, 'todo': 5, 'math': 1, 'link': 1, 'lean': 6} tables=0 remaining=2 todo=5 long=0
+TauCeti/Analysis/Matrix/ProjectionCancellation.lean: {'math': 8, 'name': 2, 'forward': 1, 'lean': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/PositivelyStable.lean: {'math': 38, 'lean': 11, 'forward': 14, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/PrincipalMinor/SecondOrder.lean: {'math': 40, 'todo': 6, 'name': 2, 'forward': 7, 'module': 2, 'link': 2, 'lean': 12} tables=0 remaining=4 todo=6 long=0
+TauCeti/Analysis/Matrix/ProjectionKZero/Unitization.lean: {'math': 3, 'name': 1, 'todo': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/Analysis/Matrix/ProjectionKZero/Basic.lean: {'math': 28, 'name': 2, 'forward': 6, 'todo': 8, 'lean': 6} tables=0 remaining=0 todo=8 long=0
+TauCeti/Analysis/Matrix/QuadraticBounds.lean: {'todo': 18, 'math': 14, 'forward': 7, 'name': 1, 'lean': 3} tables=0 remaining=4 todo=18 long=0
+TauCeti/Analysis/Matrix/ProperOrthogonalDecomposition.lean: {'math': 61, 'forward_lean': 3, 'todo': 17, 'forward': 9, 'name': 3, 'tactic': 1, 'lean': 24} tables=0 remaining=12 todo=17 long=0
+TauCeti/Analysis/Matrix/QR.lean: {'math': 60, 'todo': 17, 'name': 1, 'forward': 8, 'lean': 19} tables=0 remaining=10 todo=17 long=0
+TauCeti/Analysis/Matrix/Realify.lean: {'name': 2, 'math': 9, 'todo': 2, 'forward': 6, 'lean': 7} tables=0 remaining=1 todo=2 long=0
+TauCeti/Analysis/Matrix/RangeFinder.lean: {'math': 52, 'todo': 20, 'forward': 7, 'lean': 21, 'name': 1} tables=0 remaining=7 todo=20 long=0
+TauCeti/Analysis/Matrix/Resolvent/Companion.lean: {'todo': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/Analysis/Matrix/Resolvent/Derivative.lean: {'math': 21, 'todo': 4, 'forward': 10, 'lean': 4} tables=0 remaining=0 todo=4 long=0
+TauCeti/Analysis/Matrix/Resolvent/DilationTrace.lean: {'math': 4, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/RegularSplittingRate.lean: {'math': 70, 'todo': 2, 'name': 1, 'forward': 5, 'lean': 10} tables=0 remaining=2 todo=2 long=0
+TauCeti/Analysis/Matrix/Resolvent/Expansion.lean: {'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/Resolvent/Basic.lean: {'math': 41, 'todo': 26, 'name': 1, 'forward': 17, 'lean': 17} tables=0 remaining=14 todo=26 long=0
+TauCeti/Analysis/Matrix/Resolvent/Integrable.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/Resolvent/HermitianDilation.lean: {'math': 5, 'todo': 5, 'name': 1, 'lean': 6} tables=0 remaining=2 todo=5 long=0
+TauCeti/Analysis/Matrix/Resolvent/Measurable.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/Resolvent/NormalizedTrace.lean: {'name': 1, 'math': 2, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/Resolvent/LeaveOneOut.lean: {'math': 11, 'todo': 4, 'name': 2, 'forward': 2, 'lean': 3} tables=0 remaining=2 todo=4 long=0
+TauCeti/Analysis/Matrix/Resolvent/RankBound.lean: {'math': 8, 'todo': 3} tables=0 remaining=3 todo=3 long=0
+TauCeti/Analysis/Matrix/Resolvent/RankOne.lean: {'math': 13, 'todo': 7, 'lean': 6} tables=0 remaining=4 todo=7 long=0
+TauCeti/Analysis/Matrix/Resolvent/SampleCovariance.lean: {'math': 17, 'todo': 18, 'forward': 3, 'lean': 2} tables=0 remaining=7 todo=18 long=0
+TauCeti/Analysis/Matrix/Resolvent/SelfConsistency.lean: {'math': 4, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/Resolvent/Semicircle.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/Resolvent/Secular.lean: {'math': 21, 'todo': 20, 'name': 3, 'forward': 6, 'lean': 16} tables=0 remaining=4 todo=20 long=0
+TauCeti/Analysis/Matrix/Resolvent/SecondDerivative.lean: {'math': 51, 'todo': 30, 'name': 1, 'forward': 4, 'lean': 8} tables=0 remaining=11 todo=30 long=0
+TauCeti/Analysis/Matrix/Resolvent/Stability.lean: {'math': 9, 'todo': 2, 'name': 2, 'forward': 5, 'lean': 4} tables=0 remaining=1 todo=2 long=0
+TauCeti/Analysis/Matrix/RowMajor.lean: {'math': 11, 'forward_lean': 2, 'todo': 4, 'module-unchecked': 1, 'name': 3, 'forward': 8, 'lean': 2} tables=0 remaining=2 todo=4 long=0
+TauCeti/Analysis/Matrix/RowMajor/L2OpNorm.lean: {'forward': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/RestrictedIsometry/Coherence.lean: {'math': 62, 'todo': 10, 'forward': 9, 'lean': 10} tables=0 remaining=3 todo=10 long=0
+TauCeti/Analysis/Matrix/Rpow.lean: {'math': 29, 'forward': 5, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/Rpow/Bounds.lean: {'forward': 4, 'math': 19, 'lean': 16, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/SampleCovariance/Eigenvalues.lean: {'lean': 1, 'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/SampleCovariance/Measurable.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/SampleCovariance/OperatorNorm.lean: {'math': 3, 'todo': 4, 'lean': 2} tables=0 remaining=0 todo=4 long=0
+TauCeti/Analysis/Matrix/SampleCovariance/Rank.lean: {'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/SampleCovariance/SelfConsistency.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/SampleSecondMoment.lean: {'math': 22, 'todo': 17, 'name': 1, 'forward': 14, 'lean': 9, 'forward_lean': 1} tables=0 remaining=7 todo=17 long=0
+TauCeti/Analysis/Matrix/RestrictedIsometry.lean: {'math': 115, 'forward_lean': 1, 'todo': 49, 'forward': 24, 'lean': 85, 'name': 4} tables=0 remaining=21 todo=49 long=0
+TauCeti/Analysis/Matrix/Scatter.lean: {'todo': 5, 'forward': 2, 'math': 4, 'lean': 4} tables=0 remaining=3 todo=5 long=0
+TauCeti/Analysis/Matrix/SchurStable.lean: {'math': 1, 'forward': 3, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/SchurComplement.lean: {'math': 3, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/SampleCovariance/NonBacktracking.lean: {'math': 106, 'todo': 28, 'name': 6, 'forward': 2, 'lean': 21} tables=0 remaining=21 todo=28 long=0
+TauCeti/Analysis/Matrix/SelfAdjoint.lean: {'forward_lean': 1, 'todo': 7, 'math': 7, 'forward': 13, 'module-unchecked': 1, 'name': 6, 'lean': 10} tables=0 remaining=2 todo=7 long=0
+TauCeti/Analysis/Matrix/SingularValues.lean: {'name': 5, 'forward': 10, 'math': 9, 'lean': 14, 'forward_lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/SingularValues/Decomposition.lean: {'todo': 12, 'math': 29, 'name': 1, 'forward': 4, 'lean': 15} tables=0 remaining=10 todo=12 long=0
+TauCeti/Analysis/Matrix/SingularValues/RowDistance.lean: {'lean': 4, 'todo': 2, 'math': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Analysis/Matrix/SingularValues/HermitianDilation.lean: {'math': 44, 'todo': 16, 'module-unchecked': 1, 'forward': 6, 'lean': 15} tables=0 remaining=1 todo=16 long=0
+TauCeti/Analysis/Matrix/SingularValues/Interlacing.lean: {'math': 31, 'name': 1, 'todo': 3, 'forward': 6, 'lean': 10} tables=0 remaining=0 todo=3 long=0
+TauCeti/Analysis/Matrix/SkewAdjoint.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/SkeelCondition.lean: {'math': 46, 'todo': 32, 'forward': 20, 'name': 3, 'lean': 13} tables=0 remaining=18 todo=32 long=0
+TauCeti/Analysis/Matrix/SpecialOrthogonal.lean: {'math': 18, 'name': 7, 'todo': 7, 'forward': 7, 'forward_lean': 3, 'lean': 19} tables=0 remaining=3 todo=7 long=0
+TauCeti/Analysis/Matrix/SpectralMeasure/CharpolyRootMeasure.lean: {'forward': 1, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/SpectralMeasure/Basic.lean: {'math': 60, 'todo': 20, 'name': 4, 'forward': 20, 'lean': 19} tables=0 remaining=5 todo=20 long=0
+TauCeti/Analysis/Matrix/SpecialLinearGroup/GramSchmidt.lean: {'math': 90, 'todo': 39, 'forward': 14, 'name': 3, 'module-unchecked': 1, 'forward_lean': 6, 'lean': 12} tables=0 remaining=17 todo=39 long=0
+TauCeti/Analysis/Matrix/SpectralMeasure/ConstantOffDiagonal.lean: {'math': 3, 'todo': 1, 'lean': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Analysis/Matrix/SpectralMeasure/ConjugateGradient.lean: {'math': 31, 'todo': 4, 'name': 1, 'forward': 6, 'lean': 8} tables=0 remaining=4 todo=4 long=0
+TauCeti/Analysis/Matrix/SpectralMeasure/Continuous.lean: {'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/SpectralMeasure/CovariancePerturbation.lean: {'todo': 3, 'math': 5, 'lean': 1} tables=0 remaining=1 todo=3 long=0
+TauCeti/Analysis/Matrix/SpectralMeasure/Diagonal.lean: {'math': 3, 'lean': 6} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/SpectralMeasure/HermitianDilation.lean: {'todo': 1, 'math': 7, 'lean': 3} tables=0 remaining=0 todo=1 long=0
+TauCeti/Analysis/Matrix/SpectralMeasure/ExtremeEigenvalues.lean: {'name': 1, 'math': 24, 'todo': 2, 'forward': 6, 'lean': 22} tables=0 remaining=0 todo=2 long=0
+TauCeti/Analysis/Matrix/SpectralMeasure/LogarithmicPotential.lean: {'todo': 8, 'lean': 4} tables=0 remaining=8 todo=8 long=0
+TauCeti/Analysis/Matrix/SpectralMeasure/Hermitization.lean: {'math': 23, 'todo': 7, 'name': 2, 'forward': 6, 'lean': 8} tables=0 remaining=3 todo=7 long=0
+TauCeti/Analysis/Matrix/SpectralMeasure/LogarithmicTail.lean: {'math': 5, 'lean': 2, 'todo': 2} tables=0 remaining=1 todo=2 long=0
+TauCeti/Analysis/Matrix/SpectralMeasure/Krylov.lean: {'math': 26, 'todo': 16, 'forward': 11, 'lean': 27} tables=0 remaining=8 todo=16 long=0
+TauCeti/Analysis/Matrix/SpectralMeasure/Scaling.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/SpectralMeasure/ResolventStability.lean: {'forward': 4, 'todo': 1, 'lean': 2} tables=0 remaining=0 todo=1 long=0
+TauCeti/Analysis/Matrix/SpectralMeasure/RankPerturbation.lean: {'math': 9, 'todo': 3, 'forward': 2} tables=0 remaining=2 todo=3 long=0
+TauCeti/Analysis/Matrix/SpectralMeasure/Moments.lean: {'math': 24, 'todo': 13, 'name': 1, 'forward': 4, 'lean': 15} tables=0 remaining=5 todo=13 long=0
+TauCeti/Analysis/Matrix/SpectralMeasure/Standardization.lean: {'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/SpectralMeasure/Support.lean: {'forward': 1, 'name': 1, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/SpectralMeasure/SingularValues.lean: {'todo': 4, 'math': 9, 'name': 3, 'lean': 5} tables=0 remaining=2 todo=4 long=0
+TauCeti/Analysis/Matrix/SpectralMeasure/Tails.lean: {'math': 6, 'name': 1, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/SpectralMeasure/WeakConvergence.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/SpectralMeasure/Vector.lean: {'module': 1, 'forward': 5, 'todo': 1, 'lean': 24, 'math': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Analysis/Matrix/SpectralMeasure/Wasserstein.lean: {'math': 8, 'todo': 1, 'name': 2, 'lean': 4} tables=0 remaining=0 todo=1 long=0
+TauCeti/Analysis/Matrix/SpectralPower.lean: {'math': 14, 'todo': 3, 'lean': 2, 'forward': 3} tables=0 remaining=1 todo=3 long=0
+TauCeti/Analysis/Matrix/SpectralRadius/NormBounds.lean: {'math': 2, 'todo': 2, 'forward': 2, 'lean': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/Analysis/Matrix/Sqrt/IteratedFDeriv.lean: {'todo': 16, 'math': 21, 'forward': 12, 'lean': 13, 'name': 2} tables=0 remaining=9 todo=16 long=0
+TauCeti/Analysis/Matrix/StationaryIteration.lean: {'math': 33, 'todo': 28, 'lean': 16, 'forward': 6, 'name': 2} tables=0 remaining=14 todo=28 long=0
+TauCeti/Analysis/Matrix/Steering.lean: {'todo': 2, 'math': 4, 'forward': 3, 'lean': 4} tables=0 remaining=2 todo=2 long=0
+TauCeti/Analysis/Matrix/Stein.lean: {'todo': 2, 'math': 6, 'forward': 2} tables=0 remaining=1 todo=2 long=0
+TauCeti/Analysis/Matrix/Stochastic.lean: {'math': 15, 'todo': 3, 'forward': 3, 'lean': 4} tables=0 remaining=0 todo=3 long=0
+TauCeti/Analysis/Matrix/Sqrt.lean: {'todo': 21, 'math': 76, 'name': 3, 'module-unchecked': 1, 'forward': 34, 'lean': 62} tables=0 remaining=19 todo=21 long=0
+TauCeti/Analysis/Matrix/SylvesterMap.lean: {'todo': 2, 'math': 11, 'name': 1, 'forward': 1, 'lean': 4} tables=0 remaining=1 todo=2 long=0
+TauCeti/Analysis/Matrix/Spectrum.lean: {'math': 104, 'name': 2, 'todo': 77, 'forward': 34, 'lean': 47} tables=0 remaining=27 todo=77 long=0
+TauCeti/Analysis/Matrix/SymmetrizeJacobi.lean: {'math': 42, 'todo': 6, 'forward_lean': 1, 'forward': 6, 'lean': 2} tables=0 remaining=0 todo=6 long=0
+TauCeti/Analysis/Matrix/StrongSubadditivity.lean: {'todo': 29, 'forward_lean': 2, 'name': 2, 'math': 61, 'forward': 11, 'lean': 20} tables=0 remaining=8 todo=29 long=0
+TauCeti/Analysis/Matrix/SymplecticGroup/ConleyZehnder/Cayley.lean: {'math': 25, 'name': 4, 'module': 2, 'todo': 4, 'forward': 4, 'module-unchecked': 1, 'lean': 3} tables=0 remaining=2 todo=4 long=0
+TauCeti/Analysis/Matrix/SymplecticGroup/ConleyZehnder/FinOne.lean: {'math': 21, 'lean': 14, 'forward_lean': 3, 'todo': 9, 'name': 3, 'forward': 7} tables=0 remaining=7 todo=9 long=0
+TauCeti/Analysis/Matrix/SymplecticGroup/ConleyZehnder/Classification.lean: {'math': 42, 'name': 7, 'forward': 12, 'todo': 17, 'lean': 11, 'tactic': 3} tables=0 remaining=1 todo=17 long=0
+TauCeti/Analysis/Matrix/SymplecticGroup/ConleyZehnder/Homotopy.lean: {'name': 4, 'math': 14, 'forward': 4, 'lean': 10} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/SymplecticGroup/ConleyZehnder/FrameChange.lean: {'math': 53, 'forward': 7, 'todo': 5, 'name': 8, 'module': 2, 'lean': 12} tables=0 remaining=0 todo=5 long=0
+TauCeti/Analysis/Matrix/SymplecticGroup/ConleyZehnder.lean: {'todo': 37, 'math': 165, 'module': 2, 'forward': 36, 'name': 12, 'lean': 31} tables=0 remaining=7 todo=37 long=0
+TauCeti/Analysis/Matrix/SymplecticGroup/ConleyZehnder/Naturality.lean: {'math': 29, 'name': 6, 'todo': 5, 'forward': 8, 'lean': 10} tables=0 remaining=2 todo=5 long=0
+TauCeti/Analysis/Matrix/SymplecticGroup/ConleyZehnder/Crossing.lean: {'todo': 26, 'math': 139, 'forward': 4, 'name': 12, 'lean': 43} tables=0 remaining=16 todo=26 long=0
+TauCeti/Analysis/Matrix/SymplecticGroup/Connected.lean: {'name': 3, 'forward_lean': 2, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Analysis/Matrix/SymplecticGroup/ConleyZehnder/Zero.lean: {'math': 16, 'forward': 5, 'name': 1, 'lean': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/SymplecticGroup/ConleyZehnder/Parity.lean: {'math': 55, 'todo': 30, 'forward': 7, 'name': 5, 'lean': 36} tables=0 remaining=10 todo=30 long=0
+TauCeti/Analysis/Matrix/SymplecticGroup/ConleyZehnder/Normalization.lean: {'name': 13, 'math': 103, 'todo': 13, 'forward': 4, 'lean': 14, 'forward_lean': 1} tables=0 remaining=5 todo=13 long=0
+TauCeti/Analysis/Matrix/SymplecticGroup/L2OpNorm.lean: {'math': 6, 'name': 3, 'todo': 1, 'forward': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Analysis/Matrix/SymplecticGroup/Maslov/Pair.lean: {'math': 14, 'name': 5, 'forward': 4, 'todo': 3, 'lean': 6} tables=0 remaining=1 todo=3 long=0
+TauCeti/Analysis/Matrix/SymplecticGroup/Maslov/Lagrangian.lean: {'math': 52, 'todo': 7, 'name': 9, 'forward': 9, 'lean': 1} tables=0 remaining=2 todo=7 long=0
+TauCeti/Analysis/Matrix/SymplecticGroup/Graph.lean: {'math': 73, 'name': 8, 'todo': 23, 'forward': 13, 'lean': 27} tables=0 remaining=15 todo=23 long=0
+TauCeti/Analysis/Matrix/SymplecticGroup/Maslov.lean: {'math': 62, 'todo': 11, 'forward': 13, 'name': 5, 'lean': 13} tables=0 remaining=3 todo=11 long=0
+TauCeti/Analysis/Matrix/SymplecticGroup/Maslov/Symplectomorphism.lean: {'math': 12, 'name': 4, 'todo': 2, 'forward': 2, 'lean': 5} tables=0 remaining=0 todo=2 long=0
+TauCeti/Analysis/Matrix/Trace/BoundedDenominator.lean: {'math': 14, 'todo': 8, 'forward': 1, 'link': 2, 'lean': 4} tables=0 remaining=7 todo=8 long=0
+TauCeti/Analysis/Matrix/SymplecticGroup/UnitaryDiagonalization.lean: {'todo': 10, 'math': 21, 'name': 6, 'forward_lean': 1, 'forward': 1, 'lean': 2} tables=0 remaining=6 todo=10 long=0
+TauCeti/Analysis/Matrix/SymplecticGroup/UnitaryFrame.lean: {'math': 26, 'name': 4, 'todo': 9, 'forward': 8, 'lean': 3} tables=0 remaining=4 todo=9 long=0
+TauCeti/Analysis/Matrix/Trace/Convex.lean: {'math': 33, 'todo': 3, 'name': 1, 'module-unchecked': 1, 'forward': 2, 'lean': 8} tables=0 remaining=0 todo=3 long=0
+TauCeti/Analysis/Matrix/Trace/Klein.lean: {'math': 29, 'todo': 5, 'name': 3, 'module': 1, 'forward': 2, 'module-unchecked': 1, 'lean': 8} tables=0 remaining=0 todo=5 long=0
+TauCeti/Analysis/Matrix/Trace/Normalized.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/SymplecticGroup/PolarDisc.lean: {'todo': 37, 'math': 67, 'forward': 23, 'name': 7, 'tactic': 1, 'lean': 2} tables=0 remaining=5 todo=37 long=0
+TauCeti/Analysis/Matrix/Trace/MonotoneConvex.lean: {'math': 36, 'todo': 8, 'forward': 6, 'name': 1, 'lean': 16} tables=0 remaining=1 todo=8 long=0
+TauCeti/Analysis/Matrix/Trace/Rank.lean: {'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/Trace/Superadditive.lean: {'math': 27, 'todo': 12, 'name': 2, 'forward': 6, 'lean': 12} tables=0 remaining=4 todo=12 long=0
+TauCeti/Analysis/Matrix/TransferError.lean: {'math': 6, 'todo': 4, 'forward': 2, 'name': 1, 'lean': 4} tables=0 remaining=1 todo=4 long=0
+TauCeti/Analysis/Matrix/TraceInequalities/Lieb.lean: {'math': 29, 'todo': 16, 'forward': 1, 'name': 2} tables=0 remaining=4 todo=16 long=0
+TauCeti/Analysis/Matrix/Triangular.lean: {'module': 1, 'todo': 4, 'math': 15, 'forward': 3, 'lean': 1} tables=0 remaining=1 todo=4 long=0
+TauCeti/Analysis/Matrix/TridiagonalToeplitz.lean: {'math': 37, 'todo': 4, 'forward_lean': 1, 'forward': 10, 'name': 1, 'lean': 23} tables=0 remaining=3 todo=4 long=0
+TauCeti/Analysis/Matrix/Ultra/Chain.lean: {'todo': 6, 'math': 6, 'name': 1, 'forward': 3, 'link': 2, 'lean': 10} tables=0 remaining=5 todo=6 long=0
+TauCeti/Analysis/Matrix/Ultra/Basic.lean: {'math': 50, 'todo': 22, 'forward': 24, 'name': 5, 'lean': 31} tables=0 remaining=22 todo=22 long=0
+TauCeti/Analysis/Matrix/Ultra/Integral.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/Trace/Projection.lean: {'todo': 5, 'link': 3, 'lean': 9, 'math': 1} tables=0 remaining=2 todo=5 long=0
+TauCeti/Analysis/Matrix/Ultra/Intertwining.lean: {'lean': 7, 'math': 1} tables=0 remaining=1 todo=0 long=0
+TauCeti/Analysis/Matrix/Ultra/Mul.lean: {'math': 10, 'todo': 9, 'forward': 4, 'forward_lean': 2, 'lean': 2, 'name': 1} tables=0 remaining=7 todo=9 long=0
+TauCeti/Analysis/Matrix/UnitaryGroup/CentralIsogeny.lean: {'math': 26, 'todo': 11, 'name': 2, 'forward': 6, 'module-unchecked': 1} tables=0 remaining=5 todo=11 long=0
+TauCeti/Analysis/Matrix/UnitaryGroup/Basic.lean: {'todo': 11, 'math': 42, 'forward': 14, 'forward_lean': 2, 'lean': 9, 'name': 2} tables=0 remaining=3 todo=11 long=0
+TauCeti/Analysis/Matrix/UnitaryGroup/CircleCover.lean: {'math': 53, 'forward': 13, 'name': 1, 'lean': 6, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Analysis/Matrix/UnitaryGroup/FinTwo.lean: {'math': 22, 'todo': 3, 'forward': 6, 'forward_lean': 3} tables=0 remaining=2 todo=3 long=0
+TauCeti/Analysis/Matrix/UnitaryGroup/Connected.lean: {'math': 13, 'forward': 4, 'todo': 6, 'name': 2, 'link': 2, 'lean': 2} tables=0 remaining=5 todo=6 long=0
+TauCeti/Analysis/Matrix/UnitaryGroup/Householder.lean: {'todo': 5, 'math': 13, 'module-unchecked': 1, 'forward': 2, 'lean': 2} tables=0 remaining=4 todo=5 long=0
+TauCeti/Analysis/Matrix/UnitaryGroup/LocalWitt.lean: {'math': 6, 'todo': 1, 'link': 2, 'lean': 6} tables=0 remaining=0 todo=1 long=0
+TauCeti/Analysis/Matrix/Ultra/TranslateOp.lean: {'math': 17, 'todo': 10, 'forward': 2, 'link': 2, 'lean': 3} tables=0 remaining=9 todo=10 long=0
+TauCeti/Analysis/Matrix/UnitaryGroup/IsotropicSection.lean: {'math': 67, 'todo': 16, 'forward': 5, 'name': 2, 'lean': 16} tables=0 remaining=10 todo=16 long=0
+TauCeti/Analysis/Matrix/UnitaryGroup/Kostant.lean: {'math': 94, 'name': 2, 'todo': 29, 'forward': 21, 'module': 2, 'forward_lean': 1, 'lean': 8} tables=0 remaining=13 todo=29 long=0
+TauCeti/Analysis/Matrix/UnitaryGroup/Maslov/Crossing.lean: {'math': 24, 'todo': 18, 'name': 4, 'forward': 2, 'lean': 3} tables=0 remaining=14 todo=18 long=0
+TauCeti/Analysis/Matrix/UnitaryGroup/Maslov/GraphPair.lean: {'math': 38, 'todo': 26, 'name': 6, 'module': 1, 'forward': 6, 'lean': 7} tables=0 remaining=23 todo=26 long=0
+TauCeti/Analysis/Matrix/UnitaryGroup/Maslov/GraphChart.lean: {'math': 74, 'name': 2, 'todo': 21, 'forward': 21, 'module': 2, 'lean': 22} tables=0 remaining=16 todo=21 long=0
+TauCeti/Analysis/Matrix/UnitaryGroup/Maslov/LagrangianCrossing.lean: {'math': 31, 'todo': 17, 'name': 5, 'forward': 4, 'lean': 8} tables=0 remaining=11 todo=17 long=0
+TauCeti/Analysis/Matrix/UnitaryGroup/Maslov/Multiplicity.lean: {'math': 36, 'name': 2, 'forward': 6, 'todo': 2, 'lean': 1} tables=0 remaining=1 todo=2 long=0
+TauCeti/Analysis/Matrix/UnitaryGroup/Maslov/Loop.lean: {'math': 56, 'name': 7, 'forward': 15, 'todo': 6, 'lean': 18} tables=0 remaining=2 todo=6 long=0
+TauCeti/Analysis/Matrix/UnitaryGroup/Maslov/Localization.lean: {'math': 47, 'todo': 28, 'name': 3, 'forward': 8, 'lean': 20} tables=0 remaining=22 todo=28 long=0
+TauCeti/Analysis/Matrix/UnitaryGroup/Maslov.lean: {'math': 150, 'todo': 66, 'forward': 41, 'module-unchecked': 3, 'lean': 43, 'name': 1} tables=0 remaining=21 todo=66 long=0
+TauCeti/Analysis/Matrix/UnitaryGroup/Maslov/Pair.lean: {'math': 60, 'forward': 20, 'name': 3, 'lean': 10} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/UnitaryGroup/MaximalTorus.lean: {'math': 8, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/Matrix/UnitaryGroup/Maslov/Transverse.lean: {'math': 49, 'name': 7, 'todo': 22, 'forward': 10, 'module': 1, 'lean': 17} tables=0 remaining=20 todo=22 long=0
+TauCeti/Analysis/Matrix/UnitaryGroup/OrbitSpace.lean: {'math': 33, 'todo': 13, 'name': 11, 'forward': 10, 'forward_lean': 2, 'lean': 5} tables=0 remaining=6 todo=13 long=0
+TauCeti/Analysis/Matrix/UnitaryGroup/Maslov/RegularCrossing.lean: {'math': 67, 'todo': 48, 'name': 9, 'forward': 2, 'forward_lean': 2, 'lean': 16} tables=0 remaining=44 todo=48 long=0
+TauCeti/Analysis/Matrix/UnitaryGroup/PrincipalMinor/Decay.lean: {'todo': 7, 'name': 3, 'math': 7, 'forward': 1, 'link': 1, 'forward_lean': 1, 'lean': 2} tables=0 remaining=6 todo=7 long=0
+TauCeti/Analysis/Matrix/UnitaryGroup/Quaternion.lean: {'math': 12, 'todo': 16, 'name': 2, 'module': 1, 'forward': 6, 'lean': 2, 'forward_lean': 1} tables=0 remaining=4 todo=16 long=0
+TauCeti/Analysis/Matrix/UnitaryGroup/PrincipalMinor.lean: {'math': 44, 'todo': 29, 'name': 2, 'forward': 6, 'link': 2, 'lean': 27} tables=0 remaining=17 todo=29 long=0
+TauCeti/Analysis/Matrix/UnitaryGroup/Trace.lean: {'math': 16, 'name': 1, 'todo': 2, 'forward': 2, 'lean': 2} tables=0 remaining=1 todo=2 long=0
+TauCeti/Analysis/Matrix/UnitaryGroup/SchurHorn.lean: {'math': 57, 'todo': 34, 'forward': 18, 'forward_lean': 3, 'name': 1, 'lean': 27} tables=0 remaining=5 todo=34 long=0
+TauCeti/Analysis/Matrix/UnitaryGroup/Torus.lean: {'todo': 15, 'name': 9, 'math': 52, 'forward': 18, 'module-unchecked': 1, 'lean': 11, 'attr': 1} tables=0 remaining=8 todo=15 long=0
+TauCeti/Analysis/Matrix/VecMulRows.lean: {'math': 2, 'todo': 6, 'forward': 1, 'lean': 3} tables=0 remaining=2 todo=6 long=0
+TauCeti/Analysis/Matrix/UnitaryGroup/TwistedCommutator.lean: {'math': 56, 'forward': 5, 'todo': 7, 'name': 1, 'lean': 13} tables=0 remaining=6 todo=7 long=0
+TauCeti/Analysis/Matrix/UnitaryGroup/Weyl.lean: {'todo': 5, 'math': 29, 'forward': 13, 'name': 1, 'module': 1, 'forward_lean': 1, 'lean': 3} tables=0 remaining=4 todo=5 long=0
+TauCeti/Analysis/Matrix/WeakRegularSplitting.lean: {'math': 38, 'todo': 7, 'name': 1, 'forward': 2, 'forward_lean': 1, 'lean': 5} tables=0 remaining=4 todo=7 long=0
+TauCeti/Analysis/Matrix/WeightCommutatorSum.lean: {'math': 13, 'todo': 9, 'forward': 1, 'link': 1, 'forward_lean': 1, 'lean': 1} tables=0 remaining=8 todo=9 long=0
+TauCeti/Analysis/Matrix/WeightedGeometricMean.lean: {'todo': 9, 'forward': 3, 'lean': 2} tables=0 remaining=3 todo=9 long=0
+TauCeti/Analysis/Matrix/Z2Transfer.lean: {'math': 28, 'todo': 6, 'forward': 11, 'forward_lean': 2, 'lean': 1} tables=0 remaining=3 todo=6 long=0
+TauCeti/Analysis/MeanInequalities/Expect.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/MeanInequalities/DyadicCondensation.lean: {'math': 56, 'todo': 6, 'forward': 2, 'lean': 5} tables=0 remaining=5 todo=6 long=0
+TauCeti/Analysis/MeanInequalities/DiscreteHardy.lean: {'math': 64, 'todo': 10, 'forward': 4, 'lean': 8, 'name': 3} tables=0 remaining=3 todo=10 long=0
+TauCeti/Analysis/MeanInequalities/Holder.lean: {'math': 31, 'todo': 12, 'forward': 8, 'lean': 6, 'name': 3} tables=0 remaining=0 todo=12 long=0
+TauCeti/Analysis/MeanInequalities/Kantorovich.lean: {'math': 20, 'forward': 3, 'todo': 3, 'module': 1, 'name': 2, 'lean': 8} tables=0 remaining=0 todo=3 long=0
+TauCeti/Analysis/MeanInequalities/LogConvexMoments.lean: {'math': 11, 'todo': 8, 'name': 2, 'forward': 2, 'lean': 4} tables=0 remaining=1 todo=8 long=0
+TauCeti/Analysis/MeanInequalities/LogMean.lean: {'math': 68, 'forward_lean': 1, 'name': 3, 'forward': 6, 'todo': 6, 'lean': 14} tables=0 remaining=1 todo=6 long=0
+TauCeti/Analysis/MeanInequalities/LogSum.lean: {'math': 33, 'todo': 23, 'forward': 9, 'name': 2, 'lean': 31} tables=0 remaining=14 todo=23 long=0
+TauCeti/Analysis/MeanInequalities/PowerMean.lean: {'math': 11, 'name': 2, 'todo': 5, 'forward': 11, 'lean': 5} tables=0 remaining=4 todo=5 long=0
+TauCeti/Analysis/MeanInequalities/Pow.lean: {'math': 125, 'name': 5, 'todo': 6, 'forward': 8, 'lean': 15} tables=0 remaining=0 todo=6 long=0
+TauCeti/Analysis/MeanInequalities.lean: {'module': 1, 'todo': 42, 'math': 172, 'name': 12, 'forward': 32, 'lean': 51} tables=0 remaining=20 todo=42 long=0
+TauCeti/Analysis/MeanInequalities/ProdOneAdd.lean: {'todo': 12, 'math': 7, 'name': 1, 'forward': 1, 'lean': 2} tables=0 remaining=8 todo=12 long=0
+TauCeti/Analysis/MeanInequalities/SharpAverage.lean: {'math': 11, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/MeanInequalities/SchurTest.lean: {'math': 13, 'todo': 9, 'forward': 1, 'name': 1, 'lean': 6} tables=0 remaining=7 todo=9 long=0
+TauCeti/Analysis/MeanInequalities/QuasiArithmetic.lean: {'math': 68, 'todo': 6, 'forward': 9, 'lean': 57, 'name': 1} tables=0 remaining=5 todo=6 long=0
+TauCeti/Analysis/MeanInequalities/TwoPowerSum.lean: {'math': 55, 'forward': 5, 'todo': 2, 'name': 3, 'lean': 1} tables=0 remaining=1 todo=2 long=0
+TauCeti/Analysis/MeanInequalities/Young.lean: {'math': 14, 'forward': 1, 'lean': 7} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/MellinTransform/Beta.lean: {'math': 18, 'todo': 1, 'forward_lean': 1, 'forward': 2, 'lean': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Analysis/MellinTransform.lean: {'forward': 8, 'name': 6, 'math': 37, 'todo': 12, 'lean': 3} tables=0 remaining=6 todo=12 long=0
+TauCeti/Analysis/MellinTransform/Convolution.lean: {'todo': 31, 'math': 53, 'name': 11, 'forward_lean': 6, 'forward': 16, 'link': 2, 'lean': 7} tables=0 remaining=14 todo=31 long=0
+TauCeti/Analysis/MellinInversion.lean: {'math': 166, 'todo': 30, 'name': 14, 'forward_lean': 4, 'forward': 30, 'lean': 36} tables=0 remaining=8 todo=30 long=0
+TauCeti/Analysis/MellinTransform/Basic.lean: {'math': 242, 'todo': 28, 'forward': 54, 'lean': 54, 'name': 2} tables=0 remaining=13 todo=28 long=0
+TauCeti/Analysis/MellinTransform/CutoffKernel.lean: {'math': 73, 'todo': 11, 'forward_lean': 2, 'forward': 11, 'name': 1, 'lean': 12} tables=0 remaining=4 todo=11 long=0
+TauCeti/Analysis/MellinTransform/Deriv.lean: {'math': 12, 'todo': 9, 'forward': 4, 'lean': 4} tables=0 remaining=3 todo=9 long=0
+TauCeti/Analysis/MellinTransform/Decay.lean: {'math': 21, 'todo': 6, 'forward_lean': 1, 'lean': 1} tables=0 remaining=3 todo=6 long=0
+TauCeti/Analysis/MellinTransform/ExponentialCutoff.lean: {'todo': 5, 'name': 1, 'module': 1, 'math': 6} tables=0 remaining=2 todo=5 long=0
+TauCeti/Analysis/MellinTransform/Dini.lean: {'math': 24, 'name': 1, 'forward': 1, 'todo': 2, 'lean': 1} tables=0 remaining=2 todo=2 long=0
+TauCeti/Analysis/MellinTransform/Folding.lean: {'math': 4, 'todo': 4, 'name': 1, 'link': 1} tables=0 remaining=3 todo=4 long=0
+TauCeti/Analysis/MellinTransform/Fourier.lean: {'math': 9, 'name': 1, 'forward': 1, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/MellinTransform/EdgeBounds.lean: {'todo': 23, 'math': 44, 'forward': 3} tables=0 remaining=11 todo=23 long=0
+TauCeti/Analysis/MellinTransform/Continued.lean: {'math': 309, 'todo': 54, 'name': 6, 'forward': 36, 'lean': 58} tables=0 remaining=23 todo=54 long=0
+TauCeti/Analysis/MellinTransform/Growth.lean: {'math': 28, 'todo': 2, 'forward': 1, 'lean': 5} tables=0 remaining=2 todo=2 long=0
+TauCeti/Analysis/MellinTransform/IntervalSupport.lean: {'math': 11, 'forward': 2, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Analysis/MellinTransform/LineShift.lean: {'math': 18, 'todo': 7, 'name': 2, 'module': 1, 'forward': 2, 'lean': 5} tables=0 remaining=1 todo=7 long=0
+TauCeti/Analysis/MellinTransform/HandelsmanLew.lean: {'todo': 39, 'math': 75, 'name': 4, 'forward': 4, 'lean': 8} tables=0 remaining=25 todo=39 long=0
+TauCeti/Analysis/MellinTransform/LogPowerKernel.lean: {'math': 95, 'todo': 4, 'forward_lean': 1, 'forward': 14} tables=0 remaining=0 todo=4 long=0
+TauCeti/Analysis/MellinTransform/Plancherel.lean: {'todo': 2, 'math': 6, 'name': 2, 'module': 1} tables=0 remaining=2 todo=2 long=0
+TauCeti/Analysis/MellinTransform/NormalizedContinuation.lean: {'math': 106, 'forward': 12, 'todo': 5, 'lean': 11, 'name': 1} tables=0 remaining=1 todo=5 long=0
+TauCeti/Analysis/MellinTransform/FractionalIntegral.lean: {'math': 162, 'todo': 23, 'forward': 17, 'name': 7, 'module': 2, 'forward_lean': 2, 'lean': 12} tables=0 remaining=4 todo=23 long=0
+TauCeti/Analysis/MellinTransform/PowerLog.lean: {'math': 53, 'todo': 3, 'lean': 2, 'forward': 1, 'name': 1} tables=0 remaining=2 todo=3 long=0
+TauCeti/Analysis/MellinTransform/Series.lean: {'math': 3, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Analysis/MellinTransform/Sawtooth.lean: {'todo': 10, 'forward_lean': 1, 'math': 20, 'forward': 4, 'name': 2} tables=0 remaining=0 todo=10 long=0
+TauCeti/Analysis/MellinTransform/ShortInterval.lean: {'math': 11, 'todo': 5, 'name': 1, 'lean': 1} tables=0 remaining=3 todo=5 long=0
+TauCeti/Analysis/MellinTransform/StripBounds.lean: {'lean': 2, 'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/MellinTransform/TruncatedInversion.lean: {'math': 14, 'todo': 5, 'name': 1, 'forward': 1, 'lean': 1} tables=0 remaining=2 todo=5 long=0
+TauCeti/Analysis/MellinTransform/Regularization.lean: {'todo': 29, 'math': 140, 'name': 6, 'forward': 4, 'lean': 29} tables=0 remaining=12 todo=29 long=0
+TauCeti/Analysis/MellinTransform/Uniqueness.lean: {'name': 1, 'todo': 2, 'math': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Analysis/MellinTransform/UpperTail.lean: {'math': 75, 'todo': 9, 'name': 1, 'module-unchecked': 1, 'forward': 11, 'lean': 12} tables=0 remaining=2 todo=9 long=0
+TauCeti/Analysis/MellinTransform/WeightedPlancherel.lean: {'math': 56, 'forward_lean': 1, 'todo': 8, 'module': 1, 'forward': 5, 'name': 2, 'lean': 7} tables=0 remaining=2 todo=8 long=0
+TauCeti/Analysis/MellinTransform/WeightedReal.lean: {'todo': 2, 'lean': 1} tables=0 remaining=0 todo=2 long=0
+TauCeti/Analysis/MellinTransform/Stieltjes.lean: {'math': 166, 'todo': 35, 'name': 12, 'forward': 18, 'lean': 24} tables=0 remaining=4 todo=35 long=0
+TauCeti/Analysis/MellinTransform/Windows.lean: {'math': 5, 'name': 1} tables=0 remaining=0 todo=0 long=0

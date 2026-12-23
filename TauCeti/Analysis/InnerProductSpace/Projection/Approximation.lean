@@ -8,42 +8,49 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 public import Mathlib.Analysis.InnerProductSpace.Subspace
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximation and expansion by orthogonal projections
 
-Let `U i` be subspaces of an inner product space `E`, indexed along a filter `l`, such that every
-vector is a limit along `l` of vectors `w i ∈ U i`; the subspaces need not be nested, as in a
-sequence of finite-element spaces on refined meshes. By the best-approximation property, the
-orthogonal projections onto `U i` then converge pointwise to the identity, and since they have
-norm at most `1`, they also map convergent families to convergent families. Mathlib's
-`Submodule.starProjection_tendsto_self` is the case of a monotone family with dense union.
+Let $`U(i)` be subspaces of an inner product space $`E`, indexed along a filter $`l`, such that
+every vector is a limit along $`l` of vectors $`w i \in U i`; the subspaces need not be nested, as
+in a sequence of finite-element spaces on refined meshes. By the best-approximation property, the
+orthogonal projections onto $`U(i)` then converge pointwise to the identity, and since they have
+norm at most $`1`, they also map convergent families to convergent families. Mathlib's
+{name}`Submodule.starProjection_tendsto_self` is the case of a monotone family with dense union.
 
-For mutually orthogonal subspaces `V i` that admit orthogonal projections, every vector in the
-closure of `⨆ i, V i` is the unconditional sum of its projections onto the `V i`. This expansion
-requires no completeness assumption on `E` and yields the Wiener chaos expansion when applied
-to the Wiener chaoses.
+For mutually orthogonal subspaces $`V(i)` that admit orthogonal projections, every vector in the
+closure of $`\bigsqcup_i V(i)` is the unconditional sum of its projections onto the $`V(i)`. This
+expansion requires no completeness assumption on $`E` and yields the Wiener chaos expansion when
+applied to the Wiener chaoses.
 
 ## Main results
 
-* `Submodule.tendsto_starProjection_self_of_exists_tendsto`: if `v` is a limit of
-  vectors of `U i`, the projections of `v` onto `U i` converge to `v`.
-* `Submodule.tendsto_starProjection_of_tendsto`: if the projections onto `U i` converge to `v`
-  at `v` and `v i → v`, then the projections of `v i` converge to `v`.
-* `Submodule.tendsto_starProjection_self_of_tendsto_infDist`: if the distance of `v` to `U i`
-  tends to `0`, the projections of `v` onto `U i` converge to `v`.
-* `OrthogonalFamily.hasSum_starProjection`: for an orthogonal family of subspaces `V i`, every
-  vector in the closure of their span is the sum of its projections onto the `V i`.
-* `OrthogonalFamily.sum_norm_sq_starProjection_le` and
-  `OrthogonalFamily.summable_norm_sq_starProjection`: Bessel's inequality for the projections of
-  any vector onto an orthogonal family of subspaces.
-* `TauCeti.tendsto_starProjection_span_finset_atTop`: the projections onto the spans of finite
-  sets of vectors, directed by inclusion, converge strongly to the identity.
+* {forward}`Submodule.tendsto_starProjection_self_of_exists_tendsto`: if $`v` is a limit of
+  vectors of $`U(i)`, the projections of $`v` onto $`U(i)` converge to $`v`.
+* {forward}`Submodule.tendsto_starProjection_of_tendsto`: if the projections onto $`U(i)` converge
+  to $`v` at $`v` and $`v i \to v`, then the projections of $`v(i)` converge to $`v`.
+* {forward}`Submodule.tendsto_starProjection_self_of_tendsto_infDist`: if the distance of $`v` to
+  $`U(i)` tends to $`0`, the projections of $`v` onto $`U(i)` converge to $`v`.
+* {forward}`OrthogonalFamily.hasSum_starProjection`: for an orthogonal family of subspaces $`V(i)`,
+  every vector in the closure of their span is the sum of its projections onto the $`V(i)`.
+* {forward}`OrthogonalFamily.sum_norm_sq_starProjection_le` and
+  {forward}`OrthogonalFamily.summable_norm_sq_starProjection`: Bessel's inequality for the
+  projections of any vector onto an orthogonal family of subspaces.
+* {forward}`TauCeti.tendsto_starProjection_span_finset_atTop`: the projections onto the spans of
+  finite sets of vectors, directed by inclusion, converge strongly to the identity.
 
-The lemmas `tendsto_starProjection_self_of_exists_tendsto` and
-`tendsto_starProjection_of_tendsto` are adapted from local steps of
-`tendsto_inner_galerkinCovariance` in
-`MSSS/Lattice/SPDE.lean` of https://github.com/bjbraams/lean-MSSS.
+The lemmas
+{forward (full := Submodule.tendsto_starProjection_self_of_exists_tendsto)}`tendsto_starProjection_self_of_exists_tendsto`
+and
+{forward (full := Submodule.tendsto_starProjection_of_tendsto)}`tendsto_starProjection_of_tendsto`
+are adapted from local steps of
+{name (scope := "TauCeti.NumericalAnalysis.Galerkin.Covariance")}`TauCeti.tendsto_inner_galerkinCovariance`
+in [MSSS/Lattice/SPDE.lean](https://github.com/bjbraams/lean-MSSS/blob/main/MSSS/Lattice/SPDE.lean)
+of https://github.com/bjbraams/lean-MSSS.
 -/
 
 public section
@@ -56,8 +63,8 @@ namespace Submodule
 variable {𝕜 E ι : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   {l : Filter ι} {U : ι → Submodule 𝕜 E} [∀ i, (U i).HasOrthogonalProjection]
 
-/-- If `v` is a limit along `l` of vectors `w i ∈ U i`, then the orthogonal projections
-of `v` onto `U i` converge to `v`. -/
+/-- If {lean}`v` is a limit along {lean}`l` of vectors $`w i \in U i`, then the orthogonal
+projections of {lean}`v` onto $`U(i)` converge to {lean}`v`. -/
 theorem tendsto_starProjection_self_of_exists_tendsto {v : E}
     (hv : ∃ w : ι → E, (∀ i, w i ∈ U i) ∧ Tendsto w l (𝓝 v)) :
     Tendsto (fun i ↦ (U i).starProjection v) l (𝓝 v) := by
@@ -70,16 +77,16 @@ theorem tendsto_starProjection_self_of_exists_tendsto {v : E}
       ciInf_le ⟨0, Set.forall_mem_range.mpr fun _ ↦ norm_nonneg _⟩ (⟨w i, hw i⟩ : U i)
     _ = ‖w i - v‖ := norm_sub_rev _ _
 
-/-- If the distance of `v` to `U i` tends to `0`, then the orthogonal projections of `v` onto
-`U i` converge to `v`. -/
+/-- If the distance of {lean}`v` to $`U(i)` tends to $`0`, then the orthogonal projections of
+{lean}`v` onto $`U(i)` converge to {lean}`v`. -/
 theorem tendsto_starProjection_self_of_tendsto_infDist {v : E}
     (hv : Tendsto (fun i ↦ Metric.infDist v (U i : Set E)) l (𝓝 0)) :
     Tendsto (fun i ↦ (U i).starProjection v) l (𝓝 v) := by
   rw [tendsto_iff_dist_tendsto_zero]
   simpa only [dist_comm _ v, dist_starProjection_eq_infDist] using hv
 
-/-- If the orthogonal projections onto `U i` converge to `v` at `v` and `v i → v`, then the
-projections of `v i` onto `U i` converge to `v`. -/
+/-- If the orthogonal projections onto $`U(i)` converge to {lean}`v` at {lean}`v` and $`v i \to v`,
+then the projections of $`v(i)` onto $`U(i)` converge to {lean}`v`. -/
 theorem tendsto_starProjection_of_tendsto {v : ι → E} {v₀ : E}
     (hU : Tendsto (fun i ↦ (U i).starProjection v₀) l (𝓝 v₀)) (hv : Tendsto v l (𝓝 v₀)) :
     Tendsto (fun i ↦ (U i).starProjection (v i)) l (𝓝 v₀) := by
@@ -90,10 +97,11 @@ theorem tendsto_starProjection_of_tendsto {v : ι → E} {v₀ : E}
       (fun i ↦ (U i).norm_starProjection_apply_le _) hv
   simpa only [map_sub, sub_add_cancel, zero_add] using herr.add hU
 
-/-- **Expansion along an orthogonal family of subspaces.** If the subspaces `V i` are mutually
-orthogonal and admit orthogonal projections, every vector `x` in the closure of their span is the
-unconditional sum of its projections onto the `V i`. No completeness of `E` is needed: the
-partial sum over a finite set `s` is the best approximation of `x` in `⨆ i ∈ s, V i`. -/
+/-- *Expansion along an orthogonal family of subspaces.* If the subspaces $`V(i)` are mutually
+orthogonal and admit orthogonal projections, every vector {lean}`x` in the closure of their span is
+the unconditional sum of its projections onto the $`V(i)`. No completeness of {lean}`E` is needed:
+the partial sum over a finite set $`s` is the best approximation of {lean}`x` in
+$`\bigsqcup_{i \in s} V(i)`. -/
 theorem _root_.OrthogonalFamily.hasSum_starProjection {V : ι → Submodule 𝕜 E}
     [∀ i, (V i).HasOrthogonalProjection]
     (hV : OrthogonalFamily 𝕜 (fun i ↦ V i) fun i ↦ (V i).subtypeₗᵢ) {x : E}
@@ -133,8 +141,8 @@ theorem _root_.OrthogonalFamily.hasSum_starProjection {V : ι → Submodule 𝕜
   rw [dist_eq_norm, norm_sub_rev]
   nlinarith [norm_nonneg (x - y), norm_nonneg (x - a), sq_nonneg ‖y - a‖]
 
-/-- **Bessel's inequality for an orthogonal family of subspaces**, for finite sums: the squared
-norms of the projections of `x` onto finitely many members add up to at most `‖x‖²`. -/
+/-- *Bessel's inequality for an orthogonal family of subspaces*, for finite sums: the squared
+norms of the projections of {lean}`x` onto finitely many members add up to at most $`\|x\|^2`. -/
 theorem _root_.OrthogonalFamily.sum_norm_sq_starProjection_le {V : ι → Submodule 𝕜 E}
     [∀ i, (V i).HasOrthogonalProjection]
     (hV : OrthogonalFamily 𝕜 (fun i ↦ V i) fun i ↦ (V i).subtypeₗᵢ) (x : E) (s : Finset ι) :
@@ -152,8 +160,8 @@ theorem _root_.OrthogonalFamily.sum_norm_sq_starProjection_le {V : ι → Submod
   rw [← hy]
   nlinarith [sq_nonneg (‖y‖ - ‖x‖)]
 
-/-- **Bessel's inequality for an orthogonal family of subspaces**: the squared norms of the
-projections of `x` onto the members are summable. -/
+/-- *Bessel's inequality for an orthogonal family of subspaces*: the squared norms of the
+projections of {lean}`x` onto the members are summable. -/
 theorem _root_.OrthogonalFamily.summable_norm_sq_starProjection {V : ι → Submodule 𝕜 E}
     [∀ i, (V i).HasOrthogonalProjection]
     (hV : OrthogonalFamily 𝕜 (fun i ↦ V i) fun i ↦ (V i).subtypeₗᵢ) (x : E) :

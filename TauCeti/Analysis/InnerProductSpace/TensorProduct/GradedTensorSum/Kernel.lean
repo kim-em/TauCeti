@@ -9,71 +9,82 @@ public import TauCeti.Analysis.InnerProductSpace.TensorProduct.GradedTensorSum.I
 import TauCeti.Analysis.InnerProductSpace.Spectral.BlockSum
 import TauCeti.LinearAlgebra.Eigenspace.Trace
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The even and odd parts of the kernel of the graded tensor sum
 
-Let `S = b.diagonalPMap λ` and `T = c.diagonalPMap μ` be self-adjoint operators on Hilbert spaces
-`E` and `F`, diagonal in Hilbert bases `b` and `c` with real eigenvalues and finite-dimensional
-kernels, and let `Γ` and `Γ'` be gradings of `E` and `F` anticommuting with `S` and `T`. The
-kernel of the graded tensor sum `D = S ⊗ 1 + Γ ⊗ T` (`HilbertBasis.gradedTensorSum`) is
-`ker S ⊗ ker T`, and its parts that are even and odd for the total grading `Γ ⊗ Γ'` are
+Let $`S = \operatorname{diagonalPMap}_b(\lambda)` and $`T = \operatorname{diagonalPMap}_c(\mu)` be
+self-adjoint operators on Hilbert spaces $`E` and $`F`, diagonal in Hilbert bases $`b` and $`c` with
+real eigenvalues and finite-dimensional kernels, and let $`\Gamma` and $`\Gamma'` be gradings of
+$`E` and $`F` anticommuting with $`S` and $`T`. The kernel of the graded tensor sum
+$`D = S \otimes 1 + \Gamma \otimes T` ({name}`HilbertBasis.gradedTensorSum`) is
+$`\ker S \otimes \ker T`, and its parts that are even and odd for the total grading
+$`\Gamma \otimes \Gamma'` are
 
-`(ker D)₊ ≅ ((ker S)₊ ⊗ (ker T)₊) × ((ker S)₋ ⊗ (ker T)₋)`,
-`(ker D)₋ ≅ ((ker S)₋ ⊗ (ker T)₊) × ((ker S)₊ ⊗ (ker T)₋)`
+$`(\ker D)_+ \cong ((\ker S)_+ \otimes (\ker T)_+) \times ((\ker S)_- \otimes (\ker T)_-)`,
+$`(\ker D)_- \cong ((\ker S)_- \otimes (\ker T)_+) \times ((\ker S)_+ \otimes (\ker T)_-)`
 
-(`HilbertBasis.gradedTensorSumKerEvenEquiv`, `HilbertBasis.gradedTensorSumKerOddEquiv`), through
-the inclusions `x ⊗ y ↦ x ⊗ₜ y` of pure tensors of kernel vectors. Here `(·)₊` and `(·)₋` are the
-`±1`-eigenspaces of the respective gradings.
+({forward}`HilbertBasis.gradedTensorSumKerEvenEquiv`,
+{forward}`HilbertBasis.gradedTensorSumKerOddEquiv`), through the inclusions
+$`x \otimes y \mapsto x \otimes_t y` of pure tensors of kernel vectors. Here $`(\cdot)_+` and
+$`(\cdot)_-` are the $`\pm1`-eigenspaces of the respective gradings.
 
-For the Hermitian dilations `S = D_A = [[0, A†], [A, 0]]` and `T = D_B` of closed densely defined
-operators `A : V₀ → V₁` and `B : W₀ → W₁`, graded by `Γ = 1 ⊕ -1`, the even and odd parts of
-`ker D_A` are `ker A` and `ker A†` (`LinearPMap.kerHermitianDilationEvenEquiv`). So
+For the Hermitian dilations $`S = D_A = \begin{pmatrix} 0 & A^\dagger \\ A & 0 \end{pmatrix}` and
+$`T = D_B` of closed densely defined operators $`A : V_0 \to V_1` and $`B : W_0 \to W_1`, graded by
+$`\Gamma = 1 \oplus -1`, the even and odd parts of $`\ker D_A` are $`\ker A` and $`\ker A^\dagger`
+({name}`LinearPMap.kerHermitianDilationEvenEquiv`). So
 
-`(ker D)₊ ≅ (ker A ⊗ ker B) × (ker A† ⊗ ker B†)`,
-`(ker D)₋ ≅ (ker A† ⊗ ker B) × (ker A ⊗ ker B†)`
+$`(\ker D)_+ \cong (\ker A \otimes \ker B) \times (\ker A^\dagger \otimes \ker B^\dagger)`,
+$`(\ker D)_- \cong (\ker A^\dagger \otimes \ker B) \times (\ker A \otimes \ker B^\dagger)`
 
-(`HilbertBasis.gradedTensorSumKerEvenEquivOfHermitianDilation`,
-`HilbertBasis.gradedTensorSumKerOddEquivOfHermitianDilation`). The graded tensor sum `D` is odd for
-`Γ ⊗ Γ` (`HilbertBasis.mapLCompletion_mem_graph_gradedTensorSum`) and self-adjoint, so `(ker D)₊` is
-the kernel of its even-to-odd block `D⁺` and `(ker D)₋` that of the adjoint of `D⁺`, the cokernel
-of `D⁺` when its range is closed. With `coker A ≅ ker A†` these are the identifications of Atiyah
-and Singer
+({forward}`HilbertBasis.gradedTensorSumKerEvenEquivOfHermitianDilation`,
+{forward}`HilbertBasis.gradedTensorSumKerOddEquivOfHermitianDilation`). The graded tensor sum $`D`
+is odd for $`\Gamma \otimes \Gamma` ({name}`HilbertBasis.mapLCompletion_mem_graph_gradedTensorSum`)
+and self-adjoint, so $`(\ker D)_+` is the kernel of its even-to-odd block $`D^+` and $`(\ker D)_-`
+that of the adjoint of $`D^+`, the cokernel of $`D^+` when its range is closed. With
+$`\operatorname{coker} A \cong \ker A^\dagger` these are the identifications of Atiyah and Singer
 
-`ker D⁺ ≅ (ker A ⊗ ker B) ⊕ (coker A ⊗ coker B)`,
-`coker D⁺ ≅ (coker A ⊗ ker B) ⊕ (ker A ⊗ coker B)`,
+$`\ker D^+ \cong (\ker A \otimes \ker B) \oplus (\operatorname{coker}(A) \otimes \operatorname{coker}(B))`,
+$`\operatorname{coker}(D^+) \cong (\operatorname{coker}(A) \otimes \ker B) \oplus (\ker A \otimes \operatorname{coker}(B))`,
 
-whose difference of dimensions is `index A · index B`
-(`HilbertBasis.finrank_ker_gradedTensorSum_inf_eigenspace_sub_of_hermitianDilation`). The maps are
-built from inclusions of kernels only, so any operators commuting with `A`, `A†`, `B` and `B†`,
-such as group actions, act compatibly on both sides.
+whose difference of dimensions is $`\operatorname{index}(A) \cdot \operatorname{index}(B)`
+({name}`HilbertBasis.finrank_ker_gradedTensorSum_inf_eigenspace_sub_of_hermitianDilation`). The maps
+are built from inclusions of kernels only, so any operators commuting with $`A`, $`A^\dagger`, $`B`
+and $`B^\dagger`, such as group actions, act compatibly on both sides.
 
-The proof compares dimensions. The four inclusions land in `ker D` (`ker D` is `ker S ⊗ ker T`),
-the even pair in `(ker D)₊` and the odd pair in `(ker D)₋`. Each pair is injective, since `Γ ⊗ 1`
-acts by `1` on the first summand and by `-1` on the second. Since `ker S`, `ker T` and `ker D` split
-into their even and odd parts, the dimensions of the four sources add up to
-`dim ker S · dim ker T = dim ker D = dim (ker D)₊ + dim (ker D)₋`, so both injections are onto.
+The proof compares dimensions. The four inclusions land in $`\ker D` ($`\ker D` is
+$`\ker S \otimes \ker T`), the even pair in $`(\ker D)_+` and the odd pair in $`(\ker D)_-`. Each
+pair is injective, since $`\Gamma \otimes 1` acts by $`1` on the first summand and by $`-1` on the
+second. Since $`\ker S`, $`\ker T` and $`\ker D` split into their even and odd parts, the dimensions
+of the four sources add up to
+$`\dim \ker S \cdot \dim \ker T = \dim \ker D = \dim (\ker D)_+ + \dim (\ker D)_-`, so both
+injections are onto.
 
 ## Main results
 
-* `HilbertBasis.coe_tmul_mem_ker_gradedTensorSum`: `x ⊗ₜ y ∈ ker D` for `x ∈ ker S`, `y ∈ ker T`.
-* `HilbertBasis.finiteDimensional_ker_gradedTensorSum`: `ker D` is finite-dimensional when `ker S`
-  and `ker T` are.
-* `HilbertBasis.gradedTensorSumKerEvenEquiv`, `HilbertBasis.gradedTensorSumKerOddEquiv`: the even
-  and odd parts of `ker D` in terms of those of `ker S` and `ker T`.
-* `HilbertBasis.gradedTensorSumKerEvenEquivOfHermitianDilation`,
-  `HilbertBasis.gradedTensorSumKerOddEquivOfHermitianDilation`: for Hermitian dilations,
-  `(ker D)₊ ≅ (ker A ⊗ ker B) × (ker A† ⊗ ker B†)` and
-  `(ker D)₋ ≅ (ker A† ⊗ ker B) × (ker A ⊗ ker B†)`,
+* {forward}`HilbertBasis.coe_tmul_mem_ker_gradedTensorSum`: $`x \otimes_t y \in \ker D` for
+  $`x \in \ker S`, $`y \in \ker T`.
+* {forward}`HilbertBasis.finiteDimensional_ker_gradedTensorSum`: $`\ker D` is finite-dimensional
+  when $`\ker S` and $`\ker T` are.
+* {forward}`HilbertBasis.gradedTensorSumKerEvenEquiv`,
+  {forward}`HilbertBasis.gradedTensorSumKerOddEquiv`: the even and odd parts of $`\ker D` in terms
+  of those of $`\ker S` and $`\ker T`.
+* {forward}`HilbertBasis.gradedTensorSumKerEvenEquivOfHermitianDilation`,
+  {forward}`HilbertBasis.gradedTensorSumKerOddEquivOfHermitianDilation`: for Hermitian dilations,
+  $`(\ker D)_+ \cong (\ker A \otimes \ker B) \times (\ker A^\dagger \otimes \ker B^\dagger)` and
+  $`(\ker D)_- \cong (\ker A^\dagger \otimes \ker B) \times (\ker A \otimes \ker B^\dagger)`,
   with the dimension formulas
-  `HilbertBasis.finrank_ker_gradedTensorSum_inf_eigenspace_one_of_hermitianDilation` and
-  `HilbertBasis.finrank_ker_gradedTensorSum_inf_eigenspace_neg_one_of_hermitianDilation`.
+  {forward}`HilbertBasis.finrank_ker_gradedTensorSum_inf_eigenspace_one_of_hermitianDilation` and
+  {forward}`HilbertBasis.finrank_ker_gradedTensorSum_inf_eigenspace_neg_one_of_hermitianDilation`.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
-  §9, pp. 526–530, for the graded product `D_P ⊗ 1 + Γ ⊗ D_Q` and the kernel and cokernel of its
-  even-to-odd block.
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968), §9,
+  pp. 526–530, for the graded product $`D_P \otimes 1 + \Gamma \otimes D_Q` and the kernel and
+  cokernel of its even-to-odd block.
 -/
 
 public section
@@ -100,8 +111,8 @@ include hΓ hΓ2 hΓb
 
 /-! ### The kernel of the graded tensor sum -/
 
-/-- **Pure tensors of kernel vectors lie in the kernel** of the graded tensor sum
-`D = S ⊗ 1 + Γ ⊗ T`: if `S x = 0` and `T y = 0` then `D (x ⊗ y) = 0`. -/
+/-- *Pure tensors of kernel vectors lie in the kernel* of the graded tensor sum
+$`D = S \otimes 1 + \Gamma \otimes T`: if $`S x = 0` and $`T y = 0` then $`D (x \otimes y) = 0`. -/
 theorem coe_tmul_mem_ker_gradedTensorSum {x : E} {y : F}
     (hx : x ∈ (b.diagonalPMap fun i ↦ (lam i : 𝕜)).ker)
     (hy : y ∈ (c.diagonalPMap fun j ↦ (mu j : 𝕜)).ker) :
@@ -117,7 +128,7 @@ theorem coe_tmul_mem_ker_gradedTensorSum {x : E} {y : F}
     · rw [hy j hj, mul_zero]
   · rw [hx i hi, zero_mul]
 
-/-- The tensors of two subspaces of the kernels of `S` and `T` lie in the kernel of the graded
+/-- The tensors of two subspaces of the kernels of $`S` and $`T` lie in the kernel of the graded
 tensor sum. -/
 private theorem coe_mapIncl_mem_ker_gradedTensorSum {p : Submodule 𝕜 E} {q : Submodule 𝕜 F}
     (hp : p ≤ (b.diagonalPMap fun i ↦ (lam i : 𝕜)).ker)
@@ -130,8 +141,9 @@ private theorem coe_mapIncl_mem_ker_gradedTensorSum {p : Submodule 𝕜 E} {q : 
     rw [_root_.map_add, Completion.coe_add]
     exact add_mem hs ht
 
-/-- The kernel of the graded tensor sum `D = S ⊗ 1 + Γ ⊗ T` is finite-dimensional when the kernels
-of `S` and `T` are: it is spanned by the `b i ⊗ c j` with `λ i = 0` and `μ j = 0`. -/
+/-- The kernel of the graded tensor sum $`D = S \otimes 1 + \Gamma \otimes T` is finite-dimensional
+when the kernels of $`S` and $`T` are: it is spanned by the $`b i \otimes c j` with $`\lambda i = 0`
+and $`\mu j = 0`. -/
 theorem finiteDimensional_ker_gradedTensorSum
     [FiniteDimensional 𝕜 (b.diagonalPMap fun i ↦ (lam i : 𝕜)).ker]
     [FiniteDimensional 𝕜 (c.diagonalPMap fun j ↦ (mu j : 𝕜)).ker] :
@@ -145,8 +157,9 @@ theorem finiteDimensional_ker_gradedTensorSum
 
 /-! ### The even and odd parts of the kernel -/
 
-/-- The inclusion of `(p₁ ⊗ q₁) × (p₂ ⊗ q₂)` lands in the part of `ker D` of parity `ε` when `p₁`,
-`q₁`, `p₂` and `q₂` consist of kernel vectors of `S` and `T` whose parities multiply to `ε`. -/
+/-- The inclusion of $`(p_1 \otimes q_1) \times (p_2 \otimes q_2)` lands in the part of $`\ker D` of
+parity {lean}`ε` when {lean}`p₁`, {lean}`q₁`, {lean}`p₂` and {lean}`q₂` consist of kernel vectors of
+$`S` and $`T` whose parities multiply to {lean}`ε`. -/
 private theorem coprodMapIncl_mem {p₁ p₂ : Submodule 𝕜 E} {q₁ q₂ : Submodule 𝕜 F}
     {α₁ β₁ α₂ β₂ ε : 𝕜}
     (hp₁ : p₁ ≤ (b.diagonalPMap fun i ↦ (lam i : 𝕜)).ker ⊓ End.eigenspace (Γ : End 𝕜 E) α₁)
@@ -169,8 +182,8 @@ private theorem coprodMapIncl_mem {p₁ p₂ : Submodule 𝕜 E} {q₁ q₂ : Su
   rw [coprodMapIncl_apply]
   exact add_mem (h₁ ▸ hmem hp₁ hq₁ st.1) (h₂ ▸ hmem hp₂ hq₂ st.2)
 
-/-- The inclusion of `((ker S)₊ ⊗ (ker T)₊) × ((ker S)₋ ⊗ (ker T)₋)` into the even part of
-`ker D`. -/
+/-- The inclusion of $`((\ker S)_+ \otimes (\ker T)_+) \times ((\ker S)_- \otimes (\ker T)_-)` into
+the even part of $`\ker D`. -/
 private def kerEvenIncl :=
   LinearMap.codRestrict ((b.gradedTensorSum c lam mu Γ).ker ⊓
       End.eigenspace (mapLCompletion Γ Γ' : End 𝕜 (Completion (E ⊗[𝕜] F))) 1) _
@@ -182,8 +195,8 @@ private theorem kerEvenIncl_injective :
   rw [← LinearMap.ker_eq_bot, kerEvenIncl, LinearMap.ker_codRestrict, LinearMap.ker_eq_bot]
   exact coprodMapIncl_injective Γ (by norm_num : (1 : 𝕜) ≠ -1) inf_le_right inf_le_right
 
-/-- The inclusion of `((ker S)₋ ⊗ (ker T)₊) × ((ker S)₊ ⊗ (ker T)₋)` into the odd part of
-`ker D`. -/
+/-- The inclusion of $`((\ker S)_- \otimes (\ker T)_+) \times ((\ker S)_+ \otimes (\ker T)_-)` into
+the odd part of $`\ker D`. -/
 private def kerOddIncl :=
   LinearMap.codRestrict ((b.gradedTensorSum c lam mu Γ).ker ⊓
       End.eigenspace (mapLCompletion Γ Γ' : End 𝕜 (Completion (E ⊗[𝕜] F))) (-1)) _
@@ -201,9 +214,9 @@ variable (hΓ'2 : Γ' * Γ' = 1) (hΓ'c : ∀ j l, ⟪c l, Γ' (c j)⟫_𝕜 ≠
 
 include hΓ'2 hΓ'c
 
-/-- The inclusions of `((ker S)₊ ⊗ (ker T)₊) × ((ker S)₋ ⊗ (ker T)₋)` and of
-`((ker S)₋ ⊗ (ker T)₊) × ((ker S)₊ ⊗ (ker T)₋)` into the even and odd parts of `ker D` have sources
-of the same dimensions as their targets. -/
+/-- The inclusions of $`((\ker S)_+ \otimes (\ker T)_+) \times ((\ker S)_- \otimes (\ker T)_-)` and
+of $`((\ker S)_- \otimes (\ker T)_+) \times ((\ker S)_+ \otimes (\ker T)_-)` into the even and odd
+parts of $`\ker D` have sources of the same dimensions as their targets. -/
 private theorem finrank_prod_tensorProduct_eq_finrank_ker_gradedTensorSum_inf_eigenspace :
     finrank 𝕜 ((↥((b.diagonalPMap fun i ↦ (lam i : 𝕜)).ker ⊓ End.eigenspace (Γ : End 𝕜 E) 1) ⊗[𝕜]
         ↥((c.diagonalPMap fun j ↦ (mu j : 𝕜)).ker ⊓ End.eigenspace (Γ' : End 𝕜 F) 1)) ×
@@ -245,11 +258,11 @@ private theorem finrank_prod_tensorProduct_eq_finrank_ker_gradedTensorSum_inf_ei
   rw [hND] at hN
   omega
 
-/-- **The even part of the kernel of the graded tensor sum.** For gradings `Γ` and `Γ'`
-anticommuting with `S` and `T`, whose kernels are finite-dimensional, the vectors of
-`ker (S ⊗ 1 + Γ ⊗ T)` fixed by the total grading `Γ ⊗ Γ'` are
-`((ker S)₊ ⊗ (ker T)₊) × ((ker S)₋ ⊗ (ker T)₋)`, the sums of tensors of kernel vectors of equal
-parity (`HilbertBasis.coe_gradedTensorSumKerEvenEquiv_apply`). -/
+/-- *The even part of the kernel of the graded tensor sum.* For gradings {lean}`Γ` and {lean}`Γ'`
+anticommuting with $`S` and $`T`, whose kernels are finite-dimensional, the vectors of
+$`\ker (S \otimes 1 + \Gamma \otimes T)` fixed by the total grading $`\Gamma \otimes \Gamma'` are
+$`((\ker S)_+ \otimes (\ker T)_+) \times ((\ker S)_- \otimes (\ker T)_-)`, the sums of tensors of
+kernel vectors of equal parity ({forward}`HilbertBasis.coe_gradedTensorSumKerEvenEquiv_apply`). -/
 def gradedTensorSumKerEvenEquiv :
     ((↥((b.diagonalPMap fun i ↦ (lam i : 𝕜)).ker ⊓ End.eigenspace (Γ : End 𝕜 E) 1) ⊗[𝕜]
         ↥((c.diagonalPMap fun j ↦ (mu j : 𝕜)).ker ⊓ End.eigenspace (Γ' : End 𝕜 F) 1)) ×
@@ -263,8 +276,8 @@ def gradedTensorSumKerEvenEquiv :
       (finrank_prod_tensorProduct_eq_finrank_ker_gradedTensorSum_inf_eigenspace hΓ hΓ2 hΓb hΓ'2
         hΓ'c).1).1 (kerEvenIncl_injective hΓ hΓ2 hΓb)⟩
 
-/-- `HilbertBasis.gradedTensorSumKerEvenEquiv` sends a pair of tensors of kernel vectors to the sum
-of their inclusions. -/
+/-- {name}`HilbertBasis.gradedTensorSumKerEvenEquiv` sends a pair of tensors of kernel vectors to
+the sum of their inclusions. -/
 @[simp]
 theorem coe_gradedTensorSumKerEvenEquiv_apply
     (st : (↥((b.diagonalPMap fun i ↦ (lam i : 𝕜)).ker ⊓ End.eigenspace (Γ : End 𝕜 E) 1) ⊗[𝕜]
@@ -275,11 +288,11 @@ theorem coe_gradedTensorSumKerEvenEquiv_apply
       (mapIncl _ _ st.1 : Completion (E ⊗[𝕜] F)) + (mapIncl _ _ st.2 : Completion (E ⊗[𝕜] F)) :=
   coprodMapIncl_apply st
 
-/-- **The odd part of the kernel of the graded tensor sum.** For gradings `Γ` and `Γ'`
-anticommuting with `S` and `T`, whose kernels are finite-dimensional, the vectors of
-`ker (S ⊗ 1 + Γ ⊗ T)` negated by the total grading `Γ ⊗ Γ'` are
-`((ker S)₋ ⊗ (ker T)₊) × ((ker S)₊ ⊗ (ker T)₋)`, the sums of tensors of kernel vectors of
-opposite parity (`HilbertBasis.coe_gradedTensorSumKerOddEquiv_apply`). -/
+/-- *The odd part of the kernel of the graded tensor sum.* For gradings {lean}`Γ` and {lean}`Γ'`
+anticommuting with $`S` and $`T`, whose kernels are finite-dimensional, the vectors of
+$`\ker (S \otimes 1 + \Gamma \otimes T)` negated by the total grading $`\Gamma \otimes \Gamma'` are
+$`((\ker S)_- \otimes (\ker T)_+) \times ((\ker S)_+ \otimes (\ker T)_-)`, the sums of tensors of
+kernel vectors of opposite parity ({forward}`HilbertBasis.coe_gradedTensorSumKerOddEquiv_apply`). -/
 def gradedTensorSumKerOddEquiv :
     ((↥((b.diagonalPMap fun i ↦ (lam i : 𝕜)).ker ⊓ End.eigenspace (Γ : End 𝕜 E) (-1)) ⊗[𝕜]
         ↥((c.diagonalPMap fun j ↦ (mu j : 𝕜)).ker ⊓ End.eigenspace (Γ' : End 𝕜 F) 1)) ×
@@ -293,8 +306,8 @@ def gradedTensorSumKerOddEquiv :
       (finrank_prod_tensorProduct_eq_finrank_ker_gradedTensorSum_inf_eigenspace hΓ hΓ2 hΓb hΓ'2
         hΓ'c).2).1 (kerOddIncl_injective hΓ hΓ2 hΓb)⟩
 
-/-- `HilbertBasis.gradedTensorSumKerOddEquiv` sends a pair of tensors of kernel vectors to the sum
-of their inclusions. -/
+/-- {name}`HilbertBasis.gradedTensorSumKerOddEquiv` sends a pair of tensors of kernel vectors to the
+sum of their inclusions. -/
 @[simp]
 theorem coe_gradedTensorSumKerOddEquiv_apply
     (st : (↥((b.diagonalPMap fun i ↦ (lam i : 𝕜)).ker ⊓ End.eigenspace (Γ : End 𝕜 E) (-1)) ⊗[𝕜]
@@ -323,15 +336,15 @@ variable {A : V₀ →ₗ.[𝕜] V₁} {lam : ι → ℝ} {b : HilbertBasis ι �
 
 include hA hAd hb
 
-/-- The Hermitian dilation `D_A` is the diagonal operator of its eigenvalues, so its kernel is
-finite-dimensional when that of `D_A` is. -/
+/-- The Hermitian dilation $`D_A` is the diagonal operator of its eigenvalues, so its kernel is
+finite-dimensional when that of $`D_A` is. -/
 private theorem finiteDimensional_ker_diagonalPMap_of_hermitianDilation
     [FiniteDimensional 𝕜 A.hermitianDilation.ker] :
     FiniteDimensional 𝕜 (b.diagonalPMap fun i ↦ (lam i : 𝕜)).ker :=
   (isSelfAdjoint_hermitianDilation hA hAd).eq_diagonalPMap hb ▸ inferInstance
 
-/-- `LinearPMap.kerHermitianDilationEvenEquiv` with `D_A` written as the diagonal operator of its
-eigenvalues. -/
+/-- {name}`LinearPMap.kerHermitianDilationEvenEquiv` with $`D_A` written as the diagonal operator of
+its eigenvalues. -/
 private def kerEquivDiagonalPMapEven :
     A.ker ≃ₗ[𝕜] ↥((b.diagonalPMap fun i ↦ (lam i : 𝕜)).ker ⊓ End.eigenspace
       ((ContinuousLinearMap.id 𝕜 V₀).withLpProdMap 2 (-ContinuousLinearMap.id 𝕜 V₁) :
@@ -339,8 +352,8 @@ private def kerEquivDiagonalPMapEven :
   A.kerHermitianDilationEvenEquiv.trans (LinearEquiv.ofEq _ _ (by
     rw [(isSelfAdjoint_hermitianDilation hA hAd).eq_diagonalPMap hb]))
 
-/-- `LinearPMap.kerHermitianDilationOddEquiv` with `D_A` written as the diagonal operator of its
-eigenvalues. -/
+/-- {name}`LinearPMap.kerHermitianDilationOddEquiv` with $`D_A` written as the diagonal operator of
+its eigenvalues. -/
 private def kerAdjointEquivDiagonalPMapOdd :
     A†.ker ≃ₗ[𝕜] ↥((b.diagonalPMap fun i ↦ (lam i : 𝕜)).ker ⊓ End.eigenspace
       ((ContinuousLinearMap.id 𝕜 V₀).withLpProdMap 2 (-ContinuousLinearMap.id 𝕜 V₁) :
@@ -365,14 +378,16 @@ variable
 
 include hA hAd hB hBd hb hc
 
-/-- **The even part of the kernel of the graded tensor sum of two Hermitian dilations.** Let `A`
-and `B` be closed densely defined operators whose Hermitian dilations `D_A = [[0, A†], [A, 0]]`
-and `D_B` have finite-dimensional kernels and Hilbert bases `b` and `c` of eigenvectors with real
-eigenvalues `λ` and `μ`, graded by `Γ = 1 ⊕ -1`. The vectors of `ker (D_A ⊗ 1 + Γ ⊗ D_B)` fixed
-by the total grading `Γ ⊗ Γ` are `(ker A ⊗ ker B) × (ker A† ⊗ ker B†)`, through
-`x ⊗ y ↦ (x, 0) ⊗ (y, 0)` and `x' ⊗ y' ↦ (0, x') ⊗ (0, y')`
-(`HilbertBasis.coe_gradedTensorSumKerEvenEquivOfHermitianDilation_apply_tmul`). This is the
-kernel of the even-to-odd block `D⁺` of `D`. -/
+/-- *The even part of the kernel of the graded tensor sum of two Hermitian dilations.* Let {lean}`A`
+and {lean}`B` be closed densely defined operators whose Hermitian dilations
+$`D_A = \begin{pmatrix} 0 & A^\dagger \\ A & 0 \end{pmatrix}` and $`D_B` have finite-dimensional
+kernels and Hilbert bases {lean}`b` and {lean}`c` of eigenvectors with real eigenvalues $`\lambda`
+and $`\mu`, graded by $`\Gamma = 1 \oplus -1`. The vectors of
+$`\ker (D_A \otimes 1 + \Gamma \otimes D_B)` fixed by the total grading $`\Gamma \otimes \Gamma` are
+$`(\ker A \otimes \ker B) \times (\ker A^\dagger \otimes \ker B^\dagger)`, through
+$`x \otimes y \mapsto (x, 0) \otimes (y, 0)` and $`x' \otimes y' \mapsto (0, x') \otimes (0, y')`
+({forward}`HilbertBasis.coe_gradedTensorSumKerEvenEquivOfHermitianDilation_apply_tmul`). This is the
+kernel of the even-to-odd block $`D^+` of $`D`. -/
 def gradedTensorSumKerEvenEquivOfHermitianDilation :
     ((A.ker ⊗[𝕜] B.ker) × (A†.ker ⊗[𝕜] B†.ker)) ≃ₗ[𝕜]
       ↥((b.gradedTensorSum c lam mu
@@ -393,8 +408,8 @@ def gradedTensorSumKerEvenEquivOfHermitianDilation :
     ContinuousLinearMap.withLpProdMap_id_neg_mul_self
     (eq_neg_of_inner_withLpProdMap_id_neg_ne_zero hBd hc))
 
-/-- `HilbertBasis.gradedTensorSumKerEvenEquivOfHermitianDilation` sends `(x ⊗ y, x' ⊗ y')` to
-`(x, 0) ⊗ (y, 0) + (0, x') ⊗ (0, y')`. -/
+/-- {name}`HilbertBasis.gradedTensorSumKerEvenEquivOfHermitianDilation` sends
+$`(x \otimes y, x' \otimes y')` to $`(x, 0) \otimes (y, 0) + (0, x') \otimes (0, y')`. -/
 @[simp]
 theorem coe_gradedTensorSumKerEvenEquivOfHermitianDilation_apply_tmul (x : A.ker) (y : B.ker)
     (x' : A†.ker) (y' : B†.ker) :
@@ -409,8 +424,8 @@ theorem coe_gradedTensorSumKerEvenEquivOfHermitianDilation_apply_tmul (x : A.ker
   simp [gradedTensorSumKerEvenEquivOfHermitianDilation, kerEquivDiagonalPMapEven,
     kerAdjointEquivDiagonalPMapOdd]
 
-/-- `HilbertBasis.gradedTensorSumKerEvenEquivOfHermitianDilation` sends `(x ⊗ y, 0)` to
-`(x, 0) ⊗ (y, 0)`. -/
+/-- {name}`HilbertBasis.gradedTensorSumKerEvenEquivOfHermitianDilation` sends $`(x \otimes y, 0)` to
+$`(x, 0) \otimes (y, 0)`. -/
 @[simp]
 theorem coe_gradedTensorSumKerEvenEquivOfHermitianDilation_apply_tmul_zero
     (x : A.ker) (y : B.ker) :
@@ -422,8 +437,8 @@ theorem coe_gradedTensorSumKerEvenEquivOfHermitianDilation_apply_tmul_zero
   simpa [Prod.mk_zero_zero] using
     coe_gradedTensorSumKerEvenEquivOfHermitianDilation_apply_tmul hA hAd hB hBd hb hc x y 0 0
 
-/-- `HilbertBasis.gradedTensorSumKerEvenEquivOfHermitianDilation` sends `(0, x' ⊗ y')` to
-`(0, x') ⊗ (0, y')`. -/
+/-- {name}`HilbertBasis.gradedTensorSumKerEvenEquivOfHermitianDilation` sends $`(0, x' \otimes y')`
+to $`(0, x') \otimes (0, y')`. -/
 @[simp]
 theorem coe_gradedTensorSumKerEvenEquivOfHermitianDilation_apply_zero_tmul
     (x' : A†.ker) (y' : B†.ker) :
@@ -435,14 +450,14 @@ theorem coe_gradedTensorSumKerEvenEquivOfHermitianDilation_apply_zero_tmul
   simpa [Prod.mk_zero_zero] using
     coe_gradedTensorSumKerEvenEquivOfHermitianDilation_apply_tmul hA hAd hB hBd hb hc 0 0 x' y'
 
-/-- **The odd part of the kernel of the graded tensor sum of two Hermitian dilations.** Under the
-hypotheses of `HilbertBasis.gradedTensorSumKerEvenEquivOfHermitianDilation`, the vectors of
-`ker (D_A ⊗ 1 + Γ ⊗ D_B)` negated by the total grading `Γ ⊗ Γ` are
-`(ker A† ⊗ ker B) × (ker A ⊗ ker B†)`, through `x' ⊗ y ↦ (0, x') ⊗ (y, 0)` and
-`x ⊗ y' ↦ (x, 0) ⊗ (0, y')`
-(`HilbertBasis.coe_gradedTensorSumKerOddEquivOfHermitianDilation_apply_tmul`). This is the
-kernel of the adjoint of the even-to-odd block `D⁺` of the self-adjoint operator `D`, the
-cokernel of `D⁺` when its range is closed. -/
+/-- *The odd part of the kernel of the graded tensor sum of two Hermitian dilations.* Under the
+hypotheses of {name}`HilbertBasis.gradedTensorSumKerEvenEquivOfHermitianDilation`, the vectors of
+$`\ker (D_A \otimes 1 + \Gamma \otimes D_B)` negated by the total grading $`\Gamma \otimes \Gamma`
+are $`(\ker A^\dagger \otimes \ker B) \times (\ker A \otimes \ker B^\dagger)`, through
+$`x' \otimes y \mapsto (0, x') \otimes (y, 0)` and $`x \otimes y' \mapsto (x, 0) \otimes (0, y')`
+({forward}`HilbertBasis.coe_gradedTensorSumKerOddEquivOfHermitianDilation_apply_tmul`). This is the
+kernel of the adjoint of the even-to-odd block $`D^+` of the self-adjoint operator $`D`, the
+cokernel of $`D^+` when its range is closed. -/
 def gradedTensorSumKerOddEquivOfHermitianDilation :
     ((A†.ker ⊗[𝕜] B.ker) × (A.ker ⊗[𝕜] B†.ker)) ≃ₗ[𝕜]
       ↥((b.gradedTensorSum c lam mu
@@ -463,8 +478,8 @@ def gradedTensorSumKerOddEquivOfHermitianDilation :
     ContinuousLinearMap.withLpProdMap_id_neg_mul_self
     (eq_neg_of_inner_withLpProdMap_id_neg_ne_zero hBd hc))
 
-/-- `HilbertBasis.gradedTensorSumKerOddEquivOfHermitianDilation` sends `(x' ⊗ y, x ⊗ y')` to
-`(0, x') ⊗ (y, 0) + (x, 0) ⊗ (0, y')`. -/
+/-- {name}`HilbertBasis.gradedTensorSumKerOddEquivOfHermitianDilation` sends
+$`(x' \otimes y, x \otimes y')` to $`(0, x') \otimes (y, 0) + (x, 0) \otimes (0, y')`. -/
 @[simp]
 theorem coe_gradedTensorSumKerOddEquivOfHermitianDilation_apply_tmul (x' : A†.ker) (y : B.ker)
     (x : A.ker) (y' : B†.ker) :
@@ -479,8 +494,8 @@ theorem coe_gradedTensorSumKerOddEquivOfHermitianDilation_apply_tmul (x' : A†.
   simp [gradedTensorSumKerOddEquivOfHermitianDilation, kerEquivDiagonalPMapEven,
     kerAdjointEquivDiagonalPMapOdd]
 
-/-- `HilbertBasis.gradedTensorSumKerOddEquivOfHermitianDilation` sends `(x' ⊗ y, 0)` to
-`(0, x') ⊗ (y, 0)`. -/
+/-- {name}`HilbertBasis.gradedTensorSumKerOddEquivOfHermitianDilation` sends $`(x' \otimes y, 0)` to
+$`(0, x') \otimes (y, 0)`. -/
 @[simp]
 theorem coe_gradedTensorSumKerOddEquivOfHermitianDilation_apply_tmul_zero
     (x' : A†.ker) (y : B.ker) :
@@ -492,8 +507,8 @@ theorem coe_gradedTensorSumKerOddEquivOfHermitianDilation_apply_tmul_zero
   simpa [Prod.mk_zero_zero] using
     coe_gradedTensorSumKerOddEquivOfHermitianDilation_apply_tmul hA hAd hB hBd hb hc x' y 0 0
 
-/-- `HilbertBasis.gradedTensorSumKerOddEquivOfHermitianDilation` sends `(0, x ⊗ y')` to
-`(x, 0) ⊗ (0, y')`. -/
+/-- {name}`HilbertBasis.gradedTensorSumKerOddEquivOfHermitianDilation` sends $`(0, x \otimes y')` to
+$`(x, 0) \otimes (0, y')`. -/
 @[simp]
 theorem coe_gradedTensorSumKerOddEquivOfHermitianDilation_apply_zero_tmul
     (x : A.ker) (y' : B†.ker) :
@@ -506,7 +521,7 @@ theorem coe_gradedTensorSumKerOddEquivOfHermitianDilation_apply_zero_tmul
     coe_gradedTensorSumKerOddEquivOfHermitianDilation_apply_tmul hA hAd hB hBd hb hc 0 0 x y'
 
 /-- The even part of the kernel of the graded tensor sum of two Hermitian dilations has dimension
-`dim ker A · dim ker B + dim ker A† · dim ker B†`. -/
+$`\dim \ker A \cdot \dim \ker B + \dim \ker A^\dagger \cdot \dim \ker B^\dagger`. -/
 theorem finrank_ker_gradedTensorSum_inf_eigenspace_one_of_hermitianDilation :
     finrank 𝕜 ↥((b.gradedTensorSum c lam mu
           ((ContinuousLinearMap.id 𝕜 V₀).withLpProdMap 2 (-ContinuousLinearMap.id 𝕜 V₁))).ker ⊓
@@ -523,7 +538,7 @@ theorem finrank_ker_gradedTensorSum_inf_eigenspace_one_of_hermitianDilation :
     finrank_prod, finrank_tensorProduct, finrank_tensorProduct]
 
 /-- The odd part of the kernel of the graded tensor sum of two Hermitian dilations has dimension
-`dim ker A† · dim ker B + dim ker A · dim ker B†`. -/
+$`\dim \ker A^\dagger \cdot \dim \ker B + \dim \ker A \cdot \dim \ker B^\dagger`. -/
 theorem finrank_ker_gradedTensorSum_inf_eigenspace_neg_one_of_hermitianDilation :
     finrank 𝕜 ↥((b.gradedTensorSum c lam mu
           ((ContinuousLinearMap.id 𝕜 V₀).withLpProdMap 2 (-ContinuousLinearMap.id 𝕜 V₁))).ker ⊓

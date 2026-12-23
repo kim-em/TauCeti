@@ -6,41 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Symmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric projections
 
-A symmetric idempotent endomorphism `p` of an inner product space
-(`LinearMap.IsSymmetricProjection`) is an orthogonal projection, so it splits every vector
-orthogonally: `‖y‖² = ‖p y‖² + ‖(1 - p) y‖²`.
-This is the operator form of Mathlib's `Submodule.norm_sq_eq_add_norm_sq_projection`, stated for
-the operator `p` instead of a subspace with an orthogonal projection. In particular `p` and
-`1 - p` do not increase norms. Mathlib's `IsStarProjection.norm_le` gives the first bound only on
-a complete space.
+A symmetric idempotent endomorphism $`p` of an inner product space
+({name}`LinearMap.IsSymmetricProjection`) is an orthogonal projection, so it splits every vector
+orthogonally: $`\|y\|^2 = \|p(y)\|^2 + \|(1 - p)(y)\|^2`. This is the operator form of Mathlib's
+{name (scope := "Mathlib.Analysis.InnerProductSpace.Projection.Basic")}`Submodule.norm_sq_eq_add_norm_sq_projection`,
+stated for the operator $`p` instead of a subspace with an orthogonal projection. In particular $`p`
+and $`1 - p` do not increase norms. Mathlib's {name}`IsStarProjection.norm_le` gives the first bound
+only on a complete space.
 
-The quadratic form of `p` is `⟪y, p y⟫ = ‖p y‖²`. By Mathlib's
-`LinearMap.isSymmetricProjection_iff_eq_coe_starProjection_range`, `p` is the orthogonal
-projection onto its range, whose orthogonal projection instance is
-`LinearMap.IsSymmetricProjection.hasOrthogonalProjection_range`.
+The quadratic form of $`p` is $`\langle y, p(y) \rangle = \|p(y)\|^2`. By Mathlib's
+{name (scope := "Mathlib.Analysis.InnerProductSpace.Projection.Basic")}`LinearMap.isSymmetricProjection_iff_eq_coe_starProjection_range`,
+$`p` is the orthogonal projection onto its range, whose orthogonal projection instance is
+{name (scope := "Mathlib.Analysis.InnerProductSpace.Projection.Basic")}`LinearMap.IsSymmetricProjection.hasOrthogonalProjection_range`.
 
-A symmetric `A` with `A * B = 0` has range orthogonal to that of `B`, since
-`⟪A x, B y⟫ = ⟪x, A (B y)⟫`. So a family of symmetric orthogonal idempotents is a family of
-orthogonal projections onto pairwise orthogonal subspaces, their ranges. By Cochran's theorem
-(`Module.End.tfae_isIdempotentElem_of_sum_eq_one`) this applies to symmetric endomorphisms that
-sum to the identity and whose ranks add up to the dimension; their quadratic forms are then the
-squared lengths `‖P_{K i} y‖²` of the projections onto pairwise orthogonal subspaces `K i`.
+A symmetric $`A` with $`A \cdot B = 0` has range orthogonal to that of $`B`, since
+$`\langle A(x), B(y) \rangle = \langle x, A(B(y)) \rangle`. So a family of symmetric orthogonal
+idempotents is a family of orthogonal projections onto pairwise orthogonal subspaces, their ranges.
+By Cochran's theorem
+({name (scope := "TauCeti.LinearAlgebra.End.Cochran")}`Module.End.tfae_isIdempotentElem_of_sum_eq_one`)
+this applies to symmetric endomorphisms that sum to the identity and whose ranks add up to the
+dimension; their quadratic forms are then the squared lengths $`\|P_{K(i)}(y)\|^2` of the
+projections onto pairwise orthogonal subspaces $`K(i)`.
 
 ## Main results
 
-* `ContinuousLinearMap.isSymmetricProjection_of_apply`: an idempotent self-adjoint continuous
-  linear map is a symmetric projection.
-* `LinearMap.IsSymmetricProjection.norm_sq_eq_add_norm_sq`: `‖y‖² = ‖p y‖² + ‖(1 - p) y‖²`.
-* `LinearMap.IsSymmetricProjection.norm_apply_le`: `‖p y‖ ≤ ‖y‖`.
-* `LinearMap.IsSymmetricProjection.norm_sub_apply_le`: `‖y - p y‖ ≤ ‖y‖`.
-* `LinearMap.IsSymmetricProjection.inner_self_apply_eq_norm_sq`: `⟪y, p y⟫ = ‖p y‖²`.
-* `LinearMap.IsSymmetric.isOrtho_range_of_mul_eq_zero`: if `A` is symmetric and `A * B = 0`, the
-  ranges of `A` and `B` are orthogonal.
-* `LinearMap.IsSymmetric.pairwise_isOrtho_range`: symmetric endomorphisms whose pairwise
+* {forward}`ContinuousLinearMap.isSymmetricProjection_of_apply`: an idempotent self-adjoint
+  continuous linear map is a symmetric projection.
+* {forward}`LinearMap.IsSymmetricProjection.norm_sq_eq_add_norm_sq`:
+  $`\|y\|^2 = \|p(y)\|^2 + \|(1 - p)(y)\|^2`.
+* {forward}`LinearMap.IsSymmetricProjection.norm_apply_le`: $`\|p y\| \le \|y\|`.
+* {forward}`LinearMap.IsSymmetricProjection.norm_sub_apply_le`: $`\|y - p y\| \le \|y\|`.
+* {forward}`LinearMap.IsSymmetricProjection.inner_self_apply_eq_norm_sq`:
+  $`\langle y, p(y) \rangle = \|p(y)\|^2`.
+* {forward}`LinearMap.IsSymmetric.isOrtho_range_of_mul_eq_zero`: if $`A` is symmetric and
+  $`A \cdot B = 0`, the ranges of $`A` and $`B` are orthogonal.
+* {forward}`LinearMap.IsSymmetric.pairwise_isOrtho_range`: symmetric endomorphisms whose pairwise
   products vanish have pairwise orthogonal ranges.
 -/
 
@@ -52,8 +59,8 @@ namespace LinearMap.IsSymmetricProjection
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- A symmetric projection `p` splits the squared norm orthogonally:
-`‖y‖² = ‖p y‖² + ‖(1 - p) y‖²`. -/
+/-- A symmetric projection {lean}`p` splits the squared norm orthogonally:
+$`\|y\|^2 = \|p(y)\|^2 + \|(1 - p)(y)\|^2`. -/
 theorem norm_sq_eq_add_norm_sq {p : E →ₗ[𝕜] E} (hp : p.IsSymmetricProjection) (y : E) :
     ‖y‖ ^ 2 = ‖p y‖ ^ 2 + ‖(1 - p) y‖ ^ 2 := by
   have h_orth : ⟪p y, (1 - p) y⟫_𝕜 = 0 := by
@@ -61,14 +68,14 @@ theorem norm_sq_eq_add_norm_sq {p : E →ₗ[𝕜] E} (hp : p.IsSymmetricProject
       LinearMap.zero_apply, inner_zero_right]
   simpa [sq] using norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero _ _ h_orth
 
-/-- A symmetric projection does not increase norms: `‖p y‖ ≤ ‖y‖`. -/
+/-- A symmetric projection does not increase norms: {lean}`‖p y‖ ≤ ‖y‖`. -/
 theorem norm_apply_le {p : E →ₗ[𝕜] E} (hp : p.IsSymmetricProjection) (y : E) :
     ‖p y‖ ≤ ‖y‖ :=
   le_of_pow_le_pow_left₀ two_ne_zero (norm_nonneg y)
     ((hp.norm_sq_eq_add_norm_sq y).symm ▸ le_add_of_nonneg_right (sq_nonneg _))
 
-/-- The complementary projection `1 - p` of a symmetric projection does not increase norms:
-`‖y - p y‖ ≤ ‖y‖`. -/
+/-- The complementary projection $`1 - p` of a symmetric projection does not increase norms:
+{lean}`‖y - p y‖ ≤ ‖y‖`. -/
 theorem norm_sub_apply_le {p : E →ₗ[𝕜] E} (hp : p.IsSymmetricProjection) (y : E) :
     ‖y - p y‖ ≤ ‖y‖ := by
   refine le_of_pow_le_pow_left₀ two_ne_zero (norm_nonneg y) ?_
@@ -76,7 +83,7 @@ theorem norm_sub_apply_le {p : E →ₗ[𝕜] E} (hp : p.IsSymmetricProjection) 
   exact le_add_of_nonneg_left (sq_nonneg _)
 
 /-- The quadratic form of a symmetric projection is the squared norm of the projection:
-`⟪y, p y⟫ = ‖p y‖²`. -/
+$`\langle y, p(y) \rangle = \|p(y)\|^2`. -/
 theorem inner_self_apply_eq_norm_sq {p : E →ₗ[𝕜] E} (hp : p.IsSymmetricProjection) (y : E) :
     ⟪y, p y⟫_𝕜 = (‖p y‖ : 𝕜) ^ 2 := by
   have h : p (p y) = p y := by rw [← mul_apply_eq_comp, hp.isIdempotentElem.eq]
@@ -88,7 +95,8 @@ namespace LinearMap.IsSymmetric
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- If `A` is symmetric and `A * B = 0`, the ranges of `A` and `B` are orthogonal. -/
+/-- If {lean}`A` is symmetric and $`A \cdot B = 0`, the ranges of {lean}`A` and {lean}`B` are
+orthogonal. -/
 theorem isOrtho_range_of_mul_eq_zero {A B : E →ₗ[𝕜] E} (hA : A.IsSymmetric) (h : A * B = 0) :
     LinearMap.range A ⟂ LinearMap.range B := by
   refine Submodule.isOrtho_iff_inner_eq.2 ?_
@@ -96,7 +104,8 @@ theorem isOrtho_range_of_mul_eq_zero {A B : E →ₗ[𝕜] E} (hA : A.IsSymmetri
   rw [hA, ← mul_apply_eq_comp, h, LinearMap.zero_apply, inner_zero_right]
 
 /-- Symmetric endomorphisms whose pairwise products vanish have pairwise orthogonal ranges. This
-applies to symmetric orthogonal idempotents through `OrthogonalIdempotents.ortho`. -/
+applies to symmetric orthogonal idempotents through
+{name (scope := "Mathlib.RingTheory.Idempotents")}`OrthogonalIdempotents.ortho`. -/
 theorem pairwise_isOrtho_range {ι : Type*} {A : ι → E →ₗ[𝕜] E} (hA : ∀ i, (A i).IsSymmetric)
     (h : Pairwise (A · * A · = 0)) :
     Pairwise fun i j ↦ LinearMap.range (A i) ⟂ LinearMap.range (A j) :=

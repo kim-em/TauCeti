@@ -6,19 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Rayleigh
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Operator norm bounds from symmetric quadratic forms
 
-The real part of the quadratic form of a continuous linear map `T` is bounded in absolute value
-by `‖T‖ * ‖x‖ ^ 2`. Conversely, the Rayleigh quotient identifies the operator norm of a symmetric
-continuous linear map with the supremum of the absolute real part of its quadratic form on unit
-vectors.
+The real part of the quadratic form of a continuous linear map $`T` is bounded in absolute value by
+$`\|T\| \cdot \|x\|^2`. Conversely, the Rayleigh quotient identifies the operator norm of a
+symmetric continuous linear map with the supremum of the absolute real part of its quadratic form on
+unit vectors.
 
-For an invertible operator `u` on a Hilbert space, the quadratic form of `1 - ‖u‖⁻² u* u` gives
-`‖1 - ‖u‖⁻² u* u‖ < 1` (`ContinuousLinearMap.norm_one_sub_smul_star_mul_self_lt_one`), so
-`‖u‖⁻² u* u` can be inverted by a Neumann series
-(used in `LinearPMap.units_inv_mem_commutatorDomain`).
+For an invertible operator $`u` on a Hilbert space, the quadratic form of $`1 - \|u\|^{-2} u^* u`
+gives $`\|1 - \|u\|^{-2} u^* u\| < 1`
+({forward}`ContinuousLinearMap.norm_one_sub_smul_star_mul_self_lt_one`), so $`\|u\|^{-2} u^* u` can
+be inverted by a Neumann series (used in
+{name (scope := "TauCeti.Analysis.InnerProductSpace.LinearPMap.CommutatorDomain")}`LinearPMap.units_inv_mem_commutatorDomain`).
 -/
 
 public section
@@ -27,8 +31,8 @@ open Metric RCLike
 
 namespace ContinuousLinearMap
 
-/-- The absolute value of the real part of the quadratic form of a continuous linear map at `x`
-is at most its operator norm times `‖x‖ ^ 2`. -/
+/-- The absolute value of the real part of the quadratic form of a continuous linear map at
+{lean}`x` is at most its operator norm times $`\|x\|^2`. -/
 theorem abs_re_inner_map_self_le_opNorm {𝕜 E : Type*} [RCLike 𝕜] [SeminormedAddCommGroup E]
     [InnerProductSpace 𝕜 E] (T : E →L[𝕜] E) (x : E) :
     |RCLike.re (Inner.inner 𝕜 (T x) x)| ≤ ‖T‖ * ‖x‖ ^ 2 :=
@@ -59,8 +63,8 @@ theorem norm_le_of_forall_norm_eq_one_abs_re_inner_map_self_le {𝕜 E : Type*} 
     rw [← hxy, hquotient]
     exact h y hy_norm
 
-/-- For an invertible operator `u` on a Hilbert space, `c u* u` with `c = ‖u‖⁻²` is within
-distance less than `1` of the identity: `‖1 - c u* u‖ < 1`. -/
+/-- For an invertible operator {lean}`u` on a Hilbert space, $`c u^* u` with $`c = \|u\|^{-2}` is
+within distance less than $`1` of the identity: $`\|1 - c u^* u\| < 1`. -/
 theorem norm_one_sub_smul_star_mul_self_lt_one {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E]
     [InnerProductSpace 𝕜 E] [CompleteSpace E] (u : (E →L[𝕜] E)ˣ) :
     ‖1 - (((‖(u : E →L[𝕜] E)‖ ^ 2)⁻¹ : ℝ) : 𝕜) • (star (u : E →L[𝕜] E) * u)‖ < 1 := by
