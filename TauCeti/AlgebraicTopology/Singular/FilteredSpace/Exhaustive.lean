@@ -9,44 +9,47 @@ public import TauCeti.AlgebraicTopology.Singular.FilteredSpace.Basic
 public import TauCeti.AlgebraicTopology.Singular.DirectedUnion
 public import TauCeti.Algebra.Homology.SpectralSequence.Filtered.Exhaustive
 import TauCeti.Algebra.Homology.Embedding.ExtendSubobject
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exhaustive filtrations of a space
 
-Let `X : ℤ → Set Y` be an increasing family of subsets of a space `Y` that absorbs compact sets:
-every compact subset of `Y` lies in some `X q`. The family need not reach `Y` at any finite
-stage. The basic example is the filtration of a space mapping to an infinite-dimensional CW
-complex by the preimages of the skeleta
-(`TauCeti.AlgebraicTopology.Singular.FilteredSpace.Skeleton`).
+Let {forward_lean}`(X : ℤ → Set Y)` be an increasing family of subsets of a space $`Y` that absorbs
+compact sets: every compact subset of $`Y` lies in some $`X(q)`. The family need not reach $`Y` at
+any finite stage. The basic example is the filtration of a space mapping to an infinite-dimensional
+CW complex by the preimages of the skeleta
+({module -checked}`TauCeti.AlgebraicTopology.Singular.FilteredSpace.Skeleton`).
 
-A singular simplex has compact image, so it lies in some `X q`. Hence, with coefficients in a
-module `M`, every singular chain of `Y` lies in some stage of the filtration of the singular
-chains by those of the `X q` (`TauCeti.exists_mem_range_singularChainFiltration_arrow`). This is
-the exhaustiveness hypothesis of the convergence theorems for filtered complexes in
-`TauCeti.Algebra.Homology.SpectralSequence.Filtered.Exhaustive`, which therefore apply to
-`TauCeti.filteredSpaceSpectralSequence`:
+A singular simplex has compact image, so it lies in some $`X(q)`. Hence, with coefficients in a
+module $`M`, every singular chain of $`Y` lies in some stage of the filtration of the singular
+chains by those of the $`X(q)` ({forward}`TauCeti.exists_mem_range_singularChainFiltration_arrow`).
+This is the exhaustiveness hypothesis of the convergence theorems for filtered complexes in
+{module}`TauCeti.Algebra.Homology.SpectralSequence.Filtered.Exhaustive`, which therefore apply to
+{name}`TauCeti.filteredSpaceSpectralSequence`:
 
-* the filtration of the abutment `Hₙ(Y)` is exhaustive
-  (`TauCeti.exists_mem_range_filteredSpaceAbutmentFiltrationι`);
-* if the relative homology `Hₙ(X (i + 1), X i)` vanishes for all `i ≥ b`, the `b`th piece of the
-  filtration of `Hₙ(Y)` is everything
-  (`TauCeti.isIso_filteredSpaceAbutmentFiltrationι_of_exhaustive`);
-* if `X a = ∅` and the relative homology `H_{1-(p+q)}(X (i + 1), X i)` vanishes for all large
-  `i`, the spectral sequence converges strongly: on a late enough page the object at `(p, q)` is
-  the graded piece `F_{q+1} H / F_q H` of `H_{-(p+q)}(Y)`
-  (`TauCeti.filteredSpaceSpectralSequencePageXIsoGradedOfExhaustive`).
+* the filtration of the abutment $`H_n(Y)` is exhaustive
+  ({forward}`TauCeti.exists_mem_range_filteredSpaceAbutmentFiltrationι`);
+* if the relative homology $`H_n(X (i + 1), X i)` vanishes for all $`i \ge b`, the $`b`th piece of
+  the filtration of $`H_n(Y)` is everything
+  ({forward}`TauCeti.isIso_filteredSpaceAbutmentFiltrationι_of_exhaustive`);
+* if $`X a = \emptyset` and the relative homology $`H_{1-(p+q)}(X (i + 1), X i)` vanishes for all
+  large $`i`, the spectral sequence converges strongly: on a late enough page the object at
+  $`(p, q)` is the graded piece $`F_{q+1} H / F_q H` of $`H_{-(p+q)}(Y)`
+  ({forward}`TauCeti.filteredSpaceSpectralSequencePageXIsoGradedOfExhaustive`).
 
-The filtration of the abutment vanishes at a stage `X a = ∅`, by
-`CochainComplex.isZero_filtrationAbutmentFiltration` and
-`TauCeti.singularChainFiltration_eq_bot`, so in each degree it is finite, exhaustive and
+The filtration of the abutment vanishes at a stage $`X a = \emptyset`, by
+{name}`CochainComplex.isZero_filtrationAbutmentFiltration` and
+{name}`TauCeti.singularChainFiltration_eq_bot`, so in each degree it is finite, exhaustive and
 separated as soon as the graded pieces vanish from some stage on.
 
 ## References
 
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   Theorem 2.6 and Section 5.1, the spectral sequence of the filtration of a total space by the
   preimages of the skeleta of a CW base.
-* A. Hatcher, *Algebraic Topology*, Section 3.3, Proposition 3.33 and its proof (a singular
+* A. Hatcher, _Algebraic Topology_, Section 3.3, Proposition 3.33 and its proof (a singular
   chain has compact image, so it lies in some member of a directed family of subspaces absorbing
   compact sets).
 -/
@@ -63,17 +66,17 @@ namespace TauCeti
 
 variable {k : Type w} [Ring k] (M : ModuleCat.{w} k) {Y : TopCat.{w}} {X : ℤ → Set Y}
 
-/-- The subspaces `X q` of a monotone family, with their inclusions into `Y`, as a cocone over the
-diagram indexed by `ℤ`. -/
+/-- The subspaces $`X(q)` of a monotone family, with their inclusions into {lean}`Y`, as a cocone
+over the diagram indexed by $`\mathbb{Z}`. -/
 private def filteredSpaceCocone (hX : Monotone X) :
     Cocone ({ obj q := TopCat.of (X q)
               map f := TopCat.ofHom (ContinuousMap.inclusion (hX f.le)) } : ℤ ⥤ TopCat.{w}) where
   pt := Y
   ι := { app q := TopCat.ofHom ⟨Subtype.val, continuous_subtypeVal⟩ }
 
-/-- **Singular chains of an exhaustive filtration of a space.** If every compact subset of `Y` lies
-in some `X q`, every singular chain of `Y`, in each degree of the reindexed chain complex, lies in
-some stage of the filtration by the singular chains of the `X q`. -/
+/-- *Singular chains of an exhaustive filtration of a space.* If every compact subset of {lean}`Y`
+lies in some $`X(q)`, every singular chain of {lean}`Y`, in each degree of the reindexed chain
+complex, lies in some stage of the filtration by the singular chains of the $`X(q)`. -/
 theorem exists_mem_range_singularChainFiltration_arrow (hX : Monotone X)
     (hK : ∀ K : Set Y, IsCompact K → ∃ q, K ⊆ X q) (m : ℤ)
     (x : (((TopCat.toSSet.obj Y).chainComplex M).extend ComplexShape.embeddingDownNat).X m) :
@@ -105,8 +108,8 @@ theorem exists_mem_range_singularChainFiltration_arrow (hX : Monotone X)
 
 variable (hX : Monotone X)
 
-/-- **The filtration of the abutment of an exhaustive filtration of a space is exhaustive**: every
-class of `Hₙ(Y)` lies in some piece of its filtration. -/
+/-- *The filtration of the abutment of an exhaustive filtration of a space is exhaustive*: every
+class of $`H_n(Y)` lies in some piece of its filtration. -/
 theorem exists_mem_range_filteredSpaceAbutmentFiltrationι
     (hK : ∀ K : Set Y, IsCompact K → ∃ q, K ⊆ X q) {n : ℤ}
     (x : (filteredSpaceSpectralObject M hX).abutment n) :
@@ -114,9 +117,9 @@ theorem exists_mem_range_filteredSpaceAbutmentFiltrationι
   CochainComplex.exists_mem_range_filtrationAbutmentFiltrationι _ _
     (exists_mem_range_singularChainFiltration_arrow M hX hK n) x
 
-/-- **The filtration of the abutment reaches `Hₙ(Y)`.** For an exhaustive filtration of a space, if
-the relative homology `Hₙ(X (i + 1), X i)` vanishes for every `i ≥ b`, then the `b`th piece of the
-filtration of `Hₙ(Y)` is everything. -/
+/-- *The filtration of the abutment reaches $`H_n(Y)`.* For an exhaustive filtration of a space, if
+the relative homology $`H_n(X (i + 1), X i)` vanishes for every $`i \ge b`, then the {lean}`b`th
+piece of the filtration of $`H_n(Y)` is everything. -/
 theorem isIso_filteredSpaceAbutmentFiltrationι_of_exhaustive
     (hK : ∀ K : Set Y, IsCompact K → ∃ q, K ⊆ X q) {b : ℤ} (n : ℕ)
     (hvanish : ∀ i, b ≤ i →
@@ -129,12 +132,13 @@ theorem isIso_filteredSpaceAbutmentFiltrationι_of_exhaustive
         obtain rfl : n' = n := by lia
         exact hvanish i hi
 
-/-- **Strong convergence of the spectral sequence of an exhaustive filtration of a space.** Suppose
-that every compact subset of `Y` lies in some `X q` and that `X a = ∅`. Let `pq = (p, q)` and
-`r ≥ 2` with `q - r + 2 ≤ a`, and suppose that the relative homology `Hₙ(X (i + 1), X i)` vanishes
-for every `i ≥ q + r - 1`, where `p + q - 1 = -n`. Then the object at `(p, q)` on page `r` is the
-graded piece `F_{q+1} H / F_q H` of the filtration of the abutment in degree `p + q`, which is
-`H_{-(p+q)}(Y)` by `TauCeti.chainFiltrationAbutmentIso`. -/
+/-- *Strong convergence of the spectral sequence of an exhaustive filtration of a space.* Suppose
+that every compact subset of {lean}`Y` lies in some $`X(q)` and that {lean}`X a = ∅`. Let {lean}`pq`
+be $`(p, q)` and $`r \ge 2` with $`q - r + 2 \le a`, and suppose that the relative homology
+$`H_n(X (i + 1), X i)` vanishes for every $`i \ge q + r - 1`, where $`p + q - 1 = -n`. Then the
+object at $`(p, q)` on page {lean}`r` is the graded piece $`F_{q+1} H / F_q H` of the filtration of
+the abutment in degree $`p + q`, which is $`H_{-(p+q)}(Y)` by
+{name}`TauCeti.chainFiltrationAbutmentIso`. -/
 def filteredSpaceSpectralSequencePageXIsoGradedOfExhaustive
     (hK : ∀ K : Set Y, IsCompact K → ∃ q, K ⊆ X q) {a : ℤ} (ha : X a = ∅)
     (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ) (hra : pq.2 - r + 2 ≤ a)

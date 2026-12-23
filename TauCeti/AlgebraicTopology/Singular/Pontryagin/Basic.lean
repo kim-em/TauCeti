@@ -7,54 +7,63 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.CrossProduct
 public import TauCeti.Topology.Category.TopCat.MonObj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Pontryagin product in singular homology
 
-Let `G` be a monoid object in `TopCat`, for instance a topological monoid or a topological group,
-with multiplication `μ_G : G × G ⟶ G`, and let `R` be a monoid object of the coefficient category,
-with multiplication `μ_R : R ⊗ R ⟶ R`, for instance the unit `𝟙_ C`, which is the ring `k` in
-`ModuleCat k`.  The **Pontryagin product** is the morphism
+Let $`G` be a monoid object in {name}`TopCat`, for instance a topological monoid or a topological
+group, with multiplication $`\mu_G : G \times G \longrightarrow G`, and let $`R` be a monoid object
+of the coefficient category, with multiplication $`\mu_R : R \otimes R \longrightarrow R`, for
+instance the unit $`𝟙_C`, which is the ring $`k` in {name}`ModuleCat` $`k`. The *Pontryagin product*
+is the morphism
 
-`Hₚ(G; R) ⊗ H_q(G; R) ⟶ Hₙ(G; R)`, for `p + q = n`,
+$`H_p(G; R) \otimes H_q(G; R) \longrightarrow H_n(G; R)`, for $`p + q = n`,
 
-sending `a ⊗ b` to `(μ_G)_* (a × b)`, the homology cross product followed by the maps induced by
-the two multiplications.  This file proves:
+sending $`a \otimes b` to $`(\mu_G)_*(a \times b)`, the homology cross product followed by the maps
+induced by the two multiplications. This file proves:
 
-* naturality in morphisms of monoid objects `G ⟶ G'`, for instance continuous monoid
-  homomorphisms (`TopCat.pontryaginProduct_naturality`), and in morphisms of monoid objects of
-  coefficients (`TopCat.pontryaginProduct_coefficient_naturality`);
-* associativity, `(a · b) · c = a · (b · c)` with no sign
-  (`TopCat.pontryaginProduct_assoc`), from the associativity of the cross product
-  (`TopCat.singularHomologyCross_assoc`) and of the two multiplications;
-* graded commutativity, `a · b = (-1)^(p * q) b · a` for a commutative monoid object `G` and
-  commutative coefficients in a braided category (`TopCat.pontryaginProduct_comm`), from the
-  graded commutativity of the cross product (`TopCat.singularHomologyCross_comp_map_braiding`).
+* naturality in morphisms of monoid objects $`G \longrightarrow G'`, for instance continuous monoid
+  homomorphisms ({forward}`TopCat.pontryaginProduct_naturality`), and in morphisms of monoid objects
+  of coefficients ({forward}`TopCat.pontryaginProduct_coefficient_naturality`);
+* associativity, $`(a \cdot b) \cdot c = a \cdot (b \cdot c)` with no sign
+  ({forward}`TopCat.pontryaginProduct_assoc`), from the associativity of the cross product
+  ({name}`TopCat.singularHomologyCross_assoc`) and of the two multiplications;
+* graded commutativity, $`a \cdot b = (-1)^{p \cdot q} b \cdot a` for a commutative monoid object
+  $`G` and commutative coefficients in a braided category
+  ({forward}`TopCat.pontryaginProduct_comm`), from the graded commutativity of the cross product
+  ({name}`TopCat.singularHomologyCross_comp_map_braiding`).
 
-As for `TopCat.singularHomologyCross`, the definition and the naturality and commutativity
+As for {name}`TopCat.singularHomologyCross`, the definition and the naturality and commutativity
 statements only assume that tensoring preserves the cokernels the cross product uses, while
-associativity assumes that tensoring with any object preserves cokernels, as in `ModuleCat`.
+associativity assumes that tensoring with any object preserves cokernels, as in {name}`ModuleCat`.
 
 ## Main definitions and results
 
-* `TopCat.pontryaginProduct`: the Pontryagin product `Hₚ(G; R) ⊗ H_q(G; R) ⟶ Hₙ(G; R)`.
-* `TopCat.homologyπ_tensorHom_pontryaginProduct`: its value on classes of cycles.
-* `TopCat.pontryaginProduct_naturality`, `TopCat.pontryaginProduct_coefficient_naturality`:
-  naturality in the monoid object and in the coefficients.
-* `TopCat.pontryaginProduct_assoc`: associativity.
-* `TopCat.pontryaginProduct_comm`: graded commutativity.
-* `TopCat.pontryaginMul`: with coefficients in a commutative ring `k`, the Pontryagin product as a
-  bilinear map `Hₚ(G; k) → H_q(G; k) → Hₙ(G; k)`, with its associativity
-  (`TopCat.pontryaginMul_assoc`), graded commutativity (`TopCat.pontryaginMul_comm`) and naturality
-  (`TopCat.singularHomologyFunctor_map_pontryaginMul`).
-* `TopCat.pontryaginMul_map_map`: the Pontryagin product of classes pushed forward along
-  `f : A ⟶ G` and `g : B ⟶ G` is the image of their cross product under `(x, y) ↦ f x * g y`.
+* {forward}`TopCat.pontryaginProduct`: the Pontryagin product
+  $`H_p(G; R) \otimes H_q(G; R) \longrightarrow H_n(G; R)`.
+* {forward}`TopCat.homologyπ_tensorHom_pontryaginProduct`: its value on classes of cycles.
+* {forward}`TopCat.pontryaginProduct_naturality`,
+  {forward}`TopCat.pontryaginProduct_coefficient_naturality`: naturality in the monoid object and in
+  the coefficients.
+* {forward}`TopCat.pontryaginProduct_assoc`: associativity.
+* {forward}`TopCat.pontryaginProduct_comm`: graded commutativity.
+* {forward}`TopCat.pontryaginMul`: with coefficients in a commutative ring $`k`, the Pontryagin
+  product as a bilinear map $`H_p(G; k) \to H_q(G; k) \to H_n(G; k)`, with its associativity
+  ({forward}`TopCat.pontryaginMul_assoc`), graded commutativity
+  ({forward}`TopCat.pontryaginMul_comm`) and naturality
+  ({forward}`TopCat.singularHomologyFunctor_map_pontryaginMul`).
+* {forward}`TopCat.pontryaginMul_map_map`: the Pontryagin product of classes pushed forward along
+  $`f : A \longrightarrow G` and $`g : B \longrightarrow G` is the image of their cross product
+  under $`(x, y) \mapsto f(x) \cdot g(y)`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.C, the Pontryagin product on the homology of an H-space.
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter VII.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter VII.
 -/
 
 public section
@@ -85,10 +94,10 @@ variable (G : TopCat.{w}) [MonObj G] (R : C) [MonObj R] (p q n : ℕ) (h : p + q
   [PreservesColimitsOfShape WalkingParallelPair
     (tensorRight (((toSSet.obj G).chainComplex R).X ((ComplexShape.down ℕ).prev q)))]
 
-/-- **The Pontryagin product** `Hₚ(G; R) ⊗ H_q(G; R) ⟶ Hₙ(G; R)` for `p + q = n`, on the
-singular homology of a monoid object `G` of `TopCat` with coefficients in a monoid object `R`:
-the homology cross product followed by the maps induced by the multiplications of the
-coefficients and of `G`. -/
+/-- *The Pontryagin product* $`H_p(G; R) \otimes H_q(G; R) \longrightarrow H_n(G; R)` for
+$`p + q = n`, on the singular homology of a monoid object {lean}`G` of {name}`TopCat` with
+coefficients in a monoid object {lean}`R`: the homology cross product followed by the maps induced
+by the multiplications of the coefficients and of {lean}`G`. -/
 def pontryaginProduct :
     ((singularHomologyFunctor C p).obj R).obj G ⊗ ((singularHomologyFunctor C q).obj R).obj G ⟶
       ((singularHomologyFunctor C n).obj R).obj G :=
@@ -96,7 +105,7 @@ def pontryaginProduct :
     ((singularHomologyFunctor C n).obj R).map μ[G]
 
 /-- The Pontryagin product is the homology cross product followed by the maps induced by the
-multiplications of the coefficients and of `G`. -/
+multiplications of the coefficients and of {lean}`G`. -/
 lemma pontryaginProduct_def :
     pontryaginProduct G R p q n h =
       singularHomologyCross G G R R p q n h ≫
@@ -141,9 +150,9 @@ variable {G G' : TopCat.{w}} [MonObj G] [MonObj G'] (f : G ⟶ G') [IsMonHom f]
   [PreservesColimitsOfShape WalkingParallelPair
     (tensorRight (((toSSet.obj G').chainComplex R).X ((ComplexShape.down ℕ).prev q)))]
 
-/-- **Naturality of the Pontryagin product** in the monoid object: a morphism of monoid objects
-`f : G ⟶ G'`, for instance a continuous monoid homomorphism, satisfies
-`f_* a · f_* b = f_* (a · b)`. -/
+/-- *Naturality of the Pontryagin product* in the monoid object: a morphism of monoid objects
+$`f : G \longrightarrow G'`, for instance a continuous monoid homomorphism, satisfies
+$`f_*(a) \cdot f_*(b) = f_*(a \cdot b)`. -/
 @[reassoc]
 lemma pontryaginProduct_naturality :
     (((singularHomologyFunctor C p).obj R).map f ⊗ₘ ((singularHomologyFunctor C q).obj R).map f) ≫
@@ -172,8 +181,9 @@ variable (G : TopCat.{w}) [MonObj G] {R R' : C} [MonObj R] [MonObj R'] (φ : R �
   [PreservesColimitsOfShape WalkingParallelPair
     (tensorRight (((toSSet.obj G).chainComplex R').X ((ComplexShape.down ℕ).prev q)))]
 
-/-- **Naturality of the Pontryagin product** in the coefficients: a morphism of monoid objects
-`φ : R ⟶ R'` satisfies `φ_* a · φ_* b = φ_* (a · b)`. -/
+/-- *Naturality of the Pontryagin product* in the coefficients: a morphism of monoid objects
+$`\varphi : R \longrightarrow R'` satisfies
+$`\varphi_*(a) \cdot \varphi_*(b) = \varphi_*(a \cdot b)`. -/
 @[reassoc]
 lemma pontryaginProduct_coefficient_naturality :
     (((singularHomologyFunctor C p).map φ).app G ⊗ₘ ((singularHomologyFunctor C q).map φ).app G) ≫
@@ -194,7 +204,8 @@ variable [∀ T : C, PreservesColimitsOfShape WalkingParallelPair (tensorLeft T)
 variable (G : TopCat.{w}) [MonObj G] (R : C) [MonObj R] (p q r pq qr n : ℕ)
   (hpq : p + q = pq) (hqr : q + r = qr) (hn : pq + r = n) (hn' : p + qr = n)
 
-/-- **Associativity of the Pontryagin product**: `(a · b) · c = a · (b · c)`, with no sign. -/
+/-- *Associativity of the Pontryagin product*: $`(a \cdot b) \cdot c = a \cdot (b \cdot c)`, with no
+sign. -/
 @[reassoc]
 lemma pontryaginProduct_assoc :
     pontryaginProduct G R p q pq hpq ▷ ((singularHomologyFunctor C r).obj R).obj G ≫
@@ -262,8 +273,9 @@ variable (G : TopCat.{w}) [MonObj G] [IsCommMonObj G] (R : C) [MonObj R] [IsComm
   [PreservesColimitsOfShape WalkingParallelPair
     (tensorRight (((toSSet.obj G).chainComplex R).X ((ComplexShape.down ℕ).prev p)))]
 
-/-- **Graded commutativity of the Pontryagin product**: for a commutative monoid object `G` and
-commutative coefficients, `a · b = (-1)^(p * q) b · a` for `a ∈ Hₚ(G; R)` and `b ∈ H_q(G; R)`. -/
+/-- *Graded commutativity of the Pontryagin product*: for a commutative monoid object {lean}`G` and
+commutative coefficients, $`a \cdot b = (-1)^{p \cdot q} b \cdot a` for $`a \in H_p(G; R)` and
+$`b \in H_q(G; R)`. -/
 lemma pontryaginProduct_comm :
     pontryaginProduct G R p q n h =
       ((-1 : ℤ) ^ (p * q)) • ((β_ _ _).hom ≫ pontryaginProduct G R q p n (by omega)) := by
@@ -292,9 +304,9 @@ open TensorProduct
 
 variable (k : Type w) [CommRing k] (G : TopCat.{w}) [MonObj G]
 
-/-- **The Pontryagin product** on the singular homology of a monoid object `G` of `TopCat` with
-coefficients in a commutative ring `k`, as a bilinear map `Hₚ(G; k) → H_q(G; k) → Hₙ(G; k)` for
-`p + q = n`. -/
+/-- *The Pontryagin product* on the singular homology of a monoid object {lean}`G` of {name}`TopCat`
+with coefficients in a commutative ring {lean}`k`, as a bilinear map
+$`H_p(G; k) \to H_q(G; k) \to H_n(G; k)` for $`p + q = n`. -/
 def pontryaginMul (p q n : ℕ) (h : p + q = n) :
     ((singularHomologyFunctor (ModuleCat.{w} k) p).obj (𝟙_ _)).obj G →ₗ[k]
       ((singularHomologyFunctor (ModuleCat.{w} k) q).obj (𝟙_ _)).obj G →ₗ[k]
@@ -303,14 +315,16 @@ def pontryaginMul (p q n : ℕ) (h : p + q = n) :
 
 variable {k G}
 
-/-- The bilinear Pontryagin product of `a` and `b` is the Pontryagin product of `a ⊗ b`. -/
+/-- The bilinear Pontryagin product of {lean}`a` and {lean}`b` is the Pontryagin product of
+$`a \otimes b`. -/
 lemma pontryaginMul_apply (p q n : ℕ) (h : p + q = n)
     (a : ((singularHomologyFunctor (ModuleCat.{w} k) p).obj (𝟙_ _)).obj G)
     (b : ((singularHomologyFunctor (ModuleCat.{w} k) q).obj (𝟙_ _)).obj G) :
     pontryaginMul k G p q n h a b = pontryaginProduct G (𝟙_ (ModuleCat.{w} k)) p q n h (a ⊗ₜ b) :=
   (rfl)
 
-/-- **Associativity of the bilinear Pontryagin product**: `(a · b) · c = a · (b · c)`. -/
+/-- *Associativity of the bilinear Pontryagin product*:
+$`(a \cdot b) \cdot c = a \cdot (b \cdot c)`. -/
 theorem pontryaginMul_assoc (p q r pq qr n : ℕ) (hpq : p + q = pq) (hqr : q + r = qr)
     (hn : pq + r = n) (hn' : p + qr = n)
     (a : ((singularHomologyFunctor (ModuleCat.{w} k) p).obj (𝟙_ _)).obj G)
@@ -324,8 +338,9 @@ theorem pontryaginMul_assoc (p q r pq qr n : ℕ) (hpq : p + q = pq) (hqr : q + 
     ModuleCat.MonoidalCategory.associator_hom_apply] at this
   exact this
 
-/-- **Graded commutativity of the bilinear Pontryagin product**: for a commutative monoid object
-`G`, `a · b = (-1)^(p * q) b · a` for `a ∈ Hₚ(G; k)` and `b ∈ H_q(G; k)`. -/
+/-- *Graded commutativity of the bilinear Pontryagin product*: for a commutative monoid object
+{lean}`G`, $`a \cdot b = (-1)^{p \cdot q} b \cdot a` for $`a \in H_p(G; k)` and $`b \in H_q(G; k)`.
+-/
 theorem pontryaginMul_comm [IsCommMonObj G] (p q n : ℕ) (h : p + q = n)
     (a : ((singularHomologyFunctor (ModuleCat.{w} k) p).obj (𝟙_ _)).obj G)
     (b : ((singularHomologyFunctor (ModuleCat.{w} k) q).obj (𝟙_ _)).obj G) :
@@ -335,8 +350,8 @@ theorem pontryaginMul_comm [IsCommMonObj G] (p q n : ℕ) (h : p + q = n)
     (pontryaginProduct_comm G (𝟙_ (ModuleCat.{w} k)) p q n h)
   simpa [pontryaginMul_apply] using this
 
-/-- **Naturality of the bilinear Pontryagin product**: a morphism of monoid objects `f : G ⟶ G'`
-satisfies `f_* (a · b) = f_* a · f_* b`. -/
+/-- *Naturality of the bilinear Pontryagin product*: a morphism of monoid objects
+$`f : G \longrightarrow G'` satisfies $`f_*(a \cdot b) = f_*(a) \cdot f_*(b)`. -/
 theorem singularHomologyFunctor_map_pontryaginMul {G' : TopCat.{w}} [MonObj G'] (f : G ⟶ G')
     [IsMonHom f] (p q n : ℕ) (h : p + q = n)
     (a : ((singularHomologyFunctor (ModuleCat.{w} k) p).obj (𝟙_ _)).obj G)
@@ -349,9 +364,10 @@ theorem singularHomologyFunctor_map_pontryaginMul {G' : TopCat.{w}} [MonObj G'] 
   (congrArg (fun g ↦ g (a ⊗ₜ b))
     (pontryaginProduct_naturality f (𝟙_ (ModuleCat.{w} k)) p q n h)).symm
 
-/-- **The Pontryagin product of pushed-forward classes**: for maps `f : A ⟶ G` and `g : B ⟶ G`
-into a monoid object `G`, `f_* a · g_* b` is the image of the cross product `a × b` under the map
-`A × B ⟶ G`, `(x, y) ↦ f x * g y`. -/
+/-- *The Pontryagin product of pushed-forward classes*: for maps $`f : A \longrightarrow G` and
+$`g : B \longrightarrow G` into a monoid object {lean}`G`, $`f_*(a) \cdot g_*(b)` is the image of
+the cross product $`a \times b` under the map $`A \times B \longrightarrow G`,
+$`(x, y) \mapsto f(x) \cdot g(y)`. -/
 theorem pontryaginMul_map_map {A B : TopCat.{w}} (f : A ⟶ G) (g : B ⟶ G) (p q n : ℕ)
     (h : p + q = n) (a : ((singularHomologyFunctor (ModuleCat.{w} k) p).obj (𝟙_ _)).obj A)
     (b : ((singularHomologyFunctor (ModuleCat.{w} k) q).obj (𝟙_ _)).obj B) :

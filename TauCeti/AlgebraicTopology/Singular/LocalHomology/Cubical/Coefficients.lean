@@ -11,50 +11,53 @@ public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Cubical
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.OpenEmbedding
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Cube
 import TauCeti.Algebra.Category.ModuleCat.SpanSingleton
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fundamental classes under change of coefficients
 
-Let `X` be a `T₁` space and `B ⊆ X` a subspace whose complement is contained in an open
-`n`-manifold, the image of an open embedding into `X` of a space charted on a normed space of
-dimension `n`. A class `ν` of the relative cubical homology `Hₙ(X, B; k)` is a fundamental class
-relative to `B` (`TauCeti.IsFundamentalClassRel`) when it generates the local homology
-`Hₙ(X, X ∖ {r}; k)` at every point `r ∉ B`. This file shows that a ring homomorphism
-`φ : k →+* k'` then carries fundamental classes to fundamental classes
-(`TauCeti.IsFundamentalClassRel.cubicalHomologyMapRingHom`). With
-`φ = ℤ →+* R` this turns the integral fundamental classes of oriented manifolds, for instance of
-compactified trajectory spaces, into fundamental classes over every ring.
+Let $`X` be a $`T_1` space and $`B \subseteq X` a subspace whose complement is contained in an open
+$`n`-manifold, the image of an open embedding into $`X` of a space charted on a normed space of
+dimension $`n`. A class $`\nu` of the relative cubical homology $`H_n(X, B; k)` is a fundamental
+class relative to $`B` ({name}`TauCeti.IsFundamentalClassRel`) when it generates the local homology
+$`H_n(X, X \setminus \{r\}; k)` at every point $`r \notin B`. This file shows that a ring
+homomorphism $`\varphi` from $`k` to $`k'` then carries fundamental classes to fundamental classes
+({forward}`TauCeti.IsFundamentalClassRel.cubicalHomologyMapRingHom`). With $`\varphi` a ring
+homomorphism from $`\mathbb{Z}` to $`R` this turns the integral fundamental classes of oriented
+manifolds, for instance of compactified trajectory spaces, into fundamental classes over every ring.
 
-The local homology `Hₙ(X, X ∖ {r}; k)` is free of rank one, but a generator over `k'` is not in
-general known to be the image of a generator over `k` without a description of both by the same
-chain. Such a chain is a singular cube: near `r`, a chart of the manifold `X ∖ B` and a linear
-identification of the model space with `ℝⁿ` give a cube `c : Iⁿ → X`, the affine cube
-`y ↦ 2y - 1` of `ℝⁿ` scaled into the chart, whose centre is `r` and which sends the boundary of
-the cube off `r`. Its class generates the local homology at `r` over every ring
-(`TauCeti.exists_isCubicalRepresentative_ofCube_span_eq_top`): the chart identifies the local
-homology of `X` at `r` with that of `ℝⁿ` at `0`, where the affine cube represents a unit multiple
-of the generator selected by the standard orientation
-(`TauCeti.span_singularHomologyMap_cubeBoundaryPairToComplZero_eq_top`). In dimension
-zero the cube is the point `r`, which is open and closed.
+The local homology $`H_n(X, X \setminus \{r\}; k)` is free of rank one, but a generator over $`k'`
+is not in general known to be the image of a generator over $`k` without a description of both by
+the same chain. Such a chain is a singular cube: near $`r`, a chart of the manifold $`X \setminus B`
+and a linear identification of the model space with $`\mathbb{R}^n` give a cube $`c : I^n \to X`,
+the affine cube $`y \mapsto 2y - 1` of $`\mathbb{R}^n` scaled into the chart, whose centre is $`r`
+and which sends the boundary of the cube off $`r`. Its class generates the local homology at $`r`
+over every ring ({forward}`TauCeti.exists_isCubicalRepresentative_ofCube_span_eq_top`): the chart
+identifies the local homology of $`X` at $`r` with that of $`\mathbb{R}^n` at $`0`, where the affine
+cube represents a unit multiple of the generator selected by the standard orientation
+({name}`TauCeti.span_singularHomologyMap_cubeBoundaryPairToComplZero_eq_top`). In dimension zero the
+cube is the point $`r`, which is open and closed.
 
-Since change of coefficients sends the class of the cube over `k` to its class over `k'`, and a
-fundamental class over `k` has the class of the cube among its multiples at `r`
-(`TauCeti.isFundamentalClassRel_iff_span_homologyMap_eq_top`), the image of the fundamental class
-has the generator over `k'` among its multiples at `r`.
+Since change of coefficients sends the class of the cube over $`k` to its class over $`k'`, and a
+fundamental class over $`k` has the class of the cube among its multiples at $`r`
+({name}`TauCeti.isFundamentalClassRel_iff_span_homologyMap_eq_top`), the image of the fundamental
+class has the generator over $`k'` among its multiples at $`r`.
 
 ## Main results
 
-* `TauCeti.exists_isCubicalRepresentative_ofCube_span_eq_top`: at a point of an open `n`-manifold,
-  some singular `n`-cube generates the local cubical homology over every ring.
-* `TauCeti.IsFundamentalClassRel.cubicalHomologyMapRingHom`: change of coefficients carries
-  fundamental classes relative to a subspace of a `T₁` space whose complement lies in an open
+* {forward}`TauCeti.exists_isCubicalRepresentative_ofCube_span_eq_top`: at a point of an open
+  $`n`-manifold, some singular $`n`-cube generates the local cubical homology over every ring.
+* {forward}`TauCeti.IsFundamentalClassRel.cubicalHomologyMapRingHom`: change of coefficients carries
+  fundamental classes relative to a subspace of a $`T_1` space whose complement lies in an open
   manifold to fundamental classes.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 3.3 (local
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 3.3 (local
   orientations and fundamental classes with coefficients in a ring).
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapters II and VII.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapters II and VII.
 -/
 
 public section
@@ -72,7 +75,7 @@ variable {k k' : Type u} [Ring k] [Ring k']
 
 /-! ### A cube generating the local homology -/
 
-/-- The affine map `y ↦ 2y - 1` of the cube sends the boundary of the cube off `0`. -/
+/-- The affine map $`y \mapsto 2y - 1` of the cube sends the boundary of the cube off $`0`. -/
 private theorem cubeBoundaryPairToComplZero_ne_zero (n : ℕ) {y : ULift.{u} (I^(Fin n))}
     (hy : y.down ∈ Cube.boundary (Fin n)) :
     (0 : EuclideanSpace ℝ (ULift.{u} (Fin n))) ≠
@@ -81,10 +84,11 @@ private theorem cubeBoundaryPairToComplZero_ne_zero (n : ℕ) {y : ULift.{u} (I^
   rw [TopPair.range_ofSubset_map] at this
   exact fun h ↦ this hy h.symm
 
-/-- **A cube through an open embedding of a neighbourhood of `0` in `ℝᵐ⁺¹` generates the local
-homology at the image of `0`.** Let `W ⊆ ℝᵐ⁺¹` be open, containing the image of the affine cube
-`y ↦ 2y - 1`, and `g : W → X` an open embedding with `g 0 = r`. Then the cube `g ∘ (2 · - 1)`
-generates `Hₘ₊₁(X, X ∖ {r}; k)`, for every ring `k`. -/
+/-- *A cube through an open embedding of a neighbourhood of $`0` in $`\mathbb{R}^{m+1}` generates
+the local homology at the image of $`0`.* Let $`W \subseteq \mathbb{R}^{m+1}` be open, containing
+the image of the affine cube $`y \mapsto 2y - 1`, and $`g : W \to X` an open embedding with
+$`g(0) = r`. Then the cube $`g \circ (2 \cdot - 1)` generates $`H_{m+1}(X, X \setminus \{r\}; k)`,
+for every ring {lean}`k`. -/
 private theorem span_homologyπ_cubicalCycleOfCube_eq_top {X : TopCat.{u}} [T1Space X] {m : ℕ}
     {W : Set (EuclideanSpace ℝ (ULift.{u} (Fin (m + 1))))} (hW : IsOpen W) (h0 : 0 ∈ W)
     (A : C(ULift.{u} (I^(Fin (m + 1))), W))
@@ -144,9 +148,10 @@ private theorem span_homologyπ_cubicalCycleOfCube_eq_top {X : TopCat.{u}} [T1Sp
     TopPair.singularCubicalHomologyIso_inv_naturality, ← hαη, TopPair.singularHomologyMap_comp]
   simpa only [ModuleCat.comp_apply, ModuleCat.span_singleton_apply_eq_top_iff] using hV
 
-/-- A chart at `q`, read through a linear identification of the model space with `ℝᵐ⁺¹` and
-scaled, is an open embedding `g` of an open neighbourhood `W` of `0` in `ℝᵐ⁺¹` into `X`, with
-`g 0 = ι q`, whose domain contains the affine cube `y ↦ 2y - 1`. -/
+/-- A chart at {lean}`q`, read through a linear identification of the model space with
+$`\mathbb{R}^{m+1}` and scaled, is an open embedding $`g` of an open neighbourhood $`W` of $`0` in
+$`\mathbb{R}^{m+1}` into {lean}`X`, with $`g 0 = \iota q`, whose domain contains the affine cube
+$`y \mapsto 2y - 1`. -/
 private theorem exists_isOpenEmbedding_of_finrank_eq_succ {X : TopCat.{u}} {M : Type u}
     [TopologicalSpace M] {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [ChartedSpace E M] {m : ℕ} (hn : finrank ℝ E = m + 1) {ι : M → X}
@@ -195,8 +200,10 @@ private theorem exists_isOpenEmbedding_of_finrank_eq_succ {X : TopCat.{u}} {M : 
       (e.target.restrictPreimage_isOpenEmbedding F.isOpenEmbedding)), ?_, hZW⟩
   simp [hF, e, (chartAt E q).left_inv (mem_chart_source E q)]
 
-/-- In positive dimension, the cube of `TauCeti.exists_isCubicalRepresentative_ofCube_span_eq_top`:
-the affine cube `y ↦ 2y - 1` of `ℝᵐ⁺¹`, scaled into a ball of the chart at `q` around its centre. -/
+/-- In positive dimension, the cube of
+{forward}`TauCeti.exists_isCubicalRepresentative_ofCube_span_eq_top`: the affine cube
+$`y \mapsto 2y - 1` of $`\mathbb{R}^{m+1}`, scaled into a ball of the chart at {lean}`q` around its
+centre. -/
 private theorem exists_isCubicalRepresentative_ofCube_span_eq_top_succ {X : TopCat.{u}}
     [T1Space X] {M : Type u} [TopologicalSpace M] {E : Type u} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M] {m : ℕ}
@@ -223,10 +230,11 @@ private theorem exists_isCubicalRepresentative_ofCube_span_eq_top_succ {X : TopC
       rw [TopPair.iCycles_cubicalCycleOfCube, TopPair.cokernel_π_f_ofCube], rfl⟩,
     span_homologyπ_cubicalCycleOfCube_eq_top hW h0 A (fun _ ↦ rfl) g hg hg0 hc⟩⟩
 
-/-- **A cube generating the local homology at a point of an open manifold.** Let `ι : M → X` be an
-open embedding into a `T₁` space of a space `M` charted on a normed space of dimension `n`, and let
-`q ∈ M`. Then some singular `n`-cube of `X`, sending the boundary of the cube off `ι q`, represents
-a generator of the local cubical homology `Hₙ(X, X ∖ {ι q}; k)` over every ring `k`. -/
+/-- *A cube generating the local homology at a point of an open manifold.* Let $`\iota : M \to X` be
+an open embedding into a $`T_1` space of a space {lean}`M` charted on a normed space of dimension
+{lean}`n`, and let $`q \in M`. Then some singular {lean}`n`-cube of {lean}`X`, sending the boundary
+of the cube off {lean}`ι q`, represents a generator of the local cubical homology
+$`H_n(X, X \setminus \{\iota(q)\}; k)` over every ring $`k`. -/
 theorem exists_isCubicalRepresentative_ofCube_span_eq_top {X : TopCat.{u}} [T1Space X]
     {M : Type u} [TopologicalSpace M] {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [ChartedSpace E M] {n : ℕ} (hn : finrank ℝ E = n) {ι : M → X}
@@ -250,13 +258,14 @@ theorem exists_isCubicalRepresentative_ofCube_span_eq_top {X : TopCat.{u}} [T1Sp
 
 /-! ### Change of coefficients -/
 
-/-- **Change of coefficients carries fundamental classes to fundamental classes.** Let `X` be a
-`T₁` space and `B ⊆ X` a subspace whose complement is contained in the image of an open embedding
-`ι : M → X` of a space charted on a normed space of dimension `n`. If `ν` is a fundamental class of
-`Hₙ(X, B; k)` relative to `B`, then for every ring homomorphism `φ : k →+* k'` its image
-`φ_* ν` in `Hₙ(X, B; k')` is a fundamental class relative to `B`. For `φ = ℤ →+* R`, the
-integral fundamental class of an oriented manifold relative to its boundary gives its
-fundamental class with coefficients in `R`. -/
+/-- *Change of coefficients carries fundamental classes to fundamental classes.* Let {lean}`X` be a
+$`T_1` space and $`B \subseteq X` a subspace whose complement is contained in the image of an open
+embedding $`\iota : M \to X` of a space charted on a normed space of dimension {lean}`n`. If
+{lean}`ν` is a fundamental class of $`H_n(X, B; k)` relative to {lean}`B`, then for every ring
+homomorphism {lean}`φ : k →+* k'` its image $`\varphi_* \nu` in $`H_n(X, B; k')` is a fundamental
+class relative to {lean}`B`. For $`\varphi` a ring homomorphism from $`\mathbb{Z}` to $`R`, the
+integral fundamental class of an oriented manifold relative to its boundary gives its fundamental
+class with coefficients in $`R`. -/
 theorem IsFundamentalClassRel.cubicalHomologyMapRingHom {X : TopCat.{u}} [T1Space X]
     {M : Type u} [TopologicalSpace M] {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [ChartedSpace E M] {n : ℕ} (hn : finrank ℝ E = n) {ι : M → X}

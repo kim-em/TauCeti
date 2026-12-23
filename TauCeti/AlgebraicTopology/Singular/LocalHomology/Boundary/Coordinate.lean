@@ -9,76 +9,84 @@ public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Boundary.Orientat
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Coordinate
 
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.Path
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The boundary orientation of a compact one-manifold oriented by coordinates
 
-Let `X` be a compact Hausdorff space containing a one-manifold `M` as an open subset `ι(M)`, whose
-complement `∂X` is collared and zero-dimensional, as for a compact one-manifold with boundary or a
-compactified space of Morse trajectories of index difference two. An orientation of `M` gives the
-boundary orientation of `∂X` (`TauCeti.HomologicalOrientation.boundary`), a sign at each point of
-`∂X`, for which the fundamental class of `∂X` is the boundary of the relative fundamental class of
-`(X, ∂X)`. This file computes these signs when the orientation of `M` is given by a coordinate
-near a boundary point `z`: a real function `ψ`, continuous and injective on a neighbourhood `V` of
-`z` in `X`, whose restriction to `M` selects the orientation of `M` near `z`
-(`TauCeti.localOrientationOfCoordinate`).
+Let $`X` be a compact Hausdorff space containing a one-manifold $`M` as an open subset $`\iota(M)`,
+whose complement $`\partial X` is collared and zero-dimensional, as for a compact one-manifold with
+boundary or a compactified space of Morse trajectories of index difference two. An orientation of
+$`M` gives the boundary orientation of $`\partial X`
+({name}`TauCeti.HomologicalOrientation.boundary`), a sign at each point of $`\partial X`, for which
+the fundamental class of $`\partial X` is the boundary of the relative fundamental class of
+$`(X, \partial X)`. This file computes these signs when the orientation of $`M` is given by a
+coordinate near a boundary point $`z`: a real function $`\psi`, continuous and injective on a
+neighbourhood $`V` of $`z` in $`X`, whose restriction to $`M` selects the orientation of $`M` near
+$`z` ({name}`TauCeti.localOrientationOfCoordinate`).
 
-* If `z` is a local minimum of `ψ`, so that the orientation points into `X` at `z`, the boundary
-  orientation at `z` is the class of the point `z`:
-  `TauCeti.HomologicalOrientation.coe_boundary_apply_eq_localHomologyPointClass_of_isLocalMin`.
-* If `z` is a local maximum of `ψ`, so that the orientation points out of `X` at `z`, it is minus
-  the class of the point `z`:
-  `TauCeti.HomologicalOrientation.coe_boundary_apply_eq_neg_localHomologyPointClass_of_isLocalMax`.
+* If $`z` is a local minimum of $`\psi`, so that the orientation points into $`X` at $`z`, the
+  boundary orientation at $`z` is the class of the point $`z`:
+  {forward}`TauCeti.HomologicalOrientation.coe_boundary_apply_eq_localHomologyPointClass_of_isLocalMin`.
+* If $`z` is a local maximum of $`\psi`, so that the orientation points out of $`X` at $`z`, it is
+  minus the class of the point $`z`:
+  {forward}`TauCeti.HomologicalOrientation.coe_boundary_apply_eq_neg_localHomologyPointClass_of_isLocalMax`.
 
-For the unit interval oriented by its coordinate, for instance, the boundary orientation is `+1`
-at `0` and `-1` at `1`.
+For the unit interval oriented by its coordinate, for instance, the boundary orientation is $`+1`
+at $`0` and $`-1` at $`1`.
 
-**The sign convention.** These signs are the opposite of the usual ones, `∂[0, 1] = [1] - [0]`,
-and of Milnor's convention (§5), which gives `+1` at the ends where the orientation points out.
-They come from Tau Ceti's local orientation of `ℝ`, which is minus the class of a path running up
-through the point (`TauCeti.coe_localOrientationOfCoordinate_eq_neg_pathPairHom`), while the
-boundary of the class of a path is its end point minus its start point.
+*The sign convention.* These signs are the opposite of the usual ones,
+$`\partial[0, 1] = [1] - [0]`, and of Milnor's convention (§5), which gives $`+1` at the ends where
+the orientation points out. They come from Tau Ceti's local orientation of $`\mathbb{R}`, which is
+minus the class of a path running up through the point
+({name}`TauCeti.coe_localOrientationOfCoordinate_eq_neg_pathPairHom`), while the boundary of the
+class of a path is its end point minus its start point.
 
-For orienting coordinates `(U, φ)` of `X` (`TauCeti.IsOrientingCoordinates`), defined also at the
-points of `∂X`, the coordinates pull back to orienting coordinates of `M`
-(`TauCeti.IsOrientingCoordinates.comp`), and the boundary orientation of the
-orientation they define is `+1` at the points of `∂X` where the orientation points in and `-1` at
-those where it points out (in the namespace `TauCeti.IsOrientingCoordinates`,
-`coe_boundary_homologicalOrientation_apply_eq_localHomologyPointClass_of_isLocalMin` and
-`coe_boundary_homologicalOrientation_apply_eq_neg_localHomologyPointClass_of_isLocalMax`). This
-turns the topological orientations of the compactified spaces of index-two trajectories, by which
-the integral Morse boundary squares to zero, into the boundary orientations against which
-integral fundamental chains relative to the boundary compare the product orientations of the
-faces.
+For orienting coordinates $`(U, \varphi)` of $`X` ({name}`TauCeti.IsOrientingCoordinates`), defined
+also at the points of $`\partial X`, the coordinates pull back to orienting coordinates of $`M`
+({name}`TauCeti.IsOrientingCoordinates.comp`), and the boundary orientation of the orientation they
+define is $`+1` at the points of $`\partial X` where the orientation points in and $`-1` at those
+where it points out (in the namespace {name}`TauCeti.IsOrientingCoordinates`,
+{forward (full := TauCeti.IsOrientingCoordinates.coe_boundary_homologicalOrientation_apply_eq_localHomologyPointClass_of_isLocalMin)}`coe_boundary_homologicalOrientation_apply_eq_localHomologyPointClass_of_isLocalMin`
+and
+{forward (full := TauCeti.IsOrientingCoordinates.coe_boundary_homologicalOrientation_apply_eq_neg_localHomologyPointClass_of_isLocalMax)}`coe_boundary_homologicalOrientation_apply_eq_neg_localHomologyPointClass_of_isLocalMax`).
+This turns the topological orientations of the compactified spaces of index-two trajectories, by
+which the integral Morse boundary squares to zero, into the boundary orientations against which
+integral fundamental chains relative to the boundary compare the product orientations of the faces.
 
 ## Proof
 
-Shrink a collar `c` of `∂X` until the collar above `z` lies in `V`. Along it `ψ` is continuous and
-injective, hence strictly monotone, and it increases away from `z` exactly when `z` is a local
-minimum. The boundary orientation at `z` is the collar suspension of the local orientation of `M` at
-`c (z, 1 / 2)` (`TauCeti.HomologicalOrientation.coe_boundary_apply_eq_localHomologySuccIso`), which
-is minus the class of the path running up the collar through that point
-(`TauCeti.coe_localOrientationOfCoordinate_eq_neg_pathPairHom`). The collar suspension carries this
-class to minus the class of `z`
-(`TauCeti.IsCollar.cubeRelClass_pathPairHom_localHomologySuccIso_hom`). At a local maximum, reverse
-both the orientation and the coordinate (`TauCeti.HomologicalOrientation.boundary_neg`,
-`TauCeti.localOrientationOfCoordinate_neg`).
+Shrink a collar $`c` of $`\partial X` until the collar above $`z` lies in $`V`. Along it $`\psi` is
+continuous and injective, hence strictly monotone, and it increases away from $`z` exactly when $`z`
+is a local minimum. The boundary orientation at $`z` is the collar suspension of the local
+orientation of $`M` at $`c(z, 1 / 2)`
+({name}`TauCeti.HomologicalOrientation.coe_boundary_apply_eq_localHomologySuccIso`), which is minus
+the class of the path running up the collar through that point
+({name}`TauCeti.coe_localOrientationOfCoordinate_eq_neg_pathPairHom`). The collar suspension carries
+this class to minus the class of $`z`
+({name}`TauCeti.IsCollar.cubeRelClass_pathPairHom_localHomologySuccIso_hom`). At a local maximum,
+reverse both the orientation and the coordinate
+({name}`TauCeti.HomologicalOrientation.boundary_neg`,
+{name}`TauCeti.localOrientationOfCoordinate_neg`).
 
 ## Main results
 
-* `TauCeti.HomologicalOrientation.coe_boundary_apply_eq_localHomologyPointClass_of_isLocalMin`,
-  `TauCeti.HomologicalOrientation.coe_boundary_apply_eq_neg_localHomologyPointClass_of_isLocalMax`:
+* {forward}`TauCeti.HomologicalOrientation.coe_boundary_apply_eq_localHomologyPointClass_of_isLocalMin`,
+  {forward}`TauCeti.HomologicalOrientation.coe_boundary_apply_eq_neg_localHomologyPointClass_of_isLocalMax`:
   the boundary orientation at a local minimum and at a local maximum of a coordinate.
-* In the namespace `TauCeti.IsOrientingCoordinates`,
-  `coe_boundary_homologicalOrientation_apply_eq_localHomologyPointClass_of_isLocalMin` and
-  `coe_boundary_homologicalOrientation_apply_eq_neg_localHomologyPointClass_of_isLocalMax`: the
-  boundary orientation of a compact one-manifold oriented by coordinates.
+* In the namespace {name}`TauCeti.IsOrientingCoordinates`,
+  {forward (full := TauCeti.IsOrientingCoordinates.coe_boundary_homologicalOrientation_apply_eq_localHomologyPointClass_of_isLocalMin)}`coe_boundary_homologicalOrientation_apply_eq_localHomologyPointClass_of_isLocalMin`
+  and
+  {forward (full := TauCeti.IsOrientingCoordinates.coe_boundary_homologicalOrientation_apply_eq_neg_localHomologyPointClass_of_isLocalMax)}`coe_boundary_homologicalOrientation_apply_eq_neg_localHomologyPointClass_of_isLocalMax`:
+  the boundary orientation of a compact one-manifold oriented by coordinates.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 3.3: fundamental
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 3.3: fundamental
   classes of compact manifolds with boundary.
-* J. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* J. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   §5 (the boundary points of a compact oriented one-manifold and their signs, with the opposite
   sign convention).
 -/
@@ -91,10 +99,10 @@ open CategoryTheory Set Topology Module Filter unitInterval
 
 namespace TauCeti
 
-/-- **A coordinate increases along the collar above a local minimum.** Let `c` be a collar of `D`
-whose part above `z` lies in an open set `V` on which `ψ` is continuous and injective. If `z` is a
-local minimum of `ψ`, then `ψ` strictly increases with the depth along the collar above `z`, up to
-depth `3 / 4`. -/
+/-- *A coordinate increases along the collar above a local minimum.* Let {lean}`c` be a collar of
+{lean}`D` whose part above {lean}`z` lies in an open set {lean}`V` on which {lean}`ψ` is continuous
+and injective. If {lean}`z` is a local minimum of {lean}`ψ`, then {lean}`ψ` strictly increases with
+the depth along the collar above {lean}`z`, up to depth $`3 / 4`. -/
 private lemma lt_of_isLocalMin {X : Type*} [TopologicalSpace X] {D : Set X}
     {c : D × Ico (0 : ℝ) 1 → X} (hc : IsCollar (Subtype.val : D → X) c) {V : Set X}
     {ψ : X → ℝ} (hψ : ContinuousOn ψ V) (hψi : InjOn ψ V) {z : D} (hcV : ∀ t, c (z, t) ∈ V)
@@ -141,9 +149,10 @@ include hn
 
 namespace HomologicalOrientation
 
-/-- The boundary orientation at `z` read off a path `γ` of `M` whose image runs up the collar
-above `z` through `c (z, 1 / 2) = ι x`, when the local orientation at `x` is minus the class of
-`γ`: the collar suspension sends the class of the image path to minus the class of `z`. -/
+/-- The boundary orientation at {lean}`z` read off a path {lean}`γ` of {lean}`M` whose image runs up
+the collar above {lean}`z` through $`c (z, 1 / 2) = \iota x`, when the local orientation at
+{lean}`x` is minus the class of {lean}`γ`: the collar suspension sends the class of the image path
+to minus the class of {lean}`z`. -/
 private lemma coe_boundary_apply_eq_of_isCollar (o : HomologicalOrientation M E 1)
     {c : ↥((range ι)ᶜ : Set X) × Ico (0 : ℝ) 1 → X} (hc : IsCollar Subtype.val c)
     (z : ↥((range ι)ᶜ : Set X)) (τ : C(I, Ico (0 : ℝ) 1)) (hτ₀ : (τ 0 : ℝ) < 1 / 2)
@@ -184,13 +193,14 @@ private lemma coe_boundary_apply_eq_of_isCollar (o : HomologicalOrientation M E 
           hc.cubeRelClass_pathPairHom_localHomologySuccIso_hom R z τ hτ₀ hτ₁]
         simp only [ModuleCat.hom_neg, LinearMap.neg_apply, neg_neg, R]
 
-/-- **The boundary orientation at a local minimum of a coordinate.** Let `X` be a compact
-Hausdorff space containing a one-manifold `M` as an open subset `ι(M)` with collared complement
-`∂X`, let `ψ` be continuous and injective on an open set `V` of `X` containing `z ∈ ∂X`, and let
-`o` be an orientation of `M` whose local orientations at the points of `ι ⁻¹' V` are those
-selected by the coordinate `ψ ∘ ι`. If `z` is a local minimum of `ψ`, that is if the orientation
-points into `X` at `z`, the boundary orientation at `z` is the class of the point `z` in
-`H₀(∂X, ∂X ∖ {z}; ℤ)`. -/
+/-- *The boundary orientation at a local minimum of a coordinate.* Let {lean}`X` be a compact
+Hausdorff space containing a one-manifold {lean}`M` as an open subset $`\iota(M)` with collared
+complement $`\partial X`, let {lean}`ψ` be continuous and injective on an open set {lean}`V` of
+{lean}`X` containing $`z \in \partial X`, and let {lean}`o` be an orientation of {lean}`M` whose
+local orientations at the points of {lean}`ι ⁻¹' V` are those selected by the coordinate
+$`\psi \circ \iota`. If {lean}`z` is a local minimum of {lean}`ψ`, that is if the orientation points
+into {lean}`X` at {lean}`z`, the boundary orientation at {lean}`z` is the class of the point
+{lean}`z` in $`H_0(\partial X, \partial X \setminus \{z\}; \mathbb{Z})`. -/
 theorem coe_boundary_apply_eq_localHomologyPointClass_of_isLocalMin
     (o : HomologicalOrientation M E 1) (hV : IsOpen V) (hψ : ContinuousOn ψ V)
     (hψi : InjOn ψ V) (ho : ∀ x (hx : x ∈ ι ⁻¹' V), o x = localOrientationOfCoordinate hn
@@ -241,13 +251,14 @@ theorem coe_boundary_apply_eq_localHomologyPointClass_of_isLocalMin
     ((congrArg Subtype.val (ho x (by rw [mem_preimage, hx]; exact hcV _))).trans
       (coe_localOrientationOfCoordinate_eq_neg_pathPairHom hn _ _ _ _ γ hγV h₀ h₁))
 
-/-- **The boundary orientation at a local maximum of a coordinate.** Let `X` be a compact
-Hausdorff space containing a one-manifold `M` as an open subset `ι(M)` with collared complement
-`∂X`, let `ψ` be continuous and injective on an open set `V` of `X` containing `z ∈ ∂X`, and let
-`o` be an orientation of `M` whose local orientations at the points of `ι ⁻¹' V` are those
-selected by the coordinate `ψ ∘ ι`. If `z` is a local maximum of `ψ`, that is if the orientation
-points out of `X` at `z`, the boundary orientation at `z` is minus the class of the point `z` in
-`H₀(∂X, ∂X ∖ {z}; ℤ)`. -/
+/-- *The boundary orientation at a local maximum of a coordinate.* Let {lean}`X` be a compact
+Hausdorff space containing a one-manifold {lean}`M` as an open subset $`\iota(M)` with collared
+complement $`\partial X`, let {lean}`ψ` be continuous and injective on an open set {lean}`V` of
+{lean}`X` containing $`z \in \partial X`, and let {lean}`o` be an orientation of {lean}`M` whose
+local orientations at the points of {lean}`ι ⁻¹' V` are those selected by the coordinate
+$`\psi \circ \iota`. If {lean}`z` is a local maximum of {lean}`ψ`, that is if the orientation points
+out of {lean}`X` at {lean}`z`, the boundary orientation at {lean}`z` is minus the class of the point
+{lean}`z` in $`H_0(\partial X, \partial X \setminus \{z\}; \mathbb{Z})`. -/
 theorem coe_boundary_apply_eq_neg_localHomologyPointClass_of_isLocalMax
     (o : HomologicalOrientation M E 1) (hV : IsOpen V) (hψ : ContinuousOn ψ V)
     (hψi : InjOn ψ V) (ho : ∀ x (hx : x ∈ ι ⁻¹' V), o x = localOrientationOfCoordinate hn
@@ -272,8 +283,8 @@ namespace IsOrientingCoordinates
 variable {U : X → Set X} {φ : X → X → ℝ}
 
 omit [T2Space X] [CompactSpace X] in
-/-- Orienting coordinates of `X`, pulled back to `M`, select near each point of `∂X` the local
-orientations of the coordinate at that point. -/
+/-- Orienting coordinates of {lean}`X`, pulled back to {lean}`M`, select near each point of
+$`\partial X` the local orientations of the coordinate at that point. -/
 private lemma homologicalOrientation_comp_apply (hφ : IsOrientingCoordinates U φ)
     (z : X) (x : M) (hx : x ∈ ι ⁻¹' U z) :
     (hφ.comp hι.continuous hι.injective).homologicalOrientation hn x =
@@ -284,10 +295,10 @@ private lemma homologicalOrientation_comp_apply (hφ : IsOrientingCoordinates U 
   (hφ.comp hι.continuous hι.injective).homologicalOrientation_apply_eq_of_eventually_lt_iff hn
     _ _ _ hx (hι.continuous.continuousAt.eventually (hφ.coherent (ι x) z (ι x) ⟨hφ.mem (ι x), hx⟩))
 
-/-- **The boundary orientation of a compact one-manifold oriented by coordinates, at an incoming
-end.** Let `(U, φ)` orient `X` by coordinates, and orient `M` by their pullback along `ι`. At a
-point `z` of `∂X` where the orientation points into `X`, a local minimum of `φ z`, the boundary
-orientation is the class of the point `z`. -/
+/-- *The boundary orientation of a compact one-manifold oriented by coordinates, at an incoming
+end.* Let $`(U, \varphi)` orient {lean}`X` by coordinates, and orient {lean}`M` by their pullback
+along {lean}`ι`. At a point {lean}`z` of $`\partial X` where the orientation points into {lean}`X`,
+a local minimum of {lean}`φ z`, the boundary orientation is the class of the point {lean}`z`. -/
 theorem coe_boundary_homologicalOrientation_apply_eq_localHomologyPointClass_of_isLocalMin
     (hφ : IsOrientingCoordinates U φ) (z : ↥((range ι)ᶜ : Set X)) (hmin : IsLocalMin (φ z) z) :
     (((hφ.comp hι.continuous hι.injective).homologicalOrientation hn).boundary (F := F) hn hι hιf
@@ -298,10 +309,11 @@ theorem coe_boundary_homologicalOrientation_apply_eq_localHomologyPointClass_of_
     _ (hφ.isOpen z) (hφ.continuousOn z) (hφ.injOn z)
     (homologicalOrientation_comp_apply hn hι hφ z) z (hφ.mem z) hmin
 
-/-- **The boundary orientation of a compact one-manifold oriented by coordinates, at an outgoing
-end.** Let `(U, φ)` orient `X` by coordinates, and orient `M` by their pullback along `ι`. At a
-point `z` of `∂X` where the orientation points out of `X`, a local maximum of `φ z`, the boundary
-orientation is minus the class of the point `z`. -/
+/-- *The boundary orientation of a compact one-manifold oriented by coordinates, at an outgoing
+end.* Let $`(U, \varphi)` orient {lean}`X` by coordinates, and orient {lean}`M` by their pullback
+along {lean}`ι`. At a point {lean}`z` of $`\partial X` where the orientation points out of
+{lean}`X`, a local maximum of {lean}`φ z`, the boundary orientation is minus the class of the point
+{lean}`z`. -/
 theorem coe_boundary_homologicalOrientation_apply_eq_neg_localHomologyPointClass_of_isLocalMax
     (hφ : IsOrientingCoordinates U φ) (z : ↥((range ι)ᶜ : Set X)) (hmax : IsLocalMax (φ z) z) :
     (((hφ.comp hι.continuous hι.injective).homologicalOrientation hn).boundary (F := F) hn hι hιf

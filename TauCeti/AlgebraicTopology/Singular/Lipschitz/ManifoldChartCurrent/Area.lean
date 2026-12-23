@@ -12,6 +12,8 @@ import Mathlib.Analysis.Calculus.Rademacher
 import TauCeti.Analysis.Convex.Measure
 import TauCeti.Topology.EMetricSpace.Lipschitz
 
+set_option doc.verso true
+
 /-!
 # Volume bounds for chart-local simplex evaluations
 

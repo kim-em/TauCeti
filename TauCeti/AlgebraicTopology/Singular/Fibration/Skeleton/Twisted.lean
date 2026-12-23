@@ -8,28 +8,31 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Cubical.LocalCoefficients.Compression
 public import TauCeti.AlgebraicTopology.Singular.Fibration.Skeleton
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Acyclic preimage pairs of a Serre fibration, with local coefficients
 
-Let `p : E → B` be a Serre fibration. A Serre fibration pulls `n`-connected pairs back to
-`n`-connected pairs
-(`TauCeti.TopCat.subsingleton_relHomotopyGroup_preimage_of_mem_serreFibrations`), and relative
+Let $`p : E \to B` be a Serre fibration. A Serre fibration pulls $`n`-connected pairs back to
+$`n`-connected pairs
+({name}`TauCeti.TopCat.subsingleton_relHomotopyGroup_preimage_of_mem_serreFibrations`), and relative
 homology with local coefficients vanishes below the connectivity of a pair
-(`TauCeti.isZero_twistedHomology_ofSubset_of_relHomotopyGroup`). This file combines the two, as
-`TauCeti.AlgebraicTopology.Singular.Fibration.Skeleton` does for constant coefficients.
+({name}`TauCeti.isZero_twistedHomology_ofSubset_of_relHomotopyGroup`). This file combines the two,
+as {module}`TauCeti.AlgebraicTopology.Singular.Fibration.Skeleton` does for constant coefficients.
 
 ## Main results
 
-* `TauCeti.TopCat.isZero_twistedHomology_preimage_of_relHomotopyGroup`: the homology of a Serre
-  fibration relative to the preimage of a subspace vanishes, with all local coefficients, below the
-  connectivity of the base pair.
-* `TauCeti.TopCat.isZero_twistedHomology_preimage_of_homotopyRel`: a Serre fibration over a pair
-  which deforms into its subspace has acyclic preimage pair with all local coefficients.
+* {forward}`TauCeti.TopCat.isZero_twistedHomology_preimage_of_relHomotopyGroup`: the homology of a
+  Serre fibration relative to the preimage of a subspace vanishes, with all local coefficients,
+  below the connectivity of the base pair.
+* {forward}`TauCeti.TopCat.isZero_twistedHomology_preimage_of_homotopyRel`: a Serre fibration over a
+  pair which deforms into its subspace has acyclic preimage pair with all local coefficients.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 3.H (homology with
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 3.H (homology with
   local coefficients) and Section 4.2, Theorem 4.41.
 -/
 
@@ -47,11 +50,13 @@ namespace TopCat
 
 variable {E B : _root_.TopCat.{u}} {p : E ⟶ B} {R : Type*} [Ring R]
 
-/-- **Homology of a preimage pair with local coefficients vanishes below the connectivity of the
-base pair.** Let `p : E ⟶ B` be a Serre fibration and `A ⊆ B`. If every point of `B` is joined by a
-path to a point of `A`, and the relative homotopy set `π_{k+1}(B, A, a)` is trivial for every
-`k + 1 < n` and every `a ∈ A`, then `Hₘ(E, p⁻¹(A); K) = 0` for every `m < n` and every local
-coefficient system `K` on `E`. -/
+/-- *Homology of a preimage pair with local coefficients vanishes below the connectivity of the base
+pair.* Let $`p : E \longrightarrow B` be a Serre fibration and $`A \subseteq B`. If every point of
+{lean}`B` is joined by a path to a point of {lean}`A`, and the relative homotopy set
+$`\pi_{k+1}(B, A, a)` is trivial for every $`k + 1 < n` and every $`a \in A`, then
+$`H_m(E, p^{-1}(A); K) = 0` for every $`m < n` and every local coefficient system {lean}`K` on
+{lean}`E`.
+-/
 theorem isZero_twistedHomology_preimage_of_relHomotopyGroup (hp : serreFibrations p)
     {A : Set B} {n : ℕ} (h₀ : ∀ b : B, ∃ a ∈ A, Joined b a)
     (h : ∀ k : ℕ, k + 1 < n → ∀ a : A,
@@ -63,10 +68,11 @@ theorem isZero_twistedHomology_preimage_of_relHomotopyGroup (hp : serreFibration
     (fun k hk e ↦ subsingleton_relHomotopyGroup_preimage_of_mem_serreFibrations hp e
       (h k hk ⟨p e, e.property⟩)) K hm
 
-/-- **A Serre fibration over a deformation has acyclic preimage pair, with local coefficients.**
-Let `p : E ⟶ B` be a Serre fibration and `A ⊆ S ⊆ B`. If the identity of `S` is homotopic,
-relative to `A`, to a map with values in `A`, then `Hₘ(p⁻¹(S), p⁻¹(A); K) = 0` in every degree `m`
-and for every local coefficient system `K` on `p⁻¹(S)`. -/
+/-- *A Serre fibration over a deformation has acyclic preimage pair, with local coefficients.* Let
+$`p : E \longrightarrow B` be a Serre fibration and $`A \subseteq S \subseteq B`. If the identity of
+{lean}`S` is homotopic, relative to {lean}`A`, to a map with values in {lean}`A`, then
+$`H_m(p^{-1}(S), p^{-1}(A); K) = 0` in every degree {lean}`m` and for every local coefficient system
+{lean}`K` on $`p^{-1}(S)`. -/
 theorem isZero_twistedHomology_preimage_of_homotopyRel (hp : serreFibrations p) {A S : Set B}
     (hAS : A ⊆ S) {g : C(S, S)} (H : (ContinuousMap.id S).HomotopyRel g (Subtype.val ⁻¹' A))
     (hg : ∀ x, (g x : B) ∈ A) (m : ℕ)

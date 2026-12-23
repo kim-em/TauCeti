@@ -9,18 +9,22 @@ public import Mathlib.CategoryTheory.Limits.MonoCoprod
 public import TauCeti.AlgebraicTopology.Singular.Subdivision.Homotopy
 public import TauCeti.AlgebraicTopology.SimplicialSet.Homology.Coproduct
 import TauCeti.Algebra.Homology.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subdivision and its homotopy on affinely stable subcomplexes of singular chains
 
-A subcomplex `S` of the singular simplicial set of a space `X` is *affinely stable*
-(`SSet.Subcomplex.IsAffineStable`) when the composite `σ ∘ A` of any of its simplices `σ : Δᵐ → X`
-with an affine map `A : Δᵏ → Δᵐ` of standard simplices is again a simplex of `S`. Barycentric
-subdivision and its prism operator send a singular simplex `σ` to a combination of simplices
-`σ ∘ A` with `A` affine, so on an affinely stable subcomplex both operators restrict to the chains
-`(S : SSet).chainComplex R` of `S`. This file builds the restricted operators and proves the
-prism formula there, so that subdivision is chain homotopic to the identity on the chains of `S`
-and acts as the identity on their homology.
+A subcomplex $`S` of the singular simplicial set of a space $`X` is _affinely stable_
+({forward}`SSet.Subcomplex.IsAffineStable`) when the composite $`\sigma \circ A` of any of its
+simplices $`\sigma : \Delta^m \to X` with an affine map $`A : \Delta^k \to \Delta^m` of standard
+simplices is again a simplex of $`S`. Barycentric subdivision and its prism operator send a singular
+simplex $`\sigma` to a combination of simplices $`\sigma \circ A` with $`A` affine, so on an
+affinely stable subcomplex both operators restrict to the chains `(S : SSet).chainComplex R` of
+$`S`. This file builds the restricted operators and proves the prism formula there, so that
+subdivision is chain homotopic to the identity on the chains of $`S` and acts as the identity on
+their homology.
 
 The chains subordinate to a family of subsets (`TopCat.smallSingularSubcomplex`) form an affinely
 stable subcomplex, and so do the smooth singular simplices of a manifold
@@ -30,24 +34,27 @@ same operators on smooth chains.
 
 ## Main definitions and results
 
-* `SSet.Subcomplex.IsAffineStable`: the subcomplex is closed under precomposition with affine
-  maps of standard simplices. Intersections of affinely stable subcomplexes are affinely stable.
-* `TauCeti.AffineChain.subcomplexChain`: push affine chains of `Δᵐ` forward along a simplex of an
-  affinely stable subcomplex, with values in the chains of the subcomplex.
-* `TauCeti.subcomplexSubdivisionChainMap`: barycentric subdivision as a chain endomorphism of the
-  chains of an affinely stable subcomplex, compatible with the inclusion into singular chains.
-* `TauCeti.subcomplexSubdivisionChainMap_pow_f_ι`: iterated subdivision is compatible with the
-  inclusion into singular chains.
-* `TauCeti.subcomplexSubdivisionHomotopy`: the prism operator as a chain homotopy from the identity
-  to subdivision on those chains.
-* `TauCeti.homologyMap_subcomplexSubdivisionChainMap`: subdivision induces the identity on their
-  homology.
-* `TauCeti.subcomplexSubdivisionChainMap_naturality`, `TauCeti.subcomplexPrismX_naturality`: both
-  operators commute with maps of subcomplexes lying over continuous maps.
+* {forward}`SSet.Subcomplex.IsAffineStable`: the subcomplex is closed under precomposition with
+  affine maps of standard simplices. Intersections of affinely stable subcomplexes are affinely
+  stable.
+* {forward}`TauCeti.AffineChain.subcomplexChain`: push affine chains of $`\Delta^m` forward along a
+  simplex of an affinely stable subcomplex, with values in the chains of the subcomplex.
+* {forward}`TauCeti.subcomplexSubdivisionChainMap`: barycentric subdivision as a chain endomorphism
+  of the chains of an affinely stable subcomplex, compatible with the inclusion into singular
+  chains.
+* {forward}`TauCeti.subcomplexSubdivisionChainMap_pow_f_ι`: iterated subdivision is compatible with
+  the inclusion into singular chains.
+* {forward}`TauCeti.subcomplexSubdivisionHomotopy`: the prism operator as a chain homotopy from the
+  identity to subdivision on those chains.
+* {forward}`TauCeti.homologyMap_subcomplexSubdivisionChainMap`: subdivision induces the identity on
+  their homology.
+* {forward}`TauCeti.subcomplexSubdivisionChainMap_naturality`,
+  {forward}`TauCeti.subcomplexPrismX_naturality`: both operators commute with maps of subcomplexes
+  lying over continuous maps.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.1, proof of Proposition 2.21, steps (2) and (4).
+* A. Hatcher, _Algebraic Topology_, Section 2.1, proof of Proposition 2.21, steps (2) and (4).
 -/
 
 public section
@@ -62,9 +69,9 @@ namespace SSet.Subcomplex
 
 variable {X : TopCat.{w}}
 
-/-- A subcomplex of the singular simplicial set of a space is *affinely stable* when the composite
-of any of its simplices `σ : Δᵐ → X` with an affine map `Δᵏ → Δᵐ` of standard simplices, given by
-its vertices `v`, is again a simplex of the subcomplex. -/
+/-- A subcomplex of the singular simplicial set of a space is _affinely stable_ when the composite
+of any of its simplices $`\sigma : \Delta^m \to X` with an affine map $`\Delta^k \to \Delta^m` of
+standard simplices, given by its vertices $`v`, is again a simplex of the subcomplex. -/
 class IsAffineStable (S : (TopCat.toSSet.obj X).Subcomplex) : Prop where
   /-- Precomposing a simplex of the subcomplex with an affine map gives a simplex of the
   subcomplex. -/
@@ -90,9 +97,9 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCoproducts.{w} C] (R 
 
 namespace AffineChain
 
-/-- Push an affine chain of `Δᵐ` forward along a simplex `σ` of an affinely stable subcomplex `S`,
-with values in the chains of `S`: a vertex tuple `v` is sent to the summand of the simplex
-`σ ∘ StdSimplex.continuousAffineMapMk v` of `S`. -/
+/-- Push an affine chain of $`\Delta^m` forward along a simplex {lean}`σ` of an affinely stable
+subcomplex {lean}`S`, with values in the chains of {lean}`S`: a vertex tuple $`v` is sent to the
+summand of the simplex `σ ∘ StdSimplex.continuousAffineMapMk v` of {lean}`S`. -/
 def subcomplexChain {m : ℕ} (σ : (S : SSet) _⦋m⦌) (k : ℕ) :
     ((Fin (k + 1) → StdSimplex ℝ (Fin (m + 1))) →₀ ℤ) →ₗ[ℤ]
       (R ⟶ ((S : SSet).chainComplex R).X k) :=
@@ -125,7 +132,7 @@ lemma subcomplexChain_ι {m k : ℕ} (σ : (S : SSet) _⦋m⦌)
 end AffineChain
 
 /-- Barycentric subdivision restricted to the chains of an affinely stable subcomplex, in
-degree `n`. -/
+degree {lean}`n`. -/
 def subcomplexSubdivisionX (n : ℕ) :
     ((S : SSet).chainComplex R).X n ⟶ ((S : SSet).chainComplex R).X n :=
   Cofan.IsColimit.desc ((S : SSet).isColimitChainComplexXCofan R n)

@@ -10,48 +10,53 @@ public import TauCeti.AlgebraicTopology.Disk.SupBall
 public import TauCeti.AlgebraicTopology.Singular.Fibration.CellFiber
 public import TauCeti.AlgebraicTopology.Singular.Fibration.FiberComponents.Disk
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fibre-class maps of a Serre fibration over a CW complex are isomorphisms
 
-Let `p : E ⟶ B` be a Serre fibration and `C ⊆ B` a relative CW complex with skeleta `Xⁿ`. The
-fibre-class map
+Let $`p : E \longrightarrow B` be a Serre fibration and $`C \subseteq B` a relative CW complex with
+skeleta $`X^n`. The fibre-class map
 
-`Hₙ(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹); R) ⟶ Hₙ(Xⁿ, Xⁿ⁻¹; H₀(F))`
+$`H_n(p^{-1}(X^n), p^{-1}(X^{n-1}); R) \longrightarrow H_n(X^n, X^{n-1}; H_0(F))`
 
-(`TauCeti.TopCat.serreFiberClassMap`) from the row `q = 0` of the first page of the Serre spectral
-sequence of `p` to the cellular chains of `C` with coefficients in the local system
-`H₀(F) : b ↦ H₀(p⁻¹(b); R)` is an isomorphism in every degree
-(`TauCeti.TopCat.isIso_serreFiberClassMap`). The fibres need not be path connected.
+({name}`TauCeti.TopCat.serreFiberClassMap`) from the row $`q = 0` of the first page of the Serre
+spectral sequence of $`p` to the cellular chains of $`C` with coefficients in the local system
+$`H_0(F) : b \mapsto H_0(p^{-1}(b); R)` is an isomorphism in every degree
+({forward}`TauCeti.TopCat.isIso_serreFiberClassMap`). The fibres need not be path connected.
 
-Both sides are coproducts over the `n`-cells `j`: the source of the relative homology of the
-pullbacks `(Pⱼ, ∂Pⱼ)` of `p` along the characteristic maps
-(`TauCeti.TopCat.isColimitCofanSingularHomologyPreimageSkeletonPair`), the target of the relative
-homology of the disks of the cells with the pulled-back coefficients
-(`TauCeti.isColimitCofanTwistedHomologyMapCharacteristicCellPairMap`). On the summand of `j` the
-fibre-class map is the fibre-class map of the Serre fibration `Pⱼ ⟶ Dⁿ` over the disk, followed by
-the identification of the local system of `H₀` of its fibres with the pullback of `H₀(F)` along the
-characteristic map (`CategoryTheory.CommSq.serreFiberLocalSystemMap`), since both send a point of
-`Pⱼ` to the class of its image in `E` in the fibre that contains it. The fibre-class map over a
-disk is an isomorphism (`TauCeti.TopCat.isIso_serreDiskFiberClassMap`), hence so is the
-fibre-class map over `C`.
+Both sides are coproducts over the $`n`-cells $`j`: the source of the relative homology of the
+pullbacks $`(P_j, \partial P_j)` of $`p` along the characteristic maps
+({name}`TauCeti.TopCat.isColimitCofanSingularHomologyPreimageSkeletonPair`), the target of the
+relative homology of the disks of the cells with the pulled-back coefficients
+({name}`TauCeti.isColimitCofanTwistedHomologyMapCharacteristicCellPairMap`). On the summand of $`j`
+the fibre-class map is the fibre-class map of the Serre fibration $`P_j \longrightarrow D^n` over
+the disk, followed by the identification of the local system of $`H_0` of its fibres with the
+pullback of $`H_0(F)` along the characteristic map
+({name}`CategoryTheory.CommSq.serreFiberLocalSystemMap`), since both send a point of $`P_j` to the
+class of its image in $`E` in the fibre that contains it. The fibre-class map over a disk is an
+isomorphism ({name}`TauCeti.TopCat.isIso_serreDiskFiberClassMap`), hence so is the fibre-class map
+over $`C`.
 
 Since the fibre-class maps also commute with the differentials
-(`TauCeti.TopCat.singularHomologyδ_comp_serreFiberClassMap`), they form an isomorphism from the
-row `q = 0` of the first page to the cellular chain complex of `(C, D)` with coefficients in
-`H₀(F)`. Its homology is the identification `E²_{n,0} ≅ Hₙ(C, D; H₀(F))` of the row `q = 0` of the
-second page (`TauCeti.TopCat.serreSpectralSequenceSecondPageXRowZeroIsoTwistedHomology`).
+({name}`TauCeti.TopCat.singularHomologyδ_comp_serreFiberClassMap`), they form an isomorphism from
+the row $`q = 0` of the first page to the cellular chain complex of $`(C, D)` with coefficients in
+$`H_0(F)`. Its homology is the identification $`E^2_{n,0} \cong H_n(C, D; H_0(F))` of the row
+$`q = 0` of the second page
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Fibration.FiberComponents.SecondPage")}`TauCeti.TopCat.serreSpectralSequenceSecondPageXRowZeroIsoTwistedHomology`).
 
 ## Main results
 
-* `TauCeti.TopCat.isIso_serreFiberClassMap`: the fibre-class maps are isomorphisms.
+* {forward}`TauCeti.TopCat.isIso_serreFiberClassMap`: the fibre-class maps are isomorphisms.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   425–505, Chapter II.
 * A. Hatcher,
-  [*Spectral Sequences in Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf),
+  [_Spectral Sequences in Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf),
   Chapter 1 (the Serre spectral sequence with local coefficients).
 -/
 
@@ -67,8 +72,8 @@ namespace TauCeti.TopCat
 
 variable {E B : _root_.TopCat.{u}} {p : E ⟶ B} [T2Space B] {C D : Set B} [RelCWComplex C D]
 
-/-- The characteristic map of `j` on the lifted closed ball is the characteristic map of `j` on
-the Euclidean disk, read through the identification of the two disks. -/
+/-- The characteristic map of {lean}`j` on the lifted closed ball is the characteristic map of
+{lean}`j` on the Euclidean disk, read through the identification of the two disks. -/
 private lemma cellULiftPairMap_fst (n : ℕ) (j : cell C n) :
     TopPair.Hom.fst (cellULiftPairMap C n j) =
       TopPair.Hom.fst (((uliftSupBallPairIsoSupBall n).hom ≫ (diskBoundaryPairIsoSupBall n).inv) ≫
@@ -89,9 +94,10 @@ section Cell
 
 variable (hp : serreFibrations p) (R : Type u) [Ring R]
 
-/-- The identification of the local system of `H₀` of the fibres of the pullback `Pⱼ ⟶ Dⁿ` of `p`
-along the characteristic map of `j` with the pullback of the local system `H₀(F)` of `p` along that
-characteristic map, read on the skeletal pair. -/
+/-- The identification of the local system of $`H_0` of the fibres of the pullback
+$`P_j \longrightarrow D^n` of {lean}`p` along the characteristic map of {lean}`j` with the pullback
+of the local system $`H_0(F)` of {lean}`p` along that characteristic map, read on the skeletal pair.
+-/
 private def cellBallFiberSystemMap (n : ℕ) (j : cell C n) :
     serreFiberLocalSystem (mem_serreFibrations_pullbackFst hp (cellULiftMap C n j))
         (ModuleCat.of R R) 0 ⟶
@@ -110,16 +116,17 @@ private def cellBallFiberSystemMap (n : ℕ) (j : cell C n) :
             (serreFiberLocalSystem hp (ModuleCat.of R R) 0))
 
 variable (p) in
-/-- The projection `(Pⱼ, ∂Pⱼ) ⟶ (Dⁿ, Sⁿ⁻¹)` of the pullback of `p` along the characteristic map of
-the `n`-cell `j` to the disk. -/
+/-- The projection $`(P_j, \partial P_j) \longrightarrow (D^n, S^{n-1})` of the pullback of
+{lean}`p` along the characteristic map of the {lean}`n`-cell {lean}`j` to the disk. -/
 private abbrev cellDiskPullbackPairProj (n : ℕ) (j : cell C n) :
     cellDiskPullbackPair p C n j ⟶ uliftSupBallPair.{u} n :=
   TopPair.ofSubsetMap (_root_.TopCat.pullbackFst (cellULiftMap C n j) p)
     ((_root_.TopCat.pullbackFst (cellULiftMap C n j) p).mapsTo_preimage_of_comp_eq
       (Category.comp_id _) _)
 
-/-- A point `x = (y, e)` of `Pⱼ` lies over `χⱼ y`: the image in `B` of its projection to
-`p⁻¹(Xⁿ)` is the image of its projection to the disk under the characteristic map of `j`. -/
+/-- A point $`x = (y, e)` of $`P_j` lies over $`\chi_j y`: the image in {lean}`B` of its projection
+to $`p^{-1}(X^n)` is the image of its projection to the disk under the characteristic map of
+{lean}`j`. -/
 private lemma apply_cellDiskPullbackPairMap_fst (n : ℕ) (j : cell C n)
     (x : (cellDiskPullbackPair p C n j).fst) :
     p (ConcreteCategory.hom (Y := _root_.TopCat.of
@@ -130,8 +137,8 @@ private lemma apply_cellDiskPullbackPairMap_fst (n : ℕ) (j : cell C n)
     (congrArg (cellULiftMap C n j)
       (TopPair.ofSubsetMap_fst_apply (_root_.TopCat.pullbackFst (cellULiftMap C n j) p) _ x).symm)
 
-/-- Projecting `(Pⱼ, ∂Pⱼ)` to `(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹))` and then to the skeletal pair is projecting
-it to the disk and then applying the characteristic map of `j`. -/
+/-- Projecting $`(P_j, \partial P_j)` to $`(p^{-1}(X^n), p^{-1}(X^{n-1}))` and then to the skeletal
+pair is projecting it to the disk and then applying the characteristic map of {lean}`j`. -/
 private lemma cellDiskPullbackPairMap_comp_preimageSkeletonPairProj_fst (n : ℕ) (j : cell C n) :
     TopPair.Hom.fst (cellDiskPullbackPairMap p C n j ≫ preimageSkeletonPairProj p C n) =
       TopPair.Hom.fst (cellDiskPullbackPairProj p n j ≫ cellULiftPairMap C n j) := by
@@ -141,9 +148,9 @@ private lemma cellDiskPullbackPairMap_comp_preimageSkeletonPairProj_fst (n : ℕ
     ConcreteCategory.comp_apply]
   exact apply_cellDiskPullbackPairMap_fst n j x
 
-/-- On the fibre over a point `b` of the disk, the identification
-`TauCeti.TopCat.cellBallFiberSystemMap` is the map induced on `H₀` by the identification of the
-fibre of `Pⱼ ⟶ Dⁿ` over `b` with a fibre of `p`. -/
+/-- On the fibre over a point {lean}`b` of the disk, the identification
+{name}`TauCeti.TopCat.cellBallFiberSystemMap` is the map induced on $`H_0` by the identification of
+the fibre of $`P_j \longrightarrow D^n` over {lean}`b` with a fibre of {lean}`p`. -/
 private lemma cellBallFiberSystemMap_app (n : ℕ) (j : cell C n)
     (b : FundamentalGroupoid (_root_.TopCat.of (closedBall (0 : ULift.{u} (Fin n → ℝ)) 1))) :
     (cellBallFiberSystemMap hp R n j).app b =
@@ -159,11 +166,12 @@ private lemma cellBallFiberSystemMap_app (n : ℕ) (j : cell C n)
   -- The comparisons of iterated pullbacks leave two identities between definitionally equal fibres.
   exact (congrArg (_ ≫ ·) (Category.id_comp _)).trans (Category.comp_id _)
 
-/-- **The fibre-class map on the summand of a cell.** On the relative homology of the pullback
-`(Pⱼ, ∂Pⱼ)` of `p` along the characteristic map of the `n`-cell `j`, the fibre-class map of `p`
-over `C` is the fibre-class map of the Serre fibration `Pⱼ ⟶ Dⁿ` over the disk, followed by the
-identification of the local system of `H₀` of its fibres with the pullback of `H₀(F)` and the map
-induced by the characteristic map. -/
+/-- *The fibre-class map on the summand of a cell.* On the relative homology of the pullback
+$`(P_j, \partial P_j)` of {lean}`p` along the characteristic map of the {lean}`n`-cell {lean}`j`,
+the fibre-class map of {lean}`p` over {lean}`C` is the fibre-class map of the Serre fibration
+$`P_j \longrightarrow D^n` over the disk, followed by the identification of the local system of
+$`H_0` of its fibres with the pullback of $`H_0(F)` and the map induced by the characteristic map.
+-/
 private lemma singularHomologyMap_cellDiskPullbackPairMap_comp_serreFiberClassMap (n : ℕ)
     (j : cell C n) :
     (cellDiskPullbackPair p C n j).singularHomologyMap (cellDiskPullbackPairMap p C n j)
@@ -205,8 +213,8 @@ private lemma singularHomologyMap_cellDiskPullbackPairMap_comp_serreFiberClassMa
   refine Eq.trans ?_ (congrArg (_ ≫ ·) (Iso.inv_hom_id_assoc _ _)).symm
   exact (singularHomology₀Section_naturality_assoc _ _ _ _).symm
 
-/-- The identification `TauCeti.TopCat.cellBallFiberSystemMap` of local systems is an isomorphism:
-the fibres of the pullback `Pⱼ ⟶ Dⁿ` are the fibres of `p`. -/
+/-- The identification {name}`TauCeti.TopCat.cellBallFiberSystemMap` of local systems is an
+isomorphism: the fibres of the pullback $`P_j \longrightarrow D^n` are the fibres of {lean}`p`. -/
 private lemma isIso_cellBallFiberSystemMap (n : ℕ) (j : cell C n) :
     IsIso (cellBallFiberSystemMap hp R n j) := by
   -- The comparisons of iterated pullbacks are isomorphisms; instance search does not match the
@@ -216,10 +224,10 @@ private lemma isIso_cellBallFiberSystemMap (n : ℕ) (j : cell C n) :
     (@IsIso.comp_isIso _ _ _ _ _ _ _ (Iso.isIso_hom _) (Functor.map_isIso _ _))
 
 /-- The comparison of the relative homology of the lifted closed ball and of the Euclidean disk,
-both with coefficients pulled back along the characteristic map of `j`: the map induced by the
-isomorphism of pairs `TauCeti.uliftSupBallPairIsoSupBall` followed by the inverse of
-`TauCeti.diskBoundaryPairIsoSupBall`, after identifying the pulled-back coefficients by
-`cellULiftPairMap_fst`. -/
+both with coefficients pulled back along the characteristic map of {lean}`j`: the map induced by the
+isomorphism of pairs {name}`TauCeti.uliftSupBallPairIsoSupBall` followed by the inverse of
+{name}`TauCeti.diskBoundaryPairIsoSupBall`, after identifying the pulled-back coefficients by
+{name}`cellULiftPairMap_fst`. -/
 private def cellBallDiskComparison (n : ℕ) (j : cell C n) :
     (uliftSupBallPair.{u} n).twistedHomology
         ((LocalCoefficientSystem.pullback (TopPair.Hom.fst (cellULiftPairMap C n j)).hom).obj
@@ -244,16 +252,16 @@ private def cellBallDiskComparison (n : ℕ) (j : cell C n) :
         (TopPair.Hom.fst (characteristicCellPairMap C j)).hom).obj
         (skeletonSystem C (serreFiberLocalSystemOn C R hp 0) (n + 1))) n
 
-/-- The comparison `TauCeti.TopCat.cellBallDiskComparison` is an isomorphism: it is built from
+/-- The comparison {name}`TauCeti.TopCat.cellBallDiskComparison` is an isomorphism: it is built from
 coefficient isomorphisms and the map induced by an isomorphism of pairs. -/
 private instance isIso_cellBallDiskComparison (n : ℕ) (j : cell C n) :
     IsIso (cellBallDiskComparison hp R n j) := by
   rw [cellBallDiskComparison]
   infer_instance
 
-/-- The map induced by the characteristic map of `j` on the lifted closed ball is the comparison
-`TauCeti.TopCat.cellBallDiskComparison` followed by the map induced by the characteristic map of `j`
-on the Euclidean disk. -/
+/-- The map induced by the characteristic map of {lean}`j` on the lifted closed ball is the
+comparison {name}`TauCeti.TopCat.cellBallDiskComparison` followed by the map induced by the
+characteristic map of {lean}`j` on the Euclidean disk. -/
 private lemma twistedHomologyMap_cellULiftPairMap (n : ℕ) (j : cell C n) :
     TopPair.twistedHomologyMap (cellULiftPairMap C n j)
         (skeletonSystem C (serreFiberLocalSystemOn C R hp 0) (n + 1)) n =
@@ -270,13 +278,14 @@ end Cell
 
 variable (hp : serreFibrations p) (R : Type u) [Ring R]
 
-/-- **The fibre-class maps of a Serre fibration over a CW complex are isomorphisms.** For a Serre
-fibration `p : E ⟶ B` and a relative CW complex `C ⊆ B` with skeleta `Xⁿ`, the fibre-class map
-`Hₙ(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹); R) ⟶ Hₙ(Xⁿ, Xⁿ⁻¹; H₀(F))` from the row `q = 0` of the first page of the
-Serre spectral sequence to the cellular chains of `C` with coefficients in the local system
-`b ↦ H₀(p⁻¹(b); R)` is an isomorphism. On the summand of each `n`-cell it is the fibre-class map
-of the pullback of `p` to the disk of the cell, an isomorphism by
-`TauCeti.TopCat.isIso_serreDiskFiberClassMap`. -/
+/-- *The fibre-class maps of a Serre fibration over a CW complex are isomorphisms.* For a Serre
+fibration $`p : E \longrightarrow B` and a relative CW complex $`C \subseteq B` with skeleta $`X^n`,
+the fibre-class map
+$`H_n(p^{-1}(X^n), p^{-1}(X^{n-1}); R) \longrightarrow H_n(X^n, X^{n-1}; H_0(F))` from the row
+$`q = 0` of the first page of the Serre spectral sequence to the cellular chains of {lean}`C` with
+coefficients in the local system $`b \mapsto H_0(p^{-1}(b); R)` is an isomorphism. On the summand of
+each {lean}`n`-cell it is the fibre-class map of the pullback of {lean}`p` to the disk of the cell,
+an isomorphism by {name}`TauCeti.TopCat.isIso_serreDiskFiberClassMap`. -/
 theorem isIso_serreFiberClassMap (n : ℕ) : IsIso (serreFiberClassMap p hp R C n) := by
   have hdisk (j : cell C n) : IsIso (serreDiskFiberClassMap
       (mem_serreFibrations_pullbackFst hp (cellULiftMap C n j)) (ModuleCat.of R R) n) := by

@@ -13,81 +13,93 @@ import TauCeti.Analysis.Analytic.Order
 import TauCeti.Analysis.Calculus.FDeriv.Perturbation
 import TauCeti.Analysis.Normed.Ring.ProdSubProd
 import TauCeti.Geometry.Symplectic.Complex.HolomorphicGraph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting a tangency into transverse intersections
 
-The line `w = 0` and the curve `w = z ^ k` of `ℂ²` are tangent at the origin, where they meet with
-local intersection number `k`. Replacing `z ^ k` near the origin by the polynomial
-`∏_{j < k} (z + j ε)`, whose roots `-j ε` are simple for `ε ≠ 0`, splits this tangency into `k`
-transverse intersections. To keep the curve unchanged away from the origin the two are joined by a
-smooth cutoff: for a smooth bump function `β` on `ℂ`, equal to `1` on the closed ball of radius
-`β.rIn` and supported in the open ball of radius `β.rOut` (`ContDiffBump`), the perturbed curve is
-the graph of
+The line $`w = 0` and the curve $`w = z^k` of $`\mathbb{C}^2` are tangent at the origin, where they
+meet with local intersection number $`k`. Replacing $`z^k` near the origin by the polynomial
+$`\prod_{j < k} (z + j \varepsilon)`, whose roots $`-j \varepsilon` are simple for
+$`\varepsilon \ne 0`, splits this tangency into $`k` transverse intersections. To keep the curve
+unchanged away from the origin the two are joined by a smooth cutoff: for a smooth bump function
+$`\beta` on $`\mathbb{C}`, equal to $`1` on the closed ball of radius {name}`ContDiffBump.rIn` of β
+and supported in the open ball of radius {name}`ContDiffBump.rOut` of β ({name}`ContDiffBump`), the
+perturbed curve is the graph of
 
-`g z = z ^ k + β z (∏_{j < k} (z + j ε) - z ^ k)`
+$`g z = z^k + \beta z (\prod_{j < k} (z + j \varepsilon) - z^k)`
 
-(`TauCeti.tangencySplitting`). It is a smooth function of `z` as a real variable, equal to `z ^ k`
-outside the ball of radius `β.rOut` and to the polynomial on the ball of radius `β.rIn`; for
-`ε = 0` it is `z ^ k` itself. This is the local model of the perturbation by which the
-intersections of two branches of a pseudoholomorphic curve in a four-manifold are made transverse
-before they are counted: after a normal form, two tangent branches are the line `w = 0` and the
-graph of `z ^ k`.
+({forward}`TauCeti.tangencySplitting`). It is a smooth function of $`z` as a real variable, equal to
+$`z^k` outside the ball of radius {name}`ContDiffBump.rOut` of β and to the polynomial on the ball
+of radius {name}`ContDiffBump.rIn` of β; for $`\varepsilon = 0` it is $`z^k` itself. This is the
+local model of the perturbation by which the intersections of two branches of a pseudoholomorphic
+curve in a four-manifold are made transverse before they are counted: after a normal form, two
+tangent branches are the line $`w = 0` and the graph of $`z^k`.
 
-When `ε` is small compared with `β.rIn`, precisely when `(β.rIn + k ‖ε‖) ^ k < 2 β.rIn ^ k`, the
-perturbed graph meets the line `w = 0` exactly at the points `(-j ε, 0)` for `j < k`
-(`TauCeti.tangencySplitting_eq_zero_iff`). On the annulus where the cutoff varies, the polynomial
-differs from `z ^ k` by at most `(‖z‖ + k ‖ε‖) ^ k - ‖z‖ ^ k`
-(`TauCeti.norm_prod_add_sub_pow_card_le_of_norm_le`), which is smaller than `‖z‖ ^ k` there, so no
-new zero appears. For `ε ≠ 0` each of these intersections is transverse
-(`TauCeti.deriv_tangencySplitting_ne_zero`) and has local intersection number `1`
-(`TauCeti.HomologicalOrientation.localIndex_eq_one_of_apply_eq_sub_graph_tangencySplitting`),
-while the unperturbed tangency has local intersection number `k`
-(`TauCeti.HomologicalOrientation.localIndex_eq_of_apply_eq_sub_graph_pow`, in
-`TauCeti.AlgebraicTopology.Singular.LocalHomology.GraphIntersection`). So the local
+When $`\varepsilon` is small compared with {name}`ContDiffBump.rIn` of β, precisely when
+$`(\operatorname{rIn}(\beta) + k \|\varepsilon\|)^k < 2 \operatorname{rIn}(\beta)^k`, the perturbed
+graph meets the line $`w = 0` exactly at the points $`(-j \varepsilon, 0)` for $`j < k`
+({forward}`TauCeti.tangencySplitting_eq_zero_iff`). On the annulus where the cutoff varies, the
+polynomial differs from $`z^k` by at most
+$`(\|z\| + k \|\varepsilon\|)^k - \|z\|^k`
+({name}`TauCeti.norm_prod_add_sub_pow_card_le_of_norm_le`), which is smaller than $`\|z\|^k` there,
+so no new zero appears. For $`\varepsilon \ne 0` each of these intersections is transverse
+({forward}`TauCeti.deriv_tangencySplitting_ne_zero`) and has local intersection number $`1`
+({forward}`TauCeti.HomologicalOrientation.localIndex_eq_one_of_apply_eq_sub_graph_tangencySplitting`),
+while the unperturbed tangency has local intersection number $`k`
+({name}`TauCeti.HomologicalOrientation.localIndex_eq_of_apply_eq_sub_graph_pow`, in
+{module}`TauCeti.AlgebraicTopology.Singular.LocalHomology.GraphIntersection`). So the local
 intersection numbers of the perturbed graph add up to that of the tangency
-(`HomologicalOrientation.sum_localIndex_eq_localIndex_of_apply_eq_sub_graph_tangencySplitting`):
-the perturbation trades one intersection of multiplicity `k` for `k` positive transverse ones. Local
-intersection numbers are computed as in
-`TauCeti.AlgebraicTopology.Singular.LocalHomology.GraphIntersection`, as the local index of
-`(z, w) ↦ (z, 0) - (w, g w)` for a homological orientation of `ℂ²`.
+({forward (full := TauCeti.HomologicalOrientation.sum_localIndex_eq_localIndex_of_apply_eq_sub_graph_tangencySplitting)}`HomologicalOrientation.sum_localIndex_eq_localIndex_of_apply_eq_sub_graph_tangencySplitting`):
+the perturbation trades one intersection of multiplicity $`k` for $`k` positive transverse ones.
+Local intersection numbers are computed as in
+{module}`TauCeti.AlgebraicTopology.Singular.LocalHomology.GraphIntersection`, as the local index of
+$`(z, w) \mapsto (z, 0) - (w, g w)` for a homological orientation of $`\mathbb{C}^2`.
 
-For small `ε` the perturbed graph is moreover a symplectic curve: the standard symplectic form
-`ω ⊕ ω` of `ℂ²` is positive on the image of the oriented frame `(1, I)` under the derivative of
-`z ↦ (z, g z)` at every point
-(`TauCeti.eventually_forall_prod_stdComplexSymplecticForm_fderiv_tangencySplitting_pos`). For
-`ε = 0` this is the graph of the holomorphic function `z ^ k`, which is a symplectic curve
-(`DifferentiableAt.prod_stdComplexSymplecticForm_fderiv_pos`). The positivity persists for small `ε`
-by continuity in `(ε, z)` on the compact closed ball of radius `β.rOut`, and outside that ball the
-perturbation is `z ^ k`.
+For small $`\varepsilon` the perturbed graph is moreover a symplectic curve: the standard symplectic
+form $`\omega \oplus \omega` of $`\mathbb{C}^2` is positive on the image of the oriented frame
+$`(1, I)` under the derivative of $`z \mapsto (z, g z)` at every point
+({forward}`TauCeti.eventually_forall_prod_stdComplexSymplecticForm_fderiv_tangencySplitting_pos`).
+For $`\varepsilon = 0` this is the graph of the holomorphic function $`z^k`, which is a symplectic
+curve ({name}`DifferentiableAt.prod_stdComplexSymplecticForm_fderiv_pos`). The positivity persists
+for small $`\varepsilon` by continuity in $`(\varepsilon, z)` on the compact closed ball of radius
+{name}`ContDiffBump.rOut` of β, and outside that ball the perturbation is $`z^k`.
 
 ## Main declarations
 
-* `TauCeti.tangencySplitting`: the perturbation of `z ^ k` by `∏_{j < k} (z + j ε)` with a cutoff.
-* `TauCeti.contDiff_tangencySplitting`, `TauCeti.contDiff_uncurry_tangencySplitting`: it is smooth,
-  also jointly in `(ε, z)`.
-* `TauCeti.tangencySplitting_eq_pow_of_rOut_le`, `TauCeti.tangencySplitting_eq_prod_of_norm_le`,
-  `TauCeti.tangencySplitting_zero_right`: it is `z ^ k` outside the cutoff, the polynomial inside,
-  and `z ^ k` for `ε = 0`.
-* `TauCeti.tangencySplitting_eq_zero_iff`, `TauCeti.norm_lt_rIn_of_tangencySplitting_eq_zero`: for
-  small `ε` its zeros are the points `-j ε`, `j < k`, all inside the ball of radius `β.rIn`.
-* `TauCeti.analyticOrderAt_tangencySplitting`, `TauCeti.deriv_tangencySplitting_ne_zero`: for
-  `ε ≠ 0` these zeros are simple.
-* `TauCeti.eventually_forall_prod_stdComplexSymplecticForm_fderiv_tangencySplitting_pos`: for
-  small `ε` the perturbed graph is a symplectic curve in `ℂ²`.
-* `TauCeti.apply_eq_zero_iff_of_apply_eq_sub_graph_tangencySplitting`: the perturbed graph meets the
-  line `w = 0` exactly at the points `(-j ε, 0)`.
+* {forward}`TauCeti.tangencySplitting`: the perturbation of $`z^k` by
+  $`\prod_{j < k} (z + j \varepsilon)` with a cutoff.
+* {forward}`TauCeti.contDiff_tangencySplitting`,
+  {forward}`TauCeti.contDiff_uncurry_tangencySplitting`: it is smooth, also jointly in
+  $`(\varepsilon, z)`.
+* {forward}`TauCeti.tangencySplitting_eq_pow_of_rOut_le`,
+  {forward}`TauCeti.tangencySplitting_eq_prod_of_norm_le`,
+  {forward}`TauCeti.tangencySplitting_zero_right`: it is $`z^k` outside the cutoff, the polynomial
+  inside, and $`z^k` for $`\varepsilon = 0`.
+* {forward}`TauCeti.tangencySplitting_eq_zero_iff`,
+  {forward}`TauCeti.norm_lt_rIn_of_tangencySplitting_eq_zero`: for small $`\varepsilon` its zeros
+  are the points $`-j \varepsilon`, $`j < k`, all inside the ball of radius {name}`ContDiffBump.rIn`
+  of β.
+* {forward}`TauCeti.analyticOrderAt_tangencySplitting`,
+  {forward}`TauCeti.deriv_tangencySplitting_ne_zero`: for $`\varepsilon \ne 0` these zeros are
+  simple.
+* {forward}`TauCeti.eventually_forall_prod_stdComplexSymplecticForm_fderiv_tangencySplitting_pos`:
+  for small $`\varepsilon` the perturbed graph is a symplectic curve in $`\mathbb{C}^2`.
+* {forward}`TauCeti.apply_eq_zero_iff_of_apply_eq_sub_graph_tangencySplitting`: the perturbed graph
+  meets the line $`w = 0` exactly at the points $`(-j \varepsilon, 0)`.
 
-In the namespace `TauCeti.HomologicalOrientation`:
+In the namespace {name}`TauCeti.HomologicalOrientation`:
 
-* `localIndex_eq_one_of_apply_eq_sub_graph_tangencySplitting`: each of these intersections counts
-  `1`.
-* `sum_localIndex_eq_localIndex_of_apply_eq_sub_graph_tangencySplitting`: together they count the
-  local intersection number `k` of the tangency.
+* {forward (full := TauCeti.HomologicalOrientation.localIndex_eq_one_of_apply_eq_sub_graph_tangencySplitting)}`localIndex_eq_one_of_apply_eq_sub_graph_tangencySplitting`:
+  each of these intersections counts $`1`.
+* {forward (full := TauCeti.HomologicalOrientation.sum_localIndex_eq_localIndex_of_apply_eq_sub_graph_tangencySplitting)}`sum_localIndex_eq_localIndex_of_apply_eq_sub_graph_tangencySplitting`:
+  together they count the local intersection number $`k` of the tangency.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS Colloquium
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS Colloquium
   Publications 52, 2012, Appendix E.2 (the perturbation of tangent and critical branches into
   transverse immersed ones, and the comparison of local intersection numbers).
 * M. J. Micallef and B. White, *The structure of branch points in minimal surfaces and in
@@ -104,10 +116,11 @@ namespace TauCeti
 
 variable (β : ContDiffBump (0 : ℂ)) (k : ℕ) (ε : ℂ)
 
-/-- **The cutoff perturbation splitting the tangency `w = z ^ k`.** For a smooth bump function `β`
-centred at `0`, the function `z ↦ z ^ k + β z (∏_{j < k} (z + j ε) - z ^ k)`. It is `z ^ k` outside
-the ball of radius `β.rOut`, and the polynomial `∏_{j < k} (z + j ε)`, with the roots `-j ε`, on the
-closed ball of radius `β.rIn`. -/
+/-- *The cutoff perturbation splitting the tangency $`w = z^k`.* For a smooth bump function
+{lean}`β` centred at $`0`, the function
+$`z \mapsto z^k + \beta z (\prod_{j < k} (z + j \varepsilon) - z^k)`. It is $`z^k` outside the ball
+of radius {lean}`β.rOut`, and the polynomial $`\prod_{j < k} (z + j \varepsilon)`, with the roots
+$`-j \varepsilon`, on the closed ball of radius {lean}`β.rIn`. -/
 def tangencySplitting (z : ℂ) : ℂ :=
   z ^ k + (β z : ℂ) * (∏ j ∈ range k, (z + j * ε) - z ^ k)
 
@@ -119,7 +132,7 @@ theorem tangencySplitting_apply (z : ℂ) :
   (rfl)
 
 variable (β k) in
-/-- The perturbation is jointly smooth in `(ε, z)`, as a function of real variables. -/
+/-- The perturbation is jointly smooth in $`(\varepsilon, z)`, as a function of real variables. -/
 theorem contDiff_uncurry_tangencySplitting {n : ℕ∞} :
     ContDiff ℝ n (Function.uncurry (tangencySplitting β k)) := by
   have hβ : ContDiff ℝ n fun q : ℂ × ℂ ↦ (β q.2 : ℂ) :=
@@ -133,34 +146,34 @@ variable (β k ε) in
 theorem contDiff_tangencySplitting {n : ℕ∞} : ContDiff ℝ n (tangencySplitting β k ε) :=
   (contDiff_uncurry_tangencySplitting β k).comp (contDiff_const.prodMk contDiff_id)
 
-/-- Outside the ball of radius `β.rOut` the perturbation is `z ^ k`. -/
+/-- Outside the ball of radius {lean}`β.rOut` the perturbation is $`z^k`. -/
 theorem tangencySplitting_eq_pow_of_rOut_le {z : ℂ} (hz : β.rOut ≤ ‖z‖) :
     tangencySplitting β k ε z = z ^ k := by
   rw [tangencySplitting_apply, β.zero_of_le_dist (by rwa [dist_zero_right])]
   simp
 
-/-- On the closed ball of radius `β.rIn` the perturbation is the polynomial
-`∏_{j < k} (z + j ε)`. -/
+/-- On the closed ball of radius {lean}`β.rIn` the perturbation is the polynomial
+$`\prod_{j < k} (z + j \varepsilon)`. -/
 theorem tangencySplitting_eq_prod_of_norm_le {z : ℂ} (hz : ‖z‖ ≤ β.rIn) :
     tangencySplitting β k ε z = ∏ j ∈ range k, (z + j * ε) := by
   rw [tangencySplitting_apply, β.one_of_mem_closedBall (mem_closedBall_zero_iff.2 hz)]
   simp
 
-/-- Near a point of the open ball of radius `β.rIn` the perturbation is the polynomial
-`∏_{j < k} (z + j ε)`. -/
+/-- Near a point of the open ball of radius {lean}`β.rIn` the perturbation is the polynomial
+$`\prod_{j < k} (z + j \varepsilon)`. -/
 theorem tangencySplitting_eventuallyEq_prod {z : ℂ} (hz : ‖z‖ < β.rIn) :
     tangencySplitting β k ε =ᶠ[𝓝 z] fun z ↦ ∏ j ∈ range k, (z + j * ε) := by
   filter_upwards [isOpen_ball.mem_nhds (mem_ball_zero_iff.2 hz)] with w hw
   exact tangencySplitting_eq_prod_of_norm_le (mem_ball_zero_iff.1 hw).le
 
-/-- Near a point outside the closed ball of radius `β.rOut` the perturbation is `z ^ k`. -/
+/-- Near a point outside the closed ball of radius {lean}`β.rOut` the perturbation is $`z^k`. -/
 theorem tangencySplitting_eventuallyEq_pow {z : ℂ} (hz : β.rOut < ‖z‖) :
     tangencySplitting β k ε =ᶠ[𝓝 z] (· ^ k) := by
   filter_upwards [(isOpen_lt continuous_const continuous_norm).mem_nhds hz] with w hw
   exact tangencySplitting_eq_pow_of_rOut_le hw.le
 
 variable (β k) in
-/-- For `ε = 0` the perturbation is `z ^ k` itself. -/
+/-- For $`\varepsilon = 0` the perturbation is $`z^k` itself. -/
 @[simp]
 theorem tangencySplitting_zero_right : tangencySplitting β k 0 = (· ^ k) := by
   ext z
@@ -168,8 +181,8 @@ theorem tangencySplitting_zero_right : tangencySplitting β k 0 = (· ^ k) := by
 
 /-! ### The zeros of the perturbation -/
 
-/-- The size condition `(β.rIn + k ‖ε‖) ^ k < 2 β.rIn ^ k` forces every root `-j ε`, `j < k`, into
-the open ball of radius `β.rIn`. -/
+/-- The size condition {lean}`(β.rIn + k * ‖ε‖) ^ k < 2 * β.rIn ^ k` forces every root
+$`-j \varepsilon`, $`j < k`, into the open ball of radius {lean}`β.rIn`. -/
 private theorem mul_norm_lt_rIn (hε : (β.rIn + k * ‖ε‖) ^ k < 2 * β.rIn ^ k) (hk : k ≠ 0) :
     k * ‖ε‖ < β.rIn := by
   have hr := β.rIn_pos
@@ -184,16 +197,16 @@ private theorem mul_norm_lt_rIn (hε : (β.rIn + k * ‖ε‖) ^ k < 2 * β.rIn 
       _ = β.rIn ^ m * (2 * β.rIn) := by ring
   linarith [lt_of_mul_lt_mul_left h₂ (by positivity)]
 
-/-- Under the size condition every root `-j ε`, `j < k`, lies in the open ball of radius
-`β.rIn`, where the perturbation is the polynomial. -/
+/-- Under the size condition every root $`-j \varepsilon`, $`j < k`, lies in the open ball of radius
+{lean}`β.rIn`, where the perturbation is the polynomial. -/
 private theorem norm_neg_mul_lt_rIn (hε : (β.rIn + k * ‖ε‖) ^ k < 2 * β.rIn ^ k) {j : ℕ}
     (hj : j < k) : ‖-((j : ℂ) * ε)‖ < β.rIn := by
   rw [norm_neg, norm_mul, Complex.norm_natCast]
   refine lt_of_le_of_lt ?_ (mul_norm_lt_rIn hε (by omega))
   gcongr
 
-/-- Outside the closed ball of radius `β.rIn`, the size condition makes the polynomial so close to
-`z ^ k` that the perturbation does not vanish. -/
+/-- Outside the closed ball of radius {lean}`β.rIn`, the size condition makes the polynomial so
+close to $`z^k` that the perturbation does not vanish. -/
 private theorem tangencySplitting_ne_zero_of_rIn_lt
     (hε : (β.rIn + k * ‖ε‖) ^ k < 2 * β.rIn ^ k) {z : ℂ} (hz : β.rIn < ‖z‖) :
     tangencySplitting β k ε z ≠ 0 := by
@@ -233,8 +246,9 @@ private theorem tangencySplitting_ne_zero_of_rIn_lt
   rw [norm_neg, norm_pow] at hnorm
   linarith
 
-/-- **The zeros of the perturbation.** When `(β.rIn + k ‖ε‖) ^ k < 2 β.rIn ^ k`, the perturbation
-vanishes exactly at the points `-j ε` for `j < k`: the cutoff creates no new zero. -/
+/-- *The zeros of the perturbation.* When {lean}`(β.rIn + k * ‖ε‖) ^ k < 2 * β.rIn ^ k`, the
+perturbation vanishes exactly at the points $`-j \varepsilon` for $`j < k`: the cutoff creates no
+new zero. -/
 theorem tangencySplitting_eq_zero_iff (hε : (β.rIn + k * ‖ε‖) ^ k < 2 * β.rIn ^ k) {z : ℂ} :
     tangencySplitting β k ε z = 0 ↔ ∃ j < k, z = -(j * ε) := by
   constructor
@@ -248,16 +262,17 @@ theorem tangencySplitting_eq_zero_iff (hε : (β.rIn + k * ‖ε‖) ^ k < 2 * �
     rw [tangencySplitting_eq_prod_of_norm_le (norm_neg_mul_lt_rIn hε hj).le]
     exact prod_eq_zero (mem_range.2 hj) (by ring)
 
-/-- Under the size condition `(β.rIn + k ‖ε‖) ^ k < 2 β.rIn ^ k`, every zero of the perturbation
-lies in the open ball of radius `β.rIn`, where the perturbation is the polynomial
-`∏_{j < k} (z + j ε)`. -/
+/-- Under the size condition {lean}`(β.rIn + k * ‖ε‖) ^ k < 2 * β.rIn ^ k`, every zero of the
+perturbation lies in the open ball of radius {lean}`β.rIn`, where the perturbation is the polynomial
+$`\prod_{j < k} (z + j \varepsilon)`. -/
 theorem norm_lt_rIn_of_tangencySplitting_eq_zero (hε : (β.rIn + k * ‖ε‖) ^ k < 2 * β.rIn ^ k)
     {z : ℂ} (hz : tangencySplitting β k ε z = 0) : ‖z‖ < β.rIn := by
   obtain ⟨j, hj, rfl⟩ := (tangencySplitting_eq_zero_iff hε).1 hz
   exact norm_neg_mul_lt_rIn hε hj
 
 variable (β k) in
-/-- The size condition of `tangencySplitting_eq_zero_iff` holds for every small enough `ε`. -/
+/-- The size condition of {name}`tangencySplitting_eq_zero_iff` holds for every small enough
+$`\varepsilon`. -/
 theorem eventually_rIn_add_mul_norm_pow_lt :
     ∀ᶠ ε : ℂ in 𝓝 0, (β.rIn + k * ‖ε‖) ^ k < 2 * β.rIn ^ k := by
   have hcont : Continuous fun ε : ℂ ↦ (β.rIn + k * ‖ε‖) ^ k := by fun_prop
@@ -267,16 +282,17 @@ theorem eventually_rIn_add_mul_norm_pow_lt :
 
 /-! ### The zeros are simple -/
 
-/-- For `ε ≠ 0` the roots `-j ε` of `∏_{i < k} (z + i ε)` are distinct, hence simple. -/
+/-- For $`\varepsilon \ne 0` the roots $`-j \varepsilon` of $`\prod_{i < k} (z + i \varepsilon)` are
+distinct, hence simple. -/
 private theorem analyticOrderAt_prod_add_mul (hε : ε ≠ 0) {j : ℕ} (hj : j < k) :
     analyticOrderAt (fun z ↦ ∏ i ∈ range k, (z + i * ε)) (-(j * ε)) = 1 := by
   have hinj : Set.InjOn (fun i : ℕ ↦ -((i : ℂ) * ε)) (range k) := fun i _ i' _ h ↦ by
     simpa [hε] using h
   simpa only [sub_neg_eq_add] using analyticOrderAt_prod_sub_of_injOn hinj (mem_range.2 hj)
 
-/-- **The zeros of the perturbation are simple.** When `ε ≠ 0` and
-`(β.rIn + k ‖ε‖) ^ k < 2 β.rIn ^ k`, the perturbation vanishes to order exactly `1` at each of its
-zeros `-j ε`, `j < k`. -/
+/-- *The zeros of the perturbation are simple.* When $`\varepsilon \ne 0` and
+{lean}`(β.rIn + k * ‖ε‖) ^ k < 2 * β.rIn ^ k`, the perturbation vanishes to order exactly $`1` at
+each of its zeros $`-j \varepsilon`, $`j < k`. -/
 theorem analyticOrderAt_tangencySplitting (hε₀ : ε ≠ 0)
     (hε : (β.rIn + k * ‖ε‖) ^ k < 2 * β.rIn ^ k) {j : ℕ} (hj : j < k) :
     analyticOrderAt (tangencySplitting β k ε) (-(j * ε)) = 1 := by
@@ -284,9 +300,9 @@ theorem analyticOrderAt_tangencySplitting (hε₀ : ε ≠ 0)
   rw [analyticOrderAt_congr (tangencySplitting_eventuallyEq_prod hjk)]
   exact analyticOrderAt_prod_add_mul hε₀ hj
 
-/-- **The perturbed graph crosses the line `w = 0` transversally.** When `ε ≠ 0` and
-`(β.rIn + k ‖ε‖) ^ k < 2 β.rIn ^ k`, the perturbation has a nonzero complex derivative at each of
-its zeros `-j ε`, `j < k`. -/
+/-- *The perturbed graph crosses the line $`w = 0` transversally.* When $`\varepsilon \ne 0` and
+{lean}`(β.rIn + k * ‖ε‖) ^ k < 2 * β.rIn ^ k`, the perturbation has a nonzero complex derivative at
+each of its zeros $`-j \varepsilon`, $`j < k`. -/
 theorem deriv_tangencySplitting_ne_zero (hε₀ : ε ≠ 0)
     (hε : (β.rIn + k * ‖ε‖) ^ k < 2 * β.rIn ^ k) {j : ℕ} (hj : j < k) :
     deriv (tangencySplitting β k ε) (-(j * ε)) ≠ 0 := by
@@ -301,10 +317,11 @@ theorem deriv_tangencySplitting_ne_zero (hε₀ : ε ≠ 0)
 /-! ### The perturbed graph is a symplectic curve -/
 
 variable (β k) in
-/-- **The perturbed graph is a symplectic curve.** For every small enough `ε`, the graph
-`z ↦ (z, g z)` of the perturbation `g = tangencySplitting β k ε` is positive for the standard
-symplectic form `ω ⊕ ω` of `ℂ²`: at every point `z` the form is positive on the images
-`(1, Dg 1)` and `(I, Dg I)` of the oriented frame `(1, I)` under the derivative of the graph. -/
+/-- *The perturbed graph is a symplectic curve.* For every small enough $`\varepsilon`, the graph
+$`z \mapsto (z, g z)` of the perturbation {forward_lean}`g = tangencySplitting β k ε` is positive
+for the standard symplectic form $`\omega \oplus \omega` of $`\mathbb{C}^2`: at every point $`z` the
+form is positive on the images $`(1, Dg(1))` and $`(I, Dg(I))` of the oriented frame $`(1, I)` under
+the derivative of the graph. -/
 theorem eventually_forall_prod_stdComplexSymplecticForm_fderiv_tangencySplitting_pos :
     ∀ᶠ ε : ℂ in 𝓝 0, ∀ z : ℂ, 0 < stdComplexSymplecticForm.prod stdComplexSymplecticForm
       (1, fderiv ℝ (tangencySplitting β k ε) z 1)
@@ -330,10 +347,11 @@ theorem eventually_forall_prod_stdComplexSymplecticForm_fderiv_tangencySplitting
 
 /-! ### Local intersection numbers -/
 
-/-- **The perturbed graph meets the line `w = 0` at `k` points.** When
-`(β.rIn + k ‖ε‖) ^ k < 2 β.rIn ^ k`, the graph `w ↦ (w, g w)` of the perturbation
-`g = tangencySplitting β k ε` meets the line `z ↦ (z, 0)` exactly at the points `(-j ε, 0)` for
-`j < k`: the zeros of `F (z, w) = (z, 0) - (w, g w)` are the pairs `(-j ε, -j ε)`. -/
+/-- *The perturbed graph meets the line $`w = 0` at {lean}`k` points.* When
+{lean}`(β.rIn + k * ‖ε‖) ^ k < 2 * β.rIn ^ k`, the graph $`w \mapsto (w, g w)` of the perturbation
+{forward_lean}`g = tangencySplitting β k ε` meets the line $`z \mapsto (z, 0)` exactly at the points
+$`(-j \varepsilon, 0)` for $`j < k`: the zeros of $`F(z, w) = (z, 0) - (w, g(w))` are the pairs
+$`(-j \varepsilon, -j \varepsilon)`. -/
 theorem apply_eq_zero_iff_of_apply_eq_sub_graph_tangencySplitting {F : C(ℂ × ℂ, ℂ × ℂ)}
     (hF : ∀ p, F p = (p.1, 0) - (p.2, tangencySplitting β k ε p.2))
     (hε : (β.rIn + k * ‖ε‖) ^ k < 2 * β.rIn ^ k) {p : ℂ × ℂ} :
@@ -352,10 +370,11 @@ variable {n : ℕ} (o : HomologicalOrientation (ℂ × ℂ) (ℂ × ℂ) n) (hn 
 
 include hn
 
-/-- **Each new intersection is transverse and counts `1`.** When `ε ≠ 0` and
-`(β.rIn + k ‖ε‖) ^ k < 2 β.rIn ^ k`, the graph of the perturbation `g = tangencySplitting β k ε` and
-the line `w = 0` meet at `(-j ε, 0)`, for `j < k`, with local intersection number `1`: the local
-index at `(-j ε, -j ε)` of `F (z, w) = (z, 0) - (w, g w)` is `1`. -/
+/-- *Each new intersection is transverse and counts $`1`.* When $`\varepsilon \ne 0` and
+{lean}`(β.rIn + k * ‖ε‖) ^ k < 2 * β.rIn ^ k`, the graph of the perturbation
+{forward_lean}`g = tangencySplitting β k ε` and the line $`w = 0` meet at $`(-j \varepsilon, 0)`,
+for $`j < k`, with local intersection number $`1`: the local index at
+$`(-j \varepsilon, -j \varepsilon)` of $`F(z, w) = (z, 0) - (w, g(w))` is $`1`. -/
 theorem localIndex_eq_one_of_apply_eq_sub_graph_tangencySplitting {F : C(ℂ × ℂ, ℂ × ℂ)}
     (hF : ∀ p, F p = (p.1, 0) - (p.2, tangencySplitting β k ε p.2)) (hε₀ : ε ≠ 0)
     (hε : (β.rIn + k * ‖ε‖) ^ k < 2 * β.rIn ^ k) {j : ℕ} (hj : j < k) :
@@ -376,12 +395,12 @@ theorem localIndex_eq_one_of_apply_eq_sub_graph_tangencySplitting {F : C(ℂ × 
   rw [analyticOrderAt_prod_add_mul hε₀ hj]
   simp
 
-/-- **The local intersection numbers are preserved.** When `k ≠ 0`, `ε ≠ 0` and
-`(β.rIn + k ‖ε‖) ^ k < 2 β.rIn ^ k`, the local intersection numbers of the line `w = 0` with the
-graph of the perturbation `g = tangencySplitting β k ε`, summed over their `k` meetings
-`(-j ε, 0)`, equal the local intersection number `k` of the line with the curve `w = z ^ k` at the
-origin. The perturbation is `z ^ k` outside the ball of radius `β.rOut`, and inside it the
-tangency has split into `k` transverse intersections. -/
+/-- *The local intersection numbers are preserved.* When $`k \ne 0`, $`\varepsilon \ne 0` and
+{lean}`(β.rIn + k * ‖ε‖) ^ k < 2 * β.rIn ^ k`, the local intersection numbers of the line $`w = 0`
+with the graph of the perturbation {forward_lean}`g = tangencySplitting β k ε`, summed over their
+{lean}`k` meetings $`(-j \varepsilon, 0)`, equal the local intersection number {lean}`k` of the line
+with the curve $`w = z^k` at the origin. The perturbation is $`z^k` outside the ball of radius
+{lean}`β.rOut`, and inside it the tangency has split into {lean}`k` transverse intersections. -/
 theorem sum_localIndex_eq_localIndex_of_apply_eq_sub_graph_tangencySplitting
     {F F₀ : C(ℂ × ℂ, ℂ × ℂ)} (hF : ∀ p, F p = (p.1, 0) - (p.2, tangencySplitting β k ε p.2))
     (hF₀ : ∀ p, F₀ p = (p.1, 0) - (p.2, p.2 ^ k)) (hk : k ≠ 0) (hε₀ : ε ≠ 0)

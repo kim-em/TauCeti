@@ -31,7 +31,7 @@ and on a coefficient object $`L`, and let $`\varphi_1` be a monoid homomorphism 
 and $`\varphi_2` a monoid homomorphism from $`G` to $`G_2`. For a coefficient map
 $`c : L_1 \otimes L_2 \longrightarrow L` and a map of pairs
 $`m : (X_1 \times X_2, S_1 \times X_2 \cup X_1 \times S_2) \longrightarrow P`, write
-`TopPair.shufflePairMap S₁ S₂ c m` for the composite
+{forward_lean}`TopPair.shufflePairMap S₁ S₂ c m` for the composite
 
 $`C(X_1, S_1; L_1) \otimes C(X_2, S_2; L_2) \longrightarrow C(X_1 \times X_2, S_1 \times X_2 \cup X_1 \times S_2; L_1 \otimes L_2) \longrightarrow C(P; L)`
 

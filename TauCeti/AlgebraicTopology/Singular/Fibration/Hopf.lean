@@ -10,48 +10,57 @@ public import TauCeti.AlgebraicTopology.Singular.LocalHomology.AddCircle
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Sphere
 public import TauCeti.Topology.ComplexProjectiveSpace.Hopf.Basic
 public import TauCeti.Topology.ComplexProjectiveSpace.Sphere2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental class of the total space of the Hopf fibration lives over the base
 
-For the Hopf fibration `S¹ → S²ⁿ⁺¹ → CPⁿ` (`TauCeti.ComplexProjectiveSpace.mk`), the shriek map of
-the inclusion of a point `b` of `CPⁿ` sends the fundamental class of `S²ⁿ⁺¹` to the fundamental
-class of the fibre circle over `b`. In the notation of Barraud, Damian, Humilière and Oancea,
-`j_![S²ⁿ⁺¹] = [S¹]`, and `[S²ⁿ⁺¹]` lives over the fundamental class of `CPⁿ` at every point. For
-`n = 1` this is the statement that `[S³]` lives over `[S²]` for the Hopf map `S³ → S²`.
+For the Hopf fibration $`S^1 \to S^{2n+1} \to \mathbb{CP}^n`
+({name}`TauCeti.ComplexProjectiveSpace.mk`), the shriek map of the inclusion of a point $`b` of
+$`\mathbb{CP}^n` sends the fundamental class of $`S^{2n+1}` to the fundamental class of the fibre
+circle over $`b`. In the notation of Barraud, Damian, Humilière and Oancea,
+$`j_![S^{2n+1}] = [S^1]`, and $`[S^{2n+1}]` lives over the fundamental class of $`\mathbb{CP}^n` at
+every point. For $`n = 1` this is the statement that $`[S^3]` lives over $`[S^2]` for the Hopf map
+$`S^3 \to S^2`.
 
-The shriek map `j_! : H₂ₙ₊₁(S²ⁿ⁺¹) → H₁(F)` of a point `b` in the affine open `{X_k ≠ 0}` of `CPⁿ`
-(`TauCeti.ComplexProjectiveSpace.hopfShriek`) is the localization at the fibre `F` over `b`,
-followed by the identification `H₂ₙ₊₁(S²ⁿ⁺¹, S²ⁿ⁺¹ ∖ F) ≅ H₁(F)` read in the affine chart at `k`
-(`TauCeti.TopCat.singularHomologyComplFiberIso`). Since the Hopf fibration is trivial over that
-affine open (`TauCeti.ComplexProjectiveSpace.hopfTrivialization`), `j_!` sends fundamental classes
-to fundamental classes
-(`TauCeti.IsFundamentalClass.singularHomologyComplFiberIso_hom_fiberLocalization`).
+The shriek map $`j_! : H_{2n+1}(S^{2n+1}) \to H_1(F)` of a point $`b` in the affine open
+$`\{X_k \neq 0\}` of $`\mathbb{CP}^n` ({forward}`TauCeti.ComplexProjectiveSpace.hopfShriek`) is the
+localization at the fibre $`F` over $`b`, followed by the identification
+$`H_{2n+1}(S^{2n+1}, S^{2n+1} \setminus F) \cong H_1(F)` read in the affine chart at $`k`
+({name}`TauCeti.TopCat.singularHomologyComplFiberIso`). Since the Hopf fibration is trivial over
+that affine open ({name}`TauCeti.ComplexProjectiveSpace.hopfTrivialization`), $`j_!` sends
+fundamental classes to fundamental classes
+({name}`TauCeti.IsFundamentalClass.singularHomologyComplFiberIso_hom_fiberLocalization`).
 
-The fibre over `[v]` is the orbit circle `{u • v}`, parametrized by `t ↦ e^{2πit} v` on `ℝ / ℤ`
-(`TauCeti.ComplexProjectiveSpace.hopfFiberCircleHomeomorph`), and the image of the circuit class
-of `ℝ / ℤ` is its class `[S¹]` (`TauCeti.ComplexProjectiveSpace.hopfFiberClass`). With integral
-coefficients, a fundamental class of a circle is `±` its circuit class, so `j_!` sends a
-fundamental class of `S²ⁿ⁺¹` to `±[S¹]`; the sign depends on the orientation conventions, which
-`TauCeti.IsFundamentalClass` leaves free.
+The fibre over $`[v]` is the orbit circle $`\{u \cdot v\}`, parametrized by
+$`t \mapsto e^{2\pi i t} v` on $`\mathbb{R} / \mathbb{Z}`
+({name}`TauCeti.ComplexProjectiveSpace.hopfFiberCircleHomeomorph`), and the image of the circuit
+class of $`\mathbb{R} / \mathbb{Z}` is its class $`[S^1]`
+({forward}`TauCeti.ComplexProjectiveSpace.hopfFiberClass`). With integral coefficients, a
+fundamental class of a circle is $`\pm` its circuit class, so $`j_!` sends a fundamental class of
+$`S^{2n+1}` to $`\pm[S^1]`; the sign depends on the orientation conventions, which
+{name}`TauCeti.IsFundamentalClass` leaves free.
 
 ## Main definitions
 
-* `TauCeti.ComplexProjectiveSpace.hopfShriek`: the shriek map of a point of `CPⁿ` for the Hopf
-  fibration.
-* `TauCeti.ComplexProjectiveSpace.hopfFiberClass`: the integral class of the fibre circle.
+* {forward}`TauCeti.ComplexProjectiveSpace.hopfShriek`: the shriek map of a point of
+  $`\mathbb{CP}^n` for the Hopf fibration.
+* {forward}`TauCeti.ComplexProjectiveSpace.hopfFiberClass`: the integral class of the fibre circle.
 
 ## Main results
 
-* `TauCeti.IsFundamentalClass.hopfShriek`: the shriek map sends a fundamental class of `S²ⁿ⁺¹` to a
-  fundamental class of the fibre.
-* `TauCeti.IsFundamentalClass.hopfShriek_eq_or_eq_neg_hopfFiberClass`: with integral coefficients,
-  it sends it to `±[S¹]`.
-* `TauCeti.IsFundamentalClass.livesOverFundamentalClass_hopfHom`: a fundamental class of `S²ⁿ⁺¹`
-  lives over the fundamental class of `CPⁿ` at every point.
-* `TauCeti.IsFundamentalClass.livesOverFundamentalClass_hopfSphere2`: a fundamental class of `S³`
-  lives over the fundamental class of `S²` at every point, for the Hopf map `S³ → S²`.
-* `TauCeti.exists_isFundamentalClass_and_livesOverFundamentalClass_hopfSphere2`:
+* {forward}`TauCeti.IsFundamentalClass.hopfShriek`: the shriek map sends a fundamental class of
+  $`S^{2n+1}` to a fundamental class of the fibre.
+* {forward}`TauCeti.IsFundamentalClass.hopfShriek_eq_or_eq_neg_hopfFiberClass`: with integral
+  coefficients, it sends it to $`\pm[S^1]`.
+* {forward}`TauCeti.IsFundamentalClass.livesOverFundamentalClass_hopfHom`: a fundamental class of
+  $`S^{2n+1}` lives over the fundamental class of $`\mathbb{CP}^n` at every point.
+* {forward}`TauCeti.IsFundamentalClass.livesOverFundamentalClass_hopfSphere2`: a fundamental class
+  of $`S^3` lives over the fundamental class of $`S^2` at every point, for the Hopf map
+  $`S^3 \to S^2`.
+* {forward}`TauCeti.exists_isFundamentalClass_and_livesOverFundamentalClass_hopfSphere2`:
   such a fundamental class exists.
 
 ## References
@@ -59,7 +68,7 @@ fundamental class of `S²ⁿ⁺¹` to `±[S¹]`; the sign depends on the orienta
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §2.4 (Definition 2.3, Example 2.4 and
   Remark 2.10).
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), §4.2,
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), §4.2,
   Example 4.45 (the Hopf fibration).
 -/
 
@@ -75,10 +84,11 @@ namespace ComplexProjectiveSpace
 
 variable {n : ℕ}
 
-/-- **The shriek map of a point for the Hopf fibration.** For a point `b` of the affine open
-`{X_k ≠ 0}` of `CPⁿ`, the map `j_! : H₂ₙ₊₁(S²ⁿ⁺¹) → H₁(F)` to the homology of the fibre `F` of the
-Hopf fibration over `b`: the localization `H₂ₙ₊₁(S²ⁿ⁺¹) → H₂ₙ₊₁(S²ⁿ⁺¹, S²ⁿ⁺¹ ∖ F)` at the fibre,
-followed by the identification of its target with `H₁(F)` in the affine chart at `k`. -/
+/-- *The shriek map of a point for the Hopf fibration.* For a point {lean}`b` of the affine open
+$`\{X_k \neq 0\}` of $`\mathbb{CP}^n`, the map $`j_! : H_{2n+1}(S^{2n+1}) \to H_1(F)` to the
+homology of the fibre $`F` of the Hopf fibration over {lean}`b`: the localization
+$`H_{2n+1}(S^{2n+1}) \to H_{2n+1}(S^{2n+1}, S^{2n+1} \setminus F)` at the fibre, followed by the
+identification of its target with $`H_1(F)` in the affine chart at {lean}`k`. -/
 def hopfShriek (R : Type) [Ring R] (k : Fin (n + 1)) {b : ComplexProjectiveSpace n}
     (hb : b ∈ affineOpen k) :
     ((_root_.TopCat.toSSet.obj
@@ -91,8 +101,9 @@ def hopfShriek (R : Type) [Ring R] (k : Fin (n + 1)) {b : ComplexProjectiveSpace
     (2 * n + 1) (by rw [finrank_real_of_complex, Module.finrank_fin_fun]; ring)).hom.hom ∘ₗ
     (fiberLocalization (ModuleCat.of R R) (hopfHom n) b (2 * n + 1)).hom
 
-/-- The shriek map `TauCeti.ComplexProjectiveSpace.hopfShriek` is the localization at the fibre,
-followed by `TauCeti.TopCat.singularHomologyComplFiberIso` for the affine chart at `k`. -/
+/-- The shriek map {name}`TauCeti.ComplexProjectiveSpace.hopfShriek` is the localization at the
+fibre, followed by {name}`TauCeti.TopCat.singularHomologyComplFiberIso` for the affine chart at
+{lean}`k`. -/
 theorem hopfShriek_apply (R : Type) [Ring R] (k : Fin (n + 1)) {b : ComplexProjectiveSpace n}
     (hb : b ∈ affineOpen k)
     (μ : ((_root_.TopCat.toSSet.obj
@@ -105,9 +116,9 @@ theorem hopfShriek_apply (R : Type) [Ring R] (k : Fin (n + 1)) {b : ComplexProje
         ((fiberLocalization (ModuleCat.of R R) (hopfHom n) b (2 * n + 1)).hom μ) :=
   (rfl)
 
-/-- The **class of the fibre** of the Hopf fibration over `[v]`: the integral class of the loop
-`t ↦ e^{2πit} v`, the image of the circuit class of `ℝ / ℤ` under
-`TauCeti.ComplexProjectiveSpace.hopfFiberCircleHomeomorph`. -/
+/-- The *class of the fibre* of the Hopf fibration over $`[v]`: the integral class of the loop
+$`t \mapsto e^{2\pi i t} v`, the image of the circuit class of $`\mathbb{R} / \mathbb{Z}` under
+{name}`TauCeti.ComplexProjectiveSpace.hopfFiberCircleHomeomorph`. -/
 def hopfFiberClass (v : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) :
     (((singularHomologyFunctor (ModuleCat.{0} ℤ) 1).obj (ModuleCat.of ℤ ℤ)).obj
       (_root_.TopCat.of (hopfHom n ⁻¹' {mk n v})) : ModuleCat.{0} ℤ) :=
@@ -136,10 +147,11 @@ namespace IsFundamentalClass
 
 variable {n : ℕ} {R : Type} [Ring R]
 
-/-- **The shriek map of a point for the Hopf fibration sends fundamental classes to fundamental
-classes**: if `μ` is a fundamental class of `S²ⁿ⁺¹`, then `j_! μ` is a fundamental class of the
-fibre circle over `b`. This is `j_![S²ⁿ⁺¹] = [S¹]` (Barraud–Damian–Humilière–Oancea, Remark 2.10),
-up to the orientation conventions which `TauCeti.IsFundamentalClass` leaves free. -/
+/-- *The shriek map of a point for the Hopf fibration sends fundamental classes to fundamental
+classes*: if {lean}`μ` is a fundamental class of $`S^{2n+1}`, then $`j_!(\mu)` is a fundamental
+class of the fibre circle over {lean}`b`. This is $`j_![S^{2n+1}] = [S^1]`
+(Barraud–Damian–Humilière–Oancea, Remark 2.10), up to the orientation conventions which
+{name}`TauCeti.IsFundamentalClass` leaves free. -/
 theorem hopfShriek (k : Fin (n + 1)) {b : ComplexProjectiveSpace n} (hb : b ∈ affineOpen k)
     {μ : ((_root_.TopCat.toSSet.obj
       (_root_.TopCat.of (sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1))).homology
@@ -151,9 +163,9 @@ theorem hopfShriek (k : Fin (n + 1)) {b : ComplexProjectiveSpace n} (hb : b ∈ 
     (hopfTrivialization k) (by simpa using (affineChart k).chartBall_subset_source b 1)
     (by rw [finrank_real_of_complex, Module.finrank_fin_fun]; ring)
 
-/-- **The shriek of the fundamental class of `S²ⁿ⁺¹` is `±[S¹]`.** With integral coefficients, the
-shriek map of the point `[v]` for the Hopf fibration sends a fundamental class of `S²ⁿ⁺¹` to the
-class of the fibre circle `t ↦ e^{2πit} v` or to its negative. -/
+/-- *The shriek of the fundamental class of $`S^{2n+1}` is $`\pm[S^1]`.* With integral coefficients,
+the shriek map of the point $`[v]` for the Hopf fibration sends a fundamental class of $`S^{2n+1}`
+to the class of the fibre circle $`t \mapsto e^{2\pi i t} v` or to its negative. -/
 theorem hopfShriek_eq_or_eq_neg_hopfFiberClass
     {v : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1} (k : Fin (n + 1))
     (hb : mk n v ∈ affineOpen k)
@@ -185,9 +197,9 @@ theorem hopfShriek_eq_or_eq_neg_hopfFiberClass
   · exact Or.inr ((congrArg _ ((int_smul_eq_zsmul _ _ _).trans (neg_one_zsmul _))).trans
       (map_neg _ _))
 
-/-- **The fundamental class of `S²ⁿ⁺¹` lives over the fundamental class of `CPⁿ`** for the Hopf
-fibration, at every point of `CPⁿ` and with coefficients in every nontrivial ring: its shriek is
-a fundamental class of the fibre circle, which is nonzero. -/
+/-- *The fundamental class of $`S^{2n+1}` lives over the fundamental class of $`\mathbb{CP}^n`* for
+the Hopf fibration, at every point of $`\mathbb{CP}^n` and with coefficients in every nontrivial
+ring: its shriek is a fundamental class of the fibre circle, which is nonzero. -/
 theorem livesOverFundamentalClass_hopfHom [Nontrivial R]
     {μ : ((_root_.TopCat.toSSet.obj
       (_root_.TopCat.of (sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1))).homology
@@ -203,8 +215,8 @@ theorem livesOverFundamentalClass_hopfHom [Nontrivial R]
   rw [hopfShriek_apply, h0, map_zero, map_zero] at h
   exact not_isFundamentalClass_zero (M := AddCircle (1 : ℝ)) (finrank_self ℝ) _ h
 
-/-- **`[S³]` lives over `[S²]` for the Hopf map `S³ → S²`**, at every point of `S²` and with
-coefficients in every nontrivial ring. -/
+/-- *$`[S^3]` lives over $`[S^2]` for the Hopf map $`S^3 \to S^2`*, at every point of $`S^2` and
+with coefficients in every nontrivial ring. -/
 theorem livesOverFundamentalClass_hopfSphere2 [Nontrivial R]
     {μ : ((_root_.TopCat.toSSet.obj
       (_root_.TopCat.of (sphere (0 : EuclideanSpace ℂ (Fin 2)) 1))).homology
@@ -219,10 +231,10 @@ theorem livesOverFundamentalClass_hopfSphere2 [Nontrivial R]
 
 end IsFundamentalClass
 
-/-- **`S³` has a fundamental class living over `[S²]`** for the Hopf map `S³ → S²`, with
-coefficients in every nontrivial ring: the sphere `S³` has a fundamental class
-(`TauCeti.exists_isFundamentalClass_sphere`), and every fundamental class lives over the
-fundamental class of `S²` at every point. -/
+/-- *$`S^3` has a fundamental class living over $`[S^2]`* for the Hopf map $`S^3 \to S^2`, with
+coefficients in every nontrivial ring: the sphere $`S^3` has a fundamental class
+({name}`TauCeti.exists_isFundamentalClass_sphere`), and every fundamental class lives over the
+fundamental class of $`S^2` at every point. -/
 theorem exists_isFundamentalClass_and_livesOverFundamentalClass_hopfSphere2 (R : Type) [Ring R]
     [Nontrivial R] :
     ∃ μ : ((_root_.TopCat.toSSet.obj

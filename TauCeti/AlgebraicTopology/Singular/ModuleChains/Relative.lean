@@ -9,64 +9,70 @@ public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 public import Mathlib.CategoryTheory.Preadditive.Biproducts
 public import TauCeti.AlgebraicTopology.Singular.ModuleChains.EquivariantMap
 public import TauCeti.Topology.Category.TopPair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Relative singular chains of a pair of `G`-spaces as a complex of representations
+# Relative singular chains of a pair of $`G`-spaces as a complex of representations
 
-Let a group `G` act continuously on both spaces of a topological pair `(X, A)` so that the
-embedding `A ⟶ X` is equivariant. Pushing chains forward along the embedding is then a chain map
-`C(A; k) ⟶ C(X; k)` of complexes of representations of `G` (`TopPair.singularChainsRepι`, an
-instance of `TauCeti.singularChainsRepResMap`), and its cokernel is the relative singular chain
-complex of the pair as a chain complex of representations (`TopPair.singularChainsRep`).
+Let a group $`G` act continuously on both spaces of a topological pair $`(X, A)` so that the
+embedding $`A \longrightarrow X` is equivariant. Pushing chains forward along the embedding is then
+a chain map $`C(A; k) \longrightarrow C(X; k)` of complexes of representations of $`G`
+({forward}`TopPair.singularChainsRepι`, an instance of {name}`TauCeti.singularChainsRepResMap`), and
+its cokernel is the relative singular chain complex of the pair as a chain complex of
+representations ({forward}`TopPair.singularChainsRep`).
 
-The inclusion `C(A; k) ⟶ C(X; k)` is split in every degree by an equivariant retraction, which
-keeps the singular simplices of `X` lying in `A` and kills the others: the action permutes the
-simplices lying in `A` among themselves, since it preserves the image of the embedding
-(`TopPair.isSplitMono_singularChainsRepι_f`). So the relative chains are a retract of the
-chains of `X` in every degree, and when `G` acts freely on `X` they are projective
-representations (`TopPair.projective_singularChainsRep_X`), as the absolute chains are
-(`TauCeti.projective_singularChainsRep_X`). Forgetting the action, the relative chains are the
-relative singular chains of the pair (`TopPair.singularChainsRepForget₂Iso`), compatibly with the
-quotient maps from the chains of the ambient space
-(`TopPair.map_singularChainsRepπ_singularChainsRepForget₂Iso_hom`).
+The inclusion $`C(A; k) \longrightarrow C(X; k)` is split in every degree by an equivariant
+retraction, which keeps the singular simplices of $`X` lying in $`A` and kills the others: the
+action permutes the simplices lying in $`A` among themselves, since it preserves the image of the
+embedding ({forward}`TopPair.isSplitMono_singularChainsRepι_f`). So the relative chains are a
+retract of the chains of $`X` in every degree, and when $`G` acts freely on $`X` they are projective
+representations ({forward}`TopPair.projective_singularChainsRep_X`), as the absolute chains are
+({name}`TauCeti.projective_singularChainsRep_X`). Forgetting the action, the relative chains are the
+relative singular chains of the pair ({forward}`TopPair.singularChainsRepForget₂Iso`), compatibly
+with the quotient maps from the chains of the ambient space
+({forward}`TopPair.map_singularChainsRepπ_singularChainsRepForget₂Iso_hom`).
 
-A map of pairs of `G`-spaces with equivariant ambient map pushes relative chains forward
-equivariantly (`TopPair.singularChainsRepMap`), by descent through the cokernel from the
-equivariant chain map `TauCeti.singularChainsRepMap` of the ambient map
-(`TopPair.singularChainsRepπ_comp_singularChainsRepMap`); this respects identities and composition,
-and forgetting the action it is the relative singular chain map of the pair
-(`TopPair.map_singularChainsRepMap_comp_singularChainsRepForget₂Iso_hom`).
+A map of pairs of $`G`-spaces with equivariant ambient map pushes relative chains forward
+equivariantly ({forward}`TopPair.singularChainsRepMap`), by descent through the cokernel from the
+equivariant chain map {name}`TauCeti.singularChainsRepMap` of the ambient map
+({forward}`TopPair.singularChainsRepπ_comp_singularChainsRepMap`); this respects identities and
+composition, and forgetting the action it is the relative singular chain map of the pair
+({forward}`TopPair.map_singularChainsRepMap_comp_singularChainsRepForget₂Iso_hom`).
 
 These complexes are the relative form of the geometric resolutions of group homology: for a pair of
-free `G`-spaces covering a pair `(B, A)`, the coinvariants of the relative chains with coefficients
-in a representation `D` are the relative chains of `(B, A)` twisted by the local system associated
-to `D` (`TopPair.coinvariantsTensorSingularChainsRepIsoTwisted`, in
-`TauCeti.AlgebraicTopology.Singular.Twisted.QuotientCovering`).
+free $`G`-spaces covering a pair $`(B, A)`, the coinvariants of the relative chains with
+coefficients in a representation $`D` are the relative chains of $`(B, A)` twisted by the local
+system associated to $`D`
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Twisted.QuotientCovering")}`TopPair.coinvariantsTensorSingularChainsRepIsoTwisted`,
+in {module -checked}`TauCeti.AlgebraicTopology.Singular.Twisted.QuotientCovering`).
 
 ## Main definitions
 
-* `TopPair.singularChainsRepι`: the equivariant inclusion of the chains of the subspace.
-* `TopPair.singularChainsRep`: the relative singular chains of a pair of `G`-spaces, as a chain
-  complex of representations of `G`.
-* `TopPair.singularChainsRepπ`: the quotient map from the equivariant chains of the ambient space.
-* `TopPair.singularChainsRepForget₂Iso`: forgetting the action, the relative chains of a pair of
-  `G`-spaces are its relative singular chains.
-* `TopPair.singularChainsRepMap`: the equivariant relative chain map of a map of pairs of
-  `G`-spaces with equivariant ambient map.
+* {forward}`TopPair.singularChainsRepι`: the equivariant inclusion of the chains of the subspace.
+* {forward}`TopPair.singularChainsRep`: the relative singular chains of a pair of $`G`-spaces, as a
+  chain complex of representations of $`G`.
+* {forward}`TopPair.singularChainsRepπ`: the quotient map from the equivariant chains of the ambient
+  space.
+* {forward}`TopPair.singularChainsRepForget₂Iso`: forgetting the action, the relative chains of a
+  pair of $`G`-spaces are its relative singular chains.
+* {forward}`TopPair.singularChainsRepMap`: the equivariant relative chain map of a map of pairs of
+  $`G`-spaces with equivariant ambient map.
 
 ## Main results
 
-* `TopPair.isSplitMono_singularChainsRepι_f`: the inclusion of the chains of the subspace is split
-  in every degree.
-* `TopPair.projective_singularChainsRep_X`: for a free action on the ambient space, the terms are
-  projective.
-* `TopPair.map_singularChainsRepMap_comp_singularChainsRepForget₂Iso_hom`: forgetting the action,
-  the equivariant relative chain map is the relative singular chain map
-  `TopPair.singularChainComplexMap`.
+* {forward}`TopPair.isSplitMono_singularChainsRepι_f`: the inclusion of the chains of the subspace
+  is split in every degree.
+* {forward}`TopPair.projective_singularChainsRep_X`: for a free action on the ambient space, the
+  terms are projective.
+* {forward}`TopPair.map_singularChainsRepMap_comp_singularChainsRepForget₂Iso_hom`: forgetting the
+  action, the equivariant relative chain map is the relative singular chain map
+  {name}`TopPair.singularChainComplexMap`.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer, 1982, Sections I.4 and II.4.
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer, 1982, Sections I.4 and II.4.
 -/
 
 public section
@@ -120,15 +126,15 @@ variable [ContinuousConstSMul G P.fst] [ContinuousConstSMul G P.snd]
   (hP : ∀ (g : G) x, P.map (g • x) = g • P.map x)
 
 variable (G) in
-/-- The equivariant chain map pushing the singular chains of the subspace of a pair of `G`-spaces
-forward to the ambient space, along the equivariant embedding. -/
+/-- The equivariant chain map pushing the singular chains of the subspace of a pair of
+{lean}`G`-spaces forward to the ambient space, along the equivariant embedding. -/
 def singularChainsRepι :
     TauCeti.singularChainsRep k P.snd G ⟶ TauCeti.singularChainsRep k P.fst G :=
   singularChainsRepResMap k (φ := MonoidHom.id G) P.map hP
 
 /-- The inclusion of the chains of the subspace is the equivariant push-forward along the
 embedding, read as a chain map into the restriction of the equivariant chains along the identity
-of `G`. -/
+of {lean}`G`. -/
 theorem singularChainsRepι_def :
     P.singularChainsRepι k G hP = singularChainsRepResMap k (φ := MonoidHom.id G) P.map hP :=
   (rfl)
@@ -140,12 +146,12 @@ theorem singularChainsRepι_f_hom_apply (n : ℕ) (c : ((singularChains k).obj P
   singularChainsRepResMap_f_hom_apply k P.map hP n c
 
 /-- The inclusion of the chains of the subspace is the equivariant chain map
-`TauCeti.singularChainsRepMap` of the embedding. -/
+{name}`TauCeti.singularChainsRepMap` of the embedding. -/
 theorem singularChainsRepι_eq_singularChainsRepMap :
     P.singularChainsRepι k G hP = TauCeti.singularChainsRepMap k G P.map hP :=
   (P.singularChainsRepι_def k hP).trans (TauCeti.singularChainsRepMap_def k P.map hP).symm
 
-/-- The retraction of `chainsRetraction` is equivariant. -/
+/-- The retraction of {name}`chainsRetraction` is equivariant. -/
 private def chainsRetractionRep (n : ℕ) :
     (singularChainsRep k P.fst G).X n ⟶ (singularChainsRep k P.snd G).X n :=
   Rep.ofHom
@@ -166,9 +172,9 @@ private def chainsRetractionRep (n : ℕ) :
           rw [chainsRetraction_simplexChain_of_notMem P k hσ,
             chainsRetraction_simplexChain_of_notMem P k hgσ, map_zero] }
 
-/-- **The chains of the subspace split off equivariantly.** For a pair of `G`-spaces with an
-equivariant embedding, pushing singular `n`-chains forward from the subspace to the ambient space
-is a split monomorphism of representations of `G`. -/
+/-- *The chains of the subspace split off equivariantly.* For a pair of {lean}`G`-spaces with an
+equivariant embedding, pushing singular {lean}`n`-chains forward from the subspace to the ambient
+space is a split monomorphism of representations of {lean}`G`. -/
 theorem isSplitMono_singularChainsRepι_f (n : ℕ) :
     IsSplitMono ((P.singularChainsRepι k G hP).f n) :=
   .mk' ⟨chainsRetractionRep P k hP n, by
@@ -185,9 +191,9 @@ end Retraction
 variable [ContinuousConstSMul G P.fst] [ContinuousConstSMul G P.snd]
   (hP : ∀ (g : G) x, P.map (g • x) = g • P.map x)
 
-/-- **The relative singular chains of a pair of `G`-spaces**, as a chain complex of
-representations of `G`: the cokernel of the equivariant chain map pushing chains forward along the
-embedding of the subspace. -/
+/-- *The relative singular chains of a pair of {lean}`G`-spaces*, as a chain complex of
+representations of {lean}`G`: the cokernel of the equivariant chain map pushing chains forward along
+the embedding of the subspace. -/
 def singularChainsRep : ChainComplex (Rep.{u} k G) ℕ :=
   cokernel (P.singularChainsRepι k G hP)
 
@@ -238,18 +244,18 @@ private theorem singularChainsRepι_comp_singularChainsRepMap_comp_singularChain
     ← singularChainsRepι_eq_singularChainsRepMap, singularChainsRepι_comp_singularChainsRepπ,
     comp_zero]
 
-/-- **The equivariant relative chain map of an equivariant map of pairs.** A map of pairs
-`f : (X, A) ⟶ (X', A')` whose ambient map is `G`-equivariant pushes relative singular chains
-forward, as a chain map of complexes of representations of `G` from the relative chains of
-`(X, A)` to those of `(X', A')`. -/
+/-- *The equivariant relative chain map of an equivariant map of pairs.* A map of pairs
+$`f : (X, A) \longrightarrow (X', A')` whose ambient map is {lean}`G`-equivariant pushes relative
+singular chains forward, as a chain map of complexes of representations of {lean}`G` from the
+relative chains of $`(X, A)` to those of $`(X', A')`. -/
 def singularChainsRepMap : P.singularChainsRep k G hP ⟶ P'.singularChainsRep k G hP' :=
   (CokernelCofork.IsColimit.desc' (P.isColimitCokernelCoforkSingularChainsRep k G hP)
     (TauCeti.singularChainsRepMap k G (Hom.fst f) hf ≫ P'.singularChainsRepπ k G hP')
     (singularChainsRepι_comp_singularChainsRepMap_comp_singularChainsRepπ k G hP hP' f hf)).val
 
 variable {k G} in
-/-- On the equivariant chains of the ambient space, `TopPair.singularChainsRepMap` pushes chains
-forward along the ambient map. -/
+/-- On the equivariant chains of the ambient space, {name}`TopPair.singularChainsRepMap` pushes
+chains forward along the ambient map. -/
 @[reassoc (attr := simp)]
 theorem singularChainsRepπ_comp_singularChainsRepMap :
     P.singularChainsRepπ k G hP ≫ singularChainsRepMap k G hP hP' f hf =
@@ -285,7 +291,7 @@ theorem singularChainsRepMap_comp {P'' : TopPair.{u}} [MulAction G P''.fst] [Mul
 
 end Map
 
-/-- **The relative chains of a free pair are projective.** If `G` acts freely on the ambient
+/-- *The relative chains of a free pair are projective.* If {lean}`G` acts freely on the ambient
 space, each term of the relative singular chain complex is a projective representation, a retract
 of the free representation on the singular simplices of the ambient space. -/
 instance projective_singularChainsRep_X [IsCancelSMul G P.fst] (n : ℕ) :
@@ -299,9 +305,9 @@ instance projective_singularChainsRep_X [IsCancelSMul G P.fst] (n : ℕ) :
     b.retract_right.projective
   exact Projective.of_iso (PreservesCokernel.iso (HomologicalComplex.eval _ _ n) _).symm this
 
-/-- **Forgetting the action of `G`, the relative chains of a pair of `G`-spaces are its relative
-singular chains.** Both are cokernels of the inclusion of the chains of the subspace, which forgets
-to the inclusion of singular chains. -/
+/-- *Forgetting the action of {lean}`G`, the relative chains of a pair of {lean}`G`-spaces are its
+relative singular chains.* Both are cokernels of the inclusion of the chains of the subspace, which
+forgets to the inclusion of singular chains. -/
 def singularChainsRepForget₂Iso :
     ((forget₂ (Rep.{u} k G) (ModuleCat.{u} k)).mapHomologicalComplex _).obj
         (P.singularChainsRep k G hP) ≅ P.singularChainComplex (ModuleCat.of k k) :=
@@ -341,8 +347,8 @@ variable {P k G} {P' : TopPair.{u}} [MulAction G P'.fst] [MulAction G P'.snd]
   (hP' : ∀ (g : G) x, P'.map (g • x) = g • P'.map x)
   (f : P ⟶ P') (hf : ∀ (g : G) x, Hom.fst f (g • x) = g • Hom.fst f x)
 
-/-- **Forgetting the action, `TopPair.singularChainsRepMap` is the relative singular chain map**
-`TopPair.singularChainComplexMap` of the map of pairs. -/
+/-- *Forgetting the action, {name}`TopPair.singularChainsRepMap` is the relative singular chain map*
+{name}`TopPair.singularChainComplexMap` of the map of pairs. -/
 @[reassoc]
 theorem map_singularChainsRepMap_comp_singularChainsRepForget₂Iso_hom :
     ((forget₂ (Rep.{u} k G) (ModuleCat.{u} k)).mapHomologicalComplex _).map

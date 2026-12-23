@@ -9,45 +9,50 @@ public import TauCeti.AlgebraicTopology.Singular.Cubical.LocalCoefficients.Compr
 public import TauCeti.AlgebraicTopology.Singular.Relative
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Basic
 import TauCeti.AlgebraicTopology.Singular.Twisted.Constant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Singular homology of a pair below its connectivity, with coefficients in a module
 
-Let `A` be a subspace of `X` such that every point of `X` is joined by a path to `A` and the
-relative homotopy sets `πₖ(X, A, a)` are trivial for `0 < k < n` and every `a ∈ A`. For every
-module `M` over a ring `R`, the inclusion of `A` induces a surjection `Hₘ(A; M) ⟶ Hₘ(X; M)` on
-singular homology for `m < n` (`TauCeti.epi_singularHomologyMap_subtypeVal_of_relHomotopyGroup`)
-and a bijection for `m + 1 < n`
-(`TauCeti.isIso_singularHomologyMap_subtypeVal_of_relHomotopyGroup_of_add_one_lt`), and the
-relative singular homology `Hₘ(X, A; M)` vanishes for `m < n`
-(`TauCeti.isZero_singularHomology_ofSubset_of_relHomotopyGroup`). This is the vanishing half of
-the relative Hurewicz theorem; unlike the isomorphism in degree `n`, it needs no assumption on the
-fundamental groups of `X` and `A`.
+Let $`A` be a subspace of $`X` such that every point of $`X` is joined by a path to $`A` and the
+relative homotopy sets $`\pi_k(X, A, a)` are trivial for $`0 < k < n` and every $`a \in A`. For
+every module $`M` over a ring $`R`, the inclusion of $`A` induces a surjection
+$`H_m(A; M) \to H_m(X; M)` on singular homology for $`m < n`
+({forward}`TauCeti.epi_singularHomologyMap_subtypeVal_of_relHomotopyGroup`) and a bijection for
+$`m + 1 < n`
+({forward}`TauCeti.isIso_singularHomologyMap_subtypeVal_of_relHomotopyGroup_of_add_one_lt`), and the
+relative singular homology $`H_m(X, A; M)` vanishes for $`m < n`
+({forward}`TauCeti.isZero_singularHomology_ofSubset_of_relHomotopyGroup`). This is the vanishing
+half of the relative Hurewicz theorem; unlike the isomorphism in degree $`n`, it needs no assumption
+on the fundamental groups of $`X` and $`A`.
 
-Singular homology with coefficients in `M` is homology with local coefficients in the constant
-system at `M` (`TauCeti.LocalCoefficientSystem.twistedHomologyConstantIso`), compatibly with maps
-of spaces (`TauCeti.LocalCoefficientSystem.twistedHomologyConstantIso_hom_space_naturality`). So
-the two statements about the inclusion are the case of a constant system of the compression of
-singular chains with local coefficients
-(`TauCeti.epi_twistedHomologyMap_subtypeVal_of_relHomotopyGroup`,
-`TauCeti.isIso_twistedHomologyMap_subtypeVal_of_relHomotopyGroup_of_add_one_lt`), Eilenberg's
-deformation of the singular cubes of `X` into `A`. The vanishing of relative homology follows from
+Singular homology with coefficients in $`M` is homology with local coefficients in the constant
+system at $`M` ({name}`TauCeti.LocalCoefficientSystem.twistedHomologyConstantIso`), compatibly with
+maps of spaces
+({name}`TauCeti.LocalCoefficientSystem.twistedHomologyConstantIso_hom_space_naturality`). So the two
+statements about the inclusion are the case of a constant system of the compression of singular
+chains with local coefficients
+({name}`TauCeti.epi_twistedHomologyMap_subtypeVal_of_relHomotopyGroup`,
+{name}`TauCeti.isIso_twistedHomologyMap_subtypeVal_of_relHomotopyGroup_of_add_one_lt`), Eilenberg's
+deformation of the singular cubes of $`X` into $`A`. The vanishing of relative homology follows from
 the long exact sequence of the pair.
 
 ## Main results
 
-* `TauCeti.epi_singularHomologyMap_subtypeVal_of_relHomotopyGroup`,
-  `TauCeti.isIso_singularHomologyMap_subtypeVal_of_relHomotopyGroup_of_add_one_lt`: the inclusion
-  of the subspace is surjective on homology below the connectivity of the pair, and bijective one
-  degree lower.
-* `TauCeti.isZero_singularHomology_ofSubset_of_relHomotopyGroup`: relative singular homology
-  vanishes below the connectivity of the pair.
+* {forward}`TauCeti.epi_singularHomologyMap_subtypeVal_of_relHomotopyGroup`,
+  {forward}`TauCeti.isIso_singularHomologyMap_subtypeVal_of_relHomotopyGroup_of_add_one_lt`: the
+  inclusion of the subspace is surjective on homology below the connectivity of the pair, and
+  bijective one degree lower.
+* {forward}`TauCeti.isZero_singularHomology_ofSubset_of_relHomotopyGroup`: relative singular
+  homology vanishes below the connectivity of the pair.
 
 ## References
 
-* S. Eilenberg, *Singular homology theory*, Ann. of Math. (2) 45 (1944), 407–447, for the
+* S. Eilenberg, _Singular homology theory_, Ann. of Math. (2) 45 (1944), 407–447, for the
   deformation of the singular chains of a pair into those of the subspace.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 4.1, Lemma 4.6 (the
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 4.1, Lemma 4.6 (the
   compression lemma), and Section 4.2, Theorem 4.32 (the relative Hurewicz theorem).
 -/
 
@@ -63,10 +68,11 @@ open LocalCoefficientSystem
 
 variable {R : Type u} [Ring R] {X : TopCat.{v}} {A : Set X} {n : ℕ}
 
-/-- **The inclusion of a subspace induces surjections on homology below the connectivity of the
-pair.** If every point of `X` is joined by a path to a point of `A`, and the relative homotopy set
-`π_{k+1}(X, A, a)` is trivial for every `k + 1 < n` and every `a ∈ A`, then the inclusion of `A`
-into `X` induces an epimorphism `Hₘ(A; M) ⟶ Hₘ(X; M)` for every `m < n` and every module `M`. -/
+/-- *The inclusion of a subspace induces surjections on homology below the connectivity of the
+pair.* If every point of {lean}`X` is joined by a path to a point of {lean}`A`, and the relative
+homotopy set $`\pi_{k+1}(X, A, a)` is trivial for every $`k + 1 < n` and every $`a \in A`, then the
+inclusion of {lean}`A` into {lean}`X` induces an epimorphism $`H_m(A; M) \to H_m(X; M)` for every
+$`m < n` and every module {lean}`M`. -/
 theorem epi_singularHomologyMap_subtypeVal_of_relHomotopyGroup
     (h₀ : ∀ x : X, ∃ a ∈ A, Joined x a)
     (h : ∀ k : ℕ, k + 1 < n → ∀ a : A,
@@ -81,12 +87,13 @@ theorem epi_singularHomologyMap_subtypeVal_of_relHomotopyGroup
   rwa [twistedHomologyConstantIso_hom_space_naturality, epi_comp_iff_of_epi,
     epi_comp_iff_of_epi] at this
 
-/-- **The inclusion of a subspace induces isomorphisms on homology one degree below the
-connectivity of the pair.** If every point of `X` is joined by a path to a point of `A`, and the
-relative homotopy set `π_{k+1}(X, A, a)` is trivial for every `k + 1 < n` and every `a ∈ A`, then
-the inclusion of `A` into `X` induces an isomorphism `Hₘ(A; M) ≅ Hₘ(X; M)` for every `m + 1 < n`
-and every module `M`. Together with `TauCeti.epi_singularHomologyMap_subtypeVal_of_relHomotopyGroup`
-in degree `m = n - 1`, this is the range given by the long exact sequence of the pair. -/
+/-- *The inclusion of a subspace induces isomorphisms on homology one degree below the connectivity
+of the pair.* If every point of {lean}`X` is joined by a path to a point of {lean}`A`, and the
+relative homotopy set $`\pi_{k+1}(X, A, a)` is trivial for every $`k + 1 < n` and every $`a \in A`,
+then the inclusion of {lean}`A` into {lean}`X` induces an isomorphism $`H_m(A; M) \cong H_m(X; M)`
+for every $`m + 1 < n` and every module {lean}`M`. Together with
+{name}`TauCeti.epi_singularHomologyMap_subtypeVal_of_relHomotopyGroup` in degree $`m = n - 1`, this
+is the range given by the long exact sequence of the pair. -/
 theorem isIso_singularHomologyMap_subtypeVal_of_relHomotopyGroup_of_add_one_lt
     (h₀ : ∀ x : X, ∃ a ∈ A, Joined x a)
     (h : ∀ k : ℕ, k + 1 < n → ∀ a : A,
@@ -101,10 +108,10 @@ theorem isIso_singularHomologyMap_subtypeVal_of_relHomotopyGroup_of_add_one_lt
   rwa [twistedHomologyConstantIso_hom_space_naturality, isIso_comp_left_iff,
     isIso_comp_left_iff] at this
 
-/-- **Relative singular homology vanishes below the connectivity of the pair.** If every point of
-`X` is joined by a path to a point of `A`, and the relative homotopy set `π_{k+1}(X, A, a)` is
-trivial for every `k + 1 < n` and every `a ∈ A`, then `Hₘ(X, A; M) = 0` for every `m < n` and
-every module `M`. -/
+/-- *Relative singular homology vanishes below the connectivity of the pair.* If every point of
+{lean}`X` is joined by a path to a point of {lean}`A`, and the relative homotopy set
+$`\pi_{k+1}(X, A, a)` is trivial for every $`k + 1 < n` and every $`a \in A`, then
+$`H_m(X, A; M) = 0` for every $`m < n` and every module {lean}`M`. -/
 theorem isZero_singularHomology_ofSubset_of_relHomotopyGroup
     (h₀ : ∀ x : X, ∃ a ∈ A, Joined x a)
     (h : ∀ k : ℕ, k + 1 < n → ∀ a : A,

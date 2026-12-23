@@ -13,84 +13,89 @@ import TauCeti.AlgebraicTopology.Singular.LocalHomology.ProperExtension
 import TauCeti.Analysis.Calculus.FDeriv.Equiv
 import TauCeti.Analysis.Calculus.Sard.EqualDimension
 import TauCeti.Topology.OpenPartialHomeomorph.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local indices at regular points and degrees at regular values
 
-Let `E` be a finite-dimensional real normed space, regarded as a manifold modelled on itself and
-oriented by a homological orientation `o` (`TauCeti.HomologicalOrientation`). A continuous map
-`f : E → E` which is differentiable at `x` with derivative `f'` of nonzero determinant has local
-index `sign (det f')` at `x` (`TauCeti.HomologicalOrientation.localIndex_eq_sign_det`), for the
-orientation `o` on both source and target. Consequently the degree of a proper map is the signed
-count of the preimages of a regular value: if every point of the fibre over `y` has an invertible
-derivative, then
+Let $`E` be a finite-dimensional real normed space, regarded as a manifold modelled on itself and
+oriented by a homological orientation $`o` ({name}`TauCeti.HomologicalOrientation`). A continuous
+map $`f : E \to E` which is differentiable at $`x` with derivative $`f'` of nonzero determinant has
+local index $`\operatorname{sign}(\det f')` at $`x`
+({forward}`TauCeti.HomologicalOrientation.localIndex_eq_sign_det`), for the orientation $`o` on both
+source and target. Consequently the degree of a proper map is the signed count of the preimages of a
+regular value: if every point of the fibre over $`y` has an invertible derivative, then
 
-`deg f = ∑_{f x = y} sign (det Df(x))`
+$`\deg f = \sum_{f(x) = y} \operatorname{sign}(\det Df(x))`
 
-(`TauCeti.HomologicalOrientation.degree_eq_sum_sign_det`). The fibre is finite as soon as it is
-compact (`IsCompact.finite_of_hasFDerivAt`), which is automatic for a proper map.
+({forward}`TauCeti.HomologicalOrientation.degree_eq_sum_sign_det`). The fibre is finite as soon as
+it is compact ({name}`IsCompact.finite_of_hasFDerivAt`), which is automatic for a proper map.
 
-The local index at a regular point compares `f` with its affine linearization, which acts on
-local homology by the sign of its determinant relative to a translation
-(`TauCeti.localHomologyMap_domRestrict_eq_sign_det_smul_of_hasFDerivAt`), and translations have
-local index one for every orientation (`TauCeti.HomologicalOrientation.localIndex_addRight`).
+The local index at a regular point compares $`f` with its affine linearization, which acts on local
+homology by the sign of its determinant relative to a translation
+({name}`TauCeti.localHomologyMap_domRestrict_eq_sign_det_smul_of_hasFDerivAt`), and translations
+have local index one for every orientation
+({name}`TauCeti.HomologicalOrientation.localIndex_addRight`).
 
 This identifies the homological degree of a smooth proper map with the classical differential
 topological degree.
 
-The same holds for a map `f : U → V` between open subsets of `E`, oriented by restricting `o`
-(`TauCeti.HomologicalOrientation.comap`), which agrees on `U` with a map `φ : E → E`, such as a
-self-map of an open disc, and more generally for a map read near the point through open embeddings
-into `E`. The local index is local, so by its naturality under open embeddings
-(`TauCeti.HomologicalOrientation.localIndex_comap`) it can be computed for a map of `E` agreeing
-with `φ` near the point, obtained from Tietze's extension theorem
-(`TauCeti.HomologicalOrientation.exists_eventuallyEq_and_localIndex_comap_eq`). At a point where
-`φ` has invertible derivative it is again the sign of the Jacobian
-(`TauCeti.HomologicalOrientation.localIndex_comap_eq_sign_det`), and the degree of a proper map
-onto a preconnected open set is the signed count of the preimages of a regular value
-(`TauCeti.HomologicalOrientation.degree_comap_eq_sum_sign_det`,
-`TauCeti.HomologicalOrientation.degree_comap_eq_ncard_sub_ncard`).
+The same holds for a map $`f : U \to V` between open subsets of $`E`, oriented by restricting $`o`
+({name}`TauCeti.HomologicalOrientation.comap`), which agrees on $`U` with a map
+$`\varphi : E \to E`, such as a self-map of an open disc, and more generally for a map read near the
+point through open embeddings into $`E`. The local index is local, so by its naturality under open
+embeddings ({name}`TauCeti.HomologicalOrientation.localIndex_comap`) it can be computed for a map of
+$`E` agreeing with $`\varphi` near the point, obtained from Tietze's extension theorem
+({name}`TauCeti.HomologicalOrientation.exists_eventuallyEq_and_localIndex_comap_eq`). At a point
+where $`\varphi` has invertible derivative it is again the sign of the Jacobian
+({forward}`TauCeti.HomologicalOrientation.localIndex_comap_eq_sign_det`), and the degree of a proper
+map onto a preconnected open set is the signed count of the preimages of a regular value
+({forward}`TauCeti.HomologicalOrientation.degree_comap_eq_sum_sign_det`,
+{forward}`TauCeti.HomologicalOrientation.degree_comap_eq_ncard_sub_ncard`).
 
-**Changes of coordinates.** Local indices transform under `C¹` changes of coordinates by the sign
-of the Jacobian. On the source this is the chain rule: if `φ` is strictly differentiable at `x` with
-derivative `φ'` of nonzero determinant, the local index of `F ∘ φ` at `x` is that of `F` at `φ x`
-times `sign (det φ')` (`TauCeti.HomologicalOrientation.localIndex_comp_eq_mul_sign_det`). On the
-target, the relevant maps are differences `F = a - b`, whose zeros are the coincidences of `a` and
-`b`, such as the intersection points of two discs in local intersection numbers. Reading `a` and `b`
-through a change of coordinates `Ψ`, strictly differentiable at the common value `a x = b x` with
-derivative `L`, multiplies the local index of the difference by `sign (det L)`
-(`TauCeti.HomologicalOrientation.localIndex_eq_sign_det_mul_of_apply_eq_sub`). Here `Ψ ∘ a - Ψ ∘ b`
-is not a composite of `F` with a map of the target, but it is `L ∘ F` up to an error which is small
-compared with `F`, so Rouché's principle
-`TauCeti.HomologicalOrientation.localIndex_eq_of_norm_sub_le` and the chain rule apply. More
-generally, a map agreeing with `L ∘ F` up to `o(‖F‖)` at a zero of `F` has local index
-`sign (det L)` times that of `F`
-(`TauCeti.HomologicalOrientation.localIndex_eq_sign_det_mul_of_isLittleO`).
+*Changes of coordinates.* Local indices transform under $`C^1` changes of coordinates by the sign of
+the Jacobian. On the source this is the chain rule: if $`\varphi` is strictly differentiable at $`x`
+with derivative $`\varphi'` of nonzero determinant, the local index of $`F \circ \varphi` at $`x` is
+that of $`F` at $`\varphi x` times $`\operatorname{sign}(\det \varphi')`
+({forward}`TauCeti.HomologicalOrientation.localIndex_comp_eq_mul_sign_det`). On the target, the
+relevant maps are differences $`F = a - b`, whose zeros are the coincidences of $`a` and $`b`, such
+as the intersection points of two discs in local intersection numbers. Reading $`a` and $`b` through
+a change of coordinates $`\Psi`, strictly differentiable at the common value $`a(x) = b(x)` with
+derivative $`L`, multiplies the local index of the difference by $`\operatorname{sign}(\det L)`
+({forward}`TauCeti.HomologicalOrientation.localIndex_eq_sign_det_mul_of_apply_eq_sub`). Here
+$`\Psi \circ a - \Psi \circ b` is not a composite of $`F` with a map of the target, but it is
+$`L \circ F` up to an error which is small compared with $`F`, so Rouché's principle
+{name}`TauCeti.HomologicalOrientation.localIndex_eq_of_norm_sub_le` and the chain rule apply. More
+generally, a map agreeing with $`L \circ F` up to $`o(\|F\|)` at a zero of $`F` has local index
+$`\operatorname{sign}(\det L)` times that of $`F`
+({forward}`TauCeti.HomologicalOrientation.localIndex_eq_sign_det_mul_of_isLittleO`).
 
 ## Main results
 
-* `TauCeti.HomologicalOrientation.localIndex_eq_sign_det`: the local index at a regular point is
-  the sign of the Jacobian determinant.
-* `TauCeti.HomologicalOrientation.degree_eq_sum_sign_det`: the degree of a proper map is the signed
-  count of the preimages of a regular value.
-* `TauCeti.HomologicalOrientation.degree_eq_ncard_of_det_pos`: when every preimage of a value has
-  positive Jacobian determinant, the degree is the number of preimages.
-* `TauCeti.HomologicalOrientation.degree_pos_of_hasFDerivAt`: a proper map differentiable on a set
-  containing all fibres near `G x` has positive degree if its Jacobian determinant is nonnegative
-  on that set and nonzero at `x`.
-* `TauCeti.HomologicalOrientation.localIndex_comap_eq_sign_det`,
-  `TauCeti.HomologicalOrientation.degree_comap_eq_sum_sign_det`: the same for maps between open
-  subsets of `E`.
-* `TauCeti.HomologicalOrientation.localIndex_comp_eq_mul_sign_det`: the local index under a change
-  of coordinates of the source.
-* `TauCeti.HomologicalOrientation.localIndex_eq_sign_det_mul_of_apply_eq_sub`: the local index of a
-  difference under a change of coordinates of the target.
+* {forward}`TauCeti.HomologicalOrientation.localIndex_eq_sign_det`: the local index at a regular
+  point is the sign of the Jacobian determinant.
+* {forward}`TauCeti.HomologicalOrientation.degree_eq_sum_sign_det`: the degree of a proper map is
+  the signed count of the preimages of a regular value.
+* {forward}`TauCeti.HomologicalOrientation.degree_eq_ncard_of_det_pos`: when every preimage of a
+  value has positive Jacobian determinant, the degree is the number of preimages.
+* {forward}`TauCeti.HomologicalOrientation.degree_pos_of_hasFDerivAt`: a proper map differentiable
+  on a set containing all fibres near $`G(x)` has positive degree if its Jacobian determinant is
+  nonnegative on that set and nonzero at $`x`.
+* {forward}`TauCeti.HomologicalOrientation.localIndex_comap_eq_sign_det`,
+  {forward}`TauCeti.HomologicalOrientation.degree_comap_eq_sum_sign_det`: the same for maps between
+  open subsets of $`E`.
+* {forward}`TauCeti.HomologicalOrientation.localIndex_comp_eq_mul_sign_det`: the local index under a
+  change of coordinates of the source.
+* {forward}`TauCeti.HomologicalOrientation.localIndex_eq_sign_det_mul_of_apply_eq_sub`: the local
+  index of a difference under a change of coordinates of the target.
 
 ## References
 
-* J. W. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* J. W. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   §5.
-* A. Dold, *Lectures on Algebraic Topology*, Springer, 1972, Chapter VIII, §4.
+* A. Dold, _Lectures on Algebraic Topology_, Springer, 1972, Chapter VIII, §4.
 -/
 
 public section
@@ -107,9 +112,10 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   (o : HomologicalOrientation E E n) (hE : finrank ℝ E = n)
 
 include hE in
-/-- **The local index at a regular point is the sign of the Jacobian.** If `f : E → E` is
-differentiable at `x` with derivative `f'` of nonzero determinant, then its local index at `x`, for
-the same orientation of `E` on source and target, is `sign (det f')`. -/
+/-- *The local index at a regular point is the sign of the Jacobian.* If $`f : E \to E` is
+differentiable at {lean}`x` with derivative {lean}`f'` of nonzero determinant, then its local index
+at {lean}`x`, for the same orientation of {lean}`E` on source and target, is
+$`\operatorname{sign}(\det f')`. -/
 theorem localIndex_eq_sign_det {f : C(E, E)} {f' : E →L[ℝ] E} {x : E} (hf : HasFDerivAt f f' x)
     (hdet : f'.det ≠ 0) : o.localIndex o f x = SignType.sign f'.det := by
   obtain ⟨U, hU, hUo, hxU⟩ := eventually_nhds_iff.1 (eventually_nhdsWithin_iff.1
@@ -140,12 +146,13 @@ theorem localIndex_eq_sign_det {f : C(E, E)} {f' : E →L[ℝ] E} {x : E} (hf : 
   exact congrArg ((SignType.sign f'.det : ℤ) • ·) (hτ.trans (one_smul _ _))
 
 include hE in
-/-- **The local index at a regular point, in open coordinates.** Let `j : M → E` and `k : N → E`
-be open embeddings, with the orientations pulled back from `o`, and let `f : M → N` be given near
-`x` in these coordinates by a map `φ : E → E`, so that `φ (j z) = k (f z)` near `x`. If `φ` is
-differentiable at `j x` with derivative `f'` of nonzero determinant, then the local index of `f` at
-`x` is `sign (det f')`. This applies to a map between open subsets of `E`, oriented by restricting
-`o`. -/
+/-- *The local index at a regular point, in open coordinates.* Let $`j : M \to E` and $`k : N \to E`
+be open embeddings, with the orientations pulled back from {lean}`o`, and let $`f : M \to N` be
+given near {lean}`x` in these coordinates by a map $`\varphi : E \to E`, so that
+$`\varphi(j(z)) = k(f(z))` near {lean}`x`. If {lean}`φ` is differentiable at {lean}`j x` with
+derivative {lean}`f'` of nonzero determinant, then the local index of {lean}`f` at {lean}`x` is
+$`\operatorname{sign}(\det f')`. This applies to a map between open subsets of {lean}`E`, oriented
+by restricting {lean}`o`. -/
 theorem localIndex_comap_eq_sign_det {M N : Type} [TopologicalSpace M] [T2Space M]
     [ChartedSpace E M] [TopologicalSpace N] [T2Space N] [ChartedSpace E N] {j : M → E}
     (hj : IsOpenEmbedding j) {k : N → E} (hk : IsOpenEmbedding k) {f : C(M, N)} {φ : E → E}
@@ -156,11 +163,12 @@ theorem localIndex_comap_eq_sign_det {M N : Type} [TopologicalSpace M] [T2Space 
   rw [h, o.localIndex_eq_sign_det hE (hd.congr_of_eventuallyEq hGφ) hdet]
 
 include hE in
-/-- **The degree of a map between open subsets is the sum of the Jacobian signs over a regular
-fibre.** Let `U` and `V` be open subsets of `E`, oriented by restricting `o`, with `V`
-preconnected, and let `f : U → V` be a proper map agreeing on `U` with `φ : E → E`. If the fibre of
-`f` over `y` is finite and consists of points where `φ` has a derivative `f' x` of nonzero
-determinant, then the degree of `f` is the sum of `sign (det f' x)` over the fibre. -/
+/-- *The degree of a map between open subsets is the sum of the Jacobian signs over a regular
+fibre.* Let {lean}`U` and {lean}`V` be open subsets of {lean}`E`, oriented by restricting {lean}`o`,
+with {lean}`V` preconnected, and let $`f : U \to V` be a proper map agreeing on {lean}`U` with
+$`\varphi : E \to E`. If the fibre of {lean}`f` over {lean}`y` is finite and consists of points
+where {lean}`φ` has a derivative $`f'(x)` of nonzero determinant, then the degree of {lean}`f` is
+the sum of $`\operatorname{sign}(\det(f', x))` over the fibre. -/
 theorem degree_comap_eq_sum_sign_det {U V : TopologicalSpace.Opens E} [PreconnectedSpace V]
     {f : C(U, V)} (hf : IsProperMap f) {φ : E → E} (hφ : ∀ z : U, φ z = f z)
     {f' : E → E →L[ℝ] E} {y : V} (hfin : (f ⁻¹' {y}).Finite)
@@ -174,11 +182,12 @@ theorem degree_comap_eq_sum_sign_det {U V : TopologicalSpace.Opens E} [Preconnec
     (hderiv x hx) (hdet x hx)
 
 include hE in
-/-- **The degree of a map between open subsets counts the preimages of a regular value with
-orientation signs.** Let `U` and `V` be open subsets of `E`, oriented by restricting `o`, with `V`
-preconnected, and let `f : U → V` be a proper map agreeing on `U` with `φ : E → E`. If every point
-of the fibre of `f` over `y` has a derivative `f' x` of `φ` with nonzero determinant, then the
-degree of `f` is the number of points of `U ∩ φ⁻¹(y)` where `det f' x` is positive minus the number
+/-- *The degree of a map between open subsets counts the preimages of a regular value with
+orientation signs.* Let {lean}`U` and {lean}`V` be open subsets of {lean}`E`, oriented by
+restricting {lean}`o`, with {lean}`V` preconnected, and let $`f : U \to V` be a proper map agreeing
+on {lean}`U` with $`\varphi : E \to E`. If every point of the fibre of {lean}`f` over {lean}`y` has
+a derivative $`f'(x)` of {lean}`φ` with nonzero determinant, then the degree of {lean}`f` is the
+number of points of $`U \cap \varphi^{-1}(y)` where $`\det(f', x)` is positive minus the number
 where it is negative. -/
 theorem degree_comap_eq_ncard_sub_ncard {U V : TopologicalSpace.Opens E} [PreconnectedSpace V]
     {f : C(U, V)} (hf : IsProperMap f) {φ : E → E} (hφ : ∀ z : U, φ z = f z)
@@ -228,11 +237,11 @@ theorem degree_comap_eq_ncard_sub_ncard {U V : TopologicalSpace.Opens E} [Precon
     hcount (fun t ↦ 0 < t), hcount (fun t ↦ t < 0)]
 
 include hE in
-/-- **The degree is the sum of the Jacobian signs over a regular fibre.** Let `f : E → E` be a
-proper map and `y` a point whose fibre is finite and consists of points where `f` has a derivative
-`f' x` of nonzero determinant. Then the degree of `f` is the sum of `sign (det f' x)` over the
-fibre. The finiteness of the fibre follows from the other hypotheses by
-`IsCompact.finite_of_hasFDerivAt`. -/
+/-- *The degree is the sum of the Jacobian signs over a regular fibre.* Let $`f : E \to E` be a
+proper map and {lean}`y` a point whose fibre is finite and consists of points where {lean}`f` has a
+derivative $`f'(x)` of nonzero determinant. Then the degree of {lean}`f` is the sum of
+$`\operatorname{sign}(\det(f', x))` over the fibre. The finiteness of the fibre follows from the
+other hypotheses by {name}`IsCompact.finite_of_hasFDerivAt`. -/
 theorem degree_eq_sum_sign_det {f : C(E, E)} (hf : IsProperMap f) {f' : E → E →L[ℝ] E} {y : E}
     (hfin : (f ⁻¹' {y}).Finite) (hderiv : ∀ x ∈ f ⁻¹' {y}, HasFDerivAt f (f' x) x)
     (hdet : ∀ x ∈ f ⁻¹' {y}, (f' x).det ≠ 0) :
@@ -243,10 +252,10 @@ theorem degree_eq_sum_sign_det {f : C(E, E)} (hf : IsProperMap f) {f' : E → E 
   exact o.localIndex_eq_sign_det hE (hderiv x hx) (hdet x hx)
 
 include hE in
-/-- **The degree counts the preimages of a regular value with orientation signs.** If every point
-of the fibre of the proper map `f : E → E` over `y` has a derivative `f' x` of nonzero
-determinant, then the degree of `f` is the number of these points where `det f' x` is positive
-minus the number where it is negative. -/
+/-- *The degree counts the preimages of a regular value with orientation signs.* If every point of
+the fibre of the proper map $`f : E \to E` over {lean}`y` has a derivative $`f'(x)` of nonzero
+determinant, then the degree of {lean}`f` is the number of these points where $`\det(f', x)` is
+positive minus the number where it is negative. -/
 theorem degree_eq_ncard_sub_ncard {f : C(E, E)} (hf : IsProperMap f) {f' : E → E →L[ℝ] E}
     {y : E} (hderiv : ∀ x ∈ f ⁻¹' {y}, HasFDerivAt f (f' x) x)
     (hdet : ∀ x ∈ f ⁻¹' {y}, (f' x).det ≠ 0) :
@@ -268,9 +277,10 @@ theorem degree_eq_ncard_sub_ncard {f : C(E, E)} (hf : IsProperMap f) {f' : E →
   rw [Finset.sum_sub_distrib, Finset.sum_boole, Finset.sum_boole, hpos, hneg, ncard_coe_finset,
     ncard_coe_finset]
 
-/-- **The degree counts the preimages of a positively oriented regular value.** If every preimage
-of `y` under the proper map `f : E → E` is a point where `f` is differentiable with positive
-Jacobian determinant, then the degree of `f` is the number of preimages of `y`. -/
+/-- *The degree counts the preimages of a positively oriented regular value.* If every preimage of
+{lean}`y` under the proper map $`f : E \to E` is a point where {lean}`f` is differentiable with
+positive Jacobian determinant, then the degree of {lean}`f` is the number of preimages of {lean}`y`.
+-/
 theorem degree_eq_ncard_of_det_pos {f : C(E, E)} (hf : IsProperMap f) {f' : E → E →L[ℝ] E} {y : E}
     (hderiv : ∀ x ∈ f ⁻¹' {y}, HasFDerivAt f (f' x) x)
     (hpos : ∀ x ∈ f ⁻¹' {y}, 0 < (f' x).det) :
@@ -281,9 +291,9 @@ theorem degree_eq_ncard_of_det_pos {f : C(E, E)} (hf : IsProperMap f) {f' : E �
   rw [o.degree_eq_ncard_sub_ncard hE hf hderiv (fun x hx ↦ (hpos x hx).ne'), h₁, h₂,
     ncard_empty, Nat.cast_zero, sub_zero]
 
-/-- Let `G : E → E` be proper and differentiable on `U`, with derivatives `D z` of
-nonnegative determinant, such that `U` contains the fibres of all values near `G x`. If `D x` has
-nonzero determinant, then the degree of `G` is positive. -/
+/-- Let $`G : E \to E` be proper and differentiable on {lean}`U`, with derivatives $`D(z)` of
+nonnegative determinant, such that {lean}`U` contains the fibres of all values near {lean}`G x`. If
+{lean}`D x` has nonzero determinant, then the degree of {lean}`G` is positive. -/
 theorem degree_pos_of_hasFDerivAt {G : C(E, E)} (hG : IsProperMap G) {U : Set E}
     {D : E → E →L[ℝ] E} (hGd : ∀ z ∈ U, HasFDerivAt G (D z) z) (hdet : ∀ z ∈ U, 0 ≤ (D z).det)
     {x : E} (hDx : (D x).det ≠ 0) (hfib : ∀ᶠ y in 𝓝 (G x), G ⁻¹' {y} ⊆ U) :
@@ -333,9 +343,10 @@ variable {M G V : Type} [TopologicalSpace M] [T2Space M] [NormedAddCommGroup G] 
   (o' : HomologicalOrientation V V n) (hV : finrank ℝ V = n)
 
 include hV in
-/-- **The local index at a zero of a map close to a linear image.** Let `x` be a zero of `F`, and
-let `L` be a linear map of `V` of nonzero determinant. If `G'` agrees with `L ∘ F` up to an error
-`o(‖F‖)` at `x`, then the local index of `G'` at `x` is `sign (det L)` times that of `F`. -/
+/-- *The local index at a zero of a map close to a linear image.* Let {lean}`x` be a zero of
+{lean}`F`, and let {lean}`L` be a linear map of {lean}`V` of nonzero determinant. If {lean}`G'`
+agrees with $`L \circ F` up to an error $`o(\|F\|)` at {lean}`x`, then the local index of {lean}`G'`
+at {lean}`x` is $`\operatorname{sign}(\det L)` times that of {lean}`F`. -/
 theorem localIndex_eq_sign_det_mul_of_isLittleO {F G' : C(M, V)} {L : V →L[ℝ] V} {x : M}
     (hF : F x = 0) (hL : L.det ≠ 0) (hG' : (fun p ↦ G' p - L (F p)) =o[𝓝 x] F) :
     o.localIndex o' G' x = SignType.sign L.det * o.localIndex o' F x := by
@@ -369,13 +380,14 @@ theorem localIndex_eq_sign_det_mul_of_isLittleO {F G' : C(M, V)} {L : V →L[ℝ
       field_simp
 
 include hV in
-/-- **The local index of a difference under a change of coordinates of the target.** Let
-`F p = a p - b p` for maps `a, b : M → V` continuous at `x` with `a x = b x`, so that `x` is a
-point of `F⁻¹(0)`, such as an intersection point of two maps into `V` when `F` is their difference.
-If `Ψ : V → V` is strictly differentiable at `a x` with derivative `L` of nonzero determinant, then
-the difference `G' p = Ψ (a p) - Ψ (b p)` of the maps read through `Ψ` has local index
-`sign (det L)` times that of `F` at `x`. In particular the local index is unchanged when `det L`
-is positive. -/
+/-- *The local index of a difference under a change of coordinates of the target.* Let
+{lean}`∀ p, F p = a p - b p` for maps $`a, b : M \to V` continuous at {lean}`x` with
+{lean}`a x = b x`, so that {lean}`x` is a point of $`F^{-1}(0)`, such as an intersection point of
+two maps into {lean}`V` when {lean}`F` is their difference. If $`\Psi : V \to V` is strictly
+differentiable at {lean}`a x` with derivative {lean}`L` of nonzero determinant, then the difference
+{lean}`∀ p, G' p = Ψ (a p) - Ψ (b p)` of the maps read through {lean}`Ψ` has local index
+$`\operatorname{sign}(\det L)` times that of {lean}`F` at {lean}`x`. In particular the local index
+is unchanged when $`\det L` is positive. -/
 theorem localIndex_eq_sign_det_mul_of_apply_eq_sub {F G' : C(M, V)} {a b : M → V} {Ψ : V → V}
     {L : V →L[ℝ] V} {x : M} (hF : ∀ p, F p = a p - b p) (hG' : ∀ p, G' p = Ψ (a p) - Ψ (b p))
     (ha : ContinuousAt a x) (hb : ContinuousAt b x) (hab : a x = b x)
@@ -396,10 +408,11 @@ variable {E N G : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimens
   [FiniteDimensional ℝ G] [ChartedSpace G N] {n : ℕ} (o : HomologicalOrientation E E n)
   (o' : HomologicalOrientation N G n)
 
-/-- **The local index under a change of coordinates of the source.** If `φ : E → E` is strictly
-differentiable at `x` with derivative `φ'` of nonzero determinant, then the local index of
-`F ∘ φ` at `x` is that of `F` at `φ x` times `sign (det φ')`. Only the target dimension must equal
-`n`; the source dimension may differ. -/
+/-- *The local index under a change of coordinates of the source.* If $`\varphi : E \to E` is
+strictly differentiable at {lean}`x` with derivative {lean}`φ'` of nonzero determinant, then the
+local index of $`F \circ \varphi` at {lean}`x` is that of {lean}`F` at {lean}`φ x` times
+$`\operatorname{sign}(\det \varphi')`. Only the target dimension must equal {lean}`n`; the source
+dimension may differ. -/
 theorem localIndex_comp_eq_mul_sign_det (hG : finrank ℝ G = n) {F : C(E, N)} {φ : C(E, E)}
     {φ' : E →L[ℝ] E} {x : E} (hφ : HasStrictFDerivAt φ φ' x) (hdet : φ'.det ≠ 0) :
     o.localIndex o' (F.comp φ) x = o.localIndex o' F (φ x) * SignType.sign φ'.det := by

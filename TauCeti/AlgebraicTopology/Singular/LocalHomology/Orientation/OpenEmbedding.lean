@@ -10,59 +10,68 @@ public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Homol
 public import TauCeti.Geometry.Manifold.Boundary.Interior
 public import TauCeti.Geometry.Manifold.Opens
 public import TauCeti.Topology.Category.TopCat.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling back homological orientations along open embeddings
 
-An open embedding `j : M → N` into a Hausdorff space identifies the integral local homology
-`H_d(M, M ∖ {x}; ℤ)` with `H_d(N, N ∖ {j x}; ℤ)` by excision
-(`TauCeti.localHomologyIsoOfIsOpenEmbedding`), and so identifies the local orientations at `x`
-with those at `j x` (`Topology.IsOpenEmbedding.localOrientationEquiv`). These identifications
-intertwine the transport of local orientations along paths
-(`TauCeti.localHomologyTransport_comp_localHomologyIsoOfIsOpenEmbedding_hom`). So an orientation
-`o` of `N` pulls back to an orientation `o.comap hj` of `M`, whose local orientation at `x`
-corresponds to the local orientation of `o` at `j x` (`TauCeti.HomologicalOrientation.comap`).
+An open embedding $`j : M \to N` into a Hausdorff space identifies the integral local homology
+$`H_d(M, M \setminus \{x\}; \mathbb{Z})` with $`H_d(N, N \setminus \{j(x)\}; \mathbb{Z})` by
+excision ({name}`TauCeti.localHomologyIsoOfIsOpenEmbedding`), and so identifies the local
+orientations at $`x` with those at $`j(x)`
+({forward}`Topology.IsOpenEmbedding.localOrientationEquiv`). These identifications intertwine the
+transport of local orientations along paths
+({name}`TauCeti.localHomologyTransport_comp_localHomologyIsoOfIsOpenEmbedding_hom`). So an
+orientation $`o` of $`N` pulls back to an orientation $`\operatorname{comap}(o, hj)` of $`M`, whose
+local orientation at $`x` corresponds to the local orientation of $`o` at $`j(x)`
+({forward}`TauCeti.HomologicalOrientation.comap`).
 
 For the inclusion of an open subset this is the restriction of an orientation to the subset; in
-particular open subsets of orientable manifolds are orientable. For a homeomorphism `e : M ≃ₜ N`
-it compares orientations of `M` and of `N`: `e` is orientation-preserving for orientations `o` of
-`M` and `o'` of `N` when `o'.comap e.isOpenEmbedding = o`. In the dimension of a connected
-manifold `M` the pulled-back orientation is `o` or `-o`
-(`TauCeti.HomologicalOrientation.eq_or_eq_neg`), so such a homeomorphism either preserves or
-reverses orientation.
+particular open subsets of orientable manifolds are orientable. For a homeomorphism
+$`e : M \simeq_{t} N` it compares orientations of $`M` and of $`N`: $`e` is orientation-preserving
+for orientations $`o` of $`M` and $`o'` of $`N` when the pullback
+({forward}`TauCeti.HomologicalOrientation.comap`) of $`o'` along {name}`Homeomorph.isOpenEmbedding`
+of $`e` equals $`o`. In the dimension of a connected manifold $`M` the pulled-back orientation is
+$`o` or $`-o` ({name}`TauCeti.HomologicalOrientation.eq_or_eq_neg`), so such a homeomorphism either
+preserves or reverses orientation.
 
 ## Main definitions
 
-* `Topology.IsOpenEmbedding.localOrientationEquiv`: the local orientations of `M` at `x` and of `N`
-  at `j x` correspond.
-* `TauCeti.HomologicalOrientation.comap`: the pullback of an orientation along an open embedding.
+* {forward}`Topology.IsOpenEmbedding.localOrientationEquiv`: the local orientations of $`M` at $`x`
+  and of $`N` at $`j(x)` correspond.
+* {forward}`TauCeti.HomologicalOrientation.comap`: the pullback of an orientation along an open
+  embedding.
 
 ## Main results
 
-* `Topology.IsOpenEmbedding.localOrientationEquiv_id`,
-  `Topology.IsOpenEmbedding.localOrientationEquiv_trans`: the correspondence of local
+* {forward}`Topology.IsOpenEmbedding.localOrientationEquiv_id`,
+  {forward}`Topology.IsOpenEmbedding.localOrientationEquiv_trans`: the correspondence of local
   orientations is functorial.
-* `Topology.IsOpenEmbedding.localHomologyMap_localOrientationEquiv_symm`: the map of local
-  homology induced by `j` carries the local orientation corresponding to `z` back to `z`.
-* `IsOpen.localHomologyMap_inclusion_localOrientationEquiv_symm`: the inclusion of open sets
-  `V ⊆ U` carries the local orientations of `V` to the corresponding ones of `U`.
-* `TauCeti.HomologicalOrientation.localOrientationEquiv_comap_apply`: the local
-  orientation of the pullback at `x` corresponds to the local orientation at `j x`.
-* `TauCeti.HomologicalOrientation.comap_injective_of_denseRange`: pulling back along an open
-  embedding with dense range is injective on orientations.
-* `TauCeti.HomologicalOrientation.comap_neg`, `TauCeti.HomologicalOrientation.comap_id`,
-  `TauCeti.HomologicalOrientation.comap_comap`: pullback commutes with reversal and is functorial.
-* `TauCeti.HomologicalOrientation.comap_symm_comap`: pulling back along a homeomorphism and then
-  along its inverse is the identity.
-* `TauCeti.HomologicalOrientation.restrictOpens`: an orientation of the interior of a manifold with
-  corners restricts to the interior of each open subset, compatibly with reversal
-  (`TauCeti.HomologicalOrientation.restrictOpens_neg`).
-* `TauCeti.HomologicalOrientation.comap_restrictInterior_mul`: pulling back along the restriction
-  to the interior of a composite of self-homeomorphisms is pulling back in turn.
+* {forward}`Topology.IsOpenEmbedding.localHomologyMap_localOrientationEquiv_symm`: the map of local
+  homology induced by $`j` carries the local orientation corresponding to $`z` back to $`z`.
+* {forward}`IsOpen.localHomologyMap_inclusion_localOrientationEquiv_symm`: the inclusion of open
+  sets $`V \subseteq U` carries the local orientations of $`V` to the corresponding ones of $`U`.
+* {forward}`TauCeti.HomologicalOrientation.localOrientationEquiv_comap_apply`: the local
+  orientation of the pullback at $`x` corresponds to the local orientation at $`j(x)`.
+* {forward}`TauCeti.HomologicalOrientation.comap_injective_of_denseRange`: pulling back along an
+  open embedding with dense range is injective on orientations.
+* {forward}`TauCeti.HomologicalOrientation.comap_neg`,
+  {forward}`TauCeti.HomologicalOrientation.comap_id`,
+  {forward}`TauCeti.HomologicalOrientation.comap_comap`: pullback commutes with reversal and is
+  functorial.
+* {forward}`TauCeti.HomologicalOrientation.comap_symm_comap`: pulling back along a homeomorphism and
+  then along its inverse is the identity.
+* {forward}`TauCeti.HomologicalOrientation.restrictOpens`: an orientation of the interior of a
+  manifold with corners restricts to the interior of each open subset, compatibly with reversal
+  ({forward}`TauCeti.HomologicalOrientation.restrictOpens_neg`).
+* {forward}`TauCeti.HomologicalOrientation.comap_restrictInterior_mul`: pulling back along the
+  restriction to the interior of a composite of self-homeomorphisms is pulling back in turn.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3: local orientations, computed by excision in a neighbourhood, and orientations as
   locally consistent choices of local orientations.
 -/
@@ -81,9 +90,9 @@ open TauCeti
 
 variable {M N : Type w} [TopologicalSpace M] [TopologicalSpace N] [T1Space N] {j : M → N}
 
-/-- An open embedding `j : M → N` into a `T₁` space identifies the local orientations of `M` at `x`
-in degree `d` with those of `N` at `j x`, through the isomorphism of integral local homology
-induced by `j`. -/
+/-- An open embedding $`j : M \to N` into a $`T_1` space identifies the local orientations of
+{lean}`M` at {lean}`x` in degree {lean}`d` with those of {lean}`N` at {lean}`j x`, through the
+isomorphism of integral local homology induced by {lean}`j`. -/
 def localOrientationEquiv (hj : IsOpenEmbedding j) (x : M) (d : ℕ) :
     LocalOrientation M x d ≃ LocalOrientation N (j x) d :=
   LocalOrientation.equivOfIso
@@ -91,7 +100,7 @@ def localOrientationEquiv (hj : IsOpenEmbedding j) (x : M) (d : ℕ) :
       hj x d)
 
 /-- On local homology classes, the correspondence of local orientations is the map induced by
-`j`. -/
+{lean}`j`. -/
 @[simp]
 lemma coe_localOrientationEquiv (hj : IsOpenEmbedding j) (x : M) {d : ℕ}
     (z : LocalOrientation M x d) :
@@ -109,8 +118,8 @@ lemma coe_localOrientationEquiv_symm (hj : IsOpenEmbedding j) (x : M) {d : ℕ}
         (ModuleCat.of ℤ (ULift.{w} ℤ)) hj x d).inv z.val :=
   LocalOrientation.coe_equivOfIso_symm _ z
 
-/-- The map of local homology induced by `j` carries the local orientation at `x` corresponding
-to a local orientation `z` at `j x` back to `z`. -/
+/-- The map of local homology induced by {lean}`j` carries the local orientation at {lean}`x`
+corresponding to a local orientation {lean}`z` at {lean}`j x` back to {lean}`z`. -/
 lemma localHomologyMap_localOrientationEquiv_symm (hj : IsOpenEmbedding j) (x : M) {d : ℕ}
     (z : LocalOrientation N (j x) d) (h : j ⁻¹' {j x} ⊆ {x}) :
     localHomologyMap (ModuleCat.of ℤ (ULift.{w} ℤ)) ⟨j, hj.continuous⟩ h d
@@ -127,7 +136,7 @@ lemma localOrientationEquiv_neg (hj : IsOpenEmbedding j) (x : M) {d : ℕ}
       -hj.localOrientationEquiv x d z :=
   LocalOrientation.equivOfIso_neg _ z
 
-/-- The identity identifies the local orientations at `x` with themselves. -/
+/-- The identity identifies the local orientations at {lean}`x` with themselves. -/
 @[simp]
 lemma localOrientationEquiv_id [T1Space M] (x : M) (d : ℕ) :
     IsOpenEmbedding.id.localOrientationEquiv x d = Equiv.refl _ := by
@@ -145,9 +154,9 @@ lemma localOrientationEquiv_trans {P : Type w} [TopologicalSpace P] [T1Space P] 
       coe_localOrientationEquiv, ← ConcreteCategory.comp_apply, ← Iso.trans_hom,
       localHomologyIsoOfIsOpenEmbedding_trans]
 
-/-- The inclusion of open sets `V ⊆ U` carries the local orientation of `V` at `x` corresponding to
-a local orientation `z` of the ambient space at `x` to the local orientation of `U` at `x`
-corresponding to `z`. -/
+/-- The inclusion of open sets $`V \subseteq U` carries the local orientation of {lean}`V` at
+{lean}`x` corresponding to a local orientation {lean}`z` of the ambient space at {lean}`x` to the
+local orientation of {lean}`U` at {lean}`x` corresponding to {lean}`z`. -/
 lemma _root_.IsOpen.localHomologyMap_inclusion_localOrientationEquiv_symm {U V : Set N}
     (hU : IsOpen U) (hV : IsOpen V) (hVU : V ⊆ U) {x : N} (hx : x ∈ V) {d : ℕ}
     (z : LocalOrientation N x d)
@@ -175,9 +184,9 @@ variable {M N P E : Type w} [TopologicalSpace M] [T2Space M] [TopologicalSpace N
   [TopologicalSpace P] [T2Space P] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [ChartedSpace E M] [ChartedSpace E N] [ChartedSpace E P] {d : ℕ} {j : M → N}
 
-/-- The **pullback of an orientation along an open embedding** `j : M → N`: the local orientation
-at `x` is the one corresponding to the local orientation of `o` at `j x` under the excision
-isomorphism induced by `j`. -/
+/-- The *pullback of an orientation along an open embedding* $`j : M \to N`: the local orientation
+at $`x` is the one corresponding to the local orientation of {lean}`o` at $`j(x)` under the excision
+isomorphism induced by {lean}`j`. -/
 def comap (o : HomologicalOrientation N E d) (hj : IsOpenEmbedding j) :
     HomologicalOrientation M E d where
   toFun x := (hj.localOrientationEquiv x d).symm (o (j x))
@@ -209,8 +218,8 @@ lemma comap_apply (o : HomologicalOrientation N E d) (hj : IsOpenEmbedding j) (x
     o.comap hj x = (hj.localOrientationEquiv x d).symm (o (j x)) :=
   (rfl)
 
-/-- The local orientation of the pullback at `x` corresponds to the local orientation of `o` at
-`j x`. -/
+/-- The local orientation of the pullback at {lean}`x` corresponds to the local orientation of
+{lean}`o` at {lean}`j x`. -/
 @[simp]
 lemma localOrientationEquiv_comap_apply (o : HomologicalOrientation N E d)
     (hj : IsOpenEmbedding j) (x : M) :
@@ -258,8 +267,8 @@ lemma comap_id (o : HomologicalOrientation M E d) : o.comap IsOpenEmbedding.id =
   rw [localOrientationEquiv_comap_apply, IsOpenEmbedding.localOrientationEquiv_id]
   rfl
 
-/-- **Pulling back is functorial**: pulling back along `j` an orientation pulled back along `j'`
-is pulling back along `j' ∘ j`. -/
+/-- *Pulling back is functorial*: pulling back along {lean}`j` an orientation pulled back along
+{lean}`j'` is pulling back along $`j' \circ j`. -/
 lemma comap_comap (o : HomologicalOrientation P E d) {j' : N → P} (hj' : IsOpenEmbedding j')
     (hj : IsOpenEmbedding j) : (o.comap hj').comap hj = o.comap (hj'.comp hj) := by
   ext x : 1
@@ -268,15 +277,16 @@ lemma comap_comap (o : HomologicalOrientation P E d) {j' : N → P} (hj' : IsOpe
     Equiv.trans_apply, localOrientationEquiv_comap_apply, localOrientationEquiv_comap_apply]
   rfl
 
-/-- Pulling back along `j'` and then along `j` is pulling back along any open embedding `k` equal to
-`j' ∘ j`, for instance the inclusion of an open subset of an open subset. -/
+/-- Pulling back along {lean}`j'` and then along {lean}`j` is pulling back along any open embedding
+{lean}`k` equal to $`j' \circ j`, for instance the inclusion of an open subset of an open subset. -/
 lemma comap_comap_of_comp_eq (o : HomologicalOrientation P E d) {j' : N → P} {k : M → P}
     (hj' : IsOpenEmbedding j') (hj : IsOpenEmbedding j) (hk : IsOpenEmbedding k)
     (hjk : j' ∘ j = k) : (o.comap hj').comap hj = o.comap hk := by
   rw [comap_comap, o.comap_congr _ hk hjk]
 
-/-- Restricting an orientation of `M` to an open `W` and then to an open `V ⊆ W`, along the
-inclusion `V ⟶ W` in `Opens (TopCat.of M)`, is restricting it to `V`. -/
+/-- Restricting an orientation of $`M` to an open {lean}`W` and then to an open $`V \subseteq W`,
+along the inclusion $`V \longrightarrow W` in $`\operatorname{Opens}(M)`, is restricting it to
+{lean}`V`. -/
 @[simp]
 lemma comap_comap_toTopCat_map (o : HomologicalOrientation N E d)
     {V W : TopologicalSpace.Opens (TopCat.of N)} (f : V ⟶ W) :
@@ -296,15 +306,15 @@ variable {E H M : Type w} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDime
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [T2Space M]
   [ChartedSpace H M] {d : ℕ}
 
-/-- **The restriction of an orientation to an open subset.** An orientation of the interior of a
-manifold with corners `M` restricts to an orientation of the interior of every open subset `u` of
-`M`, by pulling it back along the inclusion of interiors
-(`ModelWithCorners.isOpenEmbedding_interiorOpensInclusion`). -/
+/-- *The restriction of an orientation to an open subset.* An orientation of the interior of a
+manifold with corners {lean}`M` restricts to an orientation of the interior of every open subset
+{lean}`u` of {lean}`M`, by pulling it back along the inclusion of interiors
+({name}`ModelWithCorners.isOpenEmbedding_interiorOpensInclusion`). -/
 def restrictOpens (o : HomologicalOrientation (I.interior M) E d) (u : TopologicalSpace.Opens M) :
     HomologicalOrientation (I.interior u) E d :=
   o.comap (I.isOpenEmbedding_interiorOpensInclusion u)
 
-/-- `restrictOpens` is the pullback along the inclusion of interiors. -/
+/-- {name}`restrictOpens` is the pullback along the inclusion of interiors. -/
 theorem restrictOpens_def (o : HomologicalOrientation (I.interior M) E d)
     (u : TopologicalSpace.Opens M) :
     o.restrictOpens u = o.comap (I.isOpenEmbedding_interiorOpensInclusion u) :=
@@ -316,8 +326,9 @@ theorem restrictOpens_neg (o : HomologicalOrientation (I.interior M) E d)
     (u : TopologicalSpace.Opens M) : (-o).restrictOpens u = -o.restrictOpens u :=
   o.comap_neg _
 
-/-- Pulling an orientation of the interior back along the restriction of a composite `a * b` of
-self-homeomorphisms of `M` is pulling it back along the restriction of `a`, then of `b`. -/
+/-- Pulling an orientation of the interior back along the restriction of a composite $`a \cdot b` of
+self-homeomorphisms of {lean}`M` is pulling it back along the restriction of {lean}`a`, then of
+{lean}`b`. -/
 theorem comap_restrictInterior_mul (o : HomologicalOrientation (I.interior M) E d)
     (a b : M ≃ₜ M) :
     o.comap ((a * b).restrictInterior I).isOpenEmbedding =

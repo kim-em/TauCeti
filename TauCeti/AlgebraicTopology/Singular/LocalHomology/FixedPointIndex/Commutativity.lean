@@ -13,74 +13,83 @@ import TauCeti.Analysis.Calculus.Sard.EqualDimension
 import TauCeti.Topology.Algebra.Module.Determinant
 import Mathlib.Analysis.Complex.Tietze
 import Mathlib.Geometry.Manifold.SmoothApprox
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commutativity of the fixed-point index
 
-Let `E₁` and `E₂` be finite-dimensional real normed spaces, `U ⊆ E₁` and `V ⊆ E₂` open sets, and
-`φ : E₁ → E₂`, `ψ : E₂ → E₁` maps continuous on `U` and on `V`. The composite `ψ ∘ φ`
-restricts to a map from the open set `U ∩ φ⁻¹(V)` to `E₁` and `φ ∘ ψ` to a map from the open set
-`V ∩ ψ⁻¹(U)` to `E₂`, and this file proves that they have the same fixed-point index
-(`ContinuousMap.fixedPointIndex_comp_comm`):
+Let $`E_1` and $`E_2` be finite-dimensional real normed spaces, $`U \subseteq E_1` and
+$`V \subseteq E_2` open sets, and $`\varphi : E_1 \to E_2`, $`\psi : E_2 \to E_1` maps continuous on
+$`U` and on $`V`. The composite $`\psi \circ \varphi` restricts to a map from the open set
+$`U \cap \varphi^{-1}(V)` to $`E_1` and $`\varphi \circ \psi` to a map from the open set
+$`V \cap \psi^{-1}(U)` to $`E_2`, and this file proves that they have the same fixed-point index
+({forward}`ContinuousMap.fixedPointIndex_comp_comm`):
 
-`i(ψ ∘ φ) = i(φ ∘ ψ)`.
+$`i(\psi \circ \varphi) = i(\varphi \circ \psi)`.
 
 Neither composite is assumed to map its domain into itself, and the two spaces may have different
-dimensions. The maps `φ` and `ψ` are inverse bijections between the two fixed sets, so one is
-compact exactly when the other is; when they are not compact both indices vanish.
+dimensions. The maps $`\varphi` and $`\psi` are inverse bijections between the two fixed sets, so
+one is compact exactly when the other is; when they are not compact both indices vanish.
 
-This is the commutativity property of the classical fixed-point index. Applied with `φ = h ∘ f`
-and `ψ = h⁻¹` for a homeomorphism `h` of open sets and a continuous map `f` whose fixed points
-all lie in the domain of `h`, it gives `i(h ∘ f ∘ h⁻¹) = i(f)`
-(`ContinuousMap.fixedPointIndex_eq_of_openPartialHomeomorph`): the fixed-point index is invariant
-under topological changes of coordinates, whether or not they preserve orientation, and not only
-under smooth ones. The same holds for the local fixed-point index at a fixed point `x` of `f` and
-a homeomorphism `h` defined near `x`, conjugating `f` to `g` near `x`: the local index of `g` at
-`h x` is that of `f` at `x` (`ContinuousMap.localFixedPointIndex_eq_of_openPartialHomeomorph`).
-At an isolated fixed point, both local indices are the indices of the restrictions of `f` and `g`
-to small neighbourhoods matched by `h` whose only fixed points are `x` and `h x`; at a fixed point
-which is not isolated both vanish. This shows that the local fixed-point index of a self-map of a
+This is the commutativity property of the classical fixed-point index. Applied with
+$`\varphi = h \circ f` and $`\psi = h^{-1}` for a homeomorphism $`h` of open sets and a continuous
+map $`f` whose fixed points all lie in the domain of $`h`, it gives
+$`i(h \circ f \circ h^{-1}) = i(f)`
+({forward}`ContinuousMap.fixedPointIndex_eq_of_openPartialHomeomorph`): the fixed-point index is
+invariant under topological changes of coordinates, whether or not they preserve orientation, and
+not only under smooth ones. The same holds for the local fixed-point index at a fixed point $`x` of
+$`f` and a homeomorphism $`h` defined near $`x`, conjugating $`f` to $`g` near $`x`: the local index
+of $`g` at $`h(x)` is that of $`f` at $`x`
+({forward}`ContinuousMap.localFixedPointIndex_eq_of_openPartialHomeomorph`). At an isolated fixed
+point, both local indices are the indices of the restrictions of $`f` and $`g` to small
+neighbourhoods matched by $`h` whose only fixed points are $`x` and $`h(x)`; at a fixed point which
+is not isolated both vanish. This shows that the local fixed-point index of a self-map of a
 manifold, computed in charts, does not depend on the chart, even when the charts are merely
 topological, such as the piecewise linear charts of a triangulation
-(`TauCeti.chartLocalFixedPointIndex_eq_localFixedPointIndex`).
+({name (scope := "TauCeti.Geometry.Manifold.FixedPointIndex.Basic")}`TauCeti.chartLocalFixedPointIndex_eq_localFixedPointIndex`).
 
-For differentiable maps, the proof perturbs `ψ` to `ψ + v` for a small vector `v`. Let
-`C ⊆ V ∩ ψ⁻¹(U)` be a compact neighbourhood of the fixed points of `φ ∘ ψ`. For `v` small, the
-homotopies `ψ ∘ φ + t v` and `φ ∘ (ψ + t v)`, `t ∈ [0, 1]`, have no fixed points over the boundary
-of `C`, so their fixed sets are compact and the indices do not change
-(`ContinuousMap.fixedPointIndex_eq_of_homotopy`). By Sard's theorem
-(`TauCeti.dense_setOf_forall_surjective_fderiv`) `v` can be chosen to be a regular value of
-`z ↦ z - ψ (φ z)`; then every fixed point of `ψ ∘ φ + v` is nondegenerate. The fixed points of
-the two perturbed composites correspond under `φ` and `ψ + v`, and at corresponding points the
-derivatives are `B A` and `A B` for `A = dφ` and `B = dψ`, which have
-`det (1 - B A) = det (1 - A B)` (`ContinuousLinearMap.det_one_sub_comp_comm`). Sard's theorem
-enters through `TauCeti.exists_norm_lt_forall_det_one_sub_ne_zero`. So both indices are the same
-sum of signs (`ContinuousMap.fixedPointIndex_eq_sum_sign_det`).
+For differentiable maps, the proof perturbs $`\psi` to $`\psi + v` for a small vector $`v`. Let
+$`C \subseteq V \cap \psi^{-1}(U)` be a compact neighbourhood of the fixed points of
+$`\varphi \circ \psi`. For $`v` small, the homotopies $`\psi \circ \varphi + t v` and
+$`\varphi \circ (\psi + t v)`, $`t \in [0, 1]`, have no fixed points over the boundary of $`C`, so
+their fixed sets are compact and the indices do not change
+({name}`ContinuousMap.fixedPointIndex_eq_of_homotopy`). By Sard's theorem
+({name}`TauCeti.dense_setOf_forall_surjective_fderiv`) $`v` can be chosen to be a regular value of
+$`z \mapsto z - \psi(\varphi(z))`; then every fixed point of $`\psi \circ \varphi + v` is
+nondegenerate. The fixed points of the two perturbed composites correspond under $`\varphi` and
+$`\psi + v`, and at corresponding points the derivatives are $`B A` and $`A B` for $`A = d\varphi`
+and $`B = d\psi`, which have $`\det(1 - B(A)) = \det(1 - A(B))`
+({name}`ContinuousLinearMap.det_one_sub_comp_comm`). Sard's theorem enters through
+{name}`TauCeti.exists_norm_lt_forall_det_one_sub_ne_zero`. So both indices are the same sum of signs
+({name}`ContinuousMap.fixedPointIndex_eq_sum_sign_det`).
 
-For continuous maps, the same homotopies with `t v` replaced by `t (ψ' - ψ)` show that `ψ` may be
-replaced by a smooth map `ψ'` uniformly close to it on `C`, obtained by extending `ψ` from `C`
-(Tietze's theorem, `ContinuousMap.exists_restrict_eq`) and smoothing the extension
-(`Continuous.exists_contDiff_approx`), without changing either index. Exchanging the roles of the
-two maps, `φ` is replaced by a smooth map as well, and the differentiable case applies.
+For continuous maps, the same homotopies with $`t v` replaced by $`t (\psi' - \psi)` show that
+$`\psi` may be replaced by a smooth map $`\psi'` uniformly close to it on $`C`, obtained by
+extending $`\psi` from $`C` (Tietze's theorem, {name}`ContinuousMap.exists_restrict_eq`) and
+smoothing the extension ({name}`Continuous.exists_contDiff_approx`), without changing either index.
+Exchanging the roles of the two maps, $`\varphi` is replaced by a smooth map as well, and the
+differentiable case applies.
 
 ## Main results
 
-* `ContinuousMap.fixedPointIndex_comp_comm`: the fixed-point indices of `ψ ∘ φ` and `φ ∘ ψ` on
-  their natural domains agree.
-* `ContinuousMap.fixedPointIndex_eq_of_openPartialHomeomorph`: the fixed-point index is
+* {forward}`ContinuousMap.fixedPointIndex_comp_comm`: the fixed-point indices of
+  $`\psi \circ \varphi` and $`\varphi \circ \psi` on their natural domains agree.
+* {forward}`ContinuousMap.fixedPointIndex_eq_of_openPartialHomeomorph`: the fixed-point index is
   invariant under conjugation by a homeomorphism of open sets.
-* `ContinuousMap.localFixedPointIndex_eq_of_openPartialHomeomorph`: the local fixed-point index is
-  invariant under conjugation, near the fixed point, by a homeomorphism of open sets.
-* `ContinuousMap.localFixedPointIndex_eq_of_hasStrictFDerivAt`: in particular, under conjugation by
-  a map with invertible strict derivative at the fixed point.
+* {forward}`ContinuousMap.localFixedPointIndex_eq_of_openPartialHomeomorph`: the local fixed-point
+  index is invariant under conjugation, near the fixed point, by a homeomorphism of open sets.
+* {forward}`ContinuousMap.localFixedPointIndex_eq_of_hasStrictFDerivAt`: in particular, under
+  conjugation by a map with invertible strict derivative at the fixed point.
 
 ## References
 
-* A. Dold, *Lectures on Algebraic Topology*, Springer, 1972, Chapter VII, §5 (the commutativity
+* A. Dold, _Lectures on Algebraic Topology_, Springer, 1972, Chapter VII, §5 (the commutativity
   property of the fixed-point index).
-* A. Dold, *Fixed point index and fixed point theorem for Euclidean neighborhood retracts*,
+* A. Dold, _Fixed point index and fixed point theorem for Euclidean neighborhood retracts_,
   Topology 4 (1965), 1–8.
-* R. F. Brown, *The Lefschetz Fixed Point Theorem*, Scott, Foresman and Co., 1971, Chapter IV
+* R. F. Brown, _The Lefschetz Fixed Point Theorem_, Scott, Foresman and Co., 1971, Chapter IV
   (the commutativity property, and the index of continuous maps through approximation).
 -/
 
@@ -99,17 +108,18 @@ variable {E₁ E₂ : Type} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] [Fi
 /-! ### The fixed points of the two composites -/
 
 omit [NormedSpace ℝ E₁] [FiniteDimensional ℝ E₁] [NormedSpace ℝ E₂] [FiniteDimensional ℝ E₂] in
-/-- A fixed point `w` of `φ ∘ ψ` in `V ∩ ψ⁻¹(U)` gives the point `ψ w` of `U ∩ φ⁻¹(V)`. With the
-roles of `φ` and `ψ` exchanged, a fixed point `z` of `ψ ∘ φ` in `U ∩ φ⁻¹(V)` gives the point
-`φ z` of `V ∩ ψ⁻¹(U)`. -/
+/-- A fixed point {lean}`w` of $`\varphi \circ \psi` in $`V \cap \psi^{-1}(U)` gives the point
+{lean}`ψ w` of $`U \cap \varphi^{-1}(V)`. With the roles of {lean}`φ` and {lean}`ψ` exchanged, a
+fixed point $`z` of $`\psi \circ \varphi` in $`U \cap \varphi^{-1}(V)` gives the point $`\varphi z`
+of $`V \cap \psi^{-1}(U)`. -/
 private theorem apply_mem_of_apply_apply_eq (hU' : (U' : Set E₁) = (U : Set E₁) ∩ φ ⁻¹' V)
     (hV' : (V' : Set E₂) = (V : Set E₂) ∩ ψ ⁻¹' U) {w : E₂} (hw : w ∈ V') (hfix : φ (ψ w) = w) :
     ψ w ∈ U' :=
   hU'.superset ⟨(hV'.subset hw).2, by rw [mem_preimage, hfix]; exact (hV'.subset hw).1⟩
 
 omit [NormedSpace ℝ E₁] [FiniteDimensional ℝ E₁] [NormedSpace ℝ E₂] [FiniteDimensional ℝ E₂] in
-/-- The fixed points of `φ ∘ ψ` on `V ∩ ψ⁻¹(U)` are the images under `φ` of the fixed points of
-`ψ ∘ φ` on `U ∩ φ⁻¹(V)`. -/
+/-- The fixed points of $`\varphi \circ \psi` on $`V \cap \psi^{-1}(U)` are the images under
+{lean}`φ` of the fixed points of $`\psi \circ \varphi` on $`U \cap \varphi^{-1}(V)`. -/
 private theorem image_val_setOf_apply_eq (hU' : (U' : Set E₁) = (U : Set E₁) ∩ φ ⁻¹' V)
     (hV' : (V' : Set E₂) = (V : Set E₂) ∩ ψ ⁻¹' U) {k : C(U', E₁)}
     (hk : ∀ z : U', k z = ψ (φ z)) {l : C(V', E₂)} (hl : ∀ w : V', l w = φ (ψ w)) :
@@ -126,7 +136,8 @@ private theorem image_val_setOf_apply_eq (hU' : (U' : Set E₁) = (U : Set E₁)
     rw [mem_ofPred_eq, hl, hz]
 
 omit [NormedSpace ℝ E₁] [FiniteDimensional ℝ E₁] [NormedSpace ℝ E₂] [FiniteDimensional ℝ E₂] in
-/-- If `ψ ∘ φ` has a compact fixed set on `U ∩ φ⁻¹(V)`, so does `φ ∘ ψ` on `V ∩ ψ⁻¹(U)`. -/
+/-- If $`\psi \circ \varphi` has a compact fixed set on $`U \cap \varphi^{-1}(V)`, so does
+$`\varphi \circ \psi` on $`V \cap \psi^{-1}(U)`. -/
 private theorem isCompact_setOf_apply_eq (hφ : ContinuousOn φ U)
     (hU' : (U' : Set E₁) = (U : Set E₁) ∩ φ ⁻¹' V)
     (hV' : (V' : Set E₂) = (V : Set E₂) ∩ ψ ⁻¹' U) {k : C(U', E₁)}
@@ -140,7 +151,8 @@ private theorem isCompact_setOf_apply_eq (hφ : ContinuousOn φ U)
 /-! ### Nondegenerate fixed points -/
 
 omit [FiniteDimensional ℝ E₁] [FiniteDimensional ℝ E₂] in
-/-- The derivative of `ψ ∘ φ` at a point `z ∈ U` with `φ z ∈ V` is `dψ (φ z) ∘ dφ z`. -/
+/-- The derivative of $`\psi \circ \varphi` at a point $`z \in U` with {lean}`φ z ∈ V` is
+$`d\psi(\varphi(z)) \circ d\varphi(z)`. -/
 private theorem hasFDerivAt_comp_of_mem (hφ : DifferentiableOn ℝ φ U)
     (hψ : DifferentiableOn ℝ ψ V) {z : E₁} (hz : z ∈ U) (hφz : φ z ∈ V) :
     HasFDerivAt (fun x ↦ ψ (φ x)) ((fderiv ℝ ψ (φ z)).comp (fderiv ℝ φ z)) z :=
@@ -148,8 +160,9 @@ private theorem hasFDerivAt_comp_of_mem (hφ : DifferentiableOn ℝ φ U)
     (hφ.differentiableAt (U.isOpen.mem_nhds hz)).hasFDerivAt
 
 omit [FiniteDimensional ℝ E₂] in
-/-- If `ψ ∘ φ` has a compact set of nondegenerate fixed points on `U' = U ∩ φ⁻¹(V)`, this set is
-finite and the fixed-point index is the sum over it of the signs of `det (1 - dψ dφ)`. -/
+/-- If $`\psi \circ \varphi` has a compact set of nondegenerate fixed points on
+$`U' = U \cap \varphi^{-1}(V)`, this set is finite and the fixed-point index is the sum over it of
+the signs of $`\det(1 - d\psi\, d\varphi)`. -/
 private theorem exists_finite_fixedPointIndex_eq_sum (hφ : DifferentiableOn ℝ φ U)
     (hψ : DifferentiableOn ℝ ψ V) (hU' : (U' : Set E₁) = (U : Set E₁) ∩ φ ⁻¹' V) (k : C(U', E₁))
     (hk : ∀ z : U', k z = ψ (φ z)) (hK : IsCompact {z | k z = z})
@@ -164,8 +177,8 @@ private theorem exists_finite_fixedPointIndex_eq_sum (hφ : DifferentiableOn ℝ
   exact ⟨hfin, k.fixedPointIndex_eq_sum_sign_det hfin (fun z ↦ (hk z).symm)
     (f' := fun x ↦ (fderiv ℝ ψ (φ x)).comp (fderiv ℝ φ x)) hd hdet⟩
 
-/-- Commutativity of the fixed-point index when `ψ ∘ φ` has a compact set of nondegenerate fixed
-points: both indices are then the same finite sum of signs. -/
+/-- Commutativity of the fixed-point index when $`\psi \circ \varphi` has a compact set of
+nondegenerate fixed points: both indices are then the same finite sum of signs. -/
 private theorem fixedPointIndex_comp_comm_of_det_ne_zero (hφ : DifferentiableOn ℝ φ U)
     (hψ : DifferentiableOn ℝ ψ V) (hU' : (U' : Set E₁) = (U : Set E₁) ∩ φ ⁻¹' V)
     (hV' : (V' : Set E₂) = (V : Set E₂) ∩ ψ ⁻¹' U) (k : C(U', E₁))
@@ -204,10 +217,11 @@ private theorem fixedPointIndex_comp_comm_of_det_ne_zero (hφ : DifferentiableOn
 /-! ### Perturbation -/
 
 omit [NormedSpace ℝ E₂] [FiniteDimensional ℝ E₂] in
-/-- Choice of the size of the perturbation. Let `C` be a compact set with `C ⊆ V` and
-`ψ(C) ⊆ U`, such that the fixed points of `φ ∘ ψ` in `C` lie in its interior. For vectors `u`
-smaller than some `η > 0`, the translates `ψ w + u`, `w ∈ C`, stay in `U`, and the fixed points
-in `C` of `φ ∘ (ψ + u)` still lie in the interior of `C`. -/
+/-- Choice of the size of the perturbation. Let {name}`C` be a compact set with $`C \subseteq V` and
+$`\psi(C) \subseteq U`, such that the fixed points of $`\varphi \circ \psi` in {name}`C` lie in its
+interior. For vectors $`u` smaller than some $`\eta > 0`, the translates $`\psi w + u`, $`w \in C`,
+stay in {lean}`U`, and the fixed points in {name}`C` of $`\varphi \circ (\psi + u)` still lie in the
+interior of {name}`C`. -/
 private theorem exists_pos_forall_norm_lt (hφ : ContinuousOn φ U) (hψ : ContinuousOn ψ V)
     {C : Set E₂} (hC : IsCompact C) (hCV : ∀ w ∈ C, w ∈ V ∧ ψ w ∈ U)
     (hfix : ∀ w ∈ C, φ (ψ w) = w → w ∈ interior C) :
@@ -237,16 +251,16 @@ private theorem exists_pos_forall_norm_lt (hφ : ContinuousOn φ U) (hψ : Conti
   exact (hδC w ⟨hw, hint⟩).not_gt h
 
 omit [FiniteDimensional ℝ E₁] in
-/-- Multiples `t v` with `t ∈ [0, 1]` of a vector `v` of norm less than `η` have norm less
-than `η`. -/
+/-- Multiples $`t v` with $`t \in [0, 1]` of a vector {lean}`v` of norm less than {lean}`η` have
+norm less than {lean}`η`. -/
 private theorem norm_smul_lt {η : ℝ} {v : E₁} (hv : ‖v‖ < η) (t : unitInterval) :
     ‖(t : ℝ) • v‖ < η := by
   rw [norm_smul, Real.norm_of_nonneg t.property.1]
   exact (mul_le_of_le_one_left (norm_nonneg v) t.property.2).trans_lt hv
 
 omit [FiniteDimensional ℝ E₁] in
-/-- If `g` and `ρ` are continuous on `s`, then `(t, x) ↦ g x + t ρ x` is continuous on
-`[0, 1] × s`. -/
+/-- If {lean}`g` and {lean}`ρ` are continuous on {lean}`s`, then $`(t, x) \mapsto g x + t \rho x` is
+continuous on $`[0, 1] \times s`. -/
 private theorem continuousOn_add_smul {X : Type*} [TopologicalSpace X] {g ρ : X → E₁}
     {s : Set X} (hg : ContinuousOn g s) (hρ : ContinuousOn ρ s) :
     ContinuousOn (fun p : unitInterval × X ↦ g p.2 + (p.1 : ℝ) • ρ p.2) (univ ×ˢ s) :=
@@ -255,9 +269,9 @@ private theorem continuousOn_add_smul {X : Type*} [TopologicalSpace X] {g ρ : X
       (hρ.comp continuousOn_snd mapsTo_snd_prod))
 
 omit [FiniteDimensional ℝ E₁] [NormedSpace ℝ E₂] [FiniteDimensional ℝ E₂] in
-/-- For a compact set `C` as in `exists_pos_forall_norm_lt` and a continuous `ρ` smaller on `C`
-than the `η` chosen there, the homotopy `(t, w) ↦ φ (ψ w + t ρ w)` is continuous on
-`[0, 1] × C`. -/
+/-- For a compact set {name}`C` as in {name}`exists_pos_forall_norm_lt` and a continuous {lean}`ρ`
+smaller on {name}`C` than the {lean}`η` chosen there, the homotopy
+$`(t, w) \mapsto \varphi(\psi(w) + t \rho(w))` is continuous on $`[0, 1] \times C`. -/
 private theorem continuousOn_comp_add_smul (hφ : ContinuousOn φ U) (hψ : ContinuousOn ψ V)
     {C : Set E₂} (hCV : ∀ w ∈ C, w ∈ V ∧ ψ w ∈ U) {η : ℝ}
     (hηC : ∀ w ∈ C, ∀ u : E₁, ‖u‖ < η → ψ w + u ∈ U ∧ (φ (ψ w + u) = w → w ∈ interior C))
@@ -267,9 +281,10 @@ private theorem continuousOn_comp_add_smul (hφ : ContinuousOn φ U) (hψ : Cont
     fun p hp ↦ (hηC p.2 hp.2 _ (norm_smul_lt (hρη p.2 hp.2) p.1)).1
 
 omit [FiniteDimensional ℝ E₁] [NormedSpace ℝ E₂] [FiniteDimensional ℝ E₂] in
-/-- The fixed points of the homotopy `φ ∘ (ψ + t ρ)`, `t ∈ [0, 1]`, over a compact set `C` as in
-`exists_pos_forall_norm_lt`, for a continuous `ρ` smaller on `C` than the `η` chosen there: they
-form a compact set, and they lie over the interior of `C`. -/
+/-- The fixed points of the homotopy $`\varphi \circ (\psi + t \rho)`, $`t \in [0, 1]`, over a
+compact set {name}`C` as in {name}`exists_pos_forall_norm_lt`, for a continuous {lean}`ρ` smaller on
+{name}`C` than the {lean}`η` chosen there: they form a compact set, and they lie over the interior
+of {name}`C`. -/
 private theorem isCompact_setOf_comp_add_smul_eq {C : Set E₂} (hφ : ContinuousOn φ U)
     (hψ : ContinuousOn ψ V) (hC : IsCompact C) (hCV : ∀ w ∈ C, w ∈ V ∧ ψ w ∈ U) {η : ℝ}
     (hηC : ∀ w ∈ C, ∀ u : E₁, ‖u‖ < η → ψ w + u ∈ U ∧ (φ (ψ w + u) = w → w ∈ interior C))
@@ -289,10 +304,11 @@ private theorem isCompact_setOf_comp_add_smul_eq {C : Set E₂} (hφ : Continuou
   exact (isCompact_univ.prod hC).of_isClosed_subset hclosed inter_subset_left
 
 omit [FiniteDimensional ℝ E₁] in
-/-- The homotopy `φ ∘ (ψ + t ρ)`, `t ∈ [0, 1]`, on the interior `W₂` of a compact set `C` as in
-`exists_pos_forall_norm_lt`, for a continuous `ρ` smaller on `C` than the `η` chosen there:
-`φ ∘ ψ` and `φ ∘ (ψ + ρ)` have the same fixed-point index on `W₂`, and the fixed set of
-`φ ∘ (ψ + ρ)` is compact. -/
+/-- The homotopy $`\varphi \circ (\psi + t \rho)`, $`t \in [0, 1]`, on the interior {lean}`W₂` of a
+compact set {name}`C` as in {name}`exists_pos_forall_norm_lt`, for a continuous {lean}`ρ` smaller on
+{name}`C` than the {lean}`η` chosen there: $`\varphi \circ \psi` and $`\varphi \circ (\psi + \rho)`
+have the same fixed-point index on {lean}`W₂`, and the fixed set of $`\varphi \circ (\psi + \rho)`
+is compact. -/
 private theorem exists_fixedPointIndex_eq_comp_add (hφ : ContinuousOn φ U)
     (hψ : ContinuousOn ψ V) {C : Set E₂} (hC : IsCompact C) (hCV : ∀ w ∈ C, w ∈ V ∧ ψ w ∈ U)
     {η : ℝ}
@@ -324,11 +340,12 @@ private theorem exists_fixedPointIndex_eq_comp_add (hφ : ContinuousOn φ U)
   exact ⟨lv, hlv, fixedPointIndex_eq_of_homotopy H hH, H.isCompact_setOf_apply_one_eq hH⟩
 
 omit [NormedSpace ℝ E₂] [FiniteDimensional ℝ E₂] in
-/-- The homotopy `ψ ∘ φ + t ρ ∘ φ`, `t ∈ [0, 1]`, on `W₁ = U ∩ φ⁻¹(W₂)`, where `W₂` is the
-interior of a compact set `C` as in `exists_pos_forall_norm_lt`, for a continuous `ρ` smaller on
-`C` than the `η` chosen there: `ψ ∘ φ` and `(ψ + ρ) ∘ φ` have the same fixed-point index on `W₁`,
-and the fixed set of `(ψ + ρ) ∘ φ` is compact. Its fixed points are the images under `ψ + t ρ` of
-those of `φ ∘ (ψ + t ρ)`. -/
+/-- The homotopy $`\psi \circ \varphi + t \rho \circ \varphi`, $`t \in [0, 1]`, on
+$`W_1 = U \cap \varphi^{-1}(W_2)`, where {lean}`W₂` is the interior of a compact set {name}`C` as in
+{name}`exists_pos_forall_norm_lt`, for a continuous {lean}`ρ` smaller on {name}`C` than the
+{lean}`η` chosen there: $`\psi \circ \varphi` and $`(\psi + \rho) \circ \varphi` have the same
+fixed-point index on {lean}`W₁`, and the fixed set of $`(\psi + \rho) \circ \varphi` is compact. Its
+fixed points are the images under $`\psi + t \rho` of those of $`\varphi \circ (\psi + t \rho)`. -/
 private theorem exists_fixedPointIndex_eq_add_comp (hφ : ContinuousOn φ U)
     (hψ : ContinuousOn ψ V) {C : Set E₂} (hC : IsCompact C) (hCV : ∀ w ∈ C, w ∈ V ∧ ψ w ∈ U)
     {η : ℝ}
@@ -379,11 +396,12 @@ private theorem exists_fixedPointIndex_eq_add_comp (hφ : ContinuousOn φ U)
       rw [hHp, ← hz, hp]
   exact ⟨kv, hkv, fixedPointIndex_eq_of_homotopy H hH, H.isCompact_setOf_apply_one_eq hH⟩
 
-/-- **Perturbing `ψ`.** Let `C ⊆ V ∩ ψ⁻¹(U)` be a compact set containing the fixed points of
-`φ ∘ ψ` in its interior `W₂`, and `η` a size of perturbations as in `exists_pos_forall_norm_lt`.
-For a continuous `ρ` smaller than `η` on `C`, the composites `(ψ + ρ) ∘ φ`, on
-`W₁ = U ∩ φ⁻¹(W₂)`, and `φ ∘ (ψ + ρ)`, on `W₂`, have compact fixed sets and the fixed-point
-indices of `ψ ∘ φ` and of `φ ∘ ψ`. -/
+/-- *Perturbing {lean}`ψ`.* Let $`C \subseteq V \cap \psi^{-1}(U)` be a compact set containing the
+fixed points of $`\varphi \circ \psi` in its interior {lean}`W₂`, and {lean}`η` a size of
+perturbations as in {name}`exists_pos_forall_norm_lt`. For a continuous {lean}`ρ` smaller than
+{lean}`η` on {name}`C`, the composites $`(\psi + \rho) \circ \varphi`, on
+$`W_1 = U \cap \varphi^{-1}(W_2)`, and $`\varphi \circ (\psi + \rho)`, on {lean}`W₂`, have compact
+fixed sets and the fixed-point indices of $`\psi \circ \varphi` and of $`\varphi \circ \psi`. -/
 private theorem exists_fixedPointIndex_eq_fixedPointIndex_add (hφ : ContinuousOn φ U)
     (hψ : ContinuousOn ψ V) (hU' : (U' : Set E₁) = (U : Set E₁) ∩ φ ⁻¹' V)
     (hV' : (V' : Set E₂) = (V : Set E₂) ∩ ψ ⁻¹' U) (k : C(U', E₁))
@@ -420,9 +438,10 @@ private theorem exists_fixedPointIndex_eq_fixedPointIndex_add (hφ : ContinuousO
   rw [← k.fixedPointIndex_comp_inclusion hW₁U' hkW, ← l.fixedPointIndex_comp_inclusion hW₂V' hlW]
   exact ⟨kv, lv, hkv, hlv, hkeq, hleq, hKv, hLv⟩
 
-/-- A compact neighbourhood `C ⊆ V ∩ ψ⁻¹(U)` of the compact fixed set of `φ ∘ ψ`, a size `η`
-of perturbations of `ψ` as in `exists_pos_forall_norm_lt` for it, and the open sets
-`W₂ = interior C` and `W₁ = U ∩ φ⁻¹(W₂)` on which the perturbed composites are considered. -/
+/-- A compact neighbourhood $`C \subseteq V \cap \psi^{-1}(U)` of the compact fixed set of
+$`\varphi \circ \psi`, a size $`\eta` of perturbations of {lean}`ψ` as in
+{name}`exists_pos_forall_norm_lt` for it, and the open sets $`W_2 = \operatorname{interior}(C)` and
+$`W_1 = U \cap \varphi^{-1}(W_2)` on which the perturbed composites are considered. -/
 private theorem exists_isCompact_pos_forall_norm_lt (hφ : ContinuousOn φ U)
     (hψ : ContinuousOn ψ V) (hV' : (V' : Set E₂) = (V : Set E₂) ∩ ψ ⁻¹' U) (l : C(V', E₂))
     (hl : ∀ w : V', l w = φ (ψ w)) (hK : IsCompact {w | l w = w}) :
@@ -438,10 +457,10 @@ private theorem exists_isCompact_pos_forall_norm_lt (hφ : ContinuousOn φ U)
     (fun w hw h ↦ hKC ⟨⟨w, hCV' hw⟩, (hl _).trans h, rfl⟩), W₂,
     ⟨_, hφ.isOpen_inter_preimage U.isOpen W₂.isOpen⟩, Opens.coe_mk, Opens.coe_mk⟩
 
-/-- Commutativity of the fixed-point index for differentiable maps, given a compact
-neighbourhood `C ⊆ V ∩ ψ⁻¹(U)` of the fixed points of `φ ∘ ψ` and a size `η` of perturbations of
-`ψ` as in `exists_pos_forall_norm_lt`: a translate `ψ + v` by a small regular value `v` has
-nondegenerate fixed points. -/
+/-- Commutativity of the fixed-point index for differentiable maps, given a compact neighbourhood
+$`C \subseteq V \cap \psi^{-1}(U)` of the fixed points of $`\varphi \circ \psi` and a size $`\eta`
+of perturbations of {lean}`ψ` as in {name}`exists_pos_forall_norm_lt`: a translate $`\psi + v` by a
+small regular value $`v` has nondegenerate fixed points. -/
 private theorem fixedPointIndex_comp_comm_of_differentiableOn (hφ : DifferentiableOn ℝ φ U)
     (hψ : DifferentiableOn ℝ ψ V) (hU' : (U' : Set E₁) = (U : Set E₁) ∩ φ ⁻¹' V)
     (hV' : (V' : Set E₂) = (V : Set E₂) ∩ ψ ⁻¹' U) (k : C(U', E₁))
@@ -471,10 +490,12 @@ private theorem fixedPointIndex_comp_comm_of_differentiableOn (hφ : Differentia
 
 /-! ### Continuous maps -/
 
-/-- **Smoothing `ψ`.** If `φ ∘ ψ` has a compact fixed set on `V' = V ∩ ψ⁻¹(U)`, there are an
-everywhere differentiable `ψ'`, an open set `W₂` with `ψ'(W₂) ⊆ U`, and `W₁ = U ∩ φ⁻¹(W₂)`, such
-that `ψ' ∘ φ` on `W₁` and `φ ∘ ψ'` on `W₂` have the fixed-point indices of `ψ ∘ φ` and of `φ ∘ ψ`,
-and `φ ∘ ψ'` has a compact fixed set on `W₂`. -/
+/-- *Smoothing {lean}`ψ`.* If $`\varphi \circ \psi` has a compact fixed set on
+$`V' = V \cap \psi^{-1}(U)`, there are an everywhere differentiable $`\psi'`, an open set $`W_2`
+with $`\psi'(W_2) \subseteq U`, and $`W_1 = U \cap \varphi^{-1}(W_2)`, such that
+$`\psi' \circ \varphi` on $`W_1` and $`\varphi \circ \psi'` on $`W_2` have the fixed-point indices
+of $`\psi \circ \varphi` and of $`\varphi \circ \psi`, and $`\varphi \circ \psi'` has a compact
+fixed set on $`W_2`. -/
 private theorem exists_differentiable_fixedPointIndex_eq (hφ : ContinuousOn φ U)
     (hψ : ContinuousOn ψ V) (hU' : (U' : Set E₁) = (U : Set E₁) ∩ φ ⁻¹' V)
     (hV' : (V' : Set E₂) = (V : Set E₂) ∩ ψ ⁻¹' U) (k : C(U', E₁))
@@ -509,11 +530,12 @@ private theorem exists_differentiable_fixedPointIndex_eq (hφ : ContinuousOn φ 
   rw [mem_preimage, ← hψρ]
   exact (hηC w hwC _ (hρη w hwC)).1
 
-/-- **Commutativity of the fixed-point index.** Let `φ : E₁ → E₂` and `ψ : E₂ → E₁` be
-continuous on open sets `U ⊆ E₁` and `V ⊆ E₂`. The composite `ψ ∘ φ` restricts to a map
-`k : U' → E₁` on `U' = U ∩ φ⁻¹(V)` and `φ ∘ ψ` to a map `l : V' → E₂` on `V' = V ∩ ψ⁻¹(U)`
-(neither need map its domain into itself), and they have the same fixed-point index:
-`i(ψ ∘ φ) = i(φ ∘ ψ)`. -/
+/-- *Commutativity of the fixed-point index.* Let $`\varphi : E_1 \to E_2` and $`\psi : E_2 \to E_1`
+be continuous on open sets $`U \subseteq E_1` and $`V \subseteq E_2`. The composite
+$`\psi \circ \varphi` restricts to a map $`k : U' \to E_1` on $`U' = U \cap \varphi^{-1}(V)` and
+$`\varphi \circ \psi` to a map $`l : V' \to E_2` on $`V' = V \cap \psi^{-1}(U)` (neither need map
+its domain into itself), and they have the same fixed-point index:
+$`i(\psi \circ \varphi) = i(\varphi \circ \psi)`. -/
 theorem fixedPointIndex_comp_comm (hφ : ContinuousOn φ U) (hψ : ContinuousOn ψ V)
     (hU' : (U' : Set E₁) = (U : Set E₁) ∩ φ ⁻¹' V)
     (hV' : (V' : Set E₂) = (V : Set E₂) ∩ ψ ⁻¹' U) (k : C(U', E₁))
@@ -539,12 +561,14 @@ theorem fixedPointIndex_comp_comm (hφ : ContinuousOn φ U) (hψ : ContinuousOn 
     hW₁' hW₂' k'' hk'' l'' hl''
     (isCompact_setOf_apply_eq hφ'.continuous.continuousOn hW₁' hW₂' hk'' hl'' hK'')
 
-/-- **The fixed-point index is invariant under topological changes of coordinates.** Let `e` be a
-homeomorphism from an open set `e.source ⊆ E₁` onto an open set `e.target ⊆ E₂`, and `f : U → E₁`
-a continuous map of an open set `U ⊆ E₁`, the restriction of `F : E₁ → E₁`, all of whose fixed
-points lie in `e.source`. The conjugate `e ∘ F ∘ e⁻¹` is defined on the open set
-`V = e.target ∩ e⁻¹(U ∩ F⁻¹(e.source))`, and its restriction `g` to `V` has the fixed-point index
-of `f`. Neither `e` nor `f` needs to be differentiable, and `e` need not preserve orientation. -/
+/-- *The fixed-point index is invariant under topological changes of coordinates.* Let {lean}`e` be
+a homeomorphism from an open set {lean}`e.source` of {lean}`E₁` onto an open set {lean}`e.target` of
+{lean}`E₂`, and $`f : U \to E_1` a continuous map of an open set $`U \subseteq E_1`, the restriction
+of $`F : E_1 \to E_1`, all of whose fixed points lie in {lean}`e.source`. The conjugate
+$`e \circ F \circ e^{-1}` is defined on the open set $`V =` {lean}`e.target`
+$`\cap e^{-1}(U \cap F^{-1}(S))` with $`S` = {lean}`e.source`, and its restriction {lean}`g` to
+{lean}`V` has the fixed-point index of {lean}`f`. Neither {lean}`e` nor {lean}`f` needs to be
+differentiable, and {lean}`e` need not preserve orientation. -/
 theorem fixedPointIndex_eq_of_openPartialHomeomorph {f : C(U, E₁)} {F : E₁ → E₁}
     (hf : ∀ z : U, f z = F z) {e : OpenPartialHomeomorph E₁ E₂}
     (hfix : ∀ z : U, f z = z → (z : E₁) ∈ e.source)
@@ -570,9 +594,9 @@ theorem fixedPointIndex_eq_of_openPartialHomeomorph {f : C(U, E₁)} {F : E₁ �
 /-! ### The local index under topological changes of coordinates -/
 
 omit [NormedSpace ℝ E₁] [FiniteDimensional ℝ E₁] [NormedSpace ℝ E₂] [FiniteDimensional ℝ E₂] in
-/-- **The fixed points of a conjugate.** If `F` maps a set `W ⊆ e.source` into `e.source` and its
-only fixed point in `W` is `x`, then the only fixed point of the conjugate `e ∘ F ∘ e⁻¹` on an open
-set `V' ⊆ e(W)` is `e x`. -/
+/-- *The fixed points of a conjugate.* If {lean}`F` maps a set {lean}`W ⊆ e.source` into
+{lean}`e.source` and its only fixed point in {lean}`W` is {lean}`x`, then the only fixed point of
+the conjugate $`e \circ F \circ e^{-1}` on an open set $`V' \subseteq e(W)` is {lean}`e x`. -/
 private theorem setOf_apply_eq_eq_singleton_of_openPartialHomeomorph
     {e : OpenPartialHomeomorph E₁ E₂} {W : Set E₁} {F : E₁ → E₁} {x : E₁}
     (hW : ∀ y ∈ W, y ∈ e.source ∧ F y ∈ e.source ∧ (F y = y → y = x)) (hxW : x ∈ W)
@@ -589,10 +613,11 @@ private theorem setOf_apply_eq_eq_singleton_of_openPartialHomeomorph
   · rintro rfl
     rw [mem_ofPred_eq, hg, e.left_inv (hW x hxW).1, hFx]
 
-/-- **The local index under a topological change of coordinates, at an isolated fixed point.**
-Suppose that, near the fixed point `x` of `f`, the points `y` lie in `U` and in `e.source`, `e y`
-lies in `V`, `f y` lies in `e.source`, `e` conjugates `f` to `g`, and `x` is the only fixed point
-of `f`. Then `g` has the local index of `f` at `e x`. -/
+/-- *The local index under a topological change of coordinates, at an isolated fixed point.* Suppose
+that, near the fixed point {lean}`x` of {lean}`f`, the points $`y` lie in {lean}`U` and in
+{lean}`e.source`, $`e(y)` lies in {lean}`V`, $`f(y)` lies in {lean}`e.source`, {lean}`e` conjugates
+{lean}`f` to {lean}`g`, and {lean}`x` is the only fixed point of {lean}`f`. Then {lean}`g` has the
+local index of {lean}`f` at {lean}`e x`. -/
 private theorem localFixedPointIndex_eq_of_openPartialHomeomorph_of_eventually {f : C(U, E₁)}
     {g : C(V, E₂)} {x : U} (hx : f x = x) {e : OpenPartialHomeomorph E₁ E₂} (hxV : e x ∈ V)
     (h : ∀ᶠ y in 𝓝 (x : E₁), ∃ hyU : y ∈ U, y ∈ e.source ∧ f ⟨y, hyU⟩ ∈ e.source ∧
@@ -643,12 +668,13 @@ private theorem localFixedPointIndex_eq_of_openPartialHomeomorph_of_eventually {
     simp only [Opens.coe_mk, mem_inter_iff, mem_preimage, SetLike.mem_coe, V₂]
     exact ⟨fun hw ↦ ⟨hw.1, hw.2, (hWF _ hw.2).2.1⟩, fun hw ↦ ⟨hw.1, hw.2.1⟩⟩
 
-/-- **The local fixed-point index is invariant under topological changes of coordinates.** Let
-`f : U → E₁` and `g : V → E₂` be continuous maps of open sets and `x` a fixed point of `f`. If a
-homeomorphism `e` from an open set `e.source ∋ x` of `E₁` onto an open set of `E₂` conjugates `f`
-to `g` near `x`, that is `g (e z) = e (f z)` for `z` near `x`, then the local fixed-point index of
-`g` at `e x` is that of `f` at `x`. Neither `e` nor `f` needs to be differentiable, and `e` need
-not preserve orientation. -/
+/-- *The local fixed-point index is invariant under topological changes of coordinates.* Let
+$`f : U \to E_1` and $`g : V \to E_2` be continuous maps of open sets and {lean}`x` a fixed point of
+{lean}`f`. If a homeomorphism {lean}`e` from an open set {lean}`e.source` containing {lean}`x` of
+{lean}`E₁` onto an open set of {lean}`E₂` conjugates {lean}`f` to {lean}`g` near {lean}`x`, that is
+$`g(e(z)) = e(f(z))` for $`z` near {lean}`x`, then the local fixed-point index of {lean}`g` at
+{lean}`e x` is that of {lean}`f` at {lean}`x`. Neither {lean}`e` nor {lean}`f` needs to be
+differentiable, and {lean}`e` need not preserve orientation. -/
 theorem localFixedPointIndex_eq_of_openPartialHomeomorph {f : C(U, E₁)} {g : C(V, E₂)} {x : U}
     (hx : f x = x) {e : OpenPartialHomeomorph E₁ E₂} (hxe : (x : E₁) ∈ e.source) (hxV : e x ∈ V)
     (hconj : ∀ᶠ z : U in 𝓝 x, ∀ hz : e z ∈ V, g ⟨e z, hz⟩ = e (f z)) :
@@ -693,10 +719,11 @@ theorem localFixedPointIndex_eq_of_openPartialHomeomorph {f : C(U, E₁)} {g : C
     f.localFixedPointIndex_of_frequently_eq (hf.mono fun _ h ↦ not_not.1 h)]
 
 
-/-- **The local fixed-point index is invariant under smooth changes of coordinates.** If a map
-`h : E₁ → E₂` with invertible strict derivative at a fixed point `x` of `f` conjugates `f` to `g`
-near `x`, that is `g (h z) = h (f z)` for `z` near `x`, then the local fixed-point index of `g` at
-`h x` is that of `f` at `x`. This holds whether or not `h` preserves orientation. -/
+/-- *The local fixed-point index is invariant under smooth changes of coordinates.* If a map
+$`h : E_1 \to E_2` with invertible strict derivative at a fixed point {lean}`x` of {lean}`f`
+conjugates {lean}`f` to {lean}`g` near {lean}`x`, that is $`g(h(z)) = h(f(z))` for $`z` near
+{lean}`x`, then the local fixed-point index of {lean}`g` at {lean}`h x` is that of {lean}`f` at
+{lean}`x`. This holds whether or not {lean}`h` preserves orientation. -/
 theorem localFixedPointIndex_eq_of_hasStrictFDerivAt {f : C(U, E₁)} {g : C(V, E₂)} {x : U}
     (hx : f x = x) {h : E₁ → E₂} {A : E₁ ≃L[ℝ] E₂} (hh : HasStrictFDerivAt h (A : E₁ →L[ℝ] E₂) x)
     (hxV : h x ∈ V) (hconj : ∀ᶠ z : U in 𝓝 x, ∀ hz : h z ∈ V, g ⟨h z, hz⟩ = h (f z)) :

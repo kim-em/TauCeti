@@ -22,59 +22,65 @@ import TauCeti.AlgebraicTopology.Singular.LocalHomology.MayerVietoris
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.TopHomology
 import TauCeti.Geometry.Manifold.ModelTransport.Finrank
 import TauCeti.Topology.Compactness.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vanishing of top singular homology on noncompact manifolds
 
-Let `M` be a Hausdorff space modelled on a real normed space `E` of finite dimension `n`, that is,
-a topological `n`-manifold without boundary, and let `N` be a module over a ring `Λ`. Combining
-compact supports (Hatcher, Proposition 3.33) with local homology vanishing on compact sets
+Let $`M` be a Hausdorff space modelled on a real normed space $`E` of finite dimension $`n`, that
+is, a topological $`n`-manifold without boundary, and let $`N` be a module over a ring $`\Lambda`.
+Combining compact supports (Hatcher, Proposition 3.33) with local homology vanishing on compact sets
 (Hatcher, Lemma 3.27(b)), this file proves:
 
-* `Hₖ(M; N) = 0` for every `k > n`, with no compactness or connectedness assumption on `M`
-  (`TauCeti.isZero_singularHomology_of_lt`), extending
-  `TauCeti.isZero_singularHomology_of_compactSpace` by removing compactness;
-* Hatcher's Proposition 3.29: `Hₖ(M; N) = 0` for every `k ≥ n` whenever no connected component of
-  `M` is compact (`TauCeti.isZero_singularHomology_of_forall_not_isCompact_connectedComponent`),
-  and in particular when `M` is preconnected and noncompact
-  (`TauCeti.isZero_singularHomology_of_noncompactSpace`).
+* $`H_k(M; N) = 0` for every $`k > n`, with no compactness or connectedness assumption on $`M`
+  ({forward}`TauCeti.isZero_singularHomology_of_lt`), extending
+  {name}`TauCeti.isZero_singularHomology_of_compactSpace` by removing compactness;
+* Hatcher's Proposition 3.29: $`H_k(M; N) = 0` for every $`k \ge n` whenever no connected component
+  of $`M` is compact
+  ({forward}`TauCeti.isZero_singularHomology_of_forall_not_isCompact_connectedComponent`), and in
+  particular when $`M` is preconnected and noncompact
+  ({forward}`TauCeti.isZero_singularHomology_of_noncompactSpace`).
 
-Contrapositively, if `M` is preconnected and `Hₖ(M; N)` is nonzero (or nontrivial) in some degree
-`k ≥ n`, then `M` is compact (`TauCeti.compactSpace_of_not_isZero_singularHomology` and
-`TauCeti.compactSpace_of_nontrivial_singularHomology`). In
-`TauCeti.Geometry.Manifold.PoincareConjecture`, this forces compactness of any Hausdorff
-`n`-manifold without boundary homotopy equivalent to `Sⁿ`, since for `n ≥ 1` such a manifold is
-connected with nontrivial top integral homology `Hₙ(M; ℤ) ≅ ℤ`. Likewise every proper open
-subset of a preconnected `n`-manifold has vanishing homology in degrees `k ≥ n`
-(`TauCeti.isZero_singularHomology_of_isOpen_ne_univ`).
+Contrapositively, if $`M` is preconnected and $`H_k(M; N)` is nonzero (or nontrivial) in some degree
+$`k \ge n`, then $`M` is compact ({forward}`TauCeti.compactSpace_of_not_isZero_singularHomology` and
+{forward}`TauCeti.compactSpace_of_nontrivial_singularHomology`). In
+{module -checked}`TauCeti.Geometry.Manifold.PoincareConjecture`, this forces compactness of any
+Hausdorff $`n`-manifold without boundary homotopy equivalent to $`S^n`, since for $`n \ge 1` such a
+manifold is connected with nontrivial top integral homology $`H_n(M; \mathbb{Z}) \cong \mathbb{Z}`.
+Likewise every proper open subset of a preconnected $`n`-manifold has vanishing homology in degrees
+$`k \ge n` ({forward}`TauCeti.isZero_singularHomology_of_isOpen_ne_univ`).
 
 ## Main results
 
-* `TauCeti.eq_zero_of_forall_isCompact_singularHomologyπ_eq_zero`: in a weakly locally compact
-  Hausdorff space whose compact subsets have vanishing local homology in degree `k + 1`, a class in
-  `Hₖ(M; N)` vanishing in `Hₖ(M, M ∖ L; N)` for all compact `L` is zero.
-* `TauCeti.isZero_singularHomology_of_forall_isCompact_isZero_localHomology`: in a weakly locally
-  compact Hausdorff space whose local homology along compact sets vanishes above degree `n`,
-  `Hₖ(M; N) = 0` for `k > n`; this covers manifolds with boundary or corners.
-* `TauCeti.isZero_singularHomology_of_lt`: `Hₖ(M; N) = 0` for `k > n` on every Hausdorff
-  `n`-manifold without boundary.
-* `TauCeti.isZero_singularHomology_of_forall_not_isCompact_connectedComponent`: `Hₖ(M; N) = 0` for
-  `k ≥ n` when no connected component of `M` is compact.
-* `TauCeti.isZero_singularHomology_of_noncompactSpace`: Hatcher's Proposition 3.29, `Hₖ(M; N) = 0`
-  for `k ≥ n` on a preconnected noncompact Hausdorff `n`-manifold without boundary.
-* `TauCeti.compactSpace_of_not_isZero_singularHomology` and
-  `TauCeti.compactSpace_of_nontrivial_singularHomology`: nonvanishing or nontriviality of
-  `Hₖ(M; N)` for some `k ≥ n` on a preconnected Hausdorff `n`-manifold forces `CompactSpace M`.
-* `TauCeti.isZero_singularHomology_of_isOpen_ne_univ`: for preconnected `M` and proper open
-  `U ⊂ M`, `Hₖ(U; N) = 0` for `k ≥ n`.
-* `ModuleCat.finrank_singularHomology_eq_zero_of_lt`,
-  `ModuleCat.finrank_singularHomology_eq_zero_of_forall_not_isCompact_connectedComponent`, and
-  `ModuleCat.finrank_singularHomology_eq_zero_of_noncompactSpace`: the corresponding rank-vanishing
-  statements.
+* {forward}`TauCeti.eq_zero_of_forall_isCompact_singularHomologyπ_eq_zero`: in a weakly locally
+  compact Hausdorff space whose compact subsets have vanishing local homology in degree $`k + 1`, a
+  class in $`H_k(M; N)` vanishing in $`H_k(M, M \setminus L; N)` for all compact $`L` is zero.
+* {forward}`TauCeti.isZero_singularHomology_of_forall_isCompact_isZero_localHomology`: in a weakly
+  locally compact Hausdorff space whose local homology along compact sets vanishes above degree
+  $`n`, $`H_k(M; N) = 0` for $`k > n`; this covers manifolds with boundary or corners.
+* {forward}`TauCeti.isZero_singularHomology_of_lt`: $`H_k(M; N) = 0` for $`k > n` on every Hausdorff
+  $`n`-manifold without boundary.
+* {forward}`TauCeti.isZero_singularHomology_of_forall_not_isCompact_connectedComponent`:
+  $`H_k(M; N) = 0` for $`k \ge n` when no connected component of $`M` is compact.
+* {forward}`TauCeti.isZero_singularHomology_of_noncompactSpace`: Hatcher's Proposition 3.29,
+  $`H_k(M; N) = 0` for $`k \ge n` on a preconnected noncompact Hausdorff $`n`-manifold without
+  boundary.
+* {forward}`TauCeti.compactSpace_of_not_isZero_singularHomology` and
+  {forward}`TauCeti.compactSpace_of_nontrivial_singularHomology`: nonvanishing or nontriviality of
+  $`H_k(M; N)` for some $`k \ge n` on a preconnected Hausdorff $`n`-manifold forces
+  {name}`CompactSpace` $`M`.
+* {forward}`TauCeti.isZero_singularHomology_of_isOpen_ne_univ`: for preconnected $`M` and proper
+  open $`U \subset M`, $`H_k(U; N) = 0` for $`k \ge n`.
+* {forward}`ModuleCat.finrank_singularHomology_eq_zero_of_lt`,
+  {forward}`ModuleCat.finrank_singularHomology_eq_zero_of_forall_not_isCompact_connectedComponent`,
+  and {forward}`ModuleCat.finrank_singularHomology_eq_zero_of_noncompactSpace`: the corresponding
+  rank-vanishing statements.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3, Lemma 3.27(b) (p. 236), Proposition 3.29 (p. 239), and Proposition 3.33 (p. 244).
 -/
 
@@ -119,9 +125,10 @@ section TopologicalSpace
 
 variable {Λ : Type*} [Ring Λ] (N : ModuleCat.{w} Λ) {M : Type w} [TopologicalSpace M]
 
-/-- **Compact-exhaustion vanishing criterion.** In a weakly locally compact Hausdorff space `M`
-where `Hₖ₊₁(M, M ∖ D; N) = 0` for every compact `D ⊆ M`, a class `α ∈ Hₖ(M; N)` whose image in
-`Hₖ(M, M ∖ L; N)` vanishes for every compact `L ⊆ M` is zero. -/
+/-- *Compact-exhaustion vanishing criterion.* In a weakly locally compact Hausdorff space {lean}`M`
+where $`H_{k+1}(M, M \setminus D; N) = 0` for every compact $`D \subseteq M`, a class
+$`\alpha \in H_k(M; N)` whose image in $`H_k(M, M \setminus L; N)` vanishes for every compact
+$`L \subseteq M` is zero. -/
 theorem eq_zero_of_forall_isCompact_singularHomologyπ_eq_zero
     [T2Space M] [WeaklyLocallyCompactSpace M] {k : ℕ}
     (hhigh : ∀ D : Set M, IsCompact D → IsZero (localHomology N D (k + 1)))
@@ -148,9 +155,9 @@ theorem eq_zero_of_forall_isCompact_singularHomologyπ_eq_zero
   rw [← hαK, ← ConcreteCategory.comp_apply, ← SSet.homologyMap_comp, ← toSSet.map_comp,
     TopCat.ofHom_inclusion_comp_ofHom_subtypeVal]
 
-/-- **Homology vanishes above the local dimension** (Hatcher, Lemma 3.27(b) and
-Proposition 3.33). In a weakly locally compact Hausdorff space `M` whose local homology along
-compact sets vanishes above degree `n`, the singular homology `Hₖ(M; N)` vanishes for `k > n`. -/
+/-- *Homology vanishes above the local dimension* (Hatcher, Lemma 3.27(b) and Proposition 3.33). In
+a weakly locally compact Hausdorff space {lean}`M` whose local homology along compact sets vanishes
+above degree {lean}`n`, the singular homology $`H_k(M; N)` vanishes for $`k > n`. -/
 theorem isZero_singularHomology_of_forall_isCompact_isZero_localHomology
     [T2Space M] [WeaklyLocallyCompactSpace M] {n : ℕ}
     (h : ∀ K : Set M, IsCompact K → ∀ k, n < k → IsZero (localHomology N K k)) {k : ℕ}
@@ -168,8 +175,8 @@ variable {Λ : Type w} [Ring Λ] (N : ModuleCat.{w} Λ) {n : ℕ}
   {M E : Type w} [TopologicalSpace M] [T2Space M]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M]
 
-/-- A class in `Hₖ(M; N)` supported on an open subset `U` of a compact set `K ⊆ M` vanishes once
-its image in `Hₖ(M, M ∖ K; N)` vanishes, provided `k ≥ n`. -/
+/-- A class in $`H_k(M; N)` supported on an open subset {lean}`U` of a compact set $`K \subseteq M`
+vanishes once its image in $`H_k(M, M \setminus K; N)` vanishes, provided $`k \ge n`. -/
 private lemma homologyMap_toSSet_subtypeVal_eq_zero_of_singularHomologyπ_compl_eq_zero
     (hn : finrank ℝ E = n) {k : ℕ} (hk : n ≤ k) {U K : Set M} (hU : IsOpen U) (hK : IsCompact K)
     (hUK : U ⊆ K) (u : ((toSSet.obj (of ↥U)).homology N k : ModuleCat.{w} Λ))
@@ -210,8 +217,8 @@ private lemma homologyMap_toSSet_subtypeVal_eq_zero_of_singularHomologyπ_compl_
     hU hK.isClosed.isOpen_compl (disjoint_compl_right.mono_left hUK) u v huv).1
   rw [hz_def, hu0, map_zero]
 
-/-- If a class in `Hₙ(M; N)` comes from `U ⊆ K` with `K` compact and no connected component of `M`
-is compact, then its image in `Hₙ(M, M ∖ K; N)` vanishes. -/
+/-- If a class in $`H_n(M; N)` comes from $`U \subseteq K` with {lean}`K` compact and no connected
+component of {lean}`M` is compact, then its image in $`H_n(M, M \setminus K; N)` vanishes. -/
 private lemma singularHomologyπ_compl_eq_zero_of_forall_not_isCompact_connectedComponent
     (hn : finrank ℝ E = n) (hnc : ∀ x : M, ¬ IsCompact (connectedComponent x))
     {U K : Set M} (hK : IsCompact K) (hUK : U ⊆ K)
@@ -255,8 +262,10 @@ private lemma singularHomologyπ_compl_eq_zero_of_forall_not_isCompact_connected
   exact (singularHomologyπ_localHomologyRestriction_apply N (singleton_subset_iff.2 hx) n z).trans
     ((hcone_app x).symm.trans hγx)
 
-/-- Common compact-support reduction for `Hₖ(M; N) = 0` in degrees `k ≥ n`: once every class
-supported on `U ⊆ K` with `K` compact vanishes in `Hₖ(M, M ∖ K; N)`, `Hₖ(M; N)` vanishes. -/
+/-- Common compact-support reduction for $`H_k(M; N) = 0` in degrees $`k \ge n`: once every class
+supported on $`U \subseteq K` with $`K` compact vanishes in $`H_k(M, M \setminus K; N)`,
+$`H_k(M; N)` vanishes.
+-/
 private lemma isZero_singularHomology_of_forall_singularHomologyπ_compl_eq_zero
     (hn : finrank ℝ E = n) {k : ℕ} (hk : n ≤ k)
     (hπ : ∀ ⦃U K : Set M⦄, IsOpen U → IsCompact K → U ⊆ K →
@@ -297,9 +306,9 @@ variable {Λ : Type*} [Ring Λ] (N : ModuleCat.{w} Λ) {n : ℕ}
   {M : Type w} [TopologicalSpace M] [T2Space M]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M]
 
-/-- **The singular homology of a manifold vanishes above the dimension** (Hatcher, Lemma 3.27(b)
-and Proposition 3.33). For any Hausdorff space `M` modelled on a real normed space of dimension
-`n`, `Hₖ(M; N) = 0` for `k > n`, without assuming compactness or connectedness. -/
+/-- *The singular homology of a manifold vanishes above the dimension* (Hatcher, Lemma 3.27(b) and
+Proposition 3.33). For any Hausdorff space {lean}`M` modelled on a real normed space of dimension
+{lean}`n`, $`H_k(M; N) = 0` for $`k > n`, without assuming compactness or connectedness. -/
 theorem isZero_singularHomology_of_lt (hn : finrank ℝ E = n) {k : ℕ} (hk : n < k) :
     IsZero (((singularHomologyFunctor (ModuleCat.{w} Λ) k).obj N).obj (of M)) := by
   let _ : ChartedSpace (ULift.{w} (Fin n) → ℝ) M :=
@@ -308,9 +317,10 @@ theorem isZero_singularHomology_of_lt (hn : finrank ℝ E = n) {k : ℕ} (hk : n
   exact ((ModuleCat.restrictScalars.{w} φ).isZero_singularHomologyFunctor_iff N k (of M)).1
     (isZero_singularHomology_of_lt_aux (E := ULift.{w} (Fin n) → ℝ) _ (by simp) hk)
 
-/-- **Singular homology from the dimension on vanishes when no connected component is compact**
-(Hatcher, Proposition 3.29). For a Hausdorff space `M` modelled on a real normed space of dimension
-`n`, if no connected component of `M` is compact, then `Hₖ(M; N) = 0` for all `k ≥ n`. -/
+/-- *Singular homology from the dimension on vanishes when no connected component is compact*
+(Hatcher, Proposition 3.29). For a Hausdorff space {lean}`M` modelled on a real normed space of
+dimension {lean}`n`, if no connected component of {lean}`M` is compact, then $`H_k(M; N) = 0` for
+all $`k \ge n`. -/
 theorem isZero_singularHomology_of_forall_not_isCompact_connectedComponent (hn : finrank ℝ E = n)
     (hnc : ∀ x : M, ¬ IsCompact (connectedComponent x)) {k : ℕ} (hk : n ≤ k) :
     IsZero (((singularHomologyFunctor (ModuleCat.{w} Λ) k).obj N).obj (of M)) := by
@@ -321,18 +331,18 @@ theorem isZero_singularHomology_of_forall_not_isCompact_connectedComponent (hn :
     (isZero_singularHomology_of_forall_not_isCompact_connectedComponent_aux
       (E := ULift.{w} (Fin n) → ℝ) _ (by simp) hnc hk)
 
-/-- **Top singular homology of a noncompact manifold vanishes** (Hatcher, Proposition 3.29).
-For a preconnected noncompact Hausdorff space `M` modelled on a real normed space of dimension
-`n`, `Hₖ(M; N) = 0` for every `k ≥ n`. -/
+/-- *Top singular homology of a noncompact manifold vanishes* (Hatcher, Proposition 3.29).
+For a preconnected noncompact Hausdorff space {lean}`M` modelled on a real normed space of dimension
+{lean}`n`, $`H_k(M; N) = 0` for every $`k \ge n`. -/
 theorem isZero_singularHomology_of_noncompactSpace [PreconnectedSpace M] [NoncompactSpace M]
     (hn : finrank ℝ E = n) {k : ℕ} (hk : n ≤ k) :
     IsZero (((singularHomologyFunctor (ModuleCat.{w} Λ) k).obj N).obj (of M)) :=
   isZero_singularHomology_of_forall_not_isCompact_connectedComponent N hn
     not_isCompact_connectedComponent hk
 
-/-- **Nonvanishing singular homology in degree at least the dimension forces compactness.** If `M`
-is a preconnected Hausdorff space modelled on a real normed space of dimension `n` and `Hₖ(M; N)`
-is nonzero for some `k ≥ n`, then `M` is compact. -/
+/-- *Nonvanishing singular homology in degree at least the dimension forces compactness.* If
+{lean}`M` is a preconnected Hausdorff space modelled on a real normed space of dimension {lean}`n`
+and $`H_k(M; N)` is nonzero for some $`k \ge n`, then {lean}`M` is compact. -/
 theorem compactSpace_of_not_isZero_singularHomology [PreconnectedSpace M] (hn : finrank ℝ E = n)
     {k : ℕ} (hk : n ≤ k)
     (h : ¬ IsZero (((singularHomologyFunctor (ModuleCat.{w} Λ) k).obj N).obj (of M))) :
@@ -341,9 +351,9 @@ theorem compactSpace_of_not_isZero_singularHomology [PreconnectedSpace M] (hn : 
   have := not_compactSpace_iff.1 hnc
   exact h (isZero_singularHomology_of_noncompactSpace N hn hk)
 
-/-- **Nontrivial singular homology in degree at least the dimension forces compactness.** If `M` is
-a preconnected Hausdorff space modelled on a real normed space of dimension `n` and `Hₖ(M; N)` is
-nontrivial for some `k ≥ n`, then `M` is compact. -/
+/-- *Nontrivial singular homology in degree at least the dimension forces compactness.* If {lean}`M`
+is a preconnected Hausdorff space modelled on a real normed space of dimension {lean}`n` and
+$`H_k(M; N)` is nontrivial for some $`k \ge n`, then {lean}`M` is compact. -/
 theorem compactSpace_of_nontrivial_singularHomology [PreconnectedSpace M] (hn : finrank ℝ E = n)
     {k : ℕ} (hk : n ≤ k)
     [h : Nontrivial (((singularHomologyFunctor (ModuleCat.{w} Λ) k).obj N).obj (of M))] :
@@ -351,10 +361,10 @@ theorem compactSpace_of_nontrivial_singularHomology [PreconnectedSpace M] (hn : 
   compactSpace_of_not_isZero_singularHomology N hn hk fun hz ↦
     @false_of_nontrivial_of_subsingleton _ h (ModuleCat.subsingleton_of_isZero hz)
 
-/-- **Homology of a proper open subset of a preconnected manifold vanishes from the dimension on.**
-Let `M` be a preconnected Hausdorff space modelled on a real normed space of dimension `n`, and let
-`U ⊆ M` be a proper open subset (`U ≠ univ`). Then `Hₖ(U; N) = 0` for every `k ≥ n`, even if `U` is
-disconnected. -/
+/-- *Homology of a proper open subset of a preconnected manifold vanishes from the dimension on.*
+Let {lean}`M` be a preconnected Hausdorff space modelled on a real normed space of dimension
+{lean}`n`, and let $`U \subseteq M` be a proper open subset ({lean}`U ≠ univ`). Then
+$`H_k(U; N) = 0` for every $`k \ge n`, even if {lean}`U` is disconnected. -/
 theorem isZero_singularHomology_of_isOpen_ne_univ [PreconnectedSpace M] (hn : finrank ℝ E = n)
     {U : Set M} (hUo : IsOpen U) (hU : U ≠ univ) {k : ℕ} (hk : n ≤ k) :
     IsZero (((singularHomologyFunctor (ModuleCat.{w} Λ) k).obj N).obj (of U)) := by
@@ -385,7 +395,7 @@ variable {Λ : Type*} [Ring Λ] [Nontrivial Λ] (N : ModuleCat.{w} Λ) {n : ℕ}
   {M : Type w} [TopologicalSpace M] [T2Space M]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M]
 
-/-- Above the dimension of a Hausdorff manifold `M`, `Hₖ(M; N)` has rank zero. -/
+/-- Above the dimension of a Hausdorff manifold {lean}`M`, $`H_k(M; N)` has rank zero. -/
 theorem finrank_singularHomology_eq_zero_of_lt (hn : Module.finrank ℝ E = n) {k : ℕ}
     (hk : n < k) :
     Module.finrank Λ (((singularHomologyFunctor (ModuleCat.{w} Λ) k).obj N).obj
@@ -393,8 +403,8 @@ theorem finrank_singularHomology_eq_zero_of_lt (hn : Module.finrank ℝ E = n) {
   have := (ModuleCat.isZero_iff_subsingleton).1 (isZero_singularHomology_of_lt (M := M) N hn hk)
   exact Module.finrank_zero_of_subsingleton
 
-/-- On a Hausdorff `n`-manifold `M` with no compact connected component, `Hₖ(M; N)` has rank zero
-for every `k ≥ n`. -/
+/-- On a Hausdorff {lean}`n`-manifold {lean}`M` with no compact connected component, $`H_k(M; N)`
+has rank zero for every $`k \ge n`. -/
 theorem finrank_singularHomology_eq_zero_of_forall_not_isCompact_connectedComponent
     (hn : Module.finrank ℝ E = n) (hnc : ∀ x : M, ¬ IsCompact (connectedComponent x)) {k : ℕ}
     (hk : n ≤ k) :
@@ -404,8 +414,8 @@ theorem finrank_singularHomology_eq_zero_of_forall_not_isCompact_connectedCompon
     (isZero_singularHomology_of_forall_not_isCompact_connectedComponent (M := M) N hn hnc hk)
   exact Module.finrank_zero_of_subsingleton
 
-/-- On a preconnected noncompact Hausdorff `n`-manifold `M`, `Hₖ(M; N)` has rank zero for every
-`k ≥ n`. -/
+/-- On a preconnected noncompact Hausdorff {lean}`n`-manifold {lean}`M`, $`H_k(M; N)` has rank zero
+for every $`k \ge n`. -/
 theorem finrank_singularHomology_eq_zero_of_noncompactSpace [PreconnectedSpace M]
     [NoncompactSpace M] (hn : Module.finrank ℝ E = n) {k : ℕ} (hk : n ≤ k) :
     Module.finrank Λ (((singularHomologyFunctor (ModuleCat.{w} Λ) k).obj N).obj

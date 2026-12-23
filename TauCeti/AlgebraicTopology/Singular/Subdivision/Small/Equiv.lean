@@ -8,42 +8,46 @@ module
 public import Mathlib.Algebra.Homology.QuasiIso
 public import TauCeti.AlgebraicTopology.SimplicialSet.Homology.DeformationRetract
 public import TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Chains
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chains subordinate to a cover are a deformation retract of all singular chains
 
-For an open cover `U` of a space `X`, the singular chains subordinate to `U` — those supported on
-simplices whose image lies in a single member of `U` — include into all singular chains by a chain
+For an open cover $`U` of a space $`X`, the singular chains subordinate to $`U` — those supported on
+simplices whose image lies in a single member of $`U` — include into all singular chains by a chain
 homotopy equivalence.  This is the small-chain theorem, the analytic heart of excision: it lets
 every singular chain be replaced, without changing its homology class, by one assembled from
 simplices small enough to be seen inside a single member of the cover.
 
-The construction is Hatcher's.  It is carried out in
-`TauCeti.AlgebraicTopology.SimplicialSet.Homology.DeformationRetract` for an arbitrary
+The construction is Hatcher's. It is carried out in
+{module}`TauCeti.AlgebraicTopology.SimplicialSet.Homology.DeformationRetract` for an arbitrary
 monomorphism of simplicial sets together with a subdivision-like chain endomorphism and a chain
-homotopy from the identity to it (`TauCeti.chainComplexMapHomotopyEquivOfSubdivision`).  Here it
-is applied to the singular chains of `X` and the chains subordinate to `U`, with `s` barycentric
-subdivision and `h` its prism operator.  The same operators restrict to every affinely stable
-subcomplex of the singular simplicial set, such as the smooth singular simplices of a manifold;
-that case is `TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Subcomplex`.
+homotopy from the identity to it ({name}`TauCeti.chainComplexMapHomotopyEquivOfSubdivision`). Here
+it is applied to the singular chains of $`X` and the chains subordinate to $`U`, with $`s`
+barycentric subdivision and $`h` its prism operator. The same operators restrict to every affinely
+stable subcomplex of the singular simplicial set, such as the smooth singular simplices of a
+manifold; that case is
+{module -checked}`TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Subcomplex`.
 
 The number of iterations depends on the simplex, so the resulting retraction is not natural in
 the space.  The inclusion itself is natural, hence so is the induced isomorphism
-`smallSingularHomologyIso` on homology.
+{forward (full := TauCeti.smallSingularHomologyIso)}`smallSingularHomologyIso` on homology.
 
 ## Main definitions and results
 
-* `TauCeti.comp_singularSubdivisionX_mem_chainRange`,
-  `TauCeti.comp_singularPrismX_mem_chainRange`: barycentric subdivision and its prism operator
-  preserve the chains of every affinely stable subcomplex.
-* `TauCeti.smallSingularChainHomotopyEquiv`: the small-chain inclusion is a chain homotopy
-  equivalence, and `TauCeti.smallSingularHomologyIso` the induced isomorphism on homology. Its
-  homotopy inverse is a strict retraction
-  (`TauCeti.chainComplexMap_comp_smallSingularChainHomotopyEquiv_inv`).
+* {forward}`TauCeti.comp_singularSubdivisionX_mem_chainRange`,
+  {forward}`TauCeti.comp_singularPrismX_mem_chainRange`: barycentric subdivision and its prism
+  operator preserve the chains of every affinely stable subcomplex.
+* {forward}`TauCeti.smallSingularChainHomotopyEquiv`: the small-chain inclusion is a chain homotopy
+  equivalence, and {forward}`TauCeti.smallSingularHomologyIso` the induced isomorphism on homology.
+  Its homotopy inverse is a strict retraction
+  ({forward}`TauCeti.chainComplexMap_comp_smallSingularChainHomotopyEquiv_inv`).
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.1, Proposition 2.21.
+* A. Hatcher, _Algebraic Topology_, Section 2.1, Proposition 2.21.
 -/
 
 public section
@@ -85,8 +89,8 @@ variable (hU : ∀ i, IsOpen (U i)) (hcov : ⋃ i, U i = Set.univ)
 
 include hU hcov
 
-/-- **Chains subordinate to an open cover are a deformation retract of all singular chains.**
-The inclusion of the chains subordinate to an open cover `U` into the singular chain complex is a
+/-- *Chains subordinate to an open cover are a deformation retract of all singular chains.* The
+inclusion of the chains subordinate to an open cover {lean}`U` into the singular chain complex is a
 chain homotopy equivalence, whose homotopy inverse is even a strict retraction. -/
 def smallSingularChainHomotopyEquiv :
     HomotopyEquiv ((X.smallSingularSubcomplex U : SSet).chainComplex R)

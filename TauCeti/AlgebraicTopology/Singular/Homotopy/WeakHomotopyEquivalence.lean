@@ -15,97 +15,100 @@ import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.HomotopyInvariance
 import TauCeti.AlgebraicTopology.Singular.Cubical.Compression.Retraction
 import TauCeti.AlgebraicTopology.Singular.Cubical.LocalCoefficients.Compression
 import TauCeti.AlgebraicTopology.Singular.Twisted.HomotopyInvariance.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak homotopy equivalences induce isomorphisms on singular homology
 
-A weak homotopy equivalence `f : X → Y` induces a quasi-isomorphism of normalized cubical singular
-chains, and isomorphisms `H_n(X; M) ≅ H_n(Y; M)` on singular homology with coefficients in any
-module `M` over any ring `R`, in particular in any abelian group (`R = ℤ`) (Hatcher, *Algebraic
-Topology*, Proposition 4.21). No CW structure on `X` or `Y` is needed. The carrier of `M` lies in
-the universe of `X` and `Y`, as in the local-coefficient statement below; `R` may lie in any
-universe.
+A weak homotopy equivalence $`f : X \to Y` induces a quasi-isomorphism of normalized cubical
+singular chains, and isomorphisms $`H_n(X; M) \cong H_n(Y; M)` on singular homology with
+coefficients in any module $`M` over any ring $`R`, in particular in any abelian group
+($`R = \mathbb{Z}`) (Hatcher, *Algebraic Topology*, Proposition 4.21). No CW structure on $`X` or
+$`Y` is needed. The carrier of $`M` lies in the universe of $`X` and $`Y`, as in the
+local-coefficient statement below; $`R` may lie in any universe.
 
-The proof of the cubical statement factors `f` through its mapping cylinder `M_f` as
+The proof of the cubical statement factors $`f` through its mapping cylinder $`M_f` as
 
-  `X ≃ₜ (bottom face of M_f) ↪ M_f → Y`.
+  $`X \simeq_{t} (\text{bottom face of } M_f) \hookrightarrow M_f \to Y`.
 
-* The first map is a homeomorphism (`TauCeti.MappingCylinder.inclHomeomorph`).
+* The first map is a homeomorphism ({name}`TauCeti.MappingCylinder.inclHomeomorph`).
 * The last map, the projection, is a homotopy equivalence
-  (`TauCeti.MappingCylinder.homotopyEquiv`), so it induces a chain homotopy equivalence of
+  ({name}`TauCeti.MappingCylinder.homotopyEquiv`), so it induces a chain homotopy equivalence of
   cubical chains.
-* For the inclusion of the bottom face, every point of `M_f` is joined by a path to the bottom
-  face, and the relative homotopy sets of the pair vanish because `f` is a weak homotopy
+* For the inclusion of the bottom face, every point of $`M_f` is joined by a path to the bottom
+  face, and the relative homotopy sets of the pair vanish because $`f` is a weak homotopy
   equivalence
-  (`ContinuousMap.IsWeakHomotopyEquivalence.subsingleton_relHomotopyGroup_mappingCylinder`). So
-  the singular cubes of `M_f` deform into the bottom face, and the inclusion induces a chain
+  ({name}`ContinuousMap.IsWeakHomotopyEquivalence.subsingleton_relHomotopyGroup_mappingCylinder`).
+  So the singular cubes of $`M_f` deform into the bottom face, and the inclusion induces a chain
   homotopy equivalence of cubical chains
-  (`TauCeti.isIso_singularHomologyMap_subtypeVal_of_relHomotopyGroup` and the cubical statement
-  behind it).
+  ({name}`TauCeti.isIso_singularHomologyMap_subtypeVal_of_relHomotopyGroup` and the cubical
+  statement behind it).
 
 The same factorization proves the statement with local coefficients, at the level of chains: for
-every local coefficient system `L` on `Y`, the map of singular chains from `X` with coefficients in
-`f⁎L` to `Y` with coefficients in `L` is a chain homotopy equivalence, so
-`H_n(X; f⁎L) ⟶ H_n(Y; L)` is an isomorphism. The bottom face of the mapping cylinder is handled by
-the compression of cubical chains with local coefficients, a chain homotopy equivalence
-(`TauCeti.SubspaceCubeDeformation.normalizedTwistedCubicalChainComplexHomotopyEquiv`), transported
-to simplicial chains through the chain homotopy equivalence
-`TauCeti.LocalCoefficientSystem.twistedCubicalSingularHomotopyEquiv`, which is natural in the
+every local coefficient system $`L` on $`Y`, the map of singular chains from $`X` with coefficients
+in $`f^* L` to $`Y` with coefficients in $`L` is a chain homotopy equivalence, so
+$`H_n(X; f^* L) \to H_n(Y; L)` is an isomorphism. The bottom face of the mapping cylinder is handled
+by the compression of cubical chains with local coefficients, a chain homotopy equivalence
+({name}`TauCeti.SubspaceCubeDeformation.normalizedTwistedCubicalChainComplexHomotopyEquiv`),
+transported to simplicial chains through the chain homotopy equivalence
+{name}`TauCeti.LocalCoefficientSystem.twistedCubicalSingularHomotopyEquiv`, which is natural in the
 space. The other two factors are homotopy equivalences, which induce chain homotopy equivalences of
 chains with local coefficients by homotopy invariance
-(`ContinuousMap.HomotopyEquiv.homotopyEquivalences_twistedChainComplexMap`). No projectivity of
-the fibres of `L` is needed.
+({name}`ContinuousMap.HomotopyEquiv.homotopyEquivalences_twistedChainComplexMap`). No projectivity
+of the fibres of $`L` is needed.
 
-Singular homology with coefficients in a module `M` is homology with local coefficients in the
-constant system at `M` (`TauCeti.LocalCoefficientSystem.twistedHomologyConstantIso`), compatibly
-with maps of spaces
-(`TauCeti.LocalCoefficientSystem.twistedHomologyConstantIso_hom_space_naturality`), so the
+Singular homology with coefficients in a module $`M` is homology with local coefficients in the
+constant system at $`M` ({name}`TauCeti.LocalCoefficientSystem.twistedHomologyConstantIso`),
+compatibly with maps of spaces
+({name}`TauCeti.LocalCoefficientSystem.twistedHomologyConstantIso_hom_space_naturality`), so the
 statement for singular homology is the case of a constant system.
 
-On simplicial singular chains with coefficients in any module, a weak homotopy equivalence
-induces a chain homotopy equivalence, the case of a constant coefficient system. The five lemma
-gives a quasi-isomorphism of relative chains for a map of pairs which is a weak homotopy
-equivalence on the ambient spaces and on the subspaces, both with constant and with local
-coefficients. With coefficients in a projective module, or local coefficients in a system with
-projective fibres, the relative chain modules are projective
-(`TopPair.projective_twistedChainComplex_X`), and a quasi-isomorphism of `ℕ`-graded complexes of
-projectives is a chain homotopy equivalence (Mathlib's `ChainComplex.quasiIso_iff_of_projective`).
-These chain homotopy equivalences are what the dual statements for singular cohomology are deduced
-from, in `TauCeti.AlgebraicTopology.Cohomology.WeakHomotopyEquivalence`.
+On simplicial singular chains with coefficients in any module, a weak homotopy equivalence induces a
+chain homotopy equivalence, the case of a constant coefficient system. The five lemma gives a
+quasi-isomorphism of relative chains for a map of pairs which is a weak homotopy equivalence on the
+ambient spaces and on the subspaces, both with constant and with local coefficients. With
+coefficients in a projective module, or local coefficients in a system with projective fibres, the
+relative chain modules are projective ({name}`TopPair.projective_twistedChainComplex_X`), and a
+quasi-isomorphism of $`\mathbb{N}`-graded complexes of projectives is a chain homotopy equivalence
+(Mathlib's {name}`ChainComplex.quasiIso_iff_of_projective`). These chain homotopy equivalences are
+what the dual statements for singular cohomology are deduced from, in
+{module -checked}`TauCeti.AlgebraicTopology.Cohomology.WeakHomotopyEquivalence`.
 
 ## Main results
 
-* `ContinuousMap.IsWeakHomotopyEquivalence.quasiIso_normalizedCubicalChainComplex_map`: a weak
-  homotopy equivalence induces a quasi-isomorphism of normalized cubical chains.
-* `ContinuousMap.IsWeakHomotopyEquivalence.homotopyEquivalences_twistedChainComplexMap`: a weak
-  homotopy equivalence induces a chain homotopy equivalence of singular chains with local
+* {forward}`ContinuousMap.IsWeakHomotopyEquivalence.quasiIso_normalizedCubicalChainComplex_map`: a
+  weak homotopy equivalence induces a quasi-isomorphism of normalized cubical chains.
+* {forward}`ContinuousMap.IsWeakHomotopyEquivalence.homotopyEquivalences_twistedChainComplexMap`: a
+  weak homotopy equivalence induces a chain homotopy equivalence of singular chains with local
   coefficients in any system.
-* `ContinuousMap.IsWeakHomotopyEquivalence.quasiIso_twistedChainComplexMap`,
-  `ContinuousMap.IsWeakHomotopyEquivalence.isIso_twistedHomologyMap`: hence a quasi-isomorphism,
-  and isomorphisms on homology with local coefficients.
-* `ContinuousMap.IsWeakHomotopyEquivalence.quasiIso_normalizedTwistedCubicalChainComplexMap`: the
-  cubical form with local coefficients.
-* `ContinuousMap.IsWeakHomotopyEquivalence.quasiIso_subsetTwistedChainComplexMap`: an inclusion of
-  subspaces which is a weak homotopy equivalence induces a quasi-isomorphism of twisted chains,
-  with the local system restricted to each subspace.
-* `ContinuousMap.IsWeakHomotopyEquivalence.isIso_singularHomologyMap`: a weak homotopy
+* {forward}`ContinuousMap.IsWeakHomotopyEquivalence.quasiIso_twistedChainComplexMap`,
+  {forward}`ContinuousMap.IsWeakHomotopyEquivalence.isIso_twistedHomologyMap`: hence a
+  quasi-isomorphism, and isomorphisms on homology with local coefficients.
+* {forward}`ContinuousMap.IsWeakHomotopyEquivalence.quasiIso_normalizedTwistedCubicalChainComplexMap`:
+  the cubical form with local coefficients.
+* {forward}`ContinuousMap.IsWeakHomotopyEquivalence.quasiIso_subsetTwistedChainComplexMap`: an
+  inclusion of subspaces which is a weak homotopy equivalence induces a quasi-isomorphism of twisted
+  chains, with the local system restricted to each subspace.
+* {forward}`ContinuousMap.IsWeakHomotopyEquivalence.isIso_singularHomologyMap`: a weak homotopy
   equivalence induces isomorphisms on singular homology with coefficients in any module.
-* `ContinuousMap.IsWeakHomotopyEquivalence.quasiIso_chainComplexMap`,
-  `ContinuousMap.IsWeakHomotopyEquivalence.homotopyEquivalences_chainComplexMap`: the induced map
-  of simplicial singular chains with coefficients in any module is a quasi-isomorphism and a chain
-  homotopy equivalence.
-* `TopPair.quasiIso_singularChainComplexMap_of_isWeakHomotopyEquivalence`,
-  `TopPair.isIso_singularHomologyMap_of_isWeakHomotopyEquivalence`,
-  `TopPair.homotopyEquivalences_singularChainComplexMap_of_isWeakHomotopyEquivalence`: the
+* {forward}`ContinuousMap.IsWeakHomotopyEquivalence.quasiIso_chainComplexMap`,
+  {forward}`ContinuousMap.IsWeakHomotopyEquivalence.homotopyEquivalences_chainComplexMap`: the
+  induced map of simplicial singular chains with coefficients in any module is a quasi-isomorphism
+  and a chain homotopy equivalence.
+* {forward}`TopPair.quasiIso_singularChainComplexMap_of_isWeakHomotopyEquivalence`,
+  {forward}`TopPair.isIso_singularHomologyMap_of_isWeakHomotopyEquivalence`,
+  {forward}`TopPair.homotopyEquivalences_singularChainComplexMap_of_isWeakHomotopyEquivalence`: the
   relative versions for maps of pairs, the last with projective coefficients.
-* `TopPair.quasiIso_twistedChainComplexMap_of_isWeakHomotopyEquivalence`,
-  `TopPair.isIso_twistedHomologyMap_of_isWeakHomotopyEquivalence`,
-  `TopPair.homotopyEquivalences_twistedChainComplexMap_of_isWeakHomotopyEquivalence`: the
+* {forward}`TopPair.quasiIso_twistedChainComplexMap_of_isWeakHomotopyEquivalence`,
+  {forward}`TopPair.isIso_twistedHomologyMap_of_isWeakHomotopyEquivalence`,
+  {forward}`TopPair.homotopyEquivalences_twistedChainComplexMap_of_isWeakHomotopyEquivalence`: the
   relative versions with local coefficients, the last in a system with projective fibres.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 4.1, Proposition 4.21, and Section 3.H for homology with local coefficients.
 -/
 
@@ -120,8 +123,8 @@ namespace ContinuousMap.IsWeakHomotopyEquivalence
 variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y] {f : C(X, Y)}
   (k : Type u) [Ring k]
 
-/-- **A weak homotopy equivalence induces a quasi-isomorphism of normalized cubical singular
-chains.** -/
+/-- *A weak homotopy equivalence induces a quasi-isomorphism of normalized cubical singular
+chains.* -/
 theorem quasiIso_normalizedCubicalChainComplex_map (hf : f.IsWeakHomotopyEquivalence) :
     QuasiIso ((normalizedCubicalChainComplex k).map (TopCat.ofHom f)) := by
   open MappingCylinder in
@@ -156,10 +159,10 @@ open LocalCoefficientSystem
 variable {X Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {f : C(X, Y)}
   {R : Type u} [Ring R]
 
-/-- **A weak homotopy equivalence induces a chain homotopy equivalence of singular chains with
-local coefficients**: for every local coefficient system `L` on `Y`, the map of singular chain
-complexes from `X` with coefficients in `f⁎L` to `Y` with coefficients in `L` is a chain homotopy
-equivalence. No projectivity is assumed of the fibres of `L`. -/
+/-- *A weak homotopy equivalence induces a chain homotopy equivalence of singular chains with local
+coefficients*: for every local coefficient system {lean}`L` on {lean}`Y`, the map of singular chain
+complexes from {lean}`X` with coefficients in $`f^* L` to {lean}`Y` with coefficients in {lean}`L`
+is a chain homotopy equivalence. No projectivity is assumed of the fibres of {lean}`L`. -/
 theorem homotopyEquivalences_twistedChainComplexMap (hf : f.IsWeakHomotopyEquivalence)
     (L : LocalCoefficientSystem.{u, v, v} R (TopCat.of Y)) :
     HomologicalComplex.homotopyEquivalences _ _ (twistedChainComplexMap (TopCat.ofHom f) L) := by
@@ -192,28 +195,30 @@ theorem homotopyEquivalences_twistedChainComplexMap (hf : f.IsWeakHomotopyEquiva
   exact W.comp_mem _ _ (hiso _) <| W.comp_mem _ _ (hiso _) <| W.comp_mem _ _ hψ <|
     W.comp_mem _ _ (hiso _) <| W.comp_mem _ _ hi hp
 
-/-- **A weak homotopy equivalence induces a quasi-isomorphism of singular chains with local
-coefficients**: for every local coefficient system `L` on `Y`, the map of singular chain complexes
-from `X` with coefficients in `f⁎L` to `Y` with coefficients in `L` is a quasi-isomorphism. -/
+/-- *A weak homotopy equivalence induces a quasi-isomorphism of singular chains with local
+coefficients*: for every local coefficient system {lean}`L` on {lean}`Y`, the map of singular chain
+complexes from {lean}`X` with coefficients in $`f^* L` to {lean}`Y` with coefficients in {lean}`L`
+is a quasi-isomorphism. -/
 theorem quasiIso_twistedChainComplexMap (hf : f.IsWeakHomotopyEquivalence)
     (L : LocalCoefficientSystem.{u, v, v} R (TopCat.of Y)) :
     QuasiIso (twistedChainComplexMap (TopCat.ofHom f) L) :=
   (HomologicalComplex.mem_quasiIso_iff _).1 <| homotopyEquivalences_le_quasiIso _ _ _
     (hf.homotopyEquivalences_twistedChainComplexMap L)
 
-/-- **A weak homotopy equivalence induces isomorphisms on singular homology with local
-coefficients**, the local-coefficient form of Hatcher, Proposition 4.21: for every local
-coefficient system `L` on `Y`, the map `H_n(X; f⁎L) ⟶ H_n(Y; L)` is an isomorphism. -/
+/-- *A weak homotopy equivalence induces isomorphisms on singular homology with local coefficients*,
+the local-coefficient form of Hatcher, Proposition 4.21: for every local coefficient system
+{lean}`L` on {lean}`Y`, the map $`H_n(X; f^* L) \to H_n(Y; L)` is an isomorphism. -/
 theorem isIso_twistedHomologyMap (hf : f.IsWeakHomotopyEquivalence)
     (L : LocalCoefficientSystem.{u, v, v} R (TopCat.of Y)) (n : ℕ) :
     IsIso (twistedHomologyMap (TopCat.ofHom f) L n) :=
   have := hf.quasiIso_twistedChainComplexMap L
   inferInstance
 
-/-- **An inclusion of subspaces which is a weak homotopy equivalence induces a quasi-isomorphism
-of singular chains with local coefficients**: if `A ⊆ B ⊆ Z` and the inclusion of `A` in `B` is a
-weak homotopy equivalence, then for every local coefficient system `L` on `Z` the map of twisted
-chains of `A` and of `B`, with `L` restricted to each, is a quasi-isomorphism. -/
+/-- *An inclusion of subspaces which is a weak homotopy equivalence induces a quasi-isomorphism of
+singular chains with local coefficients*: if $`A \subseteq B \subseteq Z` and the inclusion of
+{lean}`A` in {lean}`B` is a weak homotopy equivalence, then for every local coefficient system
+{lean}`L` on {lean}`Z` the map of twisted chains of {lean}`A` and of {lean}`B`, with {lean}`L`
+restricted to each, is a quasi-isomorphism. -/
 theorem quasiIso_subsetTwistedChainComplexMap {Z : TopCat.{v}} {A B : Set Z} {h : A ⊆ B}
     (hf : (ContinuousMap.inclusion h).IsWeakHomotopyEquivalence)
     (L : LocalCoefficientSystem.{u, v, v} R Z) :
@@ -227,8 +232,8 @@ theorem quasiIso_subsetTwistedChainComplexMap {Z : TopCat.{v}} {A B : Set Z} {h 
   exact quasiIso_comp (hφ := @quasiIso_of_isIso _ _ _ _ _ _ _ _
     (isIso_twistedChainComplexCoefficientMap _) _ _) _ _
 
-/-- **A weak homotopy equivalence induces a quasi-isomorphism of normalized cubical chains with
-local coefficients.** -/
+/-- *A weak homotopy equivalence induces a quasi-isomorphism of normalized cubical chains with
+local coefficients.* -/
 theorem quasiIso_normalizedTwistedCubicalChainComplexMap (hf : f.IsWeakHomotopyEquivalence)
     (L : LocalCoefficientSystem.{u, v, v} R (TopCat.of Y)) :
     QuasiIso (normalizedTwistedCubicalChainComplexMap (X := TopCat.of X) f L) := by
@@ -240,11 +245,11 @@ theorem quasiIso_normalizedTwistedCubicalChainComplexMap (hf : f.IsWeakHomotopyE
 
 /-! ### Singular homology with coefficients in a module -/
 
-/-- **A weak homotopy equivalence induces isomorphisms on singular homology** with coefficients in
-any module `M` over any ring `R`, in particular in any abelian group (`R = ℤ`) (Hatcher,
-Proposition 4.21). The carrier of `M` lies in the universe of `X` and `Y`; `R` may lie in any
-universe. This is the case of the constant coefficient system at `M` in
-`isIso_twistedHomologyMap`. -/
+/-- *A weak homotopy equivalence induces isomorphisms on singular homology* with coefficients in any
+module {lean}`M` over any ring {lean}`R`, in particular in any abelian group ($`R = \mathbb{Z}`)
+(Hatcher, Proposition 4.21). The carrier of {lean}`M` lies in the universe of {lean}`X` and
+{lean}`Y`; {lean}`R` may lie in any universe. This is the case of the constant coefficient system at
+{lean}`M` in {name}`isIso_twistedHomologyMap`. -/
 theorem isIso_singularHomologyMap (hf : f.IsWeakHomotopyEquivalence) (M : ModuleCat.{v} R)
     (n : ℕ) :
     IsIso (((singularHomologyFunctor (ModuleCat.{v} R) n).obj M).map (TopCat.ofHom f)) := by
@@ -263,17 +268,17 @@ namespace ContinuousMap.IsWeakHomotopyEquivalence
 variable {X Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {f : C(X, Y)}
   {A : Type u} [Ring A]
 
-/-- **A weak homotopy equivalence induces a quasi-isomorphism of singular chains** with
-coefficients in any module `R`. -/
+/-- *A weak homotopy equivalence induces a quasi-isomorphism of singular chains* with
+coefficients in any module {lean}`R`. -/
 theorem quasiIso_chainComplexMap (hf : f.IsWeakHomotopyEquivalence) (R : ModuleCat.{v} A) :
     QuasiIso (SSet.chainComplexMap (TopCat.toSSet.map (TopCat.ofHom f)) R) :=
   (quasiIso_iff _).2 fun n ↦ (quasiIsoAt_iff_isIso_homologyMap _ n).2
     (hf.isIso_singularHomologyMap R n)
 
 open LocalCoefficientSystem in
-/-- **A weak homotopy equivalence induces a chain homotopy equivalence of singular chains** with
-coefficients in any module `R`. This is the case of the constant coefficient system at `R` in
-`homotopyEquivalences_twistedChainComplexMap`. -/
+/-- *A weak homotopy equivalence induces a chain homotopy equivalence of singular chains* with
+coefficients in any module {lean}`R`. This is the case of the constant coefficient system at
+{lean}`R` in {name}`homotopyEquivalences_twistedChainComplexMap`. -/
 theorem homotopyEquivalences_chainComplexMap (hf : f.IsWeakHomotopyEquivalence)
     (R : ModuleCat.{v} A) :
     HomologicalComplex.homotopyEquivalences _ _
@@ -296,9 +301,9 @@ namespace TopPair
 
 variable {P P' : TopPair.{v}} (f : P ⟶ P') {A : Type u} [Ring A]
 
-/-- **A map of pairs which is a weak homotopy equivalence on the ambient spaces and on the
-subspaces induces a quasi-isomorphism of relative singular chains**, with coefficients in any
-module `R`. -/
+/-- *A map of pairs which is a weak homotopy equivalence on the ambient spaces and on the
+subspaces induces a quasi-isomorphism of relative singular chains*, with coefficients in any
+module {lean}`R`. -/
 theorem quasiIso_singularChainComplexMap_of_isWeakHomotopyEquivalence
     (hfst : (Hom.fst f).hom.IsWeakHomotopyEquivalence)
     (hsnd : (Hom.snd f).hom.IsWeakHomotopyEquivalence) (R : ModuleCat.{v} A) :
@@ -311,8 +316,8 @@ theorem quasiIso_singularChainComplexMap_of_isWeakHomotopyEquivalence
     exact hfst.quasiIso_chainComplexMap R
   exact SSetPair.quasiIso_chainComplexMap _ R
 
-/-- **A map of pairs which is a weak homotopy equivalence on the ambient spaces and on the
-subspaces induces isomorphisms on relative singular homology** with coefficients in any module. -/
+/-- *A map of pairs which is a weak homotopy equivalence on the ambient spaces and on the
+subspaces induces isomorphisms on relative singular homology* with coefficients in any module. -/
 theorem isIso_singularHomologyMap_of_isWeakHomotopyEquivalence
     (hfst : (Hom.fst f).hom.IsWeakHomotopyEquivalence)
     (hsnd : (Hom.snd f).hom.IsWeakHomotopyEquivalence) (R : ModuleCat.{v} A) (n : ℕ) :
@@ -320,8 +325,8 @@ theorem isIso_singularHomologyMap_of_isWeakHomotopyEquivalence
   have := quasiIso_singularChainComplexMap_of_isWeakHomotopyEquivalence f hfst hsnd R
   inferInstanceAs (IsIso (HomologicalComplex.homologyMap (singularChainComplexMap f R) n))
 
-/-- **A map of pairs which is a weak homotopy equivalence on the ambient spaces and on the
-subspaces induces a chain homotopy equivalence of relative singular chains** with coefficients in
+/-- *A map of pairs which is a weak homotopy equivalence on the ambient spaces and on the
+subspaces induces a chain homotopy equivalence of relative singular chains* with coefficients in
 a projective module. -/
 theorem homotopyEquivalences_singularChainComplexMap_of_isWeakHomotopyEquivalence
     (hfst : (Hom.fst f).hom.IsWeakHomotopyEquivalence)
@@ -330,11 +335,11 @@ theorem homotopyEquivalences_singularChainComplexMap_of_isWeakHomotopyEquivalenc
   have := quasiIso_singularChainComplexMap_of_isWeakHomotopyEquivalence f hfst hsnd R
   (ChainComplex.quasiIso_iff_of_projective _).1 this
 
-/-- **A map of pairs which is a weak homotopy equivalence on the ambient spaces and on the
-subspaces induces a quasi-isomorphism of relative singular chains with local coefficients**: for
-every local coefficient system `L` on the ambient space of the target, the map from the relative
-twisted chains of `P` with coefficients in the pullback of `L` to those of `P'` with coefficients
-in `L` is a quasi-isomorphism. -/
+/-- *A map of pairs which is a weak homotopy equivalence on the ambient spaces and on the subspaces
+induces a quasi-isomorphism of relative singular chains with local coefficients*: for every local
+coefficient system {lean}`L` on the ambient space of the target, the map from the relative twisted
+chains of {lean}`P` with coefficients in the pullback of {lean}`L` to those of {lean}`P'` with
+coefficients in {lean}`L` is a quasi-isomorphism. -/
 theorem quasiIso_twistedChainComplexMap_of_isWeakHomotopyEquivalence
     (hfst : (Hom.fst f).hom.IsWeakHomotopyEquivalence)
     (hsnd : (Hom.snd f).hom.IsWeakHomotopyEquivalence)
@@ -348,10 +353,10 @@ theorem quasiIso_twistedChainComplexMap_of_isWeakHomotopyEquivalence
     hfst.quasiIso_twistedChainComplexMap L
   exact quasiIso_twistedChainComplexMap_of_quasiIso f L
 
-/-- **A map of pairs which is a weak homotopy equivalence on the ambient spaces and on the
-subspaces induces isomorphisms on relative singular homology with local coefficients**: for every
-local coefficient system `L` on the ambient space of the target,
-`H_n(X, A; f⁎L) ⟶ H_n(X', A'; L)` is an isomorphism. -/
+/-- *A map of pairs which is a weak homotopy equivalence on the ambient spaces and on the
+subspaces induces isomorphisms on relative singular homology with local coefficients*: for every
+local coefficient system {lean}`L` on the ambient space of the target,
+$`H_n(X, A; f^* L) \to H_n(X', A'; L)` is an isomorphism. -/
 theorem isIso_twistedHomologyMap_of_isWeakHomotopyEquivalence
     (hfst : (Hom.fst f).hom.IsWeakHomotopyEquivalence)
     (hsnd : (Hom.snd f).hom.IsWeakHomotopyEquivalence)
@@ -360,9 +365,9 @@ theorem isIso_twistedHomologyMap_of_isWeakHomotopyEquivalence
   have := quasiIso_twistedChainComplexMap_of_isWeakHomotopyEquivalence f hfst hsnd L
   inferInstance
 
-/-- **A map of pairs which is a weak homotopy equivalence on the ambient spaces and on the
+/-- *A map of pairs which is a weak homotopy equivalence on the ambient spaces and on the
 subspaces induces a chain homotopy equivalence of relative singular chains with local
-coefficients** in a local coefficient system `L` whose fibres are projective. -/
+coefficients* in a local coefficient system {lean}`L` whose fibres are projective. -/
 theorem homotopyEquivalences_twistedChainComplexMap_of_isWeakHomotopyEquivalence
     (hfst : (Hom.fst f).hom.IsWeakHomotopyEquivalence)
     (hsnd : (Hom.snd f).hom.IsWeakHomotopyEquivalence)

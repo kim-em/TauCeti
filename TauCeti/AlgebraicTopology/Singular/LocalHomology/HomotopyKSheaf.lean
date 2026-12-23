@@ -9,41 +9,49 @@ public import TauCeti.Algebra.Homology.Embedding.MapExtend
 public import TauCeti.Algebra.Homology.HomotopyCategory.ShortExact
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Chains
 public import TauCeti.Topology.Sheaves.KSheaf.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative singular chains as a homotopy K-sheaf
 
-Let `X` be a Hausdorff space and `Z` a monotone assignment of a subset `Z K` of a space `M` to
-each compact subset `K` of `X`. For an integer `p`, the K-presheaf of cochain complexes
-`K ↦ C_(p - •)(M, M ∖ Z K)` (`TauCeti.localChainKPresheaf`) places the relative singular chains
-`C_n(M, M ∖ Z K)` in cochain degree `p - n`, through Mathlib's embedding
-`ComplexShape.embeddingUpIntLE p`, and restricts along the maps induced by the identity of `M`.
+Let $`X` be a Hausdorff space and $`Z` a monotone assignment of a subset $`Z(K)` of a space $`M` to
+each compact subset $`K` of $`X`. For an integer $`p`, the K-presheaf of cochain complexes
+$`K \mapsto C_{p - \cdot}(M, M \setminus Z K)` ({forward}`TauCeti.localChainKPresheaf`) places the
+relative singular chains $`C_n(M, M \setminus Z K)` in cochain degree $`p - n`, through Mathlib's
+embedding {forward_lean}`ComplexShape.embeddingUpIntLE p`, and restricts along the maps induced by
+the identity of $`M`.
 
-This file proves that it is a homotopy K-sheaf (`TopCat.KPresheaf.IsHomotopyKSheaf`, Pardon,
-Definition A.2.5) when `Z` takes `⊥` to `∅`, unions to unions and intersections to intersections,
-its values are closed, and a compact subset of `M` disjoint from `Z K` is disjoint from `Z L` for
-some compact neighbourhood `L` of `K` (`TauCeti.isHomotopyKSheaf_localChainKPresheaf`). The three
-axioms are the chain-level properties of relative singular chains along closed sets (Pardon,
-Lemma A.6.3), proved in `TauCeti.AlgebraicTopology.Singular.LocalHomology.Chains`:
+This file proves that it is a homotopy K-sheaf ({name}`TopCat.KPresheaf.IsHomotopyKSheaf`, Pardon,
+Definition A.2.5) when $`Z` takes $`\bot` to $`\emptyset`, unions to unions and intersections to
+intersections, its values are closed, and a compact subset of $`M` disjoint from $`Z(K)` is disjoint
+from $`Z(L)` for some compact neighbourhood $`L` of $`K`
+({forward}`TauCeti.isHomotopyKSheaf_localChainKPresheaf`). The three axioms are the chain-level
+properties of relative singular chains along closed sets (Pardon, Lemma A.6.3), proved in
+{module}`TauCeti.AlgebraicTopology.Singular.LocalHomology.Chains`:
 
-* the chains along `Z ⊥ = ∅` vanish (`TauCeti.acyclic_localChainKPresheaf_obj_bot`);
-* the Mayer–Vietoris map `mappingCone φ ⟶ F(K₂ ∩ K₃)` is a quasi-isomorphism
-  (`TauCeti.quasiIso_localChainKPresheaf_mayerVietorisDesc`): the Mayer–Vietoris sequence of
-  relative chains along the closed sets `Z K₂` and `Z K₃` is short exact up to a quasi-isomorphism,
-  and the mapping cone of the monomorphism of a short exact sequence maps quasi-isomorphically to
-  its cokernel (`CochainComplex.mappingCone.quasiIso_desc_of_shortExact`);
-* `F(K)` is the colimit of the `F(L)` over the compact neighbourhoods `L` of `K`
-  (`TauCeti.localChainKPresheaf.isColimitCoconeOfCompacts`), already as complexes, since a
-  singular simplex of `M ∖ Z K` has compact image.
+* the chains along $`Z \bot = \emptyset` vanish
+  ({forward}`TauCeti.acyclic_localChainKPresheaf_obj_bot`);
+* the Mayer–Vietoris map $`\operatorname{mappingCone}(\varphi) \longrightarrow F(K_2 \cap K_3)` is a
+  quasi-isomorphism ({forward}`TauCeti.quasiIso_localChainKPresheaf_mayerVietorisDesc`): the
+  Mayer–Vietoris sequence of relative chains along the closed sets $`Z K_2` and $`Z K_3` is short
+  exact up to a quasi-isomorphism, and the mapping cone of the monomorphism of a short exact
+  sequence maps quasi-isomorphically to its cokernel
+  ({name}`CochainComplex.mappingCone.quasiIso_desc_of_shortExact`);
+* $`F(K)` is the colimit of the $`F(L)` over the compact neighbourhoods $`L` of $`K`
+  ({forward}`TauCeti.localChainKPresheaf.isColimitCoconeOfCompacts`), already as complexes, since a
+  singular simplex of $`M \setminus Z K` has compact image.
 
-For `M = X` and `Z K = K`, on a locally compact Hausdorff space, this is the homotopy K-sheaf
-`K ↦ C_(p - •)(X, X ∖ K)` (`TauCeti.isHomotopyKSheaf_localChainKPresheaf_coe`), whose cohomology
-in degree `p - n` is the local homology `Hₙ(X, X ∖ K)` (Mathlib's
-`HomologicalComplex.extendHomologyIso`). A general `Z` covers relative chains supported along
-preimages: in Pardon's construction of virtual fundamental cycles, the partial virtual complexes
-of an implicit atlas are built from relative chains `C(D, D ∖ Z_K)` on a deformation space `D`,
-along the closed sets `Z_K ⊆ D` lying over the compact sets `K` of the base, and their homotopy
-K-sheaf property is the input to the comparison of virtual and Čech cohomology.
+For $`M = X` and $`Z(K) = K`, on a locally compact Hausdorff space, this is the homotopy K-sheaf
+$`K \mapsto C_{p - \cdot}(X, X \setminus K)`
+({forward}`TauCeti.isHomotopyKSheaf_localChainKPresheaf_coe`), whose cohomology in degree $`p - n`
+is the local homology $`H_n(X, X \setminus K)` (Mathlib's
+{name}`HomologicalComplex.extendHomologyIso`). A general $`Z` covers relative chains supported along
+preimages: in Pardon's construction of virtual fundamental cycles, the partial virtual complexes of
+an implicit atlas are built from relative chains $`C(D, D \setminus Z_K)` on a deformation space
+$`D`, along the closed sets $`Z_K \subseteq D` lying over the compact sets $`K` of the base, and
+their homotopy K-sheaf property is the input to the comparison of virtual and Čech cohomology.
 
 ## References
 
@@ -67,9 +75,10 @@ variable {A : Type u} [Category.{v} A] [HasCoproducts.{w} A] [Abelian A] (R : A)
 
 -- The body is exposed so that the values are definitionally the extended chain complexes: the
 -- statement of `localChainKPresheaf_map`, a map between values, typechecks only then.
-/-- The K-presheaf of relative singular chains `K ↦ C_(p - •)(M, M ∖ Z K)` along a monotone
-assignment `Z` of subsets of `M` to the compact subsets of `X`: the chains `C_n(M, M ∖ Z K)` sit in
-cochain degree `p - n`, and the restriction maps are induced by the identity of `M`. -/
+/-- The K-presheaf of relative singular chains $`K \mapsto C_{p - \cdot}(M, M \setminus Z K)` along
+a monotone assignment {lean}`Z` of subsets of {lean}`M` to the compact subsets of {name}`X`: the
+chains $`C_n(M, M \setminus Z K)` sit in cochain degree $`p - n`, and the restriction maps are
+induced by the identity of {lean}`M`. -/
 @[expose]
 def localChainKPresheaf (Z : Compacts X →o Set M) (p : ℤ) :
     TopCat.KPresheaf (CochainComplex A ℤ) X where
@@ -92,7 +101,8 @@ lemma localChainKPresheaf_map {K L : (Compacts X)ᵒᵖ} (h : K ⟶ L) :
       extendMap (localChainRestriction R (Z.monotone (leOfHom h.unop))) _ :=
   (rfl)
 
-/-- **The empty-set axiom.** If `Z ⊥ = ∅`, the chains `C(M, M ∖ Z ⊥) = C(M, M)` vanish. -/
+/-- *The empty-set axiom.* If $`Z \bot = \emptyset`, the chains
+$`C(M, M \setminus Z \bot) = C(M, M)` vanish. -/
 theorem acyclic_localChainKPresheaf_obj_bot (hZ : Z ⊥ = ∅) :
     ((localChainKPresheaf R Z p).obj (op ⊥)).Acyclic :=
   acyclic_of_isZero _ <| ((ComplexShape.embeddingUpIntLE p).extendFunctor A).map_isZero
@@ -100,10 +110,12 @@ theorem acyclic_localChainKPresheaf_obj_bot (hZ : Z ⊥ = ∅) :
 
 variable [T2Space X]
 
-/-- **The Mayer–Vietoris axiom.** Let `K₁ = K₂ ⊓ K₃` and `K₄ = K₂ ⊔ K₃` for compact sets, and
-suppose `Z K₂` and `Z K₃` are closed, `Z K₄ ⊆ Z K₂ ∪ Z K₃` and `Z K₂ ∩ Z K₃ ⊆ Z K₁`. Then the map
-`mappingCone φ ⟶ F(K₁)` of the Mayer–Vietoris sequence
-`F(K₄) ⟶ F(K₂) ⊞ F(K₃) ⟶ F(K₁)` of `F = localChainKPresheaf R Z p` is a quasi-isomorphism. -/
+/-- *The Mayer–Vietoris axiom.* Let $`K_1 = K_2 \sqcap K_3` and $`K_4 = K_2 \sqcup K_3` for compact
+sets, and suppose {lean}`Z K₂` and {lean}`Z K₃` are closed, {lean}`Z K₄ ⊆ Z K₂ ∪ Z K₃` and
+{lean}`Z K₂ ∩ Z K₃ ⊆ Z K₁`. Then the map
+$`\operatorname{mappingCone}(\varphi) \longrightarrow F(K_1)` of the Mayer–Vietoris sequence
+$`F(K_4) \longrightarrow F(K_2) \boxplus F(K_3) \longrightarrow F(K_1)` of
+$`F = \operatorname{localChainKPresheaf}(R, Z, p)` is a quasi-isomorphism. -/
 theorem quasiIso_localChainKPresheaf_mayerVietorisDesc {K₁ K₂ K₃ K₄ : Compacts X}
     (h : Lattice.BicartSq K₁ K₂ K₃ K₄) (h₂ : IsClosed (Z K₂)) (h₃ : IsClosed (Z K₃))
     (h₄ : Z K₄ ⊆ Z K₂ ∪ Z K₃) (h₁ : Z K₂ ∩ Z K₃ ⊆ Z K₁) :
@@ -130,10 +142,11 @@ theorem quasiIso_localChainKPresheaf_mayerVietorisDesc {K₁ K₂ K₃ K₄ : Co
     (by rw [localChainRestriction_def, localChainRestriction_def])
     (by rw [localChainRestriction_def, localChainRestriction_def]) _
 
-/-- **The continuity axiom.** Suppose every compact subset of `M` disjoint from `Z K` is disjoint
-from `Z L` for some compact neighbourhood `L` of `K`. Then the relative chains
-`C_(p - •)(M, M ∖ Z K)` are the colimit of the complexes `C_(p - •)(M, M ∖ Z L)` over the compact
-neighbourhoods `L` of `K`, through the restriction maps. -/
+/-- *The continuity axiom.* Suppose every compact subset of {lean}`M` disjoint from {lean}`Z K` is
+disjoint from $`Z(L)` for some compact neighbourhood $`L` of {lean}`K`. Then the relative chains
+$`C_{p - \cdot}(M, M \setminus Z K)` are the colimit of the complexes
+$`C_{p - \cdot}(M, M \setminus Z L)` over the compact neighbourhoods $`L` of {lean}`K`, through the
+restriction maps. -/
 def localChainKPresheaf.isColimitCoconeOfCompacts (K : Compacts X)
     (hK : ∀ T : Set M, IsCompact T → Disjoint T (Z K) → ∃ L ∈ K.compactNhds, Disjoint T (Z L)) :
     IsColimit ((localChainKPresheaf R Z p).coconeOfCompacts K) := by
@@ -172,11 +185,13 @@ def localChainKPresheaf.isColimitCoconeOfCompacts (K : Compacts X)
     (Category.comp_id _).trans ((hR (Z.monotone (Compacts.subset_of_mem_compactNhds
       L.unop.property))).trans (Category.id_comp _).symm)))
 
-/-- **Relative singular chains form a homotopy K-sheaf** (Pardon, Lemma A.6.3). Let `Z` assign to
-each compact subset `K` of a Hausdorff space `X` a closed subset `Z K` of `M`, monotonically, with
-`Z ⊥ = ∅`, `Z (K ⊔ L) ⊆ Z K ∪ Z L` and `Z K ∩ Z L ⊆ Z (K ⊓ L)` (so that `Z` preserves `⊔` and
-`⊓`), such that every compact subset of `M` disjoint from `Z K` is disjoint from `Z L` for some
-compact neighbourhood `L` of `K`. Then `K ↦ C_(p - •)(M, M ∖ Z K)` is a homotopy K-sheaf. -/
+/-- *Relative singular chains form a homotopy K-sheaf* (Pardon, Lemma A.6.3). Let {lean}`Z` assign
+to each compact subset $`K` of a Hausdorff space {name}`X` a closed subset $`Z(K)` of {lean}`M`,
+monotonically, with $`Z \bot = \emptyset`, $`Z (K \sqcup L) \subseteq Z K \cup Z L` and
+$`Z K \cap Z L \subseteq Z (K \sqcap L)` (so that {lean}`Z` preserves $`\sqcup` and $`\sqcap`), such
+that every compact subset of {lean}`M` disjoint from $`Z(K)` is disjoint from $`Z(L)` for some
+compact neighbourhood $`L` of $`K`. Then $`K \mapsto C_{p - \cdot}(M, M \setminus Z K)` is a
+homotopy K-sheaf. -/
 theorem isHomotopyKSheaf_localChainKPresheaf (hbot : Z ⊥ = ∅)
     (hsup : ∀ K L, Z (K ⊔ L) ⊆ Z K ∪ Z L) (hinf : ∀ K L, Z K ∩ Z L ⊆ Z (K ⊓ L))
     (hclosed : ∀ K, IsClosed (Z K))
@@ -192,8 +207,9 @@ theorem isHomotopyKSheaf_localChainKPresheaf (hbot : Z ⊥ = ∅)
       rw [IsColimit.desc_self]
       infer_instance⟩
 
-/-- **Local chains form a homotopy K-sheaf.** On a locally compact Hausdorff space `M`, the relative
-singular chains `K ↦ C_(p - •)(M, M ∖ K)` on the compact subsets of `M` form a homotopy K-sheaf. -/
+/-- *Local chains form a homotopy K-sheaf.* On a locally compact Hausdorff space {lean}`M`, the
+relative singular chains $`K \mapsto C_{p - \cdot}(M, M \setminus K)` on the compact subsets of
+{lean}`M` form a homotopy K-sheaf. -/
 theorem isHomotopyKSheaf_localChainKPresheaf_coe [T2Space M] [LocallyCompactSpace M] :
     (localChainKPresheaf R (Compacts.coeOrderHom (TopCat.of M)) p).IsHomotopyKSheaf :=
   isHomotopyKSheaf_localChainKPresheaf R _ p rfl (fun _ _ ↦ subset_rfl) (fun _ _ ↦ subset_rfl)

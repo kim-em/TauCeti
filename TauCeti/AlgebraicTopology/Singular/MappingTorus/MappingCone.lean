@@ -9,43 +9,54 @@ public import TauCeti.AlgebraicTopology.Singular.MappingTorus.Wang
 public import TauCeti.Algebra.Homology.HomotopyCofiber
 import Mathlib.RingTheory.Nilpotent.Basic
 import TauCeti.AlgebraicTopology.SimplicialSet.Homology.HomotopyInvariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The mapping cone of `id - φ_*` is a model of the chains of a mapping torus
+# The mapping cone of $`\operatorname{id} - \varphi_*` is a model of the chains of a mapping torus
 
-Let `φ : F ≃ₜ F` be a homeomorphism and `T_φ` its mapping torus. The fibre inclusion
-`i : F → T_φ` and the monodromy homotopy from `i ∘ φ` to `i` give a chain map
-`TauCeti.MappingTorus.wangMappingConeMap` from the mapping cone of `id - φ_*` on the singular
-chains of `F` to the singular chains of `T_φ`. This file proves that it is a quasi-isomorphism
-(`TauCeti.MappingTorus.quasiIso_wangMappingConeMap`), for coefficients in an abelian category
-with coproducts. Hence the singular homology of `T_φ` is the homology of the chain-level mapping
-cone `Cone(1 - φ_#)` (`TauCeti.MappingTorus.wangMappingConeHomologyIso`).
+Let $`\varphi : F \simeq_t F` be a homeomorphism and $`T_{\varphi}` its mapping torus. The fibre
+inclusion $`i : F \to T_{\varphi}` and the monodromy homotopy from $`i \circ \varphi` to $`i` give a
+chain map {name}`TauCeti.MappingTorus.wangMappingConeMap` from the mapping cone of
+$`\operatorname{id} - \varphi_*` on the singular chains of $`F` to the singular chains of
+$`T_{\varphi}`. This file proves that it is a quasi-isomorphism
+({forward}`TauCeti.MappingTorus.quasiIso_wangMappingConeMap`), for coefficients in an abelian
+category with coproducts. Hence the singular homology of $`T_{\varphi}` is the homology of the
+chain-level mapping cone $`\operatorname{Cone}(1 - \varphi_\#)`
+({forward}`TauCeti.MappingTorus.wangMappingConeHomologyIso`).
 
-The proof follows Milnor's comparison with the infinite cyclic cover `F × ℝ → T_φ`, whose deck
-transformation is `τ (x, t) = (φ x, t + 1)`. The chains of `T_φ` are the cokernel of the
-degreewise split monomorphism `𝟙 - τ_*` on the chains of `F × ℝ`
-(`TauCeti.MappingTorus.cyclicCoverShortComplex_shortExact`), so the map from the mapping cone of
-`𝟙 - τ_*` to the chains of `T_φ` is a quasi-isomorphism. The inclusion `s : x ↦ (x, 0)` of the
-fibre into the cylinder intertwines `φ` and `τ` up to the homotopy `(t, x) ↦ (φ x, t)`, which
-covers the monodromy homotopy of `T_φ`. Together these give a map of cones from `Cone(1 - φ_#)`
-to `Cone(1 - τ_#)` through which `wangMappingConeMap` factors. The projection `p : F × ℝ → F`
-intertwines `τ` and `φ` exactly, so it induces a map of cones in the other direction which is a
-quasi-isomorphism, `p` being a homotopy equivalence. The composite of the two maps of cones is the
-identity up to a map `X` that factors through the inclusion of the chains of `F` and kills them,
-so `X ≫ X = 0` and the composite is an isomorphism of complexes.
+The proof follows Milnor's comparison with the infinite cyclic cover
+$`F \times \mathbb{R} \to T_{\varphi}`, whose deck transformation is
+$`\tau (x, t) = (\varphi x, t + 1)`. The chains of $`T_{\varphi}` are the cokernel of the degreewise
+split monomorphism $`\mathbb{1} - \tau_*` on the chains of $`F \times \mathbb{R}`
+({name}`TauCeti.MappingTorus.cyclicCoverShortComplex_shortExact`), so the map from the mapping cone
+of $`\mathbb{1} - \tau_*` to the chains of $`T_{\varphi}` is a quasi-isomorphism. The inclusion
+$`s : x \mapsto (x, 0)` of the fibre into the cylinder intertwines $`\varphi` and $`\tau` up to the
+homotopy $`(t, x) \mapsto (\varphi x, t)`, which covers the monodromy homotopy of $`T_{\varphi}`.
+Together these give a map of cones from $`\operatorname{Cone}(1 - \varphi_\#)` to
+$`\operatorname{Cone}(1 - \tau_\#)` through which
+{name (full := TauCeti.MappingTorus.wangMappingConeMap)}`wangMappingConeMap` factors. The projection
+$`p : F \times \mathbb{R} \to F` intertwines $`\tau` and $`\varphi` exactly, so it induces a map of
+cones in the other direction which is a quasi-isomorphism, $`p` being a homotopy equivalence. The
+composite of the two maps of cones is the identity up to a map $`X` that factors through the
+inclusion of the chains of $`F` and kills them, so $`X \gg X = 0` and the composite is an
+isomorphism of complexes.
 
 ## Main results
 
-* `TauCeti.MappingTorus.quasiIso_wangMappingConeMap`: the chain map from the mapping cone of
-  `id - φ_*` to the singular chains of the mapping torus is a quasi-isomorphism.
-* `TauCeti.MappingTorus.wangMappingConeHomologyIso`: the resulting isomorphism between the
-  homology of the mapping cone of `id - φ_*` and the singular homology of the mapping torus.
+* {forward}`TauCeti.MappingTorus.quasiIso_wangMappingConeMap`: the chain map from the mapping cone
+  of $`\operatorname{id} - \varphi_*` to the singular chains of the mapping torus is a
+  quasi-isomorphism.
+* {forward}`TauCeti.MappingTorus.wangMappingConeHomologyIso`: the resulting isomorphism between the
+  homology of the mapping cone of $`\operatorname{id} - \varphi_*` and the singular homology of the
+  mapping torus.
 
 ## References
 
-* J. Milnor, *Infinite cyclic coverings*, Conference on the Topology of Manifolds (1968),
+* J. Milnor, _Infinite cyclic coverings_, Conference on the Topology of Manifolds (1968),
   Section 1.
-* A. Hatcher, *Algebraic Topology*, Section 2.2 (the mapping-torus construction) and
+* A. Hatcher, _Algebraic Topology_, Section 2.2 (the mapping-torus construction) and
   Example 2.48.
 -/
 
@@ -63,9 +74,9 @@ namespace TauCeti.MappingTorus
 
 variable {F : Type w} [TopologicalSpace F] (φ : F ≃ₜ F)
 
-/-- The monodromy homotopy lifted to the cylinder: `(t, x) ↦ (φ x, t)` runs from the inclusion
-`x ↦ (φ x, 0)` of the fibre after the monodromy to the deck transformation after the inclusion,
-`x ↦ (φ x, 1)`. -/
+/-- The monodromy homotopy lifted to the cylinder: $`(t, x) \mapsto (\varphi x, t)` runs from the
+inclusion $`x \mapsto (\varphi x, 0)` of the fibre after the monodromy to the deck transformation
+after the inclusion, $`x \mapsto (\varphi x, 1)`. -/
 private def cylinderMonodromyHomotopy :
     ((ContinuousMap.HomotopyEquiv.prodZeroSection F ℝ).symm.invFun.comp
         (⟨φ, φ.continuous⟩ : C(F, F))).Homotopy
@@ -81,9 +92,9 @@ private lemma cylinderMonodromyHomotopy_apply (t : unitInterval) (x : F) :
     cylinderMonodromyHomotopy φ (t, x) = (φ x, (t : ℝ)) :=
   (rfl)
 
-/-- The lifted monodromy homotopy as a homotopy in `TopCat`. A `TopCat.Homotopy` between
-composites of `TopCat.ofHom` maps unfolds to a homotopy between the underlying continuous maps,
-which is the type of `cylinderMonodromyHomotopy φ`. -/
+/-- The lifted monodromy homotopy as a homotopy in {name}`TopCat`. A {name}`TopCat.Homotopy` between
+composites of {name}`TopCat.ofHom` maps unfolds to a homotopy between the underlying continuous
+maps, which is the type of {lean}`cylinderMonodromyHomotopy φ`. -/
 private def cylinderMonodromyTopHomotopy :
     TopCat.Homotopy
       (TopCat.ofHom (⟨φ, φ.continuous⟩ : C(F, F)) ≫
@@ -97,7 +108,8 @@ section Preadditive
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Preadditive C] (R : C)
 
 variable (F) in
-/-- The map on singular chains induced by the inclusion `x ↦ (x, 0)` of `F` into `F × ℝ`. -/
+/-- The map on singular chains induced by the inclusion $`x \mapsto (x, 0)` of {lean}`F` into
+$`F \times \mathbb{R}`. -/
 private def sectionChainMap :
     ((singularChainComplexFunctor C).obj R).obj (TopCat.of F) ⟶
       ((singularChainComplexFunctor C).obj R).obj (TopCat.of (F × ℝ)) :=
@@ -105,7 +117,7 @@ private def sectionChainMap :
     (TopCat.ofHom (ContinuousMap.HomotopyEquiv.prodZeroSection F ℝ).symm.invFun)
 
 variable (F) in
-/-- The map on singular chains induced by the projection `F × ℝ → F`. -/
+/-- The map on singular chains induced by the projection $`F \times \mathbb{R} \to F`. -/
 private def projChainMap :
     ((singularChainComplexFunctor C).obj R).obj (TopCat.of (F × ℝ)) ⟶
       ((singularChainComplexFunctor C).obj R).obj (TopCat.of F) :=
@@ -154,8 +166,8 @@ private def cylinderSingularChainHomotopy :
           TopCat.ofHom (deck φ).toContinuousMap)) :=
   (cylinderMonodromyTopHomotopy φ).singularChainComplexFunctorObjMap R
 
-/-- The chain homotopy on the cylinder from `s ∘ φ` to `τ ∘ s` induced by the lifted monodromy
-homotopy, where `s` is the inclusion at height zero. -/
+/-- The chain homotopy on the cylinder from $`s \circ \varphi` to $`\tau \circ s` induced by the
+lifted monodromy homotopy, where $`s` is the inclusion at height zero. -/
 private def cylinderChainHomotopy :
     Homotopy (monodromyChainMap φ R ≫ sectionChainMap F R)
       (sectionChainMap F R ≫ deckChainMap φ R) :=
@@ -195,9 +207,11 @@ private lemma cylinderChainHomotopy_hom_comp_coverChainMap (i j : ℕ) :
 
 variable [HasBinaryBiproducts C]
 
-/-- The composite `(id - φ_*) ≫ s_* ≫ inr` into the mapping cone of `𝟙 - τ_*` is null-homotopic:
-`(id - φ_*) ≫ s_* = s_* ≫ (𝟙 - τ_*) + (s_* ≫ τ_* - φ_* ≫ s_*)`, the first summand composed with
-`inr` is null-homotopic in the cone, and the second is the difference of two homotopic maps. -/
+/-- The composite $`(\operatorname{id} - \varphi_*) \gg s_* \gg \operatorname{inr}` into the mapping
+cone of $`\mathbb{1} - \tau_*` is null-homotopic:
+$`(\operatorname{id} - \varphi_*) \gg s_* = s_* \gg (\mathbb{1} - \tau_*) + (s_* \gg \tau_* - \varphi_* \gg s_*)`,
+the first summand composed with {name (full := HomologicalComplex.homotopyCofiber.inr)}`inr` is
+null-homotopic in the cone, and the second is the difference of two homotopic maps. -/
 private def coneComparisonHomotopy :
     Homotopy (wangEndomorphism φ R ≫ sectionChainMap F R ≫
       homotopyCofiber.inr (𝟙 _ - deckChainMap φ R)) 0 :=
@@ -223,9 +237,9 @@ private lemma coneComparisonHomotopy_hom (n : ℕ) :
     homotopyCofiber.inrCompHomotopy_hom (𝟙 _ - deckChainMap φ R) _ n (n + 1) (by simp),
     zero_add, add_zero, Preadditive.neg_comp, homotopyCofiber.inr_f, sub_eq_add_neg]
 
-/-- The map of mapping cones from the Wang mapping cone of `φ` to the mapping cone of `𝟙 - τ_*` on
-the chains of the cylinder, induced by the inclusion at height zero and the lifted monodromy
-homotopy. -/
+/-- The map of mapping cones from the Wang mapping cone of {lean}`φ` to the mapping cone of
+$`\mathbb{1} - \tau_*` on the chains of the cylinder, induced by the inclusion at height zero and
+the lifted monodromy homotopy. -/
 private def coneComparison :
     wangMappingCone φ R ⟶ homotopyCofiber (𝟙 _ - deckChainMap φ R) :=
   homotopyCofiber.desc _ (sectionChainMap F R ≫ homotopyCofiber.inr _)
@@ -254,8 +268,8 @@ private lemma inlX_coneComparison_f (n : ℕ) :
           homotopyCofiber.inrX (𝟙 _ - deckChainMap φ R) (n + 1) := by
   rw [coneComparison, homotopyCofiber.inlX_desc_f, coneComparisonHomotopy_hom]
 
-/-- In degree `n`, the Wang mapping-cone map restricts to the fibre inclusion on the unsuspended
-summand. -/
+/-- In degree {lean}`n`, the Wang mapping-cone map restricts to the fibre inclusion on the
+unsuspended summand. -/
 @[reassoc]
 private lemma inrX_wangMappingConeMap_f (n : ℕ) :
     homotopyCofiber.inrX (wangEndomorphism φ R) n ≫ (wangMappingConeMap φ R).f n =
@@ -263,16 +277,16 @@ private lemma inrX_wangMappingConeMap_f (n : ℕ) :
   simpa only [HomologicalComplex.comp_f, homotopyCofiber.inr_f] using
     congrArg (fun k ↦ k.f n) (homotopyCofiber_inr_comp_wangMappingConeMap φ R)
 
-/-- The map from the mapping cone of `𝟙 - τ_*` to the chains of the mapping torus induced by the
-covering map. -/
+/-- The map from the mapping cone of $`\mathbb{1} - \tau_*` to the chains of the mapping torus
+induced by the covering map. -/
 private abbrev coverConeMap :
     homotopyCofiber (𝟙 _ - deckChainMap φ R) ⟶
       ((singularChainComplexFunctor C).obj R).obj (TopCat.of (MappingTorus φ)) :=
   homotopyCofiber.desc (𝟙 _ - deckChainMap φ R) (coverChainMap φ R)
     (Homotopy.ofEq (cyclicCoverShortComplex φ R).zero)
 
-/-- **The Wang mapping-cone map factors through the mapping cone of `𝟙 - τ_*`**: it is the
-comparison map of cones followed by the map from that cone to the chains of the mapping torus
+/-- *The Wang mapping-cone map factors through the mapping cone of $`\mathbb{1} - \tau_*`*: it is
+the comparison map of cones followed by the map from that cone to the chains of the mapping torus
 induced by the covering map. -/
 private lemma coneComparison_comp_coverConeMap :
     coneComparison φ R ≫ coverConeMap φ R = wangMappingConeMap φ R := by
@@ -291,7 +305,8 @@ private lemma coneComparison_comp_coverConeMap :
         homotopyCofiber.inrX_desc_f, ← HomologicalComplex.comp_f,
         sectionChainMap_comp_coverChainMap, inrX_wangMappingConeMap_f]
 
-/-- The projection `F × ℝ → F` as a morphism of arrows from `𝟙 - τ_*` to `id - φ_*`. -/
+/-- The projection $`F \times \mathbb{R} \to F` as a morphism of arrows from $`\mathbb{1} - \tau_*`
+to $`\operatorname{id} - \varphi_*`. -/
 private def projArrowHom :
     Arrow.mk (𝟙 _ - deckChainMap φ R) ⟶ Arrow.mk (wangEndomorphism φ R) :=
   Arrow.homMk' (projChainMap F R) (projChainMap F R) (by
@@ -304,7 +319,7 @@ private lemma projArrowHom_left : (projArrowHom φ R).left = projChainMap F R :=
 omit [HasBinaryBiproducts C] in
 private lemma projArrowHom_right : (projArrowHom φ R).right = projChainMap F R := (rfl)
 
-/-- The map of mapping cones induced by the projection `F × ℝ → F`. -/
+/-- The map of mapping cones induced by the projection $`F \times \mathbb{R} \to F`. -/
 private def coneProj :
     homotopyCofiber (𝟙 _ - deckChainMap φ R) ⟶ wangMappingCone φ R :=
   homotopyCofiber.mapArrowHom _ _ (fun j ↦ ⟨j + 1, by simp⟩) (projArrowHom φ R)
@@ -322,8 +337,10 @@ private lemma inlX_coneProj_f (n : ℕ) :
       (projChainMap F R).f n ≫ homotopyCofiber.inlX (wangEndomorphism φ R) n (n + 1) (by simp) := by
   rw [coneProj, homotopyCofiber.inlX_mapArrowHom_f, projArrowHom_left]
 
-/-- The defect `𝟙 - coneComparison ≫ coneProj` of the composite of the two maps of cones. It
-vanishes on the chains of `F` and maps the shifted chains of `F` into them. -/
+/-- The defect
+{lean}`(𝟙 _ - coneComparison φ R ≫ coneProj φ R : wangMappingCone φ R ⟶ wangMappingCone φ R)` of the
+composite of the two maps of cones. It vanishes on the chains of {lean}`F` and maps the shifted
+chains of {lean}`F` into them. -/
 private def coneDefect : wangMappingCone φ R ⟶ wangMappingCone φ R :=
   𝟙 _ - coneComparison φ R ≫ coneProj φ R
 
@@ -359,8 +376,8 @@ private lemma coneDefect_comp_coneDefect : coneDefect φ R ≫ coneDefect φ R =
     · rw [HomologicalComplex.comp_f, reassoc_of% inrX_coneDefect_f]
       simp
 
-/-- The composite of the two maps of cones is an isomorphism: it is `𝟙 - X` with `X ≫ X = 0`,
-with inverse `𝟙 + X`. -/
+/-- The composite of the two maps of cones is an isomorphism: it is $`𝟙 - X` with $`X \gg X = 0`,
+with inverse $`𝟙 + X`. -/
 private lemma isIso_coneComparison_comp_coneProj :
     IsIso (coneComparison φ R ≫ coneProj φ R) := by
   have h : coneComparison φ R ≫ coneProj φ R = (1 - End.of (coneDefect φ R)).asHom := by
@@ -372,11 +389,12 @@ end Preadditive
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasCoproducts.{w} C] (R : C)
 
-/-- **The mapping cone of `id - φ_*` is a model of the chains of the mapping torus.** For a
-homeomorphism `φ : F ≃ₜ F` and coefficients `R` in an abelian category with coproducts, the chain
-map `wangMappingConeMap` from the mapping cone of `id - φ_*` on the singular chains of `F` to the
-singular chains of the mapping torus of `φ`, induced by the fibre inclusion and the monodromy
-homotopy, is a quasi-isomorphism. -/
+/-- *The mapping cone of $`\operatorname{id} - \varphi_*` is a model of the chains of the mapping
+torus.* For a homeomorphism {lean}`φ : F ≃ₜ F` and coefficients {lean}`R` in an abelian category
+with coproducts, the chain map {name}`wangMappingConeMap` from the mapping cone of
+$`\operatorname{id} - \varphi_*` on the singular chains of {lean}`F` to the singular chains of the
+mapping torus of {lean}`φ`, induced by the fibre inclusion and the monodromy homotopy, is a
+quasi-isomorphism. -/
 theorem quasiIso_wangMappingConeMap : QuasiIso (wangMappingConeMap φ R) := by
   have : QuasiIso (projChainMap F R) := by
     rw [quasiIso_iff]
@@ -396,8 +414,9 @@ theorem quasiIso_wangMappingConeMap : QuasiIso (wangMappingConeMap φ R) := by
   rw [← coneComparison_comp_coverConeMap]
   infer_instance
 
-/-- The homology of the mapping cone of `id - φ_*` on the singular chains of `F` is the singular
-homology of the mapping torus of `φ`, through `wangMappingConeMap`. -/
+/-- The homology of the mapping cone of $`\operatorname{id} - \varphi_*` on the singular chains of
+{lean}`F` is the singular homology of the mapping torus of {lean}`φ`, through
+{name}`wangMappingConeMap`. -/
 def wangMappingConeHomologyIso (n : ℕ) :
     (wangMappingCone φ R).homology n ≅
       (((singularChainComplexFunctor C).obj R).obj (TopCat.of (MappingTorus φ))).homology n :=

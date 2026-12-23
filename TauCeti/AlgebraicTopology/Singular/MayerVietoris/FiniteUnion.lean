@@ -9,49 +9,55 @@ public import Mathlib.Algebra.Homology.ShortComplex.Exact
 public import TauCeti.AlgebraicTopology.Singular.Reduced
 import TauCeti.AlgebraicTopology.Singular.Basic
 import TauCeti.Topology.Connected.PathConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphisms glued over finite unions by Mayer–Vietoris
 
-Let `A` be a functor on the subsets of a space `B` with values in an abelian category, let `M`
-assign to each subset `W` of `B` an object `M W`, with restriction maps `M W ⟶ M W'` for
-`W ⊆ W'`, and let `ψ W : A(W) ⟶ M W` be maps commuting with the restrictions. Suppose that for
-open sets `U` and `V` the map `A(U) ⊞ A(V) ⟶ A(U ∪ V)` is an epimorphism and the restrictions form
-an exact Mayer–Vietoris sequence
+Let $`A` be a functor on the subsets of a space $`B` with values in an abelian category, let $`M`
+assign to each subset $`W` of $`B` an object $`M(W)`, with restriction maps
+$`M W \longrightarrow M W'` for $`W \subseteq W'`, and let $`\psi W : A(W) \longrightarrow M W` be
+maps commuting with the restrictions. Suppose that for open sets $`U` and $`V` the map
+$`A(U) \oplus A(V) \longrightarrow A(U \cup V)` is an epimorphism and the restrictions form an exact
+Mayer–Vietoris sequence
 
-`M (U ∩ V) ⟶ M U ⊞ M V ⟶ M (U ∪ V)`
+$`M(U \cap V) \longrightarrow M(U) \oplus M(V) \longrightarrow M(U \cup V)`
 
-whose second map is an epimorphism. If `ψ U` and `ψ V` are isomorphisms and `ψ (U ∩ V)` is an
-epimorphism, then `ψ (U ∪ V)` is an isomorphism (`TauCeti.isIso_union_of_mayerVietoris`): its
-inverse is glued on the middle term of the sequence from the inverses over `U` and over `V`. By
-induction on their number, `ψ` is an isomorphism over every finite union of open sets from a family
-closed under subsets on which it is an isomorphism and the sequence is exact on the right
-(`TauCeti.isIso_biUnion_of_mayerVietoris`), and so over the whole space when it is compact and
-covered by open sets from the family (`TauCeti.isIso_univ_of_mayerVietoris`).
+whose second map is an epimorphism. If $`\psi U` and $`\psi V` are isomorphisms and
+$`\psi (U \cap V)` is an epimorphism, then $`\psi (U \cup V)` is an isomorphism
+({forward}`TauCeti.isIso_union_of_mayerVietoris`): its inverse is glued on the middle term of the
+sequence from the inverses over $`U` and over $`V`. By induction on their number, $`\psi` is an
+isomorphism over every finite union of open sets from a family closed under subsets on which it is
+an isomorphism and the sequence is exact on the right
+({forward}`TauCeti.isIso_biUnion_of_mayerVietoris`), and so over the whole space when it is compact
+and covered by open sets from the family ({forward}`TauCeti.isIso_univ_of_mayerVietoris`).
 
 This is the gluing step in the computations of the homology of the Thom pair of a vector bundle in
-the rank degree: there `M W` is that homology over `W`, with constant or local coefficients, the
+the rank degree: there $`M(W)` is that homology over $`W`, with constant or local coefficients, the
 sequence is exact on the right over a trivializing set since the homology vanishes below the rank,
-and `A(W)` is a group computed from `W`, such as `H₀(W)`.
+and $`A(W)` is a group computed from $`W`, such as $`H_0(W)`.
 
-There the maps `ψ W : H₀(W) ⟶ M W` send the class of a point to a class over it, and are well
-defined because such classes, compatible with the restrictions, are constant along paths as soon as
-they are read near each point as a common multiple of the classes of the points
-(`TauCeti.eq_of_path_of_mono`).
+There the maps $`\psi W : H_0(W) \longrightarrow M W` send the class of a point to a class over it,
+and are well defined because such classes, compatible with the restrictions, are constant along
+paths as soon as they are read near each point as a common multiple of the classes of the points
+({forward}`TauCeti.eq_of_path_of_mono`).
 
 ## Main results
 
-* `TauCeti.isIso_union_of_mayerVietoris`: the Mayer–Vietoris step over a union of two open sets.
-* `TauCeti.isIso_biUnion_of_mayerVietoris`: `ψ` is an isomorphism over a finite union of open sets
-  with `P`.
-* `TauCeti.isIso_univ_of_mayerVietoris`: `ψ` is an isomorphism over a compact space covered by open
-  sets with `P`.
-* `TauCeti.eq_of_path_of_mono`: classes compatible with the restrictions which are locally
+* {forward}`TauCeti.isIso_union_of_mayerVietoris`: the Mayer–Vietoris step over a union of two open
+  sets.
+* {forward}`TauCeti.isIso_biUnion_of_mayerVietoris`: $`\psi` is an isomorphism over a finite union
+  of open sets with $`P`.
+* {forward}`TauCeti.isIso_univ_of_mayerVietoris`: $`\psi` is an isomorphism over a compact space
+  covered by open sets with $`P`.
+* {forward}`TauCeti.eq_of_path_of_mono`: classes compatible with the restrictions which are locally
   multiples of the classes of the points are constant along paths.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §10, Lemma 10.3 and the proof of Theorem 10.4 (the induction over finite unions
   of trivializing open sets).
 -/
@@ -72,10 +78,11 @@ variable {C : Type u} [Category.{v} C] [Abelian C] {B : Type w}
   {A : Set B ⥤ C} {M : Set B → C} (res : ∀ ⦃W W' : Set B⦄, W ⊆ W' → (M W ⟶ M W'))
   (ψ : ∀ W : Set B, A.obj W ⟶ M W)
 
-/-- **The Mayer–Vietoris step**: if `A(U) ⊞ A(V) ⟶ A(U ∪ V)` is an epimorphism, the restrictions
-form an exact sequence `M (U ∩ V) ⟶ M U ⊞ M V ⟶ M (U ∪ V)` whose second map is an epimorphism,
-`ψ U` and `ψ V` are isomorphisms and `ψ (U ∩ V)` is an epimorphism, then `ψ (U ∪ V)` is an
-isomorphism. -/
+/-- *The Mayer–Vietoris step*: if $`A(U) \oplus A(V) \longrightarrow A(U \cup V)` is an epimorphism,
+the restrictions form an exact sequence
+$`M(U \cap V) \longrightarrow M(U) \oplus M(V) \longrightarrow M(U \cup V)` whose second map is an
+epimorphism, {lean}`ψ U` and {lean}`ψ V` are isomorphisms and {lean}`ψ (U ∩ V)` is an epimorphism,
+then {lean}`ψ (U ∪ V)` is an isomorphism. -/
 theorem isIso_union_of_mayerVietoris
     (hψ : ∀ ⦃W W' : Set B⦄ (h : W ⊆ W'), A.map (homOfLE h) ≫ ψ W' = ψ W ≫ res h)
     {U V : Set B}
@@ -127,11 +134,11 @@ theorem isIso_union_of_mayerVietoris
       IsIso.inv_hom_id_assoc]
     exact (biprod.inr_desc _ _).symm
 
-/-- **Finite unions**: let `P` be a property of subsets of `B`, inherited by subsets, such that `ψ`
-is an isomorphism over every set with `P`, and over the empty set. If over any two open sets
-`A(U) ⊞ A(V) ⟶ A(U ∪ V)` is an epimorphism and the restrictions form an exact Mayer–Vietoris
-sequence, whose second map is an epimorphism when the first set has `P`, then `ψ` is an isomorphism
-over every finite union of open sets with `P`. -/
+/-- *Finite unions*: let {lean}`P` be a property of subsets of {lean}`B`, inherited by subsets, such
+that {lean}`ψ` is an isomorphism over every set with {lean}`P`, and over the empty set. If over any
+two open sets $`A(U) \oplus A(V) \longrightarrow A(U \cup V)` is an epimorphism and the restrictions
+form an exact Mayer–Vietoris sequence, whose second map is an epimorphism when the first set has
+{lean}`P`, then {lean}`ψ` is an isomorphism over every finite union of open sets with {lean}`P`. -/
 theorem isIso_biUnion_of_mayerVietoris [TopologicalSpace B]
     (hψ : ∀ ⦃W W' : Set B⦄ (h : W ⊆ W'), A.map (homOfLE h) ≫ ψ W' = ψ W ≫ res h)
     (hA : ∀ U V : Set B, IsOpen U → IsOpen V →
@@ -173,9 +180,9 @@ theorem isIso_biUnion_of_mayerVietoris [TopologicalSpace B]
     exact isIso_union_of_mayerVietoris res ψ hψ (hA _ _ hUo hVo) (hw _ _) (hS _ _ hUo hVo)
       (hg _ _ hUo hVo hUP)
 
-/-- **Compact spaces**: under the hypotheses of `TauCeti.isIso_biUnion_of_mayerVietoris`, if `B` is
-compact and every point has an open neighbourhood with `P`, then `ψ` is an isomorphism over the
-whole space. -/
+/-- *Compact spaces*: under the hypotheses of {name}`TauCeti.isIso_biUnion_of_mayerVietoris`, if
+{lean}`B` is compact and every point has an open neighbourhood with {lean}`P`, then {lean}`ψ` is an
+isomorphism over the whole space. -/
 theorem isIso_univ_of_mayerVietoris [TopologicalSpace B] [CompactSpace B]
     (hψ : ∀ ⦃W W' : Set B⦄ (h : W ⊆ W'), A.map (homOfLE h) ≫ ψ W' = ψ W ≫ res h)
     (hA : ∀ U V : Set B, IsOpen U → IsOpen V →
@@ -206,12 +213,12 @@ section PathConstancy
 variable {R : Type w} [Ring R] {B : Type w} [TopologicalSpace B] {M : Set B → ModuleCat.{w} R}
   (res : ∀ {W W' : Set B}, W ⊆ W' → (M W ⟶ M W'))
 
-/-- **Classes compatible with the restrictions are constant along paths.** Let `c W x ∈ M W` be
-classes over the points `x` of the sets `W`, carried to each other by the restrictions. Suppose
-that each point `b` has a neighbourhood `N b` such that, for every `W`, some monomorphism
-`M (W ∩ N b) ⟶ H₀(W ∩ N b; R)` sends the classes over the points of `W ∩ N b` to a common multiple
-of the classes of the points. Then the classes over two points of `W` joined by a path in `W`
-agree. -/
+/-- *Classes compatible with the restrictions are constant along paths.* Let $`c W x \in M W` be
+classes over the points {lean}`x` of the sets {lean}`W`, carried to each other by the restrictions.
+Suppose that each point $`b` has a neighbourhood $`N(b)` such that, for every {lean}`W`, some
+monomorphism $`M(W \cap N(b)) \longrightarrow H_0(W \cap N(b); R)` sends the classes over the points
+of $`W \cap N b` to a common multiple of the classes of the points. Then the classes over two points
+of {lean}`W` joined by a path in {lean}`W` agree. -/
 theorem eq_of_path_of_mono (c : ∀ W : Set B, W → M W)
     (hc : ∀ {W W' : Set B} (h : W ⊆ W') (x : W), res h (c W x) = c W' (inclusion h x))
     (N : B → Set B) (hN : ∀ b, N b ∈ 𝓝 b)

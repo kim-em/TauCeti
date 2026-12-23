@@ -6,19 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps homotopic into the subspace vanish in relative homology
 
-If a continuous map `f : S → X` is homotopic to a map `g` with image in `A ⊆ X`, then the classes
-pushed forward by `f` vanish in the relative singular homology `H_n(X, A)`
-(`TopPair.map_comp_singularHomologyπ_eq_zero_of_homotopic`): `f_* = g_*` by homotopy invariance
-(`ContinuousMap.singularHomologyFunctor_map_eq_of_homotopic`), and `g` factors through `A`, whose
-classes vanish relative to `A` (`TopPair.homologyMap_comp_singularHomologyπ`).
+If a continuous map $`f : S \to X` is homotopic to a map $`g` with image in $`A \subseteq X`, then
+the classes pushed forward by $`f` vanish in the relative singular homology $`H_n(X, A)`
+({forward}`TopPair.map_comp_singularHomologyπ_eq_zero_of_homotopic`): $`f_* = g_*` by homotopy
+invariance ({name}`ContinuousMap.singularHomologyFunctor_map_eq_of_homotopic`), and $`g` factors
+through $`A`, whose classes vanish relative to $`A`
+({name}`TopPair.homologyMap_comp_singularHomologyπ`).
 
 For instance, the core of a framed tube that is homotopic to a map missing it has vanishing classes
 in the homology of the ambient manifold relative to the complement of the core. Both ingredients,
-homotopy invariance and relative homology, are in Hatcher, *Algebraic Topology*, §2.1.
+homotopy invariance and relative homology, are in Hatcher, _Algebraic Topology_, §2.1.
 -/
 
 public section
@@ -29,8 +33,9 @@ universe w
 
 namespace TopPair
 
-/-- **A map homotopic into the subspace vanishes in relative homology.** If `f : S → X` is homotopic
-to a map `g` with image in `A`, then `f_*` followed by the map to `H_n(X, A; N)` is zero. -/
+/-- *A map homotopic into the subspace vanishes in relative homology.* If $`f : S \to X` is
+homotopic to a map {lean}`g` with image in {lean}`A`, then $`f_*` followed by the map to
+$`H_n(X, A; N)` is zero. -/
 theorem map_comp_singularHomologyπ_eq_zero_of_homotopic {S X : Type w} [TopologicalSpace S]
     [TopologicalSpace X] {f g : C(S, X)} (H : f.Homotopic g) {A : Set X} (hg : ∀ s, g s ∈ A)
     {C : Type*} [Category C] [HasCoproducts.{w} C] [Preadditive C] [CategoryWithHomology C]

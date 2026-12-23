@@ -9,42 +9,46 @@ public import Mathlib.Geometry.Convex.ConvexSpace.CompactSpaceStdSimplex
 public import TauCeti.AlgebraicTopology.Singular.Subdivision.AffineChain
 public import TauCeti.Analysis.Normed.Affine.Centroid
 public import TauCeti.Geometry.Convex.ConvexSpace.Dist
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated barycentric subdivision produces small simplices
 
-Points of the standard simplex `StdSimplex ℝ N` on a finite type `N` are measured by their weight
-vectors `⇑w.weights : N → ℝ` with the sup metric, which induces the topology of the simplex. If the
-vertices of an affine `k`-simplex are pairwise at distance at most `d`, then the vertices of each
-simplex of its barycentric subdivision are pairwise at distance at most `k / (k + 1) * d`: they
+Points of the standard simplex `StdSimplex ℝ N` on a finite type $`N` are measured by their weight
+vectors $`w \colon N \to \mathbb{R}` with the sup metric, which induces the topology of the simplex. If the
+vertices of an affine $`k`-simplex are pairwise at distance at most $`d`, then the vertices of each
+simplex of its barycentric subdivision are pairwise at distance at most $`k / (k + 1) \cdot d`: they
 are the barycenters of a decreasing chain of faces, and the barycenter of a face with at most
-`k + 1` vertices lies within `k / (k + 1) * d` of each of its vertices. Since all points of the
-simplex are at distance at most `1`, the vertex tuples of the `n`-fold iterated subdivision of any
-affine `k`-chain are pairwise at distance at most `(k / (k + 1)) ^ n`.
+$`k + 1` vertices lies within $`k / (k + 1) \cdot d` of each of its vertices. Since all points of
+the simplex are at distance at most $`1`, the vertex tuples of the $`n`-fold iterated subdivision of
+any affine $`k`-chain are pairwise at distance at most $`(k / (k + 1))^n`.
 
-Combined with the Lebesgue number lemma, this shows that for every open cover `U` of a space `X`
-and every singular simplex `σ : Δᵐ → X`, all affine simplices of a sufficiently fine iterated
-subdivision are carried by `σ` into a single member of `U`. Since pushing affine chains forward
-along `σ` intertwines their subdivision with the barycentric subdivision of singular chains
-(`TauCeti.AffineChain.singularChain_subdivision`), this is the statement that every singular
-simplex becomes subordinate to `U` after sufficiently many barycentric subdivisions.
+Combined with the Lebesgue number lemma, this shows that for every open cover $`U` of a space $`X`
+and every singular simplex $`\sigma : \Delta^m \to X`, all affine simplices of a sufficiently fine
+iterated subdivision are carried by $`\sigma` into a single member of $`U`. Since pushing affine
+chains forward along $`\sigma` intertwines their subdivision with the barycentric subdivision of
+singular chains ({name}`TauCeti.AffineChain.singularChain_subdivision`), this is the statement that
+every singular simplex becomes subordinate to $`U` after sufficiently many barycentric subdivisions.
 
 ## Main results
 
-* `TauCeti.BarycentricSubdivision.dist_weights_affineMapMk_vertex_le_of_le`: vertices indexed by
-  `i ≤ j` satisfy the finer bound `(j - i) / (k + 1 - i) * d`.
-* `TauCeti.BarycentricSubdivision.dist_weights_affineMapMk_vertex_le`: subdivision shrinks the
-  distances between the vertices of an affine simplex by the factor `k / (k + 1)`.
-* `TauCeti.AffineChain.dist_weights_le_of_mem_support_subdivision_iterate`: the vertex tuples of the
-  `n`-fold subdivision of an affine `k`-chain are pairwise at distance at most `(k / (k + 1)) ^ n`.
-* `ContinuousMap.exists_pos_forall_range_subset_of_dist_weights_lt`: a Lebesgue number for an
-  open cover pulled back along a singular simplex, bounding the distances between vertices.
-* `ContinuousMap.exists_forall_mem_support_subdivision_iterate_range_subset`: every affine
+* {forward}`TauCeti.BarycentricSubdivision.dist_weights_affineMapMk_vertex_le_of_le`: vertices
+  indexed by $`i \le j` satisfy the finer bound $`(j - i) / (k + 1 - i) \cdot d`.
+* {forward}`TauCeti.BarycentricSubdivision.dist_weights_affineMapMk_vertex_le`: subdivision shrinks
+  the distances between the vertices of an affine simplex by the factor $`k / (k + 1)`.
+* {forward}`TauCeti.AffineChain.dist_weights_le_of_mem_support_subdivision_iterate`: the vertex
+  tuples of the $`n`-fold subdivision of an affine $`k`-chain are pairwise at distance at most
+  $`(k / (k + 1))^n`.
+* {forward}`ContinuousMap.exists_pos_forall_range_subset_of_dist_weights_lt`: a Lebesgue number for
+  an open cover pulled back along a singular simplex, bounding the distances between vertices.
+* {forward}`ContinuousMap.exists_forall_mem_support_subdivision_iterate_range_subset`: every affine
   simplex of a sufficiently fine iterated subdivision is carried into a member of the cover.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.1, proof of Proposition 2.21, steps (2) and (4).
+* A. Hatcher, _Algebraic Topology_, Section 2.1, proof of Proposition 2.21, steps (2) and (4).
 -/
 
 public section
@@ -59,8 +63,8 @@ variable {N : Type*} [Fintype N]
 
 namespace BarycentricSubdivision
 
-/-- The distance between subdivision vertices indexed by `i ≤ j` is bounded by
-`(j - i) / (k + 1 - i)` times the original diameter bound. -/
+/-- The distance between subdivision vertices indexed by $`i \le j` is bounded by
+$`(j - i) / (k + 1 - i)` times the original diameter bound. -/
 theorem dist_weights_affineMapMk_vertex_le_of_le {k : ℕ}
     (v : Fin (k + 1) → StdSimplex ℝ N) {d : ℝ}
     (hd : ∀ i j, dist ⇑(v i).weights ⇑(v j).weights ≤ d) (π : Perm (Fin (k + 1)))
@@ -81,9 +85,9 @@ theorem dist_weights_affineMapMk_vertex_le_of_le {k : ℕ}
     ring
   rwa [heq] at h
 
-/-- **Barycentric subdivision shrinks simplices.** If the vertices of an affine `k`-simplex in a
-standard simplex are pairwise at distance at most `d`, then so are the vertices of each simplex of
-its barycentric subdivision, up to the factor `k / (k + 1)`. -/
+/-- *Barycentric subdivision shrinks simplices.* If the vertices of an affine {lean}`k`-simplex in a
+standard simplex are pairwise at distance at most {lean}`d`, then so are the vertices of each
+simplex of its barycentric subdivision, up to the factor $`k / (k + 1)`. -/
 theorem dist_weights_affineMapMk_vertex_le {k : ℕ} (v : Fin (k + 1) → StdSimplex ℝ N) {d : ℝ}
     (hd : ∀ i j, dist ⇑(v i).weights ⇑(v j).weights ≤ d) (π : Perm (Fin (k + 1)))
     (i j : Fin (k + 1)) :
@@ -109,9 +113,9 @@ end BarycentricSubdivision
 
 namespace AffineChain
 
-/-- If the vertex tuples in the support of an affine `k`-chain are pairwise at distance at most
-`d`, then those of its barycentric subdivision are pairwise at distance at most
-`k / (k + 1) * d`. -/
+/-- If the vertex tuples in the support of an affine {lean}`k`-chain are pairwise at distance at
+most {lean}`d`, then those of its barycentric subdivision are pairwise at distance at most
+$`k / (k + 1) \cdot d`. -/
 theorem dist_weights_le_of_mem_support_subdivision {k : ℕ}
     {c : (Fin (k + 1) → StdSimplex ℝ N) →₀ ℤ} {d : ℝ}
     (hc : ∀ v ∈ c.support, ∀ i j, dist ⇑(v i).weights ⇑(v j).weights ≤ d)
@@ -125,8 +129,8 @@ theorem dist_weights_le_of_mem_support_subdivision {k : ℕ}
   obtain rfl := mem_singleton.1 (Finsupp.support_single_subset hπ)
   exact BarycentricSubdivision.dist_weights_affineMapMk_vertex_le v (hc v hv) π i j
 
-/-- The vertex tuples of the `n`-fold barycentric subdivision of an affine `k`-chain in a standard
-simplex are pairwise at distance at most `(k / (k + 1)) ^ n`. -/
+/-- The vertex tuples of the {lean}`n`-fold barycentric subdivision of an affine {lean}`k`-chain in
+a standard simplex are pairwise at distance at most $`(k / (k + 1))^n`. -/
 theorem dist_weights_le_of_mem_support_subdivision_iterate {k n : ℕ}
     {c : (Fin (k + 1) → StdSimplex ℝ N) →₀ ℤ} {u : Fin (k + 1) → StdSimplex ℝ N}
     (hu : u ∈ ((subdivision _ k)^[n] c).support) (i j : Fin (k + 1)) :
@@ -149,9 +153,10 @@ namespace ContinuousMap
 
 variable {N : Type*} [Fintype N] {X : Type*} [TopologicalSpace X]
 
-/-- **Lebesgue number of a singular simplex.** For an open cover `U` of `X` and a singular
-simplex `σ : StdSimplex ℝ N → X`, there is `δ > 0` such that every affine simplex whose vertices
-are pairwise at distance less than `δ` is carried by `σ` into a single member of `U`. -/
+/-- *Lebesgue number of a singular simplex.* For an open cover {lean}`U` of {lean}`X` and a singular
+simplex {lean}`σ : StdSimplex ℝ N → X`, there is $`\delta > 0` such that every affine simplex whose
+vertices are pairwise at distance less than $`\delta` is carried by {lean}`σ` into a single member
+of {lean}`U`. -/
 theorem exists_pos_forall_range_subset_of_dist_weights_lt (σ : C(StdSimplex ℝ N, X))
     {ι : Type*} {U : ι → Set X} (hU : ∀ i, IsOpen (U i)) (hcov : ⋃ i, U i = Set.univ) :
     ∃ δ > 0, ∀ {k : ℕ} (v : Fin (k + 1) → StdSimplex ℝ N),
@@ -190,10 +195,11 @@ open TauCeti.AffineChain
 
 variable {N : Type*} [Finite N] {X : Type*} [TopologicalSpace X]
 
-/-- **Iterated subdivision is eventually subordinate to an open cover.** For an open cover `U` of
-`X`, a singular simplex `σ : StdSimplex ℝ N → X` and a dimension `k`, there is `n₀` such that for
-all `n ≥ n₀` and every affine `k`-chain `c`, each affine simplex of the `n`-fold barycentric
-subdivision of `c` is carried by `σ` into a single member of `U`. -/
+/-- *Iterated subdivision is eventually subordinate to an open cover.* For an open cover {lean}`U`
+of {lean}`X`, a singular simplex {lean}`σ : StdSimplex ℝ N → X` and a dimension {lean}`k`, there is
+$`n_0` such that for all $`n \ge n_0` and every affine {lean}`k`-chain $`c`, each affine simplex of
+the $`n`-fold barycentric subdivision of $`c` is carried by {lean}`σ` into a single member of
+{lean}`U`. -/
 theorem exists_forall_mem_support_subdivision_iterate_range_subset (σ : C(StdSimplex ℝ N, X))
     {ι : Type*} {U : ι → Set X} (hU : ∀ i, IsOpen (U i)) (hcov : ⋃ i, U i = Set.univ) (k : ℕ) :
     ∃ n₀, ∀ n ≥ n₀, ∀ (c : (Fin (k + 1) → StdSimplex ℝ N) →₀ ℤ),

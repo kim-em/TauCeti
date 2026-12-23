@@ -7,33 +7,38 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Subdivision.AffineChain
 import TauCeti.Algebra.Homology.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Barycentric subdivision is chain homotopic to the identity
 
-This file constructs the prism operator `P` of barycentric subdivision `S` and proves the chain
-homotopy formula `∂ P + P ∂ = 1 - S`, first on affine chains and then on singular chains with
-coefficients in an object `R` of a preadditive category with coproducts. On the standard simplex
-`Δᵏ`, the operator is given by Hatcher's recursion `P Δᵏ = b · (Δᵏ - S Δᵏ - P ∂Δᵏ)`, where `b` is
-the cone from the barycenter of `Δᵏ`; it is extended to all affine chains, and to singular chains,
-by naturality. Consequently barycentric subdivision induces the identity on singular homology.
-This is the step of the small-chains theorem that replaces a singular chain by its iterated
-subdivision without changing its homology class.
+This file constructs the prism operator $`P` of barycentric subdivision $`S` and proves the chain
+homotopy formula $`\partial P + P \partial = 1 - S`, first on affine chains and then on singular
+chains with coefficients in an object $`R` of a preadditive category with coproducts. On the
+standard simplex $`\Delta^k`, the operator is given by Hatcher's recursion
+$`P \Delta^k = b \cdot (\Delta^k - S \Delta^k - P \partial\Delta^k)`, where $`b` is the cone from
+the barycenter of $`\Delta^k`; it is extended to all affine chains, and to singular chains, by
+naturality. Consequently barycentric subdivision induces the identity on singular homology. This is
+the step of the small-chains theorem that replaces a singular chain by its iterated subdivision
+without changing its homology class.
 
 ## Main definitions and results
 
-* `TauCeti.AffineChain.prism`: the prism operator on affine chains in a convex space, with
-  `TauCeti.AffineChain.boundary_prism_add_prism_boundary`: `∂ (P c) + P (∂ c) = c - S c`.
-* `TauCeti.singularPrismX`: the prism operator on singular chains, natural in the space
-  (`TauCeti.singularPrismX_naturality`).
-* `TauCeti.singularSubdivisionHomotopy`: the chain homotopy from the identity of the singular chain
-  complex to its barycentric subdivision.
-* `TauCeti.homologyMap_singularSubdivisionChainMap`: barycentric subdivision induces the identity
-  on singular homology.
+* {forward}`TauCeti.AffineChain.prism`: the prism operator on affine chains in a convex space, with
+  {forward}`TauCeti.AffineChain.boundary_prism_add_prism_boundary`:
+  $`\partial (P c) + P (\partial c) = c - S c`.
+* {forward}`TauCeti.singularPrismX`: the prism operator on singular chains, natural in the space
+  ({forward}`TauCeti.singularPrismX_naturality`).
+* {forward}`TauCeti.singularSubdivisionHomotopy`: the chain homotopy from the identity of the
+  singular chain complex to its barycentric subdivision.
+* {forward}`TauCeti.homologyMap_singularSubdivisionChainMap`: barycentric subdivision induces the
+  identity on singular homology.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.1, proof of Proposition 2.21, step (2).
+* A. Hatcher, _Algebraic Topology_, Section 2.1, proof of Proposition 2.21, step (2).
 -/
 
 public section
@@ -55,8 +60,9 @@ section Prism
 variable [ConvexSpace ℝ E] [ConvexSpace ℝ F]
 
 /-- The prism operator on the standard simplex, defined by Hatcher's recursion
-`P Δᵏ = b · (Δᵏ - S Δᵏ - P ∂Δᵏ)`, where `b` is the barycenter of `Δᵏ`, `S` is the barycentric
-subdivision and `P ∂Δᵏ` is computed from `P Δᵏ⁻¹` through the facet inclusions. -/
+$`P \Delta^k = b \cdot (\Delta^k - S \Delta^k - P \partial\Delta^k)`, where $`b` is the barycenter
+of $`\Delta^k`, $`S` is the barycentric subdivision and $`P \partial\Delta^k` is computed from
+$`P \Delta^{k-1}` through the facet inclusions. -/
 def prismModel (k : ℕ) : (Fin (k + 2) → StdSimplex ℝ (Fin (k + 1))) →₀ ℤ :=
   match k with
   | 0 => 0
@@ -66,10 +72,10 @@ def prismModel (k : ℕ) : (Fin (k + 2) → StdSimplex ℝ (Fin (k + 1))) →₀
         (prismModel k))
 
 variable (E) in
-/-- The prism operator on affine chains: a vertex tuple `v` is sent to the image of the prism
-operator of the standard simplex under the affine map with vertices `v`. It is a chain homotopy
+/-- The prism operator on affine chains: a vertex tuple $`v` is sent to the image of the prism
+operator of the standard simplex under the affine map with vertices $`v`. It is a chain homotopy
 between the identity and the barycentric subdivision
-(`TauCeti.AffineChain.boundary_prism_add_prism_boundary`). -/
+({forward}`TauCeti.AffineChain.boundary_prism_add_prism_boundary`). -/
 def prism (k : ℕ) : ((Fin (k + 1) → E) →₀ ℤ) →ₗ[ℤ] ((Fin (k + 2) → E) →₀ ℤ) :=
   linearCombination ℤ fun v ↦ map (StdSimplex.affineMapMk (R := ℝ) v) (k + 1) (prismModel k)
 
@@ -169,8 +175,8 @@ private lemma boundary_prism_add_prism_boundary_simplex (k : ℕ) :
       LinearMap.zero_apply, map_zero, add_zero] at this
     exact this
 
-/-- **The prism operator is a chain homotopy from the identity to the barycentric subdivision.**
-For an affine chain `c` of positive degree, `∂ (P c) + P (∂ c) = c - S c`. -/
+/-- *The prism operator is a chain homotopy from the identity to the barycentric subdivision.*
+For an affine chain {lean}`c` of positive degree, $`\partial (P c) + P (\partial c) = c - S c`. -/
 theorem boundary_prism_add_prism_boundary (k : ℕ) (c : (Fin (k + 2) → E) →₀ ℤ) :
     boundary E (k + 1) (prism E (k + 1) c) + prism E k (boundary E k c) =
       c - subdivision E (k + 1) c :=
@@ -186,9 +192,9 @@ open AffineChain
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCoproducts.{w} C] (R : C)
   (X : TopCat.{w})
 
-/-- The prism operator on singular `n`-chains of `X` with coefficients in `R`: the summand of a
-singular simplex `σ` is sent to the push-forward along `σ` of the prism operator of the standard
-simplex. -/
+/-- The prism operator on singular {lean}`n`-chains of {lean}`X` with coefficients in {lean}`R`: the
+summand of a singular simplex $`\sigma` is sent to the push-forward along $`\sigma` of the prism
+operator of the standard simplex. -/
 def singularPrismX (n : ℕ) :
     ((TopCat.toSSet.obj X).chainComplex R).X n ⟶ ((TopCat.toSSet.obj X).chainComplex R).X (n + 1) :=
   Cofan.IsColimit.desc ((TopCat.toSSet.obj X).isColimitChainComplexXCofan R n) fun σ ↦
@@ -201,7 +207,7 @@ lemma ιChainComplex_singularPrismX {n : ℕ} (σ : TopCat.toSSet.obj X _⦋n⦌
       singularChain R (X.toSSetObjEquiv _ σ) (n + 1) (prismModel n) :=
   Cofan.IsColimit.fac _ _ σ
 
-/-- The singular prism operator vanishes on `0`-chains. -/
+/-- The singular prism operator vanishes on $`0`-chains. -/
 @[simp]
 lemma singularPrismX_zero : singularPrismX R X 0 = 0 := by
   ext σ
@@ -216,7 +222,7 @@ lemma singularPrismX_naturality {Y : TopCat.{w}} (f : X ⟶ Y) (n : ℕ) :
   simp [SSet.ι_chainComplexMap_f_assoc, singularChain_comp_map]
 
 /-- The chain homotopy formula for the singular prism operator in positive degrees:
-`∂ P + P ∂ = 1 - S`. -/
+$`\partial P + P \partial = 1 - S`. -/
 lemma singularPrismX_boundary_add_boundary_singularPrismX (n : ℕ) :
     ((TopCat.toSSet.obj X).chainComplex R).d (n + 1) n ≫ singularPrismX R X n +
         singularPrismX R X (n + 1) ≫ ((TopCat.toSSet.obj X).chainComplex R).d (n + 2) (n + 1) =
@@ -233,9 +239,9 @@ lemma singularPrismX_boundary_add_boundary_singularPrismX (n : ℕ) :
   simp only [map_zsmul]
   exact add_comm _ _
 
-/-- **Barycentric subdivision is chain homotopic to the identity.** The singular prism operator
-is a chain homotopy from the identity of the singular chain complex of `X` with coefficients in
-`R` to its barycentric subdivision. -/
+/-- *Barycentric subdivision is chain homotopic to the identity.* The singular prism operator is a
+chain homotopy from the identity of the singular chain complex of {lean}`X` with coefficients in
+{lean}`R` to its barycentric subdivision. -/
 def singularSubdivisionHomotopy : Homotopy (𝟙 _) (singularSubdivisionChainMap R X) :=
   Homotopy.equivSubZero.symm <| Homotopy.mkChainComplex _ (singularPrismX R X) (by simp)
     fun n ↦ by simp [singularPrismX_boundary_add_boundary_singularPrismX]

@@ -9,38 +9,44 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.KoszulBraiding
 public import TauCeti.AlgebraicTopology.Singular.AlexanderWhitney.Basic
 public import TauCeti.AlgebraicTopology.Singular.Shuffle
 public import TauCeti.CategoryTheory.Monoidal.Cartesian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The singular Alexander–Whitney and shuffle maps and the interchange of factors
 
-For spaces `X` and `Y`, the Alexander–Whitney map `C(X × Y; R ⊗ S) ⟶ C(X; R) ⊗ C(Y; S)` on
-singular chains, followed by the Koszul braiding `x ⊗ y ↦ (-1)^(p * q) y ⊗ x`, is chain homotopic
-to the map induced by the swap `X × Y ⟶ Y × X` and the coefficient braiding, followed by the
-Alexander–Whitney map of `Y × X` (`TopCat.alexanderWhitneyKoszulBraidingHomotopy`).  Precomposing
-with the diagonal, the Alexander–Whitney diagonal of a coefficient morphism `u : T ⟶ R ⊗ S`
-followed by the Koszul braiding is chain homotopic to the Alexander–Whitney diagonal of
-`u ≫ (β_ R S).hom` (`TopCat.alexanderWhitneyDiagonalKoszulBraidingHomotopy`).  This is the
-chain-level form of the graded commutativity of the cup product.  Both homotopies are natural in
-the spaces (`TopCat.alexanderWhitneyKoszulBraidingHomotopy_hom_naturality` and
-`TopCat.alexanderWhitneyDiagonalKoszulBraidingHomotopy_hom_naturality`), so they descend to
+For spaces $`X` and $`Y`, the Alexander–Whitney map
+$`C(X \times Y; R \otimes S) \longrightarrow C(X; R) \otimes C(Y; S)` on singular chains, followed
+by the Koszul braiding $`x \otimes y \mapsto (-1)^{p \cdot q} y \otimes x`, is chain homotopic to
+the map induced by the swap $`X \times Y \longrightarrow Y \times X` and the coefficient braiding,
+followed by the Alexander–Whitney map of $`Y \times X`
+({forward}`TopCat.alexanderWhitneyKoszulBraidingHomotopy`). Precomposing with the diagonal, the
+Alexander–Whitney diagonal of a coefficient morphism $`u : T \longrightarrow R \otimes S` followed
+by the Koszul braiding is chain homotopic to the Alexander–Whitney diagonal of $`u` followed by the
+braiding $`\beta_{R, S} : R \otimes S \longrightarrow S \otimes R`
+({forward}`TopCat.alexanderWhitneyDiagonalKoszulBraidingHomotopy`). This is the chain-level form of
+the graded commutativity of the cup product. Both homotopies are natural in the spaces
+({forward}`TopCat.alexanderWhitneyKoszulBraidingHomotopy_hom_naturality` and
+{forward}`TopCat.alexanderWhitneyDiagonalKoszulBraidingHomotopy_hom_naturality`), so they descend to
 relative chains.
 
 Both homotopies are transported from the simplicial statement
-`SSet.alexanderWhitneyKoszulBraidingHomotopy` along the comparison map
-`Sing (X × Y) ⟶ Sing X × Sing Y`, which commutes with the swaps
-(`CategoryTheory.Functor.map_braiding_hom_comp_prodComparison`).
+{name}`SSet.alexanderWhitneyKoszulBraidingHomotopy` along the comparison map
+$`\operatorname{Sing}(X \times Y) \longrightarrow \operatorname{Sing}(X) \times \operatorname{Sing}(Y)`,
+which commutes with the swaps ({name}`CategoryTheory.Functor.map_braiding_hom_comp_prodComparison`).
 
 The shuffle map commutes with the interchange of factors on the nose: the Koszul braiding followed
-by the shuffle map of `Y × X` is the shuffle map of `X × Y` followed by the coefficient braiding
-and the swap (`TopCat.tensorBraiding_hom_comp_shuffle`), transported from the simplicial
-statement `SSet.tensorBraiding_hom_comp_shuffle` along the comparison map
-`Sing X × Sing Y ⟶ Sing (X × Y)`.  This is the chain-level form of the graded commutativity of the
-homology cross product.
+by the shuffle map of $`Y \times X` is the shuffle map of $`X \times Y` followed by the coefficient
+braiding and the swap ({forward}`TopCat.tensorBraiding_hom_comp_shuffle`), transported from the
+simplicial statement {name}`SSet.tensorBraiding_hom_comp_shuffle` along the comparison map
+$`\operatorname{Sing}(X) \times \operatorname{Sing}(Y) \longrightarrow \operatorname{Sing}(X \times Y)`.
+This is the chain-level form of the graded commutativity of the homology cross product.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.2, Theorem 3.11.
-* S. Eilenberg and S. Mac Lane, *On the groups `H(Π, n)`, I*, Ann. of Math. 58 (1953), on the
+* A. Hatcher, _Algebraic Topology_, Section 3.2, Theorem 3.11.
+* S. Eilenberg and S. Mac Lane, _On the groups $`H(\Pi, n)`, I_, Ann. of Math. 58 (1953), on the
   commutativity of the shuffle product.
 -/
 
@@ -62,11 +68,12 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCoproducts.{w} C] [Mo
   [∀ (X : C) (J : Type w), PreservesColimitsOfShape (Discrete J) (tensorLeft X)]
   [∀ (X : C) (J : Type w), PreservesColimitsOfShape (Discrete J) (tensorRight X)]
 
-/-- **The singular Alexander–Whitney map commutes with the interchange of factors up to
-homotopy**: the Alexander–Whitney map `C(X × Y; R ⊗ S) ⟶ C(X; R) ⊗ C(Y; S)` followed by the Koszul
-braiding, `x ⊗ y ↦ (-1)^(p * q) y ⊗ x` in bidegree `(p, q)`, is chain homotopic to the coefficient
-braiding `R ⊗ S ⟶ S ⊗ R` followed by the map induced by the swap `X × Y ⟶ Y × X` and the
-Alexander–Whitney map of `Y × X`. -/
+/-- *The singular Alexander–Whitney map commutes with the interchange of factors up to homotopy*:
+the Alexander–Whitney map $`C(X \times Y; R \otimes S) \longrightarrow C(X; R) \otimes C(Y; S)`
+followed by the Koszul braiding, $`x \otimes y \mapsto (-1)^{p \cdot q} y \otimes x` in bidegree
+$`(p, q)`, is chain homotopic to the coefficient braiding $`R \otimes S \longrightarrow S \otimes R`
+followed by the map induced by the swap $`X \times Y \longrightarrow Y \times X` and the
+Alexander–Whitney map of $`Y \times X`. -/
 def alexanderWhitneyKoszulBraidingHomotopy (X Y : TopCat.{w}) (R S : C) :
     Homotopy (alexanderWhitney X Y R S ≫ (HomologicalComplex.tensorBraiding
         ((toSSet.obj X).chainComplex R) ((toSSet.obj Y).chainComplex S)).hom)
@@ -81,9 +88,10 @@ def alexanderWhitneyKoszulBraidingHomotopy (X Y : TopCat.{w}) (R S : C) :
           ← toSSet.map_braiding_hom_comp_prodComparison, Functor.map_comp_assoc,
           NatTrans.naturality_assoc, NatTrans.naturality_assoc]
 
-/-- The homotopy of `TopCat.alexanderWhitneyKoszulBraidingHomotopy` is natural in both spaces:
-maps `f : X ⟶ X'` and `g : Y ⟶ Y'` intertwine it with the homotopy for `X'` and `Y'`, the chains of
-the target being mapped by `g` and `f` in the interchanged order. -/
+/-- The homotopy of {name}`TopCat.alexanderWhitneyKoszulBraidingHomotopy` is natural in both spaces:
+maps $`f : X \longrightarrow X'` and $`g : Y \longrightarrow Y'` intertwine it with the homotopy for
+{lean}`X'` and {lean}`Y'`, the chains of the target being mapped by {lean}`g` and {lean}`f` in the
+interchanged order. -/
 @[reassoc]
 lemma alexanderWhitneyKoszulBraidingHomotopy_hom_naturality {X X' Y Y' : TopCat.{w}}
     (f : X ⟶ X') (g : Y ⟶ Y') (R S : C) (i j : ℕ) :
@@ -97,11 +105,13 @@ lemma alexanderWhitneyKoszulBraidingHomotopy_hom_naturality {X X' Y Y' : TopCat.
     ← SSet.chainComplexMap_f_comp_assoc,
     SSet.alexanderWhitneyKoszulBraidingHomotopy_hom_naturality]
 
-/-- **The singular shuffle map is graded commutative**: the Koszul braiding
-`C(X; R) ⊗ C(Y; S) ⟶ C(Y; S) ⊗ C(X; R)`, `x ⊗ y ↦ (-1)^(p * q) y ⊗ x` in bidegree `(p, q)`,
-followed by the shuffle map of `Y × X`, is the shuffle map of `X × Y` followed by the maps induced
-by the coefficient braiding `R ⊗ S ⟶ S ⊗ R` and the swap `X × Y ⟶ Y × X`. This is an equality of
-chain maps, transported from `SSet.tensorBraiding_hom_comp_shuffle`. -/
+/-- *The singular shuffle map is graded commutative*: the Koszul braiding
+$`C(X; R) \otimes C(Y; S) \longrightarrow C(Y; S) \otimes C(X; R)`,
+$`x \otimes y \mapsto (-1)^{p \cdot q} y \otimes x` in bidegree $`(p, q)`, followed by the shuffle
+map of $`Y \times X`, is the shuffle map of $`X \times Y` followed by the maps induced by the
+coefficient braiding $`R \otimes S \longrightarrow S \otimes R` and the swap
+$`X \times Y \longrightarrow Y \times X`. This is an equality of chain maps, transported from
+{name}`SSet.tensorBraiding_hom_comp_shuffle`. -/
 @[reassoc]
 lemma tensorBraiding_hom_comp_shuffle (X Y : TopCat.{w}) (R S : C) :
     (HomologicalComplex.tensorBraiding ((toSSet.obj X).chainComplex R)
@@ -119,9 +129,10 @@ lemma tensorBraiding_hom_comp_shuffle (X Y : TopCat.{w}) (R S : C) :
 
 variable {R S T : C}
 
-/-- **The Alexander–Whitney diagonal commutes with the interchange of factors up to homotopy**:
-the Alexander–Whitney diagonal `C(X; T) ⟶ C(X; R) ⊗ C(X; S)` of `u : T ⟶ R ⊗ S` followed by the
-Koszul braiding is chain homotopic to the Alexander–Whitney diagonal of `u ≫ (β_ R S).hom`. -/
+/-- *The Alexander–Whitney diagonal commutes with the interchange of factors up to homotopy*: the
+Alexander–Whitney diagonal $`C(X; T) \longrightarrow C(X; R) \otimes C(X; S)` of
+$`u : T \longrightarrow R \otimes S` followed by the Koszul braiding is chain homotopic to the
+Alexander–Whitney diagonal of {lean}`u ≫ (β_ R S).hom`. -/
 def alexanderWhitneyDiagonalKoszulBraidingHomotopy (X : TopCat.{w}) (u : T ⟶ R ⊗ S) :
     Homotopy (X.alexanderWhitneyDiagonal u ≫ (HomologicalComplex.tensorBraiding
         ((toSSet.obj X).chainComplex R) ((toSSet.obj X).chainComplex S)).hom)
@@ -136,8 +147,8 @@ def alexanderWhitneyDiagonalKoszulBraidingHomotopy (X : TopCat.{w}) (u : T ⟶ R
           NatTrans.comp_app,
           Category.assoc]
 
-/-- The homotopy of `TopCat.alexanderWhitneyDiagonalKoszulBraidingHomotopy` is natural in the
-space: a map `f : X ⟶ Y` intertwines it with the homotopy for `Y`. -/
+/-- The homotopy of {name}`TopCat.alexanderWhitneyDiagonalKoszulBraidingHomotopy` is natural in the
+space: a map $`f : X \longrightarrow Y` intertwines it with the homotopy for {lean}`Y`. -/
 @[reassoc]
 lemma alexanderWhitneyDiagonalKoszulBraidingHomotopy_hom_naturality {X Y : TopCat.{w}}
     (f : X ⟶ Y) (u : T ⟶ R ⊗ S) (i j : ℕ) :

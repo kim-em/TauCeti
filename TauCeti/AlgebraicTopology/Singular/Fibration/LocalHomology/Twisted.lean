@@ -11,96 +11,108 @@ public import TauCeti.AlgebraicTopology.Singular.Twisted.Constant.Naturality
 public import TauCeti.AlgebraicTopology.Singular.Twisted.LivesOver
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Excision
 import TauCeti.AlgebraicTopology.Singular.Twisted.Coefficients
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local homology of a Serre fibration along a fibre, with local coefficients
 
-Let `p : E → B` be a Serre fibration over a `T₁` space `B`, and `b` a point of `B` in the source
-of an open partial homeomorphism `e : B → V` to a real normed space of finite dimension `r`, such
-as a chart of a topological manifold modelled on `V`. Let `L` be a local coefficient system on the
-base. This file computes the local homology `Hₖ(E, E ∖ F; p*L)` of `E` along the fibre
-`F = p⁻¹(b)`, with coefficients in the pulled-back system `p*L`:
+Let $`p : E \to B` be a Serre fibration over a $`T_1` space $`B`, and $`b` a point of $`B` in the
+source of an open partial homeomorphism $`e : B \to V` to a real normed space of finite dimension
+$`r`, such as a chart of a topological manifold modelled on $`V`. Let $`L` be a local coefficient
+system on the base. This file computes the local homology $`H_k(E, E \setminus F; p^*L)` of $`E`
+along the fibre $`F = p^{-1}(b)`, with coefficients in the pulled-back system $`p\cdot L`:
 
-* it is the local homology with constant coefficients in the fibre `L_b` of `L` over `b`,
-  `Hₖ(E, E ∖ F; p*L) ≅ Hₖ(E, E ∖ F; L_b)`
-  (`TauCeti.TopCat.twistedHomologyComplFiberConstantIso`);
-* hence `Hₙ₊ᵣ(E, E ∖ F; p*L) ≅ Hₙ(F; L_b)` (`TauCeti.TopCat.twistedHomologyComplFiberIso`), and
-  `Hₘ(E, E ∖ F; p*L) = 0` for `m < r` (`TauCeti.TopCat.isZero_twistedHomology_complFiber`);
-* for the identity of `B`, the twisted local homology of `B` at `b` in the top degree is the fibre
-  of `L`, `H_r(B, B ∖ {b}; L) ≅ L_b` (`TauCeti.TopCat.twistedHomologyComplSingletonIso`).
+* it is the local homology with constant coefficients in the fibre $`L_b` of $`L` over $`b`,
+  $`H_k(E, E \setminus F; p^*L) \cong H_k(E, E \setminus F; L_b)`
+  ({forward}`TauCeti.TopCat.twistedHomologyComplFiberConstantIso`);
+* hence $`H_{n+r}(E, E \setminus F; p^*L) \cong H_n(F; L_b)`
+  ({forward}`TauCeti.TopCat.twistedHomologyComplFiberIso`), and $`H_m(E, E \setminus F; p^*L) = 0`
+  for $`m < r` ({forward}`TauCeti.TopCat.isZero_twistedHomology_complFiber`);
+* for the identity of $`B`, the twisted local homology of $`B` at $`b` in the top degree is the
+  fibre of $`L`, $`H_r(B, B \setminus \{b\}; L) \cong L_b`
+  ({forward}`TauCeti.TopCat.twistedHomologyComplSingletonIso`).
 
-Composing with the map of pairs `(E, ∅) → (E, E ∖ F)` gives a map
-`Hₙ₊ᵣ(E; p*L) → Hₙ(F; L_b)`; this file does not define the composite. For `L` the orientation
-local system `or_B` of a manifold base, it is the twisted form of the shriek map of the inclusion
-of the point `b`. This form is needed when `B` is not orientable, since `B` then has a fundamental
-class only in `H_r(B; or_B)`.
+Composing with the map of pairs $`(E, \emptyset) \to (E, E \setminus F)` gives a map
+$`H_{n+r}(E; p^*L) \to H_n(F; L_b)`; this file does not define the composite. For $`L` the
+orientation local system $`or_B` of a manifold base, it is the twisted form of the shriek map of the
+inclusion of the point $`b`. This form is needed when $`B` is not orientable, since $`B` then has a
+fundamental class only in $`H_r(B; or_B)`.
 
-These identifications are natural in maps of fibrations. For a second map `p' : E' ⟶ B` and a map
-`f : E ⟶ E'` over `B`, the map `Hₘ(E, E ∖ F; p*L) → Hₘ(E', E' ∖ F'; p'*L)` induced by `f`
-(`TauCeti.LocalCoefficientSystem.fiberComplTwistedHomologyMap`) becomes the map induced by `f` with
-constant coefficients `L_b` (`TauCeti.TopCat.twistedHomologyComplFiberConstantIso_hom_naturality`),
-and, for Serre fibrations, the map induced on the homology of the fibres by the restriction
-`F ⟶ F'` of `f` (`TauCeti.TopCat.twistedHomologyComplFiberIso_hom_naturality`). So the twisted
-shriek maps commute with `f` (the source's Proposition 2.12 with local coefficients), and `f_* α`
-lives over the fundamental class exactly when `f` does not kill the twisted shriek image of `α`
-(the step of the source's Corollary 2.13 that passes from the fibre to the total space).
+These identifications are natural in maps of fibrations. For a second map
+$`p' : E' \longrightarrow B` and a map $`f : E \longrightarrow E'` over $`B`, the map
+$`H_m(E, E \setminus F; p^*L) \to H_m(E', E' \setminus F'; p'^*L)` induced by $`f`
+({name}`TauCeti.LocalCoefficientSystem.fiberComplTwistedHomologyMap`) becomes the map induced by
+$`f` with constant coefficients $`L_b`
+({forward}`TauCeti.TopCat.twistedHomologyComplFiberConstantIso_hom_naturality`), and, for Serre
+fibrations, the map induced on the homology of the fibres by the restriction $`F \longrightarrow F'`
+of $`f` ({forward}`TauCeti.TopCat.twistedHomologyComplFiberIso_hom_naturality`). So the twisted
+shriek maps commute with $`f` (the source's Proposition 2.12 with local coefficients), and
+$`f_* \alpha` lives over the fundamental class exactly when $`f` does not kill the twisted shriek
+image of $`\alpha` (the step of the source's Corollary 2.13 that passes from the fibre to the total
+space).
 
 ## The computation
 
-Choose a ball of positive radius `ε` about `e b` inside the target of `e`, and let `U` be its
-preimage in the source of `e` (`OpenPartialHomeomorph.chartBall`). Excision with local coefficients
-(`TopPair.isIso_twistedHomologyMap_excisionMap_of_isClosed_subset`) identifies `Hₖ(E, E ∖ F; p*L)`
-with the local homology of the open set `p⁻¹(U)` along `F`, with coefficients in the restriction of
-`p*L`. That restriction is the pullback of `L` along the restriction of `p` to `p⁻¹(U)`, a map into
-`U`, and straight lines to `e b` in the chart contract every map into `U` onto the constant map at
-`b` (`OpenPartialHomeomorph.chartBallHomotopy`). So the restricted system is constant, with fibre
-`L_b` (`TauCeti.TopCat.chartBallPullbackIsoConstant`, an instance of
-`TauCeti.LocalCoefficientSystem.pullbackIsoConstantOfHomotopy`): at a point `z` the
-identification is transport by `L` along the path from `p z` to `b` traced by that homotopy.
+Choose a ball of positive radius $`\varepsilon` about $`e(b)` inside the target of $`e`, and let
+$`U` be its preimage in the source of $`e` ({name}`OpenPartialHomeomorph.chartBall`). Excision with
+local coefficients ({name}`TopPair.isIso_twistedHomologyMap_excisionMap_of_isClosed_subset`)
+identifies $`H_k(E, E \setminus F; p^*L)` with the local homology of the open set $`p^{-1}(U)` along
+$`F`, with coefficients in the restriction of $`p\cdot L`. That restriction is the pullback of $`L`
+along the restriction of $`p` to $`p^{-1}(U)`, a map into $`U`, and straight lines to $`e(b)` in the
+chart contract every map into $`U` onto the constant map at $`b`
+({name}`OpenPartialHomeomorph.chartBallHomotopy`). So the restricted system is constant, with fibre
+$`L_b` ({forward}`TauCeti.TopCat.chartBallPullbackIsoConstant`, an instance of
+{name}`TauCeti.LocalCoefficientSystem.pullbackIsoConstantOfHomotopy`): at a point $`z` the
+identification is transport by $`L` along the path from $`p(z)` to $`b` traced by that homotopy.
 Twisted homology with constant coefficients is ordinary homology
-(`TopPair.twistedHomologyConstantIso`), and excision for ordinary homology returns to
-`Hₖ(E, E ∖ F; L_b)`. The untwisted local homology along the fibre is
-then `TauCeti.TopCat.singularHomologyComplFiberIso`.
+({name}`TopPair.twistedHomologyConstantIso`), and excision for ordinary homology returns to
+$`H_k(E, E \setminus F; L_b)`. The untwisted local homology along the fibre is then
+{name}`TauCeti.TopCat.singularHomologyComplFiberIso`.
 
 ## Main definitions
 
-* `TauCeti.TopCat.chartBallPullbackIsoConstant`: over the part of `E` above a chart ball about
-  `b`, the pullback of `L` is the constant system with fibre `L_b`.
-* `TauCeti.TopCat.twistedHomologyComplFiberConstantIso`:
-  `Hₖ(E, E ∖ p⁻¹(b); p*L) ≅ Hₖ(E, E ∖ p⁻¹(b); L_b)`.
-* `TauCeti.TopCat.twistedHomologyComplFiberIso`: `Hₙ₊ᵣ(E, E ∖ p⁻¹(b); p*L) ≅ Hₙ(p⁻¹(b); L_b)`.
-* `TauCeti.TopCat.twistedHomologyComplSingletonIso`: `H_r(B, B ∖ {b}; L) ≅ L_b`.
+* {forward}`TauCeti.TopCat.chartBallPullbackIsoConstant`: over the part of $`E` above a chart ball
+  about $`b`, the pullback of $`L` is the constant system with fibre $`L_b`.
+* {forward}`TauCeti.TopCat.twistedHomologyComplFiberConstantIso`:
+  $`H_k(E, E \setminus p^{-1}(b); p^*L) \cong H_k(E, E \setminus p^{-1}(b); L_b)`.
+* {forward}`TauCeti.TopCat.twistedHomologyComplFiberIso`:
+  $`H_{n+r}(E, E \setminus p^{-1}(b); p^*L) \cong H_n(p^{-1}(b); L_b)`.
+* {forward}`TauCeti.TopCat.twistedHomologyComplSingletonIso`:
+  $`H_r(B, B \setminus \{b\}; L) \cong L_b`.
 
 ## Main results
 
-* `TauCeti.TopCat.isZero_twistedHomology_complFiber`: `Hₘ(E, E ∖ p⁻¹(b); p*L) = 0` for `m < r`.
-* `TauCeti.TopCat.twistedHomologyMap_excisionMap_comp_twistedHomologyComplFiberConstantIso_hom`:
+* {forward}`TauCeti.TopCat.isZero_twistedHomology_complFiber`:
+  $`H_m(E, E \setminus p^{-1}(b); p^*L) = 0` for $`m < r`.
+* {forward}`TauCeti.TopCat.twistedHomologyMap_excisionMap_comp_twistedHomologyComplFiberConstantIso_hom`:
   the defining square of the comparison after excision.
-* `TauCeti.TopCat.twistedHomologyπ_comp_twistedHomologyComplFiberIso_hom_ne_zero_iff`: a class of
-  `Hₙ₊ᵣ(E; p*L)` is detected by the twisted shriek map exactly when its localization along the
-  fibre is nonzero, independently of the chart.
-* `TauCeti.TopCat.twistedHomologyComplFiberIso_hom_constant`: for a constant system the
-  isomorphism is the untwisted `TauCeti.TopCat.singularHomologyComplFiberIso`.
-* `LocalCoefficientSystem.livesOverFundamentalClass_iff_twistedHomologyComplFiberIso_hom_ne_zero`:
-  a class of `Hₙ₊ᵣ(E; p*L)` lives over the fundamental class at `b`
-  (`TauCeti.LocalCoefficientSystem.LivesOverFundamentalClass`) exactly when its image under the
-  twisted shriek map is nonzero.
-* `TauCeti.LocalCoefficientSystem.LivesOverFundamentalClass.finrank_le`: such a class has degree at
-  least the dimension of the base.
-* `TauCeti.TopCat.twistedHomologyComplFiberConstantIso_hom_naturality`,
-  `TauCeti.TopCat.twistedHomologyComplFiberIso_hom_naturality`: the two identifications are natural
-  in maps over `B`.
-* `homologyMap_comp_fiberLocalization_comp_twistedHomologyComplFiberIso_hom`, in the namespace
-  `TauCeti.LocalCoefficientSystem`: the twisted shriek map of the inclusion of `b` commutes with
-  maps of fibrations over `B`.
-* `livesOverFundamentalClass_homologyMap_overTwistedChainComplexMap_iff`, in the namespace
-  `TauCeti.LocalCoefficientSystem`: the image of a class under a map of fibrations lives over the
-  fundamental class exactly when the restriction of the map to the fibres does not kill its
-  twisted shriek image.
+* {forward}`TauCeti.TopCat.twistedHomologyπ_comp_twistedHomologyComplFiberIso_hom_ne_zero_iff`: a
+  class of $`H_{n+r}(E; p^*L)` is detected by the twisted shriek map exactly when its localization
+  along the fibre is nonzero, independently of the chart.
+* {forward}`TauCeti.TopCat.twistedHomologyComplFiberIso_hom_constant`: for a constant system the
+  isomorphism is the untwisted {name}`TauCeti.TopCat.singularHomologyComplFiberIso`.
+* {forward (full := TauCeti.LocalCoefficientSystem.livesOverFundamentalClass_iff_twistedHomologyComplFiberIso_hom_ne_zero)}`LocalCoefficientSystem.livesOverFundamentalClass_iff_twistedHomologyComplFiberIso_hom_ne_zero`:
+  a class of $`H_{n+r}(E; p^*L)` lives over the fundamental class at $`b`
+  ({name}`TauCeti.LocalCoefficientSystem.LivesOverFundamentalClass`) exactly when its image under
+  the twisted shriek map is nonzero.
+* {forward}`TauCeti.LocalCoefficientSystem.LivesOverFundamentalClass.finrank_le`: such a class has
+  degree at least the dimension of the base.
+* {forward}`TauCeti.TopCat.twistedHomologyComplFiberConstantIso_hom_naturality`,
+  {forward}`TauCeti.TopCat.twistedHomologyComplFiberIso_hom_naturality`: the two identifications are
+  natural in maps over $`B`.
+* {forward (full := TauCeti.LocalCoefficientSystem.homologyMap_comp_fiberLocalization_comp_twistedHomologyComplFiberIso_hom)}`homologyMap_comp_fiberLocalization_comp_twistedHomologyComplFiberIso_hom`,
+  in the namespace {name}`TauCeti.LocalCoefficientSystem`: the twisted shriek map of the inclusion
+  of $`b` commutes with maps of fibrations over $`B`.
+* {forward (full := TauCeti.LocalCoefficientSystem.livesOverFundamentalClass_homologyMap_overTwistedChainComplexMap_iff)}`livesOverFundamentalClass_homologyMap_overTwistedChainComplexMap_iff`,
+  in the namespace {name}`TauCeti.LocalCoefficientSystem`: the image of a class under a map of
+  fibrations lives over the fundamental class exactly when the restriction of the map to the fibres
+  does not kill its twisted shriek image.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 3.H (homology with
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 3.H (homology with
   local coefficients, and the orientation local system of a manifold).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §2.4, Proposition 2.6, Lemma 2.9,
@@ -123,8 +135,8 @@ variable {V : Type u} [NormedAddCommGroup V] [NormedSpace ℝ V] {E B : _root_.T
   (hε : ball (e b) ε ⊆ e.target)
 
 omit [NormedSpace ℝ V] in
-/-- The part of `E` over the chart ball `OpenPartialHomeomorph.chartBall e b ε` is sent by `p` into
-that chart ball. -/
+/-- The part of {lean}`E` over the chart ball {lean}`OpenPartialHomeomorph.chartBall e b ε` is sent
+by {lean}`p` into that chart ball. -/
 lemma comp_excisionMap_fst_mem_chartBall
     (z : (TopPair.interPair (X := E) (p ⁻¹' e.chartBall b ε) (p ⁻¹' {b})ᶜ).fst) :
     p.hom.comp (TopPair.Hom.fst
@@ -137,11 +149,12 @@ lemma comp_excisionMap_fst_mem_chartBall
   rw [TopPair.excisionMap_fst_apply]
   exact z.property
 
-/-- **The pullback of a local coefficient system over a chart ball is constant.** Over the part
-`p⁻¹(U)` of `E` above the chart ball `U = OpenPartialHomeomorph.chartBall e b ε`, the restriction
-of the pulled-back system `p*L` is the constant system with fibre `L_b`. At a point `z` the
-comparison is transport by `L` along the path from `p z` to `b` traced by the straight-line
-contraction `OpenPartialHomeomorph.chartBallHomotopy` of the chart ball. -/
+/-- *The pullback of a local coefficient system over a chart ball is constant.* Over the part
+$`p^{-1}(U)` of {lean}`E` above the chart ball $`U`, namely
+{lean}`OpenPartialHomeomorph.chartBall e b ε`, the restriction of the pulled-back system $`p\cdot L`
+is the constant system with fibre $`L_b`. At a point $`z` the comparison is transport by {lean}`L`
+along the path from $`p(z)` to {lean}`b` traced by the straight-line contraction
+{name}`OpenPartialHomeomorph.chartBallHomotopy` of the chart ball. -/
 def chartBallPullbackIsoConstant :
     (pullback (TopPair.Hom.fst
         (TopPair.excisionMap (X := E) (p ⁻¹' e.chartBall b ε) (p ⁻¹' {b})ᶜ)).hom).obj
@@ -155,9 +168,9 @@ def chartBallPullbackIsoConstant :
         (TopPair.excisionMap (X := E) (p ⁻¹' e.chartBall b ε) (p ⁻¹' {b})ᶜ)).hom)
       (comp_excisionMap_fst_mem_chartBall e)) L
 
-/-- At a point `z` over the chart ball, `TauCeti.TopCat.chartBallPullbackIsoConstant` is transport
-by `L` along the path from `p z` to `b` traced by the straight-line contraction of the chart
-ball. -/
+/-- At a point {lean}`z` over the chart ball, {name}`TauCeti.TopCat.chartBallPullbackIsoConstant` is
+transport by {lean}`L` along the path from $`p(z)` to {lean}`b` traced by the straight-line
+contraction of the chart ball. -/
 @[simp]
 lemma chartBallPullbackIsoConstant_hom_app
     (z : FundamentalGroupoid
@@ -181,9 +194,10 @@ variable [T1Space B]
 
 omit [NormedSpace ℝ V] in
 include hb in
-/-- Excision with local coefficients onto the part of `E` over `e.chartBall b ε` is an
-isomorphism on homology, for every local coefficient system `K` on `E`: the twisted analogue of
-`TauCeti.TopCat.isIso_singularHomologyMap_excisionMap_preimage` for the chart ball. -/
+/-- Excision with local coefficients onto the part of {lean}`E` over {lean}`e.chartBall b ε` is an
+isomorphism on homology, for every local coefficient system {lean}`K` on {lean}`E`: the twisted
+analogue of {name}`TauCeti.TopCat.isIso_singularHomologyMap_excisionMap_preimage` for the chart
+ball. -/
 lemma isIso_twistedHomologyMap_excisionMap_chartBall (hε₀ : 0 < ε)
     (K : LocalCoefficientSystem.{_, u, u} R E) (m : ℕ) :
     IsIso (TopPair.twistedHomologyMap
@@ -193,18 +207,19 @@ lemma isIso_twistedHomologyMap_excisionMap_chartBall (hε₀ : 0 < ε)
     (isClosed_singleton.preimage p.hom.continuous)
     (preimage_mono (singleton_subset_iff.2 (e.mem_chartBall_self hb hε₀))) m
 
-/-- **Local homology along a fibre with pulled-back coefficients is local homology with constant
-coefficients.** Let `p : E ⟶ B` be a continuous map to a `T₁` space, `L` a local coefficient
-system on `B`, and `b` a point in the source of an open partial homeomorphism `e : B → V` to a
-real normed space. Then `Hₘ(E, E ∖ p⁻¹(b); p*L) ≅ Hₘ(E, E ∖ p⁻¹(b); L_b)`, where `L_b` is the
-fibre of `L` over `b`.
+/-- *Local homology along a fibre with pulled-back coefficients is local homology with constant
+coefficients.* Let $`p : E \longrightarrow B` be a continuous map to a $`T_1` space, {lean}`L` a
+local coefficient system on {lean}`B`, and {lean}`b` a point in the source of an open partial
+homeomorphism $`e : B \to V` to a real normed space. Then
+$`H_m(E, E \setminus p^{-1}(b); p^*L) \cong H_m(E, E \setminus p^{-1}(b); L_b)`, where $`L_b` is the
+fibre of {lean}`L` over {lean}`b`.
 
-The isomorphism is constructed from a ball about `e b` inside the target of `e`: it is excision
-onto the part of `E` over `OpenPartialHomeomorph.chartBall e b ε`, followed by the identification
-`TauCeti.TopCat.chartBallPullbackIsoConstant` of the coefficients there with the constant system
-at `L_b`, the comparison of twisted homology with constant coefficients with ordinary homology, and
-excision back to `E`
-(`TauCeti.TopCat.twistedHomologyMap_excisionMap_comp_twistedHomologyComplFiberConstantIso_hom`).
+The isomorphism is constructed from a ball about {lean}`e b` inside the target of {lean}`e`: it is
+excision onto the part of {lean}`E` over {lean}`OpenPartialHomeomorph.chartBall e b ε`, followed by
+the identification {name}`TauCeti.TopCat.chartBallPullbackIsoConstant` of the coefficients there
+with the constant system at $`L_b`, the comparison of twisted homology with constant coefficients
+with ordinary homology, and excision back to {lean}`E`
+({forward}`TauCeti.TopCat.twistedHomologyMap_excisionMap_comp_twistedHomologyComplFiberConstantIso_hom`).
 No fibration hypothesis is needed. -/
 def twistedHomologyComplFiberConstantIso (hε₀ : 0 < ε) (m : ℕ) :
     -- The universe of the coefficient modules is given explicitly: elaborating the twisted side
@@ -227,11 +242,11 @@ def twistedHomologyComplFiberConstantIso (hε₀ : 0 < ε) (m : ℕ) :
     asIso (TopPair.singularHomologyMap
       (TopPair.excisionMap (X := E) (p ⁻¹' e.chartBall b ε) (p ⁻¹' {b})ᶜ) _ m)
 
-/-- The defining square of `TauCeti.TopCat.twistedHomologyComplFiberConstantIso`: after excision
-onto the part of `E` over `OpenPartialHomeomorph.chartBall e b ε`, it is the change of
-coefficients along `TauCeti.TopCat.chartBallPullbackIsoConstant`, followed by the comparison of
-twisted homology with constant coefficients with ordinary homology and by excision for ordinary
-homology. -/
+/-- The defining square of {name}`TauCeti.TopCat.twistedHomologyComplFiberConstantIso`: after
+excision onto the part of {lean}`E` over {lean}`OpenPartialHomeomorph.chartBall e b ε`, it is the
+change of coefficients along {name}`TauCeti.TopCat.chartBallPullbackIsoConstant`, followed by the
+comparison of twisted homology with constant coefficients with ordinary homology and by excision for
+ordinary homology. -/
 @[reassoc]
 lemma twistedHomologyMap_excisionMap_comp_twistedHomologyComplFiberConstantIso_hom
     (hε₀ : 0 < ε) (m : ℕ) :
@@ -249,10 +264,10 @@ lemma twistedHomologyMap_excisionMap_comp_twistedHomologyComplFiberConstantIso_h
           (L.obj (FundamentalGroupoid.mk b)) m := by
   simp [twistedHomologyComplFiberConstantIso]
 
-/-- For a constant system `M` on `B`, the comparison
-`TauCeti.TopCat.twistedHomologyComplFiberConstantIso` is the change of coefficients along
-`p*M ≅ M` followed by the comparison of twisted homology with constant coefficients with ordinary
-homology. -/
+/-- For a constant system {lean}`M` on {lean}`B`, the comparison
+{name}`TauCeti.TopCat.twistedHomologyComplFiberConstantIso` is the change of coefficients along
+$`p\cdot M \cong M` followed by the comparison of twisted homology with constant coefficients with
+ordinary homology. -/
 lemma twistedHomologyComplFiberConstantIso_hom_constant (M : ModuleCat.{u} R) (hε₀ : 0 < ε)
     (m : ℕ) :
     (twistedHomologyComplFiberConstantIso ((constantFunctor B).obj M) e hb hε hε₀ m).hom =
@@ -287,9 +302,11 @@ section Naturality
 variable {E' : _root_.TopCat.{u}} {p' : E' ⟶ B} {f : E ⟶ E'}
 
 omit [T1Space B] in
-/-- For a map `f : E ⟶ E'` over `B`, the excision onto the part of `E` over a set `U` followed by
-the map of pairs `(E, E ∖ p⁻¹(b)) ⟶ (E', E' ∖ p'⁻¹(b))` is the restriction of `f` to the parts
-over `U`, followed by the excision onto the part of `E'` over `U`. -/
+/-- For a map $`f : E \longrightarrow E'` over {lean}`B`, the excision onto the part of {lean}`E`
+over a set {lean}`U` followed by the map of pairs
+$`(E, E \setminus p^{-1}(b)) \longrightarrow (E', E' \setminus p'^{-1}(b))` is the restriction of
+{lean}`f` to the parts over {lean}`U`, followed by the excision onto the part of {lean}`E'` over
+{lean}`U`. -/
 private lemma excisionMap_comp_fiberComplPairMap {U : Set B}
     (hU : MapsTo f ((f ≫ p') ⁻¹' U) (p' ⁻¹' U))
     (hb : MapsTo f ((f ≫ p') ⁻¹' {b})ᶜ (p' ⁻¹' {b})ᶜ) :
@@ -299,8 +316,8 @@ private lemma excisionMap_comp_fiberComplPairMap {U : Set B}
   rw [fiberComplPairMap_eq_ofSubsetMap f _ b hb, TopPair.interPairMap_comp_excisionMap]
 
 omit [T1Space B] in
-/-- The square of `excisionMap_comp_fiberComplPairMap` on ordinary homology, with the map of pairs
-written as `TopPair.ofSubsetMap`. -/
+/-- The square of {name}`excisionMap_comp_fiberComplPairMap` on ordinary homology, with the map of
+pairs written as {name}`TopPair.ofSubsetMap`. -/
 private lemma singularHomologyMap_excisionMap_comp_ofSubsetMap (M : ModuleCat.{u} R) {U : Set B}
     (hU : MapsTo f ((f ≫ p') ⁻¹' U) (p' ⁻¹' U))
     (hb : MapsTo f ((f ≫ p') ⁻¹' {b})ᶜ (p' ⁻¹' {b})ᶜ) (m : ℕ) :
@@ -314,10 +331,11 @@ private lemma singularHomologyMap_excisionMap_comp_ofSubsetMap (M : ModuleCat.{u
     TopPair.singularHomologyMap_comp]
 
 omit [T1Space B] in
-/-- On the part of `E` over the chart ball, the coefficient comparison for `f ≫ p'` is the change
-of coefficients along `f` followed by the coefficient comparison for `p'` pulled back along the
-restriction `TopPair.interPairMap f hU hB` of `f`: both are transport by `L` along the
-straight-line contraction to `b`, which for `f ≫ p'` traces the same path from `p' (f z)`. -/
+/-- On the part of {lean}`E` over the chart ball, the coefficient comparison for $`f \gg p'` is the
+change of coefficients along {lean}`f` followed by the coefficient comparison for {lean}`p'` pulled
+back along the restriction {lean}`TopPair.interPairMap f hU hB` of {lean}`f`: both are transport by
+{lean}`L` along the straight-line contraction to {lean}`b`, which for $`f \gg p'` traces the same
+path from $`p'(f(z))`. -/
 private lemma pullbackMap_comp_chartBallPullbackIsoConstant_interPairMap
     (hU : MapsTo f ((f ≫ p') ⁻¹' e.chartBall b ε) (p' ⁻¹' e.chartBall b ε))
     (hB : MapsTo f ((f ≫ p') ⁻¹' {b})ᶜ (p' ⁻¹' {b})ᶜ) :
@@ -364,13 +382,14 @@ private lemma pullbackMap_comp_chartBallPullbackIsoConstant_interPairMap
     OpenPartialHomeomorph.chartBallHomotopy_apply, OpenPartialHomeomorph.chartBallHomotopy_apply]
   exact congrArg (fun y ↦ e.symm (e b + (1 - (t : ℝ)) • (e y - e b))) hx.symm
 
-/-- **Local homology along a fibre with pulled-back coefficients is natural in maps over the
-base.** Let `p : E ⟶ B` and `p' : E' ⟶ B` be continuous maps to a `T₁` space, `L` a local
-coefficient system on `B`, `e` a chart at `b`, and `f : E ⟶ E'` a map over `B`. Under the
-isomorphisms `Hₘ(E, E ∖ p⁻¹(b); p*L) ≅ Hₘ(E, E ∖ p⁻¹(b); L_b)` of
-`TauCeti.TopCat.twistedHomologyComplFiberConstantIso`, built from the same ball about `e b`, the
-map `TauCeti.LocalCoefficientSystem.fiberComplTwistedHomologyMap` induced by `f` is the map
-induced by `f` on homology with coefficients in `L_b`. -/
+/-- *Local homology along a fibre with pulled-back coefficients is natural in maps over the base.*
+Let $`p : E \longrightarrow B` and $`p' : E' \longrightarrow B` be continuous maps to a $`T_1`
+space, {lean}`L` a local coefficient system on {lean}`B`, {lean}`e` a chart at {lean}`b`, and
+$`f : E \longrightarrow E'` a map over {lean}`B`. Under the isomorphisms
+$`H_m(E, E \setminus p^{-1}(b); p^*L) \cong H_m(E, E \setminus p^{-1}(b); L_b)` of
+{name}`TauCeti.TopCat.twistedHomologyComplFiberConstantIso`, built from the same ball about
+{lean}`e b`, the map {name}`TauCeti.LocalCoefficientSystem.fiberComplTwistedHomologyMap` induced by
+{lean}`f` is the map induced by {lean}`f` on homology with coefficients in $`L_b`. -/
 theorem twistedHomologyComplFiberConstantIso_hom_naturality (hε₀ : 0 < ε) (hf : f ≫ p' = p)
     (m : ℕ) :
     fiberComplTwistedHomologyMap L hf b m ≫
@@ -439,17 +458,17 @@ end Naturality
 
 variable [FiniteDimensional ℝ V]
 
-/-- **The homology of a Serre fibration with pulled-back coefficients, modulo the complement of a
-fibre, is the shifted homology of the fibre.** Let `p : E ⟶ B` be a Serre fibration over a `T₁`
-space, `L` a local coefficient system on `B`, and `b` a point in the source of an open partial
-homeomorphism `e : B → V` to a real normed space of finite dimension `r`, such as the chart
-`chartAt V b` of a topological manifold modelled on `V`. Then
-`Hₘ(E, E ∖ p⁻¹(b); p*L) ≅ Hₙ(p⁻¹(b); L_b)` for `m = n + r`, where `L_b` is the fibre of `L` over
-`b`.
+/-- *The homology of a Serre fibration with pulled-back coefficients, modulo the complement of a
+fibre, is the shifted homology of the fibre.* Let $`p : E \longrightarrow B` be a Serre fibration
+over a $`T_1` space, {lean}`L` a local coefficient system on {lean}`B`, and {lean}`b` a point in the
+source of an open partial homeomorphism $`e : B \to V` to a real normed space of finite dimension
+$`r`, such as the chart $`\operatorname{chartAt}(V, b)` of a topological manifold modelled on
+{lean}`V`. Then $`H_m(E, E \setminus p^{-1}(b); p^*L) \cong H_n(p^{-1}(b); L_b)` for $`m = n + r`,
+where $`L_b` is the fibre of {lean}`L` over {lean}`b`.
 
-It is `TauCeti.TopCat.twistedHomologyComplFiberConstantIso` followed by
-`TauCeti.TopCat.singularHomologyComplFiberIso` with coefficients in `L_b`, both built from the same
-ball about `e b`. -/
+It is {name}`TauCeti.TopCat.twistedHomologyComplFiberConstantIso` followed by
+{name}`TauCeti.TopCat.singularHomologyComplFiberIso` with coefficients in $`L_b`, both built from
+the same ball about {lean}`e b`. -/
 def twistedHomologyComplFiberIso (hε₀ : 0 < ε) (hp : serreFibrations p) (n m : ℕ)
     (h : n + finrank ℝ V = m) :
     -- The universe of the coefficient modules is explicit, as for
@@ -460,9 +479,9 @@ def twistedHomologyComplFiberIso (hε₀ : 0 < ε) (hp : serreFibrations p) (n m
   twistedHomologyComplFiberConstantIso L e hb hε hε₀ m ≪≫
     singularHomologyComplFiberIso _ e hb hε hε₀ hp n m h
 
-/-- `TauCeti.TopCat.twistedHomologyComplFiberIso` is the comparison with constant coefficients
-`TauCeti.TopCat.twistedHomologyComplFiberConstantIso`, followed by the untwisted
-`TauCeti.TopCat.singularHomologyComplFiberIso`. -/
+/-- {name}`TauCeti.TopCat.twistedHomologyComplFiberIso` is the comparison with constant coefficients
+{name}`TauCeti.TopCat.twistedHomologyComplFiberConstantIso`, followed by the untwisted
+{name}`TauCeti.TopCat.singularHomologyComplFiberIso`. -/
 lemma twistedHomologyComplFiberIso_hom (hε₀ : 0 < ε) (hp : serreFibrations p) (n m : ℕ)
     (h : n + finrank ℝ V = m) :
     (twistedHomologyComplFiberIso L e hb hε hε₀ hp n m h).hom =
@@ -471,11 +490,11 @@ lemma twistedHomologyComplFiberIso_hom (hε₀ : 0 < ε) (hp : serreFibrations p
   (rfl)
 
 include hb in
-/-- **The homology of a Serre fibration with pulled-back coefficients, modulo the complement of a
-fibre, vanishes below the dimension.** Let `p : E ⟶ B` be a Serre fibration over a `T₁` space, `L`
-a local coefficient system on `B`, and `b` a point in the source of an open partial homeomorphism
-`e : B → V` to a finite-dimensional real normed space. Then `Hₘ(E, E ∖ p⁻¹(b); p*L) = 0` for every
-`m < dim V`. -/
+/-- *The homology of a Serre fibration with pulled-back coefficients, modulo the complement of a
+fibre, vanishes below the dimension.* Let $`p : E \longrightarrow B` be a Serre fibration over a
+$`T_1` space, {lean}`L` a local coefficient system on {lean}`B`, and {lean}`b` a point in the source
+of an open partial homeomorphism $`e : B \to V` to a finite-dimensional real normed space. Then
+$`H_m(E, E \setminus p^{-1}(b); p^*L) = 0` for every $`m < \dim V`. -/
 theorem isZero_twistedHomology_complFiber (hp : serreFibrations p) {m : ℕ}
     (hm : m < finrank ℝ V) :
     Limits.IsZero
@@ -484,10 +503,10 @@ theorem isZero_twistedHomology_complFiber (hp : serreFibrations p) {m : ℕ}
   exact (isZero_singularHomology_complFiber _ e hb hp hm).of_iso
     (twistedHomologyComplFiberConstantIso L e hb hε hε₀ m)
 
-/-- A class `α ∈ Hₘ(E; p*L)` is detected by the shriek map
-`Hₘ(E; p*L) → Hₘ(E, E ∖ p⁻¹(b); p*L) ≅ Hₙ(p⁻¹(b); L_b)` of the inclusion of `b`, for
-`m = n + dim V`, exactly when its localization along the fibre is nonzero. In particular whether
-it is detected does not depend on the chart. -/
+/-- A class $`\alpha \in H_m(E; p^*L)` is detected by the shriek map
+$`H_m(E; p^*L) \to H_m(E, E \setminus p^{-1}(b); p^*L) \cong H_n(p^{-1}(b); L_b)` of the inclusion
+of {lean}`b`, for $`m = n + \dim V`, exactly when its localization along the fibre is nonzero. In
+particular whether it is detected does not depend on the chart. -/
 theorem twistedHomologyπ_comp_twistedHomologyComplFiberIso_hom_ne_zero_iff (hε₀ : 0 < ε)
     (hp : serreFibrations p) (n m : ℕ) (h : n + finrank ℝ V = m)
     (α : ((pullback p.hom).obj L).twistedHomology m) :
@@ -496,10 +515,10 @@ theorem twistedHomologyπ_comp_twistedHomologyComplFiberIso_hom_ne_zero_iff (hε
       ((TopPair.ofSubset (p ⁻¹' {b})ᶜ).twistedHomologyπ _ m).hom α ≠ 0 :=
   not_congr (twistedHomologyComplFiberIso L e hb hε hε₀ hp n m h).toLinearEquiv.map_eq_zero_iff
 
-/-- For a constant system `M` on `B`, the isomorphism
-`TauCeti.TopCat.twistedHomologyComplFiberIso` is the comparison of twisted homology with constant
-coefficients and ordinary homology, followed by the untwisted
-`TauCeti.TopCat.singularHomologyComplFiberIso`. -/
+/-- For a constant system {lean}`M` on {lean}`B`, the isomorphism
+{name}`TauCeti.TopCat.twistedHomologyComplFiberIso` is the comparison of twisted homology with
+constant coefficients and ordinary homology, followed by the untwisted
+{name}`TauCeti.TopCat.singularHomologyComplFiberIso`. -/
 lemma twistedHomologyComplFiberIso_hom_constant (M : ModuleCat.{u} R) (hε₀ : 0 < ε)
     (hp : serreFibrations p) (n m : ℕ) (h : n + finrank ℝ V = m) :
     (twistedHomologyComplFiberIso ((constantFunctor B).obj M) e hb hε hε₀ hp n m h).hom =
@@ -516,13 +535,16 @@ section Naturality
 
 variable {E' : _root_.TopCat.{u}} {p' : E' ⟶ B} {f : E ⟶ E'}
 
-/-- **The homology of a Serre fibration with pulled-back coefficients, modulo the complement of a
-fibre, is natural in maps of fibrations.** Let `p : E ⟶ B` and `p' : E' ⟶ B` be Serre fibrations
-over a `T₁` space, `L` a local coefficient system on `B`, `e` a chart of dimension `r` at `b`, and
-`f : E ⟶ E'` a map over `B`. Under the isomorphisms `Hₙ₊ᵣ(E, E ∖ p⁻¹(b); p*L) ≅ Hₙ(p⁻¹(b); L_b)`
-of `TauCeti.TopCat.twistedHomologyComplFiberIso`, built from the same ball about `e b`, the map
-`TauCeti.LocalCoefficientSystem.fiberComplTwistedHomologyMap` induced by `f` is the map induced on
-the homology of the fibres by the restriction `p⁻¹(b) ⟶ p'⁻¹(b)` of `f`. -/
+/-- *The homology of a Serre fibration with pulled-back coefficients, modulo the complement of a
+fibre, is natural in maps of fibrations.* Let $`p : E \longrightarrow B` and
+$`p' : E' \longrightarrow B` be Serre fibrations over a $`T_1` space, {lean}`L` a local coefficient
+system on {lean}`B`, {lean}`e` a chart of dimension $`r` at {lean}`b`, and
+$`f : E \longrightarrow E'` a map over {lean}`B`. Under the isomorphisms
+$`H_{n+r}(E, E \setminus p^{-1}(b); p^*L) \cong H_n(p^{-1}(b); L_b)` of
+{name}`TauCeti.TopCat.twistedHomologyComplFiberIso`, built from the same ball about {lean}`e b`, the
+map {name}`TauCeti.LocalCoefficientSystem.fiberComplTwistedHomologyMap` induced by {lean}`f` is the
+map induced on the homology of the fibres by the restriction $`p^{-1}(b) \longrightarrow p'^{-1}(b)`
+of {lean}`f`. -/
 theorem twistedHomologyComplFiberIso_hom_naturality (hε₀ : 0 < ε) (hp : serreFibrations p)
     (hp' : serreFibrations p') (hf : f ≫ p' = p) (n m : ℕ) (h : n + finrank ℝ V = m) :
     fiberComplTwistedHomologyMap L hf b m ≫
@@ -536,15 +558,15 @@ theorem twistedHomologyComplFiberIso_hom_naturality (hε₀ : 0 < ε) (hp : serr
 
 end Naturality
 
-/-- **Twisted local homology at a point is the fibre of the coefficient system.** Let `L` be a
-local coefficient system on a `T₁` space `B`, and `b` a point in the source of an open partial
-homeomorphism `e : B → V` to a real normed space of finite dimension `r`, such as a chart of a
-topological manifold modelled on `V`. Then `H_r(B, B ∖ {b}; L) ≅ L_b`, where `L_b` is the fibre of
-`L` over `b`.
+/-- *Twisted local homology at a point is the fibre of the coefficient system.* Let {lean}`L` be a
+local coefficient system on a $`T_1` space {lean}`B`, and {lean}`b` a point in the source of an open
+partial homeomorphism $`e : B \to V` to a real normed space of finite dimension $`r`, such as a
+chart of a topological manifold modelled on {lean}`V`. Then
+$`H_r(B, B \setminus \{b\}; L) \cong L_b`, where $`L_b` is the fibre of {lean}`L` over {lean}`b`.
 
-It is the case `p = 𝟙 B` of `TauCeti.TopCat.twistedHomologyComplFiberConstantIso`, after the
-identification of `L` with its pullback along the identity, followed by the local homology
-`TauCeti.singularHomologyComplSingletonFinrankIso` with coefficients in `L_b`. -/
+It is the case $`p = \mathrm{id}_B` of {name}`TauCeti.TopCat.twistedHomologyComplFiberConstantIso`,
+after the identification of {lean}`L` with its pullback along the identity, followed by the local
+homology {name}`TauCeti.singularHomologyComplSingletonFinrankIso` with coefficients in $`L_b`. -/
 def twistedHomologyComplSingletonIso (hε₀ : 0 < ε) :
     (TopPair.ofSubset ({b}ᶜ : Set B)).twistedHomology.{_, _, u} L (finrank ℝ V) ≅
       L.obj (FundamentalGroupoid.mk b) :=
@@ -553,9 +575,10 @@ def twistedHomologyComplSingletonIso (hε₀ : 0 < ε) :
     twistedHomologyComplFiberConstantIso (p := 𝟙 B) L e hb hε hε₀ (finrank ℝ V) ≪≫
     singularHomologyComplSingletonFinrankIso (L.obj (FundamentalGroupoid.mk b)) e hb
 
-/-- `TauCeti.TopCat.twistedHomologyComplSingletonIso` is the change of coefficients from `L` to its
-pullback along the identity, followed by `TauCeti.TopCat.twistedHomologyComplFiberConstantIso` for
-`p = 𝟙 B` and by `TauCeti.singularHomologyComplSingletonFinrankIso`. -/
+/-- {name}`TauCeti.TopCat.twistedHomologyComplSingletonIso` is the change of coefficients from
+{lean}`L` to its pullback along the identity, followed by
+{name}`TauCeti.TopCat.twistedHomologyComplFiberConstantIso` for $`p = \mathrm{id}_B` and by
+{name}`TauCeti.singularHomologyComplSingletonFinrankIso`. -/
 lemma twistedHomologyComplSingletonIso_hom (hε₀ : 0 < ε) :
     (twistedHomologyComplSingletonIso L e hb hε hε₀).hom =
       (TopPair.ofSubset ({b}ᶜ : Set B)).twistedHomologyCoefficientMap
@@ -578,11 +601,12 @@ variable {V : Type u} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensio
   {L : LocalCoefficientSystem.{_, u, u} R B} (e : OpenPartialHomeomorph B V) {b : B}
   (hb : b ∈ e.source)
 
-/-- **Living over the fundamental class through the twisted shriek map.** For a Serre fibration
-`p : E ⟶ B` over a `T₁` space with a chart `e` of dimension `r` at `b`, and a local system `L` on
-`B`, a class `α ∈ Hₙ₊ᵣ(E; p*L)` lives over the fundamental class at `b` exactly when its image under
-the twisted shriek map `Hₙ₊ᵣ(E; p*L) → Hₙ₊ᵣ(E, E ∖ p⁻¹(b); p*L) ≅ Hₙ(p⁻¹(b); L_b)` of the inclusion
-of `b` is nonzero, for any ball about `e b` inside the target of `e`. -/
+/-- *Living over the fundamental class through the twisted shriek map.* For a Serre fibration
+$`p : E \longrightarrow B` over a $`T_1` space with a chart {lean}`e` of dimension $`r` at
+{lean}`b`, and a local system {lean}`L` on {lean}`B`, a class $`\alpha \in H_{n+r}(E; p^*L)` lives
+over the fundamental class at {lean}`b` exactly when its image under the twisted shriek map
+$`H_{n+r}(E; p^*L) \to H_{n+r}(E, E \setminus p^{-1}(b); p^*L) \cong H_n(p^{-1}(b); L_b)` of the
+inclusion of {lean}`b` is nonzero, for any ball about {lean}`e b` inside the target of {lean}`e`. -/
 theorem livesOverFundamentalClass_iff_twistedHomologyComplFiberIso_hom_ne_zero {ε : ℝ}
     (hε : ball (e b) ε ⊆ e.target) (hε₀ : 0 < ε) (hp : TopCat.serreFibrations p) {n m : ℕ}
     (h : n + finrank ℝ V = m) (α : ((pullback p.hom).obj L).twistedHomology m) :
@@ -594,10 +618,11 @@ theorem livesOverFundamentalClass_iff_twistedHomologyComplFiberIso_hom_ne_zero {
       m h α).symm
 
 include hb in
-/-- **A class living over the fundamental class has degree at least the dimension of the base.**
-For a Serre fibration `p : E ⟶ B` over a `T₁` space with a chart of dimension `r` at `b`, and a
-local system `L` on `B`, the local homology `Hₖ(E, E ∖ p⁻¹(b); p*L)` vanishes for `k < r`, so no
-class of `Hₖ(E; p*L)` of degree below `r` lives over the fundamental class at `b`. -/
+/-- *A class living over the fundamental class has degree at least the dimension of the base.* For a
+Serre fibration $`p : E \longrightarrow B` over a $`T_1` space with a chart of dimension $`r` at
+{lean}`b`, and a local system {lean}`L` on {lean}`B`, the local homology
+$`H_k(E, E \setminus p^{-1}(b); p^*L)` vanishes for $`k < r`, so no class of $`H_k(E; p^*L)` of
+degree below $`r` lives over the fundamental class at {lean}`b`. -/
 theorem LivesOverFundamentalClass.finrank_le
     (hp : TopCat.serreFibrations p) {d : ℕ} {α : ((pullback p.hom).obj L).twistedHomology d}
     (h : ((pullback p.hom).obj L).LivesOverFundamentalClass p b α) : finrank ℝ V ≤ d := by
@@ -614,13 +639,15 @@ variable {ε : ℝ} (hε : ball (e b) ε ⊆ e.target) (hε₀ : 0 < ε) {E' : _
   {p' : E' ⟶ B} (hp : TopCat.serreFibrations p) (hp' : TopCat.serreFibrations p') {f : E ⟶ E'}
   (hf : f ≫ p' = p) {n m : ℕ} (h : n + finrank ℝ V = m)
 
-/-- **Naturality of the twisted shriek map of a point** (the source's Proposition 2.12, with local
-coefficients). Let `p : E ⟶ B` and `p' : E' ⟶ B` be Serre fibrations over a `T₁` space, with a
-chart `e` of dimension `r` at `b`, let `L` be a local system on `B`, and let `f : E ⟶ E'` be a map
-over `B`. The twisted shriek map `j_! : Hₙ₊ᵣ(E; p*L) → Hₙ(p⁻¹(b); L_b)` of the inclusion of `b` is
-the localization at the fibre followed by `TauCeti.TopCat.twistedHomologyComplFiberIso`. It
-commutes with `f`: `j_! ∘ f_* = f_* ∘ j_!`, where on the left `f` acts on `Hₙ₊ᵣ(E; p*L) →
-Hₙ₊ᵣ(E'; p'*L)` as a map over `B`, and on the right through its restriction `p⁻¹(b) ⟶ p'⁻¹(b)`. -/
+/-- *Naturality of the twisted shriek map of a point* (the source's Proposition 2.12, with local
+coefficients). Let $`p : E \longrightarrow B` and $`p' : E' \longrightarrow B` be Serre fibrations
+over a $`T_1` space, with a chart {lean}`e` of dimension $`r` at {lean}`b`, let {lean}`L` be a local
+system on {lean}`B`, and let $`f : E \longrightarrow E'` be a map over {lean}`B`. The twisted shriek
+map $`j_! : H_{n+r}(E; p^*L) \to H_n(p^{-1}(b); L_b)` of the inclusion of {lean}`b` is the
+localization at the fibre followed by {name}`TauCeti.TopCat.twistedHomologyComplFiberIso`. It
+commutes with {lean}`f`: $`j_! \circ f_* = f_* \circ j_!`, where on the left {lean}`f` acts on
+$`H_{n+r}(E; p^*L) \to H_{n+r}(E'; p'^*L)` as a map over {lean}`B`, and on the right through its
+restriction $`p^{-1}(b) \longrightarrow p'^{-1}(b)`. -/
 @[reassoc]
 theorem homologyMap_comp_fiberLocalization_comp_twistedHomologyComplFiberIso_hom :
     HomologicalComplex.homologyMap (overTwistedChainComplexMap L f hf) m ≫
@@ -634,14 +661,16 @@ theorem homologyMap_comp_fiberLocalization_comp_twistedHomologyComplFiberIso_hom
     TopCat.twistedHomologyComplFiberIso_hom_naturality L e hb hε hε₀ hp hp' hf n m h]
 
 include hp' in
-/-- **Living over the fundamental class under maps of fibrations, with local coefficients.** Let
-`p : E ⟶ B` and `p' : E' ⟶ B` be Serre fibrations over a `T₁` space, with a chart `e` of dimension
-`r` at `b`, let `L` be a local system on `B`, and let `f : E ⟶ E'` be a map over `B`. The image
-`f_* α ∈ Hₙ₊ᵣ(E'; p'*L)` of a class `α ∈ Hₙ₊ᵣ(E; p*L)` lives over the fundamental class at `b`
-exactly when the restriction `p⁻¹(b) ⟶ p'⁻¹(b)` of `f` sends the twisted shriek image
-`j_! α ∈ Hₙ(p⁻¹(b); L_b)` to a nonzero class. This is the step of the source's Corollary 2.13 that
-passes from a class of the fibre to a class of the total space, over a base which need not be
-orientable when `L` is its orientation local system. -/
+/-- *Living over the fundamental class under maps of fibrations, with local coefficients.* Let
+$`p : E \longrightarrow B` and $`p' : E' \longrightarrow B` be Serre fibrations over a $`T_1` space,
+with a chart {lean}`e` of dimension $`r` at {lean}`b`, let {lean}`L` be a local system on {lean}`B`,
+and let $`f : E \longrightarrow E'` be a map over {lean}`B`. The image
+$`f_* \alpha \in H_{n+r}(E'; p'^*L)` of a class $`\alpha \in H_{n+r}(E; p^*L)` lives over the
+fundamental class at {lean}`b` exactly when the restriction $`p^{-1}(b) \longrightarrow p'^{-1}(b)`
+of {lean}`f` sends the twisted shriek image $`j_! \alpha \in H_n(p^{-1}(b); L_b)` to a nonzero
+class. This is the step of the source's Corollary 2.13 that passes from a class of the fibre to a
+class of the total space, over a base which need not be orientable when {lean}`L` is its orientation
+local system. -/
 theorem livesOverFundamentalClass_homologyMap_overTwistedChainComplexMap_iff
     (α : ((pullback p.hom).obj L).twistedHomology m) :
     ((pullback p'.hom).obj L).LivesOverFundamentalClass p' b

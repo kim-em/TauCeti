@@ -9,30 +9,34 @@ public import TauCeti.AlgebraicTopology.Singular.LocalHomology.System
 public import Mathlib.Algebra.Category.ModuleCat.Abelian
 public import Mathlib.Algebra.Category.ModuleCat.Colimits
 import TauCeti.Algebra.Group.ZMultiples
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local orientations from chart homology
 
-A local orientation at a point of an `n`-dimensional manifold is a generator of the integral
-local homology group in degree `n`. This file defines that generator condition and proves that
-every point in a finite-dimensional charted space has local orientations. Integral coefficients
-are represented by the universe-lifted module `ULift ℤ`. The construction is the inverse image of
-`1` under the chart computation of local homology. The two generators of a fibre isomorphic to
-`ℤ` differ by sign, and each of them identifies `ℤ` with the fibre
-(`TauCeti.IsLocalOrientation.linearEquiv`); reversal and preservation by local homology
-isomorphisms are also proved, so that an isomorphism of local homology groups identifies their
-local orientations (`TauCeti.LocalOrientation.equivOfIso`), a linear map into such a fibre
+A local orientation at a point of an $`n`-dimensional manifold is a generator of the integral local
+homology group in degree $`n`. This file defines that generator condition and proves that every
+point in a finite-dimensional charted space has local orientations. Integral coefficients are
+represented by the universe-lifted module {lean}`ULift ℤ`. The construction is the inverse image of
+$`1` under the chart computation of local homology. The two generators of a fibre isomorphic to
+$`\mathbb{Z}` differ by sign, and each of them identifies $`\mathbb{Z}` with the fibre
+({forward}`TauCeti.IsLocalOrientation.linearEquiv`); reversal and preservation by local homology
+isomorphisms are also proved, so that an isomorphism of local homology groups identifies their local
+orientations ({forward}`TauCeti.LocalOrientation.equivOfIso`), a linear map into such a fibre
 carrying a local orientation to a local orientation is bijective
-(`TauCeti.IsLocalOrientation.bijective_of_map`), and isomorphisms of pairs
-`(M, M ∖ {x}) ≅ (N, N ∖ {y})` transport local orientations (`TauCeti.LocalOrientation.map`),
-compatibly with reversal, identities and composites. In the dimension of a manifold, every point
-has exactly two local orientations, which are reversals of each other
-(`TauCeti.LocalOrientation.nat_card_eq_two`, `TauCeti.LocalOrientation.eq_or_eq_neg_of_finrank_eq`,
-`TauCeti.LocalOrientation.neg_ne`), and each of them identifies `ℤ` with the local homology group
-(`TauCeti.LocalOrientation.linearEquiv`).
+({forward}`TauCeti.IsLocalOrientation.bijective_of_map`), and isomorphisms of pairs
+$`(M, M \setminus \{x\}) \cong (N, N \setminus \{y\})` transport local orientations
+({forward}`TauCeti.LocalOrientation.map`), compatibly with reversal, identities and composites. In
+the dimension of a manifold, every point has exactly two local orientations, which are reversals of
+each other ({forward}`TauCeti.LocalOrientation.nat_card_eq_two`,
+{forward}`TauCeti.LocalOrientation.eq_or_eq_neg_of_finrank_eq`,
+{forward}`TauCeti.LocalOrientation.neg_ne`), and each of them identifies $`\mathbb{Z}` with the
+local homology group ({forward}`TauCeti.LocalOrientation.linearEquiv`).
 
-The local orientation is the generator of `Hₙ(M, M ∖ {x}; ℤ)` described in Hatcher's
-*Algebraic Topology*, Section 3.3.
+The local orientation is the generator of $`H_n(M, M \setminus \{x\}; \mathbb{Z})` described in
+Hatcher's _Algebraic Topology_, Section 3.3.
 -/
 
 public section
@@ -46,7 +50,7 @@ universe w
 namespace TauCeti
 
 /-- An element of the integral local homology group is a local orientation when it generates the
-whole group as a `ℤ`-module. -/
+whole group as a $`\mathbb{Z}`-module. -/
 def IsLocalOrientation {M : Type w} [TopologicalSpace M] (x : M) (d : ℕ)
     (z : localHomology (A := ModuleCat.{w} ℤ) (ModuleCat.of ℤ (ULift.{w} ℤ))
       ({x} : Set M) d) : Prop :=
@@ -59,8 +63,8 @@ theorem isLocalOrientation_iff {M : Type w} [TopologicalSpace M] (x : M) (d : �
       ({x} : Set M) d) :
     IsLocalOrientation x d z ↔ ∀ y, ∃ c : ℤ, c • z = y := Iff.rfl
 
-/-- An element of local homology is a local orientation exactly when its `ℤ`-multiples are the
-whole group. -/
+/-- An element of local homology is a local orientation exactly when its $`\mathbb{Z}`-multiples are
+the whole group. -/
 theorem isLocalOrientation_iff_zmultiples_eq_top {M : Type w} [TopologicalSpace M] (x : M)
     (d : ℕ) (z : localHomology (A := ModuleCat.{w} ℤ) (ModuleCat.of ℤ (ULift.{w} ℤ))
       ({x} : Set M) d) :
@@ -69,7 +73,7 @@ theorem isLocalOrientation_iff_zmultiples_eq_top {M : Type w} [TopologicalSpace 
   exact forall_congr' fun _ ↦ AddSubgroup.mem_zmultiples_iff.symm
 
 /-- An element of local homology is a local orientation exactly when it spans the whole group as a
-`ℤ`-module. -/
+$`\mathbb{Z}`-module. -/
 theorem isLocalOrientation_iff_span_eq_top {M : Type w} [TopologicalSpace M] (x : M) (d : ℕ)
     (z : localHomology (A := ModuleCat.{w} ℤ) (ModuleCat.of ℤ (ULift.{w} ℤ))
       ({x} : Set M) d) :
@@ -78,14 +82,15 @@ theorem isLocalOrientation_iff_span_eq_top {M : Type w} [TopologicalSpace M] (x 
   exact forall_congr' fun _ ↦ exists_congr fun c ↦
     iff_of_eq (congrArg (· = _) (int_smul_eq_zsmul _ c _)).symm
 
-/-- The integral local homology group at `x` in degree `d`, with its local orientations. -/
+/-- The integral local homology group at {lean}`x` in degree {lean}`d`, with its local orientations.
+-/
 abbrev LocalOrientation (M : Type w) [TopologicalSpace M] (x : M) (d : ℕ) :=
   {z : localHomology (A := ModuleCat.{w} ℤ) (ModuleCat.of ℤ (ULift.{w} ℤ))
       ({x} : Set M) d //
     IsLocalOrientation x d z}
 
-/-- The inverse image of `1` under an isomorphism from integral local homology to `ℤ` is a local
-orientation. -/
+/-- The inverse image of $`1` under an isomorphism from integral local homology to $`\mathbb{Z}` is
+a local orientation. -/
 theorem isLocalOrientation_inv_one {M : Type w} [TopologicalSpace M] {x : M} {d : ℕ}
     (e : localHomology (A := ModuleCat.{w} ℤ) (ModuleCat.of ℤ (ULift.{w} ℤ))
       ({x} : Set M) d ≅
@@ -154,8 +159,10 @@ lemma LocalOrientation.coe_equivOfIso {M N : Type w} [TopologicalSpace M] [Topol
     (equivOfIso e z).val = e.hom z.val :=
   (rfl)
 
-/-- The inverse identification acts on classes by the inverse isomorphism. This is not a simp
-lemma: simp reaches it through `equivOfIso_symm` and `coe_equivOfIso`. -/
+/-- The inverse identification acts on classes by the inverse isomorphism. This is not a simp lemma:
+simp reaches it through
+{forward (full := TauCeti.LocalOrientation.equivOfIso_symm)}`equivOfIso_symm` and
+{name (full := TauCeti.LocalOrientation.coe_equivOfIso)}`coe_equivOfIso`. -/
 lemma LocalOrientation.coe_equivOfIso_symm {M N : Type w} [TopologicalSpace M]
     [TopologicalSpace N] {x : M} {y : N} {d d' : ℕ}
     (e : localHomology (A := ModuleCat.{w} ℤ) (ModuleCat.of ℤ (ULift.{w} ℤ)) ({x} : Set M) d ≅
@@ -185,7 +192,7 @@ lemma LocalOrientation.equivOfIso_trans {M N P : Type w} [TopologicalSpace M]
     (equivOfIso e).trans (equivOfIso e') = equivOfIso (e ≪≫ e') :=
   (rfl)
 
-/-- The identity isomorphism identifies the local orientations at `x` with themselves. -/
+/-- The identity isomorphism identifies the local orientations at {lean}`x` with themselves. -/
 @[simp]
 lemma LocalOrientation.equivOfIso_refl {M : Type w} [TopologicalSpace M] {x : M} {d : ℕ} :
     equivOfIso (Iso.refl (localHomology (A := ModuleCat.{w} ℤ) (ModuleCat.of ℤ (ULift.{w} ℤ))
@@ -201,8 +208,9 @@ lemma LocalOrientation.equivOfIso_symm {M N : Type w} [TopologicalSpace M] [Topo
     (equivOfIso e).symm = equivOfIso e.symm :=
   (rfl)
 
-/-- An isomorphism of pairs `(M, M ∖ {x}) ≅ (N, N ∖ {y})` carries local orientations at `x` to
-local orientations at `y`, through the isomorphism it induces on integral local homology. -/
+/-- An isomorphism of pairs $`(M, M \setminus \{x\}) \cong (N, N \setminus \{y\})` carries local
+orientations at {lean}`x` to local orientations at {lean}`y`, through the isomorphism it induces on
+integral local homology. -/
 def LocalOrientation.map {M N : Type w} [TopologicalSpace M] [TopologicalSpace N]
     {x : M} {y : N} {d : ℕ} (z : LocalOrientation M x d)
     (e : TopPair.ofSubset ({x}ᶜ : Set (TopCat.of M)) ≅
@@ -271,8 +279,9 @@ lemma LocalOrientation.map_symm_map {M N : Type w} [TopologicalSpace M] [Topolog
     (z.map e.symm).map e = z := by
   rw [← LocalOrientation.map_trans, Iso.symm_self_id, LocalOrientation.map_refl]
 
-/-- If integral local homology is isomorphic to `ℤ`, its generators are precisely the inverse
-images of `1` and `-1`. In particular a top-degree local homology fibre has two orientations. -/
+/-- If integral local homology is isomorphic to $`\mathbb{Z}`, its generators are precisely the
+inverse images of $`1` and $`-1`. In particular a top-degree local homology fibre has two
+orientations. -/
 theorem isLocalOrientation_iff_eq_or_eq_neg_inv_one {M : Type w} [TopologicalSpace M]
     {x : M} {d : ℕ}
     (e : localHomology (A := ModuleCat.{w} ℤ) (ModuleCat.of ℤ (ULift.{w} ℤ)) ({x} : Set M) d ≅
@@ -299,7 +308,7 @@ theorem isLocalOrientation_iff_eq_or_eq_neg_inv_one {M : Type w} [TopologicalSpa
     · exact isLocalOrientation_inv_one e
     · exact (isLocalOrientation_inv_one e).neg
 
-/-- A local homology fibre isomorphic to `ℤ` has exactly two local orientations. -/
+/-- A local homology fibre isomorphic to $`\mathbb{Z}` has exactly two local orientations. -/
 theorem nat_card_localOrientation {M : Type w} [TopologicalSpace M] {x : M} {d : ℕ}
     (e : localHomology (A := ModuleCat.{w} ℤ) (ModuleCat.of ℤ (ULift.{w} ℤ)) ({x} : Set M) d ≅
       ModuleCat.of ℤ (ULift.{w} ℤ)) :
@@ -315,7 +324,8 @@ theorem nat_card_localOrientation {M : Type w} [TopologicalSpace M] {x : M} {d :
     · exact Set.mem_insert_iff.mpr (Or.inl (Subtype.ext h))
     · exact Set.mem_insert_of_mem _ (Set.mem_singleton_iff.mpr (Subtype.ext h))
 
-/-- In a local homology fibre isomorphic to `ℤ`, two local orientations agree up to sign. -/
+/-- In a local homology fibre isomorphic to $`\mathbb{Z}`, two local orientations agree up to sign.
+-/
 theorem IsLocalOrientation.eq_or_eq_neg {M : Type w} [TopologicalSpace M] {x : M} {d : ℕ}
     (e : localHomology (A := ModuleCat.{w} ℤ) (ModuleCat.of ℤ (ULift.{w} ℤ)) ({x} : Set M) d ≅
       ModuleCat.of ℤ (ULift.{w} ℤ))
@@ -324,7 +334,8 @@ theorem IsLocalOrientation.eq_or_eq_neg {M : Type w} [TopologicalSpace M] {x : M
   rcases (isLocalOrientation_iff_eq_or_eq_neg_inv_one e z).1 hz with rfl | rfl <;>
     rcases (isLocalOrientation_iff_eq_or_eq_neg_inv_one e z').1 hz' with rfl | rfl <;> simp
 
-/-- In a local homology fibre isomorphic to `ℤ`, a local orientation has infinite order. -/
+/-- In a local homology fibre isomorphic to $`\mathbb{Z}`, a local orientation has infinite order.
+-/
 theorem IsLocalOrientation.zsmul_eq_zero_iff {M : Type w} [TopologicalSpace M] {x : M} {d : ℕ}
     (e : localHomology (A := ModuleCat.{w} ℤ) (ModuleCat.of ℤ (ULift.{w} ℤ)) ({x} : Set M) d ≅
       ModuleCat.of ℤ (ULift.{w} ℤ))
@@ -334,7 +345,8 @@ theorem IsLocalOrientation.zsmul_eq_zero_iff {M : Type w} [TopologicalSpace M] {
   have h' := congrArg (fun a ↦ (e.hom a).down) h
   rcases (isLocalOrientation_iff_eq_or_eq_neg_inv_one e z).1 hz with rfl | rfl <;> simpa using h'
 
-/-- In a local homology fibre isomorphic to `ℤ`, a local orientation differs from its reversal. -/
+/-- In a local homology fibre isomorphic to $`\mathbb{Z}`, a local orientation differs from its
+reversal. -/
 theorem IsLocalOrientation.neg_ne {M : Type w} [TopologicalSpace M] {x : M} {d : ℕ}
     (e : localHomology (A := ModuleCat.{w} ℤ) (ModuleCat.of ℤ (ULift.{w} ℤ)) ({x} : Set M) d ≅
       ModuleCat.of ℤ (ULift.{w} ℤ))
@@ -347,15 +359,17 @@ theorem IsLocalOrientation.neg_ne {M : Type w} [TopologicalSpace M] {x : M} {d :
     exact neg_add_cancel z
   exact two_ne_zero ((hz.zsmul_eq_zero_iff e).1 h2)
 
-/-- In a local homology fibre isomorphic to `ℤ`, two local orientations agree up to sign. -/
+/-- In a local homology fibre isomorphic to $`\mathbb{Z}`, two local orientations agree up to sign.
+-/
 theorem LocalOrientation.eq_or_eq_neg {M : Type w} [TopologicalSpace M] {x : M} {d : ℕ}
     (e : localHomology (A := ModuleCat.{w} ℤ) (ModuleCat.of ℤ (ULift.{w} ℤ)) ({x} : Set M) d ≅
       ModuleCat.of ℤ (ULift.{w} ℤ))
     (z z₀ : LocalOrientation M x d) : z = z₀ ∨ z = -z₀ :=
   (z₀.property.eq_or_eq_neg e z.property).imp Subtype.ext Subtype.ext
 
-/-- In a local homology fibre isomorphic to `ℤ`, a local orientation `z` identifies `ℤ` with the
-fibre: every class is a unique integral multiple `c • z` of `z`. -/
+/-- In a local homology fibre isomorphic to $`\mathbb{Z}`, a local orientation {lean}`z` identifies
+$`\mathbb{Z}` with the fibre: every class is a unique integral multiple $`c \cdot z` of {lean}`z`.
+-/
 def IsLocalOrientation.linearEquiv {M : Type w} [TopologicalSpace M] {x : M} {d : ℕ}
     (e : localHomology (A := ModuleCat.{w} ℤ) (ModuleCat.of ℤ (ULift.{w} ℤ)) ({x} : Set M) d ≅
       ModuleCat.of ℤ (ULift.{w} ℤ))
@@ -367,8 +381,8 @@ def IsLocalOrientation.linearEquiv {M : Type w} [TopologicalSpace M] {x : M} {d 
         (hz.zsmul_eq_zero_iff e).1 ((int_smul_eq_zsmul _ c z).symm.trans hc),
       fun y ↦ let ⟨c, hc⟩ := hz y; ⟨c, (int_smul_eq_zsmul _ c z).trans hc⟩⟩
 
-/-- The identification of `ℤ` with the fibre given by a local orientation `z` sends `c` to
-`c • z`. -/
+/-- The identification of $`\mathbb{Z}` with the fibre given by a local orientation {lean}`z` sends
+{lean}`c` to $`c \cdot z`. -/
 @[simp]
 theorem IsLocalOrientation.linearEquiv_apply {M : Type w} [TopologicalSpace M] {x : M} {d : ℕ}
     (e : localHomology (A := ModuleCat.{w} ℤ) (ModuleCat.of ℤ (ULift.{w} ℤ)) ({x} : Set M) d ≅
@@ -377,7 +391,8 @@ theorem IsLocalOrientation.linearEquiv_apply {M : Type w} [TopologicalSpace M] {
     (hz : IsLocalOrientation x d z) (c : ℤ) : hz.linearEquiv e c = c • z :=
   (LinearMap.toSpanSingleton_apply ℤ _ z c).trans (int_smul_eq_zsmul _ c z)
 
-/-- The identification of `ℤ` with the fibre given by a local orientation `z` sends `1` to `z`. -/
+/-- The identification of $`\mathbb{Z}` with the fibre given by a local orientation {lean}`z` sends
+$`1` to {lean}`z`. -/
 theorem IsLocalOrientation.linearEquiv_apply_one {M : Type w} [TopologicalSpace M] {x : M} {d : ℕ}
     (e : localHomology (A := ModuleCat.{w} ℤ) (ModuleCat.of ℤ (ULift.{w} ℤ)) ({x} : Set M) d ≅
       ModuleCat.of ℤ (ULift.{w} ℤ))
@@ -385,8 +400,8 @@ theorem IsLocalOrientation.linearEquiv_apply_one {M : Type w} [TopologicalSpace 
     (hz : IsLocalOrientation x d z) : hz.linearEquiv e 1 = z :=
   (hz.linearEquiv_apply e 1).trans (one_smul ℤ z)
 
-/-- The identification of `ℤ` with the fibre given by a local orientation `z` sends `z` back
-to `1`. -/
+/-- The identification of $`\mathbb{Z}` with the fibre given by a local orientation {lean}`z` sends
+{lean}`z` back to $`1`. -/
 @[simp]
 theorem IsLocalOrientation.linearEquiv_symm_self {M : Type w} [TopologicalSpace M] {x : M}
     {d : ℕ}
@@ -396,8 +411,8 @@ theorem IsLocalOrientation.linearEquiv_symm_self {M : Type w} [TopologicalSpace 
     (hz : IsLocalOrientation x d z) : (hz.linearEquiv e).symm z = 1 :=
   (hz.linearEquiv e).symm_apply_eq.2 (hz.linearEquiv_apply_one e).symm
 
-/-- A `ℤ`-linear map from a local homology group to a local homology fibre isomorphic to `ℤ` that
-carries a local orientation to a local orientation is bijective. -/
+/-- A $`\mathbb{Z}`-linear map from a local homology group to a local homology fibre isomorphic to
+$`\mathbb{Z}` that carries a local orientation to a local orientation is bijective. -/
 theorem IsLocalOrientation.bijective_of_map {M N : Type w} [TopologicalSpace M]
     [TopologicalSpace N] {x : M} {y : N} {d d' : ℕ}
     (e : localHomology (A := ModuleCat.{w} ℤ) (ModuleCat.of ℤ (ULift.{w} ℤ)) ({y} : Set N) d' ≅
@@ -414,7 +429,7 @@ theorem IsLocalOrientation.bijective_of_map {M N : Type w} [TopologicalSpace M]
   · obtain ⟨c, rfl⟩ := hfz b
     exact ⟨c • z, map_zsmul f c z⟩
 
-/-- The local orientation at `x` selected by a chart and its chart-induced local homology
+/-- The local orientation at {lean}`x` selected by a chart and its chart-induced local homology
 isomorphism. -/
 def localOrientationOfChart {M E : Type w} [TopologicalSpace M] [T2Space M]
     [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -424,9 +439,9 @@ def localOrientationOfChart {M E : Type w} [TopologicalSpace M] [T2Space M]
       (ModuleCat.of ℤ (ULift.{w} ℤ)) φ hx hn).inv 1,
     isLocalOrientation_inv_one _⟩
 
-/-- A point in a positive-dimensional finite-dimensional charted space has a local orientation.
-The chart computation identifies its local homology group with `ℤ`, and the inverse image of `1`
-is a generator. -/
+/-- A point in a positive-dimensional finite-dimensional charted space has a local orientation. The
+chart computation identifies its local homology group with $`\mathbb{Z}`, and the inverse image of
+$`1` is a generator. -/
 theorem exists_localOrientation_of_chart {M E : Type w} [TopologicalSpace M] [T2Space M]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [ChartedSpace E M]
     (x : M) {n : ℕ} (hn : finrank ℝ E = n + 1) :
@@ -476,7 +491,7 @@ theorem exists_localOrientation_of_zero_dim_chart {M E : Type w} [TopologicalSpa
   haveI : DiscreteTopology M := ChartedSpace.discreteTopology (H := E) M
   ⟨localOrientationOfZeroDimChart (chartAt E x) (mem_chart_source E x) hn⟩
 
-/-! ### Local orientations of a manifold -/
+/-! ## Local orientations of a manifold -/
 
 section Manifold
 
@@ -515,9 +530,9 @@ theorem neg_ne (hd : finrank ℝ E = d) {x : M} (z : LocalOrientation M x d) : -
     (singularHomologyComplSingletonFinrankIso _ (chartAt E x) (mem_chart_source E x))
     z.property (congrArg Subtype.val h)
 
-/-- **The local homology in the dimension is infinite cyclic.** In the dimension `d` of the
-manifold, a local orientation `z` at `x` identifies `ℤ` with the local homology
-`H_d(M, M ∖ {x}; ℤ)`, by `c ↦ c • z`. -/
+/-- *The local homology in the dimension is infinite cyclic.* In the dimension {lean}`d` of the
+manifold, a local orientation {lean}`z` at {lean}`x` identifies $`\mathbb{Z}` with the local
+homology $`H_d(M, M \setminus \{x\}; \mathbb{Z})`, by $`c \mapsto c \cdot z`. -/
 def linearEquiv (hd : finrank ℝ E = d) {x : M} (z : LocalOrientation M x d) :
     ℤ ≃ₗ[ℤ] localHomology (A := ModuleCat.{w} ℤ) (ModuleCat.of ℤ (ULift.{w} ℤ)) ({x} : Set M) d :=
   z.property.linearEquiv
@@ -528,20 +543,21 @@ theorem linearEquiv_apply (hd : finrank ℝ E = d) {x : M} (z : LocalOrientation
     linearEquiv hd z c = c • z.val :=
   z.property.linearEquiv_apply _ c
 
-/-- The identification of `ℤ` with the local homology given by a local orientation `z` sends `1`
-to `z`. -/
+/-- The identification of $`\mathbb{Z}` with the local homology given by a local orientation
+{lean}`z` sends $`1` to {lean}`z`. -/
 theorem linearEquiv_apply_one (hd : finrank ℝ E = d) {x : M} (z : LocalOrientation M x d) :
     linearEquiv hd z 1 = z.val :=
   z.property.linearEquiv_apply_one _
 
-/-- The identification of `ℤ` with the local homology given by a local orientation `z` sends `z`
-back to `1`. -/
+/-- The identification of $`\mathbb{Z}` with the local homology given by a local orientation
+{lean}`z` sends {lean}`z` back to $`1`. -/
 @[simp]
 theorem linearEquiv_symm_apply_self (hd : finrank ℝ E = d) {x : M} (z : LocalOrientation M x d) :
     (linearEquiv hd z).symm z.val = 1 :=
   z.property.linearEquiv_symm_self _
 
-/-- Reversing a local orientation `z` negates the coordinates of every class with respect to it. -/
+/-- Reversing a local orientation {lean}`z` negates the coordinates of every class with respect to
+it. -/
 theorem linearEquiv_neg_symm_apply (hd : finrank ℝ E = d) {x : M} (z : LocalOrientation M x d)
     (a : localHomology (A := ModuleCat.{w} ℤ) (ModuleCat.of ℤ (ULift.{w} ℤ)) ({x} : Set M) d) :
     (linearEquiv hd (-z)).symm a = -(linearEquiv hd z).symm a := by

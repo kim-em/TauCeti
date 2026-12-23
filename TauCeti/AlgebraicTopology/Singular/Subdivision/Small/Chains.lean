@@ -9,11 +9,14 @@ public import Mathlib.CategoryTheory.Endomorphism
 public import TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Basic
 public import TauCeti.AlgebraicTopology.Singular.Subdivision.Subcomplex
 public import TauCeti.AlgebraicTopology.Singular.Subspace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Singular chains subordinate to an open cover
 
-A singular simplex is *small* for a family of subsets when its image is contained in one member
+A singular simplex is _small_ for a family of subsets when its image is contained in one member
 of the family. Small simplices form a subcomplex of the singular simplicial set: every face and
 degeneracy of a small simplex is still small. Applying Mathlib's simplicial chain-complex functor
 therefore gives the complex of chains subordinate to the family, together with its canonical
@@ -25,27 +28,28 @@ small-chain equivalence and prove excision.
 
 ## Main definitions and results
 
-* `TopCat.smallSingularSubcomplex`: the subcomplex of singular simplices whose image lies in one
-  member of a family of subsets.
-* `TopCat.smallSingularSubcomplexMap`: a covered map restricts to the small subcomplexes.
-* `TopCat.preimage_smallSingularSubcomplex`: the preimage of a small subcomplex along a map is
-  the small subcomplex of the preimage family.
-* `TopCat.toSmallSingularSubcomplex`: the singular simplicial set of a subset of a member of the
-  family maps into the small subcomplex.
-* `TopCat.chainComplexMap_f_toSmallSingularSubcomplex_ι`: the inclusion law for subordinate chains.
-* `TopCat.chainComplexMap_smallSingularSubcomplex_ι_comp_eq_zero`: a chain map vanishing on the
-  singular chains of each member of the family vanishes on the small chains.
-* `TopCat.smallSingularSubcomplex` is affinely stable (`SSet.Subcomplex.IsAffineStable`), so
-  barycentric subdivision and its prism operator restrict to it
-  (`TauCeti.subcomplexSubdivisionHomotopy`).
-* `TauCeti.AffineChain.exists_singularChain_small_factor`: a pushed-forward affine chain supported
-  on small simplices factors through the small-chain complex.
-* `TauCeti.exists_iterate_singularSubdivision_factor_small`: a sufficiently fine subdivision of
-  any singular simplex factors through the small-chain inclusion.
+* {forward}`TopCat.smallSingularSubcomplex`: the subcomplex of singular simplices whose image lies
+  in one member of a family of subsets.
+* {forward}`TopCat.smallSingularSubcomplexMap`: a covered map restricts to the small subcomplexes.
+* {forward}`TopCat.preimage_smallSingularSubcomplex`: the preimage of a small subcomplex along a map
+  is the small subcomplex of the preimage family.
+* {forward}`TopCat.toSmallSingularSubcomplex`: the singular simplicial set of a subset of a member
+  of the family maps into the small subcomplex.
+* {forward}`TopCat.chainComplexMap_f_toSmallSingularSubcomplex_ι`: the inclusion law for subordinate
+  chains.
+* {forward}`TopCat.chainComplexMap_smallSingularSubcomplex_ι_comp_eq_zero`: a chain map vanishing on
+  the singular chains of each member of the family vanishes on the small chains.
+* {forward}`TopCat.smallSingularSubcomplex` is affinely stable
+  ({name}`SSet.Subcomplex.IsAffineStable`), so barycentric subdivision and its prism operator
+  restrict to it ({name}`TauCeti.subcomplexSubdivisionHomotopy`).
+* {forward}`TauCeti.AffineChain.exists_singularChain_small_factor`: a pushed-forward affine chain
+  supported on small simplices factors through the small-chain complex.
+* {forward}`TauCeti.exists_iterate_singularSubdivision_factor_small`: a sufficiently fine
+  subdivision of any singular simplex factors through the small-chain inclusion.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.1, proof of Proposition 2.21, step (4).
+* A. Hatcher, _Algebraic Topology_, Section 2.1, proof of Proposition 2.21, step (4).
 -/
 
 public section
@@ -61,8 +65,8 @@ namespace TopCat
 variable (X : TopCat.{w}) {ι : Type*}
 
 /-- The subcomplex of the singular simplicial set consisting of the simplices whose image is
-contained in one member of the family `U`. No covering or openness hypothesis is needed for the
-definition. -/
+contained in one member of the family {lean}`U`. No covering or openness hypothesis is needed for
+the definition. -/
 def smallSingularSubcomplex (U : ι → Set X) : (toSSet.obj X).Subcomplex where
   obj n := {σ | ∃ i, Set.range (X.toSSetObjEquiv n σ) ⊆ U i}
   map f σ := by
@@ -141,8 +145,9 @@ lemma preimage_smallSingularSubcomplex (f : Y ⟶ X) :
   ext n σ
   simp [Set.range_comp, Set.image_subset_iff]
 
-/-- The singular simplicial set of a subset `S` contained in a member `U i` of the family maps into
-the small singular subcomplex of the family: every singular simplex of `S` is small. -/
+/-- The singular simplicial set of a subset {lean}`S` contained in a member {lean}`U i` of the
+family maps into the small singular subcomplex of the family: every singular simplex of {lean}`S` is
+small. -/
 def toSmallSingularSubcomplex {S : Set X} {i : ι} (h : S ⊆ U i) :
     toSSet.obj (of S) ⟶ (X.smallSingularSubcomplex U : SSet) :=
   SSet.Subcomplex.lift (toSSet.map (ofHom (ContinuousMap.subtypeVal S))) (by
@@ -176,9 +181,9 @@ lemma smallSingularSubcomplexMap_comp (f : X ⟶ Y) (g : Y ⟶ Z) (r : ι → κ
   ext n σ
   rfl
 
-/-- A chain map out of the singular chains of `X` vanishes on the chains of the singular simplices
-lying in some member of the family `U` as soon as it vanishes on the singular chains of each
-member. -/
+/-- A chain map out of the singular chains of {lean}`X` vanishes on the chains of the singular
+simplices lying in some member of the family {lean}`U` as soon as it vanishes on the singular chains
+of each member. -/
 lemma chainComplexMap_smallSingularSubcomplex_ι_comp_eq_zero {C : Type u} [Category.{v} C]
     [Preadditive C] [HasCoproducts.{w} C] {T : C} {K : ChainComplex C ℕ}
     (F : (toSSet.obj X).chainComplex T ⟶ K)
@@ -223,7 +228,7 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCoproducts.{w} C] (R 
 
 namespace AffineChain
 
-/-- Pushing forward an affine chain supported on simplices subordinate to `U` factors through
+/-- Pushing forward an affine chain supported on simplices subordinate to {lean}`U` factors through
 the chain complex of the small singular subcomplex. -/
 theorem exists_singularChain_small_factor {m k : ℕ}
     (σ : C(StdSimplex ℝ (Fin (m + 1)), X))

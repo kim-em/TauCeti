@@ -10,69 +10,82 @@ public import TauCeti.AlgebraicTopology.Singular.MappingTorus.OrientationReversi
 public import TauCeti.AlgebraicTopology.Singular.Sphere
 public import TauCeti.Geometry.Manifold.Instances.KleinBottle
 public import TauCeti.Geometry.Manifold.Instances.MappingTorus.ClosedOrbit.Homology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral homology of the Klein bottle
 
-The Klein bottle `K` (`TauCeti.KleinBottle`) is the mapping torus of complex conjugation of the unit
-circle `S¹ ⊆ ℂ`, a reflection, which acts by `-1` on `H₁(S¹; ℤ) ≃ ℤ`. This file computes its
-integral homology from the Wang sequence of the mapping torus:
+The Klein bottle $`K` ({name}`TauCeti.KleinBottle`) is the mapping torus of complex conjugation of
+the unit circle $`S^1 \subseteq \mathbb{C}`, a reflection, which acts by $`-1` on
+$`H_1(S^1; \mathbb{Z}) \simeq \mathbb{Z}`. This file computes its integral homology from the Wang
+sequence of the mapping torus:
 
-* `H₀(K; ℤ) ≃ ℤ` (`TauCeti.KleinBottle.singularHomologyZeroLinearEquiv`);
-* `H₁(K; ℤ) ≃ ℤ × ℤ/2` (`TauCeti.KleinBottle.singularHomologyOneLinearEquiv`);
-* `Hₖ(K; ℤ) = 0` for `k ≥ 2` (`TauCeti.KleinBottle.isZero_singularHomology_of_two_le`).
+* $`H_0(K; \mathbb{Z}) \simeq \mathbb{Z}`
+  ({forward}`TauCeti.KleinBottle.singularHomologyZeroLinearEquiv`);
+* $`H_1(K; \mathbb{Z}) \simeq \mathbb{Z} \times \mathbb{Z}/2`
+  ({forward}`TauCeti.KleinBottle.singularHomologyOneLinearEquiv`);
+* $`H_k(K; \mathbb{Z}) = 0` for $`k \ge 2`
+  ({forward}`TauCeti.KleinBottle.isZero_singularHomology_of_two_le`).
 
-In degree one the Wang sequence of the mapping torus `T_φ` of a homeomorphism `φ` of a
-path-connected space `F` is the short exact sequence
+In degree one the Wang sequence of the mapping torus $`T_{\varphi}` of a homeomorphism $`\varphi` of
+a path-connected space $`F` is the short exact sequence
 
-`0 ⟶ H₁(F) ⧸ (𝟙 - φ_*) ⟶ H₁(T_φ) ⟶ H₀(F) ⟶ 0`
+$`0 \longrightarrow H_1(F) \mathbin{/} (\mathbf{1} - \varphi_*) \longrightarrow H_1(T_{\varphi}) \longrightarrow H_0(F) \longrightarrow 0`
 
-(`TauCeti.MappingTorus.wangCokernelShortComplex_shortExact`). When `φ` acts by `-1` on
-`H₁(F; ℤ) ≃ ℤ`, the cokernel of `𝟙 - φ_* = 2` is `ℤ/2`, and the sequence splits because
-`H₀(F; ℤ) ≃ ℤ` is free, so `H₁(T_φ; ℤ) ≃ ℤ × ℤ/2`
-(`TauCeti.MappingTorus.homologyOneLinearEquivOfNeg`). The splitting is fixed by a class
-`x₀ ∈ H₁(T_φ; ℤ)` of Wang class `1`, which goes to `(1, 0)`
-(`TauCeti.MappingTorus.homologyOneLinearEquivOfNeg_self`). The `ℤ` coordinate is the Wang class
-`ε ∘ δ : H₁(T_φ) → ℤ` (`TauCeti.MappingTorus.homologyOneLinearEquivOfNeg_apply_fst`), and the
-image of `y ∈ H₁(F)` under the fibre inclusion goes to `(0, e y mod 2)`
-(`TauCeti.MappingTorus.homologyOneLinearEquivOfNeg_homologyMap_fibreInclusionChainMap`). For the
-Klein bottle, `x₀` comes from the closed orbit `t ↦ [t, 1]` through the fixed point `1` of
-conjugation, so the equivalence involves no choice. Loops `t ↦ [t, 1]` land in the free summand
-`ℤ × 0`
-(`TauCeti.KleinBottle.singularHomologyOneLinearEquiv_singularHomologyMap_of_apply_eq_mk_one`).
-The `ℤ` coordinate of a class is the Wang class of its projection to the base circle
-(`TauCeti.KleinBottle.singularHomologyOneLinearEquiv_apply_fst`). The fibre circle carries the
-torsion summand `0 × ℤ/2` (`TauCeti.KleinBottle.map_range_singularHomologyMap_mk_zero`): a class of
-`H₁(S¹; ℤ) ≅ ℤ` with value `n` goes to `(0, n mod 2)`
-(`TauCeti.KleinBottle.singularHomologyOneLinearEquiv_singularHomologyMap_mk_zero`).
+({name}`TauCeti.MappingTorus.wangCokernelShortComplex_shortExact`). When $`\varphi` acts by $`-1` on
+$`H_1(F; \mathbb{Z}) \simeq \mathbb{Z}`, the cokernel of $`\mathbf{1} - \varphi_* = 2` is
+$`\mathbb{Z}/2`, and the sequence splits because $`H_0(F; \mathbb{Z}) \simeq \mathbb{Z}` is free, so
+$`H_1(T_{\varphi}; \mathbb{Z}) \simeq \mathbb{Z} \times \mathbb{Z}/2`
+({name}`TauCeti.MappingTorus.homologyOneLinearEquivOfNeg`). The splitting is fixed by a class
+$`x_0 \in H_1(T_{\varphi}; \mathbb{Z})` of Wang class $`1`, which goes to $`(1, 0)`
+({name}`TauCeti.MappingTorus.homologyOneLinearEquivOfNeg_self`). The $`\mathbb{Z}` coordinate is the
+Wang class $`\varepsilon \circ \delta : H_1(T_{\varphi}) \to \mathbb{Z}`
+({name}`TauCeti.MappingTorus.homologyOneLinearEquivOfNeg_apply_fst`), and the image of
+$`y \in H_1(F)` under the fibre inclusion goes to $`(0, e(y) \bmod 2)`
+({name}`TauCeti.MappingTorus.homologyOneLinearEquivOfNeg_homologyMap_fibreInclusionChainMap`). For
+the Klein bottle, $`x_0` comes from the closed orbit $`t \mapsto [t, 1]` through the fixed point
+$`1` of conjugation, so the equivalence involves no choice. Loops $`t \mapsto [t, 1]` land in the
+free summand $`\mathbb{Z} \times 0`
+({forward}`TauCeti.KleinBottle.singularHomologyOneLinearEquiv_singularHomologyMap_of_apply_eq_mk_one`).
+The $`\mathbb{Z}` coordinate of a class is the Wang class of its projection to the base circle
+({forward}`TauCeti.KleinBottle.singularHomologyOneLinearEquiv_apply_fst`). The fibre circle carries
+the torsion summand $`0 \times \mathbb{Z}/2`
+({forward}`TauCeti.KleinBottle.map_range_singularHomologyMap_mk_zero`): a class of
+$`H_1(S^1; \mathbb{Z}) \cong \mathbb{Z}` with value $`n` goes to $`(0, n \bmod 2)`
+({forward}`TauCeti.KleinBottle.singularHomologyOneLinearEquiv_singularHomologyMap_mk_zero`).
 
-**The closed orbits through `1` and `-1`.** Conjugation fixes `1` and `-1`, so `t ↦ [t, 1]` and
-`t ↦ [t, -1]` are closed orbits of the suspension flow, the critical circles of the height function
-`[t, z] ↦ Re z`. Traversed `d` times in the direction of increasing `t`, their classes
-(`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass`) are `(-d, 0)` and `(-d, d mod 2)`
-(`TauCeti.KleinBottle.singularHomologyOneLinearEquiv_closedOrbitHomologyClass_one`,
-`TauCeti.KleinBottle.singularHomologyOneLinearEquiv_closedOrbitHomologyClass_neg_one`); the sign
-comes from the Wang class of the circle, which is minus the winding number. Their difference is
-computed by the square `(t, s) ↦ [t, e^{iπs}]`, whose two vertical edges are the upper semicircle
-in the fibre over `0` and, after the identification `[1, z] = [0, conj z]`, the lower one
-(`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_sub_closedOrbitHomologyClass`). So the two
-closed orbits differ by the class of the fibre circle, which is a generator of `H₁(S¹; ℤ)`, and
-this difference has additive order `2`, so the closed orbits agree modulo torsion but are not
-homologous:
-`TauCeti.KleinBottle.addOrderOf_closedOrbitHomologyClass_neg_one_sub_closedOrbitHomologyClass_one`.
+*The closed orbits through $`1` and $`-1`.* Conjugation fixes $`1` and $`-1`, so $`t \mapsto [t, 1]`
+and $`t \mapsto [t, -1]` are closed orbits of the suspension flow, the critical circles of the
+height function $`[t, z] \mapsto \operatorname{Re} z`. Traversed $`d` times in the direction of
+increasing $`t`, their classes ({name}`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass`) are
+$`(-d, 0)` and $`(-d, d \bmod 2)`
+({forward}`TauCeti.KleinBottle.singularHomologyOneLinearEquiv_closedOrbitHomologyClass_one`,
+{forward}`TauCeti.KleinBottle.singularHomologyOneLinearEquiv_closedOrbitHomologyClass_neg_one`); the
+sign comes from the Wang class of the circle, which is minus the winding number. Their difference is
+computed by the square $`(t, s) \mapsto [t, e^{i\pi s}]`, whose two vertical edges are the upper
+semicircle in the fibre over $`0` and, after the identification
+$`[1, z] = [0, \operatorname{conj}(z)]`, the lower one
+({name}`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_sub_closedOrbitHomologyClass`). So the
+two closed orbits differ by the class of the fibre circle, which is a generator of
+$`H_1(S^1; \mathbb{Z})`, and this difference has additive order $`2`, so the closed orbits agree
+modulo torsion but are not homologous:
+{forward}`TauCeti.KleinBottle.addOrderOf_closedOrbitHomologyClass_neg_one_sub_closedOrbitHomologyClass_one`.
 
-In degree two, `𝟙 - φ_*` is injective on `H₁(S¹; ℤ)`, so the Wang connecting morphism vanishes and
-`H₂(K; ℤ)` is a quotient of `H₂(S¹; ℤ) = 0`.
+In degree two, $`\mathbf{1} - \varphi_*` is injective on $`H_1(S^1; \mathbb{Z})`, so the Wang
+connecting morphism vanishes and $`H_2(K; \mathbb{Z})` is a quotient of $`H_2(S^1; \mathbb{Z}) = 0`.
 
-For the torus, the mapping torus of the identity, `𝟙 - φ_*` vanishes and `H₁ = ℤ²`; the summand
-`ℤ/2` of the Klein bottle is the cokernel of `𝟙 - φ_* = 2`. These groups are the target of the
-comparison with the Morse–Bott complex of the height function `[t, z] ↦ Re z` on `K`
-(`TauCeti.KleinBottle.height`), whose critical circle of index one has a nonorientable negative
-normal line.
+For the torus, the mapping torus of the identity, $`\mathbf{1} - \varphi_*` vanishes and
+$`H_1 = \mathbb{Z}^2`; the summand $`\mathbb{Z}/2` of the Klein bottle is the cokernel of
+$`\mathbf{1} - \varphi_* = 2`. These groups are the target of the comparison with the Morse–Bott
+complex of the height function $`[t, z] \mapsto \operatorname{Re} z` on $`K`
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.Examples.KleinBottle.Basic")}`TauCeti.KleinBottle.height`),
+whose critical circle of index one has a nonorientable negative normal line.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.2: Example 2.37 for the homology of the Klein bottle
+* A. Hatcher, _Algebraic Topology_, Section 2.2: Example 2.37 for the homology of the Klein bottle
   and Example 2.48 for the Wang sequence of a mapping torus.
 -/
 
@@ -90,8 +103,8 @@ namespace KleinBottle
 
 attribute [local instance] finrank_real_complex_fact'
 
-/-- Complex conjugation acts by `-1` on `H₁(S¹)`: the monodromy of the Klein bottle, as the
-topological mapping torus `TauCeti.SmoothMappingTorus.homeomorphMappingTorus`, reverses the
+/-- Complex conjugation acts by $`-1` on $`H_1(S^1)`: the monodromy of the Klein bottle, as the
+topological mapping torus {name}`TauCeti.SmoothMappingTorus.homeomorphMappingTorus`, reverses the
 orientation of the fibre circle. -/
 theorem homologyMap_monodromyChainMap_one_eq_neg {A : Type u} [Category.{v} A]
     [HasCoproducts.{0} A] [Abelian A] (R : A) :
@@ -116,16 +129,17 @@ theorem homologyMap_monodromyChainMap_one_eq_neg {A : Type u} [Category.{v} A]
   -- of objects rather than morphisms, so no rewrite closes the goal.
   rfl
 
-/-- `H₁(S¹; ℤ) ≃ ℤ` for the unit circle of `ℂ`. -/
+/-- $`H_1(S^1; \mathbb{Z}) \simeq \mathbb{Z}` for the unit circle of $`\mathbb{C}`. -/
 private def circleHomologyOneLinearEquiv :
     (((singularChainComplexFunctor (ModuleCat.{0} ℤ)).obj (ModuleCat.of ℤ ℤ)).obj
       (TopCat.of (sphere (0 : ℂ) 1))).homology 1 ≃ₗ[ℤ] ℤ :=
   ((ContinuousMap.HomotopyEquiv.refl _).singularHomologySphereIso (ModuleCat.of ℤ ℤ)
     Complex.finrank_real_complex le_rfl).toLinearEquiv
 
-/-- `circleHomologyOneLinearEquiv` is the isomorphism
-`ContinuousMap.HomotopyEquiv.singularHomologySphereIso` for the unit circle of `ℂ`, stated on the
-singular homology object, which unfolds to the homology of the singular chain complex. -/
+/-- {name}`circleHomologyOneLinearEquiv` is the isomorphism
+{name}`ContinuousMap.HomotopyEquiv.singularHomologySphereIso` for the unit circle of $`\mathbb{C}`,
+stated on the singular homology object, which unfolds to the homology of the singular chain complex.
+-/
 private theorem circleHomologyOneLinearEquiv_apply
     (y : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 1).obj (ModuleCat.of ℤ ℤ)).obj
       (TopCat.of (sphere (0 : ℂ) 1))) :
@@ -134,19 +148,20 @@ private theorem circleHomologyOneLinearEquiv_apply
         Complex.finrank_real_complex le_rfl).hom.hom y :=
   Iso.toLinearEquiv_apply _ _
 
-/-- The Klein bottle as the topological mapping torus, as an isomorphism in `TopCat`. -/
+/-- The Klein bottle as the topological mapping torus, as an isomorphism in {name}`TopCat`. -/
 private def isoMappingTorus :
     TopCat.of KleinBottle ≅ TopCat.of (MappingTorus conjCircleDiffeomorph.toHomeomorph.symm) :=
   TopCat.isoOfHomeo (SmoothMappingTorus.homeomorphMappingTorus conjCircleDiffeomorph)
 
-/-- The loop `t ↦ [1, t]` of the topological mapping torus through the point `1`, which
-conjugation fixes, read on the circle `ℝ/ℤ` as the mapping torus of the identity of a point. -/
+/-- The loop $`t \mapsto [1, t]` of the topological mapping torus through the point $`1`, which
+conjugation fixes, read on the circle $`\mathbb{R}/\mathbb{Z}` as the mapping torus of the identity
+of a point. -/
 private def baseLoop : C(UnitAddCircle, MappingTorus conjCircleDiffeomorph.toHomeomorph.symm) :=
   (MappingTorus.map (Homeomorph.refl PUnit.{1}) _ (ContinuousMap.const _ 1) fun _ ↦
     (conjCircleDiffeomorph.toHomeomorph.symm_apply_eq.2 conjCircleDiffeomorph_one.symm).symm).comp
     MappingTorus.projPUnitHomeomorph.symm.toContinuousMap
 
-/-- The loop through `1` sends `t` to `[1, t]`. -/
+/-- The loop through $`1` sends {lean}`t` to $`[1, t]`. -/
 private theorem baseLoop_coe (t : ℝ) :
     baseLoop t = MappingTorus.mk conjCircleDiffeomorph.toHomeomorph.symm 1 t := by
   have : MappingTorus.projPUnitHomeomorph.symm (t : UnitAddCircle) =
@@ -154,7 +169,7 @@ private theorem baseLoop_coe (t : ℝ) :
     MappingTorus.projPUnitHomeomorph.symm_apply_eq.2 (by simp)
   simp [baseLoop, this]
 
-/-- The loop through `1` is a section of the projection to the base circle. -/
+/-- The loop through $`1` is a section of the projection to the base circle. -/
 private theorem baseLoop_comp_proj :
     TopCat.ofHom baseLoop ≫ TopCat.ofHom ⟨MappingTorus.proj _,
       MappingTorus.continuous_proj conjCircleDiffeomorph.toHomeomorph.symm⟩ = 𝟙 _ :=
@@ -162,7 +177,7 @@ private theorem baseLoop_comp_proj :
     induction θ using QuotientAddGroup.induction_on with
     | H t => simp [baseLoop_coe]
 
-/-- The class of the loop through `1` whose projection to the base circle has Wang class `1`. -/
+/-- The class of the loop through $`1` whose projection to the base circle has Wang class $`1`. -/
 private def baseLoopClass :
     ((singularHomologyFunctor (ModuleCat.{0} ℤ) 1).obj (ModuleCat.of ℤ ℤ)).obj
       (TopCat.of (MappingTorus conjCircleDiffeomorph.toHomeomorph.symm)) :=
@@ -170,7 +185,7 @@ private def baseLoopClass :
     (TopCat.ofHom baseLoop)).hom
       ((asIso (MappingTorus.circleWangClass (ModuleCat.of ℤ ℤ))).inv.hom 1)
 
-/-- On the classes of the loop through `1`, the Wang class is the Wang class of the circle. -/
+/-- On the classes of the loop through $`1`, the Wang class is the Wang class of the circle. -/
 private theorem singularHomologyMap_baseLoop_comp_wangClass :
     ((singularHomologyFunctor (ModuleCat.{0} ℤ) 1).obj (ModuleCat.of ℤ ℤ)).map
         (TopCat.ofHom baseLoop) ≫
@@ -180,28 +195,30 @@ private theorem singularHomologyMap_baseLoop_comp_wangClass :
     ← Functor.map_comp_assoc, baseLoop_comp_proj, CategoryTheory.Functor.map_id,
     Category.id_comp]
 
-/-- The class of the loop through `1` has Wang class `1`, so it splits the Wang sequence. -/
+/-- The class of the loop through $`1` has Wang class $`1`, so it splits the Wang sequence. -/
 private theorem wangClass_baseLoopClass :
     (MappingTorus.wangClass (ModuleCat.of ℤ ℤ) conjCircleDiffeomorph.toHomeomorph.symm).hom
       baseLoopClass = 1 :=
   (ConcreteCategory.congr_hom singularHomologyMap_baseLoop_comp_wangClass _).trans
     (Iso.inv_hom_id_apply (asIso (MappingTorus.circleWangClass (ModuleCat.of ℤ ℤ))) 1)
 
-/-- **`H₀` of the Klein bottle.** The Klein bottle is path-connected, so `H₀(K; ℤ) ≃ ℤ`. -/
+/-- *$`H_0` of the Klein bottle.* The Klein bottle is path-connected, so
+$`H_0(K; \mathbb{Z}) \simeq \mathbb{Z}`. -/
 def singularHomologyZeroLinearEquiv :
     ((singularHomologyFunctor (ModuleCat.{0} ℤ) 0).obj (ModuleCat.of ℤ ℤ)).obj
       (TopCat.of KleinBottle) ≃ₗ[ℤ] ℤ :=
   (asIso ((TopCat.of KleinBottle).singularHomology₀ε (ModuleCat.of ℤ ℤ))).toLinearEquiv
 
-/-- `H₀(K; ℤ) ≃ ℤ` is the augmentation. -/
+/-- $`H_0(K; \mathbb{Z}) \simeq \mathbb{Z}` is the augmentation. -/
 @[simp]
 theorem singularHomologyZeroLinearEquiv_apply (x) :
     singularHomologyZeroLinearEquiv x =
       (TopCat.of KleinBottle).singularHomology₀ε (ModuleCat.of ℤ ℤ) x :=
   (rfl)
 
-/-- **`H₁` of the Klein bottle.** `H₁(K; ℤ) ≃ ℤ × ℤ/2`. The Wang sequence is split along the closed
-orbit `t ↦ [t, 1]` through the fixed point `1` of conjugation. -/
+/-- *$`H_1` of the Klein bottle.* $`H_1(K; \mathbb{Z}) \simeq \mathbb{Z} \times \mathbb{Z}/2`. The
+Wang sequence is split along the closed orbit $`t \mapsto [t, 1]` through the fixed point $`1` of
+conjugation. -/
 def singularHomologyOneLinearEquiv :
     ((singularHomologyFunctor (ModuleCat.{0} ℤ) 1).obj (ModuleCat.of ℤ ℤ)).obj
       (TopCat.of KleinBottle) ≃ₗ[ℤ] ℤ × ZMod 2 :=
@@ -209,8 +226,8 @@ def singularHomologyOneLinearEquiv :
     MappingTorus.homologyOneLinearEquivOfNeg _ circleHomologyOneLinearEquiv
       (homologyMap_monodromyChainMap_one_eq_neg _) baseLoopClass wangClass_baseLoopClass
 
-/-- `singularHomologyOneLinearEquiv` transports along the homeomorphism with the topological
-mapping torus, then applies `TauCeti.MappingTorus.homologyOneLinearEquivOfNeg`. -/
+/-- {name}`singularHomologyOneLinearEquiv` transports along the homeomorphism with the topological
+mapping torus, then applies {name}`TauCeti.MappingTorus.homologyOneLinearEquivOfNeg`. -/
 private theorem singularHomologyOneLinearEquiv_apply (x) :
     singularHomologyOneLinearEquiv x =
           MappingTorus.homologyOneLinearEquivOfNeg _ circleHomologyOneLinearEquiv
@@ -219,10 +236,11 @@ private theorem singularHomologyOneLinearEquiv_apply (x) :
           isoMappingTorus.hom).hom x) :=
   rfl
 
-/-- **The fibre circle of the Klein bottle in `H₁`.** Under `H₁(K; ℤ) ≃ ℤ × ℤ/2`, the image of
-`y ∈ H₁(S¹; ℤ)` under the fibre inclusion `z ↦ [0, z]` is `(0, n mod 2)`, where `n ∈ ℤ` is the
-class of `y` under `H₁(S¹; ℤ) ≅ ℤ`
-(`ContinuousMap.HomotopyEquiv.singularHomologySphereIso`). -/
+/-- *The fibre circle of the Klein bottle in $`H_1`.* Under
+$`H_1(K; \mathbb{Z}) \simeq \mathbb{Z} \times \mathbb{Z}/2`, the image of
+$`y \in H_1(S^1; \mathbb{Z})` under the fibre inclusion $`z \mapsto [0, z]` is $`(0, n \bmod 2)`,
+where $`n \in \mathbb{Z}` is the class of {lean}`y` under $`H_1(S^1; \mathbb{Z}) \cong \mathbb{Z}`
+({name}`ContinuousMap.HomotopyEquiv.singularHomologySphereIso`). -/
 @[simp]
 theorem singularHomologyOneLinearEquiv_singularHomologyMap_mk_zero (y) :
     singularHomologyOneLinearEquiv ((((singularHomologyFunctor (ModuleCat.{0} ℤ) 1).obj
@@ -250,9 +268,11 @@ theorem singularHomologyOneLinearEquiv_singularHomologyMap_mk_zero (y) :
   rw [← key]
   exact hfib
 
-/-- **The free coordinate of `H₁` of the Klein bottle is the degree over the base circle.** The
-first coordinate of `H₁(K; ℤ) ≃ ℤ × ℤ/2` is the map induced by the projection `K → ℝ/ℤ`, followed
-by the isomorphism `TauCeti.MappingTorus.circleWangClass : H₁(ℝ/ℤ; ℤ) ≅ ℤ`. -/
+/-- *The free coordinate of $`H_1` of the Klein bottle is the degree over the base circle.* The
+first coordinate of $`H_1(K; \mathbb{Z}) \simeq \mathbb{Z} \times \mathbb{Z}/2` is the map induced
+by the projection $`K \to \mathbb{R}/\mathbb{Z}`, followed by the isomorphism
+{name}`TauCeti.MappingTorus.circleWangClass`,
+$`H_1(\mathbb{R}/\mathbb{Z}; \mathbb{Z}) \cong \mathbb{Z}`. -/
 @[simp]
 theorem singularHomologyOneLinearEquiv_apply_fst (x) :
     (singularHomologyOneLinearEquiv x).1 =
@@ -271,9 +291,11 @@ theorem singularHomologyOneLinearEquiv_apply_fst (x) :
     Functor.map_comp, ModuleCat.hom_comp, ModuleCat.hom_comp, LinearMap.comp_apply,
     LinearMap.comp_apply]
 
-/-- **The closed orbit through `1` carries the free summand of `H₁` of the Klein bottle.** Under
-`H₁(K; ℤ) ≃ ℤ × ℤ/2`, the image of `c ∈ H₁(ℝ/ℤ; ℤ)` under a loop `γ : ℝ/ℤ → K` of the form
-`t ↦ [t, 1]` is `(circleWangClass c, 0)`, where `1` is a fixed point of conjugation. -/
+/-- *The closed orbit through $`1` carries the free summand of $`H_1` of the Klein bottle.* Under
+$`H_1(K; \mathbb{Z}) \simeq \mathbb{Z} \times \mathbb{Z}/2`, the image of
+$`c \in H_1(\mathbb{R}/\mathbb{Z}; \mathbb{Z})` under a loop $`\gamma : \mathbb{R}/\mathbb{Z} \to K`
+of the form $`t \mapsto [t, 1]` is $`(\operatorname{circleWangClass}(c), 0)`, where $`1` is a fixed
+point of conjugation. -/
 theorem singularHomologyOneLinearEquiv_singularHomologyMap_of_apply_eq_mk_one
     (γ : C(UnitAddCircle, KleinBottle)) (hγ : ∀ t : ℝ, γ t = mk t 1) (c) :
     singularHomologyOneLinearEquiv ((((singularHomologyFunctor (ModuleCat.{0} ℤ) 1).obj
@@ -301,9 +323,9 @@ theorem singularHomologyOneLinearEquiv_singularHomologyMap_of_apply_eq_mk_one
     (asIso (MappingTorus.circleWangClass (ModuleCat.of ℤ ℤ))) c).symm)).trans
     (LinearMap.congr_fun key _)
 
-/-- **The fibre circle of the Klein bottle carries the torsion of `H₁`.** Under
-`H₁(K; ℤ) ≃ ℤ × ℤ/2`, the image of `H₁(S¹; ℤ)` under the fibre inclusion `z ↦ [0, z]` is the
-torsion summand `0 × ℤ/2`. -/
+/-- *The fibre circle of the Klein bottle carries the torsion of $`H_1`.* Under
+$`H_1(K; \mathbb{Z}) \simeq \mathbb{Z} \times \mathbb{Z}/2`, the image of $`H_1(S^1; \mathbb{Z})`
+under the fibre inclusion $`z \mapsto [0, z]` is the torsion summand $`0 \times \mathbb{Z}/2`. -/
 theorem map_range_singularHomologyMap_mk_zero :
     (LinearMap.range (((singularHomologyFunctor (ModuleCat.{0} ℤ) 1).obj
         (ModuleCat.of ℤ ℤ)).map (TopCat.ofHom ⟨mk 0,
@@ -325,29 +347,29 @@ theorem map_range_singularHomologyMap_mk_zero :
           ((circleHomologyOneLinearEquiv_apply _).symm.trans
             (circleHomologyOneLinearEquiv.apply_symm_apply n))).trans h⟩
 
-/-! ### The closed orbits through `1` and `-1` -/
+/-! ### The closed orbits through $`1` and $`-1` -/
 
 section ClosedOrbit
 
 open SmoothMappingTorus HurewiczOne
 
-/-- `singularHomologyOneLinearEquiv` on the homology of the singular chain complex of `K`, where the
-classes of closed orbits live. -/
+/-- {name}`singularHomologyOneLinearEquiv` on the homology of the singular chain complex of $`K`,
+where the classes of closed orbits live. -/
 private def chainsHomologyOneLinearEquiv :
     ((singularChains ℤ).obj (TopCat.of KleinBottle)).homology 1 ≃ₗ[ℤ] ℤ × ZMod 2 :=
   singularHomologyOneLinearEquiv
 
-/-- The two spellings of `H₁(K; ℤ)`, through `singularHomologyFunctor` and as the homology of the
-singular chain complex, agree by unfolding `singularHomologyFunctor`. Rewriting with this lemma
-moves a closed-orbit class to the second spelling, where the additive structure of the class
-matches that of the equivalence. -/
+/-- The two spellings of $`H_1(K; \mathbb{Z})`, through {name}`singularHomologyFunctor` and as the
+homology of the singular chain complex, agree by unfolding {name}`singularHomologyFunctor`.
+Rewriting with this lemma moves a closed-orbit class to the second spelling, where the additive
+structure of the class matches that of the equivalence. -/
 private theorem singularHomologyOneLinearEquiv_eq_chainsHomologyOneLinearEquiv
     (x : ((singularChains ℤ).obj (TopCat.of KleinBottle)).homology 1) :
     singularHomologyOneLinearEquiv x = chainsHomologyOneLinearEquiv x :=
   rfl
 
-/-- `TauCeti.KleinBottle.singularHomologyOneLinearEquiv_singularHomologyMap_of_apply_eq_mk_one` on
-the homology of the singular chain complexes. -/
+/-- {name}`singularHomologyOneLinearEquiv_singularHomologyMap_of_apply_eq_mk_one`
+on the homology of the singular chain complexes. -/
 private theorem chainsHomologyOneLinearEquiv_singularHomologyMap_of_apply_eq_mk_one
     (γ : C(UnitAddCircle, KleinBottle)) (hγ : ∀ t : ℝ, γ t = mk t 1)
     (c : ((singularChains ℤ).obj (TopCat.of UnitAddCircle)).homology 1) :
@@ -357,7 +379,7 @@ private theorem chainsHomologyOneLinearEquiv_singularHomologyMap_of_apply_eq_mk_
     ContinuousMap.singularHomologyMap_eq_singularHomologyFunctor_map]
   exact singularHomologyOneLinearEquiv_singularHomologyMap_of_apply_eq_mk_one γ hγ c
 
-/-- Conjugation reverses the parametrization `[s] ↦ e^{2πis}` of the circle. -/
+/-- Conjugation reverses the parametrization $`[s] \mapsto e^{2\pi i s}` of the circle. -/
 private theorem conjCircleDiffeomorph_homeomorphUnitSphere (θ : UnitAddCircle) :
     conjCircleDiffeomorph (AddCircle.homeomorphUnitSphere one_ne_zero θ) =
       AddCircle.homeomorphUnitSphere one_ne_zero (-θ) := by
@@ -367,7 +389,7 @@ private theorem conjCircleDiffeomorph_homeomorphUnitSphere (θ : UnitAddCircle) 
       rw [AddCircle.coe_homeomorphUnitSphere_apply, Circle.coe_homeomorphSphere_apply])
   rw [h, h, conjCircleDiffeomorph_homeomorphSphere, AddCircle.toCircle_neg]
 
-/-- The upper semicircle `t ↦ e^{iπt}` from `1` to `-1`. -/
+/-- The upper semicircle $`t \mapsto e^{i\pi t}` from $`1` to $`-1`. -/
 private def upperArc : Path (1 : sphere (0 : ℂ) 1) (-1) where
   toFun t := AddCircle.homeomorphUnitSphere one_ne_zero ((t / 2 : ℝ) : UnitAddCircle)
   continuous_toFun := (AddCircle.homeomorphUnitSphere one_ne_zero).continuous.comp
@@ -375,7 +397,8 @@ private def upperArc : Path (1 : sphere (0 : ℂ) 1) (-1) where
   source' := by simp
   target' := by simpa using AddCircle.homeomorphUnitSphere_half (T := 1) one_ne_zero
 
-/-- The lower semicircle `t ↦ e^{-iπt}` from `1` to `-1`, the conjugate of the upper one. -/
+/-- The lower semicircle $`t \mapsto e^{-i\pi t}` from $`1` to $`-1`, the conjugate of the upper
+one. -/
 private def lowerArc : Path (1 : sphere (0 : ℂ) 1) (-1) where
   toFun t := AddCircle.homeomorphUnitSphere one_ne_zero ((-(t / 2) : ℝ) : UnitAddCircle)
   continuous_toFun := (AddCircle.homeomorphUnitSphere one_ne_zero).continuous.comp
@@ -400,8 +423,8 @@ private theorem lowerArc_apply_eq_iterate (t : unitInterval) :
   rw [Function.iterate_one, upperArc_apply, lowerArc_apply,
     conjCircleDiffeomorph_homeomorphUnitSphere, AddCircle.coe_neg]
 
-/-- The loop along the lower semicircle from `1` to `-1` and back along the upper one winds once
-clockwise around the circle, so it is `t ↦ e^{-2πit}`. -/
+/-- The loop along the lower semicircle from $`1` to $`-1` and back along the upper one winds once
+clockwise around the circle, so it is $`t \mapsto e^{-2\pi i t}`. -/
 private theorem lowerArc_trans_upperArc_symm_apply (t : unitInterval) :
     lowerArc.trans upperArc.symm t = (AddCircle.zsmulLoop 1 0 (-1)).map
       (AddCircle.homeomorphUnitSphere one_ne_zero).toContinuousMap.continuous t := by
@@ -416,9 +439,11 @@ private theorem lowerArc_trans_upperArc_symm_apply (t : unitInterval) :
       show ((1 - (2 * (t : ℝ) - 1)) / 2 : ℝ) = 1 + ((-1 : ℤ) * 1 * t : ℝ) by push_cast; ring,
       AddCircle.coe_add, AddCircle.coe_period, zero_add]
 
-/-- The clockwise loop `lowerArc.trans upperArc.symm` generates `H₁(S¹; ℤ) ≅ ℤ`: it is the image of
-the reversed circuit of `ℝ/ℤ` under the homeomorphism `AddCircle.homeomorphUnitSphere`, and every
-surjective additive map `H₁(ℝ/ℤ; ℤ) → ℤ` sends the circuit to a unit. -/
+/-- The clockwise loop {lean}`lowerArc.trans upperArc.symm` generates
+$`H_1(S^1; \mathbb{Z}) \cong \mathbb{Z}`: it is the image of the reversed circuit of
+$`\mathbb{R}/\mathbb{Z}` under the homeomorphism {name}`AddCircle.homeomorphUnitSphere`, and every
+surjective additive map $`H_1(\mathbb{R}/\mathbb{Z}; \mathbb{Z}) \to \mathbb{Z}` sends the circuit
+to a unit. -/
 private theorem isUnit_circleHomologyOneLinearEquiv_loopClass :
     IsUnit (circleHomologyOneLinearEquiv (H₁AddEquivHomology ℤ _
       (loopClass ℤ (X := TopCat.of (sphere (0 : ℂ) 1)) (lowerArc.trans upperArc.symm)))) := by
@@ -431,10 +456,12 @@ private theorem isUnit_circleHomologyOneLinearEquiv_loopClass :
     (circleHomologyOneLinearEquiv.surjective.comp
       (Function.RightInverse.surjective e.singularHomologyMap_apply_symm_apply))
 
-/-- **The closed orbit through `1`.** Under `H₁(K; ℤ) ≃ ℤ × ℤ/2`, the class of the closed orbit
-`[t] ↦ [t, 1]` of period `d`, traversed in the direction of increasing `t`, is `(-d, 0)`: it
-lies in the free summand, and its Wang class is `-d` because the Wang class of the circle is minus
-the winding number (`TauCeti.MappingTorus.circleWangClass_hom_fundamentalClass`). -/
+/-- *The closed orbit through $`1`.* Under
+$`H_1(K; \mathbb{Z}) \simeq \mathbb{Z} \times \mathbb{Z}/2`, the class of the closed orbit
+$`[t] \mapsto [t, 1]` of period {name}`d`, traversed in the direction of increasing $`t`, is
+$`(-d, 0)`: it lies in the free summand, and its Wang class is $`-d` because the Wang class of the
+circle is minus the winding number
+({name}`TauCeti.MappingTorus.circleWangClass_hom_fundamentalClass`). -/
 @[simp]
 theorem singularHomologyOneLinearEquiv_closedOrbitHomologyClass_one {d : ℕ}
     (hx : Function.IsPeriodicPt conjCircleDiffeomorph d 1) :
@@ -453,11 +480,13 @@ theorem singularHomologyOneLinearEquiv_closedOrbitHomologyClass_one {d : ℕ}
     MappingTorus.circleWangClass_hom_fundamentalClass]
   simp
 
-/-- **The fibre class separates the two closed orbits.** The closed orbit of period `1` through
-`-1` minus the one through `1` goes to `(0, 1)` under `H₁(K; ℤ) ≃ ℤ × ℤ/2`. The difference is the
-image under the inclusion of the fibre of a loop running once around the circle
-(`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_sub_closedOrbitHomologyClass`), along the
-lower semicircle from `1` to `-1`, the conjugate of the upper one, and back along the upper one. -/
+/-- *The fibre class separates the two closed orbits.* The closed orbit of period $`1` through $`-1`
+minus the one through $`1` goes to $`(0, 1)` under
+$`H_1(K; \mathbb{Z}) \simeq \mathbb{Z} \times \mathbb{Z}/2`. The difference is the image under the
+inclusion of the fibre of a loop running once around the circle
+({name}`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_sub_closedOrbitHomologyClass`), along
+the lower semicircle from $`1` to $`-1`, the conjugate of the upper one, and back along the upper
+one. -/
 theorem
     singularHomologyOneLinearEquiv_closedOrbitHomologyClass_neg_one_sub_closedOrbitHomologyClass_one
     (hx : Function.IsPeriodicPt conjCircleDiffeomorph 1 (-1))
@@ -476,10 +505,11 @@ theorem
     exact (congrArg (fun n : ℤ ↦ ((0 : ℤ), (n : ZMod 2)))
       ((circleHomologyOneLinearEquiv_apply _).symm.trans h)).trans (by decide)
 
-/-- **The closed orbit through `-1`.** Under `H₁(K; ℤ) ≃ ℤ × ℤ/2`, the class of the closed orbit
-`[t] ↦ [t, -1]` of period `d`, traversed in the direction of increasing `t`, is `(-d, d mod 2)`.
-It has the same Wang class as the closed orbit through `1`, but differs from it by `d` times the
-torsion class of the fibre circle. -/
+/-- *The closed orbit through $`-1`.* Under
+$`H_1(K; \mathbb{Z}) \simeq \mathbb{Z} \times \mathbb{Z}/2`, the class of the closed orbit
+$`[t] \mapsto [t, -1]` of period {name}`d`, traversed in the direction of increasing $`t`, is
+$`(-d, d \bmod 2)`. It has the same Wang class as the closed orbit through $`1`, but differs from it
+by {name}`d` times the torsion class of the fibre circle. -/
 @[simp]
 theorem singularHomologyOneLinearEquiv_closedOrbitHomologyClass_neg_one {d : ℕ}
     (hx : Function.IsPeriodicPt conjCircleDiffeomorph d (-1)) :
@@ -498,8 +528,8 @@ theorem singularHomologyOneLinearEquiv_closedOrbitHomologyClass_neg_one {d : ℕ
     ← singularHomologyOneLinearEquiv_eq_chainsHomologyOneLinearEquiv, h]
   simp
 
-/-- **The closed orbits through `1` and `-1` differ by the nonzero torsion class.** Their
-difference in `H₁(K; ℤ)` has additive order `2`: the two closed orbits agree modulo torsion, but
+/-- *The closed orbits through $`1` and $`-1` differ by the nonzero torsion class.* Their difference
+in $`H_1(K; \mathbb{Z})` has additive order $`2`: the two closed orbits agree modulo torsion, but
 they are not homologous. -/
 theorem addOrderOf_closedOrbitHomologyClass_neg_one_sub_closedOrbitHomologyClass_one
     (hx : Function.IsPeriodicPt conjCircleDiffeomorph 1 (-1))
@@ -513,7 +543,8 @@ theorem addOrderOf_closedOrbitHomologyClass_neg_one_sub_closedOrbitHomologyClass
   simp [h, Prod.addOrderOf_mk]
 
 /-- The form on the homology of the singular chain complexes of
-`TauCeti.KleinBottle.singularHomologyOneLinearEquiv_singularHomologyMap_of_apply_eq_mk_neg_one`. -/
+{forward}`TauCeti.KleinBottle.singularHomologyOneLinearEquiv_singularHomologyMap_of_apply_eq_mk_neg_one`.
+-/
 private theorem chainsHomologyOneLinearEquiv_singularHomologyMap_of_apply_eq_mk_neg_one
     (γ : C(UnitAddCircle, KleinBottle)) (hγ : ∀ t : ℝ, γ t = mk t (-1))
     (c : ((singularChains ℤ).obj (TopCat.of UnitAddCircle)).homology 1) :
@@ -531,11 +562,14 @@ private theorem chainsHomologyOneLinearEquiv_singularHomologyMap_of_apply_eq_mk_
     AddCircle.firstHomologyAddEquiv_fundamentalClass]
   simp [ZMod.neg_eq_self_mod_two]
 
-/-- **The closed orbit through `-1` in `H₁`.** Under `H₁(K; ℤ) ≃ ℤ × ℤ/2`, the image of
-`c ∈ H₁(ℝ/ℤ; ℤ)` under a loop `γ : ℝ/ℤ → K` of the form `t ↦ [t, -1]` is
-`(circleWangClass c, circleWangClass c mod 2)`, where `-1` is a fixed point of conjugation. Compare
-`TauCeti.KleinBottle.singularHomologyOneLinearEquiv_singularHomologyMap_of_apply_eq_mk_one` for the
-closed orbit through `1`, whose classes have torsion coordinate `0`. -/
+/-- *The closed orbit through $`-1` in {name}`H₁`.* Under
+$`H_1(K; \mathbb{Z}) \simeq \mathbb{Z} \times \mathbb{Z}/2`, the image of
+$`c \in H_1(\mathbb{R}/\mathbb{Z}; \mathbb{Z})` under a loop $`\gamma : \mathbb{R}/\mathbb{Z} \to K`
+of the form $`t \mapsto [t, -1]` is
+$`(\operatorname{circleWangClass}(c), \operatorname{circleWangClass}(c) \bmod 2)`, where $`-1` is a
+fixed point of conjugation. Compare
+{name}`TauCeti.KleinBottle.singularHomologyOneLinearEquiv_singularHomologyMap_of_apply_eq_mk_one`
+for the closed orbit through $`1`, whose classes have torsion coordinate $`0`. -/
 theorem singularHomologyOneLinearEquiv_singularHomologyMap_of_apply_eq_mk_neg_one
     (γ : C(UnitAddCircle, KleinBottle)) (hγ : ∀ t : ℝ, γ t = mk t (-1)) (c) :
     singularHomologyOneLinearEquiv ((((singularHomologyFunctor (ModuleCat.{0} ℤ) 1).obj
@@ -547,7 +581,7 @@ theorem singularHomologyOneLinearEquiv_singularHomologyMap_of_apply_eq_mk_neg_on
 
 end ClosedOrbit
 
-/-- **Higher homology of the Klein bottle.** `Hₖ(K; ℤ) = 0` for `k ≥ 2`. -/
+/-- *Higher homology of the Klein bottle.* $`H_k(K; \mathbb{Z}) = 0` for $`k \ge 2`. -/
 theorem isZero_singularHomology_of_two_le {k : ℕ} (hk : 2 ≤ k) :
     IsZero (((singularHomologyFunctor (ModuleCat.{0} ℤ) k).obj (ModuleCat.of ℤ ℤ)).obj
       (TopCat.of KleinBottle)) := by

@@ -11,47 +11,57 @@ public import TauCeti.AlgebraicTopology.Singular.Triple
 public import TauCeti.Algebra.Homology.Monoidal.Homology.Kunneth.Projective
 import TauCeti.AlgebraicTopology.Cohomology.Local.Basic
 import TauCeti.Topology.Homeomorph.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Living over the fundamental class of a product base
 
-Let `M` be an oriented `d`-manifold and `x ∈ M`. The local orientation `o x` generates the local
-homology `H_d(M, M ∖ {x}; ℤ)`, which vanishes in all other degrees. By the relative Künneth theorem
-the relative cross product with `o x` is therefore an isomorphism
+Let $`M` be an oriented $`d`-manifold and $`x \in M`. The local orientation $`o x` generates the
+local homology $`H_d(M, M \setminus \{x\}; \mathbb{Z})`, which vanishes in all other degrees. By the
+relative Künneth theorem the relative cross product with $`o x` is therefore an isomorphism
 
-`H_q(Y; ℤ) ≃ₗ[ℤ] H_{d + q}(M × Y, (M ∖ {x}) × Y; ℤ ⊗ ℤ)`
+$`H_q(Y; \mathbb{Z}) \simeq_{\mathbb{Z}} H_{d + q}(M \times Y, (M \setminus \{x\}) \times Y; \mathbb{Z} \otimes \mathbb{Z})`
 
-for every space `Y` (`TauCeti.HomologicalOrientation.singularHomologyCrossRelEquiv`), the
+for every space $`Y` ({forward}`TauCeti.HomologicalOrientation.singularHomologyCrossRelEquiv`), the
 suspension isomorphism of local homology.
 
-Its application is a criterion for classes over a product base. Let `p : X → Q` be a map whose
-fibre `F` over `b` is closed and let `M` be compact. The cross product `[M] × α` of the fundamental
-class with `α ∈ Hₖ(X; ℤ)` lives over the fundamental class at `(b', b)` for
-`id × p : M × X → M × Q` exactly when `α` lives over the fundamental class at `b` for `p`
-(`livesOverFundamentalClass_prodMap_singularHomologyCross_fundamentalClass_iff`).
-The localization of `[M] × α` at the fibre `{b'} × F` is the image of the relative cross product
-`o b' × α` in the homology of `M × X` relative to the complement of `{b'} × F`, which is the union
-of `(M ∖ {b'}) × X` and `M × (X ∖ F)`. If that image vanishes, the long exact sequence of a triple
-and excision write `o b' × α` as the image of a class of `(M × (X ∖ F), (M ∖ {b'}) × (X ∖ F))`
-(`TopPair.exists_singularHomologyMap_excisionMap_eq`). By the suspension isomorphism that class is
-`o b' × w`, so `α` comes from `X ∖ F` and its localization at `F` vanishes.
+Its application is a criterion for classes over a product base. Let $`p : X \to Q` be a map whose
+fibre $`F` over $`b` is closed and let $`M` be compact. The cross product $`[M] \times \alpha` of
+the fundamental class with $`\alpha \in H_k(X; \mathbb{Z})` lives over the fundamental class at
+$`(b', b)` for $`id \times p : M \times X \to M \times Q` exactly when $`\alpha` lives over the
+fundamental class at $`b` for $`p`
+({forward (full := TauCeti.HomologicalOrientation.livesOverFundamentalClass_prodMap_singularHomologyCross_fundamentalClass_iff)}`livesOverFundamentalClass_prodMap_singularHomologyCross_fundamentalClass_iff`).
+The localization of $`[M] \times \alpha` at the fibre $`\{b'\} \times F` is the image of the
+relative cross product $`o b' \times \alpha` in the homology of $`M \times X` relative to the
+complement of $`\{b'\} \times F`, which is the union of $`(M \setminus \{b'\}) \times X` and
+$`M \times (X \setminus F)`. If that image vanishes, the long exact sequence of a triple and
+excision write $`o b' \times \alpha` as the image of a class of
+$`(M \times (X \setminus F), (M \setminus \{b'\}) \times (X \setminus F))`
+({name}`TopPair.exists_singularHomologyMap_excisionMap_eq`). By the suspension isomorphism that
+class is $`o b' \times w`, so $`\alpha` comes from $`X \setminus F` and its localization at $`F`
+vanishes.
 
-For `X = Map(S², M')` and evaluation at a point, this shows that products with a compact oriented
-manifold preserve abundance with 2-spheres (`TauCeti.AlgebraicTopology.Sphere.Abundant.Prod`).
+For $`X = \operatorname{Map}(S^2, M')` and evaluation at a point, this shows that products with a
+compact oriented manifold preserve abundance with 2-spheres
+({module -checked}`TauCeti.AlgebraicTopology.Sphere.Abundant.Prod`).
 
 ## Main definitions
 
-* `TauCeti.HomologicalOrientation.singularHomologyCrossRelEquiv`: the suspension isomorphism
-  `H_q(Y) ≃ₗ[ℤ] H_{d + q}(M × Y, (M ∖ {x}) × Y)`, `w ↦ o x × w`.
+* {forward}`TauCeti.HomologicalOrientation.singularHomologyCrossRelEquiv`: the suspension
+  isomorphism $`H_q(Y) \simeq_{\mathbb{Z}} H_{d + q}(M \times Y, (M \setminus \{x\}) \times Y)`,
+  $`w \mapsto o x \times w`.
 
 ## Main results
 
-* `livesOverFundamentalClass_prodMap_singularHomologyCross_fundamentalClass_iff`:
-  `[M] × α` lives over the fundamental class for `id × p` exactly when `α` does for `p`.
+* {forward (full := TauCeti.HomologicalOrientation.livesOverFundamentalClass_prodMap_singularHomologyCross_fundamentalClass_iff)}`livesOverFundamentalClass_prodMap_singularHomologyCross_fundamentalClass_iff`:
+  $`[M] \times \alpha` lives over the fundamental class for $`id \times p` exactly when $`\alpha`
+  does for $`p`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.B, the relative Künneth formula.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Definition 2.3 and Proposition 6.13.
@@ -72,9 +82,9 @@ variable {M E : Type} [TopologicalSpace M] [T2Space M] [NormedAddCommGroup E] [N
   (hd : finrank ℝ E = d) (x : M) (Y : Type) [TopologicalSpace Y]
 
 include o hd in
-/-- Since the local homology of `M` at `x` vanishes outside degree `d`, the summand
-`H_d(M, M ∖ {x}) ⊗ H_q(Y)` is all of the degree `d + q` part of the tensor product of the
-homologies. -/
+/-- Since the local homology of {lean}`M` at {lean}`x` vanishes outside degree {lean}`d`, the
+summand $`H_d(M, M \setminus \{x\}) \otimes H_q(Y)` is all of the degree $`d + q` part of the tensor
+product of the homologies. -/
 private theorem isIso_ιTensorObj_localHomology (q : ℕ) :
     IsIso (GradedObject.Monoidal.ιTensorObj
       (fun p ↦ (TopPair.ofSubset ({x}ᶜ : Set (TopCat.of M))).singularHomology
@@ -92,10 +102,11 @@ private theorem isIso_ιTensorObj_localHomology (q : ℕ) :
           (ModuleCat.of ℤ (ULift.{0} ℤ)) (chartAt E x) (mem_chart_source E x) hd hp)).eq_of_src
             _ _⟩
 
-/-- **Suspension by a local orientation.** For an oriented `d`-manifold `M`, a point `x` and a
-space `Y`, the relative cross product with the local orientation `o x` is an isomorphism
-`H_q(Y; ℤ) ≃ₗ[ℤ] H_{d + q}(M × Y, (M ∖ {x}) × Y; ℤ ⊗ ℤ)`
-(`TauCeti.HomologicalOrientation.singularHomologyCrossRelEquiv_apply`). -/
+/-- *Suspension by a local orientation.* For an oriented {lean}`d`-manifold {lean}`M`, a point
+{lean}`x` and a space {lean}`Y`, the relative cross product with the local orientation {lean}`o x`
+is an isomorphism
+$`H_q(Y; \mathbb{Z}) \simeq_{\mathbb{Z}} H_{d + q}(M \times Y, (M \setminus \{x\}) \times Y; \mathbb{Z} \otimes \mathbb{Z})`
+({forward}`TauCeti.HomologicalOrientation.singularHomologyCrossRelEquiv_apply`). -/
 def singularHomologyCrossRelEquiv (q : ℕ) :
     ((TopCat.toSSet.obj (TopCat.of Y)).homology (ModuleCat.of ℤ (ULift.{0} ℤ)) q :
       ModuleCat.{0} ℤ) ≃ₗ[ℤ]
@@ -119,8 +130,8 @@ def singularHomologyCrossRelEquiv (q : ℕ) :
       TopCat.singularHomologyKunnethRel (TopCat.of M) (TopCat.of Y) ({x}ᶜ)
         (ModuleCat.of ℤ (ULift.{0} ℤ)) (ModuleCat.of ℤ (ULift.{0} ℤ)) (d + q))).toLinearEquiv
 
-/-- The suspension isomorphism sends a class `w` to the relative cross product of the local
-orientation `o x` with `w`. -/
+/-- The suspension isomorphism sends a class {lean}`w` to the relative cross product of the local
+orientation {lean}`o x` with {lean}`w`. -/
 @[simp]
 theorem singularHomologyCrossRelEquiv_apply (q : ℕ)
     (w : ((TopCat.toSSet.obj (TopCat.of Y)).homology (ModuleCat.of ℤ (ULift.{0} ℤ)) q :
@@ -141,23 +152,25 @@ theorem singularHomologyCrossRelEquiv_apply (q : ℕ)
 variable {X Q : Type} [TopologicalSpace X]
 
 omit [T2Space M] in
-/-- `(M ∖ {b'}) × X` lies in the complement of the fibre `{b'} × p⁻¹(b)` of `id × p`. -/
+/-- $`(M \setminus \{b'\}) \times X` lies in the complement of the fibre $`\{b'\} \times p^{-1}(b)`
+of $`id \times p`. -/
 private theorem mapsTo_preimage_fst_compl_fiber (p : X → Q) (b' : M) (b : Q) :
     Set.MapsTo (𝟙 (TopCat.of (M × X))) (Prod.fst ⁻¹' ({b'}ᶜ : Set M))
       ((Prod.map id p) ⁻¹' {(b', b)})ᶜ :=
   fun _ hz hz' ↦ hz (congrArg Prod.fst hz')
 
 omit [T2Space M] in
-/-- `(M ∖ {b'}) × X` lies in its union with `M × (X ∖ p⁻¹(b))`. -/
+/-- $`(M \setminus \{b'\}) \times X` lies in its union with $`M \times (X \setminus p^{-1}(b))`. -/
 private theorem mapsTo_preimage_fst_union (p : X → Q) (b' : M) (b : Q) :
     Set.MapsTo (𝟙 (TopCat.of (M × X))) (Prod.fst ⁻¹' ({b'}ᶜ : Set M))
       (Prod.fst ⁻¹' ({b'}ᶜ : Set M) ∪ Prod.snd ⁻¹' (p ⁻¹' {b})ᶜ) :=
   fun _ hz ↦ Or.inl hz
 
 include hd in
-/-- Localizing the cross product `[M] × α` at the fibre over `(b', b)` of `id × p : M × X → M × Q`
-is the relative cross product `o b' × α ∈ H(M × X, (M ∖ {b'}) × X)` followed by the map to the
-homology of `M × X` relative to the complement of that fibre. -/
+/-- Localizing the cross product $`[M] \times \alpha` at the fibre over $`(b', b)` of
+$`id \times p : M \times X \to M \times Q` is the relative cross product
+$`o b' \times \alpha \in H(M \times X, (M \setminus \{b'\}) \times X)` followed by the map to the
+homology of $`M \times X` relative to the complement of that fibre. -/
 private theorem fiberLocalization_prodMap_singularHomologyCross [CompactSpace M] (p : X → Q)
     (b' : M) (b : Q) {k : ℕ}
     (α : ((TopCat.toSSet.obj (TopCat.of X)).homology (ModuleCat.of ℤ (ULift.{0} ℤ)) k :
@@ -184,9 +197,10 @@ private theorem fiberLocalization_prodMap_singularHomologyCross [CompactSpace M]
   -- The subspaces `(id ∘ fst)⁻¹' {b'}ᶜ` and `fst⁻¹' {b'}ᶜ` of `M × X` agree definitionally.
   exact h₂.symm.trans (congrArg _ h₁)
 
-/-- **Naturality of the relative cross product with `o x` along a subspace inclusion.** For a
-subset `S` of `Y` with inclusion `ι`, the relative cross product of `o x` with `ι_* w` is the image
-of the relative cross product of `o x` with `w` under `id × ι`. -/
+/-- *Naturality of the relative cross product with {lean}`o x` along a subspace inclusion.* For a
+subset {lean}`S` of {lean}`Y` with inclusion $`\iota`, the relative cross product of {lean}`o x`
+with $`\iota_* w` is the image of the relative cross product of {lean}`o x` with {lean}`w` under
+$`id \times \iota`. -/
 private theorem singularHomologyCrossRel_tmul_homologyMap_map (S : Set (TopCat.of Y)) {k : ℕ}
     (w : ((TopCat.toSSet.obj (TopCat.of S)).homology (ModuleCat.of ℤ (ULift.{0} ℤ)) k :
       ModuleCat.{0} ℤ)) :
@@ -216,8 +230,9 @@ private theorem singularHomologyCrossRel_tmul_homologyMap_map (S : Set (TopCat.o
       (t ⊗ₜ (SSet.homologyMap (TopCat.toSSet.map (TopPair.ofSubset S).map)
         (ModuleCat.of ℤ (ULift.{0} ℤ)) k).hom w)) hid.symm).trans h
 
-/-- The map of pairs `(M × (X ∖ F), (M ∖ {b'}) × (X ∖ F)) ⟶ (M × X, (M ∖ {b'}) × X)`, for the
-fibre `F = p⁻¹(b)`. -/
+/-- The map of pairs
+$`(M \times (X \setminus F), (M \setminus \{b'\}) \times (X \setminus F)) \longrightarrow (M \times X, (M \setminus \{b'\}) \times X)`,
+for the fibre $`F = p^{-1}(b)`. -/
 private abbrev prodComplPairMap (p : X → Q) (b' : M) (b : Q) :=
   TopPair.ofSubsetMap (𝟙 (TopCat.of M) ⊗ₘ (TopPair.ofSubset
     ((p ⁻¹' {b})ᶜ : Set (TopCat.of X))).map)
@@ -225,8 +240,9 @@ private abbrev prodComplPairMap (p : X → Q) (b' : M) (b : Q) :=
         (TopCat.mapsTo_id_compl (subset_refl ({b'} : Set (TopCat.of M)))))
 
 omit [T2Space M] in
-/-- A class of `H(M × X, (M ∖ {b'}) × X)` vanishing modulo the complement of `{b'} × p⁻¹(b)`
-vanishes modulo `(M ∖ {b'}) × X ∪ M × (X ∖ p⁻¹(b))`, which is that complement. -/
+/-- A class of $`H(M \times X, (M \setminus \{b'\}) \times X)` vanishing modulo the complement of
+$`\{b'\} \times p^{-1}(b)` vanishes modulo
+$`(M \setminus \{b'\}) \times X \cup M \times (X \setminus p^{-1}(b))`, which is that complement. -/
 private theorem singularHomologyMap_union_eq_zero (p : X → Q) (b' : M) (b : Q) {j : ℕ}
     {y : ((TopPair.ofSubset (Prod.fst ⁻¹' ({b'}ᶜ : Set M) :
       Set (TopCat.of (M × X)))).singularHomology
@@ -258,11 +274,13 @@ private theorem singularHomologyMap_union_eq_zero (p : X → Q) (b' : M) (b : Q)
         (ModuleCat.of ℤ (ULift.{0} ℤ) ⊗ ModuleCat.of ℤ (ULift.{0} ℤ)) j).hom hy).trans (map_zero _))
 
 include hd in
-/-- **A relative cross product vanishing at the fibre comes from the complement.** If the image
-of `y ∈ H_{d + k}(M × X, (M ∖ {b'}) × X)` modulo the complement of `{b'} × F`, `F = p⁻¹(b)`,
-vanishes, then `y = o b' × ι_* w` for a class `w` of `X ∖ F` with inclusion `ι`: excision and
-the long exact sequence of a triple write `y` as the image of a class of
-`(M × (X ∖ F), (M ∖ {b'}) × (X ∖ F))`, which is `o b' × w` by the suspension isomorphism. -/
+/-- *A relative cross product vanishing at the fibre comes from the complement.* If the image of
+$`y \in H_{d + k}(M \times X, (M \setminus \{b'\}) \times X)` modulo the complement of
+$`\{b'\} \times F`, $`F = p^{-1}(b)`, vanishes, then $`y = o b' \times \iota_* w` for a class $`w`
+of $`X \setminus F` with inclusion $`\iota`: excision and the long exact sequence of a triple write
+{lean}`y` as the image of a class of
+$`(M \times (X \setminus F), (M \setminus \{b'\}) \times (X \setminus F))`, which is
+$`o b' \times w` by the suspension isomorphism. -/
 private theorem exists_singularHomologyCrossRel_eq (p : X → Q) (b' : M) (b : Q)
     (hF : IsClosed (p ⁻¹' {b})) {k : ℕ}
     {y : ((TopPair.ofSubset (Prod.fst ⁻¹' ({b'}ᶜ : Set M) :
@@ -312,11 +330,12 @@ private theorem exists_singularHomologyCrossRel_eq (p : X → Q) (b' : M) (b : Q
       hw).trans ((ConcreteCategory.congr_hom hexc z).symm.trans hz))⟩
 
 include hd in
-/-- **Cross products with the fundamental class over a product base.** Let `M` be a compact
-oriented `d`-manifold, `p : X → Q` a map whose fibre `p⁻¹(b)` is closed, and `α ∈ Hₖ(X; ℤ)`.
-Then the cross product `[M] × α ∈ H_{d + k}(M × X; ℤ ⊗ ℤ)` lives over the fundamental class at
-`(b', b)` for `id × p : M × X → M × Q` exactly when `α` lives over the fundamental class at `b`
-for `p`. -/
+/-- *Cross products with the fundamental class over a product base.* Let {lean}`M` be a compact
+oriented {lean}`d`-manifold, $`p : X \to Q` a map whose fibre $`p^{-1}(b)` is closed, and
+$`\alpha \in H_k(X; \mathbb{Z})`. Then the cross product
+$`[M] \times \alpha \in H_{d + k}(M \times X; \mathbb{Z} \otimes \mathbb{Z})` lives over the
+fundamental class at $`(b', b)` for $`id \times p : M \times X \to M \times Q` exactly when
+{lean}`α` lives over the fundamental class at {lean}`b` for {lean}`p`. -/
 theorem livesOverFundamentalClass_prodMap_singularHomologyCross_fundamentalClass_iff
     [CompactSpace M] {p : X → Q} {b' : M} {b : Q} (hF : IsClosed (p ⁻¹' {b})) {k m : ℕ}
     (h : d + k = m)

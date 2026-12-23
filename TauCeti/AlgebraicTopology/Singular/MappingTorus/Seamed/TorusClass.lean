@@ -9,94 +9,105 @@ public import TauCeti.AlgebraicTopology.Homotopy.LoopSpace.ParameterTorus
 public import TauCeti.AlgebraicTopology.Singular.MappingTorus.SweptTorus
 public import TauCeti.Topology.MappingTorus.Symm
 import TauCeti.Topology.Homotopy.AddCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torus classes of loops of seamed paths
 
-Let `φ : F ≃ₜ F` be a homeomorphism with mapping torus `Y_φ`. A `φ`-seamed path `γ`, a path with
-`γ 1 = φ (γ 0)`, is a section of the projection `Y_φ → S¹`
-(`TauCeti.SeamedPath.sectionHomeomorph`), and so a free loop of `Y_φ`
-(`TauCeti.SeamedPath.sectionLoop`). A loop `s ↦ γ_s` of seamed paths therefore sweeps out the torus
-`(t, s) ↦ mk φ (γ_s t) t` in the mapping torus. This is a torus in `Y_φ`, not in general the image
-of a torus or of a sphere in `F`.
+Let $`\varphi : F \simeq_{t} F` be a homeomorphism with mapping torus $`Y_{\varphi}`. A
+$`\varphi`-seamed path $`\gamma`, a path with $`\gamma 1 = \varphi (\gamma 0)`, is a section of the
+projection $`Y_{\varphi} \to S^1` ({name}`TauCeti.SeamedPath.sectionHomeomorph`), and so a free loop
+of $`Y_{\varphi}` ({name}`TauCeti.SeamedPath.sectionLoop`). A loop $`s \mapsto \gamma_s` of seamed
+paths therefore sweeps out the torus $`(t, s) \mapsto \operatorname{mk}(\varphi, \gamma_s(t), t)` in
+the mapping torus. This is a torus in $`Y_{\varphi}`, not in general the image of a torus or of a
+sphere in $`F`.
 
-The **torus class** of a loop of seamed paths (`TauCeti.SeamedPath.torusClassHom`) is the class of
-this torus in `H₂(Y_φ; ℤ)`: the torus class `TauCeti.freeLoopTorusClassHom` of the loop of free
-loops `s ↦ sectionLoop φ γ_s`. It is a homomorphism on the fundamental group of the space of
-seamed paths. In the Floer theory of a symplectomorphism `φ`, whose configuration space is the
-space of `φ`-seamed paths, the symplectic area and the first Chern number are evaluated on these
-classes; they play the role that the classes of spheres play for the contractible free loops of
-Hamiltonian Floer theory.
+The *torus class* of a loop of seamed paths ({forward}`TauCeti.SeamedPath.torusClassHom`) is the
+class of this torus in $`H_2(Y_{\varphi}; \mathbb{Z})`: the torus class
+{name}`TauCeti.freeLoopTorusClassHom` of the loop of free loops
+$`s \mapsto \operatorname{sectionLoop}(\varphi, \gamma_s)`. It is a homomorphism on the fundamental
+group of the space of seamed paths. In the Floer theory of a symplectomorphism $`\varphi`, whose
+configuration space is the space of $`\varphi`-seamed paths, the symplectic area and the first Chern
+number are evaluated on these classes; they play the role that the classes of spheres play for the
+contractible free loops of Hamiltonian Floer theory.
 
 The torus class is defined through cubical chains. It is the push-forward of the class
-`[S¹] × [S¹]` of the parameter torus (`TauCeti.addCircleProdFundamentalClass 1 1`) along the swept
-torus `(t, s) ↦ mk φ (γ_s t) t` of any circle `s ↦ γ_s` of seamed paths tracing the loop, with no
-sign (`TauCeti.SeamedPath.torusClassHom_ofMul_mk_eq_singularHomologyMap`), by the corresponding
+$`[S^1] \times [S^1]` of the parameter torus ({lean}`TauCeti.addCircleProdFundamentalClass 1 1`)
+along the swept torus $`(t, s) \mapsto \operatorname{mk}(\varphi, \gamma_s(t), t)` of any circle
+$`s \mapsto \gamma_s` of seamed paths tracing the loop, with no sign
+({forward}`TauCeti.SeamedPath.torusClassHom_ofMul_mk_eq_singularHomologyMap`), by the corresponding
 statement for loops of free loops
-(`TauCeti.freeLoopTorusClassHom_ofMul_mk_eq_singularHomologyMap`). Every loop is traced by such a
-circle, so the group of torus classes at `γ` consists of the classes of the tori swept out by
-circles of seamed paths through `γ`
-(`TauCeti.SeamedPath.exists_torusClassHom_eq_singularHomologyMap`).
-With the Wang boundary of swept tori
-(`TauCeti.SeamedPath.torusWangSign_smul_wangδ_singularHomologyMap_sectionFamily_comp_prodSwap`),
+({name}`TauCeti.freeLoopTorusClassHom_ofMul_mk_eq_singularHomologyMap`). Every loop is traced by
+such a circle, so the group of torus classes at $`\gamma` consists of the classes of the tori swept
+out by circles of seamed paths through $`\gamma`
+({forward}`TauCeti.SeamedPath.exists_torusClassHom_eq_singularHomologyMap`). With the Wang boundary
+of swept tori
+({name}`TauCeti.SeamedPath.torusWangSign_smul_wangδ_singularHomologyMap_sectionFamily_comp_prodSwap`),
 the mapping-torus boundary of the torus class of a loop is the class of its loop of start points:
-`ε • ∂ [(t, s) ↦ mk φ (γ_s t) t] = [s ↦ γ_s(0)]`
-(`TauCeti.SeamedPath.torusWangSign_smul_wangδ_torusClassHom_ofMul_mk`).
+$`\varepsilon \cdot \partial [(t, s) \mapsto \operatorname{mk}(\varphi, \gamma_s(t), t)] = [s \mapsto \gamma_s(0)]`
+({forward}`TauCeti.SeamedPath.torusWangSign_smul_wangδ_torusClassHom_ofMul_mk`).
 
-Reversing time, `γ ↦ γ(1 - ·)`, turns `φ`-seamed paths into `φ⁻¹`-seamed paths
-(`TauCeti.SeamedPath.symmHomeomorph`), and the mapping tori of `φ` and `φ⁻¹` are homeomorphic by
-`[x, t] ↦ [x, 1 - t]` (`TauCeti.MappingTorus.symmHomeomorph`). A reversed loop of seamed paths
-sweeps out the image of the torus swept out by the loop, with the circle coordinate of the sections
-reversed, so its torus class is minus the image of the torus class of the loop
-(`TauCeti.SeamedPath.torusClassHom_symm_ofMul_map_symmHomeomorph`). This is the sign by which the
-periods of the Floer theory of `φ⁻¹` are read from those of `φ`.
+Reversing time, $`\gamma \mapsto \gamma(1 - \cdot)`, turns $`\varphi`-seamed paths into
+$`\varphi^{-1}`-seamed paths ({name}`TauCeti.SeamedPath.symmHomeomorph`), and the mapping tori of
+$`\varphi` and $`\varphi^{-1}` are homeomorphic by $`[x, t] \mapsto [x, 1 - t]`
+({name}`TauCeti.MappingTorus.symmHomeomorph`). A reversed loop of seamed paths sweeps out the image
+of the torus swept out by the loop, with the circle coordinate of the sections reversed, so its
+torus class is minus the image of the torus class of the loop
+({forward}`TauCeti.SeamedPath.torusClassHom_symm_ofMul_map_symmHomeomorph`). This is the sign by
+which the periods of the Floer theory of $`\varphi^{-1}` are read from those of $`\varphi`.
 
-Reflecting the loop coordinate, `s ↦ γ_{-s}`, is a different operation. In the Floer theory of a
-symplectomorphism it relates two sign conventions for cylinders `u(s, t)`: the reflection
-`v(s, t) = u(-s, t)` exchanges the Floer equations of an almost complex structure and of its
-negative, and the two conventions read swept tori on differently ordered parameter tori. The
-reflected loop, read with its loop coordinate first as `(s, t) ↦ mk φ (γ_{-s} t) t`, sweeps
-exactly the torus class of the loop, read with the circle coordinate first
-(`TauCeti.SeamedPath.singularHomologyMap_sectionFamily_comp_neg_eq_torusClassHom`): the two
-parametrizations differ by the quarter turn `(s, t) ↦ (t, -s)` of the parameter torus, of
-Jacobian determinant `+1`, which preserves its class
-(`TauCeti.singularHomologyMap_prodSwap_comp_prodMap_neg_addCircleProdFundamentalClass`). Read with
-the circle coordinate first, as `(t, s) ↦ mk φ (γ_{-s} t) t`, the reflected loop sweeps minus the
-torus class, since `(t, s) ↦ (t, -s)` reverses the orientation:
-`TauCeti.SeamedPath.singularHomologyMap_sectionFamily_comp_neg_comp_prodSwap_eq_neg_torusClassHom`.
+Reflecting the loop coordinate, $`s \mapsto \gamma_{-s}`, is a different operation. In the Floer
+theory of a symplectomorphism it relates two sign conventions for cylinders $`u(s, t)`: the
+reflection $`v(s, t) = u(-s, t)` exchanges the Floer equations of an almost complex structure and of
+its negative, and the two conventions read swept tori on differently ordered parameter tori. The
+reflected loop, read with its loop coordinate first as
+$`(s, t) \mapsto mk \varphi (\gamma_{-s} t) t`, sweeps exactly the torus class of the loop, read
+with the circle coordinate first
+({forward}`TauCeti.SeamedPath.singularHomologyMap_sectionFamily_comp_neg_eq_torusClassHom`): the two
+parametrizations differ by the quarter turn $`(s, t) \mapsto (t, -s)` of the parameter torus, of
+Jacobian determinant $`+1`, which preserves its class
+({name}`TauCeti.singularHomologyMap_prodSwap_comp_prodMap_neg_addCircleProdFundamentalClass`). Read
+with the circle coordinate first, as $`(t, s) \mapsto mk \varphi (\gamma_{-s} t) t`, the reflected
+loop sweeps minus the torus class, since $`(t, s) \mapsto (t, -s)` reverses the orientation:
+{forward}`TauCeti.SeamedPath.singularHomologyMap_sectionFamily_comp_neg_comp_prodSwap_eq_neg_torusClassHom`.
 
 ## Main definitions
 
-* `TauCeti.SeamedPath.torusClassHom φ γ`: the torus class `π₁(SeamedPath φ, γ) → H₂(Y_φ; ℤ)` of
-  loops of `φ`-seamed paths.
+* {forward_lean}`TauCeti.SeamedPath.torusClassHom φ γ`: the torus class
+  $`\pi_1(\operatorname{SeamedPath}(\varphi), \gamma) \to H_2(Y_{\varphi}; \mathbb{Z})` of loops of
+  $`\varphi`-seamed paths.
 
 ## Main results
 
-* `TauCeti.SeamedPath.torusClassHom_ofMul_mk_eq_singularHomologyMap`: the torus class of a loop of
-  seamed paths is the push-forward of the class of the parameter torus along the torus it sweeps
-  out.
-* `TauCeti.SeamedPath.torusClassHom_ofMul_mk_eq_nsmul`: a seamed map periodic in `s` traces over
-  `n` periods `n` times the torus class it traces over one period.
-* `TauCeti.SeamedPath.exists_torusClassHom_eq_singularHomologyMap`: every torus class is the class
-  of a torus swept out by a circle of seamed paths.
-* `TauCeti.SeamedPath.torusClassHom_ofMul_mk_eq_zsmul_of_apply_add`: traversing a periodic seamed
-  map `n` times multiplies its torus class by `n`.
-* `TauCeti.SeamedPath.torusWangSign_smul_wangδ_torusClassHom_ofMul_mk`: the mapping-torus boundary
-  of the torus class of a loop of seamed paths is the class of its loop of start points.
-* `TauCeti.SeamedPath.torusClassHom_ofMul_map_of_sectionLoop`: a map of seamed paths carrying
-  sections to their images under a map of mapping tori carries torus classes to their images.
-* `TauCeti.SeamedPath.torusClassHom_symm_ofMul_map_symmHomeomorph`: reversing time in a loop of
-  seamed paths negates its torus class, read through `Y_φ ≃ₜ Y_{φ⁻¹}`.
-* `TauCeti.SeamedPath.singularHomologyMap_sectionFamily_comp_neg_eq_torusClassHom`:
+* {forward}`TauCeti.SeamedPath.torusClassHom_ofMul_mk_eq_singularHomologyMap`: the torus class of a
+  loop of seamed paths is the push-forward of the class of the parameter torus along the torus it
+  sweeps out.
+* {forward}`TauCeti.SeamedPath.torusClassHom_ofMul_mk_eq_nsmul`: a seamed map periodic in $`s`
+  traces over $`n` periods $`n` times the torus class it traces over one period.
+* {forward}`TauCeti.SeamedPath.exists_torusClassHom_eq_singularHomologyMap`: every torus class is
+  the class of a torus swept out by a circle of seamed paths.
+* {forward}`TauCeti.SeamedPath.torusClassHom_ofMul_mk_eq_zsmul_of_apply_add`: traversing a periodic
+  seamed map $`n` times multiplies its torus class by $`n`.
+* {forward}`TauCeti.SeamedPath.torusWangSign_smul_wangδ_torusClassHom_ofMul_mk`: the mapping-torus
+  boundary of the torus class of a loop of seamed paths is the class of its loop of start points.
+* {forward}`TauCeti.SeamedPath.torusClassHom_ofMul_map_of_sectionLoop`: a map of seamed paths
+  carrying sections to their images under a map of mapping tori carries torus classes to their
+  images.
+* {forward}`TauCeti.SeamedPath.torusClassHom_symm_ofMul_map_symmHomeomorph`: reversing time in a
+  loop of seamed paths negates its torus class, read through the homeomorphism
+  $`Y_{\varphi} \to Y_{\varphi^{-1}}`.
+* {forward}`TauCeti.SeamedPath.singularHomologyMap_sectionFamily_comp_neg_eq_torusClassHom`:
   the reflected loop, read loop coordinate first, sweeps the torus class of the loop.
 * The reflected loop, read circle coordinate first, sweeps minus the torus class of the loop:
-  `TauCeti.SeamedPath.singularHomologyMap_sectionFamily_comp_neg_comp_prodSwap_eq_neg_torusClassHom`
+  {forward}`TauCeti.SeamedPath.singularHomologyMap_sectionFamily_comp_neg_comp_prodSwap_eq_neg_torusClassHom`
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. 120 (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. 120 (1989),
   575–611.
-* S. Dostoglou and D. A. Salamon, *Self-dual instantons and holomorphic curves*, Ann. of Math. 139
+* S. Dostoglou and D. A. Salamon, _Self-dual instantons and holomorphic curves_, Ann. of Math. 139
   (1994), 581–640.
 -/
 
@@ -111,10 +122,12 @@ namespace TauCeti.SeamedPath
 
 variable {F : Type} [TopologicalSpace F] (φ : F ≃ₜ F)
 
-/-- **The torus class of a loop of seamed paths**: the homomorphism
-`π₁(SeamedPath φ, γ) → H₂(Y_φ; ℤ)` sending a loop `s ↦ γ_s` of `φ`-seamed paths at `γ` to the class
-of the torus `(t, s) ↦ mk φ (γ_s t) t` that it sweeps out in the mapping torus. It is the torus
-class `TauCeti.freeLoopTorusClassHom` of the loop of free loops `s ↦ sectionLoop φ γ_s`. -/
+/-- *The torus class of a loop of seamed paths*: the homomorphism
+$`\pi_1(\operatorname{SeamedPath}(\varphi), \gamma) \to H_2(Y_{\varphi}; \mathbb{Z})` sending a loop
+$`s \mapsto \gamma_s` of {lean}`φ`-seamed paths at {lean}`γ` to the class of the torus
+$`(t, s) \mapsto \operatorname{mk}(\varphi, \gamma_s(t), t)` that it sweeps out in the mapping
+torus. It is the torus class {name}`TauCeti.freeLoopTorusClassHom` of the loop of free loops
+$`s \mapsto \operatorname{sectionLoop}(\varphi, \gamma_s)`. -/
 def torusClassHom (γ : SeamedPath φ) :
     Additive (HomotopyGroup (Fin 1) (SeamedPath φ) γ) →+
       ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (ModuleCat.of ℤ ℤ)).obj
@@ -132,19 +145,20 @@ theorem torusClassHom_apply (γ : SeamedPath φ)
   (rfl)
 
 /-- The free loop of the section of a seamed path sweeps the section: the torus swept out by the
-circle of free loops `s ↦ sectionLoop φ (ℓ s)` is the family of sections of `ℓ`, read with the
-circle coordinate `t` of the sections first. -/
+circle of free loops {lean}`fun s ↦ sectionLoop φ (ℓ s)` is the family of sections of {lean}`ℓ`,
+read with the circle coordinate $`t` of the sections first. -/
 theorem freeLoopTorusMap_sectionLoop_comp (ℓ : C(UnitAddCircle, SeamedPath φ)) :
     freeLoopTorusMap ((sectionLoop φ).comp ℓ) =
       (sectionFamily φ ℓ).comp ContinuousMap.prodSwap := by
   ext ⟨t, s⟩
   simp [sectionLoop_apply]
 
-/-- **The torus class of a loop of seamed paths is the class of the torus it sweeps out.** Let `p`
-be a loop of `φ`-seamed paths at `γ`, and let `ℓ : S¹ → SeamedPath φ` be the same loop
-parametrized by the circle, `ℓ [t] = p t`. Then the torus class of `p` is the push-forward of the
-class `[S¹] × [S¹]` of the parameter torus `(t, s)` along the swept torus
-`(t, s) ↦ mk φ (ℓ s t) t`. -/
+/-- *The torus class of a loop of seamed paths is the class of the torus it sweeps out.* Let
+{lean}`p` be a loop of {lean}`φ`-seamed paths at {lean}`γ`, and let
+$`\mathcal{l} : S^1 \to \operatorname{SeamedPath}(\varphi)` be the same loop parametrized by the
+circle, $`\mathcal{l} [t] = p t`. Then the torus class of {lean}`p` is the push-forward of the class
+$`[S^1] \times [S^1]` of the parameter torus $`(t, s)` along the swept torus
+$`(t, s) \mapsto \operatorname{mk}(\varphi, \mathcal{l}(s)(t), t)`. -/
 theorem torusClassHom_ofMul_mk_eq_singularHomologyMap {γ : SeamedPath φ}
     (p : Ω^ (Fin 1) (SeamedPath φ) γ) (ℓ : C(UnitAddCircle, SeamedPath φ))
     (hℓ : ∀ t : unitInterval, ℓ (t : ℝ) = p (fun _ ↦ t)) :
@@ -157,11 +171,13 @@ theorem torusClassHom_ofMul_mk_eq_singularHomologyMap {γ : SeamedPath φ}
   exact freeLoopTorusClassHom_ofMul_mk_eq_singularHomologyMap (GenLoop.map (sectionLoop φ) rfl p)
     ((sectionLoop φ).comp ℓ) fun t ↦ by rw [ContinuousMap.comp_apply, hℓ, GenLoop.map_apply]
 
-/-- **The torus class over `n` periods.** Let `u : ℝ × ℝ → F` be continuous with the seam relation
-`u (s, t + 1) = φ (u (s, t))` and periodic of period `T` in `s`, and let `p` and `q` be the loops of
-`φ`-seamed paths at `γ` that it traces over one period and over `n` periods, `p s = u (T s, ·)` and
-`q s = u (n T s, ·)`. Then the torus class of `q` is `n` times that of `p`: `q` is the `n`-th power
-of `p` in the fundamental group of the space of seamed paths. -/
+/-- *The torus class over {lean}`n` periods.* Let $`u : \mathbb{R} \times \mathbb{R} \to F` be
+continuous with the seam relation $`u (s, t + 1) = \varphi (u (s, t))` and periodic of period
+{lean}`T` in $`s`, and let {lean}`p` and {lean}`q` be the loops of {lean}`φ`-seamed paths at
+{lean}`γ` that it traces over one period and over {lean}`n` periods, $`p(s) = u(T s, \cdot)` and
+$`q(s) = u(n T s, \cdot)`. Then the torus class of {lean}`q` is {lean}`n` times that of {lean}`p`:
+{lean}`q` is the {lean}`n`-th power of {lean}`p` in the fundamental group of the space of seamed
+paths. -/
 theorem torusClassHom_ofMul_mk_eq_nsmul {γ : SeamedPath φ} {u : ℝ × ℝ → F} (hu : Continuous u)
     (hseam : ∀ s t, u (s, t + 1) = φ (u (s, t))) {T : ℝ} (hper : ∀ s t, u (s + T, t) = u (s, t))
     (n : ℕ) {p q : Ω^ (Fin 1) (SeamedPath φ) γ}
@@ -196,9 +212,10 @@ theorem torusClassHom_ofMul_mk_eq_nsmul {γ : SeamedPath φ} {u : ℝ × ℝ →
     simp [nsmul_eq_mul]
   rw [hpq, ofMul_pow, map_nsmul]
 
-/-- **Every torus class of seamed paths is swept out by a circle of seamed paths.** Every element
-of `π₁(SeamedPath φ, γ)` has the torus class of the torus `(t, s) ↦ mk φ (ℓ s t) t` swept out by
-some circle `ℓ` of seamed paths through `ℓ [0] = γ`. -/
+/-- *Every torus class of seamed paths is swept out by a circle of seamed paths.* Every element of
+$`\pi_1(\operatorname{SeamedPath}(\varphi), \gamma)` has the torus class of the torus
+$`(t, s) \mapsto \operatorname{mk}(\varphi, \mathcal{l}(s)(t), t)` swept out by some circle
+$`\mathcal{l}` of seamed paths through $`\mathcal{l} [0] = \gamma`. -/
 theorem exists_torusClassHom_eq_singularHomologyMap {γ : SeamedPath φ}
     (a : Additive (HomotopyGroup (Fin 1) (SeamedPath φ) γ)) :
     ∃ ℓ : C(UnitAddCircle, SeamedPath φ), ℓ ((0 : ℝ) : UnitAddCircle) = γ ∧
@@ -211,12 +228,14 @@ theorem exists_torusClassHom_eq_singularHomologyMap {γ : SeamedPath φ}
   exact ⟨ℓ, (hℓ 0).trans (GenLoop.boundary p _ ⟨0, Or.inl rfl⟩),
     torusClassHom_ofMul_mk_eq_singularHomologyMap φ p ℓ hℓ⟩
 
-/-- **Traversing a periodic seamed map `n` times multiplies its torus class by `n`.** Let
-`u : ℝ × ℝ → F` be continuous with the seam relation `u (s, t + 1) = φ (u (s, t))` and periodic in
-`s` with period `T`. Let `p` be the loop of seamed paths `u (T s, ·)` and `q` the loop
-`u (n T s, ·)`, both at `γ`, for an integer `n`. Then the torus class of `q` is `n` times that of
-`p`: the circle of seamed paths tracing `q` is the circle tracing `p` composed with the `n`-fold
-cover `θ ↦ n • θ` of `ℝ / ℤ`, which multiplies the class of the parameter torus by `n`. -/
+/-- *Traversing a periodic seamed map {lean}`n` times multiplies its torus class by {lean}`n`.* Let
+$`u : \mathbb{R} \times \mathbb{R} \to F` be continuous with the seam relation
+$`u (s, t + 1) = \varphi (u (s, t))` and periodic in $`s` with period {lean}`T`. Let {lean}`p` be
+the loop of seamed paths $`u(T s, \cdot)` and {lean}`q` the loop $`u(n T s, \cdot)`, both at
+{lean}`γ`, for an integer {lean}`n`. Then the torus class of {lean}`q` is {lean}`n` times that of
+{lean}`p`: the circle of seamed paths tracing {lean}`q` is the circle tracing {lean}`p` composed
+with the {lean}`n`-fold cover $`\theta \mapsto n \cdot \theta` of $`\mathbb{R} / \mathbb{Z}`, which
+multiplies the class of the parameter torus by {lean}`n`. -/
 theorem torusClassHom_ofMul_mk_eq_zsmul_of_apply_add {γ : SeamedPath φ} {u : ℝ × ℝ → F}
     (hu : Continuous u) (hseam : ∀ s t, u (s, t + 1) = φ (u (s, t))) {T : ℝ}
     (hper : ∀ s t, u (s + T, t) = u (s, t)) (n : ℤ) {p q : Ω^ (Fin 1) (SeamedPath φ) γ}
@@ -243,10 +262,12 @@ theorem torusClassHom_ofMul_mk_eq_zsmul_of_apply_add {γ : SeamedPath φ} {u : �
     singularHomologyMap_prodMap_id_zsmul_addCircleProdFundamentalClass, map_zsmul]
   exact congrArg (n • ·) (torusClassHom_ofMul_mk_eq_singularHomologyMap φ p ℓ hp').symm
 
-/-- **The mapping-torus boundary of the torus class of a loop of seamed paths** is the class of its
-loop of start points. For a loop `p` of `φ`-seamed paths at `γ`, parametrized by the circle as
-`ℓ`, and the loop `g : s ↦ (ℓ s)(0)` of start points, with the sign `ε = torusWangSign` of the Wang
-boundary of the parameter torus, `ε • ∂ (torusClassHom φ γ [p]) = g_*[S¹]`. -/
+/-- *The mapping-torus boundary of the torus class of a loop of seamed paths* is the class of its
+loop of start points. For a loop {lean}`p` of {lean}`φ`-seamed paths at {lean}`γ`, parametrized by
+the circle as {lean}`ℓ`, and the loop $`g : s \mapsto (\mathcal{l} s)(0)` of start points, with the
+sign $`\varepsilon` = {name}`TauCeti.MappingTorus.torusWangSign` of the Wang boundary of the
+parameter torus,
+$`\varepsilon \cdot \partial(\operatorname{torusClassHom}(\varphi, \gamma, [p])) = g_*[S^1]`. -/
 theorem torusWangSign_smul_wangδ_torusClassHom_ofMul_mk {γ : SeamedPath φ}
     (p : Ω^ (Fin 1) (SeamedPath φ) γ) (ℓ : C(UnitAddCircle, SeamedPath φ))
     (hℓ : ∀ t : unitInterval, ℓ (t : ℝ) = p (fun _ ↦ t)) (g : C(UnitAddCircle, F))
@@ -257,11 +278,12 @@ theorem torusWangSign_smul_wangδ_torusClassHom_ofMul_mk {γ : SeamedPath φ}
   rw [torusClassHom_ofMul_mk_eq_singularHomologyMap φ p ℓ hℓ]
   exact torusWangSign_smul_wangδ_singularHomologyMap_sectionFamily_comp_prodSwap φ ℓ g hg
 
-/-- **The torus class of a loop of seamed paths under a map compatible with the sections.** Let
-`e` map `φ`-seamed paths to `ψ`-seamed paths and `E : Y_φ → Y_ψ` map the mapping tori, so that the
-free loop of the section of `e γ` is the image under `E` of the free loop of the section of `γ`.
-Then the torus class of the image under `e` of a loop of `φ`-seamed paths at `γ` is the image under
-`E` of the torus class of the loop. -/
+/-- *The torus class of a loop of seamed paths under a map compatible with the sections.* Let
+{lean}`e` map {lean}`φ`-seamed paths to {lean}`ψ`-seamed paths and $`E : Y_{\varphi} \to Y_{\psi}`
+map the mapping tori, so that the free loop of the section of {lean}`e γ` is the image under
+{lean}`E` of the free loop of the section of {lean}`γ`. Then the torus class of the image under
+{lean}`e` of a loop of {lean}`φ`-seamed paths at {lean}`γ` is the image under {lean}`E` of the torus
+class of the loop. -/
 theorem torusClassHom_ofMul_map_of_sectionLoop {F' : Type} [TopologicalSpace F'] {ψ : F' ≃ₜ F'}
     (e : C(SeamedPath φ, SeamedPath ψ)) (E : C(MappingTorus φ, MappingTorus ψ))
     (he : ∀ γ, sectionLoop ψ (e γ) = E.comp (sectionLoop φ γ)) (γ : SeamedPath φ)
@@ -284,12 +306,13 @@ theorem torusClassHom_ofMul_map_of_sectionLoop {F' : Type} [TopologicalSpace F']
   exact (freeLoopTorusClassHom_map E _ _).trans
     (congrArg (ContinuousMap.singularHomologyMap ℤ 2 E) (torusClassHom_apply φ γ a).symm)
 
-/-- **The torus class of a reversed loop of seamed paths.** Reversing time turns a loop of
-`φ`-seamed paths at `γ` into a loop of `φ⁻¹`-seamed paths at the reversed path `γ⁻`
-(`TauCeti.SeamedPath.symmHomeomorph`). The torus that it sweeps out in `Y_{φ⁻¹}` is the image
-under `Y_φ ≃ₜ Y_{φ⁻¹}` (`TauCeti.MappingTorus.symmHomeomorph`) of the torus swept out by the loop,
-with the circle coordinate of the sections reversed, so its torus class is the negative of the
-image of the torus class of the loop. -/
+/-- *The torus class of a reversed loop of seamed paths.* Reversing time turns a loop of
+{lean}`φ`-seamed paths at {lean}`γ` into a loop of $`\varphi^{-1}`-seamed paths at the reversed path
+$`\gamma^-` ({name}`TauCeti.SeamedPath.symmHomeomorph`). The torus that it sweeps out in
+$`Y_{\varphi^{-1}}` is the image under the homeomorphism $`Y_{\varphi} \to Y_{\varphi^{-1}}`
+({name}`TauCeti.MappingTorus.symmHomeomorph`) of the torus swept out by the loop, with the circle
+coordinate of the sections reversed, so its torus class is the negative of the image of the torus
+class of the loop. -/
 theorem torusClassHom_symm_ofMul_map_symmHomeomorph (γ : SeamedPath φ)
     (a : Additive (HomotopyGroup (Fin 1) (SeamedPath φ) γ)) :
     torusClassHom φ.symm (symmHomeomorph φ γ) (Additive.ofMul (HomotopyGroup.map
@@ -325,12 +348,13 @@ theorem torusClassHom_symm_ofMul_map_symmHomeomorph (γ : SeamedPath φ)
   -- The class of the image loop is the image of the class (`HomotopyGroup.map_mk`).
   exact hmap
 
-/-- **The reflected loop, read loop coordinate first, sweeps the torus class.** Let `p` be a loop
-of `φ`-seamed paths at `γ`, parametrized by the circle as `ℓ`, and `s ↦ ℓ (-s)` the reflected
-circle. Its family of sections `(s, t) ↦ mk φ (ℓ (-s) t) t`, on the parameter torus in the order
-`(s, t)`, carries the class of the parameter torus to the torus class of `p`, which reads the
-unreflected loop in the order `(t, s)`. The two parametrizations differ by the quarter turn
-`(s, t) ↦ (t, -s)`, which preserves the class. -/
+/-- *The reflected loop, read loop coordinate first, sweeps the torus class.* Let {lean}`p` be a
+loop of {lean}`φ`-seamed paths at {lean}`γ`, parametrized by the circle as {lean}`ℓ`, and
+$`s \mapsto \mathcal{l} (-s)` the reflected circle. Its family of sections
+$`(s, t) \mapsto mk \varphi (\mathcal{l} (-s) t) t`, on the parameter torus in the order $`(s, t)`,
+carries the class of the parameter torus to the torus class of {lean}`p`, which reads the
+unreflected loop in the order $`(t, s)`. The two parametrizations differ by the quarter turn
+$`(s, t) \mapsto (t, -s)`, which preserves the class. -/
 theorem singularHomologyMap_sectionFamily_comp_neg_eq_torusClassHom
     {γ : SeamedPath φ} (p : Ω^ (Fin 1) (SeamedPath φ) γ) (ℓ : C(UnitAddCircle, SeamedPath φ))
     (hℓ : ∀ t : unitInterval, ℓ (t : ℝ) = p (fun _ ↦ t)) :
@@ -350,11 +374,12 @@ theorem singularHomologyMap_sectionFamily_comp_neg_eq_torusClassHom
     singularHomologyMap_prodSwap_comp_prodMap_neg_addCircleProdFundamentalClass,
     torusClassHom_ofMul_mk_eq_singularHomologyMap φ p ℓ hℓ]
 
-/-- **The reflected loop, read circle coordinate first, sweeps the opposite class.** For a loop `p`
-of `φ`-seamed paths at `γ`, parametrized by the circle as `ℓ`, the family of sections of the
-reflected circle `s ↦ ℓ (-s)`, read in the order `(t, s)` as `(t, s) ↦ mk φ (ℓ (-s) t) t`, carries
-the class of the parameter torus to minus the torus class of `p`: it differs from the torus swept
-by `p` in this order by the reflection `(t, s) ↦ (t, -s)`. -/
+/-- *The reflected loop, read circle coordinate first, sweeps the opposite class.* For a loop
+{lean}`p` of {lean}`φ`-seamed paths at {lean}`γ`, parametrized by the circle as {lean}`ℓ`, the
+family of sections of the reflected circle $`s \mapsto \mathcal{l} (-s)`, read in the order
+$`(t, s)` as $`(t, s) \mapsto mk \varphi (\mathcal{l} (-s) t) t`, carries the class of the parameter
+torus to minus the torus class of {lean}`p`: it differs from the torus swept by {lean}`p` in this
+order by the reflection $`(t, s) \mapsto (t, -s)`. -/
 theorem singularHomologyMap_sectionFamily_comp_neg_comp_prodSwap_eq_neg_torusClassHom
     {γ : SeamedPath φ} (p : Ω^ (Fin 1) (SeamedPath φ) γ) (ℓ : C(UnitAddCircle, SeamedPath φ))
     (hℓ : ∀ t : unitInterval, ℓ (t : ℝ) = p (fun _ ↦ t)) :

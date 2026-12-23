@@ -6,37 +6,42 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.MayerVietoris
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local homology of finite unions of convex sets in a chart
 
-Let `M` be a Hausdorff space and `φ : M → E` an open partial homeomorphism to a real normed space
-of finite dimension `n`, such as a chart of a topological `n`-manifold. This file proves the
-finite-union case of Hatcher's Lemma 3.27: if `L = φ.symm '' (K₁ ∪ ⋯ ∪ Kₘ)` for compact convex
-sets `Kᵢ ⊆ φ.target`, then
+Let $`M` be a Hausdorff space and $`\varphi : M \to E` an open partial homeomorphism to a real
+normed space of finite dimension $`n`, such as a chart of a topological $`n`-manifold. This file
+proves the finite-union case of Hatcher's Lemma 3.27: if
+$`L = \varphi^{-1}(K_1 \cup \cdots \cup K_m)` for compact convex sets $`K_i` contained in the target
+of $`\varphi`, then
 
-* the local homology `Hₖ(M, M ∖ L)` vanishes for `k > n`
-  (`TauCeti.isZero_localHomology_symm_image_iUnion`), and
-* a morphism into `Hₙ(M, M ∖ L)` is determined by its composites with the restrictions to the
-  local homology groups `Hₙ(M, M ∖ {x})` at the points `x ∈ L`
-  (`TauCeti.localHomology_symm_image_iUnion_hom_ext`).
+* the local homology $`H_k(M, M \setminus L)` vanishes for $`k > n`
+  ({forward}`TauCeti.isZero_localHomology_symm_image_iUnion`), and
+* a morphism into $`H_n(M, M \setminus L)` is determined by its composites with the restrictions to
+  the local homology groups $`H_n(M, M \setminus \{x\})` at the points $`x \in L`
+  ({forward}`TauCeti.localHomology_symm_image_iUnion_hom_ext`).
 
-With coefficients in a module, the second statement says that a class of `Hₙ(M, M ∖ L)` vanishes
-when its images in all `Hₙ(M, M ∖ {x})`, `x ∈ L`, vanish. These are the properties from which the
-fundamental class of a closed manifold is assembled.
+With coefficients in a module, the second statement says that a class of $`H_n(M, M \setminus L)`
+vanishes when its images in all $`H_n(M, M \setminus \{x\})`, $`x \in L`, vanish. These are the
+properties from which the fundamental class of a closed manifold is assembled.
 
 The proof is Hatcher's induction on the number of convex pieces. For a single convex piece
-containing `φ x`, the restriction to `x` is an isomorphism
-(`TauCeti.isIso_localHomologyRestriction_symm_image`). The induction step applies the relative
-Mayer–Vietoris sequence of the complements of two closed sets `A` and `B`,
-`⋯ ⟶ Hₖ₊₁(M, M ∖ (A ∩ B)) ⟶ Hₖ(M, M ∖ (A ∪ B)) ⟶ Hₖ(M, M ∖ A) ⊞ Hₖ(M, M ∖ B) ⟶ ⋯`,
-to `A = L₁ ∪ ⋯ ∪ Lₘ₋₁` and `B = Lₘ`, where `A ∩ B` is again a union of `m - 1` convex pieces of
-the same chart. The two consequences of that sequence used in the step hold for any closed sets:
-`TauCeti.isZero_localHomology_union` and `TauCeti.localHomology_hom_ext_of_union`.
+containing $`\varphi x`, the restriction to $`x` is an isomorphism
+({name}`TauCeti.isIso_localHomologyRestriction_symm_image`). The induction step applies the relative
+Mayer–Vietoris sequence of the complements of two closed sets $`A` and $`B`,
+$`\cdots \to H_{k+1}(M, M \setminus (A \cap B)) \to H_k(M, M \setminus (A \cup B)) \to H_k(M, M \setminus A) \oplus H_k(M, M \setminus B) \to \cdots`,
+to $`A = L_1 \cup \cdots \cup L_{m-1}` and $`B = L_m`, where $`A \cap B` is again a union of
+$`m - 1` convex pieces of the same chart. The two consequences of that sequence used in the step
+hold for any closed sets: {name}`TauCeti.isZero_localHomology_union` and
+{name}`TauCeti.localHomology_hom_ext_of_union`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.3, Lemma 3.27, steps (1) and (2) of its proof.
+* A. Hatcher, _Algebraic Topology_, Section 3.3, Lemma 3.27, steps (1) and (2) of its proof.
 -/
 
 public section
@@ -56,9 +61,9 @@ section Chart
 variable {M : Type w} [TopologicalSpace M] [T2Space M] {E : Type w} [NormedAddCommGroup E]
   [NormedSpace ℝ E] [FiniteDimensional ℝ E] (φ : OpenPartialHomeomorph M E) {n : ℕ}
 
-/-- The two conclusions of Hatcher's Lemma 3.27 for a set `L` in an `n`-manifold: local homology
-along `L` vanishes above degree `n`, and in degree `n` it is detected by the restrictions to the
-points of `L`. -/
+/-- The two conclusions of Hatcher's Lemma 3.27 for a set {lean}`L` in an {lean}`n`-manifold: local
+homology along {lean}`L` vanishes above degree {lean}`n`, and in degree {lean}`n` it is detected by
+the restrictions to the points of {lean}`L`. -/
 private def Detected (n : ℕ) (L : Set M) : Prop :=
   (∀ k, n < k → IsZero (localHomology R L k)) ∧
     ∀ ⦃T : C⦄ (g₁ g₂ : T ⟶ localHomology R L n),
@@ -81,9 +86,10 @@ private lemma Detected.union {A B : Set M} (hA : IsClosed A) (hB : IsClosed B)
   · simpa only [Category.assoc, localHomologyRestriction_comp] using h x (subset_union_left hx)
   · simpa only [Category.assoc, localHomologyRestriction_comp] using h x (subset_union_right hx)
 
-/-- Lemma 3.27 for one compact convex set `K` in a chart: local homology along `φ.symm '' K`
-vanishes above degree `n` and is detected at points in degree `n`. Detection follows by choosing a
-point `x` of `φ.symm '' K`: the restriction to `x` is an isomorphism, hence a monomorphism. -/
+/-- Lemma 3.27 for one compact convex set {lean}`K` in a chart: local homology along
+{lean}`φ.symm '' K` vanishes above degree {lean}`n` and is detected at points in degree {lean}`n`.
+Detection follows by choosing a point $`x` of {lean}`φ.symm '' K`: the restriction to $`x` is an
+isomorphism, hence a monomorphism. -/
 private lemma detected_symm_image_of_convex (hn : finrank ℝ E = n) {K : Set E}
     (hK : Convex ℝ K) (hKk : IsCompact K) (hKφ : K ⊆ φ.target) :
     Detected R n (φ.symm '' K) := by
@@ -137,20 +143,22 @@ private lemma detected_symm_image_iUnion (hn : finrank ℝ E = n) (hK : ∀ i, C
   have := Fintype.ofFinite ι
   simpa using detected_symm_image_biUnion R φ hn Finset.univ K fun i _ ↦ ⟨hK i, hKk i, hKφ i⟩
 
-/-- **Local homology of a finite union of convex sets vanishes above the dimension** (Hatcher,
-Lemma 3.27, finite-union case). Let `φ : M → E` be an open partial homeomorphism from a Hausdorff
-space to a real normed space of finite dimension `n`, and let `L = φ.symm '' ⋃ i, K i` for finitely
-many compact convex sets `K i ⊆ φ.target`. Then `Hₖ(M, M ∖ L)` vanishes for `k > n`. -/
+/-- *Local homology of a finite union of convex sets vanishes above the dimension* (Hatcher, Lemma
+3.27, finite-union case). Let $`\varphi : M \to E` be an open partial homeomorphism from a Hausdorff
+space to a real normed space of finite dimension {lean}`n`, and let $`L =`
+{lean}`φ.symm '' ⋃ i, K i` for finitely many compact convex sets $`K_i` contained in
+{lean}`φ.target`. Then $`H_k(M, M \setminus L)` vanishes for $`k > n`. -/
 theorem isZero_localHomology_symm_image_iUnion (hn : finrank ℝ E = n) (hK : ∀ i, Convex ℝ (K i))
     (hKk : ∀ i, IsCompact (K i)) (hKφ : ∀ i, K i ⊆ φ.target) {k : ℕ} (hk : n < k) :
     IsZero (localHomology R (φ.symm '' ⋃ i, K i) k) :=
   (detected_symm_image_iUnion R φ hn hK hKk hKφ).1 k hk
 
-/-- **Local homology of a finite union of convex sets is detected at points** (Hatcher,
-Lemma 3.27, finite-union case). Let `φ : M → E` be an open partial homeomorphism from a Hausdorff
-space to a real normed space of finite dimension `n`, and let `L = φ.symm '' ⋃ i, K i` for finitely
-many compact convex sets `K i ⊆ φ.target`. Then a morphism into `Hₙ(M, M ∖ L)` is determined by
-its composites with the restrictions to `Hₙ(M, M ∖ {x})` for `x ∈ L`. -/
+/-- *Local homology of a finite union of convex sets is detected at points* (Hatcher, Lemma 3.27,
+finite-union case). Let $`\varphi : M \to E` be an open partial homeomorphism from a Hausdorff space
+to a real normed space of finite dimension {lean}`n`, and let $`L =` {lean}`φ.symm '' ⋃ i, K i` for
+finitely many compact convex sets $`K_i` contained in {lean}`φ.target`. Then a morphism into
+$`H_n(M, M \setminus L)` is determined by its composites with the restrictions to
+$`H_n(M, M \setminus \{x\})` for $`x \in L`. -/
 theorem localHomology_symm_image_iUnion_hom_ext (hn : finrank ℝ E = n)
     (hK : ∀ i, Convex ℝ (K i)) (hKk : ∀ i, IsCompact (K i)) (hKφ : ∀ i, K i ⊆ φ.target) {T : C}
     {g₁ g₂ : T ⟶ localHomology R (φ.symm '' ⋃ i, K i) n}

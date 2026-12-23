@@ -11,47 +11,58 @@ public import TauCeti.AlgebraicTopology.Singular.ModuleChains.Basic
 
 import Mathlib.Algebra.Category.ModuleCat.Biproducts
 import TauCeti.Algebra.Category.ModuleCat.Biproducts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reduced Mayer–Vietoris connecting morphism
 
-Let `U` and `V` be open subsets of a topological space `X` with `U ∪ V = X`. The Mayer–Vietoris
-connecting morphism `Hₖ₊₁(X) ⟶ Hₖ(U ∩ V)` lands in the reduced homology of `U ∩ V`: in degree
-zero, it is killed by the map to `H₀(U)`, which commutes with the augmentations. The resulting
-morphism `TopCat.reducedMayerVietorisδ` is natural in maps of covered spaces. It is an epimorphism
-as soon as the reduced homology of `U` and of `V` vanishes in degree `k`, and an isomorphism as soon
-as it vanishes in degrees `k` and `k + 1`, in particular when `U` and `V` are contractible.
+Let $`U` and $`V` be open subsets of a topological space $`X` with $`U \cup V = X`. The
+Mayer–Vietoris connecting morphism $`H_{k+1}(X) \longrightarrow H_k(U \cap V)` lands in the reduced
+homology of $`U \cap V`: in degree zero, it is killed by the map to $`H_0(U)`, which commutes with
+the augmentations. The resulting morphism {forward}`TopCat.reducedMayerVietorisδ` is natural in maps
+of covered spaces. It is an epimorphism as soon as the reduced homology of $`U` and of $`V` vanishes
+in degree $`k`, and an isomorphism as soon as it vanishes in degrees $`k` and $`k + 1`, in
+particular when $`U` and $`V` are contractible.
 
 This is the form in which the Mayer–Vietoris sequence computes the homology of a sphere from its
 cover by the complements of two antipodal points.
 
-Coefficients are an object `R` of an abelian category with coproducts.
+Coefficients are an object $`R` of an abelian category with coproducts.
 
 ## Main definitions and results
 
-* `TopCat.reducedMayerVietorisδ`: the connecting morphism `Hₖ₊₁(X) ⟶ H_redₖ(U ∩ V)`.
-* `TopCat.reducedMayerVietorisδ_comp_ι`: it lifts the Mayer–Vietoris connecting morphism.
-* `TopCat.reducedMayerVietorisδ_naturality`: naturality in maps of covered spaces.
-* `TopCat.reducedMayerVietorisδ_coefficient_naturality`: naturality in the coefficients.
-* `TopCat.epi_reducedMayerVietorisδ`: it is an epimorphism when `U` and `V` have vanishing
-  reduced homology in its target degree.
-* `TopCat.isIso_reducedMayerVietorisδ`: it is an isomorphism when `U` and `V` have vanishing
-  reduced homology in the two adjacent degrees; `TopCat.isIso_reducedMayerVietorisδ_of_contractible`
-  specializes this to contractible `U` and `V`.
-* `TopCat.eq_zero_of_comp_reducedSingularHomologyFunctor_map_inclusion_of_union_eq_univ`: for an
-  open cover `X = U ∪ V` with `H_redₖ₊₁(X) = 0`, a class of `U ∩ V` in degree `k` vanishing in `U`
-  and in `V` is zero, by exactness of the Mayer–Vietoris sequence at `Hₖ(U ∩ V)`.
-* `TopCat.eq_zero_of_comp_reducedSingularHomologyFunctor_map_inclusion`: the transport of the
-  previous result to arbitrary open subsets `A` and `B` of a space with `H_redₖ₊₁(A ∪ B) = 0`.
-* `TopCat.reducedMayerVietorisIsoOfIsZero`: for open subsets `A` and `B` of a space with vanishing
-  reduced homology in degrees `k` and `k + 1`, the isomorphism `H_redₖ₊₁(A ∪ B) ≅ H_redₖ(A ∩ B)`.
-* `TauCeti.bijective_singularHomologyMap_inclusion_prod_neg`: for an open cover `X = U ∪ V` with
-  `Hₙ₊₁(X) = Hₙ₊₂(X) = 0`, the map `(i_U, -i_V)` on `Hₙ₊₁` is bijective.
+* {forward}`TopCat.reducedMayerVietorisδ`: the connecting morphism
+  $`H_{k+1}(X) \longrightarrow H^{\mathrm{red}}_k(U \cap V)`.
+* {forward}`TopCat.reducedMayerVietorisδ_comp_ι`: it lifts the Mayer–Vietoris connecting morphism.
+* {forward}`TopCat.reducedMayerVietorisδ_naturality`: naturality in maps of covered spaces.
+* {forward}`TopCat.reducedMayerVietorisδ_coefficient_naturality`: naturality in the coefficients.
+* {forward}`TopCat.epi_reducedMayerVietorisδ`: it is an epimorphism when $`U` and $`V` have
+  vanishing reduced homology in its target degree.
+* {forward}`TopCat.isIso_reducedMayerVietorisδ`: it is an isomorphism when $`U` and $`V` have
+  vanishing reduced homology in the two adjacent degrees;
+  {forward}`TopCat.isIso_reducedMayerVietorisδ_of_contractible` specializes this to contractible
+  $`U` and $`V`.
+* {forward}`TopCat.eq_zero_of_comp_reducedSingularHomologyFunctor_map_inclusion_of_union_eq_univ`:
+  for an open cover $`X = U \cup V` with $`H^{\mathrm{red}}_{k+1}(X) = 0`, a class of $`U \cap V` in
+  degree $`k` vanishing in $`U` and in $`V` is zero, by exactness of the Mayer–Vietoris sequence at
+  $`H_k(U \cap V)`.
+* {forward}`TopCat.eq_zero_of_comp_reducedSingularHomologyFunctor_map_inclusion`: the transport of
+  the previous result to arbitrary open subsets $`A` and $`B` of a space with
+  $`H^{\mathrm{red}}_{k+1}(A \cup B) = 0`.
+* {forward}`TopCat.reducedMayerVietorisIsoOfIsZero`: for open subsets $`A` and $`B` of a space with
+  vanishing reduced homology in degrees $`k` and $`k + 1`, the isomorphism
+  $`H^{\mathrm{red}}_{k+1}(A \cup B) \cong H^{\mathrm{red}}_k(A \cap B)`.
+* {forward}`TauCeti.bijective_singularHomologyMap_inclusion_prod_neg`: for an open cover
+  $`X = U \cup V` with $`H_{n+1}(X) = H_{n+2}(X) = 0`, the map $`(i_U, -i_V)` on $`H_{n+1}` is
+  bijective.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.2, the reduced Mayer–Vietoris sequence.
-* `TopPair.reducedSingularHomologyδ` for the connecting morphism in relative singular homology.
+* A. Hatcher, _Algebraic Topology_, Section 2.2, the reduced Mayer–Vietoris sequence.
+* {name}`TopPair.reducedSingularHomologyδ` for the connecting morphism in relative singular
+  homology.
 -/
 
 public section
@@ -67,14 +78,15 @@ namespace TopCat
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C)
   {X : TopCat.{w}} {U V : Set X} (hU : IsOpen U) (hV : IsOpen V) (hUV : U ∪ V = Set.univ)
 
-/-- The Mayer–Vietoris connecting morphism `Hₖ₊₁(X) ⟶ Hₖ(U ∩ V)`, with its target written as the
-singular homology of `U ∩ V`, the form in which reduced homology is defined. -/
+/-- The Mayer–Vietoris connecting morphism $`H_{k+1}(X) \longrightarrow H_k(U \cap V)`, with its
+target written as the singular homology of $`U \cap V`, the form in which reduced homology is
+defined. -/
 private abbrev δ (k : ℕ) :
     (toSSet.obj X).homology R (k + 1) ⟶ ((singularHomologyFunctor C k).obj R).obj (of ↥(U ∩ V)) :=
   mayerVietorisδ R hU hV hUV (k + 1) k
 
-/-- The Mayer–Vietoris connecting morphism followed by the map induced by `U ∩ V ⊆ U` vanishes,
-since that map is the first component of the next map of the sequence. -/
+/-- The Mayer–Vietoris connecting morphism followed by the map induced by $`U \cap V \subseteq U`
+vanishes, since that map is the first component of the next map of the sequence. -/
 private lemma δ_comp_homologyMap_inclusion (k : ℕ) :
     δ R hU hV hUV k ≫ ((singularHomologyFunctor C k).obj R).map
       (ofHom (ContinuousMap.inclusion (Set.inter_subset_left (t := V)))) = 0 := by
@@ -82,17 +94,18 @@ private lemma δ_comp_homologyMap_inclusion (k : ℕ) :
   rwa [Category.assoc, SSet.mayerVietorisToBiprod_fst, zero_comp] at this
 
 /-- The Mayer–Vietoris connecting morphism into degree zero followed by the augmentation of
-`U ∩ V` vanishes, since the augmentation of `U ∩ V` factors through `H₀(U)`. -/
+$`U \cap V` vanishes, since the augmentation of $`U \cap V` factors through $`H_0(U)`. -/
 private lemma δ_comp_singularHomology₀ε :
     δ R hU hV hUV 0 ≫ (of ↥(U ∩ V)).singularHomology₀ε R = 0 := by
   rw [← singularHomologyMap_singularHomology₀ε R
     (ofHom (ContinuousMap.inclusion (Set.inter_subset_left (t := V)))),
     reassoc_of% δ_comp_homologyMap_inclusion R hU hV hUV 0, zero_comp]
 
-/-- The Mayer–Vietoris connecting morphism `Hₖ₊₁(X) ⟶ H_redₖ(U ∩ V)` of an open cover of `X` by `U`
-and `V`, into the reduced singular homology of the intersection. It lifts the Mayer–Vietoris
-connecting morphism through the inclusion of reduced into ordinary homology
-(`TopCat.reducedMayerVietorisδ_comp_ι`). -/
+/-- The Mayer–Vietoris connecting morphism
+$`H_{k+1}(X) \longrightarrow H^{\mathrm{red}}_k(U \cap V)` of an open cover of {lean}`X` by
+{lean}`U` and {lean}`V`, into the reduced singular homology of the intersection. It lifts the
+Mayer–Vietoris connecting morphism through the inclusion of reduced into ordinary homology
+({forward}`TopCat.reducedMayerVietorisδ_comp_ι`). -/
 def reducedMayerVietorisδ : (k : ℕ) →
     (toSSet.obj X).homology R (k + 1) ⟶ (reducedSingularHomologyFunctor R k).obj (of ↥(U ∩ V))
   | 0 => kernel.lift _ (δ R hU hV hUV 0) (δ_comp_singularHomology₀ε R hU hV hUV) ≫
@@ -109,9 +122,10 @@ lemma reducedMayerVietorisδ_comp_ι (k : ℕ) :
   | zero => simp [reducedMayerVietorisδ]
   | succ k => simp [reducedMayerVietorisδ, ← reducedSingularHomologySuccIso_hom]
 
-/-- **The reduced Mayer–Vietoris connecting morphism is an epimorphism when both open sets are
-acyclic in its target degree**: if the reduced homology of `U` and of `V` vanishes in degree `k`,
-then `Hₖ₊₁(X) ⟶ H_redₖ(U ∩ V)` is an epimorphism. -/
+/-- *The reduced Mayer–Vietoris connecting morphism is an epimorphism when both open sets are
+acyclic in its target degree*: if the reduced homology of {lean}`U` and of {lean}`V` vanishes in
+degree {lean}`k`, then $`H_{k+1}(X) \longrightarrow H^{\mathrm{red}}_k(U \cap V)` is an epimorphism.
+-/
 theorem epi_reducedMayerVietorisδ {k : ℕ}
     (hU₀ : IsZero ((reducedSingularHomologyFunctor R k).obj (of U)))
     (hV₀ : IsZero ((reducedSingularHomologyFunctor R k).obj (of V))) :
@@ -145,9 +159,10 @@ theorem epi_reducedMayerVietorisδ {k : ℕ}
     ← IsIso.hom_inv_id (S.liftCycles ι hι), ← Category.assoc, hδ]
   infer_instance
 
-/-- **The reduced Mayer–Vietoris connecting morphism is an isomorphism when both open sets are
-acyclic in the adjacent degrees**: if the reduced homology of `U` and of `V` vanishes in degrees
-`k` and `k + 1`, then `Hₖ₊₁(X) ⟶ H_redₖ(U ∩ V)` is an isomorphism. -/
+/-- *The reduced Mayer–Vietoris connecting morphism is an isomorphism when both open sets are
+acyclic in the adjacent degrees*: if the reduced homology of {lean}`U` and of {lean}`V` vanishes in
+degrees {lean}`k` and $`k + 1`, then $`H_{k+1}(X) \longrightarrow H^{\mathrm{red}}_k(U \cap V)` is
+an isomorphism. -/
 theorem isIso_reducedMayerVietorisδ {k : ℕ}
     (hU₁ : IsZero ((reducedSingularHomologyFunctor R (k + 1)).obj (of U)))
     (hV₁ : IsZero ((reducedSingularHomologyFunctor R (k + 1)).obj (of V)))
@@ -180,9 +195,10 @@ instance isIso_reducedMayerVietorisδ_of_contractible [ContractibleSpace U] [Con
 variable {Y : TopCat.{w}} {U' V' : Set Y} (hU' : IsOpen U') (hV' : IsOpen V')
   (hUV' : U' ∪ V' = Set.univ) (f : X ⟶ Y) (hfU : Set.MapsTo f U U') (hfV : Set.MapsTo f V V')
 
-/-- **Naturality of the reduced Mayer–Vietoris connecting morphism.** A map `f : X ⟶ Y` carrying
-`U` into `U'` and `V` into `V'` commutes with the reduced connecting morphisms, where
-`U ∩ V ⟶ U' ∩ V'` is the restriction of `f`. -/
+/-- *Naturality of the reduced Mayer–Vietoris connecting morphism.* A map $`f : X \longrightarrow Y`
+carrying {lean}`U` into {lean}`U'` and {lean}`V` into {lean}`V'` commutes with the reduced
+connecting morphisms, where $`U \cap V \longrightarrow U' \cap V'` is the restriction of {lean}`f`.
+-/
 @[reassoc]
 lemma reducedMayerVietorisδ_naturality (k : ℕ) :
     reducedMayerVietorisδ R hU hV hUV k ≫
@@ -196,9 +212,10 @@ lemma reducedMayerVietorisδ_naturality (k : ℕ) :
 
 open Set in
 include hU hV hUV in
-/-- **Injectivity in the Mayer–Vietoris sequence for an open cover.** Let `U` and `V` be open
-subsets covering a space `X` whose reduced homology vanishes in degree `k + 1`. Then a (generalized)
-reduced homology class of `U ∩ V` in degree `k` that vanishes both in `U` and in `V` is zero. -/
+/-- *Injectivity in the Mayer–Vietoris sequence for an open cover.* Let {lean}`U` and {lean}`V` be
+open subsets covering a space {lean}`X` whose reduced homology vanishes in degree $`k + 1`. Then a
+(generalized) reduced homology class of $`U \cap V` in degree {lean}`k` that vanishes both in
+{lean}`U` and in {lean}`V` is zero. -/
 theorem eq_zero_of_comp_reducedSingularHomologyFunctor_map_inclusion_of_union_eq_univ {k : ℕ}
     (hk : IsZero ((reducedSingularHomologyFunctor R (k + 1)).obj X)) {P : C}
     (x : P ⟶ (reducedSingularHomologyFunctor R k).obj (of ↥(U ∩ V)))
@@ -234,11 +251,13 @@ theorem eq_zero_of_comp_reducedSingularHomologyFunctor_map_inclusion_of_union_eq
   rw [← cancel_mono ι, zero_comp, ← cancel_mono g, hx, zero_comp]
 
 open Set Topology in
-/-- **Injectivity in the Mayer–Vietoris sequence.** Let `A` and `B` be open subsets of a space,
-and suppose that the reduced homology of `A ∪ B` vanishes in degree `k + 1`. Then a (generalized)
-reduced homology class of `A ∩ B` in degree `k` that vanishes both in `A` and in `B` is zero.
+/-- *Injectivity in the Mayer–Vietoris sequence.* Let {lean}`A` and {lean}`B` be open subsets of a
+space, and suppose that the reduced homology of $`A \cup B` vanishes in degree $`k + 1`. Then a
+(generalized) reduced homology class of $`A \cap B` in degree {lean}`k` that vanishes both in
+{lean}`A` and in {lean}`B` is zero.
 
-The intersection and the union are allowed to be given by any sets `D` and `E` equal to them. -/
+The intersection and the union are allowed to be given by any sets {lean}`D` and {lean}`E` equal to
+them. -/
 theorem eq_zero_of_comp_reducedSingularHomologyFunctor_map_inclusion {Y : TopCat.{w}}
     {A B D E : Set Y} (hA : IsOpen A) (hB : IsOpen B) (hDA : D ⊆ A) (hDB : D ⊆ B)
     (hD : A ∩ B ⊆ D) (hE : A ∪ B = E) {k : ℕ}
@@ -301,12 +320,14 @@ theorem eq_zero_of_comp_reducedSingularHomologyFunctor_map_inclusion {Y : TopCat
     hk x hxU hxV, zero_comp]
 
 open Set Topology in
-/-- **The reduced Mayer–Vietoris isomorphism of two acyclic open sets.** Let `A` and `B` be open
-subsets of a space, and suppose that the reduced homology of `A` and of `B` vanishes in degrees `k`
-and `k + 1`. Then the reduced Mayer–Vietoris connecting morphism of the cover of `A ∪ B` by `A`
-and `B` (`TopCat.reducedMayerVietorisδ`) is an isomorphism `H_redₖ₊₁(A ∪ B) ≅ H_redₖ(A ∩ B)`.
+/-- *The reduced Mayer–Vietoris isomorphism of two acyclic open sets.* Let {lean}`A` and {lean}`B`
+be open subsets of a space, and suppose that the reduced homology of {lean}`A` and of {lean}`B`
+vanishes in degrees {lean}`k` and $`k + 1`. Then the reduced Mayer–Vietoris connecting morphism of
+the cover of $`A \cup B` by {lean}`A` and {lean}`B` ({name}`TopCat.reducedMayerVietorisδ`) is an
+isomorphism $`H^{\mathrm{red}}_{k+1}(A \cup B) \cong H^{\mathrm{red}}_k(A \cap B)`.
 
-The intersection and the union are allowed to be given by any sets `D` and `E` equal to them. -/
+The intersection and the union are allowed to be given by any sets {lean}`D` and {lean}`E` equal to
+them. -/
 def reducedMayerVietorisIsoOfIsZero {Y : TopCat.{w}} {A B D E : Set Y} (hA : IsOpen A)
     (hB : IsOpen B) (hD : A ∩ B = D) (hE : A ∪ B = E) {k : ℕ}
     (hA₁ : IsZero ((reducedSingularHomologyFunctor R (k + 1)).obj (of A)))
@@ -348,9 +369,9 @@ namespace TauCeti
 open Set Function
 open ContinuousMap (singularHomologyMap)
 
-/-- For an open cover `X = U ∪ V` of a space whose reduced homology vanishes in degrees `n + 1`
-and `n + 2`, the map `Hₙ₊₁(U ∩ V) → Hₙ₊₁(U) × Hₙ₊₁(V)` given by the first inclusion and the
-negative of the second is bijective. -/
+/-- For an open cover $`X = U \cup V` of a space whose reduced homology vanishes in degrees $`n + 1`
+and $`n + 2`, the map $`H_{n+1}(U \cap V) \to H_{n+1}(U) \times H_{n+1}(V)` given by the first
+inclusion and the negative of the second is bijective. -/
 theorem bijective_singularHomologyMap_inclusion_prod_neg {k : Type w} [Ring k] {n : ℕ}
     {X : Type w} [TopologicalSpace X] {U V : Set X} (hU : IsOpen U) (hV : IsOpen V)
     (hUV : U ∪ V = univ)
@@ -383,8 +404,9 @@ theorem bijective_singularHomologyMap_inclusion_prod_neg {k : Type w} [Ring k] {
 
 end TauCeti
 
-/-- **The reduced Mayer–Vietoris connecting morphism `Hₖ₊₁(X) ⟶ H~ₖ(U ∩ V)` of an open cover is
-natural in the coefficients.** -/
+/-- *The reduced Mayer–Vietoris connecting morphism
+$`H_{k+1}(X) \longrightarrow \tilde{H}_k(U \cap V)` of an open cover is natural in the
+coefficients.* -/
 @[reassoc]
 lemma TopCat.reducedMayerVietorisδ_coefficient_naturality {C : Type u} [Category.{v} C]
     [HasCoproducts.{w} C] [Abelian C] {R R' : C} (φ : R ⟶ R') {X : TopCat.{w}} {U V : Set X}

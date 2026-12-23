@@ -10,35 +10,40 @@ public import TauCeti.AlgebraicTopology.Singular.LocalHomology.AddCircle
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Cubical
 import TauCeti.Algebra.Category.ModuleCat.SpanSingleton
 import TauCeti.Topology.Circle.AddCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fundamental chains of the circle and of the interval
 
-The cubical–simplicial comparison carries the class of the circuit `t ↦ [t p]` of the circle
-`ℝ / pℤ` (`AddCircle.circuitGenLoop`) to minus the circuit class `AddCircle.fundamentalClass p`, so
-for `p > 0` it is a fundamental class of the circle
-(`AddCircle.isFundamentalClass_singularCubicalHomologyIso_inv_cubicalHurewicz_circuitGenLoop`):
-the circuit is a fundamental cycle of the circle. Relative to the complement of any set `S`, every
-class it represents generates the local homology at every point of `S`
-(`AddCircle.span_localHomologyRestriction_eq_top_of_isCubicalRepresentative_circuitGenLoop`).
+The cubical–simplicial comparison carries the class of the circuit $`t \mapsto [t p]` of the circle
+$`\mathbb{R} / p\mathbb{Z}` ({name}`AddCircle.circuitGenLoop`) to minus the circuit class
+{forward_lean}`AddCircle.fundamentalClass p`, so for $`p > 0` it is a fundamental class of the
+circle
+({forward}`AddCircle.isFundamentalClass_singularCubicalHomologyIso_inv_cubicalHurewicz_circuitGenLoop`):
+the circuit is a fundamental cycle of the circle. Relative to the complement of any set $`S`, every
+class it represents generates the local homology at every point of $`S`
+({forward}`AddCircle.span_localHomologyRestriction_eq_top_of_isCubicalRepresentative_circuitGenLoop`).
 
-The `1`-cube `y ↦ y 0` of the unit interval, whose cubical boundary is `[0] - [1]`, is a
-fundamental chain of `[0, 1]` relative to its endpoints: every class of `H₁([0, 1], {0, 1}; ℤ)` it
-represents generates the local homology `H₁([0, 1], [0, 1] ∖ {t}; ℤ)` at every interior point `t`
-(`TauCeti.span_localHomologyRestriction_eq_top_of_isCubicalRepresentative_funUnique`). The proof
-closes the interval up into the circle `ℝ / ℤ`. The quotient map is an open embedding on
-`(0, 1)` (`unitInterval.isOpenEmbedding_coe_addCircle_Ioo`), so it identifies the local homology of
-the interval at `t` with that of the circle at `[t]`, and it carries the interval to the circuit,
-whose local classes generate.
+The $`1`-cube $`y \mapsto y 0` of the unit interval, whose cubical boundary is $`[0] - [1]`, is a
+fundamental chain of $`[0, 1]` relative to its endpoints: every class of
+$`H_1([0, 1], \{0, 1\}; \mathbb{Z})` it represents generates the local homology
+$`H_1([0, 1], [0, 1] \setminus \{t\}; \mathbb{Z})` at every interior point $`t`
+({forward}`TauCeti.span_localHomologyRestriction_eq_top_of_isCubicalRepresentative_funUnique`). The
+proof closes the interval up into the circle $`\mathbb{R} / \mathbb{Z}`. The quotient map is an open
+embedding on $`(0, 1)` ({name}`unitInterval.isOpenEmbedding_coe_addCircle_Ioo`), so it identifies
+the local homology of the interval at $`t` with that of the circle at $`[t]`, and it carries the
+interval to the circuit, whose local classes generate.
 
 ## Main results
 
-* `AddCircle.isFundamentalClass_singularCubicalHomologyIso_inv_cubicalHurewicz_circuitGenLoop`:
-  for `p > 0` the cubical circuit is a fundamental class of the circle.
-* `AddCircle.span_localHomologyRestriction_eq_top_of_isCubicalRepresentative_circuitGenLoop`: a
-  relative class represented by the circuit generates the local homology at the points of `S`.
-* `TauCeti.span_localHomologyRestriction_eq_top_of_isCubicalRepresentative_funUnique`: the interval
-  is a fundamental chain of `[0, 1]` relative to its endpoints.
+* {forward}`AddCircle.isFundamentalClass_singularCubicalHomologyIso_inv_cubicalHurewicz_circuitGenLoop`:
+  for $`p > 0` the cubical circuit is a fundamental class of the circle.
+* {forward}`AddCircle.span_localHomologyRestriction_eq_top_of_isCubicalRepresentative_circuitGenLoop`:
+  a relative class represented by the circuit generates the local homology at the points of $`S`.
+* {forward}`TauCeti.span_localHomologyRestriction_eq_top_of_isCubicalRepresentative_funUnique`: the
+  interval is a fundamental chain of $`[0, 1]` relative to its endpoints.
 
 ## References
 
@@ -58,8 +63,9 @@ namespace AddCircle
 
 variable (p : ℝ)
 
-/-- **The circuit is a fundamental cycle of the circle.** For `p > 0`, the class of the cubical
-circuit `t ↦ [t p]`, read in singular homology, is a fundamental class of `AddCircle p`. -/
+/-- *The circuit is a fundamental cycle of the circle.* For $`p > 0`, the class of the cubical
+circuit $`t \mapsto [t p]`, read in singular homology, is a fundamental class of
+{lean}`AddCircle p`. -/
 theorem isFundamentalClass_singularCubicalHomologyIso_inv_cubicalHurewicz_circuitGenLoop
     [Fact (0 < p)] :
     IsFundamentalClass ((singularCubicalHomologyIso ℤ (TopCat.of (AddCircle p)) 1).inv
@@ -69,9 +75,10 @@ theorem isFundamentalClass_singularCubicalHomologyIso_inv_cubicalHurewicz_circui
 
 variable {p}
 
-/-- **The circuit is a fundamental chain of the circle relative to the complement of any set.**
-For `p > 0` and a set `S` of `AddCircle p`, every class of `H₁(S¹, S¹ ∖ S; ℤ)` represented by the
-circuit `t ↦ [t p]` generates the local homology `H₁(S¹, S¹ ∖ {x}; ℤ)` at every point `x` of `S`:
+/-- *The circuit is a fundamental chain of the circle relative to the complement of any set.* For
+$`p > 0` and a set {lean}`S` of {lean}`AddCircle p`, every class of
+$`H_1(S^1, S^1 \setminus S; \mathbb{Z})` represented by the circuit $`t \mapsto [t p]` generates the
+local homology $`H_1(S^1, S^1 \setminus \{x\}; \mathbb{Z})` at every point {lean}`x` of {lean}`S`:
 it is the image of a fundamental class of the circle. -/
 theorem span_localHomologyRestriction_eq_top_of_isCubicalRepresentative_circuitGenLoop
     [Fact (0 < p)] {S : Set (AddCircle p)}
@@ -104,10 +111,10 @@ end AddCircle
 
 namespace TauCeti
 
-/-- **The interval is a fundamental chain of `[0, 1]` relative to its endpoints.** Every class
-of `H₁([0, 1], {0, 1}; ℤ)` represented by the `1`-cube `y ↦ y 0` of the unit interval generates the
-local homology `H₁([0, 1], [0, 1] ∖ {t}; ℤ)` at every point `t` of `(0, 1)`. Here `{0, 1}` is the
-complement of `(0, 1)`. -/
+/-- *The interval is a fundamental chain of $`[0, 1]` relative to its endpoints.* Every class of
+$`H_1([0, 1], \{0, 1\}; \mathbb{Z})` represented by the $`1`-cube $`y \mapsto y 0` of the unit
+interval generates the local homology $`H_1([0, 1], [0, 1] \setminus \{t\}; \mathbb{Z})` at every
+point {lean}`t` of $`(0, 1)`. Here $`\{0, 1\}` is the complement of $`(0, 1)`. -/
 theorem span_localHomologyRestriction_eq_top_of_isCubicalRepresentative_funUnique
     {μ : ((ofSubset (X := TopCat.of I)
       (range (Subtype.val : Ioo (0 : I) 1 → I))ᶜ).cubicalChainComplex ℤ).homology 1}

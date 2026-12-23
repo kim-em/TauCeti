@@ -10,25 +10,28 @@ public import TauCeti.AlgebraicTopology.Singular.MayerVietoris.Basic
 public import TauCeti.LinearAlgebra.Exact
 
 import TauCeti.AlgebraicTopology.Singular.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimensions of homology along the Mayer–Vietoris sequence
 
-Let `U` and `V` be open subsets covering a space `X`, and let `k` be a division ring. When the
-singular homologies over `k` of `U ∩ V`, `U`, `V` and `X` are finite-dimensional and that of
-`U ∩ V` vanishes in all large degrees, the Mayer–Vietoris long exact sequence
-`⋯ ⟶ Hₙ(U ∩ V) ⟶ Hₙ(U) ⊞ Hₙ(V) ⟶ Hₙ(X) ⟶ Hₙ₋₁(U ∩ V) ⟶ ⋯ ⟶ H₀(X) ⟶ 0`
-forces the alternating sum of `dim Hₙ(U ∩ V) - (dim Hₙ(U) + dim Hₙ(V)) + dim Hₙ(X)` to vanish
-(`TauCeti.finsum_finrank_singularHomology_mayerVietoris`). This is the dimension count behind the
-additivity of the Euler characteristic along open covers.
+Let $`U` and $`V` be open subsets covering a space $`X`, and let $`k` be a division ring. When the
+singular homologies over $`k` of $`U \cap V`, $`U`, $`V` and $`X` are finite-dimensional and that of
+$`U \cap V` vanishes in all large degrees, the Mayer–Vietoris long exact sequence
+$`\cdots \to H_n(U \cap V) \to H_n(U) \boxplus H_n(V) \to H_n(X) \to H_{n-1}(U \cap V) \to \cdots \to H_0(X) \to 0`
+forces the alternating sum of $`\dim H_n(U \cap V) - (\dim H_n(U) + \dim H_n(V)) + \dim H_n(X)` to
+vanish ({forward}`TauCeti.finsum_finrank_singularHomology_mayerVietoris`). This is the dimension
+count behind the additivity of the Euler characteristic along open covers.
 
-The exact sequence (`TopCat.mayerVietoris_exact₁`, `TopCat.mayerVietoris_exact₂`,
-`TopCat.mayerVietoris_exact₃` and `TopCat.epi_mayerVietorisFromBiprod_zero`) is fed to
-`TauCeti.finsum_neg_one_pow_finrank_eq_zero_of_exact`.
+The exact sequence ({name}`TopCat.mayerVietoris_exact₁`, {name}`TopCat.mayerVietoris_exact₂`,
+{name}`TopCat.mayerVietoris_exact₃` and {name}`TopCat.epi_mayerVietorisFromBiprod_zero`) is fed to
+{name}`TauCeti.finsum_neg_one_pow_finrank_eq_zero_of_exact`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.2, the Mayer–Vietoris sequences.
+* A. Hatcher, _Algebraic Topology_, Section 2.2, the Mayer–Vietoris sequences.
 -/
 
 public section
@@ -41,10 +44,11 @@ universe w
 
 namespace TauCeti
 
-/-- **The Mayer--Vietoris relation between dimensions of homology.**  If `X` is covered by two
-open subsets `U` and `V`, the singular homologies of `U ∩ V`, `U`, `V` and `X` over a division
-ring are finite-dimensional and that of `U ∩ V` vanishes in all large degrees, then the
-alternating sum of `dim Hₙ(U ∩ V) - (dim Hₙ(U) + dim Hₙ(V)) + dim Hₙ(X)` vanishes. -/
+/-- *The Mayer--Vietoris relation between dimensions of homology.* If {lean}`X` is covered by two
+open subsets {lean}`U` and {lean}`V`, the singular homologies of $`U \cap V`, {lean}`U`, {lean}`V`
+and {lean}`X` over a division ring are finite-dimensional and that of $`U \cap V` vanishes in all
+large degrees, then the alternating sum of
+$`\dim H_n(U \cap V) - (\dim H_n(U) + \dim H_n(V)) + \dim H_n(X)` vanishes. -/
 theorem finsum_finrank_singularHomology_mayerVietoris {X : TopCat.{w}} {U V : Set X}
     (hU : IsOpen U) (hV : IsOpen V) (hUV : U ∪ V = univ) (k : Type w) [DivisionRing k]
     [hI : ∀ n, Module.Finite k (((singularHomologyFunctor (ModuleCat.{w} k) n).obj

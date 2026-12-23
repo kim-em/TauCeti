@@ -7,55 +7,61 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Coinvariants
 public import TauCeti.AlgebraicTopology.Singular.ModuleChains.EquivariantMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The singular homology of the base of a contractible free cover is group homology
 
-Let `p : E ⟶ B` be the quotient covering map of an action of a group `G` on `E`, in the sense of
-Mathlib's `IsQuotientCoveringMap`, and let `k` be a commutative ring. The singular chains of `E`
-form a chain complex of representations of `G`, `TauCeti.singularChainsRep k E G`. Its
-coinvariants `(k ⊗ C(E; k))_G`, with `k` the trivial representation, are the singular chains of
-`B` (`IsQuotientCoveringMap.singularChainsRepCoinvariantsTensorIso`): the class of `a ⊗ c` goes to
-`a • p_* c`, every singular simplex of `B` lifts to `E`, and two lifts of one simplex differ by an
-element of `G` (`IsQuotientCoveringMap.isColimitMapCoconeToSSet`).
+Let $`p : E \longrightarrow B` be the quotient covering map of an action of a group $`G` on $`E`, in
+the sense of Mathlib's {name}`IsQuotientCoveringMap`, and let $`k` be a commutative ring. The
+singular chains of $`E` form a chain complex of representations of $`G`,
+{name}`TauCeti.singularChainsRep`. Its coinvariants $`(k \otimes C(E; k))_G`, with $`k` the trivial
+representation, are the singular chains of $`B`
+({forward}`IsQuotientCoveringMap.singularChainsRepCoinvariantsTensorIso`): the class of
+$`a \otimes c` goes to $`a \cdot p_*(c)`, every singular simplex of $`B` lifts to $`E`, and two
+lifts of one simplex differ by an element of $`G`
+({name}`IsQuotientCoveringMap.isColimitMapCoconeToSSet`).
 
-If `E` is contractible, the singular chains of `E` are a projective resolution of the trivial
-representation (`TauCeti.singularChainsResolution`), since `G` acts freely on `E`. Group homology
-with trivial coefficients is the homology of the coinvariants of any projective resolution of
-`k` (`groupHomologyIso`), so the singular homology of `B` is the group homology of `G`
-(`IsQuotientCoveringMap.singularHomologyIsoGroupHomology`):
+If $`E` is contractible, the singular chains of $`E` are a projective resolution of the trivial
+representation ({name}`TauCeti.singularChainsResolution`), since $`G` acts freely on $`E`. Group
+homology with trivial coefficients is the homology of the coinvariants of any projective resolution
+of $`k` ({name}`groupHomologyIso`), so the singular homology of $`B` is the group homology of $`G`
+({forward}`IsQuotientCoveringMap.singularHomologyIsoGroupHomology`):
 
-`Hₙ(B; k) ≅ Hₙ(G, k)`.
+$`H_n(B; k) \cong H_n(G, k)`.
 
-This applies to the orbit map of a free, covering-space action of `G` on a contractible space,
-such as the universal cover of a classifying space of `G`.
+This applies to the orbit map of a free, covering-space action of $`G` on a contractible space,
+such as the universal cover of a classifying space of $`G`.
 
-The chain identification is natural for maps of quotient covers equivariant along arbitrary
-group homomorphisms (`IsQuotientCoveringMap.singularChainsRepCoinvariantsTensorIso_naturality`),
-and so is the comparison with group homology: for a map `b : B ⟶ C` of bases covered by a map of
-contractible total spaces equivariant along `φ : G →* H`, the map `b_*` on singular homology
-corresponds to Mathlib's change-of-group map `groupHomology.map φ` on group homology with trivial
-coefficients (`IsQuotientCoveringMap.singularHomologyIsoGroupHomology_hom_naturality`). No
-hypothesis on `φ` is needed.
+The chain identification is natural for maps of quotient covers equivariant along arbitrary group
+homomorphisms ({forward}`IsQuotientCoveringMap.singularChainsRepCoinvariantsTensorIso_naturality`),
+and so is the comparison with group homology: for a map $`b : B \longrightarrow C` of bases covered
+by a map of contractible total spaces equivariant along $`\varphi`, a group homomorphism from $`G`
+to $`H`, the map $`b_*` on singular homology corresponds to Mathlib's change-of-group map
+{name}`groupHomology.map` along $`\varphi` on group homology with trivial coefficients
+({forward}`IsQuotientCoveringMap.singularHomologyIsoGroupHomology_hom_naturality`). No hypothesis on
+$`\varphi` is needed.
 
 ## Main definitions
 
-* `IsQuotientCoveringMap.singularChainsRepCoinvariantsTensorIso`: the coinvariants of the
-  singular chains of `E` are the singular chains of `B`.
-* `IsQuotientCoveringMap.singularHomologyIsoGroupHomology`: for contractible `E`, the singular
-  homology of `B` is the group homology of `G` with trivial coefficients.
+* {forward}`IsQuotientCoveringMap.singularChainsRepCoinvariantsTensorIso`: the coinvariants of the
+  singular chains of $`E` are the singular chains of $`B`.
+* {forward}`IsQuotientCoveringMap.singularHomologyIsoGroupHomology`: for contractible $`E`, the
+  singular homology of $`B` is the group homology of $`G` with trivial coefficients.
 
 ## Main results
 
-* `IsQuotientCoveringMap.singularChainsRepCoinvariantsTensorIso_hom_f_coinvariantsTensorMk`: the
-  comparison of chains sends the class of `a ⊗ c` to `a • p_* c`.
-* `IsQuotientCoveringMap.singularHomologyIsoGroupHomology_hom_naturality`,
-  `IsQuotientCoveringMap.singularHomologyIsoGroupHomology_inv_naturality`: the comparison with
-  group homology is natural in the covering and the group.
+* {forward}`IsQuotientCoveringMap.singularChainsRepCoinvariantsTensorIso_hom_f_coinvariantsTensorMk`:
+  the comparison of chains sends the class of $`a \otimes c` to $`a \cdot p_*(c)`.
+* {forward}`IsQuotientCoveringMap.singularHomologyIsoGroupHomology_hom_naturality`,
+  {forward}`IsQuotientCoveringMap.singularHomologyIsoGroupHomology_inv_naturality`: the comparison
+  with group homology is natural in the covering and the group.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer, 1982, Section II.4, Proposition 4.1,
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer, 1982, Section II.4, Proposition 4.1,
   Section III.1, and Section III.8.
 -/
 
@@ -84,7 +90,7 @@ private lemma singularChains_map_comp_smul (g : G) :
   congr 1
   exact ConcreteCategory.hom_ext _ _ fun e ↦ hG.map_smul g
 
-/-- Pushing chains forward to the base of a quotient covering forgets the action of `G`. -/
+/-- Pushing chains forward to the base of a quotient covering forgets the action of {lean}`G`. -/
 private lemma singularChains_map_f_singularChainsRepresentation (n : ℕ) (g : G)
     (c : ((singularChains k).obj E).X n) :
     haveI := hG.toContinuousConstSMul
@@ -96,7 +102,7 @@ private lemma singularChains_map_f_singularChainsRepresentation (n : ℕ) (g : G
     (congrArg (fun f ↦ HomologicalComplex.Hom.f f n) (singularChains_map_comp_smul hG k g)) c
 
 /-- Pushing chains forward to the base, as a morphism to the trivial representation on the
-singular `n`-chains of the base. -/
+singular {lean}`n`-chains of the base. -/
 private def singularChainsPushRep (n : ℕ) :
     haveI := hG.toContinuousConstSMul
     Rep.of (singularChainsRepresentation k E G n) ⟶
@@ -107,8 +113,8 @@ private def singularChainsPushRep (n : ℕ) :
       isIntertwining' g := LinearMap.ext fun c ↦
         singularChains_map_f_singularChainsRepresentation hG k n g c }
 
-/-- The map from the coinvariants `(k ⊗ Cₙ(E))_G` to the singular `n`-chains of the base,
-sending the class of `a ⊗ c` to `a • p_* c`. -/
+/-- The map from the coinvariants $`(k \otimes C_n(E))_G` to the singular {lean}`n`-chains of the
+base, sending the class of $`a \otimes c` to $`a \cdot p_*(c)`. -/
 private def coinvariantsTensorToSingularChains (n : ℕ) :
     haveI := hG.toContinuousConstSMul
     ((Rep.coinvariantsTensor k G).obj (Rep.trivial k G k)).obj
@@ -116,7 +122,7 @@ private def coinvariantsTensorToSingularChains (n : ℕ) :
   haveI := hG.toContinuousConstSMul
   Rep.desc ((λ_ _).hom ≫ singularChainsPushRep hG k n)
 
-/-- The class of `a ⊗ c` goes to `a • p_* c`. -/
+/-- The class of $`a \otimes c` goes to $`a \cdot p_*(c)`. -/
 private lemma coinvariantsTensorToSingularChains_mk (n : ℕ) (a : k)
     (c : ((singularChains k).obj E).X n) :
     haveI := hG.toContinuousConstSMul
@@ -127,7 +133,7 @@ private lemma coinvariantsTensorToSingularChains_mk (n : ℕ) (a : k)
   rw [Rep.coinvariantsTensorMk_apply, coinvariantsTensorToSingularChains]
   simp [singularChainsPushRep]
 
-/-- Translating a chain does not change the class of `1 ⊗ c` in the coinvariants. -/
+/-- Translating a chain does not change the class of $`1 \otimes c` in the coinvariants. -/
 private lemma coinvariantsTensorMk_one_singularChainsRepresentation (n : ℕ) (g : G)
     (c : ((singularChains k).obj E).X n) :
     haveI := hG.toContinuousConstSMul
@@ -140,8 +146,9 @@ private lemma coinvariantsTensorMk_one_singularChainsRepresentation (n : ℕ) (g
   -- `g` acts on `1 ⊗ c` by `1 ⊗ g • c`, the action on the trivial factor being the identity.
   exact Coinvariants.mk_self_apply _ g (1 ⊗ₜ c)
 
-/-- The map from the singular `n`-chains of the base to the coinvariants `(k ⊗ Cₙ(E))_G`,
-sending a simplex to the class of `1 ⊗ σ` for a chosen lift `σ`. -/
+/-- The map from the singular {lean}`n`-chains of the base to the coinvariants
+$`(k \otimes C_n(E))_G`, sending a simplex to the class of $`1 \otimes \sigma` for a chosen lift
+$`\sigma`. -/
 private def singularChainsToCoinvariantsTensor (n : ℕ) :
     haveI := hG.toContinuousConstSMul
     ((singularChains k).obj B).X n →ₗ[k] ((Rep.coinvariantsTensor k G).obj (Rep.trivial k G k)).obj
@@ -151,7 +158,7 @@ private def singularChainsToCoinvariantsTensor (n : ℕ) :
     (Rep.of (singularChainsRepresentation k E G n)) 1
       (simplexChain (hG.toSSet_map_app_surjective _ τ).choose 1)
 
-/-- A simplex of the base goes to the class of `1 ⊗ σ` for the chosen lift `σ`. -/
+/-- A simplex of the base goes to the class of $`1 \otimes \sigma` for the chosen lift $`\sigma`. -/
 private lemma singularChainsToCoinvariantsTensor_simplexChain_one (n : ℕ)
     (τ : (TopCat.toSSet.obj B) _⦋n⦌) :
     haveI := hG.toContinuousConstSMul
@@ -160,8 +167,8 @@ private lemma singularChainsToCoinvariantsTensor_simplexChain_one (n : ℕ)
         (simplexChain (hG.toSSet_map_app_surjective _ τ).choose 1) :=
   chainsDesc_simplexChain_one _ τ
 
-/-- The comparison of `(k ⊗ Cₙ(E))_G` with the singular `n`-chains of the base is a linear
-equivalence. -/
+/-- The comparison of $`(k \otimes C_n(E))_G` with the singular {lean}`n`-chains of the base is a
+linear equivalence. -/
 private def coinvariantsTensorLinearEquivSingularChains (n : ℕ) :
     haveI := hG.toContinuousConstSMul
     ((Rep.coinvariantsTensor k G).obj (Rep.trivial k G k)).obj
@@ -209,9 +216,10 @@ private lemma coinvariantsTensorToSingularChains_comp_d (j : ℕ) :
     singularChainsRepDifferential_hom_apply, map_smul]
   exact congrArg (a • ·) (ConcreteCategory.congr_hom (((singularChains k).map p).comm (j + 1) j) c)
 
-/-- **The singular chains of the base of a quotient covering are the coinvariants of those of
-the total space**: for the quotient covering map `p : E ⟶ B` of an action of `G`, the chain
-complex `(k ⊗ C(E; k))_G` is isomorphic to `C(B; k)`, the class of `a ⊗ c` going to `a • p_* c`. -/
+/-- *The singular chains of the base of a quotient covering are the coinvariants of those of the
+total space*: for the quotient covering map $`p : E \longrightarrow B` of an action of {lean}`G`,
+the chain complex $`(k \otimes C(E; k))_G` is isomorphic to $`C(B; k)`, the class of $`a \otimes c`
+going to $`a \cdot p_*(c)`. -/
 def singularChainsRepCoinvariantsTensorIso :
     haveI := hG.toContinuousConstSMul
     (singularChainsRep k E G).coinvariantsTensorObj (Rep.trivial k G k) ≅
@@ -224,7 +232,7 @@ def singularChainsRepCoinvariantsTensorIso :
       rw [CategoryTheory.Functor.mapHomologicalComplex_obj_d, singularChainsRep_d]
       exact coinvariantsTensorToSingularChains_comp_d hG k j
 
-/-- The comparison sends the class of `a ⊗ c` to `a • p_* c`. -/
+/-- The comparison sends the class of $`a \otimes c` to $`a \cdot p_*(c)`. -/
 lemma singularChainsRepCoinvariantsTensorIso_hom_f_coinvariantsTensorMk (n : ℕ) (a : k)
     (c : ((singularChains k).obj E).X n) :
     haveI := hG.toContinuousConstSMul
@@ -234,11 +242,11 @@ lemma singularChainsRepCoinvariantsTensorIso_hom_f_coinvariantsTensorMk (n : ℕ
       a • ((singularChains k).map p).f n c :=
   coinvariantsTensorToSingularChains_mk hG k n a c
 
-/-- **The singular homology of the base of a contractible free covering is group homology**: for
-the quotient covering map `p : E ⟶ B` of an action of `G` with contractible total space, the
-singular homology `Hₙ(B; k)` is Mathlib's group homology `Hₙ(G, k)` of the trivial
-representation. The singular chains of `E` form a free resolution of `k` over `k[G]`, whose
-coinvariants are the singular chains of `B`. -/
+/-- *The singular homology of the base of a contractible free covering is group homology*: for the
+quotient covering map $`p : E \longrightarrow B` of an action of {lean}`G` with contractible total
+space, the singular homology $`H_n(B; k)` is Mathlib's group homology $`H_n(G, k)` of the trivial
+representation. The singular chains of {lean}`E` form a free resolution of {lean}`k` over $`k[G]`,
+whose coinvariants are the singular chains of {lean}`B`. -/
 def singularHomologyIsoGroupHomology [ContractibleSpace E] (n : ℕ) :
     ((singularChains k).obj B).homology n ≅ groupHomology (Rep.trivial k G k) n :=
   haveI := hG.toContinuousConstSMul
@@ -248,7 +256,7 @@ def singularHomologyIsoGroupHomology [ContractibleSpace E] (n : ℕ) :
       (hG.singularChainsRepCoinvariantsTensorIso k)).symm ≪≫
     (groupHomologyIso _ n (singularChainsResolution k E G)).symm
 
-/-- **The identification of quotient-cover chains with coinvariant chains is natural.**
+/-- *The identification of quotient-cover chains with coinvariant chains is natural.*
 An equivariant map of total spaces along any group homomorphism, lying over a continuous map
 of bases, commutes with the chain identification. -/
 @[reassoc]
@@ -305,7 +313,7 @@ theorem singularChainsRepCoinvariantsTensorIso_inv_naturality
     Iso.inv_hom_id_assoc]
 
 /-- The comparison with group homology unfolds to the inverse of the chain identification
-followed by the inverse of `groupHomologyIso`. -/
+followed by the inverse of {name}`groupHomologyIso`. -/
 theorem singularHomologyIsoGroupHomology_hom_eq [ContractibleSpace E] (n : ℕ) :
     haveI := hG.toContinuousConstSMul
     haveI := hG.isCancelSMul
@@ -315,11 +323,13 @@ theorem singularHomologyIsoGroupHomology_hom_eq [ContractibleSpace E] (n : ℕ) 
         (groupHomologyIso (Rep.trivial k G k) n (singularChainsResolution k E G)).inv :=
   (rfl)
 
-/-- **The singular homology of the base of a contractible free cover is naturally group
-homology.** For quotient covers `p : E ⟶ B` and `q : F ⟶ C` with contractible total spaces, a map
-`f : E ⟶ F` equivariant along any group homomorphism `φ : G →* H` and lying over `b : B ⟶ C`, the
-identifications `Hₙ(B; k) ≅ Hₙ(G, k)` and `Hₙ(C; k) ≅ Hₙ(H, k)` carry `b_*` to the change-of-group
-map `groupHomology.map φ`, with the identity on the trivial coefficients `k`. -/
+/-- *The singular homology of the base of a contractible free cover is naturally group homology.*
+For quotient covers $`p : E \longrightarrow B` and $`q : F \longrightarrow C` with contractible
+total spaces, a map $`f : E \longrightarrow F` equivariant along any group homomorphism
+{lean}`φ : G →* H` and lying over $`b : B \longrightarrow C`, the identifications
+$`H_n(B; k) \cong H_n(G, k)` and $`H_n(C; k) \cong H_n(H, k)` carry $`b_*` to the change-of-group
+map {name}`groupHomology.map` along $`\varphi`, with the identity on the trivial coefficients
+{lean}`k`. -/
 @[reassoc]
 theorem singularHomologyIsoGroupHomology_hom_naturality [ContractibleSpace E]
     {F C : TopCat.{u}} {q : F ⟶ C} {H : Type u} [Group H] [MulAction H F]

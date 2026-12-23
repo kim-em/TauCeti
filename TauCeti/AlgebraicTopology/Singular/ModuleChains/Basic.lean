@@ -11,55 +11,63 @@ public import Mathlib.GroupTheory.OrderOfElement
 public import TauCeti.AlgebraicTopology.SimplicialSet.Homology.Basic
 public import TauCeti.AlgebraicTopology.TopologicalSimplex
 public import TauCeti.AlgebraicTopology.SimplicialSet.TopAdj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Singular chains with coefficients in a ring, on elements
 
-For a ring `k`, the simplicial singular chain complex with coefficients in `k` is the complex of
-`k`-modules whose `n`-chains are the formal `k`-combinations of singular `n`-simplices.  This file
-gives the element-level interface to it: the chain `simplexChain σ a` of a simplex with a
-coefficient, the extensionality of linear maps out of the chains (and, for coefficients in a ring
-isomorphic to `ℤ`, of additive maps), the linear map with prescribed values on simplices, the
+For a ring $`k`, the simplicial singular chain complex with coefficients in $`k` is the complex of
+$`k`-modules whose $`n`-chains are the formal $`k`-combinations of singular $`n`-simplices. This
+file gives the element-level interface to it: the chain
+{forward_lean (ns := TauCeti)}`simplexChain σ a` of a simplex with a coefficient, the
+extensionality of linear maps out of the chains (and, for coefficients in a ring isomorphic to
+$`\mathbb{Z}`, of additive maps), the linear map with prescribed values on simplices, the
 push-forward and the boundary of a simplex, the inclusion of the chains of a subcomplex of the
 singular simplicial set, the chains of points, paths and maps from standard simplices
-(`TauCeti.pointChain`, `TauCeti.pathChain`, `TauCeti.simplexMapChain`), and the augmentation, the
-sum of the coefficients of a `0`-chain, natural and vanishing on boundaries.
+({forward}`TauCeti.pointChain`, {forward}`TauCeti.pathChain`, {forward}`TauCeti.simplexMapChain`),
+and the augmentation, the sum of the coefficients of a $`0`-chain, natural and vanishing on
+boundaries.
 
 ## Main definitions
 
-* `TauCeti.singularChains k`: the simplicial singular chain complex functor with coefficients in
-  the ring `k`.
-* `TauCeti.simplexChain σ a`: the chain of a singular simplex `σ` with coefficient `a`.
-* `TauCeti.chainsDesc f`: the linear map out of the singular `n`-chains with the given values on
-  singular simplices.
-* `TauCeti.singularAugment k X`: the augmentation of the simplicial singular chains.
-* `ContinuousMap.singularHomologyMap`: the induced linear map on singular homology.
-* `TauCeti.singularChainsAugmentation k X`: the augmentation, as a chain map to `k` in degree `0`.
+* {name}`TauCeti.singularChains` $`k`: the simplicial singular chain complex functor with
+  coefficients in the ring $`k`.
+* {forward_lean (ns := TauCeti)}`TauCeti.simplexChain σ a`: the chain of a singular simplex
+  $`\sigma` with coefficient $`a`.
+* {forward}`TauCeti.chainsDesc` $`f`: the linear map out of the singular $`n`-chains with the given
+  values on singular simplices.
+* {forward}`TauCeti.singularAugment` $`k` $`X`: the augmentation of the simplicial singular chains.
+* {forward}`ContinuousMap.singularHomologyMap`: the induced linear map on singular homology.
+* {forward}`TauCeti.singularChainsAugmentation` $`k` $`X`: the augmentation, as a chain map to $`k`
+  in degree $`0`.
 
 ## Main results
 
-* `TauCeti.singularHomologyFunctor_obj_obj`: singular homology with coefficients in `k` is the
-  homology of `singularChains k`.
-* `ContinuousMap.singularHomologyMap_eq_singularHomologyFunctor_map`: the induced linear map is
-  the map of the singular homology functor.
-* `TauCeti.flat_singularChains_X`: the singular chain modules over a commutative ring are flat.
-* `TauCeti.subsingleton_singularChains_homology_iff_of_isIso`: a homology isomorphism identifies
-  the vanishing of the homology of the chains of its source and target.
-* `TauCeti.singularChains_linearMap_ext`, `TauCeti.singularChains_addMonoidHom_ext`: linear maps,
-  and additive maps out of the chains with coefficients in a ring isomorphic to `ℤ`, are
-  determined on simplices.
-* `TauCeti.singularChains_d_simplexChain`: the boundary of a simplex.
-* `TauCeti.singularAugment_map`, `TauCeti.singularAugment_d`: the augmentation is natural and
-  vanishes on boundaries.
-* `ContinuousMap.singularHomologyMap_eq_homologyMap_toSSet_map`: singular homology maps are the
-  homology maps of the singular simplicial sets.
-* `ContinuousMap.singularHomologyMap_iterate`: the iterates of a self-map act on singular homology
-  by the powers of its action.
-* `Homeomorph.singularHomologyMap_symm_apply_apply`,
-  `Homeomorph.singularHomologyMap_apply_symm_apply`: the maps induced by a homeomorphism and by its
-  inverse are mutually inverse.
-* `Homeomorph.isOfFinAddOrder_singularHomologyMap_iff`: a homeomorphism preserves and reflects
-  finite order of singular homology classes.
+* {forward}`TauCeti.singularHomologyFunctor_obj_obj`: singular homology with coefficients in $`k` is
+  the homology of {name}`TauCeti.singularChains` $`k`.
+* {forward}`ContinuousMap.singularHomologyMap_eq_singularHomologyFunctor_map`: the induced linear
+  map is the map of the singular homology functor.
+* {forward}`TauCeti.flat_singularChains_X`: the singular chain modules over a commutative ring are
+  flat.
+* {forward}`TauCeti.subsingleton_singularChains_homology_iff_of_isIso`: a homology isomorphism
+  identifies the vanishing of the homology of the chains of its source and target.
+* {forward}`TauCeti.singularChains_linearMap_ext`,
+  {forward}`TauCeti.singularChains_addMonoidHom_ext`: linear maps, and additive maps out of the
+  chains with coefficients in a ring isomorphic to $`\mathbb{Z}`, are determined on simplices.
+* {forward}`TauCeti.singularChains_d_simplexChain`: the boundary of a simplex.
+* {forward}`TauCeti.singularAugment_map`, {forward}`TauCeti.singularAugment_d`: the augmentation is
+  natural and vanishes on boundaries.
+* {forward}`ContinuousMap.singularHomologyMap_eq_homologyMap_toSSet_map`: singular homology maps are
+  the homology maps of the singular simplicial sets.
+* {forward}`ContinuousMap.singularHomologyMap_iterate`: the iterates of a self-map act on singular
+  homology by the powers of its action.
+* {forward}`Homeomorph.singularHomologyMap_symm_apply_apply`,
+  {forward}`Homeomorph.singularHomologyMap_apply_symm_apply`: the maps induced by a homeomorphism
+  and by its inverse are mutually inverse.
+* {forward}`Homeomorph.isOfFinAddOrder_singularHomologyMap_iff`: a homeomorphism preserves and
+  reflects finite order of singular homology classes.
 -/
 
 public section
@@ -74,25 +82,26 @@ namespace TauCeti
 
 variable (k : Type u) [Ring k]
 
-/-- The **simplicial singular chain complex** functor with coefficients in the ring `k`. -/
+/-- The *simplicial singular chain complex* functor with coefficients in the ring {lean}`k`. -/
 abbrev singularChains : TopCat.{u} ⥤ ChainComplex (ModuleCat.{u} k) ℕ :=
   (singularChainComplexFunctor (ModuleCat.{u} k)).obj (ModuleCat.of k k)
 
-/-- The singular chain modules `Cₙ(X; R)` with coefficients in a commutative ring `R` are flat
-`R`-modules (`SSet.flat_chainComplex_X`). -/
+/-- The singular chain modules $`C_n(X; R)` with coefficients in a commutative ring {lean}`R` are
+flat {lean}`R`-modules ({name}`SSet.flat_chainComplex_X`). -/
 instance flat_singularChains_X (R : Type u) [CommRing R] (X : TopCat.{u}) (n : ℕ) :
     Module.Flat R (((singularChains R).obj X).X n) :=
   SSet.flat_chainComplex_X (TopCat.toSSet.obj X) (ModuleCat.of R R) n
 
-/-- Singular homology with coefficients in `k` is, by definition, the homology of the simplicial
-singular chains `singularChains k`. -/
+/-- Singular homology with coefficients in {lean}`k` is, by definition, the homology of the
+simplicial singular chains {lean}`singularChains k`. -/
 theorem singularHomologyFunctor_obj_obj (X : TopCat.{u}) (i : ℕ) :
     ((singularHomologyFunctor (ModuleCat.{u} k) i).obj (ModuleCat.of k k)).obj X =
       ((singularChains k).obj X).homology i :=
   rfl
 
-/-- A map inducing an isomorphism on singular homology with coefficients in `k` in degree `i`
-identifies the vanishing of the degree-`i` homology of the chains of its source and target. -/
+/-- A map inducing an isomorphism on singular homology with coefficients in {lean}`k` in degree
+{lean}`i` identifies the vanishing of the degree-{lean}`i` homology of the chains of its source and
+target. -/
 theorem subsingleton_singularChains_homology_iff_of_isIso {X Y : TopCat.{u}} (f : X ⟶ Y) (i : ℕ)
     [IsIso (((singularHomologyFunctor (ModuleCat.{u} k) i).obj (ModuleCat.of k k)).map f)] :
     Subsingleton (((singularChains k).obj X).homology i) ↔
@@ -105,7 +114,7 @@ section Singular
 
 variable {k}
 
-/-- The chain of a singular simplex, with coefficient `a`. -/
+/-- The chain of a singular simplex, with coefficient {lean}`a`. -/
 abbrev simplexChain {X : TopCat.{u}} {n : ℕ} (σ : (TopCat.toSSet.obj X) _⦋n⦌) (a : k) :
     ((singularChains k).obj X).X n :=
   (TopCat.toSSet.obj X).ιChainComplex (R := ModuleCat.of k k) σ a
@@ -119,7 +128,8 @@ theorem singularChains_linearMap_ext {X : TopCat.{u}} {n : ℕ} {V : Type u} [Ad
     exact h σ
   exact congrArg ModuleCat.Hom.hom this
 
-/-- The chain of a simplex with coefficient `a` is `a` times the chain of the simplex. -/
+/-- The chain of a simplex with coefficient {lean}`a` is {lean}`a` times the chain of the simplex.
+-/
 theorem simplexChain_eq_smul {X : TopCat.{u}} {n : ℕ} (σ : (TopCat.toSSet.obj X) _⦋n⦌) (a : k) :
     simplexChain σ a = a • simplexChain σ 1 := by
   calc simplexChain σ a = simplexChain σ (a • (1 : k)) := by rw [smul_eq_mul, mul_one]
@@ -140,14 +150,15 @@ theorem singularChains_map_f_simplexChain {X Y : TopCat.{u}} (f : X ⟶ Y) {n : 
       (TopCat.toSSet.obj Y).ιChainComplex (R := ModuleCat.of k k) _ a
   rw [← ModuleCat.comp_apply, SSet.ι_chainComplexMap_f]
 
-/-- The linear map out of the singular `n`-chains with the given values on singular simplices. -/
+/-- The linear map out of the singular {lean}`n`-chains with the given values on singular simplices.
+-/
 def chainsDesc {X : TopCat.{u}} {n : ℕ} {V : Type u} [AddCommGroup V] [Module k V]
     (f : (TopCat.toSSet.obj X) _⦋n⦌ → V) : ((singularChains k).obj X).X n →ₗ[k] V :=
   (Cofan.IsColimit.desc ((TopCat.toSSet.obj X).isColimitChainComplexXCofan (ModuleCat.of k k) n)
     (fun s ↦ ModuleCat.ofHom (LinearMap.toSpanSingleton k V (f s)))).hom
 
 /-- The linear map with given values on simplices takes the chain of a simplex with coefficient
-`a` to `a` times the value on the simplex. -/
+{lean}`a` to {lean}`a` times the value on the simplex. -/
 @[simp]
 theorem chainsDesc_simplexChain {X : TopCat.{u}} {n : ℕ} {V : Type u} [AddCommGroup V]
     [Module k V] (f : (TopCat.toSSet.obj X) _⦋n⦌ → V) (s : (TopCat.toSSet.obj X) _⦋n⦌) (a : k) :
@@ -167,8 +178,8 @@ theorem chainsDesc_simplexChain_one {X : TopCat.{u}} {n : ℕ} {V : Type u} [Add
 
 end Singular
 
-/-- Additive maps out of the singular chains with coefficients in a ring `R` isomorphic to `ℤ`
-agree when they agree on simplices. -/
+/-- Additive maps out of the singular chains with coefficients in a ring {lean}`R` isomorphic to
+$`\mathbb{Z}` agree when they agree on simplices. -/
 theorem singularChains_addMonoidHom_ext {R : Type u} [Ring R] (e : R ≃+* ℤ) {X : TopCat.{u}}
     {n : ℕ} {V : Type*} [AddCommGroup V] {f g : ((singularChains R).obj X).X n →+ V}
     (h : ∀ s, f (simplexChain s 1) = g (simplexChain s 1)) : f = g := by
@@ -195,7 +206,7 @@ def singularAugment (X : TopCat.{u}) : ((singularChains k).obj X).X 0 →ₗ[k] 
   chainsDesc fun _ ↦ (1 : k)
 
 variable {k} in
-/-- The augmentation of the chain of a `0`-simplex with coefficient `a` is `a`. -/
+/-- The augmentation of the chain of a $`0`-simplex with coefficient {lean}`a` is {lean}`a`. -/
 @[simp]
 theorem singularAugment_simplexChain (X : TopCat.{u}) (σ : (TopCat.toSSet.obj X) _⦋0⦌)
     (a : k) : singularAugment k X (simplexChain σ a) = a := by
@@ -251,14 +262,14 @@ theorem singularAugment_d (X : TopCat.{u}) (x : ((singularChains k).obj X).X 1) 
 
 variable (k) in
 /-- The augmentation of the simplicial singular chains, as a chain map to the coefficient ring
-placed in degree `0`. -/
+placed in degree $`0`. -/
 def singularChainsAugmentation (X : TopCat.{u}) :
     (singularChains k).obj X ⟶ (ChainComplex.single₀ (ModuleCat.{u} k)).obj (ModuleCat.of k k) :=
   (((singularChains k).obj X).toSingle₀Equiv _).symm
     ⟨ModuleCat.ofHom (singularAugment k X), by ext x; exact singularAugment_d X x⟩
 
 variable (k) in
-/-- In degree `0` the augmentation chain map is the augmentation. -/
+/-- In degree $`0` the augmentation chain map is the augmentation. -/
 @[simp]
 theorem singularChainsAugmentation_f_zero (X : TopCat.{u}) :
     (singularChainsAugmentation k X).f 0 = ModuleCat.ofHom (singularAugment k X) :=
@@ -270,16 +281,16 @@ open unitInterval
 
 variable (k)
 
-/-- The chain of the singular `0`-simplex at a point. -/
+/-- The chain of the singular $`0`-simplex at a point. -/
 abbrev pointChain {X : TopCat.{u}} (p : X) : ((singularChains k).obj X).X 0 :=
   simplexChain (TopCat.toSSetObj₀Equiv.symm p) 1
 
-/-- The chain of the singular `1`-simplex of a map from the unit interval
-(`TauCeti.TopCat.simplex₁`). -/
+/-- The chain of the singular $`1`-simplex of a map from the unit interval
+({name}`TauCeti.TopCat.simplex₁`). -/
 abbrev pathChain {X : TopCat.{u}} (g : C(I, X)) : ((singularChains k).obj X).X 1 :=
   simplexChain (TopCat.simplex₁ g) 1
 
-/-- The chain of the singular `n`-simplex of a map from the standard `n`-simplex. -/
+/-- The chain of the singular {lean}`n`-simplex of a map from the standard {lean}`n`-simplex. -/
 abbrev simplexMapChain {X : TopCat.{u}} {n : ℕ} (f : C(Convexity.StdSimplex ℝ (Fin (n + 1)), X)) :
     ((singularChains k).obj X).X n :=
   simplexChain ((X.toSSetObjEquiv (.op ⦋n⦌)).symm f) 1
@@ -312,16 +323,16 @@ open TauCeti
 
 variable (k : Type u) [Ring k] (n : ℕ)
 
-/-- The map induced on degree-`n` singular homology with coefficients in `k` by a continuous
-map. -/
+/-- The map induced on degree-{lean}`n` singular homology with coefficients in {lean}`k` by a
+continuous map. -/
 abbrev singularHomologyMap {Y Z : Type u} [TopologicalSpace Y] [TopologicalSpace Z]
     (g : C(Y, Z)) :
     ((singularChains k).obj (TopCat.of Y)).homology n →ₗ[k]
       ((singularChains k).obj (TopCat.of Z)).homology n :=
   (HomologicalComplex.homologyMap ((singularChains k).map (TopCat.ofHom g)) n).hom
 
-/-- The map induced on singular homology by a continuous map `g` is the map of the singular
-homology functor on `TopCat.ofHom g`. -/
+/-- The map induced on singular homology by a continuous map {lean}`g` is the map of the singular
+homology functor on {lean}`TopCat.ofHom g`. -/
 theorem singularHomologyMap_eq_singularHomologyFunctor_map {Y Z : Type u} [TopologicalSpace Y]
     [TopologicalSpace Z] (g : C(Y, Z)) :
     singularHomologyMap k n g =
@@ -331,9 +342,9 @@ theorem singularHomologyMap_eq_singularHomologyFunctor_map {Y Z : Type u} [Topol
 
 variable {k n} in
 /-- The map induced on singular homology by a continuous map is the map induced on the homology of
-the singular simplicial sets: `singularChains k` is by definition the simplicial chain complex of
-`TopCat.toSSet`. This identifies results stated for the homology of `TopCat.toSSet` with
-singular homology. -/
+the singular simplicial sets: {lean}`singularChains k` is by definition the simplicial chain complex
+of {name}`TopCat.toSSet`. This identifies results stated for the homology of {name}`TopCat.toSSet`
+with singular homology. -/
 theorem singularHomologyMap_eq_homologyMap_toSSet_map {Y Z : Type u} [TopologicalSpace Y]
     [TopologicalSpace Z] (g : C(Y, Z)) :
     singularHomologyMap k n g =
@@ -375,8 +386,8 @@ theorem singularHomologyMap_comp' {Y Z W : Type u} [TopologicalSpace Y] [Topolog
   LinearMap.ext (singularHomologyMap_comp g g')
 
 variable {k n} in
-/-- The `m`-th iterate of a self-map acts on singular homology by the `m`-th power of the action of
-the map. -/
+/-- The {lean}`m`-th iterate of a self-map acts on singular homology by the {lean}`m`-th power of
+the action of the map. -/
 theorem singularHomologyMap_iterate {Y : Type u} [TopologicalSpace Y] (f : C(Y, Y)) (m : ℕ) :
     singularHomologyMap k n ⟨f^[m], f.continuous.iterate m⟩ = singularHomologyMap k n f ^ m := by
   induction m with
@@ -395,8 +406,8 @@ open TauCeti
 
 variable {k : Type u} [Ring k] {n : ℕ} {Y Z : Type u} [TopologicalSpace Y] [TopologicalSpace Z]
 
-/-- The map induced on singular homology by the inverse of a homeomorphism `e` undoes the map
-induced by `e`. -/
+/-- The map induced on singular homology by the inverse of a homeomorphism {lean}`e` undoes the map
+induced by {lean}`e`. -/
 @[simp]
 theorem singularHomologyMap_symm_apply_apply (e : Y ≃ₜ Z)
     (x : ((singularChains k).obj (TopCat.of Y)).homology n) :
@@ -405,7 +416,7 @@ theorem singularHomologyMap_symm_apply_apply (e : Y ≃ₜ Z)
   rw [← ContinuousMap.singularHomologyMap_comp, symm_comp_toContinuousMap,
     ContinuousMap.singularHomologyMap_id]
 
-/-- The map induced on singular homology by a homeomorphism `e` undoes the map induced by its
+/-- The map induced on singular homology by a homeomorphism {lean}`e` undoes the map induced by its
 inverse. -/
 @[simp]
 theorem singularHomologyMap_apply_symm_apply (e : Y ≃ₜ Z)

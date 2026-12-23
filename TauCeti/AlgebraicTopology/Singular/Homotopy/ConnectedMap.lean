@@ -12,94 +12,101 @@ public import TauCeti.Topology.Homotopy.MappingCylinder
 import TauCeti.AlgebraicTopology.Homotopy.Whitehead
 import TauCeti.AlgebraicTopology.Singular.Cubical.LocalCoefficients.Compression
 import TauCeti.AlgebraicTopology.Singular.Twisted.HomotopyInvariance.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `n`-connected maps and singular homology
+# $`n`-connected maps and singular homology
 
-An `n`-connected map `f : X → Y` (`ContinuousMap.IsNConnected`) induces isomorphisms
-`H_m(X; R) ≅ H_m(Y; R)` on singular homology for every `m < n`, and a surjection in degree `n`,
-for every coefficient ring `R`. The same holds with local coefficients: for every local coefficient
-system `L` on `Y`, the map `H_m(X; f⁎L) → H_m(Y; L)` is an isomorphism for `m < n` and a
-surjection for `m = n`. This is the range version of the fact that a weak homotopy equivalence
-induces isomorphisms on homology
-(`ContinuousMap.IsWeakHomotopyEquivalence.isIso_singularHomologyMap` and
-`ContinuousMap.IsWeakHomotopyEquivalence.isIso_twistedHomologyMap`), which is the case of maps
-that are `n`-connected for every `n`. No CW structure on `X` or `Y` is needed.
+An $`n`-connected map $`f : X \to Y` ({name}`ContinuousMap.IsNConnected`) induces isomorphisms
+$`H_m(X; R) \cong H_m(Y; R)` on singular homology for every $`m < n`, and a surjection in degree
+$`n`, for every coefficient ring $`R`. The same holds with local coefficients: for every local
+coefficient system $`L` on $`Y`, the map $`H_m(X; f^*L) \to H_m(Y; L)` is an isomorphism for
+$`m < n` and a surjection for $`m = n`. This is the range version of the fact that a weak homotopy
+equivalence induces isomorphisms on homology
+({name}`ContinuousMap.IsWeakHomotopyEquivalence.isIso_singularHomologyMap` and
+{name}`ContinuousMap.IsWeakHomotopyEquivalence.isIso_twistedHomologyMap`), which is the case of maps
+that are $`n`-connected for every $`n`. No CW structure on $`X` or $`Y` is needed.
 
-The proof factors `f` through its mapping cylinder `M_f` as
+The proof factors $`f` through its mapping cylinder $`M_f` as
 
-  `X ≃ₜ (bottom face of M_f) ↪ M_f → Y`.
+  $`X \xrightarrow{\ \approx\ } (\text{bottom face of } M_f) \hookrightarrow M_f \to Y` (the first
+  map a homeomorphism).
 
-The first map is a homeomorphism and the last a homotopy equivalence, so both induce isomorphisms
-on homology. For the middle one, the relative homotopy groups `π_{k+1}(M_f, X)` vanish for
-`k < n` (`ContinuousMap.IsNConnected.subsingleton_relHomotopyGroup_mappingCylinder`), so the
-singular cubes of `M_f` deform into the bottom face below dimension `n + 1` and the relative
-homology `H_m(M_f, X; R)` vanishes for `m ≤ n`
-(`ContinuousMap.IsNConnected.isZero_singularHomology_mappingCylinder`). The long exact sequence of
-the pair gives the stated range.
+The first map is a homeomorphism and the last a homotopy equivalence, so both induce isomorphisms on
+homology. For the middle one, the relative homotopy groups $`\pi_{k+1}(M_f, X)` vanish for $`k < n`
+({name}`ContinuousMap.IsNConnected.subsingleton_relHomotopyGroup_mappingCylinder`), so the singular
+cubes of $`M_f` deform into the bottom face below dimension $`n + 1` and the relative homology
+$`H_m(M_f, X; R)` vanishes for $`m \le n`
+({forward}`ContinuousMap.IsNConnected.isZero_singularHomology_mappingCylinder`). The long exact
+sequence of the pair gives the stated range.
 
 With local coefficients the deformation is used directly on chains. Below its dimension bound it
-retracts the cubes of `M_f` onto cubes of the bottom face, transporting coefficients along the track
-of the origin, and the swept cubes give the chain homotopy from the identity to this retraction
-followed by the inclusion (`TauCeti.SubspaceCubeDeformation.twistedRetractChain`). In degrees where
-both are defined this makes the inclusion of the bottom face surjective on homology, and injective
-one degree lower (`TauCeti.epi_twistedHomologyMap_subtypeVal_of_relHomotopyGroup`,
-`TauCeti.isIso_twistedHomologyMap_subtypeVal_of_relHomotopyGroup_of_add_one_lt`). By the long exact
-sequence of the pair, the relative homology `H_m(M_f, X; L)` then vanishes for `m ≤ n`
-(`ContinuousMap.IsNConnected.isZero_twistedHomology_mappingCylinder`), which is the input of the
-cohomological statement with local coefficients.
+retracts the cubes of $`M_f` onto cubes of the bottom face, transporting coefficients along the
+track of the origin, and the swept cubes give the chain homotopy from the identity to this
+retraction followed by the inclusion ({name}`TauCeti.SubspaceCubeDeformation.twistedRetractChain`).
+In degrees where both are defined this makes the inclusion of the bottom face surjective on
+homology, and injective one degree lower
+({name}`TauCeti.epi_twistedHomologyMap_subtypeVal_of_relHomotopyGroup`,
+{name}`TauCeti.isIso_twistedHomologyMap_subtypeVal_of_relHomotopyGroup_of_add_one_lt`). By the long
+exact sequence of the pair, the relative homology $`H_m(M_f, X; L)` then vanishes for $`m \le n`
+({forward}`ContinuousMap.IsNConnected.isZero_twistedHomology_mappingCylinder`), which is the input
+of the cohomological statement with local coefficients.
 
-For a map of pairs `(X, A) → (Y, B)` which is `n`-connected on the ambient spaces and
-`(n - 1)`-connected on the subspaces, the five lemma in the long exact sequences of the two pairs
-gives isomorphisms `H_m(X, A; R) ≅ H_m(Y, B; R)` for `m < n` and a surjection for `m = n`
-(`TopPair.isIso_singularHomologyMap_of_isNConnected`,
-`TopPair.epi_singularHomologyMap_of_isNConnected`).
+For a map of pairs $`(X, A) \to (Y, B)` which is $`n`-connected on the ambient spaces and
+$`(n - 1)`-connected on the subspaces, the five lemma in the long exact sequences of the two pairs
+gives isomorphisms $`H_m(X, A; R) \cong H_m(Y, B; R)` for $`m < n` and a surjection for $`m = n`
+({forward}`TopPair.isIso_singularHomologyMap_of_isNConnected`,
+{forward}`TopPair.epi_singularHomologyMap_of_isNConnected`).
 
-For the inclusion of the `n`-skeleton of a relative CW complex, which is `n`-connected
-(`TauCeti.isNConnected_inclusion_skeletonLT`), this gives surjectivity on homology in degree `n`.
-The isomorphisms below degree `n` are the classical statement that the skeleton carries the
+For the inclusion of the $`n`-skeleton of a relative CW complex, which is $`n`-connected
+({name}`TauCeti.isNConnected_inclusion_skeletonLT`), this gives surjectivity on homology in degree
+$`n`. The isomorphisms below degree $`n` are the classical statement that the skeleton carries the
 homology of the complex (Hatcher, Lemma 2.34(c)), already available as
-`TauCeti.isIso_homologyMap_skeletonBasePairToComplex_fst`.
+{name (scope := "TauCeti.AlgebraicTopology.Cellular.Comparison")}`TauCeti.isIso_homologyMap_skeletonBasePairToComplex_fst`.
 
-For a map of pairs `f : (X, A) ⟶ (Y, B)` which is `n`-connected on the ambient spaces and
-`k`-connected on the subspaces, the five lemma in the long exact sequences of the two pairs gives
-the relative statement with local coefficients: `H_m(X, A; f⁎L) → H_m(Y, B; L)` is an isomorphism
-for `m < n` with `m ≤ k`, and a surjection for `m ≤ n` with `m ≤ k + 1`. In particular, if the
-inclusion of the subspace of a pair `(X, A)` is `n`-connected, the long exact sequence of the pair
-makes its relative homology with local coefficients vanish up to degree `n`.
+For a map of pairs $`f : (X, A) \longrightarrow (Y, B)` which is $`n`-connected on the ambient
+spaces and $`k`-connected on the subspaces, the five lemma in the long exact sequences of the two
+pairs gives the relative statement with local coefficients: $`H_m(X, A; f^*L) \to H_m(Y, B; L)` is
+an isomorphism for $`m < n` with $`m \le k`, and a surjection for $`m \le n` with $`m \le k + 1`. In
+particular, if the inclusion of the subspace of a pair $`(X, A)` is $`n`-connected, the long exact
+sequence of the pair makes its relative homology with local coefficients vanish up to degree $`n`.
 
 ## Main results
 
-* `ContinuousMap.IsNConnected.isZero_singularHomology_mappingCylinder`: the relative homology of
-  the mapping cylinder of an `n`-connected map, relative to its bottom face, vanishes up to
-  degree `n`.
-* `ContinuousMap.IsNConnected.isIso_singularHomologyMap`: an `n`-connected map induces
-  isomorphisms on singular homology below degree `n`.
-* `ContinuousMap.IsNConnected.epi_singularHomologyMap`: an `n`-connected map induces surjections
-  on singular homology up to degree `n`.
-* `ContinuousMap.IsNConnected.isIso_twistedHomologyMap`,
-  `ContinuousMap.IsNConnected.epi_twistedHomologyMap`: an `n`-connected map induces isomorphisms
-  on homology with local coefficients below degree `n`, and surjections up to degree `n`.
-* `ContinuousMap.IsNConnected.isZero_twistedHomology_mappingCylinder`: the same vanishing of the
-  relative homology of the mapping cylinder, with local coefficients.
-* `TopPair.isIso_singularHomologyMap_of_isNConnected`,
-  `TopPair.epi_singularHomologyMap_of_isNConnected`: a map of pairs which is `n`-connected on the
-  ambient spaces and `(n - 1)`-connected on the subspaces induces isomorphisms on relative singular
-  homology below degree `n`, and surjections up to degree `n`.
-* `TopPair.isIso_twistedHomologyMap_of_isNConnected`,
-  `TopPair.epi_twistedHomologyMap_of_isNConnected`: the same for relative homology with local
-  coefficients of a map of pairs which is connected on the ambient spaces and on the subspaces.
-* `TopPair.isZero_twistedHomology_of_isNConnected`: the relative homology with local coefficients
-  of a pair whose inclusion is `n`-connected vanishes up to degree `n`.
-* `TauCeti.epi_singularHomologyMap_inclusion_skeletonLT`: the inclusion of the `n`-skeleton of a
-  relative CW complex induces surjections on singular homology up to degree `n`.
+* {forward}`ContinuousMap.IsNConnected.isZero_singularHomology_mappingCylinder`: the relative
+  homology of the mapping cylinder of an $`n`-connected map, relative to its bottom face, vanishes
+  up to degree $`n`.
+* {forward}`ContinuousMap.IsNConnected.isIso_singularHomologyMap`: an $`n`-connected map induces
+  isomorphisms on singular homology below degree $`n`.
+* {forward}`ContinuousMap.IsNConnected.epi_singularHomologyMap`: an $`n`-connected map induces
+  surjections on singular homology up to degree $`n`.
+* {forward}`ContinuousMap.IsNConnected.isIso_twistedHomologyMap`,
+  {forward}`ContinuousMap.IsNConnected.epi_twistedHomologyMap`: an $`n`-connected map induces
+  isomorphisms on homology with local coefficients below degree $`n`, and surjections up to degree
+  $`n`.
+* {forward}`ContinuousMap.IsNConnected.isZero_twistedHomology_mappingCylinder`: the same vanishing
+  of the relative homology of the mapping cylinder, with local coefficients.
+* {forward}`TopPair.isIso_singularHomologyMap_of_isNConnected`,
+  {forward}`TopPair.epi_singularHomologyMap_of_isNConnected`: a map of pairs which is $`n`-connected
+  on the ambient spaces and $`(n - 1)`-connected on the subspaces induces isomorphisms on relative
+  singular homology below degree $`n`, and surjections up to degree $`n`.
+* {forward}`TopPair.isIso_twistedHomologyMap_of_isNConnected`,
+  {forward}`TopPair.epi_twistedHomologyMap_of_isNConnected`: the same for relative homology with
+  local coefficients of a map of pairs which is connected on the ambient spaces and on the
+  subspaces.
+* {forward}`TopPair.isZero_twistedHomology_of_isNConnected`: the relative homology with local
+  coefficients of a pair whose inclusion is $`n`-connected vanishes up to degree $`n`.
+* {forward}`TauCeti.epi_singularHomologyMap_inclusion_skeletonLT`: the inclusion of the
+  $`n`-skeleton of a relative CW complex induces surjections on singular homology up to degree $`n`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.2, Lemma 2.34, Section 3.H (homology with local coefficients), and Section 4.1,
   Proposition 4.21 and its proof.
-* T. tom Dieck, *Algebraic Topology*, EMS Textbooks in Mathematics, 2008, Section 9.5.
+* T. tom Dieck, _Algebraic Topology_, EMS Textbooks in Mathematics, 2008, Section 9.5.
 -/
 
 public section
@@ -115,8 +122,8 @@ namespace ContinuousMap.IsNConnected
 variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y] {f : C(X, Y)} {n : ℕ}
   (R : Type u) [Ring R]
 
-/-- The relative homotopy groups `π_(k+1)(M_f, X)` of the mapping cylinder of an `n`-connected
-map vanish for `k < n`, in the form taken by the compression lemmas. -/
+/-- The relative homotopy groups $`\pi_{k+1}(M_f, X)` of the mapping cylinder of an
+{lean}`n`-connected map vanish for $`k < n`, in the form taken by the compression lemmas. -/
 private theorem subsingleton_relHomotopyGroup_mappingCylinder_fin (hf : f.IsNConnected n)
     (k : ℕ) (hk : k + 1 < n + 1) (b : Set.range (MappingCylinder.incl f)) :
     Subsingleton (RelHomotopyGroup (Fin k)
@@ -124,9 +131,10 @@ private theorem subsingleton_relHomotopyGroup_mappingCylinder_fin (hf : f.IsNCon
         (Set.range (MappingCylinder.incl f)), b⟩) :=
   hf.subsingleton_relHomotopyGroup_mappingCylinder (Fin k) (by rw [Nat.card_fin]; lia) b
 
-/-- **The mapping cylinder of an `n`-connected map is homologically `n`-connected relative to its
-bottom face**: if `f : X → Y` is `n`-connected, then `H_m(M_f, X; R) = 0` for every `m ≤ n`, where
-`X` is identified with the bottom face of the mapping cylinder `M_f`. -/
+/-- *The mapping cylinder of an {lean}`n`-connected map is homologically {lean}`n`-connected
+relative to its bottom face*: if $`f : X \to Y` is {lean}`n`-connected, then $`H_m(M_f, X; R) = 0`
+for every $`m \le n`, where {lean}`X` is identified with the bottom face of the mapping cylinder
+$`M_f`. -/
 theorem isZero_singularHomology_mappingCylinder (hf : f.IsNConnected n) {m : ℕ} (hm : m ≤ n) :
     IsZero ((TopPair.ofSubset (X := TopCat.of (MappingCylinder f))
       (Set.range (MappingCylinder.incl f))).singularHomology (ModuleCat.of R R) m) :=
@@ -135,9 +143,10 @@ theorem isZero_singularHomology_mappingCylinder (hf : f.IsNConnected n) {m : ℕ
     (MappingCylinder.exists_mem_range_incl_joined hf.exists_joined)
     hf.subsingleton_relHomotopyGroup_mappingCylinder_fin (ModuleCat.of R R) (by lia)
 
-/-- The map induced on singular homology by `f` is the map induced by the inclusion of the bottom
-face of the mapping cylinder, up to the isomorphisms induced by the homeomorphism of `X` with the
-bottom face and by the projection of the mapping cylinder, which is a homotopy equivalence. -/
+/-- The map induced on singular homology by {lean}`f` is the map induced by the inclusion of the
+bottom face of the mapping cylinder, up to the isomorphisms induced by the homeomorphism of
+{lean}`X` with the bottom face and by the projection of the mapping cylinder, which is a homotopy
+equivalence. -/
 private theorem singularHomologyMap_eq (m : ℕ) :
     ((singularHomologyFunctor (ModuleCat.{u} R) m).obj (ModuleCat.of R R)).map (TopCat.ofHom f) =
       ((singularHomologyFunctor (ModuleCat.{u} R) m).obj (ModuleCat.of R R)).map
@@ -162,9 +171,9 @@ private theorem isIso_singularHomologyMap_inclHomeomorph_proj (m : ℕ) :
       (MappingCylinder.homotopyEquiv f).isWeakHomotopyEquivalence).isIso_singularHomologyMap
         (ModuleCat.of R R) m⟩
 
-/-- **An `n`-connected map induces isomorphisms on singular homology below degree `n`**: if
-`f : X → Y` is `n`-connected, then `f_* : H_m(X; R) → H_m(Y; R)` is an isomorphism for every
-`m < n` and every coefficient ring `R`. -/
+/-- *An {lean}`n`-connected map induces isomorphisms on singular homology below degree {lean}`n`*:
+if $`f : X \to Y` is {lean}`n`-connected, then $`f_* : H_m(X; R) \to H_m(Y; R)` is an isomorphism
+for every $`m < n` and every coefficient ring {lean}`R`. -/
 theorem isIso_singularHomologyMap (hf : f.IsNConnected n) {m : ℕ} (hm : m < n) :
     IsIso (((singularHomologyFunctor (ModuleCat.{u} R) m).obj (ModuleCat.of R R)).map
       (TopCat.ofHom f)) := by
@@ -176,9 +185,9 @@ theorem isIso_singularHomologyMap (hf : f.IsNConnected n) {m : ℕ} (hm : m < n)
   rw [singularHomologyMap_eq]
   infer_instance
 
-/-- **An `n`-connected map induces surjections on singular homology up to degree `n`**: if
-`f : X → Y` is `n`-connected, then `f_* : H_m(X; R) → H_m(Y; R)` is an epimorphism for every
-`m ≤ n` and every coefficient ring `R`. -/
+/-- *An {lean}`n`-connected map induces surjections on singular homology up to degree {lean}`n`*: if
+$`f : X \to Y` is {lean}`n`-connected, then $`f_* : H_m(X; R) \to H_m(Y; R)` is an epimorphism for
+every $`m \le n` and every coefficient ring {lean}`R`. -/
 theorem epi_singularHomologyMap (hf : f.IsNConnected n) {m : ℕ} (hm : m ≤ n) :
     Epi (((singularHomologyFunctor (ModuleCat.{u} R) m).obj (ModuleCat.of R R)).map
       (TopCat.ofHom f)) := by
@@ -199,9 +208,10 @@ open Topology Topology.RelCWComplex
 variable {X : Type u} [TopologicalSpace X] [T2Space X] {C D : Set X} [RelCWComplex C D] {n : ℕ}
   {A : Set X} (R : Type u) [Ring R]
 
-/-- **The inclusion of the `n`-skeleton is surjective on homology up to degree `n`.** If `A` is the
-`n`-skeleton `skeletonLT C (n + 1)` of a relative CW complex `C`, then the inclusion `A ↪ C`
-induces an epimorphism `H_m(A; R) → H_m(C; R)` for every `m ≤ n`. -/
+/-- *The inclusion of the {lean}`n`-skeleton is surjective on homology up to degree {lean}`n`.* If
+{lean}`A` is the {lean}`n`-skeleton {lean}`skeletonLT C (n + 1)` of a relative CW complex {lean}`C`,
+then the inclusion $`A \hookrightarrow C` induces an epimorphism $`H_m(A; R) \to H_m(C; R)` for
+every $`m \le n`. -/
 theorem epi_singularHomologyMap_inclusion_skeletonLT (hA : (skeletonLT C (n + 1) : Set X) = A)
     (hAC : A ⊆ C) {m : ℕ} (hm : m ≤ n) :
     Epi (((singularHomologyFunctor (ModuleCat.{u} R) m).obj (ModuleCat.of R R)).map
@@ -219,10 +229,10 @@ open LocalCoefficientSystem
 variable {X Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {f : C(X, Y)} {n : ℕ}
   {R : Type u} [Ring R]
 
-/-- A property of morphisms of modules that respects isomorphisms holds for the map induced by `f`
-on homology with local coefficients as soon as it holds for the map induced by the inclusion of
-the bottom face of the mapping cylinder: the homeomorphism of `X` with the bottom face and the
-projection of the mapping cylinder are homotopy equivalences. -/
+/-- A property of morphisms of modules that respects isomorphisms holds for the map induced by
+{lean}`f` on homology with local coefficients as soon as it holds for the map induced by the
+inclusion of the bottom face of the mapping cylinder: the homeomorphism of {lean}`X` with the bottom
+face and the projection of the mapping cylinder are homotopy equivalences. -/
 private theorem twistedHomologyMap_mem (P : MorphismProperty (ModuleCat.{v} R)) [P.RespectsIso]
     (L : LocalCoefficientSystem.{u, v, v} R (TopCat.of Y)) (m : ℕ)
     (hi : P (twistedHomologyMap
@@ -250,10 +260,10 @@ private theorem twistedHomologyMap_mem (P : MorphismProperty (ModuleCat.{v} R)) 
     P.cancel_left_of_respectsIso, P.cancel_right_of_respectsIso]
   exact hi
 
-/-- **The mapping cylinder of an `n`-connected map is `n`-connected relative to its bottom face for
-homology with local coefficients**: if `f : X → Y` is `n`-connected, then for every local
-coefficient system `L` on the mapping cylinder `M_f`, `H_m(M_f, X; L) = 0` for every `m ≤ n`, where
-`X` is identified with the bottom face of `M_f`. -/
+/-- *The mapping cylinder of an {lean}`n`-connected map is {lean}`n`-connected relative to its
+bottom face for homology with local coefficients*: if $`f : X \to Y` is {lean}`n`-connected, then
+for every local coefficient system {lean}`L` on the mapping cylinder $`M_f`, $`H_m(M_f, X; L) = 0`
+for every $`m \le n`, where {lean}`X` is identified with the bottom face of $`M_f`. -/
 theorem isZero_twistedHomology_mappingCylinder (hf : f.IsNConnected n)
     (L : LocalCoefficientSystem.{u, v, v} R (TopCat.of (MappingCylinder f))) {m : ℕ}
     (hm : m ≤ n) :
@@ -263,9 +273,11 @@ theorem isZero_twistedHomology_mappingCylinder (hf : f.IsNConnected n)
     (MappingCylinder.exists_mem_range_incl_joined hf.exists_joined)
     hf.subsingleton_relHomotopyGroup_mappingCylinder_fin L (by lia)
 
-/-- **An `n`-connected map induces isomorphisms on homology with local coefficients below degree
-`n`**: if `f : X → Y` is `n`-connected, then for every local coefficient system `L` on `Y` the map
-`f_* : H_m(X; f⁎L) → H_m(Y; L)` is an isomorphism for every `m < n`. -/
+/-- *An {lean}`n`-connected map induces isomorphisms on homology with local coefficients below
+degree {lean}`n`*: if $`f : X \to Y` is {lean}`n`-connected, then for every local coefficient system
+{lean}`L` on {lean}`Y` the map $`f_* : H_m(X; f^*L) \to H_m(Y; L)` is an isomorphism for every
+$`m < n`.
+-/
 theorem isIso_twistedHomologyMap (hf : f.IsNConnected n)
     (L : LocalCoefficientSystem.{u, v, v} R (TopCat.of Y)) {m : ℕ} (hm : m < n) :
     IsIso (twistedHomologyMap (TopCat.ofHom f) L m) :=
@@ -274,9 +286,10 @@ theorem isIso_twistedHomologyMap (hf : f.IsNConnected n)
       (MappingCylinder.exists_mem_range_incl_joined hf.exists_joined)
       hf.subsingleton_relHomotopyGroup_mappingCylinder_fin _ (by lia))
 
-/-- **An `n`-connected map induces surjections on homology with local coefficients up to degree
-`n`**: if `f : X → Y` is `n`-connected, then for every local coefficient system `L` on `Y` the map
-`f_* : H_m(X; f⁎L) → H_m(Y; L)` is an epimorphism for every `m ≤ n`. -/
+/-- *An {lean}`n`-connected map induces surjections on homology with local coefficients up to degree
+{lean}`n`*: if $`f : X \to Y` is {lean}`n`-connected, then for every local coefficient system
+{lean}`L` on {lean}`Y` the map $`f_* : H_m(X; f^*L) \to H_m(Y; L)` is an epimorphism for every
+$`m \le n`. -/
 theorem epi_twistedHomologyMap (hf : f.IsNConnected n)
     (L : LocalCoefficientSystem.{u, v, v} R (TopCat.of Y)) {m : ℕ} (hm : m ≤ n) :
     Epi (twistedHomologyMap (TopCat.ofHom f) L m) :=
@@ -293,9 +306,9 @@ namespace TopPair
 
 variable {P P' : TopPair.{u}} (f : P ⟶ P') {n : ℕ} (R : Type u) [Ring R]
 
-/-- **A map of pairs which is `n`-connected on the ambient spaces and `(n - 1)`-connected on the
-subspaces induces isomorphisms on relative singular homology below degree `n`**: the map
-`H_m(X, A; R) → H_m(Y, B; R)` is an isomorphism for every `m < n`, by the five lemma in the long
+/-- *A map of pairs which is {lean}`n`-connected on the ambient spaces and $`(n - 1)`-connected on
+the subspaces induces isomorphisms on relative singular homology below degree {lean}`n`*: the map
+$`H_m(X, A; R) \to H_m(Y, B; R)` is an isomorphism for every $`m < n`, by the five lemma in the long
 exact sequences of the two pairs. -/
 theorem isIso_singularHomologyMap_of_isNConnected (hfst : (Hom.fst f).hom.IsNConnected n)
     (hsnd : (Hom.snd f).hom.IsNConnected (n - 1)) {m : ℕ} (hm : m < n) :
@@ -321,9 +334,9 @@ theorem isIso_singularHomologyMap_of_isNConnected (hfst : (Hom.fst f).hom.IsNCon
       exact @IsIso.mono_of_iso _ _ _ _ _ (hfst.isIso_singularHomologyMap R (by simp at hj; lia)))
   rwa [SSetPair.chainComplexShortComplexMap_τ₃] at h
 
-/-- **A map of pairs which is `n`-connected on the ambient spaces and `(n - 1)`-connected on the
-subspaces induces surjections on relative singular homology up to degree `n`**: the map
-`H_m(X, A; R) → H_m(Y, B; R)` is an epimorphism for every `m ≤ n`. -/
+/-- *A map of pairs which is {lean}`n`-connected on the ambient spaces and $`(n - 1)`-connected on
+the subspaces induces surjections on relative singular homology up to degree {lean}`n`*: the map
+$`H_m(X, A; R) \to H_m(Y, B; R)` is an epimorphism for every $`m \le n`. -/
 theorem epi_singularHomologyMap_of_isNConnected (hfst : (Hom.fst f).hom.IsNConnected n)
     (hsnd : (Hom.snd f).hom.IsNConnected (n - 1)) {m : ℕ} (hm : m ≤ n) :
     Epi (TopPair.singularHomologyMap f (ModuleCat.of R R) m) := by
@@ -354,11 +367,12 @@ open LocalCoefficientSystem
 variable {R : Type u} [Ring R] {P Q : TopPair.{v}} (f : P ⟶ Q)
   (L : LocalCoefficientSystem.{u, v, v} R Q.fst) {n k m : ℕ}
 
-/-- **A map of pairs which is connected on the ambient spaces and on the subspaces induces
-isomorphisms on relative homology with local coefficients in low degrees**: if
-`f : (X, A) ⟶ (Y, B)` is `n`-connected on the ambient spaces and `k`-connected on the
-subspaces, then for every local coefficient system `L` on `Y` the map
-`f_* : H_m(X, A; f⁎L) → H_m(Y, B; L)` is an isomorphism for every `m < n` with `m ≤ k`. -/
+/-- *A map of pairs which is connected on the ambient spaces and on the subspaces induces
+isomorphisms on relative homology with local coefficients in low degrees*: if
+$`f : (X, A) \longrightarrow (Y, B)` is {lean}`n`-connected on the ambient spaces and
+{lean}`k`-connected on the subspaces, then for every local coefficient system {lean}`L` on $`Y` the
+map $`f_* : H_m(X, A; f^*L) \to H_m(Y, B; L)` is an isomorphism for every $`m < n` with $`m \le k`.
+-/
 theorem isIso_twistedHomologyMap_of_isNConnected (hfst : (Hom.fst f).hom.IsNConnected n)
     (hsnd : (Hom.snd f).hom.IsNConnected k) (hmn : m < n) (hmk : m ≤ k) :
     IsIso (TopPair.twistedHomologyMap f L m) := by
@@ -377,11 +391,12 @@ theorem isIso_twistedHomologyMap_of_isNConnected (hfst : (Hom.fst f).hom.IsNConn
         (have := hfst.isIso_twistedHomologyMap L (m := j) (by lia); inferInstance))
   rwa [twistedChainComplexShortComplexMap_τ₃] at this
 
-/-- **A map of pairs which is connected on the ambient spaces and on the subspaces induces
-surjections on relative homology with local coefficients in low degrees**: if
-`f : (X, A) ⟶ (Y, B)` is `n`-connected on the ambient spaces and `k`-connected on the
-subspaces, then for every local coefficient system `L` on `Y` the map
-`f_* : H_m(X, A; f⁎L) → H_m(Y, B; L)` is an epimorphism for every `m ≤ n` with `m ≤ k + 1`. -/
+/-- *A map of pairs which is connected on the ambient spaces and on the subspaces induces
+surjections on relative homology with local coefficients in low degrees*: if
+$`f : (X, A) \longrightarrow (Y, B)` is {lean}`n`-connected on the ambient spaces and
+{lean}`k`-connected on the subspaces, then for every local coefficient system {lean}`L` on $`Y` the
+map $`f_* : H_m(X, A; f^*L) \to H_m(Y, B; L)` is an epimorphism for every $`m \le n` with
+$`m \le k + 1`. -/
 theorem epi_twistedHomologyMap_of_isNConnected (hfst : (Hom.fst f).hom.IsNConnected n)
     (hsnd : (Hom.snd f).hom.IsNConnected k) (hmn : m ≤ n) (hmk : m ≤ k + 1) :
     Epi (TopPair.twistedHomologyMap f L m) := by
@@ -408,11 +423,11 @@ open LocalCoefficientSystem
 
 variable {R : Type u} [Ring R] {P : TopPair.{v}} {n : ℕ}
 
-/-- **A pair whose inclusion is `n`-connected has no relative homology with local coefficients up to
-degree `n`.** If the inclusion `A → X` of the subspace of a pair `(X, A)` is `n`-connected, then
-`H_m(X, A; L) = 0` for every local coefficient system `L` on `X` and every `m ≤ n`: in the long
-exact sequence of the pair, `H_m(A; L|_A) → H_m(X; L)` is surjective and
-`H_{m-1}(A; L|_A) → H_{m-1}(X; L)` is injective. -/
+/-- *A pair whose inclusion is {lean}`n`-connected has no relative homology with local coefficients
+up to degree {lean}`n`.* If the inclusion $`A \to X` of the subspace of a pair $`(X, A)` is
+{lean}`n`-connected, then $`H_m(X, A; L) = 0` for every local coefficient system {lean}`L` on $`X`
+and every $`m \le n`: in the long exact sequence of the pair, $`H_m(A; L|_A) \to H_m(X; L)` is
+surjective and $`H_{m-1}(A; L|_A) \to H_{m-1}(X; L)` is injective. -/
 theorem isZero_twistedHomology_of_isNConnected (hP : P.map.hom.IsNConnected n)
     (L : LocalCoefficientSystem.{u, v, v} R P.fst) {m : ℕ} (hm : m ≤ n) :
     IsZero (P.twistedHomology L m) := by

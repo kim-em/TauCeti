@@ -10,54 +10,62 @@ public import TauCeti.Topology.MappingTorus.LocalProduct
 import Mathlib.Algebra.Order.Round
 import Mathlib.Analysis.Normed.Group.AddCircle
 import Mathlib.Topology.Algebra.Order.Floor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative homology of a mapping torus modulo a fibre
 
-Let `T` be the mapping torus of a homeomorphism `φ : F ≃ₜ F`, and regard `F` as the fibre of `T`
-over `0` in the circle (`TauCeti.MappingTorus.fiber`).  The cylinder `F × I` maps onto `T` by
-`(x, t) ↦ [φ x, t]`; this is the monodromy homotopy `TauCeti.MappingTorus.monodromyHomotopy` read
-as a map out of the cylinder.  It sends the ends `F × ∂I` into the fibre, so it is a map of pairs
-`(F × I, F × ∂I) ⟶ (T, F)` (`TauCeti.MappingTorus.cylinderPairMap`).  On the bottom end it is the
-fibre inclusion after `φ`, and on the top end it is the fibre inclusion.
+Let $`T` be the mapping torus of a homeomorphism $`\varphi : F \simeq_t F`, and regard $`F` as the
+fibre of $`T` over $`0` in the circle ({name}`TauCeti.MappingTorus.fiber`). The cylinder
+$`F \times I` maps onto $`T` by $`(x, t) \mapsto [\varphi x, t]`; this is the monodromy homotopy
+{name}`TauCeti.MappingTorus.monodromyHomotopy` read as a map out of the cylinder. It sends the ends
+$`F \times \partial I` into the fibre, so it is a map of pairs
+$`(F \times I, F \times \partial I) \longrightarrow (T, F)`
+({forward}`TauCeti.MappingTorus.cylinderPairMap`). On the bottom end it is the fibre inclusion after
+$`\varphi`, and on the top end it is the fibre inclusion.
 
 This map induces isomorphisms on relative singular homology in every degree
-(`TauCeti.MappingTorus.isIso_singularHomologyMap_cylinderPairMap`), with coefficients in an object
-of an abelian category with coproducts.  Combined with the homology of the cylinder modulo its
-ends, this gives `Hₙ₊₁(T, F) ≅ Hₙ(F)` (`TauCeti.MappingTorus.singularHomologyFiberPairIso`) and
-`H₀(T, F) = 0`.  Under this isomorphism the connecting morphism `Hₙ₊₁(T, F) ⟶ Hₙ(F)` of the pair
-is `id - φ_*` followed by the map induced by the fibre inclusion
-(`TauCeti.MappingTorus.singularHomologyδ_fiberPair`).  This is the form in which the endomorphism
-`id - φ_*` of the Wang sequence of the mapping torus enters the long exact sequence of the pair
-`(T, F)`.
+({forward}`TauCeti.MappingTorus.isIso_singularHomologyMap_cylinderPairMap`), with coefficients in an
+object of an abelian category with coproducts. Combined with the homology of the cylinder modulo its
+ends, this gives $`H_{n+1}(T, F) \cong H_n(F)`
+({forward}`TauCeti.MappingTorus.singularHomologyFiberPairIso`) and $`H_0(T, F) = 0`. Under this
+isomorphism the connecting morphism $`H_{n+1}(T, F) \longrightarrow H_n(F)` of the pair is
+$`\operatorname{id} - \varphi_*` followed by the map induced by the fibre inclusion
+({forward}`TauCeti.MappingTorus.singularHomologyδ_fiberPair`). This is the form in which the
+endomorphism $`\operatorname{id} - \varphi_*` of the Wang sequence of the mapping torus enters the
+long exact sequence of the pair $`(T, F)`.
 
 The proof is the argument showing that the quotient map of a good pair induces isomorphisms on
-relative homology.  Both pairs are first thickened.  In `T`, the heights within `1/3` of an
-integer form an open neighbourhood of the fibre; in the cylinder, the heights within `1/3` of `0`
-or `1` form an open neighbourhood of the ends.  Collapsing these heights onto the nearest integer is
-a deformation of each space, so thickening does not change relative homology
-(`TopPair.isIso_singularHomologyMap_ofSubsetMap_id_of_homotopy`).  The open cylinder `F × (0, 1)`
-embeds openly in `T`, with image the complement of the fibre
-(`TauCeti.MappingTorus.isOpenEmbedding_mk_Ioo` and `TauCeti.MappingTorus.range_mk_Ioo`).  So
-excision identifies both thickened pairs with the same pair on the open cylinder
-(`TopPair.isIso_singularHomologyMap_excisionMap` and
-`TopPair.isIso_singularHomologyMap_of_open_cover`).
+relative homology. Both pairs are first thickened. In $`T`, the heights within $`1/3` of an integer
+form an open neighbourhood of the fibre; in the cylinder, the heights within $`1/3` of $`0` or $`1`
+form an open neighbourhood of the ends. Collapsing these heights onto the nearest integer is a
+deformation of each space, so thickening does not change relative homology
+({name}`TopPair.isIso_singularHomologyMap_ofSubsetMap_id_of_homotopy`). The open cylinder
+$`F \times (0, 1)` embeds openly in $`T`, with image the complement of the fibre
+({name}`TauCeti.MappingTorus.isOpenEmbedding_mk_Ioo` and {name}`TauCeti.MappingTorus.range_mk_Ioo`).
+So excision identifies both thickened pairs with the same pair on the open cylinder
+({name}`TopPair.isIso_singularHomologyMap_excisionMap` and
+{name}`TopPair.isIso_singularHomologyMap_of_open_cover`).
 
 ## Main declarations
 
-* `TauCeti.MappingTorus.fiberPair φ`: the pair `(T, F)`.
-* `TauCeti.MappingTorus.fiberPairIncl φ`: the fibre inclusion `F ⟶ fiber φ`, an isomorphism
-  (`TauCeti.MappingTorus.isIso_fiberPairIncl`).
-* `TauCeti.MappingTorus.cylinderPairMap φ`: the map of pairs `(F × I, F × ∂I) ⟶ (T, F)`.
-* `TauCeti.MappingTorus.isIso_singularHomologyMap_cylinderPairMap`: it induces isomorphisms on
-  relative singular homology.
-* `TauCeti.MappingTorus.singularHomologyFiberPairIso`: `Hₙ₊₁(T, F) ≅ Hₙ(F)`.
-* `TauCeti.MappingTorus.singularHomologyδ_fiberPair`: the connecting morphism of `(T, F)` is
-  `id - φ_*` followed by the fibre inclusion.
+* {forward_lean (ns := TauCeti.MappingTorus)}`fiberPair φ`: the pair $`(T, F)`.
+* {forward_lean (ns := TauCeti.MappingTorus)}`fiberPairIncl φ`: the fibre inclusion
+  $`F \longrightarrow \operatorname{fiber}(\varphi)`, an isomorphism
+  ({forward}`TauCeti.MappingTorus.isIso_fiberPairIncl`).
+* {forward_lean (ns := TauCeti.MappingTorus)}`cylinderPairMap φ`: the map of pairs
+  $`(F \times I, F \times \partial I) \longrightarrow (T, F)`.
+* {forward}`TauCeti.MappingTorus.isIso_singularHomologyMap_cylinderPairMap`: it induces isomorphisms
+  on relative singular homology.
+* {forward}`TauCeti.MappingTorus.singularHomologyFiberPairIso`: $`H_{n+1}(T, F) \cong H_n(F)`.
+* {forward}`TauCeti.MappingTorus.singularHomologyδ_fiberPair`: the connecting morphism of $`(T, F)`
+  is $`\operatorname{id} - \varphi_*` followed by the fibre inclusion.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.1, Proposition 2.22 and its proof (good pairs), and
+* A. Hatcher, _Algebraic Topology_, Section 2.1, Proposition 2.22 and its proof (good pairs), and
   Section 2.2 (the homology of a mapping torus).
 -/
 
@@ -73,10 +81,11 @@ namespace TauCeti.MappingTorus
 
 variable {F : Type w} [TopologicalSpace F] (φ : F ≃ₜ F)
 
-/-- The pair `(T, F)` formed by the mapping torus `T` of `φ` and its fibre over `0`. -/
+/-- The pair $`(T, F)` formed by the mapping torus $`T` of {lean}`φ` and its fibre over $`0`. -/
 abbrev fiberPair : TopPair.{w} := TopPair.ofSubset (X := TopCat.of (MappingTorus φ)) (fiber φ)
 
-/-- The fibre inclusion `MappingTorus.incl`, as a map into the subspace of `fiberPair φ`. -/
+/-- The fibre inclusion {name}`MappingTorus.incl`, as a map into the subspace of
+{lean}`fiberPair φ`. -/
 def fiberPairIncl : TopCat.of F ⟶ (fiberPair φ).snd :=
   TopCat.ofHom ⟨fun x ↦ ⟨incl φ x, incl_mem_fiber φ x⟩, (incl φ).continuous.subtype_mk _⟩
 
@@ -90,7 +99,8 @@ lemma fiberPairIncl_comp_map :
       TopCat.ofHom (incl φ) :=
   TopCat.ext fun x ↦ fiberPairIncl_apply φ x
 
-/-- The fibre inclusion is an isomorphism onto the fibre: it is `MappingTorus.fiberHomeomorph`. -/
+/-- The fibre inclusion is an isomorphism onto the fibre: it is
+{name}`MappingTorus.fiberHomeomorph`. -/
 instance isIso_fiberPairIncl : IsIso (fiberPairIncl φ) := by
   have h : fiberPairIncl φ =
       (TopCat.isoOfHomeo (X := TopCat.of F) (Y := (fiberPair φ).snd) (fiberHomeomorph φ)).hom :=
@@ -98,8 +108,9 @@ instance isIso_fiberPairIncl : IsIso (fiberPairIncl φ) := by
   rw [h]
   infer_instance
 
-/-- The map `(x, t) ↦ [φ x, t]` from the cylinder onto the mapping torus.  It is the monodromy
-homotopy `MappingTorus.monodromyHomotopy`, read as a map out of the cylinder `F × I`. -/
+/-- The map $`(x, t) \mapsto [\varphi x, t]` from the cylinder onto the mapping torus. It is the
+monodromy homotopy {name}`MappingTorus.monodromyHomotopy`, read as a map out of the cylinder
+$`F \times I`. -/
 def cylinderMap : C(F × I, MappingTorus φ) :=
   (monodromyHomotopy φ).toContinuousMap.comp ContinuousMap.prodSwap
 
@@ -111,7 +122,8 @@ private lemma cylinderMap_mem_fiber {p : F × I} (hp : p.2 = 0 ∨ p.2 = 1) :
     cylinderMap φ p ∈ fiber φ := by
   rcases hp with hp | hp <;> simp [hp]
 
-/-- The map of pairs `(F × I, F × ∂I) ⟶ (T, F)` induced by `MappingTorus.cylinderMap`. -/
+/-- The map of pairs $`(F \times I, F \times \partial I) \longrightarrow (T, F)` induced by
+{name}`MappingTorus.cylinderMap`. -/
 def cylinderPairMap : cylinderBoundaryPair (TopCat.of F) ⟶ fiberPair φ :=
   TopPair.ofSubsetMap (TopCat.ofHom (cylinderMap φ)) fun _ hp ↦
     cylinderMap_mem_fiber φ ((mem_cylinderBoundary _).1 hp)
@@ -129,7 +141,7 @@ lemma cylinderPairMap_snd_apply (p : (cylinderBoundaryPair (TopCat.of F)).snd) :
     (TopPair.Hom.snd (cylinderPairMap φ) p).val = mk φ (φ p.val.1) p.val.2 :=
   (TopPair.ofSubsetMap_snd_apply _ _ _).trans (cylinderMap_apply φ _)
 
-/-- On the bottom end of the cylinder, the cylinder map is the fibre inclusion after `φ`. -/
+/-- On the bottom end of the cylinder, the cylinder map is the fibre inclusion after {lean}`φ`. -/
 @[reassoc (attr := simp)]
 lemma cylinderBoundaryι₀_comp_cylinderPairMap :
     cylinderBoundaryι₀ (TopCat.of F) ≫ TopPair.Hom.snd (cylinderPairMap φ) =
@@ -153,8 +165,8 @@ section Thickening
 
 /-! ### Thickening the fibre and the ends of the cylinder -/
 
-/-- The reparametrisation `u ↦ projIcc 0 1 (3u - 1)` of `ℝ` onto `I`, which is `0` up to `1/3`
-and `1` from `2/3` on. -/
+/-- The reparametrisation {lean}`fun u : ℝ => projIcc (0 : ℝ) 1 zero_le_one (3 * u - 1)` of
+$`\mathbb{R}` onto $`I`, which is $`0` up to $`1/3` and $`1` from $`2/3` on. -/
 private def collapse : C(ℝ, I) :=
   ⟨fun u ↦ projIcc 0 1 zero_le_one (3 * u - 1), continuous_projIcc.comp (by fun_prop)⟩
 
@@ -164,8 +176,8 @@ private lemma collapse_of_le {u : ℝ} (hu : u ≤ 1 / 3) : collapse u = 0 :=
 private lemma collapse_of_ge {u : ℝ} (hu : 2 / 3 ≤ u) : collapse u = 1 :=
   projIcc_of_right_le zero_le_one (by linarith)
 
-/-- A real number lies within `1/3` of an integer exactly when its fractional part lies within
-`1/3` of `0` or of `1`. -/
+/-- A real number lies within $`1/3` of an integer exactly when its fractional part lies within
+$`1/3` of $`0` or of $`1`. -/
 private lemma norm_coe_lt_iff (t : ℝ) :
     ‖(t : UnitAddCircle)‖ < 1 / 3 ↔ Int.fract t < 1 / 3 ∨ 2 / 3 < Int.fract t := by
   rw [UnitAddCircle.norm_eq, abs_sub_round_eq_min, min_lt_iff]
@@ -181,10 +193,11 @@ private lemma norm_coe_intCast_add_lt (m : ℤ) {v : ℝ} (hv : |v| < 1 / 3) :
 
 variable (X : TopCat.{w})
 
-/-- The heights within `1/3` of the ends of the cylinder: an open neighbourhood of `X × ∂I`. -/
+/-- The heights within $`1/3` of the ends of the cylinder: an open neighbourhood of
+$`X \times \partial I`. -/
 private def cylinderEnds : Set (X × I) := {p | (p.2 : ℝ) < 1 / 3 ∨ 2 / 3 < (p.2 : ℝ)}
 
-/-- The open cylinder `X × (0, 1)`. -/
+/-- The open cylinder $`X \times (0, 1)`. -/
 private def openCylinder : Set (X × I) := {p | 0 < (p.2 : ℝ) ∧ (p.2 : ℝ) < 1}
 
 private lemma isOpen_cylinderEnds : IsOpen (cylinderEnds X) := by
@@ -204,12 +217,12 @@ private lemma mapsTo_cylinderBoundary_cylinderEnds :
   · exact Or.inl (by norm_num [h])
   · exact Or.inr (by norm_num [h])
 
-/-- The retraction of the cylinder collapsing the heights within `1/3` of the ends onto the
+/-- The retraction of the cylinder collapsing the heights within $`1/3` of the ends onto the
 ends. -/
 private def cylinderRetract : TopCat.of (X × I) ⟶ TopCat.of (X × I) :=
   TopCat.ofHom ((ContinuousMap.id X).prodMap (collapse.comp (ContinuousMap.subtypeVal _)))
 
-/-- The straight-line homotopy from the identity of the cylinder to `cylinderRetract`. -/
+/-- The straight-line homotopy from the identity of the cylinder to {name}`cylinderRetract`. -/
 private def cylinderHomotopy :
     (TopCat.Hom.hom (𝟙 (TopCat.of (X × I)))).Homotopy (cylinderRetract X).hom where
   toFun q := (q.2.1, Icc.convexComb q.2.2 (collapse q.2.2) q.1)
@@ -262,8 +275,9 @@ private lemma isIso_singularHomologyMap_cylinderBoundary_cylinderEnds (n : ℕ) 
     (cylinderHomotopy_mem_cylinderBoundary X) (cylinderHomotopy_mem_cylinderEnds X)
     (mapsTo_cylinderRetract X) R n
 
-/-- Excising the open cylinder: `(X × (0, 1), X × ((0, 1/3) ∪ (2/3, 1))) ⟶ (X × I, ends)` induces
-isomorphisms on relative homology. -/
+/-- Excising the open cylinder:
+$`(X \times (0, 1), X \times ((0, 1/3) \cup (2/3, 1))) \longrightarrow (X \times I, \text{ends})`
+induces isomorphisms on relative homology. -/
 private lemma isIso_singularHomologyMap_excisionMap_openCylinder (n : ℕ) :
     IsIso (TopPair.singularHomologyMap (TopPair.excisionMap (X := TopCat.of (X × I))
       (openCylinder X) (cylinderEnds X)) R n) := by
@@ -278,8 +292,8 @@ private lemma isIso_singularHomologyMap_excisionMap_openCylinder (n : ℕ) :
 
 variable {X}
 
-/-- The height shift `t ↦ fract t - collapse (fract t)`.  Subtracting it from `t` collapses the
-heights within `1/3` of an integer onto that integer. -/
+/-- The height shift {lean}`fun t : ℝ => Int.fract t - (collapse (Int.fract t) : ℝ)`. Subtracting it
+from {lean}`t` collapses the heights within $`1/3` of an integer onto that integer. -/
 private def heightShift (t : ℝ) : ℝ := Int.fract t - collapse (Int.fract t)
 
 private lemma continuous_heightShift : Continuous heightShift :=
@@ -307,7 +321,8 @@ private lemma coe_sub_heightShift {t : ℝ} (ht : ‖(t : UnitAddCircle)‖ < 1 
   rw [hm]
   exact (AddCircle.coe_eq_zero_iff 1).2 ⟨m, by simp⟩
 
-/-- Near an integer, the straight line from `t` to `t - heightShift t` stays near that integer. -/
+/-- Near an integer, the straight line from {lean}`t` to {lean}`t - heightShift t` stays near that
+integer. -/
 private lemma norm_coe_sub_mul_heightShift_lt (s : I) {t : ℝ}
     (ht : ‖(t : UnitAddCircle)‖ < 1 / 3) :
     ‖((t - s * heightShift t : ℝ) : UnitAddCircle)‖ < 1 / 3 := by
@@ -329,8 +344,8 @@ private lemma norm_coe_sub_mul_heightShift_lt (s : I) {t : ℝ}
     rw [heq]
     exact norm_coe_intCast_add_lt _ (abs_lt.2 ⟨by nlinarith, by nlinarith⟩)
 
-/-- The straight-line deformation `(s, [x, t]) ↦ [x, t - s · heightShift t]` of the mapping
-torus. -/
+/-- The straight-line deformation
+$`(s, [x, t]) \mapsto [x, t - s \cdot \operatorname{heightShift}(t)]` of the mapping torus. -/
 private def torusDeform (p : I × MappingTorus φ) : MappingTorus φ :=
   lift φ (fun q : F × ℝ ↦ mk φ q.1 (q.2 - p.1 * heightShift q.2)) (fun n x t ↦ by
     rw [heightShift_add_intCast, ← mk_vadd φ n x (t - p.1 * heightShift t)]
@@ -352,13 +367,13 @@ private lemma continuous_torusDeform : Continuous (torusDeform φ) := by
     (f := fun p : I × (F × ℝ) ↦ (p.2.1, p.2.2 - p.1 * heightShift p.2.2)) (by fun_prop)).congr
       fun p ↦ (torusDeform_mk φ p.1 p.2.1 p.2.2).symm
 
-/-- The retraction of the mapping torus collapsing the heights within `1/3` of an integer onto
+/-- The retraction of the mapping torus collapsing the heights within $`1/3` of an integer onto
 the fibre. -/
 private def torusRetract : TopCat.of (MappingTorus φ) ⟶ TopCat.of (MappingTorus φ) :=
   TopCat.ofHom ⟨fun z ↦ torusDeform φ (1, z),
     (continuous_torusDeform φ).comp (continuous_const.prodMk continuous_id)⟩
 
-/-- The straight-line homotopy from the identity of the mapping torus to `torusRetract`. -/
+/-- The straight-line homotopy from the identity of the mapping torus to {name}`torusRetract`. -/
 private def torusHomotopy :
     (TopCat.Hom.hom (𝟙 (TopCat.of (MappingTorus φ)))).Homotopy (torusRetract φ).hom where
   toFun := torusDeform φ
@@ -376,7 +391,7 @@ private lemma torusRetract_apply_mk (x : F) (t : ℝ) :
     torusRetract φ (mk φ x t) = mk φ x (t - heightShift t) :=
   (torusDeform_mk φ 1 x t).trans (by rw [Icc.coe_one, one_mul])
 
-/-- The heights within `1/3` of an integer: an open neighbourhood of the fibre over `0`. -/
+/-- The heights within $`1/3` of an integer: an open neighbourhood of the fibre over $`0`. -/
 private def fiberNbhd : Set (MappingTorus φ) := proj φ ⁻¹' {θ | ‖θ‖ < 1 / 3}
 
 private lemma mk_mem_fiberNbhd_iff {x : F} {t : ℝ} :
@@ -423,7 +438,7 @@ private lemma isIso_singularHomologyMap_fiber_fiberNbhd (n : ℕ) :
   TopPair.isIso_singularHomologyMap_ofSubsetMap_id_of_homotopy _ (torusHomotopy φ)
     (torusHomotopy_mem_fiber φ) (torusHomotopy_mem_fiberNbhd φ) (mapsTo_torusRetract φ) R n
 
-/-- The cylinder map carries the heights within `1/3` of the ends into the heights within `1/3` of
+/-- The cylinder map carries the heights within $`1/3` of the ends into the heights within $`1/3` of
 an integer. -/
 private lemma mapsTo_cylinderEnds :
     MapsTo (TopCat.ofHom (cylinderMap φ)) (cylinderEnds (TopCat.of F)) (fiberNbhd φ) := by
@@ -467,8 +482,8 @@ private lemma isEmbedding_openCylinderMap :
   exact (isOpenEmbedding_mk_Ioo φ 0).isEmbedding.comp he
 
 /-- Excising the open cylinder from the mapping torus: the open cylinder modulo the heights within
-`1/3` of `0` or `1` maps isomorphically onto the mapping torus modulo the heights within `1/3` of
-an integer. -/
+$`1/3` of $`0` or $`1` maps isomorphically onto the mapping torus modulo the heights within $`1/3`
+of an integer. -/
 private lemma isIso_singularHomologyMap_openCylinderMap (n : ℕ) :
     IsIso (TopPair.singularHomologyMap (openCylinderMap φ) R n) := by
   refine TopPair.isIso_singularHomologyMap_of_open_cover R (openCylinderMap φ)
@@ -507,9 +522,10 @@ end Thickening
 
 variable {A : Type u} [Category.{v} A] [HasCoproducts.{w} A] [Abelian A] (R : A)
 
-/-- **The cylinder map induces isomorphisms on relative homology**: the map of pairs
-`(F × I, F × ∂I) ⟶ (T, F)` given by `(x, t) ↦ [φ x, t]` induces isomorphisms
-`Hₙ(F × I, F × ∂I) ≅ Hₙ(T, F)` in every degree. -/
+/-- *The cylinder map induces isomorphisms on relative homology*: the map of pairs
+$`(F \times I, F \times \partial I) \longrightarrow (T, F)` given by
+$`(x, t) \mapsto [\varphi x, t]` induces isomorphisms
+$`H_n(F \times I, F \times \partial I) \cong H_n(T, F)` in every degree. -/
 theorem isIso_singularHomologyMap_cylinderPairMap (n : ℕ) :
     IsIso (TopPair.singularHomologyMap (cylinderPairMap φ) R n) := by
   have h₁ := isIso_singularHomologyMap_cylinderBoundary_cylinderEnds (TopCat.of F) R n
@@ -536,15 +552,15 @@ theorem isIso_singularHomologyMap_cylinderPairMap (n : ℕ) :
   exact IsIso.of_isIso_comp_right _
     (TopPair.singularHomologyMap (TopPair.ofSubsetMap _ (mapsTo_fiber_fiberNbhd φ)) R n)
 
-/-- **The relative homology `H₀(T, F)` vanishes**, like that of the cylinder modulo its ends. -/
+/-- *The relative homology $`H_0(T, F)` vanishes*, like that of the cylinder modulo its ends. -/
 theorem isZero_singularHomology_fiberPair_zero : IsZero ((fiberPair φ).singularHomology R 0) :=
   have := isIso_singularHomologyMap_cylinderPairMap φ R 0
   (isZero_singularHomology_cylinderBoundaryPair_zero (TopCat.of F) R).of_iso
     (asIso (TopPair.singularHomologyMap (cylinderPairMap φ) R 0)).symm
 
-/-- **The homology of a mapping torus modulo a fibre**: `Hₙ₊₁(T, F) ≅ Hₙ(F)`.  It is the inverse
-of the isomorphism induced by the cylinder map, followed by the homology of the cylinder modulo
-its ends, `singularHomologyCylinderBoundaryPairIso`. -/
+/-- *The homology of a mapping torus modulo a fibre*: $`H_{n+1}(T, F) \cong H_n(F)`. It is the
+inverse of the isomorphism induced by the cylinder map, followed by the homology of the cylinder
+modulo its ends, {name}`singularHomologyCylinderBoundaryPairIso`. -/
 def singularHomologyFiberPairIso (n : ℕ) :
     (fiberPair φ).singularHomology R (n + 1) ≅
       ((singularHomologyFunctor A n).obj R).obj (TopCat.of F) :=
@@ -552,7 +568,7 @@ def singularHomologyFiberPairIso (n : ℕ) :
   (asIso (TopPair.singularHomologyMap (cylinderPairMap φ) R (n + 1))).symm ≪≫
     singularHomologyCylinderBoundaryPairIso (TopCat.of F) R n
 
-/-- The isomorphism `Hₙ₊₁(T, F) ≅ Hₙ(F)` after the map induced by the cylinder map is the
+/-- The isomorphism $`H_{n+1}(T, F) \cong H_n(F)` after the map induced by the cylinder map is the
 homology of the cylinder modulo its ends. -/
 @[reassoc (attr := simp)]
 lemma singularHomologyMap_cylinderPairMap_comp_singularHomologyFiberPairIso_hom (n : ℕ) :
@@ -561,9 +577,9 @@ lemma singularHomologyMap_cylinderPairMap_comp_singularHomologyFiberPairIso_hom 
       (singularHomologyCylinderBoundaryPairIso (TopCat.of F) R n).hom := by
   simp [singularHomologyFiberPairIso]
 
-/-- **The connecting morphism of a mapping torus modulo a fibre.**  Under `Hₙ₊₁(T, F) ≅ Hₙ(F)`,
-the connecting morphism `Hₙ₊₁(T, F) ⟶ Hₙ(F)` of the pair is `id - φ_*` followed by the map induced
-by the fibre inclusion. -/
+/-- *The connecting morphism of a mapping torus modulo a fibre.* Under
+$`H_{n+1}(T, F) \cong H_n(F)`, the connecting morphism $`H_{n+1}(T, F) \longrightarrow H_n(F)` of
+the pair is $`\operatorname{id} - \varphi_*` followed by the map induced by the fibre inclusion. -/
 theorem singularHomologyδ_fiberPair (n : ℕ) :
     (fiberPair φ).singularHomologyδ R (n + 1) n =
       (singularHomologyFiberPairIso φ R n).hom ≫

@@ -13,51 +13,60 @@ public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.OpenE
 public import TauCeti.Geometry.Manifold.Orientation.Basic
 import TauCeti.Analysis.Calculus.FDeriv.Equiv
 import TauCeti.Data.SignType.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth orientations are homological orientations
 
-An orientation `o` of a `C¹` manifold `M` with a boundaryless model `I : ModelWithCorners ℝ E H`
-(`I.Boundaryless`) over a real normed space `E` of dimension `n + 1`
-(`TauCeti.Manifold.Orientation`) selects at every point `x` a local orientation of `M`
-(`TauCeti.localOrientationOfManifoldOrientation`), a generator of `Hₙ₊₁(M, M ∖ {x}; ℤ)`, obtained
-by reading the preferred chart at `x` composed with `I.toHomeomorph` in the Euclidean model
-`EuclideanSpace ℝ (ULift (Fin (n + 1)))` along any continuous linear equivalence. For the trivial
-model `𝓘(ℝ, E)` on a real inner product space `E` it agrees with the oriented-chart generator of
-the preferred chart itself (`TauCeti.localOrientationOfManifoldOrientation_eq`). Whenever `M` also
-carries a `[ChartedSpace E M]` instance (including both `𝓘(ℝ, E)` and product models
-`I₁.prod I₂` with `TauCeti.chartedSpaceProd`), these local orientations are carried to each other
-by transport along paths, so they form a homological orientation
-(`TauCeti.Manifold.Orientation.toHomologicalOrientation`). Through it, the fundamental class, the
-degree and the local index of `TauCeti.HomologicalOrientation` apply to smooth oriented manifolds,
-and can be compared with tangent-space computations such as signed counts of preimages.
+An orientation $`o` of a $`C^1` manifold $`M` with a boundaryless model $`I`, a
+{name}`ModelWithCorners` over $`\mathbb{R}` from $`E` to $`H`
+({name}`ModelWithCorners.Boundaryless` of $`I`), over a real normed space $`E` of dimension $`n + 1`
+({name}`TauCeti.Manifold.Orientation`) selects at every point $`x` a local orientation of $`M`
+({forward}`TauCeti.localOrientationOfManifoldOrientation`), a generator of
+$`H_{n+1}(M, M \setminus \{x\}; \mathbb{Z})`, obtained by reading the preferred chart at $`x`
+composed with {name}`ModelWithCorners.toHomeomorph` of $`I` in the Euclidean model
+{forward_lean}`EuclideanSpace ℝ (ULift (Fin (n + 1)))` along any continuous linear equivalence. For
+the trivial model $`\mathcal{I}(\mathbb{R}, E)` on a real inner product space $`E` it agrees with
+the oriented-chart generator of the preferred chart itself
+({forward}`TauCeti.localOrientationOfManifoldOrientation_eq`). Whenever $`M` also carries a
+{name}`ChartedSpace` (model $`E`, space $`M`) instance (including both $`\mathcal{I}(\mathbb{R}, E)`
+and product models $`I_1 \times I_2` ({name}`ModelWithCorners.prod`) with
+{name (scope := "TauCeti.Geometry.Manifold.IsManifold.Prod")}`TauCeti.chartedSpaceProd`), these
+local orientations are carried to each other by transport along paths, so they form a homological
+orientation ({forward}`TauCeti.Manifold.Orientation.toHomologicalOrientation`). Through it, the
+fundamental class, the degree and the local index of {name}`TauCeti.HomologicalOrientation` apply to
+smooth oriented manifolds, and can be compared with tangent-space computations such as signed counts
+of preimages.
 
 Two facts about the local orientations selected by oriented charts of an inner product space go
 into the proof.
 
-* **Within a chart.** Along a path inside the image of a compact convex subset of the target of a
-  chart, transport preserves the local orientations selected in that chart by a fixed orientation
-  of the model
-  (`OpenPartialHomeomorph.localOrientationTransport_localOrientationOfOrientedChart`). In the model
-  `E`, the generators at the points of a convex set `K` are restrictions of one class of
-  `Hₙ₊₁(E, E ∖ K)`: through the connecting morphism, the generator at `p` is read by radial
-  projection about `p`, and on `E ∖ K` the radial projections about two points of `K` are homotopic
-  through radial projections about the points of the segment between them. The generators of a
-  chart are pulled back from those of the model through the source of the chart.
-* **Change of chart.** Two charts select local orientations differing by the sign of the Jacobian
+* *Within a chart.* Along a path inside the image of a compact convex subset of the target of a
+  chart, transport preserves the local orientations selected in that chart by a fixed orientation of
+  the model
+  ({forward}`OpenPartialHomeomorph.localOrientationTransport_localOrientationOfOrientedChart`). In
+  the model $`E`, the generators at the points of a convex set $`K` are restrictions of one class of
+  $`H_{n+1}(E, E \setminus K)`: through the connecting morphism, the generator at $`p` is read by
+  radial projection about $`p`, and on $`E \setminus K` the radial projections about two points of
+  $`K` are homotopic through radial projections about the points of the segment between them. The
+  generators of a chart are pulled back from those of the model through the source of the chart.
+* *Change of chart.* Two charts select local orientations differing by the sign of the Jacobian
   determinant of the transition map
-  (`OpenPartialHomeomorph.coe_localOrientationOfOrientedChart_eq_sign_det_smul`). More generally, a
-  continuous map `f : M → N` whose expression `χ ∘ f ∘ φ.symm` in charts `φ` and `χ` has a
-  derivative of nonzero determinant at `φ a` carries the local orientation of `M` at `a` selected
-  by `φ` to the sign of that determinant times the one of `N` at `f a` selected by `χ`
-  (`OpenPartialHomeomorph.localHomologyMap_restrict_localOrientationOfOrientedChart`); the
-  transition map is the case of the identity of `M`. This is the action of a map on local homology
+  ({forward}`OpenPartialHomeomorph.coe_localOrientationOfOrientedChart_eq_sign_det_smul`). More
+  generally, a continuous map $`f : M \to N` whose expression $`\chi \circ f \circ \varphi^{-1}` in
+  charts $`\varphi` and $`\chi` has a derivative of nonzero determinant at $`\varphi a` carries the
+  local orientation of $`M` at $`a` selected by $`\varphi` to the sign of that determinant times the
+  one of $`N` at $`f(a)` selected by $`\chi`
+  ({forward}`OpenPartialHomeomorph.localHomologyMap_restrict_localOrientationOfOrientedChart`); the
+  transition map is the case of the identity of $`M`. This is the action of a map on local homology
   at a point where its derivative is invertible
-  (`TauCeti.localHomologyMap_domRestrict_eq_sign_det_smul_of_hasFDerivAt`), together with the
+  ({name}`TauCeti.localHomologyMap_domRestrict_eq_sign_det_smul_of_hasFDerivAt`), together with the
   invariance of the model generators under translations.
 
-By the change-of-chart sign rule, two linear equivalences from a normed model `E` to the Euclidean
-model select the same local orientation once `E` and the Euclidean model carry corresponding
+By the change-of-chart sign rule, two linear equivalences from a normed model $`E` to the Euclidean
+model select the same local orientation once $`E` and the Euclidean model carry corresponding
 orientations, and the chart signs of an orientation lift compensate the signs of the transition
 Jacobians. Near each point the local orientations selected in the preferred charts are therefore
 those selected in a single Euclidean chart by a single orientation of the model, and transport
@@ -65,27 +74,34 @@ preserves them.
 
 ## Main declarations
 
-* `OpenPartialHomeomorph.localOrientationTransport_localOrientationOfOrientedChart`: transport
-  preserves oriented-chart local orientations along a path in a compact convex set of a chart.
-* `OpenPartialHomeomorph.localHomologyMap_restrict_localOrientationOfOrientedChart`: a map whose
-  expression in two charts has invertible derivative carries the local orientation selected by the
-  first chart to the sign of its Jacobian times the one selected by the second.
-* `OpenPartialHomeomorph.coe_localOrientationOfOrientedChart_eq_sign_det_smul`: changing the chart
-  multiplies the selected local orientation by the sign of the Jacobian of the transition map.
-* `OpenPartialHomeomorph.localHomologyMap_localOrientationOfOrientedChart`: a continuous map which
-  reads as the identity in two charts carries the local orientations they select to each other.
-* `TauCeti.localOrientationOfManifoldOrientation`: the local orientation at a point selected by a
-  smooth orientation of a manifold with a boundaryless model, with
-  `localOrientationOfManifoldOrientation_eq_localOrientationOfOrientedChart_transHomeomorph` and
-  `localOrientationOfManifoldOrientation_eq`.
-* `TauCeti.Manifold.Orientation.toHomologicalOrientation`: the homological orientation of a smooth
-  orientation, with `toHomologicalOrientation_apply`, `toHomologicalOrientation_neg`,
-  `toHomologicalOrientation_injective` and, for the constant orientation of a real inner product
-  space, `toHomologicalOrientation_model_zero`.
+* {forward}`OpenPartialHomeomorph.localOrientationTransport_localOrientationOfOrientedChart`:
+  transport preserves oriented-chart local orientations along a path in a compact convex set of a
+  chart.
+* {forward}`OpenPartialHomeomorph.localHomologyMap_restrict_localOrientationOfOrientedChart`: a map
+  whose expression in two charts has invertible derivative carries the local orientation selected by
+  the first chart to the sign of its Jacobian times the one selected by the second.
+* {forward}`OpenPartialHomeomorph.coe_localOrientationOfOrientedChart_eq_sign_det_smul`: changing
+  the chart multiplies the selected local orientation by the sign of the Jacobian of the transition
+  map.
+* {forward}`OpenPartialHomeomorph.localHomologyMap_localOrientationOfOrientedChart`: a continuous
+  map which reads as the identity in two charts carries the local orientations they select to each
+  other.
+* {forward}`TauCeti.localOrientationOfManifoldOrientation`: the local orientation at a point
+  selected by a smooth orientation of a manifold with a boundaryless model, with
+  {forward (full := TauCeti.localOrientationOfManifoldOrientation_eq_localOrientationOfOrientedChart_transHomeomorph)}`localOrientationOfManifoldOrientation_eq_localOrientationOfOrientedChart_transHomeomorph`
+  and
+  {forward (full := TauCeti.localOrientationOfManifoldOrientation_eq)}`localOrientationOfManifoldOrientation_eq`.
+* {forward}`TauCeti.Manifold.Orientation.toHomologicalOrientation`: the homological orientation of a
+  smooth orientation, with
+  {forward (full := TauCeti.Manifold.Orientation.toHomologicalOrientation_apply)}`toHomologicalOrientation_apply`,
+  {forward (full := TauCeti.Manifold.Orientation.toHomologicalOrientation_neg)}`toHomologicalOrientation_neg`,
+  {forward (full := TauCeti.Manifold.Orientation.toHomologicalOrientation_injective)}`toHomologicalOrientation_injective`
+  and, for the constant orientation of a real inner product space,
+  {forward (full := TauCeti.Manifold.Orientation.toHomologicalOrientation_model_zero)}`toHomologicalOrientation_model_zero`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.2 (local degree) and Section 3.3 (local orientations, and orientations as locally
   consistent choices of them).
 -/
@@ -108,7 +124,7 @@ section Model
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C)
 variable {E : Type w} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Radial projection about a point `p` of `K`, on the complement of `K`. -/
+/-- Radial projection about a point {lean}`p` of {lean}`K`, on the complement of {lean}`K`. -/
 private def complRadial {K : Set E} {p : E} (hp : p ∈ K) : C((Kᶜ : Set E), sphere (0 : E) 1) :=
   (complSingletonHomotopyEquivSphere p).toFun.comp
     (ContinuousMap.inclusion (compl_subset_compl.2 (singleton_subset_iff.2 hp)))
@@ -117,8 +133,8 @@ private theorem coe_complRadial_apply {K : Set E} {p : E} (hp : p ∈ K) (y : (K
     (complRadial hp y : E) = ‖(y : E) - p‖⁻¹ • ((y : E) - p) := by
   simp [complRadial]
 
-/-- Radial projection about the points of a segment in a convex set `K` is a homotopy, on the
-complement of `K`, between the radial projections about its end points. -/
+/-- Radial projection about the points of a segment in a convex set {lean}`K` is a homotopy, on the
+complement of {lean}`K`, between the radial projections about its end points. -/
 private def complRadialHomotopy {K : Set E} (hK : Convex ℝ K) {p q : E} (hp : p ∈ K)
     (hq : q ∈ K) : (complRadial hp).Homotopy (complRadial hq) where
   toContinuousMap := normalizeToSphere
@@ -128,8 +144,8 @@ private def complRadialHomotopy {K : Set E} (hK : Convex ℝ K) {p q : E} (hp : 
   map_zero_left z := Subtype.ext (by simp [coe_complRadial_apply, NormedSpace.normalize])
   map_one_left z := Subtype.ext (by simp [coe_complRadial_apply, NormedSpace.normalize])
 
-/-- On the subspace of the pair `(E, E ∖ K)`, the inclusion into `E ∖ {p}` followed by radial
-projection about `p` is `TauCeti.complRadial`. -/
+/-- On the subspace of the pair $`(E, E \setminus K)`, the inclusion into $`E \setminus \{p\}`
+followed by radial projection about {lean}`p` is {name}`TauCeti.complRadial`. -/
 private theorem snd_ofSubsetMap_comp_complSingletonHomotopyEquivSphere {K : Set E} {p : E}
     (hp : p ∈ K) :
     TopPair.Hom.snd (TopPair.ofSubsetMap (𝟙 (TopCat.of E)) (B := (Kᶜ : Set (TopCat.of E)))
@@ -142,7 +158,8 @@ private theorem snd_ofSubsetMap_comp_complSingletonHomotopyEquivSphere {K : Set 
     (Subtype.ext (TopPair.ofSubsetMap_snd_apply _ _ z))
 
 /-- Read through the connecting morphism and radial projection about the point, the restrictions
-`Hₖ₊₁(E, E ∖ K) ⟶ Hₖ₊₁(E, E ∖ {p})` agree for all points `p` of a convex set `K`. -/
+$`H_{k+1}(E, E \setminus K) \longrightarrow H_{k+1}(E, E \setminus \{p\})` agree for all points
+{lean}`p` of a convex set {lean}`K`. -/
 @[reassoc]
 private theorem localHomologyRestriction_comp_reducedSingularHomologyδ_comp_eq {K : Set E}
     (hK : Convex ℝ K) {p q : E} (hp : p ∈ K) (hq : q ∈ K) (k : ℕ) :
@@ -177,8 +194,8 @@ variable {M : Type w} [TopologicalSpace M] [T1Space M]
   {E : Type w} [TopologicalSpace E] [T1Space E] (φ : OpenPartialHomeomorph M E)
 
 omit [T1Space M] [T1Space E] in
-/-- The source of `φ` meets the preimage of a subset `K` of its target in the preimage of
-`φ.symm '' K`. -/
+/-- The source of {lean}`φ` meets the preimage of a subset {lean}`K` of its target in the preimage
+of {lean}`φ.symm '' K`. -/
 private theorem sourceRestrict_preimage_eq {K : Set E} (hKφ : K ⊆ φ.target) :
     sourceRestrict φ ⁻¹' K = ContinuousMap.subtypeVal φ.source ⁻¹' (φ.symm '' K) := by
   ext z
@@ -191,9 +208,10 @@ section Generator
 variable {E : Type w} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   (ω : Orientation ℝ E (Fin (n + 1))) (hE : finrank ℝ E = n + 1)
 
-/-- **Oriented generators along a convex set.** If a class of `Hₙ₊₁(E, E ∖ K; ℤ)`, for a convex
-set `K`, restricts at one point `p` of `K` to the local orientation selected by `ω`, then it
-restricts to the local orientation selected by `ω` at every point `q` of `K`. -/
+/-- *Oriented generators along a convex set.* If a class of
+$`H_{n+1}(E, E \setminus K; \mathbb{Z})`, for a convex set {lean}`K`, restricts at one point
+{lean}`p` of {lean}`K` to the local orientation selected by {lean}`ω`, then it restricts to the
+local orientation selected by {lean}`ω` at every point {lean}`q` of {lean}`K`. -/
 private theorem localHomologyRestriction_eq_localOrientationOfOrientedChart_refl {K : Set E}
     (hK : Convex ℝ K) {p q : E} (hp : p ∈ K) (hq : q ∈ K)
     (c : localHomology (A := ModuleCat.{w} ℤ) (ModuleCat.of ℤ (ULift.{w} ℤ)) K (n + 1))
@@ -225,10 +243,10 @@ variable {M : Type w} [TopologicalSpace M] [T1Space M]
   {E : Type w} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   (ω : Orientation ℝ E (Fin (n + 1))) (hE : finrank ℝ E = n + 1) (φ : OpenPartialHomeomorph M E)
 
-/-- **Oriented-chart local orientations are pulled back from the model.** A class on the source
-of a chart `φ` which `φ` carries to the local orientation of the model `E` at `φ a` selected by
-`ω` is carried by the inclusion of the source to the local orientation of `M` at `a` selected by
-the oriented chart. -/
+/-- *Oriented-chart local orientations are pulled back from the model.* A class on the source of a
+chart {lean}`φ` which {lean}`φ` carries to the local orientation of the model {lean}`E` at
+{lean}`φ a` selected by {lean}`ω` is carried by the inclusion of the source to the local orientation
+of {lean}`M` at {lean}`a` selected by the oriented chart. -/
 private theorem localHomologyMap_subtypeVal_eq_localOrientationOfOrientedChart {a : M}
     (ha : a ∈ φ.source)
     (w : localHomology (A := ModuleCat.{w} ℤ) (ModuleCat.of ℤ (ULift.{w} ℤ))
@@ -258,8 +276,8 @@ private theorem localHomologyMap_subtypeVal_eq_localOrientationOfOrientedChart {
     ConcreteCategory.comp_apply, key, hw]
   exact e₀.inv_hom_id_apply 1
 
-/-- `TauCeti.localHomologyMap_subtypeVal_eq_localOrientationOfOrientedChart` with the image point
-of the chart given as any `b = φ a`. -/
+/-- {name}`TauCeti.localHomologyMap_subtypeVal_eq_localOrientationOfOrientedChart` with the image
+point of the chart given as any {lean}`b = φ a`. -/
 private theorem localHomologyMap_subtypeVal_eq_localOrientationOfOrientedChart_of_eq {a : M}
     (ha : a ∈ φ.source) {b : E} (hb : φ a = b)
     (w : localHomology (A := ModuleCat.{w} ℤ) (ModuleCat.of ℤ (ULift.{w} ℤ))
@@ -287,10 +305,10 @@ private theorem mem_symm_image {K : Set E} {p : M} (hp : p ∈ φ.source) (hpK :
     p ∈ φ.symm '' K :=
   ⟨φ p, hpK, φ.left_inv hp⟩
 
-/-- A class of the source of `φ` relative to the complement of `φ.symm '' K`, which `φ` carries
-to a class of `Hₙ₊₁(E, E ∖ K)` restricting at `φ p` to the local orientation of the model, is
-carried by the inclusion of the source to a class restricting at `p` to the oriented-chart local
-orientation. -/
+/-- A class of the source of {lean}`φ` relative to the complement of {lean}`φ.symm '' K`, which
+{lean}`φ` carries to a class of $`H_{n+1}(E, E \setminus K)` restricting at {lean}`φ p` to the local
+orientation of the model, is carried by the inclusion of the source to a class restricting at
+{lean}`p` to the oriented-chart local orientation. -/
 private theorem localHomologyRestriction_localHomologyMap_subtypeVal_eq {K : Set E}
     (hKφ : K ⊆ φ.target)
     (w : localHomology (A := ModuleCat.{w} ℤ) (ModuleCat.of ℤ (ULift.{w} ℤ))
@@ -335,9 +353,9 @@ private theorem apply_mem_of_mem_symm_image {K : Set E} (hKφ : K ⊆ φ.target)
   obtain ⟨z, hz, rfl⟩ := hp
   rwa [φ.right_inv (hKφ hz)]
 
-/-- For a compact convex `K ⊆ φ.target` and `x, y ∈ φ.source` with `φ x, φ y ∈ K`, some class of
-`Hₙ₊₁(M, M ∖ φ.symm '' K)` restricts at `x` and `y` to the local orientations selected by `ω` in
-`φ`. -/
+/-- For a compact convex {lean}`K ⊆ φ.target` and $`x, y` in the source of $`\varphi` with
+$`\varphi x, \varphi y \in K`, some class of $`H_{n+1}(M, M \setminus \varphi^{-1}(K))` restricts at
+{lean}`x` and {lean}`y` to the local orientations selected by {lean}`ω` in {lean}`φ`. -/
 private theorem exists_localHomologyRestriction_eq_localOrientationOfOrientedChart
     {K : Set E} (hK : Convex ℝ K) (hKc : IsCompact K) (hKφ : K ⊆ φ.target)
     {x y : M} (hx : x ∈ φ.source) (hy : y ∈ φ.source) (hxK : φ x ∈ K) (hyK : φ y ∈ K) :
@@ -372,10 +390,10 @@ private theorem exists_localHomologyRestriction_eq_localOrientationOfOrientedCha
   exact ⟨_, localHomologyRestriction_localHomologyMap_subtypeVal_eq ω hE φ hKφ w hx hxK (hw ▸ hc),
     localHomologyRestriction_localHomologyMap_subtypeVal_eq ω hE φ hKφ w hy hyK (hw ▸ hc')⟩
 
-/-- **Transport of oriented-chart local orientations.** Along a path inside the image under a
-chart `φ` of a compact convex subset `K` of its target, the transport of local orientations
-carries the local orientation selected by an orientation `ω` of the model in the chart `φ` at the
-start of the path to the one selected by `ω` in `φ` at its end. -/
+/-- *Transport of oriented-chart local orientations.* Along a path inside the image under a chart
+{lean}`φ` of a compact convex subset {lean}`K` of its target, the transport of local orientations
+carries the local orientation selected by an orientation {lean}`ω` of the model in the chart
+{lean}`φ` at the start of the path to the one selected by {lean}`ω` in {lean}`φ` at its end. -/
 theorem _root_.OpenPartialHomeomorph.localOrientationTransport_localOrientationOfOrientedChart
     [FiniteDimensional ℝ E] [ChartedSpace E M] {K : Set E} (hK : Convex ℝ K)
     (hKc : IsCompact K) (hKφ : K ⊆ φ.target) {x y : M} (γ : Path x y)
@@ -399,13 +417,14 @@ variable {M N : Type w} [TopologicalSpace M] [T1Space M] [TopologicalSpace N] [T
   {E : Type w} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   (ω : Orientation ℝ E (Fin (n + 1))) (hE : finrank ℝ E = n + 1)
 
-/-- **Oriented charts and maps with invertible derivative.** Let `f : M → N` be continuous, `φ` a
-chart of `M` at `a` and `χ` a chart of `N` at `f a`, and suppose that `f` read in these charts,
-`χ ∘ f ∘ φ.symm`, has a derivative `f'` of nonzero determinant at `φ a`. On an open neighbourhood
-`U` of `a` meeting the fibre of `f` through `a` only in `a`, the restriction of `f` carries the
-local orientation of `M` at `a` selected by an orientation `ω` of the model in `φ`, read in `U`
-through excision, to `sign (det f')` times the local orientation of `N` at `f a` selected by `ω`
-in `χ`. -/
+/-- *Oriented charts and maps with invertible derivative.* Let $`f : M \to N` be continuous,
+{lean}`φ` a chart of {lean}`M` at {lean}`a` and {lean}`χ` a chart of {lean}`N` at {lean}`f a`, and
+suppose that {lean}`f` read in these charts, {lean}`χ ∘ f ∘ φ.symm`, has a derivative {lean}`f'` of
+nonzero determinant at {lean}`φ a`. On an open neighbourhood {lean}`U` of {lean}`a` meeting the
+fibre of {lean}`f` through {lean}`a` only in {lean}`a`, the restriction of {lean}`f` carries the
+local orientation of {lean}`M` at {lean}`a` selected by an orientation {lean}`ω` of the model in
+{lean}`φ`, read in {lean}`U` through excision, to $`\operatorname{sign}(\det f')` times the local
+orientation of {lean}`N` at {lean}`f a` selected by {lean}`ω` in {lean}`χ`. -/
 theorem _root_.OpenPartialHomeomorph.localHomologyMap_restrict_localOrientationOfOrientedChart
     (φ : OpenPartialHomeomorph M E) (χ : OpenPartialHomeomorph N E) (f : C(M, N)) {a : M}
     (haφ : a ∈ φ.source) (haχ : f a ∈ χ.source) {U : Set M} (hUo : IsOpen U) (haU : a ∈ U)
@@ -468,9 +487,10 @@ theorem _root_.OpenPartialHomeomorph.localHomologyMap_restrict_localOrientationO
   refine (ConcreteCategory.congr_hom hcomp w).trans ?_
   rw [ConcreteCategory.comp_apply, ← hχ, map_zsmul, smul_smul, hs, one_smul]
 
-/-- **Change of oriented chart.** For two charts `φ` and `χ` at `a` whose transition map
-`χ ∘ φ.symm` has an invertible derivative `f'` at `φ a`, the local orientations of `M` at `a`
-selected by an orientation `ω` of the model in the two charts differ by the sign of `det f'`. -/
+/-- *Change of oriented chart.* For two charts {lean}`φ` and {lean}`χ` at {lean}`a` whose transition
+map {lean}`χ ∘ φ.symm` has an invertible derivative {lean}`f'` at {lean}`φ a`, the local
+orientations of {lean}`M` at {lean}`a` selected by an orientation {lean}`ω` of the model in the two
+charts differ by the sign of $`\det f'`. -/
 theorem _root_.OpenPartialHomeomorph.coe_localOrientationOfOrientedChart_eq_sign_det_smul
     (φ χ : OpenPartialHomeomorph M E) {a : M} (haφ : a ∈ φ.source) (haχ : a ∈ χ.source)
     {f' : E →L[ℝ] E} (hf : HasFDerivAt (χ ∘ φ.symm) f' (φ a)) (hdet : f'.det ≠ 0) :
@@ -498,11 +518,12 @@ variable {M N : Type w} [TopologicalSpace M] [T1Space M] [TopologicalSpace N] [T
   {E : Type w} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   (ω : Orientation ℝ E (Fin (n + 1))) (hE : finrank ℝ E = n + 1)
 
-/-- **Naturality of oriented-chart local orientations.** Let `j : M → N` be continuous with
-`j ⁻¹' {j a} ⊆ {a}`, so that `a` is the only point of `M` sent to `j a`, and let `φ` and `ψ` be
-charts of `M` at `a` and of `N` at `j a` with `ψ ∘ j = φ` near `a`. Then the map of local
-homology induced by `j` carries the local orientation at `a` selected by an orientation `ω` of
-the model in `φ` to the one at `j a` selected by `ω` in `ψ`. -/
+/-- *Naturality of oriented-chart local orientations.* Let $`j : M \to N` be continuous with
+{lean}`j ⁻¹' {j a} ⊆ {a}`, so that {lean}`a` is the only point of {lean}`M` sent to {lean}`j a`, and
+let {lean}`φ` and {lean}`ψ` be charts of {lean}`M` at {lean}`a` and of {lean}`N` at {lean}`j a` with
+$`\psi \circ j = \varphi` near {lean}`a`. Then the map of local homology induced by {lean}`j`
+carries the local orientation at {lean}`a` selected by an orientation {lean}`ω` of the model in
+{lean}`φ` to the one at {lean}`j a` selected by {lean}`ω` in {lean}`ψ`. -/
 theorem _root_.OpenPartialHomeomorph.localHomologyMap_localOrientationOfOrientedChart
     (j : C(M, N)) (φ : OpenPartialHomeomorph M E) (ψ : OpenPartialHomeomorph N E) {a : M}
     (ha : a ∈ φ.source) (hja : j a ∈ ψ.source) (hφψ : ψ ∘ j =ᶠ[𝓝 a] φ)
@@ -532,14 +553,16 @@ end ChartNaturality
 
 section NormedChart
 
-/-- The Euclidean model `EuclideanSpace ℝ (ULift (Fin (n + 1)))` of an `(n + 1)`-dimensional real
-normed space in universe `w`. -/
+/-- The Euclidean model {lean}`EuclideanSpace ℝ (ULift (Fin (n + 1)))` of an $`(n + 1)`-dimensional
+real normed space in universe $`w`. -/
 private abbrev NormedModel (n : ℕ) : Type w :=
   EuclideanSpace ℝ (ULift.{w} (Fin (n + 1)))
 
 variable {M : Type w} [TopologicalSpace M] [T1Space M] {n : ℕ}
 
-/-- Equal charts and equal model orientations select the same `localOrientationOfOrientedChart`. -/
+/-- Equal charts and equal model orientations select the same
+{name (full := OpenPartialHomeomorph.localOrientationOfOrientedChart)}`localOrientationOfOrientedChart`.
+-/
 private theorem localOrientationOfOrientedChart_congr {F : Type w} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] {φ₁ φ₂ : OpenPartialHomeomorph M F} (hφ : φ₁ = φ₂) {x : M}
     (hx₁ : x ∈ φ₁.source) (hx₂ : x ∈ φ₂.source) {ω₁ ω₂ : Orientation ℝ F (Fin (n + 1))}
@@ -551,8 +574,9 @@ private theorem localOrientationOfOrientedChart_congr {F : Type w} [NormedAddCom
 
 variable {E : Type w} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The local orientation of `M` at `x` selected by a chart `φ : OpenPartialHomeomorph M E` and an
-orientation `ω` of `E`, read in the Euclidean model along a continuous linear equivalence `L`. -/
+/-- The local orientation of {lean}`M` at {lean}`x` selected by a chart
+{lean}`φ : OpenPartialHomeomorph M E` and an orientation {lean}`ω` of {lean}`E`, read in the
+Euclidean model along a continuous linear equivalence {lean}`L`. -/
 private def localOrientationOfNormedChartVia (φ : OpenPartialHomeomorph M E) {x : M}
     (hx : x ∈ φ.source) (ω : Orientation ℝ E (Fin (n + 1)))
     (L : E ≃L[ℝ] NormedModel.{w} n) : LocalOrientation M x (n + 1) :=
@@ -560,7 +584,7 @@ private def localOrientationOfNormedChartVia (φ : OpenPartialHomeomorph M E) {x
     ((φ.transHomeomorph_source L.toHomeomorph).symm ▸ hx)
     (ω.map (Fin (n + 1)) L.toLinearEquiv) (finrank_euclideanSpace_ulift_fin (n + 1))
 
-/-- Two continuous linear equivalences from `E` to the Euclidean model select the same local
+/-- Two continuous linear equivalences from {lean}`E` to the Euclidean model select the same local
 orientation: their transition automorphism acts on both the chart local orientation and the model
 orientation by the sign of its determinant. -/
 private theorem localOrientationOfNormedChartVia_eq (φ : OpenPartialHomeomorph M E) {x : M}
@@ -600,16 +624,17 @@ private theorem localOrientationOfNormedChartVia_eq (φ : OpenPartialHomeomorph 
 
 variable [FiniteDimensional ℝ E]
 
-/-- The local orientation of `M` at `x` selected by a chart `φ : OpenPartialHomeomorph M E` to a
-real normed space `E` of dimension `n + 1` and an orientation `ω` of `E`. -/
+/-- The local orientation of {lean}`M` at {lean}`x` selected by a chart
+{lean}`φ : OpenPartialHomeomorph M E` to a real normed space {lean}`E` of dimension $`n + 1` and an
+orientation {lean}`ω` of {lean}`E`. -/
 private def localOrientationOfNormedChart (φ : OpenPartialHomeomorph M E) {x : M}
     (hx : x ∈ φ.source) (ω : Orientation ℝ E (Fin (n + 1))) (hE : finrank ℝ E = n + 1) :
     LocalOrientation M x (n + 1) :=
   localOrientationOfNormedChartVia φ hx ω
     (ContinuousLinearEquiv.ofFinrankEq (hE.trans (finrank_euclideanSpace_ulift_fin (n + 1)).symm))
 
-/-- Reading `φ` in any real inner product space `F` along a continuous linear equivalence
-`L : E ≃L[ℝ] F` computes `localOrientationOfNormedChart`. -/
+/-- Reading {lean}`φ` in any real inner product space {lean}`F` along a continuous linear
+equivalence {lean}`L : E ≃L[ℝ] F` computes {name}`localOrientationOfNormedChart`. -/
 private theorem localOrientationOfNormedChart_eq_localOrientationOfOrientedChart_transHomeomorph
     {F : Type w} [NormedAddCommGroup F] [InnerProductSpace ℝ F] (φ : OpenPartialHomeomorph M E)
     {x : M} (hx : x ∈ φ.source) (ω : Orientation ℝ E (Fin (n + 1))) (hE : finrank ℝ E = n + 1)
@@ -647,9 +672,9 @@ variable {M E : Type w} {H : Type v} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [T1Space M] [ChartedSpace H M] [IsManifold I 1 M]
 
 /-- The local homology orientation at a point selected by an orientation of a manifold with a
-boundaryless model over a real normed space `E`. The quotient presentation of manifold orientations
-causes no ambiguity: simultaneously reversing the model orientation and every chart sign preserves
-the signed model orientation in the preferred chart. -/
+boundaryless model over a real normed space {lean}`E`. The quotient presentation of manifold
+orientations causes no ambiguity: simultaneously reversing the model orientation and every chart
+sign preserves the signed model orientation in the preferred chart. -/
 def localOrientationOfManifoldOrientation {n : ℕ}
     (o : Manifold.Orientation I M (Fin (n + 1)))
     (hE : finrank ℝ E = n + 1) (x : M) : LocalOrientation M x (n + 1) :=
@@ -663,9 +688,9 @@ def localOrientationOfManifoldOrientation {n : ℕ}
         rw [← l.flip.orientationAt_eq x, l.orientationAt_flip, l.orientationAt_eq x]
       rw [hchart])
 
-/-- Reading the preferred chart at `x` composed with `I.toHomeomorph` in any real inner product
-space `F` along a continuous linear equivalence `L : E ≃L[ℝ] F` expresses
-`localOrientationOfManifoldOrientation` as an oriented-chart generator. -/
+/-- Reading the preferred chart at {lean}`x` composed with {lean}`I.toHomeomorph` in any real inner
+product space {lean}`F` along a continuous linear equivalence {lean}`L : E ≃L[ℝ] F` expresses
+{name}`localOrientationOfManifoldOrientation` as an oriented-chart generator. -/
 theorem localOrientationOfManifoldOrientation_eq_localOrientationOfOrientedChart_transHomeomorph
     {F : Type w} [NormedAddCommGroup F] [InnerProductSpace ℝ F] {n : ℕ}
     (o : Manifold.Orientation I M (Fin (n + 1))) (hE : finrank ℝ E = n + 1) (x : M)
@@ -734,9 +759,9 @@ theorem localOrientationOfManifoldOrientation_mk {n : ℕ}
       simp
     rw [hrefl, Orientation.map_refl, Equiv.refl_apply]
 
-/-- The local orientation selected by a manifold orientation at `x`, on an inner-product-space
-model, is the oriented-chart generator in the preferred chart at `x` for the orientation of the
-tangent space at `x`. -/
+/-- The local orientation selected by a manifold orientation at {lean}`x`, on an inner-product-space
+model, is the oriented-chart generator in the preferred chart at {lean}`x` for the orientation of
+the tangent space at {lean}`x`. -/
 theorem localOrientationOfManifoldOrientation_eq {n : ℕ}
     (o : Manifold.Orientation 𝓘(ℝ, E) M (Fin (n + 1))) (hE : finrank ℝ E = n + 1) (x : M) :
     localOrientationOfManifoldOrientation o hE x =
@@ -789,9 +814,9 @@ private theorem coe_sign_mul_sign_eq_sign_det [I.Boundaryless]
     simp
   rwa [hext, I.range_eq_univ, fderivWithin_univ, hx] at h
 
-/-- At a point `a` in the source of the preferred chart at `x`, the local orientation selected by
-an orientation lift in the preferred chart at `a` is the one it selects in the preferred chart at
-`x`. -/
+/-- At a point {lean}`a` in the source of the preferred chart at {lean}`x`, the local orientation
+selected by an orientation lift in the preferred chart at {lean}`a` is the one it selects in the
+preferred chart at {lean}`x`. -/
 private theorem localOrientationOfNormedChart_chartAt_eq [I.Boundaryless]
     (l : Manifold.OrientationLift I M (Fin (n + 1))) {x a : M}
     (ha : a ∈ (chartAt H x).source) :
@@ -842,8 +867,8 @@ private theorem localOrientationOfNormedChart_chartAt_eq [I.Boundaryless]
   rcases Int.units_eq_one_or (l.sign a ⟨a, mem_chart_source H a⟩) with h | h <;> simp [h]
 
 omit [T2Space M] in
-/-- Near every point `x`, a closed ball about `x` in the preferred chart at `x` on which the chart
-sign of an orientation lift is constant. -/
+/-- Near every point {lean}`x`, a closed ball about {lean}`x` in the preferred chart at {lean}`x` on
+which the chart sign of an orientation lift is constant. -/
 private theorem exists_closedBall_sign_eq [I.Boundaryless]
     (l : Manifold.OrientationLift I M (Fin (n + 1))) (x : M) :
     ∃ r > 0, closedBall (((chartAt H x).transHomeomorph I.toHomeomorph) x) r ⊆
@@ -878,8 +903,8 @@ section ManifoldTransport
 variable {M E : Type w} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace M] [T2Space M] [ChartedSpace E M] {n : ℕ} (hE : finrank ℝ E = n + 1)
 
-/-- Along a path inside the image under a normed-space chart `φ` of a compact convex subset `K` of
-its target, transport preserves `localOrientationOfNormedChart`. -/
+/-- Along a path inside the image under a normed-space chart {lean}`φ` of a compact convex subset
+{lean}`K` of its target, transport preserves {name}`localOrientationOfNormedChart`. -/
 private theorem localOrientationTransport_localOrientationOfNormedChart
     (φ : OpenPartialHomeomorph M E) (ω : Orientation ℝ E (Fin (n + 1)))
     {K : Set E} (hK : Convex ℝ K) (hKc : IsCompact K) (hKφ : K ⊆ φ.target) {x y : M}
@@ -986,10 +1011,11 @@ variable {M E : Type w} {H : Type v} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [T2Space M] [ChartedSpace H M] [IsManifold I 1 M] [ChartedSpace E M]
   {n : ℕ} (hE : finrank ℝ E = n + 1)
 
-/-- **A smooth orientation is a homological orientation.** An orientation `o` of a `C¹` manifold
-with a boundaryless model over an `(n + 1)`-dimensional real normed space selects, at every point,
-the local orientation of its preferred chart (`TauCeti.localOrientationOfManifoldOrientation`), and
-these local orientations are carried to each other by transport along paths. -/
+/-- *A smooth orientation is a homological orientation.* An orientation {lean}`o` of a $`C^1`
+manifold with a boundaryless model over an $`(n + 1)`-dimensional real normed space selects, at
+every point, the local orientation of its preferred chart
+({name}`TauCeti.localOrientationOfManifoldOrientation`), and these local orientations are carried to
+each other by transport along paths. -/
 def toHomologicalOrientation (o : Manifold.Orientation I M (Fin (n + 1))) :
     HomologicalOrientation M E (n + 1) where
   toFun x := localOrientationOfManifoldOrientation o hE x
@@ -999,8 +1025,8 @@ def toHomologicalOrientation (o : Manifold.Orientation I M (Fin (n + 1))) :
       simp only [localOrientationOfManifoldOrientation, Manifold.Orientation.lift_mk]
       exact localOrientationTransport_chartAt hE l f
 
-/-- The homological orientation of a smooth orientation `o` is, at every point, the local
-orientation selected by `o`. -/
+/-- The homological orientation of a smooth orientation {lean}`o` is, at every point, the local
+orientation selected by {lean}`o`. -/
 @[simp]
 theorem toHomologicalOrientation_apply (o : Manifold.Orientation I M (Fin (n + 1)))
     (x : M) : o.toHomologicalOrientation hE x = localOrientationOfManifoldOrientation o hE x :=
@@ -1013,7 +1039,7 @@ theorem toHomologicalOrientation_neg (o : Manifold.Orientation I M (Fin (n + 1))
   HomologicalOrientation.ext fun x ↦ by
     simp [localOrientationOfManifoldOrientation_neg]
 
-/-- **Distinct smooth orientations have distinct homological orientations.** -/
+/-- *Distinct smooth orientations have distinct homological orientations.* -/
 theorem toHomologicalOrientation_injective :
     Function.Injective (toHomologicalOrientation (I := I) (M := M) hE) := by
   intro o o' h
@@ -1035,8 +1061,8 @@ theorem toHomologicalOrientation_injective :
           (singularHomologyComplSingletonIsoOfFinrankEq _ (chartAt E x) (mem_chart_source E x) hE)
           (localOrientationOfNormedChart _ _ _ hE).property)
 
-/-- On a real inner product space `V`, the constant manifold orientation of `ω` selects at the
-origin the local orientation of `V` selected by `ω`. -/
+/-- On a real inner product space {lean}`V`, the constant manifold orientation of {lean}`ω` selects
+at the origin the local orientation of {lean}`V` selected by {lean}`ω`. -/
 theorem toHomologicalOrientation_model_zero {V : Type w} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] {k : ℕ}
     (ω : _root_.Orientation ℝ V (Fin (k + 1))) (hV : finrank ℝ V = k + 1) :

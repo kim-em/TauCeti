@@ -10,28 +10,32 @@ public import Mathlib.Algebra.Homology.QuasiIso
 public import Mathlib.Algebra.Homology.ShortComplex.Abelian
 public import TauCeti.AlgebraicTopology.Singular.ModuleChains.Basic
 public import TauCeti.AlgebraicTopology.Singular.EilenbergZilber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The simplicial cross product of singular chains with coefficients in a ring
 
-For a commutative ring `k`, the shuffle map of Eilenberg and Mac Lane (`TopCat.shuffle`) with
-coefficients `k` and `k` lands in the singular chains with coefficients in `k ⊗ k`.  Composing with
-the coefficient change along the unitor `k ⊗ k ≅ k` gives the **simplicial cross product**
-`C(X; k) ⊗ C(Y; k) ⟶ C(X × Y; k)` of singular chains with coefficients in `k`.
+For a commutative ring $`k`, the shuffle map of Eilenberg and Mac Lane ({name}`TopCat.shuffle`) with
+coefficients $`k` and $`k` lands in the singular chains with coefficients in $`k \otimes k`.
+Composing with the coefficient change along the unitor $`k \otimes k \cong k` gives the *simplicial
+cross product* $`C(X; k) \otimes C(Y; k) \longrightarrow C(X \times Y; k)` of singular chains with
+coefficients in $`k`.
 
 ## Main definitions and results
 
-* `TauCeti.singularCrossProduct`: the simplicial cross product.
-* `TauCeti.singularCrossProduct_naturality`: its naturality in both spaces.
-* `TauCeti.singularAugment_singularCrossProduct`: the augmentation of the cross product of the
-  chains of two points with coefficients `a` and `b` is `a * b`.
-* `TauCeti.quasiIso_singularCrossProduct`: the simplicial cross product is a quasi-isomorphism
-  (Eilenberg–Zilber).
+* {forward}`TauCeti.singularCrossProduct`: the simplicial cross product.
+* {forward}`TauCeti.singularCrossProduct_naturality`: its naturality in both spaces.
+* {forward}`TauCeti.singularAugment_singularCrossProduct`: the augmentation of the cross product of
+  the chains of two points with coefficients $`a` and $`b` is $`a \cdot b`.
+* {forward}`TauCeti.quasiIso_singularCrossProduct`: the simplicial cross product is a
+  quasi-isomorphism (Eilenberg–Zilber).
 
 ## References
 
-* S. Eilenberg and S. Mac Lane, *On the groups `H(Π, n)`, I*, Ann. of Math. 58 (1953).
-* S. Eilenberg and J. A. Zilber, *On products of complexes*, Amer. J. Math. 75 (1953).
+* S. Eilenberg and S. Mac Lane, _On the groups $`H(\Pi, n)`, I_, Ann. of Math. 58 (1953).
+* S. Eilenberg and J. A. Zilber, _On products of complexes_, Amer. J. Math. 75 (1953).
 -/
 
 public section
@@ -46,9 +50,9 @@ namespace TauCeti
 
 variable (k : Type u) [CommRing k]
 
-/-- The **simplicial cross product** of singular chains with coefficients in `k`,
-`C(X; k) ⊗ C(Y; k) ⟶ C(X × Y; k)`: the shuffle map with the coefficients `k ⊗ k` identified with
-`k` by the unitor. -/
+/-- The *simplicial cross product* of singular chains with coefficients in {lean}`k`,
+$`C(X; k) \otimes C(Y; k) \longrightarrow C(X \times Y; k)`: the shuffle map with the coefficients
+$`k \otimes k` identified with {lean}`k` by the unitor. -/
 def singularCrossProduct (X Y : TopCat.{u}) :
     (singularChains k).obj X ⊗ (singularChains k).obj Y ⟶ (singularChains k).obj (X ⊗ Y) :=
   TopCat.shuffle X Y (𝟙_ (ModuleCat.{u} k)) (𝟙_ (ModuleCat.{u} k)) ≫
@@ -79,7 +83,7 @@ theorem singularCrossProduct_naturality {X X' Y Y' : TopCat.{u}} (f : X ⟶ X') 
     (Category.assoc _ _ _).trans <| (congrArg (_ ≫ ·) h2).trans (Category.assoc _ _ _).symm
 
 /-- The augmentation of the simplicial cross product of the chains of two singular points with
-coefficients `a` and `b` is `a * b`. -/
+coefficients {lean}`a` and {lean}`b` is $`a \cdot b`. -/
 theorem singularAugment_singularCrossProduct (X Y : TopCat.{u})
     (σ : (TopCat.toSSet.obj X) _⦋0⦌) (τ : (TopCat.toSSet.obj Y) _⦋0⦌) (a b : k) :
     singularAugment k (X ⊗ Y) ((singularCrossProduct k X Y).f 0
@@ -107,7 +111,7 @@ theorem singularAugment_singularCrossProduct (X Y : TopCat.{u})
   rw [e4]
   exact singularAugment_simplexChain _ _ _
 
-/-- **The simplicial cross product is a quasi-isomorphism**: the shuffle map is a homotopy
+/-- *The simplicial cross product is a quasi-isomorphism*: the shuffle map is a homotopy
 equivalence (Eilenberg–Zilber), and the coefficient change along the unitor is an isomorphism. -/
 instance quasiIso_singularCrossProduct (X Y : TopCat.{u}) :
     QuasiIso (singularCrossProduct k X Y) := by

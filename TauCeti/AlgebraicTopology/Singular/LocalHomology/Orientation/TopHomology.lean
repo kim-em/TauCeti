@@ -7,41 +7,46 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.FundamentalClass
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Character
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral top homology of a nonorientable manifold
 
-Let `M` be a compact connected topological manifold of dimension `n`, modelled on a real normed
-space `E`. If `M` carries a homological orientation, its fundamental class freely generates
-`Hₙ(M; ℤ)` (`TauCeti.HomologicalOrientation.fundamentalClassEquiv`). This file proves the converse:
-if `M` is not orientable, then `Hₙ(M; ℤ) = 0`
-(`TauCeti.subsingleton_singularHomology_of_isEmpty_homologicalOrientation`).
+Let $`M` be a compact connected topological manifold of dimension $`n`, modelled on a real normed
+space $`E`. If $`M` carries a homological orientation, its fundamental class freely generates
+$`H_n(M; \mathbb{Z})` ({name}`TauCeti.HomologicalOrientation.fundamentalClassEquiv`). This file
+proves the converse: if $`M` is not orientable, then $`H_n(M; \mathbb{Z}) = 0`
+({forward}`TauCeti.subsingleton_singularHomology_of_isEmpty_homologicalOrientation`).
 
-Indeed the image of `Hₙ(M; ℤ)` in the local homology `Hₙ(M, M ∖ {x}; ℤ)` consists of local classes
-fixed by transport along every loop at `x` (`TauCeti.mem_range_localHomologySystemCone_π_app_iff`),
-and a nonzero class maps onto that infinite cyclic group
-(`TauCeti.singularHomologyToLocalHomology_surjective_of_ne_zero`). So a nonzero class makes every
-local orientation at `x` invariant under transport along loops: the orientation character is
-trivial, and `M` is orientable (`TauCeti.nonempty_homologicalOrientation_iff`).
+Indeed the image of $`H_n(M; \mathbb{Z})` in the local homology
+$`H_n(M, M \setminus \{x\}; \mathbb{Z})` consists of local classes fixed by transport along every
+loop at $`x` ({name}`TauCeti.mem_range_localHomologySystemCone_π_app_iff`), and a nonzero class maps
+onto that infinite cyclic group
+({name}`TauCeti.singularHomologyToLocalHomology_surjective_of_ne_zero`). So a nonzero class makes
+every local orientation at $`x` invariant under transport along loops: the orientation character is
+trivial, and $`M` is orientable ({name}`TauCeti.nonempty_homologicalOrientation_iff`).
 
-Together, `Hₙ(M; ℤ)` is nonzero exactly when `M` is orientable
-(`TauCeti.nontrivial_singularHomology_iff_nonempty_homologicalOrientation`). On a nonorientable
-manifold, `Hₙ(M; ℤ) = 0` while `H⁰(M; ℤ) = ℤ`, so integral Poincaré duality needs coefficients
-twisted by the orientation local system, whose top homology is infinite cyclic for a smooth `M`
-(`TauCeti.Manifold.OrientationCover.twistedFundamentalClassEquiv`).
+Together, $`H_n(M; \mathbb{Z})` is nonzero exactly when $`M` is orientable
+({forward}`TauCeti.nontrivial_singularHomology_iff_nonempty_homologicalOrientation`). On a
+nonorientable manifold, $`H_n(M; \mathbb{Z}) = 0` while $`H^0(M; \mathbb{Z}) = \mathbb{Z}`, so
+integral Poincaré duality needs coefficients twisted by the orientation local system, whose top
+homology is infinite cyclic for a smooth $`M`
+({name (scope := "TauCeti.Geometry.Manifold.Orientation.Cover.FundamentalClass")}`TauCeti.Manifold.OrientationCover.twistedFundamentalClassEquiv`).
 
 ## Main results
 
-* `TauCeti.nonempty_homologicalOrientation_of_ne_zero`: a compact connected manifold with a nonzero
-  class in its integral top homology is orientable.
-* `TauCeti.subsingleton_singularHomology_of_isEmpty_homologicalOrientation`: the integral top
-  homology of a compact connected nonorientable manifold vanishes.
-* `TauCeti.nontrivial_singularHomology_iff_nonempty_homologicalOrientation`: the integral top
-  homology of a compact connected manifold is nonzero exactly when it is orientable.
+* {forward}`TauCeti.nonempty_homologicalOrientation_of_ne_zero`: a compact connected manifold with a
+  nonzero class in its integral top homology is orientable.
+* {forward}`TauCeti.subsingleton_singularHomology_of_isEmpty_homologicalOrientation`: the integral
+  top homology of a compact connected nonorientable manifold vanishes.
+* {forward}`TauCeti.nontrivial_singularHomology_iff_nonempty_homologicalOrientation`: the integral
+  top homology of a compact connected manifold is nonzero exactly when it is orientable.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3, Theorem 3.26.
 -/
 
@@ -55,8 +60,9 @@ variable {M E : Type} [TopologicalSpace M] [T2Space M]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M]
   [CompactSpace M] [ConnectedSpace M] {n : ℕ}
 
-/-- **A nonzero integral top class orients a compact connected manifold.** If `Hₙ(M; ℤ)` contains
-a nonzero class, then the compact connected manifold `M` carries a homological orientation. -/
+/-- *A nonzero integral top class orients a compact connected manifold.* If $`H_n(M; \mathbb{Z})`
+contains a nonzero class, then the compact connected manifold {lean}`M` carries a homological
+orientation. -/
 theorem nonempty_homologicalOrientation_of_ne_zero (hn : finrank ℝ E = n)
     {μ : ((TopCat.toSSet.obj (TopCat.of M)).homology (ModuleCat.of ℤ (ULift.{0} ℤ)) n :
       ModuleCat.{0} ℤ)} (hμ : μ ≠ 0) :
@@ -72,8 +78,8 @@ theorem nonempty_homologicalOrientation_of_ne_zero (hn : finrank ℝ E = n)
   rw [coe_localOrientationTransport, ← hν]
   exact localHomologyTransport_singularHomologyToLocalHomology _ hn x ν γ.asHom
 
-/-- **The integral top homology of a nonorientable manifold vanishes.** For a compact connected
-manifold of dimension `n` without a homological orientation, `Hₙ(M; ℤ) = 0`. -/
+/-- *The integral top homology of a nonorientable manifold vanishes.* For a compact connected
+manifold of dimension {lean}`n` without a homological orientation, $`H_n(M; \mathbb{Z}) = 0`. -/
 theorem subsingleton_singularHomology_of_isEmpty_homologicalOrientation (hn : finrank ℝ E = n)
     [IsEmpty (HomologicalOrientation M E n)] :
     Subsingleton ((TopCat.toSSet.obj (TopCat.of M)).homology (ModuleCat.of ℤ (ULift.{0} ℤ)) n :
@@ -81,9 +87,10 @@ theorem subsingleton_singularHomology_of_isEmpty_homologicalOrientation (hn : fi
   subsingleton_of_forall_eq 0 fun _ ↦ by_contra fun hμ ↦
     (nonempty_homologicalOrientation_of_ne_zero hn hμ).elim isEmptyElim
 
-/-- **Orientability is detected by integral top homology.** A compact connected manifold of
-dimension `n` is orientable exactly when `Hₙ(M; ℤ)` is nonzero; it is then infinite cyclic,
-generated by the fundamental class (`TauCeti.HomologicalOrientation.fundamentalClassEquiv`). -/
+/-- *Orientability is detected by integral top homology.* A compact connected manifold of dimension
+{lean}`n` is orientable exactly when $`H_n(M; \mathbb{Z})` is nonzero; it is then infinite cyclic,
+generated by the fundamental class ({name}`TauCeti.HomologicalOrientation.fundamentalClassEquiv`).
+-/
 theorem nontrivial_singularHomology_iff_nonempty_homologicalOrientation (hn : finrank ℝ E = n) :
     Nontrivial ((TopCat.toSSet.obj (TopCat.of M)).homology (ModuleCat.of ℤ (ULift.{0} ℤ)) n :
       ModuleCat.{0} ℤ) ↔ Nonempty (HomologicalOrientation M E n) := by

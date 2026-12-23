@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicTopology.Singular.Lipschitz.Basic
 public import TauCeti.AlgebraicTopology.Singular.Relative
 import TauCeti.Algebra.Homology.HomologicalComplex.QuasiIso
 
+set_option doc.verso true
+
 /-!
 # Relative Lipschitz singular chains
 

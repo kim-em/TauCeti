@@ -7,35 +7,38 @@ module
 
 public import TauCeti.AlgebraicTopology.FundamentalGroupoid.CoverGeneration
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Homological
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homological orientations from local transport invariance
 
-A homological orientation of a manifold `M` (`TauCeti.HomologicalOrientation`) is a family of
+A homological orientation of a manifold $`M` ({name}`TauCeti.HomologicalOrientation`) is a family of
 local orientations carried to itself by transport along every path class. This file shows that it
-suffices to check this along paths that stay in small sets: if every point of `M` has a
-neighbourhood `U` such that transport along every path inside `U` carries the local orientation at
+suffices to check this along paths that stay in small sets: if every point of $`M` has a
+neighbourhood $`U` such that transport along every path inside $`U` carries the local orientation at
 its start to the one at its end, then the family is an orientation
-(`TauCeti.HomologicalOrientation.ofLocal`).
+({forward}`TauCeti.HomologicalOrientation.ofLocal`).
 
 The path classes along which transport preserves the family form a subgroupoid of the fundamental
-groupoid of `M`. It contains the classes of paths inside the given neighbourhoods, and these
+groupoid of $`M`. It contains the classes of paths inside the given neighbourhoods, and these
 generate the whole fundamental groupoid, since a path can be subdivided into pieces each lying in
-one of them (`TauCeti.FundamentalGroupoid.hom_induction`).
+one of them ({name}`TauCeti.FundamentalGroupoid.hom_induction`).
 
 This is how orientations are built from local data, for instance from a product of charts on a
 product of oriented manifolds, where transport along a path inside a compact convex set of a chart
 is a comparison through the local homology along that set
-(`TauCeti.localHomologyRestriction_comp_localHomologyTransport`).
+({name}`TauCeti.localHomologyRestriction_comp_localHomologyTransport`).
 
 ## Main definitions
 
-* `TauCeti.HomologicalOrientation.ofLocal`: the orientation given by a family of local
+* {forward}`TauCeti.HomologicalOrientation.ofLocal`: the orientation given by a family of local
   orientations that is locally invariant under transport.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 3.3, the local
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 3.3, the local
   consistency condition of an orientation.
 -/
 
@@ -54,9 +57,10 @@ namespace HomologicalOrientation
 variable {M E : Type w} [TopologicalSpace M] [T2Space M] [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [ChartedSpace E M] {d : ℕ}
 
-/-- **Orientations from local transport invariance.** A family `z` of local orientations of `M` in
-degree `d` such that every point has a neighbourhood `U` along whose paths transport carries `z` at
-the start of the path to `z` at its end is a homological orientation of `M`. -/
+/-- *Orientations from local transport invariance.* A family {lean}`z` of local orientations of
+{lean}`M` in degree {lean}`d` such that every point has a neighbourhood $`U` along whose paths
+transport carries {lean}`z` at the start of the path to {lean}`z` at its end is a homological
+orientation of {lean}`M`. -/
 def ofLocal (z : ∀ x : M, LocalOrientation M x d)
     (hz : ∀ x : M, ∃ U ∈ 𝓝 x, ∀ {a b : M} (γ : Path a b), (∀ t, γ t ∈ U) →
       localOrientationTransport M E d
@@ -77,7 +81,8 @@ def ofLocal (z : ∀ x : M, LocalOrientation M x d)
     · intro c c' c'' g g' hg hg'
       rw [localOrientationTransport_comp, Equiv.trans_apply, hg, hg']
 
-/-- The local orientations of `TauCeti.HomologicalOrientation.ofLocal z hz` are those of `z`. -/
+/-- The local orientations of {lean}`TauCeti.HomologicalOrientation.ofLocal z hz` are those of
+{lean}`z`. -/
 @[simp]
 theorem ofLocal_apply (z : ∀ x : M, LocalOrientation M x d)
     (hz : ∀ x : M, ∃ U ∈ 𝓝 x, ∀ {a b : M} (γ : Path a b), (∀ t, γ t ∈ U) →

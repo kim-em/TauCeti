@@ -8,23 +8,28 @@ module
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.System
 public import TauCeti.Analysis.Normed.Operator.PositiveDeterminant
 public import TauCeti.Topology.Category.TopPair.ContinuousLinearEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear maps act on local homology by the sign of their determinant
 
-Let `E` be a finite-dimensional real normed space and `f : E →L[ℝ] E` a continuous linear map
-which sends nonzero vectors to nonzero vectors, that is, an invertible linear map. Then `f`
-induces a map of pairs `(E, E ∖ {0}) ⟶ (E, E ∖ {0})`, and the induced map on the local homology
-`Hₖ(E, E ∖ {0})` at the origin is multiplication by the sign `±1` of `det f`
-(`TauCeti.singularHomologyMap_continuousLinearMap_compl_zero`), in every degree and for every
-coefficient object. Equivalently, the restriction of `f` to `E ∖ {0}` acts on the reduced homology
-of `E ∖ {0}` by the same sign
-(`TauCeti.reducedSingularHomologyFunctor_map_continuousLinearMap_compl_zero`).
-In particular, `f` preserves each generator of `H_d(E, E ∖ {0}; ℤ) ≅ ℤ`, `d = dim E`, exactly
-when `det f > 0`, and exchanges the two generators when `det f < 0`.
-More generally, for `U ⊆ E` containing `x` and `c : E`, the affine map `y ↦ c + f (y - x)` acts
-on `Hₖ(U, U ∖ {x}) ⟶ Hₖ(E, E ∖ {c})` as `sign (det f)` times the translation `y ↦ c + (y - x)`
-(`TauCeti.localHomologyMap_affine_eq_sign_det_smul`).
+Let $`E` be a finite-dimensional real normed space and $`f : E \to E` a continuous linear map which
+sends nonzero vectors to nonzero vectors, that is, an invertible linear map. Then $`f` induces a map
+of pairs $`(E, E \setminus \{0\}) \to (E, E \setminus \{0\})`, and the induced map on the local
+homology $`H_k(E, E \setminus \{0\})` at the origin is multiplication by the sign $`\pm1` of
+$`\det f` ({forward}`TauCeti.singularHomologyMap_continuousLinearMap_compl_zero`), in every degree
+and for every coefficient object. Equivalently, the restriction of $`f` to $`E \setminus \{0\}` acts
+on the reduced homology of $`E \setminus \{0\}` by the same sign
+({forward}`TauCeti.reducedSingularHomologyFunctor_map_continuousLinearMap_compl_zero`). In
+particular, $`f` preserves each generator of
+$`H_d(E, E \setminus \{0\}; \mathbb{Z}) \cong \mathbb{Z}`, $`d = \dim E`, exactly when
+$`\det f > 0`, and exchanges the two generators when $`\det f < 0`. More generally, for
+$`U \subseteq E` containing $`x` and $`c : E`, the affine map $`y \mapsto c + f (y - x)` acts on
+$`H_k(U, U \setminus \{x\}) \to H_k(E, E \setminus \{c\})` as $`\operatorname{sign}(\det f)` times
+the translation $`y \mapsto c + (y - x)`
+({forward}`TauCeti.localHomologyMap_affine_eq_sign_det_smul`).
 
 This is the linear case of the comparison between the local homology orientations of a manifold
 and the orientations of its tangent spaces: the derivative of a chart transition acts on local
@@ -33,30 +38,30 @@ homology by the sign of its Jacobian.
 The proof has two steps.
 
 * A map of positive determinant is joined to the identity by a path of linear maps of positive
-  determinant (`ContinuousLinearMap.exists_contDiff_det_pos`). This path is a homotopy of maps of
-  pairs from the identity, so the map acts as the identity.
-* In a Euclidean space a map `f` of negative determinant is `(f ∘ r) ∘ r` for a hyperplane
-  reflection `r`, where `f ∘ r` has positive determinant. The reflection commutes with radial
-  projection of `E ∖ {0}` onto the unit sphere, on whose homology it acts by `-1`
-  (`TauCeti.reducedSingularHomologyFunctor_map_reflection_unitSphereMap`), and the reduced
-  connecting morphism of `(E, E ∖ {0})`, an isomorphism since `E` is contractible, carries this
-  to local homology. A general finite-dimensional real normed space is reduced to the Euclidean
-  case by a continuous linear equivalence, which does not change determinants.
+  determinant ({name}`ContinuousLinearMap.exists_contDiff_det_pos`). This path is a homotopy of maps
+  of pairs from the identity, so the map acts as the identity.
+* In a Euclidean space a map $`f` of negative determinant is $`(f \circ r) \circ r` for a hyperplane
+  reflection $`r`, where $`f \circ r` has positive determinant. The reflection commutes with radial
+  projection of $`E \setminus \{0\}` onto the unit sphere, on whose homology it acts by $`-1`
+  ({name}`TauCeti.reducedSingularHomologyFunctor_map_reflection_unitSphereMap`), and the reduced
+  connecting morphism of $`(E, E \setminus \{0\})`, an isomorphism since $`E` is contractible,
+  carries this to local homology. A general finite-dimensional real normed space is reduced to the
+  Euclidean case by a continuous linear equivalence, which does not change determinants.
 
 ## Main results
 
-* `TauCeti.singularHomologyMap_continuousLinearMap_compl_zero`: an invertible continuous linear map
-  acts on `Hₖ(E, E ∖ {0})` by `sign (det f)`.
-* `TauCeti.reducedSingularHomologyFunctor_map_continuousLinearMap_compl_zero`: it acts on the
-  reduced homology of `E ∖ {0}` by `sign (det f)`.
-* `TauCeti.localHomologyMap_continuousLinearMap_eq_sign_det_smul`: the same statement for the
-  local homology map of `f` at the origin.
-* `TauCeti.localHomologyMap_affine_eq_sign_det_smul`: an affine map with linear part `f` acts on
-  local homology by `sign (det f)`, relative to the translation.
+* {forward}`TauCeti.singularHomologyMap_continuousLinearMap_compl_zero`: an invertible continuous
+  linear map acts on $`H_k(E, E \setminus \{0\})` by $`\operatorname{sign}(\det f)`.
+* {forward}`TauCeti.reducedSingularHomologyFunctor_map_continuousLinearMap_compl_zero`: it acts on
+  the reduced homology of $`E \setminus \{0\}` by $`\operatorname{sign}(\det f)`.
+* {forward}`TauCeti.localHomologyMap_continuousLinearMap_eq_sign_det_smul`: the same statement for
+  the local homology map of $`f` at the origin.
+* {forward}`TauCeti.localHomologyMap_affine_eq_sign_det_smul`: an affine map with linear part $`f`
+  acts on local homology by $`\operatorname{sign}(\det f)`, relative to the translation.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.2, the degree of a reflection of a sphere and of the antipodal map, and Section 3.3,
   local orientations.
 -/
@@ -77,14 +82,15 @@ section Normed
 
 variable {E : Type w} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The map of pairs `(E, E ∖ {0}) ⟶ (E, E ∖ {0})` induced by a continuous linear map `f` that
-sends nonzero vectors to nonzero vectors. -/
+/-- The map of pairs $`(E, E \setminus \{0\}) \to (E, E \setminus \{0\})` induced by a continuous
+linear map {lean}`f` that sends nonzero vectors to nonzero vectors. -/
 private abbrev complZeroMap (f : E →L[ℝ] E) (hf : Set.MapsTo f ({0}ᶜ : Set E) {0}ᶜ) :
     TopPair.ofSubset ({0}ᶜ : Set (TopCat.of E)) ⟶ TopPair.ofSubset ({0}ᶜ : Set (TopCat.of E)) :=
   TopPair.ofSubsetMap (TopCat.ofHom
       (ContinuousMap.ofClass f)) hf
 
-/-- The subspace component of `complZeroMap f hf` is the restriction of `f` to `E ∖ {0}`. -/
+/-- The subspace component of {lean}`complZeroMap f hf` is the restriction of {lean}`f` to
+$`E \setminus \{0\}`. -/
 private lemma snd_complZeroMap (f : E →L[ℝ] E) (hf : Set.MapsTo f ({0}ᶜ : Set E) {0}ᶜ) :
     TopPair.Hom.snd (complZeroMap f hf) =
       TopCat.ofHom ⟨hf.restrict, (map_continuous f).restrict hf⟩ := by
@@ -93,9 +99,9 @@ private lemma snd_complZeroMap (f : E →L[ℝ] E) (hf : Set.MapsTo f ({0}ᶜ : 
       (TopCat.ofHom
           (ContinuousMap.ofClass f)) hf x)
 
-/-- **A linear map of positive determinant acts trivially on local homology at the origin.** A
-path of maps of positive determinant from the identity to `f` is a homotopy of maps of pairs
-`(E, E ∖ {0}) ⟶ (E, E ∖ {0})`. -/
+/-- *A linear map of positive determinant acts trivially on local homology at the origin.* A
+path of maps of positive determinant from the identity to {lean}`f` is a homotopy of maps of pairs
+$`(E, E \setminus \{0\}) \to (E, E \setminus \{0\})`. -/
 private lemma singularHomologyMap_complZeroMap_of_det_pos [FiniteDimensional ℝ E]
     (f : E →L[ℝ] E) (hf : Set.MapsTo f ({0}ᶜ : Set E) {0}ᶜ) (hdet : 0 < f.det) (k : ℕ) :
     TopPair.singularHomologyMap (complZeroMap f hf) R k = 𝟙 _ := by
@@ -115,16 +121,17 @@ private lemma singularHomologyMap_complZeroMap_of_det_pos [FiniteDimensional ℝ
     TopPair.singularHomologyMap_id] at h
   exact h.symm
 
-/-- The reduced connecting morphism of `(E, E ∖ {0})` is an isomorphism, since `E` is contractible.
-Instance search does not see through the ambient space of `TopPair.ofSubset`, so the
-contractibility of `E` is supplied explicitly. -/
+/-- The reduced connecting morphism of $`(E, E \setminus \{0\})` is an isomorphism, since {lean}`E`
+is contractible. Instance search does not see through the ambient space of {name}`TopPair.ofSubset`,
+so the contractibility of {lean}`E` is supplied explicitly. -/
 private instance isIso_reducedSingularHomologyδ_complZero (k : ℕ) :
     IsIso ((TopPair.ofSubset ({0}ᶜ : Set (TopCat.of E))).reducedSingularHomologyδ R k) :=
   @TopPair.isIso_reducedSingularHomologyδ_of_contractibleSpace _ _ _ _
     (TopPair.ofSubset ({0}ᶜ : Set (TopCat.of E))) R (inferInstanceAs (ContractibleSpace E)) k
 
-/-- If the conjugate `e ∘ f ∘ e⁻¹` of `f` by a continuous linear equivalence `e : E ≃L[ℝ] F` acts
-on `Hₖ(F, F ∖ {0})` by an integer `s`, then `f` acts on `Hₖ(E, E ∖ {0})` by `s`. -/
+/-- If the conjugate $`e \circ f \circ e^{-1}` of {lean}`f` by a continuous linear equivalence
+{lean}`e : E ≃L[ℝ] F` acts on $`H_k(F, F \setminus \{0\})` by an integer {lean}`s`, then {lean}`f`
+acts on $`H_k(E, E \setminus \{0\})` by {lean}`s`. -/
 private lemma singularHomologyMap_complZeroMap_of_conj {F : Type w} [NormedAddCommGroup F]
     [NormedSpace ℝ F] (e : E ≃L[ℝ] F) (f : E →L[ℝ] E) (hf : Set.MapsTo f ({0}ᶜ : Set E) {0}ᶜ)
     (hf' : Set.MapsTo ((e : E →L[ℝ] F).comp (f.comp (e.symm : F →L[ℝ] E))) ({0}ᶜ : Set F) {0}ᶜ)
@@ -149,9 +156,10 @@ private lemma singularHomologyMap_complZeroMap_of_conj {F : Type w} [NormedAddCo
         rw [h, Preadditive.zsmul_comp, Category.id_comp, Preadditive.comp_zsmul,
           ← TopPair.singularHomologyMap_comp, hinv, TopPair.singularHomologyMap_id]
 
-/-- The map of pairs `(E, E ∖ {0}) ≅ (F, F ∖ {0})` induced by a continuous linear equivalence `f`
-acts on homology as the map `Hₖ(E, E ∖ {0}) ⟶ Hₖ(F, F ∖ {0})` of local homology at the origin
-induced by `f`. -/
+/-- The map of pairs $`(E, E \setminus \{0\}) \cong (F, F \setminus \{0\})` induced by a continuous
+linear equivalence {lean}`f` acts on homology as the map
+$`H_k(E, E \setminus \{0\}) \to H_k(F, F \setminus \{0\})` of local homology at the origin induced
+by {lean}`f`. -/
 theorem _root_.ContinuousLinearEquiv.singularHomologyMap_complZeroPairIso_hom_eq_localHomologyMap
     {F : Type w} [NormedAddCommGroup F] [NormedSpace ℝ F] (f : E ≃L[ℝ] F) (k : ℕ) :
     TopPair.singularHomologyMap f.complZeroPairIso.hom R k =
@@ -166,9 +174,9 @@ section Euclidean
 
 variable {F : Type w} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- A hyperplane reflection of a real inner product space of dimension `n + 1` acts by `-1` on
-the local homology `Hₙ₊₁(F, F ∖ {0})`: it commutes with radial projection onto the unit sphere,
-on whose homology it acts by `-1`. -/
+/-- A hyperplane reflection of a real inner product space of dimension $`n + 1` acts by $`-1` on the
+local homology $`H_{n+1}(F, F \setminus \{0\})`: it commutes with radial projection onto the unit
+sphere, on whose homology it acts by $`-1`. -/
 private lemma singularHomologyMap_complZeroMap_reflection {n : ℕ} (hF : finrank ℝ F = n + 1)
     {v : F} (hv : v ≠ 0) (hr : Set.MapsTo ((ℝ ∙ v)ᗮ.reflection : F →L[ℝ] F) ({0}ᶜ : Set F) {0}ᶜ) :
     TopPair.singularHomologyMap (complZeroMap _ hr) R (n + 1) = (-1 : ℤ) • 𝟙 _ := by
@@ -197,8 +205,8 @@ private lemma singularHomologyMap_complZeroMap_reflection {n : ℕ} (hF : finran
   rw [Preadditive.comp_neg, Category.comp_id, neg_one_smul]
   exact ((Preadditive.neg_comp _ _).trans (congrArg Neg.neg (Category.id_comp _))).symm
 
-/-- **A linear map of negative determinant acts by `-1` on top local homology**, in a real inner
-product space of dimension `n + 1`. Composing with a hyperplane reflection reduces to positive
+/-- *A linear map of negative determinant acts by $`-1` on top local homology*, in a real inner
+product space of dimension $`n + 1`. Composing with a hyperplane reflection reduces to positive
 determinant. -/
 private lemma singularHomologyMap_complZeroMap_of_det_neg {n : ℕ} (hF : finrank ℝ F = n + 1)
     (f : F →L[ℝ] F) (hf : Set.MapsTo f ({0}ᶜ : Set F) {0}ᶜ) (hdet : f.det < 0) :
@@ -230,11 +238,11 @@ end Euclidean
 
 variable {E : Type w} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **An invertible linear map acts on local homology by the sign of its determinant.** Let `E`
-be a finite-dimensional real normed space and `f : E →L[ℝ] E` a continuous linear map sending
+/-- *An invertible linear map acts on local homology by the sign of its determinant.* Let {lean}`E`
+be a finite-dimensional real normed space and {lean}`f : E →L[ℝ] E` a continuous linear map sending
 nonzero vectors to nonzero vectors, that is, an invertible one. Then the map of pairs
-`(E, E ∖ {0}) ⟶ (E, E ∖ {0})` induced by `f` acts on `Hₖ(E, E ∖ {0})` by `sign (det f) = ±1`, in
-every degree `k`. -/
+$`(E, E \setminus \{0\}) \to (E, E \setminus \{0\})` induced by {lean}`f` acts on
+$`H_k(E, E \setminus \{0\})` by $`\operatorname{sign}(\det f) = \pm1`, in every degree {lean}`k`. -/
 theorem singularHomologyMap_continuousLinearMap_compl_zero (f : E →L[ℝ] E)
     (hf : Set.MapsTo f ({0}ᶜ : Set E) {0}ᶜ) (k : ℕ) :
     TopPair.singularHomologyMap (TopPair.ofSubsetMap
@@ -266,10 +274,10 @@ theorem singularHomologyMap_continuousLinearMap_compl_zero (f : E →L[ℝ] E)
   · rw [sign_pos hdet, SignType.coe_one, one_smul]
     exact singularHomologyMap_complZeroMap_of_det_pos R f hf hdet k
 
-/-- **An invertible linear map acts on the reduced homology of the punctured space by the sign of
-its determinant.** The restriction to `E ∖ {0}` of a continuous linear map `f : E →L[ℝ] E` sending
-nonzero vectors to nonzero vectors acts on the reduced homology of `E ∖ {0}` by
-`sign (det f) = ±1`, in every degree. -/
+/-- *An invertible linear map acts on the reduced homology of the punctured space by the sign of its
+determinant.* The restriction to $`E \setminus \{0\}` of a continuous linear map
+{lean}`f : E →L[ℝ] E` sending nonzero vectors to nonzero vectors acts on the reduced homology of
+$`E \setminus \{0\}` by $`\operatorname{sign}(\det f) = \pm1`, in every degree. -/
 theorem reducedSingularHomologyFunctor_map_continuousLinearMap_compl_zero (f : E →L[ℝ] E)
     (hf : Set.MapsTo f ({0}ᶜ : Set E) {0}ᶜ) (k : ℕ) :
     (reducedSingularHomologyFunctor R k).map
@@ -279,20 +287,21 @@ theorem reducedSingularHomologyFunctor_map_continuousLinearMap_compl_zero (f : E
     (singularHomologyMap_continuousLinearMap_compl_zero R f hf (k + 1))
   rwa [snd_complZeroMap] at h
 
-/-- **An invertible linear map acts on the local homology at the origin by the sign of its
-determinant.** The form of `TauCeti.singularHomologyMap_continuousLinearMap_compl_zero` for the
-local homology map of `f : E →L[ℝ] E` at `0`, where the hypothesis that `f` sends no nonzero vector
-to `0` is the one `TauCeti.localHomologyMap` asks for. -/
+/-- *An invertible linear map acts on the local homology at the origin by the sign of its
+determinant.* The form of {name}`TauCeti.singularHomologyMap_continuousLinearMap_compl_zero` for the
+local homology map of {lean}`f : E →L[ℝ] E` at $`0`, where the hypothesis that {lean}`f` sends no
+nonzero vector to $`0` is the one {name}`TauCeti.localHomologyMap` asks for. -/
 theorem localHomologyMap_continuousLinearMap_eq_sign_det_smul (f : E →L[ℝ] E)
     (hf : ContinuousMap.ofClass f ⁻¹' {0} ⊆ {0}) (k : ℕ) :
     localHomologyMap R (ContinuousMap.ofClass f) hf k = (SignType.sign f.det : ℤ) • 𝟙 _ := by
   rw [localHomologyMap_def]
   exact singularHomologyMap_continuousLinearMap_compl_zero R f _ k
 
-/-- **Affine maps act on local homology by the sign of their determinant.** Let `U ⊆ E` contain
-`x`, let `c : E`, and let `f'` be a continuous linear map with `det f' ≠ 0`. The map
-`Hₖ(U, U ∖ {x}) ⟶ Hₖ(E, E ∖ {c})` induced by the affine map `y ↦ c + f' (y - x)` is `sign (det f')`
-times the map induced by the translation `y ↦ c + (y - x)`. -/
+/-- *Affine maps act on local homology by the sign of their determinant.* Let $`U \subseteq E`
+contain {lean}`x`, let $`c : E`, and let {lean}`f'` be a continuous linear map with
+$`\det f' \ne 0`. The map $`H_k(U, U \setminus \{x\}) \to H_k(E, E \setminus \{c\})` induced by the
+affine map $`y \mapsto c + f' (y - x)` is $`\operatorname{sign}(\det f')` times the map induced by
+the translation $`y \mapsto c + (y - x)`. -/
 theorem localHomologyMap_affine_eq_sign_det_smul {U : Set E} {x : E} (hx : x ∈ U) (c : E)
     {f' : E →L[ℝ] E} (hdet : f'.det ≠ 0) (k : ℕ) :
     localHomologyMap R (⟨fun y : U ↦ c + f' (y - x), by fun_prop⟩ : C(U, E))

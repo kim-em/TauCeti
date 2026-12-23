@@ -8,54 +8,61 @@ module
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Compact
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Model
 public import TauCeti.Topology.Homotopy.QuadrantComplement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local homology of compact sets in manifolds with corners
 
-Let `V` be a real normed space and `ι` a finite type. The quadrant
+Let $`V` be a real normed space and $`\iota` a finite type. The quadrant
 
-`Q = {(v, t) ∈ V × ℝ^ι | t_i ≥ 0 for all i}`
+$`Q = \{(v, t) \in V \times \mathbb{R}^{\iota} \mid t_i \ge 0 \text{ for all } i\}`
 
-is the local model of a topological manifold with corners of dimension `n = dim V + |ι|`, whose
-corner coordinates are the `t_i`. This file proves that the local homology `Hₖ(Q, Q ∖ A)` of every
-compact `A ⊆ Q` vanishes for `k > n` (`TauCeti.isZero_localHomology_quadrant_of_isCompact`), with
-coefficients in a module, and transports this along charts: for a space locally homeomorphic to
-open subsets of `Q`, local homology along compact sets vanishes above `n`
-(`TauCeti.isZero_localHomology_of_isCompact_quadrant`). This is Hatcher's Lemma 3.27(b) for
-manifolds with corners; the boundaryless case is `TauCeti.isZero_localHomology_of_isCompact`, and
-the half-space case is `TauCeti.isZero_localHomology_of_isCompact_halfSpace`.
+is the local model of a topological manifold with corners of dimension $`n = \dim V + |\iota|`,
+whose corner coordinates are the $`t_i`. This file proves that the local homology
+$`H_k(Q, Q \setminus A)` of every compact $`A \subseteq Q` vanishes for $`k > n`
+({forward}`TauCeti.isZero_localHomology_quadrant_of_isCompact`), with coefficients in a module, and
+transports this along charts: for a space locally homeomorphic to open subsets of $`Q`, local
+homology along compact sets vanishes above $`n`
+({forward}`TauCeti.isZero_localHomology_of_isCompact_quadrant`). This is Hatcher's Lemma 3.27(b) for
+manifolds with corners; the boundaryless case is {name}`TauCeti.isZero_localHomology_of_isCompact`,
+and the half-space case is
+{name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.HalfSpace")}`TauCeti.isZero_localHomology_of_isCompact_halfSpace`.
 
-The proof runs Hatcher's Mayer–Vietoris argument over *boxes*
-`C × ∏_i [a_i, b_i]`, intersected with `Q`, for compact convex `C ⊆ V`. They are closed under
-intersections, and for the sup norm of `V × ℝ^ι` every closed ball of `Q` is one, so every
-neighbourhood of a compact `A` contains a finite union of boxes covering `A`. There are two kinds
+The proof runs Hatcher's Mayer–Vietoris argument over _boxes_ $`C \times \prod_i [a_i, b_i]`,
+intersected with $`Q`, for compact convex $`C \subseteq V`. They are closed under intersections, and
+for the sup norm of $`V \times \mathbb{R}^{\iota}` every closed ball of $`Q` is one, so every
+neighbourhood of a compact $`A` contains a finite union of boxes covering $`A`. There are two kinds
 of boxes.
 
-* **Interior boxes.** If every `a_i` is positive, the box lies in the open subset `t > 0` of `Q`,
-  which is open in `V × ℝ^ι`, and its local homology is that of `V × ℝ^ι`, where it vanishes above
-  the dimension (`TauCeti.isZero_localHomology_subtype_of_isOpen`).
-* **Boundary boxes.** If `a_j ≤ 0` for some `j`, pushing points of `Q` in the direction of the
-  corner coordinate `t_j` never enters the box from outside, and moves every point to the convex
-  region `t_j ≥ b_j + 1` of `Q`, which misses the box. So `Q ∖ box` is contractible
-  (`TauCeti.contractibleSpace_quadrant_diff`), and the local homology of `Q` along the box
-  vanishes in every degree.
+* *Interior boxes.* If every $`a_i` is positive, the box lies in the open subset $`t > 0` of $`Q`,
+  which is open in $`V \times \mathbb{R}^{\iota}`, and its local homology is that of
+  $`V \times \mathbb{R}^{\iota}`, where it vanishes above the dimension
+  ({name}`TauCeti.isZero_localHomology_subtype_of_isOpen`).
+* *Boundary boxes.* If $`a_j \le 0` for some $`j`, pushing points of $`Q` in the direction of the
+  corner coordinate $`t_j` never enters the box from outside, and moves every point to the convex
+  region $`t_j \ge b_j + 1` of $`Q`, which misses the box. So $`Q \setminus \operatorname{box}` is
+  contractible ({name}`TauCeti.contractibleSpace_quadrant_diff`), and the local homology of $`Q`
+  along the box vanishes in every degree.
 
 ## Main results
 
-* `TauCeti.isZero_localHomology_quadrant_prod_pi`: local homology of `Q` along a box vanishes
-  above the dimension.
-* `TauCeti.isZero_localHomology_quadrant_of_isCompact`: local homology of `Q` along compact sets
+* {forward}`TauCeti.isZero_localHomology_quadrant_prod_pi`: local homology of $`Q` along a box
   vanishes above the dimension.
-* `TauCeti.isZero_localHomology_of_homeomorph_quadrant`: the same along compact subsets of an
-  open set homeomorphic to an open subset of `Q`.
-* `TauCeti.isZero_localHomology_of_homeomorph_prod_nnreal_quadrant`: the same for an open subset
-  of `(V × ℝ≥0) × W × ℝ^ι` with `t ≥ 0`, whose half-line factor is one more corner coordinate.
-* `TauCeti.isZero_localHomology_of_isCompact_quadrant`: the same along compact subsets of a space
-  charted on `Q`.
+* {forward}`TauCeti.isZero_localHomology_quadrant_of_isCompact`: local homology of $`Q` along
+  compact sets vanishes above the dimension.
+* {forward}`TauCeti.isZero_localHomology_of_homeomorph_quadrant`: the same along compact subsets of
+  an open set homeomorphic to an open subset of $`Q`.
+* {forward}`TauCeti.isZero_localHomology_of_homeomorph_prod_nnreal_quadrant`: the same for an open
+  subset of $`(V \times \mathbb{R}\ge0) \times W \times \mathbb{R}^{\iota}` with $`t \ge 0`, whose
+  half-line factor is one more corner coordinate.
+* {forward}`TauCeti.isZero_localHomology_of_isCompact_quadrant`: the same along compact subsets of a
+  space charted on $`Q`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 3.3, Lemma 3.27.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 3.3, Lemma 3.27.
 * J. Pardon, *An algebraic approach to virtual fundamental cycles on moduli spaces of
   pseudo-holomorphic curves*, Geom. Topol. 20 (2016), 779–1034, Section 4.2, where deformation
   spaces are topological manifolds with corners, and Appendix A.6.
@@ -79,12 +86,13 @@ variable {𝒞 : Type*} [Category 𝒞] [HasCoproducts.{w} 𝒞] [Abelian 𝒞] 
   {V : Type w} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {ι : Type w} [Fintype ι] {n : ℕ}
 
-/-- **Local homology of the quadrant along a box vanishes above the dimension.** Let `V` be a real
-normed space and `ι` a finite type with `dim V + |ι| = n`, and let `C ⊆ V` be compact and convex.
-For the box `K` of points `(v, t)` of the quadrant `Q = {t ≥ 0}` with `v ∈ C` and
-`a_i ≤ t_i ≤ b_i`, `Hₖ(Q, Q ∖ K)` vanishes for `k > n`. If some `a_j ≤ 0`, it vanishes in every
-degree, since `Q ∖ K` is contractible (`TauCeti.contractibleSpace_quadrant_diff`); otherwise `K`
-lies in the open subset `t > 0` of `Q`, where local homology is that of `V × ℝ^ι`. -/
+/-- *Local homology of the quadrant along a box vanishes above the dimension.* Let {lean}`V` be a
+real normed space and {lean}`ι` a finite type with $`\dim V + |\iota| = n`, and let $`C \subseteq V`
+be compact and convex. For the box $`K` of points $`(v, t)` of the quadrant $`Q = \{t \ge 0\}` with
+$`v \in C` and $`a_i \le t_i \le b_i`, $`H_k(Q, Q \setminus K)` vanishes for $`k > n`. If some
+$`a_j \le 0`, it vanishes in every degree, since $`Q \setminus K` is contractible
+({name}`TauCeti.contractibleSpace_quadrant_diff`); otherwise $`K` lies in the open subset $`t > 0`
+of $`Q`, where local homology is that of $`V \times \mathbb{R}^{\iota}`. -/
 theorem isZero_localHomology_quadrant_prod_pi (hn : finrank ℝ V + Fintype.card ι = n)
     {C : Set V} (hCv : Convex ℝ C) (hCc : IsCompact C) (a b : ι → ℝ) {k : ℕ} (hk : n < k) :
     IsZero (localHomology R (Subtype.val ⁻¹' (C ×ˢ univ.pi fun i ↦ Icc (a i) (b i)) :
@@ -130,7 +138,7 @@ theorem isZero_localHomology_quadrant_prod_pi (hn : finrank ℝ V + Fintype.card
       · simpa [Pi.single_eq_of_ne hij] using hyi
 
 omit [NormedSpace ℝ V] [FiniteDimensional ℝ V] in
-/-- For the sup norm of `V × ℝ^ι`, a closed ball of the quadrant is a box. -/
+/-- For the sup norm of $`V \times \mathbb{R}^{\iota}`, a closed ball of the quadrant is a box. -/
 private lemma closedBall_quadrant_eq (x : ↥{m : V × (ι → ℝ) | ∀ i, 0 ≤ m.2 i}) {r : ℝ}
     (hr : 0 ≤ r) : closedBall x r = Subtype.val ⁻¹'
       (closedBall (x : V × (ι → ℝ)).1 r ×ˢ
@@ -145,11 +153,12 @@ private lemma closedBall_quadrant_eq (x : ↥{m : V × (ι → ℝ) | ∀ i, 0 �
 
 variable {Λ : Type w} [Ring Λ] (N : ModuleCat.{w} Λ)
 
-/-- **Local homology of the quadrant along compact sets vanishes above the dimension.** Let `V` be
-a real normed space and `ι` a finite type with `dim V + |ι| = n`. For every compact subset `A` of
-the quadrant `Q = {(v, t) ∈ V × ℝ^ι | t ≥ 0}`, `Hₖ(Q, Q ∖ A)` vanishes for `k > n`. Every
-neighbourhood of `A` contains a finite union of closed balls of `Q` covering `A`; these are boxes
-(`TauCeti.isZero_localHomology_quadrant_prod_pi`), and so are their intersections, so the
+/-- *Local homology of the quadrant along compact sets vanishes above the dimension.* Let {lean}`V`
+be a real normed space and {lean}`ι` a finite type with $`\dim V + |\iota| = n`. For every compact
+subset {lean}`A` of the quadrant $`Q = \{(v, t) \in V \times \mathbb{R}^{\iota} \mid t \ge 0\}`,
+$`H_k(Q, Q \setminus A)` vanishes for $`k > n`. Every neighbourhood of {lean}`A` contains a finite
+union of closed balls of $`Q` covering {lean}`A`; these are boxes
+({name}`TauCeti.isZero_localHomology_quadrant_prod_pi`), and so are their intersections, so the
 Mayer–Vietoris sequence applies. -/
 theorem isZero_localHomology_quadrant_of_isCompact (hn : finrank ℝ V + Fintype.card ι = n)
     {A : Set ↥{m : V × (ι → ℝ) | ∀ i, 0 ≤ m.2 i}} (hA : IsCompact A) {k : ℕ} (hk : n < k) :
@@ -182,11 +191,12 @@ theorem isZero_localHomology_quadrant_of_isCompact (hn : finrank ℝ V + Fintype
 
 variable {M : Type w} [TopologicalSpace M] [T2Space M]
 
-/-- **Local homology along compact subsets of a quadrant chart vanishes above the dimension.** Let
-`U` be an open subset of a Hausdorff space `M`, homeomorphic to `O ∩ Q` for an open subset `O` of
-`V × ℝ^ι` and the quadrant `Q = {t ≥ 0}`, with `dim V + |ι| = n`. For every compact `B ⊆ U`,
-`Hₖ(M, M ∖ B)` vanishes for `k > n`: excision along `U` and along the open subset `O ∩ Q` of `Q`
-computes it in `Q` (`TauCeti.isZero_localHomology_quadrant_of_isCompact`). -/
+/-- *Local homology along compact subsets of a quadrant chart vanishes above the dimension.* Let
+{lean}`U` be an open subset of a Hausdorff space {lean}`M`, homeomorphic to $`O \cap Q` for an open
+subset {lean}`O` of $`V \times \mathbb{R}^{\iota}` and the quadrant $`Q = \{t \ge 0\}`, with
+$`\dim V + |\iota| = n`. For every compact $`B \subseteq U`, $`H_k(M, M \setminus B)` vanishes for
+$`k > n`: excision along {lean}`U` and along the open subset $`O \cap Q` of $`Q` computes it in $`Q`
+({name}`TauCeti.isZero_localHomology_quadrant_of_isCompact`). -/
 theorem isZero_localHomology_of_homeomorph_quadrant (hn : finrank ℝ V + Fintype.card ι = n)
     {U : Set M} (hU : IsOpen U) {O : Set (V × (ι → ℝ))} (hO : IsOpen O)
     (φ : U ≃ₜ ↥(O ∩ {m : V × (ι → ℝ) | ∀ i, 0 ≤ m.2 i})) {B : Set M} (hB : IsCompact B)
@@ -210,10 +220,11 @@ theorem isZero_localHomology_of_homeomorph_quadrant (hn : finrank ℝ V + Fintyp
     (hB'.image e.continuous).isClosed (image_subset_range _ _) k).2
     (isZero_localHomology_quadrant_of_isCompact N hn (hB'.image e.continuous) hk)
 
-/-- **Local homology of a compact subset of a manifold with corners vanishes above the
-dimension** (Hatcher, Lemma 3.27(b), for manifolds with corners). Let `M` be a Hausdorff space
-charted on the quadrant `{(v, t) ∈ V × ℝ^ι | t ≥ 0}`, with `dim V + |ι| = n`. For every compact
-`A ⊆ M`, `Hₖ(M, M ∖ A)` vanishes for `k > n`. -/
+/-- *Local homology of a compact subset of a manifold with corners vanishes above the dimension*
+(Hatcher, Lemma 3.27(b), for manifolds with corners). Let {lean}`M` be a Hausdorff space charted on
+the quadrant $`\{(v, t) \in V \times \mathbb{R}^{\iota} \mid t \ge 0\}`, with
+$`\dim V + |\iota| = n`. For every compact $`A \subseteq M`, $`H_k(M, M \setminus A)` vanishes for
+$`k > n`. -/
 theorem isZero_localHomology_of_isCompact_quadrant
     [ChartedSpace ↥{m : V × (ι → ℝ) | ∀ i, 0 ≤ m.2 i} M] (hn : finrank ℝ V + Fintype.card ι = n)
     {A : Set M} (hA : IsCompact A) {k : ℕ} (hk : n < k) : IsZero (localHomology N A k) := by
@@ -241,14 +252,18 @@ variable {Λ : Type (max v w)} [Ring Λ] (N : ModuleCat.{max v w} Λ)
   {W : Type w} [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
   {ι : Type (max v w)} [Fintype ι] {M : Type (max v w)} [TopologicalSpace M] [T2Space M] {n : ℕ}
 
-/-- **Local homology along compact subsets of a corner chart with a half-line factor vanishes
-above the dimension.** Let `U` be an open subset of a Hausdorff space `M`, homeomorphic to `O ∩ Q`
-for an open subset `O` of `(V × ℝ≥0) × W × ℝ^ι` and the quadrant `Q = {t ≥ 0}` of its last factor,
-with `dim V + 1 + dim W + |ι| = n`. For every compact `B ⊆ U`, `Hₖ(M, M ∖ B)` vanishes for `k > n`:
-the half-line `ℝ≥0` is one more corner coordinate, so `Q` is the quadrant of
-`(V × W) × ℝ^(Option ι)` (`TauCeti.isZero_localHomology_of_homeomorph_quadrant`). Such charts are
-the corner charts of manifolds with corners whose first factor is a half-space
-`EuclideanHalfSpace (m + 1) ≃ₜ ℝ^m × ℝ≥0`. -/
+/-- *Local homology along compact subsets of a corner chart with a half-line factor vanishes above
+the dimension.* Let {lean}`U` be an open subset of a Hausdorff space {lean}`M`, homeomorphic to
+$`O \cap Q` for an open subset {lean}`O` of
+$`(V \times \mathbb{R}\ge0) \times W \times \mathbb{R}^{\iota}` and the quadrant $`Q = \{t \ge 0\}`
+of its last factor, with $`\dim V + 1 + \dim W + |\iota| = n`. For every compact $`B \subseteq U`,
+$`H_k(M, M \setminus B)` vanishes for $`k > n`: the half-line $`\mathbb{R}\ge0` is one more corner
+coordinate, so $`Q` is the quadrant of
+$`(V \times W) \times \mathbb{R}^{\operatorname{Option}(\iota)}`
+({name}`TauCeti.isZero_localHomology_of_homeomorph_quadrant`). Such charts are the corner charts of
+manifolds with corners whose first factor is a half-space
+$`\operatorname{EuclideanHalfSpace}(m + 1) \simeq_{t} \mathbb{R}^m \times \mathbb{R}_{\ge 0}`.
+-/
 theorem isZero_localHomology_of_homeomorph_prod_nnreal_quadrant
     (hn : finrank ℝ V + 1 + finrank ℝ W + Fintype.card ι = n) {U : Set M} (hU : IsOpen U)
     {O : Set ((V × ℝ≥0) × W × (ι → ℝ))} (hO : IsOpen O)

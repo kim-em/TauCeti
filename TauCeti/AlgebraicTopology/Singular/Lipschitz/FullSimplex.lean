@@ -8,13 +8,17 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Lipschitz.Basic
 public import TauCeti.Geometry.Convex.FullSimplex
 
+set_option doc.verso true
+
 /-!
 # Lipschitz simplices in full simplex coordinates
 
 The model simplex in oriented Euclidean coordinates differs from the barycentric simplex by
 insertion of one affine coordinate. Reading a native Lipschitz simplex in those coordinates
 preserves Lipschitz regularity, for any pseudo-emetric target, and its faces are read on the face
-inclusions `TauCeti.Convexity.simplexFace` of the coordinate simplex.
+inclusions
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Basic")}`TauCeti.Convexity.simplexFace` of the
+coordinate simplex.
 -/
 
 public section
@@ -65,8 +69,8 @@ theorem exists_lipschitzWith_simplexOnFull
   rw [simplexOnFull_apply, simplexOnFull_apply, ENNReal.coe_mul, mul_assoc]
   exact h.trans (mul_le_mul' le_rfl (hL x.val y.val))
 
-/-- The `i`-th face of a native simplex, read in full simplex coordinates, is the simplex read on
-the `i`-th face inclusion. -/
+/-- The {lean}`i`-th face of a native simplex, read in full simplex coordinates, is the simplex read
+on the {lean}`i`-th face inclusion. -/
 theorem simplexOnFull_δ (σ : (lipschitzSingularSubcomplex M).obj (.op ⦋n + 1⦌)) (i : Fin (n + 2))
     (t : fullSimplex n) :
     simplexOnFull ((lipschitzSingularSubcomplex M).toSSet.δ i σ) t =

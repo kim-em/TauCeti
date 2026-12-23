@@ -8,64 +8,72 @@ module
 public import TauCeti.Algebra.Homology.AlternatingConst
 public import TauCeti.AlgebraicTopology.SimplicialSet.Homology.Basic
 public import TauCeti.AlgebraicTopology.Singular.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The singular chains of a point
 
-The singular chain complex of a one-point space `X`, with coefficients in an object `R` of a
+The singular chain complex of a one-point space $`X`, with coefficients in an object $`R` of a
 preadditive category, is isomorphic to the alternating constant complex
-`ChainComplex.alternatingConst.obj R` (`TauCeti.pointSingularChainIsoAlternatingConst`), and hence
-chain homotopy equivalent to `R` placed in degree zero (`TauCeti.pointSingularChainHomotopyEquiv`).
-The forward map sends the unique `n`-simplex to the identity of `R`
-(`TauCeti.ιChainComplex_pointSingularChainIsoAlternatingConst_hom_f`), and the inverse includes
-`R` as its summand (`TauCeti.pointSingularChainIsoAlternatingConst_inv_f`). In every positive even
-degree `n`, the outgoing differential is an isomorphism
-(`TauCeti.isIso_pointSingularChainComplex_d`), so the cycles vanish
-(`TauCeti.isZero_pointSingularChainComplex_cycles`) and `Cₙ(X; R) / Zₙ(X; R) ≅ R`
-(`TauCeti.pointCokernelICyclesIso`).
+$`\operatorname{alternatingConst}(R)` ({forward}`TauCeti.pointSingularChainIsoAlternatingConst`),
+and hence chain homotopy equivalent to $`R` placed in degree zero
+({forward}`TauCeti.pointSingularChainHomotopyEquiv`). The forward map sends the unique $`n`-simplex
+to the identity of $`R`
+({forward}`TauCeti.ιChainComplex_pointSingularChainIsoAlternatingConst_hom_f`), and the inverse
+includes $`R` as its summand ({forward}`TauCeti.pointSingularChainIsoAlternatingConst_inv_f`). In
+every positive even degree $`n`, the outgoing differential is an isomorphism
+({forward}`TauCeti.isIso_pointSingularChainComplex_d`), so the cycles vanish
+({forward}`TauCeti.isZero_pointSingularChainComplex_cycles`) and $`C_n(X; R) / Z_n(X; R) \cong R`
+({forward}`TauCeti.pointCokernelICyclesIso`).
 
-Unlike the vanishing of positive-degree homology, a chain homotopy equivalence survives any
-additive functor. Applying `Hom(-, M)` to it computes the singular cohomology of a point with
-arbitrary coefficients (`TauCeti.pointSingularCochainHomotopyEquiv`), without projectivity or
-injectivity assumptions.
+Unlike the vanishing of positive-degree homology, a chain homotopy equivalence survives any additive
+functor. Applying $`\operatorname{Hom}(-, M)` to it computes the singular cohomology of a point with
+arbitrary coefficients
+({name (scope := "TauCeti.AlgebraicTopology.Cohomology.Point")}`TauCeti.pointSingularCochainHomotopyEquiv`),
+without projectivity or injectivity assumptions.
 
-For a nonempty space `Y` and a module `N` over a commutative ring `k`, retracting onto a point
-recovers flatness of `N` from flatness of `Cₙ(Y; N) / Zₙ(Y; N)` in any positive even degree
-(`TopCat.flat_of_flat_cokernel_iCycles_of_even`).
+For a nonempty space $`Y` and a module $`N` over a commutative ring $`k`, retracting onto a point
+recovers flatness of $`N` from flatness of $`C_n(Y; N) / Z_n(Y; N)` in any positive even degree
+({forward}`TopCat.flat_of_flat_cokernel_iCycles_of_even`).
 
 A point is totally disconnected, so Mathlib identifies its singular chains with the alternating
 constant complex on the coefficients summed over the point
-(`AlgebraicTopology.singularChainComplexFunctorIsoOfTotallyDisconnectedSpace`), and that complex
-contracts onto its degree-zero term (`ChainComplex.alternatingConstHomotopyEquiv`, from the extra
-degeneracy `SimplicialObject.Augmented.ExtraDegeneracy.const`). The construction of the
-contraction, and of its cochain counterpart, follows the unmerged Tau Ceti pull request
-https://github.com/TauCetiProject/TauCeti/pull/20882.
+({name}`AlgebraicTopology.singularChainComplexFunctorIsoOfTotallyDisconnectedSpace`), and that
+complex contracts onto its degree-zero term ({name}`ChainComplex.alternatingConstHomotopyEquiv`,
+from the extra degeneracy
+{name (full := CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy.const)}`SimplicialObject.Augmented.ExtraDegeneracy.const`).
+The construction of the contraction, and of its cochain counterpart, follows the unmerged Tau Ceti
+pull request https://github.com/TauCetiProject/TauCeti/pull/20882.
 
 ## Main declarations
 
-* `TauCeti.pointSingularChainIsoAlternatingConst`,
-  `TauCeti.ιChainComplex_pointSingularChainIsoAlternatingConst_hom_f`, and
-  `TauCeti.pointSingularChainIsoAlternatingConst_inv_f`: the isomorphism between the singular
-  chains of a one-point space and `ChainComplex.alternatingConst.obj R`, together with its
+* {forward}`TauCeti.pointSingularChainIsoAlternatingConst`,
+  {forward}`TauCeti.ιChainComplex_pointSingularChainIsoAlternatingConst_hom_f`, and
+  {forward}`TauCeti.pointSingularChainIsoAlternatingConst_inv_f`: the isomorphism between the
+  singular chains of a one-point space and $`\operatorname{alternatingConst}(R)`, together with its
   degreewise components.
-* `TauCeti.isIso_pointSingularChainComplex_d`, `TauCeti.isZero_pointSingularChainComplex_cycles`,
-  and `TauCeti.pointCokernelICyclesIso`: in positive even degree `n`, the outgoing differential of
-  a one-point space is an isomorphism, its cycles vanish, and `R ≅ Cₙ(X; R) / Zₙ(X; R)`.
-* `TauCeti.pointSingularChainHomotopyEquiv`: the chain homotopy equivalence between the singular
-  chains of a one-point space and the coefficients in degree zero.
-* `TauCeti.ιChainComplex_pointSingularChainHomotopyEquiv_hom_f_zero` and
-  `TauCeti.pointSingularChainHomotopyEquiv_inv_f_zero`: the forward map is the augmentation and
-  the inverse is the inclusion of the unique vertex.
-* `TauCeti.isIso_pointSingularChainHomotopyEquiv_hom_f_zero`: in degree zero the augmentation is
-  an isomorphism.
-* `TauCeti.pointSingularChainHomotopyEquiv_hom_naturality`: the augmentation is natural in the
-  coefficients.
-* `TopCat.flat_of_flat_cokernel_iCycles_of_even`: flatness of `Cₙ(Y; N) / Zₙ(Y; N)` in positive
-  even degree for a nonempty space `Y` implies flatness of `N`.
+* {forward}`TauCeti.isIso_pointSingularChainComplex_d`,
+  {forward}`TauCeti.isZero_pointSingularChainComplex_cycles`, and
+  {forward}`TauCeti.pointCokernelICyclesIso`: in positive even degree $`n`, the outgoing
+  differential of a one-point space is an isomorphism, its cycles vanish, and
+  $`R \cong C_n(X; R) / Z_n(X; R)`.
+* {forward}`TauCeti.pointSingularChainHomotopyEquiv`: the chain homotopy equivalence between the
+  singular chains of a one-point space and the coefficients in degree zero.
+* {forward}`TauCeti.ιChainComplex_pointSingularChainHomotopyEquiv_hom_f_zero` and
+  {forward}`TauCeti.pointSingularChainHomotopyEquiv_inv_f_zero`: the forward map is the augmentation
+  and the inverse is the inclusion of the unique vertex.
+* {forward}`TauCeti.isIso_pointSingularChainHomotopyEquiv_hom_f_zero`: in degree zero the
+  augmentation is an isomorphism.
+* {forward}`TauCeti.pointSingularChainHomotopyEquiv_hom_naturality`: the augmentation is natural in
+  the coefficients.
+* {forward}`TopCat.flat_of_flat_cokernel_iCycles_of_even`: flatness of $`C_n(Y; N) / Z_n(Y; N)` in
+  positive even degree for a nonempty space $`Y` implies flatness of $`N`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.1, the homology of a point.
 -/
 
@@ -85,10 +93,10 @@ section
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Preadditive C] [HasZeroObject C]
   (R : C) (X : TopCat.{w}) [Unique X]
 
-/-- **The singular chains of a point contract onto the coefficients.** For a one-point space `X`,
-the singular chain complex with coefficients in `R` is chain homotopy equivalent to `R` in
-degree zero. The forward map is the augmentation and the inverse is the inclusion of the unique
-vertex. -/
+/-- *The singular chains of a point contract onto the coefficients.* For a one-point space
+{lean}`X`, the singular chain complex with coefficients in {lean}`R` is chain homotopy equivalent to
+{lean}`R` in degree zero. The forward map is the augmentation and the inverse is the inclusion of
+the unique vertex. -/
 def pointSingularChainHomotopyEquiv :
     HomotopyEquiv ((TopCat.toSSet.obj X).chainComplex R) ((ChainComplex.single₀ C).obj R) :=
   (HomotopyEquiv.ofIso (singularChainComplexFunctorIsoOfTotallyDisconnectedSpace C R X)).trans
@@ -159,15 +167,15 @@ section AlternatingConst
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Preadditive C]
   (R : C) (X : TopCat.{w}) [Unique X]
 
-/-- For a one-point space `X`, the singular chain complex `C(X; R)` is isomorphic to the
-alternating constant complex `ChainComplex.alternatingConst.obj R`. -/
+/-- For a one-point space {lean}`X`, the singular chain complex $`C(X; R)` is isomorphic to the
+alternating constant complex {lean}`ChainComplex.alternatingConst.obj R`. -/
 def pointSingularChainIsoAlternatingConst :
     (TopCat.toSSet.obj X).chainComplex R ≅ ChainComplex.alternatingConst.obj R :=
   singularChainComplexFunctorIsoOfTotallyDisconnectedSpace C R X ≪≫
     ChainComplex.alternatingConst.mapIso (coproductUniqueIso fun _ : X ↦ R)
 
-/-- In every degree `n`, `TauCeti.pointSingularChainIsoAlternatingConst` sends the summand of any
-singular `n`-simplex of a one-point space to the identity of `R`. -/
+/-- In every degree {lean}`n`, {name}`TauCeti.pointSingularChainIsoAlternatingConst` sends the
+summand of any singular {lean}`n`-simplex of a one-point space to the identity of {lean}`R`. -/
 @[simp, reassoc]
 lemma ιChainComplex_pointSingularChainIsoAlternatingConst_hom_f (n : ℕ)
     (σ : (TopCat.toSSet.obj X) _⦋n⦌) :
@@ -189,8 +197,9 @@ lemma ιChainComplex_pointSingularChainIsoAlternatingConst_hom_f (n : ℕ)
     Functor.constComp_hom_app, Category.comp_id, Sigma.ι_comp_map'_assoc,
     ι_coproductUniqueIso_hom, eqToHom_refl]
 
-/-- In every degree `n`, the inverse of `TauCeti.pointSingularChainIsoAlternatingConst` includes
-`R` as the summand of any (hence the unique) singular `n`-simplex of `X`. -/
+/-- In every degree {lean}`n`, the inverse of {name}`TauCeti.pointSingularChainIsoAlternatingConst`
+includes {lean}`R` as the summand of any (hence the unique) singular {lean}`n`-simplex of {lean}`X`.
+-/
 lemma pointSingularChainIsoAlternatingConst_inv_f (n : ℕ) (σ : (TopCat.toSSet.obj X) _⦋n⦌) :
     (pointSingularChainIsoAlternatingConst R X).inv.f n =
       (TopCat.toSSet.obj X).ιChainComplex σ := by
@@ -201,8 +210,9 @@ lemma pointSingularChainIsoAlternatingConst_inv_f (n : ℕ) (σ : (TopCat.toSSet
     ← HomologicalComplex.comp_f, Iso.inv_hom_id, HomologicalComplex.id_f]
   exact (ιChainComplex_pointSingularChainIsoAlternatingConst_hom_f R X n σ).symm
 
-/-- In every positive even degree `n`, the outgoing differential `d n (n - 1)` of the singular
-chain complex of a one-point space is an isomorphism. -/
+/-- In every positive even degree {lean}`n`, the outgoing differential
+{lean}`((TopCat.toSSet.obj X).chainComplex R).d n (n - 1)` of the singular chain complex of a
+one-point space is an isomorphism. -/
 lemma isIso_pointSingularChainComplex_d (n : ℕ) (hn : Even n) (h0 : n ≠ 0) :
     IsIso (((TopCat.toSSet.obj X).chainComplex R).d n (n - 1)) := by
   let e := pointSingularChainIsoAlternatingConst R X
@@ -220,7 +230,7 @@ lemma isIso_pointSingularChainComplex_d (n : ℕ) (hn : Even n) (h0 : n ≠ 0) :
   have : IsIso (𝟙 R ≫ e.inv.f (n - 1)) := IsIso.comp_isIso
   exact IsIso.comp_isIso
 
-/-- In every positive even degree `n`, the singular cycles of a one-point space vanish. -/
+/-- In every positive even degree {lean}`n`, the singular cycles of a one-point space vanish. -/
 lemma isZero_pointSingularChainComplex_cycles [CategoryWithHomology C] (n : ℕ) (hn : Even n)
     (h0 : n ≠ 0) : IsZero (((TopCat.toSSet.obj X).chainComplex R).cycles n) := by
   have := isIso_pointSingularChainComplex_d R X n hn h0
@@ -229,8 +239,8 @@ lemma isZero_pointSingularChainComplex_cycles [CategoryWithHomology C] (n : ℕ)
     ← cancel_mono (((TopCat.toSSet.obj X).chainComplex R).d n (n - 1))]
   simp [((TopCat.toSSet.obj X).chainComplex R).iCycles_d n (n - 1)]
 
-/-- In every positive even degree `n`, the cycles of a one-point space vanish, so
-`R ≅ Cₙ(X; R) / Zₙ(X; R)`. -/
+/-- In every positive even degree {lean}`n`, the cycles of a one-point space vanish, so
+$`R \cong C_n(X; R) / Z_n(X; R)`. -/
 def pointCokernelICyclesIso [CategoryWithHomology C] (n : ℕ) (hn : Even n) (h0 : n ≠ 0)
     [HasCokernel (((TopCat.toSSet.obj X).chainComplex R).iCycles n)] :
     R ≅ cokernel (((TopCat.toSSet.obj X).chainComplex R).iCycles n) :=
@@ -238,8 +248,8 @@ def pointCokernelICyclesIso [CategoryWithHomology C] (n : ℕ) (hn : Even n) (h0
     (cokernelIsoOfEq ((isZero_pointSingularChainComplex_cycles R X n hn h0).eq_of_src _ _) ≪≫
       cokernelZeroIsoTarget).symm
 
-/-- The forward map of `TauCeti.pointCokernelICyclesIso` includes `R` into `Cₙ(X; R)` and projects
-onto `Cₙ(X; R) / Zₙ(X; R)`. -/
+/-- The forward map of {name}`TauCeti.pointCokernelICyclesIso` includes {lean}`R` into $`C_n(X; R)`
+and projects onto $`C_n(X; R) / Z_n(X; R)`. -/
 @[simp]
 lemma pointCokernelICyclesIso_hom [CategoryWithHomology C] (n : ℕ) (hn : Even n) (h0 : n ≠ 0)
     [HasCokernel (((TopCat.toSSet.obj X).chainComplex R).iCycles n)] :
@@ -248,8 +258,8 @@ lemma pointCokernelICyclesIso_hom [CategoryWithHomology C] (n : ℕ) (hn : Even 
         cokernel.π (((TopCat.toSSet.obj X).chainComplex R).iCycles n) := by
   simp [pointCokernelICyclesIso]
 
-/-- Precomposing the inverse of `TauCeti.pointCokernelICyclesIso` with the cokernel projection
-recovers the degree-`n` component of `TauCeti.pointSingularChainIsoAlternatingConst`. -/
+/-- Precomposing the inverse of {name}`TauCeti.pointCokernelICyclesIso` with the cokernel projection
+recovers the degree-{lean}`n` component of {name}`TauCeti.pointSingularChainIsoAlternatingConst`. -/
 @[simp, reassoc]
 lemma cokernel_π_comp_pointCokernelICyclesIso_inv [CategoryWithHomology C] (n : ℕ) (hn : Even n)
     (h0 : n ≠ 0) [HasCokernel (((TopCat.toSSet.obj X).chainComplex R).iCycles n)] :
@@ -264,8 +274,9 @@ end TauCeti
 
 namespace TopCat
 
-/-- If `Y` is nonempty and `Cₙ(Y; N) / Zₙ(Y; N)` is flat in some positive even degree `n`, then
-`N` is a retract of `Cₙ(Y; N) / Zₙ(Y; N)` via a point of `Y`, hence flat. -/
+/-- If {lean}`Y` is nonempty and $`C_n(Y; N) / Z_n(Y; N)` is flat in some positive even degree
+{lean}`n`, then {lean}`N` is a retract of $`C_n(Y; N) / Z_n(Y; N)` via a point of {lean}`Y`, hence
+flat. -/
 theorem flat_of_flat_cokernel_iCycles_of_even {k : Type u} [CommRing k]
     (Y : TopCat.{w}) [Nonempty Y] (N : ModuleCat.{max w v} k) (n : ℕ) (hn : Even n) (h0 : n ≠ 0)
     [Module.Flat k (cokernel (((toSSet.obj Y).chainComplex N).iCycles n) : ModuleCat.{max w v} k)] :

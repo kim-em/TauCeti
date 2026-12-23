@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Orientation
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Basic
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.OpenEmbedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local homology generators from oriented charts
@@ -28,14 +31,13 @@ Translations of the model preserve the local orientations selected in the identi
 restriction of a chart to its source carries its selected local orientation, read through excision,
 to the one selected by the identity chart of the model. Composing a chart with a linear isometry
 equivalence while transporting the model orientation preserves the selected local orientation
-(`OpenPartialHomeomorph.localOrientationOfOrientedChart_transHomeomorph_linearIsometryEquiv`).
+({forward}`OpenPartialHomeomorph.localOrientationOfOrientedChart_transHomeomorph_linearIsometryEquiv`).
 
-The local generator is the one associated to an oriented coordinate chart in Hatcher's
-*Algebraic Topology*, Section 3.3.
-For `OpenPartialHomeomorph`, the lemma
-`localHomologyMap_sourceRestrict_comp_inclusion_localOrientationOfOrientedChart`
-extends the source-restriction computation to every open neighborhood of the chart centre:
-read through excision, its chart image is the identity-chart local orientation.
+The local generator is the one associated to an oriented coordinate chart in Hatcher's _Algebraic
+Topology_, Section 3.3. For {name}`OpenPartialHomeomorph`, the lemma
+{forward (full := OpenPartialHomeomorph.localHomologyMap_sourceRestrict_comp_inclusion_localOrientationOfOrientedChart)}`localHomologyMap_sourceRestrict_comp_inclusion_localOrientationOfOrientedChart`
+extends the source-restriction computation to every open neighborhood of the chart centre: read
+through excision, its chart image is the identity-chart local orientation.
 
 -/
 
@@ -62,7 +64,8 @@ def reducedSingularHomologySphereIsoOfOrientation {n : ℕ}
     (reducedSingularHomologyFunctor R n).obj (TopCat.of (sphere (0 : E) 1)) ≅ R :=
   reducedSingularHomologySphereIso R (o.finOrthonormalBasis (Nat.succ_pos n) hE)
 
-/-- Any orthonormal basis compatible with `o` computes the sphere generator selected by `o`. -/
+/-- Any orthonormal basis compatible with {lean}`o` computes the sphere generator selected by
+{lean}`o`. -/
 theorem reducedSingularHomologySphereIsoOfOrientation_eq {n : ℕ}
     (o : Orientation ℝ E (Fin (n + 1))) (hE : finrank ℝ E = n + 1)
     (b : OrthonormalBasis (Fin (n + 1)) ℝ E) (hb : b.toBasis.orientation = o) :
@@ -171,9 +174,9 @@ theorem singularHomologyComplSingletonIsoOfOrientation_neg_inv
           (singularHomologyComplSingletonIsoOfOrientation R φ hx o hE).hom := by
       rw [Preadditive.neg_comp, Iso.inv_hom_id]
 
-/-- The oriented local homology isomorphism of the identity chart of the model at `p` is the
-connecting morphism of the pair `(E, E ∖ {p})`, followed by radial projection about `p` and the
-sphere generator selected by the orientation. -/
+/-- The oriented local homology isomorphism of the identity chart of the model at {lean}`p` is the
+connecting morphism of the pair $`(E, E \setminus \{p\})`, followed by radial projection about
+{lean}`p` and the sphere generator selected by the orientation. -/
 theorem singularHomologyComplSingletonIsoOfOrientation_refl_hom {p : E}
     (hp : p ∈ (OpenPartialHomeomorph.refl E).source) {n : ℕ}
     (o : Orientation ℝ E (Fin (n + 1))) (hE : finrank ℝ E = n + 1) :
@@ -190,9 +193,9 @@ theorem singularHomologyComplSingletonIsoOfOrientation_refl_hom {p : E}
   erw [Category.id_comp, Category.assoc]
   rfl
 
-/-- The oriented local homology isomorphism of a chart `φ` at `x` is the chart isomorphism of `φ`
-followed by the oriented local homology isomorphism of the identity chart of the model at
-`φ x`. -/
+/-- The oriented local homology isomorphism of a chart {lean}`φ` at {lean}`x` is the chart
+isomorphism of {lean}`φ` followed by the oriented local homology isomorphism of the identity chart
+of the model at {lean}`φ x`. -/
 theorem singularHomologyComplSingletonIsoOfOrientation_hom_eq (φ : OpenPartialHomeomorph M E)
     {x : M} (hx : x ∈ φ.source) (hφx : φ x ∈ (OpenPartialHomeomorph.refl E).source) {n : ℕ}
     (o : Orientation ℝ E (Fin (n + 1))) (hE : finrank ℝ E = n + 1) :
@@ -220,7 +223,7 @@ def _root_.OpenPartialHomeomorph.localOrientationOfOrientedChart
       φ hx o hE).inv 1,
     isLocalOrientation_inv_one _⟩
 
-/-- The local orientation selected by an oriented chart is the preimage of `1` under the oriented
+/-- The local orientation selected by an oriented chart is the preimage of $`1` under the oriented
 local homology isomorphism. -/
 theorem _root_.OpenPartialHomeomorph.coe_localOrientationOfOrientedChart
     (φ : OpenPartialHomeomorph M E) {x : M}
@@ -250,8 +253,8 @@ section Translation
 
 variable {E : Type w} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- Translation `y ↦ c + (y - p)` followed by radial projection about `c` is radial projection
-about `p`. -/
+/-- Translation $`y \mapsto c + (y - p)` followed by radial projection about {lean}`c` is radial
+projection about {lean}`p`. -/
 private theorem snd_ofSubsetMap_translate_comp_complSingletonHomotopyEquivSphere (p c : E) :
     TopPair.Hom.snd (TopPair.ofSubsetMap (X := TopCat.of E) (Y := TopCat.of E)
         (TopCat.ofHom ⟨fun y : E ↦ c + (y - p), by fun_prop⟩) (B := {p}ᶜ) (B' := {c}ᶜ)
@@ -266,8 +269,8 @@ private theorem snd_ofSubsetMap_translate_comp_complSingletonHomotopyEquivSphere
   erw [TopPair.ofSubsetMap_snd_apply]
   simp
 
-/-- Translation `y ↦ c + (y - p)` commutes with the connecting morphisms and radial projections
-used to read local homology at `p` and at `c`. -/
+/-- Translation $`y \mapsto c + (y - p)` commutes with the connecting morphisms and radial
+projections used to read local homology at {lean}`p` and at {lean}`c`. -/
 @[reassoc]
 private theorem localHomologyMap_translate_comp_reducedSingularHomologyδ (p c : E)
     (h : (⟨fun y ↦ c + (y - p), by fun_prop⟩ : C(E, E)) ⁻¹' {c} ⊆ {p}) (k : ℕ) :
@@ -283,9 +286,9 @@ private theorem localHomologyMap_translate_comp_reducedSingularHomologyδ (p c :
   -- The composite is only type-correct after unfolding the subspace of the pair.
   erw [← Functor.map_comp, snd_ofSubsetMap_translate_comp_complSingletonHomotopyEquivSphere]
 
-/-- **Translations preserve the model local orientations.** The translation `y ↦ c + (y - p)` of
-the model carries the local orientation at `p` selected by `o` in the identity chart to the one
-at `c`. -/
+/-- *Translations preserve the model local orientations.* The translation $`y \mapsto c + (y - p)`
+of the model carries the local orientation at {lean}`p` selected by {lean}`o` in the identity chart
+to the one at {lean}`c`. -/
 theorem localHomologyMap_translate_localOrientationOfOrientedChart_refl {p c : E}
     (hp : p ∈ (OpenPartialHomeomorph.refl E).source)
     (hc : c ∈ (OpenPartialHomeomorph.refl E).source)
@@ -315,11 +318,12 @@ section Restriction
 variable {M X : Type w} [TopologicalSpace M] [T1Space M] [NormedAddCommGroup X]
   [InnerProductSpace ℝ X] {n : ℕ}
 
-/-- **A chart carries the local orientation it selects to the one selected by the identity chart.**
-Let `φ` be a chart of `M` with values in a real inner product space `X` and `ν` an orientation of
-`X`. The restriction of `φ` to its source carries the local orientation of `M` at `z` selected by
-`ν` in `φ`, read in the source through excision, to the local orientation of `X` at `φ z` selected
-by `ν` in the identity chart. -/
+/-- *A chart carries the local orientation it selects to the one selected by the identity chart.*
+Let {lean}`φ` be a chart of {lean}`M` with values in a real inner product space {lean}`X` and
+{lean}`ν` an orientation of {lean}`X`. The restriction of {lean}`φ` to its source carries the local
+orientation of {lean}`M` at {lean}`z` selected by {lean}`ν` in {lean}`φ`, read in the source through
+excision, to the local orientation of {lean}`X` at {lean}`φ z` selected by {lean}`ν` in the identity
+chart. -/
 theorem _root_.OpenPartialHomeomorph.localHomologyMap_sourceRestrict_localOrientationOfOrientedChart
     (φ : OpenPartialHomeomorph M X) {z : M} (hz : z ∈ φ.source)
     (ν : Orientation ℝ X (Fin (n + 1))) (hX : finrank ℝ X = n + 1)
@@ -374,8 +378,8 @@ variable {M E F : Type w} [TopologicalSpace M] [T1Space M]
   [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- Applying a linear isometry equivalence followed by radial projection about `e p` is radial
-projection about `p` followed by the restriction of `e` to the unit spheres. -/
+/-- Applying a linear isometry equivalence followed by radial projection about {lean}`e p` is radial
+projection about {lean}`p` followed by the restriction of {lean}`e` to the unit spheres. -/
 theorem
     _root_.LinearIsometryEquiv.snd_ofSubsetMap_comp_complSingletonHomotopyEquivSphere
     (e : E ≃ₗᵢ[ℝ] F) (p : E) (q : F) (hq : e p = q) :
@@ -397,8 +401,8 @@ theorem
     LinearIsometryEquiv.coe_toLinearIsometry, ← map_sub, e.norm_map, ← map_smul]
   exact (congrArg e (coe_complSingletonHomotopyEquivSphere_apply p z)).symm
 
-/-- Composing a chart with a linear isometry equivalence `e : E ≃ₗᵢ[ℝ] F` and transporting the
-orientation of `E` along `e` preserves the oriented local homology isomorphism. -/
+/-- Composing a chart with a linear isometry equivalence {lean}`e : E ≃ₗᵢ[ℝ] F` and transporting the
+orientation of {lean}`E` along {lean}`e` preserves the oriented local homology isomorphism. -/
 theorem singularHomologyComplSingletonIsoOfOrientation_transHomeomorph_linearIsometryEquiv
     (φ : OpenPartialHomeomorph M E) {x : M} (hx : x ∈ φ.source) {n : ℕ}
     (o : Orientation ℝ E (Fin (n + 1))) (hE : finrank ℝ E = n + 1)
@@ -426,8 +430,9 @@ theorem singularHomologyComplSingletonIsoOfOrientation_transHomeomorph_linearIso
     reducedSingularHomologySphereIsoOfOrientation_hom_naturality R o
       (o.map (Fin (n + 1)) e.toLinearEquiv) e rfl hE]
 
-/-- Composing a chart with a linear isometry equivalence `e : E ≃ₗᵢ[ℝ] F` and transporting the
-orientation of `E` along `e` selects the same local orientation of `M` at `x`. -/
+/-- Composing a chart with a linear isometry equivalence {lean}`e : E ≃ₗᵢ[ℝ] F` and transporting the
+orientation of {lean}`E` along {lean}`e` selects the same local orientation of {lean}`M` at
+{lean}`x`. -/
 theorem
     _root_.OpenPartialHomeomorph.localOrientationOfOrientedChart_transHomeomorph_linearIsometryEquiv
     (φ : OpenPartialHomeomorph M E) {x : M} (hx : x ∈ φ.source) {n : ℕ}

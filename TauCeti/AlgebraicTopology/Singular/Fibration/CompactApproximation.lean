@@ -20,14 +20,14 @@ set_option doc.verso true
 # Singular homology of a fibration over an approximated space
 
 Let $`F` be a sequence of spaces with a cocone $`g_n : F_n \to X`, for instance the distance cuts
-$`\mathcal{L}^nM` of a Riemannian manifold $`M`, mapped into its free loop space `X = 𝓛M` by the
-closed broken geodesics `geoⁿ`, and let $`p : E \to X` be a Serre fibration. Its restrictions to the
-stages are the base changes `Eₙ = Fₙ ×_X E` of $`p` along the legs, which form a cocone over the
-base change of the sequence with apex $`E` ({name}`CategoryTheory.Limits.Cocone.pullback`). This
-file shows that the singular homology of the total space is the colimit of the singular homologies
-of these restrictions,
+$`\mathcal{L}^nM` of a Riemannian manifold $`M`, mapped into its free loop space $`X = \mathcal{L}M`
+by the closed broken geodesics $`\operatorname{geo}^n`, and let $`p : E \to X` be a Serre fibration.
+Its restrictions to the stages are the base changes $`E_n = F_n \times_X E` of $`p` along the legs,
+which form a cocone over the base change of the sequence with apex $`E`
+({name}`CategoryTheory.Limits.Cocone.pullback`). This file shows that the singular homology of the
+total space is the colimit of the singular homologies of these restrictions,
 
-`Hₘ(E; V) = colimₙ Hₘ(Fₙ ×_X E; V)`,
+$`H_m(E; V) = \operatorname{colim}_n H_m(F_n \times_X E; V)`,
 
 with coefficients in any module, as soon as the map $`\operatorname{colim}(F_n) \to X` from the
 colimit of the sequence in {name}`TopCat` is a weak homotopy equivalence and the maps from the
@@ -40,8 +40,9 @@ the case of the broken-geodesic approximation of the free loop space.
 
 The proof does not approximate $`E` on compact sets directly: the coherent approximation of $`X`
 controls the homotopies only pointwise, not continuously over a compact family, so they cannot be
-lifted to $`E` along $`p`. Instead the base change `E_∞ = colim Fₙ ×_X E` of $`p` along the weak
-homotopy equivalence $`\operatorname{colim}(F_n) \to X` is used.
+lifted to $`E` along $`p`. Instead the base change
+$`E_{\infty} = \operatorname{colim}(F_n) \times_X E` of $`p` along the weak homotopy equivalence
+$`\operatorname{colim}(F_n) \to X` is used.
 
 * Its projection to $`E` is a weak homotopy equivalence, since $`p` is a Serre fibration
   ({name}`TauCeti.TopCat.isWeakHomotopyEquivalence_pullbackSnd`), hence an isomorphism on singular
@@ -49,27 +50,27 @@ homotopy equivalence $`\operatorname{colim}(F_n) \to X` is used.
 * It is the directed union of the subspaces $`E_n`, in the sense that every compact subset lies in
   one of them: a compact subset of $`E_{\infty}` projects to a compact subset of the colimit, which
   lies in a single stage $`F_n` ({name}`TauCeti.TopCat.exists_lift_of_compactSpace`), and so the
-  compact subset lies in $`E_n`. So `Hₘ(E_∞; V)` is the colimit of the `Hₘ(Eₙ; V)`, as singular
-  homology has compact supports ({name}`TauCeti.isColimitMapCoconeSingularHomology`).
+  compact subset lies in $`E_n`. So $`H_m(E_{\infty}; V)` is the colimit of the $`H_m(E_n; V)`, as
+  singular homology has compact supports ({name}`TauCeti.isColimitMapCoconeSingularHomology`).
 
 The composite $`E_n \to E_{\infty} \to E` is the projection $`E_n \to E`, which gives the statement.
 
-When $`X` is path connected, the stages may be replaced by the path components of base points `b n`
-with `F.map (b n) = b (n + 1)`, which is what fibration theorems computed by models at the base
-points see: `Hₘ(E; V)` is then the colimit of the singular homologies of the parts `Pₙ ⊆ Fₙ ×_X E`
-over the path components of the `b n`
+When $`X` is path connected, the stages may be replaced by the path components of base points
+$`b(n)` with $`F(b(n)) = b(n + 1)`, which is what fibration theorems computed by models at the base
+points see: $`H_m(E; V)` is then the colimit of the singular homologies of the parts
+$`P_n \subseteq F_n \times_X E` over the path components of the $`b(n)`
 ({forward}`TauCeti.isColimitMapCoconeSingularHomologyPullbackPathComponentOfIsColimit`), with no
 connectivity assumption on the stages. A compact subset of $`E_{\infty}` need not lie in a single
 $`P_n`, but a compact path-connected one does, since its projection to the colimit, joined by a path
-to the common image of the base points, lies in the image of the path component of `b n` in a single
-stage ({name}`TauCeti.TopCat.exists_subset_image_pathComponent_of_isCompact`). This suffices, as
-singular simplices have path-connected images.
+to the common image of the base points, lies in the image of the path component of $`b(n)` in a
+single stage ({name}`TauCeti.TopCat.exists_subset_image_pathComponent_of_isCompact`). This suffices,
+as singular simplices have path-connected images.
 
 For the free loop space this is the topological half of the direct-limit form of the fibration
 theorem of Barraud, Damian, Humilière and Oancea (Proposition 13.2.3 of their book). There the DG
-Morse homology of `𝓛M` with coefficients in the chains on the fibre of $`p` is defined as a colimit
-over the finite-dimensional approximations, and the fibration theorem on each approximation
-identifies its term with the homology of the restriction of $`p` to that stage.
+Morse homology of $`\mathcal{L}M` with coefficients in the chains on the fibre of $`p` is defined as
+a colimit over the finite-dimensional approximations, and the fibration theorem on each
+approximation identifies its term with the homology of the restriction of $`p` to that stage.
 
 ## Main results
 
@@ -109,10 +110,11 @@ section Sequential
 variable {F : ℕ ⥤ TopCat.{u}} {c : Cocone F} (hc : IsColimit c) (d : Cocone F) {E : TopCat.{u}}
   (p : E ⟶ d.pt)
 
-/-- The base change `E_∞ = colim Fₙ ×_X E` of $`p : E \longrightarrow X` along the map
-$`\operatorname{colim}(F_n) \to X` induced by a cocone {lean}`d` with apex $`X`, as the apex of a
-cocone over the base changes `Fₙ ×_X E` of {lean}`p` along the legs of {lean}`d`, with the legs
-`(x, e) ↦ (c.ι.app n x, e)`. -/
+/-- The base change $`E_{\infty} = \operatorname{colim}(F_n) \times_X E` of
+$`p : E \longrightarrow X` along the map $`\operatorname{colim}(F_n) \to X` induced by a cocone
+{lean}`d` with apex $`X`, as the apex of a cocone over the base changes $`F_n \times_X E` of
+{lean}`p` along the legs of {lean}`d`, with the legs $`(x, e) \mapsto (\iota_n(x), e)`, with
+$`\iota_n` the leg {lean}`c.ι.app` at $`n`. -/
 private def pullbackDescCocone : Cocone (d.pullbackFunctor p) where
   pt := TopCat.of {x : c.pt × E // hc.desc d x.1 = p x.2}
   ι :=
@@ -124,10 +126,12 @@ section PathComponentCocone
 
 variable {b : ∀ k, F.obj k} (hb : ∀ k, F.map (homOfLE (k.le_add_right 1)) (b k) = b (k + 1))
 
-/-- The base change `colim Fₙ ×_X E` of $`p : E \longrightarrow X`, as the apex of a cocone over the
-parts `Fₙ ×_X E ⊇ pr₁⁻¹(pathComponent (b n))` of the base changes along the legs of {lean}`d` over
-the path components of the base points, with the restrictions of the legs
-`(x, e) ↦ (c.ι.app n x, e)`. -/
+/-- The base change $`\operatorname{colim}(F_n) \times_X E` of $`p : E \longrightarrow X`, as the
+apex of a cocone over the parts
+$`F_n \times_X E \supseteq \operatorname{pr}_1^{-1}(\operatorname{pathComponent}(b(n)))` of the base
+changes along the legs of {lean}`d` over the path components of the base points, with the
+restrictions of the legs $`(x, e) \mapsto (\iota_n(x), e)`, with $`\iota_n` the leg {lean}`c.ι.app`
+at $`n`. -/
 private def pullbackPathComponentDescCocone : Cocone (d.pullbackPathComponentFunctor p hb) where
   pt := (pullbackDescCocone hc d p).pt
   ι := NatTrans.ofSequence
@@ -141,7 +145,7 @@ private def pullbackPathComponentDescCocone : Cocone (d.pullbackPathComponentFun
         ((congrArg (_ ≫ ·) ((pullbackDescCocone hc d p).w _)).trans (Category.comp_id _).symm)
 
 /-- The leg at {lean}`k` of the cocone over the parts over the path components is the inclusion into
-the base change followed by the leg `(x, e) ↦ (c.ι.app k x, e)`. -/
+the base change followed by the leg {lean}`fun ((x, e) : F.obj k × E) ↦ (c.ι.app k x, e)`. -/
 private lemma pullbackPathComponentDescCocone_ι_app (k : ℕ) :
     (pullbackPathComponentDescCocone hc d p hb).ι.app k =
       TopCat.ofHom ⟨Subtype.val, continuous_subtypeVal⟩ ≫ (pullbackDescCocone hc d p).ι.app k :=
@@ -152,8 +156,8 @@ end PathComponentCocone
 variable [∀ k, T1Space (F.obj k)] (hι : ∀ k, IsEmbedding (c.ι.app k))
 include hι
 
-/-- Every compact subset of the base change `colim Fₙ ×_X E` lies in a single stage
-`Fₙ ×_X E`. -/
+/-- Every compact subset of the base change $`\operatorname{colim}(F_n) \times_X E` lies in a single
+stage $`F_n \times_X E`. -/
 private lemma exists_subset_range_pullbackDescCocone_ι_app
     (K : Set (pullbackDescCocone hc d p).pt) (hK : IsCompact K) :
     ∃ k, K ⊆ Set.range ((pullbackDescCocone hc d p).ι.app k) := by
@@ -170,8 +174,9 @@ private lemma exists_subset_range_pullbackDescCocone_ι_app
     ((congrArg (hc.desc d) (hg' ⟨x, hx⟩)).trans x.property)
 
 omit [∀ k, T1Space (F.obj k)] in
-/-- The legs `(x, e) ↦ (c.ι.app k x, e)` of the cocone with apex `colim Fₙ ×_X E` are embeddings,
-as restrictions of the embeddings `c.ι.app k × id`. -/
+/-- The legs {lean}`fun ((x, e) : F.obj k × E) ↦ (c.ι.app k x, e)` of the cocone with apex
+$`\operatorname{colim}(F_n) \times_X E` are embeddings, as restrictions of the embeddings
+{lean}`Prod.map (c.ι.app k) (id : E → E)`. -/
 private lemma isEmbedding_pullbackDescCocone_ι_app (k : ℕ) :
     IsEmbedding ((pullbackDescCocone hc d p).ι.app k) :=
   IsEmbedding.subtypeVal.of_comp_iff.1 <| by
@@ -180,8 +185,8 @@ private lemma isEmbedding_pullbackDescCocone_ι_app (k : ℕ) :
       funext (CommSq.coe_pullbackMapOfCompEq_apply _ _ _)
     exact this ▸ ((hι k).prodMap .id).comp .subtypeVal
 
-/-- The base change `colim Fₙ ×_X E` has the colimit of the singular homologies of the stages
-`Fₙ ×_X E` as its singular homology. -/
+/-- The base change $`\operatorname{colim}(F_n) \times_X E` has the colimit of the singular
+homologies of the stages $`F_n \times_X E` as its singular homology. -/
 private def isColimitMapCoconeSingularHomologyPullbackDescCocone :
     IsColimit (((singularHomologyFunctor (ModuleCat.{u} A) n).obj M).mapCocone
       (pullbackDescCocone hc d p)) :=
@@ -194,8 +199,8 @@ variable {p} in
 embeddings, and {lean}`d` a cocone over {lean}`F` such that the induced map
 $`\operatorname{colim}(F_n) \to X` to its apex is a weak homotopy equivalence. Then for every Serre
 fibration $`p : E \longrightarrow X`, the singular homology of {lean}`E`, with coefficients in a
-module, is the colimit of the singular homologies of the restrictions `Fₙ ×_X E` of {lean}`p` to the
-stages. -/
+module, is the colimit of the singular homologies of the restrictions $`F_n \times_X E` of {lean}`p`
+to the stages. -/
 def isColimitMapCoconeSingularHomologyPullbackOfIsColimit
     (hd : (hc.desc d).hom.IsWeakHomotopyEquivalence) (hp : TopCat.serreFibrations p) :
     IsColimit (((singularHomologyFunctor (ModuleCat.{u} A) n).obj M).mapCocone (d.pullback p)) :=
@@ -218,7 +223,8 @@ section PathComponent
 variable {b : ∀ k, F.obj k} (hb : ∀ k, F.map (homOfLE (k.le_add_right 1)) (b k) = b (k + 1))
 
 /-- If the colimit is path connected, every compact path-connected subset of the base change
-`colim Fₙ ×_X E` lies in the part of a single stage over the path component of its base point. -/
+$`\operatorname{colim}(F_n) \times_X E` lies in the part of a single stage over the path component
+of its base point. -/
 private lemma exists_subset_range_pullbackPathComponentDescCocone_ι_app [PathConnectedSpace c.pt]
     (K : Set (pullbackPathComponentDescCocone hc d p hb).pt) (hK : IsCompact K)
     (hK' : IsPathConnected K) :
@@ -245,9 +251,9 @@ private lemma exists_subset_range_pullbackPathComponentDescCocone_ι_app [PathCo
   rw [pullbackPathComponentDescCocone_ι_app]
   exact Subtype.ext ((CommSq.coe_pullbackMapOfCompEq_apply _ _ _ _).trans (Prod.ext hyz rfl))
 
-/-- The base change `colim Fₙ ×_X E` has the colimit of the singular homologies of the parts of the
-stages over the path components of the base points as its singular homology, when the colimit is
-path connected. -/
+/-- The base change $`\operatorname{colim}(F_n) \times_X E` has the colimit of the singular
+homologies of the parts of the stages over the path components of the base points as its singular
+homology, when the colimit is path connected. -/
 private def isColimitMapCoconeSingularHomologyPullbackPathComponentDescCocone
     [PathConnectedSpace c.pt] :
     IsColimit (((singularHomologyFunctor (ModuleCat.{u} A) n).obj M).mapCocone
@@ -261,12 +267,12 @@ variable {p} in
 /-- *Singular homology of a fibration over a path-connected space weakly equivalent to a sequential
 colimit, through the path components of the stages.* Let {lean}`F` be a sequence of $`T_1` spaces
 with a colimit {lean}`c` whose maps from the stages are embeddings, {lean}`b n` points of the stages
-with `F.map (b n) = b (n + 1)`, and {lean}`d` a cocone over {lean}`F` with path-connected apex $`X`
-such that the induced map $`\operatorname{colim}(F_n) \to X` is a weak homotopy equivalence. Then
-for every Serre fibration $`p : E \longrightarrow X`, the singular homology of {lean}`E`, with
+with $`F(b(n)) = b(n + 1)`, and {lean}`d` a cocone over {lean}`F` with path-connected apex $`X` such
+that the induced map $`\operatorname{colim}(F_n) \to X` is a weak homotopy equivalence. Then for
+every Serre fibration $`p : E \longrightarrow X`, the singular homology of {lean}`E`, with
 coefficients in a module, is the colimit of the singular homologies of the parts of the restrictions
-`Fₙ ×_X E` of {lean}`p` to the stages over the path components of the {lean}`b n`. The stages need
-not be path connected. -/
+$`F_n \times_X E` of {lean}`p` to the stages over the path components of the {lean}`b n`. The stages
+need not be path connected. -/
 def isColimitMapCoconeSingularHomologyPullbackPathComponentOfIsColimit [PathConnectedSpace d.pt]
     (hd : (hc.desc d).hom.IsWeakHomotopyEquivalence) (hp : TopCat.serreFibrations p) :
     IsColimit (((singularHomologyFunctor (ModuleCat.{u} A) n).obj M).mapCocone
@@ -299,7 +305,7 @@ sequence of $`T_1` spaces whose maps are closed embeddings, and {lean}`d` a coco
 which approximates its apex $`X` coherently on compact sets, such as the closed broken geodesics in
 the free loop space. Then for every Serre fibration $`p : E \longrightarrow X`, the singular
 homology of {lean}`E`, with coefficients in a module, is the colimit of the singular homologies of
-the restrictions `Fₙ ×_X E` of {lean}`p` to the stages. -/
+the restrictions $`F_n \times_X E` of {lean}`p` to the stages. -/
 def isColimitMapCoconeSingularHomologyPullbackOfIsCoherentCompactApprox {F : ℕ ⥤ TopCat.{u}}
     [∀ k, T1Space (F.obj k)] (hF : ∀ k : ℕ, IsClosedEmbedding (F.map (homOfLE k.le_succ)))
     {d : Cocone F} (hd : d.IsCoherentCompactApprox) {E : TopCat.{u}} {p : E ⟶ d.pt}

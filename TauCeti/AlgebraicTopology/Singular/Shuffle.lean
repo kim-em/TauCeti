@@ -8,16 +8,20 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialSet.Shuffle
 public import TauCeti.AlgebraicTopology.SimplicialSet.TopAdj
 public import TauCeti.AlgebraicTopology.Singular.AlexanderWhitney.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The shuffle map on singular chains
 
-For topological spaces `X` and `Y`, `TopCat.shuffle X Y R S` is the Eilenberg--Mac Lane shuffle
-map from the tensor product of the singular chains of `X` and `Y` to the singular chains of
-`X × Y`.  It is the simplicial shuffle map followed by the chain map induced by the canonical
+For topological spaces $`X` and $`Y` and coefficient objects $`R` and $`S`, the map
+{forward}`TopCat.shuffle` (applied to $`X`, $`Y`, $`R` and $`S`) is the Eilenberg--Mac Lane shuffle
+map from the tensor product of the singular chains of $`X` and $`Y` (with coefficients in $`R` and
+$`S`) to the singular chains of $`X \times Y` (with coefficients in $`R \otimes S`). It is the simplicial shuffle map followed by the chain map induced by the canonical
 isomorphism
-`Sing X × Sing Y ≅ Sing (X × Y)`.  The construction is natural in both spaces and both
-coefficient objects.
+$`\operatorname{Sing}(X) \times \operatorname{Sing}(Y) \cong \operatorname{Sing}(X \times Y)`. The
+construction is natural in both spaces and both coefficient objects.
 
 The comparison with the simplicial shuffle map is recorded in both directions.  In particular,
 composing with the map induced by the two projections recovers the simplicial shuffle map.  This
@@ -26,26 +30,27 @@ input for their Eilenberg--Zilber chain homotopies.
 
 ## Main definitions and results
 
-* `TopCat.shuffle`: the shuffle map on singular chains.
-* `TopCat.shuffle_def`: its factorization through the simplicial shuffle map.
-* `TopCat.ιChainComplex_tensorHom_ιChainComplex_shuffle_f`: its value on a pair of singular
-  simplices, `TopCat.ιChainComplex_tensorHom_ιChainComplex_shuffle_f_snd` on a singular vertex and
-  a singular simplex followed by the projection to the second factor,
-  `TopCat.ιChainComplex_tensorHom_ιChainComplex_shuffle_f_fst` on a singular simplex and a
+* {forward}`TopCat.shuffle`: the shuffle map on singular chains.
+* {forward}`TopCat.shuffle_def`: its factorization through the simplicial shuffle map.
+* {forward}`TopCat.ιChainComplex_tensorHom_ιChainComplex_shuffle_f`: its value on a pair of singular
+  simplices, {forward}`TopCat.ιChainComplex_tensorHom_ιChainComplex_shuffle_f_snd` on a singular
+  vertex and a singular simplex followed by the projection to the second factor,
+  {forward}`TopCat.ιChainComplex_tensorHom_ιChainComplex_shuffle_f_fst` on a singular simplex and a
   singular vertex followed by the projection to the first factor, and
-  `TopCat.ιChainComplex_tensorHom_ιChainComplex_shuffle_f_one_one` on two singular `1`-simplices.
-* `TopCat.shuffle_naturality`: naturality in both spaces.
-* `TopCat.shuffle_coefficient_naturality`: naturality in both coefficient objects.
-* `TopCat.shuffle_comp_chainComplexMap_prodComparison`: projecting a shuffled singular chain
-  recovers the simplicial shuffle map.
-* `TopCat.shuffle_alexanderWhitney` and `TopCat.alexanderWhitney_shuffle`: the two singular
-  composites expressed through the corresponding simplicial composites.
+  {forward}`TopCat.ιChainComplex_tensorHom_ιChainComplex_shuffle_f_one_one` on two singular
+  $`1`-simplices.
+* {forward}`TopCat.shuffle_naturality`: naturality in both spaces.
+* {forward}`TopCat.shuffle_coefficient_naturality`: naturality in both coefficient objects.
+* {forward}`TopCat.shuffle_comp_chainComplexMap_prodComparison`: projecting a shuffled singular
+  chain recovers the simplicial shuffle map.
+* {forward}`TopCat.shuffle_alexanderWhitney` and {forward}`TopCat.alexanderWhitney_shuffle`: the two
+  singular composites expressed through the corresponding simplicial composites.
 
 ## References
 
-* S. Eilenberg and S. Mac Lane, *On the groups `H(Π, n)`, I*, Ann. of Math. 58 (1953).
-* S. Eilenberg and J. A. Zilber, *On products of complexes*, Amer. J. Math. 75 (1953).
-* C. Weibel, *An Introduction to Homological Algebra*, Section 8.5.
+* S. Eilenberg and S. Mac Lane, _On the groups $`H(\Pi, n)`, I_, Ann. of Math. 58 (1953).
+* S. Eilenberg and J. A. Zilber, _On products of complexes_, Amer. J. Math. 75 (1953).
+* C. Weibel, _An Introduction to Homological Algebra_, Section 8.5.
 -/
 
 public section
@@ -70,26 +75,26 @@ variable {C : Type u} [Category.{v} C] [Preadditive C]
   [∀ (T : C) (J : Type w), PreservesColimitsOfShape (Discrete J) (tensorLeft T)]
   [∀ (T : C) (J : Type w), PreservesColimitsOfShape (Discrete J) (tensorRight T)]
 
-/-- The Eilenberg--Mac Lane shuffle map
-`C(X; R) ⊗ C(Y; S) ⟶ C(X × Y; R ⊗ S)` on singular chains: the simplicial shuffle map,
-followed by the map induced by the monoidal comparison
-`Sing X × Sing Y ⟶ Sing (X × Y)`. -/
+/-- The Eilenberg--Mac Lane shuffle map $`C(X; R) \otimes C(Y; S) \to C(X \times Y; R \otimes S)` on
+singular chains: the simplicial shuffle map, followed by the map induced by the monoidal comparison
+$`\operatorname{Sing}(X) \times \operatorname{Sing}(Y) \to \operatorname{Sing}(X \times Y)`. -/
 def shuffle (X Y : TopCat.{w}) (R S : C) :
     (toSSet.obj X).chainComplex R ⊗ (toSSet.obj Y).chainComplex S ⟶
       (toSSet.obj (X ⊗ Y)).chainComplex (R ⊗ S) :=
   SSet.shuffle (toSSet.obj X) (toSSet.obj Y) R S ≫
     SSet.chainComplexMap (Functor.LaxMonoidal.μ toSSet X Y) (R ⊗ S)
 
-/-- The singular shuffle map is the simplicial shuffle map followed by the chain map induced by
-the monoidal product comparison `Sing X × Sing Y ⟶ Sing (X × Y)`. -/
+/-- The singular shuffle map is the simplicial shuffle map followed by the chain map induced by the
+monoidal product comparison
+$`\operatorname{Sing}(X) \times \operatorname{Sing}(Y) \to \operatorname{Sing}(X \times Y)`. -/
 lemma shuffle_def (X Y : TopCat.{w}) (R S : C) :
     shuffle X Y R S = SSet.shuffle (toSSet.obj X) (toSSet.obj Y) R S ≫
       SSet.chainComplexMap (Functor.LaxMonoidal.μ toSSet X Y) (R ⊗ S) :=
   (rfl)
 
-/-- The singular shuffle map on the summand of a `p`-simplex `x` of `X` and a `q`-simplex `y`
-of `Y` is the image of the shuffle chain under the map to `Sing (X × Y)` classified by
-`(x, y)`. -/
+/-- The singular shuffle map on the summand of a {lean}`p`-simplex {lean}`x` of {name}`X` and a
+{lean}`q`-simplex {lean}`y` of {lean}`Y` is the image of the shuffle chain under the map to
+$`\operatorname{Sing}(X \times Y)` classified by $`(x, y)`. -/
 @[reassoc (attr := simp)]
 lemma ιChainComplex_tensorHom_ιChainComplex_shuffle_f {X Y : TopCat.{w}} (R S : C)
     {p q n : ℕ} (x : (toSSet.obj X) _⦋p⦌) (y : (toSSet.obj Y) _⦋q⦌) (h : p + q = n) :
@@ -124,9 +129,9 @@ lemma ιChainComplex_tensorHom_ιChainComplex_shuffle_f_zero {X Y : TopCat.{w}} 
     _ = _ := SSet.ι_chainComplexMap_f (toSSet.obj X ⊗ toSSet.obj Y)
       (toSSet.obj (X ⊗ Y)) (Functor.LaxMonoidal.μ toSSet X Y) (R ⊗ S) z
 
-/-- In bidegree `(0, q)`, the singular shuffle map followed by the projection `X × Y ⟶ Y` sends the
-summand of a singular vertex `x` of `X` and a singular `q`-simplex `y` of `Y` to the summand of
-`y`. -/
+/-- In bidegree $`(0, q)`, the singular shuffle map followed by the projection
+$`X \times Y \longrightarrow Y` sends the summand of a singular vertex {lean}`x` of {name}`X` and a
+singular {lean}`q`-simplex {lean}`y` of {lean}`Y` to the summand of {lean}`y`. -/
 @[reassoc]
 lemma ιChainComplex_tensorHom_ιChainComplex_shuffle_f_snd {X Y : TopCat.{w}} (R S : C) {q : ℕ}
     (x : (toSSet.obj X) _⦋0⦌) (y : (toSSet.obj Y) _⦋q⦌) :
@@ -137,9 +142,9 @@ lemma ιChainComplex_tensorHom_ιChainComplex_shuffle_f_snd {X Y : TopCat.{w}} (
   rw [shuffle_def, HomologicalComplex.comp_f, Category.assoc, chainComplexMap_f_comp, μ_snd,
     SSet.ιChainComplex_tensorHom_ιChainComplex_shuffle_f_snd]
 
-/-- In bidegree `(p, 0)`, the singular shuffle map followed by the projection `X × Y ⟶ X` sends the
-summand of a singular `p`-simplex `x` of `X` and a singular vertex `y` of `Y` to the summand of
-`x`. -/
+/-- In bidegree $`(p, 0)`, the singular shuffle map followed by the projection
+$`X \times Y \longrightarrow X` sends the summand of a singular {lean}`p`-simplex {lean}`x` of
+{name}`X` and a singular vertex {lean}`y` of {lean}`Y` to the summand of {lean}`x`. -/
 @[reassoc]
 lemma ιChainComplex_tensorHom_ιChainComplex_shuffle_f_fst {X Y : TopCat.{w}} (R S : C) {p : ℕ}
     (x : (toSSet.obj X) _⦋p⦌) (y : (toSSet.obj Y) _⦋0⦌) :
@@ -150,8 +155,8 @@ lemma ιChainComplex_tensorHom_ιChainComplex_shuffle_f_fst {X Y : TopCat.{w}} (
   rw [shuffle_def, HomologicalComplex.comp_f, Category.assoc, chainComplexMap_f_comp, μ_fst,
     SSet.ιChainComplex_tensorHom_ιChainComplex_shuffle_f_fst]
 
-/-- In bidegree `(1, 1)`, the singular shuffle map sends a pair of singular `1`-simplices
-`(x, y)` to `(s₁ x, s₀ y) - (s₀ x, s₁ y)`, read as singular `2`-simplices of the product. -/
+/-- In bidegree $`(1, 1)`, the singular shuffle map sends a pair of singular $`1`-simplices
+$`(x, y)` to $`(s_1 x, s_0 y) - (s_0 x, s_1 y)`, read as singular $`2`-simplices of the product. -/
 @[reassoc]
 lemma ιChainComplex_tensorHom_ιChainComplex_shuffle_f_one_one {X Y : TopCat.{w}} (R S : C)
     (x : (toSSet.obj X) _⦋1⦌) (y : (toSSet.obj Y) _⦋1⦌) :
@@ -196,8 +201,9 @@ lemma shuffle_comp_chainComplexMap_prodComparison (X Y : TopCat.{w}) (R S : C) :
     Functor.Monoidal.μ_δ]
   rw [CategoryTheory.Functor.map_id, Category.comp_id]
 
-/-- The singular composite `shuffle ≫ alexanderWhitney` is the corresponding simplicial
-composite, under the canonical identification `Sing (X × Y) ≅ Sing X × Sing Y`. -/
+/-- The singular composite {lean}`shuffle X Y R S ≫ alexanderWhitney X Y R S` is the corresponding
+simplicial composite, under the canonical identification
+$`\operatorname{Sing}(X \times Y) \cong \operatorname{Sing}(X) \times \operatorname{Sing}(Y)`. -/
 @[reassoc]
 lemma shuffle_alexanderWhitney (X Y : TopCat.{w}) (R S : C) :
     shuffle X Y R S ≫ alexanderWhitney X Y R S =
@@ -206,8 +212,9 @@ lemma shuffle_alexanderWhitney (X Y : TopCat.{w}) (R S : C) :
   rw [alexanderWhitney_def, ← Category.assoc,
     shuffle_comp_chainComplexMap_prodComparison]
 
-/-- The singular composite `alexanderWhitney ≫ shuffle` is the simplicial composite conjugated
-by the canonical product comparison `Sing (X × Y) ≅ Sing X × Sing Y`. -/
+/-- The singular composite {lean}`alexanderWhitney X Y R S ≫ shuffle X Y R S` is the simplicial
+composite conjugated by the canonical product comparison
+$`\operatorname{Sing}(X \times Y) \cong \operatorname{Sing}(X) \times \operatorname{Sing}(Y)`. -/
 @[reassoc]
 lemma alexanderWhitney_shuffle (X Y : TopCat.{w}) (R S : C) :
     alexanderWhitney X Y R S ≫ shuffle X Y R S =

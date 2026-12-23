@@ -10,37 +10,44 @@ public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.HomotopyInva
 public import Mathlib.Topology.Homotopy.TopCat.Path
 public import TauCeti.Topology.Category.TopCat.Pullback
 public import TauCeti.Topology.Homotopy.HurewiczFibration.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local system of fiber homology of a Hurewicz fibration
 
-For a Hurewicz fibration `p : E → B` the homology groups `H_t(p⁻¹ b)` of the fibers, computed with
-normalized cubical chains, form a local coefficient system on `B`
-(`TauCeti.fiberLocalSystem`): a path `γ` from `b₀` to `b₁` acts by the map induced by the
-transport `p⁻¹ b₀ → p⁻¹ b₁` along `γ` (`TauCeti.LiftingFunction.transport`).
+For a Hurewicz fibration $`p : E \to B` the homology groups $`H_t(p^{-1} b)` of the fibers, computed
+with normalized cubical chains, form a local coefficient system on $`B`
+({forward}`TauCeti.fiberLocalSystem`): a path $`\gamma` from $`b_0` to $`b_1` acts by the map
+induced by the transport $`p^{-1} b_0 \to p^{-1} b_1` along $`\gamma`
+({name}`TauCeti.LiftingFunction.transport`).
 
 ## Main definitions
 
-* `TauCeti.fiberTransport Λ γ`: the transport along `γ` as a map of fibers in `TopCat`.
-* `TauCeti.pullbackFiberιHomotopyFiberTransport Λ γ`: the homotopy, in the base change of `p`
-  along `γ`, from the inclusion of the fiber over `b₀` to the transport followed by the inclusion
-  of the fiber over `b₁`.
-* `TauCeti.fiberLocalSystem Λ k t`: the local system `b ↦ H_t(p⁻¹ b; k)`.
-* `TauCeti.fiberLocalSystemObjIso`, `TauCeti.fiberLocalSystemSingularObjIso`: its value at a point,
-  identified with the cubical or simplicial singular homology of the fiber.
-* `CategoryTheory.CommSq.fiberLocalSystemMap`: the morphism of fiber local systems induced by a
-  commutative square of fibrations, an isomorphism when each fiber map is an isomorphism.
+* {forward_lean}`TauCeti.fiberTransport Λ γ`: the transport along $`\gamma` as a map of fibers in
+  {name}`TopCat`.
+* {forward_lean}`TauCeti.pullbackFiberιHomotopyFiberTransport Λ γ`: the homotopy, in the base change
+  of $`p` along $`\gamma`, from the inclusion of the fiber over $`b_0` to the transport followed by
+  the inclusion of the fiber over $`b_1`.
+* {forward}`TauCeti.fiberLocalSystem`: for a lifting function $`\Lambda`, a ring $`k` and
+  $`t \in \mathbb{N}`, the local system $`b \mapsto H_t(p^{-1}(b); k)`.
+* {forward}`TauCeti.fiberLocalSystemObjIso`, {forward}`TauCeti.fiberLocalSystemSingularObjIso`: its
+  value at a point, identified with the cubical or simplicial singular homology of the fiber.
+* {forward}`CategoryTheory.CommSq.fiberLocalSystemMap`: the morphism of fiber local systems induced
+  by a commutative square of fibrations, an isomorphism when each fiber map is an isomorphism.
 
 ## Main results
 
-* `TauCeti.fiberLocalSystem_eq`: the local system does not depend on the choice of lifting function.
-* `TauCeti.fiberLocalSystem_map_mk`, `TauCeti.fiberLocalSystem_map_mk_singular`: the local system
-  sends the class of a path to the map induced by the transport along it on cubical or simplicial
-  singular homology.
+* {forward}`TauCeti.fiberLocalSystem_eq`: the local system does not depend on the choice of lifting
+  function.
+* {forward}`TauCeti.fiberLocalSystem_map_mk`, {forward}`TauCeti.fiberLocalSystem_map_mk_singular`:
+  the local system sends the class of a path to the map induced by the transport along it on cubical
+  or simplicial singular homology.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 4.2 and Section 3.H.
+* A. Hatcher, _Algebraic Topology_, Section 4.2 and Section 3.H.
 -/
 
 public section
@@ -55,7 +62,8 @@ namespace TauCeti
 
 variable {E B : TopCat.{u}} {p : E ⟶ B} (Λ : LiftingFunction p.hom)
 
-/-- The transport in the fibers of a Hurewicz fibration along a path, as a morphism of `TopCat`. -/
+/-- The transport in the fibers of a Hurewicz fibration along a path, as a morphism of
+{name}`TopCat`. -/
 def fiberTransport {b₀ b₁ : B} (γ : Path b₀ b₁) : p.fiber b₀ ⟶ p.fiber b₁ :=
   TopCat.ofHom (Λ.transport γ)
 
@@ -65,10 +73,11 @@ theorem fiberTransport_hom {b₀ b₁ : B} (γ : Path b₀ b₁) :
     (fiberTransport Λ γ).hom = Λ.transport γ :=
   (rfl)
 
-/-- **The lifts of a path form a homotopy from a fiber inclusion to the transport.** For a path `γ`
-from `b₀` to `b₁`, the lifts of `γ` from the points of the fiber over `b₀` form a homotopy, in the
-base change `γ*E` of `p` along `γ`, from the inclusion of the fiber over `b₀` to the transport
-`fiberTransport Λ γ` followed by the inclusion of the fiber over `b₁`. -/
+/-- *The lifts of a path form a homotopy from a fiber inclusion to the transport.* For a path
+{lean}`γ` from {lean}`b₀` to {lean}`b₁`, the lifts of {lean}`γ` from the points of the fiber over
+{lean}`b₀` form a homotopy, in the base change $`\gamma\cdot E` of {lean}`p` along {lean}`γ`, from
+the inclusion of the fiber over {lean}`b₀` to the transport {lean}`fiberTransport Λ γ` followed by
+the inclusion of the fiber over {lean}`b₁`. -/
 def pullbackFiberιHomotopyFiberTransport {b₀ b₁ : B} (γ : Path b₀ b₁) :
     TopCat.Homotopy
       (p.pullbackFiberι (TopCat.pathEquiv.symm γ).hom (k := 0) (TopCat.pathEquiv.symm γ).hom₀)
@@ -132,8 +141,8 @@ theorem homologyMap_fiberTransport_trans {b₀ b₁ b₂ : B} (γ : Path b₀ b�
     (g := fiberTransport Λ γ ≫ fiberTransport Λ δ) H t, CategoryTheory.Functor.map_comp,
     HomologicalComplex.homologyMap_comp]
 
-/-- The **local system of fiber homology** `b ↦ H_t(p⁻¹ b; k)` of a Hurewicz fibration with
-lifting function `Λ`, with normalized cubical chains. -/
+/-- The *local system of fiber homology* $`b \mapsto H_t(p^{-1}(b); k)` of a Hurewicz fibration with
+lifting function {lean}`Λ`, with normalized cubical chains. -/
 def fiberLocalSystem (t : ℕ) : LocalCoefficientSystem.{u, u, u} k B where
   obj b := ((normalizedCubicalChainComplex k).obj (p.fiber b.as)).homology t
   map {b₀ b₁} := Quotient.lift
@@ -150,7 +159,7 @@ def fiberLocalSystem (t : ℕ) : LocalCoefficientSystem.{u, u, u} k B where
     induction g using Path.Homotopic.Quotient.ind with | mk δ =>
     exact homologyMap_fiberTransport_trans Λ k γ δ t
 
-/-- **Independence of the lifting function.** Two lifting functions for the same fibration induce
+/-- *Independence of the lifting function.* Two lifting functions for the same fibration induce
 equal local systems of fiber homology. -/
 theorem fiberLocalSystem_eq (Λ' : LiftingFunction p.hom) (t : ℕ) :
     fiberLocalSystem Λ k t = fiberLocalSystem Λ' k t := by
@@ -182,7 +191,7 @@ theorem fiberLocalSystem_map_mk (t : ℕ) {b₀ b₁ : FundamentalGroupoid B}
   rfl
 
 /-- The value of the fiber local system at a point, identified with the simplicial singular
-homology of the fiber via `TauCeti.singularCubicalHomologyIso`. -/
+homology of the fiber via {name}`TauCeti.singularCubicalHomologyIso`. -/
 def fiberLocalSystemSingularObjIso (t : ℕ) (b : FundamentalGroupoid B) :
     (fiberLocalSystem Λ k t).obj b ≅
       ((singularChains k).obj (p.fiber b.as)).homology t :=
@@ -198,7 +207,7 @@ theorem fiberLocalSystemSingularObjIso_inv (t : ℕ) (b : FundamentalGroupoid B)
       (singularCubicalHomologyIso k (p.fiber b.as) t).hom ≫ (fiberLocalSystemObjIso Λ k t b).inv :=
   (rfl)
 
-/-- Read on simplicial singular homology through `TauCeti.fiberLocalSystemSingularObjIso`, the
+/-- Read on simplicial singular homology through {name}`TauCeti.fiberLocalSystemSingularObjIso`, the
 fiber local system sends the class of a path to the map induced by the transport along it. -/
 theorem fiberLocalSystem_map_mk_singular (t : ℕ) {b₀ b₁ : FundamentalGroupoid B}
     (γ : Path b₀.as b₁.as) :
@@ -212,7 +221,7 @@ theorem fiberLocalSystem_map_mk_singular (t : ℕ) {b₀ b₁ : FundamentalGroup
     singularCubicalHomologyIso_hom_naturality, Category.assoc, Iso.inv_hom_id_assoc]
 
 /-- Transport in the fiber local system acts on simplicial singular homology classes as
-`ContinuousMap.singularHomologyMap` of `Λ.transport γ`. -/
+{name}`ContinuousMap.singularHomologyMap` of {lean}`Λ.transport γ`. -/
 @[simp]
 theorem fiberLocalSystemSingularObjIso_hom_map_mk (t : ℕ) {b₀ b₁ : FundamentalGroupoid B}
     (γ : Path b₀.as b₁.as) (x : (fiberLocalSystem Λ k t).obj b₀) :
@@ -233,9 +242,10 @@ open TauCeti
 
 variable {E B E' B' : TopCat.{u}} {f : E ⟶ E'} {p : E ⟶ B} {p' : E' ⟶ B'} {g : B ⟶ B'}
 
-/-- **Functoriality of the fiber local system in commutative squares.** A commutative square from
-`p` to `p'` maps the fiber local system of `p` to the pullback along `g` of the fiber local system
-of `p'`, acting on each fiber by the map induced by `CommSq.fiberMap`. -/
+/-- *Functoriality of the fiber local system in commutative squares.* A commutative square from
+{lean}`p` to {lean}`p'` maps the fiber local system of {lean}`p` to the pullback along {lean}`g` of
+the fiber local system of {lean}`p'`, acting on each fiber by the map induced by
+{name}`CommSq.fiberMap`. -/
 def fiberLocalSystemMap (sq : CommSq f p p' g) (Λ : LiftingFunction p.hom)
     (Λ' : LiftingFunction p'.hom) (k : Type u) [Ring k] (t : ℕ) :
     fiberLocalSystem Λ k t ⟶
@@ -282,8 +292,8 @@ theorem fiberLocalSystemMap_app (sq : CommSq f p p' g) (Λ : LiftingFunction p.h
         (fiberLocalSystemObjIso Λ' k t (.mk (g b.as))).inv :=
   (rfl)
 
-/-- Through `TauCeti.fiberLocalSystemSingularObjIso`, `CommSq.fiberLocalSystemMap` acts on each
-fiber as the map on simplicial singular homology induced by `CommSq.fiberMap`. -/
+/-- Through {name}`TauCeti.fiberLocalSystemSingularObjIso`, {name}`CommSq.fiberLocalSystemMap` acts
+on each fiber as the map on simplicial singular homology induced by {name}`CommSq.fiberMap`. -/
 theorem fiberLocalSystemMap_app_singular (sq : CommSq f p p' g) (Λ : LiftingFunction p.hom)
     (Λ' : LiftingFunction p'.hom) (k : Type u) [Ring k] (t : ℕ) (b : FundamentalGroupoid B) :
     (sq.fiberLocalSystemMap Λ Λ' k t).app b ≫
@@ -303,8 +313,8 @@ theorem fiberLocalSystemMap_app_singular (sq : CommSq f p p' g) (Λ : LiftingFun
   rw [Iso.comp_inv_eq, Category.assoc, Iso.eq_inv_comp]
   exact (singularCubicalHomologyIso_hom_naturality (sq.fiberMap b.as) t).symm
 
-/-- Elementwise on simplicial singular homology classes, `CommSq.fiberLocalSystemMap` acts by
-`ContinuousMap.singularHomologyMap` of `CommSq.fiberMap`. -/
+/-- Elementwise on simplicial singular homology classes, {name}`CommSq.fiberLocalSystemMap` acts by
+{name}`ContinuousMap.singularHomologyMap` of {name}`CommSq.fiberMap`. -/
 theorem fiberLocalSystemSingularObjIso_hom_fiberLocalSystemMap_app
     (sq : CommSq f p p' g) (Λ : LiftingFunction p.hom) (Λ' : LiftingFunction p'.hom)
     (k : Type u) [Ring k] (t : ℕ) (b : FundamentalGroupoid B)
@@ -316,7 +326,8 @@ theorem fiberLocalSystemSingularObjIso_hom_fiberLocalSystemMap_app
   ConcreteCategory.congr_hom (sq.fiberLocalSystemMap_app_singular Λ Λ' k t b) x
 
 /-- When a commutative square of fibrations induces isomorphisms on every fiber (for instance, in a
-topological pullback square), `CommSq.fiberLocalSystemMap` is an isomorphism of local systems. -/
+topological pullback square), {name}`CommSq.fiberLocalSystemMap` is an isomorphism of local systems.
+-/
 instance isIso_fiberLocalSystemMap (sq : CommSq f p p' g) (Λ : LiftingFunction p.hom)
     (Λ' : LiftingFunction p'.hom) (k : Type u) [Ring k] (t : ℕ)
     [∀ b, IsIso (sq.fiberMap b)] : IsIso (sq.fiberLocalSystemMap Λ Λ' k t) := by

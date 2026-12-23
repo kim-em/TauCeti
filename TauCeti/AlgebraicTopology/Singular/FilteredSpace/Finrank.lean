@@ -13,96 +13,105 @@ public import TauCeti.AlgebraicTopology.Singular.FilteredSpace.SerreClass
 public import TauCeti.AlgebraicTopology.Singular.Triple.Finrank
 import Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite
 import TauCeti.Algebra.Homology.EulerCharacteristic.MorseInequalities
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Milnor's inequalities along a filtration of a space
 
-Let `X : ℤ → Set Y` be an increasing family of subsets of a topological space `Y`, and let `V` be
-a module over a noetherian ring `k` with the rank–nullity property (`HasRankNullity`), such as a
-division ring or `ℤ`; ranks are `Module.finrank`. For `a ≤ b`, compare the relative singular
-homology of the pair `(X b, X a)` with that of the steps `(X (q + 1), X q)`, `a ≤ q < b`. Write
-`bᵢ = rank Hᵢ(X b, X a; V)` and `cᵢ = ∑_{a ≤ q < b} rank Hᵢ(X (q + 1), X q; V)`. Then:
+Let $`X : \mathbb{Z} \to \operatorname{Set}(Y)` be an increasing family of subsets of a topological
+space $`Y`, and let $`V` be a module over a noetherian ring $`k` with the rank–nullity property
+({name}`HasRankNullity`), such as a division ring or $`\mathbb{Z}`; ranks are
+{name}`Module.finrank`. For $`a \le b`, compare the relative singular homology of the pair
+$`(X(b), X(a))` with that of the steps $`(X(q + 1), X(q))`, $`a \le q < b`. Write
+$`b_i = \operatorname{rank} H_i(X(b), X(a); V)` and
+$`c_i = \sum_{a \le q < b} \operatorname{rank} H_i(X(q + 1), X(q); V)`. Then:
 
-* **weak inequalities**: if the homology of the steps is finitely generated in degree `n`, so is
-  `Hₙ(X b, X a)`, and `bₙ ≤ cₙ`
-  (`Monotone.finite_singularHomology_ofInclusion_of_forall_mem_Ico` and
-  `Monotone.finrank_singularHomology_ofInclusion_le_sum`);
-* **strong inequalities**: if the homology of the steps is finitely generated in degrees `≤ n`,
-  then `bₙ - bₙ₋₁ + ⋯ ± b₀ ≤ cₙ - cₙ₋₁ + ⋯ ± c₀`
-  (`Monotone.sum_range_neg_one_pow_mul_finrank_singularHomology_ofInclusion_le`);
-* **Euler's equality**: if moreover `Hₙ₊₁` of every step vanishes, then
-  `∑ᵢ₌₀ⁿ (-1)ⁱ bᵢ = ∑ᵢ₌₀ⁿ (-1)ⁱ cᵢ`
-  (`Monotone.sum_range_neg_one_pow_mul_finrank_singularHomology_ofInclusion_eq`);
-* **the polynomial identity**: under the same hypotheses,
-  `∑ᵢ₌₀ⁿ cᵢ tⁱ = ∑ᵢ₌₀ⁿ bᵢ tⁱ + (1 + t) Q(t)` for a polynomial `Q` with natural number
-  coefficients, the coefficient of `tⁱ` being the gap in the `i`-th strong inequality for
-  `i < n` and zero for `i ≥ n`
-  (`Monotone.exists_sum_range_monomial_sum_finrank_singularHomology_ofInclusion_eq_add_mul`);
-* **the lacunary principle**: if the homology of the steps is finitely generated in every degree
-  and no two consecutive `cᵢ` are both nonzero, then `bᵢ = cᵢ` for every `i`
-  (`Monotone.finrank_singularHomology_ofInclusion_eq_sum_of_eq_zero_or`).
+* *weak inequalities*: if the homology of the steps is finitely generated in degree $`n`, so is
+  $`H_n(X b, X a)`, and $`b_n \le c_n`
+  ({forward}`Monotone.finite_singularHomology_ofInclusion_of_forall_mem_Ico` and
+  {forward}`Monotone.finrank_singularHomology_ofInclusion_le_sum`);
+* *strong inequalities*: if the homology of the steps is finitely generated in degrees $`\le n`,
+  then $`b_n - b_{n-1} + \cdots \pm b_0 \le c_n - c_{n-1} + \cdots \pm c_0`
+  ({forward}`Monotone.sum_range_neg_one_pow_mul_finrank_singularHomology_ofInclusion_le`);
+* *Euler's equality*: if moreover $`H_{n+1}` of every step vanishes, then
+  $`\sum_{i=0}^n (-1)^i b_i = \sum_{i=0}^n (-1)^i c_i`
+  ({forward}`Monotone.sum_range_neg_one_pow_mul_finrank_singularHomology_ofInclusion_eq`);
+* *the polynomial identity*: under the same hypotheses,
+  $`\sum_{i=0}^n c_i t^i = \sum_{i=0}^n b_i t^i + (1 + t) Q(t)` for a polynomial $`Q` with natural
+  number coefficients, the coefficient of $`t^i` being the gap in the $`i`-th strong inequality for
+  $`i < n` and zero for $`i \ge n`
+  ({forward}`Monotone.exists_sum_range_monomial_sum_finrank_singularHomology_ofInclusion_eq_add_mul`);
+* *the lacunary principle*: if the homology of the steps is finitely generated in every degree
+  and no two consecutive $`c_i` are both nonzero, then $`b_i = c_i` for every $`i`
+  ({forward}`Monotone.finrank_singularHomology_ofInclusion_eq_sum_of_eq_zero_or`).
 
-The proof is Milnor's. The long exact sequence of the triple `(X (q + 1), X q, X a)` makes
+The proof is Milnor's. The long exact sequence of the triple $`(X(q + 1), X(q), X(a))` makes
 ranks and alternating sums subadditive
-(`TauCeti.TopTriple.finrank_singularHomology_totalPair_le` and
-`TauCeti.TopTriple.sum_range_neg_one_pow_mul_finrank_singularHomology_totalPair_le`), and the
-signed sums additive in degree `n` when `Hₙ₊₁(X (q + 1), X q)` vanishes; induction on `b` adds
+({name}`TauCeti.TopTriple.finrank_singularHomology_totalPair_le` and
+{name}`TauCeti.TopTriple.sum_range_neg_one_pow_mul_finrank_singularHomology_totalPair_le`), and the
+signed sums additive in degree $`n` when $`H_{n+1}(X (q + 1), X q)` vanishes; induction on $`b` adds
 one step at a time. The polynomial identity and the lacunary principle are the numerical
-consequences `TauCeti.exists_sum_range_monomial_eq_add_mul` and
-`TauCeti.eq_of_forall_sum_range_neg_one_pow_mul_le` of these.
+consequences {name}`TauCeti.exists_sum_range_monomial_eq_add_mul` and
+{name}`TauCeti.eq_of_forall_sum_range_neg_one_pow_mul_le` of these.
 
-For a filtration `A 0 ⊆ A 1 ⊆ ⋯ ⊆ A (N + 1)` indexed by `ℕ`, write
-`Sₙ(P) = rank Hₙ(P) - rank Hₙ₋₁(P) + ⋯ ± rank H₀(P)`. When the steps have finitely generated
-relative homology in degrees `≤ n`, the defect `∑ⱼ Sₙ(A (j + 1), A j) - Sₙ(A (N + 1), A 0)` of
-subadditivity is the sum of the ranks of the connecting maps
-`Hₙ₊₁(A (j + 2), A (j + 1)) ⟶ Hₙ(A (j + 1), A 0)` of the triples `(A (j + 2), A (j + 1), A 0)`
-(`Monotone.sum_range_finrank_range_singularHomologyδ_eq`). When a
-compact band of a Morse function is cut at regular values into pieces containing at most one
-critical value each, every piece satisfies the Morse inequalities with equality, so each
-coefficient of the polynomial measuring the failure of the Morse inequalities to be equalities is
-a sum of ranks of connecting maps along the resulting filtration by sublevels. A coarser
-filtration can hide cancellations within a piece, and then these ranks need not recover the
-coefficients.
+For a filtration $`A 0 \subseteq A 1 \subseteq \cdots \subseteq A (N + 1)` indexed by $`\mathbb{N}`,
+write
+$`S_n(P) = \operatorname{rank} H_n(P) - \operatorname{rank} H_{n-1}(P) + \cdots \pm \operatorname{rank} H_0(P)`.
+When the steps have finitely generated relative homology in degrees $`\le n`, the defect
+$`\sum_j S_n(A(j + 1), A(j)) - S_n(A(N + 1), A(0))` of subadditivity is the sum of the ranks of the
+connecting maps $`H_{n+1}(A (j + 2), A (j + 1)) \longrightarrow H_n(A (j + 1), A 0)` of the triples
+$`(A(j + 2), A(j + 1), A(0))` ({forward}`Monotone.sum_range_finrank_range_singularHomologyδ_eq`).
+When a compact band of a Morse function is cut at regular values into pieces containing at most one
+critical value each, every piece satisfies the Morse inequalities with equality, so each coefficient
+of the polynomial measuring the failure of the Morse inequalities to be equalities is a sum of ranks
+of connecting maps along the resulting filtration by sublevels. A coarser filtration can hide
+cancellations within a piece, and then these ranks need not recover the coefficients.
 
-Over any abelian coefficient category, membership in a Serre class `Q` passes along an
-`ℕ`-indexed filtration: if every step `Hᵢ(A (j + 1), A j)` lies in `Q`, so does
-`Hᵢ(A (N + 1), A 0)` (`TauCeti.prop_singularHomology_ofInclusion_of_monotone`). For `Q` the zero
-objects this is the vanishing case of the weak inequalities.
+Over any abelian coefficient category, membership in a Serre class $`Q` passes along an
+$`\mathbb{N}`-indexed filtration: if every step $`H_i(A (j + 1), A j)` lies in $`Q`, so does
+$`H_i(A (N + 1), A 0)` ({name}`TauCeti.prop_singularHomology_ofInclusion_of_monotone`). For $`Q` the
+zero objects this is the vanishing case of the weak inequalities.
 
-The `ℕ`-indexed filtrations also have the statements above, with the steps finitely generated in
-every degree: finiteness (`TauCeti.finite_singularHomology_ofInclusion_of_monotone`), the weak and
-strong inequalities (`TauCeti.finrank_singularHomology_ofInclusion_le_sum_of_monotone` and
-`TauCeti.sum_range_neg_one_pow_mul_finrank_singularHomology_ofInclusion_le_of_monotone`), Euler's
-equality (`TauCeti.sum_range_neg_one_pow_mul_finrank_singularHomology_ofInclusion_eq_of_monotone`),
+The $`\mathbb{N}`-indexed filtrations also have the statements above, with the steps finitely
+generated in every degree: finiteness
+({forward}`TauCeti.finite_singularHomology_ofInclusion_of_monotone`), the weak and strong
+inequalities ({forward}`TauCeti.finrank_singularHomology_ofInclusion_le_sum_of_monotone` and
+{forward}`TauCeti.sum_range_neg_one_pow_mul_finrank_singularHomology_ofInclusion_le_of_monotone`),
+Euler's equality
+({forward}`TauCeti.sum_range_neg_one_pow_mul_finrank_singularHomology_ofInclusion_eq_of_monotone`),
 the polynomial identity, whose coefficients are there the sums of ranks of connecting maps above
-(`TauCeti.exists_sum_range_monomial_singularHomology_ofInclusion_eq_add_mul_of_monotone`), and the
-lacunary principle (`TauCeti.finrank_singularHomology_ofInclusion_eq_sum_of_monotone`). The
-sublevel filtrations of `TauCeti.AlgebraicTopology.Singular.Sublevel` use these.
+({forward}`TauCeti.exists_sum_range_monomial_singularHomology_ofInclusion_eq_add_mul_of_monotone`),
+and the lacunary principle
+({forward}`TauCeti.finrank_singularHomology_ofInclusion_eq_sum_of_monotone`). The sublevel
+filtrations of {module -checked}`TauCeti.AlgebraicTopology.Singular.Sublevel` use these.
 
-Applied to the sublevels `X q = {f ≤ a q}` of a function `f` cut at an increasing sequence of
-values `a q`, these are the Morse inequalities, with `cᵢ` collecting the contributions of the
-bands `f⁻¹[a q, a (q + 1)]`. For a Morse function a band containing one critical value has the
-relative homology of one `i`-cell for each critical point of index `i` in it. For a Morse–Bott
-function it has that of the negative disc bundles of its critical submanifolds, by Bott's
-theorem; with these contributions the statements above are the Morse–Bott inequalities.
+Applied to the sublevels $`X(q) = \{f \le a(q)\}` of a function $`f` cut at an increasing sequence
+of values $`a(q)`, these are the Morse inequalities, with $`c_i` collecting the contributions of the
+bands $`f^{-1}[a q, a (q + 1)]`. For a Morse function a band containing one critical value has the
+relative homology of one $`i`-cell for each critical point of index $`i` in it. For a Morse–Bott
+function it has that of the negative disc bundles of its critical submanifolds, by Bott's theorem;
+with these contributions the statements above are the Morse–Bott inequalities.
 
-When the filtration is finite, `X a = ∅` and `X b = Y`, the spectral sequence of the filtration
-(`TauCeti.filteredSpaceSpectralSequence`) converges to the homology of `Y`, and the dimensions add
-up: if `Hₙ(Y; V)` is finite-dimensional, then on every page `r ≥ 2` with `r ≥ b - a + 1` its
-dimension is the sum of the dimensions of the objects of total degree `-n`
-(`Monotone.finrank_singularHomology_eq_sum_finrank_filteredSpaceSpectralSequence_page_X`). These
-objects are the graded pieces of the filtration of `Hₙ(Y; V)` by the images of the `Hₙ(X q; V)`.
-In the homological indexing (`TauCeti.filteredSpaceHomologicalSpectralSequence`), on every page
-`r ≥ 1` with `r ≥ b - a` the dimension of `Hₙ(Y; V)` is the sum of the dimensions of the objects
-`E^r_{p, n - p}` over the steps `a < p ≤ b`, by
-`Monotone.finrank_singularHomology_eq_sum_finrank_filteredSpaceHomologicalSpectralSequence_page_X`.
+When the filtration is finite, $`X a = \emptyset` and $`X(b) = Y`, the spectral sequence of the
+filtration ({name}`TauCeti.filteredSpaceSpectralSequence`) converges to the homology of $`Y`, and
+the dimensions add up: if $`H_n(Y; V)` is finite-dimensional, then on every page $`r \ge 2` with
+$`r \ge b - a + 1` its dimension is the sum of the dimensions of the objects of total degree $`-n`
+({forward}`Monotone.finrank_singularHomology_eq_sum_finrank_filteredSpaceSpectralSequence_page_X`).
+These objects are the graded pieces of the filtration of $`H_n(Y; V)` by the images of the
+$`H_n(X(q); V)`. In the homological indexing
+({name}`TauCeti.filteredSpaceHomologicalSpectralSequence`), on every page $`r \ge 1` with
+$`r \ge b - a` the dimension of $`H_n(Y; V)` is the sum of the dimensions of the objects
+$`E^r_{p, n - p}` over the steps $`a < p \le b`, by
+{forward}`Monotone.finrank_singularHomology_eq_sum_finrank_filteredSpaceHomologicalSpectralSequence_page_X`.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Section 5.
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   Section 2.2, the convergence of the spectral sequence of a filtered complex.
 -/
 
@@ -123,10 +132,10 @@ variable {Y : TopCat.{w}} {X : ℤ → Set Y} (hX : Monotone X) {k : Type*} [Rin
 
 namespace TauCeti
 
-/-- The triple `(X (b + 1), X b, X a)` of a filtration, for `a ≤ b`. Its inner, outer and total
-pairs are, by definition of `TopTriple.ofInclusions`, the pairs `TopPair.ofInclusion` of
-`X a ⊆ X b`, `X b ⊆ X (b + 1)` and `X a ⊆ X (b + 1)`; the proofs below pass finiteness and
-ranks between the two descriptions. -/
+/-- The triple {lean}`(X (b + 1), X b, X a)` of a filtration, for $`a \le b`. Its inner, outer and
+total pairs are, by definition of {name}`TopTriple.ofInclusions`, the pairs
+{name}`TopPair.ofInclusion` of {lean}`X a ⊆ X b`, {lean}`X b ⊆ X (b + 1)` and
+{lean}`X a ⊆ X (b + 1)`; the proofs below pass finiteness and ranks between the two descriptions. -/
 private abbrev stepTriple {a b : ℤ} (hab : a ≤ b) : TopTriple.{w} :=
   TopTriple.ofInclusions (hX hab) (hX (lt_add_one b).le)
 
@@ -136,8 +145,8 @@ namespace Monotone
 
 open TauCeti
 
-/-- **Finiteness along a filtration.** If the steps `(X (q + 1), X q)`, `a ≤ q < b`, have
-finitely generated relative homology in degree `n`, so does `(X b, X a)`. -/
+/-- *Finiteness along a filtration.* If the steps $`(X(q + 1), X(q))`, $`a \le q < b`, have
+finitely generated relative homology in degree {lean}`n`, so does {lean}`(X b, X a)`. -/
 theorem finite_singularHomology_ofInclusion_of_forall_mem_Ico {a b : ℤ} (hab : a ≤ b) (n : ℕ)
     (h : ∀ q ∈ Finset.Ico a b, Module.Finite k
       ((TopPair.ofInclusion (hX (lt_add_one q).le)).singularHomology V n : ModuleCat k)) :
@@ -156,9 +165,9 @@ theorem finite_singularHomology_ofInclusion_of_forall_mem_Ico {a b : ℤ} (hab :
 
 variable [HasRankNullity.{w} k]
 
-/-- **The weak inequalities along a filtration.** If the steps `(X (q + 1), X q)`, `a ≤ q < b`,
-have finitely generated relative homology in degree `n`, the rank of `Hₙ(X b, X a)` is at
-most the sum of the ranks of the `Hₙ(X (q + 1), X q)`. -/
+/-- *The weak inequalities along a filtration.* If the steps $`(X(q + 1), X(q))`, $`a \le q < b`,
+have finitely generated relative homology in degree {lean}`n`, the rank of $`H_n(X b, X a)` is at
+most the sum of the ranks of the $`H_n(X (q + 1), X q)`. -/
 theorem finrank_singularHomology_ofInclusion_le_sum {a b : ℤ} (hab : a ≤ b) (n : ℕ)
     (h : ∀ q ∈ Finset.Ico a b, Module.Finite k
       ((TopPair.ofInclusion (hX (lt_add_one q).le)).singularHomology V n : ModuleCat k)) :
@@ -183,10 +192,11 @@ theorem finrank_singularHomology_ofInclusion_le_sum {a b : ℤ} (hab : a ≤ b) 
     exact ((stepTriple hX hab).finrank_singularHomology_totalPair_le V n).trans
       (Nat.add_le_add_right (ih h') _)
 
-/-- **The strong inequalities along a filtration.** If the steps `(X (q + 1), X q)`, `a ≤ q < b`,
-have finitely generated relative homology in degrees `≤ n`, then the alternating sum
-`rank Hₙ(X b, X a) - rank Hₙ₋₁(X b, X a) + ⋯ ± rank H₀(X b, X a)` is at most the corresponding
-alternating sum of the summed ranks `∑_q rank Hᵢ(X (q + 1), X q)`. -/
+/-- *The strong inequalities along a filtration.* If the steps $`(X(q + 1), X(q))`, $`a \le q < b`,
+have finitely generated relative homology in degrees $`\le n`, then the alternating sum
+$`\operatorname{rank} H_n(X b, X a) - \operatorname{rank} H_{n-1}(X b, X a) + \cdots \pm \operatorname{rank} H_0(X b, X a)`
+is at most the corresponding alternating sum of the summed ranks
+$`\sum_q \operatorname{rank} H_i(X (q + 1), X q)`. -/
 theorem sum_range_neg_one_pow_mul_finrank_singularHomology_ofInclusion_le {a b : ℤ}
     (hab : a ≤ b) (n : ℕ) (h : ∀ q ∈ Finset.Ico a b, ∀ i ≤ n, Module.Finite k
       ((TopPair.ofInclusion (hX (lt_add_one q).le)).singularHomology V i : ModuleCat k)) :
@@ -210,9 +220,11 @@ theorem sum_range_neg_one_pow_mul_finrank_singularHomology_ofInclusion_le {a b :
     simp only [← Finset.sum_Ico_add_eq_sum_Ico_add_one hab, mul_add, Finset.sum_add_distrib]
     exact add_le_add_left (ih h') _
 
-/-- **Euler's equality along a filtration.** If the steps `(X (q + 1), X q)`, `a ≤ q < b`, have
-finitely generated relative homology in degrees `≤ n` and vanishing homology in degree `n + 1`,
-then `∑ᵢ₌₀ⁿ (-1)ⁱ rank Hᵢ(X b, X a) = ∑ᵢ₌₀ⁿ (-1)ⁱ ∑_q rank Hᵢ(X (q + 1), X q)`. -/
+/-- *Euler's equality along a filtration.* If the steps $`(X(q + 1), X(q))`, $`a \le q < b`, have
+finitely generated relative homology in degrees $`\le n` and vanishing homology in degree $`n + 1`,
+then
+$`\sum_{i=0}^n (-1)^i \operatorname{rank} H_i(X(b), X(a)) = \sum_{i=0}^n (-1)^i \sum_q \operatorname{rank} H_i(X(q + 1), X(q))`.
+-/
 theorem sum_range_neg_one_pow_mul_finrank_singularHomology_ofInclusion_eq {a b : ℤ}
     (hab : a ≤ b) {n : ℕ} (h : ∀ q ∈ Finset.Ico a b, ∀ i ≤ n, Module.Finite k
       ((TopPair.ofInclusion (hX (lt_add_one q).le)).singularHomology V i : ModuleCat k))
@@ -238,12 +250,14 @@ theorem sum_range_neg_one_pow_mul_finrank_singularHomology_ofInclusion_eq {a b :
     simp only [← Finset.sum_Ico_add_eq_sum_Ico_add_one hab, mul_add, Finset.sum_add_distrib]
     exact congrArg (· + _) (ih (fun q hq ↦ h q (hsub hq)) fun q hq ↦ hn q (hsub hq))
 
-/-- **The Morse polynomial identity along a filtration.** Let the steps `(X (q + 1), X q)`,
-`a ≤ q < b`, have finitely generated relative homology in degrees `≤ n` and vanishing homology
-in degree `n + 1`. Write `bᵢ = rank Hᵢ(X b, X a)` and `cᵢ = ∑_q rank Hᵢ(X (q + 1), X q)`. Then
-`∑ᵢ₌₀ⁿ cᵢ tⁱ = ∑ᵢ₌₀ⁿ bᵢ tⁱ + (1 + t) Q(t)` for a polynomial `Q` with natural number coefficients
-whose coefficient of `tⁱ` is, for `i < n`, the gap `(cᵢ - cᵢ₋₁ + ⋯ ± c₀) - (bᵢ - bᵢ₋₁ + ⋯ ± b₀)`
-in the `i`-th strong inequality, and is zero for `i ≥ n`. -/
+/-- *The Morse polynomial identity along a filtration.* Let the steps $`(X(q + 1), X(q))`,
+$`a \le q < b`, have finitely generated relative homology in degrees $`\le n` and vanishing homology
+in degree $`n + 1`. Write $`b_i = \operatorname{rank} H_i(X b, X a)` and
+$`c_i = \sum_q \operatorname{rank} H_i(X (q + 1), X q)`. Then
+$`\sum_{i=0}^n c_i t^i = \sum_{i=0}^n b_i t^i + (1 + t) Q(t)` for a polynomial $`Q` with natural
+number coefficients whose coefficient of $`t^i` is, for $`i < n`, the gap
+$`(c_i - c_{i-1} + \cdots \pm c_0) - (b_i - b_{i-1} + \cdots \pm b_0)` in the $`i`-th strong
+inequality, and is zero for $`i \ge n`. -/
 theorem exists_sum_range_monomial_sum_finrank_singularHomology_ofInclusion_eq_add_mul {a b : ℤ}
     (hab : a ≤ b) {n : ℕ} (h : ∀ q ∈ Finset.Ico a b, ∀ i ≤ n, Module.Finite k
       ((TopPair.ofInclusion (hX (lt_add_one q).le)).singularHomology V i : ModuleCat k))
@@ -277,10 +291,10 @@ theorem exists_sum_range_monomial_sum_finrank_singularHomology_ofInclusion_eq_ad
   refine ⟨Q, hQ, fun i hi ↦ ?_, hzero⟩
   simpa only [Nat.cast_sum] using hcoeff i hi
 
-/-- **The lacunary principle along a filtration.** Let the steps `(X (q + 1), X q)`,
-`a ≤ q < b`, have finitely generated relative homology in every degree, and write
-`cᵢ = ∑_q rank Hᵢ(X (q + 1), X q)`. If no two consecutive `cᵢ` are both nonzero, then
-`rank Hₙ(X b, X a) = cₙ` for every `n`. -/
+/-- *The lacunary principle along a filtration.* Let the steps $`(X(q + 1), X(q))`, $`a \le q < b`,
+have finitely generated relative homology in every degree, and write
+$`c_i = \sum_q \operatorname{rank} H_i(X (q + 1), X q)`. If no two consecutive $`c_i` are both
+nonzero, then $`\operatorname{rank} H_n(X b, X a) = c_n` for every {lean}`n`. -/
 theorem finrank_singularHomology_ofInclusion_eq_sum_of_eq_zero_or {a b : ℤ} (hab : a ≤ b)
     (h : ∀ q ∈ Finset.Ico a b, ∀ i, Module.Finite k
       ((TopPair.ofInclusion (hX (lt_add_one q).le)).singularHomology V i : ModuleCat k))
@@ -317,13 +331,13 @@ namespace Monotone
 
 open TauCeti
 
-/-- **The dimension of the homology of a finitely filtered space.** Let `X : ℤ → Set Y` be an
-increasing family of subsets of `Y` with `X a = ∅` and `X b = Y`, and let `Hₙ(Y; V)` be
-finite-dimensional. On every page `r ≥ 2` with `b - a + 1 ≤ r` of the spectral sequence of the
-filtration, the dimension of `Hₙ(Y; V)` is the sum, over `a ≤ q < b`, of the dimensions of the
-objects at `(-n - q, q)`, the positions of total degree `-n`. These pages are the limit page, so
-this is the numerical form of the strong convergence
-`TauCeti.filteredSpaceSpectralSequencePageXIsoGradedOfFinite`. -/
+/-- *The dimension of the homology of a finitely filtered space.* Let {lean}`X : ℤ → Set Y` be an
+increasing family of subsets of {lean}`Y` with {lean}`X a = ∅` and $`X(b) = Y`, and let $`H_n(Y; V)`
+be finite-dimensional. On every page $`r \ge 2` with $`b - a + 1 \le r` of the spectral sequence of
+the filtration, the dimension of $`H_n(Y; V)` is the sum, over $`a \le q < b`, of the dimensions of
+the objects at $`(-n - q, q)`, the positions of total degree $`-n`. These pages are the limit page,
+so this is the numerical form of the strong convergence
+{name}`TauCeti.filteredSpaceSpectralSequencePageXIsoGradedOfFinite`. -/
 theorem finrank_singularHomology_eq_sum_finrank_filteredSpaceSpectralSequence_page_X {a b : ℤ}
     (hab : a ≤ b) (ha : X a = ∅) (hb : X b = Set.univ) (n : ℕ)
     [Module.Finite k (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{w} k) n).obj V).obj
@@ -348,14 +362,15 @@ theorem finrank_singularHomology_eq_sum_finrank_filteredSpaceSpectralSequence_pa
   rw [(filteredSpaceSpectralSequencePageXIsoGradedOfFinite V hX ha hb r hr (-n - q, q) (by lia)
     (by lia)).toLinearEquiv.finrank_eq, sub_add_cancel]
 
-/-- **The dimension of the homology of a finitely filtered space, in the homological indexing.**
-Let `X : ℤ → Set Y` be an increasing family of subsets of `Y` with `X a = ∅` and `X b = Y`, and
-let `Hₙ(Y; V)` be finite-dimensional. On every page `r ≥ 1` with `b - a ≤ r` of the homological
-spectral sequence of the filtration (`TauCeti.filteredSpaceHomologicalSpectralSequence`), the
-dimension of `Hₙ(Y; V)` is the sum, over `a < p ≤ b`, of the dimensions of the objects
-`E^r_{p, n - p}` of total degree `n`. These pages are the limit page, so this is the numerical form
-of the strong convergence `TauCeti.filteredSpaceHomologicalSpectralSequencePageXIsoGradedOfFinite`.
-If `b < a`, then `Y = X b ⊆ X a` is empty, and both sides vanish. -/
+/-- *The dimension of the homology of a finitely filtered space, in the homological indexing.* Let
+{lean}`X : ℤ → Set Y` be an increasing family of subsets of {lean}`Y` with {lean}`X a = ∅` and
+$`X(b) = Y`, and let $`H_n(Y; V)` be finite-dimensional. On every page $`r \ge 1` with
+$`b - a \le r` of the homological spectral sequence of the filtration
+({name}`TauCeti.filteredSpaceHomologicalSpectralSequence`), the dimension of $`H_n(Y; V)` is the
+sum, over $`a < p \le b`, of the dimensions of the objects $`E^r_{p, n - p}` of total degree
+{lean}`n`. These pages are the limit page, so this is the numerical form of the strong convergence
+{name}`TauCeti.filteredSpaceHomologicalSpectralSequencePageXIsoGradedOfFinite`. If $`b < a`, then
+$`Y = X b \subseteq X a` is empty, and both sides vanish. -/
 theorem finrank_singularHomology_eq_sum_finrank_filteredSpaceHomologicalSpectralSequence_page_X
     {a b : ℤ} (ha : X a = ∅) (hb : X b = Set.univ) (n : ℕ)
     [Module.Finite k (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{w} k) n).obj V).obj
@@ -388,7 +403,7 @@ end Monotone
 
 end Int
 
-/-! ### Finite filtrations indexed by `ℕ` -/
+/-! ### Finite filtrations indexed by $`\mathbb{N}` -/
 
 section Nat
 
@@ -397,8 +412,9 @@ variable {Y : TopCat.{w}} {A : ℕ → Set Y} (hA : Monotone A) {k : Type*} [Rin
 
 namespace TauCeti
 
-/-- **Finiteness along a filtration.** If `A 0 ⊆ A 1 ⊆ ⋯ ⊆ A (N + 1)` and every step
-`Hᵢ(A (j + 1), A j)`, `j ≤ N`, is finitely generated, then so is `Hᵢ(A (N + 1), A 0)`. -/
+/-- *Finiteness along a filtration.* If $`A 0 \subseteq A 1 \subseteq \cdots \subseteq A (N + 1)`
+and every step $`H_i(A (j + 1), A j)`, $`j \le N`, is finitely generated, then so is
+$`H_i(A (N + 1), A 0)`. -/
 theorem finite_singularHomology_ofInclusion_of_monotone {N : ℕ} (i : ℕ)
     (hfin : ∀ j ≤ N, Module.Finite k
       ((TopPair.ofInclusion (hA j.le_succ)).singularHomology V i : ModuleCat k)) :
@@ -422,13 +438,15 @@ namespace Monotone
 
 open TauCeti
 
-/-- **The rank count along a filtration.** Let `A 0 ⊆ A 1 ⊆ ⋯ ⊆ A (N + 1)` be subspaces of
-a space such that every step `Hᵢ(A (j + 1), A j)`, `j ≤ N`, is finitely generated in degrees
-`i ≤ n`, and write `Sₙ(P) = rank Hₙ(P) - rank Hₙ₋₁(P) + ⋯ ± rank H₀(P)`. Then the defect of
-subadditivity of `Sₙ` along the filtration,
-`Sₙ(A 1, A 0) + ⋯ + Sₙ(A (N + 1), A N) - Sₙ(A (N + 1), A 0)`, is the sum over `j < N` of the
-ranks of the connecting maps `Hₙ₊₁(A (j + 2), A (j + 1)) ⟶ Hₙ(A (j + 1), A 0)` of the triples
-`(A (j + 2), A (j + 1), A 0)`. -/
+/-- *The rank count along a filtration.* Let
+$`A 0 \subseteq A 1 \subseteq \cdots \subseteq A (N + 1)` be subspaces of a space such that every
+step $`H_i(A (j + 1), A j)`, $`j \le N`, is finitely generated in degrees $`i \le n`, and write
+$`S_n(P) = \operatorname{rank} H_n(P) - \operatorname{rank} H_{n-1}(P) + \cdots \pm \operatorname{rank} H_0(P)`.
+Then the defect of subadditivity of $`S_n` along the filtration,
+$`S_n(A 1, A 0) + \cdots + S_n(A (N + 1), A N) - S_n(A (N + 1), A 0)`, is the sum over $`j < N` of
+the ranks of the connecting maps
+$`H_{n+1}(A (j + 2), A (j + 1)) \longrightarrow H_n(A (j + 1), A 0)` of the triples
+$`(A(j + 2), A(j + 1), A(0))`. -/
 theorem sum_range_finrank_range_singularHomologyδ_eq {N : ℕ} (n : ℕ)
     (hfin : ∀ j ≤ N, ∀ i ≤ n, Module.Finite k
       ((TopPair.ofInclusion (hA j.le_succ)).singularHomology V i : ModuleCat k)) :
@@ -468,9 +486,10 @@ end Monotone
 
 namespace TauCeti
 
-/-- **The weak Morse inequalities of a filtration.** If `A 0 ⊆ A 1 ⊆ ⋯ ⊆ A (N + 1)` and every step
-`Hᵢ(A (j + 1), A j)`, `j ≤ N`, is finitely generated, then `rank Hᵢ(A (N + 1), A 0)` is at most
-the sum of the ranks of the steps. -/
+/-- *The weak Morse inequalities of a filtration.* If
+$`A 0 \subseteq A 1 \subseteq \cdots \subseteq A (N + 1)` and every step $`H_i(A (j + 1), A j)`,
+$`j \le N`, is finitely generated, then $`\operatorname{rank} H_i(A (N + 1), A 0)` is at most the
+sum of the ranks of the steps. -/
 theorem finrank_singularHomology_ofInclusion_le_sum_of_monotone {N : ℕ} (i : ℕ)
     (hfin : ∀ j ≤ N, Module.Finite k
       ((TopPair.ofInclusion (hA j.le_succ)).singularHomology V i : ModuleCat k)) :
@@ -491,10 +510,11 @@ theorem finrank_singularHomology_ofInclusion_le_sum_of_monotone {N : ℕ} (i : �
     exact (T.finrank_singularHomology_totalPair_le V i).trans
       (Nat.add_le_add_right (ih fun j hj ↦ hfin j (hj.trans N.le_succ)) _)
 
-/-- **The strong Morse inequalities of a filtration.** Let `A 0 ⊆ A 1 ⊆ ⋯ ⊆ A (N + 1)` be
-subspaces of a space such that every step `Hᵢ(A (j + 1), A j)`, `j ≤ N`, is finitely generated in
-every degree, and write `Sₙ(P) = rank Hₙ(P) - rank Hₙ₋₁(P) + ⋯ ± rank H₀(P)`. Then
-`Sₙ(A (N + 1), A 0) ≤ Sₙ(A 1, A 0) + ⋯ + Sₙ(A (N + 1), A N)`. -/
+/-- *The strong Morse inequalities of a filtration.* Let
+$`A 0 \subseteq A 1 \subseteq \cdots \subseteq A (N + 1)` be subspaces of a space such that every
+step $`H_i(A (j + 1), A j)`, $`j \le N`, is finitely generated in every degree, and write
+$`S_n(P) = \operatorname{rank} H_n(P) - \operatorname{rank} H_{n-1}(P) + \cdots \pm \operatorname{rank} H_0(P)`.
+Then $`S_n(A (N + 1), A 0) \le S_n(A 1, A 0) + \cdots + S_n(A (N + 1), A N)`. -/
 theorem sum_range_neg_one_pow_mul_finrank_singularHomology_ofInclusion_le_of_monotone {N : ℕ}
     (hfin : ∀ j ≤ N, ∀ i, Module.Finite k
       ((TopPair.ofInclusion (hA j.le_succ)).singularHomology V i : ModuleCat k)) (n : ℕ) :
@@ -508,10 +528,12 @@ theorem sum_range_neg_one_pow_mul_finrank_singularHomology_ofInclusion_le_of_mon
     ← hA.sum_range_finrank_range_singularHomologyδ_eq V n fun j hj i _ ↦ hfin j hj i]
   exact Finset.sum_nonneg fun _ _ ↦ Nat.cast_nonneg _
 
-/-- **Euler's equality for a filtration.** Let `A 0 ⊆ A 1 ⊆ ⋯ ⊆ A (N + 1)` be subspaces of a space
-such that every step `Hᵢ(A (j + 1), A j)`, `j ≤ N`, is finitely generated in every degree. If no
-step has homology in degree `n + 1`, then
-`∑ᵢ₌₀ⁿ (-1)ⁱ rank Hᵢ(A (N + 1), A 0) = ∑ⱼ ∑ᵢ₌₀ⁿ (-1)ⁱ rank Hᵢ(A (j + 1), A j)`. -/
+/-- *Euler's equality for a filtration.* Let
+$`A 0 \subseteq A 1 \subseteq \cdots \subseteq A (N + 1)` be subspaces of a space such that every
+step $`H_i(A (j + 1), A j)`, $`j \le N`, is finitely generated in every degree. If no step has
+homology in degree $`n + 1`, then
+$`\sum_{i=0}^n (-1)^i \operatorname{rank} H_i(A(N + 1), A(0)) = \sum_j \sum_{i=0}^n (-1)^i \operatorname{rank} H_i(A(j + 1), A(j))`.
+-/
 theorem sum_range_neg_one_pow_mul_finrank_singularHomology_ofInclusion_eq_of_monotone {N : ℕ}
     (hfin : ∀ j ≤ N, ∀ i, Module.Finite k
       ((TopPair.ofInclusion (hA j.le_succ)).singularHomology V i : ModuleCat k)) {n : ℕ}
@@ -549,14 +571,15 @@ private lemma sum_range_sum_range_mul_finrank_eq {N : ℕ} (s : ℕ → ℤ) (n 
   rw [Finset.sum_comm]
   simp only [Nat.cast_sum, Finset.mul_sum]
 
-/-- **The Morse polynomial identity of a filtration.** Let `A 0 ⊆ A 1 ⊆ ⋯ ⊆ A (N + 1)` be
-subspaces of a space such that every step `Hᵢ(A (j + 1), A j)`, `j ≤ N`, is finitely generated in
-every degree and no step has homology in degree `n + 1`. Write `bᵢ = rank Hᵢ(A (N + 1), A 0)` and
-`cᵢ = ∑ⱼ rank Hᵢ(A (j + 1), A j)`. Then `∑ᵢ₌₀ⁿ cᵢ tⁱ = ∑ᵢ₌₀ⁿ bᵢ tⁱ + (1 + t) Q(t)` for a
-polynomial `Q` with natural number coefficients. For `i < n` the coefficient of `tⁱ` in `Q` is the
-sum over `j < N` of the ranks of the connecting maps
-`Hᵢ₊₁(A (j + 2), A (j + 1)) ⟶ Hᵢ(A (j + 1), A 0)` of the triples `(A (j + 2), A (j + 1), A 0)`, and
-for `i ≥ n` it is zero. -/
+/-- *The Morse polynomial identity of a filtration.* Let
+$`A 0 \subseteq A 1 \subseteq \cdots \subseteq A (N + 1)` be subspaces of a space such that every
+step $`H_i(A (j + 1), A j)`, $`j \le N`, is finitely generated in every degree and no step has
+homology in degree $`n + 1`. Write $`b_i = \operatorname{rank} H_i(A (N + 1), A 0)` and
+$`c_i = \sum_j \operatorname{rank} H_i(A(j + 1), A(j))`. Then
+$`\sum_{i=0}^n c_i t^i = \sum_{i=0}^n b_i t^i + (1 + t) Q(t)` for a polynomial $`Q` with natural
+number coefficients. For $`i < n` the coefficient of $`t^i` in $`Q` is the sum over $`j < N` of the
+ranks of the connecting maps $`H_{i+1}(A (j + 2), A (j + 1)) \longrightarrow H_i(A (j + 1), A 0)` of
+the triples $`(A(j + 2), A(j + 1), A(0))`, and for $`i \ge n` it is zero. -/
 theorem exists_sum_range_monomial_singularHomology_ofInclusion_eq_add_mul_of_monotone {N : ℕ}
     (hfin : ∀ j ≤ N, ∀ i, Module.Finite k
       ((TopPair.ofInclusion (hA j.le_succ)).singularHomology V i : ModuleCat k)) {n : ℕ}
@@ -587,10 +610,11 @@ theorem exists_sum_range_monomial_singularHomology_ofInclusion_eq_add_mul_of_mon
   rw [sum_range_sum_range_mul_finrank_eq hA V _ i, ← hcoeff i hi] at h
   exact_mod_cast h.symm
 
-/-- **The lacunary principle for a filtration.** Let `A 0 ⊆ A 1 ⊆ ⋯ ⊆ A (N + 1)` be subspaces of
-a space such that every step `Hᵢ(A (j + 1), A j)`, `j ≤ N`, is finitely generated in every degree,
-and write `cᵢ = ∑ⱼ rank Hᵢ(A (j + 1), A j)`. If of any two consecutive `cᵢ` one vanishes, then
-`rank Hₙ(A (N + 1), A 0) = cₙ` for every `n`. -/
+/-- *The lacunary principle for a filtration.* Let
+$`A 0 \subseteq A 1 \subseteq \cdots \subseteq A (N + 1)` be subspaces of a space such that every
+step $`H_i(A (j + 1), A j)`, $`j \le N`, is finitely generated in every degree, and write
+$`c_i = \sum_j \operatorname{rank} H_i(A(j + 1), A(j))`. If of any two consecutive $`c_i` one
+vanishes, then $`\operatorname{rank} H_n(A (N + 1), A 0) = c_n` for every {lean}`n`. -/
 theorem finrank_singularHomology_ofInclusion_eq_sum_of_monotone {N : ℕ}
     (hfin : ∀ j ≤ N, ∀ i, Module.Finite k
       ((TopPair.ofInclusion (hA j.le_succ)).singularHomology V i : ModuleCat k))

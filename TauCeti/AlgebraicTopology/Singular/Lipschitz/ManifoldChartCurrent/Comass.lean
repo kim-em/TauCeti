@@ -10,6 +10,8 @@ public import Mathlib.Analysis.InnerProductSpace.NormDet
 import TauCeti.Analysis.InnerProductSpace.ExteriorPower.NormDet
 import TauCeti.Geometry.Manifold.DifferentialForm.ExtDeriv
 
+set_option doc.verso true
+
 /-!
 # Unit-comass bounds for chart-local simplex evaluations
 

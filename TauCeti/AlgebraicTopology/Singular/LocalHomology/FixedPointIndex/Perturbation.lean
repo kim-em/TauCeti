@@ -10,45 +10,49 @@ import Mathlib.Analysis.Normed.Affine.Convex
 import Mathlib.Topology.Homotopy.Affine
 import Mathlib.Topology.MetricSpace.Thickening
 import Mathlib.Topology.Order.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stability of the fixed-point index under small perturbations
 
-Let `E` be a finite-dimensional real normed space, `U ⊆ E` an open set and `f : U → E` a
-continuous map with compact fixed set. The fixed points of `f` may be degenerate, and need not
-even be isolated. This file shows that the fixed-point index `ContinuousMap.fixedPointIndex` of
-`f` is the index of every map `g` that is uniformly close to `f` on a suitable neighbourhood `V`
-of the fixed set (`ContinuousMap.exists_pos_forall_fixedPointIndex_eq`):
+Let $`E` be a finite-dimensional real normed space, $`U \subseteq E` an open set and $`f : U \to E`
+a continuous map with compact fixed set. The fixed points of $`f` may be degenerate, and need not
+even be isolated. This file shows that the fixed-point index {name}`ContinuousMap.fixedPointIndex`
+of $`f` is the index of every map $`g` that is uniformly close to $`f` on a suitable neighbourhood
+$`V` of the fixed set ({forward}`ContinuousMap.exists_pos_forall_fixedPointIndex_eq`):
 
-there are an open set `V ⊆ U` containing every fixed point of `f`, with compact closure inside
-`U`, and `δ > 0`, such that every continuous `g : V → E` with `‖g z - f z‖ < δ` on `V` has a
-compact fixed set and `i(g) = i(f)`.
+there are an open set $`V \subseteq U` containing every fixed point of $`f`, with compact closure
+inside $`U`, and $`\delta > 0`, such that every continuous $`g : V \to E` with
+$`\|g z - f z\| < \delta` on $`V` has a compact fixed set and $`i(g) = i(f)`.
 
-In particular, if such a `g` has only nondegenerate fixed points, then it has finitely many and
-their signed count `∑ sign det (1 - g'(x))` is the index of `f`
-(`ContinuousMap.fixedPointIndex_eq_sum_sign_det`), whichever perturbation `g` is used. This is
-how a degenerate fixed set is counted: through any small perturbation with nondegenerate fixed
+In particular, if such a $`g` has only nondegenerate fixed points, then it has finitely many and
+their signed count $`\sum \operatorname{sign} \det(1 - g'(x))` is the index of $`f`
+({name}`ContinuousMap.fixedPointIndex_eq_sum_sign_det`), whichever perturbation $`g` is used. This
+is how a degenerate fixed set is counted: through any small perturbation with nondegenerate fixed
 points, computed on a neighbourhood whose boundary carries no fixed points.
 
 The comparison behind it is the fixed-point form of Rouché's principle
-(`ContinuousMap.fixedPointIndex_eq_of_norm_sub_lt`): if `‖g z - f z‖ < ‖f z - z‖ + ‖g z - z‖`
-outside a compact set `K`, then no point outside `K` lies on the segment from `f z` to `g z`, so
-the straight-line homotopy from `f` to `g` has its fixed points over `K` and the two indices
-agree. For the stability theorem, `V` is a thickening of the fixed set of `f` and `δ` is the
-least displacement `‖f z - z‖` on the annulus between that thickening and a thinner one.
+({forward}`ContinuousMap.fixedPointIndex_eq_of_norm_sub_lt`): if
+$`\|g z - f z\| < \|f z - z\| + \|g z - z\|` outside a compact set $`K`, then no point outside $`K`
+lies on the segment from $`f(z)` to $`g(z)`, so the straight-line homotopy from $`f` to $`g` has its
+fixed points over $`K` and the two indices agree. For the stability theorem, $`V` is a thickening of
+the fixed set of $`f` and $`\delta` is the least displacement $`\|f z - z\|` on the annulus between
+that thickening and a thinner one.
 
 ## Main results
 
-* `ContinuousMap.isCompact_setOf_apply_eq_of_norm_sub_lt`,
-  `ContinuousMap.fixedPointIndex_eq_of_norm_sub_lt`: Rouché's principle for the fixed-point
+* {forward}`ContinuousMap.isCompact_setOf_apply_eq_of_norm_sub_lt`,
+  {forward}`ContinuousMap.fixedPointIndex_eq_of_norm_sub_lt`: Rouché's principle for the fixed-point
   index.
-* `ContinuousMap.exists_pos_forall_fixedPointIndex_eq`: the index is unchanged by small
+* {forward}`ContinuousMap.exists_pos_forall_fixedPointIndex_eq`: the index is unchanged by small
   perturbations on an isolating neighbourhood of the fixed set.
 
 ## References
 
-* A. Dold, *Lectures on Algebraic Topology*, Springer, 1972, Chapter VII, §5.
-* R. F. Brown, *The Lefschetz Fixed Point Theorem*, Scott, Foresman and Co., 1971, Chapter IV.
+* A. Dold, _Lectures on Algebraic Topology_, Springer, 1972, Chapter VII, §5.
+* R. F. Brown, _The Lefschetz Fixed Point Theorem_, Scott, Foresman and Co., 1971, Chapter IV.
 -/
 
 public section
@@ -61,9 +65,9 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {U : Opens E}
 
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
-/-- Let `f, g : s → E` be continuous on a subset `s` of `E`. If
-`‖g z - f z‖ < ‖f z - z‖ + ‖g z - z‖` at every point outside a compact set `K`, then every fixed
-point of `g` lies in `K`, so the fixed set of `g` is compact. -/
+/-- Let $`f, g : s \to E` be continuous on a subset {lean}`s` of {lean}`E`. If
+$`\|g z - f z\| < \|f z - z\| + \|g z - z\|` at every point outside a compact set {lean}`K`, then
+every fixed point of {lean}`g` lies in {lean}`K`, so the fixed set of {lean}`g` is compact. -/
 theorem isCompact_setOf_apply_eq_of_norm_sub_lt {s : Set E} {f g : C(s, E)} {K : Set s}
     (hK : IsCompact K)
     (hfg : ∀ z ∉ K, ‖g z - f z‖ < ‖f z - z‖ + ‖g z - z‖) :
@@ -74,9 +78,10 @@ theorem isCompact_setOf_apply_eq_of_norm_sub_lt {s : Set E} {f g : C(s, E)} {K :
   rw [mem_ofPred_eq] at hz
   simp [hz, norm_sub_rev] at h
 
-/-- **Rouché's principle for the fixed-point index.** If `‖g z - f z‖ < ‖f z - z‖ + ‖g z - z‖`
-at every point outside a compact set `K`, then `f` and `g` have the same fixed-point index: the
-straight-line homotopy from `f` to `g` has no fixed point outside `K`. -/
+/-- *Rouché's principle for the fixed-point index.* If $`\|g z - f z\| < \|f z - z\| + \|g z - z\|`
+at every point outside a compact set {lean}`K`, then {lean}`f` and {lean}`g` have the same
+fixed-point index: the straight-line homotopy from {lean}`f` to {lean}`g` has no fixed point outside
+{lean}`K`. -/
 theorem fixedPointIndex_eq_of_norm_sub_lt {f g : C(U, E)} {K : Set U} (hK : IsCompact K)
     (hfg : ∀ z ∉ K, ‖g z - f z‖ < ‖f z - z‖ + ‖g z - z‖) :
     f.fixedPointIndex = g.fixedPointIndex := by
@@ -90,14 +95,15 @@ theorem fixedPointIndex_eq_of_norm_sub_lt {f g : C(U, E)} {K : Set U} (hK : IsCo
   have hle := (show Wbtw ℝ (f z) (z : E) (g z) from ⟨t, t.property, hz⟩).dist_add_dist
   exact (hfg z hzK).ne' (by simpa only [dist_eq_norm, norm_sub_rev] using hle)
 
-/-- **Stability of the fixed-point index.** Let `f : U → E` have a compact fixed set. There are
-an open set `V ⊆ U` containing every fixed point of `f`, with compact closure contained in `U`,
-and `δ > 0` with the following property: every continuous map `g : V → E` with
-`‖g z - f z‖ < δ` for all `z ∈ V` has a compact fixed set and the same fixed-point index as `f`.
+/-- *Stability of the fixed-point index.* Let $`f : U \to E` have a compact fixed set. There are an
+open set $`V \subseteq U` containing every fixed point of {lean}`f`, with compact closure contained
+in {lean}`U`, and $`\delta > 0` with the following property: every continuous map $`g : V \to E`
+with $`\|g z - f z\| < \delta` for all $`z \in V` has a compact fixed set and the same fixed-point
+index as {lean}`f`.
 
-The fixed points of `f` may be degenerate. If those of `g` are nondegenerate, they are finitely
-many and the index of `f` is their signed count (`ContinuousMap.fixedPointIndex_eq_sum_sign_det`),
-for every such perturbation `g`. -/
+The fixed points of {lean}`f` may be degenerate. If those of $`g` are nondegenerate, they are
+finitely many and the index of {lean}`f` is their signed count
+({name}`ContinuousMap.fixedPointIndex_eq_sum_sign_det`), for every such perturbation $`g`. -/
 theorem exists_pos_forall_fixedPointIndex_eq (f : C(U, E)) (hf : IsCompact {z | f z = z}) :
     ∃ V : Opens E, ∃ hVU : V ≤ U, (∀ z, f z = z → (z : E) ∈ V) ∧
       IsCompact (closure (V : Set E)) ∧ closure (V : Set E) ⊆ U ∧

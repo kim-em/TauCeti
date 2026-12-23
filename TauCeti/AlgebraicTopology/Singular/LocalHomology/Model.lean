@@ -8,25 +8,29 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Contractible
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.OpenEmbedding
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Union
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local homology of subsets of a normed space
 
-The local models of manifolds with boundary or corners are closed subsets `S` of a real normed
-space `E` of finite dimension `n`, such as a half-space or a quadrant. Hatcher's vanishing of
+The local models of manifolds with boundary or corners are closed subsets $`S` of a real normed
+space $`E` of finite dimension $`n`, such as a half-space or a quadrant. Hatcher's vanishing of
 local homology above the dimension (Lemma 3.27(b)) is proved for such a model by splitting compact
-pieces `K ⊆ S` into two kinds.
+pieces $`K \subseteq S` into two kinds.
 
-* **Interior pieces.** If `K` lies in a subset `O ⊆ S` which is open in `E` and `K` is compact and
-  convex in `E`, then `Hₖ(S, S ∖ K)` vanishes for `k > n`
-  (`TauCeti.isZero_localHomology_subtype_of_isOpen`): excision along `O`, which is open in `S`
-  and in `E`, computes the local homology in `E`.
-* **Boundary pieces.** If `S` and `S ∖ K` are both contractible, `Hₖ(S, S ∖ K)` vanishes in every
-  degree (`TauCeti.isZero_localHomology_of_contractibleSpace`), for any space in place of `S`.
+* *Interior pieces.* If $`K` lies in a subset $`O \subseteq S` which is open in $`E` and $`K` is
+  compact and convex in $`E`, then $`H_k(S, S \setminus K)` vanishes for $`k > n`
+  ({forward}`TauCeti.isZero_localHomology_subtype_of_isOpen`): excision along $`O`, which is open in
+  $`S` and in $`E`, computes the local homology in $`E`.
+* *Boundary pieces.* If $`S` and $`S \setminus K` are both contractible, $`H_k(S, S \setminus K)`
+  vanishes in every degree ({forward}`TauCeti.isZero_localHomology_of_contractibleSpace`), for any
+  space in place of $`S`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 3.3, Lemma 3.27.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 3.3, Lemma 3.27.
 -/
 
 public section
@@ -41,9 +45,9 @@ namespace TauCeti
 
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C)
 
-/-- **Local homology along a set with contractible complement vanishes.** If a space `M` and the
-complement `M ∖ K` of a subset `K` are both contractible, then `Hₖ(M, M ∖ K)` vanishes in every
-degree. -/
+/-- *Local homology along a set with contractible complement vanishes.* If a space {lean}`M` and the
+complement $`M \setminus K` of a subset {lean}`K` are both contractible, then
+$`H_k(M, M \setminus K)` vanishes in every degree. -/
 theorem isZero_localHomology_of_contractibleSpace {M : Type w} [TopologicalSpace M]
     [ContractibleSpace M] {K : Set M} (hK : ContractibleSpace ↥Kᶜ) (k : ℕ) :
     IsZero (localHomology R K k) := by
@@ -59,11 +63,11 @@ theorem isZero_localHomology_of_contractibleSpace {M : Type w} [TopologicalSpace
 
 variable {E : Type w} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {n : ℕ}
 
-/-- **Local homology of a subspace along an interior convex piece vanishes above the dimension.**
-Let `S` be a subset of a real normed space `E` of finite dimension `n`, and let `O ⊆ S` be open in
-`E`. For a compact subset `K` of `S` which lies in `O` and is convex in `E`, `Hₖ(S, S ∖ K)`
-vanishes for `k > n`: `O` is open both in `S` and in `E`, so excision computes the local homology
-in `E`. -/
+/-- *Local homology of a subspace along an interior convex piece vanishes above the dimension.* Let
+{lean}`S` be a subset of a real normed space {lean}`E` of finite dimension {lean}`n`, and let
+$`O \subseteq S` be open in {lean}`E`. For a compact subset {lean}`K` of {lean}`S` which lies in
+{lean}`O` and is convex in {lean}`E`, $`H_k(S, S \setminus K)` vanishes for $`k > n`: {lean}`O` is
+open both in {lean}`S` and in {lean}`E`, so excision computes the local homology in {lean}`E`. -/
 theorem isZero_localHomology_subtype_of_isOpen (hn : finrank ℝ E = n) {S O : Set E}
     (hO : IsOpen O) (hOS : O ⊆ S) {K : Set S} (hKv : Convex ℝ (Subtype.val '' K))
     (hKc : IsCompact K) (hKO : ∀ x ∈ K, (x : E) ∈ O) {k : ℕ} (hk : n < k) :

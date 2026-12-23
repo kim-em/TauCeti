@@ -11,6 +11,8 @@ import Mathlib.Geometry.Convex.ConvexSpace.CompactSpaceStdSimplex
 import TauCeti.AlgebraicTopology.SimplicialSet.TopAdj
 public import TauCeti.Geometry.Convex.EuclideanWeightSimplex
 
+set_option doc.verso true
+
 /-!
 # Volumes of Lipschitz singular simplices
 
@@ -54,7 +56,7 @@ theorem measurable_lipschitzSimplex_multiplicity (σ : LipschitzSingularSimplex 
   ((of Y).toSSetObjEquiv _ σ.val).continuous.measurable_toENNReal_encard_fiber
 
 /-- A Lipschitz bound in Euclidean barycentric coordinates bounds the simplex volume
-by the domain's normalized Hausdorff measure times the Lipschitz constant to degree `n`. -/
+by the domain's normalized Hausdorff measure times the Lipschitz constant to degree {lean}`n`. -/
 theorem lipschitzSimplexVolume_le {K : ℝ≥0} (σ : LipschitzSingularSimplex Y n)
     (hK : LipschitzWithWeights K ((of Y).toSSetObjEquiv _ σ.val)) :
     lipschitzSimplexVolume σ ≤

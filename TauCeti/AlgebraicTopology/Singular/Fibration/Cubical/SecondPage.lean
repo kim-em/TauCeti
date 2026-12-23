@@ -9,20 +9,22 @@ public import TauCeti.AlgebraicTopology.Singular.Cubical.LocalCoefficients.Relat
 public import TauCeti.AlgebraicTopology.Singular.Fibration.Cubical.Serre
 public import TauCeti.AlgebraicTopology.Singular.Fibration.FiberComponents.Naturality
 
+set_option doc.verso true
+
 /-!
 # The bottom row of the cubical Serre spectral sequence
 
-On the bottom row of `E²` we identify the map over a fixed base with change of coefficients
+On the bottom row of $`E^2` we identify the map over a fixed base with change of coefficients
 on relative cubical homology of the base pair. The coefficients are the local system of zeroth
 homology of the fibres, not necessarily constant: a map can permute or identify components
 even when it acts over the identity of the base.
 
 This is the cubical counterpart of
-`TauCeti.TopCat.serreSpectralSequenceSecondPageXRowZeroIsoTwistedHomology_hom_naturality`.
+{name}`TauCeti.TopCat.serreSpectralSequenceSecondPageXRowZeroIsoTwistedHomology_hom_naturality`.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Chapter II.
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Chapter II.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Chapter 7.
 -/
@@ -41,8 +43,8 @@ variable {E E' B : _root_.TopCat.{u}} [T2Space B] (C : Set B) {D : Set B} [RelCW
   {p : E ⟶ B} {f : E ⟶ E'} {p' : E' ⟶ B} (hp : serreFibrations p) (hp' : serreFibrations p')
   (R : Type u) [Ring R]
 
-/-- **The bottom row of the cubical Serre spectral sequence.** The object `E²_{n,0}` (page `3`)
-is relative cubical homology of `(C, D)` with the path-transport system `H₀(F; R)`. -/
+/-- *The bottom row of the cubical Serre spectral sequence.* The object $`E^2_{n,0}` (page $`3`)
+is relative cubical homology of $`(C, D)` with the path-transport system $`H_0(F; R)`. -/
 def cubicalSerreSpectralSequenceSecondPageXRowZeroIsoTwistedCubicalHomology (n : ℕ)
     (pq : ℤ × ℤ) (hb : pq.2 = n - 1) (ha : pq.1 + pq.2 = -n) :
     ((cubicalSerreSpectralSequence C p R).page 3).X pq ≅
@@ -66,8 +68,8 @@ lemma cubicalSerreSpectralSequenceSecondPageXRowZeroIsoTwistedCubicalHomology_ho
         (serreFiberLocalSystemOn C R hp 0) n).inv :=
   (rfl)
 
-/-- On the bottom row of `E²` the cubical map over `B` is change of coefficients by the induced
-map on fibre components. -/
+/-- On the bottom row of $`E^2` the cubical map over {lean}`B` is change of coefficients by the
+induced map on fibre components. -/
 @[reassoc]
 theorem cubicalSerreSpectralSequenceSecondPageXRowZeroIsoTwistedCubicalHomology_hom_naturality
     (hf : f ≫ p' = p) (n : ℕ) (pq : ℤ × ℤ) (hb : pq.2 = n - 1) (ha : pq.1 + pq.2 = -n) :

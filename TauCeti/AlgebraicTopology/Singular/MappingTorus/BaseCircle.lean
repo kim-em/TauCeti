@@ -10,82 +10,103 @@ public import TauCeti.AlgebraicTopology.Singular.MappingTorus.FirstCohomology
 public import TauCeti.AlgebraicTopology.Singular.MappingTorus.Refl
 public import TauCeti.AlgebraicTopology.Singular.Reduced
 import TauCeti.AlgebraicTopology.Singular.ModuleChains.HomologyZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Wang class of a mapping torus comes from the base circle
 
-Let `φ : F ≃ₜ F` be a homeomorphism and `T_φ` its mapping torus. The Wang sequence ends with
-`H₁(T_φ) ⟶ H₀(F) ⟶ 0`, where the first map is the Wang connecting morphism `δ`
-(`TauCeti.MappingTorus.wangδ`). Composing with the augmentation `ε : H₀(F) ⟶ R` gives the
-**Wang class** `ε ∘ δ : H₁(T_φ) ⟶ R` (`TauCeti.MappingTorus.wangClass`). Under the hypotheses
-of `TauCeti.MappingTorus.cohomologyOneEquiv` (coefficients in an integral domain `k`, a
-path-connected fibre, `H₁(F; k)` free of finite rank, `det (𝟙 - φ_*) ≠ 0` on it and a torsion-free
-module `M`), `H¹(T_φ; M) ≃ M`, and the class corresponding to `m` evaluates on `c ∈ H₁(T_φ)` to
-`ε(δ c) • m`. This file shows that the Wang class is pulled back from the circle along the
-projection `T_φ → ℝ/ℤ` (`TauCeti.MappingTorus.proj`).
+Let $`\varphi : F \simeq_{t} F` be a homeomorphism and $`T_{\varphi}` its mapping torus. The Wang
+sequence ends with $`H_1(T_{\varphi}) \longrightarrow H_0(F) \longrightarrow 0`, where the first map
+is the Wang connecting morphism $`\delta` ({name}`TauCeti.MappingTorus.wangδ`). Composing with the
+augmentation $`\varepsilon : H_0(F) \longrightarrow R` gives the *Wang class*
+$`\varepsilon \circ \delta : H_1(T_{\varphi}) \longrightarrow R`
+({forward}`TauCeti.MappingTorus.wangClass`). Under the hypotheses of
+{name}`TauCeti.MappingTorus.cohomologyOneEquiv` (coefficients in an integral domain $`k`, a
+path-connected fibre, $`H_1(F; k)` free of finite rank, $`\det(\mathbb{1} - \varphi_*) \neq 0` on it
+and a torsion-free module $`M`), $`H^1(T_{\varphi}; M) \simeq M`, and the class corresponding to
+$`m` evaluates on $`c \in H_1(T_{\varphi})` to $`\varepsilon(\delta c) \cdot m`. This file shows
+that the Wang class is pulled back from the circle along the projection
+$`T_{\varphi} \to \mathbb{R}/\mathbb{Z}` ({name}`TauCeti.MappingTorus.proj`).
 
-* **Naturality.** For a map `g : F → G` with `g ∘ φ = ψ ∘ g`, the Wang class of `T_φ` is the
-  pullback of the Wang class of `T_ψ` along the induced map of mapping tori
-  (`TauCeti.MappingTorus.singularHomologyMap_map_comp_wangClass`), because the Wang connecting
-  morphism (`TauCeti.MappingTorus.singularHomologyMap_map_comp_wangδ`) and the augmentation are
-  natural.
-* **The circle.** For the mapping torus of the identity of a point, the Wang sequence reads
-  `0 = H₁(pt) ⟶ H₁(T) ⟶ H₀(pt) ⟶ 0`, so its Wang connecting morphism and its Wang class are
-  isomorphisms (`TauCeti.MappingTorus.isIso_wangδ_refl_punit`,
-  `TauCeti.MappingTorus.isIso_wangClass_refl_punit`). This mapping torus is a circle: its
-  projection onto `ℝ/ℤ` is a homeomorphism (`TauCeti.MappingTorus.projPUnitHomeomorph`). The Wang
-  class transported along it is an isomorphism `H₁(ℝ/ℤ; R) ⟶ R`
-  (`TauCeti.MappingTorus.circleWangClass`, `TauCeti.MappingTorus.isIso_circleWangClass`).
-* **Every mapping torus.** The map from `F` to a point intertwines `φ` with the identity of the
-  point, and the induced map of mapping tori covers the identity of `ℝ/ℤ`. So for a fibre in
-  `Type`, the Wang class of `T_φ` is the map `proj_* : H₁(T_φ) ⟶ H₁(ℝ/ℤ)` followed by
-  `circleWangClass R`
-  (`TauCeti.MappingTorus.wangClass_eq_singularHomologyMap_proj_comp_circleWangClass`). Thus the
-  Wang class factors through `proj_*` via the isomorphism `circleWangClass R`.
+* *Naturality.* For a map $`g : F \to G` with $`g \circ \varphi = \psi \circ g`, the Wang class of
+  $`T_{\varphi}` is the pullback of the Wang class of $`T_{\psi}` along the induced map of mapping
+  tori ({forward}`TauCeti.MappingTorus.singularHomologyMap_map_comp_wangClass`), because the Wang
+  connecting morphism ({name}`TauCeti.MappingTorus.singularHomologyMap_map_comp_wangδ`) and the
+  augmentation are natural.
+* *The circle.* For the mapping torus of the identity of a point, the Wang sequence reads
+  $`0 = H_1(pt) \longrightarrow H_1(T) \longrightarrow H_0(pt) \longrightarrow 0`, so its Wang
+  connecting morphism and its Wang class are isomorphisms
+  ({forward}`TauCeti.MappingTorus.isIso_wangδ_refl_punit`,
+  {forward}`TauCeti.MappingTorus.isIso_wangClass_refl_punit`). This mapping torus is a circle: its
+  projection onto $`\mathbb{R}/\mathbb{Z}` is a homeomorphism
+  ({forward}`TauCeti.MappingTorus.projPUnitHomeomorph`). The Wang class transported along it is an
+  isomorphism $`H_1(\mathbb{R}/\mathbb{Z}; R) \longrightarrow R`
+  ({forward}`TauCeti.MappingTorus.circleWangClass`,
+  {forward}`TauCeti.MappingTorus.isIso_circleWangClass`).
+* *Every mapping torus.* The map from $`F` to a point intertwines $`\varphi` with the identity of
+  the point, and the induced map of mapping tori covers the identity of $`\mathbb{R}/\mathbb{Z}`. So
+  for a fibre in {lean}`Type`, the Wang class of $`T_{\varphi}` is the map
+  $`\operatorname{proj}_* : H_1(T_{\varphi}) \longrightarrow H_1(\mathbb{R}/\mathbb{Z})` followed by
+  {forward (full := TauCeti.MappingTorus.circleWangClass)}`circleWangClass` for $`R`
+  ({forward}`TauCeti.MappingTorus.wangClass_eq_singularHomologyMap_proj_comp_circleWangClass`). Thus
+  the Wang class factors through $`\operatorname{proj}_*` via the isomorphism
+  {forward (full := TauCeti.MappingTorus.circleWangClass)}`circleWangClass` for $`R`.
 
-**The base class.** With integer coefficients the Wang class is read as a cohomology class. The
-**base class** `[dt] ∈ H¹(T_φ; ℤ)` (`TauCeti.MappingTorus.baseClass`) is the pullback along the
-projection of the angular class `θ_1 ∈ H¹(ℝ/ℤ; ℤ)` (`AddCircle.angularClass`), the integral class
-of the closed one-form `dt` of the base circle. Its Kronecker evaluation is the period homomorphism
-`H₁(T_φ; ℤ) → ℤ`, `h ↦ ∫_h dt`: the winding number of the projection of `h`
-(`TauCeti.MappingTorus.singularKronecker_baseClass`). For a smooth mapping torus the de Rham
-version of this homomorphism, with real values, is `TauCeti.SmoothMappingTorus.timePeriodHom`;
+*The base class.* With integer coefficients the Wang class is read as a cohomology class. The *base
+class* $`[dt] \in H^1(T_{\varphi}; \mathbb{Z})` ({forward}`TauCeti.MappingTorus.baseClass`) is the
+pullback along the projection of the angular class
+$`\theta_1 \in H^1(\mathbb{R}/\mathbb{Z}; \mathbb{Z})` ({name}`AddCircle.angularClass`), the
+integral class of the closed one-form $`dt` of the base circle. Its Kronecker evaluation is the
+period homomorphism $`H_1(T_{\varphi}; \mathbb{Z}) \to \mathbb{Z}`, $`h \mapsto \int_h dt`: the
+winding number of the projection of $`h`
+({forward}`TauCeti.MappingTorus.singularKronecker_baseClass`). For a smooth mapping torus the de
+Rham version of this homomorphism, with real values, is
+{name (scope := "TauCeti.Geometry.Manifold.DeRham.MappingTorus")}`TauCeti.SmoothMappingTorus.timePeriodHom`;
 the angular class and the time form of the circle are compared by
-`AddCircle.homologyPeriodHom_timeForm_eq_singularKronecker_angularClass_mul`.
+{name (scope := "TauCeti.Geometry.Manifold.DeRham.AddCircle")}`AddCircle.homologyPeriodHom_timeForm_eq_singularKronecker_angularClass_mul`.
 
-* **Naturality.** A map of mapping tori induced by `g : F → G` with `g ∘ φ = ψ ∘ g` covers the
-  identity of `ℝ/ℤ`, so it pulls the base class back to the base class
-  (`TauCeti.MappingTorus.singularCohomologyMap_map_baseClass`).
-* **Comparison with the Wang class.** `circleWangClass` and the winding number are both
-  isomorphisms `H₁(ℝ/ℤ; ℤ) ≅ ℤ`, so they differ by a sign, the value of `circleWangClass` on the
-  circuit class `AddCircle.fundamentalClass 1`. This value is `-1`
-  (`TauCeti.MappingTorus.circleWangClass_hom_fundamentalClass`), computed on the chains of the
-  cyclic cover `pt × ℝ` of the circle: the circuit lifts to the path from height `0` to height
-  `1`, whose boundary is `(𝟙 - τ_*)(-[0])` for the deck transformation `τ` raising the height by
-  one, so the Wang connecting morphism sends the circuit class to `-[pt]`. Thus the Wang class of
-  the circle is minus the winding number (`TauCeti.MappingTorus.circleWangClass_hom_apply`,
-  `TauCeti.MappingTorus.circleWangClass_eq_neg_singularKronecker_angularClass`), and
-  `⟨[dt], h⟩ = -ε(δ h)` on every mapping torus
-  (`TauCeti.MappingTorus.singularKronecker_baseClass_eq_neg_wangClass`,
-  `TauCeti.MappingTorus.singularKronecker_baseClass_apply_eq_neg`).
-* **The period homomorphism.** For a path-connected fibre the periods `⟨[dt], h⟩` take every
-  integer value (`TauCeti.MappingTorus.singularKronecker_baseClass_surjective`). If moreover
-  `H₁(F; ℤ)` is free of finite rank and `det (𝟙 - φ_*) ≠ 0` on it, the period of `h` vanishes
-  exactly when `h` has finite order
-  (`TauCeti.MappingTorus.singularKronecker_baseClass_eq_zero_iff`): the kernel of the period
-  homomorphism is the torsion of `H₁(T_φ; ℤ)`, so it is injective only when `H₁(T_φ; ℤ)` is
-  torsion-free.
-* **A generator.** Under the same hypotheses the identification `H¹(T_φ; ℤ) ≃ ℤ` of
-  `TauCeti.MappingTorus.cohomologyOneEquiv` sends `[dt]` to `-1`
-  (`TauCeti.MappingTorus.cohomologyOneEquiv_baseClass`), so every class of
-  `H¹(T_φ; ℤ)` is an integer multiple of `[dt]` (`TauCeti.MappingTorus.exists_eq_zsmul_baseClass`)
-  and `[dt]` is a basis of `H¹(T_φ; ℤ)` (`TauCeti.MappingTorus.basisBaseClass`). With the angular
-  class `[ds]` of a circle factor it gives the basis `([ds], [dt])` of `H¹((ℝ / pℤ) × T_φ; ℤ)`
-  (`TauCeti.MappingTorus.basisAddCircleProd`).
+* *Naturality.* A map of mapping tori induced by $`g : F \to G` with
+  $`g \circ \varphi = \psi \circ g` covers the identity of $`\mathbb{R}/\mathbb{Z}`, so it pulls the
+  base class back to the base class
+  ({forward}`TauCeti.MappingTorus.singularCohomologyMap_map_baseClass`).
+* *Comparison with the Wang class.*
+  {forward (full := TauCeti.MappingTorus.circleWangClass)}`circleWangClass` and the winding number
+  are both isomorphisms $`H_1(\mathbb{R}/\mathbb{Z}; \mathbb{Z}) \cong \mathbb{Z}`, so they differ
+  by a sign, the value of {forward (full := TauCeti.MappingTorus.circleWangClass)}`circleWangClass`
+  on the circuit class {lean}`AddCircle.fundamentalClass 1`. This value is $`-1`
+  ({forward}`TauCeti.MappingTorus.circleWangClass_hom_fundamentalClass`), computed on the chains of
+  the cyclic cover $`pt \times \mathbb{R}` of the circle: the circuit lifts to the path from height
+  $`0` to height $`1`, whose boundary is $`(\mathbb{1} - \tau_*)(-[0])` for the deck transformation
+  $`\tau` raising the height by one, so the Wang connecting morphism sends the circuit class to
+  $`-[pt]`. Thus the Wang class of the circle is minus the winding number
+  ({forward}`TauCeti.MappingTorus.circleWangClass_hom_apply`,
+  {forward}`TauCeti.MappingTorus.circleWangClass_eq_neg_singularKronecker_angularClass`), and
+  $`\langle[dt], h\rangle = -\varepsilon(\delta h)` on every mapping torus
+  ({forward}`TauCeti.MappingTorus.singularKronecker_baseClass_eq_neg_wangClass`,
+  {forward}`TauCeti.MappingTorus.singularKronecker_baseClass_apply_eq_neg`).
+* *The period homomorphism.* For a path-connected fibre the periods $`\langle[dt], h\rangle` take
+  every integer value ({forward}`TauCeti.MappingTorus.singularKronecker_baseClass_surjective`). If
+  moreover $`H_1(F; \mathbb{Z})` is free of finite rank and $`\det(\mathbb{1} - \varphi_*) \neq 0`
+  on it, the period of $`h` vanishes exactly when $`h` has finite order
+  ({forward}`TauCeti.MappingTorus.singularKronecker_baseClass_eq_zero_iff`): the kernel of the
+  period homomorphism is the torsion of $`H_1(T_{\varphi}; \mathbb{Z})`, so it is injective only
+  when $`H_1(T_{\varphi}; \mathbb{Z})` is torsion-free.
+* *A generator.* Under the same hypotheses the identification
+  $`H^1(T_{\varphi}; \mathbb{Z}) \simeq \mathbb{Z}` of
+  {name}`TauCeti.MappingTorus.cohomologyOneEquiv` sends $`[dt]` to $`-1`
+  ({forward}`TauCeti.MappingTorus.cohomologyOneEquiv_baseClass`), so every class of
+  $`H^1(T_{\varphi}; \mathbb{Z})` is an integer multiple of $`[dt]`
+  ({forward}`TauCeti.MappingTorus.exists_eq_zsmul_baseClass`) and $`[dt]` is a basis of
+  $`H^1(T_{\varphi}; \mathbb{Z})` ({forward}`TauCeti.MappingTorus.basisBaseClass`). With the angular
+  class $`[ds]` of a circle factor it gives the basis $`([ds], [dt])` of
+  $`H^1((\mathbb{R}/p\mathbb{Z}) \times T_{\varphi}; \mathbb{Z})`
+  ({name (scope := "TauCeti.AlgebraicTopology.Singular.MappingTorus.CircleProduct")}`TauCeti.MappingTorus.basisAddCircleProd`).
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.2, Example 2.48, for the Wang sequence of a mapping
+* A. Hatcher, _Algebraic Topology_, Section 2.2, Example 2.48, for the Wang sequence of a mapping
   torus.
 -/
 
@@ -104,8 +125,9 @@ section General
 variable {A : Type u} [Category.{v} A] [HasCoproducts.{w} A] [Abelian A] (R : A)
   {F : Type w} [TopologicalSpace F] (φ : F ≃ₜ F)
 
-/-- **The Wang class** `ε ∘ δ : H₁(T_φ) ⟶ R` of the mapping torus of `φ`: the Wang connecting
-morphism `H₁(T_φ) ⟶ H₀(F)` followed by the augmentation `H₀(F) ⟶ R`. -/
+/-- *The Wang class* $`\varepsilon \circ \delta : H_1(T_{\varphi}) \longrightarrow R` of the mapping
+torus of {lean}`φ`: the Wang connecting morphism $`H_1(T_{\varphi}) \longrightarrow H_0(F)` followed
+by the augmentation $`H_0(F) \longrightarrow R`. -/
 def wangClass : ((singularHomologyFunctor A 1).obj R).obj (TopCat.of (MappingTorus φ)) ⟶ R :=
   wangδ φ R 0 ≫ (TopCat.of F).singularHomology₀ε R
 
@@ -113,8 +135,8 @@ def wangClass : ((singularHomologyFunctor A 1).obj R).obj (TopCat.of (MappingTor
 lemma wangClass_def : wangClass R φ = wangδ φ R 0 ≫ (TopCat.of F).singularHomology₀ε R :=
   (rfl)
 
-/-- With module coefficients, the Wang class of a class `c ∈ H₁(T_φ)` is the augmentation of its
-image `δ c ∈ H₀(F)` under the Wang connecting morphism. -/
+/-- With module coefficients, the Wang class of a class $`c \in H_1(T_{\varphi})` is the
+augmentation of its image $`\delta c \in H_0(F)` under the Wang connecting morphism. -/
 theorem wangClass_hom_apply {k : Type*} [Ring k] [HasCoproducts.{w} (ModuleCat.{v} k)]
     (U : ModuleCat.{v} k)
     (c : ((singularHomologyFunctor (ModuleCat.{v} k) 1).obj U).obj (TopCat.of (MappingTorus φ))) :
@@ -123,8 +145,9 @@ theorem wangClass_hom_apply {k : Type*} [Ring k] [HasCoproducts.{w} (ModuleCat.{
   -- `wangClass` only definitionally, so `rw [wangClass_def]` cannot form the motive.
   (rfl)
 
-/-- `TauCeti.MappingTorus.wangClass_hom_apply` for a class of `H₁(T_φ; k)` written as the homology
-of `TauCeti.singularChains k`, the spelling of `ContinuousMap.singularHomologyMap`. -/
+/-- {name}`TauCeti.MappingTorus.wangClass_hom_apply` for a class of $`H_1(T_{\varphi}; k)` written
+as the homology of {lean}`TauCeti.singularChains k`, the spelling of
+{name}`ContinuousMap.singularHomologyMap`. -/
 theorem wangClass_hom_apply_singularChains {k : Type w} [Ring k]
     (c : ((singularChains k).obj (TopCat.of (MappingTorus φ))).homology 1) :
     (wangClass (ModuleCat.of k k) φ).hom c =
@@ -132,8 +155,9 @@ theorem wangClass_hom_apply_singularChains {k : Type w} [Ring k]
         ((wangδ φ (ModuleCat.of k k) 0).hom c) :=
   (rfl)
 
-/-- For a path-connected fibre, the Wang class of a class `c ∈ H₁(T_φ)` vanishes exactly when its
-image `δ c ∈ H₀(F)` under the Wang connecting morphism does, since the augmentation is injective. -/
+/-- For a path-connected fibre, the Wang class of a class $`c \in H_1(T_{\varphi})` vanishes exactly
+when its image $`\delta c \in H_0(F)` under the Wang connecting morphism does, since the
+augmentation is injective. -/
 theorem wangClass_hom_eq_zero_iff {k : Type*} [Ring k] [HasCoproducts.{w} (ModuleCat.{v} k)]
     (U : ModuleCat.{v} k) [PathConnectedSpace F]
     (c : ((singularHomologyFunctor (ModuleCat.{v} k) 1).obj U).obj (TopCat.of (MappingTorus φ))) :
@@ -141,9 +165,9 @@ theorem wangClass_hom_eq_zero_iff {k : Type*} [Ring k] [HasCoproducts.{w} (Modul
   rw [wangClass_hom_apply, ← map_zero ((TopCat.of F).singularHomology₀ε U).hom]
   exact ((ModuleCat.mono_iff_injective _).1 inferInstance).eq_iff
 
-/-- **Naturality of the Wang class.** For a map `g : F → G` intertwining the monodromies,
-`g ∘ φ = ψ ∘ g`, the Wang class of `T_φ` is the pullback of the Wang class of `T_ψ` along the
-induced map of mapping tori. -/
+/-- *Naturality of the Wang class.* For a map $`g : F \to G` intertwining the monodromies,
+$`g \circ \varphi = \psi \circ g`, the Wang class of $`T_{\varphi}` is the pullback of the Wang
+class of $`T_{\psi}` along the induced map of mapping tori. -/
 @[reassoc (attr := simp)]
 theorem singularHomologyMap_map_comp_wangClass {G : Type w} [TopologicalSpace G] (ψ : G ≃ₜ G)
     (g : C(F, G)) (h : Function.Semiconj g φ ψ) :
@@ -162,15 +186,16 @@ theorem singularHomologyMap_map_comp_wangClass {G : Type w} [TopologicalSpace G]
     (Category.assoc _ _ _).trans <|
       congrArg (wangδ φ R 0 ≫ ·) (singularHomologyMap_singularHomology₀ε R (TopCat.ofHom g))
 
-/-- **The Wang sequence of a circle.** For the mapping torus of the identity of a point, the Wang
-connecting morphism `H₁(T) ⟶ H₀(pt)` is an isomorphism, since `H₁(pt)` vanishes. -/
+/-- *The Wang sequence of a circle.* For the mapping torus of the identity of a point, the Wang
+connecting morphism $`H_1(T) \longrightarrow H_0(pt)` is an isomorphism, since $`H_1(pt)` vanishes.
+-/
 instance isIso_wangδ_refl_punit : IsIso (wangδ (Homeomorph.refl PUnit.{w + 1}) R 0) :=
   (shortExact_wang_refl PUnit.{w + 1} R 0).isIso_g_iff.2
     (isZero_singularHomologyFunctor_of_totallyDisconnectedSpace A 1 R
       (TopCat.of PUnit.{w + 1}) one_ne_zero)
 
 /-- For the mapping torus of the identity of a point, a circle, the Wang class is an isomorphism
-`H₁(T) ≅ R`. -/
+$`H_1(T) \cong R`. -/
 instance isIso_wangClass_refl_punit : IsIso (wangClass R (Homeomorph.refl PUnit.{w + 1})) :=
   IsIso.comp_isIso' (isIso_wangδ_refl_punit R)
     (inferInstanceAs (IsIso ((TopCat.of PUnit.{w + 1}).singularHomology₀ε R)))
@@ -181,8 +206,8 @@ section Circle
 
 variable {A : Type u} [Category.{v} A] [HasCoproducts.{0} A] [Abelian A] (R : A)
 
-/-- The projection of the mapping torus of the identity of a point onto the circle `ℝ/ℤ`, as a
-homeomorphism. -/
+/-- The projection of the mapping torus of the identity of a point onto the circle
+$`\mathbb{R}/\mathbb{Z}`, as a homeomorphism. -/
 def projPUnitHomeomorph : MappingTorus (Homeomorph.refl PUnit.{1}) ≃ₜ UnitAddCircle :=
   reflHomeomorph.trans (Homeomorph.punitProd UnitAddCircle)
 
@@ -191,8 +216,8 @@ lemma projPUnitHomeomorph_apply (z : MappingTorus (Homeomorph.refl PUnit.{1})) :
     projPUnitHomeomorph z = proj _ z :=
   snd_reflHomeomorph z
 
-/-- The projection of the mapping torus of the identity of a point onto `ℝ/ℤ` induces an isomorphism
-on singular homology, since it is a homeomorphism. -/
+/-- The projection of the mapping torus of the identity of a point onto $`\mathbb{R}/\mathbb{Z}`
+induces an isomorphism on singular homology, since it is a homeomorphism. -/
 instance isIso_singularHomologyMap_proj_refl_punit (n : ℕ) :
     IsIso (((singularHomologyFunctor A n).obj R).map
       (TopCat.ofHom ⟨proj (Homeomorph.refl PUnit.{1}), continuous_proj _⟩)) := by
@@ -202,8 +227,9 @@ instance isIso_singularHomologyMap_proj_refl_punit (n : ℕ) :
     exact funext fun z ↦ (projPUnitHomeomorph_apply z).symm
   infer_instance
 
-/-- **The Wang class of the circle** `H₁(ℝ/ℤ; R) ⟶ R`: the Wang class of the mapping torus of the
-identity of a point, transported to `ℝ/ℤ` along the projection, which is a homeomorphism. -/
+/-- *The Wang class of the circle* $`H_1(\mathbb{R}/\mathbb{Z}; R) \longrightarrow R`: the Wang
+class of the mapping torus of the identity of a point, transported to $`\mathbb{R}/\mathbb{Z}` along
+the projection, which is a homeomorphism. -/
 def circleWangClass : ((singularHomologyFunctor A 1).obj R).obj (TopCat.of UnitAddCircle) ⟶ R :=
   inv (((singularHomologyFunctor A 1).obj R).map
       (TopCat.ofHom ⟨proj (Homeomorph.refl PUnit.{1}), continuous_proj _⟩)) ≫
@@ -217,7 +243,7 @@ lemma circleWangClass_def :
       wangClass R (Homeomorph.refl PUnit.{1}) :=
   (rfl)
 
-/-- The Wang class of the circle is an isomorphism `H₁(ℝ/ℤ; R) ≅ R`. -/
+/-- The Wang class of the circle is an isomorphism $`H_1(\mathbb{R}/\mathbb{Z}; R) \cong R`. -/
 instance isIso_circleWangClass : IsIso (circleWangClass R) :=
   inferInstanceAs (IsIso (_ ≫ _))
 
@@ -230,9 +256,11 @@ theorem singularHomologyMap_proj_comp_circleWangClass :
       circleWangClass R = wangClass R (Homeomorph.refl PUnit.{1}) := by
   rw [circleWangClass_def, IsIso.hom_inv_id_assoc]
 
-/-- **The Wang class of a mapping torus is pulled back from the circle.** For a homeomorphism `φ`
-of a space `F`, the Wang class `ε ∘ δ : H₁(T_φ) ⟶ R` is the map induced on `H₁` by the projection
-`T_φ → ℝ/ℤ`, followed by the isomorphism `circleWangClass R : H₁(ℝ/ℤ; R) ⟶ R`. -/
+/-- *The Wang class of a mapping torus is pulled back from the circle.* For a homeomorphism
+{lean}`φ` of a space {lean}`F`, the Wang class
+$`\varepsilon \circ \delta : H_1(T_{\varphi}) \longrightarrow R` is the map induced on $`H_1` by the
+projection $`T_{\varphi} \to \mathbb{R}/\mathbb{Z}`, followed by the isomorphism
+{lean}`circleWangClass R`$`\colon H_1(\mathbb{R}/\mathbb{Z}; R) \longrightarrow R`. -/
 theorem wangClass_eq_singularHomologyMap_proj_comp_circleWangClass {F : Type}
     [TopologicalSpace F] (φ : F ≃ₜ F) :
     wangClass R φ =
@@ -250,20 +278,24 @@ end Circle
 
 /-! ### The integral Wang class of the circle -/
 
-/-! The value of the integral Wang class `H₁(ℝ/ℤ; ℤ) ⟶ ℤ` of the circle on the circuit class
-`AddCircle.fundamentalClass 1` is computed on the mapping torus `T` of the identity of a point,
-the circle of `circleWangClass`. The loop `t ↦ [⋆, t]` of `T` lifts to the path `t ↦ (⋆, t)` of the
-cylinder `pt × ℝ`, whose boundary `[⋆, 1] - [⋆, 0]` is `(𝟙 - τ_*)(-[⋆, 0])` for the deck
-transformation `τ` raising the height by one. So the Wang connecting morphism sends the class of
-the loop to the class of `-[⋆]`, of augmentation `-1`, while the projection to `ℝ/ℤ` sends it to the
-circuit class. -/
+/-! The value of the integral Wang class
+$`H_1(\mathbb{R}/\mathbb{Z}; \mathbb{Z}) \longrightarrow \mathbb{Z}` of the circle on the circuit
+class {lean}`AddCircle.fundamentalClass 1` is computed on the mapping torus $`T` of the identity of
+a point, the circle of {forward}`circleWangClass`. The loop $`t \mapsto [\star, t]` of $`T` lifts to
+the path $`t \mapsto (\star, t)` of the cylinder $`pt \times \mathbb{R}`, whose boundary
+$`[\star, 1] - [\star, 0]` is $`(\mathbb{1} - \tau_*)(-[\star, 0])` for the deck transformation
+$`\tau` raising the height by one. So the Wang connecting morphism sends the class of the loop to
+the class of $`-[\star]`, of augmentation $`-1`, while the projection to $`\mathbb{R}/\mathbb{Z}`
+sends it to the circuit class. -/
 
-/-- The path `t ↦ (⋆, t)` of the cylinder `pt × ℝ`, from height `0` to height `1`. -/
+/-- The path $`t \mapsto (\star, t)` of the cylinder $`pt \times \mathbb{R}`, from height $`0` to
+height $`1`.
+-/
 private def unitHeightPath : C(unitInterval, PUnit.{1} × ℝ) :=
   ⟨fun t ↦ (PUnit.unit, (t : ℝ)), by fun_prop⟩
 
-/-- The image of `unitHeightPath` in the mapping torus of the identity of a point is a loop, so its
-chain is a cycle. -/
+/-- The image of {name}`unitHeightPath` in the mapping torus of the identity of a point is a loop,
+so its chain is a cycle. -/
 private lemma d_pathChain_coverMap_comp_unitHeightPath :
     ((singularChains ℤ).obj (TopCat.of (MappingTorus (Homeomorph.refl PUnit.{1})))).d 1 0
       (pathChain ℤ (X := TopCat.of (MappingTorus (Homeomorph.refl PUnit.{1})))
@@ -272,8 +304,8 @@ private lemma d_pathChain_coverMap_comp_unitHeightPath :
     simpa using mk_apply_add_one (Homeomorph.refl PUnit.{1}) PUnit.unit 0
   simp [unitHeightPath, h]
 
-/-- The cycle of `T` given by the loop `t ↦ [⋆, t]` of the mapping torus `T` of the identity of a
-point. -/
+/-- The cycle of $`T` given by the loop $`t \mapsto [\star, t]` of the mapping torus $`T` of the
+identity of a point. -/
 private def unitLoopCycle :
     ((singularChains ℤ).obj (TopCat.of (MappingTorus (Homeomorph.refl PUnit.{1})))).cycles 1 :=
   ((singularChains ℤ).obj (TopCat.of (MappingTorus (Homeomorph.refl PUnit.{1})))).cyclesMk
@@ -281,15 +313,15 @@ private def unitLoopCycle :
       ((coverMap (Homeomorph.refl PUnit.{1})).comp unitHeightPath)) 0 (by simp)
     d_pathChain_coverMap_comp_unitHeightPath
 
-/-- The class in `H₁(T; ℤ)` of the loop `t ↦ [⋆, t]` of the mapping torus `T` of the identity of a
-point. -/
+/-- The class in $`H_1(T; \mathbb{Z})` of the loop $`t \mapsto [\star, t]` of the mapping torus $`T`
+of the identity of a point. -/
 private def unitLoopClass :
     ((singularChains ℤ).obj (TopCat.of (MappingTorus (Homeomorph.refl PUnit.{1})))).homology 1 :=
   ((singularChains ℤ).obj (TopCat.of (MappingTorus (Homeomorph.refl PUnit.{1})))).homologyπ 1
     unitLoopCycle
 
-/-- The Wang class of the mapping torus of the identity of a point is `-1` on the class of the loop
-`t ↦ [⋆, t]`: the deck transformation raises the height of the cylinder by one. -/
+/-- The Wang class of the mapping torus of the identity of a point is $`-1` on the class of the loop
+$`t \mapsto [\star, t]`: the deck transformation raises the height of the cylinder by one. -/
 private lemma wangClass_unitLoopClass :
     (wangClass (ModuleCat.of ℤ ℤ) (Homeomorph.refl PUnit.{1})).hom unitLoopClass = -1 := by
   let φ := Homeomorph.refl PUnit.{1}
@@ -320,8 +352,8 @@ private lemma wangClass_unitLoopClass :
     ((congrArg _ hδ).trans ((singularHomology₀ε_homologyπ_cyclesMk x₁ _).trans ?_))
   rw [map_neg, singularAugment_simplexChain]
 
-/-- The projection of the mapping torus of the identity of a point to `ℝ/ℤ` sends the class of the
-loop `t ↦ [⋆, t]` to the circuit class. -/
+/-- The projection of the mapping torus of the identity of a point to $`\mathbb{R}/\mathbb{Z}` sends
+the class of the loop $`t \mapsto [\star, t]` to the circuit class. -/
 private lemma homologyMap_proj_unitLoopClass :
     (homologyMap ((singularChains ℤ).map (TopCat.ofHom
       ⟨proj (Homeomorph.refl PUnit.{1}), continuous_proj _⟩)) 1).hom unitLoopClass =
@@ -340,9 +372,10 @@ private lemma homologyMap_proj_unitLoopClass :
       AddCircle.zsmulLoop_zero_apply_eq_coe]
     simp
 
-/-- **The sign of the Wang class of the circle is `-1`.** The integral Wang class `ε ∘ δ` of the
-circle takes the value `-1` on the circuit class `AddCircle.fundamentalClass 1`, so it is minus the
-winding number (`circleWangClass_eq_neg_singularKronecker_angularClass`). -/
+/-- *The sign of the Wang class of the circle is $`-1`.* The integral Wang class
+$`\varepsilon \circ \delta` of the circle takes the value $`-1` on the circuit class
+{lean}`AddCircle.fundamentalClass 1`, so it is minus the winding number
+({forward}`circleWangClass_eq_neg_singularKronecker_angularClass`). -/
 @[simp]
 theorem circleWangClass_hom_fundamentalClass :
     (circleWangClass (ModuleCat.of ℤ ℤ)).hom (AddCircle.fundamentalClass 1) = -1 :=
@@ -352,7 +385,7 @@ theorem circleWangClass_hom_fundamentalClass :
       wangClass_unitLoopClass)
 
 /-- The integral Wang class of the circle is minus the winding number, since its value on the
-circuit class is `-1`. -/
+circuit class is $`-1`. -/
 theorem circleWangClass_hom_apply
     (c : ((singularChains ℤ).obj (TopCat.of UnitAddCircle)).homology 1) :
     (circleWangClass (ModuleCat.of ℤ ℤ)).hom c = -AddCircle.firstHomologyAddEquiv 1 c := by
@@ -369,9 +402,9 @@ section Integral
 -- through the linear structure of `ModuleCat ℤ`, under which the Kronecker maps are linear.
 attribute [local instance 1100] ModuleCat.instLinear
 
-/-- **The Wang class of the circle is minus the winding number.** With integer coefficients,
-`circleWangClass` is minus the Kronecker evaluation of the angular class, that is minus the winding
-number. -/
+/-- *The Wang class of the circle is minus the winding number.* With integer coefficients,
+{name}`circleWangClass` is minus the Kronecker evaluation of the angular class, that is minus the
+winding number. -/
 theorem circleWangClass_eq_neg_singularKronecker_angularClass :
     circleWangClass (ModuleCat.of ℤ ℤ) =
       -(TopCat.of UnitAddCircle).singularKronecker ℤ 1 (AddCircle.angularClass 1) :=
@@ -381,11 +414,12 @@ theorem circleWangClass_eq_neg_singularKronecker_angularClass :
 
 variable {F : Type} [TopologicalSpace F] (φ : F ≃ₜ F)
 
-/-- **The base class** `[dt] ∈ H¹(T_φ; ℤ)` of a mapping torus: the pullback of the angular class
-`θ_1 ∈ H¹(ℝ/ℤ; ℤ)` along the projection `T_φ → ℝ/ℤ`. It is the integral class of the closed
-one-form `dt` of the base circle, and its Kronecker evaluation `h ↦ ⟨[dt], h⟩` is the period
-homomorphism `H₁(T_φ; ℤ) → ℤ`, `h ↦ ∫_h dt`, the winding number of the projection of `h`
-(`TauCeti.MappingTorus.singularKronecker_baseClass`). -/
+/-- *The base class* $`[dt] \in H^1(T_{\varphi}; \mathbb{Z})` of a mapping torus: the pullback of
+the angular class $`\theta_1 \in H^1(\mathbb{R}/\mathbb{Z}; \mathbb{Z})` along the projection
+$`T_{\varphi} \to \mathbb{R}/\mathbb{Z}`. It is the integral class of the closed one-form $`dt` of
+the base circle, and its Kronecker evaluation $`h \mapsto \langle[dt], h\rangle` is the period
+homomorphism $`H_1(T_{\varphi}; \mathbb{Z}) \to \mathbb{Z}`, $`h \mapsto \int_h dt`, the winding
+number of the projection of $`h` ({forward}`TauCeti.MappingTorus.singularKronecker_baseClass`). -/
 def baseClass : (TopCat.of (MappingTorus φ)).singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ
     (ModuleCat.of ℤ ℤ) 1 :=
   TopCat.singularCohomologyMap (TopCat.ofHom ⟨proj φ, continuous_proj φ⟩) 1
@@ -397,9 +431,9 @@ lemma baseClass_def :
       (AddCircle.angularClass 1) :=
   (rfl)
 
-/-- **Naturality of the base class.** For a map `g : F → G` with `g ∘ φ = ψ ∘ g`, the induced map
-of mapping tori covers the identity of `ℝ/ℤ`, so it pulls the base class of `T_ψ` back to the base
-class of `T_φ`. -/
+/-- *Naturality of the base class.* For a map $`g : F \to G` with $`g \circ \varphi = \psi \circ g`,
+the induced map of mapping tori covers the identity of $`\mathbb{R}/\mathbb{Z}`, so it pulls the
+base class of $`T_{\psi}` back to the base class of $`T_{\varphi}`. -/
 @[simp]
 theorem singularCohomologyMap_map_baseClass {G : Type} [TopologicalSpace G] (ψ : G ≃ₜ G)
     (g : C(F, G)) (h : Function.Semiconj g φ ψ) :
@@ -407,8 +441,8 @@ theorem singularCohomologyMap_map_baseClass {G : Type} [TopologicalSpace G] (ψ 
   rw [baseClass, baseClass, ← ConcreteCategory.comp_apply, ← TopCat.singularCohomologyMap_comp,
     ← TopCat.ofHom_comp, proj_comp_map]
 
-/-- **The periods of the base class**: `⟨[dt], h⟩` is the winding number of the projection of `h`
-to the base circle `ℝ/ℤ`. -/
+/-- *The periods of the base class*: $`\langle[dt], h\rangle` is the winding number of the
+projection of $`h` to the base circle $`\mathbb{R}/\mathbb{Z}`. -/
 @[simp]
 theorem singularKronecker_baseClass
     (c : ((singularChains ℤ).obj (TopCat.of (MappingTorus φ))).homology 1) :
@@ -419,9 +453,10 @@ theorem singularKronecker_baseClass
   rw [baseClass, TopCat.singularKronecker_naturality]
   exact AddCircle.singularKronecker_angularClass 1 _
 
-/-- **The base class evaluates through the Wang class.** On every mapping torus,
-`⟨[dt], h⟩ = -ε(δ h)` for the Wang class `ε ∘ δ`, since the Wang class of the circle is minus the
-winding number (`circleWangClass_eq_neg_singularKronecker_angularClass`). -/
+/-- *The base class evaluates through the Wang class.* On every mapping torus,
+$`\langle[dt], h\rangle = -\varepsilon(\delta h)` for the Wang class $`\varepsilon \circ \delta`,
+since the Wang class of the circle is minus the winding number
+({name}`circleWangClass_eq_neg_singularKronecker_angularClass`). -/
 theorem singularKronecker_baseClass_eq_neg_wangClass :
     (TopCat.of (MappingTorus φ)).singularKronecker ℤ 1 (baseClass φ) =
       -wangClass (ModuleCat.of ℤ ℤ) φ := by
@@ -431,8 +466,9 @@ theorem singularKronecker_baseClass_eq_neg_wangClass :
   -- The chain coefficients `𝟙_ (ModuleCat ℤ)` and `ModuleCat.of ℤ ℤ` agree by definition.
   rfl
 
-/-- **The periods of the base class through the Wang sequence**: `⟨[dt], h⟩ = -ε(δ h)` for the
-Wang connecting morphism `δ` and the augmentation `ε` of `H₀(F)`. -/
+/-- *The periods of the base class through the Wang sequence*:
+$`\langle[dt], h\rangle = -\varepsilon(\delta h)` for the Wang connecting morphism $`\delta` and the
+augmentation $`\varepsilon` of $`H_0(F)`. -/
 theorem singularKronecker_baseClass_apply_eq_neg
     (c : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 1).obj (ModuleCat.of ℤ ℤ)).obj
       (TopCat.of (MappingTorus φ))) :
@@ -443,8 +479,8 @@ theorem singularKronecker_baseClass_apply_eq_neg
 
 variable [PathConnectedSpace F]
 
-/-- **The period homomorphism is onto.** For a path-connected fibre, every integer is the period
-`⟨[dt], h⟩` of some class `h ∈ H₁(T_φ; ℤ)`. -/
+/-- *The period homomorphism is onto.* For a path-connected fibre, every integer is the period
+$`\langle[dt], h\rangle` of some class $`h \in H_1(T_{\varphi}; \mathbb{Z})`. -/
 theorem singularKronecker_baseClass_surjective :
     Function.Surjective ((TopCat.of (MappingTorus φ)).singularKronecker ℤ 1 (baseClass φ)) := by
   -- The Wang connecting morphism is onto `H₀(F)`, which the augmentation identifies with `ℤ`.
@@ -461,9 +497,10 @@ variable [Module.Free ℤ ((((singularChainComplexFunctor (ModuleCat.{0} ℤ)).o
   [Module.Finite ℤ ((((singularChainComplexFunctor (ModuleCat.{0} ℤ)).obj
     (ModuleCat.of ℤ ℤ)).obj (TopCat.of F)).homology 1)]
 
-/-- **The kernel of the period homomorphism is the torsion.** If `F` is path-connected, `H₁(F; ℤ)`
-is free of finite rank and `det (𝟙 - φ_*) ≠ 0` on it, a class `h ∈ H₁(T_φ; ℤ)` has period
-`⟨[dt], h⟩ = 0` exactly when it has finite order. -/
+/-- *The kernel of the period homomorphism is the torsion.* If {lean}`F` is path-connected,
+$`H_1(F; \mathbb{Z})` is free of finite rank and $`\det(\mathbb{1} - \varphi_*) \neq 0` on it, a
+class $`h \in H_1(T_{\varphi}; \mathbb{Z})` has period $`\langle[dt], h\rangle = 0` exactly when it
+has finite order. -/
 theorem singularKronecker_baseClass_eq_zero_iff
     (hdet : (LinearMap.id -
       (homologyMap (monodromyChainMap φ (ModuleCat.of ℤ ℤ)) 1).hom).det ≠ 0)
@@ -481,9 +518,9 @@ theorem singularKronecker_baseClass_eq_zero_iff
   rw [neg_eq_zero, ← hker]
   exact hε.eq_iff' (map_zero _)
 
-/-- **The base class corresponds to `-1`.** Under the hypotheses of `cohomologyOneEquiv`, the
-identification `H¹(T_φ; ℤ) ≃ ℤ`, under which a class evaluates to `ε(δ h)` times its image, sends
-the base class `[dt]` to `-1`. -/
+/-- *The base class corresponds to $`-1`.* Under the hypotheses of {name}`cohomologyOneEquiv`, the
+identification $`H^1(T_{\varphi}; \mathbb{Z}) \simeq \mathbb{Z}`, under which a class evaluates to
+$`\varepsilon(\delta h)` times its image, sends the base class $`[dt]` to $`-1`. -/
 @[simp]
 theorem cohomologyOneEquiv_baseClass
     (hdet : (LinearMap.id -
@@ -502,9 +539,9 @@ theorem cohomologyOneEquiv_baseClass
       (singularKronecker_cohomologyOneEquiv_symm_apply φ (ModuleCat.of ℤ ℤ) hdet (-1) c).symm)
     rw [smul_eq_mul, mul_neg_one]
 
-/-- **The base class generates `H¹(T_φ; ℤ)`.** If `F` is path-connected, `H₁(F; ℤ)` is free of
-finite rank and `det (𝟙 - φ_*) ≠ 0` on it, every class of `H¹(T_φ; ℤ)` is an integer multiple of
-the base class `[dt]`. -/
+/-- *The base class generates $`H^1(T_{\varphi}; \mathbb{Z})`.* If {lean}`F` is path-connected,
+$`H_1(F; \mathbb{Z})` is free of finite rank and $`\det(\mathbb{1} - \varphi_*) \neq 0` on it, every
+class of $`H^1(T_{\varphi}; \mathbb{Z})` is an integer multiple of the base class $`[dt]`. -/
 theorem exists_eq_zsmul_baseClass
     (hdet : (LinearMap.id -
       (homologyMap (monodromyChainMap φ (ModuleCat.of ℤ ℤ)) 1).hom).det ≠ 0)
@@ -514,8 +551,9 @@ theorem exists_eq_zsmul_baseClass
     (cohomologyOneEquiv φ (ModuleCat.of ℤ ℤ) hdet).injective ?_⟩
   rw [map_zsmul, cohomologyOneEquiv_baseClass, smul_eq_mul, neg_mul_neg, mul_one]
 
-/-- **The basis `[dt]` of `H¹(T_φ; ℤ)`.** If `F` is path-connected, `H₁(F; ℤ)` is free of finite
-rank and `det (𝟙 - φ_*) ≠ 0` on it, the base class alone is a basis of `H¹(T_φ; ℤ)`. -/
+/-- *The basis $`[dt]` of $`H^1(T_{\varphi}; \mathbb{Z})`.* If {lean}`F` is path-connected,
+$`H_1(F; \mathbb{Z})` is free of finite rank and $`\det(\mathbb{1} - \varphi_*) \neq 0` on it, the
+base class alone is a basis of $`H^1(T_{\varphi}; \mathbb{Z})`. -/
 def basisBaseClass
     (hdet : (LinearMap.id -
       (homologyMap (monodromyChainMap φ (ModuleCat.of ℤ ℤ)) 1).hom).det ≠ 0) :
@@ -532,7 +570,7 @@ def basisBaseClass
       obtain ⟨m, rfl⟩ := exists_eq_zsmul_baseClass φ hdet x
       exact zsmul_mem (Submodule.subset_span (Set.mem_range_self 0)) m
 
-/-- The vector of `basisBaseClass` is the base class. -/
+/-- The vector of {name}`basisBaseClass` is the base class. -/
 @[simp]
 lemma basisBaseClass_apply
     (hdet : (LinearMap.id -

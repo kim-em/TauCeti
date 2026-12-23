@@ -7,32 +7,37 @@ module
 
 public import TauCeti.Algebra.Homology.SpectralSequence.Filtered.Naturality
 public import TauCeti.AlgebraicTopology.Singular.FilteredSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparison of the spectral objects of a filtered space for two chain functors
 
-Let `X : ℤ → Set Y` be an increasing family of subsets of a space `Y`, and `F`, `G` two functors
-from spaces to chain complexes sending inclusions of subspaces to monomorphisms, for instance
-simplicial and cubical singular chains. Each filters its value on `Y` by its values on the `X q`
-(`TauCeti.chainFiltration`). A natural transformation `α : F ⟶ G` sends `F(X q)` into `G(X q)`, so
-it is a morphism of filtered complexes (`TauCeti.chainFiltrationMap` for the identity of `Y`). If
-the components of `α` at `Y` and at the `X q` are quasi-isomorphisms, then so is every component
-of this morphism, including those at `⊥` and `⊤`
-(`TauCeti.quasiIso_chainFiltrationMap_app_of_quasiIso`), and it induces an isomorphism of the
-spectral objects of the two filtrations (`TauCeti.chainFiltrationSpectralObjectIso`), hence of
-their spectral sequences on every page (`TauCeti.chainFiltrationSpectralSequenceIso`), abutments
-and filtrations of the abutments. No boundedness or exhaustiveness assumption on the filtration is
-needed.
+Let $`X : \mathbb{Z} \to \operatorname{Set}(Y)` be an increasing family of subsets of a space $`Y`,
+and $`F`, $`G` two functors from spaces to chain complexes sending inclusions of subspaces to
+monomorphisms, for instance simplicial and cubical singular chains. Each filters its value on $`Y`
+by its values on the $`X(q)` ({name}`TauCeti.chainFiltration`). A natural transformation
+$`\alpha : F \longrightarrow G` sends $`F(X(q))` into $`G(X(q))`, so it is a morphism of filtered
+complexes ({name}`TauCeti.chainFiltrationMap` for the identity of $`Y`). If the components of
+$`\alpha` at $`Y` and at the $`X(q)` are quasi-isomorphisms, then so is every component of this
+morphism, including those at $`\bot` and $`\top`
+({forward}`TauCeti.quasiIso_chainFiltrationMap_app_of_quasiIso`), and it induces an isomorphism of
+the spectral objects of the two filtrations ({forward}`TauCeti.chainFiltrationSpectralObjectIso`),
+hence of their spectral sequences on every page
+({forward}`TauCeti.chainFiltrationSpectralSequenceIso`), abutments and filtrations of the abutments.
+No boundedness or exhaustiveness assumption on the filtration is needed.
 
 ## Main definitions
 
-* `TauCeti.chainFiltrationSpectralObjectIso`: the isomorphism of spectral objects induced by a
-  natural transformation by quasi-isomorphisms.
-* `TauCeti.chainFiltrationSpectralSequenceIso`: the induced isomorphism of spectral sequences.
+* {forward}`TauCeti.chainFiltrationSpectralObjectIso`: the isomorphism of spectral objects induced
+  by a natural transformation by quasi-isomorphisms.
+* {forward}`TauCeti.chainFiltrationSpectralSequenceIso`: the induced isomorphism of spectral
+  sequences.
 
 ## References
 
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   Section 2.2 and Theorem 3.5 (the comparison theorem).
 -/
 
@@ -52,8 +57,9 @@ variable {A : Type u} [Category.{v} A] [Abelian A] {Y : TopCat.{w}} {X : ℤ →
   (hX : Monotone X)
   [QuasiIso (α.app Y)] [∀ q, QuasiIso (α.app (TopPair.ofSubset (X q)).snd)]
 
-/-- If the components of `α` at `Y` and at the `X q` are quasi-isomorphisms, so is every component
-of the morphism of filtered complexes it induces, including those at `⊥` and `⊤`. -/
+/-- If the components of {lean}`α` at {lean}`Y` and at the $`X(q)` are quasi-isomorphisms, so is
+every component of the morphism of filtered complexes it induces, including those at $`\bot` and
+$`\top`. -/
 instance quasiIso_chainFiltrationMap_app_of_quasiIso (a : EInt) :
     QuasiIso ((chainFiltrationMap α hX hX (𝟙 Y) fun _ _ hx ↦ hx).app a) := by
   have : QuasiIso (F.map (𝟙 Y) ≫ α.app Y) := by
@@ -69,9 +75,9 @@ instance quasiIso_chainFiltrationMap_app_of_quasiIso (a : EInt) :
   rw [chainFiltrationMap_def] at h ⊢
   exact CochainComplex.quasiIso_filtrationFunctorMap_app _ _ h a
 
-/-- **A natural transformation of chain functors by quasi-isomorphisms identifies the spectral
-sequences of a filtered space.** The spectral objects of the filtrations of `F(Y)` and `G(Y)` by
-the `F(X q)` and `G(X q)` are isomorphic through `α`. -/
+/-- *A natural transformation of chain functors by quasi-isomorphisms identifies the spectral
+sequences of a filtered space.* The spectral objects of the filtrations of $`F(Y)` and $`G(Y)` by
+the $`F(X(q))` and $`G(X(q))` are isomorphic through {lean}`α`. -/
 def chainFiltrationSpectralObjectIso :
     CochainComplex.spectralObject
         (CochainComplex.filtrationFunctor _ (monotone_chainFiltration F hX)) ≅
@@ -79,24 +85,26 @@ def chainFiltrationSpectralObjectIso :
         (CochainComplex.filtrationFunctor _ (monotone_chainFiltration G hX)) :=
   asIso (CochainComplex.spectralObjectMap (chainFiltrationMap α hX hX (𝟙 Y) fun _ _ hx ↦ hx))
 
-/-- The isomorphism `TauCeti.chainFiltrationSpectralObjectIso α hX` is the morphism of spectral
-objects induced by `TauCeti.chainFiltrationMap` for `α` and the identity of `Y`. -/
+/-- The isomorphism {lean}`TauCeti.chainFiltrationSpectralObjectIso α hX` is the morphism of
+spectral objects induced by {name}`TauCeti.chainFiltrationMap` for {lean}`α` and the identity of
+{lean}`Y`. -/
 @[simp]
 lemma chainFiltrationSpectralObjectIso_hom :
     (chainFiltrationSpectralObjectIso α hX).hom =
       CochainComplex.spectralObjectMap (chainFiltrationMap α hX hX (𝟙 Y) fun _ _ hx ↦ hx) :=
   (rfl)
 
-/-- **A natural transformation of chain functors by quasi-isomorphisms identifies the spectral
-sequences of a filtered space on every page.** The spectral sequences of the filtrations of `F(Y)`
-and `G(Y)` by the `F(X q)` and `G(X q)` are isomorphic through `α`. -/
+/-- *A natural transformation of chain functors by quasi-isomorphisms identifies the spectral
+sequences of a filtered space on every page.* The spectral sequences of the filtrations of $`F(Y)`
+and $`G(Y)` by the $`F(X(q))` and $`G(X(q))` are isomorphic through {lean}`α`. -/
 def chainFiltrationSpectralSequenceIso :
     chainFiltrationSpectralSequence F hX ≅ chainFiltrationSpectralSequence G hX :=
   asIso (Abelian.SpectralObject.spectralSequenceMap Abelian.SpectralObject.coreE₂Cohomological
     (chainFiltrationSpectralObjectIso α hX).hom)
 
-/-- The isomorphism `TauCeti.chainFiltrationSpectralSequenceIso α hX` is the morphism of spectral
-sequences induced by `TauCeti.chainFiltrationMap` for `α` and the identity of `Y`. -/
+/-- The isomorphism {lean}`TauCeti.chainFiltrationSpectralSequenceIso α hX` is the morphism of
+spectral sequences induced by {name}`TauCeti.chainFiltrationMap` for {lean}`α` and the identity of
+{lean}`Y`. -/
 @[simp]
 lemma chainFiltrationSpectralSequenceIso_hom :
     (chainFiltrationSpectralSequenceIso α hX).hom =

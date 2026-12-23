@@ -11,56 +11,60 @@ public import TauCeti.Analysis.Normed.Module.HalfSpace
 public import TauCeti.Topology.Homotopy.StarConvexComplement
 public import Mathlib.Geometry.Manifold.Instances.Real
 import TauCeti.Geometry.Manifold.ModelTransport.Homeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local homology of compact sets in manifolds with boundary
 
-Let `f` be a nonzero continuous linear functional on a real normed space `E` of finite dimension
-`n`, and let `H = {x | 0 ≤ f x}` be the closed half-space it bounds. A topological `n`-manifold
-with boundary is a Hausdorff space `M` charted on `H`. This file proves that the local homology
-`Hₖ(M, M ∖ A)` of every compact `A ⊆ M` vanishes for `k > n`
-(`TauCeti.isZero_localHomology_of_isCompact_halfSpace`), with coefficients in a module. This is
-the version for manifolds with boundary of Hatcher's Lemma 3.27(b), whose boundaryless case is
-`TauCeti.isZero_localHomology_of_isCompact`.
+Let $`f` be a nonzero continuous linear functional on a real normed space $`E` of finite dimension
+$`n`, and let $`H = \{x \mid 0 \le f(x)\}` be the closed half-space it bounds. A topological
+$`n`-manifold with boundary is a Hausdorff space $`M` charted on $`H`. This file proves that the
+local homology $`H_k(M, M \setminus A)` of every compact $`A \subseteq M` vanishes for $`k > n`
+({forward}`TauCeti.isZero_localHomology_of_isCompact_halfSpace`), with coefficients in a module.
+This is the version for manifolds with boundary of Hatcher's Lemma 3.27(b), whose boundaryless case
+is {name}`TauCeti.isZero_localHomology_of_isCompact`.
 
 The argument is Hatcher's, run on the half-space model.
 
-* **Boundary pieces.** If a bounded set `K ⊆ H` is star-convex about a point `p` of the boundary
-  hyperplane `f = 0`, then `H ∖ K` is contractible
-  (`StarConvex.contractibleSpace_halfSpace_diff`), and so is `H`. Hence `Hₖ(H, H ∖ K)` vanishes
-  in *every* degree (`TauCeti.isZero_localHomology_halfSpace_of_starConvex`). In particular the
-  local homology of `H` at a boundary point vanishes
-  (`TauCeti.isZero_localHomology_halfSpace_singleton`): a boundary point is not detected by local
-  homology, which is why the orientation sheaf of a manifold with boundary is defined by pushing
-  forward the orientation sheaf of its interior.
-* **Interior pieces.** A compact convex set in the open half-space `f > 0` lies in an open subset
-  of `H` which is also open in `E`, so by excision its local homology is computed in `E`, where it
-  vanishes above the dimension (`TauCeti.isZero_localHomology_subtype_of_isOpen`).
-* **Convex pieces of a chart.** Every compact convex set in `H` is of one of these two kinds, so
+* *Boundary pieces.* If a bounded set $`K \subseteq H` is star-convex about a point $`p` of the
+  boundary hyperplane $`f = 0`, then $`H \setminus K` is contractible
+  ({name}`StarConvex.contractibleSpace_halfSpace_diff`), and so is $`H`. Hence
+  $`H_k(H, H \setminus K)` vanishes in _every_ degree
+  ({forward}`TauCeti.isZero_localHomology_halfSpace_of_starConvex`). In particular the local
+  homology of $`H` at a boundary point vanishes
+  ({forward}`TauCeti.isZero_localHomology_halfSpace_singleton`): a boundary point is not detected by
+  local homology, which is why the orientation sheaf of a manifold with boundary is defined by
+  pushing forward the orientation sheaf of its interior.
+* *Interior pieces.* A compact convex set in the open half-space $`f > 0` lies in an open subset of
+  $`H` which is also open in $`E`, so by excision its local homology is computed in $`E`, where it
+  vanishes above the dimension ({name}`TauCeti.isZero_localHomology_subtype_of_isOpen`).
+* *Convex pieces of a chart.* Every compact convex set in $`H` is of one of these two kinds, so
   local homology along it vanishes above the dimension
-  (`TauCeti.isZero_localHomology_halfSpace_of_convex`). A chart `φ : M → H` transports this to
-  `M` (`TauCeti.isZero_localHomology_symm_image_halfSpace`).
-* **Mayer–Vietoris.** For a family of closed sets that is closed under intersections and along
+  ({forward}`TauCeti.isZero_localHomology_halfSpace_of_convex`). A chart $`\varphi : M \to H`
+  transports this to $`M` ({forward}`TauCeti.isZero_localHomology_symm_image_halfSpace`).
+* *Mayer–Vietoris.* For a family of closed sets that is closed under intersections and along
   which local homology vanishes above the dimension, the relative Mayer–Vietoris sequence passes
-  the vanishing to finite unions (`TauCeti.isZero_localHomology_biUnion`).
-* **Compactness.** With module coefficients a class along `A` comes from a neighbourhood of `A`
-  (`TauCeti.exists_mem_nhdsSet_localHomologyRestriction_eq`), so the vanishing passes to `A` from
-  sets between `A` and any of its neighbourhoods
-  (`TauCeti.isZero_localHomology_of_forall_mem_nhdsSet`). Finite unions of closed balls of a chart
-  give such sets for compact subsets of the chart source
-  (`TauCeti.isZero_localHomology_of_subset_source_halfSpace`), and covering a compact set by
-  finitely many compact pieces in chart sources gives the theorem
-  (`TauCeti.isZero_localHomology_of_isCompact_of_forall_mem_nhds`).
-* **Points.** At a point of `M` the local homology vanishes outside the dimension
-  (`TauCeti.isZero_localHomology_singleton_of_mem_source_halfSpace`): at an interior point
-  excision computes it in `E` (`TauCeti.isZero_localHomology_halfSpace_singleton_of_pos`), and at
-  a boundary point it vanishes in every degree
-  (`TauCeti.isZero_localHomology_singleton_of_mem_source_halfSpace_of_eq_zero`). This is the
-  input to the purity of local chains on a manifold with boundary.
+  the vanishing to finite unions ({name}`TauCeti.isZero_localHomology_biUnion`).
+* *Compactness.* With module coefficients a class along $`A` comes from a neighbourhood of $`A`
+  ({name}`TauCeti.exists_mem_nhdsSet_localHomologyRestriction_eq`), so the vanishing passes to $`A`
+  from sets between $`A` and any of its neighbourhoods
+  ({name}`TauCeti.isZero_localHomology_of_forall_mem_nhdsSet`). Finite unions of closed balls of a
+  chart give such sets for compact subsets of the chart source
+  ({forward}`TauCeti.isZero_localHomology_of_subset_source_halfSpace`), and covering a compact set
+  by finitely many compact pieces in chart sources gives the theorem
+  ({name}`TauCeti.isZero_localHomology_of_isCompact_of_forall_mem_nhds`).
+* *Points.* At a point of $`M` the local homology vanishes outside the dimension
+  ({forward}`TauCeti.isZero_localHomology_singleton_of_mem_source_halfSpace`): at an interior point
+  excision computes it in $`E` ({forward}`TauCeti.isZero_localHomology_halfSpace_singleton_of_pos`),
+  and at a boundary point it vanishes in every degree
+  ({forward}`TauCeti.isZero_localHomology_singleton_of_mem_source_halfSpace_of_eq_zero`). This is
+  the input to the purity of local chains on a manifold with boundary.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 3.3, Lemma 3.27.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 3.3, Lemma 3.27.
 * J. Pardon, *An algebraic approach to virtual fundamental cycles on moduli spaces of
   pseudo-holomorphic curves*, Geom. Topol. 20 (2016), 779–1034, Appendix A.6, where the orientation
   sheaf of a topological manifold with boundary and the vanishing of its local homology above the
@@ -84,10 +88,11 @@ section HalfSpace
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C)
   {E : Type w} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : StrongDual ℝ E}
 
-/-- **Local homology of the half-space along a boundary piece vanishes.** Let `f ≠ 0` and let
-`K` be a subset of the half-space `H = {x | 0 ≤ f x}` which is bounded and star-convex about a
-point `p` of the boundary hyperplane `f = 0`. Then `Hₖ(H, H ∖ K)` vanishes in every degree:
-`H` and `H ∖ K` are both contractible (`StarConvex.contractibleSpace_halfSpace_diff`). -/
+/-- *Local homology of the half-space along a boundary piece vanishes.* Let $`f \ne 0` and let
+{lean}`K` be a subset of the half-space $`H = \{x \mid 0 \le f(x)\}` which is bounded and
+star-convex about a point {lean}`p` of the boundary hyperplane $`f = 0`. Then
+$`H_k(H, H \setminus K)` vanishes in every degree: $`H` and $`H \setminus K` are both contractible
+({name}`StarConvex.contractibleSpace_halfSpace_diff`). -/
 theorem isZero_localHomology_halfSpace_of_starConvex (hf : f ≠ 0)
     {K : Set ↥{x : E | 0 ≤ f x}} {p : E} (hK : StarConvex ℝ p (Subtype.val '' K))
     (hp : p ∈ Subtype.val '' K) (hfp : f p = 0) (hKb : Bornology.IsBounded (Subtype.val '' K))
@@ -100,7 +105,7 @@ theorem isZero_localHomology_halfSpace_of_starConvex (hf : f ≠ 0)
       (.setCongr image_val_compl)).contractibleSpace_iff.2
       (hK.contractibleSpace_halfSpace_diff hp hKb hf hfp)) k
 
-/-- **The local homology of a half-space at a boundary point vanishes** in every degree. -/
+/-- *The local homology of a half-space at a boundary point vanishes* in every degree. -/
 theorem isZero_localHomology_halfSpace_singleton (hf : f ≠ 0) {x : ↥{x : E | 0 ≤ f x}}
     (hx : f x = 0) (k : ℕ) : IsZero (localHomology R {x} k) :=
   isZero_localHomology_halfSpace_of_starConvex R hf (p := x) (by simpa using starConvex_singleton _)
@@ -108,12 +113,12 @@ theorem isZero_localHomology_halfSpace_singleton (hf : f ≠ 0) {x : ↥{x : E |
 
 variable [FiniteDimensional ℝ E] {n : ℕ}
 
-/-- **Local homology of the half-space along a compact convex set vanishes above the
-dimension.** Let `f ≠ 0` be a functional on a real normed space of finite dimension `n`, and let
-`K` be a compact subset of the half-space `H = {x | 0 ≤ f x}` which is convex in `E`. Then
-`Hₖ(H, H ∖ K)` vanishes for `k > n`: if `K` meets the boundary hyperplane it vanishes in every
-degree (`TauCeti.isZero_localHomology_halfSpace_of_starConvex`), and otherwise `K` lies in the
-open half-space, where local homology is that of `E`. -/
+/-- *Local homology of the half-space along a compact convex set vanishes above the dimension.* Let
+$`f \ne 0` be a functional on a real normed space of finite dimension {lean}`n`, and let {lean}`K`
+be a compact subset of the half-space $`H = \{x \mid 0 \le f(x)\}` which is convex in {lean}`E`.
+Then $`H_k(H, H \setminus K)` vanishes for $`k > n`: if {lean}`K` meets the boundary hyperplane it
+vanishes in every degree ({name}`TauCeti.isZero_localHomology_halfSpace_of_starConvex`), and
+otherwise {lean}`K` lies in the open half-space, where local homology is that of {lean}`E`. -/
 theorem isZero_localHomology_halfSpace_of_convex (hf : f ≠ 0) (hn : finrank ℝ E = n)
     {K : Set ↥{x : E | 0 ≤ f x}} (hKv : Convex ℝ (Subtype.val '' K)) (hKc : IsCompact K)
     {k : ℕ} (hk : n < k) : IsZero (localHomology R K k) := by
@@ -129,11 +134,11 @@ theorem isZero_localHomology_halfSpace_of_convex (hf : f ≠ 0) (hn : finrank �
 variable {M : Type w} [TopologicalSpace M] [T2Space M]
   (φ : OpenPartialHomeomorph M ↥{x : E | 0 ≤ f x})
 
-/-- **Local homology along a convex piece of a half-space chart vanishes above the dimension.**
-For a chart `φ : M → H = {x | 0 ≤ f x}` and a compact set `K ⊆ φ.target` which is convex in `E`,
-`Hₖ(M, M ∖ φ⁻¹(K))` vanishes for `k > n`. Excision along the source of `φ`, which `φ` identifies
-with the open subset `φ.target` of `H`, computes it in `H`
-(`TauCeti.isZero_localHomology_halfSpace_of_convex`). -/
+/-- *Local homology along a convex piece of a half-space chart vanishes above the dimension.* For a
+chart $`\varphi : M \to H = \{x \mid 0 \le f(x)\}` and a compact set {lean}`K ⊆ φ.target` which is
+convex in {lean}`E`, $`H_k(M, M \setminus \varphi^{-1}(K))` vanishes for $`k > n`. Excision along
+the source of {lean}`φ`, which {lean}`φ` identifies with the open subset {lean}`φ.target` of $`H`,
+computes it in $`H` ({name}`TauCeti.isZero_localHomology_halfSpace_of_convex`). -/
 theorem isZero_localHomology_symm_image_halfSpace (hf : f ≠ 0) (hn : finrank ℝ E = n)
     {K : Set ↥{x : E | 0 ≤ f x}} (hKv : Convex ℝ (Subtype.val '' K)) (hKc : IsCompact K)
     (hKφ : K ⊆ φ.target) {k : ℕ} (hk : n < k) : IsZero (localHomology R (φ.symm '' K) k) := by
@@ -154,10 +159,10 @@ theorem isZero_localHomology_symm_image_halfSpace (hf : f ≠ 0) (hn : finrank �
     (fun y hy ↦ ⟨⟨φ.symm y, φ.map_target (hKφ hy)⟩, φ.right_inv (hKφ hy)⟩) k).2
     (isZero_localHomology_halfSpace_of_convex R hf hn hKv hKc hk)
 
-/-- **The local homology of the half-space at an interior point vanishes outside the
-dimension.** At a point `y` of the open half-space `f > 0`, `Hₖ(H, H ∖ {y})` vanishes for
-`k ≠ n`. The open half-space is open both in `H = {x | 0 ≤ f x}` and in `E`, so excision
-computes the local homology in `E`. -/
+/-- *The local homology of the half-space at an interior point vanishes outside the dimension.* At a
+point {lean}`y` of the open half-space $`f > 0`, $`H_k(H, H \setminus \{y\})` vanishes for
+$`k \ne n`. The open half-space is open both in $`H = \{x \mid 0 \le f(x)\}` and in {lean}`E`, so
+excision computes the local homology in {lean}`E`. -/
 theorem isZero_localHomology_halfSpace_singleton_of_pos (hn : finrank ℝ E = n)
     {y : ↥{x : E | 0 ≤ f x}} (hy : 0 < f y) {k : ℕ} (hk : k ≠ n) :
     IsZero (localHomology R {y} k) := by
@@ -169,20 +174,21 @@ theorem isZero_localHomology_halfSpace_singleton_of_pos (hn : finrank ℝ E = n)
       (localHomologyIsoOfIsOpenEmbedding R hO.isOpenEmbedding_subtypeVal ⟨y, hy⟩ k).symm
 
 omit [FiniteDimensional ℝ E] in
-/-- **The local homology of a manifold with boundary vanishes at its boundary points.** For a
-chart `φ : M → H = {x | 0 ≤ f x}` with `f ≠ 0` and a point `x` of its source mapped to the
-boundary hyperplane `f = 0`, `Hₖ(M, M ∖ {x})` vanishes in every degree. So the K-sheaf
-`K ↦ Hₙ(M, M ∖ K)` of a manifold with boundary has zero stalks at the boundary, as the
-orientation sheaf relative to the boundary does. -/
+/-- *The local homology of a manifold with boundary vanishes at its boundary points.* For a chart
+$`\varphi : M \to H = \{x \mid 0 \le f(x)\}` with $`f \ne 0` and a point {lean}`x` of its source
+mapped to the boundary hyperplane $`f = 0`, $`H_k(M, M \setminus \{x\})` vanishes in every degree.
+So the K-sheaf $`K \mapsto H_n(M, M \setminus K)` of a manifold with boundary has zero stalks at the
+boundary, as the orientation sheaf relative to the boundary does. -/
 theorem isZero_localHomology_singleton_of_mem_source_halfSpace_of_eq_zero (hf : f ≠ 0)
     {x : M} (hx : x ∈ φ.source) (hfx : f (φ x) = 0) (k : ℕ) : IsZero (localHomology R {x} k) :=
   (isZero_localHomology_halfSpace_singleton R hf hfx k).of_iso
     (singularHomologyComplSingletonIsoOfChart R φ hx k)
 
-/-- **The local homology of a manifold with boundary at a point vanishes outside the
-dimension.** For a chart `φ : M → H = {x | 0 ≤ f x}` with `f ≠ 0`, `E` of dimension `n` and a
-point `x` of the source of `φ`, `Hₖ(M, M ∖ {x})` vanishes for `k ≠ n`: in every degree if `φ x`
-lies on the boundary hyperplane, and otherwise as in `E`. -/
+/-- *The local homology of a manifold with boundary at a point vanishes outside the dimension.* For
+a chart $`\varphi : M \to H = \{x \mid 0 \le f(x)\}` with $`f \ne 0`, {lean}`E` of dimension
+{lean}`n` and a point {lean}`x` of the source of {lean}`φ`, $`H_k(M, M \setminus \{x\})` vanishes
+for $`k \ne n`: in every degree if {lean}`φ x` lies on the boundary hyperplane, and otherwise as in
+{lean}`E`. -/
 theorem isZero_localHomology_singleton_of_mem_source_halfSpace (hf : f ≠ 0)
     (hn : finrank ℝ E = n) {x : M} (hx : x ∈ φ.source) {k : ℕ} (hk : k ≠ n) :
     IsZero (localHomology R {x} k) := by
@@ -200,7 +206,7 @@ variable {Λ : Type w} [Ring Λ] (N : ModuleCat.{w} Λ)
   {E : Type w} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {f : StrongDual ℝ E} {n : ℕ} {M : Type w} [TopologicalSpace M] [T2Space M]
 
-/-- A closed ball of the half-space `{x | 0 ≤ f x}` is compact, and convex in `E`. -/
+/-- A closed ball of the half-space {lean}`{x | 0 ≤ f x}` is compact, and convex in {lean}`E`. -/
 private lemma isCompact_and_convex_closedBall_halfSpace (x : ↥{x : E | 0 ≤ f x}) (r : ℝ) :
     IsCompact (closedBall x r) ∧ Convex ℝ (Subtype.val '' closedBall x r) := by
   have hH : IsClosed {x : E | 0 ≤ f x} := isClosed_le continuous_const f.continuous
@@ -211,12 +217,12 @@ private lemma isCompact_and_convex_closedBall_halfSpace (x : ↥{x : E | 0 ≤ f
   exact ⟨hH.isClosedEmbedding_subtypeVal.isCompact_preimage (isCompact_closedBall _ _),
     (convex_halfSpace_ge f.toLinearMap.isLinear 0).inter (convex_closedBall _ _)⟩
 
-/-- **Local homology along compact subsets of a half-space chart vanishes above the
-dimension.** For a chart `φ : M → H = {x | 0 ≤ f x}` with `f ≠ 0` and `E` of dimension `n`, and a
-compact set `A` in the source of `φ`, `Hₖ(M, M ∖ A)` vanishes for `k > n`. Every neighbourhood of
-`A` contains a finite union of preimages of closed balls of `H` covering `A`
-(`OpenPartialHomeomorph.exists_finset_closedBall_cover`); these are compact and convex in `E`, and
-so are their intersections. -/
+/-- *Local homology along compact subsets of a half-space chart vanishes above the dimension.* For a
+chart $`\varphi : M \to H = \{x \mid 0 \le f(x)\}` with $`f \ne 0` and {lean}`E` of dimension
+{lean}`n`, and a compact set {lean}`A` in the source of {lean}`φ`, $`H_k(M, M \setminus A)` vanishes
+for $`k > n`. Every neighbourhood of {lean}`A` contains a finite union of preimages of closed balls
+of $`H` covering {lean}`A` ({name}`OpenPartialHomeomorph.exists_finset_closedBall_cover`); these are
+compact and convex in {lean}`E`, and so are their intersections. -/
 theorem isZero_localHomology_of_subset_source_halfSpace (hf : f ≠ 0) (hn : finrank ℝ E = n)
     (φ : OpenPartialHomeomorph M ↥{x : E | 0 ≤ f x}) {A : Set M} (hA : IsCompact A)
     (hAφ : A ⊆ φ.source) {k : ℕ} (hk : n < k) : IsZero (localHomology N A k) := by
@@ -243,11 +249,12 @@ theorem isZero_localHomology_of_subset_source_halfSpace (hf : f ≠ 0) (hn : fin
   · obtain ⟨hcpt, hconv⟩ := isCompact_and_convex_closedBall_halfSpace (φ a) (r a)
     exact ⟨_, (ht a ha).2.2.1, hcpt, hconv, rfl⟩
 
-/-- **Local homology of a compact subset of a manifold with boundary vanishes above the
-dimension** (Hatcher, Lemma 3.27(b), for manifolds with boundary). Let `f ≠ 0` be a continuous
-linear functional on a real normed space `E` of finite dimension `n`, and let `M` be a Hausdorff
-space charted on the half-space `{x | 0 ≤ f x}`, a topological `n`-manifold with boundary. For
-every compact `A ⊆ M`, `Hₖ(M, M ∖ A)` vanishes for `k > n`. -/
+/-- *Local homology of a compact subset of a manifold with boundary vanishes above the dimension*
+(Hatcher, Lemma 3.27(b), for manifolds with boundary). Let $`f \ne 0` be a continuous linear
+functional on a real normed space {lean}`E` of finite dimension {lean}`n`, and let {lean}`M` be a
+Hausdorff space charted on the half-space {lean}`{x | 0 ≤ f x}`, a topological {lean}`n`-manifold
+with boundary. For every compact $`A \subseteq M`, $`H_k(M, M \setminus A)` vanishes for $`k > n`.
+-/
 theorem isZero_localHomology_of_isCompact_halfSpace [ChartedSpace ↥{x : E | 0 ≤ f x} M]
     (hf : f ≠ 0) (hn : finrank ℝ E = n) {A : Set M} (hA : IsCompact A) {k : ℕ} (hk : n < k) :
     IsZero (localHomology N A k) :=
@@ -255,10 +262,10 @@ theorem isZero_localHomology_of_isCompact_halfSpace [ChartedSpace ↥{x : E | 0 
     (fun x ↦ ⟨_, chart_source_mem_nhds _ x, fun _ hB hBc _ hk ↦
       isZero_localHomology_of_subset_source_halfSpace N hf hn _ hBc hB hk⟩) hA hk
 
-/-- **Local homology of a compact subset of a manifold with boundary vanishes above the
-dimension**, for Mathlib's model `EuclideanHalfSpace n` of manifolds with boundary: for a
-Hausdorff space `M` charted on `EuclideanHalfSpace n` and a compact `A ⊆ M`, `Hₖ(M, M ∖ A)`
-vanishes for `k > n`. -/
+/-- *Local homology of a compact subset of a manifold with boundary vanishes above the dimension*,
+for Mathlib's model {lean}`EuclideanHalfSpace n` of manifolds with boundary: for a Hausdorff space
+{lean}`M` charted on {lean}`EuclideanHalfSpace n` and a compact $`A \subseteq M`,
+$`H_k(M, M \setminus A)` vanishes for $`k > n`. -/
 theorem isZero_localHomology_of_isCompact_euclideanHalfSpace {Λ : Type} [Ring Λ]
     (N : ModuleCat.{0} Λ) {n : ℕ} [NeZero n] {M : Type} [TopologicalSpace M] [T2Space M]
     [ChartedSpace (EuclideanHalfSpace n) M] {A : Set M} (hA : IsCompact A) {k : ℕ}

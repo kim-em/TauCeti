@@ -7,57 +7,65 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Cross
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.DualLine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cross products of the canonical classes with dual orientation coefficients
 
-Let `E` and `F` be finite-dimensional real normed spaces and `k` a commutative ring. The local
-homology `H_m(E, E ∖ 0; (k ⊗ o_E)^∨)`, `m = dim E`, with coefficients in the dual of the scalar
-extension of the orientation line `o_E = H_m(E, E ∖ 0; ℤ)`, has a canonical generator, the class
-`[E] = z ⊗ z^∨` of a local orientation paired with its dual (`TauCeti.dualOrientationClass`), and
-the identification `ε_E` of this local homology with `k` sends `[E]` to `1`
-(`TauCeti.dualOrientationEquivSelf`). For the obstruction spaces `E_B` of an implicit atlas these
-are the generator `[E_B]` of the cohomology of the obstruction complex and the evaluation through
-which the virtual class is read off. Comparing two finite sets of charts `B ⊆ B'` multiplies by the
-class of `E_(B' ∖ B)`. This file proves the vector-space case that this comparison uses, for the
-cross product of local homology groups at the origin with coefficients carried by the
-identification of dual orientation lines that the cross product itself induces
-(`TauCeti.dualOrientationModuleCross`): `[E] × [F] = [E × F]`, and
-`ε_(E × F)(x × y) = ε_E(x) ε_F(y)`. The compatibility for implicit atlases, through the
-identification `E_B × E_(B' ∖ B) ≃ E_(B')`, is not treated here.
+Let $`E` and $`F` be finite-dimensional real normed spaces and $`k` a commutative ring. The local
+homology $`H_m(E, E \setminus 0; (k \otimes o_E)^\vee)`, $`m = \dim E`, with coefficients in the
+dual of the scalar extension of the orientation line $`o_E = H_m(E, E \setminus 0; \mathbb{Z})`, has
+a canonical generator, the class $`[E] = z \otimes z^\vee` of a local orientation paired with its
+dual ({name}`TauCeti.dualOrientationClass`), and the identification $`\varepsilon_E` of this local
+homology with $`k` sends $`[E]` to $`1` ({name}`TauCeti.dualOrientationEquivSelf`). For the
+obstruction spaces $`E_B` of an implicit atlas these are the generator $`[E_B]` of the cohomology of
+the obstruction complex and the evaluation through which the virtual class is read off. Comparing
+two finite sets of charts $`B \subseteq B'` multiplies by the class of $`E_{B' \setminus B}`. This
+file proves the vector-space case that this comparison uses, for the cross product of local homology
+groups at the origin with coefficients carried by the identification of dual orientation lines that
+the cross product itself induces ({forward}`TauCeti.dualOrientationModuleCross`):
+$`[E] \times [F] = [E \times F]`, and
+$`\varepsilon_{E \times F}(x \times y) = \varepsilon_E(x) \varepsilon_F(y)`. The compatibility for
+implicit atlases, through the identification $`E_B \times E_{B' \setminus B} \simeq E_{B'}`, is not
+treated here.
 
 The cross product of local homology at the origin
-(`TauCeti.singularHomologyComplZeroPairCross`) is natural in the coefficients
-(`TauCeti.singularHomologyComplZeroPairCross_coefficient_naturality`), and with coefficients in `k`
-it is a bijection from the top degree of `E`
-(`TauCeti.bijective_singularHomologyComplZeroPairCross`).
+({name}`TauCeti.singularHomologyComplZeroPairCross`) is natural in the coefficients
+({name}`TauCeti.singularHomologyComplZeroPairCross_coefficient_naturality`), and with coefficients
+in $`k` it is a bijection from the top degree of $`E`
+({name}`TauCeti.bijective_singularHomologyComplZeroPairCross`).
 
-**The identification of orientation lines induced by the cross product**
-(`TauCeti.baseChangeOrientationModuleCrossEquiv`). Through the identifications
-`k ⊗ o_G ≃ H_d(G, G ∖ 0; k)`, `d = dim G`
-(`TauCeti.baseChangeOrientationModuleLocalHomologyEquiv`), the bijective cross product gives
-`(k ⊗ o_E) ⊗ (k ⊗ o_F) ≃ k ⊗ o_(E × F)`, and its dual inverse is the coefficient map
-`(k ⊗ o_E)^∨ ⊗ (k ⊗ o_F)^∨ ⟶ (k ⊗ o_(E × F))^∨` (`TauCeti.dualOrientationModuleCross`). The
-identification is defined through the cross product; its comparison with the ordered product of
-orientations (`TauCeti.LocalOrientation.tensorIso`, for integral orientation lines) is not made
-here.
+*The identification of orientation lines induced by the cross product*
+({forward}`TauCeti.baseChangeOrientationModuleCrossEquiv`). Through the identifications
+$`k \otimes o_G \simeq H_d(G, G \setminus 0; k)`, $`d = \dim G`
+({name}`TauCeti.baseChangeOrientationModuleLocalHomologyEquiv`), the bijective cross product gives
+$`(k \otimes o_E) \otimes (k \otimes o_F) \simeq k \otimes o_{E \times F}`, and its dual inverse is
+the coefficient map
+$`(k \otimes o_E)^\vee \otimes (k \otimes o_F)^\vee \longrightarrow (k \otimes o_{E \times F})^\vee`
+({forward}`TauCeti.dualOrientationModuleCross`). The identification is defined through the cross
+product; its comparison with the ordered product of orientations
+({name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Tensor")}`TauCeti.LocalOrientation.tensorIso`,
+for integral orientation lines) is not made here.
 
-**The product of the canonical classes.** The cross product `[E] × [F]`, with coefficients carried
-by `TauCeti.dualOrientationModuleCross`, is `[E × F]`
-(`TauCeti.singularHomologyCoefficientMap_singularHomologyComplZeroPairCross_dualOrientationClass`).
-Writing `[E]` and `[F]` as images of classes `z_E`, `z_F` with coefficients in `k`
-(`TauCeti.singularHomologyCoefficientMap_toSpanSingleton_eq_dualOrientationClass`), the cross
-product of the classes is the image of `z_E × z_F`, and the value of the carried functional at the
-element corresponding to `z_E × z_F` is `1 * 1`; no sign enters. Consequently
-`ε_(E × F)(x × y) = ε_E(x) ε_F(y)` for all classes `x` and `y`
-(`dualOrientationEquivSelf_singularHomologyCoefficientMap_singularHomologyComplZeroPairCross`).
+*The product of the canonical classes.* The cross product $`[E] \times [F]`, with coefficients
+carried by {forward}`TauCeti.dualOrientationModuleCross`, is $`[E \times F]`
+({forward}`TauCeti.singularHomologyCoefficientMap_singularHomologyComplZeroPairCross_dualOrientationClass`).
+Writing $`[E]` and $`[F]` as images of classes $`z_E`, $`z_F` with coefficients in $`k`
+({name}`TauCeti.singularHomologyCoefficientMap_toSpanSingleton_eq_dualOrientationClass`), the cross
+product of the classes is the image of $`z_E \times z_F`, and the value of the carried functional at
+the element corresponding to $`z_E \times z_F` is $`1 \cdot 1`; no sign enters. Consequently
+$`\varepsilon_{E \times F}(x \times y) = \varepsilon_E(x) \varepsilon_F(y)` for all classes $`x` and
+$`y`
+({forward (full := TauCeti.dualOrientationEquivSelf_singularHomologyCoefficientMap_singularHomologyComplZeroPairCross)}`dualOrientationEquivSelf_singularHomologyCoefficientMap_singularHomologyComplZeroPairCross`).
 
 ## References
 
 * J. Pardon, *An algebraic approach to virtual fundamental cycles on moduli spaces of
   pseudo-holomorphic curves*, Geom. Topol. 20 (2016), 779–1034, Section 4.1 (orientation lines)
   and Section 4.2 (the obstruction complex, its generator and the comparison of finite subatlases).
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.B (the relative Künneth formula).
 -/
 
@@ -75,14 +83,15 @@ namespace TauCeti
 variable (k : Type w) [CommRing k] (E F : Type w) [NormedAddCommGroup E] [NormedAddCommGroup F]
   [NormedSpace ℝ E] [NormedSpace ℝ F] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
 
-/-- **The identification of orientation lines induced by the cross product**,
-`(k ⊗ o_E) ⊗ (k ⊗ o_F) ≃ k ⊗ o_(E × F)`: through the identifications of `k ⊗ o_G` with the top
-local homology `H_(dim G)(G, G ∖ 0; k)` (`TauCeti.baseChangeOrientationModuleLocalHomologyEquiv`),
-it is the cross product of local homology at the origin
-(`TauCeti.singularHomologyComplZeroPairCross`), a bijection
-(`TauCeti.bijective_singularHomologyComplZeroPairCross`), followed by the multiplication `k ⊗ k ≅ k`
-of the coefficients
-(`baseChangeOrientationModuleLocalHomologyEquiv_baseChangeOrientationModuleCrossEquiv_tmul`). -/
+/-- *The identification of orientation lines induced by the cross product*,
+$`(k \otimes o_E) \otimes (k \otimes o_F) \simeq k \otimes o_{E \times F}`: through the
+identifications of $`k \otimes o_G` with the top local homology $`H_{\dim G}(G, G \setminus 0; k)`
+({name}`TauCeti.baseChangeOrientationModuleLocalHomologyEquiv`), it is the cross product of local
+homology at the origin ({name}`TauCeti.singularHomologyComplZeroPairCross`), a bijection
+({name}`TauCeti.bijective_singularHomologyComplZeroPairCross`), followed by the multiplication
+$`k \otimes k \cong k` of the coefficients
+({forward}`baseChangeOrientationModuleLocalHomologyEquiv_baseChangeOrientationModuleCrossEquiv_tmul`).
+-/
 def baseChangeOrientationModuleCrossEquiv :
     (k ⊗[ℤ] orientationModule E) ⊗[k] (k ⊗[ℤ] orientationModule F) ≃ₗ[k]
       k ⊗[ℤ] orientationModule (E × F) :=
@@ -115,21 +124,22 @@ theorem baseChangeOrientationModuleLocalHomologyEquiv_baseChangeOrientationModul
     TopPair.singularHomologyCoefficientMap_def, Iso.toLinearEquiv_apply, Functor.mapIso_hom,
     Iso.app_hom, HomologicalComplex.homologyFunctor_map, LinearEquiv.ofBijective_apply]
 
-/-- **The identification of dual orientation lines induced by the cross product**,
-`(k ⊗ o_E)^∨ ⊗ (k ⊗ o_F)^∨ ⟶ (k ⊗ o_(E × F))^∨`, the dual of the inverse of
-`TauCeti.baseChangeOrientationModuleCrossEquiv`: it sends `f ⊗ g` to the functional with value
-`f x * g y` at the element corresponding to `x ⊗ y`
-(`TauCeti.dualOrientationModuleCross_apply_baseChangeOrientationModuleCrossEquiv`). It is the
-coefficient map through which the cross product of classes with coefficients in the dual
-orientation lines of `E` and `F` becomes a class with coefficients in the dual orientation line of
-`E × F`. -/
+/-- *The identification of dual orientation lines induced by the cross product*,
+$`(k \otimes o_E)^\vee \otimes (k \otimes o_F)^\vee \longrightarrow (k \otimes o_{E \times F})^\vee`,
+the dual of the inverse of {name}`TauCeti.baseChangeOrientationModuleCrossEquiv`: it sends
+$`f \otimes g` to the functional with value $`f(x) \cdot g(y)` at the element corresponding to
+$`x \otimes y`
+({forward}`TauCeti.dualOrientationModuleCross_apply_baseChangeOrientationModuleCrossEquiv`). It is
+the coefficient map through which the cross product of classes with coefficients in the dual
+orientation lines of {lean}`E` and {lean}`F` becomes a class with coefficients in the dual
+orientation line of $`E \times F`. -/
 def dualOrientationModuleCross :
     dualOrientationModule k E ⊗ dualOrientationModule k F ⟶ dualOrientationModule k (E × F) :=
   ModuleCat.ofHom ((baseChangeOrientationModuleCrossEquiv k E F).symm.dualMap ∘ₗ
     TensorProduct.dualDistrib k _ _)
 
-/-- The identification of dual orientation lines induced by the cross product sends `f ⊗ g` to the
-functional with value `f x * g y` at the element corresponding to `x ⊗ y`. -/
+/-- The identification of dual orientation lines induced by the cross product sends $`f \otimes g`
+to the functional with value {lean}`f x * g y` at the element corresponding to $`x \otimes y`. -/
 @[simp]
 theorem dualOrientationModuleCross_apply_baseChangeOrientationModuleCrossEquiv
     (f : Dual k (k ⊗[ℤ] orientationModule E)) (g : Dual k (k ⊗[ℤ] orientationModule F))
@@ -141,11 +151,11 @@ theorem dualOrientationModuleCross_apply_baseChangeOrientationModuleCrossEquiv
     LinearEquiv.symm_apply_apply]
   exact TensorProduct.dualDistrib_apply f g x y
 
-/-- **The cross product of the canonical classes is the canonical class of the product.** The
-cross product `[E] × [F]` of the canonical classes of local homology with coefficients in the dual
-orientation lines (`TauCeti.dualOrientationClass`), with coefficients carried to
-`(k ⊗ o_(E × F))^∨` by the identification induced by the cross product
-(`TauCeti.dualOrientationModuleCross`), is the canonical class `[E × F]`. -/
+/-- *The cross product of the canonical classes is the canonical class of the product.* The cross
+product $`[E] \times [F]` of the canonical classes of local homology with coefficients in the dual
+orientation lines ({name}`TauCeti.dualOrientationClass`), with coefficients carried to
+$`(k \otimes o_{E \times F})^\vee` by the identification induced by the cross product
+({name}`TauCeti.dualOrientationModuleCross`), is the canonical class $`[E \times F]`. -/
 theorem singularHomologyCoefficientMap_singularHomologyComplZeroPairCross_dualOrientationClass :
     ConcreteCategory.hom
       ((TopPair.ofSubset ({0}ᶜ : Set (TopCat.of (E × F)))).singularHomologyCoefficientMap
@@ -205,11 +215,12 @@ theorem singularHomologyCoefficientMap_singularHomologyComplZeroPairCross_dualOr
     dualOrientationModuleCross_apply_baseChangeOrientationModuleCrossEquiv]
   simp
 
-/-- **The identification with `k` is multiplicative for the cross product.** For classes `x` and
-`y` of local homology with coefficients in the dual orientation lines of `E` and `F`, the class
-`x × y`, with coefficients carried to `(k ⊗ o_(E × F))^∨` (`TauCeti.dualOrientationModuleCross`),
-corresponds to the product of the elements of `k` corresponding to `x` and `y`
-(`TauCeti.dualOrientationEquivSelf`). -/
+/-- *The identification with {lean}`k` is multiplicative for the cross product.* For classes
+{lean}`x` and {lean}`y` of local homology with coefficients in the dual orientation lines of
+{lean}`E` and {lean}`F`, the class $`x \times y`, with coefficients carried to
+$`(k \otimes o_{E \times F})^\vee` ({name}`TauCeti.dualOrientationModuleCross`), corresponds to the
+product of the elements of {lean}`k` corresponding to {lean}`x` and {lean}`y`
+({name}`TauCeti.dualOrientationEquivSelf`). -/
 theorem dualOrientationEquivSelf_singularHomologyCoefficientMap_singularHomologyComplZeroPairCross
     (x : (TopPair.ofSubset ({0}ᶜ : Set (TopCat.of E))).singularHomology (C := ModuleCat.{w} k)
       (dualOrientationModule k E) (finrank ℝ E))

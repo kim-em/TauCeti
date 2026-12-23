@@ -11,115 +11,126 @@ public import TauCeti.Algebra.Homology.SpectralObject.Finrank
 public import TauCeti.AlgebraicTopology.Singular.Fibration.BaseRow
 public import TauCeti.AlgebraicTopology.Singular.FilteredSpace.PermanentCycle
 public import TauCeti.AlgebraicTopology.Singular.Kunneth.Relative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Serre spectral sequence of a product
 
-Let `B` and `F` be topological spaces, `C ⊆ B` a relative CW complex with skeleta
-`Xᵏ = skeletonLT C (k + 1)`, and `K` a field. The first projection `p : B × F ⟶ B`
-(`CartesianMonoidalCategory.fst B F`) is the trivial fibration with fibre `F`. Its Serre spectral
-sequence `TauCeti.TopCat.serreSpectralSequence C p K` is computed from that of the identity of `B`,
-the spectral sequence of the skeletal filtration of `C`, by tensoring with the homology of `F`.
+Let $`B` and $`F` be topological spaces, $`C \subseteq B` a relative CW complex with skeleta
+$`X^k = \operatorname{skeletonLT}(C, k + 1)`, and $`K` a field. The first projection
+$`p : B \times F \longrightarrow B` ({name}`CategoryTheory.CartesianMonoidalCategory.fst` applied to
+$`B` and $`F`) is the trivial fibration with fibre $`F`. Its Serre spectral sequence
+{name}`TauCeti.TopCat.serreSpectralSequence` of $`C`, $`p` and $`K` is computed from that of the
+identity of $`B`, the spectral sequence of the skeletal filtration of $`C`, by tensoring with the
+homology of $`F`.
 
-* **The cross product on the first page.** The preimages of the skeleta are `p⁻¹(Xᵏ) = Xᵏ × F`,
-  and the relative cross product
-  `H_k(Xᵏ, Xᵏ⁻¹; K) ⊗ H_q(F; K) ⟶ H_{k+q}(p⁻¹(Xᵏ), p⁻¹(Xᵏ⁻¹); K)`
-  (`TauCeti.TopCat.singularHomologyCrossPreimageSkeletonPair`) is an isomorphism
-  (`TauCeti.TopCat.isIso_singularHomologyCrossPreimageSkeletonPair`). By the relative Künneth
-  theorem over a field (`TopCat.isIso_singularHomologyKunnethRel`) the relative Künneth map
-  `⨁_{a + b = k + q} H_a(Xᵏ, Xᵏ⁻¹; K) ⊗ H_b(F; K) ⟶ H_{k+q}(Xᵏ × F, Xᵏ⁻¹ × F; K ⊗ K)` is an
-  isomorphism, and only the summand `a = k` survives, since `H_a(Xᵏ, Xᵏ⁻¹; K) = 0` for `a ≠ k`
-  (`TauCeti.isZero_singularHomology_skeletonPair_of_ne`,
-  `TopCat.isIso_singularHomologyCrossRel_of_isZero`). The cross product on the skeleta is the
-  relative cross product of nested subspaces `TopCat.singularHomologyCrossRelOfInclusion`.
-* **The first page.** In the classical indexing, `E¹_{k,q}(p) ≅ E¹_{k,0}(𝟙 B) ⊗ H_q(F; K)`, where
-  `E¹_{k,0}(𝟙 B) = H_k(Xᵏ, Xᵏ⁻¹; K)` is the `k`-th cellular chain group of `C`
-  (`TauCeti.TopCat.serreSpectralSequenceFstFirstPageXIsoTensor`); its inverse is induced by the
-  cross product (`TauCeti.TopCat.serreSpectralSequenceFstFirstPageXIsoTensor_inv`).
-* **The first differential.** The first differential of the spectral sequence of a filtered space
-  is the connecting map of the triple of three consecutive stages
-  (`TauCeti.filteredSpaceSpectralSequence_first_page_d_eq`), which factors through the connecting
-  map of a pair. The connecting map of the pair `(Xᵏ, Xᵏ⁻¹) × F` sends `a × b` to `∂a × b`, without
-  a sign since the pair is the first factor
-  (`TopCat.singularHomologyCrossRel_comp_singularHomologyδ`).
-  So under the identifications of the first pages, `d¹(p) = d¹(𝟙 B) ⊗ H_q(F; K)`
-  (`TauCeti.TopCat.d_comp_serreSpectralSequenceFstFirstPageXIsoTensor_hom`).
-* **The second page.** Tensoring with the vector space `H_q(F; K)` is exact, so it commutes with the
-  homology of the first page (`TauCeti.ModuleCat.preservesHomology_tensorRight`). For a CW
-  complex `B` this gives
-  `E²_{k,q}(p) ≅ E²_{k,0}(𝟙 B) ⊗ H_q(F; K) ≅ H_k(B; K) ⊗ H_q(F; K)`
-  (`TauCeti.TopCat.serreSpectralSequenceFstSecondPageXIsoTensor`), the row `q = 0` of the spectral
-  sequence of the skeletal filtration being the homology of `B`
-  (`TauCeti.TopCat.serreSpectralSequenceIdSecondPageXIsoSingularHomology`).
+* *The cross product on the first page.* The preimages of the skeleta are
+  $`p^{-1}(X^k) = X^k \times F`, and the relative cross product
+  $`H_k(X^k, X^{k-1}; K) \otimes H_q(F; K) \longrightarrow H_{k+q}(p^{-1}(X^k), p^{-1}(X^{k-1}); K)`
+  ({forward}`TauCeti.TopCat.singularHomologyCrossPreimageSkeletonPair`) is an isomorphism
+  ({forward}`TauCeti.TopCat.isIso_singularHomologyCrossPreimageSkeletonPair`). By the relative
+  Künneth theorem over a field ({name}`TopCat.isIso_singularHomologyKunnethRel`) the relative
+  Künneth map
+  $`\bigoplus_{a + b = k + q} H_a(X^k, X^{k-1}; K) \otimes H_b(F; K) \longrightarrow H_{k+q}(X^k \times F, X^{k-1} \times F; K \otimes K)`
+  is an isomorphism, and only the summand $`a = k` survives, since $`H_a(X^k, X^{k-1}; K) = 0` for
+  $`a \ne k` ({name}`TauCeti.isZero_singularHomology_skeletonPair_of_ne`,
+  {name}`TopCat.isIso_singularHomologyCrossRel_of_isZero`). The cross product on the skeleta is the
+  relative cross product of nested subspaces {name}`TopCat.singularHomologyCrossRelOfInclusion`.
+* *The first page.* In the classical indexing,
+  $`E^1_{k,q}(p) \cong E^1_{k,0}(\mathbb{1}_B) \otimes H_q(F; K)`, where
+  $`E^1_{k,0}(\mathbb{1}_B) = H_k(X^k, X^{k-1}; K)` is the $`k`-th cellular chain group of $`C`
+  ({forward}`TauCeti.TopCat.serreSpectralSequenceFstFirstPageXIsoTensor`); its inverse is induced by
+  the cross product ({forward}`TauCeti.TopCat.serreSpectralSequenceFstFirstPageXIsoTensor_inv`).
+* *The first differential.* The first differential of the spectral sequence of a filtered space is
+  the connecting map of the triple of three consecutive stages
+  ({name}`TauCeti.filteredSpaceSpectralSequence_first_page_d_eq`), which factors through the
+  connecting map of a pair. The connecting map of the pair $`(X^k, X^{k-1}) \times F` sends
+  $`a \times b` to $`\partial a \times b`, without a sign since the pair is the first factor
+  ({name}`TopCat.singularHomologyCrossRel_comp_singularHomologyδ`). So under the identifications of
+  the first pages, $`d^1(p) = d^1(\mathbb{1}_B) \otimes H_q(F; K)`
+  ({forward}`TauCeti.TopCat.d_comp_serreSpectralSequenceFstFirstPageXIsoTensor_hom`).
+* *The second page.* Tensoring with the vector space $`H_q(F; K)` is exact, so it commutes with the
+  homology of the first page ({name}`TauCeti.ModuleCat.preservesHomology_tensorRight`). For a CW
+  complex $`B` this gives
+  $`E^2_{k,q}(p) \cong E^2_{k,0}(\mathbb{1}_B) \otimes H_q(F; K) \cong H_k(B; K) \otimes H_q(F; K)`
+  ({forward}`TauCeti.TopCat.serreSpectralSequenceFstSecondPageXIsoTensor`), the row $`q = 0` of the
+  spectral sequence of the skeletal filtration being the homology of $`B`
+  ({name}`TauCeti.TopCat.serreSpectralSequenceIdSecondPageXIsoSingularHomology`).
 
-* **The collapse.** Every differential from the second page on vanishes
-  (`TauCeti.TopCat.serreSpectralSequence_fst_page_d_eq_zero`). A cycle of the first differential
-  at `(k, q)` is a sum of cross products `aᵢ × bᵢ` of cellular cycles `aᵢ` of `C` with classes
-  `bᵢ` of `F`. A cellular cycle comes from `H_k(Xᵏ, X⁻¹; K)`, so the cycle comes from
-  `H_{k+q}(p⁻¹(Xᵏ), p⁻¹(X⁻¹); K)`, and such classes have vanishing higher differentials
-  (`TauCeti.filteredSpaceSpectralSequence_page_d_eq_zero_of_forall_comp_eq_zero`). So the spectral
-  sequence degenerates at the second page
-  (`TauCeti.TopCat.serreSpectralSequence_fst_degeneratesAt`).
-* **The abutment.** For a CW complex `B` the spectral sequence converges strongly to the homology
-  of `B × F`, filtered by the images `F_j Hₙ` of the homology of the preimages `Xʲ × F` of the
-  skeleta. By the degeneration, the graded piece `F_k H_{k+q} / F_{k-1} H_{k+q}` is the second
-  page `H_k(B; K) ⊗ H_q(F; K)`
-  (`TauCeti.TopCat.cokernelSerreSpectralObjectFstAbutmentFiltrationMapIso`). The filtration of
-  `Hₙ(B × F; K)` starts at `0` and ends at the `n`-skeleton, so adding up the graded pieces gives
-  the Künneth formula for ranks, `rank Hₙ(B × F; K) = ∑_{a + b = n} rank H_a(B; K) · rank H_b(F; K)`
-  (`TauCeti.TopCat.rank_singularHomology_tensor_of_cwComplex`). For any two spaces the same count
-  follows from the Künneth theorem (`TopCat.rank_singularHomology_tensor`).
+* *The collapse.* Every differential from the second page on vanishes
+  ({forward}`TauCeti.TopCat.serreSpectralSequence_fst_page_d_eq_zero`). A cycle of the first
+  differential at $`(k, q)` is a sum of cross products $`a_i \times b_i` of cellular cycles $`a_i`
+  of $`C` with classes $`b_i` of $`F`. A cellular cycle comes from $`H_k(X^k, X^{-1}; K)`, so the
+  cycle comes from $`H_{k+q}(p^{-1}(X^k), p^{-1}(X^{-1}); K)`, and such classes have vanishing
+  higher differentials
+  ({name}`TauCeti.filteredSpaceSpectralSequence_page_d_eq_zero_of_forall_comp_eq_zero`). So the
+  spectral sequence degenerates at the second page
+  ({forward}`TauCeti.TopCat.serreSpectralSequence_fst_degeneratesAt`).
+* *The abutment.* For a CW complex $`B` the spectral sequence converges strongly to the homology of
+  $`B \times F`, filtered by the images $`F_j H_n` of the homology of the preimages $`X^j \times F`
+  of the skeleta. By the degeneration, the graded piece $`F_k H_{k+q} / F_{k-1} H_{k+q}` is the
+  second page $`H_k(B; K) \otimes H_q(F; K)`
+  ({forward}`TauCeti.TopCat.cokernelSerreSpectralObjectFstAbutmentFiltrationMapIso`). The filtration
+  of $`H_n(B \times F; K)` starts at $`0` and ends at the $`n`-skeleton, so adding up the graded
+  pieces gives the Künneth formula for ranks,
+  $`\operatorname{rank} H_n(B \times F; K) = \sum_{a + b = n} \operatorname{rank} H_a(B; K) \cdot \operatorname{rank} H_b(F; K)`
+  ({forward}`TauCeti.TopCat.rank_singularHomology_tensor_of_cwComplex`). For any two spaces the same
+  count follows from the Künneth theorem ({name}`TopCat.rank_singularHomology_tensor`).
 
-The cross product takes values in homology with coefficients in `K ⊗ K`. The two spectral sequences
-of `p` with coefficients in `K ⊗ K` and in `K` are identified by the isomorphism of spectral
-sequences induced by the unitor `K ⊗ K ≅ K`
-(`TauCeti.filteredSpaceSpectralSequenceCoefficientIso`), which commutes with the differentials.
+The cross product takes values in homology with coefficients in $`K \otimes K`. The two spectral
+sequences of $`p` with coefficients in $`K \otimes K` and in $`K` are identified by the isomorphism
+of spectral sequences induced by the unitor $`K \otimes K \cong K`
+({name}`TauCeti.filteredSpaceSpectralSequenceCoefficientIso`), which commutes with the
+differentials.
 
-The spectral sequences are indexed as in `TauCeti.filteredSpaceSpectralSequence`: the first page
-is the page numbered `2`, the second page is the page numbered `3`, and the classical position
-`(k, q)` is `(a, b) = (1 - q - 2k, k - 1)`.
+The spectral sequences are indexed as in {name}`TauCeti.filteredSpaceSpectralSequence`: the first
+page is the page numbered $`2`, the second page is the page numbered $`3`, and the classical
+position $`(k, q)` is $`(a, b) = (1 - q - 2k, k - 1)`.
 
 ## Main definitions
 
-* `TauCeti.TopCat.singularHomologyCrossPreimageSkeletonPair`: the relative cross product
-  `H_k(Xᵏ, Xᵏ⁻¹; K) ⊗ H_q(F; K) ⟶ H_{k+q}(p⁻¹(Xᵏ), p⁻¹(Xᵏ⁻¹); K)`.
-* `TauCeti.TopCat.serreSpectralSequenceFstFirstPageXIsoTensor`:
-  `E¹_{k,q}(p) ≅ E¹_{k,0}(𝟙 B) ⊗ H_q(F; K)`.
-* `TauCeti.TopCat.serreSpectralSequenceFstSecondPageXIsoTensor`:
-  `E²_{k,q}(p) ≅ H_k(B; K) ⊗ H_q(F; K)` for a CW complex `B`.
-* `TauCeti.TopCat.cokernelSerreSpectralObjectFstAbutmentFiltrationMapIso`: the graded piece
-  `F_k H_{k+q} / F_{k-1} H_{k+q}` of the homology of `B × F` is `H_k(B; K) ⊗ H_q(F; K)`.
+* {forward}`TauCeti.TopCat.singularHomologyCrossPreimageSkeletonPair`: the relative cross product
+  $`H_k(X^k, X^{k-1}; K) \otimes H_q(F; K) \longrightarrow H_{k+q}(p^{-1}(X^k), p^{-1}(X^{k-1}); K)`.
+* {forward}`TauCeti.TopCat.serreSpectralSequenceFstFirstPageXIsoTensor`:
+  $`E^1_{k,q}(p) \cong E^1_{k,0}(\mathbb{1}_B) \otimes H_q(F; K)`.
+* {forward}`TauCeti.TopCat.serreSpectralSequenceFstSecondPageXIsoTensor`:
+  $`E^2_{k,q}(p) \cong H_k(B; K) \otimes H_q(F; K)` for a CW complex $`B`.
+* {forward}`TauCeti.TopCat.cokernelSerreSpectralObjectFstAbutmentFiltrationMapIso`: the graded piece
+  $`F_k H_{k+q} / F_{k-1} H_{k+q}` of the homology of $`B \times F` is
+  $`H_k(B; K) \otimes H_q(F; K)`.
 
 ## Main results
 
-* `TauCeti.TopCat.isIso_singularHomologyCrossPreimageSkeletonPair`: the cross product on the first
-  page is an isomorphism.
-* `TauCeti.TopCat.whiskerRight_singularHomologyπ_comp_singularHomologyCrossPreimageSkeletonPair`:
+* {forward}`TauCeti.TopCat.isIso_singularHomologyCrossPreimageSkeletonPair`: the cross product on
+  the first page is an isomorphism.
+* {forward}`TauCeti.TopCat.whiskerRight_singularHomologyπ_comp_singularHomologyCrossPreimageSkeletonPair`:
   on the image of an absolute class, the cross product on the first page is the absolute cross
   product.
-* `TauCeti.TopCat.d_comp_serreSpectralSequenceFstFirstPageXIsoTensor_hom`: the first differential
-  of the spectral sequence of `p` is that of the skeletal filtration of `B` tensored with
-  `H_q(F; K)`.
-* `TauCeti.TopCat.homologyπ_comp_serreSpectralSequenceFstSecondPageXIsoTensor_hom`: the second
-  page identification sends the class of a cycle to the class of the corresponding cycle of the
-  skeletal filtration of `B`, tensored with `H_q(F; K)`.
-* `TauCeti.TopCat.serreSpectralSequence_fst_page_d_eq_zero`,
-  `TauCeti.TopCat.serreSpectralSequence_fst_degeneratesAt`: the Serre spectral sequence of a
-  product collapses from the second page on.
-* `TauCeti.TopCat.rank_singularHomology_tensor_of_cwComplex`: the Künneth formula for ranks, read
-  off the abutment.
+* {forward}`TauCeti.TopCat.d_comp_serreSpectralSequenceFstFirstPageXIsoTensor_hom`: the first
+  differential of the spectral sequence of $`p` is that of the skeletal filtration of $`B` tensored
+  with $`H_q(F; K)`.
+* {forward}`TauCeti.TopCat.homologyπ_comp_serreSpectralSequenceFstSecondPageXIsoTensor_hom`: the
+  second page identification sends the class of a cycle to the class of the corresponding cycle of
+  the skeletal filtration of $`B`, tensored with $`H_q(F; K)`.
+* {forward}`TauCeti.TopCat.serreSpectralSequence_fst_page_d_eq_zero`,
+  {forward}`TauCeti.TopCat.serreSpectralSequence_fst_degeneratesAt`: the Serre spectral sequence of
+  a product collapses from the second page on.
+* {forward}`TauCeti.TopCat.rank_singularHomology_tensor_of_cwComplex`: the Künneth formula for
+  ranks, read off the abutment.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   425–505, Chapter II.
 * A. Hatcher,
-  [*Spectral Sequences in Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf),
+  [_Spectral Sequences in Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf),
   Chapter 1, Section 1.1 (the homology spectral sequence, and the product of a CW complex with a
   space).
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.B, the relative cross product and the relative Künneth formula.
-* E. H. Spanier, *Algebraic Topology*, Chapter 5, Section 3.
+* E. H. Spanier, _Algebraic Topology_, Chapter 5, Section 3.
 -/
 
 public section
@@ -137,15 +148,15 @@ namespace TopCat
 
 /-! ### The relative cross product for nested subspaces over a field
 
-Facts about the relative cross product `TopCat.singularHomologyCrossRelOfInclusion` of nested
-subspaces with coefficients in a field `K`. -/
+Facts about the relative cross product {name}`TopCat.singularHomologyCrossRelOfInclusion` of nested
+subspaces with coefficients in a field $`K`. -/
 
 section Cross
 
 variable {Y F : _root_.TopCat.{u}} {s t : Set Y} {s' t' : Set ↑(Y ⊗ F)} (K : Type u) [Field K]
 
-/-- Over a field, the relative cross product of `(t, s)` with `F` in degree `k` is an isomorphism
-when `(t, s)` has no relative homology outside degree `k`. -/
+/-- Over a field, the relative cross product of $`(t, s)` with {lean}`F` in degree {lean}`k` is an
+isomorphism when $`(t, s)` has no relative homology outside degree {lean}`k`. -/
 private lemma isIso_crossRelOfInclusion (hst : s ⊆ t) (hst' : s' ⊆ t')
     (hs : ∀ x, x ∈ s' ↔ fst Y F x ∈ s) (ht : ∀ x, x ∈ t' ↔ fst Y F x ∈ t) (k q n : ℕ)
     (h : k + q = n)
@@ -158,7 +169,8 @@ private lemma isIso_crossRelOfInclusion (hst : s ⊆ t) (hst' : s' ⊆ t')
   rw [_root_.TopCat.singularHomologyCrossRelOfInclusion_def]
   infer_instance
 
-/-- The map induced on relative homology by the unitor `K ⊗ K ≅ K` of the coefficients. -/
+/-- The map induced on relative homology by the unitor $`K \otimes K \cong K` of the coefficients.
+-/
 private abbrev unitorHomologyMap (P : TopPair.{u}) (n : ℕ) :
     P.singularHomology (ModuleCat.of K K ⊗ ModuleCat.of K K) n ⟶
       P.singularHomology (ModuleCat.of K K) n :=
@@ -192,21 +204,22 @@ section Coefficients
 
 variable (K : Type u) [Field K] {Y : _root_.TopCat.{u}} {X : ℤ → Set Y} (hX : Monotone X)
 
-/-- The isomorphism of spectral sequences of a filtered space induced by the unitor `K ⊗ K ≅ K` of
-the coefficients, with its source written with coefficients in `K ⊗ K`. -/
+/-- The isomorphism of spectral sequences of a filtered space induced by the unitor
+$`K \otimes K \cong K` of the coefficients, with its source written with coefficients in
+$`K \otimes K`. -/
 private abbrev unitorSpectralSequenceIso :
     filteredSpaceSpectralSequence (ModuleCat.of K K ⊗ ModuleCat.of K K) hX ≅
       filteredSpaceSpectralSequence (ModuleCat.of K K) hX :=
   filteredSpaceSpectralSequenceCoefficientIso hX (λ_ (ModuleCat.of K K))
 
-/-- The component on the first page of `unitorSpectralSequenceIso`. -/
+/-- The component on the first page of {name}`unitorSpectralSequenceIso`. -/
 private def unitorPageTwoXIso (pq : ℤ × ℤ) :
     ((filteredSpaceSpectralSequence (ModuleCat.of K K ⊗ ModuleCat.of K K) hX).page 2).X pq ≅
       ((filteredSpaceSpectralSequence (ModuleCat.of K K) hX).page 2).X pq :=
   (HomologicalComplex.eval _ _ pq).mapIso
     ((SpectralSequence.pageFunctor _ _ _ 2).mapIso (unitorSpectralSequenceIso K hX))
 
-/-- `unitorPageTwoXIso` is the component of the morphism of spectral sequences induced by the
+/-- {name}`unitorPageTwoXIso` is the component of the morphism of spectral sequences induced by the
 unitor. -/
 private lemma unitorPageTwoXIso_hom (pq : ℤ × ℤ) :
     (unitorPageTwoXIso K hX pq).hom =
@@ -214,7 +227,7 @@ private lemma unitorPageTwoXIso_hom (pq : ℤ × ℤ) :
         pq := by
   simp [unitorPageTwoXIso]
 
-/-- The inverse of `unitorPageTwoXIso` is the component of the morphism of spectral sequences
+/-- The inverse of {name}`unitorPageTwoXIso` is the component of the morphism of spectral sequences
 induced by the inverse unitor. -/
 private lemma unitorPageTwoXIso_inv (pq : ℤ × ℤ) :
     (unitorPageTwoXIso K hX pq).inv = ((unitorSpectralSequenceIso K hX).inv.hom 2).f pq := by
@@ -229,13 +242,14 @@ section SpectralSequence
 variable {B : _root_.TopCat.{u}} [T2Space B] {C D : Set B} [RelCWComplex C D]
   (F : _root_.TopCat.{u}) (K : Type u) [Field K]
 
-/-- A point of `B × F` lies over the `b`-skeleton exactly when its first coordinate does. -/
+/-- A point of $`B \times F` lies over the {lean}`b`-skeleton exactly when its first coordinate
+does. -/
 private lemma mem_preimageSkeleton_fst_iff (b : ℤ) (x : ↑(B ⊗ F)) :
     x ∈ preimageSkeleton C (fst B F) b ↔ fst B F x ∈ preimageSkeleton C (𝟙 B) b :=
   (mem_preimageSkeleton_iff _ _ _).trans (mem_preimageSkeleton_iff (C := C) (𝟙 B) b _).symm
 
-/-- The relative homology `Hₙ(Xᵇ, Xᵇ⁻¹; K)` of consecutive stages of the skeletal filtration of the
-base vanishes for `n ≠ b`. -/
+/-- The relative homology $`H_n(X^b, X^{b-1}; K)` of consecutive stages of the skeletal filtration
+of the base vanishes for $`n \ne b`. -/
 private lemma isZero_singularHomology_preimageSkeleton_id (a b : ℤ) (hab : b = a + 1) (n : ℕ)
     (hn : (n : ℤ) ≠ b) :
     IsZero ((TopPair.ofInclusion (monotone_preimageSkeleton (C := C) (𝟙 B)
@@ -246,13 +260,16 @@ private lemma isZero_singularHomology_preimageSkeleton_id (a b : ℤ) (hab : b =
       (by dsimp; lia)).symm
 
 variable (C) in
-/-- **The cross product on the first page of the Serre spectral sequence of a product.** For the
-first projection `p : B × F ⟶ B` and a relative CW complex `C ⊆ B` with skeleta `Xᵏ`, the relative
-cross product `H_k(Xᵏ, Xᵏ⁻¹; K) ⊗ H_q(F; K) ⟶ Hₙ(p⁻¹(Xᵏ), p⁻¹(Xᵏ⁻¹); K)`, for `k + q = n`: the
-relative cross product `TopCat.singularHomologyCrossRel` of the pair `(Xᵏ, Xᵏ⁻¹)` with `F`, read on
-`p⁻¹(Xᵏ) = Xᵏ × F`, followed by the unitor `K ⊗ K ≅ K` of the coefficients. Its source is the
-first page of the Serre spectral sequence of the identity of `B` at the classical position `(k, 0)`,
-tensored with `H_q(F; K)`, and its target that of `p` at `(k, q)`. -/
+/-- *The cross product on the first page of the Serre spectral sequence of a product.* For the first
+projection $`p : B \times F \longrightarrow B` and a relative CW complex $`C \subseteq B` with
+skeleta $`X^k`, the relative cross product
+$`H_k(X^k, X^{k-1}; K) \otimes H_q(F; K) \longrightarrow H_n(p^{-1}(X^k), p^{-1}(X^{k-1}); K)`, for
+$`k + q = n`: the relative cross product {name}`TopCat.singularHomologyCrossRel` of the pair
+$`(X^k, X^{k-1})` with {lean}`F`, read on $`p^{-1}(X^k) = X^k \times F`, followed by the unitor
+$`K \otimes K \cong K` of the coefficients. Its source is the first page of the Serre spectral
+sequence of the identity of {lean}`B` at the classical position $`(k, 0)`, tensored with
+$`H_q(F; K)`, and its target that of $`p` at $`(k, q)`.
+-/
 def singularHomologyCrossPreimageSkeletonPair (k q n : ℕ) (h : k + q = n) :
     (preimageSkeletonPair (𝟙 B) C k).singularHomology (ModuleCat.of K K) k ⊗
         ((singularHomologyFunctor _ q).obj (ModuleCat.of K K)).obj F ⟶
@@ -263,10 +280,11 @@ def singularHomologyCrossPreimageSkeletonPair (k q n : ℕ) (h : k + q = n) :
       (fun _ ↦ Iff.rfl) k q n h ≫
     unitorHomologyMap K (preimageSkeletonPair (fst B F) C k) n
 
-/-- **The cross product on the first page is an isomorphism.** Over a field, the relative cross
-product `H_k(Xᵏ, Xᵏ⁻¹; K) ⊗ H_q(F; K) ⟶ H_{k+q}(p⁻¹(Xᵏ), p⁻¹(Xᵏ⁻¹); K)` is an isomorphism: it is a
-summand of the relative Künneth isomorphism, whose other summands vanish since
-`H_a(Xᵏ, Xᵏ⁻¹; K) = 0` for `a ≠ k`. -/
+/-- *The cross product on the first page is an isomorphism.* Over a field, the relative cross
+product
+$`H_k(X^k, X^{k-1}; K) \otimes H_q(F; K) \longrightarrow H_{k+q}(p^{-1}(X^k), p^{-1}(X^{k-1}); K)`
+is an isomorphism: it is a summand of the relative Künneth isomorphism, whose other summands vanish
+since $`H_a(X^k, X^{k-1}; K) = 0` for $`a \ne k`. -/
 instance isIso_singularHomologyCrossPreimageSkeletonPair (k q n : ℕ) (h : k + q = n) :
     IsIso (singularHomologyCrossPreimageSkeletonPair C F K k q n h) := by
   have := isIso_crossRelOfInclusion K
@@ -277,10 +295,12 @@ instance isIso_singularHomologyCrossPreimageSkeletonPair (k q n : ℕ) (h : k + 
   unfold singularHomologyCrossPreimageSkeletonPair
   infer_instance
 
-/-- **The cross product on the first page of an absolute class.** The relative cross product
-`H_k(Xᵏ, Xᵏ⁻¹; K) ⊗ H_q(F; K) ⟶ Hₙ(p⁻¹(Xᵏ), p⁻¹(Xᵏ⁻¹); K)` of the image of a class of `H_k(Xᵏ; K)`
-is the absolute cross product, carried to `p⁻¹(Xᵏ)` by `Xᵏ × F ≅ p⁻¹(Xᵏ)`, mapped to relative
-homology, and followed by the unitor `K ⊗ K ≅ K` of the coefficients. -/
+/-- *The cross product on the first page of an absolute class.* The relative cross product
+$`H_k(X^k, X^{k-1}; K) \otimes H_q(F; K) \longrightarrow H_n(p^{-1}(X^k), p^{-1}(X^{k-1}); K)` of
+the image of a class of $`H_k(X^k; K)` is the absolute cross product, carried to $`p^{-1}(X^k)` by
+$`X^k \times F \cong p^{-1}(X^k)`, mapped to relative homology, and followed by the unitor
+$`K \otimes K \cong K` of the coefficients.
+-/
 @[reassoc]
 lemma whiskerRight_singularHomologyπ_comp_singularHomologyCrossPreimageSkeletonPair (k q n : ℕ)
     (h : k + q = n) :
@@ -313,8 +333,8 @@ lemma whiskerRight_singularHomologyπ_comp_singularHomologyCrossPreimageSkeleton
     (preimage_mono (f := fst B F) (skeletonLT_subset_skeletonLT_succ C k)) (fun _ ↦ Iff.rfl)
     (fun _ ↦ Iff.rfl) k q n h _)
 
-/-- The cross product on the stages `a ≤ b = a + 1` of the skeletal filtrations is an isomorphism
-in degree `b`. -/
+/-- The cross product on the stages $`a \le b = a + 1` of the skeletal filtrations is an isomorphism
+in degree {lean}`b`. -/
 private lemma isIso_crossRelOfInclusion_preimageSkeleton (a b : ℤ) (hab : a ≤ b) (k q n : ℕ)
     (hk : b = k) (hb : b = a + 1) (hn : k + q = n) :
     IsIso (_root_.TopCat.singularHomologyCrossRelOfInclusion (ModuleCat.of K K) (ModuleCat.of K K)
@@ -324,9 +344,10 @@ private lemma isIso_crossRelOfInclusion_preimageSkeleton (a b : ℤ) (hab : a �
   isIso_crossRelOfInclusion K _ _ _ _ k q n hn fun m hm ↦
     isZero_singularHomology_preimageSkeleton_id (C := C) K a b hb m (by lia)
 
-/-- The first-page identification `E¹_{k,q}(fst; K ⊗ K) ≅ E¹_{k,0}(𝟙; K) ⊗ H_q(F; K)` through the
-first-page identifications of both filtered spaces and the inverse of the cross product, with all
-indices given together with equations. -/
+/-- The first-page identification
+$`E^1_{k,q}(\operatorname{fst}; K \otimes K) \cong E^1_{k,0}(\mathbb{1}; K) \otimes H_q(F; K)`
+through the first-page identifications of both filtered spaces and the inverse of the cross product,
+with all indices given together with equations. -/
 private def auxIso (k q n : ℕ) (hn : k + q = n) (pq pq₀ : ℤ × ℤ) (a b : ℤ) (ha : a = pq.2)
     (hb : b = pq.2 + 1) (hk : b = k) (hm : pq.1 + pq.2 = -n) (ha₀ : a = pq₀.2)
     (hb₀ : b = pq₀.2 + 1) (hm₀ : pq₀.1 + pq₀.2 = -k) :
@@ -343,7 +364,7 @@ private def auxIso (k q n : ℕ) (hn : k + q = n) (pq pq₀ : ℤ × ℤ) (a b :
     whiskerRightIso (filteredSpaceSpectralSequenceFirstPageXIso _ _ pq₀ a b ha₀ hb₀ _ rfl k
       hm₀).symm _
 
-/-- `auxIso` only depends on the values of the indices. -/
+/-- {name}`auxIso` only depends on the values of the indices. -/
 private lemma auxIso_congr (k q n n' : ℕ) (hn : k + q = n) (hn' : k + q = n') (pq pq₀ : ℤ × ℤ)
     (a b a' b' : ℤ) (ha : a = pq.2) (hb : b = pq.2 + 1) (hk : b = k) (hm : pq.1 + pq.2 = -n)
     (ha₀ : a = pq₀.2) (hb₀ : b = pq₀.2 + 1) (hm₀ : pq₀.1 + pq₀.2 = -k) (ha' : a' = pq.2)
@@ -356,9 +377,9 @@ private lemma auxIso_congr (k q n n' : ℕ) (hn : k + q = n) (hn' : k + q = n') 
   obtain rfl : b = b' := by lia
   rfl
 
-/-- With coefficients in `K ⊗ K`, the first differential of the spectral sequence of the product
-corresponds under `auxIso` to the first differential of the skeletal filtration of the base,
-tensored with `H_q(F; K)`. -/
+/-- With coefficients in $`K \otimes K`, the first differential of the spectral sequence of the
+product corresponds under {name}`auxIso` to the first differential of the skeletal filtration of the
+base, tensored with $`H_q(F; K)`. -/
 private lemma auxIso_hom_d (k q : ℕ) (p b p₀ : ℤ) (hb : b = k) (hm : p + b = -(k + q + 1 : ℕ))
     (hm₀ : p₀ + b = -(k + 1 : ℕ)) :
     ((filteredSpaceSpectralSequence (ModuleCat.of K K ⊗ ModuleCat.of K K)
@@ -404,13 +425,14 @@ private lemma auxIso_hom_d (k q : ℕ) (p b p₀ : ℤ) (hb : b = k) (hm : p + b
       (Iso.inv_hom_id_assoc _ _).symm).trans (comp_whiskerRight _ _ _))
 
 variable (C) in
-/-- **The first page of the Serre spectral sequence of a product.** For the first projection
-`p : B × F ⟶ B` and a relative CW complex `C ⊆ B`, over a field `K`, the object of the first page
-(numbered `2`) of the Serre spectral sequence of `p` at `pq = (a, b)`, with `b = k - 1` and
-`a + b = -(q + k)`, is the object of the first page of the spectral sequence of the skeletal
-filtration of `C` at `pq₀ = (a₀, b)`, with `a₀ + b = -k`, tensored with `H_q(F; K)`. In the
-classical indexing this is `E¹_{k,q}(p) ≅ E¹_{k,0}(𝟙 B) ⊗ H_q(F; K)`; the inverse is induced by the
-cross product (`TauCeti.TopCat.serreSpectralSequenceFstFirstPageXIsoTensor_inv`). -/
+/-- *The first page of the Serre spectral sequence of a product.* For the first projection
+$`p : B \times F \longrightarrow B` and a relative CW complex $`C \subseteq B`, over a field
+{lean}`K`, the object of the first page (numbered $`2`) of the Serre spectral sequence of $`p` at
+$`pq = (a, b)`, with $`b = k - 1` and $`a + b = -(q + k)`, is the object of the first page of the
+spectral sequence of the skeletal filtration of {lean}`C` at $`pq_0 = (a_0, b)`, with
+$`a_0 + b = -k`, tensored with $`H_q(F; K)`. In the classical indexing this is
+$`E^1_{k,q}(p) \cong E^1_{k,0}(\mathbb{1}_B) \otimes H_q(F; K)`; the inverse is induced by the cross
+product ({forward}`TauCeti.TopCat.serreSpectralSequenceFstFirstPageXIsoTensor_inv`). -/
 def serreSpectralSequenceFstFirstPageXIsoTensor (k q : ℕ) (pq : ℤ × ℤ) (hb : pq.2 = k - 1)
     (ha : pq.1 + pq.2 = -(q + k : ℕ)) (pq₀ : ℤ × ℤ) (hb₀ : pq₀.2 = k - 1)
     (ha₀ : pq₀.1 + pq₀.2 = -k) :
@@ -421,10 +443,11 @@ def serreSpectralSequenceFstFirstPageXIsoTensor (k q : ℕ) (pq : ℤ × ℤ) (h
     auxIso F K k q (k + q) rfl pq pq₀ pq.2 (pq.2 + 1) rfl rfl (by lia) (by lia) (by lia) (by lia)
       ha₀
 
-/-- The inverse of the identification `E¹_{k,q}(p) ≅ E¹_{k,0}(𝟙 B) ⊗ H_q(F; K)` is the relative
-cross product `TauCeti.TopCat.singularHomologyCrossPreimageSkeletonPair`, read through the
-first-page identifications of both spectral sequences with the relative homology of consecutive
-(preimages of) skeleta. -/
+/-- The inverse of the identification
+$`E^1_{k,q}(p) \cong E^1_{k,0}(\mathbb{1}_B) \otimes H_q(F; K)` is the relative cross product
+{name}`TauCeti.TopCat.singularHomologyCrossPreimageSkeletonPair`, read through the first-page
+identifications of both spectral sequences with the relative homology of consecutive (preimages of)
+skeleta. -/
 lemma serreSpectralSequenceFstFirstPageXIsoTensor_inv (k q : ℕ) (pq : ℤ × ℤ) (hb : pq.2 = k - 1)
     (ha : pq.1 + pq.2 = -(q + k : ℕ)) (pq₀ : ℤ × ℤ) (hb₀ : pq₀.2 = k - 1)
     (ha₀ : pq₀.1 + pq₀.2 = -k) :
@@ -471,11 +494,12 @@ lemma serreSpectralSequenceFstFirstPageXIsoTensor_inv (k q : ℕ) (pq : ℤ × �
   -- the unitor of the coefficients, so the two sides agree after reassociating.
   exact ((reassoc_of% hc) _).trans (congrArg (_ ≫ ·) (Category.assoc _ _ _).symm)
 
-/-- **The first differential of the Serre spectral sequence of a product.** Under the
-identifications `E¹_{k,q}(p) ≅ E¹_{k,0}(𝟙 B) ⊗ H_q(F; K)`, the first differential
-`E¹_{k+1,q}(p) ⟶ E¹_{k,q}(p)` of the Serre spectral sequence of `p : B × F ⟶ B` is the first
-differential of the spectral sequence of the skeletal filtration of `C`, the cellular boundary
-map, tensored with `H_q(F; K)`. Here `pq = (a, k)` is the classical position `(k + 1, q)`. -/
+/-- *The first differential of the Serre spectral sequence of a product.* Under the identifications
+$`E^1_{k,q}(p) \cong E^1_{k,0}(\mathbb{1}_B) \otimes H_q(F; K)`, the first differential
+$`E^1_{k+1,q}(p) \longrightarrow E^1_{k,q}(p)` of the Serre spectral sequence of
+$`p : B \times F \longrightarrow B` is the first differential of the spectral sequence of the
+skeletal filtration of {lean}`C`, the cellular boundary map, tensored with $`H_q(F; K)`. Here
+$`pq = (a, k)` is the classical position $`(k + 1, q)`. -/
 @[reassoc]
 theorem d_comp_serreSpectralSequenceFstFirstPageXIsoTensor_hom (k q : ℕ)
     (pq pq' pq₀ pq₀' : ℤ × ℤ) (hb : pq.2 = k) (ha : pq.1 + pq.2 = -(q + (k + 1) : ℕ))
@@ -516,7 +540,7 @@ variable {B : _root_.TopCat.{u}} [T2Space B] [CWComplex (univ : Set B)] (F : _ro
   (K : Type u) [Field K]
 
 /-- The identification of the first page at the target of the first differential out of the
-column `k`; for `k = 0` both sides vanish. -/
+column {lean}`k`; for $`k = 0` both sides vanish. -/
 private def thirdIso (q : ℕ) : (k : ℕ) → (pq pq₀ : ℤ × ℤ) → pq.2 = k - 1 → pq₀.2 = k - 1 →
     pq.1 + pq.2 = -(q + k : ℕ) → pq₀.1 + pq₀.2 = -k →
     (((serreSpectralSequence univ (fst B F) K).page 2).X (pq.1 + 2, pq.2 - 1) ≅
@@ -531,7 +555,7 @@ private def thirdIso (q : ℕ) : (k : ℕ) → (pq pq₀ : ℤ × ℤ) → pq.2 
       (by dsimp only; lia) _ (by dsimp only; lia) (by dsimp only; lia)
 
 /-- The identification of the first page commutes with the first differential out of the column
-`k`, including for `k = 0`. -/
+{lean}`k`, including for $`k = 0`. -/
 private lemma d_comp_thirdIso_hom (q k : ℕ) (pq pq₀ : ℤ × ℤ) (hb : pq.2 = k - 1)
     (hb₀ : pq₀.2 = k - 1) (ha : pq.1 + pq.2 = -(q + k : ℕ)) (ha₀ : pq₀.1 + pq₀.2 = -k) :
     ((serreSpectralSequence univ (fst B F) K).page 2).d pq (pq.1 + 2, pq.2 - 1) ≫
@@ -548,8 +572,8 @@ private lemma d_comp_thirdIso_hom (q k : ℕ) (pq pq₀ : ℤ × ℤ) (hb : pq.2
       k q pq _ pq₀ _ (by lia) (by lia) (by lia) (by lia) rfl rfl
 
 /-- The homology of the first page of the Serre spectral sequence of the product projection at
-`(k, q)` is the homology of the first page of the skeletal filtration of `B` at `(k, 0)`, tensored
-with `H_q(F; K)`. -/
+$`(k, q)` is the homology of the first page of the skeletal filtration of {lean}`B` at $`(k, 0)`,
+tensored with $`H_q(F; K)`. -/
 private def pageTwoHomologyIso (k q : ℕ) (pq pq₀ : ℤ × ℤ) (hb : pq.2 = k - 1)
     (hb₀ : pq₀.2 = k - 1) (ha : pq.1 + pq.2 = -(q + k : ℕ)) (ha₀ : pq₀.1 + pq₀.2 = -k) :
     ((serreSpectralSequence univ (fst B F) K).page 2).homology pq ≅
@@ -579,8 +603,8 @@ private def pageTwoHomologyIso (k q : ℕ) (pq pq₀ : ℤ × ℤ) (hb : pq.2 = 
       ((ComplexShape.up' _).next_eq'
         (ComplexShape.up'_rel_two (p := pq₀.1) (q := pq₀.2) (by lia) (by lia)))).symm _
 
-/-- On the class of a cycle, `pageTwoHomologyIso` is the class of the corresponding cycle of the
-first page of the skeletal filtration of `B`, tensored with `H_q(F; K)`. -/
+/-- On the class of a cycle, {name}`pageTwoHomologyIso` is the class of the corresponding cycle of
+the first page of the skeletal filtration of {lean}`B`, tensored with $`H_q(F; K)`. -/
 private lemma homologyπ_comp_pageTwoHomologyIso_hom (k q : ℕ) (pq pq₀ : ℤ × ℤ)
     (hb : pq.2 = k - 1) (hb₀ : pq₀.2 = k - 1) (ha : pq.1 + pq.2 = -(q + k : ℕ))
     (ha₀ : pq₀.1 + pq₀.2 = -k)
@@ -617,15 +641,15 @@ private lemma homologyπ_comp_pageTwoHomologyIso_hom (k q : ℕ) (pq pq₀ : ℤ
     HomologicalComplex.cyclesIsoSc'_hom_iCycles_assoc]
 
 variable (B) in
-/-- **The second page of the Serre spectral sequence of a product.** For the first projection
-`p : B × F ⟶ B` over a CW complex `B` and a field `K`, the object at `pq = (a, b)`, with
-`b = k - 1` and `a + b = -(q + k)`, of the second page (numbered `3`) of the Serre spectral
-sequence of `p` is `H_k(B; K) ⊗ H_q(F; K)`. In the classical indexing this is
-`E²_{k,q} ≅ H_k(B; K) ⊗ H_q(F; K)`. The first page of `p` is that of the skeletal filtration of
-`B` tensored with `H_q(F; K)`, differentials included
-(`TauCeti.TopCat.d_comp_serreSpectralSequenceFstFirstPageXIsoTensor_hom`); tensoring with a vector
-space is exact, and the second page of the skeletal filtration is the homology of `B`
-(`TauCeti.TopCat.serreSpectralSequenceIdSecondPageXIsoSingularHomology`). -/
+/-- *The second page of the Serre spectral sequence of a product.* For the first projection
+$`p : B \times F \longrightarrow B` over a CW complex {lean}`B` and a field {lean}`K`, the object at
+$`pq = (a, b)`, with $`b = k - 1` and $`a + b = -(q + k)`, of the second page (numbered $`3`) of the
+Serre spectral sequence of $`p` is $`H_k(B; K) \otimes H_q(F; K)`. In the classical indexing this is
+$`E^2_{k,q} \cong H_k(B; K) \otimes H_q(F; K)`. The first page of $`p` is that of the skeletal
+filtration of {lean}`B` tensored with $`H_q(F; K)`, differentials included
+({name}`TauCeti.TopCat.d_comp_serreSpectralSequenceFstFirstPageXIsoTensor_hom`); tensoring with a
+vector space is exact, and the second page of the skeletal filtration is the homology of {lean}`B`
+({name}`TauCeti.TopCat.serreSpectralSequenceIdSecondPageXIsoSingularHomology`). -/
 def serreSpectralSequenceFstSecondPageXIsoTensor (k q : ℕ) (pq : ℤ × ℤ) (hb : pq.2 = k - 1)
     (ha : pq.1 + pq.2 = -(q + k : ℕ)) :
     ((serreSpectralSequence univ (fst B F) K).page 3).X pq ≅
@@ -638,13 +662,14 @@ def serreSpectralSequenceFstSecondPageXIsoTensor (k q : ℕ) (pq : ℤ × ℤ) (
         (by dsimp only; lia)) _
 
 variable (B) in
-/-- **The second page of a product on the class of a cycle.** Let `z` be a cycle of the first page
-of the Serre spectral sequence of `p : B × F ⟶ B` at the classical position `(k, q)`, and `c` the
-map on cycles induced by `TauCeti.TopCat.serreSpectralSequenceFstFirstPageXIsoTensor`, landing in
-the cycles of the first page of the skeletal filtration of `B` tensored with `H_q(F; K)`. Then
-`TauCeti.TopCat.serreSpectralSequenceFstSecondPageXIsoTensor` sends the class of `z` on the second
-page to the class of `c z` in `H_k(B; K) ⊗ H_q(F; K)`, through
-`TauCeti.TopCat.serreSpectralSequenceIdSecondPageXIsoSingularHomology`. -/
+/-- *The second page of a product on the class of a cycle.* Let $`z` be a cycle of the first page of
+the Serre spectral sequence of $`p : B \times F \longrightarrow B` at the classical position
+$`(k, q)`, and {lean}`c` the map on cycles induced by
+{name}`TauCeti.TopCat.serreSpectralSequenceFstFirstPageXIsoTensor`, landing in the cycles of the
+first page of the skeletal filtration of {lean}`B` tensored with $`H_q(F; K)`. Then
+{name}`TauCeti.TopCat.serreSpectralSequenceFstSecondPageXIsoTensor` sends the class of $`z` on the
+second page to the class of $`c(z)` in $`H_k(B; K) \otimes H_q(F; K)`, through
+{name}`TauCeti.TopCat.serreSpectralSequenceIdSecondPageXIsoSingularHomology`. -/
 lemma homologyπ_comp_serreSpectralSequenceFstSecondPageXIsoTensor_hom (k q : ℕ) (pq : ℤ × ℤ)
     (hb : pq.2 = k - 1) (ha : pq.1 + pq.2 = -(q + k : ℕ))
     (c : ((serreSpectralSequence univ (fst B F) K).page 2).cycles pq ⟶
@@ -675,8 +700,9 @@ section Collapse
 variable {B : _root_.TopCat.{u}} [T2Space B] {C D : Set B} [RelCWComplex C D]
   (F : _root_.TopCat.{u}) (K : Type u) [Field K]
 
-/-- On the base, for `q = c + 1`, the map `H_q(X^q, X⁻¹) ⟶ H_q(X^q, X^{q-1})` induced by the
-identity of the `q`-skeleton `X^q` is a monomorphism, since `H_q(X^{q-1}, X⁻¹) = 0`. -/
+/-- On the base, for $`q = c + 1`, the map $`H_q(X^q, X^{-1}) \longrightarrow H_q(X^q, X^{q-1})`
+induced by the identity of the {lean}`q`-skeleton $`X^q` is a monomorphism, since
+$`H_q(X^{q-1}, X^{-1}) = 0`. -/
 private lemma mono_singularHomologyMap_totalToOuter_preimageSkeleton_id (q : ℤ) (c : ℕ)
     (hc : q = c + 1) :
     Mono (TopPair.singularHomologyMap (TopTriple.totalToOuter.app (TopTriple.ofInclusions
@@ -694,13 +720,15 @@ private lemma mono_singularHomologyMap_totalToOuter_preimageSkeleton_id (q : ℤ
   · rw [preimageSkeleton_def, show ((-1 : ℤ) + 1).toNat = 0 by lia, _root_.TopCat.coe_id,
       preimage_id]
 
-/-- The key step of `singularHomologyMap_comp_singularHomologyδ_eq_zero`, for `q = c + 1`: through
-the inverse of the cross product `H_{q+1}(X^{q+1}, X^q) ⊗ H_b(F) ≅ Hₙ(E_{q+1}, E_q)`, the classes
-coming from `Hₙ(E_{q+1}, E_{q-1})` are killed by the connecting map of the triple
-`(X^{q+1}, X^q, X⁻¹)` of the base tensored with `H_b(F)`. After the monomorphism
-`H_q(X^q, X⁻¹) ⟶ H_q(X^q, X^{q-1})` tensored with `H_b(F)`, this connecting map becomes that of the
-triple `(X^{q+1}, X^q, X^{q-1})`, which the cross product carries to the connecting map of
-`(E_{q+1}, E_q, E_{q-1})`, and that one vanishes on the classes coming from `(E_{q+1}, E_{q-1})`. -/
+/-- The key step of {forward}`TauCeti.TopCat.singularHomologyMap_comp_singularHomologyδ_eq_zero`,
+for $`q = c + 1`: through the inverse of the cross product
+$`H_{q+1}(X^{q+1}, X^q) \otimes H_b(F) \cong H_n(E_{q+1}, E_q)`, the classes coming from
+$`H_n(E_{q+1}, E_{q-1})` are killed by the connecting map of the triple $`(X^{q+1}, X^q, X^{-1})` of
+the base tensored with $`H_b(F)`. After the monomorphism
+$`H_q(X^q, X^{-1}) \longrightarrow H_q(X^q, X^{q-1})` tensored with $`H_b(F)`, this connecting map
+becomes that of the triple $`(X^{q+1}, X^q, X^{q-1})`, which the cross product carries to the
+connecting map of $`(E_{q+1}, E_q, E_{q-1})`, and that one vanishes on the classes coming from
+$`(E_{q+1}, E_{q-1})`. -/
 private lemma singularHomologyMap_comp_inv_comp_whiskerRight_singularHomologyδ_eq_zero (q : ℤ)
     (c b : ℕ) (hc : q = c + 1) :
     TopPair.singularHomologyMap (TopTriple.totalToOuter.app (TopTriple.ofInclusions
@@ -749,13 +777,14 @@ private lemma singularHomologyMap_comp_inv_comp_whiskerRight_singularHomologyδ_
     (Iso.inv_hom_id_assoc _ _))).trans ?_
   exact (TopTriple.comp_singularHomologyδ_assoc _ _ _ _ _ _).trans zero_comp
 
-/-- **First-page cycles of a product come from the bottom of the filtration.** For the first
-projection `B × F ⟶ B` with skeletal stages `Eᵢ = p⁻¹(Xⁱ)`, `q = c + 1`, the classes of
-`Hₙ(E_{q+1}, E_q)` coming from `Hₙ(E_{q+1}, E_{q-1})` lie in the kernel of the connecting map
-`Hₙ(E_{q+1}, E_q) ⟶ Hₙ₋₁(E_q, E_{-1})` of the triple `(E_{q+1}, E_q, E_{-1})`, with coefficients
-in `K ⊗ K`. Through the relative cross product, a class coming from `Hₙ(E_{q+1}, E_{q-1})` is a
-cycle `Σ aᵢ × bᵢ` of the first differential, so the `aᵢ` may be taken to be cellular cycles of the
-base, whose boundaries already vanish in `H(X^q, X⁻¹)`. -/
+/-- *First-page cycles of a product come from the bottom of the filtration.* For the first
+projection $`B \times F \longrightarrow B` with skeletal stages $`E_i = p^{-1}(X^i)`, $`q = c + 1`,
+the classes of $`H_n(E_{q+1}, E_q)` coming from $`H_n(E_{q+1}, E_{q-1})` lie in the kernel of the
+connecting map $`H_n(E_{q+1}, E_q) \longrightarrow H_{n-1}(E_q, E_{-1})` of the triple
+$`(E_{q+1}, E_q, E_{-1})`, with coefficients in $`K \otimes K`. Through the relative cross product,
+a class coming from $`H_n(E_{q+1}, E_{q-1})` is a cycle $`\Sigma a_i \times b_i` of the first
+differential, so the $`a_i` may be taken to be cellular cycles of the base, whose boundaries already
+vanish in $`H(X^q, X^{-1})`. -/
 private lemma singularHomologyMap_comp_singularHomologyδ_eq_zero (q : ℤ) (c b : ℕ)
     (hc : q = c + 1) :
     TopPair.singularHomologyMap (TopTriple.totalToOuter.app (TopTriple.ofInclusions
@@ -789,11 +818,11 @@ private lemma singularHomologyMap_comp_singularHomologyδ_eq_zero (q : ℤ) (c b
       zero_comp))
 
 variable (C) in
-/-- **The Serre spectral sequence of a product collapses from the second page on.** For the first
-projection `p : B × F ⟶ B`, a relative CW complex `C ⊆ B` and a field `K`, every differential of
-every page `r ≥ 3` (the second page and beyond, in the numbering of
-`TauCeti.filteredSpaceSpectralSequence`) of the Serre spectral sequence of `p` vanishes. In the
-classical indexing, `d_r = 0` for all `r ≥ 2`. -/
+/-- *The Serre spectral sequence of a product collapses from the second page on.* For the first
+projection $`p : B \times F \longrightarrow B`, a relative CW complex $`C \subseteq B` and a field
+{lean}`K`, every differential of every page $`r \ge 3` (the second page and beyond, in the numbering
+of {name}`TauCeti.filteredSpaceSpectralSequence`) of the Serre spectral sequence of $`p` vanishes.
+In the classical indexing, $`d_r = 0` for all $`r \ge 2`. -/
 theorem serreSpectralSequence_fst_page_d_eq_zero (r : ℤ) (hr : 3 ≤ r) (pq pq' : ℤ × ℤ) :
     ((serreSpectralSequence C (fst B F) K).page r).d pq pq' = 0 := by
   by_cases hrel : (ComplexShape.up' ((r, 1 - r) : ℤ × ℤ)).Rel pq pq'
@@ -840,9 +869,10 @@ theorem serreSpectralSequence_fst_page_d_eq_zero (r : ℤ) (hr : 3 ≤ r) (pq pq
   exact (cancel_epi e.hom).1 (hcomm.trans comp_zero.symm)
 
 variable (C) in
-/-- **The Serre spectral sequence of a product degenerates at the second page.** For the first
-projection `p : B × F ⟶ B`, a relative CW complex `C ⊆ B` and a field `K`, the Serre spectral
-sequence of `p` degenerates at the page numbered `3`, the classical `E²` page. -/
+/-- *The Serre spectral sequence of a product degenerates at the second page.* For the first
+projection $`p : B \times F \longrightarrow B`, a relative CW complex $`C \subseteq B` and a field
+{lean}`K`, the Serre spectral sequence of $`p` degenerates at the page numbered $`3`, the classical
+$`E^2` page. -/
 theorem serreSpectralSequence_fst_degeneratesAt :
     (serreSpectralSequence C (fst B F) K).DegeneratesAt 3 :=
   ((serreSpectralSequence C (fst B F) K).degeneratesAt_iff 3).2
@@ -858,15 +888,16 @@ variable {B : _root_.TopCat.{u}} [T2Space B] [CWComplex (univ : Set B)] (F : _ro
   (K : Type u) [Field K]
 
 variable (B) in
-/-- **The graded pieces of the homology of a product.** For the first projection `p : B × F ⟶ B`
-over a CW complex `B` and a field `K`, filter `H_{k+q}(B × F; K)` by the images `F_j` of the
-homology of the preimages `Xʲ × F` of the skeleta of `B`. The graded piece `F_k / F_{k-1}` is
-`H_k(B; K) ⊗ H_q(F; K)`. It is the cokernel of the map `abutmentFiltrationMap b m` of the Serre
-spectral object, for `b = k - 1` and `m = -(q + k)`. The spectral sequence degenerates at the second
-page (`TauCeti.TopCat.serreSpectralSequence_fst_degeneratesAt`) and converges strongly
-(`TauCeti.TopCat.serreSpectralSequencePageXIsoGraded`), so its limit term at the position
-`(m - b, b)`, the classical position `(k, q)`, is `E²_{k,q} ≅ H_k(B; K) ⊗ H_q(F; K)`
-(`TauCeti.TopCat.serreSpectralSequenceFstSecondPageXIsoTensor`). -/
+/-- *The graded pieces of the homology of a product.* For the first projection
+$`p : B \times F \longrightarrow B` over a CW complex {lean}`B` and a field {lean}`K`, filter
+$`H_{k+q}(B \times F; K)` by the images $`F_j` of the homology of the preimages $`X^j \times F` of
+the skeleta of {lean}`B`. The graded piece $`F_k / F_{k-1}` is $`H_k(B; K) \otimes H_q(F; K)`. It is
+the cokernel of the map $`\operatorname{abutmentFiltrationMap}(b, m)` of the Serre spectral object,
+for $`b = k - 1` and $`m = -(q + k)`. The spectral sequence degenerates at the second page
+({name}`TauCeti.TopCat.serreSpectralSequence_fst_degeneratesAt`) and converges strongly
+({name}`TauCeti.TopCat.serreSpectralSequencePageXIsoGraded`), so its limit term at the position
+$`(m - b, b)`, the classical position $`(k, q)`, is $`E^2_{k,q} \cong H_k(B; K) \otimes H_q(F; K)`
+({name}`TauCeti.TopCat.serreSpectralSequenceFstSecondPageXIsoTensor`). -/
 def cokernelSerreSpectralObjectFstAbutmentFiltrationMapIso (k q : ℕ) (b m : ℤ)
     (hb : b = k - 1) (hm : m = -(q + k : ℕ)) :
     cokernel ((serreSpectralObject univ (fst B F) K).abutmentFiltrationMap b m) ≅
@@ -883,7 +914,7 @@ def cokernelSerreSpectralObjectFstAbutmentFiltrationMapIso (k q : ℕ) (b m : �
 variable (B) in
 /-- The identification of the graded pieces of the homology of a product is the identification of
 the limit page with the graded pieces, followed by the identification of the limit page with the
-second page and that of the second page with `H_k(B; K) ⊗ H_q(F; K)`. -/
+second page and that of the second page with $`H_k(B; K) \otimes H_q(F; K)`. -/
 lemma cokernelSerreSpectralObjectFstAbutmentFiltrationMapIso_hom (k q : ℕ) (b m : ℤ)
     (hb : b = k - 1) (hm : m = -(q + k : ℕ)) :
     (cokernelSerreSpectralObjectFstAbutmentFiltrationMapIso B F K k q b m hb hm).hom =
@@ -898,14 +929,15 @@ lemma cokernelSerreSpectralObjectFstAbutmentFiltrationMapIso_hom (k q : ℕ) (b 
   (rfl)
 
 variable (B) in
-/-- **The Serre spectral sequence of a product recovers the Künneth formula for ranks.** For a CW
-complex `B`, a space `F` and a field `K`, the rank of `Hₙ(B × F; K)` is the sum over `a + b = n` of
-the products of the ranks of `H_a(B; K)` and `H_b(F; K)`, with no finiteness assumption. This is the
-abutment of the Serre spectral sequence of the first projection: the graded pieces of the
-filtration of `Hₙ(B × F; K)` by the skeleta of `B` are the `H_a(B; K) ⊗ H_b(F; K)`
-(`TauCeti.TopCat.cokernelSerreSpectralObjectFstAbutmentFiltrationMapIso`). For any two spaces, the
-same count follows from the Künneth theorem instead (`TopCat.rank_singularHomology_tensor`, with
-coefficients in `K ⊗ K`). -/
+/-- *The Serre spectral sequence of a product recovers the Künneth formula for ranks.* For a CW
+complex {lean}`B`, a space {lean}`F` and a field {lean}`K`, the rank of $`H_n(B \times F; K)` is the
+sum over $`a + b = n` of the products of the ranks of $`H_a(B; K)` and $`H_b(F; K)`, with no
+finiteness assumption. This is the abutment of the Serre spectral sequence of the first projection:
+the graded pieces of the filtration of $`H_n(B \times F; K)` by the skeleta of {lean}`B` are the
+$`H_a(B; K) \otimes H_b(F; K)`
+({name}`TauCeti.TopCat.cokernelSerreSpectralObjectFstAbutmentFiltrationMapIso`). For any two spaces,
+the same count follows from the Künneth theorem instead
+({name}`TopCat.rank_singularHomology_tensor`, with coefficients in $`K \otimes K`). -/
 theorem rank_singularHomology_tensor_of_cwComplex (n : ℕ) :
     Module.rank K (((singularHomologyFunctor (ModuleCat.{u} K) n).obj (ModuleCat.of K K)).obj
       (B ⊗ F)) =

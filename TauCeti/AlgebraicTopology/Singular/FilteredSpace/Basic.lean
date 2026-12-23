@@ -11,107 +11,116 @@ public import TauCeti.AlgebraicTopology.Singular.FilteredSpace.ChainFunctor
 public import TauCeti.AlgebraicTopology.Singular.Triple
 import TauCeti.Algebra.Homology.Embedding.ExtendSubobject
 import TauCeti.Algebra.Homology.SpectralSequence.Degeneration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectral sequence of a filtered space
 
-Let `X : ℤ → Set Y` be an increasing family of subsets of a topological space `Y`, for instance
-the preimages of the skeleta of a CW complex under a map to it. The singular chains of the `X q`
-form an increasing filtration of the singular chains of `Y`
-(`TauCeti.chainFiltration`), and this file studies the spectral sequence of that filtered
-complex (`TauCeti.filteredSpaceSpectralSequence`). It is the spectral sequence of a filtered
-complex from `TauCeti.Algebra.Homology.SpectralSequence.Filtered`, which uses cochain complexes
-indexed by `ℤ`, so singular chains in degree `n` are placed in degree `-n` along
-`ComplexShape.embeddingDownNat`.
+Let $`X : \mathbb{Z} \to \operatorname{Set}(Y)` be an increasing family of subsets of a topological
+space $`Y`, for instance the preimages of the skeleta of a CW complex under a map to it. The
+singular chains of the $`X q` form an increasing filtration of the singular chains of $`Y`
+({name}`TauCeti.chainFiltration`), and this file studies the spectral sequence of that filtered
+complex ({forward}`TauCeti.filteredSpaceSpectralSequence`). It is the spectral sequence of a
+filtered complex from {module -checked}`TauCeti.Algebra.Homology.SpectralSequence.Filtered`, which
+uses cochain complexes indexed by $`\mathbb{Z}`, so singular chains in degree $`n` are placed in
+degree $`-n` along {name}`ComplexShape.embeddingDownNat`.
 
-The filtration itself (`TauCeti.chainFiltration`), the identification of its stages with the
-chains of the `X q` (`TauCeti.chainFiltrationIso`), its extreme stages, its graded pieces, its
-first page and the abutment (`TauCeti.chainFiltrationAbutmentIso`) are built in
-`TauCeti.AlgebraicTopology.Singular.FilteredSpace.ChainFunctor` for any functor `F` from spaces to
-chain complexes sending subspace inclusions to monomorphisms, so that they apply to singular and
-to cubical chains alike. So is the morphism of filtrations induced by a natural transformation
-`F ⟶ G` together with a map of filtered spaces (`TauCeti.chainFiltrationMap`), which is a
-quasi-isomorphism on every stage when the natural transformation is a quasi-isomorphism on every
-space (`TauCeti.quasiIso_chainFiltrationMap_app`). This file is the instance for simplicial
-singular chains.
+The filtration itself ({name}`TauCeti.chainFiltration`), the identification of its stages with the
+chains of the $`X q` ({name}`TauCeti.chainFiltrationIso`), its extreme stages, its graded pieces,
+its first page and the abutment ({name}`TauCeti.chainFiltrationAbutmentIso`) are built in
+{module}`TauCeti.AlgebraicTopology.Singular.FilteredSpace.ChainFunctor` for any functor $`F` from
+spaces to chain complexes sending subspace inclusions to monomorphisms, so that they apply to
+singular and to cubical chains alike. So is the morphism of filtrations induced by a natural
+transformation $`F \longrightarrow G` together with a map of filtered spaces
+({name}`TauCeti.chainFiltrationMap`), which is a quasi-isomorphism on every stage when the natural
+transformation is a quasi-isomorphism on every space
+({name}`TauCeti.quasiIso_chainFiltrationMap_app`). This file is the instance for simplicial singular
+chains.
 
-* **Graded pieces.** The quotient `F_b / F_a` of two stages of the filtration is the relative
-  singular chain complex of the pair `(X b, X a)` (`TauCeti.singularChainFiltrationCokernelIso`),
-  because the singular chain sequence of a pair is short exact. In homology, the quotient of the
-  stages `a ≤ b` of `CochainComplex.filtrationFunctor` has cohomology `Hₙ(X b, X a)` in degree `-n`
-  (`TauCeti.filteredSpaceCokernelHomologyIso`), naturally in the stages
-  (`TauCeti.homologyMap_cokernelMapOfLE_comp_filteredSpaceCokernelHomologyIso_hom`).
-* **First page.** The object at `(p, q)` on the first page (numbered `2` in the indexing of
-  `CochainComplex.spectralSequence`) is the relative singular homology `Hₙ(X (q + 1), X q)` with
-  `p + q = -n` (`TauCeti.filteredSpaceSpectralSequenceFirstPageXIso`); it vanishes when
-  `p + q > 0`.
-* **First differential.** The differential from `(p, q)` to `(p + 2, q - 1)` is the connecting
-  map `Hₙ₊₁(X (q + 1), X q) ⟶ Hₙ(X q, X (q - 1))` of the triple `(X (q + 1), X q, X (q - 1))`
-  (`TauCeti.filteredSpaceSpectralSequence_first_page_d_eq`). This holds because the sequence of
-  graded pieces `F_q/F_{q-1} ⟶ F_{q+1}/F_{q-1} ⟶ F_{q+1}/F_q`, whose connecting map is the
-  first differential (`CochainComplex.spectralSequence_first_page_d_eq`), is isomorphic to the
-  relative singular chain sequence of the triple.
-* **Convergence.** The abutment in degree `-n` is `Hₙ(Y)` (`TauCeti.chainFiltrationAbutmentIso`),
-  and the `q`th piece of its filtration is the image of `Hₙ(X q) ⟶ Hₙ(Y)`
-  (`TauCeti.range_filteredSpaceAbutmentFiltrationι_comp_chainFiltrationAbutmentIso_hom`).
-  When `X (q + 1) = Y`, the projection of `Hₙ(Y)` onto the limit object `E∞` at `q`
-  (`TauCeti.toFilteredSpaceTopColumnEInfty`) vanishes exactly on the image of `Hₙ(X q)`
-  (`TauCeti.toFilteredSpaceTopColumnEInfty_eq_zero_iff`).
-  When `X a = ∅` and `X b = Y`, the filtration is finite and the spectral sequence converges
-  strongly (`TauCeti.filteredSpaceSpectralSequencePageXIsoGradedOfFinite`). If moreover for
-  every position whose total degree differs by one from that of `(p, q)`, that position or
-  `(p, q)` carries the zero object on the first page, the object at `(p, q)` survives to the
-  graded homology
-  (`TauCeti.nonempty_cokernel_abutmentFiltrationMap_iso_page_two_X_of_isZero_or_isZero`), by
-  `CategoryTheory.SpectralSequence.nonempty_page_X_iso_page_two_X_of_isZero_or_isZero`.
-  Filtrations that absorb every compact subset without reaching `Y`, such as the skeletal
+* *Graded pieces.* The quotient $`F_b / F_a` of two stages of the filtration is the relative
+  singular chain complex of the pair $`(X b, X a)`
+  ({forward}`TauCeti.singularChainFiltrationCokernelIso`), because the singular chain sequence of a
+  pair is short exact. In homology, the quotient of the stages $`a \le b` of
+  {name}`CochainComplex.filtrationFunctor` has cohomology $`H_n(X b, X a)` in degree $`-n`
+  ({forward}`TauCeti.filteredSpaceCokernelHomologyIso`), naturally in the stages
+  ({forward}`TauCeti.homologyMap_cokernelMapOfLE_comp_filteredSpaceCokernelHomologyIso_hom`).
+* *First page.* The object at $`(p, q)` on the first page (numbered $`2` in the indexing of
+  {name}`CochainComplex.spectralSequence`) is the relative singular homology $`H_n(X (q + 1), X q)`
+  with $`p + q = -n` ({forward}`TauCeti.filteredSpaceSpectralSequenceFirstPageXIso`); it vanishes
+  when $`p + q > 0`.
+* *First differential.* The differential from $`(p, q)` to $`(p + 2, q - 1)` is the connecting map
+  $`H_{n+1}(X (q + 1), X q) \longrightarrow H_n(X q, X (q - 1))` of the triple
+  $`(X (q + 1), X q, X (q - 1))` ({forward}`TauCeti.filteredSpaceSpectralSequence_first_page_d_eq`).
+  This holds because the sequence of graded pieces
+  $`F_q/F_{q-1} \longrightarrow F_{q+1}/F_{q-1} \longrightarrow F_{q+1}/F_q`, whose connecting map
+  is the first differential ({name}`CochainComplex.spectralSequence_first_page_d_eq`), is isomorphic
+  to the relative singular chain sequence of the triple.
+* *Convergence.* The abutment in degree $`-n` is $`H_n(Y)`
+  ({name}`TauCeti.chainFiltrationAbutmentIso`), and the $`q`th piece of its filtration is the image
+  of $`H_n(X q) \longrightarrow H_n(Y)`
+  ({forward}`TauCeti.range_filteredSpaceAbutmentFiltrationι_comp_chainFiltrationAbutmentIso_hom`).
+  When $`X(q + 1) = Y`, the projection of $`H_n(Y)` onto the limit object $`E_\infty` at $`q`
+  ({forward}`TauCeti.toFilteredSpaceTopColumnEInfty`) vanishes exactly on the image of $`H_n(X q)`
+  ({forward}`TauCeti.toFilteredSpaceTopColumnEInfty_eq_zero_iff`). When $`X a = \emptyset` and
+  $`X b = Y`, the filtration is finite and the spectral sequence converges strongly
+  ({forward}`TauCeti.filteredSpaceSpectralSequencePageXIsoGradedOfFinite`). If moreover for every
+  position whose total degree differs by one from that of $`(p, q)`, that position or $`(p, q)`
+  carries the zero object on the first page, the object at $`(p, q)` survives to the graded homology
+  ({forward}`TauCeti.nonempty_cokernel_abutmentFiltrationMap_iso_page_two_X_of_isZero_or_isZero`),
+  by {name}`CategoryTheory.SpectralSequence.nonempty_page_X_iso_page_two_X_of_isZero_or_isZero`.
+  Filtrations that absorb every compact subset without reaching $`Y`, such as the skeletal
   filtration over an infinite-dimensional CW complex, are treated in
-  `TauCeti.AlgebraicTopology.Singular.FilteredSpace.Exhaustive`; the vanishing of the graded
-  pieces `Hₙ(X b, X a)` they need there is transported to the quotients `F_b / F_a` by
-  `TauCeti.isZero_homology_cokernel_singularChainFiltration`.
-* **Naturality.** A continuous map `g : Y ⟶ Y'` carrying each `X q` into a member `X' q` of a
-  filtration of `Y'` induces a morphism of filtered complexes and hence of spectral sequences
-  (`TauCeti.filteredSpaceSpectralSequenceMap`), functorial in `g`. On the first page it is the map
-  `Hₙ(X (q + 1), X q) ⟶ Hₙ(X' (q + 1), X' q)` induced by `g`
-  (`TauCeti.filteredSpaceSpectralSequenceFirstPageXIso_hom_naturality`), so if these maps are
-  isomorphisms, the morphism of spectral sequences is an isomorphism
-  (`TauCeti.isIso_filteredSpaceSpectralSequenceMap`). A homeomorphism matching the two
+  {module -checked}`TauCeti.AlgebraicTopology.Singular.FilteredSpace.Exhaustive`; the vanishing of
+  the graded pieces $`H_n(X b, X a)` they need there is transported to the quotients $`F_b / F_a` by
+  {forward}`TauCeti.isZero_homology_cokernel_singularChainFiltration`.
+* *Naturality.* A continuous map $`g : Y \longrightarrow Y'` carrying each $`X q` into a member
+  $`X' q` of a filtration of $`Y'` induces a morphism of filtered complexes and hence of spectral
+  sequences ({forward}`TauCeti.filteredSpaceSpectralSequenceMap`), functorial in $`g`. On the first
+  page it is the map $`H_n(X (q + 1), X q) \longrightarrow H_n(X' (q + 1), X' q)` induced by $`g`
+  ({forward}`TauCeti.filteredSpaceSpectralSequenceFirstPageXIso_hom_naturality`), so if these maps
+  are isomorphisms, the morphism of spectral sequences is an isomorphism
+  ({forward}`TauCeti.isIso_filteredSpaceSpectralSequenceMap`). A homeomorphism matching the two
   filtrations induces an isomorphism of spectral sequences
-  (`TauCeti.filteredSpaceSpectralSequenceIso`). On the abutment, the underlying
-  morphism of spectral objects is the map `Hₙ(g)` in singular homology
-  (`TauCeti.chainFiltrationAbutmentIso_hom_naturality`). For finite filtrations this gives the
-  comparison theorem: if `g` induces isomorphisms on the relative homology of the pairs
-  `(X (q + 1), X q) ⟶ (X' (q + 1), X' q)`, it induces isomorphisms in singular homology
-  (`TauCeti.isIso_singularHomologyFunctor_map_of_isIso_singularHomologyMap`).
-* **Naturality in the coefficients.** A morphism `φ : R ⟶ R'` of coefficient objects induces a
-  morphism of filtered complexes and hence of spectral sequences
-  (`TauCeti.filteredSpaceSpectralSequenceCoefficientMap`), functorial in `φ`. On the first page it
-  is the map `Hₙ(X (q + 1), X q; R) ⟶ Hₙ(X (q + 1), X q; R')` induced by `φ` on relative singular
-  chains (`TauCeti.filteredSpaceSpectralSequenceFirstPageXIso_hom_coefficient_naturality`), so if
+  ({forward}`TauCeti.filteredSpaceSpectralSequenceIso`). On the abutment, the underlying morphism of
+  spectral objects is the map $`H_n(g)` in singular homology
+  ({name}`TauCeti.chainFiltrationAbutmentIso_hom_naturality`). For finite filtrations this gives the
+  comparison theorem: if $`g` induces isomorphisms on the relative homology of the pairs
+  $`(X (q + 1), X q) \longrightarrow (X' (q + 1), X' q)`, it induces isomorphisms in singular
+  homology ({forward}`TauCeti.isIso_singularHomologyFunctor_map_of_isIso_singularHomologyMap`).
+* *Naturality in the coefficients.* A morphism $`\varphi : R \longrightarrow R'` of coefficient
+  objects induces a morphism of filtered complexes and hence of spectral sequences
+  ({forward}`TauCeti.filteredSpaceSpectralSequenceCoefficientMap`), functorial in $`\varphi`. On the
+  first page it is the map $`H_n(X (q + 1), X q; R) \longrightarrow H_n(X (q + 1), X q; R')` induced
+  by $`\varphi` on relative singular chains
+  ({forward}`TauCeti.filteredSpaceSpectralSequenceFirstPageXIso_hom_coefficient_naturality`), so if
   these maps are isomorphisms, the morphism of spectral sequences is an isomorphism
-  (`TauCeti.isIso_filteredSpaceSpectralSequenceCoefficientMap`). It commutes with the
+  ({forward}`TauCeti.isIso_filteredSpaceSpectralSequenceCoefficientMap`). It commutes with the
   morphisms induced by maps of filtered spaces
-  (`TauCeti.filteredSpaceSpectralSequenceMap_comp_filteredSpaceSpectralSequenceCoefficientMap`),
+  ({forward}`TauCeti.filteredSpaceSpectralSequenceMap_comp_filteredSpaceSpectralSequenceCoefficientMap`),
   so the spectral sequence is functorial in the pair of the filtered space and the coefficients.
 
 Independently of the spectral sequence, vanishing passes along the filtration: if the steps
-`(X (q + 1), X q)`, `a ≤ q < b`, have vanishing relative homology in degree `n`, so does
-`(X b, X a)` (`Monotone.isZero_singularHomology_ofInclusion_of_forall_mem_Ico`), by the long exact
-sequences of the triples `(X (q + 1), X q, X a)`.
+$`(X (q + 1), X q)`, $`a \le q < b`, have vanishing relative homology in degree $`n`, so does
+$`(X b, X a)` ({forward}`Monotone.isZero_singularHomology_ofInclusion_of_forall_mem_Ico`), by the
+long exact sequences of the triples $`(X (q + 1), X q, X a)`.
 
 For the skeletal filtration of a CW complex the first page consists of the groups
-`Hₙ(Xⁿ, Xⁿ⁻¹)`, and its differential is the connecting map of three consecutive skeleta, which is
-the differential of `TauCeti.cellularChainComplex` by
-`TauCeti.cellularDifferential_eq_singularHomologyδ`. Filtering the total space of
-a fibration by the preimages of the skeleta of the base gives the Serre spectral sequence.
+$`H_n(X^n, X^{n-1})`, and its differential is the connecting map of three consecutive skeleta, which
+is the differential of
+{name (scope := "TauCeti.AlgebraicTopology.Cellular.Chains")}`TauCeti.cellularChainComplex` by
+{name (scope := "TauCeti.AlgebraicTopology.Cellular.Chains")}`TauCeti.cellularDifferential_eq_singularHomologyδ`.
+Filtering the total space of a fibration by the preimages of the skeleta of the base gives the Serre
+spectral sequence.
 
 ## References
 
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   Section 2.2, the spectral sequence of a filtered complex, Chapter 3, the comparison of spectral
   sequences, and Chapter 5, its application to the filtration of a total space by the preimages of
   the skeleta of the base.
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   425–505.
 -/
 
@@ -152,10 +161,11 @@ private lemma extendMap_π_comp_cokernelSingularChainComplexIso_hom (P : TopPair
   (extendMap_comp _ _ _).symm.trans
     (congrArg (extendMap · _) (TopPair.π_cokernelSingularChainComplexIso_hom P R))
 
-/-- The quotient `F_b / F_a` of two stages of the filtration of the singular chains of `Y` by
-the singular chains of the `X q` is the relative singular chain complex of the pair `(X b, X a)`,
-reindexed along `n ↦ -n`. The isomorphism is induced by the quotient map from the singular chains
-of `X b` (`TauCeti.π_singularChainFiltrationCokernelIso_hom`). -/
+/-- The quotient $`F_b / F_a` of two stages of the filtration of the singular chains of {lean}`Y` by
+the singular chains of the $`X q` is the relative singular chain complex of the pair
+{lean}`(X b, X a)`, reindexed along $`n \mapsto -n`. The isomorphism is induced by the quotient map
+from the singular chains of {lean}`X b`
+({forward}`TauCeti.π_singularChainFiltrationCokernelIso_hom`). -/
 def singularChainFiltrationCokernelIso {a b : ℤ} (hab : X a ⊆ X b) :
     cokernel (Subobject.ofLE _ _
         (chainFiltration_mono ((singularChainComplexFunctor A).obj R) hab)) ≅
@@ -164,8 +174,8 @@ def singularChainFiltrationCokernelIso {a b : ℤ} (hab : X a ⊆ X b) :
     (ComplexShape.embeddingDownNat.extendFunctor A).mapIso
       ((TopPair.ofInclusion hab).cokernelSingularChainComplexIso R)
 
-/-- The identification of `F_b / F_a` with relative singular chains is induced by the quotient
-map from the singular chains of `X b` to those of the pair `(X b, X a)`. -/
+/-- The identification of $`F_b / F_a` with relative singular chains is induced by the quotient
+map from the singular chains of {lean}`X b` to those of the pair {lean}`(X b, X a)`. -/
 @[reassoc (attr := simp)]
 lemma π_singularChainFiltrationCokernelIso_hom {a b : ℤ} (hab : X a ⊆ X b) :
     cokernel.π _ ≫ (singularChainFiltrationCokernelIso R hab).hom =
@@ -175,9 +185,9 @@ lemma π_singularChainFiltrationCokernelIso_hom {a b : ℤ} (hab : X a ⊆ X b) 
   (π_chainFiltrationCokernelIso_hom_assoc _ hab _).trans <|
     congrArg (_ ≫ ·) (extendMap_π_comp_cokernelSingularChainComplexIso_hom R _)
 
-/-- The quotient `F_b / F_a` of two stages of the filtration of singular chains has vanishing
-cohomology in degree `m` when the relative singular homology `Hₙ(X b, X a)` vanishes for
-`m = -n`. In positive degrees `m` there is nothing to check. -/
+/-- The quotient $`F_b / F_a` of two stages of the filtration of singular chains has vanishing
+cohomology in degree {lean}`m` when the relative singular homology $`H_n(X b, X a)` vanishes for
+$`m = -n`. In positive degrees {lean}`m` there is nothing to check. -/
 lemma isZero_homology_cokernel_singularChainFiltration {a b : ℤ} (hab : X a ⊆ X b) (m : ℤ)
     (h : ∀ n : ℕ, m = -n → IsZero ((TopPair.ofInclusion hab).singularHomology R n)) :
     IsZero ((cokernel (Subobject.ofLE _ _
@@ -189,7 +199,7 @@ lemma isZero_homology_cokernel_singularChainFiltration {a b : ℤ} (hab : X a �
 variable (hX : Monotone X)
 
 /-- The quotient of two stages of the filtration of singular chains, as the cokernel of a
-transition map of the functor `CochainComplex.filtrationFunctor` of the filtration, is the
+transition map of the functor {name}`CochainComplex.filtrationFunctor` of the filtration, is the
 reindexed relative singular chain complex of the corresponding pair. -/
 private def cokernelFiltrationFunctorMapIso {a b : ℤ} (f : (a : EInt) ⟶ b) :
     cokernel ((CochainComplex.filtrationFunctor _
@@ -213,28 +223,28 @@ private lemma π_cokernelFiltrationFunctorMapIso_hom {a b : ℤ} (f : (a : EInt)
     congrArg (_ ≫ _ ≫ ·) <|
       congrArg (_ ≫ ·) (extendMap_π_comp_cokernelSingularChainComplexIso_hom R _)
 
-/-- **The spectral object of a filtered space.** For an increasing family `X : ℤ → Set Y` of
-subsets of a space `Y`, this is the spectral object of the filtration of the singular chains of
-`Y` by the singular chains of the `X q`. Its spectral sequence is
-`TauCeti.filteredSpaceSpectralSequence`. -/
+/-- *The spectral object of a filtered space.* For an increasing family {lean}`X : ℤ → Set Y` of
+subsets of a space {lean}`Y`, this is the spectral object of the filtration of the singular chains
+of {lean}`Y` by the singular chains of the $`X q`. Its spectral sequence is
+{forward}`TauCeti.filteredSpaceSpectralSequence`. -/
 abbrev filteredSpaceSpectralObject :=
   CochainComplex.spectralObject
     (CochainComplex.filtrationFunctor _
       (monotone_chainFiltration ((singularChainComplexFunctor A).obj R) hX))
 
-/-- **The spectral sequence of a filtered space.** For an increasing family `X : ℤ → Set Y` of
-subsets of a space `Y`, this is the spectral sequence of the filtration of the singular chains of
-`Y` by the singular chains of the `X q`, in the cohomological indexing of
-`CochainComplex.spectralSequence`: singular chains in degree `n` sit in degree `-n`. -/
+/-- *The spectral sequence of a filtered space.* For an increasing family {lean}`X : ℤ → Set Y` of
+subsets of a space {lean}`Y`, this is the spectral sequence of the filtration of the singular chains
+of {lean}`Y` by the singular chains of the $`X q`, in the cohomological indexing of
+{name}`CochainComplex.spectralSequence`: singular chains in degree $`n` sit in degree $`-n`. -/
 abbrev filteredSpaceSpectralSequence :=
   CochainComplex.spectralSequence
     (CochainComplex.filtrationFunctor _
       (monotone_chainFiltration ((singularChainComplexFunctor A).obj R) hX))
 
-/-- **The homology of a quotient of two stages of the filtration of a space.** For `a ≤ b`, the
-cohomology in degree `m = -n` of the quotient `F_b / F_a` of the filtration of the singular chains
-of `Y` by those of the `X q`, written as the cokernel of a transition map of
-`CochainComplex.filtrationFunctor`, is the relative singular homology `Hₙ(X b, X a)`. -/
+/-- *The homology of a quotient of two stages of the filtration of a space.* For $`a \le b`, the
+cohomology in degree $`m = -n` of the quotient $`F_b / F_a` of the filtration of the singular chains
+of {lean}`Y` by those of the $`X q`, written as the cokernel of a transition map of
+{name}`CochainComplex.filtrationFunctor`, is the relative singular homology $`H_n(X b, X a)`. -/
 def filteredSpaceCokernelHomologyIso {a b : ℤ} (hab : a ≤ b) (m : ℤ) (n : ℕ) (hn : m = -n) :
     (cokernel ((CochainComplex.filtrationFunctor _
       (monotone_chainFiltration ((singularChainComplexFunctor A).obj R) hX)).map
@@ -243,10 +253,10 @@ def filteredSpaceCokernelHomologyIso {a b : ℤ} (hab : a ≤ b) (m : ℤ) (n : 
   (homologyFunctor A _ m).mapIso (cokernelFiltrationFunctorMapIso R hX _) ≪≫
     extendHomologyIso _ ComplexShape.embeddingDownNat hn.symm
 
-/-- **The first page of the spectral sequence of a filtered space.** The object at `(p, q)` on the
-first page (numbered `2`, as in `CochainComplex.spectralSequence`) is the relative singular
-homology `Hₙ(X (q + 1), X q)`, where `p + q = -n`. The indices `q`, `q + 1` and `p + q` are given
-as `a`, `b` and `m` together with equations, for flexibility. -/
+/-- *The first page of the spectral sequence of a filtered space.* The object at $`(p, q)` on the
+first page (numbered $`2`, as in {name}`CochainComplex.spectralSequence`) is the relative singular
+homology $`H_n(X (q + 1), X q)`, where $`p + q = -n`. The indices $`q`, $`q + 1` and $`p + q` are
+given as {lean}`a`, {lean}`b` and {lean}`m` together with equations, for flexibility. -/
 def filteredSpaceSpectralSequenceFirstPageXIso (pq : ℤ × ℤ) (a b : ℤ) (ha : a = pq.2)
     (hb : b = pq.2 + 1) (m : ℤ) (hm : m = pq.1 + pq.2) (n : ℕ) (hn : m = -n) :
     ((filteredSpaceSpectralSequence R hX).page 2).X pq ≅
@@ -255,8 +265,8 @@ def filteredSpaceSpectralSequenceFirstPageXIso (pq : ℤ × ℤ) (a b : ℤ) (ha
     filteredSpaceCokernelHomologyIso R hX (by lia) m n hn
 
 /-- The identification of the first page with relative singular homology is the identification
-`TauCeti.chainFiltrationSpectralSequenceFirstPageXIso` of the first page with the homology of the
-cokernel of the map of singular chains of the pair, followed by the identification of that
+{name}`TauCeti.chainFiltrationSpectralSequenceFirstPageXIso` of the first page with the homology of
+the cokernel of the map of singular chains of the pair, followed by the identification of that
 cokernel with the relative singular chain complex. -/
 lemma filteredSpaceSpectralSequenceFirstPageXIso_hom (pq : ℤ × ℤ) (a b : ℤ) (ha : a = pq.2)
     (hb : b = pq.2 + 1) (m : ℤ) (hm : m = pq.1 + pq.2) (n : ℕ) (hn : m = -n) :
@@ -274,9 +284,9 @@ lemma filteredSpaceSpectralSequenceFirstPageXIso_hom (pq : ℤ × ℤ) (a b : �
       (Category.assoc _ _ _)).trans <|
       congrArg (_ ≫ ·) (extendHomologyIso_hom_naturality _ _ _)
 
-/-- The identification of the first page of the spectral sequence of a filtered space with
-relative singular homology only depends on the value of the total degree `m`, not on the equation
-`hm` that presents it. -/
+/-- The identification of the first page of the spectral sequence of a filtered space with relative
+singular homology only depends on the value of the total degree {lean}`m`, not on the equation
+{lean}`hm` that presents it. -/
 lemma filteredSpaceSpectralSequenceFirstPageXIso_congr (pq : ℤ × ℤ) (a b : ℤ) (ha : a = pq.2)
     (hb : b = pq.2 + 1) (m m' : ℤ) (hm : m = pq.1 + pq.2) (hm' : m' = pq.1 + pq.2) (n : ℕ)
     (hn : m = -n) (hn' : m' = -n) :
@@ -296,11 +306,12 @@ lemma filteredSpaceSpectralSequenceFirstPageXIso_inv_congr (pq : ℤ × ℤ) (a 
   subst ha hb ha' hb' hm hm'
   rw [eqToHom_refl, Category.id_comp]
 
-/-- **The homology of the quotients of the filtration of a space is natural in the stages.** For
-`a ≤ b ≤ c`, the map `H^m(F_c/F_a) ⟶ H^m(F_c/F_b)` induced by the inclusion `F_a ⊆ F_b` is, under
-`TauCeti.filteredSpaceCokernelHomologyIso`, the map `Hₙ(X c, X a) ⟶ Hₙ(X c, X b)` of relative
-singular homology induced by the identity of `X c`, the map from the total pair to the outer pair
-of the triple `(X c, X b, X a)`. -/
+/-- *The homology of the quotients of the filtration of a space is natural in the stages.* For
+$`a \le b \le c`, the map $`H^m(F_c/F_a) \longrightarrow H^m(F_c/F_b)` induced by the inclusion
+$`F_a \subseteq F_b` is, under {name}`TauCeti.filteredSpaceCokernelHomologyIso`, the map
+$`H_n(X c, X a) \longrightarrow H_n(X c, X b)` of relative singular homology induced by the identity
+of {lean}`X c`, the map from the total pair to the outer pair of the triple {lean}`(X c, X b, X a)`.
+-/
 @[reassoc]
 theorem homologyMap_cokernelMapOfLE_comp_filteredSpaceCokernelHomologyIso_hom {a b c : ℤ}
     (hab : a ≤ b) (hbc : b ≤ c) (m : ℤ) (n : ℕ) (hn : m = -n) :
@@ -349,13 +360,13 @@ theorem homologyMap_cokernelMapOfLE_comp_filteredSpaceCokernelHomologyIso_hom {a
           (extendHomologyIso_hom_naturality _ _ _) |>.trans (Category.assoc _ _ _).symm
 
 /-- The first page of the spectral sequence of a filtered space vanishes in positive total
-degree `p + q`, since singular chains are concentrated in nonpositive cohomological degrees. -/
+degree $`p + q`, since singular chains are concentrated in nonpositive cohomological degrees. -/
 lemma isZero_filteredSpaceSpectralSequence_page_two_X (pq : ℤ × ℤ) (h : 0 < pq.1 + pq.2) :
     IsZero (((filteredSpaceSpectralSequence R hX).page 2).X pq) :=
   isZero_chainFiltrationSpectralSequence_page_two_X _ hX pq h
 
 /-- A morphism between spectral sequences of filtered spaces is an isomorphism on every object of
-every page `r ≥ 2` as soon as it is one on the first page in nonpositive total degree, since the
+every page $`r \ge 2` as soon as it is one on the first page in nonpositive total degree, since the
 first pages vanish in positive total degree. -/
 private lemma isIso_hom_f_of_isIso_page_two {R' : A} {Y' : TopCat.{w}} {X' : ℤ → Set Y'}
     {hX' : Monotone X'}
@@ -370,10 +381,11 @@ private lemma isIso_hom_f_of_isIso_page_two {R' : A} {Y' : TopCat.{w}} {X' : ℤ
   obtain ⟨n, hn⟩ := Int.exists_eq_neg_ofNat hle
   exact h pq n hn
 
-/-- **Strong convergence of the spectral sequence of a finite filtration of a space.** If
-`X a = ∅` and `X b` is all of `Y`, then on every page `r ≥ 2` with `q - r + 2 ≤ a` and
-`b ≤ q + r - 1`, the object at `(p, q)` is the graded piece `F_{q+1} H / F_q H` of the filtration of
-the abutment in degree `p + q`, which is `H_{-(p+q)}(Y)` by `TauCeti.chainFiltrationAbutmentIso`. -/
+/-- *Strong convergence of the spectral sequence of a finite filtration of a space.* If
+{lean}`X a = ∅` and {lean}`X b` is all of {lean}`Y`, then on every page $`r \ge 2` with
+$`q - r + 2 \le a` and $`b \le q + r - 1`, the object at $`(p, q)` is the graded piece
+$`F_{q+1} H / F_q H` of the filtration of the abutment in degree $`p + q`, which is $`H_{-(p+q)}(Y)`
+by {name}`TauCeti.chainFiltrationAbutmentIso`. -/
 def filteredSpaceSpectralSequencePageXIsoGradedOfFinite {a b : ℤ} (ha : X a = ∅)
     (hb : X b = Set.univ) (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ) (hra : pq.2 - r + 2 ≤ a)
     (hrb : b ≤ pq.2 + r - 1) :
@@ -382,11 +394,12 @@ def filteredSpaceSpectralSequencePageXIsoGradedOfFinite {a b : ℤ} (ha : X a = 
   CochainComplex.filtrationSpectralSequencePageXIsoGradedOfFinite _ _
     (singularChainFiltration_eq_bot R ha) (chainFiltration_eq_top _ hb) r hr pq hra hrb
 
-/-- **The graded homology of a degenerate finite filtration of a space.** Let `X a = ∅` and
-`X b = Y`. If for every position `pq'` of the first page whose total degree differs by one from
-that of `pq` the object at `pq` or the object at `pq'` is zero, the graded piece
-`F_{q+1} H / F_q H` of the filtration of the abutment in degree `p + q`, which is `H_{-(p+q)}(Y)` by
-`TauCeti.chainFiltrationAbutmentIso`, is isomorphic to the object at `(p, q)` on the first page. -/
+/-- *The graded homology of a degenerate finite filtration of a space.* Let {lean}`X a = ∅` and
+$`X b = Y`. If for every position $`pq'` of the first page whose total degree differs by one from
+that of {lean}`pq` the object at {lean}`pq` or the object at $`pq'` is zero, the graded piece
+$`F_{q+1} H / F_q H` of the filtration of the abutment in degree $`p + q`, which is $`H_{-(p+q)}(Y)`
+by {name}`TauCeti.chainFiltrationAbutmentIso`, is isomorphic to the object at $`(p, q)` on the first
+page. -/
 lemma nonempty_cokernel_abutmentFiltrationMap_iso_page_two_X_of_isZero_or_isZero {a b : ℤ}
     (ha : X a = ∅) (hb : X b = Set.univ) {pq : ℤ × ℤ}
     (h : ∀ pq' : ℤ × ℤ, pq.1 + pq.2 + 1 = pq'.1 + pq'.2 ∨ pq'.1 + pq'.2 + 1 = pq.1 + pq.2 →
@@ -406,11 +419,11 @@ section ImageFiltration
 
 variable {k : Type w} [Ring k]
 
-/-- **The filtration of the abutment of a filtered space is the image filtration.** Under the
-identification `TauCeti.chainFiltrationAbutmentIso` of the abutment in degree `-n` with `Hₙ(Y; M)`,
-the `q`th piece of its filtration is the image of the map `Hₙ(X q; M) ⟶ Hₙ(Y; M)` induced by the
-inclusion of `X q`. This is the singular case of
-`TauCeti.range_abutmentFiltrationι_comp_chainFiltrationAbutmentIso_hom`. -/
+/-- *The filtration of the abutment of a filtered space is the image filtration.* Under the
+identification {name}`TauCeti.chainFiltrationAbutmentIso` of the abutment in degree $`-n` with
+$`H_n(Y; M)`, the {lean}`q`th piece of its filtration is the image of the map
+$`H_n(X q; M) \longrightarrow H_n(Y; M)` induced by the inclusion of {lean}`X q`. This is the
+singular case of {name}`TauCeti.range_abutmentFiltrationι_comp_chainFiltrationAbutmentIso_hom`. -/
 theorem range_filteredSpaceAbutmentFiltrationι_comp_chainFiltrationAbutmentIso_hom
     (M : ModuleCat.{w} k) (hX : Monotone X) (q : ℤ) (n : ℕ) :
     LinearMap.range ((filteredSpaceSpectralObject M hX).abutmentFiltrationι q (-n) ≫
@@ -422,11 +435,11 @@ theorem range_filteredSpaceAbutmentFiltrationι_comp_chainFiltrationAbutmentIso_
 
 end ImageFiltration
 
-/-- **The projection onto the top column of the spectral sequence of a filtered space.** If
-`X (q + 1)` is all of `Y`, then `Hₙ(Y)` is the piece `F_{q+1}` of the filtration of the abutment
-in degree `-n`, and this is its projection onto the graded piece `F_{q+1} / F_q`, the limit object
-`E∞` at `q` in degree `-n`. It is the singular case of `TauCeti.chainFiltrationToTopColumnEInfty`,
-which has the lemmas characterizing it. -/
+/-- *The projection onto the top column of the spectral sequence of a filtered space.* If
+{lean}`X (q + 1)` is all of {lean}`Y`, then $`H_n(Y)` is the piece $`F_{q+1}` of the filtration of
+the abutment in degree $`-n`, and this is its projection onto the graded piece $`F_{q+1} / F_q`, the
+limit object $`E_\infty` at {lean}`q` in degree $`-n`. It is the singular case of
+{name}`TauCeti.chainFiltrationToTopColumnEInfty`, which has the lemmas characterizing it. -/
 abbrev toFilteredSpaceTopColumnEInfty {q : ℤ} (hq : X (q + 1) = Set.univ) (n : ℕ) :
     (TopCat.toSSet.obj Y).homology R n ⟶ (filteredSpaceSpectralObject R hX).EInfty q (-n) :=
   chainFiltrationToTopColumnEInfty ((singularChainComplexFunctor A).obj R) hX hq n
@@ -437,8 +450,8 @@ instance {q : ℤ} (hq : X (q + 1) = Set.univ) (n : ℕ) :
     Epi (toFilteredSpaceTopColumnEInfty R hX hq n) :=
   inferInstanceAs (Epi (chainFiltrationToTopColumnEInfty _ hX hq n))
 
-/-- The projection onto the top column vanishes on a class `α ∈ Hₙ(Y; M)` exactly when `α` comes
-from the homology of `X q`. -/
+/-- The projection onto the top column vanishes on a class $`\alpha \in H_n(Y; M)` exactly when
+{lean}`α` comes from the homology of {lean}`X q`. -/
 theorem toFilteredSpaceTopColumnEInfty_eq_zero_iff {k : Type w} [Ring k] (M : ModuleCat.{w} k)
     (hX : Monotone X) {q : ℤ} (hq : X (q + 1) = Set.univ) {n : ℕ}
     (α : ((TopCat.toSSet.obj Y).homology M n : ModuleCat.{w} k)) :
@@ -451,23 +464,25 @@ section FirstDifferential
 
 variable (q : ℤ)
 
-/-- The triple `(X (q + 1), X q, X (q - 1))` of three consecutive stages of a filtration. -/
+/-- The triple {lean}`(X (q + 1), X q, X (q - 1))` of three consecutive stages of a filtration. -/
 private abbrev filtrationTriple : TopTriple.{w} :=
   TopTriple.ofInclusions (hX (by lia : q - 1 ≤ q)) (hX (by lia : q ≤ q + 1))
 
-/-- The transition map `F_a ⟶ F_b` of the functor of the filtration of singular chains. -/
+/-- The transition map $`F_a \longrightarrow F_b` of the functor of the filtration of singular
+chains. -/
 private abbrev fMap {a b : ℤ} (h : (a : EInt) ≤ b) :=
   (CochainComplex.filtrationFunctor _
     (monotone_chainFiltration ((singularChainComplexFunctor A).obj R) hX)).map (homOfLE h)
 
-/-- The sequence `F_q/F_{q-1} ⟶ F_{q+1}/F_{q-1} ⟶ F_{q+1}/F_q` of graded pieces: the sequence
-`TauCeti.cokernelCompSequence` of the transition maps `F_{q-1} ⟶ F_q ⟶ F_{q+1}`. -/
+/-- The sequence $`F_q/F_{q-1} \longrightarrow F_{q+1}/F_{q-1} \longrightarrow F_{q+1}/F_q` of
+graded pieces: the sequence {name}`TauCeti.cokernelCompSequence` of the transition maps
+$`F_{q-1} \longrightarrow F_q \longrightarrow F_{q+1}`. -/
 private abbrev gradedShortComplex : ShortComplex (CochainComplex A ℤ) :=
   cokernelCompSequence (fMap R hX (by simp : ((q - 1 : ℤ) : EInt) ≤ q))
     (fMap R hX (by simp : (q : EInt) ≤ ((q + 1 : ℤ) : EInt)))
 
-/-- The reindexed relative singular chain sequence of the triple `(X (q + 1), X q, X (q - 1))`,
-written with the pairs of the filtration. -/
+/-- The reindexed relative singular chain sequence of the triple
+{lean}`(X (q + 1), X q, X (q - 1))`, written with the pairs of the filtration. -/
 private abbrev tripleShortComplex : ShortComplex (CochainComplex A ℤ) :=
   ShortComplex.mk
     (X₁ := ((TopPair.ofInclusion (hX (by lia : q - 1 ≤ q))).singularChainComplex R).extend
@@ -486,8 +501,9 @@ private abbrev tripleShortComplex : ShortComplex (CochainComplex A ℤ) :=
 private lemma tripleShortComplex_shortExact : (tripleShortComplex R hX q).ShortExact :=
   ((filtrationTriple hX q).shortExact_singularChainComplexShortComplex R).extend _
 
-/-- The quotient maps from the chains of `X q` modulo those of `X (q - 1)` and of `X (q + 1)`
-modulo those of `X (q - 1)`, compared through the triple `(X (q + 1), X q, X (q - 1))`. -/
+/-- The quotient maps from the chains of {lean}`X q` modulo those of {lean}`X (q - 1)` and of
+{lean}`X (q + 1)` modulo those of {lean}`X (q - 1)`, compared through the triple
+{lean}`(X (q + 1), X q, X (q - 1))`. -/
 private lemma extendMap_π_comp_innerToTotal :
     extendMap ((TopPair.ofInclusion (hX (by lia : q - 1 ≤ q))).singularChainComplexπ R)
         ComplexShape.embeddingDownNat ≫
@@ -513,7 +529,7 @@ private lemma extendMap_π_comp_totalToOuter :
     ((filtrationTriple hX q).singularChainComplexπ_comp_totalToOuter R)
 
 /-- The identification of the sequence of graded pieces with the reindexed relative singular
-chain sequence of the triple `(X (q + 1), X q, X (q - 1))`. -/
+chain sequence of the triple {lean}`(X (q + 1), X q, X (q - 1))`. -/
 private def gradedShortComplexHom : gradedShortComplex R hX q ⟶ tripleShortComplex R hX q where
   τ₁ := (cokernelFiltrationFunctorMapIso R hX _).hom
   τ₂ := (cokernelIsoOfEq (Functor.map_comp _ _ _).symm ≪≫
@@ -553,8 +569,8 @@ private def gradedShortComplexHom : gradedShortComplex R hX q ⟶ tripleShortCom
       congrArg (_ ≫ ·) (extendMap_π_comp_totalToOuter R hX q))
 
 /-- The connecting maps of the sequence of graded pieces and of the triple
-`(X (q + 1), X q, X (q - 1))` agree under the identifications of the graded pieces with relative
-singular chains. -/
+{lean}`(X (q + 1), X q, X (q - 1))` agree under the identifications of the graded pieces with
+relative singular chains. -/
 private lemma δ_comp_extendHomologyIso_hom (n : ℕ) (m₀ m₁ : ℤ) (h₀ : m₀ = -(n + 1 : ℕ))
     (h₁ : m₁ = -n) (h : (ComplexShape.up ℤ).Rel m₀ m₁) :
     (cokernelCompSequence_shortExact _ _).δ m₀ m₁ h ≫
@@ -570,10 +586,11 @@ private lemma δ_comp_extendHomologyIso_hom (n : ℕ) (m₀ m₁ : ℤ) (h₀ : 
     ((filtrationTriple hX q).shortExact_singularChainComplexShortComplex R)
     ComplexShape.embeddingDownNat (by simp) h₀.symm h₁.symm h)
 
-/-- **The first differential of the spectral sequence of a filtered space.** Under the
-identifications of the first page with relative singular homology, the differential from `(p, q)`
-to `(p + 2, q - 1)` is the connecting map `Hₙ₊₁(X (q + 1), X q) ⟶ Hₙ(X q, X (q - 1))` of the triple
-`(X (q + 1), X q, X (q - 1))`, where `p + q = -(n + 1)`. -/
+/-- *The first differential of the spectral sequence of a filtered space.* Under the identifications
+of the first page with relative singular homology, the differential from $`(p, q)` to
+$`(p + 2, q - 1)` is the connecting map
+$`H_{n+1}(X (q + 1), X q) \longrightarrow H_n(X q, X (q - 1))` of the triple
+{lean}`(X (q + 1), X q, X (q - 1))`, where $`p + q = -(n + 1)`. -/
 theorem filteredSpaceSpectralSequence_first_page_d_eq (p : ℤ) (n : ℕ)
     (hn : p + q = -(n + 1 : ℕ)) :
     ((filteredSpaceSpectralSequence R hX).page 2).d (p, q) (p + 2, q - 1) =
@@ -608,19 +625,19 @@ variable {Y' Y'' : TopCat.{w}} {X' : ℤ → Set Y'} (hX' : Monotone X') {X'' : 
   (hX'' : Monotone X'') (g : Y ⟶ Y') (hg : ∀ q, Set.MapsTo g (X q) (X' q))
 
 include g hg in
-/-- **The morphism of spectral sequences induced by a map of filtered spaces.** A continuous map
-`g : Y ⟶ Y'` carrying each `X q` into `X' q` induces a morphism from the spectral sequence of the
-filtration of `Y` by the `X q` to that of the filtration of `Y'` by the `X' q`. On the first page
-it is the map induced by `g` on the relative singular homology of the steps
-(`TauCeti.filteredSpaceSpectralSequenceFirstPageXIso_hom_naturality`). -/
+/-- *The morphism of spectral sequences induced by a map of filtered spaces.* A continuous map
+$`g : Y \longrightarrow Y'` carrying each $`X q` into $`X' q` induces a morphism from the spectral
+sequence of the filtration of {lean}`Y` by the $`X q` to that of the filtration of {lean}`Y'` by the
+$`X' q`. On the first page it is the map induced by {lean}`g` on the relative singular homology of
+the steps ({forward}`TauCeti.filteredSpaceSpectralSequenceFirstPageXIso_hom_naturality`). -/
 def filteredSpaceSpectralSequenceMap :
     filteredSpaceSpectralSequence R hX ⟶ filteredSpaceSpectralSequence R hX' :=
   Abelian.SpectralObject.spectralSequenceMap Abelian.SpectralObject.coreE₂Cohomological
     (CochainComplex.spectralObjectMap (chainFiltrationMap (𝟙 _) hX hX' g hg))
 
 include g hg in
-/-- `TauCeti.filteredSpaceSpectralSequenceMap` is the morphism of spectral sequences of the
-morphism of spectral objects of `TauCeti.chainFiltrationMap` for the identity of singular
+/-- {name}`TauCeti.filteredSpaceSpectralSequenceMap` is the morphism of spectral sequences of the
+morphism of spectral objects of {name}`TauCeti.chainFiltrationMap` for the identity of singular
 chains. -/
 lemma filteredSpaceSpectralSequenceMap_def :
     filteredSpaceSpectralSequenceMap R hX hX' g hg =
@@ -654,30 +671,30 @@ lemma filteredSpaceSpectralSequenceMap_comp (g' : Y' ⟶ Y'')
     Abelian.SpectralObject.spectralSequenceMap_comp]
 
 include g hg in
-/-- The map of pairs `(X b, X a) ⟶ (X' b, X' a)` induced by a map `g` carrying each `X q` into
-`X' q`, for `a ≤ b`. -/
+/-- The map of pairs $`(X b, X a) \longrightarrow (X' b, X' a)` induced by a map {lean}`g` carrying
+each $`X q` into $`X' q`, for $`a \le b`. -/
 def filteredSpaceStepMap {a b : ℤ} (hab : a ≤ b) :
     TopPair.ofInclusion (hX hab) ⟶ TopPair.ofInclusion (hX' hab) :=
   TopPair.ofInclusionMap _ _ ⟨(hg b).restrict, g.hom.continuous.restrict (hg b)⟩
     fun _ hx ↦ hg a hx
 
-/-- The ambient component of the map of pairs `(X b, X a) ⟶ (X' b, X' a)` induced by `g` sends
-`x` to `g x`. -/
+/-- The ambient component of the map of pairs $`(X b, X a) \longrightarrow (X' b, X' a)` induced by
+{lean}`g` sends {lean}`x` to $`g(x)`. -/
 @[simp]
 lemma filteredSpaceStepMap_fst_apply {a b : ℤ} (hab : a ≤ b)
     (x : (TopPair.ofInclusion (hX hab)).fst) :
     (TopPair.Hom.fst (filteredSpaceStepMap hX hX' g hg hab) x).val = g x.val :=
   congrArg Subtype.val (TopPair.ofInclusionMap_fst_apply _ _ x)
 
-/-- The subspace component of the map of pairs `(X b, X a) ⟶ (X' b, X' a)` induced by `g` sends
-`x` to `g x`. -/
+/-- The subspace component of the map of pairs $`(X b, X a) \longrightarrow (X' b, X' a)` induced by
+{lean}`g` sends {lean}`x` to $`g(x)`. -/
 @[simp]
 lemma filteredSpaceStepMap_snd_apply {a b : ℤ} (hab : a ≤ b)
     (x : (TopPair.ofInclusion (hX hab)).snd) :
     (TopPair.Hom.snd (filteredSpaceStepMap hX hX' g hg hab) x).val = g x.val :=
   TopPair.ofInclusionMap_snd_apply _ _ x
 
-/-- The identity of a filtered space induces the identity of each pair `(X b, X a)`. -/
+/-- The identity of a filtered space induces the identity of each pair {lean}`(X b, X a)`. -/
 @[simp]
 lemma filteredSpaceStepMap_id (h : ∀ q, Set.MapsTo (𝟙 Y : Y ⟶ Y) (X q) (X q)) {a b : ℤ}
     (hab : a ≤ b) : filteredSpaceStepMap hX hX (𝟙 Y) h hab = 𝟙 _ := by
@@ -686,7 +703,7 @@ lemma filteredSpaceStepMap_id (h : ∀ q, Set.MapsTo (𝟙 Y : Y ⟶ Y) (X q) (X
   exact Subtype.ext (filteredSpaceStepMap_fst_apply hX hX _ h hab x)
 
 /-- A composite of maps of filtered spaces induces the composite of the maps of pairs
-`(X b, X a) ⟶ (X' b, X' a) ⟶ (X'' b, X'' a)`. -/
+$`(X b, X a) \longrightarrow (X' b, X' a) \longrightarrow (X'' b, X'' a)`. -/
 @[reassoc]
 lemma filteredSpaceStepMap_comp (g' : Y' ⟶ Y'') (hg' : ∀ q, Set.MapsTo g' (X' q) (X'' q))
     (hgg' : ∀ q, Set.MapsTo (g ≫ g') (X q) (X'' q)) {a b : ℤ} (hab : a ≤ b) :
@@ -697,8 +714,9 @@ lemma filteredSpaceStepMap_comp (g' : Y' ⟶ Y'') (hg' : ∀ q, Set.MapsTo g' (X
   ext x
   exact Subtype.ext (by simp)
 
-/-- The ambient component of the map of pairs `(X b, X a) ⟶ (X' b, X' a)` induced by `g` is the
-subspace component of the map of pairs `(Y, X b) ⟶ (Y', X' b)` induced by `g`. -/
+/-- The ambient component of the map of pairs $`(X b, X a) \longrightarrow (X' b, X' a)` induced by
+{lean}`g` is the subspace component of the map of pairs $`(Y, X b) \longrightarrow (Y', X' b)`
+induced by {lean}`g`. -/
 private lemma fst_filteredSpaceStepMap {a b : ℤ} (hab : a ≤ b) :
     TopPair.Hom.fst (filteredSpaceStepMap hX hX' g hg hab) =
       TopPair.Hom.snd (TopPair.ofSubsetMap g (hg b)) := by
@@ -706,8 +724,8 @@ private lemma fst_filteredSpaceStepMap {a b : ℤ} (hab : a ≤ b) :
   exact Subtype.ext <| (filteredSpaceStepMap_fst_apply hX hX' g hg hab x).trans
     (TopPair.ofSubsetMap_snd_apply g (hg b) x).symm
 
-/-- On the stage `F_b`, identified with the singular chains of `X b`, the morphism of filtrations
-induced by `g` is the chain map induced by the restriction of `g`. -/
+/-- On the stage $`F_b`, identified with the singular chains of {lean}`X b`, the morphism of
+filtrations induced by {lean}`g` is the chain map induced by the restriction of {lean}`g`. -/
 @[reassoc]
 private lemma chainFiltrationMap_app_comp_singularChainFiltrationIso_hom (b : ℤ) :
     (chainFiltrationMap (𝟙 _) hX hX' g hg).app b ≫
@@ -734,8 +752,9 @@ private lemma chainFiltrationMap_app_comp_singularChainFiltrationIso_hom (b : �
   simpa only [reassoc_of% (e hX), e hX', NatTrans.id_app, Category.comp_id] using
     chainFiltrationMap_app_comp_filtrationFunctorObjIsoOfEqMk_hom (𝟙 _) hX hX' g hg b
 
-/-- On the graded pieces `F_b / F_a`, identified with relative singular chains, the morphism of
-filtrations induced by `g` is the chain map induced by `g` on the pairs `(X b, X a)`. -/
+/-- On the graded pieces $`F_b / F_a`, identified with relative singular chains, the morphism of
+filtrations induced by {lean}`g` is the chain map induced by {lean}`g` on the pairs
+{lean}`(X b, X a)`. -/
 private lemma cokernelMap_comp_cokernelFiltrationFunctorMapIso_hom {a b : ℤ}
     (f : (a : EInt) ⟶ b) :
     cokernel.map _ _ _ _ ((chainFiltrationMap (𝟙 _) hX hX' g hg).naturality f).symm ≫
@@ -765,11 +784,12 @@ private lemma cokernelMap_comp_cokernelFiltrationFunctorMapIso_hom {a b : ℤ}
   rw [← h]
   exact congrArg (_ ≫ ·) <| congrArg (_ ≫ ·) (Category.assoc _ _ _).symm
 
-/-- **The morphism of spectral sequences of a map of filtered spaces on the first page.** Let
-`g : Y ⟶ Y'` carry each `X q` into `X' q`. Under the identifications of the first pages with
-relative singular homology (`TauCeti.filteredSpaceSpectralSequenceFirstPageXIso`), the morphism of
-spectral sequences induced by `g` is, at `(p, q)`, the map
-`Hₙ(X (q + 1), X q) ⟶ Hₙ(X' (q + 1), X' q)` induced by `g`, where `p + q = -n`. -/
+/-- *The morphism of spectral sequences of a map of filtered spaces on the first page.* Let
+$`g : Y \longrightarrow Y'` carry each $`X q` into $`X' q`. Under the identifications of the first
+pages with relative singular homology ({name}`TauCeti.filteredSpaceSpectralSequenceFirstPageXIso`),
+the morphism of spectral sequences induced by {lean}`g` is, at $`(p, q)`, the map
+$`H_n(X (q + 1), X q) \longrightarrow H_n(X' (q + 1), X' q)` induced by {lean}`g`, where
+$`p + q = -n`. -/
 @[reassoc]
 theorem filteredSpaceSpectralSequenceFirstPageXIso_hom_naturality (pq : ℤ × ℤ) (a b : ℤ)
     (ha : a = pq.2) (hb : b = pq.2 + 1) (m : ℤ) (hm : m = pq.1 + pq.2) (n : ℕ) (hn : m = -n) :
@@ -793,10 +813,11 @@ theorem filteredSpaceSpectralSequenceFirstPageXIso_hom_naturality (pq : ℤ × �
           (HomologicalComplex.homologyMap (cokernelFiltrationFunctorMapIso R hX _).hom m ≫ ·)
           (extendHomologyIso_hom_naturality _ _ _)).trans (Category.assoc _ _ _).symm
 
-/-- **The comparison theorem for maps of filtered spaces.** If a map `g : Y ⟶ Y'` carrying each
-`X q` into `X' q` induces isomorphisms `Hₙ(X (q + 1), X q) ≅ Hₙ(X' (q + 1), X' q)` for every `q`
-and `n`, then the induced morphism of spectral sequences is an isomorphism of spectral sequences,
-so in particular an isomorphism on every object of every page `r ≥ 2`. -/
+/-- *The comparison theorem for maps of filtered spaces.* If a map $`g : Y \longrightarrow Y'`
+carrying each $`X q` into $`X' q` induces isomorphisms
+$`H_n(X (q + 1), X q) \cong H_n(X' (q + 1), X' q)` for every $`q` and $`n`, then the induced
+morphism of spectral sequences is an isomorphism of spectral sequences, so in particular an
+isomorphism on every object of every page $`r \ge 2`. -/
 theorem isIso_filteredSpaceSpectralSequenceMap
     (h : ∀ (q : ℤ) (n : ℕ), IsIso (TopPair.singularHomologyMap
       (filteredSpaceStepMap hX hX' g hg (Int.le_add_one le_rfl : q ≤ q + 1)) R n)) :
@@ -810,8 +831,8 @@ theorem isIso_filteredSpaceSpectralSequenceMap
   rw [e]
   infer_instance
 
-/-- Outside `[a, b)`, the relative singular homology `Hₙ(X (q + 1), X q)` of a filtration with
-`X a = ∅` and `X b = Y` vanishes: both subspaces are empty, or both are everything. -/
+/-- Outside $`[a, b)`, the relative singular homology $`H_n(X (q + 1), X q)` of a filtration with
+{lean}`X a = ∅` and $`X b = Y` vanishes: both subspaces are empty, or both are everything. -/
 private lemma isZero_singularHomology_ofInclusion_of_notMem_Ico {a b q : ℤ} (ha : X a = ∅)
     (hb : X b = Set.univ) (hq : q ∉ Set.Ico a b) (n : ℕ) :
     IsZero ((TopPair.ofInclusion (hX (Int.le_add_one le_rfl : q ≤ q + 1))).singularHomology R n) :=
@@ -820,11 +841,12 @@ private lemma isZero_singularHomology_ofInclusion_of_notMem_Ico {a b q : ℤ} (h
     · exact absurd (hX (by lia : q + 1 ≤ a) y.property) (by simp [ha])
     · exact ⟨⟨y.val, hX (not_lt.1 hq) (hb ▸ Set.mem_univ y.val)⟩, rfl⟩) n
 
-/-- **The comparison theorem for maps of finite filtrations of spaces.** Let `g : Y ⟶ Y'` carry
-each `X q` into `X' q`, for finite filtrations: `X a` and `X' a` are empty, and `X b` and `X' b`
-are everything. If for every `a ≤ q < b` the map of pairs `(X (q + 1), X q) ⟶ (X' (q + 1), X' q)`
-induced by `g` gives isomorphisms in relative singular homology, then `g` induces isomorphisms
-`Hₙ(Y) ⟶ Hₙ(Y')` in singular homology. -/
+/-- *The comparison theorem for maps of finite filtrations of spaces.* Let
+$`g : Y \longrightarrow Y'` carry each $`X q` into $`X' q`, for finite filtrations: {lean}`X a` and
+{lean}`X' a` are empty, and {lean}`X b` and {lean}`X' b` are everything. If for every $`a \le q < b`
+the map of pairs $`(X (q + 1), X q) \longrightarrow (X' (q + 1), X' q)` induced by {lean}`g` gives
+isomorphisms in relative singular homology, then {lean}`g` induces isomorphisms
+$`H_n(Y) \longrightarrow H_n(Y')` in singular homology. -/
 theorem isIso_singularHomologyFunctor_map_of_isIso_singularHomologyMap {a b : ℤ} (ha : X a = ∅)
     (ha' : X' a = ∅) (hb : X b = Set.univ) (hb' : X' b = Set.univ)
     (h : ∀ q, a ≤ q → q < b → ∀ n : ℕ, IsIso (TopPair.singularHomologyMap
@@ -854,10 +876,10 @@ theorem isIso_singularHomologyFunctor_map_of_isIso_singularHomologyMap {a b : �
   rw [← e]
   infer_instance
 
-/-- **A homeomorphism of filtered spaces induces an isomorphism of spectral sequences.** If an
-isomorphism `e : Y ≅ Y'` in `TopCat` carries each `X q` into `X' q` and its inverse carries each
-`X' q` into `X q`, the morphisms of spectral sequences induced by `e` and by its inverse are
-inverse to each other. -/
+/-- *A homeomorphism of filtered spaces induces an isomorphism of spectral sequences.* If an
+isomorphism $`e : Y \cong Y'` in {name}`TopCat` carries each $`X q` into $`X' q` and its inverse
+carries each $`X' q` into $`X q`, the morphisms of spectral sequences induced by {lean}`e` and by
+its inverse are inverse to each other. -/
 def filteredSpaceSpectralSequenceIso (e : Y ≅ Y') (he : ∀ q, Set.MapsTo e.hom (X q) (X' q))
     (he' : ∀ q, Set.MapsTo e.inv (X' q) (X q)) :
     filteredSpaceSpectralSequence R hX ≅ filteredSpaceSpectralSequence R hX' where
@@ -897,9 +919,9 @@ section CoefficientNaturality
 
 variable {R} {R' R'' : A} (φ : R ⟶ R') (ψ : R' ⟶ R'')
 
-/-- A morphism of coefficients `φ : R ⟶ R'` carries the singular chains of `X q` with coefficients
-in `R` into those with coefficients in `R'`, compatibly with the inclusions into the chains of
-`Y`. -/
+/-- A morphism of coefficients $`\varphi : R \longrightarrow R'` carries the singular chains of
+{lean}`X q` with coefficients in {lean}`R` into those with coefficients in {lean}`R'`, compatibly
+with the inclusions into the chains of {lean}`Y`. -/
 @[reassoc]
 private lemma chainFiltrationι_coefficient_naturality (q : ℤ) :
     extendMap (((singularChainComplexFunctor A).map φ).app (TopPair.ofSubset (X q)).snd)
@@ -916,11 +938,12 @@ private lemma chainFiltrationι_coefficient_naturality (q : ℤ) :
       (((singularChainComplexFunctor A).map φ).naturality
         (TopPair.ofSubset (X q)).map).symm).trans (extendMap_comp _ _ _)
 
-/-- **The morphism of filtered complexes induced by a morphism of coefficients.** A morphism
-`φ : R ⟶ R'` in the coefficient category induces, on the singular chains of `Y`, a morphism from
-the filtration by the singular chains of the `X q` with coefficients in `R` to the same filtration
-with coefficients in `R'`. It is `TauCeti.chainFiltrationMap` for the natural transformation of
-singular chain functors induced by `φ` and the identity of `Y`. -/
+/-- *The morphism of filtered complexes induced by a morphism of coefficients.* A morphism
+$`\varphi : R \longrightarrow R'` in the coefficient category induces, on the singular chains of
+{lean}`Y`, a morphism from the filtration by the singular chains of the $`X q` with coefficients in
+{lean}`R` to the same filtration with coefficients in {lean}`R'`. It is
+{name}`TauCeti.chainFiltrationMap` for the natural transformation of singular chain functors induced
+by {lean}`φ` and the identity of {lean}`Y`. -/
 def filteredSpaceCoefficientFiltrationMap :
     CochainComplex.filtrationFunctor _
         (monotone_chainFiltration ((singularChainComplexFunctor A).obj R) hX) ⟶
@@ -929,8 +952,8 @@ def filteredSpaceCoefficientFiltrationMap :
   chainFiltrationMap ((singularChainComplexFunctor A).map φ) hX hX (𝟙 Y) fun q ↦ by
     simpa using Set.mapsTo_id (X q)
 
-/-- The components of `TauCeti.filteredSpaceCoefficientFiltrationMap` are the restrictions of the
-chain map induced by the morphism of coefficients. -/
+/-- The components of {name}`TauCeti.filteredSpaceCoefficientFiltrationMap` are the restrictions of
+the chain map induced by the morphism of coefficients. -/
 @[reassoc (attr := simp)]
 lemma filteredSpaceCoefficientFiltrationMap_app_comp (a : EInt) :
     (filteredSpaceCoefficientFiltrationMap hX φ).app a ≫
@@ -962,18 +985,19 @@ lemma filteredSpaceCoefficientFiltrationMap_comp :
     filteredSpaceCoefficientFiltrationMap_app_comp_assoc, ← extendMap_comp,
     CategoryTheory.Functor.map_comp]
 
-/-- **The morphism of spectral sequences induced by a morphism of coefficients.** A morphism
-`φ : R ⟶ R'` induces a morphism from the spectral sequence of the filtration of `Y` by the `X q`
-with coefficients in `R` to the one with coefficients in `R'`. On the first page it is the map
-induced by `φ` on the relative singular homology of the steps
-(`TauCeti.filteredSpaceSpectralSequenceFirstPageXIso_hom_coefficient_naturality`). -/
+/-- *The morphism of spectral sequences induced by a morphism of coefficients.* A morphism
+$`\varphi : R \longrightarrow R'` induces a morphism from the spectral sequence of the filtration of
+{lean}`Y` by the $`X q` with coefficients in {lean}`R` to the one with coefficients in {lean}`R'`.
+On the first page it is the map induced by {lean}`φ` on the relative singular homology of the steps
+({forward}`TauCeti.filteredSpaceSpectralSequenceFirstPageXIso_hom_coefficient_naturality`). -/
 def filteredSpaceSpectralSequenceCoefficientMap :
     filteredSpaceSpectralSequence R hX ⟶ filteredSpaceSpectralSequence R' hX :=
   Abelian.SpectralObject.spectralSequenceMap Abelian.SpectralObject.coreE₂Cohomological
     (CochainComplex.spectralObjectMap (filteredSpaceCoefficientFiltrationMap hX φ))
 
-/-- `TauCeti.filteredSpaceSpectralSequenceCoefficientMap` is the morphism of spectral sequences of
-the morphism of spectral objects of `TauCeti.filteredSpaceCoefficientFiltrationMap`. -/
+/-- {name}`TauCeti.filteredSpaceSpectralSequenceCoefficientMap` is the morphism of spectral
+sequences of the morphism of spectral objects of
+{name}`TauCeti.filteredSpaceCoefficientFiltrationMap`. -/
 lemma filteredSpaceSpectralSequenceCoefficientMap_def :
     filteredSpaceSpectralSequenceCoefficientMap hX φ =
       Abelian.SpectralObject.spectralSequenceMap Abelian.SpectralObject.coreE₂Cohomological
@@ -999,10 +1023,11 @@ lemma filteredSpaceSpectralSequenceCoefficientMap_comp :
     filteredSpaceSpectralSequenceCoefficientMap_def, filteredSpaceCoefficientFiltrationMap_comp,
     CochainComplex.spectralObjectMap_comp, Abelian.SpectralObject.spectralSequenceMap_comp]
 
-/-- **The isomorphism of spectral sequences induced by an isomorphism of coefficients.** An
-isomorphism `e : R ≅ R'` induces an isomorphism from the spectral sequence of the filtration of `Y`
-by the `X q` with coefficients in `R` to the one with coefficients in `R'`, with the morphisms
-`TauCeti.filteredSpaceSpectralSequenceCoefficientMap` of `e` and of its inverse. -/
+/-- *The isomorphism of spectral sequences induced by an isomorphism of coefficients.* An
+isomorphism $`e : R \cong R'` induces an isomorphism from the spectral sequence of the filtration of
+{lean}`Y` by the $`X q` with coefficients in {lean}`R` to the one with coefficients in {lean}`R'`,
+with the morphisms {name}`TauCeti.filteredSpaceSpectralSequenceCoefficientMap` of {lean}`e` and of
+its inverse. -/
 def filteredSpaceSpectralSequenceCoefficientIso (e : R ≅ R') :
     filteredSpaceSpectralSequence R hX ≅ filteredSpaceSpectralSequence R' hX where
   hom := filteredSpaceSpectralSequenceCoefficientMap hX e.hom
@@ -1030,8 +1055,9 @@ lemma filteredSpaceSpectralSequenceCoefficientIso_inv (e : R ≅ R') :
       filteredSpaceSpectralSequenceCoefficientMap hX e.inv :=
   (rfl)
 
-/-- On the stage `F_b`, identified with the singular chains of `X b`, the morphism of filtrations
-induced by `φ` is the chain map induced by `φ` on the singular chains of `X b`. -/
+/-- On the stage $`F_b`, identified with the singular chains of {lean}`X b`, the morphism of
+filtrations induced by {lean}`φ` is the chain map induced by {lean}`φ` on the singular chains of
+{lean}`X b`. -/
 @[reassoc]
 private lemma filteredSpaceCoefficientFiltrationMap_app_comp_chainFiltrationIso_hom
     (b : ℤ) :
@@ -1053,9 +1079,9 @@ private lemma filteredSpaceCoefficientFiltrationMap_app_comp_chainFiltrationIso_
   exact (filteredSpaceCoefficientFiltrationMap_app_comp hX φ (b : EInt)).trans
     (Category.assoc _ _ _)
 
-/-- On the graded pieces `F_b / F_a`, identified with relative singular chains, the morphism of
-filtrations induced by `φ` is the chain map induced by `φ` on the relative singular chains of the
-pair `(X b, X a)`. -/
+/-- On the graded pieces $`F_b / F_a`, identified with relative singular chains, the morphism of
+filtrations induced by {lean}`φ` is the chain map induced by {lean}`φ` on the relative singular
+chains of the pair {lean}`(X b, X a)`. -/
 private lemma cokernelMap_comp_cokernelFiltrationFunctorMapIso_hom_coefficient {a b : ℤ}
     (f : (a : EInt) ⟶ b) :
     cokernel.map _ _ _ _ ((filteredSpaceCoefficientFiltrationMap hX φ).naturality f).symm ≫
@@ -1086,12 +1112,13 @@ private lemma cokernelMap_comp_cokernelFiltrationFunctorMapIso_hom_coefficient {
   rw [← h]
   exact congrArg (_ ≫ ·) <| congrArg (_ ≫ ·) (Category.assoc _ _ _).symm
 
-/-- **The morphism of spectral sequences of a morphism of coefficients on the first page.** Let
-`φ : R ⟶ R'` be a morphism of coefficients. Under the identifications of the first pages with
-relative singular homology (`TauCeti.filteredSpaceSpectralSequenceFirstPageXIso`), the morphism of
-spectral sequences induced by `φ` is, at `(p, q)`, the map
-`Hₙ(X (q + 1), X q; R) ⟶ Hₙ(X (q + 1), X q; R')` induced by `φ` on relative singular chains,
-where `p + q = -n`. -/
+/-- *The morphism of spectral sequences of a morphism of coefficients on the first page.* Let
+$`\varphi : R \longrightarrow R'` be a morphism of coefficients. Under the identifications of the
+first pages with relative singular homology
+({name}`TauCeti.filteredSpaceSpectralSequenceFirstPageXIso`), the morphism of spectral sequences
+induced by {lean}`φ` is, at $`(p, q)`, the map
+$`H_n(X (q + 1), X q; R) \longrightarrow H_n(X (q + 1), X q; R')` induced by {lean}`φ` on relative
+singular chains, where $`p + q = -n`. -/
 @[reassoc]
 theorem filteredSpaceSpectralSequenceFirstPageXIso_hom_coefficient_naturality (pq : ℤ × ℤ)
     (a b : ℤ) (ha : a = pq.2) (hb : b = pq.2 + 1) (m : ℤ) (hm : m = pq.1 + pq.2) (n : ℕ)
@@ -1115,10 +1142,11 @@ theorem filteredSpaceSpectralSequenceFirstPageXIso_hom_coefficient_naturality (p
           (HomologicalComplex.homologyMap (cokernelFiltrationFunctorMapIso R hX _).hom m ≫ ·)
           (extendHomologyIso_hom_naturality _ _ _)).trans (Category.assoc _ _ _).symm
 
-/-- **The comparison theorem for morphisms of coefficients.** If a morphism of coefficients
-`φ : R ⟶ R'` induces isomorphisms `Hₙ(X (q + 1), X q; R) ≅ Hₙ(X (q + 1), X q; R')` for every `q`
-and `n`, then the induced morphism of spectral sequences is an isomorphism of spectral sequences,
-so in particular an isomorphism on every object of every page `r ≥ 2`. -/
+/-- *The comparison theorem for morphisms of coefficients.* If a morphism of coefficients
+$`\varphi : R \longrightarrow R'` induces isomorphisms
+$`H_n(X (q + 1), X q; R) \cong H_n(X (q + 1), X q; R')` for every $`q` and $`n`, then the induced
+morphism of spectral sequences is an isomorphism of spectral sequences, so in particular an
+isomorphism on every object of every page $`r \ge 2`. -/
 theorem isIso_filteredSpaceSpectralSequenceCoefficientMap
     (h : ∀ (q : ℤ) (n : ℕ), IsIso (HomologicalComplex.homologyMap
       (((SSetPair.chainComplexFunctor A).map φ).app (TopPair.toSSetPair.obj
@@ -1146,7 +1174,7 @@ lemma chainFiltrationMap_comp_filteredSpaceCoefficientFiltrationMap :
       filteredSpaceCoefficientFiltrationMap hX φ ≫ chainFiltrationMap (𝟙 _) hX hX' g hg :=
   chainFiltrationMap_naturality ((singularChainComplexFunctor A).map φ) hX hX' g hg
 
-/-- **The spectral sequence of a filtered space is a bifunctor**: the morphisms of spectral
+/-- *The spectral sequence of a filtered space is a bifunctor*: the morphisms of spectral
 sequences induced by a map of filtered spaces and by a morphism of coefficients commute. -/
 @[reassoc]
 lemma filteredSpaceSpectralSequenceMap_comp_filteredSpaceSpectralSequenceCoefficientMap :
@@ -1170,9 +1198,9 @@ open TauCeti
 
 variable {Y : TopCat.{w}} {X : ℤ → Set Y} (hX : Monotone X)
 
-/-- **Vanishing along a filtration.** If the steps `(X (q + 1), X q)`, `a ≤ q < b`, have vanishing
-relative homology in degree `n`, so does `(X b, X a)`, with coefficients in any abelian category
-with coproducts. -/
+/-- *Vanishing along a filtration.* If the steps $`(X (q + 1), X q)`, $`a \le q < b`, have vanishing
+relative homology in degree {lean}`n`, so does {lean}`(X b, X a)`, with coefficients in any abelian
+category with coproducts. -/
 theorem isZero_singularHomology_ofInclusion_of_forall_mem_Ico {A : Type*} [Category A] [Abelian A]
     [HasCoproducts.{w} A] (R : A) {a b : ℤ} (hab : a ≤ b) (n : ℕ)
     (h : ∀ q ∈ Finset.Ico a b,

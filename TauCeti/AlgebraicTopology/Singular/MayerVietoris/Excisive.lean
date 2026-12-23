@@ -8,37 +8,41 @@ module
 public import Mathlib.Algebra.Homology.HomologySequenceLemmas
 public import TauCeti.Algebra.Homology.HomologicalComplex.Biprod
 public import TauCeti.AlgebraicTopology.Singular.MayerVietoris.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Excisive couples with homologically equivalent open neighbourhoods
 
-Two subsets `A` and `B` of a space `X` form an *excisive couple* when the chains `C(A) + C(B)` of
-the singular simplices lying in `A` or in `B`, the chains of the small singular subcomplex
-`X.smallSingularSubcomplex ![A, B]`, include into the singular chains of `X` by a
-quasi-isomorphism. The small-chain theorem says this when `A` and `B` are open and cover `X`
-(`TauCeti.quasiIso_chainComplexMap_smallSingularSubcomplex_ι`), and the Mayer–Vietoris sequence
-then holds for `A` and `B`.
+Two subsets $`A` and $`B` of a space $`X` form an _excisive couple_ when the chains $`C(A) + C(B)`
+of the singular simplices lying in $`A` or in $`B`, the chains of the small singular subcomplex
+$`\operatorname{smallSingularSubcomplex}(X, (A, B))`, include into the singular chains of $`X` by a
+quasi-isomorphism. The small-chain theorem says this when $`A` and $`B` are open and cover $`X`
+({name}`TauCeti.quasiIso_chainComplexMap_smallSingularSubcomplex_ι`), and the Mayer–Vietoris
+sequence then holds for $`A` and $`B`.
 
-Subsets which are not open often have open neighbourhoods `U ⊇ A` and `V ⊇ B` covering `X` such
-that `A ⊆ U`, `B ⊆ V` and `A ∩ B ⊆ U ∩ V` induce isomorphisms on singular homology: subcomplexes
-of a CW complex are deformation retracts of such neighbourhoods. Then `A` and `B` are excisive
-as well (`TauCeti.quasiIso_chainComplexMap_smallSingularSubcomplex_ι_of_nhds`). The Mayer–Vietoris
+Subsets which are not open often have open neighbourhoods $`U \supseteq A` and $`V \supseteq B`
+covering $`X` such that $`A \subseteq U`, $`B \subseteq V` and $`A \cap B \subseteq U \cap V` induce
+isomorphisms on singular homology: subcomplexes of a CW complex are deformation retracts of such
+neighbourhoods. Then $`A` and $`B` are excisive as well
+({forward}`TauCeti.quasiIso_chainComplexMap_smallSingularSubcomplex_ι_of_nhds`). The Mayer–Vietoris
 short exact sequences of the two couples form a map of short exact sequences, which is a
-quasi-isomorphism on the first two terms, hence on the third: the chains `C(A) + C(B)` include
-into `C(U) + C(V)` by a quasi-isomorphism, and `C(U) + C(V)` includes into the chains of `X` by
-the small-chain theorem.
+quasi-isomorphism on the first two terms, hence on the third: the chains $`C(A) + C(B)` include into
+$`C(U) + C(V)` by a quasi-isomorphism, and $`C(U) + C(V)` includes into the chains of $`X` by the
+small-chain theorem.
 
 ## Main results
 
-* `TauCeti.quasiIso_chainComplexMap_smallSingularSubcomplex_ι_of_nhds`: subsets with open
-  neighbourhoods covering `X` whose inclusions, and that of their intersections, are
+* {forward}`TauCeti.quasiIso_chainComplexMap_smallSingularSubcomplex_ι_of_nhds`: subsets with open
+  neighbourhoods covering $`X` whose inclusions, and that of their intersections, are
   quasi-isomorphisms on singular chains form an excisive couple.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 2.2, the
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 2.2, the
   Mayer–Vietoris sequence for deformation retracts of open neighbourhoods.
-* E. H. Spanier, *Algebraic Topology*, McGraw-Hill, 1966, Chapter 4, Section 6, excisive couples.
+* E. H. Spanier, _Algebraic Topology_, McGraw-Hill, 1966, Chapter 4, Section 6, excisive couples.
 -/
 
 public section
@@ -52,11 +56,12 @@ namespace TauCeti
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasCoproducts.{w} C] (R : C)
   {X : TopCat.{w}}
 
-/-- **Subsets with homologically equivalent open neighbourhoods form an excisive couple.** Let
-`A ⊆ U` and `B ⊆ V` be subsets of `X` with `U` and `V` open and covering `X`, such that the
-inclusions `A ⊆ U`, `B ⊆ V` and `A ∩ B ⊆ U ∩ V` are quasi-isomorphisms on singular chains with
-coefficients in `R`. Then the chains of the singular simplices lying in `A` or in `B` include into
-the singular chains of `X` by a quasi-isomorphism. -/
+/-- *Subsets with homologically equivalent open neighbourhoods form an excisive couple.* Let
+$`A \subseteq U` and $`B \subseteq V` be subsets of {lean}`X` with {lean}`U` and {lean}`V` open and
+covering {lean}`X`, such that the inclusions $`A \subseteq U`, $`B \subseteq V` and
+$`A \cap B \subseteq U \cap V` are quasi-isomorphisms on singular chains with coefficients in
+{lean}`R`. Then the chains of the singular simplices lying in {lean}`A` or in {lean}`B` include into
+the singular chains of {lean}`X` by a quasi-isomorphism. -/
 theorem quasiIso_chainComplexMap_smallSingularSubcomplex_ι_of_nhds {A B U V : Set X}
     (hU : IsOpen U) (hV : IsOpen V) (hUV : U ∪ V = Set.univ) (hAU : A ⊆ U) (hBV : B ⊆ V)
     (hA : QuasiIso (SSet.chainComplexMap

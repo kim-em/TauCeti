@@ -14,113 +14,121 @@ import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.LinearExtension
 import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Orientation
 import TauCeti.Data.SignType.Basic
 import TauCeti.LinearAlgebra.Matrix.Determinant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lefschetz–Hopf theorem
 
-Let `k` be a field. The **Lefschetz–Hopf theorem** says that the fixed-point index of a continuous
-self-map `φ` of a compact Euclidean neighbourhood retract `X`, such as a finite polyhedron or a
-compact Hausdorff boundaryless smooth manifold, is its Lefschetz number
-(`ContinuousMap.`
-`intCast_globalFixedPointIndex_eq_lefschetzNumber_of_isEuclideanNeighborhoodRetract`):
+Let $`k` be a field. The *Lefschetz–Hopf theorem* says that the fixed-point index of a continuous
+self-map $`\varphi` of a compact Euclidean neighbourhood retract $`X`, such as a finite polyhedron
+or a compact Hausdorff boundaryless smooth manifold, is its Lefschetz number ({name}`ContinuousMap`.
+{forward (full := ContinuousMap.intCast_globalFixedPointIndex_eq_lefschetzNumber_of_isEuclideanNeighborhoodRetract)}`intCast_globalFixedPointIndex_eq_lefschetzNumber_of_isEuclideanNeighborhoodRetract`):
 
-`i(φ) = L(φ) = ∑ₙ (-1) ^ n tr (φ_* | Hₙ(X; k))`.
+$`i(\varphi) = L(\varphi) = \sum_n (-1)^n \operatorname{tr}(\varphi_* \mid H_n(X; k))`.
 
-No hypothesis is made on the fixed points of `φ`. Applied to the iterates of `φ`, it identifies the
-fixed-point index zeta function `exp (∑ₙ i(φⁿ) tⁿ / n)` with the Lefschetz zeta function
-`exp (∑ₙ L(φⁿ) tⁿ / n)` over a field of characteristic zero
-(`ContinuousMap.fixedPointIndexZeta_eq_lefschetzZeta`).
+No hypothesis is made on the fixed points of $`\varphi`. Applied to the iterates of $`\varphi`, it
+identifies the fixed-point index zeta function $`\exp\left(\sum_n i(\varphi^n) t^n / n\right)` with
+the Lefschetz zeta function $`\exp\left(\sum_n L(\varphi^n) t^n / n\right)` over a field of
+characteristic zero ({forward}`ContinuousMap.fixedPointIndexZeta_eq_lefschetzZeta`).
 
-The theorem is first proved for a continuous self-map of a space homeomorphic to a finite
-polyhedron
-(`ContinuousMap.intCast_globalFixedPointIndex_eq_lefschetzNumber`), and then for a retract of a
-finite polyhedron, by commutativity of the index
-(`ContinuousMap.globalFixedPointIndex_comp_comm`) and of the Lefschetz number.
+The theorem is first proved for a continuous self-map of a space homeomorphic to a finite polyhedron
+({forward}`ContinuousMap.intCast_globalFixedPointIndex_eq_lefschetzNumber`), and then for a retract
+of a finite polyhedron, by commutativity of the index
+({name}`ContinuousMap.globalFixedPointIndex_comp_comm`) and of the Lefschetz number.
 
-The proof is Hopf's. Let `K` be a finite simplicial complex and `g` a continuous self-map of its
-realization `|K|` preserving the skeleta, such as the realization `|f|` of a simplicial map
-`f : K → K`. Then the Hopf modification `ψ` of `g`
-(`AbstractSimplicialComplex.hopfModification`) is homotopic to `g` and has fixed-point index
-`∑_σ i_σ(ψ)`, the sum of its indices on the open simplices of `K`
-(`AbstractSimplicialComplex.globalFixedPointIndex_hopfModification_eq_sum_hopfSimplexIndex`). On
-the open simplex of an ordered `q`-simplex the index `i_σ(ψ)` is `(-1) ^ q` times the local degree
-at the barycentre of `g` read in the affine chart of the open simplex
-(`AbstractSimplicialComplex.hopfSimplexIndex_eq_neg_one_pow_mul_localDegree`). This file computes
-that local degree, the *unit local contribution*.
+The proof is Hopf's. Let $`K` be a finite simplicial complex and $`g` a continuous self-map of its
+realization $`|K|` preserving the skeleta, such as the realization $`|f|` of a simplicial map
+$`f : K \to K`. Then the Hopf modification $`\psi` of $`g`
+({name}`AbstractSimplicialComplex.hopfModification`) is homotopic to $`g` and has fixed-point index
+$`\sum_{\sigma} i_{\sigma}(\psi)`, the sum of its indices on the open simplices of $`K`
+({name}`AbstractSimplicialComplex.globalFixedPointIndex_hopfModification_eq_sum_hopfSimplexIndex`).
+On the open simplex of an ordered $`q`-simplex the index $`i_{\sigma}(\psi)` is $`(-1)^q` times the
+local degree at the barycentre of $`g` read in the affine chart of the open simplex
+({name}`AbstractSimplicialComplex.hopfSimplexIndex_eq_neg_one_pow_mul_localDegree`). This file
+computes that local degree, the _unit local contribution_.
 
-**Simplicial maps read through a linear homeomorphism.** The computation is done in the generality
-needed for a continuous self-map `φ` of `|K|`, which is homotopic to `|a| ∘ h⁻¹` for a simplicial
-approximation `a : sd^r K → K` and the canonical homeomorphism `h : |sd^r K| ≃ₜ |K|`. Let
-`h : |L| ≃ₜ |K|` be any homeomorphism linear in barycentric coordinates on the closed simplices of
-`L`, and `a : L → K` a simplicial map. Then `h` does not lower the number of barycentric
-coordinates (`AbstractSimplicialComplex.card_support_le_card_support_linearExtension`), so
-`|a| ∘ h⁻¹` preserves the skeleta. For a `q`-cell `c` of `K`:
+*Simplicial maps read through a linear homeomorphism.* The computation is done in the generality
+needed for a continuous self-map $`\varphi` of $`|K|`, which is homotopic to $`|a| \circ h^{-1}` for
+a simplicial approximation $`a : sd^r K \to K` and the canonical homeomorphism
+$`h : |sd^r K| \simeq_t |K|`. Let $`h : |L| \simeq_t |K|` be any homeomorphism linear in barycentric
+coordinates on the closed simplices of $`L`, and $`a : L \to K` a simplicial map. Then $`h` does not
+lower the number of barycentric coordinates
+({name}`AbstractSimplicialComplex.card_support_le_card_support_linearExtension`), so
+$`|a| \circ h^{-1}` preserves the skeleta. For a $`q`-cell $`c` of $`K`:
 
-* **The fibre of the barycentre.** A point of the open simplex of `c` which `|a| ∘ h⁻¹` sends to
-  the barycentre of `c` is the image under `h` of the barycentre of a `q`-cell `d` of `L`, with `h`
-  mapping the vertices of `d` into the closed simplex of `c` and `a` mapping them onto those of `c`,
-  `a (d i) = c (π i)`; conversely each such `d` gives such a point, and distinct cells give
-  distinct points.
-* **The local index.** Near such a point, `|a| ∘ h⁻¹` is affine on the open simplex of `c`. In
-  barycentric coordinates `h` is the matrix `H_d` of the coordinates, with respect to the vertices
-  of `c`, of the images of the vertices of `d`, and `|a|` permutes the coordinates by `π`. Read in
-  the chart of the open simplex, the linear part has the same determinant `sign π / det H_d` as
-  this affine self-map of the simplex, and `det H_d ≠ 0` because `h` is injective
-  (`AbstractSimplicialComplex.linearIndependent_of_injective_linearExtension`). So the local index
-  is `sign (det H_d) · sign π`.
+* *The fibre of the barycentre.* A point of the open simplex of $`c` which $`|a| \circ h^{-1}` sends
+  to the barycentre of $`c` is the image under $`h` of the barycentre of a $`q`-cell $`d` of $`L`,
+  with $`h` mapping the vertices of $`d` into the closed simplex of $`c` and $`a` mapping them onto
+  those of $`c`, $`a(d(i)) = c(\pi(i))`; conversely each such $`d` gives such a point, and distinct
+  cells give distinct points.
+* *The local index.* Near such a point, $`|a| \circ h^{-1}` is affine on the open simplex of $`c`.
+  In barycentric coordinates $`h` is the matrix $`H_d` of the coordinates, with respect to the
+  vertices of $`c`, of the images of the vertices of $`d`, and $`|a|` permutes the coordinates by
+  $`\pi`. Read in the chart of the open simplex, the linear part has the same determinant
+  $`\operatorname{sign}(\pi) / \det H_d` as this affine self-map of the simplex, and
+  $`\det H_d \ne 0` because $`h` is injective
+  ({name}`AbstractSimplicialComplex.linearIndependent_of_injective_linearExtension`). So the local
+  index is $`\operatorname{sign}(\det H_d) \cdot \operatorname{sign}(\pi)`.
 
-Summing over the fibre, the index of the Hopf modification of `|a| ∘ h⁻¹` on the open simplex of `c`
-is `(-1) ^ q ∑_d sign (det H_d) · (a_#)_(c, d)`, the sum over the `q`-cells `d` of `L` which `h`
-maps into the closed simplex of `c`, where `(a_#)_(c, d)` is the coefficient of `c` in the image of
-`d` under the induced map of ordered chains
-(`AbstractSimplicialComplex.intCast_hopfSimplexIndex_realizationMap_comp_symm`). For the iterated
-barycentric subdivision, the signs `sign (det H_d)` are the coefficients of the subdivision
-operator `Sd^r` (`TauCeti.OrderedSimplicialChain.iteratedSubdivision_single_apply_eq_sign_det`),
-and the cells occurring in `Sd^r c` are exactly those which `h` maps into the closed simplex of `c`
-(`TauCeti.OrderedSimplicialChain.iteratedSubdivision_single_eq_sum`), so the sum is the diagonal
-entry `(a_# ∘ Sd^r)_(c, c)`.
+Summing over the fibre, the index of the Hopf modification of $`|a| \circ h^{-1}` on the open
+simplex of $`c` is $`(-1)^q \sum_d \operatorname{sign}(\det H_d) \cdot (a_\#)_{(c, d)}`, the sum
+over the $`q`-cells $`d` of $`L` which $`h` maps into the closed simplex of $`c`, where
+$`(a_\#)_{(c, d)}` is the coefficient of $`c` in the image of $`d` under the induced map of ordered
+chains ({forward}`AbstractSimplicialComplex.intCast_hopfSimplexIndex_realizationMap_comp_symm`). For
+the iterated barycentric subdivision, the signs $`\operatorname{sign}(\det H_d)` are the
+coefficients of the subdivision operator $`\operatorname{Sd}^r`
+({name}`TauCeti.OrderedSimplicialChain.iteratedSubdivision_single_apply_eq_sign_det`), and the cells
+occurring in $`\operatorname{Sd}^r c` are exactly those which $`h` maps into the closed simplex of
+$`c` ({name}`TauCeti.OrderedSimplicialChain.iteratedSubdivision_single_eq_sum`), so the sum is the
+diagonal entry $`(a_\# \circ \operatorname{Sd}^r)_{(c, c)}`.
 
-**Simplicial self-maps.** For `L = K` and `h = id`, the only cell in the closed simplex of `c` is
-`c`, with identity coordinate matrix, so the interior index of the Hopf modification of `|f|` is
-`(-1) ^ q (f_#)_(c, c)` (`AbstractSimplicialComplex.intCast_hopfSimplexIndex_realizationMap`). For
-the reflection of a `1`-simplex this is `(-1) ^ 1 · (-1) = 1`. Summing over the simplices, the
-index of `|f|` is the alternating sum of the traces of `f_#` over every commutative ring
-(`PreAbstractSimplicialComplex.SimplicialMap.`
-`intCast_globalFixedPointIndex_realizationMap_eq_finsum_neg_one_pow_trace`), and the Hopf trace
-formula, with `f` as a simplicial approximation of `|f|`, identifies this sum with the Lefschetz
-number (`PreAbstractSimplicialComplex.SimplicialMap.IsSimplicialApproximation.`
-`finsum_neg_one_pow_trace_eq_lefschetzNumber`).
+*Simplicial self-maps.* For $`L = K` and $`h = \operatorname{id}`, the only cell in the closed
+simplex of $`c` is $`c`, with identity coordinate matrix, so the interior index of the Hopf
+modification of $`|f|` is $`(-1)^q (f_\#)_{(c, c)}`
+({forward}`AbstractSimplicialComplex.intCast_hopfSimplexIndex_realizationMap`). For the reflection
+of a $`1`-simplex this is $`(-1)^1 \cdot (-1) = 1`. Summing over the simplices, the index of $`|f|`
+is the alternating sum of the traces of $`f_\#` over every commutative ring
+({name}`PreAbstractSimplicialComplex.SimplicialMap`.
+{forward (full := PreAbstractSimplicialComplex.SimplicialMap.intCast_globalFixedPointIndex_realizationMap_eq_finsum_neg_one_pow_trace)}`intCast_globalFixedPointIndex_realizationMap_eq_finsum_neg_one_pow_trace`),
+and the Hopf trace formula, with $`f` as a simplicial approximation of $`|f|`, identifies this sum
+with the Lefschetz number
+({name}`PreAbstractSimplicialComplex.SimplicialMap.IsSimplicialApproximation`.
+{name (full := PreAbstractSimplicialComplex.SimplicialMap.IsSimplicialApproximation.finsum_neg_one_pow_trace_eq_lefschetzNumber)}`finsum_neg_one_pow_trace_eq_lefschetzNumber`).
 
-**Continuous self-maps of finite polyhedra.** A continuous self-map `φ` of `|K|` is homotopic to
-`|a| ∘ b_r⁻¹` for a simplicial approximation `a : sd^r K → K` of `φ ∘ b_r`. By the above, the index
-of `|a| ∘ b_r⁻¹` is the alternating sum of the traces of the chain map `a_# ∘ Sd^r`, which is the
-Lefschetz number of `φ` (`PreAbstractSimplicialComplex.SimplicialMap.IsSimplicialApproximation.`
-`finsum_neg_one_pow_trace_iteratedSubdivision_eq_lefschetzNumber`).
+*Continuous self-maps of finite polyhedra.* A continuous self-map $`\varphi` of $`|K|` is homotopic
+to $`|a| \circ b_r^{-1}` for a simplicial approximation $`a : sd^r K \to K` of $`\varphi \circ b_r`.
+By the above, the index of $`|a| \circ b_r^{-1}` is the alternating sum of the traces of the chain
+map $`a_\# \circ \operatorname{Sd}^r`, which is the Lefschetz number of $`\varphi`
+({name}`PreAbstractSimplicialComplex.SimplicialMap.IsSimplicialApproximation`.
+{name (full := PreAbstractSimplicialComplex.SimplicialMap.IsSimplicialApproximation.finsum_neg_one_pow_trace_iteratedSubdivision_eq_lefschetzNumber)}`finsum_neg_one_pow_trace_iteratedSubdivision_eq_lefschetzNumber`).
 
 ## Main results
 
-* `AbstractSimplicialComplex.intCast_hopfSimplexIndex_realizationMap_comp_symm`: the index of the
-  Hopf modification of `|a| ∘ h⁻¹` on the open simplex of a `q`-cell `c` is
-  `(-1) ^ q ∑_d sign (det H_d) · (a_#)_(c, d)`.
-* `AbstractSimplicialComplex.intCast_hopfSimplexIndex_realizationMap`: the index of the Hopf
-  modification of `|f|` on the open simplex of a `q`-cell `c` is `(-1) ^ q (f_#)_(c, c)`.
-* `PreAbstractSimplicialComplex.SimplicialMap.`
-  `intCast_globalFixedPointIndex_realizationMap_eq_finsum_neg_one_pow_trace`:
-  `i(|f|) = ∑ₙ (-1) ^ n tr (f_# : Cₙ(K; R) → Cₙ(K; R))` over every commutative ring `R`.
-* `ContinuousMap.intCast_globalFixedPointIndex_eq_lefschetzNumber`: the Lefschetz–Hopf theorem for
-  spaces homeomorphic to finite polyhedra.
-* `ContinuousMap.`
-  `intCast_globalFixedPointIndex_eq_lefschetzNumber_of_isEuclideanNeighborhoodRetract`: the
-  Lefschetz–Hopf theorem for compact Euclidean neighbourhood retracts.
-* `ContinuousMap.fixedPointIndexZeta_eq_lefschetzZeta`: on a compact Euclidean neighbourhood
-  retract, the fixed-point index zeta function is the Lefschetz zeta function.
+* {forward}`AbstractSimplicialComplex.intCast_hopfSimplexIndex_realizationMap_comp_symm`: the index
+  of the Hopf modification of $`|a| \circ h^{-1}` on the open simplex of a $`q`-cell $`c` is
+  $`(-1)^q \sum_d \operatorname{sign}(\det H_d) \cdot (a_\#)_{(c, d)}`.
+* {forward}`AbstractSimplicialComplex.intCast_hopfSimplexIndex_realizationMap`: the index of the
+  Hopf modification of $`|f|` on the open simplex of a $`q`-cell $`c` is $`(-1)^q (f_\#)_{(c, c)}`.
+* {name}`PreAbstractSimplicialComplex.SimplicialMap`.
+  {forward (full := PreAbstractSimplicialComplex.SimplicialMap.intCast_globalFixedPointIndex_realizationMap_eq_finsum_neg_one_pow_trace)}`intCast_globalFixedPointIndex_realizationMap_eq_finsum_neg_one_pow_trace`:
+  $`i(|f|) = \sum_n (-1)^n \operatorname{tr}(f_\# : C_n(K; R) \to C_n(K; R))` over every commutative
+  ring $`R`.
+* {forward}`ContinuousMap.intCast_globalFixedPointIndex_eq_lefschetzNumber`: the Lefschetz–Hopf
+  theorem for spaces homeomorphic to finite polyhedra.
+* {name}`ContinuousMap`.
+  {forward (full := ContinuousMap.intCast_globalFixedPointIndex_eq_lefschetzNumber_of_isEuclideanNeighborhoodRetract)}`intCast_globalFixedPointIndex_eq_lefschetzNumber_of_isEuclideanNeighborhoodRetract`:
+  the Lefschetz–Hopf theorem for compact Euclidean neighbourhood retracts.
+* {forward}`ContinuousMap.fixedPointIndexZeta_eq_lefschetzZeta`: on a compact Euclidean
+  neighbourhood retract, the fixed-point index zeta function is the Lefschetz zeta function.
 
 ## References
 
-* H. Hopf, *Über die algebraische Anzahl von Fixpunkten*, Math. Z. 29 (1929), 493–524.
-* A. Dold, *Lectures on Algebraic Topology*, Springer, 1972, Chapter VII, §6 (the Lefschetz–Hopf
+* H. Hopf, _Über die algebraische Anzahl von Fixpunkten_, Math. Z. 29 (1929), 493–524.
+* A. Dold, _Lectures on Algebraic Topology_, Springer, 1972, Chapter VII, §6 (the Lefschetz–Hopf
   fixed point theorem).
-* J. R. Munkres, *Elements of Algebraic Topology*, Addison–Wesley 1984, §22.
+* J. R. Munkres, _Elements of Algebraic Topology_, Addison–Wesley 1984, §22.
 -/
 
 public section
@@ -141,15 +149,18 @@ section ChartMatrix
 
 variable {q : ℕ}
 
-/-- The matrix of the linear part of the affine map `z ↦ ((1 - ∑ z, z) ᵥ* N) ∘ succ` of `ℝ^q`, the
-chart reading of the affine self-map of the standard `q`-simplex with barycentric matrix `N`: the
-transpose of the differences `N (l + 1) (k + 1) - N 0 (k + 1)` of the rows of `N` with its first
-row. If every row of `N` sums to `1`, it has the determinant of `N`
-(`Matrix.det_eq_det_of_sum_row_eq_one`). -/
+/-- The matrix of the linear part of the affine map
+$`z \mapsto \left((1 - \textstyle\sum z, z) \, N\right) \circ \operatorname{succ}` of
+$`\mathbb{R}^q`, the chart reading of the affine self-map of the standard {lean}`q`-simplex with
+barycentric matrix {lean}`N`: the transpose of the differences $`N(l + 1, k + 1) - N(0, k + 1)` of
+the rows of {lean}`N` with its first row. If every row of {lean}`N` sums to $`1`, it has the
+determinant of {lean}`N` ({name}`Matrix.det_eq_det_of_sum_row_eq_one`). -/
 private def chartMatrix (N : Matrix (Fin (q + 1)) (Fin (q + 1)) ℝ) : Matrix (Fin q) (Fin q) ℝ :=
   (Matrix.of fun l k ↦ N l.succ k.succ - N 0 k.succ)ᵀ
 
-/-- The affine map `z ↦ ((1 - ∑ z, z) ᵥ* N) ∘ succ` of `ℝ^q`. -/
+/-- The affine map
+$`z \mapsto \left((1 - \textstyle\sum z, z) \, N\right) \circ \operatorname{succ}` of
+$`\mathbb{R}^q`. -/
 private def chartMap (N : Matrix (Fin (q + 1)) (Fin (q + 1)) ℝ) (z : Fin q → ℝ) : Fin q → ℝ :=
   fun k ↦ ((Fin.cons (1 - ∑ i, z i) z : Fin (q + 1) → ℝ) ᵥ* N) k.succ
 
@@ -162,7 +173,7 @@ private theorem chartMap_eq (N : Matrix (Fin (q + 1)) (Fin (q + 1)) ℝ) (z : Fi
     Pi.add_apply, Matrix.of_apply, sub_mul, mul_sub, Finset.sum_mul, Finset.sum_sub_distrib]
   ring
 
-/-- The affine map `chartMap N` has derivative `chartMatrix N` everywhere. -/
+/-- The affine map {lean}`chartMap N` has derivative {lean}`chartMatrix N` everywhere. -/
 private theorem hasFDerivAt_chartMap (N : Matrix (Fin (q + 1)) (Fin (q + 1)) ℝ) (z : Fin q → ℝ) :
     HasFDerivAt (chartMap N)
       (LinearMap.toContinuousLinearMap (chartMatrix N).mulVecLin) z := by
@@ -211,7 +222,7 @@ variable [DecidableEq ι]
   (a : PreAbstractSimplicialComplex.SimplicialMap L.toPreAbstractSimplicialComplex
     K.toPreAbstractSimplicialComplex)
 
-/-- The composite `|a| ∘ h⁻¹` preserves the skeleta. -/
+/-- The composite $`|a| \circ h^{-1}` preserves the skeleta. -/
 private theorem card_support_realizationMap_symm_le (y : Realization K) :
     (a.realizationMap (h.symm y)).val.support.card ≤ y.val.support.card :=
   (a.card_support_realizationMap_le _).trans <|
@@ -229,8 +240,8 @@ variable {ι β : Type*} [LinearOrder ι] [LinearOrder β] {K : AbstractSimplici
     K.toPreAbstractSimplicialComplex)
   {q : ℕ} (c : RealizationCell K q)
 
-/-- The matrix of the barycentric coordinates, with respect to the vertices `c₀ < ⋯ < c_q` of `c`,
-of the images under `h` of the vertices `d₀ < ⋯ < d_q` of `d`. -/
+/-- The matrix of the barycentric coordinates, with respect to the vertices $`c_0 < \cdots < c_q` of
+{lean}`c`, of the images under {lean}`h` of the vertices $`d_0 < \cdots < d_q` of {lean}`d`. -/
 private def coordMatrix (h : Realization L ≃ₜ Realization K) (d : RealizationCell L q) :
     Matrix (Fin (q + 1)) (Fin (q + 1)) ℝ :=
   Matrix.of fun i j ↦ (h (vertex L (d.vertexEmbedding i)) : ι →₀ ℝ) (c.vertexEmbedding j)
@@ -241,14 +252,15 @@ variable {c} {d : RealizationCell L q}
 include hh
 
 omit [LinearOrder ι] in
-/-- On the closed simplex of `d`, `h` is linear with matrix `coordMatrix c h d`. -/
+/-- On the closed simplex of {lean}`d`, {lean}`h` is linear with matrix
+$`\operatorname{coordMatrix}(c, h, d)`. -/
 private theorem apply_eq_sum_mul {x : Realization L} (hx : x.val.support ⊆ d.val.val) (v : ι) :
     (h x).val v = ∑ i, x.val (d.vertexEmbedding i) * (h (vertex L (d.vertexEmbedding i))).val v :=
   (hh x).symm ▸ RealizationCell.linearCombination_apply_eq_sum_vertexEmbedding hx _ v
 
 include hd in
-/-- If `h` maps the vertices of `d` into the closed simplex of `c`, it maps the closed simplex of
-`d` into it. -/
+/-- If {lean}`h` maps the vertices of {lean}`d` into the closed simplex of {lean}`c`, it maps the
+closed simplex of {lean}`d` into it. -/
 private theorem support_apply_subset {x : Realization L} (hx : x.val.support ⊆ d.val.val) :
     (h x).val.support ⊆ c.val.val := fun v hv ↦ by
   by_contra hvc
@@ -258,8 +270,8 @@ private theorem support_apply_subset {x : Realization L} (hx : x.val.support ⊆
     rw [Finsupp.notMem_support_iff.1 fun h ↦ hvc (hd i h), mul_zero]
 
 include hd in
-/-- If `h` maps the vertices of `d` into the closed simplex of `c`, it maps the open simplex of `d`
-into the open simplex of `c`. -/
+/-- If {lean}`h` maps the vertices of {lean}`d` into the closed simplex of {lean}`c`, it maps the
+open simplex of {lean}`d` into the open simplex of {lean}`c`. -/
 private theorem support_apply_eq {x : Realization L} (hx : x.val.support = d.val.val) :
     (h x).val.support = c.val.val :=
   Finset.eq_of_subset_of_card_le (support_apply_subset hh hd hx.subset) <| by
@@ -268,12 +280,13 @@ private theorem support_apply_eq {x : Realization L} (hx : x.val.support = d.val
 
 omit hh in
 include hd in
-/-- The rows of `coordMatrix c h d` sum to `1`. -/
+/-- The rows of {lean}`coordMatrix c h d` sum to $`1`. -/
 private theorem sum_coordMatrix (i : Fin (q + 1)) : ∑ j, coordMatrix c h d i j = 1 :=
   c.sum_apply_vertexEmbedding_eq_one (hd i)
 
 include hd in
-/-- **The coordinate matrix is invertible**: `h` is injective on the closed simplex of `d`. -/
+/-- *The coordinate matrix is invertible*: {lean}`h` is injective on the closed simplex of
+{lean}`d`. -/
 private theorem det_coordMatrix_ne_zero : (coordMatrix c h d).det ≠ 0 := by
   classical
   intro hdet
@@ -294,7 +307,7 @@ private theorem det_coordMatrix_ne_zero : (coordMatrix c h d).det ≠ 0 := by
 
 end CellReading
 
-/-! ### The interior indices of `|a| ∘ h⁻¹` -/
+/-! ### The interior indices of $`|a| \circ h^{-1}` -/
 
 section ChartReading
 
@@ -306,14 +319,15 @@ variable {ι β : Type*} [LinearOrder ι] [LinearOrder β] {K : AbstractSimplici
     K.toPreAbstractSimplicialComplex)
   {q : ℕ} {c : RealizationCell K q} {d : RealizationCell L q}
 
-/-- The chart coordinates `(y (c 1), …, y (c q))` of the image `y` under `h` of the barycentre of
-`d`. -/
+/-- The chart coordinates $`(y(c(1)), \dots, y(c(q)))` of the image $`y` under {lean}`h` of the
+barycentre of {lean}`d`. -/
 private def chartBarycenter (h : Realization L ≃ₜ Realization K) (c : RealizationCell K q)
     (d : RealizationCell L q) : Fin q → ℝ :=
   fun i ↦ (h d.barycenter).val (c.vertexEmbedding i.succ)
 
-/-- If `a` maps the vertices of `d` to those of `c`, by `a (d i) = c (π i)`, then on the closed
-simplex of `d` the coordinate of `|a|` at `c j` is the coordinate at `d (π⁻¹ j)`. -/
+/-- If {lean}`a` maps the vertices of {lean}`d` to those of {lean}`c`, by $`a(d(i)) = c(\pi(i))`,
+then on the closed simplex of {lean}`d` the coordinate of $`|a|` at $`c(j)` is the coordinate at
+$`d(\pi^{-1}(j))`. -/
 private theorem realizationMap_apply_vertexEmbedding {π : Equiv.Perm (Fin (q + 1))}
     (hπ : ∀ i, a (d.vertexEmbedding i) = c.vertexEmbedding (π i)) {x : Realization L}
     (hx : x.val.support ⊆ d.val.val) (j : Fin (q + 1)) :
@@ -334,8 +348,8 @@ variable (hσ : Finset.univ.map c.vertexEmbedding ∈ K)
 
 include hh hd
 
-/-- The inverse chart of the open simplex of `c` sends `chartBarycenter h c d` to the image under
-`h` of the barycentre of `d`, which lies in that open simplex. -/
+/-- The inverse chart of the open simplex of {lean}`c` sends {lean}`chartBarycenter h c d` to the
+image under {lean}`h` of the barycentre of {lean}`d`, which lies in that open simplex. -/
 private theorem openSimplexChart_symm_chartBarycenter :
     chartBarycenter h c d ∈ (openSimplexChart hσ).target ∧
       ((openSimplexChart hσ).symm (chartBarycenter h c d) : Realization K) =
@@ -351,8 +365,8 @@ private theorem openSimplexChart_symm_chartBarycenter :
   exact ⟨hey ▸ (openSimplexChart hσ).map_source hy,
     congrArg Subtype.val (hey ▸ (openSimplexChart hσ).left_inv hy)⟩
 
-/-- Distinct cells mapped by `h` into the closed simplex of `c` have distinct chart barycentres:
-`h` is injective. -/
+/-- Distinct cells mapped by {lean}`h` into the closed simplex of {lean}`c` have distinct chart
+barycentres: {lean}`h` is injective. -/
 private theorem eq_of_chartBarycenter_eq {d' : RealizationCell L q}
     (hd' : ∀ i, (h (vertex L (d'.vertexEmbedding i))).val.support ⊆ c.val.val)
     (heq : chartBarycenter h c d = chartBarycenter h c d') : d = d' := by
@@ -370,8 +384,9 @@ end ChartReading
 
 section Fibre
 
-/-! The chart reading `G` of `|a| ∘ h⁻¹` on the open set `W` of the chart of the open simplex of
-`c`, as in `AbstractSimplicialComplex.hopfSimplexIndex_eq_neg_one_pow_mul_localDegree`. -/
+/-! The chart reading $`G` of $`|a| \circ h^{-1}` on the open set $`W` of the chart of the open
+simplex of $`c`, as in
+{name}`AbstractSimplicialComplex.hopfSimplexIndex_eq_neg_one_pow_mul_localDegree`. -/
 
 variable {ι β : Type*} [LinearOrder ι] [LinearOrder β] {K : AbstractSimplicialComplex ι}
   {L : AbstractSimplicialComplex β} {h : Realization L ≃ₜ Realization K}
@@ -389,9 +404,10 @@ variable {ι β : Type*} [LinearOrder ι] [LinearOrder β] {K : AbstractSimplici
     (a.realizationMap (h.symm ((openSimplexChart hσ).symm z))).val (c.vertexEmbedding i.succ))
 
 include hh hW hG in
-/-- **The fibre of the barycentre.** Let `d` be a `q`-cell of `L` whose vertices `h` maps into the
-closed simplex of `c` and `a` maps onto the vertices of `c`. Then the chart barycentre of `d` lies
-in `W`, and the chart reading of `|a| ∘ h⁻¹` sends it to the barycentre of the open simplex. -/
+/-- *The fibre of the barycentre.* Let {lean}`d` be a {lean}`q`-cell of {lean}`L` whose vertices
+{lean}`h` maps into the closed simplex of {lean}`c` and {lean}`a` maps onto the vertices of
+{lean}`c`. Then the chart barycentre of {lean}`d` lies in {lean}`W`, and the chart reading of
+$`|a| \circ h^{-1}` sends it to the barycentre of the open simplex. -/
 private theorem chartBarycenter_mem_and_apply {d : RealizationCell L q}
     (hd : ∀ i, (h (vertex L (d.vertexEmbedding i))).val.support ⊆ c.val.val)
     {π : Equiv.Perm (Fin (q + 1))} (hπ : ∀ i, a (d.vertexEmbedding i) = c.vertexEmbedding (π i)) :
@@ -409,9 +425,10 @@ private theorem chartBarycenter_mem_and_apply {d : RealizationCell L q}
 
 omit [LinearOrder β] in
 include hh hW in
-/-- For `z` in `W`, the point `x = h⁻¹ z` has `q + 1` barycentric coordinates, and `a` maps its
-support bijectively onto the vertices of `c`: the coordinates of `|a| x` at the vertices of `c` are
-positive, and `h` does not lower the number of coordinates. -/
+/-- For {lean}`z` in {lean}`W`, the point $`x = h^{-1} z` has $`q + 1` barycentric coordinates, and
+{lean}`a` maps its support bijectively onto the vertices of {lean}`c`: the coordinates of $`|a| x`
+at the vertices of {lean}`c` are positive, and {lean}`h` does not lower the number of coordinates.
+-/
 private theorem card_support_symm_and_image_eq (z : W) :
     (h.symm ((openSimplexChart hσ).symm z)).val.support.card = q + 1 ∧
       (h.symm ((openSimplexChart hσ).symm z)).val.support.image a = c.val.val := by
@@ -432,10 +449,11 @@ private theorem card_support_symm_and_image_eq (z : W) :
     (Finset.card_image_le.trans (hcard.trans c.property.symm).le)).symm⟩
 
 include hh hW hG in
-/-- **Every point of the fibre of the barycentre is a chart barycentre.** If the chart reading of
-`|a| ∘ h⁻¹` sends `z` to the barycentre, then `x = h⁻¹ z` is the barycentre of the cell `d` of `L`
-spanned by its support: `h` maps the vertices of `d` into the closed simplex of `c`, `a` maps them
-bijectively onto the vertices of `c`, and `z` is the chart barycentre of `d`. -/
+/-- *Every point of the fibre of the barycentre is a chart barycentre.* If the chart reading of
+$`|a| \circ h^{-1}` sends {lean}`z` to the barycentre, then $`x = h^{-1} z` is the barycentre of the
+cell $`d` of {lean}`L` spanned by its support: {lean}`h` maps the vertices of $`d` into the closed
+simplex of {lean}`c`, {lean}`a` maps them bijectively onto the vertices of {lean}`c`, and {lean}`z`
+is the chart barycentre of $`d`. -/
 private theorem exists_eq_chartBarycenter (z : W) (hz : G z = fun _ ↦ ((q : ℝ) + 1)⁻¹) :
     ∃ d : RealizationCell L q, ((∀ i, (h (vertex L (d.vertexEmbedding i))).val.support ⊆
       c.val.val) ∧ ∃ π : Equiv.Perm (Fin (q + 1)),
@@ -477,8 +495,9 @@ private theorem exists_eq_chartBarycenter (z : W) (hz : G z = fun _ ↦ ((q : �
   rw [chartBarycenter, ← hxd, h.apply_symm_apply, ← openSimplexChart_symm_apply_succ hσ hzt]
 
 include hh in
-/-- A point `x = h⁻¹ z` over the open simplex of `c` with positive coordinates at the vertices of a
-`q`-cell `d` lies in the open simplex of `d`: `h` does not lower the number of coordinates. -/
+/-- A point $`x = h^{-1} z` over the open simplex of {lean}`c` with positive coordinates at the
+vertices of a {lean}`q`-cell {lean}`d` lies in the open simplex of {lean}`d`: {lean}`h` does not
+lower the number of coordinates. -/
 private theorem support_symm_eq_of_pos {d : RealizationCell L q} {z : Fin q → ℝ}
     (hzt : z ∈ (openSimplexChart hσ).target)
     (hpos : ∀ i, 0 < (h.symm ((openSimplexChart hσ).symm z)).val (d.vertexEmbedding i)) :
@@ -493,12 +512,12 @@ private theorem support_symm_eq_of_pos {d : RealizationCell L q} {z : Fin q → 
     exact h₁
 
 include hh hW hG in
-/-- **Near a chart barycentre, the chart reading is affine.** Let `d` be as in
-`chartBarycenter_mem_and_apply`, with `a (d i) = c (π i)`, and let `H` be the coordinate matrix of
-`h` on `d`. Near the chart barycentre of `d`, the chart reading of `|a| ∘ h⁻¹` is the affine map
-`chartMap (H⁻¹ P)`, where `P` permutes the columns by `π`: the point `h⁻¹ z` lies in the open
-simplex of `d`, its coordinates are `ξ = Y H⁻¹` for the barycentric coordinates `Y` of `z`, and `a`
-permutes them. -/
+/-- *Near a chart barycentre, the chart reading is affine.* Let {lean}`d` be as in
+{name}`chartBarycenter_mem_and_apply`, with $`a(d(i)) = c(\pi(i))`, and let $`H` be the coordinate
+matrix of {lean}`h` on {lean}`d`. Near the chart barycentre of {lean}`d`, the chart reading of
+$`|a| \circ h^{-1}` is the affine map $`\operatorname{chartMap}(H^{-1} P)`, where $`P` permutes the
+columns by {lean}`π`: the point $`h^{-1} z` lies in the open simplex of {lean}`d`, its coordinates
+are $`\xi = Y H^{-1}` for the barycentric coordinates $`Y` of $`z`, and {lean}`a` permutes them. -/
 private theorem eventually_chartMap_eq {d : RealizationCell L q}
     (hd : ∀ i, (h (vertex L (d.vertexEmbedding i))).val.support ⊆ c.val.val)
     {π : Equiv.Perm (Fin (q + 1))} (hπ : ∀ i, a (d.vertexEmbedding i) = c.vertexEmbedding (π i))
@@ -544,9 +563,10 @@ private theorem eventually_chartMap_eq {d : RealizationCell L q}
   simp [X, Matrix.vecMul, dotProduct, Matrix.one_apply]
 
 include hh hW hG in
-/-- **The local index at a chart barycentre** of the chart reading of `|a| ∘ h⁻¹` is
-`sign (det H) · sign π`, where `H` is the coordinate matrix of `h` on `d` and `a (d i) = c (π i)`:
-near that point the chart reading is affine with linear part of determinant `sign π / det H`. -/
+/-- *The local index at a chart barycentre* of the chart reading of $`|a| \circ h^{-1}` is
+$`\operatorname{sign}(\det H) \cdot \operatorname{sign}(\pi)`, where $`H` is the coordinate matrix
+of {lean}`h` on {lean}`d` and $`a(d(i)) = c(\pi(i))`: near that point the chart reading is affine
+with linear part of determinant $`\operatorname{sign}(\pi) / \det H`. -/
 private theorem localIndex_chartBarycenter
     (o : TauCeti.HomologicalOrientation (Fin q → ℝ) (Fin q → ℝ) q) {d : RealizationCell L q}
     (hd : ∀ i, (h (vertex L (d.vertexEmbedding i))).val.support ⊆ c.val.val)
@@ -584,10 +604,11 @@ private theorem localIndex_chartBarycenter
   rcases Int.units_eq_one_or (Equiv.Perm.sign π) with hs | hs <;> simp [hs, mul_comm]
 
 include hh hW hG in
-/-- **The local degree at the barycentre** of the chart reading of `|a| ∘ h⁻¹` is the sum, over
-the `q`-cells `d` of `L` which `h` maps into the closed simplex of `c` and `a` maps onto `c` by
-`a (d i) = c (π i)`, of `sign (det H_d) · sign π`. The fibre of the barycentre consists of their
-chart barycentres, at which the local indices are these signs. -/
+/-- *The local degree at the barycentre* of the chart reading of $`|a| \circ h^{-1}` is the sum,
+over the {lean}`q`-cells $`d` of {lean}`L` which {lean}`h` maps into the closed simplex of {lean}`c`
+and {lean}`a` maps onto {lean}`c` by $`a(d(i)) = c(\pi(i))`, of
+$`\operatorname{sign}(\det H_d) \cdot \operatorname{sign}(\pi)`. The fibre of the barycentre
+consists of their chart barycentres, at which the local indices are these signs. -/
 private theorem localDegree_chartReading [Fintype (RealizationCell L q)]
     (o : TauCeti.HomologicalOrientation (Fin q → ℝ) (Fin q → ℝ) q) :
     (o.comap W.isOpenEmbedding').localDegree o (Module.finrank_fin_fun ℝ) G
@@ -640,23 +661,27 @@ variable {ι β : Type*} [LinearOrder ι] [LinearOrder β] {K : AbstractSimplici
   {ε : ℝ} (hε₀ : 0 < ε) (hε : ∀ σ ∈ K, ε * σ.card < 1)
 
 include hh in
-/-- **The interior index of a simplicial map read through a linear homeomorphism.** Let
-`h : |L| ≃ₜ |K|` be a homeomorphism linear in barycentric coordinates on every closed simplex of
-`L`, such as the canonical homeomorphism `|sd^r K| ≃ₜ |K|`, and let `a : L → K` be a simplicial
-map, with `K` on a finite vertex type. For every `q`-cell `c` of `K`, the fixed-point index of the
-Hopf modification of `|a| ∘ h⁻¹` on the open simplex of `c` is, over any ring `R`,
+/-- *The interior index of a simplicial map read through a linear homeomorphism.* Let
+$`h : |L| \simeq_t |K|` be a homeomorphism linear in barycentric coordinates on every closed simplex
+of {lean}`L`, such as the canonical homeomorphism $`|sd^r K| \simeq_t |K|`, and let $`a : L \to K`
+be a simplicial map, with {lean}`K` on a finite vertex type. For every {lean}`q`-cell {lean}`c` of
+{lean}`K`, the fixed-point index of the Hopf modification of $`|a| \circ h^{-1}` on the open simplex
+of {lean}`c` is, over any ring {lean}`R`,
 
-`i_c(ψ) = (-1) ^ q ∑_d sign (det H_d) · (a_#)_(c, d)`,
+$`i_c(\psi) = (-1)^q \sum_d \operatorname{sign}(\det H_d) \cdot (a_\#)_{(c, d)}`,
 
-the sum over the `q`-cells `d` of `L` which `h` maps into the closed simplex of `c`. Here `H_d` is
-the matrix of the barycentric coordinates, with respect to the vertices `c₀ < ⋯ < c_q` of `c`, of
-the images under `h` of the vertices `d₀ < ⋯ < d_q` of `d`, and `(a_#)_(c, d)` is the coefficient
-of `c` in the image of `d` under the induced map of ordered chains: `sign π` when
-`a (d i) = c (π i)`, and `0` when `a` does not map the vertices of `d` onto those of `c`.
+the sum over the {lean}`q`-cells $`d` of {lean}`L` which {lean}`h` maps into the closed simplex of
+{lean}`c`. Here $`H_d` is the matrix of the barycentric coordinates, with respect to the vertices
+$`c_0 < \cdots < c_q` of {lean}`c`, of the images under {lean}`h` of the vertices
+$`d_0 < \cdots < d_q` of $`d`, and $`(a_\#)_{(c, d)}` is the coefficient of {lean}`c` in the image
+of $`d` under the induced map of ordered chains: $`\operatorname{sign}(\pi)` when
+$`a(d(i)) = c(\pi(i))`, and $`0` when {lean}`a` does not map the vertices of $`d` onto those of
+{lean}`c`.
 
-Geometrically, the barycentre of the open simplex of `c` has one preimage under `|a| ∘ h⁻¹` in the
-image of each cell `d` mapped onto `c`, and near it `|a| ∘ h⁻¹` is affine with determinant of the
-sign `sign (det H_d) · sign π`. -/
+Geometrically, the barycentre of the open simplex of {lean}`c` has one preimage under
+$`|a| \circ h^{-1}` in the image of each cell $`d` mapped onto {lean}`c`, and near it
+$`|a| \circ h^{-1}` is affine with determinant of the sign
+$`\operatorname{sign}(\det H_d) \cdot \operatorname{sign}(\pi)`. -/
 theorem intCast_hopfSimplexIndex_realizationMap_comp_symm [Finite ι]
     [Fintype (RealizationCell L q)] {R : Type*} [Ring R] (c : RealizationCell K q) :
     (hopfSimplexIndex hε₀ hε (a.realizationMap.comp h.symm.toContinuousMap)
@@ -708,19 +733,19 @@ variable {ι : Type*} [LinearOrder ι] [Finite ι] {K : AbstractSimplicialComple
     K.toPreAbstractSimplicialComplex)
   {ε : ℝ} (hε₀ : 0 < ε) (hε : ∀ σ ∈ K, ε * σ.card < 1)
 
-/-- **The interior index of a subdivided simplicial map is a diagonal chain entry.** Let
-`a : sd^r K → K` be a simplicial map, with `K` on a finite vertex type, and let
-`b_r : |sd^r K| ≃ₜ |K|` be the canonical homeomorphism. For every `q`-cell `c` of `K`, the
-fixed-point index of the Hopf modification of `|a| ∘ b_r⁻¹` on the open simplex of `c` is, over any
-ring `R`, `(-1) ^ q` times the coefficient of `c` in the image of `c` under the chain map
-`a_# ∘ Sd^r`:
+/-- *The interior index of a subdivided simplicial map is a diagonal chain entry.* Let
+$`a : sd^r K \to K` be a simplicial map, with {lean}`K` on a finite vertex type, and let
+$`b_r : |sd^r K| \simeq_t |K|` be the canonical homeomorphism. For every {lean}`q`-cell {lean}`c` of
+{lean}`K`, the fixed-point index of the Hopf modification of $`|a| \circ b_r^{-1}` on the open
+simplex of {lean}`c` is, over any ring {lean}`R`, $`(-1)^q` times the coefficient of {lean}`c` in
+the image of {lean}`c` under the chain map $`a_\# \circ \operatorname{Sd}^r`:
 
-`i_c(ψ) = (-1) ^ q (a_# ∘ Sd^r)_(c, c)`.
+$`i_c(\psi) = (-1)^q (a_\# \circ \operatorname{Sd}^r)_{(c, c)}`.
 
-This is `AbstractSimplicialComplex.intCast_hopfSimplexIndex_realizationMap_comp_symm` for
-`h = b_r`, since `Sd^r c = ∑_d sign (det H_d) • d` over the `q`-cells `d` of `sd^r K` which `b_r`
-maps into the closed simplex of `c`
-(`TauCeti.OrderedSimplicialChain.iteratedSubdivision_single_eq_sum`). -/
+This is {name}`AbstractSimplicialComplex.intCast_hopfSimplexIndex_realizationMap_comp_symm` for
+$`h = b_r`, since $`\operatorname{Sd}^r c = \sum_d \operatorname{sign}(\det H_d) \cdot d` over the
+{lean}`q`-cells $`d` of $`sd^r K` which $`b_r` maps into the closed simplex of {lean}`c`
+({name}`TauCeti.OrderedSimplicialChain.iteratedSubdivision_single_eq_sum`). -/
 theorem intCast_hopfSimplexIndex_realizationMap_comp_symm_iteratedSubdivision {R : Type*} [Ring R]
     {q : ℕ} (c : RealizationCell K q) :
     (hopfSimplexIndex hε₀ hε (a.realizationMap.comp
@@ -753,18 +778,19 @@ variable {ι : Type*} [LinearOrder ι] {K : AbstractSimplicialComplex ι}
     K.toPreAbstractSimplicialComplex)
   {ε : ℝ} (hε₀ : 0 < ε) (hε : ∀ σ ∈ K, ε * σ.card < 1)
 
-/-- **The interior index of a simplicial self-map is its diagonal chain entry.** Let `f` be a
-simplicial self-map of a complex on a finite vertex type and `ψ` the Hopf modification of its
-realization. For every `q`-cell `c` of `K`, the fixed-point index of `ψ` on the open simplex of
-`c` is `(-1) ^ q` times the coefficient of `c` in the image `f_# c` of `c` under the induced map of
-ordered chains, over any ring `R`:
+/-- *The interior index of a simplicial self-map is its diagonal chain entry.* Let {lean}`f` be a
+simplicial self-map of a complex on a finite vertex type and $`\psi` the Hopf modification of its
+realization. For every {lean}`q`-cell {lean}`c` of {lean}`K`, the fixed-point index of $`\psi` on
+the open simplex of {lean}`c` is $`(-1)^q` times the coefficient of {lean}`c` in the image
+$`f_\#(c)` of {lean}`c` under the induced map of ordered chains, over any ring {lean}`R`:
 
-`i_c(ψ) = (-1) ^ q (f_#)_(c, c)`.
+$`i_c(\psi) = (-1)^q (f_\#)_{(c, c)}`.
 
-This is the case `h = id` of
-`AbstractSimplicialComplex.intCast_hopfSimplexIndex_realizationMap_comp_symm`: the only `q`-cell
-in the closed simplex of `c` is `c`, with the identity as coordinate matrix. When `f` permutes the
-vertices of `c` by `π`, both sides are `(-1) ^ q sign π`; otherwise both sides vanish. -/
+This is the case $`h = \operatorname{id}` of
+{name}`AbstractSimplicialComplex.intCast_hopfSimplexIndex_realizationMap_comp_symm`: the only
+{lean}`q`-cell in the closed simplex of {lean}`c` is {lean}`c`, with the identity as coordinate
+matrix. When {lean}`f` permutes the vertices of {lean}`c` by $`\pi`, both sides are
+$`(-1)^q \operatorname{sign}(\pi)`; otherwise both sides vanish. -/
 theorem intCast_hopfSimplexIndex_realizationMap [Finite ι] {R : Type*} [Ring R] {q : ℕ}
     (c : RealizationCell K q) :
     (hopfSimplexIndex hε₀ hε f.realizationMap c.val.val : R) =
@@ -804,10 +830,10 @@ open AbstractSimplicialComplex CategoryTheory
 variable {ι : Type*} [LinearOrder ι] [Finite ι] {K : AbstractSimplicialComplex ι}
   (f : SimplicialMap K.toPreAbstractSimplicialComplex K.toPreAbstractSimplicialComplex)
 
-/-- The fixed-point index of a skeleton-preserving self-map `g` of `|K|`, for `K` on a finite vertex
-type, is the alternating sum of the traces of a chain endomorphism `T` of the ordered chains of `K`
-whose diagonal entry at every `n`-cell `c` is `(-1) ^ n` times the index of the Hopf modification of
-`g` on the open simplex of `c`. -/
+/-- The fixed-point index of a skeleton-preserving self-map {lean}`g` of $`|K|`, for {lean}`K` on a
+finite vertex type, is the alternating sum of the traces of a chain endomorphism {lean}`T` of the
+ordered chains of {lean}`K` whose diagonal entry at every $`n`-cell $`c` is $`(-1)^n` times the
+index of the Hopf modification of {lean}`g` on the open simplex of $`c`. -/
 private theorem intCast_globalFixedPointIndex_eq_finsum_neg_one_pow_trace_of_hopfSimplexIndex
     (R : Type*) [CommRing R] {g : C(Realization K, Realization K)}
     (hg : ∀ x, (g x).val.support.card ≤ x.val.support.card)
@@ -844,19 +870,20 @@ private theorem intCast_globalFixedPointIndex_eq_finsum_neg_one_pow_trace_of_hop
     have := hempty n (not_lt.1 h)
     exact hn (by rw [TauCeti.trace_hom_orderedSimplicialChainComplex_X_eq_sum]; simp)
 
-/-- **The fixed-point index of a simplicial self-map is a chain-level trace.** For a simplicial
-self-map `f` of a complex `K` on a finite vertex type, the fixed-point index of its realization
-`|f|` is the alternating sum of the traces of the induced maps `f_#` of ordered chains, over every
-commutative ring `R`:
+/-- *The fixed-point index of a simplicial self-map is a chain-level trace.* For a simplicial
+self-map {lean}`f` of a complex {lean}`K` on a finite vertex type, the fixed-point index of its
+realization $`|f|` is the alternating sum of the traces of the induced maps $`f_\#` of ordered
+chains, over every commutative ring {lean}`R`:
 
-`i(|f|) = ∑ₙ (-1) ^ n tr (f_# : Cₙ(K; R) → Cₙ(K; R))`.
+$`i(|f|) = \sum_n (-1)^n \operatorname{tr}(f_\# : C_n(K; R) \to C_n(K; R))`.
 
-The index of `|f|` is that of its Hopf modification `ψ`, which is homotopic to it, and the index
-of `ψ` is the sum of its indices on the open simplices
-(`AbstractSimplicialComplex.globalFixedPointIndex_hopfModification_eq_sum_hopfSimplexIndex`). On
-the open simplex of an `n`-cell `c` that index is `(-1) ^ n` times the diagonal entry of `f_#` at
-`c` (`AbstractSimplicialComplex.intCast_hopfSimplexIndex_realizationMap`), and the trace is the sum
-of the diagonal entries (`TauCeti.trace_hom_orderedSimplicialChainComplex_X_eq_sum`). -/
+The index of $`|f|` is that of its Hopf modification $`\psi`, which is homotopic to it, and the
+index of $`\psi` is the sum of its indices on the open simplices
+({name}`AbstractSimplicialComplex.globalFixedPointIndex_hopfModification_eq_sum_hopfSimplexIndex`).
+On the open simplex of an $`n`-cell $`c` that index is $`(-1)^n` times the diagonal entry of $`f_\#`
+at $`c` ({name}`AbstractSimplicialComplex.intCast_hopfSimplexIndex_realizationMap`), and the trace
+is the sum of the diagonal entries
+({name}`TauCeti.trace_hom_orderedSimplicialChainComplex_X_eq_sum`). -/
 theorem intCast_globalFixedPointIndex_realizationMap_eq_finsum_neg_one_pow_trace (R : Type*)
     [CommRing R] :
     (f.realizationMap.globalFixedPointIndex : R) = ∑ᶠ n : ℕ, (-1 : R) ^ n *
@@ -874,8 +901,8 @@ namespace ContinuousMap
 
 open AbstractSimplicialComplex PreAbstractSimplicialComplex CategoryTheory TauCeti
 
-/-- The Lefschetz–Hopf theorem `i(φ) = L(φ)` for a self-map `φ` of the realization of a complex on
-a finite, linearly ordered vertex type. -/
+/-- The Lefschetz–Hopf theorem $`i(\varphi) = L(\varphi)` for a self-map {lean}`φ` of the
+realization of a complex on a finite, linearly ordered vertex type. -/
 private theorem intCast_globalFixedPointIndex_realization_eq_lefschetzNumber {ι : Type u}
     [LinearOrder ι] [Finite ι] {K : AbstractSimplicialComplex ι} (k : Type u) [Field k]
     (φ : C(Realization K, Realization K)) :
@@ -903,19 +930,20 @@ private theorem intCast_globalFixedPointIndex_realization_eq_lefschetzNumber {ι
 variable (k : Type u) [Field k] {X : Type u} [TopologicalSpace X] {ι : Type u}
   {K : AbstractSimplicialComplex ι}
 
-/-- **The Lefschetz–Hopf theorem for finite polyhedra.** Let `X` be homeomorphic to the realization
-of a simplicial complex `K` with finitely many faces. The fixed-point index of every continuous
-self-map `φ` of `X` is its Lefschetz number over every field `k`:
+/-- *The Lefschetz–Hopf theorem for finite polyhedra.* Let {lean}`X` be homeomorphic to the
+realization of a simplicial complex {lean}`K` with finitely many faces. The fixed-point index of
+every continuous self-map {lean}`φ` of {lean}`X` is its Lefschetz number over every field {lean}`k`:
 
-`i(φ) = L(φ)`.
+$`i(\varphi) = L(\varphi)`.
 
 Conjugating by the homeomorphism changes neither side
-(`ContinuousMap.globalFixedPointIndex_homeomorph_conj`,
-`ContinuousMap.lefschetzNumber_homeomorph_conj`). On `|K|`, the index of `φ` is that of the Hopf
-modification of `|a| ∘ b_r⁻¹`, for a simplicial approximation `a : sd^r K → K` of `φ ∘ b_r` and the
-canonical homeomorphism `b_r : |sd^r K| ≃ₜ |K|`. Its index on the open simplex of an `n`-cell `c`
-is `(-1) ^ n` times the diagonal entry at `c` of the chain map `a_# ∘ Sd^r`, and the alternating
-sum of the traces of `a_# ∘ Sd^r` is the Lefschetz number of `φ`. -/
+({name}`ContinuousMap.globalFixedPointIndex_homeomorph_conj`,
+{name}`ContinuousMap.lefschetzNumber_homeomorph_conj`). On $`|K|`, the index of {lean}`φ` is that of
+the Hopf modification of $`|a| \circ b_r^{-1}`, for a simplicial approximation $`a : sd^r K \to K`
+of $`\varphi \circ b_r` and the canonical homeomorphism $`b_r : |sd^r K| \simeq_t |K|`. Its index on
+the open simplex of an $`n`-cell $`c` is $`(-1)^n` times the diagonal entry at $`c` of the chain map
+$`a_\# \circ \operatorname{Sd}^r`, and the alternating sum of the traces of
+$`a_\# \circ \operatorname{Sd}^r` is the Lefschetz number of {lean}`φ`. -/
 theorem intCast_globalFixedPointIndex_eq_lefschetzNumber (hfin : K.faces.Finite)
     (e : Realization K ≃ₜ X) (φ : C(X, X)) :
     (φ.globalFixedPointIndex : k) = φ.lefschetzNumber k := by
@@ -931,18 +959,21 @@ theorem intCast_globalFixedPointIndex_eq_lefschetzNumber (hfin : K.faces.Finite)
 
 variable [CompactSpace X] [IsEuclideanNeighborhoodRetract X]
 
-/-- **The Lefschetz–Hopf theorem for compact Euclidean neighbourhood retracts.** The fixed-point
-index of every continuous self-map `φ` of a compact Euclidean neighbourhood retract `X`, such as a
-compact Hausdorff boundaryless smooth manifold, is its Lefschetz number over every field `k`:
+/-- *The Lefschetz–Hopf theorem for compact Euclidean neighbourhood retracts.* The fixed-point index
+of every continuous self-map {lean}`φ` of a compact Euclidean neighbourhood retract {lean}`X`, such
+as a compact Hausdorff boundaryless smooth manifold, is its Lefschetz number over every field
+{lean}`k`:
 
-`i(φ) = L(φ)`.
+$`i(\varphi) = L(\varphi)`.
 
-The space `X` is a retract of a finite polyhedron `|L|`, by maps `i : X → |L|` and `r : |L| → X`
-with `r ∘ i = id` (`TauCeti.IsEuclideanNeighborhoodRetract.exists_realization_retract`). The
-self-map `i ∘ φ ∘ r` of `|L|` has the fixed-point index of `φ ∘ r ∘ i = φ`, by commutativity of the
-index (`ContinuousMap.globalFixedPointIndex_comp_comm`), and the Lefschetz number of `φ`
-(`ContinuousMap.lefschetzNumber_comp_comp_of_comp_eq_id`), and the theorem holds on `|L|`
-(`ContinuousMap.intCast_globalFixedPointIndex_eq_lefschetzNumber`). -/
+The space {lean}`X` is a retract of a finite polyhedron $`|L|`, by maps $`i : X \to |L|` and
+$`r : |L| \to X` with $`r \circ i = id`
+({name}`TauCeti.IsEuclideanNeighborhoodRetract.exists_realization_retract`). The self-map
+$`i \circ \varphi \circ r` of $`|L|` has the fixed-point index of
+$`\varphi \circ r \circ i = \varphi`, by commutativity of the index
+({name}`ContinuousMap.globalFixedPointIndex_comp_comm`), and the Lefschetz number of {lean}`φ`
+({name}`ContinuousMap.lefschetzNumber_comp_comp_of_comp_eq_id`), and the theorem holds on $`|L|`
+({name}`ContinuousMap.intCast_globalFixedPointIndex_eq_lefschetzNumber`). -/
 theorem intCast_globalFixedPointIndex_eq_lefschetzNumber_of_isEuclideanNeighborhoodRetract
     (φ : C(X, X)) : (φ.globalFixedPointIndex : k) = φ.lefschetzNumber k := by
   obtain ⟨κ, L, hfin, i, r, hri⟩ := IsEuclideanNeighborhoodRetract.exists_realization_retract.{u} X
@@ -954,12 +985,14 @@ theorem intCast_globalFixedPointIndex_eq_lefschetzNumber_of_isEuclideanNeighborh
   exact intCast_globalFixedPointIndex_eq_lefschetzNumber k hfin (Homeomorph.refl _) _
 
 variable {k} in
-/-- **The fixed-point index zeta function is the Lefschetz zeta function** on a compact Euclidean
-neighbourhood retract `X`, such as a compact Hausdorff boundaryless smooth manifold: over a field
-`k` of characteristic zero, `exp (∑ₙ i(φⁿ) tⁿ / n) = exp (∑ₙ L(φⁿ) tⁿ / n)` for every continuous
-self-map `φ` of `X`, since `i(φⁿ) = L(φⁿ)` for every iterate. When all fixed points of every
-iterate of a self-map of a compact manifold are nondegenerate, the left side is the dynamical zeta
-function counting the periodic points with their signs `sgn det (1 - d(φⁿ)_x)`. -/
+/-- *The fixed-point index zeta function is the Lefschetz zeta function* on a compact Euclidean
+neighbourhood retract {lean}`X`, such as a compact Hausdorff boundaryless smooth manifold: over a
+field {lean}`k` of characteristic zero,
+$`\exp\left(\sum_n i(\varphi^n) t^n / n\right) = \exp\left(\sum_n L(\varphi^n) t^n / n\right)` for
+every continuous self-map {lean}`φ` of {lean}`X`, since $`i(\varphi^n) = L(\varphi^n)` for every
+iterate. When all fixed points of every iterate of a self-map of a compact manifold are
+nondegenerate, the left side is the dynamical zeta function counting the periodic points with their
+signs $`\operatorname{sgn} \det (1 - d(\varphi^n)_x)`. -/
 theorem fixedPointIndexZeta_eq_lefschetzZeta [Algebra ℚ k] (φ : C(X, X)) :
     φ.fixedPointIndexZeta k = φ.lefschetzZeta k := by
   rw [fixedPointIndexZeta_def, lefschetzZeta_def]

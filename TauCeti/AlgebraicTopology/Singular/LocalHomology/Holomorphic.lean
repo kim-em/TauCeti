@@ -18,102 +18,112 @@ import TauCeti.LinearAlgebra.Complex.Determinant
 import TauCeti.LinearAlgebra.LinearIndependent.Prod
 import TauCeti.LinearAlgebra.LinearMap.Coprod
 import TauCeti.Topology.MetricSpace.ProperSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local indices of holomorphic maps are positive
 
-Let `E` be a finite-dimensional complex normed space, regarded as a real manifold modelled on
-itself and oriented by a homological orientation `o` (`TauCeti.HomologicalOrientation`), used on
-both the source and the target of a continuous map `f : E → E`. If `f` is holomorphic near a point
-`x` which is isolated in its fibre `f⁻¹(f x)`, then the topological local index of `f` at `x`
-(`TauCeti.HomologicalOrientation.localIndex`) is positive
-(`TauCeti.HomologicalOrientation.localIndex_pos_of_analyticAt`). Since a point which is not isolated
-in its fibre has local index `0` by convention, the local index of a holomorphic map is always
-nonnegative, and it is positive exactly at the isolated points of the fibres
-(`TauCeti.HomologicalOrientation.localIndex_pos_iff_eventually_ne_of_analyticAt`). For maps of one
-variable this is `TauCeti.HomologicalOrientation.localIndex_pos_iff_of_analyticAt` of
-`TauCeti.Analysis.Complex.Conformal.LocalIndex`, where the index is the order of vanishing.
+Let $`E` be a finite-dimensional complex normed space, regarded as a real manifold modelled on
+itself and oriented by a homological orientation $`o` ({name}`TauCeti.HomologicalOrientation`), used
+on both the source and the target of a continuous map $`f : E \to E`. If $`f` is holomorphic near a
+point $`x` which is isolated in its fibre $`f^{-1}(f x)`, then the topological local index of $`f`
+at $`x` ({name}`TauCeti.HomologicalOrientation.localIndex`) is positive
+({forward}`TauCeti.HomologicalOrientation.localIndex_pos_of_analyticAt`). Since a point which is not
+isolated in its fibre has local index $`0` by convention, the local index of a holomorphic map is
+always nonnegative, and it is positive exactly at the isolated points of the fibres
+({forward}`TauCeti.HomologicalOrientation.localIndex_pos_iff_eventually_ne_of_analyticAt`). For maps
+of one variable this is
+{name (scope := "TauCeti.Analysis.Complex.Conformal.LocalIndex")}`TauCeti.HomologicalOrientation.localIndex_pos_iff_of_analyticAt`
+of {module -checked}`TauCeti.Analysis.Complex.Conformal.LocalIndex`, where the index is the order of
+vanishing.
 
 Positivity is the source of the positivity of intersections of holomorphic curves. Two holomorphic
-discs `u₁, u₂ : ℂ → ℂ²` meeting at an isolated point `u₁ z₀ = u₂ w₀` have, as local intersection
-number, the local index of `(z, w) ↦ u₁ z - u₂ w` at `(z₀, w₀)`, and it is positive
-(`TauCeti.HomologicalOrientation.localIndex_pos_of_apply_eq_sub`). This is the model case,
-for the standard complex structure of `ℂ²`, of the local intersection multiplicities of distinct
-branches of pseudoholomorphic curves in a four-manifold.
+discs $`u_1, u_2 : \mathbb{C} \to \mathbb{C}^2` meeting at an isolated point $`u_1 z_0 = u_2 w_0`
+have, as local intersection number, the local index of $`(z, w) \mapsto u_1 z - u_2 w` at
+$`(z_0, w_0)`, and it is positive
+({forward}`TauCeti.HomologicalOrientation.localIndex_pos_of_apply_eq_sub`). This is the model case,
+for the standard complex structure of $`\mathbb{C}^2`, of the local intersection multiplicities of
+distinct branches of pseudoholomorphic curves in a four-manifold.
 
 The same positivity of real Jacobians shows that local indices do not change under changes of
 coordinates whose derivative at the point is complex linear and injective: on the target, for the
-difference `a - b` of two maps
-(`TauCeti.HomologicalOrientation.localIndex_eq_of_apply_eq_sub_of_hasStrictFDerivAt`), and on the
-source (`TauCeti.HomologicalOrientation.localIndex_comp_eq_of_hasStrictFDerivAt`). These are the
-specializations of the real statements
-`TauCeti.HomologicalOrientation.localIndex_eq_sign_det_mul_of_apply_eq_sub` and
-`TauCeti.HomologicalOrientation.localIndex_comp_eq_mul_sign_det`. The target changes include the
-unitary maps and the holomorphic changes of coordinates, which preserve the standard complex
-structure. A `C¹` chart whose derivative at the intersection point carries a different complex
+difference $`a - b` of two maps
+({forward}`TauCeti.HomologicalOrientation.localIndex_eq_of_apply_eq_sub_of_hasStrictFDerivAt`), and
+on the source ({forward}`TauCeti.HomologicalOrientation.localIndex_comp_eq_of_hasStrictFDerivAt`).
+These are the specializations of the real statements
+{name}`TauCeti.HomologicalOrientation.localIndex_eq_sign_det_mul_of_apply_eq_sub` and
+{name}`TauCeti.HomologicalOrientation.localIndex_comp_eq_mul_sign_det`. The target changes include
+the unitary maps and the holomorphic changes of coordinates, which preserve the standard complex
+structure. A $`C^1` chart whose derivative at the intersection point carries a different complex
 structure there to the standard one has a derivative that is not complex linear for the standard
 structure; such charts fall under the real statement
-`TauCeti.HomologicalOrientation.localIndex_eq_sign_det_mul_of_apply_eq_sub`, once the sign of its
-real Jacobian determinant is known.
+{name}`TauCeti.HomologicalOrientation.localIndex_eq_sign_det_mul_of_apply_eq_sub`, once the sign of
+its real Jacobian determinant is known.
 
 ## Proof
 
-A complex-linear map has real determinant `|det_ℂ|²` (`LinearMap.det_restrictScalars_eq_normSq`),
-so at a point where the complex derivative is invertible the local index, the sign of the real
-Jacobian, is `1` (`TauCeti.HomologicalOrientation.localIndex_eq_one_of_hasFDerivAt`). Hence the
-degree of a proper map is the number of preimages of a value all of whose preimages are such
-regular points (`TauCeti.HomologicalOrientation.degree_eq_ncard_of_hasFDerivAt`), and the local
-index at an isolated point is the number of solutions in a small ball of `f z = y` for nearby such
-values `y` (`TauCeti.HomologicalOrientation.localIndex_eq_ncard_of_hasFDerivAt`).
+A complex-linear map has real determinant $`|\det_{\mathbb{C}}|^2`
+({name}`LinearMap.det_restrictScalars_eq_normSq`), so at a point where the complex derivative is
+invertible the local index, the sign of the real Jacobian, is $`1`
+({forward}`TauCeti.HomologicalOrientation.localIndex_eq_one_of_hasFDerivAt`). Hence the degree of a
+proper map is the number of preimages of a value all of whose preimages are such regular points
+({forward}`TauCeti.HomologicalOrientation.degree_eq_ncard_of_hasFDerivAt`), and the local index at
+an isolated point is the number of solutions in a small ball of $`f(z) = y` for nearby such values
+$`y` ({forward}`TauCeti.HomologicalOrientation.localIndex_eq_ncard_of_hasFDerivAt`).
 
-This alone does not give positivity, since the derivative of `f` may be singular everywhere near
-`x`, in which case no value near `f x` has a regular preimage. The proof perturbs `f`. Choose a
-closed ball `B` about `x` whose only solution of `f z = f x` is `x`, and replace `f` by a proper map
-`g` agreeing with it on `B` and staying at distance at least `δ > 0` from `f x` outside the interior
-of `B` (`ContinuousOn.exists_isProperMap_eqOn_closedBall_and_le_norm_sub`); the local index of `f`
-at `x` is the degree of `g`. For a small `ε > 0` such that `-ε` is not an eigenvalue of `Df(x)`, the
-map `G z = g z + ε ρ(z - x)`, with `ρ` the radial retraction onto the ball of radius `r` of `B`, is
-`f + ε (· - x)` on `B` and moves `g` by at most `ε r < δ`. So the straight homotopy from `g` to `G`
-never takes the value `f x` outside `B`, and `g` and `G` have the same degree. Now `G` has the
-invertible derivative `Df(x) + ε` at `x`, hence local index `1` there, so `G` maps the interior of
-`B` onto a neighbourhood of `f x`; by the equal-dimensional Sard theorem
-(`TauCeti.dense_setOf_forall_surjective_fderiv`) this neighbourhood contains a value all of whose
-preimages are regular, and it has at least one. So the degree of `G` is a positive number of
-preimages.
+This alone does not give positivity, since the derivative of $`f` may be singular everywhere near
+$`x`, in which case no value near $`f(x)` has a regular preimage. The proof perturbs $`f`. Choose a
+closed ball $`B` about $`x` whose only solution of $`f(z) = f(x)` is $`x`, and replace $`f` by a
+proper map $`g` agreeing with it on $`B` and staying at distance at least $`\delta > 0` from $`f(x)`
+outside the interior of $`B`
+({name (scope := "TauCeti.Analysis.Normed.Module.Ball.Radial.ProperExtension")}`ContinuousOn.exists_isProperMap_eqOn_closedBall_and_le_norm_sub`);
+the local index of $`f` at $`x` is the degree of $`g`. For a small $`\varepsilon > 0` such that
+$`-\varepsilon` is not an eigenvalue of $`Df(x)`, the map $`G z = g z + \varepsilon \rho(z - x)`,
+with $`\rho` the radial retraction onto the ball of radius $`r` of $`B`, is
+$`f + \varepsilon (\cdot - x)` on $`B` and moves $`g` by at most $`\varepsilon r < \delta`. So the
+straight homotopy from $`g` to $`G` never takes the value $`f(x)` outside $`B`, and $`g` and $`G`
+have the same degree. Now $`G` has the invertible derivative $`Df(x) + \varepsilon` at $`x`, hence
+local index $`1` there, so $`G` maps the interior of $`B` onto a neighbourhood of $`f(x)`; by the
+equal-dimensional Sard theorem
+({name (scope := "TauCeti.Analysis.Calculus.Sard.EqualDimension")}`TauCeti.dense_setOf_forall_surjective_fderiv`)
+this neighbourhood contains a value all of whose preimages are regular, and it has at least one. So
+the degree of $`G` is a positive number of preimages.
 
 ## Main results
 
-* `TauCeti.HomologicalOrientation.localIndex_eq_one_of_hasFDerivAt`: at a point with invertible
-  complex derivative the local index is `1`.
-* `TauCeti.HomologicalOrientation.localIndex_eq_of_apply_eq_sub_of_hasStrictFDerivAt`,
-  `TauCeti.HomologicalOrientation.localIndex_comp_eq_of_hasStrictFDerivAt`: local indices are
-  invariant under changes of coordinates of the target and of the source with complex-linear
+* {forward}`TauCeti.HomologicalOrientation.localIndex_eq_one_of_hasFDerivAt`: at a point with
+  invertible complex derivative the local index is $`1`.
+* {forward}`TauCeti.HomologicalOrientation.localIndex_eq_of_apply_eq_sub_of_hasStrictFDerivAt`,
+  {forward}`TauCeti.HomologicalOrientation.localIndex_comp_eq_of_hasStrictFDerivAt`: local indices
+  are invariant under changes of coordinates of the target and of the source with complex-linear
   derivative.
-* `TauCeti.HomologicalOrientation.degree_eq_ncard_of_hasFDerivAt`: the degree of a proper map is the
-  number of preimages of a value whose preimages have invertible complex derivatives.
-* `TauCeti.HomologicalOrientation.localIndex_eq_ncard_of_hasFDerivAt`: the local index counts the
-  solutions in a small ball of `f z = y` for such values `y` near `f x`.
-* `TauCeti.HomologicalOrientation.localIndex_pos_of_analyticAt`: **the local index of a holomorphic
-  map at an isolated point of its fibre is positive.**
-* `TauCeti.HomologicalOrientation.localIndex_pos_iff_eventually_ne_of_analyticAt`,
-  `TauCeti.HomologicalOrientation.localIndex_nonneg_of_analyticAt`: positivity exactly at isolated
-  points, and nonnegativity everywhere.
-* `TauCeti.HomologicalOrientation.localIndex_pos_of_apply_eq_sub`: **positivity of the local
-  intersection numbers of holomorphic discs in `ℂ²`**;
-  `TauCeti.HomologicalOrientation.localIndex_eq_one_of_apply_eq_sub`: a transverse intersection
-  counts `1`.
+* {forward}`TauCeti.HomologicalOrientation.degree_eq_ncard_of_hasFDerivAt`: the degree of a proper
+  map is the number of preimages of a value whose preimages have invertible complex derivatives.
+* {forward}`TauCeti.HomologicalOrientation.localIndex_eq_ncard_of_hasFDerivAt`: the local index
+  counts the solutions in a small ball of $`f(z) = y` for such values $`y` near $`f(x)`.
+* {forward}`TauCeti.HomologicalOrientation.localIndex_pos_of_analyticAt`: *the local index of a
+  holomorphic map at an isolated point of its fibre is positive.*
+* {forward}`TauCeti.HomologicalOrientation.localIndex_pos_iff_eventually_ne_of_analyticAt`,
+  {forward}`TauCeti.HomologicalOrientation.localIndex_nonneg_of_analyticAt`: positivity exactly at
+  isolated points, and nonnegativity everywhere.
+* {forward}`TauCeti.HomologicalOrientation.localIndex_pos_of_apply_eq_sub`: *positivity of the local
+  intersection numbers of holomorphic discs in $`\mathbb{C}^2`*;
+  {forward}`TauCeti.HomologicalOrientation.localIndex_eq_one_of_apply_eq_sub`: a transverse
+  intersection counts $`1`.
 
-The examples at the end of the file compute the local intersection numbers of the line `w = 0`
-with the lines `z = 0` and `w = z` (both `1`) and with itself (there is no isolated intersection,
-and the index is `0`). Tangent and critical intersections, such as that of the line `w = 0` with the
-parabola `w = z²`, are computed by orders of vanishing in
-`TauCeti.AlgebraicTopology.Singular.LocalHomology.GraphIntersection`.
+The examples at the end of the file compute the local intersection numbers of the line $`w = 0` with
+the lines $`z = 0` and $`w = z` (both $`1`) and with itself (there is no isolated intersection, and
+the index is $`0`). Tangent and critical intersections, such as that of the line $`w = 0` with the
+parabola $`w = z^2`, are computed by orders of vanishing in
+{module -checked}`TauCeti.AlgebraicTopology.Singular.LocalHomology.GraphIntersection`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS Colloquium
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS Colloquium
   Publications 52, 2012, Appendix E (local intersection numbers and their positivity).
-* J. W. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* J. W. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   §5 (the degree as a signed count of preimages of a regular value).
 -/
 
@@ -132,9 +142,10 @@ section Holomorphic
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E] {n : ℕ}
   (o : HomologicalOrientation E E n)
 
-/-- **The local index at a point with invertible complex derivative is `1`.** If `f` is complex
-differentiable at `x` with injective derivative, its local index at `x`, for the same orientation of
-`E` on source and target, is `1`: the real Jacobian determinant `|det_ℂ f'|²` is positive. -/
+/-- *The local index at a point with invertible complex derivative is $`1`.* If {lean}`f` is complex
+differentiable at {lean}`x` with injective derivative, its local index at {lean}`x`, for the same
+orientation of {lean}`E` on source and target, is $`1`: the real Jacobian determinant
+$`|\det_{\mathbb{C}} f'|^2` is positive. -/
 theorem localIndex_eq_one_of_hasFDerivAt (hE : finrank ℝ E = n) {f : C(E, E)} {f' : E →L[ℂ] E}
     {x : E} (hf : HasFDerivAt f f' x) (hf' : Function.Injective f') :
     o.localIndex o f x = 1 := by
@@ -143,9 +154,9 @@ theorem localIndex_eq_one_of_hasFDerivAt (hE : finrank ℝ E = n) {f : C(E, E)} 
   rw [o.localIndex_eq_sign_det hE (hf.restrictScalars ℝ) hpos.ne', sign_pos hpos,
     SignType.coe_one]
 
-/-- **The degree of a holomorphic proper map counts preimages.** If every preimage of `y` under the
-proper map `f : E → E` is a point where `f` is complex differentiable with injective derivative,
-then the degree of `f` is the number of preimages of `y`. -/
+/-- *The degree of a holomorphic proper map counts preimages.* If every preimage of {lean}`y` under
+the proper map $`f : E \to E` is a point where {lean}`f` is complex differentiable with injective
+derivative, then the degree of {lean}`f` is the number of preimages of {lean}`y`. -/
 theorem degree_eq_ncard_of_hasFDerivAt (hE : finrank ℝ E = n) {f : C(E, E)} (hf : IsProperMap f)
     {f' : E → E →L[ℂ] E} {y : E} (hderiv : ∀ x ∈ f ⁻¹' {y}, HasFDerivAt f (f' x) x)
     (hinj : ∀ x ∈ f ⁻¹' {y}, Function.Injective (f' x)) :
@@ -154,11 +165,12 @@ theorem degree_eq_ncard_of_hasFDerivAt (hE : finrank ℝ E = n) {f : C(E, E)} (h
     (fun x hx ↦ (hderiv x hx).restrictScalars ℝ)
     fun x hx ↦ LinearMap.det_restrictScalars_pos_iff_injective.2 (hinj x hx)
 
-/-- **The local index of a holomorphic map counts nearby solutions.** Suppose that `x` is the only
-solution of `f z = f x` in the ball of radius `r` about `x`, that `f` stays at distance at least
-`δ` from `f x` on the sphere of radius `r`, and that `y` is a value within `δ` of `f x` at whose
-preimages in the ball `f` is complex differentiable with injective derivative. Then the local index
-of `f` at `x` is the number of solutions of `f z = y` in the ball. -/
+/-- *The local index of a holomorphic map counts nearby solutions.* Suppose that {lean}`x` is the
+only solution of $`f(z) = f(x)` in the ball of radius {lean}`r` about {lean}`x`, that {lean}`f`
+stays at distance at least {lean}`δ` from {lean}`f x` on the sphere of radius {lean}`r`, and that
+{lean}`y` is a value within {lean}`δ` of {lean}`f x` at whose preimages in the ball {lean}`f` is
+complex differentiable with injective derivative. Then the local index of {lean}`f` at {lean}`x` is
+the number of solutions of $`f(z) = y` in the ball. -/
 theorem localIndex_eq_ncard_of_hasFDerivAt (hE : finrank ℝ E = n) {f : C(E, E)} {x y : E}
     {r δ : ℝ} (hr : 0 ≤ r) (hfδ : ∀ z ∈ sphere x r, δ ≤ ‖f z - f x‖)
     (hiso : ∀ z ∈ ball x r, f z = f x → z = x) (hy : ‖y - f x‖ < δ) {f' : E → E →L[ℂ] E}
@@ -178,9 +190,10 @@ theorem localIndex_eq_ncard_of_hasFDerivAt (hE : finrank ℝ E = n) {f : C(E, E)
     rw [hgfib] at hz
     exact hinj z hz.1 hz.2
 
-/-- **The local index of a holomorphic map at an isolated point of its fibre is positive.** If `f`
-is analytic at `x` and `x` is isolated in the fibre `f⁻¹(f x)`, then the local index of `f` at `x`,
-for the same orientation of `E` on source and target, is positive. -/
+/-- *The local index of a holomorphic map at an isolated point of its fibre is positive.* If
+{lean}`f` is analytic at {lean}`x` and {lean}`x` is isolated in the fibre $`f^{-1}(f x)`, then the
+local index of {lean}`f` at {lean}`x`, for the same orientation of {lean}`E` on source and target,
+is positive. -/
 theorem localIndex_pos_of_analyticAt (hE : finrank ℝ E = n) {f : C(E, E)} {x : E}
     (hf : AnalyticAt ℂ f x) (hiso : ∀ᶠ z in 𝓝[≠] x, f z ≠ f x) : 0 < o.localIndex o f x := by
   -- A ball of radius `r` about `x` on which `f` is analytic and `x` is the only solution of
@@ -227,9 +240,9 @@ theorem localIndex_pos_of_analyticAt (hE : finrank ℝ E = n) {f : C(E, E)} {x :
   rw [hz, ← dist_eq_norm] at h
   linarith [mem_ball.1 hy']
 
-/-- **The local index of a holomorphic map is positive exactly at isolated points of its
-fibres.** If `f` is analytic at `x`, its local index at `x` is positive if and only if `x` is
-isolated in the fibre `f⁻¹(f x)`. -/
+/-- *The local index of a holomorphic map is positive exactly at isolated points of its fibres.* If
+{lean}`f` is analytic at {lean}`x`, its local index at {lean}`x` is positive if and only if
+{lean}`x` is isolated in the fibre $`f^{-1}(f x)`. -/
 theorem localIndex_pos_iff_eventually_ne_of_analyticAt (hE : finrank ℝ E = n) {f : C(E, E)}
     {x : E} (hf : AnalyticAt ℂ f x) :
     0 < o.localIndex o f x ↔ ∀ᶠ z in 𝓝[≠] x, f z ≠ f x := by
@@ -238,7 +251,7 @@ theorem localIndex_pos_iff_eventually_ne_of_analyticAt (hE : finrank ℝ E = n) 
   rw [o.localIndex_of_frequently_eq o f (by simpa using not_eventually.1 hiso)] at h
   exact lt_irrefl 0 h
 
-/-- **The local index of a holomorphic map is nonnegative.** -/
+/-- *The local index of a holomorphic map is nonnegative.* -/
 theorem localIndex_nonneg_of_analyticAt (hE : finrank ℝ E = n) {f : C(E, E)} {x : E}
     (hf : AnalyticAt ℂ f x) : 0 ≤ o.localIndex o f x := by
   by_cases hiso : ∀ᶠ z in 𝓝[≠] x, f z ≠ f x
@@ -251,12 +264,12 @@ end Holomorphic
 
 section CoordinateChange
 
-/-- **Local intersection indices are invariant under changes of coordinates of the target with
-complex-linear derivative.** Let `F p = a p - b p` for maps `a, b : M → E` continuous at `x` with
-`a x = b x`. If `Ψ : E → E` is strictly differentiable at `a x` with an injective complex-linear
-derivative, such as a holomorphic chart or a unitary map, then `G' p = Ψ (a p) - Ψ (b p)` has the
-same local index as `F` at `x`: the real Jacobian determinant `|det_ℂ|²` of the derivative is
-positive. -/
+/-- *Local intersection indices are invariant under changes of coordinates of the target with
+complex-linear derivative.* Let $`F(p) = a(p) - b(p)` for maps $`a, b : M \to E` continuous at
+{lean}`x` with {lean}`a x = b x`. If $`\Psi : E \to E` is strictly differentiable at {lean}`a x`
+with an injective complex-linear derivative, such as a holomorphic chart or a unitary map, then
+$`G'(p) = \Psi(a(p)) - \Psi(b(p))` has the same local index as {lean}`F` at {lean}`x`: the real
+Jacobian determinant $`|\det_{\mathbb{C}}|^2` of the derivative is positive. -/
 theorem localIndex_eq_of_apply_eq_sub_of_hasStrictFDerivAt {M G E : Type} [TopologicalSpace M]
     [T2Space M] [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]
     [ChartedSpace G M] [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E] {n : ℕ}
@@ -271,10 +284,11 @@ theorem localIndex_eq_of_apply_eq_sub_of_hasStrictFDerivAt {M G E : Type} [Topol
   rw [o.localIndex_eq_sign_det_mul_of_apply_eq_sub o' hE hF hG' ha hb hab hΨ hpos.ne',
     sign_pos hpos, SignType.coe_one, one_mul]
 
-/-- **Local indices are invariant under changes of coordinates of the source with complex-linear
-derivative.** If `φ : E → E` is strictly differentiable at `x` with an injective complex-linear
-derivative, such as a holomorphic reparametrization, then the local index of `F ∘ φ` at `x` is
-that of `F` at `φ x`. Only the target dimension must equal `n`; the source dimension may differ. -/
+/-- *Local indices are invariant under changes of coordinates of the source with complex-linear
+derivative.* If $`\varphi : E \to E` is strictly differentiable at {lean}`x` with an injective
+complex-linear derivative, such as a holomorphic reparametrization, then the local index of
+$`F \circ \varphi` at {lean}`x` is that of {lean}`F` at {lean}`φ x`. Only the target dimension must
+equal {lean}`n`; the source dimension may differ. -/
 theorem localIndex_comp_eq_of_hasStrictFDerivAt {E N G : Type} [NormedAddCommGroup E]
     [NormedSpace ℂ E] [FiniteDimensional ℂ E] [TopologicalSpace N] [T2Space N]
     [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G] [ChartedSpace G N] {n : ℕ}
@@ -289,16 +303,17 @@ theorem localIndex_comp_eq_of_hasStrictFDerivAt {E N G : Type} [NormedAddCommGro
 
 end CoordinateChange
 
-/-! ### Intersections of holomorphic discs in `ℂ²` -/
+/-! ### Intersections of holomorphic discs in $`\mathbb{C}^2` -/
 
 section Disc
 
 variable {n : ℕ} (o : HomologicalOrientation (ℂ × ℂ) (ℂ × ℂ) n)
 
-/-- **Positivity of intersections of holomorphic discs in `ℂ²`.** Let `u₁` and `u₂` be holomorphic
-near `z₀` and `w₀`, meeting at `u₁ z₀ = u₂ w₀` in an isolated point: `u₁ z ≠ u₂ w` for
-`(z, w) ≠ (z₀, w₀)` near `(z₀, w₀)`. Then their local intersection number, the local index at
-`(z₀, w₀)` of the map `F (z, w) = u₁ z - u₂ w`, is positive. -/
+/-- *Positivity of intersections of holomorphic discs in $`\mathbb{C}^2`.* Let {lean}`u₁` and
+{lean}`u₂` be holomorphic near {lean}`z₀` and {lean}`w₀`, meeting at {lean}`u₁ z₀ = u₂ w₀` in an
+isolated point: $`u_1 z \ne u_2 w` for $`(z, w) \ne (z_0, w_0)` near $`(z_0, w_0)`. Then their local
+intersection number, the local index at $`(z_0, w_0)` of the map $`F (z, w) = u_1 z - u_2 w`, is
+positive. -/
 theorem localIndex_pos_of_apply_eq_sub (hn : finrank ℝ (ℂ × ℂ) = n) {F : C(ℂ × ℂ, ℂ × ℂ)}
     {u₁ u₂ : ℂ → ℂ × ℂ} (hF : ∀ p, F p = u₁ p.1 - u₂ p.2) {z₀ w₀ : ℂ} (h₁ : AnalyticAt ℂ u₁ z₀)
     (h₂ : AnalyticAt ℂ u₂ w₀) (h : u₁ z₀ = u₂ w₀)
@@ -310,9 +325,10 @@ theorem localIndex_pos_of_apply_eq_sub (hn : finrank ℝ (ℂ × ℂ) = n) {F : 
   rw [hF p, hF (z₀, w₀), h, sub_self]
   exact sub_ne_zero.2 hp
 
-/-- **A transverse intersection of holomorphic discs counts `1`.** If `u₁` and `u₂` have
-derivatives `a` at `z₀` and `b` at `w₀` which are linearly independent over `ℂ`, then the local
-index at `(z₀, w₀)` of the map `F (z, w) = u₁ z - u₂ w` is `1`. -/
+/-- *A transverse intersection of holomorphic discs counts $`1`.* If {lean}`u₁` and {lean}`u₂` have
+derivatives {lean}`a` at {lean}`z₀` and {lean}`b` at {lean}`w₀` which are linearly independent over
+$`\mathbb{C}`, then the local index at $`(z_0, w_0)` of the map $`F (z, w) = u_1 z - u_2 w` is $`1`.
+-/
 theorem localIndex_eq_one_of_apply_eq_sub (hn : finrank ℝ (ℂ × ℂ) = n) {F : C(ℂ × ℂ, ℂ × ℂ)}
     {u₁ u₂ : ℂ → ℂ × ℂ} (hF : ∀ p, F p = u₁ p.1 - u₂ p.2) {z₀ w₀ : ℂ} {a b : ℂ × ℂ}
     (h₁ : HasDerivAt u₁ a z₀) (h₂ : HasDerivAt u₂ b w₀) (hab : LinearIndependent ℂ ![a, b]) :
@@ -323,7 +339,7 @@ theorem localIndex_eq_one_of_apply_eq_sub (hn : finrank ℝ (ℂ × ℂ) = n) {F
 
 /-! #### Examples -/
 
-/-- The line `w = 0` of `ℂ²` has derivative `(1, 0)`. -/
+/-- The line $`w = 0` of $`\mathbb{C}^2` has derivative $`(1, 0)`. -/
 private theorem hasDerivAt_lineZero (z : ℂ) :
     HasDerivAt (fun z : ℂ ↦ ((z, 0) : ℂ × ℂ)) ((1 : ℂ), (0 : ℂ)) z :=
   (hasDerivAt_id z).prodMk (hasDerivAt_const z 0)

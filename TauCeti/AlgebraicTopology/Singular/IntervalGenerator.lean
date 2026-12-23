@@ -7,37 +7,45 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.DiskSphere
 public import TauCeti.AlgebraicTopology.SimplicialSet.Homology.Relative.Class
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generator of the relative homology of the interval modulo its endpoints
 
-The identification `TauCeti.singularHomologyCubeBoundaryPairIso R 1 : H₁(I¹, ∂I¹; R) ≅ R` is
-transported from the disk pair `(D¹, S⁰)`, whose generator is sent by the connecting morphism to
-the standard generator `[-e₀] - [e₀]` of reduced `H₀(S⁰)`
-(`TauCeti.reducedSingularHomologyTopCatSphereIso`).
-This file computes the generator explicitly: it is the **negative** of the relative class of the
-standard singular simplex `t ↦ t` of the interval, that is, the class of the simplex running from
-`1` to `0` (`TauCeti.singularHomologyCubeBoundaryPairIso_one_inv`).
+The identification
+$`\operatorname{singularHomologyCubeBoundaryPairIso}(R, 1) : H_1(I^1, \partial I^1; R) \cong R` is
+transported from the disk pair $`(D^1, S^0)`, whose generator is sent by the connecting morphism to
+the standard generator $`[-e_0] - [e_0]` of reduced $`H_0(S^0)`
+({name}`TauCeti.reducedSingularHomologyTopCatSphereIso`). This file computes the generator
+explicitly: it is the *negative* of the relative class of the standard singular simplex
+$`t \mapsto t` of the interval, that is, the class of the simplex running from $`1` to $`0`
+({forward}`TauCeti.singularHomologyCubeBoundaryPairIso_one_inv`).
 
-The sign is checked through the connecting morphism, which is injective because `I¹` is
-contractible. Under the homeomorphism `TauCeti.diskHomeomorphCube 1`, the point `e₀` of `S⁰` goes
-to `1` and `-e₀` to `0` (the radial rescaling onto the sup-norm ball keeps the sign of the
-coordinate and the affine map `x ↦ (x + 1) / 2` follows), so the generator is sent to `[0] - [1]`.
-The standard simplex is sent to `[1] - [0]` (`TauCeti.cubeRelClass_singularHomologyδ`).
+The sign is checked through the connecting morphism, which is injective because $`I^1` is
+contractible. Under the homeomorphism {lean}`TauCeti.diskHomeomorphCube 1`, the point $`e_0` of
+$`S^0` goes to $`1` and $`-e_0` to $`0` (the radial rescaling onto the sup-norm ball keeps the sign
+of the coordinate and the affine map $`x \mapsto (x + 1) / 2` follows), so the generator is sent to
+$`[0] - [1]`. The standard simplex is sent to $`[1] - [0]`
+({forward}`TauCeti.cubeRelClass_singularHomologyδ`).
 
 ## Main definitions and results
 
-* `TauCeti.cubeSimplex`, `TauCeti.cubeRelClass`: the standard `1`-simplex of `I¹` and its class in
-  `H₁(I¹, ∂I¹; R)`; `TauCeti.cubeRelClass_singularHomologyMap`: its image under a map of pairs.
-* `TauCeti.reducedSingularHomologyTopCatSphereIso_zero_inv_ι`: the generator of reduced `H₀(S⁰)` is
-  `[-e₀] - [e₀]` (`TauCeti.sphereMinus` and `TauCeti.spherePlus`) on `TopCat.sphere 0`.
-* `TauCeti.singularHomologyCubeBoundaryPairIso_one_inv`: the generator of `H₁(I¹, ∂I¹; R)` is
-  `-cubeRelClass R`.
-* `TauCeti.pathPairHom`: a path with endpoints in `B`, as a map of pairs `(I¹, ∂I¹) ⟶ (X, B)`;
-  `TauCeti.cubeRelClass_singularHomologyMap_pathPairHom_singularHomologyδ`: the connecting
-  morphism sends the image of `cubeRelClass R` to `[γ 1] - [γ 0]`;
-  `TauCeti.cubeRelClass_singularHomologyMap_pathPairHom_of_eq`: for a loop, that image is the
-  image of the absolute class of its singular simplex.
+* {forward}`TauCeti.cubeSimplex`, {forward}`TauCeti.cubeRelClass`: the standard $`1`-simplex of
+  $`I^1` and its class in $`H_1(I^1, \partial I^1; R)`;
+  {forward}`TauCeti.cubeRelClass_singularHomologyMap`: its image under a map of pairs.
+* {forward}`TauCeti.reducedSingularHomologyTopCatSphereIso_zero_inv_ι`: the generator of reduced
+  $`H_0(S^0)` is $`[-e_0] - [e_0]` ({name}`TauCeti.sphereMinus` and {name}`TauCeti.spherePlus`) on
+  {lean}`TopCat.sphere 0`.
+* {forward}`TauCeti.singularHomologyCubeBoundaryPairIso_one_inv`: the generator of
+  $`H_1(I^1, \partial I^1; R)` is $`-\operatorname{cubeRelClass}(R)`.
+* {forward}`TauCeti.pathPairHom`: a path with endpoints in $`B`, as a map of pairs
+  $`(I^1, \partial I^1) \longrightarrow (X, B)`;
+  {forward}`TauCeti.cubeRelClass_singularHomologyMap_pathPairHom_singularHomologyδ`: the connecting
+  morphism sends the image of $`\operatorname{cubeRelClass}(R)` to $`[\gamma 1] - [\gamma 0]`;
+  {forward}`TauCeti.cubeRelClass_singularHomologyMap_pathPairHom_of_eq`: for a loop, that image is
+  the image of the absolute class of its singular simplex.
 -/
 
 public section
@@ -52,38 +60,39 @@ namespace TauCeti
 
 section Cube
 
-/-- The point of the cube `I¹` with coordinate `t`. -/
+/-- The point of the cube $`I^1` with coordinate {lean}`t`. -/
 def cubePoint (t : I) : (cubeBoundaryPair.{w} 1).fst := ULift.up fun _ ↦ t
 
 @[simp]
 lemma cubePoint_down (t : I) : (cubePoint.{w} t).down = fun _ ↦ t := by
   rw [cubePoint]
 
-/-- The parametrization `TauCeti.cubePoint` of the cube `I¹` is continuous. -/
+/-- The parametrization {name}`TauCeti.cubePoint` of the cube $`I^1` is continuous. -/
 @[fun_prop]
 lemma continuous_cubePoint : Continuous (cubePoint.{w}) :=
   continuous_uliftUp.comp (continuous_pi fun _ ↦ continuous_id)
 
-/-- An endpoint of the cube `I¹`, as a point of its boundary. -/
+/-- An endpoint of the cube $`I^1`, as a point of its boundary. -/
 def cubeEnd (t : I) (ht : t = 0 ∨ t = 1) : (cubeBoundaryPair.{w} 1).snd :=
   ⟨cubePoint t, ⟨0, ht⟩⟩
 
-/-- The endpoint `TauCeti.cubeEnd t ht` of `I¹` is the point `TauCeti.cubePoint t`. -/
+/-- The endpoint {lean}`TauCeti.cubeEnd t ht` of $`I^1` is the point {lean}`TauCeti.cubePoint t`. -/
 lemma map_cubeEnd (t : I) (ht : t = 0 ∨ t = 1) :
     (cubeBoundaryPair.{w} 1).map (cubeEnd t ht) = cubePoint t :=
   (rfl)
 
-/-- The standard singular `1`-simplex of the cube `I¹`, from `0` to `1`: the singular
-`1`-simplex `TauCeti.TopCat.simplex₁` of the parametrization `TauCeti.cubePoint` of `I¹`. -/
+/-- The standard singular $`1`-simplex of the cube $`I^1`, from $`0` to $`1`: the singular
+$`1`-simplex {name}`TauCeti.TopCat.simplex₁` of the parametrization {name}`TauCeti.cubePoint` of
+$`I^1`. -/
 def cubeSimplex : (TopCat.toSSet.obj (cubeBoundaryPair.{w} 1).fst) _⦋1⦌ :=
   TopCat.simplex₁ ⟨cubePoint, continuous_cubePoint⟩
 
-/-- An endpoint of the cube `I¹`, as a singular `0`-simplex of its boundary. -/
+/-- An endpoint of the cube $`I^1`, as a singular $`0`-simplex of its boundary. -/
 def cubeEndVertex (t : I) (ht : t = 0 ∨ t = 1) :
     (TopCat.toSSet.obj (cubeBoundaryPair.{w} 1).snd) _⦋0⦌ :=
   TopCat.toSSetObj₀Equiv.symm (cubeEnd t ht)
 
-/-- The standard simplex of `I¹` is the parametrization of the standard `1`-simplex by its last
+/-- The standard simplex of $`I^1` is the parametrization of the standard $`1`-simplex by its last
 weight. -/
 lemma toSSetObjEquiv_cubeSimplex_apply (a : Convexity.StdSimplex ℝ (Fin 2)) :
     (cubeBoundaryPair.{w} 1).fst.toSSetObjEquiv _ cubeSimplex a =
@@ -105,14 +114,15 @@ lemma δ_zero_cubeSimplex :
 
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C)
 
-/-- The relative class in `H₁(I¹, ∂I¹; R)` of the standard singular `1`-simplex of the cube. -/
+/-- The relative class in $`H_1(I^1, \partial I^1; R)` of the standard singular $`1`-simplex of the
+cube. -/
 def cubeRelClass : R ⟶ (cubeBoundaryPair.{w} 1).singularHomology R 1 :=
   SSetPair.relClass₁ R (TopPair.toSSetPair.obj (cubeBoundaryPair.{w} 1)) cubeSimplex
     (cubeEndVertex 0 (Or.inl rfl)) (cubeEndVertex 1 (Or.inr rfl)) δ_one_cubeSimplex
     δ_zero_cubeSimplex
 
-/-- The connecting morphism sends the relative class of the standard simplex of `I¹` to the
-difference of the classes of its endpoints, `[1] - [0]`. -/
+/-- The connecting morphism sends the relative class of the standard simplex of $`I^1` to the
+difference of the classes of its endpoints, $`[1] - [0]`. -/
 lemma cubeRelClass_singularHomologyδ :
     cubeRelClass R ≫ (cubeBoundaryPair.{w} 1).singularHomologyδ R 1 0 =
       singularHomology₀Section R (cubeEnd.{w} 1 (Or.inr rfl)) -
@@ -120,8 +130,8 @@ lemma cubeRelClass_singularHomologyδ :
   rw [cubeRelClass, singularHomology₀Section_def, singularHomology₀Section_def]
   exact SSetPair.relClass₁_homologyδ R _ _ _ _ _ _
 
-/-- A map of pairs `f : (I¹, ∂I¹) ⟶ P` sends the relative class of the standard simplex of `I¹`
-to the relative class of the image simplex. -/
+/-- A map of pairs $`f : (I^1, \partial I^1) \longrightarrow P` sends the relative class of the
+standard simplex of $`I^1` to the relative class of the image simplex. -/
 lemma cubeRelClass_singularHomologyMap {P : TopPair.{w}} (f : cubeBoundaryPair.{w} 1 ⟶ P) :
     cubeRelClass R ≫ TopPair.singularHomologyMap f R 1 =
       SSetPair.relClass₁ R (TopPair.toSSetPair.obj P)
@@ -139,7 +149,7 @@ section Sphere
 
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C)
 
-/-- **The standard generator of reduced `H₀(S⁰)`** is the class `[-e₀] - [e₀]`. -/
+/-- *The standard generator of reduced $`H_0(S^0)`* is the class $`[-e_0] - [e_0]`. -/
 lemma reducedSingularHomologyTopCatSphereIso_zero_inv_ι :
     (reducedSingularHomologyTopCatSphereIso R 0).inv ≫
         (reducedSingularHomologyι R 0).app (TopCat.sphere.{w} 0) =
@@ -190,15 +200,15 @@ section Generator
 
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C)
 
-/-- The connecting morphism of the cube pair `(I¹, ∂I¹)` is a monomorphism, since `I¹` is
-contractible. -/
+/-- The connecting morphism of the cube pair $`(I^1, \partial I^1)` is a monomorphism, since $`I^1`
+is contractible. -/
 instance mono_cubeBoundaryPair_singularHomologyδ :
     Mono ((cubeBoundaryPair.{w} 1).singularHomologyδ R 1 0) :=
   ((cubeBoundaryPair.{w} 1).singularHomology_exact_relative R 1 0).mono_g
     ((isZero_singularHomologyFunctor_of_contractibleSpace R (cubeBoundaryPair.{w} 1).fst
       one_ne_zero).eq_of_src _ _)
 
-/-- The connecting morphism sends the generator of `H₁(I¹, ∂I¹; R)` to `[0] - [1]`. -/
+/-- The connecting morphism sends the generator of $`H_1(I^1, \partial I^1; R)` to $`[0] - [1]`. -/
 lemma singularHomologyCubeBoundaryPairIso_one_inv_singularHomologyδ :
     (singularHomologyCubeBoundaryPairIso R 1).inv ≫
         (cubeBoundaryPair.{w} 1).singularHomologyδ R 1 0 =
@@ -224,10 +234,11 @@ lemma singularHomologyCubeBoundaryPairIso_one_inv_singularHomologyδ :
   refine (congrArg (· ≫ _) hδ).trans ?_
   exact (Preadditive.sub_comp _ _ _).trans (congrArg₂ (· - ·) hm hp)
 
-/-- **The generator of `H₁(I¹, ∂I¹; R)`** is the negative of the relative class of the standard
-singular simplex `t ↦ t` of the interval: it is the class of the simplex running from `1` to `0`.
-Indeed the connecting morphism sends the generator to `[0] - [1]`, the transport of the standard
-generator `[-e₀] - [e₀]` of reduced `H₀(S⁰)`, and the standard simplex to `[1] - [0]`. -/
+/-- *The generator of $`H_1(I^1, \partial I^1; R)`* is the negative of the relative class of the
+standard singular simplex $`t \mapsto t` of the interval: it is the class of the simplex running
+from $`1` to $`0`. Indeed the connecting morphism sends the generator to $`[0] - [1]`, the transport
+of the standard generator $`[-e_0] - [e_0]` of reduced $`H_0(S^0)`, and the standard simplex to
+$`[1] - [0]`. -/
 theorem singularHomologyCubeBoundaryPairIso_one_inv :
     (singularHomologyCubeBoundaryPairIso R 1).inv = -cubeRelClass.{w} R := by
   rw [← cancel_mono ((cubeBoundaryPair.{w} 1).singularHomologyδ R 1 0 rfl)]
@@ -239,9 +250,10 @@ end Generator
 
 section Path
 
-/-- A path `γ` of `X` whose endpoints lie in `B`, as the map of pairs `(I¹, ∂I¹) ⟶ (X, B)` sending
-the point of `I¹` with coordinate `t` to `γ t`: the map of pairs `TauCeti.cubeBoundaryPairHom` of
-the singular `1`-cube `z ↦ γ (z 0)`. -/
+/-- A path {lean}`γ` of {lean}`X` whose endpoints lie in {lean}`B`, as the map of pairs
+$`(I^1, \partial I^1) \longrightarrow (X, B)` sending the point of $`I^1` with coordinate $`t` to
+$`\gamma t`: the map of pairs {name}`TauCeti.cubeBoundaryPairHom` of the singular $`1`-cube
+$`z \mapsto \gamma (z 0)`. -/
 def pathPairHom {X : TopCat.{w}} {B : Set X} (γ : C(I, X)) (h₀ : γ 0 ∈ B) (h₁ : γ 1 ∈ B) :
     cubeBoundaryPair.{w} 1 ⟶ TopPair.ofSubset B :=
   cubeBoundaryPairHom (γ.comp ⟨fun z : Fin 1 → I ↦ z 0, by fun_prop⟩) (by
@@ -255,23 +267,24 @@ def pathPairHom {X : TopCat.{w}} {B : Set X} (γ : C(I, X)) (h₀ : γ 0 ∈ B) 
     · exact h ▸ h₀
     · exact h ▸ h₁)
 
-/-- The ambient map of `TauCeti.pathPairHom γ h₀ h₁` sends the point with coordinate `t` to
-`γ t`. -/
+/-- The ambient map of {lean}`TauCeti.pathPairHom γ h₀ h₁` sends the point with coordinate {lean}`t`
+to {lean}`γ t`. -/
 @[simp]
 lemma pathPairHom_fst_apply {X : TopCat.{w}} {B : Set X} (γ : C(I, X)) (h₀ : γ 0 ∈ B)
     (h₁ : γ 1 ∈ B) (t : I) : TopPair.Hom.fst (pathPairHom γ h₀ h₁) (cubePoint t) = γ t :=
   cubeBoundaryPairHom_fst_apply (P := TopPair.ofSubset B)
     (γ.comp ⟨fun z : Fin 1 → I ↦ z 0, by fun_prop⟩) _ (cubePoint t)
 
-/-- The subspace map of `TauCeti.pathPairHom γ h₀ h₁` sends the endpoint `t` of `I¹` to `γ t`. -/
+/-- The subspace map of {lean}`TauCeti.pathPairHom γ h₀ h₁` sends the endpoint {lean}`t` of $`I^1`
+to {lean}`γ t`. -/
 lemma pathPairHom_snd_cubeEnd {X : TopCat.{w}} {B : Set X} (γ : C(I, X)) (h₀ : γ 0 ∈ B)
     (h₁ : γ 1 ∈ B) (t : I) (ht : t = 0 ∨ t = 1) :
     (TopPair.Hom.snd (pathPairHom γ h₀ h₁) (cubeEnd t ht)).val = γ t :=
   (TopPair.Hom.w_apply (pathPairHom γ h₀ h₁) (cubeEnd t ht)).trans
     (pathPairHom_fst_apply γ h₀ h₁ t)
 
-/-- A map of pairs `(X, B) ⟶ (Y, B')` induced by a continuous map `g` carries
-`TauCeti.pathPairHom γ` to `TauCeti.pathPairHom` of the path `g ∘ γ`. -/
+/-- A map of pairs $`(X, B) \longrightarrow (Y, B')` induced by a continuous map {lean}`g` carries
+{lean}`TauCeti.pathPairHom γ` to {name}`TauCeti.pathPairHom` of the path $`g \circ \gamma`. -/
 @[reassoc]
 lemma pathPairHom_comp_ofSubsetMap {X Y : TopCat.{w}} {B : Set X} {B' : Set Y} (γ : C(I, X))
     (h₀ : γ 0 ∈ B) (h₁ : γ 1 ∈ B) (g : X ⟶ Y) (hg : Set.MapsTo g B B') :
@@ -288,9 +301,10 @@ lemma pathPairHom_comp_ofSubsetMap {X Y : TopCat.{w}} {B : Set X} {B' : Set Y} (
 
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C)
 
-/-- **The connecting morphism on the class of a path**: the image of the relative class of the
-standard simplex of `I¹` under `TauCeti.pathPairHom γ` is sent by the connecting morphism of
-`(X, B)` to the difference `[γ 1] - [γ 0]` of the classes of the endpoints of `γ` in `H₀(B)`. -/
+/-- *The connecting morphism on the class of a path*: the image of the relative class of the
+standard simplex of $`I^1` under {lean}`TauCeti.pathPairHom γ` is sent by the connecting morphism of
+$`(X, B)` to the difference $`[\gamma 1] - [\gamma 0]` of the classes of the endpoints of {lean}`γ`
+in $`H_0(B)`. -/
 @[reassoc]
 lemma cubeRelClass_singularHomologyMap_pathPairHom_singularHomologyδ {X : TopCat.{w}} {B : Set X}
     (γ : C(I, X)) (h₀ : γ 0 ∈ B) (h₁ : γ 1 ∈ B) :
@@ -306,9 +320,9 @@ lemma cubeRelClass_singularHomologyMap_pathPairHom_singularHomologyδ {X : TopCa
     ((singularHomology₀Section_naturality R _ _).trans
       (congrArg _ (Subtype.ext (pathPairHom_snd_cubeEnd γ h₀ h₁ 0 _)))))
 
-/-- **The class of a loop**: for a loop `γ` with base point in `B`, the image of the relative class
-of the standard simplex of `I¹` under `TauCeti.pathPairHom γ` is the image in `H₁(X, B)` of the
-absolute class of the singular `1`-simplex of `γ`. -/
+/-- *The class of a loop*: for a loop {lean}`γ` with base point in {lean}`B`, the image of the
+relative class of the standard simplex of $`I^1` under {lean}`TauCeti.pathPairHom γ` is the image in
+$`H_1(X, B)` of the absolute class of the singular $`1`-simplex of {lean}`γ`. -/
 lemma cubeRelClass_singularHomologyMap_pathPairHom_of_eq {X : TopCat.{w}} {B : Set X}
     (γ : C(I, X)) (h₀ : γ 0 ∈ B) (h₁ : γ 1 ∈ B) (h : γ 0 = γ 1) :
     cubeRelClass R ≫ TopPair.singularHomologyMap (pathPairHom γ h₀ h₁) R 1 =

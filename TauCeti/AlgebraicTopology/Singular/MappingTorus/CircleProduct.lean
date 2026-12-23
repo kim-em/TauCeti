@@ -12,118 +12,142 @@ public import TauCeti.AlgebraicTopology.Singular.MappingTorus.FirstCohomology
 public import TauCeti.AlgebraicTopology.Singular.MappingTorus.SecondCohomology
 import TauCeti.Algebra.Category.ModuleCat.Monoidal.Unit
 import TauCeti.AlgebraicTopology.Cohomology.UniversalCoefficient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The first and second cohomology of `(ℝ / pℤ) × Y_φ`
+# The first and second cohomology of $`(\mathbb{R} / p\mathbb{Z}) \times Y_{\varphi}`
 
-Let `F` be a closed connected oriented surface and `φ : F ≃ₜ F` an orientation-preserving
-homeomorphism with `det (1 - φ_*) ≠ 0` on `H₁(F; ℤ)`, so that the mapping torus `Y_φ` has
-`b₁(Y_φ) = 1`. The symplectic suspension of an area-preserving `φ` is `X = (ℝ / ℤ)_s × Y_φ`, and
-Taubes's line labels on `X` are written in two classes: the pullback `pr₂^* v` of a class
-`v ∈ H²(Y_φ; ℤ)` pairing to one with the fibre class, and the class `t = [ds] ⌣ pr₂^* a`, where
-`[ds]` is the angular class of the circle factor and `a` generates `H¹(Y_φ; ℤ) ≅ ℤ`; when `a` is
-the class `[dt]` of the base circle of `Y_φ`, `t = [ds ∧ dt]`. This file proves that these two
-classes are a basis of `H²(X; ℤ)` modulo torsion, keeping every torsion label:
+Let $`F` be a closed connected oriented surface and $`\varphi : F \simeq_{t} F` an
+orientation-preserving homeomorphism with $`\det(1 - \varphi_*) \neq 0` on $`H_1(F; \mathbb{Z})`, so
+that the mapping torus $`Y_{\varphi}` has $`b_1(Y_{\varphi}) = 1`. The symplectic suspension of an
+area-preserving $`\varphi` is $`X = (\mathbb{R} / \mathbb{Z})_s \times Y_{\varphi}`, and Taubes's
+line labels on $`X` are written in two classes: the pullback $`\operatorname{pr}_2^* v` of a class
+$`v \in H^2(Y_{\varphi}; \mathbb{Z})` pairing to one with the fibre class, and the class
+$`t = [ds] \smile \operatorname{pr}_2^* a`, where $`[ds]` is the angular class of the circle factor
+and $`a` generates $`H^1(Y_{\varphi}; \mathbb{Z}) \cong \mathbb{Z}`; when $`a` is the class $`[dt]`
+of the base circle of $`Y_{\varphi}`, $`t = [ds \land dt]`. This file proves that these two classes
+are a basis of $`H^2(X; \mathbb{Z})` modulo torsion, keeping every torsion label:
 
-* every class of `H²((ℝ / pℤ) × Y_φ; ℤ)` differs from `m • pr₂^* v + c • t` by an element of finite
-  order, for some integers `m` and `c`
-  (`TauCeti.MappingTorus.exists_isOfFinAddOrder_sub_smul_add_smul_addCircleProd`);
-* `m • pr₂^* v + c • t` has finite order only for `m = c = 0`
-  (`TauCeti.MappingTorus.isOfFinAddOrder_smul_add_smul_addCircleProd_iff`), so `m` and `c` are
-  unique;
-* as for every space `Y`, the classes of finite order of `H²((ℝ / pℤ) × Y_φ; ℤ)` are exactly the
-  pullbacks of the classes of finite order of `H²(Y_φ; ℤ)`
-  (`TopCat.isOfFinAddOrder_iff_exists_singularCohomologyMap_snd_addCircle` with `n = 1`, since
-  `H¹(Y_φ; ℤ)` is torsion-free by `TopCat.isAddTorsionFree_singularCohomology_one`).
+* every class of $`H^2((\mathbb{R} / p\mathbb{Z}) \times Y_{\varphi}; \mathbb{Z})` differs from
+  $`m \cdot \operatorname{pr}_2^* v + c \cdot t` by an element of finite order, for some integers
+  $`m` and $`c`
+  ({forward}`TauCeti.MappingTorus.exists_isOfFinAddOrder_sub_smul_add_smul_addCircleProd`);
+* $`m \cdot \operatorname{pr}_2^* v + c \cdot t` has finite order only for $`m = c = 0`
+  ({forward}`TauCeti.MappingTorus.isOfFinAddOrder_smul_add_smul_addCircleProd_iff`), so $`m` and
+  $`c` are unique;
+* as for every space $`Y`, the classes of finite order of
+  $`H^2((\mathbb{R} / p\mathbb{Z}) \times Y_{\varphi}; \mathbb{Z})` are exactly the pullbacks of the
+  classes of finite order of $`H^2(Y_{\varphi}; \mathbb{Z})`
+  ({name}`TopCat.isOfFinAddOrder_iff_exists_singularCohomologyMap_snd_addCircle` with $`n = 1`,
+  since $`H^1(Y_{\varphi}; \mathbb{Z})` is torsion-free by
+  {name}`TopCat.isAddTorsionFree_singularCohomology_one`).
 
-The first statement is the spanning hypothesis `hspan` of the intersection-form results for the
-pair `v, t` in `TauCeti.LinearAlgebra.BilinearForm.HyperbolicPair` and
-`TauCeti.Geometry.Symplectic.Manifold.Suspension.Chamber`, such as
-`LinearMap.BilinForm.even_apply_self_of_isOfFinAddOrder_span` and
-`LinearMap.BilinForm.sigPos_toQuadraticMap_baseChange_eq_one_of_isOfFinAddOrder_span`, applied to
-`H = H²(X; ℤ)` with its cohomology `ℤ`-module structure.
+The first statement is the spanning hypothesis hspan of the intersection-form results for the pair
+$`v, t` in {module -checked}`TauCeti.LinearAlgebra.BilinearForm.HyperbolicPair` and
+{module -checked}`TauCeti.Geometry.Symplectic.Manifold.Suspension.Chamber`, such as
+{name}`LinearMap.BilinForm.even_apply_self_of_isOfFinAddOrder_span` and
+{name (scope := "TauCeti.LinearAlgebra.BilinearForm.HyperbolicPair")}`LinearMap.BilinForm.sigPos_toQuadraticMap_baseChange_eq_one_of_isOfFinAddOrder_span`,
+applied to $`H = H^2(X; \mathbb{Z})` with its cohomology $`\mathbb{Z}`-module structure.
 
 The proof combines three computations. The cohomology of a product with a circle splits as
-`H²((ℝ / pℤ) × Y; ℤ) ≅ H²(Y; ℤ) × H¹(Y; ℤ)` by slant products
-(`TopCat.singularCohomologyAddCircleProdSlantEquiv`), so a basis modulo torsion of each factor
-gives one of the product (`TopCat.exists_isOfFinAddOrder_sub_smul_add_smul_addCircle`,
-`TopCat.isOfFinAddOrder_smul_add_smul_addCircle_iff`). The factor `H¹(Y_φ; ℤ)` is `ℤ`
-(`TauCeti.MappingTorus.cohomologyOneEquiv`) and torsion-free
-(`TopCat.isAddTorsionFree_singularCohomology_one`), so a generator has infinite order. The factor
-`H²(Y_φ; ℤ)` is `ℤ` modulo torsion, detected by evaluation on the fibre class
-(`TauCeti.MappingTorus.isOfFinAddOrder_sub_evalFundamentalClass_smul`). The fibre class is built
-from singular chains with coefficients in `ULift ℤ`, so the class `v` is read there through the
-change of chain coefficients `TopCat.singularCohomologyChainCoefficientMap` along
-`TauCeti.uliftIntIso`, an isomorphism
-(`TauCeti.MappingTorus.isOfFinAddOrder_sub_evalFundamentalClass_chainCoefficientMap_smul`).
+$`H^2((\mathbb{R} / p\mathbb{Z}) \times Y; \mathbb{Z}) \cong H^2(Y; \mathbb{Z}) \times H^1(Y; \mathbb{Z})`
+by slant products ({name}`TopCat.singularCohomologyAddCircleProdSlantEquiv`), so a basis modulo
+torsion of each factor gives one of the product
+({name}`TopCat.exists_isOfFinAddOrder_sub_smul_add_smul_addCircle`,
+{name}`TopCat.isOfFinAddOrder_smul_add_smul_addCircle_iff`). The factor
+$`H^1(Y_{\varphi}; \mathbb{Z})` is $`\mathbb{Z}` ({name}`TauCeti.MappingTorus.cohomologyOneEquiv`)
+and torsion-free ({name}`TopCat.isAddTorsionFree_singularCohomology_one`), so a generator has
+infinite order. The factor $`H^2(Y_{\varphi}; \mathbb{Z})` is $`\mathbb{Z}` modulo torsion, detected
+by evaluation on the fibre class
+({name}`TauCeti.MappingTorus.isOfFinAddOrder_sub_evalFundamentalClass_smul`). The fibre class is
+built from singular chains with coefficients in {lean}`ULift ℤ`, so the class $`v` is read there
+through the change of chain coefficients {name}`TopCat.singularCohomologyChainCoefficientMap` along
+{name}`TauCeti.uliftIntIso`, an isomorphism
+({name}`TauCeti.MappingTorus.isOfFinAddOrder_sub_evalFundamentalClass_chainCoefficientMap_smul`).
 
-For the generator `a` one may take the base class `[dt] = proj^* θ_1` of the mapping torus
-(`TauCeti.MappingTorus.baseClass`), which generates `H¹(Y_φ; ℤ)` by
-`TauCeti.MappingTorus.exists_eq_zsmul_baseClass`; then `t = pr₁^* θ_p ⌣ pr₂^* [dt]`.
+For the generator $`a` one may take the base class $`[dt] = \operatorname{proj}^* \theta_1` of the
+mapping torus ({name}`TauCeti.MappingTorus.baseClass`), which generates
+$`H^1(Y_{\varphi}; \mathbb{Z})` by {name}`TauCeti.MappingTorus.exists_eq_zsmul_baseClass`; then
+$`t = \operatorname{pr}_1^* \theta_p \smile \operatorname{pr}_2^* [dt]`.
 
-Against the homology cross product `[ℝ / pℤ] × y` of the circuit class with a class
-`y ∈ H₃(Y_φ; ℤ)`, the cup pairings of the two classes are `v · v = t · t = 0` and
-`v · t = t · v = ⟨v ⌣ a, y⟩`
-(`TopCat.singularCupPairing_snd_snd_addCircle_singularHomologyCross`,
-`TopCat.singularCupPairing_fst_snd_fst_snd_addCircle_singularHomologyCross`,
-`TopCat.singularCupPairing_snd_fst_snd_addCircle_singularHomologyCross` and
-`TopCat.singularCupPairing_fst_snd_snd_addCircle_singularHomologyCross`). For `a = [dt]` there is
-a class `y` with `⟨v ⌣ [dt], y⟩ = ⟨v, i_*[F]⟩ = 1`, one whose image under the Wang connecting
-morphism is `±[F]`
-(`TauCeti.MappingTorus.exists_singularCupPairing_baseClass_eq_evalFundamentalClass`), so `v, t`
-is a hyperbolic pair of the cup pairing against `[ℝ / pℤ] × y`. For the fundamental class `[Y_φ]`
-itself, that `⟨v ⌣ a, [Y_φ]⟩ = 1` for a suitable generator `a`, which makes `v, t` a hyperbolic
-pair of the intersection form, follows from Poincaré duality on `Y_φ`
-(`TauCeti.MappingTorus.exists_forall_eq_zsmul_and_singularCupPairing_eq_one`).
+Against the homology cross product $`[\mathbb{R} / p\mathbb{Z}] \times y` of the circuit class with
+a class $`y \in H_3(Y_{\varphi}; \mathbb{Z})`, the cup pairings of the two classes are
+$`v \cdot v = t \cdot t = 0` and $`v \cdot t = t \cdot v = \langle v \smile a, y \rangle`
+({name}`TopCat.singularCupPairing_snd_snd_addCircle_singularHomologyCross`,
+{name}`TopCat.singularCupPairing_fst_snd_fst_snd_addCircle_singularHomologyCross`,
+{name}`TopCat.singularCupPairing_snd_fst_snd_addCircle_singularHomologyCross` and
+{name}`TopCat.singularCupPairing_fst_snd_snd_addCircle_singularHomologyCross`). For $`a = [dt]`
+there is a class $`y` with $`\langle v \smile [dt], y \rangle = \langle v, i_*[F] \rangle = 1`, one
+whose image under the Wang connecting morphism is $`\pm[F]`
+({name (scope := "TauCeti.AlgebraicTopology.Singular.MappingTorus.Cap")}`TauCeti.MappingTorus.exists_singularCupPairing_baseClass_eq_evalFundamentalClass`),
+so $`v, t` is a hyperbolic pair of the cup pairing against $`[\mathbb{R} / p\mathbb{Z}] \times y`.
+For the fundamental class $`[Y_{\varphi}]` itself, that
+$`\langle v \smile a, [Y_{\varphi}] \rangle = 1` for a suitable generator $`a`, which makes $`v, t`
+a hyperbolic pair of the intersection form, follows from Poincaré duality on $`Y_{\varphi}`
+({name (scope := "TauCeti.AlgebraicTopology.Singular.MappingTorus.IntersectionForm")}`TauCeti.MappingTorus.exists_forall_eq_zsmul_and_singularCupPairing_eq_one`).
 
-**The first cohomology.** For a path-connected `Y`, the same slant decomposition in degree one,
-`H¹((ℝ / pℤ) × Y; ℤ) ≃ H¹(Y; ℤ) × H⁰(Y; ℤ)`, together with `H⁰(Y; ℤ) ≅ ℤ`
-(`TauCeti.singularCohomologyZeroEvalEquiv`), extends a basis of `H¹(Y; ℤ)` by `pr₁^* θ_p` to a basis
-of `H¹((ℝ / pℤ) × Y; ℤ)` (`TopCat.singularCohomologyOneAddCircleProdBasis`). Since `H¹(Y_φ; ℤ)`
-has the basis `[dt]` (`TauCeti.MappingTorus.basisBaseClass`), the angular class `pr₁^* θ_p` of the
-circle factor and the base class `pr₂^* [dt]` form a basis of `H¹((ℝ / pℤ) × Y_φ; ℤ)`
-(`TauCeti.MappingTorus.basisAddCircleProd`). This only needs a path-connected fibre with
-`H₁(F; ℤ)` free of finite rank and `det (1 - φ_*) ≠ 0`. For `p = 1` the basis is `([ds], [dt])`,
-in the order of the product homology orientation `e₀ ∧ i[ds] ∧ i[dt] ∧ e₊`. It gives the
-coordinates `νₛ, νₜ` in which the Seiberg–Witten wall class of the suspension is `q νₛ νₜ`
-(`TauCeti.SmoothMappingTorus.halfCupInsertionForm_two_smul_sub_eq_smul_det`).
+*The first cohomology.* For a path-connected $`Y`, the same slant decomposition in degree one,
+$`H^1((\mathbb{R} / p\mathbb{Z}) \times Y; \mathbb{Z}) \simeq H^1(Y; \mathbb{Z}) \times H^0(Y; \mathbb{Z})`,
+together with $`H^0(Y; \mathbb{Z}) \cong \mathbb{Z}`
+({name}`TauCeti.singularCohomologyZeroEvalEquiv`), extends a basis of $`H^1(Y; \mathbb{Z})` by
+$`\operatorname{pr}_1^* \theta_p` to a basis of
+$`H^1((\mathbb{R} / p\mathbb{Z}) \times Y; \mathbb{Z})`
+({name}`TopCat.singularCohomologyOneAddCircleProdBasis`). Since $`H^1(Y_{\varphi}; \mathbb{Z})` has
+the basis $`[dt]` ({name}`TauCeti.MappingTorus.basisBaseClass`), the angular class
+$`\operatorname{pr}_1^* \theta_p` of the circle factor and the base class
+$`\operatorname{pr}_2^* [dt]` form a basis of
+$`H^1((\mathbb{R} / p\mathbb{Z}) \times Y_{\varphi}; \mathbb{Z})`
+({forward}`TauCeti.MappingTorus.basisAddCircleProd`). This only needs a path-connected fibre with
+$`H_1(F; \mathbb{Z})` free of finite rank and $`\det(1 - \varphi_*) \neq 0`. For $`p = 1` the basis
+is $`([ds], [dt])`, in the order of the product homology orientation
+$`e_0 \land i[ds] \land i[dt] \land e_+`. It gives the coordinates $`\nu_s, \nu_t` in which the
+Seiberg–Witten wall class of the suspension is $`q \nu_s \nu_t`
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.Suspension.WallClass")}`TauCeti.SmoothMappingTorus.halfCupInsertionForm_two_smul_sub_eq_smul_det`).
 
-**Integral cohomology.** That theorem, and the cup pairing it is computed with, are stated in the
-model `TopCat.integralCohomology` of integral cohomology, with chains in `ULift ℤ`. Through the
-comparison `TopCat.integralCohomologyEquiv`, which carries integral cup products to cup products
-with unit coefficients (`TopCat.integralCohomologyEquiv_integralCup`), the basis reads there as
-`TauCeti.MappingTorus.integralBasisAddCircleProd`, and the integral cup product of its two vectors
-is the class `t = pr₁^* θ_p ⌣ pr₂^* [dt]`
-(`TauCeti.MappingTorus.integralCohomologyEquiv_integralCup_integralBasisAddCircleProd`). For an
-integral class `v ∈ H²(Y_φ; ℤ)` pairing to one with the fibre, `pr₂^* v` and this cup product form
-a basis of the integral `H²((ℝ / pℤ) × Y_φ; ℤ)` modulo torsion
-(`exists_isOfFinAddOrder_sub_smul_add_smul_integralCup_integralBasisAddCircleProd`,
-`isOfFinAddOrder_smul_add_smul_integralCup_integralBasisAddCircleProd_iff`, in the namespace
-`TauCeti.MappingTorus`):
-these are the basis `(aₛ, aₜ)` with `aₛ ⌣ aₜ = t` of the wall class and the spanning hypothesis
-`hspan` of the chamber results, in the model where the cup pairing is defined.
+*Integral cohomology.* That theorem, and the cup pairing it is computed with, are stated in the
+model {name}`TopCat.integralCohomology` of integral cohomology, with chains in {lean}`ULift ℤ`.
+Through the comparison {name}`TopCat.integralCohomologyEquiv`, which carries integral cup products
+to cup products with unit coefficients ({name}`TopCat.integralCohomologyEquiv_integralCup`), the
+basis reads there as {forward}`TauCeti.MappingTorus.integralBasisAddCircleProd`, and the integral
+cup product of its two vectors is the class
+$`t = \operatorname{pr}_1^* \theta_p \smile \operatorname{pr}_2^* [dt]`
+({forward}`TauCeti.MappingTorus.integralCohomologyEquiv_integralCup_integralBasisAddCircleProd`).
+For an integral class $`v \in H^2(Y_{\varphi}; \mathbb{Z})` pairing to one with the fibre,
+$`\operatorname{pr}_2^* v` and this cup product form a basis of the integral
+$`H^2((\mathbb{R} / p\mathbb{Z}) \times Y_{\varphi}; \mathbb{Z})` modulo torsion
+({forward (full := TauCeti.MappingTorus.exists_isOfFinAddOrder_sub_smul_add_smul_integralCup_integralBasisAddCircleProd)}`exists_isOfFinAddOrder_sub_smul_add_smul_integralCup_integralBasisAddCircleProd`,
+{forward (full := TauCeti.MappingTorus.isOfFinAddOrder_smul_add_smul_integralCup_integralBasisAddCircleProd_iff)}`isOfFinAddOrder_smul_add_smul_integralCup_integralBasisAddCircleProd_iff`,
+in the namespace {name}`TauCeti.MappingTorus`): these are the basis $`(a_s, a_t)` with
+$`a_s \smile a_t = t` of the wall class and the spanning hypothesis hspan of the chamber results, in
+the model where the cup pairing is defined.
 
 ## Main results
 
-* `TauCeti.MappingTorus.exists_isOfFinAddOrder_sub_smul_add_smul_addCircleProd`: `pr₂^* v` and
-  `t` span `H²((ℝ / pℤ) × Y_φ; ℤ)` modulo torsion.
-* `TauCeti.MappingTorus.isOfFinAddOrder_smul_add_smul_addCircleProd_iff`: they are independent
-  modulo torsion.
-* `TauCeti.MappingTorus.basisAddCircleProd`: the basis `(pr₁^* θ_p, pr₂^* [dt])` of
-  `H¹((ℝ / pℤ) × Y_φ; ℤ)`.
-* `TauCeti.MappingTorus.integralBasisAddCircleProd`: the same basis in integral cohomology, with
-  `TauCeti.MappingTorus.integralCohomologyEquiv_integralCup_integralBasisAddCircleProd` its cup
-  product.
-* `exists_isOfFinAddOrder_sub_smul_add_smul_integralCup_integralBasisAddCircleProd` and
-  `isOfFinAddOrder_smul_add_smul_integralCup_integralBasisAddCircleProd_iff`, in the namespace
-  `TauCeti.MappingTorus`: `pr₂^* v` and that cup product span the integral `H²` modulo torsion,
-  independently.
+* {forward}`TauCeti.MappingTorus.exists_isOfFinAddOrder_sub_smul_add_smul_addCircleProd`:
+  $`\operatorname{pr}_2^* v` and $`t` span
+  $`H^2((\mathbb{R} / p\mathbb{Z}) \times Y_{\varphi}; \mathbb{Z})` modulo torsion.
+* {forward}`TauCeti.MappingTorus.isOfFinAddOrder_smul_add_smul_addCircleProd_iff`: they are
+  independent modulo torsion.
+* {forward}`TauCeti.MappingTorus.basisAddCircleProd`: the basis
+  $`(\operatorname{pr}_1^* \theta_p, \operatorname{pr}_2^* [dt])` of
+  $`H^1((\mathbb{R} / p\mathbb{Z}) \times Y_{\varphi}; \mathbb{Z})`.
+* {forward}`TauCeti.MappingTorus.integralBasisAddCircleProd`: the same basis in integral cohomology,
+  with
+  {forward}`TauCeti.MappingTorus.integralCohomologyEquiv_integralCup_integralBasisAddCircleProd` its
+  cup product.
+* {forward (full := TauCeti.MappingTorus.exists_isOfFinAddOrder_sub_smul_add_smul_integralCup_integralBasisAddCircleProd)}`exists_isOfFinAddOrder_sub_smul_add_smul_integralCup_integralBasisAddCircleProd`
+  and
+  {forward (full := TauCeti.MappingTorus.isOfFinAddOrder_smul_add_smul_integralCup_integralBasisAddCircleProd_iff)}`isOfFinAddOrder_smul_add_smul_integralCup_integralBasisAddCircleProd_iff`,
+  in the namespace {name}`TauCeti.MappingTorus`: $`\operatorname{pr}_2^* v` and that cup product
+  span the integral $`H^2` modulo torsion, independently.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Theorem 3.15 (the Künneth formula) and Example 2.48 (the Wang sequence of a mapping torus).
-* C. H. Taubes, *The Seiberg–Witten and Gromov invariants*, Math. Res. Lett. 2 (1995), 221–238.
+* C. H. Taubes, _The Seiberg–Witten and Gromov invariants_, Math. Res. Lett. 2 (1995), 221–238.
 -/
 
 public section
@@ -138,7 +162,7 @@ namespace TauCeti.MappingTorus
 
 variable {F : Type} [TopologicalSpace F] (φ : F ≃ₜ F)
 
-/-! ### The first cohomology of `(ℝ / pℤ) × Y_φ` -/
+/-! ### The first cohomology of $`(\mathbb{R} / p\mathbb{Z}) \times Y_{\varphi}` -/
 
 section FirstCohomology
 
@@ -150,15 +174,20 @@ variable [PathConnectedSpace F]
   [Module.Finite ℤ ((((singularChainComplexFunctor (ModuleCat.{0} ℤ)).obj
     (ModuleCat.of ℤ ℤ)).obj (TopCat.of F)).homology 1)]
 
-/-- **The basis `([ds], [dt])` of `H¹((ℝ / pℤ) × Y_φ; ℤ)`.** If `F` is path-connected, `H₁(F; ℤ)`
-is free of finite rank and `det (1 - φ_*) ≠ 0` on it, the angular class `pr₁^* θ_p` of the circle
-factor and the base class `pr₂^* [dt]` of the mapping torus form a basis, in this order: the basis
-`TopCat.singularCohomologyOneAddCircleProdBasis` built from the basis `[dt]` of `H¹(Y_φ; ℤ)`
-(`TauCeti.MappingTorus.basisBaseClass`). For `p = 1` these are the classes `[ds]` and `[dt]` of the
-symplectic suspension `(ℝ / ℤ)_s × Y_φ`. The basis lives in the cohomology computed from chains
-with coefficients in `ℤ`; `TauCeti.MappingTorus.integralBasisAddCircleProd` is the same basis in
-`TopCat.integralCohomology`, where the wall class
-`TauCeti.SmoothMappingTorus.halfCupInsertionForm_two_smul_sub_eq_smul_det` is stated. -/
+/-- *The basis $`([ds], [dt])` of
+$`H^1((\mathbb{R} / p\mathbb{Z}) \times Y_{\varphi}; \mathbb{Z})`.* If {lean}`F` is path-connected,
+$`H_1(F; \mathbb{Z})` is free of finite rank and $`\det(1 - \varphi_*) \neq 0` on it, the angular
+class $`\operatorname{pr}_1^* \theta_p` of the circle factor and the base class
+$`\operatorname{pr}_2^* [dt]` of the mapping torus form a basis, in this order: the basis
+{name}`TopCat.singularCohomologyOneAddCircleProdBasis` built from the basis $`[dt]` of
+$`H^1(Y_{\varphi}; \mathbb{Z})` ({name}`TauCeti.MappingTorus.basisBaseClass`). For $`p = 1` these
+are the classes $`[ds]` and $`[dt]` of the symplectic suspension
+$`(\mathbb{R} / \mathbb{Z})_s \times Y_{\varphi}`. The basis lives in the cohomology computed from
+chains with coefficients in $`\mathbb{Z}`;
+{forward}`TauCeti.MappingTorus.integralBasisAddCircleProd` is the same basis in
+{name}`TopCat.integralCohomology`, where the wall class
+{name (scope := "TauCeti.Geometry.Symplectic.Manifold.Suspension.WallClass")}`TauCeti.SmoothMappingTorus.halfCupInsertionForm_two_smul_sub_eq_smul_det`
+is stated. -/
 def basisAddCircleProd
     (hdet : (LinearMap.id -
       (homologyMap (monodromyChainMap φ (ModuleCat.of ℤ ℤ)) 1).hom).det ≠ 0) :
@@ -170,7 +199,8 @@ def basisAddCircleProd
   (TopCat.singularCohomologyOneAddCircleProdBasis _ (basisBaseClass φ hdet)).reindex
     (finSuccEquiv 1).symm
 
-/-- The first vector of `basisAddCircleProd` is the angular class `[ds] = pr₁^* θ_p`. -/
+/-- The first vector of {name}`basisAddCircleProd` is the angular class
+$`[ds] = \operatorname{pr}_1^* \theta_p`. -/
 @[simp]
 lemma basisAddCircleProd_zero
     (hdet : (LinearMap.id -
@@ -179,7 +209,8 @@ lemma basisAddCircleProd_zero
       (TopCat.of (AddCircle p)) (TopCat.of (MappingTorus φ))) 1 (AddCircle.angularClass p) := by
   simp [basisAddCircleProd]
 
-/-- The second vector of `basisAddCircleProd` is the base class `[dt] = pr₂^* [dt]`. -/
+/-- The second vector of {name}`basisAddCircleProd` is the base class
+$`[dt] = \operatorname{pr}_2^* [dt]`. -/
 @[simp]
 lemma basisAddCircleProd_one
     (hdet : (LinearMap.id -
@@ -194,8 +225,9 @@ lemma basisAddCircleProd_one
   -- `basisBaseClass_apply`.
   exact congrArg _ (basisBaseClass_apply φ hdet 0)
 
-/-- The first coordinate of `x` in `basisAddCircleProd`, the coefficient of `[ds]`, is the value at
-any point `y` of the slant product `x / [ℝ / pℤ] ∈ H⁰(Y_φ; ℤ)` by the circuit class. -/
+/-- The first coordinate of {lean}`x` in {name}`basisAddCircleProd`, the coefficient of $`[ds]`, is
+the value at any point {lean}`y` of the slant product
+$`x / [\mathbb{R} / p\mathbb{Z}] \in H^0(Y_{\varphi}; \mathbb{Z})` by the circuit class. -/
 lemma basisAddCircleProd_repr_zero
     (hdet : (LinearMap.id -
       (homologyMap (monodromyChainMap φ (ModuleCat.of ℤ ℤ)) 1).hom).det ≠ 0)
@@ -209,8 +241,8 @@ lemma basisAddCircleProd_repr_zero
   rw [basisAddCircleProd, Module.Basis.repr_reindex_apply, Equiv.symm_symm, finSuccEquiv_zero,
     TopCat.singularCohomologyOneAddCircleProdBasis_repr_none _ _ _ y]
 
-/-- The second coordinate of `x` in `basisAddCircleProd`, the coefficient of `[dt]`, is the
-coordinate in `basisBaseClass` of the slant product `x / [0]` by the class of `0`. -/
+/-- The second coordinate of {lean}`x` in {name}`basisAddCircleProd`, the coefficient of $`[dt]`, is
+the coordinate in {name}`basisBaseClass` of the slant product $`x / [0]` by the class of $`0`. -/
 @[simp]
 lemma basisAddCircleProd_repr_one
     (hdet : (LinearMap.id -
@@ -227,9 +259,10 @@ lemma basisAddCircleProd_repr_one
     show finSuccEquiv 1 1 = some 0 from rfl,
     TopCat.singularCohomologyOneAddCircleProdBasis_repr_some]
 
-/-- **The basis `([ds], [dt])` of `H¹((ℝ / pℤ) × Y_φ; ℤ)` in integral cohomology**: the basis
-`TauCeti.MappingTorus.basisAddCircleProd` read in `TopCat.integralCohomology`, the model of the
-cup pairing and of the Seiberg–Witten wall class, through `TopCat.integralCohomologyEquiv`. -/
+/-- *The basis $`([ds], [dt])` of $`H^1((\mathbb{R} / p\mathbb{Z}) \times Y_{\varphi}; \mathbb{Z})`
+in integral cohomology*: the basis {name}`TauCeti.MappingTorus.basisAddCircleProd` read in
+{name}`TopCat.integralCohomology`, the model of the cup pairing and of the Seiberg–Witten wall
+class, through {name}`TopCat.integralCohomologyEquiv`. -/
 def integralBasisAddCircleProd
     (hdet : (LinearMap.id -
       (homologyMap (monodromyChainMap φ (ModuleCat.of ℤ ℤ)) 1).hom).det ≠ 0) :
@@ -238,8 +271,8 @@ def integralBasisAddCircleProd
   (basisAddCircleProd φ p hdet).map
     ((TopCat.of (AddCircle p) ⊗ TopCat.of (MappingTorus φ)).integralCohomologyEquiv 1).symm
 
-/-- The vectors of `integralBasisAddCircleProd` correspond to those of `basisAddCircleProd`, the
-classes `[ds]` and `[dt]`. -/
+/-- The vectors of {name}`integralBasisAddCircleProd` correspond to those of
+{name}`basisAddCircleProd`, the classes $`[ds]` and $`[dt]`. -/
 @[simp]
 lemma integralCohomologyEquiv_integralBasisAddCircleProd
     (hdet : (LinearMap.id -
@@ -248,9 +281,9 @@ lemma integralCohomologyEquiv_integralBasisAddCircleProd
         (integralBasisAddCircleProd φ p hdet i) = basisAddCircleProd φ p hdet i := by
   simp [integralBasisAddCircleProd]
 
-/-- The coordinates of an integral class `x` in `integralBasisAddCircleProd` are those of its
-unit-coefficient image in `basisAddCircleProd`, computed by `basisAddCircleProd_repr_zero` and
-`basisAddCircleProd_repr_one`. -/
+/-- The coordinates of an integral class {lean}`x` in {name}`integralBasisAddCircleProd` are those
+of its unit-coefficient image in {name}`basisAddCircleProd`, computed by
+{name}`basisAddCircleProd_repr_zero` and {name}`basisAddCircleProd_repr_one`. -/
 @[simp]
 lemma integralBasisAddCircleProd_repr
     (hdet : (LinearMap.id -
@@ -261,11 +294,11 @@ lemma integralBasisAddCircleProd_repr
   rw [integralBasisAddCircleProd, Module.Basis.map_repr, LinearEquiv.symm_symm]
   rfl
 
-/-- **The cup product of the basis is `[ds] ⌣ [dt]`.** The integral cup product of the two vectors
-of `integralBasisAddCircleProd` is, in unit coefficients, the class
-`t = pr₁^* θ_p ⌣ pr₂^* [dt]` of
-`TauCeti.MappingTorus.exists_isOfFinAddOrder_sub_smul_add_smul_addCircleProd`; for `p = 1` it is
-the class `[ds ∧ dt]`. -/
+/-- *The cup product of the basis is $`[ds] \smile [dt]`.* The integral cup product of the two
+vectors of {name}`integralBasisAddCircleProd` is, in unit coefficients, the class
+$`t = \operatorname{pr}_1^* \theta_p \smile \operatorname{pr}_2^* [dt]` of
+{forward}`TauCeti.MappingTorus.exists_isOfFinAddOrder_sub_smul_add_smul_addCircleProd`; for $`p = 1`
+it is the class $`[ds \land dt]`. -/
 theorem integralCohomologyEquiv_integralCup_integralBasisAddCircleProd
     (hdet : (LinearMap.id -
       (homologyMap (monodromyChainMap φ (ModuleCat.of ℤ ℤ)) 1).hom).det ≠ 0) :
@@ -294,17 +327,20 @@ variable {E : Type} [T2Space F] [NormedAddCommGroup E] [NormedSpace ℝ E] [Fini
   [ChartedSpace E F] [CompactSpace F] [ConnectedSpace F]
   (o : HomologicalOrientation F E 2) (hn : finrank ℝ E = 2)
 
-/-! ### The second cohomology of `(ℝ / pℤ) × Y_φ` modulo torsion -/
+/-! ### The second cohomology of $`(\mathbb{R} / p\mathbb{Z}) \times Y_{\varphi}` modulo torsion -/
 
 variable {p : ℝ} [Fact (0 < p)]
 
-/-- **`H²((ℝ / pℤ) × Y_φ; ℤ)` is spanned modulo torsion by `pr₂^* v` and `θ_p ⌣ pr₂^* a`.** Let `φ`
-be an orientation-preserving homeomorphism of a closed connected oriented surface `F` with
-`det (1 - φ_*) ≠ 0` on `H₁(F; ℤ)`, let `v ∈ H²(Y_φ; ℤ)` pair to one with the fibre class and let
-`a` generate `H¹(Y_φ; ℤ)`. Then every class `x ∈ H²((ℝ / pℤ) × Y_φ; ℤ)` differs from
-`m • pr₂^* v + c • (pr₁^* θ_p ⌣ pr₂^* a)` by an element of finite order, for some integers `m`
-and `c`, where `θ_p` is the angular class of the circle. For `p = 1`, `θ_1 = [ds]`, and when `a`
-is the class `[dt]` of the base circle of `Y_φ` the second class is `t = [ds ∧ dt]`. -/
+/-- *$`H^2((\mathbb{R} / p\mathbb{Z}) \times Y_{\varphi}; \mathbb{Z})` is spanned modulo torsion by
+$`\operatorname{pr}_2^* v` and $`\theta_p \smile \operatorname{pr}_2^* a`.* Let {lean}`φ` be an
+orientation-preserving homeomorphism of a closed connected oriented surface {lean}`F` with
+$`\det(1 - \varphi_*) \neq 0` on $`H_1(F; \mathbb{Z})`, let $`v \in H^2(Y_{\varphi}; \mathbb{Z})`
+pair to one with the fibre class and let {lean}`a` generate $`H^1(Y_{\varphi}; \mathbb{Z})`. Then
+every class $`x \in H^2((\mathbb{R} / p\mathbb{Z}) \times Y_{\varphi}; \mathbb{Z})` differs from
+$`m \cdot \operatorname{pr}_2^* v + c \cdot (\operatorname{pr}_1^* \theta_p \smile \operatorname{pr}_2^* a)`
+by an element of finite order, for some integers $`m` and $`c`, where $`\theta_p` is the angular
+class of the circle. For $`p = 1`, $`\theta_1 = [ds]`, and when {lean}`a` is the class $`[dt]` of
+the base circle of $`Y_{\varphi}` the second class is $`t = [ds \land dt]`. -/
 theorem exists_isOfFinAddOrder_sub_smul_add_smul_addCircleProd
     (hφ : o.mapFundamentalClass hn ⟨φ, φ.continuous⟩ = o.fundamentalClass hn)
     (hdet : (LinearMap.id -
@@ -332,11 +368,14 @@ theorem exists_isOfFinAddOrder_sub_smul_add_smul_addCircleProd
       hv b⟩)
     (fun c ↦ (ha c).imp fun m hm ↦ by rw [hm, sub_self]; exact IsOfFinAddOrder.zero) x
 
-/-- **`pr₂^* v` and `θ_p ⌣ pr₂^* a` are independent modulo torsion.** Under the hypotheses of
-`TauCeti.MappingTorus.exists_isOfFinAddOrder_sub_smul_add_smul_addCircleProd`, the class
-`m • pr₂^* v + c • (pr₁^* θ_p ⌣ pr₂^* a)` of `H²((ℝ / pℤ) × Y_φ; ℤ)` has finite order only for
-`m = c = 0`. So the two classes form a basis of `H²((ℝ / pℤ) × Y_φ; ℤ)` modulo torsion, and the
-integers `m` and `c` of the decomposition are unique. -/
+/-- *$`\operatorname{pr}_2^* v` and $`\theta_p \smile \operatorname{pr}_2^* a` are independent
+modulo torsion.* Under the hypotheses of
+{name}`TauCeti.MappingTorus.exists_isOfFinAddOrder_sub_smul_add_smul_addCircleProd`, the class
+$`m \cdot \operatorname{pr}_2^* v + c \cdot (\operatorname{pr}_1^* \theta_p \smile \operatorname{pr}_2^* a)`
+of $`H^2((\mathbb{R} / p\mathbb{Z}) \times Y_{\varphi}; \mathbb{Z})` has finite order only for
+$`m = c = 0`. So the two classes form a basis of
+$`H^2((\mathbb{R} / p\mathbb{Z}) \times Y_{\varphi}; \mathbb{Z})` modulo torsion, and the integers
+{lean}`m` and {lean}`c` of the decomposition are unique. -/
 theorem isOfFinAddOrder_smul_add_smul_addCircleProd_iff
     (hφ : o.mapFundamentalClass hn ⟨φ, φ.continuous⟩ = o.fundamentalClass hn)
     (hdet : (LinearMap.id -
@@ -372,7 +411,8 @@ theorem isOfFinAddOrder_smul_add_smul_addCircleProd_iff
     (fun _ hm ↦ eq_zero_of_isOfFinAddOrder_smul_of_evalFundamentalClass_eq_one φ o hn hφ hdet hv hm)
     ha' m c
 
-/-! ### The second cohomology of `(ℝ / pℤ) × Y_φ` in integral cohomology -/
+/-! ### The second cohomology of $`(\mathbb{R} / p\mathbb{Z}) \times Y_{\varphi}` in integral
+cohomology -/
 
 section IntegralCohomology
 
@@ -382,8 +422,8 @@ instance `ModuleCat.instLinear` of the unit-coefficient statements above, so tha
 integral classes are elaborated in integral cohomology. -/
 attribute [local instance 1200] Linear.preadditiveIntLinear
 
-/-- Every class of `H²(Y_φ; ℤ)`, read with unit coefficients, differs from a multiple of a class
-`v` pairing to one with the fibre by an element of finite order. -/
+/-- Every class of $`H^2(Y_{\varphi}; \mathbb{Z})`, read with unit coefficients, differs from a
+multiple of a class {lean}`v` pairing to one with the fibre by an element of finite order. -/
 private theorem exists_isOfFinAddOrder_sub_smul_integralCohomologyEquiv
     (hφ : o.mapFundamentalClass hn ⟨φ, φ.continuous⟩ = o.fundamentalClass hn)
     (hdet : (LinearMap.id -
@@ -399,14 +439,17 @@ private theorem exists_isOfFinAddOrder_sub_smul_integralCohomologyEquiv
 
 variable [PathConnectedSpace F]
 
-/-- **`H²((ℝ / pℤ) × Y_φ; ℤ)` is spanned modulo torsion by `pr₂^* v` and `[ds] ⌣ [dt]`.** Let `φ`
-be an orientation-preserving homeomorphism of a closed connected oriented surface `F` with
-`det (1 - φ_*) ≠ 0` on `H₁(F; ℤ)`, and let `v ∈ H²(Y_φ; ℤ)` pair to one with the fibre class. Then
-every integral class `x ∈ H²((ℝ / pℤ) × Y_φ; ℤ)` differs from `m • pr₂^* v + c • (b₀ ⌣ b₁)` by an
-element of finite order, for some integers `m` and `c`, where `(b₀, b₁)` is the basis
-`TauCeti.MappingTorus.integralBasisAddCircleProd` of `H¹`. This is the integral form of
-`TauCeti.MappingTorus.exists_isOfFinAddOrder_sub_smul_add_smul_addCircleProd`, in the model of the
-cup pairing. -/
+/-- *$`H^2((\mathbb{R} / p\mathbb{Z}) \times Y_{\varphi}; \mathbb{Z})` is spanned modulo torsion by
+$`\operatorname{pr}_2^* v` and $`[ds] \smile [dt]`.* Let {lean}`φ` be an orientation-preserving
+homeomorphism of a closed connected oriented surface {lean}`F` with $`\det(1 - \varphi_*) \neq 0` on
+$`H_1(F; \mathbb{Z})`, and let $`v \in H^2(Y_{\varphi}; \mathbb{Z})` pair to one with the fibre
+class. Then every integral class
+$`x \in H^2((\mathbb{R} / p\mathbb{Z}) \times Y_{\varphi}; \mathbb{Z})` differs from
+$`m \cdot \operatorname{pr}_2^* v + c \cdot (b_0 \smile b_1)` by an element of finite order, for
+some integers $`m` and $`c`, where $`(b_0, b_1)` is the basis
+{name}`TauCeti.MappingTorus.integralBasisAddCircleProd` of $`H^1`. This is the integral form of
+{name}`TauCeti.MappingTorus.exists_isOfFinAddOrder_sub_smul_add_smul_addCircleProd`, in the model of
+the cup pairing. -/
 theorem exists_isOfFinAddOrder_sub_smul_add_smul_integralCup_integralBasisAddCircleProd
     (hφ : o.mapFundamentalClass hn ⟨φ, φ.continuous⟩ = o.fundamentalClass hn)
     (hdet : (LinearMap.id -
@@ -430,10 +473,12 @@ theorem exists_isOfFinAddOrder_sub_smul_add_smul_integralCup_integralBasisAddCir
     ← integralCohomologyEquiv_integralCup_integralBasisAddCircleProd φ p hdet] at h'
   simpa [e] using h'
 
-/-- **`pr₂^* v` and `[ds] ⌣ [dt]` are independent modulo torsion.** Under the hypotheses of
-`exists_isOfFinAddOrder_sub_smul_add_smul_integralCup_integralBasisAddCircleProd`, the integral
-class `m • pr₂^* v + c • (b₀ ⌣ b₁)` has finite order only for `m = c = 0`. So the two
-classes form a basis of `H²((ℝ / pℤ) × Y_φ; ℤ)` modulo torsion. -/
+/-- *$`\operatorname{pr}_2^* v` and $`[ds] \smile [dt]` are independent modulo torsion.* Under the
+hypotheses of
+{name}`exists_isOfFinAddOrder_sub_smul_add_smul_integralCup_integralBasisAddCircleProd`, the
+integral class $`m \cdot \operatorname{pr}_2^* v + c \cdot (b_0 \smile b_1)` has finite order only
+for $`m = c = 0`. So the two classes form a basis of
+$`H^2((\mathbb{R} / p\mathbb{Z}) \times Y_{\varphi}; \mathbb{Z})` modulo torsion. -/
 theorem isOfFinAddOrder_smul_add_smul_integralCup_integralBasisAddCircleProd_iff
     (hφ : o.mapFundamentalClass hn ⟨φ, φ.continuous⟩ = o.fundamentalClass hn)
     (hdet : (LinearMap.id -

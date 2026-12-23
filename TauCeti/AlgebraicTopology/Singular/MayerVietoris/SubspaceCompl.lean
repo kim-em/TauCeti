@@ -9,41 +9,48 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import TauCeti.AlgebraicTopology.Singular.MayerVietoris.Relative
 public import TauCeti.Data.Set.Function
 public import TauCeti.LinearAlgebra.Submodule.LineExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative homology modulo the preimage of the complement of a subspace
 
-Let `q : X → F` be a continuous map to a real normed space of finite dimension `r`, and let `A`
-be an open subset of `X`. For a subspace `W` of `F`, `TauCeti.subspaceComplPair q A W` is the pair
-`(X, A ∪ q⁻¹(F ∖ W))`. Assume that `X` is acyclic modulo `A` and the preimage of the complement of
-every closed half-subspace: for every subspace `W'` of `F` and every functional `φ` on `F` with
-`φ v = 1` for some `v ∈ W'`, the pair `(X, A ∪ q⁻¹(F ∖ {y ∈ W' | φ y ≤ 0}))` has vanishing
+Let $`q : X \to F` be a continuous map to a real normed space of finite dimension $`r`, and let $`A`
+be an open subset of $`X`. For a subspace $`W` of $`F`, {forward}`TauCeti.subspaceComplPair` applied
+to $`q`, $`A` and $`W` is the pair $`(X, A \cup q^{-1}(F \setminus W))`. Assume that $`X` is acyclic
+modulo $`A` and the preimage of the complement of every closed half-subspace: for every subspace
+$`W'` of $`F` and every functional $`\varphi` on $`F` with $`\varphi v = 1` for some $`v \in W'`,
+the pair $`(X, A \cup q^{-1}(F \setminus \{y \in W' \mid \varphi(y) \le 0\}))` has vanishing
 homology. Then
 
-* `Hₙ(X, A ∪ q⁻¹(F ∖ W)) = 0` for `n` below the codimension of `W`
-  (`TauCeti.isZero_singularHomology_subspaceComplPair`);
-* `Hₘ(X, A ∪ q⁻¹(F ∖ W)) ≅ Hₙ(X, A)` for `W` of codimension `c` and `m = n + c`
-  (`TauCeti.subspaceComplPairSingularHomologyIso`), naturally in maps over `F`
-  (`TauCeti.subspaceComplPairSingularHomologyIso_hom_naturality`), where a map `f` over `F`
-  carrying `A` into `A'` induces the maps of pairs `TauCeti.subspaceComplPairMap`, and naturally
-  in the coefficient object
-  (`TauCeti.subspaceComplPairSingularHomologyIso_hom_coefficient_naturality`).
+* $`H_n(X, A \cup q^{-1}(F \setminus W)) = 0` for $`n` below the codimension of $`W`
+  ({forward}`TauCeti.isZero_singularHomology_subspaceComplPair`);
+* $`H_m(X, A \cup q^{-1}(F \setminus W)) \cong H_n(X, A)` for $`W` of codimension $`c` and
+  $`m = n + c` ({forward}`TauCeti.subspaceComplPairSingularHomologyIso`), naturally in maps over
+  $`F` ({forward}`TauCeti.subspaceComplPairSingularHomologyIso_hom_naturality`), where a map $`f`
+  over $`F` carrying $`A` into $`A'` induces the maps of pairs
+  {forward}`TauCeti.subspaceComplPairMap`, and naturally in the coefficient object
+  ({forward}`TauCeti.subspaceComplPairSingularHomologyIso_hom_coefficient_naturality`).
 
-The computation removes one dimension at a time, along the extensions `W ⊆ W'` of
-`Submodule.LineExtension`. For an extension `ψ` to `F` of the functional of the step, the set
-`A ∪ q⁻¹(F ∖ W)` is the union of the open sets `A ∪ q⁻¹(F ∖ {y ∈ W' | ±ψ y ≤ 0})`, which
-intersect in `A ∪ q⁻¹(F ∖ W')`. Both are acyclic by assumption, so the relative Mayer–Vietoris
-sequence (`TopCat.relativeMayerVietorisδ`) gives
-`Hₙ₊₁(X, A ∪ q⁻¹(F ∖ W)) ≅ Hₙ(X, A ∪ q⁻¹(F ∖ W'))` and shows that `H₀(X, A ∪ q⁻¹(F ∖ W))`
-vanishes.
+The computation removes one dimension at a time, along the extensions $`W \subseteq W'` of
+{name}`Submodule.LineExtension`. For an extension $`\psi` to $`F` of the functional of the step, the
+set $`A \cup q^{-1}(F \setminus W)` is the union of the open sets
+$`A \cup q^{-1}(F \setminus \{y \in W' \mid \pm\psi(y) \le 0\})`, which intersect in
+$`A \cup q^{-1}(F \setminus W')`. Both are acyclic by assumption, so the relative Mayer–Vietoris
+sequence ({name}`TopCat.relativeMayerVietorisδ`) gives
+$`H_{n+1}(X, A \cup q^{-1}(F \setminus W)) \cong H_n(X, A \cup q^{-1}(F \setminus W'))` and shows
+that $`H_0(X, A \cup q^{-1}(F \setminus W))` vanishes.
 
-With `A = ∅` this is the common core of the homology of the Thom pair of a product bundle
-(`TauCeti.prodThomPairSingularHomologyIso`, with `q` the projection `B × F → F`) and of a Serre
-fibration over a disk relative to its boundary sphere
-(`TauCeti.TopCat.singularHomologyPreimageNeZeroIso`). For a product bundle `K × Y → K` over a
-neighbourhood `K` of `0`, a point `y` of a `T₁` space `Y` and `A = K × (Y ∖ {y})`, under the
-acyclicity hypothesis it computes the local homology `Hₘ(K × Y, (K × Y) ∖ {(0, y)})` of the total
-space at a point of the fibre over `0`.
+With $`A = \emptyset` this is the common core of the homology of the Thom pair of a product bundle
+({name (scope := "TauCeti.AlgebraicTopology.Singular.ProdThomPair")}`TauCeti.prodThomPairSingularHomologyIso`,
+with $`q` the projection $`B \times F \to F`) and of a Serre fibration over a disk relative to its
+boundary sphere
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Fibration.Disk")}`TauCeti.TopCat.singularHomologyPreimageNeZeroIso`).
+For a product bundle $`K \times Y \to K` over a neighbourhood $`K` of $`0`, a point $`y` of a $`T_1`
+space $`Y` and $`A = K \times (Y \setminus \{y\})`, under the acyclicity hypothesis it computes the
+local homology $`H_m(K \times Y, (K \times Y) \setminus \{(0, y)\})` of the total space at a point
+of the fibre over $`0`.
 -/
 
 public section
@@ -60,8 +67,8 @@ variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C)
   {F : Type w} [NormedAddCommGroup F] [NormedSpace ℝ F] {X : TopCat.{w}} (q : C(X, F))
   (A : Set X)
 
-/-- The pair `(X, A ∪ q⁻¹(F ∖ W))` for a continuous map `q : X → F`, a subset `A` of `X` and a
-subspace `W` of `F`. -/
+/-- The pair $`(X, A \cup q^{-1}(F \setminus W))` for a continuous map $`q : X \to F`, a subset
+{lean}`A` of {lean}`X` and a subspace {lean}`W` of {lean}`F`. -/
 abbrev subspaceComplPair (W : Submodule ℝ F) : TopPair.{w} :=
   TopPair.ofSubset (A ∪ q ⁻¹' (W : Set F)ᶜ)
 
@@ -72,19 +79,22 @@ variable {q A} {X' X'' : TopCat.{w}} {q' : C(X', F)} {q'' : C(X'', F)} {A' : Set
   {A'' : Set X''}
 
 omit [NormedSpace ℝ F] in
-/-- A map `f : X ⟶ X'` over `F` carrying `A` into `A'` carries `A ∪ q⁻¹(S)` into `A' ∪ q'⁻¹(S)`. -/
+/-- A map $`f : X \longrightarrow X'` over {lean}`F` carrying {lean}`A` into {lean}`A'` carries
+$`A \cup q^{-1}(S)` into $`A' \cup q'^{-1}(S)`. -/
 private lemma mapsTo_union_preimage (f : X ⟶ X') (hf : ∀ x, q' (f x) = q x)
     (hA : Set.MapsTo f A A') (S : Set F) :
     Set.MapsTo f (A ∪ q ⁻¹' S) (A' ∪ q' ⁻¹' S) :=
   hA.union_union (Set.mapsTo_preimage_of_apply_eq f hf S)
 
-/-- The map of pairs `(X, A ∪ q⁻¹(F ∖ W)) ⟶ (X', A' ∪ q'⁻¹(F ∖ W))` induced by a map `f : X ⟶ X'`
-over `F` carrying `A` into `A'`. -/
+/-- The map of pairs
+$`(X, A \cup q^{-1}(F \setminus W)) \longrightarrow (X', A' \cup q'^{-1}(F \setminus W))` induced by
+a map $`f : X \longrightarrow X'` over {lean}`F` carrying {lean}`A` into {lean}`A'`. -/
 def subspaceComplPairMap (f : X ⟶ X') (hf : ∀ x, q' (f x) = q x) (hA : Set.MapsTo f A A')
     (W : Submodule ℝ F) : subspaceComplPair q A W ⟶ subspaceComplPair q' A' W :=
   TopPair.ofSubsetMap f (mapsTo_union_preimage f hf hA _)
 
-/-- `subspaceComplPairMap f hf hA W` is the map of pairs `TopPair.ofSubsetMap` induced by `f`. -/
+/-- {lean}`subspaceComplPairMap f hf hA W` is the map of pairs {name}`TopPair.ofSubsetMap` induced
+by {lean}`f`. -/
 lemma subspaceComplPairMap_eq_ofSubsetMap (f : X ⟶ X') (hf : ∀ x, q' (f x) = q x)
     (hA : Set.MapsTo f A A') (W : Submodule ℝ F)
     (h : Set.MapsTo f (A ∪ q ⁻¹' (W : Set F)ᶜ) (A' ∪ q' ⁻¹' (W : Set F)ᶜ)) :
@@ -97,7 +107,7 @@ lemma subspaceComplPairMap_fst_apply (f : X ⟶ X') (hf : ∀ x, q' (f x) = q x)
     TopPair.Hom.fst (subspaceComplPairMap f hf hA W) x = f x :=
   TopPair.ofSubsetMap_fst_apply _ _ x
 
-/-- The map of ambient spaces underlying `subspaceComplPairMap f hf hA W` is `f`. -/
+/-- The map of ambient spaces underlying {lean}`subspaceComplPairMap f hf hA W` is {lean}`f`. -/
 lemma subspaceComplPairMap_fst (f : X ⟶ X') (hf : ∀ x, q' (f x) = q x) (hA : Set.MapsTo f A A')
     (W : Submodule ℝ F) : TopPair.Hom.fst (subspaceComplPairMap f hf hA W) = f :=
   TopPair.ofSubsetMap_fst _ _
@@ -114,7 +124,7 @@ lemma subspaceComplPairMap_id (hf : ∀ x, q (𝟙 X x) = q x) (hA : Set.MapsTo 
     subspaceComplPairMap (𝟙 X) hf hA W = 𝟙 (subspaceComplPair q A W) :=
   TopPair.ofSubsetMap_id _
 
-/-- The map of pairs induced by a composite of maps over `F` is the composite of the induced
+/-- The map of pairs induced by a composite of maps over {lean}`F` is the composite of the induced
 maps. -/
 @[reassoc]
 lemma subspaceComplPairMap_comp (f : X ⟶ X') (hf : ∀ x, q' (f x) = q x) (hA : Set.MapsTo f A A')
@@ -125,16 +135,16 @@ lemma subspaceComplPairMap_comp (f : X ⟶ X') (hf : ∀ x, q' (f x) = q x) (hA 
   TopPair.ofSubsetMap_comp _ _ _ _ _
 
 variable (q A) in
-/-- The identification of `(X, A ∪ q⁻¹(F ∖ W))` with `(X, A ∪ q⁻¹(F ∖ F))`, which is `(X, A)`, for
-`W` equal to `F`. -/
+/-- The identification of $`(X, A \cup q^{-1}(F \setminus W))` with
+$`(X, A \cup q^{-1}(F \setminus F))`, which is $`(X, A)`, for {lean}`W` equal to {lean}`F`. -/
 def subspaceComplPairTopIso {W : Submodule ℝ F} (hW : W = ⊤) :
     subspaceComplPair q A W ≅ subspaceComplPair q A ⊤ :=
   TopPair.ofSubsetIso (Homeomorph.refl _) fun x ↦ by
     rw [hW]
     rfl
 
-/-- The identification `subspaceComplPairTopIso` commutes with the maps of pairs induced by a map
-over `F` carrying `A` into `A'`. -/
+/-- The identification {name}`subspaceComplPairTopIso` commutes with the maps of pairs induced by a
+map over {lean}`F` carrying {lean}`A` into {lean}`A'`. -/
 @[reassoc]
 lemma subspaceComplPairTopIso_hom_naturality (f : X ⟶ X') (hf : ∀ x, q' (f x) = q x)
     (hA : Set.MapsTo f A A') {W : Submodule ℝ F} (hW : W = ⊤) :
@@ -148,7 +158,7 @@ namespace SubspaceComplPair
 
 variable (q A)
 
-/-- The preimage of the complement of the closed half-subspace `{y ∈ W | φ y ≤ 0}`. -/
+/-- The preimage of the complement of the closed half-subspace {lean}`{y ∈ W | φ y ≤ 0}`. -/
 abbrev halfCompl (W : Submodule ℝ F) (φ : F →ₗ[ℝ] ℝ) : Set X :=
   q ⁻¹' {y | y ∈ W ∧ φ y ≤ 0}ᶜ
 
@@ -158,8 +168,8 @@ lemma isOpen_halfCompl [FiniteDimensional ℝ F] (W : Submodule ℝ F) (φ : F �
   ((W.isClosed_of_finiteDimensional.inter (isClosed_le φ.continuous_of_finiteDimensional
     continuous_const)).isOpen_compl).preimage q.continuous
 
-/-- The union of `A` with the preimage of the complement of the closed half-subspace
-`{y ∈ W | φ y ≤ 0}`. -/
+/-- The union of {lean}`A` with the preimage of the complement of the closed half-subspace
+{lean}`{y ∈ W | φ y ≤ 0}`. -/
 private abbrev half (W : Submodule ℝ F) (φ : F →ₗ[ℝ] ℝ) : Set X :=
   A ∪ halfCompl q W φ
 
@@ -169,8 +179,8 @@ private lemma isOpen_half [FiniteDimensional ℝ F] (hA : IsOpen A) (W : Submodu
 
 variable {W : Submodule ℝ F}
 
-/-- The identification of `(X, A ∪ q⁻¹(F ∖ W))` with the pair modulo the union of the two
-half-subspace complements of a step. -/
+/-- The identification of $`(X, A \cup q^{-1}(F \setminus W))` with the pair modulo the union of the
+two half-subspace complements of a step. -/
 private def unionIso (s : W.LineExtension) :
     subspaceComplPair q A W ≅
       TopPair.ofSubset (half q A s.W' s.extension ∪ half q A s.W' (-s.extension)) :=
@@ -180,7 +190,7 @@ private def unionIso (s : W.LineExtension) :
     rfl
 
 /-- The identification of the pair modulo the intersection of the two half-subspace complements of
-a step with `(X, A ∪ q⁻¹(F ∖ W'))`. -/
+a step with $`(X, A \cup q^{-1}(F \setminus W'))`. -/
 private def interIso (s : W.LineExtension) :
     TopPair.ofSubset (half q A s.W' s.extension ∩ half q A s.W' (-s.extension)) ≅
       subspaceComplPair q A s.W' :=
@@ -213,7 +223,8 @@ private lemma isIso_relativeMayerVietorisδ (s : W.LineExtension) (n : ℕ) :
       ((isZero_biprod R q A hq s _).eq_of_tgt _ _)
   exact isIso_of_mono_of_epi _
 
-/-- One step of the computation: `Hₙ₊₁(X, A ∪ q⁻¹(F ∖ W)) ≅ Hₙ(X, A ∪ q⁻¹(F ∖ W'))`. -/
+/-- One step of the computation:
+$`H_{n+1}(X, A \cup q^{-1}(F \setminus W)) \cong H_n(X, A \cup q^{-1}(F \setminus W'))`. -/
 private def stepIso (s : W.LineExtension) (n : ℕ) :
     (subspaceComplPair q A W).singularHomology R (n + 1) ≅
       (subspaceComplPair q A s.W').singularHomology R n :=
@@ -232,7 +243,7 @@ private lemma isZero_singularHomology_zero (s : W.LineExtension) :
     (TopCat.relativeMayerVietorisFromBiprod R _ _ 0)).of_iso
       (asIso (TopPair.singularHomologyMap (unionIso q A s).hom R 0))
 
-/-! ### Naturality in maps over `F` -/
+/-! ## Naturality in maps over $`F` -/
 
 variable (hA' : IsOpen A') (hq' : ∀ (W : Submodule ℝ F) (φ : F →ₗ[ℝ] ℝ) (v : F), v ∈ W →
   φ v = 1 → ∀ n,
@@ -273,9 +284,10 @@ variable (q A) [FiniteDimensional ℝ F] (hA : IsOpen A)
 
 include hA hq
 
-/-- **Vanishing below the codimension.** If `X` is acyclic modulo `A` and the preimage under `q`
-of the complement of every closed half-subspace of `F`, then `Hₙ(X, A ∪ q⁻¹(F ∖ W)) = 0` whenever
-`n` is less than the codimension of `W`. -/
+/-- *Vanishing below the codimension.* If {lean}`X` is acyclic modulo {lean}`A` and the preimage
+under {lean}`q` of the complement of every closed half-subspace of {lean}`F`, then
+$`H_n(X, A \cup q^{-1}(F \setminus W)) = 0` whenever {lean}`n` is less than the codimension of
+{lean}`W`. -/
 theorem isZero_singularHomology_subspaceComplPair :
     ∀ (n : ℕ) (W : Submodule ℝ F), n + finrank ℝ W < finrank ℝ F →
       IsZero ((subspaceComplPair q A W).singularHomology R n)
@@ -286,13 +298,14 @@ theorem isZero_singularHomology_subspaceComplPair :
     (isZero_singularHomology_subspaceComplPair n s.W' (by rw [s.finrank_eq]; omega)).of_iso
       (stepIso R q A hA hq s n)
 
-/-- **The homology modulo the preimage of the complement of a subspace.** If `X` is acyclic modulo
-`A` and the preimage under `q` of the complement of every closed half-subspace of `F`, then
-`Hₘ(X, A ∪ q⁻¹(F ∖ W)) ≅ Hₙ(X, A ∪ q⁻¹(F ∖ F))`, which is `Hₙ(X, A)`, for `W` of codimension
-`c` and `m = n + c`.
+/-- *The homology modulo the preimage of the complement of a subspace.* If {lean}`X` is acyclic
+modulo {lean}`A` and the preimage under {lean}`q` of the complement of every closed half-subspace of
+{lean}`F`, then $`H_m(X, A \cup q^{-1}(F \setminus W)) \cong H_n(X, A \cup q^{-1}(F \setminus F))`,
+which is $`H_n(X, A)`, for {lean}`W` of codimension {lean}`c` and $`m = n + c`.
 
-The isomorphism is the composite of `c` relative Mayer–Vietoris connecting morphisms, for a fixed
-choice of a flag of subspaces of `F` (`Submodule.lineExtension`) that does not depend on `X`. -/
+The isomorphism is the composite of {lean}`c` relative Mayer–Vietoris connecting morphisms, for a
+fixed choice of a flag of subspaces of {lean}`F` ({name}`Submodule.lineExtension`) that does not
+depend on {lean}`X`. -/
 def subspaceComplPairSingularHomologyIso :
     ∀ (c : ℕ) (W : Submodule ℝ F), finrank ℝ W + c = finrank ℝ F → ∀ (n m : ℕ), n + c = m →
       ((subspaceComplPair q A W).singularHomology R m ≅
@@ -310,8 +323,10 @@ variable {q A} (hA' : IsOpen A') (hq' : ∀ (W : Submodule ℝ F) (φ : F →ₗ
       IsZero ((TopPair.ofSubset (A' ∪ q' ⁻¹' {y | y ∈ W ∧ φ y ≤ 0}ᶜ)).singularHomology R n))
   (f : X ⟶ X') (hf : ∀ x, q' (f x) = q x) (hfA : Set.MapsTo f A A')
 
-/-- The isomorphism `Hₘ(X, A ∪ q⁻¹(F ∖ W)) ≅ Hₙ(X, A ∪ q⁻¹(F ∖ F))`, for `m = n + c` with `c` the
-codimension of `W`, is natural in maps over `F` carrying `A` into `A'`. -/
+/-- The isomorphism
+$`H_m(X, A \cup q^{-1}(F \setminus W)) \cong H_n(X, A \cup q^{-1}(F \setminus F))`, for $`m = n + c`
+with {lean}`c` the codimension of {lean}`W`, is natural in maps over {lean}`F` carrying {lean}`A`
+into {lean}`A'`. -/
 @[reassoc]
 theorem subspaceComplPairSingularHomologyIso_hom_naturality :
     ∀ (c : ℕ) (W : Submodule ℝ F) (hW : finrank ℝ W + c = finrank ℝ F) (n m : ℕ)
@@ -354,9 +369,11 @@ private lemma stepIso_hom_coefficient_naturality {W : Submodule ℝ F} (s : W.Li
     TopCat.relativeMayerVietorisδ_coefficient_naturality_assoc _ _ φ (n + 1) n rfl,
     SSetPair.homologyMap_coefficient_naturality_assoc]
 
-/-- The isomorphism `Hₘ(X, A ∪ q⁻¹(F ∖ W)) ≅ Hₙ(X, A ∪ q⁻¹(F ∖ F))`, for `m = n + c` with `c` the
-codimension of `W`, is natural in the coefficient object: a morphism `φ : R ⟶ R'` of coefficients
-commutes with the isomorphisms for `R` and for `R'`. -/
+/-- The isomorphism
+$`H_m(X, A \cup q^{-1}(F \setminus W)) \cong H_n(X, A \cup q^{-1}(F \setminus F))`, for $`m = n + c`
+with {lean}`c` the codimension of {lean}`W`, is natural in the coefficient object: a morphism
+$`\varphi : R \longrightarrow R'` of coefficients commutes with the isomorphisms for {lean}`R` and
+for {lean}`R'`. -/
 @[reassoc]
 theorem subspaceComplPairSingularHomologyIso_hom_coefficient_naturality :
     ∀ (c : ℕ) (W : Submodule ℝ F) (hW : finrank ℝ W + c = finrank ℝ F) (n m : ℕ)

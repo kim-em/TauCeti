@@ -11,6 +11,9 @@ public import TauCeti.AlgebraicTopology.Singular.LocalHomology.CollaredTop
 import TauCeti.Algebra.Category.ModuleCat.SpanSingleton
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.Dense
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.IsFundamentalClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generators of local cubical homology
@@ -19,61 +22,65 @@ The local homology of a manifold is computed by singular chains, while relative 
 fundamental chains of compactified trajectory spaces are cubical. This file reads facts about
 generators and local classes of local singular homology, and the injectivity of top homology into
 homology relative to a collared boundary, through the comparison isomorphisms between relative
-cubical and relative singular homology (`TopPair.singularCubicalHomologyIso`). The same
-comparison carries the relative fundamental class `[X, ∂X]` of an oriented manifold with collared
-boundary to integral relative cubical homology, where fundamental chains live. It also defines
-fundamental classes relative to a subspace `B` of a space `X`: classes of the relative cubical
-homology `Hₙ(X, B; k)` generating the local homology at every point outside `B`.
+cubical and relative singular homology ({name}`TopPair.singularCubicalHomologyIso`). The same
+comparison carries the relative fundamental class $`[X, \partial X]` of an oriented manifold with
+collared boundary to integral relative cubical homology, where fundamental chains live. It also
+defines fundamental classes relative to a subspace $`B` of a space $`X`: classes of the relative
+cubical homology $`H_n(X, B; k)` generating the local homology at every point outside $`B`.
 
 ## Main definitions
 
-* `TauCeti.IsFundamentalClassRel`: a class of `Hₙ(X, B; k)` is a fundamental class relative to
-  `B` when its image generates the local homology `Hₙ(X, X ∖ {r}; k)` at every point `r ∉ B`.
-* `TauCeti.HomologicalOrientation.cubicalFundamentalClassRel`: the relative fundamental class
-  `[X, ∂X]` of an oriented manifold with collared boundary, in integral relative cubical homology.
+* {forward}`TauCeti.IsFundamentalClassRel`: a class of $`H_n(X, B; k)` is a fundamental class
+  relative to $`B` when its image generates the local homology $`H_n(X, X \setminus \{r\}; k)` at
+  every point $`r \notin B`.
+* {forward}`TauCeti.HomologicalOrientation.cubicalFundamentalClassRel`: the relative fundamental
+  class $`[X, \partial X]` of an oriented manifold with collared boundary, in integral relative
+  cubical homology.
 
 ## Main results
 
-* `TauCeti.span_homologyMap_cubicalHomologyδ_eq_top`: the boundary of a relative class generating
-  at the interior points generates the local cubical homology of a collared boundary, the cubical
-  form of `TauCeti.isFundamentalClass_singularHomologyδ_of_forall_span_eq_top`.
-* `TauCeti.span_homologyMap_cubicalChainComplexMap_eq_top`: a class generating at an interior
-  point, carried along a map that is an open embedding on the interior and sends the boundary off
-  the image of that point, generates the local cubical homology there.
-* `TauCeti.eq_of_span_cubicalHomology_eq_top`: the local cubical homology of a manifold in top
-  degree has a single generator when `1` is the only unit of the coefficients, the cubical form of
-  `TauCeti.eq_of_span_localHomology_eq_top`.
-* `TauCeti.homologyMap_cubicalChainComplexMap_eq_zero_of_isPreconnected`: the local classes of a
-  relative cubical class along an open set vanish on a preconnected subset as soon as they vanish
-  at one of its points, the cubical form of
-  `TauCeti.localHomologyRestriction_eq_zero_of_isPreconnected`.
-* `TauCeti.homologyMap_cubicalChainComplexMap_ofSubsetMap_eq_of_isPreconnected`: the local classes
-  of a relative class carried along a map that sends its subspace off an open set agree with
-  those of an absolute class on a whole preconnected subset of the open set as soon as they agree
-  at one of its points.
-* `TauCeti.isCubicalRepresentative_ofCube_point`: the point cube represents the class of the point
-  in relative cubical homology.
-* `TauCeti.injective_homologyMap_cokernel_π_of_isCollared`: for a manifold interior whose
-  complement `∂X` is compact and collared, the map `Hₙ(X) → Hₙ(X, ∂X)` on top-degree normalized
-  cubical homology is injective, the cubical form of
-  `TauCeti.injective_singularHomologyπ_of_isCollared`.
-* `TauCeti.isFundamentalClassRel_iff_span_homologyMap_eq_top`: fundamental classes relative to a
-  subspace, read in local cubical homology.
-* `TauCeti.isFundamentalClassRel_smul_iff`: unit multiples of fundamental classes relative to a
-  subspace are fundamental classes.
-* `TauCeti.isFundamentalClassRel_compl_range_iff`: a fundamental class relative to the complement
-  of a range `j(N)` is a class whose local homology restrictions generate at every point `j q`.
-* `TauCeti.IsFundamentalClassRel.map_homeomorph`: a homeomorphism of pairs carries fundamental
-  classes relative to a subspace to fundamental classes relative to its image.
-* `TauCeti.existsUnique_isFundamentalClassRel`: exactly one class of `Hₙ(X, B; k)` is a fundamental
-  class relative to a collared subspace `B` of a compact `T₁` space whose complement is an
-  `n`-manifold, when `1` is the only unit of `k`.
-* `TauCeti.IsFundamentalClass.exists_isFundamentalClassRel`: a fundamental class of `Hₙ(M; k)`
-  gives a fundamental class relative to every subspace, over every ring.
-* `TauCeti.HomologicalOrientation.isFundamentalClassRel_cubicalFundamentalClassRel`: the cubical
-  relative fundamental class of an orientation is a fundamental class relative to the boundary.
-* `TauCeti.HomologicalOrientation.cubicalFundamentalClassRel_congr`: it does not depend on the
-  collared map presenting the boundary.
+* {forward}`TauCeti.span_homologyMap_cubicalHomologyδ_eq_top`: the boundary of a relative class
+  generating at the interior points generates the local cubical homology of a collared boundary, the
+  cubical form of {name}`TauCeti.isFundamentalClass_singularHomologyδ_of_forall_span_eq_top`.
+* {forward}`TauCeti.span_homologyMap_cubicalChainComplexMap_eq_top`: a class generating at an
+  interior point, carried along a map that is an open embedding on the interior and sends the
+  boundary off the image of that point, generates the local cubical homology there.
+* {forward}`TauCeti.eq_of_span_cubicalHomology_eq_top`: the local cubical homology of a manifold in
+  top degree has a single generator when $`1` is the only unit of the coefficients, the cubical form
+  of {name}`TauCeti.eq_of_span_localHomology_eq_top`.
+* {forward}`TauCeti.homologyMap_cubicalChainComplexMap_eq_zero_of_isPreconnected`: the local classes
+  of a relative cubical class along an open set vanish on a preconnected subset as soon as they
+  vanish at one of its points, the cubical form of
+  {name}`TauCeti.localHomologyRestriction_eq_zero_of_isPreconnected`.
+* {forward}`TauCeti.homologyMap_cubicalChainComplexMap_ofSubsetMap_eq_of_isPreconnected`: the local
+  classes of a relative class carried along a map that sends its subspace off an open set agree with
+  those of an absolute class on a whole preconnected subset of the open set as soon as they agree at
+  one of its points.
+* {forward}`TauCeti.isCubicalRepresentative_ofCube_point`: the point cube represents the class of
+  the point in relative cubical homology.
+* {forward}`TauCeti.injective_homologyMap_cokernel_π_of_isCollared`: for a manifold interior whose
+  complement $`\partial X` is compact and collared, the map $`H_n(X) \to H_n(X, \partial X)` on
+  top-degree normalized cubical homology is injective, the cubical form of
+  {name}`TauCeti.injective_singularHomologyπ_of_isCollared`.
+* {forward}`TauCeti.isFundamentalClassRel_iff_span_homologyMap_eq_top`: fundamental classes relative
+  to a subspace, read in local cubical homology.
+* {forward}`TauCeti.isFundamentalClassRel_smul_iff`: unit multiples of fundamental classes relative
+  to a subspace are fundamental classes.
+* {forward}`TauCeti.isFundamentalClassRel_compl_range_iff`: a fundamental class relative to the
+  complement of a range $`j(N)` is a class whose local homology restrictions generate at every point
+  $`j(q)`.
+* {forward}`TauCeti.IsFundamentalClassRel.map_homeomorph`: a homeomorphism of pairs carries
+  fundamental classes relative to a subspace to fundamental classes relative to its image.
+* {forward}`TauCeti.existsUnique_isFundamentalClassRel`: exactly one class of $`H_n(X, B; k)` is a
+  fundamental class relative to a collared subspace $`B` of a compact $`T_1` space whose complement
+  is an $`n`-manifold, when $`1` is the only unit of $`k`.
+* {forward}`TauCeti.IsFundamentalClass.exists_isFundamentalClassRel`: a fundamental class of
+  $`H_n(M; k)` gives a fundamental class relative to every subspace, over every ring.
+* {forward}`TauCeti.HomologicalOrientation.isFundamentalClassRel_cubicalFundamentalClassRel`: the
+  cubical relative fundamental class of an orientation is a fundamental class relative to the
+  boundary.
+* {forward}`TauCeti.HomologicalOrientation.cubicalFundamentalClassRel_congr`: it does not depend on
+  the collared map presenting the boundary.
 -/
 
 public section
@@ -88,13 +95,16 @@ namespace TauCeti
 
 variable {k : Type u} [Ring k]
 
-/-- **The boundary of a class generating at the interior points generates the local homology of
-the boundary.** Let `j : N → X` have collared complement `∂X = X ∖ j(N)` in a Hausdorff space `X`,
-and let `μ` be a class of the relative cubical homology `Hₙ(X, ∂X; k)` whose image in the local
-homology `Hₙ(X, X ∖ {j q}; k)` generates it at every point `q` of `N`. Then for `m + 1 = n` the
-image of the boundary `∂ μ ∈ Hₘ(∂X; k)` in the local cubical homology `Hₘ(∂X, ∂X ∖ {a}; k)`
-generates it at every point `a` of `∂X`. This is the cubical form of
-`TauCeti.isFundamentalClass_singularHomologyδ_of_forall_span_eq_top`. -/
+/-- *The boundary of a class generating at the interior points generates the local homology of the
+boundary.* Let $`j : N \to X` have collared complement $`\partial X = X \setminus j(N)` in a
+Hausdorff space {name}`X`, and let {lean}`μ` be a class of the relative cubical homology
+$`H_n(X, \partial X; k)` whose image in the local homology $`H_n(X, X \setminus \{j(q)\}; k)`
+generates it at every point $`q` of {lean}`N`. Then for $`m + 1 = n` the image of the boundary
+$`\partial \mu \in H_m(\partial X; k)` in the local cubical homology
+$`H_m(\partial X, \partial X \setminus \{a\}; k)` generates it at every point {lean}`a` of
+$`\partial X`. This is the cubical form of
+{name}`TauCeti.isFundamentalClass_singularHomologyδ_of_forall_span_eq_top`.
+-/
 theorem span_homologyMap_cubicalHomologyδ_eq_top {X : TopCat.{u}} [T2Space X] {N : Type u}
     {j : N → X} (hcol : IsCollared (Subtype.val : ↥(range j)ᶜ → X))
     {n m : ℕ} (hnm : m + 1 = n)
@@ -137,12 +147,13 @@ theorem span_homologyMap_cubicalHomologyδ_eq_top {X : TopCat.{u}} [T2Space X] {
   exact h₁.trans ((congrArg _ h₂).trans
     (singularHomologyToLocalHomology_eq_singularHomologyπ _ a _).symm)
 
-/-- **A class generating at an interior point, carried along a map that is an open embedding
-there, generates.** Let `j : N → X` be an open embedding into a `T₁` space and let `μ` be a class
-of the relative cubical homology `Hₙ(X, X ∖ j(N); k)` whose image in the local homology
-`Hₙ(X, X ∖ {j r}; k)` generates it. Let `g : X → Y` be a map into a `T₁` space such that `g ∘ j`
-is an open embedding and `g` sends `X ∖ j(N)` off `g (j r)`. Then the image of `μ` under `g` in
-the local cubical homology `Hₙ(Y, Y ∖ {g (j r)}; k)` generates it. -/
+/-- *A class generating at an interior point, carried along a map that is an open embedding there,
+generates.* Let $`j : N \to X` be an open embedding into a $`T_1` space and let {lean}`μ` be a class
+of the relative cubical homology $`H_n(X, X \setminus j(N); k)` whose image in the local homology
+$`H_n(X, X \setminus \{j(r)\}; k)` generates it. Let $`g : X \to Y` be a map into a $`T_1` space
+such that $`g \circ j` is an open embedding and {lean}`g` sends $`X \setminus j(N)` off
+{lean}`g (j r)`. Then the image of {lean}`μ` under {lean}`g` in the local cubical homology
+$`H_n(Y, Y \setminus \{g(j(r))\}; k)` generates it. -/
 theorem span_homologyMap_cubicalChainComplexMap_eq_top {X : TopCat.{u}} [T1Space X] {N : Type u}
     [TopologicalSpace N] {j : N → X} (hj : IsOpenEmbedding j) {Y : Type u} [TopologicalSpace Y]
     [T1Space Y] {n : ℕ} (μ : ((TopPair.ofSubset (range j)ᶜ).cubicalChainComplex k).homology n)
@@ -181,11 +192,11 @@ theorem span_homologyMap_cubicalChainComplexMap_eq_top {X : TopCat.{u}} [T1Space
   rw [localHomologyRestriction_def] at hμ
   exact hμ
 
-/-- **The local cubical homology of a manifold has a single generator when `1` is the only unit
-of the coefficients.** On a manifold `Y` of dimension `m`, with coefficients in a ring `k` whose
-only unit is `1` and in which one-sided inverses are inverses, two generators of the local cubical
-homology `Hₘ(Y, Y ∖ {a}; k) ≅ k` are equal. This is the cubical form of
-`TauCeti.eq_of_span_localHomology_eq_top`. -/
+/-- *The local cubical homology of a manifold has a single generator when $`1` is the only unit of
+the coefficients.* On a manifold {lean}`Y` of dimension {lean}`m`, with coefficients in a ring
+{lean}`k` whose only unit is $`1` and in which one-sided inverses are inverses, two generators of
+the local cubical homology $`H_m(Y, Y \setminus \{a\}; k) \cong k` are equal. This is the cubical
+form of {name}`TauCeti.eq_of_span_localHomology_eq_top`. -/
 theorem eq_of_span_cubicalHomology_eq_top [IsDedekindFiniteMonoid k] [Subsingleton kˣ] {Y : Type u}
     [TopologicalSpace Y]
     {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -199,11 +210,12 @@ theorem eq_of_span_cubicalHomology_eq_top [IsDedekindFiniteMonoid k] [Subsinglet
     ((ModuleCat.span_singleton_apply_eq_top_iff _).2 hv)
     ((ModuleCat.span_singleton_apply_eq_top_iff _).2 hw))
 
-/-- **The local classes of a cubical class along an open set vanish on whole preconnected sets.**
-Let `Y` be a manifold, `U ⊆ Y` open, `θ` a class of the relative cubical homology
-`Hₘ(Y, Y ∖ U; k)`, and `S ⊆ U` preconnected. If the image of `θ` in the local cubical homology
-`Hₘ(Y, Y ∖ {x}; k)` vanishes at one point `x` of `S`, it vanishes at every point of `S`. This is the
-cubical form of `TauCeti.localHomologyRestriction_eq_zero_of_isPreconnected`. -/
+/-- *The local classes of a cubical class along an open set vanish on whole preconnected sets.* Let
+{lean}`Y` be a manifold, $`U \subseteq Y` open, {lean}`θ` a class of the relative cubical homology
+$`H_m(Y, Y \setminus U; k)`, and $`S \subseteq U` preconnected. If the image of {lean}`θ` in the
+local cubical homology $`H_m(Y, Y \setminus \{x\}; k)` vanishes at one point {lean}`x` of {lean}`S`,
+it vanishes at every point of {lean}`S`. This is the cubical form of
+{name}`TauCeti.localHomologyRestriction_eq_zero_of_isPreconnected`. -/
 theorem homologyMap_cubicalChainComplexMap_eq_zero_of_isPreconnected {Y : Type u}
     [TopologicalSpace Y] [T2Space Y] {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [ChartedSpace E Y] {U S : Set Y} (hU : IsOpen U)
@@ -236,16 +248,18 @@ theorem homologyMap_cubicalChainComplexMap_eq_zero_of_isPreconnected {Y : Type u
   refine localHomologyRestriction_eq_zero_of_isPreconnected (E := E) _ hU hS hSU hx hy ?_
   rw [← key x (hSU hx), hθ, map_zero]
 
-/-- **An equality of local classes spreads along preconnected sets.** Let `Y` be a manifold,
-`U ⊆ Y` open, `g : X → Y` a map sending a subspace `B` of `X` into `Y ∖ U`, `v` a class of the
-relative cubical homology `Hₘ(X, B; k)`, `w` a class of the cubical homology `Hₘ(Y; k)`, and
-`S ⊆ U` preconnected. If the images of `v` (along `g`) and of `w` in the local cubical homology
-`Hₘ(Y, Y ∖ {x}; k)` agree at one point `x` of `S`, they agree at every point of `S`.
+/-- *An equality of local classes spreads along preconnected sets.* Let {lean}`Y` be a manifold,
+$`U \subseteq Y` open, $`g : X \to Y` a map sending a subspace {lean}`B` of {name}`X` into
+$`Y \setminus U`, {lean}`v` a class of the relative cubical homology $`H_m(X, B; k)`, {lean}`w` a
+class of the cubical homology $`H_m(Y; k)`, and $`S \subseteq U` preconnected. If the images of
+{lean}`v` (along {lean}`g`) and of {lean}`w` in the local cubical homology
+$`H_m(Y, Y \setminus \{x\}; k)` agree at one point {lean}`x` of {lean}`S`, they agree at every point
+of {lean}`S`.
 
-For the face condition of representing chain systems, `v` is the class of a face, a cross product
-carried along a composition map, and `w` is a signed boundary of a relative fundamental class; the
-condition then needs to be checked at one point of each connected component of the face
-interior. -/
+For the face condition of representing chain systems, {lean}`v` is the class of a face, a cross
+product carried along a composition map, and {lean}`w` is a signed boundary of a relative
+fundamental class; the condition then needs to be checked at one point of each connected component
+of the face interior. -/
 theorem homologyMap_cubicalChainComplexMap_ofSubsetMap_eq_of_isPreconnected {X : TopCat.{u}}
     {B : Set X} {Y : Type u} [TopologicalSpace Y] [T2Space Y] {E : Type u} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E Y] {U S : Set Y} (hU : IsOpen U)
@@ -292,11 +306,12 @@ theorem homologyMap_cubicalChainComplexMap_ofSubsetMap_eq_of_isPreconnected {X :
   rw [hv y (hSU hy), hw y (hSU hy), ← sub_eq_zero, ← map_sub]
   exact homologyMap_cubicalChainComplexMap_eq_zero_of_isPreconnected (E := E) hU hS hSU hx hy hvw
 
-/-- **The top cubical homology of a space with compact collared boundary embeds in its relative
-homology.** Let `X` be a Hausdorff space and `j : N → X` an open embedding of a manifold `N` of
-dimension `n` without boundary, whose complement `∂X = X ∖ j(N)` is compact and collared. Then
-`Hₙ(X; k) → Hₙ(X, ∂X; k)` is injective on normalized cubical homology. This is the cubical form of
-`TauCeti.injective_singularHomologyπ_of_isCollared`. -/
+/-- *The top cubical homology of a space with compact collared boundary embeds in its relative
+homology.* Let {name}`X` be a Hausdorff space and $`j : N \to X` an open embedding of a manifold
+{lean}`N` of dimension {lean}`n` without boundary, whose complement $`\partial X = X \setminus j(N)`
+is compact and collared. Then $`H_n(X; k) \to H_n(X, \partial X; k)` is injective on normalized
+cubical homology. This is the cubical form of
+{name}`TauCeti.injective_singularHomologyπ_of_isCollared`. -/
 theorem injective_homologyMap_cokernel_π_of_isCollared {X : TopCat.{u}} [T2Space X]
     {N : Type u} [TopologicalSpace N] {j : N → X} (hj : IsOpenEmbedding j)
     {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -318,9 +333,11 @@ theorem injective_homologyMap_cokernel_π_of_isCollared {X : TopCat.{u}} [T2Spac
       (ConcreteCategory.congr_hom e b))
 
 variable (k) in
-/-- **The point cube represents the class of the point.** In the relative cubical homology
-`H₀(X, X ∖ S; k)`, the point cube at `x` represents the class corresponding, under the
-cubical–singular comparison, to the class of `x` in the singular homology `H₀(X, X ∖ S; k)`. -/
+/-- *The point cube represents the class of the point.* In the relative cubical homology
+$`H_0(X, X \setminus S; k)`, the point cube at {lean}`x` represents the class corresponding, under
+the cubical–singular comparison, to the class of {lean}`x` in the singular homology
+$`H_0(X, X \setminus S; k)`.
+-/
 theorem isCubicalRepresentative_ofCube_point {X : Type u} [TopologicalSpace X] (S : Set X)
     (x : X) :
     (TopPair.ofSubset (Sᶜ : Set (TopCat.of X))).IsCubicalRepresentative k
@@ -353,20 +370,20 @@ theorem isCubicalRepresentative_ofCube_point {X : Type u} [TopologicalSpace X] (
 
 /-! ### Fundamental classes relative to a subspace -/
 
-/-- A class `ν` of the relative cubical homology `Hₙ(X, B; k)` is a **fundamental class relative
-to `B`** when its image in the local homology `Hₙ(X, X ∖ {r}; k)` generates it at every point `r`
-outside `B`. When `X` is a compact `T₁` space and `B` is a collared subspace with an `n`-manifold
-as its complement, there is exactly one if `1` is the only unit of `k`
-(`TauCeti.existsUnique_isFundamentalClassRel`). This is the relative analogue of
-`TauCeti.IsFundamentalClass`, read in cubical homology. -/
+/-- A class {lean}`ν` of the relative cubical homology $`H_n(X, B; k)` is a *fundamental class
+relative to {lean}`B`* when its image in the local homology $`H_n(X, X \setminus \{r\}; k)`
+generates it at every point $`r` outside {lean}`B`. When {name}`X` is a compact $`T_1` space and
+{lean}`B` is a collared subspace with an {lean}`n`-manifold as its complement, there is exactly one
+if $`1` is the only unit of {lean}`k` ({forward}`TauCeti.existsUnique_isFundamentalClassRel`). This
+is the relative analogue of {name}`TauCeti.IsFundamentalClass`, read in cubical homology. -/
 def IsFundamentalClassRel {X : TopCat.{u}} {B : Set X} {n : ℕ}
     (ν : ((TopPair.ofSubset B).cubicalChainComplex k).homology n) : Prop :=
   ∀ r (hr : r ∉ B), (k ∙ (TopPair.singularHomologyMap
     (TopPair.ofSubsetMap (𝟙 X) (subset_compl_singleton_iff.2 hr)) (ModuleCat.of k k) n).hom
       ((TopPair.singularCubicalHomologyIso k _ n).inv.hom ν)) = ⊤
 
-/-- Unfolding `TauCeti.IsFundamentalClassRel`: the image of `ν` generates the local homology at
-every point outside `B`. -/
+/-- Unfolding {name}`TauCeti.IsFundamentalClassRel`: the image of {lean}`ν` generates the local
+homology at every point outside {lean}`B`. -/
 theorem isFundamentalClassRel_iff {X : TopCat.{u}} {B : Set X} {n : ℕ}
     (ν : ((TopPair.ofSubset B).cubicalChainComplex k).homology n) :
     IsFundamentalClassRel ν ↔ ∀ r (hr : r ∉ B), (k ∙ (TopPair.singularHomologyMap
@@ -374,9 +391,9 @@ theorem isFundamentalClassRel_iff {X : TopCat.{u}} {B : Set X} {n : ℕ}
         ((TopPair.singularCubicalHomologyIso k _ n).inv.hom ν)) = ⊤ :=
   Iff.rfl
 
-/-- **Fundamental classes in local cubical homology.** A class `ν` of `Hₙ(X, B; k)` is a
-fundamental class relative to `B` exactly when its image in the local cubical homology
-`Hₙ(X, X ∖ {r}; k)` generates it at every point `r ∉ B`. -/
+/-- *Fundamental classes in local cubical homology.* A class {lean}`ν` of $`H_n(X, B; k)` is a
+fundamental class relative to {lean}`B` exactly when its image in the local cubical homology
+$`H_n(X, X \setminus \{r\}; k)` generates it at every point $`r \notin B`. -/
 theorem isFundamentalClassRel_iff_span_homologyMap_eq_top {X : TopCat.{u}} {B : Set X} {n : ℕ}
     (ν : ((TopPair.ofSubset B).cubicalChainComplex k).homology n) :
     IsFundamentalClassRel ν ↔ ∀ r (hr : r ∉ B), (k ∙ (HomologicalComplex.homologyMap
@@ -391,19 +408,20 @@ theorem isFundamentalClassRel_iff_span_homologyMap_eq_top {X : TopCat.{u}} {B : 
   rw [← ModuleCat.span_singleton_apply_eq_top_iff
     (TopPair.singularCubicalHomologyIso k (TopPair.ofSubset ({r}ᶜ : Set X)) n).inv, e]
 
-/-- **Unit multiples of fundamental classes.** A unit multiple `a • ν` of a class `ν` of
-`Hₙ(X, B; k)` is a fundamental class relative to `B` exactly when `ν` is, since `a • ν` and `ν`
-generate the same submodule of the local homology at every point. With integral coefficients this
-says that `-ν` is a fundamental class with `ν`, as the fundamental class of the reversed
-orientation. -/
+/-- *Unit multiples of fundamental classes.* A unit multiple $`a \cdot \nu` of a class {lean}`ν` of
+$`H_n(X, B; k)` is a fundamental class relative to {lean}`B` exactly when {lean}`ν` is, since
+$`a \cdot \nu` and {lean}`ν` generate the same submodule of the local homology at every point. With
+integral coefficients this says that $`-\nu` is a fundamental class with {lean}`ν`, as the
+fundamental class of the reversed orientation. -/
 theorem isFundamentalClassRel_smul_iff {X : TopCat.{u}} {B : Set X} {n : ℕ} {a : k}
     (ha : IsUnit a) (ν : ((TopPair.ofSubset B).cubicalChainComplex k).homology n) :
     IsFundamentalClassRel (a • ν) ↔ IsFundamentalClassRel ν := by
   simp only [isFundamentalClassRel_iff, map_smul, Submodule.span_singleton_smul_eq ha]
 
-/-- **Fundamental classes relative to the complement of a range**, read through the local homology
-restrictions: a class of `Hₙ(X, X ∖ j(N); k)` is a fundamental class relative to `X ∖ j(N)` exactly
-when its image in the local homology generates it at every point `j q`. -/
+/-- *Fundamental classes relative to the complement of a range*, read through the local homology
+restrictions: a class of $`H_n(X, X \setminus j(N); k)` is a fundamental class relative to
+$`X \setminus j(N)` exactly when its image in the local homology generates it at every point
+{forward_lean}`j q`. -/
 theorem isFundamentalClassRel_compl_range_iff {X : TopCat.{u}} {N : Type*} {j : N → X} {n : ℕ}
     (ν : ((TopPair.ofSubset (range j)ᶜ).cubicalChainComplex k).homology n) :
     IsFundamentalClassRel ν ↔ ∀ q : N, (k ∙ localHomologyRestriction (ModuleCat.of k k)
@@ -417,10 +435,10 @@ theorem isFundamentalClassRel_compl_range_iff {X : TopCat.{u}} {N : Type*} {j : 
     have := hν q
     rwa [localHomologyRestriction_def] at this
 
-/-- **Fundamental classes relative to a subspace are natural under homeomorphisms of pairs.** A
-homeomorphism `e : X ≃ₜ Y` carrying `B` onto `B'` carries a fundamental class relative to `B` to a
-fundamental class relative to `B'`. This is the cubical form of
-`TauCeti.span_singularHomologyMap_ofSubsetIso_hom_eq_top`. -/
+/-- *Fundamental classes relative to a subspace are natural under homeomorphisms of pairs.* A
+homeomorphism {lean}`e : X ≃ₜ Y` carrying {lean}`B` onto {lean}`B'` carries a fundamental class
+relative to {lean}`B` to a fundamental class relative to {lean}`B'`. This is the cubical form of
+{name}`TauCeti.span_singularHomologyMap_ofSubsetIso_hom_eq_top`. -/
 theorem IsFundamentalClassRel.map_homeomorph {X Y : Type u} [TopologicalSpace X]
     [TopologicalSpace Y] {B : Set (TopCat.of X)} {B' : Set (TopCat.of Y)} (e : X ≃ₜ Y)
     (h : ∀ x, x ∈ B ↔ e x ∈ B') {n : ℕ}
@@ -435,13 +453,13 @@ theorem IsFundamentalClassRel.map_homeomorph {X Y : Type u} [TopologicalSpace X]
     (TopPair.ofSubsetMap (TopCat.ofHom e.toContinuousMap) fun x ↦ (h x).1) n)
 
 variable (k) in
-/-- **The fundamental class relative to a collared subspace when `1` is the only unit of the
-coefficients.** Let `X` be a compact `T₁` space and `B ⊆ X` a collared subspace whose complement
-is the range of an open embedding `ι : M → X` of an `n`-manifold `M` without boundary, as for a
-compact topological manifold with boundary `B`. With coefficients in a ring `k` whose only unit is
-`1`, such as `ZMod 2`, exactly one class of the relative cubical homology `Hₙ(X, B; k)` is a
-fundamental class relative to `B`. This is the cubical form of
-`TauCeti.existsUnique_span_localHomologyRestriction_range_eq_top`. -/
+/-- *The fundamental class relative to a collared subspace when $`1` is the only unit of the
+coefficients.* Let {name}`X` be a compact $`T_1` space and $`B \subseteq X` a collared subspace
+whose complement is the range of an open embedding $`\iota : M \to X` of an {lean}`n`-manifold
+{lean}`M` without boundary, as for a compact topological manifold with boundary {lean}`B`. With
+coefficients in a ring {lean}`k` whose only unit is $`1`, such as {lean}`ZMod 2`, exactly one class
+of the relative cubical homology $`H_n(X, B; k)` is a fundamental class relative to {lean}`B`. This
+is the cubical form of {name}`TauCeti.existsUnique_span_localHomologyRestriction_range_eq_top`. -/
 theorem existsUnique_isFundamentalClassRel [IsDedekindFiniteMonoid k] [Subsingleton kˣ]
     {X : TopCat.{u}} [T1Space X] [CompactSpace X] {M : Type u} [TopologicalSpace M] [T2Space M]
     {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -457,13 +475,13 @@ theorem existsUnique_isFundamentalClassRel [IsDedekindFiniteMonoid k] [Subsingle
     exact hγ q
   · rw [← huniq _ ((isFundamentalClassRel_compl_range_iff ν).1 hν), ModuleCat.hom_inv_apply]
 
-/-- **A fundamental class is a fundamental class relative to every subspace.** If `μ` is a
-fundamental class of `Hₙ(M; k)` (`TauCeti.IsFundamentalClass`), with coefficients in any ring `k`,
-then for every subspace `B` the relative cubical homology `Hₙ(M, B; k)` has a fundamental class
-relative to `B`: the image of `μ` under the quotient map to `Hₙ(M, B; k)`, carried to cubical
-homology, whose local image at each point outside `B` is that of `μ`. This is how a fundamental
-class of a closed manifold, such as a sphere, enters the statements on relative fundamental
-classes of compact manifolds with empty boundary. -/
+/-- *A fundamental class is a fundamental class relative to every subspace.* If {lean}`μ` is a
+fundamental class of $`H_n(M; k)` ({name}`TauCeti.IsFundamentalClass`), with coefficients in any
+ring {lean}`k`, then for every subspace {lean}`B` the relative cubical homology $`H_n(M, B; k)` has
+a fundamental class relative to {lean}`B`: the image of {lean}`μ` under the quotient map to
+$`H_n(M, B; k)`, carried to cubical homology, whose local image at each point outside {lean}`B` is
+that of {lean}`μ`. This is how a fundamental class of a closed manifold, such as a sphere, enters
+the statements on relative fundamental classes of compact manifolds with empty boundary. -/
 theorem IsFundamentalClass.exists_isFundamentalClassRel {M : Type u} [TopologicalSpace M] {n : ℕ}
     {μ : ((TopCat.toSSet.obj (TopCat.of M)).homology (ModuleCat.of k k) n : ModuleCat.{u} k)}
     (hμ : IsFundamentalClass μ) {B : Set (TopCat.of M)} :
@@ -487,31 +505,32 @@ variable {X M : Type} {N : Type*} [TopologicalSpace X] [TopologicalSpace N] {ι 
   (o : HomologicalOrientation M F n) (hn : finrank ℝ F = n) (hι : IsOpenEmbedding ι)
   (hιf : range ι = (range f)ᶜ) (hf : IsCollared f)
 
-/-- **The relative fundamental class in relative cubical homology.** The relative fundamental class
-`[X, ∂X]` of `TauCeti.HomologicalOrientation.fundamentalClassRel`, read with coefficients `ℤ` and
-carried to the normalized cubical homology `Hₙ(X, ∂X; ℤ)` by the cubical–singular comparison. -/
+/-- *The relative fundamental class in relative cubical homology.* The relative fundamental class
+$`[X, \partial X]` of {name}`TauCeti.HomologicalOrientation.fundamentalClassRel`, read with
+coefficients $`\mathbb{Z}` and carried to the normalized cubical homology
+$`H_n(X, \partial X; \mathbb{Z})` by the cubical–singular comparison. -/
 def cubicalFundamentalClassRel :
     ((TopPair.ofSubset ((range ι)ᶜ : Set (TopCat.of X))).cubicalChainComplex ℤ).homology n :=
   (TopPair.singularCubicalHomologyIso ℤ _ n).hom
     ((TopPair.uliftIntSingularHomologyIso _ n).hom (o.fundamentalClassRel hn hι hιf hf))
 
 /-- Read in singular homology through the cubical–singular comparison, the cubical relative
-fundamental class is the relative fundamental class with coefficients `ℤ`. -/
+fundamental class is the relative fundamental class with coefficients $`\mathbb{Z}`. -/
 theorem singularCubicalHomologyIso_inv_cubicalFundamentalClassRel :
     (TopPair.singularCubicalHomologyIso ℤ _ n).inv.hom
         (o.cubicalFundamentalClassRel hn hι hιf hf) =
       (TopPair.uliftIntSingularHomologyIso _ n).hom (o.fundamentalClassRel hn hι hιf hf) := by
   rw [cubicalFundamentalClassRel, Iso.hom_inv_id_apply]
 
-/-- The cubical relative fundamental class does not depend on the collared map `f` presenting the
-boundary `∂X = X ∖ ι(M)`, only on the boundary itself. -/
+/-- The cubical relative fundamental class does not depend on the collared map {lean}`f` presenting
+the boundary $`\partial X = X \setminus \iota(M)`, only on the boundary itself. -/
 theorem cubicalFundamentalClassRel_congr {N' : Type*} [TopologicalSpace N'] {f' : N' → X}
     (hιf' : range ι = (range f')ᶜ) (hf' : IsCollared f') :
     o.cubicalFundamentalClassRel hn hι hιf' hf' = o.cubicalFundamentalClassRel hn hι hιf hf := by
   rw [cubicalFundamentalClassRel, cubicalFundamentalClassRel,
     o.fundamentalClassRel_congr hn hι hιf hf hιf' hf']
 
-/-- **The cubical relative fundamental class is a fundamental class relative to the boundary**: its
+/-- *The cubical relative fundamental class is a fundamental class relative to the boundary*: its
 image generates the integral local homology at every interior point, since the relative
 fundamental class restricts to a local orientation there. -/
 theorem isFundamentalClassRel_cubicalFundamentalClassRel :

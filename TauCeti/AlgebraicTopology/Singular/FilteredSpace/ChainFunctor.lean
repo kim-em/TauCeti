@@ -15,56 +15,65 @@ public import TauCeti.Topology.Category.TopPair
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 import TauCeti.Algebra.Category.ModuleCat.Range
 import TauCeti.Algebra.Homology.Embedding.ExtendSubobject
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectral sequence of a filtered space for a chain functor
 
-Let `F : TopCat ⥤ ChainComplex A ℕ` be a functor sending inclusions of subspaces to
-monomorphisms, such as simplicial singular chains or normalized cubical chains, and let
-`X : ℤ → Set Y` be an increasing family of subsets of a topological space `Y`. The chains
-`F (X q)` form an increasing filtration of `F Y` (`TauCeti.chainFiltration`), and this file
-studies the spectral sequence of that filtered complex
-(`TauCeti.chainFiltrationSpectralSequence`). It is the spectral sequence of a filtered complex
-from `TauCeti.Algebra.Homology.SpectralSequence.Filtered`, which uses cochain complexes indexed by
-`ℤ`, so chains in degree `n` are placed in degree `-n` along `ComplexShape.embeddingDownNat`.
+Let $`F \colon \mathsf{TopCat} \to \operatorname{ChainComplex}(A, \mathbb{N})` be a functor sending
+inclusions of subspaces to monomorphisms, such as simplicial singular chains or normalized cubical
+chains, and let {forward_lean}`X : ℤ → Set Y` be an increasing family of subsets of a topological
+space $`Y`. The chains $`F(X(q))` form an increasing filtration of $`F(Y)`
+({forward}`TauCeti.chainFiltration`), and this file studies the spectral sequence of that filtered
+complex ({forward}`TauCeti.chainFiltrationSpectralSequence`). It is the spectral sequence of a
+filtered complex from {module -checked}`TauCeti.Algebra.Homology.SpectralSequence.Filtered`, which
+uses cochain complexes indexed by $`\mathbb{Z}`, so chains in degree $`n` are placed in degree $`-n`
+along {name}`ComplexShape.embeddingDownNat`.
 
-* **Stages.** The identification of the stages with the chains of the `X q`
-  (`TauCeti.chainFiltrationIso`) and the extreme stages (`TauCeti.chainFiltration_eq_bot_of_isZero`,
-  `TauCeti.chainFiltration_eq_bot`, `TauCeti.chainFiltration_eq_top`).
-* **Graded pieces.** The quotient `F_b / F_a` of two stages of the filtration is the cokernel of
-  the map `F (X a) ⟶ F (X b)` (`TauCeti.chainFiltrationCokernelIso`), so its cohomology
-  vanishes where the homology of that cokernel does
-  (`TauCeti.isZero_homology_cokernel_chainFiltration`).
-* **First page.** The object at `(p, q)` on the first page (numbered `2` in the indexing of
-  `CochainComplex.spectralSequence`) is the homology in degree `n` of that cokernel for the pair
-  `(X (q + 1), X q)`, with `p + q = -n` (`TauCeti.chainFiltrationSpectralSequenceFirstPageXIso`).
-* **Convergence.** The abutment in degree `-n` is `Hₙ(F Y)`
-  (`TauCeti.chainFiltrationAbutmentIso`), and the `q`th piece of its filtration is the image of
-  `Hₙ(F (X q)) ⟶ Hₙ(F Y)`
-  (`TauCeti.chainFiltrationToAbutmentFiltration_comp_chainFiltrationAbutmentIso_hom`,
-  `TauCeti.range_abutmentFiltrationι_comp_chainFiltrationAbutmentIso_hom`). When
-  `X (q + 1) = Y`, the projection of `Hₙ(F Y)` onto the limit object `E∞` at `q`
-  (`TauCeti.chainFiltrationToTopColumnEInfty`) vanishes exactly on the image of `Hₙ(F (X q))`
-  (`TauCeti.chainFiltrationToTopColumnEInfty_eq_zero_iff`). When
-  `X a = ∅`, `F` vanishes on empty spaces and `X b = Y`, the filtration is finite and the
-  spectral sequence converges strongly
-  (`TauCeti.chainFiltrationSpectralSequencePageXIsoGradedOfFinite`).
-* **Maps.** A natural transformation `α : F ⟶ G` together with a map of filtered spaces induces a
-  morphism of filtrations (`TauCeti.chainFiltrationMap`), functorial in both
-  (`TauCeti.chainFiltrationMap_id`, `TauCeti.chainFiltrationMap_comp`), which is a
-  quasi-isomorphism on every stage when `α` is one on every space
-  (`TauCeti.quasiIso_chainFiltrationMap_app`). On the abutment the induced morphism is the map in
-  homology induced by `F.map g ≫ α.app Y'` (`TauCeti.chainFiltrationAbutmentIso_hom_naturality`).
-  For the identity of `Y`, on the first page and on the abutment the induced morphism is the map in
-  homology induced by `α` (`TauCeti.spectralSequenceMap_chainFiltrationMap_two_f_comp` and
-  `TauCeti.spectralObjectMap_chainFiltrationMap_abutment_comp`).
+* *Stages.* The identification of the stages with the chains of the $`X(q)`
+  ({forward}`TauCeti.chainFiltrationIso`) and the extreme stages
+  ({forward}`TauCeti.chainFiltration_eq_bot_of_isZero`, {forward}`TauCeti.chainFiltration_eq_bot`,
+  {forward}`TauCeti.chainFiltration_eq_top`).
+* *Graded pieces.* The quotient $`F_b / F_a` of two stages of the filtration is the cokernel of the
+  map $`F(X(a)) \longrightarrow F(X(b))` ({forward}`TauCeti.chainFiltrationCokernelIso`), so its
+  cohomology vanishes where the homology of that cokernel does
+  ({forward}`TauCeti.isZero_homology_cokernel_chainFiltration`).
+* *First page.* The object at $`(p, q)` on the first page (numbered $`2` in the indexing of
+  {name}`CochainComplex.spectralSequence`) is the homology in degree $`n` of that cokernel for the
+  pair $`(X(q + 1), X(q))`, with $`p + q = -n`
+  ({forward}`TauCeti.chainFiltrationSpectralSequenceFirstPageXIso`).
+* *Convergence.* The abutment in degree $`-n` is $`H_n(F Y)`
+  ({forward}`TauCeti.chainFiltrationAbutmentIso`), and the $`q`th piece of its filtration is the
+  image of $`H_n(F(X(q))) \longrightarrow H_n(F(Y))`
+  ({forward}`TauCeti.chainFiltrationToAbutmentFiltration_comp_chainFiltrationAbutmentIso_hom`,
+  {forward}`TauCeti.range_abutmentFiltrationι_comp_chainFiltrationAbutmentIso_hom`). When
+  $`X(q + 1) = Y`, the projection of $`H_n(F Y)` onto the limit object $`E_\infty` at $`q`
+  ({forward}`TauCeti.chainFiltrationToTopColumnEInfty`) vanishes exactly on the image of
+  $`H_n(F(X(q)))` ({forward}`TauCeti.chainFiltrationToTopColumnEInfty_eq_zero_iff`). When
+  $`X a = \emptyset`, $`F` vanishes on empty spaces and $`X(b) = Y`, the filtration is finite and
+  the spectral sequence converges strongly
+  ({forward}`TauCeti.chainFiltrationSpectralSequencePageXIsoGradedOfFinite`).
+* *Maps.* A natural transformation $`\alpha : F \longrightarrow G` together with a map of filtered
+  spaces induces a morphism of filtrations ({forward}`TauCeti.chainFiltrationMap`), functorial in
+  both ({forward}`TauCeti.chainFiltrationMap_id`, {forward}`TauCeti.chainFiltrationMap_comp`), which
+  is a quasi-isomorphism on every stage when $`\alpha` is one on every space
+  ({forward}`TauCeti.quasiIso_chainFiltrationMap_app`). On the abutment the induced morphism is the
+  map in homology induced by $`\alpha_{Y'} \circ F(g)`
+  ({forward}`TauCeti.chainFiltrationAbutmentIso_hom_naturality`). For the identity of $`Y`, on the
+  first page and on the abutment the induced morphism is the map in homology induced by $`\alpha`
+  ({forward}`TauCeti.spectralSequenceMap_chainFiltrationMap_two_f_comp` and
+  {forward}`TauCeti.spectralObjectMap_chainFiltrationMap_abutment_comp`).
 
-The simplicial singular instance is `TauCeti.filteredSpaceSpectralSequence`, and the normalized
-cubical instance is compared with it in `TauCeti.AlgebraicTopology.Singular.Cubical.FilteredSpace`.
+The simplicial singular instance is
+{name (scope := "TauCeti.AlgebraicTopology.Singular.FilteredSpace.Basic")}`TauCeti.filteredSpaceSpectralSequence`,
+and the normalized cubical instance is compared with it in
+{module -checked}`TauCeti.AlgebraicTopology.Singular.Cubical.FilteredSpace`.
 
 ## References
 
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   Section 2.2, the spectral sequence of a filtered complex, and Chapter 5, its application to the
   filtration of a total space by the preimages of the skeleta of the base.
 -/
@@ -85,16 +94,16 @@ section ChainFunctor
 
 variable (F : TopCat.{w} ⥤ ChainComplex A ℕ) (X : ℤ → Set Y)
 
-/-- The inclusion of the chains `F (X q)` of `X q` into the chains `F Y` of `Y`, for a functor `F`
-from spaces to chain complexes such as singular or cubical chains, with both chain complexes
-reindexed as cochain complexes in nonpositive degrees along `n ↦ -n`. -/
+/-- The inclusion of the chains $`F(X(q))` of {lean}`X q` into the chains $`F(Y)` of {lean}`Y`, for
+a functor {lean}`F` from spaces to chain complexes such as singular or cubical chains, with both
+chain complexes reindexed as cochain complexes in nonpositive degrees along $`n \mapsto -n`. -/
 def chainFiltrationι (q : ℤ) :
     (F.obj (TopPair.ofSubset (X q)).snd).extend ComplexShape.embeddingDownNat ⟶
       (F.obj Y).extend ComplexShape.embeddingDownNat :=
   extendMap (F.map (TopPair.ofSubset (X q)).map) _
 
-/-- The inclusion of the chains of `X q` into those of `Y` is induced by the inclusion of the
-subspace `X q`. -/
+/-- The inclusion of the chains of {lean}`X q` into those of {lean}`Y` is induced by the inclusion
+of the subspace {lean}`X q`. -/
 lemma chainFiltrationι_def (q : ℤ) :
     chainFiltrationι F X q =
       extendMap (F.map (TopPair.ofSubset (X q)).map) ComplexShape.embeddingDownNat :=
@@ -102,30 +111,31 @@ lemma chainFiltrationι_def (q : ℤ) :
 
 variable [∀ P : TopPair.{w}, Mono (F.map P.map)]
 
-/-- When `F` sends subspace inclusions to monomorphisms, the chains of `X q` form a subcomplex of
-those of `Y`, also after reindexing. -/
+/-- When {lean}`F` sends subspace inclusions to monomorphisms, the chains of {lean}`X q` form a
+subcomplex of those of {lean}`Y`, also after reindexing. -/
 instance (q : ℤ) : Mono (chainFiltrationι F X q) := by
   rw [chainFiltrationι_def]
   exact HomologicalComplex.mono_extendMap _ _
 
-/-- The filtration of the chains `F Y` of `Y` by the chains `F (X q)` of the subsets `X q`, with
-the chain complexes reindexed as cochain complexes in nonpositive degrees along `n ↦ -n`. -/
+/-- The filtration of the chains $`F(Y)` of {lean}`Y` by the chains $`F(X(q))` of the subsets
+{lean}`X q`, with the chain complexes reindexed as cochain complexes in nonpositive degrees along
+$`n \mapsto -n`. -/
 def chainFiltration (q : ℤ) : Subobject ((F.obj Y).extend ComplexShape.embeddingDownNat) :=
   Subobject.mk (chainFiltrationι F X q)
 
-/-- The `q`-th stage of the filtration is the subobject given by the inclusion of the chains of
-`X q`. -/
+/-- The {lean}`q`-th stage of the filtration is the subobject given by the inclusion of the chains
+of {lean}`X q`. -/
 lemma chainFiltration_def (q : ℤ) : chainFiltration F X q = Subobject.mk (chainFiltrationι F X q) :=
   (rfl)
 
-/-- The `q`-th stage of the filtration is the reindexed chain complex of `X q`. -/
+/-- The {lean}`q`-th stage of the filtration is the reindexed chain complex of {lean}`X q`. -/
 def chainFiltrationIso (q : ℤ) :
     (chainFiltration F X q : CochainComplex A ℤ) ≅
       (F.obj (TopPair.ofSubset (X q)).snd).extend ComplexShape.embeddingDownNat :=
   Subobject.underlyingIso (chainFiltrationι F X q)
 
-/-- The identification of the `q`-th stage of the filtration with the chains of `X q` is
-compatible with the inclusions into the chains of `Y`. -/
+/-- The identification of the {lean}`q`-th stage of the filtration with the chains of {lean}`X q` is
+compatible with the inclusions into the chains of {lean}`Y`. -/
 @[reassoc (attr := simp)]
 lemma chainFiltrationIso_hom_comp_chainFiltrationι (q : ℤ) :
     (chainFiltrationIso F X q).hom ≫ chainFiltrationι F X q = (chainFiltration F X q).arrow :=
@@ -134,8 +144,8 @@ lemma chainFiltrationIso_hom_comp_chainFiltrationι (q : ℤ) :
 variable {X}
 
 omit [∀ P : TopPair.{w}, Mono (F.map P.map)] in
-/-- For `X a ⊆ X b`, the inclusion of the chains of `X a` into those of `Y` factors through the
-inclusion of the pair `(X b, X a)`. -/
+/-- For {lean}`X a ⊆ X b`, the inclusion of the chains of {lean}`X a` into those of {lean}`Y`
+factors through the inclusion of the pair {lean}`(X b, X a)`. -/
 @[simp, reassoc]
 lemma extendMap_comp_chainFiltrationι {a b : ℤ} (hab : X a ⊆ X b) :
     extendMap (F.map (TopPair.ofInclusion hab).map) ComplexShape.embeddingDownNat ≫
@@ -150,7 +160,7 @@ lemma chainFiltration_mono {a b : ℤ} (hab : X a ⊆ X b) :
   Subobject.mk_le_mk_of_comm _ (extendMap_comp_chainFiltrationι F hab)
 
 /-- Under the identifications of the stages of the filtration with chain complexes, the inclusion
-`F_a ⟶ F_b` is induced by the inclusion `X a ⊆ X b`. -/
+$`F_a \longrightarrow F_b` is induced by the inclusion {lean}`X a ⊆ X b`. -/
 @[reassoc]
 lemma ofLE_comp_chainFiltrationIso_hom {a b : ℤ} (hab : X a ⊆ X b) :
     Subobject.ofLE _ _ (chainFiltration_mono F hab) ≫ (chainFiltrationIso F X b).hom =
@@ -170,7 +180,7 @@ lemma chainFiltration_eq_bot_of_isZero {a : ℤ}
   Subobject.mk_eq_bot_iff_zero.2 <|
     ((ComplexShape.embeddingDownNat.extendFunctor A).map_isZero ha).eq_of_src _ _
 
-/-- The stage of the filtration at an empty subset is zero, when `F` has zero chains on empty
+/-- The stage of the filtration at an empty subset is zero, when {lean}`F` has zero chains on empty
 spaces. -/
 lemma chainFiltration_eq_bot (hF : ∀ Z : TopCat.{w}, IsEmpty Z → IsZero (F.obj Z)) {a : ℤ}
     (ha : X a = ∅) : chainFiltration F X a = ⊥ :=
@@ -185,8 +195,9 @@ lemma chainFiltration_eq_top {b : ℤ} (hb : X b = Set.univ) : chainFiltration F
     exact Functor.map_isIso (ComplexShape.embeddingDownNat.extendFunctor A) _
   exact Subobject.mk_eq_top_of_isIso _
 
-/-- **The abutment of the spectral sequence of a filtered space** in degree `-n` is the homology
-`Hₙ(F Y)` of the chains of `Y`; for singular chains, this is the singular homology of `Y`. -/
+/-- *The abutment of the spectral sequence of a filtered space* in degree $`-n` is the homology
+$`H_n(F Y)` of the chains of {lean}`Y`; for singular chains, this is the singular homology of
+{lean}`Y`. -/
 def chainFiltrationAbutmentIso (hX : Monotone X) (n : ℕ) :
     (CochainComplex.spectralObject
         (CochainComplex.filtrationFunctor _ (monotone_chainFiltration F hX))).abutment (-n) ≅
@@ -194,9 +205,9 @@ def chainFiltrationAbutmentIso (hX : Monotone X) (n : ℕ) :
   CochainComplex.filtrationAbutmentIso _ _ _ ≪≫
     extendHomologyIso _ ComplexShape.embeddingDownNat rfl
 
-/-- The quotient `F_b / F_a` of two stages of the filtration is the cokernel of the map
-`F (X a) ⟶ F (X b)`, reindexed along `n ↦ -n`. The isomorphism is induced by the quotient map
-from `F (X b)` (`TauCeti.π_chainFiltrationCokernelIso_hom`). -/
+/-- The quotient $`F_b / F_a` of two stages of the filtration is the cokernel of the map
+$`F(X(a)) \longrightarrow F(X(b))`, reindexed along $`n \mapsto -n`. The isomorphism is induced by
+the quotient map from $`F(X(b))` ({forward}`TauCeti.π_chainFiltrationCokernelIso_hom`). -/
 def chainFiltrationCokernelIso {a b : ℤ} (hab : X a ⊆ X b) :
     cokernel (Subobject.ofLE _ _ (chainFiltration_mono F hab)) ≅
       (cokernel (F.map (TopPair.ofInclusion hab).map)).extend ComplexShape.embeddingDownNat :=
@@ -208,8 +219,8 @@ def chainFiltrationCokernelIso {a b : ℤ} (hab : X a ⊆ X b) :
       ((cokernelSequence_shortExact (F.map (TopPair.ofInclusion hab).map)).extend
         ComplexShape.embeddingDownNat).gIsCokernel
 
-/-- The identification of `F_b / F_a` with the cokernel of `F (X a) ⟶ F (X b)` is induced by the
-quotient map from `F (X b)`. -/
+/-- The identification of $`F_b / F_a` with the cokernel of $`F(X(a)) \longrightarrow F(X(b))` is
+induced by the quotient map from $`F(X(b))`. -/
 @[reassoc (attr := simp)]
 lemma π_chainFiltrationCokernelIso_hom {a b : ℤ} (hab : X a ⊆ X b) :
     cokernel.π _ ≫ (chainFiltrationCokernelIso F hab).hom =
@@ -221,9 +232,9 @@ lemma π_chainFiltrationCokernelIso_hom {a b : ℤ} (hab : X a ⊆ X b) :
   (cokernel.π_desc_assoc _ _ _ _).trans <| (Category.assoc _ _ _).trans <|
     congrArg (_ ≫ ·) (IsColimit.comp_coconePointUniqueUpToIso_hom _ _ WalkingParallelPair.one)
 
-/-- The quotient `F_b / F_a` of two stages of the filtration has vanishing cohomology in degree
-`m` when the homology in degree `n` of the cokernel of `F (X a) ⟶ F (X b)` vanishes for `m = -n`.
-In positive degrees `m` there is nothing to check. -/
+/-- The quotient $`F_b / F_a` of two stages of the filtration has vanishing cohomology in degree
+{lean}`m` when the homology in degree $`n` of the cokernel of $`F(X(a)) \longrightarrow F(X(b))`
+vanishes for $`m = -n`. In positive degrees {lean}`m` there is nothing to check. -/
 lemma isZero_homology_cokernel_chainFiltration {a b : ℤ} (hab : X a ⊆ X b) (m : ℤ)
     (h : ∀ n : ℕ, m = -n → IsZero ((cokernel (F.map (TopPair.ofInclusion hab).map)).homology n)) :
     IsZero ((cokernel (Subobject.ofLE _ _ (chainFiltration_mono F hab))).homology m) := by
@@ -236,9 +247,9 @@ lemma isZero_homology_cokernel_chainFiltration {a b : ℤ} (hab : X a ⊆ X b) (
 
 variable (hX : Monotone X)
 
-/-- The quotient of two stages of the filtration, as the cokernel of a transition map of the
-functor `CochainComplex.filtrationFunctor` of the filtration, is the reindexed cokernel of the map
-of chains induced by the corresponding pair. -/
+/-- The quotient of two stages of the filtration, as the cokernel of a transition map of the functor
+{name}`CochainComplex.filtrationFunctor` of the filtration, is the reindexed cokernel of the map of
+chains induced by the corresponding pair. -/
 def chainFiltrationCokernelFiltrationFunctorMapIso {a b : ℤ} (f : (a : EInt) ⟶ b) :
     cokernel ((CochainComplex.filtrationFunctor _ (monotone_chainFiltration F hX)).map f) ≅
       (cokernel (F.map (TopPair.ofInclusion
@@ -268,18 +279,19 @@ lemma π_chainFiltrationCokernelFiltrationFunctorMapIso_hom {a b : ℤ} (f : (a 
     (Category.assoc _ _ _).trans <|
       congrArg (_ ≫ _ ≫ ·) (π_chainFiltrationCokernelIso_hom F _)
 
-/-- **The spectral sequence of a filtered space for a chain functor `F`.** For an increasing
-family `X : ℤ → Set Y` of subsets of a space `Y`, this is the spectral sequence of the filtration
-of the chains `F Y` by the chains `F (X q)`, in the cohomological indexing of
-`CochainComplex.spectralSequence`: chains in degree `n` sit in degree `-n`. -/
+/-- *The spectral sequence of a filtered space for a chain functor {lean}`F`.* For an increasing
+family {lean}`X : ℤ → Set Y` of subsets of a space {lean}`Y`, this is the spectral sequence of the
+filtration of the chains $`F(Y)` by the chains $`F(X(q))`, in the cohomological indexing of
+{name}`CochainComplex.spectralSequence`: chains in degree $`n` sit in degree $`-n`. -/
 abbrev chainFiltrationSpectralSequence :=
   CochainComplex.spectralSequence
     (CochainComplex.filtrationFunctor _ (monotone_chainFiltration F hX))
 
-/-- **The first page of the spectral sequence of a filtered space.** The object at `(p, q)` on the
-first page (numbered `2`, as in `CochainComplex.spectralSequence`) is the homology in degree `n` of
-the cokernel of `F (X q) ⟶ F (X (q + 1))`, where `p + q = -n`. The indices `q`, `q + 1` and
-`p + q` are given as `a`, `b` and `m` together with equations, for flexibility. -/
+/-- *The first page of the spectral sequence of a filtered space.* The object at $`(p, q)` on the
+first page (numbered $`2`, as in {name}`CochainComplex.spectralSequence`) is the homology in degree
+{lean}`n` of the cokernel of $`F(X(q)) \longrightarrow F(X(q + 1))`, where $`p + q = -n`. The
+indices $`q`, $`q + 1` and $`p + q` are given as {lean}`a`, {lean}`b` and {lean}`m` together with
+equations, for flexibility. -/
 def chainFiltrationSpectralSequenceFirstPageXIso (pq : ℤ × ℤ) (a b : ℤ) (ha : a = pq.2)
     (hb : b = pq.2 + 1) (m : ℤ) (hm : m = pq.1 + pq.2) (n : ℕ) (hn : m = -n) :
     ((chainFiltrationSpectralSequence F hX).page 2).X pq ≅
@@ -289,8 +301,8 @@ def chainFiltrationSpectralSequenceFirstPageXIso (pq : ℤ × ℤ) (a b : ℤ) (
     extendHomologyIso _ ComplexShape.embeddingDownNat hn.symm
 
 /-- The identification of the first page is the identification
-`CochainComplex.spectralSequenceFirstPageXIsoCokernel` of the first page with the homology of a
-graded piece, followed by the identification of that graded piece with the cokernel of the map of
+{name}`CochainComplex.spectralSequenceFirstPageXIsoCokernel` of the first page with the homology of
+a graded piece, followed by the identification of that graded piece with the cokernel of the map of
 chains of the pair. -/
 lemma chainFiltrationSpectralSequenceFirstPageXIso_eq (pq : ℤ × ℤ) (a b : ℤ) (ha : a = pq.2)
     (hb : b = pq.2 + 1) (m : ℤ) (hm : m = pq.1 + pq.2) (n : ℕ) (hn : m = -n) :
@@ -301,7 +313,7 @@ lemma chainFiltrationSpectralSequenceFirstPageXIso_eq (pq : ℤ × ℤ) (a b : �
   (rfl)
 
 /-- The first page of the spectral sequence of a filtered space vanishes in positive total
-degree `p + q`, since chains are concentrated in nonpositive cohomological degrees. -/
+degree $`p + q`, since chains are concentrated in nonpositive cohomological degrees. -/
 lemma isZero_chainFiltrationSpectralSequence_page_two_X (pq : ℤ × ℤ) (h : 0 < pq.1 + pq.2) :
     IsZero (((chainFiltrationSpectralSequence F hX).page 2).X pq) :=
   IsZero.of_iso ((extend_exactAt _ ComplexShape.embeddingDownNat _ fun n hn ↦ by
@@ -311,8 +323,8 @@ lemma isZero_chainFiltrationSpectralSequence_page_two_X (pq : ℤ × ℤ) (h : 0
       (homologyFunctor A _ _).mapIso (chainFiltrationCokernelFiltrationFunctorMapIso F hX _))
 
 /-- The identification of the abutment is the identification
-`CochainComplex.filtrationAbutmentIso` of the abutment with the cohomology of the filtered
-complex, followed by the identification of the cohomology of the reindexed complex `F Y` with its
+{name}`CochainComplex.filtrationAbutmentIso` of the abutment with the cohomology of the filtered
+complex, followed by the identification of the cohomology of the reindexed complex $`F(Y)` with its
 homology. -/
 lemma chainFiltrationAbutmentIso_eq (n : ℕ) :
     chainFiltrationAbutmentIso F hX n =
@@ -320,11 +332,12 @@ lemma chainFiltrationAbutmentIso_eq (n : ℕ) :
         extendHomologyIso _ ComplexShape.embeddingDownNat rfl :=
   (rfl)
 
-/-- The epimorphism from the homology `Hₙ(F (X q))` of the chains of `X q` onto the `q`th piece of
-the filtration of the abutment in degree `-n`. Through `TauCeti.chainFiltrationAbutmentIso` it is
-the map `Hₙ(F (X q)) ⟶ Hₙ(F Y)` induced by the inclusion of `X q`
-(`TauCeti.chainFiltrationToAbutmentFiltration_comp_chainFiltrationAbutmentIso_hom`),
-so that piece is the image of this map. -/
+/-- The epimorphism from the homology $`H_n(F(X(q)))` of the chains of {lean}`X q` onto the
+{lean}`q`th piece of the filtration of the abutment in degree $`-n`. Through
+{name}`TauCeti.chainFiltrationAbutmentIso` it is the map $`H_n(F(X(q))) \longrightarrow H_n(F(Y))`
+induced by the inclusion of {lean}`X q`
+({forward}`TauCeti.chainFiltrationToAbutmentFiltration_comp_chainFiltrationAbutmentIso_hom`), so
+that piece is the image of this map. -/
 def chainFiltrationToAbutmentFiltration (q : ℤ) (n : ℕ) :
     (F.obj (TopPair.ofSubset (X q)).snd).homology n ⟶
       (CochainComplex.spectralObject (CochainComplex.filtrationFunctor _
@@ -337,11 +350,11 @@ instance (q : ℤ) (n : ℕ) : Epi (chainFiltrationToAbutmentFiltration F hX q n
   rw [chainFiltrationToAbutmentFiltration]
   infer_instance
 
-/-- **The filtration of the abutment of a filtered space is the image filtration.** Under the
-identification `TauCeti.chainFiltrationAbutmentIso` of the abutment in degree `-n` with `Hₙ(F Y)`,
-the embedding of the `q`th piece of its filtration, precomposed with the epimorphism
-`TauCeti.chainFiltrationToAbutmentFiltration`, is the map `Hₙ(F (X q)) ⟶ Hₙ(F Y)` induced by the
-inclusion of `X q`. -/
+/-- *The filtration of the abutment of a filtered space is the image filtration.* Under the
+identification {name}`TauCeti.chainFiltrationAbutmentIso` of the abutment in degree $`-n` with
+$`H_n(F Y)`, the embedding of the {lean}`q`th piece of its filtration, precomposed with the
+epimorphism {name}`TauCeti.chainFiltrationToAbutmentFiltration`, is the map
+$`H_n(F(X(q))) \longrightarrow H_n(F(Y))` induced by the inclusion of {lean}`X q`. -/
 @[reassoc (attr := simp)]
 theorem chainFiltrationToAbutmentFiltration_comp_chainFiltrationAbutmentIso_hom
     (q : ℤ) (n : ℕ) :
@@ -371,11 +384,12 @@ section TopColumn
 variable {q : ℤ} (hq : X (q + 1) = Set.univ)
 
 include hq in
-/-- **The projection onto the top column of the spectral sequence of a filtered space.** If
-`X (q + 1)` is all of `Y`, then `Hₙ(F Y)` is the piece `F_{q+1}` of the filtration of the abutment
-in degree `-n`, and this is its projection onto the graded piece `F_{q+1} / F_q`, the limit object
-`E∞` at `q` in degree `-n`. It is `CochainComplex.filtrationToTopColumnEInfty` for the filtration
-of chains, after identifying `Hₙ(F Y)` with the cohomology of the reindexed complex. -/
+/-- *The projection onto the top column of the spectral sequence of a filtered space.* If
+{lean}`X (q + 1)` is all of {lean}`Y`, then $`H_n(F Y)` is the piece $`F_{q+1}` of the filtration of
+the abutment in degree $`-n`, and this is its projection onto the graded piece $`F_{q+1} / F_q`, the
+limit object $`E_\infty` at {lean}`q` in degree $`-n`. It is
+{name}`CochainComplex.filtrationToTopColumnEInfty` for the filtration of chains, after identifying
+$`H_n(F Y)` with the cohomology of the reindexed complex. -/
 def chainFiltrationToTopColumnEInfty (n : ℕ) :
     (F.obj Y).homology n ⟶ (CochainComplex.spectralObject (CochainComplex.filtrationFunctor _
       (monotone_chainFiltration F hX))).EInfty q (-n) :=
@@ -383,9 +397,9 @@ def chainFiltrationToTopColumnEInfty (n : ℕ) :
     CochainComplex.filtrationToTopColumnEInfty _ _ (chainFiltration_eq_top F hq) (-n)
 
 open CochainComplex in
-/-- **The defining property of the projection onto the top column.** On the piece `F_{q+1}` of the
-filtration of the abutment, identified with `Hₙ(F Y)`, the projection is the quotient map onto the
-cokernel of `F_q ⟶ F_{q+1}`, identified with `E∞`. -/
+/-- *The defining property of the projection onto the top column.* On the piece $`F_{q+1}` of the
+filtration of the abutment, identified with $`H_n(F Y)`, the projection is the quotient map onto the
+cokernel of $`F_q \longrightarrow F_{q+1}`, identified with $`E_\infty`. -/
 @[reassoc]
 lemma abutmentFiltrationι_comp_chainFiltrationAbutmentIso_hom_comp_chainFiltrationToTopColumnEInfty
     (n : ℕ) :
@@ -408,11 +422,11 @@ instance (n : ℕ) : Epi (chainFiltrationToTopColumnEInfty F hX hq n) := by
 
 end TopColumn
 
-/-- **Strong convergence of the spectral sequence of a finite filtration of a space.** If `F`
-vanishes on empty spaces, `X a = ∅` and `X b` is all of `Y`, then on every page `r ≥ 2` with
-`q - r + 2 ≤ a` and `b ≤ q + r - 1`, the object at `(p, q)` is the graded piece `F_{q+1} H / F_q H`
-of the filtration of the abutment in degree `p + q`, which is `H_{-(p+q)}(F Y)` by
-`TauCeti.chainFiltrationAbutmentIso`. -/
+/-- *Strong convergence of the spectral sequence of a finite filtration of a space.* If {lean}`F`
+vanishes on empty spaces, {lean}`X a = ∅` and {lean}`X b` is all of {lean}`Y`, then on every page
+$`r \ge 2` with $`q - r + 2 \le a` and $`b \le q + r - 1`, the object at $`(p, q)` is the graded
+piece $`F_{q+1} H / F_q H` of the filtration of the abutment in degree $`p + q`, which is
+$`H_{-(p+q)}(F Y)` by {name}`TauCeti.chainFiltrationAbutmentIso`. -/
 def chainFiltrationSpectralSequencePageXIsoGradedOfFinite
     (hF : ∀ Z : TopCat.{w}, IsEmpty Z → IsZero (F.obj Z)) {a b : ℤ} (ha : X a = ∅)
     (hb : X b = Set.univ) (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ) (hra : pq.2 - r + 2 ≤ a)
@@ -430,10 +444,10 @@ section ImageFiltration
 variable {k : Type u} [Ring k] (F : TopCat.{w} ⥤ ChainComplex (ModuleCat.{v} k) ℕ)
   [∀ P : TopPair.{w}, Mono (F.map P.map)] {X : ℤ → Set Y} (hX : Monotone X)
 
-/-- **The filtration of the abutment of a filtered space is the image filtration.** Under the
-identification `TauCeti.chainFiltrationAbutmentIso` of the abutment in degree `-n` with `Hₙ(F Y)`,
-the `q`th piece of its filtration is the image of the map `Hₙ(F (X q)) ⟶ Hₙ(F Y)` induced by the
-inclusion of `X q`. -/
+/-- *The filtration of the abutment of a filtered space is the image filtration.* Under the
+identification {name}`TauCeti.chainFiltrationAbutmentIso` of the abutment in degree $`-n` with
+$`H_n(F Y)`, the {lean}`q`th piece of its filtration is the image of the map
+$`H_n(F(X(q))) \longrightarrow H_n(F(Y))` induced by the inclusion of {lean}`X q`. -/
 theorem range_abutmentFiltrationι_comp_chainFiltrationAbutmentIso_hom (q : ℤ) (n : ℕ) :
     LinearMap.range ((CochainComplex.spectralObject (CochainComplex.filtrationFunctor _
         (monotone_chainFiltration F hX))).abutmentFiltrationι q (-n) ≫
@@ -448,8 +462,8 @@ theorem range_abutmentFiltrationι_comp_chainFiltrationAbutmentIso_hom (q : ℤ)
   -- `TopPair.ofSubset`, which `exact` performs.
   exact h
 
-/-- The projection onto the top column vanishes on a class `α ∈ Hₙ(F Y)` exactly when `α` comes
-from the homology of the chains of `X q`. -/
+/-- The projection onto the top column vanishes on a class $`\alpha \in H_n(F Y)` exactly when
+{lean}`α` comes from the homology of the chains of {lean}`X q`. -/
 theorem chainFiltrationToTopColumnEInfty_eq_zero_iff {q : ℤ} (hq : X (q + 1) = Set.univ) {n : ℕ}
     (α : (F.obj Y).homology n) :
     (chainFiltrationToTopColumnEInfty F hX hq n).hom α = 0 ↔
@@ -484,8 +498,9 @@ variable {F G H : TopCat.{w} ⥤ ChainComplex A ℕ} (α : F ⟶ G) {Y' Y'' : To
   {X : ℤ → Set Y} {X' : ℤ → Set Y'} {X'' : ℤ → Set Y''} (hX : Monotone X) (hX' : Monotone X')
   (hX'' : Monotone X'') (g : Y ⟶ Y') (hg : ∀ q, Set.MapsTo g (X q) (X' q))
 
-/-- A natural transformation `α : F ⟶ G` and a map `g` carrying `X q` into `X' q` carry the chains
-`F (X q)` of `X q` into the chains `G (X' q)` of `X' q`. -/
+/-- A natural transformation $`\alpha : F \longrightarrow G` and a map {lean}`g` carrying
+{lean}`X q` into {lean}`X' q` carry the chains $`F(X(q))` of {lean}`X q` into the chains $`G(X'(q))`
+of {lean}`X' q`. -/
 @[reassoc]
 lemma chainFiltrationι_comp_extendMap (q : ℤ) :
     chainFiltrationι F X q ≫ extendMap (F.map g ≫ α.app Y') ComplexShape.embeddingDownNat =
@@ -508,8 +523,9 @@ lemma chainFiltrationι_comp_extendMap (q : ℤ) :
 variable [∀ P : TopPair.{w}, Mono (F.map P.map)] [∀ P : TopPair.{w}, Mono (G.map P.map)]
 
 include hg in
-/-- A natural transformation `α : F ⟶ G` and a map `g` carrying each `X q` into `X' q` carry each
-stage of the filtration of `F Y` into the same stage of the filtration of `G Y'`. -/
+/-- A natural transformation $`\alpha : F \longrightarrow G` and a map {lean}`g` carrying each
+{lean}`X q` into {lean}`X' q` carry each stage of the filtration of $`F(Y)` into the same stage of
+the filtration of $`G(Y')`. -/
 lemma factors_chainFiltration (q : ℤ) :
     (chainFiltration G X' q).Factors
       ((chainFiltration F X q).arrow ≫
@@ -523,26 +539,27 @@ lemma factors_chainFiltration (q : ℤ) :
         (chainFiltrationIso_hom_comp_chainFiltrationι_assoc _ X q _)⟩
 
 include g hg in
-/-- **The morphism of filtrations of chains induced by a map of filtered spaces.** A natural
-transformation `α : F ⟶ G` of functors from spaces to chain complexes and a continuous map
-`g : Y ⟶ Y'` carrying each `X q` into `X' q` induce a morphism from the filtration of `F Y` by the
-`F (X q)` to the filtration of `G Y'` by the `G (X' q)`. For `α` the identity this is the
-functoriality of the filtration in maps of filtered spaces, and for `g` the identity it compares
-two kinds of chains, such as simplicial and cubical chains, on one filtered space. -/
+/-- *The morphism of filtrations of chains induced by a map of filtered spaces.* A natural
+transformation $`\alpha : F \longrightarrow G` of functors from spaces to chain complexes and a
+continuous map $`g : Y \longrightarrow Y'` carrying each $`X(q)` into $`X'(q)` induce a morphism
+from the filtration of $`F(Y)` by the $`F(X(q))` to the filtration of $`G(Y')` by the $`G(X'(q))`.
+For {lean}`α` the identity this is the functoriality of the filtration in maps of filtered spaces,
+and for {lean}`g` the identity it compares two kinds of chains, such as simplicial and cubical
+chains, on one filtered space. -/
 def chainFiltrationMap :
     CochainComplex.filtrationFunctor _ (monotone_chainFiltration F hX) ⟶
       CochainComplex.filtrationFunctor _ (monotone_chainFiltration G hX') :=
   CochainComplex.filtrationFunctorMap _ _ _ (factors_chainFiltration α g hg)
 
-/-- `TauCeti.chainFiltrationMap` is the morphism of filtration functors given by the chain map
-`F Y ⟶ G Y'` induced by `g` and `α`. -/
+/-- {name}`TauCeti.chainFiltrationMap` is the morphism of filtration functors given by the chain map
+$`F Y \longrightarrow G Y'` induced by {lean}`g` and {lean}`α`. -/
 lemma chainFiltrationMap_def :
     chainFiltrationMap α hX hX' g hg =
       CochainComplex.filtrationFunctorMap _ _ _ (factors_chainFiltration α g hg) :=
   (rfl)
 
-/-- The components of `TauCeti.chainFiltrationMap` are the restrictions of the chain map
-`F Y ⟶ G Y'` induced by `g` and `α`. -/
+/-- The components of {name}`TauCeti.chainFiltrationMap` are the restrictions of the chain map
+$`F Y \longrightarrow G Y'` induced by {lean}`g` and {lean}`α`. -/
 @[reassoc (attr := simp)]
 lemma chainFiltrationMap_app_comp (a : EInt) :
     (chainFiltrationMap α hX hX' g hg).app a ≫
@@ -551,8 +568,9 @@ lemma chainFiltrationMap_app_comp (a : EInt) :
         extendMap (F.map g ≫ α.app Y') ComplexShape.embeddingDownNat :=
   (CochainComplex.filtrationFunctorMap_app_comp _ _ a).trans (Category.assoc _ _ _).symm
 
-/-- On the stage `F_q`, identified with the chains of `X q`, the morphism of filtrations induced
-by `g` and `α` is the chain map induced by the restriction of `g` to `X q` and by `α`. -/
+/-- On the stage $`F_q`, identified with the chains of {lean}`X q`, the morphism of filtrations
+induced by {lean}`g` and {lean}`α` is the chain map induced by the restriction of {lean}`g` to
+{lean}`X q` and by {lean}`α`. -/
 @[reassoc]
 lemma chainFiltrationMap_app_comp_filtrationFunctorObjIsoOfEqMk_hom (q : ℤ) :
     (chainFiltrationMap α hX hX' g hg).app q ≫
@@ -567,9 +585,9 @@ lemma chainFiltrationMap_app_comp_filtrationFunctorObjIsoOfEqMk_hom (q : ℤ) :
     ← chainFiltrationι_comp_extendMap, CochainComplex.filtrationFunctorObjIsoOfEqMk_hom_comp_assoc]
   exact (chainFiltrationMap_app_comp α hX hX' g hg q).trans (Category.assoc _ _ _)
 
-/-- If `α` is a quasi-isomorphism on every subset `X q`, for instance on every space, then on every
-stage of the filtrations of a filtered space the morphism of filtrations induced by `α` is a
-quasi-isomorphism. -/
+/-- If {lean}`α` is a quasi-isomorphism on every subset {lean}`X q`, for instance on every space,
+then on every stage of the filtrations of a filtered space the morphism of filtrations induced by
+{lean}`α` is a quasi-isomorphism. -/
 instance quasiIso_chainFiltrationMap_app [∀ q, QuasiIso (α.app (TopPair.ofSubset (X q)).snd)]
     (q : ℤ) :
     QuasiIso ((chainFiltrationMap α hX hX (𝟙 Y) fun _ _ hx ↦ hx).app q) := by
@@ -605,7 +623,8 @@ lemma chainFiltrationMap_comp [∀ P : TopPair.{w}, Mono (H.map P.map)] (β : G 
     CochainComplex.filtrationFunctorMap_comp _ _ (factors_chainFiltration α g hg)
       (factors_chainFiltration β g' hg')]
 
-/-- The maps on chain filtrations induced by `g` commute with the comparison induced by `α`. -/
+/-- The maps on chain filtrations induced by {lean}`g` commute with the comparison induced by
+{lean}`α`. -/
 @[reassoc]
 lemma chainFiltrationMap_naturality :
     chainFiltrationMap (𝟙 F) hX hX' g hg ≫ chainFiltrationMap α hX' hX' (𝟙 Y') (fun _ _ h ↦ h) =
@@ -615,7 +634,7 @@ lemma chainFiltrationMap_naturality :
   simp only [Category.id_comp, Category.comp_id] at h₁ h₂
   exact h₁.symm.trans h₂
 
-/-- On spectral sequences the comparison induced by `α` is natural in filtered spaces. -/
+/-- On spectral sequences the comparison induced by {lean}`α` is natural in filtered spaces. -/
 @[reassoc]
 lemma spectralSequenceMap_chainFiltrationMap_naturality :
     spectralSequenceMap coreE₂Cohomological
@@ -629,11 +648,11 @@ lemma spectralSequenceMap_chainFiltrationMap_naturality :
   simp only [← spectralSequenceMap_comp, ← CochainComplex.spectralObjectMap_comp,
     chainFiltrationMap_naturality]
 
-/-- **The morphism of spectral objects of filtered spaces on the abutment.** Under the
-identifications `TauCeti.chainFiltrationAbutmentIso` of the abutments in degree `-n` with the
-homology `Hₙ(F Y)` and `Hₙ(G Y')`, the morphism of spectral objects induced by `α` and `g` is the
-map `Hₙ(F Y) ⟶ Hₙ(G Y')` induced by `F.map g ≫ α.app Y'`; for singular chains and `α` the
-identity, this is the map `Hₙ(g)` in singular homology. -/
+/-- *The morphism of spectral objects of filtered spaces on the abutment.* Under the identifications
+{name}`TauCeti.chainFiltrationAbutmentIso` of the abutments in degree $`-n` with the homology
+$`H_n(F Y)` and $`H_n(G Y')`, the morphism of spectral objects induced by {lean}`α` and {lean}`g` is
+the map $`H_n(F Y) \longrightarrow H_n(G Y')` induced by {lean}`F.map g ≫ α.app Y'`; for singular
+chains and {lean}`α` the identity, this is the map $`H_n(g)` in singular homology. -/
 @[reassoc]
 theorem chainFiltrationAbutmentIso_hom_naturality (n : ℕ) :
     ((CochainComplex.spectralObjectMap (chainFiltrationMap α hX hX' g hg)).hom (-n)).app
@@ -655,8 +674,8 @@ section Comparison
 variable {F G : TopCat.{w} ⥤ ChainComplex A ℕ} (α : F ⟶ G) {X : ℤ → Set Y}
 
 variable (X) in
-/-- A natural transformation of chain functors carries the inclusion of `F (X n)` into `F Y` to
-the inclusion of `G (X n)` into `G Y`. -/
+/-- A natural transformation of chain functors carries the inclusion of $`F(X(n))` into $`F(Y)` to
+the inclusion of $`G(X(n))` into $`G(Y)`. -/
 private lemma chainFiltrationι_comp_extendMap_app (n : ℤ) :
     chainFiltrationι F X n ≫ extendMap (α.app Y) ComplexShape.embeddingDownNat =
       extendMap (α.app _) ComplexShape.embeddingDownNat ≫ chainFiltrationι G X n :=
@@ -666,8 +685,9 @@ private lemma chainFiltrationι_comp_extendMap_app (n : ℤ) :
 variable [∀ P : TopPair.{w}, Mono (F.map P.map)] [∀ P : TopPair.{w}, Mono (G.map P.map)]
   (hX : Monotone X)
 
-/-- On the `n`-th stage, the morphism of filtrations induced by `α` on a single filtered space is
-`α` on `X n`, under the identifications of the stages with the chains of `X n`. -/
+/-- On the {lean}`n`-th stage, the morphism of filtrations induced by {lean}`α` on a single filtered
+space is {lean}`α` on {lean}`X n`, under the identifications of the stages with the chains of
+{lean}`X n`. -/
 @[reassoc]
 lemma chainFiltrationMap_app_comp_filtrationFunctorObjIso_hom (n : ℤ) :
     (chainFiltrationMap α hX hX (𝟙 Y) fun _ _ hx ↦ hx).app n ≫
@@ -687,8 +707,8 @@ lemma chainFiltrationMap_app_comp_filtrationFunctorObjIso_hom (n : ℤ) :
   rw [CategoryTheory.Functor.map_id, Category.id_comp] at h
   exact h.trans (Category.assoc _ _ _)
 
-/-- On the graded pieces of the filtrations, the morphism of filtrations induced by `α` on a single
-filtered space is the map of cokernels induced by `α`. -/
+/-- On the graded pieces of the filtrations, the morphism of filtrations induced by {lean}`α` on a
+single filtered space is the map of cokernels induced by {lean}`α`. -/
 @[reassoc]
 lemma cokernel_map_chainFiltrationMap_comp {a b : ℤ} (f : (a : EInt) ⟶ b) :
     cokernel.map _ _ _ _ ((chainFiltrationMap α hX hX (𝟙 Y) fun _ _ hx ↦ hx).naturality f).symm ≫
@@ -708,10 +728,10 @@ lemma cokernel_map_chainFiltrationMap_comp {a b : ℤ} (f : (a : EInt) ⟶ b) :
           (extendMap_comp _ _ _))))).trans
         (π_chainFiltrationCokernelFiltrationFunctorMapIso_hom_assoc F hX f _).symm
 
-/-- **The comparison of the spectral sequences of a filtered space on the first page.** Under the
-identifications of the objects of the first pages with the homology of the cokernels of the maps
-of chains of pairs, the morphism of spectral sequences induced by `α` is the map in homology of
-the map of cokernels induced by `α`. -/
+/-- *The comparison of the spectral sequences of a filtered space on the first page.* Under the
+identifications of the objects of the first pages with the homology of the cokernels of the maps of
+chains of pairs, the morphism of spectral sequences induced by {lean}`α` is the map in homology of
+the map of cokernels induced by {lean}`α`. -/
 @[reassoc]
 lemma spectralSequenceMap_chainFiltrationMap_two_f_comp (pq : ℤ × ℤ) (a b : ℤ)
     (ha : a = pq.2) (hb : b = pq.2 + 1) (m : ℤ) (hm : m = pq.1 + pq.2) (n : ℕ) (hn : m = -n) :
@@ -732,9 +752,10 @@ lemma spectralSequenceMap_chainFiltrationMap_two_f_comp (pq : ℤ × ℤ) (a b :
       congrArg (_ ≫ ·) (extendHomologyIso_hom_naturality _ _ _)).trans <|
     ((Category.assoc _ _ _).trans (congrArg (_ ≫ ·) (Category.assoc _ _ _))).symm
 
-/-- **The comparison of the abutments of a filtered space.** Under the identifications of the
-abutments in degree `-n` with `Hₙ(F Y)` and `Hₙ(G Y)`, the morphism of spectral objects induced by
-the morphism of filtrations induced by `α` is the map in homology of `α` on `Y`. -/
+/-- *The comparison of the abutments of a filtered space.* Under the identifications of the
+abutments in degree $`-n` with $`H_n(F Y)` and $`H_n(G Y)`, the morphism of spectral objects induced
+by the morphism of filtrations induced by {lean}`α` is the map in homology of {lean}`α` on
+{lean}`Y`. -/
 @[reassoc]
 lemma spectralObjectMap_chainFiltrationMap_abutment_comp (n : ℕ) :
     ((CochainComplex.spectralObjectMap (chainFiltrationMap α hX hX (𝟙 Y) fun _ _ hx ↦ hx)).hom

@@ -8,39 +8,44 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Lipschitz.ManifoldChartCurrent.Riemannian
 import TauCeti.Analysis.Distribution.Flat.Simplex.Boundary
 import TauCeti.Analysis.Distribution.Flat.Simplex.Pushforward
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary of chart-local simplex currents
 
-Let `σ` be a Lipschitz `(n + 1)`-simplex in a manifold whose image lies in one preferred chart,
-with chart representative Lipschitz on the closed simplex. Then the boundary of its native
+Let $`\sigma` be a Lipschitz $`(n + 1)`-simplex in a manifold whose image lies in one preferred
+chart, with chart representative Lipschitz on the closed simplex. Then the boundary of its native
 manifold current is the alternating sum of the currents of its faces in the same chart:
-`∂[σ] = ∑ᵢ (-1)ⁱ [σ ∘ δᵢ]`, which is the generator identity `∂[α] = [∂α]` for chart-contained
-Lipschitz chains. A single cutoff for `σ` also serves for every face
-(`TauCeti.TopCat.boundaryCLM_simplexChartCurrentWith`), and the canonical currents satisfy the
-same identity (`TauCeti.TopCat.boundaryCLM_simplexChartCurrent`). On a Riemannian manifold the
-Lipschitz hypothesis on the chart representative is automatic
-(`TauCeti.TopCat.boundaryCLM_simplexChartCurrent_of_riemannian`).
+$`\partial[\sigma] = \sum_i (-1)^i [\sigma \circ \delta_i]`, which is the generator identity
+$`\partial[\alpha] = [\partial\alpha]` for chart-contained Lipschitz chains. A single cutoff for
+$`\sigma` also serves for every face
+({forward}`TauCeti.TopCat.boundaryCLM_simplexChartCurrentWith`), and the canonical currents satisfy
+the same identity ({forward}`TauCeti.TopCat.boundaryCLM_simplexChartCurrent`). On a Riemannian
+manifold the Lipschitz hypothesis on the chart representative is automatic
+({forward}`TauCeti.TopCat.boundaryCLM_simplexChartCurrent_of_riemannian`).
 
-The proof reads the identity in the chart: the localized pullback of `dη` is the flat exterior
-derivative of the localized pullback of `η` wherever the cutoff is one
-(`TauCeti.TestForm.chartPullbackCLM_extDerivCLM_apply`), in particular near the support of the
+The proof reads the identity in the chart: the localized pullback of $`d\eta` is the flat exterior
+derivative of the localized pullback of $`\eta` wherever the cutoff is one
+({name}`TauCeti.TestForm.chartPullbackCLM_extDerivCLM_apply`), in particular near the support of the
 coordinate simplex current, and the coordinate current satisfies the Euclidean face formula
-`Distribution.lipschitzPushforward_simplexCurrent_comp_extDerivCLM`.
+{name}`Distribution.lipschitzPushforward_simplexCurrent_comp_extDerivCLM`.
 
 ## Main results
 
-* `TauCeti.TopCat.boundaryCLM_simplexChartCurrentWith`: the face formula with a common cutoff.
-* `TauCeti.TopCat.boundaryCLM_simplexChartCurrent`: the face formula for the canonical
+* {forward}`TauCeti.TopCat.boundaryCLM_simplexChartCurrentWith`: the face formula with a common
+  cutoff.
+* {forward}`TauCeti.TopCat.boundaryCLM_simplexChartCurrent`: the face formula for the canonical
   chart-local currents.
-* `TauCeti.TopCat.boundaryCLM_simplexChartCurrent_of_riemannian`: the same on a Riemannian
+* {forward}`TauCeti.TopCat.boundaryCLM_simplexChartCurrent_of_riemannian`: the same on a Riemannian
   manifold, with no Lipschitz hypothesis on the chart representative.
 
 ## References
 
-* C. Riedweg and D. Schäppi, *Singular (Lipschitz) homology and homology of integral currents*,
+* C. Riedweg and D. Schäppi, _Singular (Lipschitz) homology and homology of integral currents_,
   arXiv:0902.3831 (the chain map from Lipschitz chains to integral currents).
-* H. Federer, *Geometric Measure Theory*, §4.1 (boundaries and pushforwards of currents).
+* H. Federer, _Geometric Measure Theory_, §4.1 (boundaries and pushforwards of currents).
 -/
 
 public section

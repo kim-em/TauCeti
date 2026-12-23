@@ -12,66 +12,73 @@ import TauCeti.AlgebraicTopology.Singular.LocalHomology.Basic
 import TauCeti.Analysis.Normed.Module.Ball.Retraction
 import TauCeti.Geometry.Sphere.Connected
 import TauCeti.Topology.Homotopy.Punctured.StarConvex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local degree at an isolated zero is the degree of the boundary direction map
 
-Let `E` be a real inner product space of dimension `n + 1 ≥ 2`, oriented by a homological
-orientation `o` used on source and target, and let `f : E → E` be continuous with no zero outside
-the open ball of radius `r > 0` about `p`. The fibre of `f` over `0` is then compact, so `f` has a
-homological local degree at `0` (`TauCeti.HomologicalOrientation.localDegree`). On the other hand
-the values of `f` on the boundary sphere of the ball give the **direction map**
-`u : Sⁿ → Sⁿ`, `u v = f (p + r v) / ‖f (p + r v)‖`, of the unit sphere `Sⁿ` of `E`, which has a
-degree (`TauCeti.HomologicalOrientation.degree`) for every orientation of `Sⁿ` used on source and
-target. These agree
-(`TauCeti.HomologicalOrientation.localDegree_eq_degree_of_forall_sphere_eq`):
+Let $`E` be a real inner product space of dimension $`n + 1 \ge 2`, oriented by a homological
+orientation $`o` used on source and target, and let $`f : E \to E` be continuous with no zero
+outside the open ball of radius $`r > 0` about $`p`. The fibre of $`f` over $`0` is then compact, so
+$`f` has a homological local degree at $`0` ({name}`TauCeti.HomologicalOrientation.localDegree`). On
+the other hand the values of $`f` on the boundary sphere of the ball give the *direction map*
+$`u : S^n \to S^n`, $`u v = f (p + r v) / \|f (p + r v)\|`, of the unit sphere $`S^n` of $`E`, which
+has a degree ({name}`TauCeti.HomologicalOrientation.degree`) for every orientation of $`S^n` used on
+source and target. These agree
+({forward}`TauCeti.HomologicalOrientation.localDegree_eq_degree_of_forall_sphere_eq`):
 
-`localDegree f 0 = deg u`.
+$`\operatorname{localDegree}(f, 0) = \deg u`.
 
-So in every dimension at least two the local degree is read off on any sphere enclosing the
-zero set as the degree of the direction of `f` there. Neither side depends on the orientations,
-since the same orientation is used on source and target. In dimension two this is the winding
-number of the boundary loop (`TauCeti.HomologicalOrientation.localDegree_eq_degree_toBasedLoop`).
+So in every dimension at least two the local degree is read off on any sphere enclosing the zero set
+as the degree of the direction of $`f` there. Neither side depends on the orientations, since the
+same orientation is used on source and target. In dimension two this is the winding number of the
+boundary loop
+({name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.Winding")}`TauCeti.HomologicalOrientation.localDegree_eq_degree_toBasedLoop`).
 The unit sphere of a one-dimensional space is disconnected, and there the local degree is read off
-from the two ends instead (`ContinuousMap.two_mul_fixedPointIndex_eq_sign_sub_sign` for the
-fixed-point index).
+from the two ends instead
+({name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.FixedPointIndex.Basic")}`ContinuousMap.two_mul_fixedPointIndex_eq_sign_sub_sign`
+for the fixed-point index).
 
 ## Proof
 
-The map `f` is deformed through maps whose zeros stay in a bounded set, along which the local
-degree is constant (`TauCeti.HomologicalOrientation.localDegree_eq_of_homotopy_of_norm_le`), to the
-cone over its direction map
-(`TauCeti.HomologicalOrientation.localDegree_eq_localDegree_sphereCone`):
+The map $`f` is deformed through maps whose zeros stay in a bounded set, along which the local
+degree is constant ({name}`TauCeti.HomologicalOrientation.localDegree_eq_of_homotopy_of_norm_le`),
+to the cone over its direction map
+({forward}`TauCeti.HomologicalOrientation.localDegree_eq_localDegree_sphereCone`):
 
-1. precomposing with the radial retraction onto the closed ball pushes the values of `f` outside
+1. precomposing with the radial retraction onto the closed ball pushes the values of $`f` outside
    the ball onto its boundary sphere;
-2. outside the ball this map is a positive multiple of the cone `z ↦ ‖z - p‖ u((z - p) / ‖z - p‖)`
-   over the direction map (`TauCeti.HomologicalOrientation.localDegree_eq_of_eq_smul`);
-3. translating the vertex of the cone from `p` to `0`.
+2. outside the ball this map is a positive multiple of the cone
+   $`z \mapsto \|z - p\| u((z - p) / \|z - p\|)` over the direction map
+   ({name}`TauCeti.HomologicalOrientation.localDegree_eq_of_eq_smul`);
+3. translating the vertex of the cone from $`p` to $`0`.
 
-The cone `C` over `u` with vertex `0` maps `E ∖ {0}` to itself, and radial projection onto the
-unit sphere carries it to `u`. The local homology `Hₙ₊₁(E, E ∖ {0})` is identified with
-`Hₙ(Sⁿ)` by the connecting morphism of the pair and radial projection
-(`TauCeti.singularHomologyComplSingletonIso`), and by naturality of the connecting morphism this
-identification carries the action of `C` on local homology to the action of `u` on `Hₙ(Sⁿ)`, which
-is multiplication by the degree of `u`
-(`TauCeti.HomologicalOrientation.singularHomologyMap_eq_degree_smul`). So `C` acts on the local
-homology at `0` by the degree of `u`, and its local degree at its only zero is the degree of `u`.
+The cone $`C` over $`u` with vertex $`0` maps $`E \setminus \{0\}` to itself, and radial projection
+onto the unit sphere carries it to $`u`. The local homology $`H_{n+1}(E, E \setminus \{0\})` is
+identified with $`H_n(S^n)` by the connecting morphism of the pair and radial projection
+({name}`TauCeti.singularHomologyComplSingletonIso`), and by naturality of the connecting morphism
+this identification carries the action of $`C` on local homology to the action of $`u` on
+$`H_n(S^n)`, which is multiplication by the degree of $`u`
+({name}`TauCeti.HomologicalOrientation.singularHomologyMap_eq_degree_smul`). So $`C` acts on the
+local homology at $`0` by the degree of $`u`, and its local degree at its only zero is the degree of
+$`u`.
 
 ## Main results
 
-* `TauCeti.HomologicalOrientation.localDegree_eq_degree_of_forall_sphere_eq`: the local degree at
-  `0` of a map without zeros outside a ball is the degree of its direction map on the boundary
-  sphere.
-* `TauCeti.HomologicalOrientation.localDegree_eq_localDegree_sphereCone`: in any
+* {forward}`TauCeti.HomologicalOrientation.localDegree_eq_degree_of_forall_sphere_eq`: the local
+  degree at $`0` of a map without zeros outside a ball is the degree of its direction map on the
+  boundary sphere.
+* {forward}`TauCeti.HomologicalOrientation.localDegree_eq_localDegree_sphereCone`: in any
   finite-dimensional real normed space, a map without zeros outside a ball has the same local degree
-  at `0` as the cone over its direction map on the boundary sphere.
+  at $`0` as the cone over its direction map on the boundary sphere.
 
 ## References
 
-* A. Dold, *Lectures on Algebraic Topology*, Springer, 1972, Chapter IV, §5 and Chapter VIII, §4
+* A. Dold, _Lectures on Algebraic Topology_, Springer, 1972, Chapter IV, §5 and Chapter VIII, §4
   (the degree of maps of spheres and the local degree).
-* J. W. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* J. W. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   §6 (the index of an isolated zero as the degree of the direction map on a small sphere).
 -/
 
@@ -92,10 +99,11 @@ section Normed
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {n : ℕ}
 
-/-- **A map is deformed to the cone over its direction map.** Let `f : E → E` be continuous with no
-zero at distance at least `r > 0` from `p`, let `u` be its direction map on the sphere of radius `r`
-about `p`, `v ↦ f (p + r v) / ‖f (p + r v)‖`. Then `f` and the cone `z ↦ ‖z‖ u(z / ‖z‖)` over `u`
-(`ContinuousMap.sphereCone`) have the same local degree at `0`. -/
+/-- *A map is deformed to the cone over its direction map.* Let $`f : E \to E` be continuous with no
+zero at distance at least $`r > 0` from {lean}`p`, let {lean}`u` be its direction map on the sphere
+of radius {lean}`r` about {lean}`p`, $`v \mapsto f(p + r v) / \|f(p + r v)\|`. Then {lean}`f` and
+the cone $`z \mapsto \|z\| u(z / \|z\|)` over {lean}`u` ({name}`ContinuousMap.sphereCone`) have the
+same local degree at $`0`. -/
 theorem localDegree_eq_localDegree_sphereCone (o : HomologicalOrientation E E n)
     (hE : finrank ℝ E = n) {f : C(E, E)} {p : E} {r : ℝ} (hr : 0 < r)
     (hf : ∀ z, r ≤ ‖z - p‖ → f z ≠ 0) {u : C(sphere (0 : E) 1, sphere (0 : E) 1)}
@@ -161,7 +169,7 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 variable {n : ℕ} [Fact (finrank ℝ E = n + 1)]
 
-/-- Radial projection onto the unit sphere carries the cone over `u` to `u`. -/
+/-- Radial projection onto the unit sphere carries the cone over {lean}`u` to {lean}`u`. -/
 private theorem snd_ofSubsetMap_cone_comp_complSingletonHomotopyEquivSphere
     (u : C(sphere (0 : E) 1, sphere (0 : E) 1))
     (h : u.sphereCone ⁻¹' {0} ⊆ {0}) :
@@ -186,9 +194,9 @@ private theorem snd_ofSubsetMap_cone_comp_complSingletonHomotopyEquivSphere
     norm_eq_of_mem_sphere, mul_one, smul_smul, inv_mul_cancel₀ (norm_ne_zero_iff.2 hz), one_smul]
   exact congrArg (fun v ↦ (u v : E)) hρ.symm
 
-/-- The cone over `u` acts on the local homology `Hₙ₊₁(E, E ∖ {0}; ℤ)` by multiplication by the
-degree of `u`: read through the connecting morphism and radial projection, it is the action of `u`
-on `Hₙ(Sⁿ; ℤ)`. -/
+/-- The cone over {lean}`u` acts on the local homology $`H_{n+1}(E, E \setminus \{0\}; \mathbb{Z})`
+by multiplication by the degree of {lean}`u`: read through the connecting morphism and radial
+projection, it is the action of {lean}`u` on $`H_n(S^n; \mathbb{Z})`. -/
 private theorem localHomologyMap_cone [NeZero n]
     (oS : HomologicalOrientation (sphere (0 : E) 1) (EuclideanSpace ℝ (Fin n)) n)
     (u : C(sphere (0 : E) 1, sphere (0 : E) 1)) (h : u.sphereCone ⁻¹' {0} ⊆ {0}) :
@@ -225,7 +233,8 @@ private theorem localHomologyMap_cone [NeZero n]
   rw [← cancel_mono e.hom, key, hdeg, Preadditive.comp_zsmul, Preadditive.zsmul_comp,
     Category.comp_id, Category.id_comp]
 
-/-- The cone over `u`, which vanishes only at `0`, has local degree at `0` the degree of `u`. -/
+/-- The cone over {lean}`u`, which vanishes only at $`0`, has local degree at $`0` the degree of
+{lean}`u`. -/
 private theorem localDegree_cone [NeZero n] [FiniteDimensional ℝ E]
     (o : HomologicalOrientation E E (n + 1))
     (oS : HomologicalOrientation (sphere (0 : E) 1) (EuclideanSpace ℝ (Fin n)) n)
@@ -244,12 +253,12 @@ private theorem localDegree_cone [NeZero n] [FiniteDimensional ℝ E]
   rw [fundamentalClassOn_singleton, localHomologyMap_cone oS u h]
   simp
 
-/-- **The local degree at `0` is the degree of the boundary direction map.** Let `E` be a real
-inner product space of dimension `n + 1 ≥ 2`, let `f : E → E` be continuous with no zero at
-distance at least `r > 0` from `p`, and let `u : Sⁿ → Sⁿ` be its direction map on the sphere of
-radius `r` about `p`, `v ↦ f (p + r v) / ‖f (p + r v)‖`. Then the local degree of `f` at `0`, for
-any orientation of `E` used on source and target, is the degree of `u`, for any orientation of the
-unit sphere used on source and target. -/
+/-- *The local degree at $`0` is the degree of the boundary direction map.* Let {lean}`E` be a real
+inner product space of dimension $`n + 1 \ge 2`, let $`f : E \to E` be continuous with no zero at
+distance at least $`r > 0` from {lean}`p`, and let $`u : S^n \to S^n` be its direction map on the
+sphere of radius {lean}`r` about {lean}`p`, $`v \mapsto f(p + r v) / \|f(p + r v)\|`. Then the local
+degree of {lean}`f` at $`0`, for any orientation of {lean}`E` used on source and target, is the
+degree of {lean}`u`, for any orientation of the unit sphere used on source and target. -/
 theorem localDegree_eq_degree_of_forall_sphere_eq [NeZero n] [FiniteDimensional ℝ E]
     (o : HomologicalOrientation E E (n + 1))
     (oS : HomologicalOrientation (sphere (0 : E) 1) (EuclideanSpace ℝ (Fin n)) n)

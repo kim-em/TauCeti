@@ -9,15 +9,18 @@ public import Mathlib.CategoryTheory.Endomorphism
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import TauCeti.AlgebraicTopology.Singular.Subdivision.Basic
 import TauCeti.Algebra.BigOperators.AlternatingSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine chains in convex spaces
 
-An affine `k`-chain in a convex space `E` is a formal integral combination of `(k + 1)`-tuples of
-points of `E`, the vertex tuples of affine `k`-simplices. This file equips affine chains with the
+An affine $`k`-chain in a convex space $`E` is a formal integral combination of $`(k + 1)`-tuples of
+points of $`E`, the vertex tuples of affine $`k`-simplices. This file equips affine chains with the
 simplicial boundary, the push-forward along maps, the cone from a point and the barycentric
-subdivision, and pushes affine chains of the standard simplex `Δᵐ` forward along a singular
-`m`-simplex to singular chains with coefficients in an object of a preadditive category.
+subdivision, and pushes affine chains of the standard simplex $`\Delta^m` forward along a singular
+$`m`-simplex to singular chains with coefficients in an object of a preadditive category.
 
 These are the linear chains of Hatcher's proof of excision: operators on singular chains, such as
 the prism operator of barycentric subdivision, are defined on the standard simplex as affine
@@ -25,23 +28,26 @@ chains and transported to singular chains along singular simplices.
 
 ## Main definitions and results
 
-* `TauCeti.AffineChain.boundary`: the boundary of affine chains, with
-  `TauCeti.AffineChain.boundary_boundary`: `∂ ∂ = 0`.
-* `TauCeti.AffineChain.map`: the push-forward along a map of vertices.
-* `TauCeti.AffineChain.cone`: the cone from a point `b`, with
-  `TauCeti.AffineChain.boundary_cone`: `∂ (b · c) = c - b · ∂ c` in positive degrees.
-* `TauCeti.AffineChain.subdivision`: the barycentric subdivision, which commutes with the boundary
-  (`TauCeti.AffineChain.boundary_subdivision`) and with affine maps
-  (`TauCeti.AffineChain.map_subdivision`).
-* `TauCeti.AffineChain.singularChain`: the push-forward of affine chains of `Δᵐ` along a singular
-  `m`-simplex, compatible with the boundary, faces, subdivision and continuous maps.
-* `TauCeti.AffineChain.singularChain_subdivision`: pushing forward commutes with subdivision.
-* `TauCeti.AffineChain.singularChain_subdivision_iterate`: pushing forward commutes with iterated
+* {forward}`TauCeti.AffineChain.boundary`: the boundary of affine chains, with
+  {forward}`TauCeti.AffineChain.boundary_boundary`: $`\partial \partial = 0`.
+* {forward}`TauCeti.AffineChain.map`: the push-forward along a map of vertices.
+* {forward}`TauCeti.AffineChain.cone`: the cone from a point $`b`, with
+  {forward}`TauCeti.AffineChain.boundary_cone`: $`\partial (b \cdot c) = c - b \cdot \partial c` in
+  positive degrees.
+* {forward}`TauCeti.AffineChain.subdivision`: the barycentric subdivision, which commutes with the
+  boundary ({forward}`TauCeti.AffineChain.boundary_subdivision`) and with affine maps
+  ({forward}`TauCeti.AffineChain.map_subdivision`).
+* {forward}`TauCeti.AffineChain.singularChain`: the push-forward of affine chains of $`\Delta^m`
+  along a singular $`m`-simplex, compatible with the boundary, faces, subdivision and continuous
+  maps.
+* {forward}`TauCeti.AffineChain.singularChain_subdivision`: pushing forward commutes with
   subdivision.
+* {forward}`TauCeti.AffineChain.singularChain_subdivision_iterate`: pushing forward commutes with
+  iterated subdivision.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.1, proof of Proposition 2.21, step (1).
+* A. Hatcher, _Algebraic Topology_, Section 2.1, proof of Proposition 2.21, step (1).
 -/
 
 public section
@@ -59,7 +65,7 @@ namespace AffineChain
 variable {E F G : Type*}
 
 variable (E) in
-/-- The simplicial boundary of formal integral combinations of `(k + 1)`-tuples of vertices: the
+/-- The simplicial boundary of formal integral combinations of $`(k + 1)`-tuples of vertices: the
 alternating sum of the tuples obtained by deleting one vertex. -/
 def boundary (k : ℕ) : ((Fin (k + 2) → E) →₀ ℤ) →ₗ[ℤ] ((Fin (k + 1) → E) →₀ ℤ) :=
   linearCombination ℤ fun v ↦ ∑ i : Fin (k + 2), single (v ∘ i.succAbove) ((-1 : ℤ) ^ (i : ℕ))
@@ -85,7 +91,7 @@ lemma boundary_boundary (k : ℕ) : boundary E k ∘ₗ boundary E (k + 1) = 0 :
       (fun i j ↦ single (v ∘ i.succAbove ∘ j.succAbove) (1 : ℤ))
       fun i j hij ↦ by rw [succ_succAbove_comp_succAbove hij]
 
-/-- The vertex tuples pushed forward along a map `f : E → F`. -/
+/-- The vertex tuples pushed forward along a map $`f : E \to F`. -/
 def map (f : E → F) (k : ℕ) : ((Fin (k + 1) → E) →₀ ℤ) →ₗ[ℤ] ((Fin (k + 1) → F) →₀ ℤ) :=
   lmapDomain ℤ ℤ (f ∘ ·)
 
@@ -110,7 +116,7 @@ lemma map_boundary (f : E → F) {k : ℕ} (c : (Fin (k + 2) → E) →₀ ℤ) 
   | add c d hc hd => simp only [map_add, hc, hd]
   | single v a => simp [Function.comp_assoc]
 
-/-- The cone from a vertex `b`: the vertex `b` is put in front of every vertex tuple. -/
+/-- The cone from a vertex {lean}`b`: the vertex {lean}`b` is put in front of every vertex tuple. -/
 def cone (b : E) (k : ℕ) : ((Fin (k + 1) → E) →₀ ℤ) →ₗ[ℤ] ((Fin (k + 2) → E) →₀ ℤ) :=
   lmapDomain ℤ ℤ fun v : Fin (k + 1) → E ↦ (Fin.cons b v : Fin (k + 2) → E)
 
@@ -136,9 +142,10 @@ section Subdivision
 variable [ConvexSpace ℝ E] [ConvexSpace ℝ F]
 
 variable (E) in
-/-- The barycentric subdivision of chains of vertex tuples in a convex space: the tuple `v` is
-replaced by the signed sum, over the permutations `π`, of the vertex tuples of the affine simplices
-`StdSimplex.affineMapMk v ∘ BarycentricSubdivision.vertex π`. -/
+/-- The barycentric subdivision of chains of vertex tuples in a convex space: the tuple $`v` is
+replaced by the signed sum, over the permutations $`\pi`, of the vertex tuples of the affine
+simplices obtained by composing {name}`StdSimplex.affineMapMk` at $`v` with
+{name}`BarycentricSubdivision.vertex` at $`\pi`. -/
 def subdivision (k : ℕ) : ((Fin (k + 1) → E) →₀ ℤ) →ₗ[ℤ] ((Fin (k + 1) → E) →₀ ℤ) :=
   linearCombination ℤ fun v ↦ ∑ π : Perm (Fin (k + 1)),
     single (StdSimplex.affineMapMk (R := ℝ) v ∘ BarycentricSubdivision.vertex π) (π.sign : ℤ)
@@ -150,7 +157,7 @@ lemma subdivision_single {k : ℕ} (v : Fin (k + 1) → E) (a : ℤ) :
         (a * π.sign) := by
   simp [subdivision, Finset.smul_sum, smul_single]
 
-/-- The subdivision of `0`-chains is the identity. -/
+/-- The subdivision of $`0`-chains is the identity. -/
 @[simp]
 lemma subdivision_zero : subdivision E 0 = LinearMap.id := by
   have : Subsingleton (Perm (Fin (0 + 1))) :=
@@ -189,8 +196,8 @@ lemma map_subdivision (f : ConvexSpace.AffineMap ℝ E F) {k : ℕ} (c : (Fin (k
   | add c d hc hd => simp only [map_add, hc, hd]
   | single v a => simp [← Function.comp_assoc, ← StdSimplex.comp_affineMapMk]
 
-/-- The vertex tuple of the standard `k`-simplex, as an affine `k`-chain of the standard
-`k`-simplex. -/
+/-- The vertex tuple of the standard {lean}`k`-simplex, as an affine {lean}`k`-chain of the standard
+{lean}`k`-simplex. -/
 def simplex (k : ℕ) : (Fin (k + 1) → StdSimplex ℝ (Fin (k + 1))) →₀ ℤ :=
   single StdSimplex.single 1
 
@@ -210,9 +217,11 @@ section Singular
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCoproducts.{w} C] (R : C)
   {X Y : TopCat.{w}}
 
-/-- The singular chains with coefficients in `R` of the affine chains of `Δᵐ` pushed forward
-along a singular simplex `σ : Δᵐ → X`: a vertex tuple `v` is sent to the summand of the singular
-simplex `σ ∘ StdSimplex.continuousAffineMapMk v`. -/
+/-- The singular chains with coefficients in {lean}`R` of the affine chains of $`\Delta^m` pushed
+forward along a singular simplex $`\sigma : \Delta^m \to X`: a vertex tuple $`v` is sent to the
+summand of the singular simplex
+{lean}`fun (v : Fin (k + 1) → StdSimplex ℝ (Fin (m + 1))) => σ ∘ StdSimplex.continuousAffineMapMk v`.
+-/
 def singularChain {m : ℕ} (σ : C(StdSimplex ℝ (Fin (m + 1)), X)) (k : ℕ) :
     ((Fin (k + 1) → StdSimplex ℝ (Fin (m + 1))) →₀ ℤ) →ₗ[ℤ]
       (R ⟶ ((TopCat.toSSet.obj X).chainComplex R).X k) :=

@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Lipschitz.ManifoldChartCurrent
 public import TauCeti.Geometry.Manifold.Riemannian.MetricBridge
 
+set_option doc.verso true
+
 /-!
 # Chart-local simplex currents on Riemannian manifolds
 

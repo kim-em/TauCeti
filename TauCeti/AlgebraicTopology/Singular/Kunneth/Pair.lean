@@ -8,90 +8,108 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Excision
 public import TauCeti.AlgebraicTopology.Singular.KoszulBraiding
 public import TauCeti.AlgebraicTopology.Singular.Kunneth.Relative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The shuffle map of a product of two pairs
 
-Let `A ⊆ X` and `B ⊆ Y` be subsets of topological spaces, and write `A × Y` and `X × B` for the
-preimages of `A` and `B` under the projections of `X × Y`. The shuffle map
-`C(X; R) ⊗ C(Y; S) ⟶ C(X × Y; R ⊗ S)` (`TopCat.shuffle`) carries `C(A; R) ⊗ C(Y; S)` into the chains
-of `A × Y` and `C(X; R) ⊗ C(B; S)` into the chains of `X × B`. So it descends to the **shuffle map
-of the product of the pairs** `(X, A)` and `(Y, B)` (`TopCat.shufflePair`)
+Let $`A \subseteq X` and $`B \subseteq Y` be subsets of topological spaces, and write $`A \times Y`
+and $`X \times B` for the preimages of $`A` and $`B` under the projections of $`X \times Y`. The
+shuffle map $`C(X; R) \otimes C(Y; S) \longrightarrow C(X \times Y; R \otimes S)`
+({name}`TopCat.shuffle`) carries $`C(A; R) \otimes C(Y; S)` into the chains of $`A \times Y` and
+$`C(X; R) \otimes C(B; S)` into the chains of $`X \times B`. So it descends to the *shuffle map of
+the product of the pairs* $`(X, A)` and $`(Y, B)` ({forward}`TopCat.shufflePair`)
 
-`C(X, A; R) ⊗ C(Y, B; S) ⟶ C(X × Y, A × Y ∪ X × B; R ⊗ S)`,
+$`C(X, A; R) \otimes C(Y, B; S) \longrightarrow C(X \times Y, A \times Y \cup X \times B; R \otimes S)`,
 
-characterized by `(π ⊗ π) ≫ shufflePair = shuffle ≫ π`
-(`TopCat.singularChainComplexπ_tensorHom_singularChainComplexπ_shufflePair`). It is built from the
-relative shuffle map `TopCat.shuffleRel` of `(X, A)` and `Y`: tensoring on the left with
-`C(X, A; R)` preserves the short exact sequence `C(B) ⟶ C(Y) ⟶ C(Y, B)`, since the inclusion of
-the singular chains of `B` splits in each degree, and the relative shuffle map followed by the
-quotient modulo the chains of `A × Y ∪ X × B` vanishes on `C(X, A; R) ⊗ C(B; S)`.
+characterized by
+$`(\pi \otimes \pi) \gg \operatorname{shufflePair} = \operatorname{shuffle} \gg \pi`
+({forward}`TopCat.singularChainComplexπ_tensorHom_singularChainComplexπ_shufflePair`). It is built
+from the relative shuffle map {name}`TopCat.shuffleRel` of $`(X, A)` and $`Y`: tensoring on the left
+with $`C(X, A; R)` preserves the short exact sequence
+$`C(B) \longrightarrow C(Y) \longrightarrow C(Y, B)`, since the inclusion of the singular chains of
+$`B` splits in each degree, and the relative shuffle map followed by the quotient modulo the chains
+of $`A \times Y \cup X \times B` vanishes on $`C(X, A; R) \otimes C(B; S)`.
 
-It is natural in maps of pairs (`TopCat.shufflePair_naturality`) and in the coefficients
-(`TopCat.shufflePair_coefficient_naturality`). When the interiors of `A × Y` and `X × B` cover
-their union, in particular when `A` and `B` are open, it is a quasi-isomorphism
-(`TopCat.quasiIso_shufflePair`, `TopCat.quasiIso_shufflePair_of_isOpen`): this is the **relative
-Eilenberg–Zilber theorem for a product of pairs**. The tensored sequence maps to the singular
-chain sequence of the triple `(X × Y, A × Y ∪ X × B, A × Y)`, by the relative shuffle maps of
-`(X, A)` with `B` and with `Y` on the first two terms and by `shufflePair` on the third. The
-relative shuffle maps are quasi-isomorphisms (`TopCat.quasiIso_shuffleRel`), and the first is
-followed by the inclusion of pairs `(X × B, A × B) ⟶ (A × Y ∪ X × B, A × Y)`, an excision since
-the interiors of `A × Y` and `X × B` cover the union
-(`TopPair.isIso_singularHomologyMap_prodExcisionFst`). The five lemma concludes
-(`TopCat.quasiIso_shufflePair_of_isIso`). The cover is used only through this excision.
+It is natural in maps of pairs ({forward}`TopCat.shufflePair_naturality`) and in the coefficients
+({forward}`TopCat.shufflePair_coefficient_naturality`). When the interiors of $`A \times Y` and
+$`X \times B` cover their union, in particular when $`A` and $`B` are open, it is a
+quasi-isomorphism ({forward}`TopCat.quasiIso_shufflePair`,
+{forward}`TopCat.quasiIso_shufflePair_of_isOpen`): this is the *relative Eilenberg–Zilber theorem
+for a product of pairs*. The tensored sequence maps to the singular chain sequence of the triple
+$`(X \times Y, A \times Y \cup X \times B, A \times Y)`, by the relative shuffle maps of $`(X, A)`
+with $`B` and with $`Y` on the first two terms and by
+{forward (full := TopCat.shufflePair)}`shufflePair` on the third. The relative shuffle maps are
+quasi-isomorphisms ({name}`TopCat.quasiIso_shuffleRel`), and the first is followed by the inclusion
+of pairs $`(X \times B, A \times B) \longrightarrow (A \times Y \cup X \times B, A \times Y)`, an
+excision since the interiors of $`A \times Y` and $`X \times B` cover the union
+({name}`TopPair.isIso_singularHomologyMap_prodExcisionFst`). The five lemma concludes
+({forward}`TopCat.quasiIso_shufflePair_of_isIso`). The cover is used only through this excision.
 
-On homology, the relative cross product `Hₚ(X, A; R) ⊗ H_q(Y; S) ⟶ Hₙ(X × Y, A × Y; R ⊗ S)`
-followed by the restriction to `(X × Y, A × Y ∪ X × B)` is the cross product with the image in
-`H_q(Y, B; S)`, through `shufflePair` (`TopCat.singularHomologyCrossRel_comp_singularHomologyMap`).
-So the absolute cross product `a × b` restricts to the cross product of the images of `a` and `b`
-in `Hₚ(X, A; R)` and `H_q(Y, B; S)` (`TopCat.singularHomologyCross_comp_singularHomologyπ_union`).
+On homology, the relative cross product
+$`H_p(X, A; R) \otimes H_q(Y; S) \longrightarrow H_n(X \times Y, A \times Y; R \otimes S)` followed
+by the restriction to $`(X \times Y, A \times Y \cup X \times B)` is the cross product with the
+image in $`H_q(Y, B; S)`, through {forward (full := TopCat.shufflePair)}`shufflePair`
+({forward}`TopCat.singularHomologyCrossRel_comp_singularHomologyMap`). So the absolute cross product
+$`a \times b` restricts to the cross product of the images of $`a` and $`b` in $`H_p(X, A; R)` and
+$`H_q(Y, B; S)` ({forward}`TopCat.singularHomologyCross_comp_singularHomologyπ_union`).
 
-In a braided coefficient category the shuffle map of a product of pairs is graded commutative.
-The swap `X × Y ⟶ Y × X` carries `A × Y ∪ X × B` into `B × X ∪ Y × A`
-(`TopCat.mapsTo_braiding_hom_preimage_union`), and together with the coefficient braiding
-`R ⊗ S ⟶ S ⊗ R` it intertwines `shufflePair` with the Koszul braiding
-`x ⊗ y ↦ (-1)^(p * q) y ⊗ x` (`TopCat.tensorBraiding_hom_comp_shufflePair`), as for the absolute
-shuffle map (`TopCat.tensorBraiding_hom_comp_shuffle`). On homology the swap sends the cross product
-`a × b` of `a ∈ Hₚ(X, A; R)` and `b ∈ H_q(Y, B; S)` to `(-1)^(p * q) b × a`
-(`TopCat.homologyCross_comp_homologyMap_shufflePair_comp_braiding`).
+In a braided coefficient category the shuffle map of a product of pairs is graded commutative. The
+swap $`X \times Y \longrightarrow Y \times X` carries $`A \times Y \cup X \times B` into
+$`B \times X \cup Y \times A` ({forward}`TopCat.mapsTo_braiding_hom_preimage_union`), and together
+with the coefficient braiding $`R \otimes S \longrightarrow S \otimes R` it intertwines
+{forward (full := TopCat.shufflePair)}`shufflePair` with the Koszul braiding
+$`x \otimes y \mapsto (-1)^{p \cdot q} y \otimes x`
+({forward}`TopCat.tensorBraiding_hom_comp_shufflePair`), as for the absolute shuffle map
+({name}`TopCat.tensorBraiding_hom_comp_shuffle`). On homology the swap sends the cross product
+$`a \times b` of $`a \in H_p(X, A; R)` and $`b \in H_q(Y, B; S)` to $`(-1)^{p \cdot q} b \times a`
+({forward}`TopCat.homologyCross_comp_homologyMap_shufflePair_comp_braiding`).
 
-The map lives on simplicial singular chains, the chain model of the shuffle and
-Alexander–Whitney maps (`TopCat.shuffle`, `TopCat.alexanderWhitney`). The relative homology of
-`(X × Y, A × Y ∪ X × B)` is also reached through cubical chains, by the comparison
-`TauCeti.cubicalChainComplexProdToSingular` behind `TauCeti.singularHomologyKunnethPair`; the two
-chain-level constructions are not compared here.
+The map lives on simplicial singular chains, the chain model of the shuffle and Alexander–Whitney
+maps ({name}`TopCat.shuffle`, {name}`TopCat.alexanderWhitney`). The relative homology of
+$`(X \times Y, A \times Y \cup X \times B)` is also reached through cubical chains, by the
+comparison
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.Kunneth.Excisive")}`TauCeti.cubicalChainComplexProdToSingular`
+behind
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.Kunneth.Excisive")}`TauCeti.singularHomologyKunnethPair`;
+the two chain-level constructions are not compared here.
 
 ## Main definitions
 
-* `TopCat.shufflePair`: the shuffle map
-  `C(X, A; R) ⊗ C(Y, B; S) ⟶ C(X × Y, A × Y ∪ X × B; R ⊗ S)` of a product of two pairs.
+* {forward}`TopCat.shufflePair`: the shuffle map
+  $`C(X, A; R) \otimes C(Y, B; S) \longrightarrow C(X \times Y, A \times Y \cup X \times B; R \otimes S)`
+  of a product of two pairs.
 
 ## Main results
 
-* `TopCat.singularChainComplexπ_tensorHom_singularChainComplexπ_shufflePair`: the shuffle map of a
-  product of pairs is induced by the absolute shuffle map.
-* `TopCat.shufflePair_naturality`: naturality in maps of both pairs.
-* `TopCat.shufflePair_coefficient_naturality`: naturality in the coefficients.
-* `TopCat.homologyCross_comp_homologyMap_shufflePair_naturality`: on homology, the cross product
-  followed by the shuffle map of the product of pairs is natural in maps of both pairs.
-* `TopCat.singularHomologyCrossRel_comp_singularHomologyMap`: the relative cross product restricts
-  to the product of pairs through `shufflePair`.
-* `TopCat.singularHomologyCross_comp_singularHomologyπ_union`: so does the absolute cross product,
-  with both factors restricted.
-* `TopCat.quasiIso_shufflePair_of_isIso`: the relative Eilenberg–Zilber theorem for a product of
-  pairs whose excision map `TopPair.prodExcisionFst` is a homology isomorphism.
-* `TopCat.quasiIso_shufflePair`: the same when the interiors of `A × Y` and `X × B` cover their
-  union, and `TopCat.quasiIso_shufflePair_of_isOpen` when `A` and `B` are open.
-* `TopCat.tensorBraiding_hom_comp_shufflePair`,
-  `TopCat.homologyCross_comp_homologyMap_shufflePair_comp_braiding`: graded commutativity of the
-  shuffle map of a product of pairs, on chains and on homology.
+* {forward}`TopCat.singularChainComplexπ_tensorHom_singularChainComplexπ_shufflePair`: the shuffle
+  map of a product of pairs is induced by the absolute shuffle map.
+* {forward}`TopCat.shufflePair_naturality`: naturality in maps of both pairs.
+* {forward}`TopCat.shufflePair_coefficient_naturality`: naturality in the coefficients.
+* {forward}`TopCat.homologyCross_comp_homologyMap_shufflePair_naturality`: on homology, the cross
+  product followed by the shuffle map of the product of pairs is natural in maps of both pairs.
+* {forward}`TopCat.singularHomologyCrossRel_comp_singularHomologyMap`: the relative cross product
+  restricts to the product of pairs through {forward (full := TopCat.shufflePair)}`shufflePair`.
+* {forward}`TopCat.singularHomologyCross_comp_singularHomologyπ_union`: so does the absolute cross
+  product, with both factors restricted.
+* {forward}`TopCat.quasiIso_shufflePair_of_isIso`: the relative Eilenberg–Zilber theorem for a
+  product of pairs whose excision map {name}`TopPair.prodExcisionFst` is a homology isomorphism.
+* {forward}`TopCat.quasiIso_shufflePair`: the same when the interiors of $`A \times Y` and
+  $`X \times B` cover their union, and {forward}`TopCat.quasiIso_shufflePair_of_isOpen` when $`A`
+  and $`B` are open.
+* {forward}`TopCat.tensorBraiding_hom_comp_shufflePair`,
+  {forward}`TopCat.homologyCross_comp_homologyMap_shufflePair_comp_braiding`: graded commutativity
+  of the shuffle map of a product of pairs, on chains and on homology.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Section 3.B, the relative cross product `Hₚ(X, A) ⊗ H_q(Y, B) ⟶ Hₙ(X × Y, A × Y ∪ X × B)`
-  and its graded commutativity.
-* E. H. Spanier, *Algebraic Topology*, Chapter 5, Section 3, excisive couples and the relative
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), Section 3.B,
+  the relative cross product
+  $`H_p(X, A) \otimes H_q(Y, B) \longrightarrow H_n(X \times Y, A \times Y \cup X \times B)` and its
+  graded commutativity.
+* E. H. Spanier, _Algebraic Topology_, Chapter 5, Section 3, excisive couples and the relative
   Eilenberg–Zilber theorem.
 -/
 
@@ -119,9 +137,9 @@ section Construction
 
 omit [∀ (T : C) (J : Type w), PreservesColimitsOfShape (Discrete J) (tensorLeft T)]
   [∀ (T : C) (J : Type w), PreservesColimitsOfShape (Discrete J) (tensorRight T)] in
-/-- Tensoring on the left with `C(X, A; R)` preserves the short exact sequence
-`C(B; S) ⟶ C(Y; S) ⟶ C(Y, B; S)` of singular chains of the pair `(Y, B)`, since the inclusion of
-the singular chains of `B` splits in each degree. -/
+/-- Tensoring on the left with $`C(X, A; R)` preserves the short exact sequence
+$`C(B; S) \longrightarrow C(Y; S) \longrightarrow C(Y, B; S)` of singular chains of the pair
+$`(Y, B)`, since the inclusion of the singular chains of {lean}`B` splits in each degree. -/
 theorem shortExact_tensorLeftShortComplex_singularChainComplexShortComplex :
     (tensorLeftShortComplex ((TopPair.ofSubset A).singularChainComplex R)
       ((TopPair.ofSubset B).singularChainComplexShortComplex S)).ShortExact :=
@@ -130,8 +148,8 @@ theorem shortExact_tensorLeftShortComplex_singularChainComplexShortComplex :
 
 omit [∀ (T : C) (J : Type w), PreservesColimitsOfShape (Discrete J) (tensorLeft T)]
   [∀ (T : C) (J : Type w), PreservesColimitsOfShape (Discrete J) (tensorRight T)] in
-/-- The projection `C(X; R) ⟶ C(X, A; R)` and the inclusion `C(B; S) ⟶ C(Y; S)`, tensored in the
-two variables, commute. -/
+/-- The projection $`C(X; R) \longrightarrow C(X, A; R)` and the inclusion
+$`C(B; S) \longrightarrow C(Y; S)`, tensored in the two variables, commute. -/
 private theorem singularChainComplexπ_tensorHom_comp_tensorHom_chainComplexMap :
     ((TopPair.ofSubset A).singularChainComplexπ R ⊗ₘ
         𝟙 ((toSSet.obj (TopPair.ofSubset B).snd).chainComplex S)) ≫
@@ -152,8 +170,8 @@ private theorem singularChainComplexπ_tensorHom_comp_tensorHom_chainComplexMap 
 
 omit [∀ (T : C) (J : Type w), PreservesColimitsOfShape (Discrete J) (tensorLeft T)]
   [∀ (T : C) (J : Type w), PreservesColimitsOfShape (Discrete J) (tensorRight T)] in
-/-- The projection `C(X; R) ⊗ C(Y; S) ⟶ C(X, A; R) ⊗ C(Y, B; S)` is the projection in the first
-variable followed by the projection in the second. -/
+/-- The projection $`C(X; R) \otimes C(Y; S) \longrightarrow C(X, A; R) \otimes C(Y, B; S)` is the
+projection in the first variable followed by the projection in the second. -/
 private theorem singularChainComplexπ_tensorHom_singularChainComplexπ_eq :
     (TopPair.ofSubset A).singularChainComplexπ R ⊗ₘ (TopPair.ofSubset B).singularChainComplexπ S =
       ((TopPair.ofSubset A).singularChainComplexπ R ⊗ₘ 𝟙 ((toSSet.obj Y).chainComplex S)) ≫
@@ -164,8 +182,9 @@ private theorem singularChainComplexπ_tensorHom_singularChainComplexπ_eq :
 
 omit [∀ (T : C) (J : Type w), PreservesColimitsOfShape (Discrete J) (tensorLeft T)]
   [∀ (T : C) (J : Type w), PreservesColimitsOfShape (Discrete J) (tensorRight T)] in
-/-- The projection `C(X; R) ⊗ C(Y; S) ⟶ C(X, A; R) ⊗ C(Y, B; S)` is an epimorphism, so a map out of
-`C(X, A; R) ⊗ C(Y, B; S)`, such as `TopCat.shufflePair`, is determined by its composite with it. -/
+/-- The projection $`C(X; R) \otimes C(Y; S) \longrightarrow C(X, A; R) \otimes C(Y, B; S)` is an
+epimorphism, so a map out of $`C(X, A; R) \otimes C(Y, B; S)`, such as
+{forward}`TopCat.shufflePair`, is determined by its composite with it. -/
 instance epi_singularChainComplexπ_tensorHom_singularChainComplexπ :
     Epi ((TopPair.ofSubset A).singularChainComplexπ R ⊗ₘ
       (TopPair.ofSubset B).singularChainComplexπ S) := by
@@ -174,9 +193,9 @@ instance epi_singularChainComplexπ_tensorHom_singularChainComplexπ :
   rw [singularChainComplexπ_tensorHom_singularChainComplexπ_eq X Y A B R S]
   exact epi_comp' h₁ h₂
 
-/-- On `C(X; R) ⊗ C(Y; S)`, the relative shuffle map of `(X, A)` and `Y` followed by a map of pairs
-`f` out of `(X × Y, A × Y)` is the shuffle map followed by the map of ambient chains induced by `f`
-and the projection to the relative chains of the target. -/
+/-- On $`C(X; R) \otimes C(Y; S)`, the relative shuffle map of $`(X, A)` and {lean}`Y` followed by a
+map of pairs {lean}`f` out of $`(X \times Y, A \times Y)` is the shuffle map followed by the map of
+ambient chains induced by {lean}`f` and the projection to the relative chains of the target. -/
 private theorem singularChainComplexπ_tensorHom_id_shuffleRel_singularChainComplexMap
     {P : TopPair.{w}} (f : TopPair.ofSubset (fst X Y ⁻¹' A) ⟶ P) :
     ((TopPair.ofSubset A).singularChainComplexπ R ⊗ₘ
@@ -188,9 +207,9 @@ private theorem singularChainComplexπ_tensorHom_id_shuffleRel_singularChainComp
     ((Category.assoc _ _ _).trans (congrArg (shuffle X Y R S ≫ ·)
       (TopPair.singularChainComplexπ_pair_naturality f (R ⊗ S)).symm))
 
-/-- On `C(X; R) ⊗ C(Y; S)`, the relative shuffle map of `(X, A)` and `Y` followed by a map of pairs
-out of `(X × Y, A × Y)` that is the identity of `X × Y` is the shuffle map followed by the
-projection to the relative chains of the target. -/
+/-- On $`C(X; R) \otimes C(Y; S)`, the relative shuffle map of $`(X, A)` and {lean}`Y` followed by a
+map of pairs out of $`(X \times Y, A \times Y)` that is the identity of $`X \times Y` is the shuffle
+map followed by the projection to the relative chains of the target. -/
 private theorem singularChainComplexπ_tensorHom_id_shuffleRel_singularChainComplexMap_of_fst_eq_id
     {Z : TopCat.{w}} {j : Z ⟶ X ⊗ Y} {hj : Topology.IsEmbedding j}
     (f : TopPair.ofSubset (fst X Y ⁻¹' A) ⟶ TopPair.of j hj)
@@ -203,8 +222,9 @@ private theorem singularChainComplexπ_tensorHom_id_shuffleRel_singularChainComp
     (congrArg (shuffle X Y R S ≫ ·) ((TopPair.singularChainComplexπ_pair_naturality f (R ⊗ S)).trans
       (TopPair.singularChainComplexπ_comp_singularChainComplexMap_of_fst_eq_id (R ⊗ S) f hf)))
 
-/-- The excision map, followed by the inclusion of pairs `(A × Y ∪ X × B, A × Y) ⟶ (X × Y, A × Y)`,
-is the product of the identity of `X` with the inclusion of `B` on ambient spaces. -/
+/-- The excision map, followed by the inclusion of pairs
+$`(A \times Y \cup X \times B, A \times Y) \longrightarrow (X \times Y, A \times Y)`, is the product
+of the identity of {name}`X` with the inclusion of {lean}`B` on ambient spaces. -/
 private theorem fst_prodExcisionFst_comp_innerToTotal :
     TopPair.Hom.fst (TopPair.prodExcisionFst A B ≫
         TauCeti.TopTriple.innerToTotal.app (TopPair.prodUnionTripleFst A B)) =
@@ -212,8 +232,8 @@ private theorem fst_prodExcisionFst_comp_innerToTotal :
   rw [TopPair.Hom.fst_comp, TopPair.prodExcisionFst_fst, TauCeti.TopTriple.innerToTotal_app_fst]
   ext; rfl
 
-/-- The comparison on the first terms: the relative shuffle map of `(X, A)` and `B`, followed by
-the excision map. -/
+/-- The comparison on the first terms: the relative shuffle map of $`(X, A)` and {lean}`B`, followed
+by the excision map. -/
 private def shufflePairτ₁ :
     (TopPair.ofSubset A).singularChainComplex R ⊗
         (toSSet.obj (TopPair.ofSubset B).snd).chainComplex S ⟶
@@ -222,8 +242,8 @@ private def shufflePairτ₁ :
   shuffleRel X (TopPair.ofSubset B).snd A R S ≫
     TopPair.singularChainComplexMap (TopPair.prodExcisionFst A B) (R ⊗ S)
 
-/-- The comparison on the middle terms: the relative shuffle map of `(X, A)` and `Y`, read in the
-total pair of the triple. -/
+/-- The comparison on the middle terms: the relative shuffle map of $`(X, A)` and {lean}`Y`, read in
+the total pair of the triple. -/
 private def shufflePairτ₂ :
     (TopPair.ofSubset A).singularChainComplex R ⊗ (toSSet.obj Y).chainComplex S ⟶
       (TauCeti.TopTriple.totalPair.obj
@@ -260,10 +280,11 @@ private theorem shufflePair_comm₁₂ :
         (Category.assoc _ _ _))))))).trans
     ((congrArg (_ ≫ ·) (Category.assoc _ _ _)).trans e₁).symm
 
-/-- The relative shuffle map of `(X, A)` and `Y`, followed by the quotient modulo the chains of
-`A × Y ∪ X × B`, vanishes on `C(X, A; R) ⊗ C(B; S)`: through the triple
-`(X × Y, A × Y ∪ X × B, A × Y)` it factors through the composite of the inclusions of the inner
-pair into the total pair and of the total pair into the outer pair, which is zero. -/
+/-- The relative shuffle map of $`(X, A)` and {lean}`Y`, followed by the quotient modulo the chains
+of $`A \times Y \cup X \times B`, vanishes on $`C(X, A; R) \otimes C(B; S)`: through the triple
+$`(X \times Y, A \times Y \cup X \times B, A \times Y)` it factors through the composite of the
+inclusions of the inner pair into the total pair and of the total pair into the outer pair, which is
+zero. -/
 private theorem shuffleRel_cokernel_condition :
     (𝟙 ((TopPair.ofSubset A).singularChainComplex R) ⊗ₘ
         (SSet.chainComplexMap (toSSet.map (TopPair.ofSubset B).map) S :
@@ -279,11 +300,13 @@ private theorem shuffleRel_cokernel_condition :
         ((TopPair.prodUnionTripleFst A B).singularChainComplexMap_innerToTotal_comp_totalToOuter
           (R ⊗ S))).trans comp_zero
 
-/-- **The shuffle map of a product of two pairs**,
-`C(X, A; R) ⊗ C(Y, B; S) ⟶ C(X × Y, A × Y ∪ X × B; R ⊗ S)`, induced by the shuffle map
-`C(X; R) ⊗ C(Y; S) ⟶ C(X × Y; R ⊗ S)` on the quotients. It is characterized by
-`TopCat.singularChainComplexπ_tensorHom_singularChainComplexπ_shufflePair`, and is a
-quasi-isomorphism when `A` and `B` are open (`TopCat.quasiIso_shufflePair_of_isOpen`). -/
+/-- *The shuffle map of a product of two pairs*,
+$`C(X, A; R) \otimes C(Y, B; S) \longrightarrow C(X \times Y, A \times Y \cup X \times B; R \otimes S)`,
+induced by the shuffle map $`C(X; R) \otimes C(Y; S) \longrightarrow C(X \times Y; R \otimes S)` on
+the quotients. It is characterized by
+{forward}`TopCat.singularChainComplexπ_tensorHom_singularChainComplexπ_shufflePair`, and is a
+quasi-isomorphism when {lean}`A` and {lean}`B` are open
+({forward}`TopCat.quasiIso_shufflePair_of_isOpen`). -/
 def shufflePair :
     (TopPair.ofSubset A).singularChainComplex R ⊗ (TopPair.ofSubset B).singularChainComplex S ⟶
       (TopPair.ofSubset (fst X Y ⁻¹' A ∪ snd X Y ⁻¹' B)).singularChainComplex (R ⊗ S) :=
@@ -301,8 +324,9 @@ private theorem shufflePair_comm₂₃ :
   have := hS.epi_g
   hS.exact.gIsCokernel.fac _ WalkingParallelPair.one
 
-/-- On `C(X, A; R) ⊗ C(Y; S)` the shuffle map of the product of pairs is the relative shuffle map
-of `(X, A)` and `Y`, followed by the quotient modulo the chains of `A × Y ∪ X × B`. -/
+/-- On $`C(X, A; R) \otimes C(Y; S)` the shuffle map of the product of pairs is the relative shuffle
+map of $`(X, A)` and {lean}`Y`, followed by the quotient modulo the chains of
+$`A \times Y \cup X \times B`. -/
 @[reassoc (attr := simp)]
 theorem id_tensorHom_singularChainComplexπ_shufflePair :
     (𝟙 ((TopPair.ofSubset A).singularChainComplex R) ⊗ₘ
@@ -314,9 +338,9 @@ theorem id_tensorHom_singularChainComplexπ_shufflePair :
   -- presented: as the total and outer pairs of the triple, or as `TopPair.ofSubset`.
   rfl
 
-/-- **The shuffle map of a product of pairs is induced by the shuffle map**: on
-`C(X; R) ⊗ C(Y; S)` it is the shuffle map followed by the projection to the relative chains of
-`(X × Y, A × Y ∪ X × B)`. -/
+/-- *The shuffle map of a product of pairs is induced by the shuffle map*: on
+$`C(X; R) \otimes C(Y; S)` it is the shuffle map followed by the projection to the relative chains
+of $`(X \times Y, A \times Y \cup X \times B)`. -/
 @[reassoc (attr := simp)]
 theorem singularChainComplexπ_tensorHom_singularChainComplexπ_shufflePair :
     ((TopPair.ofSubset A).singularChainComplexπ R ⊗ₘ
@@ -335,8 +359,8 @@ end Construction
 
 section Naturality
 
-/-- **Naturality of the shuffle map of a product of pairs** in maps of pairs `(X, A) ⟶ (X', A')`
-and `(Y, B) ⟶ (Y', B')`. -/
+/-- *Naturality of the shuffle map of a product of pairs* in maps of pairs
+$`(X, A) \longrightarrow (X', A')` and $`(Y, B) \longrightarrow (Y', B')`. -/
 @[reassoc]
 theorem shufflePair_naturality {X' Y' : TopCat.{w}} {A' : Set X'} {B' : Set Y'} (f : X ⟶ X')
     (hf : Set.MapsTo f A A') (g : Y ⟶ Y') (hg : Set.MapsTo g B B') :
@@ -384,9 +408,11 @@ theorem shufflePair_naturality {X' Y' : TopCat.{w}} {A' : Set X'} {B' : Set Y'} 
           (singularChainComplexπ_tensorHom_singularChainComplexπ_shufflePair X Y A B R S).symm
             ).trans (Category.assoc _ _ _)))
 
-/-- **Naturality of the shuffle map of a product of pairs in the coefficients**: morphisms
-`f : R ⟶ R'` and `g : S ⟶ S'` of coefficient objects intertwine the shuffle maps
-`C(X, A; R) ⊗ C(Y, B; S) ⟶ C(X × Y, A × Y ∪ X × B; R ⊗ S)` with the coefficient map of `f ⊗ g`. -/
+/-- *Naturality of the shuffle map of a product of pairs in the coefficients*: morphisms
+$`f : R \longrightarrow R'` and $`g : S \longrightarrow S'` of coefficient objects intertwine the
+shuffle maps
+$`C(X, A; R) \otimes C(Y, B; S) \longrightarrow C(X \times Y, A \times Y \cup X \times B; R \otimes S)`
+with the coefficient map of $`f \otimes g`. -/
 @[reassoc]
 theorem shufflePair_coefficient_naturality {R' S' : C} (f : R ⟶ R') (g : S ⟶ S') :
     (((SSetPair.chainComplexFunctor C).map f).app (TopPair.toSSetPair.obj (TopPair.ofSubset A)) ⊗ₘ
@@ -455,9 +481,10 @@ variable (p q n : ℕ) (h : p + q = n)
   [PreservesColimitsOfShape WalkingParallelPair
     (tensorRight (((TopPair.ofSubset B).singularChainComplex S).X ((ComplexShape.down ℕ).prev q)))]
 
-/-- **The relative cross product restricts to the product of pairs.** The image of
-`a × b ∈ Hₙ(X × Y, A × Y; R ⊗ S)` in `Hₙ(X × Y, A × Y ∪ X × B; R ⊗ S)` is the cross product of `a`
-with the image of `b` in `H_q(Y, B; S)`, through the shuffle map of the product of pairs. -/
+/-- *The relative cross product restricts to the product of pairs.* The image of
+$`a \times b \in H_n(X \times Y, A \times Y; R \otimes S)` in
+$`H_n(X \times Y, A \times Y \cup X \times B; R \otimes S)` is the cross product of $`a` with the
+image of $`b` in $`H_q(Y, B; S)`, through the shuffle map of the product of pairs. -/
 theorem singularHomologyCrossRel_comp_singularHomologyMap :
     singularHomologyCrossRel X Y A R S p q n h ≫
       TopPair.singularHomologyMap (TopPair.ofSubsetMap (𝟙 _) fun _ hz ↦ Or.inl hz :
@@ -491,10 +518,11 @@ theorem singularHomologyCrossRel_comp_singularHomologyMap :
   -- `rw` cannot reach in the target produced by `change`.
   exact (_ ≫= homologyMap_comp _ _ n).trans (Category.assoc _ _ _).symm
 
-/-- **The absolute cross product restricts to the product of pairs.** The image of the cross product
-`a × b ∈ Hₙ(X × Y; R ⊗ S)` of `a ∈ Hₚ(X; R)` and `b ∈ H_q(Y; S)` in
-`Hₙ(X × Y, A × Y ∪ X × B; R ⊗ S)` is the relative cross product of the images of `a` in
-`Hₚ(X, A; R)` and of `b` in `H_q(Y, B; S)`, through the shuffle map of the product of pairs. -/
+/-- *The absolute cross product restricts to the product of pairs.* The image of the cross product
+$`a \times b \in H_n(X \times Y; R \otimes S)` of $`a \in H_p(X; R)` and $`b \in H_q(Y; S)` in
+$`H_n(X \times Y, A \times Y \cup X \times B; R \otimes S)` is the relative cross product of the
+images of $`a` in $`H_p(X, A; R)` and of $`b` in $`H_q(Y, B; S)`, through the shuffle map of the
+product of pairs. -/
 theorem singularHomologyCross_comp_singularHomologyπ_union
     [PreservesColimitsOfShape WalkingParallelPair
       (tensorLeft (((toSSet.obj X).chainComplex R).homology p))] :
@@ -536,11 +564,11 @@ variable {X' Y' : TopCat.{w}} {A' : Set X'} {B' : Set Y'} (p q n : ℕ) (h : p +
   [PreservesColimitsOfShape WalkingParallelPair
     (tensorRight (((TopPair.ofSubset B').singularChainComplex S).X ((ComplexShape.down ℕ).prev q)))]
 
-/-- **Naturality of the relative cross product of a product of pairs on homology.** For maps of
-pairs `f : (X, A) ⟶ (X', A')` and `g : (Y, B) ⟶ (Y', B')`, the cross product of the images of
-`a ∈ Hₚ(X, A; R)` and `b ∈ H_q(Y, B; S)`, followed by the shuffle map of the product of `(X', A')`
-and `(Y', B')`, is the image under `f × g` of the cross product of `a` and `b` followed by the
-shuffle map of the product of `(X, A)` and `(Y, B)`. -/
+/-- *Naturality of the relative cross product of a product of pairs on homology.* For maps of pairs
+$`f : (X, A) \longrightarrow (X', A')` and $`g : (Y, B) \longrightarrow (Y', B')`, the cross product
+of the images of $`a \in H_p(X, A; R)` and $`b \in H_q(Y, B; S)`, followed by the shuffle map of the
+product of $`(X', A')` and $`(Y', B')`, is the image under $`f \times g` of the cross product of
+$`a` and $`b` followed by the shuffle map of the product of $`(X, A)` and $`(Y, B)`. -/
 @[reassoc]
 theorem homologyCross_comp_homologyMap_shufflePair_naturality (f : X ⟶ X')
     (hf : Set.MapsTo f A A') (g : Y ⟶ Y') (hg : Set.MapsTo g B B') :
@@ -570,9 +598,10 @@ end CrossNaturality
 
 section QuasiIso
 
-/-- The morphism from the sequence `C(X, A) ⊗ (C(B) ⟶ C(Y) ⟶ C(Y, B))` to the singular chain
-sequence of the triple `(X × Y, A × Y ∪ X × B, A × Y)` given by the relative shuffle maps and the
-shuffle map of the product of pairs. -/
+/-- The morphism from the sequence
+$`C(X, A) \otimes (C(B) \longrightarrow C(Y) \longrightarrow C(Y, B))` to the singular chain
+sequence of the triple $`(X \times Y, A \times Y \cup X \times B, A \times Y)` given by the relative
+shuffle maps and the shuffle map of the product of pairs. -/
 private def shufflePairShortComplexMap :
     tensorLeftShortComplex ((TopPair.ofSubset A).singularChainComplex R)
         ((TopPair.ofSubset B).singularChainComplexShortComplex S) ⟶
@@ -585,10 +614,12 @@ private def shufflePairShortComplexMap :
 
 variable {A B}
 
-/-- **The relative Eilenberg–Zilber theorem for an excisive product of pairs**: if the inclusion of
-pairs `(X × B, A × B) ⟶ (A × Y ∪ X × B, A × Y)` (`TopPair.prodExcisionFst`) induces isomorphisms on
-relative singular homology, then the shuffle map
-`C(X, A; R) ⊗ C(Y, B; S) ⟶ C(X × Y, A × Y ∪ X × B; R ⊗ S)` is a quasi-isomorphism. -/
+/-- *The relative Eilenberg–Zilber theorem for an excisive product of pairs*: if the inclusion of
+pairs $`(X \times B, A \times B) \longrightarrow (A \times Y \cup X \times B, A \times Y)`
+({name}`TopPair.prodExcisionFst`) induces isomorphisms on relative singular homology, then the
+shuffle map
+$`C(X, A; R) \otimes C(Y, B; S) \longrightarrow C(X \times Y, A \times Y \cup X \times B; R \otimes S)`
+is a quasi-isomorphism. -/
 theorem quasiIso_shufflePair_of_isIso
     (h : ∀ n, IsIso (TopPair.singularHomologyMap (TopPair.prodExcisionFst A B) (R ⊗ S) n)) :
     QuasiIso (shufflePair X Y A B R S) := by
@@ -602,9 +633,11 @@ theorem quasiIso_shufflePair_of_isIso
     (shortExact_tensorLeftShortComplex_singularChainComplexShortComplex X Y A B R S)
     ((TopPair.prodUnionTripleFst A B).shortExact_singularChainComplexShortComplex (R ⊗ S)) ‹_› ‹_›
 
-/-- **The relative Eilenberg–Zilber theorem for a product of pairs with covering interiors**: if
-the interiors of `A × Y` and `X × B` in `A × Y ∪ X × B` cover it, then the shuffle map
-`C(X, A; R) ⊗ C(Y, B; S) ⟶ C(X × Y, A × Y ∪ X × B; R ⊗ S)` is a quasi-isomorphism. -/
+/-- *The relative Eilenberg–Zilber theorem for a product of pairs with covering interiors*: if the
+interiors of $`A \times Y` and $`X \times B` in $`A \times Y \cup X \times B` cover it, then the
+shuffle map
+$`C(X, A; R) \otimes C(Y, B; S) \longrightarrow C(X \times Y, A \times Y \cup X \times B; R \otimes S)`
+is a quasi-isomorphism. -/
 theorem quasiIso_shufflePair
     (h : interior ((↑) ⁻¹' (fst X Y ⁻¹' A) : Set ↥(fst X Y ⁻¹' A ∪ snd X Y ⁻¹' B)) ∪
       interior ((↑) ⁻¹' (snd X Y ⁻¹' B) : Set ↥(fst X Y ⁻¹' A ∪ snd X Y ⁻¹' B)) = Set.univ) :
@@ -612,9 +645,10 @@ theorem quasiIso_shufflePair
   quasiIso_shufflePair_of_isIso X Y R S
     (TopPair.isIso_singularHomologyMap_prodExcisionFst (R ⊗ S) h)
 
-/-- **The relative Eilenberg–Zilber theorem for a product of open pairs**: for open `A ⊆ X` and
-`B ⊆ Y`, the shuffle map `C(X, A; R) ⊗ C(Y, B; S) ⟶ C(X × Y, A × Y ∪ X × B; R ⊗ S)` is a
-quasi-isomorphism. -/
+/-- *The relative Eilenberg–Zilber theorem for a product of open pairs*: for open $`A \subseteq X`
+and $`B \subseteq Y`, the shuffle map
+$`C(X, A; R) \otimes C(Y, B; S) \longrightarrow C(X \times Y, A \times Y \cup X \times B; R \otimes S)`
+is a quasi-isomorphism. -/
 theorem quasiIso_shufflePair_of_isOpen (hA : IsOpen A) (hB : IsOpen B) :
     QuasiIso (shufflePair X Y A B R S) :=
   quasiIso_shufflePair_of_isIso X Y R S
@@ -626,7 +660,8 @@ section Braiding
 
 variable [BraidedCategory C]
 
-/-- The swap `X × Y ⟶ Y × X` carries `A × Y ∪ X × B` into `B × X ∪ Y × A`. -/
+/-- The swap $`X \times Y \longrightarrow Y \times X` carries $`A \times Y \cup X \times B` into
+$`B \times X \cup Y \times A`. -/
 lemma mapsTo_braiding_hom_preimage_union :
     Set.MapsTo (β_ X Y).hom (fst X Y ⁻¹' A ∪ snd X Y ⁻¹' B) (fst Y X ⁻¹' B ∪ snd Y X ⁻¹' A) :=
   fun z hz ↦ by
@@ -634,11 +669,13 @@ lemma mapsTo_braiding_hom_preimage_union :
       braiding_hom_fst, braiding_hom_snd] at hz ⊢
     exact hz.symm
 
-/-- **The shuffle map of a product of pairs is graded commutative**: the Koszul braiding
-`C(X, A; R) ⊗ C(Y, B; S) ⟶ C(Y, B; S) ⊗ C(X, A; R)`, `x ⊗ y ↦ (-1)^(p * q) y ⊗ x` in bidegree
-`(p, q)`, followed by the shuffle map of `(Y, B) × (X, A)`, is the shuffle map of `(X, A) × (Y, B)`
-followed by the maps induced by the coefficient braiding `R ⊗ S ⟶ S ⊗ R` and the swap
-`X × Y ⟶ Y × X`. This descends `TopCat.tensorBraiding_hom_comp_shuffle` to relative chains. -/
+/-- *The shuffle map of a product of pairs is graded commutative*: the Koszul braiding
+$`C(X, A; R) \otimes C(Y, B; S) \longrightarrow C(Y, B; S) \otimes C(X, A; R)`,
+$`x \otimes y \mapsto (-1)^{p \cdot q} y \otimes x` in bidegree $`(p, q)`, followed by the shuffle
+map of $`(Y, B) \times (X, A)`, is the shuffle map of $`(X, A) \times (Y, B)` followed by the maps
+induced by the coefficient braiding $`R \otimes S \longrightarrow S \otimes R` and the swap
+$`X \times Y \longrightarrow Y \times X`. This descends
+{name}`TopCat.tensorBraiding_hom_comp_shuffle` to relative chains. -/
 @[reassoc]
 theorem tensorBraiding_hom_comp_shufflePair :
     (HomologicalComplex.tensorBraiding ((TopPair.ofSubset A).singularChainComplex R)
@@ -708,10 +745,11 @@ variable (p q n : ℕ) (h : p + q = n)
   [PreservesColimitsOfShape WalkingParallelPair
     (tensorRight (((TopPair.ofSubset A).singularChainComplex R).X ((ComplexShape.down ℕ).prev p)))]
 
-/-- **Graded commutativity of the cross product of pairs**: the maps induced by the coefficient
-braiding `R ⊗ S ⟶ S ⊗ R` and the swap `X × Y ⟶ Y × X` send the cross product `a × b` of
-`a ∈ Hₚ(X, A; R)` and `b ∈ H_q(Y, B; S)`, taken through the shuffle map of the product of pairs, to
-`(-1)^(p * q) b × a`. -/
+/-- *Graded commutativity of the cross product of pairs*: the maps induced by the coefficient
+braiding $`R \otimes S \longrightarrow S \otimes R` and the swap
+$`X \times Y \longrightarrow Y \times X` send the cross product $`a \times b` of
+$`a \in H_p(X, A; R)` and $`b \in H_q(Y, B; S)`, taken through the shuffle map of the product of
+pairs, to $`(-1)^{p \cdot q} b \times a`. -/
 @[reassoc]
 theorem homologyCross_comp_homologyMap_shufflePair_comp_braiding :
     homologyCross ((TopPair.ofSubset A).singularChainComplex R)

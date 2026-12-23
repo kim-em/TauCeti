@@ -9,45 +9,49 @@ public import TauCeti.AlgebraicTopology.Singular.LocalHomology.FixedPointIndex.R
 import Mathlib.Topology.UniformSpace.CompactConvergence
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.FixedPointIndex.Perturbation
 import TauCeti.Topology.Compactness.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fixed-point index is locally constant in the compact-open topology
 
-Let `X` be a Euclidean neighbourhood retract, `U ⊆ X` an open set with compact closure and `F₀` a
-continuous self-map of `X` with no fixed point on the frontier of `U`. The fixed points of `F₀` in
-`U` then form a compact set, the fixed points of `F₀` in the closure of `U`
-(`ContinuousMap.isCompact_setOf_comp_subtypeVal_apply_eq`), and the restriction of `F₀` to `U`
-has a fixed-point index (`ContinuousMap.retractFixedPointIndex`). This file shows that
-every self-map close enough to `F₀` in the compact-open topology of `C(X, X)` has the same index
-on `U` as `F₀` (`ContinuousMap.eventually_retractFixedPointIndex_comp_subtypeVal_eq`). Such a map
-has no fixed point on the frontier of `U` either (`ContinuousMap.eventually_forall_apply_ne`).
+Let $`X` be a Euclidean neighbourhood retract, $`U \subseteq X` an open set with compact closure and
+$`F_0` a continuous self-map of $`X` with no fixed point on the frontier of $`U`. The fixed points
+of $`F_0` in $`U` then form a compact set, the fixed points of $`F_0` in the closure of $`U`
+({name}`ContinuousMap.isCompact_setOf_comp_subtypeVal_apply_eq`), and the restriction of $`F_0` to
+$`U` has a fixed-point index ({name}`ContinuousMap.retractFixedPointIndex`). This file shows that
+every self-map close enough to $`F_0` in the compact-open topology of $`C(X, X)` has the same index
+on $`U` as $`F_0` ({forward}`ContinuousMap.eventually_retractFixedPointIndex_comp_subtypeVal_eq`).
+Such a map has no fixed point on the frontier of $`U` either
+({name (scope := "TauCeti.Topology.CompactOpen")}`ContinuousMap.eventually_forall_apply_ne`).
 
 So the index of a compact isolated part of the fixed set is computed by any small perturbation, for
 instance one whose fixed points are nondegenerate, where it becomes a signed count of fixed points.
-The perturbations are measured on the compact closure of `U` only, so they may be large elsewhere;
+The perturbations are measured on the compact closure of $`U` only, so they may be large elsewhere;
 for maps of a compact space this is uniform closeness.
 
-**The proof.** Read the maps in `ℝⁿ` through a neighbourhood retraction `(i, r)` of `X`
-(`TauCeti.NeighborhoodRetraction.transfer`). The stability theorem for the Euclidean index
-(`ContinuousMap.exists_pos_forall_fixedPointIndex_eq`) gives an open set `V ⊆ r⁻¹(U)` containing the
-images of the fixed points of `F₀` and a tolerance `δ > 0` such that every map `δ`-close to the
-reading of `F₀` on `V` has its index. Postcomposition with `i` is continuous for the compact-open
-topology, which is that of uniform convergence on compact sets, so every `F` close to `F₀` has
-`‖i (F x) - i (F₀ x)‖` as small as we like on the closure of `U`. On the compact set of the points
-of the closure of `U` that `i` does not send into `V`, the displacement `‖i (F₀ x) - i x‖` is
-bounded below, so such an `F` has no fixed point there; its fixed points in `U` are thus read in
-`V`, where excision (`ContinuousMap.fixedPointIndex_comp_inclusion`) and the stability theorem
-compute its index.
+*The proof.* Read the maps in $`\mathbb{R}^n` through a neighbourhood retraction $`(i, r)` of $`X`
+({name}`TauCeti.NeighborhoodRetraction.transfer`). The stability theorem for the Euclidean index
+({name}`ContinuousMap.exists_pos_forall_fixedPointIndex_eq`) gives an open set
+$`V \subseteq r^{-1}(U)` containing the images of the fixed points of $`F_0` and a tolerance
+$`\delta > 0` such that every map $`\delta`-close to the reading of $`F_0` on $`V` has its index.
+Postcomposition with $`i` is continuous for the compact-open topology, which is that of uniform
+convergence on compact sets, so every $`F` close to $`F_0` has $`\|i (F x) - i (F_0 x)\|` as small
+as we like on the closure of $`U`. On the compact set of the points of the closure of $`U` that $`i`
+does not send into $`V`, the displacement $`\|i (F_0 x) - i x\|` is bounded below, so such an $`F`
+has no fixed point there; its fixed points in $`U` are thus read in $`V`, where excision
+({name}`ContinuousMap.fixedPointIndex_comp_inclusion`) and the stability theorem compute its index.
 
 ## Main results
 
-* `ContinuousMap.eventually_retractFixedPointIndex_comp_subtypeVal_eq`: the index of a self-map of
-  a Euclidean neighbourhood retract on an open set with compact closure and no fixed point on its
-  frontier is locally constant in the compact-open topology.
+* {forward}`ContinuousMap.eventually_retractFixedPointIndex_comp_subtypeVal_eq`: the index of a
+  self-map of a Euclidean neighbourhood retract on an open set with compact closure and no fixed
+  point on its frontier is locally constant in the compact-open topology.
 
 ## References
 
-* A. Dold, *Lectures on Algebraic Topology*, Springer, 1972, Chapter VII, §5 (the fixed-point
+* A. Dold, _Lectures on Algebraic Topology_, Springer, 1972, Chapter VII, §5 (the fixed-point
   index of maps of Euclidean neighbourhood retracts).
 -/
 
@@ -59,11 +63,12 @@ namespace ContinuousMap
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- **The fixed-point index is locally constant in the compact-open topology.** Let `X` be a
-Euclidean neighbourhood retract, `U ⊆ X` an open set with compact closure, and `F₀` a continuous
-self-map of `X` with no fixed point on the frontier of `U`. Then every self-map `F` close enough to
-`F₀` in the compact-open topology has the same fixed-point index on `U` as `F₀`. The fixed points
-of `F₀` in `U` may be degenerate, and need not be isolated. -/
+/-- *The fixed-point index is locally constant in the compact-open topology.* Let {lean}`X` be a
+Euclidean neighbourhood retract, $`U \subseteq X` an open set with compact closure, and {lean}`F₀` a
+continuous self-map of {lean}`X` with no fixed point on the frontier of {lean}`U`. Then every
+self-map $`F` close enough to {lean}`F₀` in the compact-open topology has the same fixed-point index
+on {lean}`U` as {lean}`F₀`. The fixed points of {lean}`F₀` in {lean}`U` may be degenerate, and need
+not be isolated. -/
 theorem eventually_retractFixedPointIndex_comp_subtypeVal_eq [IsEuclideanNeighborhoodRetract X]
     {F₀ : C(X, X)} {U : Opens X} (hU : IsCompact (closure (U : Set X)))
     (hF₀ : ∀ x ∈ frontier (U : Set X), F₀ x ≠ x) :

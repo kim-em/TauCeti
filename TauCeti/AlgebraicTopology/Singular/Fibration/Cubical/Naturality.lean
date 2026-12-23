@@ -8,21 +8,23 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Fibration.Cubical.Serre
 public import TauCeti.AlgebraicTopology.Singular.Fibration.Naturality
 
+set_option doc.verso true
+
 /-!
 # Naturality of the first page of the cubical Serre spectral sequence
 
-Over a fixed base, a map of Serre fibrations acts on `E¹` by the sum of the maps on fibre
+Over a fixed base, a map of Serre fibrations acts on $`E^1` by the sum of the maps on fibre
 homology over the centres of cells. If these maps are isomorphisms, so is the induced map of
 cubical Serre spectral sequences from the first page on.
 
 These are the cubical counterparts of
-`TauCeti.TopCat.serreSpectralSequenceFirstPageXIsoSigma_hom_naturality` and
-`TauCeti.TopCat.isIso_serreSpectralSequenceMapOver`.
+{name}`TauCeti.TopCat.serreSpectralSequenceFirstPageXIsoSigma_hom_naturality` and
+{name}`TauCeti.TopCat.isIso_serreSpectralSequenceMapOver`.
 The comparison lets one track maps of total spaces in the fibration theorem with DG coefficients.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Chapter II.
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Chapter II.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Chapter 7.
 -/
@@ -53,8 +55,8 @@ theorem isIso_cubicalSerreSpectralSequenceMapOver (hf : f ≫ p' = p)
     (isIso_serreSpectralSequenceMapOver hp hp' R hf hfib)
 
 include hp hp' in
-/-- On `E¹_{k,q}` a map over the base acts by the maps on `Hq` of the fibres over the centres
-of the `k`-cells. -/
+/-- On $`E^1_{k,q}` a map over the base acts by the maps on $`H_q` of the fibres over the centres
+of the {lean}`k`-cells. -/
 @[reassoc]
 theorem cubicalSerreSpectralSequenceFirstPageXIsoSigma_hom_naturality (hf : f ≫ p' = p)
     (k q : ℕ) (pq : ℤ × ℤ) (hb : pq.2 = k - 1) (ha : pq.1 + pq.2 = -(q + k : ℕ)) :

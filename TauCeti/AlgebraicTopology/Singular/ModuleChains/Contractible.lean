@@ -10,27 +10,30 @@ public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.Algebra.Homology.SingleHomology
 public import TauCeti.AlgebraicTopology.Singular.Contractible
 public import TauCeti.AlgebraicTopology.Singular.ModuleChains.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Acyclicity of the singular chains of a contractible space
 
-The singular homology of a contractible space vanishes in positive degrees, and the reduced
-homology of a path-connected space vanishes in degree zero.  For chains with coefficients in a
-ring, this file states these facts on elements: a cycle of positive degree is a boundary, and a
-`0`-chain of augmentation zero is a boundary.  It also states them for the whole complex: the
-augmented singular chain complex of a contractible space is exact, that is, the augmentation onto
-the coefficient ring in degree `0` is a quasi-isomorphism (a `QuasiIso` instance). Conversely, a
-path-connected space whose chains have no homology in positive degrees has the homology of a point:
-the map to a point induces isomorphisms on singular homology
-(`TauCeti.isIso_singularHomologyMap_isTerminalPUnit_from_of_subsingleton`).
+The singular homology of a contractible space vanishes in positive degrees, and the reduced homology
+of a path-connected space vanishes in degree zero. For chains with coefficients in a ring, this file
+states these facts on elements: a cycle of positive degree is a boundary, and a $`0`-chain of
+augmentation zero is a boundary. It also states them for the whole complex: the augmented singular
+chain complex of a contractible space is exact, that is, the augmentation onto the coefficient ring
+in degree $`0` is a quasi-isomorphism (a {name}`QuasiIso` instance). Conversely, a path-connected
+space whose chains have no homology in positive degrees has the homology of a point: the map to a
+point induces isomorphisms on singular homology
+({forward}`TauCeti.isIso_singularHomologyMap_isTerminalPUnit_from_of_subsingleton`).
 
 ## Main results
 
-* `TauCeti.singularChains_exists_d_eq_of_d_eq_zero`: positive-degree cycles of a contractible
-  space are boundaries.
-* `TauCeti.singularChains_exists_d_eq_of_augment_eq_zero`: `0`-chains of augmentation zero of a
-  path-connected space are boundaries.
-* `TauCeti.quasiIso_singularChainsAugmentation`: the augmented singular chain complex of a
+* {forward}`TauCeti.singularChains_exists_d_eq_of_d_eq_zero`: positive-degree cycles of a
+  contractible space are boundaries.
+* {forward}`TauCeti.singularChains_exists_d_eq_of_augment_eq_zero`: $`0`-chains of augmentation zero
+  of a path-connected space are boundaries.
+* {forward}`TauCeti.quasiIso_singularChainsAugmentation`: the augmented singular chain complex of a
   contractible space is exact.
 -/
 
@@ -60,7 +63,7 @@ theorem singularChains_exists_d_eq_of_d_eq_zero (X : TopCat.{u}) [ContractibleSp
     ShortComplex.moduleCat_exact_iff] at hexact
   exact hexact z hz
 
-/-- In a connected simplicial set, the map from `0`-chains to the coproduct over the path
+/-- In a connected simplicial set, the map from $`0`-chains to the coproduct over the path
 components followed by the codiagonal is the augmentation, and the codiagonal is injective. -/
 private theorem singularAugment_eq_zero {X : TopCat.{u}} [PathConnectedSpace X]
     {z : ((TopCat.toSSet.obj X).chainComplex (ModuleCat.of k k)).X 0}
@@ -88,7 +91,7 @@ private theorem singularAugment_eq_zero {X : TopCat.{u}} [PathConnectedSpace X]
   calc w = (D ≫ ιc) w := by rw [hsec]; rfl
     _ = 0 := by rw [ModuleCat.comp_apply, h1, map_zero]
 
-/-- A `0`-chain of augmentation zero of the simplicial singular chains of a path-connected space
+/-- A $`0`-chain of augmentation zero of the simplicial singular chains of a path-connected space
 is a boundary. -/
 theorem singularChains_exists_d_eq_of_augment_eq_zero (X : TopCat.{u}) [PathConnectedSpace X]
     (z : ((singularChains k).obj X).X 0) (hz : singularAugment k X z = 0) :
@@ -101,8 +104,8 @@ theorem singularChains_exists_d_eq_of_augment_eq_zero (X : TopCat.{u}) [PathConn
   exact hexact z (singularAugment_eq_zero hz)
 
 variable (k) in
-/-- **The augmented singular chain complex of a contractible space is exact**: the augmentation
-is a quasi-isomorphism onto the coefficient ring in degree `0`. -/
+/-- *The augmented singular chain complex of a contractible space is exact*: the augmentation
+is a quasi-isomorphism onto the coefficient ring in degree $`0`. -/
 instance quasiIso_singularChainsAugmentation (X : TopCat.{u}) [ContractibleSpace X] :
     QuasiIso (singularChainsAugmentation k X) where
   quasiIsoAt m := by
@@ -135,8 +138,9 @@ instance quasiIso_singularChainsAugmentation (X : TopCat.{u}) [ContractibleSpace
           (Nat.succ_ne_zero m))
 
 variable (k) in
-/-- In a positive degree, the map from `Y` to a point induces an isomorphism on singular homology
-with coefficients in `k` exactly when the homology of `Y` vanishes in that degree. -/
+/-- In a positive degree, the map from {lean}`Y` to a point induces an isomorphism on singular
+homology with coefficients in {lean}`k` exactly when the homology of {lean}`Y` vanishes in that
+degree. -/
 theorem isIso_singularHomologyMap_isTerminalPUnit_from_succ_iff (Y : TopCat.{u}) (i : ℕ) :
     IsIso (((singularHomologyFunctor (ModuleCat.{u} k) (i + 1)).obj (ModuleCat.of k k)).map
         (TopCat.isTerminalPUnit.from Y)) ↔
@@ -148,9 +152,9 @@ theorem isIso_singularHomologyMap_isTerminalPUnit_from_succ_iff (Y : TopCat.{u})
     (i + 1)).2 (ModuleCat.isZero_iff_subsingleton.1 hpt)
 
 variable (k) in
-/-- **A path-connected space without positive-degree homology has the homology of a point**: with
-coefficients in `k`, the map to a point induces isomorphisms on singular homology in every degree.
-In degree zero both augmentations are isomorphisms. -/
+/-- *A path-connected space without positive-degree homology has the homology of a point*: with
+coefficients in {lean}`k`, the map to a point induces isomorphisms on singular homology in every
+degree. In degree zero both augmentations are isomorphisms. -/
 theorem isIso_singularHomologyMap_isTerminalPUnit_from_of_subsingleton (Y : TopCat.{u})
     [PathConnectedSpace Y] (hY : ∀ i, Subsingleton (((singularChains k).obj Y).homology (i + 1)))
     (q : ℕ) :

@@ -8,30 +8,34 @@ module
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Derivative
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Linear.Basic
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.OpenEmbedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps read in an oriented chart act on local orientations by the sign of their Jacobian
 
-Let `φ` be a chart of a `T₁` space `N` with values in a real normed space `F` of dimension `n + 1`,
-and let `u` be a local orientation of `N` at `z` which `φ`, followed by the translation taking
-`φ z` to the origin, carries to the local orientation of `F` at the origin selected by an
-orientation `ω` of `F`. A continuous map `σ : U → F` on an open neighbourhood `U` of `z` inside the
-source of `φ`, vanishing at `z` and nowhere else in `U`, whose reading in `φ` is differentiable at
-`φ z` with derivative `A` of nonzero determinant, carries `u` to `sign (det A)` times the local
-orientation selected by `ω`
-(`TauCeti.localHomologyMap_localOrientationEquiv_symm_eq_sign_det_smul`). This is the Euclidean
-computation `TauCeti.localHomologyMap_domRestrict_eq_sign_det_smul_of_hasFDerivAt` transported
-along the chart.
+Let $`\varphi` be a chart of a $`T_1` space $`N` with values in a real normed space $`F` of
+dimension $`n + 1`, and let $`u` be a local orientation of $`N` at $`z` which $`\varphi`, followed
+by the translation taking $`\varphi z` to the origin, carries to the local orientation of $`F` at
+the origin selected by an orientation $`\omega` of $`F`. A continuous map $`\sigma : U \to F` on an
+open neighbourhood $`U` of $`z` inside the source of $`\varphi`, vanishing at $`z` and nowhere else
+in $`U`, whose reading in $`\varphi` is differentiable at $`\varphi z` with derivative $`A` of
+nonzero determinant, carries $`u` to $`\operatorname{sign}(\det A)` times the local orientation
+selected by $`\omega`
+({forward}`TauCeti.localHomologyMap_localOrientationEquiv_symm_eq_sign_det_smul`). This is the
+Euclidean computation {name}`TauCeti.localHomologyMap_domRestrict_eq_sign_det_smul_of_hasFDerivAt`
+transported along the chart.
 
 ## Main results
 
-* `TauCeti.localHomologyMap_localOrientationEquiv_symm_eq_sign_det_smul`: a map into `F` with an
-  isolated zero acts on local homology at a regular zero by the sign of its Jacobian in an oriented
-  chart.
+* {forward}`TauCeti.localHomologyMap_localOrientationEquiv_symm_eq_sign_det_smul`: a map into $`F`
+  with an isolated zero acts on local homology at a regular zero by the sign of its Jacobian in an
+  oriented chart.
 
 ## References
 
-* G. E. Bredon, *Topology and Geometry*, Graduate Texts in Mathematics 139, Springer (1993),
+* G. E. Bredon, _Topology and Geometry_, Graduate Texts in Mathematics 139, Springer (1993),
   Chapter VI, §11 (local intersection numbers at transverse intersection points).
 -/
 
@@ -49,9 +53,10 @@ variable {N F : Type w} [TopologicalSpace N] [T1Space N] [NormedAddCommGroup F] 
   {n : ℕ}
 
 omit [T1Space N] in
-/-- A map `σ : U → F` read in a chart `φ` as `H`, with `H` differentiable at `φ z` with derivative
-`A` of nonzero determinant, acts on local homology at `z` as `sign (det A)` times the chart `φ`,
-translated so that `φ z` goes to the origin and restricted to `U`. -/
+/-- A map $`\sigma : U \to F` read in a chart {lean}`φ` as {lean}`H`, with {lean}`H` differentiable
+at {lean}`φ z` with derivative {lean}`A` of nonzero determinant, acts on local homology at {lean}`z`
+as $`\operatorname{sign}(\det A)` times the chart {lean}`φ`, translated so that {lean}`φ z` goes to
+the origin and restricted to {lean}`U`. -/
 private theorem localHomologyMap_eq_sign_det_smul_localHomologyMap_comp_inclusion
     (hF : finrank ℝ F = n + 1) (φ : OpenPartialHomeomorph N F) {z : N} {U : Set N} (hU : IsOpen U)
     (hz : z ∈ U) (hUφ : U ⊆ φ.source) (σ : C(U, F)) (hσz : σ ⁻¹' ({0} : Set F) ⊆ {⟨z, hz⟩})
@@ -114,14 +119,17 @@ private theorem localHomologyMap_eq_sign_det_smul_localHomologyMap_comp_inclusio
   -- `hτ` also rewrites the map inside the dependent preimage condition, which `rw` cannot.
   simp only [hτ]
 
-/-- **A map read in an oriented chart acts on local homology by the sign of its Jacobian.** Let
-`φ` be a chart of `N` with values in `F` which, followed by the translation taking `φ z` to the
-origin, carries a local orientation `u` of `N` at `z` to the local orientation of `F` selected by
-an orientation `ω`, and let `σ : U → F` be a continuous map on an open neighbourhood `U` of `z`
-inside the source of `φ`, vanishing at `z` and nowhere else in `U`. If `σ` read in `φ`, a map
-`H : F → F` with `H (φ x) = σ x` for `x ∈ U`, is differentiable at `φ z` with derivative `A` of
-nonzero determinant, then `σ : (U, U ∖ {z}) ⟶ (F, F ∖ {0})` carries `u`, read in `U` through
-excision, to `sign (det A)` times the local orientation of `F` at the origin selected by `ω`. -/
+/-- *A map read in an oriented chart acts on local homology by the sign of its Jacobian.* Let
+{lean}`φ` be a chart of {lean}`N` with values in {lean}`F` which, followed by the translation taking
+{lean}`φ z` to the origin, carries a local orientation {lean}`u` of {lean}`N` at {lean}`z` to the
+local orientation of {lean}`F` selected by an orientation {lean}`ω`, and let $`\sigma : U \to F` be
+a continuous map on an open neighbourhood {lean}`U` of {lean}`z` inside the source of {lean}`φ`,
+vanishing at {lean}`z` and nowhere else in {lean}`U`. If {lean}`σ` read in {lean}`φ`, a map
+$`H : F \to F` with $`H(\varphi(x)) = \sigma(x)` for $`x \in U`, is differentiable at {lean}`φ z`
+with derivative {lean}`A` of nonzero determinant, then
+$`\sigma : (U, U \setminus \{z\}) \longrightarrow (F, F \setminus \{0\})` carries {lean}`u`, read in
+{lean}`U` through excision, to $`\operatorname{sign}(\det A)` times the local orientation of
+{lean}`F` at the origin selected by {lean}`ω`. -/
 theorem localHomologyMap_localOrientationEquiv_symm_eq_sign_det_smul (hF : finrank ℝ F = n + 1)
     (φ : OpenPartialHomeomorph N F) {z : N} {U : Set N} (hU : IsOpen U) (hz : z ∈ U)
     (hUφ : U ⊆ φ.source) (u : LocalOrientation N z (n + 1)) {ω : Orientation ℝ F (Fin (n + 1))}

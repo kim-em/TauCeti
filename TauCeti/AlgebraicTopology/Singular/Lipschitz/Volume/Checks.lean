@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicTopology.Singular.Lipschitz.Mass
 import TauCeti.Geometry.Euclidean.Volume.Measure
 import TauCeti.AlgebraicTopology.SimplicialSet.TopAdj
 
+set_option doc.verso true
+
 /-!
 # Normalization and degenerate cases for simplex volume
 

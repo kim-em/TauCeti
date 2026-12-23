@@ -6,36 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.Singular.LefschetzNumber.Retract
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed points of path-connected group actions on spaces of nonzero Euler characteristic
 
-Let a path-connected topological group `G` act continuously on a compact Euclidean neighbourhood
-retract `X` of finite CW type, such as a compact boundaryless smooth manifold. A path from `1` to
-`g` in `G` gives a homotopy `(t, x) ↦ γ(t) • x` from the identity of `X` to the translation
-`x ↦ g • x`. So the translation has the Lefschetz number of the identity, the Euler characteristic
-`χ(X)`, and when `χ(X) ≠ 0` the Lefschetz fixed point theorem gives it a fixed point
-(`TauCeti.exists_smul_eq_self_of_eulerChar_ne_zero`).
+Let a path-connected topological group $`G` act continuously on a compact Euclidean neighbourhood
+retract $`X` of finite CW type, such as a compact boundaryless smooth manifold. A path from $`1` to
+$`g` in $`G` gives a homotopy $`(t, x) \mapsto \gamma(t) \cdot x` from the identity of $`X` to the
+translation $`x \mapsto g \cdot x`. So the translation has the Lefschetz number of the identity, the
+Euler characteristic $`\chi(X)`, and when $`\chi(X) \ne 0` the Lefschetz fixed point theorem gives
+it a fixed point ({forward}`TauCeti.exists_smul_eq_self_of_eulerChar_ne_zero`).
 
-For a homogeneous space `X = G ⧸ K` a fixed point of `g` is a coset `a K` with `g a K = a K`, that
-is `a⁻¹ g a ∈ K`. Hence if `G ⧸ K` has nonzero Euler characteristic, every element of `G` is
-conjugate into `K` (`Subgroup.exists_inv_mul_mul_mem_of_eulerChar_ne_zero`). For a maximal torus
-`T` of a compact connected Lie group, `χ(G ⧸ T)` is positive, and this is the topological proof
-that the conjugates of `T` cover `G`.
+For a homogeneous space $`X = G / K` a fixed point of $`g` is a coset $`aK` with $`gaK = aK`, that
+is $`a^{-1} g a \in K`. Hence if $`G / K` has nonzero Euler characteristic, every element of $`G` is
+conjugate into $`K` ({forward}`Subgroup.exists_inv_mul_mul_mem_of_eulerChar_ne_zero`). For a maximal
+torus $`T` of a compact connected Lie group, $`\chi(G / T)` is positive, and this is the topological
+proof that the conjugates of $`T` cover $`G`.
 
 ## Main results
 
-* `TauCeti.exists_smul_eq_self_of_eulerChar_ne_zero`: every element of a path-connected group
-  acting on a compact Euclidean neighbourhood retract of finite CW type and nonzero Euler
+* {forward}`TauCeti.exists_smul_eq_self_of_eulerChar_ne_zero`: every element of a path-connected
+  group acting on a compact Euclidean neighbourhood retract of finite CW type and nonzero Euler
   characteristic has a fixed point.
-* `Subgroup.exists_inv_mul_mul_mem_of_eulerChar_ne_zero`: if `G ⧸ K` is such a space, every
-  element of `G` is conjugate into `K`.
+* {forward}`Subgroup.exists_inv_mul_mul_mem_of_eulerChar_ne_zero`: if $`G / K` is such a space,
+  every element of $`G` is conjugate into $`K`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press 2002, Section 2.C (the Lefschetz
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press 2002, Section 2.C (the Lefschetz
   fixed point theorem).
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
   Chapter IV, § 1 (conjugacy of maximal tori via the Lefschetz fixed point theorem).
 -/
 
@@ -53,10 +56,10 @@ variable {G : Type*} [TopologicalSpace G] [Group G] [PathConnectedSpace G]
   {X : Type u} [TopologicalSpace X] [CompactSpace X] [IsEuclideanNeighborhoodRetract X]
   [FiniteCWType X] [MulAction G X] [ContinuousSMul G X]
 
-/-- **Fixed points of connected group actions.** Let a path-connected topological group `G` act
-continuously on a compact Euclidean neighbourhood retract `X` of finite CW type, such as a compact
-boundaryless smooth manifold. If the Euler characteristic of `X` is nonzero, every element of `G`
-has a fixed point in `X`. -/
+/-- *Fixed points of connected group actions.* Let a path-connected topological group {lean}`G` act
+continuously on a compact Euclidean neighbourhood retract {lean}`X` of finite CW type, such as a
+compact boundaryless smooth manifold. If the Euler characteristic of {lean}`X` is nonzero, every
+element of {lean}`G` has a fixed point in {lean}`X`. -/
 theorem exists_smul_eq_self_of_eulerChar_ne_zero (hχ : eulerChar X ≠ 0) (g : G) :
     ∃ x : X, g • x = x := by
   -- A path from `1` to `g` deforms the identity of `X` into the translation by `g`.
@@ -74,10 +77,11 @@ namespace Subgroup
 
 variable {G : Type u} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [PathConnectedSpace G]
 
-/-- **Conjugacy into a subgroup of nonzero Euler characteristic.** Let `K` be a subgroup of a
-path-connected topological group `G` whose coset space `G ⧸ K` is a compact Euclidean neighbourhood
-retract of finite CW type, as it is when `G` is a compact Lie group and `K` is closed. If
-`χ(G ⧸ K) ≠ 0`, every element of `G` is conjugate into `K`. -/
+/-- *Conjugacy into a subgroup of nonzero Euler characteristic.* Let {lean}`K` be a subgroup of a
+path-connected topological group {lean}`G` whose coset space $`G / K` is a compact Euclidean
+neighbourhood retract of finite CW type, as it is when {lean}`G` is a compact Lie group and
+{lean}`K` is closed. If $`\chi(G / K) \ne 0`, every element of {lean}`G` is conjugate into
+{lean}`K`. -/
 theorem exists_inv_mul_mul_mem_of_eulerChar_ne_zero (K : Subgroup G) [CompactSpace (G ⧸ K)]
     [IsEuclideanNeighborhoodRetract (G ⧸ K)] [FiniteCWType (G ⧸ K)] (hχ : eulerChar (G ⧸ K) ≠ 0)
     (g : G) : ∃ a : G, a⁻¹ * g * a ∈ K := by

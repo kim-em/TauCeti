@@ -11,107 +11,123 @@ import TauCeti.Algebra.Category.ModuleCat.SpanSingleton
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.IsFundamentalClass
 import TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance
 import TauCeti.AlgebraicTopology.Singular.Triple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental class of a compact manifold relative to its collared boundary
 
-Let `X` be a compact Hausdorff space, and let `ι : M → X` be an open embedding of a Hausdorff
-space `M` modelled on a real normed space `E` of finite dimension `n`, a topological `n`-manifold
-without boundary. Suppose that the complement of `ι(M)` is the image of a collared map
-`f : N → X` (`TauCeti.IsCollared`): there is an open embedding `c : N × [0, 1) → X` with
-`c (y, 0) = f y`. This is the situation of a compact topological manifold `X` with boundary
-`∂X = f(N)` and interior `M`. For a compact manifold with boundary the half-space charts collar the
-boundary locally (`TauCeti.isLocallyCollared_subtypeVal_boundary`,
-`TauCeti.isCollared_subtypeVal_boundary`), and for a compact manifold with corners the quadrant
-charts do
-(`TauCeti.isLocallyCollared_subtypeVal_boundary_modelWithCornersEuclideanQuadrant`,
-`TauCeti.isCollared_subtypeVal_boundary_modelWithCornersEuclideanQuadrant`). In both cases Brown's
-collaring theorem (`TauCeti.IsLocallyCollared.isCollared`) assembles local collars of a compact
-boundary into a global one, and the interior is a manifold without boundary
-(`ModelWithCorners.instChartedSpaceInterior`, `ModelWithCorners.range_subtypeVal_interior`).
+Let $`X` be a compact Hausdorff space, and let $`\iota : M \to X` be an open embedding of a
+Hausdorff space $`M` modelled on a real normed space $`E` of finite dimension $`n`, a topological
+$`n`-manifold without boundary. Suppose that the complement of $`\iota(M)` is the image of a
+collared map $`f : N \to X` ({name}`TauCeti.IsCollared`): there is an open embedding
+$`c : N \times [0, 1) \to X` with $`c(y, 0) = f(y)`. This is the situation of a compact topological
+manifold $`X` with boundary $`\partial X = f(N)` and interior $`M`. For a compact manifold with
+boundary the half-space charts collar the boundary locally
+({name (scope := "TauCeti.Geometry.Manifold.Boundary.Collar.Topological")}`TauCeti.isLocallyCollared_subtypeVal_boundary`,
+{name (scope := "TauCeti.Geometry.Manifold.Boundary.Collar.Topological")}`TauCeti.isCollared_subtypeVal_boundary`),
+and for a compact manifold with corners the quadrant charts do
+({name (scope := "TauCeti.Geometry.Manifold.Corners.Collar")}`TauCeti.isLocallyCollared_subtypeVal_boundary_modelWithCornersEuclideanQuadrant`,
+{name (scope := "TauCeti.Geometry.Manifold.Corners.Collar")}`TauCeti.isCollared_subtypeVal_boundary_modelWithCornersEuclideanQuadrant`).
+In both cases Brown's collaring theorem
+({name (scope := "TauCeti.Geometry.Manifold.Boundary.Collar.Brown")}`TauCeti.IsLocallyCollared.isCollared`)
+assembles local collars of a compact boundary into a global one, and the interior is a manifold
+without boundary ({name}`ModelWithCorners.instChartedSpaceInterior`,
+{name}`ModelWithCorners.range_subtypeVal_interior`).
 
-Let `R` be a module over a ring `Λ`. A family of local classes `α x ∈ Hₙ(M, M ∖ {x}; R)` invariant
-under transport along paths is the family of interior local images of exactly one class of
-`Hₙ(X, ∂X; R)` (`TauCeti.existsUnique_localHomologyRestriction_range_eq_of_invariant`): its image in
-`Hₙ(X, X ∖ {ι x}; R) ≅ Hₙ(M, M ∖ {x}; R)` is `α x` at every point `x` of the interior. The class
-is written in the local homology `Hₙ(X, X ∖ ι(M); R)` of `X` along `ι(M)`, since `X ∖ ι(M) = ∂X`.
-Two families give the *fundamental class of `X` relative to its boundary*:
+Let $`R` be a module over a ring $`\Lambda`. A family of local classes
+$`\alpha(x) \in H_n(M, M \setminus \{x\}; R)` invariant under transport along paths is the family of
+interior local images of exactly one class of $`H_n(X, \partial X; R)`
+({forward}`TauCeti.existsUnique_localHomologyRestriction_range_eq_of_invariant`): its image in
+$`H_n(X, X \setminus \{\iota(x)\}; R) \cong H_n(M, M \setminus \{x\}; R)` is $`\alpha x` at every
+point $`x` of the interior. The class is written in the local homology
+$`H_n(X, X \setminus \iota(M); R)` of $`X` along $`\iota(M)`, since
+$`X \setminus \iota(M) = \partial X`. Two families give the _fundamental class of $`X` relative to
+its boundary_:
 
-* with integral coefficients, the local orientations `o x` of an orientation `o` of `M` give the
-  class `o.fundamentalClassRel hn hι hιf hf` of `Hₙ(X, ∂X; ℤ)`. Its image in
-  `Hₙ(X, X ∖ ι(K); ℤ) ≅ Hₙ(M, M ∖ K; ℤ)` is the fundamental class of `M` along `K` for every
-  compact `K ⊆ M`, and reversing the orientation negates it;
-* with coefficients in a Dedekind-finite ring `K` whose only unit is `1`, such as `ZMod 2`, the
-  local homology `Hₙ(M, M ∖ {x}; K) ≅ K` has a single generator, and transport preserves it. So
-  `Hₙ(X, ∂X; K)` has exactly one class generating the local homology at every interior point
-  (`TauCeti.existsUnique_span_localHomologyRestriction_range_eq_top`), with no orientation of `M`:
-  the mod `2` fundamental class relative to the boundary.
+* with integral coefficients, the local orientations $`o(x)` of an orientation $`o` of $`M` give the
+  class {forward}`TauCeti.HomologicalOrientation.fundamentalClassRel` of
+  $`H_n(X, \partial X; \mathbb{Z})`. Its image in
+  $`H_n(X, X \setminus \iota(K); \mathbb{Z}) \cong H_n(M, M \setminus K; \mathbb{Z})` is the
+  fundamental class of $`M` along $`K` for every compact $`K \subseteq M`, and reversing the
+  orientation negates it;
+* with coefficients in a Dedekind-finite ring $`K` whose only unit is $`1`, such as {lean}`ZMod 2`,
+  the local homology $`H_n(M, M \setminus \{x\}; K) \cong K` has a single generator, and transport
+  preserves it. So $`H_n(X, \partial X; K)` has exactly one class generating the local homology at
+  every interior point ({forward}`TauCeti.existsUnique_span_localHomologyRestriction_range_eq_top`),
+  with no orientation of $`M`: the mod $`2` fundamental class relative to the boundary.
 
-The proof follows Hatcher. For `0 < t`, let `Cₜ = c(N × [0, t))` be the collar of depth less than
-`t` and `Kₜ = X ∖ Cₜ`. Then `Kₜ` is a compact subset of `ι(M)`, and the restriction
-`Hₙ(X, ∂X) ⟶ Hₙ(X, X ∖ Kₜ) = Hₙ(X, Cₜ)` is an isomorphism, by the long exact sequence of the
-triple `(X, Cₜ, ∂X)`: the collar coordinates deform `Cₜ` onto `∂X` relative to `∂X`
-(`TauCeti.IsCollar.collarDeformation`), so `H_*(Cₜ, ∂X)` vanishes. This comparison holds for
-coefficients in any abelian category
-(`TauCeti.IsCollar.isIso_localHomologyRestriction_compl_collarPart`). By excision,
-`Hₙ(X, X ∖ Kₜ) ≅ Hₙ(M, M ∖ ι⁻¹(Kₜ))`, in which the family `α` glues to a single class over the
-compact set `ι⁻¹(Kₜ)` (`TauCeti.existsUnique_localHomologyRestriction_eq_of_invariant`), and a
-class there is determined by its local images (`TauCeti.localHomology_ext_of_isCompact`). Every
-interior point lies in `Kₜ` for `t` small enough, and these classes are compatible as `t`
-decreases.
+The proof follows Hatcher. For $`0 < t`, let $`C_t = c(N \times [0, t))` be the collar of depth less
+than $`t` and $`K_t = X \setminus C_t`. Then $`K_t` is a compact subset of $`\iota(M)`, and the
+restriction $`H_n(X, \partial X) \longrightarrow H_n(X, X \setminus K_t) = H_n(X, C_t)` is an
+isomorphism, by the long exact sequence of the triple $`(X, C_t, \partial X)`: the collar
+coordinates deform $`C_t` onto $`\partial X` relative to $`\partial X`
+({name}`TauCeti.IsCollar.collarDeformation`), so $`H_*(C_t, \partial X)` vanishes. This comparison
+holds for coefficients in any abelian category
+({forward}`TauCeti.IsCollar.isIso_localHomologyRestriction_compl_collarPart`). By excision,
+$`H_n(X, X \setminus K_t) \cong H_n(M, M \setminus \iota^{-1}(K_t))`, in which the family $`\alpha`
+glues to a single class over the compact set $`\iota^{-1}(K_t)`
+({name}`TauCeti.existsUnique_localHomologyRestriction_eq_of_invariant`), and a class there is
+determined by its local images ({name}`TauCeti.localHomology_ext_of_isCompact`). Every interior
+point lies in $`K_t` for $`t` small enough, and these classes are compatible as $`t` decreases.
 
-The relative cycles representing these classes are the fundamental chains of `X` relative to its
+The relative cycles representing these classes are the fundamental chains of $`X` relative to its
 boundary. Through the cubical–singular comparison,
-`TopPair.exists_boundary_eq_of_singularHomologyδ_eq` lifts a relative class to a normalized
-cubical chain of `X` whose boundary is any prescribed cycle of `∂X` representing its image under
-the connecting morphism.
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Excision")}`TauCeti.TopPair.exists_boundary_eq_of_singularHomologyδ_eq`
+lifts a relative class to a normalized cubical chain of $`X` whose boundary is any prescribed cycle
+of $`\partial X` representing its image under the connecting morphism.
 
 ## Main definitions
 
-* `TauCeti.HomologicalOrientation.fundamentalClassRel`: the fundamental class
-  `[X, ∂X] ∈ Hₙ(X, ∂X; ℤ)` of a compact manifold `X` relative to its collared boundary.
+* {forward}`TauCeti.HomologicalOrientation.fundamentalClassRel`: the fundamental class
+  $`[X, \partial X] \in H_n(X, \partial X; \mathbb{Z})` of a compact manifold $`X` relative to its
+  collared boundary.
 
 ## Main results
 
-* `TauCeti.IsCollar.isIso_localHomologyRestriction_compl_collarPart`: for `0 < t`, the restriction
-  `Hₖ(X, ∂X) ⟶ Hₖ(X, Cₜ)` is an isomorphism, for coefficients in any abelian category.
-* `TauCeti.HomologicalOrientation.fundamentalClassRel_injective`: the relative fundamental class
-  determines the orientation.
-* `TauCeti.existsUnique_localHomologyRestriction_range_eq_of_invariant`: a transport-invariant
-  family of local classes of the interior, with coefficients in any module, is the family of
-  interior local images of exactly one class of `Hₙ(X, ∂X)`.
-* `TauCeti.existsUnique_span_localHomologyRestriction_range_eq_top`: when the coefficients form a
-  Dedekind-finite ring whose only unit is `1`, exactly one class of `Hₙ(X, ∂X)` generates the
-  local homology at every interior point.
-* `TauCeti.HomologicalOrientation.localHomologyRestriction_fundamentalClassRel`: the image of the
-  integral relative fundamental class in the local homology at every interior point is the local
-  orientation there.
-* `TauCeti.HomologicalOrientation.isLocalOrientation_localHomologyRestriction_fundamentalClassRel`:
+* {forward}`TauCeti.IsCollar.isIso_localHomologyRestriction_compl_collarPart`: for $`0 < t`, the
+  restriction $`H_k(X, \partial X) \longrightarrow H_k(X, C_t)` is an isomorphism, for coefficients
+  in any abelian category.
+* {forward}`TauCeti.HomologicalOrientation.fundamentalClassRel_injective`: the relative fundamental
+  class determines the orientation.
+* {forward}`TauCeti.existsUnique_localHomologyRestriction_range_eq_of_invariant`: a
+  transport-invariant family of local classes of the interior, with coefficients in any module, is
+  the family of interior local images of exactly one class of $`H_n(X, \partial X)`.
+* {forward}`TauCeti.existsUnique_span_localHomologyRestriction_range_eq_top`: when the coefficients
+  form a Dedekind-finite ring whose only unit is $`1`, exactly one class of $`H_n(X, \partial X)`
+  generates the local homology at every interior point.
+* {forward}`TauCeti.HomologicalOrientation.localHomologyRestriction_fundamentalClassRel`: the image
+  of the integral relative fundamental class in the local homology at every interior point is the
+  local orientation there.
+* {forward}`TauCeti.HomologicalOrientation.isLocalOrientation_localHomologyRestriction_fundamentalClassRel`:
   so it restricts to a local orientation at every interior point.
-* `TauCeti.HomologicalOrientation.eq_fundamentalClassRel`: it is the only class with this
+* {forward}`TauCeti.HomologicalOrientation.eq_fundamentalClassRel`: it is the only class with this
   property.
-* `TauCeti.HomologicalOrientation.localHomologyRestriction_fundamentalClassRel_image`: its image
-  along `ι(K)`, for compact `K ⊆ M`, is the fundamental class of `M` along `K`.
-* `TauCeti.HomologicalOrientation.fundamentalClassRel_ne_zero`: it is nonzero when `M` is
+* {forward}`TauCeti.HomologicalOrientation.localHomologyRestriction_fundamentalClassRel_image`: its
+  image along $`\iota(K)`, for compact $`K \subseteq M`, is the fundamental class of $`M` along
+  $`K`.
+* {forward}`TauCeti.HomologicalOrientation.fundamentalClassRel_ne_zero`: it is nonzero when $`M` is
   nonempty.
-* `TauCeti.HomologicalOrientation.fundamentalClassRel_neg`: reversing the orientation negates it.
-* `TauCeti.HomologicalOrientation.fundamentalClassRel_congr`: it does not depend on the collared map
-  presenting the boundary.
-* `TauCeti.HomologicalOrientation.localHomologyRestriction_uliftInt_fundamentalClassRel`: read with
-  coefficients `ℤ`, it restricts at an interior point `ι x` to the image under `ι` of the local
-  orientation at `x`.
+* {forward}`TauCeti.HomologicalOrientation.fundamentalClassRel_neg`: reversing the orientation
+  negates it.
+* {forward}`TauCeti.HomologicalOrientation.fundamentalClassRel_congr`: it does not depend on the
+  collared map presenting the boundary.
+* {forward}`TauCeti.HomologicalOrientation.localHomologyRestriction_uliftInt_fundamentalClassRel`:
+  read with coefficients $`\mathbb{Z}`, it restricts at an interior point $`\iota x` to the image
+  under $`\iota` of the local orientation at $`x`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 3.3, the fundamental
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 3.3, the fundamental
   class of a compact manifold with boundary through a collar (Lefschetz duality, Theorem 3.43), and
-  the `R`-orientations and mod `2` fundamental classes (Theorem 3.26).
-* M. Brown, *Locally flat imbeddings of topological manifolds*, Annals of Mathematics 75 (1962),
+  the $`R`-orientations and mod $`2` fundamental classes (Theorem 3.26).
+* M. Brown, _Locally flat imbeddings of topological manifolds_, Annals of Mathematics 75 (1962),
   331–341.
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Annals of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Annals of
   Mathematics 166 (2007), Lemma 2.2 and Appendix A, where fundamental chains relative to the
-  boundary of the compactified trajectory spaces, with coefficients in `ℤ/2`, form the representing
-  chain systems.
+  boundary of the compactified trajectory spaces, with coefficients in $`\mathbb{Z}/2`, form the
+  representing chain systems.
 -/
 
 public section
@@ -134,8 +150,9 @@ variable {X : Type w} {M N : Type*} [TopologicalSpace X] [TopologicalSpace N] {�
 include hc hιf
 
 omit hιf in
-/-- The relative homology of a pair `(T, S)` with `S = ∂X = f(N)` and `T` the collar `Cₜ` of
-positive depth vanishes: the collar coordinates deform `Cₜ` onto `∂X` relative to `∂X`. -/
+/-- The relative homology of a pair $`(T, S)` with $`S = \partial X = f(N)` and {lean}`T` the collar
+$`C_t` of positive depth vanishes: the collar coordinates deform $`C_t` onto $`\partial X` relative
+to $`\partial X`. -/
 private lemma isZero_singularHomology_of_eq_collarPart {S T : Set X} (hST : S ⊆ T)
     (hS : S = range f) {t : ℝ} (ht : 0 < t) (hT : T = collarPart c t) (k : ℕ) :
     IsZero ((TopPair.ofInclusion (X := TopCat.of X) hST).singularHomology R k) := by
@@ -143,9 +160,10 @@ private lemma isZero_singularHomology_of_eq_collarPart {S T : Set X} (hST : S �
   exact TopPair.isZero_singularHomology_ofInclusion_of_homotopyRel _ _
     (hc.collarDeformation ht) _ k
 
-/-- **Restriction to the complement of a collar is an isomorphism.** For `0 < t`, the restriction
-`Hₖ(X, ∂X) ⟶ Hₖ(X, Cₜ)` from the local homology along `ι(M)` to the local homology along
-`Kₜ = X ∖ Cₜ` is an isomorphism, by the long exact sequence of the triple `(X, Cₜ, ∂X)`. -/
+/-- *Restriction to the complement of a collar is an isomorphism.* For $`0 < t`, the restriction
+$`H_k(X, \partial X) \longrightarrow H_k(X, C_t)` from the local homology along $`\iota(M)` to the
+local homology along $`K_t = X \setminus C_t` is an isomorphism, by the long exact sequence of the
+triple $`(X, C_t, \partial X)`. -/
 theorem IsCollar.isIso_localHomologyRestriction_compl_collarPart {t : ℝ} (ht : 0 < t) (k : ℕ) :
     IsIso (localHomologyRestriction R (hc.compl_collarPart_subset_range hιf ht) k) := by
   have hsub : (range ι)ᶜ ⊆ (collarPart c t)ᶜᶜ := by
@@ -173,9 +191,10 @@ variable [T1Space X] [CompactSpace X] [T2Space M] {E : Type w} [NormedAddCommGro
   (hι : IsOpenEmbedding ι) (hιf : range ι = (range f)ᶜ)
 
 include hn hι hιf in
-/-- For `0 < t`, a transport-invariant family `α` of local classes glues over the compact set
-`ι⁻¹(Kₜ)`, `Kₜ = X ∖ Cₜ`, to a class of `Hₙ(M, M ∖ ι⁻¹(Kₜ))`, which excision carries to a class of
-`Hₙ(X, X ∖ Kₜ)` with local image the image of `α x` at every point `ι x` of `Kₜ`. -/
+/-- For $`0 < t`, a transport-invariant family {lean}`α` of local classes glues over the compact set
+$`\iota^{-1}(K_t)`, $`K_t = X \setminus C_t`, to a class of $`H_n(M, M \setminus \iota^{-1}(K_t))`,
+which excision carries to a class of $`H_n(X, X \setminus K_t)` with local image the image of
+$`\alpha x` at every point $`\iota x` of $`K_t`. -/
 private lemma exists_localHomologyRestriction_compl_collarPart_eq {c : N × Ico (0 : ℝ) 1 → X}
     (hc : IsCollar f c) (α : ∀ x : M, (localHomology R {x} n : ModuleCat.{w} Λ))
     (hα : ∀ {x y : FundamentalGroupoid M} (g : x ⟶ y),
@@ -189,19 +208,19 @@ private lemma exists_localHomologyRestriction_compl_collarPart_eq {c : N × Ico 
   rw [localHomologyMap_comp_localHomologyRestriction_singleton_apply _ hι _ hx, hδ x hx]
 
 include hn hιf in
-/-- **Relative classes with prescribed interior local classes.** Let `ι : M → X` be an open
-embedding of an `n`-manifold `M` into a compact `T₁` space `X`, such as a compact Hausdorff space,
-whose complement
-`∂X = X ∖ ι(M)` is the image of a collared map `f : N → X`, and let `R` be a module over a ring
-`Λ`. A family `α` of local classes `α x ∈ Hₙ(M, M ∖ {x}; R)` invariant under transport along paths
-is the family of interior local images of exactly one class of `Hₙ(X, ∂X; R)`, written as the
-local homology `Hₙ(X, X ∖ ι(M); R)` along `ι(M)`.
+/-- *Relative classes with prescribed interior local classes.* Let $`\iota : M \to X` be an open
+embedding of an {lean}`n`-manifold {lean}`M` into a compact $`T_1` space {lean}`X`, such as a
+compact Hausdorff space, whose complement $`\partial X = X \setminus \iota(M)` is the image of a
+collared map $`f : N \to X`, and let {lean}`R` be a module over a ring {lean}`Λ`. A family {lean}`α`
+of local classes $`\alpha(x) \in H_n(M, M \setminus \{x\}; R)` invariant under transport along paths
+is the family of interior local images of exactly one class of $`H_n(X, \partial X; R)`, written as
+the local homology $`H_n(X, X \setminus \iota(M); R)` along $`\iota(M)`.
 
 For integral coefficients and the local orientations of an orientation this is the fundamental
-class relative to the boundary, `TauCeti.HomologicalOrientation.fundamentalClassRel`; with
-coefficients in a Dedekind-finite ring whose only unit is `1` the generators of the local homology
+class relative to the boundary, {forward}`TauCeti.HomologicalOrientation.fundamentalClassRel`; with
+coefficients in a Dedekind-finite ring whose only unit is $`1` the generators of the local homology
 form such a family without any orientation
-(`TauCeti.existsUnique_span_localHomologyRestriction_range_eq_top`). -/
+({forward}`TauCeti.existsUnique_span_localHomologyRestriction_range_eq_top`). -/
 theorem existsUnique_localHomologyRestriction_range_eq_of_invariant (hf : IsCollared f)
     (α : ∀ x : M, (localHomology R {x} n : ModuleCat.{w} Λ))
     (hα : ∀ {x y : FundamentalGroupoid M} (g : x ⟶ y),
@@ -258,15 +277,17 @@ section SubsingletonUnits
 variable (K : Type w) [Ring K] [IsDedekindFiniteMonoid K] [Subsingleton Kˣ]
 
 include hn hι hιf in
-/-- **The fundamental class relative to the boundary when `1` is the only unit of the
-coefficients.** Let `ι : M → X` be an open embedding of an `n`-manifold `M` into a compact `T₁`
-space `X`, such as a compact Hausdorff space, whose complement `∂X = X ∖ ι(M)` is collared, as for
-a compact topological manifold with boundary or with corners. With coefficients in a ring `K`
-whose only unit is `1`, such as `ZMod 2`, and in which one-sided inverses are inverses, exactly one
-class of `Hₙ(X, ∂X; K)` generates the local homology `Hₙ(X, X ∖ {ι x}; K) ≅ K` at every interior
-point. No orientation of `M` is needed: the local homology of `M` at each point has a single
-generator, and these generators form a family invariant under transport. For `K = ZMod 2` this is
-the mod `2` fundamental class of `X` relative to its boundary (Hatcher, Section 3.3). -/
+/-- *The fundamental class relative to the boundary when $`1` is the only unit of the coefficients.*
+Let $`\iota : M \to X` be an open embedding of an {lean}`n`-manifold {lean}`M` into a compact $`T_1`
+space {lean}`X`, such as a compact Hausdorff space, whose complement
+$`\partial X = X \setminus \iota(M)` is collared, as for a compact topological manifold with
+boundary or with corners. With coefficients in a ring {lean}`K` whose only unit is $`1`, such as
+{lean}`ZMod 2`, and in which one-sided inverses are inverses, exactly one class of
+$`H_n(X, \partial X; K)` generates the local homology $`H_n(X, X \setminus \{\iota(x)\}; K) \cong K`
+at every interior point. No orientation of {lean}`M` is needed: the local homology of {lean}`M` at
+each point has a single generator, and these generators form a family invariant under transport. For
+{forward_lean}`K = ZMod 2` this is the mod $`2` fundamental class of {lean}`X` relative to its
+boundary (Hatcher, Section 3.3). -/
 theorem existsUnique_span_localHomologyRestriction_range_eq_top (hf : IsCollared f) :
     ∃! γ : (localHomology (ModuleCat.of K K) (range ι) n : ModuleCat.{w} K), ∀ x : M,
       Submodule.span K
@@ -313,12 +334,14 @@ private theorem existsUnique_fundamentalClassRel (hf : IsCollared f) :
 
 variable (hf : IsCollared f)
 
-/-- **The fundamental class of a compact manifold relative to its collared boundary.** Let
-`ι : M → X` be an open embedding of an oriented `n`-manifold `M` into a compact Hausdorff space
-`X` whose complement `∂X = X ∖ ι(M)` is the image of a collared map `f : N → X`. This is the unique
-class of `Hₙ(X, ∂X; ℤ)`, written as the local homology `Hₙ(X, X ∖ ι(M); ℤ)` along `ι(M)`, whose
-image in the local homology `Hₙ(X, X ∖ {ι x}; ℤ) ≅ Hₙ(M, M ∖ {x}; ℤ)` is the local orientation
-`o x` at every `x : M`. -/
+/-- *The fundamental class of a compact manifold relative to its collared boundary.* Let
+$`\iota : M \to X` be an open embedding of an oriented {lean}`n`-manifold {lean}`M` into a compact
+Hausdorff space {lean}`X` whose complement $`\partial X = X \setminus \iota(M)` is the image of a
+collared map $`f : N \to X`. This is the unique class of $`H_n(X, \partial X; \mathbb{Z})`, written
+as the local homology $`H_n(X, X \setminus \iota(M); \mathbb{Z})` along $`\iota(M)`, whose image in
+the local homology
+$`H_n(X, X \setminus \{\iota(x)\}; \mathbb{Z}) \cong H_n(M, M \setminus \{x\}; \mathbb{Z})` is the
+local orientation $`o(x)` at every $`x : M`. -/
 def fundamentalClassRel :
     localHomology (A := ModuleCat.{0} ℤ) (ModuleCat.of ℤ (ULift.{0} ℤ)) (range ι) n :=
   (o.existsUnique_fundamentalClassRel hn hι hιf hf).exists.choose
@@ -340,8 +363,8 @@ theorem isLocalOrientation_localHomologyRestriction_fundamentalClassRel {p : X}
   rw [o.localHomologyRestriction_fundamentalClassRel hn hι hιf hf x]
   exact (o x).property.map _
 
-/-- **Uniqueness of the relative fundamental class**: a class of `Hₙ(X, ∂X; ℤ)` restricting to the
-local orientation at every interior point is the relative fundamental class. -/
+/-- *Uniqueness of the relative fundamental class*: a class of $`H_n(X, \partial X; \mathbb{Z})`
+restricting to the local orientation at every interior point is the relative fundamental class. -/
 theorem eq_fundamentalClassRel
     {γ : localHomology (A := ModuleCat.{0} ℤ) (ModuleCat.of ℤ (ULift.{0} ℤ)) (range ι) n}
     (hγ : ∀ x : M, localHomologyRestriction (ModuleCat.of ℤ (ULift.{0} ℤ))
@@ -351,8 +374,8 @@ theorem eq_fundamentalClassRel
   (o.existsUnique_fundamentalClassRel hn hι hιf hf).unique hγ
     (o.localHomologyRestriction_fundamentalClassRel hn hι hιf hf)
 
-/-- The relative fundamental class does not depend on the collared map `f` presenting the boundary
-`∂X = X ∖ ι(M)`, only on the boundary itself. -/
+/-- The relative fundamental class does not depend on the collared map {lean}`f` presenting the
+boundary $`\partial X = X \setminus \iota(M)`, only on the boundary itself. -/
 theorem fundamentalClassRel_congr {N' : Type*} [TopologicalSpace N'] {f' : N' → X}
     (hιf' : range ι = (range f')ᶜ) (hf' : IsCollared f') :
     o.fundamentalClassRel hn hι hιf' hf' = o.fundamentalClassRel hn hι hιf hf :=
@@ -373,9 +396,9 @@ theorem fundamentalClassRel_injective :
     ← o₂.localHomologyRestriction_fundamentalClassRel hn hι hιf hf x]
   exact congrArg _ h
 
-/-- **The relative fundamental class along a compact set.** For compact `K ⊆ M`, the image of the
-relative fundamental class in `Hₙ(X, X ∖ ι(K); ℤ)` is the image under `ι` of the fundamental class
-of `M` along `K`. -/
+/-- *The relative fundamental class along a compact set.* For compact $`K \subseteq M`, the image of
+the relative fundamental class in $`H_n(X, X \setminus \iota(K); \mathbb{Z})` is the image under
+{lean}`ι` of the fundamental class of {lean}`M` along {lean}`K`. -/
 @[simp]
 theorem localHomologyRestriction_fundamentalClassRel_image {K : Set M} (hK : IsCompact K) :
     localHomologyRestriction (A := ModuleCat.{0} ℤ) (ModuleCat.of ℤ (ULift.{0} ℤ))
@@ -387,9 +410,9 @@ theorem localHomologyRestriction_fundamentalClassRel_image {K : Set M} (hK : IsC
   rw [← ConcreteCategory.comp_apply, localHomologyRestriction_comp]
   exact o.localHomologyRestriction_fundamentalClassRel hn hι hιf hf x
 
-/-- **The relative fundamental class is nonzero** when the interior `M` is nonempty: it restricts
-to a local orientation, a generator of the infinite cyclic local homology, at every interior
-point. -/
+/-- *The relative fundamental class is nonzero* when the interior {lean}`M` is nonempty: it
+restricts to a local orientation, a generator of the infinite cyclic local homology, at every
+interior point. -/
 theorem fundamentalClassRel_ne_zero [Nonempty M] : o.fundamentalClassRel hn hι hιf hf ≠ 0 := by
   obtain ⟨x⟩ := ‹Nonempty M›
   intro h₀
@@ -403,8 +426,9 @@ theorem fundamentalClassRel_ne_zero [Nonempty M] : o.fundamentalClassRel hn hι 
   rw [hz, map_zero] at h₁
   exact zero_ne_one h₁
 
-/-- The restriction of `d • [X, ∂X]` to an interior point `ι x` is nonzero exactly when `d ≠ 0`:
-it is `d` times the image of the local orientation at `x`, which has infinite order. -/
+/-- The restriction of $`d \cdot [X, \partial X]` to an interior point {lean}`ι x` is nonzero
+exactly when $`d \ne 0`: it is {lean}`d` times the image of the local orientation at {lean}`x`,
+which has infinite order. -/
 theorem localHomologyRestriction_zsmul_fundamentalClassRel_eq_zero_iff (d : ℤ) (x : M) :
     localHomologyRestriction (ModuleCat.of ℤ (ULift.{0} ℤ))
         (singleton_subset_iff.2 (mem_range_self x)) n
@@ -423,9 +447,10 @@ theorem fundamentalClassRel_neg :
   rw [map_neg, o.localHomologyRestriction_fundamentalClassRel hn hι hιf hf x, neg_apply,
     LocalOrientation.coe_neg, map_neg]
 
-/-- **The relative fundamental class at an interior point, with coefficients `ℤ`.** Read with
-coefficients `ℤ`, the relative fundamental class `[X, ∂X]` restricts in the local homology at an
-interior point `ι x` to the image under `ι` of the local orientation of `o` at `x`. -/
+/-- *The relative fundamental class at an interior point, with coefficients $`\mathbb{Z}`.* Read
+with coefficients $`\mathbb{Z}`, the relative fundamental class $`[X, \partial X]` restricts in the
+local homology at an interior point {lean}`ι x` to the image under {lean}`ι` of the local
+orientation of {lean}`o` at {lean}`x`. -/
 theorem localHomologyRestriction_uliftInt_fundamentalClassRel (x : M) :
     localHomologyRestriction (ModuleCat.of ℤ ℤ) (singleton_subset_iff.2 (mem_range_self x)) n
         ((TopPair.uliftIntSingularHomologyIso _ n).hom (o.fundamentalClassRel hn hι hιf hf)) =

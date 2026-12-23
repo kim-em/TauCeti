@@ -13,95 +13,103 @@ import TauCeti.Data.Set.Restrict
 import TauCeti.Topology.ContinuousOn.PuncturedNhds
 import TauCeti.Topology.MetricSpace.Pseudo.Defs
 import TauCeti.Topology.OpenPartialHomeomorph.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local index of a map at an isolated point of its fibre
 
-Let `M` and `N` be topological manifolds of the same dimension `n`, oriented by `o` and `o'`
-(`TauCeti.HomologicalOrientation`), and let `f : M → N` be continuous. A point `x` is *isolated in
-its fibre* when some open neighbourhood `U` of `x` meets `f⁻¹(f x)` only in `x`. Then `f`
-restricts to a map of pairs `(U, U ∖ {x}) → (N, N ∖ {f x})`. By excision the local homology
-`Hₙ(U, U ∖ {x}; ℤ)` is that of `M` at `x`, so the local orientation `o x` is a class there, and
-its image is an integer multiple of the local orientation `o' (f x)`. That integer is the
-**local index** `o.localIndex o' f x` of `f` at `x`. It does not depend on the choice of `U`
-(`TauCeti.HomologicalOrientation.localIndex_eq_iff`), only on the germ of `f` at `x`
-(`TauCeti.HomologicalOrientation.localIndex_congr`), and it is `0` by convention when `x` is not
-isolated in its fibre. It is natural under open embeddings
-(`TauCeti.HomologicalOrientation.localIndex_comap`): the local index of a map between open
-subsets, oriented by restriction, is that of any map of the ambient manifolds extending it near
-the point. In particular an open embedding of `M` into itself pulling `o` back to `o` has local
-index `1` everywhere (`TauCeti.HomologicalOrientation.localIndex_eq_one_of_comap_eq`).
+Let $`M` and $`N` be topological manifolds of the same dimension $`n`, oriented by $`o` and $`o'`
+({name}`TauCeti.HomologicalOrientation`), and let $`f : M \to N` be continuous. A point $`x` is
+*isolated in its fibre* when some open neighbourhood $`U` of $`x` meets $`f^{-1}(f x)` only in $`x`.
+Then $`f` restricts to a map of pairs $`(U, U \setminus \{x\}) \to (N, N \setminus \{f(x)\})`. By
+excision the local homology $`H_n(U, U \setminus \{x\}; \mathbb{Z})` is that of $`M` at $`x`, so the
+local orientation $`o(x)` is a class there, and its image is an integer multiple of the local
+orientation $`o'(f(x))`. That integer is the *local index* $`\operatorname{localIndex}(o, o', f, x)`
+of $`f` at $`x`. It does not depend on the choice of $`U`
+({forward}`TauCeti.HomologicalOrientation.localIndex_eq_iff`), only on the germ of $`f` at $`x`
+({forward}`TauCeti.HomologicalOrientation.localIndex_congr`), and it is $`0` by convention when $`x`
+is not isolated in its fibre. It is natural under open embeddings
+({forward}`TauCeti.HomologicalOrientation.localIndex_comap`): the local index of a map between open
+subsets, oriented by restriction, is that of any map of the ambient manifolds extending it near the
+point. In particular an open embedding of $`M` into itself pulling $`o` back to $`o` has local index
+$`1` everywhere ({forward}`TauCeti.HomologicalOrientation.localIndex_eq_one_of_comap_eq`).
 
-The local degree of `f` at a point `y` with finite fibre is the sum of the local indices at the
-points of the fibre (`TauCeti.HomologicalOrientation.localDegree_eq_sum_localIndex`): the
-fundamental class of `M` along the fibre decomposes as the sum of the local orientations at its
+The local degree of $`f` at a point $`y` with finite fibre is the sum of the local indices at the
+points of the fibre ({forward}`TauCeti.HomologicalOrientation.localDegree_eq_sum_localIndex`): the
+fundamental class of $`M` along the fibre decomposes as the sum of the local orientations at its
 points, each pushed forward from a small neighbourhood of that point. For a proper map onto a
 connected manifold the degree is therefore the sum of the local indices over any finite fibre
-(`TauCeti.HomologicalOrientation.degree_eq_sum_localIndex`). This is how a degree is computed by
-counting the preimages of a regular value with signs, once the local index at a regular point is
-identified with the sign of the Jacobian. At a point where `f` is a local homeomorphism the local
-index is `±1`
-(`TauCeti.HomologicalOrientation.localIndex_eq_one_or_eq_neg_one_of_isLocalHomeomorphOn`), so a
-proper map whose fibre over a point of a connected target is a single such point has degree `±1`.
+({forward}`TauCeti.HomologicalOrientation.degree_eq_sum_localIndex`). This is how a degree is
+computed by counting the preimages of a regular value with signs, once the local index at a regular
+point is identified with the sign of the Jacobian. At a point where $`f` is a local homeomorphism
+the local index is $`\pm1`
+({forward}`TauCeti.HomologicalOrientation.localIndex_eq_one_or_eq_neg_one_of_isLocalHomeomorphOn`),
+so a proper map whose fibre over a point of a connected target is a single such point has degree
+$`\pm1`.
 
-Local indices multiply under composition: if `f x` is isolated in its fibre under `g`, then the
-local index of `g ∘ f` at `x` is the local index of `g` at `f x` times that of `f` at `x`
-(`TauCeti.HomologicalOrientation.localIndex_comp`). The same holds without any condition on the
-fibres when `f` is an open embedding
-(`TauCeti.HomologicalOrientation.localIndex_comp_of_isOpenEmbedding`). This is how the local index
-behaves under changes of coordinates on the source or the target.
+Local indices multiply under composition: if $`f(x)` is isolated in its fibre under $`g`, then the
+local index of $`g \circ f` at $`x` is the local index of $`g` at $`f(x)` times that of $`f` at $`x`
+({forward}`TauCeti.HomologicalOrientation.localIndex_comp`). The same holds without any condition on
+the fibres when $`f` is an open embedding
+({forward}`TauCeti.HomologicalOrientation.localIndex_comp_of_isOpenEmbedding`). This is how the
+local index behaves under changes of coordinates on the source or the target.
 
-For maps into a finite-dimensional real normed space `F` of dimension `n` (while the source
-dimension `finrank ℝ E` need not equal `n`), the local index is stable under perturbations that are
-small compared with the displacement from the value at the point (Rouché's principle): if
-`‖g z - f z‖ < ‖f z - f x‖` on a punctured neighbourhood of `x`, then `f` and `g` have the same
-local index at `x` (`TauCeti.HomologicalOrientation.localIndex_eq_of_norm_sub_lt`), since in
-positive source dimension continuity gives `f x = g x` and the straight-line homotopy from `f` to
-`g` takes the value `f x` only at `x` near `x` (while in dimension zero either `n = 0` and `F` is
-subsingleton or the local homology of `M` vanishes). If instead `‖g z - f z‖ ≤ c ‖f z - f x‖` near
-`x` for a constant `c < 1`, the two local indices agree whether or not `x` is isolated in its fibre
-(`TauCeti.HomologicalOrientation.localIndex_eq_of_norm_sub_le`).
+For maps into a finite-dimensional real normed space $`F` of dimension $`n` (while the source
+dimension $`\operatorname{finrank}(\mathbb{R}, E)` need not equal $`n`), the local index is stable
+under perturbations that are small compared with the displacement from the value at the point
+(Rouché's principle): if $`\|g z - f z\| < \|f z - f x\|` on a punctured neighbourhood of $`x`, then
+$`f` and $`g` have the same local index at $`x`
+({forward}`TauCeti.HomologicalOrientation.localIndex_eq_of_norm_sub_lt`), since in positive source
+dimension continuity gives $`f(x) = g(x)` and the straight-line homotopy from $`f` to $`g` takes the
+value $`f(x)` only at $`x` near $`x` (while in dimension zero either $`n = 0` and $`F` is
+subsingleton or the local homology of $`M` vanishes). If instead
+$`\|g z - f z\| \le c \|f z - f x\|` near $`x` for a constant $`c < 1`, the two local indices agree
+whether or not $`x` is isolated in its fibre
+({forward}`TauCeti.HomologicalOrientation.localIndex_eq_of_norm_sub_le`).
 
 ## Main definitions
 
-* `TauCeti.HomologicalOrientation.localIndex o o' f x`: the local index of `f` at `x`.
+* {forward}`TauCeti.HomologicalOrientation.localIndex` applied to $`o`, $`o'`, $`f` and $`x`: the
+  local index of $`f` at $`x`.
 
 ## Main results
 
-* `TauCeti.HomologicalOrientation.localIndex_eq_iff`: the defining property of the local index,
-  in any open neighbourhood isolating `x` in its fibre.
-* `TauCeti.HomologicalOrientation.localIndex_congr`: maps agreeing near `x` have the same local
-  index at `x`.
-* `TauCeti.HomologicalOrientation.localIndex_comap`: the local index is natural under open
+* {forward}`TauCeti.HomologicalOrientation.localIndex_eq_iff`: the defining property of the local
+  index, in any open neighbourhood isolating $`x` in its fibre.
+* {forward}`TauCeti.HomologicalOrientation.localIndex_congr`: maps agreeing near $`x` have the same
+  local index at $`x`.
+* {forward}`TauCeti.HomologicalOrientation.localIndex_comap`: the local index is natural under open
   embeddings of the source and target, with the pulled-back orientations.
-* `TauCeti.HomologicalOrientation.localDegree_eq_sum_localIndex`: the local degree at a point with
-  finite fibre is the sum of the local indices over the fibre.
-* `TauCeti.HomologicalOrientation.localIndex_eq_localDegree_comp`: the local index is the local
-  degree of the restriction to an open set meeting the fibre only in the point.
-* `TauCeti.HomologicalOrientation.degree_eq_sum_localIndex`: the degree of a proper map onto a
-  preconnected manifold is the sum of the local indices over any finite fibre.
-* `TauCeti.HomologicalOrientation.localIndex_eq_one_or_eq_neg_one_of_isLocalHomeomorphOn`: a
-  local homeomorphism has local index `±1`.
-* `TauCeti.HomologicalOrientation.degree_eq_one_or_eq_neg_one_of_isLocalHomeomorphOn`: a proper
-  map with a one-point fibre, at whose point it is a local homeomorphism, has degree `±1`.
-* `TauCeti.HomologicalOrientation.degree_addRight`: translations of a finite-dimensional real
-  normed space have degree one, being properly homotopic to the identity, and so local index one
-  (`TauCeti.HomologicalOrientation.localIndex_addRight`).
-* `TauCeti.HomologicalOrientation.exists_eventuallyEq_and_localIndex_comap_eq`: the local index
-  of a map read in open coordinates `j : M → E`, `k : N → F` of finite-dimensional real normed
-  spaces is that of a map `E → F` agreeing with the coordinate expression near the point.
-* `TauCeti.HomologicalOrientation.localIndex_comp`: the chain rule for local indices.
-* `TauCeti.HomologicalOrientation.localIndex_comp_of_isOpenEmbedding`: the chain rule for local
-  indices along an open embedding.
-* `TauCeti.HomologicalOrientation.localIndex_eq_of_norm_sub_lt`,
-  `TauCeti.HomologicalOrientation.localIndex_eq_of_norm_sub_le`: Rouché's principle for the local
-  index.
+* {forward}`TauCeti.HomologicalOrientation.localDegree_eq_sum_localIndex`: the local degree at a
+  point with finite fibre is the sum of the local indices over the fibre.
+* {forward}`TauCeti.HomologicalOrientation.localIndex_eq_localDegree_comp`: the local index is the
+  local degree of the restriction to an open set meeting the fibre only in the point.
+* {forward}`TauCeti.HomologicalOrientation.degree_eq_sum_localIndex`: the degree of a proper map
+  onto a preconnected manifold is the sum of the local indices over any finite fibre.
+* {forward}`TauCeti.HomologicalOrientation.localIndex_eq_one_or_eq_neg_one_of_isLocalHomeomorphOn`:
+  a local homeomorphism has local index $`\pm1`.
+* {forward}`TauCeti.HomologicalOrientation.degree_eq_one_or_eq_neg_one_of_isLocalHomeomorphOn`: a
+  proper map with a one-point fibre, at whose point it is a local homeomorphism, has degree $`\pm1`.
+* {forward}`TauCeti.HomologicalOrientation.degree_addRight`: translations of a finite-dimensional
+  real normed space have degree one, being properly homotopic to the identity, and so local index
+  one ({forward}`TauCeti.HomologicalOrientation.localIndex_addRight`).
+* {forward}`TauCeti.HomologicalOrientation.exists_eventuallyEq_and_localIndex_comap_eq`: the local
+  index of a map read in open coordinates $`j : M \to E`, $`k : N \to F` of finite-dimensional real
+  normed spaces is that of a map $`E \to F` agreeing with the coordinate expression near the point.
+* {forward}`TauCeti.HomologicalOrientation.localIndex_comp`: the chain rule for local indices.
+* {forward}`TauCeti.HomologicalOrientation.localIndex_comp_of_isOpenEmbedding`: the chain rule for
+  local indices along an open embedding.
+* {forward}`TauCeti.HomologicalOrientation.localIndex_eq_of_norm_sub_lt`,
+  {forward}`TauCeti.HomologicalOrientation.localIndex_eq_of_norm_sub_le`: Rouché's principle for the
+  local index.
 
 ## References
 
-* A. Dold, *Lectures on Algebraic Topology*, Springer, 1972, Chapter VIII, §4 (the degree as a
+* A. Dold, _Lectures on Algebraic Topology_, Springer, 1972, Chapter VIII, §4 (the degree as a
   sum of local indices).
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.2, Proposition 2.30 (the degree of a map of spheres as a sum of local degrees).
 -/
 
@@ -123,9 +131,10 @@ variable {M N E : Type} [TopologicalSpace M] [T2Space M] [TopologicalSpace N]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M]
   {n : ℕ} (o : HomologicalOrientation M E n)
 
-/-- The image of the local orientation `o x` under the restriction of `f` to an open neighbourhood
-`U` of `x` meeting the fibre of `f` through `y` only in `x`, computed through the excision
-isomorphism of the local homology of `U` at `x` with that of `M`. -/
+/-- The image of the local orientation {lean}`o x` under the restriction of {lean}`f` to an open
+neighbourhood {lean}`U` of {lean}`x` meeting the fibre of {lean}`f` through {lean}`y` only in
+{lean}`x`, computed through the excision isomorphism of the local homology of {lean}`U` at {lean}`x`
+with that of {lean}`M`. -/
 private def localIndexClass (f : C(M, N)) {x : M} {y : N} {U : Set M} (hUo : IsOpen U)
     (hx : x ∈ U) (hU : ∀ z ∈ U, f z = y → z = x) :
     localHomology (A := ModuleCat.{0} ℤ) (ModuleCat.of ℤ (ULift.{0} ℤ)) ({y} : Set N) n :=
@@ -170,11 +179,12 @@ variable {M N E F : Type} [TopologicalSpace M] [T2Space M] [TopologicalSpace N] 
   {n : ℕ} (o : HomologicalOrientation M E n) (o' : HomologicalOrientation N F n)
 
 open scoped Classical in
-/-- The **local index** of `f : M → N` at `x ∈ M`: when `x` is isolated in its fibre `f⁻¹(f x)`,
-the integer `d` such that the restriction of `f` to an open neighbourhood `U` of `x` meeting the
-fibre only in `x` carries the local orientation `o x` to `d • o' (f x)` in `Hₙ(N, N ∖ {f x}; ℤ)`
-(`TauCeti.HomologicalOrientation.localIndex_eq_iff`), and `0` when `x` is not isolated in its
-fibre. -/
+/-- The *local index* of $`f : M \to N` at $`x \in M`: when {lean}`x` is isolated in its fibre
+$`f^{-1}(f x)`, the integer $`d` such that the restriction of {lean}`f` to an open neighbourhood
+$`U` of {lean}`x` meeting the fibre only in {lean}`x` carries the local orientation {lean}`o x` to
+$`d \cdot o'(f(x))` in $`H_n(N, N \setminus \{f(x)\}; \mathbb{Z})`
+({forward}`TauCeti.HomologicalOrientation.localIndex_eq_iff`), and $`0` when {lean}`x` is not
+isolated in its fibre. -/
 def localIndex (f : C(M, N)) (x : M) : ℤ :=
   if h : ∀ᶠ z in 𝓝[≠] x, f z ≠ f x then
     have hU := eventually_nhdsNE_ne_iff_exists_isOpen.1 h
@@ -182,8 +192,9 @@ def localIndex (f : C(M, N)) (x : M) : ℤ :=
       (o.localIndexClass f hU.choose_spec.1 hU.choose_spec.2.1 hU.choose_spec.2.2)).choose
   else 0
 
-/-- In an open neighbourhood `U` of `x` meeting the fibre of `f` through `y = f x` only in `x`, the
-restriction of `f` carries the local orientation `o x` to the local index times `o' y`. -/
+/-- In an open neighbourhood {lean}`U` of {lean}`x` meeting the fibre of {lean}`f` through
+{lean}`y = f x` only in {lean}`x`, the restriction of {lean}`f` carries the local orientation
+{lean}`o x` to the local index times {lean}`o' y`. -/
 theorem localHomologyMap_restrict_localOrientationEquiv_symm (f : C(M, N)) {x : M} {y : N}
     (hxy : f x = y) {U : Set M} (hUo : IsOpen U) (hx : x ∈ U) (hU : ∀ z ∈ U, f z = y → z = x) :
     localHomologyMap (ModuleCat.of ℤ (ULift.{0} ℤ)) (f.restrict U) (S := {⟨x, hx⟩}) (T := {y})
@@ -197,10 +208,10 @@ theorem localHomologyMap_restrict_localOrientationEquiv_symm (f : C(M, N)) {x : 
   refine Eq.trans ?_ ((isLocalOrientation_iff _ _ _).1 (o' (f x)).property _).choose_spec.symm
   exact o.localIndexClass_eq f hUo hV.choose_spec.1 hx hV.choose_spec.2.1 hU hV.choose_spec.2.2
 
-/-- **The defining property of the local index**: in an open neighbourhood `U` of `x` meeting the
-fibre of `f` through `y = f x` only in `x`, the local index is the integer `c` such that the
-restriction of `f` to `U` carries the local orientation `o x`, read in `U` through excision, to
-`c • o' y`. -/
+/-- *The defining property of the local index*: in an open neighbourhood {lean}`U` of {lean}`x`
+meeting the fibre of {lean}`f` through {lean}`y = f x` only in {lean}`x`, the local index is the
+integer {lean}`c` such that the restriction of {lean}`f` to {lean}`U` carries the local orientation
+{lean}`o x`, read in {lean}`U` through excision, to $`c \cdot o' y`. -/
 theorem localIndex_eq_iff (hF : finrank ℝ F = n) (f : C(M, N)) {x : M} {y : N} (hxy : f x = y)
     {U : Set M} (hUo : IsOpen U) (hx : x ∈ U) (hU : ∀ z ∈ U, f z = y → z = x) {c : ℤ} :
     o.localIndex o' f x = c ↔
@@ -216,8 +227,8 @@ theorem localIndex_of_frequently_eq (f : C(M, N)) {x : M} (h : ∃ᶠ z in 𝓝[
     o.localIndex o' f x = 0 := by
   rw [localIndex, dite_eq_right (not_eventually.2 (by simpa using h))]
 
-/-- If the source manifold's dimension differs from `n` while the target manifold has dimension
-`n`, every continuous map has local index `0` at `x`. -/
+/-- If the source manifold's dimension differs from {lean}`n` while the target manifold has
+dimension {lean}`n`, every continuous map has local index $`0` at {lean}`x`. -/
 theorem localIndex_eq_zero_of_finrank_ne (hE : finrank ℝ E ≠ n) (hF : finrank ℝ F = n)
     (f : C(M, N)) (x : M) : o.localIndex o' f x = 0 := by
   have hz := isZero_singularHomology_complSingleton_of_ne (A := ModuleCat.{0} ℤ)
@@ -230,8 +241,8 @@ theorem localIndex_eq_zero_of_finrank_ne (hE : finrank ℝ E ≠ n) (hF : finran
       IsOpenEmbedding.coe_localOrientationEquiv_symm, ho0, map_zero, map_zero]
   · exact o.localIndex_of_frequently_eq o' f (by simpa using not_eventually.1 hf)
 
-/-- **The local index only depends on the germ of the map**: maps agreeing on a neighbourhood of
-`x` have the same local index at `x`. -/
+/-- *The local index only depends on the germ of the map*: maps agreeing on a neighbourhood of
+{lean}`x` have the same local index at {lean}`x`. -/
 theorem localIndex_congr (hF : finrank ℝ F = n) {f g : C(M, N)} {x : M} (hfg : f =ᶠ[𝓝 x] g) :
     o.localIndex o' f x = o.localIndex o' g x := by
   have hfgx : f x = g x := hfg.eq_of_nhds
@@ -285,9 +296,10 @@ theorem localIndex_neg_right (hF : finrank ℝ F = n) (f : C(M, N)) (x : M) :
   · have h' : ∃ᶠ z in 𝓝[≠] x, f z = f x := by simpa using not_eventually.1 h
     rw [o.localIndex_of_frequently_eq (-o') f h', o.localIndex_of_frequently_eq o' f h', neg_zero]
 
-/-- **The local index in the whole source.** If `x` is the only point of `M` sent to `y = f x`,
-the local index of `f` at `x` is the integer `c` such that `f` carries the local orientation `o x`
-to `c • o' y`, with no isolating neighbourhood to choose. -/
+/-- *The local index in the whole source.* If {lean}`x` is the only point of {lean}`M` sent to
+{lean}`y = f x`, the local index of {lean}`f` at {lean}`x` is the integer {lean}`c` such that
+{lean}`f` carries the local orientation {lean}`o x` to $`c \cdot o' y`, with no isolating
+neighbourhood to choose. -/
 theorem localIndex_eq_iff_of_preimage_subset (hF : finrank ℝ F = n) (f : C(M, N)) {x : M} {y : N}
     (hxy : f x = y) (h : f ⁻¹' {y} ⊆ {x}) {c : ℤ} :
     o.localIndex o' f x = c ↔
@@ -300,9 +312,10 @@ theorem localIndex_eq_iff_of_preimage_subset (hF : finrank ℝ F = n) (f : C(M, 
   -- `f.comp ⟨Subtype.val, _⟩` is `f.restrict univ` by definition.
   rfl
 
-/-- **The local index only depends on the orientations at the point and its image**: if `o` and
-`p` agree at `x`, and `o'` and `p'` agree at `f x`, the two local indices of `f` at `x` agree. The
-orientations `p` and `p'` may be read in other model spaces. -/
+/-- *The local index only depends on the orientations at the point and its image*: if {lean}`o` and
+{lean}`p` agree at {lean}`x`, and {lean}`o'` and {lean}`p'` agree at {lean}`f x`, the two local
+indices of {lean}`f` at {lean}`x` agree. The orientations {lean}`p` and {lean}`p'` may be read in
+other model spaces. -/
 theorem localIndex_eq_localIndex_of_apply_eq {E' F' : Type} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [FiniteDimensional ℝ E'] [ChartedSpace E' M] [NormedAddCommGroup F']
     [NormedSpace ℝ F'] [FiniteDimensional ℝ F'] [ChartedSpace F' N]
@@ -311,9 +324,10 @@ theorem localIndex_eq_localIndex_of_apply_eq {E' F' : Type} [NormedAddCommGroup 
     o.localIndex o' f x = p.localIndex p' f x := by
   simp only [localIndex, localIndexClass, hx, hy]
 
-/-- **A nonzero local index detects the local orientation of the source.** If `f` has the same
-nonzero local index at `x` for the source orientations `o` and `p`, then `o` and `p` agree at `x`:
-otherwise `p x = -o x`, and the two local indices would be negatives of each other. -/
+/-- *A nonzero local index detects the local orientation of the source.* If {lean}`f` has the same
+nonzero local index at {lean}`x` for the source orientations {lean}`o` and {lean}`p`, then {lean}`o`
+and {lean}`p` agree at {lean}`x`: otherwise {lean}`p x = -o x`, and the two local indices would be
+negatives of each other. -/
 theorem apply_eq_of_localIndex_eq_left (hE : finrank ℝ E = n) (hF : finrank ℝ F = n) {E' : Type}
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E'] [ChartedSpace E' M]
     {p : HomologicalOrientation M E' n} (f : C(M, N)) {x : M}
@@ -330,10 +344,10 @@ theorem apply_eq_of_localIndex_eq_left (hE : finrank ℝ E = n) (hF : finrank �
         localIndex_neg_left o o' hF]
     omega
 
-/-- **A nonzero local index detects the local orientation of the target.** If `f` has the same
-nonzero local index at `x` for the target orientations `o'` and `p'`, then `o'` and `p'` agree at
-`f x`: otherwise `p' (f x) = -o' (f x)`, and the two local indices would be negatives of each
-other. -/
+/-- *A nonzero local index detects the local orientation of the target.* If {lean}`f` has the same
+nonzero local index at {lean}`x` for the target orientations {lean}`o'` and {lean}`p'`, then
+{lean}`o'` and {lean}`p'` agree at {lean}`f x`: otherwise {lean}`p' (f x) = -o' (f x)`, and the two
+local indices would be negatives of each other. -/
 theorem apply_eq_of_localIndex_eq_right (hF : finrank ℝ F = n) {F' : Type} [NormedAddCommGroup F']
     [NormedSpace ℝ F'] [FiniteDimensional ℝ F'] [ChartedSpace F' N]
     {p' : HomologicalOrientation N F' n} (f : C(M, N)) {x : M}
@@ -361,10 +375,10 @@ variable {M N E F : Type} [TopologicalSpace M] [T2Space M] [TopologicalSpace N] 
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] [ChartedSpace F N]
   {n : ℕ} (o : HomologicalOrientation M E n) (o' : HomologicalOrientation N F n)
 
-/-- If `W` is an open neighbourhood of `x` meeting the fibre of `f` through `f x` only in `x` on
-which `g ∘ j = k ∘ f`, then the restriction of `g` to `j '' W` carries the local orientation
-`o (j x)` (read in `j '' W` through excision) to `(o.comap hj).localIndex (o'.comap hk) f x` times
-`o' (k (f x))`. -/
+/-- If {lean}`W` is an open neighbourhood of {lean}`x` meeting the fibre of {lean}`f` through
+{lean}`f x` only in {lean}`x` on which $`g \circ j = k \circ f`, then the restriction of {lean}`g`
+to $`j '' W` carries the local orientation {lean}`o (j x)` (read in $`j '' W` through excision) to
+{lean}`(o.comap hj).localIndex (o'.comap hk) f x` times {lean}`o' (k (f x))`. -/
 private theorem localHomologyMap_restrict_comap_eq {U V : Type} [TopologicalSpace U]
     [T2Space U] [ChartedSpace E U] [TopologicalSpace V] [T2Space V] [ChartedSpace F V]
     {j : U → M} (hj : IsOpenEmbedding j) {k : V → N} (hk : IsOpenEmbedding k)
@@ -425,11 +439,11 @@ private theorem localHomologyMap_restrict_comap_eq {U V : Type} [TopologicalSpac
   exact (ConcreteCategory.comp_apply _ _ _).symm.trans
     ((ConcreteCategory.congr_hom hmaps _).trans (ConcreteCategory.comp_apply _ _ _))
 
-/-- **The local index is natural under open embeddings.** Let `j : U → M` and `k : V → N` be
-open embeddings, and let `f : U → V` and `g : M → N` satisfy `g ∘ j = k ∘ f` near `x`. Then the
-local index of `f` at `x`, for the orientations pulled back along `j` and `k`, is the local index
-of `g` at `j x`. In particular the local index of a map between open subsets is computed in the
-ambient manifolds. -/
+/-- *The local index is natural under open embeddings.* Let $`j : U \to M` and $`k : V \to N` be
+open embeddings, and let $`f : U \to V` and $`g : M \to N` satisfy $`g \circ j = k \circ f` near
+{lean}`x`. Then the local index of {lean}`f` at {lean}`x`, for the orientations pulled back along
+{lean}`j` and {lean}`k`, is the local index of {lean}`g` at {lean}`j x`. In particular the local
+index of a map between open subsets is computed in the ambient manifolds. -/
 theorem localIndex_comap (hF : finrank ℝ F = n) {U V : Type} [TopologicalSpace U] [T2Space U]
     [ChartedSpace E U] [TopologicalSpace V] [T2Space V] [ChartedSpace F V] {j : U → M}
     (hj : IsOpenEmbedding j) {k : V → N} (hk : IsOpenEmbedding k) {f : C(U, V)} {g : C(M, N)}
@@ -454,10 +468,10 @@ theorem localIndex_comap (hF : finrank ℝ F = n) {U V : Type} [TopologicalSpace
     rw [(o.comap hj).localIndex_of_frequently_eq (o'.comap hk) f hf,
       o.localIndex_of_frequently_eq o' g hg]
 
-/-- **The chain rule for local indices.** If `f x` is isolated in its fibre under `g`, the local
-index of `g ∘ f` at `x` is the product of the local index of `g` at `f x` and that of `f` at `x`.
-When `x` is not isolated in its fibre under `f`, neither is it under `g ∘ f`, and both sides
-vanish. -/
+/-- *The chain rule for local indices.* If {lean}`f x` is isolated in its fibre under {lean}`g`, the
+local index of $`g \circ f` at {lean}`x` is the product of the local index of {lean}`g` at
+{lean}`f x` and that of {lean}`f` at {lean}`x`. When {lean}`x` is not isolated in its fibre under
+{lean}`f`, neither is it under $`g \circ f`, and both sides vanish. -/
 theorem localIndex_comp {P G : Type} [TopologicalSpace P] [T2Space P] [NormedAddCommGroup G]
     [NormedSpace ℝ G] [FiniteDimensional ℝ G] [ChartedSpace G P]
     (o'' : HomologicalOrientation P G n) (hG : finrank ℝ G = n) {f : C(M, N)} {g : C(N, P)}
@@ -507,11 +521,11 @@ theorem localIndex_comp {P G : Type} [TopologicalSpace P] [T2Space P] [NormedAdd
     map_zsmul, o'.localHomologyMap_restrict_localOrientationEquiv_symm o'' g rfl hVo hxV hV,
     smul_smul, mul_comm]
 
-/-- **The chain rule for local indices along an open embedding.** If `f` is an open embedding, the
-local index of `g ∘ f` at `x` is the product of the local index of `g` at `f x` and that of `f`
-at `x`, with no condition on the fibres: when `f x` is not isolated in its fibre under `g`,
-neither is `x` under `g ∘ f`, since `f` identifies the punctured neighbourhoods of `x` and of
-`f x`. -/
+/-- *The chain rule for local indices along an open embedding.* If {lean}`f` is an open embedding,
+the local index of $`g \circ f` at {lean}`x` is the product of the local index of {lean}`g` at
+{lean}`f x` and that of {lean}`f` at {lean}`x`, with no condition on the fibres: when {lean}`f x` is
+not isolated in its fibre under {lean}`g`, neither is {lean}`x` under $`g \circ f`, since {lean}`f`
+identifies the punctured neighbourhoods of {lean}`x` and of {lean}`f x`. -/
 theorem localIndex_comp_of_isOpenEmbedding {P G : Type} [TopologicalSpace P] [T2Space P]
     [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G] [ChartedSpace G P]
     (o'' : HomologicalOrientation P G n) (hG : finrank ℝ G = n) {f : C(M, N)} {g : C(N, P)}
@@ -535,8 +549,8 @@ variable {M N E F : Type} [TopologicalSpace M] [T2Space M] [TopologicalSpace N] 
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] [ChartedSpace F N]
   {n : ℕ} (o : HomologicalOrientation M E n) (o' : HomologicalOrientation N F n)
 
-/-- The local orientation at a point `x` of a finite set `S`, pushed forward from the complement of
-`S ∖ {x}` to a class of `Hₙ(M, M ∖ S)`. -/
+/-- The local orientation at a point {lean}`x` of a finite set {lean}`S`, pushed forward from the
+complement of {lean}`S \ {x}` to a class of $`H_n(M, M \setminus S)`. -/
 private def compClass {S : Set M} (hS : S.Finite) (x : M) :
     localHomology (A := ModuleCat.{0} ℤ) (ModuleCat.of ℤ (ULift.{0} ℤ)) S n :=
   localHomologyMap (ModuleCat.of ℤ (ULift.{0} ℤ)) ⟨Subtype.val, continuous_subtypeVal⟩
@@ -544,7 +558,7 @@ private def compClass {S : Set M} (hS : S.Finite) (x : M) :
     (((hS.sdiff.isClosed.isOpen_compl).isOpenEmbedding_subtypeVal.localOrientationEquiv
       ⟨x, fun h ↦ h.2 rfl⟩ n).symm (o x)).val
 
-/-- The class of `x` restricts to the local orientation `o x` at `x`. -/
+/-- The class of {lean}`x` restricts to the local orientation {lean}`o x` at {lean}`x`. -/
 private theorem localHomologyRestriction_compClass_self {S : Set M} (hS : S.Finite) {x : M}
     (hx : x ∈ S) :
     localHomologyRestriction (ModuleCat.of ℤ (ULift.{0} ℤ)) (singleton_subset_iff.2 hx) n
@@ -553,8 +567,9 @@ private theorem localHomologyRestriction_compClass_self {S : Set M} (hS : S.Fini
   exact IsOpenEmbedding.localHomologyMap_localOrientationEquiv_symm
     (hS.sdiff.isClosed.isOpen_compl).isOpenEmbedding_subtypeVal ⟨x, fun h ↦ h.2 rfl⟩ (o x) _
 
-/-- The class of `x` restricts to `0` at every other point `x'` of `S`: the complement of
-`S ∖ {x}` misses `x'`, so the restriction factors through `Hₙ(U, U) = 0`. -/
+/-- The class of {lean}`x` restricts to $`0` at every other point {lean}`x'` of {lean}`S`: the
+complement of {lean}`S \ {x}` misses {lean}`x'`, so the restriction factors through
+$`H_n(U, U) = 0`. -/
 private theorem localHomologyRestriction_compClass_of_ne {S : Set M} (hS : S.Finite) {x x' : M}
     (hx' : x' ∈ S) (hxx' : x ≠ x') :
     localHomologyRestriction (ModuleCat.of ℤ (ULift.{0} ℤ)) (singleton_subset_iff.2 hx') n
@@ -565,7 +580,8 @@ private theorem localHomologyRestriction_compClass_of_ne {S : Set M} (hS : S.Fin
   rintro ⟨z, hz : (z : M) = x'⟩
   exact z.property ⟨hz ▸ hx', fun h ↦ hxx' (hz ▸ h).symm⟩
 
-/-- The classes of the points of a finite set `S` sum to the fundamental class along `S`. -/
+/-- The classes of the points of a finite set {lean}`S` sum to the fundamental class along
+{lean}`S`. -/
 private theorem sum_compClass (hE : finrank ℝ E = n) {S : Set M} (hS : S.Finite) :
     ∑ x ∈ hS.toFinset, o.compClass hS x = o.fundamentalClassOn hE hS.isCompact := by
   refine o.eq_fundamentalClassOn hE hS.isCompact fun x' hx' ↦ ?_
@@ -573,9 +589,9 @@ private theorem sum_compClass (hE : finrank ℝ E = n) {S : Set M} (hS : S.Finit
     fun x _ hxx' ↦ o.localHomologyRestriction_compClass_of_ne hS hx' hxx',
     o.localHomologyRestriction_compClass_self hS hx']
 
-/-- **The local degree is the sum of the local indices over the fibre**: if the fibre of `f` over
-`y` is finite, the local degree of `f` at `y` is the sum of the local indices of `f` at the points
-of the fibre. -/
+/-- *The local degree is the sum of the local indices over the fibre*: if the fibre of {lean}`f`
+over {lean}`y` is finite, the local degree of {lean}`f` at {lean}`y` is the sum of the local indices
+of {lean}`f` at the points of the fibre. -/
 theorem localDegree_eq_sum_localIndex (hE : finrank ℝ E = n) (hF : finrank ℝ F = n) (f : C(M, N))
     {y : N} (hy : (f ⁻¹' {y}).Finite) :
     o.localDegree o' hE f y = ∑ x ∈ hy.toFinset, o.localIndex o' f x := by
@@ -590,8 +606,8 @@ theorem localDegree_eq_sum_localIndex (hE : finrank ℝ E = n) (hF : finrank ℝ
   exact o.localHomologyMap_restrict_localOrientationEquiv_symm o' f (hy.mem_toFinset.1 hx)
     hy.sdiff.isClosed.isOpen_compl (fun h ↦ h.2 rfl) fun z hz hfz ↦ by_contra fun h ↦ hz ⟨hfz, h⟩
 
-/-- If `x` is the only point of `M` sent to `y`, the local degree of `f` at `y` is the local index
-of `f` at `x`. -/
+/-- If {lean}`x` is the only point of {lean}`M` sent to {lean}`y`, the local degree of {lean}`f` at
+{lean}`y` is the local index of {lean}`f` at {lean}`x`. -/
 theorem localDegree_eq_localIndex (hE : finrank ℝ E = n) (hF : finrank ℝ F = n) (f : C(M, N))
     {x : M} {y : N} (h : f ⁻¹' {y} = {x}) :
     o.localDegree o' hE f y = o.localIndex o' f x := by
@@ -599,9 +615,10 @@ theorem localDegree_eq_localIndex (hE : finrank ℝ E = n) (hF : finrank ℝ F =
   have hs : hfin.toFinset = {x} := by ext; simp [h]
   rw [o.localDegree_eq_sum_localIndex o' hE hF f hfin, hs, Finset.sum_singleton]
 
-/-- **The local index as a local degree.** Let `j : U → M` be an open embedding whose image meets
-the fibre of `f` through `f (j u)` only in `j u`. Then the local index of `f` at `j u` is the local
-degree at `f (j u)` of `f ∘ j`, for the orientation of `U` pulled back from `o`. -/
+/-- *The local index as a local degree.* Let $`j : U \to M` be an open embedding whose image meets
+the fibre of {lean}`f` through {lean}`f (j u)` only in {lean}`j u`. Then the local index of
+{lean}`f` at {lean}`j u` is the local degree at {lean}`f (j u)` of $`f \circ j`, for the orientation
+of {lean}`U` pulled back from {lean}`o`. -/
 theorem localIndex_eq_localDegree_comp (hE : finrank ℝ E = n) (hF : finrank ℝ F = n) {U : Type}
     [TopologicalSpace U] [T2Space U] [ChartedSpace E U] {j : U → M} (hj : IsOpenEmbedding j)
     (f : C(M, N)) {u : U} (hu : ∀ z, f (j z) = f (j u) → z = u) :
@@ -614,32 +631,32 @@ theorem localIndex_eq_localDegree_comp (hE : finrank ℝ E = n) (hF : finrank �
   rw [comap_id] at h
   rw [(o.comap hj).localDegree_eq_localIndex o' hE hF _ hfib, h]
 
-/-- The identity has local index `1` at every point. -/
+/-- The identity has local index $`1` at every point. -/
 @[simp]
 theorem localIndex_id (hE : finrank ℝ E = n) (x : M) :
     o.localIndex o (ContinuousMap.id M) x = 1 := by
   rw [← o.localDegree_eq_localIndex o hE hE _ (preimage_id (s := {x})), localDegree_id]
 
-/-- An open embedding `j : M → M` that pulls the orientation `o` back to itself has local index
-`1` at every point. -/
+/-- An open embedding $`j : M \to M` that pulls the orientation {lean}`o` back to itself has local
+index $`1` at every point. -/
 theorem localIndex_eq_one_of_comap_eq (hE : finrank ℝ E = n) {j : C(M, M)}
     (hj : IsOpenEmbedding j) (hoj : o.comap hj = o) (x : M) : o.localIndex o j x = 1 := by
   have h := o.localIndex_comap o hE IsOpenEmbedding.id hj (f := ContinuousMap.id M) (g := j)
     (x := x) (Eventually.of_forall fun _ ↦ rfl)
   rwa [comap_id, hoj, localIndex_id _ hE, eq_comm] at h
 
-/-- **The degree is the sum of the local indices over any finite fibre**: for a proper map `f`
-onto a preconnected manifold and a point `y` whose fibre is finite, the degree of `f` is the sum
-of the local indices of `f` at the points of the fibre over `y`. -/
+/-- *The degree is the sum of the local indices over any finite fibre*: for a proper map {lean}`f`
+onto a preconnected manifold and a point {lean}`y` whose fibre is finite, the degree of {lean}`f` is
+the sum of the local indices of {lean}`f` at the points of the fibre over {lean}`y`. -/
 theorem degree_eq_sum_localIndex (hE : finrank ℝ E = n) (hF : finrank ℝ F = n)
     [PreconnectedSpace N] {f : C(M, N)} (hf : IsProperMap f) {y : N} (hy : (f ⁻¹' {y}).Finite) :
     o.degree o' hE f = ∑ x ∈ hy.toFinset, o.localIndex o' f x := by
   rw [← o.localDegree_eq_degree o' hE hF hf y, o.localDegree_eq_sum_localIndex o' hE hF f hy]
 
-/-- **A local homeomorphism has local index `±1`.** If `f` is a local homeomorphism at `x`, it
-identifies the local homology of `M` at `x` with that of `N` at `f x`. So it carries the local
-orientation `o x` to a generator of `Hₙ(N, N ∖ {f x}; ℤ)`, which is `o' (f x)` or its
-negative. -/
+/-- *A local homeomorphism has local index $`\pm1`.* If {lean}`f` is a local homeomorphism at
+{lean}`x`, it identifies the local homology of {lean}`M` at {lean}`x` with that of {lean}`N` at
+{lean}`f x`. So it carries the local orientation {lean}`o x` to a generator of
+$`H_n(N, N \setminus \{f(x)\}; \mathbb{Z})`, which is {lean}`o' (f x)` or its negative. -/
 theorem localIndex_eq_one_or_eq_neg_one_of_isLocalHomeomorphOn (hF : finrank ℝ F = n)
     {f : C(M, N)} {s : Set M} (hf : IsLocalHomeomorphOn f s) {x : M} (hx : x ∈ s) :
     o.localIndex o' f x = 1 ∨ o.localIndex o' f x = -1 := by
@@ -666,9 +683,10 @@ theorem localIndex_eq_one_or_eq_neg_one_of_isLocalHomeomorphOn (hF : finrank ℝ
   · exact Or.inl (key 1 (by rw [h, one_zsmul]))
   · exact Or.inr (key (-1) (by rw [h, neg_one_zsmul]))
 
-/-- **A map with a one-point fibre at which it is a local homeomorphism has degree `±1`.** For a
-proper map `f` onto a preconnected manifold, if `x` is the only point sent to `f x` and `f` is a
-local homeomorphism at `x`, then the degree of `f` is `1` or `-1`. -/
+/-- *A map with a one-point fibre at which it is a local homeomorphism has degree $`\pm1`.* For a
+proper map {lean}`f` onto a preconnected manifold, if {lean}`x` is the only point sent to
+{lean}`f x` and {lean}`f` is a local homeomorphism at {lean}`x`, then the degree of {lean}`f` is
+$`1` or $`-1`. -/
 theorem degree_eq_one_or_eq_neg_one_of_isLocalHomeomorphOn (hE : finrank ℝ E = n)
     (hF : finrank ℝ F = n) [PreconnectedSpace N] {f : C(M, N)} (hf : IsProperMap f) {x : M}
     (hfib : f ⁻¹' {f x} = {x}) {s : Set M} (hs : IsLocalHomeomorphOn f s) (hx : x ∈ s) :
@@ -676,10 +694,11 @@ theorem degree_eq_one_or_eq_neg_one_of_isLocalHomeomorphOn (hE : finrank ℝ E =
   rw [← o.localDegree_eq_degree o' hE hF hf (f x), o.localDegree_eq_localIndex o' hE hF f hfib]
   exact o.localIndex_eq_one_or_eq_neg_one_of_isLocalHomeomorphOn o' hF hs hx
 
-/-- **The local degree after a map which is injective over the point.** If `y` is the only point
-of `N` sent to `g y` by `g : N → P`, then the local degree of `g ∘ f` at `g y` is the local index of
-`g` at `y` times the local degree of `f` at `y`. The fibre of `f` over `y` need not be finite. For
-instance, `g` may be a homeomorphism, or an affine automorphism of a vector space. -/
+/-- *The local degree after a map which is injective over the point.* If {lean}`y` is the only point
+of {lean}`N` sent to {lean}`g y` by $`g : N \to P`, then the local degree of $`g \circ f` at
+{lean}`g y` is the local index of {lean}`g` at {lean}`y` times the local degree of {lean}`f` at
+{lean}`y`. The fibre of {lean}`f` over {lean}`y` need not be finite. For instance, {lean}`g` may be
+a homeomorphism, or an affine automorphism of a vector space. -/
 theorem localDegree_comp_of_preimage_eq_singleton {P G : Type} [TopologicalSpace P] [T2Space P]
     [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G] [ChartedSpace G P]
     (o'' : HomologicalOrientation P G n) (hE : finrank ℝ E = n) (hF : finrank ℝ F = n)
@@ -720,7 +739,7 @@ section Normed
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {n : ℕ}
   (o : HomologicalOrientation E E n)
 
-/-- **Translations have degree one.** The translation by `v` of a finite-dimensional real normed
+/-- *Translations have degree one.* The translation by {lean}`v` of a finite-dimensional real normed
 space is properly homotopic to the identity, so its degree is that of the identity. -/
 @[simp]
 theorem degree_addRight (hE : finrank ℝ E = n) (v : E) :
@@ -745,7 +764,7 @@ theorem degree_addRight (hE : finrank ℝ E = n) (v : E) :
   rw [← o.degree_eq_of_homotopy o hE hE (ContinuousMap.Homotopy.affine _ _) hH, degree_id]
 
 /-- Translations preserve every orientation of a finite-dimensional real normed space: the
-translation by `v` has local index `1` at every point, since it has degree one. -/
+translation by {lean}`v` has local index $`1` at every point, since it has degree one. -/
 @[simp]
 theorem localIndex_addRight (hE : finrank ℝ E = n) (v x : E) :
     o.localIndex o (ContinuousMap.addRight v) x = 1 := by
@@ -753,9 +772,9 @@ theorem localIndex_addRight (hE : finrank ℝ E = n) (v x : E) :
   rw [← o.localDegree_eq_localIndex o hE hE _ hfib,
     o.localDegree_eq_degree o hE hE (Homeomorph.addRight v).isProperMap, o.degree_addRight hE]
 
-/-- **The translated identity chart preserves every orientation.** The identity chart of `E`,
-followed by the translation taking `z` to the origin, carries the local orientation `o z` to
-`o 0`: translations have local index `1`. -/
+/-- *The translated identity chart preserves every orientation.* The identity chart of {lean}`E`,
+followed by the translation taking {lean}`z` to the origin, carries the local orientation
+{lean}`o z` to {lean}`o 0`: translations have local index $`1`. -/
 theorem localHomologyMap_refl_sub_localOrientationEquiv_symm (hE : finrank ℝ E = n) (z : E) :
     localHomologyMap (ModuleCat.of ℤ (ULift.{0} ℤ))
         (⟨fun x : (OpenPartialHomeomorph.refl E).source ↦ OpenPartialHomeomorph.refl E x -
@@ -783,11 +802,12 @@ theorem localHomologyMap_refl_sub_localOrientationEquiv_symm (hE : finrank ℝ E
     ContinuousMap.ext fun x ↦ sub_eq_add_neg _ _
   exact ConcreteCategory.congr_hom (localHomologyMap_congr _ e _ n) _
 
-/-- **Comparing a chart orientation with a restricted orientation.** Let `φ` be a chart of `M`
-with values in `E`, and `V` an open neighbourhood of `z` inside its source. If `φ`, followed by the
-translation taking `φ z` to the origin, carries the local orientation `oM z` to `o 0`, then the
-orientation of `V` pulled back from `o` along `φ` agrees at `z` with the orientation of `V`
-restricted from `oM`: the translated chart has local index `1` at `z` for both. -/
+/-- *Comparing a chart orientation with a restricted orientation.* Let {lean}`φ` be a chart of
+{lean}`M` with values in {lean}`E`, and {lean}`V` an open neighbourhood of {lean}`z` inside its
+source. If {lean}`φ`, followed by the translation taking {lean}`φ z` to the origin, carries the
+local orientation {lean}`oM z` to {lean}`o 0`, then the orientation of {lean}`V` pulled back from
+{lean}`o` along {lean}`φ` agrees at {lean}`z` with the orientation of {lean}`V` restricted from
+{lean}`oM`: the translated chart has local index $`1` at {lean}`z` for both. -/
 theorem comap_apply_eq_of_localHomologyMap_chart_sub (hE : finrank ℝ E = n) {M : Type}
     [TopologicalSpace M] [T2Space M] [ChartedSpace E M] (oM : HomologicalOrientation M E n)
     (φ : OpenPartialHomeomorph M E) {z : M} (V : TopologicalSpace.Opens M) (hz : z ∈ V)
@@ -830,12 +850,13 @@ theorem comap_apply_eq_of_localHomologyMap_chart_sub (hE : finrank ℝ E = n) {M
   exact apply_eq_of_localIndex_eq_left _ o hE hE τV (hτj.trans hτV.symm)
     (by rw [hτj]; exact one_ne_zero)
 
-/-- **The local index in open coordinates is that of a map of the ambient spaces.** Let
-`j : M → E` and `k : N → F` be open embeddings into finite-dimensional real normed spaces, oriented
-by `o` and `o'`, and let `f : M → N` be given near `x` in these coordinates by `φ : E → F`, so that
-`φ (j z) = k (f z)` near `x`. Then there is a continuous map `G : E → F` agreeing with `φ` near
-`j x` whose local index at `j x` is the local index of `f` at `x`, for the orientations pulled back
-along `j` and `k`. -/
+/-- *The local index in open coordinates is that of a map of the ambient spaces.* Let $`j : M \to E`
+and $`k : N \to F` be open embeddings into finite-dimensional real normed spaces, oriented by
+{lean}`o` and {lean}`o'`, and let $`f : M \to N` be given near {lean}`x` in these coordinates by
+$`\varphi : E \to F`, so that $`\varphi(j(z)) = k(f(z))` near {lean}`x`. Then there is a continuous
+map $`G : E \to F` agreeing with {lean}`φ` near {lean}`j x` whose local index at {lean}`j x` is the
+local index of {lean}`f` at {lean}`x`, for the orientations pulled back along {lean}`j` and
+{lean}`k`. -/
 theorem exists_eventuallyEq_and_localIndex_comap_eq {F : Type} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [FiniteDimensional ℝ F] (o' : HomologicalOrientation F F n)
     (hF : finrank ℝ F = n) {M N : Type} [TopologicalSpace M] [T2Space M] [ChartedSpace E M]
@@ -874,9 +895,10 @@ variable {M E F : Type} [TopologicalSpace M] [T2Space M] [NormedAddCommGroup E] 
   [FiniteDimensional ℝ F] {n : ℕ} (o : HomologicalOrientation M E n)
   (o' : HomologicalOrientation F F n)
 
-/-- **Rouché's principle for the local index.** If, on a punctured neighbourhood of `x`, `g` is
-closer to `f` than `f` is to its value `f x`, then `f` and `g` have the same local index at `x`.
-Only the target dimension must equal `n`; the source dimension may differ. -/
+/-- *Rouché's principle for the local index.* If, on a punctured neighbourhood of {lean}`x`,
+{lean}`g` is closer to {lean}`f` than {lean}`f` is to its value {lean}`f x`, then {lean}`f` and
+{lean}`g` have the same local index at {lean}`x`. Only the target dimension must equal {lean}`n`;
+the source dimension may differ. -/
 theorem localIndex_eq_of_norm_sub_lt (hF : finrank ℝ F = n) {f g : C(M, F)} {x : M}
     (h : ∀ᶠ z in 𝓝[≠] x, ‖g z - f z‖ < ‖f z - f x‖) :
     o.localIndex o' f x = o.localIndex o' g x := by
@@ -916,11 +938,12 @@ theorem localIndex_eq_of_norm_sub_lt (hF : finrank ℝ F = n) {f g : C(M, F)} {x
     ← o.localHomologyMap_restrict_localOrientationEquiv_symm o' f rfl hWo hxW hfW]
   exact ConcreteCategory.congr_hom (localHomologyMap_eq_of_homotopy _ H hH _ _ n).symm _
 
-/-- **Rouché's principle for the local index, with a uniform ratio.** If
-`‖g z - f z‖ ≤ c ‖f z - f x‖` near `x` for some `c < 1`, then `f` and `g` have the same local
-index at `x`. Only the target dimension must equal `n`; the source dimension may differ. When `x`
-is not isolated in its fibre under `f`, the estimate makes `g` take the value `g x` wherever `f`
-takes `f x`, so both local indices vanish. -/
+/-- *Rouché's principle for the local index, with a uniform ratio.* If
+$`\|g z - f z\| \le c \|f z - f x\|` near {lean}`x` for some $`c < 1`, then {lean}`f` and {lean}`g`
+have the same local index at {lean}`x`. Only the target dimension must equal {lean}`n`; the source
+dimension may differ. When {lean}`x` is not isolated in its fibre under {lean}`f`, the estimate
+makes {lean}`g` take the value {lean}`g x` wherever {lean}`f` takes {lean}`f x`, so both local
+indices vanish. -/
 theorem localIndex_eq_of_norm_sub_le (hF : finrank ℝ F = n) {f g : C(M, F)} {x : M} {c : ℝ}
     (hc : c < 1) (h : ∀ᶠ z in 𝓝 x, ‖g z - f z‖ ≤ c * ‖f z - f x‖) :
     o.localIndex o' f x = o.localIndex o' g x := by

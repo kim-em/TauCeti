@@ -19,90 +19,96 @@ import TauCeti.AlgebraicTopology.Singular.Point
 import TauCeti.AlgebraicTopology.Singular.Reduced
 import TauCeti.CategoryTheory.GradedObject
 import TauCeti.CategoryTheory.Monoidal.Tor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Künneth short exact sequence for singular homology
 
-Let `X` and `Y` be topological spaces and `M` and `N` modules over a commutative ring `k`.
-Suppose that the cycles `Z_q(Y; N)` of the singular chain complex `C(Y; N)` and the quotients
-`C_q(Y; N) / Z_q(Y; N)` are projective.  Over a principal ideal domain this holds for every
-projective `N`, for instance `N = k`, since the singular chain modules `C_q(Y; N) = ⨁ N` are then
-projective (`SSet.projective_chainComplex_X`). More generally, both hypotheses are found by
-instance search when every `k`-module has projective dimension at most one
-(`HomologicalComplex.projective_cycles_of_hasProjectiveDimensionLE_one` and
-`HomologicalComplex.projective_cokernel_iCycles_of_hasProjectiveDimensionLE_one`). Then the
-**Künneth sequence**
+Let $`X` and $`Y` be topological spaces and $`M` and $`N` modules over a commutative ring $`k`.
+Suppose that the cycles $`Z_q(Y; N)` of the singular chain complex $`C(Y; N)` and the quotients
+$`C_q(Y; N) / Z_q(Y; N)` are projective. Over a principal ideal domain this holds for every
+projective $`N`, for instance $`N = k`, since the singular chain modules $`C_q(Y; N) = \bigoplus N`
+are then projective ({name}`SSet.projective_chainComplex_X`). More generally, both hypotheses are
+found by instance search when every $`k`-module has projective dimension at most one
+({name}`HomologicalComplex.projective_cycles_of_hasProjectiveDimensionLE_one` and
+{name}`HomologicalComplex.projective_cokernel_iCycles_of_hasProjectiveDimensionLE_one`). Then the
+*Künneth sequence*
 
-`0 ⟶ ⨁_{p + q = m + 1} Hₚ(X; M) ⊗ H_q(Y; N) ⟶ Hₘ₊₁(X × Y; M ⊗ N)`
-`    ⟶ ⨁_{p + q = m} Tor₁(Hₚ(X; M), H_q(Y; N)) ⟶ 0`
+$`0 \longrightarrow \bigoplus_{p + q = m + 1} H_p(X; M) \otimes H_q(Y; N) \longrightarrow H_{m+1}(X \times Y; M \otimes N)`
+$`\longrightarrow \bigoplus_{p + q = m} \operatorname{Tor}_1(H_p(X; M), H_q(Y; N)) \longrightarrow 0`
 
-is exact (`TopCat.singularHomologyKunnethShortComplex_shortExact`).  The first map is the Künneth
-map `TopCat.singularHomologyKunneth`, assembled from the homology cross products.  The second map
-`TopCat.singularHomologyToTor` is the map induced by the Alexander–Whitney map
-`C(X × Y; M ⊗ N) ⟶ C(X; M) ⊗ C(Y; N)` followed by the algebraic map
-`HomologicalComplex.homologyToTor` of the Künneth sequence of chain complexes
-(`HomologicalComplex.homologyKunnethShortComplex_shortExact`).  The two sequences are isomorphic
-through the Eilenberg–Zilber homotopy equivalence `TopCat.eilenbergZilberHomotopyEquiv`, whose
-inverse is the shuffle map through which the Künneth map is defined.
+is exact ({forward}`TopCat.singularHomologyKunnethShortComplex_shortExact`). The first map is the
+Künneth map {name}`TopCat.singularHomologyKunneth`, assembled from the homology cross products. The
+second map {forward}`TopCat.singularHomologyToTor` is the map induced by the Alexander–Whitney map
+$`C(X \times Y; M \otimes N) \longrightarrow C(X; M) \otimes C(Y; N)` followed by the algebraic map
+{name}`HomologicalComplex.homologyToTor` of the Künneth sequence of chain complexes
+({name}`HomologicalComplex.homologyKunnethShortComplex_shortExact`). The two sequences are
+isomorphic through the Eilenberg–Zilber homotopy equivalence
+{name}`TopCat.eilenbergZilberHomotopyEquiv`, whose inverse is the shuffle map through which the
+Künneth map is defined.
 
-Over a hereditary commutative ring `k`, expressed by requiring every `k`-module to have
-projective dimension at most one, taking `M = N = k` and the unitor `k ⊗ k ≅ k` gives the sequence
+Over a hereditary commutative ring $`k`, expressed by requiring every $`k`-module to have projective
+dimension at most one, taking $`M = N = k` and the unitor $`k \otimes k \cong k` gives the sequence
 
-`0 ⟶ ⨁_{p + q = m + 1} Hₚ(X; k) ⊗ H_q(Y; k) ⟶ Hₘ₊₁(X × Y; k)`
-`    ⟶ ⨁_{p + q = m} Tor₁(Hₚ(X; k), H_q(Y; k)) ⟶ 0`
+$`0 \longrightarrow \bigoplus_{p + q = m + 1} H_p(X; k) \otimes H_q(Y; k) \longrightarrow H_{m+1}(X \times Y; k)`
+$`\longrightarrow \bigoplus_{p + q = m} \operatorname{Tor}_1(H_p(X; k), H_q(Y; k)) \longrightarrow 0`
 
-(`TopCat.singularHomologyKunnethUnitShortComplex_shortExact`).
+({forward}`TopCat.singularHomologyKunnethUnitShortComplex_shortExact`).
 
-The map `TopCat.singularHomologyToTor` is natural in both spaces and in both coefficient modules
-(`TopCat.singularHomologyToTor_naturality` and
-`TopCat.singularHomologyToTor_coefficient_naturality`), as is the Künneth map, so the Künneth
-sequence is natural: continuous maps and maps of coefficient modules induce morphisms of Künneth
-short complexes (`TopCat.singularHomologyKunnethShortComplexMap` and
-`TopCat.singularHomologyKunnethShortComplexCoefficientMap`).
+The map {forward}`TopCat.singularHomologyToTor` is natural in both spaces and in both coefficient
+modules ({forward}`TopCat.singularHomologyToTor_naturality` and
+{forward}`TopCat.singularHomologyToTor_coefficient_naturality`), as is the Künneth map, so the
+Künneth sequence is natural: continuous maps and maps of coefficient modules induce morphisms of
+Künneth short complexes ({forward}`TopCat.singularHomologyKunnethShortComplexMap` and
+{forward}`TopCat.singularHomologyKunnethShortComplexCoefficientMap`).
 
-If the cycles of `C(X; M)` split off its terms as well, for instance for projective `M` and `N`
+If the cycles of $`C(X; M)` split off its terms as well, for instance for projective $`M` and $`N`
 over a hereditary commutative ring, the Künneth map is a split monomorphism
-(`TopCat.isSplitMono_singularHomologyKunneth`) and the sequence splits
-(`TopCat.singularHomologyKunnethSplitting`, and `TopCat.singularHomologyKunnethUnitSplitting` for
-coefficients in a hereditary commutative ring). The splitting is built from chosen splittings of
-the cycles of the singular chain complexes and need not be natural in `X` and `Y`; that no natural
-splitting exists is not proved here.
+({name}`TopCat.isSplitMono_singularHomologyKunneth`) and the sequence splits
+({forward}`TopCat.singularHomologyKunnethSplitting`, and
+{forward}`TopCat.singularHomologyKunnethUnitSplitting` for coefficients in a hereditary commutative
+ring). The splitting is built from chosen splittings of the cycles of the singular chain complexes
+and need not be natural in $`X` and $`Y`; that no natural splitting exists is not proved here.
 
-Through the splitting, a natural number `e` that kills the positive-degree homology of `X` and of
-`Y`, with coefficients in a hereditary commutative ring, also kills that of `X × Y`
-(`TopCat.nsmul_singularHomology_tensor_eq_zero`). Every tensor product summand has a factor of
-positive degree, and so does every `Tor₁` summand except `Tor₁(H₀(X; k), H_q(Y; k))`, which
-vanishes because `H₀(X; k)` is a free `k`-module. The same number `e` works for the product;
-without the splitting the extension would only show that `e²` kills it.
+Through the splitting, a natural number $`e` that kills the positive-degree homology of $`X` and of
+$`Y`, with coefficients in a hereditary commutative ring, also kills that of $`X \times Y`
+({forward}`TopCat.nsmul_singularHomology_tensor_eq_zero`). Every tensor product summand has a factor
+of positive degree, and so does every $`\operatorname{Tor}_1` summand except
+$`\operatorname{Tor}_1(H_0(X; k), H_q(Y; k))`, which vanishes because $`H_0(X; k)` is a free
+$`k`-module. The same number $`e` works for the product; without the splitting the extension would
+only show that $`e^2` kills it.
 
 ## Main definitions and results
 
-* `TopCat.singularHomologyToTor`: the map
-  `Hₘ₊₁(X × Y; M ⊗ N) ⟶ ⨁_{p + q = m} Tor₁(Hₚ(X; M), H_q(Y; N))`.
-* `TopCat.singularHomologyToTor_naturality` and
-  `TopCat.singularHomologyToTor_coefficient_naturality`: its naturality.
-* `TopCat.singularHomologyKunnethShortComplex` and
-  `TopCat.singularHomologyKunnethShortComplex_shortExact`: **the Künneth short exact sequence**.
-* `TopCat.mono_singularHomologyKunneth`: the Künneth map is a monomorphism in every degree when
-  the quotients `C_q(Y; N) / Z_q(Y; N)` are flat.
-* `TopCat.isIso_singularHomologyKunneth_of_flat`: it is an isomorphism in every degree when
-  the homology of the first factor is flat, with no hypothesis on `Y` or `N`.
-* `TopCat.singularHomologyKunnethUnitShortComplex` and
-  `TopCat.singularHomologyKunnethUnitShortComplex_shortExact`: its form with coefficients in a
-  hereditary commutative ring.
-* `TopCat.singularHomologyKunnethShortComplexMap` and
-  `TopCat.singularHomologyKunnethShortComplexCoefficientMap`: the morphisms of Künneth short
-  complexes induced by a pair of continuous maps and by a pair of maps of coefficient modules.
-* `TopCat.singularHomologyKunnethSplitting` and `TopCat.singularHomologyKunnethUnitSplitting`:
-  **the splitting of the Künneth sequence**.
-* `TopCat.nsmul_singularHomology_tensor_eq_zero`: a number killing the positive-degree
-  homology of `X` and `Y` kills that of `X × Y`.
+* {forward}`TopCat.singularHomologyToTor`: the map
+  $`H_{m+1}(X \times Y; M \otimes N) \longrightarrow \bigoplus_{p + q = m} \operatorname{Tor}_1(H_p(X; M), H_q(Y; N))`.
+* {forward}`TopCat.singularHomologyToTor_naturality` and
+  {forward}`TopCat.singularHomologyToTor_coefficient_naturality`: its naturality.
+* {forward}`TopCat.singularHomologyKunnethShortComplex` and
+  {forward}`TopCat.singularHomologyKunnethShortComplex_shortExact`: *the Künneth short exact
+  sequence*.
+* {forward}`TopCat.mono_singularHomologyKunneth`: the Künneth map is a monomorphism in every degree
+  when the quotients $`C_q(Y; N) / Z_q(Y; N)` are flat.
+* {forward}`TopCat.isIso_singularHomologyKunneth_of_flat`: it is an isomorphism in every degree when
+  the homology of the first factor is flat, with no hypothesis on $`Y` or $`N`.
+* {forward}`TopCat.singularHomologyKunnethUnitShortComplex` and
+  {forward}`TopCat.singularHomologyKunnethUnitShortComplex_shortExact`: its form with coefficients
+  in a hereditary commutative ring.
+* {forward}`TopCat.singularHomologyKunnethShortComplexMap` and
+  {forward}`TopCat.singularHomologyKunnethShortComplexCoefficientMap`: the morphisms of Künneth
+  short complexes induced by a pair of continuous maps and by a pair of maps of coefficient modules.
+* {forward}`TopCat.singularHomologyKunnethSplitting` and
+  {forward}`TopCat.singularHomologyKunnethUnitSplitting`: *the splitting of the Künneth sequence*.
+* {forward}`TopCat.nsmul_singularHomology_tensor_eq_zero`: a number killing the positive-degree
+  homology of $`X` and $`Y` kills that of $`X \times Y`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.B, Theorem 3B.6.
-* C. Weibel, *An Introduction to Homological Algebra*, Theorem 3.6.3, the Künneth formula.
+* C. Weibel, _An Introduction to Homological Algebra_, Theorem 3.6.3, the Künneth formula.
 -/
 
 public section
@@ -122,9 +128,9 @@ section Flat
 
 variable (X Y : TopCat.{w}) (M N : ModuleCat.{w} k)
 
-/-- **The Künneth map is a monomorphism** when the quotients `C_q(Y; N) / Z_q(Y; N)` are flat,
-for instance for any projective `N` over a principal ideal domain. The flatness of the cycles
-`Z_q(Y; N)` follows automatically because `C_q(Y; N)` is flat. -/
+/-- *The Künneth map is a monomorphism* when the quotients $`C_q(Y; N) / Z_q(Y; N)` are flat,
+for instance for any projective {lean}`N` over a principal ideal domain. The flatness of the cycles
+$`Z_q(Y; N)` follows automatically because $`C_q(Y; N)` is flat. -/
 theorem mono_singularHomologyKunneth
     [∀ q, Module.Flat k (cokernel (((toSSet.obj Y).chainComplex N).iCycles q) : ModuleCat.{w} k)]
     (n : ℕ) : Mono (singularHomologyKunneth X Y M N n) := by
@@ -141,10 +147,10 @@ theorem mono_singularHomologyKunneth
     ((toSSet.obj Y).chainComplex N) n) _ (@IsIso.mono_of_iso _ _ _ _ _
     ((eilenbergZilberHomotopyEquiv X Y M N).toHomologyIso n).isIso_inv)
 
-/-- **The Künneth theorem when one factor has flat homology.** If every homology module
-`Hₚ(X; M)` is flat, then the Künneth map
-`⨁_{p + q = n} Hₚ(X; M) ⊗ H_q(Y; N) ⟶ Hₙ(X × Y; M ⊗ N)` is an isomorphism in every degree `n`.
-No hypothesis is placed on `Y` or `N`. -/
+/-- *The Künneth theorem when one factor has flat homology.* If every homology module $`H_p(X; M)`
+is flat, then the Künneth map
+$`\bigoplus_{p + q = n} H_p(X; M) \otimes H_q(Y; N) \longrightarrow H_n(X \times Y; M \otimes N)` is
+an isomorphism in every degree {lean}`n`. No hypothesis is placed on {lean}`Y` or {lean}`N`. -/
 theorem isIso_singularHomologyKunneth_of_flat
     [hX : ∀ p, Module.Flat k (((singularHomologyFunctor (ModuleCat.{w} k) p).obj M).obj X)]
     (n : ℕ) : IsIso (singularHomologyKunneth X Y M N n) := by
@@ -170,10 +176,12 @@ variable (X Y : TopCat.{w}) (M N : ModuleCat.{w} k)
   [∀ q, Projective (cokernel (((toSSet.obj Y).chainComplex N).iCycles q))]
   [∀ q, Projective (((toSSet.obj Y).chainComplex N).cycles q)]
 
-/-- The map `Hₘ₊₁(X × Y; M ⊗ N) ⟶ ⨁_{p + q = m} Tor₁(Hₚ(X; M), H_q(Y; N))` of the Künneth short
-exact sequence (`TopCat.singularHomologyKunnethShortComplex_shortExact`): the map induced by the
-Alexander–Whitney map, followed by the map `HomologicalComplex.homologyToTor` of the Künneth
-sequence of the singular chain complexes `C(X; M)` and `C(Y; N)`. -/
+/-- The map
+$`H_{m+1}(X \times Y; M \otimes N) \longrightarrow \bigoplus_{p + q = m} \operatorname{Tor}_1(H_p(X; M), H_q(Y; N))`
+of the Künneth short exact sequence
+({forward}`TopCat.singularHomologyKunnethShortComplex_shortExact`): the map induced by the
+Alexander–Whitney map, followed by the map {name}`HomologicalComplex.homologyToTor` of the Künneth
+sequence of the singular chain complexes $`C(X; M)` and $`C(Y; N)`. -/
 def singularHomologyToTor (m : ℕ) :
     ((singularHomologyFunctor _ (m + 1)).obj (M ⊗ N)).obj (X ⊗ Y) ⟶
       GradedObject.mapBifunctorMapObj (Tor (ModuleCat.{w} k) 1) (fun x ↦ x.1 + x.2)
@@ -182,15 +190,17 @@ def singularHomologyToTor (m : ℕ) :
   homologyMap (alexanderWhitney X Y M N) (m + 1) ≫
     homologyToTor ((toSSet.obj X).chainComplex M) ((toSSet.obj Y).chainComplex N) m
 
-/-- The map to `⨁ Tor₁(Hₚ(X; M), H_q(Y; N))` is the map induced by the Alexander–Whitney map
-followed by the algebraic map of the Künneth sequence of the singular chain complexes. -/
+/-- The map to $`\bigoplus \operatorname{Tor}_1(H_p(X; M), H_q(Y; N))` is the map induced by the
+Alexander–Whitney map followed by the algebraic map of the Künneth sequence of the singular chain
+complexes. -/
 lemma singularHomologyToTor_def (m : ℕ) :
     singularHomologyToTor X Y M N m =
       homologyMap (alexanderWhitney X Y M N) (m + 1) ≫
         homologyToTor ((toSSet.obj X).chainComplex M) ((toSSet.obj Y).chainComplex N) m :=
   (rfl)
 
-/-- The Künneth map followed by the map to `⨁ Tor₁(Hₚ(X; M), H_q(Y; N))` vanishes. -/
+/-- The Künneth map followed by the map to $`\bigoplus \operatorname{Tor}_1(H_p(X; M), H_q(Y; N))`
+vanishes. -/
 @[reassoc (attr := simp)]
 lemma singularHomologyKunneth_comp_singularHomologyToTor (m : ℕ) :
     singularHomologyKunneth X Y M N (m + 1) ≫ singularHomologyToTor X Y M N m = 0 :=
@@ -199,9 +209,9 @@ lemma singularHomologyKunneth_comp_singularHomologyToTor (m : ℕ) :
       ((toSSet.obj Y).chainComplex N) m)
 
 variable {X Y M N} in
-/-- The square of `TopCat.singularHomologyToTor` for chain maps `α`, `β` and `γ` of singular chain
-complexes which commute with the Alexander–Whitney maps on homology: it is that square followed by
-the naturality of `HomologicalComplex.homologyToTor`. -/
+/-- The square of {name}`TopCat.singularHomologyToTor` for chain maps {lean}`α`, {lean}`β` and
+{lean}`γ` of singular chain complexes which commute with the Alexander–Whitney maps on homology: it
+is that square followed by the naturality of {name}`HomologicalComplex.homologyToTor`. -/
 private lemma homologyMap_comp_singularHomologyToTor {X' Y' : TopCat.{w}} {M' N' : ModuleCat.{w} k}
     [∀ q, Projective (cokernel (((toSSet.obj Y').chainComplex N').iCycles q))]
     [∀ q, Projective (((toSSet.obj Y').chainComplex N').cycles q)]
@@ -223,11 +233,12 @@ private lemma homologyMap_comp_singularHomologyToTor {X' Y' : TopCat.{w}} {M' N'
       (Category.assoc _ _ _).symm))
 
 variable {X Y} in
-/-- **Naturality of the Künneth short exact sequence** in both spaces: the map
-`TopCat.singularHomologyToTor` to `⨁_{p + q = m} Tor₁(Hₚ(X; M), H_q(Y; N))` commutes with the maps
-induced by continuous maps `f : X ⟶ X'` and `g : Y ⟶ Y'`.  Together with the naturality of the
-Künneth map (`TopCat.singularHomologyKunneth_naturality`), this makes the Künneth short exact
-sequence natural in `X` and `Y`. -/
+/-- *Naturality of the Künneth short exact sequence* in both spaces: the map
+{name}`TopCat.singularHomologyToTor` to
+$`\bigoplus_{p + q = m} \operatorname{Tor}_1(H_p(X; M), H_q(Y; N))` commutes with the maps induced
+by continuous maps $`f : X \longrightarrow X'` and $`g : Y \longrightarrow Y'`. Together with the
+naturality of the Künneth map ({name}`TopCat.singularHomologyKunneth_naturality`), this makes the
+Künneth short exact sequence natural in {name}`X` and {lean}`Y`. -/
 @[reassoc]
 theorem singularHomologyToTor_naturality {X' Y' : TopCat.{w}} (f : X ⟶ X') (g : Y ⟶ Y')
     [∀ q, Projective (cokernel (((toSSet.obj Y').chainComplex N).iCycles q))]
@@ -245,9 +256,9 @@ theorem singularHomologyToTor_naturality {X' Y' : TopCat.{w}} (f : X ⟶ X') (g 
     (by rw [← homologyMap_comp, ← homologyMap_comp, alexanderWhitney_naturality])
 
 variable {M N} in
-/-- **Naturality of the Künneth short exact sequence** in both coefficient modules: the map
-`TopCat.singularHomologyToTor` commutes with the maps induced by module maps `φ : M ⟶ M'` and
-`ψ : N ⟶ N'`. -/
+/-- *Naturality of the Künneth short exact sequence* in both coefficient modules: the map
+{name}`TopCat.singularHomologyToTor` commutes with the maps induced by module maps
+$`\varphi : M \longrightarrow M'` and $`\psi : N \longrightarrow N'`. -/
 @[reassoc]
 theorem singularHomologyToTor_coefficient_naturality {M' N' : ModuleCat.{w} k} (φ : M ⟶ M')
     (ψ : N ⟶ N') [∀ q, Projective (cokernel (((toSSet.obj Y).chainComplex N').iCycles q))]
@@ -266,9 +277,9 @@ theorem singularHomologyToTor_coefficient_naturality {M' N' : ModuleCat.{w} k} (
     (by rw [← homologyMap_comp, ← homologyMap_comp, alexanderWhitney_coefficient_naturality])
 
 /-- The Künneth short complex
-`⨁_{p + q = m + 1} Hₚ(X; M) ⊗ H_q(Y; N) ⟶ Hₘ₊₁(X × Y; M ⊗ N)`
-`  ⟶ ⨁_{p + q = m} Tor₁(Hₚ(X; M), H_q(Y; N))`
-formed by the Künneth map and `TopCat.singularHomologyToTor`. -/
+$`\bigoplus_{p + q = m + 1} H_p(X; M) \otimes H_q(Y; N) \longrightarrow H_{m+1}(X \times Y; M \otimes N)`
+$`\longrightarrow \bigoplus_{p + q = m} \operatorname{Tor}_1(H_p(X; M), H_q(Y; N))` formed by the
+Künneth map and {name}`TopCat.singularHomologyToTor`. -/
 abbrev singularHomologyKunnethShortComplex (m : ℕ) : ShortComplex (ModuleCat.{w} k) :=
   ShortComplex.mk _ _ (singularHomologyKunneth_comp_singularHomologyToTor X Y M N m)
 
@@ -290,25 +301,26 @@ private def homologyKunnethShortComplexIso (m : ℕ) :
         eilenbergZilberHomotopyEquiv_inv, Iso.refl_hom] at h ⊢
       exact ((reassoc_of% h) _).trans (Category.comp_id _).symm)
 
-/-- **The Künneth short exact sequence for singular homology.**  Let `M` and `N` be modules over a
-commutative ring such that the cycles `Z_q(Y; N)` and the quotients `C_q(Y; N) / Z_q(Y; N)` are
-projective, for instance any projective `N` over a principal ideal domain.  Then
+/-- *The Künneth short exact sequence for singular homology.* Let {lean}`M` and {lean}`N` be modules
+over a commutative ring such that the cycles $`Z_q(Y; N)` and the quotients $`C_q(Y; N) / Z_q(Y; N)`
+are projective, for instance any projective {lean}`N` over a principal ideal domain. Then
 
-`0 ⟶ ⨁_{p + q = m + 1} Hₚ(X; M) ⊗ H_q(Y; N) ⟶ Hₘ₊₁(X × Y; M ⊗ N)`
-`  ⟶ ⨁_{p + q = m} Tor₁(Hₚ(X; M), H_q(Y; N)) ⟶ 0`
+$`0 \longrightarrow \bigoplus_{p + q = m + 1} H_p(X; M) \otimes H_q(Y; N) \longrightarrow H_{m+1}(X \times Y; M \otimes N)`
+$`\longrightarrow \bigoplus_{p + q = m} \operatorname{Tor}_1(H_p(X; M), H_q(Y; N)) \longrightarrow 0`
 
-is exact, the first map being the Künneth map and the second `TopCat.singularHomologyToTor`. -/
+is exact, the first map being the Künneth map and the second {name}`TopCat.singularHomologyToTor`.
+-/
 theorem singularHomologyKunnethShortComplex_shortExact (m : ℕ) :
     (singularHomologyKunnethShortComplex X Y M N m).ShortExact :=
   ShortComplex.shortExact_of_iso (homologyKunnethShortComplexIso X Y M N m)
     (homologyKunnethShortComplex_shortExact ((toSSet.obj X).chainComplex M)
       ((toSSet.obj Y).chainComplex N) m)
 
-/-- **The Künneth short exact sequence for singular homology splits** when, in addition, the
-cycles of the singular chain complex `C(X; M)` split off its terms; for instance for projective
-modules `M` and `N` over a principal ideal domain.  The splitting comes from a retraction of the
-Künneth map (`TopCat.isSplitMono_singularHomologyKunneth`) built from chosen splittings of the
-cycles, so it need not be natural in `X` and `Y`. -/
+/-- *The Künneth short exact sequence for singular homology splits* when, in addition, the cycles of
+the singular chain complex $`C(X; M)` split off its terms; for instance for projective modules
+{lean}`M` and {lean}`N` over a principal ideal domain. The splitting comes from a retraction of the
+Künneth map ({name}`TopCat.isSplitMono_singularHomologyKunneth`) built from chosen splittings of the
+cycles, so it need not be natural in {name}`X` and {lean}`Y`. -/
 def singularHomologyKunnethSplitting
     [∀ p, IsSplitMono (((toSSet.obj X).chainComplex M).iCycles p)] (m : ℕ) :
     (singularHomologyKunnethShortComplex X Y M N m).Splitting :=
@@ -335,11 +347,12 @@ variable {X Y X' Y' : TopCat.{w}} (f : X ⟶ X') (g : Y ⟶ Y') (M N : ModuleCat
   [∀ q, Projective (cokernel (((toSSet.obj Y').chainComplex N).iCycles q))]
   [∀ q, Projective (((toSSet.obj Y').chainComplex N).cycles q)]
 
-/-- The morphism of Künneth short complexes induced by continuous maps `f : X ⟶ X'` and
-`g : Y ⟶ Y'`: the maps `f_* ⊗ g_*` on `⨁ Hₚ(X; M) ⊗ H_q(Y; N)`, `(f × g)_*` on
-`Hₘ₊₁(X × Y; M ⊗ N)` and `Tor₁(f_*, g_*)` on `⨁ Tor₁(Hₚ(X; M), H_q(Y; N))`.  Together with
-`TopCat.singularHomologyKunnethShortComplex_shortExact` this makes the Künneth short exact sequence
-natural in both spaces. -/
+/-- The morphism of Künneth short complexes induced by continuous maps $`f : X \longrightarrow X'`
+and $`g : Y \longrightarrow Y'`: the maps $`f_* \otimes g_*` on
+$`\bigoplus H_p(X; M) \otimes H_q(Y; N)`, $`(f \times g)_*` on $`H_{m+1}(X \times Y; M \otimes N)`
+and $`\operatorname{Tor}_1(f_*, g_*)` on $`\bigoplus \operatorname{Tor}_1(H_p(X; M), H_q(Y; N))`.
+Together with {name}`TopCat.singularHomologyKunnethShortComplex_shortExact` this makes the Künneth
+short exact sequence natural in both spaces. -/
 def singularHomologyKunnethShortComplexMap (m : ℕ) :
     singularHomologyKunnethShortComplex X Y M N m ⟶
       singularHomologyKunnethShortComplex X' Y' M N m where
@@ -352,7 +365,8 @@ def singularHomologyKunnethShortComplexMap (m : ℕ) :
   comm₁₂ := singularHomologyKunneth_naturality f g M N (m + 1)
   comm₂₃ := singularHomologyToTor_naturality M N f g m
 
-/-- On `⨁ Hₚ(X; M) ⊗ H_q(Y; N)`, the morphism of Künneth short complexes is `f_* ⊗ g_*`. -/
+/-- On $`\bigoplus H_p(X; M) \otimes H_q(Y; N)`, the morphism of Künneth short complexes is
+$`f_* \otimes g_*`. -/
 @[simp]
 lemma singularHomologyKunnethShortComplexMap_τ₁ (m : ℕ) :
     (singularHomologyKunnethShortComplexMap f g M N m).τ₁ =
@@ -360,15 +374,16 @@ lemma singularHomologyKunnethShortComplexMap_τ₁ (m : ℕ) :
         (fun q ↦ ((singularHomologyFunctor _ q).obj N).map g) (m + 1) :=
   (rfl)
 
-/-- On `Hₘ₊₁(X × Y; M ⊗ N)`, the morphism of Künneth short complexes is `(f × g)_*`. -/
+/-- On $`H_{m+1}(X \times Y; M \otimes N)`, the morphism of Künneth short complexes is
+$`(f \times g)_*`. -/
 @[simp]
 lemma singularHomologyKunnethShortComplexMap_τ₂ (m : ℕ) :
     (singularHomologyKunnethShortComplexMap f g M N m).τ₂ =
       ((singularHomologyFunctor _ (m + 1)).obj (M ⊗ N)).map (f ⊗ₘ g) :=
   (rfl)
 
-/-- On `⨁ Tor₁(Hₚ(X; M), H_q(Y; N))`, the morphism of Künneth short complexes is
-`Tor₁(f_*, g_*)`. -/
+/-- On $`\bigoplus \operatorname{Tor}_1(H_p(X; M), H_q(Y; N))`, the morphism of Künneth short
+complexes is $`\operatorname{Tor}_1(f_*, g_*)`. -/
 @[simp]
 lemma singularHomologyKunnethShortComplexMap_τ₃ (m : ℕ) :
     (singularHomologyKunnethShortComplexMap f g M N m).τ₃ =
@@ -387,10 +402,12 @@ variable (X Y : TopCat.{w}) {M N M' N' : ModuleCat.{w} k} (φ : M ⟶ M') (ψ : 
   [∀ q, Projective (cokernel (((toSSet.obj Y).chainComplex N').iCycles q))]
   [∀ q, Projective (((toSSet.obj Y).chainComplex N').cycles q)]
 
-/-- The morphism of Künneth short complexes induced by linear maps `φ : M ⟶ M'` and `ψ : N ⟶ N'`
-of coefficient modules: the maps `φ_* ⊗ ψ_*` on `⨁ Hₚ(X; M) ⊗ H_q(Y; N)`, the map induced by
-`φ ⊗ ψ` on `Hₘ₊₁(X × Y; M ⊗ N)` and `Tor₁(φ_*, ψ_*)` on `⨁ Tor₁(Hₚ(X; M), H_q(Y; N))`.  Together
-with `TopCat.singularHomologyKunnethShortComplex_shortExact` this makes the Künneth short exact
+/-- The morphism of Künneth short complexes induced by linear maps $`\varphi : M \longrightarrow M'`
+and $`\psi : N \longrightarrow N'` of coefficient modules: the maps $`\varphi_* \otimes \psi_*` on
+$`\bigoplus H_p(X; M) \otimes H_q(Y; N)`, the map induced by $`\varphi \otimes \psi` on
+$`H_{m+1}(X \times Y; M \otimes N)` and $`\operatorname{Tor}_1(\varphi_*, \psi_*)` on
+$`\bigoplus \operatorname{Tor}_1(H_p(X; M), H_q(Y; N))`. Together with
+{name}`TopCat.singularHomologyKunnethShortComplex_shortExact` this makes the Künneth short exact
 sequence natural in both coefficient modules. -/
 def singularHomologyKunnethShortComplexCoefficientMap (m : ℕ) :
     singularHomologyKunnethShortComplex X Y M N m ⟶
@@ -404,7 +421,8 @@ def singularHomologyKunnethShortComplexCoefficientMap (m : ℕ) :
   comm₁₂ := singularHomologyKunneth_coefficient_naturality X Y φ ψ (m + 1)
   comm₂₃ := singularHomologyToTor_coefficient_naturality X Y φ ψ m
 
-/-- On `⨁ Hₚ(X; M) ⊗ H_q(Y; N)`, the morphism of Künneth short complexes is `φ_* ⊗ ψ_*`. -/
+/-- On $`\bigoplus H_p(X; M) \otimes H_q(Y; N)`, the morphism of Künneth short complexes is
+$`\varphi_* \otimes \psi_*`. -/
 @[simp]
 lemma singularHomologyKunnethShortComplexCoefficientMap_τ₁ (m : ℕ) :
     (singularHomologyKunnethShortComplexCoefficientMap X Y φ ψ m).τ₁ =
@@ -412,16 +430,16 @@ lemma singularHomologyKunnethShortComplexCoefficientMap_τ₁ (m : ℕ) :
         (fun q ↦ ((singularHomologyFunctor _ q).map ψ).app Y) (m + 1) :=
   (rfl)
 
-/-- On `Hₘ₊₁(X × Y; M ⊗ N)`, the morphism of Künneth short complexes is the map induced by
-`φ ⊗ ψ`. -/
+/-- On $`H_{m+1}(X \times Y; M \otimes N)`, the morphism of Künneth short complexes is the map
+induced by $`\varphi \otimes \psi`. -/
 @[simp]
 lemma singularHomologyKunnethShortComplexCoefficientMap_τ₂ (m : ℕ) :
     (singularHomologyKunnethShortComplexCoefficientMap X Y φ ψ m).τ₂ =
       ((singularHomologyFunctor _ (m + 1)).map (φ ⊗ₘ ψ)).app (X ⊗ Y) :=
   (rfl)
 
-/-- On `⨁ Tor₁(Hₚ(X; M), H_q(Y; N))`, the morphism of Künneth short complexes is
-`Tor₁(φ_*, ψ_*)`. -/
+/-- On $`\bigoplus \operatorname{Tor}_1(H_p(X; M), H_q(Y; N))`, the morphism of Künneth short
+complexes is $`\operatorname{Tor}_1(\varphi_*, \psi_*)`. -/
 @[simp]
 lemma singularHomologyKunnethShortComplexCoefficientMap_τ₃ (m : ℕ) :
     (singularHomologyKunnethShortComplexCoefficientMap X Y φ ψ m).τ₃ =
@@ -437,8 +455,9 @@ section Unit
 variable (k) [∀ V : ModuleCat.{w} k, HasProjectiveDimensionLE V 1] (X Y : TopCat.{w})
 
 /-- The Künneth short complex with coefficients in the ring:
-`⨁_{p + q = m + 1} Hₚ(X; k) ⊗ H_q(Y; k) ⟶ Hₘ₊₁(X × Y; k) ⟶ ⨁_{p + q = m} Tor₁(Hₚ(X; k), H_q(Y; k))`,
-formed by the Künneth map and `TopCat.singularHomologyToTor` through the unitor `k ⊗ k ≅ k`. -/
+$`\bigoplus_{p + q = m + 1} H_p(X; k) \otimes H_q(Y; k) \longrightarrow H_{m+1}(X \times Y; k) \longrightarrow \bigoplus_{p + q = m} \operatorname{Tor}_1(H_p(X; k), H_q(Y; k))`,
+formed by the Künneth map and {name}`TopCat.singularHomologyToTor` through the unitor
+$`k \otimes k \cong k`. -/
 abbrev singularHomologyKunnethUnitShortComplex (m : ℕ) : ShortComplex (ModuleCat.{w} k) :=
   -- The unit `𝟙_ (ModuleCat k)` is `k` itself, so the singular chain modules `C_q(Y; k)` are
   -- projective and instance search finds the hypotheses of `TopCat.singularHomologyToTor`. The
@@ -452,14 +471,14 @@ abbrev singularHomologyKunnethUnitShortComplex (m : ℕ) : ShortComplex (ModuleC
       singularHomologyToTor X Y (𝟙_ _) (𝟙_ _) m)
     (by simp)
 
-/-- **The Künneth short exact sequence over a hereditary commutative ring.** For a commutative
-ring `k` whose modules have projective dimension at most one, for instance `ℤ`,
+/-- *The Künneth short exact sequence over a hereditary commutative ring.* For a commutative
+ring {lean}`k` whose modules have projective dimension at most one, for instance $`\mathbb{Z}`,
 
-`0 ⟶ ⨁_{p + q = m + 1} Hₚ(X; k) ⊗ H_q(Y; k) ⟶ Hₘ₊₁(X × Y; k)`
-`  ⟶ ⨁_{p + q = m} Tor₁(Hₚ(X; k), H_q(Y; k)) ⟶ 0`
+$`0 \longrightarrow \bigoplus_{p + q = m + 1} H_p(X; k) \otimes H_q(Y; k) \longrightarrow H_{m+1}(X \times Y; k)`
+$`\longrightarrow \bigoplus_{p + q = m} \operatorname{Tor}_1(H_p(X; k), H_q(Y; k)) \longrightarrow 0`
 
 is exact, the first map being the Künneth map followed by the map induced by the unitor
-`k ⊗ k ≅ k`. -/
+$`k \otimes k \cong k`. -/
 theorem singularHomologyKunnethUnitShortComplex_shortExact (m : ℕ) :
     (singularHomologyKunnethUnitShortComplex k X Y m).ShortExact := by
   have := ModuleCat.projective_tensorUnit k
@@ -470,12 +489,13 @@ theorem singularHomologyKunnethUnitShortComplex_shortExact (m : ℕ) :
     (((singularHomologyFunctor _ (m + 1)).mapIso (λ_ (𝟙_ (ModuleCat.{w} k)))).app (X ⊗ Y))
     (Iso.refl _) (Category.id_comp _).symm (by simp)
 
-/-- **The Künneth short exact sequence over a hereditary commutative ring splits**, so that
-`Hₘ₊₁(X × Y; k)` is the direct sum of `⨁_{p + q = m + 1} Hₚ(X; k) ⊗ H_q(Y; k)` and
-`⨁_{p + q = m} Tor₁(Hₚ(X; k), H_q(Y; k))`
-(`CategoryTheory.ShortComplex.Splitting.isoBinaryBiproduct`).
-The splitting depends on chosen splittings of the cycles of the singular chain complexes, and need
-not be natural in `X` and `Y`. -/
+/-- *The Künneth short exact sequence over a hereditary commutative ring splits*, so that
+$`H_{m+1}(X \times Y; k)` is the direct sum of
+$`\bigoplus_{p + q = m + 1} H_p(X; k) \otimes H_q(Y; k)` and
+$`\bigoplus_{p + q = m} \operatorname{Tor}_1(H_p(X; k), H_q(Y; k))`
+({name}`CategoryTheory.ShortComplex.Splitting.isoBinaryBiproduct`). The splitting depends on chosen
+splittings of the cycles of the singular chain complexes, and need not be natural in {name}`X` and
+{lean}`Y`. -/
 def singularHomologyKunnethUnitSplitting (m : ℕ) :
     (singularHomologyKunnethUnitShortComplex k X Y m).Splitting :=
   have := ModuleCat.projective_tensorUnit k
@@ -486,8 +506,8 @@ def singularHomologyKunnethUnitSplitting (m : ℕ) :
       retraction (singularHomologyKunneth X Y (𝟙_ _) (𝟙_ _) (m + 1)))
     (by simp) (singularHomologyKunnethUnitShortComplex_shortExact k X Y m).epi_g
 
-/-- The retraction of the Künneth splitting with coefficients in `k` is the chosen retraction of
-the Künneth map, preceded by the map induced by the inverse unitor. -/
+/-- The retraction of the Künneth splitting with coefficients in {lean}`k` is the chosen retraction
+of the Künneth map, preceded by the map induced by the inverse unitor. -/
 @[simp] lemma singularHomologyKunnethUnitSplitting_r (m : ℕ) :
     (singularHomologyKunnethUnitSplitting k X Y m).r =
       ((singularHomologyFunctor _ (m + 1)).map (λ_ (𝟙_ (ModuleCat.{w} k))).inv).app (X ⊗ Y) ≫
@@ -496,9 +516,9 @@ the Künneth map, preceded by the map induced by the inverse unitor. -/
           isSplitMono_singularHomologyKunneth X Y (𝟙_ _) (𝟙_ _) (m + 1)) :=
   (rfl)
 
-/-- A number killing the positive-degree homology of `X` and of `Y` kills the tensor product
-term `⨁_{p + q = n + 1} Hₚ(X; k) ⊗ H_q(Y; k)` of the Künneth sequence: each summand has a factor
-of positive degree. -/
+/-- A number killing the positive-degree homology of {name}`X` and of {lean}`Y` kills the tensor
+product term $`\bigoplus_{p + q = n + 1} H_p(X; k) \otimes H_q(Y; k)` of the Künneth sequence: each
+summand has a factor of positive degree. -/
 private lemma nsmul_id_singularHomologyKunnethUnitShortComplex_X₁_eq_zero {e : ℕ}
     (hX : ∀ p,
       e • 𝟙 (((singularHomologyFunctor _ (p + 1)).obj (𝟙_ (ModuleCat.{w} k))).obj X) = 0)
@@ -511,9 +531,9 @@ private lemma nsmul_id_singularHomologyKunnethUnitShortComplex_X₁_eq_zero {e :
     exact nsmul_id_tensor_eq_zero_of_right (hY n) _
   · exact nsmul_id_tensor_eq_zero_of_left (hX p) _
 
-/-- A number killing the positive-degree homology of `X` kills the `Tor₁` term
-`⨁_{p + q = n} Tor₁(Hₚ(X; k), H_q(Y; k))` of the Künneth sequence. The summands with `p = 0`
-vanish because `H₀(X; k)` is a free, hence flat, `k`-module. -/
+/-- A number killing the positive-degree homology of {name}`X` kills the $`\operatorname{Tor}_1`
+term $`\bigoplus_{p + q = n} \operatorname{Tor}_1(H_p(X; k), H_q(Y; k))` of the Künneth sequence.
+The summands with $`p = 0` vanish because $`H_0(X; k)` is a free, hence flat, {lean}`k`-module. -/
 private lemma nsmul_id_singularHomologyKunnethUnitShortComplex_X₃_eq_zero {e : ℕ}
     (hX : ∀ p,
       e • 𝟙 (((singularHomologyFunctor _ (p + 1)).obj (𝟙_ (ModuleCat.{w} k))).obj X) = 0)
@@ -530,9 +550,9 @@ private lemma nsmul_id_singularHomologyKunnethUnitShortComplex_X₃_eq_zero {e :
     exact IsZero.eq_of_src (Functor.isZero_leftDerived_succ _ _ 0) _ _
   · exact nsmul_id_Tor_eq_zero (hX p) _ 1
 
-/-- **A number killing the homology of two spaces kills that of their product.** Over a
-hereditary commutative ring `k`, if a natural number `e` kills the positive-degree homology of
-spaces `X` and `Y`, then it kills the positive-degree homology of `X × Y`. -/
+/-- *A number killing the homology of two spaces kills that of their product.* Over a hereditary
+commutative ring {lean}`k`, if a natural number {lean}`e` kills the positive-degree homology of
+spaces {name}`X` and {lean}`Y`, then it kills the positive-degree homology of $`X \times Y`. -/
 theorem nsmul_singularHomology_tensor_eq_zero {e : ℕ}
     (hX : ∀ p (x : ((singularHomologyFunctor _ (p + 1)).obj (𝟙_ (ModuleCat.{w} k))).obj X),
       e • x = 0)

@@ -11,30 +11,35 @@ public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Degree
 public import TauCeti.Topology.Compactification.OnePoint.Sphere
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.RegularValue
 import TauCeti.Geometry.Sphere.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The degree of the homeomorphism of a sphere induced by a linear automorphism
 
-A linear automorphism `A` of `ℝᵏ` extends to the one-point compactification `OnePoint ℝᵏ ≅ Sᵏ`,
-giving the homeomorphism `ContinuousLinearEquiv.onePointSphereHomeomorph A s₀` of `Sᵏ`. It has
-degree `sign (det A)` (`ContinuousLinearEquiv.degree_onePointSphereHomeomorph`), for any
-orientation of the sphere used on both sides. Its only preimage of the image of the origin is that
-point, and around it the homeomorphism reads in the chart `ℝᵏ ⊆ OnePoint ℝᵏ` as `A` itself, whose
-local index is the sign of its determinant
-(`TauCeti.HomologicalOrientation.localIndex_eq_sign_det`). Since the degree is multiplicative,
-composing any map into `Sᵏ` with this homeomorphism multiplies its degree by `sign (det A)`
-(`ContinuousLinearEquiv.degree_onePointSphereHomeomorph_comp`).
+A linear automorphism $`A` of $`\mathbb{R}^k` extends to the one-point compactification
+$`\operatorname{OnePoint}(\mathbb{R}^k) \cong S^k`, giving the homeomorphism
+{forward_lean}`ContinuousLinearEquiv.onePointSphereHomeomorph A s₀` of $`S^k`. It has degree
+$`\operatorname{sign}(\det A)` ({forward}`ContinuousLinearEquiv.degree_onePointSphereHomeomorph`),
+for any orientation of the sphere used on both sides. Its only preimage of the image of the origin
+is that point, and around it the homeomorphism reads in the chart
+$`\mathbb{R}^k \subseteq \operatorname{OnePoint}(\mathbb{R}^k)` as $`A` itself, whose local index is
+the sign of its determinant ({name}`TauCeti.HomologicalOrientation.localIndex_eq_sign_det`). Since
+the degree is multiplicative, composing any map into $`S^k` with this homeomorphism multiplies its
+degree by $`\operatorname{sign}(\det A)`
+({forward}`ContinuousLinearEquiv.degree_onePointSphereHomeomorph_comp`).
 
 ## Main results
 
-* `ContinuousLinearEquiv.degree_onePointSphereHomeomorph`: the homeomorphism of `Sᵏ` induced by
-  `A` has degree `sign (det A)`.
-* `ContinuousLinearEquiv.degree_onePointSphereHomeomorph_comp`: composing with it multiplies
-  degrees by `sign (det A)`.
+* {forward}`ContinuousLinearEquiv.degree_onePointSphereHomeomorph`: the homeomorphism of $`S^k`
+  induced by $`A` has degree $`\operatorname{sign}(\det A)`.
+* {forward}`ContinuousLinearEquiv.degree_onePointSphereHomeomorph_comp`: composing with it
+  multiplies degrees by $`\operatorname{sign}(\det A)`.
 
 ## References
 
-* J. W. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia,
+* J. W. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia,
   1965, §5.
 -/
 
@@ -50,8 +55,8 @@ variable {k : ℕ}
   (o : TauCeti.HomologicalOrientation (sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1)
     (EuclideanSpace ℝ (Fin k)) k)
 
-/-- **The homeomorphism of the sphere induced by a linear automorphism `A` of `ℝᵏ` has degree
-`sign (det A)`**, for any orientation of `Sᵏ` used on both sides. -/
+/-- *The homeomorphism of the sphere induced by a linear automorphism {lean}`A` of $`\mathbb{R}^k`
+has degree $`\operatorname{sign}(\det A)`*, for any orientation of $`S^k` used on both sides. -/
 theorem degree_onePointSphereHomeomorph (A : (Fin k → ℝ) ≃L[ℝ] (Fin k → ℝ))
     (s₀ : sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1) :
     o.degree o finrank_euclideanSpace_fin (A.onePointSphereHomeomorph s₀).toContinuousMap =
@@ -94,10 +99,11 @@ theorem degree_onePointSphereHomeomorph (A : (Fin k → ℝ) ≃L[ℝ] (Fin k �
     (B : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin k)).hasFDerivAt
     (LinearEquiv.isUnit_det' B.toLinearEquiv).ne_zero
 
-/-- **Composing with the homeomorphism of the sphere induced by `A` multiplies degrees by
-`sign (det A)`.** For a proper map `g : M → Sᵏ` from an oriented `k`-manifold, the degree of
-`g` followed by the homeomorphism of `Sᵏ` induced by a linear automorphism `A` of `ℝᵏ` is
-`sign (det A)` times the degree of `g`. -/
+/-- *Composing with the homeomorphism of the sphere induced by {lean}`A` multiplies degrees by
+$`\operatorname{sign}(\det A)`.* For a proper map $`g : M \to S^k` from an oriented
+{lean}`k`-manifold, the degree of {lean}`g` followed by the homeomorphism of $`S^k` induced by a
+linear automorphism {lean}`A` of $`\mathbb{R}^k` is $`\operatorname{sign}(\det A)` times the degree
+of {lean}`g`. -/
 theorem degree_onePointSphereHomeomorph_comp {M E : Type} [TopologicalSpace M] [T2Space M]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M]
     (o₀ : TauCeti.HomologicalOrientation M E k) (hE : Module.finrank ℝ E = k)

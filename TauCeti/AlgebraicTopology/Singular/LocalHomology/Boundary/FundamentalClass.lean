@@ -10,90 +10,103 @@ public import TauCeti.AlgebraicTopology.Singular.LocalHomology.IsFundamentalClas
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.RelativeFundamentalClass
 import TauCeti.Algebra.Category.ModuleCat.SpanSingleton
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.OpenEmbedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The boundary of the relative fundamental class
 
-Let `X` be a compact Hausdorff space and `ι : M → X` an open embedding of an oriented
-`(n + 1)`-manifold `M`, whose complement `∂X = X ∖ ι(M)` is the image of a collared map, as for a
-compact topological manifold with boundary or with corners. The connecting morphism of the pair
-`(X, ∂X)` sends the relative fundamental class `[X, ∂X] ∈ Hₙ₊₁(X, ∂X; ℤ)`
-(`TauCeti.HomologicalOrientation.fundamentalClassRel`) to a fundamental class of `∂X`: its image in
-the local homology `Hₙ(∂X, ∂X ∖ {z}; ℤ)` generates that group at every point `z` of `∂X`
-(`TauCeti.HomologicalOrientation.isFundamentalClass_singularHomologyδ_fundamentalClassRel`). No
-manifold structure is assumed on `∂X`: the collar identifies its local homology at `z` with the
-local homology of `M` at an interior point one dimension up. Through the cubical–singular
-comparison, `TopPair.exists_boundary_eq_of_singularHomologyδ_eq` therefore gives a normalized
-cubical fundamental chain of `X` relative to `∂X` whose boundary is any prescribed normalized
-cubical cycle of `∂X` representing `∂[X, ∂X]`, and such a cycle is a fundamental cycle of `∂X`;
-this is the homological input of fundamental chains of manifolds with corners.
+Let $`X` be a compact Hausdorff space and $`\iota : M \to X` an open embedding of an oriented
+$`(n + 1)`-manifold $`M`, whose complement $`\partial X = X \setminus \iota(M)` is the image of a
+collared map, as for a compact topological manifold with boundary or with corners. The connecting
+morphism of the pair $`(X, \partial X)` sends the relative fundamental class
+$`[X, \partial X] \in H_{n+1}(X, \partial X; \mathbb{Z})`
+({name}`TauCeti.HomologicalOrientation.fundamentalClassRel`) to a fundamental class of
+$`\partial X`: its image in the local homology
+$`H_n(\partial X, \partial X \setminus \{z\}; \mathbb{Z})` generates that group at every point $`z`
+of $`\partial X`
+({forward}`TauCeti.HomologicalOrientation.isFundamentalClass_singularHomologyδ_fundamentalClassRel`).
+No manifold structure is assumed on $`\partial X`: the collar identifies its local homology at $`z`
+with the local homology of $`M` at an interior point one dimension up. Through the cubical–singular
+comparison,
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Excision")}`TopPair.exists_boundary_eq_of_singularHomologyδ_eq`
+therefore gives a normalized cubical fundamental chain of $`X` relative to $`\partial X` whose
+boundary is any prescribed normalized cubical cycle of $`\partial X` representing
+$`\partial[X, \partial X]`, and such a cycle is a fundamental cycle of $`\partial X`; this is the
+homological input of fundamental chains of manifolds with corners.
 
 The argument uses neither the orientation nor the integral coefficients, only that the class
-generates the local homology at every point of a subset `S ⊆ X` whose complement `∂X = Sᶜ` is
-collared (`IsCollared (Subtype.val : ↥(Sᶜ) → X)`). With coefficients in any module `R` over a ring
-`Λ`, a class of `Hₙ₊₁(X, ∂X; R)` whose local images at the points of `S` generate is sent to a
-fundamental class of `∂X` with coefficients in `R`
-(`TauCeti.isFundamentalClass_singularHomologyδ_of_forall_span_eq_top`). With coefficients in a
-Dedekind-finite ring whose only unit is `1`, such as `ZMod 2`, this applies to the fundamental class
-relative to the boundary of an unoriented `X`
-(`TauCeti.existsUnique_span_localHomologyRestriction_range_eq_top`);
-when `∂X` is moreover a compact manifold, its image is the unique fundamental class of `∂X`
-(`TauCeti.IsFundamentalClass.eq_of_subsingleton_units`). This is the homological input of the
-fundamental chains of manifolds with corners over `ℤ/2` of Barraud and Cornea.
+generates the local homology at every point of a subset $`S \subseteq X` whose complement
+$`\partial X = S^c` is collared ($`\operatorname{IsCollared}(S^c \hookrightarrow X)`). With
+coefficients in any module $`R` over a ring $`\Lambda`, a class of $`H_{n+1}(X, \partial X; R)`
+whose local images at the points of $`S` generate is sent to a fundamental class of $`\partial X`
+with coefficients in $`R`
+({forward}`TauCeti.isFundamentalClass_singularHomologyδ_of_forall_span_eq_top`). With coefficients
+in a Dedekind-finite ring whose only unit is $`1`, such as {lean}`ZMod 2`, this applies to the
+fundamental class relative to the boundary of an unoriented $`X`
+({name}`TauCeti.existsUnique_span_localHomologyRestriction_range_eq_top`); when $`\partial X` is
+moreover a compact manifold, its image is the unique fundamental class of $`\partial X`
+({name}`TauCeti.IsFundamentalClass.eq_of_subsingleton_units`). This is the homological input of the
+fundamental chains of manifolds with corners over $`\mathbb{Z}/2` of Barraud and Cornea.
 
 ## Proof
 
-Fix `z ∈ ∂X` and a collar `c : ∂X × [0, 1) → X` with `c (z, 0) = z`. Let `p = c (z, 1 / 2)` and
-let `σ = c ({z} × [0, 1 / 2])` be the segment from `z` to `p`. The identity of `X` is a map of
-triples `(X, ∂X, ∂X ∖ {z}) ⟶ (X, X ∖ {p}, X ∖ σ)`, so by naturality of connecting morphisms the
-image of `∂[X, ∂X]` in `Hₙ(∂X, ∂X ∖ {z})` maps to the image under the connecting morphism of the
-second triple of the restriction of `[X, ∂X]` to the local homology at `p`, which is the local
-orientation at `p`. The comparison is made in the model `B × [0, 1)`, which the collar carries
-onto an open subset of `X`:
+Fix $`z \in \partial X` and a collar $`c : \partial X \times [0, 1) \to X` with $`c(z, 0) = z`. Let
+$`p = c(z, 1 / 2)` and let $`\sigma = c(\{z\} \times [0, 1 / 2])` be the segment from $`z` to $`p`.
+The identity of $`X` is a map of triples
+$`(X, \partial X, \partial X \setminus \{z\}) \longrightarrow (X, X \setminus \{p\}, X \setminus \sigma)`,
+so by naturality of connecting morphisms the image of $`\partial[X, \partial X]` in
+$`H_n(\partial X, \partial X \setminus \{z\})` maps to the image under the connecting morphism of
+the second triple of the restriction of $`[X, \partial X]` to the local homology at $`p`, which is
+the local orientation at $`p`. The comparison is made in the model $`B \times [0, 1)`, which the
+collar carries onto an open subset of $`X`:
 
-* the local homology of `B × [0, 1)` along `{b} × [0, 1 / 2]` vanishes, since pushing the depth
-  coordinate up deforms the product into the complement of the segment; so the connecting morphism
-  `Hₙ₊₁(P, P ∖ {(b, 1 / 2)}) ⟶ Hₙ(P ∖ {(b, 1 / 2)}, P ∖ {b} × [0, 1 / 2])` of the model triple is an
-  isomorphism;
-* excising the points of depth at least `1 / 2` and contracting the depth coordinate show that
-  `m ↦ (m, 0)` induces isomorphisms from `Hₙ(B, B ∖ {b})` to the homology of the inner pair of the
-  model triple.
+* the local homology of $`B \times [0, 1)` along $`\{b\} \times [0, 1 / 2]` vanishes, since pushing
+  the depth coordinate up deforms the product into the complement of the segment; so the connecting
+  morphism
+  $`H_{n+1}(P, P \setminus \{(b, 1 / 2)\}) \longrightarrow H_n(P \setminus \{(b, 1 / 2)\}, P \setminus \{b\} \times [0, 1 / 2])`
+  of the model triple is an isomorphism;
+* excising the points of depth at least $`1 / 2` and contracting the depth coordinate show that
+  $`m \mapsto (m, 0)` induces isomorphisms from $`H_n(B, B \setminus \{b\})` to the homology of the
+  inner pair of the model triple.
 
 The collar is an open embedding, so by excision it induces isomorphisms on local homology, and the
-two isomorphisms above transport to the triple in `X`. The composite of these isomorphisms carries
-the local class of `[X, ∂X]` at `p`, a generator, to the image of `∂[X, ∂X]` at `z`, which is
-therefore a generator.
+two isomorphisms above transport to the triple in $`X`. The composite of these isomorphisms carries
+the local class of $`[X, \partial X]` at $`p`, a generator, to the image of
+$`\partial[X, \partial X]` at $`z`, which is therefore a generator.
 
 ## Main definitions
 
-* `TauCeti.CollarModel.half`: the depth `1 / 2` of the collar coordinate `[0, 1)`.
-* `TauCeti.IsCollar.localHomologySuccIso`: the collar suspension
-  `Hₖ₊₁(X, X ∖ {c (z, 1 / 2)}) ≅ Hₖ(∂X, ∂X ∖ {z})` of local homology, for any coefficients in an
-  abelian category.
+* {forward}`TauCeti.CollarModel.half`: the depth $`1 / 2` of the collar coordinate $`[0, 1)`.
+* {forward}`TauCeti.IsCollar.localHomologySuccIso`: the collar suspension
+  $`H_{k+1}(X, X \setminus \{c(z, 1 / 2)\}) \cong H_k(\partial X, \partial X \setminus \{z\})` of
+  local homology, for any coefficients in an abelian category.
 
 ## Main results
 
-* `TauCeti.IsCollar.apply_half_notMem`: the point `c (z, 1 / 2)` of a collar `c` of `D` lies
-  outside `D`.
-* `TauCeti.IsCollar.singularHomologyδ_comp_singularHomologyπ`,
-  `TauCeti.IsCollar.singularHomologyToLocalHomology_singularHomologyδ`: the local image at `z` of
-  the boundary of a class of `Hₖ₊₁(X, ∂X)` is the collar suspension of its local image at
-  `c (z, 1 / 2)`.
-* `TauCeti.IsCollar.cubeRelClass_pathPairHom_localHomologySuccIso_hom`: the collar suspension
-  sends the class of a path running up the collar through `c (z, 1 / 2)` to minus the class of
-  `z`.
-* `TauCeti.isFundamentalClass_singularHomologyδ_of_forall_span_eq_top`: the connecting morphism
-  `Hₙ₊₁(X, ∂X; R) ⟶ Hₙ(∂X; R)` carries a class generating the local homology at every interior
-  point to a fundamental class of `∂X`.
-* `TauCeti.HomologicalOrientation.isFundamentalClass_singularHomologyδ_fundamentalClassRel`: the
-  connecting morphism `Hₙ₊₁(X, ∂X; ℤ) ⟶ Hₙ(∂X; ℤ)` carries the relative fundamental class to a
-  fundamental class of `∂X`.
+* {forward}`TauCeti.IsCollar.apply_half_notMem`: the point $`c(z, 1 / 2)` of a collar $`c` of $`D`
+  lies outside $`D`.
+* {forward}`TauCeti.IsCollar.singularHomologyδ_comp_singularHomologyπ`,
+  {forward}`TauCeti.IsCollar.singularHomologyToLocalHomology_singularHomologyδ`: the local image at
+  $`z` of the boundary of a class of $`H_{k+1}(X, \partial X)` is the collar suspension of its local
+  image at $`c(z, 1 / 2)`.
+* {forward}`TauCeti.IsCollar.cubeRelClass_pathPairHom_localHomologySuccIso_hom`: the collar
+  suspension sends the class of a path running up the collar through $`c(z, 1 / 2)` to minus the
+  class of $`z`.
+* {forward}`TauCeti.isFundamentalClass_singularHomologyδ_of_forall_span_eq_top`: the connecting
+  morphism $`H_{n+1}(X, \partial X; R) \longrightarrow H_n(\partial X; R)` carries a class
+  generating the local homology at every interior point to a fundamental class of $`\partial X`.
+* {forward}`TauCeti.HomologicalOrientation.isFundamentalClass_singularHomologyδ_fundamentalClassRel`:
+  the connecting morphism
+  $`H_{n+1}(X, \partial X; \mathbb{Z}) \longrightarrow H_n(\partial X; \mathbb{Z})` carries the
+  relative fundamental class to a fundamental class of $`\partial X`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 3.3: fundamental
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 3.3: fundamental
   classes of compact manifolds with boundary and Lefschetz duality.
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Annals of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Annals of
   Mathematics 166 (2007), Lemma 2.2 and Appendix A, where fundamental chains relative to the
   boundary, with boundary the fundamental cycle of the boundary, form the representing chain
   systems.
@@ -111,19 +124,19 @@ namespace TauCeti
 
 namespace CollarModel
 
-/-! ### The model `B × [0, 1)` -/
+/-! ### The model $`B \times [0, 1)` -/
 
 section ModelSet
 
-/-- The depth `0` of the collar coordinate. -/
+/-- The depth $`0` of the collar coordinate. -/
 private def bottom : Ico (0 : ℝ) 1 := ⟨0, le_rfl, by norm_num⟩
 
-/-- The depth `1 / 2` of the collar coordinate `[0, 1)`: the collar suspension
-`TauCeti.IsCollar.localHomologySuccIso` compares the local homology at `z` with the local homology
-at `c (z, half)`. -/
+/-- The depth $`1 / 2` of the collar coordinate $`[0, 1)`: the collar suspension
+{forward}`TauCeti.IsCollar.localHomologySuccIso` compares the local homology at $`z` with the local
+homology at $`c(z, \operatorname{half})`. -/
 def half : Ico (0 : ℝ) 1 := ⟨1 / 2, by norm_num, by norm_num⟩
 
-/-- The real value of `TauCeti.CollarModel.half` is `1 / 2`. -/
+/-- The real value of {name}`TauCeti.CollarModel.half` is $`1 / 2`. -/
 @[simp]
 theorem coe_half : (half : ℝ) = 1 / 2 := (rfl)
 
@@ -132,10 +145,10 @@ private lemma bottom_lt_half : ((bottom : Ico (0 : ℝ) 1) : ℝ) < 1 / 2 := by
 
 variable {B : Type w} (b : B)
 
-/-- The segment `{b} × [0, 1 / 2]` of `B × [0, 1)`. -/
+/-- The segment $`\{b\} \times [0, 1 / 2]` of $`B \times [0, 1)`. -/
 private def segment : Set (B × Ico (0 : ℝ) 1) := {q | q.1 = b ∧ (q.2 : ℝ) ≤ 1 / 2}
 
-/-- Pushing the depth coordinate up to at least `3τ / 4` at time `τ`. -/
+/-- Pushing the depth coordinate up to at least $`3\tau / 4` at time {lean}`τ`. -/
 private def pushUp (τ : unitInterval) (q : B × Ico (0 : ℝ) 1) : B × Ico (0 : ℝ) 1 :=
   (q.1, ⟨max q.2 (τ * (3 / 4)), le_max_of_le_left q.2.property.1,
     max_lt q.2.property.2 (by nlinarith [τ.property.1, τ.property.2])⟩)
@@ -152,7 +165,7 @@ private lemma pushUp_notMem {τ : unitInterval} {q : B × Ico (0 : ℝ) 1} (hq :
     pushUp τ q ∉ segment b :=
   fun h ↦ hq ⟨h.1, (le_max_left _ _).trans h.2⟩
 
-/-- A point of `B × [0, 1)` of depth other than `1 / 2` is not the point `(b, 1 / 2)`. -/
+/-- A point of $`B \times [0, 1)` of depth other than $`1 / 2` is not the point $`(b, 1 / 2)`. -/
 theorem mk_ne_mk_half {t : Ico (0 : ℝ) 1} (ht : (t : ℝ) ≠ 1 / 2) (m : B) : (m, t) ≠ (b, half) :=
   fun h ↦ ht ((congrArg (fun q : B × Ico (0 : ℝ) 1 ↦ (q.2 : ℝ)) h).trans coe_half)
 
@@ -164,7 +177,7 @@ private lemma compl_segment_subset :
   compl_subset_compl.2 (singleton_subset_iff.2 (mem_segment_half b))
 
 variable (B) in
-/-- The points of `B × [0, 1)` of depth less than `1 / 2`. -/
+/-- The points of $`B \times [0, 1)` of depth less than $`1 / 2`. -/
 private def lower : Set (B × Ico (0 : ℝ) 1) := {q | (q.2 : ℝ) < 1 / 2}
 
 private lemma lower_subset : lower B ⊆ ({(b, half)}ᶜ : Set (B × Ico (0 : ℝ) 1)) := by
@@ -195,16 +208,18 @@ private lemma continuous_pushUp : Continuous fun x : unitInterval × (B × Ico (
     pushUp x.1 x.2 := by
   unfold pushUp; fun_prop
 
-/-- The triple `(B × [0, 1), B × [0, 1) ∖ {(b, 1 / 2)}, B × [0, 1) ∖ {b} × [0, 1 / 2])`. -/
+/-- The triple
+$`(B \times [0, 1), B \times [0, 1) \setminus \{(b, 1 / 2)\}, B \times [0, 1) \setminus \{b\} \times [0, 1 / 2])`.
+-/
 private abbrev triple : TopTriple.{w} :=
   TopTriple.ofSubset (X := TopCat.of (B × Ico (0 : ℝ) 1)) (compl_segment_subset b)
 
-/-- The pair `(B × [0, 1 / 2), (B ∖ {b}) × [0, 1 / 2))`. -/
+/-- The pair $`(B \times [0, 1 / 2), (B \setminus \{b\}) \times [0, 1 / 2))`. -/
 private abbrev lowerPair : TopPair.{w} :=
   TopPair.ofInclusion (X := TopCat.of (B × Ico (0 : ℝ) 1))
     (inter_subset_left : lower B ∩ (segment b)ᶜ ⊆ lower B)
 
-/-- The inclusion of `lowerPair b` into the inner pair of the triple. -/
+/-- The inclusion of {lean}`lowerPair b` into the inner pair of the triple. -/
 private def lowerPairMap : lowerPair b ⟶ TopTriple.innerPair.obj (triple b) :=
   TopPair.ofInclusionMap _ (compl_segment_subset b) (ContinuousMap.inclusion (lower_subset b))
     -- The ascription unfolds the coercion of `ContinuousMap.inclusion` to `Subtype.val`, where
@@ -216,7 +231,7 @@ private lemma lowerPairMap_fst :
     TopPair.Hom.fst (lowerPairMap b) = TopCat.ofHom (ContinuousMap.inclusion (lower_subset b)) :=
   TopPair.ofInclusionMap_fst _ _
 
-/-- The inclusion `m ↦ (m, 0)` of `(B, B ∖ {b})` into `lowerPair b`. -/
+/-- The inclusion $`m \mapsto (m, 0)` of $`(B, B \setminus \{b\})` into {lean}`lowerPair b`. -/
 private def toLower : TopPair.ofSubset ({b}ᶜ : Set (TopCat.of B)) ⟶ lowerPair b :=
   TopPair.ofHom
     (TopCat.ofHom ⟨fun m ↦ ⟨(m, bottom), bottom_lt_half⟩,
@@ -224,7 +239,7 @@ private def toLower : TopPair.ofSubset ({b}ᶜ : Set (TopCat.of B)) ⟶ lowerPai
     (TopCat.ofHom ⟨fun m ↦ ⟨(m.val, bottom), bottom_lt_half, fun h ↦ m.property h.1⟩,
       (continuous_subtypeVal.prodMk continuous_const).subtype_mk _⟩) rfl
 
-/-- The projection `(m, t) ↦ m` of `lowerPair b` onto `(B, B ∖ {b})`. -/
+/-- The projection $`(m, t) \mapsto m` of {lean}`lowerPair b` onto $`(B, B \setminus \{b\})`. -/
 private def fromLower : lowerPair b ⟶ TopPair.ofSubset ({b}ᶜ : Set (TopCat.of B)) :=
   TopPair.ofHom
     (TopCat.ofHom ⟨fun q : lower B ↦ (q : B × Ico (0 : ℝ) 1).1, by fun_prop⟩)
@@ -236,13 +251,14 @@ private lemma toLower_comp_fromLower : toLower b ≫ fromLower b = 𝟙 _ :=
   TopPair.hom_ext_of_fst _ rfl
 
 variable (B) in
-/-- Contracting the depth coordinate of `B × [0, 1 / 2)` to `0`. -/
+/-- Contracting the depth coordinate of $`B \times [0, 1 / 2)` to $`0`. -/
 private def lowerContraction : C(lower B, lower B) :=
   ⟨fun q ↦ ⟨((q : B × Ico (0 : ℝ) 1).1, bottom), bottom_lt_half⟩,
     ((continuous_fst.comp continuous_subtypeVal).prodMk continuous_const).subtype_mk _⟩
 
 variable (B) in
-/-- Scaling the depth coordinate deforms `lowerContraction B` into the identity of `lower B`. -/
+/-- Scaling the depth coordinate deforms {lean}`lowerContraction B` into the identity of
+{lean}`lower B`. -/
 private def lowerHomotopy :
     (lowerContraction B).Homotopy (ContinuousMap.id (lower B)) where
   toFun x := ⟨((x.2 : B × Ico (0 : ℝ) 1).1, ⟨x.1 * ((x.2 : B × Ico (0 : ℝ) 1).2 : ℝ),
@@ -269,7 +285,8 @@ private lemma fromLower_comp_toLower :
             from ⟨(lowerContraction B q).property, fun h ↦ hq.2 ⟨h.1, hq.1.le⟩⟩ :=
   TopPair.hom_ext_of_fst _ (by rw [TopPair.ofInclusionMap_fst]; rfl)
 
-/-- The inclusion `m ↦ (m, 0)` of `(B, B ∖ {b})` into the inner pair of the model triple. -/
+/-- The inclusion $`m \mapsto (m, 0)` of $`(B, B \setminus \{b\})` into the inner pair of the model
+triple. -/
 private def boundaryMap :
     TopPair.ofSubset ({b}ᶜ : Set (TopCat.of B)) ⟶ TopTriple.innerPair.obj (triple b) :=
   toLower b ≫ lowerPairMap b
@@ -288,9 +305,9 @@ section ModelHomology
 variable {A : Type u} [Category.{v} A] [HasCoproducts.{w} A] [Abelian A] (R : A)
   {B : Type w} [TopologicalSpace B] (b : B)
 
-/-- **The local homology of `B × [0, 1)` along the segment `{b} × [0, 1 / 2]` vanishes**: pushing
-the depth coordinate up deforms the whole product into the complement of the segment, keeping that
-complement in place. -/
+/-- *The local homology of $`B \times [0, 1)` along the segment $`\{b\} \times [0, 1 / 2]`
+vanishes*: pushing the depth coordinate up deforms the whole product into the complement of the
+segment, keeping that complement in place. -/
 private lemma isZero_localHomology_segment (k : ℕ) :
     IsZero (localHomology R (segment b) k) :=
   TopPair.isZero_singularHomology_ofSubset_of_homotopy (ρ := TopCat.ofHom
@@ -309,9 +326,10 @@ private instance isIso_singularHomologyδ_triple (k : ℕ) :
     (isZero_localHomology_segment R b _)
     (isZero_localHomology_segment R b _)
 
-/-- The inclusion `lowerPairMap b` induces an isomorphism on relative singular homology in every
-degree, by excising the closed subset of points of depth at least `1 / 2` in
-`B × [0, 1) ∖ {(b, 1 / 2)}`, which lies inside the open complement of the segment. -/
+/-- The inclusion {lean}`lowerPairMap b` induces an isomorphism on relative singular homology in
+every degree, by excising the closed subset of points of depth at least $`1 / 2` in
+$`B \times [0, 1) \setminus \{(b, 1 / 2)\}`, which lies inside the open complement of the segment.
+-/
 private instance isIso_singularHomologyMap_lowerPairMap [T1Space B] (k : ℕ) :
     IsIso (TopPair.singularHomologyMap (lowerPairMap b) R k) := by
   refine TopPair.isIso_singularHomologyMap_of_open_cover R (lowerPairMap b) ?_ ?_
@@ -339,8 +357,8 @@ private instance isIso_singularHomologyMap_lowerPairMap [T1Space B] (k : ℕ) :
       rw [lowerPairMap_fst]
       rfl
 
-/-- `(B, B ∖ {b}) ⟶ lowerPair b` induces isomorphisms on relative homology: the projection is a
-homotopy inverse. -/
+/-- $`(B, B \setminus \{b\}) \longrightarrow` {lean}`lowerPair b` induces isomorphisms on relative
+homology: the projection is a homotopy inverse. -/
 private instance isIso_singularHomologyMap_toLower (k : ℕ) :
     IsIso (TopPair.singularHomologyMap (toLower b) R k) := by
   refine TopPair.isIso_singularHomologyMap _ (fromLower b)
@@ -371,20 +389,20 @@ section CollarTriples
 
 variable {X : Type w} [TopologicalSpace X] {D : Set X} {c : D × Ico (0 : ℝ) 1 → X} (z : D)
 
-/-- The triple `(X, X ∖ {p}, X ∖ σ)` for the point `p = c (z, 1 / 2)` and the segment
-`σ = c ({z} × [0, 1 / 2])` from `z` to `p`. -/
+/-- The triple $`(X, X \setminus \{p\}, X \setminus \sigma)` for the point $`p = c(z, 1 / 2)` and
+the segment $`\sigma = c(\{z\} \times [0, 1 / 2])` from {lean}`z` to $`p`. -/
 private abbrev spaceTriple : TopTriple.{w} :=
   TopTriple.ofSubset (X := TopCat.of X) (compl_image_segment_subset (c := c) z)
 
-/-- The triple `(X, D, D ∖ {z})`. -/
+/-- The triple $`(X, D, D \setminus \{z\})`. -/
 private abbrev boundaryTriple : TopTriple.{w} :=
   TopTriple.of (TopCat.ofHom ⟨Subtype.val, continuous_subtypeVal⟩ :
       TopCat.of ↥({z}ᶜ : Set D) ⟶ TopCat.of D)
     (TopCat.ofHom ⟨Subtype.val, continuous_subtypeVal⟩ : TopCat.of D ⟶ TopCat.of X)
     IsEmbedding.subtypeVal IsEmbedding.subtypeVal
 
-/-- The inclusion `m ↦ (m, 0)` of the model, as a map out of the inner pair of
-`boundaryTriple z`. -/
+/-- The inclusion $`m \mapsto (m, 0)` of the model, as a map out of the inner pair of
+{lean}`boundaryTriple z`. -/
 -- `boundaryMap z` has this type because `TopTriple.innerPair.obj (boundaryTriple z)` unfolds, by
 -- the `abbrev`s `TopTriple.innerPair` and `TopTriple.of`, to the pair of the inclusion
 -- `Subtype.val : D ∖ {z} → D`, which is `TopPair.ofSubset ({z}ᶜ : Set D)` by definition.
@@ -412,12 +430,14 @@ private lemma apply_mem_iff (q : D × Ico (0 : ℝ) 1) :
     mem_singleton_iff, true_and, eq_iff_iff] at h
   exact h
 
-/-- The point `c (z, 1 / 2)` of depth `1 / 2` of a collar `c` of `D` lies outside `D`. -/
+/-- The point $`c(z, 1 / 2)` of depth $`1 / 2` of a collar {lean}`c` of {lean}`D` lies outside
+{lean}`D`. -/
 theorem _root_.TauCeti.IsCollar.apply_half_notMem : c (z, half) ∉ D := fun h ↦ by
   have := congrArg Subtype.val ((apply_mem_iff hc _).1 h)
   norm_num [half] at this
 
-/-- A collar `c` of `D` does not send a point of depth other than `1 / 2` to `c (z, 1 / 2)`. -/
+/-- A collar {lean}`c` of {lean}`D` does not send a point of depth other than $`1 / 2` to
+$`c(z, 1 / 2)`. -/
 theorem _root_.TauCeti.IsCollar.apply_ne_apply_half {m : D} {t : Ico (0 : ℝ) 1}
     (ht : (t : ℝ) ≠ 1 / 2) : c (m, t) ≠ c (z, half) :=
   fun h ↦ mk_ne_mk_half z ht m (hc.isOpenEmbedding.injective h)
@@ -431,7 +451,7 @@ private lemma notMem_image_segment {w : D} (hw : w ≠ z) : (w : X) ∉ c '' seg
 private lemma preimage_image_segment : c ⁻¹' (c '' segment z) = segment z :=
   hc.isOpenEmbedding.injective.preimage_image _
 
-/-- The collar as a map of triples from the model triple to `spaceTriple z`. -/
+/-- The collar as a map of triples from the model triple to {lean}`spaceTriple z`. -/
 private def collarTripleMap : triple z ⟶ spaceTriple (c := c) z :=
   ⟨ComposableArrows.homMk₂
     (TopCat.ofHom ⟨fun q : ↥(segment z)ᶜ ↦ ⟨c q, fun h ↦
@@ -442,7 +462,8 @@ private def collarTripleMap : triple z ⟶ spaceTriple (c := c) z :=
         have := hc.isOpenEmbedding.continuous; fun_prop⟩)
     (TopCat.ofHom ⟨c, hc.isOpenEmbedding.continuous⟩) rfl rfl⟩
 
-/-- The identity of `X` as a map of triples `(X, D, D ∖ {z}) ⟶ (X, X ∖ {p}, X ∖ σ)`. -/
+/-- The identity of {lean}`X` as a map of triples
+$`(X, D, D \setminus \{z\}) \longrightarrow (X, X \setminus \{p\}, X \setminus \sigma)`. -/
 private def boundaryTripleMap : boundaryTriple z ⟶ spaceTriple (c := c) z :=
   ⟨ComposableArrows.homMk₂
     (TopCat.ofHom ⟨fun w : ↥({z}ᶜ : Set D) ↦ ⟨(w : D), notMem_image_segment hc z w.property⟩, by
@@ -515,19 +536,20 @@ variable {A : Type u} [Category.{v} A] [HasCoproducts.{w} A] [Abelian A] (R : A)
   (hc : IsCollar (Subtype.val : ↥Sᶜ → X) c) (z : ↥Sᶜ)
 include hc
 
-/-- **The collar suspension of local homology.** Let `c : ∂X × [0, 1) → X` be a collar of the
-complement `∂X = X ∖ S` of a subset `S` of a Hausdorff space `X`, and `z ∈ ∂X`. The local homology
-of `X` at the point `c (z, 1 / 2)` of the collar is the local homology of `∂X` at `z`, one degree
-down:
+/-- *The collar suspension of local homology.* Let $`c : \partial X \times [0, 1) \to X` be a collar
+of the complement $`\partial X = X \setminus S` of a subset {lean}`S` of a Hausdorff space
+{lean}`X`, and $`z \in \partial X`. The local homology of {lean}`X` at the point $`c(z, 1 / 2)` of
+the collar is the local homology of $`\partial X` at {lean}`z`, one degree down:
 
-`Hₖ₊₁(X, X ∖ {c (z, 1 / 2)}) ≅ Hₖ(∂X, ∂X ∖ {z})`.
+$`H_{k+1}(X, X \setminus \{c(z, 1 / 2)\}) \cong H_k(\partial X, \partial X \setminus \{z\})`.
 
-It is the inverse of the map induced by the collar on local homology at `(z, 1 / 2)`, followed by
-the connecting morphism of the triple `(∂X × [0, 1), ∂X × [0, 1) ∖ {(z, 1 / 2)},
-∂X × [0, 1) ∖ {z} × [0, 1 / 2])` and the inverse of the inclusion `m ↦ (m, 0)`. The connecting
-morphisms of `(X, ∂X)` are read through it at collared points
-(`TauCeti.IsCollar.singularHomologyδ_comp_singularHomologyπ`). No manifold structure is assumed on
-`X` or on `∂X`. -/
+It is the inverse of the map induced by the collar on local homology at $`(z, 1 / 2)`, followed by
+the connecting morphism of the triple
+$`(\partial X \times [0, 1), \partial X \times [0, 1) \setminus \{(z, 1 / 2)\}, \partial X \times [0, 1) \setminus \{z\} \times [0, 1 / 2])`
+and the inverse of the inclusion $`m \mapsto (m, 0)`. The connecting morphisms of $`(X, \partial X)`
+are read through it at collared points
+({forward}`TauCeti.IsCollar.singularHomologyδ_comp_singularHomologyπ`). No manifold structure is
+assumed on {lean}`X` or on $`\partial X`. -/
 -- The composite has this type because `TopTriple.outerPair.obj (CollarModel.spaceTriple z)` and
 -- `TopTriple.innerPair.obj (CollarModel.boundaryTriple z)` unfold, by the `abbrev`s
 -- `TopTriple.outerPair`, `TopTriple.innerPair`, `TopTriple.ofSubset` and `TopTriple.of`, to
@@ -541,9 +563,9 @@ def IsCollar.localHomologySuccIso (k : ℕ) :
     (asIso (TopPair.singularHomologyMap (CollarModel.boundaryTripleInnerMap z) R k)).symm
 
 open CollarModel in
-/-- `TauCeti.IsCollar.localHomologySuccIso` as the composite of the inverse of the collar on local
-homology at `c (z, 1 / 2)`, the connecting morphism of the model triple, and the inverse of the
-inclusion `m ↦ (m, 0)`. -/
+/-- {name}`TauCeti.IsCollar.localHomologySuccIso` as the composite of the inverse of the collar on
+local homology at $`c(z, 1 / 2)`, the connecting morphism of the model triple, and the inverse of
+the inclusion $`m \mapsto (m, 0)`. -/
 private lemma localHomologySuccIso_hom (k : ℕ) :
     (hc.localHomologySuccIso R z k).hom =
       inv (TopPair.singularHomologyMap (TopTriple.outerPair.map (collarTripleMap hc z)) R (k + 1)) ≫
@@ -552,8 +574,9 @@ private lemma localHomologySuccIso_hom (k : ℕ) :
   rfl
 
 open CollarModel in
-/-- **The connecting morphism of `(X, ∂X, ∂X ∖ {z})` at a collared point** is restriction to the
-local homology of `X` at `p = c (z, 1 / 2)` followed by `TauCeti.IsCollar.localHomologySuccIso`. -/
+/-- *The connecting morphism of $`(X, \partial X, \partial X \setminus \{z\})` at a collared point*
+is restriction to the local homology of {lean}`X` at $`p = c(z, 1 / 2)` followed by
+{name}`TauCeti.IsCollar.localHomologySuccIso`. -/
 private lemma singularHomologyδ_boundaryTriple (k : ℕ) :
     (boundaryTriple z).singularHomologyδ R (k + 1) k =
       TopPair.singularHomologyMap (TopTriple.outerPair.map (boundaryTripleMap hc z)) R (k + 1) ≫
@@ -577,13 +600,14 @@ private lemma singularHomologyδ_boundaryTriple (k : ℕ) :
   simp only [Category.assoc, IsIso.inv_hom_id_assoc]
   rw [hΦ, IsIso.inv_hom_id_assoc, ← hinner, hΨ]
 
-/-- **The connecting morphism of `(X, ∂X)` at a collared point.** For a collar `c` of the
-complement `∂X = X ∖ S`, the connecting morphism `Hₖ₊₁(X, ∂X) ⟶ Hₖ(∂X)`, followed by the passage
-to the local homology `Hₖ(∂X, ∂X ∖ {z})`, is the restriction to the local homology of `X` at the
-point `c (z, 1 / 2)` followed by the collar suspension
-`TauCeti.IsCollar.localHomologySuccIso`. So the local image of the boundary of a relative class at
-a point `z` of `∂X` is determined by the local image of the class at one interior point of the
-collar above `z`. -/
+/-- *The connecting morphism of $`(X, \partial X)` at a collared point.* For a collar {lean}`c` of
+the complement $`\partial X = X \setminus S`, the connecting morphism
+$`H_{k+1}(X, \partial X) \longrightarrow H_k(\partial X)`, followed by the passage to the local
+homology $`H_k(\partial X, \partial X \setminus \{z\})`, is the restriction to the local homology of
+{lean}`X` at the point $`c(z, 1 / 2)` followed by the collar suspension
+{name}`TauCeti.IsCollar.localHomologySuccIso`. So the local image of the boundary of a relative
+class at a point {lean}`z` of $`\partial X` is determined by the local image of the class at one
+interior point of the collar above {lean}`z`. -/
 @[reassoc]
 theorem IsCollar.singularHomologyδ_comp_singularHomologyπ (k : ℕ) :
     (TopPair.ofSubset (X := TopCat.of X) Sᶜ).singularHomologyδ R (k + 1) k rfl ≫
@@ -610,11 +634,11 @@ theorem IsCollar.singularHomologyδ_comp_singularHomologyπ (k : ℕ) :
 
 omit hc in
 open CollarModel in
-/-- In the model `∂X × [0, 1)`, the connecting morphism of the model triple, read through the
-inclusion `m ↦ (m, 0)`, sends the class of the path `t ↦ (z, τ t)`, which crosses depth `1 / 2`
-upwards, to minus the class of the point `z`: its boundary is `[(z, τ 1)] - [(z, τ 0)]`, where
-`(z, τ 1)` lies above the segment `{z} × [0, 1 / 2]` and `(z, τ 0)` is joined to `(z, 0)` below
-depth `1 / 2`. -/
+/-- In the model $`\partial X \times [0, 1)`, the connecting morphism of the model triple, read
+through the inclusion $`m \mapsto (m, 0)`, sends the class of the path $`t \mapsto (z, \tau t)`,
+which crosses depth $`1 / 2` upwards, to minus the class of the point {lean}`z`: its boundary is
+$`[(z, \tau 1)] - [(z, \tau 0)]`, where {lean}`(z, τ 1)` lies above the segment
+$`\{z\} \times [0, 1 / 2]` and {lean}`(z, τ 0)` is joined to $`(z, 0)` below depth $`1 / 2`. -/
 private lemma cubeRelClass_pathPairHom_triple_singularHomologyδ
     (τ : C(unitInterval, Ico (0 : ℝ) 1)) (h₀ : (τ 0 : ℝ) < 1 / 2) (h₁ : 1 / 2 < (τ 1 : ℝ)) :
     cubeRelClass R ≫ TopPair.singularHomologyMap
@@ -671,12 +695,12 @@ private lemma cubeRelClass_pathPairHom_triple_singularHomologyδ
   rw [localHomologyPointClass_def]
 
 open CollarModel in
-/-- **The collar suspension of a path up the collar.** Let `c` be a collar of the complement
-`∂X = X ∖ S` and `z ∈ ∂X`, and let `τ` be a path of depths with `τ 0 < 1 / 2 < τ 1`. The class
-in `H₁(X, X ∖ {c (z, 1 / 2)})` of the path `t ↦ c (z, τ t)`, which runs up the collar above `z`
-through `c (z, 1 / 2)`, away from the boundary, is carried by the collar suspension
-`TauCeti.IsCollar.localHomologySuccIso` to minus the class of the point `z` in
-`H₀(∂X, ∂X ∖ {z})`. -/
+/-- *The collar suspension of a path up the collar.* Let {lean}`c` be a collar of the complement
+$`\partial X = X \setminus S` and $`z \in \partial X`, and let {lean}`τ` be a path of depths with
+$`\tau 0 < 1 / 2 < \tau 1`. The class in $`H_1(X, X \setminus \{c(z, 1 / 2)\})` of the path
+$`t \mapsto c(z, \tau(t))`, which runs up the collar above {lean}`z` through $`c(z, 1 / 2)`, away
+from the boundary, is carried by the collar suspension {name}`TauCeti.IsCollar.localHomologySuccIso`
+to minus the class of the point {lean}`z` in $`H_0(\partial X, \partial X \setminus \{z\})`. -/
 theorem IsCollar.cubeRelClass_pathPairHom_localHomologySuccIso_hom
     (τ : C(unitInterval, Ico (0 : ℝ) 1)) (h₀ : (τ 0 : ℝ) < 1 / 2) (h₁ : 1 / 2 < (τ 1 : ℝ)) :
     cubeRelClass R ≫ TopPair.singularHomologyMap
@@ -726,10 +750,10 @@ section Coefficients
 variable {X : Type w} [TopologicalSpace X] [T2Space X] {Λ : Type w} [Ring Λ] (R : ModuleCat.{w} Λ)
   {n : ℕ}
 
-/-- **The local image of a boundary at a collared point**, elementwise: for a collar `c` of the
-complement `∂X = X ∖ S`, the image of `∂γ ∈ Hₙ(∂X; R)` in the local homology of `∂X` at `z` is the
-collar suspension of the image of `γ ∈ Hₙ₊₁(X, ∂X; R)` in the local homology of `X` at
-`c (z, 1 / 2)`. -/
+/-- *The local image of a boundary at a collared point*, elementwise: for a collar {lean}`c` of the
+complement $`\partial X = X \setminus S`, the image of $`\partial\gamma \in H_n(\partial X; R)` in
+the local homology of $`\partial X` at {lean}`z` is the collar suspension of the image of
+$`\gamma \in H_{n+1}(X, \partial X; R)` in the local homology of {lean}`X` at $`c(z, 1 / 2)`. -/
 theorem IsCollar.singularHomologyToLocalHomology_singularHomologyδ {S : Set X}
     {c : ↥Sᶜ × Ico (0 : ℝ) 1 → X} (hc : IsCollar (Subtype.val : ↥Sᶜ → X) c) (z : ↥Sᶜ)
     (γ : (localHomology R S (n + 1) : ModuleCat.{w} Λ)) :
@@ -741,20 +765,23 @@ theorem IsCollar.singularHomologyToLocalHomology_singularHomologyδ {S : Set X}
   (singularHomologyToLocalHomology_eq_singularHomologyπ _ z _).trans
     (congrArg (fun φ ↦ φ.hom γ) (hc.singularHomologyδ_comp_singularHomologyπ R z n))
 
-/-- **The boundary of a relative class generating at every point of a subset with collared
-complement is a fundamental class of the complement.** Let `X` be a Hausdorff space, `S ⊆ X` a
-subset whose complement `∂X = Sᶜ` is collared (`IsCollared (Subtype.val : ↥(Sᶜ) → X)`), and `R` a
-module over a ring `Λ`. If the image of `γ ∈ Hₙ₊₁(X, ∂X; R)` in the local homology
-`Hₙ₊₁(X, X ∖ {p}; R)` generates that `Λ`-module at every point `p` of `S`, then the connecting
-morphism `Hₙ₊₁(X, ∂X; R) ⟶ Hₙ(∂X; R)` sends `γ` to a fundamental class of `∂X`.
+/-- *The boundary of a relative class generating at every point of a subset with collared complement
+is a fundamental class of the complement.* Let {lean}`X` be a Hausdorff space, $`S \subseteq X` a
+subset whose complement $`\partial X = S^c` is collared
+({lean}`IsCollared (Subtype.val : ↥(Sᶜ) → X)`), and {lean}`R` a module over a ring {lean}`Λ`. If the
+image of $`\gamma \in H_{n+1}(X, \partial X; R)` in the local homology
+$`H_{n+1}(X, X \setminus \{p\}; R)` generates that {lean}`Λ`-module at every point $`p` of
+{lean}`S`, then the connecting morphism
+$`H_{n+1}(X, \partial X; R) \longrightarrow H_n(\partial X; R)` sends {lean}`γ` to a fundamental
+class of $`\partial X`.
 
-No manifold structure is used, on `S` or on `∂X`: the collar identifies the local homology of `∂X`
-at `z` with that of `X` at a point of `S` one dimension up. For integral coefficients and
-`S = range ι` this gives
-`TauCeti.HomologicalOrientation.isFundamentalClass_singularHomologyδ_fundamentalClassRel`. With
-coefficients in a Dedekind-finite ring whose only unit is `1`, such as `ZMod 2`, it applies to the
-fundamental class relative to the boundary of
-`TauCeti.existsUnique_span_localHomologyRestriction_range_eq_top`, with no orientation. -/
+No manifold structure is used, on {lean}`S` or on $`\partial X`: the collar identifies the local
+homology of $`\partial X` at $`z` with that of {lean}`X` at a point of {lean}`S` one dimension up.
+For integral coefficients and {forward_lean}`S = range ι` this gives
+{forward}`TauCeti.HomologicalOrientation.isFundamentalClass_singularHomologyδ_fundamentalClassRel`.
+With coefficients in a Dedekind-finite ring whose only unit is $`1`, such as {lean}`ZMod 2`, it
+applies to the fundamental class relative to the boundary of
+{name}`TauCeti.existsUnique_span_localHomologyRestriction_range_eq_top`, with no orientation. -/
 theorem isFundamentalClass_singularHomologyδ_of_forall_span_eq_top {S : Set X}
     (hS : IsCollared (Subtype.val : ↥(Sᶜ) → X))
     {γ : (localHomology R S (n + 1) : ModuleCat.{w} Λ)}
@@ -780,12 +807,13 @@ variable {X M : Type} {N : Type*} [TopologicalSpace X] [TopologicalSpace N] {ι 
   (o : HomologicalOrientation M E (n + 1)) (hn : finrank ℝ E = n + 1) (hι : IsOpenEmbedding ι)
   (hιf : range ι = (range f)ᶜ) (hf : IsCollared f)
 
-/-- **The boundary of the relative fundamental class is a fundamental class of the boundary.**
-Let `X` be a compact Hausdorff space containing an oriented `(n + 1)`-manifold `M` as an open
-subset `ι(M)`, whose complement `∂X` is collared. The connecting morphism
-`Hₙ₊₁(X, ∂X; ℤ) ⟶ Hₙ(∂X; ℤ)` sends the relative fundamental class `[X, ∂X]` to a fundamental class
-of `∂X`: its image in the local homology `Hₙ(∂X, ∂X ∖ {z}; ℤ)` generates that group at every point
-`z` of the boundary. -/
+/-- *The boundary of the relative fundamental class is a fundamental class of the boundary.* Let
+{lean}`X` be a compact Hausdorff space containing an oriented $`(n + 1)`-manifold {lean}`M` as an
+open subset $`\iota(M)`, whose complement $`\partial X` is collared. The connecting morphism
+$`H_{n+1}(X, \partial X; \mathbb{Z}) \longrightarrow H_n(\partial X; \mathbb{Z})` sends the relative
+fundamental class $`[X, \partial X]` to a fundamental class of $`\partial X`: its image in the local
+homology $`H_n(\partial X, \partial X \setminus \{z\}; \mathbb{Z})` generates that group at every
+point $`z` of the boundary. -/
 theorem isFundamentalClass_singularHomologyδ_fundamentalClassRel :
     IsFundamentalClass (M := ↥((range ι)ᶜ : Set X)) (n := n)
       ((TopPair.ofSubset (X := TopCat.of X) (range ι)ᶜ).singularHomologyδ

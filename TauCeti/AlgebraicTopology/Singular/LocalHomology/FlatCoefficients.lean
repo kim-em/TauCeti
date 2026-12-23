@@ -8,28 +8,32 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Coefficients.FlatBaseChange
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Degree
 import TauCeti.CategoryTheory.Preadditive.NSMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Top homology of a closed oriented manifold with flat coefficients
 
-Let `M` be a compact connected manifold of dimension `n` with a homological orientation, and let
-`k` be a commutative ring that is flat over `ℤ`, for instance a field of characteristic zero.
-The integral fundamental class generates `Hₙ(M; ℤ) ≅ ℤ`, and flat base change
-`k ⊗[ℤ] Hₙ(M; ℤ) ≅ Hₙ(M; k)` (`TauCeti.singularHomologyTensorIso`) carries this to the
-coefficients `k`. Hence:
+Let $`M` be a compact connected manifold of dimension $`n` with a homological orientation, and let
+$`k` be a commutative ring that is flat over $`\mathbb{Z}`, for instance a field of characteristic
+zero. The integral fundamental class generates $`H_n(M; \mathbb{Z}) \cong \mathbb{Z}`, and flat base
+change $`k \otimes_{\mathbb{Z}} H_n(M; \mathbb{Z}) \cong H_n(M; k)`
+({name}`TauCeti.singularHomologyTensorIso`) carries this to the coefficients $`k`. Hence:
 
-* if `k` is moreover nontrivial, the top homology `Hₙ(M; k)` has rank one
-  (`TauCeti.HomologicalOrientation.finrank_singularChains_homology_eq_one`);
-* a self-map `f` of `M` acts on `Hₙ(M; k)` by multiplication by its degree
-  (`TauCeti.HomologicalOrientation.singularHomologyMap_eq_degree_smul_id`), the base change of
-  the integral statement `TauCeti.HomologicalOrientation.singularHomologyMap_eq_degree_smul`.
+* if $`k` is moreover nontrivial, the top homology $`H_n(M; k)` has rank one
+  ({forward}`TauCeti.HomologicalOrientation.finrank_singularChains_homology_eq_one`);
+* a self-map $`f` of $`M` acts on $`H_n(M; k)` by multiplication by its degree
+  ({forward}`TauCeti.HomologicalOrientation.singularHomologyMap_eq_degree_smul_id`), the base change
+  of the integral statement
+  {name}`TauCeti.HomologicalOrientation.singularHomologyMap_eq_degree_smul`.
 
-For `k = ℚ` the first statement is also a consequence of
-`TauCeti.HomologicalOrientation.rationalFundamentalClassEquiv`.
+For $`k = \mathbb{Q}` the first statement is also a consequence of
+{name}`TauCeti.HomologicalOrientation.rationalFundamentalClassEquiv`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Sections 2.2, 3.3 and 3.A.
+* A. Hatcher, _Algebraic Topology_, Sections 2.2, 3.3 and 3.A.
 -/
 
 public section
@@ -46,9 +50,9 @@ variable {M E : Type} [TopologicalSpace M] [T2Space M] [CompactSpace M] [Connect
   {n : ℕ} (o : HomologicalOrientation M E n) (hE : finrank ℝ E = n)
 
 include o hE in
-/-- **The top homology of a closed oriented manifold has rank one.** Over a commutative ring `k`
-with the strong rank condition that is flat over `ℤ`, such as a field of characteristic zero,
-`Hₙ(M; k)` has rank one. -/
+/-- *The top homology of a closed oriented manifold has rank one.* Over a commutative ring {lean}`k`
+with the strong rank condition that is flat over $`\mathbb{Z}`, such as a field of characteristic
+zero, $`H_n(M; k)` has rank one. -/
 theorem finrank_singularChains_homology_eq_one (k : Type) [CommRing k] [StrongRankCondition k]
     [Module.Flat ℤ k] :
     finrank k (((singularChains k).obj (TopCat.of M)).homology n) = 1 := by
@@ -58,9 +62,10 @@ theorem finrank_singularChains_homology_eq_one (k : Type) [CommRing k] [StrongRa
   rw [← (singularHomologyTensorIso ℤ k (TopCat.of M) n).toLinearEquiv.finrank_eq,
     Module.finrank_baseChange, ← e.finrank_eq, finrank_self]
 
-/-- **A self-map acts on top homology by its degree, with flat coefficients.** For a self-map `f`
-of a compact connected oriented `n`-manifold and a commutative ring `k` flat over `ℤ`, the action
-of `f` on `Hₙ(M; k)` is multiplication by the degree of `f`. -/
+/-- *A self-map acts on top homology by its degree, with flat coefficients.* For a self-map
+{lean}`f` of a compact connected oriented {lean}`n`-manifold and a commutative ring {lean}`k` flat
+over $`\mathbb{Z}`, the action of {lean}`f` on $`H_n(M; k)` is multiplication by the degree of
+{lean}`f`. -/
 theorem singularHomologyMap_eq_degree_smul_id (k : Type) [CommRing k] [Module.Flat ℤ k]
     (f : C(M, M)) :
     ContinuousMap.singularHomologyMap k n f = (o.degree o hE f : k) • LinearMap.id := by

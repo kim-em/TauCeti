@@ -12,89 +12,94 @@ public import Mathlib.LinearAlgebra.DirectSum.Basis
 public import Mathlib.LinearAlgebra.DirectSum.Finite
 public import Mathlib.RingTheory.TensorProduct.Finite
 public import Mathlib.LinearAlgebra.Dimension.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Künneth theorem for singular homology over a field and with projective homology
 
-For topological spaces `X` and `Y` and coefficient objects `R` and `S`, the homology cross
-products `Hₚ(X; R) ⊗ H_q(Y; S) ⟶ Hₙ(X × Y; R ⊗ S)` with `p + q = n`
-(`TopCat.singularHomologyCross`) assemble into the **Künneth map**
+For topological spaces $`X` and $`Y` and coefficient objects $`R` and $`S`, the homology cross
+products $`H_p(X; R) \otimes H_q(Y; S) \longrightarrow H_n(X \times Y; R \otimes S)` with
+$`p + q = n` ({name}`TopCat.singularHomologyCross`) assemble into the *Künneth map*
 
-`⨁_{p + q = n} Hₚ(X; R) ⊗ H_q(Y; S) ⟶ Hₙ(X × Y; R ⊗ S)`,
+$`\bigoplus_{p + q = n} H_p(X; R) \otimes H_q(Y; S) \longrightarrow H_n(X \times Y; R \otimes S)`,
 
-whose source is the degree `n` part of the tensor product of the graded objects `H(X; R)` and
-`H(Y; S)`.  It is the algebraic Künneth map `HomologicalComplex.homologyKunneth` of the singular
-chain complexes followed by the map induced by the shuffle map, and it is natural in both spaces
-and in both coefficient objects.  Since the shuffle map is a chain homotopy equivalence
-(Eilenberg–Zilber), the Künneth map is an isomorphism exactly when the algebraic Künneth map of
-the singular chain complexes is.
+whose source is the degree $`n` part of the tensor product of the graded objects $`H(X; R)` and
+$`H(Y; S)`. It is the algebraic Künneth map {name}`HomologicalComplex.homologyKunneth` of the
+singular chain complexes followed by the map induced by the shuffle map, and it is natural in both
+spaces and in both coefficient objects. Since the shuffle map is a chain homotopy equivalence
+(Eilenberg–Zilber), the Künneth map is an isomorphism exactly when the algebraic Künneth map of the
+singular chain complexes is.
 
-For modules `M` and `N` over a commutative ring `k`, the algebraic Künneth map is an isomorphism
-when the cycles of the singular chain complexes `C(X; M)` and `C(Y; N)` split off their terms and
+For modules $`M` and $`N` over a commutative ring $`k`, the algebraic Künneth map is an isomorphism
+when the cycles of the singular chain complexes $`C(X; M)` and $`C(Y; N)` split off their terms and
 their homology splits off their cycles
-(`HomologicalComplex.isIso_homologyKunneth_of_isSplitMono_of_isSplitEpi`).
-This gives the **Künneth theorem**: the cross product induces an isomorphism
+({name}`HomologicalComplex.isIso_homologyKunneth_of_isSplitMono_of_isSplitEpi`).
+This gives the *Künneth theorem*: the cross product induces an isomorphism
 
-`⨁_{p + q = n} Hₚ(X; M) ⊗ H_q(Y; N) ≅ Hₙ(X × Y; M ⊗ N)`.
+$`\bigoplus_{p + q = n} H_p(X; M) \otimes H_q(Y; N) \cong H_n(X \times Y; M \otimes N)`.
 
 The splitting hypotheses hold in two standard situations.
 
-* For semisimple modules `M` and `N`, the singular chain modules `Cₙ(X; M) = ⨁ M` and
-  `Cₙ(Y; N) = ⨁ N` are semisimple, so every submodule splits off.  Over a commutative semisimple
-  ring `k`, for instance a field, every module is semisimple, and with `M = N = k`, along the
-  unitor `k ⊗ k ≅ k`, this is the classical form
-  `⨁_{p + q = n} Hₚ(X; k) ⊗ H_q(Y; k) ≅ Hₙ(X × Y; k)`.
-* When the cycles split off and the homology modules `Hₚ(X; M)` and `H_q(Y; N)` are projective,
+* For semisimple modules $`M` and $`N`, the singular chain modules $`C_n(X; M) = \bigoplus M` and
+  $`C_n(Y; N) = \bigoplus N` are semisimple, so every submodule splits off. Over a commutative
+  semisimple ring $`k`, for instance a field, every module is semisimple, and with $`M = N = k`,
+  along the unitor $`k \otimes k \cong k`, this is the classical form
+  $`\bigoplus_{p + q = n} H_p(X; k) \otimes H_q(Y; k) \cong H_n(X \times Y; k)`.
+* When the cycles split off and the homology modules $`H_p(X; M)` and $`H_q(Y; N)` are projective,
   the projection of the cycles onto the homology splits
-  (`TopCat.isIso_singularHomologyKunneth_of_projective`).  With projective `M` and `N`, for
-  instance `M = N = k`, the singular chain modules are projective
-  (`SSet.projective_chainComplex_X`), and the cycles split off in two cases.  Over a principal
+  ({forward}`TopCat.isIso_singularHomologyKunneth_of_projective`). With projective $`M` and $`N`,
+  for instance $`M = N = k`, the singular chain modules are projective
+  ({name}`SSet.projective_chainComplex_X`), and the cycles split off in two cases. Over a principal
   ideal domain the boundaries are submodules of the projective chain modules
-  (`HomologicalComplex.isSplitMono_iCycles_of_isPrincipalIdealRing`).  Over any commutative ring
-  they split off once the homology is projective, by induction on the degree
-  (`ChainComplex.isSplitMono_iCycles_of_projective_homology`).  So over any commutative ring the
-  Künneth map is an isomorphism when the homology of `X` and `Y` is projective
-  (`TopCat.isIso_singularHomologyKunneth_of_projective_homology`), for instance free, as for
-  products of spheres.
+  ({name}`HomologicalComplex.isSplitMono_iCycles_of_isPrincipalIdealRing`). Over any commutative
+  ring they split off once the homology is projective, by induction on the degree
+  ({name}`ChainComplex.isSplitMono_iCycles_of_projective_homology`). So over any commutative ring
+  the Künneth map is an isomorphism when the homology of $`X` and $`Y` is projective
+  ({forward}`TopCat.isIso_singularHomologyKunneth_of_projective_homology`), for instance free, as
+  for products of spheres.
 
-Over any commutative ring, with projective coefficients, it follows that `Hₙ(X × Y; M ⊗ N)` is
-free whenever the homology modules of `X` and `Y` are, of rank
-`∑_{p + q = n} rank Hₚ(X; M) · rank H_q(Y; N)`, and of finite rank when the factors have finite
-rank.
+Over any commutative ring, with projective coefficients, it follows that
+$`H_n(X \times Y; M \otimes N)` is free whenever the homology modules of $`X` and $`Y` are, of rank
+$`\sum_{p + q = n} \operatorname{rank} H_p(X; M) \cdot \operatorname{rank} H_q(Y; N)`, and of finite
+rank when the factors have finite rank.
 
 ## Main definitions and results
 
-* `TopCat.singularHomologyKunneth`: the Künneth map, characterized on summands by
-  `TopCat.ι_singularHomologyKunneth`.
-* `TopCat.singularHomologyKunneth_naturality` and
-  `TopCat.singularHomologyKunneth_coefficient_naturality`: naturality in the spaces and in the
-  coefficients.
-* `TopCat.isIso_singularHomologyKunneth_iff`: the Künneth map is an isomorphism exactly when the
-  algebraic Künneth map of the singular chain complexes is.
-* `TopCat.singularHomologyKunnethIso`: the Künneth isomorphism when the cycles and the homology of
-  the singular chain complexes split off, for instance for all coefficient modules over a field.
-* `TopCat.isIso_singularHomologyKunneth_of_projective`: the Künneth theorem when the cycles split
-  off and the homology is projective.
-* `TopCat.isIso_singularHomologyKunneth_of_projective_homology`: the Künneth theorem over any
-  commutative ring, for projective coefficients and projective homology.
-* `TopCat.isSplitMono_singularHomologyKunneth`: the Künneth map is a split monomorphism when the
-  cycles split off, for instance over a principal ideal domain.
-* `TopCat.singularHomologyKunnethUnitIso`: its form `⨁ Hₚ(X; k) ⊗ H_q(Y; k) ≅ Hₙ(X × Y; k)`
-  with coefficients in the ring itself.
-* `TopCat.eq_top_of_forall_singularHomologyCross_mem`: when the Künneth map is onto, a submodule
-  of `Hₙ(X × Y; k)` containing every cross product is everything.
-* `TopCat.isZero_singularHomology_tensor`: over a commutative semisimple ring, a product of spaces
-  with vanishing positive-degree homology has vanishing positive-degree homology.
-* `TopCat.free_singularHomology_tensor`, `TopCat.rank_singularHomology_tensor` and
-  `TopCat.finrank_singularHomology_tensor`: the homology of a product of spaces with free homology,
-  over any commutative ring; `TopCat.free_singularHomology_tensor_unit` is the freeness with
-  coefficients in the ring itself.
+* {forward}`TopCat.singularHomologyKunneth`: the Künneth map, characterized on summands by
+  {forward}`TopCat.ι_singularHomologyKunneth`.
+* {forward}`TopCat.singularHomologyKunneth_naturality` and
+  {forward}`TopCat.singularHomologyKunneth_coefficient_naturality`: naturality in the spaces and in
+  the coefficients.
+* {forward}`TopCat.isIso_singularHomologyKunneth_iff`: the Künneth map is an isomorphism exactly
+  when the algebraic Künneth map of the singular chain complexes is.
+* {forward}`TopCat.singularHomologyKunnethIso`: the Künneth isomorphism when the cycles and the
+  homology of the singular chain complexes split off, for instance for all coefficient modules over
+  a field.
+* {forward}`TopCat.isIso_singularHomologyKunneth_of_projective`: the Künneth theorem when the cycles
+  split off and the homology is projective.
+* {forward}`TopCat.isIso_singularHomologyKunneth_of_projective_homology`: the Künneth theorem over
+  any commutative ring, for projective coefficients and projective homology.
+* {forward}`TopCat.isSplitMono_singularHomologyKunneth`: the Künneth map is a split monomorphism
+  when the cycles split off, for instance over a principal ideal domain.
+* {forward}`TopCat.singularHomologyKunnethUnitIso`: its form
+  $`\bigoplus H_p(X; k) \otimes H_q(Y; k) \cong H_n(X \times Y; k)` with coefficients in the ring
+  itself.
+* {forward}`TopCat.eq_top_of_forall_singularHomologyCross_mem`: when the Künneth map is onto, a
+  submodule of $`H_n(X \times Y; k)` containing every cross product is everything.
+* {forward}`TopCat.isZero_singularHomology_tensor`: over a commutative semisimple ring, a product of
+  spaces with vanishing positive-degree homology has vanishing positive-degree homology.
+* {forward}`TopCat.free_singularHomology_tensor`, {forward}`TopCat.rank_singularHomology_tensor` and
+  {forward}`TopCat.finrank_singularHomology_tensor`: the homology of a product of spaces with free
+  homology, over any commutative ring; {forward}`TopCat.free_singularHomology_tensor_unit` is the
+  freeness with coefficients in the ring itself.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.B, the Künneth formula.
-* C. Weibel, *An Introduction to Homological Algebra*, Section 3.6, the Künneth formula.
+* C. Weibel, _An Introduction to Homological Algebra_, Section 3.6, the Künneth formula.
 -/
 
 public section
@@ -127,9 +132,10 @@ variable (X Y : TopCat.{w}) (R S : C) (n : ℕ)
   [∀ q, PreservesColimitsOfShape WalkingParallelPair
     (tensorRight (((toSSet.obj Y).chainComplex S).X ((ComplexShape.down ℕ).prev q)))]
 
-/-- **The Künneth map** `⨁_{p + q = n} Hₚ(X; R) ⊗ H_q(Y; S) ⟶ Hₙ(X × Y; R ⊗ S)`, whose
-restriction to the summand `Hₚ(X; R) ⊗ H_q(Y; S)` is the homology cross product
-`TopCat.singularHomologyCross`. -/
+/-- *The Künneth map*
+$`\bigoplus_{p + q = n} H_p(X; R) \otimes H_q(Y; S) \longrightarrow H_n(X \times Y; R \otimes S)`,
+whose restriction to the summand $`H_p(X; R) \otimes H_q(Y; S)` is the homology cross product
+{name}`TopCat.singularHomologyCross`. -/
 def singularHomologyKunneth :
     GradedObject.Monoidal.tensorObj (fun p ↦ ((singularHomologyFunctor C p).obj R).obj X)
         (fun q ↦ ((singularHomologyFunctor C q).obj S).obj Y) n ⟶
@@ -154,7 +160,7 @@ lemma ι_singularHomologyKunneth (p q : ℕ) (h : p + q = n) :
   (ι_homologyKunneth_assoc ((toSSet.obj X).chainComplex R) ((toSSet.obj Y).chainComplex S) n p q h
     _).trans (singularHomologyCross_def X Y R S p q n h).symm
 
-/-- **The Künneth map under Eilenberg–Zilber**: following the Künneth map by the map induced by
+/-- *The Künneth map under Eilenberg–Zilber*: following the Künneth map by the map induced by
 the Alexander–Whitney map gives the algebraic Künneth map of the singular chain complexes. -/
 @[simp, reassoc]
 lemma singularHomologyKunneth_comp_homologyMap_alexanderWhitney :
@@ -185,7 +191,7 @@ end Kunneth
 
 section Naturality
 
-/-- **Naturality of the Künneth map** in both spaces. -/
+/-- *Naturality of the Künneth map* in both spaces. -/
 @[reassoc]
 lemma singularHomologyKunneth_naturality {X Y X' Y' : TopCat.{w}} (f : X ⟶ X') (g : Y ⟶ Y')
     (R S : C) (n : ℕ)
@@ -209,7 +215,7 @@ lemma singularHomologyKunneth_naturality {X Y X' Y' : TopCat.{w}} (f : X ⟶ X')
   ext p q h
   simp [singularHomologyCross_naturality]
 
-/-- **Naturality of the Künneth map** in both coefficient objects. -/
+/-- *Naturality of the Künneth map* in both coefficient objects. -/
 @[reassoc]
 lemma singularHomologyKunneth_coefficient_naturality (X Y : TopCat.{w}) {R S R' S' : C}
     (φ : R ⟶ R') (ψ : S ⟶ S') (n : ℕ)
@@ -249,18 +255,21 @@ variable (X Y : TopCat.{w}) (M N : ModuleCat.{w} k)
   [∀ q, IsSplitMono (((toSSet.obj Y).chainComplex N).iCycles q)]
   [∀ q, IsSplitEpi (((toSSet.obj Y).chainComplex N).homologyπ q)]
 
-/-- **The Künneth theorem for split singular chains**: if the cycles of the singular chain
-complexes `C(X; M)` and `C(Y; N)` split off their terms and their homology splits off their
-cycles, the Künneth map `⨁_{p + q = n} Hₚ(X; M) ⊗ H_q(Y; N) ⟶ Hₙ(X × Y; M ⊗ N)` is an
-isomorphism.  This holds for semisimple modules `M` and `N` over a commutative ring `k`, for
-instance any modules over a field, since the singular chain modules are then semisimple. -/
+/-- *The Künneth theorem for split singular chains*: if the cycles of the singular chain complexes
+$`C(X; M)` and $`C(Y; N)` split off their terms and their homology splits off their cycles, the
+Künneth map
+$`\bigoplus_{p + q = n} H_p(X; M) \otimes H_q(Y; N) \longrightarrow H_n(X \times Y; M \otimes N)` is
+an isomorphism. This holds for semisimple modules {lean}`M` and {lean}`N` over a commutative ring
+{lean}`k`, for instance any modules over a field, since the singular chain modules are then
+semisimple. -/
 instance isIso_singularHomologyKunneth (n : ℕ) : IsIso (singularHomologyKunneth X Y M N n) :=
   (isIso_singularHomologyKunneth_iff X Y M N n).mpr inferInstance
 
-/-- **The Künneth isomorphism** `⨁_{p + q = n} Hₚ(X; M) ⊗ H_q(Y; N) ≅ Hₙ(X × Y; M ⊗ N)`, induced
-by the homology cross product, when the cycles of the singular chain complexes split off their
-terms and their homology splits off their cycles; for instance for semisimple modules `M` and `N`
-over a commutative ring, such as any modules over a field. -/
+/-- *The Künneth isomorphism*
+$`\bigoplus_{p + q = n} H_p(X; M) \otimes H_q(Y; N) \cong H_n(X \times Y; M \otimes N)`, induced by
+the homology cross product, when the cycles of the singular chain complexes split off their terms
+and their homology splits off their cycles; for instance for semisimple modules {lean}`M` and
+{lean}`N` over a commutative ring, such as any modules over a field. -/
 def singularHomologyKunnethIso (n : ℕ) :
     GradedObject.Monoidal.tensorObj (fun p ↦ ((singularHomologyFunctor _ p).obj M).obj X)
         (fun q ↦ ((singularHomologyFunctor _ q).obj N).obj Y) n ≅
@@ -274,11 +283,11 @@ lemma singularHomologyKunnethIso_hom (n : ℕ) :
 
 end
 
-/-- **The Künneth map is a split monomorphism** when the cycles of the singular chain complexes
-`C(X; M)` and `C(Y; N)` split off their terms; for instance for projective modules `M` and `N` over
-a principal ideal domain, where these hypotheses are found by instance search
-(`HomologicalComplex.isSplitMono_iCycles_of_isPrincipalIdealRing`).  The retraction depends on
-chosen splittings of the cycles and need not be natural in `X` and `Y`. -/
+/-- *The Künneth map is a split monomorphism* when the cycles of the singular chain complexes
+$`C(X; M)` and $`C(Y; N)` split off their terms; for instance for projective modules {lean}`M` and
+{lean}`N` over a principal ideal domain, where these hypotheses are found by instance search
+({name}`HomologicalComplex.isSplitMono_iCycles_of_isPrincipalIdealRing`). The retraction depends on
+chosen splittings of the cycles and need not be natural in {name}`X` and {lean}`Y`. -/
 theorem isSplitMono_singularHomologyKunneth (X Y : TopCat.{w}) (M N : ModuleCat.{w} k)
     [∀ p, IsSplitMono (((toSSet.obj X).chainComplex M).iCycles p)]
     [∀ q, IsSplitMono (((toSSet.obj Y).chainComplex N).iCycles q)] (n : ℕ) :
@@ -289,12 +298,13 @@ theorem isSplitMono_singularHomologyKunneth (X Y : TopCat.{w}) (M N : ModuleCat.
   exact .mk' ⟨homologyMap (alexanderWhitney X Y M N) n ≫ r,
     (singularHomologyKunneth_comp_homologyMap_alexanderWhitney_assoc X Y M N n r).trans hr⟩
 
-/-- **The Künneth theorem with projective homology**: if the cycles of the singular chain
-complexes `C(X; M)` and `C(Y; N)` split off their terms and the singular homology modules
-`Hₚ(X; M)` and `H_q(Y; N)` are all projective, the Künneth map
-`⨁_{p + q = n} Hₚ(X; M) ⊗ H_q(Y; N) ⟶ Hₙ(X × Y; M ⊗ N)` is an isomorphism.  Over a principal
-ideal domain, with projective `M` and `N`, the `IsSplitMono` hypotheses on the cycles are found by
-instance search (`HomologicalComplex.isSplitMono_iCycles_of_isPrincipalIdealRing`). -/
+/-- *The Künneth theorem with projective homology*: if the cycles of the singular chain complexes
+$`C(X; M)` and $`C(Y; N)` split off their terms and the singular homology modules $`H_p(X; M)` and
+$`H_q(Y; N)` are all projective, the Künneth map
+$`\bigoplus_{p + q = n} H_p(X; M) \otimes H_q(Y; N) \longrightarrow H_n(X \times Y; M \otimes N)` is
+an isomorphism. Over a principal ideal domain, with projective {lean}`M` and {lean}`N`, the
+{name}`IsSplitMono` hypotheses on the cycles are found by instance search
+({name}`HomologicalComplex.isSplitMono_iCycles_of_isPrincipalIdealRing`). -/
 theorem isIso_singularHomologyKunneth_of_projective (X Y : TopCat.{w}) (M N : ModuleCat.{w} k)
     [∀ p, IsSplitMono (((toSSet.obj X).chainComplex M).iCycles p)]
     [hX : ∀ p, Projective (((singularHomologyFunctor _ p).obj M).obj X)]
@@ -306,11 +316,12 @@ theorem isIso_singularHomologyKunneth_of_projective (X Y : TopCat.{w}) (M N : Mo
   have (q : ℕ) : Projective (((toSSet.obj Y).chainComplex N).homology q) := hY q
   inferInstance
 
-/-- **The Künneth theorem with projective homology over any commutative ring**: for projective
-coefficient modules `M` and `N`, if the singular homology modules `Hₚ(X; M)` and `H_q(Y; N)` are all
-projective, the Künneth map `⨁_{p + q = n} Hₚ(X; M) ⊗ H_q(Y; N) ⟶ Hₙ(X × Y; M ⊗ N)` is an
-isomorphism.  The singular chain modules are then projective, and so are their cycles, which split
-off (`ChainComplex.isSplitMono_iCycles_of_projective_homology`). -/
+/-- *The Künneth theorem with projective homology over any commutative ring*: for projective
+coefficient modules {lean}`M` and {lean}`N`, if the singular homology modules $`H_p(X; M)` and
+$`H_q(Y; N)` are all projective, the Künneth map
+$`\bigoplus_{p + q = n} H_p(X; M) \otimes H_q(Y; N) \longrightarrow H_n(X \times Y; M \otimes N)` is
+an isomorphism. The singular chain modules are then projective, and so are their cycles, which split
+off ({name}`ChainComplex.isSplitMono_iCycles_of_projective_homology`). -/
 theorem isIso_singularHomologyKunneth_of_projective_homology (X Y : TopCat.{w})
     (M N : ModuleCat.{w} k) [Module.Projective k M] [Module.Projective k N]
     [hX : ∀ p, Projective (((singularHomologyFunctor (ModuleCat.{w} k) p).obj M).obj X)]
@@ -326,10 +337,10 @@ theorem isIso_singularHomologyKunneth_of_projective_homology (X Y : TopCat.{w})
 
 variable [IsSemisimpleRing k]
 
-/-- **The Künneth isomorphism with coefficients in the ring**:
-`⨁_{p + q = n} Hₚ(X; k) ⊗ H_q(Y; k) ≅ Hₙ(X × Y; k)` over a commutative semisimple ring `k`, for
-instance a field.  It is the Künneth isomorphism for `M = N = k` followed by the map induced by
-the unitor `k ⊗ k ≅ k`. -/
+/-- *The Künneth isomorphism with coefficients in the ring*:
+$`\bigoplus_{p + q = n} H_p(X; k) \otimes H_q(Y; k) \cong H_n(X \times Y; k)` over a commutative
+semisimple ring {lean}`k`, for instance a field. It is the Künneth isomorphism for $`M = N = k`
+followed by the map induced by the unitor $`k \otimes k \cong k`. -/
 def singularHomologyKunnethUnitIso (X Y : TopCat.{w}) (n : ℕ) :
     GradedObject.Monoidal.tensorObj
         (fun p ↦ ((singularHomologyFunctor _ p).obj (𝟙_ (ModuleCat.{w} k))).obj X)
@@ -338,8 +349,9 @@ def singularHomologyKunnethUnitIso (X Y : TopCat.{w}) (n : ℕ) :
   singularHomologyKunnethIso X Y _ _ n ≪≫
     ((singularHomologyFunctor _ n).mapIso (λ_ (𝟙_ (ModuleCat.{w} k)))).app (X ⊗ Y)
 
-/-- On the summand `Hₚ(X; k) ⊗ H_q(Y; k)`, the Künneth isomorphism with coefficients in the ring
-is the homology cross product followed by the map induced by the unitor `k ⊗ k ≅ k`. -/
+/-- On the summand $`H_p(X; k) \otimes H_q(Y; k)`, the Künneth isomorphism with coefficients in the
+ring is the homology cross product followed by the map induced by the unitor $`k \otimes k \cong k`.
+-/
 @[reassoc (attr := simp)]
 lemma ι_singularHomologyKunnethUnitIso_hom (X Y : TopCat.{w}) (p q n : ℕ) (h : p + q = n) :
     GradedObject.Monoidal.ιTensorObj
@@ -350,10 +362,11 @@ lemma ι_singularHomologyKunnethUnitIso_hom (X Y : TopCat.{w}) (p q n : ℕ) (h 
       ((singularHomologyFunctor _ n).map (λ_ (𝟙_ (ModuleCat.{w} k))).hom).app (X ⊗ Y) := by
   simp [singularHomologyKunnethUnitIso]
 
-/-- **A product of acyclic spaces is acyclic.** Over a commutative semisimple ring `k`, for
-instance a field, if `X` and `Y` have vanishing singular homology with coefficients in `k` in every
-positive degree, then so does `X × Y`: in positive total degree, every summand
-`Hₚ(X; k) ⊗ H_q(Y; k)` of the Künneth isomorphism has a factor of positive degree. -/
+/-- *A product of acyclic spaces is acyclic.* Over a commutative semisimple ring {lean}`k`, for
+instance a field, if {name}`X` and {lean}`Y` have vanishing singular homology with coefficients in
+{lean}`k` in every positive degree, then so does $`X \times Y`: in positive total degree, every
+summand $`H_p(X; k) \otimes H_q(Y; k)` of the Künneth isomorphism has a factor of positive degree.
+-/
 theorem isZero_singularHomology_tensor (X Y : TopCat.{w})
     (hX : ∀ p, IsZero (((singularHomologyFunctor _ (p + 1)).obj (𝟙_ (ModuleCat.{w} k))).obj X))
     (hY : ∀ q, IsZero (((singularHomologyFunctor _ (q + 1)).obj (𝟙_ (ModuleCat.{w} k))).obj Y))
@@ -379,8 +392,9 @@ variable {k : Type w} [CommRing k]
   [∀ p, Module.Free k (((singularHomologyFunctor (ModuleCat.{w} k) p).obj M).obj X)]
   [∀ q, Module.Free k (((singularHomologyFunctor (ModuleCat.{w} k) q).obj N).obj Y)]
 
-/-- When the homology of `X` and `Y` is free, the Künneth map identifies `Hₙ(X × Y; M ⊗ N)` with
-the direct sum of the `Hₚ(X; M) ⊗ H_q(Y; N)` with `p + q = n`. -/
+/-- When the homology of {name}`X` and {lean}`Y` is free, the Künneth map identifies
+$`H_n(X \times Y; M \otimes N)` with the direct sum of the $`H_p(X; M) \otimes H_q(Y; N)` with
+$`p + q = n`. -/
 private def singularHomologyKunnethDirectSumIso (n : ℕ) :
     ModuleCat.of k (DirectSum ((fun x : ℕ × ℕ ↦ x.1 + x.2) ⁻¹' {n}) fun i ↦
       TensorProduct k (((singularHomologyFunctor (ModuleCat.{w} k) i.val.1).obj M).obj X)
@@ -401,10 +415,11 @@ instance free_singularHomology_tensor (n : ℕ) :
     Module.Free k (((singularHomologyFunctor (ModuleCat.{w} k) n).obj (M ⊗ N)).obj (X ⊗ Y)) :=
   .of_equiv (singularHomologyKunnethDirectSumIso X Y M N n).toLinearEquiv
 
-/-- **The ranks of the homology of a product.**  Over a nontrivial commutative ring, with
-projective coefficients, if `X` and `Y` have free homology, then
-`rank Hₙ(X × Y; M ⊗ N) = ∑_{p + q = n} rank Hₚ(X; M) · rank H_q(Y; N)`, by the Künneth theorem.
-Unlike `TopCat.finrank_singularHomology_tensor`, no finiteness is assumed. -/
+/-- *The ranks of the homology of a product.* Over a nontrivial commutative ring, with projective
+coefficients, if {name}`X` and {lean}`Y` have free homology, then
+$`\operatorname{rank} H_n(X \times Y; M \otimes N) = \sum_{p + q = n} \operatorname{rank} H_p(X; M) \cdot \operatorname{rank} H_q(Y; N)`,
+by the Künneth theorem. Unlike {forward}`TopCat.finrank_singularHomology_tensor`, no finiteness is
+assumed. -/
 theorem rank_singularHomology_tensor [Nontrivial k] (n : ℕ) :
     Module.rank k (((singularHomologyFunctor (ModuleCat.{w} k) n).obj (M ⊗ N)).obj (X ⊗ Y)) =
       ∑ x ∈ Finset.antidiagonal n,
@@ -425,9 +440,10 @@ instance finite_singularHomology_tensor (n : ℕ) :
     (Finset.antidiagonal n).finite_toSet.subset fun x hx ↦ by simpa using hx
   .equiv (singularHomologyKunnethDirectSumIso X Y M N n).toLinearEquiv
 
-/-- **The ranks of the homology of a product.**  Over a nontrivial commutative ring, with
-projective coefficients, if `X` and `Y` have free homology of finite rank, then
-`rank Hₙ(X × Y; M ⊗ N) = ∑_{p + q = n} rank Hₚ(X; M) · rank H_q(Y; N)`, by the Künneth theorem. -/
+/-- *The ranks of the homology of a product.* Over a nontrivial commutative ring, with projective
+coefficients, if {name}`X` and {lean}`Y` have free homology of finite rank, then
+$`\operatorname{rank} H_n(X \times Y; M \otimes N) = \sum_{p + q = n} \operatorname{rank} H_p(X; M) \cdot \operatorname{rank} H_q(Y; N)`,
+by the Künneth theorem. -/
 theorem finrank_singularHomology_tensor [Nontrivial k] (n : ℕ) :
     Module.finrank k (((singularHomologyFunctor (ModuleCat.{w} k) n).obj (M ⊗ N)).obj (X ⊗ Y)) =
       ∑ x ∈ Finset.antidiagonal n,
@@ -448,8 +464,8 @@ variable {k : Type w} [CommRing k] (X Y : TopCat.{w})
     (ModuleCat.of k k)).obj Y)]
 
 /-- With coefficients in the ring itself, the singular homology of a product of spaces with free
-homology is free: this is `TopCat.free_singularHomology_tensor` read through the unitor
-`k ⊗ k ≅ k`. -/
+homology is free: this is {name}`TopCat.free_singularHomology_tensor` read through the unitor
+$`k \otimes k \cong k`. -/
 instance free_singularHomology_tensor_unit (n : ℕ) :
     Module.Free k (((singularHomologyFunctor (ModuleCat.{w} k) n).obj (ModuleCat.of k k)).obj
       (X ⊗ Y)) :=
@@ -464,12 +480,12 @@ open TensorProduct
 
 variable {k : Type w} [CommRing k]
 
-/-- **Cross products span the homology of a product when the Künneth map is onto**: with
-coefficients in a commutative ring `k`, if the Künneth map
-`⨁_{p + q = n} Hₚ(X; k) ⊗ H_q(Y; k) ⟶ Hₙ(X × Y; k ⊗ k)` is an epimorphism, a submodule of
-`Hₙ(X × Y; k)` containing every cross product `a × b`, read through the unitor `k ⊗ k ≅ k`, is
-everything. This is how surjectivity onto the homology of a product is reduced to cross
-products. -/
+/-- *Cross products span the homology of a product when the Künneth map is onto*: with coefficients
+in a commutative ring {lean}`k`, if the Künneth map
+$`\bigoplus_{p + q = n} H_p(X; k) \otimes H_q(Y; k) \longrightarrow H_n(X \times Y; k \otimes k)` is
+an epimorphism, a submodule of $`H_n(X \times Y; k)` containing every cross product $`a \times b`,
+read through the unitor $`k \otimes k \cong k`, is everything. This is how surjectivity onto the
+homology of a product is reduced to cross products. -/
 theorem eq_top_of_forall_singularHomologyCross_mem (X Y : TopCat.{w}) (n : ℕ)
     [Epi (singularHomologyKunneth X Y (𝟙_ (ModuleCat.{w} k)) (𝟙_ _) n)]
     (S : Submodule k (((singularHomologyFunctor (ModuleCat.{w} k) n).obj

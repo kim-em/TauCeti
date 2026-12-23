@@ -8,48 +8,53 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Fibration.Naturality
 public import TauCeti.AlgebraicTopology.Singular.Fibration.SerreLocalSystem
 public import TauCeti.Topology.Homotopy.SerreFibration.MooreReplacement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Serre spectral sequence of the Moore-path replacement of a Serre fibration
 
-Let `p : E ⟶ B` be a Serre fibration. Its Moore-path replacement, the end point map
-`E' → B` (`TauCeti.MooreReplacement.endpoint`), is a Hurewicz fibration, and the inclusion
-`E → E'` (`TauCeti.MooreReplacement.incl`) is a map over `B` and a homotopy equivalence. It is a
-fibre homotopy equivalence when `p` is a Hurewicz fibration
-(`TauCeti.MooreReplacement.fiberHomotopyEquiv`), but not in general. For a Serre fibration it is
-still a weak homotopy equivalence on every fibre: the restriction `p⁻¹(b) → F'_b` from the fibre
-of `p` to the fibre of the end point map, its homotopy fibre, is a weak homotopy equivalence
-(`TauCeti.TopCat.isWeakHomotopyEquivalence_preimageMap_mooreReplacementIncl`), by the five lemma
-on the exact homotopy sequences of the two Serre fibrations.
+Let $`p : E \longrightarrow B` be a Serre fibration. Its Moore-path replacement, the end point map
+$`E' \to B` ({name}`TauCeti.MooreReplacement.endpoint`), is a Hurewicz fibration, and the inclusion
+$`E \to E'` ({name}`TauCeti.MooreReplacement.incl`) is a map over $`B` and a homotopy equivalence.
+It is a fibre homotopy equivalence when $`p` is a Hurewicz fibration
+({name (scope := "TauCeti.Topology.PathSpace.Moore.Replacement.Equiv")}`TauCeti.MooreReplacement.fiberHomotopyEquiv`),
+but not in general. For a Serre fibration it is still a weak homotopy equivalence on every fibre:
+the restriction $`p^{-1}(b) \to F'_b` from the fibre of $`p` to the fibre of the end point map, its
+homotopy fibre, is a weak homotopy equivalence
+({name}`TauCeti.TopCat.isWeakHomotopyEquivalence_preimageMap_mooreReplacementIncl`), by the five
+lemma on the exact homotopy sequences of the two Serre fibrations.
 
 So the inclusion induces an isomorphism of the local systems of fibre homology
-`b ↦ H_q(p⁻¹(b); R)` and `b ↦ H_q(F'_b; R)`
-(`TauCeti.TopCat.isIso_serreFiberLocalSystemOnMap_mooreReplacementIncl`, a special case of
-`TauCeti.TopCat.isIso_serreFiberLocalSystemOnMap`) and, by the comparison theorem for maps of
-Serre fibrations (`TauCeti.TopCat.isIso_serreSpectralSequenceMapOver`), an isomorphism from the
-Serre spectral sequence of `p` to that of its Moore-path replacement over every relative CW complex
-in the base
-(`TauCeti.TopCat.isIso_serreSpectralSequenceMapOver_mooreReplacementIncl`). This carries what is
-proved about the Serre spectral sequence of the Moore-path replacement, which has a transitive
-lifting function and the strict action of the Moore loops on its fibre, to every Serre fibration.
-A map `h : E → E''` over `B` acts on the Moore-path replacements by
-`TauCeti.MooreReplacement.mapOver`, and on Serre spectral sequences it commutes with the inclusions
-into the replacements
-(`TauCeti.TopCat.serreSpectralSequenceMapOver_comp_serreSpectralSequenceMapOver_incl`), so
+$`b \mapsto H_q(p^{-1}(b); R)` and $`b \mapsto H_q(F'_b; R)`
+({forward}`TauCeti.TopCat.isIso_serreFiberLocalSystemOnMap_mooreReplacementIncl`, a special case of
+{name}`TauCeti.TopCat.isIso_serreFiberLocalSystemOnMap`) and, by the comparison theorem for maps of
+Serre fibrations ({name}`TauCeti.TopCat.isIso_serreSpectralSequenceMapOver`), an isomorphism from
+the Serre spectral sequence of $`p` to that of its Moore-path replacement over every relative CW
+complex in the base
+({forward}`TauCeti.TopCat.isIso_serreSpectralSequenceMapOver_mooreReplacementIncl`). This carries
+what is proved about the Serre spectral sequence of the Moore-path replacement, which has a
+transitive lifting function and the strict action of the Moore loops on its fibre, to every Serre
+fibration. A map $`h : E \to E''` over $`B` acts on the Moore-path replacements by
+{name}`TauCeti.MooreReplacement.mapOver`, and on Serre spectral sequences it commutes with the
+inclusions into the replacements
+({forward}`TauCeti.TopCat.serreSpectralSequenceMapOver_comp_serreSpectralSequenceMapOver_incl`), so
 naturality statements are carried along these isomorphisms too.
 
 ## Main results
 
-* `TauCeti.TopCat.isIso_serreFiberLocalSystemOnMap_mooreReplacementIncl`: the local systems of
-  fibre homology of a Serre fibration and of its Moore-path replacement are isomorphic.
-* `TauCeti.TopCat.isIso_serreSpectralSequenceMapOver_mooreReplacementIncl`: the Serre spectral
-  sequences of a Serre fibration and of its Moore-path replacement are isomorphic.
-* `TauCeti.TopCat.serreSpectralSequenceMapOver_comp_serreSpectralSequenceMapOver_incl`: on Serre
-  spectral sequences, a map over `B` commutes with the inclusions into the Moore-path replacements.
+* {forward}`TauCeti.TopCat.isIso_serreFiberLocalSystemOnMap_mooreReplacementIncl`: the local systems
+  of fibre homology of a Serre fibration and of its Moore-path replacement are isomorphic.
+* {forward}`TauCeti.TopCat.isIso_serreSpectralSequenceMapOver_mooreReplacementIncl`: the Serre
+  spectral sequences of a Serre fibration and of its Moore-path replacement are isomorphic.
+* {forward}`TauCeti.TopCat.serreSpectralSequenceMapOver_comp_serreSpectralSequenceMapOver_incl`: on
+  Serre spectral sequences, a map over $`B` commutes with the inclusions into the Moore-path
+  replacements.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   425–505, Chapter II.
 -/
 
@@ -65,11 +70,11 @@ open MooreReplacement
 
 variable {E B : _root_.TopCat.{u}} {p : E ⟶ B} (C : Set B) (R : Type u) [Ring R]
 
-/-- **The local systems of fibre homology of a Serre fibration and of its Moore-path replacement
-are isomorphic.** For a Serre fibration `p`, the morphism from the local system `H_q(p⁻¹(b); R)`
-of fibre homology of `p`, restricted to a subspace `C`, to that of the end point map `E' → B`,
-induced by the inclusion `E → E'`, is an isomorphism: it is the map induced on homology by a weak
-homotopy equivalence of fibres over each point. -/
+/-- *The local systems of fibre homology of a Serre fibration and of its Moore-path replacement are
+isomorphic.* For a Serre fibration {lean}`p`, the morphism from the local system
+$`H_q(p^{-1}(b); R)` of fibre homology of {lean}`p`, restricted to a subspace {lean}`C`, to that of
+the end point map $`E' \to B`, induced by the inclusion $`E \to E'`, is an isomorphism: it is the
+map induced on homology by a weak homotopy equivalence of fibres over each point. -/
 theorem isIso_serreFiberLocalSystemOnMap_mooreReplacementIncl (hp : serreFibrations p) (q : ℕ) :
     IsIso (serreFiberLocalSystemOnMap C R hp (mem_serreFibrations_endpoint p.hom)
       (_root_.TopCat.hom_ext (endpoint_comp_incl p.hom)) q) :=
@@ -78,11 +83,12 @@ theorem isIso_serreFiberLocalSystemOnMap_mooreReplacementIncl (hp : serreFibrati
 
 variable {C} [T2Space B] {D : Set B} [RelCWComplex C D]
 
-/-- **The Serre spectral sequences of a Serre fibration and of its Moore-path replacement are
-isomorphic.** For a Serre fibration `p : E ⟶ B` and a relative CW complex `C ⊆ B`, the morphism
-from the Serre spectral sequence of `p` over `C` to that of the end point map `E' → B` of its
-Moore-path replacement, induced by the inclusion `E → E'` over `B`, is an isomorphism of spectral
-sequences, so in particular on every object of every page `r ≥ 2`. -/
+/-- *The Serre spectral sequences of a Serre fibration and of its Moore-path replacement are
+isomorphic.* For a Serre fibration $`p : E \longrightarrow B` and a relative CW complex
+$`C \subseteq B`, the morphism from the Serre spectral sequence of {lean}`p` over {lean}`C` to that
+of the end point map $`E' \to B` of its Moore-path replacement, induced by the inclusion $`E \to E'`
+over {lean}`B`, is an isomorphism of spectral sequences, so in particular on every object of every
+page $`r \ge 2`. -/
 theorem isIso_serreSpectralSequenceMapOver_mooreReplacementIncl (hp : serreFibrations p) :
     IsIso (serreSpectralSequenceMapOver C R (p' := _root_.TopCat.ofHom (endpoint p.hom))
       (f := _root_.TopCat.ofHom (incl p.hom)) (_root_.TopCat.hom_ext (endpoint_comp_incl p.hom))) :=
@@ -99,11 +105,12 @@ open MooreReplacement
 variable {E E'' B : Type u} [TopologicalSpace E] [TopologicalSpace E''] [TopologicalSpace B]
   [T2Space B] {C D : Set B} [RelCWComplex C D] (R : Type u) [Ring R]
 
-/-- **The inclusions into the Moore-path replacements commute with a map over `B` on Serre spectral
-sequences.** For a map `h : E → E''` over `B`, from `p` to `p''`, the morphism of Serre spectral
-sequences induced by `h` followed by the one induced by the inclusion of `p''` into its Moore-path
-replacement is the morphism induced by the inclusion of `p` followed by the one induced by the map
-`TauCeti.MooreReplacement.mapOver h hh` of the replacements. -/
+/-- *The inclusions into the Moore-path replacements commute with a map over {lean}`B` on Serre
+spectral sequences.* For a map $`h : E \to E''` over {lean}`B`, from {lean}`p` to {lean}`p''`, the
+morphism of Serre spectral sequences induced by {lean}`h` followed by the one induced by the
+inclusion of {lean}`p''` into its Moore-path replacement is the morphism induced by the inclusion of
+{lean}`p` followed by the one induced by the map {lean}`TauCeti.MooreReplacement.mapOver h hh` of
+the replacements. -/
 @[reassoc]
 theorem serreSpectralSequenceMapOver_comp_serreSpectralSequenceMapOver_incl
     {p : C(E, B)} {p'' : C(E'', B)} (h : C(E, E'')) (hh : p''.comp h = p) :

@@ -17,74 +17,81 @@ import Mathlib.Algebra.CharP.Algebra
 import Mathlib.RingTheory.Flat.TorsionFree
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Zeta
 import TauCeti.LinearAlgebra.Matrix.Determinant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lefschetz number of a linear endomorphism of a torus
 
-Let `k` be a field. For a commutative topological monoid `G` the Pontryagin product of classes of
-degree one induces linear maps `⋀ⁿ H₁(G; k) → Hₙ(G; k)` (`TopCat.pontryaginExteriorPower`),
-natural in continuous homomorphisms. When they are bijective, as for a torus, a continuous
-homomorphism `f : G → G` acts on `Hₙ(G; k)` as `⋀ⁿ P` for its action `P = f_*` on `H₁(G; k)`
-(`TopCat.trace_singularHomologyFunctor_map_eq_trace_exteriorPower_map`).
-If moreover `H₁(G; k)` is finite-dimensional, the Lefschetz number of `f` is therefore the
-alternating sum of the traces of the exterior powers of `P`, which is
+Let $`k` be a field. For a commutative topological monoid $`G` the Pontryagin product of classes of
+degree one induces linear maps $`\bigwedge^n H_1(G; k) \to H_n(G; k)`
+({name}`TopCat.pontryaginExteriorPower`), natural in continuous homomorphisms. When they are
+bijective, as for a torus, a continuous homomorphism $`f : G \to G` acts on $`H_n(G; k)` as
+$`\bigwedge^n P` for its action $`P = f_*` on $`H_1(G; k)`
+({name}`TopCat.trace_singularHomologyFunctor_map_eq_trace_exteriorPower_map`). If moreover
+$`H_1(G; k)` is finite-dimensional, the Lefschetz number of $`f` is therefore the alternating sum of
+the traces of the exterior powers of $`P`, which is
 
-`L(f) = ∑ₙ (-1) ^ n tr (⋀ⁿ P) = det (1 - P)`
+$`L(f) = \sum_n (-1)^n \operatorname{tr}(\bigwedge^n P) = \det(1 - P)`
 
-(`ContinuousMap.lefschetzNumber_eq_det_id_sub_of_bijective`, through
-`LinearMap.sum_neg_one_pow_mul_trace_exteriorPower_map`).
+({forward}`ContinuousMap.lefschetzNumber_eq_det_id_sub_of_bijective`, through
+{name}`LinearMap.sum_neg_one_pow_mul_trace_exteriorPower_map`).
 
-For `p ≠ 0` the Pontryagin maps of the torus `Tⁿ = ι → AddCircle p` are bijective over every
-commutative ring (`AddCircle.bijective_pontryaginExteriorPower_pi`, in
-`TauCeti.AlgebraicTopology.Singular.Torus.Exterior`). An integer matrix
-`A : Matrix ι ι ℤ` acts on `Tⁿ` by the continuous homomorphism `x ↦ A • x` (`Matrix.smulVecHom`),
-and on `H₁(Tⁿ; ℤ) = ℤⁿ` by `A`
-(`TauCeti.torusFirstHomologyEquiv_homologyMap_smulVecHom`). Over a field `k` of characteristic
-zero, flat base change carries this to `H₁(Tⁿ; k)`, so the Lefschetz number of `x ↦ A • x` is
+For $`p \ne 0` the Pontryagin maps of the torus $`T^n` = {forward_lean}`ι → AddCircle p` are
+bijective over every commutative ring ({name}`AddCircle.bijective_pontryaginExteriorPower_pi`, in
+{module}`TauCeti.AlgebraicTopology.Singular.Torus.Exterior`). An integer matrix
+$`A : \operatorname{Matrix}(\iota, \iota, \mathbb{Z})` acts on $`T^n` by the continuous homomorphism
+$`x \mapsto A \cdot x` ({name}`Matrix.smulVecHom`), and on $`H_1(T^n; \mathbb{Z}) = \mathbb{Z}^n` by
+$`A` ({name}`TauCeti.torusFirstHomologyEquiv_homologyMap_smulVecHom`). Over a field $`k` of
+characteristic zero, flat base change carries this to $`H_1(T^n; k)`, so the Lefschetz number of
+$`x \mapsto A \cdot x` is
 
-`L(x ↦ A • x) = det (1 - A)`
+$`L(x \mapsto A \cdot x) = \det (1 - A)`
 
-(`Matrix.lefschetzNumber_smulVecHom`). The torus is path connected, so a translation is
-homotopic to the identity, and the affine map `x ↦ A • x + c` has the same Lefschetz number
-`det (1 - A)` (`Matrix.lefschetzNumber_addRight_comp_smulVecHom`). The iterates of `x ↦ A • x`
-are the maps of the powers of `A` (`Matrix.lefschetzNumber_iterate_smulVecHom`), so its Lefschetz
-zeta function is
-`exp (∑ₙ det (1 - Aⁿ) tⁿ / n)` (`Matrix.lefschetzZeta_smulVecHom`). On the two-torus this is
-`det (1 - t A) / ((1 - t) (1 - det A t))` (`Matrix.lefschetzZeta_smulVecHom_mul_fin_two`), and for
-`det A = 1` it is `det (1 - t A) / (1 - t) ^ 2`
-(`Matrix.lefschetzZeta_smulVecHom_fin_two_of_det_eq_one`). For Arnold's cat map
-`A = !![2, 1; 1, 1]` this is `(1 - 3 t + t ^ 2) / (1 - t) ^ 2`, and for the identity of the
-two-torus it is `(1 - t) ^ 2 / (1 - t) ^ 2 = 1`.
+({forward}`Matrix.lefschetzNumber_smulVecHom`). The torus is path connected, so a translation is
+homotopic to the identity, and the affine map $`x \mapsto A \cdot x + c` has the same Lefschetz
+number $`\det (1 - A)` ({forward}`Matrix.lefschetzNumber_addRight_comp_smulVecHom`). The iterates of
+$`x \mapsto A \cdot x` are the maps of the powers of $`A`
+({forward}`Matrix.lefschetzNumber_iterate_smulVecHom`), so its Lefschetz zeta function is
+$`\exp\left(\sum_n \det(1 - A^n) t^n / n\right)` ({forward}`Matrix.lefschetzZeta_smulVecHom`). On
+the two-torus this is $`\det(1 - t A) / ((1 - t)(1 - \det(A) t))`
+({forward}`Matrix.lefschetzZeta_smulVecHom_mul_fin_two`), and for $`\det A = 1` it is
+$`\det (1 - t A) / (1 - t)^2` ({forward}`Matrix.lefschetzZeta_smulVecHom_fin_two_of_det_eq_one`).
+For Arnold's cat map {forward_lean}`A = !![2, 1; 1, 1]` this is $`(1 - 3 t + t^2) / (1 - t)^2`, and
+for the identity of the two-torus it is $`(1 - t)^2 / (1 - t)^2 = 1`.
 
-For `A` invertible, every fixed point of `x ↦ A • x` has the Lefschetz sign `sgn det (1 - A)`, and
-there are `|det (1 - A)|` of them when `det (1 - A) ≠ 0`, so the Lefschetz number computed here is
-the signed count of the fixed points: the Lefschetz fixed-point formula holds for every iterate
-(`AddCircle.`
-`finsum_sign_det_id_sub_fixedPointDerivative_iterate_generalLinearGroup_smul_eq_lefschetzNumber`,
-in `TauCeti.Dynamics.TorusAutomorphism`).
+For $`A` invertible, every fixed point of $`x \mapsto A \cdot x` has the Lefschetz sign
+$`\operatorname{sgn} \det (1 - A)`, and there are $`|\det (1 - A)|` of them when
+$`\det (1 - A) \ne 0`, so the Lefschetz number computed here is the signed count of the fixed
+points: the Lefschetz fixed-point formula holds for every iterate (the theorem
+{name (scope := "TauCeti.Dynamics.TorusAutomorphism")}`AddCircle.finsum_sign_det_id_sub_fixedPointDerivative_iterate_generalLinearGroup_smul_eq_lefschetzNumber`,
+in {module -checked}`TauCeti.Dynamics.TorusAutomorphism`).
 
 ## Main results
 
-* `ContinuousMap.lefschetzNumber_eq_det_id_sub_of_bijective`: when the Pontryagin maps are
-  bijective, `L(f) = det (1 - f_*)`, the determinant on `H₁(G; k)`.
-* `Matrix.lefschetzNumber_smulVecHom`: the Lefschetz number of `x ↦ A • x` on `ι → AddCircle p`
-  is `det (1 - A)`.
-* `Matrix.lefschetzNumber_addRight_comp_smulVecHom`: the Lefschetz number of `x ↦ A • x + c` is
-  `det (1 - A)`.
-* `AddCircle.lefschetzNumber_addRight_pi`: a translation of a torus `∀ i, AddCircle (p i)` of
-  positive dimension, with arbitrary nonzero periods, has Lefschetz number `0`.
-* `Matrix.lefschetzNumber_iterate_smulVecHom`: the Lefschetz number of its `n`-th iterate is
-  `det (1 - Aⁿ)`.
-* `Matrix.lefschetzZeta_smulVecHom`: its Lefschetz zeta function is
-  `exp (∑ₙ det (1 - Aⁿ) tⁿ / n)`.
-* `Matrix.lefschetzZeta_smulVecHom_mul_fin_two`,
-  `Matrix.lefschetzZeta_smulVecHom_fin_two_of_det_eq_one`: the closed forms on the two-torus.
+* {forward}`ContinuousMap.lefschetzNumber_eq_det_id_sub_of_bijective`: when the Pontryagin maps are
+  bijective, $`L(f) = \det(1 - f_*)`, the determinant on $`H_1(G; k)`.
+* {forward}`Matrix.lefschetzNumber_smulVecHom`: the Lefschetz number of $`x \mapsto A \cdot x` on
+  $`\iota \to \operatorname{AddCircle}(p)` is $`\det (1 - A)`.
+* {forward}`Matrix.lefschetzNumber_addRight_comp_smulVecHom`: the Lefschetz number of
+  $`x \mapsto A \cdot x + c` is $`\det (1 - A)`.
+* {forward}`AddCircle.lefschetzNumber_addRight_pi`: a translation of a torus
+  $`\forall i,\ \operatorname{AddCircle}(p(i))` of positive dimension, with arbitrary nonzero
+  periods, has Lefschetz number $`0`.
+* {forward}`Matrix.lefschetzNumber_iterate_smulVecHom`: the Lefschetz number of its $`n`-th iterate
+  is $`\det (1 - A^n)`.
+* {forward}`Matrix.lefschetzZeta_smulVecHom`: its Lefschetz zeta function is
+  $`\exp\left(\sum_n \det(1 - A^n) t^n / n\right)`.
+* {forward}`Matrix.lefschetzZeta_smulVecHom_mul_fin_two`,
+  {forward}`Matrix.lefschetzZeta_smulVecHom_fin_two_of_det_eq_one`: the closed forms on the
+  two-torus.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.C (the Lefschetz number) and Section 3.C (the Pontryagin ring of a torus).
-* E.-N. Ionel and T. H. Parker, *The Gromov invariants of Ruan–Tian and Taubes*, Math. Res. Lett.
+* E.-N. Ionel and T. H. Parker, _The Gromov invariants of Ruan–Tian and Taubes_, Math. Res. Lett.
   4 (1997), 521–532, Lemma 3.1 (the homological zeta function of a map of a surface).
 -/
 
@@ -102,11 +109,11 @@ section Exterior
 
 variable {k : Type u} [Field k] {G : Type u} [CommMonoid G] [TopologicalSpace G] [ContinuousMul G]
 
-/-- **The Lefschetz number of a homomorphism of a space whose homology is an exterior algebra.**
-Let `G` be a commutative topological monoid whose Pontryagin maps `⋀ⁿ H₁(G; k) → Hₙ(G; k)` are
-bijective in every degree, with `H₁(G; k)` finite-dimensional, as for a torus. Then the Lefschetz
-number of a continuous homomorphism `f : G → G` is `det (1 - f_*)`, the determinant on
-`H₁(G; k)`. -/
+/-- *The Lefschetz number of a homomorphism of a space whose homology is an exterior algebra.* Let
+{lean}`G` be a commutative topological monoid whose Pontryagin maps
+$`\bigwedge^n H_1(G; k) \to H_n(G; k)` are bijective in every degree, with $`H_1(G; k)`
+finite-dimensional, as for a torus. Then the Lefschetz number of a continuous homomorphism
+$`f : G \to G` is $`\det(1 - f_*)`, the determinant on $`H_1(G; k)`. -/
 theorem lefschetzNumber_eq_det_id_sub_of_bijective
     (hG : ∀ n, Function.Bijective (TopCat.pontryaginExteriorPower k (TopCat.of G) n))
     [FiniteDimensional k (((singularChains k).obj (TopCat.of G)).homology 1)] (f : G →ₜ* G) :
@@ -138,8 +145,8 @@ open ContinuousMap
 
 variable {ι : Type} [Fintype ι] [DecidableEq ι] {p : ℝ}
 
-/-- The map `x ↦ A • x` of the torus `ι → AddCircle p`, as a continuous homomorphism of its
-multiplicative form. -/
+/-- The map $`x \mapsto A \cdot x` of the torus {lean}`ι → AddCircle p`, as a continuous
+homomorphism of its multiplicative form. -/
 private def smulVecHomMul (A : Matrix ι ι ℤ) :
     Multiplicative (ι → AddCircle p) →ₜ* Multiplicative (ι → AddCircle p) where
   toMonoidHom :=
@@ -147,7 +154,8 @@ private def smulVecHomMul (A : Matrix ι ι ℤ) :
   continuous_toFun := continuous_ofAdd.comp ((A.smulVecHom (AddCircle p)).continuous.comp
     continuous_toAdd)
 
-/-- The map `x ↦ A • x` acts on `H₁(Tⁿ; ℤ) = ℤⁿ` by `A`, so `det (1 - f_*) = det (1 - A)` there. -/
+/-- The map $`x \mapsto A \cdot x` acts on $`H_1(T^n; \mathbb{Z}) = \mathbb{Z}^n` by {lean}`A`, so
+$`\det(1 - f_*) = \det(1 - A)` there. -/
 private theorem det_id_sub_singularHomologyMap_smulVecHom_int (A : Matrix ι ι ℤ) (hp : p ≠ 0) :
     (LinearMap.id - singularHomologyMap ℤ 1
         (A.smulVecHom (AddCircle p)).toContinuousMap).det = (1 - A).det := by
@@ -159,10 +167,11 @@ private theorem det_id_sub_singularHomologyMap_smulVecHom_int (A : Matrix ι ι 
   rw [← LinearMap.det_conj _ e, ← LinearMap.comp_assoc, ← LinearEquiv.conj_apply, h,
     toLin'_apply', det_mulVecLin]
 
-/-- **The Lefschetz number of a linear endomorphism of a torus.** For `p ≠ 0`, an integer matrix
-`A` and a field `k` of characteristic zero, the map `x ↦ A • x` of the torus `ι → AddCircle p` has
-Lefschetz number `det (1 - A)`: it acts on `H_r(Tⁿ; k) = ⋀ʳ kⁿ` by `⋀ʳ A`, and
-`∑ᵣ (-1) ^ r tr (⋀ʳ A) = det (1 - A)`. -/
+/-- *The Lefschetz number of a linear endomorphism of a torus.* For $`p \ne 0`, an integer matrix
+{lean}`A` and a field {lean}`k` of characteristic zero, the map $`x \mapsto A \cdot x` of the torus
+{lean}`ι → AddCircle p` has Lefschetz number {lean}`det (1 - A)`: it acts on
+$`H_r(T^n; k) = \bigwedge^r k^n` by $`\bigwedge^r A`, and
+$`\sum_r (-1)^r \operatorname{tr}(\bigwedge^r A) = \det(1 - A)`. -/
 theorem lefschetzNumber_smulVecHom (A : Matrix ι ι ℤ) (k : Type) [Field k] [CharZero k]
     (hp : p ≠ 0) :
     (A.smulVecHom (AddCircle p)).toContinuousMap.lefschetzNumber k =
@@ -189,9 +198,10 @@ theorem lefschetzNumber_smulVecHom (A : Matrix ι ι ℤ) (k : Type) [Field k] [
     singularHomologyMap_eq_singularHomologyFunctor_map]
   exact TopCat.det_id_sub_singularHomologyMap_eq_algebraMap _ 1
 
-/-- **The Lefschetz numbers of the iterates of a linear endomorphism of a torus.** For `p ≠ 0`, an
-integer matrix `A` and a field `k` of characteristic zero, the `n`-th iterate of the map `x ↦ A • x`
-of the torus `ι → AddCircle p` has Lefschetz number `det (1 - Aⁿ)`: it is the map of `Aⁿ`. -/
+/-- *The Lefschetz numbers of the iterates of a linear endomorphism of a torus.* For $`p \ne 0`, an
+integer matrix {lean}`A` and a field {lean}`k` of characteristic zero, the {lean}`n`-th iterate of
+the map $`x \mapsto A \cdot x` of the torus {lean}`ι → AddCircle p` has Lefschetz number
+$`\det (1 - A^n)`: it is the map of $`A^n`. -/
 theorem lefschetzNumber_iterate_smulVecHom (A : Matrix ι ι ℤ) (k : Type) [Field k] [CharZero k]
     (hp : p ≠ 0) (n : ℕ) :
     (⟨(⇑(A.smulVecHom (AddCircle p)))^[n], (A.smulVecHom (AddCircle p)).continuous.iterate n⟩ :
@@ -202,10 +212,11 @@ theorem lefschetzNumber_iterate_smulVecHom (A : Matrix ι ι ℤ) (k : Type) [Fi
     ContinuousMap.ext fun x ↦ congrFun (iterate_smulVecHom (AddCircle p) A n) x
   rw [h, lefschetzNumber_smulVecHom _ k hp]
 
-/-- **The Lefschetz number of an affine endomorphism of a torus.** For `p ≠ 0`, an integer matrix
-`A`, a point `c` and a field `k` of characteristic zero, the affine map `x ↦ A • x + c` of the torus
-`ι → AddCircle p` has Lefschetz number `det (1 - A)`: the torus is path connected, so the
-translation by `c` is homotopic to the identity. -/
+/-- *The Lefschetz number of an affine endomorphism of a torus.* For $`p \ne 0`, an integer matrix
+{lean}`A`, a point {lean}`c` and a field {lean}`k` of characteristic zero, the affine map
+$`x \mapsto A \cdot x + c` of the torus {lean}`ι → AddCircle p` has Lefschetz number
+{lean}`det (1 - A)`: the torus is path connected, so the translation by {lean}`c` is homotopic to
+the identity. -/
 theorem lefschetzNumber_addRight_comp_smulVecHom (A : Matrix ι ι ℤ) (c : ι → AddCircle p)
     (k : Type) [Field k] [CharZero k] (hp : p ≠ 0) :
     ((ContinuousMap.addRight c).comp
@@ -213,10 +224,10 @@ theorem lefschetzNumber_addRight_comp_smulVecHom (A : Matrix ι ι ℤ) (c : ι 
   rw [lefschetzNumber_addRight_comp (PathConnectedSpace.joined 0 c),
     lefschetzNumber_smulVecHom A k hp]
 
-/-- **The Lefschetz zeta function of a linear endomorphism of a torus.** For `p ≠ 0`, an integer
-matrix `A` and a field `k` of characteristic zero, the map `x ↦ A • x` of the torus
-`ι → AddCircle p` has Lefschetz zeta function `exp (∑ₙ det (1 - Aⁿ) tⁿ / n)`: its `n`-th iterate is
-the map of `Aⁿ`. -/
+/-- *The Lefschetz zeta function of a linear endomorphism of a torus.* For $`p \ne 0`, an integer
+matrix {lean}`A` and a field {lean}`k` of characteristic zero, the map $`x \mapsto A \cdot x` of the
+torus {lean}`ι → AddCircle p` has Lefschetz zeta function
+$`\exp\left(\sum_n \det(1 - A^n) t^n / n\right)`: its $`n`-th iterate is the map of $`A^n`. -/
 theorem lefschetzZeta_smulVecHom (A : Matrix ι ι ℤ) (k : Type) [Field k] [Algebra ℚ k]
     (hp : p ≠ 0) :
     (A.smulVecHom (AddCircle p)).toContinuousMap.lefschetzZeta k =
@@ -225,10 +236,10 @@ theorem lefschetzZeta_smulVecHom (A : Matrix ι ι ℤ) (k : Type) [Field k] [Al
   simp_rw [lefschetzZeta_def, ContinuousAddMonoidHom.coe_toContinuousMap,
     lefschetzNumber_iterate_smulVecHom _ k hp]
 
-/-- **The Lefschetz zeta function of a linear endomorphism of the two-torus.** For `p ≠ 0`, a
-`2 × 2` integer matrix `A` and a field `k` of characteristic zero, the map `x ↦ A • x` of the torus
-`Fin 2 → AddCircle p` has Lefschetz zeta function `det (1 - t A) / ((1 - t) (1 - det A t))`, stated
-without inverses. -/
+/-- *The Lefschetz zeta function of a linear endomorphism of the two-torus.* For $`p \ne 0`, a
+$`2 \times 2` integer matrix {lean}`A` and a field {lean}`k` of characteristic zero, the map
+$`x \mapsto A \cdot x` of the torus {lean}`Fin 2 → AddCircle p` has Lefschetz zeta function
+$`\det(1 - t A) / ((1 - t)(1 - \det(A) t))`, stated without inverses. -/
 theorem lefschetzZeta_smulVecHom_mul_fin_two (A : Matrix (Fin 2) (Fin 2) ℤ) (k : Type) [Field k]
     [Algebra ℚ k] (hp : p ≠ 0) :
     (A.smulVecHom (AddCircle p)).toContinuousMap.lefschetzZeta k *
@@ -238,10 +249,10 @@ theorem lefschetzZeta_smulVecHom_mul_fin_two (A : Matrix (Fin 2) (Fin 2) ℤ) (k
   rw [Int.cast_det]
   exact subst_exp_det_one_sub_pow_mul_fin_two _
 
-/-- **The Lefschetz zeta function of an area-preserving linear map of the two-torus.** For
-`p ≠ 0`, a `2 × 2` integer matrix `A` of determinant one and a field `k` of characteristic zero, the
-map `x ↦ A • x` of the torus `Fin 2 → AddCircle p` has Lefschetz zeta function
-`det (1 - t A) / (1 - t) ^ 2`. For the identity of the torus it is `1`. -/
+/-- *The Lefschetz zeta function of an area-preserving linear map of the two-torus.* For $`p \ne 0`,
+a $`2 \times 2` integer matrix {lean}`A` of determinant one and a field {lean}`k` of characteristic
+zero, the map $`x \mapsto A \cdot x` of the torus {lean}`Fin 2 → AddCircle p` has Lefschetz zeta
+function $`\det (1 - t A) / (1 - t)^2`. For the identity of the torus it is $`1`. -/
 theorem lefschetzZeta_smulVecHom_fin_two_of_det_eq_one {A : Matrix (Fin 2) (Fin 2) ℤ}
     (hA : A.det = 1) (k : Type) [Field k] [Algebra ℚ k] (hp : p ≠ 0) :
     (A.smulVecHom (AddCircle p)).toContinuousMap.lefschetzZeta k =
@@ -253,11 +264,11 @@ end Matrix
 
 namespace AddCircle
 
-/-- **Translations of a torus have Lefschetz number zero.** For nonzero periods `p i`, indexed by a
-nonempty finite type, every translation `x ↦ x + c` of the torus `∀ i, AddCircle (p i)` has
-Lefschetz number `0` over every field: it is homotopic to the identity, whose Lefschetz number is
-the Euler characteristic `0` of the torus. So a translation without fixed points, by `c ≠ 0`, is
-consistent with the Lefschetz fixed point theorem. -/
+/-- *Translations of a torus have Lefschetz number zero.* For nonzero periods $`p(i)`, indexed by a
+nonempty finite type, every translation $`x \mapsto x + c` of the torus {lean}`∀ i, AddCircle (p i)`
+has Lefschetz number $`0` over every field: it is homotopic to the identity, whose Lefschetz number
+is the Euler characteristic $`0` of the torus. So a translation without fixed points, by $`c \ne 0`,
+is consistent with the Lefschetz fixed point theorem. -/
 theorem lefschetzNumber_addRight_pi {ι : Type u} [Finite ι] [Nonempty ι] {p : ι → ℝ}
     [∀ i, NeZero (p i)] (k : Type u) [Field k] (c : ∀ i, AddCircle (p i)) :
     (ContinuousMap.addRight c).lefschetzNumber k = 0 := by

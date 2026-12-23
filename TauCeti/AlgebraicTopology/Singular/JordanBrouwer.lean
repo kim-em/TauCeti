@@ -11,51 +11,56 @@ public import Mathlib.Algebra.Category.ModuleCat.Products
 public import Mathlib.Algebra.Field.ULift
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.Geometry.Manifold.Instances.Sphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complement of an embedded sphere and the Jordan–Brouwer separation theorem
 
-Let `Y` be a Hausdorff space in which the complement of every point has vanishing reduced
-homology, such as a sphere. If `h : Sᵈ⁻¹ → Y` is an embedding of the unit sphere of a
-`d`-dimensional real normed space, then the reduced homology of `Y ∖ h(Sᵈ⁻¹)` is that of `Y`
-shifted down by `d`: `H_redᵢ(Y ∖ h(Sᵈ⁻¹)) ≅ H_redᵢ₊d(Y)`. For `Y = Sⁿ` this is the second half of
-Hatcher's Proposition 2B.1: the complement of an embedded `k`-sphere in `Sⁿ` has the reduced
-homology of an `(n - k - 1)`-sphere.
+Let $`Y` be a Hausdorff space in which the complement of every point has vanishing reduced homology,
+such as a sphere. If $`h : S^{d-1} \to Y` is an embedding of the unit sphere of a $`d`-dimensional
+real normed space, then the reduced homology of $`Y \setminus h(S^{d-1})` is that of $`Y` shifted
+down by $`d`: $`\tilde{H}_i(Y \setminus h(S^{d-1})) \cong \tilde{H}_{i+d}(Y)`. For $`Y = S^n` this
+is the second half of Hatcher's Proposition 2B.1: the complement of an embedded $`k`-sphere in
+$`S^n` has the reduced homology of an $`(n - k - 1)`-sphere.
 
-The sphere of a `d`-dimensional real normed space is homeomorphic to that of a Euclidean space of
-the same dimension (`TauCeti.sphereHomeomorphOfFinrankEq`), so it suffices to treat inner
-product spaces. The proof is then by induction on `d`. The unit sphere `Sᵈ⁻¹` is empty when
-`d = 0`. Otherwise it is the union of the two closed hemispheres around a unit vector `p`, which
-meet in the equator, the unit sphere of `(ℝ ∙ p)ᗮ`. The hemispheres are discs
-(`TauCeti.hemisphereHomeomorph`), so the complements of their images are acyclic
-(`TauCeti.isZero_reducedSingularHomologyFunctor_compl_range_closedBall`). These two complements
-are open, their intersection is `Y ∖ h(Sᵈ⁻¹)` and their union is the complement of the image of the
-equator, so the Mayer–Vietoris sequence (`TopCat.reducedMayerVietorisIsoOfIsZero`) shifts degrees
-by one while lowering the dimension of the sphere by one.
+The sphere of a $`d`-dimensional real normed space is homeomorphic to that of a Euclidean space of
+the same dimension ({name}`TauCeti.sphereHomeomorphOfFinrankEq`), so it suffices to treat inner
+product spaces. The proof is then by induction on $`d`. The unit sphere $`S^{d-1}` is empty when
+$`d = 0`. Otherwise it is the union of the two closed hemispheres around a unit vector $`p`, which
+meet in the equator, the unit sphere of $`(\mathbb{R} \cdot p)^{\perp}`. The hemispheres are discs
+({name}`TauCeti.hemisphereHomeomorph`), so the complements of their images are acyclic
+({name}`TauCeti.isZero_reducedSingularHomologyFunctor_compl_range_closedBall`). These two
+complements are open, their intersection is $`Y \setminus h(S^{d-1})` and their union is the
+complement of the image of the equator, so the Mayer–Vietoris sequence
+({name}`TopCat.reducedMayerVietorisIsoOfIsZero`) shifts degrees by one while lowering the dimension
+of the sphere by one.
 
-In the top case of a sphere `Sᵈ⁻¹` embedded in `Sᵈ`, the reduced homology of the complement in
+In the top case of a sphere $`S^{d-1}` embedded in $`S^d`, the reduced homology of the complement in
 degree zero is one copy of the coefficients. With field coefficients, this says that the
-complement has exactly two path components: the **Jordan–Brouwer separation theorem**.
+complement has exactly two path components: the *Jordan–Brouwer separation theorem*.
 
 ## Main results
 
-* `TauCeti.reducedSingularHomologyComplRangeSphereIso`: in a Hausdorff space `Y` whose point
-  complements are acyclic, `H_redᵢ(Y ∖ h(Sᵈ⁻¹)) ≅ H_redᵢ₊d(Y)` for every embedding `h` of the unit
-  sphere of a `d`-dimensional real normed space.
-* `TauCeti.isZero_reducedSingularHomologyFunctor_sphere_compl_range_sphere` and
-  `TauCeti.reducedSingularHomologySphereComplRangeSphereIso`: for `Y = Sⁿ`, the reduced homology of
-  the complement of an embedded `Sᵈ⁻¹` vanishes in degrees `i ≠ n - d` and is one copy of the
-  coefficients in degree `n - d`.
-* `TauCeti.natCard_zerothHomotopy_sphere_compl_range_eq_two`: **the Jordan–Brouwer separation
-  theorem**: the complement of an embedded `Sⁿ⁻¹` in `Sⁿ` has exactly two path components.
-* `TauCeti.natCard_connectedComponents_sphere_compl_range_eq_two`: equivalently, that complement
-  has exactly two connected components.
-* `TauCeti.not_isPreconnected_compl_range_sphere`: in particular that complement is not
+* {forward}`TauCeti.reducedSingularHomologyComplRangeSphereIso`: in a Hausdorff space $`Y` whose
+  point complements are acyclic, $`\tilde{H}_i(Y \setminus h(S^{d-1})) \cong \tilde{H}_{i+d}(Y)` for
+  every embedding $`h` of the unit sphere of a $`d`-dimensional real normed space.
+* {forward}`TauCeti.isZero_reducedSingularHomologyFunctor_sphere_compl_range_sphere` and
+  {forward}`TauCeti.reducedSingularHomologySphereComplRangeSphereIso`: for $`Y = S^n`, the reduced
+  homology of the complement of an embedded $`S^{d-1}` vanishes in degrees $`i \ne n - d` and is one
+  copy of the coefficients in degree $`n - d`.
+* {forward}`TauCeti.natCard_zerothHomotopy_sphere_compl_range_eq_two`: *the Jordan–Brouwer
+  separation theorem*: the complement of an embedded $`S^{n-1}` in $`S^n` has exactly two path
+  components.
+* {forward}`TauCeti.natCard_connectedComponents_sphere_compl_range_eq_two`: equivalently, that
+  complement has exactly two connected components.
+* {forward}`TauCeti.not_isPreconnected_compl_range_sphere`: in particular that complement is not
   preconnected.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.B, Proposition 2B.1(b) and Corollary 2B.2.
+* A. Hatcher, _Algebraic Topology_, Section 2.B, Proposition 2B.1(b) and Corollary 2B.2.
 -/
 
 public section
@@ -101,8 +106,8 @@ private lemma isOpen_compl_image_hemisphere {h : sphere (0 : E) 1 → Y} (hc : C
   ((isClosed_le continuous_const (by fun_prop)).isCompact.image hc).isClosed.isOpen_compl
 
 include hY in
-/-- The recursion behind `TauCeti.reducedSingularHomologyComplRangeSphereIso`, with the dimension
-and the space as explicit arguments so that they can vary along the induction. -/
+/-- The recursion behind {forward}`TauCeti.reducedSingularHomologyComplRangeSphereIso`, with the
+dimension and the space as explicit arguments so that they can vary along the induction. -/
 private def reducedSingularHomologyComplRangeSphereIsoAux :
     (d : ℕ) → (E : Type u) → [NormedAddCommGroup E] → [InnerProductSpace ℝ E] →
       [FiniteDimensional ℝ E] → finrank ℝ E = d → (h : sphere (0 : E) 1 → Y) → Continuous h →
@@ -150,12 +155,13 @@ end InnerProduct
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
 include hY in
-/-- **The homology of the complement of an embedded sphere.** Let `Y` be a Hausdorff space in which
-the complement of every point has vanishing reduced homology, and let `h` be a continuous injection
-into `Y` of the unit sphere of a real normed space of dimension `d`. Then
-`H_redᵢ(Y ∖ h(Sᵈ⁻¹)) ≅ H_redᵢ₊d(Y)`, with coefficients in any module.
+/-- *The homology of the complement of an embedded sphere.* Let {lean}`Y` be a Hausdorff space in
+which the complement of every point has vanishing reduced homology, and let {lean}`h` be a
+continuous injection into {lean}`Y` of the unit sphere of a real normed space of dimension $`d`.
+Then $`\tilde{H}_i(Y \setminus h(S^{d-1})) \cong \tilde{H}_{i+d}(Y)`, with coefficients in any
+module.
 
-This is Hatcher, *Algebraic Topology*, Proposition 2B.1(b), in a general form. The isomorphism
+This is Hatcher, _Algebraic Topology_, Proposition 2B.1(b), in a general form. The isomorphism
 depends on a chosen point of each sphere in the induction on the dimension, and is not a canonical
 identification. -/
 def reducedSingularHomologyComplRangeSphereIso {h : sphere (0 : E) 1 → Y} (hc : Continuous h)
@@ -179,11 +185,11 @@ variable {A : Type w} [Ring A] (M : ModuleCat.{w} A)
   {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {h : sphere (0 : E) 1 → sphere (0 : F) 1}
 
-/-- **The complement of an embedded sphere in a sphere is acyclic outside one degree.** Let `h` be a
-continuous injection of the unit sphere of a finite-dimensional real normed space `E` into the unit
-sphere of an `(n + 1)`-dimensional one. Then the reduced homology of the complement of its image
-vanishes in every degree `i` with `i + dim E ≠ n` (Hatcher, *Algebraic Topology*,
-Proposition 2B.1(b)). -/
+/-- *The complement of an embedded sphere in a sphere is acyclic outside one degree.* Let {lean}`h`
+be a continuous injection of the unit sphere of a finite-dimensional real normed space {lean}`E`
+into the unit sphere of an $`(n + 1)`-dimensional one. Then the reduced homology of the complement
+of its image vanishes in every degree {lean}`i` with $`i + \dim E \ne n` (Hatcher, _Algebraic
+Topology_, Proposition 2B.1(b)). -/
 theorem isZero_reducedSingularHomologyFunctor_sphere_compl_range_sphere {n : ℕ}
     (hF : finrank ℝ F = n + 1) (hc : Continuous h) (hi : Function.Injective h) {i : ℕ}
     (hin : i + finrank ℝ E ≠ n) :
@@ -195,13 +201,13 @@ theorem isZero_reducedSingularHomologyFunctor_sphere_compl_range_sphere {n : ℕ
     (reducedSingularHomologyComplRangeSphereIso M
       (isZero_reducedSingularHomologyFunctor_sphere_compl_singleton M) hc hi i)
 
-/-- **The complement of an embedded sphere in a sphere has the homology of a sphere.** Let `h` be a
-continuous injection of the unit sphere of a finite-dimensional real normed space `E` into the unit
-sphere of a real normed space of dimension `i + dim E + 1`. Then the reduced homology of the
-complement of its image in degree `i` is one copy of the coefficients (Hatcher, *Algebraic
-Topology*, Proposition 2B.1(b)). Like `TauCeti.reducedSingularHomologyComplRangeSphereIso`, the
-isomorphism depends on chosen points, and is one choice of generator rather than a canonical
-identification. -/
+/-- *The complement of an embedded sphere in a sphere has the homology of a sphere.* Let {lean}`h`
+be a continuous injection of the unit sphere of a finite-dimensional real normed space {lean}`E`
+into the unit sphere of a real normed space of dimension $`i + \dim E + 1`. Then the reduced
+homology of the complement of its image in degree {lean}`i` is one copy of the coefficients
+(Hatcher, *Algebraic Topology*, Proposition 2B.1(b)). Like
+{name}`TauCeti.reducedSingularHomologyComplRangeSphereIso`, the isomorphism depends on chosen
+points, and is one choice of generator rather than a canonical identification. -/
 def reducedSingularHomologySphereComplRangeSphereIso {i : ℕ}
     (hF : finrank ℝ F = i + finrank ℝ E + 1) (hc : Continuous h) (hi : Function.Injective h) :
     (reducedSingularHomologyFunctor M i).obj (of ↥(range h)ᶜ) ≅ M :=
@@ -214,10 +220,10 @@ def reducedSingularHomologySphereComplRangeSphereIso {i : ℕ}
       ((EuclideanSpace.basisFun (ULift.{w} (Fin (i + finrank ℝ E + 1))) ℝ).reindex Equiv.ulift)
 
 omit [FiniteDimensional ℝ E] in
-/-- **The Jordan–Brouwer separation theorem.** The complement of the image of a continuous injection
-of the unit sphere of a real normed space `E` into the unit sphere of a real
-normed space of dimension `dim E + 1` has exactly two path components (Hatcher,
-*Algebraic Topology*, Corollary 2B.2). -/
+/-- *The Jordan–Brouwer separation theorem.* The complement of the image of a continuous injection
+of the unit sphere of a real normed space {lean}`E` into the unit sphere of a real
+normed space of dimension $`\dim E + 1` has exactly two path components (Hatcher,
+_Algebraic Topology_, Corollary 2B.2). -/
 theorem natCard_zerothHomotopy_sphere_compl_range_eq_two (hEF : finrank ℝ F = finrank ℝ E + 1)
     (hc : Continuous h) (hi : Function.Injective h) :
     Nat.card (ZerothHomotopy ↥(range h)ᶜ) = 2 := by
@@ -244,11 +250,10 @@ theorem natCard_zerothHomotopy_sphere_compl_range_eq_two (hEF : finrank ℝ F = 
     Nat.card_unique]
 
 omit [FiniteDimensional ℝ E] in
-/-- **The Jordan–Brouwer separation theorem, connected-component form.** The complement of the
-image of a continuous injection of the unit sphere of a real normed space `E` into the unit sphere
-of a real normed space of dimension `dim E + 1` has exactly two connected components. The
-complement is an open subset of a manifold, so its connected components are its path
-components. -/
+/-- *The Jordan–Brouwer separation theorem, connected-component form.* The complement of the image
+of a continuous injection of the unit sphere of a real normed space {lean}`E` into the unit sphere
+of a real normed space of dimension $`\dim E + 1` has exactly two connected components. The
+complement is an open subset of a manifold, so its connected components are its path components. -/
 theorem natCard_connectedComponents_sphere_compl_range_eq_two
     (hEF : finrank ℝ F = finrank ℝ E + 1) (hc : Continuous h) (hi : Function.Injective h) :
     Nat.card (ConnectedComponents ↥(range h)ᶜ) = 2 := by
@@ -265,9 +270,9 @@ theorem natCard_connectedComponents_sphere_compl_range_eq_two
   exact natCard_zerothHomotopy_sphere_compl_range_eq_two hEF hc hi
 
 omit [FiniteDimensional ℝ E] in
-/-- **The Jordan–Brouwer separation theorem, connected form.** The complement of the image of a
-continuous injection of the unit sphere of a real normed space `E` into the unit
-sphere of a real normed space of dimension `dim E + 1` is not preconnected. -/
+/-- *The Jordan–Brouwer separation theorem, connected form.* The complement of the image of a
+continuous injection of the unit sphere of a real normed space {lean}`E` into the unit
+sphere of a real normed space of dimension $`\dim E + 1` is not preconnected. -/
 theorem not_isPreconnected_compl_range_sphere (hEF : finrank ℝ F = finrank ℝ E + 1)
     (hc : Continuous h) (hi : Function.Injective h) : ¬ IsPreconnected (range h)ᶜ := by
   have : FiniteDimensional ℝ E := finiteDimensional_of_injective_sphere hEF hi

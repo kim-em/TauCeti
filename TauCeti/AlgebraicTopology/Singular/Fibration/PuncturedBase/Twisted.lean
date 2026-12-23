@@ -10,54 +10,68 @@ public import TauCeti.AlgebraicTopology.Singular.Fibration.PuncturedBase
 public import TauCeti.AlgebraicTopology.Singular.Fibration.Skeleton.Twisted
 public import TauCeti.AlgebraicTopology.Singular.Twisted.LivesOver.Relative
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Triple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local homology along a fibre over a base punctured onto a subspace, with local coefficients
 
-Let `p : E ⟶ B` be a map, `b` a point of `B` with fibre `F = p⁻¹(b)`, and `A ⊆ B` a subspace
-missing `b`, such that the pair `(E ∖ F, p⁻¹(A))` is acyclic with all local coefficients. This file
-proves the results of `TauCeti.AlgebraicTopology.Singular.Fibration.PuncturedBase` with
-coefficients in an arbitrary local coefficient system `K` on `E`: the quotient map of the triple
-`(E, E ∖ F, p⁻¹(A))` is an isomorphism
+Let $`p : E \longrightarrow B` be a map, $`b` a point of $`B` with fibre $`F = p^{-1}(b)`, and
+$`A \subseteq B` a subspace missing $`b`, such that the pair $`(E \setminus F, p^{-1}(A))` is
+acyclic with all local coefficients. This file proves the results of
+{module}`TauCeti.AlgebraicTopology.Singular.Fibration.PuncturedBase` with coefficients in an
+arbitrary local coefficient system $`K` on $`E`: the quotient map of the triple
+$`(E, E \setminus F, p^{-1}(A))` is an isomorphism
 
-`Hₖ(E, p⁻¹(A); K) ≅ Hₖ(E, E ∖ F; K)`
+$`H_k(E, p^{-1}(A); K) \cong H_k(E, E \setminus F; K)`
 
-(`TauCeti.TopCat.isIso_twistedHomologyTotalToOuter_complFiber`), so a class lives over the
-fundamental class at `b` exactly when it does not come from the part of `E` over `A`
-(`TauCeti.LocalCoefficientSystem.livesOverFundamentalClass_iff_notMem_range_of_isZero`). For a
-system `p*L` pulled back from the base and a chart of dimension `r` at `b`, the local homology along
-`F` is the shifted homology of the fibre, so `Hₘ(E, p⁻¹(A); p*L) ≅ H_q(F; L_b)` for `m = q + r`
-(`TauCeti.TopCat.twistedHomologyPreimageFiberIso`).
+({forward}`TauCeti.TopCat.isIso_twistedHomologyTotalToOuter_complFiber`), so a class lives over the
+fundamental class at $`b` exactly when it does not come from the part of $`E` over $`A`
+({forward}`TauCeti.LocalCoefficientSystem.livesOverFundamentalClass_iff_notMem_range_of_isZero`).
+For a system $`p\cdot L` pulled back from the base and a chart of dimension $`r` at $`b`, the local
+homology along $`F` is the shifted homology of the fibre, so
+$`H_m(E, p^{-1}(A); p^*L) \cong H_q(F; L_b)` for $`m = q + r`
+({forward}`TauCeti.TopCat.twistedHomologyPreimageFiberIso`).
 
-This is the form needed over a base which is not orientable. The acyclicity holds when `p` is a
-Serre fibration and `B ∖ {b}` deforms into `A` relative to `A`
-(`TauCeti.TopCat.isZero_twistedHomology_complFiber_of_homotopyRel`), as for the sublevel set just
-below a nondegenerate strict maximum. The lower skeleton of a CW structure with a single top cell
-is treated in `TauCeti.AlgebraicTopology.Singular.Fibration.TopCell.Twisted`.
+This is the form needed over a base which is not orientable. The acyclicity holds when $`p` is a
+Serre fibration and $`B \setminus \{b\}` deforms into $`A` relative to $`A`
+({forward}`TauCeti.TopCat.isZero_twistedHomology_complFiber_of_homotopyRel`), as for the sublevel
+set just below a nondegenerate strict maximum. The lower skeleton of a CW structure with a single
+top cell is treated in
+{module -checked}`TauCeti.AlgebraicTopology.Singular.Fibration.TopCell.Twisted`.
 
 ## Main definitions
 
-* `TauCeti.TopCat.twistedHomologyPreimageFiberIso`: for a system pulled back from the base and a
-  chart of dimension `r` at `b`, `Hₘ(E, p⁻¹(A); p*L) ≅ H_q(p⁻¹(b); L_b)` for `m = q + r`.
+* {forward}`TauCeti.TopCat.twistedHomologyPreimageFiberIso`: for a system pulled back from the base
+  and a chart of dimension $`r` at $`b`, $`H_m(E, p^{-1}(A); p^*L) \cong H_q(p^{-1}(b); L_b)` for
+  $`m = q + r`.
 
 ## Main results
 
-* `TauCeti.TopCat.isZero_twistedHomology_complFiber_of_homotopyRel`: over a base punctured onto
-  `A`, the pair `(E ∖ p⁻¹(b), p⁻¹(A))` of a Serre fibration is acyclic with all local coefficients.
-* `TauCeti.TopCat.isIso_twistedHomologyTotalToOuter_complFiber`: if that pair is acyclic with all
-  local coefficients, then `Hₖ(E, p⁻¹(A); K) ≅ Hₖ(E, E ∖ p⁻¹(b); K)`.
-* `TauCeti.LocalCoefficientSystem.livesOverFundamentalClass_iff_twistedHomologyπ_ne_zero_of_isZero`,
-  `TauCeti.LocalCoefficientSystem.livesOverFundamentalClass_iff_notMem_range_of_isZero`: and then a
-  class lives over the fundamental class at `b` exactly when it does not come from the part over
-  `A`; the `_of_homotopyRel` forms specialize these to a base punctured onto `A`.
-* `livesOverFundamentalClass_iff_twistedHomologyPreimageFiberIso_hom_ne_zero`, in the namespace
-  `TauCeti.LocalCoefficientSystem`: and, for a pulled-back system, exactly when its image in the
-  shifted homology of the fibre is nonzero.
-* `livesOverFundamentalClassRel_iff_twistedHomologyTotalToOuter_ne_zero_of_isZero` and
-  `livesOverFundamentalClassRel_iff_twistedHomologyPreimageFiberIso_hom_ne_zero`, in the namespace
-  `TauCeti.LocalCoefficientSystem`: the same two criteria for a base with boundary, for the classes
-  of `Hₖ(E, E ∖ p⁻¹(U); K)` living over the fundamental class relative to an interior `U` whose
-  complement lies in `A` (`TauCeti.LocalCoefficientSystem.LivesOverFundamentalClassRel`).
+* {forward}`TauCeti.TopCat.isZero_twistedHomology_complFiber_of_homotopyRel`: over a base punctured
+  onto $`A`, the pair $`(E \setminus p^{-1}(b), p^{-1}(A))` of a Serre fibration is acyclic with all
+  local coefficients.
+* {forward}`TauCeti.TopCat.isIso_twistedHomologyTotalToOuter_complFiber`: if that pair is acyclic
+  with all local coefficients, then $`H_k(E, p^{-1}(A); K) \cong H_k(E, E \setminus p^{-1}(b); K)`.
+* {forward}`TauCeti.LocalCoefficientSystem.livesOverFundamentalClass_iff_twistedHomologyπ_ne_zero_of_isZero`,
+  {forward}`TauCeti.LocalCoefficientSystem.livesOverFundamentalClass_iff_notMem_range_of_isZero`:
+  and then a class lives over the fundamental class at $`b` exactly when it does not come from the
+  part over $`A`. The forms
+  {forward}`TauCeti.LocalCoefficientSystem.livesOverFundamentalClass_iff_twistedHomologyπ_ne_zero_of_homotopyRel`
+  and
+  {forward}`TauCeti.LocalCoefficientSystem.livesOverFundamentalClass_iff_notMem_range_of_homotopyRel`
+  specialize these to a base punctured onto $`A`.
+* {forward (full := TauCeti.LocalCoefficientSystem.livesOverFundamentalClass_iff_twistedHomologyPreimageFiberIso_hom_ne_zero)}`livesOverFundamentalClass_iff_twistedHomologyPreimageFiberIso_hom_ne_zero`,
+  in the namespace {name}`TauCeti.LocalCoefficientSystem`: and, for a pulled-back system, exactly
+  when its image in the shifted homology of the fibre is nonzero.
+* {forward (full := TauCeti.LocalCoefficientSystem.livesOverFundamentalClassRel_iff_twistedHomologyTotalToOuter_ne_zero_of_isZero)}`livesOverFundamentalClassRel_iff_twistedHomologyTotalToOuter_ne_zero_of_isZero`
+  and
+  {forward (full := TauCeti.LocalCoefficientSystem.livesOverFundamentalClassRel_iff_twistedHomologyPreimageFiberIso_hom_ne_zero)}`livesOverFundamentalClassRel_iff_twistedHomologyPreimageFiberIso_hom_ne_zero`,
+  in the namespace {name}`TauCeti.LocalCoefficientSystem`: the same two criteria for a base with
+  boundary, for the classes of $`H_k(E, E \setminus p^{-1}(U); K)` living over the fundamental class
+  relative to an interior $`U` whose complement lies in $`A`
+  ({name}`TauCeti.LocalCoefficientSystem.LivesOverFundamentalClassRel`).
 
 ## References
 
@@ -85,10 +99,11 @@ variable {E B : _root_.TopCat.{u}} {p : E ⟶ B} {b : B} {A : Set B}
   {R : Type*} [Ring R]
 
 include hp hbA hA in
-/-- **A Serre fibration over a base punctured onto a subspace has acyclic preimage pair, with local
-coefficients.** Let `p : E ⟶ B` be a Serre fibration and `A ⊆ B` a subspace missing `b`, such that
-`B ∖ {b}` deforms into `A` relative to `A`. Then `Hₘ(E ∖ p⁻¹(b), p⁻¹(A); K) = 0` for every `m` and
-every local coefficient system `K` on `E ∖ p⁻¹(b)`. -/
+/-- *A Serre fibration over a base punctured onto a subspace has acyclic preimage pair, with local
+coefficients.* Let $`p : E \longrightarrow B` be a Serre fibration and $`A \subseteq B` a subspace
+missing {lean}`b`, such that $`B \setminus \{b\}` deforms into {lean}`A` relative to {lean}`A`. Then
+$`H_m(E \setminus p^{-1}(b), p^{-1}(A); K) = 0` for every {lean}`m` and every local coefficient
+system {lean}`K` on $`E \setminus p^{-1}(b)`. -/
 theorem isZero_twistedHomology_complFiber_of_homotopyRel (m : ℕ)
     (K : LocalCoefficientSystem.{_, u, u} R (TopPair.ofInclusion (X := E)
       (preimage_subset_compl_fiber (p := p) hbA)).fst) :
@@ -101,12 +116,14 @@ theorem isZero_twistedHomology_complFiber_of_homotopyRel (m : ℕ)
         (preimage_mono (f := p) (subset_compl_singleton_iff.2 hbA))
         (preimage_subset_compl_fiber (p := p) hbA) rfl preimage_compl)) K m)).symm
 
-/-- **If the part of `E` off the fibre is acyclic modulo the part over `A` with all local
-coefficients, the homology relative to the part over `A` is the local homology along the fibre.**
-Let `p : E ⟶ B` be a map and `A ⊆ B` a subspace missing `b`, such that
-`Hₘ(E ∖ p⁻¹(b), p⁻¹(A); K') = 0` for every `m` and every local coefficient system `K'`. Then the
-quotient map `Hₖ(E, p⁻¹(A); K) ⟶ Hₖ(E, E ∖ p⁻¹(b); K)` of the triple `(E, E ∖ p⁻¹(b), p⁻¹(A))` is
-an isomorphism in every degree, for every local coefficient system `K` on `E`. -/
+/-- *If the part of {lean}`E` off the fibre is acyclic modulo the part over {lean}`A` with all local
+coefficients, the homology relative to the part over {lean}`A` is the local homology along the
+fibre.* Let $`p : E \longrightarrow B` be a map and $`A \subseteq B` a subspace missing {lean}`b`,
+such that $`H_m(E \setminus p^{-1}(b), p^{-1}(A); K') = 0` for every $`m` and every local
+coefficient system $`K'`. Then the quotient map
+$`H_k(E, p^{-1}(A); K) \longrightarrow H_k(E, E \setminus p^{-1}(b); K)` of the triple
+$`(E, E \setminus p^{-1}(b), p^{-1}(A))` is an isomorphism in every degree, for every local
+coefficient system {lean}`K` on {lean}`E`. -/
 theorem isIso_twistedHomologyTotalToOuter_complFiber
     (hz : ∀ m (K : LocalCoefficientSystem.{_, u, u} R (TopPair.ofInclusion (X := E)
       (preimage_subset_compl_fiber (p := p) hbA)).fst),
@@ -137,12 +154,13 @@ variable (hz : ∀ m (K : LocalCoefficientSystem.{_, u, u} R (TopPair.ofInclusio
       (TopCat.preimage_subset_compl_fiber (p := p) hbA)).twistedHomology.{_, _, u} K m))
 include hz
 
-/-- **Living over the fundamental class through an acyclic pair off the fibre, with local
-coefficients**: the nonvanishing criterion corresponding to Lemma 2.9 of
-Barraud–Damian–Humilière–Oancea over a base which need not be orientable. Let `p : E ⟶ B` be a map
-and `A ⊆ B` a subspace missing `b`, such that `(E ∖ p⁻¹(b), p⁻¹(A))` is acyclic with all local
-coefficients. For a local coefficient system `K` on `E`, a class `α ∈ Hₖ(E; K)` lives over the
-fundamental class at `b` exactly when its image in `Hₖ(E, p⁻¹(A); K)` is nonzero. -/
+/-- *Living over the fundamental class through an acyclic pair off the fibre, with local
+coefficients*: the nonvanishing criterion corresponding to Lemma 2.9 of
+Barraud–Damian–Humilière–Oancea over a base which need not be orientable. Let
+$`p : E \longrightarrow B` be a map and $`A \subseteq B` a subspace missing {lean}`b`, such that
+$`(E \setminus p^{-1}(b), p^{-1}(A))` is acyclic with all local coefficients. For a local
+coefficient system {lean}`K` on {lean}`E`, a class $`\alpha \in H_k(E; K)` lives over the
+fundamental class at {lean}`b` exactly when its image in $`H_k(E, p^{-1}(A); K)` is nonzero. -/
 theorem livesOverFundamentalClass_iff_twistedHomologyπ_ne_zero_of_isZero
     (K : LocalCoefficientSystem.{_, u, u} R E) {k : ℕ} (α : K.twistedHomology k) :
     K.LivesOverFundamentalClass p b α ↔
@@ -157,13 +175,14 @@ theorem livesOverFundamentalClass_iff_twistedHomologyπ_ne_zero_of_isZero
   exact ((ModuleCat.mono_iff_injective _).1 inferInstance).eq_iff'
     (map_zero (T.twistedHomologyTotalToOuter.{_, _, u} K k).hom)
 
-/-- **Living over the fundamental class and the part over a subspace, with local coefficients**:
-the form of Proposition 2.6 of Barraud–Damian–Humilière–Oancea for an acyclic pair off the fibre,
-over a base which need not be orientable. Let `p : E ⟶ B` be a map and `A ⊆ B` a subspace missing
-`b`, such that `(E ∖ p⁻¹(b), p⁻¹(A))` is acyclic with all local coefficients. For a local
-coefficient system `K` on `E`, a class `α ∈ Hₖ(E; K)` lives over the fundamental class at `b`
-exactly when it does not come from the homology of the part of `E` over `A`, with coefficients in
-the restriction of `K`. -/
+/-- *Living over the fundamental class and the part over a subspace, with local coefficients*: the
+form of Proposition 2.6 of Barraud–Damian–Humilière–Oancea for an acyclic pair off the fibre, over a
+base which need not be orientable. Let $`p : E \longrightarrow B` be a map and $`A \subseteq B` a
+subspace missing {lean}`b`, such that $`(E \setminus p^{-1}(b), p^{-1}(A))` is acyclic with all
+local coefficients. For a local coefficient system {lean}`K` on {lean}`E`, a class
+$`\alpha \in H_k(E; K)` lives over the fundamental class at {lean}`b` exactly when it does not come
+from the homology of the part of {lean}`E` over {lean}`A`, with coefficients in the restriction of
+{lean}`K`. -/
 theorem livesOverFundamentalClass_iff_notMem_range_of_isZero
     (K : LocalCoefficientSystem.{_, u, u} R E) {k : ℕ} (α : K.twistedHomology k) :
     K.LivesOverFundamentalClass p b α ↔
@@ -174,14 +193,16 @@ theorem livesOverFundamentalClass_iff_notMem_range_of_isZero
     ((TopPair.ofSubset (X := E) (p ⁻¹' A)).twistedHomology_exact_space K k).moduleCat_range_eq_ker]
   exact LinearMap.mem_ker.symm
 
-/-- **Living over the fundamental class of a base with boundary through an acyclic pair off the
-fibre, with local coefficients**: the nonvanishing criterion corresponding to Lemma 2.9 of
+/-- *Living over the fundamental class of a base with boundary through an acyclic pair off the
+fibre, with local coefficients*: the nonvanishing criterion corresponding to Lemma 2.9 of
 Barraud–Damian–Humilière–Oancea for a base with boundary which need not be orientable. Let
-`p : E ⟶ B` be a map and `A ⊆ B` a subspace missing `b`, such that `(E ∖ p⁻¹(b), p⁻¹(A))` is acyclic
-with all local coefficients, and let `U ∋ b` be a subset of the base whose complement lies in `A`,
-such as the interior of a base with boundary. For a local coefficient system `K` on `E`, a class
-`α ∈ Hₖ(E, E ∖ p⁻¹(U); K)` lives over the fundamental class at `b` relative to `U` exactly when its
-image under the quotient map `Hₖ(E, E ∖ p⁻¹(U); K) ⟶ Hₖ(E, p⁻¹(A); K)` is nonzero. -/
+$`p : E \longrightarrow B` be a map and $`A \subseteq B` a subspace missing {lean}`b`, such that
+$`(E \setminus p^{-1}(b), p^{-1}(A))` is acyclic with all local coefficients, and let $`U \ni b` be
+a subset of the base whose complement lies in {lean}`A`, such as the interior of a base with
+boundary. For a local coefficient system {lean}`K` on {lean}`E`, a class
+$`\alpha \in H_k(E, E \setminus p^{-1}(U); K)` lives over the fundamental class at {lean}`b`
+relative to {lean}`U` exactly when its image under the quotient map
+$`H_k(E, E \setminus p^{-1}(U); K) \longrightarrow H_k(E, p^{-1}(A); K)` is nonzero. -/
 theorem livesOverFundamentalClassRel_iff_twistedHomologyTotalToOuter_ne_zero_of_isZero
     (K : LocalCoefficientSystem.{_, u, u} R E) {U : Set B} (hb : b ∈ U)
     (hUA : (p ⁻¹' U)ᶜ ⊆ p ⁻¹' A) {k : ℕ} (α : K.twistedLocalHomology (p ⁻¹' U) k) :
@@ -209,12 +230,13 @@ end IsZero
 
 include hp hbA hA
 
-/-- **Living over the fundamental class through a punctured base, with local coefficients**: the
+/-- *Living over the fundamental class through a punctured base, with local coefficients*: the
 nonvanishing criterion corresponding to Lemma 2.9 of Barraud–Damian–Humilière–Oancea over a base
-which need not be orientable. Let `p : E ⟶ B` be a Serre fibration and `A ⊆ B` a subspace missing
-`b`, such that `B ∖ {b}` deforms into `A` relative to `A`. For a local coefficient system `K` on
-`E`, a class `α ∈ Hₖ(E; K)` lives over the fundamental class at `b` exactly when its image in
-`Hₖ(E, p⁻¹(A); K)` is nonzero. -/
+which need not be orientable. Let $`p : E \longrightarrow B` be a Serre fibration and
+$`A \subseteq B` a subspace missing {lean}`b`, such that $`B \setminus \{b\}` deforms into {lean}`A`
+relative to {lean}`A`. For a local coefficient system {lean}`K` on {lean}`E`, a class
+$`\alpha \in H_k(E; K)` lives over the fundamental class at {lean}`b` exactly when its image in
+$`H_k(E, p^{-1}(A); K)` is nonzero. -/
 theorem livesOverFundamentalClass_iff_twistedHomologyπ_ne_zero_of_homotopyRel
     (K : LocalCoefficientSystem.{_, u, u} R E) {k : ℕ} (α : K.twistedHomology k) :
     K.LivesOverFundamentalClass p b α ↔
@@ -222,12 +244,14 @@ theorem livesOverFundamentalClass_iff_twistedHomologyπ_ne_zero_of_homotopyRel
   livesOverFundamentalClass_iff_twistedHomologyπ_ne_zero_of_isZero hbA
     (TopCat.isZero_twistedHomology_complFiber_of_homotopyRel hp hbA hA) K α
 
-/-- **Living over the fundamental class and the part over a subspace, with local coefficients**:
-the form of Proposition 2.6 of Barraud–Damian–Humilière–Oancea for a base punctured onto a
-subspace, which need not be orientable. Let `p : E ⟶ B` be a Serre fibration and `A ⊆ B` a subspace
-missing `b`, such that `B ∖ {b}` deforms into `A` relative to `A`. For a local coefficient system
-`K` on `E`, a class `α ∈ Hₖ(E; K)` lives over the fundamental class at `b` exactly when it does not
-come from the homology of the part of `E` over `A`, with coefficients in the restriction of `K`. -/
+/-- *Living over the fundamental class and the part over a subspace, with local coefficients*: the
+form of Proposition 2.6 of Barraud–Damian–Humilière–Oancea for a base punctured onto a subspace,
+which need not be orientable. Let $`p : E \longrightarrow B` be a Serre fibration and
+$`A \subseteq B` a subspace missing {lean}`b`, such that $`B \setminus \{b\}` deforms into {lean}`A`
+relative to {lean}`A`. For a local coefficient system {lean}`K` on {lean}`E`, a class
+$`\alpha \in H_k(E; K)` lives over the fundamental class at {lean}`b` exactly when it does not come
+from the homology of the part of {lean}`E` over {lean}`A`, with coefficients in the restriction of
+{lean}`K`. -/
 theorem livesOverFundamentalClass_iff_notMem_range_of_homotopyRel
     (K : LocalCoefficientSystem.{_, u, u} R E) {k : ℕ} (α : K.twistedHomology k) :
     K.LivesOverFundamentalClass p b α ↔
@@ -251,23 +275,25 @@ variable {V : Type u} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensio
     IsZero ((TopPair.ofInclusion (X := E)
       (preimage_subset_compl_fiber (p := p) hbA)).twistedHomology.{_, _, u} K m))
 
-/-- **If the part of `E` off the fibre is acyclic modulo the part over `A`, the quotient by the
-part over `A` is the shifted homology of the fibre, with local coefficients**: the form with local
-coefficients of Lemma 2.9 of Barraud–Damian–Humilière–Oancea. Let `p : E ⟶ B` be a Serre
-fibration over a `T₁` space, `A ⊆ B` a subspace missing `b` such that `(E ∖ p⁻¹(b), p⁻¹(A))` is
-acyclic with all local coefficients, `b` in the source of an open partial homeomorphism
-`e : B → V` to a real normed space of finite dimension `r`, and `L` a local coefficient system on
-`B`. Then `Hₘ(E, p⁻¹(A); p*L) ≅ H_q(p⁻¹(b); L_b)` for `m = q + r`, where `L_b` is the fibre of `L`
-over `b`.
+/-- *If the part of {lean}`E` off the fibre is acyclic modulo the part over {lean}`A`, the quotient
+by the part over {lean}`A` is the shifted homology of the fibre, with local coefficients*: the form
+with local coefficients of Lemma 2.9 of Barraud–Damian–Humilière–Oancea. Let
+$`p : E \longrightarrow B` be a Serre fibration over a $`T_1` space, $`A \subseteq B` a subspace
+missing {lean}`b` such that $`(E \setminus p^{-1}(b), p^{-1}(A))` is acyclic with all local
+coefficients, {lean}`b` in the source of an open partial homeomorphism $`e : B \to V` to a real
+normed space of finite dimension $`r`, and {lean}`L` a local coefficient system on {lean}`B`. Then
+$`H_m(E, p^{-1}(A); p^*L) \cong H_q(p^{-1}(b); L_b)` for $`m = q + r`, where $`L_b` is the fibre of
+{lean}`L` over {lean}`b`.
 
-It is the quotient map of the triple `(E, E ∖ p⁻¹(b), p⁻¹(A))`
-(`TauCeti.TopCat.isIso_twistedHomologyTotalToOuter_complFiber`) followed by
-`TauCeti.TopCat.twistedHomologyComplFiberIso`. For `L` the orientation system of a manifold base,
-the composite `Hₘ(E; p*L) ⟶ H_q(p⁻¹(b); L_b)` with the quotient map is the twisted shriek map of
-the inclusion of `b`. The acyclicity holds over a base punctured onto `A`
-(`TauCeti.TopCat.isZero_twistedHomology_complFiber_of_homotopyRel`), and for the lower skeleton
-of a CW complex with a single top cell
-(`TauCeti.TopCat.isZero_twistedHomology_complFiber_preimageSkeletonLT`). -/
+It is the quotient map of the triple $`(E, E \setminus p^{-1}(b), p^{-1}(A))`
+({name}`TauCeti.TopCat.isIso_twistedHomologyTotalToOuter_complFiber`) followed by
+{name}`TauCeti.TopCat.twistedHomologyComplFiberIso`. For {lean}`L` the orientation system of a
+manifold base, the composite $`H_m(E; p^*L) \longrightarrow H_q(p^{-1}(b); L_b)` with the quotient
+map is the twisted shriek map of the inclusion of {lean}`b`. The acyclicity holds over a base
+punctured onto {lean}`A` ({name}`TauCeti.TopCat.isZero_twistedHomology_complFiber_of_homotopyRel`),
+and for the lower skeleton of a CW complex with a single top cell
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Fibration.TopCell.Twisted")}`TauCeti.TopCat.isZero_twistedHomology_complFiber_preimageSkeletonLT`).
+-/
 def twistedHomologyPreimageFiberIso (q m : ℕ) (h : q + finrank ℝ V = m) :
     (TopPair.ofSubset (X := E) (p ⁻¹' A)).twistedHomology.{_, _, u}
         ((LocalCoefficientSystem.pullback p.hom).obj L) m ≅
@@ -279,8 +305,9 @@ def twistedHomologyPreimageFiberIso (q m : ℕ) (h : q + finrank ℝ V = m) :
     ((LocalCoefficientSystem.pullback p.hom).obj L) m) ≪≫
     twistedHomologyComplFiberIso L e hb hε hε₀ hp q m h
 
-/-- `TauCeti.TopCat.twistedHomologyPreimageFiberIso` is the quotient map of the triple
-`(E, E ∖ p⁻¹(b), p⁻¹(A))` followed by `TauCeti.TopCat.twistedHomologyComplFiberIso`. -/
+/-- {name}`TauCeti.TopCat.twistedHomologyPreimageFiberIso` is the quotient map of the triple
+$`(E, E \setminus p^{-1}(b), p^{-1}(A))` followed by
+{name}`TauCeti.TopCat.twistedHomologyComplFiberIso`. -/
 lemma twistedHomologyPreimageFiberIso_hom (q m : ℕ) (h : q + finrank ℝ V = m) :
     (twistedHomologyPreimageFiberIso L e hb hε hε₀ hp hbA hz q m h).hom =
       (TopTriple.ofSubset (X := E)
@@ -303,12 +330,14 @@ variable {V : Type u} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensio
     IsZero ((TopPair.ofInclusion (X := E)
       (TopCat.preimage_subset_compl_fiber (p := p) hbA)).twistedHomology.{_, _, u} K m))
 
-/-- **Living over the fundamental class through the twisted shriek map**: the form with local
-coefficients of Lemma 2.9 of Barraud–Damian–Humilière–Oancea. Let `p : E ⟶ B` be a Serre fibration
-over a `T₁` space, `A ⊆ B` a subspace missing `b` such that `(E ∖ p⁻¹(b), p⁻¹(A))` is acyclic with
-all local coefficients, `b` in the source of a chart `e` of dimension `r`, and `L` a local system
-on `B`. A class `α ∈ H_{q+r}(E; p*L)` lives over the fundamental class at `b` exactly when its
-image under `H_{q+r}(E; p*L) ⟶ H_{q+r}(E, p⁻¹(A); p*L) ≅ H_q(p⁻¹(b); L_b)` is nonzero. -/
+/-- *Living over the fundamental class through the twisted shriek map*: the form with local
+coefficients of Lemma 2.9 of Barraud–Damian–Humilière–Oancea. Let $`p : E \longrightarrow B` be a
+Serre fibration over a $`T_1` space, $`A \subseteq B` a subspace missing {lean}`b` such that
+$`(E \setminus p^{-1}(b), p^{-1}(A))` is acyclic with all local coefficients, {lean}`b` in the
+source of a chart {lean}`e` of dimension $`r`, and {lean}`L` a local system on {lean}`B`. A class
+$`\alpha \in H_{q+r}(E; p^*L)` lives over the fundamental class at {lean}`b` exactly when its image
+under $`H_{q+r}(E; p^*L) \longrightarrow H_{q+r}(E, p^{-1}(A); p^*L) \cong H_q(p^{-1}(b); L_b)` is
+nonzero. -/
 theorem livesOverFundamentalClass_iff_twistedHomologyPreimageFiberIso_hom_ne_zero {q m : ℕ}
     (h : q + finrank ℝ V = m) (α : ((pullback p.hom).obj L).twistedHomology m) :
     ((pullback p.hom).obj L).LivesOverFundamentalClass p b α ↔
@@ -319,15 +348,17 @@ theorem livesOverFundamentalClass_iff_twistedHomologyPreimageFiberIso_hom_ne_zer
   exact (TopCat.twistedHomologyPreimageFiberIso L e hb hε hε₀ hp hbA hz q m
     h).toLinearEquiv.map_eq_zero_iff.symm
 
-/-- **Living over the fundamental class of a base with boundary through the twisted shriek map**:
-the form with local coefficients of Lemma 2.9 of Barraud–Damian–Humilière–Oancea for a base with
-boundary. Let `p : E ⟶ B` be a Serre fibration over a `T₁` space, `A ⊆ B` a subspace missing `b`
-such that `(E ∖ p⁻¹(b), p⁻¹(A))` is acyclic with all local coefficients, `U ∋ b` a subset of the
-base whose complement lies in `A`, `b` in the source of a chart `e` of dimension `r`, and `L` a
-local system on `B`. A class `α ∈ H_{q+r}(E, E ∖ p⁻¹(U); p*L)` lives over the fundamental class at
-`b` relative to `U` exactly when its image under
-`H_{q+r}(E, E ∖ p⁻¹(U); p*L) ⟶ H_{q+r}(E, p⁻¹(A); p*L) ≅ H_q(p⁻¹(b); L_b)` is nonzero. For `L` the
-orientation system of the base this is the twisted shriek map of the inclusion of `b`. -/
+/-- *Living over the fundamental class of a base with boundary through the twisted shriek map*: the
+form with local coefficients of Lemma 2.9 of Barraud–Damian–Humilière–Oancea for a base with
+boundary. Let $`p : E \longrightarrow B` be a Serre fibration over a $`T_1` space, $`A \subseteq B`
+a subspace missing {lean}`b` such that $`(E \setminus p^{-1}(b), p^{-1}(A))` is acyclic with all
+local coefficients, $`U \ni b` a subset of the base whose complement lies in {lean}`A`, {lean}`b` in
+the source of a chart {lean}`e` of dimension $`r`, and {lean}`L` a local system on {lean}`B`. A
+class $`\alpha \in H_{q+r}(E, E \setminus p^{-1}(U); p^*L)` lives over the fundamental class at
+{lean}`b` relative to {lean}`U` exactly when its image under
+$`H_{q+r}(E, E \setminus p^{-1}(U); p^*L) \longrightarrow H_{q+r}(E, p^{-1}(A); p^*L) \cong H_q(p^{-1}(b); L_b)`
+is nonzero. For {lean}`L` the orientation system of the base this is the twisted shriek map of the
+inclusion of {lean}`b`. -/
 theorem livesOverFundamentalClassRel_iff_twistedHomologyPreimageFiberIso_hom_ne_zero {q m : ℕ}
     (h : q + finrank ℝ V = m) {U : Set B} (hbU : b ∈ U) (hUA : (p ⁻¹' U)ᶜ ⊆ p ⁻¹' A)
     (α : ((pullback p.hom).obj L).twistedLocalHomology (p ⁻¹' U) m) :

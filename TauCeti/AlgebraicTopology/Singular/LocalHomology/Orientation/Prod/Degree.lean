@@ -9,35 +9,39 @@ public import TauCeti.AlgebraicTopology.Singular.LocalHomology.LocalIndex
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Prod.Homological
 import TauCeti.LinearAlgebra.TensorProduct.ZSMul
 import TauCeti.Topology.ContinuousOn.PuncturedNhds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local degrees and local indices of products of maps
 
-Let `f : M → M'` and `g : N → N'` be continuous maps of oriented manifolds, `M` and `M'` of
-dimension `m` and `N` and `N'` of dimension `n`, and orient `M × N` and `M' × N'` by the product
-orientations (`TauCeti.HomologicalOrientation.prod`), whose local orientation at a point is the
-local cross product of the local orientations of the factors. This file shows that the degree
-theory of `f × g` is the product of those of `f` and `g`:
+Let $`f : M \to M'` and $`g : N \to N'` be continuous maps of oriented manifolds, $`M` and $`M'` of
+dimension $`m` and $`N` and $`N'` of dimension $`n`, and orient $`M \times N` and $`M' \times N'` by
+the product orientations ({name}`TauCeti.HomologicalOrientation.prod`), whose local orientation at a
+point is the local cross product of the local orientations of the factors. This file shows that the
+degree theory of $`f \times g` is the product of those of $`f` and $`g`:
 
-* the local degree of `f × g` at `(y₁, y₂)` is the local degree of `f` at `y₁` times that of `g` at
-  `y₂` (`TauCeti.HomologicalOrientation.localDegree_prodMap`);
+* the local degree of $`f \times g` at $`(y_1, y_2)` is the local degree of $`f` at $`y_1` times
+  that of $`g` at $`y_2` ({forward}`TauCeti.HomologicalOrientation.localDegree_prodMap`);
 * the degree of a product of proper maps onto preconnected manifolds is the product of the
-  degrees (`TauCeti.HomologicalOrientation.degree_prodMap`);
-* the local index of `f × g` at `(x₁, x₂)` is the local index of `f` at `x₁` times that of `g` at
-  `x₂` (`TauCeti.HomologicalOrientation.localIndex_prodMap`).
+  degrees ({forward}`TauCeti.HomologicalOrientation.degree_prodMap`);
+* the local index of $`f \times g` at $`(x_1, x_2)` is the local index of $`f` at $`x_1` times that
+  of $`g` at $`x_2` ({forward}`TauCeti.HomologicalOrientation.localIndex_prodMap`).
 
-The fibre of `f × g` over `(y₁, y₂)` is the product `A × B` of the fibres. When both are compact,
-the fundamental class of `M × N` along `A × B` is the local cross product of the fundamental
-classes along `A` and along `B` (`TauCeti.HomologicalOrientation.fundamentalClassOn_prod`), and
-the local cross product is natural (`TauCeti.localHomologyCross_comp_localHomologyMap`), so `f × g`
-carries it to the cross product of the images under `f` and `g`. These are the local degrees times
-the local orientations, and their cross product is the product of the local degrees times the
-product local orientation at `(y₁, y₂)`. When a fibre is empty, `(y₁, y₂)` is not a value of
-`f × g`; when both are nonempty and one is not compact, neither is `A × B`; in both cases both
-sides vanish. The local index at an isolated point of a fibre is the local degree of the
-restriction to an isolating open neighbourhood, and the pullback of a product orientation along a
-product of open embeddings is the product of the pullbacks
-(`TauCeti.HomologicalOrientation.comap_prodMap_prod`), so the product rule for local indices
+The fibre of $`f \times g` over $`(y_1, y_2)` is the product $`A \times B` of the fibres. When both
+are compact, the fundamental class of $`M \times N` along $`A \times B` is the local cross product
+of the fundamental classes along $`A` and along $`B`
+({name}`TauCeti.HomologicalOrientation.fundamentalClassOn_prod`), and the local cross product is
+natural ({name}`TauCeti.localHomologyCross_comp_localHomologyMap`), so $`f \times g` carries it to
+the cross product of the images under $`f` and $`g`. These are the local degrees times the local
+orientations, and their cross product is the product of the local degrees times the product local
+orientation at $`(y_1, y_2)`. When a fibre is empty, $`(y_1, y_2)` is not a value of $`f \times g`;
+when both are nonempty and one is not compact, neither is $`A \times B`; in both cases both sides
+vanish. The local index at an isolated point of a fibre is the local degree of the restriction to an
+isolating open neighbourhood, and the pullback of a product orientation along a product of open
+embeddings is the product of the pullbacks
+({name}`TauCeti.HomologicalOrientation.comap_prodMap_prod`), so the product rule for local indices
 follows from the one for local degrees.
 
 A map assembled from maps on independent factors, such as a finite-dimensional model of a system
@@ -46,14 +50,16 @@ local degrees of the blocks.
 
 ## Main results
 
-* `TauCeti.HomologicalOrientation.localDegree_prodMap`: local degrees multiply under products.
-* `TauCeti.HomologicalOrientation.degree_prodMap`: degrees of proper maps multiply under
+* {forward}`TauCeti.HomologicalOrientation.localDegree_prodMap`: local degrees multiply under
   products.
-* `TauCeti.HomologicalOrientation.localIndex_prodMap`: local indices multiply under products.
+* {forward}`TauCeti.HomologicalOrientation.degree_prodMap`: degrees of proper maps multiply under
+  products.
+* {forward}`TauCeti.HomologicalOrientation.localIndex_prodMap`: local indices multiply under
+  products.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3 (local orientations and fundamental classes) and Section 3.B (the cross product).
 -/
 
@@ -80,10 +86,10 @@ variable {M N M' N' E F E' F' : Type} [TopologicalSpace M] [T2Space M] [Topologi
   (hF' : finrank ℝ F' = n)
 
 include hE' hF' in
-/-- **The local degree of a product of maps** is the product of the local degrees: for maps
-`f : M → M'` and `g : N → N'` of oriented manifolds of the same dimensions, the local degree of
-`f × g` at `(y₁, y₂)`, for the product orientations, is the local degree of `f` at `y₁` times
-that of `g` at `y₂`. -/
+/-- *The local degree of a product of maps* is the product of the local degrees: for maps
+$`f : M \to M'` and $`g : N \to N'` of oriented manifolds of the same dimensions, the local degree
+of $`f \times g` at $`(y_1, y_2)`, for the product orientations, is the local degree of {lean}`f` at
+$`y_1` times that of {lean}`g` at $`y_2`. -/
 theorem localDegree_prodMap (f : C(M, M')) (g : C(N, N')) (y : M' × N') :
     (o₁.prod hE o₂).localDegree (o₁'.prod hE' o₂') (by rw [finrank_prod, hE, hF]) (f.prodMap g) y =
       o₁.localDegree o₁' hE f y.1 * o₂.localDegree o₂' hF g y.2 := by
@@ -136,7 +142,7 @@ theorem localDegree_prodMap (f : C(M, M')) (g : C(N, N')) (y : M' × N') :
     map_zsmul, mul_zsmul]
 
 include hE' hF' in
-/-- **The degree of a product of proper maps** onto preconnected manifolds is the product of the
+/-- *The degree of a product of proper maps* onto preconnected manifolds is the product of the
 degrees, for the product orientations. -/
 theorem degree_prodMap [PreconnectedSpace M'] [PreconnectedSpace N'] {f : C(M, M')}
     {g : C(N, N')} (hf : IsProperMap f) (hg : IsProperMap g) :
@@ -151,10 +157,10 @@ theorem degree_prodMap [PreconnectedSpace M'] [PreconnectedSpace N'] {f : C(M, M
     localDegree_eq_degree _ _ _ hF' hg]
 
 include hF hE' hF' in
-/-- **The local index of a product of maps** is the product of the local indices: for maps
-`f : M → M'` and `g : N → N'` of oriented manifolds of the same dimensions, the local index of
-`f × g` at `(x₁, x₂)`, for the product orientations, is the local index of `f` at `x₁` times
-that of `g` at `x₂`. -/
+/-- *The local index of a product of maps* is the product of the local indices: for maps
+$`f : M \to M'` and $`g : N \to N'` of oriented manifolds of the same dimensions, the local index of
+$`f \times g` at $`(x_1, x_2)`, for the product orientations, is the local index of {lean}`f` at
+$`x_1` times that of {lean}`g` at $`x_2`. -/
 theorem localIndex_prodMap (f : C(M, M')) (g : C(N, N')) (x : M × N) :
     (o₁.prod hE o₂).localIndex (o₁'.prod hE' o₂') (f.prodMap g) x =
       o₁.localIndex o₁' f x.1 * o₂.localIndex o₂' g x.2 := by

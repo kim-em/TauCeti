@@ -9,47 +9,52 @@ public import TauCeti.AlgebraicTopology.Singular.LefschetzNumber.Basic
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Homology
 import TauCeti.Algebra.Homology.ModuleCat.HopfTrace
 import TauCeti.LinearAlgebra.Trace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lefschetz number of a map of a finite complex as a chain-level trace
 
-Let `K` be a simplicial complex with finitely many faces and linearly ordered vertices, `k` a field
-and `φ : |K| → |K|` a continuous map. Choose a subdivision of `K` in the following form: a complex
-`L`, a homeomorphism `h : |L| ≃ₜ |K|` with a simplicial approximation `l : L → K`, and a chain map
-`S : C(K) → C(L)` of ordered chains with `l_# ∘ S = 1`. For the `r`-fold barycentric subdivision,
-`h` is the canonical homeomorphism `|sd^r K| ≃ₜ |K|`, `l` the composite of the last-vertex maps and
-`S` the composite of the subdivision operators. If `a : L → K` is a simplicial approximation of
-`φ ∘ h`, then the finite chain endomorphism `T = a_# ∘ S` of `C(K)` computes the Lefschetz number
-of `φ`:
+Let $`K` be a simplicial complex with finitely many faces and linearly ordered vertices, $`k` a
+field and $`\varphi : |K| \to |K|` a continuous map. Choose a subdivision of $`K` in the following
+form: a complex $`L`, a homeomorphism $`h : |L| \simeq_{t} |K|` with a simplicial approximation
+$`l : L \to K`, and a chain map $`S : C(K) \to C(L)` of ordered chains with $`l_\# \circ S = 1`. For
+the $`r`-fold barycentric subdivision, $`h` is the canonical homeomorphism
+$`|sd^r K| \simeq_{t} |K|`, $`l` the composite of the last-vertex maps and $`S` the composite of the
+subdivision operators. If $`a : L \to K` is a simplicial approximation of $`\varphi \circ h`, then
+the finite chain endomorphism $`T = a_\# \circ S` of $`C(K)` computes the Lefschetz number of
+$`\varphi`:
 
-`∑ₙ (-1) ^ n tr (Tₙ : Cₙ(K; k) → Cₙ(K; k)) = L(φ)`
+$`\sum_n (-1)^n \operatorname{tr}(T_n : C_n(K; k) \to C_n(K; k)) = L(\varphi)`
 
-(`PreAbstractSimplicialComplex.SimplicialMap.IsSimplicialApproximation.`
-`finsum_neg_one_pow_trace_eq_lefschetzNumber`).
-For the ordered iterated subdivision `sd^r K`
-(`AbstractSimplicialComplex.orderedIteratedBarycentricSubdivision`), with `S` the iterated
-subdivision chain map `Sd^r` (`TauCeti.iteratedSubdivisionHomotopyEquiv`), this reads
-`∑ₙ (-1) ^ n tr ((a_# ∘ Sd^r)ₙ) = L(φ)` for every simplicial approximation `a : sd^r K → K` of
-`φ ∘ b_r`
-(`PreAbstractSimplicialComplex.SimplicialMap.IsSimplicialApproximation.`
-`finsum_neg_one_pow_trace_iteratedSubdivision_eq_lefschetzNumber`); such an `a` exists for all
-large `r` (`AbstractSimplicialComplex.eventually_exists_isSimplicialApproximation_orderedIterated`).
-Indeed `T` induces `φ_*` on homology
-(`PreAbstractSimplicialComplex.SimplicialMap.IsSimplicialApproximation.`
-`orderedSimplicialHomologyIsoSingularHomology_hom_naturality_comp`), so the traces of `T` on
-homology are those of `φ_*`, and the Hopf trace formula
-(`ChainComplex.sum_range_trace_f_eq_sum_range_trace_homologyMap`) equates the alternating sums of
-the traces of `T` on chains and on homology.
+({name}`PreAbstractSimplicialComplex.SimplicialMap.IsSimplicialApproximation`.
+{forward (full := PreAbstractSimplicialComplex.SimplicialMap.IsSimplicialApproximation.finsum_neg_one_pow_trace_eq_lefschetzNumber)}`finsum_neg_one_pow_trace_eq_lefschetzNumber`).
+For the ordered iterated subdivision $`sd^r K`
+({name}`AbstractSimplicialComplex.orderedIteratedBarycentricSubdivision`), with $`S` the iterated
+subdivision chain map $`Sd^r` ({name}`TauCeti.iteratedSubdivisionHomotopyEquiv`), this reads
+$`\sum_n (-1)^n \operatorname{tr}((a_\# \circ Sd^r)_n) = L(\varphi)` for every simplicial
+approximation $`a : sd^r K \to K` of $`\varphi \circ b_r`
+({name}`PreAbstractSimplicialComplex.SimplicialMap.IsSimplicialApproximation`.
+{forward (full := PreAbstractSimplicialComplex.SimplicialMap.IsSimplicialApproximation.finsum_neg_one_pow_trace_iteratedSubdivision_eq_lefschetzNumber)}`finsum_neg_one_pow_trace_iteratedSubdivision_eq_lefschetzNumber`);
+such an $`a` exists for all large $`r`
+({name}`AbstractSimplicialComplex.eventually_exists_isSimplicialApproximation_orderedIterated`).
+Indeed $`T` induces $`\varphi_*` on homology
+({name}`PreAbstractSimplicialComplex.SimplicialMap.IsSimplicialApproximation`.
+{name (full := PreAbstractSimplicialComplex.SimplicialMap.IsSimplicialApproximation.orderedSimplicialHomologyIsoSingularHomology_hom_naturality_comp)}`orderedSimplicialHomologyIsoSingularHomology_hom_naturality_comp`),
+so the traces of $`T` on homology are those of $`\varphi_*`, and the Hopf trace formula
+({name}`ChainComplex.sum_range_trace_f_eq_sum_range_trace_homologyMap`) equates the alternating sums
+of the traces of $`T` on chains and on homology.
 
 This is the homological half of the proof of the Lefschetz fixed point theorem; the geometric half
-compares the diagonal entries of `T`, which record how the simplices of `K` are carried into
-themselves, with the fixed points of `φ`.
+compares the diagonal entries of $`T`, which record how the simplices of $`K` are carried into
+themselves, with the fixed points of $`\varphi`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press 2002, Section 2.C, proof of
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press 2002, Section 2.C, proof of
   Theorem 2C.3, pp. 179–180.
-* J. R. Munkres, *Elements of Algebraic Topology*, Addison–Wesley 1984, §22.
+* J. R. Munkres, _Elements of Algebraic Topology_, Addison–Wesley 1984, §22.
 -/
 
 public section
@@ -72,11 +77,11 @@ section CommRing
 variable (R : Type u) [CommRing R]
   {S : orderedSimplicialChainComplex K R ⟶ orderedSimplicialChainComplex L R}
 
-/-- Let `l : L → K` be a simplicial approximation of a homeomorphism `h : |L| ≃ₜ |K|`,
-`S : C(K) → C(L)` a chain map with `l_# ∘ S = 1`, and `a : L → K` a simplicial approximation of
-`φ ∘ h` for a continuous map `φ : |K| → |K|`. In every degree, the trace of the map induced on
-ordered simplicial homology by the chain endomorphism `a_# ∘ S` is the trace of `φ_*` on singular
-homology. -/
+/-- Let $`l : L \to K` be a simplicial approximation of a homeomorphism $`h : |L| \simeq_{t} |K|`,
+$`S : C(K) \to C(L)` a chain map with $`l_\# \circ S = 1`, and $`a : L \to K` a simplicial
+approximation of $`\varphi \circ h` for a continuous map $`\varphi : |K| \to |K|`. In every degree,
+the trace of the map induced on ordered simplicial homology by the chain endomorphism
+$`a_\# \circ S` is the trace of $`\varphi_*` on singular homology. -/
 theorem trace_homologyMap_eq_trace_singularHomologyMap
     (hl : l.IsSimplicialApproximation h) (hS : S ≫ orderedSimplicialChainComplexMap R l = 𝟙 _)
     {a : SimplicialMap L.toPreAbstractSimplicialComplex K.toPreAbstractSimplicialComplex}
@@ -101,12 +106,13 @@ end CommRing
 variable (k : Type u) [Field k]
   {S : orderedSimplicialChainComplex K k ⟶ orderedSimplicialChainComplex L k}
 
-/-- **The Lefschetz number as the trace of a subdivided simplicial approximation.** Let `K` have
-finitely many faces, let `l : L → K` be a simplicial approximation of a homeomorphism
-`h : |L| ≃ₜ |K|` and `S : C(K) → C(L)` a chain map with `l_# ∘ S = 1`, and let `a : L → K` be a
-simplicial approximation of `φ ∘ h` for a continuous map `φ : |K| → |K|`. Then the alternating sum
-of the traces of the chain endomorphism `a_# ∘ S` of the ordered chains of `K` over a field `k` is
-the Lefschetz number of `φ`. -/
+/-- *The Lefschetz number as the trace of a subdivided simplicial approximation.* Let {lean}`K` have
+finitely many faces, let $`l : L \to K` be a simplicial approximation of a homeomorphism
+$`h : |L| \simeq_{t} |K|` and $`S : C(K) \to C(L)` a chain map with $`l_\# \circ S = 1`, and let
+$`a : L \to K` be a simplicial approximation of $`\varphi \circ h` for a continuous map
+$`\varphi : |K| \to |K|`. Then the alternating sum of the traces of the chain endomorphism
+$`a_\# \circ S` of the ordered chains of {lean}`K` over a field {lean}`k` is the Lefschetz number of
+{lean}`φ`. -/
 theorem finsum_neg_one_pow_trace_eq_lefschetzNumber [Finite (TauCeti.SetLike.Face K)]
     (hl : l.IsSimplicialApproximation h) (hS : S ≫ orderedSimplicialChainComplexMap k l = 𝟙 _)
     {a : SimplicialMap L.toPreAbstractSimplicialComplex K.toPreAbstractSimplicialComplex}
@@ -146,12 +152,12 @@ theorem finsum_neg_one_pow_trace_eq_lefschetzNumber [Finite (TauCeti.SetLike.Fac
       ((hN (N + 1) N.le_succ).eq_of_src _ _)]
   simp only [htrace]
 
-/-- **The Lefschetz number as the trace of a simplicial approximation after iterated
-subdivision.** Let `K` have finitely many faces, `φ : |K| → |K|` be a continuous map and
-`a : sd^r K → K` a simplicial approximation of `φ ∘ b_r`, where `sd^r K` is the ordered iterated
-barycentric subdivision and `b_r : |sd^r K| ≃ₜ |K|` the canonical homeomorphism. Then the
-alternating sum of the traces of the chain endomorphism `a_# ∘ Sd^r` of the ordered chains of `K`
-over a field `k` is the Lefschetz number of `φ`. -/
+/-- *The Lefschetz number as the trace of a simplicial approximation after iterated subdivision.*
+Let {lean}`K` have finitely many faces, $`\varphi : |K| \to |K|` be a continuous map and
+$`a : sd^r K \to K` a simplicial approximation of $`\varphi \circ b_r`, where $`sd^r K` is the
+ordered iterated barycentric subdivision and $`b_r : |sd^r K| \simeq_{t} |K|` the canonical
+homeomorphism. Then the alternating sum of the traces of the chain endomorphism $`a_\# \circ Sd^r`
+of the ordered chains of {lean}`K` over a field {lean}`k` is the Lefschetz number of {lean}`φ`. -/
 theorem finsum_neg_one_pow_trace_iteratedSubdivision_eq_lefschetzNumber
     [Finite (TauCeti.SetLike.Face K)] {r : ℕ}
     {a : SimplicialMap (K.orderedIteratedBarycentricSubdivision r).2.toPreAbstractSimplicialComplex

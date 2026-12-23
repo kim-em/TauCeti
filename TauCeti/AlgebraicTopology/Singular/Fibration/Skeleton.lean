@@ -9,52 +9,60 @@ public import TauCeti.AlgebraicTopology.Homotopy.Relative.SerreFibration
 public import TauCeti.AlgebraicTopology.Homotopy.Relative.Skeleton
 public import TauCeti.AlgebraicTopology.Singular.Homotopy.RelHomotopyGroup
 public import TauCeti.Topology.CWComplex.Classical.Subcomplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homology of the skeletal filtration of a Serre fibration
 
-Let `p : E → B` be a Serre fibration. A Serre fibration pulls `n`-connected pairs back to
-`n`-connected pairs
-(`TauCeti.TopCat.subsingleton_relHomotopyGroup_preimage_of_mem_serreFibrations`), and relative
+Let $`p : E \to B` be a Serre fibration. A Serre fibration pulls $`n`-connected pairs back to
+$`n`-connected pairs
+({name}`TauCeti.TopCat.subsingleton_relHomotopyGroup_preimage_of_mem_serreFibrations`), and relative
 singular homology vanishes below the connectivity of a pair
-(`TauCeti.isZero_singularHomology_ofSubset_of_relHomotopyGroup`). Together:
+({name}`TauCeti.isZero_singularHomology_ofSubset_of_relHomotopyGroup`). Together:
 
-* if `(B, A)` is `(n - 1)`-connected, then `Hₘ(E, p⁻¹(A); M) = 0` for every `m < n` and every
-  module `M` (`TauCeti.TopCat.isZero_singularHomology_preimage_of_relHomotopyGroup`).
+* if $`(B, A)` is $`(n - 1)`-connected, then $`H_m(E, p^{-1}(A); M) = 0` for every $`m < n` and
+  every module $`M`
+  ({forward}`TauCeti.TopCat.isZero_singularHomology_preimage_of_relHomotopyGroup`).
 
-Over a relative CW complex `C ⊆ B` with skeleta `Xⁱ = skeletonLT C (i + 1)`, the pair
-`(skeletonLT C k, Xⁱ)` is `i`-connected for every `k ≥ i + 1` (Hatcher, Corollary 4.12), and the
-restriction of `p` over `skeletonLT C k` is again a Serre fibration. Hence the preimages
-`Eᵢ = p⁻¹(Xⁱ)` satisfy
+Over a relative CW complex $`C \subseteq B` with skeleta
+$`X^i = \operatorname{skeletonLT}(C, i + 1)`, the pair $`(\operatorname{skeletonLT}(C, k), X^i)` is
+$`i`-connected for every $`k \ge i + 1` (Hatcher, Corollary 4.12), and the restriction of $`p` over
+$`\operatorname{skeletonLT}(C, k)` is again a Serre fibration. Hence the preimages
+$`E_i = p^{-1}(X^i)` satisfy
 
-* `Hₘ(p⁻¹(skeletonLT C k), Eᵢ; R) = 0` for every `m ≤ i` and every `k ≥ i + 1`
-  (`TauCeti.TopCat.isZero_singularHomology_preimage_skeletonLT`). The case `k = i + 2` is
-  `Hₘ(Eᵢ₊₁, Eᵢ; R) = 0`, and the case `k = ⊤` is `Hₘ(p⁻¹(C), Eᵢ; R) = 0`.
+* $`H_m(p^{-1}(\operatorname{skeletonLT}(C, k)), E_i; R) = 0` for every $`m \le i` and every
+  $`k \ge i + 1` ({forward}`TauCeti.TopCat.isZero_singularHomology_preimage_skeletonLT`). The case
+  $`k = i + 2` is $`H_m(E_{i+1}, E_i; R) = 0`, and the case $`k = \top` is
+  $`H_m(p^{-1}(C), E_i; R) = 0`.
 
-The filtration starts at `E₋₁ = p⁻¹(skeletonLT C 0) = p⁻¹(D)`. This is the vanishing that places
-the first page `Hₚ₊q(Eₚ, Eₚ₋₁)` of the spectral sequence of the relative skeletal filtration
-`E₋₁ ⊆ E₀ ⊆ E₁ ⊆ ⋯` in nonnegative fibre degrees `q ≥ 0`, so that the spectral sequence is a
-first-quadrant one. For an absolute CW complex (`D = ∅`, so `E₋₁` is empty) it is the Serre
-spectral sequence of `p` over `C`; for general `D` the initial stage `p⁻¹(D)` can have arbitrary
-topology. No finiteness, dimension, or connectivity assumption is made on `C`, on `E`, or on the
-fibres of `p`.
+The filtration starts at $`E_{-1} = p^{-1}(\operatorname{skeletonLT}(C, 0)) = p^{-1}(D)`. This is
+the vanishing that places the first page $`H_{p+}q(E_p, E_{p-1})` of the spectral sequence of the
+relative skeletal filtration $`E_{-1} \subseteq E_0 \subseteq E_1 \subseteq \cdots` in nonnegative
+fibre degrees $`q \ge 0`, so that the spectral sequence is a first-quadrant one. For an absolute CW
+complex ($`D = \emptyset`, so $`E_{-1}` is empty) it is the Serre spectral sequence of $`p` over
+$`C`; for general $`D` the initial stage $`p^{-1}(D)` can have arbitrary topology. No finiteness,
+dimension, or connectivity assumption is made on $`C`, on $`E`, or on the fibres of $`p`.
 
 ## Main results
 
-* `TauCeti.TopCat.isZero_singularHomology_preimage_of_relHomotopyGroup`: the homology of a
+* {forward}`TauCeti.TopCat.isZero_singularHomology_preimage_of_relHomotopyGroup`: the homology of a
   preimage pair vanishes below the connectivity of the pair in the base.
-* `TauCeti.TopCat.isZero_singularHomology_preimage_of_homotopyRel`: if `S ⊆ B` deforms into
-  `A ⊆ S` relative to `A`, then `(p⁻¹(S), p⁻¹(A))` has vanishing relative homology.
-* `TauCeti.TopCat.isZero_singularHomology_preimage_skeletonLT`: the homology of a pair of stages
-  of the skeletal filtration of a Serre fibration vanishes in degrees at most the lower stage.
+* {forward}`TauCeti.TopCat.isZero_singularHomology_preimage_of_homotopyRel`: if $`S \subseteq B`
+  deforms into $`A \subseteq S` relative to $`A`, then $`(p^{-1}(S), p^{-1}(A))` has vanishing
+  relative homology.
+* {forward}`TauCeti.TopCat.isZero_singularHomology_preimage_skeletonLT`: the homology of a pair of
+  stages of the skeletal filtration of a Serre fibration vanishes in degrees at most the lower
+  stage.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   Chapter II.
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 4.1, Corollary 4.12, and Section 4.2, Theorem 4.41.
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Section 5.1.
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Section 5.1.
 -/
 
 public section
@@ -71,10 +79,11 @@ namespace TopCat
 
 variable {E B : _root_.TopCat.{u}} {p : E ⟶ B}
 
-/-- **Homology of a preimage pair vanishes below the connectivity of the base pair.** Let
-`p : E ⟶ B` be a Serre fibration and `A ⊆ B`. If every point of `B` is joined by a path to a
-point of `A`, and the relative homotopy set `π_{k+1}(B, A, a)` is trivial for every `k + 1 < n`
-and every `a ∈ A`, then `Hₘ(E, p⁻¹(A); M) = 0` for every `m < n` and every module `M`. -/
+/-- *Homology of a preimage pair vanishes below the connectivity of the base pair.* Let
+$`p : E \longrightarrow B` be a Serre fibration and $`A \subseteq B`. If every point of {lean}`B` is
+joined by a path to a point of {lean}`A`, and the relative homotopy set $`\pi_{k+1}(B, A, a)` is
+trivial for every $`k + 1 < n` and every $`a \in A`, then $`H_m(E, p^{-1}(A); M) = 0` for every
+$`m < n` and every module {lean}`M`. -/
 theorem isZero_singularHomology_preimage_of_relHomotopyGroup (hp : serreFibrations p)
     {A : Set B} {n : ℕ} (h₀ : ∀ b : B, ∃ a ∈ A, Joined b a)
     (h : ∀ k : ℕ, k + 1 < n → ∀ a : A,
@@ -86,9 +95,10 @@ theorem isZero_singularHomology_preimage_of_relHomotopyGroup (hp : serreFibratio
     (fun k hk e ↦ subsingleton_relHomotopyGroup_preimage_of_mem_serreFibrations hp e
       (h k hk ⟨p e, e.property⟩)) M hm
 
-/-- **A Serre fibration over a deformation has acyclic preimage pair.** Let `p : E ⟶ B` be a Serre
-fibration and `A ⊆ S ⊆ B`. If the identity of `S` is homotopic, relative to `A`, to a map with
-values in `A`, then `Hₘ(p⁻¹(S), p⁻¹(A); M) = 0` in every degree `m` and for every module `M`. -/
+/-- *A Serre fibration over a deformation has acyclic preimage pair.* Let $`p : E \longrightarrow B`
+be a Serre fibration and $`A \subseteq S \subseteq B`. If the identity of {lean}`S` is homotopic,
+relative to {lean}`A`, to a map with values in {lean}`A`, then $`H_m(p^{-1}(S), p^{-1}(A); M) = 0`
+in every degree {lean}`m` and for every module {lean}`M`. -/
 theorem isZero_singularHomology_preimage_of_homotopyRel (hp : serreFibrations p) {A S : Set B}
     (hAS : A ⊆ S) {g : C(S, S)} (H : (ContinuousMap.id S).HomotopyRel g (Subtype.val ⁻¹' A))
     (hg : ∀ x, (g x : B) ∈ A) {R : Type*} [Ring R] (M : ModuleCat.{u} R) (m : ℕ) :
@@ -104,10 +114,11 @@ theorem isZero_singularHomology_preimage_of_homotopyRel (hp : serreFibrations p)
 
 variable [T2Space B] {C D : Set B} [RelCWComplex C D]
 
-/-- **The skeletal filtration of a Serre fibration has vanishing low-degree homology.** Let
-`p : E ⟶ B` be a Serre fibration and `C ⊆ B` a relative CW complex with skeleta
-`Xⁱ = skeletonLT C (i + 1)`. Then `Hₘ(p⁻¹(skeletonLT C k), p⁻¹(Xⁱ); R) = 0` for every `m ≤ i` and
-every `k ≥ i + 1`; for `k = ⊤` the upper stage is `p⁻¹(C)`. -/
+/-- *The skeletal filtration of a Serre fibration has vanishing low-degree homology.* Let
+$`p : E \longrightarrow B` be a Serre fibration and $`C \subseteq B` a relative CW complex with
+skeleta $`X^i = \operatorname{skeletonLT}(C, i + 1)`. Then
+$`H_m(p^{-1}(\operatorname{skeletonLT}(C, k)), p^{-1}(X^i); R) = 0` for every $`m \le i` and every
+$`k \ge i + 1`; for $`k = \top` the upper stage is $`p^{-1}(C)`. -/
 theorem isZero_singularHomology_preimage_skeletonLT (hp : serreFibrations p) (R : Type u)
     [Ring R] {i m : ℕ} {k : ℕ∞} (hk : (i + 1 : ℕ∞) ≤ k) (hm : m ≤ i) :
     IsZero ((TopPair.ofInclusion (X := E) (preimage_mono (f := p) (skeletonLT_mono (C := C)

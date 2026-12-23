@@ -6,51 +6,55 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The small-chain theorem on affinely stable subcomplexes
 
-Let `S` be an affinely stable subcomplex of the singular simplicial set of a space `X`
-(`SSet.Subcomplex.IsAffineStable`), such as the smooth singular simplices of a manifold
-(`TauCeti.smoothSingularSubcomplex`), and let `U` be an open cover of `X`. The simplices of `S`
-whose image lies in a single member of `U` form the subcomplex `S ⊓ X.smallSingularSubcomplex U`.
-This file proves that the inclusion of its chains into the chains of `S` is a chain homotopy
-equivalence (`TauCeti.subcomplexSmallChainHomotopyEquiv`), and hence a quasi-isomorphism.
+Let $`S` be an affinely stable subcomplex of the singular simplicial set of a space $`X`
+({name}`SSet.Subcomplex.IsAffineStable`), such as the smooth singular simplices of a manifold
+(`TauCeti.smoothSingularSubcomplex`), and let $`U` be an open cover of $`X`. The simplices of $`S`
+whose image lies in a single member of $`U` form the subcomplex `S ⊓ X.smallSingularSubcomplex U`.
+This file proves that the inclusion of its chains into the chains of $`S` is a chain homotopy
+equivalence ({forward}`TauCeti.subcomplexSmallChainHomotopyEquiv`), and hence a quasi-isomorphism.
 
 Barycentric subdivision and its prism operator restrict to the chains of every affinely stable
-subcomplex (`TauCeti.subcomplexSubdivisionHomotopy`). On the chains of `S` they preserve the chains
-of every affinely stable subcomplex of `S`
-(`TauCeti.comp_subcomplexSubdivisionX_mem_chainRange`), in particular those of
-`S ⊓ X.smallSingularSubcomplex U`, and a sufficiently fine
-iterated subdivision of each simplex of `S` is a chain of `S ⊓ X.smallSingularSubcomplex U`
-(`TauCeti.exists_ιChainComplex_comp_subcomplexSubdivisionChainMap_pow_mem_chainRange`), by the
-Lebesgue number argument of the singular case. So the general construction
-`TauCeti.chainComplexMapHomotopyEquivOfSubdivision` applies. For smooth singular chains this is
-the small-chain theorem needed for the Mayer–Vietoris sequence of smooth singular chains and for
+subcomplex ({name}`TauCeti.subcomplexSubdivisionHomotopy`). On the chains of $`S` they preserve the
+chains of every affinely stable subcomplex of $`S`
+({forward}`TauCeti.comp_subcomplexSubdivisionX_mem_chainRange`), in particular those of
+`S ⊓ X.smallSingularSubcomplex U`, and a sufficiently fine iterated subdivision of each simplex of
+$`S` is a chain of `S ⊓ X.smallSingularSubcomplex U`
+({forward}`TauCeti.exists_ιChainComplex_comp_subcomplexSubdivisionChainMap_pow_mem_chainRange`), by
+the Lebesgue number argument of the singular case. So the general construction
+{name}`TauCeti.chainComplexMapHomotopyEquivOfSubdivision` applies. For smooth singular chains this
+is the small-chain theorem needed for the Mayer–Vietoris sequence of smooth singular chains and for
 comparing smooth with continuous singular homology.
 
 ## Main results
 
-* `TauCeti.AffineChain.subcomplexChain_mem_chainRange`: pushing forward an affine chain supported
-  on small simplices gives a chain of `S ⊓ X.smallSingularSubcomplex U`.
-* `TauCeti.exists_ιChainComplex_comp_subcomplexSubdivisionChainMap_pow_mem_chainRange`: a
-  sufficiently fine iterated subdivision of each simplex of `S` is subordinate to the open
+* {forward}`TauCeti.AffineChain.subcomplexChain_mem_chainRange`: pushing forward an affine chain
+  supported on small simplices gives a chain of `S ⊓ X.smallSingularSubcomplex U`.
+* {forward}`TauCeti.exists_ιChainComplex_comp_subcomplexSubdivisionChainMap_pow_mem_chainRange`: a
+  sufficiently fine iterated subdivision of each simplex of $`S` is subordinate to the open
   cover.
-* `TauCeti.subcomplexSmallChainHomotopyEquiv`: the inclusion of the chains of `S` subordinate to
-  an open cover into the chains of `S` is a chain homotopy equivalence. Its homotopy inverse is a
-  strict retraction (`TauCeti.chainComplexMap_comp_subcomplexSmallChainHomotopyEquiv_inv`).
-* `TauCeti.subcomplexSmallHomologyIso`: the induced isomorphism on homology, natural under maps
-  compatible with the inclusions (`TauCeti.subcomplexSmallHomologyIso_naturality`).
-* `TauCeti.quasiIso_chainComplexMap_homOfLE_inf_smallSingularSubcomplex`: that inclusion is a
-  quasi-isomorphism.
-* `TauCeti.quasiIso_chainComplexMap_ι_iff_homOfLE_inf_smallSingularSubcomplex`: the chains of `S`
-  include into all singular chains by a quasi-isomorphism exactly when this holds for the chains
-  subordinate to the cover.
+* {forward}`TauCeti.subcomplexSmallChainHomotopyEquiv`: the inclusion of the chains of $`S`
+  subordinate to an open cover into the chains of $`S` is a chain homotopy equivalence. Its homotopy
+  inverse is a strict retraction
+  ({forward}`TauCeti.chainComplexMap_comp_subcomplexSmallChainHomotopyEquiv_inv`).
+* {forward}`TauCeti.subcomplexSmallHomologyIso`: the induced isomorphism on homology, natural under
+  maps compatible with the inclusions ({forward}`TauCeti.subcomplexSmallHomologyIso_naturality`).
+* {forward}`TauCeti.quasiIso_chainComplexMap_homOfLE_inf_smallSingularSubcomplex`: that inclusion is
+  a quasi-isomorphism.
+* {forward}`TauCeti.quasiIso_chainComplexMap_ι_iff_homOfLE_inf_smallSingularSubcomplex`: the chains
+  of $`S` include into all singular chains by a quasi-isomorphism exactly when this holds for the
+  chains subordinate to the cover.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.1, Proposition 2.21.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 18, proof of Theorem 18.7.
+* A. Hatcher, _Algebraic Topology_, Section 2.1, Proposition 2.21.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 18, proof of Theorem 18.7.
 -/
 
 public section
@@ -69,9 +73,9 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCoproducts.{w} C] (R 
 
 namespace AffineChain
 
-/-- Pushing forward an affine chain along a simplex of an affinely stable subcomplex `S` gives a
-chain of the simplices of `S` subordinate to `U`, provided each affine simplex of the chain is
-carried into a member of `U`. -/
+/-- Pushing forward an affine chain along a simplex of an affinely stable subcomplex {lean}`S` gives
+a chain of the simplices of {lean}`S` subordinate to {lean}`U`, provided each affine simplex of the
+chain is carried into a member of {lean}`U`. -/
 theorem subcomplexChain_mem_chainRange {m k : ℕ} (σ : (S : SSet) _⦋m⦌)
     (c : (Fin (k + 1) → StdSimplex ℝ (Fin (m + 1))) →₀ ℤ)
     (hc : ∀ v ∈ c.support, ∃ i,
@@ -108,7 +112,8 @@ lemma ιChainComplex_comp_subcomplexSubdivisionChainMap_pow_f {k : ℕ} (σ : (S
   simp
 
 /-- For an open cover, a sufficiently fine iterated barycentric subdivision of each simplex of an
-affinely stable subcomplex `S` is a chain of the simplices of `S` subordinate to the cover. -/
+affinely stable subcomplex {lean}`S` is a chain of the simplices of {lean}`S` subordinate to the
+cover. -/
 theorem exists_ιChainComplex_comp_subcomplexSubdivisionChainMap_pow_mem_chainRange
     (hU : ∀ i, IsOpen (U i)) (hcov : ⋃ i, U i = Set.univ) {k : ℕ} (σ : (S : SSet) _⦋k⦌) :
     ∃ n, (S : SSet).ιChainComplex σ ≫
@@ -121,8 +126,9 @@ theorem exists_ιChainComplex_comp_subcomplexSubdivisionChainMap_pow_mem_chainRa
   exact subcomplexChain_mem_chainRange R S U σ _ (hn n le_rfl (simplex k))
 
 variable {R S} in
-/-- Restricted barycentric subdivision of the chains of `S` preserves the chains of every affinely
-stable subcomplex `T ≤ S`, such as the simplices of `S` subordinate to an open cover. -/
+/-- Restricted barycentric subdivision of the chains of {lean}`S` preserves the chains of every
+affinely stable subcomplex $`T \le S`, such as the simplices of {lean}`S` subordinate to an open
+cover. -/
 lemma comp_subcomplexSubdivisionX_mem_chainRange {T : (TopCat.toSSet.obj X).Subcomplex}
     [T.IsAffineStable] (hTS : T ≤ S) {n : ℕ} {f : R ⟶ ((S : SSet).chainComplex R).X n}
     (hf : f ∈ chainRange R (homOfLE hTS) n) :
@@ -134,8 +140,8 @@ lemma comp_subcomplexSubdivisionX_mem_chainRange {T : (TopCat.toSSet.obj X).Subc
     subcomplexSubdivisionChainMap_naturality R T S (𝟙 X) _ (by simp)]
 
 variable {R S} in
-/-- The restricted prism operator of the chains of `S` preserves the chains of every affinely
-stable subcomplex `T ≤ S`, such as the simplices of `S` subordinate to an open cover. -/
+/-- The restricted prism operator of the chains of {lean}`S` preserves the chains of every affinely
+stable subcomplex $`T \le S`, such as the simplices of {lean}`S` subordinate to an open cover. -/
 lemma comp_subcomplexPrismX_mem_chainRange {T : (TopCat.toSSet.obj X).Subcomplex}
     [T.IsAffineStable] (hTS : T ≤ S) {n : ℕ} {f : R ⟶ ((S : SSet).chainComplex R).X n}
     (hf : f ∈ chainRange R (homOfLE hTS) n) :
@@ -148,10 +154,10 @@ variable (hU : ∀ i, IsOpen (U i)) (hcov : ⋃ i, U i = Set.univ)
 
 include hU hcov
 
-/-- **The small-chain theorem on an affinely stable subcomplex.** For an open cover `U` of `X`
-and an affinely stable subcomplex `S` of the singular simplicial set of `X`, the inclusion of the
-chains of the simplices of `S` subordinate to `U` into the chains of `S` is a chain homotopy
-equivalence, whose homotopy inverse is even a strict retraction. -/
+/-- *The small-chain theorem on an affinely stable subcomplex.* For an open cover {lean}`U` of
+{lean}`X` and an affinely stable subcomplex {lean}`S` of the singular simplicial set of {lean}`X`,
+the inclusion of the chains of the simplices of {lean}`S` subordinate to {lean}`U` into the chains
+of {lean}`S` is a chain homotopy equivalence, whose homotopy inverse is even a strict retraction. -/
 def subcomplexSmallChainHomotopyEquiv :
     HomotopyEquiv
       (((S ⊓ X.smallSingularSubcomplex U : (TopCat.toSSet.obj X).Subcomplex) : SSet).chainComplex R)
@@ -225,10 +231,11 @@ theorem quasiIso_chainComplexMap_homOfLE_inf_smallSingularSubcomplex [CategoryWi
   rw [← subcomplexSmallChainHomotopyEquiv_hom R S U hU hcov]
   exact (subcomplexSmallChainHomotopyEquiv R S U hU hcov).quasiIso_hom
 
-/-- The inclusion of the chains of an affinely stable subcomplex `S` into all singular chains is a
-quasi-isomorphism exactly when, for an open cover `U`, the inclusion of the chains of the simplices
-of `S` subordinate to `U` into all singular chains subordinate to `U` is one. Both inclusions of
-chains subordinate to `U` are quasi-isomorphisms by the small-chain theorems. -/
+/-- The inclusion of the chains of an affinely stable subcomplex {lean}`S` into all singular chains
+is a quasi-isomorphism exactly when, for an open cover {lean}`U`, the inclusion of the chains of the
+simplices of {lean}`S` subordinate to {lean}`U` into all singular chains subordinate to {lean}`U` is
+one. Both inclusions of chains subordinate to {lean}`U` are quasi-isomorphisms by the small-chain
+theorems. -/
 theorem quasiIso_chainComplexMap_ι_iff_homOfLE_inf_smallSingularSubcomplex
     [CategoryWithHomology C] :
     QuasiIso (SSet.chainComplexMap S.ι R) ↔

@@ -11,19 +11,21 @@ public import Mathlib.Topology.Homotopy.TopCat.ToSSet
 import TauCeti.Topology.EMetricSpace.Lipschitz.Compact
 import TauCeti.AlgebraicTopology.SimplicialSet.TopAdj
 
+set_option doc.verso true
+
 /-!
 # Homotopies of Lipschitz singular chains
 
 A locally Lipschitz homotopy between Lipschitz maps restricts the native simplicial homotopy of
 singular sets to the Lipschitz subcomplexes, and induces a chain homotopy and equal maps on
 Lipschitz homology. The simplicial cylinder uses the affine time coordinate of each
-simplex of `Δ[1]`, so the resulting prism simplices retain Euclidean Lipschitz bounds.
+simplex of $`\Delta[1]`, so the resulting prism simplices retain Euclidean Lipschitz bounds.
 The construction adapts the smooth prism restriction in
-`TauCeti/Geometry/Manifold/SmoothSingular/Homotopy.lean`.
+{module -checked}`TauCeti.Geometry.Manifold.SmoothSingular.Homotopy`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., proof of Theorem 18.7.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., proof of Theorem 18.7.
 -/
 
 public section
@@ -41,9 +43,9 @@ namespace TopCat
 open TauCeti.TopCat TauCeti.Convexity.StdSimplex
 
 /-- The affine time coordinate of any simplicial interval simplex is Euclidean Lipschitz: the
-singular simplex of the unit interval given by `α` through `SSet.stdSimplex.toSSetObjI` has
-Lipschitz barycentric weights (compare
-`SSet.stdSimplex.coe_homeomorph_toSSetObjEquiv_toSSetObjI_app`). -/
+singular simplex of the unit interval given by {lean}`α` through {name}`SSet.stdSimplex.toSSetObjI`
+has Lipschitz barycentric weights (compare
+{name}`SSet.stdSimplex.coe_homeomorph_toSSetObjEquiv_toSSetObjI_app`). -/
 theorem _root_.SSet.stdSimplex.lipschitzWeights_homeomorph_toSSetObjEquiv_toSSetObjI_app {n : ℕ}
     (α : (Δ[1] : SSet.{u}) _⦋n⦌) :
     LipschitzWeights (fun w ↦ TopCat.I.homeomorph

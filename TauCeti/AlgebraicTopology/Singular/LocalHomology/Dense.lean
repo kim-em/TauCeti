@@ -7,31 +7,36 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.IsFundamentalClass
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Section
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Top-dimensional classes are determined on a dense set
 
-Let `M` be a Hausdorff space modelled on a finite-dimensional real normed space, a topological
-manifold without boundary. Every point `x` of `M` has a compact neighbourhood `B` such that the
-restriction `Hₖ(M, M ∖ B) ⟶ Hₖ(M, M ∖ {y})` is an isomorphism for every `y ∈ B`
-(`TauCeti.exists_isCompact_mem_nhds_isIso_localHomologyRestriction`). So the local classes of a
-class `μ ∈ Hₖ(M)` at the points of `B` are all read off from a single class of `Hₖ(M, M ∖ B)`:
-if `μ` vanishes in the local homology at the points of a set `D`, it vanishes there at every point
-of the closure of `D` (`TauCeti.singularHomologyToLocalHomology_eq_zero_of_mem_closure`), and if
-its local classes generate at the points of `D`, they generate at every point of the closure of
-`D` (`TauCeti.span_singularHomologyToLocalHomology_eq_top_of_mem_closure`). The same holds for a
-class `θ ∈ Hₖ(M, M ∖ U)` along an open set `U`, whose local classes are defined at the points of
-`U`: choosing `B` inside `U`, the set of points of `U` where they vanish is open and closed in `U`,
-so they vanish on a preconnected subset of `U` as soon as they vanish at one of its points
-(`TauCeti.localHomologyRestriction_eq_zero_of_isPreconnected`).
+Let $`M` be a Hausdorff space modelled on a finite-dimensional real normed space, a topological
+manifold without boundary. Every point $`x` of $`M` has a compact neighbourhood $`B` such that the
+restriction $`H_k(M, M \setminus B) \to H_k(M, M \setminus \{y\})` is an isomorphism for every
+$`y \in B` ({name}`TauCeti.exists_isCompact_mem_nhds_isIso_localHomologyRestriction`). So the local
+classes of a class $`\mu \in H_k(M)` at the points of $`B` are all read off from a single class of
+$`H_k(M, M \setminus B)`: if $`\mu` vanishes in the local homology at the points of a set $`D`, it
+vanishes there at every point of the closure of $`D`
+({forward}`TauCeti.singularHomologyToLocalHomology_eq_zero_of_mem_closure`), and if its local
+classes generate at the points of $`D`, they generate at every point of the closure of $`D`
+({forward}`TauCeti.span_singularHomologyToLocalHomology_eq_top_of_mem_closure`). The same holds for
+a class $`\theta \in H_k(M, M \setminus U)` along an open set $`U`, whose local classes are defined
+at the points of $`U`: choosing $`B` inside $`U`, the set of points of $`U` where they vanish is
+open and closed in $`U`, so they vanish on a preconnected subset of $`U` as soon as they vanish at
+one of its points ({forward}`TauCeti.localHomologyRestriction_eq_zero_of_isPreconnected`).
 
-On a compact manifold of dimension `n`, a class of `Hₙ(M)` is determined by its local classes
-(`TauCeti.existsUnique_singularHomology_localHomologyRestriction_eq_of_invariant`). Hence it is
-already determined by its local classes at the points of a dense set
-(`TauCeti.singularHomology_ext_of_dense`), or by its images in the local homology groups
-`Hₙ(M, M ∖ Uᵢ)` along a family of sets whose union is dense
-(`TauCeti.singularHomology_ext_of_dense_iUnion`), and it is a fundamental class as soon as its
-local classes generate at the points of a dense set (`TauCeti.isFundamentalClass_of_dense`).
+On a compact manifold of dimension $`n`, a class of $`H_n(M)` is determined by its local classes
+({name}`TauCeti.existsUnique_singularHomology_localHomologyRestriction_eq_of_invariant`). Hence it
+is already determined by its local classes at the points of a dense set
+({forward}`TauCeti.singularHomology_ext_of_dense`), or by its images in the local homology groups
+$`H_n(M, M \setminus U_i)` along a family of sets whose union is dense
+({forward}`TauCeti.singularHomology_ext_of_dense_iUnion`), and it is a fundamental class as soon as
+its local classes generate at the points of a dense set
+({forward}`TauCeti.isFundamentalClass_of_dense`).
 
 These are the statements through which fundamental classes are assembled from the faces of a
 decomposition. The boundary of a manifold with corners is the union of its faces, and the
@@ -42,23 +47,23 @@ faces meet.
 
 ## Main results
 
-* `TauCeti.singularHomologyToLocalHomology_eq_zero_of_mem_closure`: the local classes of a class
-  vanish on the closure of the set where they vanish.
-* `TauCeti.localHomologyRestriction_eq_zero_of_isPreconnected`: the local classes of a class
-  along an open set `U` vanish on a preconnected subset of `U` as soon as they vanish at one of its
-  points.
-* `TauCeti.singularHomology_ext_of_dense`: on a compact `n`-manifold, two classes of `Hₙ(M)` with
-  the same local classes at the points of a dense set are equal.
-* `TauCeti.singularHomology_ext_of_dense_iUnion`: the same for the images in `Hₙ(M, M ∖ Uᵢ)`,
-  for a family of sets `Uᵢ` with dense union.
-* `TauCeti.isFundamentalClass_of_dense`: a class whose local classes generate at the points of a
-  dense set is a fundamental class.
+* {forward}`TauCeti.singularHomologyToLocalHomology_eq_zero_of_mem_closure`: the local classes of a
+  class vanish on the closure of the set where they vanish.
+* {forward}`TauCeti.localHomologyRestriction_eq_zero_of_isPreconnected`: the local classes of a
+  class along an open set $`U` vanish on a preconnected subset of $`U` as soon as they vanish at one
+  of its points.
+* {forward}`TauCeti.singularHomology_ext_of_dense`: on a compact $`n`-manifold, two classes of
+  $`H_n(M)` with the same local classes at the points of a dense set are equal.
+* {forward}`TauCeti.singularHomology_ext_of_dense_iUnion`: the same for the images in
+  $`H_n(M, M \setminus U_i)`, for a family of sets $`U_i` with dense union.
+* {forward}`TauCeti.isFundamentalClass_of_dense`: a class whose local classes generate at the points
+  of a dense set is a fundamental class.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.3, Lemma 3.27 and the topology of the orientation
-  covering `M_R` by the groups `Hₙ(M | B)` for balls `B`.
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Annals of
+* A. Hatcher, _Algebraic Topology_, Section 3.3, Lemma 3.27 and the topology of the orientation
+  covering $`M_R` by the groups $`H_n(M | B)` for balls $`B`.
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Annals of
   Mathematics 166 (2007), Appendix A, where fundamental chains of compactified trajectory spaces
   are glued from the fundamental chains of their boundary faces.
 -/
@@ -79,11 +84,11 @@ section Closure
 
 variable {Λ : Type*} [Ring Λ] (N : ModuleCat.{w} Λ)
 
-/-- **The local classes of a class vanish on the closure of the set where they vanish.** If the
-image of `μ ∈ Hₖ(M; N)` in the local homology `Hₖ(M, M ∖ {y}; N)` vanishes at every point `y` of
-`D`, it vanishes at every point of the closure of `D`: near each point, the local classes are the
-restrictions of a single class along a compact neighbourhood, to which every restriction is
-isomorphic. -/
+/-- *The local classes of a class vanish on the closure of the set where they vanish.* If the image
+of $`\mu \in H_k(M; N)` in the local homology $`H_k(M, M \setminus \{y\}; N)` vanishes at every
+point $`y` of {lean}`D`, it vanishes at every point of the closure of {lean}`D`: near each point,
+the local classes are the restrictions of a single class along a compact neighbourhood, to which
+every restriction is isomorphic. -/
 theorem singularHomologyToLocalHomology_eq_zero_of_mem_closure [T2Space M] [ChartedSpace E M]
     [FiniteDimensional ℝ E] {D : Set M} {x : M}
     (hx : x ∈ closure D) {k : ℕ}
@@ -102,9 +107,9 @@ theorem singularHomologyToLocalHomology_eq_zero_of_mem_closure [T2Space M] [Char
     rw [map_zero, ← singularHomologyToLocalHomology_eq_localHomologyRestriction N hyB, hμ y hyD]
   rw [singularHomologyToLocalHomology_eq_localHomologyRestriction N hxB, hβ, map_zero]
 
-/-- **Generation of local classes passes to the closure.** If the image of `μ ∈ Hₖ(M; N)` in the
-local homology `Hₖ(M, M ∖ {y}; N)` generates it at every point `y` of `D`, it generates it at
-every point of the closure of `D`. -/
+/-- *Generation of local classes passes to the closure.* If the image of $`\mu \in H_k(M; N)` in the
+local homology $`H_k(M, M \setminus \{y\}; N)` generates it at every point $`y` of {lean}`D`, it
+generates it at every point of the closure of {lean}`D`. -/
 theorem span_singularHomologyToLocalHomology_eq_top_of_mem_closure [T2Space M]
     [ChartedSpace E M] [FiniteDimensional ℝ E] {D : Set M} {x : M}
     (hx : x ∈ closure D) {k : ℕ}
@@ -129,12 +134,14 @@ theorem span_singularHomologyToLocalHomology_eq_top_of_mem_closure [T2Space M]
   exact (asIso (localHomologyRestriction N (singleton_subset_iff.2 hxB) k)).toLinearEquiv
     |>.span_singleton_apply_eq_top_iff.2 hβ
 
-/-- **The local classes of a class along an open set vanish on whole preconnected sets.** Let `U`
-be an open subset of `M`, let `θ ∈ Hₖ(M, M ∖ U; N)`, and let `S ⊆ U` be preconnected. If the image
-of `θ` in the local homology `Hₖ(M, M ∖ {x}; N)` vanishes at one point `x` of `S`, it vanishes at
-every point of `S`: near each point of `U`, the local classes of `θ` are the restrictions of its
-image along a compact neighbourhood inside `U`, to which every restriction is isomorphic, so the
-set of points of `U` where they vanish is open and closed in `U`. -/
+/-- *The local classes of a class along an open set vanish on whole preconnected sets.* Let
+{lean}`U` be an open subset of {lean}`M`, let $`\theta \in H_k(M, M \setminus U; N)`, and let
+$`S \subseteq U` be preconnected. If the image of {lean}`θ` in the local homology
+$`H_k(M, M \setminus \{x\}; N)` vanishes at one point {lean}`x` of {lean}`S`, it vanishes at every
+point of {lean}`S`: near each point of {lean}`U`, the local classes of {lean}`θ` are the
+restrictions of its image along a compact neighbourhood inside {lean}`U`, to which every restriction
+is isomorphic, so the set of points of {lean}`U` where they vanish is open and closed in {lean}`U`.
+-/
 theorem localHomologyRestriction_eq_zero_of_isPreconnected [T2Space M] [ChartedSpace E M]
     [FiniteDimensional ℝ E] {U S : Set M} (hU : IsOpen U) (hS : IsPreconnected S) (hSU : S ⊆ U)
     {k : ℕ} {θ : (localHomology N U k : ModuleCat.{w} Λ)} {x y : M} (hx : x ∈ S) (hy : y ∈ S)
@@ -168,9 +175,9 @@ theorem localHomologyRestriction_eq_zero_of_isPreconnected [T2Space M] [ChartedS
     exact propext (hw (hSU w.property))
   exact Eq.mp (hf.apply_eq_of_preconnectedSpace ⟨x, hx⟩ ⟨y, hy⟩) hθ
 
-/-- **A class whose local classes generate on a dense set is a fundamental class.** If the image
-of `μ ∈ Hₙ(M; N)` in the local homology `Hₙ(M, M ∖ {y}; N)` generates it at every point `y` of a
-dense set, then `μ` is a fundamental class. -/
+/-- *A class whose local classes generate on a dense set is a fundamental class.* If the image of
+$`\mu \in H_n(M; N)` in the local homology $`H_n(M, M \setminus \{y\}; N)` generates it at every
+point $`y` of a dense set, then {lean}`μ` is a fundamental class. -/
 theorem isFundamentalClass_of_dense [T2Space M] [ChartedSpace E M] [FiniteDimensional ℝ E]
     {D : Set M} (hD : Dense D) {n : ℕ}
     {μ : ((TopCat.toSSet.obj (TopCat.of M)).homology N n : ModuleCat.{w} Λ)}
@@ -185,9 +192,9 @@ section Compact
 
 variable {Λ : Type w} [Ring Λ] (N : ModuleCat.{w} Λ)
 
-/-- **Top-dimensional classes of a compact manifold are determined on a dense set.** On a compact
-manifold of dimension `n`, two classes of `Hₙ(M; N)` whose images in the local homology
-`Hₙ(M, M ∖ {y}; N)` agree at every point `y` of a dense set are equal. -/
+/-- *Top-dimensional classes of a compact manifold are determined on a dense set.* On a compact
+manifold of dimension {lean}`n`, two classes of $`H_n(M; N)` whose images in the local homology
+$`H_n(M, M \setminus \{y\}; N)` agree at every point $`y` of a dense set are equal. -/
 theorem singularHomology_ext_of_dense [T2Space M] [CompactSpace M] [ChartedSpace E M]
     [FiniteDimensional ℝ E] {n : ℕ} (hn : finrank ℝ E = n)
     {D : Set M} (hD : Dense D)
@@ -203,11 +210,11 @@ theorem singularHomology_ext_of_dense [T2Space M] [CompactSpace M] [ChartedSpace
     (M := M) (E := E) N hn (fun _ ↦ 0) fun _ ↦ map_zero _
   exact sub_eq_zero.1 ((huniq _ hzero).trans (huniq 0 fun x ↦ map_zero _).symm)
 
-/-- **Top-dimensional classes of a compact manifold are determined along a dense union.** On a
-compact manifold of dimension `n`, let `(Uᵢ)` be a family of sets whose union is dense. Two classes
-of `Hₙ(M; N)` with the same image in the local homology `Hₙ(M, M ∖ Uᵢ; N)` along each `Uᵢ` are
-equal. For the interiors of the faces of a decomposition of `M`, this says that a class of `M` is
-determined face by face. -/
+/-- *Top-dimensional classes of a compact manifold are determined along a dense union.* On a compact
+manifold of dimension {lean}`n`, let $`(U_i)` be a family of sets whose union is dense. Two classes
+of $`H_n(M; N)` with the same image in the local homology $`H_n(M, M \setminus U_i; N)` along each
+$`U_i` are equal. For the interiors of the faces of a decomposition of {lean}`M`, this says that a
+class of {lean}`M` is determined face by face. -/
 theorem singularHomology_ext_of_dense_iUnion [T2Space M] [CompactSpace M] [ChartedSpace E M]
     [FiniteDimensional ℝ E] {n : ℕ} (hn : finrank ℝ E = n)
     {ι : Type*} {U : ι → Set M} (hU : Dense (⋃ i, U i))

@@ -10,21 +10,26 @@ public import Mathlib.Topology.Homotopy.Affine
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Linear
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.OpenEmbedding
 public import TauCeti.Analysis.Normed.Operator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiable maps act on local homology by the sign of their Jacobian
 
-Let `E` be a finite-dimensional real normed space, `U ⊆ E` a neighbourhood of a point `x`, and
-`f : E → E` a map that is continuous on `U` and differentiable at `x`, with derivative
-`f' = Df(x)` of nonzero determinant. If `x` is the only point of `U` sent to `f x`, then `f` is a
-map of pairs `(U, U ∖ {x}) ⟶ (E, E ∖ {f x})`. The map it induces on local homology
-`Hₖ(U, U ∖ {x}) ⟶ Hₖ(E, E ∖ {f x})` is `sign (det f')` times the map induced by the translation
-`y ↦ f x + (y - x)`, in every degree and for every coefficient object
-(`TauCeti.localHomologyMap_domRestrict_eq_sign_det_smul_of_hasFDerivAt`). By excision
-`Hₖ(U, U ∖ {x})` is the local homology of `E` at `x`, which the translation identifies with the
-local homology at `f x`. So `f` carries the local orientations of `E` at `x` to the corresponding
-local orientations at `f x` when `det f' > 0`, and to their negatives when `det f' < 0`. Only
-differentiability at the single point `x` is used.
+Let $`E` be a finite-dimensional real normed space, $`U \subseteq E` a neighbourhood of a point
+$`x`, and $`f : E \to E` a map that is continuous on $`U` and differentiable at $`x`, with
+derivative $`f' = Df(x)` of nonzero determinant. If $`x` is the only point of $`U` sent to $`f(x)`,
+then $`f` is a map of pairs $`(U, U \setminus \{x\}) \longrightarrow (E, E \setminus \{f(x)\})`. The
+map it induces on local homology
+$`H_k(U, U \setminus \{x\}) \longrightarrow H_k(E, E \setminus \{f(x)\})` is
+$`\operatorname{sign}(\det f')` times the map induced by the translation $`y \mapsto f x + (y - x)`,
+in every degree and for every coefficient object
+({forward}`TauCeti.localHomologyMap_domRestrict_eq_sign_det_smul_of_hasFDerivAt`). By excision
+$`H_k(U, U \setminus \{x\})` is the local homology of $`E` at $`x`, which the translation identifies
+with the local homology at $`f(x)`. So $`f` carries the local orientations of $`E` at $`x` to the
+corresponding local orientations at $`f(x)` when $`\det f' > 0`, and to their negatives when
+$`\det f' < 0`. Only differentiability at the single point $`x` is used.
 
 This is the local degree of a map at a regular point. It compares the local homology orientations
 of a smooth manifold with the orientations of its tangent spaces: a transition map between charts
@@ -32,34 +37,36 @@ acts on local homology by the sign of its Jacobian determinant.
 
 The comparison has two halves.
 
-* **Linearization.** A map `f : E → F` between real normed spaces, differentiable at `x` with an
-  antilipschitz derivative `f'`, induces the same map on local homology at `x` as its affine
-  linearization `y ↦ f x + f' (y - x)`
-  (`TauCeti.localHomologyMap_domRestrict_eq_affine_of_hasFDerivAt`). On a ball about `x` where the
-  remainder `f y - f x - f' (y - x)` is at most a small multiple of `‖y - x‖`, the straight-line
-  homotopy from `f` to its linearization never takes the value `f x` away from `x`, because
-  `‖f' v‖` is bounded below by a multiple of `‖v‖`. Excision replaces `U` by that ball.
-* **The linear part.** The affine map `y ↦ c + f' (y - x)` is a translation, then `f'`, then a
-  translation, and `f'` acts on the local homology at the origin by `sign (det f')`
-  (`TauCeti.singularHomologyMap_continuousLinearMap_compl_zero`). This gives
-  `TauCeti.localHomologyMap_affine_eq_sign_det_smul` in `LocalHomology/Linear.lean`.
+* *Linearization.* A map $`f : E \to F` between real normed spaces, differentiable at $`x` with an
+  antilipschitz derivative $`f'`, induces the same map on local homology at $`x` as its affine
+  linearization $`y \mapsto f x + f' (y - x)`
+  ({forward}`TauCeti.localHomologyMap_domRestrict_eq_affine_of_hasFDerivAt`). On a ball about $`x`
+  where the remainder $`f(y) - f(x) - f'(y - x)` is at most a small multiple of $`\|y - x\|`, the
+  straight-line homotopy from $`f` to its linearization never takes the value $`f(x)` away from
+  $`x`, because $`\|f' v\|` is bounded below by a multiple of $`\|v\|`. Excision replaces $`U` by
+  that ball.
+* *The linear part.* The affine map $`y \mapsto c + f' (y - x)` is a translation, then $`f'`, then a
+  translation, and $`f'` acts on the local homology at the origin by $`\operatorname{sign}(\det f')`
+  ({name}`TauCeti.singularHomologyMap_continuousLinearMap_compl_zero`). This gives
+  {name}`TauCeti.localHomologyMap_affine_eq_sign_det_smul` in
+  {module}`TauCeti.AlgebraicTopology.Singular.LocalHomology.Linear`.
 
 ## Main results
 
-* `TauCeti.localHomologyMap_domRestrict_eq_affine_of_hasFDerivAt`: a map differentiable at `x`
-  with antilipschitz derivative induces the same map on local homology as its affine
+* {forward}`TauCeti.localHomologyMap_domRestrict_eq_affine_of_hasFDerivAt`: a map differentiable at
+  $`x` with antilipschitz derivative induces the same map on local homology as its affine
   linearization.
-* `TauCeti.localHomologyMap_domRestrict_eq_sign_det_smul_of_hasFDerivAt`: a map differentiable at
-  `x` with derivative of nonzero determinant acts on local homology by the sign of that
-  determinant.
+* {forward}`TauCeti.localHomologyMap_domRestrict_eq_sign_det_smul_of_hasFDerivAt`: a map
+  differentiable at $`x` with derivative of nonzero determinant acts on local homology by the sign
+  of that determinant.
 
 The chart-composition law
-`OpenPartialHomeomorph.localHomologyMap_chart_comp_eq_sign_det_smul` expresses the same
+{forward}`OpenPartialHomeomorph.localHomologyMap_chart_comp_eq_sign_det_smul` expresses the same
 comparison in arbitrary source and target charts, for every coefficient object and degree.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.2 (local degree) and Section 3.3 (local orientations).
 -/
 
@@ -80,11 +87,12 @@ section Linearization
 variable {E F : Type w} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-/-- **A map with antilipschitz derivative induces the same map on local homology as its affine
-linearization.** Let `U ⊆ E` be a neighbourhood of `x` and `f : E → F` a map continuous on `U` and
-differentiable at `x`, with an antilipschitz derivative `f'`, such that `x` is the only point of `U`
-sent to `f x`. Then `f` and its affine linearization `y ↦ f x + f' (y - x)` induce the same map
-`Hₖ(U, U ∖ {x}) ⟶ Hₖ(F, F ∖ {f x})`. -/
+/-- *A map with antilipschitz derivative induces the same map on local homology as its affine
+linearization.* Let $`U \subseteq E` be a neighbourhood of {lean}`x` and $`f : E \to F` a map
+continuous on {lean}`U` and differentiable at {lean}`x`, with an antilipschitz derivative
+{lean}`f'`, such that {lean}`x` is the only point of {lean}`U` sent to {lean}`f x`. Then {lean}`f`
+and its affine linearization $`y \mapsto f x + f' (y - x)` induce the same map
+$`H_k(U, U \setminus \{x\}) \longrightarrow H_k(F, F \setminus \{f(x)\})`. -/
 theorem localHomologyMap_domRestrict_eq_affine_of_hasFDerivAt {f : E → F} {f' : E →L[ℝ] F} {x : E}
     {U : Set E} (hU : U ∈ 𝓝 x) (hfU : ContinuousOn f U) (hf : HasFDerivAt f f' x) {K : NNReal}
     (hf' : AntilipschitzWith K f') (hfx : ∀ y ∈ U, f y = f x → y = x) (k : ℕ) :
@@ -142,11 +150,13 @@ section Jacobian
 
 variable {E : Type w} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **A map with invertible derivative acts on local homology by the sign of its Jacobian.** Let
-`U ⊆ E` be a neighbourhood of `x` and `f : E → E` a map continuous on `U` and differentiable at `x`,
-with derivative `f'` of nonzero determinant, such that `x` is the only point of `U` sent to `f x`.
-Then the map `Hₖ(U, U ∖ {x}) ⟶ Hₖ(E, E ∖ {f x})` induced by `f` is `sign (det f')` times the map
-induced by the translation `y ↦ f x + (y - x)`. -/
+/-- *A map with invertible derivative acts on local homology by the sign of its Jacobian.* Let
+$`U \subseteq E` be a neighbourhood of {lean}`x` and $`f : E \to E` a map continuous on {lean}`U`
+and differentiable at {lean}`x`, with derivative {lean}`f'` of nonzero determinant, such that
+{lean}`x` is the only point of {lean}`U` sent to {lean}`f x`. Then the map
+$`H_k(U, U \setminus \{x\}) \longrightarrow H_k(E, E \setminus \{f(x)\})` induced by {lean}`f` is
+$`\operatorname{sign}(\det f')` times the map induced by the translation $`y \mapsto f x + (y - x)`.
+-/
 theorem localHomologyMap_domRestrict_eq_sign_det_smul_of_hasFDerivAt {f : E → E} {f' : E →L[ℝ] E}
     {x : E} {U : Set E} (hU : U ∈ 𝓝 x) (hfU : ContinuousOn f U) (hf : HasFDerivAt f f' x)
     (hdet : f'.det ≠ 0) (hfx : ∀ y ∈ U, f y = f x → y = x) (k : ℕ) :

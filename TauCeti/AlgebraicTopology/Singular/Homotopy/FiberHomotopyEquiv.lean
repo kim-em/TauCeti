@@ -7,17 +7,20 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance
 public import TauCeti.Topology.Homotopy.FiberHomotopyEquiv.Pair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative singular homology and fibre homotopy equivalences
 
-A fibre homotopy equivalence over `B` induces isomorphisms on relative singular homology,
-relative to the preimage of any subset of `B`
-(`TauCeti.FiberHomotopyEquiv.isIso_singularHomologyMap_preimagePairMap`). No openness or
+A fibre homotopy equivalence over $`B` induces isomorphisms on relative singular homology,
+relative to the preimage of any subset of $`B`
+({forward}`TauCeti.FiberHomotopyEquiv.isIso_singularHomologyMap_preimagePairMap`). No openness or
 closedness assumption on that subset is needed: the inverse homotopies stay over the base and
-hence preserve its preimage. In absolute homology, a class of `E` comes from the preimage of a
-subset of `B` exactly when its image under the equivalence comes from the preimage in `E'`
-(`TauCeti.FiberHomotopyEquiv.mem_range_singularHomologyMap_subtypeVal_iff`).
+hence preserve its preimage. In absolute homology, a class of $`E` comes from the preimage of a
+subset of $`B` exactly when its image under the equivalence comes from the preimage in $`E'`
+({forward}`TauCeti.FiberHomotopyEquiv.mem_range_singularHomologyMap_subtypeVal_iff`).
 -/
 
 public section
@@ -32,7 +35,7 @@ variable {E E' : Type u} {B : Type v}
   [TopologicalSpace E] [TopologicalSpace E'] [TopologicalSpace B]
   {p : C(E, B)} {q : C(E', B)}
 
-/-- **A fibre homotopy equivalence induces isomorphisms on relative singular homology**: its map
+/-- *A fibre homotopy equivalence induces isomorphisms on relative singular homology*: its map
 of pairs relative to the preimages of any subset of the base induces isomorphisms on relative
 singular homology in every degree. -/
 theorem isIso_singularHomologyMap_preimagePairMap (Φ : FiberHomotopyEquiv p q) (S : Set B)
@@ -45,9 +48,9 @@ theorem isIso_singularHomologyMap_preimagePairMap (Φ : FiberHomotopyEquiv p q) 
   rw [symm_symm] at H'
   exact TopPair.isIso_singularHomologyMap _ _ (Φ.preimagePairCompHomotopy S) H' R n
 
-/-- **Classes over a subset of the base correspond under a fibre homotopy equivalence**: a class
-of `Hₙ(E)` is the image of a class of the preimage `p⁻¹(S)` exactly when its image under `Φ` is
-the image of a class of `q⁻¹(S)`. -/
+/-- *Classes over a subset of the base correspond under a fibre homotopy equivalence*: a class of
+$`H_n(E)` is the image of a class of the preimage $`p^{-1}(S)` exactly when its image under
+{lean}`Φ` is the image of a class of $`q^{-1}(S)`. -/
 theorem mem_range_singularHomologyMap_subtypeVal_iff (Φ : FiberHomotopyEquiv p q) (S : Set B)
     {k : Type u} [Ring k] {n : ℕ} (α : ((singularChains k).obj (TopCat.of E)).homology n) :
     α ∈ LinearMap.range (ContinuousMap.singularHomologyMap k n (.subtypeVal (p ⁻¹' S))) ↔

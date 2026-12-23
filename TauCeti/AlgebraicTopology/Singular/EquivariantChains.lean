@@ -15,24 +15,26 @@ set_option doc.verso true
 /-!
 # Invariant relative chains of a pair of $`G`-spaces with coefficients in a $`G`-object
 
-Let a monoid $`G` act on a topological pair $`(X, A)`, as a functor `P : SingleObj G ⥤ TopPair` (for
-instance
+Let a monoid $`G` act on a topological pair $`(X, A)`, as a functor $`P` from
+{name (full := CategoryTheory.SingleObj)}`SingleObj` $`G` to {name}`TopPair` (for instance
 {name (scope := "TauCeti.Topology.Category.TopPair.Action")}`TopPair.ofSubsetActionFunctor`), and on
-a coefficient object $`L` of a preadditive category $`C` with coproducts, as a functor
-`L : SingleObj G ⥤ C`. The relative singular chains $`C(X, A; L)` then carry the _diagonal_ action
-of $`G`: an element $`g` acts on a chain $`\sigma \otimes \mathcal{l}`, a singular simplex $`\sigma`
-of $`X` with coefficient $`\mathcal{l} \in L`, by $`(g \circ \sigma) \otimes (g \mathcal{l})`. This
-is the functor `TopPair.diagonalChainAction L P : SingleObj G ⥤ ChainComplex C ℕ`, the relative
-singular chain bifunctor {name}`TopPair.singularChainComplexFunctor` applied to $`C` evaluated on
-the pairing `L.prod' P` of the two actions. The two actions commute because the chain bifunctor is
-natural in both variables.
+a coefficient object $`L` of a preadditive category $`C` with coproducts, as a functor $`L` from
+{name (full := CategoryTheory.SingleObj)}`SingleObj` $`G` to $`C`. The relative singular chains
+$`C(X, A; L)` then carry the _diagonal_ action of $`G`: an element $`g` acts on a chain
+$`\sigma \otimes \mathcal{l}`, a singular simplex $`\sigma` of $`X` with coefficient
+$`\mathcal{l} \in L`, by $`(g \circ \sigma) \otimes (g \mathcal{l})`. This is the functor
+{forward}`TopPair.diagonalChainAction` applied to $`L` and $`P`, from
+{name (full := CategoryTheory.SingleObj)}`SingleObj` $`G` to {name}`ChainComplex` applied to $`C`
+and $`\mathbb{N}`, the relative singular chain bifunctor {name}`TopPair.singularChainComplexFunctor`
+applied to $`C` evaluated on the pairing {name}`CategoryTheory.Functor.prod'` of the two actions
+$`L` and $`P`. The two actions commute because the chain bifunctor is natural in both variables.
 
 Its limit is the complex of $`G`-invariant relative chains $`C(X, A; L)^G`, and an equivariant map
 of pairs, a natural transformation $`\tau : P \longrightarrow P'`, induces an equivariant chain map
-(`TopPair.diagonalChainActionMap L τ`), functorially ({forward}`TopPair.diagonalChainActionFunctor`
-applied to $`L`), hence a chain map of invariants the image under
-{name (full := CategoryTheory.Limits.lim)}`lim` (via {name}`CategoryTheory.Functor.map`) of
-{forward}`TopPair.diagonalChainActionMap` applied to $`L` and $`\tau`.
+({forward}`TopPair.diagonalChainActionMap` applied to $`L` and $`\tau`), functorially
+({forward}`TopPair.diagonalChainActionFunctor` applied to $`L`), hence a chain map of invariants the
+image under {name (full := CategoryTheory.Limits.lim)}`lim` (via {name}`CategoryTheory.Functor.map`)
+of {forward}`TopPair.diagonalChainActionMap` applied to $`L` and $`\tau`.
 
 With $`L` the dual orientation line of an obstruction representation, these invariant chains on the
 deformation spaces of an implicit atlas are the partial virtual complexes of Pardon's construction
@@ -50,8 +52,8 @@ for the dual orientation line of a representation, $`n` is the sign of a determi
 
 * {forward}`TopPair.diagonalChainAction` applied to $`L` and $`P`: the diagonal action of $`G` on
   the relative singular chains of $`P` with coefficients in $`L`.
-* `TopPair.diagonalChainActionMap L τ`: the equivariant chain map induced by an equivariant map
-  $`\tau : P \longrightarrow P'` of pairs.
+* {forward}`TopPair.diagonalChainActionMap` applied to $`L` and $`\tau`: the equivariant chain map
+  induced by an equivariant map $`\tau : P \longrightarrow P'` of pairs.
 * {forward}`TopPair.diagonalChainActionFunctor` applied to $`L`: the two together, as a functor of
   the action on the pair.
 
@@ -169,7 +171,7 @@ lemma diagonalChainActionMap_comp (τ : P ⟶ P') (τ' : P' ⟶ P'') :
 /-- *The diagonal action on relative chains, as a functor of the action on the pair*: an action $`P`
 of {lean}`G` on a pair goes to the diagonal action {name}`diagonalChainAction` applied to {lean}`L`
 and $`P` on its relative chains, and an equivariant map $`\tau` of pairs to the equivariant chain
-map `diagonalChainActionMap L τ`.
+map {name}`diagonalChainActionMap` applied to {lean}`L` and $`\tau`.
 -/
 -- The body is exposed so that its values and maps are definitionally the diagonal actions and the
 -- equivariant chain maps (`diagonalChainActionFunctor_obj`, `diagonalChainActionFunctor_map`).

@@ -8,65 +8,80 @@ module
 public import TauCeti.AlgebraicTopology.Singular.MappingTorus.Torsion
 public import TauCeti.AlgebraicTopology.Cohomology.UniversalCoefficient
 import TauCeti.LinearAlgebra.Determinant.IdSub
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first cohomology of a mapping torus
 
-Let `φ : F ≃ₜ F` be a homeomorphism of a path-connected space and `T_φ` its mapping torus, with
-singular homology taken with coefficients in a domain `k`. The Wang sequence ends with
+Let $`\varphi : F \simeq_{t} F` be a homeomorphism of a path-connected space and $`T_{\varphi}` its
+mapping torus, with singular homology taken with coefficients in a domain $`k`. The Wang sequence
+ends with
 
-  `H₁(F) ⟶ H₁(F) ⟶ H₁(T_φ) ⟶ H₀(F) ⟶ 0`,
+  $`H_1(F) \longrightarrow H_1(F) \longrightarrow H_1(T_{\varphi}) \longrightarrow H_0(F) \longrightarrow 0`,
 
-with maps `𝟙 - φ_*`, the fibre inclusion and the Wang connecting morphism `δ`
-(`TauCeti.MappingTorus.wangδ`), and `H₀(F) ≅ k` by the augmentation. Suppose that `H₁(F)` is free
-of finite rank and `det (𝟙 - φ_*) ≠ 0` on it, so that `φ_*` has no eigenvalue one. Then the
-image of the fibre is the torsion submodule of `H₁(T_φ)`
-(`TauCeti.MappingTorus.torsion_homology_one_eq_range_homologyMap_fibreInclusionChainMap`), and
-by exactness this is the kernel of `δ`. Hence:
+with maps $`\mathbb{1} - \varphi_*`, the fibre inclusion and the Wang connecting morphism $`\delta`
+({name}`TauCeti.MappingTorus.wangδ`), and $`H_0(F) \cong k` by the augmentation. Suppose that
+$`H_1(F)` is free of finite rank and $`\det(\mathbb{1} - \varphi_*) \neq 0` on it, so that
+$`\varphi_*` has no eigenvalue one. Then the image of the fibre is the torsion submodule of
+$`H_1(T_{\varphi})`
+({name}`TauCeti.MappingTorus.torsion_homology_one_eq_range_homologyMap_fibreInclusionChainMap`), and
+by exactness this is the kernel of $`\delta`. Hence:
 
-* `H₁(T_φ)` modulo torsion is `H₀(F)`, through `δ`
-  (`TauCeti.MappingTorus.homologyOneQuotTorsionEquiv`);
-* every morphism `H₁(T_φ) ⟶ M` into a torsion-free module `M` vanishes on the torsion, so it
-  factors uniquely through `δ` (`TauCeti.MappingTorus.bijective_leftComp_wangδ_zero`).
+* $`H_1(T_{\varphi})` modulo torsion is $`H_0(F)`, through $`\delta`
+  ({forward}`TauCeti.MappingTorus.homologyOneQuotTorsionEquiv`);
+* every morphism $`H_1(T_{\varphi}) \longrightarrow M` into a torsion-free module $`M` vanishes on
+  the torsion, so it factors uniquely through $`\delta`
+  ({forward}`TauCeti.MappingTorus.bijective_leftComp_wangδ_zero`).
 
 With the universal coefficient theorem in degree one, where the Kronecker map
-`H¹(T_φ; M) ⟶ Hom(H₁(T_φ), M)` is bijective because `H₀(T_φ)` is free
-(`TopCat.singularKronecker_bijective_of_projective_homology_lt`), this computes the first
-cohomology of the mapping torus with torsion-free coefficients:
+$`H^1(T_{\varphi}; M) \longrightarrow \operatorname{Hom}(H_1(T_{\varphi}), M)` is bijective because
+$`H_0(T_{\varphi})` is free ({name}`TopCat.singularKronecker_bijective_of_projective_homology_lt`),
+this computes the first cohomology of the mapping torus with torsion-free coefficients:
 
-`H¹(T_φ; M) ≃ Hom(H₀(F), M) ≃ M`
+$`H^1(T_{\varphi}; M) \simeq \operatorname{Hom}(H_0(F), M) \simeq M`
 
-(`TauCeti.MappingTorus.cohomologyOneEquivHom`, `TauCeti.MappingTorus.cohomologyOneEquiv`). The
-class corresponding to `m ∈ M` evaluates on `c ∈ H₁(T_φ)` to `ε(δ c) • m`, where `ε` is the
-augmentation of `H₀(F)` (`TauCeti.MappingTorus.singularKronecker_cohomologyOneEquiv_symm_apply`).
-So, up to the coefficient `m`, the only degree-one class is the one evaluating to `ε ∘ δ`.
-Geometrically `ε ∘ δ` counts how many times a cycle winds around the base circle of the mapping
-torus; that comparison with the projection `T_φ → S¹` is not made here.
+({forward}`TauCeti.MappingTorus.cohomologyOneEquivHom`,
+{forward}`TauCeti.MappingTorus.cohomologyOneEquiv`). The class corresponding to $`m \in M` evaluates
+on $`c \in H_1(T_{\varphi})` to $`\varepsilon(\delta c) \cdot m`, where $`\varepsilon` is the
+augmentation of $`H_0(F)`
+({forward}`TauCeti.MappingTorus.singularKronecker_cohomologyOneEquiv_symm_apply`). So, up to the
+coefficient $`m`, the only degree-one class is the one evaluating to $`\varepsilon \circ \delta`.
+Geometrically $`\varepsilon \circ \delta` counts how many times a cycle winds around the base circle
+of the mapping torus; that comparison with the projection $`T_{\varphi} \to S^1` is not made here.
 
-For a closed orientable surface `F`, `H₁(F; ℤ)` is free of finite rank. If the integral
-determinant `det (1 - φ_*)` is nonzero, then `H¹(Y_φ; ℤ) ≅ ℤ`, with no torsion, while the
-torsion of `H₁(Y_φ; ℤ)` has order `|det (1 - φ_*)|`
-(`TauCeti.MappingTorus.card_torsion_homology_one_eq_natAbs_det`). By the splitting of the
-cohomology of a product with a circle (`TopCat.singularCohomologySphereProdEquiv`), this makes the
-summand `θ ⌣ pr₂^* H¹(Y_φ; ℤ)` of `H²(S¹ × Y_φ; ℤ)` a single copy of `ℤ`. The integral
-determinant is nonzero exactly when `b₁(Y_φ) = 1` over `ℚ`, or over any field of characteristic
-zero (`TauCeti.MappingTorus.finrank_homology_one_eq_one_iff_det_int_ne_zero`).
+For a closed orientable surface $`F`, $`H_1(F; \mathbb{Z})` is free of finite rank. If the integral
+determinant $`\det(1 - \varphi_*)` is nonzero, then
+$`H^1(Y_{\varphi}; \mathbb{Z}) \cong \mathbb{Z}`, with no torsion, while the torsion of
+$`H_1(Y_{\varphi}; \mathbb{Z})` has order $`|\det(1 - \varphi_*)|`
+({name}`TauCeti.MappingTorus.card_torsion_homology_one_eq_natAbs_det`). By the splitting of the
+cohomology of a product with a circle
+({name (scope := "TauCeti.AlgebraicTopology.Cohomology.Sphere.Basic")}`TopCat.singularCohomologySphereProdEquiv`),
+this makes the summand $`\theta \smile \operatorname{pr}_2^* H^1(Y_{\varphi}; \mathbb{Z})` of
+$`H^2(S^1 \times Y_{\varphi}; \mathbb{Z})` a single copy of $`\mathbb{Z}`. The integral determinant
+is nonzero exactly when $`b_1(Y_{\varphi}) = 1` over $`\mathbb{Q}`, or over any field of
+characteristic zero
+({name (scope := "TauCeti.AlgebraicTopology.Singular.MappingTorus.Rank")}`TauCeti.MappingTorus.finrank_homology_one_eq_one_iff_det_int_ne_zero`).
 
 ## Main results
 
-* `TauCeti.MappingTorus.det_id_sub_homologyMap_monodromyChainMap_symm_ne_zero_iff`: the
-  hypothesis `det (𝟙 - φ_*) ≠ 0` is the same for `φ` and `φ⁻¹`.
-* `TauCeti.MappingTorus.ker_wangδ_zero_eq_torsion`: the kernel of `δ : H₁(T_φ) ⟶ H₀(F)` is the
-  torsion submodule.
-* `TauCeti.MappingTorus.homologyOneQuotTorsionEquiv`: `H₁(T_φ) ⧸ torsion ≃ H₀(F)`.
-* `TauCeti.MappingTorus.bijective_leftComp_wangδ_zero`: precomposition with `δ` is a bijection
-  `Hom(H₀(F), M) ≃ Hom(H₁(T_φ), M)` for a torsion-free module `M`.
-* `TauCeti.MappingTorus.cohomologyOneEquivHom`: `H¹(T_φ; M) ≃ Hom(H₀(F), M)`.
-* `TauCeti.MappingTorus.cohomologyOneEquiv`: `H¹(T_φ; M) ≃ M`.
+* {forward}`TauCeti.MappingTorus.det_id_sub_homologyMap_monodromyChainMap_symm_ne_zero_iff`: the
+  hypothesis $`\det(\mathbb{1} - \varphi_*) \neq 0` is the same for $`\varphi` and $`\varphi^{-1}`.
+* {forward}`TauCeti.MappingTorus.ker_wangδ_zero_eq_torsion`: the kernel of
+  $`\delta : H_1(T_{\varphi}) \longrightarrow H_0(F)` is the torsion submodule.
+* {forward}`TauCeti.MappingTorus.homologyOneQuotTorsionEquiv`:
+  $`H_1(T_{\varphi}) / \operatorname{torsion} \simeq H_0(F)`.
+* {forward}`TauCeti.MappingTorus.bijective_leftComp_wangδ_zero`: precomposition with $`\delta` is a
+  bijection $`\operatorname{Hom}(H_0(F), M) \simeq \operatorname{Hom}(H_1(T_{\varphi}), M)` for a
+  torsion-free module $`M`.
+* {forward}`TauCeti.MappingTorus.cohomologyOneEquivHom`:
+  $`H^1(T_{\varphi}; M) \simeq \operatorname{Hom}(H_0(F), M)`.
+* {forward}`TauCeti.MappingTorus.cohomologyOneEquiv`: $`H^1(T_{\varphi}; M) \simeq M`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.2, Example 2.48 (the Wang sequence of a mapping torus), and Section 3.1,
   Theorem 3.2 (the universal coefficient theorem).
 -/
@@ -84,9 +99,9 @@ namespace TauCeti.MappingTorus
 variable {k : Type w} [CommRing k] [IsDomain k] {F : Type w} [TopologicalSpace F] (φ : F ≃ₜ F)
 
 omit [IsDomain k] in
-/-- **The monodromy and its inverse.** On `Hₙ(F)`, `det (𝟙 - (φ⁻¹)_*) ≠ 0` exactly when
-`det (𝟙 - φ_*) ≠ 0`, since `(φ⁻¹)_*` and `φ_*` are mutually inverse
-(`LinearMap.det_id_sub_ne_zero_iff_of_comp_eq_id`). -/
+/-- *The monodromy and its inverse.* On $`H_n(F)`, $`\det(\mathbb{1} - (\varphi^{-1})_*) \neq 0`
+exactly when $`\det(\mathbb{1} - \varphi_*) \neq 0`, since $`(\varphi^{-1})_*` and $`\varphi_*` are
+mutually inverse ({name}`LinearMap.det_id_sub_ne_zero_iff_of_comp_eq_id`). -/
 theorem det_id_sub_homologyMap_monodromyChainMap_symm_ne_zero_iff (n : ℕ) :
     (LinearMap.id -
       (homologyMap (monodromyChainMap φ.symm (ModuleCat.of k k)) n).hom).det ≠ 0 ↔
@@ -97,16 +112,18 @@ theorem det_id_sub_homologyMap_monodromyChainMap_symm_ne_zero_iff (n : ℕ) :
 
 omit [IsDomain k] in
 variable {φ} in
-/-- If `det (𝟙 - φ_*) ≠ 0` on `Hₙ(F)`, then `det (𝟙 - (φ⁻¹)_*) ≠ 0` there. -/
+/-- If $`\det(\mathbb{1} - \varphi_*) \neq 0` on $`H_n(F)`, then
+$`\det(\mathbb{1} - (\varphi^{-1})_*) \neq 0` there. -/
 theorem det_id_sub_homologyMap_monodromyChainMap_symm_ne_zero {n : ℕ}
     (h : (LinearMap.id - (homologyMap (monodromyChainMap φ (ModuleCat.of k k)) n).hom).det ≠ 0) :
     (LinearMap.id -
       (homologyMap (monodromyChainMap φ.symm (ModuleCat.of k k)) n).hom).det ≠ 0 :=
   (det_id_sub_homologyMap_monodromyChainMap_symm_ne_zero_iff φ n).2 h
 
-/-- **The kernel of the Wang connecting morphism is the torsion.** If `H₁(F)` is free of finite
-rank and `det (𝟙 - φ_*) ≠ 0` on it, the kernel of `δ : H₁(T_φ) ⟶ H₀(F)` is the torsion
-submodule of `H₁(T_φ)`. -/
+/-- *The kernel of the Wang connecting morphism is the torsion.* If $`H_1(F)` is free of finite rank
+and $`\det(\mathbb{1} - \varphi_*) \neq 0` on it, the kernel of
+$`\delta : H_1(T_{\varphi}) \longrightarrow H_0(F)` is the torsion submodule of $`H_1(T_{\varphi})`.
+-/
 theorem ker_wangδ_zero_eq_torsion
     [Module.Free k ((((singularChainComplexFunctor (ModuleCat.{w} k)).obj
       (ModuleCat.of k k)).obj (TopCat.of F)).homology 1)]
@@ -127,9 +144,11 @@ variable [Module.Free k ((((singularChainComplexFunctor (ModuleCat.{w} k)).obj
   [Module.Finite k ((((singularChainComplexFunctor (ModuleCat.{w} k)).obj
     (ModuleCat.of k k)).obj (TopCat.of F)).homology 1)]
 
-/-- **The first homology of a mapping torus modulo torsion.** If `F` is path-connected, `H₁(F)` is
-free of finite rank and `det (𝟙 - φ_*) ≠ 0` on it, the Wang connecting morphism induces an
-isomorphism `H₁(T_φ) ⧸ torsion ≃ H₀(F)`, and `H₀(F) ≅ k` by the augmentation. -/
+/-- *The first homology of a mapping torus modulo torsion.* If {lean}`F` is path-connected,
+$`H_1(F)` is free of finite rank and $`\det(\mathbb{1} - \varphi_*) \neq 0` on it, the Wang
+connecting morphism induces an isomorphism
+$`H_1(T_{\varphi}) / \operatorname{torsion} \simeq H_0(F)`, and $`H_0(F) \cong k` by the
+augmentation. -/
 def homologyOneQuotTorsionEquiv
     (hdet : (LinearMap.id -
       (homologyMap (monodromyChainMap φ (ModuleCat.of k k)) 1).hom).det ≠ 0) :
@@ -143,7 +162,8 @@ def homologyOneQuotTorsionEquiv
     ((wangδ φ (ModuleCat.of k k) 0).hom.quotKerEquivOfSurjective
       ((ModuleCat.epi_iff_surjective _).1 inferInstance))
 
-/-- The isomorphism `homologyOneQuotTorsionEquiv` sends the class of `c` to `δ c`. -/
+/-- The isomorphism {name}`homologyOneQuotTorsionEquiv` sends the class of {lean}`c` to $`\delta c`.
+-/
 @[simp]
 theorem homologyOneQuotTorsionEquiv_mk
     (hdet : (LinearMap.id -
@@ -156,11 +176,12 @@ theorem homologyOneQuotTorsionEquiv_mk
 
 variable (M : ModuleCat.{w} k) [Module.IsTorsionFree k M]
 
-/-- **Morphisms out of the first homology of a mapping torus.** If `F` is path-connected, `H₁(F)`
-is free of finite rank and `det (𝟙 - φ_*) ≠ 0` on it, then for a torsion-free module `M` every
-morphism `H₁(T_φ) ⟶ M` factors uniquely through the Wang connecting morphism
-`δ : H₁(T_φ) ⟶ H₀(F)`: precomposition with `δ` is a bijection
-`Hom(H₀(F), M) ≃ Hom(H₁(T_φ), M)`. -/
+/-- *Morphisms out of the first homology of a mapping torus.* If {lean}`F` is path-connected,
+$`H_1(F)` is free of finite rank and $`\det(\mathbb{1} - \varphi_*) \neq 0` on it, then for a
+torsion-free module {lean}`M` every morphism $`H_1(T_{\varphi}) \longrightarrow M` factors uniquely
+through the Wang connecting morphism $`\delta : H_1(T_{\varphi}) \longrightarrow H_0(F)`:
+precomposition with $`\delta` is a bijection
+$`\operatorname{Hom}(H_0(F), M) \simeq \operatorname{Hom}(H_1(T_{\varphi}), M)`. -/
 theorem bijective_leftComp_wangδ_zero
     (hdet : (LinearMap.id -
       (homologyMap (monodromyChainMap φ (ModuleCat.of k k)) 1).hom).det ≠ 0) :
@@ -174,11 +195,12 @@ theorem bijective_leftComp_wangδ_zero
     ModuleCat.hom_ext (LinearMap.ext fun c ↦ ?_)⟩
   simp [-homologyOneQuotTorsionEquiv_mk, ← homologyOneQuotTorsionEquiv_mk φ hdet c]
 
-/-- **The first cohomology of a mapping torus, as morphisms out of `H₀(F)`.** If `F` is
-path-connected, `H₁(F)` is free of finite rank and `det (𝟙 - φ_*) ≠ 0` on it, then for a
-torsion-free module `M` the first cohomology `H¹(T_φ; M)` is `Hom(H₀(F), M)`: a class corresponds
-to the morphism through which its Kronecker evaluation on `H₁(T_φ)` factors via the Wang connecting
-morphism (`TauCeti.MappingTorus.wangδ_zero_comp_cohomologyOneEquivHom`). -/
+/-- *The first cohomology of a mapping torus, as morphisms out of $`H_0(F)`.* If {lean}`F` is
+path-connected, $`H_1(F)` is free of finite rank and $`\det(\mathbb{1} - \varphi_*) \neq 0` on it,
+then for a torsion-free module {lean}`M` the first cohomology $`H^1(T_{\varphi}; M)` is
+$`\operatorname{Hom}(H_0(F), M)`: a class corresponds to the morphism through which its Kronecker
+evaluation on $`H_1(T_{\varphi})` factors via the Wang connecting morphism
+({forward}`TauCeti.MappingTorus.wangδ_zero_comp_cohomologyOneEquivHom`). -/
 def cohomologyOneEquivHom
     (hdet : (LinearMap.id -
       (homologyMap (monodromyChainMap φ (ModuleCat.of k k)) 1).hom).det ≠ 0) :
@@ -192,8 +214,8 @@ def cohomologyOneEquivHom
         exact ModuleCat.projective_of_free (Module.Free.chooseBasis k _))).trans
     (LinearEquiv.ofBijective _ (bijective_leftComp_wangδ_zero φ M hdet)).symm
 
-/-- The Kronecker evaluation of a class of `H¹(T_φ; M)` is the Wang connecting morphism followed
-by the morphism `cohomologyOneEquivHom` assigns to the class. -/
+/-- The Kronecker evaluation of a class of $`H^1(T_{\varphi}; M)` is the Wang connecting morphism
+followed by the morphism {name}`cohomologyOneEquivHom` assigns to the class. -/
 @[simp, reassoc]
 theorem wangδ_zero_comp_cohomologyOneEquivHom
     (hdet : (LinearMap.id -
@@ -203,8 +225,8 @@ theorem wangδ_zero_comp_cohomologyOneEquivHom
       (TopCat.of (MappingTorus φ)).singularKronecker k 1 α :=
   (LinearEquiv.ofBijective _ (bijective_leftComp_wangδ_zero φ M hdet)).apply_symm_apply _
 
-/-- The Kronecker evaluation of the class that `cohomologyOneEquivHom` assigns to a morphism
-`g : H₀(F) ⟶ M` is the Wang connecting morphism followed by `g`. -/
+/-- The Kronecker evaluation of the class that {name}`cohomologyOneEquivHom` assigns to a morphism
+$`g : H_0(F) \longrightarrow M` is the Wang connecting morphism followed by {lean}`g`. -/
 @[simp, reassoc]
 theorem singularKronecker_cohomologyOneEquivHom_symm
     (hdet : (LinearMap.id -
@@ -215,14 +237,17 @@ theorem singularKronecker_cohomologyOneEquivHom_symm
       wangδ φ (ModuleCat.of k k) 0 ≫ g := by
   rw [← wangδ_zero_comp_cohomologyOneEquivHom φ M hdet, LinearEquiv.apply_symm_apply]
 
-/-- **The first cohomology of a mapping torus.** If `F` is path-connected, `H₁(F)` is free of
-finite rank and `det (𝟙 - φ_*) ≠ 0` on it, then for a torsion-free module `M`,
-`H¹(T_φ; M) ≃ M`. The class corresponding to `m` evaluates on `c ∈ H₁(T_φ)` to `ε(δ c) • m`,
-with `δ` the Wang connecting morphism and `ε` the augmentation of `H₀(F)`
-(`TauCeti.MappingTorus.singularKronecker_cohomologyOneEquiv_symm_apply`). With `k = M = ℤ` and a
-closed orientable surface `F`, this is `H¹(Y_φ; ℤ) ≅ ℤ` when the integral determinant
-`det (1 - φ_*)` is nonzero, which is the condition `b₁(Y_φ) = 1` over `ℚ`
-(`TauCeti.MappingTorus.finrank_homology_one_eq_one_iff_det_int_ne_zero`). -/
+/-- *The first cohomology of a mapping torus.* If {lean}`F` is path-connected, $`H_1(F)` is free of
+finite rank and $`\det(\mathbb{1} - \varphi_*) \neq 0` on it, then for a torsion-free module
+{lean}`M`, $`H^1(T_{\varphi}; M) \simeq M`. The class corresponding to $`m` evaluates on
+$`c \in H_1(T_{\varphi})` to $`\varepsilon(\delta c) \cdot m`, with $`\delta` the Wang connecting
+morphism and $`\varepsilon` the augmentation of $`H_0(F)`
+({forward}`TauCeti.MappingTorus.singularKronecker_cohomologyOneEquiv_symm_apply`). With
+$`k = M = \mathbb{Z}` and a closed orientable surface {lean}`F`, this is
+$`H^1(Y_{\varphi}; \mathbb{Z}) \cong \mathbb{Z}` when the integral determinant
+$`\det(1 - \varphi_*)` is nonzero, which is the condition $`b_1(Y_{\varphi}) = 1` over $`\mathbb{Q}`
+({name (scope := "TauCeti.AlgebraicTopology.Singular.MappingTorus.Rank")}`TauCeti.MappingTorus.finrank_homology_one_eq_one_iff_det_int_ne_zero`).
+-/
 def cohomologyOneEquiv
     (hdet : (LinearMap.id -
       (homologyMap (monodromyChainMap φ (ModuleCat.of k k)) 1).hom).det ≠ 0) :
@@ -233,8 +258,8 @@ def cohomologyOneEquiv
         (asIso ((TopCat.of F).singularHomology₀ε (ModuleCat.of k k))).toLinearEquiv
         (LinearEquiv.refl k M)).trans (LinearMap.ringLmapEquivSelf k k M)))
 
-/-- `cohomologyOneEquiv` sends a class to the value at `ε⁻¹ 1` of the morphism
-`H₀(F) ⟶ M` that `cohomologyOneEquivHom` assigns to it. -/
+/-- {name}`cohomologyOneEquiv` sends a class to the value at $`\varepsilon^{-1} 1` of the morphism
+$`H_0(F) \longrightarrow M` that {name}`cohomologyOneEquivHom` assigns to it. -/
 theorem cohomologyOneEquiv_apply
     (hdet : (LinearMap.id -
       (homologyMap (monodromyChainMap φ (ModuleCat.of k k)) 1).hom).det ≠ 0)
@@ -243,8 +268,9 @@ theorem cohomologyOneEquiv_apply
       ((inv ((TopCat.of F).singularHomology₀ε (ModuleCat.of k k))).hom 1) :=
   (rfl)
 
-/-- The class of `H¹(T_φ; M)` corresponding to `m ∈ M` evaluates on `c ∈ H₁(T_φ)` to `ε(δ c) • m`,
-where `δ` is the Wang connecting morphism and `ε` the augmentation of `H₀(F)`. -/
+/-- The class of $`H^1(T_{\varphi}; M)` corresponding to $`m \in M` evaluates on
+$`c \in H_1(T_{\varphi})` to $`\varepsilon(\delta c) \cdot m`, where $`\delta` is the Wang
+connecting morphism and $`\varepsilon` the augmentation of $`H_0(F)`. -/
 @[simp]
 theorem singularKronecker_cohomologyOneEquiv_symm_apply
     (hdet : (LinearMap.id -

@@ -12,60 +12,72 @@ public import TauCeti.LinearAlgebra.Determinant.Basic
 public import TauCeti.Algebra.Module.Torsion.Basic
 public import TauCeti.LinearAlgebra.FreeModule.SmithSubquotient
 public import Mathlib.RingTheory.Ideal.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The torsion of the homology of a mapping torus
 
-Let `φ : F ≃ₜ F` be a homeomorphism and `T_φ` its mapping torus, with singular homology taken
-with coefficients in a commutative ring `k`. The Wang sequence
+Let $`\varphi \colon F \simeq_{t} F` be a homeomorphism and $`T_{\varphi}` its mapping torus, with
+singular homology taken with coefficients in a commutative ring $`k`. The Wang sequence
 
-  `Hₙ₊₁(F) ⟶ Hₙ₊₁(F) ⟶ Hₙ₊₁(T_φ) ⟶ Hₙ(F) ⟶ Hₙ(F)`,
+  $`H_{n+1}(F) \longrightarrow H_{n+1}(F) \longrightarrow H_{n+1}(T_{\varphi}) \longrightarrow H_n(F) \longrightarrow H_n(F)`,
 
-with maps `𝟙 - φ_*`, the fibre inclusion and the Wang connecting morphism, identifies the image of
-the fibre in `Hₙ₊₁(T_φ)` with the cokernel of `𝟙 - φ_*` on `Hₙ₊₁(F)`
-(`TauCeti.MappingTorus.wangCokernelEquiv`).
+with maps $`\mathbb{1} - \varphi_*`, the fibre inclusion and the Wang connecting morphism,
+identifies the image of the fibre in $`H_{n+1}(T_{\varphi})` with the cokernel of
+$`\mathbb{1} - \varphi_*` on $`H_{n+1}(F)` ({name}`TauCeti.MappingTorus.wangCokernelEquiv`).
 
-Suppose `k` is a domain, `Hₙ₊₁(F)` is free of finite rank, `det (𝟙 - φ_*) ≠ 0` on it, and
-`Hₙ(F)` is torsion-free. The cokernel of `𝟙 - φ_*` is then killed by `det (𝟙 - φ_*)`, while the
-quotient of `Hₙ₊₁(T_φ)` by the image of the fibre embeds in `Hₙ(F)`. Hence the image of the fibre
-is exactly the torsion submodule of `Hₙ₊₁(T_φ)`. Over a principal ideal domain its `Nat.card`
-equals that of `k ⧸ (det (𝟙 - φ_*))`, and over `ℤ` it is finite of order `|det (𝟙 - φ_*)|`.
+Suppose $`k` is a domain, $`H_{n+1}(F)` is free of finite rank,
+$`\det(\mathbb{1} - \varphi_*) \ne 0` on it, and $`H_n(F)` is torsion-free. The cokernel of
+$`\mathbb{1} - \varphi_*` is then killed by $`\det(\mathbb{1} - \varphi_*)`, while the quotient of
+$`H_{n+1}(T_{\varphi})` by the image of the fibre embeds in $`H_n(F)`. Hence the image of the fibre
+is exactly the torsion submodule of $`H_{n+1}(T_{\varphi})`. Over a principal ideal domain its
+{name}`Nat.card` equals that of $`k / (\det(\mathbb{1} - \varphi_*))`, and over $`\mathbb{Z}` it is
+finite of order $`|\det(\mathbb{1} - \varphi_*)|`.
 
-**Every monodromy.** Only the torsion-freeness of `Hₙ(F)` is needed to identify the torsion of
-`Hₙ₊₁(T_φ)` with the torsion of the cokernel of `𝟙 - φ_*` on `Hₙ₊₁(F)`
-(`TauCeti.MappingTorus.torsionWangCokernelEquiv`): the quotient of `Hₙ₊₁(T_φ)` by the image of
-the fibre embeds in `Hₙ(F)`, so every torsion class comes from the fibre. When `φ_*` has
-eigenvalue one, as for a surface mapping torus with first Betti number above one, the cokernel
-also has a free part, and the torsion keeps only its cyclic factors. Over a principal ideal domain,
-with `Hₙ₊₁(F)` free of finite rank, the torsion of `Hₙ₊₁(T_φ)` is `∏ j, k ⧸ (a j)` for some
-nonzero `a j`, as many as the rank of `𝟙 - φ_*`. Over `ℤ`, if the image of `𝟙 - φ_*` has a Smith
-normal form with diagonal coefficients `a j`, the torsion has order `∏ j, |a j|`. For
-`H₁(F; ℤ) = ℤ²` and `φ_* = [[1, m], [0, 1]]` with `m ≠ 0`, the image of `𝟙 - φ_*` is `mℤ × 0`,
-with Smith coefficient `m`, so the torsion of `H₁(T_φ; ℤ)` is cyclic of order `|m|`, although
-`det (𝟙 - φ_*) = 0`.
+*Every monodromy.* Only the torsion-freeness of $`H_n(F)` is needed to identify the torsion of
+$`H_{n+1}(T_{\varphi})` with the torsion of the cokernel of $`\mathbb{1} - \varphi_*` on
+$`H_{n+1}(F)` ({forward}`TauCeti.MappingTorus.torsionWangCokernelEquiv`): the quotient of
+$`H_{n+1}(T_{\varphi})` by the image of the fibre embeds in $`H_n(F)`, so every torsion class comes
+from the fibre. When $`\varphi_*` has eigenvalue one, as for a surface mapping torus with first
+Betti number above one, the cokernel also has a free part, and the torsion keeps only its cyclic
+factors. Over a principal ideal domain, with $`H_{n+1}(F)` free of finite rank, the torsion of
+$`H_{n+1}(T_{\varphi})` is $`\prod_j k / (a(j))` for some nonzero $`a(j)`, as many as the rank of
+$`\mathbb{1} - \varphi_*`. Over $`\mathbb{Z}`, if the image of $`\mathbb{1} - \varphi_*` has a Smith
+normal form with diagonal coefficients $`a(j)`, the torsion has order $`\prod_j |a(j)|`. For
+$`H_1(F; \mathbb{Z}) = \mathbb{Z}^2` and $`\varphi_* = \begin{pmatrix} 1 & m \\ 0 & 1 \end{pmatrix}`
+with $`m \ne 0`, the image of $`\mathbb{1} - \varphi_*` is $`m\mathbb{Z} \times 0`, with Smith
+coefficient $`m`, so the torsion of $`H_1(T_{\varphi}; \mathbb{Z})` is cyclic of order $`|m|`,
+although $`\det(\mathbb{1} - \varphi_*) = 0`.
 
-In degree one the torsion-freeness hypothesis always holds, since `H₀(F)` is free on the path
-components of `F`. When `H₁(F; ℤ)` is free of finite rank, as for a closed orientable surface, and
-`φ_*` has no eigenvalue one on it, this computes the torsion subgroup of `H₁(T_φ; ℤ)` as the
-cokernel of `1 - φ_*`, and its order as `|det (1 - φ_*)|`.
+In degree one the torsion-freeness hypothesis always holds, since $`H_0(F)` is free on the path
+components of $`F`. When $`H_1(F; \mathbb{Z})` is free of finite rank, as for a closed orientable
+surface, and $`\varphi_*` has no eigenvalue one on it, this computes the torsion subgroup of
+$`H_1(T_{\varphi}; \mathbb{Z})` as the cokernel of $`1 - \varphi_*`, and its order as
+$`|\det(1 - \varphi_*)|`.
 
 ## Main results
 
-* `TauCeti.MappingTorus.torsion_homology_eq_range_homologyMap_fibreInclusionChainMap`: the
-  torsion submodule of `Hₙ₊₁(T_φ)` is the image of the fibre, under the hypotheses above.
-* `TauCeti.MappingTorus.card_torsion_homology_eq_card_quotient_span_det`: over a principal ideal
-  domain, this torsion submodule has the same `Nat.card` as `k ⧸ (det (𝟙 - φ_*))`.
-* `TauCeti.MappingTorus.card_torsion_homology_one_eq_natAbs_det`: the integral Wang
-  torsion order, `#(H₁(T_φ; ℤ))_tors = |det (1 - φ_*)|`.
-* `TauCeti.MappingTorus.torsionWangCokernelEquiv`: for every monodromy, the torsion of
-  `Hₙ₊₁(T_φ)` is the torsion of the cokernel of `𝟙 - φ_*` on `Hₙ₊₁(F)`.
-* `TauCeti.MappingTorus.exists_torsion_homology_linearEquiv`: over a principal ideal domain it is
-  `∏ j, k ⧸ (a j)` for some nonzero `a j`, as many as the rank of `𝟙 - φ_*`.
-* `TauCeti.MappingTorus.natCard_torsion_homology_eq_prod_natAbs`: over `ℤ` its order is
-  `∏ j, |a j|` for the diagonal coefficients `a j` of a Smith normal form of the image of
-  `𝟙 - φ_*`.
+* {forward}`TauCeti.MappingTorus.torsion_homology_eq_range_homologyMap_fibreInclusionChainMap`: the
+  torsion submodule of $`H_{n+1}(T_{\varphi})` is the image of the fibre, under the hypotheses
+  above.
+* {forward}`TauCeti.MappingTorus.card_torsion_homology_eq_card_quotient_span_det`: over a principal
+  ideal domain, this torsion submodule has the same {name}`Nat.card` as
+  $`k / (\det(\mathbb{1} - \varphi_*))`.
+* {forward}`TauCeti.MappingTorus.card_torsion_homology_one_eq_natAbs_det`: the integral Wang
+  torsion order, $`\#(H_1(T_{\varphi}; \mathbb{Z}))_{\mathrm{tors}} = |\det(1 - \varphi_*)|`.
+* {forward}`TauCeti.MappingTorus.torsionWangCokernelEquiv`: for every monodromy, the torsion of
+  $`H_{n+1}(T_{\varphi})` is the torsion of the cokernel of $`\mathbb{1} - \varphi_*` on
+  $`H_{n+1}(F)`.
+* {forward}`TauCeti.MappingTorus.exists_torsion_homology_linearEquiv`: over a principal ideal domain
+  it is $`\prod_j k / (a(j))` for some nonzero $`a(j)`, as many as the rank of
+  $`\mathbb{1} - \varphi_*`.
+* {forward}`TauCeti.MappingTorus.natCard_torsion_homology_eq_prod_natAbs`: over $`\mathbb{Z}` its
+  order is $`\prod_j |a(j)|` for the diagonal coefficients $`a(j)` of a Smith normal form of the
+  image of $`\mathbb{1} - \varphi_*`.
 
-See A. Hatcher, *Algebraic Topology*, Section 2.2, for the Wang sequence of a mapping torus.
+See A. Hatcher, _Algebraic Topology_, Section 2.2, for the Wang sequence of a mapping torus.
 -/
 
 public section
@@ -80,8 +92,8 @@ namespace TauCeti.MappingTorus
 
 variable {k : Type w} [CommRing k] {F : Type w} [TopologicalSpace F] (φ : F ≃ₜ F)
 
-/-- If `Hₙ(F)` is torsion-free, every torsion class of `Hₙ₊₁(T_φ)` comes from the fibre: the Wang
-connecting morphism sends it to a torsion class of `Hₙ(F)`, hence to zero. -/
+/-- If $`H_n(F)` is torsion-free, every torsion class of $`H_{n+1}(T_{\varphi})` comes from the
+fibre: the Wang connecting morphism sends it to a torsion class of $`H_n(F)`, hence to zero. -/
 theorem torsion_homology_le_range_homologyMap_fibreInclusionChainMap (n : ℕ)
     [Module.IsTorsionFree k ((((singularChainComplexFunctor (ModuleCat.{w} k)).obj
       (ModuleCat.of k k)).obj (TopCat.of F)).homology n)] :
@@ -91,11 +103,11 @@ theorem torsion_homology_le_range_homologyMap_fibreInclusionChainMap (n : ℕ)
   rw [range_homologyMap_fibreInclusionChainMap]
   exact LinearMap.torsion_le_ker _
 
-/-- **The torsion of the homology of a mapping torus, for every monodromy.** If `Hₙ(F)` is
+/-- *The torsion of the homology of a mapping torus, for every monodromy.* If $`H_n(F)` is
 torsion-free, the map induced by the fibre inclusion identifies the torsion of the cokernel of
-`𝟙 - φ_*` on `Hₙ₊₁(F)` with the torsion of `Hₙ₊₁(T_φ)`. No hypothesis on `det (𝟙 - φ_*)` is
-made: when `φ_*` has eigenvalue one the cokernel also has a free part, which the torsion
-discards. -/
+$`\mathbb{1} - \varphi_*` on $`H_{n+1}(F)` with the torsion of $`H_{n+1}(T_{\varphi})`. No
+hypothesis on $`\det(\mathbb{1} - \varphi_*)` is made: when $`\varphi_*` has eigenvalue one the
+cokernel also has a free part, which the torsion discards. -/
 noncomputable def torsionWangCokernelEquiv (n : ℕ)
     [Module.IsTorsionFree k ((((singularChainComplexFunctor (ModuleCat.{w} k)).obj
       (ModuleCat.of k k)).obj (TopCat.of F)).homology n)] :
@@ -114,8 +126,8 @@ noncomputable def torsionWangCokernelEquiv (n : ℕ)
       rw [LinearMap.range_comp_of_range_eq_top _ (LinearEquiv.range _), Submodule.range_subtype]
       exact torsion_homology_le_range_homologyMap_fibreInclusionChainMap φ n)
 
-/-- `TauCeti.MappingTorus.torsionWangCokernelEquiv` sends the class of `x` to the image of `x`
-under the fibre inclusion. -/
+/-- {name}`TauCeti.MappingTorus.torsionWangCokernelEquiv` sends the class of {lean}`x` to the image
+of {lean}`x` under the fibre inclusion. -/
 @[simp]
 theorem coe_torsionWangCokernelEquiv_mk (n : ℕ)
     [Module.IsTorsionFree k ((((singularChainComplexFunctor (ModuleCat.{w} k)).obj
@@ -132,8 +144,8 @@ theorem coe_torsionWangCokernelEquiv_mk (n : ℕ)
 
 variable [IsDomain k]
 
-/-- If `Hₙ(F)` is free of finite rank and `det (𝟙 - φ_*) ≠ 0` on it, the image of the fibre in
-`Hₙ(T_φ)` is torsion: it is killed by `det (𝟙 - φ_*)`. -/
+/-- If $`H_n(F)` is free of finite rank and $`\det(\mathbb{1} - \varphi_*) \ne 0` on it, the image
+of the fibre in $`H_n(T_{\varphi})` is torsion: it is killed by $`\det(\mathbb{1} - \varphi_*)`. -/
 theorem range_homologyMap_fibreInclusionChainMap_le_torsion_homology (n : ℕ)
     [Module.Free k ((((singularChainComplexFunctor (ModuleCat.{w} k)).obj
       (ModuleCat.of k k)).obj (TopCat.of F)).homology n)]
@@ -150,9 +162,10 @@ theorem range_homologyMap_fibreInclusionChainMap_le_torsion_homology (n : ℕ)
     ker_homologyMap_fibreInclusionChainMap]
   exact LinearMap.det_smul_mem_range _ y
 
-/-- **The torsion of the homology of a mapping torus.** If `Hₙ₊₁(F)` is free of finite rank,
-`det (𝟙 - φ_*) ≠ 0` on it and `Hₙ(F)` is torsion-free, the torsion submodule of `Hₙ₊₁(T_φ)` is the
-image of the fibre, which `wangCokernelEquiv` identifies with the cokernel of `𝟙 - φ_*`. -/
+/-- *The torsion of the homology of a mapping torus.* If $`H_{n+1}(F)` is free of finite rank,
+$`\det(\mathbb{1} - \varphi_*) \ne 0` on it and $`H_n(F)` is torsion-free, the torsion submodule of
+$`H_{n+1}(T_{\varphi})` is the image of the fibre, which {name}`wangCokernelEquiv` identifies with
+the cokernel of $`\mathbb{1} - \varphi_*`. -/
 theorem torsion_homology_eq_range_homologyMap_fibreInclusionChainMap (n : ℕ)
     [Module.Free k ((((singularChainComplexFunctor (ModuleCat.{w} k)).obj
       (ModuleCat.of k k)).obj (TopCat.of F)).homology (n + 1))]
@@ -168,10 +181,10 @@ theorem torsion_homology_eq_range_homologyMap_fibreInclusionChainMap (n : ℕ)
   (torsion_homology_le_range_homologyMap_fibreInclusionChainMap φ n).antisymm
     (range_homologyMap_fibreInclusionChainMap_le_torsion_homology φ (n + 1) hdet)
 
-/-- **The order of the torsion of the homology of a mapping torus** over a principal ideal domain:
-under the hypotheses of `torsion_homology_eq_range_homologyMap_fibreInclusionChainMap`, the
-torsion submodule of `Hₙ₊₁(T_φ)` has the same `Nat.card` as `k ⧸ (det (𝟙 - φ_*))`. Both sides
-are `0` when these modules are infinite. -/
+/-- *The order of the torsion of the homology of a mapping torus* over a principal ideal domain:
+under the hypotheses of {name}`torsion_homology_eq_range_homologyMap_fibreInclusionChainMap`, the
+torsion submodule of $`H_{n+1}(T_{\varphi})` has the same {name}`Nat.card` as
+$`k / (\det(\mathbb{1} - \varphi_*))`. Both sides are $`0` when these modules are infinite. -/
 theorem card_torsion_homology_eq_card_quotient_span_det [IsPrincipalIdealRing k] (n : ℕ)
     [Module.Free k ((((singularChainComplexFunctor (ModuleCat.{w} k)).obj
       (ModuleCat.of k k)).obj (TopCat.of F)).homology (n + 1))]
@@ -189,8 +202,9 @@ theorem card_torsion_homology_eq_card_quotient_span_det [IsPrincipalIdealRing k]
     ← Nat.card_congr (wangCokernelEquiv φ (n + 1)).toEquiv,
     LinearMap.card_quotient_range_eq_card_quotient_span_det hdet]
 
-/-- In degree one, the torsion of `H₁(T_φ)` is the image of the fibre whenever `H₁(F)` is free of
-finite rank and `det (𝟙 - φ_*) ≠ 0` on it; no hypothesis on `H₀(F)` is needed, since it is free. -/
+/-- In degree one, the torsion of $`H_1(T_{\varphi})` is the image of the fibre whenever $`H_1(F)`
+is free of finite rank and $`\det(\mathbb{1} - \varphi_*) \ne 0` on it; no hypothesis on $`H_0(F)`
+is needed, since it is free. -/
 theorem torsion_homology_one_eq_range_homologyMap_fibreInclusionChainMap
     [Module.Free k ((((singularChainComplexFunctor (ModuleCat.{w} k)).obj
       (ModuleCat.of k k)).obj (TopCat.of F)).homology 1)]
@@ -203,8 +217,9 @@ theorem torsion_homology_one_eq_range_homologyMap_fibreInclusionChainMap
       LinearMap.range (homologyMap (fibreInclusionChainMap φ (ModuleCat.of k k)) 1).hom :=
   torsion_homology_eq_range_homologyMap_fibreInclusionChainMap φ 0 hdet
 
-/-- **The integral Wang torsion order.** If `H₁(F; ℤ)` is free of finite rank and
-`det (1 - φ_*) ≠ 0` on it, the torsion subgroup of `H₁(T_φ; ℤ)` has order `|det (1 - φ_*)|`. -/
+/-- *The integral Wang torsion order.* If $`H_1(F; \mathbb{Z})` is free of finite rank and
+$`\det(1 - \varphi_*) \ne 0` on it, the torsion subgroup of $`H_1(T_{\varphi}; \mathbb{Z})` has
+order $`|\det(1 - \varphi_*)|`. -/
 theorem card_torsion_homology_one_eq_natAbs_det {F : Type} [TopologicalSpace F]
     (φ : F ≃ₜ F)
     [Module.Free ℤ ((((singularChainComplexFunctor (ModuleCat.{0} ℤ)).obj
@@ -219,10 +234,10 @@ theorem card_torsion_homology_one_eq_natAbs_det {F : Type} [TopologicalSpace F]
   rw [card_torsion_homology_eq_card_quotient_span_det φ 0 hdet, ← Int.span_natAbs,
     Int.card_ideal_quot]
 
-/-- **The torsion of the homology of a mapping torus over a principal ideal domain, for every
-monodromy.** If `Hₙ₊₁(F)` is free of finite rank and `Hₙ(F)` is torsion-free, the torsion of
-`Hₙ₊₁(T_φ)` is a product `∏ j, k ⧸ (a j)` of cyclic modules for some nonzero `a j`, as many as
-the rank of `𝟙 - φ_*` on `Hₙ₊₁(F)`. -/
+/-- *The torsion of the homology of a mapping torus over a principal ideal domain, for every
+monodromy.* If $`H_{n+1}(F)` is free of finite rank and $`H_n(F)` is torsion-free, the torsion of
+$`H_{n+1}(T_{\varphi})` is a product $`\prod_j k / (a(j))` of cyclic modules for some nonzero
+$`a(j)`, as many as the rank of $`\mathbb{1} - \varphi_*` on $`H_{n+1}(F)`. -/
 theorem exists_torsion_homology_linearEquiv [IsPrincipalIdealRing k] (n : ℕ)
     [Module.Free k ((((singularChainComplexFunctor (ModuleCat.{w} k)).obj
       (ModuleCat.of k k)).obj (TopCat.of F)).homology (n + 1))]
@@ -242,11 +257,12 @@ theorem exists_torsion_homology_linearEquiv [IsPrincipalIdealRing k] (n : ℕ)
   exact ⟨r, snf.a, by rw [Module.finrank_eq_card_basis snf.bN, Fintype.card_fin],
     snf.a_ne_zero, ⟨(torsionWangCokernelEquiv φ n).symm.trans snf.torsionQuotientEquiv⟩⟩
 
-/-- **The order of the torsion of the integral homology of a mapping torus, for every
-monodromy.** If `Hₙ(F; ℤ)` is torsion-free and the image of `𝟙 - φ_*` in `Hₙ₊₁(F; ℤ)` has a Smith
-normal form with diagonal coefficients `a j`, the torsion subgroup of `Hₙ₊₁(T_φ; ℤ)` has
-`∏ j, |a j|` elements. When `det (𝟙 - φ_*) ≠ 0` this product is `|det (𝟙 - φ_*)|`, as in
-`TauCeti.MappingTorus.card_torsion_homology_one_eq_natAbs_det`. -/
+/-- *The order of the torsion of the integral homology of a mapping torus, for every monodromy.* If
+$`H_n(F; \mathbb{Z})` is torsion-free and the image of $`\mathbb{1} - \varphi_*` in
+$`H_{n+1}(F; \mathbb{Z})` has a Smith normal form with diagonal coefficients $`a(j)`, the torsion
+subgroup of $`H_{n+1}(T_{\varphi}; \mathbb{Z})` has $`\prod_j |a(j)|` elements. When
+$`\det(\mathbb{1} - \varphi_*) \ne 0` this product is $`|\det(\mathbb{1} - \varphi_*)|`, as in
+{name}`TauCeti.MappingTorus.card_torsion_homology_one_eq_natAbs_det`. -/
 theorem natCard_torsion_homology_eq_prod_natAbs {F : Type} [TopologicalSpace F] (φ : F ≃ₜ F)
     (n : ℕ)
     [Module.IsTorsionFree ℤ ((((singularChainComplexFunctor (ModuleCat.{0} ℤ)).obj

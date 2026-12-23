@@ -9,76 +9,84 @@ public import TauCeti.AlgebraicTopology.Singular.JordanBrouwer
 public import Mathlib.Topology.Compactification.OnePoint.Sphere
 import TauCeti.Analysis.Normed.Module.Connected
 import TauCeti.Topology.Connected.PathConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariance of domain
 
-Brouwer's **invariance of domain**: a continuous injective map from an open subset of `ℝⁿ` to
-`ℝⁿ` has open image. More generally, let `M` and `N` be topological manifolds without boundary,
-charted on finite-dimensional real normed spaces of the same dimension. Then a map `f : M → N`
-which is continuous and injective on an open set `U` maps `U` to an open set
-(`IsOpen.image_of_continuousOn_of_injOn`), and a continuous injection `M → N` is an open
-embedding (`Continuous.isOpenEmbedding_of_injective`).
+Brouwer's *invariance of domain*: a continuous injective map from an open subset of $`\mathbb{R}^n`
+to $`\mathbb{R}^n` has open image. More generally, let $`M` and $`N` be topological manifolds
+without boundary, charted on finite-dimensional real normed spaces of the same dimension. Then a map
+$`f : M \to N` which is continuous and injective on an open set $`U` maps $`U` to an open set
+({forward}`IsOpen.image_of_continuousOn_of_injOn`), and a continuous injection $`M \to N` is an open
+embedding ({forward}`Continuous.isOpenEmbedding_of_injective`).
 
-Consequently, interiors of subsets are intrinsic: if `A ⊆ M` and `B ⊆ N` are homeomorphic, a
-point of `A` lies in the interior of `A` exactly when its image lies in the interior of `B`
-(`Homeomorph.coe_apply_mem_interior_iff`), and likewise for frontiers
-(`Homeomorph.coe_apply_mem_frontier_iff`). This identifies, for instance, the boundary surface of
-a handlebody embedded in a `3`-manifold with the frontier of its image.
+Consequently, interiors of subsets are intrinsic: if $`A \subseteq M` and $`B \subseteq N` are
+homeomorphic, a point of $`A` lies in the interior of $`A` exactly when its image lies in the
+interior of $`B` ({forward}`Homeomorph.coe_apply_mem_interior_iff`), and likewise for frontiers
+({forward}`Homeomorph.coe_apply_mem_frontier_iff`). This identifies, for instance, the boundary
+surface of a handlebody embedded in a $`3`-manifold with the frontier of its image.
 
-The proof is the one in Hatcher. Embed the target `F` in the sphere `Sⁿ`, its one-point
-compactification (`onePointEquivSphereOfFinrankEq`). For a closed ball `D` in the domain on which
-`f` is continuous and injective, with boundary sphere `S`, the complement of `f(S)` in `Sⁿ` is
-not connected by the Jordan–Brouwer separation theorem
-(`TauCeti.not_isPreconnected_compl_range_sphere`). It is the disjoint union of the
-complement of `f(D)`, which is path connected because it is acyclic
-(`TauCeti.isPathConnected_sphere_compl_range_closedBall`), and of the image of the
-open ball, which is path connected as the image of a convex set. So these are its two path
-components, and the image of the open ball is open, as a path component of an open subset of a
-manifold.
+The proof is the one in Hatcher. Embed the target $`F` in the sphere $`S^n`, its one-point
+compactification ({name}`onePointEquivSphereOfFinrankEq`). For a closed ball $`D` in the domain on
+which $`f` is continuous and injective, with boundary sphere $`S`, the complement of $`f(S)` in
+$`S^n` is not connected by the Jordan–Brouwer separation theorem
+({name}`TauCeti.not_isPreconnected_compl_range_sphere`). It is the disjoint union of the complement
+of $`f(D)`, which is path connected because it is acyclic
+({name}`TauCeti.isPathConnected_sphere_compl_range_closedBall`), and of the image of the open ball,
+which is path connected as the image of a convex set. So these are its two path components, and the
+image of the open ball is open, as a path component of an open subset of a manifold.
 
-For maps between finite-dimensional real normed spaces of the same dimension, the image of `U` is
-still open when `f` is injective on `U` only away from a compact fibre `M = U ∩ f⁻¹{p}` of a single
-point `p`, in M. Brown's language the only *inverse set* of `f` on `U`
-(`IsOpen.image_of_continuousOn_of_injOn_sdiff`, the one-inverse-set case of Brown's Theorem 0).
-Away from `p` this is invariance of domain, applied to `U \ M`. At a value `p` of `f` on `U`,
-choose a compact `K ⊆ U` with `M` in its interior `V`. A small ball `ball p r` around `p` misses
-the image of `K \ V`, so within it the image of `V \ M` is relatively closed in the punctured ball
-and open. In dimension at least two the punctured ball is connected, and the image of `V \ M`
-accumulates at `p`, so it fills the punctured ball. In dimension one the punctured ball has two
-sides; if the image of `V \ M` filled only one, then the segments leaving `M` in the two
-directions of `E` would cross the same values near `p`, contradicting injectivity.
+For maps between finite-dimensional real normed spaces of the same dimension, the image of $`U` is
+still open when $`f` is injective on $`U` only away from a compact fibre $`M = U \cap f^{-1}\{p\}`
+of a single point $`p`, in M. Brown's language the only _inverse set_ of $`f` on $`U`
+({forward}`IsOpen.image_of_continuousOn_of_injOn_sdiff`, the one-inverse-set case of Brown's Theorem
+0). Away from $`p` this is invariance of domain, applied to $`U \setminus M`. At a value $`p` of
+$`f` on $`U`, choose a compact $`K \subseteq U` with $`M` in its interior $`V`. A small ball
+$`\operatorname{ball}(p, r)` around $`p` misses the image of $`K \setminus V`, so within it the
+image of $`V \setminus M` is relatively closed in the punctured ball and open. In dimension at least
+two the punctured ball is connected, and the image of $`V \setminus M` accumulates at $`p`, so it
+fills the punctured ball. In dimension one the punctured ball has two sides; if the image of
+$`V \setminus M` filled only one, then the segments leaving $`M` in the two directions of $`E` would
+cross the same values near $`p`, contradicting injectivity.
 
 ## Main results
 
-* `IsOpen.image_of_continuousOn_of_injOn`: **invariance of domain** for manifolds without
+* {forward}`IsOpen.image_of_continuousOn_of_injOn`: *invariance of domain* for manifolds without
   boundary modelled on finite-dimensional real normed spaces of the same dimension, and
-  `IsOpen.image_of_continuousOn_of_injOn_of_isRCLikeNormedField` its form over `ℝ` or `ℂ`.
-* `Continuous.isOpenEmbedding_of_injective`: a continuous injection between such manifolds is an
-  open embedding, and `IsOpen.isOpenEmbedding_domRestrict_of_continuousOn_of_injOn` is its form for
-  a map continuous and injective on an open set.
-* `IsOpen.image_of_continuousOn_of_injOn_of_mapsTo`: invariance of domain for maps into an open
-  subset of an arbitrary space which is homeomorphic to such a manifold.
-* `IsOpen.image_mem_nhdsWithin_of_continuousOn_of_injOn`: invariance of domain read through
-  coordinates continuous and injective on a subset `Z` of an arbitrary space; the image is a
-  neighbourhood in `Z` of each of its points.
-* `Continuous.surjective_of_injective`: a continuous injection of a compact manifold into a
+  {forward}`IsOpen.image_of_continuousOn_of_injOn_of_isRCLikeNormedField` its form over
+  $`\mathbb{R}` or $`\mathbb{C}`.
+* {forward}`Continuous.isOpenEmbedding_of_injective`: a continuous injection between such manifolds
+  is an open embedding, and {forward}`IsOpen.isOpenEmbedding_domRestrict_of_continuousOn_of_injOn`
+  is its form for a map continuous and injective on an open set.
+* {forward}`IsOpen.image_of_continuousOn_of_injOn_of_mapsTo`: invariance of domain for maps into an
+  open subset of an arbitrary space which is homeomorphic to such a manifold.
+* {forward}`IsOpen.image_mem_nhdsWithin_of_continuousOn_of_injOn`: invariance of domain read through
+  coordinates continuous and injective on a subset $`Z` of an arbitrary space; the image is a
+  neighbourhood in $`Z` of each of its points.
+* {forward}`Continuous.surjective_of_injective`: a continuous injection of a compact manifold into a
   connected manifold of the same dimension is surjective.
-* `Homeomorph.coe_apply_mem_interior_iff` and `Homeomorph.coe_apply_mem_frontier_iff`: a
-  homeomorphism between subsets of such manifolds matches their interiors and their frontiers.
-* `IsOpen.finrank_le_of_continuousOn_of_injOn`: **invariance of dimension**, a map continuous and
-  injective on a nonempty open subset of `ℝᵐ` with values in `ℝⁿ` forces `m ≤ n`.
-* `Topology.IsOpenEmbedding.finrank_le_of_isEmbedding` and `Topology.IsOpenEmbedding.finrank_eq`:
-  its form for embeddings, a nonempty open subset of `ℝᵐ` embeds into `ℝⁿ` only if `m ≤ n`.
-* `IsOpen.image_of_continuousOn_of_injOn_sdiff`: the image of an open set of a normed space under a
-  map injective on it away from one compact fibre is open (Brown's Theorem 0 for one inverse set).
+* {forward}`Homeomorph.coe_apply_mem_interior_iff` and
+  {forward}`Homeomorph.coe_apply_mem_frontier_iff`: a homeomorphism between subsets of such
+  manifolds matches their interiors and their frontiers.
+* {forward}`IsOpen.finrank_le_of_continuousOn_of_injOn`: *invariance of dimension*, a map continuous
+  and injective on a nonempty open subset of $`\mathbb{R}^m` with values in $`\mathbb{R}^n` forces
+  $`m \le n`.
+* {forward}`Topology.IsOpenEmbedding.finrank_le_of_isEmbedding` and
+  {forward}`Topology.IsOpenEmbedding.finrank_eq`: its form for embeddings, a nonempty open subset of
+  $`\mathbb{R}^m` embeds into $`\mathbb{R}^n` only if $`m \le n`.
+* {forward}`IsOpen.image_of_continuousOn_of_injOn_sdiff`: the image of an open set of a normed space
+  under a map injective on it away from one compact fibre is open (Brown's Theorem 0 for one inverse
+  set).
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.B, Theorem 2B.3.
-* L. E. J. Brouwer, *Beweis der Invarianz des n-dimensionalen Gebiets*, Math. Ann. 71 (1912),
+* A. Hatcher, _Algebraic Topology_, Section 2.B, Theorem 2B.3.
+* L. E. J. Brouwer, _Beweis der Invarianz des n-dimensionalen Gebiets_, Math. Ann. 71 (1912),
   305–313.
-* M. Brown, *A proof of the generalized Schoenflies theorem*, Bull. Amer. Math. Soc. 66 (1960),
+* M. Brown, _A proof of the generalized Schoenflies theorem_, Bull. Amer. Math. Soc. 66 (1960),
   74–76, Theorem 0.
 -/
 
@@ -91,7 +99,7 @@ namespace TauCeti
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- **Invariance of domain, local form on the unit ball.** If `f` is continuous and injective on
+/-- *Invariance of domain, local form on the unit ball.* If {lean}`f` is continuous and injective on
 the closed unit ball of a finite-dimensional real normed space, with values in a normed space of
 the same dimension, then the image of the open unit ball is open. -/
 private theorem isOpen_image_ball_zero_one (hEF : finrank ℝ E = finrank ℝ F) {f : E → F}
@@ -152,7 +160,7 @@ private theorem isOpen_image_ball_zero_one (hEF : finrank ℝ E = finrank ℝ F)
   rw [← preimage_image_eq (f '' ball 0 1) hj.injective, ← image_comp]
   exact (hcomp ▸ hA.pathComponentIn _ : IsOpen B).preimage hj.continuous
 
-/-- **Invariance of domain, local form.** If `f` is continuous and injective on a closed ball of
+/-- *Invariance of domain, local form.* If {lean}`f` is continuous and injective on a closed ball of
 positive radius in a finite-dimensional real normed space, with values in a normed space of the
 same dimension, then the image of the open ball is open. -/
 private theorem isOpen_image_ball (hEF : finrank ℝ E = finrank ℝ F) {f : E → F} {x : E} {r : ℝ}
@@ -173,9 +181,9 @@ private theorem isOpen_image_ball (hEF : finrank ℝ E = finrank ℝ F) {f : E �
     (hinj.comp ha_inj.injOn ha_maps)
   rwa [image_comp, ha_ball] at this
 
-/-- **Invariance of domain for normed spaces.** If `f` is continuous and injective on an open set
-`V` of a finite-dimensional real normed space, with values in a normed space of the same
-dimension, then `f '' V` is open. -/
+/-- *Invariance of domain for normed spaces.* If {lean}`f` is continuous and injective on an open
+set {lean}`V` of a finite-dimensional real normed space, with values in a normed space of the same
+dimension, then $`f '' V` is open. -/
 private theorem isOpen_image_of_continuousOn_of_injOn (hEF : finrank ℝ E = finrank ℝ F)
     {f : E → F} {V : Set E} (hV : IsOpen V) (hf : ContinuousOn f V) (hinj : InjOn f V) :
     IsOpen (f '' V) := by
@@ -196,12 +204,13 @@ variable {E F M N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [TopologicalSpace M] [ChartedSpace E M] [TopologicalSpace N] [ChartedSpace F N]
 
 omit [FiniteDimensional ℝ E] in
-/-- **Invariance of domain.** Let `M` and `N` be topological manifolds without boundary, charted
-on real normed spaces `E` and `F` with `F` finite dimensional and `finrank ℝ E = finrank ℝ F`. If
-`f : M → N` is continuous and injective on an open set `U`, then `f '' U` is open. For `M` and `N`
-normed spaces, this is Brouwer's theorem that a continuous injection from an open subset of `ℝⁿ`
-to `ℝⁿ` has open image. (If `E` is infinite dimensional then `F` is trivial, `N` is discrete and
-`U` is empty.) -/
+/-- *Invariance of domain.* Let {lean}`M` and {lean}`N` be topological manifolds without boundary,
+charted on real normed spaces {lean}`E` and {lean}`F` with {lean}`F` finite dimensional and
+{lean}`finrank ℝ E = finrank ℝ F`. If $`f : M \to N` is continuous and injective on an open set
+{lean}`U`, then $`f '' U` is open. For {lean}`M` and {lean}`N` normed spaces, this is Brouwer's
+theorem that a continuous injection from an open subset of $`\mathbb{R}^n` to $`\mathbb{R}^n` has
+open image. (If {lean}`E` is infinite dimensional then {lean}`F` is trivial, {lean}`N` is discrete
+and {lean}`U` is empty.) -/
 theorem IsOpen.image_of_continuousOn_of_injOn {f : M → N} {U : Set M} (hU : IsOpen U)
     (hf : ContinuousOn f U) (hinj : InjOn f U) (hEF : finrank ℝ E = finrank ℝ F) :
     IsOpen (f '' U) := by
@@ -244,8 +253,8 @@ theorem IsOpen.image_of_continuousOn_of_injOn {f : M → N} {U : Set M} (hU : Is
     exact ⟨φ.symm y, hyW.2.1, (ψ.left_inv hyW.2.2).symm⟩
 
 omit [FiniteDimensional ℝ E] in
-/-- **Invariance of domain, global form.** A continuous injection between topological manifolds
-without boundary, charted on real normed spaces of the same `finrank`, the second finite
+/-- *Invariance of domain, global form.* A continuous injection between topological manifolds
+without boundary, charted on real normed spaces of the same {name}`finrank`, the second finite
 dimensional, is an open embedding. -/
 theorem Continuous.isOpenEmbedding_of_injective {f : M → N} (hf : Continuous f)
     (hinj : Injective f) (hEF : finrank ℝ E = finrank ℝ F) : IsOpenEmbedding f :=
@@ -253,11 +262,10 @@ theorem Continuous.isOpenEmbedding_of_injective {f : M → N} (hf : Continuous f
     hU.image_of_continuousOn_of_injOn hf.continuousOn hinj.injOn hEF
 
 omit [FiniteDimensional ℝ E] in
-/-- **Invariance of domain, restricted to an open set.** Let `M` and `N` be topological manifolds
-without boundary, charted on real normed spaces of the same `finrank`, the second finite
-dimensional. If
-`f : M → N` is continuous and injective on an open set `U`, then its restriction to `U` is an open
-embedding. -/
+/-- *Invariance of domain, restricted to an open set.* Let {lean}`M` and {lean}`N` be topological
+manifolds without boundary, charted on real normed spaces of the same {name}`finrank`, the second
+finite dimensional. If $`f : M \to N` is continuous and injective on an open set {lean}`U`, then its
+restriction to {lean}`U` is an open embedding. -/
 theorem IsOpen.isOpenEmbedding_domRestrict_of_continuousOn_of_injOn {f : M → N} {U : Set M}
     (hU : IsOpen U) (hf : ContinuousOn f U) (hinj : InjOn f U)
     (hEF : finrank ℝ E = finrank ℝ F) : IsOpenEmbedding (U.domRestrict f) := by
@@ -271,12 +279,12 @@ theorem IsOpen.isOpenEmbedding_domRestrict_of_continuousOn_of_injOn {f : M → N
     (hinj.mono hsU) hEF
 
 omit [FiniteDimensional ℝ E] in
-/-- **Invariance of domain into an open copy of a manifold.** Let `U` be an open subset of a
-topological space `X` which is homeomorphic to a topological manifold `N` without boundary, and
-let `f` map an open set `W` of a topological manifold `M` without boundary into `U`, continuously
-and injectively, where `M` and `N` are charted on real normed spaces of the same `finrank`, the
-second finite dimensional. Then `f '' W` is open in `X`. Nothing is assumed about `X` away from
-`U`. -/
+/-- *Invariance of domain into an open copy of a manifold.* Let {lean}`U` be an open subset of a
+topological space {lean}`X` which is homeomorphic to a topological manifold {lean}`N` without
+boundary, and let {lean}`f` map an open set {lean}`W` of a topological manifold {lean}`M` without
+boundary into {lean}`U`, continuously and injectively, where {lean}`M` and {lean}`N` are charted on
+real normed spaces of the same {name}`finrank`, the second finite dimensional. Then $`f '' W` is
+open in {lean}`X`. Nothing is assumed about {lean}`X` away from {lean}`U`. -/
 theorem IsOpen.image_of_continuousOn_of_injOn_of_mapsTo {X : Type*} [TopologicalSpace X]
     {f : M → X} {W : Set M} (hW : IsOpen W) {U : Set X} (hU : IsOpen U) (e : U ≃ₜ N)
     (hf : ContinuousOn f W) (hinj : InjOn f W) (hfW : MapsTo f W U)
@@ -301,11 +309,12 @@ theorem IsOpen.image_of_continuousOn_of_injOn_of_mapsTo {X : Type*} [Topological
     ((hg.isOpenEmbedding_of_injective hginj hEF).isOpen_range.preimage e.continuous)
 
 omit [FiniteDimensional ℝ E] in
-/-- **Invariance of domain through coordinates on a subset.** Let `Z` be a subset of a topological
-space `X` with coordinates `G : X → N`, continuous and injective on `Z`, and let `φ` map an open set
-`V` of `M` into `Z` such that `G ∘ φ` is continuous and injective on `V`, where `M` and `N` are
-topological manifolds without boundary charted on real normed spaces of the same `finrank`, the
-second finite dimensional. Then `φ '' V` is a neighbourhood in `Z` of each of its points. -/
+/-- *Invariance of domain through coordinates on a subset.* Let {lean}`Z` be a subset of a
+topological space {lean}`X` with coordinates $`G : X \to N`, continuous and injective on {lean}`Z`,
+and let {lean}`φ` map an open set {lean}`V` of {lean}`M` into {lean}`Z` such that $`G \circ \varphi`
+is continuous and injective on {lean}`V`, where {lean}`M` and {lean}`N` are topological manifolds
+without boundary charted on real normed spaces of the same {name}`finrank`, the second finite
+dimensional. Then $`\varphi '' V` is a neighbourhood in {lean}`Z` of each of its points. -/
 theorem IsOpen.image_mem_nhdsWithin_of_continuousOn_of_injOn {X : Type*} [TopologicalSpace X]
     {φ : M → X} {V : Set M} (hV : IsOpen V) {Z : Set X} {G : X → N} (hGc : ContinuousOn G Z)
     (hGinj : InjOn G Z) (hφV : MapsTo φ V Z) (hc : ContinuousOn (G ∘ φ) V)
@@ -325,11 +334,11 @@ theorem IsOpen.image_mem_nhdsWithin_of_continuousOn_of_injOn {X : Type*} [Topolo
   exact ⟨w, hw, hGinj (hφV hw) hyZ hwy⟩
 
 omit [FiniteDimensional ℝ E] in
-/-- **A continuous injection of a compact manifold into a connected one is onto.** Let `M` and `N`
-be topological manifolds without boundary, charted on real normed spaces of the same `finrank`, the
-second finite dimensional, with `M` compact and nonempty and `N` Hausdorff and connected. Then a
-continuous injection `M → N` is surjective: its image is open by invariance of domain, and closed
-as a compact subset of a Hausdorff space. -/
+/-- *A continuous injection of a compact manifold into a connected one is onto.* Let {lean}`M` and
+{lean}`N` be topological manifolds without boundary, charted on real normed spaces of the same
+{name}`finrank`, the second finite dimensional, with {lean}`M` compact and nonempty and {lean}`N`
+Hausdorff and connected. Then a continuous injection $`M \to N` is surjective: its image is open by
+invariance of domain, and closed as a compact subset of a Hausdorff space. -/
 theorem Continuous.surjective_of_injective [CompactSpace M] [Nonempty M] [T2Space N]
     [PreconnectedSpace N] {f : M → N} (hf : Continuous f) (hinj : Injective f)
     (hEF : finrank ℝ E = finrank ℝ F) : Surjective f :=
@@ -356,19 +365,19 @@ private theorem coe_apply_mem_interior (e : A ≃ₜ B) (hEF : finrank ℝ E = f
   exact interior_maximal (by rintro _ ⟨y, rfl⟩; exact (e _).property)
     (hg.isOpenEmbedding_of_injective hginj hEF).isOpen_range ⟨⟨x, hx⟩, rfl⟩
 
-/-- **Invariance of interior points.** Let `A` and `B` be homeomorphic subsets of topological
-manifolds without boundary, charted on finite-dimensional real normed spaces of the same
-dimension. Then a point of `A` lies in the interior of `A` exactly when its image lies in the
-interior of `B`. -/
+/-- *Invariance of interior points.* Let {lean}`A` and {lean}`B` be homeomorphic subsets of
+topological manifolds without boundary, charted on finite-dimensional real normed spaces of the same
+dimension. Then a point of {lean}`A` lies in the interior of {lean}`A` exactly when its image lies
+in the interior of {lean}`B`. -/
 theorem coe_apply_mem_interior_iff (e : A ≃ₜ B) (hEF : finrank ℝ E = finrank ℝ F) (x : A) :
     (e x : N) ∈ interior B ↔ (x : M) ∈ interior A :=
   ⟨fun h ↦ e.symm_apply_apply x ▸ e.symm.coe_apply_mem_interior hEF.symm h,
     e.coe_apply_mem_interior hEF⟩
 
-/-- **Invariance of the frontier.** Let `A` and `B` be homeomorphic subsets of topological
-manifolds without boundary, charted on finite-dimensional real normed spaces of the same
-dimension. Then a point of `A` lies in the frontier of `A` exactly when its image lies in the
-frontier of `B`. -/
+/-- *Invariance of the frontier.* Let {lean}`A` and {lean}`B` be homeomorphic subsets of topological
+manifolds without boundary, charted on finite-dimensional real normed spaces of the same dimension.
+Then a point of {lean}`A` lies in the frontier of {lean}`A` exactly when its image lies in the
+frontier of {lean}`B`. -/
 theorem coe_apply_mem_frontier_iff (e : A ≃ₜ B) (hEF : finrank ℝ E = finrank ℝ F) (x : A) :
     (e x : N) ∈ frontier B ↔ (x : M) ∈ frontier A := by
   simp only [frontier, mem_sdiff, subset_closure (e x).property, subset_closure x.property,
@@ -378,9 +387,9 @@ theorem coe_apply_mem_frontier_iff (e : A ≃ₜ B) (hEF : finrank ℝ E = finra
 end Homeomorph
 
 omit [FiniteDimensional ℝ E] in
-/-- **Invariance of dimension for continuous injections.** If a map from a real normed space `E`
-to a finite-dimensional real normed space `F` is continuous and injective on a nonempty open
-subset of `E`, then `finrank ℝ E ≤ finrank ℝ F`. -/
+/-- *Invariance of dimension for continuous injections.* If a map from a real normed space {lean}`E`
+to a finite-dimensional real normed space {lean}`F` is continuous and injective on a nonempty open
+subset of {lean}`E`, then {lean}`finrank ℝ E ≤ finrank ℝ F`. -/
 theorem IsOpen.finrank_le_of_continuousOn_of_injOn {U : Set E} (hU : IsOpen U)
     (hne : U.Nonempty) {f : E → F} (hf : ContinuousOn f U) (hinj : InjOn f U) :
     finrank ℝ E ≤ finrank ℝ F := by
@@ -407,10 +416,10 @@ namespace Topology.IsOpenEmbedding
 variable {X : Type*} [TopologicalSpace X]
 
 omit [FiniteDimensional ℝ F] in
-/-- **Invariance of dimension.** If a nonempty space has an open embedding into a real normed
-space `F` and an embedding into a finite-dimensional real normed space `E`, then
-`finrank ℝ F ≤ finrank ℝ E`. In particular a nonempty open subset of `ℝᵐ` is homeomorphic to no
-subset of `ℝⁿ` for `n < m`. -/
+/-- *Invariance of dimension.* If a nonempty space has an open embedding into a real normed space
+{lean}`F` and an embedding into a finite-dimensional real normed space {lean}`E`, then
+{lean}`finrank ℝ F ≤ finrank ℝ E`. In particular a nonempty open subset of $`\mathbb{R}^m` is
+homeomorphic to no subset of $`\mathbb{R}^n` for $`n < m`. -/
 theorem finrank_le_of_isEmbedding [Nonempty X] {g : X → F} (hg : IsOpenEmbedding g) {f : X → E}
     (hf : IsEmbedding f) : finrank ℝ F ≤ finrank ℝ E := by
   -- Read `f` on the open set `range g` through the inverse of `g`.
@@ -423,8 +432,8 @@ theorem finrank_le_of_isEmbedding [Nonempty X] {g : X → F} (hg : IsOpenEmbeddi
   rw [← hg.toOpenPartialHomeomorph_right_inv g hy, ← hg.toOpenPartialHomeomorph_right_inv g hz]
   exact congrArg g (hf.injective hyz)
 
-/-- **Invariance of dimension.** A nonempty space with open embeddings into finite-dimensional
-real normed spaces `E` and `F` forces `finrank ℝ E = finrank ℝ F`. -/
+/-- *Invariance of dimension.* A nonempty space with open embeddings into finite-dimensional
+real normed spaces {lean}`E` and {lean}`F` forces {lean}`finrank ℝ E = finrank ℝ F`. -/
 theorem finrank_eq [Nonempty X] {f : X → E} (hf : IsOpenEmbedding f) {g : X → F}
     (hg : IsOpenEmbedding g) : finrank ℝ E = finrank ℝ F :=
   (hf.finrank_le_of_isEmbedding hg.isEmbedding).antisymm (hg.finrank_le_of_isEmbedding
@@ -439,11 +448,13 @@ variable {𝕜 : Type*} [NormedField 𝕜] [IsRCLikeNormedField 𝕜] {E F M N :
   [FiniteDimensional 𝕜 F] [TopologicalSpace M] [ChartedSpace E M] [TopologicalSpace N]
   [ChartedSpace F N]
 
-/-- **Invariance of domain over `ℝ` or `ℂ`.** Let `M` and `N` be topological manifolds without
-boundary, charted on normed spaces `E` and `F` over `ℝ` or `ℂ`, with `F` finite dimensional and
-`finrank 𝕜 E = finrank 𝕜 F`. If `f : M → N` is continuous and injective on an open set `U`, then
-`f '' U` is open. This is `IsOpen.image_of_continuousOn_of_injOn` after restricting scalars to
-`ℝ`, as in Mathlib's `MDifferentiableAt.isInteriorPoint_of_surjective_mfderiv`. -/
+/-- *Invariance of domain over $`\mathbb{R}` or $`\mathbb{C}`.* Let {lean}`M` and {lean}`N` be
+topological manifolds without boundary, charted on normed spaces {lean}`E` and {lean}`F` over
+$`\mathbb{R}` or $`\mathbb{C}`, with {lean}`F` finite dimensional and
+{lean}`finrank 𝕜 E = finrank 𝕜 F`. If $`f : M \to N` is continuous and injective on an open set
+{lean}`U`, then $`f '' U` is open. This is {name}`IsOpen.image_of_continuousOn_of_injOn` after
+restricting scalars to $`\mathbb{R}`, as in Mathlib's
+{name}`MDifferentiableAt.isInteriorPoint_of_surjective_mfderiv`. -/
 theorem IsOpen.image_of_continuousOn_of_injOn_of_isRCLikeNormedField {f : M → N} {U : Set M}
     (hU : IsOpen U) (hf : ContinuousOn f U) (hinj : InjOn f U) (hEF : finrank 𝕜 E = finrank 𝕜 F) :
     IsOpen (f '' U) := by
@@ -467,11 +478,12 @@ variable {f : E → F} {p : F}
 namespace TauCeti
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
-/-- Let `m` be a point of an open set `U` on which `f` is continuous, with `f m = p`, and leave `m`
-along a direction `w` on which `φ ∘ f` exceeds `φ p` at every positive time with `m + s • w ∈ U`
-and `f (m + s • w)` near `p`. Then for some `t > 0` the segment from `m` to `m + t • w` stays in
-`U`, and the values of `φ ∘ f` on it cover the interval `Ioc (φ p) (φ (f (m + t • w)))` at
-positive times. -/
+/-- Let {lean}`m` be a point of an open set {lean}`U` on which {lean}`f` is continuous, with
+{lean}`f m = p`, and leave {lean}`m` along a direction {lean}`w` on which $`\varphi \circ f` exceeds
+{lean}`φ p` at every positive time with $`m + s \cdot w \in U` and $`f (m + s \cdot w)` near
+{lean}`p`. Then for some $`t > 0` the segment from {lean}`m` to $`m + t \cdot w` stays in {lean}`U`,
+and the values of $`\varphi \circ f` on it cover the interval
+$`(\varphi(p), \varphi(f(m + t \cdot w))]` at positive times. -/
 private theorem exists_segment_Ioc_subset {U : Set E} (hU : IsOpen U) (hf : ContinuousOn f U)
     {m : E} (hmU : m ∈ U) (hfm : f m = p) (w : E) (φ : F →L[ℝ] ℝ) {r : ℝ} (hr : 0 < r)
     (hlt : ∀ s : ℝ, 0 < s → m + s • w ∈ U → f (m + s • w) ∈ ball p r → φ p < φ (f (m + s • w))) :
@@ -494,11 +506,12 @@ private theorem exists_segment_Ioc_subset {U : Set E} (hU : IsOpen U) (hf : Cont
   exact intermediate_value_Ioc (half_pos hδ).le hcont (by simpa only [zero_smul, add_zero, hfm])
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
-/-- **The one-dimensional case of Brown's Theorem 0.** Let `f` be continuous on an open set `U`
-and injective on `U` away from the nonempty compact fibre `M = U ∩ f ⁻¹' {p}`, and let `φ` be an
-injective linear form on `F`. Then the points of `U \ M` sent near `p` cannot all have `φ`-value
-above `φ p`: the segments leaving `M` from its two extreme points along a linear form `ψ` on `E`
-would reach the same `φ`-value at two distinct points. -/
+/-- *The one-dimensional case of Brown's Theorem 0.* Let {lean}`f` be continuous on an open set
+{lean}`U` and injective on {lean}`U` away from the nonempty compact fibre
+{forward_lean}`M = U ∩ f ⁻¹' {p}`, and let {lean}`φ` be an injective linear form on {lean}`F`. Then
+the points of $`U \setminus M` sent near {lean}`p` cannot all have {lean}`φ`-value above
+{lean}`φ p`: the segments leaving $`M` from its two extreme points along a linear form {lean}`ψ` on
+{lean}`E` would reach the same {lean}`φ`-value at two distinct points. -/
 private theorem false_of_forall_lt {U : Set E} (hU : IsOpen U) (hf : ContinuousOn f U)
     (hinj : InjOn f (U \ f ⁻¹' {p})) (hM : IsCompact (U ∩ f ⁻¹' {p}))
     (hne : (U ∩ f ⁻¹' {p}).Nonempty) {ψ : E →L[ℝ] ℝ} {v₀ : E} (hv₀ : ψ v₀ = 1)
@@ -535,12 +548,13 @@ private theorem false_of_forall_lt {U : Set E} (hU : IsOpen U) (hf : ContinuousO
   exact hne₁₂ (hinj (hout _ (hU₁ s₁ (Ioc_subset_Icc_self hs₁)) hv₁)
     (hout _ (hU₂ s₂ (Ioc_subset_Icc_self hs₂)) hv₂) (hφ (hv₁.trans hv₂.symm)))
 
-/-- **Brown's Theorem 0 in dimension one, near `p`.** In the setting of
-`IsOpen.image_of_continuousOn_of_injOn_sdiff` with `dim E = dim F = 1` and a nonempty fibre
-`M = U ∩ f ⁻¹' {p}`, suppose that every preconnected subset of the punctured ball
-`ball p r \ {p}` meeting `S = f '' (U \ M)` lies in `S`. Then `S` fills the punctured ball: both
-of its sides `{φ < φ p}` and `{φ > φ p}`, for a linear isomorphism `φ : F ≃ ℝ`, meet `S` by
-`TauCeti.false_of_forall_lt`. -/
+/-- *Brown's Theorem 0 in dimension one, near {lean}`p`.* In the setting of
+{forward}`IsOpen.image_of_continuousOn_of_injOn_sdiff` with $`\dim E = \dim F = 1` and a nonempty
+fibre {forward_lean}`M = U ∩ f ⁻¹' {p}`, suppose that every preconnected subset of the punctured
+ball {lean}`ball p r \ {p}` meeting {forward_lean}`S = f '' (U \ M)` lies in $`S`. Then $`S` fills
+the punctured ball: both of its sides $`\{\varphi < \varphi(p)\}` and $`\{\varphi > \varphi(p)\}`,
+for a linear isomorphism $`\varphi : F \simeq \mathbb{R}`, meet $`S` by
+{name}`TauCeti.false_of_forall_lt`. -/
 private theorem ball_sdiff_singleton_subset_of_finrank_eq_one (hEF : finrank ℝ E = finrank ℝ F)
     (h1 : finrank ℝ F = 1) {U : Set E} (hU : IsOpen U) (hf : ContinuousOn f U)
     (hinj : InjOn f (U \ f ⁻¹' {p})) (hM : IsCompact (U ∩ f ⁻¹' {p}))
@@ -583,11 +597,11 @@ private theorem ball_sdiff_singleton_subset_of_finrank_eq_one (hEF : finrank ℝ
 end TauCeti
 
 open TauCeti in
-/-- **Brown's Theorem 0, for one inverse set.** Let `E` and `F` be finite-dimensional real normed
-spaces of the same dimension, and let `f : E → F` be continuous on an open set `U` and injective
-on `U` away from the fibre `U ∩ f ⁻¹' {p}`. If this fibre is compact, then `f` maps `U` onto an
-open set. For an empty fibre this is invariance of domain,
-`IsOpen.image_of_continuousOn_of_injOn`. -/
+/-- *Brown's Theorem 0, for one inverse set.* Let {lean}`E` and {lean}`F` be finite-dimensional real
+normed spaces of the same dimension, and let $`f : E \to F` be continuous on an open set {lean}`U`
+and injective on {lean}`U` away from the fibre {lean}`U ∩ f ⁻¹' {p}`. If this fibre is compact, then
+{lean}`f` maps {lean}`U` onto an open set. For an empty fibre this is invariance of domain,
+{name}`IsOpen.image_of_continuousOn_of_injOn`. -/
 theorem IsOpen.image_of_continuousOn_of_injOn_sdiff {U : Set E} (hU : IsOpen U)
     (hf : ContinuousOn f U) (hinj : InjOn f (U \ f ⁻¹' {p})) (hM : IsCompact (U ∩ f ⁻¹' {p}))
     (hEF : finrank ℝ E = finrank ℝ F) : IsOpen (f '' U) := by

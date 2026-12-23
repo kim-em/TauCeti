@@ -8,34 +8,38 @@ module
 public import TauCeti.AlgebraicTopology.Singular.JordanBrouwer
 public import TauCeti.AlgebraicTopology.Singular.MayerVietoris.Reduced
 import TauCeti.AlgebraicTopology.Sphere.Zero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open covers of a twice-punctured sphere
 
-Let `A` and `B` be path-connected open subsets of the `2`-sphere whose union is the sphere with
-two points removed. Then `A ∩ B` has at most two path components
-(`TauCeti.enatCard_zerothHomotopy_inter_le_two`).
+Let $`A` and $`B` be path-connected open subsets of the $`2`-sphere whose union is the sphere with
+two points removed. Then $`A \cap B` has at most two path components
+({forward}`TauCeti.enatCard_zerothHomotopy_inter_le_two`).
 
 This is the bound behind the classical fact that a crosscut cuts a plane domain into at most two
-pieces. There `A` is the domain, `B` is the complement of the closed crosscut on the Riemann sphere,
-and the two removed points are the endpoints of the crosscut.
+pieces. There $`A` is the domain, $`B` is the complement of the closed crosscut on the Riemann
+sphere, and the two removed points are the endpoints of the crosscut.
 
 The proof is homological. The sphere with two points removed is the complement of an embedded
-`S⁰`, so its first reduced homology is one copy of the coefficients
-(`TauCeti.reducedSingularHomologySphereComplRangeSphereIso`, Hatcher, Proposition 2B.1(b)).
-Since `A` and `B` are path-connected, the reduced Mayer–Vietoris connecting morphism
-`H₁(A ∪ B) ⟶ H_red₀(A ∩ B)` is an epimorphism (`TopCat.epi_reducedMayerVietorisδ`). With rational
-coefficients, the rank of `H_red₀(A ∩ B)` is the number of path components of `A ∩ B` minus one
-(`TauCeti.rank_reducedSingularHomologyFunctor_zero`), so there are at most two of them.
+$`S^0`, so its first reduced homology is one copy of the coefficients
+({name}`TauCeti.reducedSingularHomologySphereComplRangeSphereIso`, Hatcher, Proposition 2B.1(b)).
+Since $`A` and $`B` are path-connected, the reduced Mayer–Vietoris connecting morphism
+$`H_1(A \cup B) \longrightarrow \tilde{H}_0(A \cap B)` is an epimorphism
+({name}`TopCat.epi_reducedMayerVietorisδ`). With rational coefficients, the rank of
+$`\tilde{H}_0(A \cap B)` is the number of path components of $`A \cap B` minus one
+({name}`TauCeti.rank_reducedSingularHomologyFunctor_zero`), so there are at most two of them.
 
 ## Main results
 
-* `TauCeti.enatCard_zerothHomotopy_inter_le_two`: two path-connected open subsets of `S²` covering
-  `S²` minus two points meet in at most two path components.
+* {forward}`TauCeti.enatCard_zerothHomotopy_inter_le_two`: two path-connected open subsets of $`S^2`
+  covering $`S^2` minus two points meet in at most two path components.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.2 (the Mayer–Vietoris sequence) and
+* A. Hatcher, _Algebraic Topology_, Section 2.2 (the Mayer–Vietoris sequence) and
   Proposition 2B.1.
 -/
 
@@ -47,10 +51,10 @@ universe w
 
 namespace TauCeti
 
-/-- **Two path-connected open sets covering a twice-punctured sphere meet in at most two path
-components.** Let `A` and `B` be path-connected open subsets of the unit sphere of a
-three-dimensional real normed space, and suppose that `A ∪ B` is the sphere with two distinct
-points removed. Then `A ∩ B` has at most two path components. -/
+/-- *Two path-connected open sets covering a twice-punctured sphere meet in at most two path
+components.* Let {lean}`A` and {lean}`B` be path-connected open subsets of the unit sphere of a
+three-dimensional real normed space, and suppose that $`A \cup B` is the sphere with two distinct
+points removed. Then $`A \cap B` has at most two path components. -/
 theorem enatCard_zerothHomotopy_inter_le_two {F : Type w} [NormedAddCommGroup F]
     [NormedSpace ℝ F] (hF : finrank ℝ F = 3) {A B : Set (sphere (0 : F) 1)} (hA : IsOpen A)
     (hB : IsOpen B) (hAc : IsPathConnected A) (hBc : IsPathConnected B)

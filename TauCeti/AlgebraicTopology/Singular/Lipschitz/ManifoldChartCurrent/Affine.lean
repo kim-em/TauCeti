@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Lipschitz.Affine
 public import TauCeti.AlgebraicTopology.Singular.Lipschitz.ManifoldChartCurrent
 
+set_option doc.verso true
+
 /-!
 # Affine restrictions of chart-local simplices
 

@@ -12,38 +12,45 @@ public import TauCeti.AlgebraicTopology.Singular.EquivariantChains
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Representation
 public import TauCeti.CategoryTheory.Limits.Shapes.SingleObj
 import TauCeti.RepresentationTheory.SignDet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant local chains with coefficients in the dual orientation line
 
-Let `σ` be a real representation of a group `G` on a finite-dimensional space `V` of dimension
-`m`. Then `G` acts on the pair `(V, V ∖ 0)` (`Representation.complZeroPairAction`) and on the dual
-`o_V^∨` of the orientation line `o_V = H_m(V, V ∖ 0; ℤ)` (`Representation.dualOrientationLine`),
-hence diagonally on the relative chains `C(V, V ∖ 0; o_V^∨)`
-(`Representation.complZeroPairChains`). This file computes the homology of the invariant chains
-`C(V, V ∖ 0; o_V^∨)^G` when `G` is finite of order a unit of the coefficient ring `k`.
+Let $`\sigma` be a real representation of a group $`G` on a finite-dimensional space $`V` of
+dimension $`m`. Then $`G` acts on the pair $`(V, V \setminus 0)`
+({name}`Representation.complZeroPairAction`) and on the dual $`o_V^\vee` of the orientation line
+$`o_V = H_m(V, V \setminus 0; \mathbb{Z})` ({name}`Representation.dualOrientationLine`), hence
+diagonally on the relative chains $`C(V, V \setminus 0; o_V^\vee)`
+({forward}`Representation.complZeroPairChains`). This file computes the homology of the invariant
+chains $`C(V, V \setminus 0; o_V^\vee)^G` when $`G` is finite of order a unit of the coefficient
+ring $`k`.
 
-* **The action on homology is trivial**
-  (`Representation.homologyMap_complZeroPairChains_map_eq_id`). An element `g` acts on
-  `H_i(V, V ∖ 0; o_V^∨)` through the pair by the sign of the determinant of `σ g`
-  (`Representation.singularHomologyMap_complZeroPairAction_map_eq_sign_det_smul`), and through
-  the coefficients by the same sign (`Representation.dual_baseChange_orientation_eq_sign_det_smul`),
-  so by its square `1`. This holds also when `g` reverses the orientation of `V`: the dual
-  coefficient compensates.
-* **Invariants and homology.** Averaging over `G` retracts the chains onto the invariant chains
-  (`CategoryTheory.Limits.SingleObj.limRetract`), and a linear functor that trivializes an action
-  sends the inclusion of its invariants to an isomorphism
-  (`CategoryTheory.Limits.SingleObj.isIso_map_limit_π_of_map_eq_id`). So the inclusion of the
+* *The action on homology is trivial*
+  ({forward}`Representation.homologyMap_complZeroPairChains_map_eq_id`). An element $`g` acts on
+  $`H_i(V, V \setminus 0; o_V^\vee)` through the pair by the sign of the determinant of $`\sigma g`
+  ({name}`Representation.singularHomologyMap_complZeroPairAction_map_eq_sign_det_smul`), and through
+  the coefficients by the same sign
+  ({name}`Representation.dual_baseChange_orientation_eq_sign_det_smul`), so by its square $`1`. This
+  holds also when $`g` reverses the orientation of $`V`: the dual coefficient compensates.
+* *Invariants and homology.* Averaging over $`G` retracts the chains onto the invariant chains
+  ({name}`CategoryTheory.Limits.SingleObj.limRetract`), and a linear functor that trivializes an
+  action sends the inclusion of its invariants to an isomorphism
+  ({name}`CategoryTheory.Limits.SingleObj.isIso_map_limit_π_of_map_eq_id`). So the inclusion of the
   invariant chains is an isomorphism on homology
-  (`Representation.isIso_homologyMap_limit_π_complZeroPairChains`).
-* **The homology.** The local homology of `V` at the origin vanishes outside the degree `m`
-  (`TauCeti.isZero_singularHomology_complSingleton_of_ne`), so the invariant chains have homology
-  only in degree `m` (`Representation.isZero_homology_limit_complZeroPairChains`), where it is
-  `H_m(V, V ∖ 0; o_V^∨)` (`Representation.limitComplZeroPairChainsHomologyIso`).
+  ({forward}`Representation.isIso_homologyMap_limit_π_complZeroPairChains`).
+* *The homology.* The local homology of $`V` at the origin vanishes outside the degree $`m`
+  ({name}`TauCeti.isZero_singularHomology_complSingleton_of_ne`), so the invariant chains have
+  homology only in degree $`m`
+  ({forward}`Representation.isZero_homology_limit_complZeroPairChains`), where it is
+  $`H_m(V, V \setminus 0; o_V^\vee)`
+  ({forward}`Representation.limitComplZeroPairChainsHomologyIso`).
 
-With `V` the obstruction space `E_B` of a finite set `B` of charts of an implicit atlas and `G` its
-isotropy group `Γ_B`, these invariant chains are Pardon's obstruction complex
-(`TauCeti.ImplicitAtlas.obstructionComplex`).
+With $`V` the obstruction space $`E_B` of a finite set $`B` of charts of an implicit atlas and $`G`
+its isotropy group $`\Gamma_B`, these invariant chains are Pardon's obstruction complex
+({name (scope := "TauCeti.Topology.ImplicitAtlas.ObstructionComplex")}`TauCeti.ImplicitAtlas.obstructionComplex`).
 
 ## References
 
@@ -67,16 +74,17 @@ open TauCeti
 variable {V : Type u} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {G : Type u} [Group G] (σ : Representation ℝ G V) (k : Type u) [CommRing k]
 
-/-- **The local chains with coefficients in the dual orientation line**: the relative chains
-`C(V, V ∖ 0; o_V^∨)` of the pair `(V, V ∖ 0)` with coefficients in the dual `o_V^∨` of the
-orientation line of `V`, with the diagonal action of `G` on the pair and on the coefficients. -/
+/-- *The local chains with coefficients in the dual orientation line*: the relative chains
+$`C(V, V \setminus 0; o_V^\vee)` of the pair $`(V, V \setminus 0)` with coefficients in the dual
+$`o_V^\vee` of the orientation line of {lean}`V`, with the diagonal action of {lean}`G` on the pair
+and on the coefficients. -/
 abbrev complZeroPairChains : SingleObj G ⥤ ChainComplex (ModuleCat.{u} k) ℕ :=
   TopPair.diagonalChainAction (σ.dualOrientationLine k) σ.complZeroPairAction
 
-/-- **`G` acts trivially on the local homology with coefficients in the dual orientation line**:
-an element `g` acts on the pair `(V, V ∖ 0)` and on the coefficients `o_V^∨` by the same sign,
-that of the determinant of `σ g`, so it acts on `H_i(V, V ∖ 0; o_V^∨)` by its square `1`, in
-every degree `i`. -/
+/-- *{lean}`G` acts trivially on the local homology with coefficients in the dual orientation line*:
+an element {lean}`g` acts on the pair $`(V, V \setminus 0)` and on the coefficients $`o_V^\vee` by
+the same sign, that of the determinant of {lean}`σ g`, so it acts on
+$`H_i(V, V \setminus 0; o_V^\vee)` by its square $`1`, in every degree {lean}`i`. -/
 theorem homologyMap_complZeroPairChains_map_eq_id (g : G) (i : ℕ) :
     HomologicalComplex.homologyMap ((σ.complZeroPairChains k).map
       (X := SingleObj.star _) (Y := SingleObj.star _) g) i = 𝟙 _ := by
@@ -97,7 +105,7 @@ theorem homologyMap_complZeroPairChains_map_eq_id (g : G) (i : ℕ) :
   exact (cancel_mono _).1 (key.trans (Category.id_comp _).symm)
 
 /-- The local chains with coefficients in the dual orientation line, as the value of the diagonal
-action, have the local homology `H_i(V, V ∖ 0; o_V^∨)`. -/
+action, have the local homology $`H_i(V, V \setminus 0; o_V^\vee)`. -/
 def complZeroPairChainsHomologyIso (i : ℕ) :
     ((σ.complZeroPairChains k).obj (SingleObj.star _)).homology i ≅
       (TopPair.ofSubset (X := TopCat.of V) ({0}ᶜ : Set V)).singularHomology
@@ -106,7 +114,7 @@ def complZeroPairChainsHomologyIso (i : ℕ) :
     (TopPair.diagonalChainAction_obj_eq _ _)
 
 /-- The identification of the homology of the local chains with the local homology is the
-transport along the equality of complexes `TopPair.diagonalChainAction_obj_eq`. -/
+transport along the equality of complexes {name}`TopPair.diagonalChainAction_obj_eq`. -/
 theorem complZeroPairChainsHomologyIso_hom (i : ℕ) :
     (complZeroPairChainsHomologyIso σ k i).hom =
       eqToHom (congrArg (fun K ↦ HomologicalComplex.homology K i)
@@ -116,10 +124,10 @@ theorem complZeroPairChainsHomologyIso_hom (i : ℕ) :
 variable {k} [Finite G] (hG : IsUnit (Nat.card G : k))
 
 include hG in
-/-- **The inclusion of the invariant local chains is an isomorphism on homology**, in every degree
-`i`, when `G` is finite of order a unit of `k`: averaging over `G` retracts the chains onto the
-invariant chains, and `G` acts trivially on homology
-(`Representation.homologyMap_complZeroPairChains_map_eq_id`). -/
+/-- *The inclusion of the invariant local chains is an isomorphism on homology*, in every degree
+{lean}`i`, when {lean}`G` is finite of order a unit of {lean}`k`: averaging over {lean}`G` retracts
+the chains onto the invariant chains, and {lean}`G` acts trivially on homology
+({name}`Representation.homologyMap_complZeroPairChains_map_eq_id`). -/
 theorem isIso_homologyMap_limit_π_complZeroPairChains (i : ℕ) :
     IsIso (HomologicalComplex.homologyMap
       (limit.π (σ.complZeroPairChains k) (SingleObj.star _)) i) := by
@@ -129,9 +137,9 @@ theorem isIso_homologyMap_limit_π_complZeroPairChains (i : ℕ) :
       homologyMap_complZeroPairChains_map_eq_id σ k g i
 
 include hG in
-/-- **The invariant local chains have no homology outside the dimension**: for `i ≠ dim V`, the
-homology `H_i` of `C(V, V ∖ 0; o_V^∨)^G` vanishes, as the local homology of `V` at the origin
-does. -/
+/-- *The invariant local chains have no homology outside the dimension*: for $`i \ne \dim V`, the
+homology $`H_i` of $`C(V, V \setminus 0; o_V^\vee)^G` vanishes, as the local homology of {lean}`V`
+at the origin does. -/
 theorem isZero_homology_limit_complZeroPairChains {i : ℕ} (hi : i ≠ finrank ℝ V) :
     IsZero ((limit (σ.complZeroPairChains k)).homology i) := by
   have := isIso_homologyMap_limit_π_complZeroPairChains σ hG i
@@ -141,8 +149,8 @@ theorem isZero_homology_limit_complZeroPairChains {i : ℕ} (hi : i ≠ finrank 
     (Set.mem_univ (0 : V)) rfl hi
 
 include hG in
-/-- **The homology of the invariant local chains in the dimension** `m = dim V` is the top local
-homology `H_m(V, V ∖ 0; o_V^∨)`, through the inclusion of the invariant chains. -/
+/-- *The homology of the invariant local chains in the dimension* $`m = \dim V` is the top local
+homology $`H_m(V, V \setminus 0; o_V^\vee)`, through the inclusion of the invariant chains. -/
 def limitComplZeroPairChainsHomologyIso :
     (limit (σ.complZeroPairChains k)).homology (finrank ℝ V) ≅
       (TopPair.ofSubset (X := TopCat.of V) ({0}ᶜ : Set V)).singularHomology

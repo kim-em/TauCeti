@@ -9,42 +9,47 @@ public import Mathlib.RingTheory.PicardGroup
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Linear
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Chart
 public import TauCeti.LinearAlgebra.Orientation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local orientations of oriented vector spaces
 
-An orientation `ω` of a real normed space `F` of dimension `n + 1` selects a local orientation of
-`F` at the origin, a generator of `Hₙ₊₁(F, F ∖ {0}; ℤ)`
-(`Orientation.localOrientation`). It is the oriented-chart generator
-(`OpenPartialHomeomorph.localOrientationOfOrientedChart`) of the Euclidean model
-`EuclideanSpace ℝ (ULift (Fin (n + 1)))`, carried to `F` by any continuous linear equivalence
-`L : F ≃L[ℝ] EuclideanSpace ℝ (ULift (Fin (n + 1)))` together with the orientation `ω.map L` of the
-model. It does not depend on the choice of `L`: two choices differ by a linear automorphism of the
-model, which acts on its local homology by the sign of its determinant
-(`TauCeti.singularHomologyMap_continuousLinearMap_compl_zero`), exactly as it acts on its
+An orientation $`\omega` of a real normed space $`F` of dimension $`n + 1` selects a local
+orientation of $`F` at the origin, a generator of $`H_{n+1}(F, F \setminus \{0\}; \mathbb{Z})`
+({forward}`Orientation.localOrientation`). It is the oriented-chart generator
+({name}`OpenPartialHomeomorph.localOrientationOfOrientedChart`) of the Euclidean model
+{forward_lean}`EuclideanSpace ℝ (ULift (Fin (n + 1)))`, carried to $`F` by any continuous linear
+equivalence $`L` from $`F` to {forward_lean}`EuclideanSpace ℝ (ULift (Fin (n + 1)))` together with
+the orientation $`L_*\omega` of the model, the image of $`\omega` under $`L`. It does not depend on
+the choice of $`L`: two choices differ by a linear automorphism of the model, which acts on its
+local homology by the sign of its determinant
+({name}`TauCeti.singularHomologyMap_continuousLinearMap_compl_zero`), exactly as it acts on its
 orientations.
 
-The selected local orientations are natural: a continuous linear equivalence `f : F ≃L[ℝ] G`
-carries the local orientation of `ω` to that of `ω.map f`
-(`Orientation.localOrientation_map`), by transport (`TauCeti.LocalOrientation.map`) along the
-isomorphism of pairs `(F, F ∖ {0}) ≅ (G, G ∖ {0})` it induces
-(`ContinuousLinearEquiv.complZeroPairIso`). The opposite
-orientation selects the opposite local orientation (`Orientation.localOrientation_neg`).
-Since `Hₙ₊₁(F, F ∖ {0}; ℤ)` is a copy of `ℤ`, it has exactly two generators, so the selection is a
-bijection between the two orientations of `F` and its two local orientations at the origin
-(`Orientation.localOrientationEquiv`).
+The selected local orientations are natural: a continuous linear equivalence $`f` from $`F` to $`G`
+carries the local orientation of $`\omega` to that of its image $`f_*\omega`
+({forward}`Orientation.localOrientation_map`), by transport ({name}`TauCeti.LocalOrientation.map`)
+along the isomorphism of pairs $`(F, F \setminus \{0\}) \cong (G, G \setminus \{0\})` it induces
+({name}`ContinuousLinearEquiv.complZeroPairIso`). The opposite orientation selects the opposite
+local orientation ({forward}`Orientation.localOrientation_neg`). Since
+$`H_{n+1}(F, F \setminus \{0\}; \mathbb{Z})` is a copy of $`\mathbb{Z}`, it has exactly two
+generators, so the selection is a bijection between the two orientations of $`F` and its two local
+orientations at the origin ({forward}`Orientation.localOrientationEquiv`).
 
-**Arbitrary coefficients.** The same recipe selects a local homology isomorphism
-`Hₘ(F, F ∖ {0}; R) ≅ R`, `m = dim F`, for every coefficient object `R` of an abelian category with
-coproducts (`Orientation.localHomologyIso`): for `m = n + 1` the map of pairs induced by any
-continuous linear equivalence `L` with the model, followed by the oriented-chart isomorphism of the
-model for `ω.map L` (`Orientation.localHomologyIso_eq`, which shows that `L` does not matter), and
-for `m = 0` the augmentation of the point `F`, negated for the negative orientation
-(`Orientation.localHomologyIso_positiveOrientation`). The opposite orientation selects the
-opposite isomorphism (`Orientation.localHomologyIso_neg_hom`). The local orientation of `ω` is
-defined as the preimage of `1` under the isomorphism of `ω` with integral coefficients
-(`Orientation.localHomologyIso_inv_one`), so the two constructions share the choice of `L` and
-the proof that it does not matter.
+*Arbitrary coefficients.* The same recipe selects a local homology isomorphism
+$`H_m(F, F \setminus \{0\}; R) \cong R`, $`m = \dim F`, for every coefficient object $`R` of an
+abelian category with coproducts ({forward}`Orientation.localHomologyIso`): for $`m = n + 1` the map
+of pairs induced by any continuous linear equivalence $`L` with the model, followed by the
+oriented-chart isomorphism of the model for the transport of $`\omega` along $`L`
+({name}`Orientation.map`) ({forward}`Orientation.localHomologyIso_eq`, which shows that $`L` does
+not matter), and for $`m = 0` the augmentation of the point $`F`, negated for the negative
+orientation ({forward}`Orientation.localHomologyIso_positiveOrientation`). The opposite orientation
+selects the opposite isomorphism ({forward}`Orientation.localHomologyIso_neg_hom`). The local
+orientation of $`\omega` is defined as the preimage of $`1` under the isomorphism of $`\omega` with
+integral coefficients ({forward}`Orientation.localHomologyIso_inv_one`), so the two constructions
+share the choice of $`L` and the proof that it does not matter.
 
 These are the fibrewise normalizations of the Thom class of an oriented real vector bundle: the
 fibres of the bundle are identified with a model fibre by linear equivalences, an orientation of
@@ -53,51 +58,58 @@ on the identification used.
 
 ## Main definitions
 
-* `Orientation.localOrientation`: the local orientation at the origin selected by an orientation.
-* `Orientation.localOrientationEquiv`: orientations correspond bijectively to local orientations
-  at the origin.
-* `Orientation.localHomologyIso`: the local homology isomorphism selected by an orientation,
-  for every coefficient object.
-* `TauCeti.orientationModule`: the integral local homology at the origin in the dimension of
-  the space.
-* `TauCeti.singularHomologyComplZeroIso`: the integral local homology of `F` at the origin in
-  the top degree is one copy of `ℤ`.
-* `TauCeti.orientationModuleBasis`: the generator of the orientation module selected by the
+* {forward}`Orientation.localOrientation`: the local orientation at the origin selected by an
+  orientation.
+* {forward}`Orientation.localOrientationEquiv`: orientations correspond bijectively to local
+  orientations at the origin.
+* {forward}`Orientation.localHomologyIso`: the local homology isomorphism selected by an
+  orientation, for every coefficient object.
+* {forward}`TauCeti.orientationModule`: the integral local homology at the origin in the dimension
+  of the space.
+* {forward}`TauCeti.singularHomologyComplZeroIso`: the integral local homology of $`F` at the origin
+  in the top degree is one copy of $`\mathbb{Z}`.
+* {forward}`TauCeti.orientationModuleBasis`: the generator of the orientation module selected by the
   identity chart, in every finite dimension.
-* `TauCeti.dualOrientationModuleEquiv`: over a commutative ring `k`, evaluation at that generator
-  identifies the dual orientation line `(k ⊗ o_E)^∨` with `k`.
+* {forward}`TauCeti.dualOrientationModuleEquiv`: over a commutative ring $`k`, evaluation at that
+  generator identifies the dual orientation line $`(k \otimes o_E)^\vee` with $`k`.
 
 ## Main results
 
-* `TauCeti.orientationModule.instInvertible`, `TauCeti.finrank_orientationModule`: in finite
-  dimension the orientation module is invertible and has rank one, including in dimension zero.
-* `Orientation.localOrientation_map`: continuous linear equivalences carry the selected local
-  orientations to each other.
-* `Orientation.localOrientation_neg`: reversing the orientation reverses the local orientation.
-* `Orientation.localOrientation_injective`, `Orientation.localOrientation_surjective`: the
-  selection is a bijection; `Orientation.localOrientation_inj` is the injectivity as an iff.
-* `Orientation.localOrientation_eq_localOrientationOfOrientedChart_refl`: in a real inner product
-  space it is the oriented-chart generator of the identity chart, by comparison with the Euclidean
-  model through a linear isometry
-  (`LinearIsometryEquiv.localHomologyMap_localOrientationOfOrientedChart_refl`).
-* `OpenPartialHomeomorph.localHomologyMap_chart_localOrientationOfOrientedChart`: an oriented
-  chart, centred at a point and followed by a continuous linear equivalence `L`, carries the local
-  orientation it selects to the local orientation selected by the transported orientation.
-* `OpenPartialHomeomorph.preimage_sub_zero_subset`: the centred chart `x ↦ φ x - φ z` on the
-  source of `φ` vanishes only at `z`, so it is a map of pairs into `(F, F ∖ {0})`.
-* `OpenPartialHomeomorph.localHomologyMap_of_eqOn_continuousLinearEquiv_comp`,
-  `OpenPartialHomeomorph.localHomologyMap_transHomeomorph_continuousLinearEquiv`,
-  `OpenPartialHomeomorph.localHomologyMap_localOrientationEquiv_symm_neg`: if the centred chart
-  `x ↦ φ x - φ z` carries a local orientation `o` of `M` at `z` to the local orientation selected
-  by `ω`, then any chart with the same source agreeing with `φ` followed by `L` there, such as
-  `φ.transHomeomorph L`, carries `o` to the one selected by `ω.map L`, and `φ` carries `-o` to the
-  one selected by `-ω`.
+* {forward}`TauCeti.orientationModule.instInvertible`, {forward}`TauCeti.finrank_orientationModule`:
+  in finite dimension the orientation module is invertible and has rank one, including in dimension
+  zero.
+* {forward}`Orientation.localOrientation_map`: continuous linear equivalences carry the selected
+  local orientations to each other.
+* {forward}`Orientation.localOrientation_neg`: reversing the orientation reverses the local
+  orientation.
+* {forward}`Orientation.localOrientation_injective`,
+  {forward}`Orientation.localOrientation_surjective`: the selection is a bijection;
+  {forward}`Orientation.localOrientation_inj` is the injectivity as an iff.
+* {forward}`Orientation.localOrientation_eq_localOrientationOfOrientedChart_refl`: in a real inner
+  product space it is the oriented-chart generator of the identity chart, by comparison with the
+  Euclidean model through a linear isometry
+  ({forward}`LinearIsometryEquiv.localHomologyMap_localOrientationOfOrientedChart_refl`).
+* {forward}`OpenPartialHomeomorph.localHomologyMap_chart_localOrientationOfOrientedChart`: an
+  oriented chart, centred at a point and followed by a continuous linear equivalence $`L`, carries
+  the local orientation it selects to the local orientation selected by the transported orientation.
+* {forward}`OpenPartialHomeomorph.preimage_sub_zero_subset`: the centred chart
+  $`x \mapsto \varphi x - \varphi z` on the source of $`\varphi` vanishes only at $`z`, so it is a
+  map of pairs into $`(F, F \setminus \{0\})`.
+* {forward}`OpenPartialHomeomorph.localHomologyMap_of_eqOn_continuousLinearEquiv_comp`,
+  {forward}`OpenPartialHomeomorph.localHomologyMap_transHomeomorph_continuousLinearEquiv`,
+  {forward}`OpenPartialHomeomorph.localHomologyMap_localOrientationEquiv_symm_neg`: if the centred
+  chart $`x \mapsto \varphi x - \varphi z` carries a local orientation $`o` of $`M` at $`z` to the
+  local orientation selected by $`\omega`, then any chart with the same source agreeing with
+  $`\varphi` followed by $`L` there, such as the composite of $`\varphi` with $`L`
+  ({name}`OpenPartialHomeomorph.transHomeomorph`), carries $`o` to the one selected by the transport
+  of $`\omega` along $`L` ({name}`Orientation.map`), and $`\varphi` carries $`-o` to the one
+  selected by $`-\omega`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3 (local orientations).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §9 and §10 (orientations of vector spaces and the fibre normalization of the
   Thom class).
 -/
@@ -116,7 +128,7 @@ namespace TauCeti
 variable (E : Type w) [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- The integral orientation module of a real normed space: its local homology at the origin
-in degree `dim E`. -/
+in degree $`\dim E`. -/
 abbrev orientationModule :=
   localHomology (A := ModuleCat.{w} ℤ) (ModuleCat.of ℤ (ULift.{w} ℤ)) ({0} : Set E)
     (finrank ℝ E)
@@ -132,16 +144,17 @@ theorem finrank_orientationModule [FiniteDimensional ℝ E] :
     finrank ℤ (orientationModule E) = 1 :=
   Module.Invertible.finrank_eq_one ℤ (orientationModule E)
 
-/-- The basis of the integral orientation module selected by the identity chart of `E`: its vector
-is the class corresponding to `1` under the identification of the top local homology of `E` at
-the origin with `ℤ` in the identity chart (`TauCeti.localHomologySingletonLinearEquiv`). This
-includes a zero-dimensional `E`, where the orientation module is `H₀(E, ∅; ℤ)`. -/
+/-- The basis of the integral orientation module selected by the identity chart of {lean}`E`: its
+vector is the class corresponding to $`1` under the identification of the top local homology of
+{lean}`E` at the origin with $`\mathbb{Z}` in the identity chart
+({name}`TauCeti.localHomologySingletonLinearEquiv`). This includes a zero-dimensional {lean}`E`,
+where the orientation module is $`H_0(E, \emptyset; \mathbb{Z})`. -/
 def orientationModuleBasis [FiniteDimensional ℝ E] : Basis Unit ℤ (orientationModule E) :=
   (Basis.singleton Unit ℤ).map (localHomologySingletonLinearEquiv
     (ModuleCat.of ℤ (ULift.{w} ℤ)) rfl ULift.moduleEquiv (0 : E)).symm
 
 /-- The vector of the basis of the orientation module selected by the identity chart corresponds
-to `1` under the identification of the top local homology with `ℤ` in that chart. -/
+to $`1` under the identification of the top local homology with $`\mathbb{Z}` in that chart. -/
 @[simp]
 theorem localHomologySingletonLinearEquiv_orientationModuleBasis [FiniteDimensional ℝ E]
     (i : Unit) :
@@ -151,25 +164,26 @@ theorem localHomologySingletonLinearEquiv_orientationModuleBasis [FiniteDimensio
 
 variable (k : Type*) [CommRing k]
 
-/-- **The pairing of the dual orientation line with the orientation line.** Over a commutative
-ring `k`, evaluation at the generator `1 ⊗ g` of the scalar extension `k ⊗ o_E` of the orientation
-module, for the generator `g` selected by the identity chart of `E`
-(`TauCeti.orientationModuleBasis`), identifies the dual orientation line `o_E^∨` with `k`. -/
+/-- *The pairing of the dual orientation line with the orientation line.* Over a commutative ring
+{lean}`k`, evaluation at the generator $`1 \otimes g` of the scalar extension $`k \otimes o_E` of
+the orientation module, for the generator $`g` selected by the identity chart of {lean}`E`
+({name}`TauCeti.orientationModuleBasis`), identifies the dual orientation line $`o_E^\vee` with
+{lean}`k`. -/
 def dualOrientationModuleEquiv [FiniteDimensional ℝ E] :
     Dual k (k ⊗[ℤ] orientationModule E) ≃ₗ[k] k :=
   ((orientationModuleBasis E).baseChange k).dualBasis.equivFun.trans
     (LinearEquiv.funUnique Unit k k)
 
 /-- The pairing of the dual orientation line with the orientation line evaluates a functional at
-`1 ⊗ g`, for the generator `g` of the orientation module selected by the identity chart. -/
+$`1 \otimes g`, for the generator $`g` of the orientation module selected by the identity chart. -/
 @[simp]
 theorem dualOrientationModuleEquiv_apply [FiniteDimensional ℝ E]
     (φ : Dual k (k ⊗[ℤ] orientationModule E)) :
     dualOrientationModuleEquiv E k φ = φ (1 ⊗ₜ orientationModuleBasis E ()) := by
   simp [dualOrientationModuleEquiv]
 
-/-- The functional of the dual orientation line corresponding to `c : k` sends the generator
-`1 ⊗ g` selected by the identity chart to `c`. -/
+/-- The functional of the dual orientation line corresponding to $`c : k` sends the generator
+$`1 \otimes g` selected by the identity chart to {lean}`c`. -/
 @[simp]
 theorem dualOrientationModuleEquiv_symm_apply_tmul [FiniteDimensional ℝ E] (c : k) :
     (dualOrientationModuleEquiv E k).symm c (1 ⊗ₜ orientationModuleBasis E ()) = c := by
@@ -177,8 +191,8 @@ theorem dualOrientationModuleEquiv_symm_apply_tmul [FiniteDimensional ℝ E] (c 
 
 variable {F : Type w} [NormedAddCommGroup F] [NormedSpace ℝ F] {n : ℕ}
 
-/-- The integral local homology of a real normed space `F` of dimension `n + 1` at the origin in
-degree `n + 1` is one copy of `ℤ`, computed in the identity chart. -/
+/-- The integral local homology of a real normed space {lean}`F` of dimension $`n + 1` at the origin
+in degree $`n + 1` is one copy of $`\mathbb{Z}`, computed in the identity chart. -/
 def singularHomologyComplZeroIso (hF : finrank ℝ F = n + 1) :
     localHomology (A := ModuleCat.{w} ℤ) (ModuleCat.of ℤ (ULift.{w} ℤ)) ({0} : Set F) (n + 1) ≅
       ModuleCat.of ℤ (ULift.{w} ℤ) :=
@@ -189,8 +203,8 @@ end TauCeti
 
 namespace Orientation
 
-/-- The Euclidean model `EuclideanSpace ℝ (ULift (Fin (n + 1)))` of an `(n + 1)`-dimensional real
-normed space in the universe `w`. -/
+/-- The Euclidean model {lean}`EuclideanSpace ℝ (ULift (Fin (n + 1)))` of an $`(n + 1)`-dimensional
+real normed space in the universe $`w`. -/
 private abbrev Model (n : ℕ) : Type w :=
   EuclideanSpace ℝ (ULift.{w} (Fin (n + 1)))
 
@@ -201,9 +215,9 @@ section Coefficients
 
 variable {C : Type u} [Category.{v} C] [Limits.HasCoproducts.{w} C] [Abelian C] (R : C)
 
-/-- A linear automorphism `g` of the model acts on its local homology by the sign of its
-determinant, and changes the orientation by the same sign: the oriented isomorphism of `ω.map g`
-after `g` is that of `ω`. -/
+/-- A linear automorphism {lean}`g` of the model acts on its local homology by the sign of its
+determinant, and changes the orientation by the same sign: the oriented isomorphism of
+{lean}`ω.map _ g.toLinearEquiv` after {lean}`g` is that of {lean}`ω`. -/
 private theorem singularHomologyMap_comp_singularHomologyComplSingletonIsoOfOrientation_map
     {n : ℕ} (g : Model.{w} n ≃L[ℝ] Model.{w} n) (ω : Orientation ℝ (Model.{w} n) (Fin (n + 1))) :
     TopPair.singularHomologyMap g.complZeroPairIso.hom R (n + 1) ≫
@@ -231,9 +245,9 @@ section FiniteDimensional
 
 variable [FiniteDimensional ℝ F]
 
-/-- The oriented local homology isomorphism of `F` at the origin, read through a continuous linear
-equivalence `L` with the Euclidean model and the identity chart of the model oriented by
-`ω.map L`. -/
+/-- The oriented local homology isomorphism of {lean}`F` at the origin, read through a continuous
+linear equivalence {lean}`L` with the Euclidean model and the identity chart of the model oriented
+by the transport of $`\omega` along $`L` ({name}`Orientation.map`). -/
 private def localHomologyIsoVia (ω : Orientation ℝ F (Fin (n + 1)))
     (L : F ≃L[ℝ] Model.{w} n) :
     (TopPair.ofSubset ({0}ᶜ : Set (TopCat.of F))).singularHomology R (n + 1) ≅ R :=
@@ -243,7 +257,7 @@ private def localHomologyIsoVia (ω : Orientation ℝ F (Fin (n + 1)))
       (finrank_euclideanSpace_ulift_fin (n + 1))
 
 omit [FiniteDimensional ℝ F] in
-/-- The oriented local homology isomorphism read through `L` does not depend on `L`. -/
+/-- The oriented local homology isomorphism read through {lean}`L` does not depend on {lean}`L`. -/
 private theorem localHomologyIsoVia_eq (ω : Orientation ℝ F (Fin (n + 1)))
     (L L' : F ≃L[ℝ] Model.{w} n) : localHomologyIsoVia R ω L = localHomologyIsoVia R ω L' := by
   -- `L'` is `L` followed by the automorphism `g = L⁻¹ ≫ L'` of the model.
@@ -259,21 +273,23 @@ private theorem localHomologyIsoVia_eq (ω : Orientation ℝ F (Fin (n + 1)))
     TopPair.singularHomologyMap_comp, Category.assoc,
     singularHomologyMap_comp_singularHomologyComplSingletonIsoOfOrientation_map]
 
-/-- The augmentation isomorphism `H₀(F, F ∖ {0}; R) ≅ R` of a zero-dimensional space, a point. -/
+/-- The augmentation isomorphism $`H_0(F, F \setminus \{0\}; R) \cong R` of a zero-dimensional
+space, a point. -/
 private def localHomologyIsoZero (hF : finrank ℝ F = 0) :
     (TopPair.ofSubset ({0}ᶜ : Set (TopCat.of F))).singularHomology R 0 ≅ R :=
   singularHomologyComplSingletonIsoOfFinrankEqZero R (OpenPartialHomeomorph.refl F)
     (OpenPartialHomeomorph.mem_refl_source 0) hF
 
 open Classical in
-/-- **The local homology isomorphism selected by an orientation.** An orientation `ω` of a
-finite-dimensional real normed space `F` of dimension `d` identifies the local homology
-`H_d(F, F ∖ {0}; R)` at the origin with `R`, for every coefficient object `R` of an abelian
-category with coproducts. For `d = n + 1` it is read through any continuous linear equivalence `L`
-with the Euclidean model `EuclideanSpace ℝ (ULift (Fin (n + 1)))`, as the oriented-chart
-isomorphism of the identity chart of the model for `ω.map L`; it does not depend on `L`
-(`Orientation.localHomologyIso_eq`). For `d = 0` it is the augmentation of the point `F`, negated
-(composed with `-𝟙 R`) for the negative orientation. -/
+/-- *The local homology isomorphism selected by an orientation.* An orientation {lean}`ω` of a
+finite-dimensional real normed space {lean}`F` of dimension {lean}`d` identifies the local homology
+$`H_d(F, F \setminus \{0\}; R)` at the origin with {lean}`R`, for every coefficient object {lean}`R`
+of an abelian category with coproducts. For $`d = n + 1` it is read through any continuous linear
+equivalence $`L` with the Euclidean model {forward_lean}`EuclideanSpace ℝ (ULift (Fin (n + 1)))`, as
+the oriented-chart isomorphism of the identity chart of the model for the transport of $`\omega`
+along $`L` ({name}`Orientation.map`); it does not depend on $`L`
+({forward}`Orientation.localHomologyIso_eq`). For $`d = 0` it is the augmentation of the point
+{lean}`F`, negated (composed with {lean}`-𝟙 R`) for the negative orientation. -/
 def localHomologyIso {d : ℕ} (ω : Orientation ℝ F (Fin d)) (hF : finrank ℝ F = d) :
     (TopPair.ofSubset ({0}ᶜ : Set (TopCat.of F))).singularHomology R d ≅ R :=
   match d, ω, hF with
@@ -284,10 +300,11 @@ def localHomologyIso {d : ℕ} (ω : Orientation ℝ F (Fin d)) (hF : finrank �
     localHomologyIsoVia R ω
       (ContinuousLinearEquiv.ofFinrankEq (hF.trans (finrank_euclideanSpace_ulift_fin (n + 1)).symm))
 
-/-- **The oriented local homology isomorphism through any linear chart.** For `F` of dimension
-`n + 1` and any continuous linear equivalence `L` with the Euclidean model, the isomorphism
-selected by `ω` is the map of pairs induced by `L` followed by the oriented-chart isomorphism of
-the identity chart of the model for the orientation `ω.map L`. -/
+/-- *The oriented local homology isomorphism through any linear chart.* For {lean}`F` of dimension
+$`n + 1` and any continuous linear equivalence {lean}`L` with the Euclidean model, the isomorphism
+selected by {lean}`ω` is the map of pairs induced by {lean}`L` followed by the oriented-chart
+isomorphism of the identity chart of the model for the orientation the transport of $`\omega` along
+$`L` ({name}`Orientation.map`). -/
 theorem localHomologyIso_eq (ω : Orientation ℝ F (Fin (n + 1)))
     (hF : finrank ℝ F = n + 1) (L : F ≃L[ℝ] EuclideanSpace ℝ (ULift.{w} (Fin (n + 1)))) :
     localHomologyIso R ω hF =
@@ -297,7 +314,7 @@ theorem localHomologyIso_eq (ω : Orientation ℝ F (Fin (n + 1)))
           (finrank_euclideanSpace_ulift_fin (n + 1)) :=
   localHomologyIsoVia_eq R ω _ L
 
-/-- **The opposite orientation selects the opposite isomorphism**, in every dimension. -/
+/-- *The opposite orientation selects the opposite isomorphism*, in every dimension. -/
 theorem localHomologyIso_neg_hom {d : ℕ} (ω : Orientation ℝ F (Fin d)) (hF : finrank ℝ F = d) :
     (localHomologyIso R (-ω) hF).hom = -(localHomologyIso R ω hF).hom := by
   match d, ω, hF with
@@ -313,8 +330,8 @@ theorem localHomologyIso_neg_hom {d : ℕ} (ω : Orientation ℝ F (Fin d)) (hF 
     simp only [localHomologyIso, localHomologyIsoVia, Iso.trans_hom, Orientation.map_neg,
       singularHomologyComplSingletonIsoOfOrientation_neg_hom, Preadditive.comp_neg]
 
-/-- In dimension `0` the positive orientation selects the augmentation isomorphism of the point
-`F`, which sends the class of the point to `1`. -/
+/-- In dimension $`0` the positive orientation selects the augmentation isomorphism of the point
+{lean}`F`, which sends the class of the point to $`1`. -/
 theorem localHomologyIso_positiveOrientation (hF : finrank ℝ F = 0) :
     localHomologyIso R positiveOrientation hF =
       singularHomologyComplSingletonIsoOfFinrankEqZero R (OpenPartialHomeomorph.refl F)
@@ -332,27 +349,29 @@ end FiniteDimensional
 
 end Coefficients
 
-/-- **The local orientation selected by an orientation.** An orientation `ω` of a real normed
-space `F` of dimension `n + 1` selects the generator of `Hₙ₊₁(F, F ∖ {0}; ℤ)` that the integral
-local homology isomorphism of `ω` (`Orientation.localHomologyIso`) sends to `1`: the
-oriented-chart generator (`OpenPartialHomeomorph.localOrientationOfOrientedChart`) of the model
-`EuclideanSpace ℝ (ULift (Fin (n + 1)))`, oriented by `ω.map L`, carried to `F` along any
-continuous linear equivalence `L` from `F` to the model (`Orientation.localHomologyIso_eq`). -/
+/-- *The local orientation selected by an orientation.* An orientation {lean}`ω` of a real normed
+space {lean}`F` of dimension $`n + 1` selects the generator of
+$`H_{n+1}(F, F \setminus \{0\}; \mathbb{Z})` that the integral local homology isomorphism of
+{lean}`ω` ({name}`Orientation.localHomologyIso`) sends to $`1`: the oriented-chart generator
+({name}`OpenPartialHomeomorph.localOrientationOfOrientedChart`) of the model
+{lean}`EuclideanSpace ℝ (ULift (Fin (n + 1)))`, oriented by the transport of $`\omega` along $`L`
+({name}`Orientation.map`), carried to {lean}`F` along any continuous linear equivalence $`L` from
+{lean}`F` to the model ({name}`Orientation.localHomologyIso_eq`). -/
 def localOrientation (ω : Orientation ℝ F (Fin (n + 1))) (hF : finrank ℝ F = n + 1) :
     LocalOrientation F 0 (n + 1) :=
   haveI := FiniteDimensional.of_finrank_eq_succ hF
   ⟨(localHomologyIso (ModuleCat.of ℤ (ULift.{w} ℤ)) ω hF).inv 1, isLocalOrientation_inv_one _⟩
 
-/-- **With integral coefficients, the isomorphism selected by `ω` sends the local orientation
-selected by `ω` to `1`.** -/
+/-- *With integral coefficients, the isomorphism selected by {lean}`ω` sends the local orientation
+selected by {lean}`ω` to $`1`.* -/
 theorem localHomologyIso_inv_one [FiniteDimensional ℝ F] (ω : Orientation ℝ F (Fin (n + 1)))
     (hF : finrank ℝ F = n + 1) :
     (localHomologyIso (ModuleCat.of ℤ (ULift.{w} ℤ)) ω hF).inv 1 = (ω.localOrientation hF).val :=
   -- This is the definition of `Orientation.localOrientation`.
   (rfl)
 
-/-- On the Euclidean model `EuclideanSpace ℝ (ULift (Fin (n + 1)))`, the local orientation
-selected by `ω` is the oriented-chart generator of the identity chart. -/
+/-- On the Euclidean model {lean}`EuclideanSpace ℝ (ULift (Fin (n + 1)))`, the local orientation
+selected by {lean}`ω` is the oriented-chart generator of the identity chart. -/
 private theorem localOrientation_euclideanSpace
     (ω : Orientation ℝ (EuclideanSpace ℝ (ULift.{w} (Fin (n + 1)))) (Fin (n + 1)))
     (hE : finrank ℝ (EuclideanSpace ℝ (ULift.{w} (Fin (n + 1)))) = n + 1) :
@@ -371,9 +390,10 @@ private theorem localOrientation_euclideanSpace
   simp [ContinuousLinearEquiv.complZeroPairIso_refl,
     OpenPartialHomeomorph.coe_localOrientationOfOrientedChart]
 
-/-- **Naturality of the selected local orientations.** A continuous linear equivalence
-`f : F ≃L[ℝ] G` carries the local orientation selected by `ω` to the local orientation selected by
-the transported orientation `ω.map f`. -/
+/-- *Naturality of the selected local orientations.* A continuous linear equivalence
+{lean}`f : F ≃L[ℝ] G` carries the local orientation selected by {lean}`ω` to the local orientation
+selected by the transported orientation the transport of $`\omega` along $`f`
+({name}`Orientation.map`). -/
 theorem localOrientation_map (f : F ≃L[ℝ] G) (ω : Orientation ℝ F (Fin (n + 1)))
     (hF : finrank ℝ F = n + 1) (hG : finrank ℝ G = n + 1) :
     (ω.map _ f.toLinearEquiv).localOrientation hG =
@@ -425,7 +445,8 @@ theorem localOrientation_inj {ω ω' : Orientation ℝ F (Fin (n + 1))} (hF : fi
     ω.localOrientation hF = ω'.localOrientation hF ↔ ω = ω' :=
   (localOrientation_injective hF).eq_iff
 
-/-- Every local orientation of `F` at the origin is selected by an orientation of `F`. -/
+/-- Every local orientation of {lean}`F` at the origin is selected by an orientation of {lean}`F`.
+-/
 theorem localOrientation_surjective (hF : finrank ℝ F = n + 1) :
     Function.Surjective fun ω : Orientation ℝ F (Fin (n + 1)) ↦ ω.localOrientation hF := by
   have := FiniteDimensional.of_finrank_eq_succ hF
@@ -436,9 +457,9 @@ theorem localOrientation_surjective (hF : finrank ℝ F = n + 1) :
   · exact ⟨ω, h.symm⟩
   · exact ⟨-ω, by simp [h]⟩
 
-/-- **Orientations and local orientations of a vector space.** For a real normed space `F` of
-dimension `n + 1`, `Orientation.localOrientation` is a bijection between the orientations of `F`
-and the generators of `Hₙ₊₁(F, F ∖ {0}; ℤ)`. -/
+/-- *Orientations and local orientations of a vector space.* For a real normed space {lean}`F` of
+dimension $`n + 1`, {name}`Orientation.localOrientation` is a bijection between the orientations of
+{lean}`F` and the generators of $`H_{n+1}(F, F \setminus \{0\}; \mathbb{Z})`. -/
 def localOrientationEquiv (hF : finrank ℝ F = n + 1) :
     Orientation ℝ F (Fin (n + 1)) ≃ LocalOrientation F 0 (n + 1) :=
   Equiv.ofBijective _ ⟨localOrientation_injective hF, localOrientation_surjective hF⟩
@@ -470,10 +491,10 @@ section InnerProduct
 variable {X Y : Type w} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
   [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] {n : ℕ}
 
-/-- A linear isometry carries the local orientation at the origin selected by `ν` in the identity
-chart to the one selected by the transported orientation in the identity chart: both are read
-through the connecting morphism, radial projection, and the sphere generators, which the isometry
-preserves. -/
+/-- A linear isometry carries the local orientation at the origin selected by {lean}`ν` in the
+identity chart to the one selected by the transported orientation in the identity chart: both are
+read through the connecting morphism, radial projection, and the sphere generators, which the
+isometry preserves. -/
 theorem _root_.LinearIsometryEquiv.localHomologyMap_localOrientationOfOrientedChart_refl
     (f : X ≃ₗᵢ[ℝ] Y) (ν : Orientation ℝ X (Fin (n + 1))) (hX : finrank ℝ X = n + 1)
     (hY : finrank ℝ Y = n + 1)
@@ -520,9 +541,10 @@ namespace Orientation
 
 variable {X : Type w} [NormedAddCommGroup X] [InnerProductSpace ℝ X] {n : ℕ}
 
-/-- **The local orientation of an orientation in the identity chart.** In a real inner product
-space `X` of dimension `n + 1`, the local orientation at the origin selected by an orientation `ν`
-(`Orientation.localOrientation`) is the one selected by `ν` in the identity chart of `X`. -/
+/-- *The local orientation of an orientation in the identity chart.* In a real inner product space
+{lean}`X` of dimension $`n + 1`, the local orientation at the origin selected by an orientation
+{lean}`ν` ({name}`Orientation.localOrientation`) is the one selected by {lean}`ν` in the identity
+chart of {lean}`X`. -/
 theorem localOrientation_eq_localOrientationOfOrientedChart_refl
     (ν : Orientation ℝ X (Fin (n + 1))) (hX : finrank ℝ X = n + 1) :
     ν.localOrientation hX = (OpenPartialHomeomorph.refl X).localOrientationOfOrientedChart
@@ -551,12 +573,13 @@ section Chart
 variable {M X F : Type w} [TopologicalSpace M] [T1Space M] [NormedAddCommGroup X]
   [InnerProductSpace ℝ X] [NormedAddCommGroup F] [NormedSpace ℝ F] {n : ℕ}
 
-/-- **An oriented chart, followed by a linear equivalence, reads the local orientation it selects
-as the local orientation of the transported orientation.** Let `φ` be a chart of `M` with values in
-a real inner product space `X`, `ν` an orientation of `X`, and `L : X ≃L[ℝ] F` a linear
-equivalence. The map `x ↦ L (φ x - φ z)` on the source of `φ` carries the local orientation of `M`
-at `z` selected by `ν` in `φ`, read in the source through excision, to the local orientation of `F`
-at the origin selected by the transported orientation `ν.map L`. -/
+/-- *An oriented chart, followed by a linear equivalence, reads the local orientation it selects as
+the local orientation of the transported orientation.* Let {lean}`φ` be a chart of {lean}`M` with
+values in a real inner product space {lean}`X`, {lean}`ν` an orientation of {lean}`X`, and
+{lean}`L : X ≃L[ℝ] F` a linear equivalence. The map {lean}`fun x ↦ L (φ x - φ z)` on the source of
+{lean}`φ` carries the local orientation of {lean}`M` at {lean}`z` selected by {lean}`ν` in
+{lean}`φ`, read in the source through excision, to the local orientation of {lean}`F` at the origin
+selected by the transported orientation {lean}`ν.map _ L.toLinearEquiv`. -/
 theorem _root_.OpenPartialHomeomorph.localHomologyMap_chart_localOrientationOfOrientedChart
     (φ : OpenPartialHomeomorph M X) {z : M} (hz : z ∈ φ.source) (L : X ≃L[ℝ] F)
     (ν : Orientation ℝ X (Fin (n + 1))) (hX : finrank ℝ X = n + 1) (hF : finrank ℝ F = n + 1)
@@ -608,8 +631,8 @@ section ChartCentring
 
 variable {M F : Type*} [TopologicalSpace M] [NormedAddCommGroup F]
 
-/-- The chart `φ` on its source, translated so that `φ z` goes to the origin, vanishes only at
-`z`, so it is a map of pairs into `(F, F ∖ {0})`. -/
+/-- The chart {lean}`φ` on its source, translated so that {lean}`φ z` goes to the origin, vanishes
+only at {lean}`z`, so it is a map of pairs into $`(F, F \setminus \{0\})`. -/
 theorem _root_.OpenPartialHomeomorph.preimage_sub_zero_subset (φ : OpenPartialHomeomorph M F)
     {z : M} (hz : z ∈ φ.source) :
     (⟨fun x : φ.source ↦ φ x - φ z, φ.continuousOn.domRestrict.sub continuous_const⟩ :
@@ -623,14 +646,15 @@ section ChartTransport
 variable {M F G : Type w} [TopologicalSpace M] [T1Space M] [NormedAddCommGroup F]
   [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G] {n : ℕ}
 
-/-- **A chart agreeing with another chart followed by a linear equivalence transports the
-orientation it is compatible with.** Let `φ` be a chart of `M` with values in `F`, `o` a local
-orientation of `M` at `z`, and `ω` an orientation of `F`, such that the centred chart
-`x ↦ φ x - φ z` on the source of `φ` carries `o`, read in the source through excision, to the local
-orientation of `F` at the origin selected by `ω`. Let `L : F ≃L[ℝ] G` be a continuous linear
-equivalence and `ψ` a chart with the same source as `φ` that agrees with `L ∘ φ` there. Then the
-centred chart of `ψ` carries `o` to the local orientation selected by the transported orientation
-`ω.map L`. -/
+/-- *A chart agreeing with another chart followed by a linear equivalence transports the orientation
+it is compatible with.* Let {lean}`φ` be a chart of {lean}`M` with values in {lean}`F`, {lean}`o` a
+local orientation of {lean}`M` at {lean}`z`, and {lean}`ω` an orientation of {lean}`F`, such that
+the centred chart $`x \mapsto \varphi x - \varphi z` on the source of {lean}`φ` carries {lean}`o`,
+read in the source through excision, to the local orientation of {lean}`F` at the origin selected by
+{lean}`ω`. Let {lean}`L : F ≃L[ℝ] G` be a continuous linear equivalence and {lean}`ψ` a chart with
+the same source as {lean}`φ` that agrees with $`L \circ \varphi` there. Then the centred chart of
+{lean}`ψ` carries {lean}`o` to the local orientation selected by the transported orientation
+the transport of $`\omega` along $`L` ({name}`Orientation.map`). -/
 theorem _root_.OpenPartialHomeomorph.localHomologyMap_of_eqOn_continuousLinearEquiv_comp
     (φ : OpenPartialHomeomorph M F) {z : M} (hz : z ∈ φ.source) (L : F ≃L[ℝ] G)
     (o : LocalOrientation M z (n + 1)) (ω : Orientation ℝ F (Fin (n + 1)))
@@ -670,12 +694,14 @@ theorem _root_.OpenPartialHomeomorph.localHomologyMap_of_eqOn_continuousLinearEq
   refine ContinuousMap.ext fun x ↦ ?_
   exact (congrArg₂ (· - ·) (hψ _ x.property) (hψ _ hz)).trans (map_sub L _ _).symm
 
-/-- **Composing a chart with a linear equivalence transports the orientation it is compatible
-with.** Let `φ` be a chart of `M` with values in `F`, `o` a local orientation of `M` at `z`, and
-`ω` an orientation of `F`, such that the centred chart `x ↦ φ x - φ z` on the source of `φ` carries
-`o`, read in the source through excision, to the local orientation of `F` at the origin selected by
-`ω`. Then for a continuous linear equivalence `L : F ≃L[ℝ] G`, the centred chart of `φ` followed by
-`L` carries `o` to the local orientation selected by the transported orientation `ω.map L`. -/
+/-- *Composing a chart with a linear equivalence transports the orientation it is compatible with.*
+Let {lean}`φ` be a chart of {lean}`M` with values in {lean}`F`, {lean}`o` a local orientation of
+{lean}`M` at {lean}`z`, and {lean}`ω` an orientation of {lean}`F`, such that the centred chart
+$`x \mapsto \varphi x - \varphi z` on the source of {lean}`φ` carries {lean}`o`, read in the source
+through excision, to the local orientation of {lean}`F` at the origin selected by {lean}`ω`. Then
+for a continuous linear equivalence {lean}`L : F ≃L[ℝ] G`, the centred chart of {lean}`φ` followed
+by {lean}`L` carries {lean}`o` to the local orientation selected by the transported orientation
+the transport of $`\omega` along $`L` ({name}`Orientation.map`). -/
 theorem _root_.OpenPartialHomeomorph.localHomologyMap_transHomeomorph_continuousLinearEquiv
     (φ : OpenPartialHomeomorph M F) {z : M} (hz : z ∈ φ.source) (L : F ≃L[ℝ] G)
     (o : LocalOrientation M z (n + 1)) (ω : Orientation ℝ F (Fin (n + 1)))
@@ -700,10 +726,11 @@ theorem _root_.OpenPartialHomeomorph.localHomologyMap_transHomeomorph_continuous
   φ.localHomologyMap_of_eqOn_continuousLinearEquiv_comp hz L o ω hF hG hφ _
     (φ.transHomeomorph_source _) (fun _ _ ↦ rfl) hz'
 
-/-- **Reversing both orientations preserves the compatibility of a chart.** If the centred chart
-`x ↦ φ x - φ z` on the source of `φ` carries the local orientation `o` of `M` at `z`, read in the
-source through excision, to the local orientation of `F` at the origin selected by `ω`, then it
-carries `-o` to the local orientation selected by `-ω`. -/
+/-- *Reversing both orientations preserves the compatibility of a chart.* If the centred chart
+$`x \mapsto \varphi x - \varphi z` on the source of {lean}`φ` carries the local orientation
+{lean}`o` of {lean}`M` at {lean}`z`, read in the source through excision, to the local orientation
+of {lean}`F` at the origin selected by {lean}`ω`, then it carries $`-o` to the local orientation
+selected by $`-\omega`. -/
 theorem _root_.OpenPartialHomeomorph.localHomologyMap_localOrientationEquiv_symm_neg
     (φ : OpenPartialHomeomorph M F) {z : M} (hz : z ∈ φ.source)
     (o : LocalOrientation M z (n + 1)) (ω : Orientation ℝ F (Fin (n + 1)))

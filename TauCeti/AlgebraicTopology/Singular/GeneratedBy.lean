@@ -10,6 +10,8 @@ public import TauCeti.Topology.Convenient.Category
 public import TauCeti.Topology.Convenient.CompactlyGenerated
 public import TauCeti.AlgebraicTopology.SimplicialSet.TopAdj
 
+set_option doc.verso true
+
 /-!
 # Singular chains and generated topologies
 
@@ -25,18 +27,20 @@ No separation or compact-generation hypothesis on that space is required. This i
 isomorphism, not just a homology equivalence, and does not assert a homotopy equivalence of
 spaces or a homotopy lifting property.
 
-When a common family `G` generates both standard simplices and finite cubes (for instance,
-`CompHaus`), this singular comparison and the normalized cubical comparison in
-`TauCeti.AlgebraicTopology.Singular.Cubical.GeneratedBy` are induced by the same space-level
-counit `(GeneratedByTopCat.adjCounit (X := G)).app X`. Naturality of `TauCeti.cubicalToSingular`
+When a common family $`G` generates both standard simplices and finite cubes (for instance,
+{name}`CompHaus`), this singular comparison and the normalized cubical comparison in
+{module -checked}`TauCeti.AlgebraicTopology.Singular.Cubical.GeneratedBy` are induced by the same
+space-level counit: the component at $`X` of {name}`GeneratedByTopCat.adjCounit` for $`G`.
+Naturality of
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Basic")}`TauCeti.cubicalToSingular`
 therefore makes their comparison square commute.
 
 ## References
 
-* R. M. Vogt, *Convenient categories of topological spaces for homotopy theory* (1971).
+* R. M. Vogt, _Convenient categories of topological spaces for homotopy theory_ (1971).
 
-The singular simplicial set and singular-chain functors are Mathlib's `TopCat.toSSet` and
-`AlgebraicTopology.singularChainComplexFunctor`.
+The singular simplicial set and singular-chain functors are Mathlib's {name}`TopCat.toSSet` and
+{name}`AlgebraicTopology.singularChainComplexFunctor`.
 -/
 
 public section

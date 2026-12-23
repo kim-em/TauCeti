@@ -14,54 +14,61 @@ public import TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Equiv
 public import TauCeti.Data.Set.Lattice
 public import TauCeti.Topology.Category.TopCat.Subspace
 public import TauCeti.Topology.Sets.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mayer–Vietoris sequence in singular homology
 
-Let `U` and `V` be open subsets of a topological space `X` with `U ∪ V = X`, and let `R` be an
-object of an abelian category with coproducts. This file constructs the Mayer–Vietoris long exact
-sequence of singular homology with coefficients in `R`,
-`⋯ ⟶ Hₙ(U ∩ V) ⟶ Hₙ(U) ⊞ Hₙ(V) ⟶ Hₙ(X) ⟶ Hₙ₋₁(U ∩ V) ⟶ ⋯`,
-whose first map is `(i_U, -i_V)` and whose second map is `j_U + j_V`, the `i` and `j` being the
+Let $`U` and $`V` be open subsets of a topological space $`X` with $`U \cup V = X`, and let $`R` be
+an object of an abelian category with coproducts. This file constructs the Mayer–Vietoris long exact
+sequence of singular homology with coefficients in $`R`,
+$`\cdots \longrightarrow H_n(U \cap V) \longrightarrow H_n(U) \boxplus H_n(V) \longrightarrow H_n(X) \longrightarrow H_{n-1}(U \cap V) \longrightarrow \cdots`,
+whose first map is $`(i_U, -i_V)` and whose second map is $`j_U + j_V`, the $`i` and $`j` being the
 maps induced by the inclusions. The connecting morphism is natural in maps of covered spaces.
 
-The construction is the one of Hatcher. For any two subsets `U` and `V` of `X`, the singular
-simplicial sets of `U ∩ V`, `U` and `V` form a pushout square with the subcomplex of singular
-simplices of `X` lying in `U` or in `V` (`TopCat.isPushout_toSSet_inter_smallSingularSubcomplex`),
-so the Mayer–Vietoris sequence of simplicial sets applies to it. When `U` and `V` are open and
-cover `X`, the small-chain theorem (`TauCeti.smallSingularHomologyIso`), which is also the core
-of the proof of excision, identifies the homology of that subcomplex with the singular homology
-of `X`.
+The construction is the one of Hatcher. For any two subsets $`U` and $`V` of $`X`, the singular
+simplicial sets of $`U \cap V`, $`U` and $`V` form a pushout square with the subcomplex of singular
+simplices of $`X` lying in $`U` or in $`V`
+({forward}`TopCat.isPushout_toSSet_inter_smallSingularSubcomplex`), so the Mayer–Vietoris sequence
+of simplicial sets applies to it. When $`U` and $`V` are open and cover $`X`, the small-chain
+theorem ({name}`TauCeti.smallSingularHomologyIso`), which is also the core of the proof of excision,
+identifies the homology of that subcomplex with the singular homology of $`X`.
 
 ## Main definitions and results
 
-* `TopCat.bicartSq_range_toSSet_subtypeVal`, `TopCat.bicartSq_range_toSSet_map_inclusion`: the
-  singular simplices lying in `U ∩ V`, in `U`, in `V`, and in `U` or in `V` form a bicartesian
-  square of subcomplexes, for subsets and for open sets.
-* `TopCat.isPushout_toSSet_inter_smallSingularSubcomplex`: the pushout square of singular
+* {forward}`TopCat.bicartSq_range_toSSet_subtypeVal`,
+  {forward}`TopCat.bicartSq_range_toSSet_map_inclusion`: the singular simplices lying in
+  $`U \cap V`, in $`U`, in $`V`, and in $`U` or in $`V` form a bicartesian square of subcomplexes,
+  for subsets and for open sets.
+* {forward}`TopCat.isPushout_toSSet_inter_smallSingularSubcomplex`: the pushout square of singular
   simplicial sets of an intersection.
-* `TopCat.mayerVietorisδ`: the Mayer–Vietoris connecting morphism `Hₙ(X) ⟶ Hₘ(U ∩ V)`,
-  `m + 1 = n`, characterized by `TopCat.homologyMap_ι_comp_mayerVietorisδ`. The other two maps
-  of the sequence are `SSet.mayerVietorisToBiprod` and `SSet.mayerVietorisFromBiprod` applied to
-  the maps of singular simplicial sets induced by the inclusions.
-* `TauCeti.mayerVietorisToBiprod_eq_lift` and `TauCeti.mayerVietorisFromBiprod_eq_desc` express
-  the two maps in terms of the singular homology functor.
-* `TopCat.mayerVietoris_exact₁`, `TopCat.mayerVietoris_exact₂`, `TopCat.mayerVietoris_exact₃`:
-  exactness at `Hₘ(U ∩ V)`, at `Hₙ(U) ⊞ Hₙ(V)` and at `Hₙ(X)`.
-* `TopCat.epi_mayerVietorisFromBiprod_zero`: surjectivity at the degree-zero endpoint.
-* `TopCat.isIso_mayerVietorisToBiprod_of_isZero`: when `Hₙ₊₁(X)` and `Hₙ(X)` vanish,
-  `Hₙ(U ∩ V) ≅ Hₙ(U) ⊞ Hₙ(V)`.
-* `TopCat.isIso_mayerVietorisFromBiprod_of_isZero`: when `Hₙ(U ∩ V)` and `Hₙ₋₁(U ∩ V)` vanish,
-  `Hₙ(U) ⊞ Hₙ(V) ≅ Hₙ(X)`.
-* `TopCat.isIso_biprodDesc_singularHomologyFunctor_map_of_disjoint`: for a cover by two disjoint
-  open sets, `Hₙ(U) ⊞ Hₙ(V) ≅ Hₙ(X)`.
-* `TopCat.mayerVietorisδ_naturality`: naturality of the connecting morphism.
-* `TopCat.mayerVietorisδ_coefficient_naturality`: naturality of the connecting morphism in the
-  coefficients.
+* {forward}`TopCat.mayerVietorisδ`: the Mayer–Vietoris connecting morphism
+  $`H_n(X) \longrightarrow H_m(U \cap V)`, $`m + 1 = n`, characterized by
+  {forward}`TopCat.homologyMap_ι_comp_mayerVietorisδ`. The other two maps of the sequence are
+  {name}`SSet.mayerVietorisToBiprod` and {name}`SSet.mayerVietorisFromBiprod` applied to the maps of
+  singular simplicial sets induced by the inclusions.
+* {forward}`TauCeti.mayerVietorisToBiprod_eq_lift` and
+  {forward}`TauCeti.mayerVietorisFromBiprod_eq_desc` express the two maps in terms of the singular
+  homology functor.
+* {forward}`TopCat.mayerVietoris_exact₁`, {forward}`TopCat.mayerVietoris_exact₂`,
+  {forward}`TopCat.mayerVietoris_exact₃`: exactness at $`H_m(U \cap V)`, at
+  $`H_n(U) \boxplus H_n(V)` and at $`H_n(X)`.
+* {forward}`TopCat.epi_mayerVietorisFromBiprod_zero`: surjectivity at the degree-zero endpoint.
+* {forward}`TopCat.isIso_mayerVietorisToBiprod_of_isZero`: when $`H_{n+1}(X)` and $`H_n(X)` vanish,
+  $`H_n(U \cap V) \cong H_n(U) \boxplus H_n(V)`.
+* {forward}`TopCat.isIso_mayerVietorisFromBiprod_of_isZero`: when $`H_n(U \cap V)` and
+  $`H_{n-1}(U \cap V)` vanish, $`H_n(U) \boxplus H_n(V) \cong H_n(X)`.
+* {forward}`TopCat.isIso_biprodDesc_singularHomologyFunctor_map_of_disjoint`: for a cover by two
+  disjoint open sets, $`H_n(U) \boxplus H_n(V) \cong H_n(X)`.
+* {forward}`TopCat.mayerVietorisδ_naturality`: naturality of the connecting morphism.
+* {forward}`TopCat.mayerVietorisδ_coefficient_naturality`: naturality of the connecting morphism in
+  the coefficients.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.2, the Mayer–Vietoris sequences.
+* A. Hatcher, _Algebraic Topology_, Section 2.2, the Mayer–Vietoris sequences.
 -/
 
 public section
@@ -80,7 +87,7 @@ variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C)
   {X Y Z : TopCat.{w}}
 
 /-- On singular simplicial sets the first Mayer–Vietoris map pairs the induced homology map
-of `f` with the negative of that of `g`. -/
+of {lean}`f` with the negative of that of {lean}`g`. -/
 lemma mayerVietorisToBiprod_eq_lift (f : X ⟶ Y) (g : X ⟶ Z) (n : ℕ) :
     SSet.mayerVietorisToBiprod R (toSSet.map f) (toSSet.map g) n =
       biprod.lift (((singularHomologyFunctor C n).obj R).map f)
@@ -91,7 +98,7 @@ lemma mayerVietorisToBiprod_eq_lift (f : X ⟶ Y) (g : X ⟶ Z) (n : ℕ) :
     ((SSet.mayerVietorisToBiprod_snd R _ _ n).trans (biprod.lift_snd _ _).symm)
 
 /-- On singular simplicial sets the second Mayer–Vietoris map is the sum of the maps induced
-by `f` and `g` on singular homology. -/
+by {lean}`f` and {lean}`g` on singular homology. -/
 lemma mayerVietorisFromBiprod_eq_desc (f : X ⟶ Z) (g : Y ⟶ Z) (n : ℕ) :
     SSet.mayerVietorisFromBiprod R (toSSet.map f) (toSSet.map g) n =
       biprod.desc (((singularHomologyFunctor C n).obj R).map f)
@@ -109,8 +116,9 @@ variable {X : TopCat.{w}}
 
 variable (U V : Set X)
 
-/-- For subsets `U` and `V` of `X`, the singular simplices of `X` lying in `U ∩ V`, in `U`, in `V`,
-and in `U` or in `V` form a bicartesian square of subcomplexes. -/
+/-- For subsets {lean}`U` and {lean}`V` of {lean}`X`, the singular simplices of {lean}`X` lying in
+$`U \cap V`, in {lean}`U`, in {lean}`V`, and in {lean}`U` or in {lean}`V` form a bicartesian square
+of subcomplexes. -/
 theorem bicartSq_range_toSSet_subtypeVal :
     SSet.Subcomplex.BicartSq
       (SSet.Subcomplex.range (toSSet.map (ofHom (ContinuousMap.subtypeVal (U ∩ V)))))
@@ -127,8 +135,9 @@ theorem bicartSq_range_toSSet_subtypeVal :
     simp only [Subfunctor.min_obj, Set.mem_inter_iff, mem_range_toSSet_subtypeVal_iff]
     exact Set.subset_inter_iff.symm
 
-/-- For open sets `U` and `V` of a space `M`, the singular simplices of `U ∪ V` lying in `U ∩ V`, in
-`U`, in `V`, and in `U` or in `V` form a bicartesian square of subcomplexes. -/
+/-- For open sets {lean}`U` and {lean}`V` of a space {lean}`M`, the singular simplices of
+$`U \cup V` lying in $`U \cap V`, in {lean}`U`, in {lean}`V`, and in {lean}`U` or in {lean}`V` form
+a bicartesian square of subcomplexes. -/
 theorem bicartSq_range_toSSet_map_inclusion {M : Type*} [TopologicalSpace M]
     (U V : TopologicalSpace.Opens M) :
     SSet.Subcomplex.BicartSq
@@ -149,9 +158,10 @@ theorem bicartSq_range_toSSet_map_inclusion {M : Type*} [TopologicalSpace M]
   -- The points of `U ⊔ V` lying in `U ⊓ V` are those lying in `U` and in `V`.
   rfl
 
-/-- **The singular simplicial sets of an intersection form a pushout square.** For subsets `U` and
-`V` of `X`, the singular simplicial sets of `U ∩ V`, `U` and `V` form a pushout square with the
-subcomplex of singular simplices of `X` whose image lies in `U` or in `V`. -/
+/-- *The singular simplicial sets of an intersection form a pushout square.* For subsets {lean}`U`
+and {lean}`V` of {lean}`X`, the singular simplicial sets of $`U \cap V`, {lean}`U` and {lean}`V`
+form a pushout square with the subcomplex of singular simplices of {lean}`X` whose image lies in
+{lean}`U` or in {lean}`V`. -/
 theorem isPushout_toSSet_inter_smallSingularSubcomplex :
     IsPushout (toSSet.map (ofHom (ContinuousMap.inclusion (Set.inter_subset_left (t := V)))))
       (toSSet.map (ofHom (ContinuousMap.inclusion (Set.inter_subset_right (s := U)))))
@@ -194,9 +204,9 @@ theorem isPushout_toSSet_inter_smallSingularSubcomplex :
       ((Matrix.cons_val_one U ![V]).trans (Matrix.cons_val_zero V ![])).superset ≫ D.ι
     exact (toSmallSingularSubcomplex_ι _ _).symm
 
-/-- Restricting `f` to a set `A` lying in a member of the family `S` and then passing to the small
-singular subcomplex of `T` agrees with passing to the small singular subcomplex of `S` first and
-then mapping by `f`. -/
+/-- Restricting {lean}`f` to a set {lean}`A` lying in a member of the family {lean}`S` and then
+passing to the small singular subcomplex of {lean}`T` agrees with passing to the small singular
+subcomplex of {lean}`S` first and then mapping by {lean}`f`. -/
 @[reassoc]
 lemma toSmallSingularSubcomplex_comp_smallSingularSubcomplexMap {Y : TopCat.{w}} {ι κ : Type*}
     (S : ι → Set X) (T : κ → Set Y) (f : X ⟶ Y) (r : ι → κ)
@@ -214,10 +224,10 @@ lemma toSmallSingularSubcomplex_comp_smallSingularSubcomplexMap {Y : TopCat.{w}}
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C)
   {U V} (hU : IsOpen U) (hV : IsOpen V) (hUV : U ∪ V = Set.univ)
 
-/-- The Mayer–Vietoris connecting morphism `Hₙ(X) ⟶ Hₘ(U ∩ V)`, where `m + 1 = n`, for an open
-cover of `X` by `U` and `V`. It is the connecting morphism of the Mayer–Vietoris sequence of the
-singular simplicial sets of `U ∩ V`, `U` and `V`, precomposed with the inverse of the small-chain
-isomorphism. -/
+/-- The Mayer–Vietoris connecting morphism $`H_n(X) \longrightarrow H_m(U \cap V)`, where
+$`m + 1 = n`, for an open cover of {lean}`X` by {lean}`U` and {lean}`V`. It is the connecting
+morphism of the Mayer–Vietoris sequence of the singular simplicial sets of $`U \cap V`, {lean}`U`
+and {lean}`V`, precomposed with the inverse of the small-chain isomorphism. -/
 def mayerVietorisδ (n m : ℕ) (h : m + 1 = n := by lia) :
     (toSSet.obj X).homology R n ⟶ (toSSet.obj (of ↥(U ∩ V))).homology R m :=
   (TauCeti.smallSingularHomologyIso R ![U, V] (hU.vecCons hV)
@@ -225,8 +235,8 @@ def mayerVietorisδ (n m : ℕ) (h : m + 1 = n := by lia) :
     SSet.mayerVietorisδ R (isPushout_toSSet_inter_smallSingularSubcomplex U V) n m h
 
 /-- The Mayer–Vietoris connecting morphism of the open cover restricts, on the homology of the
-singular simplices lying in `U` or in `V`, to that of the pushout square of singular simplicial
-sets. Since that homology maps isomorphically onto `Hₙ(X)`, this characterizes it. -/
+singular simplices lying in {lean}`U` or in {lean}`V`, to that of the pushout square of singular
+simplicial sets. Since that homology maps isomorphically onto $`H_n(X)`, this characterizes it. -/
 @[reassoc (attr := simp)]
 lemma homologyMap_ι_comp_mayerVietorisδ (n m : ℕ) (h : m + 1 = n := by lia) :
     SSet.homologyMap (X.smallSingularSubcomplex ![U, V]).ι R n ≫ mayerVietorisδ R hU hV hUV n m h =
@@ -261,7 +271,7 @@ lemma mayerVietorisFromBiprod_δ (n m : ℕ) (h : m + 1 = n := by lia) :
   rw [← mayerVietorisFromBiprod_comp_homologyMap_ι, Category.assoc,
     homologyMap_ι_comp_mayerVietorisδ R hU hV hUV n m h, SSet.mayerVietorisFromBiprod_δ R _ n m h]
 
-/-- **Exactness of the Mayer–Vietoris sequence at `Hₘ(U ∩ V)`.** -/
+/-- *Exactness of the Mayer–Vietoris sequence at $`H_m(U \cap V)`.* -/
 lemma mayerVietoris_exact₁ (n m : ℕ) (h : m + 1 = n := by lia) :
     (ShortComplex.mk _ _ (mayerVietorisδ_toBiprod R hU hV hUV n m h)).Exact := by
   refine (ShortComplex.exact_iff_of_iso ?_).1
@@ -275,7 +285,7 @@ lemma mayerVietoris_exact₁ (n m : ℕ) (h : m + 1 = n := by lia) :
     homologyMap_ι_comp_mayerVietorisδ R hU hV hUV n m h]
 
 include hU hV hUV in
-/-- **Exactness of the Mayer–Vietoris sequence at `Hₙ(U) ⊞ Hₙ(V)`.** -/
+/-- *Exactness of the Mayer–Vietoris sequence at $`H_n(U) \boxplus H_n(V)`.* -/
 lemma mayerVietoris_exact₂ (n : ℕ) :
     (ShortComplex.mk _ _
       (SSet.mayerVietorisToBiprod_fromBiprod R ((commSq_ofHom_inter U V).map toSSet) n)).Exact := by
@@ -289,7 +299,7 @@ lemma mayerVietoris_exact₂ (n : ℕ) :
   rw [TauCeti.smallSingularHomologyIso_hom, Iso.refl_hom, Category.id_comp,
     mayerVietorisFromBiprod_comp_homologyMap_ι]
 
-/-- **Exactness of the Mayer–Vietoris sequence at `Hₙ(X)`.** -/
+/-- *Exactness of the Mayer–Vietoris sequence at $`H_n(X)`.* -/
 lemma mayerVietoris_exact₃ (n m : ℕ) (h : m + 1 = n := by lia) :
     (ShortComplex.mk _ _ (mayerVietorisFromBiprod_δ R hU hV hUV n m h)).Exact := by
   refine (ShortComplex.exact_iff_of_iso ?_).1
@@ -306,8 +316,9 @@ lemma mayerVietoris_exact₃ (n m : ℕ) (h : m + 1 = n := by lia) :
     homologyMap_ι_comp_mayerVietorisδ R hU hV hUV n m h]
 
 include hU hV hUV in
-/-- If `Hₙ₊₁(X)` and `Hₙ(X)` vanish, the first map `Hₙ(U ∩ V) ⟶ Hₙ(U) ⊞ Hₙ(V)` of the
-Mayer–Vietoris sequence of an open cover is an isomorphism. -/
+/-- If $`H_{n+1}(X)` and $`H_n(X)` vanish, the first map
+$`H_n(U \cap V) \longrightarrow H_n(U) \boxplus H_n(V)` of the Mayer–Vietoris sequence of an open
+cover is an isomorphism. -/
 lemma isIso_mayerVietorisToBiprod_of_isZero (n : ℕ)
     (h₁ : IsZero ((toSSet.obj X).homology R (n + 1))) (h₀ : IsZero ((toSSet.obj X).homology R n)) :
     IsIso (SSet.mayerVietorisToBiprod R
@@ -318,9 +329,9 @@ lemma isIso_mayerVietorisToBiprod_of_isZero (n : ℕ)
   exact isIso_of_mono_of_epi _
 
 include hUV in
-/-- The map `H₀(U) ⊞ H₀(V) ⟶ H₀(X)` at the end of the Mayer–Vietoris sequence is an
-epimorphism, for any cover of `X` by two subspaces: every singular point of `X` lies in `U` or
-in `V`. -/
+/-- The map $`H_0(U) \boxplus H_0(V) \longrightarrow H_0(X)` at the end of the Mayer–Vietoris
+sequence is an epimorphism, for any cover of {lean}`X` by two subspaces: every singular point of
+{lean}`X` lies in {lean}`U` or in {lean}`V`. -/
 lemma epi_mayerVietorisFromBiprod_zero :
     Epi (SSet.mayerVietorisFromBiprod R (toSSet.map (ofHom (ContinuousMap.subtypeVal U)))
       (toSSet.map (ofHom (ContinuousMap.subtypeVal V))) 0) := by
@@ -360,9 +371,10 @@ lemma epi_mayerVietorisFromBiprod_zero :
   exact hepi
 
 include hU hV hUV in
-/-- If `Hₙ(U ∩ V)` vanishes, and so does `Hₘ(U ∩ V)` when `n = m + 1`, for instance when `U` and
-`V` are disjoint, the second map `Hₙ(U) ⊞ Hₙ(V) ⟶ Hₙ(X)` of the Mayer–Vietoris sequence of an
-open cover is an isomorphism. -/
+/-- If $`H_n(U \cap V)` vanishes, and so does $`H_m(U \cap V)` when $`n = m + 1`, for instance when
+{lean}`U` and {lean}`V` are disjoint, the second map
+$`H_n(U) \boxplus H_n(V) \longrightarrow H_n(X)` of the Mayer–Vietoris sequence of an open cover is
+an isomorphism. -/
 lemma isIso_mayerVietorisFromBiprod_of_isZero (n : ℕ)
     (h₀ : IsZero ((toSSet.obj (of ↥(U ∩ V))).homology R n))
     (h₁ : ∀ m, n = m + 1 → IsZero ((toSSet.obj (of ↥(U ∩ V))).homology R m)) :
@@ -376,9 +388,11 @@ lemma isIso_mayerVietorisFromBiprod_of_isZero (n : ℕ)
     exact isIso_of_mono_of_epi _
 
 include hU hV hUV in
-/-- For a cover of `X` by two disjoint open sets `U` and `V`, the sum `Hₙ(U) ⊞ Hₙ(V) ⟶ Hₙ(X)` of
-the maps induced by the subspace inclusions is an isomorphism: it is the second map of the
-Mayer–Vietoris sequence, and the homology of `U ∩ V` vanishes in every degree. -/
+/-- For a cover of {lean}`X` by two disjoint open sets {lean}`U` and {lean}`V`, the sum
+$`H_n(U) \boxplus H_n(V) \longrightarrow H_n(X)` of the maps induced by the subspace inclusions is
+an isomorphism: it is the second map of the Mayer–Vietoris sequence, and the homology of $`U \cap V`
+vanishes in every degree.
+-/
 lemma isIso_biprodDesc_singularHomologyFunctor_map_of_disjoint (hd : Disjoint U V) (n : ℕ) :
     IsIso (biprod.desc
       (((AlgebraicTopology.singularHomologyFunctor C n).obj R).map
@@ -393,9 +407,9 @@ lemma isIso_biprodDesc_singularHomologyFunctor_map_of_disjoint (hd : Disjoint U 
 variable {Y : TopCat.{w}} {U' V' : Set Y} (hU' : IsOpen U') (hV' : IsOpen V')
   (hUV' : U' ∪ V' = Set.univ) (f : X ⟶ Y) (hfU : Set.MapsTo f U U') (hfV : Set.MapsTo f V V')
 
-/-- **Naturality of the Mayer–Vietoris connecting morphism.** A map `f : X ⟶ Y` carrying `U` into
-`U'` and `V` into `V'` commutes with the connecting morphisms, where `U ∩ V ⟶ U' ∩ V'` is the
-restriction of `f`. -/
+/-- *Naturality of the Mayer–Vietoris connecting morphism.* A map $`f : X \longrightarrow Y`
+carrying {lean}`U` into {lean}`U'` and {lean}`V` into {lean}`V'` commutes with the connecting
+morphisms, where $`U \cap V \longrightarrow U' \cap V'` is the restriction of {lean}`f`. -/
 @[reassoc]
 lemma mayerVietorisδ_naturality (n m : ℕ) (h : m + 1 = n := by lia) :
     mayerVietorisδ R hU hV hUV n m h ≫
@@ -429,8 +443,8 @@ lemma mayerVietorisδ_naturality (n m : ℕ) (h : m + 1 = n := by lia) :
 
 end TopCat
 
-/-- **The Mayer–Vietoris connecting morphism `Hₙ(X) ⟶ Hₘ(U ∩ V)` of an open cover is natural in
-the coefficients.** -/
+/-- *The Mayer–Vietoris connecting morphism $`H_n(X) \longrightarrow H_m(U \cap V)` of an open cover
+is natural in the coefficients.* -/
 @[reassoc]
 lemma TopCat.mayerVietorisδ_coefficient_naturality {C : Type u} [Category.{v} C]
     [HasCoproducts.{w} C] [Abelian C] {R R' : C} (φ : R ⟶ R') {X : TopCat.{w}} {U V : Set X}

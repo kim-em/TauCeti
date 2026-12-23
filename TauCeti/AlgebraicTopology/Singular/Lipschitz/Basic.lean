@@ -15,6 +15,8 @@ import TauCeti.AlgebraicTopology.SimplicialSet.TopAdj
 import Mathlib.AlgebraicTopology.SimplicialSet.Homology.HomologyZero
 import Mathlib.LinearAlgebra.Finsupp.LSum
 
+set_option doc.verso true
+
 /-!
 # Native Lipschitz singular chains
 
@@ -65,7 +67,7 @@ theorem mem_lipschitzSingularSubcomplex_iff (Y : Type u) [PseudoEMetricSpace Y]
       TauCeti.Convexity.StdSimplex.LipschitzWeights ((of Y).toSSetObjEquiv n σ) := by
   rfl
 
-/-- A native Lipschitz singular simplex of degree `n` in an extended metric space. -/
+/-- A native Lipschitz singular simplex of degree {lean}`n` in an extended metric space. -/
 abbrev LipschitzSingularSimplex (Y : Type u) [PseudoEMetricSpace Y] (n : ℕ) :=
   (lipschitzSingularSubcomplex Y).toSSet _⦋n⦌
 
@@ -179,7 +181,7 @@ theorem _root_.LipschitzWith.lipschitzSingularChainMap_inclusion {K : ℝ≥0} {
     F.map (lipschitzSingularSubcomplex Y).ι ≫ F.map (toSSet.map (ofHom ⟨f, hf.continuous⟩))
   rw [← F.map_comp, ← F.map_comp, LipschitzWith.lipschitzSingularSubcomplexMap_ι]
 
-/-- Degree-`n` Lipschitz chains have a unique finitely supported expansion with integral
+/-- Degree-{lean}`n` Lipschitz chains have a unique finitely supported expansion with integral
 coefficients on the Lipschitz singular simplices. -/
 def lipschitzSingularChainCoefficients {n : ℕ} :
     (lipschitzSingularChainComplex Y).X n ≃ₗ[ℤ]
@@ -201,7 +203,7 @@ theorem _root_.LipschitzWith.lipschitzSingularChainCoefficients_map {K : ℝ≥0
   exact Finsupp.mapDomain_mapRange _ _ _ (map_zero ULift.moduleEquiv)
     (map_add ULift.moduleEquiv)
 
-/-- The coefficient expansion of a simplex generator is `Finsupp.single σ a`. -/
+/-- The coefficient expansion of a simplex generator is {lean}`Finsupp.single σ a`. -/
 @[simp]
 theorem lipschitzSingularChainCoefficients_ι {n : ℕ}
     (σ : (lipschitzSingularSubcomplex Y).obj (.op ⦋n⦌)) (a : ℤ) :
@@ -285,8 +287,9 @@ theorem lipschitzSingularSubcomplex_δ_val {n : ℕ} (i : Fin (n + 2))
     (σ : LipschitzSingularSimplex Y (n + 1)) :
     ((lipschitzSingularSubcomplex Y).toSSet.δ i σ).val = (toSSet.obj (of Y)).δ i σ.val := (rfl)
 
-/-- The boundary of a Lipschitz one-simplex `σ` with coefficient `a` is
-`a ⟨σ(e₁)⟩ - a ⟨σ(e₀)⟩`, written with the two faces of `σ`. -/
+/-- The boundary of a Lipschitz one-simplex {lean}`σ` with coefficient {lean}`a` is
+$`a \langle\sigma(e_1)\rangle - a \langle\sigma(e_0)\rangle`, written with the two faces of
+{lean}`σ`. -/
 theorem lipschitzSingularChainComplex_d_ιChainComplex_one (σ : LipschitzSingularSimplex Y 1)
     (a : ℤ) :
     (lipschitzSingularChainComplex Y).d 1 0 ((lipschitzSingularSubcomplex Y).toSSet.ιChainComplex

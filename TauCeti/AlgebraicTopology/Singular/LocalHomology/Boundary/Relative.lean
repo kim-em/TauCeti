@@ -8,25 +8,30 @@ module
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.System
 public import TauCeti.Geometry.Manifold.Boundary.Invariance
 public import TauCeti.Topology.Homotopy.Isotopy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Self-homeomorphisms acting on homology relative to the boundary
 
-Let `M` be a charted space modelled with corners on a finite-dimensional space. Its homology
-`Hₙ(M, ∂M; R)` relative to the boundary is the local homology of `M` along the interior
-`I.interior M`, the complement of the boundary. A self-homeomorphism of `M` preserves the interior
-(`Homeomorph.isInteriorPoint_iff`), so it induces an endomorphism of `Hₙ(M, ∂M; R)`.
+Let $`M` be a charted space modelled with corners on a finite-dimensional space. Its homology
+$`H_n(M, \partial M; R)` relative to the boundary is the local homology of $`M` along the interior
+{name}`ModelWithCorners.interior` of $`M` with respect to $`I`, the complement of the boundary. A
+self-homeomorphism of $`M` preserves the interior ({name}`Homeomorph.isInteriorPoint_iff`), so it
+induces an endomorphism of $`H_n(M, \partial M; R)`.
 
 ## Main declarations
 
-* `Homeomorph.boundaryRelHomologyMap`: the endomorphism of `Hₙ(M, ∂M; R)` induced by a
-  self-homeomorphism of `M`.
-* `Homeomorph.boundaryRelHomologyMap_one`, `Homeomorph.boundaryRelHomologyMap_mul`: the action
-  of the group of self-homeomorphisms is functorial.
-* `Homeomorph.boundaryRelHomologyEndHom`: for coefficients in a concrete category, the resulting
-  action of the group of self-homeomorphisms on the elements of `Hₙ(M, ∂M; R)`.
-* `TauCeti.AmbientIsotopy.boundaryRelHomologyMap_finalHomeomorph`: the end of an ambient isotopy
-  acts as the identity, since every stage of the isotopy preserves the boundary.
+* {forward}`Homeomorph.boundaryRelHomologyMap`: the endomorphism of $`H_n(M, \partial M; R)` induced
+  by a self-homeomorphism of $`M`.
+* {forward}`Homeomorph.boundaryRelHomologyMap_one`,
+  {forward}`Homeomorph.boundaryRelHomologyMap_mul`: the action of the group of self-homeomorphisms
+  is functorial.
+* {forward}`Homeomorph.boundaryRelHomologyEndHom`: for coefficients in a concrete category, the
+  resulting action of the group of self-homeomorphisms on the elements of $`H_n(M, \partial M; R)`.
+* {forward}`TauCeti.AmbientIsotopy.boundaryRelHomologyMap_finalHomeomorph`: the end of an ambient
+  isotopy acts as the identity, since every stage of the isotopy preserves the boundary.
 -/
 
 public section
@@ -44,8 +49,9 @@ namespace Homeomorph
 
 open TauCeti
 
-/-- The endomorphism of the homology `Hₙ(M, ∂M; R)` of `M` relative to its boundary induced by a
-self-homeomorphism `e`. The relative homology is the local homology along the interior of `M`. -/
+/-- The endomorphism of the homology $`H_n(M, \partial M; R)` of {lean}`M` relative to its boundary
+induced by a self-homeomorphism {lean}`e`. The relative homology is the local homology along the
+interior of {lean}`M`. -/
 noncomputable def boundaryRelHomologyMap (e : M ≃ₜ M) :
     localHomology R (range (Subtype.val : I.interior M → M)) n ⟶
       localHomology R (range (Subtype.val : I.interior M → M)) n :=
@@ -79,8 +85,8 @@ section Concrete
 variable {FA : A → A → Type*} {CA : A → Type*} [∀ X Y, FunLike (FA X Y) (CA X) (CA Y)]
   [ConcreteCategory A FA]
 
-/-- The action of the self-homeomorphisms of `M` on the elements of `Hₙ(M, ∂M; R)`, for
-coefficients in a concrete category. -/
+/-- The action of the self-homeomorphisms of {lean}`M` on the elements of $`H_n(M, \partial M; R)`,
+for coefficients in a concrete category. -/
 noncomputable def boundaryRelHomologyEndHom :
     (M ≃ₜ M) →* Function.End (ToType (localHomology R (range (Subtype.val : I.interior M → M)) n))
     where
@@ -93,7 +99,7 @@ noncomputable def boundaryRelHomologyEndHom :
     rw [boundaryRelHomologyMap_mul, ConcreteCategory.comp_apply]
     exact (congrFun (Function.End.mul_def _ _) c).symm
 
-/-- A self-homeomorphism acts on `Hₙ(M, ∂M; R)` through the map it induces. -/
+/-- A self-homeomorphism acts on $`H_n(M, \partial M; R)` through the map it induces. -/
 @[simp]
 theorem boundaryRelHomologyEndHom_apply (e : M ≃ₜ M) :
     boundaryRelHomologyEndHom R I n e = ⇑(e.boundaryRelHomologyMap R I n) :=
@@ -105,9 +111,9 @@ end Homeomorph
 
 namespace TauCeti.AmbientIsotopy
 
-/-- **Ambient isotopies act trivially on homology relative to the boundary.** Every stage of an
-ambient isotopy of `M` is a homeomorphism, so it keeps the boundary in the boundary; the isotopy
-is then a homotopy of pairs from the identity to its final homeomorphism. -/
+/-- *Ambient isotopies act trivially on homology relative to the boundary.* Every stage of an
+ambient isotopy of {lean}`M` is a homeomorphism, so it keeps the boundary in the boundary; the
+isotopy is then a homotopy of pairs from the identity to its final homeomorphism. -/
 theorem boundaryRelHomologyMap_finalHomeomorph (Φ : AmbientIsotopy M) :
     Φ.finalHomeomorph.boundaryRelHomologyMap R I n = 𝟙 _ := by
   have hF (t : unitInterval) (x : M) (hx : x ∉ range (Subtype.val : I.interior M → M)) :

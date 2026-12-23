@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Lipschitz.Mass
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 
+set_option doc.verso true
+
 /-!
 # Weighted integration and restricted mass of Lipschitz chains
 
@@ -16,7 +18,7 @@ fiber cardinality. The chain measure sums these measures with absolute integer
 coefficients. Bounded Borel functions are integrable against it, and integrating an
 indicator computes the restricted mass.
 
-See Leuzinger and Young, *Filling functions of arithmetic groups*, §2.4, pp. 15–16.
+See Leuzinger and Young, _Filling functions of arithmetic groups_, §2.4, pp. 15–16.
 -/
 
 public section

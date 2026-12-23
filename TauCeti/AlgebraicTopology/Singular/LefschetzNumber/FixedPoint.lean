@@ -6,50 +6,57 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.Singular.LefschetzNumber.Simplicial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lefschetz fixed point theorem for finite polyhedra
 
-Let `X` be a space homeomorphic to the realization `|K|` of a simplicial complex `K` with finitely
-many faces, and `k` a field. The **Lefschetz fixed point theorem** says that a continuous map
-`φ : X → X` without fixed points has Lefschetz number `L(φ) = 0`
-(`ContinuousMap.lefschetzNumber_eq_zero_of_forall_apply_ne`); equivalently, a self-map of `X` with
-`L(φ) ≠ 0` has a fixed point (`ContinuousMap.exists_apply_eq_of_lefschetzNumber_ne_zero`). In
-particular, if `X` also has finite CW type and nonzero Euler characteristic, every map homotopic to
-the identity has a fixed point, since its Lefschetz number is `χ(X)`
-(`ContinuousMap.exists_apply_eq_of_homotopic_id`).
+Let $`X` be a space homeomorphic to the realization $`|K|` of a simplicial complex $`K` with
+finitely many faces, and $`k` a field. The *Lefschetz fixed point theorem* says that a continuous
+map $`\varphi : X \to X` without fixed points has Lefschetz number $`L(\varphi) = 0`
+({forward}`ContinuousMap.lefschetzNumber_eq_zero_of_forall_apply_ne`); equivalently, a self-map of
+$`X` with $`L(\varphi) \ne 0` has a fixed point
+({forward}`ContinuousMap.exists_apply_eq_of_lefschetzNumber_ne_zero`). In particular, if $`X` also
+has finite CW type and nonzero Euler characteristic, every map homotopic to the identity has a fixed
+point, since its Lefschetz number is $`\chi(X)`
+({forward}`ContinuousMap.exists_apply_eq_of_homotopic_id`).
 
-The Lefschetz number is the alternating trace of the chain endomorphism `T = a_# ∘ Sd^r` of the
-ordered simplicial chains of `K`, for a simplicial approximation `a : sd^r K → K` of `φ ∘ b_r`
-(`PreAbstractSimplicialComplex.SimplicialMap.IsSimplicialApproximation.`
-`finsum_neg_one_pow_trace_iteratedSubdivision_eq_lefschetzNumber`), and each trace is the sum of
-the diagonal entries of `T` (`TauCeti.trace_hom_orderedSimplicialChainComplex_X_eq_sum`). These
-record how simplices are carried into themselves, and they are localized near the points that `φ`
-does not move far: if the coefficient of a cell `c` in `T c` is nonzero, then some point `y` of the
-closed simplex of `c` is mapped into the open star of `c`, so that the carrier of `φ y` contains
-`c` (`PreAbstractSimplicialComplex.SimplicialMap.IsSimplicialApproximation.`
-`exists_support_subset_subset_support_of_map_apply_ne_zero`). This uses only that `Sd^r` is carried
-by the canonical homeomorphism `b_r : |sd^r K| ≃ₜ |K|`. Hence, if no point `y` of `|K|` shares a
-vertex of its carrier with `φ y`, every diagonal entry of `T` vanishes and `L(φ) = 0`
-(`ContinuousMap.lefschetzNumber_eq_zero_of_forall_disjoint_support`).
+The Lefschetz number is the alternating trace of the chain endomorphism
+$`T = a_\# \circ \operatorname{Sd}^r` of the ordered simplicial chains of $`K`, for a simplicial
+approximation $`a : sd^r K \to K` of $`\varphi \circ b_r`
+({name}`PreAbstractSimplicialComplex.SimplicialMap.IsSimplicialApproximation`.
+{name (full := PreAbstractSimplicialComplex.SimplicialMap.IsSimplicialApproximation.finsum_neg_one_pow_trace_iteratedSubdivision_eq_lefschetzNumber)}`finsum_neg_one_pow_trace_iteratedSubdivision_eq_lefschetzNumber`),
+and each trace is the sum of the diagonal entries of $`T`
+({forward}`TauCeti.trace_hom_orderedSimplicialChainComplex_X_eq_sum`). These record how simplices
+are carried into themselves, and they are localized near the points that $`\varphi` does not move
+far: if the coefficient of a cell $`c` in $`T(c)` is nonzero, then some point $`y` of the closed
+simplex of $`c` is mapped into the open star of $`c`, so that the carrier of $`\varphi y` contains
+$`c` ({name}`PreAbstractSimplicialComplex.SimplicialMap.IsSimplicialApproximation`.
+{forward (full := PreAbstractSimplicialComplex.SimplicialMap.IsSimplicialApproximation.exists_support_subset_subset_support_of_map_apply_ne_zero)}`exists_support_subset_subset_support_of_map_apply_ne_zero`).
+This uses only that $`\operatorname{Sd}^r` is carried by the canonical homeomorphism
+$`b_r : |\operatorname{sd}^r K| \simeq_{t} |K|`. Hence, if no point $`y` of $`|K|` shares a vertex
+of its carrier with $`\varphi y`, every diagonal entry of $`T` vanishes and $`L(\varphi) = 0`
+({forward}`ContinuousMap.lefschetzNumber_eq_zero_of_forall_disjoint_support`).
 
 A map without fixed points moves every point off a neighbourhood of it, and after finitely many
-barycentric subdivisions the open vertex stars refine these neighbourhoods. Conjugating `φ` by the
-canonical homeomorphism `|sd^s K| ≃ₜ |K|`, which does not change the Lefschetz number, then gives a
-map to which the previous criterion applies.
+barycentric subdivisions the open vertex stars refine these neighbourhoods. Conjugating $`\varphi`
+by the canonical homeomorphism $`|\operatorname{sd}^s K| \simeq_{t} |K|`, which does not change the
+Lefschetz number, then gives a map to which the previous criterion applies.
 
 ## Main results
 
-* `ContinuousMap.lefschetzNumber_eq_zero_of_forall_apply_ne`: a fixed-point-free self-map of a
-  space homeomorphic to a finite polyhedron has Lefschetz number zero.
-* `ContinuousMap.exists_apply_eq_of_lefschetzNumber_ne_zero`: a self-map of such a space with
-  nonzero Lefschetz number has a fixed point.
-* `ContinuousMap.exists_apply_eq_of_homotopic_id`: on such a space with nonzero Euler
+* {forward}`ContinuousMap.lefschetzNumber_eq_zero_of_forall_apply_ne`: a fixed-point-free self-map
+  of a space homeomorphic to a finite polyhedron has Lefschetz number zero.
+* {forward}`ContinuousMap.exists_apply_eq_of_lefschetzNumber_ne_zero`: a self-map of such a space
+  with nonzero Lefschetz number has a fixed point.
+* {forward}`ContinuousMap.exists_apply_eq_of_homotopic_id`: on such a space with nonzero Euler
   characteristic, every map homotopic to the identity has a fixed point.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press 2002, Section 2.C, Theorem 2C.3 and
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press 2002, Section 2.C, Theorem 2C.3 and
   its proof, pp. 179–180.
 -/
 
@@ -68,12 +75,14 @@ variable {ι κ : Type*} [LinearOrder ι] [LinearOrder κ]
   {a : SimplicialMap L.toPreAbstractSimplicialComplex K.toPreAbstractSimplicialComplex}
   {g : Realization L → Realization K} {φ : Realization K → Realization K}
 
-/-- **Diagonal entries of a subdivided simplicial approximation are localized.** Let `a : L → K`
-be a simplicial approximation of `φ ∘ g` for maps `g : |L| → |K|` and `φ : |K| → |K|`, and let
-`s : C(K) → C(L)` be a linear map of ordered `n`-chains that is carried by `g` on a cell `c` of
-`K`: `g` maps the closed simplex of every cell occurring in `s c` into the closed simplex of `c`.
-If the coefficient of `c` in `a_# (s c)` is nonzero, then some point `y` of the closed simplex of
-`c` is mapped by `φ` into the open star of `c`: the carrier of `φ y` contains `c`. -/
+/-- *Diagonal entries of a subdivided simplicial approximation are localized.* Let $`a : L \to K` be
+a simplicial approximation of $`\varphi \circ g` for maps $`g : |L| \to |K|` and
+$`\varphi : |K| \to |K|`, and let $`s : C(K) \to C(L)` be a linear map of ordered {lean}`n`-chains
+that is carried by {lean}`g` on a cell {lean}`c` of {lean}`K`: {lean}`g` maps the closed simplex of
+every cell occurring in $`s(c)` into the closed simplex of {lean}`c`. If the coefficient of
+{lean}`c` in $`a_\#(s(c))` is nonzero, then some point $`y` of the closed simplex of {lean}`c` is
+mapped by {lean}`φ` into the open star of {lean}`c`: the carrier of $`\varphi y` contains {lean}`c`.
+-/
 theorem exists_support_subset_subset_support_of_map_apply_ne_zero
     (ha : a.IsSimplicialApproximation (φ ∘ g)) {R : Type*} [Ring R] {n : ℕ}
     {s : OrderedSimplicialChain K R n →ₗ[R] OrderedSimplicialChain L R n}
@@ -98,9 +107,10 @@ end PreAbstractSimplicialComplex.SimplicialMap.IsSimplicialApproximation
 
 namespace TauCeti
 
-/-- **The trace of an endomorphism of ordered chains is the sum of its diagonal entries.** If `K`
-has finitely many `n`-cells, the trace of an endomorphism `f` of the ordered `n`-chains of `K` is
-the sum over the `n`-cells `c` of the coefficient of `c` in `f c`. -/
+/-- *The trace of an endomorphism of ordered chains is the sum of its diagonal entries.* If
+{lean}`K` has finitely many {lean}`n`-cells, the trace of an endomorphism {lean}`f` of the ordered
+{lean}`n`-chains of {lean}`K` is the sum over the {lean}`n`-cells $`c` of the coefficient of $`c` in
+$`f(c)`. -/
 theorem trace_hom_orderedSimplicialChainComplex_X_eq_sum {α : Type*} [LinearOrder α]
     {K : AbstractSimplicialComplex α} {R : Type*} [CommRing R] {n : ℕ}
     [Fintype (RealizationCell K n)]
@@ -119,10 +129,10 @@ namespace ContinuousMap
 
 variable (k : Type u) [Field k]
 
-/-- **A map whose values share no carrier vertex with their arguments has Lefschetz number
-zero.** Let `K` have finitely many faces and let `φ : |K| → |K|` be a continuous map such that no
-point `y` shares a vertex of its carrier with `φ y`. Then the Lefschetz number of `φ` over every
-field `k` is zero. -/
+/-- *A map whose values share no carrier vertex with their arguments has Lefschetz number zero.* Let
+{lean}`K` have finitely many faces and let $`\varphi : |K| \to |K|` be a continuous map such that no
+point $`y` shares a vertex of its carrier with $`\varphi y`. Then the Lefschetz number of {lean}`φ`
+over every field {lean}`k` is zero. -/
 theorem lefschetzNumber_eq_zero_of_forall_disjoint_support {α : Type u}
     {K : AbstractSimplicialComplex α} (hfin : K.faces.Finite) {φ : C(Realization K, Realization K)}
     (hφ : ∀ y, Disjoint y.val.support (φ y).val.support) : φ.lefschetzNumber k = 0 := by
@@ -150,9 +160,9 @@ theorem lefschetzNumber_eq_zero_of_forall_disjoint_support {α : Type u}
 
 variable {X : Type u} [TopologicalSpace X] {ι : Type u} {K : AbstractSimplicialComplex ι}
 
-/-- **The Lefschetz fixed point theorem for finite polyhedra.** Let `X` be homeomorphic to the
-realization of a simplicial complex `K` with finitely many faces. A continuous map `φ : X → X`
-without fixed points has Lefschetz number zero over every field `k`. -/
+/-- *The Lefschetz fixed point theorem for finite polyhedra.* Let {lean}`X` be homeomorphic to the
+realization of a simplicial complex {lean}`K` with finitely many faces. A continuous map
+$`\varphi : X \to X` without fixed points has Lefschetz number zero over every field {lean}`k`. -/
 theorem lefschetzNumber_eq_zero_of_forall_apply_ne (hfin : K.faces.Finite)
     (e : Realization K ≃ₜ X) {φ : C(X, X)} (hφ : ∀ x, φ x ≠ x) : φ.lefschetzNumber k = 0 := by
   -- Conjugate `φ` to a fixed-point-free self-map `ψ` of `|K|`.
@@ -186,17 +196,18 @@ theorem lefschetzNumber_eq_zero_of_forall_apply_ne (hfin : K.faces.Finite)
     (hz ⟨_, (mem_openStarRealization _).2 (Realization.pos_of_mem_support _ _ hwψ), ?_⟩)
   simp
 
-/-- **The Lefschetz fixed point theorem for finite polyhedra**, in its classical form. Let `X` be
-homeomorphic to the realization of a simplicial complex with finitely many faces. A continuous map
-`φ : X → X` whose Lefschetz number over some field `k` is nonzero has a fixed point. -/
+/-- *The Lefschetz fixed point theorem for finite polyhedra*, in its classical form. Let {lean}`X`
+be homeomorphic to the realization of a simplicial complex with finitely many faces. A continuous
+map $`\varphi : X \to X` whose Lefschetz number over some field {lean}`k` is nonzero has a fixed
+point. -/
 theorem exists_apply_eq_of_lefschetzNumber_ne_zero (hfin : K.faces.Finite)
     (e : Realization K ≃ₜ X) {φ : C(X, X)} (h : φ.lefschetzNumber k ≠ 0) : ∃ x, φ x = x := by
   by_contra! hφ
   exact h (lefschetzNumber_eq_zero_of_forall_apply_ne k hfin e hφ)
 
-/-- Let `X` be a space of finite CW type with nonzero Euler characteristic that is homeomorphic to
-the realization of a simplicial complex with finitely many faces. Then every continuous self-map
-of `X` homotopic to the identity has a fixed point. -/
+/-- Let {lean}`X` be a space of finite CW type with nonzero Euler characteristic that is
+homeomorphic to the realization of a simplicial complex with finitely many faces. Then every
+continuous self-map of {lean}`X` homotopic to the identity has a fixed point. -/
 theorem exists_apply_eq_of_homotopic_id [FiniteCWType X] (hfin : K.faces.Finite)
     (e : Realization K ≃ₜ X) {φ : C(X, X)} (hφ : φ.Homotopic (ContinuousMap.id X))
     (hχ : eulerChar X ≠ 0) : ∃ x, φ x = x := by

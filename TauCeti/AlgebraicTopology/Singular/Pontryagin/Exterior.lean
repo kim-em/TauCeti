@@ -10,67 +10,76 @@ public import TauCeti.AlgebraicTopology.Singular.Pontryagin.Basic
 public import TauCeti.AlgebraicTopology.Singular.Reduced
 public import TauCeti.LinearAlgebra.ExteriorPower.Basic
 public import Mathlib.LinearAlgebra.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exterior powers of the first homology of a commutative topological monoid
 
-Let `G` be a monoid object of `TopCat`, for instance a topological monoid, and `k` a commutative
-ring. The Pontryagin product on the singular homology of `G` with coefficients in `k` is a
-bilinear map `Hₚ(G; k) → H_q(G; k) → Hₙ(G; k)` (`TopCat.pontryaginMul`), associative and natural
-in morphisms of monoid objects, and graded commutative when `G` is commutative.
+Let $`G` be a monoid object of {name}`TopCat`, for instance a topological monoid, and $`k` a
+commutative ring. The Pontryagin product on the singular homology of $`G` with coefficients in $`k`
+is a bilinear map $`H_p(G; k) \to H_q(G; k) \to H_n(G; k)` ({name}`TopCat.pontryaginMul`),
+associative and natural in morphisms of monoid objects, and graded commutative when $`G` is
+commutative.
 
-When `G` is commutative, the Pontryagin square of every class of degree one vanishes
-(`TopCat.pontryaginMul_self_eq_zero`). Graded commutativity alone only shows that this square has
-order two; the vanishing holds already for chains. The shuffle product of two singular
-`1`-simplices `σ` and `τ` is `(s₁ σ, s₀ τ) - (s₀ σ, s₁ τ)`
-(`TopCat.ιChainComplex_tensorHom_ιChainComplex_shuffle_f_one_one`), and multiplying the two
-components pointwise in a commutative `G` makes the product of a `1`-chain with itself cancel term
+When $`G` is commutative, the Pontryagin square of every class of degree one vanishes
+({forward}`TopCat.pontryaginMul_self_eq_zero`). Graded commutativity alone only shows that this
+square has order two; the vanishing holds already for chains. The shuffle product of two singular
+$`1`-simplices $`\sigma` and $`\tau` is $`(s_1 \sigma, s_0 \tau) - (s_0 \sigma, s_1 \tau)`
+({name}`TopCat.ιChainComplex_tensorHom_ιChainComplex_shuffle_f_one_one`), and multiplying the two
+components pointwise in a commutative $`G` makes the product of a $`1`-chain with itself cancel term
 by term.
 
-Consequently the iterated Pontryagin product of `n` classes of degree one
-(`TopCat.pontryaginMultilinear`), with the class of the identity point as the empty product and
-`a₀` itself as the product of a single class `a₀`, is alternating
-(`TopCat.pontryaginAlternatingMap`), and induces a linear map `⋀ⁿ H₁(G; k) → Hₙ(G; k)`
-(`TopCat.pontryaginExteriorPower`), natural in morphisms of commutative monoid objects
-(`TopCat.pontryaginExteriorPower_naturality`), such as continuous homomorphisms of tori. In degree
-zero it is the class of the identity point (`TopCat.pontryaginExteriorPower_zero`), bijective when
-`G` is path-connected, and in degree one it is the canonical identification
-`⋀¹ H₁(G; k) ≃ H₁(G; k)` (`TopCat.pontryaginExteriorPower_one`). For a torus these maps are
-isomorphisms in every degree, the description of the homology of a torus as an exterior algebra
-(`TauCeti.bijective_pontryaginExteriorPower_torus`).
+Consequently the iterated Pontryagin product of $`n` classes of degree one
+({forward}`TopCat.pontryaginMultilinear`), with the class of the identity point as the empty product
+and $`a_0` itself as the product of a single class $`a_0`, is alternating
+({forward}`TopCat.pontryaginAlternatingMap`), and induces a linear map
+$`\textstyle\bigwedge^n H_1(G; k) \to H_n(G; k)` ({forward}`TopCat.pontryaginExteriorPower`),
+natural in morphisms of commutative monoid objects
+({forward}`TopCat.pontryaginExteriorPower_naturality`), such as continuous homomorphisms of tori. In
+degree zero it is the class of the identity point ({forward}`TopCat.pontryaginExteriorPower_zero`),
+bijective when $`G` is path-connected, and in degree one it is the canonical identification
+$`\textstyle\bigwedge^1 H_1(G; k) \simeq H_1(G; k)` ({forward}`TopCat.pontryaginExteriorPower_one`).
+For a torus these maps are isomorphisms in every degree, the description of the homology of a torus
+as an exterior algebra
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Torus.Exterior")}`TauCeti.bijective_pontryaginExteriorPower_torus`).
 
 ## Main definitions
 
-* `TopCat.pontryaginMultilinear`: the iterated Pontryagin product of classes of degree one.
-* `TopCat.pontryaginAlternatingMap`: the same, as an alternating map, for commutative `G`.
-* `TopCat.pontryaginExteriorPower`: the induced map `⋀ⁿ H₁(G; k) → Hₙ(G; k)`.
+* {forward}`TopCat.pontryaginMultilinear`: the iterated Pontryagin product of classes of degree one.
+* {forward}`TopCat.pontryaginAlternatingMap`: the same, as an alternating map, for commutative $`G`.
+* {forward}`TopCat.pontryaginExteriorPower`: the induced map
+  $`\textstyle\bigwedge^n H_1(G; k) \to H_n(G; k)`.
 
 ## Main results
 
-* `TopCat.pontryaginMul_self_eq_zero`: the square of a class of degree one vanishes.
-* `TopCat.pontryaginExteriorPower_zero`, `TopCat.bijective_pontryaginExteriorPower_zero`: in
-  degree zero, it is `exteriorPower.zeroEquiv` followed by the class of the identity point, and it
-  is bijective for path-connected `G`.
-* `TopCat.pontryaginExteriorPower_one`, `TopCat.bijective_pontryaginExteriorPower_one`: in degree
-  one, it is `exteriorPower.oneEquiv`.
-* `TopCat.singularHomologyFunctor_map_pontryaginMultilinear`,
-  `TopCat.pontryaginExteriorPower_naturality`: naturality in morphisms of monoid objects.
-* `TopCat.surjective_pontryaginExteriorPower_of_comp_eq_id`,
-  `TopCat.map_mem_range_pontryaginExteriorPower`: surjectivity of the exterior power map passes to
-  retracts, and the image of a morphism of monoid objects lies in its range.
-* `TopCat.trace_singularHomologyFunctor_map_eq_trace_exteriorPower_map`: where the exterior power
-  map is bijective, an endomorphism acts on `Hₙ` with the trace of the exterior power of its action
-  on `H₁`.
-* `TopCat.bijective_pontryaginExteriorPower_of_isIso`: bijectivity of the exterior power map is
-  invariant under isomorphisms of commutative monoid objects.
-* `TopCat.pontryaginMul_mem_range_pontryaginExteriorPower`: the range of the exterior power map is
-  closed under the Pontryagin product with classes of degree one.
+* {forward}`TopCat.pontryaginMul_self_eq_zero`: the square of a class of degree one vanishes.
+* {forward}`TopCat.pontryaginExteriorPower_zero`,
+  {forward}`TopCat.bijective_pontryaginExteriorPower_zero`: in degree zero, it is
+  {name}`exteriorPower.zeroEquiv` followed by the class of the identity point, and it is bijective
+  for path-connected $`G`.
+* {forward}`TopCat.pontryaginExteriorPower_one`,
+  {forward}`TopCat.bijective_pontryaginExteriorPower_one`: in degree one, it is
+  {name}`exteriorPower.oneEquiv`.
+* {forward}`TopCat.singularHomologyFunctor_map_pontryaginMultilinear`,
+  {forward}`TopCat.pontryaginExteriorPower_naturality`: naturality in morphisms of monoid objects.
+* {forward}`TopCat.surjective_pontryaginExteriorPower_of_comp_eq_id`,
+  {forward}`TopCat.map_mem_range_pontryaginExteriorPower`: surjectivity of the exterior power map
+  passes to retracts, and the image of a morphism of monoid objects lies in its range.
+* {forward}`TopCat.trace_singularHomologyFunctor_map_eq_trace_exteriorPower_map`: where the exterior
+  power map is bijective, an endomorphism acts on $`H_n` with the trace of the exterior power of its
+  action on $`H_1`.
+* {forward}`TopCat.bijective_pontryaginExteriorPower_of_isIso`: bijectivity of the exterior power
+  map is invariant under isomorphisms of commutative monoid objects.
+* {forward}`TopCat.pontryaginMul_mem_range_pontryaginExteriorPower`: the range of the exterior power
+  map is closed under the Pontryagin product with classes of degree one.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.C, the Pontryagin product on the homology of an H-space.
-* S. Eilenberg and S. Mac Lane, *On the groups `H(Π, n)`, I*, Ann. of Math. 58 (1953), for the
+* S. Eilenberg and S. Mac Lane, _On the groups $`H(\Pi, n)`, I_, Ann. of Math. 58 (1953), for the
   shuffle product.
 -/
 
@@ -93,7 +102,7 @@ section Square
 
 variable (k G) in
 /-- The chain map inducing the Pontryagin product: the shuffle map followed by the
-multiplications of `k` and of `G`. -/
+multiplications of {lean}`k` and of {lean}`G`. -/
 private abbrev pontryaginChainMap :
     (toSSet.obj G).chainComplex (𝟙_ (ModuleCat.{u} k)) ⊗
         (toSSet.obj G).chainComplex (𝟙_ (ModuleCat.{u} k)) ⟶
@@ -104,7 +113,7 @@ private abbrev pontryaginChainMap :
     SSet.chainComplexMap (toSSet.map μ[G]) (𝟙_ (ModuleCat.{u} k))
 
 variable (G) in
-/-- The pointwise product of two singular `2`-simplices of `G`. -/
+/-- The pointwise product of two singular $`2`-simplices of {lean}`G`. -/
 private abbrev simplexMul (x y : (toSSet.obj G) _⦋2⦌) : (toSSet.obj G) _⦋2⦌ :=
   (toSSet.map μ[G]).app _ ((Functor.LaxMonoidal.μ toSSet G G).app _
     ((x, y) : (toSSet.obj G ⊗ toSSet.obj G) _⦋2⦌))
@@ -118,8 +127,8 @@ private lemma simplexMul_comm [IsCommMonObj G] (x y : (toSSet.obj G) _⦋2⦌) :
     ((TauCeti.TopCat.simplexMap y p, TauCeti.TopCat.simplexMap x p) : G ⊗ G))
     (IsCommMonObj.mul_comm G)
 
-/-- The chain-level Pontryagin product of two singular `1`-simplices `σ` and `τ` is
-`s₁ σ · s₀ τ - s₀ σ · s₁ τ`. -/
+/-- The chain-level Pontryagin product of two singular $`1`-simplices {lean}`σ` and {lean}`τ` is
+$`s_1 \sigma \cdot s_0 \tau - s_0 \sigma \cdot s_1 \tau`. -/
 private lemma pontryaginChainMap_simplex (σ τ : (toSSet.obj G) _⦋1⦌) :
     (ιTensorObj ((toSSet.obj G).chainComplex (𝟙_ (ModuleCat.{u} k)))
         ((toSSet.obj G).chainComplex (𝟙_ (ModuleCat.{u} k))) 1 1 2 rfl ≫
@@ -147,7 +156,8 @@ private lemma pontryaginChainMap_simplex (σ τ : (toSSet.obj G) _⦋1⦌) :
   rw [← ModuleCat.MonoidalCategory.tensorHom_tmul, ← CategoryTheory.comp_apply, h]
   simp
 
-/-- For commutative `G`, the chain-level Pontryagin product of a `1`-chain with itself vanishes. -/
+/-- For commutative {lean}`G`, the chain-level Pontryagin product of a $`1`-chain with itself
+vanishes. -/
 private lemma pontryaginChainMap_self [IsCommMonObj G]
     (c : ((toSSet.obj G).chainComplex (𝟙_ (ModuleCat.{u} k))).X 1) :
     (ιTensorObj ((toSSet.obj G).chainComplex (𝟙_ (ModuleCat.{u} k)))
@@ -195,8 +205,8 @@ private lemma pontryaginChainMap_self [IsCommMonObj G]
         sub_self, smul_zero, smul_zero]
   exact hdiag c
 
-/-- **The Pontryagin square of a class of degree one vanishes** in the homology of a commutative
-monoid object `G` of `TopCat`, with coefficients in any commutative ring. -/
+/-- *The Pontryagin square of a class of degree one vanishes* in the homology of a commutative
+monoid object {lean}`G` of {name}`TopCat`, with coefficients in any commutative ring. -/
 @[simp]
 theorem pontryaginMul_self_eq_zero [IsCommMonObj G]
     (a : ((singularHomologyFunctor (ModuleCat.{u} k) 1).obj (𝟙_ _)).obj G) :
@@ -231,9 +241,9 @@ section Multilinear
 /-! ### Iterated products of classes of degree one -/
 
 variable (k G) in
-/-- The iterated Pontryagin product `a₀ · (a₁ · (⋯ · aₙ₋₁))` of `n` classes of degree one, a
-multilinear map `H₁(G; k)ⁿ → Hₙ(G; k)`; the empty product is the class of the identity point
-of `G`, and the product of a single class `a₀` is `a₀`. -/
+/-- The iterated Pontryagin product $`a_0 \cdot (a_1 \cdot (\cdots \cdot a_{n-1}))` of {lean}`n`
+classes of degree one, a multilinear map $`H_1(G; k)^n \to H_n(G; k)`; the empty product is the
+class of the identity point of {lean}`G`, and the product of a single class $`a_0` is $`a_0`. -/
 def pontryaginMultilinear (n : ℕ) : MultilinearMap (RingHom.id k)
     (fun _ : Fin n ↦ ((singularHomologyFunctor (ModuleCat.{u} k) 1).obj (𝟙_ _)).obj G)
     (((singularHomologyFunctor (ModuleCat.{u} k) n).obj (𝟙_ _)).obj G) :=
@@ -263,7 +273,7 @@ theorem pontryaginMultilinear_one_apply
     pontryaginMultilinear k G 1 v = v 0 :=
   (rfl)
 
-/-- The iterated Pontryagin product of `n + 2` classes is the product of the first one with the
+/-- The iterated Pontryagin product of $`n + 2` classes is the product of the first one with the
 iterated product of the others. -/
 theorem pontryaginMultilinear_add_two_apply (n : ℕ)
     (v : Fin (n + 2) → ((singularHomologyFunctor (ModuleCat.{u} k) 1).obj (𝟙_ _)).obj G) :
@@ -272,7 +282,7 @@ theorem pontryaginMultilinear_add_two_apply (n : ℕ)
         (pontryaginMultilinear k G (n + 1) (Fin.tail v)) :=
   (rfl)
 
-/-- **Naturality of the iterated Pontryagin product** in morphisms of monoid objects. -/
+/-- *Naturality of the iterated Pontryagin product* in morphisms of monoid objects. -/
 theorem singularHomologyFunctor_map_pontryaginMultilinear {G' : TopCat.{u}} [MonObj G']
     (f : G ⟶ G') [IsMonHom f] (n : ℕ)
     (v : Fin n → ((singularHomologyFunctor (ModuleCat.{u} k) 1).obj (𝟙_ _)).obj G) :
@@ -356,8 +366,8 @@ private lemma pontryaginMultilinear_eq_zero_of_eq (n : ℕ)
           rw [ih (Fin.tail v) hv (fun h ↦ hij (congrArg Fin.succ h)), map_zero]
 
 variable (k G) in
-/-- For a commutative monoid object `G`, the iterated Pontryagin product of `n` classes of degree
-one, as an alternating map `H₁(G; k)ⁿ → Hₙ(G; k)`. -/
+/-- For a commutative monoid object {lean}`G`, the iterated Pontryagin product of {lean}`n` classes
+of degree one, as an alternating map $`H_1(G; k)^n \to H_n(G; k)`. -/
 def pontryaginAlternatingMap (n : ℕ) :
     ((singularHomologyFunctor (ModuleCat.{u} k) 1).obj (𝟙_ _)).obj G [⋀^Fin n]→ₗ[k]
       ((singularHomologyFunctor (ModuleCat.{u} k) n).obj (𝟙_ _)).obj G where
@@ -371,8 +381,9 @@ theorem pontryaginAlternatingMap_apply (n : ℕ)
   (rfl)
 
 variable (k G) in
-/-- For a commutative monoid object `G`, the linear map `⋀ⁿ H₁(G; k) → Hₙ(G; k)` induced by the
-Pontryagin product, sending `a₀ ∧ ⋯ ∧ aₙ₋₁` to `a₀ · (a₁ · (⋯ · aₙ₋₁))`. -/
+/-- For a commutative monoid object {lean}`G`, the linear map
+$`\textstyle\bigwedge^n H_1(G; k) \to H_n(G; k)` induced by the Pontryagin product, sending
+$`a_0 \land \cdots \land a_{n-1}` to $`a_0 \cdot (a_1 \cdot (\cdots \cdot a_{n-1}))`. -/
 def pontryaginExteriorPower (n : ℕ) :
     ⋀[k]^n (((singularHomologyFunctor (ModuleCat.{u} k) 1).obj (𝟙_ _)).obj G) →ₗ[k]
       ((singularHomologyFunctor (ModuleCat.{u} k) n).obj (𝟙_ _)).obj G :=
@@ -384,8 +395,8 @@ theorem pontryaginExteriorPower_ιMulti (n : ℕ)
     pontryaginExteriorPower k G n (exteriorPower.ιMulti k n v) = pontryaginMultilinear k G n v :=
   exteriorPower.alternatingMapLinearEquiv_apply_ιMulti _ v
 
-/-- In degree zero, the exterior power map is the canonical identification `⋀⁰ H₁(G; k) ≃ k`
-followed by the class of the identity point. -/
+/-- In degree zero, the exterior power map is the canonical identification
+$`\textstyle\bigwedge^0 H_1(G; k) \simeq k` followed by the class of the identity point. -/
 theorem pontryaginExteriorPower_zero :
     pontryaginExteriorPower k G 0 =
       (TauCeti.singularHomology₀Section (𝟙_ (ModuleCat.{u} k)) (η[G] PUnit.unit)).hom ∘ₗ
@@ -393,7 +404,8 @@ theorem pontryaginExteriorPower_zero :
   exteriorPower.linearMap_ext (AlternatingMap.ext fun v ↦ by
     simp [exteriorPower.zeroEquiv_ιMulti])
 
-/-- For a path-connected `G`, the exterior power map `⋀⁰ H₁(G; k) → H₀(G; k)` is bijective. -/
+/-- For a path-connected {lean}`G`, the exterior power map
+$`\textstyle\bigwedge^0 H_1(G; k) \to H_0(G; k)` is bijective. -/
 theorem bijective_pontryaginExteriorPower_zero [PathConnectedSpace G] :
     Function.Bijective (pontryaginExteriorPower k G 0) := by
   have : IsIso (TauCeti.singularHomology₀Section (𝟙_ (ModuleCat.{u} k)) (η[G] PUnit.unit)) :=
@@ -403,20 +415,22 @@ theorem bijective_pontryaginExteriorPower_zero [PathConnectedSpace G] :
   exact (ConcreteCategory.bijective_of_isIso _).comp (exteriorPower.zeroEquiv k _).bijective
 
 /-- In degree one, the exterior power map is the canonical identification
-`⋀¹ H₁(G; k) ≃ H₁(G; k)`. -/
+$`\textstyle\bigwedge^1 H_1(G; k) \simeq H_1(G; k)`. -/
 theorem pontryaginExteriorPower_one :
     pontryaginExteriorPower k G 1 = (exteriorPower.oneEquiv k _).toLinearMap :=
   exteriorPower.linearMap_ext (AlternatingMap.ext fun v ↦ by
     simp [exteriorPower.oneEquiv_ιMulti])
 
-/-- In degree one, the exterior power map `⋀¹ H₁(G; k) → H₁(G; k)` is bijective. -/
+/-- In degree one, the exterior power map $`\textstyle\bigwedge^1 H_1(G; k) \to H_1(G; k)` is
+bijective. -/
 theorem bijective_pontryaginExteriorPower_one :
     Function.Bijective (pontryaginExteriorPower k G 1) := by
   rw [pontryaginExteriorPower_one]
   exact (exteriorPower.oneEquiv k _).bijective
 
-/-- **Naturality of the exterior power map**: for a morphism `f : G ⟶ G'` of commutative monoid
-objects, `f_* ∘ Φ_G = Φ_G' ∘ ⋀ⁿ f_*`, where `Φ` is `TopCat.pontryaginExteriorPower`. -/
+/-- *Naturality of the exterior power map*: for a morphism $`f : G \longrightarrow G'` of
+commutative monoid objects, $`f_* \circ \Phi_G = \Phi_{G'} \circ \textstyle\bigwedge^n f_*`, where
+$`\Phi` is {name}`TopCat.pontryaginExteriorPower`. -/
 theorem pontryaginExteriorPower_naturality {G' : TopCat.{u}} [MonObj G'] [IsCommMonObj G']
     (f : G ⟶ G') [IsMonHom f] (n : ℕ) :
     (((singularHomologyFunctor (ModuleCat.{u} k) n).obj (𝟙_ _)).map f).hom ∘ₗ
@@ -428,7 +442,7 @@ theorem pontryaginExteriorPower_naturality {G' : TopCat.{u}} [MonObj G'] [IsComm
     simp [singularHomologyFunctor_map_pontryaginMultilinear, Function.comp_def])
 
 /-- A morphism of commutative monoid objects with a right inverse carries surjectivity of the
-exterior power map `⋀ⁿ H₁ → Hₙ` from its source to its target. -/
+exterior power map $`\textstyle\bigwedge^n H_1 \to H_n` from its source to its target. -/
 theorem surjective_pontryaginExteriorPower_of_comp_eq_id {G' : TopCat.{u}} [MonObj G']
     [IsCommMonObj G'] (f : G ⟶ G') [IsMonHom f] (g : G' ⟶ G) (hgf : g ≫ f = 𝟙 G') {n : ℕ}
     (h : Function.Surjective (pontryaginExteriorPower k G n)) :
@@ -443,7 +457,7 @@ theorem surjective_pontryaginExteriorPower_of_comp_eq_id {G' : TopCat.{u}} [MonO
     _ = y := by rw [hgf, CategoryTheory.Functor.map_id, CategoryTheory.id_apply]
 
 /-- An isomorphism of commutative monoid objects carries bijectivity of the exterior power map
-`⋀ⁿ H₁ → Hₙ` from its target to its source. -/
+$`\textstyle\bigwedge^n H_1 \to H_n` from its target to its source. -/
 theorem bijective_pontryaginExteriorPower_of_isIso {G' : TopCat.{u}} [MonObj G'] [IsCommMonObj G']
     (f : G ⟶ G') [IsMonHom f] [IsIso f] {n : ℕ}
     (h : Function.Bijective (pontryaginExteriorPower k G' n)) :
@@ -456,9 +470,10 @@ theorem bijective_pontryaginExteriorPower_of_isIso {G' : TopCat.{u}} [MonObj G']
   -- `f` induces an isomorphism on first homology, hence on its exterior powers
   exact h.comp (exteriorPower.map_bijective (hf 1))
 
-/-- **Traces on the homology of an exterior algebra.** If the exterior power map
-`⋀ⁿ H₁(G; k) → Hₙ(G; k)` of a commutative monoid object `G` is bijective, an endomorphism `f` of
-`G` acts on `Hₙ(G; k)` with the trace of the `n`-th exterior power of its action on `H₁(G; k)`. -/
+/-- *Traces on the homology of an exterior algebra.* If the exterior power map
+$`\textstyle\bigwedge^n H_1(G; k) \to H_n(G; k)` of a commutative monoid object {lean}`G` is
+bijective, an endomorphism {lean}`f` of {lean}`G` acts on $`H_n(G; k)` with the trace of the
+{lean}`n`-th exterior power of its action on $`H_1(G; k)`. -/
 theorem trace_singularHomologyFunctor_map_eq_trace_exteriorPower_map (f : G ⟶ G) [IsMonHom f]
     {n : ℕ} (h : Function.Bijective (pontryaginExteriorPower k G n)) :
     LinearMap.trace k _ (((singularHomologyFunctor (ModuleCat.{u} k) n).obj (𝟙_ _)).map f).hom =
@@ -474,8 +489,8 @@ theorem trace_singularHomologyFunctor_map_eq_trace_exteriorPower_map (f : G ⟶ 
   rw [hf, LinearMap.trace_conj']
 
 /-- The image of a class under a morphism of commutative monoid objects whose source has a
-surjective exterior power map `⋀ⁿ H₁ → Hₙ` lies in the image of the exterior power map of the
-target. -/
+surjective exterior power map $`\textstyle\bigwedge^n H_1 \to H_n` lies in the image of the exterior
+power map of the target. -/
 theorem map_mem_range_pontryaginExteriorPower {G' : TopCat.{u}} [MonObj G'] [IsCommMonObj G']
     (f : G ⟶ G') [IsMonHom f] {n : ℕ} (h : Function.Surjective (pontryaginExteriorPower k G n))
     (x : ((singularHomologyFunctor (ModuleCat.{u} k) n).obj (𝟙_ _)).obj G) :
@@ -485,7 +500,8 @@ theorem map_mem_range_pontryaginExteriorPower {G' : TopCat.{u}} [MonObj G'] [IsC
   exact ⟨_, (LinearMap.congr_fun (pontryaginExteriorPower_naturality f n) w).symm⟩
 
 /-- The Pontryagin product of a class of degree one with a class in the image of
-`⋀ⁿ⁺¹ H₁ → Hₙ₊₁` lies in the image of `⋀ⁿ⁺² H₁ → Hₙ₊₂`. -/
+$`\textstyle\bigwedge^{n+1} H_1 \to H_{n+1}` lies in the image of
+$`\textstyle\bigwedge^{n+2} H_1 \to H_{n+2}`. -/
 theorem pontryaginMul_mem_range_pontryaginExteriorPower (n : ℕ)
     (x : ((singularHomologyFunctor (ModuleCat.{u} k) 1).obj (𝟙_ _)).obj G)
     (w : ⋀[k]^(n + 1) (((singularHomologyFunctor (ModuleCat.{u} k) 1).obj (𝟙_ _)).obj G)) :

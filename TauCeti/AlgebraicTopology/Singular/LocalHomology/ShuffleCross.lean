@@ -9,51 +9,58 @@ public import TauCeti.AlgebraicTopology.Cohomology.IntegralCup
 public import TauCeti.AlgebraicTopology.Singular.Kunneth.Pair
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Prod
 import TauCeti.AlgebraicTopology.Cohomology.Local.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The shuffle and the cubical local cross products agree
 
-Two cross products of local homology classes are in use. The *shuffle* one takes the cross product
-of the relative singular chain complexes of `(M, M ∖ S)` and `(N, N ∖ T)` and applies the shuffle
-map of the product of the pairs (`TopCat.shufflePair`), landing in the homology of
-`(M × N, (M ∖ S) × N ∪ M × (N ∖ T))` with the tensor product of the coefficients. The local cross
-product of a framed tube, which orients the core in the Pontryagin–Thom cap formula, is of this
-kind (`TauCeti.IsFramedTube.localCross`). The *cubical* one, `TauCeti.localHomologyCross`, goes
-through cubical chains and the Künneth map of pairs, with the integral coefficients `ULift ℤ`; the
-local orientations of products of smooth oriented manifolds are computed with it
-(`TauCeti.Manifold.Orientation.coe_prod_toHomologicalOrientation_apply`).
+Two cross products of local homology classes are in use. The _shuffle_ one takes the cross product
+of the relative singular chain complexes of $`(M, M \setminus S)` and $`(N, N \setminus T)` and
+applies the shuffle map of the product of the pairs ({name}`TopCat.shufflePair`), landing in the
+homology of $`(M \times N, (M \setminus S) \times N \cup M \times (N \setminus T))` with the tensor
+product of the coefficients. The local cross product of a framed tube, which orients the core in the
+Pontryagin–Thom cap formula, is of this kind
+({name (scope := "TauCeti.Geometry.Manifold.PontryaginThom.FundamentalClass")}`TauCeti.IsFramedTube.localCross`).
+The _cubical_ one, {name}`TauCeti.localHomologyCross`, goes through cubical chains and the Künneth
+map of pairs, with the integral coefficients {lean}`ULift ℤ`; the local orientations of products of
+smooth oriented manifolds are computed with it
+({name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Prod.Smooth")}`TauCeti.Manifold.Orientation.coe_prod_toHomologicalOrientation_apply`).
 
-This file shows that the two agree once the pair `(M × N, (M ∖ S) × N ∪ M × (N ∖ T))` is
-identified with `(M × N, M × N ∖ S × T)` (`TauCeti.prodPairIso`), the coefficients `ULift ℤ ⊗ ℤ` of
-the shuffle cross product are read as `ULift ℤ` through the right unitor, and the second factor is
-read with the unit coefficients `ℤ` (`TauCeti.integralCoeffIso`).
+This file shows that the two agree once the pair
+$`(M \times N, (M \setminus S) \times N \cup M \times (N \setminus T))` is identified with
+$`(M \times N, M \times N \setminus S \times T)` ({name}`TauCeti.prodPairIso`), the coefficients
+$`\operatorname{ULift}(\mathbb{Z}) \otimes \mathbb{Z}` of the shuffle cross product are read as
+{lean}`ULift ℤ` through the right unitor, and the second factor is read with the unit coefficients
+$`\mathbb{Z}` ({name}`TauCeti.integralCoeffIso`).
 
-* On the images of absolute classes `a ∈ H_q(M)` and `b ∈ H_r(N)` both cross products are the
-  image of the homology cross product `a × b`
-  (`TauCeti.singularHomologyMap_prodPairIso_shufflePair_eq_localHomologyCross`): for the shuffle
-  one this is `TopCat.singularHomologyCross_comp_singularHomologyπ_union`, for the cubical one
-  `TauCeti.localHomologyCross_singularHomologyπ_tmul`, and the coefficients are matched by
-  `TauCeti.singularHomologyFunctor_map_rightUnitor_singularHomologyCross`.
-* When `N` is a finite-dimensional real normed space and `T = {0}`, they agree for the image of an
-  absolute class of `M` and every local class of `N` at `0`
-  (`TauCeti.singularHomologyMap_prodPairIso_shufflePair_eq_localHomologyCross_zero`). The space
-  `N` embeds openly into a Hausdorff space in which every local class at the image of `0` is the
-  image of an absolute class
-  (`TauCeti.exists_isOpenEmbedding_span_singularHomologyπ_uliftInt_eq_top`); both cross products
-  are natural in this open embedding, which is injective on local homology.
+* On the images of absolute classes $`a \in H_q(M)` and $`b \in H_r(N)` both cross products are the
+  image of the homology cross product $`a \times b`
+  ({forward}`TauCeti.singularHomologyMap_prodPairIso_shufflePair_eq_localHomologyCross`): for the
+  shuffle one this is {name}`TopCat.singularHomologyCross_comp_singularHomologyπ_union`, for the
+  cubical one {name}`TauCeti.localHomologyCross_singularHomologyπ_tmul`, and the coefficients are
+  matched by {forward}`TauCeti.singularHomologyFunctor_map_rightUnitor_singularHomologyCross`.
+* When $`N` is a finite-dimensional real normed space and $`T = \{0\}`, they agree for the image of
+  an absolute class of $`M` and every local class of $`N` at $`0`
+  ({forward}`TauCeti.singularHomologyMap_prodPairIso_shufflePair_eq_localHomologyCross_zero`). The
+  space $`N` embeds openly into a Hausdorff space in which every local class at the image of $`0` is
+  the image of an absolute class
+  ({name}`TauCeti.exists_isOpenEmbedding_span_singularHomologyπ_uliftInt_eq_top`); both cross
+  products are natural in this open embedding, which is injective on local homology.
 
 ## Main results
 
-* `TauCeti.singularHomologyFunctor_map_rightUnitor_singularHomologyCross`: the homology cross
-  product with a factor read in the unit coefficients is the bilinear integral cross product.
-* `TauCeti.singularHomologyMap_prodPairIso_shufflePair_eq_localHomologyCross`: the shuffle and the
-  cubical local cross products of images of absolute classes agree.
-* `TauCeti.singularHomologyMap_prodPairIso_shufflePair_eq_localHomologyCross_zero`: they agree
-  with any local class of a finite-dimensional real normed space at `0` as second factor.
+* {forward}`TauCeti.singularHomologyFunctor_map_rightUnitor_singularHomologyCross`: the homology
+  cross product with a factor read in the unit coefficients is the bilinear integral cross product.
+* {forward}`TauCeti.singularHomologyMap_prodPairIso_shufflePair_eq_localHomologyCross`: the shuffle
+  and the cubical local cross products of images of absolute classes agree.
+* {forward}`TauCeti.singularHomologyMap_prodPairIso_shufflePair_eq_localHomologyCross_zero`: they
+  agree with any local class of a finite-dimensional real normed space at $`0` as second factor.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.B (the relative cross product) and Section 3.3 (local homology).
 -/
 
@@ -65,11 +72,12 @@ open CategoryTheory MonoidalCategory AlgebraicTopology
 
 namespace TauCeti
 
-/-- **The homology cross product with a unit coefficient factor.** For classes
-`a ∈ H_q(X; ℤ)` and `b ∈ H_r(Y; ℤ)` with coefficients `ULift ℤ`, the homology cross product of `a`
-with `b` read with coefficients `ℤ`, whose coefficients `ULift ℤ ⊗ ℤ` are read as `ULift ℤ` through
-the right unitor, is the bilinear integral cross product
-(`TopCat.singularHomologyCrossBilinear`) of `a` and `b` read with coefficients `ℤ`. -/
+/-- *The homology cross product with a unit coefficient factor.* For classes
+$`a \in H_q(X; \mathbb{Z})` and $`b \in H_r(Y; \mathbb{Z})` with coefficients {lean}`ULift ℤ`, the
+homology cross product of {lean}`a` with {lean}`b` read with coefficients $`\mathbb{Z}`, whose
+coefficients {lean}`ULift ℤ ⊗ ℤ` are read as {lean}`ULift ℤ` through the right unitor, is the
+bilinear integral cross product ({name}`TopCat.singularHomologyCrossBilinear`) of {lean}`a` and
+{lean}`b` read with coefficients $`\mathbb{Z}`. -/
 theorem singularHomologyFunctor_map_rightUnitor_singularHomologyCross (X Y : TopCat.{0})
     {q r n : ℕ} (h : q + r = n)
     (a : ((TopCat.toSSet.obj X).homology (ModuleCat.of ℤ (ULift.{0} ℤ)) q : ModuleCat.{0} ℤ))
@@ -99,11 +107,14 @@ theorem singularHomologyFunctor_map_rightUnitor_singularHomologyCross (X Y : Top
       (TopCat.singularHomologyCrossBilinear_apply ℤ X Y q r n h _ _).symm
 
 open TopPair CartesianMonoidalCategory in
-/-- **The two local cross products agree on absolute classes.** For `S ⊆ M`, `T ⊆ N` and classes
-`a ∈ H_q(M; ℤ)` and `b ∈ H_r(N; ℤ)`, the shuffle cross product of the images of `a` in
-`H_q(M, M ∖ S; ℤ)` and of `b` in `H_r(N, N ∖ T; ℤ)`, the latter read with the unit coefficients
-`ℤ`, read in `ULift ℤ` through the right unitor and in `H_(q+r)(M × N, M × N ∖ S × T; ℤ)` through
-`TauCeti.prodPairIso`, is their cubical local cross product `TauCeti.localHomologyCross`. -/
+/-- *The two local cross products agree on absolute classes.* For $`S \subseteq M`, $`T \subseteq N`
+and classes $`a \in H_q(M; \mathbb{Z})` and $`b \in H_r(N; \mathbb{Z})`, the shuffle cross product
+of the images of {lean}`a` in $`H_q(M, M \setminus S; \mathbb{Z})` and of {lean}`b` in
+$`H_r(N, N \setminus T; \mathbb{Z})`, the latter read with the unit coefficients $`\mathbb{Z}`, read
+in {lean}`ULift ℤ` through the right unitor and in
+$`H_{q+r}(M \times N, M \times N \setminus S \times T; \mathbb{Z})` through
+{name}`TauCeti.prodPairIso`, is their cubical local cross product
+{name}`TauCeti.localHomologyCross`. -/
 theorem singularHomologyMap_prodPairIso_shufflePair_eq_localHomologyCross {M N : Type}
     [TopologicalSpace M] [TopologicalSpace N] (S : Set M) (T : Set N) {q r : ℕ}
     (a : ((TopCat.toSSet.obj (TopCat.of M)).homology (ModuleCat.of ℤ (ULift.{0} ℤ)) q :
@@ -181,8 +192,9 @@ theorem singularHomologyMap_prodPairIso_shufflePair_eq_localHomologyCross {M N :
       a b)
 
 open TopPair CartesianMonoidalCategory Set in
-/-- The map `id × g` of product pairs, read through `TauCeti.prodPairIso` and with the coefficients
-`ULift ℤ ⊗ ℤ` read as `ULift ℤ` through the right unitor, is the map `id × g` of local homology. -/
+/-- The map $`id \times g` of product pairs, read through {name}`TauCeti.prodPairIso` and with the
+coefficients {lean}`ULift ℤ ⊗ ℤ` read as {lean}`ULift ℤ` through the right unitor, is the map
+$`id \times g` of local homology. -/
 private lemma singularHomologyMap_prodPairIso_comp_localHomologyMap {M N N' : Type}
     [TopologicalSpace M] [TopologicalSpace N] [TopologicalSpace N'] (x : M) {y : N} {y' : N'}
     (g : C(N, N')) (hg : MapsTo g ({y}ᶜ : Set N) ({y'}ᶜ : Set N'))
@@ -224,12 +236,12 @@ private lemma singularHomologyMap_prodPairIso_comp_localHomologyMap {M N N' : Ty
   exact TopPair.singularHomologyMap_singularHomologyCoefficientMap_assoc _ _ _ _
 
 open TopPair CartesianMonoidalCategory Set in
-/-- **Naturality of the shuffle local cross product in the second factor.** For a continuous map
-`g : N → N'` with `g ⁻¹' {y'} ⊆ {y}`, the shuffle local cross product of local classes of `M` at
-`x` and of `N'` at `y'`, read as in
-`TauCeti.singularHomologyMap_prodPairIso_shufflePair_eq_localHomologyCross`, after `g` on the second
-factor, is the shuffle local cross product of the local classes of `M` at `x` and of `N` at `y`
-followed by `id × g`. -/
+/-- *Naturality of the shuffle local cross product in the second factor.* For a continuous map
+$`g : N \to N'` with {lean}`g ⁻¹' {y'} ⊆ {y}`, the shuffle local cross product of local classes of
+{lean}`M` at {lean}`x` and of {lean}`N'` at {lean}`y'`, read as in
+{name}`TauCeti.singularHomologyMap_prodPairIso_shufflePair_eq_localHomologyCross`, after {lean}`g`
+on the second factor, is the shuffle local cross product of the local classes of {lean}`M` at
+{lean}`x` and of {lean}`N` at {lean}`y` followed by $`id \times g`. -/
 private lemma singularHomologyMap_prodPairIso_shufflePair_naturality {M N N' : Type}
     [TopologicalSpace M] [TopologicalSpace N] [TopologicalSpace N'] (x : M) {y : N} {y' : N'}
     (g : C(N, N')) (hg : MapsTo g ({y}ᶜ : Set N) ({y'}ᶜ : Set N'))
@@ -283,8 +295,8 @@ private lemma singularHomologyMap_prodPairIso_shufflePair_naturality {M N N' : T
   simpa only [Category.assoc] using hmor2
 
 open Topology Set in
-/-- A finite-dimensional real normed space `V` embeds openly into a Hausdorff space `Y` so that
-every local class of `V` at `0` is carried to the image of an absolute class of `Y`. -/
+/-- A finite-dimensional real normed space {lean}`V` embeds openly into a Hausdorff space $`Y` so
+that every local class of {lean}`V` at $`0` is carried to the image of an absolute class of $`Y`. -/
 private lemma exists_isOpenEmbedding_singularHomologyπ_eq (V : Type) [NormedAddCommGroup V]
     [NormedSpace ℝ V] [FiniteDimensional ℝ V] {r : ℕ} (hV : Module.finrank ℝ V = r) :
     ∃ (Y : Type) (_ : TopologicalSpace Y) (_ : T2Space Y) (χ : C(V, Y)), IsOpenEmbedding χ ∧
@@ -304,12 +316,14 @@ private lemma exists_isOpenEmbedding_singularHomologyπ_eq (V : Type) [NormedAdd
   exact ⟨c • μ, (map_zsmul _ c μ).trans ((int_smul_eq_zsmul _ c _).symm.trans hc)⟩
 
 open TopPair CartesianMonoidalCategory Topology Set in
-/-- **The two local cross products agree with a vector space fibre.** Let `x` be a point of a `T₁`
-space `M` and `V` a real normed space of finite dimension `r`. For a class `a ∈ H_q(M; ℤ)` and
-every local class `w ∈ H_r(V, V ∖ 0; ℤ)`, the shuffle cross product of the image of `a` in
-`H_q(M, M ∖ x; ℤ)` with `w`, the latter read with the unit coefficients `ℤ`, read in `ULift ℤ`
-through the right unitor and in the local homology of `M × V` along `{x} × {0}` through
-`TauCeti.prodPairIso`, is their cubical local cross product `TauCeti.localHomologyCross`. -/
+/-- *The two local cross products agree with a vector space fibre.* Let {lean}`x` be a point of a
+$`T_1` space {lean}`M` and {lean}`V` a real normed space of finite dimension {lean}`r`. For a class
+$`a \in H_q(M; \mathbb{Z})` and every local class $`w \in H_r(V, V \setminus 0; \mathbb{Z})`, the
+shuffle cross product of the image of {lean}`a` in $`H_q(M, M \setminus x; \mathbb{Z})` with
+{lean}`w`, the latter read with the unit coefficients $`\mathbb{Z}`, read in {lean}`ULift ℤ` through
+the right unitor and in the local homology of $`M \times V` along $`\{x\} \times \{0\}` through
+{name}`TauCeti.prodPairIso`, is their cubical local cross product
+{name}`TauCeti.localHomologyCross`. -/
 theorem singularHomologyMap_prodPairIso_shufflePair_eq_localHomologyCross_zero {M V : Type}
     [TopologicalSpace M] [T1Space M] [NormedAddCommGroup V] [NormedSpace ℝ V]
     [FiniteDimensional ℝ V] (x : M) {q r : ℕ} (hV : Module.finrank ℝ V = r)

@@ -9,49 +9,53 @@ public import TauCeti.Algebra.Homology.ModuleCat.Basic
 public import TauCeti.AlgebraicTopology.Singular.Contractible
 public import TauCeti.AlgebraicTopology.Singular.CrossProduct
 public import TauCeti.AlgebraicTopology.Singular.ModuleChains.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bilinear cross product with coefficients in a commutative ring
 
-The singular homology cross product lands in homology with coefficients in `k ⊗ k`.
-Identifying these coefficients with `k` by multiplication gives a bilinear map on the
-homology of the singular chain complexes with coefficients in `k`. This form of the API
+The singular homology cross product lands in homology with coefficients in $`k \otimes k`.
+Identifying these coefficients with $`k` by multiplication gives a bilinear map on the
+homology of the singular chain complexes with coefficients in $`k`. This form of the API
 lets one use linearity to track multiplicities of parametrized products of cycles.
 
-The construction uses `TopCat.singularHomologyCross` and its naturality, without choosing
+The construction uses {name}`TopCat.singularHomologyCross` and its naturality, without choosing
 cycle representatives or another shuffle map. Its graded commutativity
-(`TopCat.singularHomologyCross_comp_map_leftUnitor_comp_map_braiding`) reads: the swap
-`A × B → B × A` sends `a × b` to `(-1)^(p q) b × a`
-(`TopCat.singularHomologyMap_prodSwap_singularHomologyCrossBilinear`).
+({name}`TopCat.singularHomologyCross_comp_map_leftUnitor_comp_map_braiding`) reads: the swap
+$`A \times B \to B \times A` sends $`a \times b` to $`(-1)^{p q} b \times a`
+({forward}`TopCat.singularHomologyMap_prodSwap_singularHomologyCrossBilinear`).
 
-The projections of `X × Y` kill cross products with a class of positive degree in the other
-factor: `pr₂_* (a × b) = 0` when `a` has positive degree
-(`TopCat.singularHomologyMap_snd_singularHomologyCrossBilinear_eq_zero`), and
-`pr₁_* (a × b) = 0` when `b` has positive degree
-(`TopCat.singularHomologyMap_fst_singularHomologyCrossBilinear_eq_zero`). The projection factors
-through the product with a point, whose homology vanishes in positive degrees. For instance,
-every class of `H₂(S¹ × Y; k)` in the image of `[S¹] × H₁(Y; k)` maps to zero in `H₂(Y; k)`, so
-every class pulled back from `Y` along the projection vanishes on it.
+The projections of $`X \times Y` kill cross products with a class of positive degree in the other
+factor: $`(\operatorname{pr}_2)_*(a \times b) = 0` when $`a` has positive degree
+({forward}`TopCat.singularHomologyMap_snd_singularHomologyCrossBilinear_eq_zero`), and
+$`(\operatorname{pr}_1)_*(a \times b) = 0` when $`b` has positive degree
+({forward}`TopCat.singularHomologyMap_fst_singularHomologyCrossBilinear_eq_zero`). The projection
+factors through the product with a point, whose homology vanishes in positive degrees. For instance,
+every class of $`H_2(S^1 \times Y; k)` in the image of $`[S^1] \times H_1(Y; k)` maps to zero in
+$`H_2(Y; k)`, so every class pulled back from $`Y` along the projection vanishes on it.
 
-In bidegree `(1, 1)` the cross product is computed on cycles by the shuffle product. For singular
-`1`-simplices `x` of `A` and `y` of `B`, the shuffle product
-`(s₁ x, s₀ y) - (s₀ x, s₁ y)` (`TopCat.shuffleChainOneOne`) is a cycle when the chains of `x` and
-`y` are (`TopCat.singularChains_d_shuffleChainOneOne`), and the cross product of the classes of
-`x` and `y` is its class (`TopCat.singularHomologyCrossBilinear_homologyπ_one_one`). This is the
-explicit cycle on which integrals over a product of two loops are computed.
+In bidegree $`(1, 1)` the cross product is computed on cycles by the shuffle product. For singular
+$`1`-simplices $`x` of $`A` and $`y` of $`B`, the shuffle product $`(s_1 x, s_0 y) - (s_0 x, s_1 y)`
+({forward}`TopCat.shuffleChainOneOne`) is a cycle when the chains of $`x` and $`y` are
+({forward}`TopCat.singularChains_d_shuffleChainOneOne`), and the cross product of the classes of
+$`x` and $`y` is its class ({forward}`TopCat.singularHomologyCrossBilinear_homologyπ_one_one`). This
+is the explicit cycle on which integrals over a product of two loops are computed.
 
-For arbitrary module coefficients `R` and `S`, the cross product
-`Hᵢ(X; R) ⊗ Hⱼ(Y; S) ⟶ Hₙ(X × Y; R ⊗ S)` is natural for maps of both factors on pure tensors,
-`(f × g)_*(α × β) = f_* α × g_* β` (`TauCeti.homologyMap_prodMap_singularHomologyCross_tmul`),
-and additive in the second factor (`TauCeti.singularHomologyCross_tmul_sub`).
+For arbitrary module coefficients $`R` and $`S`, the cross product
+$`H_i(X; R) \otimes H_j(Y; S) \to H_n(X \times Y; R \otimes S)` is natural for maps of both factors
+on pure tensors, $`(f \times g)_*(\alpha \times \beta) = f_* \alpha \times g_* \beta`
+({forward}`TauCeti.homologyMap_prodMap_singularHomologyCross_tmul`), and additive in the second
+factor ({forward}`TauCeti.singularHomologyCross_tmul_sub`).
 
-The cross product `a × r[y]` with the class of a point `y` weighted by `r` is `r` times the image of
-`a` under the inclusion `x ↦ (x, y)`
-(`TopCat.singularHomologyCrossBilinear_singularHomology₀Section`).
+The cross product $`a \times r[y]` with the class of a point $`y` weighted by $`r` is $`r` times the
+image of $`a` under the inclusion $`x \mapsto (x, y)`
+({forward}`TopCat.singularHomologyCrossBilinear_singularHomology₀Section`).
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.B (the homology cross product).
+* A. Hatcher, _Algebraic Topology_, Section 3.B (the homology cross product).
 -/
 
 public noncomputable section
@@ -66,8 +70,8 @@ open TensorProduct
 
 variable (k : Type w) [CommRing k] (X Y : TopCat.{w})
 
-/-- The cross product with coefficients in a commutative ring, as a bilinear map. The
-coefficient identification `k ⊗ k ≅ k` is the left unitor, so it multiplies coefficients. -/
+/-- The cross product with coefficients in a commutative ring, as a bilinear map. The coefficient
+identification $`k \otimes k \cong k` is the left unitor, so it multiplies coefficients. -/
 def singularHomologyCrossBilinear (p q n : ℕ) (h : p + q = n) :
     ((singularChains k).obj X).homology p →ₗ[k]
       ((singularChains k).obj Y).homology q →ₗ[k]
@@ -76,7 +80,7 @@ def singularHomologyCrossBilinear (p q n : ℕ) (h : p + q = n) :
     ((singularHomologyFunctor (ModuleCat.{w} k) n).map (λ_ (𝟙_ _)).hom).app (X ⊗ Y)).hom
 
 /-- The bilinear cross product is the categorical cross product followed by the coefficient
-identification `k ⊗ k ≅ k`. -/
+identification $`k \otimes k \cong k`. -/
 theorem singularHomologyCrossBilinear_apply (p q n : ℕ) (h : p + q = n)
     (a : ((singularChains k).obj X).homology p)
     (b : ((singularChains k).obj Y).homology q) :
@@ -125,9 +129,9 @@ theorem singularHomologyCrossBilinear_naturality_right {A B B' : Type w} [Topolo
   simpa only [hom_id, hom_ofHom, ContinuousMap.singularHomologyMap_id] using
     singularHomologyCrossBilinear_naturality k (𝟙 (of A)) (ofHom g) p q n h a b
 
-/-- **The cross product with the class of a point.** For `a ∈ Hₚ(A; k)`, a point `y` of `B` and
-`r ∈ k`, the cross product `a × r[y]` is `r` times the image of `a` under the inclusion
-`A → A × B`, `x ↦ (x, y)`. -/
+/-- *The cross product with the class of a point.* For $`a \in H_p(A; k)`, a point {lean}`y` of
+{lean}`B` and $`r \in k`, the cross product $`a \times r[y]` is {lean}`r` times the image of
+{lean}`a` under the inclusion $`A \to A \times B`, $`x \mapsto (x, y)`. -/
 @[simp]
 theorem singularHomologyCrossBilinear_singularHomology₀Section {A B : Type w}
     [TopologicalSpace A] [TopologicalSpace B] (p : ℕ)
@@ -167,8 +171,9 @@ theorem singularHomologyCrossBilinear_singularHomology₀Section {A B : Type w}
     ModuleCat.MonoidalCategory.whiskerLeft_apply] at ha
   exact ha
 
-/-- **Graded commutativity of the bilinear cross product**: the swap `A × B → B × A` sends the
-cross product `a × b` of `a ∈ Hₚ(A; k)` and `b ∈ H_q(B; k)` to `(-1)^(p q) b × a`. -/
+/-- *Graded commutativity of the bilinear cross product*: the swap $`A \times B \to B \times A`
+sends the cross product $`a \times b` of $`a \in H_p(A; k)` and $`b \in H_q(B; k)` to
+$`(-1)^{p q} b \times a`. -/
 @[simp]
 theorem singularHomologyMap_prodSwap_singularHomologyCrossBilinear {A B : Type w}
     [TopologicalSpace A] [TopologicalSpace B] (p q n : ℕ) (h : p + q = n)
@@ -189,9 +194,9 @@ theorem singularHomologyMap_prodSwap_singularHomologyCrossBilinear {A B : Type w
     ContinuousMap.singularHomologyMap_eq_singularHomologyFunctor_map]
   exact hswap
 
-/-- **The second projection kills cross products with positive-degree classes.** For
-`a ∈ Hₚ(A; k)` with `p ≠ 0` and any `b ∈ H_q(B; k)`, the image of `a × b` under the projection
-`A × B → B` is zero. -/
+/-- *The second projection kills cross products with positive-degree classes.* For
+$`a \in H_p(A; k)` with $`p \ne 0` and any $`b \in H_q(B; k)`, the image of $`a \times b` under the
+projection $`A \times B \to B` is zero. -/
 @[simp]
 theorem singularHomologyMap_snd_singularHomologyCrossBilinear_eq_zero {A B : Type w}
     [TopologicalSpace A] [TopologicalSpace B] {p q n : ℕ} (h : p + q = n) (hp : p ≠ 0)
@@ -216,9 +221,9 @@ theorem singularHomologyMap_snd_singularHomologyCrossBilinear_eq_zero {A B : Typ
     LinearMap.map_zero₂] at hnat
   rw [hsnd, ContinuousMap.singularHomologyMap_comp, hnat, map_zero]
 
-/-- **The first projection kills cross products with positive-degree classes.** For any
-`a ∈ Hₚ(A; k)` and `b ∈ H_q(B; k)` with `q ≠ 0`, the image of `a × b` under the projection
-`A × B → A` is zero. -/
+/-- *The first projection kills cross products with positive-degree classes.* For any
+$`a \in H_p(A; k)` and $`b \in H_q(B; k)` with $`q \ne 0`, the image of $`a \times b` under the
+projection $`A \times B \to A` is zero. -/
 @[simp]
 theorem singularHomologyMap_fst_singularHomologyCrossBilinear_eq_zero {A B : Type w}
     [TopologicalSpace A] [TopologicalSpace B] {p q n : ℕ} (h : p + q = n) (hq : q ≠ 0)
@@ -247,9 +252,10 @@ open scoped Simplicial
 
 variable {k} {A B : Type w} [TopologicalSpace A] [TopologicalSpace B]
 
-/-- The shuffle product of two singular `1`-simplices `x` of `A` and `y` of `B`: the singular
-`2`-chain `(s₁ x, s₀ y) - (s₀ x, s₁ y)` of `A × B`. Read on the unit square, it is the sum of the
-two triangles below and above the diagonal, the second with a negative sign. -/
+/-- The shuffle product of two singular $`1`-simplices {lean}`x` of {lean}`A` and {lean}`y` of
+{lean}`B`: the singular $`2`-chain $`(s_1 x, s_0 y) - (s_0 x, s_1 y)` of $`A \times B`. Read on the
+unit square, it is the sum of the two triangles below and above the diagonal, the second with a
+negative sign. -/
 noncomputable def shuffleChainOneOne (x : (toSSet.obj (of A)) _⦋1⦌)
     (y : (toSSet.obj (of B)) _⦋1⦌) : ((singularChains k).obj (of (A × B))).X 2 :=
   simplexChain ((Functor.LaxMonoidal.μ toSSet (of A) (of B)).app _
@@ -259,7 +265,7 @@ noncomputable def shuffleChainOneOne (x : (toSSet.obj (of A)) _⦋1⦌)
       (((toSSet.obj (of A)).σ 0 x, (toSSet.obj (of B)).σ 1 y) :
         (toSSet.obj (of A) ⊗ toSSet.obj (of B)) _⦋2⦌)) 1
 
-/-- The shuffle product of two singular `1`-simplices is `(s₁ x, s₀ y) - (s₀ x, s₁ y)`. -/
+/-- The shuffle product of two singular $`1`-simplices is $`(s_1 x, s_0 y) - (s_0 x, s_1 y)`. -/
 theorem shuffleChainOneOne_def (x : (toSSet.obj (of A)) _⦋1⦌) (y : (toSSet.obj (of B)) _⦋1⦌) :
     shuffleChainOneOne (k := k) x y =
       simplexChain ((Functor.LaxMonoidal.μ toSSet (of A) (of B)).app _
@@ -270,9 +276,9 @@ theorem shuffleChainOneOne_def (x : (toSSet.obj (of A)) _⦋1⦌) (y : (toSSet.o
             (toSSet.obj (of A) ⊗ toSSet.obj (of B)) _⦋2⦌)) 1 :=
   (rfl)
 
-/-- For cycles `z` and `z'` lying over the chains of singular `1`-simplices `x` and `y`, the cycle
-of `A × B` computing the cross product of their classes lies over the shuffle product of `x` and
-`y`. -/
+/-- For cycles {lean}`z` and {lean}`z'` lying over the chains of singular $`1`-simplices {lean}`x`
+and {lean}`y`, the cycle of $`A \times B` computing the cross product of their classes lies over the
+shuffle product of {lean}`x` and {lean}`y`. -/
 private theorem iCycles_cyclesMap_cyclesCross (x : (toSSet.obj (of A)) _⦋1⦌)
     (y : (toSSet.obj (of B)) _⦋1⦌) (z : ((singularChains k).obj (of A)).cycles 1)
     (hz : ((singularChains k).obj (of A)).iCycles 1 z = simplexChain x 1)
@@ -316,7 +322,7 @@ private theorem iCycles_cyclesMap_cyclesCross (x : (toSSet.obj (of A)) _⦋1⦌)
   erw [hmor, ModuleCat.MonoidalCategory.tensorHom_tmul, hz, hz']
   exact h11
 
-/-- The shuffle product of two singular `1`-simplices whose chains are cycles is a cycle. -/
+/-- The shuffle product of two singular $`1`-simplices whose chains are cycles is a cycle. -/
 theorem singularChains_d_shuffleChainOneOne {x : (toSSet.obj (of A)) _⦋1⦌}
     {y : (toSSet.obj (of B)) _⦋1⦌}
     (hx : ((singularChains k).obj (of A)).d 1 0 (simplexChain x 1) = 0)
@@ -327,10 +333,10 @@ theorem singularChains_d_shuffleChainOneOne {x : (toSSet.obj (of A)) _⦋1⦌}
     (iCycles_moduleCatCyclesMk (hm := ChainComplex.next_nat_succ 0) (hx := hy))]
   exact moduleCat_d_iCycles_apply _ 2 1 _
 
-/-- **The cross product of two classes of degree one** is the class of the shuffle product: for
-cycles `z` of `A` and `z'` of `B` lying over the chains of singular `1`-simplices `x` and `y`, and
-any cycle `c` of `A × B` lying over the shuffle product `(s₁ x, s₀ y) - (s₀ x, s₁ y)`, the cross
-product `[z] × [z']` is `[c]`. -/
+/-- *The cross product of two classes of degree one* is the class of the shuffle product: for cycles
+{lean}`z` of {lean}`A` and {lean}`z'` of {lean}`B` lying over the chains of singular $`1`-simplices
+{lean}`x` and {lean}`y`, and any cycle {lean}`c` of $`A \times B` lying over the shuffle product
+$`(s_1 x, s_0 y) - (s_0 x, s_1 y)`, the cross product $`[z] \times [z']` is $`[c]`. -/
 theorem singularHomologyCrossBilinear_homologyπ_one_one {x : (toSSet.obj (of A)) _⦋1⦌}
     {y : (toSSet.obj (of B)) _⦋1⦌} (z : ((singularChains k).obj (of A)).cycles 1)
     (hz : ((singularChains k).obj (of A)).iCycles 1 z = simplexChain x 1)
@@ -387,8 +393,8 @@ section ModuleCoefficients
 
 variable {k : Type w} [CommRing k] (R S : ModuleCat.{w} k) {Y : Type w} [TopologicalSpace Y]
 
-/-- **Naturality of the cross product**, on pure tensors: for maps `f : X → X'` and `g : Y → Y'`,
-`(f × g)_*(α × β) = f_* α × g_* β`. -/
+/-- *Naturality of the cross product*, on pure tensors: for maps $`f : X \to X'` and
+$`g : Y \to Y'`, $`(f \times g)_*(\alpha \times \beta) = f_* \alpha \times g_* \beta`. -/
 theorem homologyMap_prodMap_singularHomologyCross_tmul {X X' Y' : Type w} [TopologicalSpace X]
     [TopologicalSpace X'] [TopologicalSpace Y'] (f : C(X, X')) (g : C(Y, Y')) {i j n : ℕ}
     (h : i + j = n) (α : ((TopCat.toSSet.obj (TopCat.of X)).homology R i : ModuleCat.{w} k))
@@ -410,7 +416,8 @@ theorem homologyMap_prodMap_singularHomologyCross_tmul {X X' Y' : Type w} [Topol
   -- of the homology functor rather than by `SSet.homology`.
   exact this.symm
 
-/-- The cross product is additive in the second factor: `α × (β - β') = α × β - α × β'`. -/
+/-- The cross product is additive in the second factor:
+$`\alpha \times (\beta - \beta') = \alpha \times \beta - \alpha \times \beta'`. -/
 theorem singularHomologyCross_tmul_sub {X : Type w} [TopologicalSpace X] {i j n : ℕ}
     (h : i + j = n) (α : ((TopCat.toSSet.obj (TopCat.of X)).homology R i : ModuleCat.{w} k))
     (β β' : ((TopCat.toSSet.obj (TopCat.of Y)).homology S j : ModuleCat.{w} k)) :

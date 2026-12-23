@@ -7,27 +7,31 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Reduced
 public import TauCeti.AlgebraicTopology.Singular.Relative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduced connecting morphism for relative singular homology
 
-For every topological pair `(X, A)`, the connecting morphism `Hₖ₊₁(X, A) ⟶ Hₖ(A)` of the long
-exact sequence lands in the reduced homology of `A`. In degree zero, this follows because the
-connecting morphism is killed by the map to `H₀(X)`, which commutes with augmentation.
-The resulting morphism `TopPair.reducedSingularHomologyδ` is natural in maps of pairs and is an
-isomorphism when the reduced homology of `X` vanishes in degrees `k` and `k + 1`. When it is an
-isomorphism, a self-map of the pair acts by an integer on `Hₖ₊₁(X, A)` exactly when it does on the
-reduced homology of `A` (`TopPair.singularHomologyMap_succ_eq_smul_iff`). It is natural in
-the coefficients (`TopPair.reducedSingularHomologyδ_coefficient_naturality`).  Dually, the
-quotient map `Hₖ₊₁(X) ⟶ Hₖ₊₁(X, A)` is an isomorphism when the reduced homology of `A` vanishes in
-degrees `k` and `k + 1` (`TopPair.isIso_singularHomologyπ`). In degree zero, the class of a point
-of the subspace vanishes in relative homology
-(`TopPair.singularHomology₀Section_comp_singularHomologyπ`).
+For every topological pair $`(X, A)`, the connecting morphism
+$`H_{k+1}(X, A) \longrightarrow H_k(A)` of the long exact sequence lands in the reduced homology of
+$`A`. In degree zero, this follows because the connecting morphism is killed by the map to
+$`H_0(X)`, which commutes with augmentation. The resulting morphism
+{forward}`TopPair.reducedSingularHomologyδ` is natural in maps of pairs and is an isomorphism when
+the reduced homology of $`X` vanishes in degrees $`k` and $`k + 1`. When it is an isomorphism, a
+self-map of the pair acts by an integer on $`H_{k+1}(X, A)` exactly when it does on the reduced
+homology of $`A` ({forward}`TopPair.singularHomologyMap_succ_eq_smul_iff`). It is natural in the
+coefficients ({forward}`TopPair.reducedSingularHomologyδ_coefficient_naturality`). Dually, the
+quotient map $`H_{k+1}(X) \longrightarrow H_{k+1}(X, A)` is an isomorphism when the reduced homology
+of $`A` vanishes in degrees $`k` and $`k + 1` ({forward}`TopPair.isIso_singularHomologyπ`). In
+degree zero, the class of a point of the subspace vanishes in relative homology
+({forward}`TopPair.singularHomology₀Section_comp_singularHomologyπ`).
 
 Coefficients are an object of an abelian category with coproducts; the vanishing of the class of
 a point of the subspace only needs a preadditive category with coproducts and homology.
 
-The construction follows Hatcher, *Algebraic Topology*, Section 2.1, on the reduced long exact
+The construction follows Hatcher, _Algebraic Topology_, Section 2.1, on the reduced long exact
 sequence of a pair.
 -/
 
@@ -79,8 +83,9 @@ end
 
 variable {A : Type u} [Category.{v} A] [HasCoproducts.{w} A] [Abelian A] (P : TopPair.{w}) (R : A)
 
-/-- The connecting morphism `Hₖ₊₁(X, A) ⟶ Hₖ(A)` of a topological pair, with its target written as
-the singular homology of the subspace, the form in which reduced homology is defined. -/
+/-- The connecting morphism $`H_{k+1}(X, A) \longrightarrow H_k(A)` of a topological pair, with its
+target written as the singular homology of the subspace, the form in which reduced homology is
+defined. -/
 private abbrev δ (k : ℕ) :
     P.singularHomology R (k + 1) ⟶ ((AlgebraicTopology.singularHomologyFunctor A k).obj R).obj
       P.snd :=
@@ -93,10 +98,10 @@ private lemma δ_comp_singularHomology₀ε : δ P R 0 ≫ P.snd.singularHomolog
   rw [← singularHomologyMap_singularHomology₀ε R P.map, ← Category.assoc]
   exact (P.singularHomologyδ_comp R 1 0 =≫ _).trans zero_comp
 
-/-- The connecting morphism `Hₖ₊₁(X, A) ⟶ H~ₖ(A)` of a topological pair `(X, A)`, into the reduced
-singular homology of the subspace.  It lifts the connecting morphism of the long exact sequence
-of the pair through the inclusion of reduced into ordinary homology
-(`TopPair.reducedSingularHomologyδ_comp_ι`). -/
+/-- The connecting morphism $`H_{k+1}(X, A) \to \tilde{H}_k(A)` of a topological pair $`(X, A)`,
+into the reduced singular homology of the subspace. It lifts the connecting morphism of the long
+exact sequence of the pair through the inclusion of reduced into ordinary homology
+({forward}`TopPair.reducedSingularHomologyδ_comp_ι`). -/
 def reducedSingularHomologyδ : (k : ℕ) →
     P.singularHomology R (k + 1) ⟶ (reducedSingularHomologyFunctor R k).obj P.snd
   | 0 => kernel.lift _ (δ P R 0) (δ_comp_singularHomology₀ε P R) ≫
@@ -113,7 +118,7 @@ lemma reducedSingularHomologyδ_comp_ι (k : ℕ) :
   | zero => simp [reducedSingularHomologyδ]
   | succ k => simp [reducedSingularHomologyδ, ← reducedSingularHomologySuccIso_hom]
 
-/-- **Naturality of the reduced connecting morphism** under maps of topological pairs. -/
+/-- *Naturality of the reduced connecting morphism* under maps of topological pairs. -/
 @[reassoc]
 lemma reducedSingularHomologyδ_naturality {P P' : TopPair.{w}} (f : P ⟶ P') (k : ℕ) :
     P.reducedSingularHomologyδ R k ≫ (reducedSingularHomologyFunctor R k).map (Hom.snd f) =
@@ -124,9 +129,10 @@ lemma reducedSingularHomologyδ_naturality {P P' : TopPair.{w}} (f : P ⟶ P') (
   exact P.singularHomologyδ_naturality R f (k + 1) k
 
 variable {P} in
-/-- If the reduced connecting morphism `Hₖ₊₁(X, A) ⟶ H~ₖ(A)` of a pair is an isomorphism, for
-instance because `X` is contractible, then a self-map of the pair acts on `Hₖ₊₁(X, A)` by an
-integer `s` exactly when its restriction to `A` acts on `H~ₖ(A)` by `s`. -/
+/-- If the reduced connecting morphism $`H_{k+1}(X, A) \to \tilde{H}_k(A)` of a pair is an
+isomorphism, for instance because $`X` is contractible, then a self-map of the pair acts on
+$`H_{k+1}(X, A)` by an integer {lean}`s` exactly when its restriction to {lean}`A` acts on
+$`\tilde{H}_k(A)` by {lean}`s`. -/
 theorem singularHomologyMap_succ_eq_smul_iff (g : P ⟶ P) (s : ℤ) (k : ℕ)
     [IsIso (P.reducedSingularHomologyδ R k)] :
     TopPair.singularHomologyMap g R (k + 1) = s • 𝟙 _ ↔
@@ -135,9 +141,9 @@ theorem singularHomologyMap_succ_eq_smul_iff (g : P ⟶ P) (s : ℤ) (k : ℕ)
     ← cancel_epi (P.reducedSingularHomologyδ R k), Preadditive.zsmul_comp, Category.id_comp,
     Preadditive.comp_zsmul, Category.comp_id]
 
-/-- **The reduced connecting morphism is an isomorphism when the ambient space is acyclic in the
-adjacent degrees**: if the reduced homology of `X` vanishes in degrees `k` and `k + 1`, then
-`Hₖ₊₁(X, A) ⟶ H~ₖ(A)` is an isomorphism. -/
+/-- *The reduced connecting morphism is an isomorphism when the ambient space is acyclic in the
+adjacent degrees*: if the reduced homology of $`X` vanishes in degrees {lean}`k` and $`k + 1`, then
+$`H_{k+1}(X, A) \to \tilde{H}_k(A)` is an isomorphism. -/
 theorem isIso_reducedSingularHomologyδ {k : ℕ}
     (h₁ : IsZero ((reducedSingularHomologyFunctor R (k + 1)).obj P.fst))
     (h₀ : IsZero ((reducedSingularHomologyFunctor R k).obj P.fst)) :
@@ -167,8 +173,9 @@ theorem isIso_reducedSingularHomologyδ {k : ℕ}
       reducedSingularHomologyδ_comp_ι]
     exact hm.trans (Category.id_comp _).symm
 
-/-- **Degree-zero relative homology of a path-connected space vanishes** relative to a nonempty
-subspace: every point of `X` is homologous to a point of `A`, so `H₀(A) ⟶ H₀(X)` is onto. -/
+/-- *Degree-zero relative homology of a path-connected space vanishes* relative to a nonempty
+subspace: every point of $`X` is homologous to a point of {lean}`A`, so
+$`H_0(A) \longrightarrow H_0(X)` is onto. -/
 theorem isZero_singularHomology_zero [PathConnectedSpace P.fst] [Nonempty P.snd] :
     IsZero (P.singularHomology R 0) := by
   -- Through the augmentation `H₀(X) ≅ R`, the map `H₀(A) ⟶ H₀(X)` becomes the augmentation of
@@ -185,9 +192,10 @@ theorem isZero_singularHomology_zero [PathConnectedSpace P.fst] [Nonempty P.snd]
   rw [h0] at hπ
   exact IsZero.of_epi_zero ((toSSetPair.obj P).right.homology R 0) _
 
-/-- **The connecting morphism vanishes when the subspace has no reduced homology**: if the reduced
-homology of `A` vanishes in degree `m`, then `Hₘ(A) ⟶ Hₘ(X)` is a monomorphism, so the connecting
-morphism `Hₙ(X, A) ⟶ Hₘ(A)`, `m + 1 = n`, is zero. -/
+/-- *The connecting morphism vanishes when the subspace has no reduced homology*: if the reduced
+homology of {lean}`A` vanishes in degree {lean}`m`, then $`H_m(A) \longrightarrow H_m(X)` is a
+monomorphism, so the connecting morphism $`H_n(X, A) \longrightarrow H_m(A)`, $`m + 1 = n`, is zero.
+-/
 theorem singularHomologyδ_eq_zero_of_isZero {n m : ℕ}
     (h₀ : IsZero ((reducedSingularHomologyFunctor R m).obj P.snd)) (h : m + 1 = n := by lia) :
     P.singularHomologyδ R n m h = 0 :=
@@ -196,10 +204,10 @@ theorem singularHomologyδ_eq_zero_of_isZero {n m : ℕ}
   (P.map.mono_singularHomologyMap_of_isZero R h₀).right_cancellation _ _
     ((P.singularHomologyδ_comp R n m h).trans zero_comp.symm)
 
-/-- **The quotient map to relative homology is an isomorphism when the subspace is acyclic in the
-adjacent degrees**: if the reduced homology of `A` vanishes in degrees `k` and `k + 1`, then
-`Hₖ₊₁(X) ⟶ Hₖ₊₁(X, A)` is an isomorphism.  This applies when `A` is contractible, for instance a
-point. -/
+/-- *The quotient map to relative homology is an isomorphism when the subspace is acyclic in the
+adjacent degrees*: if the reduced homology of {lean}`A` vanishes in degrees {lean}`k` and $`k + 1`,
+then $`H_{k+1}(X) \longrightarrow H_{k+1}(X, A)` is an isomorphism. This applies when {lean}`A` is
+contractible, for instance a point. -/
 theorem isIso_singularHomologyπ {k : ℕ}
     (h₁ : IsZero ((reducedSingularHomologyFunctor R (k + 1)).obj P.snd))
     (h₀ : IsZero ((reducedSingularHomologyFunctor R k).obj P.snd)) :
@@ -217,8 +225,8 @@ theorem isIso_singularHomologyπ {k : ℕ}
 
 end TopPair
 
-/-- **The reduced connecting morphism `Hₖ₊₁(X, A) ⟶ H~ₖ(A)` of a topological pair is natural in the
-coefficients.** -/
+/-- *The reduced connecting morphism $`H_{k+1}(X, A) \to \tilde{H}_k(A)` of a topological pair is
+natural in the coefficients.* -/
 @[reassoc]
 lemma TopPair.reducedSingularHomologyδ_coefficient_naturality {C : Type u} [Category.{v} C]
     [HasCoproducts.{w} C] [Abelian C] {R R' : C} (φ : R ⟶ R') (P : TopPair.{w}) (k : ℕ) :

@@ -9,11 +9,13 @@ public import TauCeti.AlgebraicTopology.Singular.Lipschitz.Affine
 public import TauCeti.AlgebraicTopology.Singular.Lipschitz.Volume.Basic
 import TauCeti.MeasureTheory.Integral.FiberCardinality
 
+set_option doc.verso true
+
 /-!
 # Volume under affine subdivision of Lipschitz simplices
 
 When finitely many embedded affine pieces cover a simplex and the images of their pairwise
-overlaps are null for `n`-dimensional Hausdorff measure, the volumes of the pieces sum to the
+overlaps are null for $`n`-dimensional Hausdorff measure, the volumes of the pieces sum to the
 original volume. The formula counts repeated values with their fiber multiplicities and does
 not depend on the orientation signs of the pieces.
 -/

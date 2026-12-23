@@ -10,51 +10,56 @@ public import TauCeti.Algebra.Homology.Embedding.HomotopyEquiv
 public import TauCeti.Algebra.Homology.SpectralSequence.Filtered.Homotopy
 public import TauCeti.AlgebraicTopology.Singular.FilteredSpace.Basic
 import TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopies of maps of filtered spaces
 
-Let `X : ℤ → Set Y` and `X' : ℤ → Set Y'` be filtrations of two spaces, and let `H` be a homotopy
-between maps `g₀ g₁ : Y ⟶ Y'` which carries `X q` into `X' (q + s)` at every time, for a fixed
-integer `s`. The homotopy invariance of singular chains gives a chain homotopy from `g₀` to `g₁`
-on singular chains (`TopCat.Homotopy.singularChainComplexFunctorObjMap`), and this chain
-homotopy carries the singular chains of each `X q` into those of `X' (q + s)`: reindexed as
-cochain complexes, it raises the filtrations of `TauCeti.chainFiltration` by at most `s`
-(`TopCat.Homotopy.isFiltered_extend_singularChainComplexFunctorObjMap`). The reason is
-naturality: on the chains of `X q` the chain homotopy is that of the restriction of `H` to a
-homotopy of maps `X q ⟶ X' (q + s)`.
+Let $`X : \mathbb{Z} \to \operatorname{Set}(Y)` and $`X' : \mathbb{Z} \to \operatorname{Set}(Y')` be
+filtrations of two spaces, and let $`H` be a homotopy between maps $`g_0 g_1 : Y \longrightarrow Y'`
+which carries $`X(q)` into $`X'(q + s)` at every time, for a fixed integer $`s`. The homotopy
+invariance of singular chains gives a chain homotopy from $`g_0` to $`g_1` on singular chains
+({name}`TopCat.Homotopy.singularChainComplexFunctorObjMap`), and this chain homotopy carries the
+singular chains of each $`X(q)` into those of $`X'(q + s)`: reindexed as cochain complexes, it
+raises the filtrations of {name}`TauCeti.chainFiltration` by at most $`s`
+({forward}`TopCat.Homotopy.isFiltered_extend_singularChainComplexFunctorObjMap`). The reason is
+naturality: on the chains of $`X(q)` the chain homotopy is that of the restriction of $`H` to a
+homotopy of maps $`X q \longrightarrow X' (q + s)`.
 
-For `s = 0`, that is, for a homotopy through maps of filtered spaces, this makes `g₀` and `g₁`
+For $`s = 0`, that is, for a homotopy through maps of filtered spaces, this makes $`g_0` and $`g_1`
 induce the same morphism of spectral sequences of filtered spaces on every page
-(`TauCeti.filteredSpaceSpectralSequenceMap_eq_of_homotopy`), so a homotopy equivalence of
+({forward}`TauCeti.filteredSpaceSpectralSequenceMap_eq_of_homotopy`), so a homotopy equivalence of
 filtered spaces whose two homotopies preserve the filtrations induces an isomorphism of spectral
-sequences (`TauCeti.isIso_filteredSpaceSpectralSequenceMap_of_homotopy`). In particular, for maps
-over a base `B` and filtrations by the preimages of a filtration of `B`, such as the skeletal
-filtrations giving Serre spectral sequences, every homotopy through maps over `B` preserves the
-filtrations (`TauCeti.filteredSpaceSpectralSequenceMap_preimage_eq_of_homotopy`).
+sequences ({forward}`TauCeti.isIso_filteredSpaceSpectralSequenceMap_of_homotopy`). In particular,
+for maps over a base $`B` and filtrations by the preimages of a filtration of $`B`, such as the
+skeletal filtrations giving Serre spectral sequences, every homotopy through maps over $`B`
+preserves the filtrations
+({forward}`TauCeti.filteredSpaceSpectralSequenceMap_preimage_eq_of_homotopy`).
 
-Homotopies of cellular maps between CW complexes typically raise skeleta by one, so `s = 1` is
+Homotopies of cellular maps between CW complexes typically raise skeleta by one, so $`s = 1` is
 the case that compares the spectral sequences of different cellular models, from the second page
 on.
 
 ## Main results
 
-* `TopCat.Homotopy.isFiltered_extend_singularChainComplexFunctorObjMap`: the singular chain
-  homotopy of a homotopy carrying `X q` into `X' (q + s)` raises the filtrations by `s`.
-* `TauCeti.filteredSpaceSpectralSequenceMap_eq_of_homotopy`: maps of filtered spaces that are
-  homotopic through a homotopy keeping each `X q` inside `X' q` induce the same morphism of
+* {forward}`TopCat.Homotopy.isFiltered_extend_singularChainComplexFunctorObjMap`: the singular chain
+  homotopy of a homotopy carrying $`X(q)` into $`X'(q + s)` raises the filtrations by $`s`.
+* {forward}`TauCeti.filteredSpaceSpectralSequenceMap_eq_of_homotopy`: maps of filtered spaces that
+  are homotopic through a homotopy keeping each $`X(q)` inside $`X'(q)` induce the same morphism of
   spectral sequences.
-* `TauCeti.isIso_filteredSpaceSpectralSequenceMap_of_homotopy`: a homotopy equivalence of filtered
-  spaces whose two homotopies preserve the filtrations induces an isomorphism of spectral
+* {forward}`TauCeti.isIso_filteredSpaceSpectralSequenceMap_of_homotopy`: a homotopy equivalence of
+  filtered spaces whose two homotopies preserve the filtrations induces an isomorphism of spectral
   sequences.
-* `TauCeti.filteredSpaceSpectralSequenceMap_preimage_eq_of_homotopy`: homotopic maps over a base
-  induce the same morphism of the spectral sequences of preimage filtrations.
+* {forward}`TauCeti.filteredSpaceSpectralSequenceMap_preimage_eq_of_homotopy`: homotopic maps over a
+  base induce the same morphism of the spectral sequences of preimage filtrations.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 2.1, Theorem 2.10,
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 2.1, Theorem 2.10,
   the prism operator and its naturality.
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   Section 2.2 and Theorem 5.2, the naturality of the spectral sequence of a filtered space.
 -/
 
@@ -71,12 +76,13 @@ variable {A : Type u} [Category.{v} A] [Abelian A] [HasCoproducts.{w} A] (R : A)
 
 namespace TopCat.Homotopy
 
-/-- **The singular chain homotopy of a filtration-raising homotopy is filtered.** Let `H` be a
-homotopy between maps `g₀ g₁ : Y ⟶ Y'` which carries `X q` into `X' (q + s)` at every time, for
-every `q`. Then the chain homotopy from `g₀` to `g₁` that `H` induces on singular chains, reindexed
-as cochain complexes, carries the stage `q` of the filtration of the chains of `Y` by the chains of
-the `X q` into the stage `q + s` of the filtration of the chains of `Y'` by the chains of the
-`X' q`. -/
+/-- *The singular chain homotopy of a filtration-raising homotopy is filtered.* Let {lean}`H` be a
+homotopy between maps $`g_0 g_1 : Y \longrightarrow Y'` which carries {lean}`X q` into
+{lean}`X' (q + s)` at every time, for every {lean}`q`. Then the chain homotopy from {lean}`g₀` to
+{lean}`g₁` that {lean}`H` induces on singular chains, reindexed as cochain complexes, carries the
+stage {lean}`q` of the filtration of the chains of {lean}`Y` by the chains of the {lean}`X q` into
+the stage $`q + s` of the filtration of the chains of {lean}`Y'` by the chains of the {lean}`X' q`.
+-/
 theorem isFiltered_extend_singularChainComplexFunctorObjMap (H : TopCat.Homotopy g₀ g₁)
     {X : ℤ → Set Y} {X' : ℤ → Set Y'} (s : ℤ)
     (hH : ∀ q τ x, x ∈ X q → H (τ, x) ∈ X' (q + s)) :
@@ -124,11 +130,11 @@ namespace TauCeti
 
 variable {X : ℤ → Set Y} {X' : ℤ → Set Y'} (hX : Monotone X) (hX' : Monotone X')
 
-/-- **Maps homotopic through filtration-preserving homotopies induce the same morphism of
-spectral sequences.** If `H` is a homotopy between maps `g₀ g₁ : Y ⟶ Y'` which carries each `X q`
-into `X' q` at every time, then `g₀` and `g₁` induce the same morphism from the spectral sequence
-of the filtration of `Y` by the `X q` to that of the filtration of `Y'` by the `X' q`, on every
-page. -/
+/-- *Maps homotopic through filtration-preserving homotopies induce the same morphism of spectral
+sequences.* If {lean}`H` is a homotopy between maps $`g_0 g_1 : Y \longrightarrow Y'` which carries
+each $`X(q)` into $`X'(q)` at every time, then {lean}`g₀` and {lean}`g₁` induce the same morphism
+from the spectral sequence of the filtration of {lean}`Y` by the $`X(q)` to that of the filtration
+of {lean}`Y'` by the $`X'(q)`, on every page. -/
 theorem filteredSpaceSpectralSequenceMap_eq_of_homotopy (H : TopCat.Homotopy g₀ g₁)
     (hH : ∀ q τ x, x ∈ X q → H (τ, x) ∈ X' q) (hg₀ : ∀ q, MapsTo g₀ (X q) (X' q))
     (hg₁ : ∀ q, MapsTo g₁ (X q) (X' q)) :
@@ -145,12 +151,12 @@ theorem filteredSpaceSpectralSequenceMap_eq_of_homotopy (H : TopCat.Homotopy g�
   rw [CochainComplex.spectralObjectMap_filtrationFunctorMap_eq_of_homotopy
     ((H.singularChainComplexFunctorObjMap R).extend ComplexShape.embeddingDownNat) hH']
 
-/-- **A homotopy equivalence of filtered spaces through filtration-preserving homotopies induces
-an isomorphism of spectral sequences.** If `g : Y ⟶ Y'` carries each `X q` into `X' q`,
-`g' : Y' ⟶ Y` carries each `X' q` into `X q`, and the composites `g ≫ g'` and `g' ≫ g` are
-homotopic to the identities through homotopies which keep each `X q`, respectively each `X' q`,
-inside itself at every time, then `g` induces an isomorphism of spectral sequences of filtered
-spaces, on every page. -/
+/-- *A homotopy equivalence of filtered spaces through filtration-preserving homotopies induces an
+isomorphism of spectral sequences.* If $`g : Y \longrightarrow Y'` carries each $`X(q)` into
+$`X'(q)`, $`g' : Y' \longrightarrow Y` carries each $`X'(q)` into $`X(q)`, and the composites
+$`g \gg g'` and $`g' \gg g` are homotopic to the identities through homotopies which keep each
+$`X(q)`, respectively each $`X'(q)`, inside itself at every time, then {lean}`g` induces an
+isomorphism of spectral sequences of filtered spaces, on every page. -/
 theorem isIso_filteredSpaceSpectralSequenceMap_of_homotopy (g : Y ⟶ Y')
     (hg : ∀ q, MapsTo g (X q) (X' q)) (g' : Y' ⟶ Y) (hg' : ∀ q, MapsTo g' (X' q) (X q))
     (H : TopCat.Homotopy (g ≫ g') (𝟙 Y)) (hH : ∀ q τ x, x ∈ X q → H (τ, x) ∈ X q)
@@ -166,13 +172,16 @@ theorem isIso_filteredSpaceSpectralSequenceMap_of_homotopy (g : Y ⟶ Y')
       filteredSpaceSpectralSequenceMap_eq_of_homotopy R hX' hX' H' hH' _ fun _ _ hx ↦ hx]
     exact filteredSpaceSpectralSequenceMap_id R hX' _⟩
 
-/-- **Homotopic maps over a base induce the same morphism of spectral sequences.** Let
-`p : E ⟶ B` and `p' : E' ⟶ B` be maps to a common base, `S : ℤ → Set B` a family of subsets of `B`,
-and filter `E` and `E'` by the preimages of the `S q`. A homotopy between maps `f₀ f₁ : E ⟶ E'`
-through maps over `B` carries each preimage `p⁻¹(S q)` into `p'⁻¹(S q)`, so `f₀` and `f₁` induce
-the same morphism of spectral sequences on every page. For the preimages of the skeleta of a CW
-complex in `B` (`TauCeti.preimageSkeleton`) these are the spectral sequences of the skeletal
-filtrations, the Serre spectral sequences when `p` and `p'` are Serre fibrations. -/
+/-- *Homotopic maps over a base induce the same morphism of spectral sequences.* Let
+$`p : E \longrightarrow B` and $`p' : E' \longrightarrow B` be maps to a common base,
+{lean}`S : ℤ → Set B` a family of subsets of {lean}`B`, and filter {lean}`E` and {lean}`E'` by the
+preimages of the $`S(q)`. A homotopy between maps $`f_0 f_1 : E \longrightarrow E'` through maps
+over {lean}`B` carries each preimage $`p^{-1}(S q)` into $`p'^{-1}(S q)`, so {lean}`f₀` and
+{lean}`f₁` induce the same morphism of spectral sequences on every page. For the preimages of the
+skeleta of a CW complex in {lean}`B`
+({name (scope := "TauCeti.Topology.CWComplex.Classical.Skeleton.Basic")}`TauCeti.preimageSkeleton`)
+these are the spectral sequences of the skeletal filtrations, the Serre spectral sequences when
+{lean}`p` and {lean}`p'` are Serre fibrations. -/
 theorem filteredSpaceSpectralSequenceMap_preimage_eq_of_homotopy {E E' B : TopCat.{w}}
     (p : E ⟶ B) (p' : E' ⟶ B) {S : ℤ → Set B} (hpS : Monotone fun q ↦ p ⁻¹' S q)
     (hpS' : Monotone fun q ↦ p' ⁻¹' S q) {f₀ f₁ : E ⟶ E'} (H : TopCat.Homotopy f₀ f₁)

@@ -7,32 +7,40 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Corners.Basic
 public import TauCeti.AlgebraicTopology.Singular.Twisted.LocalHomology.Interior
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The support isomorphism of the orientation local system of a manifold with corners
 
-Let `M` be a Hausdorff charted space modelled with corners, through `I`, on a real normed space
-`E` of finite dimension, such as a manifold with boundary modelled on the half-space `𝓡∂ d`. For
-the orientation local system `or_M` of `M` (`ModelWithCorners.orientationLocalSystem`), which
-restricts on the interior `M° = I.interior M` to the orientation local system `or_{M°}` of the
-interior through the comparison `κ : val^* or_M ≅ or_{M°}`
-(`ModelWithCorners.orientationLocalSystemInteriorIso`), changing the coefficients along `κ⁻¹` and
-then excising onto the open set `M°`
-(`TauCeti.LocalCoefficientSystem.twistedLocalHomologyExcisionIso`) gives, for a set `K` whose
-closure lies in `M°`, the **support isomorphism** `Hₖ(M°, M° ∖ K; or_{M°}) ≅ Hₖ(M, M ∖ K; or_M)`
-(`ModelWithCorners.orientationLocalSystemSupportIso`). It commutes with the restriction maps
-(`ModelWithCorners.twistedHomologyComplRestriction_comp_orientationLocalSystemSupportIso_hom`), so
-in particular it is compatible with enlarging the support and its local maps at the points of `K`
-are the support isomorphisms of the points. It carries classes of the interior, such as those
-glued from local orientations, to classes of `M` with coefficients in its orientation local system,
+Let $`M` be a Hausdorff charted space modelled with corners, through $`I`, on a real normed space
+$`E` of finite dimension, such as a manifold with boundary modelled on the half-space
+$`\mathcal{R}\partial d`. For the orientation local system $`or_M` of $`M`
+({name}`ModelWithCorners.orientationLocalSystem`), which restricts on the interior $`M^\circ`, the
+{name}`ModelWithCorners.interior` of $`M` through $`I` to the orientation local system
+$`or_{M^\circ}` of the interior through the comparison
+$`\kappa : \operatorname{val}^* or_M \cong or_{M^\circ}`
+({name}`ModelWithCorners.orientationLocalSystemInteriorIso`), changing the coefficients along
+$`\kappa^{-1}` and then excising onto the open set $`M^\circ`
+({name}`TauCeti.LocalCoefficientSystem.twistedLocalHomologyExcisionIso`) gives, for a set $`K` whose
+closure lies in $`M^\circ`, the *support isomorphism*
+$`H_k(M^\circ, M^\circ \setminus K; or_{M^\circ}) \cong H_k(M, M \setminus K; or_M)`
+({forward}`ModelWithCorners.orientationLocalSystemSupportIso`). It commutes with the restriction
+maps
+({forward}`ModelWithCorners.twistedHomologyComplRestriction_comp_orientationLocalSystemSupportIso_hom`),
+so in particular it is compatible with enlarging the support and its local maps at the points of
+$`K` are the support isomorphisms of the points. It carries classes of the interior, such as those
+glued from local orientations, to classes of $`M` with coefficients in its orientation local system,
 with the same local images. Together with the uniqueness of
-`TauCeti.LocalCoefficientSystem.twistedLocalHomology_ext_of_subset_interior`, classes of a manifold
-with boundary relative to the complement of a compact subset of its interior, with coefficients in
-`or_M`, are therefore constructed in the interior and characterized by their local images there.
+{name}`TauCeti.LocalCoefficientSystem.twistedLocalHomology_ext_of_subset_interior`, classes of a
+manifold with boundary relative to the complement of a compact subset of its interior, with
+coefficients in $`or_M`, are therefore constructed in the interior and characterized by their local
+images there.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.3, the discussion of manifolds with boundary, and
+* A. Hatcher, _Algebraic Topology_, Section 3.3, the discussion of manifolds with boundary, and
   Section 3.H (local coefficients).
 -/
 
@@ -52,15 +60,17 @@ variable {E : Type w} {H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Fi
   [TopologicalSpace H] (I : ModelWithCorners ℝ E H) (M : Type w) [TopologicalSpace M]
   [ChartedSpace H M] [T2Space M]
 
-/-- **The support isomorphism of the orientation local system.** For a set `K` whose closure lies
-in the interior `M°` of `M`, the isomorphism
-`Hₖ(M°, M° ∖ K; or_{M°}) ≅ Hₖ(M, M ∖ K; or_M)` from the local homology of the interior along the
-preimage of `K`, with coefficients in its orientation local system, to the local homology of `M`
-along `K` with coefficients in the orientation local system of `M`: change the coefficients along
-the inverse of the interior comparison `val^* or_M ≅ or_{M°}`
-(`ModelWithCorners.orientationLocalSystemInteriorIso`), then apply the map of twisted local
-homology induced by the inclusion of `M°`, an isomorphism by excision since the closure of `K`
-lies in the open set `M°` (`ModelWithCorners.orientationLocalSystemSupportIso_hom`). -/
+/-- *The support isomorphism of the orientation local system.* For a set {lean}`K` whose closure
+lies in the interior $`M^\circ` of {lean}`M`, the isomorphism
+$`H_k(M^\circ, M^\circ \setminus K; or_{M^\circ}) \cong H_k(M, M \setminus K; or_M)` from the local
+homology of the interior along the preimage of {lean}`K`, with coefficients in its orientation local
+system, to the local homology of {lean}`M` along {lean}`K` with coefficients in the orientation
+local system of {lean}`M`: change the coefficients along the inverse of the interior comparison
+$`\operatorname{val}^* or_M \cong or_{M^\circ}`
+({name}`ModelWithCorners.orientationLocalSystemInteriorIso`), then apply the map of twisted local
+homology induced by the inclusion of $`M^\circ`, an isomorphism by excision since the closure of
+{lean}`K` lies in the open set $`M^\circ`
+({forward}`ModelWithCorners.orientationLocalSystemSupportIso_hom`). -/
 def orientationLocalSystemSupportIso (d : ℕ) {K : Set M} (hK : closure K ⊆ I.interior M)
     (k : ℕ) :
     twistedLocalHomology (X := TopCat.of (I.interior M))
@@ -91,13 +101,15 @@ theorem orientationLocalSystemSupportIso_hom (d : ℕ) {K : Set M}
   -- to unfolding, so the coefficient isomorphism is unfolded by a term rather than by `rw`.
   exact congrArg (· ≫ _) (TopPair.twistedHomologyCoefficientIso_hom _ k)
 
-/-- **The support isomorphisms commute with restriction.** For `S ⊆ T` with the closure of `T` in
-the interior, restricting from the preimage of `T` to that of `S` in the interior and then applying
-the support isomorphism of `S` is applying the support isomorphism of `T` and then restricting from
-`T` to `S` in `M`. For `S = {x}` this identifies the local images at the points `x ∈ T` of the
-classes carried to `M` with the support isomorphisms
-`Hₖ(M°, M° ∖ {x}; or_{M°}) ≅ Hₖ(M, M ∖ {x}; or_M)` of the points; in general it is the
-compatibility of the support isomorphisms with enlarging the support from `S` to `T`. -/
+/-- *The support isomorphisms commute with restriction.* For $`S \subseteq T` with the closure of
+{lean}`T` in the interior, restricting from the preimage of {lean}`T` to that of {lean}`S` in the
+interior and then applying the support isomorphism of {lean}`S` is applying the support isomorphism
+of {lean}`T` and then restricting from {lean}`T` to {lean}`S` in {lean}`M`. For $`S = \{x\}` this
+identifies the local images at the points $`x \in T` of the classes carried to {lean}`M` with the
+support isomorphisms
+$`H_k(M^\circ, M^\circ \setminus \{x\}; or_{M^\circ}) \cong H_k(M, M \setminus \{x\}; or_M)` of the
+points; in general it is the compatibility of the support isomorphisms with enlarging the support
+from {lean}`S` to {lean}`T`. -/
 @[reassoc]
 theorem twistedHomologyComplRestriction_comp_orientationLocalSystemSupportIso_hom (d : ℕ)
     {S T : Set M} (hT : closure T ⊆ I.interior M) (h : S ⊆ T) (k : ℕ) :

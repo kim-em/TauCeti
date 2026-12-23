@@ -10,85 +10,98 @@ public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.OpenE
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.RelativeFundamentalClass
 public import TauCeti.Data.Set.Image
 import TauCeti.Topology.Homeomorph.IsEmbedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The shriek map of a codimension-zero subdomain
 
-Let `W` be a space and `Y ⊆ W` a closed subspace which is a compact manifold with collared
-boundary, such as the closure `Ū` of a relatively compact open set `U` with smooth boundary inside
-a manifold. Formally, `g : Y → W` is a closed embedding, `κ : V → Y` an open embedding whose
-complement `∂Y = Y ∖ κ(V)` is the image of a collared map `f : N → Y` (`TauCeti.IsCollar`), and the
-interior `g(κ(V))` is open in `W`. Then `g` identifies the homology of `Y` relative to its boundary
-with the local homology of `W` along the interior:
+Let $`W` be a space and $`Y \subseteq W` a closed subspace which is a compact manifold with collared
+boundary, such as the closure {forward_lean}`Ū` of a relatively compact open set $`U` with smooth
+boundary inside a manifold. Formally, $`g : Y \to W` is a closed embedding, $`\kappa : V \to Y` an
+open embedding whose complement $`\partial Y = Y \setminus \kappa(V)` is the image of a collared map
+$`f : N \to Y` ({name}`TauCeti.IsCollar`), and the interior $`g(\kappa(V))` is open in $`W`. Then
+$`g` identifies the homology of $`Y` relative to its boundary with the local homology of $`W` along
+the interior:
 
-`Hₖ(Y, ∂Y) ≅ Hₖ(W, W ∖ g(κ(V)))`
+$`H_k(Y, \partial Y) \cong H_k(W, W \setminus g(\kappa(V)))`
 
-(`TauCeti.subdomainLocalHomologyIso`), for coefficients in any abelian category. This is excision
-thickened by the collar. Write `Cₜ` for the part of depth less than `t` of the collar and
-`Kₜ = Y ∖ Cₜ`, a closed subset of the interior. Then
+({forward}`TauCeti.subdomainLocalHomologyIso`), for coefficients in any abelian category. This is
+excision thickened by the collar. Write $`C_t` for the part of depth less than $`t` of the collar
+and $`K_t = Y \setminus C_t`, a closed subset of the interior. Then
 
-* `Hₖ(Y, ∂Y) → Hₖ(Y, Y ∖ Kₜ)` is an isomorphism, since the collar deforms onto the boundary
-  (`TauCeti.IsCollar.isIso_localHomologyRestriction_compl_collarPart`);
-* `Hₖ(Y, Y ∖ Kₜ) → Hₖ(W, W ∖ g(Kₜ))` is an isomorphism, since both sides are the local homology of
-  `V` along `κ⁻¹(Kₜ)` by excision (`TauCeti.isIso_localHomologyMap`);
-* `Hₖ(W, W ∖ g(κ(V))) → Hₖ(W, W ∖ g(Kₜ))` is an isomorphism, since `W ∖ g(Kₜ)` deforms onto
-  `W ∖ g(κ(V))`: on the image of the collar the deformation is that of the collar, and outside it
-  the identity. The two pieces are closed in `W ∖ g(Kₜ)` and the deformation of the collar fixes
-  their intersection `g(∂Y)`.
+* $`H_k(Y, \partial Y) \to H_k(Y, Y \setminus K_t)` is an isomorphism, since the collar deforms onto
+  the boundary ({name}`TauCeti.IsCollar.isIso_localHomologyRestriction_compl_collarPart`);
+* $`H_k(Y, Y \setminus K_t) \to H_k(W, W \setminus g(K_t))` is an isomorphism, since both sides are
+  the local homology of $`V` along $`\kappa^{-1}(K_t)` by excision
+  ({name}`TauCeti.isIso_localHomologyMap`);
+* $`H_k(W, W \setminus g(\kappa(V))) \to H_k(W, W \setminus g(K_t))` is an isomorphism, since
+  $`W \setminus g(K_t)` deforms onto $`W \setminus g(\kappa(V))`: on the image of the collar the
+  deformation is that of the collar, and outside it the identity. The two pieces are closed in
+  $`W \setminus g(K_t)` and the deformation of the collar fixes their intersection $`g(\partial Y)`.
 
-Restricting from a larger set `S ⊇ g(κ(V))` and then inverting this isomorphism gives the **shriek
-map of the codimension-zero subdomain** (`TauCeti.subdomainShriek`)
+Restricting from a larger set $`S \supseteq g(\kappa(V))` and then inverting this isomorphism gives
+the *shriek map of the codimension-zero subdomain* ({forward}`TauCeti.subdomainShriek`)
 
-`j_! : Hₖ(W, W ∖ S) → Hₖ(Y, ∂Y)`.
+$`j_! : H_k(W, W \setminus S) \to H_k(Y, \partial Y)`.
 
-For a compact manifold `W` with collared boundary and `S` its interior, this is the map
-`H_*(W, ∂W) → H_*(Ū, ∂U)` of a domain `U` whose closure lies in the interior of `W`. It sends the
-fundamental class of `W` relative to its boundary to that of `Ū`, oriented by restriction
-(`TauCeti.HomologicalOrientation.subdomainShriek_fundamentalClassRel`), so it is nonzero as soon as
-`U` is nonempty (`TauCeti.HomologicalOrientation.subdomainShriek_fundamentalClassRel_ne_zero`).
-With coefficients in a ring, it sends a class generating the local homology at every point of `U`
-to a class with the same property
-(`TauCeti.span_localHomologyRestriction_subdomainShriek_eq_top`), which identifies the images of
-the mod `2` fundamental classes without orientations.
+For a compact manifold $`W` with collared boundary and $`S` its interior, this is the map
+$`H_*(W, \partial W) \to H_*(\bar{U}, \partial U)` of a domain $`U` whose closure lies in the
+interior of $`W`. It sends the fundamental class of $`W` relative to its boundary to that of
+{forward_lean}`Ū`, oriented by restriction
+({forward}`TauCeti.HomologicalOrientation.subdomainShriek_fundamentalClassRel`), so it is nonzero as
+soon as $`U` is nonempty
+({forward}`TauCeti.HomologicalOrientation.subdomainShriek_fundamentalClassRel_ne_zero`). With
+coefficients in a ring, it sends a class generating the local homology at every point of $`U` to a
+class with the same property
+({forward}`TauCeti.span_localHomologyRestriction_subdomainShriek_eq_top`), which identifies the
+images of the mod $`2` fundamental classes without orientations.
 
-Taking for the subdomain a self-homeomorphism `e` of the compact pair itself, the shriek map
-inverts the map induced by `e`. So `e` fixes the relative fundamental class `[Y, ∂Y]` exactly when
-its restriction to the interior preserves the orientation
-(`TauCeti.HomologicalOrientation.localHomologyMap_fundamentalClassRel_eq_iff`).
+Taking for the subdomain a self-homeomorphism $`e` of the compact pair itself, the shriek map
+inverts the map induced by $`e`. So $`e` fixes the relative fundamental class $`[Y, \partial Y]`
+exactly when its restriction to the interior preserves the orientation
+({forward}`TauCeti.HomologicalOrientation.localHomologyMap_fundamentalClassRel_eq_iff`).
 
-In symplectic topology this is the map `j_{U!}` along which Barraud, Damian, Humilière and Oancea
-compare a Liouville domain `W` with a domain `U` bounded by a closed hypersurface: their criterion
-for contractible almost existence asks for a class `α ∈ H_*(W, ∂W)` with `j_{U!} α ≠ 0` that dies in
-symplectic homology, and for the unit ball the class `[W, ∂W]` qualifies for every such `U`.
+In symplectic topology this is the map $`j_{U!}` along which Barraud, Damian, Humilière and Oancea
+compare a Liouville domain $`W` with a domain $`U` bounded by a closed hypersurface: their criterion
+for contractible almost existence asks for a class $`\alpha \in H_*(W, \partial W)` with
+$`j_{U!} \alpha \ne 0` that dies in symplectic homology, and for the unit ball the class
+$`[W, \partial W]` qualifies for every such $`U`.
 
 ## Main definitions
 
-* `TauCeti.subdomainLocalHomologyIso`: `Hₖ(Y, ∂Y) ≅ Hₖ(W, W ∖ g(κ(V)))`, induced by `g`.
-* `TauCeti.subdomainShriek`: the shriek map `Hₖ(W, W ∖ S) → Hₖ(Y, ∂Y)`.
+* {forward}`TauCeti.subdomainLocalHomologyIso`:
+  $`H_k(Y, \partial Y) \cong H_k(W, W \setminus g(\kappa(V)))`, induced by $`g`.
+* {forward}`TauCeti.subdomainShriek`: the shriek map
+  $`H_k(W, W \setminus S) \to H_k(Y, \partial Y)`.
 
 ## Main results
 
-* `TauCeti.isIso_localHomologyMap_of_isCollared`: `g` induces an isomorphism
-  `Hₖ(Y, ∂Y) → Hₖ(W, W ∖ g(κ(V)))`.
-* `TauCeti.subdomainShriek_comp_localHomologyMap`, `TauCeti.eq_subdomainShriek_iff`: the shriek map
-  is the unique map which, followed by the map induced by `g`, is the restriction.
-* `TauCeti.HomologicalOrientation.subdomainShriek_fundamentalClassRel`: `j_![W, ∂W] = [Y, ∂Y]`.
-* `TauCeti.HomologicalOrientation.subdomainShriek_fundamentalClassRel_ne_zero`: so `j_![W, ∂W]` is
-  nonzero when the interior of `Y` is nonempty.
-* `TauCeti.span_localHomologyRestriction_subdomainShriek_eq_top`: the shriek map preserves classes
-  generating the local homology at every interior point.
-* `TauCeti.HomologicalOrientation.localHomologyMap_fundamentalClassRel_comap`,
-  `TauCeti.HomologicalOrientation.localHomologyMap_fundamentalClassRel_eq_iff`: a homeomorphism of
-  the collared pair carries the relative class of the pulled-back interior orientation to `[Y, ∂Y]`,
-  so it fixes `[Y, ∂Y]` exactly when it preserves the interior orientation.
+* {forward}`TauCeti.isIso_localHomologyMap_of_isCollared`: $`g` induces an isomorphism
+  $`H_k(Y, \partial Y) \to H_k(W, W \setminus g(\kappa(V)))`.
+* {forward}`TauCeti.subdomainShriek_comp_localHomologyMap`,
+  {forward}`TauCeti.eq_subdomainShriek_iff`: the shriek map is the unique map which, followed by the
+  map induced by $`g`, is the restriction.
+* {forward}`TauCeti.HomologicalOrientation.subdomainShriek_fundamentalClassRel`:
+  $`j_![W, \partial W] = [Y, \partial Y]`.
+* {forward}`TauCeti.HomologicalOrientation.subdomainShriek_fundamentalClassRel_ne_zero`: so
+  $`j_![W, \partial W]` is nonzero when the interior of $`Y` is nonempty.
+* {forward}`TauCeti.span_localHomologyRestriction_subdomainShriek_eq_top`: the shriek map preserves
+  classes generating the local homology at every interior point.
+* {forward}`TauCeti.HomologicalOrientation.localHomologyMap_fundamentalClassRel_comap`,
+  {forward}`TauCeti.HomologicalOrientation.localHomologyMap_fundamentalClassRel_eq_iff`: a
+  homeomorphism of the collared pair carries the relative class of the pulled-back interior
+  orientation to $`[Y, \partial Y]`, so it fixes $`[Y, \partial Y]` exactly when it preserves the
+  interior orientation.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 2.1 (excision) and
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 2.1 (excision) and
   Section 3.3 (collars and the fundamental class of a manifold with boundary, proof of
   Theorem 3.43).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
-  Applications to cotangent bundles*, arXiv:2404.07953, Theorem 5.1 and Remark 5.2, where `j_{U!}`
+  Applications to cotangent bundles*, arXiv:2404.07953, Theorem 5.1 and Remark 5.2, where $`j_{U!}`
   enters the criterion for contractible almost existence.
 -/
 
@@ -110,7 +123,7 @@ variable {W Y V : Type w} {N : Type*} [TopologicalSpace W] [TopologicalSpace Y] 
   {g : C(Y, W)} {κ : V → Y} {f : N → Y} {c : N × Ico (0 : ℝ) 1 → Y} {t : ℝ}
 
 omit [TopologicalSpace N] in
-/-- A point of `g(Cₜ)` is sent by `g⁻¹` into `Cₜ`. -/
+/-- A point of $`g(C_t)` is sent by $`g^{-1}` into $`C_t`. -/
 private lemma symm_mem_collarPart (hg : IsClosedEmbedding g) {x : W}
     (hx : x ∈ g '' collarPart c t) :
     hg.isEmbedding.toHomeomorph.symm ⟨x, image_subset_range _ _ hx⟩ ∈ collarPart c t := by
@@ -118,7 +131,7 @@ private lemma symm_mem_collarPart (hg : IsClosedEmbedding g) {x : W}
   rwa [hg.isEmbedding.toHomeomorph_symm_apply]
 
 omit [TopologicalSpace N] in
-/-- Inside `W ∖ g(Kₜ)`, the points of `g(Y)` are the points of `g(Cₜ)`. -/
+/-- Inside $`W \setminus g(K_t)`, the points of $`g(Y)` are the points of $`g(C_t)`. -/
 private lemma mem_image_collarPart_iff {x : W} (hx : x ∉ g '' (collarPart c t)ᶜ) :
     x ∈ g '' collarPart c t ↔ x ∈ range g := by
   refine ⟨fun h ↦ image_subset_range _ _ h, ?_⟩
@@ -128,7 +141,8 @@ private lemma mem_image_collarPart_iff {x : W} (hx : x ∉ g '' (collarPart c t)
   · exact (hx (mem_image_of_mem _ hz)).elim
 
 omit [TopologicalSpace N] in
-/-- Every point of `W ∖ g(Kₜ)` lies in `g(Cₜ)` or outside the interior `g(κ(V))`. -/
+/-- Every point of $`W \setminus g(K_t)` lies in $`g(C_t)` or outside the interior $`g(\kappa(V))`.
+-/
 private lemma mem_image_collarPart_or_notMem {x : W} (hx : x ∉ g '' (collarPart c t)ᶜ) :
     x ∈ g '' collarPart c t ∨ x ∉ range (g ∘ κ) := by
   by_cases h : x ∈ range (g ∘ κ)
@@ -137,7 +151,8 @@ private lemma mem_image_collarPart_or_notMem {x : W} (hx : x ∉ g '' (collarPar
   · exact Or.inr h
 
 omit [TopologicalSpace N] in
-/-- A point of `g(Cₜ)` outside the interior `g(κ(V))` comes from the boundary of `Y`. -/
+/-- A point of $`g(C_t)` outside the interior $`g(\kappa(V))` comes from the boundary of {lean}`Y`.
+-/
 private lemma symm_mem_range_of_notMem (hg : IsClosedEmbedding g) (hκf : range κ = (range f)ᶜ)
     {x : W} (hx : x ∈ g '' collarPart c t) (hxκ : x ∉ range (g ∘ κ)) :
     (hg.isEmbedding.toHomeomorph.symm ⟨x, image_subset_range _ _ hx⟩ : Y) ∈ range f := by
@@ -147,8 +162,8 @@ private lemma symm_mem_range_of_notMem (hg : IsClosedEmbedding g) (hκf : range 
   rw [Function.comp_apply, hv, hg.isEmbedding.apply_toHomeomorph_symm]
 
 open scoped Classical in
-/-- The deformation of `W ∖ g(Kₜ)`: on `g(Cₜ)` the deformation of the collar onto the boundary,
-read through `g`, and outside `g(Cₜ)` the identity. -/
+/-- The deformation of $`W \setminus g(K_t)`: on $`g(C_t)` the deformation of the collar onto the
+boundary, read through {lean}`g`, and outside $`g(C_t)` the identity. -/
 private def complDeformation (hg : IsClosedEmbedding g) (hc : IsCollar f c) (ht : 0 < t)
     (q : I × ((g '' (collarPart c t)ᶜ)ᶜ : Set W)) : W :=
   if h : (q.2 : W) ∈ g '' collarPart c t then
@@ -157,7 +172,7 @@ private def complDeformation (hg : IsClosedEmbedding g) (hc : IsCollar f c) (ht 
         symm_mem_collarPart hg h⟩))
   else q.2
 
-/-- On `g(Cₜ)` the deformation is that of the collar. -/
+/-- On $`g(C_t)` the deformation is that of the collar. -/
 private lemma complDeformation_of_mem (hg : IsClosedEmbedding g) (hc : IsCollar f c) (ht : 0 < t)
     (q : I × ((g '' (collarPart c t)ᶜ)ᶜ : Set W)) (h : (q.2 : W) ∈ g '' collarPart c t) :
     complDeformation hg hc ht q = g (hc.collarDeformation ht
@@ -205,7 +220,7 @@ private lemma continuous_complDeformation (hg : IsClosedEmbedding g) (hc : IsCol
   · refine (continuous_subtypeVal.comp continuous_snd).continuousOn.congr fun q hq ↦ ?_
     exact complDeformation_of_notMem hg hc hκf ht q hq
 
-/-- The deformation stays in `W ∖ g(Kₜ)`. -/
+/-- The deformation stays in $`W \setminus g(K_t)`. -/
 private lemma complDeformation_mem (hg : IsClosedEmbedding g) (hc : IsCollar f c) (ht : 0 < t)
     (q : I × ((g '' (collarPart c t)ᶜ)ᶜ : Set W)) :
     complDeformation hg hc ht q ∈ ((g '' (collarPart c t)ᶜ)ᶜ : Set W) := by
@@ -216,7 +231,7 @@ private lemma complDeformation_mem (hg : IsClosedEmbedding g) (hc : IsCollar f c
   · rw [complDeformation, dite_eq_right h]
     exact q.2.property
 
-/-- At time `0` the deformation lands outside the interior `g(κ(V))`. -/
+/-- At time $`0` the deformation lands outside the interior $`g(\kappa(V))`. -/
 private lemma complDeformation_zero_notMem (hg : IsClosedEmbedding g) (hc : IsCollar f c)
     (hκf : range κ = (range f)ᶜ) (ht : 0 < t) (x : ((g '' (collarPart c t)ᶜ)ᶜ : Set W)) :
     complDeformation hg hc ht (0, x) ∉ range (g ∘ κ) := by
@@ -230,7 +245,7 @@ private lemma complDeformation_zero_notMem (hg : IsClosedEmbedding g) (hc : IsCo
   · rw [complDeformation, dite_eq_right h]
     exact (mem_image_collarPart_or_notMem x.property).resolve_left h
 
-/-- At time `1` the deformation is the identity. -/
+/-- At time $`1` the deformation is the identity. -/
 private lemma complDeformation_one (hg : IsClosedEmbedding g) (hc : IsCollar f c) (ht : 0 < t)
     (x : ((g '' (collarPart c t)ᶜ)ᶜ : Set W)) : complDeformation hg hc ht (1, x) = x := by
   by_cases h : (x : W) ∈ g '' collarPart c t
@@ -238,15 +253,16 @@ private lemma complDeformation_one (hg : IsClosedEmbedding g) (hc : IsCollar f c
       ContinuousMap.id_apply, hg.isEmbedding.apply_toHomeomorph_symm]
   · exact dite_eq_right h
 
-/-- The shrunk interior `g(Kₜ)` lies in the interior `g(κ(V))`. -/
+/-- The shrunk interior $`g(K_t)` lies in the interior $`g(\kappa(V))`. -/
 private lemma image_compl_collarPart_subset (hc : IsCollar f c) (hκf : range κ = (range f)ᶜ)
     (ht : 0 < t) : g '' (collarPart c t)ᶜ ⊆ range (g ∘ κ) := by
   rw [range_comp]
   exact image_mono (hc.compl_collarPart_subset_range hκf ht)
 
-/-- **The complement of the shrunk interior deforms onto the complement of the interior.** The
-restriction `Hₖ(W, W ∖ g(κ(V))) ⟶ Hₖ(W, W ∖ g(Kₜ))` is an isomorphism, by the long exact sequence
-of the triple `(W, W ∖ g(Kₜ), W ∖ g(κ(V)))`. -/
+/-- *The complement of the shrunk interior deforms onto the complement of the interior.* The
+restriction $`H_k(W, W \setminus g(\kappa(V))) \longrightarrow H_k(W, W \setminus g(K_t))` is an
+isomorphism, by the long exact sequence of the triple
+$`(W, W \setminus g(K_t), W \setminus g(\kappa(V)))`. -/
 private theorem isIso_localHomologyRestriction_image_compl_collarPart {C : Type u} [Category.{v} C]
     [HasCoproducts.{w} C] [Abelian C] (R : C) (hg : IsClosedEmbedding g) (hc : IsCollar f c)
     (hκf : range κ = (range f)ᶜ) (hκ : IsOpen (range (g ∘ κ))) (ht : 0 < t) (k : ℕ) :
@@ -285,10 +301,11 @@ variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C)
   {W Y V : Type w} {N : Type*} [TopologicalSpace W] [TopologicalSpace Y] [TopologicalSpace V]
   [TopologicalSpace N] {g : C(Y, W)} {κ : V → Y} {f : N → Y}
 
-/-- **Excision thickened by a collar.** Let `g : Y → W` be a closed embedding and `κ : V → Y` an
-open embedding whose complement `∂Y` is collared, with `g(κ(V))` open in `W`. Then `g` induces an
-isomorphism `Hₖ(Y, ∂Y) ≅ Hₖ(W, W ∖ g(κ(V)))` from the homology of `Y` relative to its boundary to
-the local homology of `W` along the interior of `Y`. -/
+/-- *Excision thickened by a collar.* Let $`g : Y \to W` be a closed embedding and
+$`\kappa : V \to Y` an open embedding whose complement $`\partial Y` is collared, with
+$`g(\kappa(V))` open in {lean}`W`. Then {lean}`g` induces an isomorphism
+$`H_k(Y, \partial Y) \cong H_k(W, W \setminus g(\kappa(V)))` from the homology of {lean}`Y` relative
+to its boundary to the local homology of {lean}`W` along the interior of {lean}`Y`. -/
 theorem isIso_localHomologyMap_of_isCollared (hg : IsClosedEmbedding g) (hκ : IsOpenEmbedding κ)
     (hf : IsCollared f) (hκf : range κ = (range f)ᶜ) (hgκ : IsOpenEmbedding (g ∘ κ))
     (h : g ⁻¹' range (g ∘ κ) ⊆ range κ) (k : ℕ) : IsIso (localHomologyMap R g h k) := by
@@ -328,9 +345,10 @@ theorem isIso_localHomologyMap_of_isCollared (hg : IsClosedEmbedding g) (hκ : I
   exact IsIso.of_isIso_comp_right _
     (localHomologyRestriction R (image_compl_collarPart_subset (g := g) hc hκf one_pos) k)
 
-/-- **Excision thickened by a collar**, as an isomorphism: for a closed embedding `g : Y → W` and
-an open embedding `κ : V → Y` with collared complement `∂Y` and open image `g(κ(V))`, the map
-`Hₖ(Y, ∂Y) ≅ Hₖ(W, W ∖ g(κ(V)))` induced by `g`. -/
+/-- *Excision thickened by a collar*, as an isomorphism: for a closed embedding $`g : Y \to W` and
+an open embedding $`\kappa : V \to Y` with collared complement $`\partial Y` and open image
+$`g(\kappa(V))`, the map $`H_k(Y, \partial Y) \cong H_k(W, W \setminus g(\kappa(V)))` induced by
+{lean}`g`. -/
 def subdomainLocalHomologyIso (hg : IsClosedEmbedding g) (hκ : IsOpenEmbedding κ)
     (hf : IsCollared f) (hκf : range κ = (range f)ᶜ) (hgκ : IsOpenEmbedding (g ∘ κ)) (k : ℕ) :
     localHomology R (range κ) k ≅ localHomology R (range (g ∘ κ)) k :=
@@ -349,11 +367,12 @@ variable (hg : IsClosedEmbedding g) (hκ : IsOpenEmbedding κ) (hf : IsCollared 
   (hκf : range κ = (range f)ᶜ) (hgκ : IsOpenEmbedding (g ∘ κ)) {S : Set W}
   (hS : range (g ∘ κ) ⊆ S) (k : ℕ)
 
-/-- **The shriek map of a codimension-zero subdomain** `j_! : Hₖ(W, W ∖ S) → Hₖ(Y, ∂Y)`: restriction
-to the local homology of `W` along the interior `g(κ(V)) ⊆ S` of `Y`, followed by the inverse of the
-excision isomorphism `TauCeti.subdomainLocalHomologyIso`. For a compact manifold `W` with collared
-boundary, `S` its interior and `Y` the closure of a domain `U` in the interior, this is the map
-`j_{U!} : H_*(W, ∂W) → H_*(Ū, ∂U)`. -/
+/-- *The shriek map of a codimension-zero subdomain*
+$`j_! : H_k(W, W \setminus S) \to H_k(Y, \partial Y)`: restriction to the local homology of
+{lean}`W` along the interior $`g(\kappa(V)) \subseteq S` of {lean}`Y`, followed by the inverse of
+the excision isomorphism {name}`TauCeti.subdomainLocalHomologyIso`. For a compact manifold {lean}`W`
+with collared boundary, {lean}`S` its interior and {lean}`Y` the closure of a domain $`U` in the
+interior, this is the map $`j_{U!} : H_*(W, \partial W) \to H_*(\bar{U}, \partial U)`. -/
 def subdomainShriek : localHomology R S k ⟶ localHomology R (range κ) k :=
   localHomologyRestriction R hS k ≫ (subdomainLocalHomologyIso R hg hκ hf hκf hgκ k).inv
 
@@ -362,7 +381,8 @@ lemma subdomainShriek_def :
       localHomologyRestriction R hS k ≫ (subdomainLocalHomologyIso R hg hκ hf hκf hgκ k).inv :=
   (rfl)
 
-/-- The shriek map followed by the map induced by `g` is the restriction to the interior of `Y`. -/
+/-- The shriek map followed by the map induced by {lean}`g` is the restriction to the interior of
+{lean}`Y`. -/
 @[reassoc (attr := simp)]
 theorem subdomainShriek_comp_localHomologyMap (h : g ⁻¹' range (g ∘ κ) ⊆ range κ) :
     subdomainShriek R hg hκ hf hκf hgκ hS k ≫ localHomologyMap R g h k =
@@ -370,8 +390,8 @@ theorem subdomainShriek_comp_localHomologyMap (h : g ⁻¹' range (g ∘ κ) ⊆
   rw [subdomainShriek_def, Category.assoc, ← subdomainLocalHomologyIso_hom R hg hκ hf hκf hgκ,
     Iso.inv_hom_id, Category.comp_id]
 
-/-- **Characterization of the shriek map**: it is the unique map which, followed by the map induced
-by `g`, is the restriction to the interior of `Y`. -/
+/-- *Characterization of the shriek map*: it is the unique map which, followed by the map induced
+by {lean}`g`, is the restriction to the interior of {lean}`Y`. -/
 theorem eq_subdomainShriek_iff (h : g ⁻¹' range (g ∘ κ) ⊆ range κ)
     {φ : localHomology R S k ⟶ localHomology R (range κ) k} :
     φ = subdomainShriek R hg hκ hf hκf hgκ hS k ↔
@@ -379,8 +399,8 @@ theorem eq_subdomainShriek_iff (h : g ⁻¹' range (g ∘ κ) ⊆ range κ)
   rw [← cancel_mono (subdomainLocalHomologyIso R hg hκ hf hκf hgκ k).hom,
     subdomainLocalHomologyIso_hom R hg hκ hf hκf hgκ, subdomainShriek_comp_localHomologyMap]
 
-/-- On the local homology along the interior of `Y` itself, the shriek map inverts the map induced
-by `g`. -/
+/-- On the local homology along the interior of {lean}`Y` itself, the shriek map inverts the map
+induced by {lean}`g`. -/
 @[reassoc (attr := simp)]
 theorem localHomologyMap_comp_subdomainShriek (h : g ⁻¹' range (g ∘ κ) ⊆ range κ) :
     localHomologyMap R g h k ≫ subdomainShriek R hg hκ hf hκf hgκ subset_rfl k = 𝟙 _ := by
@@ -394,8 +414,10 @@ theorem localHomologyRestriction_comp_subdomainShriek {S' : Set W} (hSS' : S ⊆
       subdomainShriek R hg hκ hf hκf hgκ (hS.trans hSS') k := by
   rw [subdomainShriek_def, subdomainShriek_def, localHomologyRestriction_comp_assoc]
 
-/-- **Local images of the shriek map.** At an interior point `κ x` of `Y`, the local image of
-`j_! α`, carried to `W` by `g`, is the local image of `α` at `g (κ x)`. -/
+/-- *Local images of the shriek map.* At an interior point {lean}`κ x` of {lean}`Y`, the local image
+of $`j_! \alpha`, carried to {lean}`W` by {lean}`g`, is the local image of $`\alpha` at
+{lean}`g (κ x)`.
+-/
 @[reassoc, elementwise]
 theorem subdomainShriek_comp_localHomologyRestriction_comp_localHomologyMap (x : V) {p : W}
     (hp : g (κ x) = p) (h : g ⁻¹' {p} ⊆ {κ x}) :
@@ -418,7 +440,8 @@ section FundamentalClass
 variable {W Y V : Type w} {N : Type*} [TopologicalSpace W] [TopologicalSpace Y] [TopologicalSpace V]
   [TopologicalSpace N] {g : C(Y, W)} {κ : V → Y} {f : N → Y}
 
-/-- At an interior point `κ x` of `Y`, the map `g` induces an isomorphism of local homology. -/
+/-- At an interior point {lean}`κ x` of {lean}`Y`, the map {lean}`g` induces an isomorphism of local
+homology. -/
 private lemma isIso_localHomologyMap_singleton {C : Type u} [Category.{v} C] [HasCoproducts.{w} C]
     [Abelian C] (R : C) [T1Space Y] [T1Space W] (hκ : IsOpenEmbedding κ)
     (hgκ : IsOpenEmbedding (g ∘ κ)) (x : V) {p : W} (hp : g (κ x) = p) (h : g ⁻¹' {p} ⊆ {κ x})
@@ -427,12 +450,13 @@ private lemma isIso_localHomologyMap_singleton {C : Type u} [Category.{v} C] [Ha
   exact isIso_localHomologyMap_singleton_of_isOpenEmbedding_comp R ⟨κ, hκ.continuous⟩ hκ g hgκ x h
     k
 
-/-- **The shriek map preserves generators of local homology.** With coefficients in a ring `K`, if
-`α` generates the local homology of `W` at the image `g (κ x)` of an interior point of `Y`, then
-`j_! α` generates the local homology of `Y` at `κ x`. With `K = ZMod 2`, and since the mod `2`
-fundamental class relative to the boundary is the unique class generating at every interior point
-(`TauCeti.existsUnique_span_localHomologyRestriction_range_eq_top`), the shriek map sends the
-mod `2` fundamental class of `W` to that of `Y`. -/
+/-- *The shriek map preserves generators of local homology.* With coefficients in a ring {lean}`K`,
+if {lean}`α` generates the local homology of {lean}`W` at the image {lean}`g (κ x)` of an interior
+point of {lean}`Y`, then $`j_! \alpha` generates the local homology of {lean}`Y` at {lean}`κ x`.
+With {forward_lean}`K = ZMod 2`, and since the mod $`2` fundamental class relative to the boundary
+is the unique class generating at every interior point
+({name}`TauCeti.existsUnique_span_localHomologyRestriction_range_eq_top`), the shriek map sends the
+mod $`2` fundamental class of {lean}`W` to that of {lean}`Y`. -/
 theorem span_localHomologyRestriction_subdomainShriek_eq_top (K : Type w) [Ring K] [T1Space W]
     (hg : IsClosedEmbedding g) (hκ : IsOpenEmbedding κ) (hf : IsCollared f)
     (hκf : range κ = (range f)ᶜ) (hgκ : IsOpenEmbedding (g ∘ κ)) {S : Set W}
@@ -465,13 +489,14 @@ variable {W M Y V : Type} {N N' : Type*} [TopologicalSpace W] [TopologicalSpace 
   (hκ : IsOpenEmbedding κ) (hκf : range κ = (range f')ᶜ) (hf' : IsCollared f') {j : V → M}
   (hj : IsOpenEmbedding j) (hjκ : ι ∘ j = g ∘ κ)
 
-/-- **The shriek map sends the fundamental class to the fundamental class.** Let `W` and `Y` be
-compact Hausdorff spaces with collared boundaries and interiors `ι : M → W` and `κ : V → Y`, and
-let `g : Y → W` be injective and continuous, mapping the interior of `Y` into that of `W` through
-an open embedding `j : V → M`, as the inclusion of the closure of a domain `U` with collared
-boundary in the interior of a compact manifold `W`. For an orientation `o` of `M`, the shriek map
-sends the relative fundamental class `[W, ∂W]` of `o` to the relative fundamental class `[Y, ∂Y]`
-of the restricted orientation `o.comap hj`. -/
+/-- *The shriek map sends the fundamental class to the fundamental class.* Let {lean}`W` and
+{lean}`Y` be compact Hausdorff spaces with collared boundaries and interiors $`\iota : M \to W` and
+$`\kappa : V \to Y`, and let $`g : Y \to W` be injective and continuous, mapping the interior of
+{lean}`Y` into that of {lean}`W` through an open embedding $`j : V \to M`, as the inclusion of the
+closure of a domain $`U` with collared boundary in the interior of a compact manifold {lean}`W`. For
+an orientation {lean}`o` of {lean}`M`, the shriek map sends the relative fundamental class
+$`[W, \partial W]` of {lean}`o` to the relative fundamental class $`[Y, \partial Y]` of the
+restricted orientation {lean}`o.comap hj`. -/
 theorem subdomainShriek_fundamentalClassRel :
     subdomainShriek (ModuleCat.of ℤ (ULift.{0} ℤ)) (g.continuous.isClosedEmbedding hg) hκ hf' hκf
         (hjκ ▸ hι.comp hj) (hjκ ▸ range_comp_subset_range j ι) n
@@ -494,9 +519,9 @@ theorem subdomainShriek_fundamentalClassRel :
     ← ConcreteCategory.comp_apply, hmaps, ConcreteCategory.comp_apply,
     ← hj.coe_localOrientationEquiv x (o.comap hj x), localOrientationEquiv_comap_apply]
 
-/-- **The shriek map detects the fundamental class.** If the interior of `Y` is nonempty, the shriek
-map sends the relative fundamental class `[W, ∂W]` to a nonzero class: its image `[Y, ∂Y]`
-restricts to a local orientation at every interior point. -/
+/-- *The shriek map detects the fundamental class.* If the interior of {lean}`Y` is nonempty, the
+shriek map sends the relative fundamental class $`[W, \partial W]` to a nonzero class: its image
+$`[Y, \partial Y]` restricts to a local orientation at every interior point. -/
 theorem subdomainShriek_fundamentalClassRel_ne_zero [Nonempty V] :
     subdomainShriek (ModuleCat.of ℤ (ULift.{0} ℤ)) (g.continuous.isClosedEmbedding hg) hκ hf' hκf
         (hjκ ▸ hι.comp hj) (hjκ ▸ range_comp_subset_range j ι) n
@@ -527,7 +552,7 @@ private theorem range_comp_eq : range (e ∘ ι) = range ι := by
   rw [← comp_eq_comp e g he, range_comp, g.range_coe, image_univ]
 
 omit [T2Space M] in
-/-- The shriek map along `e` followed by the map induced by `e` is the identity. -/
+/-- The shriek map along {lean}`e` followed by the map induced by {lean}`e` is the identity. -/
 private theorem subdomainShriek_comp_localHomologyMap_eq_id
     (hκ : IsOpenEmbedding (e.toContinuousMap ∘ ι))
     (hS' : range (e.toContinuousMap ∘ ι) ⊆ range ι) :
@@ -544,8 +569,9 @@ private theorem subdomainShriek_comp_localHomologyMap_eq_id
     localHomologyRestriction_refl]
 
 omit [T2Space X] [CompactSpace X] [T2Space M] in
-/-- The map induced by `e` on the local homology along the interior is injective, by
-`TauCeti.isIso_localHomologyMap_homeomorph`: `e.symm` also keeps the interior in itself. -/
+/-- The map induced by {lean}`e` on the local homology along the interior is injective, by
+{name}`TauCeti.isIso_localHomologyMap_homeomorph`: {lean}`e.symm` also keeps the interior in itself.
+-/
 private theorem localHomologyMap_injective :
     Function.Injective (localHomologyMap (ModuleCat.of ℤ (ULift.{0} ℤ)) e.toContinuousMap hS
         n) := by
@@ -558,8 +584,8 @@ private theorem localHomologyMap_injective :
 
 /-- Pushing forward the relative class of a pulled-back orientation gives the original relative
 class. The homeomorphisms of the ambient space and the open interior must commute with inclusion.
-This is `TauCeti.HomologicalOrientation.subdomainShriek_fundamentalClassRel` for the subdomain
-given by `e` itself. -/
+This is {name}`TauCeti.HomologicalOrientation.subdomainShriek_fundamentalClassRel` for the subdomain
+given by {lean}`e` itself. -/
 theorem localHomologyMap_fundamentalClassRel_comap :
     localHomologyMap (ModuleCat.of ℤ (ULift.{0} ℤ)) e.toContinuousMap hS n
       ((o.comap g.isOpenEmbedding).fundamentalClassRel hn hι hιf hf) =

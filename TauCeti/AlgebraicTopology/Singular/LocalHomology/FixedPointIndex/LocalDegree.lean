@@ -7,39 +7,45 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.FixedPointIndex.Basic
 import TauCeti.Topology.Algebra.Module.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fixed-point index as a local degree of the map
 
-Let `E` be a finite-dimensional real normed space of dimension `n`, `U ⊆ E` open, `f : U → E`
-continuous and `c ∈ E`. By definition the fixed-point index of `f` is the local degree at `0` of
-the displacement `z ↦ z - f z`. This file compares it with the local degree of `f` itself at `c`:
+Let $`E` be a finite-dimensional real normed space of dimension $`n`, $`U \subseteq E` open,
+$`f : U \to E` continuous and $`c \in E`. By definition the fixed-point index of $`f` is the local
+degree at $`0` of the displacement $`z \mapsto z - f z`. This file compares it with the local degree
+of $`f` itself at $`c`:
 
-`i(f) = (-1) ^ n · deg_c f`
+$`i(f) = (-1)^n \cdot \deg_c f`
 
-(`ContinuousMap.fixedPointIndex_eq_neg_one_pow_mul_localDegree`), provided the points `(t, z)` with
-`f z = c + t (z - c)`, `t ∈ [0, 1]`, form a compact subset of `[0, 1] × U`. Indeed the maps
-`z ↦ c + t (z - c) - f z` form a homotopy from `z ↦ c - f z` to the displacement whose zeros are
-exactly these points, and `z ↦ c - f z` is `f` followed by the point reflection `y ↦ c - y`, which
-carries `c` to `0` and has local index `sign det (-1) = (-1) ^ n` there
-(`TauCeti.HomologicalOrientation.localDegree_comp_of_preimage_eq_singleton`).
+({forward}`ContinuousMap.fixedPointIndex_eq_neg_one_pow_mul_localDegree`), provided the points
+$`(t, z)` with $`f(z) = c + t (z - c)`, $`t \in [0, 1]`, form a compact subset of
+$`[0, 1] \times U`. Indeed the maps $`z \mapsto c + t (z - c) - f z` form a homotopy from
+$`z \mapsto c - f z` to the displacement whose zeros are exactly these points, and
+$`z \mapsto c - f z` is $`f` followed by the point reflection $`y \mapsto c - y`, which carries $`c`
+to $`0` and has local index $`\operatorname{sign} \det(-1) = (-1)^n` there
+({name}`TauCeti.HomologicalOrientation.localDegree_comp_of_preimage_eq_singleton`).
 
-The hypothesis holds when `f` maps the points of `U` outside a compact set `Q ⊆ U` out of a convex
-set `C ⊇ U` containing `c`: then `f z = c + t (z - c) ∈ C` forces `z ∈ Q`. For a map of an open
-simplex which sends the points near the boundary out of the simplex, the identity counts the fixed
-points inside the simplex, up to the sign `(-1) ^ n`, by the number of times the map covers the
-simplex. This is how the fixed points of a Hopf modification of a simplicial approximation inside
-an open simplex are to be counted
-(`TauCeti.AlgebraicTopology.SimplicialComplex.Realization.HopfModification`).
+The hypothesis holds when $`f` maps the points of $`U` outside a compact set $`Q \subseteq U` out of
+a convex set $`C \supseteq U` containing $`c`: then $`f z = c + t (z - c) \in C` forces $`z \in Q`.
+For a map of an open simplex which sends the points near the boundary out of the simplex, the
+identity counts the fixed points inside the simplex, up to the sign $`(-1)^n`, by the number of
+times the map covers the simplex. This is how the fixed points of a Hopf modification of a
+simplicial approximation inside an open simplex are to be counted
+({module -checked}`TauCeti.AlgebraicTopology.SimplicialComplex.Realization.HopfModification`).
 
 ## Main results
 
-* `ContinuousMap.fixedPointIndex_eq_neg_one_pow_mul_localDegree`: `i(f) = (-1) ^ n · deg_c f`.
+* {forward}`ContinuousMap.fixedPointIndex_eq_neg_one_pow_mul_localDegree`:
+  $`i(f) = (-1)^n \cdot \deg_c f`.
 
 ## References
 
-* A. Dold, *Lectures on Algebraic Topology*, Springer, 1972, Chapter VII, §5 and §6.
-* H. Hopf, *Über die algebraische Anzahl von Fixpunkten*, Math. Z. 29 (1929), 493–524.
+* A. Dold, _Lectures on Algebraic Topology_, Springer, 1972, Chapter VII, §5 and §6.
+* H. Hopf, _Über die algebraische Anzahl von Fixpunkten_, Math. Z. 29 (1929), 493–524.
 -/
 
 public section
@@ -53,10 +59,10 @@ namespace ContinuousMap
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {U : Opens E}
 
-/-- **The fixed-point index as a local degree of the map.** For `f : U → E` and `c ∈ E`, if the
-points `(t, z)` of `[0, 1] × U` with `f z = c + t (z - c)` form a compact set, then the fixed-point
-index of `f` is `(-1) ^ n` times the local degree of `f` at `c`, in any orientation `o` of `E`
-restricted to `U` on the source. -/
+/-- *The fixed-point index as a local degree of the map.* For $`f : U \to E` and $`c \in E`, if the
+points $`(t, z)` of $`[0, 1] \times U` with $`f(z) = c + t (z - c)` form a compact set, then the
+fixed-point index of {lean}`f` is $`(-1)^n` times the local degree of {lean}`f` at {lean}`c`, in any
+orientation {lean}`o` of {lean}`E` restricted to {lean}`U` on the source. -/
 theorem fixedPointIndex_eq_neg_one_pow_mul_localDegree {n : ℕ}
     (o : HomologicalOrientation E E n) (hn : finrank ℝ E = n) (f : C(U, E)) (c : E)
     (hK : IsCompact {p : unitInterval × U | f p.2 = AffineMap.lineMap c (p.2 : E) (p.1 : ℝ)}) :

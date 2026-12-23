@@ -7,38 +7,44 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Cubical.FilteredSpace
 public import TauCeti.AlgebraicTopology.Singular.Fibration.FirstPage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Serre spectral sequence on cubical chains
 
-Let `p : E ⟶ B` be a map and `C ⊆ B` a relative CW complex. Filtering the normalized cubical
-chains of `E` by those of the preimages `p⁻¹(C^(i))` of the skeleta gives the **Serre spectral
-sequence on cubical chains** (`TauCeti.TopCat.cubicalSerreSpectralSequence`), the form in which
-Serre originally built it and in which it meets the chains on Moore loop spaces, which are cubical
-because the cubical cross product is strictly associative. Its abutment in degree `-n` is the
-cubical homology `Hₙ(E)` (`TauCeti.chainFiltrationAbutmentIso`).
+Let $`p : E \longrightarrow B` be a map and $`C \subseteq B` a relative CW complex. Filtering the
+normalized cubical chains of $`E` by those of the preimages $`p^{-1}(C^i)` of the skeleta gives the
+*Serre spectral sequence on cubical chains*
+({forward}`TauCeti.TopCat.cubicalSerreSpectralSequence`), the form in which Serre originally built
+it and in which it meets the chains on Moore loop spaces, which are cubical because the cubical
+cross product is strictly associative. Its abutment in degree $`-n` is the cubical homology
+$`H_n(E)` ({name}`TauCeti.chainFiltrationAbutmentIso`).
 
 A map over a cellular map of bases acts on this spectral sequence by the induced map of normalized
-cubical chains on total spaces (`TauCeti.TopCat.cubicalSerreSpectralSequenceMap`, the cubical
-counterpart of `TauCeti.TopCat.serreSpectralSequenceMap`).
+cubical chains on total spaces ({forward}`TauCeti.TopCat.cubicalSerreSpectralSequenceMap`, the
+cubical counterpart of
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Fibration.Naturality")}`TauCeti.TopCat.serreSpectralSequenceMap`).
 
-The comparison of simplicial and cubical chains is an isomorphism from the simplicial Serre
-spectral sequence `TauCeti.TopCat.serreSpectralSequence` onto the cubical one on every page `r ≥ 2`
-(`TauCeti.isIso_singularToCubicalSpectralSequenceMap_hom_f`, an instance of the comparison for any
-filtered space). Through it, the computations of the simplicial Serre spectral sequence of a Serre
-fibration hold on cubical chains:
+The comparison of simplicial and cubical chains is an isomorphism from the simplicial Serre spectral
+sequence {name}`TauCeti.TopCat.serreSpectralSequence` onto the cubical one on every page $`r \ge 2`
+({name}`TauCeti.isIso_singularToCubicalSpectralSequenceMap_hom_f`, an instance of the comparison for
+any filtered space). Through it, the computations of the simplicial Serre spectral sequence of a
+Serre fibration hold on cubical chains:
 
-* **First quadrant.** The object at `(a, b)` on the first page (numbered `2`) vanishes when
-  `0 ≤ a + 2b` (`TauCeti.TopCat.isZero_cubicalSerreSpectralSequence_page_two_X`).
-* **First page.** The object at `(a, b)`, with `b = k - 1` and `a + b = -(q + k)`, is the direct
-  sum `⨁ⱼ Hq(p⁻¹(χⱼ(0)); R)` over the `k`-cells `j` of `C` of the homology of the fibre over the
-  centre of the cell (`TauCeti.TopCat.cubicalSerreSpectralSequenceFirstPageXIsoSigma`).
+* *First quadrant.* The object at $`(a, b)` on the first page (numbered $`2`) vanishes when
+  $`0 \le a + 2b` ({forward}`TauCeti.TopCat.isZero_cubicalSerreSpectralSequence_page_two_X`).
+* *First page.* The object at $`(a, b)`, with $`b = k - 1` and $`a + b = -(q + k)`, is the direct
+  sum $`\bigoplus_j H_q(p^{-1}(\chi_j(0)); R)` over the $`k`-cells $`j` of $`C` of the homology of
+  the fibre over the centre of the cell
+  ({forward}`TauCeti.TopCat.cubicalSerreSpectralSequenceFirstPageXIsoSigma`).
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   425–505, Chapter II.
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter VII.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter VII.
 -/
 
 public section
@@ -57,10 +63,11 @@ section Defs
 
 variable {E B : _root_.TopCat.{u}} [T2Space B]
 
-/-- **The Serre spectral sequence on cubical chains** of `p : E ⟶ B` over a relative CW complex
-`C ⊆ B`, with coefficients in `R`: the spectral sequence
-`TauCeti.cubicalFilteredSpaceSpectralSequence` of the filtration of the normalized cubical chains
-of `E` by those of the preimages `p⁻¹(C^(i))` of the skeleta (`TauCeti.preimageSkeleton`). -/
+/-- *The Serre spectral sequence on cubical chains* of $`p : E \longrightarrow B` over a relative CW
+complex $`C \subseteq B`, with coefficients in {lean}`R`: the spectral sequence
+{name}`TauCeti.cubicalFilteredSpaceSpectralSequence` of the filtration of the normalized cubical
+chains of {lean}`E` by those of the preimages $`p^{-1}(C^i)` of the skeleta
+({name}`TauCeti.preimageSkeleton`). -/
 abbrev cubicalSerreSpectralSequence (C : Set B) {D : Set B} [RelCWComplex C D] (p : E ⟶ B)
     (R : Type u) [Ring R] :=
   cubicalFilteredSpaceSpectralSequence R (monotone_preimageSkeleton (C := C) p)
@@ -79,7 +86,7 @@ section Cellular
 variable {B' : _root_.TopCat.{u}} [T2Space B'] (C' : Set B') {D' : Set B'} [RelCWComplex C' D']
   {p' : E' ⟶ B'} {g : B ⟶ B'} (R : Type u) [Ring R]
 
-/-- The map of cubical Serre spectral sequences induced by a map over a cellular map `g`,
+/-- The map of cubical Serre spectral sequences induced by a map over a cellular map {lean}`g`,
 using the preimages of the skeleta as filtrations. No fibration hypothesis is needed. -/
 abbrev cubicalSerreSpectralSequenceMap (hfg : f ≫ p' = p ≫ g)
     (hg : ∀ n : ℕ, MapsTo g (skeletonLT C n) (skeletonLT C' n)) :
@@ -108,9 +115,9 @@ variable (hp : serreFibrations p)
 include hp
 
 variable (C) in
-/-- **The Serre spectral sequence on cubical chains is a first-quadrant spectral sequence.** For a
-Serre fibration `p`, the object at `pq = (a, b)` on the first page (numbered `2`) vanishes when
-`0 ≤ a + 2b`. -/
+/-- *The Serre spectral sequence on cubical chains is a first-quadrant spectral sequence.* For a
+Serre fibration {lean}`p`, the object at {lean}`pq` $`= (a, b)` on the first page (numbered $`2`)
+vanishes when $`0 \le a + 2b`. -/
 theorem isZero_cubicalSerreSpectralSequence_page_two_X (pq : ℤ × ℤ)
     (h : 0 ≤ pq.1 + 2 * pq.2) :
     IsZero (((cubicalSerreSpectralSequence C p R).page 2).X pq) :=
@@ -119,10 +126,10 @@ theorem isZero_cubicalSerreSpectralSequence_page_two_X (pq : ℤ × ℤ)
       pq).symm
 
 variable (C) in
-/-- **The first page of the Serre spectral sequence on cubical chains.** For a Serre fibration
-`p : E ⟶ B` and a relative CW complex `C ⊆ B`, the object of the first page (numbered `2`) at
-`pq = (a, b)`, with `b = k - 1` and `a + b = -(q + k)`, is the direct sum `⨁ⱼ Hq(p⁻¹(χⱼ(0)); R)`
-over the `k`-cells `j` of `C`. -/
+/-- *The first page of the Serre spectral sequence on cubical chains.* For a Serre fibration
+$`p : E \longrightarrow B` and a relative CW complex $`C \subseteq B`, the object of the first page
+(numbered $`2`) at {lean}`pq` $`= (a, b)`, with $`b = k - 1` and $`a + b = -(q + k)`, is the direct
+sum $`\bigoplus_j H_q(p^{-1}(\chi_j(0)); R)` over the {lean}`k`-cells $`j` of {lean}`C`. -/
 def cubicalSerreSpectralSequenceFirstPageXIsoSigma (k q : ℕ) (pq : ℤ × ℤ) (hb : pq.2 = k - 1)
     (ha : pq.1 + pq.2 = -(q + k : ℕ)) :
     ((cubicalSerreSpectralSequence C p R).page 2).X pq ≅

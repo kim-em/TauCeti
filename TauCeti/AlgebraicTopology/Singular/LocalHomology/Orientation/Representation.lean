@@ -9,26 +9,30 @@ public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Linea
 public import TauCeti.RepresentationTheory.BaseChange
 public import TauCeti.RepresentationTheory.Continuous.Intertwining
 public import TauCeti.RepresentationTheory.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orientation representation on local homology
 
-For a finite-dimensional real representation `ρ` on `E`, the group acts on the pair
-`(E, E ∖ {0})` (`Representation.complZeroPairAction`), and on its local homology with coefficients
-in any object of an abelian category by the sign of the determinant
-(`Representation.singularHomologyMap_complZeroPairAction_map_eq_sign_det_smul`). With integer
-coefficients, `Representation.orientation ρ` acts on `orientationModule E = H_dim E(E, E ∖ {0}; ℤ)`
-by these induced maps of pairs. This intrinsic
-relative-homology module is free of rank one, including when `E` has dimension zero. Its action
-is multiplication by the sign of the determinant.
+For a finite-dimensional real representation $`\rho` on $`E`, the group acts on the pair
+$`(E, E \setminus \{0\})` ({forward}`Representation.complZeroPairAction`), and on its local homology
+with coefficients in any object of an abelian category by the sign of the determinant
+({forward}`Representation.singularHomologyMap_complZeroPairAction_map_eq_sign_det_smul`). With
+integer coefficients, {forward_lean}`Representation.orientation ρ` acts on
+$`\operatorname{orientationModule}(E) = H_{\dim E}(E, E \setminus \{0\}; \mathbb{Z})` by these
+induced maps of pairs. This intrinsic relative-homology module is free of rank one, including when
+$`E` has dimension zero. Its action is multiplication by the sign of the determinant.
 
-Scalar extension and the dual use `Representation.baseChange` and `Representation.dual`.
-Thus the coefficient denoted `o_E^∨` in Pardon, Definition 4.1.1, is
-`(ρ.orientation.baseChange R).dual`. The tensor and dual evaluation equations
-below specify this coefficient on the actual local-homology carrier. The module is invertible,
-so `Representation.dualTprodEquivTrivial` supplies its canonical equivariant evaluation pairing,
-including after scalar extension. As a functor `SingleObj G ⥤ ModuleCat R`, the coefficient
-`o_E^∨` is `Representation.dualOrientationLine`.
+Scalar extension and the dual use {name}`Representation.baseChange` and {name}`Representation.dual`.
+Thus the coefficient denoted $`o_E^\vee` in Pardon, Definition 4.1.1, is
+{forward_lean (ns := Representation)}`(ρ.orientation.baseChange R).dual`. The tensor and dual
+evaluation equations below specify this coefficient on the actual local-homology carrier.
+The module is invertible, so {name}`Representation.dualTprodEquivTrivial` supplies
+its canonical equivariant evaluation pairing, including after scalar extension. As a functor
+$`\operatorname{SingleObj}(G) \to \operatorname{ModuleCat}(R)`, the coefficient $`o_E^\vee` is
+{forward}`Representation.dualOrientationLine`.
 
 ## References
 
@@ -51,9 +55,10 @@ open TauCeti
 variable {E : Type w} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {G : Type v} [Group G]
 
-/-- **The action on the pair `(E, E ∖ {0})`.** A real representation `ρ` of `G` on a
-finite-dimensional space `E` acts on the topological pair `(E, E ∖ {0})`, an element `g` by the
-isomorphism of pairs induced by `ρ g`, as a functor `SingleObj G ⥤ TopPair`. -/
+/-- *The action on the pair $`(E, E \setminus \{0\})`.* A real representation {lean}`ρ` of {lean}`G`
+on a finite-dimensional space {lean}`E` acts on the topological pair $`(E, E \setminus \{0\})`, an
+element $`g` by the isomorphism of pairs induced by $`\rho g`, as a functor
+{lean}`SingleObj G ⥤ TopPair`. -/
 -- The body is exposed so that the value is definitionally the pair `(E, E ∖ {0})`: the statement
 -- of `complZeroPairAction_map`, a map between values, typechecks only then.
 @[expose]
@@ -67,19 +72,21 @@ def complZeroPairAction (ρ : Representation ℝ G E) : SingleObj G ⥤ TopPair.
         rw [End.mul_asHom, toContinuousLinearEquiv_mul,
           ContinuousLinearEquiv.complZeroPairIso_trans, Iso.trans_hom] }
 
-/-- The pair acted on by `complZeroPairAction ρ` is `(E, E ∖ {0})`. -/
+/-- The pair acted on by {lean}`complZeroPairAction ρ` is $`(E, E \setminus \{0\})`. -/
 @[simp]
 theorem complZeroPairAction_obj (ρ : Representation ℝ G E) (Y : SingleObj G) :
     (complZeroPairAction ρ).obj Y = TopPair.ofSubset (X := TopCat.of E) ({0}ᶜ : Set E) :=
   (rfl)
 
-/-- An element `g` acts on `(E, E ∖ {0})` by the isomorphism of pairs induced by `ρ g`. -/
+/-- An element {lean}`g` acts on $`(E, E \setminus \{0\})` by the isomorphism of pairs induced by
+{lean}`ρ g`.
+-/
 theorem complZeroPairAction_map (ρ : Representation ℝ G E) (g : G) :
     (complZeroPairAction ρ).map (X := SingleObj.star G) (Y := SingleObj.star G) g =
       (ρ.toContinuousLinearEquiv g).complZeroPairIso.hom :=
   (rfl)
 
-/-- An element `g` acts on `(E, E ∖ {0})` by `ρ g`. -/
+/-- An element {lean}`g` acts on $`(E, E \setminus \{0\})` by {lean}`ρ g`. -/
 @[simp]
 theorem complZeroPairAction_map_fst_apply (ρ : Representation ℝ G E) (g : G) (x : E) :
     TopPair.Hom.fst ((complZeroPairAction ρ).map (X := SingleObj.star G) (Y := SingleObj.star G)
@@ -87,8 +94,8 @@ theorem complZeroPairAction_map_fst_apply (ρ : Representation ℝ G E) (g : G) 
   ((ρ.toContinuousLinearEquiv g).complZeroPairIso_hom_fst_apply x).trans
     (toContinuousLinearEquiv_apply ρ g x)
 
-/-- **The action on local homology at the origin is the sign of the determinant**, with
-coefficients in any object `R` of an abelian category and in every degree. -/
+/-- *The action on local homology at the origin is the sign of the determinant*, with
+coefficients in any object {lean}`R` of an abelian category and in every degree. -/
 theorem singularHomologyMap_complZeroPairAction_map_eq_sign_det_smul {C : Type*}
     [Category* C] [Limits.HasCoproducts.{w} C] [Abelian C] (R : C) (ρ : Representation ℝ G E)
     (g : G) (n : ℕ) :
@@ -103,7 +110,7 @@ theorem singularHomologyMap_complZeroPairAction_map_eq_sign_det_smul {C : Type*}
     (ρ.toContinuousLinearEquiv g).mapsTo_compl_zero n
 
 /-- The orientation representation of a real representation, acting on the actual integral local
-homology module by the induced maps of `(E, E ∖ {0})`. -/
+homology module by the induced maps of $`(E, E \setminus \{0\})`. -/
 def orientation (ρ : Representation ℝ G E) :
     Representation ℤ G (orientationModule E) where
   toFun g := (TopPair.singularHomologyMap
@@ -125,7 +132,7 @@ theorem orientation_def (ρ : Representation ℝ G E) (g : G) :
       (ModuleCat.of ℤ (ULift.{w} ℤ)) (finrank ℝ E)).hom := by
   rfl
 
-/-- Any continuous linear equivalence realizing `ρ g` computes its action on the orientation
+/-- Any continuous linear equivalence realizing {lean}`ρ g` computes its action on the orientation
 module by the induced map of pairs. -/
 theorem orientation_apply (ρ : Representation ℝ G E) (g : G)
     (e : E ≃L[ℝ] E) (he : (e : E →ₗ[ℝ] E) = ρ g) (x : orientationModule E) :
@@ -264,11 +271,12 @@ theorem dual_baseChange_orientation_apply_tmul (ρ : Representation ℝ G E) (g 
     (SignType.sign (LinearMap.det (ρ g)) : ℤ) x).symm
 
 variable (R) in
-/-- **The dual orientation line** `o_E^∨` of a real representation `ρ` of `G` on `E`, with
-coefficients in `R`: the dual `(ρ.orientation.baseChange R).dual` of the scalar extension to `R`
-of the integral orientation line `o_E = H_m(E, E ∖ 0; ℤ)`, `m = dim E`, on which `g ∈ G` acts by
-the sign of the determinant of `ρ g` (`dual_baseChange_orientation_eq_sign_det_smul`), as a
-functor `SingleObj G ⥤ ModuleCat R`. -/
+/-- *The dual orientation line* $`o_E^\vee` of a real representation {lean}`ρ` of {lean}`G` on
+{lean}`E`, with coefficients in {lean}`R`: the dual {lean}`(ρ.orientation.baseChange R).dual` of the
+scalar extension to {lean}`R` of the integral orientation line
+$`o_E = H_m(E, E \setminus 0; \mathbb{Z})`, $`m = \dim E`, on which $`g \in G` acts by the sign of
+the determinant of $`\rho g` ({name}`dual_baseChange_orientation_eq_sign_det_smul`), as a functor
+{lean}`SingleObj G ⥤ ModuleCat R`. -/
 -- The body is exposed so that the value is definitionally the dual line: the statement of
 -- `dualOrientationLine_map`, a map between values, typechecks only then.
 @[expose]
@@ -279,22 +287,23 @@ def dualOrientationLine (ρ : Representation ℝ G E) :
       ((orientation ρ).baseChange R).dual
 
 variable (R) in
-/-- The dual orientation line is the dual of the scalar extension of `o_E`. -/
+/-- The dual orientation line is the dual of the scalar extension of $`o_E`. -/
 @[simp]
 theorem dualOrientationLine_obj (ρ : Representation ℝ G E) (Y : SingleObj G) :
     (dualOrientationLine R ρ).obj Y = ModuleCat.of R (Dual R (R ⊗[ℤ] orientationModule E)) :=
   (rfl)
 
 variable (R) in
-/-- An element of `G` acts on the dual orientation line by the dual of the scalar extension of
-its action on the orientation line of `E`. -/
+/-- An element of {lean}`G` acts on the dual orientation line by the dual of the scalar extension of
+its action on the orientation line of {lean}`E`. -/
 theorem dualOrientationLine_map (ρ : Representation ℝ G E) (g : G) :
     ((dualOrientationLine R ρ).map (X := SingleObj.star _) (Y := SingleObj.star _) g).hom =
       ((orientation ρ).baseChange R).dual g :=
   (rfl)
 
 variable (R) in
-/-- An element `g` acts on the dual orientation line by the sign of the determinant of `ρ g`. -/
+/-- An element {lean}`g` acts on the dual orientation line by the sign of the determinant of
+{lean}`ρ g`. -/
 theorem dualOrientationLine_map_eq_sign_det_smul (ρ : Representation ℝ G E) (g : G) :
     (dualOrientationLine R ρ).map (X := SingleObj.star _) (Y := SingleObj.star _) g =
       (SignType.sign (LinearMap.det (ρ g)) : ℤ) • 𝟙 _ :=

@@ -7,44 +7,49 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Cube
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.Cubical.Cube
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local homology of the unit interval at its midpoint
 
-The unit interval `I = [0, 1]` is a manifold with boundary whose interior is the open interval
-`(0, 1)`, an open subset of `ℝ` (`TauCeti.unitIntervalInterior`) and so a manifold modelled on `ℝ`.
-This file shows that the identity path of `I`, a relative cycle of `(I, {0, 1})`, generates the
-local homology `H₁(I, I ∖ {1/2}; k)` at the midpoint
-(`TauCeti.span_localHomologyRestriction_cubeOneInteriorClass_eq_top`), over every commutative
-ring `k`.
+The unit interval $`I = [0, 1]` is a manifold with boundary whose interior is the open interval
+$`(0, 1)`, an open subset of $`\mathbb{R}` ({forward}`TauCeti.unitIntervalInterior`) and so a
+manifold modelled on $`\mathbb{R}`. This file shows that the identity path of $`I`, a relative cycle
+of $`(I, \{0, 1\})`, generates the local homology $`H_1(I, I \setminus \{1/2\}; k)` at the midpoint
+({forward}`TauCeti.span_localHomologyRestriction_cubeOneInteriorClass_eq_top`), over every
+commutative ring $`k`.
 
-The unit interval is read as the lifted one-dimensional cube `ULift (I^(Fin 1))`, the ambient space
-of the cube pair `TauCeti.cubeBoundaryPair 1`, whose fundamental cycle
-`TauCeti.cubeBoundaryPairCycle` is the identity cube. The interior is embedded by
-`TauCeti.cubeOneInteriorEmbedding`, whose complement is the boundary of the cube
-(`TauCeti.mem_compl_range_cubeOneInteriorEmbedding_iff`), so that the fundamental cycle is a class
-`TauCeti.cubeOneInteriorClass` relative to the complement of the interior: the form in which a
-factor `I` enters the local Künneth theorem
-`TauCeti.span_homologyMap_cubicalChainComplexMap_cubicalHomologyKunnethPair_eq_top`, for instance
-to compute the local degree of a sweep `I × L → Y`.
+The unit interval is read as the lifted one-dimensional cube
+$`\operatorname{ULift}(I^{\operatorname{Fin}(1)})`, the ambient space of the cube pair
+{lean}`TauCeti.cubeBoundaryPair 1`, whose fundamental cycle {name}`TauCeti.cubeBoundaryPairCycle` is
+the identity cube. The interior is embedded by {forward}`TauCeti.cubeOneInteriorEmbedding`, whose
+complement is the boundary of the cube
+({forward}`TauCeti.mem_compl_range_cubeOneInteriorEmbedding_iff`), so that the fundamental cycle is
+a class {forward}`TauCeti.cubeOneInteriorClass` relative to the complement of the interior: the form
+in which a factor $`I` enters the local Künneth theorem
+{name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.Prod")}`TauCeti.span_homologyMap_cubicalChainComplexMap_cubicalHomologyKunnethPair_eq_top`,
+for instance to compute the local degree of a sweep $`I \times L \to Y`.
 
-This is the case `m = 0`, at the midpoint, of the fact that the identity cube is a fundamental
-chain of the cube `Iᵐ⁺¹` relative to its boundary
-(`TauCeti.isFundamentalClassRel_homologyπ_cubeBoundaryPairCycle`), read relative to the complement
-of the interior.
+This is the case $`m = 0`, at the midpoint, of the fact that the identity cube is a fundamental
+chain of the cube $`I^{m+1}` relative to its boundary
+({name}`TauCeti.isFundamentalClassRel_homologyπ_cubeBoundaryPairCycle`), read relative to the
+complement of the interior.
 
 ## Main definitions
 
-* `TauCeti.unitIntervalInterior`: the open interval `(0, 1)`, as an open subset of `ℝ`.
-* `TauCeti.cubeOneInteriorEmbedding`: its inclusion into the lifted one-dimensional cube.
-* `TauCeti.cubeOneInteriorClass`: the class of the identity path relative to the ends.
+* {forward}`TauCeti.unitIntervalInterior`: the open interval $`(0, 1)`, as an open subset of
+  $`\mathbb{R}`.
+* {forward}`TauCeti.cubeOneInteriorEmbedding`: its inclusion into the lifted one-dimensional cube.
+* {forward}`TauCeti.cubeOneInteriorClass`: the class of the identity path relative to the ends.
 
 ## Main results
 
-* `TauCeti.isOpenEmbedding_cubeOneInteriorEmbedding`: the interior is an open embedding.
-* `TauCeti.isCubicalRepresentative_ofCube_upCube_cubeOneInteriorClass`: the identity path
+* {forward}`TauCeti.isOpenEmbedding_cubeOneInteriorEmbedding`: the interior is an open embedding.
+* {forward}`TauCeti.isCubicalRepresentative_ofCube_upCube_cubeOneInteriorClass`: the identity path
   represents the class of the interval relative to its ends.
-* `TauCeti.span_localHomologyRestriction_cubeOneInteriorClass_eq_top`: the identity path
+* {forward}`TauCeti.span_localHomologyRestriction_cubeOneInteriorClass_eq_top`: the identity path
   generates the local homology at the midpoint.
 -/
 
@@ -57,15 +62,16 @@ open scoped unitInterval
 
 namespace TauCeti
 
-/-- The open interval `(0, 1)`, the interior of the unit interval, as an open subset of `ℝ`. -/
+/-- The open interval $`(0, 1)`, the interior of the unit interval, as an open subset of
+$`\mathbb{R}`. -/
 abbrev unitIntervalInterior : TopologicalSpace.Opens ℝ :=
   ⟨Ioo 0 1, isOpen_Ioo⟩
 
-/-- The midpoint `1/2` of the unit interval, as a point of its interior. -/
+/-- The midpoint $`1/2` of the unit interval, as a point of its interior. -/
 abbrev unitIntervalInteriorHalf : unitIntervalInterior :=
   ⟨1 / 2, by norm_num, by norm_num⟩
 
-/-- The inclusion of the open interval `(0, 1)` into the lifted one-dimensional cube. -/
+/-- The inclusion of the open interval $`(0, 1)` into the lifted one-dimensional cube. -/
 def cubeOneInteriorEmbedding (t : unitIntervalInterior) : ULift.{0} (I^(Fin 1)) :=
   ⟨fun _ ↦ inclusion (Ioo_subset_Icc_self (a := (0 : ℝ)) (b := 1)) t⟩
 
@@ -99,7 +105,7 @@ theorem mem_compl_range_cubeOneInteriorEmbedding_iff (y : ULift.{0} (I^(Fin 1)))
         Icc.coe_one] at this
       linarith [ht.1, ht.2]
 
-/-- The inclusion of the open interval `(0, 1)` into the lifted one-cube is an open embedding. -/
+/-- The inclusion of the open interval $`(0, 1)` into the lifted one-cube is an open embedding. -/
 theorem isOpenEmbedding_cubeOneInteriorEmbedding : IsOpenEmbedding cubeOneInteriorEmbedding :=
   ((Homeomorph.ulift.{0}).symm.isOpenEmbedding.comp
     (Homeomorph.funUnique (Fin 1) I).symm.isOpenEmbedding).comp
@@ -108,7 +114,7 @@ theorem isOpenEmbedding_cubeOneInteriorEmbedding : IsOpenEmbedding cubeOneInteri
 
 variable (k : Type) [CommRing k]
 
-/-- **The class of the unit interval relative to its ends**: the identity path, the fundamental
+/-- *The class of the unit interval relative to its ends*: the identity path, the fundamental
 cycle of the cube pair, as a class of the lifted one-cube relative to the complement of its
 interior. -/
 def cubeOneInteriorClass :
@@ -131,8 +137,8 @@ theorem cubeOneInteriorClass_def :
             (cubeBoundaryPairCycle k 0)) :=
   (rfl)
 
-/-- **The identity path represents the class of the unit interval relative to its ends**: the
-identity cube of the lifted one-cube is a relative cycle with class `TauCeti.cubeOneInteriorClass`.
+/-- *The identity path represents the class of the unit interval relative to its ends*: the identity
+cube of the lifted one-cube is a relative cycle with class {name}`TauCeti.cubeOneInteriorClass`.
 -/
 theorem isCubicalRepresentative_ofCube_upCube_cubeOneInteriorClass :
     (TopPair.ofSubset (X := TopCat.of (ULift.{0} (I^(Fin 1)))) (range cubeOneInteriorEmbedding)ᶜ
@@ -148,9 +154,9 @@ theorem isCubicalRepresentative_ofCube_upCube_cubeOneInteriorClass :
   simp only [ofSubsetMap_fst]
   exact (LinearMap.congr_fun (NormalizedCubicalChain.map_id k _) _).symm
 
-/-- **The identity path generates the local homology of the unit interval at its midpoint.** For
-every commutative ring `k`, the class of the identity path relative to the ends restricts to a
-generator of `H₁(I, I ∖ {1/2}; k)`. -/
+/-- *The identity path generates the local homology of the unit interval at its midpoint.* For
+every commutative ring {lean}`k`, the class of the identity path relative to the ends restricts to a
+generator of $`H_1(I, I \setminus \{1/2\}; k)`. -/
 theorem span_localHomologyRestriction_cubeOneInteriorClass_eq_top :
     (k ∙ localHomologyRestriction (ModuleCat.of k k)
       (singleton_subset_iff.2 (mem_range_self unitIntervalInteriorHalf)) 1

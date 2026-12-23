@@ -7,22 +7,25 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.MappingTorus.Seamed.TorusClass
 public import TauCeti.Dynamics.Flow.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torus classes of multiply covered closed seamed loops
 
-Let `u : ℝ × ℝ → F` be continuous with the seam relation `u (s, t + 1) = φ (u (s, t))`, periodic in
-`s` with a period `T > 0`, and depending on `s`. Then `u` is a periodic trajectory of the
-translation flow along `(1, 0)` (`ContinuousMap.translationTrajectory`), so it has a minimal period
-`T₀` in `s` and a multiplicity `m = T / T₀` (`Flow.ClosedOrbit.multiplicity`). The loop of seamed
-paths traced over the period `T` runs `m` times around the simple loop traced over `T₀`, so its
-torus class is `m` times the class of the simple loop. Only continuity and the seam relation are
-used.
+Let $`u : \mathbb{R} \times \mathbb{R} \to F` be continuous with the seam relation
+$`u (s, t + 1) = \varphi (u (s, t))`, periodic in $`s` with a period $`T > 0`, and depending on
+$`s`. Then $`u` is a periodic trajectory of the translation flow along $`(1, 0)`
+({name}`ContinuousMap.translationTrajectory`), so it has a minimal period $`T_0` in $`s` and a
+multiplicity $`m = T / T_0` ({name}`Flow.ClosedOrbit.multiplicity`). The loop of seamed paths traced
+over the period $`T` runs $`m` times around the simple loop traced over $`T_0`, so its torus class
+is $`m` times the class of the simple loop. Only continuity and the seam relation are used.
 
 ## Main results
 
-* `TauCeti.SeamedPath.torusClassHom_eq_multiplicity_smul`: the torus class of a closed seamed loop
-  is its multiplicity times the class of the underlying simple loop.
+* {forward}`TauCeti.SeamedPath.torusClassHom_eq_multiplicity_smul`: the torus class of a closed
+  seamed loop is its multiplicity times the class of the underlying simple loop.
 -/
 
 public section
@@ -35,11 +38,12 @@ namespace TauCeti.SeamedPath
 
 variable {F : Type} [TopologicalSpace F] (φ : F ≃ₜ F)
 
-/-- **The torus class of a multiply covered closed seamed loop.** Let `u : ℝ × ℝ → F` be continuous
-with the seam relation `u (s, t + 1) = φ (u (s, t))`, periodic in `s` with period `T > 0`, and
-depending on `s`, with minimal period `T₀` in `s` and multiplicity `m = T / T₀`. Let `p` be the loop
-of seamed paths `u (T s, ·)` and `p₀` the loop `u (T₀ s, ·)` of the underlying simple loop, both at
-`γ`. Then the torus class of `p` is `m` times that of `p₀`. -/
+/-- *The torus class of a multiply covered closed seamed loop.* Let
+$`u : \mathbb{R} \times \mathbb{R} \to F` be continuous with the seam relation
+$`u (s, t + 1) = \varphi (u (s, t))`, periodic in $`s` with period $`T > 0`, and depending on $`s`,
+with minimal period $`T_0` in $`s` and multiplicity $`m = T / T_0`. Let {lean}`p` be the loop of
+seamed paths $`u(T s, \cdot)` and {lean}`p₀` the loop $`u(T_0 s, \cdot)` of the underlying simple
+loop, both at {lean}`γ`. Then the torus class of {lean}`p` is $`m` times that of {lean}`p₀`. -/
 theorem torusClassHom_eq_multiplicity_smul [T1Space F] {γ : SeamedPath φ} {u : C(ℝ × ℝ, F)}
     (hseam : ∀ s t, u (s, t + 1) = φ (u (s, t))) {T : ℝ} (hT : 0 < T)
     (hper : ∀ s t, u (s + T, t) = u (s, t)) (hne : ∃ s t, u (s, t) ≠ u (0, t))

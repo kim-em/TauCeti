@@ -8,48 +8,56 @@ module
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Prod.Linear
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Symmetric
 public import TauCeti.Algebra.Category.ModuleCat.Monoidal.Unit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tensor identification of orientation lines of vector spaces
 
-For a real normed space `E` of dimension `m + 1`, the integral orientation line of `E` is the
-local homology group `o_E = Hₘ₊₁(E, E ∖ {0}; ℤ)`, free of rank one over `ℤ`. This file constructs
-the ordered identification of orientation lines
+For a real normed space $`E` of dimension $`m + 1`, the integral orientation line of $`E` is the
+local homology group $`o_E = H_{m+1}(E, E \setminus \{0\}; \mathbb{Z})`, free of rank one over
+$`\mathbb{Z}`. This file constructs the ordered identification of orientation lines
 
-`o_E ⊗ o_F ≅ o_{E × F}`
+$`o_E \otimes o_F \cong o_{E \times F}`
 
-as an isomorphism in the monoidal category of `ℤ`-modules (`TauCeti.LocalOrientation.tensorIso`).
-It sends `z ⊗ z'` to the ordered product `z × z'` (`TauCeti.LocalOrientation.prod`) for all local
-orientations `z` of `E` and `z'` of `F` at the origin
-(`TauCeti.LocalOrientation.tensorIso_hom_tmul`); this determines it, because a local orientation
-identifies `ℤ` with its orientation line (`TauCeti.IsLocalOrientation.linearEquiv`).
+as an isomorphism in the monoidal category of $`\mathbb{Z}`-modules
+({forward}`TauCeti.LocalOrientation.tensorIso`). It sends $`z \otimes z'` to the ordered product
+$`z \times z'` ({name}`TauCeti.LocalOrientation.prod`) for all local orientations $`z` of $`E` and
+$`z'` of $`F` at the origin ({forward}`TauCeti.LocalOrientation.tensorIso_hom_tmul`); this
+determines it, because a local orientation identifies $`\mathbb{Z}` with its orientation line
+({name}`TauCeti.IsLocalOrientation.linearEquiv`).
 
 The laws of the generator-level product become laws of the isomorphism.
 
-* It is natural in continuous linear equivalences `f : E ≃L[ℝ] E'` and `g : F ≃L[ℝ] F'`: it
-  intertwines the tensor product of the maps they induce on orientation lines with the map induced
-  by `f × g` (`TauCeti.LocalOrientation.tensorIso_hom_naturality`).
-* Exchanging the factors acts by the Koszul sign: the map induced by `E × F ≃ F × E` corresponds to
-  `(-1) ^ ((m + 1) * (n + 1))` times the braiding `o_E ⊗ o_F ≅ o_F ⊗ o_E`
-  (`TauCeti.LocalOrientation.tensorIso_hom_comp_prodComm`).
-* It is associative: the map induced by `(E × F) × G ≃ E × (F × G)` corresponds to the associator
-  `(o_E ⊗ o_F) ⊗ o_G ≅ o_E ⊗ (o_F ⊗ o_G)` (`TauCeti.LocalOrientation.tensorIso_hom_comp_prodAssoc`).
+* It is natural in continuous linear equivalences $`f` from $`E` to $`E'` and $`g` from $`F` to
+  $`F'`: it intertwines the tensor product of the maps they induce on orientation lines with the
+  map induced by $`f \times g` ({forward}`TauCeti.LocalOrientation.tensorIso_hom_naturality`).
+* Exchanging the factors acts by the Koszul sign: the map induced by $`E \times F \simeq F \times E`
+  corresponds to $`(-1)^{(m + 1) \cdot (n + 1)}` times the braiding
+  $`o_E \otimes o_F \cong o_F \otimes o_E`
+  ({forward}`TauCeti.LocalOrientation.tensorIso_hom_comp_prodComm`).
+* It is associative: the map induced by $`(E \times F) \times G \simeq E \times (F \times G)`
+  corresponds to the associator $`(o_E \otimes o_F) \otimes o_G \cong o_E \otimes (o_F \otimes o_G)`
+  ({forward}`TauCeti.LocalOrientation.tensorIso_hom_comp_prodAssoc`).
 
-As in `TauCeti.LocalOrientation.prod`, the factors have positive dimension and the degree of the
-product is written `d + 1` together with a proof of `(m + 1) + (n + 1) = d + 1`. The spaces live
-in `Type`, so that the orientation lines are objects of `ModuleCat.{0} ℤ`, where Mathlib's
-monoidal structure on modules over `ℤ` lives.
+As in {name}`TauCeti.LocalOrientation.prod`, the factors have positive dimension and the degree of
+the product is written $`d + 1` together with a proof of $`(m + 1) + (n + 1) = d + 1`. The spaces
+live in {lean}`Type`, so that the orientation lines are objects of {lean}`ModuleCat.{0} ℤ`, where
+Mathlib's monoidal structure on modules over $`\mathbb{Z}` lives.
 
 ## Main definitions
 
-* `TauCeti.LocalOrientation.tensorIso`: the isomorphism `o_E ⊗ o_F ≅ o_{E × F}`.
+* {forward}`TauCeti.LocalOrientation.tensorIso`: the isomorphism
+  $`o_E \otimes o_F \cong o_{E \times F}`.
 
 ## Main results
 
-* `TauCeti.LocalOrientation.tensorIso_hom_tmul`: it sends `z ⊗ z'` to `z × z'`.
-* `TauCeti.LocalOrientation.tensorIso_hom_naturality`: naturality.
-* `TauCeti.LocalOrientation.tensorIso_hom_comp_prodComm`: the exchange sign.
-* `TauCeti.LocalOrientation.tensorIso_hom_comp_prodAssoc`: associativity.
+* {forward}`TauCeti.LocalOrientation.tensorIso_hom_tmul`: it sends $`z \otimes z'` to
+  $`z \times z'`.
+* {forward}`TauCeti.LocalOrientation.tensorIso_hom_naturality`: naturality.
+* {forward}`TauCeti.LocalOrientation.tensorIso_hom_comp_prodComm`: the exchange sign.
+* {forward}`TauCeti.LocalOrientation.tensorIso_hom_comp_prodAssoc`: associativity.
 
 ## References
 
@@ -70,8 +78,8 @@ variable {E F G E' F' : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup E'] [NormedSpace ℝ E'] [NormedAddCommGroup F'] [NormedSpace ℝ F']
   {m n p d : ℕ}
 
-/-- The identification of the orientation line `o_E` with the unit `ℤ` of the tensor product,
-sending a local orientation `z` of `E` at the origin to `1`. -/
+/-- The identification of the orientation line $`o_E` with the unit $`\mathbb{Z}` of the tensor
+product, sending a local orientation {lean}`z` of {lean}`E` at the origin to $`1`. -/
 private def unitIso (hE : finrank ℝ E = m + 1) (z : LocalOrientation E 0 (m + 1)) :
     localHomology (A := ModuleCat.{0} ℤ) (ModuleCat.of ℤ (ULift.{0} ℤ)) ({0} : Set E) (m + 1) ≅
       𝟙_ (ModuleCat.{0} ℤ) :=
@@ -82,7 +90,8 @@ private theorem unitIso_inv_one (hE : finrank ℝ E = m + 1) (z : LocalOrientati
     (unitIso hE z).inv.hom (1 : ℤ) = z.val :=
   IsLocalOrientation.linearEquiv_apply_one _ _
 
-/-- The identification of `o_E ⊗ o_F` with the unit `ℤ`, sending `z ⊗ z'` to `1`. -/
+/-- The identification of $`o_E \otimes o_F` with the unit $`\mathbb{Z}`, sending $`z \otimes z'` to
+$`1`. -/
 private def tensorUnitIso (hE : finrank ℝ E = m + 1) (hF : finrank ℝ F = n + 1)
     (z : LocalOrientation E 0 (m + 1)) (z' : LocalOrientation F 0 (n + 1)) :
     (localHomology (A := ModuleCat.{0} ℤ) (ModuleCat.of ℤ (ULift.{0} ℤ)) ({0} : Set E) (m + 1)) ⊗
@@ -102,10 +111,10 @@ private theorem tensorUnitIso_hom_tmul (hE : finrank ℝ E = m + 1) (hF : finran
     (tensorUnitIso hE hF z z').hom.hom (z.val ⊗ₜ[ℤ] z'.val) = 1 := by
   rw [← tensorUnitIso_inv_one hE hF, Iso.inv_hom_id_apply]
 
-/-- **The tensor identification of orientation lines.** For real normed spaces `E` and `F` of
-dimensions `m + 1` and `n + 1`, the isomorphism `o_E ⊗ o_F ≅ o_{E × F}` of integral orientation
-lines sending `z ⊗ z'` to the ordered product `z × z'` of local orientations
-(`TauCeti.LocalOrientation.tensorIso_hom_tmul`). -/
+/-- *The tensor identification of orientation lines.* For real normed spaces {lean}`E` and {lean}`F`
+of dimensions $`m + 1` and $`n + 1`, the isomorphism $`o_E \otimes o_F \cong o_{E \times F}` of
+integral orientation lines sending $`z \otimes z'` to the ordered product $`z \times z'` of local
+orientations ({forward}`TauCeti.LocalOrientation.tensorIso_hom_tmul`). -/
 def tensorIso (hE : finrank ℝ E = m + 1) (hF : finrank ℝ F = n + 1)
     (hd : m + 1 + (n + 1) = d + 1) :
     (localHomology (A := ModuleCat.{0} ℤ) (ModuleCat.of ℤ (ULift.{0} ℤ)) ({0} : Set E) (m + 1)) ⊗
@@ -118,7 +127,7 @@ def tensorIso (hE : finrank ℝ E = m + 1) (hF : finrank ℝ F = n + 1)
   let z' := Classical.arbitrary (LocalOrientation F 0 (n + 1))
   tensorUnitIso hE hF z z' ≪≫ (unitIso (finrank_prod_eq_succ hE hF hd) (prod hE hF hd z z')).symm
 
-/-- The tensor identification sends `z ⊗ z'` to the ordered product `z × z'`. -/
+/-- The tensor identification sends $`z \otimes z'` to the ordered product $`z \times z'`. -/
 @[simp]
 theorem tensorIso_hom_tmul (hE : finrank ℝ E = m + 1) (hF : finrank ℝ F = n + 1)
     (hd : m + 1 + (n + 1) = d + 1) (z : LocalOrientation E 0 (m + 1))
@@ -139,7 +148,7 @@ theorem tensorIso_hom_tmul (hE : finrank ℝ E = m + 1) (hF : finrank ℝ F = n 
       with rfl | rfl <;>
     simp [key, TensorProduct.neg_tmul, TensorProduct.tmul_neg]
 
-/-- The inverse of the tensor identification sends `z × z'` to `z ⊗ z'`. -/
+/-- The inverse of the tensor identification sends $`z \times z'` to $`z \otimes z'`. -/
 @[simp]
 theorem tensorIso_inv_prod (hE : finrank ℝ E = m + 1) (hF : finrank ℝ F = n + 1)
     (hd : m + 1 + (n + 1) = d + 1) (z : LocalOrientation E 0 (m + 1))
@@ -147,10 +156,10 @@ theorem tensorIso_inv_prod (hE : finrank ℝ E = m + 1) (hF : finrank ℝ F = n 
     (tensorIso hE hF hd).inv.hom (prod hE hF hd z z').val = z.val ⊗ₜ[ℤ] z'.val := by
   rw [← tensorIso_hom_tmul hE hF hd z z', Iso.hom_inv_id_apply]
 
-/-- **Naturality of the tensor identification.** For continuous linear equivalences
-`f : E ≃L[ℝ] E'` and `g : F ≃L[ℝ] F'`, identifying `o_E' ⊗ o_F'` with `o_{E' × F'}` after
-transporting along `f` and `g` agrees with transporting along `f × g` after identifying
-`o_E ⊗ o_F` with `o_{E × F}`. -/
+/-- *Naturality of the tensor identification.* For continuous linear equivalences
+{lean}`f : E ≃L[ℝ] E'` and {lean}`g : F ≃L[ℝ] F'`, identifying $`o_E' \otimes o_F'` with
+$`o_{E' \times F'}` after transporting along {lean}`f` and {lean}`g` agrees with transporting along
+$`f \times g` after identifying $`o_E \otimes o_F` with $`o_{E \times F}`. -/
 @[reassoc]
 theorem tensorIso_hom_naturality (hE : finrank ℝ E = m + 1) (hF : finrank ℝ F = n + 1)
     (hE' : finrank ℝ E' = m + 1) (hF' : finrank ℝ F' = n + 1) (hd : m + 1 + (n + 1) = d + 1)
@@ -168,9 +177,10 @@ theorem tensorIso_hom_naturality (hE : finrank ℝ E = m + 1) (hF : finrank ℝ 
     ModuleCat.MonoidalCategory.tensorHom_tmul, tensorIso_hom_tmul]
   rw [← coe_map, ← coe_map, tensorIso_hom_tmul, prod_map_complZeroPairIso, coe_map]
 
-/-- **The exchange sign of the tensor identification.** Transport along the exchange
-`E × F ≃ F × E` corresponds to `(-1) ^ ((m + 1) * (n + 1))` times the exchange of tensor factors
-`o_E ⊗ o_F ≅ o_F ⊗ o_E`, where `m + 1` and `n + 1` are the dimensions of `E` and `F`. -/
+/-- *The exchange sign of the tensor identification.* Transport along the exchange
+$`E \times F \simeq F \times E` corresponds to $`(-1)^{(m + 1) \cdot (n + 1)}` times the exchange of
+tensor factors $`o_E \otimes o_F \cong o_F \otimes o_E`, where $`m + 1` and $`n + 1` are the
+dimensions of {lean}`E` and {lean}`F`. -/
 @[reassoc]
 theorem tensorIso_hom_comp_prodComm (hE : finrank ℝ E = m + 1) (hF : finrank ℝ F = n + 1)
     (hd : m + 1 + (n + 1) = d + 1) (hd' : n + 1 + (m + 1) = d + 1) :
@@ -189,8 +199,9 @@ theorem tensorIso_hom_comp_prodComm (hE : finrank ℝ E = m + 1) (hF : finrank �
   -- agrees with the one in `tensorIso_hom_tmul` only after unfolding, so `rw` cannot match it.
   exact congrArg _ (tensorIso_hom_tmul hF hE hd' z' z).symm
 
-/-- **Associativity of the tensor identification.** Transport along `(E × F) × G ≃ E × (F × G)`
-corresponds to the associator `(o_E ⊗ o_F) ⊗ o_G ≅ o_E ⊗ (o_F ⊗ o_G)` of tensor products. -/
+/-- *Associativity of the tensor identification.* Transport along
+$`(E \times F) \times G \simeq E \times (F \times G)` corresponds to the associator
+$`(o_E \otimes o_F) \otimes o_G \cong o_E \otimes (o_F \otimes o_G)` of tensor products. -/
 @[reassoc]
 theorem tensorIso_hom_comp_prodAssoc {e f : ℕ} (hE : finrank ℝ E = m + 1)
     (hF : finrank ℝ F = n + 1) (hG : finrank ℝ G = p + 1) (he : m + 1 + (n + 1) = e + 1)

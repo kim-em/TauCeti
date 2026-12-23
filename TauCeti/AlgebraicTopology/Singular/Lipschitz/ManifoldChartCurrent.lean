@@ -14,6 +14,8 @@ import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
 import Mathlib.Analysis.Calculus.Rademacher
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 
+set_option doc.verso true
+
 /-!
 # Currents of Lipschitz simplices in manifold charts
 

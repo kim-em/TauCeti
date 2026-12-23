@@ -53,8 +53,8 @@ excision.
 
 A continuous map $`g : X \longrightarrow Y` carrying $`A` into $`A'` and $`B` into $`B'` is a map of
 excision data: it induces a map of pairs
-{forward}`TopPair.interPairMap` $`(A, A \cap B) \longrightarrow (A', A' \cap B')`, built from $`g` and
-the two inclusion hypotheses $`hA` and $`hB`, functorial in $`g`, which together with
+{forward}`TopPair.interPairMap` $`(A, A \cap B) \longrightarrow (A', A' \cap B')`, built from
+$`g` and its two mapping hypotheses $`hA` and $`hB`, functorial in $`g`, which together with
 {name}`TopPair.ofSubsetMap` applied to $`g` and $`hB`, a map of pairs
 $`(X, B) \longrightarrow (Y, B')` forms a commutative square with the excision maps
 ({forward}`TopPair.interPairMap_comp_excisionMap`), so the excision isomorphisms are natural in the

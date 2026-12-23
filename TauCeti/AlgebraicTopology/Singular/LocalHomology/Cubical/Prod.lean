@@ -8,50 +8,58 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Kunneth.Pair
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Prod
 import TauCeti.Algebra.Category.ModuleCat.SpanSingleton
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fundamental chains of a product
 
-Let `X₁` and `X₂` be spaces containing open subsets `j₁(N₁)` and `j₂(N₂)`, their interiors, with
-boundaries `∂Xᵢ = Xᵢ ∖ jᵢ(Nᵢ)`. The product `X₁ × X₂` has interior the image of `N₁ × N₂` under
-`Prod.map j₁ j₂`, whose complement is `∂X₁ × X₂ ∪ X₁ × ∂X₂`. This is the second space of the
-product of the pairs `(X₁, ∂X₁)` and `(X₂, ∂X₂)` of the cubical Künneth theorem
-(`TauCeti.cubicalHomologyKunnethPair`), so the identity of `X₁ × X₂` is a map of pairs from that
-product pair to `(X₁ × X₂, X₁ × X₂ ∖ j₁(N₁) × j₂(N₂))` (`TopPair.prodPairMap`).
+Let $`X_1` and $`X_2` be spaces containing open subsets $`j_1(N_1)` and $`j_2(N_2)`, their
+interiors, with boundaries $`\partial X_i = X_i \setminus j_i(N_i)`. The product $`X_1 \times X_2`
+has interior the image of $`N_1 \times N_2` under {forward_lean}`Prod.map j₁ j₂`, whose complement
+is $`\partial X_1 \times X_2 \cup X_1 \times \partial X_2`. This is the second space of the product
+of the pairs $`(X_1, \partial X_1)` and $`(X_2, \partial X_2)` of the cubical Künneth theorem
+({name}`TauCeti.cubicalHomologyKunnethPair`), so the identity of $`X_1 \times X_2` is a map of pairs
+from that product pair to $`(X_1 \times X_2, X_1 \times X_2 \setminus j_1(N_1) \times j_2(N_2))`
+({forward}`TopPair.prodPairMap`).
 
-If classes `μ₁ ∈ Hₚ(X₁, ∂X₁; k)` and `μ₂ ∈ H_q(X₂, ∂X₂; k)` of relative cubical homology generate
-the local homology at every interior point, as fundamental classes relative to the boundary do,
-and `N₁` is a manifold of dimension `p`, then so does their cross product, read in
-`Hₚ₊_q(X₁ × X₂, X₁ × X₂ ∖ j₁(N₁) × j₂(N₂); k)`
-(`TauCeti.span_localHomologyRestriction_prodPairMap_eq_top`). A chain representing it is the cross
-product of chains representing `μ₁` and `μ₂`
-(`TauCeti.isCubicalRepresentative_prodPairMap_crossProduct`). So the cross product `a × b` of
-fundamental chains relative to the boundary is a fundamental chain of the product relative to its
-boundary, on the nose, and its boundary is given by the Leibniz rule
-`∂(a × b) = ∂a × b + (-1) ^ p • a × ∂b` (`TauCeti.NormalizedCubicalChain.boundary_crossProduct`).
-That `∂a` and `∂b` are in turn fundamental chains of the faces `∂X₁` and `∂X₂` is the intended
-reading for manifolds with corners, but it is not proved here. This is how the fundamental
-chains of products of compactified trajectory spaces are written as cross products. For instance,
-the identity square of `[0, 1] × [0, 1]` is the cross product of two copies of the interval, so it
-is a fundamental chain of the square relative to its boundary, and its boundary is the signed sum
-of its four edges.
+If classes $`\mu_1 \in H_p(X_1, \partial X_1; k)` and $`\mu_2 \in H_q(X_2, \partial X_2; k)` of
+relative cubical homology generate the local homology at every interior point, as fundamental
+classes relative to the boundary do, and $`N_1` is a manifold of dimension $`p`, then so does their
+cross product, read in
+$`H_{p+q}(X_1 \times X_2, X_1 \times X_2 \setminus j_1(N_1) \times j_2(N_2); k)`
+({forward}`TauCeti.span_localHomologyRestriction_prodPairMap_eq_top`). A chain representing it is
+the cross product of chains representing $`\mu_1` and $`\mu_2`
+({forward}`TauCeti.isCubicalRepresentative_prodPairMap_crossProduct`). So the cross product
+$`a \times b` of fundamental chains relative to the boundary is a fundamental chain of the product
+relative to its boundary, on the nose, and its boundary is given by the Leibniz rule
+$`\partial(a \times b) = \partial a \times b + (-1)^p \cdot a \times \partial b`
+({name}`TauCeti.NormalizedCubicalChain.boundary_crossProduct`). That $`\partial a` and $`\partial b`
+are in turn fundamental chains of the faces $`\partial X_1` and $`\partial X_2` is the intended
+reading for manifolds with corners, but it is not proved here. This is how the fundamental chains of
+products of compactified trajectory spaces are written as cross products. For instance, the identity
+square of $`[0, 1] \times [0, 1]` is the cross product of two copies of the interval, so it is a
+fundamental chain of the square relative to its boundary, and its boundary is the signed sum of its
+four edges.
 
 ## Main definitions
 
-* `TopPair.prodPairMap`: the identity of `X₁ × X₂`, as a map of pairs from the product of the
-  pairs `(Xᵢ, Xᵢ ∖ jᵢ(Nᵢ))` to `(X₁ × X₂, X₁ × X₂ ∖ j₁(N₁) × j₂(N₂))`.
+* {forward}`TopPair.prodPairMap`: the identity of $`X_1 \times X_2`, as a map of pairs from the
+  product of the pairs $`(X_i, X_i \setminus j_i(N_i))` to
+  $`(X_1 \times X_2, X_1 \times X_2 \setminus j_1(N_1) \times j_2(N_2))`.
 
 ## Main results
 
-* `TauCeti.span_localHomologyRestriction_prodPairMap_eq_top`: the cross product of classes
+* {forward}`TauCeti.span_localHomologyRestriction_prodPairMap_eq_top`: the cross product of classes
   generating the local homology at the interior points of the factors generates the local homology
   at the interior points of the product.
-* `TauCeti.isCubicalRepresentative_prodPairMap_crossProduct`: it is represented by the cross
-  product of representing chains of the factors.
+* {forward}`TauCeti.isCubicalRepresentative_prodPairMap_crossProduct`: it is represented by the
+  cross product of representing chains of the factors.
 
 ## References
 
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. (2) 166 (2007), 657–722, Lemma 2.2 (fundamental chains of products of trajectory spaces).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Proposition 5.2.6.
@@ -70,8 +78,9 @@ variable {X₁ X₂ : TopCat.{u}} {N₁ N₂ : Type u} {j₁ : N₁ → X₁} {j
 
 namespace TopPair
 
-/-- The boundary `∂X₁ × X₂ ∪ X₁ × ∂X₂` of the product of the pairs `(Xᵢ, Xᵢ ∖ jᵢ(Nᵢ))` lies in the
-complement of the interior `j₁(N₁) × j₂(N₂)` of the product. -/
+/-- The boundary $`\partial X_1 \times X_2 \cup X_1 \times \partial X_2` of the product of the pairs
+$`(X_i, X_i \setminus j_i(N_i))` lies in the complement of the interior $`j_1(N_1) \times j_2(N_2)`
+of the product. -/
 theorem mapsTo_prodSubspace_compl_range_prodMap :
     MapsTo (TopCat.ofHom (X := ↑((ofSubset (range j₁)ᶜ).fst ⊗ (ofSubset (range j₂)ᶜ).fst))
         (Y := TopCat.of (X₁ × X₂)) (ContinuousMap.id (X₁ × X₂)))
@@ -84,15 +93,17 @@ theorem mapsTo_prodSubspace_compl_range_prodMap :
 
 variable (j₁ j₂)
 
-/-- The identity of `X₁ × X₂`, as a map of pairs from the product of the pairs
-`(Xᵢ, Xᵢ ∖ jᵢ(Nᵢ))`, whose second space is `∂X₁ × X₂ ∪ X₁ × ∂X₂`, to the pair
-`(X₁ × X₂, X₁ × X₂ ∖ j₁(N₁) × j₂(N₂))`. -/
+/-- The identity of $`X_1 \times X_2`, as a map of pairs from the product of the pairs
+$`(X_i, X_i \setminus j_i(N_i))`, whose second space is
+$`\partial X_1 \times X_2 \cup X_1 \times \partial X_2`, to the pair
+$`(X_1 \times X_2, X_1 \times X_2 \setminus j_1(N_1) \times j_2(N_2))`. -/
 def prodPairMap :
     ofSubset ((ofSubset (range j₁)ᶜ).prodSubspace (ofSubset (range j₂)ᶜ)) ⟶
       ofSubset (X := TopCat.of (X₁ × X₂)) (range (Prod.map j₁ j₂))ᶜ :=
   ofSubsetMap _ mapsTo_prodSubspace_compl_range_prodMap
 
-/-- The map of ambient spaces of `TopPair.prodPairMap` is the identity of `X₁ × X₂`. -/
+/-- The map of ambient spaces of {name}`TopPair.prodPairMap` is the identity of $`X_1 \times X_2`.
+-/
 @[simp]
 theorem prodPairMap_fst :
     Hom.fst (prodPairMap j₁ j₂) =
@@ -106,12 +117,14 @@ namespace TauCeti
 
 variable {k : Type u} [CommRing k]
 
-/-- **The cross product of fundamental classes is a fundamental class of the product.** Let
-`j₁ : N₁ → X₁` and `j₂ : N₂ → X₂` be open embeddings into `T₁` spaces, with `N₁` a manifold of
-dimension `p`, and let `μ₁ ∈ Hₚ(X₁, X₁ ∖ j₁(N₁); k)` and `μ₂ ∈ H_q(X₂, X₂ ∖ j₂(N₂); k)` generate the
-local homology of `Xᵢ` at the image of every point of `Nᵢ`. Then the image of their cross product
-in `Hₚ₊_q(X₁ × X₂, X₁ × X₂ ∖ j₁(N₁) × j₂(N₂); k)` generates the local homology of `X₁ × X₂` at the
-image of every point of `N₁ × N₂`. -/
+/-- *The cross product of fundamental classes is a fundamental class of the product.* Let
+$`j_1 : N_1 \to X_1` and $`j_2 : N_2 \to X_2` be open embeddings into $`T_1` spaces, with {lean}`N₁`
+a manifold of dimension {lean}`p`, and let $`\mu_1 \in H_p(X_1, X_1 \setminus j_1(N_1); k)` and
+$`\mu_2 \in H_q(X_2, X_2 \setminus j_2(N_2); k)` generate the local homology of $`X_i` at the image
+of every point of $`N_i`. Then the image of their cross product in
+$`H_{p+q}(X_1 \times X_2, X_1 \times X_2 \setminus j_1(N_1) \times j_2(N_2); k)` generates the local
+homology of $`X_1 \times X_2` at the image of every point of $`N_1 \times N_2`.
+-/
 theorem span_localHomologyRestriction_prodPairMap_eq_top [T1Space X₁] [T1Space X₂]
     [TopologicalSpace N₁] [TopologicalSpace N₂] (hj₁ : IsOpenEmbedding j₁)
     (hj₂ : IsOpenEmbedding j₂) {F : Type u} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -154,10 +167,11 @@ theorem span_localHomologyRestriction_prodPairMap_eq_top [T1Space X₁] [T1Space
     mapsTo_prodSubspace_compl_range_prodMap _ h (Category.comp_id _)]
   exact hgen
 
-/-- **The cross product of representing chains represents the cross product class.** If
-`a` represents `μ₁` in `Hₚ(X₁, X₁ ∖ j₁(N₁); k)` and `b` represents `μ₂` in
-`H_q(X₂, X₂ ∖ j₂(N₂); k)`, then the cross product `a × b` represents the image of the cross product
-of `μ₁` and `μ₂` in `Hₚ₊_q(X₁ × X₂, X₁ × X₂ ∖ j₁(N₁) × j₂(N₂); k)`. -/
+/-- *The cross product of representing chains represents the cross product class.* If {lean}`a`
+represents {lean}`μ₁` in $`H_p(X_1, X_1 \setminus j_1(N_1); k)` and {lean}`b` represents {lean}`μ₂`
+in $`H_q(X_2, X_2 \setminus j_2(N_2); k)`, then the cross product $`a \times b` represents the image
+of the cross product of {lean}`μ₁` and {lean}`μ₂` in
+$`H_{p+q}(X_1 \times X_2, X_1 \times X_2 \setminus j_1(N_1) \times j_2(N_2); k)`. -/
 theorem isCubicalRepresentative_prodPairMap_crossProduct {p q n : ℕ} (hpq : p + q = n)
     {a : NormalizedCubicalChain X₁ k p}
     {μ₁ : ((ofSubset (range j₁)ᶜ).cubicalChainComplex k).homology p}

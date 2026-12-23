@@ -9,93 +9,104 @@ public import TauCeti.Algebra.Homology.Embedding.HomEquiv
 public import TauCeti.AlgebraicTopology.Cohomology.Cap.Pushforward
 public import TauCeti.AlgebraicTopology.Singular.ModuleChains.Relative
 public import TauCeti.AlgebraicTopology.Singular.ModuleChains.Twist
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The equivariant cap product with a semi-invariant cocycle
 
-Let a group `G` act on a pair `(X, A)` with an equivariant embedding and on a space `Y`, and let
-`p₀ : X ⟶ Y` be equivariant. The relative singular chains of `(X, A)` and the singular chains of `Y`
-with coefficients in a commutative ring `k` are complexes of representations of `G`
-(`TopPair.singularChainsRep`, `TauCeti.singularChainsRep`). Capping with a relative cocycle `φ` of
-degree `n` and pushing forward along `p₀` is a chain map from the relative chains of `(X, A)` to the
-chains of `Y` placed `n` degrees higher (`TopPair.pushforwardCapChainMap`), but it is not
-equivariant unless `φ` is invariant. This file makes it equivariant when `φ` is semi-invariant: if
-`φ`, pulled back to `X`, satisfies `φ(g • c) = χ(g) φ(c)` for a character `χ : G →* kˣ`
-(`TopPair.IsSemiInvariantCocycle`), then `p₀_*(g • x ⌢ φ) = χ(g) g • p₀_*(x ⌢ φ)` by naturality
-of the cap product, so the cap product is a chain map of complexes of representations
+Let a group $`G` act on a pair $`(X, A)` with an equivariant embedding and on a space $`Y`, and let
+$`p_0 : X \longrightarrow Y` be equivariant. The relative singular chains of $`(X, A)` and the
+singular chains of $`Y` with coefficients in a commutative ring $`k` are complexes of
+representations of $`G` ({name}`TopPair.singularChainsRep`, {name}`TauCeti.singularChainsRep`).
+Capping with a relative cocycle $`\varphi` of degree $`n` and pushing forward along $`p_0` is a
+chain map from the relative chains of $`(X, A)` to the chains of $`Y` placed $`n` degrees higher
+({name}`TopPair.pushforwardCapChainMap`), but it is not equivariant unless $`\varphi` is invariant.
+This file makes it equivariant when $`\varphi` is semi-invariant: if $`\varphi`, pulled back to
+$`X`, satisfies $`\varphi(g \cdot c) = \chi(g) \varphi(c)` for a character $`\chi`, a monoid
+homomorphism from $`G` to $`k^\times` ({forward}`TopPair.IsSemiInvariantCocycle`), then
+$`p_{0*}(g \cdot x \frown \varphi) = \chi(g)\, g \cdot p_{0*}(x \frown \varphi)` by naturality of
+the cap product, so the cap product is a chain map of complexes of representations
 
-`C(X, A; k) ⟶ (k_χ ⊗ C(Y; k))[n]`
+$`C(X, A; k) \longrightarrow (k_\chi \otimes C(Y; k))[n]`
 
-to the chains of `Y` twisted by the one-dimensional representation `k_χ` of `χ` and placed `n`
-degrees higher (`TopPair.singularChainsRepCap`).
+to the chains of $`Y` twisted by the one-dimensional representation $`k_{\chi}` of $`\chi` and
+placed $`n` degrees higher ({forward}`TopPair.singularChainsRepCap`).
 
-Forgetting the action of `G`, it is the pushed-forward cap product
-(`TopPair.map_singularChainsRepCap_comp_singularChainsRepTwistExtendForget₂Iso_hom`), through the
-identifications of the underlying complexes with the relative singular chains of `(X, A)`
-(`TopPair.singularChainsRepForget₂Iso`) and with the shifted singular chains of `Y`
-(`TauCeti.singularChainsRepTwistExtendForget₂Iso`). Since forgetting the action detects
+Forgetting the action of $`G`, it is the pushed-forward cap product
+({forward}`TopPair.map_singularChainsRepCap_comp_singularChainsRepTwistExtendForget₂Iso_hom`),
+through the identifications of the underlying complexes with the relative singular chains of
+$`(X, A)` ({name}`TopPair.singularChainsRepForget₂Iso`) and with the shifted singular chains of $`Y`
+({name}`TauCeti.singularChainsRepTwistExtendForget₂Iso`). Since forgetting the action detects
 quasi-isomorphisms, the equivariant cap product is a quasi-isomorphism exactly when
-`TopPair.pushforwardCapChainMap` is one (`TopPair.quasiIso_singularChainsRepCap_iff`), for
-instance when the relative homology of `(X, A)` vanishes below `n` and `x ↦ p₀_*(x ⌢ [φ])` is an
-isomorphism in every degree (`TopPair.quasiIso_pushforwardCapChainMap`), as for the Thom pair of a
-vector bundle and a cocycle representing a Thom class. If `G` acts freely on `Y`, the twisted
-chains of `Y` are projective representations
-(`TauCeti.projective_tensorLeft_singularChainsRep_X`). If moreover `(X, A)` maps to a pair
-`(B, B₀)` by quotient covering maps `X ⟶ B` and `A ⟶ B₀`, such a quasi-isomorphism computes the
-homology of `(B, B₀)` with twisted coefficients
-(`TopPair.twistedHomologyIsoHomologyCoinvariantsTensorObj`).
+{name}`TopPair.pushforwardCapChainMap` is one
+({forward}`TopPair.quasiIso_singularChainsRepCap_iff`), for instance when the relative homology of
+$`(X, A)` vanishes below $`n` and $`x \mapsto p_{0*}(x \frown [\varphi])` is an isomorphism in every
+degree ({name}`TopPair.quasiIso_pushforwardCapChainMap`), as for the Thom pair of a vector bundle
+and a cocycle representing a Thom class. If $`G` acts freely on $`Y`, the twisted chains of $`Y` are
+projective representations ({name}`TauCeti.projective_tensorLeft_singularChainsRep_X`). If moreover
+$`(X, A)` maps to a pair $`(B, B_0)` by quotient covering maps $`X \longrightarrow B` and
+$`A \longrightarrow B_0`, such a quasi-isomorphism computes the homology of $`(B, B_0)` with twisted
+coefficients
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Twisted.QuotientCovering")}`TopPair.twistedHomologyIsoHomologyCoinvariantsTensorObj`).
 
-The equivariant cap product is natural in the pair and the space. Let `f : (X, A) ⟶ (X', A')` be
-an equivariant map of pairs and `h : Y ⟶ Y'` an equivariant map with `p₀' ∘ f = h ∘ p₀`, and let
-`φ'` be a relative cocycle of `(X', A')` which is semi-invariant for `χ`. Then `f^* φ'` is
-semi-invariant for `χ`, and `f_*(x) ⌢ φ' = h_*(x ⌢ f^* φ')` as chain maps of complexes of
-representations (`TopPair.singularChainsRepMap_comp_singularChainsRepCap`), where `f_*` and `h_*`
-are the equivariant chain maps `TopPair.singularChainsRepMap` and `TauCeti.singularChainsRepMap`.
-Forgetting the action, which is faithful, this is `TopPair.pushforwardCapChainMap_naturality`.
+The equivariant cap product is natural in the pair and the space. Let
+$`f : (X, A) \longrightarrow (X', A')` be an equivariant map of pairs and
+$`h : Y \longrightarrow Y'` an equivariant map with $`p_0' \circ f = h \circ p_0`, and let
+$`\varphi'` be a relative cocycle of $`(X', A')` which is semi-invariant for $`\chi`. Then
+$`f^* \varphi'` is semi-invariant for $`\chi`, and
+$`f_*(x) \frown \varphi' = h_*(x \frown f^* \varphi')` as chain maps of complexes of representations
+({forward}`TopPair.singularChainsRepMap_comp_singularChainsRepCap`), where $`f_*` and $`h_*` are the
+equivariant chain maps {name}`TopPair.singularChainsRepMap` and
+{name}`TauCeti.singularChainsRepMap`. Forgetting the action, which is faithful, this is
+{name}`TopPair.pushforwardCapChainMap_naturality`.
 
-The equivariant cap product depends on `φ` only up to semi-invariant coboundaries. If
-`φ' = φ + δη` for a relative cochain `η` of degree `n - 1` which is semi-invariant in the same sense
-(`TopPair.IsSemiInvariantCochain`), the boundary formula `∂(x ⌢ η) = ±(∂x ⌢ η - x ⌢ δη)`
-(`TauCeti.ChainComplex.capChain_d_comp`) makes capping with `η` a homotopy between the
-equivariant cap products with `φ'` and with `φ`, by equivariant maps
-(`TopPair.singularChainsRepCapHomotopy`). Any additive functor, such as coinvariants, then takes
-them to homotopic chain maps, so what is computed after descent depends only on `φ` modulo
-coboundaries `δη` of semi-invariant cochains `η`.
+The equivariant cap product depends on $`\varphi` only up to semi-invariant coboundaries. If
+$`\varphi' = \varphi + \delta\eta` for a relative cochain $`\eta` of degree $`n - 1` which is
+semi-invariant in the same sense ({forward}`TopPair.IsSemiInvariantCochain`), the boundary formula
+$`\partial(x \frown \eta) = \pm(\partial x \frown \eta - x \frown \delta\eta)`
+({name}`TauCeti.ChainComplex.capChain_d_comp`) makes capping with $`\eta` a homotopy between the
+equivariant cap products with $`\varphi'` and with $`\varphi`, by equivariant maps
+({forward}`TopPair.singularChainsRepCapHomotopy`). Any additive functor, such as coinvariants, then
+takes them to homotopic chain maps, so what is computed after descent depends only on $`\varphi`
+modulo coboundaries $`\delta\eta` of semi-invariant cochains $`\eta`.
 
-The intended use is the orientation double cover of a vector bundle `E → B` of rank `r`, with
-`G = ℤˣ` acting by the deck involution and `χ` the sign character. A Thom cocycle of the pulled-back
-bundle which the deck involution negates is semi-invariant, and the equivariant cap product with it
-is the chain map which, after descent, identifies `H_{q+r}(E, E₀; k)` with `H_q(B; o(E) ⊗ k)`, the
-homology of the base with coefficients in the orientation system. That identification is not
-proved in this file.
+The intended use is the orientation double cover of a vector bundle $`E \to B` of rank $`r`, with
+$`G = \mathbb{Z}^x` acting by the deck involution and $`\chi` the sign character. A Thom cocycle of
+the pulled-back bundle which the deck involution negates is semi-invariant, and the equivariant cap
+product with it is the chain map which, after descent, identifies $`H_{q+r}(E, E_0; k)` with
+$`H_q(B; o(E) \otimes k)`, the homology of the base with coefficients in the orientation system.
+That identification is not proved in this file.
 
 ## Main definitions
 
-* `TopPair.IsSemiInvariantCochain`: a relative cochain which, pulled back to the ambient space,
-  satisfies `ψ(g • c) = χ(g) ψ(c)`, and `TopPair.IsSemiInvariantCocycle`: a relative cocycle whose
-  underlying cochain is semi-invariant.
-* `TopPair.singularChainsRepCap`: the equivariant cap product with a semi-invariant relative
-  cocycle, followed by the push-forward along an equivariant map.
-* `TopPair.singularChainsRepCapHomotopy`: the homotopy between the equivariant cap products with
-  semi-invariant cocycles which differ by the coboundary of a semi-invariant cochain.
+* {forward}`TopPair.IsSemiInvariantCochain`: a relative cochain which, pulled back to the ambient
+  space, satisfies $`\psi(g \cdot c) = \chi(g) \psi(c)`, and
+  {forward}`TopPair.IsSemiInvariantCocycle`: a relative cocycle whose underlying cochain is
+  semi-invariant.
+* {forward}`TopPair.singularChainsRepCap`: the equivariant cap product with a semi-invariant
+  relative cocycle, followed by the push-forward along an equivariant map.
+* {forward}`TopPair.singularChainsRepCapHomotopy`: the homotopy between the equivariant cap products
+  with semi-invariant cocycles which differ by the coboundary of a semi-invariant cochain.
 
 ## Main results
 
-* `TopPair.IsSemiInvariantCocycle.cyclesMap_singularCochainComplexMap`: semi-invariant cocycles pull
-  back to semi-invariant cocycles along maps of pairs which are equivariant along a homomorphism of
-  the acting monoids.
-* `TopPair.map_singularChainsRepCap_comp_singularChainsRepTwistExtendForget₂Iso_hom`: forgetting
-  the action, the equivariant cap product is `TopPair.pushforwardCapChainMap`.
-* `TopPair.quasiIso_singularChainsRepCap_iff`: it is a quasi-isomorphism if and only if
-  `TopPair.pushforwardCapChainMap` is one.
-* `TopPair.singularChainsRepMap_comp_singularChainsRepCap`: naturality of the equivariant cap
-  product.
+* {forward}`TopPair.IsSemiInvariantCocycle.cyclesMap_singularCochainComplexMap`: semi-invariant
+  cocycles pull back to semi-invariant cocycles along maps of pairs which are equivariant along a
+  homomorphism of the acting monoids.
+* {forward}`TopPair.map_singularChainsRepCap_comp_singularChainsRepTwistExtendForget₂Iso_hom`:
+  forgetting the action, the equivariant cap product is {name}`TopPair.pushforwardCapChainMap`.
+* {forward}`TopPair.quasiIso_singularChainsRepCap_iff`: it is a quasi-isomorphism if and only if
+  {name}`TopPair.pushforwardCapChainMap` is one.
+* {forward}`TopPair.singularChainsRepMap_comp_singularChainsRepCap`: naturality of the equivariant
+  cap product.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer, 1982, Sections I.4, II.4 and III.1.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Sections 3.3 and 3.H.
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer, 1982, Sections I.4, II.4 and III.1.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Sections 3.3 and 3.H.
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §10 and §12.
 -/
 
@@ -113,9 +124,10 @@ variable (P : TopPair.{u}) {k : Type u} [CommRing k] {Y : TopCat.{u}} (p₀ : P.
   (φ : (P.singularCochainComplex (ModuleCat.of k k) k (ModuleCat.of k k)).cycles n)
 
 variable {P n} in
-/-- A relative cochain `ψ` of degree `n` of a pair `(X, A)` is **semi-invariant** for an action of
-`G` on `X` and a character `χ : G →* kˣ` if, pulled back to `X`, it satisfies `ψ(g • c) = χ(g) ψ(c)`
-for every `g : G` and every singular `n`-chain `c` of `X`. -/
+/-- A relative cochain {lean}`ψ` of degree {lean}`n` of a pair $`(X, A)` is *semi-invariant* for an
+action of {lean}`G` on {name}`X` and a character {lean}`χ : G →* kˣ` if, pulled back to {name}`X`,
+it satisfies $`\psi(g \cdot c) = \chi(g) \psi(c)` for every $`g : G` and every singular
+{lean}`n`-chain $`c` of {name}`X`. -/
 def IsSemiInvariantCochain {G : Type u} [Monoid G] [MulAction G P.fst]
     [ContinuousConstSMul G P.fst] (χ : G →* kˣ)
     (ψ : (P.singularCochainComplex (ModuleCat.of k k) k (ModuleCat.of k k)).X n) : Prop :=
@@ -125,8 +137,8 @@ def IsSemiInvariantCochain {G : Type u} [Monoid G] [MulAction G P.fst]
     (χ g : k) • ((P.singularChainComplexπ (ModuleCat.of k k)).f n ≫ ψ)
 
 variable {P n} in
-/-- Characterization of `TopPair.IsSemiInvariantCochain`: the pull-back of `ψ` to the ambient space
-satisfies `ψ(g • c) = χ(g) ψ(c)`. -/
+/-- Characterization of {name}`TopPair.IsSemiInvariantCochain`: the pull-back of {lean}`ψ` to the
+ambient space satisfies $`\psi(g \cdot c) = \chi(g) \psi(c)`. -/
 theorem isSemiInvariantCochain_iff {G : Type u} [Monoid G] [MulAction G P.fst]
     [ContinuousConstSMul G P.fst] (χ : G →* kˣ)
     (ψ : (P.singularCochainComplex (ModuleCat.of k k) k (ModuleCat.of k k)).X n) :
@@ -137,10 +149,11 @@ theorem isSemiInvariantCochain_iff {G : Type u} [Monoid G] [MulAction G P.fst]
   Iff.rfl
 
 variable {P n} in
-/-- A relative cocycle `φ` of degree `n` of a pair `(X, A)` is **semi-invariant** for an action of
-`G` on `X` and a character `χ : G →* kˣ` if, pulled back to `X`, it satisfies `φ(g • c) = χ(g) φ(c)`
-for every `g : G` and every singular `n`-chain `c` of `X`: its underlying cochain is
-semi-invariant (`TopPair.IsSemiInvariantCochain`). -/
+/-- A relative cocycle {lean}`φ` of degree {lean}`n` of a pair $`(X, A)` is *semi-invariant* for an
+action of {lean}`G` on {name}`X` and a character {lean}`χ : G →* kˣ` if, pulled back to {name}`X`,
+it satisfies $`\varphi(g \cdot c) = \chi(g) \varphi(c)` for every $`g : G` and every singular
+{lean}`n`-chain $`c` of {name}`X`: its underlying cochain is semi-invariant
+({name}`TopPair.IsSemiInvariantCochain`). -/
 def IsSemiInvariantCocycle {G : Type u} [Monoid G] [MulAction G P.fst] [ContinuousConstSMul G P.fst]
     (χ : G →* kˣ)
     (φ : (P.singularCochainComplex (ModuleCat.of k k) k (ModuleCat.of k k)).cycles n) : Prop :=
@@ -148,8 +161,8 @@ def IsSemiInvariantCocycle {G : Type u} [Monoid G] [MulAction G P.fst] [Continuo
     ((P.singularCochainComplex (ModuleCat.of k k) k (ModuleCat.of k k)).iCycles n φ)
 
 variable {P n} in
-/-- Characterization of `TopPair.IsSemiInvariantCocycle`: the pull-back of `φ` to the ambient space
-satisfies `φ(g • c) = χ(g) φ(c)`. -/
+/-- Characterization of {name}`TopPair.IsSemiInvariantCocycle`: the pull-back of {lean}`φ` to the
+ambient space satisfies $`\varphi(g \cdot c) = \chi(g) \varphi(c)`. -/
 theorem isSemiInvariantCocycle_iff {G : Type u} [Monoid G] [MulAction G P.fst]
     [ContinuousConstSMul G P.fst] (χ : G →* kˣ)
     (φ : (P.singularCochainComplex (ModuleCat.of k k) k (ModuleCat.of k k)).cycles n) :
@@ -171,10 +184,11 @@ theorem isSemiInvariantCocycle_iff_isSemiInvariantCochain {G : Type u} [Monoid G
   Iff.rfl
 
 variable {P n} in
-/-- **Semi-invariant cocycles pull back along equivariant maps.** Let `f : P ⟶ P'` be a map of
-pairs whose ambient map satisfies `f(g • x) = ρ(g) • f(x)` for a homomorphism `ρ : G →* H`. If a
-relative cocycle `φ` of `P'` is semi-invariant for a character `χ` of `H`, then its pull-back
-`f^* φ` to `P` is semi-invariant for the character `χ ∘ ρ` of `G`. -/
+/-- *Semi-invariant cocycles pull back along equivariant maps.* Let $`f : P \longrightarrow P'` be a
+map of pairs whose ambient map satisfies $`f(g \cdot x) = \rho(g) \cdot f(x)` for a homomorphism
+{lean}`ρ : G →* H`. If a relative cocycle {lean}`φ` of {lean}`P'` is semi-invariant for a character
+{lean}`χ` of {lean}`H`, then its pull-back $`f^* \varphi` to {lean}`P` is semi-invariant for the
+character $`\chi \circ \rho` of {lean}`G`. -/
 theorem IsSemiInvariantCocycle.cyclesMap_singularCochainComplexMap {P' : TopPair.{u}}
     {G H : Type u} [Monoid G] [Monoid H] [MulAction G P.fst] [ContinuousConstSMul G P.fst]
     [MulAction H P'.fst] [ContinuousConstSMul H P'.fst] (f : P ⟶ P') (ρ : G →* H)
@@ -216,17 +230,18 @@ theorem IsSemiInvariantCocycle.cyclesMap_singularCochainComplexMap {P' : TopPair
   erw [hπ', ← Category.assoc, hc, Category.assoc, hφ (ρ g), Linear.comp_smul]
   rfl
 
-/-- The relative cocycle `φ` pulled back to a cocycle of the ambient space along the quotient onto
-the relative chains. -/
+/-- The relative cocycle {lean}`φ` pulled back to a cocycle of the ambient space along the quotient
+onto the relative chains. -/
 private def pulledCocycle :
     (((TopCat.toSSet.obj P.fst).chainComplex (𝟙_ (ModuleCat.{u} k))).linearYonedaObj k
       (𝟙_ (ModuleCat.{u} k))).cycles n :=
   HomologicalComplex.cyclesMap ((ChainComplex.linearYonedaFunctor k (ModuleCat.of k k)).map
     (P.singularChainComplexπ (ModuleCat.of k k)).op) n φ
 
-/-- The pulled-back cocycle is the precomposition of `φ` with the quotient onto the relative
-chains: `ChainComplex.iCycles_cyclesMap_linearYonedaFunctor_map_apply`, stated with the coefficients
-`𝟙_ (ModuleCat k)` of the cap product, where the general lemma does not rewrite. -/
+/-- The pulled-back cocycle is the precomposition of {lean}`φ` with the quotient onto the relative
+chains: {name}`ChainComplex.iCycles_cyclesMap_linearYonedaFunctor_map_apply`, stated with the
+coefficients {lean}`𝟙_ (ModuleCat k)` of the cap product, where the general lemma does not rewrite.
+-/
 private theorem iCycles_pulledCocycle :
     (((TopCat.toSSet.obj P.fst).chainComplex (𝟙_ (ModuleCat.{u} k))).linearYonedaObj k
       (𝟙_ (ModuleCat.{u} k))).iCycles n (pulledCocycle P n φ) =
@@ -235,16 +250,17 @@ private theorem iCycles_pulledCocycle :
   ChainComplex.iCycles_cyclesMap_linearYonedaFunctor_map_apply _ n φ
 
 variable {n} in
-/-- A relative cochain `ψ` pulled back to a cochain of the ambient space along the quotient onto
-the relative chains, with the coefficients `𝟙_ (ModuleCat k)` of the cap product. -/
+/-- A relative cochain {lean}`ψ` pulled back to a cochain of the ambient space along the quotient
+onto the relative chains, with the coefficients {lean}`𝟙_ (ModuleCat k)` of the cap product. -/
 private def pulledCochain
     (ψ : (P.singularCochainComplex (ModuleCat.of k k) k (ModuleCat.of k k)).X n) :
     ((TopCat.toSSet.obj P.fst).chainComplex (𝟙_ (ModuleCat.{u} k))).X n ⟶ 𝟙_ (ModuleCat.{u} k) :=
   (P.singularChainComplexπ (ModuleCat.of k k)).f n ≫ ψ
 
 variable {n} in
-/-- Capping a singular `m`-chain of the ambient space, `m = n + q`, with a relative cochain `ψ` of
-degree `n` pulled back to the ambient space, and pushing forward along `p₀`. -/
+/-- Capping a singular {lean}`m`-chain of the ambient space, $`m = n + q`, with a relative cochain
+{lean}`ψ` of degree {lean}`n` pulled back to the ambient space, and pushing forward along
+{lean}`p₀`. -/
 private def capComponent
     (ψ : (P.singularCochainComplex (ModuleCat.of k k) k (ModuleCat.of k k)).X n)
     (q m : ℕ) (h : n + q = m) :
@@ -256,8 +272,8 @@ private def capComponent
     (pulledCochain P ψ)
 
 variable {n} in
-/-- Capping a relative chain with a relative cochain `ψ` along the relative Alexander–Whitney
-diagonal is capping a lift of it to the ambient space with `ψ` pulled back. -/
+/-- Capping a relative chain with a relative cochain {lean}`ψ` along the relative Alexander–Whitney
+diagonal is capping a lift of it to the ambient space with {lean}`ψ` pulled back. -/
 private theorem singularChainComplexπ_f_capChain
     (ψ : (P.singularCochainComplex (ModuleCat.of k k) k (ModuleCat.of k k)).X n) (q m : ℕ)
     (h : n + q = m) :
@@ -281,8 +297,8 @@ private theorem singularChainComplexπ_f_capChain
   -- unfolding, so it closes the goal by `exact`
   exact h₁.symm
 
-/-- On the image of a singular chain of the ambient space, `TopPair.pushforwardCapChainMap` in
-degree `q + n` is `(-1)^(n q)` times `capComponent`. -/
+/-- On the image of a singular chain of the ambient space, {name}`TopPair.pushforwardCapChainMap` in
+degree $`q + n` is $`(-1)^{n q}` times {name}`capComponent`. -/
 private theorem singularChainComplexπ_f_pushforwardCapChainMap_f (q : ℕ) :
     (P.singularChainComplexπ (ModuleCat.of k k)).f (q + n) ≫
         (P.pushforwardCapChainMap p₀ (ModuleCat.of k k) n
@@ -301,9 +317,10 @@ private theorem singularChainComplexπ_f_pushforwardCapChainMap_f (q : ℕ) :
   exact singularChainComplexπ_f_capChain P p₀ _ q (q + n) (n.add_comm q)
 
 variable {P p₀ n} in
-/-- **The cap product with a semi-invariant cochain is semi-invariant.** If the cochain `ψ`,
-pulled back to the ambient space, satisfies `ψ(g • c) = χ(g) ψ(c)` and `p₀` is equivariant, then
-capping with `ψ` and pushing forward along `p₀` satisfies `cap(g • c) = χ(g) g • cap(c)`. -/
+/-- *The cap product with a semi-invariant cochain is semi-invariant.* If the cochain {lean}`ψ`,
+pulled back to the ambient space, satisfies $`\psi(g \cdot c) = \chi(g) \psi(c)` and {lean}`p₀` is
+equivariant, then capping with {lean}`ψ` and pushing forward along {lean}`p₀` satisfies
+$`\operatorname{cap}(g \cdot c) = \chi(g)\, g \cdot \operatorname{cap}(c)`. -/
 private theorem capComponent_smul {G : Type u} [Group G] [MulAction G P.fst]
     [ContinuousConstSMul G P.fst] [MulAction G Y] [ContinuousConstSMul G Y]
     (hp₀ : ∀ (g : G) x, p₀ (g • x) = g • p₀ x) (χ : G →* kˣ)
@@ -357,8 +374,8 @@ private theorem capComponent_smul {G : Type u} [Group G] [MulAction G P.fst]
   exact congrArg (· ≫ _) (map_smul _ _ _)
 
 variable {n} in
-/-- The cap product `capComponent` with the sign `(-1)^(n q)` of `TopPair.pushforwardCapChainMap`
-in degree `m = n + q`. -/
+/-- The cap product {name}`capComponent` with the sign $`(-1)^{n q}` of
+{name}`TopPair.pushforwardCapChainMap` in degree $`m = n + q`. -/
 private def signedCapComponent
     (ψ : (P.singularCochainComplex (ModuleCat.of k k) k (ModuleCat.of k k)).X n) (q m : ℕ)
     (h : n + q = m) :
@@ -366,8 +383,8 @@ private def signedCapComponent
   ((-1 : ℤ) ^ (n * q)) • capComponent P p₀ ψ q m h
 
 /-- The sign-corrected cap products with a cocycle commute with the boundaries: they are the
-components of the chain map `TauCeti.ChainComplex.capChainMap` of the cocycle `φ` pulled back to
-the ambient space. -/
+components of the chain map {name}`TauCeti.ChainComplex.capChainMap` of the cocycle {lean}`φ` pulled
+back to the ambient space. -/
 private theorem signedCapComponent_comp_d (q : ℕ) :
     signedCapComponent P p₀
         ((P.singularCochainComplex (ModuleCat.of k k) k (ModuleCat.of k k)).iCycles n φ) (q + 1)
@@ -403,7 +420,7 @@ private theorem signedCapComponent_comp_d (q : ℕ) :
 
 variable {P p₀ n} in
 /-- The sign-corrected cap products with a semi-invariant cochain are semi-invariant:
-`cap(g • c) = χ(g) g • cap(c)`. -/
+$`\operatorname{cap}(g \cdot c) = \chi(g)\, g \cdot \operatorname{cap}(c)`. -/
 private theorem signedCapComponent_apply_smul {G : Type u} [Group G] [MulAction G P.fst]
     [ContinuousConstSMul G P.fst] [MulAction G Y] [ContinuousConstSMul G Y]
     (hp₀ : ∀ (g : G) x, p₀ (g • x) = g • p₀ x) (χ : G →* kˣ)
@@ -452,9 +469,11 @@ private theorem map_f_comp_signedCapComponent
   exact (Preadditive.comp_zsmul _ _ _).trans ((congrArg _ h₀).trans (zsmul_zero _))
 
 variable {P p₀} in
-/-- **Capping with a coboundary, componentwise.** If `ψ' = ψ + η ∘ ∂` for relative cochains `ψ`,
-`ψ'` of degree `r + 1` and `η` of degree `r`, then in degree `q + r + 1` the sign-corrected cap
-products satisfy `cap_ψ' - cap_ψ = (-1)^q ∂ ≫ cap_η + (-1)^(q + 1) cap_η ≫ ∂`. -/
+/-- *Capping with a coboundary, componentwise.* If $`\psi' = \psi + \eta \circ \partial` for
+relative cochains {lean}`ψ`, {lean}`ψ'` of degree $`r + 1` and {lean}`η` of degree {lean}`r`, then
+in degree $`q + r + 1` the sign-corrected cap products satisfy
+$`\operatorname{cap}_{\psi'} - \operatorname{cap}_\psi = (-1)^q \partial \gg \operatorname{cap}_\eta + (-1)^{q + 1} \operatorname{cap}_\eta \gg \partial`.
+-/
 private theorem signedCapComponent_sub_signedCapComponent {r : ℕ}
     {ψ ψ' : (P.singularCochainComplex (ModuleCat.of k k) k (ModuleCat.of k k)).X (r + 1)}
     (η : (P.singularCochainComplex (ModuleCat.of k k) k (ModuleCat.of k k)).X r)
@@ -505,9 +524,9 @@ variable {G : Type u} [Group G] [MulAction G P.fst] [ContinuousConstSMul G P.fst
   (hφ : IsSemiInvariantCocycle χ φ)
 
 include hp₀ in
-/-- The sign-corrected cap product with a semi-invariant cochain `ψ` in degree `m = n + q`, as an
-equivariant map from the singular chains of the ambient space to the singular chains of `Y` twisted
-by the character `χ`. -/
+/-- The sign-corrected cap product with a semi-invariant cochain {lean}`ψ` in degree $`m = n + q`,
+as an equivariant map from the singular chains of the ambient space to the singular chains of
+{lean}`Y` twisted by the character {lean}`χ`. -/
 private def capRep {ψ : (P.singularCochainComplex (ModuleCat.of k k) k (ModuleCat.of k k)).X n}
     (hψ : IsSemiInvariantCochain χ ψ) (q m : ℕ) (h : n + q = m) :
     (TauCeti.singularChainsRep k P.fst G).X m ⟶
@@ -527,7 +546,8 @@ private def capRep {ψ : (P.singularCochainComplex (ModuleCat.of k k) k (ModuleC
           Representation.ofLinearCharacter_apply, mul_one, ← TensorProduct.smul_tmul, smul_eq_mul,
           mul_one] }
 
-/-- The underlying map of `capRep` sends a singular chain `c` to `1 ⊗ signedCapComponent c`. -/
+/-- The underlying map of {name}`capRep` sends a singular chain {lean}`c` to
+$`1 \otimes \operatorname{signedCapComponent}(c)`. -/
 private theorem capRep_hom_apply
     {ψ : (P.singularCochainComplex (ModuleCat.of k k) k (ModuleCat.of k k)).X n}
     (hψ : IsSemiInvariantCochain χ ψ) (q m : ℕ) (h : n + q = m)
@@ -555,7 +575,8 @@ private theorem capRep_comp_d (q : ℕ) :
 
 include hp₀ hφ in
 /-- The equivariant sign-corrected cap products, as a chain map from the singular chains of the
-ambient space in the degrees at least `n` to the singular chains of `Y` twisted by `χ`. -/
+ambient space in the degrees at least {lean}`n` to the singular chains of {lean}`Y` twisted by
+{lean}`χ`. -/
 private def capRestrictionHom :
     (TauCeti.singularChainsRep k P.fst G).restriction (ComplexShape.embeddingDownNatAdd n) ⟶
       ((tensorLeft (Rep.of (Representation.ofLinearCharacter χ))).mapHomologicalComplex _).obj
@@ -571,7 +592,8 @@ private def capRestrictionHom :
 
 include hp₀ hφ in
 /-- The equivariant sign-corrected cap products, as a chain map from the singular chains of the
-ambient space to the singular chains of `Y` twisted by `χ` and shifted up by `n`. -/
+ambient space to the singular chains of {lean}`Y` twisted by {lean}`χ` and shifted up by {lean}`n`.
+-/
 private def capAmbient :
     TauCeti.singularChainsRep k P.fst G ⟶
       (((tensorLeft (Rep.of (Representation.ofLinearCharacter χ))).mapHomologicalComplex _).obj
@@ -580,8 +602,8 @@ private def capAmbient :
     (ComplexShape.Embedding.hasLift_of_isTruncLE _ _)
 
 include hp₀ hφ in
-/-- In degree `q + n`, `capAmbient` is `capRep` followed by the identification of the twisted chains
-of `Y` in degree `q` with the shifted complex in degree `q + n`. -/
+/-- In degree $`q + n`, {name}`capAmbient` is {name}`capRep` followed by the identification of the
+twisted chains of {lean}`Y` in degree {lean}`q` with the shifted complex in degree $`q + n`. -/
 private theorem capAmbient_f (q : ℕ) :
     (capAmbient P hp₀ χ hφ).f (q + n) = capRep P hp₀ χ hφ q (q + n) (n.add_comm q) ≫
       ((((tensorLeft (Rep.of (Representation.ofLinearCharacter χ))).mapHomologicalComplex _).obj
@@ -621,12 +643,14 @@ private theorem singularChainsRepι_comp_capAmbient :
     exact singularChainsRepι_f_comp_capRep P hp₀ χ hP hφ q (q + n) (n.add_comm q)
 
 include hp₀ hφ in
-/-- **The equivariant cap product with a semi-invariant cocycle.** Let `G` act on a pair `(X, A)`
-with an equivariant embedding and on a space `Y`, let `p₀ : X ⟶ Y` be equivariant, and let `φ` be a
-relative cocycle of degree `n` which, pulled back to `X`, satisfies `φ(g • c) = χ(g) φ(c)` for a
-character `χ : G →* kˣ`. Then `x ↦ (-1)^(n q) p₀_*(x ⌢ φ)` in degree `q + n` is a chain map of
-complexes of representations from the relative chains of `(X, A)` to the singular chains of `Y`
-twisted by `χ` and placed `n` degrees higher: `TopPair.pushforwardCapChainMap`, made equivariant. -/
+/-- *The equivariant cap product with a semi-invariant cocycle.* Let {lean}`G` act on a pair
+$`(X, A)` with an equivariant embedding and on a space {lean}`Y`, let $`p_0 : X \longrightarrow Y`
+be equivariant, and let {lean}`φ` be a relative cocycle of degree {lean}`n` which, pulled back to
+{name}`X`, satisfies $`\varphi(g \cdot c) = \chi(g) \varphi(c)` for a character {lean}`χ : G →* kˣ`.
+Then $`x \mapsto (-1)^{n q} p_{0*}(x \frown \varphi)` in degree $`q + n` is a chain map of complexes
+of representations from the relative chains of $`(X, A)` to the singular chains of {lean}`Y` twisted
+by {lean}`χ` and placed {lean}`n` degrees higher: {name}`TopPair.pushforwardCapChainMap`, made
+equivariant. -/
 def singularChainsRepCap :
     P.singularChainsRep k G hP ⟶
       (((tensorLeft (Rep.of (Representation.ofLinearCharacter χ))).mapHomologicalComplex _).obj
@@ -635,7 +659,8 @@ def singularChainsRepCap :
     (capAmbient P hp₀ χ hφ) (singularChainsRepι_comp_capAmbient P hp₀ χ hφ hP)).val
 
 include hp₀ hφ in
-/-- On the equivariant chains of the ambient space, `singularChainsRepCap` is `capAmbient`. -/
+/-- On the equivariant chains of the ambient space, {name}`singularChainsRepCap` is
+{name}`capAmbient`. -/
 private theorem singularChainsRepπ_singularChainsRepCap :
     P.singularChainsRepπ k G hP ≫ P.singularChainsRepCap hp₀ χ hφ hP =
       capAmbient P hp₀ χ hφ :=
@@ -643,10 +668,10 @@ private theorem singularChainsRepπ_singularChainsRepCap :
     (capAmbient P hp₀ χ hφ) (singularChainsRepι_comp_capAmbient P hp₀ χ hφ hP)).property
 
 include hp₀ hφ in
-/-- **Forgetting the action, `singularChainsRepCap` is `TopPair.pushforwardCapChainMap`.** Under the
-identifications of the underlying complexes with the relative singular chains of `(X, A)` and with
-the shifted singular chains of `Y`, the equivariant cap product is the pushed-forward cap product
-with `φ`. -/
+/-- *Forgetting the action, {name}`singularChainsRepCap` is {name}`TopPair.pushforwardCapChainMap`.*
+Under the identifications of the underlying complexes with the relative singular chains of $`(X, A)`
+and with the shifted singular chains of {lean}`Y`, the equivariant cap product is the pushed-forward
+cap product with {lean}`φ`. -/
 theorem map_singularChainsRepCap_comp_singularChainsRepTwistExtendForget₂Iso_hom :
     ((forget₂ (Rep.{u} k G) (ModuleCat.{u} k)).mapHomologicalComplex _).map
         (P.singularChainsRepCap hp₀ χ hφ hP) ≫
@@ -695,11 +720,11 @@ theorem map_singularChainsRepCap_comp_singularChainsRepTwistExtendForget₂Iso_h
     rfl
 
 include hp₀ hφ in
-/-- **When the equivariant cap product is a quasi-isomorphism.** The equivariant cap product
-`singularChainsRepCap` with a semi-invariant relative cocycle `φ` of degree `n` is a
-quasi-isomorphism of complexes of representations if and only if the pushed-forward cap product
-`TopPair.pushforwardCapChainMap` with `φ` is a quasi-isomorphism, as forgetting the action detects
-quasi-isomorphisms. -/
+/-- *When the equivariant cap product is a quasi-isomorphism.* The equivariant cap product
+{name}`singularChainsRepCap` with a semi-invariant relative cocycle {lean}`φ` of degree {lean}`n` is
+a quasi-isomorphism of complexes of representations if and only if the pushed-forward cap product
+{name}`TopPair.pushforwardCapChainMap` with {lean}`φ` is a quasi-isomorphism, as forgetting the
+action detects quasi-isomorphisms. -/
 theorem quasiIso_singularChainsRepCap_iff :
     QuasiIso (P.singularChainsRepCap hp₀ χ hφ hP) ↔
       QuasiIso (P.pushforwardCapChainMap p₀ (ModuleCat.of k k) n
@@ -717,9 +742,11 @@ variable {r : ℕ}
 
 omit [MulAction G P.snd] [ContinuousConstSMul G P.snd] in
 include hp₀ in
-/-- **Capping with a coboundary, equivariantly.** If `ψ' = ψ + η ∘ ∂` for semi-invariant relative
-cochains `ψ`, `ψ'` of degree `r + 1` and `η` of degree `r`, then in degree `q + r + 1` the
-equivariant cap products satisfy `cap_ψ' - cap_ψ = (-1)^q ∂ ≫ cap_η + (-1)^(q + 1) cap_η ≫ ∂`. -/
+/-- *Capping with a coboundary, equivariantly.* If $`\psi' = \psi + \eta \circ \partial` for
+semi-invariant relative cochains {lean}`ψ`, {lean}`ψ'` of degree $`r + 1` and {lean}`η` of degree
+{lean}`r`, then in degree $`q + r + 1` the equivariant cap products satisfy
+$`\operatorname{cap}_{\psi'} - \operatorname{cap}_\psi = (-1)^q \partial \gg \operatorname{cap}_\eta + (-1)^{q + 1} \operatorname{cap}_\eta \gg \partial`.
+-/
 private theorem capRep_sub_capRep
     {ψ ψ' : (P.singularCochainComplex (ModuleCat.of k k) k (ModuleCat.of k k)).X (r + 1)}
     {η : (P.singularCochainComplex (ModuleCat.of k k) k (ModuleCat.of k k)).X r}
@@ -755,10 +782,10 @@ private theorem capRep_sub_capRep
   exact hc
 
 include hp₀ in
-/-- The component in degree `i` of the equivariant null-homotopy capping with a semi-invariant
-cochain `η` of degree `r`, on the singular chains of the ambient space: for `i = r + q` it is
-`(-1)^q` times the equivariant cap product with `η`, read in degree `i + 1` of the twisted chains of
-`Y` placed `r + 1` degrees higher, and it is zero below `r`. -/
+/-- The component in degree {lean}`i` of the equivariant null-homotopy capping with a semi-invariant
+cochain {lean}`η` of degree {lean}`r`, on the singular chains of the ambient space: for $`i = r + q`
+it is $`(-1)^q` times the equivariant cap product with {lean}`η`, read in degree $`i + 1` of the
+twisted chains of {lean}`Y` placed $`r + 1` degrees higher, and it is zero below {lean}`r`. -/
 private def capHomotopyAmbient
     {η : (P.singularCochainComplex (ModuleCat.of k k) k (ModuleCat.of k k)).X r}
     (hη : IsSemiInvariantCochain χ η) (i : ℕ) :
@@ -806,9 +833,9 @@ private def isColimitCokernelCoforkSingularChainsRepX (i : ℕ) :
     (HomologicalComplex.eval _ _ i)
 
 include hp₀ in
-/-- The component in degree `i` of the equivariant null-homotopy capping with a semi-invariant
-relative cochain `η`, on the relative chains: `capHomotopyAmbient` vanishes on the chains of the
-subspace, so it descends to their cokernel. -/
+/-- The component in degree {lean}`i` of the equivariant null-homotopy capping with a semi-invariant
+relative cochain {lean}`η`, on the relative chains: {name}`capHomotopyAmbient` vanishes on the
+chains of the subspace, so it descends to their cokernel. -/
 private def capHomotopyRel
     {η : (P.singularCochainComplex (ModuleCat.of k k) k (ModuleCat.of k k)).X r}
     (hη : IsSemiInvariantCochain χ η) (i : ℕ) :
@@ -831,9 +858,9 @@ private theorem singularChainsRepπ_f_capHomotopyRel
     (singularChainsRepι_f_comp_capHomotopyAmbient P hp₀ χ hP hη i)).property
 
 include hp₀ in
-/-- If `φ' = φ + δη` for a semi-invariant relative cochain `η`, the difference of the equivariant
-cap products with the semi-invariant cocycles `φ'` and `φ` is the null-homotopic map built from
-`capHomotopyRel`. -/
+/-- If $`\varphi' = \varphi + \delta\eta` for a semi-invariant relative cochain {lean}`η`, the
+difference of the equivariant cap products with the semi-invariant cocycles {lean}`φ'` and {lean}`φ`
+is the null-homotopic map built from {name}`capHomotopyRel`. -/
 private theorem singularChainsRepCap_sub_singularChainsRepCap
     {φ φ' : (P.singularCochainComplex (ModuleCat.of k k) k (ModuleCat.of k k)).cycles (r + 1)}
     {η : (P.singularCochainComplex (ModuleCat.of k k) k (ModuleCat.of k k)).X r}
@@ -883,12 +910,13 @@ private theorem singularChainsRepCap_sub_singularChainsRepCap
     exact (HomologicalComplex.isZero_extend_embeddingDownNatAdd_X _ (by omega)).eq_of_tgt _ _
 
 include hp₀ in
-/-- **Capping with cohomologous semi-invariant cocycles gives equivariantly homotopic chain
-maps.** Let `φ` and `φ'` be semi-invariant relative cocycles of degree `n = r + 1` with
-`φ' = φ + δη` for a semi-invariant relative cochain `η` of degree `r`. Then the equivariant cap
-products `TopPair.singularChainsRepCap` with `φ'` and with `φ` are homotopic as chain maps of
-complexes of representations, by the homotopy which caps with `η`. Hence every additive functor,
-for instance coinvariants, takes them to homotopic chain maps. -/
+/-- *Capping with cohomologous semi-invariant cocycles gives equivariantly homotopic chain maps.*
+Let {lean}`φ` and {lean}`φ'` be semi-invariant relative cocycles of degree $`n = r + 1` with
+$`\varphi' = \varphi + \delta\eta` for a semi-invariant relative cochain {lean}`η` of degree
+{lean}`r`. Then the equivariant cap products {name}`TopPair.singularChainsRepCap` with {lean}`φ'`
+and with {lean}`φ` are homotopic as chain maps of complexes of representations, by the homotopy
+which caps with {lean}`η`. Hence every additive functor, for instance coinvariants, takes them to
+homotopic chain maps. -/
 def singularChainsRepCapHomotopy {n : ℕ} (hrn : r + 1 = n)
     {φ φ' : (P.singularCochainComplex (ModuleCat.of k k) k (ModuleCat.of k k)).cycles n}
     {η : (P.singularCochainComplex (ModuleCat.of k k) k (ModuleCat.of k k)).X r}
@@ -927,13 +955,14 @@ variable {Y Y' : TopCat.{u}} [MulAction G Y] [ContinuousConstSMul G Y] [MulActio
   (hφ' : IsSemiInvariantCocycle χ φ')
 
 include hfh in
-/-- **Naturality of the equivariant cap product.** Let `f : (X, A) ⟶ (X', A')` be a map of pairs
-of `G`-spaces with equivariant ambient map, covering an equivariant map `h : Y ⟶ Y'` in the sense
-that `p₀' ∘ f = h ∘ p₀`, and let `φ'` be a relative cocycle of `(X', A')` which is semi-invariant
-for a character `χ`. Then its pull-back `f^* φ'` is semi-invariant for `χ`, and pushing relative
-chains forward along `f` and capping with `φ'` is capping with `f^* φ'` and pushing forward along
-`h`, as chain maps of complexes of representations of `G` into the chains of `Y'` twisted by `χ`
-and placed `n` degrees higher. -/
+/-- *Naturality of the equivariant cap product.* Let $`f : (X, A) \longrightarrow (X', A')` be a map
+of pairs of {lean}`G`-spaces with equivariant ambient map, covering an equivariant map
+$`h : Y \longrightarrow Y'` in the sense that $`p_0' \circ f = h \circ p_0`, and let {lean}`φ'` be a
+relative cocycle of $`(X', A')` which is semi-invariant for a character {lean}`χ`. Then its
+pull-back $`f^* \varphi'` is semi-invariant for {lean}`χ`, and pushing relative chains forward along
+{lean}`f` and capping with {lean}`φ'` is capping with $`f^* \varphi'` and pushing forward along
+{lean}`h`, as chain maps of complexes of representations of {lean}`G` into the chains of {lean}`Y'`
+twisted by {lean}`χ` and placed {lean}`n` degrees higher. -/
 theorem singularChainsRepMap_comp_singularChainsRepCap :
     singularChainsRepMap k G hP hP' f hf ≫ P'.singularChainsRepCap hp₀' χ hφ' hP' =
       P.singularChainsRepCap hp₀ χ

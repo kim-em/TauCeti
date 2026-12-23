@@ -9,64 +9,72 @@ public import Mathlib.Topology.Sheaves.KSheaf
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Compact
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.HalfSpace
 public import TauCeti.Topology.Sets.Compacts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orientation K-sheaf of a manifold
 
-For a space `M`, the local homology groups `Hₖ(M, M ∖ K)` along the compact subsets `K` of `M`,
-with the restriction maps `Hₖ(M, M ∖ K) ⟶ Hₖ(M, M ∖ K')` for `K' ⊆ K`, form a K-presheaf on `M`
-(`TauCeti.localHomologyKPresheaf`), in the sense of Mathlib's `TopCat.KPresheaf`. For a
-topological manifold `M` of dimension `n`, Hausdorff and modelled on a real normed space of
-dimension `n`, the K-presheaf `K ↦ Hₙ(M, M ∖ K)` is a K-sheaf
-(`TauCeti.isKSheaf_localHomologyKPresheaf`). This is the orientation sheaf `o_M` of `M`: with
-integer coefficients, its value `Hₙ(M, M ∖ {x}) ≅ ℤ` at a point is the group of local orientations
-at `x`, and its sections along a compact set `K` are the families of local orientations at the
-points of `K` that vary continuously. In Pardon's construction of virtual fundamental classes it is
-the coefficient sheaf of the duality between local homology along closed sets and compactly
-supported Čech cohomology.
+For a space $`M`, the local homology groups $`H_k(M, M \setminus K)` along the compact subsets $`K`
+of $`M`, with the restriction maps $`H_k(M, M \setminus K) \longrightarrow H_k(M, M \setminus K')`
+for $`K' \subseteq K`, form a K-presheaf on $`M` ({forward}`TauCeti.localHomologyKPresheaf`), in the
+sense of Mathlib's {name}`TopCat.KPresheaf`. For a topological manifold $`M` of dimension $`n`,
+Hausdorff and modelled on a real normed space of dimension $`n`, the K-presheaf
+$`K \mapsto H_n(M, M \setminus K)` is a K-sheaf
+({forward}`TauCeti.isKSheaf_localHomologyKPresheaf`). This is the orientation sheaf $`o_M` of $`M`:
+with integer coefficients, its value $`H_n(M, M \setminus \{x\}) \cong \mathbb{Z}` at a point is the
+group of local orientations at $`x`, and its sections along a compact set $`K` are the families of
+local orientations at the points of $`K` that vary continuously. In Pardon's construction of virtual
+fundamental classes it is the coefficient sheaf of the duality between local homology along closed
+sets and compactly supported Čech cohomology.
 
 The three K-sheaf axioms are proved as follows.
 
-* **The empty set.** `Hₖ(M, M) = 0` (`TauCeti.isZero_localHomology_empty`).
-* **Unions.** For compact `K₁` and `K₂`, the relative Mayer–Vietoris sequence of the open sets
-  `M ∖ K₁` and `M ∖ K₂` makes the square of restrictions from `Hₖ(M, M ∖ (K₁ ∪ K₂))` to
-  `Hₖ(M, M ∖ (K₁ ∩ K₂))` a pullback square as soon as `Hₖ₊₁(M, M ∖ (K₁ ∩ K₂)) = 0`
-  (`TauCeti.isPullback_localHomologyKPresheaf_map`). On an `n`-manifold this holds for `k = n`,
-  since the local homology of a compact set vanishes above the dimension
-  (`TauCeti.isZero_localHomology_of_isCompact`).
-* **Continuity.** On a locally compact Hausdorff space, `Hₖ(M, M ∖ K)` is the colimit of the groups
-  `Hₖ(M, M ∖ L)` over the compact neighbourhoods `L` of `K`, for coefficients whose filtered
-  colimits are exact (`TauCeti.localHomologyKPresheaf.isColimitCoconeOfCompacts`). A singular
-  simplex of `M ∖ K` has compact image, which misses some compact neighbourhood of `K`; so the
-  subspaces `M ∖ L` exhaust `M ∖ K` in the sense of compact supports
-  (`TauCeti.isColimitComplPairCocone`).
+* *The empty set.* $`H_k(M, M) = 0` ({name}`TauCeti.isZero_localHomology_empty`).
+* *Unions.* For compact $`K_1` and $`K_2`, the relative Mayer–Vietoris sequence of the open sets
+  $`M \setminus K_1` and $`M \setminus K_2` makes the square of restrictions from
+  $`H_k(M, M \setminus (K_1 \cup K_2))` to $`H_k(M, M \setminus (K_1 \cap K_2))` a pullback square
+  as soon as $`H_{k+1}(M, M \setminus (K_1 \cap K_2)) = 0`
+  ({forward}`TauCeti.isPullback_localHomologyKPresheaf_map`). On an $`n`-manifold this holds for
+  $`k = n`, since the local homology of a compact set vanishes above the dimension
+  ({name}`TauCeti.isZero_localHomology_of_isCompact`).
+* *Continuity.* On a locally compact Hausdorff space, $`H_k(M, M \setminus K)` is the colimit of the
+  groups $`H_k(M, M \setminus L)` over the compact neighbourhoods $`L` of $`K`, for coefficients
+  whose filtered colimits are exact
+  ({forward}`TauCeti.localHomologyKPresheaf.isColimitCoconeOfCompacts`). A singular simplex of
+  $`M \setminus K` has compact image, which misses some compact neighbourhood of $`K`; so the
+  subspaces $`M \setminus L` exhaust $`M \setminus K` in the sense of compact supports
+  ({name}`TauCeti.isColimitComplPairCocone`).
 
-The empty set and continuity axioms hold in every degree. The union axiom fails in general below
-the dimension: if two closed arcs `K₁` and `K₂` cover the circle `S¹`, then `H₀(S¹, S¹ ∖ Kᵢ) = 0`
-while `H₀(S¹, S¹ ∖ (K₁ ∪ K₂)) = H₀(S¹)` is not zero.
+The empty set and continuity axioms hold in every degree. The union axiom fails in general below the
+dimension: if two closed arcs $`K_1` and $`K_2` cover the circle $`S^1`, then
+$`H_0(S^1, S^1 \setminus K_i) = 0` while $`H_0(S^1, S^1 \setminus (K_1 \cup K_2)) = H_0(S^1)` is not
+zero.
 
 ## Main definitions and results
 
-* `TauCeti.localHomologyKPresheaf R M k`: the K-presheaf `K ↦ Hₖ(M, M ∖ K)` of `M`, with
-  coefficients `R`.
-* `TauCeti.isPullback_localHomologyKPresheaf_map`: the union axiom, when `Hₖ₊₁` vanishes along the
-  intersection.
-* `TauCeti.localHomologyKPresheaf.isColimitCoconeOfCompacts`: the continuity axiom.
-* `TauCeti.isKSheaf_localHomologyKPresheaf_of_isZero`: on a locally compact Hausdorff space, the
-  local homology K-presheaf in degree `k` is a K-sheaf when `Hₖ₊₁` vanishes along compact sets.
-* `TauCeti.isKSheaf_localHomologyKPresheaf`: in the dimension of a manifold, the local homology
-  K-presheaf is a K-sheaf.
-* `TauCeti.orientationKSheaf`: the orientation K-sheaf of a manifold, as an object of
-  `TopCat.KSheaf`.
-* `TauCeti.isKSheaf_localHomologyKPresheaf_halfSpace`: for a manifold with boundary, the local
-  homology K-presheaf in the dimension is a K-sheaf, with zero stalks at the boundary points.
+* {forward}`TauCeti.localHomologyKPresheaf` applied to $`R`, $`M` and $`k`: the K-presheaf
+  $`K \mapsto H_k(M, M \setminus K)` of $`M`, with coefficients $`R`.
+* {forward}`TauCeti.isPullback_localHomologyKPresheaf_map`: the union axiom, when $`H_{k+1}`
+  vanishes along the intersection.
+* {forward}`TauCeti.localHomologyKPresheaf.isColimitCoconeOfCompacts`: the continuity axiom.
+* {forward}`TauCeti.isKSheaf_localHomologyKPresheaf_of_isZero`: on a locally compact Hausdorff
+  space, the local homology K-presheaf in degree $`k` is a K-sheaf when $`H_{k+1}` vanishes along
+  compact sets.
+* {forward}`TauCeti.isKSheaf_localHomologyKPresheaf`: in the dimension of a manifold, the local
+  homology K-presheaf is a K-sheaf.
+* {forward}`TauCeti.orientationKSheaf`: the orientation K-sheaf of a manifold, as an object of
+  {name}`TopCat.KSheaf`.
+* {forward}`TauCeti.isKSheaf_localHomologyKPresheaf_halfSpace`: for a manifold with boundary, the
+  local homology K-presheaf in the dimension is a K-sheaf, with zero stalks at the boundary points.
 
 ## References
 
 * J. Pardon, *An algebraic approach to virtual fundamental cycles on moduli spaces of
   pseudo-holomorphic curves*, Geom. Topol. 20 (2016), 779–1034, Appendix A.1 (K-sheaves) and
   Definition A.6.2 (the orientation sheaf).
-* A. Hatcher, *Algebraic Topology*, Section 3.3, Lemma 3.27.
+* A. Hatcher, _Algebraic Topology_, Section 3.3, Lemma 3.27.
 -/
 
 public section
@@ -82,9 +90,10 @@ namespace TauCeti
 variable {A : Type u} [Category.{v} A] [HasCoproducts.{w} A] [Abelian A] (R : A)
   (M : Type w) [TopologicalSpace M]
 
-/-- The **local homology K-presheaf** `K ↦ Hₖ(M, M ∖ K)` of a space `M`, with coefficients `R`,
-whose restriction maps are the maps `Hₖ(M, M ∖ K) ⟶ Hₖ(M, M ∖ K')` for `K' ⊆ K` induced by the
-identity of `M` (`TauCeti.localHomologyRestriction`). -/
+/-- The *local homology K-presheaf* $`K \mapsto H_k(M, M \setminus K)` of a space {lean}`M`, with
+coefficients {lean}`R`, whose restriction maps are the maps
+$`H_k(M, M \setminus K) \longrightarrow H_k(M, M \setminus K')` for $`K' \subseteq K` induced by the
+identity of {lean}`M` ({name}`TauCeti.localHomologyRestriction`). -/
 -- The body is exposed so that the values are definitionally the local homology groups: the
 -- statement of `localHomologyKPresheaf_map`, a map between values, typechecks only then.
 @[expose]
@@ -106,10 +115,10 @@ lemma localHomologyKPresheaf_map (k : ℕ) {K L : (Compacts (TopCat.of M))ᵒᵖ
 
 variable {M}
 
-/-- **The union axiom for local homology.** Let `K₁ = K₂ ∩ K₃` and `K₄ = K₂ ∪ K₃` for compact
-subsets of a Hausdorff space. If `Hₖ₊₁(M, M ∖ K₁)` vanishes, the square of restriction maps from
-`Hₖ(M, M ∖ K₄)` through `Hₖ(M, M ∖ K₂)` and `Hₖ(M, M ∖ K₃)` to `Hₖ(M, M ∖ K₁)` is a pullback
-square. -/
+/-- *The union axiom for local homology.* Let $`K_1 = K_2 \cap K_3` and $`K_4 = K_2 \cup K_3` for
+compact subsets of a Hausdorff space. If $`H_{k+1}(M, M \setminus K_1)` vanishes, the square of
+restriction maps from $`H_k(M, M \setminus K_4)` through $`H_k(M, M \setminus K_2)` and
+$`H_k(M, M \setminus K_3)` to $`H_k(M, M \setminus K_1)` is a pullback square. -/
 theorem isPullback_localHomologyKPresheaf_map [T2Space M] {k : ℕ}
     {K₁ K₂ K₃ K₄ : Compacts (TopCat.of M)} (sq : Lattice.BicartSq K₁ K₂ K₃ K₄)
     (h : IsZero (localHomology R (K₁ : Set M) (k + 1))) :
@@ -128,10 +137,10 @@ variable [T2Space M] [LocallyCompactSpace M]
 
 variable [HasFilteredColimitsOfSize.{w, w} A] [AB5OfSize.{w, w} A]
 
-/-- **The continuity axiom for local homology.** On a locally compact Hausdorff space, for
-coefficients in an abelian category whose filtered colimits are exact, `Hₖ(M, M ∖ K)` is the
-colimit of the groups `Hₖ(M, M ∖ L)` over the compact neighbourhoods `L` of `K`, through the
-restriction maps. -/
+/-- *The continuity axiom for local homology.* On a locally compact Hausdorff space, for
+coefficients in an abelian category whose filtered colimits are exact, $`H_k(M, M \setminus K)` is
+the colimit of the groups $`H_k(M, M \setminus L)` over the compact neighbourhoods $`L` of
+{lean}`K`, through the restriction maps. -/
 def localHomologyKPresheaf.isColimitCoconeOfCompacts (k : ℕ) (K : Compacts (TopCat.of M)) :
     IsColimit ((localHomologyKPresheaf R M k).coconeOfCompacts K) := by
   -- Relative homology of the pairs `(M, M ∖ L)` over the compact neighbourhoods `L` of `K`, since
@@ -156,8 +165,8 @@ def localHomologyKPresheaf.isColimitCoconeOfCompacts (k : ℕ) (K : Compacts (To
     (Compacts.subset_of_mem_compactNhds L.unop.property) k).symm.trans (Category.id_comp _).symm)
 
 /-- On a locally compact Hausdorff space, for coefficients in an abelian category whose filtered
-colimits are exact, the local homology K-presheaf `K ↦ Hₖ(M, M ∖ K)` is a K-sheaf as soon as
-`Hₖ₊₁(M, M ∖ K)` vanishes for every compact `K`. -/
+colimits are exact, the local homology K-presheaf $`K \mapsto H_k(M, M \setminus K)` is a K-sheaf as
+soon as $`H_{k+1}(M, M \setminus K)` vanishes for every compact $`K`. -/
 theorem isKSheaf_localHomologyKPresheaf_of_isZero {k : ℕ}
     (h : ∀ K : Compacts (TopCat.of M), IsZero (localHomology R (K : Set M) (k + 1))) :
     (localHomologyKPresheaf R M k).IsKSheaf where
@@ -173,9 +182,10 @@ section Manifold
 variable {Λ : Type w} [Ring Λ] (N : ModuleCat.{w} Λ) (M : Type w) [TopologicalSpace M] [T2Space M]
   {E : Type w} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M]
 
-/-- **The orientation K-sheaf.** For a Hausdorff space `M` modelled on a real normed space `E` of
-finite dimension `n`, a topological `n`-manifold without boundary, the local homology K-presheaf
-`K ↦ Hₙ(M, M ∖ K)` with coefficients in a module is a K-sheaf. -/
+/-- *The orientation K-sheaf.* For a Hausdorff space {lean}`M` modelled on a real normed space
+{lean}`E` of finite dimension {lean}`n`, a topological {lean}`n`-manifold without boundary, the
+local homology K-presheaf $`K \mapsto H_n(M, M \setminus K)` with coefficients in a module is a
+K-sheaf. -/
 theorem isKSheaf_localHomologyKPresheaf {n : ℕ} (hn : Module.finrank ℝ E = n) :
     (localHomologyKPresheaf N M n).IsKSheaf :=
   have := ChartedSpace.locallyCompactSpace E M
@@ -183,8 +193,9 @@ theorem isKSheaf_localHomologyKPresheaf {n : ℕ} (hn : Module.finrank ℝ E = n
     isZero_localHomology_of_isCompact N hn K.isCompact (Nat.lt_succ_self n)
 
 variable (E) in
-/-- The **orientation K-sheaf** `K ↦ Hₙ(M, M ∖ K)` of a Hausdorff space `M` modelled on a real
-normed space `E` of finite dimension `n`, with coefficients in a module `N`. -/
+/-- The *orientation K-sheaf* $`K \mapsto H_n(M, M \setminus K)` of a Hausdorff space {lean}`M`
+modelled on a real normed space {lean}`E` of finite dimension $`n`, with coefficients in a module
+{lean}`N`. -/
 def orientationKSheaf : TopCat.KSheaf (ModuleCat.{w} Λ) (TopCat.of M) :=
   ⟨localHomologyKPresheaf N M (Module.finrank ℝ E), isKSheaf_localHomologyKPresheaf N M rfl⟩
 
@@ -202,14 +213,14 @@ variable {Λ : Type w} [Ring Λ] (N : ModuleCat.{w} Λ) {M : Type w} [Topologica
   {E : Type w} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {f : StrongDual ℝ E} {n : ℕ}
 
-/-- **Local homology of a manifold with boundary in the dimension is a K-sheaf.** For a
-Hausdorff space `M` charted on the half-space `{x | 0 ≤ f x}` of a real normed space of
-dimension `n`, with `f ≠ 0`, the local homology K-presheaf `K ↦ Hₙ(M, M ∖ K)`, with coefficients
-in a module, is a K-sheaf. Its stalks are the local orientations at the interior points and
-vanish at the boundary points
-(`TauCeti.isZero_localHomology_singleton_of_mem_source_halfSpace_of_eq_zero`), so it is a model
-for the orientation sheaf `o_(M rel ∂)` of `M` relative to its boundary; this file does not
-identify it with `j_! o_(M ∖ ∂M)`. -/
+/-- *Local homology of a manifold with boundary in the dimension is a K-sheaf.* For a Hausdorff
+space {lean}`M` charted on the half-space {lean}`{x | 0 ≤ f x}` of a real normed space of dimension
+{lean}`n`, with $`f \ne 0`, the local homology K-presheaf $`K \mapsto H_n(M, M \setminus K)`, with
+coefficients in a module, is a K-sheaf. Its stalks are the local orientations at the interior points
+and vanish at the boundary points
+({name}`TauCeti.isZero_localHomology_singleton_of_mem_source_halfSpace_of_eq_zero`), so it is a
+model for the orientation sheaf $`o_{(M \operatorname{rel} \partial)}` of {lean}`M` relative to its
+boundary; this file does not identify it with $`j_! o_{(M \setminus \partial M)}`. -/
 theorem isKSheaf_localHomologyKPresheaf_halfSpace [ChartedSpace ↥{x : E | 0 ≤ f x} M]
     (hf : f ≠ 0) (hn : Module.finrank ℝ E = n) :
     (localHomologyKPresheaf N M n).IsKSheaf :=

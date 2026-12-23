@@ -10,39 +10,42 @@ public import TauCeti.AlgebraicTopology.Singular.Kunneth.Pair
 public import TauCeti.AlgebraicTopology.Singular.Kunneth.Relative
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Basic
 import TauCeti.Algebra.Module.Equiv.SpanSingleton
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cross products with a generator of local homology
 
-Let `x` be a point of a `T₁` space `M` in the source of an open partial homeomorphism to a real
-normed space `E` of finite dimension `r`, and let `k` be a commutative ring. The local homology
-`H_r(M, M ∖ x; k)` is a copy of `k` (`TauCeti.singularHomologyComplSingletonFinrankIso`), so it
-has a generator (`TauCeti.exists_span_singularHomology_complSingleton_eq_top`) and each
-generator `o` of it is a basis
-(`TauCeti.bijective_toSpanSingleton_singularHomology_complSingleton`). Since the local homology
-vanishes in the other degrees, the relative Künneth theorem leaves a single summand: the cross
-product `y ↦ o × y` is a bijection `H_q(C) → H_{r+q}(C(M, M ∖ x; k) ⊗ C)` for every chain complex
-`C` of `k`-modules
-(`TauCeti.bijective_homologyCross_tmul_singularChainComplex_complSingleton`). With the relative
-Eilenberg–Zilber theorem, the relative cross product `y ↦ o × y` of singular homology is a bijection
-`H_q(Y; L) → H_{r+q}(M × Y, (M ∖ x) × Y; k ⊗ L)` for every space `Y`
-(`TauCeti.bijective_singularHomologyCrossRel_tmul_complSingleton`). For `M = E` and `x = 0`, this
-is the Thom isomorphism of a product bundle with fibre `E`.
+Let $`x` be a point of a $`T_1` space $`M` in the source of an open partial homeomorphism to a real
+normed space $`E` of finite dimension $`r`, and let $`k` be a commutative ring. The local homology
+$`H_r(M, M \setminus x; k)` is a copy of $`k`
+({name}`TauCeti.singularHomologyComplSingletonFinrankIso`), so it has a generator
+({forward}`TauCeti.exists_span_singularHomology_complSingleton_eq_top`) and each generator $`o` of
+it is a basis ({forward}`TauCeti.bijective_toSpanSingleton_singularHomology_complSingleton`). Since
+the local homology vanishes in the other degrees, the relative Künneth theorem leaves a single
+summand: the cross product $`y \mapsto o \times y` is a bijection
+$`H_q(C) \to H_{r+q}(C(M, M \setminus x; k) \otimes C)` for every chain complex $`C` of $`k`-modules
+({forward}`TauCeti.bijective_homologyCross_tmul_singularChainComplex_complSingleton`). With the
+relative Eilenberg–Zilber theorem, the relative cross product $`y \mapsto o \times y` of singular
+homology is a bijection $`H_q(Y; L) \to H_{r+q}(M \times Y, (M \setminus x) \times Y; k \otimes L)`
+for every space $`Y` ({forward}`TauCeti.bijective_singularHomologyCrossRel_tmul_complSingleton`).
+For $`M = E` and $`x = 0`, this is the Thom isomorphism of a product bundle with fibre $`E`.
 
-For topological spaces `E` and `F` with a point `0`, the cross product of the relative chain
-complexes of `(E, E ∖ 0)` and `(F, F ∖ 0)`, followed by the shuffle map of the product of the pairs
-(`TopCat.shufflePair`), whose subspace `(E ∖ 0) × F ∪ E × (F ∖ 0)` is the complement of the origin
-of `E × F`, is the cross product of local homology at the origin
-`H_m(E, E ∖ 0; R) ⊗ H_n(F, F ∖ 0; S) ⟶ H_(m+n)(E × F, E × F ∖ 0; R ⊗ S)`
-(`TauCeti.singularHomologyComplZeroPairCross`). It is natural in the coefficients
-(`TauCeti.singularHomologyComplZeroPairCross_coefficient_naturality`), and when `E` is a
-finite-dimensional real normed space and `F` is `T₁`, with coefficients in `k` and `m = dim E`, it
-is a bijection
-(`TauCeti.bijective_singularHomologyComplZeroPairCross`).
+For topological spaces $`E` and $`F` with a point $`0`, the cross product of the relative chain
+complexes of $`(E, E \setminus 0)` and $`(F, F \setminus 0)`, followed by the shuffle map of the
+product of the pairs ({name}`TopCat.shufflePair`), whose subspace
+$`(E \setminus 0) \times F \cup E \times (F \setminus 0)` is the complement of the origin of
+$`E \times F`, is the cross product of local homology at the origin
+$`H_m(E, E \setminus 0; R) \otimes H_n(F, F \setminus 0; S) \longrightarrow H_{m+n}(E \times F, E \times F \setminus 0; R \otimes S)`
+({forward}`TauCeti.singularHomologyComplZeroPairCross`). It is natural in the coefficients
+({forward}`TauCeti.singularHomologyComplZeroPairCross_coefficient_naturality`), and when $`E` is a
+finite-dimensional real normed space and $`F` is $`T_1`, with coefficients in $`k` and
+$`m = \dim E`, it is a bijection ({forward}`TauCeti.bijective_singularHomologyComplZeroPairCross`).
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3 (local orientations), Section 3.B (the relative Künneth formula) and Section 4.D
   (the Thom class of a product bundle).
 -/
@@ -62,8 +65,8 @@ variable {k : Type w} [CommRing k] {M : Type w} [TopologicalSpace M] [T1Space M]
   (φ : OpenPartialHomeomorph M E) {x : M} (hx : x ∈ φ.source)
 
 include hx in
-/-- **Local homology is cyclic**: at a point with a chart to a real normed space of finite
-dimension `r`, the local homology `H_r(M, M ∖ x; k)` is generated by a single class. -/
+/-- *Local homology is cyclic*: at a point with a chart to a real normed space of finite dimension
+{lean}`r`, the local homology $`H_r(M, M \setminus x; k)` is generated by a single class. -/
 theorem exists_span_singularHomology_complSingleton_eq_top {r : ℕ} (hr : finrank ℝ E = r) :
     ∃ o : (TopPair.ofSubset ({x}ᶜ : Set (TopCat.of M))).singularHomology
       (C := ModuleCat.{w} k) (𝟙_ _) r, Submodule.span k {o} = ⊤ := by
@@ -73,9 +76,10 @@ theorem exists_span_singularHomology_complSingleton_eq_top {r : ℕ} (hr : finra
   rw [← map_smul, smul_eq_mul, mul_one, e.symm_apply_apply]
 
 include hx in
-/-- **A generator of local homology is a basis.** At a point with a chart to a real normed space
-of finite dimension `r`, a generator `o` of `H_r(M, M ∖ x; k)` is a basis: `a ↦ a • o` is a
-bijection `k → H_r(M, M ∖ x; k)`, since this module is a copy of `k`. -/
+/-- *A generator of local homology is a basis.* At a point with a chart to a real normed space of
+finite dimension {lean}`r`, a generator {lean}`o` of $`H_r(M, M \setminus x; k)` is a basis:
+$`a \mapsto a \cdot o` is a bijection $`k \to H_r(M, M \setminus x; k)`, since this module is a copy
+of {lean}`k`. -/
 theorem bijective_toSpanSingleton_singularHomology_complSingleton {r : ℕ}
     (hr : finrank ℝ E = r)
     {o : (TopPair.ofSubset ({x}ᶜ : Set (TopCat.of M))).singularHomology
@@ -86,11 +90,12 @@ theorem bijective_toSpanSingleton_singularHomology_complSingleton {r : ℕ}
     |>.bijective_toSpanSingleton_of_span_eq_top ho
 
 include hx in
-/-- **The cross product with a generator of local homology is bijective.** At a point with a chart
-to a real normed space of finite dimension `r`, let `o` generate `H_r(M, M ∖ x; k)`. Then for every
-chain complex `C` of `k`-modules, the cross product `y ↦ o × y` is a bijection
-`H_q(C) → H_{r+q}(C(M, M ∖ x; k) ⊗ C)`: the local homology of `M` at `x` is one copy of `k`, in
-degree `r`. -/
+/-- *The cross product with a generator of local homology is bijective.* At a point with a chart to
+a real normed space of finite dimension {lean}`r`, let {lean}`o` generate
+$`H_r(M, M \setminus x; k)`. Then for every chain complex {lean}`C` of {lean}`k`-modules, the cross
+product $`y \mapsto o \times y` is a bijection
+$`H_q(C) \to H_{r+q}(C(M, M \setminus x; k) \otimes C)`: the local homology of {lean}`M` at
+{lean}`x` is one copy of {lean}`k`, in degree {lean}`r`. -/
 theorem bijective_homologyCross_tmul_singularChainComplex_complSingleton
     (C : ChainComplex (ModuleCat.{w} k) ℕ) {r : ℕ} (hr : finrank ℝ E = r)
     {o : (TopPair.ofSubset ({x}ᶜ : Set (TopCat.of M))).singularHomology
@@ -113,11 +118,12 @@ theorem bijective_homologyCross_tmul_singularChainComplex_complSingleton
     (bijective_toSpanSingleton_singularHomology_complSingleton φ hx hr ho) q n hn
 
 include hx in
-/-- **The relative cross product with a generator of local homology is bijective.** At a point with
-a chart to a real normed space of finite dimension `r`, let `o` generate `H_r(M, M ∖ x; k)`. Then
-for every space `Y` and every module `L`, the relative cross product `y ↦ o × y` is a bijection
-`H_q(Y; L) → H_{r+q}(M × Y, (M ∖ x) × Y; k ⊗ L)`. For `M = E` and `x = 0` this is the Thom
-isomorphism of the product bundle `E × Y → Y`. -/
+/-- *The relative cross product with a generator of local homology is bijective.* At a point with a
+chart to a real normed space of finite dimension {lean}`r`, let {lean}`o` generate
+$`H_r(M, M \setminus x; k)`. Then for every space {lean}`Y` and every module {lean}`L`, the relative
+cross product $`y \mapsto o \times y` is a bijection
+$`H_q(Y; L) \to H_{r+q}(M \times Y, (M \setminus x) \times Y; k \otimes L)`. For $`M = E` and
+$`x = 0` this is the Thom isomorphism of the product bundle $`E \times Y \to Y`. -/
 theorem bijective_singularHomologyCrossRel_tmul_complSingleton (Y : TopCat.{w})
     (L : ModuleCat.{w} k) {r : ℕ} (hr : finrank ℝ E = r)
     {o : (TopPair.ofSubset ({x}ᶜ : Set (TopCat.of M))).singularHomology
@@ -147,9 +153,10 @@ section
 
 variable (E F : Type w) [TopologicalSpace E] [Zero E] [TopologicalSpace F] [Zero F]
 
-/-- The identification of the product of the pairs `(E, E ∖ 0)` and `(F, F ∖ 0)`, whose subspace
-`(E ∖ 0) × F ∪ E × (F ∖ 0)` is the complement of the origin, with the pair `(E × F, E × F ∖ 0)`,
-induced by the identity of `E × F`. -/
+/-- The identification of the product of the pairs $`(E, E \setminus 0)` and $`(F, F \setminus 0)`,
+whose subspace $`(E \setminus 0) \times F \cup E \times (F \setminus 0)` is the complement of the
+origin, with the pair $`(E \times F, E \times F \setminus 0)`, induced by the identity of
+$`E \times F`. -/
 abbrev complZeroProdPairIso :
     TopPair.ofSubset (CartesianMonoidalCategory.fst (TopCat.of E) (TopCat.of F) ⁻¹'
         ({0}ᶜ : Set (TopCat.of E)) ∪
@@ -159,10 +166,11 @@ abbrev complZeroProdPairIso :
   TopPair.ofSubsetIso (Homeomorph.refl (E × F)) fun z ↦ Set.ext_iff.1
     (TopCat.preimage_fst_compl_union_preimage_snd_compl (X := TopCat.of E) (Y := TopCat.of F) 0 0) z
 
-/-- **The cross product of local homology groups at the origin**,
-`H_m(E, E ∖ 0; R) ⊗ H_n(F, F ∖ 0; S) ⟶ H_N(E × F, E × F ∖ 0; R ⊗ S)` for `m + n = N`: the cross
-product of the relative chain complexes followed by the shuffle map of the product of the pairs,
-whose subspace `(E ∖ 0) × F ∪ E × (F ∖ 0)` is the complement of the origin of `E × F`. -/
+/-- *The cross product of local homology groups at the origin*,
+$`H_m(E, E \setminus 0; R) \otimes H_n(F, F \setminus 0; S) \longrightarrow H_N(E \times F, E \times F \setminus 0; R \otimes S)`
+for $`m + n = N`: the cross product of the relative chain complexes followed by the shuffle map of
+the product of the pairs, whose subspace $`(E \setminus 0) \times F \cup E \times (F \setminus 0)`
+is the complement of the origin of $`E \times F`. -/
 def singularHomologyComplZeroPairCross (R S : ModuleCat.{w} k) (m n N : ℕ) (h : m + n = N) :
     (TopPair.ofSubset ({0}ᶜ : Set (TopCat.of E))).singularHomology R m ⊗
         (TopPair.ofSubset ({0}ᶜ : Set (TopCat.of F))).singularHomology S n ⟶
@@ -187,7 +195,7 @@ theorem singularHomologyComplZeroPairCross_def (R S : ModuleCat.{w} k) (m n N : 
         (TopPair.singularHomologyMapIso (R ⊗ S) (complZeroProdPairIso E F) N).hom :=
   (rfl)
 
-/-- **The cross product at the origin is natural in the coefficients.** -/
+/-- *The cross product at the origin is natural in the coefficients.* -/
 @[reassoc]
 theorem singularHomologyComplZeroPairCross_coefficient_naturality {R R' S S' : ModuleCat.{w} k}
     (f : R ⟶ R') (g : S ⟶ S') (m n N : ℕ) (h : m + n = N) :
@@ -219,10 +227,11 @@ end
 variable (E F : Type w) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace F] [Zero F] [T1Space F]
 
-/-- **The cross product of local homology at the origin is bijective from the top degree of a
-finite-dimensional space**, with coefficients in `k`: for `m = dim E` and every `n`, the cross
-product `H_m(E, E ∖ 0; k) ⊗ H_n(F, F ∖ 0; k) ⟶ H_(m+n)(E × F, E × F ∖ 0; k ⊗ k)` is a bijection.
-Here `H_m(E, E ∖ 0; k)` is a copy of `k`. -/
+/-- *The cross product of local homology at the origin is bijective from the top degree of a
+finite-dimensional space*, with coefficients in {lean}`k`: for $`m = \dim E` and every {lean}`n`,
+the cross product
+$`H_m(E, E \setminus 0; k) \otimes H_n(F, F \setminus 0; k) \longrightarrow H_{m+n}(E \times F, E \times F \setminus 0; k \otimes k)`
+is a bijection. Here $`H_m(E, E \setminus 0; k)` is a copy of {lean}`k`. -/
 theorem bijective_singularHomologyComplZeroPairCross (n N : ℕ) (h : finrank ℝ E + n = N) :
     Function.Bijective (singularHomologyComplZeroPairCross E F (𝟙_ (ModuleCat.{w} k))
       (𝟙_ (ModuleCat.{w} k)) (finrank ℝ E) n N h).hom := by

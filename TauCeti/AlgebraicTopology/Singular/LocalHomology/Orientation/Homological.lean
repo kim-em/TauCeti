@@ -8,62 +8,70 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Transport
 import TauCeti.Topology.PathComponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homological orientations of manifolds
 
-Let `M` be a Hausdorff space modelled on a finite-dimensional real normed space `E`, that is, a
-topological manifold without boundary. A *homological orientation* of `M` in degree `d`
-(`TauCeti.HomologicalOrientation M E d`) is a choice of local orientation, a generator of the
-integral local homology `H_d(M, M ∖ {x}; ℤ)`, at every point `x` of `M`, which is carried to itself
-by the transport of local homology along paths. In the dimension `d = finrank ℝ E` of the
-manifold, this is Hatcher's orientation of `M`: transport is computed through balls in charts
-(`TauCeti.localHomologyRestriction_comp_localHomologyTransport`), so invariance under transport is
-his local consistency condition. In other degrees the local homology vanishes, so the structure is
-only of interest in the dimension of the manifold, where every statement below assumes it.
+Let $`M` be a Hausdorff space modelled on a finite-dimensional real normed space $`E`, that is, a
+topological manifold without boundary. A _homological orientation_ of $`M` in degree $`d`
+({forward}`TauCeti.HomologicalOrientation` of $`M`, $`E` and $`d`) is a choice of local orientation,
+a generator of the integral local homology $`H_d(M, M \setminus \{x\}; \mathbb{Z})`, at every point
+$`x` of $`M`, which is carried to itself by the transport of local homology along paths. In the
+dimension $`d = \operatorname{finrank}(\mathbb{R}, E)` of the manifold, this is Hatcher's
+orientation of $`M`: transport is computed through balls in charts
+({name}`TauCeti.localHomologyRestriction_comp_localHomologyTransport`), so invariance under
+transport is his local consistency condition. In other degrees the local homology vanishes, so the
+structure is only of interest in the dimension of the manifold, where every statement below assumes
+it.
 
 Orientations are the input of the integral fundamental class of a compact manifold
-(`TauCeti.HomologicalOrientation.fundamentalClass`).
+({name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.FundamentalClass")}`TauCeti.HomologicalOrientation.fundamentalClass`).
 
 On a connected manifold an orientation is determined by its value at a single point
-(`TauCeti.HomologicalOrientation.eq_of_apply_eq`), so a connected manifold has either no
-orientation or exactly the two orientations `o` and `-o`
-(`TauCeti.HomologicalOrientation.eq_or_eq_neg`, `TauCeti.HomologicalOrientation.neg_ne`). A
-simply connected manifold is orientable: a local orientation at one point extends uniquely to an
-orientation (`TauCeti.HomologicalOrientation.ofSimplyConnectedSpace`). On a totally disconnected
-space the only path classes are the identities, so every family of local orientations is an
-orientation (`TauCeti.HomologicalOrientation.ofTotallyDisconnectedSpace`).
+({forward}`TauCeti.HomologicalOrientation.eq_of_apply_eq`), so a connected manifold has either no
+orientation or exactly the two orientations $`o` and $`-o`
+({forward}`TauCeti.HomologicalOrientation.eq_or_eq_neg`,
+{forward}`TauCeti.HomologicalOrientation.neg_ne`). A simply connected manifold is orientable: a
+local orientation at one point extends uniquely to an orientation
+({forward}`TauCeti.HomologicalOrientation.ofSimplyConnectedSpace`). On a totally disconnected space
+the only path classes are the identities, so every family of local orientations is an orientation
+({forward}`TauCeti.HomologicalOrientation.ofTotallyDisconnectedSpace`).
 
 ## Main definitions
 
-* `TauCeti.HomologicalOrientation M E d`: a transport-invariant family of local orientations.
-* `-o`: the reversed orientation.
-* `TauCeti.HomologicalOrientation.ofLocalOrientationTransport`: the orientation of a
+* {forward}`TauCeti.HomologicalOrientation` of $`M`, $`E` and $`d`: a transport-invariant family of
+  local orientations.
+* $`-o`: the reversed orientation.
+* {forward}`TauCeti.HomologicalOrientation.ofLocalOrientationTransport`: the orientation of a
   path-connected manifold obtained by transporting a local orientation whose transport does not
   depend on the path.
-* `TauCeti.HomologicalOrientation.ofSimplyConnectedSpace`: the orientation of a simply connected
-  manifold extending a given local orientation.
-* `TauCeti.HomologicalOrientation.ofTotallyDisconnectedSpace`: on a totally disconnected space, a
-  family of local orientations is a homological orientation.
-* `TauCeti.HomologicalOrientation.localOrientationEquiv`: `ℤ ≃ₗ[ℤ] H_d(M, M ∖ {x}; ℤ)`, sending
-  `1` to the local orientation `o x`.
+* {forward}`TauCeti.HomologicalOrientation.ofSimplyConnectedSpace`: the orientation of a simply
+  connected manifold extending a given local orientation.
+* {forward}`TauCeti.HomologicalOrientation.ofTotallyDisconnectedSpace`: on a totally disconnected
+  space, a family of local orientations is a homological orientation.
+* {forward}`TauCeti.HomologicalOrientation.localOrientationEquiv`:
+  $`\mathbb{Z} \simeq_{\mathbb{Z}} H_d(M, M \setminus \{x\}; \mathbb{Z})`, a $`\mathbb{Z}`-linear
+  equivalence, sending $`1` to the local orientation $`o(x)`.
 
 ## Main results
 
-* `TauCeti.HomologicalOrientation.eq_of_apply_eq`: on a connected manifold, two orientations
-  agreeing at one point are equal.
-* `TauCeti.HomologicalOrientation.eq_or_eq_neg`: on a connected manifold, any two orientations
-  agree up to reversal.
-* `TauCeti.HomologicalOrientation.neg_ne`: on a nonempty manifold, an orientation differs from its
-  reversal.
-* `TauCeti.HomologicalOrientation.nonempty_of_simplyConnectedSpace`: a simply connected manifold
-  has an orientation.
-* `TauCeti.HomologicalOrientation.apply_tmul_ne_zero`: in the dimension of the manifold, `o x ⊗ a`
-  vanishes only for `a = 0`, for `a` in any `ℤ`-module.
+* {forward}`TauCeti.HomologicalOrientation.eq_of_apply_eq`: on a connected manifold, two
+  orientations agreeing at one point are equal.
+* {forward}`TauCeti.HomologicalOrientation.eq_or_eq_neg`: on a connected manifold, any two
+  orientations agree up to reversal.
+* {forward}`TauCeti.HomologicalOrientation.neg_ne`: on a nonempty manifold, an orientation differs
+  from its reversal.
+* {forward}`TauCeti.HomologicalOrientation.nonempty_of_simplyConnectedSpace`: a simply connected
+  manifold has an orientation.
+* {forward}`TauCeti.HomologicalOrientation.apply_tmul_ne_zero`: in the dimension of the manifold,
+  $`o x \otimes a` vanishes only for $`a = 0`, for $`a` in any $`\mathbb{Z}`-module.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3.
 -/
 
@@ -81,10 +89,12 @@ variable (M E : Type w) [TopologicalSpace M] [T2Space M]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M]
   (d : ℕ)
 
-/-- A homological orientation of `M` in degree `d`: a local orientation at every point, that is a
-generator of the integral local homology `H_d(M, M ∖ {x}; ℤ)`, such that transport along every path
-class carries the local orientation at its start to the local orientation at its end. In the
-dimension of `M` this is an orientation of the manifold `M` in the sense of Hatcher. -/
+/-- A homological orientation of {lean}`M` in degree {lean}`d`: a local orientation at every point,
+that is a generator of the integral local homology $`H_d(M, M \setminus \{x\}; \mathbb{Z})`, such
+that transport along every path class carries the local orientation at its start to the local
+orientation at its end. In the dimension of {lean}`M` this is an orientation of the manifold
+{lean}`M` in the sense of Hatcher.
+-/
 structure HomologicalOrientation where
   /-- The local orientation at each point. -/
   toFun (x : M) : LocalOrientation M x d
@@ -137,7 +147,7 @@ instance : InvolutiveNeg (HomologicalOrientation M E d) where
 theorem neg_apply (o : HomologicalOrientation M E d) (x : M) : (-o) x = -o x :=
   (rfl)
 
-/-- **An orientation of a connected manifold is determined by its value at one point.** -/
+/-- *An orientation of a connected manifold is determined by its value at one point.* -/
 theorem eq_of_apply_eq [ConnectedSpace M] {o o' : HomologicalOrientation M E d} {x : M}
     (h : o x = o' x) : o = o' := by
   have := ChartedSpace.locallyPathConnectedSpace E M
@@ -149,7 +159,7 @@ theorem eq_of_apply_eq [ConnectedSpace M] {o o' : HomologicalOrientation M E d} 
   have hf := congrArg (localOrientationTransport M E d f) h
   rwa [localOrientationTransport_apply, localOrientationTransport_apply] at hf
 
-/-- **A connected manifold has at most two orientations**: in the dimension of the manifold, any
+/-- *A connected manifold has at most two orientations*: in the dimension of the manifold, any
 two orientations of a connected manifold agree up to reversal. -/
 theorem eq_or_eq_neg [ConnectedSpace M] (hd : finrank ℝ E = d)
     (o o' : HomologicalOrientation M E d) : o' = o ∨ o' = -o := by
@@ -164,7 +174,7 @@ theorem neg_ne [Nonempty M] (hd : finrank ℝ E = d) (o : HomologicalOrientation
   exact fun h ↦ LocalOrientation.neg_ne hd (o x) (DFunLike.congr_fun h x)
 
 /-- In the dimension of the manifold, a local orientation has infinite order: integral multiples
-of `o x` with distinct coefficients are distinct. -/
+of {lean}`o x` with distinct coefficients are distinct. -/
 theorem zsmul_left_injective (hd : finrank ℝ E = d) (o : HomologicalOrientation M E d) (x : M) :
     Function.Injective fun c : ℤ ↦ c • (o x).val := by
   subst hd
@@ -177,9 +187,9 @@ section Transport
 
 variable [PathConnectedSpace M]
 
-/-- **Orientations by transport.** On a path-connected manifold, a local orientation `z` at `x`
-whose transport along path classes from `x` depends only on their end extends, by transport along
-paths, to an orientation. -/
+/-- *Orientations by transport.* On a path-connected manifold, a local orientation {lean}`z` at
+{lean}`x` whose transport along path classes from {lean}`x` depends only on their end extends, by
+transport along paths, to an orientation. -/
 def ofLocalOrientationTransport (x : M) (z : LocalOrientation M x d)
     (h : ∀ {y : FundamentalGroupoid M} (f g : FundamentalGroupoid.mk x ⟶ y),
       localOrientationTransport M E d f z = localOrientationTransport M E d g z) :
@@ -191,8 +201,8 @@ def ofLocalOrientationTransport (x : M) (z : LocalOrientation M x d)
     rw [← Equiv.trans_apply, ← localOrientationTransport_comp]
     exact h _ _
 
-/-- The orientation obtained by transport from a local orientation `z` at `x` is, at `y`, the
-transport of `z` along any path class from `x` to `y`. -/
+/-- The orientation obtained by transport from a local orientation {lean}`z` at {lean}`x` is, at
+{lean}`y`, the transport of {lean}`z` along any path class from {lean}`x` to {lean}`y`. -/
 theorem ofLocalOrientationTransport_apply (x : M) (z : LocalOrientation M x d)
     (h : ∀ {y : FundamentalGroupoid M} (f g : FundamentalGroupoid.mk x ⟶ y),
       localOrientationTransport M E d f z = localOrientationTransport M E d g z) (y : M)
@@ -200,7 +210,8 @@ theorem ofLocalOrientationTransport_apply (x : M) (z : LocalOrientation M x d)
     ofLocalOrientationTransport x z h y = localOrientationTransport M E d f z :=
   h _ f
 
-/-- The orientation obtained by transport from a local orientation `z` at `x` is `z` at `x`. -/
+/-- The orientation obtained by transport from a local orientation {lean}`z` at {lean}`x` is
+{lean}`z` at {lean}`x`. -/
 @[simp]
 theorem ofLocalOrientationTransport_apply_self (x : M) (z : LocalOrientation M x d)
     (h : ∀ {y : FundamentalGroupoid M} (f g : FundamentalGroupoid.mk x ⟶ y),
@@ -215,7 +226,7 @@ section SimplyConnected
 
 variable [SimplyConnectedSpace M]
 
-/-- In a simply connected manifold, transport along a path class from `x` depends only on its
+/-- In a simply connected manifold, transport along a path class from {lean}`x` depends only on its
 end, since all path classes with the same ends are equal. -/
 private theorem localOrientationTransport_eq_of_simplyConnectedSpace {x : M}
     (z : LocalOrientation M x d) {y : FundamentalGroupoid M} (f g : FundamentalGroupoid.mk x ⟶ y) :
@@ -223,21 +234,22 @@ private theorem localOrientationTransport_eq_of_simplyConnectedSpace {x : M}
   congrArg (localOrientationTransport M E d · z)
     (Subsingleton.elim (α := Path.Homotopic.Quotient x _) f g)
 
-/-- **Orientations of a simply connected manifold.** A local orientation at one point extends, by
+/-- *Orientations of a simply connected manifold.* A local orientation at one point extends, by
 transport along paths, to an orientation; all paths between two points are homotopic, so the
 transport does not depend on the path. -/
 def ofSimplyConnectedSpace (x : M) (z : LocalOrientation M x d) : HomologicalOrientation M E d :=
   ofLocalOrientationTransport x z (localOrientationTransport_eq_of_simplyConnectedSpace z)
 
-/-- The orientation extending a local orientation `z` at `x` is, at `y`, the transport of `z`
-along any path from `x` to `y`. -/
+/-- The orientation extending a local orientation {lean}`z` at {lean}`x` is, at {lean}`y`, the
+transport of {lean}`z` along any path from {lean}`x` to {lean}`y`. -/
 theorem ofSimplyConnectedSpace_apply (x : M) (z : LocalOrientation M x d) (y : M)
     (f : FundamentalGroupoid.mk x ⟶ FundamentalGroupoid.mk y) :
     ofSimplyConnectedSpace (E := E) x z y = localOrientationTransport M E d f z :=
   ofLocalOrientationTransport_apply x z (localOrientationTransport_eq_of_simplyConnectedSpace z)
     y f
 
-/-- The orientation extending a local orientation `z` at `x` is `z` at `x`. -/
+/-- The orientation extending a local orientation {lean}`z` at {lean}`x` is {lean}`z` at {lean}`x`.
+-/
 @[simp]
 theorem ofSimplyConnectedSpace_apply_self (x : M) (z : LocalOrientation M x d) :
     ofSimplyConnectedSpace (E := E) x z x = z :=
@@ -256,8 +268,8 @@ section TotallyDisconnected
 
 variable [TotallyDisconnectedSpace M]
 
-/-- **On a totally disconnected space every family of local orientations is a homological
-orientation**: every path is constant, so the only path classes are the identities, along which
+/-- *On a totally disconnected space every family of local orientations is a homological
+orientation*: every path is constant, so the only path classes are the identities, along which
 transport is the identity. -/
 def ofTotallyDisconnectedSpace
     (o : ∀ x : M, LocalOrientation M x d) : HomologicalOrientation M E d where
@@ -290,9 +302,9 @@ open MonoidalCategory
 variable {M E : Type} [TopologicalSpace M] [T2Space M]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M] {d : ℕ}
 
-/-- **The local homology in the dimension is infinite cyclic.** In the dimension of the manifold,
-`c ↦ c • o x` identifies `ℤ` with the local homology `H_d(M, M ∖ {x}; ℤ)`, generated by the local
-orientation `o x`. -/
+/-- *The local homology in the dimension is infinite cyclic.* In the dimension of the manifold,
+$`c \mapsto c \cdot o x` identifies $`\mathbb{Z}` with the local homology
+$`H_d(M, M \setminus \{x\}; \mathbb{Z})`, generated by the local orientation {lean}`o x`. -/
 def localOrientationEquiv (o : HomologicalOrientation M E d) (hd : finrank ℝ E = d) (x : M) :
     ℤ ≃ₗ[ℤ] (localHomology (A := ModuleCat.{0} ℤ) (ModuleCat.of ℤ (ULift.{0} ℤ)) ({x} : Set M) d) :=
   LocalOrientation.linearEquiv hd (o x)
@@ -307,9 +319,10 @@ theorem localOrientationEquiv_symm_apply_self (o : HomologicalOrientation M E d)
     (hd : finrank ℝ E = d) (x : M) : (o.localOrientationEquiv hd x).symm (o x).val = 1 :=
   LocalOrientation.linearEquiv_symm_apply_self hd (o x)
 
-/-- **Tensoring with a local orientation is injective.** In the dimension of the manifold, the
-local homology `H_d(M, M ∖ {x}; ℤ)` is infinite cyclic, generated by the local orientation `o x`,
-so `o x ⊗ a` vanishes only for `a = 0`, for `a` in any `ℤ`-module. -/
+/-- *Tensoring with a local orientation is injective.* In the dimension of the manifold, the local
+homology $`H_d(M, M \setminus \{x\}; \mathbb{Z})` is infinite cyclic, generated by the local
+orientation {lean}`o x`, so $`o x \otimes a` vanishes only for $`a = 0`, for {lean}`a` in any
+$`\mathbb{Z}`-module. -/
 theorem apply_tmul_ne_zero (hd : finrank ℝ E = d) (o : HomologicalOrientation M E d) (x : M)
     {N : ModuleCat.{0} ℤ} {a : N} (ha : a ≠ 0) :
     ((o x).val ⊗ₜ[ℤ] a : ((localHomology (A := ModuleCat.{0} ℤ) (ModuleCat.of ℤ (ULift.{0} ℤ))

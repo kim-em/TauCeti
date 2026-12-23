@@ -14,96 +14,103 @@ public import TauCeti.AlgebraicTopology.Singular.Triple
 public import TauCeti.Analysis.Convex.Star
 public import TauCeti.Topology.Category.TopCat.Fiber
 public import TauCeti.Topology.Homotopy.Punctured.StarConvex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homology of a Serre fibration over a disk, relative to the boundary sphere
 
-Let `p : E → K` be a Serre fibration whose base `K` is a convex neighbourhood of `0` in a real
-normed space `V` of finite dimension `r`, and let `F = p⁻¹(0)` be the fibre over `0`. This file
-computes the relative singular homology of `E` modulo the part of `E` over `K ∖ {0}`, with
-coefficients in a module `M` over a ring `R`:
+Let $`p : E \to K` be a Serre fibration whose base $`K` is a convex neighbourhood of $`0` in a real
+normed space $`V` of finite dimension $`r`, and let $`F = p^{-1}(0)` be the fibre over $`0`. This
+file computes the relative singular homology of $`E` modulo the part of $`E` over
+$`K \setminus \{0\}`, with coefficients in a module $`M` over a ring $`R`:
 
-* `Hₘ(E, p⁻¹(K ∖ {0}); M) = 0` for `m < r`
-  (`TauCeti.TopCat.isZero_singularHomology_preimage_ne_zero`);
-* `Hₙ₊ᵣ(E, p⁻¹(K ∖ {0}); M) ≅ Hₙ(F; M)`
-  (`TauCeti.TopCat.singularHomologyPreimageNeZeroIso`).
+* $`H_m(E, p^{-1}(K \setminus \{0\}); M) = 0` for $`m < r`
+  ({forward}`TauCeti.TopCat.isZero_singularHomology_preimage_ne_zero`);
+* $`H_{n+r}(E, p^{-1}(K \setminus \{0\}); M) \cong H_n(F; M)`
+  ({forward}`TauCeti.TopCat.singularHomologyPreimageNeZeroIso`).
 
-For the closed unit ball `Dʳ` of `V`, the part of `E` over the punctured ball and the part over the
-unit sphere `Sʳ⁻¹` have the same homology, since the punctured ball deforms radially onto the
-sphere. Hence, for a Serre fibration `p : E → Dʳ`,
+For the closed unit ball $`D^r` of $`V`, the part of $`E` over the punctured ball and the part over
+the unit sphere $`S^{r-1}` have the same homology, since the punctured ball deforms radially onto
+the sphere. Hence, for a Serre fibration $`p : E \to D^r`,
 
-* `Hₘ(E, p⁻¹(Sʳ⁻¹); M) = 0` for `m < r`
-  (`TauCeti.TopCat.isZero_singularHomology_preimage_sphere`);
-* `Hₙ₊ᵣ(E, p⁻¹(Sʳ⁻¹); M) ≅ Hₙ(F; M)` (`TauCeti.TopCat.singularHomologyPreimageSphereIso`).
+* $`H_m(E, p^{-1}(S^{r-1}); M) = 0` for $`m < r`
+  ({forward}`TauCeti.TopCat.isZero_singularHomology_preimage_sphere`);
+* $`H_{n+r}(E, p^{-1}(S^{r-1}); M) \cong H_n(F; M)`
+  ({forward}`TauCeti.TopCat.singularHomologyPreimageSphereIso`).
 
-This is the computation over a single cell behind the first page of the Serre spectral sequence
-of a fibration over a CW complex: pulled back along the characteristic map of an `r`-cell, the
-fibration becomes a Serre fibration over `Dʳ`, and the relative homology of the cell's part of the
-filtration is the homology of the fibre, shifted by `r`. For the product bundle `B × V → V` the
-same computation is `TauCeti.prodThomPairSingularHomologyIso`.
+This is the computation over a single cell behind the first page of the Serre spectral sequence of a
+fibration over a CW complex: pulled back along the characteristic map of an $`r`-cell, the fibration
+becomes a Serre fibration over $`D^r`, and the relative homology of the cell's part of the
+filtration is the homology of the fibre, shifted by $`r`. For the product bundle $`B \times V \to V`
+the same computation is
+{name (scope := "TauCeti.AlgebraicTopology.Singular.ProdThomPair")}`TauCeti.prodThomPairSingularHomologyIso`.
 
 ## The argument
 
-Everything rests on one vanishing statement for an arbitrary base `B`
-(`TauCeti.TopCat.isZero_singularHomology_preimage_of_deformation`): if `B` deforms into `A ⊆ B`
-in the weak sense (by a homotopy starting at the identity, ending in `A`, and keeping `A` in `A`),
-then `H_*(E, p⁻¹(A); M) = 0`.
+Everything rests on one vanishing statement for an arbitrary base $`B`
+({name}`TauCeti.TopCat.isZero_singularHomology_preimage_of_deformation`): if $`B` deforms into
+$`A \subseteq B` in the weak sense (by a homotopy starting at the identity, ending in $`A`, and
+keeping $`A` in $`A`), then $`H_*(E, p^{-1}(A); M) = 0`.
 
-The computation then removes one dimension at a time, along the extensions `W ⊆ W'` of
-`Submodule.LineExtension`: `W' = W ⊕ ℝv` with a functional `φ` on `W'` whose kernel is `W` and
-which is `1` at `v`. The part of `E` over `K ∖ W` is the union of the open parts over the
-complements in `K` of the two closed half-subspaces `{x ∈ W' | ±φ x ≤ 0}`, which intersect in the
-part over `K ∖ W'`. Each of these complements is star-convex about a small positive multiple of
-`±v`, so `K` deforms into it along straight lines (`ContinuousMap.Homotopy.affine`), and `E`
-modulo the part over it is acyclic. The relative Mayer–Vietoris sequence then gives
-`Hₙ₊₁(E, p⁻¹(K ∖ W)) ≅ Hₙ(E, p⁻¹(K ∖ W'))`; this chain of steps is the general computation
-`TauCeti.subspaceComplPairSingularHomologyIso`, applied to the composite `E → K → V`. After `r`
-steps from `W = 0` the subspace is all of
-`V`, the part of `E` over `K ∖ V` is empty, and `Hₙ(E) ≅ Hₙ(F)` because `K` contracts onto `0`
+The computation then removes one dimension at a time, along the extensions $`W \subseteq W'` of
+{name}`Submodule.LineExtension`: $`W' = W \oplus \mathbb{R}v` with a functional $`\varphi` on $`W'`
+whose kernel is $`W` and which is $`1` at $`v`. The part of $`E` over $`K \setminus W` is the union
+of the open parts over the complements in $`K` of the two closed half-subspaces
+$`\{x \in W' \mid \pm\varphi(x) \le 0\}`, which intersect in the part over $`K \setminus W'`. Each
+of these complements is star-convex about a small positive multiple of $`\pm v`, so $`K` deforms
+into it along straight lines ({name}`ContinuousMap.Homotopy.affine`), and $`E` modulo the part over
+it is acyclic. The relative Mayer–Vietoris sequence then gives
+$`H_{n+1}(E, p^{-1}(K \setminus W)) \cong H_n(E, p^{-1}(K \setminus W'))`; this chain of steps is
+the general computation {name}`TauCeti.subspaceComplPairSingularHomologyIso`, applied to the
+composite $`E \to K \to V`. After $`r` steps from $`W = 0` the subspace is all of $`V`, the part of
+$`E` over $`K \setminus V` is empty, and $`H_n(E) \cong H_n(F)` because $`K` contracts onto $`0`
 along straight lines. Over the closed unit ball, the radial deformation
-`StarConvex.radialHomotopy` of the punctured ball onto the sphere passes from `K ∖ {0}` to
-`Sʳ⁻¹`.
+{name}`StarConvex.radialHomotopy` of the punctured ball onto the sphere passes from
+$`K \setminus \{0\}` to $`S^{r-1}`.
 
 ## Main results
 
-* `TauCeti.TopCat.isZero_singularHomology_preimage_of_starConvex`,
-  `TauCeti.TopCat.isZero_singularHomology_preimage_compl_setOf_mem_and_nonpos`,
-  `TauCeti.TopCat.isZero_singularHomology_preimage_ne_zero_preimage_sphere`: the acyclic pairs from
-  which the computation is assembled, also used for the cohomological computation
-  `TauCeti.TopCat.singularCohomologyPreimageSphereIso`.
-* `TauCeti.TopCat.SerreDisk.proj`, `TauCeti.TopCat.SerreDisk.pair`,
-  `TauCeti.TopCat.SerreDisk.botIso` and their naturality
-  `TauCeti.TopCat.SerreDisk.proj_apply_of_comp_eq`,
-  `TauCeti.TopCat.SerreDisk.botIso_hom_naturality`: the projection `E → K → V` and the pairs it
-  defines, shared with the cohomological computation.
-* `TauCeti.TopCat.isZero_singularHomology_preimage_ne_zero`,
-  `TauCeti.TopCat.singularHomologyPreimageNeZeroIso`: the relative homology of `E` modulo the part
-  over `K ∖ {0}`.
-* `TauCeti.TopCat.isZero_singularHomology_preimage_sphere`,
-  `TauCeti.TopCat.singularHomologyPreimageSphereIso`: the relative homology of `E` modulo the part
-  over the boundary sphere, for a Serre fibration over the closed unit ball.
-* `TauCeti.TopCat.singularHomologyPreimageNeZeroIso_hom_naturality`,
-  `TauCeti.TopCat.singularHomologyPreimageSphereIso_hom_naturality`: both isomorphisms are natural
-  in maps of fibrations over the base, which induce the maps of the fibres over `0`.
-* `TauCeti.TopCat.singularHomologyPreimageNeZeroIso_hom_coefficient_naturality`,
-  `TauCeti.TopCat.singularHomologyPreimageSphereIso_hom_coefficient_naturality`: both isomorphisms
-  are natural in the coefficient module. In particular a morphism `R ⟶ M` out of the ring acts in
-  the same way on the relative homology of the total space and on the homology of the fibre.
-* `TauCeti.TopCat.singularHomologyPreimageNeZeroRelIso`: the same computation relative to an open
-  set `A ⊆ E`, `Hₘ(E, A ∪ p⁻¹(K ∖ {0}); M) ≅ Hₙ(E, A; M)`, when `E` is acyclic modulo `A` and the
-  part over the complement of every closed half-subspace.
-* `TauCeti.TopCat.singularHomologyPreimageNeZeroIso_hom_comp_homologyMap_comp_singularHomologyπ`:
-  it is compatible with `TauCeti.TopCat.singularHomologyPreimageNeZeroIso` through the inclusion
-  of the fibre and the map `Hₙ(E) → Hₙ(E, A)`.
+* {forward}`TauCeti.TopCat.isZero_singularHomology_preimage_of_starConvex`,
+  {forward}`TauCeti.TopCat.isZero_singularHomology_preimage_compl_setOf_mem_and_nonpos`,
+  {forward}`TauCeti.TopCat.isZero_singularHomology_preimage_ne_zero_preimage_sphere`: the acyclic
+  pairs from which the computation is assembled, also used for the cohomological computation
+  {name (scope := "TauCeti.AlgebraicTopology.Cohomology.Fibration.Disk")}`TauCeti.TopCat.singularCohomologyPreimageSphereIso`.
+* {forward}`TauCeti.TopCat.SerreDisk.proj`, {forward}`TauCeti.TopCat.SerreDisk.pair`,
+  {forward}`TauCeti.TopCat.SerreDisk.botIso` and their naturality
+  {forward}`TauCeti.TopCat.SerreDisk.proj_apply_of_comp_eq`,
+  {forward}`TauCeti.TopCat.SerreDisk.botIso_hom_naturality`: the projection $`E \to K \to V` and the
+  pairs it defines, shared with the cohomological computation.
+* {forward}`TauCeti.TopCat.isZero_singularHomology_preimage_ne_zero`,
+  {forward}`TauCeti.TopCat.singularHomologyPreimageNeZeroIso`: the relative homology of $`E` modulo
+  the part over $`K \setminus \{0\}`.
+* {forward}`TauCeti.TopCat.isZero_singularHomology_preimage_sphere`,
+  {forward}`TauCeti.TopCat.singularHomologyPreimageSphereIso`: the relative homology of $`E` modulo
+  the part over the boundary sphere, for a Serre fibration over the closed unit ball.
+* {forward}`TauCeti.TopCat.singularHomologyPreimageNeZeroIso_hom_naturality`,
+  {forward}`TauCeti.TopCat.singularHomologyPreimageSphereIso_hom_naturality`: both isomorphisms are
+  natural in maps of fibrations over the base, which induce the maps of the fibres over $`0`.
+* {forward}`TauCeti.TopCat.singularHomologyPreimageNeZeroIso_hom_coefficient_naturality`,
+  {forward}`TauCeti.TopCat.singularHomologyPreimageSphereIso_hom_coefficient_naturality`: both
+  isomorphisms are natural in the coefficient module. In particular a morphism
+  $`R \longrightarrow M` out of the ring acts in the same way on the relative homology of the total
+  space and on the homology of the fibre.
+* {forward}`TauCeti.TopCat.singularHomologyPreimageNeZeroRelIso`: the same computation relative to
+  an open set $`A \subseteq E`, $`H_m(E, A \cup p^{-1}(K \setminus \{0\}); M) \cong H_n(E, A; M)`,
+  when $`E` is acyclic modulo $`A` and the part over the complement of every closed half-subspace.
+* {forward}`TauCeti.TopCat.singularHomologyPreimageNeZeroIso_hom_comp_homologyMap_comp_singularHomologyπ`:
+  it is compatible with {forward}`TauCeti.TopCat.singularHomologyPreimageNeZeroIso` through the
+  inclusion of the fibre and the map $`H_n(E) \to H_n(E, A)`.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   Chapter II.
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 4.D, the proof of Theorem 4D.10.
 * A. Hatcher,
-  [*Spectral Sequences in Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf),
+  [_Spectral Sequences in Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf),
   Chapter 1, Section 1.1 (the homology spectral sequence).
 -/
 
@@ -123,10 +130,10 @@ namespace TopCat
 variable {V : Type u} [NormedAddCommGroup V] [NormedSpace ℝ V] {K : Set V}
   {E : _root_.TopCat.{u}} {p : E ⟶ _root_.TopCat.of K} {R : Type*} [Ring R] (M : ModuleCat.{u} R)
 
-/-- **A Serre fibration over a convex set is acyclic modulo the part over a star-convex set.** Let
-`p : E ⟶ K` be a Serre fibration over a convex set `K`, and `S ⊆ V` star-convex about a point
-`c ∈ K ∩ S`. Then `Hₘ(E, p⁻¹(K ∩ S); M) = 0` for every `m`: `K` deforms into `K ∩ S` along straight
-lines towards `c`. -/
+/-- *A Serre fibration over a convex set is acyclic modulo the part over a star-convex set.* Let
+$`p : E \longrightarrow K` be a Serre fibration over a convex set {lean}`K`, and $`S \subseteq V`
+star-convex about a point $`c \in K \cap S`. Then $`H_m(E, p^{-1}(K \cap S); M) = 0` for every
+{lean}`m`: {lean}`K` deforms into $`K \cap S` along straight lines towards {lean}`c`. -/
 theorem isZero_singularHomology_preimage_of_starConvex (hp : serreFibrations p) (hK : Convex ℝ K)
     {c : V} (hc : c ∈ K) {S : Set V} (hS : StarConvex ℝ c S) (hcS : c ∈ S) (m : ℕ) :
     IsZero ((TopPair.ofSubset (p ⁻¹' {x : K | (x : V) ∈ S})).singularHomology M m) :=
@@ -141,11 +148,13 @@ theorem isZero_singularHomology_preimage_of_starConvex (hp : serreFibrations p) 
       rw [add_comm]
       exact hS hx t.property.1 (sub_nonneg.2 t.property.2) (add_sub_cancel _ _)) M m
 
-/-- **A Serre fibration over a convex neighbourhood of `0` is acyclic modulo the part over the
-complement of a closed half-subspace.** Let `p : E ⟶ K` be a Serre fibration over a convex
-neighbourhood `K` of `0`, `W` a subspace of `V` and `φ` a functional with `φ v = 1` for some
-`v ∈ W`. Then `Hₘ(E, p⁻¹(K ∖ {y ∈ W | φ y ≤ 0}); M) = 0` for every `m`: the complement of the
-closed half-subspace is star-convex about a point of `K` on the open half-line through `v`. -/
+/-- *A Serre fibration over a convex neighbourhood of $`0` is acyclic modulo the part over the
+complement of a closed half-subspace.* Let $`p : E \longrightarrow K` be a Serre fibration over a
+convex neighbourhood {lean}`K` of $`0`, {lean}`W` a subspace of {lean}`V` and {lean}`φ` a functional
+with {lean}`φ v = 1` for some $`v \in W`. Then
+$`H_m(E, p^{-1}(K \setminus \{y \in W \mid \varphi(y) \le 0\}); M) = 0` for every {lean}`m`: the
+complement of the closed half-subspace is star-convex about a point of {lean}`K` on the open
+half-line through {lean}`v`. -/
 theorem isZero_singularHomology_preimage_compl_setOf_mem_and_nonpos (hp : serreFibrations p)
     (hK : Convex ℝ K) (hK₀ : K ∈ 𝓝 (0 : V)) (W : Submodule ℝ V) (φ : V →ₗ[ℝ] ℝ) (v : V)
     (hv : v ∈ W) (hφv : φ v = 1) (m : ℕ) :
@@ -157,30 +166,31 @@ theorem isZero_singularHomology_preimage_compl_setOf_mem_and_nonpos (hp : serreF
 
 namespace SerreDisk
 
-/-- The composite `E → K → V` of the fibration with the inclusion of the base. The preimage
-under it of a set `S ⊆ V` is the part of `E` over `K ∩ S`
-(`TauCeti.TopCat.SerreDisk.preimage_proj`). -/
+/-- The composite $`E \to K \to V` of the fibration with the inclusion of the base. The preimage
+under it of a set $`S \subseteq V` is the part of {lean}`E` over $`K \cap S`
+({forward}`TauCeti.TopCat.SerreDisk.preimage_proj`). -/
 abbrev proj (p : E ⟶ _root_.TopCat.of K) : C(E, V) :=
   ⟨fun e ↦ (p e : V), continuous_subtypeVal.comp p.hom.continuous⟩
 
 omit [NormedSpace ℝ V] in
-/-- The projection `E → K → V` sends a point of `E` to its image in the base, read in `V`. -/
+/-- The projection $`E \to K \to V` sends a point of {lean}`E` to its image in the base, read in
+{lean}`V`. -/
 lemma proj_apply (p : E ⟶ _root_.TopCat.of K) (e : E) : proj p e = p e :=
   (rfl)
 
 omit [NormedSpace ℝ V] in
-/-- The preimage of a set `S ⊆ V` under the projection `E → K → V` is the part of `E` over
-`K ∩ S`. -/
+/-- The preimage of a set $`S \subseteq V` under the projection $`E \to K \to V` is the part of
+{lean}`E` over $`K \cap S`. -/
 lemma preimage_proj (p : E ⟶ _root_.TopCat.of K) (S : Set V) :
     proj p ⁻¹' S = p ⁻¹' {x : K | (x : V) ∈ S} :=
   (rfl)
 
-/-- The pair `(E, p⁻¹(K ∖ W))`. -/
+/-- The pair $`(E, p^{-1}(K \setminus W))`. -/
 abbrev pair (p : E ⟶ _root_.TopCat.of K) (W : Submodule ℝ V) : TopPair.{u} :=
   subspaceComplPair (proj p) ∅ W
 
-/-- The acyclicity hypothesis of `TauCeti.subspaceComplPairSingularHomologyIso` for the pairs
-`pair p`, with `A = ∅`. -/
+/-- The acyclicity hypothesis of {name}`TauCeti.subspaceComplPairSingularHomologyIso` for the pairs
+{lean}`pair p`, with $`A = \emptyset`. -/
 private lemma isZero_half (hp : serreFibrations p) (hK : Convex ℝ K) (hK₀ : K ∈ 𝓝 (0 : V))
     (W : Submodule ℝ V) (φ : V →ₗ[ℝ] ℝ) (v : V) (hv : v ∈ W) (hφv : φ v = 1) (m : ℕ) :
     IsZero ((TopPair.ofSubset (∅ ∪ proj p ⁻¹' {y | y ∈ W ∧ φ y ≤ 0}ᶜ)).singularHomology
@@ -188,8 +198,8 @@ private lemma isZero_half (hp : serreFibrations p) (hK : Convex ℝ K) (hK₀ : 
   rw [Set.empty_union, preimage_proj]
   exact isZero_singularHomology_preimage_compl_setOf_mem_and_nonpos M hp hK hK₀ W φ v hv hφv m
 
-/-- `Hₙ(E, ∅) ≅ Hₙ(F)`: the base contracts onto `0` along straight lines, so the inclusion of the
-fibre over `0` is a homology isomorphism. -/
+/-- $`H_n(E, \emptyset) \cong H_n(F)`: the base contracts onto $`0` along straight lines, so the
+inclusion of the fibre over $`0` is a homology isomorphism. -/
 private def emptyIso (hp : serreFibrations p) (hK : Convex ℝ K) (h₀ : (0 : V) ∈ K) (n : ℕ) :
     (pair p (⊤ : Submodule ℝ V)).singularHomology M n ≅
       ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{u} R) n).obj
@@ -202,8 +212,8 @@ private def emptyIso (hp : serreFibrations p) (hK : Convex ℝ K) (h₀ : (0 : V
       (TopPair.ofSubset (p ⁻¹' {x : K | (x : V) ∈ ({0} : Set V)})).map)
       M n)).symm
 
-/-- The inclusion of the fibre over `0` followed by `Hₙ(E) ⟶ Hₙ(E, ∅)` is the inverse of
-`emptyIso`. -/
+/-- The inclusion of the fibre over $`0` followed by $`H_n(E) \longrightarrow H_n(E, \emptyset)` is
+the inverse of {name}`emptyIso`. -/
 @[reassoc]
 private lemma homologyMap_comp_singularHomologyπ_eq_emptyIso_inv (hp : serreFibrations p)
     (hK : Convex ℝ K) (h₀ : (0 : V) ∈ K) (n : ℕ) :
@@ -214,7 +224,8 @@ private lemma homologyMap_comp_singularHomologyπ_eq_emptyIso_inv (hp : serreFib
   -- `{x | x = 0}` by definition of membership in a singleton.
   rfl
 
-/-- The identification of `(E, p⁻¹(K ∖ {0}))` with `(E, p⁻¹(K ∖ ⊥))`. -/
+/-- The identification of $`(E, p^{-1}(K \setminus \{0\}))` with $`(E, p^{-1}(K \setminus \bot))`.
+-/
 def botIso (p : E ⟶ _root_.TopCat.of K) :
     TopPair.ofSubset (p ⁻¹' {x : K | (x : V) ≠ 0}) ≅ pair p (⊥ : Submodule ℝ V) :=
   TopPair.ofSubsetIso (Homeomorph.refl _) fun e ↦ by
@@ -228,10 +239,10 @@ open SerreDisk
 
 variable [FiniteDimensional ℝ V]
 
-/-- **A Serre fibration over a convex neighbourhood of `0` has vanishing homology modulo the part
-over the punctured base, below the dimension.** Let `K` be a convex neighbourhood of `0` in a
-finite-dimensional real normed space `V`, and let `p : E ⟶ K` be a Serre fibration. Then
-`Hₘ(E, p⁻¹(K ∖ {0}); M) = 0` for every `m < dim V`. -/
+/-- *A Serre fibration over a convex neighbourhood of $`0` has vanishing homology modulo the part
+over the punctured base, below the dimension.* Let {lean}`K` be a convex neighbourhood of $`0` in a
+finite-dimensional real normed space {lean}`V`, and let $`p : E \longrightarrow K` be a Serre
+fibration. Then $`H_m(E, p^{-1}(K \setminus \{0\}); M) = 0` for every $`m < \dim V`. -/
 theorem isZero_singularHomology_preimage_ne_zero (hp : serreFibrations p) (hK : Convex ℝ K)
     (hK₀ : K ∈ 𝓝 (0 : V)) {m : ℕ} (hm : m < finrank ℝ V) :
     IsZero ((TopPair.ofSubset (p ⁻¹' {x : K | (x : V) ≠ 0})).singularHomology M m) :=
@@ -239,14 +250,15 @@ theorem isZero_singularHomology_preimage_ne_zero (hp : serreFibrations p) (hK : 
     (isZero_half M hp hK hK₀) m ⊥ (by simpa using hm)).of_iso
     (asIso (TopPair.singularHomologyMap (botIso p).hom M m))
 
-/-- **The homology of a Serre fibration over a convex neighbourhood of `0`, modulo the part over
-the punctured base, is the shifted homology of the fibre over `0`.** Let `K` be a convex
-neighbourhood of `0` in a real normed space `V` of finite dimension `r`, and let `p : E ⟶ K` be a
-Serre fibration. Then `Hₘ(E, p⁻¹(K ∖ {0}); M) ≅ Hₙ(p⁻¹(0); M)` for `m = n + r`.
+/-- *The homology of a Serre fibration over a convex neighbourhood of $`0`, modulo the part over the
+punctured base, is the shifted homology of the fibre over $`0`.* Let {lean}`K` be a convex
+neighbourhood of $`0` in a real normed space {lean}`V` of finite dimension $`r`, and let
+$`p : E \longrightarrow K` be a Serre fibration. Then
+$`H_m(E, p^{-1}(K \setminus \{0\}); M) \cong H_n(p^{-1}(0); M)` for $`m = n + r`.
 
-The isomorphism is the composite of `r` relative Mayer–Vietoris connecting morphisms, for a fixed
-choice of a flag of subspaces of `V` (`Submodule.lineExtension`), followed by the inverse of the
-homology isomorphism induced by the inclusion of the fibre. -/
+The isomorphism is the composite of $`r` relative Mayer–Vietoris connecting morphisms, for a fixed
+choice of a flag of subspaces of {lean}`V` ({name}`Submodule.lineExtension`), followed by the
+inverse of the homology isomorphism induced by the inclusion of the fibre. -/
 def singularHomologyPreimageNeZeroIso (hp : serreFibrations p) (hK : Convex ℝ K)
     (hK₀ : K ∈ 𝓝 (0 : V)) (n m : ℕ) (h : n + finrank ℝ V = m) :
     (TopPair.ofSubset (p ⁻¹' {x : K | (x : V) ≠ 0})).singularHomology M m ≅
@@ -268,15 +280,16 @@ private abbrev puncturedBall : Set (closedBall (0 : V) 1) := {x | (x : V) ≠ 0}
 private abbrev unitSphere : Set (closedBall (0 : V) 1) := {x | (x : V) ∈ sphere (0 : V) 1}
 
 omit [NormedSpace ℝ V] [FiniteDimensional ℝ V] in
-/-- The part of `E` over the unit sphere lies in the part over the punctured closed unit ball. -/
+/-- The part of {lean}`E` over the unit sphere lies in the part over the punctured closed unit ball.
+-/
 lemma preimage_sphere_subset_preimage_ne_zero
     (p : E ⟶ _root_.TopCat.of (closedBall (0 : V) 1)) :
     p ⁻¹' {x | (x : V) ∈ sphere (0 : V) 1} ⊆ p ⁻¹' {x | (x : V) ≠ 0} :=
   preimage_mono fun _ hx h ↦ by simp [h] at hx
 
-/-- The radial deformation of the punctured closed unit ball onto the unit sphere: the
-straight-line homotopy `StarConvex.radialHomotopy` from the radial projection to the identity, run
-backwards and read on the punctured ball as a subset of the closed unit ball. -/
+/-- The radial deformation of the punctured closed unit ball onto the unit sphere: the straight-line
+homotopy {name}`StarConvex.radialHomotopy` from the radial projection to the identity, run backwards
+and read on the punctured ball as a subset of the closed unit ball. -/
 private def radial : C(I × _root_.TopCat.of (puncturedBall (V := V)),
     _root_.TopCat.of (puncturedBall (V := V))) :=
   let H := ((convex_closedBall (0 : V) 1).starConvex
@@ -286,10 +299,10 @@ private def radial : C(I × _root_.TopCat.of (puncturedBall (V := V)),
     continuous_toFun := by fun_prop }
 
 omit [FiniteDimensional ℝ V] in
-/-- **A Serre fibration over a disk is acyclic over the punctured disk modulo the part over the
-boundary sphere.** Let `p : E ⟶ Dʳ` be a Serre fibration over the closed unit ball. Then
-`Hₘ(p⁻¹(Dʳ ∖ {0}), p⁻¹(Sʳ⁻¹); M) = 0` for every `m`: the punctured ball deforms radially onto the
-sphere. -/
+/-- *A Serre fibration over a disk is acyclic over the punctured disk modulo the part over the
+boundary sphere.* Let $`p : E \longrightarrow D^r` be a Serre fibration over the closed unit ball.
+Then $`H_m(p^{-1}(D^r \setminus \{0\}), p^{-1}(S^{r-1}); M) = 0` for every {lean}`m`: the punctured
+ball deforms radially onto the sphere. -/
 theorem isZero_singularHomology_preimage_ne_zero_preimage_sphere (hp : serreFibrations p)
     (m : ℕ) :
     IsZero ((TopTriple.innerPair.obj
@@ -318,10 +331,10 @@ private lemma isIso_totalToOuter (hp : serreFibrations p) (m : ℕ) :
     fun m' _ ↦ isZero_singularHomology_preimage_ne_zero_preimage_sphere M hp m'
 
 omit [FiniteDimensional ℝ V] in
-/-- **Over a disk, the part over the boundary sphere and the part off the centre have the same
-relative homology.** For a Serre fibration `p : E ⟶ Dʳ` over the closed unit ball, the inclusion
-`(E, p⁻¹(Sʳ⁻¹)) ⟶ (E, p⁻¹(Dʳ ∖ {0}))` induces isomorphisms on relative singular homology, with
-coefficients in any module `M`. -/
+/-- *Over a disk, the part over the boundary sphere and the part off the centre have the same
+relative homology.* For a Serre fibration $`p : E \longrightarrow D^r` over the closed unit ball,
+the inclusion $`(E, p^{-1}(S^{r-1})) \longrightarrow (E, p^{-1}(D^r \setminus \{0\}))` induces
+isomorphisms on relative singular homology, with coefficients in any module {lean}`M`. -/
 theorem isIso_singularHomologyMap_ofSubsetMap_preimage_sphere (hp : serreFibrations p) (m : ℕ) :
     IsIso (TopPair.singularHomologyMap
       (TopPair.ofSubsetMap (B := p ⁻¹' {x | (x : V) ∈ sphere (0 : V) 1})
@@ -330,9 +343,10 @@ theorem isIso_singularHomologyMap_ofSubsetMap_preimage_sphere (hp : serreFibrati
   have := isIso_totalToOuter M hp m
   rwa [TopTriple.totalToOuter_app_ofSubset] at this
 
-/-- **A Serre fibration over a disk has vanishing homology modulo the part over the boundary
-sphere, below the dimension.** Let `p : E ⟶ Dʳ` be a Serre fibration over the closed unit ball of
-a real normed space of finite dimension `r`. Then `Hₘ(E, p⁻¹(Sʳ⁻¹); M) = 0` for every `m < r`. -/
+/-- *A Serre fibration over a disk has vanishing homology modulo the part over the boundary sphere,
+below the dimension.* Let $`p : E \longrightarrow D^r` be a Serre fibration over the closed unit
+ball of a real normed space of finite dimension $`r`. Then $`H_m(E, p^{-1}(S^{r-1}); M) = 0` for
+every $`m < r`. -/
 theorem isZero_singularHomology_preimage_sphere (hp : serreFibrations p) {m : ℕ}
     (hm : m < finrank ℝ V) :
     IsZero ((TopPair.ofSubset (p ⁻¹' {x | (x : V) ∈ sphere (0 : V) 1})).singularHomology M m) :=
@@ -340,13 +354,14 @@ theorem isZero_singularHomology_preimage_sphere (hp : serreFibrations p) {m : �
     (closedBall_mem_nhds 0 one_pos) hm).of_iso
     (@asIso _ _ _ _ _ (isIso_totalToOuter M hp m))
 
-/-- **The homology of a Serre fibration over a disk, modulo the part over the boundary sphere, is
-the shifted homology of the fibre over the centre.** Let `p : E ⟶ Dʳ` be a Serre fibration over
-the closed unit ball of a real normed space of finite dimension `r`. Then
-`Hₘ(E, p⁻¹(Sʳ⁻¹); M) ≅ Hₙ(p⁻¹(0); M)` for `m = n + r`.
+/-- *The homology of a Serre fibration over a disk, modulo the part over the boundary sphere, is the
+shifted homology of the fibre over the centre.* Let $`p : E \longrightarrow D^r` be a Serre
+fibration over the closed unit ball of a real normed space of finite dimension $`r`. Then
+$`H_m(E, p^{-1}(S^{r-1}); M) \cong H_n(p^{-1}(0); M)` for $`m = n + r`.
 
-The isomorphism is the map induced by the inclusion `(E, p⁻¹(Sʳ⁻¹)) ⟶ (E, p⁻¹(Dʳ ∖ {0}))`
-followed by `TauCeti.TopCat.singularHomologyPreimageNeZeroIso`. -/
+The isomorphism is the map induced by the inclusion
+$`(E, p^{-1}(S^{r-1})) \longrightarrow (E, p^{-1}(D^r \setminus \{0\}))` followed by
+{name}`TauCeti.TopCat.singularHomologyPreimageNeZeroIso`. -/
 def singularHomologyPreimageSphereIso (hp : serreFibrations p) (n m : ℕ)
     (h : n + finrank ℝ V = m) :
     (TopPair.ofSubset (p ⁻¹' {x | (x : V) ∈ sphere (0 : V) 1})).singularHomology M m ≅
@@ -369,11 +384,13 @@ namespace SerreDisk
 variable {p' : E' ⟶ _root_.TopCat.of K} {f : E ⟶ E'}
 
 omit [NormedSpace ℝ V] [FiniteDimensional ℝ V] in
-/-- A map `f` over the base commutes with the projections `E → K → V` and `E' → K → V`. -/
+/-- A map {lean}`f` over the base commutes with the projections $`E \to K \to V` and
+$`E' \to K \to V`. -/
 lemma proj_apply_of_comp_eq (hf : f ≫ p' = p) (e : E) : proj p' (f e) = proj p e :=
   congrArg Subtype.val (ConcreteCategory.congr_hom hf e)
 
-/-- The map of pairs `(E, p⁻¹(K ∖ W)) ⟶ (E', p'⁻¹(K ∖ W))` induced by a map `f` over `K`. -/
+/-- The map of pairs $`(E, p^{-1}(K \setminus W)) \longrightarrow (E', p'^{-1}(K \setminus W))`
+induced by a map {lean}`f` over {lean}`K`. -/
 private abbrev pairMap (hf : f ≫ p' = p) (W : Submodule ℝ V) : pair p W ⟶ pair p' W :=
   subspaceComplPairMap f (proj_apply_of_comp_eq hf) (mapsTo_empty _ _) W
 
@@ -421,7 +438,7 @@ private lemma emptyIso_hom_naturality (hp : serreFibrations p) (hp' : serreFibra
   rw [← Iso.comp_inv_eq, Category.assoc, key, Iso.hom_inv_id_assoc]
 
 omit [FiniteDimensional ℝ V] in
-/-- The identification `TauCeti.TopCat.SerreDisk.botIso` is natural in maps over the base. -/
+/-- The identification {name}`TauCeti.TopCat.SerreDisk.botIso` is natural in maps over the base. -/
 lemma botIso_hom_naturality (hf : f ≫ p' = p) :
     (botIso p).hom ≫ subspaceComplPairMap f (proj_apply_of_comp_eq hf) (mapsTo_empty _ _) ⊥ =
       TopPair.ofSubsetMap f (f.mapsTo_preimage_of_comp_eq hf _) ≫ (botIso p').hom := by
@@ -434,12 +451,13 @@ end SerreDisk
 
 open SerreDisk
 
-/-- **The homology of a Serre fibration over a convex neighbourhood of `0`, modulo the part over
-the punctured base, is natural in maps of fibrations.** Let `p : E ⟶ K` and `p' : E' ⟶ K` be Serre
-fibrations and `f : E ⟶ E'` a map over `K`, restricting to `g` on the fibres over `0`. Under the
-isomorphisms `Hₘ(E, p⁻¹(K ∖ {0}); M) ≅ Hₙ(p⁻¹(0); M)` of
-`TauCeti.TopCat.singularHomologyPreimageNeZeroIso`, the map induced by `f` on relative homology is
-the map induced by `g` on the homology of the fibres. -/
+/-- *The homology of a Serre fibration over a convex neighbourhood of $`0`, modulo the part over the
+punctured base, is natural in maps of fibrations.* Let $`p : E \longrightarrow K` and
+$`p' : E' \longrightarrow K` be Serre fibrations and $`f : E \longrightarrow E'` a map over
+{lean}`K`, restricting to {lean}`g` on the fibres over $`0`. Under the isomorphisms
+$`H_m(E, p^{-1}(K \setminus \{0\}); M) \cong H_n(p^{-1}(0); M)` of
+{name}`TauCeti.TopCat.singularHomologyPreimageNeZeroIso`, the map induced by {lean}`f` on relative
+homology is the map induced by {lean}`g` on the homology of the fibres. -/
 @[reassoc]
 theorem singularHomologyPreimageNeZeroIso_hom_naturality {p' : E' ⟶ _root_.TopCat.of K}
     {f : E ⟶ E'} (hp : serreFibrations p) (hp' : serreFibrations p') (hK : Convex ℝ K)
@@ -462,11 +480,12 @@ theorem singularHomologyPreimageNeZeroIso_hom_naturality {p' : E' ⟶ _root_.Top
 variable {p : E ⟶ _root_.TopCat.of (closedBall (0 : V) 1)}
   {p' : E' ⟶ _root_.TopCat.of (closedBall (0 : V) 1)} {f : E ⟶ E'}
 
-/-- **The homology of a Serre fibration over a disk relative to the boundary sphere is natural in
-maps of fibrations.** Let `p : E ⟶ Dʳ` and `p' : E' ⟶ Dʳ` be Serre fibrations and `f : E ⟶ E'` a
-map over `Dʳ`, restricting to `g` on the fibres over the centre. Under the isomorphisms
-`Hₘ(E, p⁻¹(Sʳ⁻¹); M) ≅ Hₙ(p⁻¹(0); M)` of `TauCeti.TopCat.singularHomologyPreimageSphereIso`, the map
-induced by `f` on relative homology is the map induced by `g` on the homology of the fibres. -/
+/-- *The homology of a Serre fibration over a disk relative to the boundary sphere is natural in
+maps of fibrations.* Let $`p : E \longrightarrow D^r` and $`p' : E' \longrightarrow D^r` be Serre
+fibrations and $`f : E \longrightarrow E'` a map over $`D^r`, restricting to {lean}`g` on the fibres
+over the centre. Under the isomorphisms $`H_m(E, p^{-1}(S^{r-1}); M) \cong H_n(p^{-1}(0); M)` of
+{name}`TauCeti.TopCat.singularHomologyPreimageSphereIso`, the map induced by {lean}`f` on relative
+homology is the map induced by {lean}`g` on the homology of the fibres. -/
 @[reassoc]
 theorem singularHomologyPreimageSphereIso_hom_naturality (hp : serreFibrations p)
     (hp' : serreFibrations p') (hf : f ≫ p' = p)
@@ -514,8 +533,8 @@ variable {N : ModuleCat.{u} R} (φ : M ⟶ N)
 namespace SerreDisk
 
 omit [FiniteDimensional ℝ V] in
-/-- The identification `TauCeti.TopCat.SerreDisk.emptyIso` of `Hₙ(E, ∅)` with the homology of the
-fibre over `0` is natural in the coefficients. -/
+/-- The identification {name}`TauCeti.TopCat.SerreDisk.emptyIso` of $`H_n(E, \emptyset)` with the
+homology of the fibre over $`0` is natural in the coefficients. -/
 private lemma emptyIso_hom_coefficient_naturality (hp : serreFibrations p) (hK : Convex ℝ K)
     (h₀ : (0 : V) ∈ K) (n : ℕ) :
     (emptyIso M hp hK h₀ n).hom ≫
@@ -541,10 +560,11 @@ end SerreDisk
 
 open SerreDisk
 
-/-- **The homology of a Serre fibration over a convex neighbourhood of `0`, modulo the part over
-the punctured base, is natural in the coefficients.** Under the isomorphisms
-`Hₘ(E, p⁻¹(K ∖ {0}); M) ≅ Hₙ(p⁻¹(0); M)` of `TauCeti.TopCat.singularHomologyPreimageNeZeroIso`, a
-morphism of coefficient modules `φ : M ⟶ N` induces the same map on both sides. -/
+/-- *The homology of a Serre fibration over a convex neighbourhood of $`0`, modulo the part over the
+punctured base, is natural in the coefficients.* Under the isomorphisms
+$`H_m(E, p^{-1}(K \setminus \{0\}); M) \cong H_n(p^{-1}(0); M)` of
+{name}`TauCeti.TopCat.singularHomologyPreimageNeZeroIso`, a morphism of coefficient modules
+$`\varphi : M \longrightarrow N` induces the same map on both sides. -/
 @[reassoc]
 theorem singularHomologyPreimageNeZeroIso_hom_coefficient_naturality (hp : serreFibrations p)
     (hK : Convex ℝ K) (hK₀ : K ∈ 𝓝 (0 : V)) (n m : ℕ) (h : n + finrank ℝ V = m) :
@@ -562,10 +582,10 @@ theorem singularHomologyPreimageNeZeroIso_hom_coefficient_naturality (hp : serre
 
 variable {p : E ⟶ _root_.TopCat.of (closedBall (0 : V) 1)}
 
-/-- **The homology of a Serre fibration over a disk relative to the boundary sphere is natural in
-the coefficients.** Under the isomorphisms `Hₘ(E, p⁻¹(Sʳ⁻¹); M) ≅ Hₙ(p⁻¹(0); M)` of
-`TauCeti.TopCat.singularHomologyPreimageSphereIso`, a morphism of coefficient modules `φ : M ⟶ N`
-induces the same map on both sides. -/
+/-- *The homology of a Serre fibration over a disk relative to the boundary sphere is natural in the
+coefficients.* Under the isomorphisms $`H_m(E, p^{-1}(S^{r-1}); M) \cong H_n(p^{-1}(0); M)` of
+{name}`TauCeti.TopCat.singularHomologyPreimageSphereIso`, a morphism of coefficient modules
+$`\varphi : M \longrightarrow N` induces the same map on both sides. -/
 @[reassoc]
 theorem singularHomologyPreimageSphereIso_hom_coefficient_naturality (hp : serreFibrations p)
     (n m : ℕ) (h : n + finrank ℝ V = m) :
@@ -597,7 +617,8 @@ variable (p : E ⟶ _root_.TopCat.of K)
 
 variable (A : Set E)
 
-/-- The identification of `(E, A ∪ p⁻¹(K ∖ {0}))` with `(E, A ∪ p⁻¹(K ∖ ⊥))`. -/
+/-- The identification of $`(E, A \cup p^{-1}(K \setminus \{0\}))` with
+$`(E, A \cup p^{-1}(K \setminus \bot))`. -/
 private def relBotIso :
     TopPair.ofSubset (A ∪ p ⁻¹' {x : K | (x : V) ≠ 0}) ≅
       subspaceComplPair (proj p) A (⊥ : Submodule ℝ V) :=
@@ -606,7 +627,7 @@ private def relBotIso :
       Submodule.mem_bot]
     rfl
 
-/-- The identification of `(E, A ∪ p⁻¹(K ∖ V))` with `(E, A)`. -/
+/-- The identification of $`(E, A \cup p^{-1}(K \setminus V))` with $`(E, A)`. -/
 private def relTopIso : subspaceComplPair (proj p) A (⊤ : Submodule ℝ V) ≅ TopPair.ofSubset A :=
   TopPair.ofSubsetIso (Homeomorph.refl _) fun e ↦ by simp
 
@@ -621,7 +642,7 @@ variable {A : Set E} (hA : IsOpen A)
 
 omit [FiniteDimensional ℝ V] in
 include hA' in
-/-- The hypothesis on `A`, read through the composite `E → K → V`. -/
+/-- The hypothesis on {lean}`A`, read through the composite $`E \to K \to V`. -/
 private lemma isZero_relHalf (W : Submodule ℝ V) (φ : V →ₗ[ℝ] ℝ) (v : V) (hv : v ∈ W)
     (hφv : φ v = 1) (n : ℕ) :
     IsZero ((TopPair.ofSubset (A ∪ proj p ⁻¹' {y | y ∈ W ∧ φ y ≤ 0}ᶜ)).singularHomology
@@ -629,18 +650,19 @@ private lemma isZero_relHalf (W : Submodule ℝ V) (φ : V →ₗ[ℝ] ℝ) (v :
   rw [preimage_proj]
   simpa only [mem_compl_iff, mem_ofPred_eq] using hA' W φ v hv hφv n
 
-/-- **The homology of `E` modulo an open set `A` and the part over the punctured base.** Let `K` be
-a subset of a real normed space `V` of finite dimension `r`, let `p : E ⟶ K` be continuous, and
-let `A` be an open subset of `E` such that `E` is acyclic modulo `A` and the part of `E` over the
-complement in `K` of every closed half-subspace. Then
-`Hₘ(E, A ∪ p⁻¹(K ∖ {0}); M) ≅ Hₙ(E, A; M)` for `m = n + r`.
+/-- *The homology of {lean}`E` modulo an open set {lean}`A` and the part over the punctured base.*
+Let {lean}`K` be a subset of a real normed space {lean}`V` of finite dimension $`r`, let
+$`p : E \longrightarrow K` be continuous, and let {lean}`A` be an open subset of {lean}`E` such that
+{lean}`E` is acyclic modulo {lean}`A` and the part of {lean}`E` over the complement in {lean}`K` of
+every closed half-subspace. Then $`H_m(E, A \cup p^{-1}(K \setminus \{0\}); M) \cong H_n(E, A; M)`
+for $`m = n + r`.
 
-The isomorphism is the composite of `r` relative Mayer–Vietoris connecting morphisms, for the
-same flag of subspaces of `V` as `TauCeti.TopCat.singularHomologyPreimageNeZeroIso`, which it
+The isomorphism is the composite of $`r` relative Mayer–Vietoris connecting morphisms, for the same
+flag of subspaces of {lean}`V` as {name}`TauCeti.TopCat.singularHomologyPreimageNeZeroIso`, which it
 extends
-(`TauCeti.TopCat.singularHomologyPreimageNeZeroIso_hom_comp_homologyMap_comp_singularHomologyπ`).
-For a product `K × Y` and `A = K × Y'` it computes the homology of `E` modulo the complement of
-`{0} × (Y ∖ Y')`. -/
+({forward}`TauCeti.TopCat.singularHomologyPreimageNeZeroIso_hom_comp_homologyMap_comp_singularHomologyπ`).
+For a product $`K \times Y` and $`A = K \times Y'` it computes the homology of {lean}`E` modulo the
+complement of $`\{0\} \times (Y \setminus Y')`. -/
 def singularHomologyPreimageNeZeroRelIso (n m : ℕ) (h : n + finrank ℝ V = m) :
     (TopPair.ofSubset (A ∪ p ⁻¹' {x : K | (x : V) ≠ 0})).singularHomology M m ≅
       (TopPair.ofSubset A).singularHomology M n :=
@@ -649,12 +671,12 @@ def singularHomologyPreimageNeZeroRelIso (n m : ℕ) (h : n + finrank ℝ V = m)
       (finrank ℝ V) ⊥ (by simp) n m h ≪≫
     asIso (TopPair.singularHomologyMap (relTopIso p A).hom M n)
 
-/-- **Compatibility with the homology of the fibre.** For a Serre fibration `p : E ⟶ K` over a
-convex neighbourhood of `0` and an open set `A ⊆ E` as in
-`TauCeti.TopCat.singularHomologyPreimageNeZeroRelIso`, the square
+/-- *Compatibility with the homology of the fibre.* For a Serre fibration $`p : E \longrightarrow K`
+over a convex neighbourhood of $`0` and an open set $`A \subseteq E` as in
+{name}`TauCeti.TopCat.singularHomologyPreimageNeZeroRelIso`, the square
 
-`Hₘ(E, p⁻¹(K ∖ {0})) ≅ Hₙ(p⁻¹(0)) → Hₙ(E) → Hₙ(E, A)`
-`Hₘ(E, p⁻¹(K ∖ {0})) → Hₘ(E, A ∪ p⁻¹(K ∖ {0})) ≅ Hₙ(E, A)`
+$`H_m(E, p^{-1}(K \setminus \{0\})) \cong H_n(p^{-1}(0)) \to H_n(E) \to H_n(E, A)`
+$`H_m(E, p^{-1}(K \setminus \{0\})) \to H_m(E, A \cup p^{-1}(K \setminus \{0\})) \cong H_n(E, A)`
 
 commutes, where the unlabelled maps are induced by inclusions. -/
 theorem singularHomologyPreimageNeZeroIso_hom_comp_homologyMap_comp_singularHomologyπ

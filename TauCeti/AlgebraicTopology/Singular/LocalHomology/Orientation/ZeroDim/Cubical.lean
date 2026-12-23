@@ -8,43 +8,47 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Relative.TotallyDisconnected
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Cubical
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.ZeroDim.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fundamental chains of signed zero-dimensional orientations
 
-Let `ι : N → X` be an open embedding of a space `N` modelled on a zero-dimensional real normed
-space into a compact Hausdorff space `X`, with collared complement, and let `s x = ±1` be a sign
-at every point of `N`. The signs orient `N`
-(`TauCeti.HomologicalOrientation.ofUnits`), and the orientation has a fundamental class relative
-to the complement of `N`, read in normalized cubical homology
-(`TauCeti.HomologicalOrientation.cubicalFundamentalClassRel`). When `X` is totally disconnected,
-as the finite discrete spaces of rigid Morse trajectories are, a `0`-chain represents this class
-exactly when it gives every point `ι x` the coefficient `s x`
-(`isCubicalRepresentative_cubicalFundamentalClassRel_ofUnits_iff` in the namespace
-`TauCeti.HomologicalOrientation`): the fundamental chain of a signed finite set is the signed sum
-of its points.
+Let $`\iota : N \to X` be an open embedding of a space $`N` modelled on a zero-dimensional real
+normed space into a compact Hausdorff space $`X`, with collared complement, and let $`s x = \pm1` be
+a sign at every point of $`N`. The signs orient $`N`
+({name}`TauCeti.HomologicalOrientation.ofUnits`), and the orientation has a fundamental class
+relative to the complement of $`N`, read in normalized cubical homology
+({name}`TauCeti.HomologicalOrientation.cubicalFundamentalClassRel`). When $`X` is totally
+disconnected, as the finite discrete spaces of rigid Morse trajectories are, a $`0`-chain represents
+this class exactly when it gives every point $`\iota x` the coefficient $`s(x)`
+({forward (full := TauCeti.HomologicalOrientation.isCubicalRepresentative_cubicalFundamentalClassRel_ofUnits_iff)}`isCubicalRepresentative_cubicalFundamentalClassRel_ofUnits_iff`
+in the namespace {name}`TauCeti.HomologicalOrientation`): the fundamental chain of a signed finite
+set is the signed sum of its points.
 
-The proof compares, in the local homology `H₀(X, X ∖ {ι x}; ℤ)`, the class represented by the
-chain with the class of the point. Read in singular homology, the first is the local orientation
-`s x` times the class of the point, carried from `ULift ℤ` to `ℤ` by the coefficient map, which
-carries point classes to point classes
-(`TauCeti.localHomologyPointClass_coefficient_naturality`); the second is the class of the point,
-since the cubical–singular comparison sends the point cube to the point
-(`TauCeti.isCubicalRepresentative_ofCube_point`). Two `0`-chains
-representing the same class of `H₀(X, X ∖ {r})` have the same coefficient at `r`
-(`TopPair.zeroEquiv_apply_eq_of_isCubicalRepresentative`). Conversely, a `0`-chain with these
-coefficients differs from a representative by a chain vanishing on `ι(N)`, which is a chain of the
-complement (`TauCeti.NormalizedCubicalChain.mem_supportedIn_zero_iff`).
+The proof compares, in the local homology $`H_0(X, X \setminus \{\iota x\}; \mathbb{Z})`, the class
+represented by the chain with the class of the point. Read in singular homology, the first is the
+local orientation $`s(x)` times the class of the point, carried from {lean}`ULift ℤ` to
+$`\mathbb{Z}` by the coefficient map, which carries point classes to point classes
+({name}`TauCeti.localHomologyPointClass_coefficient_naturality`); the second is the class of the
+point, since the cubical–singular comparison sends the point cube to the point
+({name}`TauCeti.isCubicalRepresentative_ofCube_point`). Two $`0`-chains representing the same class
+of $`H_0(X, X \setminus \{r\})` have the same coefficient at $`r`
+({name}`TopPair.zeroEquiv_apply_eq_of_isCubicalRepresentative`). Conversely, a $`0`-chain with these
+coefficients differs from a representative by a chain vanishing on $`\iota(N)`, which is a chain of
+the complement ({name}`TauCeti.NormalizedCubicalChain.mem_supportedIn_zero_iff`).
 
 ## Main results
 
-* `isCubicalRepresentative_cubicalFundamentalClassRel_ofUnits_iff`, in the namespace
-  `TauCeti.HomologicalOrientation`: a `0`-chain represents the relative fundamental class of the
-  orientation given by signs `s` exactly when its coefficient at every `ι x` is `s x`.
+* {forward (full := TauCeti.HomologicalOrientation.isCubicalRepresentative_cubicalFundamentalClassRel_ofUnits_iff)}`isCubicalRepresentative_cubicalFundamentalClassRel_ofUnits_iff`,
+  in the namespace {name}`TauCeti.HomologicalOrientation`: a $`0`-chain represents the relative
+  fundamental class of the orientation given by signs $`s` exactly when its coefficient at every
+  $`\iota x` is $`s(x)`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.3.
+* A. Hatcher, _Algebraic Topology_, Section 3.3.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Section 5.2.
 -/
@@ -69,8 +73,9 @@ variable {X N : Type} {Y : Type*} [TopologicalSpace X] [T2Space X] [CompactSpace
   {ι : N → X} {g : Y → X}
 
 omit [TotallyDisconnectedSpace X] in
-/-- With coefficients `ℤ`, the image of the relative fundamental class of the orientation of `N` by
-the signs `s` in the local homology at `ι w` is `s w` times the class of the point. -/
+/-- With coefficients $`\mathbb{Z}`, the image of the relative fundamental class of the orientation
+of {lean}`N` by the signs {lean}`s` in the local homology at {lean}`ι w` is {lean}`s w` times the
+class of the point. -/
 private theorem localHomologyRestriction_uliftInt_fundamentalClassRel_ofUnits
     (hF : finrank ℝ F = 0) (s : N → ℤˣ) (hι : IsOpenEmbedding ι) (hιg : range ι = (range g)ᶜ)
     (hg : IsCollared g) (w : N) :
@@ -83,9 +88,9 @@ private theorem localHomologyRestriction_uliftInt_fundamentalClassRel_ofUnits
     map_zsmul, uliftIntIso_hom_apply, localHomologyPointClass_map_apply, ContinuousMap.coe_mk,
     ULift.one_down]
 
-/-- A `0`-chain representing the relative fundamental class of the orientation of `N` by the signs
-`s` has coefficient `s x` at every point `ι x`: the forward direction of
-`isCubicalRepresentative_cubicalFundamentalClassRel_ofUnits_iff`. -/
+/-- A $`0`-chain representing the relative fundamental class of the orientation of {lean}`N` by the
+signs {lean}`s` has coefficient $`s(x)` at every point $`\iota x`: the forward direction of
+{forward}`isCubicalRepresentative_cubicalFundamentalClassRel_ofUnits_iff`. -/
 private theorem zeroEquiv_apply_eq_of_isCubicalRepresentative_cubicalFundamentalClassRel
     (hF : finrank ℝ F = 0) (s : N → ℤˣ) (hι : IsOpenEmbedding ι) (hιg : range ι = (range g)ᶜ)
     (hg : IsCollared g) {a : NormalizedCubicalChain (TopCat.of X) ℤ 0}
@@ -127,12 +132,13 @@ private theorem zeroEquiv_apply_eq_of_isCubicalRepresentative_cubicalFundamental
   exact (TopPair.zeroEquiv_apply_eq_of_isCubicalRepresentative ha'
     (heq ▸ hν.zsmul (s w : ℤ))).trans hpt
 
-/-- **The fundamental chains of a signed zero-dimensional space.** Let `ι : N → X` be an open
-embedding of a space modelled on a zero-dimensional real normed space `F` into a compact Hausdorff
-totally disconnected space `X`, whose complement is the image of a collared map `g`, and orient
-`N` by signs `s x = ±1`. A `0`-chain of `X` represents the fundamental class of `X` relative to the
-complement of `N`, in normalized cubical homology, exactly when its coefficient at every point
-`ι x` is `s x`; its coefficients at the points of the complement are arbitrary. -/
+/-- *The fundamental chains of a signed zero-dimensional space.* Let $`\iota : N \to X` be an open
+embedding of a space modelled on a zero-dimensional real normed space {lean}`F` into a compact
+Hausdorff totally disconnected space {lean}`X`, whose complement is the image of a collared map
+{lean}`g`, and orient {lean}`N` by signs $`s x = \pm1`. A $`0`-chain of {lean}`X` represents the
+fundamental class of {lean}`X` relative to the complement of {lean}`N`, in normalized cubical
+homology, exactly when its coefficient at every point $`\iota x` is $`s(x)`; its coefficients at the
+points of the complement are arbitrary. -/
 theorem isCubicalRepresentative_cubicalFundamentalClassRel_ofUnits_iff
     (hF : finrank ℝ F = 0) (s : N → ℤˣ) (hι : IsOpenEmbedding ι) (hιg : range ι = (range g)ᶜ)
     (hg : IsCollared g) (a : NormalizedCubicalChain (TopCat.of X) ℤ 0) :

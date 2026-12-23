@@ -10,59 +10,65 @@ import TauCeti.Algebra.Category.ModuleCat.End
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.Linear
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.OpenEmbedding
 import TauCeti.Topology.OpenPartialHomeomorph.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local homology of a slice cut out by a normal coordinate
 
-Let `e : T → V × F` be a chart of a space `T` around a point `x`, with values in a product of
-real normed spaces of finite dimensions `a` and `b`, and let `C ⊆ T` be the slice which `e` cuts
-out by its first, *normal*, coordinate: on the source of `e`, a point lies in `C` exactly when its
-normal coordinate is `0`. Then `C` is a topological manifold of dimension `b` near `x`, with the
-chart `y ↦ (e y).2`.
+Let $`e : T \to V \times F` be a chart of a space $`T` around a point $`x`, with values in a product
+of real normed spaces of finite dimensions $`a` and $`b`, and let $`C \subseteq T` be the slice
+which $`e` cuts out by its first, _normal_, coordinate: on the source of $`e`, a point lies in $`C`
+exactly when its normal coordinate is $`0`. Then $`C` is a topological manifold of dimension $`b`
+near $`x`, with the chart $`y \mapsto (e(y))_2`.
 
-Let `h : T → T` be a continuous map fixing `x`, with `x` its only preimage of `x`, mapping `C` into
-itself, and preserving the normal coordinate: `(e (h y)).1 = (e y).1` wherever both sides are
-defined. This file proves that `h` acts on the local orientation line `H_b(C, C ∖ {x}; ℤ)` of the
-slice as it acts on the local orientation line `H_(a+b)(T, T ∖ {x}; ℤ)` of `T`
-(`TauCeti.localHomologyMap_uliftInt_slice_eq_smul`): if one is multiplication by an integer `ε`,
-so is the other. This is the topological content of the statement that a transverse preimage
-`ν⁻¹(0)` of a map `ν : T → V` invariant under a symmetry carries the orientation behaviour of the
-ambient space: the symmetry acts trivially on the normal line, so its local degree on `T` is its
-local degree on the slice. It is how the local orientability of the fiber product of two implicit
-atlases, cut out of their product by the normal coordinate of the diagonal composed with the
-matching maps, follows from that of the product.
+Let $`h : T \to T` be a continuous map fixing $`x`, with $`x` its only preimage of $`x`, mapping
+$`C` into itself, and preserving the normal coordinate: $`(e(h(y)))_1 = (e(y))_1` wherever both
+sides are defined. This file proves that $`h` acts on the local orientation line
+$`H_b(C, C \setminus \{x\}; \mathbb{Z})` of the slice as it acts on the local orientation line
+$`H_{a+b}(T, T \setminus \{x\}; \mathbb{Z})` of $`T`
+({forward}`TauCeti.localHomologyMap_uliftInt_slice_eq_smul`): if one is multiplication by an integer
+$`\varepsilon`, so is the other. This is the topological content of the statement that a transverse
+preimage $`\nu^{-1}(0)` of a map $`\nu : T \to V` invariant under a symmetry carries the orientation
+behaviour of the ambient space: the symmetry acts trivially on the normal line, so its local degree
+on $`T` is its local degree on the slice. It is how the local orientability of the fiber product of
+two implicit atlases, cut out of their product by the normal coordinate of the diagonal composed
+with the matching maps, follows from that of the product.
 
-More generally, let `h` transform the normal coordinate by an injective linear map `L`,
-`(e (h y)).1 = L (e y).1`, as a symmetry acting linearly on the normal directions does. If `h`
-acts on the local orientation line of the slice by `ε`, then it acts on that of `T` by
-`sign (det L) * ε` (`TauCeti.localHomologyMap_uliftInt_eq_sign_det_mul_smul_of_slice`): the local
-orientation line of `T` along `C` is that of `C` times that of the normal directions, on which
-`L` acts by the sign of its determinant
-(`TauCeti.localHomologyMap_continuousLinearMap_eq_sign_det_smul`). This is how a symmetry of an
-implicit atlas compares on the thickening `X_J` and on the zero set of the extra obstruction
-`s_(J ∖ I)`, which `Γ_J` transforms through its representation on `E_(J ∖ I)`.
+More generally, let $`h` transform the normal coordinate by an injective linear map $`L`,
+$`(e(h(y)))_1 = L((e(y))_1)`, as a symmetry acting linearly on the normal directions does. If $`h`
+acts on the local orientation line of the slice by $`\varepsilon`, then it acts on that of $`T` by
+$`\operatorname{sign}(\det L) \cdot \varepsilon`
+({forward}`TauCeti.localHomologyMap_uliftInt_eq_sign_det_mul_smul_of_slice`): the local orientation
+line of $`T` along $`C` is that of $`C` times that of the normal directions, on which $`L` acts by
+the sign of its determinant ({name}`TauCeti.localHomologyMap_continuousLinearMap_eq_sign_det_smul`).
+This is how a symmetry of an implicit atlas compares on the thickening $`X_J` and on the zero set of
+the extra obstruction $`s_{J \setminus I}`, which $`\Gamma_J` transforms through its representation
+on $`E_{J \setminus I}`.
 
-Two general statements about local degrees with coefficients `ℤ` make up the argument.
+Two general statements about local degrees with coefficients $`\mathbb{Z}` make up the argument.
 
-* **Comparison through a chart up to homotopy**
-  (`TauCeti.localHomologyMap_uliftInt_eq_smul_of_homotopy_chart`). If `Φ : Z → T` is a chart with
-  `Φ w₀ = x`, and `Φ ∘ p` and `f ∘ Φ` are homotopic near `w₀` through maps sending no point other
-  than `w₀` to `x`, then `p` acts on the local homology of `Z` at `w₀` as `f` acts on that of `T`
-  at `x`. For the slice, `Φ(v, c) = e⁻¹(v, (e c).2)` is a chart of `T` on `V × C`, and since `h`
-  preserves the normal coordinate, `(τ, v, c) ↦ e⁻¹(v, (e (h (e⁻¹(τ v, (e c).2)))).2)` is such a
-  homotopy from `Φ ∘ (id × h|_C)` to `h ∘ Φ`.
-* **Cancelling an identity factor** (`TauCeti.localHomologyMap_uliftInt_eq_smul_of_prodMap_id`).
-  If `id_V × g` acts on the local homology of `V × Y` at `(0, y)` as multiplication by `ε`, so
-  does `g` on the local homology of `Y` at `y`. This is the converse of the product rule
-  `TauCeti.localHomologyMap_uliftInt_prodMap_eq_smul` for an identity factor, and is proved beside
-  it in `TauCeti.AlgebraicTopology.Singular.LocalHomology.Prod`.
+* *Comparison through a chart up to homotopy*
+  ({forward}`TauCeti.localHomologyMap_uliftInt_eq_smul_of_homotopy_chart`). If $`\Phi : Z \to T` is
+  a chart with $`\Phi w_0 = x`, and $`\Phi \circ p` and $`f \circ \Phi` are homotopic near $`w_0`
+  through maps sending no point other than $`w_0` to $`x`, then $`p` acts on the local homology of
+  $`Z` at $`w_0` as $`f` acts on that of $`T` at $`x`. For the slice,
+  $`\Phi(v, c) = e^{-1}(v, (e(c))_2)` is a chart of $`T` on $`V \times C`, and since $`h` preserves
+  the normal coordinate, $`(\tau, v, c) \mapsto e^{-1}(v, (e(h(e^{-1}(\tau v, (e(c))_2))))_2)` is
+  such a homotopy from $`\Phi \circ (id \times h|_C)` to $`h \circ \Phi`.
+* *Cancelling an identity factor* ({name}`TauCeti.localHomologyMap_uliftInt_eq_smul_of_prodMap_id`).
+  If $`id_V \times g` acts on the local homology of $`V \times Y` at $`(0, y)` as multiplication by
+  $`\varepsilon`, so does $`g` on the local homology of $`Y` at $`y`. This is the converse of the
+  product rule {name}`TauCeti.localHomologyMap_uliftInt_prodMap_eq_smul` for an identity factor, and
+  is proved beside it in {module}`TauCeti.AlgebraicTopology.Singular.LocalHomology.Prod`.
 
-For a linear `L`, the same chart and homotopy compare `h` with `L × k`, and the product rule
-`TauCeti.localHomologyMap_uliftInt_prodMap_eq_smul` computes the action of `L × k`.
+For a linear $`L`, the same chart and homotopy compare $`h` with $`L \times k`, and the product rule
+{name}`TauCeti.localHomologyMap_uliftInt_prodMap_eq_smul` computes the action of $`L \times k`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.3, local homology and local orientations, and
+* A. Hatcher, _Algebraic Topology_, Section 3.3, local homology and local orientations, and
   Section 3.B, the Künneth formula for relative homology.
 -/
 
@@ -79,11 +85,12 @@ variable {T V F : Type} [TopologicalSpace T] [T1Space T]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
 omit [T1Space T] [FiniteDimensional ℝ V] [NormedSpace ℝ F] [FiniteDimensional ℝ F] in
-/-- Near a point `x` of the source of a chart `e : T → V × F` whose first coordinate vanishes at
-`x`, and fixed by a continuous map `h`, and for a continuous linear map `L` of `V`: there is
-`δ > 0` such that for `‖v‖ < δ`, `dist y (e x).2 < δ` and `t ∈ [0, 1]`, the point `(t v, y)` lies
-in the target of `e`, `h` sends `e⁻¹(t v, y)` into the source of `e`, and
-`(L v, (e (h (e⁻¹(t v, y)))).2)` lies in the target of `e`. -/
+/-- Near a point {lean}`x` of the source of a chart $`e : T \to V \times F` whose first coordinate
+vanishes at {lean}`x`, and fixed by a continuous map {lean}`h`, and for a continuous linear map
+{lean}`L` of {lean}`V`: there is $`\delta > 0` such that for $`\|v\| < \delta`,
+$`\operatorname{dist}(y, (e(x))_2) < \delta` and $`t \in [0, 1]`, the point $`(t v, y)` lies in the
+target of {lean}`e`, {lean}`h` sends $`e^{-1}(t v, y)` into the source of {lean}`e`, and
+$`(L(v), (e(h(e^{-1}(t v, y))))_2)` lies in the target of {lean}`e`. -/
 private theorem exists_pos_forall_mem_target (e : OpenPartialHomeomorph T (V × F)) {x : T}
     (hx : x ∈ e.source) (hx₁ : (e x).1 = 0) {h : C(T, T)} (hxx : h x = x) (L : V →L[ℝ] V) :
     ∃ δ > 0, ∀ v : V, ‖v‖ < δ → ∀ y : F, dist y (e x).2 < δ → ∀ t ∈ Icc (0 : ℝ) 1,
@@ -119,12 +126,14 @@ private theorem exists_pos_forall_mem_target (e : OpenPartialHomeomorph T (V × 
   have h1 := (hδs _ (hball 1 ⟨zero_le_one, le_rfl⟩)).2
   exact ⟨hrt hbr, hs, hrt ((hmem _ _).2 ⟨by simpa using ((hmem _ _).1 h1).1, ((hmem _ _).1 hb).2⟩)⟩
 
-/-- **Comparing local degrees through a chart, up to homotopy.** Let `Φ : Z → T` be a chart, let
-`U` be an open subset of its source containing `w₀`, with `Φ w₀ = x`, and let `f : T → T` and
-`p : Z → Z` have no preimages of `x` and of `w₀` other than `x` and `w₀`, with `p` mapping `U` into
-the source of `Φ`. Suppose that `Φ ∘ p` and `f ∘ Φ` are homotopic on `U` through maps sending no
-point other than `w₀` to `x`. If `f` acts on `Hₖ(T, T ∖ {x}; ℤ)` as multiplication by an integer
-`ε`, then `p` acts on `Hₖ(Z, Z ∖ {w₀}; ℤ)` as multiplication by `ε`. -/
+/-- *Comparing local degrees through a chart, up to homotopy.* Let $`\Phi : Z \to T` be a chart, let
+{lean}`U` be an open subset of its source containing {lean}`w₀`, with {lean}`Φ w₀ = x`, and let
+$`f : T \to T` and $`p : Z \to Z` have no preimages of {lean}`x` and of {lean}`w₀` other than
+{lean}`x` and {lean}`w₀`, with {lean}`p` mapping {lean}`U` into the source of {lean}`Φ`. Suppose
+that $`\Phi \circ p` and $`f \circ \Phi` are homotopic on {lean}`U` through maps sending no point
+other than {lean}`w₀` to {lean}`x`. If {lean}`f` acts on $`H_k(T, T \setminus \{x\}; \mathbb{Z})` as
+multiplication by an integer {lean}`ε`, then {lean}`p` acts on
+$`H_k(Z, Z \setminus \{w_0\}; \mathbb{Z})` as multiplication by {lean}`ε`. -/
 theorem localHomologyMap_uliftInt_eq_smul_of_homotopy_chart {Z : Type} [TopologicalSpace Z]
     [T1Space Z] (Φ : OpenPartialHomeomorph Z T) {U : Set Z} (hU : IsOpen U)
     (hUΦ : U ⊆ Φ.source) {w₀ : Z} (hw₀ : w₀ ∈ U) {x : T} (hΦx : Φ w₀ = x) {f : C(T, T)}
@@ -192,10 +201,11 @@ theorem localHomologyMap_uliftInt_eq_smul_of_homotopy_chart {Z : Type} [Topologi
   simp
 
 omit [T1Space T] [FiniteDimensional ℝ V] [NormedSpace ℝ F] [FiniteDimensional ℝ F] in
-/-- The homotopy `(τ, v, c) ↦ e⁻¹(L v, (e (h (e⁻¹(τ v, (e c).2)))).2)` on a set `U ⊆ V × C` where
-it is defined, for `h` transforming the first coordinate of `e` by an injective continuous linear
-map `L`: it runs from `(v, c) ↦ e⁻¹(L v, (e (h c)).2)` to `(v, c) ↦ h (e⁻¹(v, (e c).2))`, and
-sends no point other than `(0, x)` to the point `x` of the slice `C` fixed by `h`. -/
+/-- The homotopy $`(\tau, v, c) \mapsto e^{-1}(L(v), (e(h(e^{-1}(\tau v, (e(c))_2))))_2)` on a set
+$`U \subseteq V \times C` where it is defined, for {lean}`h` transforming the first coordinate of
+{lean}`e` by an injective continuous linear map {lean}`L`: it runs from
+$`(v, c) \mapsto e^{-1}(L(v), (e(h(c)))_2)` to $`(v, c) \mapsto h(e^{-1}(v, (e(c))_2))`, and sends
+no point other than $`(0, x)` to the point {lean}`x` of the slice {lean}`C` fixed by {lean}`h`. -/
 private theorem exists_sliceHomotopy (e : OpenPartialHomeomorph T (V × F)) {C : Set T}
     (hC : ∀ y ∈ e.source, y ∈ C ↔ (e y).1 = 0) {x : T} (hxC : x ∈ C) (hx : x ∈ e.source)
     {h : C(T, T)} (hh : h ⁻¹' {x} ⊆ {x}) {L : V →L[ℝ] V} (hL : Function.Injective L)
@@ -252,13 +262,16 @@ private theorem exists_sliceHomotopy (e : OpenPartialHomeomorph T (V × F)) {C :
     exact Prod.ext hv (Subtype.ext (mem_singleton_iff.1 (hh (e.injOn hs hx hex))))
 
 omit [FiniteDimensional ℝ V] [NormedSpace ℝ F] [FiniteDimensional ℝ F] in
-/-- The comparison behind the slice theorems. Let `e : T → V × F` be a chart around `x ∈ C`, on
-whose source `C` is the zero set of the first coordinate, and let `h : T → T` fix `x`, with no
-other preimage of `x`, restrict to a map `k : C → C`, and transform the first coordinate of `e` by
-an injective continuous linear map `L`. Then the slice has a chart `ψ` at `x`, and whenever `h`
-acts on `Hⱼ(T, T ∖ {x}; ℤ)` as multiplication by `ε`, so does `L × k` on
-`Hⱼ(V × C, V × C ∖ {(0, x)}; ℤ)`: through the chart `Φ(v, c) = e⁻¹(v, (e c).2)` of `T` on `V × C`,
-the maps `Φ ∘ (L × k)` and `h ∘ Φ` are homotopic near `(0, x)` (`exists_sliceHomotopy`). -/
+/-- The comparison behind the slice theorems. Let $`e : T \to V \times F` be a chart around
+$`x \in C`, on whose source {lean}`C` is the zero set of the first coordinate, and let
+$`h : T \to T` fix {lean}`x`, with no other preimage of {lean}`x`, restrict to a map $`k : C \to C`,
+and transform the first coordinate of {lean}`e` by an injective continuous linear map {lean}`L`.
+Then the slice has a chart $`\psi` at {lean}`x`, and whenever {lean}`h` acts on
+$`H_j(T, T \setminus \{x\}; \mathbb{Z})` as multiplication by $`\varepsilon`, so does $`L \times k`
+on $`H_j(V \times C, V \times C \setminus \{(0, x)\}; \mathbb{Z})`: through the chart
+$`\Phi(v, c) = e^{-1}(v, (e(c))_2)` of {lean}`T` on $`V \times C`, the maps
+$`\Phi \circ (L \times k)` and $`h \circ \Phi` are homotopic near $`(0, x)`
+({name}`exists_sliceHomotopy`). -/
 private theorem exists_chart_forall_localHomologyMap_eq_smul_of_slice
     (e : OpenPartialHomeomorph T (V × F)) {C : Set T}
     (hC : ∀ y ∈ e.source, y ∈ C ↔ (e y).1 = 0) {x : T} (hxC : x ∈ C) (hx : x ∈ e.source)
@@ -314,12 +327,13 @@ private theorem exists_chart_forall_localHomologyMap_eq_smul_of_slice
   rw [hPw]
   exact (hΦs _).2 ⟨by simpa [hk] using hs, by simpa [hk] using ht⟩
 
-/-- **A map preserving a normal coordinate acts on the local homology of the slice as on the
-ambient space.** Let `e : T → V × F` be a chart around `x ∈ C`, where `V` and `F` have finite
-dimensions `a` and `b`, and on whose source `C` is the zero set of the first coordinate. Let
-`h : T → T` fix `x`, with no other preimage of `x`, restrict to a map `k : C → C`, and preserve the
-first coordinate of `e`. If `h` acts on `H_(a+b)(T, T ∖ {x}; ℤ)` as multiplication by `ε`, then
-`k` acts on `H_b(C, C ∖ {x}; ℤ)` as multiplication by `ε`. -/
+/-- *A map preserving a normal coordinate acts on the local homology of the slice as on the ambient
+space.* Let $`e : T \to V \times F` be a chart around $`x \in C`, where {lean}`V` and {lean}`F` have
+finite dimensions {lean}`a` and {lean}`b`, and on whose source {lean}`C` is the zero set of the
+first coordinate. Let $`h : T \to T` fix {lean}`x`, with no other preimage of {lean}`x`, restrict to
+a map $`k : C \to C`, and preserve the first coordinate of {lean}`e`. If {lean}`h` acts on
+$`H_{a+b}(T, T \setminus \{x\}; \mathbb{Z})` as multiplication by {lean}`ε`, then {lean}`k` acts on
+$`H_b(C, C \setminus \{x\}; \mathbb{Z})` as multiplication by {lean}`ε`. -/
 theorem localHomologyMap_uliftInt_slice_eq_smul (e : OpenPartialHomeomorph T (V × F)) {C : Set T}
     (hC : ∀ y ∈ e.source, y ∈ C ↔ (e y).1 = 0) {x : T} (hxC : x ∈ C) (hx : x ∈ e.source)
     {h : C(T, T)} (hxx : h x = x) (hh : h ⁻¹' {x} ⊆ {x})
@@ -340,18 +354,21 @@ theorem localHomologyMap_uliftInt_slice_eq_smul (e : OpenPartialHomeomorph T (V 
     (fun y hy hhy ↦ by simpa using hν y hy hhy) hk (fun _ ↦ rfl) hP
   exact localHomologyMap_uliftInt_eq_smul_of_prodMap_id ψ hψx hk' hP rfl rfl (hcomp _ _ hε)
 
-/-- **A map transforming a normal coordinate linearly acts on the ambient local homology as on the
-slice, times the sign of the linear map.** Let `e : T → V × F` be a chart around `x ∈ C`, where
-`V` and `F` have finite dimensions `a` and `b`, and on whose source `C` is the zero set of the
-first coordinate. Let `h : T → T` fix `x`, with no other preimage of `x`, restrict to a map
-`k : C → C`, and transform the first coordinate of `e` by an injective continuous linear map `L`:
-`(e (h y)).1 = L (e y).1`. If `k` acts on `H_b(C, C ∖ {x}; ℤ)` as multiplication by `ε`, then `h`
-acts on `H_(a+b)(T, T ∖ {x}; ℤ)` as multiplication by `sign (det L) * ε`.
+/-- *A map transforming a normal coordinate linearly acts on the ambient local homology as on the
+slice, times the sign of the linear map.* Let $`e : T \to V \times F` be a chart around $`x \in C`,
+where {lean}`V` and {lean}`F` have finite dimensions {lean}`a` and {lean}`b`, and on whose source
+{lean}`C` is the zero set of the first coordinate. Let $`h : T \to T` fix {lean}`x`, with no other
+preimage of {lean}`x`, restrict to a map $`k : C \to C`, and transform the first coordinate of
+{lean}`e` by an injective continuous linear map {lean}`L`: $`(e(h(y)))_1 = L((e(y))_1)`. If
+{lean}`k` acts on $`H_b(C, C \setminus \{x\}; \mathbb{Z})` as multiplication by {lean}`ε`, then
+{lean}`h` acts on $`H_{a+b}(T, T \setminus \{x\}; \mathbb{Z})` as multiplication by
+$`\operatorname{sign}(\det L) \cdot \varepsilon`.
 
-This is the normal factor of a local orientation of `T` along `C`: near `C`, the local
-orientation line of `T` is that of `C` tensored with that of the normal directions `V`, on which
-`h` acts by the sign of `det L` (`TauCeti.localHomologyMap_continuousLinearMap_eq_sign_det_smul`).
-For `L` the identity it is the converse of `TauCeti.localHomologyMap_uliftInt_slice_eq_smul`. -/
+This is the normal factor of a local orientation of {lean}`T` along {lean}`C`: near {lean}`C`, the
+local orientation line of {lean}`T` is that of {lean}`C` tensored with that of the normal directions
+{lean}`V`, on which {lean}`h` acts by the sign of $`\det L`
+({name}`TauCeti.localHomologyMap_continuousLinearMap_eq_sign_det_smul`). For {lean}`L` the identity
+it is the converse of {name}`TauCeti.localHomologyMap_uliftInt_slice_eq_smul`. -/
 theorem localHomologyMap_uliftInt_eq_sign_det_mul_smul_of_slice
     (e : OpenPartialHomeomorph T (V × F)) {C : Set T}
     (hC : ∀ y ∈ e.source, y ∈ C ↔ (e y).1 = 0) {x : T} (hxC : x ∈ C) (hx : x ∈ e.source)

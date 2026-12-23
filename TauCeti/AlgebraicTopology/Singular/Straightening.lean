@@ -8,50 +8,57 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialSet.Homotopy.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.TopAdj
 public import TauCeti.Geometry.Convex.ConvexRetract
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Straightening singular simplices in a retract of a convex set
 
-A singular simplex in a convex subset `K` of a real vector space can be replaced by the affine
+A singular simplex in a convex subset $`K` of a real vector space can be replaced by the affine
 simplex with the same vertices, and the straight-line homotopy joins the two. The same works in a
-space `X` which is a retract of `K`: map the vertices into `K`, take the affine simplex there, and
-push it back to `X` along the retraction. This is the *straightening* of singular simplices which
-Gromov and Thurston use for hyperbolic manifolds, where `X` is hyperbolic space in its hyperboloid
-model, `K` is the open future light cone, and the retraction is the radial projection
-(`TauCeti.hyperboloidConvexRetract`).
+space $`X` which is a retract of $`K`: map the vertices into $`K`, take the affine simplex there,
+and push it back to $`X` along the retraction. This is the _straightening_ of singular simplices
+which Gromov and Thurston use for hyperbolic manifolds, where $`X` is hyperbolic space in its
+hyperboloid model, $`K` is the open future light cone, and the retraction is the radial projection
+({name (scope := "TauCeti.Geometry.Hyperbolic.Hyperboloid.Basic")}`TauCeti.hyperboloidConvexRetract`).
 
-A `TauCeti.ConvexRetract X V` records such a presentation: a convex set `K ⊆ V`, a continuous map
-`embed : X → V` into `K`, and a continuous retraction `K → X` of it. For vertices `v : ι → X`, the
-**straight simplex** `R.straightSimplex v` is the map from the standard simplex `Δ^ι` to `X`
-sending `t` to the retraction of `∑ i, tᵢ • embed (v i)`. Its vertices are the points `v i`
-(`TauCeti.ConvexRetract.straightSimplex_single`), and precomposing with the affine map induced by
-`f : κ → ι` gives the straight simplex with vertices `v ∘ f`
-(`TauCeti.ConvexRetract.straightSimplex_map`). The latter is what makes straightening a
+A {name}`TauCeti.ConvexRetract` $`X` $`V` records such a presentation: a convex set
+$`K \subseteq V`, a continuous map {name (full := TauCeti.ConvexRetract.embed)}`embed` $`: X \to V`
+into $`K`, and a continuous retraction $`K \to X` of it. For vertices $`v : \iota \to X`, the
+*straight simplex* {name (full := TauCeti.ConvexRetract.straightSimplex)}`straightSimplex` of $`R`
+at $`v` is the map from the standard simplex $`\Delta^{\iota}` to $`X` sending $`t` to the
+retraction of $`\sum_i t_i \cdot \operatorname{embed}(v(i))`. Its vertices are the points $`v(i)`
+({name}`TauCeti.ConvexRetract.straightSimplex_single`), and precomposing with the affine map induced
+by $`f : \kappa \to \iota` gives the straight simplex with vertices $`v \circ f`
+({name}`TauCeti.ConvexRetract.straightSimplex_map`). The latter is what makes straightening a
 morphism of simplicial sets.
 
-* `TauCeti.ConvexRetract.straighten` is the endomorphism of the singular simplicial set of `X`
-  replacing every singular simplex by the straight simplex with the same vertices. It is
-  idempotent (`TauCeti.ConvexRetract.straighten_comp_straighten`).
-* `TauCeti.ConvexRetract.straightenHomotopy` is a simplicial homotopy from the identity to
-  `straighten`, given by the straight-line homotopy in `K` pushed back to `X`. Through
-  `SSet.Homotopy.chainComplexMap` it gives a chain homotopy on singular chains, with any
-  coefficients.
-* Both are natural for maps `g : X → Y` covered by an affine map `L : V → W` which carries
-  `embed` to `embed`, the convex set into the convex set, and commutes with the retractions
-  (`TauCeti.ConvexRetract.straighten_comp_toSSet_map`,
-  `TauCeti.ConvexRetract.cylinderMap_comp_toSSet_map`). For hyperbolic space these are the
-  isometries, acting linearly on Minkowski space. So straightening and its homotopy commute with
-  any group of isometries; this is what is needed for them to descend to the singular chains of
-  a quotient of hyperbolic space by a discrete group, that is, of a hyperbolic manifold. That
-  descent is not carried out here.
+* {forward}`TauCeti.ConvexRetract.straighten` is the endomorphism of the singular simplicial set of
+  $`X` replacing every singular simplex by the straight simplex with the same vertices. It is
+  idempotent ({forward}`TauCeti.ConvexRetract.straighten_comp_straighten`).
+* {forward}`TauCeti.ConvexRetract.straightenHomotopy` is a simplicial homotopy from the identity to
+  {forward (full := TauCeti.ConvexRetract.straighten)}`straighten`, given by the straight-line
+  homotopy in $`K` pushed back to $`X`. Through
+  {name (scope := "TauCeti.AlgebraicTopology.SimplicialSet.Homology.HomotopyInvariance")}`SSet.Homotopy.chainComplexMap`
+  it gives a chain homotopy on singular chains, with any coefficients.
+* Both are natural for maps $`g : X \to Y` covered by an affine map $`L : V \to W` which carries
+  {name (full := TauCeti.ConvexRetract.embed)}`embed` to
+  {name (full := TauCeti.ConvexRetract.embed)}`embed`, the convex set into the convex set, and
+  commutes with the retractions ({forward}`TauCeti.ConvexRetract.straighten_comp_toSSet_map`,
+  {forward}`TauCeti.ConvexRetract.cylinderMap_comp_toSSet_map`). For hyperbolic space these are the
+  isometries, acting linearly on Minkowski space. So straightening and its homotopy commute with any
+  group of isometries; this is what is needed for them to descend to the singular chains of a
+  quotient of hyperbolic space by a discrete group, that is, of a hyperbolic manifold. That descent
+  is not carried out here.
 
 ## References
 
-* W. P. Thurston, *The Geometry and Topology of Three-Manifolds*, Princeton lecture notes
+* W. P. Thurston, _The Geometry and Topology of Three-Manifolds_, Princeton lecture notes
   (1978–1980), Section 6.1 (straightening singular simplices in hyperbolic space).
-* R. Benedetti, C. Petronio, *Lectures on Hyperbolic Geometry*, Springer Universitext (1992),
+* R. Benedetti, C. Petronio, _Lectures on Hyperbolic Geometry_, Springer Universitext (1992),
   Chapter C (straight simplices and the proof of the proportionality theorem).
-* M. Gromov, *Volume and bounded cohomology*, Publ. Math. IHÉS 56 (1982), 5–99, Section 2.
+* M. Gromov, _Volume and bounded cohomology_, Publ. Math. IHÉS 56 (1982), 5–99, Section 2.
 -/
 
 public section
@@ -75,7 +82,7 @@ variable {X : Type u} [TopologicalSpace X] {V : Type v} [AddCommGroup V] [Module
 
 open _root_.TopCat (toSSet)
 
-/-- **Straightening**: the endomorphism of the singular simplicial set of `X` replacing every
+/-- *Straightening*: the endomorphism of the singular simplicial set of {lean}`X` replacing every
 singular simplex by the straight simplex with the same vertices. -/
 def straighten : toSSet.obj (.of X) ⟶ toSSet.obj (.of X) where
   app n := ↾fun σ ↦ ((TopCat.of X).toSSetObjEquiv n).symm
@@ -111,7 +118,7 @@ theorem straighten_comp_straighten : R.straighten ≫ R.straighten = R.straighte
   simp
 
 /-- The straight-line homotopy from singular simplices to their straightenings, as a morphism
-out of the cylinder `Sing X ⊗ Δ[1]`. -/
+out of the cylinder $`\operatorname{Sing}(X) \otimes \Delta[1]`. -/
 def cylinderMap : toSSet.obj (.of X) ⊗ Δ[1] ⟶ toSSet.obj (.of X) where
   app n := ↾fun p ↦ ((TopCat.of X).toSSetObjEquiv n).symm
     (R.cylinderSimplex ((TopCat.of X).toSSetObjEquiv n p.1)
@@ -191,9 +198,9 @@ variable [IsTopologicalAddGroup W] [ContinuousSMul ℝ W]
   (hret : ∀ v (hv : v ∈ R.carrier), R'.retraction ⟨L v, hmaps hv⟩ = g (R.retraction ⟨v, hv⟩))
 include hembed hret
 
-/-- **Naturality of straightening.** A continuous map `g : X → Y` covered by an affine map
-`L : V → W` which carries `embed` to `embed` and the convex set into the convex set, and which
-commutes with the retractions, commutes with straightening. -/
+/-- *Naturality of straightening.* A continuous map $`g : X \to Y` covered by an affine map
+$`L : V \to W` which carries {name}`embed` to {name}`embed` and the convex set into the convex set,
+and which commutes with the retractions, commutes with straightening. -/
 theorem straighten_comp_toSSet_map :
     R.straighten ≫ toSSet.map (TopCat.ofHom g) = toSSet.map (TopCat.ofHom g) ≫ R'.straighten := by
   ext n σ
@@ -204,7 +211,7 @@ theorem straighten_comp_toSSet_map :
   -- The continuous map underlying `TopCat.ofHom g` is `g` by definition.
   exact R.comp_straightSimplex hembed hmaps hret _
 
-/-- **Naturality of the straightening homotopy.** A continuous map covered by a compatible affine
+/-- *Naturality of the straightening homotopy.* A continuous map covered by a compatible affine
 map commutes with the straight-line homotopy from the identity to straightening. -/
 theorem cylinderMap_comp_toSSet_map :
     R.cylinderMap ≫ toSSet.map (TopCat.ofHom g) =

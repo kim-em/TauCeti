@@ -12,122 +12,136 @@ import TauCeti.Analysis.Calculus.FDeriv.Comp
 import TauCeti.Analysis.Calculus.FDeriv.Equiv
 import TauCeti.Topology.Compactness.Compact
 import TauCeti.Topology.Homotopy.Homotopic.Iterate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fixed-point index of a map of an open subset of a vector space
 
-Let `E` be a finite-dimensional real normed space, `U ⊆ E` an open subset and `f : U → E` a
-continuous map. The fixed points of `f` are the zeros of its *displacement* `z ↦ z - f z`, a map
-`U → E`. When the fixed set `{z | f z = z}` is compact, the **fixed-point index** of `f`
-(`ContinuousMap.fixedPointIndex`) is the local degree at `0` of the displacement: the integer `d`
-such that the displacement carries the fundamental class of `U` along its fixed set to `d` times
-the local orientation of `E` at `0` (`TauCeti.HomologicalOrientation.localDegree`). It counts the
-fixed points of `f` with multiplicities. The **local fixed-point index** of `f` at a fixed point `x`
-(`ContinuousMap.localFixedPointIndex`) is the local index of the displacement at `x`
-(`TauCeti.HomologicalOrientation.localIndex`); it is nonzero only at isolated fixed points.
+Let $`E` be a finite-dimensional real normed space, $`U \subseteq E` an open subset and
+$`f : U \to E` a continuous map. The fixed points of $`f` are the zeros of its _displacement_
+$`z \mapsto z - f z`, a map $`U \to E`. When the fixed set $`\{z \mid f(z) = z\}` is compact, the
+*fixed-point index* of $`f` ({forward}`ContinuousMap.fixedPointIndex`) is the local degree at $`0`
+of the displacement: the integer $`d` such that the displacement carries the fundamental class of
+$`U` along its fixed set to $`d` times the local orientation of $`E` at $`0`
+({name}`TauCeti.HomologicalOrientation.localDegree`). It counts the fixed points of $`f` with
+multiplicities. The *local fixed-point index* of $`f` at a fixed point $`x`
+({forward}`ContinuousMap.localFixedPointIndex`) is the local index of the displacement at $`x`
+({name}`TauCeti.HomologicalOrientation.localIndex`); it is nonzero only at isolated fixed points.
 
-Both integers are defined through an orientation of `E`, but they do not depend on it: reversing
-the orientation reverses it on the source `U` and on the target `E` at once, and the two sign
-changes cancel (`ContinuousMap.fixedPointIndex_eq_localDegree`,
-`ContinuousMap.localFixedPointIndex_eq_localIndex`). So the index needs no orientation of `E`.
+Both integers are defined through an orientation of $`E`, but they do not depend on it: reversing
+the orientation reverses it on the source $`U` and on the target $`E` at once, and the two sign
+changes cancel ({forward}`ContinuousMap.fixedPointIndex_eq_localDegree`,
+{forward}`ContinuousMap.localFixedPointIndex_eq_localIndex`). So the index needs no orientation of
+$`E`.
 
 The index has the following properties of the classical fixed-point index:
 
-* **Normalization at nondegenerate fixed points.** If `f` is differentiable at the fixed point `x`
-  with derivative `f'` and `1 - f'` is invertible, then the local index at `x` is the sign of
-  `det (1 - f')` (`ContinuousMap.localFixedPointIndex_eq_sign_det`).
-* **Summation.** If the fixed set is finite, the index is the sum of the local indices
-  (`ContinuousMap.fixedPointIndex_eq_sum_localFixedPointIndex`), hence the signed count
-  `∑ sign det (1 - f'(x))` when every fixed point is nondegenerate
-  (`ContinuousMap.fixedPointIndex_eq_sum_sign_det`); a compact set of nondegenerate fixed points
-  is finite (`ContinuousMap.finite_setOf_apply_eq`). A map without fixed points has index zero.
-* **Homotopy invariance.** Maps `f₀, f₁ : U → E` joined by a homotopy `H` whose fixed set
-  `{(t, z) | H (t, z) = z}` is compact have the same index
-  (`ContinuousMap.fixedPointIndex_eq_of_homotopy`). The fixed points may move, appear and
-  disappear along the homotopy, provided none escapes to the boundary of `U`.
-* **Localization.** The local index at `x` depends only on the germ of `f` at `x`
-  (`ContinuousMap.localFixedPointIndex_congr`) and not on the open set on which `f` is considered
-  (`ContinuousMap.localFixedPointIndex_comp_inclusion`); on an open set whose only fixed point is
-  `x`, the index is the local index at `x`
-  (`ContinuousMap.fixedPointIndex_eq_localFixedPointIndex`).
-* **Excision.** Restricting `f` to an open subset containing all its fixed points does not change
-  the index (`ContinuousMap.fixedPointIndex_comp_inclusion`).
-* **Additivity.** If the fixed set is compact and covered by open subsets `V` and `W` of `U` with
-  no fixed point in both, the index is the sum of the indices of the restrictions of `f` to `V` and
-  to `W` (`ContinuousMap.fixedPointIndex_eq_add`). Unlike the summation formula, this needs no
-  finiteness of the fixed set.
-* **Invariance under changes of coordinates.** If a homeomorphism `h` defined near a fixed point
-  `x` of `f` conjugates `f` near `x` to a map `g`, so that `g (h z) = h (f z)` near `x`, then the
-  local index of `g` at `h x` is that of `f` at `x`, whether or not `h` is differentiable or
-  preserves orientation (`ContinuousMap.localFixedPointIndex_eq_of_openPartialHomeomorph`, in
-  `TauCeti.AlgebraicTopology.Singular.LocalHomology.FixedPointIndex.Commutativity`).
-* **Normalization.** An affine map `z ↦ A z + v` with `1 - A` invertible has index
-  `sign det (1 - A)` on every open set containing its fixed point
-  (`ContinuousMap.fixedPointIndex_eq_sign_det_of_forall_eq`); in particular a constant map has
-  index `1` (`ContinuousMap.fixedPointIndex_const`) when its value lies in `U` and `0` otherwise
-  (`ContinuousMap.fixedPointIndex_const_of_notMem`). In dimension zero every point is an isolated
-  fixed point of local index `1` (`ContinuousMap.localFixedPointIndex_of_subsingleton`).
+* *Normalization at nondegenerate fixed points.* If $`f` is differentiable at the fixed point $`x`
+  with derivative $`f'` and $`1 - f'` is invertible, then the local index at $`x` is the sign of
+  $`\det (1 - f')` ({forward}`ContinuousMap.localFixedPointIndex_eq_sign_det`).
+* *Summation.* If the fixed set is finite, the index is the sum of the local indices
+  ({forward}`ContinuousMap.fixedPointIndex_eq_sum_localFixedPointIndex`), hence the signed count
+  $`\sum \operatorname{sign} \det (1 - f'(x))` when every fixed point is nondegenerate
+  ({forward}`ContinuousMap.fixedPointIndex_eq_sum_sign_det`); a compact set of nondegenerate fixed
+  points is finite ({forward}`ContinuousMap.finite_setOf_apply_eq`). A map without fixed points has
+  index zero.
+* *Homotopy invariance.* Maps $`f_0, f_1 : U \to E` joined by a homotopy $`H` whose fixed set
+  $`\{(t, z) \mid H(t, z) = z\}` is compact have the same index
+  ({forward}`ContinuousMap.fixedPointIndex_eq_of_homotopy`). The fixed points may move, appear and
+  disappear along the homotopy, provided none escapes to the boundary of $`U`.
+* *Localization.* The local index at $`x` depends only on the germ of $`f` at $`x`
+  ({forward}`ContinuousMap.localFixedPointIndex_congr`) and not on the open set on which $`f` is
+  considered ({forward}`ContinuousMap.localFixedPointIndex_comp_inclusion`); on an open set whose
+  only fixed point is $`x`, the index is the local index at $`x`
+  ({forward}`ContinuousMap.fixedPointIndex_eq_localFixedPointIndex`).
+* *Excision.* Restricting $`f` to an open subset containing all its fixed points does not change
+  the index ({forward}`ContinuousMap.fixedPointIndex_comp_inclusion`).
+* *Additivity.* If the fixed set is compact and covered by open subsets $`V` and $`W` of $`U` with
+  no fixed point in both, the index is the sum of the indices of the restrictions of $`f` to $`V`
+  and to $`W` ({forward}`ContinuousMap.fixedPointIndex_eq_add`). Unlike the summation formula, this
+  needs no finiteness of the fixed set.
+* *Invariance under changes of coordinates.* If a homeomorphism $`h` defined near a fixed point $`x`
+  of $`f` conjugates $`f` near $`x` to a map $`g`, so that $`g(h(z)) = h(f(z))` near $`x`, then the
+  local index of $`g` at $`h(x)` is that of $`f` at $`x`, whether or not $`h` is differentiable or
+  preserves orientation
+  ({name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.FixedPointIndex.Commutativity")}`ContinuousMap.localFixedPointIndex_eq_of_openPartialHomeomorph`,
+  in
+  {module -checked}`TauCeti.AlgebraicTopology.Singular.LocalHomology.FixedPointIndex.Commutativity`).
+* *Normalization.* An affine map $`z \mapsto A z + v` with $`1 - A` invertible has index
+  $`\operatorname{sign} \det (1 - A)` on every open set containing its fixed point
+  ({forward}`ContinuousMap.fixedPointIndex_eq_sign_det_of_forall_eq`); in particular a constant map
+  has index $`1` ({forward}`ContinuousMap.fixedPointIndex_const`) when its value lies in $`U` and
+  $`0` otherwise ({forward}`ContinuousMap.fixedPointIndex_const_of_notMem`). In dimension zero every
+  point is an isolated fixed point of local index $`1`
+  ({forward}`ContinuousMap.localFixedPointIndex_of_subsingleton`).
 
-Together these say that whenever `f` is joined, by a homotopy with compact fixed set, to a map
-with finitely many nondegenerate fixed points, the index of `f` is the sum of the signs
-`sign det (1 - f')` at the fixed points of that map, whichever such perturbation is used. So the
-index agrees with the definition of the fixed-point index by perturbation.
+Together these say that whenever $`f` is joined, by a homotopy with compact fixed set, to a map with
+finitely many nondegenerate fixed points, the index of $`f` is the sum of the signs
+$`\operatorname{sign} \det (1 - f')` at the fixed points of that map, whichever such perturbation is
+used. So the index agrees with the definition of the fixed-point index by perturbation.
 
-In dimension one the index is read off at the ends of an interval. If `[a, b] ⊆ U` and every fixed
-point of `f : U → ℝ` lies in `(a, b)`, then `2 i(f) = sign (b - f b) - sign (a - f a)`
-(`ContinuousMap.two_mul_fixedPointIndex_eq_sign_sub_sign`): the straight-line homotopy to the
-affine map with the same displacement at `a` and `b` has no fixed point near the ends. For instance
-the degenerate fixed point `0` of `x ↦ x + x³`, where `det (1 - f') = 0`, has index `-1`
-(`ContinuousMap.fixedPointIndex_add_pow_three`), and `x ↦ x + x² - ε` has index `0` for every `ε`
-(`ContinuousMap.fixedPointIndex_add_sq_sub`), whether it has two nondegenerate fixed points of
-opposite signs, one degenerate fixed point or none.
+In dimension one the index is read off at the ends of an interval. If $`[a, b] \subseteq U` and
+every fixed point of $`f : U \to \mathbb{R}` lies in $`(a, b)`, then
+$`2 i(f) = \operatorname{sign}(b - f(b)) - \operatorname{sign}(a - f(a))`
+({forward}`ContinuousMap.two_mul_fixedPointIndex_eq_sign_sub_sign`): the straight-line homotopy to
+the affine map with the same displacement at $`a` and $`b` has no fixed point near the ends. For
+instance the degenerate fixed point $`0` of $`x \mapsto x + x^3`, where $`\det (1 - f') = 0`, has
+index $`-1` ({forward}`ContinuousMap.fixedPointIndex_add_pow_three`), and
+$`x \mapsto x + x^2 - \varepsilon` has index $`0` for every $`\varepsilon`
+({forward}`ContinuousMap.fixedPointIndex_add_sq_sub`), whether it has two nondegenerate fixed points
+of opposite signs, one degenerate fixed point or none.
 
 ## Main definitions
 
-* `ContinuousMap.fixedPointIndex f`: the fixed-point index of `f : U → E`, which is `0` when the
-  fixed set is not compact.
-* `ContinuousMap.localFixedPointIndex f x`: the local fixed-point index of `f` at `x`, which is
-  `0` when `x` is not a fixed point or not an isolated one.
+* {forward}`ContinuousMap.fixedPointIndex` $`f`: the fixed-point index of $`f : U \to E`, which is
+  $`0` when the fixed set is not compact.
+* {forward}`ContinuousMap.localFixedPointIndex` $`f` $`x`: the local fixed-point index of $`f` at
+  $`x`, which is $`0` when $`x` is not a fixed point or not an isolated one.
 
 ## Main results
 
-* `ContinuousMap.fixedPointIndex_comp_inclusion`: the index does not change on restricting to an
-  open subset containing every fixed point.
-* `ContinuousMap.fixedPointIndex_eq_add`: the index is additive over two open subsets covering the
-  compact fixed set and meeting it in disjoint parts.
-* `ContinuousMap.localFixedPointIndex_eq_sign_det`: the local index at a nondegenerate fixed point
-  is `sign det (1 - f')`.
-* `ContinuousMap.localFixedPointIndex_comp_self_eq_sign_det`: the local index of `φ ∘ φ` at a point
-  `x` of an orbit `{x, y}` of period two is `sign det (1 - B A)`, for the derivatives `A` and `B`
-  of `φ` at `x` and `y`.
-* `ContinuousMap.fixedPointIndex_eq_sum_localFixedPointIndex`,
-  `ContinuousMap.fixedPointIndex_eq_sum_sign_det`: the index is the sum of the local indices over a
-  finite fixed set.
-* `ContinuousMap.fixedPointIndex_eq_of_homotopy`: invariance under homotopies with compact fixed
-  set.
-* `ContinuousMap.Homotopy.isCompact_setOf_apply_eq_of_isCompact`: a homotopy on an open set `W`
-  has compact fixed set when its fixed points, read in `[0, 1] × X`, form a compact set.
-* `ContinuousMap.Homotopy.isCompact_setOf_apply_one_eq`: the end map of a homotopy with compact
-  fixed set has compact fixed set.
-* `ContinuousMap.Homotopy.sign_det_one_sub_eq_of_isCompact`: the only fixed point of the maps of a
-  homotopy with compact fixed set keeps the sign of `det (1 - P)`.
-* `ContinuousMap.Homotopy.sign_det_one_sub_comp_self_eq_of_isCompact`: the same for the second
-  iterates, which gives the sign of `det (1 - P P)`.
-* `ContinuousMap.fixedPointIndex_eq_sign_det_of_forall_eq`: an affine map `z ↦ A z + v` with
-  `1 - A` invertible has index `sign det (1 - A)` on every open set containing its fixed point.
-* `ContinuousMap.fixedPointIndex_const`: a constant map with value in `U` has index `1`.
-* `ContinuousMap.localFixedPointIndex_of_subsingleton`,
-  `ContinuousMap.fixedPointIndex_of_subsingleton`: in dimension zero the (local) index is `1`.
-* `ContinuousMap.two_mul_fixedPointIndex_eq_sign_sub_sign`: in dimension one, the index on an
-  interval is determined by the directions in which `f` moves its endpoints.
+* {forward}`ContinuousMap.fixedPointIndex_comp_inclusion`: the index does not change on restricting
+  to an open subset containing every fixed point.
+* {forward}`ContinuousMap.fixedPointIndex_eq_add`: the index is additive over two open subsets
+  covering the compact fixed set and meeting it in disjoint parts.
+* {forward}`ContinuousMap.localFixedPointIndex_eq_sign_det`: the local index at a nondegenerate
+  fixed point is $`\operatorname{sign} \det (1 - f')`.
+* {forward}`ContinuousMap.localFixedPointIndex_comp_self_eq_sign_det`: the local index of
+  $`\varphi \circ \varphi` at a point $`x` of an orbit $`\{x, y\}` of period two is
+  $`\operatorname{sign} \det (1 - B A)`, for the derivatives $`A` and $`B` of $`\varphi` at $`x` and
+  $`y`.
+* {forward}`ContinuousMap.fixedPointIndex_eq_sum_localFixedPointIndex`,
+  {forward}`ContinuousMap.fixedPointIndex_eq_sum_sign_det`: the index is the sum of the local
+  indices over a finite fixed set.
+* {forward}`ContinuousMap.fixedPointIndex_eq_of_homotopy`: invariance under homotopies with compact
+  fixed set.
+* {forward}`ContinuousMap.Homotopy.isCompact_setOf_apply_eq_of_isCompact`: a homotopy on an open set
+  $`W` has compact fixed set when its fixed points, read in $`[0, 1] \times X`, form a compact set.
+* {forward}`ContinuousMap.Homotopy.isCompact_setOf_apply_one_eq`: the end map of a homotopy with
+  compact fixed set has compact fixed set.
+* {forward}`ContinuousMap.Homotopy.sign_det_one_sub_eq_of_isCompact`: the only fixed point of the
+  maps of a homotopy with compact fixed set keeps the sign of $`\det (1 - P)`.
+* {forward}`ContinuousMap.Homotopy.sign_det_one_sub_comp_self_eq_of_isCompact`: the same for the
+  second iterates, which gives the sign of $`\det(1 - P(P))`.
+* {forward}`ContinuousMap.fixedPointIndex_eq_sign_det_of_forall_eq`: an affine map
+  $`z \mapsto A z + v` with $`1 - A` invertible has index $`\operatorname{sign} \det (1 - A)` on
+  every open set containing its fixed point.
+* {forward}`ContinuousMap.fixedPointIndex_const`: a constant map with value in $`U` has index $`1`.
+* {forward}`ContinuousMap.localFixedPointIndex_of_subsingleton`,
+  {forward}`ContinuousMap.fixedPointIndex_of_subsingleton`: in dimension zero the (local) index is
+  $`1`.
+* {forward}`ContinuousMap.two_mul_fixedPointIndex_eq_sign_sub_sign`: in dimension one, the index on
+  an interval is determined by the directions in which $`f` moves its endpoints.
 
 ## References
 
-* A. Dold, *Lectures on Algebraic Topology*, Springer, 1972, Chapter VII, §5 (the fixed-point
-  index of maps of open subsets of `ℝⁿ`).
-* A. Dold, *Fixed point index and fixed point theorem for Euclidean neighborhood retracts*,
+* A. Dold, _Lectures on Algebraic Topology_, Springer, 1972, Chapter VII, §5 (the fixed-point
+  index of maps of open subsets of $`\mathbb{R}^n`).
+* A. Dold, _Fixed point index and fixed point theorem for Euclidean neighborhood retracts_,
   Topology 4 (1965), 1–8.
-* R. F. Brown, *The Lefschetz Fixed Point Theorem*, Scott, Foresman and Co., 1971, Chapter IV.
+* R. F. Brown, _The Lefschetz Fixed Point Theorem_, Scott, Foresman and Co., 1971, Chapter IV.
 -/
 
 public section
@@ -140,8 +154,8 @@ namespace TauCeti
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- An orientation of `E`, chosen once. The fixed-point index does not depend on it
-(`ContinuousMap.fixedPointIndex_eq_localDegree`). -/
+/-- An orientation of {lean}`E`, chosen once. The fixed-point index does not depend on it
+({forward}`ContinuousMap.fixedPointIndex_eq_localDegree`). -/
 private def fixedPointOrientation : HomologicalOrientation E E (finrank ℝ E) :=
   Classical.choice (HomologicalOrientation.nonempty_of_simplyConnectedSpace (M := E) rfl)
 
@@ -152,29 +166,30 @@ namespace ContinuousMap
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {U : Opens E}
 
-/-- The **fixed-point index** of a continuous map `f : U → E` on an open subset `U` of `E`: the
-local degree at `0` of the displacement `z ↦ z - f z` (`ContinuousMap.displacement`), whose zeros
-are the fixed points of `f`.
-It is `0` when the fixed set `{z | f z = z}` is not compact. It does not depend on an orientation
-of `E` (`ContinuousMap.fixedPointIndex_eq_localDegree`). -/
+/-- The *fixed-point index* of a continuous map $`f : U \to E` on an open subset {lean}`U` of
+{lean}`E`: the local degree at $`0` of the displacement $`z \mapsto z - f z`
+({name}`ContinuousMap.displacement`), whose zeros are the fixed points of {lean}`f`. It is $`0` when
+the fixed set {lean}`{z | f z = z}` is not compact. It does not depend on an orientation of
+{lean}`E` ({forward}`ContinuousMap.fixedPointIndex_eq_localDegree`). -/
 def fixedPointIndex (f : C(U, E)) : ℤ :=
   (fixedPointOrientation.comap U.isOpenEmbedding').localDegree fixedPointOrientation rfl
     f.displacement 0
 
 open scoped Classical in
-/-- The **local fixed-point index** of a continuous map `f : U → E` at a fixed point `x`: the local
-index at `x` of the displacement `z ↦ z - f z`. It is `0` when `x` is not a fixed point, or not an
-isolated one. It does not depend on an orientation of `E`
-(`ContinuousMap.localFixedPointIndex_eq_localIndex`). -/
+/-- The *local fixed-point index* of a continuous map $`f : U \to E` at a fixed point {lean}`x`: the
+local index at {lean}`x` of the displacement $`z \mapsto z - f z`. It is $`0` when {lean}`x` is not
+a fixed point, or not an isolated one. It does not depend on an orientation of {lean}`E`
+({forward}`ContinuousMap.localFixedPointIndex_eq_localIndex`). -/
 def localFixedPointIndex (f : C(U, E)) (x : U) : ℤ :=
   if f x = x then
     (fixedPointOrientation.comap U.isOpenEmbedding').localIndex fixedPointOrientation
       f.displacement x
   else 0
 
-/-- **The fixed-point index in an arbitrary orientation**: for every orientation `o` of `E`, the
-fixed-point index of `f : U → E` is the local degree at `0` of the displacement `z ↦ z - f z`, for
-the orientation `o` restricted to `U` on the source and `o` on the target. -/
+/-- *The fixed-point index in an arbitrary orientation*: for every orientation {lean}`o` of
+{lean}`E`, the fixed-point index of $`f : U \to E` is the local degree at $`0` of the displacement
+$`z \mapsto z - f z`, for the orientation {lean}`o` restricted to {lean}`U` on the source and
+{lean}`o` on the target. -/
 theorem fixedPointIndex_eq_localDegree {n : ℕ} (o : HomologicalOrientation E E n)
     (hn : finrank ℝ E = n) (f : C(U, E)) :
     f.fixedPointIndex =
@@ -182,10 +197,10 @@ theorem fixedPointIndex_eq_localDegree {n : ℕ} (o : HomologicalOrientation E E
   subst hn
   exact HomologicalOrientation.localDegree_comap_self_eq o rfl fixedPointOrientation _ _ _
 
-/-- **The local fixed-point index in an arbitrary orientation**: for every orientation `o` of `E`,
-the local fixed-point index of `f : U → E` at a fixed point `x` is the local index at `x` of the
-displacement `z ↦ z - f z`, for the orientation `o` restricted to `U` on the source and `o` on the
-target. -/
+/-- *The local fixed-point index in an arbitrary orientation*: for every orientation {lean}`o` of
+{lean}`E`, the local fixed-point index of $`f : U \to E` at a fixed point {lean}`x` is the local
+index at {lean}`x` of the displacement $`z \mapsto z - f z`, for the orientation {lean}`o`
+restricted to {lean}`U` on the source and {lean}`o` on the target. -/
 theorem localFixedPointIndex_eq_localIndex {n : ℕ} (o : HomologicalOrientation E E n)
     (hn : finrank ℝ E = n) (f : C(U, E)) {x : U} (hx : f x = x) :
     f.localFixedPointIndex x =
@@ -212,8 +227,8 @@ theorem localFixedPointIndex_of_frequently_eq (f : C(U, E)) {x : U}
     simp [hz, hx]
   · exact f.localFixedPointIndex_of_ne hx
 
-/-- **The local fixed-point index only depends on the germ of the map**: maps agreeing on a
-neighbourhood of `x` have the same local fixed-point index at `x`. -/
+/-- *The local fixed-point index only depends on the germ of the map*: maps agreeing on a
+neighbourhood of {lean}`x` have the same local fixed-point index at {lean}`x`. -/
 theorem localFixedPointIndex_congr {f g : C(U, E)} {x : U} (hfg : f =ᶠ[𝓝 x] g) :
     f.localFixedPointIndex x = g.localFixedPointIndex x := by
   by_cases hx : f x = x
@@ -223,9 +238,9 @@ theorem localFixedPointIndex_congr {f g : C(U, E)} {x : U} (hfg : f =ᶠ[𝓝 x]
     exact HomologicalOrientation.localIndex_congr _ _ rfl (hfg.mono fun z hz ↦ by simp [hz])
   · rw [f.localFixedPointIndex_of_ne hx, g.localFixedPointIndex_of_ne (hfg.eq_of_nhds ▸ hx)]
 
-/-- **The local fixed-point index does not depend on the open set**: the local index at `x` of a
-map `f : U → E` restricted to an open subset `V ⊆ U` containing `x` is the local index of `f`
-at `x`. -/
+/-- *The local fixed-point index does not depend on the open set*: the local index at {lean}`x` of a
+map $`f : U \to E` restricted to an open subset $`V \subseteq U` containing {lean}`x` is the local
+index of {lean}`f` at {lean}`x`. -/
 theorem localFixedPointIndex_comp_inclusion {V : Opens E} (hVU : V ≤ U) (f : C(U, E)) (x : V) :
     (f.comp (inclusion hVU)).localFixedPointIndex x = f.localFixedPointIndex (inclusion hVU x) := by
   set ι : C(V, U) := inclusion hVU
@@ -242,10 +257,10 @@ theorem localFixedPointIndex_comp_inclusion {V : Opens E} (hVU : V ≤ U) (f : C
       HomologicalOrientation.comap_comap_of_comp_eq _ _ hι V.isOpenEmbedding' rfl] at h
   · rw [(f.comp ι).localFixedPointIndex_of_ne hx, f.localFixedPointIndex_of_ne hx]
 
-/-- **The local fixed-point index at a nondegenerate fixed point** is the sign of
-`det (1 - f')`: if `f : U → E` agrees near the fixed point `x` with a map `φ : E → E` which is
-differentiable at `x` with derivative `f'`, and `1 - f'` is invertible, then the local index of `f`
-at `x` is `sign det (1 - f')`. -/
+/-- *The local fixed-point index at a nondegenerate fixed point* is the sign of $`\det (1 - f')`: if
+$`f : U \to E` agrees near the fixed point {lean}`x` with a map $`\varphi : E \to E` which is
+differentiable at {lean}`x` with derivative {lean}`f'`, and $`1 - f'` is invertible, then the local
+index of {lean}`f` at {lean}`x` is $`\operatorname{sign} \det (1 - f')`. -/
 theorem localFixedPointIndex_eq_sign_det {f : C(U, E)} {x : U} (hx : f x = x) {φ : E → E}
     (hφ : ∀ᶠ z : U in 𝓝 x, φ z = f z) {f' : E →L[ℝ] E} (hd : HasFDerivAt φ f' x)
     (hdet : (1 - f').det ≠ 0) :
@@ -256,9 +271,10 @@ theorem localFixedPointIndex_eq_sign_det {f : C(U, E)} {x : U} (hx : f x = x) {�
     (hφ.mono fun z hz ↦ by simp [hz]) ((hasFDerivAt_id (x : E)).sub hd) hdet
   rwa [HomologicalOrientation.comap_id] at h
 
-/-- **The local index of the second iterate on an orbit of period two**: if `φ x = y` and `φ y = x`
-for a point `x` of `U`, and `φ` has derivatives `A` at `x` and `B` at `y` with `1 - B A`
-invertible, then the local index of `φ ∘ φ` on `U` at `x` is `sign det (1 - B A)`. -/
+/-- *The local index of the second iterate on an orbit of period two*: if {lean}`φ x = y` and
+{lean}`φ y = x` for a point {lean}`x` of {lean}`U`, and {lean}`φ` has derivatives {lean}`A` at
+{lean}`x` and {lean}`B` at {lean}`y` with {lean}`1 - B ∘L A` invertible, then the local index of
+$`\varphi \circ \varphi` on {lean}`U` at {lean}`x` is $`\operatorname{sign} \det (1 - B A)`. -/
 theorem localFixedPointIndex_comp_self_eq_sign_det {φ : C(E, E)} {x : U} {y : E} (hx : φ x = y)
     (hy : φ y = x) {A B : E →L[ℝ] E} (hA : HasFDerivAt φ A x) (hB : HasFDerivAt φ B y)
     (hdet : (1 - B ∘L A).det ≠ 0) :
@@ -281,7 +297,7 @@ theorem fixedPointIndex_eq_zero_of_forall_ne (f : C(U, E)) (h : ∀ z, f z ≠ z
   rw [displacement_apply, sub_eq_zero] at hz
   exact h z hz.symm
 
-/-- **The fixed-point index is the sum of the local indices** over a finite fixed set. -/
+/-- *The fixed-point index is the sum of the local indices* over a finite fixed set. -/
 theorem fixedPointIndex_eq_sum_localFixedPointIndex (f : C(U, E))
     (hfin : {z | f z = z}.Finite) :
     f.fixedPointIndex = ∑ x ∈ hfin.toFinset, f.localFixedPointIndex x := by
@@ -293,15 +309,15 @@ theorem fixedPointIndex_eq_sum_localFixedPointIndex (f : C(U, E))
   rw [Finite.mem_toFinset] at hx
   rw [f.localFixedPointIndex_eq_localIndex fixedPointOrientation rfl hx]
 
-/-- On an open set whose only fixed point is `x`, the fixed-point index is the local index
-at `x`. -/
+/-- On an open set whose only fixed point is {lean}`x`, the fixed-point index is the local index
+at {lean}`x`. -/
 theorem fixedPointIndex_eq_localFixedPointIndex (f : C(U, E)) {x : U}
     (h : {z | f z = z} = {x}) : f.fixedPointIndex = f.localFixedPointIndex x := by
   rw [f.fixedPointIndex_eq_sum_localFixedPointIndex (h ▸ finite_singleton x)]
   simp [h]
 
-/-- **Excision for the fixed-point index**: restricting `f : U → E` to an open subset `V ⊆ U`
-containing every fixed point of `f` does not change the fixed-point index. -/
+/-- *Excision for the fixed-point index*: restricting $`f : U \to E` to an open subset
+$`V \subseteq U` containing every fixed point of {lean}`f` does not change the fixed-point index. -/
 theorem fixedPointIndex_comp_inclusion {V : Opens E} (hVU : V ≤ U) (f : C(U, E))
     (hV : ∀ z, f z = z → (z : E) ∈ V) :
     (f.comp (inclusion hVU)).fixedPointIndex = f.fixedPointIndex := by
@@ -315,9 +331,10 @@ theorem fixedPointIndex_comp_inclusion {V : Opens E} (hVU : V ≤ U) (f : C(U, E
     ← HomologicalOrientation.localDegree_comap _ _ rfl rfl hι _ hzero,
     HomologicalOrientation.comap_comap_of_comp_eq _ _ hι V.isOpenEmbedding' rfl]
 
-/-- **Additivity of the fixed-point index**: if the fixed set of `f : U → E` is compact and covered
-by open subsets `V` and `W` of `U` with no fixed point in both, the fixed-point index of `f` is the
-sum of the fixed-point indices of its restrictions to `V` and to `W`. -/
+/-- *Additivity of the fixed-point index*: if the fixed set of $`f : U \to E` is compact and covered
+by open subsets {lean}`V` and {lean}`W` of {lean}`U` with no fixed point in both, the fixed-point
+index of {lean}`f` is the sum of the fixed-point indices of its restrictions to {lean}`V` and to
+{lean}`W`. -/
 theorem fixedPointIndex_eq_add {V W : Opens E} (hVU : V ≤ U) (hWU : W ≤ U) (f : C(U, E))
     (hc : IsCompact {z | f z = z}) (hfix : ∀ z, f z = z → (z : E) ∈ V ∨ (z : E) ∈ W)
     (hVW : ∀ z, f z = z → (z : E) ∈ V → (z : E) ∉ W) :
@@ -349,9 +366,10 @@ theorem fixedPointIndex_eq_add {V W : Opens E} (hVU : V ≤ U) (hWU : W ≤ U) (
   rwa [horient hVU hV, horient hWU hW, ← displacement_comp_inclusion,
     ← displacement_comp_inclusion] at h
 
-/-- **A compact set of nondegenerate fixed points is finite**: if `f : U → E` agrees on `U` with a
-map `φ : E → E`, its fixed set is compact, and at each fixed point `x` the map `φ` has a derivative
-`f' x` with `1 - f' x` invertible, then `f` has only finitely many fixed points. -/
+/-- *A compact set of nondegenerate fixed points is finite*: if $`f : U \to E` agrees on {lean}`U`
+with a map $`\varphi : E \to E`, its fixed set is compact, and at each fixed point $`x` the map
+{lean}`φ` has a derivative $`f'(x)` with $`1 - f'(x)` invertible, then {lean}`f` has only finitely
+many fixed points. -/
 theorem finite_setOf_apply_eq (f : C(U, E)) (hK : IsCompact {z | f z = z}) {φ : E → E}
     (hφ : ∀ z : U, φ z = f z) {f' : E → E →L[ℝ] E}
     (hd : ∀ x : U, f x = x → HasFDerivAt φ (f' x) x)
@@ -376,10 +394,11 @@ theorem finite_setOf_apply_eq (f : C(U, E)) (hK : IsCompact {z | f z = z}) {φ :
       (hdet _ (hfix w hw))).antilipschitzWith⟩
   exact Finite.of_finite_image (himage ▸ hfin) Subtype.val_injective.injOn
 
-/-- **The fixed-point index counts nondegenerate fixed points with signs**: if `f : U → E` agrees
-on `U` with a map `φ : E → E`, the fixed set of `f` is finite, and at each fixed point `x` the map
-`φ` has a derivative `f' x` with `1 - f' x` invertible, then the fixed-point index of `f` is the sum
-of `sign det (1 - f' x)` over its fixed points. -/
+/-- *The fixed-point index counts nondegenerate fixed points with signs*: if $`f : U \to E` agrees
+on {lean}`U` with a map $`\varphi : E \to E`, the fixed set of {lean}`f` is finite, and at each
+fixed point $`x` the map {lean}`φ` has a derivative $`f'(x)` with $`1 - f'(x)` invertible, then the
+fixed-point index of {lean}`f` is the sum of $`\operatorname{sign} \det (1 - f'(x))` over its fixed
+points. -/
 theorem fixedPointIndex_eq_sum_sign_det (f : C(U, E)) (hfin : {z | f z = z}.Finite)
     {φ : E → E} (hφ : ∀ z : U, φ z = f z) {f' : E → E →L[ℝ] E}
     (hd : ∀ x : U, f x = x → HasFDerivAt φ (f' x) x)
@@ -390,8 +409,9 @@ theorem fixedPointIndex_eq_sum_sign_det (f : C(U, E)) (hfin : {z | f z = z}.Fini
   rw [Finite.mem_toFinset] at hx
   exact f.localFixedPointIndex_eq_sign_det hx (.of_forall hφ) (hd x hx) (hdet x hx)
 
-/-- **Homotopy invariance of the fixed-point index**: maps `f₀, f₁ : U → E` joined by a homotopy
-`H` whose fixed set `{(t, z) | H (t, z) = z}` is compact have the same fixed-point index. -/
+/-- *Homotopy invariance of the fixed-point index*: maps $`f_0, f_1 : U \to E` joined by a homotopy
+{lean}`H` whose fixed set {lean}`{(t, z) | H (t, z) = z}` is compact have the same fixed-point
+index. -/
 theorem fixedPointIndex_eq_of_homotopy {f₀ f₁ : C(U, E)} (H : f₀.Homotopy f₁)
     (hH : IsCompact {p : unitInterval × U | H p = p.2}) :
     f₀.fixedPointIndex = f₁.fixedPointIndex := by
@@ -408,10 +428,11 @@ theorem fixedPointIndex_eq_of_homotopy {f₀ f₁ : C(U, E)} (H : f₀.Homotopy 
     exact sub_eq_zero.trans eq_comm
   exact HomologicalOrientation.localDegree_eq_of_homotopy_of_isCompact _ _ rfl rfl D (hD ▸ hH)
 
-/-- A homotopy `H` of maps `W → X` of an open set `W` of `X` has a compact fixed set
-`{(t, z) | H (t, z) = z}` when its fixed points `(t, z)`, read in `[0, 1] × X`, form a compact
-set `F`. This turns a fixed set computed from an ambient formula on `[0, 1] × X` into the
-hypothesis of `ContinuousMap.fixedPointIndex_eq_of_homotopy`. -/
+/-- A homotopy {lean}`H` of maps $`W \to X` of an open set {lean}`W` of {lean}`X` has a compact
+fixed set {lean}`{(t, z) | H (t, z) = z}` when its fixed points $`(t, z)`, read in
+$`[0, 1] \times X`, form a compact set {lean}`F`. This turns a fixed set computed from an ambient
+formula on $`[0, 1] \times X` into the hypothesis of
+{name}`ContinuousMap.fixedPointIndex_eq_of_homotopy`. -/
 theorem Homotopy.isCompact_setOf_apply_eq_of_isCompact {X : Type*} [TopologicalSpace X]
     {W : Opens X} {f₀ f₁ : C(W, X)} (H : f₀.Homotopy f₁) {F : Set (unitInterval × X)}
     (hF : IsCompact F) (hFW : ∀ p ∈ F, p.2 ∈ (W : Set X))
@@ -427,9 +448,10 @@ theorem Homotopy.isCompact_setOf_apply_eq_of_isCompact {X : Type*} [TopologicalS
   · intro hx
     exact ⟨(t, ⟨x, hFW _ hx⟩), (hHF t ⟨x, hFW _ hx⟩).2 hx, rfl⟩
 
-/-- The end map `f₁` of a homotopy `H` of maps `W → X` of an open set `W` of `X` whose fixed set
-`{(t, z) | H (t, z) = z}` is compact has a compact fixed set. With
-`ContinuousMap.fixedPointIndex_eq_of_homotopy`, this lets the index of `f₁` be computed further. -/
+/-- The end map {lean}`f₁` of a homotopy {lean}`H` of maps $`W \to X` of an open set {lean}`W` of
+{lean}`X` whose fixed set {lean}`{(t, z) | H (t, z) = z}` is compact has a compact fixed set. With
+{name}`ContinuousMap.fixedPointIndex_eq_of_homotopy`, this lets the index of {lean}`f₁` be computed
+further. -/
 theorem Homotopy.isCompact_setOf_apply_one_eq {X : Type*} [TopologicalSpace X]
     {W : Opens X} {f₀ f₁ : C(W, X)} (H : f₀.Homotopy f₁)
     (hH : IsCompact {p : unitInterval × W | H p = p.2}) : IsCompact {z | f₁ z = z} := by
@@ -445,12 +467,13 @@ theorem Homotopy.isCompact_setOf_apply_one_eq {X : Type*} [TopologicalSpace X]
     subst ht
     simpa using hp
 
-/-- **A unique nondegenerate fixed point keeps its sign along a homotopy.** Let `H` be a homotopy
-of self-maps `φ_τ` of `E` whose fixed points `(τ, z)` in `[0, 1] × U` lie in a compact set `K`.
-If `p₀` and `p₁` are the only points of `U` fixed by `φ₀` and `φ₁`, where these maps have
-derivatives `P₀` and `P₁` with `1 - P₀` and `1 - P₁` invertible, then
-`sign det (1 - P₁) = sign det (1 - P₀)`. Typically `K` is the fixed set of an iterate
-`τ ↦ φ_τ^[n]`, which contains that of `H`. -/
+/-- *A unique nondegenerate fixed point keeps its sign along a homotopy.* Let {lean}`H` be a
+homotopy of self-maps $`\varphi_{\tau}` of {lean}`E` whose fixed points $`(\tau, z)` in
+$`[0, 1] \times U` lie in a compact set {lean}`K`. If {lean}`p₀` and {lean}`p₁` are the only points
+of {lean}`U` fixed by {lean}`φ₀` and {lean}`φ₁`, where these maps have derivatives {lean}`P₀` and
+{lean}`P₁` with $`1 - P_0` and $`1 - P_1` invertible, then
+{lean}`SignType.sign (1 - P₁).det = SignType.sign (1 - P₀).det`. Typically {lean}`K` is the fixed
+set of an iterate $`\tau \mapsto \varphi_{\tau}^n`, which contains that of {lean}`H`. -/
 theorem Homotopy.sign_det_one_sub_eq_of_isCompact {φ₀ φ₁ : C(E, E)} (H : φ₀.Homotopy φ₁)
     {K : Set (unitInterval × U)} (hK : IsCompact K) (hHK : ∀ p, H (p.1, p.2) = p.2 → p ∈ K)
     {p₀ p₁ : E} (h₀ : {z | z ∈ U ∧ φ₀ z = z} = {p₀}) (h₁ : {z | z ∈ U ∧ φ₁ z = z} = {p₁})
@@ -478,15 +501,16 @@ theorem Homotopy.sign_det_one_sub_eq_of_isCompact {φ₀ φ₁ : C(E, E)} (H : �
   -- Signs are determined by their values in `ℤ`.
   exact (by decide : ∀ a b : SignType, (a : ℤ) = b → a = b) _ _ h.symm
 
-/-- **A unique nondegenerate fixed point of the second iterates keeps the sign of
-`det (1 - P P)`.** Let `H` be a homotopy of self-maps `φ_τ` of `E` whose points `(τ, z)` of
-`[0, 1] × U` fixed by `φ_τ ∘ φ_τ` lie in a compact set `K`. If `p₀` and `p₁` are fixed points of
-`φ₀` and `φ₁` and the only points of `U` fixed by `φ₀^[2]` and `φ₁^[2]`, where `φ₀` and `φ₁` have
-derivatives `P₀` and `P₁` with `1 - P₀ P₀` and `1 - P₁ P₁` invertible, then
-`sign det (1 - P₁ P₁) = sign det (1 - P₀ P₀)`: this is
-`ContinuousMap.Homotopy.sign_det_one_sub_eq_of_isCompact` for the second iterates
-`τ ↦ φ_τ^[2]`. With `det (1 - P P) = det (1 - P) det (1 + P)` it gives the sign of `det (1 + P)`
-once that of `det (1 - P)` is known. -/
+/-- *A unique nondegenerate fixed point of the second iterates keeps the sign of $`\det(1 - P(P))`.*
+Let {lean}`H` be a homotopy of self-maps $`\varphi_{\tau}` of {lean}`E` whose points $`(\tau, z)` of
+$`[0, 1] \times U` fixed by $`\varphi_{\tau} \circ \varphi_{\tau}` lie in a compact set {lean}`K`.
+If {lean}`p₀` and {lean}`p₁` are fixed points of {lean}`φ₀` and {lean}`φ₁` and the only points of
+{lean}`U` fixed by {lean}`φ₀^[2]` and {lean}`φ₁^[2]`, where {lean}`φ₀` and {lean}`φ₁` have
+derivatives {lean}`P₀` and {lean}`P₁` with $`1 - P_0 P_0` and $`1 - P_1 P_1` invertible, then
+{lean}`SignType.sign (1 - P₁ ∘L P₁).det = SignType.sign (1 - P₀ ∘L P₀).det`: this is
+{name}`ContinuousMap.Homotopy.sign_det_one_sub_eq_of_isCompact` for the second iterates
+$`\tau \mapsto \varphi_{\tau}^{[2]}`. With $`\det (1 - P P) = \det (1 - P) \det (1 + P)` it gives
+the sign of $`\det (1 + P)` once that of $`\det (1 - P)` is known. -/
 theorem Homotopy.sign_det_one_sub_comp_self_eq_of_isCompact {φ₀ φ₁ : C(E, E)}
     (H : φ₀.Homotopy φ₁) {K : Set (unitInterval × U)} (hK : IsCompact K)
     (hHK : ∀ p : unitInterval × U, Function.IsPeriodicPt (fun z ↦ H (p.1, z)) 2 p.2 → p ∈ K)
@@ -499,9 +523,9 @@ theorem Homotopy.sign_det_one_sub_comp_self_eq_of_isCompact {φ₀ φ₁ : C(E, 
     (fun p hp ↦ hHK p (by rwa [iterate_apply] at hp)) h₀ h₁ (hP₀.comp_self_of_apply_eq hp₀)
     (hP₁.comp_self_of_apply_eq hp₁) hP₀' hP₁'
 
-/-- **The fixed-point index of an affine map**: if `f : U → E` is the restriction of an affine map
-`z ↦ A z + v` with `1 - A` invertible, whose fixed point `x` lies in `U`, then the fixed-point index
-of `f` is `sign det (1 - A)`. -/
+/-- *The fixed-point index of an affine map*: if $`f : U \to E` is the restriction of an affine map
+$`z \mapsto A z + v` with $`1 - A` invertible, whose fixed point {lean}`x` lies in {lean}`U`, then
+the fixed-point index of {lean}`f` is $`\operatorname{sign} \det (1 - A)`. -/
 theorem fixedPointIndex_eq_sign_det_of_forall_eq {f : C(U, E)} {A : E →L[ℝ] E} {v x : E}
     (hx : x ∈ U) (hAx : A x + v = x) (hf : ∀ z : U, f z = A z + v) (hdet : (1 - A).det ≠ 0) :
     f.fixedPointIndex = SignType.sign (1 - A).det := by
@@ -518,14 +542,15 @@ theorem fixedPointIndex_eq_sign_det_of_forall_eq {f : C(U, E)} {A : E →L[ℝ] 
   exact f.localFixedPointIndex_eq_sign_det (x := ⟨x, hx⟩) (by rw [hf, hAx])
     (.of_forall fun z ↦ (hf z).symm) (A.hasFDerivAt.add_const v) hdet
 
-/-- **Normalization**: a constant map with value in `U` has fixed-point index `1`. -/
+/-- *Normalization*: a constant map with value in {lean}`U` has fixed-point index $`1`. -/
 @[simp]
 theorem fixedPointIndex_const {c : E} (hc : c ∈ U) : (const U c).fixedPointIndex = 1 := by
   rw [fixedPointIndex_eq_sign_det_of_forall_eq (A := 0) (v := c) hc (by simp) (fun z ↦ by simp)
     (by simp [ContinuousLinearMap.det])]
   simp [ContinuousLinearMap.det]
 
-/-- A constant map with value outside `U` has no fixed point, so it has fixed-point index zero. -/
+/-- A constant map with value outside {lean}`U` has no fixed point, so it has fixed-point index
+zero. -/
 @[simp]
 theorem fixedPointIndex_const_of_notMem {c : E} (hc : c ∉ U) : (const U c).fixedPointIndex = 0 :=
   fixedPointIndex_eq_zero_of_forall_ne _ fun z (hz : c = z) ↦ hc (hz ▸ z.property)
@@ -535,18 +560,18 @@ theorem fixedPointIndex_const_of_notMem {c : E} (hc : c ∉ U) : (const U c).fix
 theorem fixedPointIndex_of_isEmpty [IsEmpty U] (f : C(U, E)) : f.fixedPointIndex = 0 :=
   f.fixedPointIndex_eq_zero_of_forall_ne fun z ↦ isEmptyElim z
 
-/-- The zero map has fixed-point index `1` when `0 ∈ U`. -/
+/-- The zero map has fixed-point index $`1` when $`0 \in U`. -/
 @[simp]
 theorem fixedPointIndex_zero_of_mem (h : (0 : E) ∈ U) : (0 : C(U, E)).fixedPointIndex = 1 := by
   rw [← const_zero, fixedPointIndex_const h]
 
-/-- The zero map has fixed-point index `0` when `0 ∉ U`. -/
+/-- The zero map has fixed-point index $`0` when $`0 \notin U`. -/
 @[simp]
 theorem fixedPointIndex_zero_of_notMem (h : (0 : E) ∉ U) : (0 : C(U, E)).fixedPointIndex = 0 := by
   rw [← const_zero, fixedPointIndex_const_of_notMem h]
 
-/-- **The fixed-point index in dimension zero**: every map of a nonempty open subset of a
-zero-dimensional space has fixed-point index `1`. -/
+/-- *The fixed-point index in dimension zero*: every map of a nonempty open subset of a
+zero-dimensional space has fixed-point index $`1`. -/
 @[simp]
 theorem fixedPointIndex_of_subsingleton [Subsingleton E] [Nonempty U] (f : C(U, E)) :
     f.fixedPointIndex = 1 := by
@@ -554,8 +579,8 @@ theorem fixedPointIndex_of_subsingleton [Subsingleton E] [Nonempty U] (f : C(U, 
   rw [show f = const U (x : E) from ContinuousMap.ext fun z ↦ Subsingleton.elim _ _]
   exact fixedPointIndex_const x.property
 
-/-- **The local fixed-point index in dimension zero**: on a zero-dimensional space every point is
-an isolated fixed point, of local index `1`. -/
+/-- *The local fixed-point index in dimension zero*: on a zero-dimensional space every point is
+an isolated fixed point, of local index $`1`. -/
 @[simp]
 theorem localFixedPointIndex_of_subsingleton [Subsingleton E] (f : C(U, E)) (x : U) :
     f.localFixedPointIndex x = 1 := by
@@ -569,16 +594,17 @@ theorem localFixedPointIndex_of_subsingleton [Subsingleton E] (f : C(U, E)) (x :
 
 section Line
 
-/-- For `a < b`, the affine map `ℓ` with `ℓ a = da` and `ℓ b = db` has
-`(b - a) ℓ z = (b - z) da + (z - a) db`. -/
+/-- For $`a < b`, the affine map $`\mathcal{l}` with $`\mathcal{l} a = da` and $`\mathcal{l} b = db`
+has $`(b - a) \mathcal{l} z = (b - z) da + (z - a) db`. -/
 private theorem mul_affineInterp {a b da db : ℝ} (hab : a < b) (z : ℝ) :
     (b - a) * (da + (z - a) * ((db - da) / (b - a))) = (b - z) * da + (z - a) * db := by
   field_simp
   ring
 
-/-- **The model on an interval.** For `a < b` and nonzero `da`, `db`, the map `z ↦ z - ℓ z` on
-`(a, b)`, where `ℓ` is the affine map with `ℓ a = da` and `ℓ b = db`, has twice its fixed-point
-index equal to `sign db - sign da`. -/
+/-- *The model on an interval.* For $`a < b` and nonzero {lean}`da`, {lean}`db`, the map
+$`z \mapsto z - \mathcal{l} z` on $`(a, b)`, where $`\mathcal{l}` is the affine map with
+$`\mathcal{l} a = da` and $`\mathcal{l} b = db`, has twice its fixed-point index equal to
+{lean}`(SignType.sign db : ℤ) - SignType.sign da`. -/
 private theorem two_mul_fixedPointIndex_sub_affineInterp {a b da db : ℝ} (hab : a < b)
     (hda : da ≠ 0) (hdb : db ≠ 0) :
     2 * (⟨fun z : (⟨Ioo a b, isOpen_Ioo⟩ : Opens ℝ) ↦
@@ -636,17 +662,19 @@ private theorem two_mul_fixedPointIndex_sub_affineInterp {a b da db : ℝ} (hab 
         ring
       nlinarith [mul_pos (sub_pos.2 hzb) (mul_self_pos.2 hda), mul_pos (sub_pos.2 hza) h]
 
-/-- If `[a, b] ⊆ U`, then the open interval `(a, b)` is contained in `U` as an open set. -/
+/-- If $`[a, b] \subseteq U`, then the open interval $`(a, b)` is contained in {lean}`U` as an open
+set. -/
 private theorem Ioo_le_of_Icc_subset {a b : ℝ} {U : Opens ℝ} (hU : Icc a b ⊆ U) :
     (⟨Ioo a b, isOpen_Ioo⟩ : Opens ℝ) ≤ U :=
   SetLike.coe_subset_coe.1 <| by
     rw [Opens.coe_mk]
     exact Ioo_subset_Icc_self.trans hU
 
-/-- **Reduction to the model.** Let `f : U → ℝ` be continuous, with `[a, b] ⊆ U`, `a < b`, and no
-fixed point at `a` or `b`. Its restriction to `(a, b)` has the same fixed-point index as the model
-`z ↦ z - ℓ z`, where `ℓ` is the affine map agreeing with the displacement `z ↦ z - f z` at `a` and
-`b`: the straight-line homotopy between them has no fixed point near `a` or `b`. -/
+/-- *Reduction to the model.* Let $`f : U \to \mathbb{R}` be continuous, with $`[a, b] \subseteq U`,
+$`a < b`, and no fixed point at {lean}`a` or {lean}`b`. Its restriction to $`(a, b)` has the same
+fixed-point index as the model $`z \mapsto z - \mathcal{l} z`, where $`\mathcal{l}` is the affine
+map agreeing with the displacement $`z \mapsto z - f z` at {lean}`a` and {lean}`b`: the
+straight-line homotopy between them has no fixed point near {lean}`a` or {lean}`b`. -/
 private theorem fixedPointIndex_comp_inclusion_eq_sub_affineInterp {U : Opens ℝ} (f : C(U, ℝ))
     {a b : U} (hab : (a : ℝ) < b) (hU : Icc (a : ℝ) b ⊆ U) (ha : f a ≠ a) (hb : f b ≠ b) :
     (f.comp (inclusion (Ioo_le_of_Icc_subset hU))).fixedPointIndex =
@@ -700,11 +728,12 @@ private theorem fixedPointIndex_comp_inclusion_eq_sub_affineInterp {U : Opens �
     convert sub_ne_zero.2 (Ne.symm hb) using 1
     ring
 
-/-- **The fixed-point index on an interval.** Let `f : U → ℝ` be continuous on an open set
-`U ⊆ ℝ`, and let `a ≤ b` be points of `U` with `[a, b] ⊆ U` such that every fixed point of `f` lies
-in `(a, b)`. Then twice the fixed-point index of `f` is `sign (b - f b) - sign (a - f a)`. So the
-index is `1` when `f` moves `a` to the right and `b` to the left, `-1` when it moves them apart, and
-`0` when it moves both the same way. -/
+/-- *The fixed-point index on an interval.* Let $`f : U \to \mathbb{R}` be continuous on an open set
+$`U \subseteq \mathbb{R}`, and let $`a \le b` be points of {lean}`U` with $`[a, b] \subseteq U` such
+that every fixed point of {lean}`f` lies in $`(a, b)`. Then twice the fixed-point index of {lean}`f`
+is $`\operatorname{sign}(b - f(b)) - \operatorname{sign}(a - f(a))`. So the index is $`1` when
+{lean}`f` moves {lean}`a` to the right and {lean}`b` to the left, $`-1` when it moves them apart,
+and $`0` when it moves both the same way. -/
 theorem two_mul_fixedPointIndex_eq_sign_sub_sign {U : Opens ℝ} (f : C(U, ℝ)) {a b : U}
     (hab : (a : ℝ) ≤ b) (hU : Icc (a : ℝ) b ⊆ U)
     (hfix : ∀ z, f z = z → (z : ℝ) ∈ Ioo (a : ℝ) b) :
@@ -722,8 +751,8 @@ theorem two_mul_fixedPointIndex_eq_sign_sub_sign {U : Opens ℝ} (f : C(U, ℝ))
     exact two_mul_fixedPointIndex_sub_affineInterp h (sub_ne_zero.2 (Ne.symm ha))
       (sub_ne_zero.2 (Ne.symm hb))
 
-/-- **A degenerate fixed point of index `-1`**: the map `x ↦ x + x³` on `ℝ`, whose fixed point `0`
-is degenerate, has fixed-point index `-1`. -/
+/-- *A degenerate fixed point of index $`-1`*: the map $`x \mapsto x + x^3` on $`\mathbb{R}`, whose
+fixed point $`0` is degenerate, has fixed-point index $`-1`. -/
 theorem fixedPointIndex_add_pow_three :
     (⟨fun z : (⊤ : Opens ℝ) ↦ (z : ℝ) + (z : ℝ) ^ 3, by fun_prop⟩ :
       C((⊤ : Opens ℝ), ℝ)).fixedPointIndex = -1 := by
@@ -737,9 +766,10 @@ theorem fixedPointIndex_add_pow_three :
   norm_num at h
   linarith
 
-/-- **A saddle-node family**: for every `ε`, the map `x ↦ x + x² - ε` on `ℝ` has fixed-point index
-`0`. For `ε > 0` it has two nondegenerate fixed points `±√ε`, of opposite signs; for `ε = 0` one
-degenerate fixed point; for `ε < 0` none. -/
+/-- *A saddle-node family*: for every {lean}`ε`, the map $`x \mapsto x + x^2 - \varepsilon` on
+$`\mathbb{R}` has fixed-point index $`0`. For $`\varepsilon > 0` it has two nondegenerate fixed
+points $`\pm\sqrt{\varepsilon}`, of opposite signs; for $`\varepsilon = 0` one degenerate fixed
+point; for $`\varepsilon < 0` none. -/
 theorem fixedPointIndex_add_sq_sub (ε : ℝ) :
     (⟨fun z : (⊤ : Opens ℝ) ↦ (z : ℝ) + (z : ℝ) ^ 2 - ε, by fun_prop⟩ :
       C((⊤ : Opens ℝ), ℝ)).fixedPointIndex = 0 := by

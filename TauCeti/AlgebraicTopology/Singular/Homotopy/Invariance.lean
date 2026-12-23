@@ -11,42 +11,47 @@ public import TauCeti.AlgebraicTopology.Singular.ModuleChains.Basic
 public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
 public import Mathlib.Topology.Homotopy.Equiv
 public import TauCeti.Topology.Category.TopPair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy invariance of relative singular homology
 
-A homotopy between maps of topological pairs induces a chain homotopy between the induced maps
-of relative singular chain complexes, so homotopic maps of pairs induce the same map on relative
+A homotopy between maps of topological pairs induces a chain homotopy between the induced maps of
+relative singular chain complexes, so homotopic maps of pairs induce the same map on relative
 singular homology, and maps of pairs that are inverse to each other up to homotopy induce
-isomorphisms on it.  This is the homotopy axiom of Eilenberg--Steenrod for the relative singular
-theory.  In particular, if `s ⊆ c ⊆ t` and `t` strong deformation retracts onto `c`, the inclusion
-of pairs `(c, s) ⟶ (t, s)` induces isomorphisms on relative singular homology
-(`TopPair.isIso_singularHomologyMap_ofInclusionMap_inclusion_of_homotopyRel`), and if `t` strong
-deformation retracts onto `s` the relative homology of `(t, s)` vanishes
-(`TopPair.isZero_singularHomology_ofInclusion_of_homotopyRel`), as it does whenever a homotopy
-from the identity into `s` keeps `s` inside `s`
-(`TopPair.isZero_singularHomology_ofSubset_of_homotopy`).  In the absolute
-case, homotopic maps induce the same map on singular homology
-(`ContinuousMap.Homotopic.homologyMap_eq`) and a homotopy equivalence of spaces induces an
-isomorphism on it (`ContinuousMap.HomotopyEquiv.singularHomologyIso`), so by the five lemma a map
-of pairs which is a homotopy equivalence on both spaces induces isomorphisms on relative singular
-homology (`TopPair.isIso_singularHomologyMap_of_homotopyEquiv`). In particular, if `j : s → X` is
-an embedding and `h : X ≃ₕ t` is a homotopy equivalence with `h ∘ j` the inclusion `s ⊆ t`, then
-`Hₙ(X, j s) ≅ Hₙ(t, s)` (`TopPair.nonempty_singularHomology_ofInclusion_iso_of_homotopyEquiv`).
+isomorphisms on it. This is the homotopy axiom of Eilenberg--Steenrod for the relative singular
+theory. In particular, if $`s \subseteq c \subseteq t` and $`t` strong deformation retracts onto
+$`c`, the inclusion of pairs $`(c, s) \longrightarrow (t, s)` induces isomorphisms on relative
+singular homology
+({forward}`TopPair.isIso_singularHomologyMap_ofInclusionMap_inclusion_of_homotopyRel`), and if $`t`
+strong deformation retracts onto $`s` the relative homology of $`(t, s)` vanishes
+({forward}`TopPair.isZero_singularHomology_ofInclusion_of_homotopyRel`), as it does whenever a
+homotopy from the identity into $`s` keeps $`s` inside $`s`
+({forward}`TopPair.isZero_singularHomology_ofSubset_of_homotopy`). In the absolute case, homotopic
+maps induce the same map on singular homology ({forward}`ContinuousMap.Homotopic.homologyMap_eq`)
+and a homotopy equivalence of spaces induces an isomorphism on it
+({forward}`ContinuousMap.HomotopyEquiv.singularHomologyIso`), so by the five lemma a map of pairs
+which is a homotopy equivalence on both spaces induces isomorphisms on relative singular homology
+({forward}`TopPair.isIso_singularHomologyMap_of_homotopyEquiv`). In particular, if $`j : s \to X` is
+an embedding and $`h : X \simeq_{h} t` is a homotopy equivalence with $`h \circ j` the inclusion
+$`s \subseteq t`, then $`H_n(X, j s) \cong H_n(t, s)`
+({forward}`TopPair.nonempty_singularHomology_ofInclusion_iso_of_homotopyEquiv`).
 
 The singular chain homotopies of homotopies forming a commutative square of spaces commute with the
-chain maps of the square (`TopCat.Homotopy.singularChainComplexFunctorObjMap_hom_comm`); for
-instance, on the chains of a subspace, the chain homotopy of a homotopy which keeps the subspace
+chain maps of the square ({forward}`TopCat.Homotopy.singularChainComplexFunctorObjMap_hom_comm`);
+for instance, on the chains of a subspace, the chain homotopy of a homotopy which keeps the subspace
 inside a subspace of the target is that of its restriction.
 
 The homotopy is transported to the singular simplicial sets of the two spaces, where the
 compatibility of the two simplicial homotopies over the inclusion of the subspace descends the
 chain homotopy to the relative chain complexes.  The absolute case is
-`Mathlib/AlgebraicTopology/SingularHomology/HomotopyInvariance.lean` (F. Odermatt, J. Riou),
-whose proof plan through `TopCat.Homotopy.toSSet` this file follows for pairs.
+{module}`Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance` (F. Odermatt, J. Riou),
+whose proof plan through {name}`TopCat.Homotopy.toSSet` this file follows for pairs.
 
-The source is Eilenberg--Steenrod, *Foundations of Algebraic Topology*, Chapter VII, where the
-homotopy axiom is verified for the singular theory; see also Hatcher, *Algebraic Topology*, §2.1,
+The source is Eilenberg--Steenrod, _Foundations of Algebraic Topology_, Chapter VII, where the
+homotopy axiom is verified for the singular theory; see also Hatcher, _Algebraic Topology_, §2.1,
 Theorem 2.10 and its relative form.
 -/
 
@@ -65,9 +70,9 @@ namespace TopCat.Homotopy
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCoproducts.{w} C]
   {X Y X' Y' : TopCat.{w}} {f g : X ⟶ Y} {f' g' : X' ⟶ Y'}
 
-/-- The singular chain homotopies of homotopies `H` and `H'` which form a commutative square with
-maps `u : X ⟶ X'` and `v : Y ⟶ Y'`, that is, `H' (t, u x) = v (H (t, x))`, commute with the
-singular chain maps of `u` and `v`. -/
+/-- The singular chain homotopies of homotopies {lean}`H` and {lean}`H'` which form a commutative
+square with maps $`u : X \longrightarrow X'` and $`v : Y \longrightarrow Y'`, that is,
+$`H'(t, u(x)) = v(H(t, x))`, commute with the singular chain maps of {lean}`u` and {lean}`v`. -/
 @[reassoc]
 lemma singularChainComplexFunctorObjMap_hom_comm (H : TopCat.Homotopy f g)
     (H' : TopCat.Homotopy f' g') {u : X ⟶ X'} {v : Y ⟶ Y'} (huv : u ▷ TopCat.I ≫ H'.h = H.h ≫ v)
@@ -142,21 +147,22 @@ lemma isIso_singularHomologyMap (f : P ⟶ P') (f' : P' ⟶ P) (H : Homotopy (f 
   · rw [← Functor.map_comp, ← CategoryTheory.Functor.map_id]
     exact H'.toSSetPair
 
-/-- **A pair whose identity deforms into its subspace has no relative homology**: if the identity
-of `P` is homotopic, as a map of pairs, to a map whose map of ambient spaces factors through the
-subspace, as when the subspace is a strong deformation retract, then the relative singular
-homology of `P` vanishes in every degree. -/
+/-- *A pair whose identity deforms into its subspace has no relative homology*: if the identity of
+{lean}`P` is homotopic, as a map of pairs, to a map whose map of ambient spaces factors through the
+subspace, as when the subspace is a strong deformation retract, then the relative singular homology
+of {lean}`P` vanishes in every degree. -/
 lemma isZero_singularHomology_of_homotopy {f : P ⟶ P} (H : Homotopy (𝟙 P) f)
     (g : P.fst ⟶ P.snd) (hg : g ≫ P.map = Hom.fst f) (R : C) (n : ℕ) :
     IsZero (P.singularHomology R n) := by
   rw [IsZero.iff_id_eq_zero, ← singularHomologyMap_id, H.congr_singularHomologyMap R n]
   exact singularHomologyMap_eq_zero_of_fac f R g hg n
 
-/-- **Enlarging the subspace along a deformation.** Let `B ⊆ N` be subsets of `X` and let `H` be a
-homotopy from the identity of `X` to a map `ρ` carrying `N` into `B`.  If `H` keeps `B` inside `B`
-and `N` inside `N` at every time, the inclusion `(X, B) ⟶ (X, N)` induces isomorphisms on relative
-singular homology: `ρ` is a homotopy inverse as a map of pairs.  This is how a subspace may be
-replaced by a neighbourhood which deformation retracts onto it. -/
+/-- *Enlarging the subspace along a deformation.* Let $`B \subseteq N` be subsets of {lean}`X` and
+let {lean}`H` be a homotopy from the identity of {lean}`X` to a map {lean}`ρ` carrying {lean}`N`
+into {lean}`B`. If {lean}`H` keeps {lean}`B` inside {lean}`B` and {lean}`N` inside {lean}`N` at
+every time, the inclusion $`(X, B) \longrightarrow (X, N)` induces isomorphisms on relative singular
+homology: {lean}`ρ` is a homotopy inverse as a map of pairs. This is how a subspace may be replaced
+by a neighbourhood which deformation retracts onto it. -/
 lemma isIso_singularHomologyMap_ofSubsetMap_id_of_homotopy {X : TopCat.{w}} {B N : Set X}
     (hBN : Set.MapsTo (𝟙 X) B N) {ρ : X ⟶ X} (H : (TopCat.Hom.hom (𝟙 X)).Homotopy ρ.hom)
     (hB : ∀ (τ : unitInterval) (x : X), x ∈ B → H (τ, x) ∈ B)
@@ -168,9 +174,10 @@ lemma isIso_singularHomologyMap_ofSubsetMap_id_of_homotopy {X : TopCat.{w}} {B N
   · rw [← ofSubsetMap_comp _ _ hρ hBN (hBN.comp hρ), ← ofSubsetMap_id (B := N) fun _ hx ↦ hx]
     simpa only [Category.comp_id] using (ofSubsetHomotopy H hN).symm
 
-/-- **A strong deformation retraction of the ambient space induces isomorphisms on relative
-singular homology.** If `s ⊆ c ⊆ t` and `t` deformation retracts onto `c` relative to `c`, the
-inclusion `(c, s) ⟶ (t, s)` induces isomorphisms on relative singular homology. -/
+/-- *A strong deformation retraction of the ambient space induces isomorphisms on relative singular
+homology.* If $`s \subseteq c \subseteq t` and {lean}`t` deformation retracts onto {lean}`c`
+relative to {lean}`c`, the inclusion $`(c, s) \longrightarrow (t, s)` induces isomorphisms on
+relative singular homology. -/
 theorem isIso_singularHomologyMap_ofInclusionMap_inclusion_of_homotopyRel {X : TopCat.{w}}
     {s c t : Set X} (hsc : s ⊆ c) (hct : c ⊆ t) (r : C(t, c))
     (G : ((ContinuousMap.inclusion hct).comp r).HomotopyRel (ContinuousMap.id t)
@@ -196,9 +203,9 @@ theorem isIso_singularHomologyMap_ofInclusionMap_inclusion_of_homotopyRel {X : T
     have h : G.toHomotopy (τ, x) = _ := G.eq_fst τ (hsc hx)
     exact h ▸ hrs x hx
 
-/-- **A pair with a strong deformation retraction onto its subspace has no relative homology.**
-If `s ⊆ t` and `t` deformation retracts onto `s` relative to `s`, the relative singular homology
-of `(t, s)` vanishes in every degree. -/
+/-- *A pair with a strong deformation retraction onto its subspace has no relative homology.* If
+$`s \subseteq t` and {lean}`t` deformation retracts onto {lean}`s` relative to {lean}`s`, the
+relative singular homology of $`(t, s)` vanishes in every degree. -/
 theorem isZero_singularHomology_ofInclusion_of_homotopyRel {X : TopCat.{w}} {s t : Set X}
     (hst : s ⊆ t) (r : C(t, s))
     (G : ((ContinuousMap.inclusion hst).comp r).HomotopyRel (ContinuousMap.id t)
@@ -216,10 +223,11 @@ theorem isZero_singularHomology_ofInclusion_of_homotopyRel {X : TopCat.{w}} {s t
   rw [h]
   exact hx
 
-/-- **A pair whose ambient space deforms into its subspace has no relative homology.** If a
-homotopy from the identity of `X` to a map `ρ` with values in `S` keeps `S` inside `S` at every
-time, the relative singular homology of `(X, S)` vanishes in every degree. Unlike
-`TopPair.isZero_singularHomology_ofInclusion_of_homotopyRel`, the homotopy need not fix `S`. -/
+/-- *A pair whose ambient space deforms into its subspace has no relative homology.* If a homotopy
+from the identity of {lean}`X` to a map {lean}`ρ` with values in {lean}`S` keeps {lean}`S` inside
+{lean}`S` at every time, the relative singular homology of $`(X, S)` vanishes in every degree.
+Unlike {name}`TopPair.isZero_singularHomology_ofInclusion_of_homotopyRel`, the homotopy need not fix
+{lean}`S`. -/
 theorem isZero_singularHomology_ofSubset_of_homotopy {X : TopCat.{w}} {S : Set X} {ρ : X ⟶ X}
     (H : (TopCat.Hom.hom (𝟙 X)).Homotopy ρ.hom)
     (hS : ∀ (τ : unitInterval) (x : X), x ∈ S → H (τ, x) ∈ S) (hρ : ∀ x, ρ x ∈ S) (R : C)
@@ -267,7 +275,7 @@ lemma singularHomologyIso_inv (n : ℕ) :
       ((singularHomologyFunctor C n).obj R).map (TopCat.ofHom e.invFun) := (rfl)
 
 /-- A homotopy equivalence induces isomorphisms on the homology of the singular simplicial sets,
-in the form `SSet.homologyMap (TopCat.toSSet.map _)` used for the homology of pairs. -/
+in the form {lean}`SSet.homologyMap (TopCat.toSSet.map _) R` used for the homology of pairs. -/
 theorem isIso_homologyMap (n : ℕ) :
     IsIso (SSet.homologyMap (TopCat.toSSet.map (TopCat.ofHom e.toFun)) R n) :=
   -- `((singularHomologyFunctor C n).obj R).map` is `SSet.homologyMap ∘ TopCat.toSSet.map` by
@@ -280,9 +288,9 @@ namespace TopPair
 
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C]
 
-/-- **A homotopy equivalence of pairs induces isomorphisms on relative singular homology.** A map
-of pairs `f : (X, A) ⟶ (X', A')` whose maps of spaces `X → X'` and `A → A'` are homotopy
-equivalences induces isomorphisms `Hₙ(X, A) ≅ Hₙ(X', A')`, by the five lemma. -/
+/-- *A homotopy equivalence of pairs induces isomorphisms on relative singular homology.* A map of
+pairs $`f : (X, A) \longrightarrow (X', A')` whose maps of spaces $`X \to X'` and $`A \to A'` are
+homotopy equivalences induces isomorphisms $`H_n(X, A) \cong H_n(X', A')`, by the five lemma. -/
 theorem isIso_singularHomologyMap_of_homotopyEquiv {P P' : TopPair.{w}} (f : P ⟶ P')
     (e₁ : ContinuousMap.HomotopyEquiv P.fst P'.fst) (e₂ : ContinuousMap.HomotopyEquiv P.snd P'.snd)
     (h₁ : Hom.fst f = TopCat.ofHom e₁.toFun) (h₂ : Hom.snd f = TopCat.ofHom e₂.toFun) (R : C)
@@ -294,10 +302,11 @@ theorem isIso_singularHomologyMap_of_homotopyEquiv {P P' : TopPair.{w}} (f : P �
   exact isIso_singularHomologyMap_of_isIso R f n (hfst n) (hsnd n) (fun m _ ↦ hfst m)
     fun m _ ↦ hsnd m
 
-/-- **The relative homology of a homotopy model of a pair.** Let `s ⊆ t` be subsets of a space
-`Y`, and let `j : s → X` be an embedding and `h : X ≃ₕ t` a homotopy equivalence with `h ∘ j` the
-inclusion `s ⊆ t`. Then the pair `(X, j s)` has the relative singular homology of `(t, s)`, in
-every degree and for every coefficient object. -/
+/-- *The relative homology of a homotopy model of a pair.* Let $`s \subseteq t` be subsets of a
+space {lean}`Y`, and let $`j : s \to X` be an embedding and $`h : X \simeq_{h} t` a homotopy
+equivalence with $`h \circ j` the inclusion $`s \subseteq t`. Then the pair {forward_lean}`(X, j s)`
+has the relative singular homology of $`(t, s)`, in every degree and for every coefficient object.
+-/
 theorem nonempty_singularHomology_ofInclusion_iso_of_homotopyEquiv {X Y : Type w}
     [TopologicalSpace X] [TopologicalSpace Y] {s t : Set Y} (hst : s ⊆ t) {j : C(s, X)}
     (hj : Topology.IsEmbedding j) (h : ContinuousMap.HomotopyEquiv X t)
@@ -324,9 +333,9 @@ open AlgebraicTopology TauCeti
 
 variable {X Y : Type w} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- **Homotopy invariance** in the form `SSet.homologyMap (TopCat.toSSet.map _)` used for the
-homology of pairs: homotopic maps induce the same map on singular homology, with coefficients `R`
-in any category. -/
+/-- *Homotopy invariance* in the form {lean}`SSet.homologyMap (TopCat.toSSet.map _) R` used for
+the homology of pairs: homotopic maps induce the same map on singular homology, with coefficients
+{lean}`R` in any category. -/
 theorem Homotopic.homologyMap_eq {f g : C(X, Y)} (H : f.Homotopic g) {C : Type u}
     [Category.{v} C] [HasCoproducts.{w} C] [Preadditive C] [CategoryWithHomology C] (R : C)
     (n : ℕ) :
@@ -335,7 +344,7 @@ theorem Homotopic.homologyMap_eq {f g : C(X, Y)} (H : f.Homotopic g) {C : Type u
   TopCat.Homotopy.congr_homologyMap_singularChainComplexFunctor H.some R n
 
 /-- Homotopic continuous maps induce the same map on singular homology with coefficients in any
-object `R`. -/
+object {lean}`R`. -/
 theorem singularHomologyFunctor_map_eq_of_homotopic {C : Type u} [Category.{v} C]
     [HasCoproducts.{w} C] [Preadditive C] [CategoryWithHomology C] (R : C) (n : ℕ)
     {Y Z : Type w} [TopologicalSpace Y] [TopologicalSpace Z] {g g' : C(Y, Z)}
@@ -349,7 +358,7 @@ theorem singularHomologyFunctor_map_eq_of_homotopic {C : Type u} [Category.{v} C
 variable (k : Type w) [Ring k] (n : ℕ)
 
 /-- Homotopic continuous maps induce the same map on the homology of the singular chains
-`TauCeti.singularChains k`. -/
+{lean}`TauCeti.singularChains k`. -/
 theorem Homotopic.homologyMap_singularChains_map_eq {Y Z : Type w} [TopologicalSpace Y]
     [TopologicalSpace Z] {g g' : C(Y, Z)} (H : g.Homotopic g') :
     HomologicalComplex.homologyMap ((singularChains k).map (TopCat.ofHom g)) n =

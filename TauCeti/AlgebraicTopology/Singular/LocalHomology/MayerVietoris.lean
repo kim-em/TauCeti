@@ -8,34 +8,41 @@ module
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.System
 public import TauCeti.AlgebraicTopology.Singular.MayerVietoris.Relative
 public import TauCeti.Topology.MayerVietoris
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mayer–Vietoris for local homology
 
-For closed subsets `S` and `T` of a space `M`, the relative Mayer–Vietoris sequence of the open
-sets `M ∖ S` and `M ∖ T` (`TopCat.relativeMayerVietoris_exact₁`) contains the segment
-`Hₖ₊₁(M, M ∖ (S ∩ T)) ⟶ Hₖ(M, M ∖ (S ∪ T)) ⟶ Hₖ(M, M ∖ S) ⊞ Hₖ(M, M ∖ T)` of local homology
-groups (`TauCeti.localHomology`).
+For closed subsets $`S` and $`T` of a space $`M`, the relative Mayer–Vietoris sequence of the open
+sets $`M \setminus S` and $`M \setminus T` ({name}`TopCat.relativeMayerVietoris_exact₁`) contains
+the segment
+$`H_{k+1}(M, M \setminus (S \cap T)) \to H_k(M, M \setminus (S \cup T)) \to H_k(M, M \setminus S) \oplus H_k(M, M \setminus T)`
+of local homology groups ({name}`TauCeti.localHomology`).
 
 ## Main results
 
-* `TauCeti.isZero_localHomology_union`: for closed `S` and `T`, if `Hₖ(M, M ∖ S)`, `Hₖ(M, M ∖ T)`
-  and `Hₖ₊₁(M, M ∖ (S ∩ T))` vanish, then so does `Hₖ(M, M ∖ (S ∪ T))`.
-* `TauCeti.isPullback_localHomologyRestriction`: for closed `S` and `T` with
-  `Hₖ₊₁(M, M ∖ (S ∩ T)) = 0`, the square of restriction maps from `Hₖ(M, M ∖ (S ∪ T))` through
-  `Hₖ(M, M ∖ S)` and `Hₖ(M, M ∖ T)` to `Hₖ(M, M ∖ (S ∩ T))` is a pullback square.
-* `TauCeti.isZero_localHomology_biUnion`: local homology vanishes above a degree along finite
-  unions of members of a family of closed sets that is closed under intersections and along which
-  it vanishes above that degree.
-* `TauCeti.localHomology_hom_ext_of_union`: for closed `S` and `T` with
-  `Hₖ₊₁(M, M ∖ (S ∩ T)) = 0`, maps into `Hₖ(M, M ∖ (S ∪ T))` are determined by their
-  restrictions to `S` and to `T`.
-* `TauCeti.exists_localHomologyRestriction_union_eq`: with coefficients in a module, classes along
-  closed sets `S` and `T` with the same restriction to `S ∩ T` are the restrictions of a single
-  class along `S ∪ T`.
-* `TauCeti.eq_zero_of_disjoint_isOpen_of_isZero_localHomology`: if `M ∖ D = U ∪ V` is a union of
-  disjoint open subsets `U, V ⊆ M` and `Hₖ₊₁(M, M ∖ D; N) = 0`, any class in `Hₖ(M; N)` coming
-  from both `Hₖ(U; N)` and `Hₖ(V; N)` is zero.
+* {forward}`TauCeti.isZero_localHomology_union`: for closed $`S` and $`T`, if
+  $`H_k(M, M \setminus S)`, $`H_k(M, M \setminus T)` and $`H_{k+1}(M, M \setminus (S \cap T))`
+  vanish, then so does $`H_k(M, M \setminus (S \cup T))`.
+* {forward}`TauCeti.isPullback_localHomologyRestriction`: for closed $`S` and $`T` with
+  $`H_{k+1}(M, M \setminus (S \cap T)) = 0`, the square of restriction maps from
+  $`H_k(M, M \setminus (S \cup T))` through $`H_k(M, M \setminus S)` and $`H_k(M, M \setminus T)` to
+  $`H_k(M, M \setminus (S \cap T))` is a pullback square.
+* {forward}`TauCeti.isZero_localHomology_biUnion`: local homology vanishes above a degree along
+  finite unions of members of a family of closed sets that is closed under intersections and along
+  which it vanishes above that degree.
+* {forward}`TauCeti.localHomology_hom_ext_of_union`: for closed $`S` and $`T` with
+  $`H_{k+1}(M, M \setminus (S \cap T)) = 0`, maps into $`H_k(M, M \setminus (S \cup T))` are
+  determined by their restrictions to $`S` and to $`T`.
+* {forward}`TauCeti.exists_localHomologyRestriction_union_eq`: with coefficients in a module,
+  classes along closed sets $`S` and $`T` with the same restriction to $`S \cap T` are the
+  restrictions of a single class along $`S \cup T`.
+* {forward}`TauCeti.eq_zero_of_disjoint_isOpen_of_isZero_localHomology`: if
+  $`M \setminus D = U \cup V` is a union of disjoint open subsets $`U, V \subseteq M` and
+  $`H_{k+1}(M, M \setminus D; N) = 0`, any class in $`H_k(M; N)` coming from both $`H_k(U; N)` and
+  $`H_k(V; N)` is zero.
 -/
 
 public section
@@ -51,9 +58,10 @@ namespace TauCeti
 variable {A : Type u} [Category.{v} A] [HasCoproducts.{w} A] [Abelian A] {R : A}
   {M : Type w} [TopologicalSpace M]
 
-/-- **Vanishing of local homology along a union.** For closed sets `S` and `T`, if `Hₖ(M, M ∖ S)`,
-`Hₖ(M, M ∖ T)` and `Hₖ₊₁(M, M ∖ (S ∩ T))` vanish, then so does `Hₖ(M, M ∖ (S ∪ T))`, by the
-relative Mayer–Vietoris sequence of the open sets `M ∖ S` and `M ∖ T`. -/
+/-- *Vanishing of local homology along a union.* For closed sets {lean}`S` and {lean}`T`, if
+$`H_k(M, M \setminus S)`, $`H_k(M, M \setminus T)` and $`H_{k+1}(M, M \setminus (S \cap T))` vanish,
+then so does $`H_k(M, M \setminus (S \cup T))`, by the relative Mayer–Vietoris sequence of the open
+sets $`M \setminus S` and $`M \setminus T`. -/
 theorem isZero_localHomology_union {S T : Set M} (hS : IsClosed S) (hT : IsClosed T) {k : ℕ}
     (hSk : IsZero (localHomology R S k)) (hTk : IsZero (localHomology R T k))
     (h : IsZero (localHomology R (S ∩ T) (k + 1))) :
@@ -65,11 +73,12 @@ theorem isZero_localHomology_union {S T : Set M} (hS : IsClosed S) (hT : IsClose
   exact IsZero.of_mono (TopCat.relativeMayerVietorisToBiprod R _ _ k)
     ((biprod_isZero_iff _ _).2 ⟨hSk, hTk⟩)
 
-/-- **Local homology of a union is a pullback.** Let `S` and `T` be closed and let
-`Hₖ₊₁(M, M ∖ (S ∩ T))` vanish. Then the square of restriction maps from `Hₖ(M, M ∖ (S ∪ T))` to
-`Hₖ(M, M ∖ S)` and `Hₖ(M, M ∖ T)`, and from these to `Hₖ(M, M ∖ (S ∩ T))`, is a pullback square:
-this is the pullback square `TopCat.relativeMayerVietoris_isPullback` of the open sets `M ∖ S`
-and `M ∖ T`. -/
+/-- *Local homology of a union is a pullback.* Let {lean}`S` and {lean}`T` be closed and let
+$`H_{k+1}(M, M \setminus (S \cap T))` vanish. Then the square of restriction maps from
+$`H_k(M, M \setminus (S \cup T))` to $`H_k(M, M \setminus S)` and $`H_k(M, M \setminus T)`, and from
+these to $`H_k(M, M \setminus (S \cap T))`, is a pullback square: this is the pullback square
+{name}`TopCat.relativeMayerVietoris_isPullback` of the open sets $`M \setminus S` and
+$`M \setminus T`. -/
 theorem isPullback_localHomologyRestriction {S T : Set M} (hS : IsClosed S) (hT : IsClosed T)
     {k : ℕ} (h : IsZero (localHomology R (S ∩ T) (k + 1))) :
     IsPullback (localHomologyRestriction R (subset_union_left : S ⊆ S ∪ T) k)
@@ -90,11 +99,12 @@ theorem isPullback_localHomologyRestriction {S T : Set M} (hS : IsClosed S) (hT 
   rintro W₁ W₂ rfl rfl - - - - h
   exact TopCat.relativeMayerVietoris_isPullback R hS.isOpen_compl hT.isOpen_compl h
 
-/-- **Vanishing of local homology along finite unions.** Let `𝒢` be a family of closed sets which
-is closed under binary intersections and along each of which local homology vanishes above
-degree `n`. Then local homology along every finite union of members of `𝒢` vanishes above
-degree `n`. This is the induction of Hatcher's Lemma 3.27 along the relative Mayer–Vietoris
-sequence (`TauCeti.isZero_localHomology_union`, `TauCeti.mayerVietoris_induction_biUnion`). -/
+/-- *Vanishing of local homology along finite unions.* Let {lean}`𝒢` be a family of closed sets
+which is closed under binary intersections and along each of which local homology vanishes above
+degree {lean}`n`. Then local homology along every finite union of members of {lean}`𝒢` vanishes
+above degree {lean}`n`. This is the induction of Hatcher's Lemma 3.27 along the relative
+Mayer–Vietoris sequence ({name}`TauCeti.isZero_localHomology_union`,
+{name}`TauCeti.mayerVietoris_induction_biUnion`). -/
 theorem isZero_localHomology_biUnion {n : ℕ} {𝒢 : Set (Set M)} (hc : ∀ G ∈ 𝒢, IsClosed G)
     (hi : ∀ G ∈ 𝒢, ∀ G' ∈ 𝒢, G ∩ G' ∈ 𝒢)
     (hz : ∀ G ∈ 𝒢, ∀ k, n < k → IsZero (localHomology R G k)) {ι : Type*} (s : Finset ι)
@@ -104,9 +114,10 @@ theorem isZero_localHomology_biUnion {n : ℕ} {𝒢 : Set (Set M)} (hc : ∀ G 
     (fun k _ ↦ isZero_localHomology_empty R k)
     (fun _ _ hS hT _ _ ↦ isZero_localHomology_union hS hT) hc hi hz s hG hk
 
-/-- **Maps into local homology of a union are detected on the pieces.** Let `S` and `T` be closed
-and let `Hₖ₊₁(M, M ∖ (S ∩ T))` vanish. Two maps into `Hₖ(M, M ∖ (S ∪ T))` that agree after
-restriction to `S` and to `T` are equal. -/
+/-- *Maps into local homology of a union are detected on the pieces.* Let {lean}`S` and {lean}`T` be
+closed and let $`H_{k+1}(M, M \setminus (S \cap T))` vanish. Two maps into
+$`H_k(M, M \setminus (S \cup T))` that agree after restriction to {lean}`S` and to {lean}`T` are
+equal. -/
 theorem localHomology_hom_ext_of_union {S T : Set M} (hS : IsClosed S) (hT : IsClosed T) {k : ℕ}
     (h : IsZero (localHomology R (S ∩ T) (k + 1))) {Z : A}
     {f g : Z ⟶ localHomology R (S ∪ T) k}
@@ -121,10 +132,10 @@ section Module
 
 variable {Λ : Type w} [Ring Λ] (N : ModuleCat.{w} Λ)
 
-/-- **Local homology classes on two closed sets glue.** Let `S` and `T` be closed. Classes of
-`Hₖ(M, M ∖ S)` and `Hₖ(M, M ∖ T)` with the same restriction to `S ∩ T` are the restrictions of a
-single class of `Hₖ(M, M ∖ (S ∪ T))`. This is exactness of the relative Mayer–Vietoris sequence
-at `Hₖ(M, M ∖ S) ⊞ Hₖ(M, M ∖ T)`. -/
+/-- *Local homology classes on two closed sets glue.* Let {lean}`S` and {lean}`T` be closed. Classes
+of $`H_k(M, M \setminus S)` and $`H_k(M, M \setminus T)` with the same restriction to $`S \cap T`
+are the restrictions of a single class of $`H_k(M, M \setminus (S \cup T))`. This is exactness of
+the relative Mayer–Vietoris sequence at $`H_k(M, M \setminus S) \oplus H_k(M, M \setminus T)`. -/
 theorem exists_localHomologyRestriction_union_eq {S T : Set M} (hS : IsClosed S)
     (hT : IsClosed T) {k : ℕ} (α : (localHomology N S k : ModuleCat.{w} Λ))
     (β : (localHomology N T k : ModuleCat.{w} Λ))
@@ -163,8 +174,8 @@ section DisjointOpen
 
 variable {Λ : Type*} [Ring Λ] (N : ModuleCat.{w} Λ)
 
-/-- If a homology class `α ∈ Hₖ(M; N)` comes from a subset `U ⊆ W`, it also comes from `W` via a
-class pushed forward from `Subtype.val ⁻¹' U : Set W`. -/
+/-- If a homology class $`\alpha \in H_k(M; N)` comes from a subset $`U \subseteq W`, it also comes
+from {lean}`W` via a class pushed forward from {lean}`Subtype.val ⁻¹' U : Set W`. -/
 private lemma exists_homologyMap_preimage_eq_of_subset {U W : Set M} (hUW : U ⊆ W) {k : ℕ}
     {α : ((TopCat.toSSet.obj (TopCat.of M)).homology N k : ModuleCat.{w} Λ)}
     (hU : ∃ γU, SSet.homologyMap
@@ -186,9 +197,9 @@ private lemma exists_homologyMap_preimage_eq_of_subset {U W : Set M} (hUW : U �
   rw [← hγU, ← hfac]
   simp [SSet.homologyMap_comp]
 
-/-- On a space `W` covered by two disjoint open subsets `U'` and `V'`, a class in `Hₖ(W; N)`
-pushed forward from `U'` and also from `V'` is zero: the Mayer–Vietoris map from the direct sum is
-injective because `U' ∩ V'` is empty. -/
+/-- On a space {lean}`W` covered by two disjoint open subsets {lean}`U'` and {lean}`V'`, a class in
+$`H_k(W; N)` pushed forward from {lean}`U'` and also from {lean}`V'` is zero: the Mayer–Vietoris map
+from the direct sum is injective because $`U' \cap V'` is empty. -/
 private lemma eq_zero_of_disjoint_isOpen_cover {W : TopCat.{w}} {U' V' : Set W}
     (hU'o : IsOpen U') (hV'o : IsOpen V') (hUV'd : Disjoint U' V') (hUV' : U' ∪ V' = univ)
     {k : ℕ}
@@ -221,9 +232,9 @@ private lemma eq_zero_of_disjoint_isOpen_cover {W : TopCat.{w}} {U' V' : Set W}
     simpa using h
   rw [hδU, map_zero]
 
-/-- If `M ∖ D = U ∪ V` is decomposed into disjoint open subsets `U` and `V` of `M` and
-`Hₖ₊₁(M, M ∖ D; N) = 0`, then any class `α ∈ Hₖ(M; N)` lying in the images of both
-`Hₖ(U; N) ⟶ Hₖ(M; N)` and `Hₖ(V; N) ⟶ Hₖ(M; N)` is zero. -/
+/-- If $`M \setminus D = U \cup V` is decomposed into disjoint open subsets {lean}`U` and {lean}`V`
+of {lean}`M` and $`H_{k+1}(M, M \setminus D; N) = 0`, then any class $`\alpha \in H_k(M; N)` lying
+in the images of both $`H_k(U; N) \to H_k(M; N)` and $`H_k(V; N) \to H_k(M; N)` is zero. -/
 theorem eq_zero_of_disjoint_isOpen_of_isZero_localHomology {D U V : Set M}
     (hUo : IsOpen U) (hVo : IsOpen V) (hUV : Disjoint U V) (hUVD : U ∪ V = Dᶜ) {k : ℕ}
     (hhigh : IsZero (localHomology N D (k + 1)))

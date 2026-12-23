@@ -8,53 +8,61 @@ module
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Basic
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Prod
 import TauCeti.AlgebraicTopology.FundamentalGroupoid.CoverGeneration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cross product with a fixed local class along a slice of a product
 
-Let `M` and `N` be manifolds modelled on finite-dimensional real normed spaces `E` and `F`, let
-`x ∈ M`, and let `o ∈ Hₘ(M, M ∖ {x}; ℤ)` be a local homology class of `M` at `x`. For every point
-`y ∈ N` the local cross product with `o` (`TauCeti.localHomologyCross`) is a map
+Let $`M` and $`N` be manifolds modelled on finite-dimensional real normed spaces $`E` and $`F`, let
+$`x \in M`, and let $`o \in H_m(M, M \setminus \{x\}; \mathbb{Z})` be a local homology class of $`M`
+at $`x`. For every point $`y \in N` the local cross product with $`o`
+({name}`TauCeti.localHomologyCross`) is a map
 
-`Hₖ(N, N ∖ {y}; ℤ) ⟶ Hₘ₊ₖ(M × N, M × N ∖ {(x, y)}; ℤ)`, `a ↦ o × a`,
+$`H_k(N, N \setminus \{y\}; \mathbb{Z}) \longrightarrow H_{m+k}(M \times N, M \times N \setminus \{(x, y)\}; \mathbb{Z})`,
+$`a \mapsto o \times a`,
 
-from the local homology of `N` at `y` to the local homology of `M × N` at the point `(x, y)` of the
-slice `{x} × N`. This file shows that these maps commute with the transport of local homology
-along paths: they form a natural transformation
-(`TauCeti.localHomologySystemSliceCross`) from the local homology system of `N`
-(`TauCeti.localHomologySystem`) to the pullback of the local homology system of `M × N` along the
-slice inclusion `y ↦ (x, y)`. When `o` is a local orientation of `M`, of degree `m = dim E`, it is
-a natural isomorphism (`TauCeti.localHomologySystemSliceCrossIso`), in every degree `k`. In degree
-`k = dim F` this identifies the orientation local system of `N` with the restriction of the
-orientation local system of `M × N` to the slice.
+from the local homology of $`N` at $`y` to the local homology of $`M \times N` at the point
+$`(x, y)` of the slice $`\{x\} \times N`. This file shows that these maps commute with the transport
+of local homology along paths: they form a natural transformation
+({forward}`TauCeti.localHomologySystemSliceCross`) from the local homology system of $`N`
+({name}`TauCeti.localHomologySystem`) to the pullback of the local homology system of $`M \times N`
+along the slice inclusion $`y \mapsto (x, y)`. When $`o` is a local orientation of $`M`, of degree
+$`m = \dim E`, it is a natural isomorphism ({forward}`TauCeti.localHomologySystemSliceCrossIso`), in
+every degree $`k`. In degree $`k = \dim F` this identifies the orientation local system of $`N` with
+the restriction of the orientation local system of $`M \times N` to the slice.
 
 This is the local model of the comparison of orientation local systems along a hypersurface: for
-`M = ℝ` and `o` the class of the normal interval at a point, it compares the orientation local
-system of a manifold `N` with the orientation local system of the product `ℝ × N` along `{x} × N`,
-with the normal direction first. Unlike the product orientation of two orientations
-(`TauCeti.HomologicalOrientation.prod`) it needs no orientation of `N`, so it applies to
-non-orientable `N`.
+$`M = \mathbb{R}` and $`o` the class of the normal interval at a point, it compares the orientation
+local system of a manifold $`N` with the orientation local system of the product
+$`\mathbb{R} \times N` along $`\{x\} \times N`, with the normal direction first. Unlike the product
+orientation of two orientations
+({name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Prod.Homological")}`TauCeti.HomologicalOrientation.prod`)
+it needs no orientation of $`N`, so it applies to non-orientable $`N`.
 
 ## Proof
 
 Transport in the local homology system is determined by compact convex sets in charts
-(`TauCeti.localHomologyRestriction_comp_localHomologyTransport`). For a path `γ` of `N` inside the
-image `φ⁻¹(K)` of a compact convex set `K` in a chart `φ` of `N`, the path `t ↦ (x, γ t)` lies in
-the image of the compact convex set `{ψ x} × K` under the product chart `ψ × φ`, where `ψ` is the
-chart of `M` at `x`. The local cross product commutes with restriction of local homology
-(`TauCeti.localHomologyCross_comp_localHomologyRestriction`), so along `γ` both sides of the
-naturality square are restrictions of the local cross product of `o` with a class along
-`φ⁻¹(K)`. The classes of paths inside such sets generate the fundamental groupoid
-(`TauCeti.FundamentalGroupoid.hom_induction`).
+({name}`TauCeti.localHomologyRestriction_comp_localHomologyTransport`). For a path $`\gamma` of $`N`
+inside the image $`\varphi^{-1}(K)` of a compact convex set $`K` in a chart $`\varphi` of $`N`, the
+path $`t \mapsto (x, \gamma t)` lies in the image of the compact convex set $`\{\psi(x)\} \times K`
+under the product chart $`\psi \times \varphi`, where $`\psi` is the chart of $`M` at $`x`. The
+local cross product commutes with restriction of local homology
+({name}`TauCeti.localHomologyCross_comp_localHomologyRestriction`), so along $`\gamma` both sides of
+the naturality square are restrictions of the local cross product of $`o` with a class along
+$`\varphi^{-1}(K)`. The classes of paths inside such sets generate the fundamental groupoid
+({name}`TauCeti.FundamentalGroupoid.hom_induction`).
 
-For the isomorphism, in degree `k = dim F` the cross product carries local orientations to local
-orientations (`TauCeti.IsLocalOrientation.localHomologyCross`), which generate the local homology
-groups, both copies of `ℤ`, so it is bijective (`TauCeti.IsLocalOrientation.bijective_of_map`); in
-the other degrees both local homology groups vanish.
+For the isomorphism, in degree $`k = \dim F` the cross product carries local orientations to local
+orientations ({name}`TauCeti.IsLocalOrientation.localHomologyCross`), which generate the local
+homology groups, both copies of $`\mathbb{Z}`, so it is bijective
+({name}`TauCeti.IsLocalOrientation.bijective_of_map`); in the other degrees both local homology
+groups vanish.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 3.3 (local
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 3.3 (local
   orientations and the orientation double cover) and Section 3.B (the cross product).
 -/
 
@@ -68,8 +76,10 @@ namespace TauCeti
 
 variable {M N E F : Type} [TopologicalSpace M] [TopologicalSpace N] {m : ℕ} (x : M)
 
-/-- The local cross product with `o` at a point `y` of `N`, read at the point `(x, y)` of the
-slice `{x} × N`: the map `Hₖ(N, N ∖ {y}; ℤ) ⟶ Hₘ₊ₖ(M × N, M × N ∖ {(x, y)}; ℤ)`, `a ↦ o × a`. -/
+/-- The local cross product with {lean}`o` at a point {lean}`y` of {lean}`N`, read at the point
+$`(x, y)` of the slice $`\{x\} \times N`: the map
+$`H_k(N, N \setminus \{y\}; \mathbb{Z}) \longrightarrow H_{m+k}(M \times N, M \times N \setminus \{(x, y)\}; \mathbb{Z})`,
+$`a \mapsto o \times a`. -/
 private def sliceCross
     (o : localHomology (A := ModuleCat.{0} ℤ) (ModuleCat.of ℤ (ULift.{0} ℤ)) ({x} : Set M) m)
     (k : ℕ) (y : N) :
@@ -91,8 +101,8 @@ private lemma sliceCross_apply
     ModuleCat.MonoidalCategory.leftUnitor_inv_apply, ModuleCat.MonoidalCategory.whiskerRight_apply,
     ModuleCat.hom_ofHom, LinearMap.toSpanSingleton_apply_one]
 
-/-- The local cross product is additive in the class `o`; in particular reversing `o` reverses
-it. -/
+/-- The local cross product is additive in the class {lean}`o`; in particular reversing {lean}`o`
+reverses it. -/
 private lemma sliceCross_neg
     (o : localHomology (A := ModuleCat.{0} ℤ) (ModuleCat.of ℤ (ULift.{0} ℤ)) ({x} : Set M) m)
     (k : ℕ) (y : N) :
@@ -101,8 +111,9 @@ private lemma sliceCross_neg
   rw [ModuleCat.hom_neg, LinearMap.neg_apply, sliceCross_apply, sliceCross_apply,
     TensorProduct.neg_tmul, map_neg, map_neg]
 
-/-- Restricting the local cross product of `o` with a class along `S ⊆ N` to a point `(x, y)` with
-`y ∈ S` is the cross product of `o` with the restriction of the class to `y`. -/
+/-- Restricting the local cross product of {lean}`o` with a class along $`S \subseteq N` to a point
+$`(x, y)` with $`y \in S` is the cross product of {lean}`o` with the restriction of the class to
+{lean}`y`. -/
 private lemma sliceCross_localHomologyRestriction
     (o : localHomology (A := ModuleCat.{0} ℤ) (ModuleCat.of ℤ (ULift.{0} ℤ)) ({x} : Set M) m)
     (k : ℕ) {S : Set N} {y : N} (hy : y ∈ S)
@@ -123,10 +134,10 @@ variable [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [N
   [NormedSpace ℝ F] [FiniteDimensional ℝ F] [T2Space M] [ChartedSpace E M] [T2Space N]
   [ChartedSpace F N] [ChartedSpace (E × F) (M × N)]
 
-/-- **The slice cross product commutes with transport along paths in a chart.** For a path `γ`
-of `N` inside the image `φ⁻¹(K)` of a compact convex set `K` in a chart `φ`, transport along `γ`
-followed by the cross product with `o` at its end is the cross product with `o` at its start
-followed by transport along `t ↦ (x, γ t)`. -/
+/-- *The slice cross product commutes with transport along paths in a chart.* For a path {lean}`γ`
+of {lean}`N` inside the image $`\varphi^{-1}(K)` of a compact convex set {lean}`K` in a chart
+{lean}`φ`, transport along {lean}`γ` followed by the cross product with {lean}`o` at its end is the
+cross product with {lean}`o` at its start followed by transport along $`t \mapsto (x, \gamma t)`. -/
 private lemma localHomologyTransport_comp_sliceCross_of_chart
     (o : localHomology (A := ModuleCat.{0} ℤ) (ModuleCat.of ℤ (ULift.{0} ℤ)) ({x} : Set M) m)
     (k : ℕ) (φ : OpenPartialHomeomorph N F) {K : Set F} (hK : Convex ℝ K) (hKc : IsCompact K)
@@ -182,8 +193,8 @@ private lemma localHomologyTransport_comp_sliceCross_of_chart
   simp only [ConcreteCategory.comp_apply, localHomologyRestriction_comp_apply] at h
   exact h.symm
 
-/-- The component at `y` of the slice cross product, typed as a map from the local homology system
-of `N` to the pulled-back local homology system of `M × N`. -/
+/-- The component at {lean}`y` of the slice cross product, typed as a map from the local homology
+system of {lean}`N` to the pulled-back local homology system of $`M \times N`. -/
 private def sliceCrossApp
     (o : localHomology (A := ModuleCat.{0} ℤ) (ModuleCat.of ℤ (ULift.{0} ℤ)) ({x} : Set M) m)
     (k : ℕ) (y : FundamentalGroupoid N) :
@@ -192,11 +203,14 @@ private def sliceCrossApp
         localHomologySystem (ModuleCat.of ℤ (ULift.{0} ℤ)) (M × N) (E × F) (m + k)).obj y :=
   sliceCross x o k y.as
 
-/-- **The slice cross product.** For a local homology class `o ∈ Hₘ(M, M ∖ {x}; ℤ)`, the local
-cross products `a ↦ o × a` from `Hₖ(N, N ∖ {y}; ℤ)` to `Hₘ₊ₖ(M × N, M × N ∖ {(x, y)}; ℤ)`, for
-`y ∈ N`, form a natural transformation from the local homology system of `N` in degree `k` to the
-pullback of the local homology system of `M × N` in degree `m + k` along the slice inclusion
-`y ↦ (x, y)`: they commute with the transport of local homology along paths. -/
+/-- *The slice cross product.* For a local homology class
+$`o \in H_m(M, M \setminus \{x\}; \mathbb{Z})`, the local cross products $`a \mapsto o \times a`
+from $`H_k(N, N \setminus \{y\}; \mathbb{Z})` to
+$`H_{m+k}(M \times N, M \times N \setminus \{(x, y)\}; \mathbb{Z})`, for $`y \in N`, form a natural
+transformation from the local homology system of {lean}`N` in degree {lean}`k` to the pullback of
+the local homology system of $`M \times N` in degree $`m + k` along the slice inclusion
+$`y \mapsto (x, y)`: they commute with the transport of local homology along paths.
+-/
 def localHomologySystemSliceCross
     (o : localHomology (A := ModuleCat.{0} ℤ) (ModuleCat.of ℤ (ULift.{0} ℤ)) ({x} : Set M) m)
     (k : ℕ) :
@@ -225,8 +239,8 @@ def localHomologySystemSliceCross
       exact localHomologyTransport_comp_sliceCross_of_chart x o k (chartAt F i)
         (convex_closedBall _ _) (isCompact_closedBall _ _) (hrt i) γ hγ
 
-/-- The slice cross product sends a class `a` at `y` to the local cross product `o × a`, read at
-the point `(x, y)`. -/
+/-- The slice cross product sends a class {lean}`a` at {lean}`y` to the local cross product
+$`o \times a`, read at the point $`(x, y)`. -/
 @[simp]
 theorem localHomologySystemSliceCross_app_apply
     (o : localHomology (A := ModuleCat.{0} ℤ) (ModuleCat.of ℤ (ULift.{0} ℤ)) ({x} : Set M) m)
@@ -240,7 +254,7 @@ theorem localHomologySystemSliceCross_app_apply
         (m + k)).hom ((localHomologyCross {x} {y.as} m k).hom (o ⊗ₜ a)) :=
   sliceCross_apply x o k y.as a
 
-/-- **Reversing the class reverses the slice cross product.** -/
+/-- *Reversing the class reverses the slice cross product.* -/
 @[simp]
 theorem localHomologySystemSliceCross_neg
     (o : localHomology (A := ModuleCat.{0} ℤ) (ModuleCat.of ℤ (ULift.{0} ℤ)) ({x} : Set M) m)
@@ -252,9 +266,9 @@ theorem localHomologySystemSliceCross_neg
   exact sliceCross_neg x o k y.as
 
 include F in
-/-- At every point the cross product with a local orientation of `M` is bijective: in degree
-`dim F` it carries a generator of a copy of `ℤ` to a generator of a copy of `ℤ`, and in the other
-degrees both local homology groups vanish. -/
+/-- At every point the cross product with a local orientation of {lean}`M` is bijective: in degree
+$`\dim F` it carries a generator of a copy of $`\mathbb{Z}` to a generator of a copy of
+$`\mathbb{Z}`, and in the other degrees both local homology groups vanish. -/
 private lemma bijective_sliceCross (hm : finrank ℝ E = m)
     {o : localHomology (A := ModuleCat.{0} ℤ) (ModuleCat.of ℤ (ULift.{0} ℤ)) ({x} : Set M) m}
     (ho : IsLocalOrientation x m o) (k : ℕ) (y : N) :
@@ -280,10 +294,11 @@ private lemma bijective_sliceCross (hm : finrank ℝ E = m)
       rfl (k := m + k) (by rw [Module.finrank_prod, hm]; omega))
     exact ⟨fun a b _ ↦ h₁.elim a b, fun b ↦ ⟨0, h₂.elim _ b⟩⟩
 
-/-- **The slice cross product with a local orientation is an isomorphism.** If `o` is a local
-orientation of `M` at `x`, of degree `m = dim E`, the cross product with `o` is an isomorphism from
-the local homology system of `N` in every degree `k` to the pullback of the local homology system
-of `M × N` in degree `m + k` along the slice inclusion `y ↦ (x, y)`. -/
+/-- *The slice cross product with a local orientation is an isomorphism.* If {lean}`o` is a local
+orientation of {lean}`M` at {lean}`x`, of degree $`m = \dim E`, the cross product with {lean}`o` is
+an isomorphism from the local homology system of {lean}`N` in every degree {lean}`k` to the pullback
+of the local homology system of $`M \times N` in degree $`m + k` along the slice inclusion
+$`y \mapsto (x, y)`. -/
 theorem isIso_localHomologySystemSliceCross (hm : finrank ℝ E = m)
     {o : localHomology (A := ModuleCat.{0} ℤ) (ModuleCat.of ℤ (ULift.{0} ℤ)) ({x} : Set M) m}
     (ho : IsLocalOrientation x m o) (k : ℕ) :
@@ -293,11 +308,12 @@ theorem isIso_localHomologySystemSliceCross (hm : finrank ℝ E = m)
     (ConcreteCategory.isIso_iff_bijective _).2 (bijective_sliceCross (F := F) x hm ho k y.as)
   exact NatIso.isIso_of_isIso_app _
 
-/-- **The slice cross product isomorphism.** For a local orientation `o` of `M` at `x`, of degree
-`m = dim E`, the cross product with `o` identifies the local homology system of `N` in degree `k`
-with the pullback of the local homology system of `M × N` in degree `m + k` along the slice
-inclusion `y ↦ (x, y)`. In degree `k = dim F` this identifies the orientation local system of `N`
-with the restriction of the orientation local system of `M × N` to the slice `{x} × N`. -/
+/-- *The slice cross product isomorphism.* For a local orientation {lean}`o` of {lean}`M` at
+{lean}`x`, of degree $`m = \dim E`, the cross product with {lean}`o` identifies the local homology
+system of {lean}`N` in degree {lean}`k` with the pullback of the local homology system of
+$`M \times N` in degree $`m + k` along the slice inclusion $`y \mapsto (x, y)`. In degree
+$`k = \dim F` this identifies the orientation local system of {lean}`N` with the restriction of the
+orientation local system of $`M \times N` to the slice $`\{x\} \times N`. -/
 def localHomologySystemSliceCrossIso (hm : finrank ℝ E = m)
     {o : localHomology (A := ModuleCat.{0} ℤ) (ModuleCat.of ℤ (ULift.{0} ℤ)) ({x} : Set M) m}
     (ho : IsLocalOrientation x m o) (k : ℕ) :

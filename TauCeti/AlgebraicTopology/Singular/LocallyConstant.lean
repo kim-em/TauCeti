@@ -9,6 +9,8 @@ public import Mathlib.Topology.LocallyConstant.Basic
 public import TauCeti.AlgebraicTopology.Singular.Basic
 public import TauCeti.AlgebraicTopology.TopologicalSimplex
 
+set_option doc.verso true
+
 /-!
 # Locally constant multiplication on singular chains
 
@@ -19,8 +21,8 @@ when the functions are pulled back. On a connected subspace it is ordinary multi
 one natural number.
 
 This is the chain operation needed to express the transfer formula for coverings of variable
-degree. We use Mathlib's coproduct presentation `SSet.isColimitChainComplexXCofan` and its
-alternating boundary formula. See Hatcher, *Algebraic Topology*, Section 3.G, for transfer.
+degree. We use Mathlib's coproduct presentation {name}`SSet.isColimitChainComplexXCofan` and its
+alternating boundary formula. See Hatcher, _Algebraic Topology_, Section 3.G, for transfer.
 -/
 
 public section

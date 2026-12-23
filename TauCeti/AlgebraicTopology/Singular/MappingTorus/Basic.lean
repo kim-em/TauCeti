@@ -9,37 +9,42 @@ public import TauCeti.Topology.MappingTorus.Basic
 public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
 public import TauCeti.Algebra.Homology.HomotopyCofiber
 public import TauCeti.AlgebraicTopology.Singular.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Singular chains of a mapping torus
 
-The fibre of the mapping torus of `φ : F ≃ₜ F` has a canonical inclusion at height zero.
-Traversing the cylinder from height zero to height one gives a homotopy from this inclusion after
-`φ` to the inclusion itself.  This file transfers that homotopy to singular chains and homology,
-and constructs the resulting map from the mapping cone of `id - φ_*` to the singular chains of
-the mapping torus.
+The fibre of the mapping torus of a homeomorphism $`\varphi : F \simeq_{t} F` has a canonical
+inclusion at height zero. Traversing the cylinder from height zero to height one gives a homotopy
+from this inclusion after $`\varphi` to the inclusion itself. This file transfers that homotopy to
+singular chains and homology, and constructs the resulting map from the mapping cone of
+$`\operatorname{id} - \varphi_*` to the singular chains of the mapping torus.
 
-Thus the inclusion coequalizes the identity and monodromy maps, first up to chain homotopy and
-then on homology.  Equivalently, its composite with `id - φ_*` is null-homotopic.  The universal
-property of the mapping cone then gives the chain map which underlies the Wang sequence.
+Thus the inclusion coequalizes the identity and monodromy maps, first up to chain homotopy and then
+on homology. Equivalently, its composite with $`\operatorname{id} - \varphi_*` is null-homotopic.
+The universal property of the mapping cone then gives the chain map which underlies the Wang
+sequence.
 
 ## Main declarations
 
-* `TauCeti.MappingTorus.singularChainHomotopy`: the composite of the monodromy chain map with
-  the fibre-inclusion chain map is chain-homotopic to the fibre-inclusion map.
-* `TauCeti.MappingTorus.homologyMap_monodromy_comp_incl`: the corresponding equality on singular
-  homology.
-* `TauCeti.MappingTorus.wangEndomorphism`: the chain endomorphism `id - φ_*` of the fibre.
-* `TauCeti.MappingTorus.homologyMap_monodromyChainMap_zero`: on a path-connected fibre the
-  monodromy induces the identity of `H₀(F)`.
-* `TauCeti.MappingTorus.wangMappingConeMap`: the canonical map from the mapping cone of
-  `id - φ_*` to the singular chains of the mapping torus.
-* `TauCeti.MappingTorus.wangMappingConeMapOfSemiconj`: the functorial map between these cones
-  induced by a map intertwining two monodromies.
+* {forward}`TauCeti.MappingTorus.singularChainHomotopy`: the composite of the monodromy chain map
+  with the fibre-inclusion chain map is chain-homotopic to the fibre-inclusion map.
+* {forward}`TauCeti.MappingTorus.homologyMap_monodromy_comp_incl`: the corresponding equality on
+  singular homology.
+* {forward}`TauCeti.MappingTorus.wangEndomorphism`: the chain endomorphism
+  $`\operatorname{id} - \varphi_*` of the fibre.
+* {forward}`TauCeti.MappingTorus.homologyMap_monodromyChainMap_zero`: on a path-connected fibre the
+  monodromy induces the identity of $`H_0(F)`.
+* {forward}`TauCeti.MappingTorus.wangMappingConeMap`: the canonical map from the mapping cone of
+  $`\operatorname{id} - \varphi_*` to the singular chains of the mapping torus.
+* {forward}`TauCeti.MappingTorus.wangMappingConeMapOfSemiconj`: the functorial map between these
+  cones induced by a map intertwining two monodromies.
 
 The construction follows the mapping-torus derivation of the Wang sequence; see A. Hatcher,
-*Algebraic Topology*, Section 2.2.  The chain homotopy itself is obtained from Mathlib's
-homotopy invariance of singular chains, `TopCat.Homotopy.singularChainComplexFunctorObjMap`.
+_Algebraic Topology_, Section 2.2.  The chain homotopy itself is obtained from Mathlib's
+homotopy invariance of singular chains, {name}`TopCat.Homotopy.singularChainComplexFunctorObjMap`.
 -/
 
 public section
@@ -69,7 +74,7 @@ lemma monodromyChainMap_def :
         (TopCat.ofHom (⟨φ, φ.continuous⟩ : C(F, F))) :=
   (rfl)
 
-/-- The monodromy chain map of `φ⁻¹` is a left inverse of that of `φ`. -/
+/-- The monodromy chain map of $`\varphi^{-1}` is a left inverse of that of {lean}`φ`. -/
 @[reassoc (attr := simp)]
 lemma monodromyChainMap_comp_monodromyChainMap_symm :
     monodromyChainMap φ R ≫ monodromyChainMap φ.symm R = 𝟙 _ := by
@@ -78,7 +83,7 @@ lemma monodromyChainMap_comp_monodromyChainMap_symm :
   ext x
   exact φ.symm_apply_apply x
 
-/-- The monodromy chain map of `φ⁻¹` is a right inverse of that of `φ`. -/
+/-- The monodromy chain map of $`\varphi^{-1}` is a right inverse of that of {lean}`φ`. -/
 @[reassoc (attr := simp)]
 lemma monodromyChainMap_symm_comp_monodromyChainMap :
     monodromyChainMap φ.symm R ≫ monodromyChainMap φ R = 𝟙 _ := by
@@ -137,7 +142,7 @@ lemma homologyMap_monodromy_comp_incl [CategoryWithHomology C] (n : ℕ) :
   exact (singularChainHomotopy φ R).homologyMap_eq n
 
 /-- On singular homology, the fibre inclusion induces the homology map of
-`TauCeti.MappingTorus.fibreInclusionChainMap`. -/
+{name}`TauCeti.MappingTorus.fibreInclusionChainMap`. -/
 lemma singularHomologyMap_incl_eq [CategoryWithHomology C] (n : ℕ) :
     ((singularHomologyFunctor C n).obj R).map (TopCat.ofHom (TauCeti.MappingTorus.incl φ)) =
       HomologicalComplex.homologyMap (fibreInclusionChainMap φ R) n :=
@@ -145,14 +150,14 @@ lemma singularHomologyMap_incl_eq [CategoryWithHomology C] (n : ℕ) :
   (rfl)
 
 /-- On singular homology, the monodromy induces the homology map of
-`TauCeti.MappingTorus.monodromyChainMap`. -/
+{name}`TauCeti.MappingTorus.monodromyChainMap`. -/
 lemma singularHomologyMap_monodromy_eq [CategoryWithHomology C] (n : ℕ) :
     ((singularHomologyFunctor C n).obj R).map (TopCat.ofHom (⟨φ, φ.continuous⟩ : C(F, F))) =
       HomologicalComplex.homologyMap (monodromyChainMap φ R) n :=
   -- `singularHomologyFunctor` is by definition the homology of the singular chain complex.
   (rfl)
 
-/-- The Wang endomorphism `id - φ_*` on the singular chains of the fibre. -/
+/-- The Wang endomorphism $`\operatorname{id} - \varphi_*` on the singular chains of the fibre. -/
 noncomputable def wangEndomorphism :
     ((singularChainComplexFunctor C).obj R).obj (TopCat.of F) ⟶
       ((singularChainComplexFunctor C).obj R).obj (TopCat.of F) :=
@@ -170,7 +175,7 @@ lemma homologyMap_wangEndomorphism [CategoryWithHomology C] (n : ℕ) :
   rw [wangEndomorphism_def, HomologicalComplex.homologyMap_sub,
     HomologicalComplex.homologyMap_id]
 
-/-- On a path-connected fibre the monodromy induces the identity of `H₀(F)`. -/
+/-- On a path-connected fibre the monodromy induces the identity of $`H_0(F)`. -/
 @[simp]
 theorem homologyMap_monodromyChainMap_zero [CategoryWithHomology C] [PathConnectedSpace F] :
     HomologicalComplex.homologyMap (monodromyChainMap φ R) 0 = 𝟙 _ := by
@@ -178,8 +183,9 @@ theorem homologyMap_monodromyChainMap_zero [CategoryWithHomology C] [PathConnect
   -- `singularHomologyFunctor` is by definition the homology of `singularChainComplexFunctor`.
   exact singularHomology₀_map_eq_id_of_pathConnectedSpace R _
 
-/-- The fibre inclusion after `id - φ_*` is null-homotopic.  The sign is chosen so that the
-endomorphism on the fibre is literally `id - φ_*`, rather than its negative. -/
+/-- The fibre inclusion after $`\operatorname{id} - \varphi_*` is null-homotopic. The sign is chosen
+so that the endomorphism on the fibre is literally $`\operatorname{id} - \varphi_*`, rather than its
+negative. -/
 noncomputable def wangNullHomotopy :
     _root_.Homotopy
       (wangEndomorphism φ R ≫ fibreInclusionChainMap φ R) 0 :=
@@ -198,13 +204,14 @@ section WangMappingCone
 
 variable [HasBinaryBiproducts C]
 
-/-- The chain-level mapping cone of `id - φ_*` used in the mapping-cone formulation of the
-Wang sequence. -/
+/-- The chain-level mapping cone of $`\operatorname{id} - \varphi_*` used in the mapping-cone
+formulation of the Wang sequence. -/
 noncomputable abbrev wangMappingCone : ChainComplex C ℕ :=
   HomologicalComplex.homotopyCofiber (wangEndomorphism φ R)
 
-/-- The canonical chain map from the mapping cone of `id - φ_*` to singular chains of the
-mapping torus.  It is induced by fibre inclusion and the canonical monodromy homotopy. -/
+/-- The canonical chain map from the mapping cone of $`\operatorname{id} - \varphi_*` to singular
+chains of the mapping torus. It is induced by fibre inclusion and the canonical monodromy homotopy.
+-/
 noncomputable def wangMappingConeMap :
     wangMappingCone φ R ⟶
       ((singularChainComplexFunctor C).obj R).obj (TopCat.of (TauCeti.MappingTorus φ)) :=
@@ -282,7 +289,8 @@ lemma fibreInclusionChainMap_comp_mappingTorusChainMap :
   congr 1
   exact congrArg TopCat.ofHom (map_comp_incl φ ψ g h)
 
-/-- The fibre chain map intertwines the Wang endomorphisms `id - φ_*` and `id - ψ_*`. -/
+/-- The fibre chain map intertwines the Wang endomorphisms $`\operatorname{id} - \varphi_*` and
+$`\operatorname{id} - \psi_*`. -/
 @[reassoc]
 lemma wangEndomorphism_comp_fibreChainMap (h : Function.Semiconj g φ ψ) :
     wangEndomorphism φ R ≫ fibreChainMap R g =

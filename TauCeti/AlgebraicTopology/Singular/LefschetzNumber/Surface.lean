@@ -14,87 +14,94 @@ import Mathlib.Algebra.Module.Rat
 import Mathlib.RingTheory.Flat.TorsionFree
 import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Cohomology
 import TauCeti.LinearAlgebra.BilinearForm.Isometry.Charpoly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lefschetz zeta function of a self-map of a closed oriented surface
 
-Let `M` be a closed connected surface with a homological orientation, `k` a field of
-characteristic zero and `f : M → M` a continuous map of degree `d`. On homology with coefficients
-in `k`, the map `f` acts as the identity on `H₀(M; k) = k`, since `M` is path-connected; by `d` on
-`H₂(M; k) = k`, through its fundamental class
-(`TauCeti.HomologicalOrientation.singularHomologyMap_eq_degree_smul_id`); and the homology
-vanishes above degree two. Writing `P = f_* : H₁(M; k) → H₁(M; k)`, the Lefschetz number is
+Let $`M` be a closed connected surface with a homological orientation, $`k` a field of
+characteristic zero and $`f : M \to M` a continuous map of degree $`d`. On homology with
+coefficients in $`k`, the map $`f` acts as the identity on $`H_0(M; k) = k`, since $`M` is
+path-connected; by $`d` on $`H_2(M; k) = k`, through its fundamental class
+({name}`TauCeti.HomologicalOrientation.singularHomologyMap_eq_degree_smul_id`); and the homology
+vanishes above degree two. Writing $`P = f_* : H_1(M; k) \to H_1(M; k)`, the Lefschetz number is
 therefore
 
-`L(f) = 1 - tr P + d`
+$`L(f) = 1 - \operatorname{tr} P + d`
 
-(`TauCeti.HomologicalOrientation.lefschetzNumber_eq_one_sub_trace_add_degree`), and the general
-determinant formula `ContinuousMap.lefschetzZeta_mul_prod_even_eq_prod_odd` for the Lefschetz zeta
-function `ζ_f = exp (∑ₙ L(fⁿ) tⁿ / n)` becomes
+({forward}`TauCeti.HomologicalOrientation.lefschetzNumber_eq_one_sub_trace_add_degree`), and the
+general determinant formula {name}`ContinuousMap.lefschetzZeta_mul_prod_even_eq_prod_odd` for the
+Lefschetz zeta function $`\zeta_f = \exp\left(\sum_n L(f^n) t^n / n\right)` becomes
 
-`ζ_f · (1 - t) (1 - d t) = det (1 - t P)`
+$`\zeta_f \cdot (1 - t)(1 - d t) = \det(1 - t P)`
 
-(`TauCeti.HomologicalOrientation.lefschetzZeta_mul_eq_reverse_charpoly`). The finite CW type of
-`M` is an explicit hypothesis there, which makes `H₁(M; k)` finite-dimensional. For a map of
-degree one, such as an orientation-preserving homeomorphism, this is the homology determinant
+({forward}`TauCeti.HomologicalOrientation.lefschetzZeta_mul_eq_reverse_charpoly`). The finite CW
+type of $`M` is an explicit hypothesis there, which makes $`H_1(M; k)` finite-dimensional. For a map
+of degree one, such as an orientation-preserving homeomorphism, this is the homology determinant
 formula
 
-`ζ_f = det (1 - t P) / (1 - t)²`
+$`\zeta_f = \det (1 - t P) / (1 - t)^2`
 
-(`TauCeti.HomologicalOrientation.lefschetzZeta_eq_reverse_charpoly_mul_inv_of_degree_eq_one`).
+({forward}`TauCeti.HomologicalOrientation.lefschetzZeta_eq_reverse_charpoly_mul_inv_of_degree_eq_one`).
 
-**Maps of degree one.** A map of degree one preserves the cup pairing
-`(α, β) ↦ ⟨α ⌣ β, [M]_k⟩` on `H¹(M; k)`
-(`TauCeti.HomologicalOrientation.isIsometry_singularCohomologyMap_of_degree_eq_one`). This
-pairing is nondegenerate by Poincaré duality and, when `2 ≠ 0` in `k`, alternating by graded
-commutativity, so in a symplectic basis `f^*` is a symplectic matrix, and `P = f_*` is its
-transpose. Writing `2 g = dim H₁(M; k)` and `p (t) = det (1 - t P)`, the identities for
-symplectic matrices of `TauCeti.LinearAlgebra.BilinearForm.Isometry.Charpoly` give
+*Maps of degree one.* A map of degree one preserves the cup pairing
+$`(\alpha, \beta) \mapsto \langle \alpha \smile \beta, [M]_k \rangle` on $`H^1(M; k)`
+({name}`TauCeti.HomologicalOrientation.isIsometry_singularCohomologyMap_of_degree_eq_one`). This
+pairing is nondegenerate by Poincaré duality and, when $`2 \ne 0` in $`k`, alternating by graded
+commutativity, so in a symplectic basis $`f^*` is a symplectic matrix, and $`P = f_*` is its
+transpose. Writing $`2 g = \dim H_1(M; k)` and $`p(t) = \det(1 - t(P))`, the identities for
+symplectic matrices of {module}`TauCeti.LinearAlgebra.BilinearForm.Isometry.Charpoly` give
 
-* self-reciprocity, `t ^ (2 g) p (1 / t) = p (t)`
-  (`TauCeti.HomologicalOrientation.reflect_reverse_charpoly_singularHomologyMap_one`);
-* the reciprocal-polynomial identity `p' (1) = g det (1 - P)`
-  (`TauCeti.HomologicalOrientation.derivative_eval_one_reverse_charpoly_singularHomologyMap_one`);
-* the coarse coefficients of the Lefschetz zeta function: the coefficient of `t ^ a` in `ζ_f` is
-  `det (1 - P) (a + 1 - g)` for every `a ≥ 2 g - 1`
-  (`TauCeti.HomologicalOrientation.coeff_lefschetzZeta_of_degree_eq_one`);
-* the reflected coefficients: the coefficients `c_a` and `c_b` of `ζ_f` with `a + b = 2 g - 2`
-  satisfy `c_a - c_b = det (1 - P) (a + 1 - g)`
-  (`TauCeti.HomologicalOrientation.coeff_lefschetzZeta_sub_coeff_lefschetzZeta_of_degree_eq_one`).
+* self-reciprocity, $`t^{2 g} p (1 / t) = p (t)`
+  ({forward}`TauCeti.HomologicalOrientation.reflect_reverse_charpoly_singularHomologyMap_one`);
+* the reciprocal-polynomial identity $`p'(1) = g \det(1 - P)`
+  ({forward}`TauCeti.HomologicalOrientation.derivative_eval_one_reverse_charpoly_singularHomologyMap_one`);
+* the coarse coefficients of the Lefschetz zeta function: the coefficient of $`t^a` in $`\zeta_f` is
+  $`\det(1 - P, a + 1 - g)` for every $`a \ge 2 g - 1`
+  ({forward}`TauCeti.HomologicalOrientation.coeff_lefschetzZeta_of_degree_eq_one`);
+* the reflected coefficients: the coefficients $`c_a` and $`c_b` of $`\zeta_f` with
+  $`a + b = 2 g - 2` satisfy $`c_a - c_b = \det (1 - P) (a + 1 - g)`
+  ({forward}`TauCeti.HomologicalOrientation.coeff_lefschetzZeta_sub_coeff_lefschetzZeta_of_degree_eq_one`).
 
-For the orientation-preserving monodromy `φ` of a surface mapping torus, the coefficients of
-`ζ_φ` from degree `2 g - 1` on are thus `det (1 - P) (a + 1 - g)`, and for `g ≤ a ≤ 2 g - 2` the
-coefficient of degree `a` is the one of degree `2 g - 2 - a` plus `det (1 - P) (a + 1 - g)`. When
-every iterate of `φ` has only nondegenerate fixed points, the Lefschetz fixed point theorem
-(`TauCeti.intCast_finsum_sign_det_id_sub_fixedPointDerivative_eq_lefschetzNumber`, and
-`ContinuousMap.fixedPointIndexZeta_eq_lefschetzZeta`) identifies `ζ_φ` with the dynamical zeta
-function that counts the periodic points of `φ` weighted by their fixed-point indices `±1`, rather
-than the unweighted Artin–Mazur zeta function.
+For the orientation-preserving monodromy $`\varphi` of a surface mapping torus, the coefficients of
+$`\zeta_{\varphi}` from degree $`2 g - 1` on are thus $`\det(1 - P, a + 1 - g)`, and for
+$`g \le a \le 2 g - 2` the coefficient of degree $`a` is the one of degree $`2 g - 2 - a` plus
+$`\det(1 - P, a + 1 - g)`. When every iterate of $`\varphi` has only nondegenerate fixed points, the
+Lefschetz fixed point theorem
+({name (scope := "TauCeti.Geometry.Manifold.FixedPointIndex.Lefschetz")}`TauCeti.intCast_finsum_sign_det_id_sub_fixedPointDerivative_eq_lefschetzNumber`,
+and
+{name (scope := "TauCeti.AlgebraicTopology.Singular.LefschetzNumber.Hopf")}`ContinuousMap.fixedPointIndexZeta_eq_lefschetzZeta`)
+identifies $`\zeta_{\varphi}` with the dynamical zeta function that counts the periodic points of
+$`\varphi` weighted by their fixed-point indices $`\pm1`, rather than the unweighted Artin–Mazur
+zeta function.
 
 ## Main results
 
-* `TauCeti.HomologicalOrientation.lefschetzNumber_eq_one_sub_trace_add_degree`:
-  `L(f) = 1 - tr (f_* | H₁(M; k)) + deg f`.
-* `TauCeti.HomologicalOrientation.lefschetzZeta_mul_eq_reverse_charpoly`:
-  `ζ_f · (1 - t) (1 - (deg f) t) = det (1 - t f_* | H₁(M; k))`.
-* `TauCeti.HomologicalOrientation.lefschetzZeta_eq_reverse_charpoly_mul_inv`: the same identity
-  solved for `ζ_f`.
-* `TauCeti.HomologicalOrientation.lefschetzZeta_eq_reverse_charpoly_mul_inv_of_degree_eq_one`:
-  for a map of degree one, `ζ_f = det (1 - t f_* | H₁(M; k)) / (1 - t)²`.
-* `TauCeti.HomologicalOrientation.reflect_reverse_charpoly_singularHomologyMap_one`,
-  `TauCeti.HomologicalOrientation.derivative_eval_one_reverse_charpoly_singularHomologyMap_one`:
-  for a map of degree one, `det (1 - t f_* | H₁(M; k))` is self-reciprocal, and its derivative at
-  `1` is `g det (1 - f_*)` with `2 g = dim H₁(M; k)`.
-* `TauCeti.HomologicalOrientation.coeff_lefschetzZeta_of_degree_eq_one`: for a map of degree one,
-  the coefficient of `t ^ a` in `ζ_f` is `det (1 - f_*) (a + 1 - g)` for `a ≥ 2 g - 1`.
-* `TauCeti.HomologicalOrientation.coeff_lefschetzZeta_sub_coeff_lefschetzZeta_of_degree_eq_one`:
-  for a map of degree one, the coefficients of `t ^ a` and `t ^ b` in `ζ_f` with
-  `a + b = 2 g - 2` differ by `det (1 - f_*) (a + 1 - g)`.
+* {forward}`TauCeti.HomologicalOrientation.lefschetzNumber_eq_one_sub_trace_add_degree`:
+  $`L(f) = 1 - \operatorname{tr}(f_* \mid H_1(M; k)) + \deg f`.
+* {forward}`TauCeti.HomologicalOrientation.lefschetzZeta_mul_eq_reverse_charpoly`:
+  $`\zeta_f \cdot (1 - t)(1 - (\deg f) t) = \det(1 - t f_* \mid H_1(M; k))`.
+* {forward}`TauCeti.HomologicalOrientation.lefschetzZeta_eq_reverse_charpoly_mul_inv`: the same
+  identity solved for $`\zeta_f`.
+* {forward}`TauCeti.HomologicalOrientation.lefschetzZeta_eq_reverse_charpoly_mul_inv_of_degree_eq_one`:
+  for a map of degree one, $`\zeta_f = \det(1 - t f_* \mid H_1(M; k)) / (1 - t)^2`.
+* {forward}`TauCeti.HomologicalOrientation.reflect_reverse_charpoly_singularHomologyMap_one`,
+  {forward}`TauCeti.HomologicalOrientation.derivative_eval_one_reverse_charpoly_singularHomologyMap_one`:
+  for a map of degree one, $`\det(1 - t f_* \mid H_1(M; k))` is self-reciprocal, and its derivative
+  at $`1` is $`g \det(1 - f_*)` with $`2 g = \dim H_1(M; k)`.
+* {forward}`TauCeti.HomologicalOrientation.coeff_lefschetzZeta_of_degree_eq_one`: for a map of
+  degree one, the coefficient of $`t^a` in $`\zeta_f` is $`\det(1 - f_*)(a + 1 - g)` for
+  $`a \ge 2 g - 1`.
+* {forward}`TauCeti.HomologicalOrientation.coeff_lefschetzZeta_sub_coeff_lefschetzZeta_of_degree_eq_one`:
+  for a map of degree one, the coefficients of $`t^a` and $`t^b` in $`\zeta_f` with
+  $`a + b = 2 g - 2` differ by $`\det(1 - f_*)(a + 1 - g)`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.C (the Lefschetz number).
-* S. Smale, *Differentiable dynamical systems*, Bull. Amer. Math. Soc. 73 (1967), 747–817 (the
+* A. Hatcher, _Algebraic Topology_, Section 2.C (the Lefschetz number).
+* S. Smale, _Differentiable dynamical systems_, Bull. Amer. Math. Soc. 73 (1967), 747–817 (the
   Lefschetz zeta function and its determinant formula).
 -/
 
@@ -121,7 +128,7 @@ private theorem subsingleton_singularChains_homology_of_notMem_range_three :
 
 omit [T2Space M] [CompactSpace M] [FiniteDimensional ℝ E] in
 include E in
-/-- `M` is path-connected, so `H₀(M; k) = k`, on which a self-map acts by the identity. -/
+/-- {lean}`M` is path-connected, so $`H_0(M; k) = k`, on which a self-map acts by the identity. -/
 private theorem finrank_homology_zero_and_singularHomologyMap_zero (f : C(M, M)) :
     finrank k (((singularChains k).obj (TopCat.of M)).homology 0) = 1 ∧
       ContinuousMap.singularHomologyMap k 0 f = LinearMap.id := by
@@ -130,9 +137,9 @@ private theorem finrank_homology_zero_and_singularHomologyMap_zero (f : C(M, M))
   exact ⟨finrank_singularHomology₀_eq_one (TopCat.of M), congrArg ModuleCat.Hom.hom
     (singularHomology₀_map_eq_id_of_pathConnectedSpace (ModuleCat.of k k) (TopCat.ofHom f))⟩
 
-/-- **The Lefschetz number of a self-map of a closed oriented surface.** For a self-map `f` of a
-compact connected homologically oriented surface and a field `k` of characteristic zero,
-`L(f) = 1 - tr (f_* | H₁(M; k)) + deg f`. -/
+/-- *The Lefschetz number of a self-map of a closed oriented surface.* For a self-map {lean}`f` of a
+compact connected homologically oriented surface and a field {lean}`k` of characteristic zero,
+$`L(f) = 1 - \operatorname{tr}(f_* \mid H_1(M; k)) + \deg f`. -/
 theorem lefschetzNumber_eq_one_sub_trace_add_degree [Algebra ℚ k] (f : C(M, M)) :
     f.lefschetzNumber k =
       1 - LinearMap.trace k _ (ContinuousMap.singularHomologyMap k 1 f) + o.degree o hE f := by
@@ -151,15 +158,16 @@ theorem lefschetzNumber_eq_one_sub_trace_add_degree [Algebra ℚ k] (f : C(M, M)
 
 omit [T2Space M] [CompactSpace M] [FiniteDimensional ℝ E] in
 include E in
-/-- A self-map acts on `H₀(M; k) = k` by the identity, so `det (1 - t f_* | H₀(M; k)) = 1 - t`. -/
+/-- A self-map acts on $`H_0(M; k) = k` by the identity, so
+$`\det(1 - t f_* \mid H_0(M; k)) = 1 - t`. -/
 private theorem reverse_charpoly_singularHomologyMap_zero [FiniteCWType M] (f : C(M, M)) :
     (ContinuousMap.singularHomologyMap k 0 f).charpoly.reverse = 1 - Polynomial.X := by
   obtain ⟨h₀, hf₀⟩ := finrank_homology_zero_and_singularHomologyMap_zero (E := E) k f
   rw [hf₀, ← one_smul k LinearMap.id, LinearMap.reverse_charpoly_smul_id, h₀]
   simp
 
-/-- A self-map acts on `H₂(M; k) = k` by its degree `d`, so
-`det (1 - t f_* | H₂(M; k)) = 1 - d t`. -/
+/-- A self-map acts on $`H_2(M; k) = k` by its degree $`d`, so
+$`\det(1 - t f_* \mid H_2(M; k)) = 1 - d t`. -/
 private theorem reverse_charpoly_singularHomologyMap_two [Algebra ℚ k] [FiniteCWType M]
     (f : C(M, M)) :
     (ContinuousMap.singularHomologyMap k 2 f).charpoly.reverse =
@@ -168,9 +176,10 @@ private theorem reverse_charpoly_singularHomologyMap_two [Algebra ℚ k] [Finite
   rw [o.singularHomologyMap_eq_degree_smul_id hE, LinearMap.reverse_charpoly_smul_id,
     o.finrank_singularChains_homology_eq_one hE k, pow_one]
 
-/-- **The Lefschetz zeta function of a self-map of a closed oriented surface.** For a self-map `f`
-of a compact connected homologically oriented surface of finite CW type and a field `k` of
-characteristic zero, `ζ_f · (1 - t) (1 - (deg f) t) = det (1 - t f_* | H₁(M; k))`. -/
+/-- *The Lefschetz zeta function of a self-map of a closed oriented surface.* For a self-map
+{lean}`f` of a compact connected homologically oriented surface of finite CW type and a field
+{lean}`k` of characteristic zero,
+$`\zeta_f \cdot (1 - t)(1 - (\deg f) t) = \det(1 - t f_* \mid H_1(M; k))`. -/
 theorem lefschetzZeta_mul_eq_reverse_charpoly [Algebra ℚ k] [FiniteCWType M] (f : C(M, M)) :
     f.lefschetzZeta k * ((1 - PowerSeries.X) *
       (1 - PowerSeries.C (o.degree o hE f : k) * PowerSeries.X)) =
@@ -183,17 +192,17 @@ theorem lefschetzZeta_mul_eq_reverse_charpoly [Algebra ℚ k] [FiniteCWType M] (
     o.reverse_charpoly_singularHomologyMap_two hE k f] at h
   simpa [mul_assoc, Polynomial.coe_C, -map_intCast, -eq_intCast] using h
 
-/-- **The Lefschetz zeta function of a self-map of a closed oriented surface**, solved for `ζ_f`:
-`ζ_f = det (1 - t f_* | H₁(M; k)) / ((1 - t) (1 - (deg f) t))`. -/
+/-- *The Lefschetz zeta function of a self-map of a closed oriented surface*, solved for $`\zeta_f`:
+$`\zeta_f = \det(1 - t f_* \mid H_1(M; k)) / ((1 - t)(1 - (\deg f) t))`. -/
 theorem lefschetzZeta_eq_reverse_charpoly_mul_inv [Algebra ℚ k] [FiniteCWType M] (f : C(M, M)) :
     f.lefschetzZeta k = ((ContinuousMap.singularHomologyMap k 1 f).charpoly.reverse : k⟦X⟧) *
       ((1 - PowerSeries.X) * (1 - PowerSeries.C (o.degree o hE f : k) * PowerSeries.X))⁻¹ :=
   (PowerSeries.eq_mul_inv_iff_mul_eq (by simp)).2
     (o.lefschetzZeta_mul_eq_reverse_charpoly hE k f)
 
-/-- **The homology determinant formula for a surface map of degree one.** For a self-map `f` of
+/-- *The homology determinant formula for a surface map of degree one.* For a self-map {lean}`f` of
 degree one of a compact connected homologically oriented surface of finite CW type, such as an
-orientation-preserving homeomorphism, `ζ_f = det (1 - t f_* | H₁(M; k)) / (1 - t)²`. -/
+orientation-preserving homeomorphism, $`\zeta_f = \det(1 - t f_* \mid H_1(M; k)) / (1 - t)^2`. -/
 theorem lefschetzZeta_eq_reverse_charpoly_mul_inv_of_degree_eq_one [Algebra ℚ k]
     [FiniteCWType M] {f : C(M, M)} (hf : o.degree o hE f = 1) :
     f.lefschetzZeta k = ((ContinuousMap.singularHomologyMap k 1 f).charpoly.reverse : k⟦X⟧) *
@@ -207,8 +216,8 @@ section Symplectic
 
 open MonoidalCategory
 
-/-- For a self-map `f` of degree one and a field `k` with `2 ≠ 0`, the cup pairing on `H¹(M; k)`
-against `[M]_k` is a nondegenerate alternating form of which `f^*` is an isometry. -/
+/-- For a self-map {lean}`f` of degree one and a field {lean}`k` with $`2 \ne 0`, the cup pairing on
+$`H^1(M; k)` against $`[M]_k` is a nondegenerate alternating form of which $`f^*` is an isometry. -/
 private theorem isAlt_and_nondegenerate_and_isIsometry_singularCupPairing (h2 : (2 : k) ≠ 0)
     {f : C(M, M)} (hf : o.degree o hE f = 1) :
     letI B := (TopCat.of M).singularCupPairing k (show 1 + 1 = 2 from rfl)
@@ -222,8 +231,8 @@ private theorem isAlt_and_nondegenerate_and_isIsometry_singularCupPairing (h2 : 
 variable [FiniteCWType M]
 
 omit [T2Space M] [CompactSpace M] [ConnectedSpace M] in
-/-- Over a field, `f_*` on `H₁(M; k)` has the characteristic polynomial, the dimension and the
-determinant `det (1 - ·)` of `f^*` on `H¹(M; k)`, its transpose. -/
+/-- Over a field, $`f_*` on $`H_1(M; k)` has the characteristic polynomial, the dimension and the
+determinant $`\det (1 - \cdot)` of $`f^*` on $`H^1(M; k)`, its transpose. -/
 private theorem charpoly_and_finrank_and_det_singularHomologyMap_one (f : C(M, M)) :
     haveI := finite_singularCohomology_of_finiteCWType M k 1
     (ContinuousMap.singularHomologyMap k 1 f).charpoly =
@@ -243,11 +252,11 @@ private theorem charpoly_and_finrank_and_det_singularHomologyMap_one (f : C(M, M
     ((TopCat.of M).finrank_singularCohomology 1).symm,
     (TopCat.det_id_sub_singularCohomologyMap _ 1).symm⟩
 
-/-- **Self-reciprocity for a surface map of degree one.** For a self-map `f` of degree one of a
+/-- *Self-reciprocity for a surface map of degree one.* For a self-map {lean}`f` of degree one of a
 compact connected homologically oriented surface of finite CW type, such as an
-orientation-preserving homeomorphism, and a field `k` with `2 ≠ 0`, the polynomial
-`p (t) = det (1 - t f_* | H₁(M; k))` satisfies `t ^ (2 g) p (1 / t) = p (t)`, where
-`2 g = dim H₁(M; k)`. -/
+orientation-preserving homeomorphism, and a field {lean}`k` with $`2 \ne 0`, the polynomial
+$`p(t) = \det(1 - t f_* \mid H_1(M; k))` satisfies $`t^{2 g} p (1 / t) = p (t)`, where
+$`2 g = \dim H_1(M; k)`. -/
 theorem reflect_reverse_charpoly_singularHomologyMap_one (h2 : (2 : k) ≠ 0) {f : C(M, M)}
     (hf : o.degree o hE f = 1) :
     (ContinuousMap.singularHomologyMap k 1 f).charpoly.reverse.reflect
@@ -259,10 +268,10 @@ theorem reflect_reverse_charpoly_singularHomologyMap_one (h2 : (2 : k) ≠ 0) {f
   rw [hchar, hrank]
   exact hf'.reflect_reverse_charpoly hB hnd
 
-/-- **The reciprocal-polynomial identity for a surface map of degree one.** For a self-map `f` of
-degree one of a compact connected homologically oriented surface of finite CW type and a field
-`k` with `2 ≠ 0`, the polynomial `p (t) = det (1 - t f_* | H₁(M; k))` satisfies
-`p' (1) = g det (1 - f_*)`, where `2 g = dim H₁(M; k)`. -/
+/-- *The reciprocal-polynomial identity for a surface map of degree one.* For a self-map {lean}`f`
+of degree one of a compact connected homologically oriented surface of finite CW type and a field
+{lean}`k` with $`2 \ne 0`, the polynomial $`p(t) = \det(1 - t f_* \mid H_1(M; k))` satisfies
+$`p'(1) = g \det(1 - f_*)`, where $`2 g = \dim H_1(M; k)`. -/
 theorem derivative_eval_one_reverse_charpoly_singularHomologyMap_one (h2 : (2 : k) ≠ 0)
     {f : C(M, M)} (hf : o.degree o hE f = 1) :
     (ContinuousMap.singularHomologyMap k 1 f).charpoly.reverse.derivative.eval 1 =
@@ -274,10 +283,10 @@ theorem derivative_eval_one_reverse_charpoly_singularHomologyMap_one (h2 : (2 : 
   rw [hchar, hrank, hdet, ← Module.End.one_eq_id]
   exact hf'.derivative_eval_one_reverse_charpoly hB hnd
 
-/-- For a self-map `f` of degree one and a field `k` of characteristic zero, `f^*` on `H¹(M; k)` is
-an isometry of the nondegenerate alternating cup pairing, the Lefschetz zeta function is
-`det (1 - t f^* | H¹(M; k)) (∑ tⁿ) ^ 2`, and `H₁(M; k)` and `f_*` have the dimension and the
-determinant `det (1 - ·)` of `H¹(M; k)` and `f^*`. -/
+/-- For a self-map {lean}`f` of degree one and a field {lean}`k` of characteristic zero, $`f^*` on
+$`H^1(M; k)` is an isometry of the nondegenerate alternating cup pairing, the Lefschetz zeta
+function is $`\det(1 - t f^* \mid H^1(M; k)) \left(\sum t^n\right)^2`, and $`H_1(M; k)` and $`f_*`
+have the dimension and the determinant $`\det (1 - \cdot)` of $`H^1(M; k)` and $`f^*`. -/
 private theorem isIsometry_and_lefschetzZeta_eq_reverse_charpoly_mul_mk_one_sq [Algebra ℚ k]
     {f : C(M, M)} (hf : o.degree o hE f = 1) :
     haveI := finite_singularCohomology_of_finiteCWType M k 1
@@ -303,12 +312,12 @@ private theorem isIsometry_and_lefschetzZeta_eq_reverse_charpoly_mul_mk_one_sq [
   refine ⟨hB, hnd, hf', ?_, hrank, by rw [hdet, ← Module.End.one_eq_id]⟩
   rw [o.lefschetzZeta_eq_reverse_charpoly_mul_inv_of_degree_eq_one hE k hf, hchar, hinv]
 
-/-- **The coarse coefficients of the Lefschetz zeta function of a surface map of degree one.** For
-a self-map `f` of degree one of a compact connected homologically oriented surface of finite CW
-type, such as an orientation-preserving homeomorphism, and a field `k` of characteristic zero,
-the coefficient of `t ^ a` in the Lefschetz zeta function
-`ζ_f = det (1 - t f_* | H₁(M; k)) / (1 - t)²` is `det (1 - f_*) (a + 1 - g)` for every
-`a ≥ 2 g - 1`, where `2 g = dim H₁(M; k)`. -/
+/-- *The coarse coefficients of the Lefschetz zeta function of a surface map of degree one.* For a
+self-map {lean}`f` of degree one of a compact connected homologically oriented surface of finite CW
+type, such as an orientation-preserving homeomorphism, and a field {lean}`k` of characteristic zero,
+the coefficient of $`t^a` in the Lefschetz zeta function
+$`\zeta_f = \det(1 - t f_* \mid H_1(M; k)) / (1 - t)^2` is $`\det(1 - f_*)(a + 1 - g)` for every
+$`a \ge 2 g - 1`, where $`2 g = \dim H_1(M; k)`. -/
 theorem coeff_lefschetzZeta_of_degree_eq_one [Algebra ℚ k] {f : C(M, M)}
     (hf : o.degree o hE f = 1) {a : ℕ}
     (ha : finrank k (((singularChains k).obj (TopCat.of M)).homology 1) ≤ a + 1) :
@@ -323,12 +332,12 @@ theorem coeff_lefschetzZeta_of_degree_eq_one [Algebra ℚ k] {f : C(M, M)}
   rw [hζ, hdet]
   exact hf'.coeff_coe_reverse_charpoly_mul_mk_one_sq hB hnd ha
 
-/-- **The reflected coefficients of the Lefschetz zeta function of a surface map of degree one.**
-For a self-map `f` of degree one of a compact connected homologically oriented surface of finite
-CW type, such as an orientation-preserving homeomorphism, and a field `k` of characteristic zero,
-the coefficients of `t ^ a` and `t ^ b` in the Lefschetz zeta function
-`ζ_f = det (1 - t f_* | H₁(M; k)) / (1 - t)²`, for `a + b = 2 g - 2`, differ by
-`det (1 - f_*) (a + 1 - g)`, where `2 g = dim H₁(M; k)`. -/
+/-- *The reflected coefficients of the Lefschetz zeta function of a surface map of degree one.* For
+a self-map {lean}`f` of degree one of a compact connected homologically oriented surface of finite
+CW type, such as an orientation-preserving homeomorphism, and a field {lean}`k` of characteristic
+zero, the coefficients of $`t^a` and $`t^b` in the Lefschetz zeta function
+$`\zeta_f = \det(1 - t f_* \mid H_1(M; k)) / (1 - t)^2`, for $`a + b = 2 g - 2`, differ by
+$`\det(1 - f_*)(a + 1 - g)`, where $`2 g = \dim H_1(M; k)`. -/
 theorem coeff_lefschetzZeta_sub_coeff_lefschetzZeta_of_degree_eq_one [Algebra ℚ k]
     {f : C(M, M)} (hf : o.degree o hE f = 1) {a b : ℕ}
     (hab : a + b + 2 = finrank k (((singularChains k).obj (TopCat.of M)).homology 1)) :

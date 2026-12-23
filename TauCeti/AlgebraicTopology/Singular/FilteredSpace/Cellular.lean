@@ -8,47 +8,53 @@ module
 public import Mathlib.Algebra.Homology.Embedding.StupidTrunc
 public import TauCeti.AlgebraicTopology.Cellular.Comparison
 public import TauCeti.AlgebraicTopology.Singular.FilteredSpace.Skeleton
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectral sequence of the skeletal filtration of a CW complex
 
-Let `B` be a CW complex and filter it by its skeleta, `B_q = B^(q)` (`TauCeti.preimageSkeleton` for
-the identity of `B`). The spectral sequence of this filtered space
-(`TauCeti.filteredSpaceSpectralSequence`) has at `(p, q)` on its first page (numbered `2`, singular
-chains of degree `n` sitting in degree `-n`) the relative homology `Hₙ(B^(q+1), B^(q))` with
-`p + q = -n`. Since the relative homology of consecutive skeleta is concentrated in the degree of
-their cells, the first page lives on the line `n ↦ (1 - 2n, n - 1)`
-(`TauCeti.skeletalLineEmbedding`), where the object is the cellular chain group
-`Hₙ(Bⁿ, Bⁿ⁻¹)`, and the first differential is the connecting map of three consecutive skeleta,
-which is the cellular differential. So the first page is the cellular chain complex of `B`,
-placed on that line (`TauCeti.skeletalSpectralSequencePageTwoIso`).
+Let $`B` be a CW complex and filter it by its skeleta, $`B_q = B^q`
+({name}`TauCeti.preimageSkeleton` for the identity of $`B`). The spectral sequence of this filtered
+space ({name}`TauCeti.filteredSpaceSpectralSequence`) has at $`(p, q)` on its first page (numbered
+$`2`, singular chains of degree $`n` sitting in degree $`-n`) the relative homology
+$`H_n(B^{q+1}, B^q)` with $`p + q = -n`. Since the relative homology of consecutive skeleta is
+concentrated in the degree of their cells, the first page lives on the line
+$`n \mapsto (1 - 2n, n - 1)` ({forward}`TauCeti.skeletalLineEmbedding`), where the object is the
+cellular chain group $`H_n(B^n, B^{n-1})`, and the first differential is the connecting map of three
+consecutive skeleta, which is the cellular differential. So the first page is the cellular chain
+complex of $`B`, placed on that line ({forward}`TauCeti.skeletalSpectralSequencePageTwoIso`).
 
 Consequently the next page is cellular homology, which is singular homology: on the line it is
-`Hₙ(B)`, provided the comparison map of the `(n + 1)`-skeleton with `B` is an isomorphism on
-`Hₙ` (as for finite-dimensional complexes) (`TauCeti.skeletalSpectralSequencePageThreeXIso`), and
-off it zero (`TauCeti.isZero_skeletalSpectralSequence_page_three_X`). The relative groups of the
-first page are in general not yet these groups, because the first differential need not vanish:
-for `RP²` it is multiplication by `2` from the cell of dimension `2` to the cell of dimension `1`.
+$`H_n(B)`, provided the comparison map of the $`(n + 1)`-skeleton with $`B` is an isomorphism on
+$`H_n` (as for finite-dimensional complexes)
+({forward}`TauCeti.skeletalSpectralSequencePageThreeXIso`), and off it zero
+({forward}`TauCeti.isZero_skeletalSpectralSequence_page_three_X`). The relative groups of the first
+page are in general not yet these groups, because the first differential need not vanish: for
+$`\mathrm{RP}^2` it is multiplication by $`2` from the cell of dimension $`2` to the cell of
+dimension $`1`.
 
 ## Main results
 
-* `TauCeti.skeletalSpectralSequenceFirstPageXIso`: the first page at `(1 - 2n, n - 1)` is the
-  cellular chain group in degree `n`.
-* `TauCeti.skeletalSpectralSequence_page_two_d_eq`: under these identifications the first
+* {forward}`TauCeti.skeletalSpectralSequenceFirstPageXIso`: the first page at $`(1 - 2n, n - 1)` is
+  the cellular chain group in degree $`n`.
+* {forward}`TauCeti.skeletalSpectralSequence_page_two_d_eq`: under these identifications the first
   differential is the cellular differential.
-* `TauCeti.isZero_skeletalSpectralSequence_page_two_X`: the first page vanishes off the line.
-* `TauCeti.skeletalSpectralSequencePageTwoIso`: the first page is the cellular chain complex,
-  extended along `TauCeti.skeletalLineEmbedding`.
-* `TauCeti.skeletalSpectralSequencePageThreeXIso` and
-  `TauCeti.isZero_skeletalSpectralSequence_page_three_X`: the second page is the singular homology
-  of `B` on the line, when the skeleton comparison map is an isomorphism on homology, and zero off
-  it.
+* {forward}`TauCeti.isZero_skeletalSpectralSequence_page_two_X`: the first page vanishes off the
+  line.
+* {forward}`TauCeti.skeletalSpectralSequencePageTwoIso`: the first page is the cellular chain
+  complex, extended along {forward}`TauCeti.skeletalLineEmbedding`.
+* {forward}`TauCeti.skeletalSpectralSequencePageThreeXIso` and
+  {forward}`TauCeti.isZero_skeletalSpectralSequence_page_three_X`: the second page is the singular
+  homology of $`B` on the line, when the skeleton comparison map is an isomorphism on homology, and
+  zero off it.
 
 ## References
 
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   Section 2.2 and Example 2.D, the spectral sequence of the skeletal filtration.
-* A. Hatcher, *Algebraic Topology*, Section 2.2, cellular homology.
+* A. Hatcher, _Algebraic Topology_, Section 2.2, cellular homology.
 -/
 
 public section
@@ -61,10 +67,10 @@ universe w v u
 
 namespace TauCeti
 
-/-- The embedding `n ↦ (1 - 2n, n - 1)` of the indices of a chain complex into the indices of the
-first page of the spectral sequence of a filtered space, whose differential has bidegree
-`(2, -1)`. The first page of the skeletal filtration of a CW complex lives on its image, with the
-cellular chain group of degree `n` at `(1 - 2n, n - 1)`. -/
+/-- The embedding $`n \mapsto (1 - 2n, n - 1)` of the indices of a chain complex into the indices of
+the first page of the spectral sequence of a filtered space, whose differential has bidegree
+$`(2, -1)`. The first page of the skeletal filtration of a CW complex lives on its image, with the
+cellular chain group of degree $`n` at $`(1 - 2n, n - 1)`. -/
 def skeletalLineEmbedding :
     ComplexShape.Embedding (ComplexShape.down ℕ) (ComplexShape.up' ((2, -1) : ℤ × ℤ)) :=
   ComplexShape.Embedding.mk' _ _ (fun n ↦ (1 - 2 * (n : ℤ), (n : ℤ) - 1))
@@ -73,13 +79,14 @@ def skeletalLineEmbedding :
       simp only [ComplexShape.down_Rel, ComplexShape.up'_Rel, Prod.mk_add_mk, Prod.mk.injEq]
       lia)
 
-/-- The embedding `TauCeti.skeletalLineEmbedding` sends `n` to `(1 - 2n, n - 1)`. -/
+/-- The embedding {name}`TauCeti.skeletalLineEmbedding` sends {lean}`n` to $`(1 - 2n, n - 1)`. -/
 @[simp]
 lemma skeletalLineEmbedding_f (n : ℕ) :
     skeletalLineEmbedding.f n = (1 - 2 * (n : ℤ), (n : ℤ) - 1) := (rfl)
 
-/-- The image of `TauCeti.skeletalLineEmbedding` contains the source of every differential into
-it: the differential into `(1 - 2n, n - 1)` comes from `(-1 - 2n, n)`, the image of `n + 1`. -/
+/-- The image of {name}`TauCeti.skeletalLineEmbedding` contains the source of every differential
+into it: the differential into $`(1 - 2n, n - 1)` comes from $`(-1 - 2n, n)`, the image of $`n + 1`.
+-/
 instance : skeletalLineEmbedding.IsTruncLE where
   rel' i j h := by
     simp only [ComplexShape.up'_Rel, skeletalLineEmbedding_f, Prod.mk_add_mk, Prod.mk.injEq] at h
@@ -94,8 +101,9 @@ instance : skeletalLineEmbedding.IsTruncLE where
 variable {B : Type w} [TopologicalSpace B] [T2Space B] [CWComplex (Set.univ : Set B)]
   {A : Type u} [Category.{v} A] [Abelian A] [HasCoproducts.{w} A] (R : A)
 
-/-! The comparison is first carried out for an arbitrary family `X` of subsets of `B` given by the
-skeleta, `X q = B^(q)`; the skeletal filtration is the case `X = preimageSkeleton _ id`. -/
+/-! The comparison is first carried out for an arbitrary family $`X` of subsets of $`B` given by the
+skeleta, $`X q = B^q`; the skeletal filtration is the case $`X` equal to
+{name}`TauCeti.preimageSkeleton` applied to the identity map {name}`id`. -/
 
 section General
 
@@ -108,8 +116,8 @@ private lemma eq_skeletonLT_of_add_one_eq {q : ℤ} {n : ℕ} (hq : q + 1 = n) :
   rw [hXs, hq, Int.toNat_natCast]
 
 include hXs in
-/-- The first page at `(p, q)`, with `p + q = -n` and `q + 1 = n`, is the cellular chain group in
-degree `n`. -/
+/-- The first page at $`(p, q)`, with $`p + q = -n` and $`q + 1 = n`, is the cellular chain group in
+degree {lean}`n`. -/
 private def firstPageXIsoAux (pq : ℤ × ℤ) (n : ℕ) (hn : pq.1 + pq.2 = -n) (hq : pq.2 + 1 = n) :
     ((filteredSpaceSpectralSequence R hX).page 2).X pq ≅
       cellularChainGroup (Set.univ : Set B) R n :=
@@ -146,7 +154,7 @@ private theorem page_two_d_eq_aux (pq pq' : ℤ × ℤ) (n : ℕ) (hn : pq.1 + p
       (eq_skeletonLT_of_add_one_eq hXs (by lia : q + 1 + 1 = (n + 1 + 1 : ℕ))) n _ _ _
 
 include hXs in
-/-- Off the line `n ↦ (1 - 2n, n - 1)` the first page vanishes. -/
+/-- Off the line $`n \mapsto (1 - 2n, n - 1)` the first page vanishes. -/
 private lemma isZero_page_two_X_aux
     [∀ m, HasExactColimitsOfShape (Discrete (cell (Set.univ : Set B) m)) A] (pq : ℤ × ℤ)
     (h : ∀ n : ℕ, skeletalLineEmbedding.f n ≠ pq) :
@@ -198,7 +206,8 @@ private def pageTwoIsoAux
     (skeletalLineEmbedding.extendFunctor A).mapIso (restrictionIsoAux R hX hXs)
 
 include hXs in
-/-- On the line, `pageTwoIsoAux` is the identification of the first page with cellular chains. -/
+/-- On the line, {name}`pageTwoIsoAux` is the identification of the first page with cellular chains.
+-/
 private lemma pageTwoIsoAux_hom_f
     [∀ m, HasExactColimitsOfShape (Discrete (cell (Set.univ : Set B) m)) A] (n : ℕ) :
     (pageTwoIsoAux R hX hXs).hom.f (skeletalLineEmbedding.f n) =
@@ -220,33 +229,34 @@ end General
 /-! ### The skeletal filtration -/
 
 variable (B) in
-/-- **The skeletal spectral sequence** of a CW complex `B` with coefficients in `R`: the spectral
-sequence of the filtration of `B` by its skeleta (`TauCeti.preimageSkeleton` for the identity of
-`B`), in the indexing of `TauCeti.filteredSpaceSpectralSequence`. -/
+/-- *The skeletal spectral sequence* of a CW complex {lean}`B` with coefficients in {lean}`R`: the
+spectral sequence of the filtration of {lean}`B` by its skeleta ({name}`TauCeti.preimageSkeleton`
+for the identity of {lean}`B`), in the indexing of {name}`TauCeti.filteredSpaceSpectralSequence`. -/
 abbrev skeletalSpectralSequence :=
   filteredSpaceSpectralSequence R
     (monotone_preimageSkeleton (C := (Set.univ : Set B)) (id : TopCat.of B → B))
 
-/-- The skeletal filtration of a CW complex `B` is the filtration by the skeleta of `B`. -/
+/-- The skeletal filtration of a CW complex {lean}`B` is the filtration by the skeleta of {lean}`B`.
+-/
 private lemma skeletalFiltration_eq (q : ℤ) :
     preimageSkeleton (Set.univ : Set B) (id : TopCat.of B → B) q =
       skeletonLT (Set.univ : Set B) ((q + 1).toNat : ℕ∞) := by
   rw [preimageSkeleton_def, Set.preimage_id]
 
-/-- **The first page of the skeletal filtration.** The object at `(1 - 2n, n - 1)` on the first
-page of the spectral sequence of the skeletal filtration of a CW complex `B` is the relative
-homology `Hₙ(Bⁿ, Bⁿ⁻¹)`, the cellular chain group of `B` in degree `n`. It is the identification
-`TauCeti.filteredSpaceSpectralSequenceFirstPageXIso` of the first page with relative homology,
-followed by the equality of the pair `(B^(n-1+1), B^(n-1))` of the filtration with the pair of
-consecutive skeleta. -/
+/-- *The first page of the skeletal filtration.* The object at $`(1 - 2n, n - 1)` on the first page
+of the spectral sequence of the skeletal filtration of a CW complex {lean}`B` is the relative
+homology $`H_n(B^n, B^{n-1})`, the cellular chain group of {lean}`B` in degree {lean}`n`. It is the
+identification {name}`TauCeti.filteredSpaceSpectralSequenceFirstPageXIso` of the first page with
+relative homology, followed by the equality of the pair $`(B^{n-1+1}, B^{n-1})` of the filtration
+with the pair of consecutive skeleta. -/
 def skeletalSpectralSequenceFirstPageXIso (n : ℕ) :
     ((skeletalSpectralSequence B R).page 2).X (skeletalLineEmbedding.f n) ≅
       (cellularChainComplex (Set.univ : Set B) R).X n :=
   firstPageXIsoAux R _ skeletalFiltration_eq _ n (by simp; lia) (by simp) ≪≫
     eqToIso (cellularChainComplex_X _ R n).symm
 
-/-- `TauCeti.skeletalSpectralSequenceFirstPageXIso` is the identification
-`TauCeti.filteredSpaceSpectralSequenceFirstPageXIso` of the first page with relative homology,
+/-- {name}`TauCeti.skeletalSpectralSequenceFirstPageXIso` is the identification
+{name}`TauCeti.filteredSpaceSpectralSequenceFirstPageXIso` of the first page with relative homology,
 followed by the transport along the equality of the pair of the filtration with the pair of
 consecutive skeleta. -/
 lemma skeletalSpectralSequenceFirstPageXIso_hom (n : ℕ) :
@@ -259,10 +269,10 @@ lemma skeletalSpectralSequenceFirstPageXIso_hom (n : ℕ) :
           (cellularChainComplex_X _ R n).symm) := by
   simp [skeletalSpectralSequenceFirstPageXIso, firstPageXIsoAux]
 
-/-- **The first differential of the skeletal filtration is the cellular differential.** Under the
-identifications `TauCeti.skeletalSpectralSequenceFirstPageXIso` of the first page with cellular
-chains, the differential from `(-1 - 2n, n)` to `(1 - 2n, n - 1)` is the cellular differential
-`Hₙ₊₁(Bⁿ⁺¹, Bⁿ) ⟶ Hₙ(Bⁿ, Bⁿ⁻¹)`. -/
+/-- *The first differential of the skeletal filtration is the cellular differential.* Under the
+identifications {name}`TauCeti.skeletalSpectralSequenceFirstPageXIso` of the first page with
+cellular chains, the differential from $`(-1 - 2n, n)` to $`(1 - 2n, n - 1)` is the cellular
+differential $`H_{n+1}(B^{n+1}, B^n) \longrightarrow H_n(B^n, B^{n-1})`. -/
 theorem skeletalSpectralSequence_page_two_d_eq (n : ℕ) :
     ((skeletalSpectralSequence B R).page 2).d (skeletalLineEmbedding.f (n + 1))
         (skeletalLineEmbedding.f n) =
@@ -275,23 +285,23 @@ theorem skeletalSpectralSequence_page_two_d_eq (n : ℕ) :
 
 variable [∀ m, HasExactColimitsOfShape (Discrete (cell (Set.univ : Set B) m)) A]
 
-/-- **The first page of the skeletal filtration vanishes off the line** `n ↦ (1 - 2n, n - 1)`: the
-relative homology `Hₙ(B^(q+1), B^(q))` of consecutive skeleta vanishes unless `n = q + 1`. -/
+/-- *The first page of the skeletal filtration vanishes off the line* $`n \mapsto (1 - 2n, n - 1)`:
+the relative homology $`H_n(B^{q+1}, B^q)` of consecutive skeleta vanishes unless $`n = q + 1`. -/
 theorem isZero_skeletalSpectralSequence_page_two_X (pq : ℤ × ℤ)
     (h : ∀ n : ℕ, skeletalLineEmbedding.f n ≠ pq) :
     IsZero (((skeletalSpectralSequence B R).page 2).X pq) :=
   isZero_page_two_X_aux R _ skeletalFiltration_eq pq h
 
-/-- **The first page of the skeletal filtration is the cellular chain complex.** The first page of
-the spectral sequence of the skeletal filtration of a CW complex `B` is isomorphic to the cellular
-chain complex of `B`, placed on the line `n ↦ (1 - 2n, n - 1)` and extended by zero. -/
+/-- *The first page of the skeletal filtration is the cellular chain complex.* The first page of the
+spectral sequence of the skeletal filtration of a CW complex {lean}`B` is isomorphic to the cellular
+chain complex of {lean}`B`, placed on the line $`n \mapsto (1 - 2n, n - 1)` and extended by zero. -/
 def skeletalSpectralSequencePageTwoIso :
     (skeletalSpectralSequence B R).page 2 ≅
       (cellularChainComplex (Set.univ : Set B) R).extend skeletalLineEmbedding :=
   pageTwoIsoAux R _ skeletalFiltration_eq
 
-/-- On the line, `TauCeti.skeletalSpectralSequencePageTwoIso` is the identification
-`TauCeti.skeletalSpectralSequenceFirstPageXIso` of the first page with cellular chains. -/
+/-- On the line, {name}`TauCeti.skeletalSpectralSequencePageTwoIso` is the identification
+{name}`TauCeti.skeletalSpectralSequenceFirstPageXIso` of the first page with cellular chains. -/
 lemma skeletalSpectralSequencePageTwoIso_hom_f (n : ℕ) :
     (skeletalSpectralSequencePageTwoIso (B := B) R).hom.f (skeletalLineEmbedding.f n) =
       (skeletalSpectralSequenceFirstPageXIso R n).hom ≫
@@ -299,12 +309,12 @@ lemma skeletalSpectralSequencePageTwoIso_hom_f (n : ℕ) :
   rw [skeletalSpectralSequencePageTwoIso, pageTwoIsoAux_hom_f,
     skeletalSpectralSequenceFirstPageXIso, Iso.trans_hom, eqToIso.hom, Category.assoc]
 
-/-- **The second page of the skeletal filtration is singular homology.** The object at
-`(1 - 2n, n - 1)` on the page after the first (numbered `3`) of the spectral sequence of the
-skeletal filtration of a CW complex `B` is the singular homology `Hₙ(B)`, provided the comparison
-map `Hₙ(Bⁿ⁺¹) ⟶ Hₙ(B)` of the `(n + 1)`-skeleton with `B` is an isomorphism (as for
-finite-dimensional complexes): it is the cellular homology of `B`, which is singular homology by
-`TauCeti.cellularSingularHomologyIsoUniv`. -/
+/-- *The second page of the skeletal filtration is singular homology.* The object at
+$`(1 - 2n, n - 1)` on the page after the first (numbered $`3`) of the spectral sequence of the
+skeletal filtration of a CW complex {lean}`B` is the singular homology $`H_n(B)`, provided the
+comparison map $`H_n(B^{n+1}) \longrightarrow H_n(B)` of the $`(n + 1)`-skeleton with {lean}`B` is
+an isomorphism (as for finite-dimensional complexes): it is the cellular homology of {lean}`B`,
+which is singular homology by {name}`TauCeti.cellularSingularHomologyIsoUniv`. -/
 def skeletalSpectralSequencePageThreeXIso (n : ℕ)
     [IsIso ((skeletonBasePair (Set.univ : Set B) (n + 1)).singularHomologyMap
       (skeletonBasePairToComplex (Set.univ : Set B) (n + 1)) R n)] :
@@ -314,7 +324,7 @@ def skeletalSpectralSequencePageThreeXIso (n : ℕ)
     HomologicalComplex.homologyMapIso (skeletalSpectralSequencePageTwoIso R) _ ≪≫
       HomologicalComplex.extendHomologyIso _ _ rfl ≪≫ cellularSingularHomologyIsoUniv R n
 
-/-- **The second page of the skeletal filtration vanishes off the line** `n ↦ (1 - 2n, n - 1)`,
+/-- *The second page of the skeletal filtration vanishes off the line* $`n \mapsto (1 - 2n, n - 1)`,
 since the first page does. -/
 theorem isZero_skeletalSpectralSequence_page_three_X (pq : ℤ × ℤ)
     (h : ∀ n : ℕ, skeletalLineEmbedding.f n ≠ pq) :

@@ -11,90 +11,100 @@ public import TauCeti.AlgebraicTopology.Singular.Fibration.LocalHomology
 public import TauCeti.Geometry.Manifold.PontryaginThom.NormalCoordinate
 import TauCeti.AlgebraicTopology.Singular.Fibration.FiberInclusion
 import TauCeti.Topology.Homeomorph.SetCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local homology of a Serre fibration along the preimage of a framed submanifold
 
-A closed subset `Z ⊆ B` with a **normal coordinate** `ν : W → K` (a Serre fibration on an open
-neighbourhood `W` of `Z`, onto a convex neighbourhood `K` of `0` in a real normed space `V` of
-finite dimension `r`, whose zero set is `Z`) gives every Serre fibration `p : E → B` the shriek map
-`Hₙ₊ᵣ(E) → Hₙ₊ᵣ(E, E ∖ p⁻¹(Z)) ≅ Hₙ(p⁻¹(Z))` of the inclusion of `Z`
-(`TauCeti.TopCat.singularHomologyComplPreimageIso`). For a point and a chart it is the shriek map
-of `TauCeti.TopCat.singularHomologyComplFiberIso`. This file applies it to framed submanifolds.
+A closed subset $`Z \subseteq B` with a *normal coordinate* $`\nu : W \to K` (a Serre fibration on
+an open neighbourhood $`W` of $`Z`, onto a convex neighbourhood $`K` of $`0` in a real normed space
+$`V` of finite dimension $`r`, whose zero set is $`Z`) gives every Serre fibration $`p : E \to B`
+the shriek map $`H_{n+r}(E) \to H_{n+r}(E, E \setminus p^{-1}(Z)) \cong H_n(p^{-1}(Z))` of the
+inclusion of $`Z` ({name}`TauCeti.TopCat.singularHomologyComplPreimageIso`). For a point and a chart
+it is the shriek map of {name}`TauCeti.TopCat.singularHomologyComplFiberIso`. This file applies it
+to framed submanifolds.
 
-A framed tube `τ : S × V → B` around `f : S → B` (`TauCeti.IsFramedTube`) gives the core
-`Z = f(S)` the normal coordinate `τ(x, v) ↦ v` on the part `τ(S × D)` of the tube over a ball `D`
-about `0` (`TauCeti.IsFramedTube.tubeBall`, `TauCeti.IsFramedTube.normalCoordinate`), so
-`Hₙ₊ᵣ(E, E ∖ p⁻¹(f(S))) ≅ Hₙ(p⁻¹(f(S)))` (`TauCeti.TopCat.singularHomologyComplPreimageCoreIso`).
-It is natural for a map `s : B' → B` carrying a second framed tube `τ'` to `τ` fibrewise,
-`s (τ' (x, v)) = τ (φ x, v)`, and pulling the core of `τ` back into the core of `τ'`
-(`TauCeti.TopCat.singularHomologyComplPreimageCoreIso_hom_naturality_of_apply_eq`): for instance
-the Thom collapse onto the Thom space of the trivial bundle.
-For the identity of `B` this is the Thom isomorphism `Hₙ₊ᵣ(B, B ∖ f(S)) ≅ Hₙ(S)` of the framed
-submanifold (`TauCeti.TopCat.singularHomologyComplRangeIso`), the trivial-bundle case of the
+A framed tube $`\tau : S \times V \to B` around $`f : S \to B` ({name}`TauCeti.IsFramedTube`) gives
+the core $`Z = f(S)` the normal coordinate $`\tau(x, v) \mapsto v` on the part $`\tau(S \times D)`
+of the tube over a ball $`D` about $`0` ({name}`TauCeti.IsFramedTube.tubeBall`,
+{name}`TauCeti.IsFramedTube.normalCoordinate`), so
+$`H_{n+r}(E, E \setminus p^{-1}(f(S))) \cong H_n(p^{-1}(f(S)))`
+({forward}`TauCeti.TopCat.singularHomologyComplPreimageCoreIso`). It is natural for a map
+$`s : B' \to B` carrying a second framed tube $`\tau'` to $`\tau` fibrewise,
+$`s(\tau'(x, v)) = \tau(\varphi(x), v)`, and pulling the core of $`\tau` back into the core of
+$`\tau'`
+({forward}`TauCeti.TopCat.singularHomologyComplPreimageCoreIso_hom_naturality_of_apply_eq`): for
+instance the Thom collapse onto the Thom space of the trivial bundle. For the identity of $`B` this
+is the Thom isomorphism $`H_{n+r}(B, B \setminus f(S)) \cong H_n(S)` of the framed submanifold
+({forward}`TauCeti.TopCat.singularHomologyComplRangeIso`), the trivial-bundle case of the
 identification of a shriek map with the Thom isomorphism of a tube.
 
-Let `s : B' → B` meet the core in a single point `b'`, `s⁻¹(f(S)) = {b'}`, and suppose that near
-`b'` the normal coordinate of `s` is a chart `e` of `B'`: `s` maps the ball of radius `ε` about
-`b'` in the chart into the tube, with `s x = τ(y, e x - e b')` for some `y`. For a smooth map `s`
-transverse to the core this is the inverse function theorem in the normal coordinate. Then for a
-map `g : E' → E` of Serre fibrations over `s`, the shriek maps commute:
+Let $`s : B' \to B` meet the core in a single point $`b'`, $`s^{-1}(f(S)) = \{b'\}`, and suppose
+that near $`b'` the normal coordinate of $`s` is a chart $`e` of $`B'`: $`s` maps the ball of radius
+$`\varepsilon` about $`b'` in the chart into the tube, with $`s x = \tau(y, e x - e b')` for some
+$`y`. For a smooth map $`s` transverse to the core this is the inverse function theorem in the
+normal coordinate. Then for a map $`g : E' \to E` of Serre fibrations over $`s`, the shriek maps
+commute:
 
-`j_{f(S)!} ∘ g_* = (g|)_* ∘ j_{b'!}`,
+$`j_{f(S)!} \circ g_* = (g|)_* \circ j_{b'!}`,
 
-where `j_{b'!} : Hₙ₊ᵣ(E') → Hₙ(p'⁻¹(b'))` is the shriek map of the point `b'` for the chart `e` and
-`g| : p'⁻¹(b') → p⁻¹(f(S))` is the restriction of `g`
-(`TauCeti.TopCat.singularHomologyComplPreimageCoreIso_hom_naturality`). This is the commutative
-square in the proof of Lemma 7.7 of Barraud, Damian, Humilière and Oancea, which they deduce from
-the fibration theorem and the relation `j_{Y!} s_* = j^{(Y)}_* j_!` for the transverse square of `s`
-and the inclusion of `Y = f(S)`. In particular, when `g|` is injective on `Hₙ` a class of infinite
-order of the fibre `p'⁻¹(b')` stays of infinite order along the core
-(`TauCeti.TopCat.not_isOfFinAddOrder_singularHomologyComplPreimageCoreIso`). The injectivity holds
-in degrees `n < N` when the core is `N`-connected at `s b'` and `g` is injective on the homology of
-the fibres, since the fibre `p⁻¹(s b')` then carries the homology of `p⁻¹(f(S))` in low degrees
-(`not_isOfFinAddOrder_singularHomologyComplPreimageCoreIso_of_subsingleton_homotopyGroup`).
-In Barraud–Damian–Humilière–Oancea, `p` is the evaluation fibration `Map(S², Q) → Q` and `s` is an
-embedded sphere meeting a highly connected framed submanifold of `Q` once.
+where $`j_{b'!} : H_{n+r}(E') \to H_n(p'^{-1}(b'))` is the shriek map of the point $`b'` for the
+chart $`e` and $`g| : p'^{-1}(b') \to p^{-1}(f(S))` is the restriction of $`g`
+({forward}`TauCeti.TopCat.singularHomologyComplPreimageCoreIso_hom_naturality`). This is the
+commutative square in the proof of Lemma 7.7 of Barraud, Damian, Humilière and Oancea, which they
+deduce from the fibration theorem and the relation $`j_{Y!} s_* = j^{(Y)}_* j_!` for the transverse
+square of $`s` and the inclusion of $`Y = f(S)`. In particular, when $`g|` is injective on $`H_n` a
+class of infinite order of the fibre $`p'^{-1}(b')` stays of infinite order along the core
+({forward}`TauCeti.TopCat.not_isOfFinAddOrder_singularHomologyComplPreimageCoreIso`). The
+injectivity holds in degrees $`n < N` when the core is $`N`-connected at $`s(b')` and $`g` is
+injective on the homology of the fibres, since the fibre $`p^{-1}(s b')` then carries the homology
+of $`p^{-1}(f(S))` in low degrees
+({forward (full := TauCeti.TopCat.not_isOfFinAddOrder_singularHomologyComplPreimageCoreIso_of_subsingleton_homotopyGroup)}`not_isOfFinAddOrder_singularHomologyComplPreimageCoreIso_of_subsingleton_homotopyGroup`).
+In Barraud–Damian–Humilière–Oancea, $`p` is the evaluation fibration
+$`\operatorname{Map}(S^2, Q) \to Q` and $`s` is an embedded sphere meeting a highly connected framed
+submanifold of $`Q` once.
 
-If `p` is moreover trivial over the part of the tube over a ball, with `S` and the fibre `T₁`
-spaces, the shriek map of the core sends fundamental classes of `E` to fundamental classes of
-`p⁻¹(f(S))`
-(`TauCeti.IsFundamentalClass.singularHomologyComplPreimageCoreIso_hom_singularHomologyπ`). For `p`
-the identity of a closed manifold `B`, trivial with a one-point fibre, and a framed closed
-submanifold `f(S)`, this says that the fundamental class of `B`, localized along `f(S)`, is a
-fundamental class of `f(S)`; for a fibre bundle trivial over the tube it is the identity
-`j_![E] = [E|_{f(S)}]` of Barraud, Damian, Humilière and Oancea (Remark 2.10), up to the
-orientation conventions which `TauCeti.IsFundamentalClass` leaves free.
-The trivialization over the tube is read as a product with the ball through
-`TauCeti.IsFramedTube.tubeBallTrivialization`.
+If $`p` is moreover trivial over the part of the tube over a ball, with $`S` and the fibre $`T_1`
+spaces, the shriek map of the core sends fundamental classes of $`E` to fundamental classes of
+$`p^{-1}(f(S))`
+({forward}`TauCeti.IsFundamentalClass.singularHomologyComplPreimageCoreIso_hom_singularHomologyπ`).
+For $`p` the identity of a closed manifold $`B`, trivial with a one-point fibre, and a framed closed
+submanifold $`f(S)`, this says that the fundamental class of $`B`, localized along $`f(S)`, is a
+fundamental class of $`f(S)`; for a fibre bundle trivial over the tube it is the identity
+$`j_![E] = [E|_{f(S)}]` of Barraud, Damian, Humilière and Oancea (Remark 2.10), up to the
+orientation conventions which {name}`TauCeti.IsFundamentalClass` leaves free. The trivialization
+over the tube is read as a product with the ball through
+{name}`TauCeti.IsFramedTube.tubeBallTrivialization`.
 
 ## Main definitions and results
 
-* `TauCeti.IsFramedTube.coreHom`, `TauCeti.IsFramedTube.coreHomeomorph`: the core `S → f(S)` as a
-  morphism of topological spaces and as a homeomorphism.
-* `TauCeti.TopCat.singularHomologyComplPreimageCoreIso`: the local homology along the core of a
-  framed tube.
-* `TauCeti.TopCat.isZero_singularHomology_complRange`,
-  `TauCeti.TopCat.singularHomologyComplRangeIso`: the Thom isomorphism of a framed submanifold,
-  and the vanishing below the codimension.
-* `TauCeti.TopCat.singularHomologyComplPreimageCoreIso_hom_naturality_of_apply_eq`: naturality
-  of the shriek map of the core for maps of framed tubes.
-* `TauCeti.TopCat.singularHomologyComplPreimageCoreIso_hom_naturality`,
-  `TauCeti.TopCat.singularHomologyComplPreimageCoreIso_singularHomologyπ_homologyMap`: the shriek
-  map of the core and the shriek map of a transverse point commute.
-* `TauCeti.TopCat.not_isOfFinAddOrder_singularHomologyComplPreimageCoreIso`,
-  `not_isOfFinAddOrder_singularHomologyComplPreimageCoreIso_of_subsingleton_homotopyGroup`:
+* {forward}`TauCeti.IsFramedTube.coreHom`, {forward}`TauCeti.IsFramedTube.coreHomeomorph`: the core
+  $`S \to f(S)` as a morphism of topological spaces and as a homeomorphism.
+* {forward}`TauCeti.TopCat.singularHomologyComplPreimageCoreIso`: the local homology along the core
+  of a framed tube.
+* {forward}`TauCeti.TopCat.isZero_singularHomology_complRange`,
+  {forward}`TauCeti.TopCat.singularHomologyComplRangeIso`: the Thom isomorphism of a framed
+  submanifold, and the vanishing below the codimension.
+* {forward}`TauCeti.TopCat.singularHomologyComplPreimageCoreIso_hom_naturality_of_apply_eq`:
+  naturality of the shriek map of the core for maps of framed tubes.
+* {forward}`TauCeti.TopCat.singularHomologyComplPreimageCoreIso_hom_naturality`,
+  {forward}`TauCeti.TopCat.singularHomologyComplPreimageCoreIso_singularHomologyπ_homologyMap`: the
+  shriek map of the core and the shriek map of a transverse point commute.
+* {forward}`TauCeti.TopCat.not_isOfFinAddOrder_singularHomologyComplPreimageCoreIso`,
+  {forward (full := TauCeti.TopCat.not_isOfFinAddOrder_singularHomologyComplPreimageCoreIso_of_subsingleton_homotopyGroup)}`not_isOfFinAddOrder_singularHomologyComplPreimageCoreIso_of_subsingleton_homotopyGroup`:
   classes of infinite order along the core.
-* `TauCeti.IsFundamentalClass.singularHomologyComplPreimageCoreIso_hom_singularHomologyπ`: the
-  shriek map of the core sends fundamental classes to fundamental classes.
+* {forward}`TauCeti.IsFundamentalClass.singularHomologyComplPreimageCoreIso_hom_singularHomologyπ`:
+  the shriek map of the core sends fundamental classes to fundamental classes.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §2.4 (Remark 2.10) and §7, Lemma 7.7.
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   Chapter II.
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton University Press, 1974, §11 (the Thom isomorphism of a tubular neighbourhood).
 -/
 
@@ -117,8 +127,8 @@ section Core
 variable {S : Type u} {V : Type*} [TopologicalSpace S] [TopologicalSpace V] [Zero V]
   {B : _root_.TopCat.{u}} {f : S → B} {τ : S × V → B} (hτ : IsFramedTube f τ)
 
-/-- The core `f : S → f(S)` of a framed tube, as a morphism to the preimage of `f(S)` under the
-identity of `B`, the form in which the local homology along the core is stated. -/
+/-- The core $`f : S \to f(S)` of a framed tube, as a morphism to the preimage of $`f(S)` under the
+identity of {lean}`B`, the form in which the local homology along the core is stated. -/
 def coreHom : _root_.TopCat.of S ⟶ _root_.TopCat.of ↥((𝟙 B) ⁻¹' range f) :=
   _root_.TopCat.ofHom ⟨fun x ↦ ⟨f x, mem_range_self x⟩, hτ.continuous.subtype_mk _⟩
 
@@ -134,8 +144,8 @@ section CoreHomeomorph
 variable {S V : Type*} [TopologicalSpace S] [TopologicalSpace V] [Zero V] {B : _root_.TopCat.{u}}
   {f : S → B} {τ : S × V → B} (hτ : IsFramedTube f τ)
 
-/-- The core of a framed tube is a homeomorphism of `S` onto the preimage of `f(S)` under the
-identity of `B`. -/
+/-- The core of a framed tube is a homeomorphism of {lean}`S` onto the preimage of $`f(S)` under the
+identity of {lean}`B`. -/
 def coreHomeomorph : S ≃ₜ ↥((𝟙 B) ⁻¹' range f) :=
   hτ.isEmbedding.toHomeomorph.trans
     (.setCongr (by ext; rw [mem_preimage, ConcreteCategory.id_apply]))
@@ -147,7 +157,8 @@ lemma coe_coreHomeomorph_apply (x : S) : (hτ.coreHomeomorph x : B) = f x := by
 
 end CoreHomeomorph
 
-/-- The homeomorphism of `S` with the core is the core `TauCeti.IsFramedTube.coreHom`. -/
+/-- The homeomorphism of {lean}`S` with the core is the core {name}`TauCeti.IsFramedTube.coreHom`.
+-/
 lemma isoOfHomeo_coreHomeomorph_hom {S : Type u} {V : Type*} [TopologicalSpace S]
     [TopologicalSpace V] [Zero V] {B : _root_.TopCat.{u}} {f : S → B} {τ : S × V → B}
     (hτ : IsFramedTube f τ) :
@@ -178,10 +189,11 @@ lemma mem_serreFibrations_normalCoordinate (hτ : IsFramedTube f τ) (ε : ℝ) 
 
 variable [NormedSpace ℝ V] {E : _root_.TopCat.{u}} {p : E ⟶ B} {R : Type*} [Ring R]
 
-/-- **The local homology of a Serre fibration along the core of a framed tube vanishes below the
-codimension.** Let `τ : S × V → B` be a framed tube around `f : S → B` with closed core `f(S)`,
-where `V` is a real normed space of dimension `r`, and let `p : E ⟶ B` be a Serre fibration.
-Then `Hₘ(E, E ∖ p⁻¹(f(S)); M) = 0` for every `m < r`. -/
+/-- *The local homology of a Serre fibration along the core of a framed tube vanishes below the
+codimension.* Let $`\tau : S \times V \to B` be a framed tube around $`f : S \to B` with closed core
+$`f(S)`, where {lean}`V` is a real normed space of dimension $`r`, and let
+$`p : E \longrightarrow B` be a Serre fibration. Then $`H_m(E, E \setminus p^{-1}(f(S)); M) = 0` for
+every $`m < r`. -/
 theorem isZero_singularHomology_complPreimage_range (hτ : IsFramedTube f τ) (M : ModuleCat.{u} R)
     (hfc : IsClosed (range f)) (hp : serreFibrations p) {m : ℕ} (hm : m < finrank ℝ V) :
     IsZero ((TopPair.ofSubset (p ⁻¹' range f)ᶜ).singularHomology M m) :=
@@ -190,16 +202,17 @@ theorem isZero_singularHomology_complPreimage_range (hτ : IsFramedTube f τ) (M
     hτ.normalCoordinate_eq_zero_iff M (hτ.isOpen_tubeBall 1) hfc (hτ.range_subset_tubeBall one_pos)
     hp (mem_serreFibrations_normalCoordinate hτ 1) (convex_ball 0 1) (ball_mem_nhds 0 one_pos) hm
 
-/-- **The local homology of a Serre fibration along the core of a framed tube.** Let
-`τ : S × V → B` be a framed tube around `f : S → B` with closed core `f(S)`, where `V` is a real
-normed space of finite dimension `r`, and let `p : E ⟶ B` be a Serre fibration. Then
-`Hₘ(E, E ∖ p⁻¹(f(S)); M) ≅ Hₙ(p⁻¹(f(S)); M)` for `m = n + r`.
+/-- *The local homology of a Serre fibration along the core of a framed tube.* Let
+$`\tau : S \times V \to B` be a framed tube around $`f : S \to B` with closed core $`f(S)`, where
+{lean}`V` is a real normed space of finite dimension $`r`, and let $`p : E \longrightarrow B` be a
+Serre fibration. Then $`H_m(E, E \setminus p^{-1}(f(S)); M) \cong H_n(p^{-1}(f(S)); M)` for
+$`m = n + r`.
 
-This is `TauCeti.TopCat.singularHomologyComplPreimageIso` for the normal coordinate
-`τ(x, v) ↦ v` on the part of the tube over the ball of radius `ε` about `0`
-(`TauCeti.IsFramedTube.normalCoordinate`). Composed with the map
-`Hₘ(E) → Hₘ(E, E ∖ p⁻¹(f(S)))`, it is the shriek map `Hₘ(E) → Hₙ(p⁻¹(f(S)))` of the inclusion of
-the framed submanifold `f(S)`, with coefficients in the fibration. -/
+This is {name}`TauCeti.TopCat.singularHomologyComplPreimageIso` for the normal coordinate
+$`\tau(x, v) \mapsto v` on the part of the tube over the ball of radius {lean}`ε` about $`0`
+({name}`TauCeti.IsFramedTube.normalCoordinate`). Composed with the map
+$`H_m(E) \to H_m(E, E \setminus p^{-1}(f(S)))`, it is the shriek map $`H_m(E) \to H_n(p^{-1}(f(S)))`
+of the inclusion of the framed submanifold $`f(S)`, with coefficients in the fibration. -/
 def singularHomologyComplPreimageCoreIso [FiniteDimensional ℝ V] (hτ : IsFramedTube f τ)
     (M : ModuleCat.{u} R) (hfc : IsClosed (range f)) {ε : ℝ} (hε₀ : 0 < ε) (hp : serreFibrations p)
     (n m : ℕ) (h : n + finrank ℝ V = m) :
@@ -241,14 +254,15 @@ private lemma normalCoordinate_apply_comp_of_apply_eq (hτ : IsFramedTube f τ)
   rw [← hs, hy]
   rfl
 
-/-- **Naturality of the shriek map of the core for maps of framed tubes.** Let `τ : S × V → B` and
-`τ' : S' × V → B'` be framed tubes around `f` and `f'`, with closed cores, and let `s : B' → B`
-carry `τ'` to `τ` fibrewise, `s (τ' (x, v)) = τ (φ x, v)`, and pull the core of `τ` back into the
-core of `τ'`. For a map `g : E' ⟶ E` of Serre fibrations over `s`, the shriek map
-`Hₙ₊ᵣ(E, E ∖ p⁻¹(f(S))) ≅ Hₙ(p⁻¹(f(S)))` of the core
-(`TauCeti.TopCat.singularHomologyComplPreimageCoreIso`) composed with the map induced by `g` is
-the shriek map of the core of `τ'` composed with the map induced by the restriction
-`p'⁻¹(f'(S')) → p⁻¹(f(S))` of `g`. -/
+/-- *Naturality of the shriek map of the core for maps of framed tubes.* Let
+$`\tau : S \times V \to B` and $`\tau' : S' \times V \to B'` be framed tubes around {lean}`f` and
+{lean}`f'`, with closed cores, and let $`s : B' \to B` carry {lean}`τ'` to {lean}`τ` fibrewise,
+$`s(\tau'(x, v)) = \tau(\varphi(x), v)`, and pull the core of {lean}`τ` back into the core of
+{lean}`τ'`. For a map $`g : E' \longrightarrow E` of Serre fibrations over {lean}`s`, the shriek map
+$`H_{n+r}(E, E \setminus p^{-1}(f(S))) \cong H_n(p^{-1}(f(S)))` of the core
+({name}`TauCeti.TopCat.singularHomologyComplPreimageCoreIso`) composed with the map induced by
+{lean}`g` is the shriek map of the core of {lean}`τ'` composed with the map induced by the
+restriction $`p'^{-1}(f'(S')) \to p^{-1}(f(S))` of {lean}`g`. -/
 @[reassoc]
 theorem singularHomologyComplPreimageCoreIso_hom_naturality_of_apply_eq [NormedSpace ℝ V]
     [FiniteDimensional ℝ V] (hτ : IsFramedTube f τ) (hτ' : IsFramedTube f' τ')
@@ -283,9 +297,10 @@ section Thom
 variable {V : Type u} [NormedAddCommGroup V] [NormedSpace ℝ V] {B : _root_.TopCat.{u}}
   {R : Type*} [Ring R]
 
-/-- **The local homology of a space along a framed submanifold vanishes below the codimension.**
-Let `τ : S × V → B` be a framed tube around `f : S → B` with closed core `f(S)`, where `V` is a
-real normed space of dimension `r`. Then `Hₘ(B, B ∖ f(S); M) = 0` for every `m < r`. -/
+/-- *The local homology of a space along a framed submanifold vanishes below the codimension.* Let
+$`\tau : S \times V \to B` be a framed tube around $`f : S \to B` with closed core $`f(S)`, where
+{lean}`V` is a real normed space of dimension $`r`. Then $`H_m(B, B \setminus f(S); M) = 0` for
+every $`m < r`. -/
 theorem isZero_singularHomology_complRange {S : Type*} [TopologicalSpace S] {f : S → B}
     {τ : S × V → B} (hτ : IsFramedTube f τ) (M : ModuleCat.{u} R) (hfc : IsClosed (range f))
     {m : ℕ} (hm : m < finrank ℝ V) :
@@ -294,12 +309,12 @@ theorem isZero_singularHomology_complRange {S : Type*} [TopologicalSpace S] {f :
 
 variable [FiniteDimensional ℝ V] {S : Type u} [TopologicalSpace S] {f : S → B} {τ : S × V → B}
 
-/-- **The Thom isomorphism of a framed submanifold.** Let `τ : S × V → B` be a framed tube around
-`f : S → B` with closed core `f(S)`, where `V` is a real normed space of finite dimension `r`.
-Then `Hₘ(B, B ∖ f(S); M) ≅ Hₙ(S; M)` for `m = n + r`. This is
-`TauCeti.TopCat.singularHomologyComplPreimageCoreIso` for the identity of `B`, followed by the
-inverse of the homeomorphism `S ≃ₜ f(S)` of the core
-(`TauCeti.TopCat.singularHomologyComplRangeIso_hom_comp_map_coreHom`). -/
+/-- *The Thom isomorphism of a framed submanifold.* Let $`\tau : S \times V \to B` be a framed tube
+around $`f : S \to B` with closed core $`f(S)`, where {lean}`V` is a real normed space of finite
+dimension $`r`. Then $`H_m(B, B \setminus f(S); M) \cong H_n(S; M)` for $`m = n + r`. This is
+{name}`TauCeti.TopCat.singularHomologyComplPreimageCoreIso` for the identity of {lean}`B`, followed
+by the inverse of the homeomorphism $`S \simeq_{t} f(S)` of the core
+({forward}`TauCeti.TopCat.singularHomologyComplRangeIso_hom_comp_map_coreHom`). -/
 def singularHomologyComplRangeIso (hτ : IsFramedTube f τ) (M : ModuleCat.{u} R)
     (hfc : IsClosed (range f)) {ε : ℝ} (hε₀ : 0 < ε) (n m : ℕ) (h : n + finrank ℝ V = m) :
     (TopPair.ofSubset (range f)ᶜ).singularHomology M m ≅
@@ -309,8 +324,9 @@ def singularHomologyComplRangeIso (hτ : IsFramedTube f τ) (M : ModuleCat.{u} R
     ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{u} R) n).obj M).mapIso
       (_root_.TopCat.isoOfHomeo hτ.coreHomeomorph).symm
 
-/-- The forward morphism of `TauCeti.TopCat.singularHomologyComplRangeIso` is the local homology
-along the core for the identity of `B`, followed by the inverse of the homeomorphism `S ≃ₜ f(S)`. -/
+/-- The forward morphism of {name}`TauCeti.TopCat.singularHomologyComplRangeIso` is the local
+homology along the core for the identity of {lean}`B`, followed by the inverse of the homeomorphism
+$`S \simeq_{t} f(S)`. -/
 @[reassoc]
 lemma singularHomologyComplRangeIso_hom (hτ : IsFramedTube f τ) (M : ModuleCat.{u} R)
     (hfc : IsClosed (range f)) {ε : ℝ} (hε₀ : 0 < ε) (n m : ℕ) (h : n + finrank ℝ V = m) :
@@ -321,7 +337,7 @@ lemma singularHomologyComplRangeIso_hom (hτ : IsFramedTube f τ) (M : ModuleCat
   (rfl)
 
 /-- The Thom isomorphism of a framed submanifold, followed by the map induced by the core
-`S → f(S)`, is the local homology along the core for the identity of `B`. -/
+$`S \to f(S)`, is the local homology along the core for the identity of {lean}`B`. -/
 @[reassoc]
 lemma singularHomologyComplRangeIso_hom_comp_map_coreHom (hτ : IsFramedTube f τ)
     (M : ModuleCat.{u} R) (hfc : IsClosed (range f)) {ε : ℝ} (hε₀ : 0 < ε) (n m : ℕ)
@@ -372,17 +388,18 @@ private lemma normalCoordinate_apply_comp (hτ : IsFramedTube f τ) (hg : g ≫ 
 
 variable [NormedSpace ℝ V] [FiniteDimensional ℝ V] [T1Space B']
 
-/-- **The shriek maps of a framed submanifold and of a transverse point commute**
-(Barraud–Damian–Humilière–Oancea, proof of Lemma 7.7). Let `τ : S × V → B` be a framed tube around
-`f : S → B` with closed core, let `s : B' → B` meet the core only at `b'`, and let `e` be a chart
-of `B'` at `b'` such that every point `x` of its ball `e.chartBall b' ε` is mapped to
-`τ (y, e x - e b')` for some `y`: near `b'`, the normal coordinate of `s` is the chart. Let
-`g : E' ⟶ E` be a map of Serre fibrations over `s`. Then the shriek map
-`Hₙ₊ᵣ(E, E ∖ p⁻¹(f(S))) ≅ Hₙ(p⁻¹(f(S)))` of the core
-(`TauCeti.TopCat.singularHomologyComplPreimageCoreIso`) composed with the map induced by `g` is the
-shriek map `Hₙ₊ᵣ(E', E' ∖ p'⁻¹(b')) ≅ Hₙ(p'⁻¹(b'))` of the point
-(`TauCeti.TopCat.singularHomologyComplFiberIso`) composed with the map induced by the restriction
-`p'⁻¹(b') → p⁻¹(f(S))` of `g`. -/
+/-- *The shriek maps of a framed submanifold and of a transverse point commute*
+(Barraud–Damian–Humilière–Oancea, proof of Lemma 7.7). Let $`\tau : S \times V \to B` be a framed
+tube around $`f : S \to B` with closed core, let $`s : B' \to B` meet the core only at {lean}`b'`,
+and let {lean}`e` be a chart of {lean}`B'` at {lean}`b'` such that every point $`x` of its ball
+{lean}`e.chartBall b' ε` is mapped to $`\tau(y, e(x) - e(b'))` for some $`y`: near {lean}`b'`, the
+normal coordinate of {lean}`s` is the chart. Let $`g : E' \longrightarrow E` be a map of Serre
+fibrations over {lean}`s`. Then the shriek map
+$`H_{n+r}(E, E \setminus p^{-1}(f(S))) \cong H_n(p^{-1}(f(S)))` of the core
+({name}`TauCeti.TopCat.singularHomologyComplPreimageCoreIso`) composed with the map induced by
+{lean}`g` is the shriek map $`H_{n+r}(E', E' \setminus p'^{-1}(b')) \cong H_n(p'^{-1}(b'))` of the
+point ({name}`TauCeti.TopCat.singularHomologyComplFiberIso`) composed with the map induced by the
+restriction $`p'^{-1}(b') \to p^{-1}(f(S))` of {lean}`g`. -/
 @[reassoc]
 theorem singularHomologyComplPreimageCoreIso_hom_naturality (hτ : IsFramedTube f τ)
     (hg : g ≫ p = p' ≫ s) (e : OpenPartialHomeomorph B' V) (hb : b' ∈ e.source)
@@ -410,11 +427,12 @@ theorem singularHomologyComplPreimageCoreIso_hom_naturality (hτ : IsFramedTube 
   ext x
   exact (g.coe_preimageMapOver_apply hg _ x).symm
 
-/-- **The shriek maps of a framed submanifold and of a transverse point commute, on classes**
+/-- *The shriek maps of a framed submanifold and of a transverse point commute, on classes*
 (Barraud–Damian–Humilière–Oancea, proof of Lemma 7.7). In the setting of
-`TauCeti.TopCat.singularHomologyComplPreimageCoreIso_hom_naturality`, for `α ∈ Hₙ₊ᵣ(E')` the shriek
-map of the core sends `g_* α` to the image under the restriction `p'⁻¹(b') → p⁻¹(f(S))` of `g`
-of the shriek map `j_! α ∈ Hₙ(p'⁻¹(b'))` of the point: `j_{f(S)!} (g_* α) = (g|)_* (j_! α)`. -/
+{name}`TauCeti.TopCat.singularHomologyComplPreimageCoreIso_hom_naturality`, for
+$`\alpha \in H_{n+r}(E')` the shriek map of the core sends $`g_* \alpha` to the image under the
+restriction $`p'^{-1}(b') \to p^{-1}(f(S))` of {lean}`g` of the shriek map
+$`j_! \alpha \in H_n(p'^{-1}(b'))` of the point: $`j_{f(S)!}(g_* \alpha) = (g|)_*(j_! \alpha)`. -/
 theorem singularHomologyComplPreimageCoreIso_singularHomologyπ_homologyMap (hτ : IsFramedTube f τ)
     (hg : g ≫ p = p' ≫ s) (e : OpenPartialHomeomorph B' V) (hb : b' ∈ e.source)
     (hε : ball (e b') ε ⊆ e.target) (hs : ∀ x ∈ e.chartBall b' ε, ∃ y, τ (y, e x - e b') = s x)
@@ -460,12 +478,12 @@ theorem singularHomologyComplPreimageCoreIso_singularHomologyπ_homologyMap (hτ
     (SSet.homologyMap (_root_.TopCat.toSSet.map g) M m)
     ((TopPair.ofSubset (p ⁻¹' range f)ᶜ).singularHomologyπ M m) α)).symm.trans hval
 
-/-- **Classes of infinite order along the core of a framed tube** (Barraud–Damian–Humilière–Oancea,
-Lemma 7.7). In the setting of `TauCeti.TopCat.singularHomologyComplPreimageCoreIso_hom_naturality`,
-suppose the restriction `p'⁻¹(b') → p⁻¹(f(S))` of `g` is injective on `Hₙ`, as it is for the
-fibration of maps `S² → Q` over a highly connected core. If the shriek map
-`j_! α ∈ Hₙ(p'⁻¹(b'))` of the point has infinite order, then so does the shriek map of the core of
-`g_* α`. -/
+/-- *Classes of infinite order along the core of a framed tube* (Barraud–Damian–Humilière–Oancea,
+Lemma 7.7). In the setting of
+{name}`TauCeti.TopCat.singularHomologyComplPreimageCoreIso_hom_naturality`, suppose the restriction
+$`p'^{-1}(b') \to p^{-1}(f(S))` of {lean}`g` is injective on $`H_n`, as it is for the fibration of
+maps $`S^2 \to Q` over a highly connected core. If the shriek map $`j_! \alpha \in H_n(p'^{-1}(b'))`
+of the point has infinite order, then so does the shriek map of the core of $`g_* \alpha`. -/
 theorem not_isOfFinAddOrder_singularHomologyComplPreimageCoreIso (hτ : IsFramedTube f τ)
     (hg : g ≫ p = p' ≫ s) (e : OpenPartialHomeomorph B' V) (hb : b' ∈ e.source)
     (hε : ball (e b') ε ⊆ e.target) (hs : ∀ x ∈ e.chartBall b' ε, ∃ y, τ (y, e x - e b') = s x)
@@ -486,14 +504,16 @@ theorem not_isOfFinAddOrder_singularHomologyComplPreimageCoreIso (hτ : IsFramed
     hfc hε₀ hp hp' n m h]
   exact (Function.Injective.isOfFinAddOrder_iff (f := LinearMap.toAddMonoidHom _) hinj).not.2 hα
 
-/-- **Classes of infinite order along a highly connected core** (Barraud–Damian–Humilière–Oancea,
-Lemma 7.7). In the setting of `TauCeti.TopCat.singularHomologyComplPreimageCoreIso_hom_naturality`,
-with coefficients in a ring `R`, suppose that the core `f(S)` has trivial homotopy groups `π_k` at
-`s b'` for every `k ≤ N`, and that `g` restricted to the fibres `p'⁻¹(b') → p⁻¹(s b')` is injective
-on `Hₙ` for some `n < N`, for instance because `g` is the projection of the pullback of `p` along
-`s`. If the shriek map `j_! α ∈ Hₙ(p'⁻¹(b'))` of the point has infinite order, then so does the
-shriek map of the core of `g_* α`: the inclusion `p⁻¹(s b') → p⁻¹(f(S))` is injective on `Hₙ`
-(`TauCeti.TopCat.isIso_singularHomologyMap_preimageInclusion`). -/
+/-- *Classes of infinite order along a highly connected core* (Barraud–Damian–Humilière–Oancea,
+Lemma 7.7). In the setting of
+{name}`TauCeti.TopCat.singularHomologyComplPreimageCoreIso_hom_naturality`, with coefficients in a
+ring {lean}`R`, suppose that the core $`f(S)` has trivial homotopy groups $`\pi_k` at {lean}`s b'`
+for every $`k \le N`, and that {lean}`g` restricted to the fibres $`p'^{-1}(b') \to p^{-1}(s b')` is
+injective on $`H_n` for some $`n < N`, for instance because {lean}`g` is the projection of the
+pullback of {lean}`p` along {lean}`s`. If the shriek map $`j_! \alpha \in H_n(p'^{-1}(b'))` of the
+point has infinite order, then so does the shriek map of the core of $`g_* \alpha`: the inclusion
+$`p^{-1}(s b') \to p^{-1}(f(S))` is injective on $`H_n`
+({name}`TauCeti.TopCat.isIso_singularHomologyMap_preimageInclusion`). -/
 theorem not_isOfFinAddOrder_singularHomologyComplPreimageCoreIso_of_subsingleton_homotopyGroup
     (hτ : IsFramedTube f τ) (hg : g ≫ p = p' ≫ s) (e : OpenPartialHomeomorph B' V)
     (hb : b' ∈ e.source) (hε : ball (e b') ε ⊆ e.target)
@@ -531,17 +551,18 @@ end TopCat
 
 /-! ### Fundamental classes along the core -/
 
-/-- **The shriek map of a framed submanifold sends fundamental classes to fundamental classes.**
-Let `τ : S × V → B` be a framed tube around `f : S → B` with closed core `f(S)`, where `V` is a
-real normed space of finite dimension `r` and `S` is a `T₁` space, and let `p : E ⟶ B` be a Serre
-fibration, trivial over the part `τ(S × D)` of the tube over a ball `D` about `0`, with fibre a `T₁`
-space. If `μ ∈ Hₙ₊ᵣ(E; R)` is a fundamental class of `E`, then its image under the shriek map
-`j_! : Hₙ₊ᵣ(E) → Hₙ₊ᵣ(E, E ∖ p⁻¹(f(S))) ≅ Hₙ(p⁻¹(f(S)))` of the inclusion of the core
-(`TauCeti.TopCat.singularHomologyComplPreimageCoreIso`) is a fundamental class of `p⁻¹(f(S))`.
-For `p` the identity of a closed manifold `B`, trivial with a one-point fibre, this is the identity
-`j_![B] = [f(S)]` for a framed closed submanifold, and for a fibre bundle of closed manifolds
-trivial over the tube the identity `j_![E] = [E|_{f(S)}]`, up to the orientation conventions which
-`TauCeti.IsFundamentalClass` leaves free. -/
+/-- *The shriek map of a framed submanifold sends fundamental classes to fundamental classes.* Let
+$`\tau : S \times V \to B` be a framed tube around $`f : S \to B` with closed core $`f(S)`, where
+{lean}`V` is a real normed space of finite dimension $`r` and {lean}`S` is a $`T_1` space, and let
+$`p : E \longrightarrow B` be a Serre fibration, trivial over the part $`\tau(S \times D)` of the
+tube over a ball $`D` about $`0`, with fibre a $`T_1` space. If $`\mu \in H_{n+r}(E; R)` is a
+fundamental class of {lean}`E`, then its image under the shriek map
+$`j_! : H_{n+r}(E) \to H_{n+r}(E, E \setminus p^{-1}(f(S))) \cong H_n(p^{-1}(f(S)))` of the
+inclusion of the core ({name}`TauCeti.TopCat.singularHomologyComplPreimageCoreIso`) is a fundamental
+class of $`p^{-1}(f(S))`. For {lean}`p` the identity of a closed manifold {lean}`B`, trivial with a
+one-point fibre, this is the identity $`j_![B] = [f(S)]` for a framed closed submanifold, and for a
+fibre bundle of closed manifolds trivial over the tube the identity $`j_![E] = [E|_{f(S)}]`, up to
+the orientation conventions which {name}`TauCeti.IsFundamentalClass` leaves free. -/
 theorem IsFundamentalClass.singularHomologyComplPreimageCoreIso_hom_singularHomologyπ
     {V : Type u} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
     {E B : _root_.TopCat.{u}} {p : E ⟶ B} {S : Type u} [TopologicalSpace S] [T1Space S]

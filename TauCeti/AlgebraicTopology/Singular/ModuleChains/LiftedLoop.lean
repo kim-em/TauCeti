@@ -8,11 +8,13 @@ module
 public import TauCeti.AlgebraicTopology.Singular.ModuleChains.GroupHomology
 public import TauCeti.AlgebraicTopology.Homotopy.Hurewicz.One.Basic
 
+set_option doc.verso true
+
 /-!
 # Loop classes in the singular resolution
 
 For a quotient covering with contractible total space, the chain comparison
-`IsQuotientCoveringMap.singularChainsRepCoinvariantsTensorIso` identifies the
+{name}`IsQuotientCoveringMap.singularChainsRepCoinvariantsTensorIso` identifies the
 Hurewicz class of a loop with the class of any lifted chain in coinvariants.
 -/
 

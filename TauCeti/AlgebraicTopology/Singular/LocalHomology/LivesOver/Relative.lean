@@ -8,80 +8,93 @@ module
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.LivesOver
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.RelativeFundamentalClass
 import TauCeti.LinearAlgebra.TensorProduct.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classes living over the fundamental class of a base with boundary
 
-Let `p : E → B` be a map to a manifold `B` with boundary `∂B`, for instance the projection of a
-fibration `F ↪ E → B`, and write `∂E = p⁻¹(∂B)`. Barraud, Damian, Humilière and Oancea say that a
-class `α ∈ Hₖ(E, ∂E)` **lives over the fundamental class** of `B` if its image under the shriek map
-`Hₖ(E, ∂E) → Hₖ₋ₙ(F_b)` of the inclusion of an interior point `b` is nonzero (their Definition 2.3
-and Example 2.4, for a base with boundary). As for a closed base
-(`TauCeti.LivesOverFundamentalClass`), the shriek map is the restriction to the homology of `E`
-relative to the complement of the fibre over `b`, followed by an identification of that group with
-`Hₖ₋ₙ(F_b)`, and being nonzero does not depend on the identification.
+Let $`p : E \to B` be a map to a manifold $`B` with boundary $`\partial B`, for instance the
+projection of a fibration $`F \hookrightarrow E \to B`, and write
+$`\partial E = p^{-1}(\partial B)`. Barraud, Damian, Humilière and Oancea say that a class
+$`\alpha \in H_k(E, \partial E)` *lives over the fundamental class* of $`B` if its image under the
+shriek map $`H_k(E, \partial E) \to H_{k-n}(F_b)` of the inclusion of an interior point $`b` is
+nonzero (their Definition 2.3 and Example 2.4, for a base with boundary). As for a closed base
+({name}`TauCeti.LivesOverFundamentalClass`), the shriek map is the restriction to the homology of
+$`E` relative to the complement of the fibre over $`b`, followed by an identification of that group
+with $`H_{k-n}(F_b)`, and being nonzero does not depend on the identification.
 
-Here the interior of the base is any subset `U` of `M`, and `Hₖ(E, ∂E)` is the relative homology
-`Hₖ(E, E ∖ p⁻¹(U))`, written `localHomology R (p ⁻¹' U) k` as for local homology. For a compact
-manifold `X` with collared boundary and interior `ι : M → X`, `U = range ι` and `E ∖ p⁻¹(U)` is
-`p⁻¹(∂X)`. A class `α` **lives over the fundamental class at `b ∈ U`, relative to `U`**
-(`TauCeti.LivesOverFundamentalClassRel`) if its restriction
-`Hₖ(E, E ∖ p⁻¹(U)) → Hₖ(E, E ∖ p⁻¹(b))` is nonzero.
+Here the interior of the base is any subset $`U` of $`M`, and $`H_k(E, \partial E)` is the relative
+homology $`H_k(E, E \setminus p^{-1}(U))`, written $`\operatorname{localHomology}(R, p^{-1}(U), k)`
+as for local homology. For a compact manifold $`X` with collared boundary and interior
+$`\iota : M \to X`, {forward_lean (ns := Set)}`U = range ι` and $`E \setminus p^{-1}(U)` is
+$`p^{-1}(\partial X)`. A class $`\alpha` *lives over the fundamental class at $`b \in U`, relative
+to $`U`* ({forward}`TauCeti.LivesOverFundamentalClassRel`) if its restriction
+$`H_k(E, E \setminus p^{-1}(U)) \to H_k(E, E \setminus p^{-1}(b))` is nonzero.
 
-* **The closed case.** The image in `Hₖ(E, E ∖ p⁻¹(U))` of a class `α ∈ Hₖ(E)` lives over the
-  fundamental class relative to `U` exactly when `α` lives over the fundamental class
-  (`TauCeti.livesOverFundamentalClassRel_singularHomologyπ_iff`). Shrinking the interior does not
-  change the notion (`TauCeti.livesOverFundamentalClassRel_localHomologyRestriction_iff`).
-* **Naturality.** A map `σ : E → E'` over `M` is a map of pairs
-  `(E, E ∖ p⁻¹(U)) → (E', E' ∖ p'⁻¹(U))`, so if `σ_* α` lives over the fundamental class, so does
-  `α` (`TauCeti.LivesOverFundamentalClassRel.of_localHomologyMap`), and the converse holds when
-  `σ` has a left inverse over `M`
-  (`TauCeti.livesOverFundamentalClassRel_localHomologyMap_iff_of_comp_eq_id`) or is a fibre homotopy
-  equivalence (`TauCeti.FiberHomotopyEquiv.livesOverFundamentalClassRel_localHomologyMap_iff`).
-  Taking `σ = p`, a class lives over the fundamental class as soon as its image in
-  `Hₖ(X, X ∖ U)` restricts to a nonzero local class at `b`
-  (`TauCeti.LivesOverFundamentalClassRel.of_localHomologyRestriction_localHomologyMap_ne_zero`).
-* **Relative fundamental classes.** For a compact manifold `X` whose interior is oriented, a class
-  of `Hₙ(E, E ∖ p⁻¹(U); ℤ)` whose image in `Hₙ(X, ∂X; ℤ)` is `d • [X, ∂X]` with `d ≠ 0` lives over
-  the fundamental class at every interior point
-  (`TauCeti.HomologicalOrientation.livesOverFundamentalClassRel_of_localHomologyMap_eq_zsmul`). For
-  the identity, `d • [X, ∂X]` lives over the fundamental class exactly when `d ≠ 0`
-  (`TauCeti.HomologicalOrientation.livesOverFundamentalClassRel_id_zsmul_fundamentalClassRel_iff`).
-  No orientation is needed over a ring such as `ZMod 2`: a class whose image in `Hₙ(X, ∂X; K)`
-  generates the local homology at an interior point lives over the fundamental class there
-  (`TauCeti.livesOverFundamentalClassRel_of_span_localHomologyRestriction_eq_top`). So the mod `2`
-  fundamental class relative to the boundary
-  (`TauCeti.existsUnique_span_localHomologyRestriction_range_eq_top`) lives over the fundamental
-  class at every interior point
-  (`TauCeti.livesOverFundamentalClassRel_id_of_span_localHomologyRestriction_eq_top`).
-* **The trivial fibration.** Restricting the relative cross product `α × β` of
-  `α ∈ Hᵢ(E, E ∖ p⁻¹(U))` with `β ∈ Hⱼ(Y)` to the fibre of `p ∘ fst : E × Y → M` over `b` is the
-  relative cross product of the restriction of `α` with `β`
-  (`TauCeti.localHomologyRestriction_singularHomologyCrossRel_tmul`). So if `α × β` lives over the
-  fundamental class, so does `α`, and `β ≠ 0`; over a field the converse holds
-  (`TauCeti.livesOverFundamentalClassRel_singularHomologyCrossRel_iff_of_field`). Over the
-  integers, `[X, ∂X] × β` lives over the fundamental class of `X` at an interior point exactly when
-  `β ≠ 0`
-  (`livesOverFundamentalClassRel_singularHomologyCrossRel_fundamentalClassRel_iff` in namespace
-  `TauCeti.HomologicalOrientation`). This is the check of the trivial fibration `X × Y → X` for a
-  base with boundary.
+* *The closed case.* The image in $`H_k(E, E \setminus p^{-1}(U))` of a class $`\alpha \in H_k(E)`
+  lives over the fundamental class relative to $`U` exactly when $`\alpha` lives over the
+  fundamental class ({forward}`TauCeti.livesOverFundamentalClassRel_singularHomologyπ_iff`).
+  Shrinking the interior does not change the notion
+  ({forward}`TauCeti.livesOverFundamentalClassRel_localHomologyRestriction_iff`).
+* *Naturality.* A map $`\sigma : E \to E'` over $`M` is a map of pairs
+  $`(E, E \setminus p^{-1}(U)) \to (E', E' \setminus p'^{-1}(U))`, so if $`\sigma_* \alpha` lives
+  over the fundamental class, so does $`\alpha`
+  ({forward}`TauCeti.LivesOverFundamentalClassRel.of_localHomologyMap`), and the converse holds when
+  $`\sigma` has a left inverse over $`M`
+  ({forward}`TauCeti.livesOverFundamentalClassRel_localHomologyMap_iff_of_comp_eq_id`) or is a fibre
+  homotopy equivalence
+  ({forward}`TauCeti.FiberHomotopyEquiv.livesOverFundamentalClassRel_localHomologyMap_iff`). Taking
+  $`\sigma = p`, a class lives over the fundamental class as soon as its image in
+  $`H_k(X, X \setminus U)` restricts to a nonzero local class at $`b`
+  ({forward}`TauCeti.LivesOverFundamentalClassRel.of_localHomologyRestriction_localHomologyMap_ne_zero`).
+* *Relative fundamental classes.* For a compact manifold $`X` whose interior is oriented, a class of
+  $`H_n(E, E \setminus p^{-1}(U); \mathbb{Z})` whose image in $`H_n(X, \partial X; \mathbb{Z})` is
+  $`d \cdot [X, \partial X]` with $`d \ne 0` lives over the fundamental class at every interior
+  point
+  ({forward}`TauCeti.HomologicalOrientation.livesOverFundamentalClassRel_of_localHomologyMap_eq_zsmul`).
+  For the identity, $`d \cdot [X, \partial X]` lives over the fundamental class exactly when
+  $`d \ne 0`
+  ({forward}`TauCeti.HomologicalOrientation.livesOverFundamentalClassRel_id_zsmul_fundamentalClassRel_iff`).
+  No orientation is needed over a ring such as {lean}`ZMod 2`: a class whose image in
+  $`H_n(X, \partial X; K)` generates the local homology at an interior point lives over the
+  fundamental class there
+  ({forward}`TauCeti.livesOverFundamentalClassRel_of_span_localHomologyRestriction_eq_top`). So the
+  mod $`2` fundamental class relative to the boundary
+  ({name}`TauCeti.existsUnique_span_localHomologyRestriction_range_eq_top`) lives over the
+  fundamental class at every interior point
+  ({forward}`TauCeti.livesOverFundamentalClassRel_id_of_span_localHomologyRestriction_eq_top`).
+* *The trivial fibration.* Restricting the relative cross product $`\alpha \times \beta` of
+  $`\alpha \in H_i(E, E \setminus p^{-1}(U))` with $`\beta \in H_j(Y)` to the fibre of
+  $`p \circ \operatorname{fst} : E \times Y \to M` over $`b` is the relative cross product of the
+  restriction of $`\alpha` with $`\beta`
+  ({forward}`TauCeti.localHomologyRestriction_singularHomologyCrossRel_tmul`). So if
+  $`\alpha \times \beta` lives over the fundamental class, so does $`\alpha`, and $`\beta \ne 0`;
+  over a field the converse holds
+  ({forward}`TauCeti.livesOverFundamentalClassRel_singularHomologyCrossRel_iff_of_field`). Over the
+  integers, $`[X, \partial X] \times \beta` lives over the fundamental class of $`X` at an interior
+  point exactly when $`\beta \ne 0`
+  ({forward (full := TauCeti.HomologicalOrientation.livesOverFundamentalClassRel_singularHomologyCrossRel_fundamentalClassRel_iff)}`livesOverFundamentalClassRel_singularHomologyCrossRel_fundamentalClassRel_iff`
+  in namespace {name}`TauCeti.HomologicalOrientation`). This is the check of the trivial fibration
+  $`X \times Y \to X` for a base with boundary.
 
-The hypotheses of Theorem M of Barraud–Damian–Humilière–Oancea, a class of `H_*(W, ∂W)` of a
-Liouville domain `W` with nonzero image under the shriek map of a point, are of this form once the
-DG Morse homology of `(W, ∂W)` with coefficients in the chains on the fibre of a fibration is
-identified with the homology of `(E, ∂E)`.
+The hypotheses of Theorem M of Barraud–Damian–Humilière–Oancea, a class of $`H_*(W, \partial W)` of
+a Liouville domain $`W` with nonzero image under the shriek map of a point, are of this form once
+the DG Morse homology of $`(W, \partial W)` with coefficients in the chains on the fibre of a
+fibration is identified with the homology of $`(E, \partial E)`.
 
 ## Main definitions
 
-* `TauCeti.LivesOverFundamentalClassRel`: a class of `Hₖ(E, E ∖ p⁻¹(U))` lives over the
-  fundamental class at `b ∈ U`.
+* {forward}`TauCeti.LivesOverFundamentalClassRel`: a class of $`H_k(E, E \setminus p^{-1}(U))` lives
+  over the fundamental class at $`b \in U`.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §2.4 (Definition 2.3, Example 2.4) and
   §6 (Theorem 6.4).
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 3.3, the
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 3.3, the
   fundamental class of a compact manifold with boundary.
 -/
 
@@ -100,15 +113,17 @@ section LivesOverRel
 variable {Λ : Type*} [Ring Λ] (R : ModuleCat.{w} Λ)
   {E E' : Type w} {M : Type*} [TopologicalSpace E] [TopologicalSpace E']
 
-/-- A class `α ∈ Hₖ(E, E ∖ p⁻¹(U))` **lives over the fundamental class** of `M` at a point `b` of
-`U`, relative to `U`, for a map `p : E → M`, if its restriction
-`Hₖ(E, E ∖ p⁻¹(U)) → Hₖ(E, E ∖ p⁻¹(b))` to the fibre over `b` is nonzero.
+/-- A class $`\alpha \in H_k(E, E \setminus p^{-1}(U))` *lives over the fundamental class* of
+{lean}`M` at a point {lean}`b` of {lean}`U`, relative to {lean}`U`, for a map $`p : E \to M`, if its
+restriction $`H_k(E, E \setminus p^{-1}(U)) \to H_k(E, E \setminus p^{-1}(b))` to the fibre over
+{lean}`b` is nonzero.
 
-For a manifold `M` with boundary `∂M` and interior `U = M ∖ ∂M`, the source is `Hₖ(E, ∂E)` with
-`∂E = p⁻¹(∂M)`, and for a fibration over an `n`-manifold the target is identified with
-`Hₖ₋ₙ(p⁻¹(b))`, so this is Definition 2.3 of Barraud–Damian–Humilière–Oancea for a base with
-boundary and the local system of chains on the fibre. For `α` coming from `Hₖ(E)` it is
-`TauCeti.LivesOverFundamentalClass` (`TauCeti.livesOverFundamentalClassRel_singularHomologyπ_iff`).
+For a manifold {lean}`M` with boundary $`\partial M` and interior $`U = M \setminus \partial M`, the
+source is $`H_k(E, \partial E)` with $`\partial E = p^{-1}(\partial M)`, and for a fibration over an
+$`n`-manifold the target is identified with $`H_{k-n}(p^{-1}(b))`, so this is Definition 2.3 of
+Barraud–Damian–Humilière–Oancea for a base with boundary and the local system of chains on the
+fibre. For {lean}`α` coming from $`H_k(E)` it is {name}`TauCeti.LivesOverFundamentalClass`
+({forward}`TauCeti.livesOverFundamentalClassRel_singularHomologyπ_iff`).
 -/
 def LivesOverFundamentalClassRel (p : E → M) {U : Set M} {b : M} (hb : b ∈ U) {k : ℕ}
     (α : (localHomology R (p ⁻¹' U) k : ModuleCat.{w} Λ)) : Prop :=
@@ -127,15 +142,16 @@ theorem not_livesOverFundamentalClassRel_zero (p : E → M) {U : Set M} {b : M} 
     ¬LivesOverFundamentalClassRel R p hb (0 : (localHomology R (p ⁻¹' U) k : ModuleCat.{w} Λ)) :=
   fun h ↦ h (map_zero _)
 
-/-- A class lives over the fundamental class at `b` if one of its scalar multiples does. -/
+/-- A class lives over the fundamental class at {lean}`b` if one of its scalar multiples does. -/
 theorem LivesOverFundamentalClassRel.of_smul {p : E → M} {U : Set M} {b : M} {hb : b ∈ U} {k : ℕ}
     {α : (localHomology R (p ⁻¹' U) k : ModuleCat.{w} Λ)} (c : Λ)
     (h : LivesOverFundamentalClassRel R p hb (c • α)) : LivesOverFundamentalClassRel R p hb α :=
   fun h' ↦ h (by rw [map_smul, h', smul_zero])
 
-/-- **The closed case.** The image of a class `α ∈ Hₖ(E)` in `Hₖ(E, E ∖ p⁻¹(U))` lives over the
-fundamental class at `b ∈ U` relative to `U` exactly when `α` lives over the fundamental class at
-`b`: restricting the image of `α` to the fibre over `b` is localizing `α` at that fibre. -/
+/-- *The closed case.* The image of a class $`\alpha \in H_k(E)` in $`H_k(E, E \setminus p^{-1}(U))`
+lives over the fundamental class at $`b \in U` relative to {lean}`U` exactly when {lean}`α` lives
+over the fundamental class at {lean}`b`: restricting the image of {lean}`α` to the fibre over
+{lean}`b` is localizing {lean}`α` at that fibre. -/
 @[simp]
 theorem livesOverFundamentalClassRel_singularHomologyπ_iff (p : E → M) {U : Set M} {b : M}
     (hb : b ∈ U) {k : ℕ} (α : ((TopCat.toSSet.obj (TopCat.of E)).homology R k : ModuleCat.{w} Λ)) :
@@ -152,9 +168,10 @@ theorem livesOverFundamentalClassRel_singularHomologyπ_iff (p : E → M) {U : S
     (singularHomologyπ_localHomologyRestriction R
       (preimage_mono (f := p) (singleton_subset_iff.2 hb)) k)))
 
-/-- **Living over the fundamental class does not depend on the interior.** For `V ⊆ U` and
-`b ∈ V`, the restriction of `α ∈ Hₖ(E, E ∖ p⁻¹(U))` to `Hₖ(E, E ∖ p⁻¹(V))` lives over the
-fundamental class at `b` relative to `V` exactly when `α` does relative to `U`. -/
+/-- *Living over the fundamental class does not depend on the interior.* For $`V \subseteq U` and
+$`b \in V`, the restriction of $`\alpha \in H_k(E, E \setminus p^{-1}(U))` to
+$`H_k(E, E \setminus p^{-1}(V))` lives over the fundamental class at {lean}`b` relative to {lean}`V`
+exactly when {lean}`α` does relative to {lean}`U`. -/
 @[simp]
 theorem livesOverFundamentalClassRel_localHomologyRestriction_iff (p : E → M) {U V : Set M}
     (hVU : V ⊆ U) {b : M} (hb : b ∈ V) {k : ℕ}
@@ -164,9 +181,11 @@ theorem livesOverFundamentalClassRel_localHomologyRestriction_iff (p : E → M) 
   rw [livesOverFundamentalClassRel_iff, livesOverFundamentalClassRel_iff,
     localHomologyRestriction_comp_apply]
 
-/-- **Classes living over the fundamental class pull back along maps over the base.** If
-`σ : E → E'` satisfies `p' ∘ σ = p` and the image `σ_* α ∈ Hₖ(E', E' ∖ p'⁻¹(U))` lives over the
-fundamental class at `b` for `p'`, then `α` lives over the fundamental class at `b` for `p`. -/
+/-- *Classes living over the fundamental class pull back along maps over the base.* If
+$`\sigma : E \to E'` satisfies $`p' \circ \sigma = p` and the image
+$`\sigma_* \alpha \in H_k(E', E' \setminus p'^{-1}(U))` lives over the fundamental class at
+{lean}`b` for {lean}`p'`, then {lean}`α` lives over the fundamental class at {lean}`b` for
+{lean}`p`. -/
 theorem LivesOverFundamentalClassRel.of_localHomologyMap (σ : C(E, E')) {p : E → M}
     {p' : E' → M} (h : p' ∘ σ = p) {U : Set M} {b : M} {hb : b ∈ U} {k : ℕ}
     {α : (localHomology R (p ⁻¹' U) k : ModuleCat.{w} Λ)}
@@ -180,9 +199,9 @@ theorem LivesOverFundamentalClassRel.of_localHomologyMap (σ : C(E, E')) {p : E 
     ← localHomologyRestriction_comp_localHomologyMap R σ
       (preimage_mono (singleton_subset_iff.2 hb)) hb', ConcreteCategory.comp_apply, h', map_zero]
 
-/-- **Detection on the base.** For `p : E → X`, a class `α ∈ Hₖ(E, E ∖ p⁻¹(U))` lives over the
-fundamental class at `b ∈ U` as soon as its image in `Hₖ(X, X ∖ U)` restricts to a nonzero class of
-the local homology `Hₖ(X, X ∖ {b})`. -/
+/-- *Detection on the base.* For $`p : E \to X`, a class $`\alpha \in H_k(E, E \setminus p^{-1}(U))`
+lives over the fundamental class at $`b \in U` as soon as its image in $`H_k(X, X \setminus U)`
+restricts to a nonzero class of the local homology $`H_k(X, X \setminus \{b\})`. -/
 theorem LivesOverFundamentalClassRel.of_localHomologyRestriction_localHomologyMap_ne_zero
     {X : Type w} [TopologicalSpace X] (p : C(E, X)) {U : Set X} {b : X} (hb : b ∈ U) {k : ℕ}
     {α : (localHomology R (p ⁻¹' U) k : ModuleCat.{w} Λ)}
@@ -193,10 +212,11 @@ theorem LivesOverFundamentalClassRel.of_localHomologyRestriction_localHomologyMa
   -- identity of `X`, since `id ⁻¹' s` is `s` by definition (`Set.preimage_id`).
   LivesOverFundamentalClassRel.of_localHomologyMap R p (p' := id) rfl hα
 
-/-- **Classes living over the fundamental class push forward along maps over the base with a
-left inverse over the base.** If `σ : E → E'` and `τ : E' → E` satisfy `τ ∘ σ = id`,
-`p' ∘ σ = p` and `p ∘ τ = p'`, for instance a homeomorphism over `M` and its inverse, then
-`σ_* α` lives over the fundamental class at `b` for `p'` exactly when `α` does for `p`. -/
+/-- *Classes living over the fundamental class push forward along maps over the base with a left
+inverse over the base.* If $`\sigma : E \to E'` and $`\tau : E' \to E` satisfy
+$`\tau \circ \sigma = id`, $`p' \circ \sigma = p` and $`p \circ \tau = p'`, for instance a
+homeomorphism over {lean}`M` and its inverse, then $`\sigma_* \alpha` lives over the fundamental
+class at {lean}`b` for {lean}`p'` exactly when {lean}`α` does for {lean}`p`. -/
 theorem livesOverFundamentalClassRel_localHomologyMap_iff_of_comp_eq_id (σ : C(E, E'))
     (τ : C(E', E)) (hτ : τ.comp σ = ContinuousMap.id E) {p : E → M} {p' : E' → M}
     (h : p' ∘ σ = p) (h' : p ∘ τ = p') {U : Set M} {b : M} {hb : b ∈ U} {k : ℕ}
@@ -212,10 +232,11 @@ theorem livesOverFundamentalClassRel_localHomologyMap_iff_of_comp_eq_id (σ : C(
       ModuleCat.id_apply]
   exact LivesOverFundamentalClassRel.of_localHomologyMap R τ h' (by rwa [key])
 
-/-- **A fibre homotopy equivalence preserves and reflects living over the fundamental class.**
-For a fibre homotopy equivalence `Φ` from `p : E → M` to `q : E' → M`, the image under `Φ` of a
-class `α ∈ Hₖ(E, E ∖ p⁻¹(U))` lives over the fundamental class at `b` for `q` exactly when `α`
-does for `p`. The homotopies are through maps over `M`, hence through maps of pairs. -/
+/-- *A fibre homotopy equivalence preserves and reflects living over the fundamental class.* For a
+fibre homotopy equivalence {lean}`Φ` from $`p : E \to M` to $`q : E' \to M`, the image under
+{lean}`Φ` of a class $`\alpha \in H_k(E, E \setminus p^{-1}(U))` lives over the fundamental class at
+{lean}`b` for {lean}`q` exactly when {lean}`α` does for {lean}`p`. The homotopies are through maps
+over {lean}`M`, hence through maps of pairs. -/
 theorem FiberHomotopyEquiv.livesOverFundamentalClassRel_localHomologyMap_iff [TopologicalSpace M]
     {p : C(E, M)} {q : C(E', M)} (Φ : FiberHomotopyEquiv p q) {U : Set M} {b : M} {hb : b ∈ U}
     {k : ℕ} {α : (localHomology R (p ⁻¹' U) k : ModuleCat.{w} Λ)} :
@@ -251,12 +272,13 @@ variable {X M : Type w} [TopologicalSpace X] [TopologicalSpace M] {ι : M → X}
   {E : Type w} [TopologicalSpace E] (K : Type w) [Ring K] [Nontrivial K]
 
 include hn hι in
-/-- **A generator of the local homology lives over the fundamental class.** Let `ι : M → X` be an
-open embedding of an `n`-manifold, the interior of `X`. With coefficients in a nontrivial ring `K`,
-a class `γ ∈ Hₙ(X, X ∖ ι(M); K)` whose restriction to `ι x` generates the local homology lives
-over the fundamental class at `ι x`, for the identity of `X`. No orientation is involved: with
-coefficients in `ZMod 2`, this applies at every interior point to the mod `2` fundamental class of
-`X` relative to its boundary (`TauCeti.existsUnique_span_localHomologyRestriction_range_eq_top`). -/
+/-- *A generator of the local homology lives over the fundamental class.* Let $`\iota : M \to X` be
+an open embedding of an {lean}`n`-manifold, the interior of {lean}`X`. With coefficients in a
+nontrivial ring {lean}`K`, a class $`\gamma \in H_n(X, X \setminus \iota(M); K)` whose restriction
+to {lean}`ι x` generates the local homology lives over the fundamental class at {lean}`ι x`, for the
+identity of {lean}`X`. No orientation is involved: with coefficients in {lean}`ZMod 2`, this applies
+at every interior point to the mod $`2` fundamental class of {lean}`X` relative to its boundary
+({name}`TauCeti.existsUnique_span_localHomologyRestriction_range_eq_top`). -/
 theorem livesOverFundamentalClassRel_id_of_span_localHomologyRestriction_eq_top (x : M)
     {γ : (localHomology (ModuleCat.of K K) (range ι) n : ModuleCat.{w} K)}
     (hγ : (K ∙ localHomologyRestriction (ModuleCat.of K K)
@@ -275,12 +297,14 @@ theorem livesOverFundamentalClassRel_id_of_span_localHomologyRestriction_eq_top 
   exact one_ne_zero (e.symm.map_eq_zero_iff.1 h₁)
 
 include hn hι in
-/-- **Classes over a generator of the local homology live over the fundamental class.** Let
-`ι : M → X` be an open embedding of an `n`-manifold, the interior of `X`, and let `p : E → X`.
-With coefficients in a nontrivial ring `K`, a class `α ∈ Hₙ(E, E ∖ p⁻¹(ι(M)); K)` whose image in
-`Hₙ(X, X ∖ ι(M); K)` restricts at `ι x` to a generator of the local homology lives over the
-fundamental class at `ι x`. With coefficients in `ZMod 2`, this applies to every class whose image
-is the mod `2` fundamental class of `X` relative to its boundary. -/
+/-- *Classes over a generator of the local homology live over the fundamental class.* Let
+$`\iota : M \to X` be an open embedding of an {lean}`n`-manifold, the interior of {lean}`X`, and let
+$`p : E \to X`. With coefficients in a nontrivial ring {lean}`K`, a class
+$`\alpha \in H_n(E, E \setminus p^{-1}(\iota(M)); K)` whose image in
+$`H_n(X, X \setminus \iota(M); K)` restricts at {lean}`ι x` to a generator of the local homology
+lives over the fundamental class at {lean}`ι x`. With coefficients in {lean}`ZMod 2`, this applies
+to every class whose image is the mod $`2` fundamental class of {lean}`X` relative to its boundary.
+-/
 theorem livesOverFundamentalClassRel_of_span_localHomologyRestriction_eq_top (p : C(E, X))
     (x : M) {α : (localHomology (ModuleCat.of K K) (p ⁻¹' range ι) n : ModuleCat.{w} K)}
     (hα : (K ∙ localHomologyRestriction (ModuleCat.of K K)
@@ -301,10 +325,11 @@ variable {X M : Type} {N : Type*} [TopologicalSpace X] [TopologicalSpace N] {ι 
   (o : HomologicalOrientation M V n) (hn : Module.finrank ℝ V = n) (hι : IsOpenEmbedding ι)
   (hιf : range ι = (range f)ᶜ) (hf : IsCollared f) {E : Type} [TopologicalSpace E]
 
-/-- **Classes over a nonzero multiple of the relative fundamental class.** Let `X` be a compact
-manifold with collared boundary whose interior `ι : M → X` is oriented, and let `p : E → X`. If
-the image of `α ∈ Hₙ(E, E ∖ p⁻¹(ι(M)); ℤ)` in `Hₙ(X, ∂X; ℤ)` is `d • [X, ∂X]` with `d ≠ 0`, then
-`α` lives over the fundamental class at every interior point. -/
+/-- *Classes over a nonzero multiple of the relative fundamental class.* Let {lean}`X` be a compact
+manifold with collared boundary whose interior $`\iota : M \to X` is oriented, and let
+$`p : E \to X`. If the image of $`\alpha \in H_n(E, E \setminus p^{-1}(\iota(M)); \mathbb{Z})` in
+$`H_n(X, \partial X; \mathbb{Z})` is $`d \cdot [X, \partial X]` with $`d \ne 0`, then {lean}`α`
+lives over the fundamental class at every interior point. -/
 theorem livesOverFundamentalClassRel_of_localHomologyMap_eq_zsmul (p : C(E, X))
     {α : localHomology (A := ModuleCat.{0} ℤ) (ModuleCat.of ℤ (ULift.{0} ℤ)) (p ⁻¹' range ι) n}
     {d : ℤ} (hα : localHomologyMap (ModuleCat.of ℤ (ULift.{0} ℤ)) p subset_rfl n α =
@@ -316,16 +341,17 @@ theorem livesOverFundamentalClassRel_of_localHomologyMap_eq_zsmul (p : C(E, X))
       exact
         (o.localHomologyRestriction_zsmul_fundamentalClassRel_eq_zero_iff hn hι hιf hf d x).not.2 hd
 
-/-- **Multiples of the relative fundamental class.** For the identity of a compact manifold `X`
-with collared boundary and oriented interior `ι : M → X`, the multiple `d • [X, ∂X]` lives over
-the fundamental class at an interior point exactly when `d ≠ 0`. -/
+/-- *Multiples of the relative fundamental class.* For the identity of a compact manifold {lean}`X`
+with collared boundary and oriented interior $`\iota : M \to X`, the multiple
+$`d \cdot [X, \partial X]` lives over the fundamental class at an interior point exactly when
+$`d \ne 0`. -/
 @[simp]
 theorem livesOverFundamentalClassRel_id_zsmul_fundamentalClassRel_iff (d : ℤ) (x : M) :
     LivesOverFundamentalClassRel (ModuleCat.of ℤ (ULift.{0} ℤ)) (id : X → X) (mem_range_self x)
       (d • o.fundamentalClassRel hn hι hιf hf) ↔ d ≠ 0 :=
   (o.localHomologyRestriction_zsmul_fundamentalClassRel_eq_zero_iff hn hι hιf hf d x).not
 
-/-- The relative fundamental class `[X, ∂X]` lives over itself at every interior point. -/
+/-- The relative fundamental class $`[X, \partial X]` lives over itself at every interior point. -/
 @[simp]
 theorem livesOverFundamentalClassRel_id_fundamentalClassRel (x : M) :
     LivesOverFundamentalClassRel (ModuleCat.of ℤ (ULift.{0} ℤ)) (id : X → X) (mem_range_self x)
@@ -340,10 +366,11 @@ section Cross
 variable {k : Type w} [CommRing k] (R S : ModuleCat.{w} k) {E Y M : Type w} [TopologicalSpace E]
   [TopologicalSpace Y]
 
-/-- **Restricting a relative cross product to the fibre.** For `p : E → M` and a space `Y`, the
-fibre of `p ∘ fst : E × Y → M` over `b` is `p⁻¹(b) × Y`. Restricting the relative cross product of
-`α ∈ Hᵢ(E, E ∖ p⁻¹(U); R)` and `β ∈ Hⱼ(Y; S)` to this fibre gives the relative cross product of the
-restriction of `α` to `p⁻¹(b)` with `β`. -/
+/-- *Restricting a relative cross product to the fibre.* For $`p : E \to M` and a space {lean}`Y`,
+the fibre of $`p \circ \operatorname{fst} : E \times Y \to M` over {lean}`b` is
+$`p^{-1}(b) \times Y`. Restricting the relative cross product of
+$`\alpha \in H_i(E, E \setminus p^{-1}(U); R)` and $`\beta \in H_j(Y; S)` to this fibre gives the
+relative cross product of the restriction of {lean}`α` to $`p^{-1}(b)` with {lean}`β`. -/
 theorem localHomologyRestriction_singularHomologyCrossRel_tmul (p : E → M) {U : Set M} {b : M}
     (hb : b ∈ U) {i j n : ℕ} (h : i + j = n)
     (α : (localHomology R (p ⁻¹' U) i : ModuleCat.{w} k))
@@ -371,8 +398,9 @@ theorem localHomologyRestriction_singularHomologyCrossRel_tmul (p : E → M) {U 
     (TopCat.singularHomologyCrossRel (TopCat.of E) (TopCat.of Y) (p ⁻¹' {b})ᶜ R S i j n h).hom
       (a ⊗ₜ β)) hB))
 
-/-- If the relative cross product `α × β` lives over the fundamental class at `b` for
-`p ∘ fst : E × Y → M`, then `α` lives over the fundamental class at `b` for `p`. -/
+/-- If the relative cross product $`\alpha \times \beta` lives over the fundamental class at
+{lean}`b` for $`p \circ \operatorname{fst} : E \times Y \to M`, then {lean}`α` lives over the
+fundamental class at {lean}`b` for {lean}`p`. -/
 theorem LivesOverFundamentalClassRel.of_singularHomologyCrossRel {p : E → M} {U : Set M} {b : M}
     {hb : b ∈ U} {i j n : ℕ} (h : i + j = n)
     {α : (localHomology R (p ⁻¹' U) i : ModuleCat.{w} k)}
@@ -390,8 +418,8 @@ theorem LivesOverFundamentalClassRel.of_singularHomologyCrossRel {p : E → M} {
   -- apply `TensorProduct.zero_tmul` here.
   exact (congrArg _ (TensorProduct.zero_tmul _ _)).trans (map_zero _)
 
-/-- If the relative cross product `α × β` lives over the fundamental class at `b` for
-`p ∘ fst : E × Y → M`, then `β ≠ 0`. -/
+/-- If the relative cross product $`\alpha \times \beta` lives over the fundamental class at
+{lean}`b` for $`p \circ \operatorname{fst} : E \times Y \to M`, then $`\beta \ne 0`. -/
 theorem LivesOverFundamentalClassRel.right_ne_zero_of_singularHomologyCrossRel {p : E → M}
     {U : Set M} {b : M} {hb : b ∈ U} {i j n : ℕ} (h : i + j = n)
     {α : (localHomology R (p ⁻¹' U) i : ModuleCat.{w} k)}
@@ -405,16 +433,17 @@ theorem LivesOverFundamentalClassRel.right_ne_zero_of_singularHomologyCrossRel {
   exact hαβ ((localHomologyRestriction_singularHomologyCrossRel_tmul R S p hb h α 0).trans <|
     (congrArg _ (TensorProduct.tmul_zero _ _)).trans (map_zero _))
 
-/-- **Relative cross products living over the fundamental class.** The relative cross product
-`α × β ∈ Hₙ(E × Y, (E ∖ p⁻¹(U)) × Y; R ⊗ S)` lives over the fundamental class at `b` for
-`p ∘ fst : E × Y → M` if and only if `α` lives over the fundamental class at `b` for `p` and
-`β ≠ 0`, provided the relative cross product along the fibre is injective and the two homology
-modules are projective over a ring without zero divisors. This holds for all coefficient modules
-over a field, by the relative Künneth theorem (`TopCat.mono_singularHomologyCrossRel`).
+/-- *Relative cross products living over the fundamental class.* The relative cross product
+$`\alpha \times \beta \in H_n(E \times Y, (E \setminus p^{-1}(U)) \times Y; R \otimes S)` lives over
+the fundamental class at {lean}`b` for $`p \circ \operatorname{fst} : E \times Y \to M` if and only
+if {lean}`α` lives over the fundamental class at {lean}`b` for {lean}`p` and $`\beta \ne 0`,
+provided the relative cross product along the fibre is injective and the two homology modules are
+projective over a ring without zero divisors. This holds for all coefficient modules over a field,
+by the relative Künneth theorem ({name}`TopCat.mono_singularHomologyCrossRel`).
 
-This is not a `simp` lemma: the target of the relative cross product contains the preimage of a
-complement, which `simp` rewrites with `Set.preimage_compl`, so no statement of it is in `simp`
-normal form. -/
+This is not a {tactic}`simp` lemma: the target of the relative cross product contains the preimage
+of a complement, which {tactic}`simp` rewrites with {name}`Set.preimage_compl`, so no statement of
+it is in {tactic}`simp` normal form. -/
 theorem livesOverFundamentalClassRel_singularHomologyCrossRel_iff [NoZeroDivisors k] {p : E → M}
     {U : Set M} {b : M} {hb : b ∈ U} {i j n : ℕ} (h : i + j = n)
     [Module.Projective k (localHomology R (p ⁻¹' {b}) i : ModuleCat.{w} k)]
@@ -437,9 +466,10 @@ theorem livesOverFundamentalClassRel_singularHomologyCrossRel_iff [NoZeroDivisor
   exact fun h₀ ↦ (map_ne_zero_iff _ hinj).2 (tmul_ne_zero hα hβ)
     ((localHomologyRestriction_singularHomologyCrossRel_tmul R S p hb h α β).symm.trans h₀)
 
-/-- Over a field, the relative cross product `α × β ∈ Hₙ(E × Y, (E ∖ p⁻¹(U)) × Y; R ⊗ S)` lives
-over the fundamental class at `b` for `p ∘ fst : E × Y → M` if and only if `α` lives over the
-fundamental class at `b` for `p` and `β ≠ 0`. -/
+/-- Over a field, the relative cross product
+$`\alpha \times \beta \in H_n(E \times Y, (E \setminus p^{-1}(U)) \times Y; R \otimes S)` lives over
+the fundamental class at {lean}`b` for $`p \circ \operatorname{fst} : E \times Y \to M` if and only
+if {lean}`α` lives over the fundamental class at {lean}`b` for {lean}`p` and $`\beta \ne 0`. -/
 theorem livesOverFundamentalClassRel_singularHomologyCrossRel_iff_of_field {K : Type w} [Field K]
     (R S : ModuleCat.{w} K) {p : E → M} {U : Set M} {b : M} {hb : b ∈ U} {i j n : ℕ}
     (h : i + j = n) {α : (localHomology R (p ⁻¹' U) i : ModuleCat.{w} K)}
@@ -465,10 +495,13 @@ variable {X M : Type} {N : Type*} [TopologicalSpace X] [TopologicalSpace N] {ι 
   (o : HomologicalOrientation M V n) (hn : Module.finrank ℝ V = n) (hι : IsOpenEmbedding ι)
   (hιf : range ι = (range f)ᶜ) (hf : IsCollared f) {Y : Type} [TopologicalSpace Y]
 
-/-- **The trivial fibration over a base with boundary.** Let `X` be a compact manifold with
-collared boundary whose interior `ι : M → X` is oriented, and let `β ∈ Hₖ(Y; ℤ)`. The relative
-cross product `[X, ∂X] × β ∈ Hₙ₊ₖ(X × Y, ∂X × Y; ℤ)` lives over the fundamental class of `X` at an
-interior point, for the projection `X × Y → X`, exactly when `β ≠ 0`. -/
+/-- *The trivial fibration over a base with boundary.* Let {lean}`X` be a compact manifold with
+collared boundary whose interior $`\iota : M \to X` is oriented, and let
+$`\beta \in H_k(Y; \mathbb{Z})`. The relative cross product
+$`[X, \partial X] \times \beta \in H_{n+k}(X \times Y, \partial X \times Y; \mathbb{Z})` lives over
+the fundamental class of {lean}`X` at an interior point, for the projection $`X \times Y \to X`,
+exactly when $`\beta \ne 0`.
+-/
 theorem livesOverFundamentalClassRel_singularHomologyCrossRel_fundamentalClassRel_iff (x : M)
     {k m : ℕ} (h : n + k = m)
     {β : ((TopCat.toSSet.obj (TopCat.of Y)).homology (ModuleCat.of ℤ (ULift.{0} ℤ)) k :

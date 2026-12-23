@@ -8,11 +8,13 @@ module
 public import TauCeti.AlgebraicTopology.Singular.MappingTorus.Basic
 import TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance
 
+set_option doc.verso true
+
 /-!
 # Naturality of the Wang mapping-cone map
 
-The mapping cone of `id - φ₊` maps to the singular chains of the mapping torus of `φ`.
-This file compares those maps for a continuous map intertwining two monodromies. The
+The mapping cone of $`id - \varphi_+` maps to the singular chains of the mapping torus of
+$`\varphi`. This file compares those maps for a continuous map intertwining two monodromies. The
 comparison is needed to identify the mapping-cone model of the Wang sequence naturally.
 
 The cylinder homotopy defining the cone map is itself natural: a map of mapping tori sends
@@ -21,7 +23,7 @@ then gives the required commutative square of chain maps.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.2.
+* A. Hatcher, _Algebraic Topology_, Section 2.2.
 -/
 
 public section

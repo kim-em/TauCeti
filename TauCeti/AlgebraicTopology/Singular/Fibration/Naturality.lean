@@ -10,73 +10,78 @@ public import TauCeti.AlgebraicTopology.Singular.Fibration.CellularChains
 public import TauCeti.AlgebraicTopology.Singular.Fibration.FirstPage
 public import TauCeti.AlgebraicTopology.Singular.Homotopy.FiberHomotopyEquiv
 public import TauCeti.Topology.CWComplex.Classical.Subcomplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the Serre spectral sequence in maps of fibrations
 
-Let `p : E ⟶ B` and `p' : E' ⟶ B'` be maps to spaces carrying relative CW complexes `C ⊆ B` and
-`C' ⊆ B'`, and let `f : E ⟶ E'` lie over a map `g : B ⟶ B'`, that is `f ≫ p' = p ≫ g`. If `g` is
-cellular, carrying each skeleton of `C` into the skeleton of `C'` of the same dimension, then `f`
-carries the preimages of the skeleta of `C` into those of `C'`
-(`TauCeti.mapsTo_preimageSkeleton_of_mapsTo_skeletonLT`), and so induces a morphism of Serre
-spectral sequences (`TauCeti.TopCat.serreSpectralSequenceMap`). It is by definition the morphism
-of spectral sequences of filtered spaces `TauCeti.filteredSpaceSpectralSequenceMap`, so it is
-functorial
-(`TauCeti.filteredSpaceSpectralSequenceMap_id`, `TauCeti.filteredSpaceSpectralSequenceMap_comp`)
-and compatible with morphisms of coefficients
-(`TauCeti.filteredSpaceSpectralSequenceMap_comp_filteredSpaceSpectralSequenceCoefficientMap`).
+Let $`p : E \longrightarrow B` and $`p' : E' \longrightarrow B'` be maps to spaces carrying relative
+CW complexes $`C \subseteq B` and $`C' \subseteq B'`, and let $`f : E \longrightarrow E'` lie over a
+map $`g : B \longrightarrow B'`, that is $`f \gg p' = p \gg g`. If $`g` is cellular, carrying each
+skeleton of $`C` into the skeleton of $`C'` of the same dimension, then $`f` carries the preimages
+of the skeleta of $`C` into those of $`C'`
+({name}`TauCeti.mapsTo_preimageSkeleton_of_mapsTo_skeletonLT`), and so induces a morphism of Serre
+spectral sequences ({forward}`TauCeti.TopCat.serreSpectralSequenceMap`). It is by definition the
+morphism of spectral sequences of filtered spaces {name}`TauCeti.filteredSpaceSpectralSequenceMap`,
+so it is functorial ({name}`TauCeti.filteredSpaceSpectralSequenceMap_id`,
+{name}`TauCeti.filteredSpaceSpectralSequenceMap_comp`) and compatible with morphisms of coefficients
+({name}`TauCeti.filteredSpaceSpectralSequenceMap_comp_filteredSpaceSpectralSequenceCoefficientMap`).
 
-A map `f` over the identity of `B`, that is `f ≫ p' = p`, induces the morphism
-`TauCeti.TopCat.serreSpectralSequenceMapOver`. Between Serre fibrations, its first page is described
-cell by cell. Through the identifications `E¹_{k,q} ≅ ⨁ⱼ Hq(p⁻¹(χⱼ(0)); R)` of
-`TauCeti.TopCat.serreSpectralSequenceFirstPageXIsoSigma`, the morphism acts on the summand of the
-`k`-cell `j` by the map induced on `Hq` by the restriction `p⁻¹(χⱼ(0)) ⟶ p'⁻¹(χⱼ(0))` of `f` to the
-fibres over the centre of the cell
-(`TauCeti.TopCat.serreSpectralSequenceFirstPageXIsoSigma_hom_naturality`). Through the
-identifications `E¹_{n,q} ≅ Hn(Xⁿ, Xⁿ⁻¹; Hq(F))` with cellular chains with local coefficients, it
-is the change of coefficients along the morphism of local systems of fibre homology induced by `f`
-(`TauCeti.TopCat.serreSpectralSequenceFirstPageXIsoTwistedCellularChainGroup_hom_naturality`).
+A map $`f` over the identity of $`B`, that is $`f \gg p' = p`, induces the morphism
+{forward}`TauCeti.TopCat.serreSpectralSequenceMapOver`. Between Serre fibrations, its first page is
+described cell by cell. Through the identifications
+$`E^1_{k,q} \cong \bigoplus_j H_q(p^{-1}(\chi_j(0)); R)` of
+{name}`TauCeti.TopCat.serreSpectralSequenceFirstPageXIsoSigma`, the morphism acts on the summand of
+the $`k`-cell $`j` by the map induced on $`H_q` by the restriction
+$`p^{-1}(\chi_j(0)) \longrightarrow p'^{-1}(\chi_j(0))` of $`f` to the fibres over the centre of the
+cell ({forward}`TauCeti.TopCat.serreSpectralSequenceFirstPageXIsoSigma_hom_naturality`). Through the
+identifications $`E^1_{n,q} \cong H_n(X^n, X^{n-1}; H_q(F))` with cellular chains with local
+coefficients, it is the change of coefficients along the morphism of local systems of fibre homology
+induced by $`f`
+({forward}`TauCeti.TopCat.serreSpectralSequenceFirstPageXIsoTwistedCellularChainGroup_hom_naturality`).
 
-* **Comparison theorem.** If `f` induces isomorphisms on the homology of the fibres over the
-  relative cell centres of `C`, then the morphism of Serre spectral sequences is an isomorphism
-  (`TauCeti.TopCat.isIso_serreSpectralSequenceMapOver`), so in particular on every object of every
-  page from the first on.
-* **Fibre homotopy equivalences.** A fibre homotopy equivalence over `B`, between any maps to `B`,
+* *Comparison theorem.* If $`f` induces isomorphisms on the homology of the fibres over the relative
+  cell centres of $`C`, then the morphism of Serre spectral sequences is an isomorphism
+  ({forward}`TauCeti.TopCat.isIso_serreSpectralSequenceMapOver`), so in particular on every object
+  of every page from the first on.
+* *Fibre homotopy equivalences.* A fibre homotopy equivalence over $`B`, between any maps to $`B`,
   induces an isomorphism of their Serre spectral sequences
-  (`TauCeti.FiberHomotopyEquiv.isIso_serreSpectralSequenceMapOver`), since it is a homology
+  ({forward}`TauCeti.FiberHomotopyEquiv.isIso_serreSpectralSequenceMapOver`), since it is a homology
   isomorphism on each step of the filtrations. This is how the fibration theorem of DG Morse
   homology passes from a Hurewicz fibration to its Moore-path replacement.
 
 ## Main definitions
 
-* `TauCeti.TopCat.serreSpectralSequenceMap`: the morphism of Serre spectral sequences induced by a
-  map of fibrations over a cellular map of the bases.
-* `TauCeti.TopCat.serreSpectralSequenceMapOver`: its special case for a map of fibrations over
-  the identity of `B`.
-* `TauCeti.TopCat.serreSpectralSequenceSubcomplexMap`: its special case for the inclusion of a
-  subcomplex, from the Serre spectral sequence over a subcomplex to the one over the complex.
+* {forward}`TauCeti.TopCat.serreSpectralSequenceMap`: the morphism of Serre spectral sequences
+  induced by a map of fibrations over a cellular map of the bases.
+* {forward}`TauCeti.TopCat.serreSpectralSequenceMapOver`: its special case for a map of fibrations
+  over the identity of $`B`.
+* {forward}`TauCeti.TopCat.serreSpectralSequenceSubcomplexMap`: its special case for the inclusion
+  of a subcomplex, from the Serre spectral sequence over a subcomplex to the one over the complex.
 
 ## Main results
 
-* `TauCeti.TopCat.serreSpectralSequenceFirstPageXIsoSigma_hom_naturality`: on the first page, the
-  morphism induced by a map over `B` is the sum of the maps of the fibres over the centres of the
-  cells.
-* `TauCeti.TopCat.serreSpectralSequenceFirstPageXIsoTwistedCellularChainGroup_hom_naturality`: on
-  the first page read as cellular chains with coefficients in the fibre homology, it is the change
-  of coefficients along the morphism of local systems induced by the map.
-* `TauCeti.TopCat.serreSpectralSequenceSubcomplexMap_comp_serreSpectralSequenceMapOver`: restriction
-  to a subcomplex of the base commutes with the morphisms induced by maps over `B`.
-* `TauCeti.TopCat.isIso_serreSpectralSequenceMapOver`: a map of Serre fibrations over `B` that is
-  a homology isomorphism on the fibres over relative cell centres induces an isomorphism of
+* {forward}`TauCeti.TopCat.serreSpectralSequenceFirstPageXIsoSigma_hom_naturality`: on the first
+  page, the morphism induced by a map over $`B` is the sum of the maps of the fibres over the
+  centres of the cells.
+* {forward}`TauCeti.TopCat.serreSpectralSequenceFirstPageXIsoTwistedCellularChainGroup_hom_naturality`:
+  on the first page read as cellular chains with coefficients in the fibre homology, it is the
+  change of coefficients along the morphism of local systems induced by the map.
+* {forward}`TauCeti.TopCat.serreSpectralSequenceSubcomplexMap_comp_serreSpectralSequenceMapOver`:
+  restriction to a subcomplex of the base commutes with the morphisms induced by maps over $`B`.
+* {forward}`TauCeti.TopCat.isIso_serreSpectralSequenceMapOver`: a map of Serre fibrations over $`B`
+  that is a homology isomorphism on the fibres over relative cell centres induces an isomorphism of
   Serre spectral sequences.
-* `TauCeti.FiberHomotopyEquiv.isIso_serreSpectralSequenceMapOver`: so does a fibre homotopy
-  equivalence over `B`, with no fibration hypothesis.
+* {forward}`TauCeti.FiberHomotopyEquiv.isIso_serreSpectralSequenceMapOver`: so does a fibre homotopy
+  equivalence over $`B`, with no fibration hypothesis.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   425–505, Chapter II.
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   Section 5.1 and Theorem 3.5 (the comparison theorem).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 7 (the fibration theorem).
@@ -101,12 +106,13 @@ variable {E B E' B' : _root_.TopCat.{u}} [T2Space B] [T2Space B'] {C D : Set B}
   {f : E ⟶ E'} {g : B ⟶ B'}
 
 variable (C C') in
-/-- **The morphism of Serre spectral sequences induced by a map of fibrations.** A map `f : E ⟶ E'`
-over a map `g : B ⟶ B'` that carries each skeleton of `C` into the skeleton of `C'` of the same
-dimension induces a morphism from the Serre spectral sequence of `p` over `C` to that of `p'` over
-`C'`: the morphism of spectral sequences of the filtrations of `E` and `E'` by the preimages of the
-skeleta (`TauCeti.filteredSpaceSpectralSequenceMap`). No fibration hypothesis is needed to define
-it. -/
+/-- *The morphism of Serre spectral sequences induced by a map of fibrations.* A map
+$`f : E \longrightarrow E'` over a map $`g : B \longrightarrow B'` that carries each skeleton of
+{lean}`C` into the skeleton of {lean}`C'` of the same dimension induces a morphism from the Serre
+spectral sequence of {lean}`p` over {lean}`C` to that of {lean}`p'` over {lean}`C'`: the morphism of
+spectral sequences of the filtrations of {lean}`E` and {lean}`E'` by the preimages of the skeleta
+({name}`TauCeti.filteredSpaceSpectralSequenceMap`). No fibration hypothesis is needed to define it.
+-/
 abbrev serreSpectralSequenceMap (R : Type u) [Ring R] (hfg : f ≫ p' = p ≫ g)
     (hg : ∀ n : ℕ, MapsTo g (skeletonLT C n) (skeletonLT C' n)) :
     serreSpectralSequence C p R ⟶ serreSpectralSequence C' p' R :=
@@ -121,10 +127,10 @@ section Subcomplex
 
 variable {E B : _root_.TopCat.{u}} [T2Space B] {C D : Set B} [RelCWComplex C D]
 
-/-- **The Serre spectral sequence over a subcomplex maps to the one over the complex.** For a
-subcomplex `S` of a relative CW complex `C ⊆ B`, the preimages under `p` of the skeleta of `S` lie
-in those of `C`, which induces a morphism from the Serre spectral sequence of `p` over `S` to the
-Serre spectral sequence of `p` over `C`. -/
+/-- *The Serre spectral sequence over a subcomplex maps to the one over the complex.* For a
+subcomplex {lean}`S` of a relative CW complex $`C \subseteq B`, the preimages under {lean}`p` of the
+skeleta of {lean}`S` lie in those of {lean}`C`, which induces a morphism from the Serre spectral
+sequence of {lean}`p` over {lean}`S` to the Serre spectral sequence of {lean}`p` over {lean}`C`. -/
 abbrev serreSpectralSequenceSubcomplexMap (R : Type u) [Ring R] (p : E ⟶ B) (S : Subcomplex C) :
     serreSpectralSequence (S : Set B) p R ⟶ serreSpectralSequence C p R :=
   serreSpectralSequenceMap (S : Set B) C R (f := 𝟙 E) (g := 𝟙 B) (by simp) fun n _ hx ↦
@@ -138,16 +144,18 @@ variable {E B E' : _root_.TopCat.{u}} [T2Space B] {C D : Set B} [RelCWComplex C 
   {p' : E' ⟶ B} {f : E ⟶ E'}
 
 variable (C) in
-/-- **The morphism of Serre spectral sequences induced by a map over `B`.** A map `f : E ⟶ E'`
-with `f ≫ p' = p` induces a morphism from the Serre spectral sequence of `p` over `C` to that of
-`p'`: the morphism `TauCeti.TopCat.serreSpectralSequenceMap` over the identity of `B`. -/
+/-- *The morphism of Serre spectral sequences induced by a map over {lean}`B`.* A map
+$`f : E \longrightarrow E'` with $`f \gg p' = p` induces a morphism from the Serre spectral sequence
+of {lean}`p` over {lean}`C` to that of {lean}`p'`: the morphism
+{name}`TauCeti.TopCat.serreSpectralSequenceMap` over the identity of {lean}`B`. -/
 abbrev serreSpectralSequenceMapOver (R : Type u) [Ring R] (hf : f ≫ p' = p) :
     serreSpectralSequence C p R ⟶ serreSpectralSequence C p' R :=
   serreSpectralSequenceMap C C R (g := 𝟙 B) (hf.trans (Category.comp_id p).symm)
     fun _ ↦ by rw [TopCat.coe_id]; exact mapsTo_id _
 
-/-- On the stage `b = k - 1 ≤ b + 1` of the skeletal filtrations, the map of pairs induced by a map
-`f` over `B` is the map `(p⁻¹(Xᵏ), p⁻¹(Xᵏ⁻¹)) ⟶ (p'⁻¹(Xᵏ), p'⁻¹(Xᵏ⁻¹))` of preimages of
+/-- On the stage $`b = k - 1 \le b + 1` of the skeletal filtrations, the map of pairs induced by a
+map {lean}`f` over {lean}`B` is the map
+$`(p^{-1}(X^k), p^{-1}(X^{k-1})) \longrightarrow (p'^{-1}(X^k), p'^{-1}(X^{k-1}))` of preimages of
 consecutive skeleta, through the identifications of the two pairs. -/
 @[reassoc]
 private lemma singularHomologyMap_preimagePairMap_comp_eqToHom (hf : f ≫ p' = p)
@@ -175,9 +183,10 @@ private lemma singularHomologyMap_preimagePairMap_comp_eqToHom (hf : f ≫ p' = 
 
 variable (C) in
 /-- On the first page, through the first-page identification of the filtered spaces and the
-identification of the pair of consecutive stages `b = k - 1 ≤ b + 1` with
-`(p⁻¹(Xᵏ), p⁻¹(Xᵏ⁻¹))`, the morphism of Serre spectral sequences induced by a map `f` over `B` is
-the map induced on the homology in degree `m` by the map of pairs of preimages of skeleta. -/
+identification of the pair of consecutive stages $`b = k - 1 \le b + 1` with
+$`(p^{-1}(X^k), p^{-1}(X^{k-1}))`, the morphism of Serre spectral sequences induced by a map
+{lean}`f` over {lean}`B` is the map induced on the homology in degree {lean}`m` by the map of pairs
+of preimages of skeleta. -/
 @[reassoc]
 lemma serreSpectralSequenceMapOver_f_comp_firstPageXIso_hom_comp_eqToHom
     (R : Type u) [Ring R] (hf : f ≫ p' = p) (k m : ℕ) (pq : ℤ × ℤ) (hb : pq.2 = k - 1)
@@ -205,10 +214,11 @@ lemma serreSpectralSequenceMapOver_f_comp_firstPageXIso_hom_comp_eqToHom
     eqToHom_trans_assoc, eqToHom_refl, Category.id_comp, eqToHom_trans, eqToHom_refl,
     Category.comp_id]
 
-/-- **Restriction to a subcomplex commutes with maps over the base.** For a subcomplex `S` of `C`
-and a map `f` over `B`, the morphism from the Serre spectral sequence of `p` over `S` to that over
-`C`, followed by the morphism induced by `f` over `C`, is the morphism induced by `f` over `S`
-followed by the morphism from the Serre spectral sequence of `p'` over `S` to that over `C`. -/
+/-- *Restriction to a subcomplex commutes with maps over the base.* For a subcomplex {lean}`S` of
+{lean}`C` and a map {lean}`f` over {lean}`B`, the morphism from the Serre spectral sequence of
+{lean}`p` over {lean}`S` to that over {lean}`C`, followed by the morphism induced by {lean}`f` over
+{lean}`C`, is the morphism induced by {lean}`f` over {lean}`S` followed by the morphism from the
+Serre spectral sequence of {lean}`p'` over {lean}`S` to that over {lean}`C`. -/
 @[reassoc]
 lemma serreSpectralSequenceSubcomplexMap_comp_serreSpectralSequenceMapOver (R : Type u) [Ring R]
     (hf : f ≫ p' = p) (S : Subcomplex C) :
@@ -235,12 +245,13 @@ variable {E B E' : _root_.TopCat.{u}} [T2Space B] {C D : Set B} [RelCWComplex C 
   (R : Type u) [Ring R]
 
 include hp hp' in
-/-- **The first page of the morphism of Serre spectral sequences induced by a map over `B`.** For
-a map `f` over `B` between Serre fibrations `p` and `p'`, the identifications
-`E¹_{k,q} ≅ ⨁ⱼ Hq(p⁻¹(χⱼ(0)); R)` of `TauCeti.TopCat.serreSpectralSequenceFirstPageXIsoSigma`
-intertwine the morphism of Serre spectral sequences with the sum, over the `k`-cells `j`, of the
-maps induced on `Hq` by the restrictions `p⁻¹(χⱼ(0)) ⟶ p'⁻¹(χⱼ(0))` of `f` to the fibres over the
-centres of the cells. -/
+/-- *The first page of the morphism of Serre spectral sequences induced by a map over {lean}`B`.*
+For a map {lean}`f` over {lean}`B` between Serre fibrations {lean}`p` and {lean}`p'`, the
+identifications $`E^1_{k,q} \cong \bigoplus_j H_q(p^{-1}(\chi_j(0)); R)` of
+{name}`TauCeti.TopCat.serreSpectralSequenceFirstPageXIsoSigma` intertwine the morphism of Serre
+spectral sequences with the sum, over the {lean}`k`-cells $`j`, of the maps induced on $`H_q` by the
+restrictions $`p^{-1}(\chi_j(0)) \longrightarrow p'^{-1}(\chi_j(0))` of {lean}`f` to the fibres over
+the centres of the cells. -/
 @[reassoc]
 theorem serreSpectralSequenceFirstPageXIsoSigma_hom_naturality (hf : f ≫ p' = p) (k q : ℕ)
     (pq : ℤ × ℤ) (hb : pq.2 = k - 1) (ha : pq.1 + pq.2 = -(q + k : ℕ)) :
@@ -259,14 +270,14 @@ theorem serreSpectralSequenceFirstPageXIsoSigma_hom_naturality (hf : f ≫ p' = 
     Category.assoc, Category.assoc]
 
 include hp hp' in
-/-- **The first page of the morphism induced by a map over `B`, on cellular chains.** For a map `f`
-over `B` between Serre fibrations `p` and `p'`, the identifications
-`E¹_{n,q} ≅ Hn(Xⁿ, Xⁿ⁻¹; Hq(F))` of the first page with the cellular chains of `C` with coefficients
-in the fibre homology
-(`TauCeti.TopCat.serreSpectralSequenceFirstPageXIsoTwistedCellularChainGroup`) intertwine the
+/-- *The first page of the morphism induced by a map over {lean}`B`, on cellular chains.* For a map
+{lean}`f` over {lean}`B` between Serre fibrations {lean}`p` and {lean}`p'`, the identifications
+$`E^1_{n,q} \cong H_n(X^n, X^{n-1}; H_q(F))` of the first page with the cellular chains of {lean}`C`
+with coefficients in the fibre homology
+({name}`TauCeti.TopCat.serreSpectralSequenceFirstPageXIsoTwistedCellularChainGroup`) intertwine the
 morphism of Serre spectral sequences with the map of cellular chain groups induced by the morphism
-of local systems of fibre homology `TauCeti.TopCat.serreFiberLocalSystemOnMap`, which acts on the
-fibre over each point of `C` by the map induced by `f`. -/
+of local systems of fibre homology {name}`TauCeti.TopCat.serreFiberLocalSystemOnMap`, which acts on
+the fibre over each point of {lean}`C` by the map induced by {lean}`f`. -/
 @[reassoc]
 theorem serreSpectralSequenceFirstPageXIsoTwistedCellularChainGroup_hom_naturality
     (hf : f ≫ p' = p) (n q : ℕ) (pq : ℤ × ℤ) (hb : pq.2 = n - 1)
@@ -285,12 +296,13 @@ theorem serreSpectralSequenceFirstPageXIsoTwistedCellularChainGroup_hom_naturali
     serreChainsIso_hom_naturality C hp R hp' hf n q, Category.assoc, Category.assoc]
 
 include hp hp' in
-/-- **The comparison theorem for maps of Serre fibrations.** Let `f` be a map over `B` between
-Serre fibrations `p` and `p'`, and let `C ⊆ B` be a relative CW complex. If at the centre `b` of
-each relative cell the restriction `p⁻¹(b) ⟶ p'⁻¹(b)` of `f` induces isomorphisms on singular
-homology `Hq(-; R)` in every degree `q`, then the morphism of Serre spectral sequences induced
-by `f` is an isomorphism of spectral sequences, so in particular an isomorphism on every object of
-every page `r ≥ 2`, that is, from the first page on. -/
+/-- *The comparison theorem for maps of Serre fibrations.* Let {lean}`f` be a map over {lean}`B`
+between Serre fibrations {lean}`p` and {lean}`p'`, and let $`C \subseteq B` be a relative CW
+complex. If at the centre $`b` of each relative cell the restriction
+$`p^{-1}(b) \longrightarrow p'^{-1}(b)` of {lean}`f` induces isomorphisms on singular homology
+$`H_q(-; R)` in every degree $`q`, then the morphism of Serre spectral sequences induced by
+{lean}`f` is an isomorphism of spectral sequences, so in particular an isomorphism on every object
+of every page $`r \ge 2`, that is, from the first page on. -/
 theorem isIso_serreSpectralSequenceMapOver (hf : f ≫ p' = p)
     (hfib : ∀ k (j : cell C k) (q : ℕ), IsIso (((AlgebraicTopology.singularHomologyFunctor
       (ModuleCat.{u} R) q).obj (ModuleCat.of R R)).map (f.preimageMap hf {map k j 0}))) :
@@ -311,12 +323,12 @@ theorem isIso_serreSpectralSequenceMapOver (hf : f ≫ p' = p)
   rw [(IsIso.eq_inv_comp _).2 e.symm]
   infer_instance
 
-/-- **A fibre homotopy equivalence induces an isomorphism of Serre spectral sequences.** For a
-fibre homotopy equivalence `Φ` over `B` between `p` and `p'`, the morphism of Serre spectral
-sequences induced by its forward map is an isomorphism of spectral sequences, so in particular on
-every object of every page `r ≥ 2`. No fibration hypothesis is needed: on each step
-`(p⁻¹(Xᵏ), p⁻¹(Xᵏ⁻¹))` of the filtration, the restriction of `Φ` over `Xᵏ` is a fibre homotopy
-equivalence, hence a homology isomorphism relative to the preimages of `Xᵏ⁻¹`. -/
+/-- *A fibre homotopy equivalence induces an isomorphism of Serre spectral sequences.* For a fibre
+homotopy equivalence {lean}`Φ` over {lean}`B` between {lean}`p` and {lean}`p'`, the morphism of
+Serre spectral sequences induced by its forward map is an isomorphism of spectral sequences, so in
+particular on every object of every page $`r \ge 2`. No fibration hypothesis is needed: on each step
+$`(p^{-1}(X^k), p^{-1}(X^{k-1}))` of the filtration, the restriction of {lean}`Φ` over $`X^k` is a
+fibre homotopy equivalence, hence a homology isomorphism relative to the preimages of $`X^{k-1}`. -/
 theorem _root_.TauCeti.FiberHomotopyEquiv.isIso_serreSpectralSequenceMapOver
     (Φ : FiberHomotopyEquiv p.hom p'.hom) :
     IsIso (serreSpectralSequenceMapOver C R (f := _root_.TopCat.ofHom Φ.toFun)

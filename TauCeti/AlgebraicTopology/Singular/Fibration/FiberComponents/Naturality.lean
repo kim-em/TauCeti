@@ -7,65 +7,70 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Fibration.FiberComponents.SecondPage
 public import TauCeti.AlgebraicTopology.Singular.Fibration.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Naturality of the row `q = 0` of the second page of the Serre spectral sequence
+# Naturality of the row $`q = 0` of the second page of the Serre spectral sequence
 
-Let `p : E ⟶ B` and `p' : E' ⟶ B` be Serre fibrations, `f : E ⟶ E'` a map over `B`, that is with
-`f ≫ p' = p`, and `C ⊆ B` a relative CW complex with skeleta `Xⁿ` and base `D`. The map `f`
-induces a morphism of Serre spectral sequences (`TauCeti.TopCat.serreSpectralSequenceMapOver`) and
-a morphism of the local systems `H₀(F) : b ↦ H₀(p⁻¹(b); R)` and `H₀(F')` of the path components of
-the fibres, acting on the fibre over each point `b` by the map induced by the restriction
-`p⁻¹(b) ⟶ p'⁻¹(b)` of `f` (`TauCeti.TopCat.serreFiberLocalSystemOnMap`). This file shows that the
-identification of the row `q = 0` of the second page with the homology of `C` relative to `D`
-with coefficients in `H₀(F)`,
+Let $`p : E \longrightarrow B` and $`p' : E' \longrightarrow B` be Serre fibrations,
+$`f : E \longrightarrow E'` a map over $`B`, that is with $`f \gg p' = p`, and $`C \subseteq B` a
+relative CW complex with skeleta $`X^n` and base $`D`. The map $`f` induces a morphism of Serre
+spectral sequences ({name}`TauCeti.TopCat.serreSpectralSequenceMapOver`) and a morphism of the local
+systems $`H_0(F) : b \mapsto H_0(p^{-1}(b); R)` and $`H_0(F')` of the path components of the fibres,
+acting on the fibre over each point $`b` by the map induced by the restriction
+$`p^{-1}(b) \longrightarrow p'^{-1}(b)` of $`f` ({name}`TauCeti.TopCat.serreFiberLocalSystemOnMap`).
+This file shows that the identification of the row $`q = 0` of the second page with the homology of
+$`C` relative to $`D` with coefficients in $`H_0(F)`,
 
-`E²_{n,0} ≅ Hₙ(C, D; H₀(F))`
+$`E^2_{n,0} \cong H_n(C, D; H_0(F))`
 
-(`TauCeti.TopCat.serreSpectralSequenceSecondPageXRowZeroIsoTwistedHomology`), carries the first
-morphism to the change of coefficients along the second
-(`TauCeti.TopCat.serreSpectralSequenceSecondPageXRowZeroIsoTwistedHomology_hom_naturality`). The
-fibres need not be path connected; when a fibre has several components, `f` may identify or permute
-them, and the map on the second page records this through the coefficients.
+({name}`TauCeti.TopCat.serreSpectralSequenceSecondPageXRowZeroIsoTwistedHomology`), carries the
+first morphism to the change of coefficients along the second
+({forward}`TauCeti.TopCat.serreSpectralSequenceSecondPageXRowZeroIsoTwistedHomology_hom_naturality`).
+The fibres need not be path connected; when a fibre has several components, $`f` may identify or
+permute them, and the map on the second page records this through the coefficients.
 
 The proof follows the construction of the identification.
 
-* **The fibre-class maps.** The fibre-class map
-  `Hₙ(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹); R) ⟶ Hₙ(Xⁿ, Xⁿ⁻¹; H₀(F))` sends a simplex `σ` to `p ∘ σ` with coefficient
-  the class of the initial vertex of `σ` in its fibre. Applied to `f ∘ σ` it gives `p' ∘ f ∘ σ =
-  p ∘ σ` with coefficient the class of the image under `f` of that vertex, which is the image of
-  its class under the map of fibres (`TauCeti.TopCat.serreFiberClassMap_naturality`).
-* **The first page.** Through the identification of the first page with the relative homology of
+* *The fibre-class maps.* The fibre-class map
+  $`H_n(p^{-1}(X^n), p^{-1}(X^{n-1}); R) \longrightarrow H_n(X^n, X^{n-1}; H_0(F))` sends a simplex
+  $`\sigma` to $`p \circ \sigma` with coefficient the class of the initial vertex of $`\sigma` in
+  its fibre. Applied to $`f \circ \sigma` it gives $`p' \circ f \circ \sigma = p \circ \sigma` with
+  coefficient the class of the image under $`f` of that vertex, which is the image of its class
+  under the map of fibres ({forward}`TauCeti.TopCat.serreFiberClassMap_naturality`).
+* *The first page.* Through the identification of the first page with the relative homology of
   consecutive preimages of skeleta, the morphism of spectral sequences is the map of pairs induced
-  by `f`, so the identification of `E¹_{n,0}` with the cellular chains of `C` with coefficients in
-  `H₀(F)` is natural (`TauCeti.TopCat.serreFiberClassFirstPageXIso_hom_naturality`).
-* **The second page.** On the class of a cycle of the first page both composites are the class of
-  the image of the cycle under the fibre-class map and the change of coefficients
-  (`TauCeti.TopCat.serreSpectralSequenceSecondPageXIsoTwistedCellularHomology_hom_naturality`).
+  by $`f`, so the identification of $`E^1_{n,0}` with the cellular chains of $`C` with coefficients
+  in $`H_0(F)` is natural ({forward}`TauCeti.TopCat.serreFiberClassFirstPageXIso_hom_naturality`).
+* *The second page.* On the class of a cycle of the first page both composites are the class of the
+  image of the cycle under the fibre-class map and the change of coefficients
+  ({forward}`TauCeti.TopCat.serreSpectralSequenceSecondPageXIsoTwistedCellularHomology_hom_naturality`).
   The comparison of cellular homology with twisted singular homology is natural in the coefficient
-  system (`TauCeti.twistedCellularSingularHomologyIso_hom_naturality_coefficient`).
+  system ({name}`TauCeti.twistedCellularSingularHomologyIso_hom_naturality_coefficient`).
 
-The spectral sequences are indexed as in `TauCeti.filteredSpaceSpectralSequence`: the first page is
-the page numbered `2`, the second page is the page numbered `3`, and the classical position `(n, 0)`
-is `(a, b) = (1 - 2n, n - 1)`.
+The spectral sequences are indexed as in {name}`TauCeti.filteredSpaceSpectralSequence`: the first
+page is the page numbered $`2`, the second page is the page numbered $`3`, and the classical
+position $`(n, 0)` is $`(a, b) = (1 - 2n, n - 1)`.
 
 ## Main results
 
-* `TauCeti.TopCat.serreFiberClassMap_naturality`: the fibre-class maps are natural in maps over
-  `B`.
-* `TauCeti.TopCat.serreFiberClassFirstPageXIso_hom_naturality`: so is the identification of the
-  row `q = 0` of the first page with cellular chains with coefficients in `H₀(F)`.
-* `TauCeti.TopCat.serreSpectralSequenceSecondPageXIsoTwistedCellularHomology_hom_naturality`,
-  `TauCeti.TopCat.serreSpectralSequenceSecondPageXRowZeroIsoTwistedHomology_hom_naturality`: so are
-  the identifications of the row `q = 0` of the second page with cellular homology and with twisted
-  singular homology `Hₙ(C, D; H₀(F))`.
+* {forward}`TauCeti.TopCat.serreFiberClassMap_naturality`: the fibre-class maps are natural in maps
+  over $`B`.
+* {forward}`TauCeti.TopCat.serreFiberClassFirstPageXIso_hom_naturality`: so is the identification of
+  the row $`q = 0` of the first page with cellular chains with coefficients in $`H_0(F)`.
+* {forward}`TauCeti.TopCat.serreSpectralSequenceSecondPageXIsoTwistedCellularHomology_hom_naturality`,
+  {forward}`TauCeti.TopCat.serreSpectralSequenceSecondPageXRowZeroIsoTwistedHomology_hom_naturality`:
+  so are the identifications of the row $`q = 0` of the second page with cellular homology and with
+  twisted singular homology $`H_n(C, D; H_0(F))`.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   425–505, Chapter II.
 * A. Hatcher,
-  [*Spectral Sequences in Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf),
+  [_Spectral Sequences in Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf),
   Chapter 1, Theorem 1.3 and the local-coefficient form of the homology spectral sequence.
 -/
 
@@ -83,8 +88,9 @@ variable {E E' B : _root_.TopCat.{u}} {p : E ⟶ B} {p' : E' ⟶ B} {f : E ⟶ E
   (C : Set B) {D : Set B} [RelCWComplex C D] (hp : serreFibrations p) (hp' : serreFibrations p')
   (R : Type u) [Ring R] (hf : f ≫ p' = p)
 
-/-- The projection of the pair `(p'⁻¹(Xⁿ), p'⁻¹(Xⁿ⁻¹))` to the skeletal pair, precomposed with the
-map of pairs induced by `f`, is the projection of `(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹))`, since `p' ∘ f = p`. -/
+/-- The projection of the pair $`(p'^{-1}(X^n), p'^{-1}(X^{n-1}))` to the skeletal pair, precomposed
+with the map of pairs induced by {lean}`f`, is the projection of $`(p^{-1}(X^n), p^{-1}(X^{n-1}))`,
+since $`p' \circ f = p`. -/
 private lemma preimagePairMap_comp_preimageSkeletonPairProj_fst (n : ℕ) :
     TopPair.Hom.fst (TopCat.Hom.preimagePairMap f hf (skeletonLT_subset_skeletonLT_succ C n) ≫
         preimageSkeletonPairProj p' C n) =
@@ -97,12 +103,12 @@ private lemma preimagePairMap_comp_preimageSkeletonPairProj_fst (n : ℕ) :
     (ConcreteCategory.congr_hom hf x.val)
 
 include hp hp' in
-/-- **The fibre-class maps are natural in maps over the base.** For a map `f` over `B` between
-Serre fibrations `p` and `p'`, the fibre-class maps
-`Hₙ(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹); R) ⟶ Hₙ(Xⁿ, Xⁿ⁻¹; H₀(F))` (`TauCeti.TopCat.serreFiberClassMap`) carry the
-map induced by `f` on the pairs of consecutive preimages of skeleta to the change of coefficients
-along the morphism `TauCeti.TopCat.serreFiberLocalSystemOnMap` of the local systems of `H₀` of the
-fibres. -/
+/-- *The fibre-class maps are natural in maps over the base.* For a map {lean}`f` over {lean}`B`
+between Serre fibrations {lean}`p` and {lean}`p'`, the fibre-class maps
+$`H_n(p^{-1}(X^n), p^{-1}(X^{n-1}); R) \longrightarrow H_n(X^n, X^{n-1}; H_0(F))`
+({name}`TauCeti.TopCat.serreFiberClassMap`) carry the map induced by {lean}`f` on the pairs of
+consecutive preimages of skeleta to the change of coefficients along the morphism
+{name}`TauCeti.TopCat.serreFiberLocalSystemOnMap` of the local systems of $`H_0` of the fibres. -/
 @[reassoc]
 theorem serreFiberClassMap_naturality (n : ℕ) :
     TopPair.singularHomologyMap
@@ -141,12 +147,12 @@ theorem serreFiberClassMap_naturality (n : ℕ) :
   exact (singularHomology₀Section_naturality_assoc _ _ _ _).symm
 
 include hp hp' in
-/-- **The row `q = 0` of the first page is natural in maps over the base.** For a map `f` over `B`
-between Serre fibrations `p` and `p'`, the identifications
-`E¹_{n,0} ≅ Hₙ(Xⁿ, Xⁿ⁻¹; H₀(F))` of `TauCeti.TopCat.serreFiberClassFirstPageXIso`, through the
-fibre-class maps, carry the morphism of Serre spectral sequences induced by `f` to the change of
-coefficients along the morphism `TauCeti.TopCat.serreFiberLocalSystemOnMap` of the local systems
-of `H₀` of the fibres. -/
+/-- *The row $`q = 0` of the first page is natural in maps over the base.* For a map {lean}`f` over
+{lean}`B` between Serre fibrations {lean}`p` and {lean}`p'`, the identifications
+$`E^1_{n,0} \cong H_n(X^n, X^{n-1}; H_0(F))` of {name}`TauCeti.TopCat.serreFiberClassFirstPageXIso`,
+through the fibre-class maps, carry the morphism of Serre spectral sequences induced by {lean}`f` to
+the change of coefficients along the morphism {name}`TauCeti.TopCat.serreFiberLocalSystemOnMap` of
+the local systems of $`H_0` of the fibres. -/
 @[reassoc]
 theorem serreFiberClassFirstPageXIso_hom_naturality (n : ℕ) (pq : ℤ × ℤ) (hb : pq.2 = n - 1)
     (ha : pq.1 + pq.2 = -n) :
@@ -162,12 +168,13 @@ theorem serreFiberClassFirstPageXIso_hom_naturality (n : ℕ) (pq : ℤ × ℤ) 
     serreFiberClassMap_naturality C hp hp' R hf n, Category.assoc, Category.assoc]
 
 include hp hp' in
-/-- **The row `q = 0` of the second page, as cellular homology, is natural in maps over the
-base.** For a map `f` over `B` between Serre fibrations `p` and `p'`, the identifications of
-`E²_{n,0}` with the cellular homology of `C` with coefficients in `H₀(F)`
-(`TauCeti.TopCat.serreSpectralSequenceSecondPageXIsoTwistedCellularHomology`) carry the morphism of
-Serre spectral sequences induced by `f` to the map of cellular homology induced by the morphism
-`TauCeti.TopCat.serreFiberLocalSystemOnMap` of the local systems of `H₀` of the fibres. -/
+/-- *The row $`q = 0` of the second page, as cellular homology, is natural in maps over the base.*
+For a map {lean}`f` over {lean}`B` between Serre fibrations {lean}`p` and {lean}`p'`, the
+identifications of $`E^2_{n,0}` with the cellular homology of {lean}`C` with coefficients in
+$`H_0(F)` ({name}`TauCeti.TopCat.serreSpectralSequenceSecondPageXIsoTwistedCellularHomology`) carry
+the morphism of Serre spectral sequences induced by {lean}`f` to the map of cellular homology
+induced by the morphism {name}`TauCeti.TopCat.serreFiberLocalSystemOnMap` of the local systems of
+$`H_0` of the fibres. -/
 @[reassoc]
 theorem serreSpectralSequenceSecondPageXIsoTwistedCellularHomology_hom_naturality (n : ℕ)
     (pq : ℤ × ℤ) (hb : pq.2 = n - 1) (ha : pq.1 + pq.2 = -n) :
@@ -191,14 +198,16 @@ theorem serreSpectralSequenceSecondPageXIsoTwistedCellularHomology_hom_naturalit
   simp [serreFiberClassFirstPageXIso_hom_naturality_assoc C hp hp' R hf n pq hb ha]
 
 include hp hp' in
-/-- **The row `q = 0` of the second page is natural in maps over the base.** Let `f` be a map over
-`B` between Serre fibrations `p` and `p'`, and `C ⊆ B` a relative CW complex with base `D`. The
-identifications `E²_{n,0} ≅ Hₙ(C, D; H₀(F))` of the row `q = 0` of the second page with the
-homology of `C` relative to `D` with coefficients in the local system of `H₀` of the fibres
-(`TauCeti.TopCat.serreSpectralSequenceSecondPageXRowZeroIsoTwistedHomology`) carry the morphism of
-Serre spectral sequences induced by `f` to the change of coefficients along the morphism
-`TauCeti.TopCat.serreFiberLocalSystemOnMap`, which acts on the fibre over each point `b` of `C` by
-the map `H₀(p⁻¹(b); R) ⟶ H₀(p'⁻¹(b); R)` induced by `f`. -/
+/-- *The row $`q = 0` of the second page is natural in maps over the base.* Let {lean}`f` be a map
+over {lean}`B` between Serre fibrations {lean}`p` and {lean}`p'`, and $`C \subseteq B` a relative CW
+complex with base {lean}`D`. The identifications $`E^2_{n,0} \cong H_n(C, D; H_0(F))` of the row
+$`q = 0` of the second page with the homology of {lean}`C` relative to {lean}`D` with coefficients
+in the local system of $`H_0` of the fibres
+({name}`TauCeti.TopCat.serreSpectralSequenceSecondPageXRowZeroIsoTwistedHomology`) carry the
+morphism of Serre spectral sequences induced by {lean}`f` to the change of coefficients along the
+morphism {name}`TauCeti.TopCat.serreFiberLocalSystemOnMap`, which acts on the fibre over each point
+$`b` of {lean}`C` by the map $`H_0(p^{-1}(b); R) \longrightarrow H_0(p'^{-1}(b); R)` induced by
+{lean}`f`. -/
 @[reassoc]
 theorem serreSpectralSequenceSecondPageXRowZeroIsoTwistedHomology_hom_naturality (n : ℕ)
     (pq : ℤ × ℤ) (hb : pq.2 = n - 1) (ha : pq.1 + pq.2 = -n) :

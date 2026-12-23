@@ -6,34 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.Singular.Excision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local homology at two points exchanged by an involution
 
-Let `a` be an involution of a T₁ space `S`, and let `p` be a point with `a p ≠ p`. The relative
-homology `Hₙ(S, S ∖ {p, a p})` is detected by its images in `Hₙ(S, S ∖ {p})` and
-`Hₙ(S, S ∖ {a p})` (`TopPair.singularHomology_inter_hom_ext`), so a class of it is the sum of a
-contribution near `p` and a contribution near `a p`, and `a` exchanges the two.
+Let $`a` be an involution of a T₁ space $`S`, and let $`p` be a point with $`a p \ne p`. The
+relative homology $`H_n(S, S \setminus \{p, a(p)\})` is detected by its images in
+$`H_n(S, S \setminus \{p\})` and $`H_n(S, S \setminus \{a(p)\})`
+({name}`TopPair.singularHomology_inter_hom_ext`), so a class of it is the sum of a contribution near
+$`p` and a contribution near $`a(p)`, and $`a` exchanges the two.
 
-Consequently, let `f : S ⟶ Y` satisfy `f ∘ a = f` and send `S ∖ {p, a p}` into `Y ∖ {y}`, and let
-`a` act on a class `s` of `Hₙ(S, S ∖ {p, a p})` by an integer `ε`. Then the image of `s` in
-`Hₙ(Y, Y ∖ {y})` is `1 + ε` times the image under `f` of the contribution of `s` near `p`, read in
-`Hₙ(U, U ∖ {p})` for any set `U` not containing `a p`
-(`TopPair.comp_singularHomologyMap_ofSubsetMap_eq_one_add_smul`). When `U` is an open
-neighbourhood of `p`, excision identifies `Hₙ(U, U ∖ {p})` with the local homology `Hₙ(S, S ∖ {p})`.
+Consequently, let $`f : S \longrightarrow Y` satisfy $`f \circ a = f` and send
+$`S \setminus \{p, a(p)\}` into $`Y \setminus \{y\}`, and let $`a` act on a class $`s` of
+$`H_n(S, S \setminus \{p, a(p)\})` by an integer $`\varepsilon`. Then the image of $`s` in
+$`H_n(Y, Y \setminus \{y\})` is $`1 + \varepsilon` times the image under $`f` of the contribution of
+$`s` near $`p`, read in $`H_n(U, U \setminus \{p\})` for any set $`U` not containing $`a(p)`
+({forward}`TopPair.comp_singularHomologyMap_ofSubsetMap_eq_one_add_smul`). When $`U` is an open
+neighbourhood of $`p`, excision identifies $`H_n(U, U \setminus \{p\})` with the local homology
+$`H_n(S, S \setminus \{p\})`.
 
 This is the local-degree computation for a map that factors through the quotient by a free
-involution. For instance, the attaching map `Sⁿ → RPⁿ` of the top cell of real projective space is
-invariant under the antipodal map, which acts on `Hₙ(Sⁿ)` by `(-1) ^ (n + 1)`, so its local degree
-at a point of the top cell of `RPⁿ` is `1 + (-1) ^ (n + 1)` times a local degree `±1`.
+involution. For instance, the attaching map $`S^n \to \mathrm{RP}^n` of the top cell of real
+projective space is invariant under the antipodal map, which acts on $`H_n(S^n)` by $`(-1)^{n + 1}`,
+so its local degree at a point of the top cell of $`\mathrm{RP}^n` is $`1 + (-1)^{n + 1}` times a
+local degree $`\pm1`.
 
 Coefficients are an object of an abelian category with coproducts.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.2: Proposition 2.30 (degrees as sums of local degrees) and the cellular boundary
-  computation for `RPⁿ` in Example 2.42.
+  computation for $`\mathrm{RP}^n` in Example 2.42.
 -/
 
 public section
@@ -50,14 +57,16 @@ variable {A : Type u} [Category.{v} A] [HasCoproducts.{w} A] [Abelian A] (R : A)
   {S Y : TopCat.{w}} [T1Space S] {a : S ⟶ S} {p : S} {U : Set S}
 
 omit [T1Space S] in
-/-- For a set `U` not containing `a p`, `U ∖ {p}` lies in `S ∖ {p, a p}`, so `U` includes as
-`TopPair.interPairMapOfSubset` into `(S, S ∖ {p, a p})`. -/
+/-- For a set {lean}`U` not containing $`a(p)`, $`U \setminus \{p\}` lies in
+$`S \setminus \{p, a(p)\}`, so {lean}`U` includes as {name}`TopPair.interPairMapOfSubset` into
+$`(S, S \setminus \{p, a(p)\})`. -/
 private lemma inter_compl_singleton_subset (hapU : a p ∉ U) :
     U ∩ {p}ᶜ ⊆ ({p}ᶜ ∩ {a p}ᶜ : Set S) :=
   fun _ hu ↦ ⟨hu.2, fun h ↦ hapU (Set.mem_singleton_iff.1 h ▸ hu.1)⟩
 
 omit [T1Space S] in
-/-- Since `U` misses `a p`, the inclusion `(U, U ∖ {p}) ⟶ (S, S ∖ {a p})` is zero on homology. -/
+/-- Since {lean}`U` misses {lean}`a p`, the inclusion
+$`(U, U \setminus \{p\}) \longrightarrow (S, S \setminus \{a(p)\})` is zero on homology. -/
 private lemma singularHomologyMap_interPairMapOfSubset_comp_eq_zero (hapU : a p ∉ U) (n : ℕ) :
     TopPair.singularHomologyMap
       (interPairMapOfSubset (inter_compl_singleton_subset hapU) ≫
@@ -72,8 +81,9 @@ private lemma singularHomologyMap_interPairMapOfSubset_comp_eq_zero (hapU : a p 
   exact TopCat.ext fun u ↦ (interPairMapOfSubset_fst_apply _ u).symm
 
 omit [T1Space S] in
-/-- Since `a` carries `U` into the complement of `p`, the map `(U, U ∖ {p}) ⟶ (S, S ∖ {p})`
-induced by `a` is zero on homology. -/
+/-- Since {lean}`a` carries {lean}`U` into the complement of {lean}`p`, the map
+$`(U, U \setminus \{p\}) \longrightarrow (S, S \setminus \{p\})` induced by {lean}`a` is zero on
+homology. -/
 private lemma singularHomologyMap_interPairMapOfSubset_comp_ofSubsetMap_comp_eq_zero
     (ha : Function.Involutive a) (hapU : a p ∉ U)
     (haP : Set.MapsTo a ({p}ᶜ ∩ {a p}ᶜ) ({p}ᶜ ∩ {a p}ᶜ)) (n : ℕ) :
@@ -91,7 +101,8 @@ private lemma singularHomologyMap_interPairMapOfSubset_comp_ofSubsetMap_comp_eq_
   simp only [Hom.fst_comp, ConcreteCategory.comp_apply, interPairMapOfSubset_fst_apply]
   exact (ofSubsetMap_fst_apply a _ _).symm
 
-/-- The map `(S, S ∖ {p}) ⟶ (S, S ∖ {a p})` induced by an involution `a`. -/
+/-- The map $`(S, S \setminus \{p\}) \longrightarrow (S, S \setminus \{a(p)\})` induced by an
+involution {lean}`a`. -/
 private def complSingletonMap (ha : Function.Involutive a) :
     ofSubset ({p}ᶜ : Set S) ⟶ ofSubset ({a p}ᶜ : Set S) :=
   ofSubsetMap a fun _ hs hs' ↦ hs (ha.injective hs')
@@ -135,12 +146,15 @@ private lemma interPairMapOfSubset_comp_ofSubsetMap_comp_ofSubsetMap (hapU : a p
   (whisker_eq _ (ofSubsetMap_comp_ofSubsetMap_of_comp_eq haP hfP hfP (TopCat.ext hf))).trans
     (interPairMapOfSubset_comp_ofSubsetMap hapU f hfP hfU)
 
-/-- **The local degree of a map invariant under an involution.** Let `a` be an involution of a
-T₁ space `S`, `p` a point with `a p ≠ p`, and `U` a set not containing `a p`. Let `f : S ⟶ Y`
-satisfy `f ∘ a = f` and send `S ∖ {p, a p}` into `Y ∖ {y}`. If `a` acts by `ε` on a class `s` of
-`Hₙ(S, S ∖ {p, a p})`, and `t` is a class of `Hₙ(U, U ∖ {p})` with the same image as `s` in
-`Hₙ(S, S ∖ {p})`, then `f` sends `s` to `(1 + ε)` times the image of `t` in `Hₙ(Y, Y ∖ {y})`.
-The inclusion `hfP` is an argument, so that the maps of pairs match those of the caller. -/
+/-- *The local degree of a map invariant under an involution.* Let {lean}`a` be an involution of a
+T₁ space {lean}`S`, {lean}`p` a point with {lean}`a p ≠ p`, and {lean}`U` a set not containing
+{lean}`a p`. Let $`f : S \longrightarrow Y` satisfy $`f \circ a = f` and send
+$`S \setminus \{p, a(p)\}` into $`Y \setminus \{y\}`. If {lean}`a` acts by {lean}`ε` on a class
+{lean}`s` of $`H_n(S, S \setminus \{p, a(p)\})`, and {lean}`t` is a class of
+$`H_n(U, U \setminus \{p\})` with the same image as {lean}`s` in $`H_n(S, S \setminus \{p\})`, then
+{lean}`f` sends {lean}`s` to $`(1 + \varepsilon)` times the image of {lean}`t` in
+$`H_n(Y, Y \setminus \{y\})`. The inclusion {lean}`hfP` is an argument, so that the maps of pairs
+match those of the caller. -/
 theorem comp_singularHomologyMap_ofSubsetMap_eq_one_add_smul (ha : Function.Involutive a)
     (hp : a p ≠ p) (hapU : a p ∉ U) {y : Y} (f : S ⟶ Y) (hf : ∀ s, f (a s) = f s)
     (hfP : Set.MapsTo f ({p}ᶜ ∩ {a p}ᶜ) {y}ᶜ)

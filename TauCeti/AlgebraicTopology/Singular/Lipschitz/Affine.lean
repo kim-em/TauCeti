@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Lipschitz.FullSimplex
 public import TauCeti.AlgebraicTopology.Singular.Subdivision.Subcomplex
 
+set_option doc.verso true
+
 /-!
 # Affine restrictions of Lipschitz singular simplices
 
@@ -26,7 +28,8 @@ open _root_.TopCat
 
 variable {Y : Type*} [PseudoEMetricSpace Y] {m n : ℕ}
 
-/-- The affine restriction of a native Lipschitz singular simplex to the tuple of points `v`. -/
+/-- The affine restriction of a native Lipschitz singular simplex to the tuple of points {lean}`v`.
+-/
 noncomputable def lipschitzSimplexCompAffine
     (σ : (lipschitzSingularSubcomplex Y).obj (.op ⦋n⦌))
     (v : Fin (m + 1) → StdSimplex ℝ (Fin (n + 1))) :

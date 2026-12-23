@@ -13,56 +13,62 @@ import TauCeti.AlgebraicTopology.Singular.LocalHomology.DirectionDegree
 import TauCeti.Analysis.Complex.Determinant
 import TauCeti.RingTheory.RootsOfUnity.PrimitiveRoots
 import TauCeti.Topology.Algebra.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local degree of a plane map is the winding number of its boundary loop
 
-Let `f : ℂ → ℂ` be continuous with no zero outside the open disc of radius `r > 0`. Its fibre over
-`0` is then compact, so `f` has a homological local degree at `0`
-(`TauCeti.HomologicalOrientation.localDegree`), the integer `d` with `f_*[ℂ]_{f⁻¹(0)} = d • o 0`
-in `H₂(ℂ, ℂ ∖ {0}; ℤ)`, for an orientation `o` of `ℂ` used on source and target. On the other hand
-the boundary values of `f` give the map `u : S¹ → S¹`, `u ζ = f(rζ) / ‖f(rζ)‖`, whose degree
-`Circle.degree u.toBasedLoop` counts how many times `f` winds around `0` along the circle of
-radius `r`. These agree (`TauCeti.HomologicalOrientation.localDegree_eq_degree_toBasedLoop`):
+Let $`f : \mathbb{C} \to \mathbb{C}` be continuous with no zero outside the open disc of radius
+$`r > 0`. Its fibre over $`0` is then compact, so $`f` has a homological local degree at $`0`
+({name}`TauCeti.HomologicalOrientation.localDegree`), the integer $`d` with
+$`f_*[\mathbb{C}]_{f^{-1}(0)} = d \cdot o(0)` in
+$`H_2(\mathbb{C}, \mathbb{C} \setminus \{0\}; \mathbb{Z})`, for an orientation $`o` of $`\mathbb{C}`
+used on source and target. On the other hand the boundary values of $`f` give the map
+$`u : S^1 \to S^1`, $`u(\zeta) = f(r\zeta) / \|f(r\zeta)\|`, whose degree $`\deg u` counts how many
+times $`f` winds around $`0` along the circle of radius $`r`. These agree
+({forward}`TauCeti.HomologicalOrientation.localDegree_eq_degree_toBasedLoop`):
 
-`localDegree f 0 = deg u`.
+$`\operatorname{localDegree}(f, 0) = \deg u`.
 
-So for maps of a closed disc whose boundary circle avoids `0`, extended radially to the plane, the
+So for maps of a closed disc whose boundary circle avoids $`0`, extended radially to the plane, the
 degree defined by local homology is the winding number of the boundary loop. When that loop is
 absolutely continuous, its degree is also the contour winding number
-(`TauCeti.Contour.windingNumber_eq_degree_of_eq_div_norm`). The local degree is the same for every
-orientation of `ℂ`, because the same orientation is used on source and target.
+({name (scope := "TauCeti.Analysis.Contour.Winding.Number.Degree")}`TauCeti.Contour.windingNumber_eq_degree_of_eq_div_norm`).
+The local degree is the same for every orientation of $`\mathbb{C}`, because the same orientation is
+used on source and target.
 
-The proof deforms `f` through maps whose zeros stay in a fixed compact set, along which the local
-degree is constant (`TauCeti.HomologicalOrientation.localDegree_eq_of_homotopy_of_isCompact`):
+The proof deforms $`f` through maps whose zeros stay in a fixed compact set, along which the local
+degree is constant ({name}`TauCeti.HomologicalOrientation.localDegree_eq_of_homotopy_of_isCompact`):
 
-1. pushing the values outside the disc radially onto its boundary circle, `f` becomes
-   `z ↦ f(r z / ‖z‖)` outside the disc;
-2. this map is a positive multiple of the cone `z ↦ ‖z‖ u(z / ‖z‖)` outside the disc (these two
-   steps work in any finite-dimensional real normed space,
-   `TauCeti.HomologicalOrientation.localDegree_eq_localDegree_sphereCone`);
-3. maps `S¹ → S¹` of the same degree are joined in `C(S¹, S¹)`
-   (`Circle.joined_iff_circleDegree_eq`), so the cone over `u` is joined, through cones
-   vanishing only at `0`, to the cone over `ζ ↦ ζⁿ`, `n = deg u`;
-4. that cone is a positive multiple of `z ↦ zⁿ` for `n ≥ 0`, and of `z ↦ conj (z^|n|)` for
-   `n < 0`, away from `0`.
+1. pushing the values outside the disc radially onto its boundary circle, $`f` becomes
+   $`z \mapsto f(r z / \|z\|)` outside the disc;
+2. this map is a positive multiple of the cone $`z \mapsto \|z\| u(z / \|z\|)` outside the disc
+   (these two steps work in any finite-dimensional real normed space,
+   {name}`TauCeti.HomologicalOrientation.localDegree_eq_localDegree_sphereCone`);
+3. maps $`S^1 \to S^1` of the same degree are joined in $`C(S^1, S^1)`
+   ({name}`Circle.joined_iff_circleDegree_eq`), so the cone over $`u` is joined, through cones
+   vanishing only at $`0`, to the cone over $`\zeta \mapsto \zeta^n`, $`n = \deg u`;
+4. that cone is a positive multiple of $`z \mapsto z^n` for $`n \ge 0`, and of
+   $`z \mapsto \overline{z^{|n|}}` for $`n < 0`, away from $`0`.
 
-Finally `z ↦ zᵏ` is proper of degree `k`, and `z ↦ conj (zᵏ)` of degree `-k`: the `k`-th roots of
-unity are the preimages of the regular value `1`, with Jacobians `±|k ζ^(k-1)|²`
-(`TauCeti.HomologicalOrientation.degree_eq_ncard_sub_ncard`).
+Finally $`z \mapsto z^k` is proper of degree $`k`, and $`z \mapsto \overline{z^k}` of degree $`-k`:
+the $`k`-th roots of unity are the preimages of the regular value $`1`, with Jacobians
+$`\pm|k \zeta^{k-1}|^2` ({name}`TauCeti.HomologicalOrientation.degree_eq_ncard_sub_ncard`).
 
 ## Main results
 
-* `TauCeti.HomologicalOrientation.localDegree_eq_degree_toBasedLoop`: the local degree at `0` of a
-  plane map without zeros outside a disc is the degree of its boundary direction loop.
-* `TauCeti.HomologicalOrientation.localDegree_pow`,
-  `TauCeti.HomologicalOrientation.localDegree_conj_pow`: `z ↦ zᵏ` and `z ↦ conj (zᵏ)` have local
-  degrees `k` and `-k` at `0`.
+* {forward}`TauCeti.HomologicalOrientation.localDegree_eq_degree_toBasedLoop`: the local degree at
+  $`0` of a plane map without zeros outside a disc is the degree of its boundary direction loop.
+* {forward}`TauCeti.HomologicalOrientation.localDegree_pow`,
+  {forward}`TauCeti.HomologicalOrientation.localDegree_conj_pow`: $`z \mapsto z^k` and
+  $`z \mapsto \overline{z^k}` have local degrees $`k` and $`-k` at $`0`.
 
 ## References
 
-* A. Dold, *Lectures on Algebraic Topology*, Springer, 1972, Chapter VIII, §4.
-* J. W. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* A. Dold, _Lectures on Algebraic Topology_, Springer, 1972, Chapter VIII, §4.
+* J. W. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   §6.
 -/
 
@@ -81,8 +87,8 @@ variable (o : HomologicalOrientation ℂ ℂ 2)
 
 /-! ### Directions and cones -/
 
-/-- The direction `z / ‖z‖` of a nonzero complex number, as a point of the circle, and `1` at
-`0`. -/
+/-- The direction $`z / \|z\|` of a nonzero complex number, as a point of the circle, and $`1` at
+$`0`. -/
 private def dir (z : ℂ) : Circle :=
   ⟨if z = 0 then 1 else z / ‖z‖,
     mem_sphere_zero_iff_norm.2 (by split_ifs with h <;> simp [h])⟩
@@ -103,8 +109,8 @@ private theorem continuousAt_dir {z : ℂ} (hz : z ≠ 0) : ContinuousAt dir z :
   filter_upwards [eventually_ne_nhds hz] with w hw
   exact (coe_dir_of_ne_zero hw).symm
 
-/-- The cone `(x, z) ↦ ‖z‖ Φ(x, z / ‖z‖)` over a continuous family `Φ` of maps to the circle is
-continuous, also at `z = 0`, where it vanishes. -/
+/-- The cone $`(x, z) \mapsto \|z\| \Phi(x, z / \|z\|)` over a continuous family {lean}`Φ` of maps
+to the circle is continuous, also at $`z = 0`, where it vanishes. -/
 private theorem continuous_norm_mul_dir {X : Type*} [TopologicalSpace X]
     {Φ : X × Circle → Circle} (hΦ : Continuous Φ) :
     Continuous fun p : X × ℂ ↦ (‖p.2‖ : ℂ) * Φ (p.1, dir p.2) := by
@@ -120,23 +126,23 @@ private theorem continuous_norm_mul_dir {X : Type*} [TopologicalSpace X]
       (continuous_subtypeVal.continuousAt.comp (hΦ.continuousAt.comp
         (continuousAt_fst.prodMk hd)))
 
-/-- The cone `z ↦ ‖z‖ u(z / ‖z‖)` over a map `u : S¹ → S¹`. -/
+/-- The cone $`z \mapsto \|z\| u(z / \|z\|)` over a map $`u : S^1 \to S^1`. -/
 private def cone (u : C(Circle, Circle)) : C(ℂ, ℂ) where
   toFun z := ‖z‖ * u (dir z)
   continuous_toFun := (continuous_norm_mul_dir (X := Unit) (u.continuous.comp continuous_snd)).comp
     (f := fun z : ℂ ↦ ((), z)) (by fun_prop)
 
-/-- The map `ζ ↦ ζⁿ` of the circle. -/
+/-- The map $`\zeta \mapsto \zeta^n` of the circle. -/
 private def zpowMap (n : ℤ) : C(Circle, Circle) :=
   ⟨(· ^ n), continuous_zpow n⟩
 
 private theorem zpowMap_apply (n : ℤ) (ζ : Circle) : zpowMap n ζ = ζ ^ n :=
   (rfl)
 
-/-! ### The model maps `z ↦ zᵏ` and `z ↦ conj (zᵏ)` -/
+/-! ### The model maps $`z \mapsto z^k` and $`z \mapsto \overline{z^k}` -/
 
-/-- At a `k`-th root of unity `x`, the derivative `k x^(k-1)` of `z ↦ zᵏ` has positive Jacobian
-`‖k x^(k-1)‖²`. -/
+/-- At a {lean}`k`-th root of unity {lean}`x`, the derivative $`k x^{k-1}` of $`z \mapsto z^k` has
+positive Jacobian $`\|k x^{k-1}\|^2`. -/
 private theorem det_pos_of_pow_eq_one {k : ℕ} (hk : k ≠ 0) {x : ℂ} (hx : x ^ k = 1) :
     0 < ((smulRight (1 : ℂ →L[ℂ] ℂ) ((k : ℂ) * x ^ (k - 1))).restrictScalars ℝ).det := by
   have hx0 : x ≠ 0 := by
@@ -145,15 +151,15 @@ private theorem det_pos_of_pow_eq_one {k : ℕ} (hk : k ≠ 0) {x : ℂ} (hx : x
   rw [det_restrictScalars_smulRight_one]
   exact pow_pos (norm_pos_iff.2 (mul_ne_zero (by exact_mod_cast hk) (pow_ne_zero _ hx0))) 2
 
-/-- The `k`-th roots of unity in `ℂ` are `k` points. For `k = 0` every point is one, and the
-infinite set `ℂ` has `ncard` zero. -/
+/-- The {lean}`k`-th roots of unity in $`\mathbb{C}` are {lean}`k` points. For $`k = 0` every point
+is one, and the infinite set $`\mathbb{C}` has {name}`ncard` zero. -/
 private theorem ncard_preimage_pow_one (k : ℕ) :
     (((fun z : ℂ ↦ z ^ k) ⁻¹' {1}).ncard : ℤ) = k := by
   rcases eq_or_ne k 0 with rfl | hk
   · simp
   exact_mod_cast (isPrimitiveRoot_exp k hk).ncard_setOf_pow_eq_one hk
 
-/-- **The local degree of `z ↦ zᵏ` at `0` is `k`.** -/
+/-- *The local degree of $`z \mapsto z^k` at $`0` is {lean}`k`.* -/
 theorem localDegree_pow (k : ℕ) :
     o.localDegree o finrank_real_complex ⟨(· ^ k), continuous_pow k⟩ 0 = k := by
   rcases eq_or_ne k 0 with rfl | hk
@@ -167,7 +173,7 @@ theorem localDegree_pow (k : ℕ) :
     (disjoint_right.2 fun x hx hx' ↦ (hdet x hx).not_gt hx').inter_eq, ncard_empty,
     Nat.cast_zero, sub_zero, ncard_preimage_pow_one k]
 
-/-- **The local degree of `z ↦ conj (zᵏ)` at `0` is `-k`.** -/
+/-- *The local degree of $`z \mapsto \overline{z^k}` at $`0` is $`-k`.* -/
 theorem localDegree_conj_pow (k : ℕ) :
     o.localDegree o finrank_real_complex ⟨fun z ↦ conj (z ^ k), by fun_prop⟩ 0 = -k := by
   rcases eq_or_ne k 0 with rfl | hk
@@ -194,8 +200,8 @@ theorem localDegree_conj_pow (k : ℕ) :
 
 /-! ### The boundary winding number -/
 
-/-- The cone over `u : S¹ → S¹` is the cone `TauCeti.sphereCone` over `u`, read as a map of the
-unit sphere of `ℂ`. -/
+/-- The cone over $`u : S^1 \to S^1` is the cone {name}`TauCeti.sphereCone` over {lean}`u`, read as
+a map of the unit sphere of $`\mathbb{C}`. -/
 private theorem coe_cone (u : C(Circle, Circle)) :
     ⇑(cone u) = sphereCone fun v : Metric.sphere (0 : ℂ) 1 ↦ (u ⟨v, v.property⟩ : ℂ) := by
   funext z
@@ -209,8 +215,9 @@ private theorem coe_cone (u : C(Circle, Circle)) :
   rw [cone, ContinuousMap.coe_mk, sphereCone_eq_norm_smul_sphereDirection e z, hd,
     Complex.real_smul]
 
-/-- Outside the disc of radius `r`, where `f` has no zero, `f` deforms radially onto its values on
-the boundary circle, and then to the cone over its boundary direction map `u`. -/
+/-- Outside the disc of radius {lean}`r`, where {lean}`f` has no zero, {lean}`f` deforms radially
+onto its values on the boundary circle, and then to the cone over its boundary direction map
+{lean}`u`. -/
 private theorem localDegree_eq_localDegree_cone {f : C(ℂ, ℂ)} {r : ℝ} (hr : 0 < r)
     (hf : ∀ z, r ≤ ‖z‖ → f z ≠ 0) {u : C(Circle, Circle)}
     (hu : ∀ ζ : Circle, (u ζ : ℂ) = f (r * ζ) / ‖f (r * ζ)‖) :
@@ -226,8 +233,8 @@ private theorem localDegree_eq_localDegree_cone {f : C(ℂ, ℂ)} {r : ℝ} (hr 
       rw [NormedSpace.normalize, zero_add, Complex.real_smul, Complex.real_smul, div_eq_inv_mul,
         ofReal_inv])
 
-/-- Cones over joined maps `S¹ → S¹` are joined through cones, which vanish only at `0`, so they
-have the same local degree at `0`. -/
+/-- Cones over joined maps $`S^1 \to S^1` are joined through cones, which vanish only at $`0`, so
+they have the same local degree at $`0`. -/
 private theorem localDegree_cone_eq_of_joined {u v : C(Circle, Circle)} (h : Joined u v) :
     o.localDegree o finrank_real_complex (cone u) 0 =
       o.localDegree o finrank_real_complex (cone v) 0 := by
@@ -244,8 +251,9 @@ private theorem localDegree_cone_eq_of_joined {u v : C(Circle, Circle)} (h : Joi
   have hsz' : (‖z‖ : ℂ) * Γ s (dir z) = 0 := hsz
   simpa using hsz'
 
-/-- The cone over `ζ ↦ ζⁿ` has local degree `n` at `0`: away from `0` it is a positive multiple of
-`z ↦ zⁿ` for `n ≥ 0`, and of `z ↦ conj (z^|n|)` for `n < 0`. -/
+/-- The cone over $`\zeta \mapsto \zeta^n` has local degree {lean}`n` at $`0`: away from $`0` it is
+a positive multiple of $`z \mapsto z^n` for $`n \ge 0`, and of $`z \mapsto \overline{z^{|n|}}` for
+$`n < 0`. -/
 private theorem localDegree_cone_zpowMap (n : ℤ) :
     o.localDegree o finrank_real_complex (cone (zpowMap n)) 0 = n := by
   obtain ⟨k, rfl | rfl⟩ := Int.eq_nat_or_neg n
@@ -272,11 +280,12 @@ private theorem localDegree_cone_zpowMap (n : ℤ) :
     push_cast
     field_simp
 
-/-- **The local degree at `0` of a plane map is the degree of its boundary loop.** Let `f : ℂ → ℂ`
-be continuous with no zero outside the open disc of radius `r > 0`, and let `u : S¹ → S¹` be its
-boundary direction map `ζ ↦ f(rζ) / ‖f(rζ)‖`. Then the local degree of `f` at `0`, for any
-orientation of `ℂ` used on source and target, is the degree of `u`: the number of times `f` winds
-around `0` along the circle of radius `r`. -/
+/-- *The local degree at $`0` of a plane map is the degree of its boundary loop.* Let
+$`f : \mathbb{C} \to \mathbb{C}` be continuous with no zero outside the open disc of radius
+$`r > 0`, and let $`u : S^1 \to S^1` be its boundary direction map
+$`\zeta \mapsto f(r\zeta) / \|f(r\zeta)\|`. Then the local degree of {lean}`f` at $`0`, for any
+orientation of $`\mathbb{C}` used on source and target, is the degree of {lean}`u`: the number of
+times {lean}`f` winds around $`0` along the circle of radius {lean}`r`. -/
 theorem localDegree_eq_degree_toBasedLoop {f : C(ℂ, ℂ)} {r : ℝ} (hr : 0 < r)
     (hf : ∀ z, r ≤ ‖z‖ → f z ≠ 0) {u : C(Circle, Circle)}
     (hu : ∀ ζ : Circle, (u ζ : ℂ) = f (r * ζ) / ‖f (r * ζ)‖) :

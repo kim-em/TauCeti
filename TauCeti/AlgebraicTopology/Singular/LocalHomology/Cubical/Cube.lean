@@ -9,47 +9,52 @@ public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Cubical
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Cube
 import TauCeti.Algebra.Category.ModuleCat.SpanSingleton
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.OpenEmbedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The identity cube is a fundamental chain of the cube
 
-The cube `Iᵐ⁺¹` is a compact manifold with corners whose boundary `∂Iᵐ⁺¹` consists of the points
-with a coordinate equal to `0` or `1`. This file shows that the identity cube, the fundamental
-relative cycle `TauCeti.cubeBoundaryPairCycle` of the cube pair `(Iᵐ⁺¹, ∂Iᵐ⁺¹)`, is a fundamental
-chain of the cube relative to its boundary over every ring `k`: its class generates the local
-homology `Hₘ₊₁(Iᵐ⁺¹, Iᵐ⁺¹ ∖ {r}; k)` at every interior point `r`
-(`TauCeti.isFundamentalClassRel_homologyπ_cubeBoundaryPairCycle`), and the identity cube is a
-relative cycle representing that class (`TauCeti.isCubicalRepresentative_ofCube_upCube`). Its
-boundary is the signed sum
-`∑ᵢ (-1)ⁱ (∂ᵢ⁰ - ∂ᵢ¹)` of the faces of the cube
-(`TauCeti.cubicalHomologyδ_homologyπ_cubeBoundaryPairCycle`). For `m = 0` this is the interval,
-whose fundamental chain is the identity path with boundary `(0) - (1)`; for `m = 1` it is the
-square, whose boundary is the signed sum of its four edges. These are the first cases of the
+The cube $`I^{m+1}` is a compact manifold with corners whose boundary $`\partial I^{m+1}` consists
+of the points with a coordinate equal to $`0` or $`1`. This file shows that the identity cube, the
+fundamental relative cycle {name}`TauCeti.cubeBoundaryPairCycle` of the cube pair
+$`(I^{m+1}, \partial I^{m+1})`, is a fundamental chain of the cube relative to its boundary over
+every ring $`k`: its class generates the local homology
+$`H_{m+1}(I^{m+1}, I^{m+1} \setminus \{r\}; k)` at every interior point $`r`
+({forward}`TauCeti.isFundamentalClassRel_homologyπ_cubeBoundaryPairCycle`), and the identity cube is
+a relative cycle representing that class ({name}`TauCeti.isCubicalRepresentative_ofCube_upCube`).
+Its boundary is the signed sum $`\sum_i (-1)^i (\partial_i^0 - \partial_i^1)` of the faces of the
+cube ({name}`TauCeti.cubicalHomologyδ_homologyπ_cubeBoundaryPairCycle`). For $`m = 0` this is the
+interval, whose fundamental chain is the identity path with boundary $`(0) - (1)`; for $`m = 1` it
+is the square, whose boundary is the signed sum of its four edges. These are the first cases of the
 fundamental chains of manifolds with corners glued from the cross products of fundamental chains of
-their faces (`TauCeti.exists_isFundamentalClassRel_isRepresentingChain_of_faces_euclideanQuadrant`);
+their faces
+({name (scope := "TauCeti.Geometry.Manifold.Corners.FundamentalChain")}`TauCeti.exists_isFundamentalClassRel_isRepresentingChain_of_faces_euclideanQuadrant`);
 the identity cube of a product of cubes is the cross product of their identity cubes
-(`TauCeti.NormalizedCubicalChain.map_appendHomeomorph_crossProduct_ofCube_id`).
+({name}`TauCeti.NormalizedCubicalChain.map_appendHomeomorph_crossProduct_ofCube_id`).
 
-At an interior point `r` the class is read through the affine map `y ↦ 2 (y - r)` of the cube into
-`ℝᵐ⁺¹`, which sends `r` to `0`, the boundary of the cube off `0`, and the interior of the cube onto
-an open box around `0`. So it induces an isomorphism from the local homology of the cube at `r` to
-`Hₘ₊₁(ℝᵐ⁺¹, ℝᵐ⁺¹ ∖ {0}; k)`
-(`TauCeti.isIso_localHomologyMap_singleton_of_isOpenEmbedding_comp`). On the cube pair this map is
-joined to the affine map `y ↦ 2y - 1` by the straight-line homotopy, which avoids `0` on the
-boundary of the cube, and the affine map `y ↦ 2y - 1` carries the identity cube to a sign times
-the standard generator of `Hₘ₊₁(ℝᵐ⁺¹, ℝᵐ⁺¹ ∖ {0}; k)`
-(`TauCeti.singularHomologyMap_cubeBoundaryPairToComplZero_cubeBoundaryPairCycle`).
+At an interior point $`r` the class is read through the affine map $`y \mapsto 2 (y - r)` of the
+cube into $`\mathbb{R}^{m+1}`, which sends $`r` to $`0`, the boundary of the cube off $`0`, and the
+interior of the cube onto an open box around $`0`. So it induces an isomorphism from the local
+homology of the cube at $`r` to $`H_{m+1}(\mathbb{R}^{m+1}, \mathbb{R}^{m+1} \setminus \{0\}; k)`
+({name}`TauCeti.isIso_localHomologyMap_singleton_of_isOpenEmbedding_comp`). On the cube pair this
+map is joined to the affine map $`y \mapsto 2y - 1` by the straight-line homotopy, which avoids $`0`
+on the boundary of the cube, and the affine map $`y \mapsto 2y - 1` carries the identity cube to a
+sign times the standard generator of
+$`H_{m+1}(\mathbb{R}^{m+1}, \mathbb{R}^{m+1} \setminus \{0\}; k)`
+({name}`TauCeti.singularHomologyMap_cubeBoundaryPairToComplZero_cubeBoundaryPairCycle`).
 
 ## Main results
 
-* `TauCeti.isFundamentalClassRel_homologyπ_cubeBoundaryPairCycle`: the class of the identity cube
-  is a fundamental class of the cube relative to its boundary.
+* {forward}`TauCeti.isFundamentalClassRel_homologyπ_cubeBoundaryPairCycle`: the class of the
+  identity cube is a fundamental class of the cube relative to its boundary.
 
 ## References
 
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Annals of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Annals of
   Mathematics 166 (2007), 657–722, Lemma 2.2, fundamental chains of manifolds with corners.
-* W. S. Massey, *Singular Homology Theory*, Graduate Texts in Mathematics 70, Springer, 1980,
+* W. S. Massey, _Singular Homology Theory_, Graduate Texts in Mathematics 70, Springer, 1980,
   Chapter II, the identity cube as a relative cycle of the cube pair.
 -/
 
@@ -66,8 +71,8 @@ namespace TauCeti
 
 variable {m : ℕ}
 
-/-- The affine map `y ↦ 2 (y - r)` of the lifted cube `Iᵐ` into `EuclideanSpace ℝ (ULift (Fin m))`,
-centred at a point `r` of the cube. -/
+/-- The affine map $`y \mapsto 2 (y - r)` of the lifted cube $`I^m` into
+{lean}`EuclideanSpace ℝ (ULift (Fin m))`, centred at a point {lean}`r` of the cube. -/
 private def cubeCentredMap (r : ULift.{u} (I^(Fin m))) :
     C(ULift.{u} (I^(Fin m)), EuclideanSpace ℝ (ULift.{u} (Fin m))) :=
   ⟨fun y ↦ (EuclideanSpace.equiv (ULift.{u} (Fin m)) ℝ).symm
@@ -89,8 +94,8 @@ private lemma cubeCentredMap_injective (r : ULift.{u} (I^(Fin m))) :
   simp only [cubeCentredMap_apply_ofLp] at this
   linarith
 
-/-- The open box `∏ᵢ (-2 rᵢ, 2 (1 - rᵢ))`, the image of the interior of the cube under
-`cubeCentredMap r`. -/
+/-- The open box $`\prod_i (-2 r_i, 2 (1 - r_i))`, the image of the interior of the cube under
+{lean}`cubeCentredMap r`. -/
 private def cubeCentredBox (r : ULift.{u} (I^(Fin m))) :
     TopologicalSpace.Opens (EuclideanSpace ℝ (ULift.{u} (Fin m))) :=
   ⟨{v | ∀ i, v.ofLp i ∈ Ioo (-2 * (r.down i.down : ℝ)) (2 * (1 - r.down i.down))}, by
@@ -104,7 +109,8 @@ private lemma mem_cubeCentredBox {r : ULift.{u} (I^(Fin m))}
       ∀ i, v.ofLp i ∈ Ioo (-2 * (r.down i.down : ℝ)) (2 * (1 - r.down i.down)) :=
   Iff.rfl
 
-/-- The inverse `v ↦ r + v / 2` of `cubeCentredMap r` on the box `cubeCentredBox r`. -/
+/-- The inverse $`v \mapsto r + v / 2` of {lean}`cubeCentredMap r` on the box
+{lean}`cubeCentredBox r`. -/
 private def cubeCentredBoxEmbedding (r : ULift.{u} (I^(Fin m))) :
     C(cubeCentredBox r, ULift.{u} (I^(Fin m))) :=
   ⟨fun v ↦ ⟨fun i ↦ ⟨r.down i + v.val.ofLp ⟨i⟩ / 2, by
@@ -141,8 +147,8 @@ private lemma isOpenEmbedding_cubeCentredBoxEmbedding (r : ULift.{u} (I^(Fin m))
   rw [hrange]
   exact (cubeCentredBox r).isOpen.preimage (cubeCentredMap r).continuous
 
-/-- The affine map `cubeCentredMap r` at an interior point `r` sends the boundary of the cube off
-`0`. -/
+/-- The affine map {lean}`cubeCentredMap r` at an interior point {lean}`r` sends the boundary of the
+cube off $`0`. -/
 private lemma cubeCentredMap_mapsTo {r : ULift.{u} (I^(Fin m))}
     (hr : ∀ i, 0 < (r.down i : ℝ) ∧ (r.down i : ℝ) < 1) :
     MapsTo (cubeCentredMap r) (ULift.down ⁻¹' Cube.boundary (Fin m)) {0}ᶜ := by
@@ -153,8 +159,8 @@ private lemma cubeCentredMap_mapsTo {r : ULift.{u} (I^(Fin m))}
   rcases hi with hi | hi <;> simp only [hi, Icc.coe_zero, Icc.coe_one] at this <;>
     linarith [hr i]
 
-/-- The straight-line homotopy from the affine map `y ↦ 2y - 1` to `cubeCentredMap r` avoids `0`
-on the boundary of the cube when `r` is an interior point. -/
+/-- The straight-line homotopy from the affine map $`y \mapsto 2y - 1` to {lean}`cubeCentredMap r`
+avoids $`0` on the boundary of the cube when {lean}`r` is an interior point. -/
 private lemma lineMap_ne_zero {r : ULift.{u} (I^(Fin m))}
     (hr : ∀ i, 0 < (r.down i : ℝ) ∧ (r.down i : ℝ) < 1) (τ : I) {y : ULift.{u} (I^(Fin m))}
     (hy : y ∈ ULift.down ⁻¹' Cube.boundary (Fin m)) {a : EuclideanSpace ℝ (ULift.{u} (Fin m))}
@@ -173,8 +179,8 @@ private lemma lineMap_ne_zero {r : ULift.{u} (I^(Fin m))}
   · nlinarith [mul_nonneg hτ hr0.le]
   · nlinarith [mul_nonneg hτ (sub_nonneg.2 hr1.le)]
 
-/-- At an interior point `r`, `cubeCentredMap r` induces an isomorphism from the local homology of
-the cube at `r` to the local homology of `ℝᵐ` at `0`. -/
+/-- At an interior point {lean}`r`, {lean}`cubeCentredMap r` induces an isomorphism from the local
+homology of the cube at {lean}`r` to the local homology of $`\mathbb{R}^m` at $`0`. -/
 private lemma isIso_localHomologyMap_cubeCentredMap (k : Type u) [Ring k]
     {r : ULift.{u} (I^(Fin m))} (hr : ∀ i, 0 < (r.down i : ℝ) ∧ (r.down i : ℝ) < 1)
     (hpre : cubeCentredMap r ⁻¹' {0} ⊆ {r}) (n : ℕ) :
@@ -197,9 +203,9 @@ private lemma isIso_localHomologyMap_cubeCentredMap (k : Type u) [Ring k]
     exact (cubeCentredBox r).isOpen.isOpenEmbedding_subtypeVal
   exact key 0 (by rw [hj0, cubeCentredMap_self]) r hj0 hpre
 
-/-- On the cube pair, `cubeCentredMap r` at an interior point `r` and the affine map `y ↦ 2y - 1`
-induce the same map on relative homology: they are joined by the straight-line homotopy, which
-avoids `0` on the boundary of the cube. -/
+/-- On the cube pair, {lean}`cubeCentredMap r` at an interior point {lean}`r` and the affine map
+$`y \mapsto 2y - 1` induce the same map on relative homology: they are joined by the straight-line
+homotopy, which avoids $`0` on the boundary of the cube. -/
 private lemma singularHomologyMap_cubeBoundaryPairToComplZero_eq_cubeCentredMap (k : Type u)
     [Ring k] {r : ULift.{u} (I^(Fin m))} (hr : ∀ i, 0 < (r.down i : ℝ) ∧ (r.down i : ℝ) < 1)
     (n : ℕ) :
@@ -220,10 +226,10 @@ private lemma singularHomologyMap_cubeBoundaryPairToComplZero_eq_cubeCentredMap 
   exact lineMap_ne_zero hr τ hy (cubeBoundaryPairToComplZero_fst_apply_ofLp m y)
     ((ContinuousMap.Homotopy.affine_apply _ _ (τ, y)).symm.trans (mem_singleton_iff.1 h0))
 
-/-- **The identity cube is a fundamental chain of the cube.** Over every ring `k`, the class of the
-identity cube in the relative cubical homology `Hₘ₊₁(Iᵐ⁺¹, ∂Iᵐ⁺¹; k)` is a fundamental class
-relative to the boundary: its image generates the local homology `Hₘ₊₁(Iᵐ⁺¹, Iᵐ⁺¹ ∖ {r}; k)` at
-every interior point `r`. -/
+/-- *The identity cube is a fundamental chain of the cube.* Over every ring {lean}`k`, the class of
+the identity cube in the relative cubical homology $`H_{m+1}(I^{m+1}, \partial I^{m+1}; k)` is a
+fundamental class relative to the boundary: its image generates the local homology
+$`H_{m+1}(I^{m+1}, I^{m+1} \setminus \{r\}; k)` at every interior point {lean}`r`. -/
 theorem isFundamentalClassRel_homologyπ_cubeBoundaryPairCycle (k : Type u) [Ring k] (m : ℕ) :
     IsFundamentalClassRel (((cubeBoundaryPair.{u} (m + 1)).cubicalChainComplex k).homologyπ
       (m + 1) (cubeBoundaryPairCycle k m)) := by

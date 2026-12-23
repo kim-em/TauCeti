@@ -8,29 +8,32 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialSet.Homology.Restrict
 public import TauCeti.AlgebraicTopology.Singular.Relative
 public import TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative small-chain theorem
 
-Let `P` be a topological pair and `U` a family of subsets of its ambient space.  The singular
-simplices of the ambient space whose image lies in a member of `U` form a subcomplex
-`TopPair.smallSingularSubcomplex P U` of the ambient simplicial set of the singular pair of `P`,
-to which the singular pair restricts.  Its preimage in the singular simplicial set of the subspace
-is the small subcomplex of the subspace for the pulled-back family
-(`TopPair.smallSingularSubcomplex_preimage_hom`), and a map of pairs carries the simplices small
-for the pulled-back family into the simplices small for the family
-(`TopPair.smallSingularSubcomplex_le_preimage`).
+Let $`P` be a topological pair and $`U` a family of subsets of its ambient space. The singular
+simplices of the ambient space whose image lies in a member of $`U` form a subcomplex
+{forward_lean}`TopPair.smallSingularSubcomplex P U` of the ambient simplicial set of the singular
+pair of $`P`, to which the singular pair restricts. Its preimage in the singular simplicial set of
+the subspace is the small subcomplex of the subspace for the pulled-back family
+({forward}`TopPair.smallSingularSubcomplex_preimage_hom`), and a map of pairs carries the simplices
+small for the pulled-back family into the simplices small for the family
+({forward}`TopPair.smallSingularSubcomplex_le_preimage`).
 
-The main result is the relative form of the small-chain theorem: when `U` is an open cover, the
+The main result is the relative form of the small-chain theorem: when $`U` is an open cover, the
 inclusion of the restricted pair induces isomorphisms on relative singular homology in every degree
-(`TopPair.isIso_homologyMap_restrictι_smallSingularSubcomplex`).  It identifies the relative
+({forward}`TopPair.isIso_homologyMap_restrictι_smallSingularSubcomplex`). It identifies the relative
 homology of a topological pair with that of its singular pair restricted to the simplices
-subordinate to any open cover of the ambient space, and is the input from the small-chain theorem
-to excision for relative singular homology.
+subordinate to any open cover of the ambient space, and is the input from the small-chain theorem to
+excision for relative singular homology.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.1, Proposition 2.21.
+* A. Hatcher, _Algebraic Topology_, Section 2.1, Proposition 2.21.
 -/
 
 public section
@@ -47,9 +50,9 @@ variable {A : Type u} [Category.{v} A] [HasCoproducts.{w} A] [Abelian A] (R : A)
   (P : TopPair.{w}) {ι : Type*} (U : ι → Set P.fst)
 
 /-- The singular simplices of the ambient space of a topological pair whose image lies in a member
-of the family `U`, as a subcomplex of the ambient simplicial set of the singular pair of `P`.  It is
-`TopCat.smallSingularSubcomplex` of the ambient space, typed so that the singular pair can be
-restricted to it. -/
+of the family {lean}`U`, as a subcomplex of the ambient simplicial set of the singular pair of
+{lean}`P`. It is {name}`TopCat.smallSingularSubcomplex` of the ambient space, typed so that the
+singular pair can be restricted to it. -/
 def smallSingularSubcomplex : (toSSetPair.obj P).right.Subcomplex :=
   P.fst.smallSingularSubcomplex U
 
@@ -74,7 +77,7 @@ lemma smallSingularSubcomplex_preimage_hom :
 variable (hU : ∀ i, IsOpen (U i)) (hcov : ⋃ i, U i = Set.univ)
 
 include hU hcov in
-/-- **The relative small-chain theorem.** Restricting the singular pair of a topological pair to
+/-- *The relative small-chain theorem.* Restricting the singular pair of a topological pair to
 the simplices subordinate to an open cover of the ambient space does not change relative
 homology. -/
 theorem isIso_homologyMap_restrictι_smallSingularSubcomplex (n : ℕ) :
@@ -102,8 +105,8 @@ lemma isIso_homologyMap_restrictι_smallSingularSubcomplex_ofSubset {X : TopCat.
 variable {P} {P' : TopPair.{w}} (f : P ⟶ P') (U : ι → Set P'.fst)
 
 /-- A map of pairs carries the simplices small for the pulled-back family into the simplices small
-for the family.  This is `TopCat.preimage_smallSingularSubcomplex` at the pair-level types
-required to restrict the map of singular pairs (`SSetPair.restrictMap`). -/
+for the family.  This is {name}`TopCat.preimage_smallSingularSubcomplex` at the pair-level types
+required to restrict the map of singular pairs ({name}`SSetPair.restrictMap`). -/
 lemma smallSingularSubcomplex_le_preimage :
     P.smallSingularSubcomplex (fun i ↦ Hom.fst f ⁻¹' U i) ≤
       (P'.smallSingularSubcomplex U).preimage (toSSetPair.map f).right :=

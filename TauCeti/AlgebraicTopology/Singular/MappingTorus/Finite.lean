@@ -7,39 +7,45 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.MappingTorus.Wang
 public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely generated homology of a mapping torus
 
-Let `φ : F ≃ₜ F` be a homeomorphism and `T_φ` its mapping torus, with singular homology taken with
-coefficients in a module `M` over a noetherian ring `k`. The Wang sequence
+Let $`\varphi : F \simeq_{t} F` be a homeomorphism and $`T_{\varphi}` its mapping torus, with
+singular homology taken with coefficients in a module $`M` over a noetherian ring $`k`. The Wang
+sequence
 
-  `Hₙ₊₁(F; M) ⟶ Hₙ₊₁(T_φ; M) ⟶ Hₙ(F; M)`,
+  $`H_{n+1}(F; M) \to H_{n+1}(T_{\varphi}; M) \to H_n(F; M)`,
 
 with maps the fibre inclusion and the Wang connecting morphism, is exact
-(`TauCeti.MappingTorus.wang_exact₃`), and the fibre inclusion is onto on `H₀`. So if the homology
-of `F` is finitely generated in degrees `n + 1` and `n`, that of `T_φ` is finitely generated in
-degree `n + 1`: it is an extension of a submodule of `Hₙ(F; M)` by a quotient of `Hₙ₊₁(F; M)`
-(`TauCeti.MappingTorus.finite_singularHomology_succ`).
+({name}`TauCeti.MappingTorus.wang_exact₃`), and the fibre inclusion is onto on $`H_0`. So if the
+homology of $`F` is finitely generated in degrees $`n + 1` and $`n`, that of $`T_{\varphi}` is
+finitely generated in degree $`n + 1`: it is an extension of a submodule of $`H_n(F; M)` by a
+quotient of $`H_{n+1}(F; M)` ({forward}`TauCeti.MappingTorus.finite_singularHomology_succ`).
 
 In particular the mapping torus of a self-homeomorphism of a space of finite CW type, such as a
-compact manifold (`TauCeti.FiniteCWType.of_isManifold`), has finitely generated homology in every
-degree with finitely generated coefficients (`TauCeti.MappingTorus.finite_singularHomology`). For
-`k = ℤ`, every subgroup of its second homology is then finitely generated: this applies to the
-group of classes swept out by loops of sections of the mapping torus, the deck group of the covering
-spaces of Floer theory for a symplectomorphism.
+compact manifold
+({name (scope := "TauCeti.Geometry.Manifold.Morse.CWModel")}`TauCeti.FiniteCWType.of_isManifold`),
+has finitely generated homology in every degree with finitely generated coefficients
+({forward}`TauCeti.MappingTorus.finite_singularHomology`). For $`k = \mathbb{Z}`, every subgroup of
+its second homology is then finitely generated: this applies to the group of classes swept out by
+loops of sections of the mapping torus, the deck group of the covering spaces of Floer theory for a
+symplectomorphism.
 
 ## Main results
 
-* `TauCeti.MappingTorus.finite_singularHomology_zero`,
-  `TauCeti.MappingTorus.finite_singularHomology_succ`: finite generation of `H₀(T_φ; M)` and
-  `Hₙ₊₁(T_φ; M)` from that of the homology of the fibre.
-* `TauCeti.MappingTorus.finite_singularHomology`: the mapping torus of a self-homeomorphism of a
-  space of finite CW type has finitely generated homology.
+* {forward}`TauCeti.MappingTorus.finite_singularHomology_zero`,
+  {forward}`TauCeti.MappingTorus.finite_singularHomology_succ`: finite generation of
+  $`H_0(T_{\varphi}; M)` and $`H_{n+1}(T_{\varphi}; M)` from that of the homology of the fibre.
+* {forward}`TauCeti.MappingTorus.finite_singularHomology`: the mapping torus of a self-homeomorphism
+  of a space of finite CW type has finitely generated homology.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 2.2, Example 2.48,
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 2.2, Example 2.48,
   the Wang sequence of a mapping torus.
 -/
 
@@ -57,8 +63,8 @@ variable {F : Type w} [TopologicalSpace F] (φ : F ≃ₜ F) {k : Type w} [Ring 
   [IsNoetherianRing k] (M : ModuleCat.{w} k)
 
 omit [IsNoetherianRing k] in
-/-- **The degree-zero homology of a mapping torus is finitely generated** when that of the fibre is:
-the fibre inclusion is onto on `H₀`. -/
+/-- *The degree-zero homology of a mapping torus is finitely generated* when that of the fibre is:
+the fibre inclusion is onto on $`H_0`. -/
 theorem finite_singularHomology_zero
     [Module.Finite k (((singularHomologyFunctor (ModuleCat.{w} k) 0).obj M).obj (TopCat.of F))] :
     Module.Finite k
@@ -70,10 +76,10 @@ theorem finite_singularHomology_zero
   Module.Finite.of_surjective (homologyMap (fibreInclusionChainMap φ M) 0).hom
     ((ModuleCat.epi_iff_surjective _).1 inferInstance)
 
-/-- **Finite generation of the homology of a mapping torus through the Wang sequence.** If
-`Hₙ₊₁(F; M)` and `Hₙ(F; M)` are finitely generated, so is `Hₙ₊₁(T_φ; M)`: the image of the fibre
-in it is a quotient of `Hₙ₊₁(F; M)`, and the quotient by that image embeds in `Hₙ(F; M)` through the
-Wang connecting morphism. -/
+/-- *Finite generation of the homology of a mapping torus through the Wang sequence.* If
+$`H_{n+1}(F; M)` and $`H_n(F; M)` are finitely generated, so is $`H_{n+1}(T_{\varphi}; M)`: the
+image of the fibre in it is a quotient of $`H_{n+1}(F; M)`, and the quotient by that image embeds in
+$`H_n(F; M)` through the Wang connecting morphism. -/
 theorem finite_singularHomology_succ (n : ℕ)
     [Module.Finite k
       (((singularHomologyFunctor (ModuleCat.{w} k) (n + 1)).obj M).obj (TopCat.of F))]
@@ -91,9 +97,11 @@ theorem finite_singularHomology_succ (n : ℕ)
   (inferInstance : Module.Finite k ((((singularChainComplexFunctor (ModuleCat.{w} k)).obj M).obj
     (TopCat.of (MappingTorus φ))).homology (n + 1)))
 
-/-- **The mapping torus of a self-homeomorphism of a space of finite CW type has finitely generated
-homology**, in every degree, with finitely generated coefficients over a noetherian ring. This
-applies to a compact manifold `F` (`TauCeti.FiniteCWType.of_isManifold`). -/
+/-- *The mapping torus of a self-homeomorphism of a space of finite CW type has finitely generated
+homology*, in every degree, with finitely generated coefficients over a noetherian ring. This
+applies to a compact manifold {lean}`F`
+({name (scope := "TauCeti.Geometry.Manifold.Morse.CWModel")}`TauCeti.FiniteCWType.of_isManifold`).
+-/
 theorem finite_singularHomology [FiniteCWType F] [Module.Finite k M] (n : ℕ) :
     Module.Finite k
       (((singularHomologyFunctor (ModuleCat.{w} k) n).obj M).obj (TopCat.of (MappingTorus φ))) := by

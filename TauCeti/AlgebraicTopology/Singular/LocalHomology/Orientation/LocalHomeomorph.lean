@@ -8,38 +8,41 @@ module
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.LocalHomeomorph
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.OpenEmbedding
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local orientations along local homeomorphisms
 
-A local homeomorphism `π : M → N`, such as a covering map, identifies the integral local
-homology of `M` at `x` with that of `N` at `π x` (`TauCeti.localHomologyIsoOfIsLocalHomeomorph`),
-and so identifies the local orientations of `M` at `x` with those of `N` at `π x`
-(`IsLocalHomeomorph.localOrientationEquiv`). For Hausdorff spaces modelled on the same
-finite-dimensional real normed space these identifications intertwine the transport of local
-orientations along paths
-(`IsLocalHomeomorph.localOrientationEquiv_localOrientationTransport`): transporting a local
-orientation of `M` along a path and reading it in `N` is reading it in `N` and transporting it
+A local homeomorphism $`\pi : M \to N`, such as a covering map, identifies the integral local
+homology of $`M` at $`x` with that of $`N` at $`\pi x`
+({name}`TauCeti.localHomologyIsoOfIsLocalHomeomorph`), and so identifies the local orientations of
+$`M` at $`x` with those of $`N` at $`\pi x` ({forward}`IsLocalHomeomorph.localOrientationEquiv`).
+For Hausdorff spaces modelled on the same finite-dimensional real normed space these identifications
+intertwine the transport of local orientations along paths
+({forward}`IsLocalHomeomorph.localOrientationEquiv_localOrientationTransport`): transporting a local
+orientation of $`M` along a path and reading it in $`N` is reading it in $`N` and transporting it
 along the image path. This is how orientations of a covering space are compared with transport of
 local orientations in the base, as for the orientation double cover of a manifold.
 
 ## Main definitions
 
-* `IsLocalHomeomorph.localOrientationEquiv`: the local orientations of `M` at `x` correspond to
-  those of `N` at `π x`.
+* {forward}`IsLocalHomeomorph.localOrientationEquiv`: the local orientations of $`M` at $`x`
+  correspond to those of $`N` at $`\pi x`.
 
 ## Main results
 
-* `IsLocalHomeomorph.localOrientationEquiv_trans`: the correspondence restricted along an open
-  embedding.
-* `IsLocalHomeomorph.localOrientationEquiv_eq_isOpenEmbedding_localOrientationEquiv`: for an
-  open embedding it is the correspondence of local orientations by excision.
-* `IsLocalHomeomorph.localOrientationEquiv_localOrientationTransport`: the correspondence
+* {forward}`IsLocalHomeomorph.localOrientationEquiv_trans`: the correspondence restricted along an
+  open embedding.
+* {forward}`IsLocalHomeomorph.localOrientationEquiv_eq_isOpenEmbedding_localOrientationEquiv`: for
+  an open embedding it is the correspondence of local orientations by excision.
+* {forward}`IsLocalHomeomorph.localOrientationEquiv_localOrientationTransport`: the correspondence
   intertwines the transport of local orientations along path classes.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3: local orientations, their transport, and the orientation double cover.
 -/
 
@@ -56,9 +59,9 @@ namespace IsLocalHomeomorph
 variable {M N : Type w} [TopologicalSpace M] [TopologicalSpace N] [T1Space M] [T1Space N]
   {π : M → N}
 
-/-- A local homeomorphism `π : M → N` of `T₁` spaces identifies the local orientations of `M` at
-`x` in degree `d` with those of `N` at `π x`, through the isomorphism of integral local homology
-induced by `π`. -/
+/-- A local homeomorphism $`\pi : M \to N` of $`T_1` spaces identifies the local orientations of
+{lean}`M` at {lean}`x` in degree {lean}`d` with those of {lean}`N` at {lean}`π x`, through the
+isomorphism of integral local homology induced by {lean}`π`. -/
 def localOrientationEquiv (hπ : IsLocalHomeomorph π) (x : M) (d : ℕ) :
     LocalOrientation M x d ≃ LocalOrientation N (π x) d :=
   LocalOrientation.equivOfIso
@@ -66,7 +69,7 @@ def localOrientationEquiv (hπ : IsLocalHomeomorph π) (x : M) (d : ℕ) :
       hπ x d)
 
 /-- On local homology classes, the correspondence of local orientations is the local homology
-isomorphism of `π`. -/
+isomorphism of {lean}`π`. -/
 @[simp]
 lemma coe_localOrientationEquiv (hπ : IsLocalHomeomorph π) (x : M) {d : ℕ}
     (z : LocalOrientation M x d) :
@@ -91,9 +94,10 @@ lemma localOrientationEquiv_neg (hπ : IsLocalHomeomorph π) (x : M) {d : ℕ}
     hπ.localOrientationEquiv x d (-z) = -hπ.localOrientationEquiv x d z :=
   LocalOrientation.equivOfIso_neg _ z
 
-/-- **The correspondence of local orientations along an open embedding.** For an open embedding
-`j : W → M` such that `π ∘ j` is an open embedding, the correspondence of local orientations of
-`j` at `w`, followed by that of `π` at `j w`, is the correspondence of `π ∘ j` at `w`. -/
+/-- *The correspondence of local orientations along an open embedding.* For an open embedding
+$`j : W \to M` such that $`\pi \circ j` is an open embedding, the correspondence of local
+orientations of {lean}`j` at {lean}`w`, followed by that of {lean}`π` at {lean}`j w`, is the
+correspondence of $`\pi \circ j` at {lean}`w`. -/
 @[simp]
 lemma localOrientationEquiv_trans (hπ : IsLocalHomeomorph π) {W : Type w} [TopologicalSpace W]
     {j : W → M} (hj : IsOpenEmbedding j) (hπj : IsOpenEmbedding (π ∘ j)) (w : W) (d : ℕ) :
@@ -104,7 +108,7 @@ lemma localOrientationEquiv_trans (hπ : IsLocalHomeomorph π) {W : Type w} [Top
       IsOpenEmbedding.coe_localOrientationEquiv, ← ConcreteCategory.comp_apply, ← Iso.trans_hom,
       localHomologyIsoOfIsOpenEmbedding_trans_localHomologyIsoOfIsLocalHomeomorph]
 
-/-- For an open embedding, the correspondence of local orientations of `π` as a local
+/-- For an open embedding, the correspondence of local orientations of {lean}`π` as a local
 homeomorphism is its correspondence as an open embedding. -/
 lemma localOrientationEquiv_eq_isOpenEmbedding_localOrientationEquiv
     (hπ : IsLocalHomeomorph π) (hπ' : IsOpenEmbedding π) (x : M) (d : ℕ) :
@@ -116,9 +120,9 @@ lemma localOrientationEquiv_eq_isOpenEmbedding_localOrientationEquiv
 variable [T2Space M] [T2Space N] {E : Type w} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [ChartedSpace E M] [ChartedSpace E N]
 
-/-- **Local homeomorphisms intertwine the transport of local orientations.** Reading the
-transport of a local orientation of `M` along a path class in `N` is transporting its reading in
-`N` along the image path class. -/
+/-- *Local homeomorphisms intertwine the transport of local orientations.* Reading the transport of
+a local orientation of {lean}`M` along a path class in {lean}`N` is transporting its reading in
+{lean}`N` along the image path class. -/
 theorem localOrientationEquiv_localOrientationTransport (hπ : IsLocalHomeomorph π) {d : ℕ}
     {x y : FundamentalGroupoid M} (f : x ⟶ y) (z : LocalOrientation M x.as d) :
     hπ.localOrientationEquiv y.as d (localOrientationTransport M E d f z) =

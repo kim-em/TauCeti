@@ -12,63 +12,71 @@ public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Smoot
 public import TauCeti.Geometry.Manifold.Orientation.Prod
 
 import TauCeti.Topology.Algebra.Module.Equiv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homological orientations of products of smooth oriented manifolds
 
-Let `o` be a smooth orientation of an `(m + 1)`-manifold `M` and `o'` one of an `(n + 1)`-manifold
-`N`. The product manifold `M × N` carries two homological orientations: that of the smooth product
-orientation `o.prod o'` (`TauCeti.Manifold.Orientation.prod`, which lists the tangent directions of
-`M` before those of `N`), and the product
-(`TauCeti.HomologicalOrientation.prod`) of the homological orientations of `o` and `o'`, whose local
-orientations are local cross products. They differ by the Koszul sign: at every point the second
-is `(-1) ^ ((m + 1) (n + 1))` times the first
-(`TauCeti.Manifold.Orientation.coe_prod_toHomologicalOrientation_apply`), so they agree when
-`(m + 1) (n + 1)` is even and are opposite when it is odd
-(`TauCeti.Manifold.Orientation.toHomologicalOrientation_prod_of_even`,
-`TauCeti.Manifold.Orientation.toHomologicalOrientation_prod_of_odd`). At a point both are read in
-the preferred charts, where this is the chart comparison
-`TauCeti.localHomologyCross_localOrientationOfOrientedChart`.
+Let $`o` be a smooth orientation of an $`(m + 1)`-manifold $`M` and $`o'` one of an
+$`(n + 1)`-manifold $`N`. The product manifold $`M \times N` carries two homological orientations:
+that of the smooth product orientation {name}`TauCeti.Manifold.Orientation.prod` of $`o` and $`o'`
+({name}`TauCeti.Manifold.Orientation.prod`, which lists the tangent directions of $`M` before those
+of $`N`), and the product ({name}`TauCeti.HomologicalOrientation.prod`) of the homological
+orientations of $`o` and $`o'`, whose local orientations are local cross products. They differ by
+the Koszul sign: at every point the second is $`(-1)^{(m + 1) (n + 1)}` times the first
+({forward}`TauCeti.Manifold.Orientation.coe_prod_toHomologicalOrientation_apply`), so they agree
+when $`(m + 1) (n + 1)` is even and are opposite when it is odd
+({forward}`TauCeti.Manifold.Orientation.toHomologicalOrientation_prod_of_even`,
+{forward}`TauCeti.Manifold.Orientation.toHomologicalOrientation_prod_of_odd`). At a point both are
+read in the preferred charts, where this is the chart comparison
+{name}`TauCeti.localHomologyCross_localOrientationOfOrientedChart`.
 
-For compact `M` and `N` the fundamental class of `o.prod o'` is therefore
-`(-1) ^ ((m + 1) (n + 1)) [M] × [N]`
-(`TauCeti.Manifold.Orientation.intFundamentalClass_toHomologicalOrientation_prod`), by the product
-formula `TauCeti.HomologicalOrientation.intFundamentalClass_prod` for homological orientations.
+For compact $`M` and $`N` the fundamental class of $`o \times o'` is therefore
+$`(-1)^{(m + 1) (n + 1)} [M] \times [N]`
+({forward}`TauCeti.Manifold.Orientation.intFundamentalClass_toHomologicalOrientation_prod`), by the
+product formula {name}`TauCeti.HomologicalOrientation.intFundamentalClass_prod` for homological
+orientations.
 
-**The product of a circle with a manifold.** Orient `ℝ / pℤ` by its positive orientation, on which
-the time form `dt_p` is positive and whose fundamental class is minus the circuit class
-(`AddCircle.intFundamentalClass_toHomologicalOrientation_orientation`). Then `ℝ / pℤ × Y`,
-oriented by the circle direction followed by an orientation of a compact `(n + 1)`-manifold `Y`,
-has fundamental class `(-1) ^ n [ℝ / pℤ] × [Y]`
-(`AddCircle.intFundamentalClass_toHomologicalOrientation_orientation_prod`). For a three-manifold
-`Y` the two signs cancel: the four-manifold `ℝ / pℤ × Y`, oriented by `ds` followed by `Y`, has
-fundamental class `[ℝ / pℤ] × [Y]`. This is the orientation of the product four-manifolds
-`S¹ × Y` on which Seiberg–Witten invariants are compared with counts of closed orbits, so cup
-products and Poincaré pairings evaluated on the cross product `[ℝ / pℤ] × [Y]` are those of the
-smooth orientation. For `Y` the circle `ℝ / qℤ`, `n = 0` and `[Y] = -[ℝ / qℤ]`, so the torus
-`ℝ / pℤ × ℝ / qℤ`, oriented by the product of the positive orientations of its circles, has
-fundamental class `-([ℝ / pℤ] × [ℝ / qℤ])`
-(`AddCircle.intFundamentalClass_toHomologicalOrientation_orientation_prod_orientation`).
+*The product of a circle with a manifold.* Orient $`\mathbb{R} / p\mathbb{Z}` by its positive
+orientation, on which the time form $`dt_p` is positive and whose fundamental class is minus the
+circuit class ({name}`AddCircle.intFundamentalClass_toHomologicalOrientation_orientation`). Then
+$`\mathbb{R} / p\mathbb{Z} \times Y`, oriented by the circle direction followed by an orientation of
+a compact $`(n + 1)`-manifold $`Y`, has fundamental class
+$`(-1)^n [\mathbb{R} / p\mathbb{Z}] \times [Y]`
+({forward}`AddCircle.intFundamentalClass_toHomologicalOrientation_orientation_prod`). For a
+three-manifold $`Y` the two signs cancel: the four-manifold $`\mathbb{R} / p\mathbb{Z} \times Y`,
+oriented by $`ds` followed by $`Y`, has fundamental class $`[\mathbb{R} / p\mathbb{Z}] \times [Y]`.
+This is the orientation of the product four-manifolds $`S^1 \times Y` on which Seiberg–Witten
+invariants are compared with counts of closed orbits, so cup products and Poincaré pairings
+evaluated on the cross product $`[\mathbb{R} / p\mathbb{Z}] \times [Y]` are those of the smooth
+orientation. For $`Y` the circle $`\mathbb{R} / q\mathbb{Z}`, $`n = 0` and
+$`[Y] = -[\mathbb{R} / q\mathbb{Z}]`, so the torus
+$`\mathbb{R} / p\mathbb{Z} \times \mathbb{R} / q\mathbb{Z}`, oriented by the product of the positive
+orientations of its circles, has fundamental class
+$`-([\mathbb{R} / p\mathbb{Z}] \times [\mathbb{R} / q\mathbb{Z}])`
+({forward}`AddCircle.intFundamentalClass_toHomologicalOrientation_orientation_prod_orientation`).
 
 ## Main results
 
-* `TauCeti.Manifold.Orientation.coe_prod_toHomologicalOrientation_apply`: the product of the
-  homological orientations is the Koszul sign times the homological orientation of the product.
-* `TauCeti.Manifold.Orientation.toHomologicalOrientation_prod_of_even`,
-  `TauCeti.Manifold.Orientation.toHomologicalOrientation_prod_of_odd`: the two orientations agree
-  or are opposite according to the parity of `(m + 1) (n + 1)`.
-* `TauCeti.Manifold.Orientation.intFundamentalClass_toHomologicalOrientation_prod`: the
+* {forward}`TauCeti.Manifold.Orientation.coe_prod_toHomologicalOrientation_apply`: the product of
+  the homological orientations is the Koszul sign times the homological orientation of the product.
+* {forward}`TauCeti.Manifold.Orientation.toHomologicalOrientation_prod_of_even`,
+  {forward}`TauCeti.Manifold.Orientation.toHomologicalOrientation_prod_of_odd`: the two orientations
+  agree or are opposite according to the parity of $`(m + 1) (n + 1)`.
+* {forward}`TauCeti.Manifold.Orientation.intFundamentalClass_toHomologicalOrientation_prod`: the
   fundamental class of a product orientation.
-* `AddCircle.intFundamentalClass_toHomologicalOrientation_orientation_prod`: the fundamental class
-  of `ℝ / pℤ × Y`.
-* `AddCircle.intFundamentalClass_toHomologicalOrientation_orientation_prod_orientation`: the
-  fundamental class of the torus `ℝ / pℤ × ℝ / qℤ`.
+* {forward}`AddCircle.intFundamentalClass_toHomologicalOrientation_orientation_prod`: the
+  fundamental class of $`\mathbb{R} / p\mathbb{Z} \times Y`.
+* {forward}`AddCircle.intFundamentalClass_toHomologicalOrientation_orientation_prod_orientation`:
+  the fundamental class of the torus $`\mathbb{R} / p\mathbb{Z} \times \mathbb{R} / q\mathbb{Z}`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3 (orientations and fundamental classes) and Section 3.B (the cross product).
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 15 (product
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 15 (product
   orientations).
 -/
 
@@ -91,11 +99,11 @@ variable {M N E E' H H' : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [Fini
 
 namespace Manifold.Orientation
 
-/-- **The homological product of smooth orientations.** For smooth orientations `o` of an
-`(m + 1)`-manifold `M` and `o'` of an `(n + 1)`-manifold `N`, the product of their homological
-orientations (`TauCeti.HomologicalOrientation.prod`), built from local cross products, is
-`(-1) ^ ((m + 1) (n + 1))` times the homological orientation of the product orientation
-`o.prod o'`, which lists the tangent directions of `M` before those of `N`. -/
+/-- *The homological product of smooth orientations.* For smooth orientations {lean}`o` of an
+$`(m + 1)`-manifold {lean}`M` and {lean}`o'` of an $`(n + 1)`-manifold {lean}`N`, the product of
+their homological orientations ({name}`TauCeti.HomologicalOrientation.prod`), built from local cross
+products, is $`(-1)^{(m + 1) (n + 1)}` times the homological orientation of the product orientation
+{lean}`o.prod o'`, which lists the tangent directions of {lean}`M` before those of {lean}`N`. -/
 theorem coe_prod_toHomologicalOrientation_apply (hE : finrank ℝ E = m + 1)
     (hE' : finrank ℝ E' = n + 1) (o : Manifold.Orientation I M (Fin (m + 1)))
     (o' : Manifold.Orientation I' N (Fin (n + 1))) (p : M × N) :
@@ -149,7 +157,7 @@ theorem coe_prod_toHomologicalOrientation_apply (hE : finrank ℝ E = m + 1)
   exact (hω _ _).symm
 
 
-/-- If `(m + 1) (n + 1)` is even, the homological orientation of the product orientation is the
+/-- If $`(m + 1) (n + 1)` is even, the homological orientation of the product orientation is the
 product of the homological orientations. -/
 theorem toHomologicalOrientation_prod_of_even (hE : finrank ℝ E = m + 1)
     (hE' : finrank ℝ E' = n + 1) (hEE' : finrank ℝ (E × E') = m + 1 + n + 1)
@@ -160,7 +168,7 @@ theorem toHomologicalOrientation_prod_of_even (hE : finrank ℝ E = m + 1)
   HomologicalOrientation.ext fun p ↦ Subtype.ext <| by
     rw [coe_prod_toHomologicalOrientation_apply hE hE' o o' p, h.neg_one_pow, one_smul]
 
-/-- If `(m + 1) (n + 1)` is odd, for instance for a circle and a three-manifold, the homological
+/-- If $`(m + 1) (n + 1)` is odd, for instance for a circle and a three-manifold, the homological
 orientation of the product orientation is the reversal of the product of the homological
 orientations. -/
 theorem toHomologicalOrientation_prod_of_odd (hE : finrank ℝ E = m + 1)
@@ -174,10 +182,10 @@ theorem toHomologicalOrientation_prod_of_odd (hE : finrank ℝ E = m + 1)
       coe_prod_toHomologicalOrientation_apply hE hE' o o' p, h.neg_one_pow, neg_one_zsmul,
       neg_neg]
 
-/-- **The fundamental class of a product orientation.** For smooth orientations `o` of a compact
-`(m + 1)`-manifold `M` and `o'` of a compact `(n + 1)`-manifold `N`, the integral fundamental
-class of the product orientation `o.prod o'` is `(-1) ^ ((m + 1) (n + 1))` times the cross product
-`[M] × [N]` of the fundamental classes. -/
+/-- *The fundamental class of a product orientation.* For smooth orientations {lean}`o` of a compact
+$`(m + 1)`-manifold {lean}`M` and {lean}`o'` of a compact $`(n + 1)`-manifold {lean}`N`, the
+integral fundamental class of the product orientation {lean}`o.prod o'` is $`(-1)^{(m + 1) (n + 1)}`
+times the cross product $`[M] \times [N]` of the fundamental classes. -/
 theorem intFundamentalClass_toHomologicalOrientation_prod [CompactSpace M] [CompactSpace N]
     (hE : finrank ℝ E = m + 1) (hE' : finrank ℝ E' = n + 1)
     (hEE' : finrank ℝ (E × E') = m + 1 + n + 1) (o : Manifold.Orientation I M (Fin (m + 1)))
@@ -211,11 +219,12 @@ variable (p : ℝ) [Fact (0 < p)] {Y E' H' : Type} [NormedAddCommGroup E'] [Norm
   [T2Space Y] [CompactSpace Y] [ChartedSpace H' Y] [IsManifold I' 1 Y] [ChartedSpace E' Y]
   [ChartedSpace (ℝ × E') (AddCircle p × Y)] {n : ℕ}
 
-/-- **The fundamental class of `S¹ × Y`.** For a compact `(n + 1)`-manifold `Y` oriented by `o'`,
-the product `ℝ / pℤ × Y`, oriented by the positive orientation of the circle (on which `dt_p` is
-positive) followed by `o'`, has integral fundamental class `(-1) ^ n` times the cross product
-`[ℝ / pℤ] × [Y]` of the circuit class with the fundamental class of `Y`. For a three-manifold `Y`
-it is `[ℝ / pℤ] × [Y]`. -/
+/-- *The fundamental class of $`S^1 \times Y`.* For a compact $`(n + 1)`-manifold {lean}`Y` oriented
+by {lean}`o'`, the product $`\mathbb{R} / p\mathbb{Z} \times Y`, oriented by the positive
+orientation of the circle (on which $`dt_p` is positive) followed by {lean}`o'`, has integral
+fundamental class $`(-1)^n` times the cross product $`[\mathbb{R} / p\mathbb{Z}] \times [Y]` of the
+circuit class with the fundamental class of {lean}`Y`. For a three-manifold {lean}`Y` it is
+$`[\mathbb{R} / p\mathbb{Z}] \times [Y]`. -/
 theorem intFundamentalClass_toHomologicalOrientation_orientation_prod (hE' : finrank ℝ E' = n + 1)
     (o' : Manifold.Orientation I' Y (Fin (n + 1)))
     (h : finrank ℝ (ℝ × E') = 0 + 1 + n + 1) :
@@ -234,10 +243,11 @@ theorem intFundamentalClass_toHomologicalOrientation_orientation_prod (hE' : fin
     rw [zero_add, one_mul, pow_succ, mul_neg_one]
   rw [hk, neg_zsmul, zsmul_neg, neg_neg]
 
-/-- **The fundamental class of the parameter torus.** For positive periods `p` and `q`, the torus
-`ℝ / pℤ × ℝ / qℤ`, oriented by the product of the positive orientations of its circles, has
-integral fundamental class `-([ℝ / pℤ] × [ℝ / qℤ])`, minus the ordered cross product
-`TauCeti.addCircleProdFundamentalClass` of the circuit classes. -/
+/-- *The fundamental class of the parameter torus.* For positive periods {lean}`p` and {lean}`q`,
+the torus $`\mathbb{R} / p\mathbb{Z} \times \mathbb{R} / q\mathbb{Z}`, oriented by the product of
+the positive orientations of its circles, has integral fundamental class
+$`-([\mathbb{R} / p\mathbb{Z}] \times [\mathbb{R} / q\mathbb{Z}])`, minus the ordered cross product
+{name}`TauCeti.addCircleProdFundamentalClass` of the circuit classes. -/
 theorem intFundamentalClass_toHomologicalOrientation_orientation_prod_orientation (q : ℝ)
     [Fact (0 < q)] [ChartedSpace (ℝ × ℝ) (AddCircle p × AddCircle q)]
     (h : finrank ℝ (ℝ × ℝ) = 1 + 1) :

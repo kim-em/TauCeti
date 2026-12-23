@@ -9,97 +9,111 @@ public import TauCeti.Algebra.Homology.Monoidal.Homology.Connecting
 public import TauCeti.AlgebraicTopology.Singular.Kunneth.Basic
 public import TauCeti.AlgebraicTopology.Singular.Relative
 public import TauCeti.AlgebraicTopology.Singular.Triple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative cross product and the relative Künneth theorem for singular homology
 
-Let `X` and `Y` be topological spaces and `B ⊆ X`. The product pair `(X, B) × Y` is
-`(X × Y, B × Y)`; here `B × Y` is written as the preimage `fst⁻¹(B)` of `B` under the first
-projection, so that the pair is `TopPair.ofSubset (Prod.fst ⁻¹' B)`. The shuffle map
-`C(X; R) ⊗ C(Y; S) ⟶ C(X × Y; R ⊗ S)` (`TopCat.shuffle`) carries `C(B; R) ⊗ C(Y; S)` into the
-singular chains of `fst⁻¹(B)`, so it descends to the **relative shuffle map**
-(`TopCat.shuffleRel`)
+Let $`X` and $`Y` be topological spaces and $`B \subseteq X`. The product pair $`(X, B) \times Y` is
+$`(X \times Y, B \times Y)`; here $`B \times Y` is written as the preimage
+$`\operatorname{fst}^{-1}(B)` of $`B` under the first projection, so that the pair is
+{name}`TopPair.ofSubset` applied to $`\operatorname{fst}^{-1}(B)`. The shuffle map
+$`C(X; R) \otimes C(Y; S) \longrightarrow C(X \times Y; R \otimes S)` ({name}`TopCat.shuffle`)
+carries $`C(B; R) \otimes C(Y; S)` into the singular chains of $`\operatorname{fst}^{-1}(B)`, so it
+descends to the *relative shuffle map* ({forward}`TopCat.shuffleRel`)
 
-`C(X, B; R) ⊗ C(Y; S) ⟶ C(X × Y, fst⁻¹(B); R ⊗ S)`.
+$`C(X, B; R) \otimes C(Y; S) \longrightarrow C(X \times Y, \operatorname{fst}^{-1}(B); R \otimes S)`.
 
-The inclusion `C(B; R) ⟶ C(X; R)` splits in each degree, so tensoring on the right with
-`C(Y; S)` preserves the short exact sequence `C(B) ⟶ C(X) ⟶ C(X, B)`. The three shuffle maps form
-a morphism from this tensored sequence to the sequence of the pair `(X × Y, fst⁻¹(B))`
-(`TopCat.shuffleShortComplexMap`). The absolute shuffle maps are quasi-isomorphisms by the
-Eilenberg–Zilber theorem, and `B × Y ⟶ fst⁻¹(B)` is a homeomorphism, so by the five lemma the
-relative shuffle map is a quasi-isomorphism (`TopCat.quasiIso_shuffleRel`). This is the
-**relative Eilenberg–Zilber theorem**, with the pair in the first factor.
+The inclusion $`C(B; R) \longrightarrow C(X; R)` splits in each degree, so tensoring on the right
+with $`C(Y; S)` preserves the short exact sequence
+$`C(B) \longrightarrow C(X) \longrightarrow C(X, B)`. The three shuffle maps form a morphism from
+this tensored sequence to the sequence of the pair $`(X \times Y, \operatorname{fst}^{-1}(B))`
+({forward}`TopCat.shuffleShortComplexMap`). The absolute shuffle maps are quasi-isomorphisms by the
+Eilenberg–Zilber theorem, and $`B \times Y \longrightarrow \operatorname{fst}^{-1}(B)` is a
+homeomorphism, so by the five lemma the relative shuffle map is a quasi-isomorphism
+({forward}`TopCat.quasiIso_shuffleRel`). This is the *relative Eilenberg–Zilber theorem*, with the
+pair in the first factor.
 
-On homology this gives the **relative cross product** (`TopCat.singularHomologyCrossRel`)
+On homology this gives the *relative cross product* ({forward}`TopCat.singularHomologyCrossRel`)
 
-`Hₚ(X, B; R) ⊗ H_q(Y; S) ⟶ Hₙ(X × Y, fst⁻¹(B); R ⊗ S)`, for `p + q = n`,
+$`H_p(X, B; R) \otimes H_q(Y; S) \longrightarrow H_n(X \times Y, \operatorname{fst}^{-1}(B); R \otimes S)`,
+for $`p + q = n`,
 
-which is compatible with the absolute cross product: the image of `a × b` in relative homology
-is the relative cross product of the image of `a` with `b`
-(`TopCat.singularHomologyCross_comp_singularHomologyπ`). It is also compatible with the
+which is compatible with the absolute cross product: the image of $`a \times b` in relative homology
+is the relative cross product of the image of $`a` with $`b`
+({forward}`TopCat.singularHomologyCross_comp_singularHomologyπ`). It is also compatible with the
 connecting morphisms of the long exact sequences of the pairs: the connecting morphism of
-`(X, B) × Y` sends `a × b` to `δ a × b` (`TopCat.singularHomologyCrossRel_comp_singularHomologyδ`),
-because the shuffle maps form a morphism of short exact sequences and the connecting morphism of
-the tensored sequence is computed by `HomologicalComplex.homologyCross_comp_δ_right`.
+$`(X, B) \times Y` sends $`a \times b` to $`\delta a \times b`
+({forward}`TopCat.singularHomologyCrossRel_comp_singularHomologyδ`), because the shuffle maps form a
+morphism of short exact sequences and the connecting morphism of the tensored sequence is computed
+by {name}`HomologicalComplex.homologyCross_comp_δ_right`.
 
-The relative Künneth map `⨁_{p + q = n} Hₚ(X, B; R) ⊗ H_q(Y; S) ⟶ Hₙ(X × Y, fst⁻¹(B); R ⊗ S)`
-(`TopCat.singularHomologyKunnethRel`) is an isomorphism exactly when the algebraic Künneth map of
-the chain complexes is (`TopCat.isIso_singularHomologyKunnethRel_iff`), for instance over a
-commutative semisimple ring such as a field (`TopCat.isIso_singularHomologyKunnethRel`). Whenever
-the cycles of the two chain complexes split off their terms, for instance for projective
-coefficients over a principal ideal domain, it is a split monomorphism
-(`TopCat.isSplitMono_singularHomologyKunnethRel`), so the relative cross product is injective
-(`TopCat.mono_singularHomologyCrossRel`).
+The relative Künneth map
+$`\bigoplus_{p + q = n} H_p(X, B; R) \otimes H_q(Y; S) \longrightarrow H_n(X \times Y, \operatorname{fst}^{-1}(B); R \otimes S)`
+({forward}`TopCat.singularHomologyKunnethRel`) is an isomorphism exactly when the algebraic Künneth
+map of the chain complexes is ({forward}`TopCat.isIso_singularHomologyKunnethRel_iff`), for instance
+over a commutative semisimple ring such as a field
+({forward}`TopCat.isIso_singularHomologyKunnethRel`). Whenever the cycles of the two chain complexes
+split off their terms, for instance for projective coefficients over a principal ideal domain, it is
+a split monomorphism ({forward}`TopCat.isSplitMono_singularHomologyKunnethRel`), so the relative
+cross product is injective ({forward}`TopCat.mono_singularHomologyCrossRel`).
 
 The chain-level constructions and the relative cross product are stated for coefficients in any
 abelian monoidal category with coproducts, as for the absolute Künneth map
-(`TopCat.singularHomologyKunneth`); only the splitting results are specific to modules over a
+({name}`TopCat.singularHomologyKunneth`); only the splitting results are specific to modules over a
 commutative ring.
 
-The pair is written with a subset rather than an arbitrary `TopPair` because relative homology
+The pair is written with a subset rather than an arbitrary {name}`TopPair` because relative homology
 modulo the complement of a fibre, which this cross product is used to compute, is stated for
-pairs of the form `TopPair.ofSubset`.
+pairs of the form {name}`TopPair.ofSubset`.
 
-This adapts the relative cubical cross product `TauCeti.cubicalCrossProductRel`
-(`TauCeti/AlgebraicTopology/Singular/Cubical/Kunneth/Relative.lean`), which has the pair in the
-second factor, to the simplicial shuffle map, with the pair in the first factor.
+This adapts the relative cubical cross product
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.Kunneth.Relative")}`TauCeti.cubicalCrossProductRel`
+({module -checked}`TauCeti.AlgebraicTopology.Singular.Cubical.Kunneth.Relative`), which has the pair
+in the second factor, to the simplicial shuffle map, with the pair in the first factor.
 
 ## Main definitions
 
-* `TopCat.shuffleRel`: the relative shuffle map `C(X, B; R) ⊗ C(Y; S) ⟶ C(X × Y, fst⁻¹(B))`.
-* `TopCat.singularHomologyCrossRel`: the relative cross product in singular homology, and
-  `TopCat.singularHomologyCrossRelOfInclusion`: its version for nested subspaces.
-* `TopCat.singularHomologyKunnethRel`: the relative Künneth map, and
-  `TopCat.singularHomologyKunnethRelIso`: the relative Künneth isomorphism when the cycles and the
-  homology split off.
+* {forward}`TopCat.shuffleRel`: the relative shuffle map
+  $`C(X, B; R) \otimes C(Y; S) \longrightarrow C(X \times Y, \operatorname{fst}^{-1}(B))`.
+* {forward}`TopCat.singularHomologyCrossRel`: the relative cross product in singular homology, and
+  {forward}`TopCat.singularHomologyCrossRelOfInclusion`: its version for nested subspaces.
+* {forward}`TopCat.singularHomologyKunnethRel`: the relative Künneth map, and
+  {forward}`TopCat.singularHomologyKunnethRelIso`: the relative Künneth isomorphism when the cycles
+  and the homology split off.
 
 ## Main results
 
-* `TopCat.quasiIso_shuffleRel`: the relative Eilenberg–Zilber theorem.
-* `TopCat.shuffleRel_naturality`, `TopCat.singularHomologyCrossRel_naturality`: naturality in maps
-  of pairs `(X, B) ⟶ (X', B')` and in maps `Y ⟶ Y'`.
-* `TopCat.singularHomologyCross_comp_singularHomologyπ`: the absolute cross product followed by
-  the map to relative homology is the relative cross product of the image of the first factor.
-* `TopCat.singularHomologyCrossRel_comp_singularHomologyδ`: the connecting morphism of the pair
-  `(X, B) × Y` on a relative cross product.
-* `TopCat.isIso_singularHomologyKunnethRel`: the relative Künneth theorem.
-* `TopCat.isSplitMono_singularHomologyKunnethRel`, `TopCat.mono_singularHomologyCrossRel`: the
-  relative Künneth map is a split monomorphism, and the relative cross product injective, when the
-  cycles split off.
-* `TopCat.isIso_singularHomologyCrossRel_of_isZero`: the relative cross product is an isomorphism
-  when the cycles and the homology split off and the pair has relative homology in one degree only.
-* `TopCat.whiskerRight_singularHomologyπ_comp_singularHomologyCrossRelOfInclusion`,
-  `TopCat.singularHomologyCrossRelOfInclusion_comp_singularHomologyδ`,
-  `TopCat.whiskerRight_singularHomologyδ_comp_singularHomologyCrossRelOfInclusion`: the relative
-  cross product `TopCat.singularHomologyCrossRelOfInclusion` for nested subspaces `s ⊆ t` of `Y`
-  and the subspaces of `Y × F` with the points of `s × F` and `t × F`, on absolute classes, and
-  under the connecting maps of pairs and of triples.
+* {forward}`TopCat.quasiIso_shuffleRel`: the relative Eilenberg–Zilber theorem.
+* {forward}`TopCat.shuffleRel_naturality`, {forward}`TopCat.singularHomologyCrossRel_naturality`:
+  naturality in maps of pairs $`(X, B) \longrightarrow (X', B')` and in maps
+  $`Y \longrightarrow Y'`.
+* {forward}`TopCat.singularHomologyCross_comp_singularHomologyπ`: the absolute cross product
+  followed by the map to relative homology is the relative cross product of the image of the first
+  factor.
+* {forward}`TopCat.singularHomologyCrossRel_comp_singularHomologyδ`: the connecting morphism of the
+  pair $`(X, B) \times Y` on a relative cross product.
+* {forward}`TopCat.isIso_singularHomologyKunnethRel`: the relative Künneth theorem.
+* {forward}`TopCat.isSplitMono_singularHomologyKunnethRel`,
+  {forward}`TopCat.mono_singularHomologyCrossRel`: the relative Künneth map is a split monomorphism,
+  and the relative cross product injective, when the cycles split off.
+* {forward}`TopCat.isIso_singularHomologyCrossRel_of_isZero`: the relative cross product is an
+  isomorphism when the cycles and the homology split off and the pair has relative homology in one
+  degree only.
+* {forward}`TopCat.whiskerRight_singularHomologyπ_comp_singularHomologyCrossRelOfInclusion`,
+  {forward}`TopCat.singularHomologyCrossRelOfInclusion_comp_singularHomologyδ`,
+  {forward}`TopCat.whiskerRight_singularHomologyδ_comp_singularHomologyCrossRelOfInclusion`: the
+  relative cross product {forward}`TopCat.singularHomologyCrossRelOfInclusion` for nested subspaces
+  $`s \subseteq t` of $`Y` and the subspaces of $`Y \times F` with the points of $`s \times F` and
+  $`t \times F`, on absolute classes, and under the connecting maps of pairs and of triples.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.B, the relative cross product and the relative Künneth formula.
-* E. H. Spanier, *Algebraic Topology*, Chapter 5, Section 3.
+* E. H. Spanier, _Algebraic Topology_, Chapter 5, Section 3.
 -/
 
 public section
@@ -126,17 +140,18 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [MonoidalCategory C] [Monoida
 
 omit [∀ (T : C) (J : Type w), PreservesColimitsOfShape (Discrete J) (tensorLeft T)]
   [∀ (T : C) (J : Type w), PreservesColimitsOfShape (Discrete J) (tensorRight T)] in
-/-- Tensoring on the right with `C(Y; S)` preserves the short exact sequence
-`C(B; R) ⟶ C(X; R) ⟶ C(X, B; R)` of singular chains of the pair `(X, B)`, since the inclusion of
-the singular chains of `B` splits in each degree. -/
+/-- Tensoring on the right with $`C(Y; S)` preserves the short exact sequence
+$`C(B; R) \longrightarrow C(X; R) \longrightarrow C(X, B; R)` of singular chains of the pair
+$`(X, B)`, since the inclusion of the singular chains of {lean}`B` splits in each degree. -/
 theorem shortExact_tensorRightShortComplex_singularChainComplexShortComplex :
     (tensorRightShortComplex ((toSSet.obj Y).chainComplex S)
       ((TopPair.ofSubset B).singularChainComplexShortComplex R)).ShortExact :=
   shortExact_tensorRightShortComplex _ _
     ((TopPair.ofSubset B).shortExact_singularChainComplexShortComplex R)
 
-/-- On `C(B; R) ⊗ C(Y; S)` the shuffle map is the shuffle map of `B` and `Y` followed by the map
-induced by `B × Y ≅ fst⁻¹(B)` and the inclusion of `fst⁻¹(B)` into `X × Y`. -/
+/-- On $`C(B; R) \otimes C(Y; S)` the shuffle map is the shuffle map of {lean}`B` and {lean}`Y`
+followed by the map induced by $`B \times Y \cong \operatorname{fst}^{-1}(B)` and the inclusion of
+$`\operatorname{fst}^{-1}(B)` into $`X \times Y`. -/
 @[reassoc]
 theorem chainComplexMap_tensorHom_id_shuffle :
     (SSet.chainComplexMap (toSSet.map (TopPair.ofSubset B).map) R ⊗ₘ
@@ -151,8 +166,9 @@ theorem chainComplexMap_tensorHom_id_shuffle :
   simp only [← CategoryTheory.Functor.map_comp, prodPreimageFstIso_hom_comp_map]
   rfl
 
-/-- The shuffle map carries `C(B; R) ⊗ C(Y; S)` into the chains of `fst⁻¹(B)`, which vanish in
-the relative chains of `(X × Y, fst⁻¹(B))`. -/
+/-- The shuffle map carries $`C(B; R) \otimes C(Y; S)` into the chains of
+$`\operatorname{fst}^{-1}(B)`, which vanish in the relative chains of
+$`(X \times Y, \operatorname{fst}^{-1}(B))`. -/
 private theorem shuffle_cokernel_condition :
     (SSet.chainComplexMap (toSSet.map (TopPair.ofSubset B).map) R ⊗ₘ
         𝟙 ((toSSet.obj Y).chainComplex S)) ≫ shuffle X Y R S ≫
@@ -167,9 +183,11 @@ private theorem shuffle_cokernel_condition :
       ((congrArg (_ ≫ ·) (TopPair.chainComplexMap_comp_singularChainComplexπ _ _)).trans
         comp_zero))).trans comp_zero)))
 
-/-- **The relative shuffle map** `C(X, B; R) ⊗ C(Y; S) ⟶ C(X × Y, fst⁻¹(B); R ⊗ S)`, induced by
-the shuffle map `C(X; R) ⊗ C(Y; S) ⟶ C(X × Y; R ⊗ S)` on the cokernels; it is characterized by
-`TopCat.singularChainComplexπ_tensorHom_id_shuffleRel`. -/
+/-- *The relative shuffle map*
+$`C(X, B; R) \otimes C(Y; S) \longrightarrow C(X \times Y, \operatorname{fst}^{-1}(B); R \otimes S)`,
+induced by the shuffle map $`C(X; R) \otimes C(Y; S) \longrightarrow C(X \times Y; R \otimes S)` on
+the cokernels; it is characterized by
+{forward}`TopCat.singularChainComplexπ_tensorHom_id_shuffleRel`. -/
 def shuffleRel :
     (TopPair.ofSubset B).singularChainComplex R ⊗ (toSSet.obj Y).chainComplex S ⟶
       (TopPair.ofSubset (fst X Y ⁻¹' B)).singularChainComplex (R ⊗ S) :=
@@ -177,8 +195,9 @@ def shuffleRel :
   have := hS.epi_g
   hS.exact.gIsCokernel.desc (CokernelCofork.ofπ _ (shuffle_cokernel_condition X Y B R S))
 
-/-- The relative shuffle map is induced by the shuffle map: on `C(X; R) ⊗ C(Y; S)` it is the
-shuffle map followed by the projection to the relative chains of `(X × Y, fst⁻¹(B))`. -/
+/-- The relative shuffle map is induced by the shuffle map: on $`C(X; R) \otimes C(Y; S)` it is the
+shuffle map followed by the projection to the relative chains of
+$`(X \times Y, \operatorname{fst}^{-1}(B))`. -/
 @[reassoc (attr := simp)]
 theorem singularChainComplexπ_tensorHom_id_shuffleRel :
     ((TopPair.ofSubset B).singularChainComplexπ R ⊗ₘ
@@ -189,8 +208,8 @@ theorem singularChainComplexπ_tensorHom_id_shuffleRel :
   have := hS.epi_g
   hS.exact.gIsCokernel.fac _ WalkingParallelPair.one
 
-/-- **Naturality of the relative shuffle map** in maps of pairs `(X, B) ⟶ (X', B')` and in maps
-`Y ⟶ Y'`. -/
+/-- *Naturality of the relative shuffle map* in maps of pairs $`(X, B) \longrightarrow (X', B')` and
+in maps $`Y \longrightarrow Y'`. -/
 @[reassoc]
 theorem shuffleRel_naturality {X' Y' : TopCat.{w}} {B' : Set X'} (f : X ⟶ X')
     (hf : Set.MapsTo f B B') (g : Y ⟶ Y') :
@@ -240,9 +259,11 @@ theorem shuffleRel_naturality {X' Y' : TopCat.{w}} {B' : Set X'} (f : X ⟶ X')
         ((congrArg (· ≫ _) (singularChainComplexπ_tensorHom_id_shuffleRel X Y B R S).symm).trans
           (Category.assoc _ _ _)))
 
-/-- The morphism of short exact sequences from `(C(B) ⟶ C(X) ⟶ C(X, B)) ⊗ C(Y)` to
-`C(fst⁻¹(B)) ⟶ C(X × Y) ⟶ C(X × Y, fst⁻¹(B))` given by the shuffle maps, the first one followed
-by the map induced by `B × Y ≅ fst⁻¹(B)`. -/
+/-- The morphism of short exact sequences from
+$`(C(B) \longrightarrow C(X) \longrightarrow C(X, B)) \otimes C(Y)` to
+$`C(\operatorname{fst}^{-1}(B)) \longrightarrow C(X \times Y) \longrightarrow C(X \times Y, \operatorname{fst}^{-1}(B))`
+given by the shuffle maps, the first one followed by the map induced by
+$`B \times Y \cong \operatorname{fst}^{-1}(B)`. -/
 def shuffleShortComplexMap :
     tensorRightShortComplex ((toSSet.obj Y).chainComplex S)
         ((TopPair.ofSubset B).singularChainComplexShortComplex R) ⟶
@@ -271,9 +292,10 @@ theorem shuffleShortComplexMap_τ₃ :
     (shuffleShortComplexMap X Y B R S).τ₃ = shuffleRel X Y B R S :=
   (rfl)
 
-/-- **The relative Eilenberg–Zilber theorem**: the relative shuffle map
-`C(X, B; R) ⊗ C(Y; S) ⟶ C(X × Y, fst⁻¹(B); R ⊗ S)` is a quasi-isomorphism. By the five lemma, this
-follows from the absolute Eilenberg–Zilber theorem for `B × Y` and `X × Y`. -/
+/-- *The relative Eilenberg–Zilber theorem*: the relative shuffle map
+$`C(X, B; R) \otimes C(Y; S) \longrightarrow C(X \times Y, \operatorname{fst}^{-1}(B); R \otimes S)`
+is a quasi-isomorphism. By the five lemma, this follows from the absolute Eilenberg–Zilber theorem
+for $`B \times Y` and $`X \times Y`. -/
 instance quasiIso_shuffleRel : QuasiIso (shuffleRel X Y B R S) :=
   HomologySequence.quasiIso_τ₃ (shuffleShortComplexMap X Y B R S)
     (shortExact_tensorRightShortComplex_singularChainComplexShortComplex X Y B R S)
@@ -292,9 +314,10 @@ variable (p q n : ℕ) (h : p + q = n)
   [PreservesColimitsOfShape WalkingParallelPair
     (tensorRight (((toSSet.obj Y).chainComplex S).X ((ComplexShape.down ℕ).prev q)))]
 
-/-- **The relative cross product** `Hₚ(X, B; R) ⊗ H_q(Y; S) ⟶ Hₙ(X × Y, fst⁻¹(B); R ⊗ S)` for
-`p + q = n`: the cross product of the chain complexes `C(X, B; R)` and `C(Y; S)` followed by the
-map induced by the relative shuffle map. -/
+/-- *The relative cross product*
+$`H_p(X, B; R) \otimes H_q(Y; S) \longrightarrow H_n(X \times Y, \operatorname{fst}^{-1}(B); R \otimes S)`
+for $`p + q = n`: the cross product of the chain complexes $`C(X, B; R)` and $`C(Y; S)` followed by
+the map induced by the relative shuffle map. -/
 def singularHomologyCrossRel :
     (TopPair.ofSubset B).singularHomology R p ⊗ ((singularHomologyFunctor _ q).obj S).obj Y ⟶
       (TopPair.ofSubset (fst X Y ⁻¹' B)).singularHomology (R ⊗ S) n :=
@@ -309,8 +332,8 @@ theorem singularHomologyCrossRel_def :
         p q n h ≫ homologyMap (shuffleRel X Y B R S) n :=
   (rfl)
 
-/-- **Naturality of the relative cross product** in maps of pairs `(X, B) ⟶ (X', B')` and in maps
-`Y ⟶ Y'`: `f_* a × g_* b = (f × g)_* (a × b)`. -/
+/-- *Naturality of the relative cross product* in maps of pairs $`(X, B) \longrightarrow (X', B')`
+and in maps $`Y \longrightarrow Y'`: $`f_* a \times g_* b = (f \times g)_* (a \times b)`. -/
 @[reassoc]
 theorem singularHomologyCrossRel_naturality {X' Y' : TopCat.{w}} {B' : Set X'} (f : X ⟶ X')
     (hf : Set.MapsTo f B B') (g : Y ⟶ Y')
@@ -336,9 +359,10 @@ theorem singularHomologyCrossRel_naturality {X' Y' : TopCat.{w}} {B' : Set X'} (
       ((congrArg (homologyMap · n) (shuffleRel_naturality X Y B R S f hf g)).trans
         (homologyMap_comp _ _ n)))).trans (Category.assoc _ _ _).symm
 
-/-- **The relative cross product of an absolute class.** Mapping the cross product `a × b` of
-`a ∈ Hₚ(X; R)` and `b ∈ H_q(Y; S)` to the relative homology of `(X × Y, fst⁻¹(B))` gives the
-relative cross product of the image of `a` in `Hₚ(X, B; R)` with `b`. -/
+/-- *The relative cross product of an absolute class.* Mapping the cross product $`a \times b` of
+$`a \in H_p(X; R)` and $`b \in H_q(Y; S)` to the relative homology of
+$`(X \times Y, \operatorname{fst}^{-1}(B))` gives the relative cross product of the image of $`a` in
+$`H_p(X, B; R)` with $`b`. -/
 @[reassoc]
 theorem singularHomologyCross_comp_singularHomologyπ
     [PreservesColimitsOfShape WalkingParallelPair
@@ -359,11 +383,15 @@ theorem singularHomologyCross_comp_singularHomologyπ
     (congrArg (_ ≫ ·) (homologyMap_comp _ _ n)).trans <| (Category.assoc _ _ _).symm.trans <|
     (congrArg (· ≫ homologyMap (shuffleRel X Y B R S) n) hn.symm).trans (Category.assoc _ _ _)
 
-/-- **The connecting morphism on a relative cross product.** The connecting morphism
-`Hₙ(X × Y, fst⁻¹(B)) ⟶ Hₙ₋₁(fst⁻¹(B))` of the pair `(X, B) × Y` sends the relative cross product
-`a × b` of `a ∈ Hₚ(X, B; R)` and `b ∈ H_q(Y; S)` to `δ a × b`, where `δ a ∈ Hₚ₋₁(B; R)` is the
-connecting morphism of `(X, B)` and `δ a × b ∈ Hₙ₋₁(B × Y; R ⊗ S)` is carried to `fst⁻¹(B)` by
-`B × Y ≅ fst⁻¹(B)`. There is no sign, since the pair is the first factor. -/
+/-- *The connecting morphism on a relative cross product.* The connecting morphism
+$`H_n(X \times Y, \operatorname{fst}^{-1}(B)) \longrightarrow H_{n-1}(\operatorname{fst}^{-1}(B))`
+of the pair $`(X, B) \times Y` sends the relative cross product $`a \times b` of
+$`a \in H_p(X, B; R)` and $`b \in H_q(Y; S)` to $`\delta a \times b`, where
+$`\delta a \in H_{p-1}(B; R)` is the connecting morphism of $`(X, B)` and
+$`\delta a \times b \in H_{n-1}(B \times Y; R \otimes S)` is carried to
+$`\operatorname{fst}^{-1}(B)` by $`B \times Y \cong \operatorname{fst}^{-1}(B)`. There is no sign,
+since the pair is the first factor.
+-/
 @[reassoc]
 theorem singularHomologyCrossRel_comp_singularHomologyδ {p' n' : ℕ} (hp : p' + 1 = p)
     (h' : p' + q = n')
@@ -420,10 +448,10 @@ variable (n : ℕ)
   [∀ q, PreservesColimitsOfShape WalkingParallelPair
     (tensorRight (((toSSet.obj Y).chainComplex S).X ((ComplexShape.down ℕ).prev q)))]
 
-/-- **The relative Künneth map**
-`⨁_{p + q = n} Hₚ(X, B; R) ⊗ H_q(Y; S) ⟶ Hₙ(X × Y, fst⁻¹(B); R ⊗ S)`: the algebraic Künneth map of
-the chain complexes `C(X, B; R)` and `C(Y; S)` followed by the map induced by the relative shuffle
-map. -/
+/-- *The relative Künneth map*
+$`\bigoplus_{p + q = n} H_p(X, B; R) \otimes H_q(Y; S) \longrightarrow H_n(X \times Y, \operatorname{fst}^{-1}(B); R \otimes S)`:
+the algebraic Künneth map of the chain complexes $`C(X, B; R)` and $`C(Y; S)` followed by the map
+induced by the relative shuffle map. -/
 def singularHomologyKunnethRel :
     GradedObject.Monoidal.tensorObj (fun p ↦ (TopPair.ofSubset B).singularHomology R p)
         (fun q ↦ ((singularHomologyFunctor _ q).obj S).obj Y) n ⟶
@@ -449,7 +477,7 @@ theorem ι_singularHomologyKunnethRel (p q : ℕ) (h : p + q = n) :
     ((toSSet.obj Y).chainComplex S) n p q h _
 
 /-- The relative Künneth map is an isomorphism exactly when the algebraic Künneth map of the
-chain complexes `C(X, B; R)` and `C(Y; S)` is, since the relative shuffle map is a
+chain complexes $`C(X, B; R)` and $`C(Y; S)` is, since the relative shuffle map is a
 quasi-isomorphism. -/
 theorem isIso_singularHomologyKunnethRel_iff :
     IsIso (singularHomologyKunnethRel X Y B R S n) ↔
@@ -466,10 +494,11 @@ section Split
 
 variable {k : Type w} [CommRing k] (X Y : TopCat.{w}) (B : Set X) (R S : ModuleCat.{w} k)
 
-/-- **The relative Künneth theorem**: if the cycles of `C(X, B; R)` and `C(Y; S)` split off their
+/-- *The relative Künneth theorem*: if the cycles of $`C(X, B; R)` and $`C(Y; S)` split off their
 terms and their homology splits off their cycles, the relative Künneth map
-`⨁_{p + q = n} Hₚ(X, B; R) ⊗ H_q(Y; S) ⟶ Hₙ(X × Y, fst⁻¹(B); R ⊗ S)` is an isomorphism. This
-holds for all coefficient modules over a commutative semisimple ring, for instance a field. -/
+$`\bigoplus_{p + q = n} H_p(X, B; R) \otimes H_q(Y; S) \longrightarrow H_n(X \times Y, \operatorname{fst}^{-1}(B); R \otimes S)`
+is an isomorphism. This holds for all coefficient modules over a commutative semisimple ring, for
+instance a field. -/
 instance isIso_singularHomologyKunnethRel
     [∀ p, IsSplitMono (((TopPair.ofSubset B).singularChainComplex R).iCycles p)]
     [∀ p, IsSplitEpi (((TopPair.ofSubset B).singularChainComplex R).homologyπ p)]
@@ -478,9 +507,10 @@ instance isIso_singularHomologyKunnethRel
     IsIso (singularHomologyKunnethRel X Y B R S n) :=
   (isIso_singularHomologyKunnethRel_iff X Y B R S n).2 inferInstance
 
-/-- **The relative Künneth isomorphism**
-`⨁_{p + q = n} Hₚ(X, B; R) ⊗ H_q(Y; S) ≅ Hₙ(X × Y, fst⁻¹(B); R ⊗ S)` when the cycles and the
-homology of `C(X, B; R)` and `C(Y; S)` split off, for instance over a field. -/
+/-- *The relative Künneth isomorphism*
+$`\bigoplus_{p + q = n} H_p(X, B; R) \otimes H_q(Y; S) \cong H_n(X \times Y, \operatorname{fst}^{-1}(B); R \otimes S)`
+when the cycles and the homology of $`C(X, B; R)` and $`C(Y; S)` split off, for instance over a
+field. -/
 def singularHomologyKunnethRelIso
     [∀ p, IsSplitMono (((TopPair.ofSubset B).singularChainComplex R).iCycles p)]
     [∀ p, IsSplitEpi (((TopPair.ofSubset B).singularChainComplex R).homologyπ p)]
@@ -503,8 +533,8 @@ theorem singularHomologyKunnethRelIso_hom
 variable [∀ p, IsSplitMono (((TopPair.ofSubset B).singularChainComplex R).iCycles p)]
   [∀ q, IsSplitMono (((toSSet.obj Y).chainComplex S).iCycles q)]
 
-/-- **The relative Künneth map is a split monomorphism** when the cycles of `C(X, B; R)` and
-`C(Y; S)` split off their terms, for instance for projective coefficient modules over a principal
+/-- *The relative Künneth map is a split monomorphism* when the cycles of $`C(X, B; R)` and
+$`C(Y; S)` split off their terms, for instance for projective coefficient modules over a principal
 ideal domain. The retraction depends on chosen splittings of the cycles and need not be natural. -/
 theorem isSplitMono_singularHomologyKunnethRel (n : ℕ) :
     IsSplitMono (singularHomologyKunnethRel X Y B R S n) :=
@@ -513,20 +543,23 @@ theorem isSplitMono_singularHomologyKunnethRel (n : ℕ) :
   have := (quasiIsoAt_iff_isIso_homologyMap (shuffleRel X Y B R S) n).1 inferInstance
   inferInstanceAs (IsSplitMono (homologyKunneth _ _ n ≫ homologyMap (shuffleRel X Y B R S) n))
 
-/-- When the cycles of `C(X, B; R)` and `C(Y; S)` split off their terms, for instance over a
+/-- When the cycles of $`C(X, B; R)` and $`C(Y; S)` split off their terms, for instance over a
 commutative semisimple ring or for projective coefficients over a principal ideal domain, each
-relative cross product `Hₚ(X, B; R) ⊗ H_q(Y; S) ⟶ Hₙ(X × Y, fst⁻¹(B))` is a monomorphism: it is the
-inclusion of a summand followed by the relative Künneth map, a split monomorphism. -/
+relative cross product
+$`H_p(X, B; R) \otimes H_q(Y; S) \longrightarrow H_n(X \times Y, \operatorname{fst}^{-1}(B))` is a
+monomorphism: it is the inclusion of a summand followed by the relative Künneth map, a split
+monomorphism. -/
 instance mono_singularHomologyCrossRel (p q n : ℕ) (h : p + q = n) :
     Mono (singularHomologyCrossRel X Y B R S p q n h) :=
   have := isSplitMono_singularHomologyKunnethRel X Y B R S n
   ι_singularHomologyKunnethRel X Y B R S n p q h ▸ mono_comp _ _
 
-/-- **A relative cross product that is the whole relative Künneth map.** If the cycles and the
-homology of `C(X, B; R)` and `C(Y; S)` split off, for instance over a field, and `(X, B)` has no
-relative homology outside degree `p`, the relative cross product
-`Hₚ(X, B; R) ⊗ H_q(Y; S) ⟶ Hₙ(X × Y, fst⁻¹(B); R ⊗ S)` is an isomorphism: it is the summand
-`(p, q)` of the relative Künneth isomorphism, whose other summands vanish. -/
+/-- *A relative cross product that is the whole relative Künneth map.* If the cycles and the
+homology of $`C(X, B; R)` and $`C(Y; S)` split off, for instance over a field, and $`(X, B)` has no
+relative homology outside degree {lean}`p`, the relative cross product
+$`H_p(X, B; R) \otimes H_q(Y; S) \longrightarrow H_n(X \times Y, \operatorname{fst}^{-1}(B); R \otimes S)`
+is an isomorphism: it is the summand $`(p, q)` of the relative Künneth isomorphism, whose other
+summands vanish. -/
 theorem isIso_singularHomologyCrossRel_of_isZero
     [∀ p, IsSplitEpi (((TopPair.ofSubset B).singularChainComplex R).homologyπ p)]
     [∀ q, IsSplitEpi (((toSSet.obj Y).chainComplex S).homologyπ q)] (p q n : ℕ) (h : p + q = n)
@@ -542,20 +575,21 @@ end Split
 
 /-! ### The relative cross product for nested subspaces
 
-For nested subsets `s ⊆ t` of a space `Y` and subsets `s' ⊆ t'` of `Y × F` with the same points
-as `s × F` and `t × F`, the relative cross product of the pair `(t, s)` with `F` lands in the
-relative homology of `(t', s')`. -/
+For nested subsets $`s \subseteq t` of a space $`Y` and subsets $`s' \subseteq t'` of $`Y \times F`
+with the same points as $`s \times F` and $`t \times F`, the relative cross product of the pair
+$`(t, s)` with $`F` lands in the relative homology of $`(t', s')`. -/
 
 section OfInclusion
 
 variable {k : Type w} [CommRing k] {Y F : TopCat.{w}} {s t r : Set Y} {s' t' r' : Set ↑(Y ⊗ F)}
   (R S : ModuleCat.{w} k)
 
-/-- **The relative cross product for nested subspaces** `Hₐ(t, s; R) ⊗ H_b(F; S) ⟶
-Hₙ(t', s'; R ⊗ S)`: the relative cross product `TopCat.singularHomologyCrossRel` of the pair
-`(t, s)` with `F`, transported along the identifications of `(t, s)` with the pair of `t` and the
-preimage of `s` (`TopPair.ofSubsetPreimageValIso`), and of the product pair with `(t', s')`
-(`TopCat.prodSubspacePairIso`). -/
+/-- *The relative cross product for nested subspaces*
+$`H_a(t, s; R) \otimes H_b(F; S) \longrightarrow H_n(t', s'; R \otimes S)`: the relative cross
+product {name}`TopCat.singularHomologyCrossRel` of the pair $`(t, s)` with {lean}`F`, transported
+along the identifications of $`(t, s)` with the pair of {lean}`t` and the preimage of {lean}`s`
+({name}`TopPair.ofSubsetPreimageValIso`), and of the product pair with $`(t', s')`
+({name}`TopCat.prodSubspacePairIso`). -/
 def singularHomologyCrossRelOfInclusion (hst : s ⊆ t) (hst' : s' ⊆ t')
     (hs : ∀ x, x ∈ s' ↔ fst Y F x ∈ s) (ht : ∀ x, x ∈ t' ↔ fst Y F x ∈ t) (a b n : ℕ)
     (h : a + b = n) :
@@ -566,8 +600,8 @@ def singularHomologyCrossRelOfInclusion (hst : s ⊆ t) (hst' : s' ⊆ t')
     TopPair.singularHomologyMap (prodSubspacePairIso hst' hs ht).hom _ n
 
 /-- The relative cross product for nested subspaces is the relative cross product
-`TopCat.singularHomologyCrossRel` of `(t, s)` with `F`, transported along the identifications of
-the pairs. -/
+{name}`TopCat.singularHomologyCrossRel` of $`(t, s)` with {lean}`F`, transported along the
+identifications of the pairs. -/
 theorem singularHomologyCrossRelOfInclusion_def (hst : s ⊆ t) (hst' : s' ⊆ t')
     (hs : ∀ x, x ∈ s' ↔ fst Y F x ∈ s) (ht : ∀ x, x ∈ t' ↔ fst Y F x ∈ t) (a b n : ℕ)
     (h : a + b = n) :
@@ -577,9 +611,9 @@ theorem singularHomologyCrossRelOfInclusion_def (hst : s ⊆ t) (hst' : s' ⊆ t
         TopPair.singularHomologyMap (prodSubspacePairIso hst' hs ht).hom _ n :=
   (rfl)
 
-/-- **The relative cross product for nested subspaces of an absolute class.** The relative cross
-product of the image in `Hₐ(t, s; R)` of a class of `Hₐ(t; R)` is the image in relative homology
-of the absolute cross product, carried to `t'` by `TopCat.prodSubspaceMap`. -/
+/-- *The relative cross product for nested subspaces of an absolute class.* The relative cross
+product of the image in $`H_a(t, s; R)` of a class of $`H_a(t; R)` is the image in relative homology
+of the absolute cross product, carried to {lean}`t'` by {name}`TopCat.prodSubspaceMap`. -/
 @[reassoc]
 theorem whiskerRight_singularHomologyπ_comp_singularHomologyCrossRelOfInclusion (hst : s ⊆ t)
     (hst' : s' ⊆ t') (hs : ∀ x, x ∈ s' ↔ fst Y F x ∈ s) (ht : ∀ x, x ∈ t' ↔ fst Y F x ∈ t)
@@ -605,9 +639,9 @@ theorem whiskerRight_singularHomologyπ_comp_singularHomologyCrossRelOfInclusion
   rw [← comp_whiskerRight_assoc, h₁]
   exact ((reassoc_of% h₂) _).symm.trans (congrArg (_ ≫ ·) h₃.symm)
 
-/-- **The connecting map of a pair on a relative cross product for nested subspaces.** The
-connecting map of the pair `(r', t')` sends the relative cross product `a × b` to the absolute
-cross product `∂a × b`, carried to `t'` by `TopCat.prodSubspaceMap`. -/
+/-- *The connecting map of a pair on a relative cross product for nested subspaces.* The connecting
+map of the pair $`(r', t')` sends the relative cross product $`a \times b` to the absolute cross
+product $`\partial a \times b`, carried to {lean}`t'` by {name}`TopCat.prodSubspaceMap`. -/
 @[reassoc]
 theorem singularHomologyCrossRelOfInclusion_comp_singularHomologyδ (htr : t ⊆ r)
     (htr' : t' ⊆ r') (ht : ∀ x, x ∈ t' ↔ fst Y F x ∈ t) (hr : ∀ x, x ∈ r' ↔ fst Y F x ∈ r)
@@ -662,10 +696,11 @@ theorem singularHomologyCrossRelOfInclusion_comp_singularHomologyδ (htr : t ⊆
   exact (congrArg (_ ≫ ·) (((singularHomologyFunctor _ n).obj (R ⊗ S)).map_comp _ _).symm).trans
     ((((singularHomologyFunctor _ n).obj _).map_comp _ _).symm.trans (congrArg _ h₅))
 
-/-- **The relative cross product for nested subspaces commutes with the connecting maps of
-triples.** For nested subsets `s ⊆ t ⊆ r` and the corresponding subsets `s' ⊆ t' ⊆ r'` of `Y × F`,
-the connecting map `H_{n+1}(r', t') ⟶ Hₙ(t', s')` of the triple sends `a × b` to `∂a × b`, where
-`∂` is the connecting map of the triple `(r, t, s)`. -/
+/-- *The relative cross product for nested subspaces commutes with the connecting maps of triples.*
+For nested subsets $`s \subseteq t \subseteq r` and the corresponding subsets
+$`s' \subseteq t' \subseteq r'` of $`Y \times F`, the connecting map
+$`H_{n+1}(r', t') \longrightarrow H_n(t', s')` of the triple sends $`a \times b` to
+$`\partial a \times b`, where $`\partial` is the connecting map of the triple $`(r, t, s)`. -/
 theorem whiskerRight_singularHomologyδ_comp_singularHomologyCrossRelOfInclusion (hst : s ⊆ t)
     (htr : t ⊆ r) (hst' : s' ⊆ t') (htr' : t' ⊆ r') (hs : ∀ x, x ∈ s' ↔ fst Y F x ∈ s)
     (ht : ∀ x, x ∈ t' ↔ fst Y F x ∈ t) (hr : ∀ x, x ∈ r' ↔ fst Y F x ∈ r) (a b n : ℕ)

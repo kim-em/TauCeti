@@ -7,6 +7,8 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Compact
 
+set_option doc.verso true
+
 /-!
 # Gluing parallel sections of local homology
 
@@ -23,7 +25,7 @@ formula for manifolds with boundary, are separate matters.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.3, Lemma 3.27 and Theorem 3.26.
+* A. Hatcher, _Algebraic Topology_, Section 3.3, Lemma 3.27 and Theorem 3.26.
 -/
 
 public section
@@ -72,7 +74,7 @@ theorem existsUnique_localHomologyRestriction_eq_of_invariant {n : ℕ}
 
 /-- On a compact manifold, a parallel family of top-dimensional local classes is the family of
 local values of exactly one absolute singular homology class under
-`singularHomologyToLocalHomology`. -/
+{name}`singularHomologyToLocalHomology`. -/
 theorem existsUnique_singularHomology_localHomologyRestriction_eq_of_invariant [CompactSpace M]
     {n : ℕ} (hn : finrank ℝ E = n)
     (α : ∀ x : M, (localHomology N {x} n : ModuleCat.{w} Λ))

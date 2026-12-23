@@ -7,48 +7,52 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Fibration.Skeleton
 public import TauCeti.AlgebraicTopology.Singular.FilteredSpace.Skeleton
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence of the Serre spectral sequence over a CW complex
 
-Let `p : E ⟶ B` be a Serre fibration and `C ⊆ B` a relative CW complex. Filtering `E` by the
-preimages `E_i = p⁻¹(C^(i))` of the skeleta (`TauCeti.preimageSkeleton`) gives the spectral
-sequence `TauCeti.filteredSpaceSpectralSequence` of a filtered space, the Serre spectral sequence
-`TauCeti.TopCat.serreSpectralSequence` of `p`. It is the spectral sequence of the spectral object
-`TauCeti.TopCat.serreSpectralObject`, whose abutment carries the induced filtration of the homology
-of `E`. This file proves that it is a first-quadrant spectral sequence and that, over a CW complex,
-it converges strongly to the homology of `E`.
+Let $`p : E \longrightarrow B` be a Serre fibration and $`C \subseteq B` a relative CW complex.
+Filtering $`E` by the preimages $`E_i = p^{-1}(C^i)` of the skeleta
+({name}`TauCeti.preimageSkeleton`) gives the spectral sequence
+{name}`TauCeti.filteredSpaceSpectralSequence` of a filtered space, the Serre spectral sequence
+{forward}`TauCeti.TopCat.serreSpectralSequence` of $`p`. It is the spectral sequence of the spectral
+object {forward}`TauCeti.TopCat.serreSpectralObject`, whose abutment carries the induced filtration
+of the homology of $`E`. This file proves that it is a first-quadrant spectral sequence and that,
+over a CW complex, it converges strongly to the homology of $`E`.
 
-Everything rests on the vanishing `Hₙ(E_{i+1}, E_i; R) = 0` for `n ≤ i`
-(`TauCeti.TopCat.isZero_singularHomology_preimageSkeleton_succ`). It is the vanishing
-`TauCeti.TopCat.isZero_singularHomology_preimage_skeletonLT` for the skeletal filtration of a Serre
-fibration, read in the indexing of `TauCeti.preimageSkeleton`: a Serre fibration pulls the
-`i`-connected pair of consecutive skeleta back to an `i`-connected pair.
+Everything rests on the vanishing $`H_n(E_{i+1}, E_i; R) = 0` for $`n \le i`
+({forward}`TauCeti.TopCat.isZero_singularHomology_preimageSkeleton_succ`). It is the vanishing
+{name}`TauCeti.TopCat.isZero_singularHomology_preimage_skeletonLT` for the skeletal filtration of a
+Serre fibration, read in the indexing of {name}`TauCeti.preimageSkeleton`: a Serre fibration pulls
+the $`i`-connected pair of consecutive skeleta back to an $`i`-connected pair.
 
-* **First quadrant.** The object at `(a, b)` on the first page (numbered `2`) is
-  `Hₙ(E_{b+1}, E_b; R)` with `a + b = -n`, so it vanishes when `0 ≤ a + 2b`
-  (`TauCeti.TopCat.isZero_serreSpectralSequence_page_two_X`). In the classical homological indexing
-  `E¹_{d,t} = H_{d+t}(E_d, E_{d-1}; R)` with `d = b + 1`, this is the vanishing for `t < 0`. It
-  also vanishes when `b ≤ -2`, where `E_b = E_{b+1} = p⁻¹(X⁻¹)`
-  (`TauCeti.TopCat.isZero_serreSpectralSequence_page_two_X_of_snd_le_neg_two`).
-* **Finite filtration of the abutment.** Over a CW complex `K` containing the image of `p`, with no
-  finiteness or dimension bound, the induced filtration `F_b Hₙ(E; R)` of the abutment is
-  everything from `b = n` on
-  (`TauCeti.TopCat.isIso_serreSpectralObject_abutmentFiltrationι`, which holds over relative CW
-  complexes as well). For an absolute CW complex it vanishes below `0` because `E_{-1}`
-  is empty (`TauCeti.TopCat.isZero_serreSpectralObject_abutmentFiltration`), so in each degree it
-  is finite, exhaustive and separated.
-* **Strong convergence.** On every late enough page the object at `(a, b)` is the graded piece
-  `F_{b+1} H / F_b H` of the filtration of `H_{-(a+b)}(E; R)`
-  (`TauCeti.TopCat.serreSpectralSequencePageXIsoGraded`).
+* *First quadrant.* The object at $`(a, b)` on the first page (numbered $`2`) is
+  $`H_n(E_{b+1}, E_b; R)` with $`a + b = -n`, so it vanishes when $`0 \le a + 2b`
+  ({forward}`TauCeti.TopCat.isZero_serreSpectralSequence_page_two_X`). In the classical homological
+  indexing $`E^1_{d,t} = H_{d+t}(E_d, E_{d-1}; R)` with $`d = b + 1`, this is the vanishing for
+  $`t < 0`. It also vanishes when $`b \le -2`, where $`E_b = E_{b+1} = p^{-1}(X^{-1})`
+  ({forward}`TauCeti.TopCat.isZero_serreSpectralSequence_page_two_X_of_snd_le_neg_two`).
+* *Finite filtration of the abutment.* Over a CW complex $`K` containing the image of $`p`, with no
+  finiteness or dimension bound, the induced filtration $`F_b H_n(E; R)` of the abutment is
+  everything from $`b = n` on
+  ({forward}`TauCeti.TopCat.isIso_serreSpectralObject_abutmentFiltrationι`, which holds over
+  relative CW complexes as well). For an absolute CW complex it vanishes below $`0` because
+  $`E_{-1}` is empty ({forward}`TauCeti.TopCat.isZero_serreSpectralObject_abutmentFiltration`), so
+  in each degree it is finite, exhaustive and separated.
+* *Strong convergence.* On every late enough page the object at $`(a, b)` is the graded piece
+  $`F_{b+1} H / F_b H` of the filtration of $`H_{-(a+b)}(E; R)`
+  ({forward}`TauCeti.TopCat.serreSpectralSequencePageXIsoGraded`).
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   425–505, Chapter II.
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   Theorem 2.6 and Section 5.1.
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 5.1 (the Serre spectral sequence).
 -/
 
@@ -68,19 +72,20 @@ section Defs
 
 variable {E B : _root_.TopCat.{u}} [T2Space B]
 
-/-- **The Serre spectral sequence** of `p : E ⟶ B` over a relative CW complex `C ⊆ B`, with
-coefficients in `R`: the spectral sequence `TauCeti.filteredSpaceSpectralSequence` of the
-filtration of `E` by the preimages `p⁻¹(C^(i))` of the skeleta (`TauCeti.preimageSkeleton`). -/
+/-- *The Serre spectral sequence* of $`p : E \longrightarrow B` over a relative CW complex
+$`C \subseteq B`, with coefficients in {lean}`R`: the spectral sequence
+{name}`TauCeti.filteredSpaceSpectralSequence` of the filtration of {lean}`E` by the preimages
+$`p^{-1}(C^i)` of the skeleta ({name}`TauCeti.preimageSkeleton`). -/
 abbrev serreSpectralSequence (C : Set B) {D : Set B} [RelCWComplex C D] (p : E ⟶ B)
     (R : Type u) [Ring R] :=
   filteredSpaceSpectralSequence (ModuleCat.of R R) (monotone_preimageSkeleton (C := C) p)
 
-/-- **The spectral object of the Serre spectral sequence** of `p : E ⟶ B` over a relative CW
-complex `C ⊆ B`, with coefficients in `R`: the spectral object of the filtration of the singular
-chains of `E` by the singular chains of the preimages of the skeleta. Its spectral sequence is
-`TauCeti.TopCat.serreSpectralSequence`, and its abutment in degree `-n` is `Hₙ(E; R)`
-(`TauCeti.chainFiltrationAbutmentIso`), filtered by the images of the homology of the preimages of
-the skeleta. -/
+/-- *The spectral object of the Serre spectral sequence* of $`p : E \longrightarrow B` over a
+relative CW complex $`C \subseteq B`, with coefficients in {lean}`R`: the spectral object of the
+filtration of the singular chains of {lean}`E` by the singular chains of the preimages of the
+skeleta. Its spectral sequence is {name}`TauCeti.TopCat.serreSpectralSequence`, and its abutment in
+degree $`-n` is $`H_n(E; R)` ({name}`TauCeti.chainFiltrationAbutmentIso`), filtered by the images of
+the homology of the preimages of the skeleta. -/
 abbrev serreSpectralObject (C : Set B) {D : Set B} [RelCWComplex C D] (p : E ⟶ B)
     (R : Type u) [Ring R] :=
   filteredSpaceSpectralObject (ModuleCat.of R R) (monotone_preimageSkeleton (C := C) p)
@@ -95,10 +100,10 @@ section Relative
 variable {C D : Set B} [RelCWComplex C D]
 
 include hp in
-/-- **The skeletal filtration of a Serre fibration has no homology below the cell dimension**:
-for the preimages `E_i = p⁻¹(C^(i))` of the skeleta, `Hₙ(E_{i+1}, E_i; R) = 0` whenever `n ≤ i`.
-This is `TauCeti.TopCat.isZero_singularHomology_preimage_skeletonLT` read in the indexing
-`TauCeti.preimageSkeleton` of the filtration. -/
+/-- *The skeletal filtration of a Serre fibration has no homology below the cell dimension*: for the
+preimages $`E_i = p^{-1}(C^i)` of the skeleta, $`H_n(E_{i+1}, E_i; R) = 0` whenever $`n \le i`. This
+is {name}`TauCeti.TopCat.isZero_singularHomology_preimage_skeletonLT` read in the indexing
+{name}`TauCeti.preimageSkeleton` of the filtration. -/
 theorem isZero_singularHomology_preimageSkeleton_succ (i : ℤ) (n : ℕ) (hn : n ≤ i) :
     IsZero ((TopPair.ofInclusion (monotone_preimageSkeleton (C := C) p (Int.le_add_one le_rfl) :
       preimageSkeleton C p i ⊆ preimageSkeleton C p (i + 1))).singularHomology
@@ -113,11 +118,11 @@ theorem isZero_singularHomology_preimageSkeleton_succ (i : ℤ) (n : ℕ) (hn : 
 
 include hp in
 variable (C) in
-/-- **The Serre spectral sequence is a first-quadrant spectral sequence.** The object at
-`pq = (a, b)` on the first page (numbered `2`) of the spectral sequence of the filtration of `E` by
-the preimages of the skeleta vanishes when `0 ≤ a + 2b`. In the classical homological indexing
-`E¹_{d,t} = H_{d+t}(E_d, E_{d-1}; R)`, with `d = b + 1` and `d + t = -(a + b)`, this is the
-vanishing of `E¹_{d,t}` for `t < 0`. -/
+/-- *The Serre spectral sequence is a first-quadrant spectral sequence.* The object at {lean}`pq`
+$`= (a, b)` on the first page (numbered $`2`) of the spectral sequence of the filtration of
+{lean}`E` by the preimages of the skeleta vanishes when $`0 \le a + 2b`. In the classical
+homological indexing $`E^1_{d,t} = H_{d+t}(E_d, E_{d-1}; R)`, with $`d = b + 1` and
+$`d + t = -(a + b)`, this is the vanishing of $`E^1_{d,t}` for $`t < 0`. -/
 theorem isZero_serreSpectralSequence_page_two_X (pq : ℤ × ℤ) (h : 0 ≤ pq.1 + 2 * pq.2) :
     IsZero (((serreSpectralSequence C p R).page 2).X pq) := by
   rcases lt_or_ge 0 (pq.1 + pq.2) with hpos | hneg
@@ -128,9 +133,10 @@ theorem isZero_serreSpectralSequence_page_two_X (pq : ℤ × ℤ) (h : 0 ≤ pq.
         (monotone_preimageSkeleton p) pq pq.2 (pq.2 + 1) rfl rfl _ rfl n (by lia))
 
 variable (C) in
-/-- **The Serre spectral sequence vanishes below the row `b = -1`.** The object at `pq = (a, b)` on
-the first page (numbered `2`) vanishes when `b ≤ -2`: the two stages `E_b` and `E_{b+1}` of the
-filtration involved are both the preimage `p⁻¹(X⁻¹)` of the bottom skeleton. -/
+/-- *The Serre spectral sequence vanishes below the row $`b = -1`.* The object at {lean}`pq`
+$`= (a, b)` on the first page (numbered $`2`) vanishes when $`b \le -2`: the two stages $`E_b` and
+$`E_{b+1}` of the filtration involved are both the preimage $`p^{-1}(X^{-1})` of the bottom
+skeleton. -/
 theorem isZero_serreSpectralSequence_page_two_X_of_snd_le_neg_two (pq : ℤ × ℤ) (hb : pq.2 ≤ -2) :
     IsZero (((serreSpectralSequence C p R).page 2).X pq) := by
   rcases lt_or_ge 0 (pq.1 + pq.2) with h | h
@@ -144,11 +150,11 @@ theorem isZero_serreSpectralSequence_page_two_X_of_snd_le_neg_two (pq : ℤ × �
 
 include hp in
 variable (C) in
-/-- **The filtration of the abutment of the Serre spectral sequence reaches everything in finitely
-many steps.** Let `p : E ⟶ B` be a Serre fibration with values in a relative CW complex `C ⊆ B`,
-with no finiteness or dimension bound on `C`. In degree `n`, every piece `F_b Hₙ(E; R)` with
-`n ≤ b` of the filtration of the abutment, the image of the homology of the preimage of the
-`b`-skeleton, is everything. -/
+/-- *The filtration of the abutment of the Serre spectral sequence reaches everything in finitely
+many steps.* Let $`p : E \longrightarrow B` be a Serre fibration with values in a relative CW
+complex $`C \subseteq B`, with no finiteness or dimension bound on {lean}`C`. In degree {lean}`n`,
+every piece $`F_b H_n(E; R)` with $`n \le b` of the filtration of the abutment, the image of the
+homology of the preimage of the {lean}`b`-skeleton, is everything. -/
 theorem isIso_serreSpectralObject_abutmentFiltrationι (hpC : range p ⊆ C) (n : ℕ) {b : ℤ}
     (hb : n ≤ b) :
     IsIso ((serreSpectralObject C p R).abutmentFiltrationι b (-n)) :=
@@ -165,20 +171,21 @@ variable {K : Set B} [CWComplex K]
 
 omit hp in
 variable (K p) in
-/-- **The filtration of the abutment of the Serre spectral sequence starts at `0`.** Over a CW
-complex `K ⊆ B`, the piece `F_b Hₙ(E; R)` of the filtration of the abutment vanishes for `b < 0`,
-since the preimage of the `b`-skeleton is empty. -/
+/-- *The filtration of the abutment of the Serre spectral sequence starts at $`0`.* Over a CW
+complex $`K \subseteq B`, the piece $`F_b H_n(E; R)` of the filtration of the abutment vanishes for
+$`b < 0`, since the preimage of the {lean}`b`-skeleton is empty. -/
 theorem isZero_serreSpectralObject_abutmentFiltration {b : ℤ} (hb : b < 0) (n : ℤ) :
     IsZero ((serreSpectralObject K p R).abutmentFiltration b n) :=
   CochainComplex.isZero_filtrationAbutmentFiltration _ _
     (singularChainFiltration_eq_bot (ModuleCat.of R R) (preimageSkeleton_eq_empty p hb)) n
 
-/-- **Strong convergence of the Serre spectral sequence over a CW complex.** Let `p : E ⟶ B` be a
-Serre fibration with values in a CW complex `K ⊆ B`, with no finiteness or dimension bound on `K`.
-On every page `r ≥ 2` with `b + 3 ≤ r` and `2 - a - 2b ≤ r`, the object at `pq = (a, b)` of the
-spectral sequence of the filtration of `E` by the preimages of the skeleta is the graded piece
-`F_{b+1} H / F_b H` of the induced filtration of the abutment in degree `a + b`, which is
-`H_{-(a+b)}(E; R)` by `TauCeti.chainFiltrationAbutmentIso`. -/
+/-- *Strong convergence of the Serre spectral sequence over a CW complex.* Let
+$`p : E \longrightarrow B` be a Serre fibration with values in a CW complex $`K \subseteq B`, with
+no finiteness or dimension bound on {lean}`K`. On every page $`r \ge 2` with $`b + 3 \le r` and
+$`2 - a - 2b \le r`, the object at {lean}`pq` $`= (a, b)` of the spectral sequence of the filtration
+of {lean}`E` by the preimages of the skeleta is the graded piece $`F_{b+1} H / F_b H` of the induced
+filtration of the abutment in degree $`a + b`, which is $`H_{-(a+b)}(E; R)` by
+{name}`TauCeti.chainFiltrationAbutmentIso`. -/
 def serreSpectralSequencePageXIsoGraded (hpK : range p ⊆ K) (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ)
     (hra : pq.2 + 3 ≤ r) (hrb : 2 - pq.1 - 2 * pq.2 ≤ r) :
     ((serreSpectralSequence K p R).page r).X pq ≅

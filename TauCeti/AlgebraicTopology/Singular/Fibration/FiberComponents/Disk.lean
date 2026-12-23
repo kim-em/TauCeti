@@ -11,64 +11,71 @@ public import TauCeti.AlgebraicTopology.Singular.Fibration.FiberComponents
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Coefficients
 public import TauCeti.Topology.Homotopy.Affine
 public import TauCeti.Topology.Homotopy.SerreFibration.Section
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fibre-class map of a Serre fibration over a disk
 
-Let `p : E ⟶ Dʳ` be a Serre fibration over the closed unit ball of a real normed space `V` of
-finite dimension `r`, with boundary sphere `Sʳ⁻¹`, and let `L` be the local system
-`x ↦ H₀(p⁻¹(x); M)` of zeroth homology of the fibres. The classes `[e]` of the points of `E` in
-their fibres form a flat section of the pullback of `L` to `E`
-(`TauCeti.TopCat.serreFiberClassSection`); pushing relative homology forward along it gives the
-**fibre-class map over the disk**
+Let $`p : E \longrightarrow D^r` be a Serre fibration over the closed unit ball of a real normed
+space $`V` of finite dimension $`r`, with boundary sphere $`S^{r-1}`, and let $`L` be the local
+system $`x \mapsto H_0(p^{-1}(x); M)` of zeroth homology of the fibres. The classes $`[e]` of the
+points of $`E` in their fibres form a flat section of the pullback of $`L` to $`E`
+({name}`TauCeti.TopCat.serreFiberClassSection`); pushing relative homology forward along it gives
+the *fibre-class map over the disk*
 
-`Hₙ(E, p⁻¹(Sʳ⁻¹); M) ⟶ Hₙ(Dʳ, Sʳ⁻¹; L)`
+$`H_n(E, p^{-1}(S^{r-1}); M) \longrightarrow H_n(D^r, S^{r-1}; L)`
 
-(`TauCeti.TopCat.serreDiskFiberClassMap`): a singular simplex `σ` of `E` goes to `p ∘ σ` with
-coefficient the class of its initial vertex in its fibre. This is the map that the fibre-class
-map `TauCeti.TopCat.serreFiberClassMap` from the row `q = 0` of the first page of the Serre
-spectral sequence to cellular chains with coefficients in `H₀(F)` restricts to over one cell. This
-file shows that it is an isomorphism in degree `r`
-(`TauCeti.TopCat.isIso_serreDiskFiberClassMap`), computing it on the classes carried by sections:
+({forward}`TauCeti.TopCat.serreDiskFiberClassMap`): a singular simplex $`\sigma` of $`E` goes to
+$`p \circ \sigma` with coefficient the class of its initial vertex in its fibre. This is the map
+that the fibre-class map {name}`TauCeti.TopCat.serreFiberClassMap` from the row $`q = 0` of the
+first page of the Serre spectral sequence to cellular chains with coefficients in $`H_0(F)`
+restricts to over one cell. This file shows that it is an isomorphism in degree $`r`
+({forward}`TauCeti.TopCat.isIso_serreDiskFiberClassMap`), computing it on the classes carried by
+sections:
 
 * a Serre fibration over the disk has a section through the path component of every point of the
-  central fibre (`TauCeti.TopCat.exists_section_of_mem_serreFibrations_closedBall`), lifting the
-  straight-line contraction of the disk (`TauCeti.HasHomotopyLiftingProperty.exists_section`);
-* for a section `s`, the composite of the map induced by `s` with the fibre-class map is, once the
-  local system `L` on the contractible disk is identified with the constant system at its fibre
-  `H₀(p⁻¹(0); M)` over the centre, the change of coefficients `M ⟶ H₀(p⁻¹(0); M)` along
-  `m ↦ m [s 0]` (`TauCeti.TopCat.singularHomologyMap_comp_serreDiskFiberClassMap`). Indeed the
-  flat section `x ↦ [s x]` is carried by transport to the constant section `[s 0]`, because the
-  path of the contraction from `x` to `0` lifts along `s`.
+  central fibre ({name}`TauCeti.TopCat.exists_section_of_mem_serreFibrations_closedBall`), lifting
+  the straight-line contraction of the disk
+  ({name}`TauCeti.HasHomotopyLiftingProperty.exists_section`);
+* for a section $`s`, the composite of the map induced by $`s` with the fibre-class map is, once the
+  local system $`L` on the contractible disk is identified with the constant system at its fibre
+  $`H_0(p^{-1}(0); M)` over the centre, the change of coefficients
+  $`M \longrightarrow H_0(p^{-1}(0); M)` along $`m \mapsto m [s 0]`
+  ({forward}`TauCeti.TopCat.singularHomologyMap_comp_serreDiskFiberClassMap`). Indeed the flat
+  section $`x \mapsto [s x]` is carried by transport to the constant section $`[s(0)]`, because the
+  path of the contraction from $`x` to $`0` lifts along $`s`.
 
-Both sides of the fibre-class map in degree `r` are identified with `H₀(p⁻¹(0); M)`, the source by
-the computation of the homology of a fibration over a disk
-(`TauCeti.TopCat.singularHomologyPreimageSphereIso`), the target by the same computation for the
-identity fibration, which is natural in the coefficient module
-(`TauCeti.TopCat.singularHomologyPreimageSphereIso_hom_coefficient_naturality`). Through a section
-`s` with `s 0` joined to `y`, the class of a point `y` of `p⁻¹(0)` goes to the class `[s 0]` of the
-coefficient module `H₀(p⁻¹(0); M)` at the centre, that is to `[y]`, so the fibre-class map becomes
-an isomorphism. This is the computation over a single cell on which the identification
-`E²_{n,0} ≅ Hₙ(B; H₀(F))` of the row `q = 0` of the second page of the Serre spectral sequence
-rests.
+Both sides of the fibre-class map in degree $`r` are identified with $`H_0(p^{-1}(0); M)`, the
+source by the computation of the homology of a fibration over a disk
+({name}`TauCeti.TopCat.singularHomologyPreimageSphereIso`), the target by the same computation for
+the identity fibration, which is natural in the coefficient module
+({name}`TauCeti.TopCat.singularHomologyPreimageSphereIso_hom_coefficient_naturality`). Through a
+section $`s` with $`s(0)` joined to $`y`, the class of a point $`y` of $`p^{-1}(0)` goes to the
+class $`[s(0)]` of the coefficient module $`H_0(p^{-1}(0); M)` at the centre, that is to $`[y]`, so
+the fibre-class map becomes an isomorphism. This is the computation over a single cell on which the
+identification $`E^2_{n,0} \cong H_n(B; H_0(F))` of the row $`q = 0` of the second page of the Serre
+spectral sequence rests.
 
 ## Main definitions
 
-* `TauCeti.TopCat.serreDiskFiberClassMap`: `Hₙ(E, p⁻¹(Sʳ⁻¹); M) ⟶ Hₙ(Dʳ, Sʳ⁻¹; H₀(F))`.
+* {forward}`TauCeti.TopCat.serreDiskFiberClassMap`:
+  $`H_n(E, p^{-1}(S^{r-1}); M) \longrightarrow H_n(D^r, S^{r-1}; H_0(F))`.
 
 ## Main results
 
-* `TauCeti.TopCat.singularHomologyMap_comp_serreDiskFiberClassMap`: the fibre-class map on the
-  classes carried by a section.
-* `TauCeti.TopCat.isIso_serreDiskFiberClassMap`: the fibre-class map over a disk is an
+* {forward}`TauCeti.TopCat.singularHomologyMap_comp_serreDiskFiberClassMap`: the fibre-class map on
+  the classes carried by a section.
+* {forward}`TauCeti.TopCat.isIso_serreDiskFiberClassMap`: the fibre-class map over a disk is an
   isomorphism in the degree of the disk.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   425–505, Chapter II.
 * A. Hatcher,
-  [*Spectral Sequences in Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf),
+  [_Spectral Sequences in Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf),
   Chapter 1 (the Serre spectral sequence with local coefficients).
 -/
 
@@ -89,11 +96,13 @@ variable {V : Type u} [NormedAddCommGroup V] {E : _root_.TopCat.{u}}
 
 variable (hp : serreFibrations p) {R : Type*} [Ring R] (M : ModuleCat.{u} R)
 
-/-- **The fibre-class map over a disk.** For a Serre fibration `p : E ⟶ Dʳ` over the closed unit
-ball, the pushforward `Hₙ(E, p⁻¹(Sʳ⁻¹); M) ⟶ Hₙ(Dʳ, Sʳ⁻¹; H₀(F))` of relative homology along the
-flat section `e ↦ [e]` (`TauCeti.TopCat.serreFiberClassSection`), with coefficients in the local
-system of zeroth homology of the fibres: a singular simplex `σ` of `E` goes to `p ∘ σ` with
-coefficient the class of its initial vertex in its fibre. -/
+/-- *The fibre-class map over a disk.* For a Serre fibration $`p : E \longrightarrow D^r` over the
+closed unit ball, the pushforward
+$`H_n(E, p^{-1}(S^{r-1}); M) \longrightarrow H_n(D^r, S^{r-1}; H_0(F))` of relative homology along
+the flat section $`e \mapsto [e]` ({name}`TauCeti.TopCat.serreFiberClassSection`), with coefficients
+in the local system of zeroth homology of the fibres: a singular simplex $`\sigma` of {lean}`E` goes
+to $`p \circ \sigma` with coefficient the class of its initial vertex in its fibre.
+-/
 def serreDiskFiberClassMap (n : ℕ) :
     (TopPair.ofSubset (p ⁻¹' {x | (x : V) ∈ sphere (0 : V) 1})).singularHomology M n ⟶
       (TopPair.ofSubset ((𝟙 (_root_.TopCat.of (closedBall (0 : V) 1))) ⁻¹'
@@ -114,9 +123,9 @@ lemma serreDiskFiberClassMap_def (n : ℕ) :
   (rfl)
 
 variable {hp M} in
-/-- Transport in the local system of zeroth fibre homology along a path `δ` of the disk sends the
-class of a point `e₀ = s (δ 0)` of a section `s` to the class of `s (δ 1)`: the path `s ∘ δ` lifts
-`δ`. -/
+/-- Transport in the local system of zeroth fibre homology along a path {lean}`δ` of the disk sends
+the class of a point {lean}`e₀ = s (δ 0)` of a section {lean}`s` to the class of {lean}`s (δ 1)`:
+the path $`s \circ \delta` lifts {lean}`δ`. -/
 private lemma singularHomology₀Section_comp_map_of_section
     {s : _root_.TopCat.of (closedBall (0 : V) 1) ⟶ E} (hs : s ≫ p = 𝟙 _)
     {b₀ b₁ : closedBall (0 : V) 1} (δ : Path b₀ b₁) {e₀ : E} (he₀ : p e₀ = b₀) (hse : s b₀ = e₀) :
@@ -131,12 +140,13 @@ private lemma singularHomology₀Section_comp_map_of_section
       (fun t ↦ ConcreteCategory.congr_hom hs (δ t)) he₀ (ConcreteCategory.congr_hom hs b₁)]
 
 variable {hp M} in
-/-- **The fibre-class map over a disk on the classes carried by a section.** Let `s` be a section
-of the Serre fibration `p : E ⟶ Dʳ`, and identify the local system `L = H₀(F)` on the disk with the
-constant system at its fibre `H₀(p⁻¹(0); M)` over the centre, by transport along a contraction `H`
-of the disk onto `0`. Then the map induced by `s` on `Hₙ(Dʳ, Sʳ⁻¹; M)` followed by the fibre-class
-map `TauCeti.TopCat.serreDiskFiberClassMap` is the change of coefficients along
-`M ⟶ H₀(p⁻¹(0); M)`, `m ↦ m [s 0]`. -/
+/-- *The fibre-class map over a disk on the classes carried by a section.* Let {lean}`s` be a
+section of the Serre fibration $`p : E \longrightarrow D^r`, and identify the local system
+$`L = H_0(F)` on the disk with the constant system at its fibre $`H_0(p^{-1}(0); M)` over the
+centre, by transport along a contraction {lean}`H` of the disk onto $`0`. Then the map induced by
+{lean}`s` on $`H_n(D^r, S^{r-1}; M)` followed by the fibre-class map
+{name}`TauCeti.TopCat.serreDiskFiberClassMap` is the change of coefficients along
+$`M \longrightarrow H_0(p^{-1}(0); M)`, $`m \mapsto m [s 0]`. -/
 theorem singularHomologyMap_comp_serreDiskFiberClassMap
     {s : _root_.TopCat.of (closedBall (0 : V) 1) ⟶ E} (hs : s ≫ p = 𝟙 _)
     (H : (ContinuousMap.id (closedBall (0 : V) 1)).Homotopy
@@ -174,10 +184,11 @@ theorem singularHomologyMap_comp_serreDiskFiberClassMap
     exact congrArg s (ConcreteCategory.congr_hom hs _)
 
 variable {hp} [NormedSpace ℝ V] [FiniteDimensional ℝ V] in
-/-- Under the identification of `Hᵣ(E, p⁻¹(Sʳ⁻¹); M)` with the zeroth homology of the fibre over
-the centre (`TauCeti.TopCat.singularHomologyPreimageSphereIso`), the class of a point `y` of that
-fibre is the image, under the map induced by a section `s` with `s 0` joined to `y`, of the class
-of the centre in the same identification for the identity fibration of the disk. -/
+/-- Under the identification of $`H_r(E, p^{-1}(S^{r-1}); M)` with the zeroth homology of the fibre
+over the centre ({name}`TauCeti.TopCat.singularHomologyPreimageSphereIso`), the class of a point
+{lean}`y` of that fibre is the image, under the map induced by a section {lean}`s` with {lean}`s 0`
+joined to {lean}`y`, of the class of the centre in the same identification for the identity
+fibration of the disk. -/
 private lemma singularHomology₀Section_comp_singularHomologyPreimageSphereIso_inv
     {s : _root_.TopCat.of (closedBall (0 : V) 1) ⟶ E} (hs : s ≫ p = 𝟙 _)
     {y : _root_.TopCat.of (p ⁻¹' {x | (x : V) = 0})}
@@ -210,11 +221,11 @@ private lemma singularHomology₀Section_comp_singularHomologyPreimageSphereIso_
   rw [Iso.comp_inv_eq, Category.assoc, hnat, Iso.inv_hom_id_assoc]
 
 variable {hp M} [NormedSpace ℝ V] [FiniteDimensional ℝ V] in
-/-- Read through the identification of `Hᵣ(Dʳ, Sʳ⁻¹; –)` with the zeroth homology of the centre
-(`TauCeti.TopCat.singularHomologyPreimageSphereIso` for the identity fibration of the disk), the
-map induced by a section `s`, followed by the fibre-class map and the trivialization of the local
-system along a contraction `H`, is the change of coefficients `M ⟶ H₀(p⁻¹(0); M)`,
-`m ↦ m [s 0]`, on the homology of that point. -/
+/-- Read through the identification of $`H_r(D^r, S^{r-1}; -)` with the zeroth homology of the
+centre ({name}`TauCeti.TopCat.singularHomologyPreimageSphereIso` for the identity fibration of the
+disk), the map induced by a section {lean}`s`, followed by the fibre-class map and the
+trivialization of the local system along a contraction {lean}`H`, is the change of coefficients
+$`M \longrightarrow H_0(p^{-1}(0); M)`, $`m \mapsto m [s 0]`, on the homology of that point. -/
 private lemma singularHomologyPreimageSphereIso_inv_comp_serreDiskFiberClassMap
     {s : _root_.TopCat.of (closedBall (0 : V) 1) ⟶ E} (hs : s ≫ p = 𝟙 _)
     (H : (ContinuousMap.id (closedBall (0 : V) 1)).Homotopy
@@ -241,17 +252,18 @@ private lemma singularHomologyPreimageSphereIso_inv_comp_serreDiskFiberClassMap
     ← singularHomologyPreimageSphereIso_hom_coefficient_naturality, Iso.inv_hom_id_assoc]
 
 variable {hp} [NormedSpace ℝ V] [FiniteDimensional ℝ V] in
-/-- **The fibre-class map over a disk is an isomorphism.** For a Serre fibration `p : E ⟶ Dʳ` over
-the closed unit ball of a real normed space of finite dimension `r`, the fibre-class map
-`Hᵣ(E, p⁻¹(Sʳ⁻¹); M) ⟶ Hᵣ(Dʳ, Sʳ⁻¹; H₀(F))` is an isomorphism. Both sides are `H₀(p⁻¹(0); M)`:
-the source by the computation of the homology of a fibration over a disk
-(`TauCeti.TopCat.singularHomologyPreimageSphereIso`), the target because the local system is
-constant on the disk and the disk computation is natural in the coefficient module
-(`TauCeti.TopCat.singularHomologyPreimageSphereIso_hom_coefficient_naturality`); under these
-identifications the fibre-class map sends the class of each point of `p⁻¹(0)` to itself, as
+/-- *The fibre-class map over a disk is an isomorphism.* For a Serre fibration
+$`p : E \longrightarrow D^r` over the closed unit ball of a real normed space of finite dimension
+$`r`, the fibre-class map $`H_r(E, p^{-1}(S^{r-1}); M) \longrightarrow H_r(D^r, S^{r-1}; H_0(F))` is
+an isomorphism. Both sides are $`H_0(p^{-1}(0); M)`: the source by the computation of the homology
+of a fibration over a disk ({name}`TauCeti.TopCat.singularHomologyPreimageSphereIso`), the target
+because the local system is constant on the disk and the disk computation is natural in the
+coefficient module
+({name}`TauCeti.TopCat.singularHomologyPreimageSphereIso_hom_coefficient_naturality`); under these
+identifications the fibre-class map sends the class of each point of $`p^{-1}(0)` to itself, as
 computed along a section through it
-(`TauCeti.TopCat.singularHomologyMap_comp_serreDiskFiberClassMap` and
-`TauCeti.TopCat.exists_section_of_mem_serreFibrations_closedBall`). -/
+({name}`TauCeti.TopCat.singularHomologyMap_comp_serreDiskFiberClassMap` and
+{name}`TauCeti.TopCat.exists_section_of_mem_serreFibrations_closedBall`). -/
 theorem isIso_serreDiskFiberClassMap :
     IsIso (C := ModuleCat.{u} R) (serreDiskFiberClassMap hp M (finrank ℝ V)) := by
   let o : closedBall (0 : V) 1 := ⟨0, mem_closedBall_self zero_le_one⟩

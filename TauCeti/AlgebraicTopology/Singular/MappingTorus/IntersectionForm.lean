@@ -11,66 +11,81 @@ public import Mathlib.LinearAlgebra.BilinearForm.TensorProduct
 public import Mathlib.LinearAlgebra.QuadraticForm.Signature
 
 import TauCeti.LinearAlgebra.BilinearForm.HyperbolicPair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The intersection form of `(ℝ / pℤ) × Y_φ` has `b₂⁺ = b₂⁻ = 1`
+# The intersection form of $`(\mathbb{R} / p\mathbb{Z}) \times Y_{\varphi}` has $`b_2^+ = b_2^- = 1`
 
-Let `F` be a closed connected oriented surface and `φ : F ≃ₜ F` a homeomorphism with
-`det (1 - φ_*) ≠ 0` on `H₁(F; ℤ)`, so that the mapping torus `Y_φ` has `b₁(Y_φ) = 1`. Let `v` be a
-class of `H²(Y_φ; ℤ)` pairing to one with the fibre class `i_*[F]`, and `[dt] ∈ H¹(Y_φ; ℤ)` the
-base class, which generates `H¹(Y_φ; ℤ)` (`TauCeti.MappingTorus.exists_eq_zsmul_baseClass`). The
-fundamental class of `Y_φ` is taken from a closed oriented three-manifold `N` homeomorphic to it by
-`g : N ≃ₜ Y_φ`, as `[Y_φ] = g_*[N]_ℤ` with chain coefficients `ℤ`
-(`TauCeti.HomologicalOrientation.intFundamentalClass`); for a diffeomorphism `φ` of a smooth
-surface, `N` can be the smooth mapping torus of `φ⁻¹`
-(`TauCeti.SmoothMappingTorus.homeomorphMappingTorus`).
+Let $`F` be a closed connected oriented surface and $`\varphi : F \simeq_{t} F` a homeomorphism with
+$`\det(1 - \varphi_*) \ne 0` on $`H_1(F; \mathbb{Z})`, so that the mapping torus $`Y_{\varphi}` has
+$`b_1(Y_{\varphi}) = 1`. Let $`v` be a class of $`H^2(Y_{\varphi}; \mathbb{Z})` pairing to one with
+the fibre class $`i_*[F]`, and $`[dt] \in H^1(Y_{\varphi}; \mathbb{Z})` the base class, which
+generates $`H^1(Y_{\varphi}; \mathbb{Z})` ({name}`TauCeti.MappingTorus.exists_eq_zsmul_baseClass`).
+The fundamental class of $`Y_{\varphi}` is taken from a closed oriented three-manifold $`N`
+homeomorphic to it by $`g : N \simeq_{t} Y_{\varphi}`, as $`[Y_{\varphi}] = g_*[N]_{\mathbb{Z}}`
+with chain coefficients $`\mathbb{Z}` ({name}`TauCeti.HomologicalOrientation.intFundamentalClass`);
+for a diffeomorphism $`\varphi` of a smooth surface, $`N` can be the smooth mapping torus of
+$`\varphi^{-1}`
+({name (scope := "TauCeti.Geometry.Manifold.Instances.MappingTorus")}`TauCeti.SmoothMappingTorus.homeomorphMappingTorus`).
 
-By Poincaré duality on `N`
-(`TauCeti.HomologicalOrientation.exists_forall_singularCupPairing_eq_singularKronecker`) the
-fibre class has a dual class `a` with `⟨a ⌣ w, [Y_φ]⟩ = ⟨w, i_*[F]⟩` for every `w ∈ H²(Y_φ; ℤ)`.
-Writing `a = k [dt]` gives `k ⟨v ⌣ [dt], [Y_φ]⟩ = ⟨v, i_*[F]⟩ = 1`, hence
+By Poincaré duality on $`N`
+({name}`TauCeti.HomologicalOrientation.exists_forall_singularCupPairing_eq_singularKronecker`) the
+fibre class has a dual class $`a` with
+$`\langle a \smile w, [Y_{\varphi}] \rangle = \langle w, i_*[F] \rangle` for every
+$`w \in H^2(Y_{\varphi}; \mathbb{Z})`. Writing $`a = k [dt]` gives
+$`k \langle v \smile [dt], [Y_{\varphi}] \rangle = \langle v, i_*[F] \rangle = 1`, hence
 
-`⟨v ⌣ [dt], [Y_φ]⟩ = ±1`
+$`\langle v \smile [dt], [Y_{\varphi}] \rangle = \pm 1`
 
-(`TauCeti.MappingTorus.singularCupPairing_baseClass_eq_one_or_eq_neg_one`); the sign depends on
-the orientations. So the generator `a = ±[dt]` of `H¹(Y_φ; ℤ)` satisfies `⟨v ⌣ a, [Y_φ]⟩ = 1`
-(`TauCeti.MappingTorus.exists_forall_eq_zsmul_and_singularCupPairing_eq_one`).
+({forward}`TauCeti.MappingTorus.singularCupPairing_baseClass_eq_one_or_eq_neg_one`); the sign
+depends on the orientations. So the generator $`a = \pm[dt]` of $`H^1(Y_{\varphi}; \mathbb{Z})`
+satisfies $`\langle v \smile a, [Y_{\varphi}] \rangle = 1`
+({forward}`TauCeti.MappingTorus.exists_forall_eq_zsmul_and_singularCupPairing_eq_one`).
 
-On `X = (ℝ / pℤ) × Y_φ`, with the cup pairing on `[ℝ / pℤ] × [Y_φ]`, the classes `pr₂^* v` and
-`t = θ_p ⌣ pr₂^* a` therefore form a hyperbolic pair: `v · v = t · t = 0`
-(`TopCat.singularCupPairing_snd_snd_addCircle_singularHomologyCross`,
-`TopCat.singularCupPairing_fst_snd_fst_snd_addCircle_singularHomologyCross`) and
-`v · t = t · v = ⟨v ⌣ a, [Y_φ]⟩ = 1`
-(`TopCat.singularCupPairing_snd_fst_snd_addCircle_singularHomologyCross`,
-`TopCat.singularCupPairing_fst_snd_snd_addCircle_singularHomologyCross`). They span `H²(X; ℤ)`
-modulo torsion (`TauCeti.MappingTorus.exists_isOfFinAddOrder_sub_smul_add_smul_addCircleProd`;
-together, `TauCeti.MappingTorus.exists_hyperbolicPair_singularCupPairing_addCircleProd`), so the
-real extension of the pairing has both indices of inertia equal to one
-(`TauCeti.MappingTorus.sigPos_eq_one_and_sigNeg_eq_one_singularCupPairing_addCircleProd`). For
-`p = 1` and the symplectic suspension `X = (ℝ / ℤ)_s × Y_φ` of an area-preserving `φ`, with
-`ℝ ⊗[ℤ] H²(X; ℤ) = H²(X; ℝ)` and `[ℝ / ℤ] × [Y_φ]` the fundamental class of `X` (neither is proved
-here), this says `b₂⁺(X) = b₂⁻(X) = 1`. The evenness of the pairing
-(`TopCat.even_singularCupPairing_self_addCircle_singularHomologyCross`) excludes classes of
-square `-1`.
+On $`X = (\mathbb{R} / p\mathbb{Z}) \times Y_{\varphi}`, with the cup pairing on
+$`[\mathbb{R} / p\mathbb{Z}] \times [Y_{\varphi}]`, the classes $`\operatorname{pr}_2^* v` and
+$`t = \theta_p \smile \operatorname{pr}_2^* a` therefore form a hyperbolic pair:
+$`v \cdot v = t \cdot t = 0`
+({name}`TopCat.singularCupPairing_snd_snd_addCircle_singularHomologyCross`,
+{name}`TopCat.singularCupPairing_fst_snd_fst_snd_addCircle_singularHomologyCross`) and
+$`v \cdot t = t \cdot v = \langle v \smile a, [Y_{\varphi}] \rangle = 1`
+({name}`TopCat.singularCupPairing_snd_fst_snd_addCircle_singularHomologyCross`,
+{name}`TopCat.singularCupPairing_fst_snd_snd_addCircle_singularHomologyCross`). They span
+$`H^2(X; \mathbb{Z})` modulo torsion
+({name}`TauCeti.MappingTorus.exists_isOfFinAddOrder_sub_smul_add_smul_addCircleProd`; together,
+{forward}`TauCeti.MappingTorus.exists_hyperbolicPair_singularCupPairing_addCircleProd`), so the real
+extension of the pairing has both indices of inertia equal to one
+({forward}`TauCeti.MappingTorus.sigPos_eq_one_and_sigNeg_eq_one_singularCupPairing_addCircleProd`).
+For $`p = 1` and the symplectic suspension $`X = (\mathbb{R} / \mathbb{Z})_s \times Y_{\varphi}` of
+an area-preserving $`\varphi`, with
+$`\mathbb{R} \otimes_{\mathbb{Z}} H^2(X; \mathbb{Z}) = H^2(X; \mathbb{R})` and
+$`[\mathbb{R} / \mathbb{Z}] \times [Y_{\varphi}]` the fundamental class of $`X` (neither is proved
+here), this says $`b_2^+(X) = b_2^-(X) = 1`. The evenness of the pairing
+({name}`TopCat.even_singularCupPairing_self_addCircle_singularHomologyCross`) excludes classes of
+square $`-1`.
 
 ## Main results
 
-* `TauCeti.MappingTorus.singularCupPairing_baseClass_eq_one_or_eq_neg_one`:
-  `⟨v ⌣ [dt], [Y_φ]⟩ = ±1`.
-* `TauCeti.MappingTorus.exists_forall_eq_zsmul_and_singularCupPairing_eq_one`: a generator `a` of
-  `H¹(Y_φ; ℤ)` with `⟨v ⌣ a, [Y_φ]⟩ = 1`.
-* `TauCeti.MappingTorus.exists_hyperbolicPair_singularCupPairing_addCircleProd`: the cup pairing
-  on `H²((ℝ / pℤ) × Y_φ; ℤ)` against `[ℝ / pℤ] × [Y_φ]` has a hyperbolic pair spanning it modulo
+* {forward}`TauCeti.MappingTorus.singularCupPairing_baseClass_eq_one_or_eq_neg_one`:
+  $`\langle v \smile [dt], [Y_{\varphi}] \rangle = \pm 1`.
+* {forward}`TauCeti.MappingTorus.exists_forall_eq_zsmul_and_singularCupPairing_eq_one`: a generator
+  $`a` of $`H^1(Y_{\varphi}; \mathbb{Z})` with $`\langle v \smile a, [Y_{\varphi}] \rangle = 1`.
+* {forward}`TauCeti.MappingTorus.exists_hyperbolicPair_singularCupPairing_addCircleProd`: the cup
+  pairing on $`H^2((\mathbb{R} / p\mathbb{Z}) \times Y_{\varphi}; \mathbb{Z})` against
+  $`[\mathbb{R} / p\mathbb{Z}] \times [Y_{\varphi}]` has a hyperbolic pair spanning it modulo
   torsion.
-* `TauCeti.MappingTorus.sigPos_eq_one_and_sigNeg_eq_one_singularCupPairing_addCircleProd`: the cup
-  pairing on `H²((ℝ / pℤ) × Y_φ; ℤ)` against `[ℝ / pℤ] × [Y_φ]` has `b₂⁺ = b₂⁻ = 1`.
+* {forward}`TauCeti.MappingTorus.sigPos_eq_one_and_sigNeg_eq_one_singularCupPairing_addCircleProd`:
+  the cup pairing on $`H^2((\mathbb{R} / p\mathbb{Z}) \times Y_{\varphi}; \mathbb{Z})` against
+  $`[\mathbb{R} / p\mathbb{Z}] \times [Y_{\varphi}]` has $`b_2^+ = b_2^- = 1`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Theorem 3.30 (Poincaré duality) and Example 2.48 (the Wang sequence of a mapping torus).
-* C. H. Taubes, *The Seiberg–Witten and Gromov invariants*, Math. Res. Lett. 2 (1995), 221–238.
-* E.-N. Ionel and T. H. Parker, *Gromov invariants and symplectic maps*, Math. Ann. 314 (1999),
+* C. H. Taubes, _The Seiberg–Witten and Gromov invariants_, Math. Res. Lett. 2 (1995), 221–238.
+* E.-N. Ionel and T. H. Parker, _Gromov invariants and symplectic maps_, Math. Ann. 314 (1999),
   127–158.
 -/
 
@@ -97,11 +112,12 @@ variable {F : Type} [TopologicalSpace F] (φ : F ≃ₜ F)
   [NormedSpace ℝ E'] [FiniteDimensional ℝ E'] [ChartedSpace E' N]
   (o' : HomologicalOrientation N E' 3) (hn' : finrank ℝ E' = 3) (g : N ≃ₜ MappingTorus φ)
 
-/-- **`v ⌣ [dt]` evaluates to `±1` on the fundamental class.** Let `φ` be a homeomorphism
-of a closed connected oriented surface `F` with `det (1 - φ_*) ≠ 0` on `H₁(F; ℤ)`, and `v` a class
-of `H²(Y_φ; ℤ)` pairing to one with the fibre class `i_*[F]`. For the fundamental class
-`[Y_φ] = g_*[N]_ℤ` carried by a homeomorphism `g : N ≃ₜ Y_φ` from a closed oriented
-three-manifold, `⟨v ⌣ [dt], [Y_φ]⟩ = ±1`. -/
+/-- *$`v \smile [dt]` evaluates to $`\pm1` on the fundamental class.* Let {lean}`φ` be a
+homeomorphism of a closed connected oriented surface {lean}`F` with $`\det(1 - \varphi_*) \ne 0` on
+$`H_1(F; \mathbb{Z})`, and {lean}`v` a class of $`H^2(Y_{\varphi}; \mathbb{Z})` pairing to one with
+the fibre class $`i_*[F]`. For the fundamental class $`[Y_{\varphi}] = g_*[N]_{\mathbb{Z}}` carried
+by a homeomorphism $`g : N \simeq_{t} Y_{\varphi}` from a closed oriented three-manifold,
+$`\langle v \smile [dt], [Y_{\varphi}] \rangle = \pm 1`. -/
 theorem singularCupPairing_baseClass_eq_one_or_eq_neg_one
     (hdet : (LinearMap.id -
       (homologyMap (monodromyChainMap φ (ModuleCat.of ℤ ℤ)) 1).hom).det ≠ 0)
@@ -157,11 +173,13 @@ theorem singularCupPairing_baseClass_eq_one_or_eq_neg_one
   rw [LinearMap.map_smul_of_tower, smul_eq_mul] at h₂
   exact Int.eq_one_or_neg_one_of_mul_eq_one ((mul_comm _ _).trans h₂)
 
-/-- **The partner of `v` in `H¹(Y_φ; ℤ)`.** Under the hypotheses of
-`TauCeti.MappingTorus.singularCupPairing_baseClass_eq_one_or_eq_neg_one`, there is a generator `a`
-of `H¹(Y_φ; ℤ)`, one of `±[dt]`, with `⟨v ⌣ a, [Y_φ]⟩ = 1`. With `t = θ_p ⌣ pr₂^* a`, the classes
-`pr₂^* v` and `t` are then a hyperbolic pair of the cup pairing on `(ℝ / pℤ) × Y_φ` against
-`[ℝ / pℤ] × [Y_φ]`. -/
+/-- *The partner of {lean}`v` in $`H^1(Y_{\varphi}; \mathbb{Z})`.* Under the hypotheses of
+{name}`TauCeti.MappingTorus.singularCupPairing_baseClass_eq_one_or_eq_neg_one`, there is a generator
+$`a` of $`H^1(Y_{\varphi}; \mathbb{Z})`, one of $`\pm[dt]`, with
+$`\langle v \smile a, [Y_{\varphi}] \rangle = 1`. With
+$`t = \theta_p \smile \operatorname{pr}_2^* a`, the classes $`\operatorname{pr}_2^* v` and $`t` are
+then a hyperbolic pair of the cup pairing on $`(\mathbb{R} / p\mathbb{Z}) \times Y_{\varphi}`
+against $`[\mathbb{R} / p\mathbb{Z}] \times [Y_{\varphi}]`. -/
 theorem exists_forall_eq_zsmul_and_singularCupPairing_eq_one
     (hdet : (LinearMap.id -
       (homologyMap (monodromyChainMap φ (ModuleCat.of ℤ ℤ)) 1).hom).det ≠ 0)
@@ -190,12 +208,15 @@ theorem exists_forall_eq_zsmul_and_singularCupPairing_eq_one
     exact ⟨m * ε, by rw [smul_smul, mul_assoc, hεε, mul_one]⟩
   · rw [LinearMap.map_smul_of_tower, smul_eq_mul, hε, hεε]
 
-/-- **A hyperbolic pair of `(ℝ / pℤ) × Y_φ`.** Let `φ` be an orientation-preserving homeomorphism
-of a closed connected oriented surface with `det (1 - φ_*) ≠ 0` on `H₁(F; ℤ)`, and let
-`[Y_φ] = g_*[N]_ℤ` be the fundamental class carried by a homeomorphism `g : N ≃ₜ Y_φ` from a closed
-oriented three-manifold. Then the cup pairing on `H²((ℝ / pℤ) × Y_φ; ℤ)` against
-`[ℝ / pℤ] × [Y_φ]` has a hyperbolic pair `v, t`, with `v · v = t · t = 0` and
-`v · t = t · v = 1`, which spans `H²((ℝ / pℤ) × Y_φ; ℤ)` modulo torsion. -/
+/-- *A hyperbolic pair of $`(\mathbb{R} / p\mathbb{Z}) \times Y_{\varphi}`.* Let {lean}`φ` be an
+orientation-preserving homeomorphism of a closed connected oriented surface with
+$`\det(1 - \varphi_*) \ne 0` on $`H_1(F; \mathbb{Z})`, and let
+$`[Y_{\varphi}] = g_*[N]_{\mathbb{Z}}` be the fundamental class carried by a homeomorphism
+$`g : N \simeq_{t} Y_{\varphi}` from a closed oriented three-manifold. Then the cup pairing on
+$`H^2((\mathbb{R} / p\mathbb{Z}) \times Y_{\varphi}; \mathbb{Z})` against
+$`[\mathbb{R} / p\mathbb{Z}] \times [Y_{\varphi}]` has a hyperbolic pair $`v, t`, with
+$`v \cdot v = t \cdot t = 0` and $`v \cdot t = t \cdot v = 1`, which spans
+$`H^2((\mathbb{R} / p\mathbb{Z}) \times Y_{\varphi}; \mathbb{Z})` modulo torsion. -/
 theorem exists_hyperbolicPair_singularCupPairing_addCircleProd (p : ℝ) [Fact (0 < p)]
     (hφ : o.mapFundamentalClass hn ⟨φ, φ.continuous⟩ = o.fundamentalClass hn)
     (hdet : (LinearMap.id -
@@ -260,12 +281,14 @@ theorem exists_hyperbolicPair_singularCupPairing_addCircleProd (p : ℝ) [Fact (
       hva,
     exists_isOfFinAddOrder_sub_smul_add_smul_addCircleProd (p := p) φ o hn hφ hdet hv ha⟩
 
-/-- **`b₂⁺ = b₂⁻ = 1` for `(ℝ / pℤ) × Y_φ`.** Let `φ` be an orientation-preserving homeomorphism
-of a closed connected oriented surface with `det (1 - φ_*) ≠ 0` on `H₁(F; ℤ)`, and let
-`[Y_φ] = g_*[N]_ℤ` be the fundamental class carried by a homeomorphism `g : N ≃ₜ Y_φ` from a closed
-oriented three-manifold. Then the real extension of the cup pairing on
-`H²((ℝ / pℤ) × Y_φ; ℤ)` against `[ℝ / pℤ] × [Y_φ]` has positive and negative index of inertia
-one. -/
+/-- *$`b_2^+ = b_2^- = 1` for $`(\mathbb{R} / p\mathbb{Z}) \times Y_{\varphi}`.* Let {lean}`φ` be an
+orientation-preserving homeomorphism of a closed connected oriented surface with
+$`\det(1 - \varphi_*) \ne 0` on $`H_1(F; \mathbb{Z})`, and let
+$`[Y_{\varphi}] = g_*[N]_{\mathbb{Z}}` be the fundamental class carried by a homeomorphism
+$`g : N \simeq_{t} Y_{\varphi}` from a closed oriented three-manifold. Then the real extension of
+the cup pairing on $`H^2((\mathbb{R} / p\mathbb{Z}) \times Y_{\varphi}; \mathbb{Z})` against
+$`[\mathbb{R} / p\mathbb{Z}] \times [Y_{\varphi}]` has positive and negative index of inertia one.
+-/
 theorem sigPos_eq_one_and_sigNeg_eq_one_singularCupPairing_addCircleProd (p : ℝ) [Fact (0 < p)]
     (hφ : o.mapFundamentalClass hn ⟨φ, φ.continuous⟩ = o.fundamentalClass hn)
     (hdet : (LinearMap.id -

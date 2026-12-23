@@ -15,61 +15,70 @@ public import TauCeti.Geometry.Manifold.Boundary.Collar.Product
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.Atlas
 import TauCeti.Geometry.Manifold.ModelTransport.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orientation local system along the boundary
 
-Let `M` be a Hausdorff manifold with boundary modelled on the half-space `𝓡∂ (n + 1)`, so that its
-boundary `∂M` is an `n`-manifold (`TauCeti.boundaryChartedSpace`), and let
-`c : ∂M × [0, 1) → M` be a collar of the boundary (`TauCeti.IsCollar`). This file identifies the
-orientation local system `or_∂M` of the boundary, the integral local homology system of `∂M` in
-degree `n`, with the restriction to `∂M` of the orientation local system `or_M` of `M`
-(`ModelWithCorners.orientationLocalSystem`), the half-space orientation local system defined
+Let $`M` be a Hausdorff manifold with boundary modelled on the half-space
+$`\mathcal{R}\partial (n + 1)`, so that its boundary $`\partial M` is an $`n`-manifold
+({name}`TauCeti.boundaryChartedSpace`), and let $`c : \partial M \times [0, 1) \to M` be a collar of
+the boundary ({name}`TauCeti.IsCollar`). This file identifies the orientation local system
+$`or_{\partial M}` of the boundary, the integral local homology system of $`\partial M` in degree
+$`n`, with the restriction to $`\partial M` of the orientation local system $`or_M` of $`M`
+({name}`ModelWithCorners.orientationLocalSystem`), the half-space orientation local system defined
 through the interior:
 
-`or_∂M ≅ (or_M)|_∂M` (`TauCeti.IsCollar.orientationLocalSystemBoundaryIso`).
+$`or_{\partial M} \cong (or_M)|_{\partial M}`
+({forward}`TauCeti.IsCollar.orientationLocalSystemBoundaryIso`).
 
-No orientation of `M` or of `∂M` is chosen, so this applies to non-orientable manifolds. The
-isomorphism holds in every degree `k`, between the local homology system of `∂M` in degree `k` and
-the restriction of the local homology system of the interior, transported to `M`, in degree
-`k + 1`; both vanish unless `k = n`.
+No orientation of $`M` or of $`\partial M` is chosen, so this applies to non-orientable manifolds.
+The isomorphism holds in every degree $`k`, between the local homology system of $`\partial M` in
+degree $`k` and the restriction of the local homology system of the interior, transported to $`M`,
+in degree $`k + 1`; both vanish unless $`k = n`.
 
-At a boundary point `y`, the isomorphism sends a local class `a ∈ H_k(∂M, ∂M ∖ {y})` to the cross
-product `[−∂r] × a` with the class of the normal interval oriented *outward*, towards the boundary,
-read in the product chart `ℝ × ∂M → M°`, `(s, y) ↦ c (y, Real.sigmoid s)`, of the collar
-(`TauCeti.IsCollar.productChart`, in `TauCeti.Geometry.Manifold.Boundary.Collar.Product`); then it
-transports the result to `y` along the collar ray `t ↦ c (y, (1 - t) / 2)`
-(`TauCeti.IsCollar.collarRay`,
-`TauCeti.IsCollar.orientationLocalSystemBoundaryIso_hom_app_apply`). The outward interval class
-comes first, followed by the boundary class: this is the outward-normal-first convention for
-boundary orientations. Since the depth increases with the normal coordinate `s`, the class of the
-outward normal in `H_1(ℝ, ℝ ∖ {0})` is the class of a path crossing `0` from right to left
-(`TauCeti.coe_realLocalOrientation_eq_pathPairHom`), which is the positive local orientation
-`TauCeti.realLocalOrientation 0` of `ℝ`, selected by the identity chart and the orientation of `ℝ`
-in which `1` is positive.
+At a boundary point $`y`, the isomorphism sends a local class
+$`a \in H_k(\partial M, \partial M \setminus \{y\})` to the cross product $`[-\partial r] \times a`
+with the class of the normal interval oriented _outward_, towards the boundary, read in the product
+chart $`\mathbb{R} \times \partial M \to M^\circ`,
+$`(s, y) \mapsto c(y, \operatorname{sigmoid}(s))`, with {name}`Real.sigmoid`, of the collar
+({name}`TauCeti.IsCollar.productChart`, in
+{module}`TauCeti.Geometry.Manifold.Boundary.Collar.Product`); then it transports the result to $`y`
+along the collar ray $`t \mapsto c (y, (1 - t) / 2)` ({name}`TauCeti.IsCollar.collarRay`,
+{forward}`TauCeti.IsCollar.orientationLocalSystemBoundaryIso_hom_app_apply`). The outward interval
+class comes first, followed by the boundary class: this is the outward-normal-first convention for
+boundary orientations. Since the depth increases with the normal coordinate $`s`, the class of the
+outward normal in $`H_1(\mathbb{R}, \mathbb{R} \setminus \{0\})` is the class of a path crossing
+$`0` from right to left ({name}`TauCeti.coe_realLocalOrientation_eq_pathPairHom`), which is the
+positive local orientation {lean}`TauCeti.realLocalOrientation 0` of $`\mathbb{R}`, selected by the
+identity chart and the orientation of $`\mathbb{R}` in which $`1` is positive.
 
 ## Main definitions
 
-* `TauCeti.IsCollar.orientationLocalSystemBoundaryIso`: the isomorphism `or_∂M ≅ (or_M)|_∂M`.
+* {forward}`TauCeti.IsCollar.orientationLocalSystemBoundaryIso`: the isomorphism
+  $`or_{\partial M} \cong (or_M)|_{\partial M}`.
 
 ## Main results
 
-* `TauCeti.IsCollar.orientationLocalSystemBoundaryIso_hom_app_apply`: the isomorphism at a
+* {forward}`TauCeti.IsCollar.orientationLocalSystemBoundaryIso_hom_app_apply`: the isomorphism at a
   boundary point is the cross product with the outward normal class, read in the product chart and
   followed by transport along the collar ray.
 
 ## Implementation notes
 
 The cross product is the slice cross product of local homology systems
-(`TauCeti.localHomologySystemSliceCrossIso`), which is natural in the boundary point, so the
-isomorphism is natural without any choice of charts along the boundary. The product `ℝ × ∂M` is
-modelled on `ℝ × ℝⁿ`, while the interior of `M` is modelled on `ℝⁿ⁺¹`; the local homology system
-does not depend on the atlas (`TauCeti.localHomologySystem_eq_localHomologySystem`), so the product
-is compared with the interior through the atlas `ChartedSpace.ofFinrankEq` modelled on `ℝⁿ⁺¹`.
+({name}`TauCeti.localHomologySystemSliceCrossIso`), which is natural in the boundary point, so the
+isomorphism is natural without any choice of charts along the boundary. The product
+$`\mathbb{R} \times \partial M` is modelled on $`\mathbb{R} \times \mathbb{R}^n`, while the interior
+of $`M` is modelled on $`\mathbb{R}^{n+1}`; the local homology system does not depend on the atlas
+({name}`TauCeti.localHomologySystem_eq_localHomologySystem`), so the product is compared with the
+interior through the atlas {name}`ChartedSpace.ofFinrankEq` modelled on $`\mathbb{R}^{n+1}`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 3.3 (orientations and
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 3.3 (orientations and
   the collar of the boundary) and Section 3.B (the cross product).
 -/
 
@@ -88,7 +97,8 @@ namespace IsCollar
 variable {n : ℕ} {M : Type} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace (n + 1)) M]
   {c : (𝓡∂ (n + 1)).boundary M × Ico (0 : ℝ) 1 → M}
 
-/-- The product atlas of `ℝ × ∂M`, modelled on `ℝ × ℝⁿ`. -/
+/-- The product atlas of $`\mathbb{R} \times \partial M`, modelled on
+$`\mathbb{R} \times \mathbb{R}^n`. -/
 private abbrev productAtlas :
     ChartedSpace (ℝ × EuclideanSpace ℝ (Fin n)) (ℝ × (𝓡∂ (n + 1)).boundary M) :=
   prodChartedSpace ℝ ℝ (EuclideanSpace ℝ (Fin n)) _
@@ -98,8 +108,9 @@ attribute [local instance] productAtlas
 variable (hc : IsCollar (Subtype.val : (𝓡∂ (n + 1)).boundary M → M) c) [T2Space M]
 include hc
 
-/-- The product chart compares the local homology system of `ℝ × ∂M` in degree `1 + k` with the
-restriction of the local homology system of the interior in degree `k + 1`. -/
+/-- The product chart compares the local homology system of $`\mathbb{R} \times \partial M` in
+degree $`1 + k` with the restriction of the local homology system of the interior in degree
+$`k + 1`. -/
 private def cylinderIso (k : ℕ) :
     localHomologySystem (A := ModuleCat.{0} ℤ) (ModuleCat.of ℤ (ULift.{0} ℤ))
         (ℝ × (𝓡∂ (n + 1)).boundary M) (ℝ × EuclideanSpace ℝ (Fin n)) (1 + k) ≅
@@ -127,8 +138,8 @@ private lemma cylinderIso_hom_app (k : ℕ) (y : FundamentalGroupoid (ℝ × (�
   -- `eqToHom`s go between the same objects and agree by proof irrelevance.
   rfl
 
-/-- Along the slice `y ↦ (0, y)` of the product chart, the restriction of the orientation local
-system of `M` is its restriction to the boundary, by transport along the collar rays. -/
+/-- Along the slice $`y \mapsto (0, y)` of the product chart, the restriction of the orientation
+local system of {lean}`M` is its restriction to the boundary, by transport along the collar rays. -/
 private def rayIso (k : ℕ) :
     FundamentalGroupoid.map
         ((ContinuousMap.const ((𝓡∂ (n + 1)).boundary M) (0 : ℝ)).prodMk (ContinuousMap.id _)) ⋙
@@ -163,14 +174,16 @@ private lemma rayIso_hom_app (k : ℕ) (y : FundamentalGroupoid ((𝓡∂ (n + 1
   -- only for `Quotient.mk'` and `Quotient.mk''`.
   rfl
 
-/-- **The orientation local system along the boundary.** For a collar `c` of the boundary of a
-Hausdorff manifold `M` modelled on `𝓡∂ (n + 1)`, the local homology system of the boundary in degree
-`k` is isomorphic to the restriction to `∂M` of the orientation local system of `M` in degree
-`k + 1`, the local homology system of the interior transported to `M`. For `k = n` this is the
-isomorphism `or_∂M ≅ (or_M)|_∂M` of orientation local systems. At a boundary point it is the cross
-product with the outward normal class `[−∂r] ∈ H_1(ℝ, ℝ ∖ {0})`, the positive local orientation
-`TauCeti.realLocalOrientation 0` of `ℝ`, followed by transport along the collar ray
-(`TauCeti.IsCollar.orientationLocalSystemBoundaryIso_hom_app_apply`). -/
+/-- *The orientation local system along the boundary.* For a collar {lean}`c` of the boundary of a
+Hausdorff manifold {lean}`M` modelled on $`\mathcal{R}\partial (n + 1)`, the local homology system
+of the boundary in degree {lean}`k` is isomorphic to the restriction to $`\partial M` of the
+orientation local system of {lean}`M` in degree $`k + 1`, the local homology system of the interior
+transported to {lean}`M`. For $`k = n` this is the isomorphism
+$`or_{\partial M} \cong (or_M)|_{\partial M}` of orientation local systems. At a boundary point it
+is the cross product with the outward normal class
+$`[-\partial r] \in H_1(\mathbb{R}, \mathbb{R} \setminus \{0\})`, the positive local orientation
+{lean}`TauCeti.realLocalOrientation 0` of $`\mathbb{R}`, followed by transport along the collar ray
+({forward}`TauCeti.IsCollar.orientationLocalSystemBoundaryIso_hom_app_apply`). -/
 def orientationLocalSystemBoundaryIso (k : ℕ) :
     localHomologySystem (A := ModuleCat.{0} ℤ) (ModuleCat.of ℤ (ULift.{0} ℤ))
         ((𝓡∂ (n + 1)).boundary M) (EuclideanSpace ℝ (Fin n)) k ≅
@@ -182,14 +195,15 @@ def orientationLocalSystemBoundaryIso (k : ℕ) :
     Functor.isoWhiskerLeft _ (Functor.isoWhiskerLeft _
       ((𝓡∂ (n + 1)).orientationLocalSystemInteriorIso M (k + 1)).symm) ≪≫ rayIso hc k
 
-/-- **The isomorphism `or_∂M ≅ (or_M)|_∂M` at a boundary point.** At a boundary point `y`, the
-isomorphism sends a local class `a ∈ H_k(∂M, ∂M ∖ {y})` to the local cross product
-`[−∂r] × a ∈ H_{1 + k}(ℝ × ∂M, ℝ × ∂M ∖ {(0, y)})` with the outward normal class
-`[−∂r] ∈ H_1(ℝ, ℝ ∖ {0})`, which is `TauCeti.realLocalOrientation 0`, the class of a path crossing
-`0` from right to left, towards the boundary (`TauCeti.coe_realLocalOrientation_eq_pathPairHom`);
-reads it in the interior
-through the open embedding of the product chart; and transports it in the orientation local
-system of `M` along the collar ray from `c (y, 1 / 2)` down to `y`. -/
+/-- *The isomorphism $`or_{\partial M} \cong (or_M)|_{\partial M}` at a boundary point.* At a
+boundary point {lean}`y`, the isomorphism sends a local class
+$`a \in H_k(\partial M, \partial M \setminus \{y\})` to the local cross product
+$`[-\partial r] \times a \in H_{1 + k}(\mathbb{R} \times \partial M, \mathbb{R} \times \partial M \setminus \{(0, y)\})`
+with the outward normal class $`[-\partial r] \in H_1(\mathbb{R}, \mathbb{R} \setminus \{0\})`,
+which is {lean}`TauCeti.realLocalOrientation 0`, the class of a path crossing $`0` from right to
+left, towards the boundary ({name}`TauCeti.coe_realLocalOrientation_eq_pathPairHom`); reads it in
+the interior through the open embedding of the product chart; and transports it in the orientation
+local system of {lean}`M` along the collar ray from $`c(y, 1 / 2)` down to {lean}`y`. -/
 theorem orientationLocalSystemBoundaryIso_hom_app_apply (k : ℕ)
     (y : FundamentalGroupoid ((𝓡∂ (n + 1)).boundary M))
     (a : localHomology (A := ModuleCat.{0} ℤ) (ModuleCat.of ℤ (ULift.{0} ℤ)) {y.as} k) :

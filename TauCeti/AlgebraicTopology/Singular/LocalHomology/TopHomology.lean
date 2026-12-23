@@ -12,84 +12,93 @@ public import Mathlib.Algebra.Category.ModuleCat.Projective
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import TauCeti.Geometry.Manifold.ModelTransport.Finrank
 import TauCeti.Algebra.Module.Equiv.SpanSingleton
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The top homology of a compact manifold
 
-Let `M` be a Hausdorff space modelled on a real normed space `E` of finite dimension `n`, that is,
-a topological `n`-manifold without boundary. Restricting a class of `Hₖ(M, M ∖ M)` to the
-points of `M` gives a cone `TauCeti.localHomologySystemCone` over the local homology system
-`x ↦ Hₖ(M, M ∖ {x})`: the restrictions of a global class are compatible with the transport of
-local homology along paths
-(`TauCeti.localHomologyRestriction_univ_comp_localHomologyTransport`). The cone point
-`Hₖ(M, M ∖ M) = Hₖ(M, ∅)` is identified with `Hₖ(M)` by the ordinary-to-relative quotient map.
+Let $`M` be a Hausdorff space modelled on a real normed space $`E` of finite dimension $`n`, that
+is, a topological $`n`-manifold without boundary. Restricting a class of $`H_k(M, M \setminus M)` to
+the points of $`M` gives a cone {forward}`TauCeti.localHomologySystemCone` over the local homology
+system $`x \mapsto H_k(M, M \setminus \{x\})`: the restrictions of a global class are compatible
+with the transport of local homology along paths
+({name}`TauCeti.localHomologyRestriction_univ_comp_localHomologyTransport`). The cone point
+$`H_k(M, M \setminus M) = H_k(M, \emptyset)` is identified with $`H_k(M)` by the
+ordinary-to-relative quotient map.
 
-For `M` compact, with coefficients in a module, this cone is a limit cone in degree `n`
-(`TauCeti.isLimitLocalHomologySystemCone`): the top homology `Hₙ(M)` is the module of
+For $`M` compact, with coefficients in a module, this cone is a limit cone in degree $`n`
+({forward}`TauCeti.isLimitLocalHomologySystemCone`): the top homology $`H_n(M)` is the module of
 transport-invariant families of local homology classes, the global sections of the local homology
-system. This is Hatcher's description of `Hₙ(M; R)` by sections of the covering space `M_R`.
+system. This is Hatcher's description of $`H_n(M; R)` by sections of the covering space $`M_R`.
 
-If `M` is moreover connected, a transport-invariant family is determined by its value at one point
-`x`. So the restriction `Hₙ(M) ⟶ Hₙ(M, M ∖ {x})` is injective
-(`TauCeti.localHomologySystemCone_π_app_injective`). Its image consists of the local classes fixed
-by the transport along every loop at `x`
-(`TauCeti.mem_range_localHomologySystemCone_π_app_iff`), with no connectedness needed. In
+If $`M` is moreover connected, a transport-invariant family is determined by its value at one point
+$`x`. So the restriction $`H_n(M) \longrightarrow H_n(M, M \setminus \{x\})` is injective
+({forward}`TauCeti.localHomologySystemCone_π_app_injective`). Its image consists of the local
+classes fixed by the transport along every loop at $`x`
+({forward}`TauCeti.mem_range_localHomologySystemCone_π_app_iff`), with no connectedness needed. In
 particular, for a compact simply connected manifold the restriction is an isomorphism
-(`TauCeti.isIso_localHomologySystemCone_π_app`), so that `Hₙ(M; N) ≅ N`
-(`TauCeti.singularHomologyIsoOfSimplyConnectedSpace`). With coefficients `N` free of rank one over
-a domain, the restriction is an isomorphism as soon as `Hₙ(M; N)` is nonzero
-(`TauCeti.singularHomologyToLocalHomology_bijective_of_ne_zero`): transport along a loop acts on the
-local homology, a module free of rank one, by an automorphism fixing the nonzero image of a nonzero
-class, hence trivially.
+({forward}`TauCeti.isIso_localHomologySystemCone_π_app`), so that $`H_n(M; N) \cong N`
+({forward}`TauCeti.singularHomologyIsoOfSimplyConnectedSpace`). With coefficients $`N` free of rank
+one over a domain, the restriction is an isomorphism as soon as $`H_n(M; N)` is nonzero
+({forward}`TauCeti.singularHomologyToLocalHomology_bijective_of_ne_zero`): transport along a loop
+acts on the local homology, a module free of rank one, by an automorphism fixing the nonzero image
+of a nonzero class, hence trivially.
 
 No orientability hypothesis is involved: orientability enters only through the action of loops at
-`x` on the local homology `Hₙ(M, M ∖ {x})`, which is trivial when `M` is simply connected.
+$`x` on the local homology $`H_n(M, M \setminus \{x\})`, which is trivial when $`M` is simply
+connected.
 
-Without connectedness, a compact manifold has finitely many path components, so finitely many
-points detect its top homology (`TauCeti.exists_finset_hom_ext_localHomologySystemCone`), and
-`Hₙ(M; N)` embeds into a finite direct sum of copies of `N`. Over a ring over which every module
-has projective dimension at most one, such as `ℤ`, with `N` projective, the top homology is
-therefore projective (`TauCeti.projective_localHomology_univ`), and so is `Hₘ(M; N)` for every
-`m ≥ n` (`TauCeti.projective_singularHomology_of_compactSpace`). This is the input the universal
-coefficient theorem needs for the vanishing of the cohomology of `M` above its dimension.
+Without connectedness, a compact manifold has finitely many path components, so finitely many points
+detect its top homology ({forward}`TauCeti.exists_finset_hom_ext_localHomologySystemCone`), and
+$`H_n(M; N)` embeds into a finite direct sum of copies of $`N`. Over a ring over which every module
+has projective dimension at most one, such as $`\mathbb{Z}`, with $`N` projective, the top homology
+is therefore projective ({forward}`TauCeti.projective_localHomology_univ`), and so is $`H_m(M; N)`
+for every $`m \ge n` ({forward}`TauCeti.projective_singularHomology_of_compactSpace`). This is the
+input the universal coefficient theorem needs for the vanishing of the cohomology of $`M` above its
+dimension.
 
 ## Main results
 
-* `TauCeti.localHomologySystemCone`: the restrictions `Hₖ(M) ⟶ Hₖ(M, M ∖ {x})`, as a cone over
-  the local homology system.
-* `TauCeti.isLimitLocalHomologySystemCone`: for compact `M`, the cone is a limit in degree `n`.
-* `TauCeti.localHomology_univ_ext_of_localHomologySystemCone`: for compact `M`, classes of
-  `Hₙ(M, M ∖ M)` with the same restrictions to the points of a set meeting every path component
-  are equal.
-* `TauCeti.localHomologySystemCone_π_app_injective` and
-  `TauCeti.mem_range_localHomologySystemCone_π_app_iff`: for compact `M`, restriction to a point
-  has image the classes invariant under transport along loops in degree `n`, and it is injective
-  if `M` is connected.
-* `TauCeti.singularHomologyToLocalHomology_injective`: for compact connected `M`, the map
-  `Hₙ(M) → Hₙ(M, M ∖ {x})` is injective.
-* `TauCeti.singularHomology_ext_of_singularHomologyToLocalHomology`: for compact `M`, classes of
-  `Hₙ(M)` with the same images in local homology at the points of a set meeting every path
+* {forward}`TauCeti.localHomologySystemCone`: the restrictions
+  $`H_k(M) \longrightarrow H_k(M, M \setminus \{x\})`, as a cone over the local homology system.
+* {forward}`TauCeti.isLimitLocalHomologySystemCone`: for compact $`M`, the cone is a limit in degree
+  $`n`.
+* {forward}`TauCeti.localHomology_univ_ext_of_localHomologySystemCone`: for compact $`M`, classes of
+  $`H_n(M, M \setminus M)` with the same restrictions to the points of a set meeting every path
   component are equal.
-* `TauCeti.singularHomologyToLocalHomology_surjective_of_ne_zero` and
-  `TauCeti.singularHomologyToLocalHomology_bijective_of_ne_zero`: for compact connected `M`, with
-  coefficients free of rank one over a domain, the map `Hₙ(M; N) → Hₙ(M, M ∖ {x}; N)` is surjective,
-  hence bijective, as soon as `Hₙ(M; N)` is nonzero.
-* `TauCeti.isIso_localHomologySystemCone_π_app`,
-  `TauCeti.singularHomologyToLocalHomology_bijective_of_simplyConnectedSpace` and
-  `TauCeti.singularHomologyIsoOfSimplyConnectedSpace`: for compact simply connected `M`,
-  `Hₙ(M) ≅ Hₙ(M, M ∖ {x}) ≅ N`.
-* `TauCeti.singularHomologyTopAddEquivOfBijective` identifies `Hₙ(M; ℤ)` with `ℤ` via the
-  transported chart at `z` whenever restriction to local homology at `z` is bijective.
-  `TauCeti.singularHomologyTopAddEquivOfSimplyConnectedSpace` gives this integer coordinate
-  for every compact simply connected `M`.
-* `TauCeti.exists_finset_hom_ext_localHomologySystemCone`: for compact `M`, restrictions to
-  finitely many points detect the top homology.
-* `TauCeti.projective_localHomology_univ` and `TauCeti.projective_singularHomology_of_compactSpace`:
-  over a hereditary ring, the homology of a compact manifold is projective from the dimension on.
+* {forward}`TauCeti.localHomologySystemCone_π_app_injective` and
+  {forward}`TauCeti.mem_range_localHomologySystemCone_π_app_iff`: for compact $`M`, restriction to a
+  point has image the classes invariant under transport along loops in degree $`n`, and it is
+  injective if $`M` is connected.
+* {forward}`TauCeti.singularHomologyToLocalHomology_injective`: for compact connected $`M`, the map
+  $`H_n(M) \to H_n(M, M \setminus \{x\})` is injective.
+* {forward}`TauCeti.singularHomology_ext_of_singularHomologyToLocalHomology`: for compact $`M`,
+  classes of $`H_n(M)` with the same images in local homology at the points of a set meeting every
+  path component are equal.
+* {forward}`TauCeti.singularHomologyToLocalHomology_surjective_of_ne_zero` and
+  {forward}`TauCeti.singularHomologyToLocalHomology_bijective_of_ne_zero`: for compact connected
+  $`M`, with coefficients free of rank one over a domain, the map
+  $`H_n(M; N) \to H_n(M, M \setminus \{x\}; N)` is surjective, hence bijective, as soon as
+  $`H_n(M; N)` is nonzero.
+* {forward}`TauCeti.isIso_localHomologySystemCone_π_app`,
+  {forward}`TauCeti.singularHomologyToLocalHomology_bijective_of_simplyConnectedSpace` and
+  {forward}`TauCeti.singularHomologyIsoOfSimplyConnectedSpace`: for compact simply connected $`M`,
+  $`H_n(M) \cong H_n(M, M \setminus \{x\}) \cong N`.
+* {forward}`TauCeti.singularHomologyTopAddEquivOfBijective` identifies $`H_n(M; \mathbb{Z})` with
+  $`\mathbb{Z}` via the transported chart at $`z` whenever restriction to local homology at $`z` is
+  bijective. {forward}`TauCeti.singularHomologyTopAddEquivOfSimplyConnectedSpace` gives this integer
+  coordinate for every compact simply connected $`M`.
+* {forward}`TauCeti.exists_finset_hom_ext_localHomologySystemCone`: for compact $`M`, restrictions
+  to finitely many points detect the top homology.
+* {forward}`TauCeti.projective_localHomology_univ` and
+  {forward}`TauCeti.projective_singularHomology_of_compactSpace`: over a hereditary ring, the
+  homology of a compact manifold is projective from the dimension on.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3, Lemma 3.27 and Theorem 3.26.
 -/
 
@@ -109,9 +118,10 @@ variable {A : Type u} [Category.{v} A] [HasCoproducts.{w} A] [Abelian A] (R : A)
   (M E : Type w) [TopologicalSpace M] [T2Space M]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M]
 
-/-- The restrictions `Hₖ(M, M ∖ M) ⟶ Hₖ(M, M ∖ {x})` to the points of `M`, as a cone over the
-local homology system. The cone point `Hₖ(M, M ∖ M) = Hₖ(M, ∅)` is the singular homology of `M`,
-through the ordinary-to-relative quotient map. -/
+/-- The restrictions $`H_k(M, M \setminus M) \longrightarrow H_k(M, M \setminus \{x\})` to the
+points of {lean}`M`, as a cone over the local homology system. The cone point
+$`H_k(M, M \setminus M) = H_k(M, \emptyset)` is the singular homology of {lean}`M`, through the
+ordinary-to-relative quotient map. -/
 @[expose, simps]
 def localHomologySystemCone (k : ℕ) : Cone (localHomologySystem R M E k) where
   pt := localHomology R (univ : Set M) k
@@ -128,11 +138,11 @@ variable {Λ : Type w} [Ring Λ] (N : ModuleCat.{w} Λ)
   (M E : Type w) [TopologicalSpace M] [T2Space M]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M]
 
-/-- **The top homology of a compact manifold is the module of parallel families of local
-classes.** For a compact Hausdorff space modelled on a real normed space of finite dimension `n`,
-the restrictions `Hₙ(M, M ∖ M; N) ⟶ Hₙ(M, M ∖ {x}; N)` exhibit `Hₙ(M, M ∖ M; N)` as the limit of
-the local homology system: every transport-invariant family of local classes is the family of
-restrictions of exactly one class. -/
+/-- *The top homology of a compact manifold is the module of parallel families of local classes.*
+For a compact Hausdorff space modelled on a real normed space of finite dimension {lean}`n`, the
+restrictions $`H_n(M, M \setminus M; N) \longrightarrow H_n(M, M \setminus \{x\}; N)` exhibit
+$`H_n(M, M \setminus M; N)` as the limit of the local homology system: every transport-invariant
+family of local classes is the family of restrictions of exactly one class. -/
 def isLimitLocalHomologySystemCone [CompactSpace M] {n : ℕ} (hn : finrank ℝ E = n) :
     IsLimit (localHomologySystemCone N M E n) := by
   refine isLimitOfReflects (forget (ModuleCat.{w} Λ)) ((Types.isLimit_iff _).2 ?_).some
@@ -143,10 +153,10 @@ def isLimitLocalHomologySystemCone [CompactSpace M] {n : ℕ} (hn : finrank ℝ 
 
 variable {M E}
 
-/-- **The top homology of a compact manifold is determined on a set meeting every path
-component**: two classes of `Hₙ(M, M ∖ M; N)` are equal as soon as their images in the local
-homology `Hₙ(M, M ∖ {x}; N)` agree at every point `x` of a set `D` from which every point of `M`
-can be reached by a path. -/
+/-- *The top homology of a compact manifold is determined on a set meeting every path component*:
+two classes of $`H_n(M, M \setminus M; N)` are equal as soon as their images in the local homology
+$`H_n(M, M \setminus \{x\}; N)` agree at every point $`x` of a set {lean}`D` from which every point
+of {lean}`M` can be reached by a path. -/
 theorem localHomology_univ_ext_of_localHomologySystemCone [CompactSpace M] {n : ℕ}
     (hn : finrank ℝ E = n) {D : Set M} (hD : ∀ y, ∃ x ∈ D, Joined x y)
     {γ δ : (localHomology N (univ : Set M) n : ModuleCat.{w} Λ)}
@@ -160,9 +170,9 @@ theorem localHomology_univ_ext_of_localHomologySystemCone [CompactSpace M] {n : 
   rw [← Cone.w _ f]
   exact congrArg (ConcreteCategory.hom ((localHomologySystem N M E n).map f)) (h x hx)
 
-/-- **Restriction to a point is injective on the top homology of a compact connected manifold**:
-a class of `Hₙ(M, M ∖ M; N)` is determined by its image in the local homology
-`Hₙ(M, M ∖ {x}; N)` at any single point. -/
+/-- *Restriction to a point is injective on the top homology of a compact connected manifold*:
+a class of $`H_n(M, M \setminus M; N)` is determined by its image in the local homology
+$`H_n(M, M \setminus \{x\}; N)` at any single point. -/
 theorem localHomologySystemCone_π_app_injective [CompactSpace M] [ConnectedSpace M] {n : ℕ}
     (hn : finrank ℝ E = n) (x : FundamentalGroupoid M) :
     Function.Injective ((localHomologySystemCone N M E n).π.app x) := by
@@ -172,10 +182,11 @@ theorem localHomologySystemCone_π_app_injective [CompactSpace M] [ConnectedSpac
   exact localHomology_univ_ext_of_localHomologySystemCone N hn (D := {x.as})
     (fun y ↦ ⟨x.as, rfl, PathConnectedSpace.joined x.as y⟩) (by rintro _ rfl; exact h)
 
-/-- **A top-dimensional class of a compact manifold is determined on a set meeting every path
-component**: two classes of `Hₙ(M; N)` are equal as soon as their images in the local homology
-`Hₙ(M, M ∖ {x}; N)` agree at every point `x` of a set `D` from which every point of `M` can be
-reached by a path. A dense set `D` qualifies, since path components of a manifold are open. -/
+/-- *A top-dimensional class of a compact manifold is determined on a set meeting every path
+component*: two classes of $`H_n(M; N)` are equal as soon as their images in the local homology
+$`H_n(M, M \setminus \{x\}; N)` agree at every point $`x` of a set {lean}`D` from which every point
+of {lean}`M` can be reached by a path. A dense set {lean}`D` qualifies, since path components of a
+manifold are open. -/
 theorem singularHomology_ext_of_singularHomologyToLocalHomology [CompactSpace M] {n : ℕ}
     (hn : finrank ℝ E = n) {D : Set M} (hD : ∀ y, ∃ x ∈ D, Joined x y)
     {μ μ' : ((TopCat.toSSet.obj (TopCat.of M)).homology N n : ModuleCat.{w} Λ)}
@@ -188,8 +199,9 @@ theorem singularHomology_ext_of_singularHomologyToLocalHomology [CompactSpace M]
   rwa [singularHomologyToLocalHomology_apply, singularHomologyToLocalHomology_apply,
     ← localHomologySystemCone_π_app N M E n (FundamentalGroupoid.mk x)] at hx'
 
-/-- **A top-dimensional class of a compact connected manifold is determined at one point**: the map
-`Hₙ(M; N) → Hₙ(M, M ∖ {x}; N)` to the local homology at any point `x` is injective. -/
+/-- *A top-dimensional class of a compact connected manifold is determined at one point*: the map
+$`H_n(M; N) \to H_n(M, M \setminus \{x\}; N)` to the local homology at any point {lean}`x` is
+injective. -/
 theorem singularHomologyToLocalHomology_injective [CompactSpace M] [ConnectedSpace M] {n : ℕ}
     (hn : finrank ℝ E = n) (x : M) :
     Function.Injective (singularHomologyToLocalHomology N x n) := by
@@ -199,10 +211,10 @@ theorem singularHomologyToLocalHomology_injective [CompactSpace M] [ConnectedSpa
   exact singularHomology_ext_of_singularHomologyToLocalHomology N hn (D := {x})
     (fun y ↦ ⟨x, rfl, PathConnectedSpace.joined x y⟩) (by rintro _ rfl; exact h)
 
-/-- **The image of the top homology of a compact manifold in local homology.** A local
-class at `x` is the restriction of a class of `Hₙ(M, M ∖ M; N)` exactly when it is fixed by the
-transport of local homology along every loop at `x`. Connectedness is not needed: off the path
-component of `x` the family of local classes is extended by zero. -/
+/-- *The image of the top homology of a compact manifold in local homology.* A local class at
+{lean}`x` is the restriction of a class of $`H_n(M, M \setminus M; N)` exactly when it is fixed by
+the transport of local homology along every loop at {lean}`x`. Connectedness is not needed: off the
+path component of {lean}`x` the family of local classes is extended by zero. -/
 theorem mem_range_localHomologySystemCone_π_app_iff [CompactSpace M] {n : ℕ}
     (hn : finrank ℝ E = n) (x : FundamentalGroupoid M)
     (z : (localHomology N {x.as} n : ModuleCat.{w} Λ)) :
@@ -240,9 +252,10 @@ theorem mem_range_localHomologySystemCone_π_app_iff [CompactSpace M] {n : ℕ}
     refine ⟨γ, (hγ x.as (mem_univ _)).trans ?_⟩
     simpa only [Joined.refl x.as, dite_true] using hz (p (Joined.refl x.as))
 
-/-- **Global classes are fixed by transport along loops.** On a compact manifold `M` of
-dimension `n`, the image of a class of `Hₙ(M; N)` in the local homology `Hₙ(M, M ∖ {x}; N)` is
-fixed by the transport of local homology along every loop at `x`. -/
+/-- *Global classes are fixed by transport along loops.* On a compact manifold {lean}`M` of
+dimension {lean}`n`, the image of a class of $`H_n(M; N)` in the local homology
+$`H_n(M, M \setminus \{x\}; N)` is fixed by the transport of local homology along every loop at
+{lean}`x`. -/
 theorem localHomologyTransport_singularHomologyToLocalHomology [CompactSpace M] {n : ℕ}
     (hn : finrank ℝ E = n) (x : M)
     (μ : ((TopCat.toSSet.obj (TopCat.of M)).homology N n : ModuleCat.{w} Λ))
@@ -254,13 +267,14 @@ theorem localHomologyTransport_singularHomologyToLocalHomology [CompactSpace M] 
       rw [localHomologySystemCone_π_app]
       exact (singularHomologyToLocalHomology_apply N x μ).symm⟩ g
 
-/-- **Nonzero top homology maps onto local homology.** Let `M` be a compact connected manifold of
-dimension `n`, and `N` a module free of rank one over a domain `Λ`. If `Hₙ(M; N)` is nonzero, then
-the restriction `Hₙ(M; N) → Hₙ(M, M ∖ {x}; N)` to the local homology at any point `x` is surjective,
-hence an isomorphism (`TauCeti.singularHomologyToLocalHomology_injective`). Indeed its image is the
-set of local classes fixed by transport along loops at `x`, and transport along a loop acts on the
-local homology, a module free of rank one, by an automorphism, which fixes the nonzero image of a
-nonzero class and is therefore the identity. In other words, `M` is `N`-orientable. -/
+/-- *Nonzero top homology maps onto local homology.* Let {lean}`M` be a compact connected manifold
+of dimension {lean}`n`, and {lean}`N` a module free of rank one over a domain {lean}`Λ`. If
+$`H_n(M; N)` is nonzero, then the restriction $`H_n(M; N) \to H_n(M, M \setminus \{x\}; N)` to the
+local homology at any point {lean}`x` is surjective, hence an isomorphism
+({name}`TauCeti.singularHomologyToLocalHomology_injective`). Indeed its image is the set of local
+classes fixed by transport along loops at {lean}`x`, and transport along a loop acts on the local
+homology, a module free of rank one, by an automorphism, which fixes the nonzero image of a nonzero
+class and is therefore the identity. In other words, {lean}`M` is {lean}`N`-orientable. -/
 theorem singularHomologyToLocalHomology_surjective_of_ne_zero [IsDomain Λ] (eN : N ≃ₗ[Λ] Λ)
     [CompactSpace M] [ConnectedSpace M] {n : ℕ} (hn : finrank ℝ E = n) (x : M)
     {μ : ((TopCat.toSSet.obj (TopCat.of M)).homology N n : ModuleCat.{w} Λ)} (hμ : μ ≠ 0) :
@@ -281,9 +295,10 @@ theorem singularHomologyToLocalHomology_surjective_of_ne_zero [IsDomain Λ] (eN 
     rw [← hγ, localHomologySystemCone_π_app]
     exact singularHomologyToLocalHomology_apply N x γ'⟩
 
-/-- **Nonzero top homology is local homology.** For a compact connected manifold `M` of dimension
-`n` and a module `N` free of rank one over a domain, if `Hₙ(M; N)` is nonzero then the restriction
-`Hₙ(M; N) → Hₙ(M, M ∖ {x}; N)` is bijective at every point `x`. -/
+/-- *Nonzero top homology is local homology.* For a compact connected manifold {lean}`M` of
+dimension {lean}`n` and a module {lean}`N` free of rank one over a domain, if $`H_n(M; N)` is
+nonzero then the restriction $`H_n(M; N) \to H_n(M, M \setminus \{x\}; N)` is bijective at every
+point {lean}`x`. -/
 theorem singularHomologyToLocalHomology_bijective_of_ne_zero [IsDomain Λ] (eN : N ≃ₗ[Λ] Λ)
     [CompactSpace M] [ConnectedSpace M] {n : ℕ} (hn : finrank ℝ E = n) (x : M)
     {μ : ((TopCat.toSSet.obj (TopCat.of M)).homology N n : ModuleCat.{w} Λ)} (hμ : μ ≠ 0) :
@@ -291,9 +306,10 @@ theorem singularHomologyToLocalHomology_bijective_of_ne_zero [IsDomain Λ] (eN :
   ⟨singularHomologyToLocalHomology_injective N hn x,
     singularHomologyToLocalHomology_surjective_of_ne_zero N eN hn x hμ⟩
 
-/-- **The top homology of a compact simply connected manifold is local homology at a point.**
-For a compact simply connected Hausdorff space modelled on a real normed space of finite dimension
-`n`, the restriction `Hₙ(M, M ∖ M; N) ⟶ Hₙ(M, M ∖ {x}; N)` is an isomorphism. -/
+/-- *The top homology of a compact simply connected manifold is local homology at a point.* For a
+compact simply connected Hausdorff space modelled on a real normed space of finite dimension
+{lean}`n`, the restriction $`H_n(M, M \setminus M; N) \longrightarrow H_n(M, M \setminus \{x\}; N)`
+is an isomorphism. -/
 theorem isIso_localHomologySystemCone_π_app [CompactSpace M] [SimplyConnectedSpace M] {n : ℕ}
     (hn : finrank ℝ E = n) (x : FundamentalGroupoid M) :
     IsIso ((localHomologySystemCone N M E n).π.app x) := by
@@ -304,10 +320,11 @@ theorem isIso_localHomologySystemCone_π_app [CompactSpace M] [SimplyConnectedSp
     localHomologyTransport_id]
   exact ConcreteCategory.id_apply z
 
-/-- **The top homology of a compact simply connected manifold.** For a compact simply connected
-Hausdorff space modelled on a real normed space of finite dimension `n`, the singular homology
-`Hₙ(M; N)` is a copy of `N`. The isomorphism is the quotient map to `Hₙ(M, M ∖ M; N)`, followed
-by restriction to the local homology at `x` and the chart computation of local homology there. -/
+/-- *The top homology of a compact simply connected manifold.* For a compact simply connected
+Hausdorff space modelled on a real normed space of finite dimension {lean}`n`, the singular homology
+$`H_n(M; N)` is a copy of {lean}`N`. The isomorphism is the quotient map to
+$`H_n(M, M \setminus M; N)`, followed by restriction to the local homology at {lean}`x` and the
+chart computation of local homology there. -/
 def singularHomologyIsoOfSimplyConnectedSpace [CompactSpace M] [SimplyConnectedSpace M] {n : ℕ}
     (hn : finrank ℝ E = n) (x : M) :
     (TopCat.toSSet.obj (TopCat.of M)).homology N n ≅ N := by
@@ -316,9 +333,9 @@ def singularHomologyIsoOfSimplyConnectedSpace [CompactSpace M] [SimplyConnectedS
   let e' := asIso ((localHomologySystemCone N M E n).π.app (FundamentalGroupoid.mk x))
   exact e ≪≫ e' ≪≫ localHomologySingletonIso N (chartAt E x) (mem_chart_source E x) hn
 
-/-- The isomorphism `Hₙ(M; N) ≅ N` of a compact simply connected manifold is the quotient map to
-relative homology, followed by restriction to the local homology at `x` and the chart computation
-of local homology. -/
+/-- The isomorphism $`H_n(M; N) \cong N` of a compact simply connected manifold is the quotient map
+to relative homology, followed by restriction to the local homology at {lean}`x` and the chart
+computation of local homology. -/
 theorem singularHomologyIsoOfSimplyConnectedSpace_hom [CompactSpace M] [SimplyConnectedSpace M]
     {n : ℕ} (hn : finrank ℝ E = n) (x : M) :
     (singularHomologyIsoOfSimplyConnectedSpace N hn x).hom =
@@ -327,7 +344,7 @@ theorem singularHomologyIsoOfSimplyConnectedSpace_hom [CompactSpace M] [SimplyCo
           (localHomologySingletonIso N (chartAt E x) (mem_chart_source E x) hn).hom :=
   (rfl)
 
-/-- The top homology isomorphism evaluates a class by restricting to local homology at `x`
+/-- The top homology isomorphism evaluates a class by restricting to local homology at {lean}`x`
 and applying the chart isomorphism there. -/
 theorem singularHomologyIsoOfSimplyConnectedSpace_hom_apply [CompactSpace M]
     [SimplyConnectedSpace M] {n : ℕ} (hn : finrank ℝ E = n) (x : M)
@@ -345,11 +362,11 @@ open AlgebraicTopology
 variable {M : Type u} {E : Type*} [TopologicalSpace M]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M] {d : ℕ}
 
-/-- If restriction to local homology at `z` is bijective, the transported chart of
-`TauCeti.localHomologySingletonIntAddEquiv` identifies integral top homology with the integers.
-The sign depends on the choice of `ContinuousLinearEquiv.ofFinrankEq` as well as the chart.
-On a connected closed manifold a nonzero top class suffices by
-`TauCeti.singularHomologyToLocalHomology_bijective_of_ne_zero`. -/
+/-- If restriction to local homology at {lean}`z` is bijective, the transported chart of
+{name}`TauCeti.localHomologySingletonIntAddEquiv` identifies integral top homology with the
+integers. The sign depends on the choice of {name}`ContinuousLinearEquiv.ofFinrankEq` as well as the
+chart. On a connected closed manifold a nonzero top class suffices by
+{name}`TauCeti.singularHomologyToLocalHomology_bijective_of_ne_zero`. -/
 def singularHomologyTopAddEquivOfBijective [T1Space M] (hd : finrank ℝ E = d) (z : M)
     (h : Function.Bijective (singularHomologyToLocalHomology
       (ModuleCat.of (ULift.{u} ℤ) (ULift.{u} ℤ)) z d)) :
@@ -359,7 +376,7 @@ def singularHomologyTopAddEquivOfBijective [T1Space M] (hd : finrank ℝ E = d) 
   ((TopCat.of M).singularHomologyUliftAddEquiv ℤ d).trans
     (res.toAddEquiv.trans (localHomologySingletonIntAddEquiv hd z))
 
-/-- The integer coordinate evaluates a class by changing coefficients, restricting to `z`
+/-- The integer coordinate evaluates a class by changing coefficients, restricting to {lean}`z`
 and applying the transported chart coordinate on local homology. -/
 theorem singularHomologyTopAddEquivOfBijective_apply [T1Space M] (hd : finrank ℝ E = d) (z : M)
     (h : Function.Bijective (singularHomologyToLocalHomology
@@ -374,8 +391,8 @@ theorem singularHomologyTopAddEquivOfBijective_apply [T1Space M] (hd : finrank �
 
 variable [T2Space M] [CompactSpace M]
 
-/-- On a closed simply connected manifold of dimension `d`, restriction
-`H_d(M; N) → H_d(M, M ∖ {z}; N)` is bijective at every point `z`. -/
+/-- On a closed simply connected manifold of dimension {lean}`d`, restriction
+$`H_d(M; N) \to H_d(M, M \setminus \{z\}; N)` is bijective at every point {lean}`z`. -/
 theorem singularHomologyToLocalHomology_bijective_of_simplyConnectedSpace
     {Λ : Type u} [Ring Λ] (N : ModuleCat.{u} Λ) [SimplyConnectedSpace M]
     (hd : finrank ℝ E = d) (z : M) :
@@ -390,9 +407,10 @@ theorem singularHomologyToLocalHomology_bijective_of_simplyConnectedSpace
   exact ((ConcreteCategory.isIso_iff_bijective _).1 h).comp
     (singularHomologyπ_compl_univ_bijective M N d)
 
-/-- On a closed simply connected manifold, restriction to `z` is bijective and gives an
-integer coordinate on integral top homology. Its sign uses `chartAt E z` transported by
-`ContinuousLinearEquiv.ofFinrankEq` as in `TauCeti.localHomologySingletonIntAddEquiv`. -/
+/-- On a closed simply connected manifold, restriction to {lean}`z` is bijective and gives an
+integer coordinate on integral top homology. Its sign uses {lean}`chartAt E z` transported by
+{name}`ContinuousLinearEquiv.ofFinrankEq` as in {name}`TauCeti.localHomologySingletonIntAddEquiv`.
+-/
 def singularHomologyTopAddEquivOfSimplyConnectedSpace [SimplyConnectedSpace M]
     (hd : finrank ℝ E = d) (z : M) :
     (((singularHomologyFunctor (ModuleCat.{u} ℤ) d).obj
@@ -400,7 +418,7 @@ def singularHomologyTopAddEquivOfSimplyConnectedSpace [SimplyConnectedSpace M]
   singularHomologyTopAddEquivOfBijective hd z
     (singularHomologyToLocalHomology_bijective_of_simplyConnectedSpace _ hd z)
 
-/-- The simply connected coordinate evaluates a class by restricting to local homology at `z`
+/-- The simply connected coordinate evaluates a class by restricting to local homology at {lean}`z`
 after changing coefficients and then applying the transported chart coordinate. -/
 theorem singularHomologyTopAddEquivOfSimplyConnectedSpace_apply [SimplyConnectedSpace M]
     (hd : finrank ℝ E = d) (z : M)
@@ -414,11 +432,12 @@ theorem singularHomologyTopAddEquivOfSimplyConnectedSpace_apply [SimplyConnected
 
 end Integral
 
-/-- **Finitely many points detect the top homology of a compact manifold.** For a compact
-Hausdorff space modelled on a real normed space of finite dimension `n`, there is a finite set `F`
-of points, meeting every path component, such that two morphisms into `Hₙ(M, M ∖ M; N)` agree as
-soon as their composites with the restrictions `Hₙ(M, M ∖ M; N) ⟶ Hₙ(M, M ∖ {x}; N)` agree for
-every `x ∈ F`. -/
+/-- *Finitely many points detect the top homology of a compact manifold.* For a compact Hausdorff
+space modelled on a real normed space of finite dimension {lean}`n`, there is a finite set $`F` of
+points, meeting every path component, such that two morphisms into $`H_n(M, M \setminus M; N)` agree
+as soon as their composites with the restrictions
+$`H_n(M, M \setminus M; N) \longrightarrow H_n(M, M \setminus \{x\}; N)` agree for every $`x \in F`.
+-/
 theorem exists_finset_hom_ext_localHomologySystemCone [CompactSpace M] {n : ℕ}
     (hn : finrank ℝ E = n) :
     ∃ F : Finset M, ∀ {Z : ModuleCat.{w} Λ} (u v : Z ⟶ localHomology N (univ : Set M) n),
@@ -434,12 +453,13 @@ theorem exists_finset_hom_ext_localHomologySystemCone [CompactSpace M] {n : ℕ}
     exact ⟨x, hx, hxy⟩
   · exact ConcreteCategory.congr_hom (h x hx) z
 
-/-- **The top homology of a compact manifold is projective over a hereditary ring.** Let `Λ` be a
-ring over which every module has projective dimension at most one, such as `ℤ` or any principal
-ideal domain, and let `N` be a projective `Λ`-module. For a compact Hausdorff space modelled on a
-real normed space of finite dimension `n`, the top homology `Hₙ(M, M ∖ M; N)` is projective: it
-embeds into the finite direct sum of the local homology modules `Hₙ(M, M ∖ {x}; N) ≅ N` at the
-points of `TauCeti.exists_finset_hom_ext_localHomologySystemCone`. -/
+/-- *The top homology of a compact manifold is projective over a hereditary ring.* Let {lean}`Λ` be
+a ring over which every module has projective dimension at most one, such as $`\mathbb{Z}` or any
+principal ideal domain, and let {lean}`N` be a projective {lean}`Λ`-module. For a compact Hausdorff
+space modelled on a real normed space of finite dimension {lean}`n`, the top homology
+$`H_n(M, M \setminus M; N)` is projective: it embeds into the finite direct sum of the local
+homology modules $`H_n(M, M \setminus \{x\}; N) \cong N` at the points of
+{name}`TauCeti.exists_finset_hom_ext_localHomologySystemCone`. -/
 theorem projective_localHomology_univ [∀ V : ModuleCat.{w} Λ, HasProjectiveDimensionLE V 1]
     [Projective N] [CompactSpace M] {n : ℕ} (hn : finrank ℝ E = n) :
     Projective (localHomology N (univ : Set M) n) := by
@@ -457,13 +477,13 @@ theorem projective_localHomology_univ [∀ V : ModuleCat.{w} Λ, HasProjectiveDi
     exact h⟩
   exact (forall_hasProjectiveDimensionLE_one_iff_projective_of_mono _).1 inferInstance g
 
-/-- **The homology of a compact manifold is projective from the dimension on.** Over a ring `Λ`
+/-- *The homology of a compact manifold is projective from the dimension on.* Over a ring {lean}`Λ`
 over which every module has projective dimension at most one, with a projective coefficient module
-`N`, the singular homology `Hₘ(M; N)` of a compact Hausdorff space modelled on a real normed space
-of finite dimension `n` is projective for every `m ≥ n`: it is the projective top homology for
-`m = n` (`TauCeti.projective_localHomology_univ`) and zero for `m > n`
-(`TauCeti.isZero_singularHomology_of_compactSpace`). With `Λ = N = ℤ`, the integral homology of a
-compact manifold is free abelian from the dimension on. -/
+{lean}`N`, the singular homology $`H_m(M; N)` of a compact Hausdorff space modelled on a real normed
+space of finite dimension {lean}`n` is projective for every $`m \ge n`: it is the projective top
+homology for $`m = n` ({name}`TauCeti.projective_localHomology_univ`) and zero for $`m > n`
+({name}`TauCeti.isZero_singularHomology_of_compactSpace`). With $`\Lambda = N = \mathbb{Z}`, the
+integral homology of a compact manifold is free abelian from the dimension on. -/
 theorem projective_singularHomology_of_compactSpace
     [∀ V : ModuleCat.{w} Λ, HasProjectiveDimensionLE V 1] [Projective N] [CompactSpace M]
     {n m : ℕ} (hn : finrank ℝ E = n) (hm : n ≤ m) :

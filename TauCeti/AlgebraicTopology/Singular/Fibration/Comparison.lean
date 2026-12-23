@@ -16,107 +16,118 @@ import TauCeti.AlgebraicTopology.Singular.Contractible
 import TauCeti.CategoryTheory.ObjectProperty.ArrowIso
 import TauCeti.CategoryTheory.ObjectProperty.ColimitsOfShape
 import TauCeti.AlgebraicTopology.Singular.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps of Serre fibrations which are homology isomorphisms on the fibres
 
-Let `p : E ⟶ B` and `p' : E' ⟶ B'` be Serre fibrations and `f : E ⟶ E'` a map over a weak
-homotopy equivalence `g : B ⟶ B'`. If `f` induces isomorphisms `Hq(p⁻¹(b); R) ≅ Hq(p'⁻¹(g b); R)`
-on the homology of every fibre for `q ≤ k`, then it induces an isomorphism `Hₖ(E; R) ≅ Hₖ(E'; R)`
-(`TauCeti.TopCat.isIso_singularHomologyMap_of_commSq`). In particular, if every fibre of a Serre
-fibration `p : E ⟶ B` has the `R`-homology of a point in degrees `q ≤ k`, then `p` induces an
-isomorphism `Hₖ(E; R) ≅ Hₖ(B; R)`
-(`TauCeti.TopCat.isIso_singularHomologyMap_of_isIso_fiber_to_point`). Only homology enters:
-unlike `TauCeti.TopCat.isWeakHomotopyEquivalence_of_commSq`, nothing is assumed about homotopy
-groups, and the base need not be simply connected. This is the comparison theorem for Serre
-spectral sequences with an isomorphism on the first page, proved without assembling the spectral
-sequences. For instance, a fibration over an arbitrary space with fibres that are acyclic modulo `2`
-does not change homology modulo `2`.
+Let $`p : E \longrightarrow B` and $`p' : E' \longrightarrow B'` be Serre fibrations and
+$`f : E \longrightarrow E'` a map over a weak homotopy equivalence $`g : B \longrightarrow B'`. If
+$`f` induces isomorphisms $`H_q(p^{-1}(b); R) \cong H_q(p'^{-1}(g(b)); R)` on the homology of every
+fibre for $`q \le k`, then it induces an isomorphism $`H_k(E; R) \cong H_k(E'; R)`
+({forward}`TauCeti.TopCat.isIso_singularHomologyMap_of_commSq`). In particular, if every fibre of a
+Serre fibration $`p : E \longrightarrow B` has the $`R`-homology of a point in degrees $`q \le k`,
+then $`p` induces an isomorphism $`H_k(E; R) \cong H_k(B; R)`
+({forward}`TauCeti.TopCat.isIso_singularHomologyMap_of_isIso_fiber_to_point`). Only homology enters:
+unlike {name}`TauCeti.TopCat.isWeakHomotopyEquivalence_of_commSq`, nothing is assumed about homotopy
+groups, and the base need not be simply connected. This is the comparison theorem for Serre spectral
+sequences with an isomorphism on the first page, proved without assembling the spectral sequences.
+For instance, a fibration over an arbitrary space with fibres that are acyclic modulo $`2` does not
+change homology modulo $`2`.
 
 ## Modulo a Serre class
 
-The comparison theorem holds modulo a Serre class `P` of `R`-modules, as in Serre's theory of
-classes of abelian groups. Let `Q ≤ P` be a property of `R`-modules closed under isomorphisms and
-direct sums. If, for every fibre and every `q ≤ k`, the kernel and the cokernel of the map induced
-on `Hq` lie in `Q`, then the map `Hₖ(E; R) ⟶ Hₖ(E'; R)` is an isomorphism modulo `P`
-(`TauCeti.TopCat.isoModSerre_singularHomologyMap_of_commSq`). The class `Q` is needed because
-the first page of the skeletal filtration is a direct sum over the cells of the base, and a Serre
-class need not be closed under infinite direct sums: the groups killed by some power of an integer
-`d ≥ 2` are a Serre class, but `⨁ₘ ℤ/dᵐ` is not killed by any power of `d`. The groups killed by
-`dᵐ` for a fixed `m` are closed under direct sums (`CategoryTheory.ObjectProperty.isKilledBy`), and
-are the class `Q` for that Serre class `P`; for a Serre class closed under direct sums, such as the
-torsion groups, take `Q = P`. For the Serre class of zero modules, this is the comparison theorem
-above.
+The comparison theorem holds modulo a Serre class $`P` of $`R`-modules, as in Serre's theory of
+classes of abelian groups. Let $`Q \le P` be a property of $`R`-modules closed under isomorphisms
+and direct sums. If, for every fibre and every $`q \le k`, the kernel and the cokernel of the map
+induced on $`H_q` lie in $`Q`, then the map $`H_k(E; R) \longrightarrow H_k(E'; R)` is an
+isomorphism modulo $`P` ({forward}`TauCeti.TopCat.isoModSerre_singularHomologyMap_of_commSq`). The
+class $`Q` is needed because the first page of the skeletal filtration is a direct sum over the
+cells of the base, and a Serre class need not be closed under infinite direct sums: the groups
+killed by some power of an integer $`d \ge 2` are a Serre class, but $`\bigoplus_m \mathbb{Z}/d^m`
+is not killed by any power of $`d`. The groups killed by $`d^m` for a fixed $`m` are closed under
+direct sums
+({name (scope := "TauCeti.CategoryTheory.ObjectProperty.KilledBy")}`CategoryTheory.ObjectProperty.isKilledBy`),
+and are the class $`Q` for that Serre class $`P`; for a Serre class closed under direct sums, such
+as the torsion groups, take $`Q = P`. For the Serre class of zero modules, this is the comparison
+theorem above.
 
 The main application is to a Serre fibration whose total space is contractible, such as the
-path-loop fibration `ΩX → PX → X`: if its fibres are path-connected with positive-degree homology
-in `Q` up to degree `k`, then the homology of the base lies in `P` in the positive degrees up to
-`k` (`TauCeti.TopCat.prop_singularHomology_of_contractibleSpace`). This is the step of Serre's
-theory of classes that passes from the homology of a loop space to that of the space.
+path-loop fibration $`\Omega X \to PX \to X`: if its fibres are path-connected with positive-degree
+homology in $`Q` up to degree $`k`, then the homology of the base lies in $`P` in the positive
+degrees up to $`k` ({forward}`TauCeti.TopCat.prop_singularHomology_of_contractibleSpace`). This is
+the step of Serre's theory of classes that passes from the homology of a loop space to that of the
+space.
 
 ## Proof
 
-Over a CW complex `B` and a map `f` over `B`, the proof filters the total spaces by the preimages
-`Eₙ = p⁻¹(Xⁿ)` of the skeleta `Xⁿ` of `B`, indexed so that `Xⁿ = skeletonLT _ (n + 1)` is the
-union of the cells of dimension at most `n`.
+Over a CW complex $`B` and a map $`f` over $`B`, the proof filters the total spaces by the preimages
+$`E_n = p^{-1}(X^n)` of the skeleta $`X^n` of $`B`, indexed so that $`X^n =`
+{name (full := Topology.RelCWComplex.skeletonLT)}`skeletonLT` $`(\_, n + 1)` is the union of the
+cells of dimension at most $`n`.
 
-* `Hq+n(Eₙ, Eₙ₋₁)` is the direct sum of the homology `Hq(Fⱼ)` of the fibres over the centres of the
-  `n`-cells `j`, naturally in maps over `B`
-  (`TauCeti.TopCat.preimageSkeletonPairSingularHomologyIsoSigma_hom_naturality`), and below
-  degree `n` it vanishes. So `f` induces isomorphisms modulo `P` on `Hₘ(Eₙ, Eₙ₋₁)` for
-  `m ≤ k + n`, because the kernel and the cokernel of a direct sum of maps are the direct sums of
-  the kernels and of the cokernels (`CategoryTheory.ObjectProperty.prop_kernel_sigmaMap`).
-* By induction on `n`, `f` induces isomorphisms modulo `P` on `Hₘ(Eₙ)` for `m ≤ k`. Over the
-  `0`-skeleton, `E₋₁` is empty and `Hₘ(E₀) ≅ Hₘ(E₀, E₋₁)`
-  (`TopPair.isoModSerre_homologyMap_fst_of_isEmpty`); afterwards the five lemma modulo `P` for the
-  ambient space of a pair (`TopPair.isoModSerre_homologyMap_fst`) applies.
-* `Hₘ(E, Eₖ₊₁) = 0` for `m ≤ k + 1` (`TauCeti.TopCat.isZero_singularHomology_preimage_skeletonLT`),
-  so the five lemma again transfers the statement from `Eₖ₊₁` to `E` in degree `k`.
+* $`H_{q+n}(E_n, E_{n-1})` is the direct sum of the homology $`H_q(F_j)` of the fibres over the
+  centres of the $`n`-cells $`j`, naturally in maps over $`B`
+  ({name}`TauCeti.TopCat.preimageSkeletonPairSingularHomologyIsoSigma_hom_naturality`), and below
+  degree $`n` it vanishes. So $`f` induces isomorphisms modulo $`P` on $`H_m(E_n, E_{n-1})` for
+  $`m \le k + n`, because the kernel and the cokernel of a direct sum of maps are the direct sums of
+  the kernels and of the cokernels ({name}`CategoryTheory.ObjectProperty.prop_kernel_sigmaMap`).
+* By induction on $`n`, $`f` induces isomorphisms modulo $`P` on $`H_m(E_n)` for $`m \le k`. Over
+  the $`0`-skeleton, $`E_{-1}` is empty and $`H_m(E_0) \cong H_m(E_0, E_{-1})`
+  ({name}`TopPair.isoModSerre_homologyMap_fst_of_isEmpty`); afterwards the five lemma modulo $`P`
+  for the ambient space of a pair ({name}`TopPair.isoModSerre_homologyMap_fst`) applies.
+* $`H_m(E, E_{k+1}) = 0` for $`m \le k + 1`
+  ({name}`TauCeti.TopCat.isZero_singularHomology_preimage_skeletonLT`), so the five lemma again
+  transfers the statement from $`E_{k+1}` to $`E` in degree $`k`.
 
-Over an arbitrary base, both fibrations are pulled back along a CW approximation of `B`
-(`TauCeti.sigmaCWApproximationMap`). This does not change the fibres, and the projections of the
-pullbacks to `E` and `E'` are weak homotopy equivalences
-(`TauCeti.TopCat.isWeakHomotopyEquivalence_pullbackSnd`), hence homology isomorphisms. Finally, a
-map over a weak homotopy equivalence `g : B ⟶ B'` factors as a map over `B` into the base change of
-`p'` along `g`, followed by the projection to `E'`, which is again a weak homotopy equivalence.
+Over an arbitrary base, both fibrations are pulled back along a CW approximation of $`B`
+({name}`TauCeti.sigmaCWApproximationMap`). This does not change the fibres, and the projections of
+the pullbacks to $`E` and $`E'` are weak homotopy equivalences
+({name}`TauCeti.TopCat.isWeakHomotopyEquivalence_pullbackSnd`), hence homology isomorphisms.
+Finally, a map over a weak homotopy equivalence $`g : B \longrightarrow B'` factors as a map over
+$`B` into the base change of $`p'` along $`g`, followed by the projection to $`E'`, which is again a
+weak homotopy equivalence.
 
 ## Main results
 
-* `TauCeti.TopCat.isoModSerre_singularHomologyMap_of_commSq`: a map of Serre fibrations over a
-  weak homotopy equivalence whose maps on the homology of the fibres in degrees at most `k` have
-  kernels and cokernels in `Q ≤ P` is an isomorphism modulo `P` on the total spaces in degree `k`.
-* `TauCeti.TopCat.isoModSerre_singularHomologyMap_of_fiber_to_point`: a Serre fibration whose
-  fibres have the homology of a point modulo `Q` in degrees at most `k` is an isomorphism modulo
-  `P` in degree `k`.
-* `TauCeti.TopCat.isoModSerre_singularHomologyMap_of_prop_fiber`: a Serre fibration whose fibres
-  are path-connected with homology in `Q` in the positive degrees at most `k` is an isomorphism
-  modulo `P` in degree `k`.
-* `TauCeti.TopCat.prop_singularHomology_of_contractibleSpace`: if moreover the total space is
-  contractible, the homology of the base lies in `P` in the positive degrees at most `k`.
-* `TauCeti.TopCat.isIso_singularHomologyMap_preimagePairMap`: a map of Serre fibrations over `B`
-  which is a homology isomorphism on the fibres over the centres of the `n`-cells is one on the
-  pair of preimages of consecutive skeleta `(Xⁿ, Xⁿ⁻¹)`.
-* `TauCeti.TopCat.isIso_singularHomologyMap_of_commSq`: a map of Serre fibrations over a weak
-  homotopy equivalence which is a homology isomorphism on every fibre in degrees at most `k` is
-  one of the total spaces in degree `k`.
-* `TauCeti.TopCat.isIso_singularHomologyMap_of_isIso_fiber_to_point`: a Serre fibration whose
-  fibres have the homology of a point in degrees at most `k` is a homology isomorphism in
-  degree `k`.
-* `TauCeti.TopCat.isIso_singularHomologyMap_of_isZero_fiber`: the same, with the hypothesis on the
-  fibres stated as path-connectedness and vanishing of positive-degree homology.
+* {forward}`TauCeti.TopCat.isoModSerre_singularHomologyMap_of_commSq`: a map of Serre fibrations
+  over a weak homotopy equivalence whose maps on the homology of the fibres in degrees at most $`k`
+  have kernels and cokernels in $`Q \le P` is an isomorphism modulo $`P` on the total spaces in
+  degree $`k`.
+* {forward}`TauCeti.TopCat.isoModSerre_singularHomologyMap_of_fiber_to_point`: a Serre fibration
+  whose fibres have the homology of a point modulo $`Q` in degrees at most $`k` is an isomorphism
+  modulo $`P` in degree $`k`.
+* {forward}`TauCeti.TopCat.isoModSerre_singularHomologyMap_of_prop_fiber`: a Serre fibration whose
+  fibres are path-connected with homology in $`Q` in the positive degrees at most $`k` is an
+  isomorphism modulo $`P` in degree $`k`.
+* {forward}`TauCeti.TopCat.prop_singularHomology_of_contractibleSpace`: if moreover the total space
+  is contractible, the homology of the base lies in $`P` in the positive degrees at most $`k`.
+* {forward}`TauCeti.TopCat.isIso_singularHomologyMap_preimagePairMap`: a map of Serre fibrations
+  over $`B` which is a homology isomorphism on the fibres over the centres of the $`n`-cells is one
+  on the pair of preimages of consecutive skeleta $`(X^n, X^{n-1})`.
+* {forward}`TauCeti.TopCat.isIso_singularHomologyMap_of_commSq`: a map of Serre fibrations over a
+  weak homotopy equivalence which is a homology isomorphism on every fibre in degrees at most $`k`
+  is one of the total spaces in degree $`k`.
+* {forward}`TauCeti.TopCat.isIso_singularHomologyMap_of_isIso_fiber_to_point`: a Serre fibration
+  whose fibres have the homology of a point in degrees at most $`k` is a homology isomorphism in
+  degree $`k`.
+* {forward}`TauCeti.TopCat.isIso_singularHomologyMap_of_isZero_fiber`: the same, with the hypothesis
+  on the fibres stated as path-connectedness and vanishing of positive-degree homology.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   Chapter II.
-* J.-P. Serre, *Groupes d'homotopie et classes de groupes abéliens*, Ann. of Math. 58 (1953),
+* J.-P. Serre, _Groupes d'homotopie et classes de groupes abéliens_, Ann. of Math. 58 (1953),
   258–294, Chapter I.
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   Theorem 3.4 (the comparison theorem) and Section 5.1.
 * A. Hatcher,
-  [*Spectral Sequences in Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf),
+  [_Spectral Sequences in Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf),
   Chapter 1, Section 1.1 (the homology spectral sequence).
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 4.1, Proposition 4.13 (CW approximation).
 -/
 
@@ -144,12 +155,13 @@ variable [T2Space B] {C D : Set B} [RelCWComplex C D]
   [∀ J : Type u, Q.IsClosedUnderColimitsOfShape (Discrete J)]
 include hp hp'
 
-/-- **A map of Serre fibrations which is an isomorphism modulo a Serre class on the homology of
-the fibres is one on consecutive stages of the skeletal filtration.** Let `p` and `p'` be Serre
-fibrations over `B`, `C ⊆ B` a relative CW complex with skeleta `Xⁿ`, and `f` a map over `B` whose
-maps of fibres over the centres of the `n`-cells have kernels and cokernels in `Q ≤ P` on `Hq(-; R)`
-for `q + n = m`. Then `f` induces an isomorphism modulo `P` on
-`Hₘ(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹); R) ⟶ Hₘ(p'⁻¹(Xⁿ), p'⁻¹(Xⁿ⁻¹); R)`. -/
+/-- *A map of Serre fibrations which is an isomorphism modulo a Serre class on the homology of the
+fibres is one on consecutive stages of the skeletal filtration.* Let {lean}`p` and {lean}`p'` be
+Serre fibrations over {lean}`B`, $`C \subseteq B` a relative CW complex with skeleta $`X^n`, and
+{lean}`f` a map over {lean}`B` whose maps of fibres over the centres of the {lean}`n`-cells have
+kernels and cokernels in $`Q \le P` on $`H_q(-; R)` for $`q + n = m`. Then {lean}`f` induces an
+isomorphism modulo {lean}`P` on
+$`H_m(p^{-1}(X^n), p^{-1}(X^{n-1}); R) \longrightarrow H_m(p'^{-1}(X^n), p'^{-1}(X^{n-1}); R)`. -/
 lemma isoModSerre_singularHomologyMap_preimagePairMap (hQP : Q ≤ P)
     (sq : CommSq f p p' (𝟙 B)) (n m : ℕ)
     (hfib : ∀ j : cell C n, ∀ q, q + n = m →
@@ -182,11 +194,12 @@ lemma isoModSerre_singularHomologyMap_preimagePairMap (hQP : Q ≤ P)
   · exact Q.prop_kernel_sigmaMap _ fun j ↦ (hfib j q rfl).1
   · exact Q.prop_cokernel_sigmaMap _ fun j ↦ (hfib j q rfl).2
 
-/-- **A map of Serre fibrations which is a homology isomorphism on the fibres is one on
-consecutive stages of the skeletal filtration.** Let `p` and `p'` be Serre fibrations over `B`,
-`C ⊆ B` a relative CW complex with skeleta `Xⁿ`, and `f` a map over `B` whose maps of fibres over
-the centres of the `n`-cells induce isomorphisms on `Hq(-; R)` for `q + n = m`. Then `f` induces an
-isomorphism `Hₘ(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹); R) ≅ Hₘ(p'⁻¹(Xⁿ), p'⁻¹(Xⁿ⁻¹); R)`. -/
+/-- *A map of Serre fibrations which is a homology isomorphism on the fibres is one on consecutive
+stages of the skeletal filtration.* Let {lean}`p` and {lean}`p'` be Serre fibrations over {lean}`B`,
+$`C \subseteq B` a relative CW complex with skeleta $`X^n`, and {lean}`f` a map over {lean}`B` whose
+maps of fibres over the centres of the {lean}`n`-cells induce isomorphisms on $`H_q(-; R)` for
+$`q + n = m`. Then {lean}`f` induces an isomorphism
+$`H_m(p^{-1}(X^n), p^{-1}(X^{n-1}); R) \cong H_m(p'^{-1}(X^n), p'^{-1}(X^{n-1}); R)`. -/
 theorem isIso_singularHomologyMap_preimagePairMap (hf : f ≫ p' = p) (n m : ℕ)
     (hfib : ∀ j : cell C n, ∀ q, q + n = m →
       IsIso (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{u} R) q).obj
@@ -214,16 +227,17 @@ variable [T2Space B] {C : Set B} [CWComplex C] (hp : serreFibrations p)
 include hp hp' hQP
 
 omit hp hp' hQP in
-/-- Over the empty `(-1)`-skeleton `skeletonLT C 0`, the part of a space over `B` is empty. -/
+/-- Over the empty $`(-1)`-skeleton {lean}`skeletonLT C 0`, the part of a space over {lean}`B` is
+empty. -/
 private lemma isEmpty_preimage_skeletonLT_zero {X : _root_.TopCat.{u}} (q : X ⟶ B) :
     IsEmpty (q ⁻¹' (skeletonLT C ((0 : ℕ) : ℕ∞) : Set B)) := by
   have hD : (skeletonLT C ((0 : ℕ) : ℕ∞) : Set B) = ∅ := CWComplex.skeletonLT_zero_eq_empty
   rw [hD, preimage_empty]
   infer_instance
 
-/-- A map of Serre fibrations whose maps on the homology of the fibres in degrees at most `k`
-have kernels and cokernels in `Q ≤ P` is an isomorphism modulo `P` over every skeleton
-`Xⁿ = skeletonLT C (n + 1)`, in degrees at most `k`. -/
+/-- A map of Serre fibrations whose maps on the homology of the fibres in degrees at most {lean}`k`
+have kernels and cokernels in $`Q \le P` is an isomorphism modulo {lean}`P` over every skeleton
+$`X^n = \operatorname{skeletonLT}(C, n + 1)`, in degrees at most {lean}`k`. -/
 private lemma isoModSerre_singularHomologyMap_preimageMap_skeletonLT {k : ℕ}
     (hfib : ∀ b ∈ C, ∀ q ≤ k,
       Q (kernel (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{u} R) q).obj
@@ -264,11 +278,13 @@ private lemma isoModSerre_singularHomologyMap_preimageMap_skeletonLT {k : ℕ}
         (hrel m (by lia)) fun m' hm' ↦ (hsnd m' (by lia)).1
   rwa [TopCat.Hom.preimagePairMap_fst] at key
 
-/-- **A map of Serre fibrations which is an isomorphism modulo a Serre class on the homology of
-the fibres is one over a CW complex in the base.** Let `p : E ⟶ B` and `p' : E' ⟶ B` be Serre
-fibrations, `f : E ⟶ E'` a map over `B` and `C ⊆ B` a CW complex. If for every `b ∈ C` the map of
-fibres `p⁻¹(b) ⟶ p'⁻¹(b)` has kernels and cokernels in `Q ≤ P` on `Hq(-; R)` for `q ≤ k`, then
-`f` induces an isomorphism modulo `P` on `Hₖ(p⁻¹(C); R) ⟶ Hₖ(p'⁻¹(C); R)`. -/
+/-- *A map of Serre fibrations which is an isomorphism modulo a Serre class on the homology of the
+fibres is one over a CW complex in the base.* Let $`p : E \longrightarrow B` and
+$`p' : E' \longrightarrow B` be Serre fibrations, $`f : E \longrightarrow E'` a map over {lean}`B`
+and $`C \subseteq B` a CW complex. If for every $`b \in C` the map of fibres
+$`p^{-1}(b) \longrightarrow p'^{-1}(b)` has kernels and cokernels in $`Q \le P` on $`H_q(-; R)` for
+$`q \le k`, then {lean}`f` induces an isomorphism modulo {lean}`P` on
+$`H_k(p^{-1}(C); R) \longrightarrow H_k(p'^{-1}(C); R)`. -/
 private theorem isoModSerre_singularHomologyMap_preimage_of_commSq (k : ℕ)
     (hfib : ∀ b ∈ C, ∀ q ≤ k,
       Q (kernel (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{u} R) q).obj
@@ -314,9 +330,9 @@ variable [T2Space B] [CWComplex (univ : Set B)] (hp : serreFibrations p)
   [∀ J : Type u, Q.IsClosedUnderColimitsOfShape (Discrete J)] (hQP : Q ≤ P)
 include hp hp' hQP
 
-/-- A map of Serre fibrations over a CW complex whose maps on the homology of the fibres in
-degrees at most `k` have kernels and cokernels in `Q ≤ P` is an isomorphism modulo `P` on the
-total spaces in degree `k`. -/
+/-- A map of Serre fibrations over a CW complex whose maps on the homology of the fibres in degrees
+at most {lean}`k` have kernels and cokernels in $`Q \le P` is an isomorphism modulo {lean}`P` on the
+total spaces in degree {lean}`k`. -/
 private theorem isoModSerre_singularHomologyMap_of_commSq_of_cwComplex
     (sq : CommSq f p p' (𝟙 B)) (k : ℕ)
     (hfib : ∀ b, ∀ q ≤ k,
@@ -351,9 +367,9 @@ variable (hp : serreFibrations p) (hp' : serreFibrations p') (R : Type u) [Ring 
   [∀ J : Type u, Q.IsClosedUnderColimitsOfShape (Discrete J)] (hQP : Q ≤ P)
 include hp hp' hQP
 
-/-- A map over `B` of Serre fibrations over `B` whose maps on the homology of the fibres in degrees
-at most `k` have kernels and cokernels in `Q ≤ P` is an isomorphism modulo `P` on the total spaces
-in degree `k`. -/
+/-- A map over {lean}`B` of Serre fibrations over {lean}`B` whose maps on the homology of the fibres
+in degrees at most {lean}`k` have kernels and cokernels in $`Q \le P` is an isomorphism modulo
+{lean}`P` on the total spaces in degree {lean}`k`. -/
 private theorem isoModSerre_singularHomologyMap_of_commSq_id (sq : CommSq f p p' (𝟙 B)) (k : ℕ)
     (hfib : ∀ b, ∀ q ≤ k,
       Q (kernel (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{u} R) q).obj
@@ -397,13 +413,14 @@ private theorem isoModSerre_singularHomologyMap_of_commSq_id (sq : CommSq f p p'
 
 end Arbitrary
 
-/-- **A map of Serre fibrations over a weak homotopy equivalence which is an isomorphism modulo a
-Serre class on the homology of the fibres is one on the total spaces.** Let `P` be a Serre class of
-`R`-modules and `Q ≤ P` a property closed under isomorphisms and direct sums. Let
-`p : E ⟶ B` and `p' : E' ⟶ B'` be Serre fibrations and `f : E ⟶ E'` a map over a weak homotopy
-equivalence `g : B ⟶ B'`. If for every `b : B` and `q ≤ k` the map of fibres
-`p⁻¹(b) ⟶ p'⁻¹(g b)` induces on `Hq(-; R)` a map whose kernel and cokernel lie in `Q`, then `f`
-induces an isomorphism modulo `P` on `Hₖ(E; R) ⟶ Hₖ(E'; R)`. -/
+/-- *A map of Serre fibrations over a weak homotopy equivalence which is an isomorphism modulo a
+Serre class on the homology of the fibres is one on the total spaces.* Let {lean}`P` be a Serre
+class of {lean}`R`-modules and $`Q \le P` a property closed under isomorphisms and direct sums. Let
+$`p : E \longrightarrow B` and $`p' : E' \longrightarrow B'` be Serre fibrations and
+$`f : E \longrightarrow E'` a map over a weak homotopy equivalence $`g : B \longrightarrow B'`. If
+for every $`b : B` and $`q \le k` the map of fibres $`p^{-1}(b) \longrightarrow p'^{-1}(g b)`
+induces on $`H_q(-; R)` a map whose kernel and cokernel lie in {lean}`Q`, then {lean}`f` induces an
+isomorphism modulo {lean}`P` on $`H_k(E; R) \longrightarrow H_k(E'; R)`. -/
 theorem isoModSerre_singularHomologyMap_of_commSq {B' : _root_.TopCat.{u}} {p' : E' ⟶ B'}
     {g : B ⟶ B'} (hp : serreFibrations p) (hp' : serreFibrations p') (R : Type u) [Ring R]
     (P Q : ObjectProperty (ModuleCat.{u} R)) [P.IsSerreClass] [Q.IsClosedUnderIsomorphisms]
@@ -461,12 +478,12 @@ variable {R : Type u} [Ring R] (P Q : ObjectProperty (ModuleCat.{u} R)) [P.IsSer
   [∀ J : Type u, Q.IsClosedUnderColimitsOfShape (Discrete J)]
 
 omit [Q.ContainsZero] in
-/-- **A Serre fibration whose fibres have the homology of a point modulo a Serre class is a
-homology isomorphism modulo that class.** Let `P` be a Serre class of `R`-modules and `Q ≤ P` a
-property closed under isomorphisms and direct sums. Let `p : E ⟶ B` be a Serre fibration such
-that, for every `b : B` and `q ≤ k`, the map from the fibre `p⁻¹(b)` to a point induces on
-`Hq(-; R)` a map whose kernel and cokernel lie in `Q`. Then `p` induces an isomorphism modulo `P`
-on `Hₖ(E; R) ⟶ Hₖ(B; R)`. -/
+/-- *A Serre fibration whose fibres have the homology of a point modulo a Serre class is a homology
+isomorphism modulo that class.* Let {lean}`P` be a Serre class of {lean}`R`-modules and $`Q \le P` a
+property closed under isomorphisms and direct sums. Let $`p : E \longrightarrow B` be a Serre
+fibration such that, for every $`b : B` and $`q \le k`, the map from the fibre $`p^{-1}(b)` to a
+point induces on $`H_q(-; R)` a map whose kernel and cokernel lie in {lean}`Q`. Then {lean}`p`
+induces an isomorphism modulo {lean}`P` on $`H_k(E; R) \longrightarrow H_k(B; R)`. -/
 theorem isoModSerre_singularHomologyMap_of_fiber_to_point (hQP : Q ≤ P)
     (hp : serreFibrations p) (k : ℕ)
     (hfib : ∀ b, ∀ q ≤ k,
@@ -499,12 +516,12 @@ theorem isoModSerre_singularHomologyMap_of_fiber_to_point (hQP : Q ≤ P)
   exact ⟨Q.prop_kernel_of_arrowIso e.symm (hfib b q hq).1,
     Q.prop_cokernel_of_arrowIso e.symm (hfib b q hq).2⟩
 
-/-- **A Serre fibration whose fibres are path-connected with the homology of a point modulo a
-Serre class is a homology isomorphism modulo that class.** Let `P` be a Serre class of `R`-modules
-and `Q ≤ P` a property containing zero and closed under isomorphisms and direct sums. Let
-`p : E ⟶ B` be a Serre fibration whose fibres are path-connected and have their `R`-homology in
-`Q` in the positive degrees `q ≤ k`. Then `p` induces an isomorphism modulo `P` on
-`Hₖ(E; R) ⟶ Hₖ(B; R)`. -/
+/-- *A Serre fibration whose fibres are path-connected with the homology of a point modulo a Serre
+class is a homology isomorphism modulo that class.* Let {lean}`P` be a Serre class of
+{lean}`R`-modules and $`Q \le P` a property containing zero and closed under isomorphisms and direct
+sums. Let $`p : E \longrightarrow B` be a Serre fibration whose fibres are path-connected and have
+their {lean}`R`-homology in {lean}`Q` in the positive degrees $`q \le k`. Then {lean}`p` induces an
+isomorphism modulo {lean}`P` on $`H_k(E; R) \longrightarrow H_k(B; R)`. -/
 theorem isoModSerre_singularHomologyMap_of_prop_fiber (hQP : Q ≤ P) (hp : serreFibrations p)
     (k : ℕ) (hconn : ∀ b, PathConnectedSpace (p.fiber b))
     (hfib : ∀ b, ∀ q, q ≠ 0 → q ≤ k → Q (((AlgebraicTopology.singularHomologyFunctor
@@ -527,13 +544,13 @@ theorem isoModSerre_singularHomologyMap_of_prop_fiber (hQP : Q ≤ P) (hp : serr
     exact ⟨Q.prop_of_iso (kernelIsoOfEq h0 ≪≫ kernelZeroIsoSource).symm (hfib b q hq0 hq),
       Q.prop_of_isZero (hz.of_iso (cokernelIsoOfEq h0 ≪≫ cokernelZeroIsoTarget))⟩
 
-/-- **The base of a fibration with contractible total space, modulo a Serre class.** Let `P` be a
-Serre class of `R`-modules and `Q ≤ P` a property containing zero and closed under isomorphisms and
-direct sums. Let `p : E ⟶ B` be a Serre fibration with contractible total space whose fibres are
-path-connected and have their `R`-homology in `Q` in the positive degrees `q ≤ k`. Then the
-`R`-homology of `B` lies in `P` in every positive degree `k`. For the path-loop fibration of a
-space `X`, whose fibre is the loop space `ΩX`, this passes from the homology of `ΩX` to that of
-`X`. -/
+/-- *The base of a fibration with contractible total space, modulo a Serre class.* Let {lean}`P` be
+a Serre class of {lean}`R`-modules and $`Q \le P` a property containing zero and closed under
+isomorphisms and direct sums. Let $`p : E \longrightarrow B` be a Serre fibration with contractible
+total space whose fibres are path-connected and have their {lean}`R`-homology in {lean}`Q` in the
+positive degrees $`q \le k`. Then the {lean}`R`-homology of {lean}`B` lies in {lean}`P` in every
+positive degree {lean}`k`. For the path-loop fibration of a space $`X`, whose fibre is the loop
+space $`\Omega X`, this passes from the homology of $`\Omega X` to that of $`X`. -/
 theorem prop_singularHomology_of_contractibleSpace (hQP : Q ≤ P) (hp : serreFibrations p)
     [ContractibleSpace E] {k : ℕ} (hk : k ≠ 0) (hconn : ∀ b, PathConnectedSpace (p.fiber b))
     (hfib : ∀ b, ∀ q, q ≠ 0 → q ≤ k → Q (((AlgebraicTopology.singularHomologyFunctor
@@ -548,12 +565,13 @@ theorem prop_singularHomology_of_contractibleSpace (hQP : Q ≤ P) (hp : serreFi
 
 end Point
 
-/-- **A map of Serre fibrations over a weak homotopy equivalence which is a homology isomorphism on
-the fibres is a homology isomorphism.** Let `p : E ⟶ B` and `p' : E' ⟶ B'` be Serre fibrations and
-`f : E ⟶ E'` a map over a weak homotopy equivalence `g : B ⟶ B'`. If for every `b : B` the map of
-fibres `p⁻¹(b) ⟶ p'⁻¹(g b)` induces isomorphisms on `Hq(-; R)` for `q ≤ k`, then `f` induces an
-isomorphism `Hₖ(E; R) ≅ Hₖ(E'; R)`. This is the homological counterpart of
-`TauCeti.TopCat.isWeakHomotopyEquivalence_of_commSq`. -/
+/-- *A map of Serre fibrations over a weak homotopy equivalence which is a homology isomorphism on
+the fibres is a homology isomorphism.* Let $`p : E \longrightarrow B` and
+$`p' : E' \longrightarrow B'` be Serre fibrations and $`f : E \longrightarrow E'` a map over a weak
+homotopy equivalence $`g : B \longrightarrow B'`. If for every $`b : B` the map of fibres
+$`p^{-1}(b) \longrightarrow p'^{-1}(g b)` induces isomorphisms on $`H_q(-; R)` for $`q \le k`, then
+{lean}`f` induces an isomorphism $`H_k(E; R) \cong H_k(E'; R)`. This is the homological counterpart
+of {name}`TauCeti.TopCat.isWeakHomotopyEquivalence_of_commSq`. -/
 theorem isIso_singularHomologyMap_of_commSq {B' : _root_.TopCat.{u}} {p' : E' ⟶ B'} {g : B ⟶ B'}
     (hp : serreFibrations p) (hp' : serreFibrations p') (R : Type u) [Ring R]
     (sq : CommSq f p p' g) (hg : g.hom.IsWeakHomotopyEquivalence) (k : ℕ)
@@ -566,10 +584,10 @@ theorem isIso_singularHomologyMap_of_commSq {B' : _root_.TopCat.{u}} {p' : E' �
     isoModSerre_singularHomologyMap_of_commSq hp hp' R IsZero IsZero le_rfl sq hg k
       fun b q hq ↦ (ObjectProperty.isoModSerre_isZero_iff _).2 (hfib b q hq)
 
-/-- **A Serre fibration whose fibres have the homology of a point is a homology isomorphism.** Let
-`p : E ⟶ B` be a Serre fibration such that, for every `b : B`, the map from the fibre `p⁻¹(b)` to a
-point induces isomorphisms on `Hq(-; R)` for `q ≤ k`. Then `p` induces an isomorphism
-`Hₖ(E; R) ≅ Hₖ(B; R)`. -/
+/-- *A Serre fibration whose fibres have the homology of a point is a homology isomorphism.* Let
+$`p : E \longrightarrow B` be a Serre fibration such that, for every $`b : B`, the map from the
+fibre $`p^{-1}(b)` to a point induces isomorphisms on $`H_q(-; R)` for $`q \le k`. Then {lean}`p`
+induces an isomorphism $`H_k(E; R) \cong H_k(B; R)`. -/
 theorem isIso_singularHomologyMap_of_isIso_fiber_to_point (hp : serreFibrations p) (R : Type u)
     [Ring R] (k : ℕ)
     (hfib : ∀ b, ∀ q ≤ k, IsIso (((AlgebraicTopology.singularHomologyFunctor
@@ -582,9 +600,10 @@ theorem isIso_singularHomologyMap_of_isIso_fiber_to_point (hp : serreFibrations 
     isoModSerre_singularHomologyMap_of_fiber_to_point IsZero IsZero le_rfl hp k
       fun b q hq ↦ (ObjectProperty.isoModSerre_isZero_iff _).2 (hfib b q hq)
 
-/-- **A Serre fibration with acyclic fibres is a homology isomorphism.** Let `p : E ⟶ B` be a Serre
-fibration whose fibres are path-connected and have no `R`-homology in the positive degrees
-`q ≤ k`. Then `p` induces an isomorphism `Hₖ(E; R) ≅ Hₖ(B; R)`. -/
+/-- *A Serre fibration with acyclic fibres is a homology isomorphism.* Let
+$`p : E \longrightarrow B` be a Serre fibration whose fibres are path-connected and have no
+{lean}`R`-homology in the positive degrees $`q \le k`. Then {lean}`p` induces an isomorphism
+$`H_k(E; R) \cong H_k(B; R)`. -/
 theorem isIso_singularHomologyMap_of_isZero_fiber (hp : serreFibrations p) (R : Type u) [Ring R]
     (k : ℕ) (hconn : ∀ b, PathConnectedSpace (p.fiber b))
     (hfib : ∀ b, ∀ q, q ≠ 0 → q ≤ k → IsZero (((AlgebraicTopology.singularHomologyFunctor

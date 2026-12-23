@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Lipschitz.Filling.Volume
 import TauCeti.AlgebraicTopology.Singular.Lipschitz.Volume.Checks
 
+set_option doc.verso true
+
 /-!
 # Degree-one filling volume
 

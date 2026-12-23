@@ -10,49 +10,56 @@ public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Chart
 
 import Mathlib.Analysis.Convex.Contractible
 import TauCeti.AlgebraicTopology.Singular.Contractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local orientations of the real line
 
-The orientation of `ℝ` in which `1` is positive selects at each point `x` a local orientation of
-`ℝ`, a generator of `H₁(ℝ, ℝ ∖ {x}; ℤ)` (`TauCeti.realLocalOrientation`, the
-`OpenPartialHomeomorph.localOrientationOfOrientedChart` of the identity chart). This file
-identifies it with an explicit relative cycle: it is **minus** the class of any path `γ` with
-`γ 0 < x < γ 1`, that is, the class of a path through `x` running in the decreasing direction
-(`TauCeti.coe_realLocalOrientation_eq_neg_pathPairHom`).
+The orientation of $`\mathbb{R}` in which $`1` is positive selects at each point $`x` a local
+orientation of $`\mathbb{R}`, a generator of
+$`H_1(\mathbb{R}, \mathbb{R} \setminus \{x\}; \mathbb{Z})` ({forward}`TauCeti.realLocalOrientation`,
+the {name}`OpenPartialHomeomorph.localOrientationOfOrientedChart` of the identity chart). This file
+identifies it with an explicit relative cycle: it is *minus* the class of any path $`\gamma` with
+$`\gamma 0 < x < \gamma 1`, that is, the class of a path through $`x` running in the decreasing
+direction ({forward}`TauCeti.coe_realLocalOrientation_eq_neg_pathPairHom`).
 
-The sign comes from the convention for the generator of the reduced homology of the zero-sphere:
-an orthonormal basis `b` of a one-dimensional space selects the class `[-b 0] - [b 0]`
-(`TauCeti.reducedSingularHomologySphereIso_inv_ι`). The local homology isomorphism of the identity
-chart is the connecting morphism of the pair `(ℝ, ℝ ∖ {x})` followed by radial projection about
-`x` and that generator (`TauCeti.singularHomologyComplSingletonIsoOfOrientation_refl_hom`). The
-connecting morphism sends the class of `γ` to `[γ 1] - [γ 0]`
-(`TauCeti.cubeRelClass_singularHomologyMap_pathPairHom_singularHomologyδ`), and radial projection
-sends this to `[1] - [-1]`, minus the selected generator for the basis `b 0 = 1`.
+The sign comes from the convention for the generator of the reduced homology of the zero-sphere: an
+orthonormal basis $`b` of a one-dimensional space selects the class $`[-b(0)] - [b(0)]`
+({name}`TauCeti.reducedSingularHomologySphereIso_inv_ι`). The local homology isomorphism of the
+identity chart is the connecting morphism of the pair $`(\mathbb{R}, \mathbb{R} \setminus \{x\})`
+followed by radial projection about $`x` and that generator
+({name}`TauCeti.singularHomologyComplSingletonIsoOfOrientation_refl_hom`). The connecting morphism
+sends the class of $`\gamma` to $`[\gamma 1] - [\gamma 0]`
+({name}`TauCeti.cubeRelClass_singularHomologyMap_pathPairHom_singularHomologyδ`), and radial
+projection sends this to $`[1] - [-1]`, minus the selected generator for the basis $`b(0) = 1`.
 
-Since `H₁(ℝ) = 0`, the connecting morphism `H₁(ℝ, ℝ ∖ {x}) ⟶ H₀(ℝ ∖ {x})` is injective, so the
-class of a path is determined by its endpoints. A path crossing `x` from right to left therefore
-has minus the class of one crossing from left to right, and its class is the local orientation
-(`TauCeti.coe_realLocalOrientation_eq_pathPairHom`).
+Since $`H_1(\mathbb{R}) = 0`, the connecting morphism
+$`H_1(\mathbb{R}, \mathbb{R} \setminus \{x\}) \to H_0(\mathbb{R} \setminus \{x\})` is injective, so
+the class of a path is determined by its endpoints. A path crossing $`x` from right to left
+therefore has minus the class of one crossing from left to right, and its class is the local
+orientation ({forward}`TauCeti.coe_realLocalOrientation_eq_pathPairHom`).
 
 ## Main definitions
 
-* `TauCeti.realLocalOrientation`: the local orientation of `ℝ` at `x` of the orientation in which
-  `1` is positive.
+* {forward}`TauCeti.realLocalOrientation`: the local orientation of $`\mathbb{R}` at $`x` of the
+  orientation in which $`1` is positive.
 
 ## Main results
 
-* `TauCeti.cubeRelClass_pathPairHom_singularHomologyComplSingletonIsoOfOrientation_hom`: with any
-  coefficients, the oriented local homology isomorphism of `ℝ` at `x` sends the class of a path
-  crossing `x` from left to right to `-1`.
-* `TauCeti.coe_realLocalOrientation_eq_neg_pathPairHom`: the local orientation of the positive
-  orientation of `ℝ` at `x` is minus the class of a path crossing `x` from left to right.
-* `TauCeti.coe_realLocalOrientation_eq_pathPairHom`: it is the class of a path crossing `x` from
-  right to left.
+* {forward}`TauCeti.cubeRelClass_pathPairHom_singularHomologyComplSingletonIsoOfOrientation_hom`:
+  with any coefficients, the oriented local homology isomorphism of $`\mathbb{R}` at $`x` sends the
+  class of a path crossing $`x` from left to right to $`-1`.
+* {forward}`TauCeti.coe_realLocalOrientation_eq_neg_pathPairHom`: the local orientation of the
+  positive orientation of $`\mathbb{R}` at $`x` is minus the class of a path crossing $`x` from left
+  to right.
+* {forward}`TauCeti.coe_realLocalOrientation_eq_pathPairHom`: it is the class of a path crossing
+  $`x` from right to left.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3 (local orientations).
 -/
 
@@ -66,10 +73,10 @@ namespace TauCeti
 
 variable {C : Type*} [Category C] [HasCoproducts.{0} C] [Abelian C] (R : C)
 
-/-- **The positive local orientations of `ℝ`, with any coefficients.** For the orientation of
-`ℝ` in which `1` is positive, the oriented local homology isomorphism
-`H₁(ℝ, ℝ ∖ {x}; R) ≅ R` of the identity chart sends the class of a path `γ` with `γ 0 < x < γ 1`
-to `-1`. -/
+/-- *The positive local orientations of $`\mathbb{R}`, with any coefficients.* For the orientation
+of $`\mathbb{R}` in which $`1` is positive, the oriented local homology isomorphism
+$`H_1(\mathbb{R}, \mathbb{R} \setminus \{x\}; R) \cong R` of the identity chart sends the class of a
+path {lean}`γ` with $`\gamma 0 < x < \gamma 1` to $`-1`. -/
 theorem cubeRelClass_pathPairHom_singularHomologyComplSingletonIsoOfOrientation_hom (γ : C(I, ℝ))
     {x : ℝ}
     (h₀ : γ 0 < x) (h₁ : x < γ 1) :
@@ -122,26 +129,27 @@ theorem cubeRelClass_pathPairHom_singularHomologyComplSingletonIsoOfOrientation_
   simp only [Category.assoc, Preadditive.neg_comp, Iso.inv_hom_id] at h
   exact h
 
-/-- **The positive local orientation of `ℝ`** at `x`: the local orientation selected by the
-identity chart and the orientation of `ℝ` in which `1` is positive. It is the class of a path
-crossing `x` from right to left (`TauCeti.coe_realLocalOrientation_eq_pathPairHom`). -/
+/-- *The positive local orientation of $`\mathbb{R}`* at {lean}`x`: the local orientation selected
+by the identity chart and the orientation of $`\mathbb{R}` in which $`1` is positive. It is the
+class of a path crossing {lean}`x` from right to left
+({forward}`TauCeti.coe_realLocalOrientation_eq_pathPairHom`). -/
 def realLocalOrientation (x : ℝ) : LocalOrientation ℝ x 1 :=
   (OpenPartialHomeomorph.refl ℝ).localOrientationOfOrientedChart
     (OpenPartialHomeomorph.mem_refl_source x) (Module.Basis.singleton (Fin 1) ℝ).orientation
     (by simp)
 
-/-- The positive local orientation of `ℝ` at `x` is the local orientation of the identity chart
-for the orientation in which `1` is positive. -/
+/-- The positive local orientation of $`\mathbb{R}` at {lean}`x` is the local orientation of the
+identity chart for the orientation in which $`1` is positive. -/
 theorem realLocalOrientation_eq_localOrientationOfOrientedChart (x : ℝ) :
     realLocalOrientation x = (OpenPartialHomeomorph.refl ℝ).localOrientationOfOrientedChart
       (OpenPartialHomeomorph.mem_refl_source x) (Module.Basis.singleton (Fin 1) ℝ).orientation
       (by simp) :=
   (rfl)
 
-/-- **The positive local orientations of `ℝ`.** For the orientation of `ℝ` in which `1` is
-positive, the local orientation at `x` selected by the identity chart is minus the class in
-`H₁(ℝ, ℝ ∖ {x}; ℤ)` of any path `γ` with `γ 0 < x < γ 1`: it is the class of a path crossing `x`
-from right to left. -/
+/-- *The positive local orientations of $`\mathbb{R}`.* For the orientation of $`\mathbb{R}` in
+which $`1` is positive, the local orientation at {lean}`x` selected by the identity chart is minus
+the class in $`H_1(\mathbb{R}, \mathbb{R} \setminus \{x\}; \mathbb{Z})` of any path {lean}`γ` with
+$`\gamma 0 < x < \gamma 1`: it is the class of a path crossing {lean}`x` from right to left. -/
 theorem coe_realLocalOrientation_eq_neg_pathPairHom (γ : C(I, ℝ)) {x : ℝ}
     (h₀ : γ 0 < x) (h₁ : x < γ 1) :
     (realLocalOrientation x).val =
@@ -168,10 +176,10 @@ theorem coe_realLocalOrientation_eq_neg_pathPairHom (γ : C(I, ℝ)) {x : ℝ}
   -- `(1 : ULift ℤ)` is `ULift.up 1`.
   exact congrArg (fun u ↦ -g.hom u) (ULift.ext ULift.one_down)
 
-/-- **The positive local orientations of `ℝ`, along a decreasing crossing.** For the orientation
-of `ℝ` in which `1` is positive, the local orientation at `x` selected by the identity chart is the
-class in `H₁(ℝ, ℝ ∖ {x}; ℤ)` of any path `γ` with `γ 1 < x < γ 0`, crossing `x` from right to
-left. -/
+/-- *The positive local orientations of $`\mathbb{R}`, along a decreasing crossing.* For the
+orientation of $`\mathbb{R}` in which $`1` is positive, the local orientation at {lean}`x` selected
+by the identity chart is the class in $`H_1(\mathbb{R}, \mathbb{R} \setminus \{x\}; \mathbb{Z})` of
+any path {lean}`γ` with $`\gamma 1 < x < \gamma 0`, crossing {lean}`x` from right to left. -/
 theorem coe_realLocalOrientation_eq_pathPairHom (γ : C(I, ℝ)) {x : ℝ}
     (h₀ : x < γ 0) (h₁ : γ 1 < x) :
     (realLocalOrientation x).val =

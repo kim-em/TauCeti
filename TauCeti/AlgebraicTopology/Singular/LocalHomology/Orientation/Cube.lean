@@ -15,58 +15,65 @@ public import TauCeti.LinearAlgebra.Orientation.Prod
 import TauCeti.Algebra.Category.ModuleCat.SpanSingleton
 import TauCeti.Algebra.Ring.NegOnePow
 import TauCeti.Data.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The oriented generators of cubes and their cross products
 
-Let `ℝⁿ⁺¹` be the Euclidean space `EuclideanSpace ℝ (ULift (Fin (n + 1)))`, with its standard
-orientation `TauCeti.stdULiftOrientation n`, and let `g` be the generator of the local homology
-`Hₙ₊₁(ℝⁿ⁺¹, ℝⁿ⁺¹ ∖ {0}; R)` selected by this orientation in the identity chart
-(`TauCeti.singularHomologyComplSingletonIsoOfOrientation`; with coefficients `ULift ℤ` its value
-at `1` is the local orientation `Orientation.localOrientation`, by
-`Orientation.localOrientation_eq_localOrientationOfOrientedChart_refl`). This file compares `g`
-with the fundamental classes of the disk and of the cube, and computes the cross product of two
+Let $`\mathbb{R}^{n+1}` be the Euclidean space
+{forward_lean}`EuclideanSpace ℝ (ULift (Fin (n + 1)))`, with its standard orientation
+{forward_lean}`TauCeti.stdULiftOrientation n`, and let $`g` be the generator of the local homology
+$`H_{n+1}(\mathbb{R}^{n+1}, \mathbb{R}^{n+1} \setminus \{0\}; R)` selected by this orientation in
+the identity chart ({name}`TauCeti.singularHomologyComplSingletonIsoOfOrientation`; with
+coefficients {lean}`ULift ℤ` its value at $`1` is the local orientation
+{name}`Orientation.localOrientation`, by
+{name}`Orientation.localOrientation_eq_localOrientationOfOrientedChart_refl`). This file compares
+$`g` with the fundamental classes of the disk and of the cube, and computes the cross product of two
 such generators.
 
-* **The disk.** The inclusion of the unit disk `(Dⁿ⁺¹, Sⁿ) ⟶ (ℝⁿ⁺¹, ℝⁿ⁺¹ ∖ {0})`
-  (`TauCeti.diskBoundaryPairToComplZero`) carries the generator
-  `TauCeti.singularHomologyDiskBoundaryPairIso` of the disk pair to `g`, with no sign
-  (`singularHomologyDiskBoundaryPairIso_inv_comp_singularHomologyMap_diskBoundaryPairToComplZero`):
+* *The disk.* The inclusion of the unit disk
+  $`(D^{n+1}, S^n) \to (\mathbb{R}^{n+1}, \mathbb{R}^{n+1} \setminus \{0\})`
+  ({forward}`TauCeti.diskBoundaryPairToComplZero`) carries the generator
+  {name}`TauCeti.singularHomologyDiskBoundaryPairIso` of the disk pair to $`g`, with no sign
+  ({forward (full := TauCeti.singularHomologyDiskBoundaryPairIso_inv_comp_singularHomologyMap_diskBoundaryPairToComplZero)}`singularHomologyDiskBoundaryPairIso_inv_comp_singularHomologyMap_diskBoundaryPairToComplZero`):
   both are read off the boundary sphere through the same sphere generator.
-* **The cube.** The affine map `y ↦ 2y - 1` of the cube onto `[-1, 1]ⁿ⁺¹`
-  (`TauCeti.cubeBoundaryPairToComplZero`) carries the generator
-  `TauCeti.singularHomologyCubeBoundaryPairIso` of the cube pair to `g`
-  (`singularHomologyCubeBoundaryPairIso_inv_comp_singularHomologyMap_cubeBoundaryPairToComplZero`):
+* *The cube.* The affine map $`y \mapsto 2y - 1` of the cube onto $`[-1, 1]^{n+1}`
+  ({forward}`TauCeti.cubeBoundaryPairToComplZero`) carries the generator
+  {name}`TauCeti.singularHomologyCubeBoundaryPairIso` of the cube pair to $`g`
+  ({forward (full := TauCeti.singularHomologyCubeBoundaryPairIso_inv_comp_singularHomologyMap_cubeBoundaryPairToComplZero)}`singularHomologyCubeBoundaryPairIso_inv_comp_singularHomologyMap_cubeBoundaryPairToComplZero`):
   on the boundary of the cube it differs from the disk inclusion, read through the radial
   homeomorphism of the disk with the cube, by a positive factor, so the two are joined by the
-  straight-line homotopy (`TauCeti.singularHomologyMap_cubeBoundaryPairToComplZero`). Since the
-  identity cube is `(-1) ^ (n (n + 1) / 2)` times the generator of the cube pair
-  (`TauCeti.singularCubicalHomologyIso_inv_homologyπ_cubeBoundaryPairCycle`), the identity cube
-  of `Iⁿ⁺¹` represents `(-1) ^ (n (n + 1) / 2) • g`
-  (`TauCeti.singularHomologyMap_cubeBoundaryPairToComplZero_cubeBoundaryPairCycle`): it is a
-  fundamental chain of the cube relative to its boundary, for the standard orientation up to that
-  sign. So it generates the local homology at `0` over every ring
-  (`TauCeti.span_singularHomologyMap_cubeBoundaryPairToComplZero_eq_top`).
-* **Products.** Over a commutative ring `k`, the Künneth cross product of the generators of
-  `ℝᵃ⁺¹` and `ℝᵇ⁺¹`, carried to `ℝᵃ⁺¹⁺ᵇ⁺¹` by the concatenation of coordinates
-  (`TauCeti.euclideanULiftAppendEquiv`), is `(-1) ^ ((a + 1) (b + 1))` times the generator of
-  `ℝᵃ⁺¹⁺ᵇ⁺¹`
-  (`singularHomologyMap_euclideanULiftAppendEquiv_singularHomologyKunnethPair_stdULiftGenerator`).
-  The standard orientation of `ℝᵃ⁺¹⁺ᵇ⁺¹` lists the coordinates of the first factor before those of
-  the second: it is the ordered product of the standard orientations
-  (`TauCeti.map_euclideanULiftAppendEquiv_prod_stdULiftOrientation`). So the homological cross
-  product of local orientations differs from the ordered product of orientations by the Koszul
-  sign of the dimensions. The proof passes through cubes,
-  where the cross product of the identity cubes is the identity cube on the nose
-  (`TauCeti.NormalizedCubicalChain.map_appendHomeomorph_crossProduct_ofCube_id`), and the three
-  signs `(-1) ^ (n (n + 1) / 2)` of the identity cubes combine to the Koszul sign.
+  straight-line homotopy ({forward}`TauCeti.singularHomologyMap_cubeBoundaryPairToComplZero`). Since
+  the identity cube is $`(-1)^{n (n + 1) / 2}` times the generator of the cube pair
+  ({name}`TauCeti.singularCubicalHomologyIso_inv_homologyπ_cubeBoundaryPairCycle`), the identity
+  cube of $`I^{n+1}` represents $`(-1)^{n (n + 1) / 2} \cdot g`
+  ({forward}`TauCeti.singularHomologyMap_cubeBoundaryPairToComplZero_cubeBoundaryPairCycle`): it is
+  a fundamental chain of the cube relative to its boundary, for the standard orientation up to that
+  sign. So it generates the local homology at $`0` over every ring
+  ({forward}`TauCeti.span_singularHomologyMap_cubeBoundaryPairToComplZero_eq_top`).
+* *Products.* Over a commutative ring $`k`, the Künneth cross product of the generators of
+  $`\mathbb{R}^{a+1}` and $`\mathbb{R}^{b+1}`, carried to $`\mathbb{R}^{a+1+b+1}` by the
+  concatenation of coordinates ({forward}`TauCeti.euclideanULiftAppendEquiv`), is
+  $`(-1)^{(a + 1) (b + 1)}` times the generator of $`\mathbb{R}^{a+1+b+1}`
+  ({forward (full := TauCeti.singularHomologyMap_euclideanULiftAppendEquiv_singularHomologyKunnethPair_stdULiftGenerator)}`singularHomologyMap_euclideanULiftAppendEquiv_singularHomologyKunnethPair_stdULiftGenerator`).
+  The standard orientation of $`\mathbb{R}^{a+1+b+1}` lists the coordinates of the first factor
+  before those of the second: it is the ordered product of the standard orientations
+  ({forward}`TauCeti.map_euclideanULiftAppendEquiv_prod_stdULiftOrientation`). So the homological
+  cross product of local orientations differs from the ordered product of orientations by the Koszul
+  sign of the dimensions. The proof passes through cubes, where the cross product of the identity
+  cubes is the identity cube on the nose
+  ({name}`TauCeti.NormalizedCubicalChain.map_appendHomeomorph_crossProduct_ofCube_id`), and the
+  three signs $`(-1)^{n (n + 1) / 2}` of the identity cubes combine to the Koszul sign.
 
-* **The plane as `ℂ`.** Reading `ℝ²` as `ℂ` through `x ↦ x₀ + x₁ i`
-  (`TauCeti.euclideanULiftComplexEquiv`) carries the standard orientation to
-  `Complex.orientation`, given by the basis `(1, i)`
-  (`TauCeti.map_complexOrientation_euclideanULiftComplexEquiv_symm`), so the local homology
-  generator of `ℂ` at `0` selected by `Complex.orientation` is the standard generator of `ℝ²`
-  carried to `ℂ` (`TauCeti.localHomologyIso_complexOrientation_inv`).
+* *The plane as $`\mathbb{C}`.* Reading $`\mathbb{R}^2` as $`\mathbb{C}` through
+  $`x \mapsto x_0 + x_1 i` ({name}`TauCeti.euclideanULiftComplexEquiv`) carries the standard
+  orientation to {name}`Complex.orientation`, given by the basis $`(1, i)`
+  ({forward}`TauCeti.map_complexOrientation_euclideanULiftComplexEquiv_symm`), so the local homology
+  generator of $`\mathbb{C}` at $`0` selected by {name}`Complex.orientation` is the standard
+  generator of $`\mathbb{R}^2` carried to $`\mathbb{C}`
+  ({forward}`TauCeti.localHomologyIso_complexOrientation_inv`).
 
 These comparisons are the sign conventions needed to read integral fundamental chains of products
 of oriented manifolds with corners, such as compactified trajectory spaces, as cross products of
@@ -74,11 +81,11 @@ the fundamental chains of the factors.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3 (local orientations) and Section 3.B (the cross product).
-* W. S. Massey, *Singular Homology Theory*, Graduate Texts in Mathematics 70, Springer, 1980,
+* W. S. Massey, _Singular Homology Theory_, Graduate Texts in Mathematics 70, Springer, 1980,
   Chapters II and VI (cubical chains and their cross product).
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. (2) 166 (2007), 657–722, Lemma 2.2 (fundamental chains of products of trajectory spaces).
 -/
 
@@ -96,8 +103,9 @@ namespace TauCeti
 
 /-! ### The disk -/
 
-/-- The inclusion of the disk pair `(Dⁿ, Sⁿ⁻¹)` into `(ℝⁿ, ℝⁿ ∖ {0})`, for the Euclidean space
-`EuclideanSpace ℝ (ULift (Fin n))` of the universe of the disk. -/
+/-- The inclusion of the disk pair $`(D^n, S^{n-1})` into
+$`(\mathbb{R}^n, \mathbb{R}^n \setminus \{0\})`, for the Euclidean space
+{lean}`EuclideanSpace ℝ (ULift (Fin n))` of the universe of the disk. -/
 def diskBoundaryPairToComplZero (n : ℕ) :
     diskBoundaryPair.{w} n ⟶
       TopPair.ofSubset ({0}ᶜ : Set (TopCat.of (EuclideanSpace ℝ (ULift.{w} (Fin n))))) :=
@@ -114,7 +122,8 @@ def diskBoundaryPairToComplZero (n : ℕ) :
       ext ⟨⟨p, hp⟩⟩
       exact coe_diskBoundaryHomeomorph_apply _)
 
-/-- The coordinates of `TauCeti.diskBoundaryPairToComplZero`: those of the point of the disk. -/
+/-- The coordinates of {name}`TauCeti.diskBoundaryPairToComplZero`: those of the point of the disk.
+-/
 lemma diskBoundaryPairToComplZero_fst_apply_ofLp (n : ℕ) (x : (diskBoundaryPair.{w} n).fst)
     (i : ULift.{w} (Fin n)) :
     (TopPair.Hom.fst (diskBoundaryPairToComplZero n) x :
@@ -123,22 +132,23 @@ lemma diskBoundaryPairToComplZero_fst_apply_ofLp (n : ℕ) (x : (diskBoundaryPai
         EuclideanSpace ℝ (Fin n)) i.down :=
   (rfl)
 
-/-- On the boundary sphere, `TauCeti.diskBoundaryPairToComplZero` is
-`TauCeti.diskBoundaryHomeomorph`. -/
+/-- On the boundary sphere, {name}`TauCeti.diskBoundaryPairToComplZero` is
+{name}`TauCeti.diskBoundaryHomeomorph`. -/
 lemma coe_diskBoundaryPairToComplZero_snd_apply (n : ℕ) (s : TopCat.diskBoundary.{w} n) :
     (TopPair.Hom.snd (diskBoundaryPairToComplZero n) s).val = diskBoundaryHomeomorph n s :=
   (rfl)
 
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C)
 
-/-- The standard orientation of `EuclideanSpace ℝ (ULift (Fin (n + 1)))`, given by its standard
-basis in the order of `Fin (n + 1)`. -/
+/-- The standard orientation of {lean}`EuclideanSpace ℝ (ULift (Fin (n + 1)))`, given by its
+standard basis in the order of {lean}`Fin (n + 1)`. -/
 abbrev stdULiftOrientation (n : ℕ) :
     Orientation ℝ (EuclideanSpace ℝ (ULift.{w} (Fin (n + 1)))) (Fin (n + 1)) :=
   ((EuclideanSpace.basisFun (ULift.{w} (Fin (n + 1))) ℝ).reindex Equiv.ulift).toBasis.orientation
 
-/-- The identification `Hₙ₊₁(ℝⁿ⁺¹, ℝⁿ⁺¹ ∖ {0}; R) ≅ R` selected by the standard orientation of
-`EuclideanSpace ℝ (ULift (Fin (n + 1)))` in the identity chart. -/
+/-- The identification $`H_{n+1}(\mathbb{R}^{n+1}, \mathbb{R}^{n+1} \setminus \{0\}; R) \cong R`
+selected by the standard orientation of {lean}`EuclideanSpace ℝ (ULift (Fin (n + 1)))` in the
+identity chart. -/
 abbrev stdULiftLocalHomologyIso (n : ℕ) :
     (TopPair.ofSubset ({0}ᶜ : Set (TopCat.of (EuclideanSpace ℝ (ULift.{w} (Fin (n + 1))))))
       ).singularHomology R (n + 1) ≅ R :=
@@ -147,16 +157,18 @@ abbrev stdULiftLocalHomologyIso (n : ℕ) :
     (OpenPartialHomeomorph.mem_refl_source 0) (stdULiftOrientation.{w} n)
     (finrank_euclideanSpace_ulift_fin (n + 1))
 
-/-- The generator of `Hₙ₊₁(ℝⁿ⁺¹, ℝⁿ⁺¹ ∖ {0}; k)` selected by the standard orientation of
-`EuclideanSpace ℝ (ULift (Fin (n + 1)))`. -/
+/-- The generator of $`H_{n+1}(\mathbb{R}^{n+1}, \mathbb{R}^{n+1} \setminus \{0\}; k)` selected by
+the standard orientation of {lean}`EuclideanSpace ℝ (ULift (Fin (n + 1)))`. -/
 abbrev stdULiftGenerator (k : Type w) [Ring k] (n : ℕ) :
     ((TopPair.ofSubset ({0}ᶜ : Set (TopCat.of (EuclideanSpace ℝ (ULift.{w} (Fin (n + 1))))))
       |>.singularHomology (ModuleCat.of k k) (n + 1) : ModuleCat.{w} k)) :=
   (stdULiftLocalHomologyIso.{w} (ModuleCat.of k k) n).inv (1 : k)
 
-/-- **The disk generator is the standard local generator.** The inclusion of the unit disk
-`(Dⁿ⁺¹, Sⁿ) ⟶ (ℝⁿ⁺¹, ℝⁿ⁺¹ ∖ {0})` carries the generator of `Hₙ₊₁(Dⁿ⁺¹, Sⁿ; R)` to the generator of
-`Hₙ₊₁(ℝⁿ⁺¹, ℝⁿ⁺¹ ∖ {0}; R)` selected by the standard orientation. -/
+/-- *The disk generator is the standard local generator.* The inclusion of the unit disk
+$`(D^{n+1}, S^n) \to (\mathbb{R}^{n+1}, \mathbb{R}^{n+1} \setminus \{0\})` carries the generator of
+$`H_{n+1}(D^{n+1}, S^n; R)` to the generator of
+$`H_{n+1}(\mathbb{R}^{n+1}, \mathbb{R}^{n+1} \setminus \{0\}; R)` selected by the standard
+orientation. -/
 theorem singularHomologyDiskBoundaryPairIso_inv_comp_singularHomologyMap_diskBoundaryPairToComplZero
     (n : ℕ) :
     (singularHomologyDiskBoundaryPairIso R (n + 1)).inv ≫
@@ -189,8 +201,8 @@ theorem singularHomologyDiskBoundaryPairIso_inv_comp_singularHomologyMap_diskBou
 
 /-! ### The cube -/
 
-/-- The affine identification `y ↦ 2y - 1` of the cube `Iⁿ` with `[-1, 1]ⁿ`, as a continuous map
-into `EuclideanSpace ℝ (ULift (Fin n))`. -/
+/-- The affine identification $`y \mapsto 2y - 1` of the cube $`I^n` with $`[-1, 1]^n`, as a
+continuous map into {lean}`EuclideanSpace ℝ (ULift (Fin n))`. -/
 private def cubeAffineMap (n : ℕ) :
     C(ULift.{w} (I^(Fin n)), EuclideanSpace ℝ (ULift.{w} (Fin n))) :=
   ⟨fun y ↦ (EuclideanSpace.equiv (ULift.{w} (Fin n)) ℝ).symm (fun i ↦ 2 * (y.down i.down : ℝ) - 1),
@@ -203,20 +215,21 @@ private lemma cubeAffineMap_mapsTo (n : ℕ) :
     (Set.mem_singleton_iff.1 h)) (ULift.up i)
   rcases hi with hi | hi <;> simp only at hi <;> norm_num [cubeAffineMap, hi] at this
 
-/-- The affine identification `y ↦ 2y - 1` of the cube `Iⁿ` with `[-1, 1]ⁿ`, as a map of pairs
-`(Iⁿ, ∂Iⁿ) ⟶ (ℝⁿ, ℝⁿ ∖ {0})` into `EuclideanSpace ℝ (ULift (Fin n))`. -/
+/-- The affine identification $`y \mapsto 2y - 1` of the cube $`I^n` with $`[-1, 1]^n`, as a map of
+pairs $`(I^n, \partial I^n) \to (\mathbb{R}^n, \mathbb{R}^n \setminus \{0\})` into
+{lean}`EuclideanSpace ℝ (ULift (Fin n))`. -/
 def cubeBoundaryPairToComplZero (n : ℕ) :
     cubeBoundaryPair.{w} n ⟶
       TopPair.ofSubset ({0}ᶜ : Set (TopCat.of (EuclideanSpace ℝ (ULift.{w} (Fin n))))) :=
   TopPair.ofSubsetMap (TopCat.ofHom (cubeAffineMap n)) (cubeAffineMap_mapsTo n)
 
-/-- The ambient map of `TauCeti.cubeBoundaryPairToComplZero` is `cubeAffineMap`. -/
+/-- The ambient map of {name}`TauCeti.cubeBoundaryPairToComplZero` is {name}`cubeAffineMap`. -/
 private lemma cubeBoundaryPairToComplZero_fst_apply (n : ℕ) (y : (cubeBoundaryPair.{w} n).fst) :
     (TopPair.Hom.fst (cubeBoundaryPairToComplZero n) y : EuclideanSpace ℝ (ULift.{w} (Fin n))) =
       cubeAffineMap n y :=
   TopPair.ofSubsetMap_fst_apply _ _ y
 
-/-- The coordinates of `TauCeti.cubeBoundaryPairToComplZero`: `y ↦ 2y - 1`. -/
+/-- The coordinates of {name}`TauCeti.cubeBoundaryPairToComplZero`: $`y \mapsto 2y - 1`. -/
 @[simp]
 lemma cubeBoundaryPairToComplZero_fst_apply_ofLp (n : ℕ) (y : (cubeBoundaryPair.{w} n).fst)
     (i : ULift.{w} (Fin n)) :
@@ -225,7 +238,8 @@ lemma cubeBoundaryPairToComplZero_fst_apply_ofLp (n : ℕ) (y : (cubeBoundaryPai
   rw [cubeBoundaryPairToComplZero_fst_apply]
   simp [cubeAffineMap]
 
-/-- The ambient map `y ↦ 2y - 1` of `TauCeti.cubeBoundaryPairToComplZero` is injective. -/
+/-- The ambient map $`y \mapsto 2y - 1` of {name}`TauCeti.cubeBoundaryPairToComplZero` is injective.
+-/
 theorem cubeBoundaryPairToComplZero_fst_injective (n : ℕ) :
     Function.Injective (TopPair.Hom.fst (cubeBoundaryPairToComplZero.{w} n)) := by
   intro y y' h
@@ -236,10 +250,10 @@ theorem cubeBoundaryPairToComplZero_fst_injective (n : ℕ) :
     at this
   linarith
 
-/-- The disk pair carried into the cube and then onto `[-1, 1]ⁿ` is a nonnegative multiple of the
+/-- The disk pair carried into the cube and then onto $`[-1, 1]^n` is a nonnegative multiple of the
 inclusion of the disk: the radial rescaling of the Euclidean ball onto the sup-norm ball. The values
-are read in `EuclideanSpace ℝ (ULift (Fin n))` through `id`, since the ambient space of the pair is
-that space only after unfolding `TopPair.ofSubset`. -/
+are read in {lean}`EuclideanSpace ℝ (ULift (Fin n))` through {name}`id`, since the ambient space of
+the pair is that space only after unfolding {name}`TopPair.ofSubset`. -/
 private lemma fst_diskBoundaryPairToCube_comp_cubeBoundaryPairToComplZero_apply (n : ℕ)
     (x : TopCat.disk.{w} n) :
     ∃ s : ℝ, 0 ≤ s ∧
@@ -269,7 +283,7 @@ private lemma fst_diskBoundaryPairToCube_comp_cubeBoundaryPairToComplZero_apply 
     PiLp.continuousLinearEquiv_apply, smul_eq_mul, v]
   ring
 
-/-- The affine map of the cube onto `[-1, 1]ⁿ` and the inclusion of the disk, read on the cube
+/-- The affine map of the cube onto $`[-1, 1]^n` and the inclusion of the disk, read on the cube
 through the homeomorphism of the disk with the cube, induce the same map on relative homology:
 they are joined by the straight-line homotopy, which avoids the origin on the boundary of the cube
 since the two maps differ there by a positive factor. -/
@@ -320,9 +334,10 @@ theorem singularHomologyMap_cubeBoundaryPairToComplZero (n m : ℕ) :
   rw [hτ0, sub_zero, one_mul, add_zero] at h0'
   exact hc0 (by rw [hcy, h0', zero_smul])
 
-/-- **The cube generator is the standard local generator.** The affine map `y ↦ 2y - 1` of the
-cube carries the generator of `Hₙ₊₁(Iⁿ⁺¹, ∂Iⁿ⁺¹; R)` to the generator of
-`Hₙ₊₁(ℝⁿ⁺¹, ℝⁿ⁺¹ ∖ {0}; R)` selected by the standard orientation. -/
+/-- *The cube generator is the standard local generator.* The affine map $`y \mapsto 2y - 1` of the
+cube carries the generator of $`H_{n+1}(I^{n+1}, \partial I^{n+1}; R)` to the generator of
+$`H_{n+1}(\mathbb{R}^{n+1}, \mathbb{R}^{n+1} \setminus \{0\}; R)` selected by the standard
+orientation. -/
 theorem singularHomologyCubeBoundaryPairIso_inv_comp_singularHomologyMap_cubeBoundaryPairToComplZero
     (n : ℕ) :
     (singularHomologyCubeBoundaryPairIso R (n + 1)).inv ≫
@@ -340,10 +355,11 @@ theorem singularHomologyCubeBoundaryPairIso_inv_comp_singularHomologyMap_cubeBou
     R n
 
 
-/-- **The identity cube as an oriented fundamental chain.** The affine map `y ↦ 2y - 1` carries
-the class of the identity cube of `(Iⁿ⁺¹, ∂Iⁿ⁺¹)`, read in singular homology with coefficients in
-a ring `k`, to `(-1) ^ (n (n + 1) / 2)` times the generator of `Hₙ₊₁(ℝⁿ⁺¹, ℝⁿ⁺¹ ∖ {0}; k)` selected
-by the standard orientation. -/
+/-- *The identity cube as an oriented fundamental chain.* The affine map $`y \mapsto 2y - 1` carries
+the class of the identity cube of $`(I^{n+1}, \partial I^{n+1})`, read in singular homology with
+coefficients in a ring {lean}`k`, to $`(-1)^{n (n + 1) / 2}` times the generator of
+$`H_{n+1}(\mathbb{R}^{n+1}, \mathbb{R}^{n+1} \setminus \{0\}; k)` selected by the standard
+orientation. -/
 theorem singularHomologyMap_cubeBoundaryPairToComplZero_cubeBoundaryPairCycle (k : Type w) [Ring k]
     (n : ℕ) :
     TopPair.singularHomologyMap (cubeBoundaryPairToComplZero.{w} (n + 1)) (ModuleCat.of k k) (n + 1)
@@ -355,10 +371,10 @@ theorem singularHomologyMap_cubeBoundaryPairToComplZero_cubeBoundaryPairCycle (k
     ← singularHomologyCubeBoundaryPairIso_inv_comp_singularHomologyMap_cubeBoundaryPairToComplZero,
     ConcreteCategory.comp_apply]
 
-/-- **The affine cube generates the local homology of `ℝⁿ⁺¹` at `0`.** The affine cube
-`y ↦ 2y - 1` of `ℝⁿ⁺¹`, the image of the identity cube of `Iⁿ⁺¹`, generates
-`Hₙ₊₁(ℝⁿ⁺¹, ℝⁿ⁺¹ ∖ {0}; k)` over every ring `k`: it is a unit multiple of the generator selected by
-the standard orientation. -/
+/-- *The affine cube generates the local homology of $`\mathbb{R}^{n+1}` at $`0`.* The affine cube
+$`y \mapsto 2y - 1` of $`\mathbb{R}^{n+1}`, the image of the identity cube of $`I^{n+1}`, generates
+$`H_{n+1}(\mathbb{R}^{n+1}, \mathbb{R}^{n+1} \setminus \{0\}; k)` over every ring {lean}`k`: it is a
+unit multiple of the generator selected by the standard orientation. -/
 theorem span_singularHomologyMap_cubeBoundaryPairToComplZero_eq_top (k : Type w) [Ring k]
     (n : ℕ) :
     (k ∙ TopPair.singularHomologyMap (cubeBoundaryPairToComplZero.{w} (n + 1)) (ModuleCat.of k k)
@@ -376,10 +392,10 @@ section Product
 
 variable (k : Type w) [CommRing k]
 
-/-- The concatenation of coordinates `ℝᵖ × ℝ^q ≃ ℝᵖ⁺q` of the Euclidean spaces
-`EuclideanSpace ℝ (ULift (Fin p))`, the coordinates of the first factor first, as a linear
-homeomorphism: Mathlib's `EuclideanSpace.sumEquivProd`, reindexed along
-`ULift (Fin p) ⊕ ULift (Fin q) ≃ ULift (Fin (p + q))`. -/
+/-- The concatenation of coordinates $`\mathbb{R}^p \times \mathbb{R}^q \simeq \mathbb{R}^{p+}q` of
+the Euclidean spaces {lean}`EuclideanSpace ℝ (ULift (Fin p))`, the coordinates of the first factor
+first, as a linear homeomorphism: Mathlib's {name}`EuclideanSpace.sumEquivProd`, reindexed along
+{lean}`ULift (Fin p) ⊕ ULift (Fin q) ≃ ULift (Fin (p + q))`. -/
 def euclideanULiftAppendEquiv (p q : ℕ) :
     (EuclideanSpace ℝ (ULift.{w} (Fin p)) × EuclideanSpace ℝ (ULift.{w} (Fin q))) ≃L[ℝ]
       EuclideanSpace ℝ (ULift.{w} (Fin (p + q))) :=
@@ -388,8 +404,8 @@ def euclideanULiftAppendEquiv (p q : ℕ) :
       ((Equiv.sumCongr Equiv.ulift.{w} Equiv.ulift.{w}).trans
         (finSumFinEquiv.trans Equiv.ulift.{w}.symm))).toContinuousLinearEquiv
 
-/-- The coordinates of `TauCeti.euclideanULiftAppendEquiv`: those of the first factor, then those
-of the second. -/
+/-- The coordinates of {name}`TauCeti.euclideanULiftAppendEquiv`: those of the first factor, then
+those of the second. -/
 @[simp]
 lemma euclideanULiftAppendEquiv_apply_ofLp (p q : ℕ)
     (x : EuclideanSpace ℝ (ULift.{w} (Fin p)) × EuclideanSpace ℝ (ULift.{w} (Fin q)))
@@ -400,7 +416,8 @@ lemma euclideanULiftAppendEquiv_apply_ofLp (p q : ℕ)
   induction i using Fin.addCases <;> simp [euclideanULiftAppendEquiv]
 
 /-- The concatenation of coordinates carries the product of the standard orientations of
-`ℝᵃ⁺¹` and `ℝᵇ⁺¹` to the standard orientation of `ℝᵃ⁺¹⁺ᵇ⁺¹`. -/
+$`\mathbb{R}^{a+1}` and $`\mathbb{R}^{b+1}` to the standard orientation of $`\mathbb{R}^{a+1+b+1}`.
+-/
 theorem map_euclideanULiftAppendEquiv_prod_stdULiftOrientation (a b : ℕ) :
     ((stdULiftOrientation.{w} a).prod (stdULiftOrientation.{w} b)
         (finrank_euclideanSpace_ulift_fin (a + 1)) (finrank_euclideanSpace_ulift_fin (b + 1))).map _
@@ -414,7 +431,8 @@ theorem map_euclideanULiftAppendEquiv_prod_stdULiftOrientation (a b : ℕ) :
     simp [Fin.append_left, Fin.append_right, EuclideanSpace.basisFun_apply]
 
 /-- The concatenation of coordinates vanishes only at the origin, so it is a map of pairs
-`(ℝᵖ × ℝ^q, (ℝᵖ ∖ {0}) × ℝ^q ∪ ℝᵖ × (ℝ^q ∖ {0})) ⟶ (ℝᵖ⁺q, ℝᵖ⁺q ∖ {0})`. -/
+$`(\mathbb{R}^p \times \mathbb{R}^q, (\mathbb{R}^p \setminus \{0\}) \times \mathbb{R}^q \cup \mathbb{R}^p \times (\mathbb{R}^q \setminus \{0\})) \to (\mathbb{R}^{p+q}, \mathbb{R}^{p+q} \setminus \{0\})`.
+-/
 lemma euclideanULiftAppendEquiv_mapsTo (p q : ℕ) :
     Set.MapsTo (TopCat.ofHom (X := ↑(TopCat.of (EuclideanSpace ℝ (ULift.{w} (Fin p))) ⊗
         TopCat.of (EuclideanSpace ℝ (ULift.{w} (Fin q)))))
@@ -433,7 +451,8 @@ lemma euclideanULiftAppendEquiv_mapsTo (p q : ℕ) :
   · exact h (congrArg Prod.snd h0')
 
 /-- The concatenation of coordinates as a map out of the product of the pairs
-`(ℝᵖ, ℝᵖ ∖ {0})` and `(ℝ^q, ℝ^q ∖ {0})`, into `(ℝᵖ⁺q, ℝᵖ⁺q ∖ {0})`. -/
+$`(\mathbb{R}^p, \mathbb{R}^p \setminus \{0\})` and $`(\mathbb{R}^q, \mathbb{R}^q \setminus \{0\})`,
+into $`(\mathbb{R}^{p+q}, \mathbb{R}^{p+q} \setminus \{0\})`. -/
 private abbrev euclideanULiftAppendPairHom (p q : ℕ) :=
   TopPair.ofSubsetMap
     (TopCat.ofHom (X := ↑((TopPair.ofSubset
@@ -444,8 +463,9 @@ private abbrev euclideanULiftAppendPairHom (p q : ℕ) :=
       (Set.union_subset_union (Set.preimage_mono TopPair.range_ofSubset_map.subset)
         (Set.preimage_mono TopPair.range_ofSubset_map.subset)))
 
-/-- The class of the affine cube `y ↦ 2y - 1` in `(ℝⁿ⁺¹, ℝⁿ⁺¹ ∖ {0})`, read in singular homology,
-is `(-1) ^ (n (n + 1) / 2)` times the generator selected by the standard orientation. -/
+/-- The class of the affine cube $`y \mapsto 2y - 1` in
+$`(\mathbb{R}^{n+1}, \mathbb{R}^{n+1} \setminus \{0\})`, read in singular homology, is
+$`(-1)^{n (n + 1) / 2}` times the generator selected by the standard orientation. -/
 private lemma singularCubicalHomologyIso_inv_cubeClass (m : ℕ) :
     (TopPair.singularCubicalHomologyIso k
         (TopPair.ofSubset ({0}ᶜ : Set (TopCat.of (EuclideanSpace ℝ (ULift.{w} (Fin (m + 1)))))))
@@ -459,8 +479,8 @@ private lemma singularCubicalHomologyIso_inv_cubeClass (m : ℕ) :
     ModuleCat.comp_apply]
   exact singularHomologyMap_cubeBoundaryPairToComplZero_cubeBoundaryPairCycle k m
 
-/-- On cubes, the cross product of the affine cubes of `ℝᵖ` and `ℝ^q`, followed by the concatenation
-of coordinates, is the affine cube of `ℝᵖ⁺q`. -/
+/-- On cubes, the cross product of the affine cubes of $`\mathbb{R}^p` and $`\mathbb{R}^q`, followed
+by the concatenation of coordinates, is the affine cube of $`\mathbb{R}^{p+}q`. -/
 private lemma euclideanULiftAppendEquiv_comp_crossProduct (p q : ℕ) :
     (ContinuousMap.ofClass (euclideanULiftAppendEquiv.{w} p q)).comp (SingularCube.crossProduct
         ((cubeAffineMap.{w} p).comp ⟨ULift.up, continuous_uliftUp⟩)
@@ -473,10 +493,11 @@ private lemma euclideanULiftAppendEquiv_comp_crossProduct (p q : ℕ) :
   | left j => simp [cubeAffineMap]
   | right j => simp [cubeAffineMap]
 
-/-- **The cross product of the affine cubes.** In relative cubical homology, the cross product of
-the classes of the affine cubes of `ℝᵃ⁺¹` and `ℝᵇ⁺¹`, carried to `ℝᵃ⁺¹⁺ᵇ⁺¹` by the concatenation
-of coordinates, is the class of the affine cube of `ℝᵃ⁺¹⁺ᵇ⁺¹`: on chains the cross product of two
-cubes is the cube of the concatenated coordinates. -/
+/-- *The cross product of the affine cubes.* In relative cubical homology, the cross product of the
+classes of the affine cubes of $`\mathbb{R}^{a+1}` and $`\mathbb{R}^{b+1}`, carried to
+$`\mathbb{R}^{a+1+b+1}` by the concatenation of coordinates, is the class of the affine cube of
+$`\mathbb{R}^{a+1+b+1}`: on chains the cross product of two cubes is the cube of the concatenated
+coordinates. -/
 private lemma homologyMap_cubicalChainComplexMap_cubeClass_cross (a b : ℕ) :
     HomologicalComplex.homologyMap (TopPair.cubicalChainComplexMap k
         (euclideanULiftAppendPairHom.{w} (a + 1) (b + 1))) (a + 1 + (b + 1))
@@ -526,11 +547,12 @@ private lemma homologyMap_cubicalChainComplexMap_cubeClass_cross (a b : ℕ) :
   erw [SingularCube.cast_rfl]
   exact euclideanULiftAppendEquiv_comp_crossProduct (a + 1) (b + 1)
 
-/-- **The cross product of standard local generators.** Over a commutative ring `k`, the Künneth
-cross product of the generators of `Hₐ₊₁(ℝᵃ⁺¹, ℝᵃ⁺¹ ∖ {0}; k)` and `H_{b+1}(ℝᵇ⁺¹, ℝᵇ⁺¹ ∖ {0}; k)`
-selected by the standard orientations, carried to `ℝᵃ⁺¹⁺ᵇ⁺¹` by the concatenation of coordinates,
-is `(-1) ^ ((a + 1) (b + 1))` times the generator selected by the standard orientation of
-`ℝᵃ⁺¹⁺ᵇ⁺¹`, whose basis lists the coordinates of the first factor first. -/
+/-- *The cross product of standard local generators.* Over a commutative ring {lean}`k`, the Künneth
+cross product of the generators of $`H_{a+1}(\mathbb{R}^{a+1}, \mathbb{R}^{a+1} \setminus \{0\}; k)`
+and $`H_{b+1}(\mathbb{R}^{b+1}, \mathbb{R}^{b+1} \setminus \{0\}; k)` selected by the standard
+orientations, carried to $`\mathbb{R}^{a+1+b+1}` by the concatenation of coordinates, is
+$`(-1)^{(a + 1) (b + 1)}` times the generator selected by the standard orientation of
+$`\mathbb{R}^{a+1+b+1}`, whose basis lists the coordinates of the first factor first. -/
 theorem singularHomologyMap_euclideanULiftAppendEquiv_singularHomologyKunnethPair_stdULiftGenerator
     (a b : ℕ) :
     TopPair.singularHomologyMap
@@ -601,16 +623,18 @@ theorem singularHomologyMap_euclideanULiftAppendEquiv_singularHomologyKunnethPai
 
 end Product
 
-/-! ### The Euclidean plane as `ℂ` -/
+/-! ### The Euclidean plane as $`\mathbb{C}` -/
 
-/-- Reading the Euclidean plane as `ℂ` carries the standard orientation to `Complex.orientation`. -/
+/-- Reading the Euclidean plane as $`\mathbb{C}` carries the standard orientation to
+{name}`Complex.orientation`. -/
 theorem map_complexOrientation_euclideanULiftComplexEquiv_symm :
     Complex.orientation.map (Fin 2) euclideanULiftComplexEquiv.{w}.symm.toLinearEquiv =
       stdULiftOrientation.{w} 1 := by
   rw [Complex.orientation, ← Basis.orientation_map, basisOneI_map_euclideanULiftComplexEquiv_symm]
 
-/-- The local homology isomorphism of `ℂ` at `0` selected by `Complex.orientation`, inverted, is the
-standard local generator of the Euclidean plane carried to `ℂ` by `x ↦ x₀ + x₁ i`. -/
+/-- The local homology isomorphism of $`\mathbb{C}` at $`0` selected by {name}`Complex.orientation`,
+inverted, is the standard local generator of the Euclidean plane carried to $`\mathbb{C}` by
+$`x \mapsto x_0 + x_1 i`. -/
 theorem localHomologyIso_complexOrientation_inv {D : Type u} [Category.{v} D]
     [HasCoproducts.{0} D] [Abelian D] (S : D) :
     (Complex.orientation.localHomologyIso S Complex.finrank_real_complex).inv =

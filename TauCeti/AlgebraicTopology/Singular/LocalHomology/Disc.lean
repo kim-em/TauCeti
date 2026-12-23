@@ -7,61 +7,66 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Winding
 import TauCeti.Analysis.Normed.Module.Ball.Retraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary degrees of maps of round discs
 
-Let `h` be a complex-valued function continuous on the closed disc of radius `r > 0` about `z₀`,
-with no zero on the boundary circle. Its boundary direction map
-`u : S¹ → S¹`, `u ζ = h(z₀ + rζ) / ‖h(z₀ + rζ)‖`, has a degree `Circle.degree u.toBasedLoop`: the
-number of times `h` winds around `0` along the circle. When `h = α ∘ σ` for a disc `σ` and a
-section `α`, this is the framed charge of `σ`
-(`TauCeti.SeibergWitten.integral_cutoffCurrent_comp_closedBall_eq_two_pi_mul_degree`).
+Let $`h` be a complex-valued function continuous on the closed disc of radius $`r > 0` about $`z_0`,
+with no zero on the boundary circle. Its boundary direction map $`u : S^1 \to S^1`,
+$`u(\zeta) = h(z_0 + r\zeta) / \|h(z_0 + r\zeta)\|`, has a degree {name}`Circle.degree` of
+{name}`ContinuousMap.toBasedLoop` applied to $`u`: the number of times $`h` winds around $`0` along
+the circle. When $`h = \alpha \circ \sigma` for a disc $`\sigma` and a section $`\alpha`, this is
+the framed charge of $`\sigma`
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.DiscCharge.Continuous")}`TauCeti.SeibergWitten.integral_cutoffCurrent_comp_closedBall_eq_two_pi_mul_degree`).
 
 This file identifies the boundary degree with a homological local degree
-(`TauCeti.HomologicalOrientation.localDegree`): the zeros of `h` in the open disc form a compact
-set, and the local degree at `0` of `h` on the open disc, oriented by restricting an orientation
-`o` of `ℂ`, is the boundary degree
-(`TauCeti.HomologicalOrientation.localDegree_comap_ball_eq_degree_toBasedLoop`). The same holds
-for a map defined on any open set containing the closed disc, all of whose zeros lie in the open
-disc (`TauCeti.HomologicalOrientation.localDegree_comap_eq_degree_toBasedLoop`). The local degree
-needs no boundary circle, so this transfers its laws to boundary degrees:
+({name}`TauCeti.HomologicalOrientation.localDegree`): the zeros of $`h` in the open disc form a
+compact set, and the local degree at $`0` of $`h` on the open disc, oriented by restricting an
+orientation $`o` of $`\mathbb{C}`, is the boundary degree
+({forward}`TauCeti.HomologicalOrientation.localDegree_comap_ball_eq_degree_toBasedLoop`). The same
+holds for a map defined on any open set containing the closed disc, all of whose zeros lie in the
+open disc ({forward}`TauCeti.HomologicalOrientation.localDegree_comap_eq_degree_toBasedLoop`). The
+local degree needs no boundary circle, so this transfers its laws to boundary degrees:
 
-* **proper degree**: if `θ : U' → D` is a proper map into the open disc, then the boundary degree
-  of `h ∘ θ` along any circle in `U'` enclosing its zeros is `deg θ` times the boundary degree of
-  `h`
-  (`TauCeti.HomologicalOrientation.degree_toBasedLoop_comp_eq_degree_mul`), where `deg θ` is the
-  homological degree of a proper map (`TauCeti.HomologicalOrientation.degree`);
-* **additivity**: if finitely many pairwise disjoint open subdiscs of the closed disc contain all
-  its zeros, the boundary degree of `h` is the sum of its boundary degrees along those circles
-  (`Circle.degree_toBasedLoop_eq_sum`). For the empty family this is the vanishing of the degree
-  of a map without zeros, and for a single subdisc it is the invariance of the boundary degree
-  under passing to a subdisc containing all the zeros.
+* *proper degree*: if $`\theta : U' \to D` is a proper map into the open disc, then the boundary
+  degree of $`h \circ \theta` along any circle in $`U'` enclosing its zeros is $`\deg \theta` times
+  the boundary degree of $`h`
+  ({forward}`TauCeti.HomologicalOrientation.degree_toBasedLoop_comp_eq_degree_mul`), where
+  $`\deg \theta` is the homological degree of a proper map
+  ({name}`TauCeti.HomologicalOrientation.degree`);
+* *additivity*: if finitely many pairwise disjoint open subdiscs of the closed disc contain all its
+  zeros, the boundary degree of $`h` is the sum of its boundary degrees along those circles
+  ({forward}`Circle.degree_toBasedLoop_eq_sum`). For the empty family this is the vanishing of the
+  degree of a map without zeros, and for a single subdisc it is the invariance of the boundary
+  degree under passing to a subdisc containing all the zeros.
 
-The proof extends `h` from the closed disc to the plane by the radial retraction onto the disc
-(`TauCeti.centeredRadialRetraction`). The extension has no zero outside the open disc, so its local
-degree at `0` is the boundary degree
-(`TauCeti.HomologicalOrientation.localDegree_eq_degree_toBasedLoop`), and that local degree is
+The proof extends $`h` from the closed disc to the plane by the radial retraction onto the disc
+({name}`TauCeti.centeredRadialRetraction`). The extension has no zero outside the open disc, so its
+local degree at $`0` is the boundary degree
+({name}`TauCeti.HomologicalOrientation.localDegree_eq_degree_toBasedLoop`), and that local degree is
 read on the open disc by naturality under open embeddings
-(`TauCeti.HomologicalOrientation.localDegree_comap`) and on subdiscs by additivity
-(`TauCeti.HomologicalOrientation.localDegree_eq_sum`).
+({name}`TauCeti.HomologicalOrientation.localDegree_comap`) and on subdiscs by additivity
+({name}`TauCeti.HomologicalOrientation.localDegree_eq_sum`).
 
 ## Main results
 
-* `TauCeti.HomologicalOrientation.localDegree_comap_ball_eq_degree_toBasedLoop`: the local degree of
-  `h` on the open disc is its boundary degree.
-* `TauCeti.HomologicalOrientation.localDegree_comap_eq_degree_toBasedLoop`: the same for a map on
-  an open set containing the closed disc, with all its zeros in the open disc.
-* `TauCeti.HomologicalOrientation.degree_toBasedLoop_comp_eq_degree_mul`: boundary degrees multiply
-  by the degree of a proper map into the open disc.
-* `Circle.degree_toBasedLoop_eq_sum`: boundary degrees are additive over disjoint subdiscs
+* {forward}`TauCeti.HomologicalOrientation.localDegree_comap_ball_eq_degree_toBasedLoop`: the local
+  degree of $`h` on the open disc is its boundary degree.
+* {forward}`TauCeti.HomologicalOrientation.localDegree_comap_eq_degree_toBasedLoop`: the same for a
+  map on an open set containing the closed disc, with all its zeros in the open disc.
+* {forward}`TauCeti.HomologicalOrientation.degree_toBasedLoop_comp_eq_degree_mul`: boundary degrees
+  multiply by the degree of a proper map into the open disc.
+* {forward}`Circle.degree_toBasedLoop_eq_sum`: boundary degrees are additive over disjoint subdiscs
   containing all the zeros.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 6.
-* A. Dold, *Lectures on Algebraic Topology*, Springer, 1972, Chapter VIII, §4.
+* A. Dold, _Lectures on Algebraic Topology_, Springer, 1972, Chapter VIII, §4.
 -/
 
 public section
@@ -78,8 +83,8 @@ variable (o : HomologicalOrientation ℂ ℂ 2) {z₀ : ℂ} {r : ℝ}
 
 /-! ### The radial extension of a disc map -/
 
-/-- The extension of `h` from the closed disc of radius `r` about `z₀` to the plane, constant along
-the rays leaving the disc. -/
+/-- The extension of {lean}`h` from the closed disc of radius {lean}`r` about {lean}`z₀` to the
+plane, constant along the rays leaving the disc. -/
 private def radialExtension {h : ℂ → ℂ} (hr : 0 < r) (hh : ContinuousOn h (closedBall z₀ r)) :
     C(ℂ, ℂ) :=
   ⟨h ∘ centeredRadialRetraction z₀ r,
@@ -91,8 +96,8 @@ private theorem radialExtension_apply {h : ℂ → ℂ} (hr : 0 < r)
     radialExtension hr hh w = h w :=
   congrArg h (centeredRadialRetraction_of_mem_closedBall hw)
 
-/-- Without zeros of `h` on the boundary circle, the zeros of the radial extension lie in the open
-disc. -/
+/-- Without zeros of {lean}`h` on the boundary circle, the zeros of the radial extension lie in the
+open disc. -/
 private theorem radialExtension_preimage_zero_subset {h : ℂ → ℂ} (hr : 0 < r)
     (hh : ContinuousOn h (closedBall z₀ r)) (hne : ∀ z ∈ sphere z₀ r, h z ≠ 0) :
     radialExtension hr hh ⁻¹' {0} ⊆ ball z₀ r := fun w hw ↦ by
@@ -108,8 +113,8 @@ private theorem isCompact_radialExtension_preimage_zero {h : ℂ → ℂ} (hr : 
     (isClosed_singleton.preimage (radialExtension hr hh).continuous)
     ((radialExtension_preimage_zero_subset hr hh hne).trans ball_subset_closedBall)
 
-/-- On an open set `B` equal to the open disc, the radial extension restricts to the restriction
-`g` of `h`. -/
+/-- On an open set {lean}`B` equal to the open disc, the radial extension restricts to the
+restriction {lean}`g` of {lean}`h`. -/
 private theorem radialExtension_comp_val {h : ℂ → ℂ} (hr : 0 < r)
     (hh : ContinuousOn h (closedBall z₀ r)) {B : TopologicalSpace.Opens ℂ}
     (hB : (B : Set ℂ) = ball z₀ r) {g : C(B, ℂ)} (hg : ∀ z : B, g z = h z) :
@@ -117,15 +122,15 @@ private theorem radialExtension_comp_val {h : ℂ → ℂ} (hr : 0 < r)
   ContinuousMap.ext fun z ↦ (radialExtension_apply hr hh
     (ball_subset_closedBall (hB ▸ z.property : (z : ℂ) ∈ ball z₀ r))).trans (hg z).symm
 
-/-- Without zeros of `h` on the boundary circle, the zeros of the radial extension lie in an open
-set `B` equal to the open disc. -/
+/-- Without zeros of {lean}`h` on the boundary circle, the zeros of the radial extension lie in an
+open set {lean}`B` equal to the open disc. -/
 private theorem radialExtension_preimage_zero_subset_range {h : ℂ → ℂ} (hr : 0 < r)
     (hh : ContinuousOn h (closedBall z₀ r)) (hne : ∀ z ∈ sphere z₀ r, h z ≠ 0)
     {B : TopologicalSpace.Opens ℂ} (hB : (B : Set ℂ) = ball z₀ r) :
     radialExtension hr hh ⁻¹' {0} ⊆ range (Subtype.val : B → ℂ) := fun w hw ↦
   ⟨⟨w, (hB ▸ radialExtension_preimage_zero_subset hr hh hne hw : w ∈ (B : Set ℂ))⟩, rfl⟩
 
-/-- The local degree at `0` of the radial extension is the boundary degree of `h`. -/
+/-- The local degree at $`0` of the radial extension is the boundary degree of {lean}`h`. -/
 private theorem localDegree_radialExtension {h : ℂ → ℂ} (hr : 0 < r)
     (hh : ContinuousOn h (closedBall z₀ r)) (hne : ∀ z ∈ sphere z₀ r, h z ≠ 0)
     {u : C(Circle, Circle)}
@@ -148,11 +153,11 @@ private theorem localDegree_radialExtension {h : ℂ → ℂ} (hr : 0 < r)
 
 /-! ### Boundary degrees as local degrees -/
 
-/-- **The local degree of a disc map is its boundary degree.** Let `h` be continuous on the closed
-disc of radius `r > 0` about `z₀`, with no zero on the boundary circle, and let `g` be its
-restriction to the open disc `B`, oriented by restricting the orientation `o` of `ℂ`. Then the local
-degree of `g` at `0` is the degree of the boundary direction map
-`ζ ↦ h(z₀ + rζ) / ‖h(z₀ + rζ)‖`. -/
+/-- *The local degree of a disc map is its boundary degree.* Let {lean}`h` be continuous on the
+closed disc of radius $`r > 0` about {lean}`z₀`, with no zero on the boundary circle, and let
+{lean}`g` be its restriction to the open disc {lean}`B`, oriented by restricting the orientation
+{lean}`o` of $`\mathbb{C}`. Then the local degree of {lean}`g` at $`0` is the degree of the boundary
+direction map $`\zeta \mapsto h(z_0 + r\zeta) / \|h(z_0 + r\zeta)\|`. -/
 theorem localDegree_comap_ball_eq_degree_toBasedLoop (hr : 0 < r)
     {B : TopologicalSpace.Opens ℂ} (hB : (B : Set ℂ) = ball z₀ r) {h : ℂ → ℂ}
     (hh : ContinuousOn h (closedBall z₀ r)) (hne : ∀ z ∈ sphere z₀ r, h z ≠ 0) {g : C(B, ℂ)}
@@ -165,11 +170,12 @@ theorem localDegree_comap_ball_eq_degree_toBasedLoop (hr : 0 < r)
       (radialExtension_preimage_zero_subset_range hr hh hne hB),
     o.localDegree_radialExtension hr hh hne hu]
 
-/-- **The local degree of a map on an open set is the boundary degree of an enclosing disc.** Let
-`g` be continuous on an open set `U ⊆ ℂ`, oriented by restricting the orientation `o` of `ℂ`, and
-let `U` contain the closed disc of radius `r > 0` about `z₀`. If every zero of `g` lies in the open
-disc, the local degree of `g` at `0` is the degree of the boundary direction map
-`ζ ↦ g(z₀ + rζ) / ‖g(z₀ + rζ)‖`. -/
+/-- *The local degree of a map on an open set is the boundary degree of an enclosing disc.* Let
+{lean}`g` be continuous on an open set $`U \subseteq \mathbb{C}`, oriented by restricting the
+orientation {lean}`o` of $`\mathbb{C}`, and let {lean}`U` contain the closed disc of radius $`r > 0`
+about {lean}`z₀`. If every zero of {lean}`g` lies in the open disc, the local degree of {lean}`g` at
+$`0` is the degree of the boundary direction map
+$`\zeta \mapsto g(z_0 + r\zeta) / \|g(z_0 + r\zeta)\|`. -/
 theorem localDegree_comap_eq_degree_toBasedLoop (hr : 0 < r) {U : TopologicalSpace.Opens ℂ}
     (hU : closedBall z₀ r ⊆ U) {g : C(U, ℂ)} (hg : ∀ z : U, g z = 0 → (z : ℂ) ∈ ball z₀ r)
     {u : C(Circle, Circle)}
@@ -208,13 +214,13 @@ theorem localDegree_comap_eq_degree_toBasedLoop (hr : 0 < r) {U : TopologicalSpa
 
 /-! ### The laws of boundary degrees -/
 
-/-- **Boundary degrees multiply by the degree of a proper map.** Let `h` be continuous on the
-closed disc of radius `r > 0` about `z₀`, with no zero on the boundary circle, let `g` be its
-restriction to the open disc `B`, and let `θ : U' → B` be a proper map from an open set `U'`. If
-the closed disc of radius `r' > 0` about `z₁` lies in `U'` and contains every zero of `g ∘ θ` in
-its interior, the boundary degree of `g ∘ θ` along its boundary circle is the degree of `θ` times
-the boundary degree of `h`. The open sets are oriented by restricting the orientation `o` of
-`ℂ`. -/
+/-- *Boundary degrees multiply by the degree of a proper map.* Let {lean}`h` be continuous on the
+closed disc of radius $`r > 0` about {lean}`z₀`, with no zero on the boundary circle, let {lean}`g`
+be its restriction to the open disc {lean}`B`, and let $`\theta : U' \to B` be a proper map from an
+open set {lean}`U'`. If the closed disc of radius $`r' > 0` about {lean}`z₁` lies in {lean}`U'` and
+contains every zero of $`g \circ \theta` in its interior, the boundary degree of $`g \circ \theta`
+along its boundary circle is the degree of {lean}`θ` times the boundary degree of {lean}`h`. The
+open sets are oriented by restricting the orientation {lean}`o` of $`\mathbb{C}`. -/
 theorem degree_toBasedLoop_comp_eq_degree_mul (hr : 0 < r) {B U' : TopologicalSpace.Opens ℂ}
     (hB : (B : Set ℂ) = ball z₀ r) {h : ℂ → ℂ} (hh : ContinuousOn h (closedBall z₀ r))
     (hne : ∀ z ∈ sphere z₀ r, h z ≠ 0) {g : C(B, ℂ)} (hg : ∀ z : B, g z = h z) {θ : C(U', B)}
@@ -247,11 +253,12 @@ namespace Circle
 
 open TauCeti
 
-/-- **Boundary degrees are additive over disjoint subdiscs.** Let `h` be continuous on the closed
-disc of radius `r > 0` about `z₀`. Let finitely many closed subdiscs, of radii `ρ i > 0` about
-`c i`, have pairwise disjoint interiors, and suppose that every zero of `h` in the closed disc lies
-in one of their interiors. Then the boundary degree of `h` along the circle of radius `r` is the
-sum of its boundary degrees along the circles of radii `ρ i`. -/
+/-- *Boundary degrees are additive over disjoint subdiscs.* Let {lean}`h` be continuous on the
+closed disc of radius $`r > 0` about {lean}`z₀`. Let finitely many closed subdiscs, of radii
+$`\rho i > 0` about $`c(i)`, have pairwise disjoint interiors, and suppose that every zero of
+{lean}`h` in the closed disc lies in one of their interiors. Then the boundary degree of {lean}`h`
+along the circle of radius {lean}`r` is the sum of its boundary degrees along the circles of radii
+$`\rho i`. -/
 theorem degree_toBasedLoop_eq_sum {ι : Type*} [Fintype ι] {z₀ : ℂ} {r : ℝ} (hr : 0 < r)
     {h : ℂ → ℂ} (hh : ContinuousOn h (closedBall z₀ r)) {c : ι → ℂ} {ρ : ι → ℝ} (hρ : ∀ i, 0 < ρ i)
     (hsub : ∀ i, closedBall (c i) (ρ i) ⊆ closedBall z₀ r)

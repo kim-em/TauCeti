@@ -9,40 +9,46 @@ public import Mathlib.AlgebraicTopology.SingularHomology.Basic
 public import TauCeti.GroupTheory.Perm.Fin
 public import TauCeti.Geometry.Convex.ConvexSpace.Barycenter
 public import TauCeti.AlgebraicTopology.SimplicialSet.TopAdj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Barycentric subdivision of singular chains
 
-The barycentric subdivision of the standard `n`-simplex `Δⁿ` has one `n`-simplex for each
-permutation `π` of the vertices `{0, …, n}`: the affine simplex
-`StdSimplex.continuousAffineMapMk (BarycentricSubdivision.vertex π)` whose `k`-th vertex is the
-barycenter of the face of `Δⁿ` spanned by `π k, …, π n`. Its vertices are thus the barycenters
-of a decreasing chain of faces, starting at the barycenter of `Δⁿ` itself.
+The barycentric subdivision of the standard $`n`-simplex $`\Delta^n` has one $`n`-simplex for each
+permutation $`\pi` of the vertices $`\{0, \ldots, n\}`: the affine simplex
+`StdSimplex.continuousAffineMapMk (BarycentricSubdivision.vertex π)` whose $`k`-th vertex is the
+barycenter of the face of $`\Delta^n` spanned by $`\pi k, \ldots, \pi n`. Its vertices are thus the
+barycenters of a decreasing chain of faces, starting at the barycenter of $`\Delta^n` itself.
 
-The barycentric subdivision of a singular `n`-simplex `σ : Δⁿ → X` is the signed sum over `π` of
-`sign π • σ ∘ StdSimplex.continuousAffineMapMk (vertex π)`. This is the closed form of Hatcher's
-inductive definition `S σ = σ_♯ (b · S (∂ Δⁿ))`, where `b ·` is the cone from the barycenter `b`
-of `Δⁿ`, placed as the first vertex. It is a morphism of singular chain complexes, natural in the
-space.
+The barycentric subdivision of a singular $`n`-simplex $`\sigma : \Delta^n \to X` is the signed sum
+over $`\pi` of `sign π • σ ∘ StdSimplex.continuousAffineMapMk (vertex π)`. This is the closed form
+of Hatcher's inductive definition $`S\sigma = \sigma_\sharp(b \cdot S(\partial \Delta^n))`, where
+$`b \cdot` is the cone from the barycenter $`b` of $`\Delta^n`, placed as the first vertex. It is a
+morphism of singular chain complexes, natural in the space.
 
 ## Main definitions and results
 
-* `TauCeti.BarycentricSubdivision.sum_sign_boundary`: the boundary formula for the subdivision
-  of the standard simplex. The faces of the subdivision simplices that meet the interior of `Δⁿ`
-  cancel in pairs (exchanging two consecutive entries of `π`), and the remaining faces, which omit
-  the barycenter of `Δⁿ`, are the subdivision simplices of the facets of `Δⁿ`, with the signs of
-  the simplicial boundary (reindexing through Mathlib's `Equiv.Perm.decomposeFin'`).
-* `TauCeti.singularSubdivisionX`: the subdivision of singular `n`-chains with coefficients in an
-  object `R` of a preadditive category, computed on summands by
-  `TauCeti.ιChainComplex_singularSubdivisionX`; it is the identity on `0`-chains
-  (`TauCeti.singularSubdivisionX_zero`).
-* `TauCeti.singularSubdivisionChainMap`: the subdivision is a chain map, `∂ S = S ∂`.
-* `TauCeti.singularSubdivision`: the subdivision as a natural endomorphism of the singular chain
-  complex functor `TopCat ⥤ ChainComplex C ℕ`.
+* {forward}`TauCeti.BarycentricSubdivision.sum_sign_boundary`: the boundary formula for the
+  subdivision of the standard simplex. The faces of the subdivision simplices that meet the interior
+  of $`\Delta^n` cancel in pairs (exchanging two consecutive entries of $`\pi`), and the remaining
+  faces, which omit the barycenter of $`\Delta^n`, are the subdivision simplices of the facets of
+  $`\Delta^n`, with the signs of the simplicial boundary (reindexing through Mathlib's
+  {name}`Equiv.Perm.decomposeFin'`).
+* {forward}`TauCeti.singularSubdivisionX`: the subdivision of singular $`n`-chains with coefficients
+  in an object $`R` of a preadditive category, computed on summands by
+  {forward}`TauCeti.ιChainComplex_singularSubdivisionX`; it is the identity on $`0`-chains
+  ({forward}`TauCeti.singularSubdivisionX_zero`).
+* {forward}`TauCeti.singularSubdivisionChainMap`: the subdivision is a chain map,
+  $`\partial S = S \partial`.
+* {forward}`TauCeti.singularSubdivision`: the subdivision as a natural endomorphism of the singular
+  chain complex functor the category of functors from $`\operatorname{TopCat}` to
+  $`\operatorname{ChainComplex}(C, \mathbb{N})`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.1, proof of Proposition 2.21, steps (2) and (3).
+* A. Hatcher, _Algebraic Topology_, Section 2.1, proof of Proposition 2.21, steps (2) and (3).
 -/
 
 public section
@@ -59,8 +65,9 @@ namespace BarycentricSubdivision
 
 variable {n : ℕ}
 
-/-- The `k`-th vertex of the simplex of the barycentric subdivision of the standard `n`-simplex
-indexed by the permutation `π`: the barycenter of the face spanned by `π k, …, π n`. -/
+/-- The {lean}`k`-th vertex of the simplex of the barycentric subdivision of the standard
+{lean}`n`-simplex indexed by the permutation {lean}`π`: the barycenter of the face spanned by
+$`\pi k, \ldots, \pi n`. -/
 def vertex (π : Perm (Fin (n + 1))) (k : Fin (n + 1)) : StdSimplex ℝ (Fin (n + 1)) :=
   StdSimplex.subBarycenter ((Finset.Ici k).map π.toEmbedding) Finset.nonempty_Ici.map
 
@@ -79,8 +86,8 @@ lemma vertex_decomposeFin'Symm_succ (j : Fin (n + 2)) (π : Perm (Fin (n + 1)))
   rw [← Fin.map_succEmb_Ici, Finset.map_map, Finset.map_map]
   congr 1
 
-/-- Exchanging the entries `k` and `k + 1` of `π` does not change the vertices of the
-subdivision simplex other than the `(k + 1)`-st one. -/
+/-- Exchanging the entries {lean}`k` and $`k + 1` of {lean}`π` does not change the vertices of the
+subdivision simplex other than the $`(k + 1)`-st one. -/
 lemma vertex_mul_swap (π : Perm (Fin (n + 2))) (k : Fin (n + 1)) {t : Fin (n + 2)}
     (ht : t ≠ k.succ) :
     vertex (π * swap k.castSucc k.succ) t = vertex π t := by
@@ -106,8 +113,8 @@ lemma vertex_mul_swap (π : Perm (Fin (n + 2))) (k : Fin (n + 1)) {t : Fin (n + 
 
 variable {A : Type*} [AddCommGroup A]
 
-/-- The faces of the subdivision simplices of `Δⁿ⁺¹` which contain the barycenter of `Δⁿ⁺¹`
-cancel in pairs. -/
+/-- The faces of the subdivision simplices of $`\Delta^{n+1}` which contain the barycenter of
+$`\Delta^{n+1}` cancel in pairs. -/
 lemma sum_sign_face_succ_eq_zero (F : (Fin (n + 1) → StdSimplex ℝ (Fin (n + 2))) → A)
     (k : Fin (n + 1)) :
     ∑ π : Perm (Fin (n + 2)), π.sign • F (vertex π ∘ k.succ.succAbove) = 0 := by
@@ -117,8 +124,9 @@ lemma sum_sign_face_succ_eq_zero (F : (Fin (n + 1) → StdSimplex ℝ (Fin (n + 
   funext i
   exact vertex_mul_swap π k (Fin.succAbove_ne _ _)
 
-/-- The faces of the subdivision simplices of `Δⁿ⁺¹` which omit the barycenter of `Δⁿ⁺¹` are the
-subdivision simplices of the facets of `Δⁿ⁺¹`, with the signs of the simplicial boundary. -/
+/-- The faces of the subdivision simplices of $`\Delta^{n+1}` which omit the barycenter of
+$`\Delta^{n+1}` are the subdivision simplices of the facets of $`\Delta^{n+1}`, with the signs of
+the simplicial boundary. -/
 lemma sum_sign_face_zero (F : (Fin (n + 1) → StdSimplex ℝ (Fin (n + 2))) → A) :
     ∑ π : Perm (Fin (n + 2)), π.sign • F (vertex π ∘ Fin.succ) =
       ∑ j : Fin (n + 2), ((-1 : ℤ) ^ (j : ℕ)) •
@@ -131,10 +139,10 @@ lemma sum_sign_face_zero (F : (Fin (n + 1) → StdSimplex ℝ (Fin (n + 2))) →
   apply congrArg (π.sign • ·)
   exact congrArg F (funext (vertex_decomposeFin'Symm_succ j π))
 
-/-- **Boundary formula for the barycentric subdivision of the standard simplex.** The signed
-sum of the faces of the subdivision simplices of `Δⁿ⁺¹` equals the signed sum, over the facets of
-`Δⁿ⁺¹`, of the subdivision simplices of the facet. The simplices are recorded by their vertices,
-and `F` is an arbitrary function of the vertices with values in an abelian group. -/
+/-- *Boundary formula for the barycentric subdivision of the standard simplex.* The signed sum of
+the faces of the subdivision simplices of $`\Delta^{n+1}` equals the signed sum, over the facets of
+$`\Delta^{n+1}`, of the subdivision simplices of the facet. The simplices are recorded by their
+vertices, and {lean}`F` is an arbitrary function of the vertices with values in an abelian group. -/
 theorem sum_sign_boundary (F : (Fin (n + 1) → StdSimplex ℝ (Fin (n + 2))) → A) :
     ∑ π : Perm (Fin (n + 2)), π.sign •
         ∑ k : Fin (n + 2), ((-1 : ℤ) ^ (k : ℕ)) • F (vertex π ∘ k.succAbove) =
@@ -159,9 +167,10 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCoproducts.{w} C]
 
 variable (R : C) (X : TopCat.{w})
 
-/-- The barycentric subdivision of singular `n`-chains of `X` with coefficients in `R`: the
-summand of a singular simplex `σ` is sent to the signed sum over the permutations `π` of the
-summands of the singular simplices `σ ∘ StdSimplex.continuousAffineMapMk (vertex π)`. -/
+/-- The barycentric subdivision of singular {lean}`n`-chains of {lean}`X` with coefficients in
+{lean}`R`: the summand of a singular simplex $`\sigma` is sent to the signed sum over the
+permutations $`\pi` of the summands of the singular simplices
+{forward_lean}`σ ∘ StdSimplex.continuousAffineMapMk (vertex π)`. -/
 def singularSubdivisionX (n : ℕ) :
     ((TopCat.toSSet.obj X).chainComplex R).X n ⟶ ((TopCat.toSSet.obj X).chainComplex R).X n :=
   Cofan.IsColimit.desc ((TopCat.toSSet.obj X).isColimitChainComplexXCofan R n) fun σ ↦
@@ -178,7 +187,7 @@ lemma ιChainComplex_singularSubdivisionX {n : ℕ} (σ : TopCat.toSSet.obj X _�
           ((X.toSSetObjEquiv _ σ).comp (StdSimplex.continuousAffineMapMk (vertex π)))) :=
   Cofan.IsColimit.fac _ _ σ
 
-/-- The barycentric subdivision is the identity on singular `0`-chains. -/
+/-- The barycentric subdivision is the identity on singular $`0`-chains. -/
 @[simp]
 lemma singularSubdivisionX_zero : singularSubdivisionX R X 0 = 𝟙 _ := by
   ext σ
@@ -193,8 +202,8 @@ lemma singularSubdivisionX_zero : singularSubdivisionX R X 0 = 𝟙 _ := by
   congr 1
   subsingleton
 
-/-- The barycentric subdivision of singular chains of `X` with coefficients in `R`, as an
-endomorphism of the singular chain complex: the boundary formula `∂ S = S ∂`. -/
+/-- The barycentric subdivision of singular chains of {lean}`X` with coefficients in {lean}`R`, as
+an endomorphism of the singular chain complex: the boundary formula $`\partial S = S \partial`. -/
 def singularSubdivisionChainMap :
     (TopCat.toSSet.obj X).chainComplex R ⟶ (TopCat.toSSet.obj X).chainComplex R where
   f n := singularSubdivisionX R X n
@@ -214,9 +223,9 @@ def singularSubdivisionChainMap :
 lemma singularSubdivisionChainMap_f (n : ℕ) :
     (singularSubdivisionChainMap R X).f n = singularSubdivisionX R X n := (rfl)
 
-/-- **Barycentric subdivision of singular chains.** The barycentric subdivision operator on the
-singular chain complexes with coefficients in `R`, as a natural transformation of functors
-`TopCat ⥤ ChainComplex C ℕ`. -/
+/-- *Barycentric subdivision of singular chains.* The barycentric subdivision operator on the
+singular chain complexes with coefficients in {lean}`R`, as a natural transformation of functors
+{lean}`TopCat ⥤ ChainComplex C ℕ`. -/
 def singularSubdivision :
     (singularChainComplexFunctor C).obj R ⟶ (singularChainComplexFunctor C).obj R where
   app X := singularSubdivisionChainMap R X

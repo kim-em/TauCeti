@@ -13,68 +13,75 @@ public import TauCeti.Geometry.Manifold.Boundary.OrientingCoordinates
 
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.Path
 import TauCeti.Topology.Path.RealCoordinate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homological orientations of one-manifolds from orienting coordinates
 
-On a one-dimensional manifold `M`, an orientation can be given topologically by local coordinates
-(`TauCeti.IsOrientingCoordinates`): real functions `φ x`, continuous and injective on open
-neighbourhoods `U x` of the points `x`, any two of which order `M` alike near every common point.
-This is how the compactified spaces of Morse trajectories of index difference two are oriented in
-the proof that the integral Morse boundary squares to zero. Fundamental classes and their
-boundaries are instead built from homological orientations (`TauCeti.HomologicalOrientation`),
-generators of the local homology groups `H₁(M, M ∖ {x}; ℤ)` compatible with transport. This file
-turns the first kind of orientation into the second.
+On a one-dimensional manifold $`M`, an orientation can be given topologically by local coordinates
+({name}`TauCeti.IsOrientingCoordinates`): real functions $`\varphi x`, continuous and injective on
+open neighbourhoods $`U(x)` of the points $`x`, any two of which order $`M` alike near every common
+point. This is how the compactified spaces of Morse trajectories of index difference two are
+oriented in the proof that the integral Morse boundary squares to zero. Fundamental classes and
+their boundaries are instead built from homological orientations
+({name}`TauCeti.HomologicalOrientation`), generators of the local homology groups
+$`H_1(M, M \setminus \{x\}; \mathbb{Z})` compatible with transport. This file turns the first kind
+of orientation into the second.
 
-* **The local orientation of a coordinate.** If `g` is continuous and injective on an open set `W`
-  of `M`, its restriction to `W` is an open embedding into `ℝ` by invariance of domain
-  (`IsOpen.isOpenEmbedding_domRestrict_of_continuousOn_of_injOn`). Pulling back the positive local
-  orientation of `ℝ` at `g x` gives a local orientation of `M` at each `x ∈ W`
-  (`TauCeti.localOrientationOfCoordinate`). It is minus the class of every path in `W` crossing
-  `x` in the direction in which `g` increases
-  (`TauCeti.coe_localOrientationOfCoordinate_eq_neg_pathPairHom`), the convention of
-  `TauCeti.coe_realLocalOrientation_eq_neg_pathPairHom` for `ℝ` itself, and the
-  class of every path crossing `x` in the direction in which `g` decreases
-  (`TauCeti.coe_localOrientationOfCoordinate_eq_pathPairHom`). Reversing the coordinate reverses
-  the local orientation (`TauCeti.localOrientationOfCoordinate_neg`).
-* **It depends only on the order near `x`.** Two coordinates ordering `M` alike near `x` give the
-  same local orientation at `x` (`TauCeti.localOrientationOfCoordinate_eq_of_eventually_lt_iff`):
-  a short path crossing `x` upwards for one crosses it upwards for the other.
-* **The orientation of orienting coordinates.** For orienting coordinates the local orientations
-  of the coordinates `φ x` at the points `x` form a homological orientation
-  (`TauCeti.IsOrientingCoordinates.homologicalOrientation`). On a compact arc in a chart around
-  `x`, they are all restrictions of one class, minus the class of a path crossing the whole arc
-  upwards for `φ x`, so they are compatible with transport along the paths inside the arc.
+* *The local orientation of a coordinate.* If $`g` is continuous and injective on an open set $`W`
+  of $`M`, its restriction to $`W` is an open embedding into $`\mathbb{R}` by invariance of domain
+  ({name}`IsOpen.isOpenEmbedding_domRestrict_of_continuousOn_of_injOn`). Pulling back the positive
+  local orientation of $`\mathbb{R}` at $`g(x)` gives a local orientation of $`M` at each $`x \in W`
+  ({forward}`TauCeti.localOrientationOfCoordinate`). It is minus the class of every path in $`W`
+  crossing $`x` in the direction in which $`g` increases
+  ({forward}`TauCeti.coe_localOrientationOfCoordinate_eq_neg_pathPairHom`), the convention of
+  {name}`TauCeti.coe_realLocalOrientation_eq_neg_pathPairHom` for $`\mathbb{R}` itself, and the
+  class of every path crossing $`x` in the direction in which $`g` decreases
+  ({forward}`TauCeti.coe_localOrientationOfCoordinate_eq_pathPairHom`). Reversing the coordinate
+  reverses the local orientation ({forward}`TauCeti.localOrientationOfCoordinate_neg`).
+* *It depends only on the order near $`x`.* Two coordinates ordering $`M` alike near $`x` give the
+  same local orientation at $`x`
+  ({forward}`TauCeti.localOrientationOfCoordinate_eq_of_eventually_lt_iff`): a short path crossing
+  $`x` upwards for one crosses it upwards for the other.
+* *The orientation of orienting coordinates.* For orienting coordinates the local orientations of
+  the coordinates $`\varphi x` at the points $`x` form a homological orientation
+  ({forward}`TauCeti.IsOrientingCoordinates.homologicalOrientation`). On a compact arc in a chart
+  around $`x`, they are all restrictions of one class, minus the class of a path crossing the whole
+  arc upwards for $`\varphi x`, so they are compatible with transport along the paths inside the
+  arc.
 
 ## Main definitions
 
-* `TauCeti.localOrientationOfCoordinate`: the local orientation of a one-manifold at a point
-  selected by a local coordinate.
-* `TauCeti.IsOrientingCoordinates.homologicalOrientation`: the homological orientation of a
+* {forward}`TauCeti.localOrientationOfCoordinate`: the local orientation of a one-manifold at a
+  point selected by a local coordinate.
+* {forward}`TauCeti.IsOrientingCoordinates.homologicalOrientation`: the homological orientation of a
   one-manifold given by orienting coordinates.
 
 ## Main results
 
-* `TauCeti.coe_localOrientationOfCoordinate_eq_neg_pathPairHom`,
-  `TauCeti.coe_localOrientationOfCoordinate_eq_pathPairHom`: the local orientation of a
+* {forward}`TauCeti.coe_localOrientationOfCoordinate_eq_neg_pathPairHom`,
+  {forward}`TauCeti.coe_localOrientationOfCoordinate_eq_pathPairHom`: the local orientation of a
   coordinate is minus the class of a path crossing the point upwards, and the class of a path
   crossing it downwards.
-* `TauCeti.localOrientationOfCoordinate_neg`: reversing a coordinate reverses its local
+* {forward}`TauCeti.localOrientationOfCoordinate_neg`: reversing a coordinate reverses its local
   orientation.
-* `TauCeti.localOrientationOfCoordinate_eq_of_eventually_lt_iff`: coordinates ordering the
+* {forward}`TauCeti.localOrientationOfCoordinate_eq_of_eventually_lt_iff`: coordinates ordering the
   manifold alike near a point select the same local orientation there.
-* `TauCeti.IsOrientingCoordinates.homologicalOrientation_apply`,
-  `TauCeti.IsOrientingCoordinates.homologicalOrientation_apply_eq_of_eventually_lt_iff`: the local
-  orientation of the homological orientation of orienting coordinates at `x` is that of the
-  coordinate `φ x`, or of any coordinate ordering the manifold like `φ x` near `x`.
-* `TauCeti.IsOrientingCoordinates.homologicalOrientation_apply_of_mem`: it is also that of the
-  coordinate `φ y` of every chart domain `U y` containing `x`.
+* {forward}`TauCeti.IsOrientingCoordinates.homologicalOrientation_apply`,
+  {forward}`TauCeti.IsOrientingCoordinates.homologicalOrientation_apply_eq_of_eventually_lt_iff`:
+  the local orientation of the homological orientation of orienting coordinates at $`x` is that of
+  the coordinate $`\varphi x`, or of any coordinate ordering the manifold like $`\varphi x` near
+  $`x`.
+* {forward}`TauCeti.IsOrientingCoordinates.homologicalOrientation_apply_of_mem`: it is also that of
+  the coordinate $`\varphi y` of every chart domain $`U(y)` containing $`x`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3 (local orientations).
-* J. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* J. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   Appendix (orientations of one-manifolds).
 -/
 
@@ -92,7 +99,8 @@ variable {M E : Type} [TopologicalSpace M] [NormedAddCommGroup E] [NormedSpace �
 include hE
 
 /-- On a manifold modelled on a one-dimensional space, a real function continuous and injective on
-an open set `W` restricts to an open embedding of `W` into `ℝ`, by invariance of domain. -/
+an open set {lean}`W` restricts to an open embedding of {lean}`W` into $`\mathbb{R}`, by invariance
+of domain. -/
 private theorem isOpenEmbedding_domRestrict_of_finrank_eq_one (hW : IsOpen W)
     (hg : ContinuousOn g W) (hinj : InjOn g W) : IsOpenEmbedding (W.domRestrict g) :=
   hW.isOpenEmbedding_domRestrict_of_continuousOn_of_injOn (E := E) (F := ℝ) hg hinj
@@ -102,20 +110,22 @@ section LocalOrientation
 
 variable [T1Space M]
 
-/-- **The local orientation selected by a coordinate.** Let `M` be modelled on a one-dimensional
-space and `g` a real function continuous and injective on an open set `W`. At a point `x` of `W`,
-this is the local orientation of `M` corresponding, through the open embedding `g : W → ℝ`, to
-the positive local orientation of `ℝ` at `g x`. It is minus the class of any path in `W` crossing
-`x` in the direction in which `g` increases
-(`TauCeti.coe_localOrientationOfCoordinate_eq_neg_pathPairHom`). -/
+/-- *The local orientation selected by a coordinate.* Let {lean}`M` be modelled on a one-dimensional
+space and {lean}`g` a real function continuous and injective on an open set {lean}`W`. At a point
+{lean}`x` of {lean}`W`, this is the local orientation of {lean}`M` corresponding, through the open
+embedding $`g : W \to \mathbb{R}`, to the positive local orientation of $`\mathbb{R}` at
+{lean}`g x`. It is minus the class of any path in {lean}`W` crossing {lean}`x` in the direction in
+which {lean}`g` increases ({forward}`TauCeti.coe_localOrientationOfCoordinate_eq_neg_pathPairHom`).
+-/
 def localOrientationOfCoordinate (hW : IsOpen W) (hg : ContinuousOn g W) (hinj : InjOn g W)
     {x : M} (hx : x ∈ W) : LocalOrientation M x 1 :=
   hW.isOpenEmbedding_subtypeVal.localOrientationEquiv ⟨x, hx⟩ 1
     (((isOpenEmbedding_domRestrict_of_finrank_eq_one hE hW hg hinj).localOrientationEquiv
       ⟨x, hx⟩ 1).symm (realLocalOrientation _))
 
-/-- Through the open embeddings `W → M` and `g : W → ℝ`, the class of a path `γ` in `W` whose
-endpoints are not sent to `g x` is read in `ℝ` as the class of the path `g ∘ γ`. -/
+/-- Through the open embeddings $`W \to M` and $`g : W \to \mathbb{R}`, the class of a path
+{lean}`γ` in {lean}`W` whose endpoints are not sent to {lean}`g x` is read in $`\mathbb{R}` as the
+class of the path $`g \circ \gamma`. -/
 private lemma coe_cubeRelClass_pathPairHom_eq (hW : IsOpen W) (hg : ContinuousOn g W)
     (hinj : InjOn g W) {x : M} (hx : x ∈ W) (γ : C(I, M)) (hγ : ∀ t, γ t ∈ W)
     (h₀ : g (γ 0) ≠ g x) (h₁ : g (γ 1) ≠ g x) :
@@ -166,10 +176,11 @@ private lemma coe_cubeRelClass_pathPairHom_eq (hW : IsOpen W) (hg : ContinuousOn
   rw [← hg', ← hι]
   exact congrArg _ ((localHomologyIsoOfIsOpenEmbedding R hj ⟨x, hx⟩ 1).hom_inv_id_apply _).symm
 
-/-- **The local orientation of a coordinate is minus the class of an upward crossing.** Let `g`
-be continuous and injective on an open set `W` of a one-manifold, and `γ` a path in `W` with
-`g (γ 0) < g x < g (γ 1)`. Then the local orientation selected by `g` at `x` is minus the class of
-`γ` in `H₁(M, M ∖ {x}; ℤ)`. -/
+/-- *The local orientation of a coordinate is minus the class of an upward crossing.* Let {lean}`g`
+be continuous and injective on an open set {lean}`W` of a one-manifold, and {lean}`γ` a path in
+{lean}`W` with $`g (\gamma 0) < g x < g (\gamma 1)`. Then the local orientation selected by
+{lean}`g` at {lean}`x` is minus the class of {lean}`γ` in $`H_1(M, M \setminus \{x\}; \mathbb{Z})`.
+-/
 theorem coe_localOrientationOfCoordinate_eq_neg_pathPairHom (hW : IsOpen W)
     (hg : ContinuousOn g W) (hinj : InjOn g W) {x : M} (hx : x ∈ W) (γ : C(I, M))
     (hγ : ∀ t, γ t ∈ W) (h₀ : g (γ 0) < g x) (h₁ : g x < g (γ 1)) :
@@ -187,10 +198,10 @@ theorem coe_localOrientationOfCoordinate_eq_neg_pathPairHom (hW : IsOpen W)
   erw [hR]
   exact (congrArg _ (map_neg _ _)).trans (map_neg _ _)
 
-/-- **The local orientation of a coordinate is the class of a downward crossing.** Let `g` be
-continuous and injective on an open set `W` of a one-manifold, and `γ` a path in `W` with
-`g (γ 1) < g x < g (γ 0)`. Then the local orientation selected by `g` at `x` is the class of `γ`
-in `H₁(M, M ∖ {x}; ℤ)`. -/
+/-- *The local orientation of a coordinate is the class of a downward crossing.* Let {lean}`g` be
+continuous and injective on an open set {lean}`W` of a one-manifold, and {lean}`γ` a path in
+{lean}`W` with $`g (\gamma 1) < g x < g (\gamma 0)`. Then the local orientation selected by
+{lean}`g` at {lean}`x` is the class of {lean}`γ` in $`H_1(M, M \setminus \{x\}; \mathbb{Z})`. -/
 theorem coe_localOrientationOfCoordinate_eq_pathPairHom (hW : IsOpen W)
     (hg : ContinuousOn g W) (hinj : InjOn g W) {x : M} (hx : x ∈ W) (γ : C(I, M))
     (hγ : ∀ t, γ t ∈ W) (h₀ : g x < g (γ 0)) (h₁ : g (γ 1) < g x) :
@@ -206,10 +217,11 @@ theorem coe_localOrientationOfCoordinate_eq_pathPairHom (hW : IsOpen W)
     ⟨fun t ↦ g (γ t), hg.comp_continuous γ.continuous hγ⟩ h₀ h₁
   erw [hR]
 
-/-- **The local orientation of a coordinate depends only on the order it induces near the
-point.** If `g` and `g'` are continuous and injective on open sets `W` and `W'` containing `x`,
-and near `x` a point lies above `x` for `g` exactly when it does for `g'`, then `g` and `g'`
-select the same local orientation at `x`. -/
+/-- *The local orientation of a coordinate depends only on the order it induces near the point.* If
+{lean}`g` and {lean}`g'` are continuous and injective on open sets {lean}`W` and {lean}`W'`
+containing {lean}`x`, and near {lean}`x` a point lies above {lean}`x` for {lean}`g` exactly when it
+does for {lean}`g'`, then {lean}`g` and {lean}`g'` select the same local orientation at {lean}`x`.
+-/
 theorem localOrientationOfCoordinate_eq_of_eventually_lt_iff (hW : IsOpen W)
     (hg : ContinuousOn g W) (hinj : InjOn g W) {W' : Set M} {g' : M → ℝ} (hW' : IsOpen W')
     (hg' : ContinuousOn g' W') (hinj' : InjOn g' W') {x : M} (hx : x ∈ W) (hx' : x ∈ W')
@@ -238,7 +250,7 @@ theorem localOrientationOfCoordinate_eq_of_eventually_lt_iff (hW : IsOpen W)
     coe_localOrientationOfCoordinate_eq_neg_pathPairHom hE hW' hg' hinj' hx' γ
       (fun t ↦ (hγ t).1.2) h₀' h₁']
 
-/-- **Reversing a coordinate reverses its local orientation.** -/
+/-- *Reversing a coordinate reverses its local orientation.* -/
 @[simp]
 theorem localOrientationOfCoordinate_neg (hW : IsOpen W) (hg : ContinuousOn g W)
     (hinj : InjOn g W) {x : M} (hx : x ∈ W) :
@@ -261,11 +273,11 @@ section OrientingCoordinates
 
 variable [T2Space M] [FiniteDimensional ℝ E] {U : M → Set M} {φ : M → M → ℝ}
 
-/-- Every point `x` of a one-manifold with orienting coordinates has a neighbourhood along whose
-paths transport carries the local orientation of the coordinate at the start to that of the
-coordinate at the end. On a compact arc `K'` in a chart around `x`, inside `U x`, all these local
-orientations are restrictions of one class of `H₁(M, M ∖ K')`: minus the class of a path crossing
-the whole arc upwards for `φ x`. -/
+/-- Every point {lean}`x` of a one-manifold with orienting coordinates has a neighbourhood along
+whose paths transport carries the local orientation of the coordinate at the start to that of the
+coordinate at the end. On a compact arc $`K'` in a chart around {lean}`x`, inside {lean}`U x`, all
+these local orientations are restrictions of one class of $`H_1(M, M \setminus K')`: minus the class
+of a path crossing the whole arc upwards for {lean}`φ x`. -/
 private lemma exists_mem_nhds_localOrientationTransport (hφ : IsOrientingCoordinates U φ)
     (x : M) :
     ∃ N ∈ 𝓝 x, ∀ {a b : M} (γ : Path a b), (∀ t, γ t ∈ N) →
@@ -322,20 +334,20 @@ private lemma exists_mem_nhds_localOrientationTransport (hφ : IsOrientingCoordi
     localHomologyRestriction_comp_localHomologyTransport R c (convex_closedBall _ _)
       (isCompact_closedBall _ _) hKt γ' hγ'K 1]
 
-/-- **The homological orientation of orienting coordinates.** On a Hausdorff manifold `M`
-modelled on a one-dimensional space, orienting coordinates `(U, φ)`
-(`TauCeti.IsOrientingCoordinates`) determine a homological orientation of `M`: its local
-orientation at `x` is the one selected by the coordinate `φ x`
-(`TauCeti.IsOrientingCoordinates.homologicalOrientation_apply`), minus the class of any path in
-`U x` crossing `x` in the direction in which `φ x` increases
-(`TauCeti.IsOrientingCoordinates.coe_homologicalOrientation_apply_eq_neg_pathPairHom`). -/
+/-- *The homological orientation of orienting coordinates.* On a Hausdorff manifold {lean}`M`
+modelled on a one-dimensional space, orienting coordinates $`(U, \varphi)`
+({name}`TauCeti.IsOrientingCoordinates`) determine a homological orientation of {lean}`M`: its local
+orientation at $`x` is the one selected by the coordinate $`\varphi x`
+({forward}`TauCeti.IsOrientingCoordinates.homologicalOrientation_apply`), minus the class of any
+path in $`U(x)` crossing $`x` in the direction in which $`\varphi x` increases
+({forward}`TauCeti.IsOrientingCoordinates.coe_homologicalOrientation_apply_eq_neg_pathPairHom`). -/
 def IsOrientingCoordinates.homologicalOrientation (hφ : IsOrientingCoordinates U φ) :
     HomologicalOrientation M E 1 :=
   .ofLocal (fun x ↦ localOrientationOfCoordinate hE (hφ.isOpen x) (hφ.continuousOn x)
     (hφ.injOn x) (hφ.mem x)) (exists_mem_nhds_localOrientationTransport hE hφ)
 
-/-- The local orientation at `x` of the homological orientation of orienting coordinates is the
-one selected by the coordinate `φ x`. -/
+/-- The local orientation at {lean}`x` of the homological orientation of orienting coordinates is
+the one selected by the coordinate {lean}`φ x`. -/
 @[simp]
 theorem IsOrientingCoordinates.homologicalOrientation_apply (hφ : IsOrientingCoordinates U φ)
     (x : M) :
@@ -343,8 +355,8 @@ theorem IsOrientingCoordinates.homologicalOrientation_apply (hφ : IsOrientingCo
       (hφ.continuousOn x) (hφ.injOn x) (hφ.mem x) :=
   HomologicalOrientation.ofLocal_apply _ _ x
 
-/-- The local orientation at `x` of the homological orientation of orienting coordinates is the
-one selected by every coordinate ordering `M` like `φ x` near `x`. -/
+/-- The local orientation at {lean}`x` of the homological orientation of orienting coordinates is
+the one selected by every coordinate ordering {lean}`M` like {lean}`φ x` near {lean}`x`. -/
 theorem IsOrientingCoordinates.homologicalOrientation_apply_eq_of_eventually_lt_iff
     (hφ : IsOrientingCoordinates U φ) (hW : IsOpen W) (hg : ContinuousOn g W) (hinj : InjOn g W)
     {x : M} (hx : x ∈ W) (h : ∀ᶠ w in 𝓝 x, (φ x x < φ x w ↔ g x < g w)) :
@@ -352,8 +364,9 @@ theorem IsOrientingCoordinates.homologicalOrientation_apply_eq_of_eventually_lt_
   rw [homologicalOrientation_apply]
   exact localOrientationOfCoordinate_eq_of_eventually_lt_iff hE _ _ _ hW hg hinj _ hx h
 
-/-- The local orientation at `x` of the homological orientation of orienting coordinates is the
-one selected by the coordinate `φ y` of any chart domain `U y` containing `x`. -/
+/-- The local orientation at {lean}`x` of the homological orientation of orienting coordinates is
+the one selected by the coordinate {lean}`φ y` of any chart domain {lean}`U y` containing {lean}`x`.
+-/
 theorem IsOrientingCoordinates.homologicalOrientation_apply_of_mem
     (hφ : IsOrientingCoordinates U φ) {x y : M} (hx : x ∈ U y) :
     hφ.homologicalOrientation hE x = localOrientationOfCoordinate hE (hφ.isOpen y)
@@ -361,9 +374,9 @@ theorem IsOrientingCoordinates.homologicalOrientation_apply_of_mem
   hφ.homologicalOrientation_apply_eq_of_eventually_lt_iff hE _ _ _ hx
     (hφ.coherent x y x ⟨hφ.mem x, hx⟩)
 
-/-- **The homological orientation of orienting coordinates, on paths.** Its local orientation at
-`x` is minus the class in `H₁(M, M ∖ {x}; ℤ)` of any path `γ` in `U x` with
-`φ x (γ 0) < φ x x < φ x (γ 1)`. -/
+/-- *The homological orientation of orienting coordinates, on paths.* Its local orientation at
+{lean}`x` is minus the class in $`H_1(M, M \setminus \{x\}; \mathbb{Z})` of any path {lean}`γ` in
+{lean}`U x` with $`\varphi x (\gamma 0) < \varphi x x < \varphi x (\gamma 1)`. -/
 theorem IsOrientingCoordinates.coe_homologicalOrientation_apply_eq_neg_pathPairHom
     (hφ : IsOrientingCoordinates U φ) {x : M} (γ : C(I, M)) (hγ : ∀ t, γ t ∈ U x)
     (h₀ : φ x (γ 0) < φ x x) (h₁ : φ x x < φ x (γ 1)) :

@@ -13,64 +13,73 @@ public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Prod
 public import TauCeti.Geometry.Manifold.Orientation.AddCircle
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Real
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.Path
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fundamental classes of circles and tori
 
-For a positive period `p`, the circuit class `AddCircle.fundamentalClass p ∈ H₁(ℝ / pℤ; ℤ)`, the
-class of the loop `t ↦ [t p]`, is an integral fundamental class of the circle in the sense of
-`TauCeti.IsFundamentalClass` (`AddCircle.isFundamentalClass_fundamentalClass`). Indeed the circle
-is a compact oriented manifold, so it has an integral fundamental class, and every class of
-`H₁(ℝ / pℤ; ℤ)` is an integer multiple of the circuit class
-(`AddCircle.eq_firstHomologyAddEquiv_zsmul_fundamentalClass`); a class with a fundamental multiple
-is itself fundamental.
+For a positive period $`p`, the circuit class
+$`\operatorname{fundamentalClass}(p) \in H_1(\mathbb{R} / p\mathbb{Z}; \mathbb{Z})`, the class of
+the loop $`t \mapsto [t p]`, is an integral fundamental class of the circle in the sense of
+{name}`TauCeti.IsFundamentalClass` ({forward}`AddCircle.isFundamentalClass_fundamentalClass`).
+Indeed the circle is a compact oriented manifold, so it has an integral fundamental class, and every
+class of $`H_1(\mathbb{R} / p\mathbb{Z}; \mathbb{Z})` is an integer multiple of the circuit class
+({name}`AddCircle.eq_firstHomologyAddEquiv_zsmul_fundamentalClass`); a class with a fundamental
+multiple is itself fundamental.
 
 The cross product of fundamental classes of compact connected manifolds is a fundamental class of
-their product (`TauCeti.IsFundamentalClass.singularHomologyCross`), so for positive periods `p`
-and `q` the class `[ℝ / pℤ] × [ℝ / qℤ]` of the parameter torus
-(`TauCeti.addCircleProdFundamentalClass`) is a fundamental class of the torus
-(`TauCeti.isFundamentalClass_addCircleProdFundamentalClass`).
+their product ({name}`TauCeti.IsFundamentalClass.singularHomologyCross`), so for positive periods
+$`p` and $`q` the class $`[\mathbb{R} / p\mathbb{Z}] \times [\mathbb{R} / q\mathbb{Z}]` of the
+parameter torus ({name}`TauCeti.addCircleProdFundamentalClass`) is a fundamental class of the torus
+({forward}`TauCeti.isFundamentalClass_addCircleProdFundamentalClass`).
 
 The integral fundamental class of an oriented manifold,
-`TauCeti.HomologicalOrientation.fundamentalClass`, has coefficients in `ULift ℤ`; it is carried
-to the coefficients `ℤ` of `TauCeti.singularChains ℤ` along `TauCeti.integralCoeffIso`, which
-preserves fundamental classes (`TauCeti.isFundamentalClass_singularHomologyFunctor_map_app_iff`).
+{name}`TauCeti.HomologicalOrientation.fundamentalClass`, has coefficients in {lean}`ULift ℤ`; it is
+carried to the coefficients $`\mathbb{Z}` of {lean}`TauCeti.singularChains ℤ` along
+{name}`TauCeti.integralCoeffIso`, which preserves fundamental classes
+({name}`TauCeti.isFundamentalClass_singularHomologyFunctor_map_app_iff`).
 
-**The sign.** Of the two orientations of the circle, the positive orientation
-`AddCircle.orientation p`, on which the time form `dt_p` is positive, has integral fundamental
-class **minus** the circuit class
-(`AddCircle.intFundamentalClass_toHomologicalOrientation_orientation`), and the reversed
+*The sign.* Of the two orientations of the circle, the positive orientation
+{name}`AddCircle.orientation` of $`p`, on which the time form $`dt_p` is positive, has integral
+fundamental class *minus* the circuit class
+({forward}`AddCircle.intFundamentalClass_toHomologicalOrientation_orientation`), and the reversed
 orientation has fundamental class the circuit class
-(`AddCircle.intFundamentalClass_toHomologicalOrientation_neg_orientation`). The fundamental class
-is determined by its image in the local homology at one point. At `[p / 2]` the local orientation
-of `AddCircle.orientation p` is the image under the quotient map `ℝ → ℝ / pℤ` of the local
-orientation of the positive orientation of `ℝ` at `p / 2`, since the quotient map read in charts
-has derivative `1`
-(`OpenPartialHomeomorph.localHomologyMap_restrict_localOrientationOfOrientedChart`). That local
-orientation is minus the class of the increasing path `t ↦ t p`
-(`TauCeti.coe_realLocalOrientation_eq_neg_pathPairHom`), which the quotient map
-sends to the image of the circuit simplex. The sign is thus the convention for the local
-orientations of `ℝ`, inherited from the generator `[-1] - [1]` of the reduced homology of the
-zero-sphere of `ℝ`.
+({forward}`AddCircle.intFundamentalClass_toHomologicalOrientation_neg_orientation`). The fundamental
+class is determined by its image in the local homology at one point. At $`[p / 2]` the local
+orientation of {name}`AddCircle.orientation` of $`p` is the image under the quotient map
+$`\mathbb{R} \to \mathbb{R} / p\mathbb{Z}` of the local orientation of the positive orientation of
+$`\mathbb{R}` at $`p / 2`, since the quotient map read in charts has derivative $`1`
+({name}`OpenPartialHomeomorph.localHomologyMap_restrict_localOrientationOfOrientedChart`). That
+local orientation is minus the class of the increasing path $`t \mapsto t p`
+({name}`TauCeti.coe_realLocalOrientation_eq_neg_pathPairHom`), which the quotient map sends to the
+image of the circuit simplex. The sign is thus the convention for the local orientations of
+$`\mathbb{R}`, inherited from the generator $`[-1] - [1]` of the reduced homology of the zero-sphere
+of $`\mathbb{R}`.
 
-**Products with a circle.** For a compact oriented manifold `N`, the product of the reversed
-orientation of `ℝ / pℤ` with the orientation of `N` has integral fundamental class
-`[ℝ / pℤ] × [N]_ℤ`, and its image under `𝟙 × g` for a map `g : N → Y` is `[ℝ / pℤ] × g_*[N]_ℤ`
-(`AddCircle.map_prodMap_intFundamentalClass_prod`). This is the class against which the cup
-pairing of `(ℝ / pℤ) × Y` is computed.
+*Products with a circle.* For a compact oriented manifold $`N`, the product of the reversed
+orientation of $`\mathbb{R} / p\mathbb{Z}` with the orientation of $`N` has integral fundamental
+class $`[\mathbb{R} / p\mathbb{Z}] \times [N]_{\mathbb{Z}}`, and its image under $`𝟙 \times g` for a
+map $`g : N \to Y` is $`[\mathbb{R} / p\mathbb{Z}] \times g_*[N]_{\mathbb{Z}}`
+({forward}`AddCircle.map_prodMap_intFundamentalClass_prod`). This is the class against which the cup
+pairing of $`(\mathbb{R} / p\mathbb{Z}) \times Y` is computed.
 
 ## Main results
 
-* `AddCircle.isFundamentalClass_fundamentalClass`: the circuit class of a circle of positive
-  period is a fundamental class.
-* `AddCircle.intFundamentalClass_toHomologicalOrientation_orientation`: the positive orientation
-  of `ℝ / pℤ` has integral fundamental class `-[ℝ / pℤ]`.
-* `AddCircle.intFundamentalClass_toHomologicalOrientation_neg_orientation`: the reversed
-  orientation of `ℝ / pℤ` has integral fundamental class the circuit class `[ℝ / pℤ]`.
-* `AddCircle.map_prodMap_intFundamentalClass_prod`: the image of the fundamental class of
-  `ℝ / pℤ × N` under `𝟙 × g` is `[ℝ / pℤ] × g_*[N]_ℤ`.
-* `TauCeti.isFundamentalClass_addCircleProdFundamentalClass`: the class of the parameter torus of
-  two positive periods is a fundamental class.
+* {forward}`AddCircle.isFundamentalClass_fundamentalClass`: the circuit class of a circle of
+  positive period is a fundamental class.
+* {forward}`AddCircle.intFundamentalClass_toHomologicalOrientation_orientation`: the positive
+  orientation of $`\mathbb{R} / p\mathbb{Z}` has integral fundamental class
+  $`-[\mathbb{R} / p\mathbb{Z}]`.
+* {forward}`AddCircle.intFundamentalClass_toHomologicalOrientation_neg_orientation`: the reversed
+  orientation of $`\mathbb{R} / p\mathbb{Z}` has integral fundamental class the circuit class
+  $`[\mathbb{R} / p\mathbb{Z}]`.
+* {forward}`AddCircle.map_prodMap_intFundamentalClass_prod`: the image of the fundamental class of
+  $`\mathbb{R} / p\mathbb{Z} \times N` under $`𝟙 \times g` is
+  $`[\mathbb{R} / p\mathbb{Z}] \times g_*[N]_{\mathbb{Z}}`.
+* {forward}`TauCeti.isFundamentalClass_addCircleProdFundamentalClass`: the class of the parameter
+  torus of two positive periods is a fundamental class.
 -/
 
 public section
@@ -85,8 +94,9 @@ open TauCeti
 
 variable (p : ℝ) [Fact (0 < p)]
 
-/-- **The circuit class of a circle is a fundamental class.** For a positive period `p`, the
-class of the loop `t ↦ [t p]` is an integral fundamental class of `ℝ / pℤ`. -/
+/-- *The circuit class of a circle is a fundamental class.* For a positive period {lean}`p`, the
+class of the loop $`t \mapsto [t p]` is an integral fundamental class of
+$`\mathbb{R} / p\mathbb{Z}`. -/
 theorem isFundamentalClass_fundamentalClass :
     IsFundamentalClass (M := AddCircle p) (N := ModuleCat.of ℤ ℤ) (fundamentalClass p) := by
   have h1 : finrank ℝ ℝ = 0 + 1 := by simp
@@ -104,22 +114,24 @@ theorem isFundamentalClass_fundamentalClass :
 
 /-! ### The fundamental class of the positive orientation -/
 
-/-- The open interval `(-p / 2, 3 p / 2)` of `ℝ`. It contains the segment `[0, p]` traced by the
-circuit, and it meets the fibre of the quotient map `ℝ → ℝ / pℤ` over `[p / 2]` only in `p / 2`
-(`AddCircle.eq_half_of_mem_circuitInterval`). -/
+/-- The open interval $`(-p / 2, 3 p / 2)` of $`\mathbb{R}`. It contains the segment $`[0, p]`
+traced by the circuit, and it meets the fibre of the quotient map
+$`\mathbb{R} \to \mathbb{R} / p\mathbb{Z}` over $`[p / 2]` only in $`p / 2`
+({forward}`AddCircle.eq_half_of_mem_circuitInterval`). -/
 private abbrev circuitInterval : Set ℝ := Set.Ioo (-(p / 2)) (p + p / 2)
 
-/-- The point `p / 2` of `AddCircle.circuitInterval p`. -/
+/-- The point $`p / 2` of {lean}`AddCircle.circuitInterval p`. -/
 private abbrev circuitIntervalHalf : circuitInterval p :=
   ⟨p / 2, by have : 0 < p := Fact.out; constructor <;> linarith⟩
 
-/-- The increasing path `t ↦ t p` in `AddCircle.circuitInterval p`, which lifts the circuit. -/
+/-- The increasing path $`t \mapsto t p` in {lean}`AddCircle.circuitInterval p`, which lifts the
+circuit. -/
 private def circuitLift : C(unitInterval, circuitInterval p) :=
   ⟨fun t ↦ ⟨(t : ℝ) * p, by
     have : 0 < p := Fact.out
     constructor <;> nlinarith [t.property.1, t.property.2]⟩, by fun_prop⟩
 
-/-- The endpoints of `AddCircle.circuitLift p` avoid `p / 2`. -/
+/-- The endpoints of {lean}`AddCircle.circuitLift p` avoid $`p / 2`. -/
 private theorem circuitLift_mem_of_endpoint {t : unitInterval} (ht : t = 0 ∨ t = 1) :
     circuitLift p t ∈ ({circuitIntervalHalf p}ᶜ : Set _) := fun h ↦ by
   have : 0 < p := Fact.out
@@ -137,7 +149,8 @@ private theorem circuitLift_one_mem : circuitLift p 1 ∈ ({circuitIntervalHalf 
   circuitLift_mem_of_endpoint p (.inr rfl)
 
 omit [Fact (0 < p)] in
-/-- A point of `(-p / 2, 3 p / 2)` with the same class as `p / 2` in `ℝ / pℤ` is `p / 2`. -/
+/-- A point of $`(-p / 2, 3 p / 2)` with the same class as $`p / 2` in $`\mathbb{R} / p\mathbb{Z}`
+is $`p / 2`. -/
 private theorem eq_half_of_mem_circuitInterval {z : ℝ} (hz : z ∈ circuitInterval p)
     (h : (z : AddCircle p) = ((p / 2 : ℝ) : AddCircle p)) : z = p / 2 := by
   obtain ⟨k, hk⟩ := AddSubgroup.mem_zmultiples_iff.1 (QuotientAddGroup.eq.1 h)
@@ -157,7 +170,8 @@ private theorem eq_half_of_mem_circuitInterval {z : ℝ} (hz : z ∈ circuitInte
   rw [Int.cast_zero, zero_mul] at hk
   linarith
 
-/-- The restriction of the quotient map `ℝ → ℝ / pℤ` to `AddCircle.circuitInterval p`. -/
+/-- The restriction of the quotient map $`\mathbb{R} \to \mathbb{R} / p\mathbb{Z}` to
+{lean}`AddCircle.circuitInterval p`. -/
 private abbrev circuitIntervalMap : C(circuitInterval p, AddCircle p) :=
   (⟨((↑) : ℝ → AddCircle p), continuous_quotient_mk'⟩ : C(ℝ, AddCircle p)).restrict _
 
@@ -165,9 +179,9 @@ private theorem circuitIntervalMap_preimage :
     circuitIntervalMap p ⁻¹' {((p / 2 : ℝ) : AddCircle p)} ⊆ {circuitIntervalHalf p} :=
   fun z hz ↦ Subtype.ext (eq_half_of_mem_circuitInterval p z.property (Set.mem_singleton_iff.1 hz))
 
-/-- **Excision step.** Read in `AddCircle.circuitInterval p`, the local orientation at `p / 2` of
-the positive orientation of `ℝ` is minus the class of the path `t ↦ t p`
-(`TauCeti.coe_realLocalOrientation_eq_neg_pathPairHom`). -/
+/-- *Excision step.* Read in {lean}`AddCircle.circuitInterval p`, the local orientation at $`p / 2`
+of the positive orientation of $`\mathbb{R}` is minus the class of the path $`t \mapsto t p`
+({name}`TauCeti.coe_realLocalOrientation_eq_neg_pathPairHom`). -/
 private theorem coe_localOrientationEquiv_symm_circuitInterval :
     ((isOpen_Ioo.isOpenEmbedding_subtypeVal.localOrientationEquiv (circuitIntervalHalf p) 1).symm
       ((OpenPartialHomeomorph.refl ℝ).localOrientationOfOrientedChart
@@ -201,8 +215,8 @@ private theorem coe_localOrientationEquiv_symm_circuitInterval :
     coe_realLocalOrientation_eq_neg_pathPairHom γR hγR₀ hγR₁]
   rw [← hg, ← Category.assoc, ConcreteCategory.comp_apply, ← map_neg, Iso.hom_inv_id_apply]
 
-/-- **Quotient step.** The quotient map carries the class of the path `t ↦ t p` of
-`AddCircle.circuitInterval p` to the image of the class of the circuit simplex. -/
+/-- *Quotient step.* The quotient map carries the class of the path $`t \mapsto t p` of
+{lean}`AddCircle.circuitInterval p` to the image of the class of the circuit simplex. -/
 private theorem cubeRelClass_pathPairHom_circuitLift_localHomologyMap :
     cubeRelClass (ModuleCat.of ℤ (ULift.{0} ℤ)) ≫ TopPair.singularHomologyMap
         (pathPairHom (circuitLift p) (circuitLift_zero_mem p) (circuitLift_one_mem p)) _ 1 ≫
@@ -224,9 +238,10 @@ private theorem cubeRelClass_pathPairHom_circuitLift_localHomologyMap :
     cubeRelClass_singularHomologyMap_pathPairHom_of_eq _ _ _ _ hloop]
   simp only [hsimp]
 
-/-- At the point `[p / 2]`, the local orientation of the positive orientation of `ℝ / pℤ` is minus
-the image of the class of the circuit simplex. It is the image of the local orientation of `ℝ` at
-`p / 2` under the quotient map, which read in the chart at `[p / 2]` has derivative `1`. -/
+/-- At the point $`[p / 2]`, the local orientation of the positive orientation of
+$`\mathbb{R} / p\mathbb{Z}` is minus the image of the class of the circuit simplex. It is the image
+of the local orientation of $`\mathbb{R}` at $`p / 2` under the quotient map, which read in the
+chart at $`[p / 2]` has derivative $`1`. -/
 private theorem coe_toHomologicalOrientation_orientation_apply_half :
     ((AddCircle.orientation p).toHomologicalOrientation (by simp : finrank ℝ ℝ = 0 + 1)
         ((p / 2 : ℝ) : AddCircle p)).val =
@@ -257,9 +272,9 @@ private theorem coe_toHomologicalOrientation_orientation_apply_half :
   rw [Category.assoc]
   rw [cubeRelClass_pathPairHom_circuitLift_localHomologyMap p]
 
-/-- **The fundamental class of the positive orientation of a circle**, with coefficients in
-`ULift ℤ`: it is minus the class of the circuit simplex `t ↦ [t p]`
-(`AddCircle.circuitSimplex`). -/
+/-- *The fundamental class of the positive orientation of a circle*, with coefficients in
+{lean}`ULift ℤ`: it is minus the class of the circuit simplex $`t \mapsto [t p]`
+({name}`AddCircle.circuitSimplex`). -/
 theorem fundamentalClass_toHomologicalOrientation_orientation :
     ((AddCircle.orientation p).toHomologicalOrientation (by simp : finrank ℝ ℝ = 0 + 1)
         ).fundamentalClass (by simp) =
@@ -292,12 +307,12 @@ theorem fundamentalClass_toHomologicalOrientation_orientation :
   rw [hm', neg_one_zsmul] at hm
   exact neg_eq_iff_eq_neg.mp hm.symm
 
-/-- **The positive orientation of a circle has fundamental class minus the circuit class.** For
-`p > 0`, the integral fundamental class of `ℝ / pℤ` for its positive orientation
-`AddCircle.orientation p`, on which the time form `dt_p` is positive, is `-[ℝ / pℤ]`, minus the
-class `AddCircle.fundamentalClass p` of the loop `t ↦ [t p]`. The sign comes from the convention
-for the local orientations of `ℝ`
-(`TauCeti.coe_realLocalOrientation_eq_neg_pathPairHom`). -/
+/-- *The positive orientation of a circle has fundamental class minus the circuit class.* For
+$`p > 0`, the integral fundamental class of $`\mathbb{R} / p\mathbb{Z}` for its positive orientation
+{lean}`AddCircle.orientation p`, on which the time form $`dt_p` is positive, is
+$`-[\mathbb{R} / p\mathbb{Z}]`, minus the class {lean}`AddCircle.fundamentalClass p` of the loop
+$`t \mapsto [t p]`. The sign comes from the convention for the local orientations of $`\mathbb{R}`
+({name}`TauCeti.coe_realLocalOrientation_eq_neg_pathPairHom`). -/
 theorem intFundamentalClass_toHomologicalOrientation_orientation :
     ((AddCircle.orientation p).toHomologicalOrientation (by simp : finrank ℝ ℝ = 0 + 1)
         ).intFundamentalClass (by simp) = -fundamentalClass p := by
@@ -315,9 +330,10 @@ theorem intFundamentalClass_toHomologicalOrientation_orientation :
   rw [ConcreteCategory.comp_apply]
   exact congrArg _ (uliftIntIso_hom_apply (ULift.up 1))
 
-/-- **The orientation of a circle with fundamental class the circuit class.** For `p > 0`, the
-reversed orientation `-AddCircle.orientation p` of `ℝ / pℤ` has integral fundamental class the
-circuit class `[ℝ / pℤ] = AddCircle.fundamentalClass p` of the loop `t ↦ [t p]`. -/
+/-- *The orientation of a circle with fundamental class the circuit class.* For $`p > 0`, the
+reversed orientation {lean}`-AddCircle.orientation p` of $`\mathbb{R} / p\mathbb{Z}` has integral
+fundamental class the circuit class $`[\mathbb{R} / p\mathbb{Z}]` =
+{lean}`AddCircle.fundamentalClass p` of the loop $`t \mapsto [t p]`. -/
 theorem intFundamentalClass_toHomologicalOrientation_neg_orientation :
     ((-AddCircle.orientation p).toHomologicalOrientation (by simp : finrank ℝ ℝ = 0 + 1)
         ).intFundamentalClass (by simp) = fundamentalClass p := by
@@ -326,11 +342,13 @@ theorem intFundamentalClass_toHomologicalOrientation_neg_orientation :
     intFundamentalClass_toHomologicalOrientation_orientation]
   exact neg_neg _
 
-/-- **The fundamental class of a product with a circle.** Let `N` be a compact oriented
-`m`-manifold, and give `ℝ / pℤ × N` the product of the reversed orientation of `ℝ / pℤ`, whose
-fundamental class is the circuit class `[ℝ / pℤ]`, with the orientation of `N`, for any charted
-space structure modelled on `ℝ × E`. For a map `g : N → Y`, the image of the integral fundamental
-class of `ℝ / pℤ × N` under `𝟙 × g` is the cross product `[ℝ / pℤ] × g_*[N]_ℤ`. -/
+/-- *The fundamental class of a product with a circle.* Let {lean}`N` be a compact oriented
+{lean}`m`-manifold, and give $`\mathbb{R} / p\mathbb{Z} \times N` the product of the reversed
+orientation of $`\mathbb{R} / p\mathbb{Z}`, whose fundamental class is the circuit class
+$`[\mathbb{R} / p\mathbb{Z}]`, with the orientation of {lean}`N`, for any charted space structure
+modelled on $`\mathbb{R} \times E`. For a map $`g : N \to Y`, the image of the integral fundamental
+class of $`\mathbb{R} / p\mathbb{Z} \times N` under $`𝟙 \times g` is the cross product
+$`[\mathbb{R} / p\mathbb{Z}] \times g_*[N]_{\mathbb{Z}}`. -/
 theorem map_prodMap_intFundamentalClass_prod {N E : Type} [TopologicalSpace N] [T2Space N]
     [CompactSpace N] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [ChartedSpace E N] [ChartedSpace (ℝ × E) (AddCircle p × N)] {m : ℕ}
@@ -359,9 +377,10 @@ namespace TauCeti
 
 variable (p q : ℝ) [Fact (0 < p)] [Fact (0 < q)]
 
-/-- **The class of a torus is a fundamental class.** For positive periods `p` and `q`, the cross
-product `[ℝ / pℤ] × [ℝ / qℤ]` of the circuit classes is an integral fundamental class of the torus
-`ℝ / pℤ × ℝ / qℤ`. -/
+/-- *The class of a torus is a fundamental class.* For positive periods {lean}`p` and {lean}`q`, the
+cross product $`[\mathbb{R} / p\mathbb{Z}] \times [\mathbb{R} / q\mathbb{Z}]` of the circuit classes
+is an integral fundamental class of the torus
+$`\mathbb{R} / p\mathbb{Z} \times \mathbb{R} / q\mathbb{Z}`. -/
 theorem isFundamentalClass_addCircleProdFundamentalClass :
     IsFundamentalClass (M := AddCircle p × AddCircle q) (N := ModuleCat.of ℤ ℤ)
       (addCircleProdFundamentalClass p q) := by

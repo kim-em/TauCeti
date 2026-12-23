@@ -7,64 +7,72 @@ module
 
 public import TauCeti.AlgebraicTopology.Homotopy.LoopSpace.Sphere.Basic
 public import TauCeti.AlgebraicTopology.Singular.Fibration.Sphere.SpectralSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Serre spectral sequence of the path-loop fibration of a sphere
 
-Let `Sⁿ` be the unit sphere of `EuclideanSpace ℝ ι` with `Fintype.card ι = n + 1`, and `x` a point
-of it. The paths in `Sⁿ` ending at `x` form a contractible space `P`
-(`TauCeti.MappingPathFiber`), and sending a path to its starting point is a Hurewicz fibration
-`P → Sⁿ` (`TauCeti.MappingPathFiber.isHurewiczFibration_proj`) whose fibre over a point `b` is the
-space of paths from `b` to `x`, homotopy equivalent to the loop space `ΩSⁿ` at `x`
-(`TauCeti.MappingPathFiber.projFiberHomotopyEquivLoopSpace`). This is the path-loop fibration
-`ΩSⁿ → P → Sⁿ`. Its Serre spectral sequence
-(`TauCeti.TopCat.pathLoopSerreSpectralSequence`), over the CW structure of `Sⁿ` with one `0`-cell
-and one `n`-cell, is read here from the general shape of the spectral sequence of a fibration over
-a sphere (`TauCeti.AlgebraicTopology.Singular.Fibration.Sphere.SpectralSequence`). In the classical
-indexing `E^r_{k,q}`, for `n ≥ 1`:
+Let $`S^n` be the unit sphere of {forward_lean}`EuclideanSpace ℝ ι` with
+{forward_lean (ns := TauCeti.TopCat)}`∀ (ι : Type) [Fintype ι] (n : ℕ), Fintype.card ι = n + 1`, and
+$`x` a point of it. The paths in $`S^n` ending at $`x` form a contractible space $`P`
+({name}`TauCeti.MappingPathFiber`), and sending a path to its starting point is a Hurewicz fibration
+$`P \to S^n` ({name}`TauCeti.MappingPathFiber.isHurewiczFibration_proj`) whose fibre over a point
+$`b` is the space of paths from $`b` to $`x`, homotopy equivalent to the loop space $`\Omega S^n` at
+$`x` ({name}`TauCeti.MappingPathFiber.projFiberHomotopyEquivLoopSpace`). This is the path-loop
+fibration $`\Omega S^n \to P \to S^n`. Its Serre spectral sequence
+({forward}`TauCeti.TopCat.pathLoopSerreSpectralSequence`), over the CW structure of $`S^n` with one
+$`0`-cell and one $`n`-cell, is read here from the general shape of the spectral sequence of a
+fibration over a sphere
+({module}`TauCeti.AlgebraicTopology.Singular.Fibration.Sphere.SpectralSequence`). In the classical
+indexing $`E^r_{k,q}`, for $`n \ge 1`:
 
-* up to the page `Eⁿ`, the two columns `k = 0` and `k = n` are the homology of the loop space,
-  `E^r_{0,q} ≅ Hq(ΩSⁿ; R)` and `E^r_{n,q} ≅ Hq(ΩSⁿ; R)`
-  (`TauCeti.TopCat.pathLoopSerreSpectralSequencePageXIsoPole`,
-  `TauCeti.TopCat.pathLoopSerreSpectralSequencePageXIsoTopCell`), and every other column vanishes
-  (`TauCeti.TopCat.isZero_sphereSerreSpectralSequence_page_two_X`); for `n ≥ 2` this is the second
-  page `E² = H_*(Sⁿ) ⊗ H_*(ΩSⁿ; R)`;
-* the transgression `dⁿ : Eⁿ_{n,q} ⟶ Eⁿ_{0,q+n-1}` is an isomorphism whenever `q + n ≥ 2`, in
-  particular for every `q` when `n ≥ 2`
-  (`TauCeti.TopCat.isIso_pathLoopSerreSpectralSequence_page_d`): the total space is contractible,
-  so the kernel and the cokernel of `dⁿ`, graded pieces of `Hq+n(P; R)` and `Hq+n-1(P; R)`,
-  vanish;
-* the spectral sequence converges to the homology of a point: the last page `Eⁿ⁺¹` vanishes
-  outside the position `(0, 0)` (`TauCeti.TopCat.isZero_pathLoopSerreSpectralSequence_page_X`),
-  where it is `R` (`TauCeti.TopCat.pathLoopSerreSpectralSequenceLastPageXIso`).
+* up to the page $`E^n`, the two columns $`k = 0` and $`k = n` are the homology of the loop space,
+  $`E^r_{0,q} \cong H_q(\Omega S^n; R)` and $`E^r_{n,q} \cong H_q(\Omega S^n; R)`
+  ({forward}`TauCeti.TopCat.pathLoopSerreSpectralSequencePageXIsoPole`,
+  {forward}`TauCeti.TopCat.pathLoopSerreSpectralSequencePageXIsoTopCell`), and every other column
+  vanishes ({name}`TauCeti.TopCat.isZero_sphereSerreSpectralSequence_page_two_X`); for $`n \ge 2`
+  this is the second page $`E^2 = H_*(S^n) \otimes H_*(\Omega S^n; R)`;
+* the transgression $`d^n : E^n_{n,q} \longrightarrow E^n_{0,q+n-1}` is an isomorphism whenever
+  $`q + n \ge 2`, in particular for every $`q` when $`n \ge 2`
+  ({forward}`TauCeti.TopCat.isIso_pathLoopSerreSpectralSequence_page_d`): the total space is
+  contractible, so the kernel and the cokernel of $`d^n`, graded pieces of $`H_{q+n}(P; R)` and
+  $`H_{q+n-1}(P; R)`, vanish;
+* the spectral sequence converges to the homology of a point: the last page $`E^{n+1}` vanishes
+  outside the position $`(0, 0)`
+  ({forward}`TauCeti.TopCat.isZero_pathLoopSerreSpectralSequence_page_X`), where it is $`R`
+  ({forward}`TauCeti.TopCat.pathLoopSerreSpectralSequenceLastPageXIso`).
 
-For `n ≥ 2`, the homology of `ΩSⁿ` is `R` in the degrees divisible by `n - 1` and zero in the others
-(`TauCeti.singularHomologyLoopSpaceSphereIso`, `TauCeti.isZero_singularHomology_loopSpace_sphere`),
-computed through the Wang sequence of the same fibration. So the page `E^r`, for
-`1 ≤ r ≤ n`, is `R` at the positions `(0, j(n - 1))` and `(n, j(n - 1))` and zero elsewhere
-(`TauCeti.TopCat.pathLoopSerreSpectralSequencePageXIsoPoleOfMul`,
-`TauCeti.TopCat.pathLoopSerreSpectralSequencePageXIsoTopCellOfMul`,
-`TauCeti.TopCat.isZero_pathLoopSerreSpectralSequence_page_X_of_not_dvd`). For `S²` every row is
-`R`, and each transgression `d² : E²_{2,q} ⟶ E²_{0,q+1}` is an isomorphism `R ≅ R`. Classically
-this is read the other way: since `H₀(ΩS²) ≅ ℤ` and every transgression is an isomorphism, induction
-on `q` along the transgressions gives `Hq(ΩS²; ℤ) ≅ ℤ` for every `q`.
+For $`n \ge 2`, the homology of $`\Omega S^n` is $`R` in the degrees divisible by $`n - 1` and zero
+in the others ({name}`TauCeti.singularHomologyLoopSpaceSphereIso`,
+{name}`TauCeti.isZero_singularHomology_loopSpace_sphere`), computed through the Wang sequence of the
+same fibration. So the page $`E^r`, for $`1 \le r \le n`, is $`R` at the positions $`(0, j(n - 1))`
+and $`(n, j(n - 1))` and zero elsewhere
+({forward}`TauCeti.TopCat.pathLoopSerreSpectralSequencePageXIsoPoleOfMul`,
+{forward}`TauCeti.TopCat.pathLoopSerreSpectralSequencePageXIsoTopCellOfMul`,
+{forward}`TauCeti.TopCat.isZero_pathLoopSerreSpectralSequence_page_X_of_not_dvd`). For $`S^2` every
+row is $`R`, and each transgression $`d^2 : E^2_{2,q} \longrightarrow E^2_{0,q+1}` is an isomorphism
+$`R \cong R`. Classically this is read the other way: since $`H_0(\Omega S^2) \cong \mathbb{Z}` and
+every transgression is an isomorphism, induction on $`q` along the transgressions gives
+$`H_q(\Omega S^2; \mathbb{Z}) \cong \mathbb{Z}` for every $`q`.
 
-The hypothesis `q + n ≥ 2` is needed: for `n = 1` and a nonzero ring `R`, the transgression
-`d¹ : E¹_{1,0} ⟶ E¹_{0,0}` has cokernel `H₀(P; R) ≅ R`, so it is not surjective
-(`TauCeti.TopCat.not_epi_pathLoopSerreSpectralSequence_page_d_of_eq_one`).
+The hypothesis $`q + n \ge 2` is needed: for $`n = 1` and a nonzero ring $`R`, the transgression
+$`d^1 : E^1_{1,0} \longrightarrow E^1_{0,0}` has cokernel $`H_0(P; R) \cong R`, so it is not
+surjective ({forward}`TauCeti.TopCat.not_epi_pathLoopSerreSpectralSequence_page_d_of_eq_one`).
 
-In Mathlib's cohomological indexing, the classical page `E^r` is the page numbered `r + 1`, and the
-classical position `(k, q)` is `(1 - q - 2k, k - 1)`, so the columns `0` and `n` are `b = -1` and
-`b = n - 1`, the row `q` is `a + 2b = -q - 1`, and the transgression is the differential of the page
-numbered `n + 1`, from `(a, n - 1)` to `(a + n + 1, -1)`.
+In Mathlib's cohomological indexing, the classical page $`E^r` is the page numbered $`r + 1`, and
+the classical position $`(k, q)` is $`(1 - q - 2k, k - 1)`, so the columns $`0` and $`n` are
+$`b = -1` and $`b = n - 1`, the row $`q` is $`a + 2b = -q - 1`, and the transgression is the
+differential of the page numbered $`n + 1`, from $`(a, n - 1)` to $`(a + n + 1, -1)`.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   425–505 (the homology of the loop space of a sphere).
 * A. Hatcher,
-  [*Spectral Sequences in Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf),
-  Chapter 1 (the homology of `ΩSⁿ` from the path-loop fibration over `Sⁿ`).
+  [_Spectral Sequences in Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf),
+  Chapter 1 (the homology of $`\Omega S^n` from the path-loop fibration over $`S^n`).
 -/
 
 public section
@@ -83,20 +91,21 @@ namespace TopCat
 variable {ι : Type u} [Fintype ι] {n : ℕ} (h : Fintype.card ι = n + 1)
   (x : sphere (0 : EuclideanSpace ℝ ι) 1) (R : Type u) [Ring R]
 
-/-- **The path-loop fibration of a sphere** `ΩSⁿ → P → Sⁿ`, as a morphism of `TopCat`: `P` is the
-space of paths in `Sⁿ` ending at `x`, and a path is sent to its starting point. -/
+/-- *The path-loop fibration of a sphere* $`\Omega S^n \to P \to S^n`, as a morphism of
+{name}`TopCat`: $`P` is the space of paths in $`S^n` ending at {lean}`x`, and a path is sent to its
+starting point. -/
 abbrev spherePathLoopFibration :
     _root_.TopCat.of (MappingPathFiber (ContinuousMap.id (sphere (0 : EuclideanSpace ℝ ι) 1)) x) ⟶
       _root_.TopCat.of (sphere (0 : EuclideanSpace ℝ ι) 1) :=
   _root_.TopCat.ofHom (MappingPathFiber.proj (ContinuousMap.id _) x)
 
-/-- **The Serre spectral sequence of the path-loop fibration** `ΩSⁿ → P → Sⁿ`
-(`TauCeti.TopCat.spherePathLoopFibration`), for the CW structure on `Sⁿ` with one `0`-cell and one
-`n`-cell. -/
+/-- *The Serre spectral sequence of the path-loop fibration* $`\Omega S^n \to P \to S^n`
+({name}`TauCeti.TopCat.spherePathLoopFibration`), for the CW structure on $`S^n` with one $`0`-cell
+and one {lean}`n`-cell. -/
 abbrev pathLoopSerreSpectralSequence :=
   sphereSerreSpectralSequence h (spherePathLoopFibration x) R
 
-/-- The path-loop fibration of `Sⁿ` is a Serre fibration. -/
+/-- The path-loop fibration of $`S^n` is a Serre fibration. -/
 private lemma serreFibrations_spherePathLoopFibration :
     serreFibrations (spherePathLoopFibration x) :=
   (MappingPathFiber.isHurewiczFibration_proj.{0} (ContinuousMap.id _) x).mem_serreFibrations
@@ -109,8 +118,8 @@ private lemma isZero_singularHomology_pathLoop {m : ℕ} (hm : m ≠ 0) :
   isZero_singularHomologyFunctor_of_contractibleSpace _ _ hm
 
 include h in
-/-- The fibre of the path-loop fibration of `Sⁿ` over a point `b`, the space of paths from `b` to
-`x`, is homotopy equivalent to the loop space of `Sⁿ` at `x`. -/
+/-- The fibre of the path-loop fibration of $`S^n` over a point {lean}`b`, the space of paths from
+{lean}`b` to {lean}`x`, is homotopy equivalent to the loop space of $`S^n` at {lean}`x`. -/
 private def fiberHomotopyEquiv (hn : 1 ≤ n) (b : sphere (0 : EuclideanSpace ℝ ι) 1) :
     ContinuousMap.HomotopyEquiv
       (spherePathLoopFibration x ⁻¹' {b})
@@ -124,9 +133,9 @@ private def fiberHomotopyEquiv (hn : 1 ≤ n) (b : sphere (0 : EuclideanSpace �
   MappingPathFiber.projFiberHomotopyEquivLoopSpace (ContinuousMap.id _) x b
     (PathConnectedSpace.somePath _ _)
 
-/-- **The column `0` of the Serre spectral sequence of the path-loop fibration** is the homology of
-the loop space up to the page `Eⁿ`: `E^r_{0,q} ≅ Hq(ΩSⁿ; R)` for `2 ≤ r ≤ n + 1` in Mathlib's
-numbering of the pages, through the fibre over the pole. -/
+/-- *The column $`0` of the Serre spectral sequence of the path-loop fibration* is the homology of
+the loop space up to the page $`E^n`: $`E^r_{0,q} \cong H_q(\Omega S^n; R)` for $`2 \le r \le n + 1`
+in Mathlib's numbering of the pages, through the fibre over the pole. -/
 def pathLoopSerreSpectralSequencePageXIsoPole (hn : 1 ≤ n) (r : ℤ) (hr : 2 ≤ r)
     (hrn : r ≤ n + 1) (q : ℕ) (pq : ℤ × ℤ) (hb : pq.2 = -1) (ha : pq.1 + pq.2 = -(q : ℕ)) :
     ((pathLoopSerreSpectralSequence h x R).page r).X pq ≅
@@ -137,9 +146,10 @@ def pathLoopSerreSpectralSequencePageXIsoPole (hn : 1 ≤ n) (r : ℤ) (hr : 2 �
     sphereSerreSpectralSequenceFirstPageXIsoPole h (spherePathLoopFibration x) R hn q pq hb ha ≪≫
     (fiberHomotopyEquiv h x hn _).singularHomologyIso (ModuleCat.of R R) q
 
-/-- **The column `n` of the Serre spectral sequence of the path-loop fibration** is the homology of
-the loop space up to the page `Eⁿ`: `E^r_{n,q} ≅ Hq(ΩSⁿ; R)` for `2 ≤ r ≤ n + 1` in Mathlib's
-numbering of the pages, through the fibre over the centre of the `n`-cell. -/
+/-- *The column {lean}`n` of the Serre spectral sequence of the path-loop fibration* is the homology
+of the loop space up to the page $`E^n`: $`E^r_{n,q} \cong H_q(\Omega S^n; R)` for
+$`2 \le r \le n + 1` in Mathlib's numbering of the pages, through the fibre over the centre of the
+{lean}`n`-cell. -/
 def pathLoopSerreSpectralSequencePageXIsoTopCell (hn : 1 ≤ n) (r : ℤ) (hr : 2 ≤ r)
     (hrn : r ≤ n + 1) (q : ℕ) (pq : ℤ × ℤ) (hb : pq.2 = n - 1) (ha : pq.1 + pq.2 = -(q + n : ℕ)) :
     ((pathLoopSerreSpectralSequence h x R).page r).X pq ≅
@@ -151,10 +161,11 @@ def pathLoopSerreSpectralSequencePageXIsoTopCell (hn : 1 ≤ n) (r : ℤ) (hr : 
       hn q pq hb ha ≪≫
     (fiberHomotopyEquiv h x hn _).singularHomologyIso (ModuleCat.of R R) q
 
-/-- **The transgression of the path-loop fibration is an isomorphism.** In the Serre spectral
-sequence of the path-loop fibration of `Sⁿ`, the differential `dⁿ : Eⁿ_{n,q} ⟶ Eⁿ_{0,q+n-1}` of the
-page numbered `n + 1` is an isomorphism when `q + n ≥ 2`: its kernel and cokernel are graded pieces
-of `Hq+n(P; R)` and `Hq+n-1(P; R)`, which vanish since the total space `P` is contractible. -/
+/-- *The transgression of the path-loop fibration is an isomorphism.* In the Serre spectral sequence
+of the path-loop fibration of $`S^n`, the differential
+$`d^n : E^n_{n,q} \longrightarrow E^n_{0,q+n-1}` of the page numbered $`n + 1` is an isomorphism
+when $`q + n \ge 2`: its kernel and cokernel are graded pieces of $`H_{q+n}(P; R)` and
+$`H_{q+n-1}(P; R)`, which vanish since the total space $`P` is contractible. -/
 theorem isIso_pathLoopSerreSpectralSequence_page_d (hn : 1 ≤ n) (r : ℤ) (hr : r = n + 1)
     (q : ℕ) (hq : 2 ≤ q + n) (pq pq' : ℤ × ℤ) (hb : pq.2 = n - 1)
     (ha : pq.1 + pq.2 = -(q + n : ℕ)) (hpq' : pq + ((n + 1 : ℤ), -(n : ℤ)) = pq') :
@@ -166,9 +177,9 @@ theorem isIso_pathLoopSerreSpectralSequence_page_d (hn : 1 ≤ n) (r : ℤ) (hr 
     (isZero_singularHomology_pathLoop x R (by lia))
   exact isIso_of_mono_of_epi _
 
-/-- **The Serre spectral sequence of the path-loop fibration converges to the homology of a
-point.** For `n ≥ 1`, the page numbered `n + 2`, the last one (classically `Eⁿ⁺¹ = E^∞`), vanishes
-outside the classical position `(0, 0)`, which is `(1, -1)` in Mathlib's indexing. -/
+/-- *The Serre spectral sequence of the path-loop fibration converges to the homology of a point.*
+For $`n \ge 1`, the page numbered $`n + 2`, the last one (classically $`E^{n+1} = E^{\infty}`),
+vanishes outside the classical position $`(0, 0)`, which is $`(1, -1)` in Mathlib's indexing. -/
 theorem isZero_pathLoopSerreSpectralSequence_page_X (hn : 1 ≤ n) (pq : ℤ × ℤ)
     (hpq : pq ≠ (1, -1)) :
     IsZero (((pathLoopSerreSpectralSequence h x R).page (n + 2)).X pq) := by
@@ -189,10 +200,10 @@ theorem isZero_pathLoopSerreSpectralSequence_page_X (hn : 1 ≤ n) (pq : ℤ × 
   · exact S.isZero_page_X_of_le le_rfl (isZero_sphereSerreSpectralSequence_page_two_X h
       (spherePathLoopFibration x) R pq (by tauto) (by tauto)) _ (by lia)
 
-/-- **The last page of the Serre spectral sequence of the path-loop fibration at `(0, 0)`.** The
-object at the classical position `(0, 0)`, which is `(1, -1)` in Mathlib's indexing, of the page
-numbered `n + 2` (classically `Eⁿ⁺¹ = E^∞`) is `H₀(P; R) ≅ R`, through the augmentation of the
-contractible, hence path-connected, total space `P`. -/
+/-- *The last page of the Serre spectral sequence of the path-loop fibration at $`(0, 0)`.* The
+object at the classical position $`(0, 0)`, which is $`(1, -1)` in Mathlib's indexing, of the page
+numbered $`n + 2` (classically $`E^{n+1} = E^{\infty}`) is $`H_0(P; R) \cong R`, through the
+augmentation of the contractible, hence path-connected, total space $`P`. -/
 def pathLoopSerreSpectralSequenceLastPageXIso :
     ((pathLoopSerreSpectralSequence h x R).page (n + 2)).X (1, -1) ≅ ModuleCat.of R R :=
   sphereSerreSpectralSequencePageXIsoHomologyZero h R (serreFibrations_spherePathLoopFibration x)
@@ -201,10 +212,12 @@ def pathLoopSerreSpectralSequenceLastPageXIso :
       (ContinuousMap.id (sphere (0 : EuclideanSpace ℝ ι) 1)) x)).singularHomology₀ε
         (ModuleCat.of R R))
 
-/-- **The hypothesis `q + n ≥ 2` of `TauCeti.TopCat.isIso_pathLoopSerreSpectralSequence_page_d` is
-needed.** For the circle (`n = 1`) and a nonzero ring `R`, the transgression
-`d¹ : E¹_{1,0} ⟶ E¹_{0,0}`, from `(-1, 0)` to `(1, -1)` on the page numbered `2`, is not an
-epimorphism: its cokernel is the last page at `(0, 0)`, which is `H₀(P; R) ≅ R`. -/
+/-- *The hypothesis $`q + n \ge 2` of
+{name}`TauCeti.TopCat.isIso_pathLoopSerreSpectralSequence_page_d` is needed.* For the circle
+($`n = 1`) and a nonzero ring {lean}`R`, the transgression
+$`d^1 : E^1_{1,0} \longrightarrow E^1_{0,0}`, from $`(-1, 0)` to $`(1, -1)` on the page numbered
+$`2`, is not an epimorphism: its cokernel is the last page at $`(0, 0)`, which is
+$`H_0(P; R) \cong R`. -/
 theorem not_epi_pathLoopSerreSpectralSequence_page_d_of_eq_one [Nontrivial R] (hn : n = 1) :
     ¬ Epi (((pathLoopSerreSpectralSequence h x R).page 2).d (-1, 0) (1, -1)) := by
   subst hn
@@ -222,12 +235,12 @@ theorem not_epi_pathLoopSerreSpectralSequence_page_d_of_eq_one [Nontrivial R] (h
     (hz.of_iso (eqToIso (by congr 2))).of_iso (pathLoopSerreSpectralSequenceLastPageXIso h x R).symm
   exact not_subsingleton R (ModuleCat.isZero_iff_subsingleton.1 hR)
 
-/-! ### The pages before the transgression for `n ≥ 2` -/
+/-! ### The pages before the transgression for $`n \ge 2` -/
 
-/-- **The rows of the Serre spectral sequence of the path-loop fibration not divisible by
-`n - 1` vanish.** For `n ≥ 2`, every page, from the first one on, vanishes in the classical row `q`
-(the positions with `a + 2b = -q - 1` in Mathlib's indexing) when `n - 1` does not divide `q`:
-the first page there is the homology of `ΩSⁿ` in degree `q`, or zero. -/
+/-- *The rows of the Serre spectral sequence of the path-loop fibration not divisible by $`n - 1`
+vanish.* For $`n \ge 2`, every page, from the first one on, vanishes in the classical row {lean}`q`
+(the positions with $`a + 2b = -q - 1` in Mathlib's indexing) when $`n - 1` does not divide
+{lean}`q`: the first page there is the homology of $`\Omega S^n` in degree {lean}`q`, or zero. -/
 theorem isZero_pathLoopSerreSpectralSequence_page_X_of_not_dvd (hn : 2 ≤ n) (r : ℤ) (hr : 2 ≤ r)
     (pq : ℤ × ℤ) (q : ℕ) (hq : pq.1 + 2 * pq.2 = -(q : ℤ) - 1) (hdvd : ¬ (n - 1) ∣ q) :
     IsZero (((pathLoopSerreSpectralSequence h x R).page r).X pq) := by
@@ -243,9 +256,9 @@ theorem isZero_pathLoopSerreSpectralSequence_page_X_of_not_dvd (hn : 2 ≤ n) (r
       (by lia) q pq hb₁ (by push_cast; lia))
   exact isZero_sphereSerreSpectralSequence_page_two_X h (spherePathLoopFibration x) R pq hb₀ hb₁
 
-/-- **The column `0` of the Serre spectral sequence of the path-loop fibration in the rows
-`j(n - 1)`.** For `n ≥ 2` and `2 ≤ r ≤ n + 1` in Mathlib's numbering of the pages,
-`E^r_{0,j(n-1)} ≅ H_{j(n-1)}(ΩSⁿ; R) ≅ R`. -/
+/-- *The column $`0` of the Serre spectral sequence of the path-loop fibration in the rows
+$`j(n - 1)`.* For $`n \ge 2` and $`2 \le r \le n + 1` in Mathlib's numbering of the pages,
+$`E^r_{0,j(n-1)} \cong H_{j(n-1)}(\Omega S^n; R) \cong R`. -/
 def pathLoopSerreSpectralSequencePageXIsoPoleOfMul (hn : 2 ≤ n) (r : ℤ) (hr : 2 ≤ r)
     (hrn : r ≤ n + 1) (j : ℕ) (pq : ℤ × ℤ) (hb : pq.2 = -1)
     (ha : pq.1 + pq.2 = -(j * (n - 1) : ℕ)) :
@@ -254,9 +267,9 @@ def pathLoopSerreSpectralSequencePageXIsoPoleOfMul (hn : 2 ≤ n) (r : ℤ) (hr 
     singularHomologyLoopSpaceSphereIso (E := EuclideanSpace ℝ ι)
       (by rw [finrank_euclideanSpace, h]) hn x R j
 
-/-- **The column `n` of the Serre spectral sequence of the path-loop fibration in the rows
-`j(n - 1)`.** For `n ≥ 2` and `2 ≤ r ≤ n + 1` in Mathlib's numbering of the pages,
-`E^r_{n,j(n-1)} ≅ H_{j(n-1)}(ΩSⁿ; R) ≅ R`. -/
+/-- *The column {lean}`n` of the Serre spectral sequence of the path-loop fibration in the rows
+$`j(n - 1)`.* For $`n \ge 2` and $`2 \le r \le n + 1` in Mathlib's numbering of the pages,
+$`E^r_{n,j(n-1)} \cong H_{j(n-1)}(\Omega S^n; R) \cong R`. -/
 def pathLoopSerreSpectralSequencePageXIsoTopCellOfMul (hn : 2 ≤ n) (r : ℤ) (hr : 2 ≤ r)
     (hrn : r ≤ n + 1) (j : ℕ) (pq : ℤ × ℤ) (hb : pq.2 = n - 1)
     (ha : pq.1 + pq.2 = -(j * (n - 1) + n : ℕ)) :

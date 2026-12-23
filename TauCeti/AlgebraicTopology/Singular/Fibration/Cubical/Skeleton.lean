@@ -7,42 +7,48 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Relative.QuasiIso
 public import TauCeti.AlgebraicTopology.Singular.Fibration.Cubical.Cells
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quotients of the skeletal filtration of the chains of a Serre fibration
 
-Let `p : E → B` be a Serre fibration over a space containing a relative CW complex `C`, with
-skeleta `Xⁿ = skeletonLT C (n + 1)`. The normalized cubical chains of `E` are filtered by the
-chains supported over the preimages `preimageSkeleton C p n = p⁻¹(Xⁿ)` of the skeleta; this is the
-filtration whose spectral sequence is the Serre spectral sequence of `p`. This file computes the
-quotients of consecutive stages cell by cell, on chains.
+Let $`p : E \to B` be a Serre fibration over a space containing a relative CW complex $`C`, with
+skeleta $`X^n = \operatorname{skeletonLT}(C, n + 1)`. The normalized cubical chains of $`E` are
+filtered by the chains supported over the preimages
+$`\operatorname{preimageSkeleton}(C, p, n) = p^{-1}(X^n)` of the skeleta; this is the filtration
+whose spectral sequence is the Serre spectral sequence of $`p`. This file computes the quotients of
+consecutive stages cell by cell, on chains.
 
-Let `P` be the pullback of `p` to the disks of the `n`-cells (`TauCeti.TopCat.cellPullback`) and
-`∂P` its part over their boundary spheres. The projection `(P, ∂P) ⟶ (p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹))` is a
-quasi-isomorphism of relative cubical chains
-(`TauCeti.TopCat.quasiIso_cubicalChainComplexMap_cellPullbackPairMap`).
-Read on the chains of `E`, through
-`TauCeti.exists_add_differential_sub_mem_cubicalChainModuleSupportedIn_of_quasiIso`, every
-relative cycle of the pair `(P, ∂P)` relative to the quotient of the `n`-th stage by the
-`(n - 1)`-th is a relative boundary
-(`TauCeti.TopCat.exists_add_differential_sub_mem_preimageSkeleton`).
+Let $`P` be the pullback of $`p` to the disks of the $`n`-cells
+({name}`TauCeti.TopCat.cellPullback`) and $`\partial P` its part over their boundary spheres. The
+projection $`(P, \partial P) \longrightarrow (p^{-1}(X^n), p^{-1}(X^{n-1}))` is a quasi-isomorphism
+of relative cubical chains
+({name}`TauCeti.TopCat.quasiIso_cubicalChainComplexMap_cellPullbackPairMap`). Read on the chains of
+$`E`, through
+{name}`TauCeti.exists_add_differential_sub_mem_cubicalChainModuleSupportedIn_of_quasiIso`, every
+relative cycle of the pair $`(P, \partial P)` relative to the quotient of the $`n`-th stage by the
+$`(n - 1)`-th is a relative boundary
+({forward}`TauCeti.TopCat.exists_add_differential_sub_mem_preimageSkeleton`).
 
-The pullback is allowed to be presented by any space `Z` homeomorphic to `P` over `E`, since the
+The pullback is allowed to be presented by any space $`Z` homeomorphic to $`P` over $`E`, since the
 pullbacks met in practice, such as those of the end point maps of path spaces, are fibre products
 of their own. This is the form in which a quotient of the filtration is compared with free
 generators attached over the cells, as in Brown's twisted tensor products.
 
 ## Main results
 
-* `TauCeti.TopCat.exists_add_differential_sub_mem_preimageSkeleton`: the projection from the
-  pullback to the `n`-cells, relative to the boundary spheres, is a quasi-isomorphism onto the
-  quotient of the `n`-th stage of the skeletal filtration of the chains of `E` by the `(n - 1)`-th.
+* {forward}`TauCeti.TopCat.exists_add_differential_sub_mem_preimageSkeleton`: the projection from
+  the pullback to the $`n`-cells, relative to the boundary spheres, is a quasi-isomorphism onto the
+  quotient of the $`n`-th stage of the skeletal filtration of the chains of $`E` by the
+  $`(n - 1)`-th.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   425–505, Chapter II.
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
 -/
 
 public section
@@ -60,13 +66,13 @@ universe u
 variable {E B : _root_.TopCat.{u}} {p : E ⟶ B} [T2Space B] {C D : Set B} [RelCWComplex C D]
   {R : Type u} [CommRing R] (H : Type*)
 
-/-- The preimage of `Xⁿ` is the `n`-th stage of the skeletal filtration. -/
+/-- The preimage of $`X^n` is the {lean}`n`-th stage of the skeletal filtration. -/
 private theorem range_subtypeVal_preimage_skeletonLT_succ (n : ℕ) :
     range (ContinuousMap.subtypeVal (p ⁻¹' (skeletonLT C ((n + 1 : ℕ) : ℕ∞) : Set B))) =
       preimageSkeleton C p n :=
   Subtype.range_coe.trans (preimageSkeleton_eq_preimage_skeletonLT _ (n + 1) n (by lia)).symm
 
-/-- The preimage of `Xⁿ⁻¹`, as a subset of `E`, is the `(n - 1)`-th stage of the skeletal
+/-- The preimage of $`X^{n-1}`, as a subset of {lean}`E`, is the $`(n - 1)`-th stage of the skeletal
 filtration. -/
 private theorem image_range_preimageSkeletonPair_map (n : ℕ) :
     ContinuousMap.subtypeVal (p ⁻¹' (skeletonLT C ((n + 1 : ℕ) : ℕ∞) : Set B)) ''
@@ -77,15 +83,17 @@ private theorem image_range_preimageSkeletonPair_map (n : ℕ) :
   rintro ⟨_, ⟨w, rfl⟩, rfl⟩
   exact w.property
 
-/-- **The quotients of the skeletal filtration of the chains of a Serre fibration are computed
-over the cells.** Let `p : E → B` be a Serre fibration, `C ⊆ B` a relative CW complex, `Z` a space
-homeomorphic over `E` to the pullback `P` of `p` to the disks of the `n`-cells, by `e` with
-`Φ = pr₂ ∘ e`, and `A ⊆ Z` its part over the boundary spheres. Pushing chains forward along
-`Φ : Z → E` is a quasi-isomorphism from the relative chains `C_*(Z, A)` onto the quotient of the
-chains of `E` supported over `p⁻¹(Xⁿ)` by those supported over `p⁻¹(Xⁿ⁻¹)`, in the following form:
-if `x` is a chain of `Z` whose boundary lies in `A` and `y` a chain over `p⁻¹(Xⁿ)` such that
-`Φ_* x - ∂y` lies over `p⁻¹(Xⁿ⁻¹)`, then `x` is the boundary of a chain `u` modulo `A`, and `y` is
-`Φ_* u` plus the boundary of a chain `v` over `p⁻¹(Xⁿ)`, modulo `p⁻¹(Xⁿ⁻¹)`. -/
+/-- *The quotients of the skeletal filtration of the chains of a Serre fibration are computed over
+the cells.* Let $`p : E \to B` be a Serre fibration, $`C \subseteq B` a relative CW complex,
+{lean}`Z` a space homeomorphic over {lean}`E` to the pullback $`P` of {lean}`p` to the disks of the
+{lean}`n`-cells, by {lean}`e` with $`\Phi = pr_2 \circ e`, and $`A \subseteq Z` its part over the
+boundary spheres. Pushing chains forward along $`\Phi : Z \to E` is a quasi-isomorphism from the
+relative chains $`C_*(Z, A)` onto the quotient of the chains of {lean}`E` supported over
+$`p^{-1}(X^n)` by those supported over $`p^{-1}(X^{n-1})`, in the following form: if {lean}`x` is a
+chain of {lean}`Z` whose boundary lies in {lean}`A` and {lean}`y` a chain over $`p^{-1}(X^n)` such
+that $`\Phi_* x - \partial y` lies over $`p^{-1}(X^{n-1})`, then {lean}`x` is the boundary of a
+chain $`u` modulo {lean}`A`, and {lean}`y` is $`\Phi_* u` plus the boundary of a chain $`v` over
+$`p^{-1}(X^n)`, modulo $`p^{-1}(X^{n-1})`. -/
 theorem exists_add_differential_sub_mem_preimageSkeleton (hp : serreFibrations p) {n : ℕ}
     {Z : Type u} [TopologicalSpace Z] (e : Z ≃ₜ cellPullback p C n) (Φ : C(Z, E))
     (hΦ : ∀ z, Φ z = (e z).val.2) {A : Set Z}

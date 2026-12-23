@@ -12,45 +12,51 @@ public import TauCeti.AlgebraicTopology.Singular.ModuleChains.EquivariantMap
 public import TauCeti.AlgebraicTopology.Singular.ModuleChains.Resolution
 public import TauCeti.RepresentationTheory.LinearCharacter.Basic
 public import TauCeti.RepresentationTheory.Rep.Ihom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The singular chains twisted by a character
 
-Let a group `G` act on a space `Y` and let `χ : G →* kˣ` be a character with values in the units of
-a commutative ring `k`. Tensoring the equivariant singular chains of `Y`
-(`TauCeti.singularChainsRep`) with the one-dimensional representation `k_χ` of `χ` gives the
-complex of representations `k_χ ⊗ C(Y; k)`, the singular chains of `Y` twisted by `χ`.
+Let a group $`G` act on a space $`Y` and let $`\chi`, a monoid homomorphism from $`G` to
+$`k^{\times}`, be a character with values in the units of a commutative ring $`k`. Tensoring the
+equivariant singular chains of $`Y` ({name}`TauCeti.singularChainsRep`) with the one-dimensional
+representation $`k_{\chi}` of $`\chi` gives the complex of representations
+$`k_{\chi} \otimes C(Y; k)`, the singular chains of $`Y` twisted by $`\chi`.
 
-Forgetting the action of `G`, the twisted chains are the singular chains of `Y`: in each degree,
-`k ⊗ C_q(Y) ≅ C_q(Y)` by the left unitor (`TauCeti.singularChainsRepTwistForget₂Iso`), also after
-placing both complexes `n` degrees higher (`TauCeti.singularChainsRepTwistExtendForget₂Iso`).
-These identifications are natural: forgetting the action, the twisted equivariant chain map of an
-equivariant map `f : E ⟶ F` (`TauCeti.singularChainsRepMap`) is the singular chain map of `f`
-(`TauCeti.map_map_singularChainsRepMap_comp_singularChainsRepTwistForget₂Iso_hom`), also after
-placing both complexes `n` degrees higher. If `G` acts freely on `Y`, the twisted chains are
-projective representations (`TauCeti.projective_tensorLeft_singularChainsRep_X`), as the
-untwisted ones are.
+Forgetting the action of $`G`, the twisted chains are the singular chains of $`Y`: in each degree,
+$`k \otimes C_q(Y) \cong C_q(Y)` by the left unitor
+({forward}`TauCeti.singularChainsRepTwistForget₂Iso`), also after placing both complexes $`n`
+degrees higher ({forward}`TauCeti.singularChainsRepTwistExtendForget₂Iso`). These identifications
+are natural: forgetting the action, the twisted equivariant chain map of an equivariant map
+$`f : E \longrightarrow F` ({name}`TauCeti.singularChainsRepMap`) is the singular chain map of $`f`
+({forward}`TauCeti.map_map_singularChainsRepMap_comp_singularChainsRepTwistForget₂Iso_hom`), also
+after placing both complexes $`n` degrees higher. If $`G` acts freely on $`Y`, the twisted chains
+are projective representations ({forward}`TauCeti.projective_tensorLeft_singularChainsRep_X`), as
+the untwisted ones are.
 
 ## Main definitions
 
-* `TauCeti.singularChainsRepTwistForget₂Iso`: forgetting the action, the twisted chains of `Y` are
-  the singular chains of `Y`.
-* `TauCeti.singularChainsRepTwistExtendForget₂Iso`: forgetting the action, the twisted chains of
-  `Y` placed `n` degrees higher are the singular chains of `Y` placed `n` degrees higher.
+* {forward}`TauCeti.singularChainsRepTwistForget₂Iso`: forgetting the action, the twisted chains of
+  $`Y` are the singular chains of $`Y`.
+* {forward}`TauCeti.singularChainsRepTwistExtendForget₂Iso`: forgetting the action, the twisted
+  chains of $`Y` placed $`n` degrees higher are the singular chains of $`Y` placed $`n` degrees
+  higher.
 
 ## Main results
 
-* `TauCeti.map_extendMap_map_singularChainsRepMap_comp_singularChainsRepTwistExtendForget₂Iso_hom`:
-  forgetting the action, the twisted and shifted equivariant chain map is the shifted singular
-  chain map.
-* `TauCeti.singularChainsRepTwist_hom_ext`: maps out of the twisted chains are determined by their
-  values on the tensors of scalars and simplices.
-* `TauCeti.projective_tensorLeft_singularChainsRep_X`: the twisted singular chains of a free
-  `G`-space are projective representations.
+* {forward}`TauCeti.map_extendMap_map_singularChainsRepMap_comp_singularChainsRepTwistExtendForget₂Iso_hom`:
+  forgetting the action, the twisted and shifted equivariant chain map is the shifted singular chain
+  map.
+* {forward}`TauCeti.singularChainsRepTwist_hom_ext`: maps out of the twisted chains are determined
+  by their values on the tensors of scalars and simplices.
+* {forward}`TauCeti.projective_tensorLeft_singularChainsRep_X`: the twisted singular chains of a
+  free $`G`-space are projective representations.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer, 1982, Sections I.4 and III.1.
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer, 1982, Sections I.4 and III.1.
 -/
 
 public section
@@ -71,9 +77,9 @@ section Monoid
 variable {G : Type u} [Monoid G] [MulAction G Y] [ContinuousConstSMul G Y] (χ : G →* kˣ)
 
 variable (k Y) in
-/-- **Forgetting the action, the twisted chains are the singular chains.** Forgetting the action
-of `G`, the singular chains of `Y` twisted by the character `χ` are the singular chains of `Y`: in
-each degree, `k ⊗ C_q(Y) ≅ C_q(Y)` by the left unitor. -/
+/-- *Forgetting the action, the twisted chains are the singular chains.* Forgetting the action of
+{lean}`G`, the singular chains of {lean}`Y` twisted by the character {lean}`χ` are the singular
+chains of {lean}`Y`: in each degree, $`k \otimes C_q(Y) \cong C_q(Y)` by the left unitor. -/
 def singularChainsRepTwistForget₂Iso :
     ((forget₂ (Rep.{u} k G) (ModuleCat.{u} k)).mapHomologicalComplex _).obj
         (((tensorLeft (Rep.of (Representation.ofLinearCharacter χ))).mapHomologicalComplex _).obj
@@ -90,8 +96,8 @@ def singularChainsRepTwistForget₂Iso :
       -- the two sides differ only in the module structure on the twisted carrier
       rfl
 
-/-- In each degree, `TauCeti.singularChainsRepTwistForget₂Iso` is the left unitor
-`k ⊗ C_q(Y) ≅ C_q(Y)`. -/
+/-- In each degree, {name}`TauCeti.singularChainsRepTwistForget₂Iso` is the left unitor
+$`k \otimes C_q(Y) \cong C_q(Y)`. -/
 @[simp]
 theorem singularChainsRepTwistForget₂Iso_hom_f (q : ℕ) :
     (singularChainsRepTwistForget₂Iso k Y χ).hom.f q =
@@ -100,9 +106,10 @@ theorem singularChainsRepTwistForget₂Iso_hom_f (q : ℕ) :
   (rfl)
 
 variable (k Y) in
-/-- **Forgetting the action, the twisted shifted chains are the shifted singular chains.**
-Forgetting the action of `G`, the singular chains of `Y` twisted by the character `χ` and placed
-`n` degrees higher are the singular chains of `Y` placed `n` degrees higher. -/
+/-- *Forgetting the action, the twisted shifted chains are the shifted singular chains.* Forgetting
+the action of {lean}`G`, the singular chains of {lean}`Y` twisted by the character {lean}`χ` and
+placed {lean}`n` degrees higher are the singular chains of {lean}`Y` placed {lean}`n` degrees
+higher. -/
 def singularChainsRepTwistExtendForget₂Iso (n : ℕ) :
     ((forget₂ (Rep.{u} k G) (ModuleCat.{u} k)).mapHomologicalComplex _).obj
         ((((tensorLeft (Rep.of (Representation.ofLinearCharacter χ))).mapHomologicalComplex _).obj
@@ -113,8 +120,9 @@ def singularChainsRepTwistExtendForget₂Iso (n : ℕ) :
     ((ComplexShape.embeddingDownNatAdd n).extendFunctor _).mapIso
       (singularChainsRepTwistForget₂Iso k Y χ)
 
-/-- `TauCeti.singularChainsRepTwistExtendForget₂Iso` is the commutation of the forgetful functor
-with the shift, followed by the shift of `TauCeti.singularChainsRepTwistForget₂Iso`. -/
+/-- {name}`TauCeti.singularChainsRepTwistExtendForget₂Iso` is the commutation of the forgetful
+functor with the shift, followed by the shift of {name}`TauCeti.singularChainsRepTwistForget₂Iso`.
+-/
 theorem singularChainsRepTwistExtendForget₂Iso_hom (n : ℕ) :
     (singularChainsRepTwistExtendForget₂Iso k Y χ n).hom =
       (HomologicalComplex.mapExtendIso (forget₂ (Rep.{u} k G) (ModuleCat.{u} k))
@@ -125,9 +133,9 @@ theorem singularChainsRepTwistExtendForget₂Iso_hom (n : ℕ) :
   rw [singularChainsRepTwistExtendForget₂Iso, Iso.trans_hom, Functor.mapIso_hom,
     ComplexShape.Embedding.extendFunctor_map]
 
-/-- In degree `q + n`, `TauCeti.singularChainsRepTwistExtendForget₂Iso` is
-`TauCeti.singularChainsRepTwistForget₂Iso` in degree `q`, up to the identifications of the
-terms of both shifted complexes. -/
+/-- In degree $`q + n`, {name}`TauCeti.singularChainsRepTwistExtendForget₂Iso` is
+{name}`TauCeti.singularChainsRepTwistForget₂Iso` in degree {lean}`q`, up to the identifications of
+the terms of both shifted complexes. -/
 @[simp]
 theorem singularChainsRepTwistExtendForget₂Iso_hom_f (n q : ℕ) :
     (singularChainsRepTwistExtendForget₂Iso k Y χ n).hom.f (q + n) =
@@ -144,9 +152,9 @@ theorem singularChainsRepTwistExtendForget₂Iso_hom_f (n q : ℕ) :
     Iso.inv_hom_id_assoc]
 
 variable (k Y) in
-/-- **Extensionality for the twisted singular chains.** Linear maps out of the singular chains of
-`Y` twisted by `χ`, with the action forgotten, agree when they agree on the tensors `a ⊗ σ` of
-scalars and simplices. -/
+/-- *Extensionality for the twisted singular chains.* Linear maps out of the singular chains of
+{lean}`Y` twisted by {lean}`χ`, with the action forgotten, agree when they agree on the tensors
+$`a \otimes \sigma` of scalars and simplices. -/
 theorem singularChainsRepTwist_hom_ext (q : ℕ) {T : ModuleCat.{u} k}
     {f g : (forget₂ (Rep.{u} k G) (ModuleCat.{u} k)).obj
       ((tensorLeft (Rep.of (Representation.ofLinearCharacter χ))).obj
@@ -165,9 +173,9 @@ variable (k) {G : Type u} [Monoid G] {E F : TopCat.{u}} [MulAction G E] [MulActi
   [ContinuousConstSMul G E] [ContinuousConstSMul G F] (f : E ⟶ F)
   (hf : ∀ (g : G) x, f (g • x) = g • f x) (χ : G →* kˣ)
 
-/-- Forgetting the action, the equivariant chain map of `f` twisted by a character `χ` is the
-singular chain map of `f`, through the identifications `k ⊗ C_q ≅ C_q` of
-`TauCeti.singularChainsRepTwistForget₂Iso`. -/
+/-- Forgetting the action, the equivariant chain map of {lean}`f` twisted by a character {lean}`χ`
+is the singular chain map of {lean}`f`, through the identifications $`k \otimes C_q \cong C_q` of
+{name}`TauCeti.singularChainsRepTwistForget₂Iso`. -/
 @[reassoc]
 theorem map_map_singularChainsRepMap_comp_singularChainsRepTwistForget₂Iso_hom :
     ((forget₂ (Rep.{u} k G) (ModuleCat.{u} k)).mapHomologicalComplex _).map
@@ -193,8 +201,9 @@ theorem map_map_singularChainsRepMap_comp_singularChainsRepTwistForget₂Iso_hom
 
 variable (n : ℕ)
 
-/-- Forgetting the action, the equivariant chain map of `f` twisted by a character `χ` and placed
-`n` degrees higher is the singular chain map of `f` placed `n` degrees higher. -/
+/-- Forgetting the action, the equivariant chain map of {lean}`f` twisted by a character {lean}`χ`
+and placed {lean}`n` degrees higher is the singular chain map of {lean}`f` placed {lean}`n` degrees
+higher. -/
 @[reassoc]
 theorem map_extendMap_map_singularChainsRepMap_comp_singularChainsRepTwistExtendForget₂Iso_hom :
     ((forget₂ (Rep.{u} k G) (ModuleCat.{u} k)).mapHomologicalComplex _).map
@@ -227,8 +236,8 @@ section Group
 
 variable {G : Type u} [Group G] [MulAction G Y] [ContinuousConstSMul G Y] (χ : G →* kˣ)
 
-/-- **The twisted singular chains of a free `G`-space are projective**: twisting by the
-one-dimensional representation of `χ` keeps the free representations of the singular chains
+/-- *The twisted singular chains of a free {lean}`G`-space are projective*: twisting by the
+one-dimensional representation of {lean}`χ` keeps the free representations of the singular chains
 projective. -/
 instance projective_tensorLeft_singularChainsRep_X [IsCancelSMul G Y] (q : ℕ) :
     Projective ((((tensorLeft (Rep.of (Representation.ofLinearCharacter χ))).mapHomologicalComplex

@@ -10,21 +10,26 @@ public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
 public import TauCeti.AlgebraicTopology.Singular.ModuleChains.Basic
 import TauCeti.Algebra.Homology.ModuleCat.Basic
 import TauCeti.AlgebraicTopology.SimplicialSet.Homology.Zero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The augmentation of zeroth singular homology on elements
 
-For a ring `k`, Mathlib's augmentation `TopCat.singularHomology₀ε : H₀(X; k) ⟶ k` is defined on
-homology through the components of the singular simplicial set. This file computes it on the class
-of an explicit `0`-chain: it is the sum of the coefficients of the chain, the augmentation
-`TauCeti.singularAugment` of the chain level (`TauCeti.singularHomology₀ε_homologyπ_cyclesMk`).
-This is the form in which a degree-zero class produced by a chain-level construction, such as the
-connecting morphism of a short exact sequence of singular chains, is evaluated.
+For a ring $`k`, Mathlib's augmentation {name}`TopCat.singularHomology₀ε`, a morphism
+$`H_0(X; k) \to k`, is defined on homology through the components of the singular simplicial
+set. This file computes it on the class of an explicit $`0`-chain: it is the sum of the
+coefficients of the chain, the augmentation
+{name}`TauCeti.singularAugment` of the chain level
+({forward}`TauCeti.singularHomology₀ε_homologyπ_cyclesMk`). This is the form in which a degree-zero
+class produced by a chain-level construction, such as the connecting morphism of a short exact
+sequence of singular chains, is evaluated.
 
 ## Main results
 
-* `TauCeti.singularHomology₀ε_homologyπ_cyclesMk`: the augmentation of the class of a `0`-chain is
-  the sum of its coefficients.
+* {forward}`TauCeti.singularHomology₀ε_homologyπ_cyclesMk`: the augmentation of the class of a
+  $`0`-chain is the sum of its coefficients.
 -/
 
 public section
@@ -39,9 +44,10 @@ namespace TauCeti
 
 variable {k : Type u} [Ring k]
 
-/-- **The augmentation of the class of a `0`-chain.** The class in zeroth singular homology of a
-`0`-chain `c` has augmentation the sum `singularAugment k X c` of the coefficients of `c`: on
-homology, `singularAugment` induces Mathlib's augmentation `TopCat.singularHomology₀ε`. -/
+/-- *The augmentation of the class of a $`0`-chain.* The class in zeroth singular homology of a
+$`0`-chain {lean}`c` has augmentation the sum {lean}`singularAugment k X c` of the coefficients of
+{lean}`c`: on homology, {name}`singularAugment` induces Mathlib's augmentation
+{name}`TopCat.singularHomology₀ε`. -/
 @[simp]
 theorem singularHomology₀ε_homologyπ_cyclesMk {X : TopCat.{u}}
     (c : ((singularChains k).obj X).X 0) (hc : ((singularChains k).obj X).d 0 0 c = 0) :

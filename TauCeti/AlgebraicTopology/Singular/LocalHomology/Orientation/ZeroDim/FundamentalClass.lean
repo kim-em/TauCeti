@@ -8,16 +8,19 @@ module
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.ZeroDim.Basic
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.FundamentalClass
 
+set_option doc.verso true
+
 /-!
 # The signed fundamental class of a zero-dimensional point manifold
 
-The homological orientation constructed from a smooth orientation of a point has fundamental
-class equal to its signed actual singular point class. The examples include both orientations of
-`Fin 0 → ℝ` and opposite local signs on the disjoint sum of two copies of that native manifold.
+The homological orientation constructed from a smooth orientation of a point has fundamental class
+equal to its signed actual singular point class. The examples include both orientations of
+{lean}`Fin 0 → ℝ` and opposite local signs on the disjoint sum of two copies of that native
+manifold.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.3.
+* A. Hatcher, _Algebraic Topology_, Section 3.3.
 -/
 
 public section

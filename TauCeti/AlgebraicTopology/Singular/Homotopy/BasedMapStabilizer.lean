@@ -9,20 +9,24 @@ public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
 public import TauCeti.Topology.MappingSpace.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The identity path component of a stabilizer acts trivially on the homology of based maps
 
-Let a group `G` act continuously on `X`, and let `x ∈ X`. The stabilizer of `x` acts on the based
-mapping space `Map_*(B, X)` by postcomposition (`TauCeti.BasedMap.instMulActionStabilizer`). A path
-from `1` to `h` in the stabilizer is a homotopy from the identity of `Map_*(B, X)` to the action of
-`h`, so such an `h` fixes every class of the singular homology of `Map_*(B, X)`, with any
-coefficients. When the stabilizer is path connected, this applies to all of its elements.
+Let a group $`G` act continuously on $`X`, and let $`x \in X`. The stabilizer of $`x` acts on the
+based mapping space $`\operatorname{Map}_*(B, X)` by postcomposition
+({name}`TauCeti.BasedMap.instMulActionStabilizer`). A path from $`1` to $`h` in the stabilizer is a
+homotopy from the identity of $`\operatorname{Map}_*(B, X)` to the action of $`h`, so such an $`h`
+fixes every class of the singular homology of $`\operatorname{Map}_*(B, X)`, with any coefficients.
+When the stabilizer is path connected, this applies to all of its elements.
 
 ## Main results
 
-* `JoinedIn.homologyMap_stabilizer_smul_apply`: an element of the stabilizer joined to `1` by a
-  path in the stabilizer fixes every class of the singular homology of the based mapping space.
+* {forward}`JoinedIn.homologyMap_stabilizer_smul_apply`: an element of the stabilizer joined to $`1`
+  by a path in the stabilizer fixes every class of the singular homology of the based mapping space.
 -/
 
 public section
@@ -31,13 +35,14 @@ open CategoryTheory
 
 universe u
 
-/-- **The identity path component of a stabilizer fixes the homology of based maps.** If `h` is
-joined to `1` by a path in the stabilizer of `x`, that path is a homotopy from the identity of the
-based mapping space `Map_*(B, X)` to the action of `h`, so `h` fixes every class of its singular
-homology. For a path-connected stabilizer `hstab`, apply it to
-`hstab.joinedIn 1 (one_mem _) h h.property`; this supplies the hypothesis of
-`TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_smul_ne_zero` for a group action with
-path-connected stabilizer. -/
+/-- *The identity path component of a stabilizer fixes the homology of based maps.* If {lean}`h` is
+joined to $`1` by a path in the stabilizer of {lean}`x`, that path is a homotopy from the identity
+of the based mapping space $`\operatorname{Map}_*(B, X)` to the action of {lean}`h`, so {lean}`h`
+fixes every class of its singular homology. For a path-connected stabilizer hstab, apply it to
+{lean}`fun (hstab : IsPathConnected (MulAction.stabilizer G x : Set G)) => hstab.joinedIn 1 (one_mem _) h h.property`;
+this supplies the hypothesis of
+{name (scope := "TauCeti.AlgebraicTopology.Sphere.Abundant.Action")}`TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_smul_ne_zero`
+for a group action with path-connected stabilizer. -/
 theorem JoinedIn.homologyMap_stabilizer_smul_apply {G : Type*} {X B : Type u} [Group G]
     [TopologicalSpace G] [TopologicalSpace X] [MulAction G X] [ContinuousSMul G X]
     [TopologicalSpace B] {b₀ : B} {x : X} {h : MulAction.stabilizer G x}

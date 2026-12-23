@@ -8,46 +8,51 @@ module
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.DirectionDegree
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.FixedPointIndex.Basic
 import TauCeti.Analysis.Normed.Module.Ball.Retraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fixed-point index as the degree of the direction of the displacement on a sphere
 
-Let `E` be a real inner product space of dimension `n + 1 ≥ 2`, `U ⊆ E` open and `f : U → E`
-continuous. If the closed ball of radius `r > 0` about `x` lies in `U` and every fixed point of
-`f` lies in its interior, then the fixed-point index of `f` (`ContinuousMap.fixedPointIndex`) is
-the degree of the direction of the displacement `z ↦ z - f z` on the boundary sphere,
+Let $`E` be a real inner product space of dimension $`n + 1 \ge 2`, $`U \subseteq E` open and
+$`f : U \to E` continuous. If the closed ball of radius $`r > 0` about $`x` lies in $`U` and every
+fixed point of $`f` lies in its interior, then the fixed-point index of $`f`
+({name}`ContinuousMap.fixedPointIndex`) is the degree of the direction of the displacement
+$`z \mapsto z - f z` on the boundary sphere,
 
-`u : Sⁿ → Sⁿ`,   `u v = (y - f y) / ‖y - f y‖`,   `y = x + r v`,
+$`u : S^n \to S^n`,   $`u v = (y - f y) / \|y - f y\|`,   $`y = x + r v`,
 
-for any orientation of the unit sphere `Sⁿ` used on source and target
-(`ContinuousMap.fixedPointIndex_eq_degree_of_forall_sphere_eq`). In particular the local
+for any orientation of the unit sphere $`S^n` used on source and target
+({forward}`ContinuousMap.fixedPointIndex_eq_degree_of_forall_sphere_eq`). In particular the local
 fixed-point index at an isolated fixed point is the degree of this direction map on every small
-enough sphere about it (`ContinuousMap.localFixedPointIndex_eq_degree_of_forall_sphere_eq`). This
-is the classical description of the index of an isolated fixed point through the degree of the
-map `x ↦ x - f x` on a small sphere, in every dimension at least two. In dimension one the
-index is instead read off from the two endpoints of an interval
-(`ContinuousMap.two_mul_fixedPointIndex_eq_sign_sub_sign`).
+enough sphere about it
+({forward}`ContinuousMap.localFixedPointIndex_eq_degree_of_forall_sphere_eq`). This is the classical
+description of the index of an isolated fixed point through the degree of the map
+$`x \mapsto x - f x` on a small sphere, in every dimension at least two. In dimension one the index
+is instead read off from the two endpoints of an interval
+({name}`ContinuousMap.two_mul_fixedPointIndex_eq_sign_sub_sign`).
 
-The fixed-point index is the local degree at `0` of the displacement, and the statement is the
+The fixed-point index is the local degree at $`0` of the displacement, and the statement is the
 corresponding one for local degrees
-(`TauCeti.HomologicalOrientation.localDegree_eq_degree_of_forall_sphere_eq`), applied to the
-displacement of `f` precomposed with the radial retraction onto the closed ball, a map defined on
-all of `E` with the same zeros near the ball.
+({name}`TauCeti.HomologicalOrientation.localDegree_eq_degree_of_forall_sphere_eq`), applied to the
+displacement of $`f` precomposed with the radial retraction onto the closed ball, a map defined on
+all of $`E` with the same zeros near the ball.
 
 ## Main results
 
-* `ContinuousMap.fixedPointIndex_eq_degree_of_forall_sphere_eq`: the fixed-point index of a map
-  whose fixed points lie in an open ball is the degree of the direction of its displacement on
+* {forward}`ContinuousMap.fixedPointIndex_eq_degree_of_forall_sphere_eq`: the fixed-point index of a
+  map whose fixed points lie in an open ball is the degree of the direction of its displacement on
   the boundary sphere.
-* `ContinuousMap.localFixedPointIndex_eq_degree_of_forall_sphere_eq`: the local fixed-point index
-  at a point is the degree of the direction of the displacement on every sphere about the point
-  inside a ball containing no other fixed point.
+* {forward}`ContinuousMap.localFixedPointIndex_eq_degree_of_forall_sphere_eq`: the local fixed-point
+  index at a point is the degree of the direction of the displacement on every sphere about the
+  point inside a ball containing no other fixed point.
 
 ## References
 
-* A. Dold, *Lectures on Algebraic Topology*, Springer, 1972, Chapter VII, §5 (the fixed-point
-  index of maps of open subsets of `ℝⁿ`).
-* R. F. Brown, *The Lefschetz Fixed Point Theorem*, Scott, Foresman and Co., 1971, Chapter IV.
+* A. Dold, _Lectures on Algebraic Topology_, Springer, 1972, Chapter VII, §5 (the fixed-point
+  index of maps of open subsets of $`\mathbb{R}^n`).
+* R. F. Brown, _The Lefschetz Fixed Point Theorem_, Scott, Foresman and Co., 1971, Chapter IV.
 -/
 
 public section
@@ -60,12 +65,13 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
   {n : ℕ} [Fact (finrank ℝ E = n + 1)] [NeZero n]
   (oS : HomologicalOrientation (sphere (0 : E) 1) (EuclideanSpace ℝ (Fin n)) n) {U : Opens E}
 
-/-- **The fixed-point index is the degree of the direction of the displacement on a sphere.** Let
-`E` be a real inner product space of dimension `n + 1 ≥ 2` and `f : U → E` continuous, agreeing
-on `U` with a map `φ`. If the closed ball of radius `r > 0` about `x` lies in `U` and every fixed
-point of `f` lies in the open ball, then the fixed-point index of `f` is the degree of the
-direction map `v ↦ (y - φ y) / ‖y - φ y‖`, `y = x + r v`, of the unit sphere, for any orientation
-of the sphere used on source and target. -/
+/-- *The fixed-point index is the degree of the direction of the displacement on a sphere.* Let
+{lean}`E` be a real inner product space of dimension $`n + 1 \ge 2` and $`f : U \to E` continuous,
+agreeing on {lean}`U` with a map {lean}`φ`. If the closed ball of radius $`r > 0` about {lean}`x`
+lies in {lean}`U` and every fixed point of {lean}`f` lies in the open ball, then the fixed-point
+index of {lean}`f` is the degree of the direction map
+$`v \mapsto (y - \varphi y) / \|y - \varphi y\|`, $`y = x + r v`, of the unit sphere, for any
+orientation of the sphere used on source and target. -/
 theorem fixedPointIndex_eq_degree_of_forall_sphere_eq (f : C(U, E)) {x : E} {r : ℝ} (hr : 0 < r)
     (hU : closedBall x r ⊆ U) (hfix : ∀ z : U, f z = z → dist (z : E) x < r) {φ : E → E}
     (hφ : ∀ z : U, f z = φ z) {u : C(sphere (0 : E) 1, sphere (0 : E) 1)}
@@ -109,13 +115,13 @@ theorem fixedPointIndex_eq_degree_of_forall_sphere_eq (f : C(U, E)) {x : E} {r :
     simp [g, π, centeredRadialRetraction_of_mem_closedBall hv, hφ]
   rw [hu v, hgv]
 
-/-- **The local fixed-point index is the degree of the direction of the displacement on a small
-sphere.** Let `E` be a real inner product space of dimension `n + 1 ≥ 2` and `f : U → E`
-continuous, agreeing on `U` with a map `φ`. If the open ball of radius `r` about `x ∈ U` lies in
-`U` and contains no fixed point of `f` other than `x`, then for every `0 < s < r` the local
-fixed-point index of `f` at `x` is the degree of the direction map
-`v ↦ (y - φ y) / ‖y - φ y‖`, `y = x + s v`, of the unit sphere, for any orientation of the
-sphere used on source and target. -/
+/-- *The local fixed-point index is the degree of the direction of the displacement on a small
+sphere.* Let {lean}`E` be a real inner product space of dimension $`n + 1 \ge 2` and $`f : U \to E`
+continuous, agreeing on {lean}`U` with a map {lean}`φ`. If the open ball of radius {lean}`r` about
+$`x \in U` lies in {lean}`U` and contains no fixed point of {lean}`f` other than {lean}`x`, then for
+every $`0 < s < r` the local fixed-point index of {lean}`f` at {lean}`x` is the degree of the
+direction map $`v \mapsto (y - \varphi y) / \|y - \varphi y\|`, $`y = x + s v`, of the unit sphere,
+for any orientation of the sphere used on source and target. -/
 theorem localFixedPointIndex_eq_degree_of_forall_sphere_eq (f : C(U, E)) {x : U} {r s : ℝ}
     (hs : 0 < s) (hsr : s < r) (hU : ball (x : E) r ⊆ U)
     (hfix : ∀ z : U, f z = z → dist (z : E) x < r → z = x) {φ : E → E}

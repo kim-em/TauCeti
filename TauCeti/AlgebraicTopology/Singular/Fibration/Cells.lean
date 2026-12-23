@@ -18,9 +18,10 @@ Let $`p : E \longrightarrow B` be a Serre fibration and $`C \subseteq B` a relat
 skeleta $`X^n = \operatorname{skeletonLT}(C, n + 1)`. The terms $`H_k(p^{-1}(X^n), p^{-1}(X^{n-1}))`
 of the first page of the spectral sequence of the filtration $`E_n = p^{-1}(X^n)` are computed over
 the $`n`-cells. Pull $`p` back along the characteristic maps of the $`n`-cells, assembled into one
-map $`\chi : \coprod_j D^n \longrightarrow B` ({name}`TauCeti.sigmaCellMap`), to get a Serre fibration $`P \longrightarrow \coprod_j D^n`; let
-$`\partial P` be its part over the boundary spheres. The projection of $`P` to $`E` is a map of
-pairs $`(P, \partial P) \longrightarrow (p^{-1}(X^n), p^{-1}(X^{n-1}))`
+map $`\chi : \coprod_j D^n \longrightarrow B` ({name}`TauCeti.sigmaCellMap`), to get a Serre
+fibration $`P \longrightarrow \coprod_j D^n`; let $`\partial P` be its part over the boundary
+spheres. The projection of $`P` to $`E` is a map of pairs
+$`(P, \partial P) \longrightarrow (p^{-1}(X^n), p^{-1}(X^{n-1}))`
 ({forward}`TauCeti.TopCat.cellPullbackPairMap`), and it induces isomorphisms on relative singular
 homology in every degree ({forward}`TauCeti.TopCat.isIso_singularHomologyMap_cellPullbackPairMap`).
 For the identity fibration this recovers the computation
@@ -28,10 +29,10 @@ For the identity fibration this recovers the computation
 the proof follows that one.
 
 Both pairs are first thickened. In the base, $`X^{n-1}` is replaced by its neighbourhood
-{name}`TauCeti.skeletonNeighborhood` of $`C` and $`n` in $`X^n`, and the boundary spheres by the shells
-$`2^{-1} \le \|y\| \le 1`. The deformations retracting the thickened subspaces back do not lift to
-$`E`, but they do not have to: a Serre fibration pulls back a pair which deforms into its subspace,
-relative to that subspace, to a pair with vanishing relative homology
+{name}`TauCeti.skeletonNeighborhood` of $`C` and $`n` in $`X^n`, and the boundary spheres by the
+shells $`2^{-1} \le \|y\| \le 1`. The deformations retracting the thickened subspaces back do not
+lift to $`E`, but they do not have to: a Serre fibration pulls back a pair which deforms into its
+subspace, relative to that subspace, to a pair with vanishing relative homology
 ({name}`TauCeti.TopCat.isZero_singularHomology_preimage_of_homotopyRel`), so by the long exact
 sequence of a triple the thickening does not change relative homology. After thickening, the part of
 $`P` over the boundary spheres and the part of $`E` over $`X^{n-1}` can be excised; what remains on

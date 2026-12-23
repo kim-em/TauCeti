@@ -9,13 +9,15 @@ public import Mathlib.Topology.Homotopy.TopCat.ToSSet
 public import TauCeti.AlgebraicTopology.SimplicialSet.Homotopy.Basic
 public import TauCeti.AlgebraicTopology.Singular.Relative
 
+set_option doc.verso true
+
 /-!
 # Homotopies of maps of topological pairs on singular simplicial sets
 
-A homotopy between maps of topological pairs induces a homotopy between the induced morphisms of
-the corresponding pairs of singular simplicial sets, that is, an `SSetPair.Homotopy`.  It is given
-on the subspace and on the ambient space by Mathlib's `TopCat.Homotopy.toSSet`, and the two agree
-on the subspace because the homotopy is one of maps of pairs.
+A homotopy between maps of topological pairs induces a homotopy between the induced morphisms of the
+corresponding pairs of singular simplicial sets, that is, an {name}`SSetPair.Homotopy`. It is given
+on the subspace and on the ambient space by Mathlib's {name}`TopCat.Homotopy.toSSet`, and the two
+agree on the subspace because the homotopy is one of maps of pairs.
 -/
 
 @[expose] public section

@@ -12,95 +12,109 @@ import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Complex.CauchyIntegral
 import TauCeti.Analysis.Calculus.FDeriv.Perturbation
 import TauCeti.Geometry.Symplectic.Complex.HolomorphicGraph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting a critical branch into an ordinary multiple point
 
 After a normal form, a critical branch of a pseudoholomorphic curve in a four-manifold is the map
-`z ↦ z ^ k • (1, p z)` of `ℂ` to `ℂ²`, for some `k ≥ 2` and some holomorphic `p`. Its derivative
-vanishes at the origin, so it is not an immersion there. Replacing the factor `z ^ k` near the
-origin by the polynomial `∏_{j < k} (z + j ε)`, whose roots `-j ε` are simple for `ε ≠ 0`, removes
-the critical point. To keep the branch unchanged away from the origin the two are joined by the
-cutoff of `TauCeti.tangencySplitting`: for a smooth bump function `β` on `ℂ`, equal to `1` on the
-closed ball of radius `β.rIn` and supported in the open ball of radius `β.rOut`, the perturbed
-branch is
+$`z \mapsto z^k \cdot (1, p z)` of $`\mathbb{C}` to $`\mathbb{C}^2`, for some $`k \ge 2` and some
+holomorphic $`p`. Its derivative vanishes at the origin, so it is not an immersion there. Replacing
+the factor $`z^k` near the origin by the polynomial $`\prod_{j < k} (z + j \varepsilon)`, whose
+roots $`-j \varepsilon` are simple for $`\varepsilon \ne 0`, removes the critical point. To keep the
+branch unchanged away from the origin the two are joined by the cutoff of
+{name}`TauCeti.tangencySplitting`: for a smooth bump function $`\beta` on $`\mathbb{C}`, equal to
+$`1` on the closed ball of radius {forward_lean}`(β : ContDiffBump (0 : ℂ)).rIn` and supported in
+the open ball of radius {forward_lean}`(β : ContDiffBump (0 : ℂ)).rOut`, the perturbed branch is
 
-`u_ε z = g z • (1, p z)`, with `g = TauCeti.tangencySplitting β k ε`
+$`u_{\varepsilon} z = g z \cdot (1, p z)`, with {forward_lean}`g = TauCeti.tangencySplitting β k ε`
 
-(`TauCeti.criticalBranchSplitting`). It is `z ^ k • (1, p z)` outside the ball of radius `β.rOut`
-and `∏_{j < k} (z + j ε) • (1, p z)` on the ball of radius `β.rIn`; for `ε = 0` it is the critical
-branch itself.
+({forward}`TauCeti.criticalBranchSplitting`). It is $`z^k \cdot (1, p z)` outside the ball of radius
+{forward_lean}`(β : ContDiffBump (0 : ℂ)).rOut` and
+$`\prod_{j < k} (z + j \varepsilon) \cdot (1, p z)` on the ball of radius
+{forward_lean}`(β : ContDiffBump (0 : ℂ)).rIn`; for $`\varepsilon = 0` it is the critical branch
+itself.
 
-Suppose that `p` is holomorphic on `ℂ`, injective with nonvanishing derivative on the ball of
-radius `β.rIn`. This holds, for a small enough bump function, as soon as `p' 0 ≠ 0`, as for the
-cusp `z ↦ (z ^ 2, z ^ 3)`, where `p z = z`. Then for every small enough `ε ≠ 0`:
+Suppose that $`p` is holomorphic on $`\mathbb{C}`, injective with nonvanishing derivative on the
+ball of radius {forward_lean}`(β : ContDiffBump (0 : ℂ)).rIn`. This holds, for a small enough bump
+function, as soon as $`p' 0 \ne 0`, as for the cusp $`z \mapsto (z^2, z^3)`, where $`p(z) = z`. Then
+for every small enough $`\varepsilon \ne 0`:
 
-* **The perturbed branch is a symplectic immersion.** The standard symplectic form `ω ⊕ ω` of
-  `ℂ²` is positive on the image of the oriented frame `(1, I)` under its derivative at every point
-  (`TauCeti.eventually_forall_prod_stdComplexSymplecticForm_fderiv_criticalBranchSplitting_pos`),
+* *The perturbed branch is a symplectic immersion.* The standard symplectic form
+  $`\omega \oplus \omega` of $`\mathbb{C}^2` is positive on the image of the oriented frame
+  $`(1, I)` under its derivative at every point
+  ({forward}`TauCeti.eventually_forall_prod_stdComplexSymplecticForm_fderiv_criticalBranchSplitting_pos`),
   so its derivative is injective everywhere
-  (`TauCeti.eventually_forall_injective_fderiv_criticalBranchSplitting`). On the ball of radius
-  `β.rIn` the branch is holomorphic, and its derivative `g' • (1, p) + g • (0, p')` does not vanish:
-  where `g' = 0`, the simple roots of `g` force `g ≠ 0`. Outside the ball of radius `β.rOut` the
-  branch is the holomorphic critical branch, whose derivative vanishes only at the origin. On the
-  compact annulus in between, positivity persists from `ε = 0` by continuity.
-* **Off its roots, the branch is injective wherever `p` is.** The perturbed branch vanishes
-  exactly at the `k`
-  roots `-j ε` (`TauCeti.criticalBranchSplitting_eq_zero_iff`), and two distinct points of a set on
-  which `p` is injective have the same image exactly when both are roots
-  (`TauCeti.criticalBranchSplitting_eq_criticalBranchSplitting_iff_of_ne`): where `g ≠ 0`, the
-  point `z` is recovered from `p z`.
-* **The `k` sheets through the origin meet transversally and positively.** At the root `-j ε` the
-  branch has derivative `g'(-j ε) • (1, p (-j ε))`, and the complex lines `(1, p (-j ε))` are
-  pairwise distinct, so two sheets meet with local intersection number `1`
-  (`TauCeti.HomologicalOrientation.localIndex_eq_one_of_apply_eq_sub_criticalBranchSplitting`).
+  ({forward}`TauCeti.eventually_forall_injective_fderiv_criticalBranchSplitting`). On the ball of
+  radius {forward_lean}`(β : ContDiffBump (0 : ℂ)).rIn` the branch is holomorphic, and its
+  derivative $`g' \cdot (1, p) + g \cdot (0, p')` does not vanish: where $`g' = 0`, the simple roots
+  of $`g` force $`g \ne 0`. Outside the ball of radius
+  {forward_lean}`(β : ContDiffBump (0 : ℂ)).rOut` the branch is the holomorphic critical branch,
+  whose derivative vanishes only at the origin. On the compact annulus in between, positivity
+  persists from $`\varepsilon = 0` by continuity.
+* *Off its roots, the branch is injective wherever $`p` is.* The perturbed branch vanishes exactly
+  at the $`k` roots $`-j \varepsilon` ({forward}`TauCeti.criticalBranchSplitting_eq_zero_iff`), and
+  two distinct points of a set on which $`p` is injective have the same image exactly when both are
+  roots ({forward}`TauCeti.criticalBranchSplitting_eq_criticalBranchSplitting_iff_of_ne`): where
+  $`g \ne 0`, the point $`z` is recovered from $`p(z)`.
+* *The $`k` sheets through the origin meet transversally and positively.* At the root
+  $`-j \varepsilon` the branch has derivative $`g'(-j \varepsilon) \cdot (1, p(-j \varepsilon))`,
+  and the complex lines $`(1, p(-j \varepsilon))` are pairwise distinct, so two sheets meet with
+  local intersection number $`1`
+  ({forward}`TauCeti.HomologicalOrientation.localIndex_eq_one_of_apply_eq_sub_criticalBranchSplitting`).
   Summed over the unordered pairs of sheets, that is over the pairs of roots, these local
-  intersection numbers add up to `k.choose 2 = k (k - 1) / 2`
-  (`TauCeti.HomologicalOrientation.sum_sum_localIndex_criticalBranchSplitting`), which is positive
-  for a critical branch, `k ≥ 2`
-  (`TauCeti.HomologicalOrientation.sum_sum_localIndex_criticalBranchSplitting_pos`).
+  intersection numbers add up to {forward_lean (ns := TauCeti)}`(k : ℕ).choose 2 = k * (k - 1) / 2`
+  ({forward}`TauCeti.HomologicalOrientation.sum_sum_localIndex_criticalBranchSplitting`), which is
+  positive for a critical branch, $`k \ge 2`
+  ({forward}`TauCeti.HomologicalOrientation.sum_sum_localIndex_criticalBranchSplitting_pos`).
 
-So the perturbation trades the critical point for an ordinary `k`-fold point at the origin: its
-`k` sheets meet pairwise transversally, and each of the `k (k - 1) / 2` pairs of sheets contributes
-`1`. For `k = 2` it is the single double point of a perturbed cusp. This computes the contribution
-of the model branch `z ^ k • (1, p z)` with `p' 0 ≠ 0`, the local input for the algebraic count `δ`
-of double points in the adjunction inequality for pseudoholomorphic curves in a four-manifold.
-The local intersection numbers are computed as in
-`TauCeti.AlgebraicTopology.Singular.LocalHomology.Holomorphic`, as the local index of
-`(z, w) ↦ u_ε z - u_ε w` for a homological orientation of `ℂ²`.
+So the perturbation trades the critical point for an ordinary $`k`-fold point at the origin: its
+$`k` sheets meet pairwise transversally, and each of the $`k(k - 1) / 2` pairs of sheets contributes
+$`1`. For $`k = 2` it is the single double point of a perturbed cusp. This computes the contribution
+of the model branch $`z^k \cdot (1, p z)` with $`p' 0 \ne 0`, the local input for the algebraic
+count $`\delta` of double points in the adjunction inequality for pseudoholomorphic curves in a
+four-manifold. The local intersection numbers are computed as in
+{module}`TauCeti.AlgebraicTopology.Singular.LocalHomology.Holomorphic`, as the local index of
+$`(z, w) \mapsto u_{\varepsilon} z - u_{\varepsilon} w` for a homological orientation of
+$`\mathbb{C}^2`.
 
 ## Main declarations
 
-* `TauCeti.criticalBranchSplitting`: the perturbed branch `z ↦ g z • (1, p z)`.
-* `TauCeti.criticalBranchSplitting_zero_right`, `TauCeti.criticalBranchSplitting_eq_of_rOut_le`,
-  `TauCeti.criticalBranchSplitting_eq_prod_of_norm_le`: it is the critical branch for `ε = 0` and
-  outside the ball of radius `β.rOut`, and `∏_{j < k} (z + j ε) • (1, p z)` on the closed ball of
-  radius `β.rIn`.
-* `TauCeti.contDiff_criticalBranchSplitting`: it is smooth when `p` is.
-* `TauCeti.criticalBranchSplitting_eq_zero_iff_tangencySplitting_eq_zero`,
-  `TauCeti.criticalBranchSplitting_eq_zero_iff`,
-  `TauCeti.criticalBranchSplitting_eq_criticalBranchSplitting_iff_of_ne`: its zeros and its double
-  points on a set where `p` is injective.
-* `TauCeti.hasDerivAt_criticalBranchSplitting_of_norm_lt`,
-  `TauCeti.hasDerivAt_criticalBranchSplitting_of_rOut_lt`,
-  `TauCeti.hasDerivAt_criticalBranchSplitting_of_tangencySplitting_eq_zero`: its complex
-  derivative inside the ball of radius `β.rIn`, outside the ball of radius `β.rOut`, and at the
-  roots.
-* `TauCeti.eventually_forall_prod_stdComplexSymplecticForm_fderiv_criticalBranchSplitting_pos`,
-  `TauCeti.eventually_forall_injective_fderiv_criticalBranchSplitting`: for small `ε ≠ 0` it is a
-  symplectic immersion.
+* {forward}`TauCeti.criticalBranchSplitting`: the perturbed branch $`z \mapsto g z \cdot (1, p z)`.
+* {forward}`TauCeti.criticalBranchSplitting_zero_right`,
+  {forward}`TauCeti.criticalBranchSplitting_eq_of_rOut_le`,
+  {forward}`TauCeti.criticalBranchSplitting_eq_prod_of_norm_le`: it is the critical branch for
+  $`\varepsilon = 0` and outside the ball of radius {forward_lean}`(β : ContDiffBump (0 : ℂ)).rOut`,
+  and $`\prod_{j < k} (z + j \varepsilon) \cdot (1, p z)` on the closed ball of radius
+  {forward_lean}`(β : ContDiffBump (0 : ℂ)).rIn`.
+* {forward}`TauCeti.contDiff_criticalBranchSplitting`: it is smooth when $`p` is.
+* {forward}`TauCeti.criticalBranchSplitting_eq_zero_iff_tangencySplitting_eq_zero`,
+  {forward}`TauCeti.criticalBranchSplitting_eq_zero_iff`,
+  {forward}`TauCeti.criticalBranchSplitting_eq_criticalBranchSplitting_iff_of_ne`: its zeros and its
+  double points on a set where $`p` is injective.
+* {forward}`TauCeti.hasDerivAt_criticalBranchSplitting_of_norm_lt`,
+  {forward}`TauCeti.hasDerivAt_criticalBranchSplitting_of_rOut_lt`,
+  {forward}`TauCeti.hasDerivAt_criticalBranchSplitting_of_tangencySplitting_eq_zero`: its complex
+  derivative inside the ball of radius {forward_lean}`(β : ContDiffBump (0 : ℂ)).rIn`, outside the
+  ball of radius {forward_lean}`(β : ContDiffBump (0 : ℂ)).rOut`, and at the roots.
+* {forward}`TauCeti.eventually_forall_prod_stdComplexSymplecticForm_fderiv_criticalBranchSplitting_pos`,
+  {forward}`TauCeti.eventually_forall_injective_fderiv_criticalBranchSplitting`: for small
+  $`\varepsilon \ne 0` it is a symplectic immersion.
 
-In the namespace `TauCeti.HomologicalOrientation`:
+In the namespace {name}`TauCeti.HomologicalOrientation`:
 
-* `localIndex_eq_one_of_apply_eq_sub_criticalBranchSplitting`: two sheets through the origin meet
-  with local intersection number `1`.
-* `sum_sum_localIndex_criticalBranchSplitting`,
-  `sum_sum_localIndex_criticalBranchSplitting_pos`: summed over the pairs of sheets through the
-  origin, the local intersection numbers add up to `k.choose 2`, which is positive for `k ≥ 2`.
+* {forward (full := TauCeti.HomologicalOrientation.localIndex_eq_one_of_apply_eq_sub_criticalBranchSplitting)}`localIndex_eq_one_of_apply_eq_sub_criticalBranchSplitting`:
+  two sheets through the origin meet with local intersection number $`1`.
+* {forward (full := TauCeti.HomologicalOrientation.sum_sum_localIndex_criticalBranchSplitting)}`sum_sum_localIndex_criticalBranchSplitting`,
+  {forward (full := TauCeti.HomologicalOrientation.sum_sum_localIndex_criticalBranchSplitting_pos)}`sum_sum_localIndex_criticalBranchSplitting_pos`:
+  summed over the pairs of sheets through the origin, the local intersection numbers add up to
+  {forward_lean (ns := TauCeti)}`(k : ℕ).choose 2`, which is positive for $`k \ge 2`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS Colloquium
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS Colloquium
   Publications 52, 2012, Appendix E.2 (the perturbation of critical branches into immersed ones
   with transverse positive self-intersections, and the adjunction inequality).
 * M. J. Micallef and B. White, *The structure of branch points in minimal surfaces and in
@@ -117,10 +131,11 @@ namespace TauCeti
 
 variable (β : ContDiffBump (0 : ℂ)) (k : ℕ) (ε : ℂ) (p : ℂ → ℂ)
 
-/-- **The cutoff perturbation of the critical branch `z ↦ z ^ k • (1, p z)`.** For a smooth bump
-function `β` centred at `0`, the map `z ↦ g z • (1, p z)` with `g = tangencySplitting β k ε`: the
-factor `z ^ k` of the branch is replaced by the polynomial `∏_{j < k} (z + j ε)` on the closed ball
-of radius `β.rIn`, and kept outside the ball of radius `β.rOut`. -/
+/-- *The cutoff perturbation of the critical branch $`z \mapsto z^k \cdot (1, p z)`.* For a smooth
+bump function {lean}`β` centred at $`0`, the map $`z \mapsto g z \cdot (1, p z)` with
+{forward_lean}`g = tangencySplitting β k ε`: the factor $`z^k` of the branch is replaced by the
+polynomial $`\prod_{j < k} (z + j \varepsilon)` on the closed ball of radius {lean}`β.rIn`, and kept
+outside the ball of radius {lean}`β.rOut`. -/
 def criticalBranchSplitting (z : ℂ) : ℂ × ℂ :=
   tangencySplitting β k ε z • ((1 : ℂ), p z)
 
@@ -132,33 +147,34 @@ theorem criticalBranchSplitting_apply (z : ℂ) :
   (rfl)
 
 variable (β k p) in
-/-- For `ε = 0` the perturbed branch is the critical branch `z ↦ z ^ k • (1, p z)`. -/
+/-- For $`\varepsilon = 0` the perturbed branch is the critical branch
+$`z \mapsto z^k \cdot (1, p z)`. -/
 @[simp]
 theorem criticalBranchSplitting_zero_right :
     criticalBranchSplitting β k 0 p = fun z ↦ z ^ k • ((1 : ℂ), p z) := by
   ext1 z
   rw [criticalBranchSplitting_apply, tangencySplitting_zero_right]
 
-/-- Outside the ball of radius `β.rOut` the perturbed branch is the critical branch. -/
+/-- Outside the ball of radius {lean}`β.rOut` the perturbed branch is the critical branch. -/
 theorem criticalBranchSplitting_eq_of_rOut_le {z : ℂ} (hz : β.rOut ≤ ‖z‖) :
     criticalBranchSplitting β k ε p z = z ^ k • ((1 : ℂ), p z) := by
   rw [criticalBranchSplitting_apply, tangencySplitting_eq_pow_of_rOut_le hz]
 
-/-- On the closed ball of radius `β.rIn` the perturbed branch is
-`z ↦ ∏_{j < k} (z + j ε) • (1, p z)`. -/
+/-- On the closed ball of radius {lean}`β.rIn` the perturbed branch is
+$`z \mapsto \prod_{j < k} (z + j \varepsilon) \cdot (1, p z)`. -/
 theorem criticalBranchSplitting_eq_prod_of_norm_le {z : ℂ} (hz : ‖z‖ ≤ β.rIn) :
     criticalBranchSplitting β k ε p z = (∏ j ∈ range k, (z + j * ε)) • ((1 : ℂ), p z) := by
   rw [criticalBranchSplitting_apply, tangencySplitting_eq_prod_of_norm_le hz]
 
-/-- Near a point outside the closed ball of radius `β.rOut` the perturbed branch is the critical
-branch. -/
+/-- Near a point outside the closed ball of radius {lean}`β.rOut` the perturbed branch is the
+critical branch. -/
 theorem criticalBranchSplitting_eventuallyEq_pow {z : ℂ} (hz : β.rOut < ‖z‖) :
     criticalBranchSplitting β k ε p =ᶠ[𝓝 z] fun z ↦ z ^ k • ((1 : ℂ), p z) := by
   filter_upwards [tangencySplitting_eventuallyEq_pow (k := k) (ε := ε) hz] with w hw
   rw [criticalBranchSplitting_apply, hw]
 
-/-- Near a point of the open ball of radius `β.rIn` the perturbed branch is
-`z ↦ ∏_{j < k} (z + j ε) • (1, p z)`. -/
+/-- Near a point of the open ball of radius {lean}`β.rIn` the perturbed branch is
+$`z \mapsto \prod_{j < k} (z + j \varepsilon) \cdot (1, p z)`. -/
 theorem criticalBranchSplitting_eventuallyEq_prod {z : ℂ} (hz : ‖z‖ < β.rIn) :
     criticalBranchSplitting β k ε p =ᶠ[𝓝 z]
       fun z ↦ (∏ j ∈ range k, (z + j * ε)) • ((1 : ℂ), p z) := by
@@ -166,30 +182,31 @@ theorem criticalBranchSplitting_eventuallyEq_prod {z : ℂ} (hz : ‖z‖ < β.r
   rw [criticalBranchSplitting_apply, hw]
 
 variable (β k ε) in
-/-- The perturbed branch is smooth, as a function of a real variable, when `p` is. -/
+/-- The perturbed branch is smooth, as a function of a real variable, when {lean}`p` is. -/
 theorem contDiff_criticalBranchSplitting {n : ℕ∞} (hp : ContDiff ℝ n p) :
     ContDiff ℝ n (criticalBranchSplitting β k ε p) :=
   (contDiff_tangencySplitting β k ε).smul (contDiff_const.prodMk hp)
 
 /-! ### Zeros and double points -/
 
-/-- The perturbed branch vanishes exactly where the perturbation `tangencySplitting β k ε` does. -/
+/-- The perturbed branch vanishes exactly where the perturbation {lean}`tangencySplitting β k ε`
+does. -/
 @[simp]
 theorem criticalBranchSplitting_eq_zero_iff_tangencySplitting_eq_zero {z : ℂ} :
     criticalBranchSplitting β k ε p z = 0 ↔ tangencySplitting β k ε z = 0 := by
   simp only [criticalBranchSplitting_apply, smul_eq_zero, Prod.mk_eq_zero, one_ne_zero, false_and,
     or_false]
 
-/-- **The zeros of the perturbed branch.** When `(β.rIn + k ‖ε‖) ^ k < 2 β.rIn ^ k`, the perturbed
-branch vanishes exactly at the `k` points `-j ε` for `j < k`. -/
+/-- *The zeros of the perturbed branch.* When {lean}`(β.rIn + k * ‖ε‖) ^ k < 2 * β.rIn ^ k`, the
+perturbed branch vanishes exactly at the {lean}`k` points $`-j \varepsilon` for $`j < k`. -/
 theorem criticalBranchSplitting_eq_zero_iff (hε : (β.rIn + k * ‖ε‖) ^ k < 2 * β.rIn ^ k)
     {z : ℂ} : criticalBranchSplitting β k ε p z = 0 ↔ ∃ j < k, z = -(j * ε) := by
   rw [criticalBranchSplitting_eq_zero_iff_tangencySplitting_eq_zero,
     tangencySplitting_eq_zero_iff hε]
 
-/-- **The perturbed branch is injective away from its zeros.** On a set where `p` is injective,
+/-- *The perturbed branch is injective away from its zeros.* On a set where {lean}`p` is injective,
 two points have the same image exactly when they are equal or both zeros of the branch: where the
-perturbation `g` does not vanish, `g z • (1, p z)` determines `p z`. -/
+perturbation $`g` does not vanish, $`g z \cdot (1, p z)` determines {lean}`p z`. -/
 theorem criticalBranchSplitting_eq_criticalBranchSplitting_iff {S : Set ℂ} (hp : S.InjOn p)
     {z w : ℂ} (hz : z ∈ S) (hw : w ∈ S) :
     criticalBranchSplitting β k ε p z = criticalBranchSplitting β k ε p w ↔
@@ -207,9 +224,9 @@ theorem criticalBranchSplitting_eq_criticalBranchSplitting_iff {S : Set ℂ} (hp
     · exact ⟨rfl, rfl⟩
     · simp [h₁, h₂]
 
-/-- **The double points of the perturbed branch.** When `(β.rIn + k ‖ε‖) ^ k < 2 β.rIn ^ k`, two
-distinct points of a set on which `p` is injective have the same image exactly when both are among
-the roots `-j ε`, `j < k`: these all map to the origin. -/
+/-- *The double points of the perturbed branch.* When {lean}`(β.rIn + k * ‖ε‖) ^ k < 2 * β.rIn ^ k`,
+two distinct points of a set on which {lean}`p` is injective have the same image exactly when both
+are among the roots $`-j \varepsilon`, $`j < k`: these all map to the origin. -/
 theorem criticalBranchSplitting_eq_criticalBranchSplitting_iff_of_ne
     (hε : (β.rIn + k * ‖ε‖) ^ k < 2 * β.rIn ^ k) {S : Set ℂ} (hp : S.InjOn p) {z w : ℂ}
     (hz : z ∈ S) (hw : w ∈ S) (hzw : z ≠ w) :
@@ -220,9 +237,10 @@ theorem criticalBranchSplitting_eq_criticalBranchSplitting_iff_of_ne
 
 /-! ### Derivatives -/
 
-/-- **The derivative of the perturbed branch inside the cutoff.** At a point of the open ball of
-radius `β.rIn`, where the perturbation `g = tangencySplitting β k ε` is a polynomial, the perturbed
-branch has complex derivative `g z • (0, p' z) + g' z • (1, p z)`. -/
+/-- *The derivative of the perturbed branch inside the cutoff.* At a point of the open ball of
+radius {lean}`β.rIn`, where the perturbation {forward_lean}`g = tangencySplitting β k ε` is a
+polynomial, the perturbed branch has complex derivative
+$`g z \cdot (0, p' z) + g' z \cdot (1, p z)`. -/
 theorem hasDerivAt_criticalBranchSplitting_of_norm_lt {z : ℂ} (hz : ‖z‖ < β.rIn)
     (hp : DifferentiableAt ℂ p z) :
     HasDerivAt (criticalBranchSplitting β k ε p)
@@ -233,16 +251,16 @@ theorem hasDerivAt_criticalBranchSplitting_of_norm_lt {z : ℂ} (hz : ‖z‖ < 
     hP.congr_of_eventuallyEq (tangencySplitting_eventuallyEq_prod hz)
   exact hg.hasDerivAt.fun_smul ((hasDerivAt_const z (1 : ℂ)).prodMk hp.hasDerivAt)
 
-/-- The critical branch `z ↦ z ^ k • (1, p z)` has complex derivative
-`z ^ k • (0, p' z) + k z ^ (k - 1) • (1, p z)`. -/
+/-- The critical branch $`z \mapsto z^k \cdot (1, p z)` has complex derivative
+$`z^k \cdot (0, p' z) + k z^{k - 1} \cdot (1, p z)`. -/
 private theorem hasDerivAt_pow_smul_prodMk {z : ℂ} (hp : DifferentiableAt ℂ p z) :
     HasDerivAt (fun z ↦ z ^ k • ((1 : ℂ), p z))
       (z ^ k • ((0 : ℂ), deriv p z) + (k * z ^ (k - 1)) • ((1 : ℂ), p z)) z :=
   (hasDerivAt_pow k z).fun_smul ((hasDerivAt_const z (1 : ℂ)).prodMk hp.hasDerivAt)
 
-/-- Away from the origin, `ω ⊕ ω` is positive on the images of the frame `(1, I)` under the
-derivative of the critical branch `z ↦ z ^ k • (1, p z)`, whose first component `z ^ k` has nonzero
-derivative there. -/
+/-- Away from the origin, $`\omega \oplus \omega` is positive on the images of the frame $`(1, I)`
+under the derivative of the critical branch $`z \mapsto z^k \cdot (1, p z)`, whose first component
+$`z^k` has nonzero derivative there. -/
 private theorem prod_stdComplexSymplecticForm_fderiv_pow_smul_prodMk_pos (hk : k ≠ 0) {z : ℂ}
     (hz : z ≠ 0) (hp : DifferentiableAt ℂ p z) :
     0 < stdComplexSymplecticForm.prod stdComplexSymplecticForm
@@ -253,9 +271,9 @@ private theorem prod_stdComplexSymplecticForm_fderiv_pow_smul_prodMk_pos (hk : k
   have h₁ := congrArg Prod.fst h
   simp [hk, hz] at h₁
 
-/-- **The derivative of the perturbed branch outside the cutoff.** At a point outside the closed
-ball of radius `β.rOut`, the perturbed branch is the critical branch, with complex derivative
-`z ^ k • (0, p' z) + k z ^ (k - 1) • (1, p z)`. -/
+/-- *The derivative of the perturbed branch outside the cutoff.* At a point outside the closed
+ball of radius {lean}`β.rOut`, the perturbed branch is the critical branch, with complex derivative
+$`z^k \cdot (0, p' z) + k z^{k - 1} \cdot (1, p z)`. -/
 theorem hasDerivAt_criticalBranchSplitting_of_rOut_lt {z : ℂ} (hz : β.rOut < ‖z‖)
     (hp : DifferentiableAt ℂ p z) :
     HasDerivAt (criticalBranchSplitting β k ε p)
@@ -263,10 +281,11 @@ theorem hasDerivAt_criticalBranchSplitting_of_rOut_lt {z : ℂ} (hz : β.rOut < 
   (hasDerivAt_pow_smul_prodMk hp).congr_of_eventuallyEq
     (criticalBranchSplitting_eventuallyEq_pow hz)
 
-/-- **The derivative of the perturbed branch at a root.** When
-`(β.rIn + k ‖ε‖) ^ k < 2 β.rIn ^ k`, at a zero `z` of the perturbation
-`g = tangencySplitting β k ε` the perturbed branch has complex derivative `g' z • (1, p z)`: the
-sheet through the origin at `z` is tangent to the complex line spanned by `(1, p z)`. -/
+/-- *The derivative of the perturbed branch at a root.* When
+{lean}`(β.rIn + k * ‖ε‖) ^ k < 2 * β.rIn ^ k`, at a zero {lean}`z` of the perturbation
+{forward_lean}`g = tangencySplitting β k ε` the perturbed branch has complex derivative
+$`g' z \cdot (1, p z)`: the sheet through the origin at {lean}`z` is tangent to the complex line
+spanned by {lean}`(1, p z)`. -/
 theorem hasDerivAt_criticalBranchSplitting_of_tangencySplitting_eq_zero
     (hε : (β.rIn + k * ‖ε‖) ^ k < 2 * β.rIn ^ k) {z : ℂ} (hz : tangencySplitting β k ε z = 0)
     (hp : DifferentiableAt ℂ p z) :
@@ -278,9 +297,9 @@ theorem hasDerivAt_criticalBranchSplitting_of_tangencySplitting_eq_zero
 
 /-! ### The perturbed branch is a symplectic immersion -/
 
-/-- Inside the ball of radius `β.rIn` the perturbed branch is holomorphic, and for `ε ≠ 0` its
-derivative `g' • (1, p) + g • (0, p')` does not vanish where `p' ≠ 0`: where `g' = 0`, `g ≠ 0`
-since the roots of `g` are simple. -/
+/-- Inside the ball of radius {lean}`β.rIn` the perturbed branch is holomorphic, and for
+$`\varepsilon \ne 0` its derivative $`g' \cdot (1, p) + g \cdot (0, p')` does not vanish where
+$`p' \ne 0`: where $`g' = 0`, $`g \ne 0` since the roots of $`g` are simple. -/
 private theorem prod_stdComplexSymplecticForm_fderiv_criticalBranchSplitting_pos_of_norm_lt
     (hε₀ : ε ≠ 0) (hε : (β.rIn + k * ‖ε‖) ^ k < 2 * β.rIn ^ k) {z : ℂ} (hz : ‖z‖ < β.rIn)
     (hp : DifferentiableAt ℂ p z) (hp' : deriv p z ≠ 0) :
@@ -300,9 +319,9 @@ private theorem prod_stdComplexSymplecticForm_fderiv_criticalBranchSplitting_pos
   · exact hp' hp0
 
 variable (β k) in
-/-- On the closed annulus `β.rIn ≤ ‖z‖ ≤ β.rOut`, where the cutoff varies, positivity persists for
-small `ε` from `ε = 0`, where the branch is holomorphic with nonzero derivative, by continuity in
-`(ε, z)` and compactness. -/
+/-- On the closed annulus {lean}`β.rIn` $`\le \|z\| \le` {lean}`β.rOut`, where the cutoff varies,
+positivity persists for small $`\varepsilon` from $`\varepsilon = 0`, where the branch is
+holomorphic with nonzero derivative, by continuity in $`(\varepsilon, z)` and compactness. -/
 private theorem eventually_forall_annulus_prod_stdComplexSymplecticForm_fderiv_pos (hk : k ≠ 0)
     (hp : Differentiable ℂ p) :
     ∀ᶠ ε in 𝓝 (0 : ℂ), ∀ z ∈ closedBall (0 : ℂ) β.rOut ∩ {z | β.rIn ≤ ‖z‖},
@@ -326,10 +345,11 @@ private theorem eventually_forall_annulus_prod_stdComplexSymplecticForm_fderiv_p
     (ne_zero_of_norm_ne_zero (β.rIn_pos.trans_le hz.2).ne') (hp z)
 
 variable (β k) in
-/-- **The perturbed branch is a symplectic curve.** Let `k ≠ 0`, and let `p` be holomorphic with
-nonvanishing derivative on the open ball of radius `β.rIn`. For every small enough `ε ≠ 0`, the
-standard symplectic form `ω ⊕ ω` of `ℂ²` is positive on the images of the oriented frame `(1, I)`
-under the derivative of the perturbed branch, at every point. -/
+/-- *The perturbed branch is a symplectic curve.* Let $`k \ne 0`, and let {lean}`p` be holomorphic
+with nonvanishing derivative on the open ball of radius {lean}`β.rIn`. For every small enough
+$`\varepsilon \ne 0`, the standard symplectic form $`\omega \oplus \omega` of $`\mathbb{C}^2` is
+positive on the images of the oriented frame $`(1, I)` under the derivative of the perturbed branch,
+at every point. -/
 theorem eventually_forall_prod_stdComplexSymplecticForm_fderiv_criticalBranchSplitting_pos
     (hk : k ≠ 0) (hp : Differentiable ℂ p) (hp' : ∀ z ∈ ball (0 : ℂ) β.rIn, deriv p z ≠ 0) :
     ∀ᶠ ε in 𝓝[≠] (0 : ℂ), ∀ z : ℂ, 0 < stdComplexSymplecticForm.prod stdComplexSymplecticForm
@@ -348,9 +368,9 @@ theorem eventually_forall_prod_stdComplexSymplecticForm_fderiv_criticalBranchSpl
       (ne_zero_of_norm_ne_zero (β.rOut_pos.trans hz').ne') (hp z)
 
 variable (β k) in
-/-- **The perturbed branch is an immersion.** Let `k ≠ 0`, and let `p` be holomorphic with
-nonvanishing derivative on the open ball of radius `β.rIn`. For every small enough `ε ≠ 0`, the
-real derivative of the perturbed branch is injective at every point. -/
+/-- *The perturbed branch is an immersion.* Let $`k \ne 0`, and let {lean}`p` be holomorphic with
+nonvanishing derivative on the open ball of radius {lean}`β.rIn`. For every small enough
+$`\varepsilon \ne 0`, the real derivative of the perturbed branch is injective at every point. -/
 theorem eventually_forall_injective_fderiv_criticalBranchSplitting
     (hk : k ≠ 0) (hp : Differentiable ℂ p) (hp' : ∀ z ∈ ball (0 : ℂ) β.rIn, deriv p z ≠ 0) :
     ∀ᶠ ε in 𝓝[≠] (0 : ℂ), ∀ z : ℂ,
@@ -369,10 +389,11 @@ variable {n : ℕ} (o : HomologicalOrientation (ℂ × ℂ) (ℂ × ℂ) n) (hn 
 
 include hn
 
-/-- **Two sheets through the origin meet transversally.** When `ε ≠ 0` and
-`(β.rIn + k ‖ε‖) ^ k < 2 β.rIn ^ k`, the sheets of the perturbed branch at the roots `-i ε` and
-`-j ε`, with `p (-i ε) ≠ p (-j ε)`, meet at the origin with local intersection number `1`: the
-local index at `(-i ε, -j ε)` of `F (z, w) = u_ε z - u_ε w` is `1`. -/
+/-- *Two sheets through the origin meet transversally.* When $`\varepsilon \ne 0` and
+{lean}`(β.rIn + k * ‖ε‖) ^ k < 2 * β.rIn ^ k`, the sheets of the perturbed branch at the roots
+$`-i \varepsilon` and $`-j \varepsilon`, with {lean}`p (-(i * ε)) ≠ p (-(j * ε))`, meet at the
+origin with local intersection number $`1`: the local index at $`(-i \varepsilon, -j \varepsilon)`
+of $`F (z, w) = u_{\varepsilon} z - u_{\varepsilon} w` is $`1`. -/
 theorem localIndex_eq_one_of_apply_eq_sub_criticalBranchSplitting {F : C(ℂ × ℂ, ℂ × ℂ)}
     (hF : ∀ q, F q = criticalBranchSplitting β k ε p q.1 - criticalBranchSplitting β k ε p q.2)
     (hε₀ : ε ≠ 0) (hε : (β.rIn + k * ‖ε‖) ^ k < 2 * β.rIn ^ k) {i j : ℕ} (hi : i < k)
@@ -399,11 +420,12 @@ theorem localIndex_eq_one_of_apply_eq_sub_criticalBranchSplitting {F : C(ℂ × 
   rw [hs, zero_add] at h₁
   exact ⟨hs', (mul_eq_zero.1 h₁).resolve_right hb⟩
 
-/-- **The pairs of sheets through the origin count `k.choose 2`.** When `ε ≠ 0` and
-`(β.rIn + k ‖ε‖) ^ k < 2 β.rIn ^ k`, and `p` is holomorphic and injective on the open ball of
-radius `β.rIn`, the local intersection numbers of the pairs of sheets of the perturbed branch at
-the roots `-i ε` and `-j ε`, summed over the pairs `i < j < k`, add up to `k.choose 2`: each of the
-`k (k - 1) / 2` unordered pairs counts `1`. -/
+/-- *The pairs of sheets through the origin count {lean}`k.choose 2`.* When $`\varepsilon \ne 0` and
+{lean}`(β.rIn + k * ‖ε‖) ^ k < 2 * β.rIn ^ k`, and {lean}`p` is holomorphic and injective on the
+open ball of radius {lean}`β.rIn`, the local intersection numbers of the pairs of sheets of the
+perturbed branch at the roots $`-i \varepsilon` and $`-j \varepsilon`, summed over the pairs
+$`i < j < k`, add up to {lean}`k.choose 2`: each of the $`k(k - 1) / 2` unordered pairs counts $`1`.
+-/
 theorem sum_sum_localIndex_criticalBranchSplitting {F : C(ℂ × ℂ, ℂ × ℂ)}
     (hF : ∀ q, F q = criticalBranchSplitting β k ε p q.1 - criticalBranchSplitting β k ε p q.2)
     (hε₀ : ε ≠ 0) (hε : (β.rIn + k * ‖ε‖) ^ k < 2 * β.rIn ^ k)
@@ -428,9 +450,10 @@ theorem sum_sum_localIndex_criticalBranchSplitting {F : C(ℂ × ℂ, ℂ × ℂ
       _ = j := by simp
   rw [sum_congr rfl hrow, ← Nat.cast_sum, sum_range_id, Nat.choose_two_right]
 
-/-- **A critical branch contributes positively.** Under the hypotheses of
-`TauCeti.HomologicalOrientation.sum_sum_localIndex_criticalBranchSplitting`, for a critical branch,
-`k ≥ 2`, the pairs of sheets of the perturbed branch through the origin count positively. -/
+/-- *A critical branch contributes positively.* Under the hypotheses of
+{name}`TauCeti.HomologicalOrientation.sum_sum_localIndex_criticalBranchSplitting`, for a critical
+branch, $`k \ge 2`, the pairs of sheets of the perturbed branch through the origin count positively.
+-/
 theorem sum_sum_localIndex_criticalBranchSplitting_pos {F : C(ℂ × ℂ, ℂ × ℂ)}
     (hF : ∀ q, F q = criticalBranchSplitting β k ε p q.1 - criticalBranchSplitting β k ε p q.2)
     (hε₀ : ε ≠ 0) (hε : (β.rIn + k * ‖ε‖) ^ k < 2 * β.rIn ^ k)

@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Lipschitz.ManifoldChartCurrent.Affine
 import TauCeti.Analysis.Distribution.Flat.Simplex.Subdivision.Basic
 
+set_option doc.verso true
+
 /-!
 # Subdivision of chart-local simplex currents
 
@@ -16,9 +18,9 @@ current equals the signed sum of the currents of its barycentric pieces in the s
 single cutoff for the original simplex also works for every piece.
 
 The proof transports the Euclidean signed subdivision identity
-`TauCeti.AffineChain.lipschitzPushforward_simplexCurrent_subdivision` to the chart
+{name}`TauCeti.AffineChain.lipschitzPushforward_simplexCurrent_subdivision` to the chart
 representative. The canonical version then follows from the cutoff independence result
-`TauCeti.TopCat.simplexChartCurrent_eq_with`.
+{name}`TauCeti.TopCat.simplexChartCurrent_eq_with`.
 -/
 
 public section

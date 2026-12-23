@@ -7,35 +7,38 @@ module
 
 public import TauCeti.Algebra.Homology.SpectralSequence.Filtered.PermanentCycle
 public import TauCeti.AlgebraicTopology.Singular.FilteredSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vanishing of higher differentials of a filtered space from liftable classes
 
-Let `X : ℤ → Set Y` be an increasing family of subsets of a space `Y`, with spectral sequence
-`TauCeti.filteredSpaceSpectralSequence`, whose first page at `(p, q)` is `Hₙ(X (q + 1), X q)` for
-`p + q = -n`. The cycles of the first differential there are the classes coming from
-`Hₙ(X (q + 1), X (q - 1))`, by the exact sequence of the triple `(X (q + 1), X q, X (q - 1))`.
-If each of them comes from `Hₙ(X (q + 1), X a)` for some `a ≤ q - r + 1`, then the differential
-`d_r` of page `r ≥ 3` out of `(p, q)` vanishes
-(`TauCeti.filteredSpaceSpectralSequence_page_d_eq_zero_of_forall_comp_eq_zero`). This is
-`CochainComplex.spectralSequence_page_d_eq_zero_of_forall_comp_eq_zero` for the filtration of the
-singular chains of `Y` by the singular chains of the `X q`, read through the identifications of the
-quotients of the filtration with relative singular chains
-(`TauCeti.homologyMap_cokernelMapOfLE_comp_filteredSpaceCokernelHomologyIso_hom`).
+Let {forward_lean (ns := TauCeti)}`(X : ℤ → Set Y)` be an increasing family of subsets of a space
+$`Y`, with spectral sequence {name}`TauCeti.filteredSpaceSpectralSequence`, whose first page at
+$`(p, q)` is $`H_n(X (q + 1), X q)` for $`p + q = -n`. The cycles of the first differential there
+are the classes coming from $`H_n(X (q + 1), X (q - 1))`, by the exact sequence of the triple
+$`(X(q + 1), X(q), X(q - 1))`. If each of them comes from $`H_n(X (q + 1), X a)` for some
+$`a \le q - r + 1`, then the differential $`d_r` of page $`r \ge 3` out of $`(p, q)` vanishes
+({forward}`TauCeti.filteredSpaceSpectralSequence_page_d_eq_zero_of_forall_comp_eq_zero`). This is
+{name}`CochainComplex.spectralSequence_page_d_eq_zero_of_forall_comp_eq_zero` for the filtration of
+the singular chains of $`Y` by the singular chains of the $`X(q)`, read through the identifications
+of the quotients of the filtration with relative singular chains
+({name}`TauCeti.homologyMap_cokernelMapOfLE_comp_filteredSpaceCokernelHomologyIso_hom`).
 
-The lifting hypothesis is stated without elements: every morphism out of `Hₙ(X (q + 1), X q)` that
-vanishes on the classes coming from `Hₙ(X (q + 1), X a)` vanishes on those coming from
-`Hₙ(X (q + 1), X (q - 1))`.
+The lifting hypothesis is stated without elements: every morphism out of $`H_n(X (q + 1), X q)` that
+vanishes on the classes coming from $`H_n(X (q + 1), X a)` vanishes on those coming from
+$`H_n(X (q + 1), X (q - 1))`.
 
 ## Main results
 
-* `TauCeti.filteredSpaceSpectralSequence_page_d_eq_zero_of_forall_comp_eq_zero`: if the cycles of
-  the first differential at `(p, q)` come from `Hₙ(X (q + 1), X a)`, the differential `d_r` out of
-  `(p, q)` vanishes for `3 ≤ r ≤ q - a + 1`.
+* {forward}`TauCeti.filteredSpaceSpectralSequence_page_d_eq_zero_of_forall_comp_eq_zero`: if the
+  cycles of the first differential at $`(p, q)` come from $`H_n(X (q + 1), X a)`, the differential
+  $`d_r` out of $`(p, q)` vanishes for $`3 \le r \le q - a + 1`.
 
 ## References
 
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge Studies in Advanced
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge Studies in Advanced
   Mathematics 58, Cambridge University Press, 2001, §2.2.
 -/
 
@@ -50,12 +53,12 @@ namespace TauCeti
 variable {A : Type u} [Category.{v} A] [Abelian A] [HasCoproducts.{w} A] (R : A)
   {Y : TopCat.{w}} {X : ℤ → Set Y} (hX : Monotone X)
 
-/-- **Liftable first-page cycles of a filtered space have vanishing higher differentials.** Let
-`r ≥ 3`, `a ≤ q - r + 1` and `p + q = -n`. Suppose that every morphism out of `Hₙ(X (q + 1), X q)`
-which vanishes on the image of `Hₙ(X (q + 1), X a)` vanishes on the image of
-`Hₙ(X (q + 1), X (q - 1))`, that is, every cycle of the first differential at `(p, q)` comes from
-`Hₙ(X (q + 1), X a)`. Then the differential of page `r` of the spectral sequence of the filtered
-space from `(p, q)` to `(p + r, q - r + 1)` vanishes. -/
+/-- *Liftable first-page cycles of a filtered space have vanishing higher differentials.* Let
+$`r \ge 3`, $`a \le q - r + 1` and $`p + q = -n`. Suppose that every morphism out of
+$`H_n(X (q + 1), X q)` which vanishes on the image of $`H_n(X (q + 1), X a)` vanishes on the image
+of $`H_n(X (q + 1), X (q - 1))`, that is, every cycle of the first differential at $`(p, q)` comes
+from $`H_n(X (q + 1), X a)`. Then the differential of page {lean}`r` of the spectral sequence of the
+filtered space from $`(p, q)` to $`(p + r, q - r + 1)` vanishes. -/
 theorem filteredSpaceSpectralSequence_page_d_eq_zero_of_forall_comp_eq_zero (r : ℤ) (hr : 3 ≤ r)
     (p q a : ℤ) (ha : a ≤ q - r + 1) (n : ℕ) (hn : p + q = -n)
     (h : ∀ ⦃Z : A⦄

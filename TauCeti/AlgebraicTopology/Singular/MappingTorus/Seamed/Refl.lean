@@ -7,40 +7,43 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.MappingTorus.Seamed.TorusClass
 public import TauCeti.Topology.Homotopy.HomotopyGroup.Homeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torus classes of loops of seamed paths of the identity
 
-For the identity of a space `F`, a seamed path is a closed path, that is a free loop of `F`
-(`TauCeti.SeamedPath.reflFreeLoopHomeomorph`), and the mapping torus is the product `F × S¹`, with
-projection `TauCeti.MappingTorus.reflFiberProj` onto `F`. The free loop of the section of a seamed
-path `γ` projects to the free loop `γ` itself
-(`TauCeti.SeamedPath.reflFiberProj_comp_sectionLoop`). So a loop `s ↦ γ_s` of seamed paths sweeps
-out the torus `(t, s) ↦ [γ_s t, t]` in `F × S¹`, whose projection to `F` is the torus
-`(t, s) ↦ γ_s t` swept out by the corresponding loop of free loops of `F`: the push-forward to
-`H₂(F; ℤ)` of the torus class of a loop of seamed paths is the torus class
-`TauCeti.freeLoopTorusClassHom` of the loop of free loops
-(`TauCeti.SeamedPath.singularHomologyMap_reflFiberProj_torusClassHom`).
+For the identity of a space $`F`, a seamed path is a closed path, that is a free loop of $`F`
+({name}`TauCeti.SeamedPath.reflFreeLoopHomeomorph`), and the mapping torus is the product
+$`F \times S^1`, with projection {name}`TauCeti.MappingTorus.reflFiberProj` onto $`F`. The free loop
+of the section of a seamed path $`\gamma` projects to the free loop $`\gamma` itself
+({name}`TauCeti.SeamedPath.reflFiberProj_comp_sectionLoop`). So a loop $`s \mapsto \gamma_s` of
+seamed paths sweeps out the torus $`(t, s) \mapsto [\gamma_s t, t]` in $`F \times S^1`, whose
+projection to $`F` is the torus $`(t, s) \mapsto \gamma_s t` swept out by the corresponding loop of
+free loops of $`F`: the push-forward to $`H_2(F; \mathbb{Z})` of the torus class of a loop of seamed
+paths is the torus class {name}`TauCeti.freeLoopTorusClassHom` of the loop of free loops
+({forward}`TauCeti.SeamedPath.singularHomologyMap_reflFiberProj_torusClassHom`).
 
-At the constant path at a point `x`, the torus classes of loops of free loops are the Hurewicz
-classes of `π₂(F, x)` (`TauCeti.range_freeLoopTorusClassHom_const`). Hence the classes in
-`H₂(F; ℤ)` of the tori swept out by loops of seamed paths at the constant path at `x`, projected to
-`F`, are exactly the Hurewicz classes of `π₂(F, x)`
-(`TauCeti.SeamedPath.range_singularHomologyMap_reflFiberProj_comp_torusClassHom_const`). The torus
-classes in `H₂(F × S¹; ℤ)` themselves are more: they also contain the classes swept out by loops of
-constant sections, which project to zero in `H₂(F; ℤ)` (see
-`TauCeti.Floer.constSectionTorusClass`).
+At the constant path at a point $`x`, the torus classes of loops of free loops are the Hurewicz
+classes of $`\pi_2(F, x)` ({name}`TauCeti.range_freeLoopTorusClassHom_const`). Hence the classes in
+$`H_2(F; \mathbb{Z})` of the tori swept out by loops of seamed paths at the constant path at $`x`,
+projected to $`F`, are exactly the Hurewicz classes of $`\pi_2(F, x)`
+({forward}`TauCeti.SeamedPath.range_singularHomologyMap_reflFiberProj_comp_torusClassHom_const`).
+The torus classes in $`H_2(F \times S^1; \mathbb{Z})` themselves are more: they also contain the
+classes swept out by loops of constant sections, which project to zero in $`H_2(F; \mathbb{Z})` (see
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Seamed.ConstantSection")}`TauCeti.Floer.constSectionTorusClass`).
 
 ## Main results
 
-* `TauCeti.SeamedPath.singularHomologyMap_reflFiberProj_torusClassHom`: the torus class of a loop
-  of seamed paths of the identity projects to the torus class of the loop of free loops.
-* `TauCeti.SeamedPath.range_singularHomologyMap_reflFiberProj_comp_torusClassHom_const`: at the
-  constant path at `x`, the projected torus classes are the Hurewicz classes of `π₂(F, x)`.
+* {forward}`TauCeti.SeamedPath.singularHomologyMap_reflFiberProj_torusClassHom`: the torus class of
+  a loop of seamed paths of the identity projects to the torus class of the loop of free loops.
+* {forward}`TauCeti.SeamedPath.range_singularHomologyMap_reflFiberProj_comp_torusClassHom_const`: at
+  the constant path at $`x`, the projected torus classes are the Hurewicz classes of $`\pi_2(F, x)`.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. 120 (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. 120 (1989),
   575–611.
 -/
 
@@ -55,9 +58,10 @@ namespace TauCeti.SeamedPath
 
 variable {F : Type} [TopologicalSpace F]
 
-/-- **The projected torus class of a loop of seamed paths of the identity.** The torus class in
-`H₂(F × S¹; ℤ)` of a loop `s ↦ γ_s` of seamed paths of the identity, pushed forward to `H₂(F; ℤ)`
-along the projection, is the torus class of the loop of free loops `s ↦ γ_s` of `F`. -/
+/-- *The projected torus class of a loop of seamed paths of the identity.* The torus class in
+$`H_2(F \times S^1; \mathbb{Z})` of a loop $`s \mapsto \gamma_s` of seamed paths of the identity,
+pushed forward to $`H_2(F; \mathbb{Z})` along the projection, is the torus class of the loop of free
+loops $`s \mapsto \gamma_s` of {lean}`F`. -/
 theorem singularHomologyMap_reflFiberProj_torusClassHom (γ : SeamedPath ⇑(Homeomorph.refl F))
     {δ : C(Circle, F)} (hδ : reflFreeLoopHomeomorph F γ = δ)
     (a : Additive (HomotopyGroup (Fin 1) (SeamedPath ⇑(Homeomorph.refl F)) γ)) :
@@ -72,9 +76,10 @@ theorem singularHomologyMap_reflFiberProj_torusClassHom (γ : SeamedPath ⇑(Hom
   ext γ' : 1
   exact reflFiberProj_comp_sectionLoop γ'
 
-/-- **The projected torus classes at a constant path are the Hurewicz classes.** For the identity
-of `F`, the classes in `H₂(F; ℤ)` of the projections of the tori swept out by loops of seamed paths
-at the constant path at `x` are exactly the Hurewicz classes of `π₂(F, x)`. -/
+/-- *The projected torus classes at a constant path are the Hurewicz classes.* For the identity of
+{lean}`F`, the classes in $`H_2(F; \mathbb{Z})` of the projections of the tori swept out by loops of
+seamed paths at the constant path at {lean}`x` are exactly the Hurewicz classes of $`\pi_2(F, x)`.
+-/
 theorem range_singularHomologyMap_reflFiberProj_comp_torusClassHom_const (x : F) :
     ((((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (ModuleCat.of ℤ ℤ)).map
         (TopCat.ofHom MappingTorus.reflFiberProj)).hom.toAddMonoidHom.comp

@@ -7,32 +7,38 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Fibration.TopCell
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.LivesOver.Relative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The skeletal quotient over a single top cell, for a base with boundary
 
-Let `p : E ⟶ B` be a Serre fibration and `C ⊆ B` a CW complex relative to a base `D`, with skeleta
-`Xⁿ = skeletonLT C (n + 1)`, whose `n`-skeleton is all of `B` and which has a single `n`-cell `j`,
-with centre `b = χⱼ(0)` and fibre `F = p⁻¹(b)`. This is the CW model of a compact `n`-manifold with
-boundary `D` and one top cell. For a subset `U` of the base whose complement lies in the
-`(n - 1)`-skeleton, such as the interior `U = B ∖ D`, a class `α ∈ Hₖ(E, E ∖ p⁻¹(U))` lives over
-the fundamental class at `b` relative to `U` (`TauCeti.LivesOverFundamentalClassRel`), that is, its
-restriction to `Hₖ(E, E ∖ F)` is nonzero, exactly when its image in `Hₖ(E, p⁻¹(Xⁿ⁻¹))` is nonzero
-(`TauCeti.TopCat.livesOverFundamentalClassRel_iff_singularHomologyMap_ne_zero`).
+Let $`p : E \longrightarrow B` be a Serre fibration and $`C \subseteq B` a CW complex relative to a
+base $`D`, with skeleta $`X^n = \operatorname{skeletonLT}(C, n + 1)`, whose $`n`-skeleton is all of
+$`B` and which has a single $`n`-cell $`j`, with centre $`b = \chi_j(0)` and fibre $`F = p^{-1}(b)`.
+This is the CW model of a compact $`n`-manifold with boundary $`D` and one top cell. For a subset
+$`U` of the base whose complement lies in the $`(n - 1)`-skeleton, such as the interior
+$`U = B \setminus D`, a class $`\alpha \in H_k(E, E \setminus p^{-1}(U))` lives over the fundamental
+class at $`b` relative to $`U` ({name}`TauCeti.LivesOverFundamentalClassRel`), that is, its
+restriction to $`H_k(E, E \setminus F)` is nonzero, exactly when its image in
+$`H_k(E, p^{-1}(X^{n-1}))` is nonzero
+({forward}`TauCeti.TopCat.livesOverFundamentalClassRel_iff_singularHomologyMap_ne_zero`).
 
-Indeed the restriction factors through `Hₖ(E, p⁻¹(Xⁿ⁻¹))`, and the pair `(E ∖ F, p⁻¹(Xⁿ⁻¹))` is
-acyclic (`TauCeti.TopCat.isZero_singularHomology_complFiber_preimageSkeletonLT`), so
-`Hₖ(E, p⁻¹(Xⁿ⁻¹)) ⟶ Hₖ(E, E ∖ F)` is an isomorphism
-(`TauCeti.TopCat.isIso_singularHomologyMap_preimageToComplFiber`). This is the nonvanishing
+Indeed the restriction factors through $`H_k(E, p^{-1}(X^{n-1}))`, and the pair
+$`(E \setminus F, p^{-1}(X^{n-1}))` is acyclic
+({name}`TauCeti.TopCat.isZero_singularHomology_complFiber_preimageSkeletonLT`), so
+$`H_k(E, p^{-1}(X^{n-1})) \longrightarrow H_k(E, E \setminus F)` is an isomorphism
+({name}`TauCeti.TopCat.isIso_singularHomologyMap_preimageToComplFiber`). This is the nonvanishing
 criterion of Lemma 2.9 of Barraud–Damian–Humilière–Oancea for a base with boundary, of which
-`TauCeti.TopCat.livesOverFundamentalClass_iff_singularHomologyπ_ne_zero` is the closed case.
+{name}`TauCeti.TopCat.livesOverFundamentalClass_iff_singularHomologyπ_ne_zero` is the closed case.
 
 ## Main results
 
-* `TauCeti.TopCat.livesOverFundamentalClassRel_iff_singularHomologyMap_ne_zero`: over an
-  `n`-dimensional relative CW complex with a single `n`-cell, a class of `Hₖ(E, E ∖ p⁻¹(U))` lives
-  over the fundamental class at the centre of the top cell exactly when its image in
-  `Hₖ(E, p⁻¹(Xⁿ⁻¹))` is nonzero.
+* {forward}`TauCeti.TopCat.livesOverFundamentalClassRel_iff_singularHomologyMap_ne_zero`: over an
+  $`n`-dimensional relative CW complex with a single $`n`-cell, a class of
+  $`H_k(E, E \setminus p^{-1}(U))` lives over the fundamental class at the centre of the top cell
+  exactly when its image in $`H_k(E, p^{-1}(X^{n-1}))` is nonzero.
 
 ## References
 
@@ -60,13 +66,14 @@ variable {E B : _root_.TopCat.{u}} {p : E ⟶ B} {C D : Set B} [RelCWComplex C D
 
 include hp hB
 
-/-- **Living over the fundamental class of a base with boundary, through the skeletal quotient**:
-the nonvanishing criterion corresponding to Lemma 2.9 of Barraud–Damian–Humilière–Oancea, for a
-base with boundary. Let `p : E ⟶ B` be a Serre fibration and `C ⊆ B` a relative CW complex whose
-`n`-skeleton is all of `B` and which has a single `n`-cell `j`, with centre `b = χⱼ(0)`. Let `U` be
-a subset of `B` containing `b` whose complement lies in the `(n - 1)`-skeleton `Xⁿ⁻¹`, such as the
-complement of the base of `C`. A class `α ∈ Hₖ(E, E ∖ p⁻¹(U); M)` lives over the fundamental class
-at `b` relative to `U` exactly when its image in `Hₖ(E, p⁻¹(Xⁿ⁻¹); M)` is nonzero. -/
+/-- *Living over the fundamental class of a base with boundary, through the skeletal quotient*: the
+nonvanishing criterion corresponding to Lemma 2.9 of Barraud–Damian–Humilière–Oancea, for a base
+with boundary. Let $`p : E \longrightarrow B` be a Serre fibration and $`C \subseteq B` a relative
+CW complex whose {lean}`n`-skeleton is all of {lean}`B` and which has a single {lean}`n`-cell
+{lean}`j`, with centre $`b = \chi_j(0)`. Let {lean}`U` be a subset of {lean}`B` containing $`b`
+whose complement lies in the $`(n - 1)`-skeleton $`X^{n-1}`, such as the complement of the base of
+{lean}`C`. A class $`\alpha \in H_k(E, E \setminus p^{-1}(U); M)` lives over the fundamental class
+at $`b` relative to {lean}`U` exactly when its image in $`H_k(E, p^{-1}(X^{n-1}); M)` is nonzero. -/
 theorem livesOverFundamentalClassRel_iff_singularHomologyMap_ne_zero (hb : map n j 0 ∈ U) {k : ℕ}
     (α : (localHomology M (p ⁻¹' U) k : ModuleCat.{u} R)) :
     LivesOverFundamentalClassRel M p hb α ↔

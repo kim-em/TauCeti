@@ -8,41 +8,48 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Contractible
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.IsFundamentalClass
 public import TauCeti.AlgebraicTopology.Singular.Sphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental class of a sphere in relative homology
 
-Let `Sⁿ = TopCat.diskBoundary (n + 1)` be the boundary sphere of the `(n + 1)`-disk and `B` a
-subset of it. The standard generator of the reduced homology `H_redₙ(Sⁿ)`
-(`TauCeti.reducedSingularHomologyTopCatSphereIso`) has an image in the relative homology
-`Hₙ(Sⁿ, B)`, `TauCeti.diskBoundaryFundamentalClass R B`. For `B = Sⁿ ∖ {x}` this is a class in
-the local homology of `Sⁿ` at `x`, and for `B` the complement of finitely many points it is the
-class whose image under a map `Sⁿ ⟶ Y` computes local degrees.
+Let $`S^n` = {name}`TopCat.diskBoundary` applied to $`n + 1` be the boundary sphere of the
+$`(n + 1)`-disk and $`B` a subset of it. The standard generator of the reduced homology
+$`H^{\mathrm{red}}_n(S^n)` ({name}`TauCeti.reducedSingularHomologyTopCatSphereIso`) has an image in
+the relative homology $`H_n(S^n, B)`, {forward}`TauCeti.diskBoundaryFundamentalClass` applied to
+$`R` and $`B`. For $`B = S^n \setminus \{x\}` this is a class in the local homology of $`S^n` at
+$`x`, and for $`B` the complement of finitely many points it is the class whose image under a map
+$`S^n \longrightarrow Y` computes local degrees.
 
 ## Main results
 
-* `TauCeti.diskBoundaryFundamentalClass_comp_singularHomologyMap_ofSubsetMap`: the image of the
-  class under the map of pairs induced by `g : Sⁿ ⟶ Y` is the image of the generator under `g`.
-* `TauCeti.diskBoundaryFundamentalClass_comp_singularHomologyMap_ofSubsetMap_id`: the classes are
-  compatible with enlarging `B`.
-* `TauCeti.diskBoundaryFundamentalClass_comp_singularHomologyMap_ofSubsetMap_diskBoundaryNeg`: the
-  antipodal map acts on the class by `(-1) ^ (n + 1)`.
-* `TauCeti.isIso_diskBoundaryFundamentalClass_compl_singleton`: in positive degrees the class
-  generates the local homology `Hₙ(Sⁿ, Sⁿ ∖ {x})`, since `Sⁿ ∖ {x}` is contractible.
-* `TauCeti.singularHomologyToLocalHomology_singularHomologyTopCatSphereGenerator`: for `n ≥ 1`, the
-  standard generator of `Hₙ(Sⁿ; k)` maps to this class in the local homology at each point.
-* `TauCeti.bijective_singularHomologyToLocalHomology_topCatSphere`: for `n ≥ 1`, the map from
-  `Hₙ(Sⁿ; N)` to the local homology at any point is bijective.
-* `TauCeti.isFundamentalClass_singularHomologyTopCatSphereGenerator`: consequently the standard
-  generator of `Hₙ(Sⁿ; k)`, `n ≥ 1`, is a fundamental class of `Sⁿ` in the sense of
-  `TauCeti.IsFundamentalClass`, for every ring `k`.
-* `TauCeti.exists_isFundamentalClass_sphere`: so the unit sphere of every real normed space of
-  finite dimension at least `2` has a fundamental class.
-* `TauCeti.HomologicalOrientation.map_intFundamentalClass_eq_or_eq_neg`: a homeomorphism of a
-  compact oriented `n`-manifold with `Sⁿ`, `n ≥ 1`, carries its integral fundamental class to the
-  standard generator or to its negative.
+* {forward}`TauCeti.diskBoundaryFundamentalClass_comp_singularHomologyMap_ofSubsetMap`: the image of
+  the class under the map of pairs induced by $`g : S^n \longrightarrow Y` is the image of the
+  generator under $`g`.
+* {forward}`TauCeti.diskBoundaryFundamentalClass_comp_singularHomologyMap_ofSubsetMap_id`: the
+  classes are compatible with enlarging $`B`.
+* {forward}`TauCeti.diskBoundaryFundamentalClass_comp_singularHomologyMap_ofSubsetMap_diskBoundaryNeg`:
+  the antipodal map acts on the class by $`(-1)^{n + 1}`.
+* {forward}`TauCeti.isIso_diskBoundaryFundamentalClass_compl_singleton`: in positive degrees the
+  class generates the local homology $`H_n(S^n, S^n \setminus \{x\})`, since $`S^n \setminus \{x\}`
+  is contractible.
+* {forward}`TauCeti.singularHomologyToLocalHomology_singularHomologyTopCatSphereGenerator`: for
+  $`n \ge 1`, the standard generator of $`H_n(S^n; k)` maps to this class in the local homology at
+  each point.
+* {forward}`TauCeti.bijective_singularHomologyToLocalHomology_topCatSphere`: for $`n \ge 1`, the map
+  from $`H_n(S^n; N)` to the local homology at any point is bijective.
+* {forward}`TauCeti.isFundamentalClass_singularHomologyTopCatSphereGenerator`: consequently the
+  standard generator of $`H_n(S^n; k)`, $`n \ge 1`, is a fundamental class of $`S^n` in the sense of
+  {name}`TauCeti.IsFundamentalClass`, for every ring $`k`.
+* {forward}`TauCeti.exists_isFundamentalClass_sphere`: so the unit sphere of every real normed space
+  of finite dimension at least $`2` has a fundamental class.
+* {forward}`TauCeti.HomologicalOrientation.map_intFundamentalClass_eq_or_eq_neg`: a homeomorphism of
+  a compact oriented $`n`-manifold with $`S^n`, $`n \ge 1`, carries its integral fundamental class
+  to the standard generator or to its negative.
 
-Coefficients are an object `R` of an abelian category with coproducts, except in the last five
+Coefficients are an object $`R` of an abelian category with coproducts, except in the last five
 results, which are about modules.
 -/
 
@@ -58,9 +65,10 @@ namespace TauCeti
 
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C) {n : ℕ}
 
-/-- The fundamental class of the boundary sphere `Sⁿ` of the `(n + 1)`-disk read in `Hₙ(Sⁿ, B)`:
-the image of the standard generator `TauCeti.reducedSingularHomologyTopCatSphereIso` of the
-reduced homology `H_redₙ(Sⁿ)` under the quotient map to the relative homology. -/
+/-- The fundamental class of the boundary sphere $`S^n` of the $`(n + 1)`-disk read in
+$`H_n(S^n, B)`: the image of the standard generator
+{name}`TauCeti.reducedSingularHomologyTopCatSphereIso` of the reduced homology
+$`H^{\mathrm{red}}_n(S^n)` under the quotient map to the relative homology. -/
 def diskBoundaryFundamentalClass (B : Set (TopCat.diskBoundary.{w} (n + 1))) :
     R ⟶ (TopPair.ofSubset B).singularHomology R n :=
   (reducedSingularHomologyTopCatSphereIso R n).inv ≫
@@ -74,8 +82,8 @@ lemma diskBoundaryFundamentalClass_def (B : Set (TopCat.diskBoundary.{w} (n + 1)
           (TopPair.ofSubset B).singularHomologyπ R n :=
   (rfl)
 
-/-- The image of `diskBoundaryFundamentalClass R B` under the map of pairs induced by `g` is the
-image of the standard generator under `g`, read in `Hₙ(Y, B')`. -/
+/-- The image of {lean}`diskBoundaryFundamentalClass R B` under the map of pairs induced by
+{lean}`g` is the image of the standard generator under {lean}`g`, read in $`H_n(Y, B')`. -/
 @[reassoc]
 lemma diskBoundaryFundamentalClass_comp_singularHomologyMap_ofSubsetMap
     {B : Set (TopCat.diskBoundary.{w} (n + 1))} {Y : TopCat.{w}} {B' : Set Y}
@@ -95,8 +103,8 @@ lemma diskBoundaryFundamentalClass_comp_singularHomologyMap_ofSubsetMap
   erw [Category.assoc, ← hπ]
   rfl
 
-/-- The fundamental classes of `Sⁿ` in `Hₙ(Sⁿ, B)` and `Hₙ(Sⁿ, B')` correspond under the map
-induced by an inclusion `B ⊆ B'`. -/
+/-- The fundamental classes of $`S^n` in $`H_n(S^n, B)` and $`H_n(S^n, B')` correspond under the map
+induced by an inclusion $`B \subseteq B'`. -/
 @[reassoc (attr := simp)]
 lemma diskBoundaryFundamentalClass_comp_singularHomologyMap_ofSubsetMap_id
     {B B' : Set (TopCat.diskBoundary.{w} (n + 1))}
@@ -110,8 +118,8 @@ lemma diskBoundaryFundamentalClass_comp_singularHomologyMap_ofSubsetMap_id
   erw [Category.id_comp]
   rfl
 
-/-- The antipodal map acts by `(-1) ^ (n + 1)` on the fundamental class of `Sⁿ` in `Hₙ(Sⁿ, B)`,
-for `B` invariant under it. -/
+/-- The antipodal map acts by $`(-1)^{n + 1}` on the fundamental class of $`S^n` in $`H_n(S^n, B)`,
+for {lean}`B` invariant under it. -/
 @[reassoc (attr := simp)]
 lemma diskBoundaryFundamentalClass_comp_singularHomologyMap_ofSubsetMap_diskBoundaryNeg
     {B : Set (TopCat.diskBoundary.{w} (n + 1))} (h : MapsTo (diskBoundaryNeg.{w} (n + 1)) B B) :
@@ -131,8 +139,8 @@ lemma diskBoundaryFundamentalClass_comp_singularHomologyMap_ofSubsetMap_diskBoun
     Preadditive.zsmul_comp, Preadditive.comp_zsmul]
   rfl
 
-/-- In positive degrees, the fundamental class of `Sⁿ` generates the local homology
-`Hₙ(Sⁿ, Sⁿ ∖ {x})`, since `Sⁿ ∖ {x}` is contractible. -/
+/-- In positive degrees, the fundamental class of $`S^n` generates the local homology
+$`H_n(S^n, S^n \setminus \{x\})`, since $`S^n \setminus \{x\}` is contractible. -/
 theorem isIso_diskBoundaryFundamentalClass_compl_singleton (k : ℕ)
     (x : TopCat.diskBoundary.{w} (k + 1 + 1)) :
     IsIso (diskBoundaryFundamentalClass R {x}ᶜ) := by
@@ -153,11 +161,13 @@ theorem isIso_diskBoundaryFundamentalClass_compl_singleton (k : ℕ)
   -- The three factors are invertible, but their objects agree only up to unfolding.
   exact IsIso.comp_isIso' inferInstance (IsIso.comp_isIso' ‹_› ‹_›)
 
-/-- For `n ≥ 1`, the image of the standard generator of `Hₙ(Sⁿ; k)` in the local homology
-`Hₙ(Sⁿ, Sⁿ ∖ {x}; k)` is the fundamental class `diskBoundaryFundamentalClass` applied to `1`. Here
-`TopCat.sphere n` is `TopCat.diskBoundary (n + 1)`, and the generator, stated in
-`singularHomologyFunctor`, is applied to maps out of `SSet.homology`; the two presentations of
-singular homology agree only after unfolding, which this lemma records once. -/
+/-- For $`n \ge 1`, the image of the standard generator of $`H_n(S^n; k)` in the local homology
+$`H_n(S^n, S^n \setminus \{x\}; k)` is the fundamental class {name}`diskBoundaryFundamentalClass`
+applied to $`1`. Here {forward_lean}`TopCat.sphere n` is
+{forward_lean}`TopCat.diskBoundary (n + 1)`, and the generator, stated in
+{name}`AlgebraicTopology.singularHomologyFunctor`, is applied to maps out of {name}`SSet.homology`;
+the two presentations of singular homology agree only after unfolding, which this lemma records
+once. -/
 lemma singularHomologyToLocalHomology_singularHomologyTopCatSphereGenerator (k : Type w) [Ring k]
     (d : ℕ) (x : TopCat.sphere.{w} (d + 1)) :
     singularHomologyToLocalHomology (ModuleCat.of k k) x (d + 1)
@@ -168,8 +178,9 @@ lemma singularHomologyToLocalHomology_singularHomologyTopCatSphereGenerator (k :
   rw [singularHomologyTopCatSphereGenerator_def, diskBoundaryFundamentalClass_def]
   rfl
 
-/-- In positive dimension the map `Hₙ(Sⁿ; N) → Hₙ(Sⁿ, Sⁿ ∖ {x}; N)` from the homology of the sphere
-to its local homology at any point `x` is bijective: `Sⁿ ∖ {x}` is contractible. -/
+/-- In positive dimension the map $`H_n(S^n; N) \to H_n(S^n, S^n \setminus \{x\}; N)` from the
+homology of the sphere to its local homology at any point {lean}`x` is bijective:
+$`S^n \setminus \{x\}` is contractible. -/
 theorem bijective_singularHomologyToLocalHomology_topCatSphere {Λ : Type*} [Ring Λ]
     (N : ModuleCat.{w} Λ) (d : ℕ) (x : TopCat.sphere.{w} (d + 1)) :
     Function.Bijective (singularHomologyToLocalHomology N x (d + 1)) := by
@@ -180,9 +191,10 @@ theorem bijective_singularHomologyToLocalHomology_topCatSphere {Λ : Type*} [Rin
   exact ConcreteCategory.bijective_of_isIso
     ((TopPair.ofSubset ({x}ᶜ : Set (TopCat.sphere.{w} (d + 1)))).singularHomologyπ N (d + 1))
 
-/-- **The standard generator of `Hₙ(Sⁿ; k)` is a fundamental class.** For every ring `k` and
-`n ≥ 1`, the image of the standard generator `TauCeti.singularHomologyTopCatSphereGenerator` of
-`Hₙ(Sⁿ; k)` in the local homology `Hₙ(Sⁿ, Sⁿ ∖ {x}; k)` generates it, at every point `x`. -/
+/-- *The standard generator of $`H_n(S^n; k)` is a fundamental class.* For every ring {lean}`k` and
+$`n \ge 1`, the image of the standard generator
+{name}`TauCeti.singularHomologyTopCatSphereGenerator` of $`H_n(S^n; k)` in the local homology
+$`H_n(S^n, S^n \setminus \{x\}; k)` generates it, at every point {lean}`x`. -/
 theorem isFundamentalClass_singularHomologyTopCatSphereGenerator (k : Type w) [Ring k] (d : ℕ) :
     IsFundamentalClass (M := TopCat.sphere.{w} (d + 1)) (N := ModuleCat.of k k) (n := d + 1)
       (singularHomologyTopCatSphereGenerator k d) := by
@@ -198,10 +210,10 @@ theorem isFundamentalClass_singularHomologyTopCatSphereGenerator (k : Type w) [R
   exact (@asIso _ _ _ _ _ h).toLinearEquiv.span_singleton_apply_eq_top_iff.2
     Ideal.span_singleton_one
 
-/-- **The unit sphere of a finite-dimensional real normed space has a fundamental class.** For a
-real normed space `E` of dimension `d + 2`, the image of the standard generator of `Hd₊₁(Sᵈ⁺¹; k)`
-under a homeomorphism from the standard sphere is a fundamental class of the unit sphere of `E`,
-for every ring `k`. -/
+/-- *The unit sphere of a finite-dimensional real normed space has a fundamental class.* For a real
+normed space {lean}`E` of dimension $`d + 2`, the image of the standard generator of
+$`H_{d+1}(S^{d+1}; k)` under a homeomorphism from the standard sphere is a fundamental class of the
+unit sphere of {lean}`E`, for every ring {lean}`k`. -/
 theorem exists_isFundamentalClass_sphere {E : Type w} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {d : ℕ} (hd : Module.finrank ℝ E = d + 2) (k : Type w) [Ring k] :
     ∃ μ : ((TopCat.toSSet.obj (TopCat.of (sphere (0 : E) 1))).homology (ModuleCat.of k k)
@@ -217,10 +229,10 @@ variable {M E : Type} [TopologicalSpace M] [T2Space M] [CompactSpace M]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M] {d : ℕ}
   (o : HomologicalOrientation M E (d + 1)) (hn : Module.finrank ℝ E = d + 1)
 
-/-- **A homeomorphism with the standard sphere carries the fundamental class to `± γ`.** For a
-compact oriented `(d + 1)`-manifold `M` and a homeomorphism `h` of `M` with the standard sphere
-`Sᵈ⁺¹`, the image `h_*[M]_ℤ` of the integral fundamental class is the standard generator `γ` of
-`H_{d+1}(Sᵈ⁺¹; ℤ)` or its negative. -/
+/-- *A homeomorphism with the standard sphere carries the fundamental class to $`\pm \gamma`.* For a
+compact oriented $`(d + 1)`-manifold {lean}`M` and a homeomorphism {lean}`h` of {lean}`M` with the
+standard sphere $`S^{d+1}`, the image $`h_*[M]_{\mathbb{Z}}` of the integral fundamental class is
+the standard generator $`\gamma` of $`H_{d+1}(S^{d+1}; \mathbb{Z})` or its negative. -/
 theorem map_intFundamentalClass_eq_or_eq_neg (h : M ≃ₜ TopCat.sphere.{0} (d + 1)) :
     (((singularHomologyFunctor (ModuleCat.{0} ℤ) (d + 1)).obj (𝟙_ (ModuleCat.{0} ℤ))).map
         (TopCat.ofHom h.toContinuousMap)).hom (o.intFundamentalClass hn) =

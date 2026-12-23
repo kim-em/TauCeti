@@ -8,62 +8,69 @@ module
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.IsFundamentalClass
 import TauCeti.Algebra.Category.ModuleCat.SpanSingleton
 import TauCeti.Topology.IsLocalHomeomorph.Lifting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mod 2 degree counts preimages
 
-Let `M` and `N` be topological `n`-manifolds, not necessarily orientable, and let `K` be a
-Dedekind-finite ring, for instance a commutative one, whose only unit is `1`, such as `ZMod 2`.
-With coefficients in `K` the local homology
-`Hₙ(N, N ∖ {y}; K) ≅ K` has a single generator, and every compact manifold has exactly one
-fundamental class (`TauCeti.existsUnique_isFundamentalClass_of_subsingleton_units`). For a map
-`f : M → N` from a manifold with a fundamental class `μ` to a connected one with a fundamental
-class `ν`, the class `f_* μ` is a multiple `c • ν`
-(`TauCeti.IsFundamentalClass.existsUnique_eq_smul`); for `K = ZMod 2`, `c` is the mod `2` degree
-of `f`.
+Let $`M` and $`N` be topological $`n`-manifolds, not necessarily orientable, and let $`K` be a
+Dedekind-finite ring, for instance a commutative one, whose only unit is $`1`, such as
+{lean}`ZMod 2`. With coefficients in $`K` the local homology $`H_n(N, N \setminus \{y\}; K) \cong K`
+has a single generator, and every compact manifold has exactly one fundamental class
+({name}`TauCeti.existsUnique_isFundamentalClass_of_subsingleton_units`). For a map $`f : M \to N`
+from a manifold with a fundamental class $`\mu` to a connected one with a fundamental class $`\nu`,
+the class $`f_* \mu` is a multiple $`c \cdot \nu`
+({name}`TauCeti.IsFundamentalClass.existsUnique_eq_smul`); for {forward_lean}`K = ZMod 2`, $`c` is
+the mod $`2` degree of $`f`.
 
-This file computes `c` by counting preimages. Let `y` be a point of `N` whose fibre `f⁻¹(y)` is
-finite, and suppose that `f` is a local homeomorphism at every point of the fibre, as it is at the
-preimages of a regular value of a `C¹` map between manifolds of equal dimension. Then
+This file computes $`c` by counting preimages. Let $`y` be a point of $`N` whose fibre $`f^{-1}(y)`
+is finite, and suppose that $`f` is a local homeomorphism at every point of the fibre, as it is at
+the preimages of a regular value of a $`C^1` map between manifolds of equal dimension. Then
 
-`f_* μ = #f⁻¹(y) • ν`
+$`f_* \mu = \#f^{-1}(y) \cdot \nu`
 
-(`TauCeti.singularHomologyMap_eq_ncard_smul`). Since `ν` is a fundamental class, this gives the
-mod `2` count of Milnor: `f_* μ` vanishes in `Hₙ(N; ℤ/2)` exactly when `f⁻¹(y)` has an even number
-of points (`TauCeti.singularHomologyMap_eq_zero_iff_even_ncard`). In particular the parity of the
+({forward}`TauCeti.singularHomologyMap_eq_ncard_smul`). Since $`\nu` is a fundamental class, this
+gives the mod $`2` count of Milnor: $`f_* \mu` vanishes in $`H_n(N; \mathbb{Z}/2)` exactly when
+$`f^{-1}(y)` has an even number of points
+({forward}`TauCeti.singularHomologyMap_eq_zero_iff_even_ncard`). In particular the parity of the
 number of preimages is the same at every such point
-(`TauCeti.natCast_ncard_preimage_eq_of_isLocalHomeomorphOn`).
+({forward}`TauCeti.natCast_ncard_preimage_eq_of_isLocalHomeomorphOn`).
 
-The proof reads `f_* μ` in the local homology at `y`
-(`TauCeti.singularHomologyToLocalHomology_singularHomologyMap_eq_ncard_smul`). There it is the
-image under `f` of the class of `μ` along the fibre, which splits as a sum over the fibre: around
-each preimage `x` choose an open set `U` meeting the fibre only in `x` on which `f` is an open
-embedding, and push the local class of `μ` at `x`, read in `U` by excision, into
-`Hₙ(M, M ∖ f⁻¹(y))`. Each summand is carried by `f` to the image of a generator under an
-isomorphism of local homology groups, hence to a generator of `Hₙ(N, N ∖ {y}; K)`. That group has
-only one generator, so the sum is `#f⁻¹(y)` times it.
+The proof reads $`f_* \mu` in the local homology at $`y`
+({forward}`TauCeti.singularHomologyToLocalHomology_singularHomologyMap_eq_ncard_smul`). There it is
+the image under $`f` of the class of $`\mu` along the fibre, which splits as a sum over the fibre:
+around each preimage $`x` choose an open set $`U` meeting the fibre only in $`x` on which $`f` is an
+open embedding, and push the local class of $`\mu` at $`x`, read in $`U` by excision, into
+$`H_n(M, M \setminus f^{-1}(y))`. Each summand is carried by $`f` to the image of a generator under
+an isomorphism of local homology groups, hence to a generator of $`H_n(N, N \setminus \{y\}; K)`.
+That group has only one generator, so the sum is $`\#f^{-1}(y)` times it.
 
-With integral coefficients each summand is instead `±` the local orientation, and the count is
-signed (`TauCeti.HomologicalOrientation.degree_eq_sum_localIndex`); this needs orientations of `M`
-and `N`, which the count here does not. It applies to nonorientable manifolds such as the real
-projective plane, where `H₂(ℝP²; ℤ) = 0` and no integral degree is available.
+With integral coefficients each summand is instead $`\pm` the local orientation, and the count is
+signed
+({name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.LocalIndex")}`TauCeti.HomologicalOrientation.degree_eq_sum_localIndex`);
+this needs orientations of $`M` and $`N`, which the count here does not. It applies to nonorientable
+manifolds such as the real projective plane, where $`H_2(\mathbb{R}P^2; \mathbb{Z}) = 0` and no
+integral degree is available.
 
 ## Main results
 
-* `TauCeti.singularHomologyToLocalHomology_singularHomologyMap_eq_ncard_smul`: the image of
-  `f_* μ` in the local homology at `y` is `#f⁻¹(y)` times the generator.
-* `TauCeti.singularHomologyMap_eq_ncard_smul`: `f_* μ = #f⁻¹(y) • ν` for a connected target.
-* `TauCeti.natCast_ncard_preimage_eq_of_isLocalHomeomorphOn`: two such points have the same
-  number of preimages in `K`.
-* `TauCeti.singularHomologyMap_eq_zero_iff_even_ncard`: over `ZMod 2`, `f_* μ = 0` exactly when
-  `#f⁻¹(y)` is even.
+* {forward}`TauCeti.singularHomologyToLocalHomology_singularHomologyMap_eq_ncard_smul`: the image of
+  $`f_* \mu` in the local homology at $`y` is $`\#f^{-1}(y)` times the generator.
+* {forward}`TauCeti.singularHomologyMap_eq_ncard_smul`: $`f_* \mu = \#f^{-1}(y) \cdot \nu` for a
+  connected target.
+* {forward}`TauCeti.natCast_ncard_preimage_eq_of_isLocalHomeomorphOn`: two such points have the same
+  number of preimages in $`K`.
+* {forward}`TauCeti.singularHomologyMap_eq_zero_iff_even_ncard`: over {lean}`ZMod 2`,
+  {forward_lean}`f_* μ = 0` exactly when $`\#f^{-1}(y)` is even.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.2, Proposition 2.30 (the degree as a sum of local degrees), and Section 3.3,
-  Theorem 3.26 (fundamental classes with coefficients in `ℤ/2`).
-* J. W. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+  Theorem 3.26 (fundamental classes with coefficients in $`\mathbb{Z}/2`).
+* J. W. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   §4 (the degree mod 2).
 -/
 
@@ -89,9 +96,10 @@ section Sheet
 
 variable {Z U : Set M} (hU : IsOpen U) {x : M} (hx : x ∈ U) (hUZ : ∀ z ∈ U, z ∈ Z → z = x)
 
-/-- If `f` is an open embedding on `U` and `x` is the only point of `U` over `f x`, then `f` carries
-the local class `a` at `x`, read along `Z` by `TauCeti.localHomologyAlong`, to a generator of the
-local homology at `f x` whenever `a` generates the local homology at `x`. -/
+/-- If {lean}`f` is an open embedding on {lean}`U` and {lean}`x` is the only point of {lean}`U` over
+{lean}`f x`, then {lean}`f` carries the local class {lean}`a` at {lean}`x`, read along {lean}`Z` by
+{name}`TauCeti.localHomologyAlong`, to a generator of the local homology at {lean}`f x` whenever
+{lean}`a` generates the local homology at {lean}`x`. -/
 private theorem span_localHomologyMap_localHomologyAlong_eq_top {f : C(M, N)}
     (hf : IsOpenEmbedding (U.domRestrict f)) (hZ : f ⁻¹' {f x} ⊆ Z)
     {a : (localHomology (ModuleCat.of K K) ({x} : Set M) n : ModuleCat.{w} K)}
@@ -116,10 +124,11 @@ end Sheet
 variable [IsDedekindFiniteMonoid K] [Subsingleton Kˣ]
 
 include hE hF in
-/-- **The local image of `f_* μ` counts the preimages.** Let `μ` be a fundamental class of `M` with
-coefficients in a ring `K` whose only unit is `1`, such as `ZMod 2`, and let `y ∈ N` have a finite
-fibre at each point of which `f` is a local homeomorphism. Then the image of `f_* μ` in the local
-homology `Hₙ(N, N ∖ {y}; K)` is the number of preimages of `y` times the generator `b`. -/
+/-- *The local image of $`f_* \mu` counts the preimages.* Let {lean}`μ` be a fundamental class of
+{lean}`M` with coefficients in a ring {lean}`K` whose only unit is $`1`, such as {lean}`ZMod 2`, and
+let $`y \in N` have a finite fibre at each point of which {lean}`f` is a local homeomorphism. Then
+the image of $`f_* \mu` in the local homology $`H_n(N, N \setminus \{y\}; K)` is the number of
+preimages of {lean}`y` times the generator {lean}`b`. -/
 theorem singularHomologyToLocalHomology_singularHomologyMap_eq_ncard_smul {f : C(M, N)} {y : N}
     (hfin : (f ⁻¹' {y}).Finite) (hf : IsLocalHomeomorphOn f (f ⁻¹' {y}))
     {μ : ((TopCat.toSSet.obj (TopCat.of M)).homology (ModuleCat.of K K) n : ModuleCat.{w} K)}
@@ -174,10 +183,11 @@ theorem singularHomologyToLocalHomology_singularHomologyMap_eq_ncard_smul {f : C
   simp [Nat.cast_smul_eq_nsmul]
 
 include hE hF in
-/-- **The mod 2 degree counts preimages.** Let `μ` and `ν` be fundamental classes of `M` and of the
-connected manifold `N`, with coefficients in a ring `K` whose only unit is `1`, such as `ZMod 2`. If
-`y ∈ N` has a finite fibre at each point of which `f` is a local homeomorphism, then
-`f_* μ = #f⁻¹(y) • ν`. No orientation of `M` or `N` is needed. -/
+/-- *The mod 2 degree counts preimages.* Let {lean}`μ` and {lean}`ν` be fundamental classes of
+{lean}`M` and of the connected manifold {lean}`N`, with coefficients in a ring {lean}`K` whose only
+unit is $`1`, such as {lean}`ZMod 2`. If $`y \in N` has a finite fibre at each point of which
+{lean}`f` is a local homeomorphism, then $`f_* \mu = \#f^{-1}(y) \cdot \nu`. No orientation of
+{lean}`M` or {lean}`N` is needed. -/
 theorem singularHomologyMap_eq_ncard_smul [ConnectedSpace N] {f : C(M, N)} {y : N}
     (hfin : (f ⁻¹' {y}).Finite) (hf : IsLocalHomeomorphOn f (f ⁻¹' {y}))
     {μ : ((TopCat.toSSet.obj (TopCat.of M)).homology (ModuleCat.of K K) n : ModuleCat.{w} K)}
@@ -203,10 +213,11 @@ theorem singularHomologyMap_eq_ncard_smul [ConnectedSpace N] {f : C(M, N)} {y : 
   rw [hu.mul_left_inj.1 h]
 
 include hE hF in
-/-- **The number of preimages in `K` does not depend on the point.** For fundamental classes of
-`M` and of the connected manifold `N`, with coefficients in a ring `K` whose only unit is `1`, any
-two points of `N` with finite fibres at which `f` is a local homeomorphism have the same number of
-preimages in `K`. Over `ZMod 2` this is the invariance of the parity of the number of preimages. -/
+/-- *The number of preimages in {lean}`K` does not depend on the point.* For fundamental classes of
+{lean}`M` and of the connected manifold {lean}`N`, with coefficients in a ring {lean}`K` whose only
+unit is $`1`, any two points of {lean}`N` with finite fibres at which {lean}`f` is a local
+homeomorphism have the same number of preimages in {lean}`K`. Over {lean}`ZMod 2` this is the
+invariance of the parity of the number of preimages. -/
 theorem natCast_ncard_preimage_eq_of_isLocalHomeomorphOn [ConnectedSpace N] {f : C(M, N)}
     {y y' : N} (hfin : (f ⁻¹' {y}).Finite) (hf : IsLocalHomeomorphOn f (f ⁻¹' {y}))
     (hfin' : (f ⁻¹' {y'}).Finite) (hf' : IsLocalHomeomorphOn f (f ⁻¹' {y'}))
@@ -231,10 +242,10 @@ variable {M N E F : Type} [TopologicalSpace M] [T2Space M] [TopologicalSpace N] 
   {n : ℕ} (hE : finrank ℝ E = n) (hF : finrank ℝ F = n)
 
 include hE hF in
-/-- **Milnor's mod 2 count.** Let `μ` and `ν` be the mod `2` fundamental classes of `M` and of the
-connected manifold `N`, and let `y ∈ N` have a finite fibre at each point of which `f` is a local
-homeomorphism. Then `f_* μ` vanishes in `Hₙ(N; ℤ/2)` exactly when `y` has an even number of
-preimages. -/
+/-- *Milnor's mod 2 count.* Let {lean}`μ` and {lean}`ν` be the mod $`2` fundamental classes of
+{lean}`M` and of the connected manifold {lean}`N`, and let $`y \in N` have a finite fibre at each
+point of which {lean}`f` is a local homeomorphism. Then $`f_* \mu` vanishes in
+$`H_n(N; \mathbb{Z}/2)` exactly when {lean}`y` has an even number of preimages. -/
 theorem singularHomologyMap_eq_zero_iff_even_ncard [ConnectedSpace N] {f : C(M, N)} {y : N}
     (hfin : (f ⁻¹' {y}).Finite) (hf : IsLocalHomeomorphOn f (f ⁻¹' {y}))
     {μ : ((TopCat.toSSet.obj (TopCat.of M)).homology (ModuleCat.of (ZMod 2) (ZMod 2)) n :

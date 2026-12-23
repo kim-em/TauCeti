@@ -10,45 +10,52 @@ public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Union
 public import TauCeti.Topology.OpenPartialHomeomorph.ClosedBall
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.OpenEmbedding
 import TauCeti.Topology.Compactness.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local homology of a compact subset of a manifold
 
-Let `M` be a Hausdorff space modelled on a real normed space `E` of finite dimension `n`, that is,
-a topological `n`-manifold without boundary, and let `A ⊆ M` be compact. This file proves that
-the local homology `Hₖ(M, M ∖ A)` (`TauCeti.localHomology`) with coefficients in a module
-vanishes above the dimension (`TauCeti.isZero_localHomology_of_isCompact`), and that in degree
-`n` a class is determined by its restrictions `Hₙ(M, M ∖ A) ⟶ Hₙ(M, M ∖ {x})` to the points of
-`A` (`TauCeti.eq_zero_of_forall_localHomologyRestriction_eq_zero` and
-`TauCeti.localHomology_ext_of_isCompact`). Conversely, a family of local classes
-`αₓ ∈ Hₙ(M, M ∖ {x})`, `x ∈ A`, that is locally the family of restrictions of a single class comes
-from a class of `Hₙ(M, M ∖ A)` (`TauCeti.exists_localHomologyRestriction_eq_of_isCompact`), so
-from exactly one (`TauCeti.existsUnique_localHomologyRestriction_eq_of_isCompact`). For `M`
-compact and `A = M`, applied to local generators that vary in this way, this is the class that
-becomes a fundamental class. For compact `M`, `A = M` also shows that the singular homology `Hₖ(M)`
-vanishes for `k > n` (`TauCeti.isZero_singularHomology_of_compactSpace`).
+Let $`M` be a Hausdorff space modelled on a real normed space $`E` of finite dimension $`n`, that
+is, a topological $`n`-manifold without boundary, and let $`A \subseteq M` be compact. This file
+proves that the local homology $`H_k(M, M \setminus A)` ({name}`TauCeti.localHomology`) with
+coefficients in a module vanishes above the dimension
+({forward}`TauCeti.isZero_localHomology_of_isCompact`), and that in degree $`n` a class is
+determined by its restrictions $`H_n(M, M \setminus A) \to H_n(M, M \setminus \{x\})` to the points
+of $`A` ({forward}`TauCeti.eq_zero_of_forall_localHomologyRestriction_eq_zero` and
+{forward}`TauCeti.localHomology_ext_of_isCompact`). Conversely, a family of local classes
+$`\alpha_x \in H_n(M, M \setminus \{x\})`, $`x \in A`, that is locally the family of restrictions of
+a single class comes from a class of $`H_n(M, M \setminus A)`
+({forward}`TauCeti.exists_localHomologyRestriction_eq_of_isCompact`), so from exactly one
+({forward}`TauCeti.existsUnique_localHomologyRestriction_eq_of_isCompact`). For $`M` compact and
+$`A = M`, applied to local generators that vary in this way, this is the class that becomes a
+fundamental class. For compact $`M`, $`A = M` also shows that the singular homology $`H_k(M)`
+vanishes for $`k > n` ({forward}`TauCeti.isZero_singularHomology_of_compactSpace`).
 
 ## Main results
 
-* `TauCeti.isZero_localHomology_of_isCompact_of_forall_mem_nhds`: in a Hausdorff space, with
-  coefficients in any abelian category with coproducts, vanishing of local homology along compact
-  sets above a degree is a local property.
-* `TauCeti.isZero_localHomology_of_isCompact`: `Hₖ(M, M ∖ A) = 0` for compact `A` and `k > n`.
-* `TauCeti.eq_zero_of_forall_localHomologyRestriction_eq_zero`: a class of `Hₙ(M, M ∖ A)` whose
-  restriction to every point of `A` vanishes is zero.
-* `TauCeti.localHomology_ext_of_isCompact`: two classes of `Hₙ(M, M ∖ A)` with the same
-  restrictions to the points of `A` are equal.
-* `TauCeti.localHomology_ext_of_isOpenEmbedding`: the same along a closed set with compact
-  preimage in the image of an open embedding of `M`.
-* `TauCeti.exists_localHomologyRestriction_eq_of_isCompact` and
-  `TauCeti.existsUnique_localHomologyRestriction_eq_of_isCompact`: a family of local classes at
-  the points of `A` that is locally the family of restrictions of a single class is the family of
-  restrictions of exactly one class of `Hₙ(M, M ∖ A)`.
-* `TauCeti.isZero_singularHomology_of_compactSpace`: `Hₖ(M) = 0` for compact `M` and `k > n`.
+* {forward}`TauCeti.isZero_localHomology_of_isCompact_of_forall_mem_nhds`: in a Hausdorff space,
+  with coefficients in any abelian category with coproducts, vanishing of local homology along
+  compact sets above a degree is a local property.
+* {forward}`TauCeti.isZero_localHomology_of_isCompact`: $`H_k(M, M \setminus A) = 0` for compact
+  $`A` and $`k > n`.
+* {forward}`TauCeti.eq_zero_of_forall_localHomologyRestriction_eq_zero`: a class of
+  $`H_n(M, M \setminus A)` whose restriction to every point of $`A` vanishes is zero.
+* {forward}`TauCeti.localHomology_ext_of_isCompact`: two classes of $`H_n(M, M \setminus A)` with
+  the same restrictions to the points of $`A` are equal.
+* {forward}`TauCeti.localHomology_ext_of_isOpenEmbedding`: the same along a closed set with compact
+  preimage in the image of an open embedding of $`M`.
+* {forward}`TauCeti.exists_localHomologyRestriction_eq_of_isCompact` and
+  {forward}`TauCeti.existsUnique_localHomologyRestriction_eq_of_isCompact`: a family of local
+  classes at the points of $`A` that is locally the family of restrictions of a single class is the
+  family of restrictions of exactly one class of $`H_n(M, M \setminus A)`.
+* {forward}`TauCeti.isZero_singularHomology_of_compactSpace`: $`H_k(M) = 0` for compact $`M` and
+  $`k > n`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3, Lemma 3.27 and its proof.
 -/
 
@@ -67,11 +74,11 @@ section Abelian
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C) {M : Type w}
   [TopologicalSpace M] [T2Space M]
 
-/-- **Vanishing of local homology along compact sets is local.** In a Hausdorff space, suppose
-every point has a neighbourhood `U` such that local homology along every compact subset of `U`
-vanishes above degree `n`. Then local homology along every compact set vanishes above degree
-`n`: a compact set is a finite union of compact pieces, each in such a neighbourhood, and the
-intersection of two pieces again lies in one (`TauCeti.mayerVietoris_induction_isCompact`). -/
+/-- *Vanishing of local homology along compact sets is local.* In a Hausdorff space, suppose
+every point has a neighbourhood $`U` such that local homology along every compact subset of $`U`
+vanishes above degree {lean}`n`. Then local homology along every compact set vanishes above degree
+{lean}`n`: a compact set is a finite union of compact pieces, each in such a neighbourhood, and the
+intersection of two pieces again lies in one ({name}`TauCeti.mayerVietoris_induction_isCompact`). -/
 theorem isZero_localHomology_of_isCompact_of_forall_mem_nhds {n : ℕ}
     (h : ∀ x : M, ∃ U ∈ 𝓝 x, ∀ B ⊆ U, IsCompact B → ∀ k, n < k → IsZero (localHomology R B k))
     {A : Set M} (hA : IsCompact A) {k : ℕ} (hk : n < k) : IsZero (localHomology R A k) :=
@@ -113,9 +120,9 @@ compact `A` is a finite union of compact pieces along each of which the family i
 a single class.
 -/
 
-/-- The conclusion of Hatcher's Lemma 3.27 for a set `S`, apart from existence: local homology
-along `S` vanishes above degree `n`, and a class in degree `n` is zero once its restriction to
-every point of `S` is. -/
+/-- The conclusion of Hatcher's Lemma 3.27 for a set {lean}`S`, apart from existence: local homology
+along {lean}`S` vanishes above degree {lean}`n`, and a class in degree {lean}`n` is zero once its
+restriction to every point of {lean}`S` is. -/
 private structure Detects (S : Set M) : Prop where
   isZero : ∀ k, n < k → IsZero (localHomology N S k)
   eq_zero : ∀ α : (localHomology N S n : ModuleCat.{w} Λ),
@@ -125,8 +132,8 @@ private lemma detects_empty : Detects N n (∅ : Set M) :=
   ⟨fun k _ ↦ isZero_localHomology_empty N k, fun _ _ ↦
     (ModuleCat.subsingleton_of_isZero (isZero_localHomology_empty N n)).elim _ _⟩
 
-/-- In module coefficients, a class restricting to zero on `S` and on `T` vanishes, under the
-hypotheses of `TauCeti.localHomology_hom_ext_of_union`. -/
+/-- In module coefficients, a class restricting to zero on {lean}`S` and on {lean}`T` vanishes,
+under the hypotheses of {name}`TauCeti.localHomology_hom_ext_of_union`. -/
 private lemma eq_zero_of_union {S T : Set M} (hS : IsClosed S) (hT : IsClosed T) {k : ℕ}
     (h : IsZero (localHomology N (S ∩ T) (k + 1)))
     (α : (localHomology N (S ∪ T) k : ModuleCat.{w} Λ))
@@ -143,8 +150,8 @@ private lemma eq_zero_of_union {S T : Set M} (hS : IsClosed S) (hT : IsClosed T)
       ((LinearMap.toSpanSingleton_eq_zero_iff Λ _).2 ?_)
   exacts [hαS, hαT]
 
-/-- **The union step.** The conclusion passes from closed sets `S` and `T` to `S ∪ T`, provided
-local homology along `S ∩ T` vanishes above degree `n`. -/
+/-- *The union step.* The conclusion passes from closed sets {lean}`S` and {lean}`T` to $`S \cup T`,
+provided local homology along $`S \cap T` vanishes above degree {lean}`n`. -/
 private lemma Detects.union {S T : Set M} (hS' : Detects N n S) (hT' : Detects N n T)
     (hS : IsClosed S) (hT : IsClosed T) (hST : ∀ k, n < k → IsZero (localHomology N (S ∩ T) k)) :
     Detects N n (S ∪ T) := by
@@ -161,8 +168,8 @@ variable {E : Type w} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
   [T2Space M] {n}
 
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
-/-- A class along a compact subset `A` of the source of a chart is restricted from a finite union
-of closed balls of the chart centred at points of `A`. -/
+/-- A class along a compact subset {lean}`A` of the source of a chart is restricted from a finite
+union of closed balls of the chart centred at points of {lean}`A`. -/
 private lemma exists_finset_closedBall_restriction_eq (φ : OpenPartialHomeomorph M E)
     {A : Set M} (hA : IsCompact A) (hAφ : A ⊆ φ.source) (k : ℕ)
     (α : (localHomology N A k : ModuleCat.{w} Λ)) :
@@ -201,9 +208,9 @@ private lemma detects_symm_image_biUnion_closedBall (hn : finrank ℝ E = n)
   exact (LinearMap.comp_toSpanSingleton _ _).trans
     ((LinearMap.toSpanSingleton_eq_zero_iff Λ _).2 (hα x hx))
 
-/-- **The compactness step.** The conclusion holds for a compact subset of the source of a chart.
-A class along `A` is restricted from a finite union `K` of closed balls of the chart centred at
-points of `A`, and restriction from each ball to its centre is an isomorphism. -/
+/-- *The compactness step.* The conclusion holds for a compact subset of the source of a chart. A
+class along {lean}`A` is restricted from a finite union $`K` of closed balls of the chart centred at
+points of {lean}`A`, and restriction from each ball to its centre is an isomorphism. -/
 private lemma detects_of_subset_source (hn : finrank ℝ E = n) (φ : OpenPartialHomeomorph M E)
     {A : Set M} (hA : IsCompact A) (hAφ : A ⊆ φ.source) : Detects N n A := by
   have hK := detects_symm_image_biUnion_closedBall N hn φ
@@ -273,27 +280,28 @@ private lemma detects_of_isCompact [ChartedSpace E M] (hn : finrank ℝ E = n) {
 
 variable [ChartedSpace E M] {A : Set M}
 
-/-- **Local homology of a compact set vanishes above the dimension.** For a compact subset `A` of
-a Hausdorff space modelled on a real normed space of dimension `n`, `Hₖ(M, M ∖ A) = 0` for
-`k > n`. This is Hatcher's Lemma 3.27(b). -/
+/-- *Local homology of a compact set vanishes above the dimension.* For a compact subset {lean}`A`
+of a Hausdorff space modelled on a real normed space of dimension {lean}`n`,
+$`H_k(M, M \setminus A) = 0` for $`k > n`. This is Hatcher's Lemma 3.27(b). -/
 theorem isZero_localHomology_of_isCompact (hn : finrank ℝ E = n) (hA : IsCompact A) {k : ℕ}
     (hk : n < k) : IsZero (localHomology N A k) :=
   isZero_localHomology_of_isCompact_of_forall_mem_nhds N (fun x ↦ ⟨_, chart_source_mem_nhds E x,
     fun _ hB hBc k hk ↦ (detects_of_subset_source N hn _ hBc hB).isZero k hk⟩) hA hk
 
-/-- **A local homology class of a compact set is detected at its points.** For a compact subset
-`A` of a Hausdorff space modelled on a real normed space of dimension `n`, a class of
-`Hₙ(M, M ∖ A)` whose restriction to `Hₙ(M, M ∖ {x})` vanishes for every `x ∈ A` is zero. -/
+/-- *A local homology class of a compact set is detected at its points.* For a compact subset
+{lean}`A` of a Hausdorff space modelled on a real normed space of dimension {lean}`n`, a class of
+$`H_n(M, M \setminus A)` whose restriction to $`H_n(M, M \setminus \{x\})` vanishes for every
+$`x \in A` is zero. -/
 theorem eq_zero_of_forall_localHomologyRestriction_eq_zero (hn : finrank ℝ E = n)
     (hA : IsCompact A) (α : (localHomology N A n : ModuleCat.{w} Λ))
     (hα : ∀ x (hx : x ∈ A), localHomologyRestriction N (singleton_subset_iff.2 hx) n α = 0) :
     α = 0 :=
   (detects_of_isCompact N hn hA).eq_zero α hα
 
-/-- **Uniqueness of local homology classes of a compact set.** For a compact subset `A` of a
-Hausdorff space modelled on a real normed space of dimension `n`, two classes of
-`Hₙ(M, M ∖ A)` with the same restrictions to `Hₙ(M, M ∖ {x})` for every `x ∈ A` are equal. This
-is the uniqueness part of Hatcher's Lemma 3.27(a). -/
+/-- *Uniqueness of local homology classes of a compact set.* For a compact subset {lean}`A` of a
+Hausdorff space modelled on a real normed space of dimension {lean}`n`, two classes of
+$`H_n(M, M \setminus A)` with the same restrictions to $`H_n(M, M \setminus \{x\})` for every
+$`x \in A` are equal. This is the uniqueness part of Hatcher's Lemma 3.27(a). -/
 theorem localHomology_ext_of_isCompact (hn : finrank ℝ E = n) (hA : IsCompact A)
     {α β : (localHomology N A n : ModuleCat.{w} Λ)}
     (h : ∀ x (hx : x ∈ A), localHomologyRestriction N (singleton_subset_iff.2 hx) n α =
@@ -302,11 +310,11 @@ theorem localHomology_ext_of_isCompact (hn : finrank ℝ E = n) (hA : IsCompact 
   sub_eq_zero.1 (eq_zero_of_forall_localHomologyRestriction_eq_zero N hn hA _ fun x hx ↦ by
     rw [map_sub, h x hx, sub_self])
 
-/-- **Uniqueness of local homology classes along a compact set in an open embedded manifold.** Let
-`ι : M → X` be an open embedding into a `T₁` space and `T ⊆ ι(M)` a closed set with compact
-preimage. Two classes of `Hₙ(X, X ∖ T)` with the same restrictions to `Hₙ(X, X ∖ {ι x})` for every
-point `ι x` of `T` are equal: excision along `ι` reduces this to
-`TauCeti.localHomology_ext_of_isCompact` in `M`. -/
+/-- *Uniqueness of local homology classes along a compact set in an open embedded manifold.* Let
+$`\iota : M \to X` be an open embedding into a $`T_1` space and $`T \subseteq \iota(M)` a closed set
+with compact preimage. Two classes of $`H_n(X, X \setminus T)` with the same restrictions to
+$`H_n(X, X \setminus \{\iota x\})` for every point $`\iota x` of {lean}`T` are equal: excision along
+{lean}`ι` reduces this to {name}`TauCeti.localHomology_ext_of_isCompact` in {lean}`M`. -/
 theorem localHomology_ext_of_isOpenEmbedding {X : Type w} [TopologicalSpace X] [T1Space X]
     {ι : M → X} (hn : finrank ℝ E = n) (hι : IsOpenEmbedding ι) {T : Set X} (hT : IsClosed T)
     (hTι : T ⊆ range ι) (hK : IsCompact (ι ⁻¹' T)) {α β : (localHomology N T n : ModuleCat.{w} Λ)}
@@ -327,13 +335,14 @@ theorem localHomology_ext_of_isOpenEmbedding {X : Type w} [TopologicalSpace X] [
       (localHomologyIsoOfIsOpenEmbedding N hι x n).hom (by rw [hloc _ _ hx, hloc _ _ hx, h x hx])
   simpa using congrArg a key
 
-/-- A class of `Hₙ(M, M ∖ S)` restricting to `α x` at every point `x` of `S`. -/
+/-- A class of $`H_n(M, M \setminus S)` restricting to $`\alpha x` at every point $`x` of {lean}`S`.
+-/
 private def Glues (α : ∀ x : M, (localHomology N {x} n : ModuleCat.{w} Λ)) (S : Set M) : Prop :=
   ∃ γ : (localHomology N S n : ModuleCat.{w} Λ),
     ∀ x (hx : x ∈ S), localHomologyRestriction N (singleton_subset_iff.2 hx) n γ = α x
 
-/-- **The gluing step.** Classes along compact sets `S` and `T` restricting to the same family
-glue to a class along `S ∪ T`: they agree on `S ∩ T` by uniqueness. -/
+/-- *The gluing step.* Classes along compact sets {lean}`S` and {lean}`T` restricting to the same
+family glue to a class along $`S \cup T`: they agree on $`S \cap T` by uniqueness. -/
 private lemma Glues.union (hn : finrank ℝ E = n)
     {α : ∀ x : M, (localHomology N {x} n : ModuleCat.{w} Λ)} {S T : Set M} (hS : IsCompact S)
     (hT : IsCompact T) (hαS : Glues N α S) (hαT : Glues N α T) : Glues N α (S ∪ T) := by
@@ -348,12 +357,13 @@ private lemma Glues.union (hn : finrank ℝ E = n)
   · rw [← hγS x hx, ← hγ₁, localHomologyRestriction_comp_apply]
   · rw [← hγT x hx, ← hγ₂, localHomologyRestriction_comp_apply]
 
-/-- **Existence of local homology classes of a compact set.** Let `A` be a compact subset of a
-Hausdorff space modelled on a real normed space of dimension `n`, and let `α x ∈ Hₙ(M, M ∖ {x})`
-be local classes that are locally restrictions of a single class: every `x ∈ A` has a
-neighbourhood `U` within `A` and a class of `Hₙ(M, M ∖ U)` restricting to `α y` at each point
-`y ∈ U ∩ A`. Then some class of `Hₙ(M, M ∖ A)` restricts to `α x` at every `x ∈ A`. This is the
-existence part of Hatcher's Lemma 3.27(a). -/
+/-- *Existence of local homology classes of a compact set.* Let {lean}`A` be a compact subset of a
+Hausdorff space modelled on a real normed space of dimension {lean}`n`, and let
+$`\alpha x \in H_n(M, M \setminus \{x\})` be local classes that are locally restrictions of a single
+class: every $`x \in A` has a neighbourhood $`U` within {lean}`A` and a class of
+$`H_n(M, M \setminus U)` restricting to $`\alpha y` at each point $`y \in U \cap A`. Then some class
+of $`H_n(M, M \setminus A)` restricts to $`\alpha x` at every $`x \in A`. This is the existence part
+of Hatcher's Lemma 3.27(a). -/
 theorem exists_localHomologyRestriction_eq_of_isCompact (hn : finrank ℝ E = n) (hA : IsCompact A)
     (α : ∀ x : M, (localHomology N {x} n : ModuleCat.{w} Λ))
     (hα : ∀ x ∈ A, ∃ U ∈ 𝓝[A] x, ∃ β : (localHomology N U n : ModuleCat.{w} Λ),
@@ -373,13 +383,14 @@ theorem exists_localHomologyRestriction_eq_of_isCompact (hn : finrank ℝ E = n)
   rw [localHomologyRestriction_comp_apply]
   exact hβ y (hAK hy) hy.1
 
-/-- **Local homology classes of a compact set are glued from local data.** Let `A` be a compact
-subset of a Hausdorff space modelled on a real normed space of dimension `n`, and let
-`α x ∈ Hₙ(M, M ∖ {x})` be local classes such that every `x ∈ A` has a neighbourhood `U` within `A`
-and a class of `Hₙ(M, M ∖ U)` restricting to `α y` at each point `y ∈ U ∩ A`. Then exactly one
-class of `Hₙ(M, M ∖ A)` restricts to `α x` at every `x ∈ A`. This is Hatcher's Lemma 3.27(a),
-with the continuous section of the covering space `M_R` there replaced by its defining property:
-locally, the family is the family of restrictions of a single class. -/
+/-- *Local homology classes of a compact set are glued from local data.* Let {lean}`A` be a compact
+subset of a Hausdorff space modelled on a real normed space of dimension {lean}`n`, and let
+$`\alpha x \in H_n(M, M \setminus \{x\})` be local classes such that every $`x \in A` has a
+neighbourhood $`U` within {lean}`A` and a class of $`H_n(M, M \setminus U)` restricting to
+$`\alpha y` at each point $`y \in U \cap A`. Then exactly one class of $`H_n(M, M \setminus A)`
+restricts to $`\alpha x` at every $`x \in A`. This is Hatcher's Lemma 3.27(a), with the continuous
+section of the covering space $`M_R` there replaced by its defining property: locally, the family is
+the family of restrictions of a single class. -/
 theorem existsUnique_localHomologyRestriction_eq_of_isCompact (hn : finrank ℝ E = n)
     (hA : IsCompact A) (α : ∀ x : M, (localHomology N {x} n : ModuleCat.{w} Λ))
     (hα : ∀ x ∈ A, ∃ U ∈ 𝓝[A] x, ∃ β : (localHomology N U n : ModuleCat.{w} Λ),
@@ -390,9 +401,9 @@ theorem existsUnique_localHomologyRestriction_eq_of_isCompact (hn : finrank ℝ 
   exact ⟨γ, hγ, fun δ hδ ↦ localHomology_ext_of_isCompact N hn hA fun x hx ↦ by
     rw [hδ x hx, hγ x hx]⟩
 
-/-- **The homology of a compact manifold vanishes above the dimension.** For a compact Hausdorff
-space modelled on a real normed space of dimension `n`, `Hₖ(M) = 0` for `k > n`: it is the local
-homology `Hₖ(M, M ∖ M)`. -/
+/-- *The homology of a compact manifold vanishes above the dimension.* For a compact Hausdorff space
+modelled on a real normed space of dimension {lean}`n`, $`H_k(M) = 0` for $`k > n`: it is the local
+homology $`H_k(M, M \setminus M)`. -/
 theorem isZero_singularHomology_of_compactSpace [CompactSpace M] (hn : finrank ℝ E = n) {k : ℕ}
     (hk : n < k) :
     IsZero (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{w} Λ) k).obj N).obj

@@ -10,26 +10,32 @@ public import TauCeti.AlgebraicTopology.Singular.Additivity
 public import TauCeti.AlgebraicTopology.Singular.Empty
 public import TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance
 
+set_option doc.verso true
+
 /-!
 # Singular homology as a homology pretheory
 
-This file packages relative singular homology with coefficients in an object `R` of an abelian
-category as a `TopPair.HomologyPretheory` indexed by `ComplexShape.down ℕ`: the relative homology
-functors are `TopPair.singularHomologyFunctor R n`, the absolute ones are Mathlib's singular
-homology functors, the two are compared on pairs `(X, ∅)` by `TopPair.singularHomologyInclIso`,
-and the boundary morphisms are the connecting morphisms `Hₙ(X, A) ⟶ Hₘ(A)` (for `m + 1 = n`) of
-the long exact sequence of a pair, which are natural in the pair.
+This file packages relative singular homology with coefficients in an object $`R` of an abelian
+category as a {name}`TopPair.HomologyPretheory` indexed by {lean}`ComplexShape.down ℕ`: the relative
+homology functors are {name}`TopPair.singularHomologyFunctor` applied to $`R` and $`n`, the absolute
+ones are Mathlib's singular homology functors, the two are compared on pairs $`(X, \emptyset)` by
+{name}`TopPair.singularHomologyInclIso`, and the boundary morphisms are the connecting morphisms
+$`H_n(X, A) \longrightarrow H_m(A)` (for $`m + 1 = n`) of the long exact sequence of a pair, which
+are natural in the pair.
 
-The pretheory satisfies the homotopy axiom `HomologyPretheory.IsHomotopyInvariant`, because
-homotopic maps of pairs induce chain-homotopic maps of relative singular chains; the exactness
-axiom `HomologyPretheory.HasPairSequence`, by the long exact sequence of a pair; and the dimension
-axiom `HomologyPretheory.HasDimensionAxiom`, because the singular homology of a point vanishes in
-positive degrees.  When coproducts are exact in the coefficient category (axiom AB4, as for
-modules over a ring), it also satisfies the additivity axiom `HomologyPretheory.IsAdditive`,
-because singular homology of a disjoint union is the coproduct of the singular homologies of the
-summands.
+The pretheory satisfies the homotopy axiom
+{name (full := TopPair.HomologyPretheory.IsHomotopyInvariant)}`HomologyPretheory.IsHomotopyInvariant`,
+because homotopic maps of pairs induce chain-homotopic maps of relative singular chains; the
+exactness axiom
+{name (full := TopPair.HomologyPretheory.HasPairSequence)}`HomologyPretheory.HasPairSequence`, by
+the long exact sequence of a pair; and the dimension axiom
+{name (full := TopPair.HomologyPretheory.HasDimensionAxiom)}`HomologyPretheory.HasDimensionAxiom`,
+because the singular homology of a point vanishes in positive degrees. When coproducts are exact in
+the coefficient category (axiom AB4, as for modules over a ring), it also satisfies the additivity
+axiom {name (full := TopPair.HomologyPretheory.IsAdditive)}`HomologyPretheory.IsAdditive`, because
+singular homology of a disjoint union is the coproduct of the singular homologies of the summands.
 
-The source is Eilenberg--Steenrod, *Foundations of Algebraic Topology*, Chapters I--III.
+The source is Eilenberg--Steenrod, _Foundations of Algebraic Topology_, Chapters I--III.
 -/
 
 @[expose] public section
@@ -44,9 +50,9 @@ namespace TopPair
 
 variable {A : Type u} [Category.{v} A] [HasCoproducts.{w} A] [Abelian A] (R : A)
 
-/-- The connecting morphism `Hₙ(X, A) ⟶ Hₘ(A)` of the long exact sequence of a topological pair,
-for `m + 1 = n`, as a natural transformation from relative singular homology to the singular
-homology of the subspace. -/
+/-- The connecting morphism $`H_n(X, A) \longrightarrow H_m(A)` of the long exact sequence of a
+topological pair, for $`m + 1 = n`, as a natural transformation from relative singular homology to
+the singular homology of the subspace. -/
 @[no_expose]
 noncomputable def singularHomologyδNatTrans (n m : ℕ) (h : m + 1 = n := by lia) :
     singularHomologyFunctor.{w} R n ⟶
@@ -66,9 +72,10 @@ lemma singularHomologyδNatTrans_app (n m : ℕ) (h : m + 1 = n) (P : TopPair.{w
   -- `TopPair.singularHomologyδ` is an abbreviation for the connecting morphism of the pair.
   rfl
 
-/-- Relative singular homology with coefficients in `R` as a homology pretheory: relative singular
-homology of pairs, singular homology of spaces, their comparison on pairs `(X, ∅)`, and the
-connecting morphisms `Hₙ(X, A) ⟶ Hₘ(A)` for `m + 1 = n`. -/
+/-- Relative singular homology with coefficients in {lean}`R` as a homology pretheory: relative
+singular homology of pairs, singular homology of spaces, their comparison on pairs
+$`(X, \emptyset)`, and the connecting morphisms $`H_n(X, A) \longrightarrow H_m(A)` for
+$`m + 1 = n`. -/
 @[simps Hₚ H iso]
 noncomputable def singularHomologyPretheory :
     HomologyPretheory.{w} A (ComplexShape.down ℕ) where

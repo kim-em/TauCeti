@@ -8,22 +8,26 @@ module
 public import TauCeti.AlgebraicTopology.Singular.MayerVietoris.Basic
 public import TauCeti.CategoryTheory.Abelian.CommSq.Basic
 
+set_option doc.verso true
+
 /-!
 # When singular homology sends an open cover to a pushout
 
-For two open sets `U` and `V` covering `X`, the inclusion square of `U ∩ V`, `U`, `V` and `X`
-becomes a pushout on `H₀`. On `Hₘ₊₁` it becomes a pushout exactly when the Mayer–Vietoris map
-`(i_U, -i_V)` from `Hₘ(U ∩ V)` is mono. In particular either component being mono suffices.
+For two open sets $`U` and $`V` covering $`X`, the inclusion square of $`U \cap V`, $`U`, $`V` and
+$`X` becomes a pushout on $`H_0`. On $`H_{m+1}` it becomes a pushout exactly when the Mayer–Vietoris
+map $`(i_U, -i_V)` from $`H_m(U \cap V)` is mono. In particular either component being mono
+suffices.
 
 This lets one compute the homology of the union by a universal property. For example, if
-`U ∩ V ⟶ U` induces isomorphisms in all degrees, then so does `V ⟶ X`.
+$`U \cap V \longrightarrow U` induces isomorphisms in all degrees, then so does
+$`V \longrightarrow X`.
 
-This argument adapts a private Lean proof written by Codex for Ben Mares during his attempts
-to formalize the
-[preprint by Ben Mares, Yuta Nozaki and Masaki Taniguchi](https://arxiv.org/abs/2609.15415).
-It uses the exact sequence in `TopCat.mayerVietoris_exact₁` through `TopCat.mayerVietoris_exact₃`
-and the pushout criterion `CategoryTheory.IsPushout.of_exact_shortComplex`, which uses
-`CategoryTheory.CommSq.isColimitEquivIsColimitCokernelCofork`.
+This argument adapts a private Lean proof written by Codex for Ben Mares during his attempts to
+formalize the [preprint by Ben Mares, Yuta Nozaki and Masaki
+Taniguchi](https://arxiv.org/abs/2609.15415). It uses the exact sequence in
+{name}`TopCat.mayerVietoris_exact₁` through {name}`TopCat.mayerVietoris_exact₃` and the pushout
+criterion {name}`CategoryTheory.IsPushout.of_exact_shortComplex`, which uses
+{name}`CategoryTheory.CommSq.isColimitEquivIsColimitCokernelCofork`.
 -/
 
 public section
@@ -77,8 +81,8 @@ theorem isPushout_singularHomologyFunctor_map_zero :
   (isPushout_singularHomologyFunctor_map_iff_epi R hU hV hUV 0).mpr
     (epi_mayerVietorisFromBiprod_zero R hUV)
 
-/-- Singular homology in degree `m + 1` sends the inclusion square of a binary open cover to a
-pushout if and only if the signed pair of inclusion maps in degree `m` is mono. -/
+/-- Singular homology in degree $`m + 1` sends the inclusion square of a binary open cover to a
+pushout if and only if the signed pair of inclusion maps in degree {lean}`m` is mono. -/
 theorem isPushout_singularHomologyFunctor_map_succ_iff (m : ℕ) :
     IsPushout
       ((H (m + 1)).map (ofHom (ContinuousMap.inclusion (Set.inter_subset_left (s := U) (t := V)))))

@@ -10,77 +10,95 @@ public import TauCeti.AlgebraicTopology.Cohomology.Cap.Kronecker
 public import TauCeti.AlgebraicTopology.Cohomology.HomotopyInvariance
 public import TauCeti.AlgebraicTopology.Singular.MappingTorus.BaseCircle
 public import TauCeti.AlgebraicTopology.Singular.MappingTorus.FibreClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Wang connecting morphism and cap products
 
-Let `T_φ` be the mapping torus of a homeomorphism `φ : F ≃ₜ F`, with fibre inclusion
-`i : F → T_φ` (`TauCeti.MappingTorus.incl`) and Wang connecting morphism
-`δ : Hₙ₊₁(T_φ) ⟶ Hₙ(F)` (`TauCeti.MappingTorus.wangδ`). This file shows that `δ` is a morphism of
-modules over the cohomology ring of `T_φ`, up to the Koszul sign: for a class `α ∈ Hᵖ(T_φ)` and a
-class `x ∈ Hₙ₊₁(T_φ)`,
+Let $`T_{\varphi}` be the mapping torus of a homeomorphism $`\varphi : F \to F`, with fibre
+inclusion $`i : F \to T_{\varphi}` ({name}`TauCeti.MappingTorus.incl`) and Wang connecting morphism
+$`\delta : H_{n+1}(T_{\varphi}) \longrightarrow H_n(F)` ({name}`TauCeti.MappingTorus.wangδ`). This
+file shows that $`\delta` is a morphism of modules over the cohomology ring of $`T_{\varphi}`, up to
+the Koszul sign: for a class $`\alpha \in H^p(T_{\varphi})` and a class
+$`x \in H_{n+1}(T_{\varphi})`,
 
-`δ (x ⌢ α) = (-1)ᵖ δ x ⌢ i^*α`
+$`\delta(x \frown \alpha) = (-1)^p \, \delta(x) \frown i^*\alpha`
 
-(`TauCeti.MappingTorus.singularCap_comp_wangδ`). The connecting morphism is that of the short exact
-sequence `0 ⟶ C(F × ℝ) ⟶ C(F × ℝ) ⟶ C(T_φ) ⟶ 0` of the infinite cyclic cover, followed by the
-projection `F × ℝ → F`. Capping with `α` and with its pullback to the cover is compatible with
-both maps of the sequence, since the covering map is invariant under the deck transformation; so
-the cap product commutes with the connecting morphism up to sign
-(`TauCeti.ChainComplex.cap_comp_δ`). The pullback of `α` to the cover is pulled back from `F`
-along the projection, through the inclusion at height zero, which is a homotopy inverse of the
-projection, and the projection formula moves it to `F`.
+({forward}`TauCeti.MappingTorus.singularCap_comp_wangδ`). The connecting morphism is that of the
+short exact sequence
+$`0 \longrightarrow C(F \times \mathbb{R}) \longrightarrow C(F \times \mathbb{R}) \longrightarrow C(T_{\varphi}) \longrightarrow 0`
+of the infinite cyclic cover, followed by the projection $`F \times \mathbb{R} \to F`. Capping with
+$`\alpha` and with its pullback to the cover is compatible with both maps of the sequence, since the
+covering map is invariant under the deck transformation; so the cap product commutes with the
+connecting morphism up to sign ({name}`TauCeti.ChainComplex.cap_comp_δ`). The pullback of $`\alpha`
+to the cover is pulled back from $`F` along the projection, through the inclusion at height zero,
+which is a homotopy inverse of the projection, and the projection formula moves it to $`F`.
 
-**The base class.** Together with the evaluation of the base class `[dt] ∈ H¹(T_φ; ℤ)`
-(`TauCeti.MappingTorus.baseClass`) through the Wang class
-(`TauCeti.MappingTorus.singularKronecker_baseClass_apply_eq_neg`), this computes cup products with
-`[dt]`: there is a sign `s = ±1` (in fact `s = -1`), the same for every mapping torus, with
+*The base class.* Together with the evaluation of the base class
+$`[dt] \in H^1(T_{\varphi}; \mathbb{Z})` ({name}`TauCeti.MappingTorus.baseClass`) through the Wang
+class ({name}`TauCeti.MappingTorus.singularKronecker_baseClass_apply_eq_neg`), this computes cup
+products with $`[dt]`: there is a sign $`s = \pm1` (in fact $`s = -1`), the same for every mapping
+torus, with
 
-`⟨v ⌣ [dt], y⟩ = s (-1)ᵖ ⟨i^* v, δ y⟩`
+$`\langle v \smile [dt], y\rangle = s\,(-1)^p \langle i^* v, \delta(y)\rangle`
 
-for all `v ∈ Hᵖ(T_φ; ℤ)` and `y ∈ Hₚ₊₁(T_φ; ℤ)`
-(`TauCeti.MappingTorus.exists_singularCupPairing_baseClass_apply`). Geometrically, capping with
-`[dt]` intersects a cycle with a fibre.
+for all $`v \in H^p(T_{\varphi}; \mathbb{Z})` and $`y \in H_{p+1}(T_{\varphi}; \mathbb{Z})`
+({forward}`TauCeti.MappingTorus.exists_singularCupPairing_baseClass_apply`). Geometrically, capping
+with $`[dt]` intersects a cycle with a fibre.
 
-**The fibre class.** Let `F` be a closed oriented `(n + 1)`-manifold with fundamental class `[F]`.
-There is a sign `ε = ±1` with `⟨v ⌣ [dt], y⟩ = ε d ⟨v, i_*[F]⟩` for every `v ∈ Hⁿ⁺¹(T_φ; ℤ)` and
-every `y ∈ Hₙ₊₂(T_φ; ℤ)` with `δ y = d [F]`
-(`TauCeti.MappingTorus.exists_singularCupPairing_baseClass_eq_of_wangδ_eq_zsmul`). Let now `F` be
-connected and `φ` preserve `[F]`. Then `φ` acts as the identity on `Hₙ₊₁(F; ℤ)`, so `δ` is onto
-`Hₙ₊₁(F; ℤ)` by the exactness of the Wang sequence
-(`TauCeti.MappingTorus.epi_wangδ_of_mapFundamentalClass_eq`), and some `y ∈ Hₙ₊₂(T_φ; ℤ)`
-satisfies `⟨v ⌣ [dt], y⟩ = ⟨v, i_*[F]⟩` for every `v ∈ Hⁿ⁺¹(T_φ; ℤ)`
-(`TauCeti.MappingTorus.exists_singularCupPairing_baseClass_eq_evalFundamentalClass`); it is a
-class with `δ y = ±[F]`. For a surface mapping torus `Y_φ` and a class `v` pairing to one with
-the fibre class this gives `⟨v ⌣ [dt], y⟩ = 1`. Against the class `[ℝ / pℤ] × y` of
-`(ℝ / pℤ) × Y_φ`, the cup pairing of `pr₂^* v` with `t = θ_p ⌣ pr₂^* [dt]` is `⟨v ⌣ [dt], y⟩`
-(`TopCat.singularCupPairing_snd_fst_snd_addCircle_singularHomologyCross`), and `pr₂^* v` and `t`
-are isotropic (`TopCat.singularCupPairing_snd_snd_addCircle_singularHomologyCross`,
-`TopCat.singularCupPairing_fst_snd_fst_snd_addCircle_singularHomologyCross`). So `pr₂^* v` and `t`
-form a hyperbolic pair of that pairing, the input of
-`LinearMap.BilinForm.sigPos_toQuadraticMap_baseChange_eq_one_of_isOfFinAddOrder_span`. When the
-mapping torus is homeomorphic to a closed oriented manifold, `y` can be taken to be its fundamental
-class up to sign (`TauCeti.AlgebraicTopology.Singular.MappingTorus.FundamentalClass`).
+*The fibre class.* Let $`F` be a closed oriented $`(n + 1)`-manifold with fundamental class $`[F]`.
+There is a sign $`\varepsilon = \pm1` with
+$`\langle v \smile [dt], y\rangle = \varepsilon\, d\, \langle v, i_*[F]\rangle` for every
+$`v \in H^{n+1}(T_{\varphi}; \mathbb{Z})` and every $`y \in H_{n+2}(T_{\varphi}; \mathbb{Z})` with
+$`\delta y = d [F]`
+({forward}`TauCeti.MappingTorus.exists_singularCupPairing_baseClass_eq_of_wangδ_eq_zsmul`). Let now
+$`F` be connected and $`\varphi` preserve $`[F]`. Then $`\varphi` acts as the identity on
+$`H_{n+1}(F; \mathbb{Z})`, so $`\delta` is onto $`H_{n+1}(F; \mathbb{Z})` by the exactness of the
+Wang sequence ({name}`TauCeti.MappingTorus.epi_wangδ_of_mapFundamentalClass_eq`), and some
+$`y \in H_{n+2}(T_{\varphi}; \mathbb{Z})` satisfies
+$`\langle v \smile [dt], y\rangle = \langle v, i_*[F]\rangle` for every
+$`v \in H^{n+1}(T_{\varphi}; \mathbb{Z})`
+({forward}`TauCeti.MappingTorus.exists_singularCupPairing_baseClass_eq_evalFundamentalClass`); it is
+a class with $`\delta y = \pm[F]`. For a surface mapping torus $`Y_{\varphi}` and a class $`v`
+pairing to one with the fibre class this gives $`\langle v \smile [dt], y\rangle = 1`. Against the
+class $`[\mathbb{R} / p\mathbb{Z}] \times y` of $`(\mathbb{R} / p\mathbb{Z}) \times Y_{\varphi}`,
+the cup pairing of $`\operatorname{pr}_2^* v` with $`t = \theta_p \smile \operatorname{pr}_2^* [dt]`
+is $`\langle v \smile [dt], y\rangle`
+({name}`TopCat.singularCupPairing_snd_fst_snd_addCircle_singularHomologyCross`), and
+$`\operatorname{pr}_2^* v` and $`t` are isotropic
+({name}`TopCat.singularCupPairing_snd_snd_addCircle_singularHomologyCross`,
+{name}`TopCat.singularCupPairing_fst_snd_fst_snd_addCircle_singularHomologyCross`). So
+$`\operatorname{pr}_2^* v` and $`t` form a hyperbolic pair of that pairing, the input of
+{name (scope := "TauCeti.LinearAlgebra.BilinearForm.HyperbolicPair")}`LinearMap.BilinForm.sigPos_toQuadraticMap_baseChange_eq_one_of_isOfFinAddOrder_span`.
+When the mapping torus is homeomorphic to a closed oriented manifold, $`y` can be taken to be its
+fundamental class up to sign
+({module -checked}`TauCeti.AlgebraicTopology.Singular.MappingTorus.FundamentalClass`).
 
 ## Main results
 
-* `TauCeti.MappingTorus.singularCap_comp_wangδ`: `δ (x ⌢ α) = (-1)ᵖ δ x ⌢ i^*α`.
-* `TauCeti.MappingTorus.exists_singularCupPairing_baseClass_apply`:
-  `⟨v ⌣ [dt], y⟩ = s (-1)ᵖ ⟨i^* v, δ y⟩` for a universal sign `s = ±1`.
-* `TauCeti.MappingTorus.exists_singularCupPairing_baseClass_eq_of_wangδ_eq_zsmul`:
-  `⟨v ⌣ [dt], y⟩ = ε d ⟨v, i_*[F]⟩` for a sign `ε = ±1` whenever `δ y = d [F]`.
-* `TauCeti.MappingTorus.exists_singularCupPairing_baseClass_eq_evalFundamentalClass`:
-  `⟨v ⌣ [dt], y⟩ = ⟨v, i_*[F]⟩` for some `y ∈ Hₙ₊₂(T_φ; ℤ)` with `δ y = ±[F]` and every
-  `v ∈ Hⁿ⁺¹(T_φ; ℤ)`.
+* {forward}`TauCeti.MappingTorus.singularCap_comp_wangδ`:
+  $`\delta(x \frown \alpha) = (-1)^p \, \delta(x) \frown i^*\alpha`.
+* {forward}`TauCeti.MappingTorus.exists_singularCupPairing_baseClass_apply`:
+  $`\langle v \smile [dt], y\rangle = s\,(-1)^p \langle i^* v, \delta(y)\rangle` for a universal
+  sign $`s = \pm1`.
+* {forward}`TauCeti.MappingTorus.exists_singularCupPairing_baseClass_eq_of_wangδ_eq_zsmul`:
+  $`\langle v \smile [dt], y\rangle = \varepsilon\, d\, \langle v, i_*[F]\rangle` for a sign
+  $`\varepsilon = \pm1` whenever $`\delta y = d [F]`.
+* {forward}`TauCeti.MappingTorus.exists_singularCupPairing_baseClass_eq_evalFundamentalClass`:
+  $`\langle v \smile [dt], y\rangle = \langle v, i_*[F]\rangle` for some
+  $`y \in H_{n+2}(T_{\varphi}; \mathbb{Z})` with $`\delta y = \pm[F]` and every
+  $`v \in H^{n+1}(T_{\varphi}; \mathbb{Z})`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.2, Example 2.48 (the Wang sequence of a mapping torus), and Section 3.3 (the cap
   product).
-* J. Milnor, *Infinite cyclic coverings*, Conference on the Topology of Manifolds (1968),
+* J. Milnor, _Infinite cyclic coverings_, Conference on the Topology of Manifolds (1968),
   Section 1.
-* C. H. Taubes, *The Seiberg–Witten and Gromov invariants*, Math. Res. Lett. 2 (1995), 221–238.
+* C. H. Taubes, _The Seiberg–Witten and Gromov invariants_, Math. Res. Lett. 2 (1995), 221–238.
 -/
 
 public section
@@ -101,9 +119,10 @@ section Cap
 variable {F : Type w} [TopologicalSpace F] (φ : F ≃ₜ F)
   {C : Type u} [Category.{v} C] [Abelian C] [HasCoproducts.{w} C] {R S T M N : C}
 
-/-- **Classes of a mapping torus on its infinite cyclic cover**: the pullback of a class `α` of
-`T_φ` along the covering map `F × ℝ → T_φ` is the pullback, along the projection `F × ℝ → F`, of
-the restriction `i^*α` of `α` to the fibre. -/
+/-- *Classes of a mapping torus on its infinite cyclic cover*: the pullback of a class {lean}`α` of
+$`T_{\varphi}` along the covering map $`F \times \mathbb{R} \to T_{\varphi}` is the pullback, along
+the projection $`F \times \mathbb{R} \to F`, of the restriction $`i^*\alpha` of {lean}`α` to the
+fibre. -/
 theorem singularCohomologyMap_coverMap (k : Type*) [Ring k] [Linear k C] (p : ℕ)
     (α : (TopCat.of (MappingTorus φ)).singularCohomology R k M p) :
     TopCat.singularCohomologyMap (TopCat.ofHom (coverMap φ)) p α =
@@ -126,11 +145,11 @@ variable [MonoidalCategory C] [MonoidalPreadditive C]
   [∀ J : Type w, PreservesColimitsOfShape (Discrete J) (tensorLeft M)]
 
 /-! The Alexander–Whitney diagonals and coefficient pairings of the cylinder and of the mapping
-torus, typed through `singularChainComplexFunctor` as are the maps of the cyclic cover sequence,
-and their compatibility with those maps. -/
+torus, typed through {name}`singularChainComplexFunctor` as are the maps of the cyclic cover
+sequence, and their compatibility with those maps. -/
 
 variable (F) in
-/-- The Alexander–Whitney diagonal of the cylinder `F × ℝ`. -/
+/-- The Alexander–Whitney diagonal of the cylinder $`F \times \mathbb{R}`. -/
 private abbrev cylinderDiagonal (u : T ⟶ R ⊗ S) :
     ((singularChainComplexFunctor C).obj T).obj (TopCat.of (F × ℝ)) ⟶
       HomologicalComplex.tensorObj
@@ -147,7 +166,7 @@ private abbrev torusDiagonal (u : T ⟶ R ⊗ S) :
   (TopCat.of (MappingTorus φ)).alexanderWhitneyDiagonal u
 
 variable (F) in
-/-- The coefficient pairing on the singular chains of the cylinder `F × ℝ`. -/
+/-- The coefficient pairing on the singular chains of the cylinder $`F \times \mathbb{R}`. -/
 private abbrev cylinderPairing (μ : M ⊗ S ⟶ N) :
     ((tensorLeft M).mapHomologicalComplex _).obj
         (((singularChainComplexFunctor C).obj S).obj (TopCat.of (F × ℝ))) ⟶
@@ -162,7 +181,7 @@ private abbrev torusPairing (μ : M ⊗ S ⟶ N) :
   (TopCat.toSSet.obj (TopCat.of (MappingTorus φ))).chainComplexPairing μ
 
 /-- The diagonal of the cylinder followed by the covering map on the first factor intertwines
-`𝟙 - τ_*` on the source with `𝟙 - τ_*` on the second factor. -/
+$`\mathbb{1} - \tau_*` on the source with $`\mathbb{1} - \tau_*` on the second factor. -/
 private lemma id_sub_deckChainMap_comp_cylinderDiagonal (u : T ⟶ R ⊗ S) :
     (𝟙 _ - deckChainMap φ T) ≫ cylinderDiagonal F u ≫
         HomologicalComplex.tensorHom (coverChainMap φ R) (𝟙 _) =
@@ -198,7 +217,7 @@ private lemma coverChainMap_comp_torusDiagonal (u : T ⟶ R ⊗ S) :
     exact TopCat.alexanderWhitneyDiagonal_naturality _ u
   rw [hcover, Category.assoc, ← mapBifunctorMap_comp, Category.id_comp, Category.comp_id]
 
-/-- The coefficient pairing of the cylinder commutes with `𝟙 - τ_*`. -/
+/-- The coefficient pairing of the cylinder commutes with $`\mathbb{1} - \tau_*`. -/
 private lemma cylinderPairing_comp_id_sub_deckChainMap (μ : M ⊗ S ⟶ N) :
     cylinderPairing F μ ≫ (𝟙 _ - deckChainMap φ N) =
       ((tensorLeft M).mapHomologicalComplex _).map (𝟙 _ - deckChainMap φ S) ≫
@@ -218,10 +237,11 @@ private lemma cylinderPairing_comp_coverChainMap (μ : M ⊗ S ⟶ N) :
   rw [coverChainMap_def, coverChainMap_def]
   exact (SSet.chainComplexPairing_naturality _ μ).symm
 
-/-- **The Wang connecting morphism is a morphism of modules over the cohomology of the mapping
-torus**, up to the Koszul sign: for a class `α ∈ Hᵖ(T_φ)` and a class `x ∈ Hₙ₊₁(T_φ)`,
-`δ (x ⌢ α) = (-1)ᵖ δ x ⌢ i^*α` in `H_q(F)`, where `δ` is the Wang connecting morphism, `i` the
-fibre inclusion and `p + q = n`. -/
+/-- *The Wang connecting morphism is a morphism of modules over the cohomology of the mapping
+torus*, up to the Koszul sign: for a class $`\alpha \in H^p(T_{\varphi})` and a class
+$`x \in H_{n+1}(T_{\varphi})`, $`\delta(x \frown \alpha) = (-1)^p \, \delta(x) \frown i^*\alpha` in
+$`H_q(F)`, where $`\delta` is the Wang connecting morphism, $`i` the fibre inclusion and
+$`p + q = n`. -/
 theorem singularCap_comp_wangδ (k : Type*) [Ring k] [Linear k C] [MonoidalLinear k C]
     (u : T ⟶ R ⊗ S) (μ : M ⊗ S ⟶ N) (p q n : ℕ) (h : p + q = n)
     (α : (TopCat.of (MappingTorus φ)).singularCohomology R k M p) :
@@ -280,11 +300,12 @@ section BaseClass
 -- scaled through the linear structure of `ModuleCat ℤ`.
 attribute [local instance 1100] ModuleCat.instLinear
 
-/-- **Cup products with the base class through the Wang sequence**: there is a sign `s = ±1`, the
-same for every mapping torus, with `⟨v ⌣ [dt], y⟩ = s (-1)ᵖ ⟨i^* v, δ y⟩` for all
-`v ∈ Hᵖ(T_φ; ℤ)` and `y ∈ Hₚ₊₁(T_φ; ℤ)`, where `[dt]` is the base class, `δ` the Wang connecting
-morphism and `i` the fibre inclusion. The sign is `s = -1`, that of
-`TauCeti.MappingTorus.singularKronecker_baseClass_apply_eq_neg`. -/
+/-- *Cup products with the base class through the Wang sequence*: there is a sign $`s = \pm1`, the
+same for every mapping torus, with
+$`\langle v \smile [dt], y\rangle = s\,(-1)^p \langle i^* v, \delta(y)\rangle` for all
+$`v \in H^p(T_{\varphi}; \mathbb{Z})` and $`y \in H_{p+1}(T_{\varphi}; \mathbb{Z})`, where $`[dt]`
+is the base class, $`\delta` the Wang connecting morphism and $`i` the fibre inclusion. The sign is
+$`s = -1`, that of {name}`TauCeti.MappingTorus.singularKronecker_baseClass_apply_eq_neg`. -/
 theorem exists_singularCupPairing_baseClass_apply :
     ∃ s : ℤ, (s = 1 ∨ s = -1) ∧ ∀ {F : Type} [TopologicalSpace F] (φ : F ≃ₜ F) (p : ℕ)
       (y : ((singularHomologyFunctor (ModuleCat.{0} ℤ) (p + 1)).obj
@@ -320,12 +341,14 @@ variable {F E : Type} [TopologicalSpace F] [T2Space F] [NormedAddCommGroup E] [N
   {φ : F ≃ₜ F}
 
 omit [ConnectedSpace F] in
-/-- **The cup product with the base class on a multiple of the fibre class.** Let `F` be a closed
-oriented `(n + 1)`-manifold and `φ : F ≃ₜ F` a homeomorphism. Then there is a sign
-`ε = ±1` such that `⟨v ⌣ [dt], y⟩ = ε d ⟨v, i_*[F]⟩` for every `v ∈ Hⁿ⁺¹(T_φ; ℤ)` and every
-`y ∈ Hₙ₊₂(T_φ; ℤ)` whose image under the Wang connecting morphism `δ` is `d [F]`, where `[dt]` is
-the base class and the fibre class `i_*[F]` is read through the chains with coefficients in
-`ULift ℤ` on which it is built. -/
+/-- *The cup product with the base class on a multiple of the fibre class.* Let {lean}`F` be a
+closed oriented $`(n + 1)`-manifold and {lean}`φ : F ≃ₜ F` a homeomorphism. Then there is a sign
+$`\varepsilon = \pm1` such that
+$`\langle v \smile [dt], y\rangle = \varepsilon\, d\, \langle v, i_*[F]\rangle` for every
+$`v \in H^{n+1}(T_{\varphi}; \mathbb{Z})` and every $`y \in H_{n+2}(T_{\varphi}; \mathbb{Z})` whose
+image under the Wang connecting morphism $`\delta` is $`d\,[F]`, where $`[dt]` is the base class and
+the fibre class $`i_*[F]` is read through the chains with coefficients in {lean}`ULift ℤ` on which
+it is built. -/
 theorem exists_singularCupPairing_baseClass_eq_of_wangδ_eq_zsmul :
     ∃ ε : ℤ, (ε = 1 ∨ ε = -1) ∧
       ∀ (y : ((singularHomologyFunctor (ModuleCat.{0} ℤ) (n + 2)).obj
@@ -360,13 +383,15 @@ theorem exists_singularCupPairing_baseClass_eq_of_wangδ_eq_zsmul :
   refine (congrArg (s * (-1) ^ (n + 1) * ·) e).trans ?_
   ring
 
-/-- **The cup product with the base class evaluates on the fibre.** Let `φ` be a homeomorphism of a
-closed connected oriented `(n + 1)`-manifold `F` preserving its fundamental class. Then there is a
-class `y ∈ Hₙ₊₂(T_φ; ℤ)` with `⟨v ⌣ [dt], y⟩ = ⟨v, i_*[F]⟩` for every `v ∈ Hⁿ⁺¹(T_φ; ℤ)`, where
-`[dt]` is the base class and the fibre class `i_*[F]` is read through the chains with
-coefficients in `ULift ℤ` on which it is built. The class `y` is one whose image under the Wang
-connecting morphism `δ` is `±[F]`. For a surface mapping torus `Y_φ` and a class `v` pairing to one
-with the fibre class this gives `⟨v ⌣ [dt], y⟩ = 1`. -/
+/-- *The cup product with the base class evaluates on the fibre.* Let {lean}`φ` be a homeomorphism
+of a closed connected oriented $`(n + 1)`-manifold {lean}`F` preserving its fundamental class. Then
+there is a class $`y \in H_{n+2}(T_{\varphi}; \mathbb{Z})` with
+$`\langle v \smile [dt], y\rangle = \langle v, i_*[F]\rangle` for every
+$`v \in H^{n+1}(T_{\varphi}; \mathbb{Z})`, where $`[dt]` is the base class and the fibre class
+$`i_*[F]` is read through the chains with coefficients in {lean}`ULift ℤ` on which it is built. The
+class $`y` is one whose image under the Wang connecting morphism $`\delta` is $`\pm[F]`. For a
+surface mapping torus $`Y_{\varphi}` and a class $`v` pairing to one with the fibre class this gives
+$`\langle v \smile [dt], y\rangle = 1`. -/
 theorem exists_singularCupPairing_baseClass_eq_evalFundamentalClass
     (hφ : o.mapFundamentalClass hn ⟨φ, φ.continuous⟩ = o.fundamentalClass hn) :
     ∃ y : ((singularHomologyFunctor (ModuleCat.{0} ℤ) (n + 2)).obj (𝟙_ (ModuleCat.{0} ℤ))).obj

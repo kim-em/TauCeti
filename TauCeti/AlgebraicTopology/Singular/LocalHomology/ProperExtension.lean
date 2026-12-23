@@ -12,39 +12,45 @@ import TauCeti.Analysis.Normed.Module.Ball.Radial.ProperExtension
 import TauCeti.Analysis.Normed.Module.Ball.Retraction
 import TauCeti.Topology.Maps.Proper.Metric
 import TauCeti.Topology.MetricSpace.ProperSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Proper radial extensions preserving local index and local surjectivity
 
-Let `E` and `F` be finite-dimensional real normed spaces of the same dimension `n`, oriented by
-homological orientations `o` and `o'` (`TauCeti.HomologicalOrientation`). If `f : E → F` is a
-continuous map for which `x` is the only solution of `f z = f x` in the ball of radius `r` about
-`x`, and `f` stays at distance at least `δ > 0` from `f x` on the sphere of radius `r`, then the
-proper radial extension (`ContinuousOn.exists_isProperMap_eqOn_closedBall_and_le_norm_sub`) yields
-a proper map `g : E → F` agreeing with `f` on the closed ball whose global degree equals the local
-index of `f` at `x`
-(`TauCeti.HomologicalOrientation.exists_isProperMap_eqOn_localIndex_eq_degree`).
+Let $`E` and $`F` be finite-dimensional real normed spaces of the same dimension $`n`, oriented by
+homological orientations $`o` and $`o'` ({name}`TauCeti.HomologicalOrientation`). If $`f : E \to F`
+is a continuous map for which $`x` is the only solution of $`f(z) = f(x)` in the ball of radius $`r`
+about $`x`, and $`f` stays at distance at least $`\delta > 0` from $`f(x)` on the sphere of radius
+$`r`, then the proper radial extension
+({name}`ContinuousOn.exists_isProperMap_eqOn_closedBall_and_le_norm_sub`) yields a proper map
+$`g : E \to F` agreeing with $`f` on the closed ball whose global degree equals the local index of
+$`f` at $`x`
+({forward}`TauCeti.HomologicalOrientation.exists_isProperMap_eqOn_localIndex_eq_degree`).
 
 Two consequences follow:
 
-* **Local surjectivity at a point of nonzero local index.** If `o.localIndex o' f x ≠ 0`, then `f`
-  carries every neighbourhood of `x` to a neighbourhood of `f x`
-  (`TauCeti.HomologicalOrientation.image_mem_nhds_of_localIndex_ne_zero`).
-* **Perturbation by a small linear term.** For a self-map `f : E → E` and a small real scalar `ε`
-  with `|ε| * r < δ`, the straight-line homotopy between the proper extension `g` and its radial
-  perturbation `g + ε • ρ(· - x)` keeps the fibre over `f x` inside `I × closedBall x r`, so the
-  perturbed map is proper, agrees with `f + ε • (· - x)` on the closed ball, and still has degree
-  equal to the local index of `f` at `x`
-  (`TauCeti.HomologicalOrientation.exists_isProperMap_localIndex_eq_degree`).
+* *Local surjectivity at a point of nonzero local index.* If
+  $`\operatorname{localIndex}_{o, o'}(f, x) \ne 0`, then $`f` carries every neighbourhood of $`x` to
+  a neighbourhood of $`f(x)`
+  ({forward}`TauCeti.HomologicalOrientation.image_mem_nhds_of_localIndex_ne_zero`).
+* *Perturbation by a small linear term.* For a self-map $`f : E \to E` and a small real scalar
+  $`\varepsilon` with $`|\varepsilon| \cdot r < \delta`, the straight-line homotopy between the
+  proper extension $`g` and its radial perturbation $`g + \varepsilon \cdot \rho(\cdot - x)` keeps
+  the fibre over $`f(x)` inside $`I \times \operatorname{closedBall}(x, r)`, so the perturbed map is
+  proper, agrees with $`f + \varepsilon \cdot (\cdot - x)` on the closed ball, and still has degree
+  equal to the local index of $`f` at $`x`
+  ({forward}`TauCeti.HomologicalOrientation.exists_isProperMap_localIndex_eq_degree`).
 
 ## Main results
 
-* `TauCeti.HomologicalOrientation.exists_isProperMap_eqOn_localIndex_eq_degree`: proper radial
-  extension from an isolating closed ball whose degree equals the local index.
-* `TauCeti.HomologicalOrientation.image_mem_nhds_of_localIndex_ne_zero`: a map with nonzero local
-  index at `x` maps every neighbourhood of `x` to a neighbourhood of `f x`.
-* `TauCeti.HomologicalOrientation.exists_isProperMap_localIndex_eq_degree`: proper radial
-  extension of `f + ε • (· - x)` preserving the local index as global degree.
+* {forward}`TauCeti.HomologicalOrientation.exists_isProperMap_eqOn_localIndex_eq_degree`: proper
+  radial extension from an isolating closed ball whose degree equals the local index.
+* {forward}`TauCeti.HomologicalOrientation.image_mem_nhds_of_localIndex_ne_zero`: a map with nonzero
+  local index at $`x` maps every neighbourhood of $`x` to a neighbourhood of $`f(x)`.
+* {forward}`TauCeti.HomologicalOrientation.exists_isProperMap_localIndex_eq_degree`: proper radial
+  extension of $`f + \varepsilon \cdot (\cdot - x)` preserving the local index as global degree.
 -/
 
 public section
@@ -63,11 +69,12 @@ variable {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] {n : ℕ}
   (o : HomologicalOrientation E E n) (o' : HomologicalOrientation F F n)
 
-/-- If `x` is the only solution of `f z = f x` in the ball of radius `r` about `x`, and `f` stays
-at distance at least `δ > 0` from `f x` on the sphere of radius `r`, then `f` agrees on the closed
-ball with a proper map `g` which stays at distance at least `δ` from `f x` outside the open ball,
-whose fibre over each value `y` within `δ` of `f x` is the set of solutions of `f z = y` in the
-open ball, and the local index of `f` at `x` is the degree of `g`. -/
+/-- If {lean}`x` is the only solution of $`f(z) = f(x)` in the ball of radius {lean}`r` about
+{lean}`x`, and {lean}`f` stays at distance at least $`\delta > 0` from {lean}`f x` on the sphere of
+radius {lean}`r`, then {lean}`f` agrees on the closed ball with a proper map $`g` which stays at
+distance at least {lean}`δ` from {lean}`f x` outside the open ball, whose fibre over each value $`y`
+within {lean}`δ` of {lean}`f x` is the set of solutions of $`f(z) = y` in the open ball, and the
+local index of {lean}`f` at {lean}`x` is the degree of $`g`. -/
 theorem exists_isProperMap_eqOn_localIndex_eq_degree (hE : finrank ℝ E = n) (hF : finrank ℝ F = n)
     {f : C(E, F)} {x : E} {r δ : ℝ} (hr : 0 ≤ r) (hδ : 0 < δ)
     (hfδ : ∀ z ∈ sphere x r, δ ≤ ‖f z - f x‖) (hiso : ∀ z ∈ ball x r, f z = f x → z = x) :
@@ -94,8 +101,9 @@ theorem exists_isProperMap_eqOn_localIndex_eq_degree (hE : finrank ℝ E = n) (h
   rw [o.localIndex_congr o' hF hgf_nhds.symm, ← o.localDegree_eq_localIndex o' hE hF g hfib₀,
     o.localDegree_eq_degree o' hE hF hgp]
 
-/-- **Local surjectivity at a point of nonzero local index.** A continuous map `f : E → F` with
-nonzero local index at `x` carries every neighbourhood of `x` to a neighbourhood of `f x`. -/
+/-- *Local surjectivity at a point of nonzero local index.* A continuous map $`f : E \to F` with
+nonzero local index at {lean}`x` carries every neighbourhood of {lean}`x` to a neighbourhood of
+{lean}`f x`. -/
 theorem image_mem_nhds_of_localIndex_ne_zero (hF : finrank ℝ F = n) {f : C(E, F)} {x : E}
     (hf : o.localIndex o' f x ≠ 0) {U : Set E} (hU : U ∈ 𝓝 x) : f '' U ∈ 𝓝 (f x) := by
   have hE : finrank ℝ E = n := by_contra fun hne ↦
@@ -121,11 +129,13 @@ section SelfMap
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {n : ℕ}
   (o o' : HomologicalOrientation E E n)
 
-/-- Near a point `x` which is the only solution of `f z = f x` in the ball of radius `r`, with `f`
-at distance at least `δ` from `f x` on the sphere of radius `r`, the map `f` and the map
-`f + ε • (· - x)`, for `|ε| * r < δ`, are related by a proper homotopy: there is a proper map `G`
-whose degree is the local index of `f` at `x`, equal to `f + ε • (· - x)` on the closed ball, and
-at distance at least `δ - |ε| * r` from `f x` outside the open ball. -/
+/-- Near a point {lean}`x` which is the only solution of $`f(z) = f(x)` in the ball of radius
+{lean}`r`, with {lean}`f` at distance at least {lean}`δ` from {lean}`f x` on the sphere of radius
+{lean}`r`, the map {lean}`f` and the map $`f + \varepsilon \cdot (\cdot - x)`, for
+$`|\varepsilon| \cdot r < \delta`, are related by a proper homotopy: there is a proper map $`G`
+whose degree is the local index of {lean}`f` at {lean}`x`, equal to
+$`f + \varepsilon \cdot (\cdot - x)` on the closed ball, and at distance at least
+$`\delta - |\varepsilon| \cdot r` from {lean}`f x` outside the open ball. -/
 theorem exists_isProperMap_localIndex_eq_degree (hE : finrank ℝ E = n) {f : C(E, E)} {x : E}
     {r δ ε : ℝ} (hr : 0 ≤ r) (hfδ : ∀ z ∈ sphere x r, δ ≤ ‖f z - f x‖)
     (hiso : ∀ z ∈ ball x r, f z = f x → z = x) (hε : |ε| * r < δ) :

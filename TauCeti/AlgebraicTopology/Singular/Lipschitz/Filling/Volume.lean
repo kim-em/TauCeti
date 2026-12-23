@@ -7,6 +7,8 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Lipschitz.Mass
 
+set_option doc.verso true
+
 /-!
 # Filling volumes of Lipschitz singular chains
 
@@ -14,7 +16,7 @@ A chain's filling volume is the infimum of masses of chains with the given bound
 The infimum is infinite when there is no filling. Taking the supremum over
 bounded-mass cycles defines the filling volume function of a space.
 
-See Leuzinger and Young, *Filling functions of arithmetic groups*, §2.4, p. 16.
+See Leuzinger and Young, _Filling functions of arithmetic groups_, §2.4, p. 16.
 -/
 
 public section
@@ -33,7 +35,7 @@ section Fillings
 
 variable {Y : Type u} [PseudoEMetricSpace Y] {n : ℕ}
 
-/-- A filling of a degree-`n` chain is a degree-`n + 1` chain with that boundary. -/
+/-- A filling of a degree-{lean}`n` chain is a degree-$`n + 1` chain with that boundary. -/
 def lipschitzChainFillings (c : (lipschitzSingularChainComplex Y).X n) :
     Set ((lipschitzSingularChainComplex Y).X (n + 1)) :=
   {b | (lipschitzSingularChainComplex Y).d (n + 1) n b = c}
@@ -136,8 +138,8 @@ theorem _root_.LipschitzWith.lipschitzChainFillingVolume_map_le {K : ℝ≥0} {g
     · exact (pow_ne_zero _ (by exact_mod_cast hp.ne') hzero).elim
     · exact ⟨⟨b, hb⟩⟩
 
-/-- The degree-`n + 1` filling volume function is the supremum of the filling volumes of
-degree-`n` cycles with mass at most `V`. -/
+/-- The degree-$`n + 1` filling volume function is the supremum of the filling volumes of
+degree-{lean}`n` cycles with mass at most {lean}`V`. -/
 def lipschitzFillingVolumeFunction (Y : Type u) [EMetricSpace Y] [MeasurableSpace Y]
     [BorelSpace Y] (n : ℕ) (V : ℝ≥0∞) : ℝ≥0∞ :=
   ⨆ (c : (lipschitzSingularChainComplex Y).X n)

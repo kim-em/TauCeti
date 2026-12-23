@@ -6,28 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.Singular.Triple.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Freeness of relative homology along a filtration of a space
 
-Let `X : ℤ → Set Y` be an increasing family of subsets of a topological space `Y`, and let `V` be
-a module over a principal ideal ring `k` without zero divisors, such as `ℤ` (in any universe). For
-`a ≤ b`, the relative homology `Hₙ(X b, X a; V)` is free as soon as every step
-`(X (q + 1), X q)`, `a ≤ q < b`, has free homology in degree `n` and vanishing homology in degree
-`n + 1` (`Monotone.free_singularHomology_ofInclusion_of_forall_mem_Ico`). No rank needs to be
+Let $`X : \mathbb{Z} \to \operatorname{Set}(Y)` be an increasing family of subsets of a topological
+space $`Y`, and let $`V` be a module over a principal ideal ring $`k` without zero divisors, such as
+$`\mathbb{Z}` (in any universe). For $`a \le b`, the relative homology $`H_n(X(b), X(a); V)` is free
+as soon as every step $`(X(q + 1), X(q))`, $`a \le q < b`, has free homology in degree $`n` and
+vanishing homology in degree $`n + 1`
+({forward}`Monotone.free_singularHomology_ofInclusion_of_forall_mem_Ico`). No rank needs to be
 finite.
 
 This is the integral counterpart of the vanishing and finiteness statements along a filtration,
-`Monotone.isZero_singularHomology_ofInclusion_of_forall_mem_Ico` and
-`Monotone.finite_singularHomology_ofInclusion_of_forall_mem_Ico`. Induction on `b` adds one step at
-a time through the long exact sequence of the triple `(X (q + 1), X q, X a)`
-(`TauCeti.TopTriple.free_singularHomology_totalPair`).
+{name (scope := "TauCeti.AlgebraicTopology.Singular.FilteredSpace.Basic")}`Monotone.isZero_singularHomology_ofInclusion_of_forall_mem_Ico`
+and
+{name (scope := "TauCeti.AlgebraicTopology.Singular.FilteredSpace.Finrank")}`Monotone.finite_singularHomology_ofInclusion_of_forall_mem_Ico`.
+Induction on $`b` adds one step at a time through the long exact sequence of the triple
+$`(X(q + 1), X(q), X(a))` ({name}`TauCeti.TopTriple.free_singularHomology_totalPair`).
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.1, the long exact sequence of a triple.
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Section 5.
 -/
 
@@ -46,10 +51,10 @@ open TauCeti
 variable {Y : TopCat.{w}} {X : ℤ → Set Y} (hX : Monotone X) {k : Type*} [Ring k]
   [NoZeroDivisors k] [IsPrincipalIdealRing k] (V : ModuleCat.{w} k)
 
-/-- **Freeness along a filtration.** Over a principal ideal ring without zero divisors (in any
-universe, including `ℤ`), if every step `(X (q + 1), X q)`, `a ≤ q < b`, has free relative homology
-in degree `n` and vanishing relative homology in degree `n + 1`, then `Hₙ(X b, X a)` is free, with
-no finiteness assumption on any rank. -/
+/-- *Freeness along a filtration.* Over a principal ideal ring without zero divisors (in any
+universe, including $`\mathbb{Z}`), if every step $`(X(q + 1), X(q))`, $`a \le q < b`, has free
+relative homology in degree {lean}`n` and vanishing relative homology in degree $`n + 1`, then
+$`H_n(X b, X a)` is free, with no finiteness assumption on any rank. -/
 theorem free_singularHomology_ofInclusion_of_forall_mem_Ico {a b : ℤ} (hab : a ≤ b) (n : ℕ)
     (hfree : ∀ q ∈ Finset.Ico a b, Module.Free k
       ((TopPair.ofInclusion (hX (lt_add_one q).le)).singularHomology V n : ModuleCat k))

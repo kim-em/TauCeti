@@ -19,84 +19,97 @@ public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Basic
 public import TauCeti.AlgebraicTopology.Singular.Reduced
 import TauCeti.Algebra.Category.ModuleCat.SpanSingleton
 import TauCeti.Topology.Homotopy.Punctured.StarConvex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative homology of the Thom pair of a product bundle
 
-Let `B` be a topological space and `F` a real normed space of finite dimension `r`. The product
-bundle `B × F → B` has Thom pair `(B × F, B × (F ∖ {0}))` (`TauCeti.prodThomPair`). This file
-computes its relative singular homology with coefficients in an object `R` of an abelian category:
-it vanishes below the rank (`TauCeti.isZero_singularHomology_prodThomPair`), and in degree `n + r`
-it is the singular homology of the base in degree `n`
-(`TauCeti.prodThomPairSingularHomologyIso`), naturally in the base
-(`TauCeti.prodThomPairSingularHomologyIso_hom_naturality`). In particular
-`H_r(B × F, B × (F ∖ {0})) ≅ H₀(B)`. This is the local, product case of the Thom isomorphism in
-homology, the case of a single trivializing open set in its proof by Mayer–Vietoris over unions
-of trivializing open sets.
+Let $`B` be a topological space and $`F` a real normed space of finite dimension $`r`. The product
+bundle $`B \times F \to B` has Thom pair $`(B \times F, B \times (F \setminus \{0\}))`
+({forward}`TauCeti.prodThomPair`). This file computes its relative singular homology with
+coefficients in an object $`R` of an abelian category: it vanishes below the rank
+({forward}`TauCeti.isZero_singularHomology_prodThomPair`), and in degree $`n + r` it is the singular
+homology of the base in degree $`n` ({forward}`TauCeti.prodThomPairSingularHomologyIso`), naturally
+in the base ({forward}`TauCeti.prodThomPairSingularHomologyIso_hom_naturality`). In particular
+$`H_r(B \times F, B \times (F \setminus \{0\})) \cong H_0(B)`. This is the local, product case of
+the Thom isomorphism in homology, the case of a single trivializing open set in its proof by
+Mayer–Vietoris over unions of trivializing open sets.
 
-The computation removes one dimension of `F` at a time. Let `W ⊆ W'` be subspaces of `F` with
-`W = W' ∩ ker φ` for a linear functional `φ` and a vector `v ∈ W'` with `φ v = 1`, so `W'` is
-spanned by `W` and `v`. The set `B × (F ∖ W)` is the union of the two open sets
-`B × (F ∖ {x ∈ W' | φ x ≤ 0})` and `B × (F ∖ {x ∈ W' | 0 ≤ φ x})`, whose intersection is
-`B × (F ∖ W')`. The complement in `F` of each closed half-subspace is star-convex, about `v` and
-`-v` respectively, so the fibrewise straight-line homotopy kills the relative homology of
-`B × F` modulo either open set. The relative Mayer–Vietoris sequence of the two open sets
-(`TopCat.relativeMayerVietorisδ`) then identifies `Hₙ₊₁(B × F, B × (F ∖ W))` with
-`Hₙ(B × F, B × (F ∖ W'))`, and shows that `H₀(B × F, B × (F ∖ W))` vanishes. Starting from
-`W = 0` and repeating `r` times reaches `W = F`, where the subspace is empty, and
-`B × F → B` is a homotopy equivalence. This chain of steps is the general computation
-`TauCeti.subspaceComplPairSingularHomologyIso` for the projection `B × F → F`.
+The computation removes one dimension of $`F` at a time. Let $`W \subseteq W'` be subspaces of $`F`
+with $`W = W' \cap \ker \varphi` for a linear functional $`\varphi` and a vector $`v \in W'` with
+$`\varphi v = 1`, so $`W'` is spanned by $`W` and $`v`. The set $`B \times (F \setminus W)` is the
+union of the two open sets $`B \times (F \setminus \{x \in W' \mid \varphi(x) \le 0\})` and
+$`B \times (F \setminus \{x \in W' \mid 0 \le \varphi(x)\})`, whose intersection is
+$`B \times (F \setminus W')`. The complement in $`F` of each closed half-subspace is star-convex,
+about $`v` and $`-v` respectively, so the fibrewise straight-line homotopy kills the relative
+homology of $`B \times F` modulo either open set. The relative Mayer–Vietoris sequence of the two
+open sets ({name}`TopCat.relativeMayerVietorisδ`) then identifies
+$`H_{n+1}(B \times F, B \times (F \setminus W))` with $`H_n(B \times F, B \times (F \setminus W'))`,
+and shows that $`H_0(B \times F, B \times (F \setminus W))` vanishes. Starting from $`W = 0` and
+repeating $`r` times reaches $`W = F`, where the subspace is empty, and $`B \times F \to B` is a
+homotopy equivalence. This chain of steps is the general computation
+{name}`TauCeti.subspaceComplPairSingularHomologyIso` for the projection $`B \times F \to F`.
 
-The isomorphism is built from a choice of such a step for each proper subspace of `F`
-(`Submodule.lineExtension`), made independently of `B`; for these choices it is natural in `B`.
+The isomorphism is built from a choice of such a step for each proper subspace of $`F`
+({name}`Submodule.lineExtension`), made independently of $`B`; for these choices it is natural in
+$`B`.
 
 ## Main definitions and results
 
-* `TauCeti.prodThomPair`: the pair `(B × F, B × (F ∖ {0}))`.
-* `TauCeti.prodThomPairMap`: the map of pairs induced by a continuous map of the bases.
-* `TauCeti.prodThomPairFiberMap`: the inclusion of the fibre pair `(F, F ∖ {0})` over a point.
-* `TauCeti.prodThomPairSnd`: the projection onto the fibre pair, a retraction of each fibre
-  inclusion (`TauCeti.prodThomPairFiberMap_comp_prodThomPairSnd`).
-* `TauCeti.complZeroPairIsoProdThomPair`: over a point, the fibre inclusion is an isomorphism of
-  pairs.
+* {forward}`TauCeti.prodThomPair`: the pair $`(B \times F, B \times (F \setminus \{0\}))`.
+* {forward}`TauCeti.prodThomPairMap`: the map of pairs induced by a continuous map of the bases.
+* {forward}`TauCeti.prodThomPairFiberMap`: the inclusion of the fibre pair $`(F, F \setminus \{0\})`
+  over a point.
+* {forward}`TauCeti.prodThomPairSnd`: the projection onto the fibre pair, a retraction of each fibre
+  inclusion ({forward}`TauCeti.prodThomPairFiberMap_comp_prodThomPairSnd`).
+* {forward}`TauCeti.complZeroPairIsoProdThomPair`: over a point, the fibre inclusion is an
+  isomorphism of pairs.
 
-* `TauCeti.prodThomPairProj`, `TauCeti.prodThomPairPuncturedProj`: the projections
-  `B × F → B` and `B × (F ∖ {0}) → B`.
-* `TauCeti.prodThomPairPuncturedSection`: the section `b ↦ (b, x)` of the punctured product
-  bundle, for `x ≠ 0`.
-* `TauCeti.prodThomPairPuncturedHomotopyEquiv`: for `e : F ≃L[ℝ] ℝᵈ⁺¹`, the punctured product
-  `B × (F ∖ {0})` is homotopy equivalent to `Sᵈ × B` by `(b, x) ↦ (e x / ‖e x‖, b)`.
-* `TauCeti.prodThomPairPuncturedHomotopyEquivSphere`: the same without coordinates,
-  `B × (F ∖ {0}) ≃ₕ S × B` for `S` the unit sphere of `F`.
-* `TauCeti.shortExact_singularHomology_prodThomPair`: the long exact sequence of the Thom pair
-  breaks up into short exact sequences
-  `0 ⟶ Hₘ₊₁(B × F, B × (F ∖ {0})) ⟶ Hₘ(B × (F ∖ {0})) ⟶ Hₘ(B × F) ⟶ 0`, since the punctured
-  product bundle has a section.
-* `TauCeti.isZero_singularHomology_prodThomPair`: `Hₙ(B × F, B × (F ∖ {0})) = 0` for
-  `n < dim F`.
-* `TauCeti.prodThomPairSingularHomologyIso`: `Hₙ₊ᵣ(B × F, B × (F ∖ {0})) ≅ Hₙ(B)`, `r = dim F`.
-* `TauCeti.prodThomPairSingularHomologyIso_hom_naturality`,
-  `TauCeti.prodThomPairSingularHomologyIso_inv_naturality`: its naturality in the base.
-* `TauCeti.complZeroPairPointHom`: the isomorphism `R ≅ Hᵣ(F, F ∖ {0})` given by the class of
-  the point under `Hᵣ(F, F ∖ {0}) ≅ H₀(pt)`; the fibre inclusion over `b` carries it to the class of
-  `b` (`TauCeti.complZeroPairPointHom_comp_singularHomologyMap_prodThomPairFiberMap`).
-* `TauCeti.isLocalOrientation_complZeroPairPointHom_one`: with integral coefficients the point
-  class of `1` is a local orientation of `(F, F ∖ {0})`.
-* `TauCeti.complZeroPairPointCoord`: the coordinate of a fibre class relative to the point
-  class of `1`, which generates `Hᵣ(F, F ∖ {0}; K)` (`TauCeti.span_complZeroPairPointHom_one`).
-  Over a Dedekind-finite ring, a class generates precisely when its coordinate is a unit
-  (`TauCeti.isUnit_complZeroPairPointCoord_iff`), giving its expression as a unit multiple of
-  the point class (`TauCeti.exists_eq_units_smul_complZeroPairPointHom_one`).
-* `TauCeti.singularHomologyMap_prodThomPairFiberMap_eq_of_joined`: fibre inclusions over points
-  joined by a path agree on `Hᵣ`.
-* `TauCeti.singularHomology_prodThomPair_hom_ext`: morphisms out of
-  `Hᵣ(B × F, B × (F ∖ {0}))` are determined by their restrictions to the fibre pairs.
+* {forward}`TauCeti.prodThomPairProj`, {forward}`TauCeti.prodThomPairPuncturedProj`: the projections
+  $`B \times F \to B` and $`B \times (F \setminus \{0\}) \to B`.
+* {forward}`TauCeti.prodThomPairPuncturedSection`: the section $`b \mapsto (b, x)` of the punctured
+  product bundle, for $`x \ne 0`.
+* {forward}`TauCeti.prodThomPairPuncturedHomotopyEquiv`: for a continuous $`\mathbb{R}`-linear
+  equivalence $`e` from $`F` to $`\mathbb{R}^{d+1}`, the punctured product
+  $`B \times (F \setminus \{0\})` is homotopy equivalent to $`S^d \times B` by
+  $`(b, x) \mapsto (e x / \|e x\|, b)`.
+* {forward}`TauCeti.prodThomPairPuncturedHomotopyEquivSphere`: the same without coordinates,
+  $`B \times (F \setminus \{0\}) \simeq_h S \times B` for $`S` the unit sphere of $`F`.
+* {forward}`TauCeti.shortExact_singularHomology_prodThomPair`: the long exact sequence of the Thom
+  pair breaks up into short exact sequences
+  $`0 \to H_{m+1}(B \times F, B \times (F \setminus \{0\})) \to H_m(B \times (F \setminus \{0\})) \to H_m(B \times F) \to 0`,
+  since the punctured product bundle has a section.
+* {forward}`TauCeti.isZero_singularHomology_prodThomPair`:
+  $`H_n(B \times F, B \times (F \setminus \{0\})) = 0` for $`n < \dim F`.
+* {forward}`TauCeti.prodThomPairSingularHomologyIso`:
+  $`H_{n+r}(B \times F, B \times (F \setminus \{0\})) \cong H_n(B)`, $`r = \dim F`.
+* {forward}`TauCeti.prodThomPairSingularHomologyIso_hom_naturality`,
+  {forward}`TauCeti.prodThomPairSingularHomologyIso_inv_naturality`: its naturality in the base.
+* {forward}`TauCeti.complZeroPairPointHom`: the isomorphism $`R \cong H_r(F, F \setminus \{0\})`
+  given by the class of the point under $`H_r(F, F \setminus \{0\}) \cong H_0(\mathrm{pt})`; the
+  fibre inclusion over $`b` carries it to the class of $`b`
+  ({forward}`TauCeti.complZeroPairPointHom_comp_singularHomologyMap_prodThomPairFiberMap`).
+* {forward}`TauCeti.isLocalOrientation_complZeroPairPointHom_one`: with integral coefficients the
+  point class of $`1` is a local orientation of $`(F, F \setminus \{0\})`.
+* {forward}`TauCeti.complZeroPairPointCoord`: the coordinate of a fibre class relative to the point
+  class of $`1`, which generates $`H_r(F, F \setminus \{0\}; K)`
+  ({forward}`TauCeti.span_complZeroPairPointHom_one`). Over a Dedekind-finite ring, a class
+  generates precisely when its coordinate is a unit
+  ({forward}`TauCeti.isUnit_complZeroPairPointCoord_iff`), giving its expression as a unit multiple
+  of the point class ({forward}`TauCeti.exists_eq_units_smul_complZeroPairPointHom_one`).
+* {forward}`TauCeti.singularHomologyMap_prodThomPairFiberMap_eq_of_joined`: fibre inclusions over
+  points joined by a path agree on $`H_r`.
+* {forward}`TauCeti.singularHomology_prodThomPair_hom_ext`: morphisms out of
+  $`H_r(B \times F, B \times (F \setminus \{0\}))` are determined by their restrictions to the fibre
+  pairs.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 4.D, Theorem 4D.10 and its proof (the Thom
+* A. Hatcher, _Algebraic Topology_, Section 4.D, Theorem 4D.10 and its proof (the Thom
   isomorphism, first over a trivializing open set and then by Mayer–Vietoris).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §10.
 -/
 
@@ -114,14 +127,16 @@ section Defs
 
 variable (B : Type w) [TopologicalSpace B] (F : Type w) [TopologicalSpace F] [Zero F]
 
-/-- The Thom pair `(B × F, B × (F ∖ {0}))` of the product bundle `B × F → B`. -/
+/-- The Thom pair $`(B \times F, B \times (F \setminus \{0\}))` of the product bundle
+$`B \times F \to B`. -/
 abbrev prodThomPair : TopPair.{w} :=
   TopPair.ofSubset (X := TopCat.of (B × F)) {p | p.2 ≠ 0}
 
 variable {B} {B' : Type w} [TopologicalSpace B'] {B'' : Type w} [TopologicalSpace B'']
 
-/-- The map of Thom pairs of product bundles `(B × F, B × (F ∖ {0})) ⟶ (B' × F, B' × (F ∖ {0}))`
-induced by a continuous map `g : B → B'` of the bases. -/
+/-- The map of Thom pairs of product bundles
+$`(B \times F, B \times (F \setminus \{0\})) \to (B' \times F, B' \times (F \setminus \{0\}))`
+induced by a continuous map $`g : B \to B'` of the bases. -/
 def prodThomPairMap (g : C(B, B')) : prodThomPair B F ⟶ prodThomPair B' F :=
   TopPair.ofSubsetMap (TopCat.ofHom (g.prodMap (ContinuousMap.id F))) fun _ hp ↦ hp
 
@@ -143,8 +158,8 @@ lemma prodThomPairMap_comp (g : C(B, B')) (g' : C(B', B'')) :
     prodThomPairMap F (g'.comp g) = prodThomPairMap F g ≫ prodThomPairMap F g' :=
   (TopPair.ofSubsetMap_comp_ofSubsetMap_of_comp_eq _ _ _ (by ext <;> rfl)).symm
 
-/-- The inclusion `(F, F ∖ {0}) ⟶ (B × F, B × (F ∖ {0}))` of the fibre pair over `b` into the Thom
-pair of the product bundle. -/
+/-- The inclusion $`(F, F \setminus \{0\}) \to (B \times F, B \times (F \setminus \{0\}))` of the
+fibre pair over {lean}`b` into the Thom pair of the product bundle. -/
 def prodThomPairFiberMap (b : B) :
     TopPair.ofSubset (X := TopCat.of F) ({0}ᶜ : Set F) ⟶ prodThomPair B F :=
   TopPair.ofSubsetMap (TopCat.ofHom ⟨fun x ↦ (b, x), by fun_prop⟩) fun _ hx ↦ hx
@@ -154,16 +169,16 @@ lemma prodThomPairFiberMap_fst_apply (b : B) (x : F) :
     TopPair.Hom.fst (prodThomPairFiberMap F b) x = (b, x) :=
   TopPair.ofSubsetMap_fst_apply _ _ _
 
-/-- The map of Thom pairs induced by a map of the bases carries the fibre over `b` to the fibre
-over `g b`. -/
+/-- The map of Thom pairs induced by a map of the bases carries the fibre over {lean}`b` to the
+fibre over {lean}`g b`. -/
 @[reassoc (attr := simp)]
 lemma prodThomPairFiberMap_comp_prodThomPairMap (b : B) (g : C(B, B')) :
     prodThomPairFiberMap F b ≫ prodThomPairMap F g = prodThomPairFiberMap F (g b) :=
   TopPair.ofSubsetMap_comp_ofSubsetMap_of_comp_eq _ _ _ (by ext <;> rfl)
 
 variable (B) in
-/-- The projection `(B × F, B × (F ∖ {0})) ⟶ (F, F ∖ {0})` of the Thom pair of the product bundle
-onto its fibre pair. -/
+/-- The projection $`(B \times F, B \times (F \setminus \{0\})) \to (F, F \setminus \{0\})` of the
+Thom pair of the product bundle onto its fibre pair. -/
 def prodThomPairSnd :
     prodThomPair B F ⟶ TopPair.ofSubset (X := TopCat.of F) ({0}ᶜ : Set F) :=
   TopPair.ofSubsetMap (TopCat.ofHom ⟨Prod.snd, continuous_snd⟩) fun _ hp ↦ hp
@@ -188,8 +203,8 @@ theorem prodThomPairSnd_comp_prodThomPairFiberMap :
     (prodThomPairFiberMap_fst_apply F _ _).trans
       (congrArg (Prod.mk PUnit.unit) (prodThomPairSnd_fst_apply F p)))
 
-/-- Over a point, the fibre inclusion is an isomorphism from the pair `(F, F ∖ {0})` onto the Thom
-pair of the product bundle, with inverse the projection to the fibre. -/
+/-- Over a point, the fibre inclusion is an isomorphism from the pair $`(F, F \setminus \{0\})` onto
+the Thom pair of the product bundle, with inverse the projection to the fibre. -/
 @[expose, simps]
 def complZeroPairIsoProdThomPair :
     TopPair.ofSubset (X := TopCat.of F) ({0}ᶜ : Set F) ≅ prodThomPair PUnit.{w + 1} F where
@@ -199,7 +214,7 @@ def complZeroPairIsoProdThomPair :
   inv_hom_id := prodThomPairSnd_comp_prodThomPairFiberMap F
 
 variable (B) in
-/-- The projection `B × F → B` of the product bundle onto its base, as a morphism out of the
+/-- The projection $`B \times F \to B` of the product bundle onto its base, as a morphism out of the
 ambient space of the Thom pair. -/
 def prodThomPairProj : (prodThomPair B F).fst ⟶ TopCat.of B :=
   TopCat.ofHom ContinuousMap.fst
@@ -209,7 +224,8 @@ lemma prodThomPairProj_apply (p : B × F) : prodThomPairProj B F p = p.1 :=
   (rfl)
 
 variable (B) in
-/-- The projection `B × (F ∖ {0}) → B` of the punctured product bundle onto its base. -/
+/-- The projection $`B \times (F \setminus \{0\}) \to B` of the punctured product bundle onto its
+base. -/
 def prodThomPairPuncturedProj : (prodThomPair B F).snd ⟶ TopCat.of B :=
   (prodThomPair B F).map ≫ prodThomPairProj B F
 
@@ -225,8 +241,8 @@ lemma map_comp_prodThomPairProj :
   (rfl)
 
 variable (B) {F} in
-/-- The section `b ↦ (b, x)` of the punctured product bundle `B × (F ∖ {0}) → B`, for a nonzero
-`x : F`. -/
+/-- The section $`b \mapsto (b, x)` of the punctured product bundle
+$`B \times (F \setminus \{0\}) \to B`, for a nonzero $`x : F`. -/
 def prodThomPairPuncturedSection (x : F) (hx : x ≠ 0) : TopCat.of B ⟶ (prodThomPair B F).snd :=
   TopCat.ofHom ⟨fun b ↦ ⟨(b, x), hx⟩, (continuous_id.prodMk continuous_const).subtype_mk _⟩
 
@@ -236,7 +252,7 @@ lemma prodThomPairPuncturedSection_apply (x : F) (hx : x ≠ 0) (b : B) :
   (rfl)
 
 variable {F} in
-/-- The map `b ↦ (b, x)` is a section of the projection of the punctured product bundle. -/
+/-- The map $`b \mapsto (b, x)` is a section of the projection of the punctured product bundle. -/
 @[reassoc (attr := simp)]
 lemma prodThomPairPuncturedSection_comp_prodThomPairPuncturedProj (x : F) (hx : x ≠ 0) :
     prodThomPairPuncturedSection B x hx ≫ prodThomPairPuncturedProj B F = 𝟙 _ :=
@@ -258,7 +274,8 @@ variable {B : Type w} [TopologicalSpace B]
 
 open MonoidalCategory CartesianMonoidalCategory
 
-/-- The punctured product `B × (F ∖ {0})` is `B × (F ∖ {0})` as a product of spaces. -/
+/-- The punctured product $`B \times (F \setminus \{0\})` is $`B \times (F \setminus \{0\})` as a
+product of spaces. -/
 private def prodThomPairPuncturedHomeomorphProd :
     (prodThomPair B F).snd ≃ₜ B × ({0}ᶜ : Set F) where
   toFun p := (p.val.1, ⟨p.val.2, p.property⟩)
@@ -270,15 +287,16 @@ private def prodThomPairPuncturedHomeomorphProd :
   continuous_invFun :=
     (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd)).subtype_mk _
 
-/-- In the coordinates `e`, the punctured product `B × (F ∖ {0})` is `B × (ℝᵈ⁺¹ ∖ {0})`. -/
+/-- In the coordinates {lean}`e`, the punctured product $`B \times (F \setminus \{0\})` is
+$`B \times (\mathbb{R}^{d+1} \setminus \{0\})`. -/
 private def prodThomPairPuncturedHomeomorph (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin (d + 1))) :
     (prodThomPair B F).snd ≃ₜ B × ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1)))) :=
   prodThomPairPuncturedHomeomorphProd.trans
     ((Homeomorph.refl B).prodCongr (e.toHomeomorph.subtype fun x ↦ by simp))
 
 variable (B) in
-/-- `B × (E ∖ {0})` is homotopy equivalent to `S × B`, for `S` the unit sphere of a real normed
-space `E`, by `(b, y) ↦ (y / ‖y‖, b)`. -/
+/-- $`B \times (E \setminus \{0\})` is homotopy equivalent to $`S \times B`, for $`S` the unit
+sphere of a real normed space {lean}`E`, by $`(b, y) \mapsto (y / \|y\|, b)`. -/
 private def prodComplZeroHomotopyEquivSphere (E : Type*) [NormedAddCommGroup E]
     [NormedSpace ℝ E] :
     ContinuousMap.HomotopyEquiv (B × ({0}ᶜ : Set E)) (Metric.sphere (0 : E) 1 × B) :=
@@ -286,10 +304,10 @@ private def prodComplZeroHomotopyEquivSphere (E : Type*) [NormedAddCommGroup E]
     (Homeomorph.prodComm _ _).toHomotopyEquiv
 
 variable (B) in
-/-- **The punctured product bundle is homotopy equivalent to a product with a sphere.** For a
-continuous linear equivalence `e : F ≃L[ℝ] ℝᵈ⁺¹`, the complement `B × (F ∖ {0})` of the zero
-section of the product bundle `B × F → B` is homotopy equivalent to `Sᵈ × B`, by
-`(b, x) ↦ (e x / ‖e x‖, b)`. -/
+/-- *The punctured product bundle is homotopy equivalent to a product with a sphere.* For a
+continuous linear equivalence $`e` in {lean}`F ≃L[ℝ] EuclideanSpace ℝ (Fin (d + 1))`, the complement
+$`B \times (F \setminus \{0\})` of the zero section of the product bundle $`B \times F \to B` is
+homotopy equivalent to $`S^d \times B`, by $`(b, x) \mapsto (e x / \|e x\|, b)`. -/
 def prodThomPairPuncturedHomotopyEquiv (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin (d + 1))) :
     ContinuousMap.HomotopyEquiv (prodThomPair B F).snd
       ↑(TopCat.sphere.{w} d ⊗ TopCat.of B : TopCat.{w}) :=
@@ -297,22 +315,22 @@ def prodThomPairPuncturedHomotopyEquiv (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin 
     (prodComplZeroHomotopyEquivSphere B _)).trans
     ((Homeomorph.ulift.{w}).symm.prodCongr (Homeomorph.refl B)).toHomotopyEquiv
 
-/-- The second component of `TauCeti.prodThomPairPuncturedHomotopyEquiv` is the base point. -/
+/-- The second component of {name}`TauCeti.prodThomPairPuncturedHomotopyEquiv` is the base point. -/
 theorem prodThomPairPuncturedHomotopyEquiv_apply_snd (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin (d + 1)))
     (p : (prodThomPair B F).snd) :
     (prodThomPairPuncturedHomotopyEquiv B e p).2 = p.val.1 :=
   (rfl)
 
-/-- The first component of `TauCeti.prodThomPairPuncturedHomotopyEquiv` is the radial projection
-`(b, x) ↦ e x / ‖e x‖` onto the unit sphere of `ℝᵈ⁺¹`. -/
+/-- The first component of {name}`TauCeti.prodThomPairPuncturedHomotopyEquiv` is the radial
+projection $`(b, x) \mapsto e x / \|e x\|` onto the unit sphere of $`\mathbb{R}^{d+1}`. -/
 theorem coe_prodThomPairPuncturedHomotopyEquiv_apply_fst
     (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin (d + 1))) (p : (prodThomPair B F).snd) :
     ((prodThomPairPuncturedHomotopyEquiv B e p).1.down : EuclideanSpace ℝ (Fin (d + 1))) =
       ‖e p.val.2‖⁻¹ • e p.val.2 :=
   (coe_complSingletonHomotopyEquivSphere_apply _ ⟨e p.val.2, _⟩).trans (by simp)
 
-/-- The homotopy inverse of `TauCeti.prodThomPairPuncturedHomotopyEquiv` is
-`(s, b) ↦ (b, e⁻¹ s)`. -/
+/-- The homotopy inverse of {name}`TauCeti.prodThomPairPuncturedHomotopyEquiv` is
+$`(s, b) \mapsto (b, e^{-1} s)`. -/
 theorem coe_prodThomPairPuncturedHomotopyEquiv_symm_apply
     (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin (d + 1)))
     (q : ↑(TopCat.sphere.{w} d ⊗ TopCat.of B : TopCat.{w})) :
@@ -327,28 +345,28 @@ section PuncturedSphere
 variable {B : Type w} [TopologicalSpace B] {F : Type w} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 variable (B F) in
-/-- **The punctured product bundle is homotopy equivalent to a product with the unit sphere**:
-`B × (F ∖ {0})` is homotopy equivalent to `S × B` for `S` the unit sphere of the real normed space
-`F`, by `(b, x) ↦ (x / ‖x‖, b)`. This is the coordinate-free form of
-`TauCeti.prodThomPairPuncturedHomotopyEquiv`. -/
+/-- *The punctured product bundle is homotopy equivalent to a product with the unit sphere*:
+$`B \times (F \setminus \{0\})` is homotopy equivalent to $`S \times B` for $`S` the unit sphere of
+the real normed space {lean}`F`, by $`(b, x) \mapsto (x / \|x\|, b)`. This is the coordinate-free
+form of {name}`TauCeti.prodThomPairPuncturedHomotopyEquiv`. -/
 def prodThomPairPuncturedHomotopyEquivSphere :
     ContinuousMap.HomotopyEquiv (prodThomPair B F).snd (Metric.sphere (0 : F) 1 × B) :=
   prodThomPairPuncturedHomeomorphProd.toHomotopyEquiv.trans (prodComplZeroHomotopyEquivSphere B F)
 
-/-- The second component of `TauCeti.prodThomPairPuncturedHomotopyEquivSphere` is the base
+/-- The second component of {name}`TauCeti.prodThomPairPuncturedHomotopyEquivSphere` is the base
 point. -/
 theorem prodThomPairPuncturedHomotopyEquivSphere_apply_snd (p : (prodThomPair B F).snd) :
     (prodThomPairPuncturedHomotopyEquivSphere B F p).2 = p.val.1 :=
   (rfl)
 
-/-- The first component of `TauCeti.prodThomPairPuncturedHomotopyEquivSphere` is the radial
-projection `(b, x) ↦ x / ‖x‖` onto the unit sphere of `F`. -/
+/-- The first component of {name}`TauCeti.prodThomPairPuncturedHomotopyEquivSphere` is the radial
+projection $`(b, x) \mapsto x / \|x\|` onto the unit sphere of {lean}`F`. -/
 theorem coe_prodThomPairPuncturedHomotopyEquivSphere_apply_fst (p : (prodThomPair B F).snd) :
     ((prodThomPairPuncturedHomotopyEquivSphere B F p).1 : F) = ‖p.val.2‖⁻¹ • p.val.2 :=
   (coe_complSingletonHomotopyEquivSphere_apply _ ⟨p.val.2, p.property⟩).trans (by simp)
 
-/-- The homotopy inverse of `TauCeti.prodThomPairPuncturedHomotopyEquivSphere` is
-`(s, b) ↦ (b, s)`. -/
+/-- The homotopy inverse of {name}`TauCeti.prodThomPairPuncturedHomotopyEquivSphere` is
+$`(s, b) \mapsto (b, s)`. -/
 theorem coe_prodThomPairPuncturedHomotopyEquivSphere_symm_apply
     (q : Metric.sphere (0 : F) 1 × B) :
     ((prodThomPairPuncturedHomotopyEquivSphere B F).symm q).val = (q.2, (q.1 : F)) :=
@@ -366,7 +384,8 @@ open AlgebraicTopology
 
 variable (B F)
 
-/-- The projection `B × F → B` induces isomorphisms on homology, since `F` is contractible. -/
+/-- The projection $`B \times F \to B` induces isomorphisms on homology, since {lean}`F` is
+contractible. -/
 theorem isIso_singularHomologyMap_prodThomPairProj (m : ℕ) :
     IsIso (((singularHomologyFunctor C m).obj R).map (prodThomPairProj B F)) := by
   have h : prodThomPairProj B F =
@@ -377,8 +396,8 @@ theorem isIso_singularHomologyMap_prodThomPairProj (m : ℕ) :
   exact (ContinuousMap.HomotopyEquiv.prodContractible B F).isIso_homologyMap R m
 
 variable {F} in
-/-- The section `b ↦ (b, x)` of the punctured product bundle followed by the inclusion
-`B × (F ∖ {0}) → B × F` induces isomorphisms on homology. -/
+/-- The section $`b \mapsto (b, x)` of the punctured product bundle followed by the inclusion
+$`B \times (F \setminus \{0\}) \to B \times F` induces isomorphisms on homology. -/
 theorem isIso_singularHomologyMap_prodThomPairPuncturedSection_comp_map (x : F) (hx : x ≠ 0)
     (m : ℕ) :
     IsIso (((singularHomologyFunctor C m).obj R).map
@@ -393,8 +412,8 @@ theorem isIso_singularHomologyMap_prodThomPairPuncturedSection_comp_map (x : F) 
   exact IsIso.of_isIso_comp_right _ (((singularHomologyFunctor C m).obj R).map
     (prodThomPairProj B F))
 
-/-- The inclusion `B × (F ∖ {0}) → B × F` is an epimorphism on homology, split by the section
-`b ↦ (b, x)` for any `x ≠ 0`. -/
+/-- The inclusion $`B \times (F \setminus \{0\}) \to B \times F` is an epimorphism on homology,
+split by the section $`b \mapsto (b, x)` for any $`x \ne 0`. -/
 theorem epi_singularHomologyMap_prodThomPair_map [Nontrivial F] (m : ℕ) :
     Epi (((singularHomologyFunctor C m).obj R).map (prodThomPair B F).map) := by
   obtain ⟨x, hx⟩ := exists_ne (0 : F)
@@ -403,13 +422,13 @@ theorem epi_singularHomologyMap_prodThomPair_map [Nontrivial F] (m : ℕ) :
   exact epi_of_epi (((singularHomologyFunctor C m).obj R).map
     (prodThomPairPuncturedSection B x hx)) _
 
-/-- **The long exact sequence of the Thom pair of a product bundle breaks up** into short exact
+/-- *The long exact sequence of the Thom pair of a product bundle breaks up* into short exact
 sequences
 
-`0 ⟶ Hₘ₊₁(B × F, B × (F ∖ {0})) ⟶ Hₘ(B × (F ∖ {0})) ⟶ Hₘ(B × F) ⟶ 0`,
+$`0 \to H_{m+1}(B \times F, B \times (F \setminus \{0\})) \to H_m(B \times (F \setminus \{0\})) \to H_m(B \times F) \to 0`,
 
-with maps the connecting morphism and the inclusion, for every nonzero real normed space `F`:
-each nonzero `x : F` gives a section `b ↦ (b, x)` of the punctured product bundle, so the
+with maps the connecting morphism and the inclusion, for every nonzero real normed space {lean}`F`:
+each nonzero $`x : F` gives a section $`b \mapsto (b, x)` of the punctured product bundle, so the
 inclusion is a split epimorphism on homology. -/
 theorem shortExact_singularHomology_prodThomPair [Nontrivial F] (m : ℕ) :
     (ShortComplex.mk _ _ ((prodThomPair B F).singularHomologyδ_comp R (m + 1) m)).ShortExact :=
@@ -424,23 +443,26 @@ end PuncturedSection
 
 namespace ProdThomPair
 
-/-- The projection `B × F → F`. -/
+/-- The projection $`B \times F \to F`. -/
 private abbrev proj (B : Type w) [TopologicalSpace B] : C(TopCat.of (B × F), F) :=
   ContinuousMap.snd
 
-/-- The pair `(B × F, B × (F ∖ W))` for a subspace `W` of `F`. -/
+/-- The pair $`(B \times F, B \times (F \setminus W))` for a subspace {lean}`W` of {lean}`F`. -/
 private abbrev pair (B : Type w) [TopologicalSpace B] (W : Submodule ℝ F) : TopPair.{w} :=
   subspaceComplPair (proj B) ∅ W
 
-/-- The map of pairs `(B × F, B × (F ∖ W)) ⟶ (B' × F, B' × (F ∖ W))` induced by `g : B → B'`. -/
+/-- The map of pairs
+$`(B \times F, B \times (F \setminus W)) \longrightarrow (B' \times F, B' \times (F \setminus W))`
+induced by $`g : B \to B'`. -/
 private abbrev pairMap (g : C(B, B')) (W : Submodule ℝ F) : pair B W ⟶ pair B' W :=
   subspaceComplPairMap (TopCat.ofHom (g.prodMap (ContinuousMap.id F))) (fun _ ↦ rfl)
     (Set.mapsTo_empty _ _) W
 
 variable (B) in
-/-- `B × F` deforms into the complement of `B` times a closed half-subspace `{y ∈ W | φ y ≤ 0}`
-with `φ v = 1` for some `v ∈ W`, through maps keeping that complement inside itself: the homotopy
-moves along straight lines towards `v` in each fibre. -/
+/-- $`B \times F` deforms into the complement of {lean}`B` times a closed half-subspace
+{lean}`{y ∈ W | φ y ≤ 0}` with {lean}`φ v = 1` for some $`v \in W`, through maps keeping that
+complement inside itself: the homotopy moves along straight lines towards {lean}`v` in each fibre.
+-/
 theorem exists_homotopy_halfCompl (W : Submodule ℝ F) (φ : F →ₗ[ℝ] ℝ) (v : F) (hv : v ∈ W)
     (hφv : φ v = 1) :
     ∃ (ρ : TopCat.of (B × F) ⟶ TopCat.of (B × F))
@@ -460,8 +482,8 @@ theorem exists_homotopy_halfCompl (W : Submodule ℝ F) (φ : F →ₗ[ℝ] ℝ)
     fun _ h ↦ (hφv ▸ one_pos : 0 < φ v).not_ge h.2⟩
 
 variable (B) in
-/-- The relative homology of `B × F` modulo the complement of a closed half-subspace vanishes:
-`B × F` deforms into that complement along straight lines towards `v`. -/
+/-- The relative homology of $`B \times F` modulo the complement of a closed half-subspace vanishes:
+$`B \times F` deforms into that complement along straight lines towards {lean}`v`. -/
 private lemma isZero_singularHomology_halfCompl (W : Submodule ℝ F) (φ : F →ₗ[ℝ] ℝ) (v : F)
     (hv : v ∈ W) (hφv : φ v = 1) (n : ℕ) :
     IsZero ((TopPair.ofSubset
@@ -476,7 +498,7 @@ private instance : IsEmpty (pair B (⊤ : Submodule ℝ F)).snd :=
   ⟨fun p ↦ p.property.elim id fun h ↦ h Submodule.mem_top⟩
 
 variable (F) in
-/-- `Hₙ(B × F, ∅) ≅ Hₙ(B)`, through the projection. -/
+/-- $`H_n(B \times F, \emptyset) \cong H_n(B)`, through the projection. -/
 private def emptyIso (n : ℕ) :
     (pair B (⊤ : Submodule ℝ F)).singularHomology R n ≅
       ((AlgebraicTopology.singularHomologyFunctor C n).obj R).obj (TopCat.of B) :=
@@ -484,7 +506,8 @@ private def emptyIso (n : ℕ) :
     (ContinuousMap.HomotopyEquiv.prodContractible B F).singularHomologyIso R n
 
 variable (F) in
-/-- The identification of `(B × F, B × (F ∖ {0}))` with `(B × F, B × (F ∖ ⊥))`. -/
+/-- The identification of $`(B \times F, B \times (F \setminus \{0\}))` with
+$`(B \times F, B \times (F \setminus \bot))`. -/
 private def botIso : prodThomPair B F ≅ pair B (⊥ : Submodule ℝ F) :=
   TopPair.ofSubsetIso (Homeomorph.refl _) fun p ↦ by
     simp only [Set.mem_ofPred_eq, Set.empty_union]
@@ -495,8 +518,8 @@ private def botIso : prodThomPair B F ≅ pair B (⊥ : Submodule ℝ F) :=
 variable (g : C(B, B'))
 
 variable (F) in
-/-- The map from ambient to relative homology followed by `emptyIso` is the map induced by the
-projection `B × F → B`. -/
+/-- The map from ambient to relative homology followed by {name}`emptyIso` is the map induced by the
+projection $`B \times F \to B`. -/
 private lemma singularHomologyπ_emptyIso_hom (n : ℕ) :
     (pair B (⊤ : Submodule ℝ F)).singularHomologyπ R n ≫ (emptyIso R B F n).hom =
       ((AlgebraicTopology.singularHomologyFunctor C n).obj R).map
@@ -550,18 +573,19 @@ open ProdThomPair
 
 variable (B F) [FiniteDimensional ℝ F]
 
-/-- **The relative homology of the Thom pair of a product bundle vanishes below the rank**:
-`Hₙ(B × F, B × (F ∖ {0})) = 0` for `n < dim F`. -/
+/-- *The relative homology of the Thom pair of a product bundle vanishes below the rank*:
+$`H_n(B \times F, B \times (F \setminus \{0\})) = 0` for $`n < \dim F`. -/
 theorem isZero_singularHomology_prodThomPair {n : ℕ} (hn : n < finrank ℝ F) :
     IsZero ((prodThomPair B F).singularHomology R n) :=
   (isZero_singularHomology_subspaceComplPair R (proj B) ∅ isOpen_empty
     (isZero_singularHomology_halfCompl R B) n ⊥ (by simpa using hn)).of_iso
     (asIso (TopPair.singularHomologyMap (botIso B F).hom R n))
 
-/-- **The homology of the Thom pair of a product bundle**: for `F` of dimension `r` and
-`m = n + r`, `Hₘ(B × F, B × (F ∖ {0})) ≅ Hₙ(B)`. In particular `Hᵣ(B × F, B × (F ∖ {0}))` is
-`H₀(B)`. The isomorphism is built from choices of subspaces and functionals of `F` that do not
-depend on `B`, and it is natural in `B` (`TauCeti.prodThomPairSingularHomologyIso_hom_naturality`).
+/-- *The homology of the Thom pair of a product bundle*: for {lean}`F` of dimension $`r` and
+$`m = n + r`, $`H_m(B \times F, B \times (F \setminus \{0\})) \cong H_n(B)`. In particular
+$`H_r(B \times F, B \times (F \setminus \{0\}))` is $`H_0(B)`. The isomorphism is built from choices
+of subspaces and functionals of {lean}`F` that do not depend on {lean}`B`, and it is natural in
+{lean}`B` ({forward}`TauCeti.prodThomPairSingularHomologyIso_hom_naturality`).
 -/
 def prodThomPairSingularHomologyIso (n m : ℕ) (h : n + finrank ℝ F = m := by lia) :
     (prodThomPair B F).singularHomology R m ≅
@@ -570,8 +594,8 @@ def prodThomPairSingularHomologyIso (n m : ℕ) (h : n + finrank ℝ F = m := by
     subspaceComplPairSingularHomologyIso R (proj B) ∅ isOpen_empty
       (isZero_singularHomology_halfCompl R B) (finrank ℝ F) ⊥ (by simp) n m h ≪≫ emptyIso R B F n
 
-/-- The isomorphism `Hₙ₊ᵣ(B × F, B × (F ∖ {0})) ≅ Hₙ(B)` is natural in continuous maps of the
-base. -/
+/-- The isomorphism $`H_{n+r}(B \times F, B \times (F \setminus \{0\})) \cong H_n(B)` is natural in
+continuous maps of the base. -/
 @[reassoc]
 theorem prodThomPairSingularHomologyIso_hom_naturality (g : C(B, B')) (n m : ℕ)
     (h : n + finrank ℝ F = m := by lia) :
@@ -587,8 +611,8 @@ theorem prodThomPairSingularHomologyIso_hom_naturality (g : C(B, B')) (n m : ℕ
     ← TopPair.singularHomologyMap_comp_assoc (botIso B F).hom, botIso_hom_naturality,
     TopPair.singularHomologyMap_comp_assoc]
 
-/-- The inverse isomorphism `Hₙ(B) ≅ Hₙ₊ᵣ(B × F, B × (F ∖ {0}))` is natural in continuous maps of
-the base. -/
+/-- The inverse isomorphism $`H_n(B) \cong H_{n+r}(B \times F, B \times (F \setminus \{0\}))` is
+natural in continuous maps of the base. -/
 @[reassoc]
 theorem prodThomPairSingularHomologyIso_inv_naturality (g : C(B, B')) (n m : ℕ)
     (h : n + finrank ℝ F = m := by lia) :
@@ -599,11 +623,13 @@ theorem prodThomPairSingularHomologyIso_inv_naturality (g : C(B, B')) (n m : ℕ
   rw [Iso.inv_comp_eq, ← Category.assoc, Iso.eq_comp_inv]
   exact prodThomPairSingularHomologyIso_hom_naturality R B F g n m h
 
-/-- **The point class of the fibre pair**: the map `R ⟶ H_d(F, F ∖ {0}; R)`, `d = dim F`, carrying
-the coefficients to the classes of the point under `H_d(F, F ∖ {0}) ≅ H_d(pt × F, pt × (F ∖ {0}))
-≅ H₀(pt)`. It is an isomorphism (`TauCeti.isIso_complZeroPairPointHom`), and the fibre inclusion
-over `b` carries it to the class of `b` in `H₀(B) ≅ H_d(B × F, B × (F ∖ {0}))`
-(`TauCeti.complZeroPairPointHom_comp_singularHomologyMap_prodThomPairFiberMap`). -/
+/-- *The point class of the fibre pair*: the map $`R \to H_d(F, F \setminus \{0\}; R)`,
+$`d = \dim F`, carrying the coefficients to the classes of the point under
+$`H_d(F, F \setminus \{0\}) \cong H_d(\mathrm{pt} \times F, \mathrm{pt} \times (F \setminus \{0\})) \cong H_0(\mathrm{pt})`.
+It is an isomorphism ({forward}`TauCeti.isIso_complZeroPairPointHom`), and the fibre inclusion over
+$`b` carries it to the class of $`b` in
+$`H_0(B) \cong H_d(B \times F, B \times (F \setminus \{0\}))`
+({forward}`TauCeti.complZeroPairPointHom_comp_singularHomologyMap_prodThomPairFiberMap`). -/
 def complZeroPairPointHom (d : ℕ) (hd : finrank ℝ F = d) :
     R ⟶ (TopPair.ofSubset (X := TopCat.of F) ({0}ᶜ : Set F)).singularHomology R d :=
   singularHomology₀Section R (X := TopCat.of PUnit.{w + 1}) PUnit.unit ≫
@@ -618,16 +644,17 @@ instance isIso_complZeroPairPointHom (d : ℕ) (hd : finrank ℝ F = d) :
   rw [complZeroPairPointHom]
   infer_instance
 
-/-- With integral coefficients, the point class of `1` is a local orientation of `(F, F ∖ {0})`:
-it generates `H_d(F, F ∖ {0}; ℤ) ≅ ℤ`. -/
+/-- With integral coefficients, the point class of $`1` is a local orientation of
+$`(F, F \setminus \{0\})`: it generates $`H_d(F, F \setminus \{0\}; \mathbb{Z}) \cong \mathbb{Z}`.
+-/
 theorem isLocalOrientation_complZeroPairPointHom_one (d : ℕ) (hd : finrank ℝ F = d) :
     IsLocalOrientation (0 : F) d
       (complZeroPairPointHom (ModuleCat.of ℤ (ULift.{w} ℤ)) F d hd (ULift.up 1)) :=
   isLocalOrientation_inv_one
     (asIso (complZeroPairPointHom (ModuleCat.of ℤ (ULift.{w} ℤ)) F d hd)).symm
 
-/-- The fibre inclusion over `b` carries the point class of the fibre pair to the class of `b` in
-`H₀(B) ≅ H_d(B × F, B × (F ∖ {0}))`. -/
+/-- The fibre inclusion over {lean}`b` carries the point class of the fibre pair to the class of
+{lean}`b` in $`H_0(B) \cong H_d(B \times F, B \times (F \setminus \{0\}))`. -/
 @[reassoc]
 theorem complZeroPairPointHom_comp_singularHomologyMap_prodThomPairFiberMap (d : ℕ)
     (hd : finrank ℝ F = d) (b : B) :
@@ -647,7 +674,7 @@ theorem complZeroPairPointHom_comp_singularHomologyMap_prodThomPairFiberMap (d :
 
 variable {B} in
 /-- Fibre inclusions over points joined by a path induce the same map on the homology of the Thom
-pair of the product bundle in the degree `d = dim F`. -/
+pair of the product bundle in the degree $`d = \dim F`. -/
 theorem singularHomologyMap_prodThomPairFiberMap_eq_of_joined (d : ℕ) (hd : finrank ℝ F = d)
     {x y : B} (h : Joined x y) :
     TopPair.singularHomologyMap (prodThomPairFiberMap F x) R d =
@@ -658,10 +685,10 @@ theorem singularHomologyMap_prodThomPairFiberMap_eq_of_joined (d : ℕ) (hd : fi
     singularHomology₀Section_eq_of_joined R (X := TopCat.of B) h]
 
 variable {R B F} in
-/-- **Morphisms out of the top-degree homology are determined on the fibres**: two morphisms out
-of `Hᵣ(B × F, B × (F ∖ {0}))`, `r = dim F`, which agree after the inclusion of the fibre pair
-`(F, F ∖ {0})` over every point of `B`, are equal. Equivalently, the images of the fibre pairs
-generate this homology, which is `H₀(B)`. -/
+/-- *Morphisms out of the top-degree homology are determined on the fibres*: two morphisms out of
+$`H_r(B \times F, B \times (F \setminus \{0\}))`, $`r = \dim F`, which agree after the inclusion of
+the fibre pair $`(F, F \setminus \{0\})` over every point of {lean}`B`, are equal. Equivalently, the
+images of the fibre pairs generate this homology, which is $`H_0(B)`. -/
 theorem singularHomology_prodThomPair_hom_ext {T : C}
     {g g' : (prodThomPair B F).singularHomology R (finrank ℝ F) ⟶ T}
     (h : ∀ b, TopPair.singularHomologyMap (prodThomPairFiberMap F b) R _ ≫ g =
@@ -677,7 +704,7 @@ section Generator
 
 variable (K : Type w)
 
-/-- The point class of `1` generates `Hᵣ(F, F ∖ {0}; K) ≅ K`. -/
+/-- The point class of $`1` generates $`H_r(F, F \setminus \{0\}; K) \cong K`. -/
 theorem span_complZeroPairPointHom_one [Ring K] :
     Submodule.span K {complZeroPairPointHom (ModuleCat.of K K) F (finrank ℝ F) rfl (1 : K)} = ⊤ :=
   (ModuleCat.span_singleton_apply_eq_top_iff _).2 Ideal.span_singleton_one
@@ -688,7 +715,7 @@ variable {F K} [Ring K]
   (γ : ((TopPair.ofSubset (X := TopCat.of F) ({0}ᶜ : Set F)).singularHomology
     (ModuleCat.of K K) (finrank ℝ F) : ModuleCat.{w} K))
 
-/-- The linear coordinate on `Hᵣ(F, F ∖ {0}; K)` relative to the point class of `1`. -/
+/-- The linear coordinate on $`H_r(F, F \setminus \{0\}; K)` relative to the point class of $`1`. -/
 def complZeroPairPointCoord :
     ((TopPair.ofSubset (X := TopCat.of F) ({0}ᶜ : Set F)).singularHomology
       (ModuleCat.of K K) (finrank ℝ F) : ModuleCat.{w} K) →ₗ[K] K :=
@@ -701,7 +728,7 @@ theorem complZeroPairPointCoord_pointHom (a : K) :
       (no_index (complZeroPairPointHom (ModuleCat.of K K) F (finrank ℝ F) rfl a)) = a :=
   IsIso.hom_inv_id_apply (complZeroPairPointHom (ModuleCat.of K K) F (finrank ℝ F) rfl) a
 
-/-- Multiplying the point class of `1` by the coordinate of `γ` recovers `γ`. -/
+/-- Multiplying the point class of $`1` by the coordinate of {lean}`γ` recovers {lean}`γ`. -/
 @[simp]
 theorem complZeroPairPointCoord_smul_pointHom_one :
     complZeroPairPointCoord γ • complZeroPairPointHom (ModuleCat.of K K) F (finrank ℝ F) rfl 1 =
@@ -718,7 +745,8 @@ theorem isUnit_complZeroPairPointCoord_iff [IsDedekindFiniteMonoid K] :
 
 end Coordinate
 
-/-- Every generator of `Hᵣ(F, F ∖ {0}; K) ≅ K` is a unit multiple of the point class of `1`. -/
+/-- Every generator of $`H_r(F, F \setminus \{0\}; K) \cong K` is a unit multiple of the point class
+of $`1`. -/
 theorem exists_eq_units_smul_complZeroPairPointHom_one [Ring K] [IsDedekindFiniteMonoid K]
     {x : ((TopPair.ofSubset (X := TopCat.of F) ({0}ᶜ : Set F)).singularHomology
       (ModuleCat.of K K) (finrank ℝ F) : ModuleCat.{w} K)} (hx : Submodule.span K {x} = ⊤) :
@@ -729,8 +757,8 @@ theorem exists_eq_units_smul_complZeroPairPointHom_one [Ring K] [IsDedekindFinit
 
 variable [CommRing K]
 
-/-- With coefficients in a ring whose only unit is `1`, the point class of `1` is the only
-generator of `Hᵣ(F, F ∖ {0}; K) ≅ K`. -/
+/-- With coefficients in a ring whose only unit is $`1`, the point class of $`1` is the only
+generator of $`H_r(F, F \setminus \{0\}; K) \cong K`. -/
 theorem eq_complZeroPairPointHom_one [Subsingleton Kˣ] {x : ((TopPair.ofSubset
     (X := TopCat.of F) ({0}ᶜ : Set F)).singularHomology (ModuleCat.of K K) (finrank ℝ F) :
       ModuleCat.{w} K)} (hx : Submodule.span K {x} = ⊤) :

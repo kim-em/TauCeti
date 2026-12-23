@@ -12,13 +12,15 @@ public import TauCeti.AlgebraicTopology.Singular.Lipschitz.Homotopy
 import TauCeti.AlgebraicTopology.SimplicialSet.TopAdj
 public import TauCeti.Topology.Homotopy.Affine
 
+set_option doc.verso true
+
 /-!
 # Lipschitz singular comparison for contractible spaces
 
 A locally Lipschitz contraction supplies a chain-homotopy inverse to the inclusion
 of Lipschitz singular chains. The constant map sends every singular simplex to a
 Lipschitz simplex. The proof adapts the smooth singular contraction argument in
-`Geometry/Manifold/SmoothSingular/Contractible.lean`.
+{module -checked}`TauCeti.Geometry.Manifold.SmoothSingular.Contractible`.
 -/
 
 public section

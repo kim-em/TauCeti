@@ -10,63 +10,70 @@ public import TauCeti.AlgebraicTopology.Singular.LocalHomology.IsFundamentalClas
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.OpenEmbedding
 public import TauCeti.Topology.ConnectedComponents
 import TauCeti.Algebra.Category.ModuleCat.AB
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fundamental classes over the connected components
 
-Let `M` be a manifold that is the union of finitely many pairwise disjoint open subsets `s i`, for
-instance of its connected components. A fundamental class of each piece, pushed forward along the
-inclusion, sums to a fundamental class of `M`
-(`TauCeti.isFundamentalClass_sum_singularHomologyFunctor_map_subtypeVal`): at a point of `s i` the
-classes of the other pieces vanish, and the class of `s i` is a generator by excision. With
-coefficients in a ring `K` whose only unit is `1`, such as `ZMod 2`, the fundamental class of a
-compact manifold is unique, so it is this sum, and the image of the fundamental class under a map
-`f` is the sum of the images of the fundamental classes of the pieces
-(`TauCeti.IsFundamentalClass.singularHomologyFunctor_map_apply_eq_sum`).
+Let $`M` be a manifold that is the union of finitely many pairwise disjoint open subsets $`s(i)`,
+for instance of its connected components. A fundamental class of each piece, pushed forward along
+the inclusion, sums to a fundamental class of $`M`
+({forward}`TauCeti.isFundamentalClass_sum_singularHomologyFunctor_map_subtypeVal`): at a point of
+$`s(i)` the classes of the other pieces vanish, and the class of $`s(i)` is a generator by excision.
+With coefficients in a ring $`K` whose only unit is $`1`, such as {lean}`ZMod 2`, the fundamental
+class of a compact manifold is unique, so it is this sum, and the image of the fundamental class
+under a map $`f` is the sum of the images of the fundamental classes of the pieces
+({forward}`TauCeti.IsFundamentalClass.singularHomologyFunctor_map_apply_eq_sum`).
 
-The singular homology of `M` is the direct sum of that of the pieces
-(`TauCeti.isColimitCofanSingularHomologyOpens`), so a map out of `Hₖ(M)` vanishes when it vanishes
-on every piece (`TauCeti.singularHomologyFunctor_map_eq_zero_iff_of_iSup_eq_top`). On a compact
-manifold, the top homology of a connected component is spanned by its fundamental class. So `f`
-induces the zero map on `Hₙ(M; K)` exactly when it kills the fundamental class of every connected
-component (`TauCeti.singularHomologyFunctor_map_eq_zero_iff_forall_connectedComponents`).
+The singular homology of $`M` is the direct sum of that of the pieces
+({name}`TauCeti.isColimitCofanSingularHomologyOpens`), so a map out of $`H_k(M)` vanishes when it
+vanishes on every piece ({name}`TauCeti.singularHomologyFunctor_map_eq_zero_iff_of_iSup_eq_top`). On
+a compact manifold, the top homology of a connected component is spanned by its fundamental class.
+So $`f` induces the zero map on $`H_n(M; K)` exactly when it kills the fundamental class of every
+connected component
+({forward}`TauCeti.singularHomologyFunctor_map_eq_zero_iff_forall_connectedComponents`).
 
-Over `ZMod 2` a nonzero top class of a connected manifold is its fundamental class. Hence a map
-`f : M → N` from a compact `n`-manifold to a connected one is nonzero on `Hₙ(−; ℤ/2)` exactly
-when some connected component of `M` has mod `2` degree one: `f` carries its fundamental class to
-that of `N` (`TauCeti.singularHomologyFunctor_map_ne_zero_iff_exists_connectedComponents`). This is
-weaker than asking that `f` itself have mod `2` degree one. The fold map `M ⊕ M → M` of a nonempty
-compact manifold is nonzero on `Hₙ(−; ℤ/2)`, since the inclusion of either summand is a section,
-but it carries the fundamental class of `M ⊕ M` to twice that of `M`, which is zero
-(`TauCeti.singularHomologyFunctor_map_sumElim_id_id_ne_zero`,
-`TauCeti.IsFundamentalClass.singularHomologyFunctor_map_sumElim_id_id_apply_eq_zero`).
+Over {lean}`ZMod 2` a nonzero top class of a connected manifold is its fundamental class. Hence a
+map $`f : M \to N` from a compact $`n`-manifold to a connected one is nonzero on
+$`H_n(-; \mathbb{Z}/2)` exactly when some connected component of $`M` has mod $`2` degree one: $`f`
+carries its fundamental class to that of $`N`
+({forward}`TauCeti.singularHomologyFunctor_map_ne_zero_iff_exists_connectedComponents`). This is
+weaker than asking that $`f` itself have mod $`2` degree one. The fold map $`M \oplus M \to M` of a
+nonempty compact manifold is nonzero on $`H_n(-; \mathbb{Z}/2)`, since the inclusion of either
+summand is a section, but it carries the fundamental class of $`M \oplus M` to twice that of $`M`,
+which is zero ({forward}`TauCeti.singularHomologyFunctor_map_sumElim_id_id_ne_zero`,
+{forward}`TauCeti.IsFundamentalClass.singularHomologyFunctor_map_sumElim_id_id_apply_eq_zero`).
 
-For a possibly disconnected closed manifold `S` mapping to a closed connected `Q`, this reads the
-mod `2` degree hypothesis of the criterion of Barraud, Damian, Humilière and Oancea for contractible
-closed characteristics in cotangent bundles of non-orientable manifolds (their Theorem 5.15), stated
-as the nonvanishing of the induced map on `Hₙ(−; ℤ/2)`: it means that some component of `S` has
-mod `2` degree one, and the criterion for connected `S` applies to that component. For
-`S = ℝP² ⊔ ℝP²` folding onto `Q = ℝP²` the hypothesis holds, although the total mod `2` degree is
-zero.
+For a possibly disconnected closed manifold $`S` mapping to a closed connected $`Q`, this reads the
+mod $`2` degree hypothesis of the criterion of Barraud, Damian, Humilière and Oancea for
+contractible closed characteristics in cotangent bundles of non-orientable manifolds (their Theorem
+5.15), stated as the nonvanishing of the induced map on $`H_n(-; \mathbb{Z}/2)`: it means that some
+component of $`S` has mod $`2` degree one, and the criterion for connected $`S` applies to that
+component. For $`S = \mathbb{RP}^2 \sqcup \mathbb{RP}^2` folding onto $`Q = \mathbb{RP}^2` the
+hypothesis holds, although the total mod $`2` degree is zero.
 
 ## Main results
 
-* `TauCeti.isFundamentalClass_sum_singularHomologyFunctor_map_subtypeVal`: the fundamental classes
-  of the pieces of a finite disjoint open partition sum to a fundamental class.
-* `TauCeti.IsFundamentalClass.singularHomologyFunctor_map_apply_eq_sum`: with coefficients whose
-  only unit is `1`, `f_*[M]` is the sum of the images of the fundamental classes of the pieces.
-* `TauCeti.singularHomologyFunctor_map_eq_zero_iff_forall_connectedComponents`: a map induces zero
-  on top homology exactly when it kills the fundamental class of every connected component.
-* `TauCeti.singularHomologyFunctor_map_ne_zero_iff_exists_connectedComponents`: over `ZMod 2`, a
-  map to a connected manifold is nonzero on top homology exactly when some connected component has
-  mod `2` degree one.
-* `TauCeti.singularHomologyFunctor_map_sumElim_id_id_ne_zero`,
-  `TauCeti.IsFundamentalClass.singularHomologyFunctor_map_sumElim_id_id_apply_eq_zero`: the fold
-  map `M ⊕ M → M` is nonzero on `Hₙ(−; ℤ/2)` but has mod `2` degree zero.
+* {forward}`TauCeti.isFundamentalClass_sum_singularHomologyFunctor_map_subtypeVal`: the fundamental
+  classes of the pieces of a finite disjoint open partition sum to a fundamental class.
+* {forward}`TauCeti.IsFundamentalClass.singularHomologyFunctor_map_apply_eq_sum`: with coefficients
+  whose only unit is $`1`, $`f_*[M]` is the sum of the images of the fundamental classes of the
+  pieces.
+* {forward}`TauCeti.singularHomologyFunctor_map_eq_zero_iff_forall_connectedComponents`: a map
+  induces zero on top homology exactly when it kills the fundamental class of every connected
+  component.
+* {forward}`TauCeti.singularHomologyFunctor_map_ne_zero_iff_exists_connectedComponents`: over
+  {lean}`ZMod 2`, a map to a connected manifold is nonzero on top homology exactly when some
+  connected component has mod $`2` degree one.
+* {forward}`TauCeti.singularHomologyFunctor_map_sumElim_id_id_ne_zero`,
+  {forward}`TauCeti.IsFundamentalClass.singularHomologyFunctor_map_sumElim_id_id_apply_eq_zero`: the
+  fold map $`M \oplus M \to M` is nonzero on $`H_n(-; \mathbb{Z}/2)` but has mod $`2` degree zero.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3, Lemma 3.27 and Theorem 3.26.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Theorem 5.15.
@@ -86,10 +93,11 @@ section Partition
 
 variable {M : Type w} [TopologicalSpace M] {R : Type u} [Ring R] {N : ModuleCat.{w} R} {n : ℕ}
 
-/-- **The image of a fundamental class of an open subset is a generator at its points.** For an
-open subset `U` of a `T₁` space `M` and a fundamental class `μ` of `U`, the image of `μ` in
-`Hₙ(M; N)` generates the local homology `Hₙ(M, M ∖ {x}; N)` at every point `x` of `U`: by
-excision this local homology is that of `U` at `x`. -/
+/-- *The image of a fundamental class of an open subset is a generator at its points.* For an open
+subset {lean}`U` of a $`T_1` space {lean}`M` and a fundamental class {lean}`μ` of {lean}`U`, the
+image of {lean}`μ` in $`H_n(M; N)` generates the local homology $`H_n(M, M \setminus \{x\}; N)` at
+every point {lean}`x` of {lean}`U`: by excision this local homology is that of {lean}`U` at
+{lean}`x`. -/
 theorem IsFundamentalClass.span_singularHomologyToLocalHomology_map_subtypeVal_eq_top [T1Space M]
     {U : Set M} (hU : IsOpen U)
     {μ : ((TopCat.toSSet.obj (TopCat.of U)).homology N n : ModuleCat.{w} R)}
@@ -113,9 +121,10 @@ theorem IsFundamentalClass.span_singularHomologyToLocalHomology_map_subtypeVal_e
   exact (asIso (localHomologyMap N (ContinuousMap.subtypeVal U) hpre.subset n)).toLinearEquiv
     |>.span_singleton_apply_eq_top_iff.2 ((isFundamentalClass_iff μ).1 hμ x)
 
-/-- **The fundamental class of a disjoint union of open pieces.** Let `M` be a `T₁` space covered
-by finitely many pairwise disjoint open subsets `s i`. If `μ i` is a fundamental class of `s i` for
-every `i`, then the sum of their images in `Hₙ(M; N)` is a fundamental class of `M`. -/
+/-- *The fundamental class of a disjoint union of open pieces.* Let {lean}`M` be a $`T_1` space
+covered by finitely many pairwise disjoint open subsets $`s(i)`. If $`\mu i` is a fundamental class
+of $`s(i)` for every $`i`, then the sum of their images in $`H_n(M; N)` is a fundamental class of
+{lean}`M`. -/
 theorem isFundamentalClass_sum_singularHomologyFunctor_map_subtypeVal [T1Space M] {ι : Type*}
     [Fintype ι] {s : ι → Set M} (hso : ∀ i, IsOpen (s i)) (hs : Pairwise (Disjoint on s))
     (hM : ⋃ i, s i = univ)
@@ -147,10 +156,11 @@ variable {K : Type w} [Ring K] [IsDedekindFiniteMonoid K] [Subsingleton Kˣ]
   {M E : Type w} [TopologicalSpace M] [T2Space M] [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [ChartedSpace E M] {n : ℕ}
 
-/-- **The degree over a disjoint open partition.** Let `M` be a compact `n`-manifold covered by
-finitely many pairwise disjoint open subsets `s i`, with coefficients in a ring `K` whose only unit
-is `1`, such as `ZMod 2`. The image under a map `f` of the fundamental class of `M` is the sum of
-the images under `f` of the fundamental classes of the pieces. -/
+/-- *The degree over a disjoint open partition.* Let {lean}`M` be a compact {lean}`n`-manifold
+covered by finitely many pairwise disjoint open subsets $`s(i)`, with coefficients in a ring
+{lean}`K` whose only unit is $`1`, such as {lean}`ZMod 2`. The image under a map {lean}`f` of the
+fundamental class of {lean}`M` is the sum of the images under {lean}`f` of the fundamental classes
+of the pieces. -/
 theorem IsFundamentalClass.singularHomologyFunctor_map_apply_eq_sum [CompactSpace M]
     (hn : finrank ℝ E = n) {ι : Type*} [Fintype ι] {s : ι → Set M} (hso : ∀ i, IsOpen (s i))
     (hs : Pairwise (Disjoint on s)) (hM : ⋃ i, s i = univ)
@@ -177,11 +187,12 @@ variable {K : Type w} [Ring K] [IsDedekindFiniteMonoid K]
   {M E : Type w} [TopologicalSpace M] [T2Space M] [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [ChartedSpace E M] {n : ℕ}
 
-/-- **A map vanishes on top homology when it kills the fundamental class of every component.** Let
-`M` be an `n`-manifold, with coefficients in a ring `K` in which one-sided inverses are inverses,
-and `μ C` a fundamental class of each connected component `C` of `M`, as there are when `M` is
-compact and `1` is the only unit of `K`. A continuous map
-`f` out of `M` induces the zero map on `Hₙ(−; K)` exactly when it sends every `μ C` to zero. -/
+/-- *A map vanishes on top homology when it kills the fundamental class of every component.* Let
+{lean}`M` be an {lean}`n`-manifold, with coefficients in a ring {lean}`K` in which one-sided
+inverses are inverses, and $`\mu C` a fundamental class of each connected component $`C` of
+{lean}`M`, as there are when {lean}`M` is compact and $`1` is the only unit of {lean}`K`. A
+continuous map {lean}`f` out of {lean}`M` induces the zero map on $`H_n(-; K)` exactly when it sends
+every $`\mu C` to zero. -/
 theorem singularHomologyFunctor_map_eq_zero_iff_forall_connectedComponents
     [LocallyConnectedSpace M] (hn : finrank ℝ E = n)
     {μ : ∀ C : ConnectedComponents M, ((TopCat.toSSet.obj (TopCat.of C.opens)).homology
@@ -211,11 +222,12 @@ variable {M N E F : Type} [TopologicalSpace M] [T2Space M] [TopologicalSpace N] 
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] [ChartedSpace F N]
   {n : ℕ}
 
-/-- **Nonzero on top homology mod `2` means some component has mod `2` degree one.** Let `M` be an
-`n`-manifold with mod `2` fundamental classes `μ C` of its connected components, as a compact one
-has, and `ν` the mod `2` fundamental class of a connected `n`-manifold `N`. A continuous map
-`f : M → N` induces a nonzero map `Hₙ(M; ℤ/2) → Hₙ(N; ℤ/2)` exactly when, on some connected
-component `C` of `M`, it carries `μ C` to `ν`. -/
+/-- *Nonzero on top homology mod $`2` means some component has mod $`2` degree one.* Let {lean}`M`
+be an {lean}`n`-manifold with mod $`2` fundamental classes $`\mu C` of its connected components, as
+a compact one has, and {lean}`ν` the mod $`2` fundamental class of a connected {lean}`n`-manifold
+{lean}`N`. A continuous map $`f : M \to N` induces a nonzero map
+$`H_n(M; \mathbb{Z}/2) \to H_n(N; \mathbb{Z}/2)` exactly when, on some connected component $`C` of
+{lean}`M`, it carries $`\mu C` to {lean}`ν`. -/
 theorem singularHomologyFunctor_map_ne_zero_iff_exists_connectedComponents
     [LocallyConnectedSpace M] [ConnectedSpace N] (hE : finrank ℝ E = n) (hF : finrank ℝ F = n)
     {μ : ∀ C : ConnectedComponents M, ((TopCat.toSSet.obj (TopCat.of C.opens)).homology
@@ -246,8 +258,8 @@ theorem singularHomologyFunctor_map_ne_zero_iff_exists_connectedComponents
   · exact one_smul _ ν
 
 omit [T2Space M] in
-/-- The fold map `M ⊕ M → M` undoes every map `g : M → M ⊕ M` that it retracts, such as the
-inclusion of either summand, on `Hₙ(−; ℤ/2)`. -/
+/-- The fold map $`M \oplus M \to M` undoes every map $`g : M \to M \oplus M` that it retracts, such
+as the inclusion of either summand, on $`H_n(-; \mathbb{Z}/2)`. -/
 private theorem singularHomologyFunctor_map_sumElim_id_id_map_hom_apply {g : C(M, M ⊕ M)}
     (hg : ∀ x, Sum.elim id id (g x) = x)
     (ν : (((singularHomologyFunctor (ModuleCat.{0} (ZMod 2)) n).obj
@@ -264,9 +276,10 @@ private theorem singularHomologyFunctor_map_sumElim_id_id_map_hom_apply {g : C(M
     exact hg x
   rw [← ModuleCat.comp_apply, ← G.map_comp, hid, G.map_id, ModuleCat.id_apply]
 
-/-- **The fold map is nonzero on top homology mod `2`.** For a nonempty compact `n`-manifold `M`,
-the fold map `M ⊕ M → M` induces a nonzero map `Hₙ(M ⊕ M; ℤ/2) → Hₙ(M; ℤ/2)`: the inclusion of
-either summand is a section of it, and `Hₙ(M; ℤ/2)` is nonzero. -/
+/-- *The fold map is nonzero on top homology mod $`2`.* For a nonempty compact {lean}`n`-manifold
+{lean}`M`, the fold map $`M \oplus M \to M` induces a nonzero map
+$`H_n(M \oplus M; \mathbb{Z}/2) \to H_n(M; \mathbb{Z}/2)`: the inclusion of either summand is a
+section of it, and $`H_n(M; \mathbb{Z}/2)` is nonzero. -/
 theorem singularHomologyFunctor_map_sumElim_id_id_ne_zero [CompactSpace M] [Nonempty M]
     (hE : finrank ℝ E = n) :
     ((singularHomologyFunctor (ModuleCat.{0} (ZMod 2)) n).obj (ModuleCat.of (ZMod 2) (ZMod 2))).map
@@ -282,9 +295,10 @@ theorem singularHomologyFunctor_map_sumElim_id_id_ne_zero [CompactSpace M] [None
   rw [h, ModuleCat.hom_zero, LinearMap.zero_apply] at hid
   exact hν0 hid.symm
 
-/-- **The fold map has mod `2` degree zero.** For a compact `n`-manifold `M`, the fold map
-`M ⊕ M → M` carries the mod `2` fundamental class of `M ⊕ M` to zero: it carries the fundamental
-class of each summand to that of `M`, and `[M] + [M] = 0` over `ZMod 2`. -/
+/-- *The fold map has mod $`2` degree zero.* For a compact {lean}`n`-manifold {lean}`M`, the fold
+map $`M \oplus M \to M` carries the mod $`2` fundamental class of $`M \oplus M` to zero: it carries
+the fundamental class of each summand to that of {lean}`M`, and $`[M] + [M] = 0` over
+{lean}`ZMod 2`. -/
 theorem IsFundamentalClass.singularHomologyFunctor_map_sumElim_id_id_apply_eq_zero
     [CompactSpace M] (hE : finrank ℝ E = n)
     {μ : ((TopCat.toSSet.obj (TopCat.of (M ⊕ M))).homology (ModuleCat.of (ZMod 2) (ZMod 2)) n :

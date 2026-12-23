@@ -37,7 +37,8 @@ The computation has three steps.
   along the characteristic maps of the single cells
   ({forward}`TauCeti.TopCat.isColimitCofanCellDiskPullbackPairι`), and relative singular homology is
   additive ({name}`TopPair.isColimitCofanSingularHomologyOfIsColimit`).
-* Each $`P_j \longrightarrow D^n` is a Serre fibration over a disk, so $`H_{q+n}(P_j, \partial P_j) \cong H_q(F_j)`
+* Each $`P_j \longrightarrow D^n` is a Serre fibration over a disk, so
+  $`H_{q+n}(P_j, \partial P_j) \cong H_q(F_j)`
   ({name}`TauCeti.TopCat.singularHomologyPreimageSphereIso`), and the fibre of $`P_j` over the
   centre of the disk is the fibre $`F_j` of $`p`
   ({forward}`TauCeti.TopCat.cellDiskPullbackFiberHomeomorph`).
@@ -50,7 +51,8 @@ objects, and the identification is natural for them: on the first page it acts o
 $`j` by the map of fibres over $`\chi_j(0)`. Barraud–Damian–Humilière–Oancea identify the shriek map
 of the inclusion of a point into an oriented closed $`n`-manifold, with a CW structure having a
 single top cell oriented compatibly (or with coefficients in $`\mathbb{F}_2`, their Lemma 2.9), with
-the composite $`H_{q+n}(E) \longrightarrow H_{q+n}(E, p^{-1}(X^{n-1})) \cong H_q(F)`. The naturality of the skeletal identification,
+the composite $`H_{q+n}(E) \longrightarrow H_{q+n}(E, p^{-1}(X^{n-1})) \cong H_q(F)`. The naturality
+of the skeletal identification,
 {forward}`TauCeti.TopCat.preimageSkeletonPairSingularHomologyIsoSigma_hom_naturality`, supplies the
 cell-to-fibre square used to commute that composite with maps of fibrations (their Proposition
 2.12); neither the shriek map nor Proposition 2.12 itself is formalized here.
@@ -66,8 +68,9 @@ cell-to-fibre square used to commute that composite with maps of fibrations (the
 * {forward}`TauCeti.TopCat.isColimitCofanSingularHomologyPreimageSkeletonPair`: the maps it induces
   on relative homology exhibit $`H_k(p^{-1}(X^n), p^{-1}(X^{n-1}))` as the coproduct of the
   $`H_k(P_j, \partial P_j)`.
-* {forward}`TauCeti.TopCat.cellDiskPullbackPairSingularHomologyIso`: $`H_{q+n}(P_j, \partial P_j) \cong H_q(F_j)`, also
-  written as $`H_k(P_j, \partial P_j) \cong H_{k-n}(F_j)` for $`k \ge n`
+* {forward}`TauCeti.TopCat.cellDiskPullbackPairSingularHomologyIso`:
+  $`H_{q+n}(P_j, \partial P_j) \cong H_q(F_j)`, also written as
+  $`H_k(P_j, \partial P_j) \cong H_{k-n}(F_j)` for $`k \ge n`
   ({forward}`TauCeti.TopCat.cellDiskPullbackPairSingularHomologyIsoSub`).
 * {forward}`TauCeti.TopCat.isZero_singularHomology_cellDiskPullbackPair`:
   $`H_k(P_j, \partial P_j) = 0` for $`k < n`.
@@ -78,9 +81,10 @@ cell-to-fibre square used to commute that composite with maps of fibrations (the
   identifications $`H_{q+n}(P_j, \partial P_j) \cong H_q(F_j)`
   ({forward}`TauCeti.TopCat.cellDiskPullbackPairSingularHomologyIso_hom_naturality`).
 * {forward}`TauCeti.TopCat.preimageSkeletonPairSingularHomologyIsoSigma`:
-  $`H_{q+n}(p^{-1}(X^n), p^{-1}(X^{n-1})) \cong \bigoplus_j H_q(F_j)`, characterized on the summands by
-  {forward}`TauCeti.TopCat.ι_preimageSkeletonPairSingularHomologyIsoSigma_inv`, and natural in maps
-  over $`B` ({forward}`TauCeti.TopCat.preimageSkeletonPairSingularHomologyIsoSigma_hom_naturality`).
+  $`H_{q+n}(p^{-1}(X^n), p^{-1}(X^{n-1})) \cong \bigoplus_j H_q(F_j)`, characterized on the summands
+  by {forward}`TauCeti.TopCat.ι_preimageSkeletonPairSingularHomologyIsoSigma_inv`, and natural in
+  maps over $`B`
+  ({forward}`TauCeti.TopCat.preimageSkeletonPairSingularHomologyIsoSigma_hom_naturality`).
 
 ## References
 
@@ -372,7 +376,8 @@ include hp
 
 /-- *The homology of the pullback of a Serre fibration along the characteristic map of a cell,
 relative to its part over the boundary sphere, is the homology of the fibre over the centre of the
-cell, shifted by the dimension:* $`H_{q+n}(P_j, \partial P_j; R) \cong H_q(p^{-1}(\chi_j(0)); R)`. -/
+cell, shifted by the dimension:* $`H_{q+n}(P_j, \partial P_j; R) \cong H_q(p^{-1}(\chi_j(0)); R)`.
+-/
 def cellDiskPullbackPairSingularHomologyIso (n q : ℕ) (j : cell C n) :
     (cellDiskPullbackPair p C n j).singularHomology (ModuleCat.of R R) (q + n) ≅
       ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{u} R) q).obj
@@ -400,9 +405,10 @@ theorem isZero_singularHomology_cellDiskPullbackPair (M : ModuleCat.{u} R) {m k 
     (mem_serreFibrations_pullbackFst hp (cellULiftMap C m j)) (by simpa using hk)
 
 variable {E' : _root_.TopCat.{u}} {p' : E' ⟶ B} {f : E ⟶ E'} in
-/-- The identifications $`H_{q+n}(P_j, \partial P_j) \cong H_q(F_j)` are natural in maps {lean}`f` over {lean}`B`:
-through them, the map induced by {lean}`f` on $`H_{q+n}(P_j, \partial P_j)` is the map induced on $`H_q` by any map
-{lean}`g` of the fibres over the centre of the cell that agrees with {lean}`f`. -/
+/-- The identifications $`H_{q+n}(P_j, \partial P_j) \cong H_q(F_j)` are natural in maps {lean}`f`
+over {lean}`B`: through them, the map induced by {lean}`f` on $`H_{q+n}(P_j, \partial P_j)` is the
+map induced on $`H_q` by any map {lean}`g` of the fibres over the centre of the cell that agrees
+with {lean}`f`. -/
 @[reassoc]
 lemma cellDiskPullbackPairSingularHomologyIso_hom_naturality (hp' : serreFibrations p')
     (hf : f ≫ p' = p) (n q : ℕ) (j : cell C n)
@@ -484,7 +490,9 @@ variable (C) in
 /-- The characteristic map of the {lean}`n`-cell {lean}`j` on the lifted closed ball, as a map of
 pairs $`(D^n, S^{n-1}) \longrightarrow (X^n, X^{n-1})`. The boundary sphere is written as its
 preimage under the identity of the ball, the form of the base pair in
-{name (scope := "TauCeti.AlgebraicTopology.Singular.Fibration.FiberComponents.Disk")}`TauCeti.TopCat.serreDiskFiberClassMap`; the source pair is {lean}`TauCeti.uliftSupBallPair n`. -/
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Fibration.FiberComponents.Disk")}`TauCeti.TopCat.serreDiskFiberClassMap`;
+the source pair is the closed unit ball of the sup norm on {lean}`ULift (Fin n → ℝ)`, relative to
+its unit sphere, in the same form. -/
 -- The body is exposed so that its ambient map, read in `B`, is `TauCeti.TopCat.cellULiftMap`:
 -- local systems pulled back along the two agree definitionally.
 @[expose] def cellULiftPairMap (n : ℕ) (j : cell C n) :
@@ -612,8 +620,8 @@ variable (C) in
 /-- *The relative homology of consecutive stages of the skeletal filtration of a Serre fibration is
 the direct sum of the contributions of the cells.* The projections
 $`(P_j, \partial P_j) \longrightarrow (p^{-1}(X^n), p^{-1}(X^{n-1}))` from the pullbacks of
-{lean}`p` along the characteristic maps of the {lean}`n`-cells exhibit $`H_k(p^{-1}(X^n), p^{-1}(X^{n-1}); R)`
-as the coproduct of the $`H_k(P_j, \partial P_j; R)`. -/
+{lean}`p` along the characteristic maps of the {lean}`n`-cells exhibit
+$`H_k(p^{-1}(X^n), p^{-1}(X^{n-1}); R)` as the coproduct of the $`H_k(P_j, \partial P_j; R)`. -/
 def isColimitCofanSingularHomologyPreimageSkeletonPair (n k : ℕ) :
     IsColimit (Cofan.mk ((preimageSkeletonPair p C n).singularHomology (ModuleCat.of R R) k)
       fun j ↦ (cellDiskPullbackPair p C n j).singularHomologyMap (cellDiskPullbackPairMap p C n j)
@@ -628,9 +636,10 @@ def isColimitCofanSingularHomologyPreimageSkeletonPair (n k : ℕ) :
 variable (C) in
 /-- *The first page of the skeletal filtration of a Serre fibration.* For a Serre fibration
 $`p : E \longrightarrow B` and a relative CW complex $`C \subseteq B` with skeleta $`X^n`,
-$`H_{q+n}(p^{-1}(X^n), p^{-1}(X^{n-1}); R) \cong \bigoplus_j H_q(p^{-1}(\chi_j(0)); R)`, the sum running over the {lean}`n`-cells $`j`
-of {lean}`C` and $`\chi_j(0)` being the centre of the cell $`j`. On the summand of $`j` the inverse
-is $`H_q(p^{-1}(\chi_j(0))) \cong H_{q+n}(P_j, \partial P_j) \longrightarrow H_{q+n}(p^{-1}(X^n), p^{-1}(X^{n-1}))`
+$`H_{q+n}(p^{-1}(X^n), p^{-1}(X^{n-1}); R) \cong \bigoplus_j H_q(p^{-1}(\chi_j(0)); R)`, the sum
+running over the {lean}`n`-cells $`j` of {lean}`C` and $`\chi_j(0)` being the centre of the cell
+$`j`. On the summand of $`j` the inverse is
+$`H_q(p^{-1}(\chi_j(0))) \cong H_{q+n}(P_j, \partial P_j) \longrightarrow H_{q+n}(p^{-1}(X^n), p^{-1}(X^{n-1}))`
 ({forward}`TauCeti.TopCat.ι_preimageSkeletonPairSingularHomologyIsoSigma_inv`). -/
 def preimageSkeletonPairSingularHomologyIsoSigma (n q : ℕ) :
     (preimageSkeletonPair p C n).singularHomology (ModuleCat.of R R) (q + n) ≅
@@ -653,9 +662,10 @@ lemma ι_preimageSkeletonPairSingularHomologyIsoSigma_inv (n q : ℕ) (j : cell 
 variable {E' : _root_.TopCat.{u}} {p' : E' ⟶ B} {f : E ⟶ E'} in
 /-- *Naturality of the first page of the skeletal filtration of a Serre fibration.* For a map
 {lean}`f` over {lean}`B` between Serre fibrations {lean}`p` and {lean}`p'`, the identifications
-$`H_{q+n}(p^{-1}(X^n), p^{-1}(X^{n-1}); R) \cong \bigoplus_j H_q(p^{-1}(\chi_j(0)); R)` intertwine the map induced by {lean}`f` on the
-consecutive stages of the skeletal filtrations with the sum of the maps induced on $`H_q` by any maps
-{lean}`g j` of the fibres over the centres of the cells that agree with {lean}`f`. -/
+$`H_{q+n}(p^{-1}(X^n), p^{-1}(X^{n-1}); R) \cong \bigoplus_j H_q(p^{-1}(\chi_j(0)); R)` intertwine
+the map induced by {lean}`f` on the consecutive stages of the skeletal filtrations with the sum of
+the maps induced on $`H_q` by any maps $`g(j)` of the fibres over the centres of the cells that
+agree with {lean}`f`. -/
 @[reassoc]
 theorem preimageSkeletonPairSingularHomologyIsoSigma_hom_naturality (hp' : serreFibrations p')
     (hf : f ≫ p' = p) (n q : ℕ)

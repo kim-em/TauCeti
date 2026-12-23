@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Lipschitz.Volume.Basic
 import TauCeti.Data.Finsupp.MapDomain
 
+set_option doc.verso true
+
 /-!
 # Mass of Lipschitz singular chains
 
@@ -96,8 +98,8 @@ theorem lipschitzSingularChainMass_ι (σ : LipschitzSingularSimplex Y n) (a : �
   rw [lipschitzSingularChainMass_def, lipschitzSingularChainCoefficients_ι,
     Finsupp.sum_single_index (by simp)]
 
-/-- Lipschitz pushforward increases the mass of an integral `n`-chain
-by at most the Lipschitz constant to the power `n`. -/
+/-- Lipschitz pushforward increases the mass of an integral {lean}`n`-chain
+by at most the Lipschitz constant to the power {lean}`n`. -/
 theorem _root_.LipschitzWith.lipschitzSingularChainMass_map_le {K : ℝ≥0} {g : Y → Z}
     (hg : LipschitzWith K g)
     (c : (lipschitzSingularChainComplex Y).X n) :

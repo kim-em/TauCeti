@@ -7,44 +7,49 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.LocalHomeomorph
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Corners.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orientation local system of a codimension-zero submanifold
 
-Let `M` be a Hausdorff charted space modelled with corners, through `I`, on a finite-dimensional
-real space `E`, such as a manifold with boundary, and let `j : M → U` be a continuous map into a
-Hausdorff space `U` modelled on `E` which is a local homeomorphism on the interior `M°` of `M`.
-The main example is the inclusion of a codimension-zero submanifold `M` with boundary of a
-manifold `U`, for instance a compact domain with smooth boundary; for an open subset of `U` the
-statement is that of `TauCeti.localHomologySystemIsoOfIsLocalHomeomorph`.
+Let $`M` be a Hausdorff charted space modelled with corners, through $`I`, on a finite-dimensional
+real space $`E`, such as a manifold with boundary, and let $`j : M \to U` be a continuous map into a
+Hausdorff space $`U` modelled on $`E` which is a local homeomorphism on the interior $`M^\circ` of
+$`M`. The main example is the inclusion of a codimension-zero submanifold $`M` with boundary of a
+manifold $`U`, for instance a compact domain with smooth boundary; for an open subset of $`U` the
+statement is that of {name}`TauCeti.localHomologySystemIsoOfIsLocalHomeomorph`.
 
-The orientation local system `or_M` of `M` (`ModelWithCorners.orientationLocalSystem`) is the
-restriction along `j` of the orientation local system `or_U` of `U`, the integral local homology
-system of `U` in degree `d = dim E`: `or_M ≅ j^* or_U`
-(`ModelWithCorners.orientationLocalSystemIsoPullback`). Since `or_M` is determined by its
-restriction to the interior (`ModelWithCorners.orientationLocalSystemIsoEquiv`), this isomorphism
-is the unique one which, at every interior point `x`, is the local homology isomorphism
-`H_d(M°, M° ∖ {x}; ℤ) ≅ H_d(U, U ∖ {j x}; ℤ)` of the local homeomorphism `j ∘ val`
-(`orientationLocalSystemInteriorIso_inv_app_comp_orientationLocalSystemIsoPullback_hom_app`,
-`ModelWithCorners.eq_orientationLocalSystemIsoPullback`). At a boundary point of `M` the fibre
-of `j^* or_U` is the local homology of `U`, while the ordinary local homology of `M` vanishes; the
-isomorphism reaches the boundary through the fundamental groupoid of `M`, not through local
-homology of `M` at boundary points.
+The orientation local system $`or_M` of $`M` ({name}`ModelWithCorners.orientationLocalSystem`) is
+the restriction along $`j` of the orientation local system $`or_U` of $`U`, the integral local
+homology system of $`U` in degree $`d = \dim E`: $`or_M \cong j^* or_U`
+({forward}`ModelWithCorners.orientationLocalSystemIsoPullback`). Since $`or_M` is determined by its
+restriction to the interior ({name}`ModelWithCorners.orientationLocalSystemIsoEquiv`), this
+isomorphism is the unique one which, at every interior point $`x`, is the local homology isomorphism
+$`H_d(M^\circ, M^\circ \setminus \{x\}; \mathbb{Z}) \cong H_d(U, U \setminus \{j(x)\}; \mathbb{Z})`
+of the local homeomorphism $`j \circ \operatorname{val}`
+({forward (full := ModelWithCorners.orientationLocalSystemInteriorIso_inv_app_comp_orientationLocalSystemIsoPullback_hom_app)}`orientationLocalSystemInteriorIso_inv_app_comp_orientationLocalSystemIsoPullback_hom_app`,
+{forward}`ModelWithCorners.eq_orientationLocalSystemIsoPullback`). At a boundary point of $`M` the
+fibre of $`j^* or_U` is the local homology of $`U`, while the ordinary local homology of $`M`
+vanishes; the isomorphism reaches the boundary through the fundamental groupoid of $`M`, not through
+local homology of $`M` at boundary points.
 
 ## Main definitions
 
-* `ModelWithCorners.orientationLocalSystemIsoPullback`: the isomorphism `or_M ≅ j^* or_U`.
+* {forward}`ModelWithCorners.orientationLocalSystemIsoPullback`: the isomorphism
+  $`or_M \cong j^* or_U`.
 
 ## Main results
 
-* `orientationLocalSystemInteriorIso_inv_app_comp_orientationLocalSystemIsoPullback_hom_app`:
-  on the interior it is the local homology isomorphism of `j ∘ val`.
-* `ModelWithCorners.eq_orientationLocalSystemIsoPullback`: it is the only isomorphism with that
-  property.
+* {forward (full := ModelWithCorners.orientationLocalSystemInteriorIso_inv_app_comp_orientationLocalSystemIsoPullback_hom_app)}`orientationLocalSystemInteriorIso_inv_app_comp_orientationLocalSystemIsoPullback_hom_app`:
+  on the interior it is the local homology isomorphism of $`j \circ \operatorname{val}`.
+* {forward}`ModelWithCorners.eq_orientationLocalSystemIsoPullback`: it is the only isomorphism with
+  that property.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.3: the orientation local system is natural under
+* A. Hatcher, _Algebraic Topology_, Section 3.3: the orientation local system is natural under
   open embeddings by excision, and a manifold with boundary is oriented through its interior.
 -/
 
@@ -63,8 +68,9 @@ variable {E : Type w} {H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Fi
   [ChartedSpace H M] [T2Space M] {U : Type w} [TopologicalSpace U] [T2Space U] [ChartedSpace E U]
   {j : C(M, U)}
 
-/-- On the interior, the pullback along `j` of the local homology system of `U` is the local
-homology system of the interior, through the local homology isomorphisms of `j ∘ val`. -/
+/-- On the interior, the pullback along {lean}`j` of the local homology system of {lean}`U` is the
+local homology system of the interior, through the local homology isomorphisms of
+$`j \circ \operatorname{val}`. -/
 private def interiorPullbackIso (hj : IsLocalHomeomorph (j ∘ (Subtype.val : I.interior M → M)))
     (d : ℕ) :
     (I.interiorFundamentalGroupoidEquivalence M).functor ⋙
@@ -83,14 +89,15 @@ private def interiorPullbackIso (hj : IsLocalHomeomorph (j ∘ (Subtype.val : I.
     (localHomologySystemIsoOfIsLocalHomeomorph _ E hj d).symm
 
 variable (j) in
-/-- **The orientation local system of a codimension-zero submanifold.** Let `j : M → U` be a
-continuous map from a manifold with corners `M` to a Hausdorff space `U` modelled on the same
-finite-dimensional space `E`, which is a local homeomorphism on the interior of `M`, such as the
-inclusion of a codimension-zero submanifold with boundary. Then the orientation local system of
-`M` is the restriction along `j` of the local homology system of `U`: for `d = dim E`,
-`or_M ≅ j^* or_U`. On the interior it is the local homology isomorphism of `j ∘ val`
-(`orientationLocalSystemInteriorIso_inv_app_comp_orientationLocalSystemIsoPullback_hom_app`),
-which determines it (`ModelWithCorners.eq_orientationLocalSystemIsoPullback`). -/
+/-- *The orientation local system of a codimension-zero submanifold.* Let $`j : M \to U` be a
+continuous map from a manifold with corners {lean}`M` to a Hausdorff space {lean}`U` modelled on the
+same finite-dimensional space {lean}`E`, which is a local homeomorphism on the interior of
+{lean}`M`, such as the inclusion of a codimension-zero submanifold with boundary. Then the
+orientation local system of {lean}`M` is the restriction along {lean}`j` of the local homology
+system of {lean}`U`: for $`d = \dim E`, $`or_M \cong j^* or_U`. On the interior it is the local
+homology isomorphism of $`j \circ \operatorname{val}`
+({forward}`orientationLocalSystemInteriorIso_inv_app_comp_orientationLocalSystemIsoPullback_hom_app`),
+which determines it ({forward}`ModelWithCorners.eq_orientationLocalSystemIsoPullback`). -/
 def orientationLocalSystemIsoPullback
     (hj : IsLocalHomeomorph (j ∘ (Subtype.val : I.interior M → M))) (d : ℕ) :
     I.orientationLocalSystem M d ≅
@@ -98,10 +105,12 @@ def orientationLocalSystemIsoPullback
         (localHomologySystem (A := ModuleCat.{w} ℤ) (ModuleCat.of ℤ (ULift.{w} ℤ)) U E d) :=
   ((I.orientationLocalSystemIsoEquiv M d _).symm (interiorPullbackIso hj d)).symm
 
-/-- **The isomorphism `or_M ≅ j^* or_U` on the interior.** At an interior point `x`, the
-comparison `or_{M°}(x) ≅ or_M(x)` followed by the isomorphism `or_M ≅ j^* or_U` is the local
-homology isomorphism `H_d(M°, M° ∖ {x}) ≅ H_d(U, U ∖ {j x})` of the local homeomorphism
-`j ∘ val`, read in the fibre of `j^* or_U` over the image of `x` in `M`. -/
+/-- *The isomorphism $`or_M \cong j^* or_U` on the interior.* At an interior point {lean}`x`, the
+comparison $`or_{M^\circ}(x) \cong or_M(x)` followed by the isomorphism $`or_M \cong j^* or_U` is
+the local homology isomorphism
+$`H_d(M^\circ, M^\circ \setminus \{x\}) \cong H_d(U, U \setminus \{j(x)\})` of the local
+homeomorphism $`j \circ \operatorname{val}`, read in the fibre of $`j^* or_U` over the image of
+{lean}`x` in {lean}`M`. -/
 @[reassoc]
 theorem orientationLocalSystemInteriorIso_inv_app_comp_orientationLocalSystemIsoPullback_hom_app
     (hj : IsLocalHomeomorph (j ∘ (Subtype.val : I.interior M → M))) (d : ℕ)
@@ -125,11 +134,13 @@ theorem orientationLocalSystemInteriorIso_inv_app_comp_orientationLocalSystemIso
   -- functor of the interior equivalence.
   rfl
 
-/-- **Uniqueness of the isomorphism `or_M ≅ j^* or_U`.** An isomorphism `or_M ≅ j^* or_U` which, at
-every interior point `x`, is the local homology isomorphism of `j ∘ val` (as in
-`orientationLocalSystemInteriorIso_inv_app_comp_orientationLocalSystemIsoPullback_hom_app`) is
-`ModelWithCorners.orientationLocalSystemIsoPullback`, since an isomorphism with `or_M` is determined
-by its restriction to the interior (`ModelWithCorners.orientationLocalSystemIsoEquiv`). -/
+/-- *Uniqueness of the isomorphism $`or_M \cong j^* or_U`.* An isomorphism $`or_M \cong j^* or_U`
+which, at every interior point $`x`, is the local homology isomorphism of
+$`j \circ \operatorname{val}` (as in
+{name}`orientationLocalSystemInteriorIso_inv_app_comp_orientationLocalSystemIsoPullback_hom_app`) is
+{name}`ModelWithCorners.orientationLocalSystemIsoPullback`, since an isomorphism with $`or_M` is
+determined by its restriction to the interior
+({name}`ModelWithCorners.orientationLocalSystemIsoEquiv`). -/
 theorem eq_orientationLocalSystemIsoPullback
     (hj : IsLocalHomeomorph (j ∘ (Subtype.val : I.interior M → M))) (d : ℕ)
     (f : I.orientationLocalSystem M d ≅

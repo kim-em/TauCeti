@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.ModuleChains.Resolution
 public import TauCeti.RepresentationTheory.Homological.GroupHomology.ChangeOfGroups
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariant maps on coinvariant singular chains
@@ -16,35 +19,35 @@ of singular chains. No injectivity or surjectivity of the homomorphism is requir
 are the maps on the geometric resolutions used to compare the homology of quotient covers
 with group homology.
 
-The map sends the class of `a ⊗ c` to the class of `a ⊗ f_* c`. It respects identities and
-composition, and is defined for arbitrary continuous actions, without freeness or
-contractibility assumptions. The descent uses Mathlib's `Representation.Coinvariants.lift`.
+The map sends the class of $`a \otimes c` to the class of $`a \otimes f_* c`. It respects identities
+and composition, and is defined for arbitrary continuous actions, without freeness or
+contractibility assumptions. The descent uses Mathlib's {name}`Representation.Coinvariants.lift`.
 
-Before passing to coinvariants, pushing chains forward along `f` is a chain map
-`TauCeti.singularChainsRepResMap` from the equivariant singular chains of `E` to the restriction
-along `φ` of those of `F`, and it preserves the augmentations
-(`TauCeti.singularChainsRepResMap_f_zero_comp_augmentation`). The map on coinvariants is the
-change-of-groups map `MonoidHom.coinvariantsTensorChainMap` induced by it
-(`TauCeti.singularChainsCoinvariantsMap_eq_coinvariantsTensorChainMap`), which is how the
-group-homology naturality of `MonoidHom.groupHomologyIso_hom_naturality` applies to singular
+Before passing to coinvariants, pushing chains forward along $`f` is a chain map
+{forward}`TauCeti.singularChainsRepResMap` from the equivariant singular chains of $`E` to the
+restriction along $`\varphi` of those of $`F`, and it preserves the augmentations
+({forward}`TauCeti.singularChainsRepResMap_f_zero_comp_augmentation`). The map on coinvariants is
+the change-of-groups map {name}`MonoidHom.coinvariantsTensorChainMap` induced by it
+({forward}`TauCeti.singularChainsCoinvariantsMap_eq_coinvariantsTensorChainMap`), which is how the
+group-homology naturality of {name}`MonoidHom.groupHomologyIso_hom_naturality` applies to singular
 chains.
 
-For a map equivariant for a single monoid `G`, the pushforward is a chain map
-`TauCeti.singularChainsRepMap` between the equivariant singular chains themselves. It respects
-identities and composition, and forgetting the action it is the singular chain map
-(`TauCeti.map_singularChainsRepMap_comp_singularChainsRepForget₂Iso_hom`).
+For a map equivariant for a single monoid $`G`, the pushforward is a chain map
+{forward}`TauCeti.singularChainsRepMap` between the equivariant singular chains themselves. It
+respects identities and composition, and forgetting the action it is the singular chain map
+({forward}`TauCeti.map_singularChainsRepMap_comp_singularChainsRepForget₂Iso_hom`).
 
 ## Main definitions
 
-* `TauCeti.singularChainsRepResMap`: the equivariant pushforward of singular chains, as a chain
-  map into the restricted complex.
-* `TauCeti.singularChainsRepMap`: the equivariant pushforward of singular chains along a map
-  equivariant for one monoid, as a chain map of complexes of representations.
-* `TauCeti.singularChainsCoinvariantsMap`: the induced chain map on coinvariants.
+* {forward}`TauCeti.singularChainsRepResMap`: the equivariant pushforward of singular chains, as a
+  chain map into the restricted complex.
+* {forward}`TauCeti.singularChainsRepMap`: the equivariant pushforward of singular chains along a
+  map equivariant for one monoid, as a chain map of complexes of representations.
+* {forward}`TauCeti.singularChainsCoinvariantsMap`: the induced chain map on coinvariants.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Springer GTM 87, Chapters II.4 and III.1.
+* K. S. Brown, _Cohomology of Groups_, Springer GTM 87, Chapters II.4 and III.1.
 -/
 
 public section
@@ -81,17 +84,17 @@ theorem singularChains_map_f_representation (n : ℕ) (g : G)
     ConcreteCategory.congr_hom
     (congrArg (fun q ↦ q.f n) (congrArg (singularChains k).map h)) c
 
-/-- The pushforward of singular `n`-chains along an equivariant map, as a morphism of
-representations of `G` into the restriction along `φ`. -/
+/-- The pushforward of singular {lean}`n`-chains along an equivariant map, as a morphism of
+representations of {lean}`G` into the restriction along {lean}`φ`. -/
 private def singularChainsRepResHom (n : ℕ) :
     (singularChainsRep k E G).X n ⟶ Rep.res φ ((singularChainsRep k F H).X n) :=
   Rep.ofHom
     { toLinearMap := (((singularChains k).map f).f n).hom
       isIntertwining' g := LinearMap.ext fun c ↦ singularChains_map_f_representation k f hf n g c }
 
-/-- **Pushing singular chains forward along an equivariant map** is a chain map from the
-equivariant singular chains of `E` to the restriction along `φ` of the equivariant singular chains
-of `F`. -/
+/-- *Pushing singular chains forward along an equivariant map* is a chain map from the equivariant
+singular chains of {lean}`E` to the restriction along {lean}`φ` of the equivariant singular chains
+of {lean}`F`. -/
 def singularChainsRepResMap :
     singularChainsRep k E G ⟶
       ((Rep.resFunctor φ).mapHomologicalComplex _).obj (singularChainsRep k F H) where
@@ -106,7 +109,7 @@ def singularChainsRepResMap :
         (congrArg (((singularChains k).map f).f j)
           (singularChainsRepDifferential_hom_apply k E G j c).symm))
 
-/-- The equivariant chain map pushes chains forward along `f`. -/
+/-- The equivariant chain map pushes chains forward along {lean}`f`. -/
 -- Match before simplification changes the presentation of the restricted target carrier.
 @[simp↓]
 theorem singularChainsRepResMap_f_hom_apply (n : ℕ) (c : ((singularChains k).obj E).X n) :
@@ -134,26 +137,28 @@ variable {G : Type u} [Monoid G] {E F D : TopCat.{u}} [MulAction G E] [MulAction
   (f : E ⟶ F) (hf : ∀ (g : G) x, f (g • x) = g • f x)
 
 variable (G) in
-/-- **Pushing singular chains forward along an equivariant map**, as a chain map between the
-complexes of representations of `G` of the singular chains of the two spaces. It is
-`TauCeti.singularChainsRepResMap` for the identity of `G`, read with the equivariant chains of `F`
-themselves as target rather than their restriction along the identity. -/
+/-- *Pushing singular chains forward along an equivariant map*, as a chain map between the complexes
+of representations of {lean}`G` of the singular chains of the two spaces. It is
+{name}`TauCeti.singularChainsRepResMap` for the identity of {lean}`G`, read with the equivariant
+chains of {lean}`F` themselves as target rather than their restriction along the identity. -/
 def singularChainsRepMap : singularChainsRep k E G ⟶ singularChainsRep k F G :=
   singularChainsRepResMap k (φ := MonoidHom.id G) f hf
 
-/-- The equivariant chain map of `f` is the equivariant pushforward `singularChainsRepResMap` along
-the identity of `G`, read with the equivariant chains of `F` as target. -/
+/-- The equivariant chain map of {lean}`f` is the equivariant pushforward
+{name}`singularChainsRepResMap` along the identity of {lean}`G`, read with the equivariant chains of
+{lean}`F` as target. -/
 theorem singularChainsRepMap_def :
     singularChainsRepMap k G f hf = singularChainsRepResMap k (φ := MonoidHom.id G) f hf :=
   (rfl)
 
-/-- The equivariant chain map of `f` pushes chains forward along `f`. -/
+/-- The equivariant chain map of {lean}`f` pushes chains forward along {lean}`f`. -/
 @[simp]
 theorem singularChainsRepMap_f_hom_apply (n : ℕ) (c : ((singularChains k).obj E).X n) :
     ((singularChainsRepMap k G f hf).f n).hom c = ((singularChains k).map f).f n c :=
   singularChainsRepResMap_f_hom_apply k f hf n c
 
-/-- Forgetting the action, the equivariant chain map of `f` is the singular chain map of `f`. -/
+/-- Forgetting the action, the equivariant chain map of {lean}`f` is the singular chain map of
+{lean}`f`. -/
 @[reassoc]
 theorem map_singularChainsRepMap_comp_singularChainsRepForget₂Iso_hom :
     ((forget₂ (Rep.{u} k G) (ModuleCat.{u} k)).mapHomologicalComplex _).map
@@ -220,8 +225,8 @@ private lemma singularChainsCoinvariantsMapApp_mk (n : ℕ) (a : k)
       Rep.coinvariantsTensorMk _ _ a (((singularChains k).map f).f n c) :=
   (rfl)
 
-/-- The chain map on coinvariants induced by a continuous map equivariant along `φ`.
-The coefficient representation is the trivial representation on `k`. -/
+/-- The chain map on coinvariants induced by a continuous map equivariant along {lean}`φ`.
+The coefficient representation is the trivial representation on {lean}`k`. -/
 def singularChainsCoinvariantsMap :
     (singularChainsRep k E G).coinvariantsTensorObj (Rep.trivial k G k) ⟶
       (singularChainsRep k F H).coinvariantsTensorObj (Rep.trivial k H k) where
@@ -317,7 +322,7 @@ theorem singularChainsCoinvariantsMap_comp {ψ : H →* K} (q : F ⟶ D)
 
 /-- The map on coinvariant singular chains is the change-of-groups map on tensor coinvariants
 induced by the equivariant pushforward of chains, with the identity on the trivial coefficients
-`k`. -/
+{lean}`k`. -/
 theorem singularChainsCoinvariantsMap_eq_coinvariantsTensorChainMap :
     singularChainsCoinvariantsMap k f hf =
       φ.coinvariantsTensorChainMap (B := Rep.trivial k H k) (𝟙 (Rep.trivial k G k))

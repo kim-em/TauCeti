@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport of local orientations
@@ -13,22 +16,22 @@ public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Basic
 The integral local homology system transports generators along paths. This file restricts its
 transport to equivalences between the sets of local orientations, compatible with identities,
 composition, path reversal and orientation reversal. They act on the generator fibres of the
-existing integral local homology system. Along loops at `x` they form an action of the
-fundamental group on the local orientations at `x` (`TauCeti.localOrientationTransportPerm`). In
-the dimension of a manifold, transport along a loop that fixes one local orientation fixes every
-local orientation (`TauCeti.localOrientationTransport_eq_self_of_eq_self`).
+existing integral local homology system. Along loops at $`x` they form an action of the fundamental
+group on the local orientations at $`x` ({forward}`TauCeti.localOrientationTransportPerm`). In the
+dimension of a manifold, transport along a loop that fixes one local orientation fixes every local
+orientation ({forward}`TauCeti.localOrientationTransport_eq_self_of_eq_self`).
 
 The underlying local homology transport is described through compact convex sets in charts by
-`TauCeti.localHomologyRestriction_comp_localHomologyTransport` in
-`TauCeti.AlgebraicTopology.Singular.LocalHomology.System`.
+{name}`TauCeti.localHomologyRestriction_comp_localHomologyTransport` in
+{module}`TauCeti.AlgebraicTopology.Singular.LocalHomology.System`.
 
 The transport is defined in every degree; in the dimension of a manifold its fibres have two
-orientations, as described by `TauCeti.isLocalOrientation_iff_eq_or_eq_neg_inv_one` and the chart
-computation of local homology.
+orientations, as described by {name}`TauCeti.isLocalOrientation_iff_eq_or_eq_neg_inv_one` and the
+chart computation of local homology.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.3: transport of local orientations through local
+* A. Hatcher, _Algebraic Topology_, Section 3.3: transport of local orientations through local
   homology over balls.
 -/
 
@@ -104,8 +107,8 @@ lemma localOrientationTransport_neg {x y : FundamentalGroupoid M} (f : x ⟶ y)
     localOrientationTransport M E d f (-z) = -(localOrientationTransport M E d f z) :=
   LocalOrientation.equivOfIso_neg _ z
 
-/-- Transport of local orientations along loops at `x`: the action of the fundamental group
-`π₁(M, x)` on the local orientations at `x`. -/
+/-- Transport of local orientations along loops at {lean}`x`: the action of the fundamental group
+$`\pi_1(M, x)` on the local orientations at {lean}`x`. -/
 def localOrientationTransportPerm (x : M) :
     FundamentalGroup M x →* Equiv.Perm (LocalOrientation M x d) where
   toFun γ := localOrientationTransport M E d γ.asHom
