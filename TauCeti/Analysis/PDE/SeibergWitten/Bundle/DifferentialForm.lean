@@ -7,74 +7,83 @@ module
 
 public import TauCeti.Analysis.PDE.SeibergWitten.Bundle.HodgeStar
 public import TauCeti.Geometry.Manifold.Riemannian.SelfDual.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The bundle of two-vectors of a `Spinᶜ` structure as two-forms
+# The bundle of two-vectors of a $`\operatorname{Spin}^c` structure as two-forms
 
-Let `s` be a `Spinᶜ` structure of rank four on a real vector bundle `E → X` with fibre inner
-products, with bundle of two-vectors `Λ²_s = P ×_{Spinᶜ(4)} ⋀² V`
-(`TauCeti.SpinCStructure.twoFormBundle`). The Seiberg–Witten curvature equation `F_A⁺ = q(ψ) + η`
-equates the self-dual part of the curvature, a two-form of the base, with the quadratic two-form
-`q(ψ)`, which is built in `Λ²_s` and in the two-vectors `⋀² (E x)`. This file identifies the
-fibres of `Λ²_s` with the alternating two-forms on `E x`, and the Hodge stars, the self-dual parts
-and the inner products on the two sides.
+Let $`s` be a $`\operatorname{Spin}^c` structure of rank four on a real vector bundle $`E \to X`
+with fibre inner products, with bundle of two-vectors
+$`\Lambda^2_s = P \times_{\operatorname{Spin}^c(4)} \bigwedge^2 V`
+({name}`TauCeti.SpinCStructure.twoFormBundle`). The Seiberg–Witten curvature equation
+$`F_A^+ = q(\psi) + \eta` equates the self-dual part of the curvature, a two-form of the base, with
+the quadratic two-form $`q(\psi)`, which is built in $`\Lambda^2_s` and in the two-vectors
+$`\bigwedge^2 (E(x))`. This file identifies the fibres of $`\Lambda^2_s` with the alternating
+two-forms on $`E(x)`, and the Hodge stars, the self-dual parts and the inner products on the two
+sides.
 
-**The identification.** The fibre `Λ²_s x` is identified with `⋀² (E x)`
-(`TauCeti.SpinCStructure.twoFormEquiv`), and the metric identifies `⋀² (E x)` with the continuous
-alternating two-forms on `E x` (`TauCeti.alternatingFormEquiv`), the form of `α` being
-`v ↦ ⟪α, v₀ ∧ v₁⟫`. Their composite
-`TauCeti.SpinCStructure.twoFormBundleEquivAlternatingForm : Λ²_s x ≃ (E x [⋀^Fin 2]→L[ℝ] ℝ)`
-sends the class `[p, α]` of a frame `p` and a model two-vector `α` to the form
-`v ↦ ⟪α, κ_p v₀ ∧ κ_p v₁⟫`, where `κ_p : E x ≃ V` is the isometry of the frame
-(`TauCeti.SpinCStructure.twoFormBundleEquivAlternatingForm_mk_apply`). It is an isometry for the
-inner product of forms
-(`TauCeti.SpinCStructure.alternatingFormInner_twoFormBundleEquivAlternatingForm`).
+*The identification.* The fibre $`\Lambda^2_s x` is identified with $`\bigwedge^2 (E(x))`
+({name}`TauCeti.SpinCStructure.twoFormEquiv`), and the metric identifies $`\bigwedge^2 (E(x))` with
+the continuous alternating two-forms on $`E(x)` ({name}`TauCeti.alternatingFormEquiv`), the form of
+$`\alpha` being $`v \mapsto \langle \alpha, v_0 \wedge v_1 \rangle`. Their composite
+{forward}`TauCeti.SpinCStructure.twoFormBundleEquivAlternatingForm`, an equivalence
+$`\Lambda^2_s x \simeq (E(x) [\textstyle\bigwedge^{\operatorname{Fin} 2}] \to_L[\mathbb{R}] \mathbb{R})`,
+sends the class $`[p, \alpha]` of a frame $`p` and a model two-vector $`\alpha` to the form
+$`v \mapsto \langle \alpha, \kappa_p v_0 \wedge \kappa_p v_1 \rangle`, where
+$`\kappa_p : E x \simeq V` is the isometry of the frame
+({forward}`TauCeti.SpinCStructure.twoFormBundleEquivAlternatingForm_mk_apply`). It is an isometry
+for the inner product of forms
+({forward}`TauCeti.SpinCStructure.alternatingFormInner_twoFormBundleEquivAlternatingForm`).
 
-**Hodge stars and self-dual forms.** For the orientation of `E x` induced by `s`, the Hodge star of
-forms corresponds to the Hodge star of `Λ²_s`
-(`TauCeti.SpinCStructure.formHodgeStar_twoFormBundleEquivAlternatingForm`), so the self-dual forms
-are the self-dual vectors of `Λ²_s`.
+*Hodge stars and self-dual forms.* For the orientation of $`E(x)` induced by $`s`, the Hodge star of
+forms corresponds to the Hodge star of $`\Lambda^2_s`
+({forward}`TauCeti.SpinCStructure.formHodgeStar_twoFormBundleEquivAlternatingForm`), so the
+self-dual forms are the self-dual vectors of $`\Lambda^2_s`.
 
-**On a Riemannian four-manifold.** When `E` is the tangent bundle of an oriented Riemannian
-four-manifold `M` and `s` induces the orientation of `M`, the fibres of `Λ²_s` are the two-forms of
-`M` at each point. Then the Hodge star of `Λ²_s` is the Hodge star of two-forms of `M`
-(`TauCeti.SpinCStructure.formHodgeStarCLM_twoFormBundleEquivAlternatingForm`), its self-dual part
-is the self-dual part `(1 + ⋆) / 2` of two-forms
-(`TauCeti.SpinCStructure.selfDualProjCLM_twoFormBundleEquivAlternatingForm`), and a family of
-two-vectors has the self-dual part of the corresponding rough two-form
-(`TauCeti.SpinCStructure.selfDualPart_twoFormBundleEquivAlternatingForm`). The quadratic two-form
-`q_x(ψ)`, read as a two-form of `M`, lies in the self-dual forms `Λ⁺_x` of `M`
-(`TauCeti.SpinCStructure.alternatingFormEquiv_quadraticTwoForm_mem_selfDualSubspace`), so the
-curvature equation `F_A⁺ = q(ψ) + η` is an equation between self-dual two-forms of `M`. These are
-pointwise statements: they involve neither the smoothness of the frames of `s` nor the charts of
-`Λ²_s`.
+*On a Riemannian four-manifold.* When $`E` is the tangent bundle of an oriented Riemannian
+four-manifold $`M` and $`s` induces the orientation of $`M`, the fibres of $`\Lambda^2_s` are the
+two-forms of $`M` at each point. Then the Hodge star of $`\Lambda^2_s` is the Hodge star of
+two-forms of $`M`
+({forward}`TauCeti.SpinCStructure.formHodgeStarCLM_twoFormBundleEquivAlternatingForm`), its
+self-dual part is the self-dual part $`(1 + \star) / 2` of two-forms
+({forward}`TauCeti.SpinCStructure.selfDualProjCLM_twoFormBundleEquivAlternatingForm`), and a family
+of two-vectors has the self-dual part of the corresponding rough two-form
+({forward}`TauCeti.SpinCStructure.selfDualPart_twoFormBundleEquivAlternatingForm`). The quadratic
+two-form $`q_x(\psi)`, read as a two-form of $`M`, lies in the self-dual forms $`\Lambda^+_x` of
+$`M` ({forward}`TauCeti.SpinCStructure.alternatingFormEquiv_quadraticTwoForm_mem_selfDualSubspace`),
+so the curvature equation $`F_A^+ = q(\psi) + \eta` is an equation between self-dual two-forms of
+$`M`. These are pointwise statements: they involve neither the smoothness of the frames of $`s` nor
+the charts of $`\Lambda^2_s`.
 
 ## Main definitions
 
-* `TauCeti.SpinCStructure.twoFormBundleEquivAlternatingForm`: the identification of the fibre of
-  `Λ²_s` with the alternating two-forms on `E x`.
+* {forward}`TauCeti.SpinCStructure.twoFormBundleEquivAlternatingForm`: the identification of the
+  fibre of $`\Lambda^2_s` with the alternating two-forms on $`E(x)`.
 
 ## Main results
 
-* `TauCeti.SpinCStructure.twoFormBundleEquivAlternatingForm_mk_apply`: the form of `[p, α]`.
-* `TauCeti.SpinCStructure.alternatingFormInner_twoFormBundleEquivAlternatingForm`: the
+* {forward}`TauCeti.SpinCStructure.twoFormBundleEquivAlternatingForm_mk_apply`: the form of
+  $`[p, \alpha]`.
+* {forward}`TauCeti.SpinCStructure.alternatingFormInner_twoFormBundleEquivAlternatingForm`: the
   identification is an isometry.
-* `TauCeti.SpinCStructure.formHodgeStar_twoFormBundleEquivAlternatingForm`: it intertwines the
-  Hodge stars.
-* `TauCeti.SpinCStructure.formHodgeStarCLM_twoFormBundleEquivAlternatingForm`,
-  `TauCeti.SpinCStructure.selfDualProjCLM_twoFormBundleEquivAlternatingForm`,
-  `TauCeti.SpinCStructure.twoFormBundleEquivAlternatingForm_mem_selfDualSubspace_iff`: on the
-  tangent bundle of an oriented Riemannian four-manifold, the Hodge star, the self-dual part and
-  the self-dual vectors of `Λ²_s` are those of the two-forms of the manifold.
-* `TauCeti.SpinCStructure.hodgeStar_twoFormBundleEquivAlternatingForm`,
-  `TauCeti.SpinCStructure.selfDualPart_twoFormBundleEquivAlternatingForm`: the same for families
-  of two-vectors and rough two-forms.
-* `TauCeti.SpinCStructure.alternatingFormEquiv_quadraticTwoForm_mem_selfDualSubspace`: the
+* {forward}`TauCeti.SpinCStructure.formHodgeStar_twoFormBundleEquivAlternatingForm`: it intertwines
+  the Hodge stars.
+* {forward}`TauCeti.SpinCStructure.formHodgeStarCLM_twoFormBundleEquivAlternatingForm`,
+  {forward}`TauCeti.SpinCStructure.selfDualProjCLM_twoFormBundleEquivAlternatingForm`,
+  {forward}`TauCeti.SpinCStructure.twoFormBundleEquivAlternatingForm_mem_selfDualSubspace_iff`: on
+  the tangent bundle of an oriented Riemannian four-manifold, the Hodge star, the self-dual part and
+  the self-dual vectors of $`\Lambda^2_s` are those of the two-forms of the manifold.
+* {forward}`TauCeti.SpinCStructure.hodgeStar_twoFormBundleEquivAlternatingForm`,
+  {forward}`TauCeti.SpinCStructure.selfDualPart_twoFormBundleEquivAlternatingForm`: the same for
+  families of two-vectors and rough two-forms.
+* {forward}`TauCeti.SpinCStructure.alternatingFormEquiv_quadraticTwoForm_mem_selfDualSubspace`: the
   quadratic two-form is a self-dual two-form of the manifold.
 
 ## References
 
-* S. K. Donaldson and P. B. Kronheimer, *The Geometry of Four-Manifolds*, Oxford University Press,
+* S. K. Donaldson and P. B. Kronheimer, _The Geometry of Four-Manifolds_, Oxford University Press,
   1990, §1.1.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.1 and §4.1.
@@ -100,7 +109,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   {o : Orientation ℝ V (Fin 4)} {hQ : ∀ v, Q v = -‖v‖ ^ 2}
   {b : OrthonormalBasis (Fin 4) ℝ V}
 
-/-- The dimension `Fact` makes the model four-space finite-dimensional. -/
+/-- The dimension {name}`Fact` makes the model four-space finite-dimensional. -/
 local instance finiteDimensional_differentialFormModel : FiniteDimensional ℝ V :=
   .of_fact_finrank_eq_succ 3
 
@@ -113,15 +122,16 @@ variable {X : Type*} [TopologicalSpace X] {F : Type*} {E : X → Type w}
   [∀ x, NormedAddCommGroup (E x)] [∀ x, InnerProductSpace ℝ (E x)]
 
 variable (hQ b) in
-/-- **The two-vectors of a `Spinᶜ` structure as two-forms**: the identification of the fibre
-`Λ²_s x` with the continuous alternating two-forms on `E x`, through `Λ²_s x ≃ ⋀² (E x)` and the
-metric identification of two-vectors with two-forms, `α ↦ (v ↦ ⟪α, v₀ ∧ v₁⟫)`. -/
+/-- *The two-vectors of a $`\operatorname{Spin}^c` structure as two-forms*: the identification of
+the fibre $`\Lambda^2_s x` with the continuous alternating two-forms on {lean}`E x`, through
+$`\Lambda^2_s x \simeq \bigwedge^2 (E(x))` and the metric identification of two-vectors with
+two-forms, $`\alpha \mapsto (v \mapsto \langle \alpha, v_0 \wedge v_1 \rangle)`. -/
 def twoFormBundleEquivAlternatingForm (s : SpinCStructure F E 4) (x : X)
     [FiniteDimensional ℝ (E x)] :
     s.twoFormBundle hQ b x ≃ₗ[ℝ] E x [⋀^Fin 2]→L[ℝ] ℝ :=
   (s.twoFormEquiv hQ b x).symm.trans (alternatingFormEquiv (E x) 2)
 
-/-- The class of a two-vector `α` of `E x` is sent to the form of `α`. -/
+/-- The class of a two-vector {lean}`α` of {lean}`E x` is sent to the form of {lean}`α`. -/
 @[simp]
 theorem twoFormBundleEquivAlternatingForm_twoFormEquiv (s : SpinCStructure F E 4) {x : X}
     [FiniteDimensional ℝ (E x)] (α : ⋀[ℝ]^2 (E x)) :
@@ -129,7 +139,8 @@ theorem twoFormBundleEquivAlternatingForm_twoFormEquiv (s : SpinCStructure F E 4
       alternatingFormEquiv (E x) 2 α := by
   simp [twoFormBundleEquivAlternatingForm]
 
-/-- The inverse sends the form of a two-vector `α` of `E x` to the class of `α`. -/
+/-- The inverse sends the form of a two-vector $`\alpha` of {lean}`E x` to the class of $`\alpha`.
+-/
 @[simp]
 theorem twoFormBundleEquivAlternatingForm_symm_apply (s : SpinCStructure F E 4) {x : X}
     [FiniteDimensional ℝ (E x)] (ω : E x [⋀^Fin 2]→L[ℝ] ℝ) :
@@ -137,8 +148,9 @@ theorem twoFormBundleEquivAlternatingForm_symm_apply (s : SpinCStructure F E 4) 
       s.twoFormEquiv hQ b x ((alternatingFormEquiv (E x) 2).symm ω) :=
   (rfl)
 
-/-- **The form of a class in a frame**: the class `[p, α]` of a model two-vector `α` is the form
-`v ↦ ⟪α, κ_p v₀ ∧ κ_p v₁⟫`, for the isometry `κ_p : E x ≃ V` of the frame `p`. -/
+/-- *The form of a class in a frame*: the class $`[p, \alpha]` of a model two-vector {lean}`α` is
+the form $`v \mapsto \langle \alpha, \kappa_p v_0 \wedge \kappa_p v_1 \rangle`, for the isometry
+$`\kappa_p : E x \simeq V` of the frame {lean}`p`. -/
 theorem twoFormBundleEquivAlternatingForm_mk_apply (s : SpinCStructure F E 4) {x : X}
     [FiniteDimensional ℝ (E x)] (p : s.P x) (α : TwoFormModel hQ b) (v : Fin 2 → E x) :
     s.twoFormBundleEquivAlternatingForm hQ b x (AssociatedBundle.mk SpinC p α) v =
@@ -152,8 +164,8 @@ theorem twoFormBundleEquivAlternatingForm_mk_apply (s : SpinCStructure F E 4) {x
     exteriorPower.map_apply_ιMulti]
   simp
 
-/-- **The identification is an isometry**: the inner product of the forms of two vectors of
-`Λ²_s x` is their inner product. -/
+/-- *The identification is an isometry*: the inner product of the forms of two vectors of
+$`\Lambda^2_s x` is their inner product. -/
 @[simp]
 theorem alternatingFormInner_twoFormBundleEquivAlternatingForm (s : SpinCStructure F E 4) {x : X}
     [FiniteDimensional ℝ (E x)] (α β : s.twoFormBundle hQ b x) :
@@ -167,7 +179,7 @@ theorem alternatingFormInner_twoFormBundleEquivAlternatingForm (s : SpinCStructu
 
 variable [∀ x, Fact (finrank ℝ (E x) = 4)]
 
-/-- The dimension `Fact` makes the fibres finite-dimensional. -/
+/-- The dimension {name}`Fact` makes the fibres finite-dimensional. -/
 local instance (priority := 100) finiteDimensional_differentialFormFiber (x : X) :
     FiniteDimensional ℝ (E x) := .of_fact_finrank_eq_succ 3
 
@@ -180,8 +192,9 @@ local notation "o[" s ", " x "]" =>
   OrthonormalFrameLift.fiberOrientation (s : SpinCStructure F E 4)
     (Orientation.map (Fin 4) b.repr.toLinearEquiv o) x
 
-/-- **The identification intertwines the Hodge stars**: for the orientation of `E x` induced by
-`s`, the Hodge star of the form of `α ∈ Λ²_s x` is the form of `⋆α`. -/
+/-- *The identification intertwines the Hodge stars*: for the orientation of {lean}`E x` induced by
+{lean}`s`, the Hodge star of the form of $`\alpha \in \Lambda^2_s x` is the form of $`\star\alpha`.
+-/
 @[simp]
 theorem formHodgeStar_twoFormBundleEquivAlternatingForm (s : SpinCStructure F E 4) {x : X}
     (α : s.twoFormBundle hQ b x) :
@@ -209,9 +222,9 @@ local notation "o[" s ", " x "]" =>
   OrthonormalFrameLift.fiberOrientation (s : SpinCStructure EM (fun x : M ↦ TangentSpace I x) 4)
     (Orientation.map (Fin 4) b.repr.toLinearEquiv o) x
 
-/-- **The Hodge star of `Λ²_s` is the Hodge star of two-forms**: when `s` induces the orientation
-of `M` at `x`, the Hodge star of two-forms of `M` sends the form of `α ∈ Λ²_s x` to the form of
-`⋆α`. -/
+/-- *The Hodge star of $`\Lambda^2_s` is the Hodge star of two-forms*: when {lean}`s` induces the
+orientation of {lean}`M` at {lean}`x`, the Hodge star of two-forms of {lean}`M` sends the form of
+$`\alpha \in \Lambda^2_s x` to the form of $`\star\alpha`. -/
 theorem formHodgeStarCLM_twoFormBundleEquivAlternatingForm {x : M}
     (hs : o[s, x] = om.orientationAt x) (α : s.twoFormBundle hQ b x) :
     formHodgeStarCLM om rfl x (s.twoFormBundleEquivAlternatingForm hQ b x α) =
@@ -220,9 +233,9 @@ theorem formHodgeStarCLM_twoFormBundleEquivAlternatingForm {x : M}
   rw [formHodgeStarCLM_apply, ← hs]
   exact formHodgeStar_twoFormBundleEquivAlternatingForm s α
 
-/-- **The self-dual part of `Λ²_s` is the self-dual part of two-forms**: when `s` induces the
-orientation of `M` at `x`, the form of `P⁺ α = (α + ⋆α) / 2` is the self-dual part of the form of
-`α`. -/
+/-- *The self-dual part of $`\Lambda^2_s` is the self-dual part of two-forms*: when {lean}`s`
+induces the orientation of {lean}`M` at {lean}`x`, the form of
+$`P^+ \alpha = (\alpha + \star\alpha) / 2` is the self-dual part of the form of {lean}`α`. -/
 theorem selfDualProjCLM_twoFormBundleEquivAlternatingForm {x : M}
     (hs : o[s, x] = om.orientationAt x) (α : s.twoFormBundle hQ b x) :
     selfDualProjCLM om x (s.twoFormBundleEquivAlternatingForm hQ b x α) =
@@ -230,8 +243,9 @@ theorem selfDualProjCLM_twoFormBundleEquivAlternatingForm {x : M}
   rw [selfDualProjCLM_apply, formHodgeStarCLM_twoFormBundleEquivAlternatingForm hs,
     selfDualPartTwoFormBundle_apply, map_smul, map_add]
 
-/-- **The self-dual vectors of `Λ²_s` are the self-dual two-forms**: when `s` induces the
-orientation of `M` at `x`, the form of `α ∈ Λ²_s x` lies in `Λ⁺_x` exactly when `⋆α = α`. -/
+/-- *The self-dual vectors of $`\Lambda^2_s` are the self-dual two-forms*: when {lean}`s` induces
+the orientation of {lean}`M` at {lean}`x`, the form of $`\alpha \in \Lambda^2_s x` lies in
+$`\Lambda^+_x` exactly when $`\star\alpha = \alpha`. -/
 theorem twoFormBundleEquivAlternatingForm_mem_selfDualSubspace_iff {x : M}
     (hs : o[s, x] = om.orientationAt x) {α : s.twoFormBundle hQ b x} :
     s.twoFormBundleEquivAlternatingForm hQ b x α ∈ selfDualSubspace om x ↔
@@ -239,9 +253,10 @@ theorem twoFormBundleEquivAlternatingForm_mem_selfDualSubspace_iff {x : M}
   rw [mem_selfDualSubspace_iff, formHodgeStarCLM_twoFormBundleEquivAlternatingForm hs,
     (s.twoFormBundleEquivAlternatingForm hQ b x).injective.eq_iff]
 
-/-- **The quadratic two-form is a self-dual two-form of the manifold**: when `s` induces the
-orientation of `M` at `x`, the two-form of `M` at `x` of `q_x(ψ)` lies in `Λ⁺_x`. So the
-curvature equation `F_A⁺ = q(ψ) + η` equates self-dual two-forms of `M`. -/
+/-- *The quadratic two-form is a self-dual two-form of the manifold*: when {lean}`s` induces the
+orientation of {lean}`M` at {lean}`x`, the two-form of {lean}`M` at {lean}`x` of $`q_x(\psi)` lies
+in $`\Lambda^+_x`. So the curvature equation $`F_A^+ = q(\psi) + \eta` equates self-dual two-forms
+of {lean}`M`. -/
 theorem alternatingFormEquiv_quadraticTwoForm_mem_selfDualSubspace
     {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W]
     {ρ : CliffordAlgebra Q →ₐ[ℝ] Module.End ℂ W}
@@ -254,8 +269,9 @@ theorem alternatingFormEquiv_quadraticTwoForm_mem_selfDualSubspace
     Orientation.formHodgeStar_alternatingFormEquiv]
   exact congrArg _ ((mem_selfDualForms_iff s).1 (quadraticTwoForm_mem_selfDualForms s ψ))
 
-/-- **The Hodge star of a family of two-vectors**: when `s` induces the orientation of `M`, the
-Hodge star of the rough two-form of a family `α` of two-vectors of `Λ²_s` is the form of `⋆α`. -/
+/-- *The Hodge star of a family of two-vectors*: when {lean}`s` induces the orientation of
+{lean}`M`, the Hodge star of the rough two-form of a family {lean}`α` of two-vectors of
+$`\Lambda^2_s` is the form of $`\star\alpha`. -/
 theorem hodgeStar_twoFormBundleEquivAlternatingForm
     (hs : ∀ x, o[s, x] = om.orientationAt x) (α : ∀ x, s.twoFormBundle hQ b x) :
     RoughForm.hodgeStar om rfl (fun x ↦ s.twoFormBundleEquivAlternatingForm hQ b x (α x)) =
@@ -265,9 +281,9 @@ theorem hodgeStar_twoFormBundleEquivAlternatingForm
   rw [RoughForm.hodgeStar_apply, ← formHodgeStarCLM_apply]
   exact formHodgeStarCLM_twoFormBundleEquivAlternatingForm (hs x) (α x)
 
-/-- **The self-dual part of a family of two-vectors**: when `s` induces the orientation of `M`,
-the self-dual part `(1 + ⋆) / 2` of the rough two-form of a family `α` of two-vectors of `Λ²_s` is
-the form of its self-dual part `P⁺ α`. -/
+/-- *The self-dual part of a family of two-vectors*: when {lean}`s` induces the orientation of
+{lean}`M`, the self-dual part $`(1 + \star) / 2` of the rough two-form of a family {lean}`α` of
+two-vectors of $`\Lambda^2_s` is the form of its self-dual part $`P^+ \alpha`. -/
 theorem selfDualPart_twoFormBundleEquivAlternatingForm
     (hs : ∀ x, o[s, x] = om.orientationAt x) (α : ∀ x, s.twoFormBundle hQ b x) :
     RoughForm.selfDualPart om (fun x ↦ s.twoFormBundleEquivAlternatingForm hQ b x (α x)) =

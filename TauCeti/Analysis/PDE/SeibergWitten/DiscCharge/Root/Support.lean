@@ -9,58 +9,65 @@ public import TauCeti.Analysis.PDE.SeibergWitten.DiscCharge.SliceMeasure
 public import TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.Localization
 import TauCeti.Topology.MetricSpace.Lipschitz.Basic
 public import TauCeti.MeasureTheory.Integral.Tent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Roots of the Newton polynomial of a slice and the zeros of the field
 
-In Taubes's analysis of Seiberg–Witten solutions near a pseudoholomorphic curve, the cutoff
-current `Θ = i F_a + d(χ(|α|²) τ)` (`TauCeti.SeibergWitten.cutoffCurrent`) is sliced by the
-dilated normal discs `σ` of the curve. The normalized slice `f dλ / 2π` on the closed disc of
-radius `R`, with `f` the slice density (`TauCeti.SeibergWitten.sliceDensity`), is a signed
-measure of mass `m`; the roots of the Newton polynomial `P` of degree `m` of its moments are the
-candidate positions of the local branches of the limiting curve in the normal fibre. By the
-compact moment lemma (`TauCeti.SeibergWitten.exists_forall_abs_setIntegral_mul_sub_sum_roots_le`),
-once the negative mass and the Newton variance `∫ |P|² dμ⁺` are small, the slice is close, in the
-bounded-Lipschitz distance, to the counting measure of the roots of `P`. This file compares the
-roots of `P` with the places where the slice lives, in both directions.
+In Taubes's analysis of Seiberg–Witten solutions near a pseudoholomorphic curve, the cutoff current
+$`\Theta = i F_a + d(\chi(|\alpha|^2) \tau)` ({name}`TauCeti.SeibergWitten.cutoffCurrent`) is sliced
+by the dilated normal discs $`\sigma` of the curve. The normalized slice $`f \, d\lambda / 2\pi` on
+the closed disc of radius $`R`, with $`f` the slice density
+({name}`TauCeti.SeibergWitten.sliceDensity`), is a signed measure of mass $`m`; the roots of the
+Newton polynomial $`P` of degree $`m` of its moments are the candidate positions of the local
+branches of the limiting curve in the normal fibre. By the compact moment lemma
+({name}`TauCeti.SeibergWitten.exists_forall_abs_setIntegral_mul_sub_sum_roots_le`), once the
+negative mass and the Newton variance $`\int |P|^2 \, d\mu^+` are small, the slice is close, in the
+bounded-Lipschitz distance, to the counting measure of the roots of $`P`. This file compares the
+roots of $`P` with the places where the slice lives, in both directions.
 
-* **No root is missed.** Near every root of `P` the slice density does not vanish
-  (`TauCeti.SeibergWitten.exists_forall_mem_roots_exists_dist_lt_ne_zero`). For the cutoff
-  current, a point where the slice density does not vanish lies on the support of `Θ`, where
-  `|α|² ≤ 1 / 2`, and so, by Taubes's off-zero bound relative to a set `Z` (playing the role of
-  the zero set of `α`), within distance `K h` of a point of `Z`
-  (`TauCeti.SeibergWitten.exists_forall_exists_dist_le_of_mem_tsupport_cutoffCurrent`). Hence
-  every root `V` of `P` has a disc point `w` with `|w - V| < ε` and a point of `Z` within
-  distance `K h` of `σ w` (`TauCeti.SeibergWitten.exists_forall_mem_roots_exists_dist_le`), and
-  so, for an `L`-Lipschitz disc, a point of `Z` within distance `L ε + K h` of `σ(V)`
-  (`TauCeti.SeibergWitten.exists_forall_mem_roots_exists_dist_le_add_mul`). The point of `Z` may
-  lie on a neighbouring slice: the distance is the one of the ambient space.
-* **No charged core is a ghost.** A subdisc carrying normalized charge at least `1` lies within
-  `ε` of a root of `P` (`TauCeti.SeibergWitten.exists_forall_exists_mem_roots_dist_lt`). For the
-  cutoff current, the charge of a subdisc whose boundary circle lies in the vacuum `χ(|α|²) = 1`
-  is the winding number of `α ∘ σ` around that circle
-  (`TauCeti.SeibergWitten.exists_int_integral_cutoffCurrent_comp_closedBall`), so the centre of
-  a vacuum circle of radius `ρ₁` around which `α ∘ σ` has positive winding number lies within
-  `ρ₁ + ε` of a root
-  (`TauCeti.SeibergWitten.exists_forall_exists_mem_roots_dist_lt_of_windingNumber`).
+* *No root is missed.* Near every root of $`P` the slice density does not vanish
+  ({forward}`TauCeti.SeibergWitten.exists_forall_mem_roots_exists_dist_lt_ne_zero`). For the cutoff
+  current, a point where the slice density does not vanish lies on the support of $`\Theta`, where
+  $`|\alpha|^2 \le 1 / 2`, and so, by Taubes's off-zero bound relative to a set $`Z` (playing the
+  role of the zero set of $`\alpha`), within distance $`K h` of a point of $`Z`
+  ({name}`TauCeti.SeibergWitten.exists_forall_exists_dist_le_of_mem_tsupport_cutoffCurrent`). Hence
+  every root $`V` of $`P` has a disc point $`w` with $`|w - V| < \varepsilon` and a point of $`Z`
+  within distance $`K h` of $`\sigma w`
+  ({forward}`TauCeti.SeibergWitten.exists_forall_mem_roots_exists_dist_le`), and so, for an
+  $`L`-Lipschitz disc, a point of $`Z` within distance $`L \varepsilon + K h` of $`\sigma(V)`
+  ({forward}`TauCeti.SeibergWitten.exists_forall_mem_roots_exists_dist_le_add_mul`). The point of
+  $`Z` may lie on a neighbouring slice: the distance is the one of the ambient space.
+* *No charged core is a ghost.* A subdisc carrying normalized charge at least $`1` lies within
+  $`\varepsilon` of a root of $`P`
+  ({forward}`TauCeti.SeibergWitten.exists_forall_exists_mem_roots_dist_lt`). For the cutoff current,
+  the charge of a subdisc whose boundary circle lies in the vacuum $`\chi(|\alpha|^2) = 1` is the
+  winding number of $`\alpha \circ \sigma` around that circle
+  ({name}`TauCeti.SeibergWitten.exists_int_integral_cutoffCurrent_comp_closedBall`), so the centre
+  of a vacuum circle of radius $`\rho_1` around which $`\alpha \circ \sigma` has positive winding
+  number lies within $`\rho_1 + \varepsilon` of a root
+  ({forward}`TauCeti.SeibergWitten.exists_forall_exists_mem_roots_dist_lt_of_windingNumber`).
 
-In each statement the tolerance `δ`, and the constants `K` and `r₀`, are chosen before the field,
-the disc and the slice, so the comparison is uniform over all fields and discs. The
-two hypotheses that the coupled equations have to supply are not proved here: the smallness of
-the Newton variance, and the positivity of the winding number of the field around its zeros.
+In each statement the tolerance $`\delta`, and the constants $`K` and $`r_0`, are chosen before the
+field, the disc and the slice, so the comparison is uniform over all fields and discs. The two
+hypotheses that the coupled equations have to supply are not proved here: the smallness of the
+Newton variance, and the positivity of the winding number of the field around its zeros.
 
 Both comparisons rest on two elementary facts about a density whose normalized slice is within
-`ε` of the counting measure of a multiset `S` against `1`-Lipschitz functions bounded by `1`:
-within every `ρ > ε` of a point of `S` the density does not vanish
-(`TauCeti.SeibergWitten.exists_mem_closedBall_dist_lt_ne_zero`), and a subdisc of radius `ρ₁`
-carrying charge `κ` has a point of `S` within `ρ` once `ε < (ρ - ρ₁) (κ - ν)`, where `ν` bounds
-the negative mass (`TauCeti.SeibergWitten.exists_mem_dist_lt_of_le_setIntegral`). The first is
-tested against a tent (`TauCeti.lipschitzWith_max_sub_dist`), the second against a Lipschitz
-plateau (`TauCeti.exists_lipschitzWith_one_plateau`).
+$`\varepsilon` of the counting measure of a multiset $`S` against $`1`-Lipschitz functions bounded
+by $`1`: within every $`\rho > \varepsilon` of a point of $`S` the density does not vanish
+({forward}`TauCeti.SeibergWitten.exists_mem_closedBall_dist_lt_ne_zero`), and a subdisc of radius
+$`\rho_1` carrying charge $`\kappa` has a point of $`S` within $`\rho` once
+$`\varepsilon < (\rho - \rho_1) (\kappa - \nu)`, where $`\nu` bounds the negative mass
+({forward}`TauCeti.SeibergWitten.exists_mem_dist_lt_of_le_setIntegral`). The first is tested against
+a tent ({name}`TauCeti.lipschitzWith_max_sub_dist`), the second against a Lipschitz plateau
+({name}`TauCeti.exists_lipschitzWith_one_plateau`).
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -77,10 +84,11 @@ universe u
 
 /-! ### Atoms of a bounded-Lipschitz approximation -/
 
-/-- **No point of the approximating multiset is missed.** Let `f` be a density whose normalized
-slice `f dλ / 2π` on the closed disc of radius `R` is within `ε < 1` of the counting measure of a
-multiset `S`, against every `1`-Lipschitz function bounded by `1`. Then for every `ρ > ε`, within
-distance `ρ` of every point of `S` there is a point of the disc where `f` does not vanish. -/
+/-- *No point of the approximating multiset is missed.* Let {lean}`f` be a density whose normalized
+slice $`f \, d\lambda / 2\pi` on the closed disc of radius {lean}`R` is within $`\varepsilon < 1` of
+the counting measure of a multiset {lean}`S`, against every $`1`-Lipschitz function bounded by $`1`.
+Then for every $`\rho > \varepsilon`, within distance {lean}`ρ` of every point of {lean}`S` there is
+a point of the disc where {lean}`f` does not vanish. -/
 theorem exists_mem_closedBall_dist_lt_ne_zero {f : ℂ → ℝ} {R ε ρ : ℝ} {S : Multiset ℂ}
     (hS : ∀ g : ℂ → ℝ, LipschitzWith 1 g → (∀ w, |g w| ≤ 1) →
       |(2 * π)⁻¹ * (∫ w in closedBall 0 R, f w * g w) - (S.map g).sum| ≤ ε)
@@ -108,12 +116,14 @@ theorem exists_mem_closedBall_dist_lt_ne_zero {f : ℂ → ℝ} {R ε ρ : ℝ} 
   rw [hint, mul_zero, zero_sub, abs_neg, abs_of_nonneg (by linarith)] at this
   linarith
 
-/-- **A charged subdisc is near a point of the approximating multiset.** Let `f` be a density,
-integrable on the closed disc of radius `R`, whose normalized slice `f dλ / 2π` on that disc is
-within `ε` of the counting measure of a multiset `S`, against every `1`-Lipschitz function bounded
-by `1`, and whose negative slice measure has mass at most `ν`. If a closed subdisc of radius `ρ₁`
-about `w₀` carries normalized charge `(2π)⁻¹ ∫ f ≥ κ`, then for `ρ₁ < ρ ≤ ρ₁ + 1` with
-`ε < (ρ - ρ₁) (κ - ν)` some point of `S` lies within distance `ρ` of `w₀`. -/
+/-- *A charged subdisc is near a point of the approximating multiset.* Let {lean}`f` be a density,
+integrable on the closed disc of radius {lean}`R`, whose normalized slice $`f \, d\lambda / 2\pi` on
+that disc is within {lean}`ε` of the counting measure of a multiset {lean}`S`, against every
+$`1`-Lipschitz function bounded by $`1`, and whose negative slice measure has mass at most
+{lean}`ν`. If a closed subdisc of radius {lean}`ρ₁` about {lean}`w₀` carries normalized charge
+$`(2\pi)^{-1} \int f \ge \kappa`, then for $`\rho_1 < \rho \le \rho_1 + 1` with
+$`\varepsilon < (\rho - \rho_1) (\kappa - \nu)` some point of {lean}`S` lies within distance
+{lean}`ρ` of {lean}`w₀`. -/
 theorem exists_mem_dist_lt_of_le_setIntegral {f : ℂ → ℝ} {R ε ρ₁ ρ κ ν : ℝ} {S : Multiset ℂ}
     (hS : ∀ g : ℂ → ℝ, LipschitzWith 1 g → (∀ w, |g w| ≤ 1) →
       |(2 * π)⁻¹ * (∫ w in closedBall 0 R, f w * g w) - (S.map g).sum| ≤ ε)
@@ -160,12 +170,13 @@ theorem exists_mem_dist_lt_of_le_setIntegral {f : ℂ → ℝ} {R ε ρ₁ ρ κ
 
 /-! ### Roots of the Newton polynomial of a slice -/
 
-/-- **No root of the Newton polynomial is missed.** For every accuracy `ε > 0` there is a
-tolerance `δ > 0`, depending only on `m`, `R` and `ε`, with the following property. Let `f` be a
-density integrable on the closed disc of radius `R` whose normalized slice has mass `m`, negative
-mass at most `δ` and Newton variance `∫ |P|² dμ⁺` at most `δ`, where `P` is the Newton polynomial
-of degree `m` of its moments. Then within distance `ε` of every root of `P` there is a point of
-the disc where `f` does not vanish. -/
+/-- *No root of the Newton polynomial is missed.* For every accuracy $`\varepsilon > 0` there is a
+tolerance $`\delta > 0`, depending only on {lean}`m`, {lean}`R` and {lean}`ε`, with the following
+property. Let $`f` be a density integrable on the closed disc of radius {lean}`R` whose normalized
+slice has mass {lean}`m`, negative mass at most $`\delta` and Newton variance
+$`\int |P|^2 \, d\mu^+` at most $`\delta`, where $`P` is the Newton polynomial of degree {lean}`m`
+of its moments. Then within distance {lean}`ε` of every root of $`P` there is a point of the disc
+where $`f` does not vanish. -/
 theorem exists_forall_mem_roots_exists_dist_lt_ne_zero (m : ℕ) (R : ℝ) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, ∀ f : ℂ → ℝ, IntegrableOn f (closedBall 0 R) →
       (posSliceMeasure f R).real univ - (negSliceMeasure f R).real univ = m →
@@ -182,13 +193,14 @@ theorem exists_forall_mem_roots_exists_dist_lt_ne_zero (m : ℕ) (R : ℝ) {ε :
     ((half_lt_self hε₁).trans_le (min_le_right _ _))
     ((half_lt_self hε₁).trans_le (min_le_left _ _)) hV
 
-/-- **No charged core is a ghost.** For every accuracy `ε > 0` there is a tolerance `δ > 0`,
-depending only on `m`, `R` and `ε`, with the following property. Let `f` be a density integrable
-on the closed disc of radius `R` whose normalized slice has mass `m`, negative mass at most `δ`
-and Newton variance `∫ |P|² dμ⁺` at most `δ`, where `P` is the Newton polynomial of degree `m` of
-its moments. Then every closed subdisc, of radius `ρ₁` about `w₀`, carrying normalized charge
-`(2π)⁻¹ ∫ f` at least `1` lies within distance `ρ₁ + ε` of a root of `P`: some root `V` has
-`|V - w₀| < ρ₁ + ε`. -/
+/-- *No charged core is a ghost.* For every accuracy $`\varepsilon > 0` there is a tolerance
+$`\delta > 0`, depending only on {lean}`m`, {lean}`R` and {lean}`ε`, with the following property.
+Let $`f` be a density integrable on the closed disc of radius {lean}`R` whose normalized slice has
+mass {lean}`m`, negative mass at most $`\delta` and Newton variance $`\int |P|^2 \, d\mu^+` at most
+$`\delta`, where $`P` is the Newton polynomial of degree {lean}`m` of its moments. Then every closed
+subdisc, of radius $`\rho_1` about $`w_0`, carrying normalized charge $`(2\pi)^{-1} \int f` at least
+$`1` lies within distance $`\rho_1 + \varepsilon` of a root of $`P`: some root $`V` has
+$`|V - w_0| < \rho_1 + \varepsilon`. -/
 theorem exists_forall_exists_mem_roots_dist_lt (m : ℕ) (R : ℝ) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, ∀ f : ℂ → ℝ, IntegrableOn f (closedBall 0 R) →
       (posSliceMeasure f R).real univ - (negSliceMeasure f R).real univ = m →
@@ -214,15 +226,16 @@ theorem exists_forall_exists_mem_roots_dist_lt (m : ℕ) (R : ℝ) {ε : ℝ} (h
 
 /-! ### The slices of the cutoff current -/
 
-/-- **No root is missed by the zeros of the field.** Fix the constants `C`, `c > 0` and `c₀` of
-Taubes's off-zero bound. For every accuracy `ε > 0` there are a tolerance `δ > 0` and constants
-`K` and `r₀ > 0` with the following property. Let `Θ` be the cutoff current of a pair `(b, α)`
-with `α` of class `C²`, for a cutoff `χ` equal to `1` above `1 / 2`, and let `f` be its slice
-density along a disc `σ`, integrable on the closed disc of radius `R`. Suppose the normalized
-slice has mass `m`, negative mass at most `δ` and Newton variance at most `δ`, that `r ≥ r₀` and
-`h > 0`, and that at the points `σ w` of the disc the off-zero bound holds relative to a set `Z`.
-Then for every root `V` of the Newton polynomial of the slice there is a point `w` of the disc
-with `|w - V| < ε` and a point of `Z` within distance `K h` of `σ w`. -/
+/-- *No root is missed by the zeros of the field.* Fix the constants {name}`C`, $`c > 0` and
+{lean}`c₀` of Taubes's off-zero bound. For every accuracy $`\varepsilon > 0` there are a tolerance
+$`\delta > 0` and constants $`K` and $`r_0 > 0` with the following property. Let $`\Theta` be the
+cutoff current of a pair $`(b, \alpha)` with $`\alpha` of class $`C^2`, for a cutoff $`\chi` equal
+to $`1` above $`1 / 2`, and let $`f` be its slice density along a disc $`\sigma`, integrable on the
+closed disc of radius {lean}`R`. Suppose the normalized slice has mass {lean}`m`, negative mass at
+most $`\delta` and Newton variance at most $`\delta`, that $`r \ge r_0` and $`h > 0`, and that at
+the points $`\sigma w` of the disc the off-zero bound holds relative to a set $`Z`. Then for every
+root $`V` of the Newton polynomial of the slice there is a point $`w` of the disc with
+$`|w - V| < \varepsilon` and a point of $`Z` within distance $`K h` of $`\sigma w`. -/
 theorem exists_forall_mem_roots_exists_dist_le (m : ℕ) (R : ℝ) {ε : ℝ} (hε : 0 < ε)
     (C c c₀ : ℝ) (hc : 0 < c) :
     ∃ δ > 0, ∃ K r₀ : ℝ, 0 < r₀ ∧ ∀ {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -250,10 +263,11 @@ theorem exists_forall_mem_roots_exists_dist_le (m : ℕ) (R : ℝ) {ε : ℝ} (h
   exact ⟨w, hw, hwV, hK Z r h hα hχ hr hh (σ w)
     (subset_tsupport _ (support_sliceDensity_subset χ b α σ hfw)) (hbound w hw)⟩
 
-/-- **No root is missed by the zeros of the field, in the ambient distance.** Under the
-hypotheses of `TauCeti.SeibergWitten.exists_forall_mem_roots_exists_dist_le`, if moreover the
-disc `σ` is `L`-Lipschitz on the closed disc of radius `R + ε`, then every root `V` of the
-Newton polynomial of the slice has a point of `Z` within distance `L ε + K h` of `σ V`. -/
+/-- *No root is missed by the zeros of the field, in the ambient distance.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.exists_forall_mem_roots_exists_dist_le`, if moreover the disc $`\sigma`
+is $`L`-Lipschitz on the closed disc of radius $`R + \varepsilon`, then every root $`V` of the
+Newton polynomial of the slice has a point of $`Z` within distance $`L \varepsilon + K h` of
+$`\sigma V`. -/
 theorem exists_forall_mem_roots_exists_dist_le_add_mul (m : ℕ) (R : ℝ) {ε : ℝ} (hε : 0 < ε)
     (C c c₀ : ℝ) (hc : 0 < c) :
     ∃ δ > 0, ∃ K r₀ : ℝ, 0 < r₀ ∧ ∀ {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -293,14 +307,16 @@ theorem exists_forall_mem_roots_exists_dist_le_add_mul (m : ℕ) (R : ℝ) {ε :
         rw [dist_comm]
         exact hwV.le
 
-/-- **A zero enclosed by a charged vacuum circle is not a ghost core.** For every accuracy
-`ε > 0` there is a tolerance `δ > 0`, depending only on `m`, `R` and `ε`, with the following
-property. Let `Θ` be the cutoff current of a `C²` pair `(b, α)`, for a `C¹` cutoff `χ` vanishing
-near `0`, and let `f` be its slice density along a `C²` disc `σ`. Suppose the normalized slice on
-the closed disc of radius `R` has mass `m`, negative mass at most `δ` and Newton variance at most
-`δ`. If a closed subdisc of radius `ρ₁ ≥ 0` about `w₀` lies in that disc, its boundary circle lies
-in the vacuum `χ(|α ∘ σ|²) = 1`, and the winding number of `α ∘ σ` around that circle is
-positive, then some root `V` of the Newton polynomial of the slice has `|V - w₀| < ρ₁ + ε`. -/
+/-- *A zero enclosed by a charged vacuum circle is not a ghost core.* For every accuracy
+$`\varepsilon > 0` there is a tolerance $`\delta > 0`, depending only on {lean}`m`, {lean}`R` and
+{lean}`ε`, with the following property. Let $`\Theta` be the cutoff current of a $`C^2` pair
+$`(b, \alpha)`, for a $`C^1` cutoff $`\chi` vanishing near $`0`, and let $`f` be its slice density
+along a $`C^2` disc $`\sigma`. Suppose the normalized slice on the closed disc of radius {lean}`R`
+has mass {lean}`m`, negative mass at most $`\delta` and Newton variance at most $`\delta`. If a
+closed subdisc of radius $`\rho_1 \ge 0` about $`w_0` lies in that disc, its boundary circle lies in
+the vacuum $`\chi(|\alpha \circ \sigma|^2) = 1`, and the winding number of $`\alpha \circ \sigma`
+around that circle is positive, then some root $`V` of the Newton polynomial of the slice has
+$`|V - w_0| < \rho_1 + \varepsilon`. -/
 theorem exists_forall_exists_mem_roots_dist_lt_of_windingNumber (m : ℕ) (R : ℝ) {ε : ℝ}
     (hε : 0 < ε) :
     ∃ δ > 0, ∀ {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] {χ : ℝ → ℝ}

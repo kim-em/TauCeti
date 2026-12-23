@@ -8,45 +8,53 @@ module
 public import TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.Projected.System
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Projected.UnitSection
 import TauCeti.Analysis.InnerProductSpace.SkewSymmetric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Taubes's scalar equation for the canonical coefficient
 
 On a symplectic four-manifold Taubes writes the normalized spinor of a solution of the
-large-parameter Seiberg–Witten equations as `χ = α u₀ + β`, where `u₀` is the canonical unit
-spinor, `α` a complex function and `β` a section of the orthogonal complement `K⁻¹ ⊗ E` of the
-canonical line `ℂ u₀`. The connection `A = A₀ + 2 a` with `a = i b` induces on spinors the twist
-`∇'' = ∇' + b ⊗ J` of the connection `∇'` adapted to `u₀`
-(`CovariantDerivative.unitSectionConnection`), and on the coefficient `α` the connection
-`∇_b = d + i b`. Taubes uses the canonical component of the projected Ginzburg–Landau system as a
-scalar equation for `α`,
+large-parameter Seiberg–Witten equations as $`\chi = \alpha u_0 + \beta`, where $`u_0` is the
+canonical unit spinor, $`\alpha` a complex function and $`\beta` a section of the orthogonal
+complement $`K^{-1} \otimes E` of the canonical line $`\mathbb{C} u_0`. The connection
+$`A = A_0 + 2 a` with $`a = i b` induces on spinors the twist $`\nabla'' = \nabla' + b \otimes J` of
+the connection $`\nabla'` adapted to $`u_0` ({name}`CovariantDerivative.unitSectionConnection`), and
+on the coefficient $`\alpha` the connection $`\nabla_b = d + i b`. Taubes uses the canonical
+component of the projected Ginzburg–Landau system as a scalar equation for $`\alpha`,
 
-`∇_b*∇_b α - (r / 4) (1 - |α|² - |β|²) α = 𝔞`,   `|𝔞| ≤ c (|∇ᴾβ| + |α| + |β|)`,
+$`\nabla_b^*\nabla_b \alpha - (r / 4) (1 - |\alpha|^2 - |\beta|^2) \alpha = \mathfrak{a}`,
+$`|\mathfrak{a}| \le c (|\nabla^P\beta| + |\alpha| + |\beta|)`,
 
-with the magnetic Laplacian `∇_b*∇_b α = -Δ α - 2 i dα(b♯) - i (div b♯) α + |b♯|² α`. This file
-derives it (`TauCeti.SeibergWitten.norm_magneticLaplacian_sub_smul_le_canonical`) from the
-equation of the canonical component of the projected system for the vector equation
-`∇*∇χ + (r / 4) (|χ|² - 1) χ + (r / 2) β + ρ = 0`
-(`TauCeti.SeibergWitten.norm_roughLaplacian_projected_sub_smul_le_canonical`), in which `∇ᴾ` is
-the projected connection of `∇''` for the splitting `ℂ u₀ ⊕ (ℂ u₀)^⊥`, with `P` the projection onto
-`ℂ u₀` below: it preserves both summands, acting as `P ∘ ∇''` on `ℂ u₀` and as `(1 - P) ∘ ∇''` on
-the complement, so `|∇ᴾβ|` is the norm of `(1 - P) ∇''β`. The projection onto `ℂ u₀` is
-`P s = ⟪u₀, s⟫ u₀ + ⟪J u₀, s⟫ J u₀`, a self-adjoint idempotent fixing `α u₀ = f u₀ + g J u₀` for
-`α = f + i g`, and on that line the projected rough Laplacian of `∇''` is the magnetic Laplacian of
-the coefficients
-(`CovariantDerivative.roughLaplacian_projected_addOneForm_unitSectionConnection_smul_add_smul`).
-In the orthonormal frame `(u₀, J u₀)` the norm of `p u₀ + q J u₀` is `|p + i q|`, so the vector
-equation becomes the scalar one.
+with the magnetic Laplacian
+$`\nabla_b^*\nabla_b \alpha = -\Delta \alpha - 2 i \, d\alpha(b^\sharp) - i (\operatorname{div} b^\sharp) \alpha + |b^\sharp|^2 \alpha`.
+This file derives it ({forward}`TauCeti.SeibergWitten.norm_magneticLaplacian_sub_smul_le_canonical`)
+from the equation of the canonical component of the projected system for the vector equation
+$`\nabla^*\nabla\chi + (r / 4) (|\chi|^2 - 1) \chi + (r / 2) \beta + \rho = 0`
+({name}`TauCeti.SeibergWitten.norm_roughLaplacian_projected_sub_smul_le_canonical`), in which
+$`\nabla^P` is the projected connection of $`\nabla''` for the splitting
+$`\mathbb{C} u_0 \oplus (\mathbb{C} u_0)^\perp`, with $`P` the projection onto $`\mathbb{C} u_0`
+below: it preserves both summands, acting as $`P \circ \nabla''` on $`\mathbb{C} u_0` and as
+$`(1 - P) \circ \nabla''` on the complement, so $`|\nabla^P\beta|` is the norm of
+$`(1 - P) \nabla''\beta`. The projection onto $`\mathbb{C} u_0` is
+$`P s = \langle u_0, s\rangle u_0 + \langle J u_0, s\rangle J u_0`, a self-adjoint idempotent fixing
+$`\alpha u_0 = f u_0 + g J u_0` for $`\alpha = f + i g`, and on that line the projected rough
+Laplacian of $`\nabla''` is the magnetic Laplacian of the coefficients
+({name}`CovariantDerivative.roughLaplacian_projected_addOneForm_unitSectionConnection_smul_add_smul`).
+In the orthonormal frame $`(u_0, J u_0)` the norm of $`p u_0 + q J u_0` is $`|p + i q|`, so the
+vector equation becomes the scalar one.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.norm_magneticLaplacian_sub_smul_le_canonical`: the canonical component of
-  the projected system is the scalar equation
-  `∇_b*∇_b α - (r / 4) (1 - |α|² - |β|²) α = 𝔞` with `|𝔞| ≤ c (|∇ᴾβ| + |α| + |β|)`.
+* {forward}`TauCeti.SeibergWitten.norm_magneticLaplacian_sub_smul_le_canonical`: the canonical
+  component of the projected system is the scalar equation
+  $`\nabla_b^*\nabla_b \alpha - (r / 4) (1 - |\alpha|^2 - |\beta|^2) \alpha = \mathfrak{a}` with
+  $`|\mathfrak{a}| \le c (|\nabla^P\beta| + |\alpha| + |\beta|)`.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, §1(c)–(d) and §2.
 -/
 
@@ -72,23 +80,27 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {cov : _root_.CovariantDerivative I F V} [ContMDiffCovariantDerivative cov ∞]
   {J P : Π x : M, V x →L[ℝ] V x} {u β ρ : Π x : M, V x} {r K c₁ c₂ : ℝ}
 
-/-- **Taubes's scalar equation for the canonical coefficient.** Let `u` be a smooth section of
-unit vectors of a Hermitian bundle with complex structure `J`, `∇` a smooth metric connection
-with `∇ (J u) = J ∇u`, `∇'` its connection adapted to `u` and `∇'' = ∇' + b ⊗ J` its twist by a
-smooth real one-form `b`, the spin connection of `A₀ + 2 i b` for Taubes's canonical spinor `u`
-and canonical connection `A₀`. Let `P` be the projection onto `ℂ u`. Suppose that the spinor
-`χ = α u + β`, with `α` a smooth complex function, read as `Re α u + Im α J u`, and `β` a smooth
-section with `P β = 0`, solves `∇''*∇''χ + (r / 4) (|χ|² - 1) χ + (r / 2) β + ρ = 0` at `x`, for
-the Levi-Civita connection of the tangent bundle, with `|ρ| ≤ K |χ|`, `|∇''P| ≤ c₁` and
-`|∇''*∇''P| ≤ c₂`. Then
+/-- *Taubes's scalar equation for the canonical coefficient.* Let {lean}`u` be a smooth section of
+unit vectors of a Hermitian bundle with complex structure {lean}`J`, $`\nabla` a smooth metric
+connection with $`\nabla (J u) = J \nabla u`, $`\nabla'` its connection adapted to {lean}`u` and
+$`\nabla'' = \nabla' + b \otimes J` its twist by a smooth real one-form {lean}`b`, the spin
+connection of $`A_0 + 2 i b` for Taubes's canonical spinor {lean}`u` and canonical connection
+$`A_0`. Let {lean}`P` be the projection onto $`\mathbb{C} u`. Suppose that the spinor
+$`\chi = \alpha u + \beta`, with {lean}`α` a smooth complex function, read as
+$`\operatorname{Re} \alpha u + \operatorname{Im} \alpha J u`, and {lean}`β` a smooth section with
+$`P \beta = 0`, solves
+$`{\nabla''}^*{\nabla''}\chi + (r / 4) (|\chi|^2 - 1) \chi + (r / 2) \beta + \rho = 0` at {lean}`x`,
+for the Levi-Civita connection of the tangent bundle, with $`|\rho| \le K |\chi|`,
+$`|\nabla''P| \le c_1` and $`|\nabla''\cdot\nabla''P| \le c_2`. Then
 
-`|∇_b*∇_b α - (r / 4) (1 - |α|² - |β|²) α| ≤ c (|∇''ᴾβ| + |α| + |β|)`
+$`|\nabla_b^*\nabla_b \alpha - (r / 4) (1 - |\alpha|^2 - |\beta|^2) \alpha| \le c (|{\nabla''}^{P}\beta| + |\alpha| + |\beta|)`
 
-at `x`, with `c = 2 n c₁ + 2 n c₁² + c₂ + K`, `n = dim M`, the Hilbert–Schmidt norm of `∇''ᴾβ`
-for the projected connection, and the magnetic Laplacian
-`∇_b*∇_b α = -Δ α - 2 i dα(b♯) - i (div b♯) α + |b♯|² α` of `∇_b = d + i b`, written through the
-real and imaginary parts of `α`, the Laplace–Beltrami operator `Δ = div ∘ grad` and the metric
-dual `b♯` of `b`. -/
+at {lean}`x`, with $`c = 2 n c_1 + 2 n c_1^2 + c_2 + K`, $`n = \dim M`, the Hilbert–Schmidt norm of
+$`{\nabla''}^{P}\beta` for the projected connection, and the magnetic Laplacian
+$`\nabla_b^*\nabla_b \alpha = -\Delta \alpha - 2 i \, d\alpha(b^\sharp) - i (\operatorname{div} b^\sharp) \alpha + |b^\sharp|^2 \alpha`
+of $`\nabla_b = d + i b`, written through the real and imaginary parts of {lean}`α`, the
+Laplace–Beltrami operator $`\Delta = \operatorname{div} \circ \operatorname{grad}` and the metric
+dual $`b^\sharp` of {lean}`b`. -/
 theorem norm_magneticLaplacian_sub_smul_le_canonical (hcov : cov.IsMetricCompatible)
     (b : SmoothForm I M ℝ 1) (hJ : ∀ y (a b : V y), ⟪J y a, b⟫ = -⟪a, J y b⟫)
     (hJJ : ∀ y (a : V y), J y (J y a) = -a) (hu₁ : ∀ y, ‖u y‖ = 1)

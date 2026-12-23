@@ -10,51 +10,55 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.Analysis.Distribution.TemperedDistribution.Bernstein
 import TauCeti.Analysis.Distribution.TemperedDistribution.TestFunction
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Uniqueness of distributional solutions of the Schrödinger equation in `L¹_t L^r_x`
+# Uniqueness of distributional solutions of the Schrödinger equation in $`L^1_t L^r_x`
 
-On a finite-dimensional real inner product space `E`, a function `u` of time with values in the
-tempered distributions `𝓢'(E, F)` solves the free Schrödinger equation `i ∂ₜu + Δu = 0` with
-`u(0) = 0` in the sense of distributions in space on `[0, T]` when, for every Schwartz function
-`φ` and every `t ∈ [0, T]`,
+On a finite-dimensional real inner product space $`E`, a function $`u` of time with values in the
+tempered distributions $`\mathcal{S}'(E, F)` solves the free Schrödinger equation
+$`i \partial_t u + \Delta u = 0` with $`u(0) = 0` in the sense of distributions in space on
+$`[0, T]` when, for every Schwartz function $`\varphi` and every $`t \in [0, T]`,
 
-`u(t)(φ) = i ∫_{(0,t]} u(s)(Δφ) ds`,
+$`u(t)(\varphi) = i \int_{(0,t]} u(s)(\Delta\varphi) \, ds`,
 
-the integrated form of `∂ₜu = iΔu` tested against `φ`. This file proves that such a solution
-vanishes on `[0, T]` as soon as it is integrable in time against an `Lᵖ` norm of the test
-function: `‖u(s)(φ)‖ ≤ m(s) ‖φ‖_p` on `(0, T]` with `m` integrable
-(`TauCeti.eqOn_zero_of_forall_apply_eq_I_smul_setIntegral_apply_laplacian`). No continuity in time
-is assumed.
+the integrated form of $`\partial_t u = i\Delta u` tested against $`\varphi`. This file proves that
+such a solution vanishes on $`[0, T]` as soon as it is integrable in time against an $`L^p` norm of
+the test function: $`\|u(s)(\varphi)\| \le m(s) \|\varphi\|_p` on $`(0, T]` with $`m` integrable
+({forward}`TauCeti.eqOn_zero_of_forall_apply_eq_I_smul_setIntegral_apply_laplacian`). No continuity
+in time is assumed.
 
-For a function `u` of time with values in `L^r(E, F)`, `1 ≤ r ≤ ∞`, Hölder's inequality gives this
-bound with `m(s) = ‖u(s)‖_r` and the conjugate exponent `p`, so a solution in `L¹((0, T); L^r)`
-vanishes
-(`TauCeti.eqOn_zero_of_forall_integral_smul_eq_I_smul_setIntegral_integral_laplacian_smul`).
-On the bounded interval `(0, T)` this contains every Strichartz class `L^q((0, T); L^r)`, `q ≥ 1`.
-Applied to the difference of two solutions of the inhomogeneous equation with the same initial
-value and forcing, whose pairings with Schwartz functions are integrable in time, it gives
-uniqueness for the Cauchy problem in these classes. The solutions need not take values in `L²`,
+For a function $`u` of time with values in $`L^r(E, F)`, $`1 \le r \le \infty`, Hölder's inequality
+gives this bound with $`m(s) = \|u(s)\|_r` and the conjugate exponent $`p`, so a solution in
+$`L^1((0, T); L^r)` vanishes
+({forward}`TauCeti.eqOn_zero_of_forall_integral_smul_eq_I_smul_setIntegral_integral_laplacian_smul`).
+On the bounded interval $`(0, T)` this contains every Strichartz class $`L^q((0, T); L^r)`,
+$`q \ge 1`. Applied to the difference of two solutions of the inhomogeneous equation with the same
+initial value and forcing, whose pairings with Schwartz functions are integrable in time, it gives
+uniqueness for the Cauchy problem in these classes. The solutions need not take values in $`L^2`,
 unlike in
-`TauCeti.eqOn_zero_of_forall_inner_toLp_eq_I_mul_setIntegral_inner_toLp_laplacian`, where `u` is
-continuous with values in `L²`.
+{name (scope := "TauCeti.Analysis.PDE.Schrodinger.WeakSolution")}`TauCeti.eqOn_zero_of_forall_inner_toLp_eq_I_mul_setIntegral_inner_toLp_laplacian`,
+where $`u` is continuous with values in $`L^2`.
 
 ## The argument
 
-The weak formulation can be iterated: by induction on `k`,
+The weak formulation can be iterated: by induction on $`k`,
 
-`‖u(t)(φ)‖ ≤ ‖Δᵏ⁺¹ φ‖_p M tᵏ / k!`, `M = ∫_{(0,T]} |m|`,
+$`\|u(t)(\varphi)\| \le \|\Delta^{k+1} \varphi\|_p M t^k / k!`, $`M = \int_{(0,T]} |m|`,
 
-since each step integrates the bound of the previous one against `ds` over `(0, t]`. If the Fourier
-transform of `φ` vanishes outside a ball of radius `R`, Bernstein's inequality for the Laplacian
-(`TauCeti.exists_norm_toLp_iterate_laplacian_le_of_isVanishingOn_fourier`) gives
-`‖Δᵏ⁺¹ φ‖_p ≤ (C R²)ᵏ⁺¹ ‖φ‖_p`, and `(C R² t)ᵏ / k! → 0`. So `u(t)` vanishes on every Schwartz
-function whose Fourier transform has compact support, and such functions determine a tempered
-distribution (`TemperedDistribution.eq_zero_of_forall_hasCompactSupport_fourier`).
+since each step integrates the bound of the previous one against $`ds` over $`(0, t]`. If the
+Fourier transform of $`\varphi` vanishes outside a ball of radius $`R`, Bernstein's inequality for
+the Laplacian ({name}`TauCeti.exists_norm_toLp_iterate_laplacian_le_of_isVanishingOn_fourier`) gives
+$`\|\Delta^{k+1} \varphi\|_p \le (C R^2)^{k+1} \|\varphi\|_p`, and $`(C R^2 t)^k / k! \to 0`. So
+$`u(t)` vanishes on every Schwartz function whose Fourier transform has compact support, and such
+functions determine a tempered distribution
+({name}`TemperedDistribution.eq_zero_of_forall_hasCompactSupport_fourier`).
 
 ## References
 
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Section 2.3.
 -/
 
@@ -70,9 +74,11 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- **The iterated weak formulation.** A solution of `u(t)(φ) = i ∫_{(0,t]} u(s)(Δφ) ds` with
-`‖u(s)(φ)‖ ≤ m(s) ‖φ‖_p` satisfies `‖u(t)(φ)‖ ≤ ‖Δᵏ⁺¹ φ‖_p M tᵏ / k!` on `[0, T]`, where
-`M = ∫_{(0,T]} |m|`. -/
+/-- *The iterated weak formulation.* A solution of
+$`u(t)(\varphi) = i \int_{(0,t]} u(s)(\Delta\varphi) \, ds` with
+$`\|u(s)(\varphi)\| \le m(s) \|\varphi\|_p` satisfies
+$`\|u(t)(\varphi)\| \le \|\Delta^{k+1} \varphi\|_p M t^k / k!` on $`[0, T]`, where
+$`M = \int_{(0,T]} |m|`. -/
 private theorem norm_apply_le_of_forall_apply_eq {u : ℝ → 𝓢'(E, F)} {T : ℝ} {p : ℝ≥0∞}
     [Fact (1 ≤ p)] {m : ℝ → ℝ} (hm : IntegrableOn m (Ioc 0 T))
     (hbound : ∀ s ∈ Ioc 0 T, ∀ φ : 𝓢(E, ℂ), ‖u s φ‖ ≤ m s * ‖φ.toLp p‖)
@@ -121,15 +127,16 @@ private theorem norm_apply_le_of_forall_apply_eq {u : ℝ → 𝓢'(E, F)} {T : 
         simp only [hc, Nat.factorial_succ, Nat.cast_mul, Nat.cast_add, Nat.cast_one]
         field_simp
 
-/-- **Uniqueness for the Schrödinger equation in the sense of distributions.** Let
-`u : ℝ → 𝓢'(E, F)` solve the free Schrödinger equation `i ∂ₜu + Δu = 0` with `u(0) = 0` in the
-sense of distributions in space on `[0, T]`: for every Schwartz function `φ` and every
-`t ∈ [0, T]`,
+/-- *Uniqueness for the Schrödinger equation in the sense of distributions.* Let
+$`u : \mathbb{R} \to \mathcal{S}'(E, F)` solve the free Schrödinger equation
+$`i \partial_t u + \Delta u = 0` with $`u(0) = 0` in the sense of distributions in space on
+$`[0, T]`: for every Schwartz function $`\varphi` and every $`t \in [0, T]`,
 
-`u(t)(φ) = i ∫_{(0,t]} u(s)(Δφ) ds`.
+$`u(t)(\varphi) = i \int_{(0,t]} u(s)(\Delta\varphi) \, ds`.
 
-If for some `1 ≤ p ≤ ∞` and some `m` integrable on `(0, T]` the bound `‖u(s)(φ)‖ ≤ m(s) ‖φ‖_p`
-holds for every `s ∈ (0, T]` and every Schwartz `φ`, then `u = 0` on `[0, T]`. -/
+If for some $`1 \le p \le \infty` and some {lean}`m` integrable on $`(0, T]` the bound
+$`\|u(s)(\varphi)\| \le m(s) \|\varphi\|_p` holds for every $`s \in (0, T]` and every Schwartz
+$`\varphi`, then $`u = 0` on $`[0, T]`. -/
 theorem eqOn_zero_of_forall_apply_eq_I_smul_setIntegral_apply_laplacian {u : ℝ → 𝓢'(E, F)}
     {T : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)] {m : ℝ → ℝ} (hm : IntegrableOn m (Ioc 0 T))
     (hbound : ∀ s ∈ Ioc 0 T, ∀ φ : 𝓢(E, ℂ), ‖u s φ‖ ≤ m s * ‖φ.toLp p‖)
@@ -141,15 +148,16 @@ theorem eqOn_zero_of_forall_apply_eq_I_smul_setIntegral_apply_laplacian {u : ℝ
   exact eq_zero_of_forall_norm_le_norm_toLp_iterate_laplacian_mul_pow_div_factorial hφ
     fun k ↦ norm_apply_le_of_forall_apply_eq hm hbound h k φ ht
 
-/-- **Uniqueness for the Schrödinger equation in `L¹_t L^r_x`.** Let `1 ≤ r ≤ ∞` and let
-`u : ℝ → L^r(E, F)` have `s ↦ ‖u(s)‖_r` integrable on `(0, T]`. If `u` solves the free Schrödinger
-equation `i ∂ₜu + Δu = 0` with `u(0) = 0` in the sense of distributions in space on `[0, T]`: for
-every Schwartz function `φ` and every `t ∈ [0, T]`,
+/-- *Uniqueness for the Schrödinger equation in $`L^1_t L^r_x`.* Let $`1 \le r \le \infty` and let
+$`u : \mathbb{R} \to L^r(E, F)` have $`s \mapsto \|u(s)\|_r` integrable on $`(0, T]`. If {lean}`u`
+solves the free Schrödinger equation $`i \partial_t u + \Delta u = 0` with $`u(0) = 0` in the sense
+of distributions in space on $`[0, T]`: for every Schwartz function $`\varphi` and every
+$`t \in [0, T]`,
 
-`∫ φ u(t) = i ∫_{(0,t]} ∫ (Δφ) u(s) ds`,
+$`\int \varphi \, u(t) = i \int_{(0,t]} \int (\Delta\varphi) \, u(s) \, ds`,
 
-then `u = 0` on `[0, T]`. This covers every Strichartz class `L^q((0, T); L^r)` with `q ≥ 1`; no
-continuity in time is assumed. -/
+then $`u = 0` on $`[0, T]`. This covers every Strichartz class $`L^q((0, T); L^r)` with $`q \ge 1`;
+no continuity in time is assumed. -/
 theorem eqOn_zero_of_forall_integral_smul_eq_I_smul_setIntegral_integral_laplacian_smul
     [CompleteSpace F] {r : ℝ≥0∞} [Fact (1 ≤ r)] {T : ℝ} {u : ℝ → Lp F r (volume : Measure E)}
     (hu : IntegrableOn (fun s ↦ ‖u s‖) (Ioc 0 T))

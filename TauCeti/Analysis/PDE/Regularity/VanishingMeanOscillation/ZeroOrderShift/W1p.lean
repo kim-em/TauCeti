@@ -20,72 +20,86 @@ import TauCeti.Data.ENNReal.Holder
 import TauCeti.MeasureTheory.Function.Lp.Duality
 import TauCeti.MeasureTheory.Function.Lp.Exhaustion
 import TauCeti.MeasureTheory.Function.SimpleFunc.Lp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Krylov's shifted whole-space problem in `W^{1,p}`
+# Krylov's shifted whole-space problem in $`W^{1,p}`
 
-Let `a` be a measurable coefficient matrix on `ℝ^{n+1}`, uniformly elliptic with constants
-`0 < λ ≤ Λ`, not necessarily symmetric, of small mean oscillation below a radius `r₀`, and let
-`κ ≥ 16 / r₀²` and `1 < p < ∞`. A function `u ∈ W^{1,p}(ℝ^{n+1})` solves
+Let $`a` be a measurable coefficient matrix on $`\mathbb{R}^{n+1}`, uniformly elliptic with
+constants $`0 < \lambda \le \Lambda`, not necessarily symmetric, of small mean oscillation below a
+radius $`r_0`, and let $`\kappa \ge 16 / r_0^2` and $`1 < p < \infty`. A function
+$`u \in W^{1,p}(\mathbb{R}^{n+1})` solves
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + κ u = f - div G`
+$`-\partial_i(a^{ij} \partial_j u) + \kappa u = f - \operatorname{div} G`
 
-weakly, for data `f, G ∈ Lᵖ`, if `∫ ⟨∇φ, a ∇u⟩ + κ u φ = ∫ f φ + ∫ ⟪G, ∇φ⟫` for every test
-function `φ`. `TauCeti.Analysis.PDE.Regularity.VanishingMeanOscillation.ZeroOrderShift.Basic`
-proves Krylov's estimate for solutions in `H¹(ℝ^{n+1})` with data in `L² ∩ Lᵖ`. This file removes
-both `L²` hypotheses, completing Krylov's theorem for `1 < p < ∞`:
+weakly, for data $`f, G \in L^p`, if
+$`\int \langle \nabla\varphi, a \nabla u\rangle + \kappa u \varphi = \int f \varphi + \int \langle\!\langle G, \nabla\varphi\rangle\!\rangle`
+for every test function $`\varphi`.
+{module}`TauCeti.Analysis.PDE.Regularity.VanishingMeanOscillation.ZeroOrderShift.Basic` proves
+Krylov's estimate for solutions in $`H^1(\mathbb{R}^{n+1})` with data in $`L^2 \cap L^p`. This file
+removes both $`L^2` hypotheses, completing Krylov's theorem for $`1 < p < \infty`:
 
-* for `2 < p < ∞`, every weak solution `u ∈ W^{1,p}(ℝ^{n+1})` satisfies
-  `‖∇u‖_{Lᵖ} + √κ ‖u‖_{Lᵖ} ≤ C (‖G‖_{Lᵖ} + κ^{-1/2} ‖f‖_{Lᵖ})`, with `C` and the oscillation
-  threshold depending only on `n`, `p`, `λ` and `Λ`, under the mean oscillation hypothesis alone
-  (`TauCeti.PDE.exists_eLpNorm_gradient_add_sqrt_mul_eLpNorm_value_le_of_setAverage_le_of_w1p`);
-* for `1 < p < ∞` and coefficients whose VMO modulus at the scale `r₀` is small, the equation has
-  exactly one weak solution in `W^{1,p}(ℝ^{n+1})` for all `f, G ∈ Lᵖ`, and every weak solution in
-  `W^{1,p}(ℝ^{n+1})` satisfies the estimate
-  (`TauCeti.PDE.existsUnique_forall_integral_eq_and_eLpNorm_le_of_vmoModulus_le`); for
-  coefficients of vanishing mean oscillation this holds for every `κ` above a threshold `κ₀`
-  depending on `a` (`TauCeti.PDE.existsUnique_forall_integral_eq_and_eLpNorm_le_of_memVMO`).
+* for $`2 < p < \infty`, every weak solution $`u \in W^{1,p}(\mathbb{R}^{n+1})` satisfies
+  $`\|\nabla u\|_{L^p} + \sqrt{\kappa} \|u\|_{L^p} \le C (\|G\|_{L^p} + \kappa^{-1/2} \|f\|_{L^p})`,
+  with $`C` and the oscillation threshold depending only on $`n`, $`p`, $`\lambda` and $`\Lambda`,
+  under the mean oscillation hypothesis alone
+  ({forward}`TauCeti.PDE.exists_eLpNorm_gradient_add_sqrt_mul_eLpNorm_value_le_of_setAverage_le_of_w1p`);
+* for $`1 < p < \infty` and coefficients whose VMO modulus at the scale $`r_0` is small, the
+  equation has exactly one weak solution in $`W^{1,p}(\mathbb{R}^{n+1})` for all $`f, G \in L^p`,
+  and every weak solution in $`W^{1,p}(\mathbb{R}^{n+1})` satisfies the estimate
+  ({forward}`TauCeti.PDE.existsUnique_forall_integral_eq_and_eLpNorm_le_of_vmoModulus_le`); for
+  coefficients of vanishing mean oscillation this holds for every $`\kappa` above a threshold
+  $`\kappa_0` depending on $`a`
+  ({forward}`TauCeti.PDE.existsUnique_forall_integral_eq_and_eLpNorm_le_of_memVMO`).
 
-Dividing `a`, `κ`, `f` and `G` by `λ` does not change the solutions, so both theorems also hold with
-`C` and the threshold depending on `λ` and `Λ` only through a bound for `Λ / λ`, for VMO modulus at
-most `λ δ` and `κ ≥ 16 λ / r₀²`, with the estimate
-`‖∇u‖_{Lᵖ} + (κ / λ)^{1/2} ‖u‖_{Lᵖ} ≤ C (‖G‖_{Lᵖ} / λ + (κ λ)^{-1/2} ‖f‖_{Lᵖ})`
-(`TauCeti.PDE.existsUnique_forall_integral_eq_and_eLpNorm_le_of_vmoModulus_le_of_le_mul` and
-`TauCeti.PDE.existsUnique_forall_integral_eq_and_eLpNorm_le_of_memVMO_of_le_mul`).
+Dividing $`a`, $`\kappa`, $`f` and $`G` by $`\lambda` does not change the solutions, so both
+theorems also hold with $`C` and the threshold depending on $`\lambda` and $`\Lambda` only through a
+bound for $`\Lambda / \lambda`, for VMO modulus at most $`\lambda \delta` and
+$`\kappa \ge 16 \lambda / r_0^2`, with the estimate
+$`\|\nabla u\|_{L^p} + (\kappa / \lambda)^{1/2} \|u\|_{L^p} \le C (\|G\|_{L^p} / \lambda + (\kappa \lambda)^{-1/2} \|f\|_{L^p})`
+({forward}`TauCeti.PDE.existsUnique_forall_integral_eq_and_eLpNorm_le_of_vmoModulus_le_of_le_mul`
+and {forward}`TauCeti.PDE.existsUnique_forall_integral_eq_and_eLpNorm_le_of_memVMO_of_le_mul`).
 
-For `p < 2` a solution in `W^{1,p}(ℝ^{n+1})` need not lie in `H¹(ℝ^{n+1})`, and its data need not
-lie in `L²`, so neither the energy method nor the estimate in `H¹` applies to it directly.
+For $`p < 2` a solution in $`W^{1,p}(\mathbb{R}^{n+1})` need not lie in $`H^1(\mathbb{R}^{n+1})`,
+and its data need not lie in $`L^2`, so neither the energy method nor the estimate in $`H^1` applies
+to it directly.
 
 ## The argument
 
-* **Cutoffs, `p > 2`.** For a smooth compactly supported `ψ` and `p ≥ 2`, the cutoff `ψ u` lies in
-  `H¹(ℝ^{n+1})`, and testing the equation of `u` with `ψ φ` shows that it solves the same equation
-  with the data `ψ f + ⟪G, ∇ψ⟫ - ⟨∇ψ, a ∇u⟩` and `ψ G + u a ∇ψ`, which lie in `L² ∩ Lᵖ`. The
-  `H¹` estimate applies to `ψ u`. For cutoffs `ψ_k` equal to one on larger and larger balls with
-  `‖∇ψ_k‖ ≲ 1 / k` the extra terms are of order `1 / k`, and Fatou's lemma gives the estimate for
-  `u`.
-* **Duality, `1 < p < ∞`.** Let `q` be the conjugate exponent. Test functions are dense in
-  `W^{1,q}(ℝ^{n+1})` and both sides of the weak equation of `u` are continuous on it, so the
-  equation holds against every `v ∈ W^{1,q}(ℝ^{n+1})`. For data `(g, H)` in `L² ∩ L^q`, the adjoint
-  equation `-∂ᵢ((aᵀ)ⁱʲ ∂ⱼw) + κ w = g - div H` has a solution `w ∈ H¹(ℝ^{n+1})`, which lies in
-  `W^{1,q}(ℝ^{n+1})` with Krylov's estimate. Testing each equation with the other solution gives
-  `∫ g u + ∫ ⟨H, ∇u⟩ = ∫ f w + ∫ ⟨G, ∇w⟩`, and the duality step
-  `TauCeti.PDE.eLpNorm_add_sqrt_mul_eLpNorm_le_of_forall_exists_integral_eq` gives the estimate
-  for `u`. This is the argument of Di Fazio and of Auscher and Qafsaoui.
-* **Uniqueness.** The difference of two solutions solves the equation with zero data.
-* **Existence.** The data are limits in `Lᵖ` of simple functions, which lie in `L² ∩ Lᵖ`, so the
-  equation with these data has an `H¹` solution, which lies in `W^{1,p}(ℝ^{n+1})` by the
-  regularity theorem for such data. By the estimate these solutions form a Cauchy sequence in
-  `W^{1,p}(ℝ^{n+1})`, and both sides of the weak equation pass to the limit.
+* *Cutoffs, $`p > 2`.* For a smooth compactly supported $`\psi` and $`p \ge 2`, the cutoff $`\psi u`
+  lies in $`H^1(\mathbb{R}^{n+1})`, and testing the equation of $`u` with $`\psi \varphi` shows that
+  it solves the same equation with the data
+  $`\psi f + \langle\!\langle G, \nabla\psi\rangle\!\rangle - \langle \nabla\psi, a \nabla u\rangle`
+  and $`\psi G + u a \nabla\psi`, which lie in $`L^2 \cap L^p`. The $`H^1` estimate applies to
+  $`\psi u`. For cutoffs $`\psi_k` equal to one on larger and larger balls with
+  $`\|\nabla\psi_k\| \lesssim 1 / k` the extra terms are of order $`1 / k`, and Fatou's lemma gives
+  the estimate for $`u`.
+* *Duality, $`1 < p < \infty`.* Let $`q` be the conjugate exponent. Test functions are dense in
+  $`W^{1,q}(\mathbb{R}^{n+1})` and both sides of the weak equation of $`u` are continuous on it, so
+  the equation holds against every $`v \in W^{1,q}(\mathbb{R}^{n+1})`. For data $`(g, H)` in
+  $`L^2 \cap L^q`, the adjoint equation
+  $`-\partial_i((a^T)^{ij} \partial_j w) + \kappa w = g - \operatorname{div} H` has a solution
+  $`w \in H^1(\mathbb{R}^{n+1})`, which lies in $`W^{1,q}(\mathbb{R}^{n+1})` with Krylov's estimate.
+  Testing each equation with the other solution gives
+  $`\int g u + \int \langle H, \nabla u\rangle = \int f w + \int \langle G, \nabla w\rangle`, and
+  the duality step {name}`TauCeti.PDE.eLpNorm_add_sqrt_mul_eLpNorm_le_of_forall_exists_integral_eq`
+  gives the estimate for $`u`. This is the argument of Di Fazio and of Auscher and Qafsaoui.
+* *Uniqueness.* The difference of two solutions solves the equation with zero data.
+* *Existence.* The data are limits in $`L^p` of simple functions, which lie in $`L^2 \cap L^p`, so
+  the equation with these data has an $`H^1` solution, which lies in $`W^{1,p}(\mathbb{R}^{n+1})` by
+  the regularity theorem for such data. By the estimate these solutions form a Cauchy sequence in
+  $`W^{1,p}(\mathbb{R}^{n+1})`, and both sides of the weak equation pass to the limit.
 
 ## References
 
-* N. V. Krylov, *Parabolic and elliptic equations with VMO coefficients*, Comm. Partial
-  Differential Equations **32** (2007), 453–475, Theorem 2.8.
+* N. V. Krylov, _Parabolic and elliptic equations with VMO coefficients_, Comm. Partial
+  Differential Equations *32* (2007), 453–475, Theorem 2.8.
 * G. Di Fazio, *Lᵖ estimates for divergence form elliptic equations with discontinuous
-  coefficients*, Boll. Un. Mat. Ital. A (7) **10** (1996), 409–420.
-* P. Auscher, M. Qafsaoui, *Observations on `W^{1,p}` estimates for divergence elliptic equations
-  with VMO coefficients*, Boll. Un. Mat. Ital. B (8) **5** (2002), 487–509.
+  coefficients*, Boll. Un. Mat. Ital. A (7) *10* (1996), 409–420.
+* P. Auscher, M. Qafsaoui, *Observations on $`W^{1,p}` estimates for divergence elliptic equations
+  with VMO coefficients*, Boll. Un. Mat. Ital. B (8) *5* (2002), 487–509.
 -/
 
 public section
@@ -103,8 +117,10 @@ variable {n : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
-/-- `v ∈ W^{1,p}(ℝ^{n+1})` is a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼv) + κ v = f - div G`:
-`∫ ⟨∇φ, a ∇v⟩ + κ v φ = ∫ f φ + ∫ ⟪G, ∇φ⟫` for every test function `φ`. -/
+/-- $`v \in W^{1,p}(\mathbb{R}^{n+1})` is a weak solution of
+$`-\partial_i(a^{ij} \partial_j v) + \kappa v = f - \operatorname{div} G`:
+$`\int \langle \nabla\varphi, a \nabla v\rangle + \kappa v \varphi = \int f \varphi + \int \langle\!\langle G, \nabla\varphi\rangle\!\rangle`
+for every test function $`\varphi`. -/
 private def IsWeakSolution {p : ℝ≥0∞} [Fact (1 ≤ p)] (a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ)
     (κ : ℝ) (f : E → ℝ) (G : E → E) (v : W1p volume (⊤ : Opens E) p) : Prop :=
   ∀ φ : 𝓓((⊤ : Opens E), ℝ), ∫ x, (matrixBilinearForm (a x) (∇ (φ : E → ℝ) x)
@@ -120,8 +136,9 @@ variable {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n 
   {G : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanSpace ℝ (Fin (n + 1))}
   {f ψ : EuclideanSpace ℝ (Fin (n + 1)) → ℝ}
 
-/-- The terms of the weak equation of a cutoff `ψ u` involving `u`, tested against `φ`, are
-integrable: each is supported in `tsupport ψ` and bounded there by a multiple of `‖∇u‖` or `|u|`. -/
+/-- The terms of the weak equation of a cutoff $`\psi u` involving {lean}`u`, tested against
+{lean}`φ`, are integrable: each is supported in {lean}`tsupport ψ` and bounded there by a multiple
+of $`\|\nabla u\|` or $`|u|`. -/
 private theorem integrable_shiftedCutoff_terms (ha : AEStronglyMeasurable a volume)
     (hbd : ∀ x, ‖matrixBilinearForm (a x)‖ ≤ Lam) (κ : ℝ) (hψ : ContDiff ℝ ∞ ψ)
     (hψc : HasCompactSupport ψ) (φ : 𝓓((⊤ : Opens E), ℝ)) :
@@ -172,8 +189,8 @@ private theorem integrable_shiftedCutoff_terms (ha : AEStronglyMeasurable a volu
     exact mul_le_mul_of_nonneg_right ((hBle x _ _).trans (by gcongr <;> simp_all))
       (norm_nonneg _)
 
-/-- The terms of the weak equation of a cutoff `ψ u` involving the data `f, G ∈ Lᵖ`, `1 ≤ p`,
-tested against `φ`, are integrable. -/
+/-- The terms of the weak equation of a cutoff $`\psi u` involving the data $`f, G \in L^p`,
+$`1 \le p`, tested against {lean}`φ`, are integrable. -/
 private theorem integrable_shiftedCutoff_data_terms (hG : MemLp G p volume)
     (hf : MemLp f p volume) (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ)
     (φ : 𝓓((⊤ : Opens E), ℝ)) :
@@ -205,11 +222,13 @@ private theorem integrable_shiftedCutoff_data_terms (hG : MemLp G p volume)
     calc |ψ x| * ‖G x‖ * ‖∇ (φ : E → ℝ) x‖ = |ψ x| * ‖∇ (φ : E → ℝ) x‖ * ‖G x‖ := by ring
       _ ≤ N * P * ‖G x‖ := by gcongr <;> simp_all
 
-/-- **The weak equation of a cutoff.** Let `u ∈ W^{1,p}(ℝ^{n+1})` solve
-`-∂ᵢ(aⁱʲ ∂ⱼu) + κ u = f - div G` weakly, with `f, G ∈ Lᵖ` and `a` measurable and bounded, and let
-`w ∈ H¹(ℝ^{n+1})` have value `ψ u` and weak gradient `ψ ∇u + u ∇ψ` for a smooth compactly
-supported `ψ`. Then `w` solves the same equation with the data `ψ f + ⟪G, ∇ψ⟫ - ⟨∇ψ, a ∇u⟩` and
-`ψ G + u a ∇ψ`. -/
+/-- *The weak equation of a cutoff.* Let $`u \in W^{1,p}(\mathbb{R}^{n+1})` solve
+$`-\partial_i(a^{ij} \partial_j u) + \kappa u = f - \operatorname{div} G` weakly, with
+$`f, G \in L^p` and {lean}`a` measurable and bounded, and let $`w \in H^1(\mathbb{R}^{n+1})` have
+value $`\psi u` and weak gradient $`\psi \nabla u + u \nabla\psi` for a smooth compactly supported
+{lean}`ψ`. Then {lean}`w` solves the same equation with the data
+$`\psi f + \langle\!\langle G, \nabla\psi\rangle\!\rangle - \langle \nabla\psi, a \nabla u\rangle`
+and $`\psi G + u a \nabla\psi`. -/
 private theorem energyFormH1_cutoff_eq (ha : AEStronglyMeasurable a volume)
     (hbd : ∀ x, ‖matrixBilinearForm (a x)‖ ≤ Lam) {κ : ℝ} (hG : MemLp G p volume)
     (hf : MemLp f p volume)
@@ -268,9 +287,11 @@ private theorem energyFormH1_cutoff_eq (ha : AEStronglyMeasurable a volume)
   rw [energyFormH1_ofTestFunctionₗ_eq_integral, eL, eX, eY]
   linarith
 
-/-- The data `ψ G + u a ∇ψ` and `ψ f + ⟪G, ∇ψ⟫ - ⟨∇ψ, a ∇u⟩` of the equation of a cutoff `ψ u`,
-for `|ψ| ≤ 1` and `‖∇ψ‖ ≤ L`, lie in `L²` and are bounded in `Lᵖ` by the data of `u` plus `L` times
-the norms of `u` and of `∇u`. -/
+/-- The data $`\psi G + u a \nabla\psi` and
+$`\psi f + \langle\!\langle G, \nabla\psi\rangle\!\rangle - \langle \nabla\psi, a \nabla u\rangle`
+of the equation of a cutoff $`\psi u`, for $`|\psi| \le 1` and $`\|\nabla\psi\| \le L`, lie in
+$`L^2` and are bounded in $`L^p` by the data of {lean}`u` plus {lean}`L` times the norms of
+{lean}`u` and of $`\nabla u`. -/
 private theorem memLp_two_and_eLpNorm_cutoffData_le (hp : 2 ≤ p)
     (ha : AEStronglyMeasurable a volume) (hbd : ∀ x, ‖matrixBilinearForm (a x)‖ ≤ Lam)
     (hG : MemLp G p volume) (hf : MemLp f p volume)
@@ -337,8 +358,8 @@ private theorem memLp_two_and_eLpNorm_cutoffData_le (hp : 2 ≤ p)
         zero_apply, add_zero, sub_zero]) hψc.measure_lt_top.ne hp
   exact ⟨hG'2, hf'2, hG'le, hf'le⟩
 
-/-- If `w` has weak gradient `ψ ∇u + u ∇ψ` with `‖∇ψ‖ ≤ L`, then
-`‖ψ ∇u‖_{Lᵖ} ≤ ‖∇w‖_{Lᵖ} + L ‖u‖_{Lᵖ}`. -/
+/-- If {lean}`w` has weak gradient $`\psi \nabla u + u \nabla\psi` with $`\|\nabla\psi\| \le L`,
+then $`\|\psi \nabla u\|_{L^p} \le \|\nabla w\|_{L^p} + L \|u\|_{L^p}`. -/
 private theorem eLpNorm_smul_gradient_le {w : W1p volume (⊤ : Opens E) 2}
     (hw2 : W1p.gradient w =ᵐ[volume] fun x => ψ x • W1p.gradient u x + W1p.value u x • ∇ ψ x)
     (hψ : ContDiff ℝ ∞ ψ) {L : ℝ} (hL : ∀ x, ‖∇ ψ x‖ ≤ L) :
@@ -357,12 +378,14 @@ private theorem eLpNorm_smul_gradient_le {w : W1p volume (⊤ : Opens E) 2}
             rw [norm_smul, mul_comm]
             exact mul_le_mul_of_nonneg_right (hL x) (norm_nonneg _)) p) _)
 
-/-- **The estimate for a cutoff.** Suppose that the whole-space estimate
-`‖∇w‖_{Lᵖ} + √κ ‖w‖_{Lᵖ} ≤ C (‖G'‖_{Lᵖ} + κ^{-1/2} ‖f'‖_{Lᵖ})` holds for solutions `w ∈ H¹` with
-data `f', G' ∈ L²` and `∇w ∈ Lᵖ`, and let `u ∈ W^{1,p}(ℝ^{n+1})` solve the equation with data
-`f, G ∈ Lᵖ`. For a smooth compactly supported cutoff `ψ` with `|ψ| ≤ 1` and `‖∇ψ‖ ≤ L`, the
-estimate for `w = ψ u` bounds `ψ ∇u` and `√κ ψ u` in `Lᵖ` by
-`C (‖G‖_{Lᵖ} + κ^{-1/2} ‖f‖_{Lᵖ})` plus `L` times a quantity independent of `ψ`. -/
+/-- *The estimate for a cutoff.* Suppose that the whole-space estimate
+$`\|\nabla w\|_{L^p} + \sqrt{\kappa} \|w\|_{L^p} \le C (\|G'\|_{L^p} + \kappa^{-1/2} \|f'\|_{L^p})`
+holds for solutions $`w \in H^1` with data $`f', G' \in L^2` and $`\nabla w \in L^p`, and let
+$`u \in W^{1,p}(\mathbb{R}^{n+1})` solve the equation with data $`f, G \in L^p`. For a smooth
+compactly supported cutoff {lean}`ψ` with $`|\psi| \le 1` and $`\|\nabla\psi\| \le L`, the estimate
+for $`w = \psi u` bounds $`\psi \nabla u` and $`\sqrt{\kappa} \psi u` in $`L^p` by
+$`C (\|G\|_{L^p} + \kappa^{-1/2} \|f\|_{L^p})` plus {lean}`L` times a quantity independent of
+{lean}`ψ`. -/
 private theorem eLpNorm_cutoff_le (hp : 2 ≤ p) (ha : AEStronglyMeasurable a volume)
     (hbd : ∀ x, ‖matrixBilinearForm (a x)‖ ≤ Lam) {κ : ℝ} {C : ℝ≥0}
     (hest : ∀ (w : W1p volume (⊤ : Opens E) 2) (G' : E → E) (f' : E → ℝ),
@@ -443,8 +466,8 @@ section WeakEquation
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)]
   {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {Lam κ : ℝ}
 
-/-- The left-side terms of the weak equation of `v ∈ W^{1,p}(ℝ^{n+1})`, tested against a test
-function `φ`, are integrable. -/
+/-- The left-side terms of the weak equation of $`v \in W^{1,p}(\mathbb{R}^{n+1})`, tested against a
+test function {lean}`φ`, are integrable. -/
 theorem integrable_matrixBilinearForm_gradient_and_mul_value_mul
     (ha : AEStronglyMeasurable a volume)
     (hbd : ∀ x, ‖matrixBilinearForm (a x)‖ ≤ Lam) (v : W1p volume (⊤ : Opens E) p)
@@ -472,8 +495,8 @@ theorem integrable_matrixBilinearForm_gradient_and_mul_value_mul
   gcongr
   exact hφP x
 
-/-- The data terms of the weak equation with data `f, G ∈ Lᵖ`, tested against a test function `φ`,
-are integrable. -/
+/-- The data terms of the weak equation with data $`f, G \in L^p`, tested against a test function
+{lean}`φ`, are integrable. -/
 private theorem integrable_weak_data_terms {G : E → E} {f : E → ℝ} (hG : MemLp G p volume)
     (hf : MemLp f p volume) (φ : 𝓓((⊤ : Opens E), ℝ)) :
     Integrable (fun x => f x * φ x) volume ∧
@@ -492,8 +515,9 @@ private theorem integrable_weak_data_terms {G : E → E} {f : E → ℝ} (hG : M
   gcongr
   exact hφP x
 
-/-- **Linearity of the weak equation.** If `v₁` and `v₂` solve the shifted equation with data
-`(f₁, G₁)` and `(f₂, G₂)` in `Lᵖ`, then `v₁ - v₂` solves it with data `(f₁ - f₂, G₁ - G₂)`. -/
+/-- *Linearity of the weak equation.* If {lean}`v₁` and {lean}`v₂` solve the shifted equation with
+data $`(f_1, G_1)` and $`(f_2, G_2)` in $`L^p`, then $`v_1 - v_2` solves it with data
+$`(f_1 - f_2, G_1 - G_2)`. -/
 private theorem forall_integral_eq_sub (ha : AEStronglyMeasurable a volume)
     (hbd : ∀ x, ‖matrixBilinearForm (a x)‖ ≤ Lam) {v₁ v₂ : W1p volume (⊤ : Opens E) p}
     {G₁ G₂ : E → E} {f₁ f₂ : E → ℝ} (hG₁ : MemLp G₁ p volume) (hf₁ : MemLp f₁ p volume)
@@ -523,8 +547,9 @@ private theorem forall_integral_eq_sub (ha : AEStronglyMeasurable a volume)
   rw [integral_sub hF₁ hF₂, integral_sub hH₁ hH₂]
   ring
 
-/-- The left side of the weak equation, `∫ ⟨∇φ, a ∇v⟩ + κ v φ`, is continuous in
-`v ∈ W^{1,p}(ℝ^{n+1})` along sequences. -/
+/-- The left side of the weak equation,
+$`\int \langle \nabla\varphi, a \nabla v\rangle + \kappa v \varphi`, is continuous in
+$`v \in W^{1,p}(\mathbb{R}^{n+1})` along sequences. -/
 private theorem tendsto_integral_weak_lhs (ha : AEStronglyMeasurable a volume)
     (hbd : ∀ x, ‖matrixBilinearForm (a x)‖ ≤ Lam) {v : ℕ → W1p volume (⊤ : Opens E) p}
     {v₀ : W1p volume (⊤ : Opens E) p} (hv : Tendsto v atTop (𝓝 v₀))
@@ -573,9 +598,9 @@ private theorem tendsto_integral_weak_lhs (ha : AEStronglyMeasurable a volume)
   rw [integral_add hA₀ hB₀]
   exact (hA.add hB).congr fun k => (integral_add (hint k).1 (hint k).2).symm
 
-/-- **The weak equation passes to limits.** If `v k → v₀` in `W^{1,p}(ℝ^{n+1})` and the data
-`(f k, G k)` of the equation of `v k` converge to `(f, G)` in `Lᵖ`, then `v₀` solves the equation
-with data `(f, G)`. -/
+/-- *The weak equation passes to limits.* If $`v k \to v_0` in $`W^{1,p}(\mathbb{R}^{n+1})` and the
+data $`(f(k), G(k))` of the equation of $`v(k)` converge to $`(f, G)` in $`L^p`, then {lean}`v₀`
+solves the equation with data $`(f, G)`. -/
 private theorem forall_integral_eq_of_tendsto (ha : AEStronglyMeasurable a volume)
     (hbd : ∀ x, ‖matrixBilinearForm (a x)‖ ≤ Lam) {v : ℕ → W1p volume (⊤ : Opens E) p}
     {v₀ : W1p volume (⊤ : Opens E) p} (hv : Tendsto v atTop (𝓝 v₀)) {Gk : ℕ → E → E}
@@ -608,8 +633,8 @@ private theorem forall_integral_eq_of_tendsto (ha : AEStronglyMeasurable a volum
       exact (norm_inner_le_norm _ _).trans (by rw [mul_comm]; gcongr; exact hgφP x)
   exact tendsto_nhds_unique (hL.congr fun k => h k φ) hR
 
-/-- A solution `u ∈ H¹(ℝ^{n+1})` of the shifted equation whose value and weak gradient lie in `Lᵖ`
-is a solution in `W^{1,p}(ℝ^{n+1})`, with the same value and gradient. -/
+/-- A solution $`u \in H^1(\mathbb{R}^{n+1})` of the shifted equation whose value and weak gradient
+lie in $`L^p` is a solution in $`W^{1,p}(\mathbb{R}^{n+1})`, with the same value and gradient. -/
 private theorem exists_w1p_forall_integral_eq {u : W1p volume (⊤ : Opens E) 2}
     (hgp : MemLp (W1p.gradient u : E → E) p volume) (hvp : MemLp (W1p.value u : E → ℝ) p volume)
     {G : E → E} {f : E → ℝ}
@@ -628,10 +653,12 @@ private theorem exists_w1p_forall_integral_eq {u : W1p volume (⊤ : Opens E) 2}
   filter_upwards [hv1, hv2] with x h1 h2
   rw [h1, h2]
 
-/-- **The distance between two solutions.** If the estimate
-`‖∇u‖_{Lᵖ} + √κ ‖u‖_{Lᵖ} ≤ C (‖G‖_{Lᵖ} + κ^{-1/2} ‖f‖_{Lᵖ})` holds for all `W^{1,p}` solutions, then
-two solutions with data `(f₁, G₁)` and `(f₂, G₂)` are at distance at most
-`(1 + κ^{-1/2}) C (‖G₁ - G₂‖_{Lᵖ} + κ^{-1/2} ‖f₁ - f₂‖_{Lᵖ})` in `W^{1,p}(ℝ^{n+1})`. -/
+/-- *The distance between two solutions.* If the estimate
+$`\|\nabla u\|_{L^p} + \sqrt{\kappa} \|u\|_{L^p} \le C (\|G\|_{L^p} + \kappa^{-1/2} \|f\|_{L^p})`
+holds for all $`W^{1,p}` solutions, then two solutions with data $`(f_1, G_1)` and $`(f_2, G_2)` are
+at distance at most
+$`(1 + \kappa^{-1/2}) C (\|G_1 - G_2\|_{L^p} + \kappa^{-1/2} \|f_1 - f_2\|_{L^p})` in
+$`W^{1,p}(\mathbb{R}^{n+1})`. -/
 private theorem dist_le_of_forall_integral_eq (hκ : 0 < κ) (ha : AEStronglyMeasurable a volume)
     (hbd : ∀ x, ‖matrixBilinearForm (a x)‖ ≤ Lam) {C : ℝ≥0}
     (hest : ∀ (u : W1p volume (⊤ : Opens E) p) (G : E → E) (f : E → ℝ),
@@ -673,8 +700,8 @@ private theorem dist_le_of_forall_integral_eq (hκ : 0 < κ) (ha : AEStronglyMea
     _ = (Y + X).toReal := (ENNReal.toReal_add hY' hX').symm
     _ ≤ _ := ENNReal.toReal_mono hfin hXY
 
-/-- The triangle inequality for the data norm `c (d (‖G₁ - G₂‖_{Lᵖ} + s ‖f₁ - f₂‖_{Lᵖ}))`
-through a third pair `(f, G)`, `1 ≤ p`. -/
+/-- The triangle inequality for the data norm $`c (d (\|G_1 - G_2\|_{L^p} + s \|f_1 - f_2\|_{L^p}))`
+through a third pair $`(f, G)`, $`1 \le p`. -/
 private theorem mul_eLpNorm_sub_add_le_add (c d s : ℝ≥0∞) (G₁ G₂ G : E → E)
     (f₁ f₂ f : E → ℝ) :
     c * (d * (eLpNorm (G₁ - G₂) p volume + s * eLpNorm (f₁ - f₂) p volume)) ≤
@@ -690,11 +717,11 @@ private theorem mul_eLpNorm_sub_add_le_add (c d s : ℝ≥0∞) (G₁ G₂ G : E
         exacts [hsub _ _ G, hsub _ _ f]
     _ = _ := by ring
 
-/-- **Existence by approximation of the data.** If every pair of data in `L² ∩ Lᵖ` has a
-`W^{1,p}` solution and the estimate holds for all `W^{1,p}` solutions, then every pair of data in
-`Lᵖ` has one: the data are limits in `Lᵖ` of simple functions in `L² ∩ Lᵖ`, by the estimate the
-solutions with these data form a Cauchy sequence in `W^{1,p}(ℝ^{n+1})`, and the limit solves the
-equation. -/
+/-- *Existence by approximation of the data.* If every pair of data in $`L^2 \cap L^p` has a
+$`W^{1,p}` solution and the estimate holds for all $`W^{1,p}` solutions, then every pair of data in
+$`L^p` has one: the data are limits in $`L^p` of simple functions in $`L^2 \cap L^p`, by the
+estimate the solutions with these data form a Cauchy sequence in $`W^{1,p}(\mathbb{R}^{n+1})`, and
+the limit solves the equation. -/
 private theorem exists_forall_integral_eq_of_memLp_two (hp_top : p ≠ ⊤)
     (hκ : 0 < κ) (ha : AEStronglyMeasurable a volume)
     (hbd : ∀ x, ‖matrixBilinearForm (a x)‖ ≤ Lam) {C : ℝ≥0}
@@ -748,8 +775,10 @@ private theorem exists_forall_integral_eq_of_memLp_two (hp_top : p ≠ ⊤)
   exact ⟨v₀, forall_integral_eq_of_tendsto ha hbd hv₀ hGk hfk hG hf hGl hfl hv⟩
 
 
-/-- For the element of `W^{1,q}(ℝ^{n+1})` given by a test function `φ`, the pairing identity
-`∫ ⟨∇φ, a ∇u⟩ + ∫ κ u φ = ∫ f φ + ∫ ⟪G, ∇φ⟫` is the weak equation of `u` tested with `φ`. -/
+/-- For the element of $`W^{1,q}(\mathbb{R}^{n+1})` given by a test function {lean}`φ`, the pairing
+identity
+$`\int \langle \nabla\varphi, a \nabla u\rangle + \int \kappa u \varphi = \int f \varphi + \int \langle\!\langle G, \nabla\varphi\rangle\!\rangle`
+is the weak equation of {lean}`u` tested with {lean}`φ`. -/
 private theorem integral_add_integral_eq_ofTestFunctionₗ_of_isWeakSolution {q : ℝ≥0∞}
     [Fact (1 ≤ q)] (ha : AEStronglyMeasurable a volume)
     (hbd : ∀ x, ‖matrixBilinearForm (a x)‖ ≤ Lam) {u : W1p volume (⊤ : Opens E) p} {G : E → E}
@@ -775,14 +804,14 @@ private theorem integral_add_integral_eq_ofTestFunctionₗ_of_isWeakSolution {q 
         · exact integral_congr_ae (h1.mono fun x hx => by simp only [hx])
         · exact integral_congr_ae (h2.mono fun x hx => by simp only [hx])
 
-/-- **Testing with a `W^{1,q}` function.** If `u ∈ W^{1,p}(ℝ^{n+1})` solves the shifted equation
-with data `f, G ∈ Lᵖ`, its equation also holds against every `v ∈ W^{1,q}(ℝ^{n+1})`, for the
-conjugate exponent `q < ∞`:
+/-- *Testing with a $`W^{1,q}` function.* If $`u \in W^{1,p}(\mathbb{R}^{n+1})` solves the shifted
+equation with data $`f, G \in L^p`, its equation also holds against every
+$`v \in W^{1,q}(\mathbb{R}^{n+1})`, for the conjugate exponent $`q < \infty`:
 
-`∫ ⟨∇v, a ∇u⟩ + ∫ κ u v = ∫ f v + ∫ ⟪G, ∇v⟫`.
+$`\int \langle \nabla v, a \nabla u\rangle + \int \kappa u v = \int f v + \int \langle\!\langle G, \nabla v\rangle\!\rangle`.
 
-Both sides are continuous in `v` by Hölder's inequality, and they agree on the test functions,
-which are dense in `W^{1,q}(ℝ^{n+1})`. -/
+Both sides are continuous in {lean}`v` by Hölder's inequality, and they agree on the test functions,
+which are dense in $`W^{1,q}(\mathbb{R}^{n+1})`. -/
 private theorem integral_add_integral_eq_of_isWeakSolution {q : ℝ≥0∞} [Fact (1 ≤ q)]
     [p.HolderConjugate q] (hq : q ≠ ⊤) {lam : ℝ} (hell : UniformlyEllipticOn univ a lam Lam)
     (ha : AEStronglyMeasurable a volume) {u : W1p volume (⊤ : Opens E) p} {G : E → E}
@@ -830,15 +859,18 @@ end WeakEquation
 
 section Estimate
 
-/-- **Krylov's estimate for `W^{1,p}` solutions, `1 < p < ∞`, by duality.** Let `1 < p < ∞` and
-`0 < λ ≤ Λ`. There are constants `C` and `δ > 0`, depending only on `n`, `p`, `λ` and `Λ`, such
-that, for `a` measurable, uniformly elliptic with constants `λ, Λ` and of VMO modulus at most `δ`
-at a scale `r₀ > 0`, and for `κ ≥ 16 / r₀²`, every weak solution `u ∈ W^{1,p}(ℝ^{n+1})` with data
-`f, G ∈ Lᵖ` satisfies `‖∇u‖_{Lᵖ} + √κ ‖u‖_{Lᵖ} ≤ C (‖G‖_{Lᵖ} + κ^{-1/2} ‖f‖_{Lᵖ})`.
+/-- *Krylov's estimate for $`W^{1,p}` solutions, $`1 < p < \infty`, by duality.* Let
+$`1 < p < \infty` and $`0 < \lambda \le \Lambda`. There are constants $`C` and $`\delta > 0`,
+depending only on {lean}`n`, {lean}`p`, $`\lambda` and $`\Lambda`, such that, for $`a` measurable,
+uniformly elliptic with constants $`\lambda, \Lambda` and of VMO modulus at most $`\delta` at a
+scale $`r_0 > 0`, and for $`\kappa \ge 16 / r_0^2`, every weak solution
+$`u \in W^{1,p}(\mathbb{R}^{n+1})` with data $`f, G \in L^p` satisfies
+$`\|\nabla u\|_{L^p} + \sqrt{\kappa} \|u\|_{L^p} \le C (\|G\|_{L^p} + \kappa^{-1/2} \|f\|_{L^p})`.
 
-For the conjugate exponent `q` and data `(g, H)` in `L² ∩ L^q`, the adjoint solution
-`w ∈ H¹(ℝ^{n+1})` lies in `W^{1,q}(ℝ^{n+1})`, with Krylov's estimate, and testing each equation with
-the other solution gives `∫ g u + ∫ ⟨H, ∇u⟩ = ∫ f w + ∫ ⟨G, ∇w⟩`. -/
+For the conjugate exponent $`q` and data $`(g, H)` in $`L^2 \cap L^q`, the adjoint solution
+$`w \in H^1(\mathbb{R}^{n+1})` lies in $`W^{1,q}(\mathbb{R}^{n+1})`, with Krylov's estimate, and
+testing each equation with the other solution gives
+$`\int g u + \int \langle H, \nabla u\rangle = \int f w + \int \langle G, \nabla w\rangle`. -/
 private theorem exists_eLpNorm_gradient_add_sqrt_mul_eLpNorm_value_le_of_vmoModulus_le_of_w1p
     {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ ⊤) (lam Lam : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧
@@ -879,21 +911,23 @@ private theorem exists_eLpNorm_gradient_add_sqrt_mul_eLpNorm_value_le_of_vmoModu
   · exact integral_congr_ae (ae_of_all _ fun x => matrixBilinearForm_transpose_apply _ _ _)
   · exact integral_congr_ae (ae_of_all _ fun x => by ring)
 
-/-- **Krylov's whole-space estimate for `W^{1,p}` solutions.** Let `2 < p < ∞` and `0 < λ ≤ Λ`.
-There are constants `C` and `δ > 0`, depending only on `n`, `p`, `λ` and `Λ`, with the following
-property. Let `a` be a measurable coefficient matrix on `ℝ^{n+1}`, uniformly elliptic with
-constants `λ, Λ`, not necessarily symmetric, and of mean oscillation at most `δ` on every ball of
-radius at most `r₀`, and let `κ ≥ 16 / r₀²`. If `u ∈ W^{1,p}(ℝ^{n+1})` solves
+/-- *Krylov's whole-space estimate for $`W^{1,p}` solutions.* Let $`2 < p < \infty` and
+$`0 < \lambda \le \Lambda`. There are constants $`C` and $`\delta > 0`, depending only on {lean}`n`,
+{lean}`p`, $`\lambda` and $`\Lambda`, with the following property. Let $`a` be a measurable
+coefficient matrix on $`\mathbb{R}^{n+1}`, uniformly elliptic with constants $`\lambda, \Lambda`,
+not necessarily symmetric, and of mean oscillation at most $`\delta` on every ball of radius at most
+$`r_0`, and let $`\kappa \ge 16 / r_0^2`. If $`u \in W^{1,p}(\mathbb{R}^{n+1})` solves
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + κ u = f - div G`
+$`-\partial_i(a^{ij} \partial_j u) + \kappa u = f - \operatorname{div} G`
 
-weakly, that is `∫ ⟨∇φ, a ∇u⟩ + κ u φ = ∫ f φ + ∫ ⟪G, ∇φ⟫` for every test function `φ`, with
-`f, G ∈ Lᵖ`, then
+weakly, that is
+$`\int \langle \nabla\varphi, a \nabla u\rangle + \kappa u \varphi = \int f \varphi + \int \langle\!\langle G, \nabla\varphi\rangle\!\rangle`
+for every test function $`\varphi`, with $`f, G \in L^p`, then
 
-`‖∇u‖_{Lᵖ} + √κ ‖u‖_{Lᵖ} ≤ C (‖G‖_{Lᵖ} + κ^{-1/2} ‖f‖_{Lᵖ})`.
+$`\|\nabla u\|_{L^p} + \sqrt{\kappa} \|u\|_{L^p} \le C (\|G\|_{L^p} + \kappa^{-1/2} \|f\|_{L^p})`.
 
-Unlike `TauCeti.PDE.exists_eLpNorm_gradient_add_sqrt_mul_eLpNorm_value_le_of_setAverage_le`, the
-solution need not lie in `H¹(ℝ^{n+1})` and the data need not lie in `L²`. -/
+Unlike {name}`TauCeti.PDE.exists_eLpNorm_gradient_add_sqrt_mul_eLpNorm_value_le_of_setAverage_le`,
+the solution need not lie in $`H^1(\mathbb{R}^{n+1})` and the data need not lie in $`L^2`. -/
 theorem exists_eLpNorm_gradient_add_sqrt_mul_eLpNorm_value_le_of_setAverage_le_of_w1p
     {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 2 < p) (hp_top : p ≠ ⊤) (lam Lam : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧
@@ -959,23 +993,24 @@ theorem exists_eLpNorm_gradient_add_sqrt_mul_eLpNorm_value_le_of_setAverage_le_o
       push_cast
       ring
 
-/-- **Krylov's whole-space `W^{1,p}` theorem with a zero-order shift, for coefficients of small
-mean oscillation and data in `Lᵖ`.** Let `1 < p < ∞` and `0 < λ ≤ Λ`. There are constants `C` and
-`δ > 0`, depending only on `n`, `p`, `λ` and `Λ`, with the following property. Let `a` be a
-measurable coefficient matrix on `ℝ^{n+1}`, uniformly elliptic with constants `λ, Λ`, not
-necessarily symmetric, whose VMO modulus at a scale `r₀ > 0` is at most `δ`, and let
-`κ ≥ 16 / r₀²`. For all `f, G ∈ Lᵖ` the equation
+/-- *Krylov's whole-space $`W^{1,p}` theorem with a zero-order shift, for coefficients of small mean
+oscillation and data in $`L^p`.* Let $`1 < p < \infty` and $`0 < \lambda \le \Lambda`. There are
+constants $`C` and $`\delta > 0`, depending only on {lean}`n`, {lean}`p`, $`\lambda` and $`\Lambda`,
+with the following property. Let $`a` be a measurable coefficient matrix on $`\mathbb{R}^{n+1}`,
+uniformly elliptic with constants $`\lambda, \Lambda`, not necessarily symmetric, whose VMO modulus
+at a scale $`r_0 > 0` is at most $`\delta`, and let $`\kappa \ge 16 / r_0^2`. For all
+$`f, G \in L^p` the equation
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + κ u = f - div G`
+$`-\partial_i(a^{ij} \partial_j u) + \kappa u = f - \operatorname{div} G`
 
-has exactly one weak solution `u ∈ W^{1,p}(ℝ^{n+1})`, and every weak solution in
-`W^{1,p}(ℝ^{n+1})` satisfies
+has exactly one weak solution $`u \in W^{1,p}(\mathbb{R}^{n+1})`, and every weak solution in
+$`W^{1,p}(\mathbb{R}^{n+1})` satisfies
 
-`‖∇u‖_{Lᵖ} + √κ ‖u‖_{Lᵖ} ≤ C (‖G‖_{Lᵖ} + κ^{-1/2} ‖f‖_{Lᵖ})`.
+$`\|\nabla u\|_{L^p} + \sqrt{\kappa} \|u\|_{L^p} \le C (\|G\|_{L^p} + \kappa^{-1/2} \|f\|_{L^p})`.
 
-This is N. V. Krylov, *Parabolic and elliptic equations with VMO coefficients*, Theorem 2.8. For
-data also in `L²` the solution is the `H¹` solution of
-`TauCeti.PDE.UniformlyEllipticOn.existsUnique_forall_energyFormH1_eq_of_pos`. -/
+This is N. V. Krylov, _Parabolic and elliptic equations with VMO coefficients_, Theorem 2.8. For
+data also in $`L^2` the solution is the $`H^1` solution of
+{name}`TauCeti.PDE.UniformlyEllipticOn.existsUnique_forall_energyFormH1_eq_of_pos`. -/
 theorem existsUnique_forall_integral_eq_and_eLpNorm_le_of_vmoModulus_le {p : ℝ≥0∞}
     [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ ⊤) (lam Lam : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧
@@ -1020,18 +1055,21 @@ theorem existsUnique_forall_integral_eq_and_eLpNorm_le_of_vmoModulus_le {p : ℝ
   refine ⟨v, hv, fun w hw => dist_le_zero.1 ?_⟩
   simpa using dist_le_of_forall_integral_eq hκ0 ham hbd hest hG hf hG hf hw hv
 
-/-- **Krylov's whole-space `W^{1,p}` theorem with a zero-order shift, for coefficients of vanishing
-mean oscillation and data in `Lᵖ`.** Let `1 < p < ∞` and `0 < λ ≤ Λ`. There is a constant `C`,
-depending only on `n`, `p`, `λ` and `Λ`, with the following property. Let `a` be a coefficient
-matrix on `ℝ^{n+1}`, uniformly elliptic with constants `λ, Λ`, not necessarily symmetric, whose
-operators `a(x)` have vanishing mean oscillation. Then there is a threshold `κ₀ > 0` such that for
-every `κ ≥ κ₀` and all `f, G ∈ Lᵖ` the equation `-∂ᵢ(aⁱʲ ∂ⱼu) + κ u = f - div G` has exactly one
-weak solution `u ∈ W^{1,p}(ℝ^{n+1})`, and every weak solution in `W^{1,p}(ℝ^{n+1})` satisfies
+/-- *Krylov's whole-space $`W^{1,p}` theorem with a zero-order shift, for coefficients of vanishing
+mean oscillation and data in $`L^p`.* Let $`1 < p < \infty` and $`0 < \lambda \le \Lambda`. There is
+a constant $`C`, depending only on {lean}`n`, {lean}`p`, $`\lambda` and $`\Lambda`, with the
+following property. Let $`a` be a coefficient matrix on $`\mathbb{R}^{n+1}`, uniformly elliptic with
+constants $`\lambda, \Lambda`, not necessarily symmetric, whose operators $`a(x)` have vanishing
+mean oscillation. Then there is a threshold $`\kappa_0 > 0` such that for every
+$`\kappa \ge \kappa_0` and all $`f, G \in L^p` the equation
+$`-\partial_i(a^{ij} \partial_j u) + \kappa u = f - \operatorname{div} G` has exactly one weak
+solution $`u \in W^{1,p}(\mathbb{R}^{n+1})`, and every weak solution in $`W^{1,p}(\mathbb{R}^{n+1})`
+satisfies
 
-`‖∇u‖_{Lᵖ} + √κ ‖u‖_{Lᵖ} ≤ C (‖G‖_{Lᵖ} + κ^{-1/2} ‖f‖_{Lᵖ})`.
+$`\|\nabla u\|_{L^p} + \sqrt{\kappa} \|u\|_{L^p} \le C (\|G\|_{L^p} + \kappa^{-1/2} \|f\|_{L^p})`.
 
-The threshold `κ₀` depends on `a` only through its VMO modulus; see
-`TauCeti.PDE.existsUnique_forall_integral_eq_and_eLpNorm_le_of_vmoModulus_le`. -/
+The threshold $`\kappa_0` depends on $`a` only through its VMO modulus; see
+{name}`TauCeti.PDE.existsUnique_forall_integral_eq_and_eLpNorm_le_of_vmoModulus_le`. -/
 theorem existsUnique_forall_integral_eq_and_eLpNorm_le_of_memVMO {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : 1 < p) (hp_top : p ≠ ⊤) (lam Lam : ℝ) :
     ∃ C : ℝ≥0, ∀ {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ},
@@ -1068,15 +1106,17 @@ section Normalized
 
 /-! ### Normalizing the ellipticity constant
 
-Dividing the coefficients `a`, the shift `κ` and the data `f`, `G` of
-`-∂ᵢ(aⁱʲ ∂ⱼu) + κ u = f - div G` by `λ > 0` does not change the weak solutions. It turns the
-ellipticity constants `λ`, `Λ` into `1`, `Λ / λ`, the VMO modulus `η_a` into `η_a / λ` and the
-shift into `κ / λ`. So Krylov's theorem holds with constants and an oscillation threshold depending
-on `λ` and `Λ` only through a bound for `Λ / λ`, once the data, the shift and the VMO modulus are
-measured relative to `λ`. -/
+Dividing the coefficients $`a`, the shift $`\kappa` and the data $`f`, $`G` of
+$`-\partial_i(a^{ij} \partial_j u) + \kappa u = f - \operatorname{div} G` by $`\lambda > 0` does not
+change the weak solutions. It turns the ellipticity constants $`\lambda`, $`\Lambda` into $`1`,
+$`\Lambda / \lambda`, the VMO modulus $`\eta_a` into $`\eta_a / \lambda` and the shift into
+$`\kappa / \lambda`. So Krylov's theorem holds with constants and an oscillation threshold depending
+on $`\lambda` and $`\Lambda` only through a bound for $`\Lambda / \lambda`, once the data, the shift
+and the VMO modulus are measured relative to $`\lambda`. -/
 
-/-- Multiplying the coefficients, the shift and the data of `-∂ᵢ(aⁱʲ ∂ⱼv) + κ v = f - div G` by
-`c ≠ 0` does not change its weak solutions. -/
+/-- Multiplying the coefficients, the shift and the data of
+$`-\partial_i(a^{ij} \partial_j v) + \kappa v = f - \operatorname{div} G` by $`c \ne 0` does not
+change its weak solutions. -/
 private theorem isWeakSolution_smul_iff {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {κ : ℝ} {f : E → ℝ} {G : E → E}
     {v : W1p volume (⊤ : Opens E) p} {c : ℝ} (hc : c ≠ 0) :
@@ -1095,25 +1135,28 @@ private theorem isWeakSolution_smul_iff {p : ℝ≥0∞} [Fact (1 ≤ p)]
       mul_add]
   rw [hL, hR, mul_right_inj' hc]
 
-/-- **Krylov's whole-space `W^{1,p}` theorem with a zero-order shift, for coefficients of small
-mean oscillation, normalized by the ellipticity constant.** Let `1 < p < ∞`. There are constants
-`C` and `δ > 0`, depending only on `n`, `p` and a bound `ratio` for the ellipticity ratio `Λ / λ`,
-with the following property. Let `a` be a measurable coefficient matrix on `ℝ^{n+1}`, uniformly
-elliptic with constants `λ ≤ Λ ≤ ratio · λ`, not necessarily symmetric, whose VMO modulus at a
-scale `r₀ > 0` is at most `λ δ`, and let `κ ≥ 16 λ / r₀²`. For all `f, G ∈ Lᵖ` the equation
+/-- *Krylov's whole-space $`W^{1,p}` theorem with a zero-order shift, for coefficients of small mean
+oscillation, normalized by the ellipticity constant.* Let $`1 < p < \infty`. There are constants
+$`C` and $`\delta > 0`, depending only on {lean}`n`, {lean}`p` and a bound {lean}`ratio` for the
+ellipticity ratio $`\Lambda / \lambda`, with the following property. Let $`a` be a measurable
+coefficient matrix on $`\mathbb{R}^{n+1}`, uniformly elliptic with constants
+$`\lambda \le \Lambda \le \operatorname{ratio} \cdot \lambda`, not necessarily symmetric, whose VMO
+modulus at a scale $`r_0 > 0` is at most $`\lambda \delta`, and let
+$`\kappa \ge 16 \lambda / r_0^2`. For all $`f, G \in L^p` the equation
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + κ u = f - div G`
+$`-\partial_i(a^{ij} \partial_j u) + \kappa u = f - \operatorname{div} G`
 
-has exactly one weak solution `u ∈ W^{1,p}(ℝ^{n+1})`, and every weak solution in
-`W^{1,p}(ℝ^{n+1})` satisfies
+has exactly one weak solution $`u \in W^{1,p}(\mathbb{R}^{n+1})`, and every weak solution in
+$`W^{1,p}(\mathbb{R}^{n+1})` satisfies
 
-`‖∇u‖_{Lᵖ} + (κ / λ)^{1/2} ‖u‖_{Lᵖ} ≤ C (‖G‖_{Lᵖ} / λ + (κ λ)^{-1/2} ‖f‖_{Lᵖ})`.
+$`\|\nabla u\|_{L^p} + (\kappa / \lambda)^{1/2} \|u\|_{L^p} \le C (\|G\|_{L^p} / \lambda + (\kappa \lambda)^{-1/2} \|f\|_{L^p})`.
 
-Dividing `a`, `κ`, `f` and `G` by `λ` changes neither the weak solutions nor the two sides of the
-estimate, and normalizes the ellipticity constants to `1` and `Λ / λ`; compare
-`TauCeti.PDE.existsUnique_forall_integral_eq_and_eLpNorm_le_of_vmoModulus_le`, whose constants
-depend on `λ` and `Λ` separately. The factor `λ` cannot be dropped from the data: for `a = λ I` the
-solution with data `(f, G)` is that of `-Δu + (κ / λ) u = (f - div G) / λ`. -/
+Dividing $`a`, $`\kappa`, $`f` and $`G` by $`\lambda` changes neither the weak solutions nor the two
+sides of the estimate, and normalizes the ellipticity constants to $`1` and $`\Lambda / \lambda`;
+compare {name}`TauCeti.PDE.existsUnique_forall_integral_eq_and_eLpNorm_le_of_vmoModulus_le`, whose
+constants depend on $`\lambda` and $`\Lambda` separately. The factor $`\lambda` cannot be dropped
+from the data: for $`a = \lambda I` the solution with data $`(f, G)` is that of
+$`-\Delta u + (\kappa / \lambda) u = (f - \operatorname{div} G) / \lambda`. -/
 theorem existsUnique_forall_integral_eq_and_eLpNorm_le_of_vmoModulus_le_of_le_mul {p : ℝ≥0∞}
     [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ ⊤) (ratio : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧
@@ -1158,19 +1201,22 @@ theorem existsUnique_forall_integral_eq_and_eLpNorm_le_of_vmoModulus_le_of_le_mu
       Real.sqrt_mul' _ (sq_nonneg lam), Real.sqrt_sq hlam.le]
   rwa [hsqrt, ← div_eq_inv_mul] at key
 
-/-- **Krylov's whole-space `W^{1,p}` theorem with a zero-order shift, for coefficients of vanishing
-mean oscillation, normalized by the ellipticity constant.** Let `1 < p < ∞`. There is a constant
-`C`, depending only on `n`, `p` and a bound `ratio` for the ellipticity ratio `Λ / λ`, with the
-following property. Let `a` be a coefficient matrix on `ℝ^{n+1}`, uniformly elliptic with constants
-`λ ≤ Λ ≤ ratio · λ`, not necessarily symmetric, whose operators `a(x)` have vanishing mean
-oscillation. Then there is a threshold `κ₀ > 0` such that for every `κ ≥ κ₀` and all `f, G ∈ Lᵖ`
-the equation `-∂ᵢ(aⁱʲ ∂ⱼu) + κ u = f - div G` has exactly one weak solution
-`u ∈ W^{1,p}(ℝ^{n+1})`, and every weak solution in `W^{1,p}(ℝ^{n+1})` satisfies
+/-- *Krylov's whole-space $`W^{1,p}` theorem with a zero-order shift, for coefficients of vanishing
+mean oscillation, normalized by the ellipticity constant.* Let $`1 < p < \infty`. There is a
+constant $`C`, depending only on {lean}`n`, {lean}`p` and a bound {lean}`ratio` for the ellipticity
+ratio $`\Lambda / \lambda`, with the following property. Let $`a` be a coefficient matrix on
+$`\mathbb{R}^{n+1}`, uniformly elliptic with constants
+$`\lambda \le \Lambda \le \operatorname{ratio} \cdot \lambda`, not necessarily symmetric, whose
+operators $`a(x)` have vanishing mean oscillation. Then there is a threshold $`\kappa_0 > 0` such
+that for every $`\kappa \ge \kappa_0` and all $`f, G \in L^p` the equation
+$`-\partial_i(a^{ij} \partial_j u) + \kappa u = f - \operatorname{div} G` has exactly one weak
+solution $`u \in W^{1,p}(\mathbb{R}^{n+1})`, and every weak solution in $`W^{1,p}(\mathbb{R}^{n+1})`
+satisfies
 
-`‖∇u‖_{Lᵖ} + (κ / λ)^{1/2} ‖u‖_{Lᵖ} ≤ C (‖G‖_{Lᵖ} / λ + (κ λ)^{-1/2} ‖f‖_{Lᵖ})`.
+$`\|\nabla u\|_{L^p} + (\kappa / \lambda)^{1/2} \|u\|_{L^p} \le C (\|G\|_{L^p} / \lambda + (\kappa \lambda)^{-1/2} \|f\|_{L^p})`.
 
-The threshold `κ₀` depends on `a` only through `λ` and its VMO modulus; see
-`TauCeti.PDE.existsUnique_forall_integral_eq_and_eLpNorm_le_of_vmoModulus_le_of_le_mul`. -/
+The threshold $`\kappa_0` depends on $`a` only through $`\lambda` and its VMO modulus; see
+{name}`TauCeti.PDE.existsUnique_forall_integral_eq_and_eLpNorm_le_of_vmoModulus_le_of_le_mul`. -/
 theorem existsUnique_forall_integral_eq_and_eLpNorm_le_of_memVMO_of_le_mul {p : ℝ≥0∞}
     [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ ⊤) (ratio : ℝ) :
     ∃ C : ℝ≥0, ∀ {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {lam Lam : ℝ},

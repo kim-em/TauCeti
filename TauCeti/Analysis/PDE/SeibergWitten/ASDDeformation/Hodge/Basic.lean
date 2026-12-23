@@ -8,27 +8,31 @@ module
 public import TauCeti.Analysis.PDE.SeibergWitten.ASDDeformation.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.SelfDual.Hodge
 
+set_option doc.verso true
+
 /-!
 # Hodge factorization of the normalized abelian deformation operator
 
-For `δ₀ a = (-d*a, √2 (da)⁺)` on an oriented Riemannian four-manifold, its formal adjoint is
-`δ₀*(f, γ) = -df + √2 d*γ`. The compositions are exactly the Hodge Laplacians:
+For $`\delta_0(a) = (-d^*a, \sqrt{2}\,(da)^+)` on an oriented Riemannian four-manifold, its formal
+adjoint is $`\delta_0\cdot(f, \gamma) = -df + \sqrt{2}(d)\cdot\gamma`. The compositions are exactly
+the Hodge Laplacians:
 
-* `δ₀* δ₀ = Δ₁` on one-forms;
-* `δ₀ δ₀* = Δ₀ ⊕ Δ₊` on scalar and self-dual forms, in that order.
+* $`\delta_0^* \delta_0 = \Delta_1` on one-forms;
+* $`\delta_0 \delta_0^* = \Delta_0 \oplus \Delta_+` on scalar and self-dual forms, in that order.
 
 These are identities on smooth forms and require neither compactness nor an almost complex
-structure. On a closed manifold, the adjoint kernel is the ordered product of closed scalar
-and closed self-dual forms, the harmonic representatives of `H⁰ ⊕ H⁺`. Together with the
-one-form kernel characterization in `ASDDeformation.Basic`, these identities connect the
-deformation operator with the Hodge model used for its determinant orientation. They do not
-assert closed range or identify a Sobolev cokernel.
+structure. On a closed manifold, the adjoint kernel is the ordered product of closed scalar and
+closed self-dual forms, the harmonic representatives of $`H^0 \oplus H^+`. Together with the
+one-form kernel characterization in
+{module}`TauCeti.Analysis.PDE.SeibergWitten.ASDDeformation.Basic`, these identities connect the
+deformation operator with the Hodge model used for its determinant orientation. They do not assert
+closed range or identify a Sobolev cokernel.
 
 ## References
 
-* S. K. Donaldson and P. B. Kronheimer, *The Geometry of Four-Manifolds*, Oxford University
+* S. K. Donaldson and P. B. Kronheimer, _The Geometry of Four-Manifolds_, Oxford University
   Press (1990), §4.2: the abelian anti-self-dual deformation complex.
-* C. H. Taubes, *GR = SW: Counting curves and connections*, J. Differential Geom. 52 (1999),
+* C. H. Taubes, _GR = SW: Counting curves and connections_, J. Differential Geom. 52 (1999),
   453–609: the normalized real deformation operator and its canonical orientation.
 -/
 
@@ -48,8 +52,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   (o : Manifold.Orientation I M (Fin (2 + 2)))
 
-/-- The formal adjoint `δ₀*(f, γ) = -df + √2 d*γ` of the normalized abelian deformation
-operator, with the scalar factor first in its domain. -/
+/-- The formal adjoint $`\delta_0\cdot(f, \gamma) = -df + \sqrt{2}(d)\cdot\gamma` of the normalized
+abelian deformation operator, with the scalar factor first in its domain. -/
 def asdDeformationFormalAdjoint :
     (SmoothForm I M ℝ 0 × SmoothForm.selfDualForms (I := I) (M := M) o) →ₗ[ℝ]
       SmoothForm I M ℝ 1 :=
@@ -57,7 +61,7 @@ def asdDeformationFormalAdjoint :
     √2 • (SmoothForm.codifferential o (show 1 + 1 + 2 = 2 + 2 from rfl)).comp
       ((SmoothForm.selfDualForms o).subtype.comp (LinearMap.snd ℝ _ _))
 
-/-- The formal adjoint acts by `-df + √2 d*γ`. -/
+/-- The formal adjoint acts by $`-df + \sqrt{2}(d)\cdot\gamma`. -/
 @[simp]
 theorem asdDeformationFormalAdjoint_apply
     (p : SmoothForm I M ℝ 0 × SmoothForm.selfDualForms (I := I) (M := M) o) :
@@ -65,7 +69,7 @@ theorem asdDeformationFormalAdjoint_apply
       √2 • SmoothForm.codifferential o (show 1 + 1 + 2 = 2 + 2 from rfl) p.2 :=
   (rfl)
 
-/-- The adjoint of the normalized operator is the adjoint of `T = (-2d*, d⁺)`
+/-- The adjoint of the normalized operator is the adjoint of $`T = (-2d^*, d^+)`
 precomposed with the inverse target rescaling. -/
 theorem asdDeformationFormalAdjoint_eq_comp :
     asdDeformationFormalAdjoint o = abelianDeformationFormalAdjoint o ∘ₗ
@@ -77,7 +81,7 @@ theorem asdDeformationFormalAdjoint_eq_comp :
     coe_deformationTargetRescale_symm_apply_snd, map_smul]
   module
 
-/-- The square `δ₀* δ₀` is exactly the Hodge Laplacian on one-forms. -/
+/-- The square $`\delta_0^* \delta_0` is exactly the Hodge Laplacian on one-forms. -/
 theorem asdDeformationFormalAdjoint_comp_asdDeformationOperator :
     asdDeformationFormalAdjoint o ∘ₗ asdDeformationOperator o =
       SmoothForm.hodgeLaplacian o (show 1 + 3 = 2 + 2 from rfl) := by
@@ -92,8 +96,8 @@ theorem asdDeformationFormalAdjoint_comp_asdDeformationOperator :
   rw [← mul_assoc, Real.mul_self_sqrt zero_le_two, mul_inv_cancel₀ two_ne_zero,
     one_smul, add_comm]
 
-/-- The square `δ₀ δ₀*` is the product Hodge Laplacian on scalar and self-dual forms.
-The order of these two factors agrees with the target of `δ₀`. -/
+/-- The square $`\delta_0 \delta_0^*` is the product Hodge Laplacian on scalar and self-dual forms.
+The order of these two factors agrees with the target of $`\delta_0`. -/
 theorem asdDeformationOperator_comp_asdDeformationFormalAdjoint :
     asdDeformationOperator o ∘ₗ asdDeformationFormalAdjoint o =
       (SmoothForm.hodgeLaplacian o (show 0 + 4 = 2 + 2 from rfl)).prodMap
@@ -117,7 +121,7 @@ section ClosedManifold
 
 variable [CompactSpace M] [BoundarylessManifold I M] [T2Space M]
 
-/-- Green's formula for `δ₀` and `δ₀*`, with the target pairing ordered as the scalar
+/-- Green's formula for $`\delta_0` and $`\delta_0^*`, with the target pairing ordered as the scalar
 pairing followed by the self-dual pairing. -/
 theorem integralTopForm_inner_asdDeformationOperator_eq_inner_asdDeformationFormalAdjoint
     (a : SmoothForm I M ℝ 1)
@@ -149,8 +153,8 @@ theorem integralTopForm_inner_asdDeformationOperator_eq_inner_asdDeformationForm
       coe_deformationTargetRescale_symm_apply_snd, Submodule.coe_smul, Pi.smul_apply,
       map_smul, LinearMap.smul_apply, smul_eq_mul]
 
-/-- On a closed four-manifold, `δ₀*` vanishes exactly on the closed scalar and self-dual
-pairs, the harmonic `H⁰ ⊕ H⁺` representatives. -/
+/-- On a closed four-manifold, $`\delta_0^*` vanishes exactly on the closed scalar and self-dual
+pairs, the harmonic $`H^0 \oplus H^+` representatives. -/
 theorem asdDeformationFormalAdjoint_eq_zero_iff
     (p : SmoothForm I M ℝ 0 × SmoothForm.selfDualForms (I := I) (M := M) o) :
     asdDeformationFormalAdjoint o p = 0 ↔

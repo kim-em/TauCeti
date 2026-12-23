@@ -12,102 +12,109 @@ import TauCeti.Analysis.Calculus.DifferentialForm.Basic
 import TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.Hurwitz
 import TauCeti.Analysis.PDE.SeibergWitten.LogModulusRatio
 import TauCeti.Data.Fin.VecNotation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Confined flat limits are plane vortices, zero-free ones the vacuum
 
 Rescaling a large-parameter Seiberg–Witten solution near a pseudoholomorphic curve at the scale
-`h = (2 r)^(-1/2)` produces, in the limit, a solution of the flat equations on
-`V = ℂ_base × ℂ_normal` with parameter `r = 1 / 2`. With the spinor on the canonical line,
-`χ = α u₀`, and the connection `a = i b` on the line `E`, these equations read
+$`h = (2 r)^{-1/2}` produces, in the limit, a solution of the flat equations on
+$`V = \mathbb{C}_{\mathrm{base}} \times \mathbb{C}_{\mathrm{normal}}` with parameter $`r = 1 / 2`.
+With the spinor on the canonical line, $`\chi = \alpha u_0`, and the connection $`a = i b` on the
+line $`E`, these equations read
 
-`∑ₖ c(eₖ) ∇_{eₖ} (α u₀) = 0`,  `F + ⋆F = ω / 8 - q(α u₀) / 2`,  `F = i F_a = -db`,
+$`\sum_k c(e_k) \nabla_{e_k} (\alpha u_0) = 0`, $`F + \star F = \omega / 8 - q(\alpha u_0) / 2`,
+$`F = i F_a = -db`,
 
-the case `r = 1 / 2` of `TauCeti.Analysis.PDE.SeibergWitten.FlatLimit`, in a positively oriented
-unitary frame `e` whose vectors `e₂`, `e₃` span the normal factor. The pullbacks of normalized plane
-vortices (`TauCeti.Vortex.equation`) along the normal coordinate `z` solve them
-(`TauCeti.SeibergWitten.sum_covariantDeriv_smul_ι_apply_eq_zero_and_add_hodgeStar_eq_iff`). This
-file proves Taubes's classification of the solutions arising as such limits: a smooth solution whose
-section tends to the vacuum `|α| → 1` as `|z| → ∞`, uniformly along the base, and whose normal
-curvature component `db(e₂, e₃)` is bounded, is the gauge transform of the pullback of a smooth
-framed plane vortex by a smooth unimodular function
-(`TauCeti.SeibergWitten.exists_vortex_norm_eq_one_and_eq_normalConnection_sub_phaseForm`). In
-particular it does not depend on the base coordinates up to gauge, and its zero set is the product
-of the base with the zero divisor of the vortex.
+the case $`r = 1 / 2` of {module}`TauCeti.Analysis.PDE.SeibergWitten.FlatLimit`, in a positively
+oriented unitary frame $`e` whose vectors $`e_2`, $`e_3` span the normal factor. The pullbacks of
+normalized plane vortices ({name}`TauCeti.Vortex.equation`) along the normal coordinate $`z` solve
+them
+({name}`TauCeti.SeibergWitten.sum_covariantDeriv_smul_ι_apply_eq_zero_and_add_hodgeStar_eq_iff`).
+This file proves Taubes's classification of the solutions arising as such limits: a smooth solution
+whose section tends to the vacuum $`|\alpha| \to 1` as $`|z| \to \infty`, uniformly along the base,
+and whose normal curvature component $`db(e_2, e_3)` is bounded, is the gauge transform of the
+pullback of a smooth framed plane vortex by a smooth unimodular function
+({forward}`TauCeti.SeibergWitten.exists_vortex_norm_eq_one_and_eq_normalConnection_sub_phaseForm`).
+In particular it does not depend on the base coordinates up to gauge, and its zero set is the
+product of the base with the zero divisor of the vortex.
 
 The proof assembles three steps.
 
-* **Holomorphic gauge.** The Dirac equation is `∂bar_a α = 0`
-  (`TauCeti.SeibergWitten.sum_covariantDeriv_smul_ι_apply_eq_zero_iff`) and the curvature equation
-  makes `db` invariant under `J`
-  (`TauCeti.SeibergWitten.extDeriv_apply_apply_eq_of_add_hodgeStar_eq_smul`).
-  Read in the complex coordinates `(z_base, z_normal)` of the frame, where `J` is multiplication by
-  `i`, `α` becomes holomorphic in a complex gauge, and its zeros, confined to a bounded normal disc
-  by the vacuum condition, are those of the pulled-back section `α'` of a smooth framed plane vortex
-  with the same transverse divisor: `α = h · (α' ∘ z)` for a smooth nowhere vanishing `h`
-  (`TauCeti.SeibergWitten.exists_vortex_eq_mul_sectionValue_normalCoord`, from
-  `TauCeti.SeibergWitten.exists_vortex_contDiff_eq_mul_sectionValue_of_covariantDBar_eq_zero`).
-* **Boundedness of the log-modulus ratio.** The curvature of the pulled-back vortex is
-  `(|α'|² - 1) / 8`, which lies in `[-1 / 8, 0]`, so the normal curvature components of the two
-  connections differ by a bounded function, and both sections satisfy the transverse vacuum
-  condition. Hence `log |h|²` is bounded
-  (`TauCeti.SeibergWitten.isBounded_range_log_norm_sq_of_eq_mul_sectionValue_normalCoord`, from
-  `TauCeti.SeibergWitten.isBounded_range_log_norm_sq_of_abs_extDeriv_sub_le`).
-* **Comparison.** Taubes's maximum principle for the log-modulus ratio then gives `|h| = 1` and
-  `b = b' - Im (h⁻¹ dh)` for the pulled-back connection `b'` of the vortex
-  (`TauCeti.SeibergWitten.norm_eq_one_and_eq_normalConnection_sub_phaseForm`).
+* *Holomorphic gauge.* The Dirac equation is $`\bar\partial_a \alpha = 0`
+  ({name}`TauCeti.SeibergWitten.sum_covariantDeriv_smul_ι_apply_eq_zero_iff`) and the curvature
+  equation makes $`db` invariant under $`J`
+  ({name}`TauCeti.SeibergWitten.extDeriv_apply_apply_eq_of_add_hodgeStar_eq_smul`). Read in the
+  complex coordinates $`(z_{\mathrm{base}}, z_{\mathrm{normal}})` of the frame, where $`J` is
+  multiplication by $`i`, $`\alpha` becomes holomorphic in a complex gauge, and its zeros, confined
+  to a bounded normal disc by the vacuum condition, are those of the pulled-back section $`\alpha'`
+  of a smooth framed plane vortex with the same transverse divisor:
+  $`\alpha = h \cdot (\alpha' \circ z)` for a smooth nowhere vanishing $`h`
+  ({forward}`TauCeti.SeibergWitten.exists_vortex_eq_mul_sectionValue_normalCoord`, from
+  {name}`TauCeti.SeibergWitten.exists_vortex_contDiff_eq_mul_sectionValue_of_covariantDBar_eq_zero`).
+* *Boundedness of the log-modulus ratio.* The curvature of the pulled-back vortex is
+  $`(|\alpha'|^2 - 1) / 8`, which lies in $`[-1 / 8, 0]`, so the normal curvature components of the
+  two connections differ by a bounded function, and both sections satisfy the transverse vacuum
+  condition. Hence $`\log |h|^2` is bounded
+  ({forward}`TauCeti.SeibergWitten.isBounded_range_log_norm_sq_of_eq_mul_sectionValue_normalCoord`,
+  from {name}`TauCeti.SeibergWitten.isBounded_range_log_norm_sq_of_abs_extDeriv_sub_le`).
+* *Comparison.* Taubes's maximum principle for the log-modulus ratio then gives $`|h| = 1` and
+  $`b = b' - \operatorname{Im}(h^{-1}(dh))` for the pulled-back connection $`b'` of the vortex
+  ({name}`TauCeti.SeibergWitten.norm_eq_one_and_eq_normalConnection_sub_phaseForm`).
 
-**Zero-free limits.** A solution whose section vanishes nowhere, with `|α| ≤ 1` and with defect
-`1 - |α|²` of integral at most `C R²` over every ball of radius `R ≥ 1`, is the gauge transform of
-the vacuum `(0, u₀)` by the unimodular function `α`
-(`TauCeti.SeibergWitten.norm_eq_one_and_eq_neg_phaseForm_of_sum_covariantDeriv_smul_eq_zero`).
-Here no vacuum condition at infinity is assumed: the quadratic bound on the defect, which a
-rescaled limit inherits from the monotonicity of the defect energy, replaces it
-(`TauCeti.SeibergWitten.norm_eq_one_and_eq_neg_phaseForm_of_setIntegral_ball_le`).
+*Zero-free limits.* A solution whose section vanishes nowhere, with $`|\alpha| \le 1` and with
+defect $`1 - |\alpha|^2` of integral at most $`C R^2` over every ball of radius $`R \ge 1`, is the
+gauge transform of the vacuum $`(0, u_0)` by the unimodular function $`\alpha`
+({forward}`TauCeti.SeibergWitten.norm_eq_one_and_eq_neg_phaseForm_of_sum_covariantDeriv_smul_eq_zero`).
+Here no vacuum condition at infinity is assumed: the quadratic bound on the defect, which a rescaled
+limit inherits from the monotonicity of the defect energy, replaces it
+({name}`TauCeti.SeibergWitten.norm_eq_one_and_eq_neg_phaseForm_of_setIntegral_ball_le`).
 
-**Limits of zero-free sections.** In a complex gauge a flat section is a nowhere vanishing
-function times a holomorphic one, so it obeys unique continuation, and a flat section which is the
-locally uniform limit of continuous functions without zeros on an open set `U` either vanishes
-identically or has no zeros on `U`
-(`TauCeti.SeibergWitten.eq_zero_or_forall_ne_zero_of_tendstoLocallyUniformlyOn`, on a complex
-space; it transports to a unitary frame).
-Hence a smooth solution with quadratic defect growth has no zeros on such a set `U`
-(`TauCeti.SeibergWitten.forall_ne_zero_of_tendstoLocallyUniformlyOn_of_setIntegral_ball_le`).
-Otherwise it would vanish identically, and its defect `1 - |α|²` would be `1`
-everywhere, with integral growing like `R⁴` over balls of radius `R`, against the bound `C R²`. For
+*Limits of zero-free sections.* In a complex gauge a flat section is a nowhere vanishing function
+times a holomorphic one, so it obeys unique continuation, and a flat section which is the locally
+uniform limit of continuous functions without zeros on an open set $`U` either vanishes identically
+or has no zeros on $`U`
+({name}`TauCeti.SeibergWitten.eq_zero_or_forall_ne_zero_of_tendstoLocallyUniformlyOn`, on a complex
+space; it transports to a unitary frame). Hence a smooth solution with quadratic defect growth has
+no zeros on such a set $`U`
+({forward}`TauCeti.SeibergWitten.forall_ne_zero_of_tendstoLocallyUniformlyOn_of_setIntegral_ball_le`).
+Otherwise it would vanish identically, and its defect $`1 - |\alpha|^2` would be $`1` everywhere,
+with integral growing like $`R^4` over balls of radius $`R`, against the bound $`C R^2`. For
 rescaled large-parameter solutions this says that a limit taken about points that stay a fixed
 rescaled distance away from the zeros of the solutions has no zero on the corresponding ball.
 
 Limits of blown-up large-parameter solutions, in radial gauge, are extracted in
-`TauCeti.Analysis.PDE.SeibergWitten.Rescaling.Compactness` from uniform bounds on the blown-up
-fields; those bounds for actual solutions, and the vacuum bounds used here, are not treated
-here.
+{module -checked}`TauCeti.Analysis.PDE.SeibergWitten.Rescaling.Compactness` from uniform bounds on
+the blown-up fields; those bounds for actual solutions, and the vacuum bounds used here, are not
+treated here.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.exists_vortex_eq_mul_sectionValue_normalCoord`: a section with
-  `∂bar_a α = 0`, for a smooth connection of `J`-invariant curvature, with zeros confined to a
-  bounded normal disc, is a smooth nowhere vanishing multiple of the pulled-back section of a
-  smooth framed plane vortex with the same transverse divisor.
-* `TauCeti.SeibergWitten.isBounded_range_log_norm_sq_of_eq_mul_sectionValue_normalCoord`: the
-  log-modulus ratio of such a section to the vortex section is bounded under a bound on the normal
-  curvature and the transverse vacuum condition.
-* `TauCeti.SeibergWitten.exists_vortex_norm_eq_one_and_eq_normalConnection_sub_phaseForm`: the
-  classification of confined flat limits as gauge transforms of pulled-back plane vortices.
-* `TauCeti.SeibergWitten.norm_eq_one_and_eq_neg_phaseForm_of_sum_covariantDeriv_smul_eq_zero`:
+* {forward}`TauCeti.SeibergWitten.exists_vortex_eq_mul_sectionValue_normalCoord`: a section with
+  $`\bar\partial_a \alpha = 0`, for a smooth connection of $`J`-invariant curvature, with zeros
+  confined to a bounded normal disc, is a smooth nowhere vanishing multiple of the pulled-back
+  section of a smooth framed plane vortex with the same transverse divisor.
+* {forward}`TauCeti.SeibergWitten.isBounded_range_log_norm_sq_of_eq_mul_sectionValue_normalCoord`:
+  the log-modulus ratio of such a section to the vortex section is bounded under a bound on the
+  normal curvature and the transverse vacuum condition.
+* {forward}`TauCeti.SeibergWitten.exists_vortex_norm_eq_one_and_eq_normalConnection_sub_phaseForm`:
+  the classification of confined flat limits as gauge transforms of pulled-back plane vortices.
+* {forward}`TauCeti.SeibergWitten.norm_eq_one_and_eq_neg_phaseForm_of_sum_covariantDeriv_smul_eq_zero`:
   zero-free flat limits with quadratic defect growth are gauge transforms of the vacuum.
-* `TauCeti.SeibergWitten.forall_ne_zero_of_tendstoLocallyUniformlyOn_of_setIntegral_ball_le`: a
-  flat limit with quadratic defect growth has no zeros where it is a locally uniform limit of
+* {forward}`TauCeti.SeibergWitten.forall_ne_zero_of_tendstoLocallyUniformlyOn_of_setIntegral_ball_le`:
+  a flat limit with quadratic defect growth has no zeros where it is a locally uniform limit of
   functions without zeros.
-* `TauCeti.SeibergWitten.norm_eq_one_and_eq_neg_phaseForm_of_tendstoLocallyUniformly`: a flat
-  limit with quadratic defect growth that is the locally uniform limit of functions without zeros
-  on balls of every radius is a gauge transform of the vacuum.
+* {forward}`TauCeti.SeibergWitten.norm_eq_one_and_eq_neg_phaseForm_of_tendstoLocallyUniformly`: a
+  flat limit with quadratic defect growth that is the locally uniform limit of functions without
+  zeros on balls of every radius is a gauge transform of the vacuum.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 4.
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
 -/
 
@@ -128,8 +135,9 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 /-! ### Complex coordinates of a unitary frame -/
 
 variable (e) in
-/-- The real-linear map `ℂ_base × ℂ_normal → V`,
-`(z, w) ↦ Re z e₀ + Im z e₁ + Re w e₂ + Im w e₃`. -/
+/-- The real-linear map $`\mathbb{C}_{\mathrm{base}} \times \mathbb{C}_{\mathrm{normal}} \to V`,
+$`(z, w) \mapsto \operatorname{Re} z e_0 + \operatorname{Im} z e_1 + \operatorname{Re} w e_2 + \operatorname{Im} w e_3`.
+-/
 private def frameMap : ℂ × ℂ →L[ℝ] V :=
   (reCLM.smulRight (e 0) + imCLM.smulRight (e 1)).comp (.fst ℝ ℂ ℂ) +
     (reCLM.smulRight (e 2) + imCLM.smulRight (e 3)).comp (.snd ℝ ℂ ℂ)
@@ -139,11 +147,12 @@ private theorem frameMap_apply (p : ℂ × ℂ) :
   simp [frameMap]
 
 variable (e) in
-/-- The inverse coordinates `y ↦ (⟪e₀, y⟫ + i ⟪e₁, y⟫, z(y))` of `frameMap`. -/
+/-- The inverse coordinates $`y \mapsto (\langle e_0, y\rangle + i \langle e_1, y\rangle, z(y))` of
+{name}`frameMap`. -/
 private def frameCoord : V →L[ℝ] ℂ × ℂ :=
   ((innerSL ℝ (e 0)).smulRight (1 : ℂ) + (innerSL ℝ (e 1)).smulRight I).prod (normalCoord e)
 
-/-- The second coordinate of `frameCoord e` is the normal coordinate. -/
+/-- The second coordinate of {lean}`frameCoord e` is the normal coordinate. -/
 private theorem frameCoord_apply_snd (y : V) : (frameCoord e y).2 = normalCoord e y := by
   simp [frameCoord]
 
@@ -151,11 +160,12 @@ private theorem frameMap_frameCoord (y : V) : frameMap e (frameCoord e y) = y :=
   conv_rhs => rw [← e.sum_repr' y]
   simp [frameMap_apply, frameCoord, Fin.sum_univ_four, add_assoc]
 
-/-- The normal coordinate of `frameMap e (z, w)` is `w`. -/
+/-- The normal coordinate of {lean}`fun (z w : ℂ) => frameMap e (z, w)` applied to $`(z, w)` is
+$`w`. -/
 private theorem normalCoord_frameMap (p : ℂ × ℂ) : normalCoord e (frameMap e p) = p.2 := by
   apply Complex.ext <;> simp [frameMap_apply]
 
-/-- In a unitary frame, `frameMap e` intertwines multiplication by `i` with `J`. -/
+/-- In a unitary frame, {lean}`frameMap e` intertwines multiplication by $`i` with {lean}`J`. -/
 private theorem frameMap_I_smul (h₀ : J (e 0) = e 1) (h₂₃ : J (e 2) = e 3) (p : ℂ × ℂ) :
     frameMap e (I • p) = J (frameMap e p) := by
   have h₁ : J (e 1) = -e 0 := by rw [← h₀, J.apply_apply]
@@ -170,10 +180,10 @@ section HolomorphicGauge
 
 variable [FiniteDimensional ℝ V] {b : V → V [⋀^Fin 1]→L[ℝ] ℝ} {α : V → ℂ}
 
-/-- A flat pair read in the complex coordinates `(z_base, z_normal)` of a unitary frame: the
-pullbacks of `b` and `α` along `frameMap e` are a smooth connection form of `J`-invariant
-curvature and a real-differentiable section with `∂bar_a α = 0`, for the complex structure of
-`ℂ × ℂ`. -/
+/-- A flat pair read in the complex coordinates $`(z_{\mathrm{base}}, z_{\mathrm{normal}})` of a
+unitary frame: the pullbacks of {lean}`b` and {lean}`α` along {lean}`frameMap e` are a smooth
+connection form of {lean}`J`-invariant curvature and a real-differentiable section with
+$`\bar\partial_a \alpha = 0`, for the complex structure of $`\mathbb{C} \times \mathbb{C}`. -/
 private theorem frameMap_pullback (h₀ : J (e 0) = e 1) (h₂₃ : J (e 2) = e 3)
     (hb : ContDiff ℝ ∞ b) (hJF : ∀ y u w, extDeriv b y ![J u, J w] = extDeriv b y ![u, w])
     (hα : Differentiable ℝ α) (hD : ∀ y, covariantDBar J b α y = 0) :
@@ -201,13 +211,15 @@ private theorem frameMap_pullback (h₀ : J (e 0) = e 1) (h₂₃ : J (e 2) = e 
   · rw [← hpull, covariantDBar_comp J _ (hα _) Φ.differentiableAt
       (fun v ↦ by rw [Φ.fderiv]; exact hΦJ v), hD, ContinuousLinearMap.zero_comp]
 
-/-- **A flat pair with confined zeros is a multiple of a pulled-back plane vortex.** Let `J` have
-a unitary frame `e`, `J e₀ = e₁` and `J e₂ = e₃`, let `b` be a smooth connection form whose
-curvature is `J`-invariant, `db(J u, J w) = db(u, w)`, and let `α` be a real-differentiable section
-with `∂bar_a α = 0`. If `α y ≠ 0` whenever the normal coordinate satisfies `K ≤ |z(y)|`, then there
-are a multiset `s` of points of norm less than `K`, a smooth plane vortex `x` with the
-degree-`card s` end framing whose section `α'` vanishes exactly at the points of `s`, with their
-multiplicities, and a smooth nowhere vanishing `h` with `α = h · (α' ∘ z)`. -/
+/-- *A flat pair with confined zeros is a multiple of a pulled-back plane vortex.* Let {lean}`J`
+have a unitary frame {lean}`e`, $`J e_0 = e_1` and $`J e_2 = e_3`, let {lean}`b` be a smooth
+connection form whose curvature is {lean}`J`-invariant,
+$`\operatorname{db}(J(u), J(w)) = \operatorname{db}(u, w)`, and let {lean}`α` be a
+real-differentiable section with $`\bar\partial_a \alpha = 0`. If $`\alpha y \ne 0` whenever the
+normal coordinate satisfies $`K \le |z(y)|`, then there are a multiset $`s` of points of norm less
+than {lean}`K`, a smooth plane vortex $`x` with the degree-$`\operatorname{card} s` end framing
+whose section $`\alpha'` vanishes exactly at the points of $`s`, with their multiplicities, and a
+smooth nowhere vanishing $`h` with $`\alpha = h \cdot (\alpha' \circ z)`. -/
 theorem exists_vortex_eq_mul_sectionValue_normalCoord (h₀ : J (e 0) = e 1)
     (h₂₃ : J (e 2) = e 3) (hb : ContDiff ℝ ∞ b)
     (hJF : ∀ y u w, extDeriv b y ![J u, J w] = extDeriv b y ![u, w])
@@ -232,9 +244,9 @@ theorem exists_vortex_eq_mul_sectionValue_normalCoord (h₀ : J (e 0) = e 1)
   rw [hy, Pi.mul_apply, Function.comp_apply]
 
 /-- Hurwitz's global alternative for flat pairs
-(`TauCeti.SeibergWitten.eq_zero_or_forall_ne_zero_of_tendstoLocallyUniformlyOn`), read in a
-unitary frame `e`, `J e₀ = e₁` and `J e₂ = e₃`: pulling `U` and the approximants back along
-`frameMap e` transports it from `ℂ × ℂ` to `V`. -/
+({name}`TauCeti.SeibergWitten.eq_zero_or_forall_ne_zero_of_tendstoLocallyUniformlyOn`), read in a
+unitary frame {lean}`e`, $`J e_0 = e_1` and $`J e_2 = e_3`: pulling {lean}`U` and the approximants
+back along {lean}`frameMap e` transports it from $`\mathbb{C} \times \mathbb{C}` to {lean}`V`. -/
 private theorem eq_zero_or_forall_ne_zero_of_tendstoLocallyUniformlyOn_frameMap
     (h₀ : J (e 0) = e 1) (h₂₃ : J (e 2) = e 3) (hb : ContDiff ℝ ∞ b)
     (hJF : ∀ y u w, extDeriv b y ![J u, J w] = extDeriv b y ![u, w])
@@ -263,13 +275,14 @@ section LogModulusRatio
 variable [FiniteDimensional ℝ V] {b : V → V [⋀^Fin 1]→L[ℝ] ℝ} {α : V → ℂ}
   {x : ℂ → EuclideanSpace ℝ (Fin 4)}
 
-/-- **The log-modulus ratio to a pulled-back vortex is bounded.** Let `J` have a unitary frame
-`e`, `J e₀ = e₁` and `J e₂ = e₃`, and let `(b, α)` satisfy `∂bar_a α = 0` with a differentiable
-connection form whose normal curvature component is bounded, `|db(e₂, e₃)| ≤ C`, and with the
-transverse vacuum condition `|α| → 1` as `|z| → ∞`, uniformly along the base. Let `x` be a `C²`
-plane vortex whose section `α'` satisfies `|α'| → 1` at infinity and is nonzero on a dense set. If
-`α = h · (α' ∘ z)` for a nowhere vanishing `C²` function `h`, then the log-modulus ratio `log |h|²`
-is bounded. -/
+/-- *The log-modulus ratio to a pulled-back vortex is bounded.* Let {lean}`J` have a unitary frame
+{lean}`e`, $`J e_0 = e_1` and $`J e_2 = e_3`, and let $`(b, \alpha)` satisfy
+$`\bar\partial_a \alpha = 0` with a differentiable connection form whose normal curvature component
+is bounded, $`|db(e_2, e_3)| \le C`, and with the transverse vacuum condition $`|\alpha| \to 1` as
+$`|z| \to \infty`, uniformly along the base. Let {lean}`x` be a $`C^2` plane vortex whose section
+$`\alpha'` satisfies $`|\alpha'| \to 1` at infinity and is nonzero on a dense set. If
+$`\alpha = h \cdot (\alpha' \circ z)` for a nowhere vanishing $`C^2` function {lean}`h`, then the
+log-modulus ratio $`\log |h|^2` is bounded. -/
 theorem isBounded_range_log_norm_sq_of_eq_mul_sectionValue_normalCoord (h₀ : J (e 0) = e 1)
     (h₂₃ : J (e 2) = e 3) (hb : Differentiable ℝ b) (hD : ∀ y, covariantDBar J b α y = 0)
     {C : ℝ} (hC : ∀ y, |extDeriv b y ![e 2, e 3]| ≤ C)
@@ -311,7 +324,7 @@ theorem isBounded_range_log_norm_sq_of_eq_mul_sectionValue_normalCoord (h₀ : J
 
 end LogModulusRatio
 
-/-- For `0 < m`, the bound `R⁴ m ≤ C R²` fails for some `R ≥ 1`. -/
+/-- For $`0 < m`, the bound $`R^4 m \le C R^2` fails for some $`R \ge 1`. -/
 private theorem not_forall_pow_four_mul_le {m C : ℝ} (hm : 0 < m) :
     ¬ ∀ R : ℝ, 1 ≤ R → R ^ 4 * m ≤ C * R ^ 2 := by
   intro h
@@ -343,7 +356,8 @@ variable {Q : QuadraticForm ℝ V} {o : Orientation ℝ V (Fin 4)}
   (hu₀ : cliffordProjection o ρ J.kahlerForm u₀ = u₀) (hu₀₁ : ‖u₀‖ = 1)
   {b : V → V [⋀^Fin 1]→L[ℝ] ℝ} {α : V → ℂ}
 
-/-- The curvature equation of the flat limit, in the form of `FlatLimit` at `r = 1 / 2`. -/
+/-- The curvature equation of the flat limit, in the form of the flat limit equations at
+$`r = 1 / 2`. -/
 private theorem add_hodgeStar_eq_sub_quadraticTwoForm_sqrt_half
     (hF : ∀ y, (alternatingFormEquiv V 2).symm (-extDeriv b y) +
         o.hodgeStar hkl ((alternatingFormEquiv V 2).symm (-extDeriv b y)) =
@@ -357,8 +371,8 @@ private theorem add_hodgeStar_eq_sub_quadraticTwoForm_sqrt_half
   norm_num
 
 include hkl he h₀ h₂₃ hQ h₂ hρ hu₀ hu₀₁ in
-/-- A solution `(b, α u₀)` of the flat limiting equations has `∂bar_a α = 0`, and its curvature is
-`J`-invariant, since its self-dual part is a multiple of `ω`. -/
+/-- A solution $`(b, \alpha u_0)` of the flat limiting equations has $`\bar\partial_a \alpha = 0`,
+and its curvature is {lean}`J`-invariant, since its self-dual part is a multiple of $`\omega`. -/
 private theorem covariantDBar_eq_zero_and_extDeriv_eq_of_flat
     (hD : ∀ y, ∑ k, covariantDeriv b α y (e k) • ρ (ι Q (e k)) u₀ = 0)
     (hF : ∀ y, (alternatingFormEquiv V 2).symm (-extDeriv b y) +
@@ -383,19 +397,22 @@ private theorem covariantDBar_eq_zero_and_extDeriv_eq_of_flat
       (add_hodgeStar_eq_sub_quadraticTwoForm_sqrt_half hkl hF y)) u w
 
 include hkl he h₀ h₂₃ hQ h₂ hρ hu₀ hu₀₁ in
-/-- **Confined flat limits are plane vortices up to gauge.** Let `e` be a positively oriented
-unitary frame of `V = ℂ_base × ℂ_normal`, `J e₀ = e₁` and `J e₂ = e₃`, and `u₀` a unit spinor of
-the canonical line. Let `(b, α u₀)` be a smooth solution of the flat limiting equations
+/-- *Confined flat limits are plane vortices up to gauge.* Let {lean}`e` be a positively oriented
+unitary frame of $`V = \mathbb{C}_{\mathrm{base}} \times \mathbb{C}_{\mathrm{normal}}`,
+$`J e_0 = e_1` and $`J e_2 = e_3`, and {lean}`u₀` a unit spinor of the canonical line. Let
+$`(b, \alpha u_0)` be a smooth solution of the flat limiting equations
 
-`∑ₖ c(eₖ) ∇_{eₖ} (α u₀) = 0`,  `F + ⋆F = ω / 8 - q(α u₀) / 2`,  `F = -db`,
+$`\sum_k c(e_k) \nabla_{e_k} (\alpha u_0) = 0`, $`F + \star F = \omega / 8 - q(\alpha u_0) / 2`,
+$`F = -db`,
 
-whose normal curvature component is bounded, `|db(e₂, e₃)| ≤ C`, and whose section satisfies the
-transverse vacuum condition `|α| → 1` as `|z| → ∞`, uniformly along the base. Then there are a
-multiset `s` and a smooth plane vortex `x` with the degree-`card s` end framing, whose section `α'`
-vanishes exactly at the points of `s`, with their multiplicities, and a smooth function `h` with
-`|h| = 1` such that `α = h · (α' ∘ z)` and `b = b' - Im (h⁻¹ dh)`, where `b'` is the connection of
-`x` pulled back along the normal coordinate `z`: the solution is the gauge transform by `h` of the
-base-independent pullback of a plane vortex. -/
+whose normal curvature component is bounded, $`|db(e_2, e_3)| \le C`, and whose section satisfies
+the transverse vacuum condition $`|\alpha| \to 1` as $`|z| \to \infty`, uniformly along the base.
+Then there are a multiset $`s` and a smooth plane vortex $`x` with the
+degree-$`\operatorname{card} s` end framing, whose section $`\alpha'` vanishes exactly at the points
+of $`s`, with their multiplicities, and a smooth function $`h` with $`|h| = 1` such that
+$`\alpha = h \cdot (\alpha' \circ z)` and $`b = b' - \operatorname{Im}(h^{-1}(dh))`, where $`b'` is
+the connection of $`x` pulled back along the normal coordinate $`z`: the solution is the gauge
+transform by $`h` of the base-independent pullback of a plane vortex. -/
 theorem exists_vortex_norm_eq_one_and_eq_normalConnection_sub_phaseForm (hb : ContDiff ℝ ∞ b)
     (hα : Differentiable ℝ α)
     (hD : ∀ y, ∑ k, covariantDeriv b α y (e k) • ρ (ι Q (e k)) u₀ = 0)
@@ -438,16 +455,18 @@ theorem exists_vortex_norm_eq_one_and_eq_normalConnection_sub_phaseForm (hb : Co
   exact ⟨s, x, hx, hsol, hframe, hzero, h, hh, h1, hαh, hbh⟩
 
 include hkl he h₀ h₂₃ hQ h₂ hρ hu₀ hu₀₁ in
-/-- **Zero-free flat limits are the vacuum up to gauge.** Let `e` be a positively oriented unitary
-frame of `V = ℂ_base × ℂ_normal`, `J e₀ = e₁` and `J e₂ = e₃`, and `u₀` a unit spinor of the
-canonical line. Let `(b, α u₀)` be a solution of the flat limiting equations
+/-- *Zero-free flat limits are the vacuum up to gauge.* Let {lean}`e` be a positively oriented
+unitary frame of $`V = \mathbb{C}_{\mathrm{base}} \times \mathbb{C}_{\mathrm{normal}}`,
+$`J e_0 = e_1` and $`J e_2 = e_3`, and {lean}`u₀` a unit spinor of the canonical line. Let
+$`(b, \alpha u_0)` be a solution of the flat limiting equations
 
-`∑ₖ c(eₖ) ∇_{eₖ} (α u₀) = 0`,  `F + ⋆F = ω / 8 - q(α u₀) / 2`,  `F = -db`,
+$`\sum_k c(e_k) \nabla_{e_k} (\alpha u_0) = 0`, $`F + \star F = \omega / 8 - q(\alpha u_0) / 2`,
+$`F = -db`,
 
-with a differentiable connection form and a `C²` section `α` that vanishes nowhere and has
-`|α| ≤ 1`. If the defect `1 - |α|²` has integral at most `C R²` over every ball of radius `R ≥ 1`,
-then `|α| = 1` and `b = -Im (α⁻¹ dα)`: the solution is the gauge transform of the vacuum
-`(0, u₀)` by the unimodular function `α`. -/
+with a differentiable connection form and a $`C^2` section {lean}`α` that vanishes nowhere and has
+$`|\alpha| \le 1`. If the defect $`1 - |\alpha|^2` has integral at most $`C R^2` over every ball of
+radius $`R \ge 1`, then $`|\alpha| = 1` and $`b = -\operatorname{Im}(\alpha^{-1} d\alpha)`: the
+solution is the gauge transform of the vacuum $`(0, u_0)` by the unimodular function {lean}`α`. -/
 theorem norm_eq_one_and_eq_neg_phaseForm_of_sum_covariantDeriv_smul_eq_zero
     [MeasurableSpace V] [BorelSpace V] {μ : MeasureTheory.Measure V} [μ.IsAddHaarMeasure]
     (hb : Differentiable ℝ b) (hα : ContDiff ℝ 2 α) (hα₀ : ∀ y, α y ≠ 0) (hα₁ : ∀ y, ‖α y‖ ≤ 1)
@@ -484,16 +503,20 @@ theorem norm_eq_one_and_eq_neg_phaseForm_of_sum_covariantDeriv_smul_eq_zero
       exact hC y R hR
 
 include hkl he h₀ h₂₃ hQ h₂ hρ hu₀ hu₀₁ in
-/-- **Flat limits have no zeros where the approximating sections have none.** Let `e` be a
-positively oriented unitary frame of `V = ℂ_base × ℂ_normal`, `J e₀ = e₁` and `J e₂ = e₃`, and `u₀`
-a unit spinor of the canonical line. Let `(b, α u₀)` be a solution of the flat limiting equations
+/-- *Flat limits have no zeros where the approximating sections have none.* Let {lean}`e` be a
+positively oriented unitary frame of
+$`V = \mathbb{C}_{\mathrm{base}} \times \mathbb{C}_{\mathrm{normal}}`, $`J e_0 = e_1` and
+$`J e_2 = e_3`, and {lean}`u₀` a unit spinor of the canonical line. Let $`(b, \alpha u_0)` be a
+solution of the flat limiting equations
 
-`∑ₖ c(eₖ) ∇_{eₖ} (α u₀) = 0`,  `F + ⋆F = ω / 8 - q(α u₀) / 2`,  `F = -db`,
+$`\sum_k c(e_k) \nabla_{e_k} (\alpha u_0) = 0`, $`F + \star F = \omega / 8 - q(\alpha u_0) / 2`,
+$`F = -db`,
 
-with a smooth connection form and a real-differentiable section, whose defect `1 - |α|²` has
-integral at most `C R²` over the balls of radius `R ≥ 1` about some point. If `α` is the locally
-uniform limit, on an open set `U`, of functions `F i` that, for infinitely many `i` (frequently
-along `l`), are continuous and without zeros on `U`, then `α` has no zeros on `U`. -/
+with a smooth connection form and a real-differentiable section, whose defect $`1 - |\alpha|^2` has
+integral at most $`C R^2` over the balls of radius $`R \ge 1` about some point. If {lean}`α` is the
+locally uniform limit, on an open set {lean}`U`, of functions $`F(i)` that, for infinitely many $`i`
+(frequently along {lean}`l`), are continuous and without zeros on {lean}`U`, then {lean}`α` has no
+zeros on {lean}`U`. -/
 theorem forall_ne_zero_of_tendstoLocallyUniformlyOn_of_setIntegral_ball_le
     [MeasurableSpace V] [BorelSpace V] {μ : MeasureTheory.Measure V} [μ.IsAddHaarMeasure]
     (hb : ContDiff ℝ ∞ b) (hα : Differentiable ℝ α)
@@ -525,17 +548,19 @@ theorem forall_ne_zero_of_tendstoLocallyUniformlyOn_of_setIntegral_ball_le
     ENNReal.toReal_mul, ENNReal.toReal_ofReal (by positivity), ← hkl] at h
 
 include hkl he h₀ h₂₃ hQ h₂ hρ hu₀ hu₀₁ in
-/-- **Limits of zero-free sections are the vacuum.** Let `e` be a positively oriented unitary
-frame of `V = ℂ_base × ℂ_normal`, `J e₀ = e₁` and `J e₂ = e₃`, and `u₀` a unit spinor of the
-canonical line. Let `(b, α u₀)` be a solution of the flat limiting equations
+/-- *Limits of zero-free sections are the vacuum.* Let {lean}`e` be a positively oriented unitary
+frame of $`V = \mathbb{C}_{\mathrm{base}} \times \mathbb{C}_{\mathrm{normal}}`, $`J e_0 = e_1` and
+$`J e_2 = e_3`, and {lean}`u₀` a unit spinor of the canonical line. Let $`(b, \alpha u_0)` be a
+solution of the flat limiting equations
 
-`∑ₖ c(eₖ) ∇_{eₖ} (α u₀) = 0`,  `F + ⋆F = ω / 8 - q(α u₀) / 2`,  `F = -db`,
+$`\sum_k c(e_k) \nabla_{e_k} (\alpha u_0) = 0`, $`F + \star F = \omega / 8 - q(\alpha u_0) / 2`,
+$`F = -db`,
 
-with a smooth connection form and a `C²` section with `|α| ≤ 1`, whose defect `1 - |α|²` has
-integral at most `C R²` over every ball of radius `R ≥ 1`. If `α` is the locally uniform limit of
-functions `F i` such that, for every radius `R`, infinitely many of them (frequently along `l`) are
-continuous and without zeros on the ball of radius `R` about `y₀`, then `|α| = 1` and
-`b = -Im (α⁻¹ dα)`. -/
+with a smooth connection form and a $`C^2` section with $`|\alpha| \le 1`, whose defect
+$`1 - |\alpha|^2` has integral at most $`C R^2` over every ball of radius $`R \ge 1`. If {lean}`α`
+is the locally uniform limit of functions $`F(i)` such that, for every radius $`R`, infinitely many
+of them (frequently along {lean}`l`) are continuous and without zeros on the ball of radius $`R`
+about {lean}`y₀`, then $`|\alpha| = 1` and $`b = -\operatorname{Im}(\alpha^{-1} d\alpha)`. -/
 theorem norm_eq_one_and_eq_neg_phaseForm_of_tendstoLocallyUniformly
     [MeasurableSpace V] [BorelSpace V] {μ : MeasureTheory.Measure V} [μ.IsAddHaarMeasure]
     (hb : ContDiff ℝ ∞ b) (hα : ContDiff ℝ 2 α) (hα₁ : ∀ y, ‖α y‖ ≤ 1)

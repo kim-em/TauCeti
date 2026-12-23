@@ -6,56 +6,68 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PDE.SeibergWitten.Bundle.Spinor.Dirac.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The chiral `Spinᶜ` Dirac operators are formal adjoints of each other
+# The chiral $`\operatorname{Spin}^c` Dirac operators are formal adjoints of each other
 
-Let `B` be a Riemannian four-manifold without boundary, with its Levi-Civita connection and
-Riemannian volume, `s` a smooth `Spinᶜ` structure on its tangent bundle with half-spinor bundles
-`W⁺ = W^1` and `W⁻ = W^{-1}`, and `A'` a connection form on the determinant circle bundle of `s`.
-They give the chiral `Spinᶜ` Dirac operators `D_A^ε : Γ(W^ε) → Γ(W^{-ε})`
-(`TauCeti.SpinCStructure.halfSpinorDiracOperator`). This file proves that `D_A⁻` is the formal
-`L²` adjoint of `D_A⁺`, and conversely: for smooth sections `ψ` of `W^ε` and `φ` of `W^{-ε}`, one of
-which has compact support,
+Let $`B` be a Riemannian four-manifold without boundary, with its Levi-Civita connection and
+Riemannian volume, $`s` a smooth $`\operatorname{Spin}^c` structure on its tangent bundle with
+half-spinor bundles $`W^+ = W^1` and $`W^- = W^{-1}`, and $`A'` a connection form on the determinant
+circle bundle of $`s`. They give the chiral $`\operatorname{Spin}^c` Dirac operators
+$`D_A^{\varepsilon} : \Gamma(W^{\varepsilon}) \to \Gamma(W^{-\varepsilon})`
+({name}`TauCeti.SpinCStructure.halfSpinorDiracOperator`). This file proves that $`D_A^-` is the
+formal $`L^2` adjoint of $`D_A^+`, and conversely: for smooth sections $`\psi` of $`W^{\varepsilon}`
+and $`\varphi` of $`W^{-\varepsilon}`, one of which has compact support,
 
-`∫ Re⟪D_A^ε ψ, φ⟫ dV = ∫ Re⟪ψ, D_A^{-ε} φ⟫ dV`
+$`\int \operatorname{Re}\langle D_A^{\varepsilon} \psi, \varphi \rangle \, dV = \int \operatorname{Re}\langle \psi, D_A^{-\varepsilon} \varphi \rangle \, dV`
 
-(`TauCeti.SpinCStructure.integral_re_inner_halfSpinorDiracOperator_left_eq_right_of_isCompact_left`
-and its variant `integral_re_inner_halfSpinorDiracOperator_left_eq_right` for compactly supported
-`φ`). The real part of the Hermitian metric of the half-spinor bundles is the real inner product of
-their underlying real bundles, so this is the integration by parts
-`CovariantDerivative.IsMetricCompatible.integral_inner_diracOperator_left_eq_right_of_isCompact_left`
-of the Dirac operators of two Clifford multiplications `c(v) : W^ε → W^{-ε}` and
-`c'(v) : W^{-ε} → W^ε` with `c'(v)` minus the adjoint of `c(v)`. Its hypotheses are:
+({forward}`TauCeti.SpinCStructure.integral_re_inner_halfSpinorDiracOperator_left_eq_right_of_isCompact_left`
+and its variant
+{forward (full := TauCeti.SpinCStructure.integral_re_inner_halfSpinorDiracOperator_left_eq_right)}`integral_re_inner_halfSpinorDiracOperator_left_eq_right`
+for compactly supported $`\varphi`). The real part of the Hermitian metric of the half-spinor
+bundles is the real inner product of their underlying real bundles, so this is the integration by
+parts
+{name}`CovariantDerivative.IsMetricCompatible.integral_inner_diracOperator_left_eq_right_of_isCompact_left`
+of the Dirac operators of two Clifford multiplications
+$`c(v) : W^{\varepsilon} \to W^{-\varepsilon}` and $`c'(v) : W^{-\varepsilon} \to W^{\varepsilon}`
+with $`c'(v)` minus the adjoint of $`c(v)`. Its hypotheses are:
 
-* the `Spinᶜ` connection on each half-spinor bundle is compatible with the Hermitian metric
-  (`TauCeti.AssociatedBundle.isMetricCompatible_covariantDerivative`);
-* Clifford multiplication is skew-adjoint (`TauCeti.SpinCStructure.inner_cliffordMul_left`) and a
-  smooth section of `Hom(TB, Hom(W^ε, W^{-ε}))` (`TauCeti.SpinCStructure.contMDiff_cliffordMulL`);
-* the `Spinᶜ` connection is compatible with Clifford multiplication and the Levi-Civita connection
-  (`TauCeti.SpinCStructure.covariantDerivative_cliffordMul_connectionForm`).
+* the $`\operatorname{Spin}^c` connection on each half-spinor bundle is compatible with the
+  Hermitian metric ({name}`TauCeti.AssociatedBundle.isMetricCompatible_covariantDerivative`);
+* Clifford multiplication is skew-adjoint ({name}`TauCeti.SpinCStructure.inner_cliffordMul_left`)
+  and a smooth section of
+  $`\operatorname{Hom}(TB, \operatorname{Hom}(W^{\varepsilon}, W^{-\varepsilon}))`
+  ({name}`TauCeti.SpinCStructure.contMDiff_cliffordMulL`);
+* the $`\operatorname{Spin}^c` connection is compatible with Clifford multiplication and the
+  Levi-Civita connection
+  ({name}`TauCeti.SpinCStructure.covariantDerivative_cliffordMul_connectionForm`).
 
-For a compactly supported smooth `ψ`, taking `φ = D_A^ε ψ` gives the **energy identity**
+For a compactly supported smooth $`\psi`, taking $`\varphi = D_A^{\varepsilon} \psi` gives the
+*energy identity*
 
-`∫ Re⟪D_A^{-ε} D_A^ε ψ, ψ⟫ dV = ∫ ‖D_A^ε ψ‖² dV`
+$`\int \operatorname{Re}\langle D_A^{-\varepsilon} D_A^{\varepsilon} \psi, \psi \rangle \, dV = \int \| D_A^{\varepsilon} \psi \|^2 \, dV`
 
-(`TauCeti.SpinCStructure.integral_re_inner_halfSpinorDiracOperator_halfSpinorDiracOperator_self`),
-through which a Weitzenböck formula for `D_A⁻ D_A⁺` becomes an integral identity for a solution of
-the Dirac equation `D_A⁺ ψ = 0`.
+({forward}`TauCeti.SpinCStructure.integral_re_inner_halfSpinorDiracOperator_halfSpinorDiracOperator_self`),
+through which a Weitzenböck formula for $`D_A^- D_A^+` becomes an integral identity for a solution
+of the Dirac equation $`D_A^+ \psi = 0`.
 
 ## Main results
 
-* `TauCeti.SpinCStructure.integral_re_inner_halfSpinorDiracOperator_left_eq_right_of_isCompact_left`,
-  `TauCeti.SpinCStructure.integral_re_inner_halfSpinorDiracOperator_left_eq_right`: the chiral
-  Dirac operators `D_A^ε` and `D_A^{-ε}` are formal adjoints of each other.
-* `TauCeti.SpinCStructure.integral_re_inner_halfSpinorDiracOperator_halfSpinorDiracOperator_self`:
-  `∫ Re⟪D_A^{-ε} D_A^ε ψ, ψ⟫ dV = ∫ ‖D_A^ε ψ‖² dV`.
+* {forward}`TauCeti.SpinCStructure.integral_re_inner_halfSpinorDiracOperator_left_eq_right_of_isCompact_left`,
+  {forward}`TauCeti.SpinCStructure.integral_re_inner_halfSpinorDiracOperator_left_eq_right`: the
+  chiral Dirac operators $`D_A^{\varepsilon}` and $`D_A^{-\varepsilon}` are formal adjoints of each
+  other.
+* {forward}`TauCeti.SpinCStructure.integral_re_inner_halfSpinorDiracOperator_halfSpinorDiracOperator_self`:
+  $`\int \operatorname{Re}\langle D_A^{-\varepsilon} D_A^{\varepsilon} \psi, \psi \rangle \, dV = \int \| D_A^{\varepsilon} \psi \|^2 \, dV`.
 
 ## References
 
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.1 and §5.1.
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989,
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989,
   Chapter II, §5 (Proposition 5.3: Dirac operators of Dirac bundles are formally self-adjoint).
 -/
 
@@ -109,16 +121,17 @@ local instance : IsContinuousRiemannianBundle EB (fun x : B ↦ TangentSpace IB 
   IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle
     (IB := IB) (n := ∞) (F := EB) (V := fun x : B ↦ TangentSpace IB x)
 
-/-- **The chiral `Spinᶜ` Dirac operators are formal adjoints of each other**, when the first
-section has compact support. Let `B` be a Riemannian four-manifold without boundary with its
-Levi-Civita connection and Riemannian volume, `s` a smooth `Spinᶜ` structure on `TB` and `A'` a
-connection form on its determinant circle bundle. For smooth sections `ψ` of `W^ε` and `φ` of
-`W^{ε'}`, `ε' = -ε`, with `ψ` compactly supported,
+/-- *The chiral $`\operatorname{Spin}^c` Dirac operators are formal adjoints of each other*, when
+the first section has compact support. Let {lean}`B` be a Riemannian four-manifold without boundary
+with its Levi-Civita connection and Riemannian volume, {lean}`s` a smooth $`\operatorname{Spin}^c`
+structure on $`TB` and {lean}`A'` a connection form on its determinant circle bundle. For smooth
+sections {lean}`ψ` of $`W^{\varepsilon}` and {lean}`φ` of $`W^{\varepsilon'}`,
+$`\varepsilon' = -\varepsilon`, with {lean}`ψ` compactly supported,
 
-`∫ Re⟪D_A^ε ψ, φ⟫ dV = ∫ Re⟪ψ, D_A^{ε'} φ⟫ dV`.
+$`\int \operatorname{Re}\langle D_A^{\varepsilon} \psi, \varphi \rangle \, dV = \int \operatorname{Re}\langle \psi, D_A^{\varepsilon'} \varphi \rangle \, dV`.
 
-For `ε = 1` this says that `D_A⁻ : Γ(W⁻) → Γ(W⁺)` is the formal adjoint of
-`D_A⁺ : Γ(W⁺) → Γ(W⁻)`. -/
+For $`\varepsilon = 1` this says that $`D_A^- : \Gamma(W^-) \to \Gamma(W^+)` is the formal adjoint
+of $`D_A^+ : \Gamma(W^+) \to \Gamma(W^-)`. -/
 theorem integral_re_inner_halfSpinorDiracOperator_left_eq_right_of_isCompact_left
     (hε : ε' = -ε) (hA' : IsConnectionForm A')
     {ψ : ∀ y, s.halfSpinorBundle o hQ b ρ hρ ε y} {φ : ∀ y, s.halfSpinorBundle o hQ b ρ hρ ε' y}
@@ -167,12 +180,14 @@ theorem integral_re_inner_halfSpinorDiracOperator_left_eq_right_of_isCompact_lef
     exact covariantDerivative_cliffordMul_connectionForm s hs A' LC hLC hA' hε'
       (hY.mdifferentiableAt (by simp)) (hτ.mdifferentiableAt (by simp)) X
 
-/-- **The chiral `Spinᶜ` Dirac operators are formal adjoints of each other**, when the second
-section has compact support. With `B`, `s` and `A'` as in
-`TauCeti.SpinCStructure.integral_re_inner_halfSpinorDiracOperator_left_eq_right_of_isCompact_left`,
-for smooth sections `ψ` of `W^ε` and `φ` of `W^{ε'}`, `ε' = -ε`, with `φ` compactly supported,
+/-- *The chiral $`\operatorname{Spin}^c` Dirac operators are formal adjoints of each other*, when
+the second section has compact support. With {lean}`B`, {lean}`s` and {lean}`A'` as in
+{name}`TauCeti.SpinCStructure.integral_re_inner_halfSpinorDiracOperator_left_eq_right_of_isCompact_left`,
+for smooth sections {lean}`ψ` of $`W^{\varepsilon}` and {lean}`φ` of $`W^{\varepsilon'}`,
+$`\varepsilon' = -\varepsilon`, with {lean}`φ` compactly supported,
 
-`∫ Re⟪D_A^ε ψ, φ⟫ dV = ∫ Re⟪ψ, D_A^{ε'} φ⟫ dV`. -/
+$`\int \operatorname{Re}\langle D_A^{\varepsilon} \psi, \varphi \rangle \, dV = \int \operatorname{Re}\langle \psi, D_A^{\varepsilon'} \varphi \rangle \, dV`.
+-/
 theorem integral_re_inner_halfSpinorDiracOperator_left_eq_right
     (hε : ε' = -ε) (hA' : IsConnectionForm A')
     {ψ : ∀ y, s.halfSpinorBundle o hQ b ρ hρ ε y} {φ : ∀ y, s.halfSpinorBundle o hQ b ρ hρ ε' y}
@@ -193,14 +208,17 @@ theorem integral_re_inner_halfSpinorDiracOperator_left_eq_right
       (integral_congr_ae (.of_forall fun x ↦ ?_))) <;>
   exact inner_re_symm (𝕜 := ℂ) _ _
 
-/-- **The energy identity of the chiral `Spinᶜ` Dirac operator.** With `B`, `s` and `A'` as in
-`TauCeti.SpinCStructure.integral_re_inner_halfSpinorDiracOperator_left_eq_right_of_isCompact_left`,
-for a compactly supported smooth section `ψ` of `W^ε` and `ε' = -ε`,
+/-- *The energy identity of the chiral $`\operatorname{Spin}^c` Dirac operator.* With {lean}`B`,
+{lean}`s` and {lean}`A'` as in
+{name}`TauCeti.SpinCStructure.integral_re_inner_halfSpinorDiracOperator_left_eq_right_of_isCompact_left`,
+for a compactly supported smooth section {lean}`ψ` of $`W^{\varepsilon}` and
+$`\varepsilon' = -\varepsilon`,
 
-`∫ Re⟪D_A^{ε'} D_A^ε ψ, ψ⟫ dV = ∫ ‖D_A^ε ψ‖² dV`.
+$`\int \operatorname{Re}\langle D_A^{\varepsilon'} D_A^{\varepsilon} \psi, \psi \rangle \, dV = \int \| D_A^{\varepsilon} \psi \|^2 \, dV`.
 
-For `ε = 1` this is the form `∫ Re⟪D_A⁻ D_A⁺ ψ, ψ⟫ dV = ∫ ‖D_A⁺ ψ‖² dV` in which a Weitzenböck
-formula for `D_A⁻ D_A⁺` is integrated. -/
+For $`\varepsilon = 1` this is the form
+$`\int \operatorname{Re}\langle D_A^- D_A^+ \psi, \psi \rangle \, dV = \int \| D_A^+ \psi \|^2 \, dV`
+in which a Weitzenböck formula for $`D_A^- D_A^+` is integrated. -/
 theorem integral_re_inner_halfSpinorDiracOperator_halfSpinorDiracOperator_self
     (hε : ε' = -ε) (hA' : IsConnectionForm A') {ψ : ∀ y, s.halfSpinorBundle o hQ b ρ hρ ε y}
     (hψ : ContMDiff IB (IB.prod 𝓘(ℝ, o.HalfSpinModel hQ b ρ hρ ε)) ∞

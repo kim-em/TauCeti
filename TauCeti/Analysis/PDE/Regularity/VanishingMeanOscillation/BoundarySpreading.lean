@@ -11,6 +11,8 @@ public import TauCeti.Analysis.PDE.Regularity.VanishingMeanOscillation.FlatSprea
 import TauCeti.MeasureTheory.Integral.MaximalFunction.Localization
 import TauCeti.Topology.Frontier
 
+set_option doc.verso true
+
 /-!
 # Spreading of the level sets of the gradient's maximal function at the boundary
 
@@ -50,7 +52,7 @@ that turns it into `Lᵖ` bounds for `∇u`, `p > 2`, in the method of Byun and 
 
 ## The argument
 
-* **Comparison with a flat problem.** The comparison at a flat boundary piece (in `TauCeti.PDE`,
+* *Comparison with a flat problem.* The comparison at a flat boundary piece (in `TauCeti.PDE`,
   `exists_ae_eq_zero_forall_energyFormH1_eq_zero_setAverage_norm_indicator_gradient_sub_sq_le`)
   at scale `R = 80 r` gives `v ∈ H¹(B(x₀, 20 r))`, zero below a hyperplane and solving
   `-div(A ∇v) = 0` above it, with
@@ -58,23 +60,23 @@ that turns it into `Lᵖ` bounds for `∇u`, `p > 2`, in the method of Byun and 
   Since `y ∈ B(x₀, 80 r)`, the bounds on `f(y)` and `g(y)` bound the averages over `B(x₀, 80 r)`
   by `2ᵈ t` and `2ᵈ δ λ² t` (`TauCeti.setAverage_norm_rpow_le_of_maximalFunction_le`), so the
   comparison error is at most `η t` with `η = 2 C⁺ 2ᵈ (δ^γ + δ)`.
-* **Spreading near the flat solution.** The matrix `A / λ` has ellipticity constants `1` and `K`,
+* *Spreading near the flat solution.* The matrix `A / λ` has ellipticity constants `1` and `K`,
   and `v` solves its equation too. The spreading near a flat-boundary solution
   (`TauCeti.PDE.exists_volume_lt_maximalFunction_inter_ball_le_of_forall_energyFormH1_inf_eq_zero`)
   applies with `F = 1_Ω ∇u` on `B(x₀, 20 r)`, since `dist x x₀ + r ≤ 5 r`, and bounds the measure
   of `{f > N t} ∩ B(x, r)` by `8ᵈ η |B(x₀, 10 r)| = 80ᵈ η |B(x, r)|`, which is below
   `ε |B(x, r)|` for small `δ`.
-* **Reifenberg-flat domains.** For `x ∈ Ω` with `B(x, 4 r) ⊄ Ω`, the preconnected ball `B(x, 4 r)`
+* *Reifenberg-flat domains.* For `x ∈ Ω` with `B(x, 4 r) ⊄ Ω`, the preconnected ball `B(x, 4 r)`
   meets the frontier of `Ω` at some `x₀`. Reifenberg flatness at `x₀` and scale `80 r` gives the
   two hyperplanes, and for `δ ≤ 1/2` the exterior density `κ = 8^{-d}` up to `2 R`
   (`Set.IsReifenbergFlat.mul_measureReal_ball_le_measureReal_ball_diff_of_notMem`).
 
 ## References
 
-* S.-S. Byun, L. Wang, *Elliptic equations with BMO coefficients in Reifenberg domains*, Comm. Pure
-  Appl. Math. **57** (2004), 1283–1310, the proof of Theorem 1.5.
-* L. A. Caffarelli, I. Peral, *On W^{1,p} estimates for elliptic equations in divergence form*,
-  Comm. Pure Appl. Math. **51** (1998), 1–21.
+* S.-S. Byun, L. Wang, _Elliptic equations with BMO coefficients in Reifenberg domains_, Comm. Pure
+  Appl. Math. *57* (2004), 1283–1310, the proof of Theorem 1.5.
+* L. A. Caffarelli, I. Peral, _On $`W^{1,p}` estimates for elliptic equations in divergence form_,
+  Comm. Pure Appl. Math. *51* (1998), 1–21.
 -/
 
 public section
@@ -88,9 +90,10 @@ namespace PDE
 
 variable {n : ℕ}
 
-/-- The arithmetic of the comparison step: with `T ≤ δ`, `U ≤ 2ᵈ τ` and `G ≤ 2ᵈ δ λ² τ`, the
-right side `C ((T^γ + δ^γ) U + G / λ²)` of the comparison at a flat boundary piece is at most
-`2 C⁺ 2ᵈ (δ^γ + δ) τ`. -/
+/-- The arithmetic of the comparison step: with $`T \le \delta`, $`U \le 2^d \tau` and
+$`G \le 2^d \delta \lambda^2 \tau`, the right side
+$`C ((T^{\gamma} + \delta^{\gamma}) U + G / \lambda^2)` of the comparison at a flat boundary piece
+is at most $`2 C^+ 2^d (\delta^{\gamma} + \delta) \tau`. -/
 private theorem mul_rpow_add_rpow_mul_add_div_sq_le {C T U Gv δ γ τ lam : ℝ} (hγ : 0 < γ)
     (hlam : 0 < lam) (hT0 : 0 ≤ T) (hT : T ≤ δ) (hU0 : 0 ≤ U) (hU : U ≤ 2 ^ (n + 1) * τ)
     (hGv0 : 0 ≤ Gv) (hGv : Gv ≤ 2 ^ (n + 1) * (δ * lam ^ 2 * τ)) :
@@ -112,10 +115,11 @@ private theorem mul_rpow_add_rpow_mul_add_div_sq_le {C T U Gv δ γ τ lam : ℝ
           (le_mul_of_one_le_left (by positivity) one_le_two) _) (le_max_right _ _)
     _ = max C 0 * 2 ^ (n + 1) * 2 * (δ ^ γ + δ) * τ := by ring
 
-/-- **The comparison step.** Let `y ∈ B(c, ρ)`, let `M(‖F‖²)(y) ≤ t` and `M(‖G‖²)(y) ≤ δ λ² t`
-with `t` finite, and let `0 ≤ T ≤ δ λ`. Then the right side
-`C (((T / λ)^γ + δ^γ) ⨍_{B(c, ρ)} ‖F‖² + λ⁻² ⨍_{B(c, ρ)} ‖G‖²)` of the comparison at a flat boundary
-piece is at most `2 C⁺ 2ᵈ (δ^γ + δ) t`. -/
+/-- *The comparison step.* Let $`y \in B(c, \rho)`, let $`M(\|F\|^2)(y) \le t` and
+$`M(\|G\|^2)(y) \le \delta \lambda^2 t` with {lean}`t` finite, and let
+$`0 \le T \le \delta \lambda`. Then the right side
+$`C (((T / \lambda)^{\gamma} + \delta^{\gamma}) -\!\!\!\!\!\!\int_{B(c, \rho)} \|F\|^2 + \lambda^{-2} -\!\!\!\!\!\!\int_{B(c, \rho)} \|G\|^2)`
+of the comparison at a flat boundary piece is at most $`2 C^+ 2^d (\delta^{\gamma} + \delta) t`. -/
 private theorem mul_rpow_add_rpow_mul_add_div_sq_le_of_maximalFunction_le {C γ δ lam T ρ : ℝ}
     {F G : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanSpace ℝ (Fin (n + 1))}
     {c y : EuclideanSpace ℝ (Fin (n + 1))} {t : ℝ≥0∞} (hγ : 0 < γ) (hlam : 0 < lam) (ht : t ≠ ∞)
@@ -138,8 +142,9 @@ private theorem mul_rpow_add_rpow_mul_add_div_sq_le_of_maximalFunction_le {C γ 
     ((div_le_iff₀ hlam).2 hT) (average_nonneg fun z => by positivity) hF
     (average_nonneg fun z => by positivity) hG
 
-/-- If `B(x₀, ρ) ∩ {z | δ ρ < ⟪z - x₀, ν⟫} ⊆ S` for a unit vector `ν` and `δ < 1/2`, then the point
-`x₀ + (ρ / 2) ν` lies in `S`. -/
+/-- If $`B(x_0, \rho) \cap \{z \mid \delta \rho < \langle z - x_0, \nu \rangle\} \subseteq S` for a
+unit vector {lean}`ν` and $`\delta < 1/2`, then the point $`x_0 + (\rho / 2) \nu` lies in {lean}`S`.
+-/
 private theorem add_smul_mem_of_ball_inter_subset {S : Set (EuclideanSpace ℝ (Fin (n + 1)))}
     {x₀ ν : EuclideanSpace ℝ (Fin (n + 1))} {δ ρ : ℝ} (hρ : 0 < ρ) (hδ : δ < 1 / 2) (hν : ‖ν‖ = 1)
     (hS : ball x₀ ρ ∩ {z | δ * ρ < ⟪z - x₀, ν⟫_ℝ} ⊆ S) : x₀ + (ρ / 2) • ν ∈ S := by
@@ -150,8 +155,8 @@ private theorem add_smul_mem_of_ball_inter_subset {S : Set (EuclideanSpace ℝ (
   · rw [add_sub_cancel_left, real_inner_smul_left, real_inner_self_eq_norm_sq, hν]
     nlinarith
 
-/-- A weak solution of `-div(A ∇v) = 0` with a constant matrix `A` also solves
-`-div((c A) ∇v) = 0`. -/
+/-- A weak solution of $`-\operatorname{div}(A \nabla v) = 0` with a constant matrix {lean}`A` also
+solves $`-\operatorname{div}((c(A)) \nabla v) = 0`. -/
 private theorem energyFormH1_const_smul_eq_zero {U : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} (c : ℝ) {v w : W1p volume U 2}
     (h : energyFormH1 (fun _ => A) 0 0 v w = 0) : energyFormH1 (fun _ => c • A) 0 0 v w = 0 := by
@@ -159,8 +164,8 @@ private theorem energyFormH1_const_smul_eq_zero {U : Opens (EuclideanSpace ℝ (
   simp only [Pi.smul_def, smul_zero] at hc
   rw [hc, h, mul_zero]
 
-/-- The measure bound of the spreading near a flat solution at scale `20 r`, in terms of
-`|B(x, r)|`: `8ᵈ η |B(x₀, 10 r)| = 80ᵈ η |B(x, r)|`. -/
+/-- The measure bound of the spreading near a flat solution at scale $`20 r`, in terms of
+$`|B(x, r)|`: $`8^d \eta |B(x_0, 10 r)| = 80^d \eta |B(x, r)|`. -/
 private theorem ofReal_mul_volume_ball_eq {η r : ℝ} (hη : 0 ≤ η)
     (x₀ x : EuclideanSpace ℝ (Fin (n + 1))) :
     ENNReal.ofReal (8 ^ Fintype.card (Fin (n + 1)) * η) * volume (ball x₀ (80 * r / 4 / 2)) =
@@ -172,20 +177,23 @@ private theorem ofReal_mul_volume_ball_eq {η r : ℝ} (hη : 0 ≤ η)
     finrank_euclideanSpace_fin, Fintype.card_fin, h80, mul_pow]
   ring_nf
 
-/-- **Spreading of the level sets of the gradient's maximal function, at the boundary.** For a
-bound `K` on the ellipticity ratio there is `N > 1`, depending only on `n` and `K`, such that for
-every exterior density `κ > 0` and every `ε > 0` some `δ > 0`, depending only on `n`, `K`, `κ` and
-`ε`, has the following property. Let `Ω ⊆ ℝ^{n+1}` be open, of finite measure, with exterior
-density at least `κ` up to the scale `r₀`, let `a` be measurable and uniformly elliptic on `Ω` with
-constants `0 < λ ≤ Λ ≤ K λ`, let `A` be a constant matrix, uniformly elliptic on `Ω` with the same
-constants, and let `u ∈ H¹₀(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly in `Ω`. Let `80 r ≤ r₀`, let
-`Ω` be trapped inside `B(x₀, 80 r)` between the hyperplanes at signed distance `± δ · 80 r` from
-`x₀` along a unit normal `ν`, and let the deviation `‖a - A‖`, extended by zero outside `Ω`, have
-mean at most `δ λ` over the whole ball `B(x₀, 40 r)`. Let `f = M(‖1_Ω ∇u‖²)` and
-`g = M(‖1_Ω G‖²)`. If `dist x x₀ < 4 r` and some `y ∈ B(x, r)` has `f(y) ≤ t` and
-`g(y) ≤ δ λ² t`, then
+/-- *Spreading of the level sets of the gradient's maximal function, at the boundary.* For a bound
+{lean}`K` on the ellipticity ratio there is $`N > 1`, depending only on {lean}`n` and {lean}`K`,
+such that for every exterior density $`\kappa > 0` and every $`\varepsilon > 0` some $`\delta > 0`,
+depending only on {lean}`n`, {lean}`K`, $`\kappa` and $`\varepsilon`, has the following property.
+Let $`\Omega \subseteq \mathbb{R}^{n+1}` be open, of finite measure, with exterior density at least
+$`\kappa` up to the scale $`r_0`, let $`a` be measurable and uniformly elliptic on $`\Omega` with
+constants $`0 < \lambda \le \Lambda \le K \lambda`, let $`A` be a constant matrix, uniformly
+elliptic on $`\Omega` with the same constants, and let $`u \in H^1_0(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly in $`\Omega`. Let
+$`80 r \le r_0`, let $`\Omega` be trapped inside $`B(x_0, 80 r)` between the hyperplanes at signed
+distance $`\pm \delta \cdot 80 r` from $`x_0` along a unit normal $`\nu`, and let the deviation
+$`\|a - A\|`, extended by zero outside $`\Omega`, have mean at most $`\delta \lambda` over the whole
+ball $`B(x_0, 40 r)`. Let $`f = M(\|1_\Omega \nabla u\|^2)` and $`g = M(\|1_\Omega G\|^2)`. If
+$`\operatorname{dist} x x_0 < 4 r` and some $`y \in B(x, r)` has $`f(y) \le t` and
+$`g(y) \le \delta \lambda^2 t`, then
 
-`|{f > N t} ∩ B(x, r)| < ε |B(x, r)|`. -/
+$`|\{f > N t\} \cap B(x, r)| < \varepsilon |B(x, r)|`. -/
 theorem exists_forall_volume_lt_maximalFunction_inter_ball_lt_of_ball_inter_subset (K : ℝ) :
     ∃ N : ℝ≥0∞, 1 < N ∧ N ≠ ∞ ∧ ∀ κ : ℝ, 0 < κ → ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧
       ∀ {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
@@ -272,22 +280,26 @@ theorem exists_forall_volume_lt_maximalFunction_inter_ball_lt_of_ball_inter_subs
     _ < ENNReal.ofReal ε * volume (ball x r) :=
         ENNReal.mul_lt_mul_left hV0 measure_ball_lt_top.ne ((ENNReal.ofReal_lt_ofReal_iff hε).2 hηε)
 
-/-- **Spreading of the level sets of the gradient's maximal function at the boundary of a
-Reifenberg-flat domain.** For a bound `K` on the ellipticity ratio there is `N > 1`, depending
-only on `n` and `K`, such that for every `ε > 0` some `δ > 0`, depending only on `n`, `K` and `ε`,
-has the following property. Let `Ω ⊆ ℝ^{n+1}` be open, of finite measure and `(δ, R)`-Reifenberg
-flat, let `a` be measurable and uniformly elliptic on `Ω` with constants `0 < λ ≤ Λ ≤ K λ`, and let
-`u ∈ H¹₀(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly in `Ω`. Let `80 r ≤ R`, and suppose that at every
-frontier point `x₀` there is a constant matrix `A`, uniformly elliptic on `Ω` with the same
-constants, such that `‖a - A‖`, extended by zero outside `Ω`, has mean at most `δ λ` over the whole
-ball `B(x₀, 40 r)`. Let `f = M(‖1_Ω ∇u‖²)` and
-`g = M(‖1_Ω G‖²)`. If `x ∈ Ω`, `B(x, 4 r) ⊄ Ω`, and some `y ∈ B(x, r)` has `f(y) ≤ t` and
-`g(y) ≤ δ λ² t`, then
+/-- *Spreading of the level sets of the gradient's maximal function at the boundary of a
+Reifenberg-flat domain.* For a bound {lean}`K` on the ellipticity ratio there is $`N > 1`, depending
+only on {lean}`n` and {lean}`K`, such that for every $`\varepsilon > 0` some $`\delta > 0`,
+depending only on {lean}`n`, {lean}`K` and $`\varepsilon`, has the following property. Let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be open, of finite measure and $`(\delta, R)`-Reifenberg flat,
+let $`a` be measurable and uniformly elliptic on $`\Omega` with constants
+$`0 < \lambda \le \Lambda \le K \lambda`, and let $`u \in H^1_0(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly in $`\Omega`. Let $`80 r \le R`,
+and suppose that at every frontier point $`x_0` there is a constant matrix $`A`, uniformly elliptic
+on $`\Omega` with the same constants, such that $`\|a - A\|`, extended by zero outside $`\Omega`,
+has mean at most $`\delta \lambda` over the whole ball $`B(x_0, 40 r)`. Let
+$`f = M(\|1_\Omega \nabla u\|^2)` and $`g = M(\|1_\Omega G\|^2)`. If $`x \in \Omega`,
+$`B(x, 4 r) \not\subseteq \Omega`, and some $`y \in B(x, r)` has $`f(y) \le t` and
+$`g(y) \le \delta \lambda^2 t`, then
 
-`|{f > N t} ∩ B(x, r)| < ε |B(x, r)|`.
+$`|\{f > N t\} \cap B(x, r)| < \varepsilon |B(x, r)|`.
 
-The balls `B(x, r)` with `B(x, 4 r) ⊆ Ω` are covered by the interior spreading
-`TauCeti.PDE.exists_forall_volume_lt_maximalFunction_inter_ball_lt`. -/
+The balls $`B(x, r)` with $`B(x, 4 r) \subseteq \Omega` are covered by the interior spreading
+{name (scope := "TauCeti.Analysis.PDE.Regularity.VanishingMeanOscillation.Spreading")}`TauCeti.PDE.exists_forall_volume_lt_maximalFunction_inter_ball_lt`.
+-/
 theorem exists_forall_volume_lt_maximalFunction_inter_ball_lt_of_isReifenbergFlat (K : ℝ) :
     ∃ N : ℝ≥0∞, 1 < N ∧ N ≠ ∞ ∧ ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧
       ∀ {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}

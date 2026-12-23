@@ -8,6 +8,9 @@ module
 public import TauCeti.Analysis.PDE.Regularity.MixedDivergence.Basic
 public import TauCeti.Analysis.PDE.Regularity.Interior.DivMatrixGradient
 import TauCeti.Analysis.Calculus.FDeriv.ExpSmul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The classical equation after lifting a mixed divergence term
@@ -57,9 +60,9 @@ theorem horizontal_gradient_lift {u : E → ℝ} {x : E'}
     fderiv_lift_apply hu, horizontal_basis_inl, vertical_basis_inl]
   simp [gradient_apply_eq_fderiv_apply_single, EuclideanSpace.basisFun_apply]
 
-/-- When `u` is differentiable at `horizontal x`, the vertical component of the lifted
-gradient equals `lift u x`. See `lineDeriv_lift_vertical` for the unconditional vertical
-line derivative. -/
+/-- When {lean}`u` is differentiable at {lean}`horizontal x`, the vertical component of the lifted
+gradient equals {lean}`lift u x`. See {forward}`lineDeriv_lift_vertical` for the unconditional
+vertical line derivative. -/
 theorem vertical_gradient_lift {u : E → ℝ} {x : E'}
     (hu : DifferentiableAt ℝ u (horizontal x)) :
     vertical (∇ (lift u) x) = lift u x := by
@@ -68,11 +71,12 @@ theorem vertical_gradient_lift {u : E → ℝ} {x : E'}
     fderiv_lift_apply hu, horizontal_basis_inr, vertical_basis_inr]
   simp [lift_apply]
 
-/-- The divergence of the flux `a ∇u + b u` in the original coordinates. -/
+/-- The divergence of the flux $`a \nabla u + b u` in the original coordinates. -/
 def divMixedGradient (a : E → Matrix ι ι ℝ) (b : E → E) (u : E → ℝ) (x : E) : ℝ :=
   ∑ i, lineDeriv ℝ (fun y ↦ matrixBilinearForm (a y) (e i) (∇ u y) + b y i * u y) x (e i)
 
-/-- The mixed divergence is the sum of the coordinate derivatives of the flux `a ∇u + b u`. -/
+/-- The mixed divergence is the sum of the coordinate derivatives of the flux $`a \nabla u + b u`.
+-/
 theorem divMixedGradient_def (a : E → Matrix ι ι ℝ) (b : E → E) (u : E → ℝ) (x : E) :
     divMixedGradient a b u x =
       ∑ i, lineDeriv ℝ (fun y ↦ matrixBilinearForm (a y) (e i) (∇ u y) + b y i * u y) x

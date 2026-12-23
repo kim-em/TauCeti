@@ -13,147 +13,163 @@ import TauCeti.Analysis.InnerProductSpace.ReInner
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Support
 import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 import TauCeti.MeasureTheory.Integral.ContinuousMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The gauge-fixing Laplacian of the Seiberg–Witten equations and its slices
 
-Let `M` be a Riemannian manifold and `W` a family of complex inner product spaces over `M`, the
-fibres of a spinor bundle. A gauge transformation `u = exp ξ` with `ξ` an imaginary function acts
-on a configuration `(A, ψ)` by `(A, ψ) ↦ (A - 2 u⁻¹ du, u ψ)`, so the infinitesimal action of `ξ` at
-`(A, ψ)` is
+Let $`M` be a Riemannian manifold and $`W` a family of complex inner product spaces over $`M`, the
+fibres of a spinor bundle. A gauge transformation $`u = \exp \xi` with $`\xi` an imaginary function
+acts on a configuration $`(A, \psi)` by $`(A, \psi) \mapsto (A - 2 u^{-1} du, u \psi)`, so the
+infinitesimal action of $`\xi` at $`(A, \psi)` is
 
-`d₀ ξ = (-2 dξ, ξ ψ)`.
+$`d_0 \xi = (-2\, d\xi, \xi \psi)`.
 
-As elsewhere, an imaginary form `i a` is indexed by the real form `a`, so `ξ = i f` for a real
-function `f`, and a one-form is identified with a vector field by the metric. In these terms
-(`TauCeti.SeibergWitten.gaugeDirection`)
+As elsewhere, an imaginary form $`i a` is indexed by the real form $`a`, so $`\xi = i f` for a real
+function $`f`, and a one-form is identified with a vector field by the metric. In these terms
+({forward}`TauCeti.SeibergWitten.gaugeDirection`)
 
-`d₀ f = (-2 grad f, f • i ψ)`.
+$`d_0 f = (-2 \operatorname{grad}(f), f \cdot i \psi)`.
 
-Its formal `L²` adjoint, for the metric on vector fields and the real part of the Hermitian metric
-on spinors, is (`TauCeti.SeibergWitten.gaugeAdjoint`)
+Its formal $`L^2` adjoint, for the metric on vector fields and the real part of the Hermitian metric
+on spinors, is ({forward}`TauCeti.SeibergWitten.gaugeAdjoint`)
 
-`d₀*(X, φ) = 2 div X + Re ⟪i ψ, φ⟫`,
+$`d_0^*(X, \varphi) = 2 \operatorname{div}(X) + \operatorname{Re} \langle\!\langle i \psi, \varphi \rangle\!\rangle`,
 
-since `d* = -div` on one-forms: on a closed manifold
-`∫ ⟨d₀ f, (X, φ)⟩ dV = ∫ f · d₀*(X, φ) dV`
-(`TauCeti.SeibergWitten.integral_inner_gaugeDirection_eq_integral_mul_gaugeAdjoint`). The
-**gauge-fixing Laplacian** is the composite
+since $`d^* = -\operatorname{div}` on one-forms: on a closed manifold
+$`\int \langle d_0 f, (X, \varphi) \rangle \, dV = \int f \cdot d_0^*(X, \varphi) \, dV`
+({forward}`TauCeti.SeibergWitten.integral_inner_gaugeDirection_eq_integral_mul_gaugeAdjoint`). The
+*gauge-fixing Laplacian* is the composite
 
-`d₀* d₀ f = 4 Δ⁺ f + |ψ|² f`
+$`d_0^* d_0 f = 4 \Delta^+ f + |\psi|^2 f`
 
-(`TauCeti.SeibergWitten.gaugeAdjoint_gaugeDirection`), where `Δ⁺ = -div grad` is the nonnegative
-Laplacian, with energy `∫ f · d₀* d₀ f dV = 4 ∫ |grad f|² dV + ∫ |ψ|² f² dV`
-(`TauCeti.SeibergWitten.integral_mul_gaugeAdjoint_gaugeDirection`). At a reducible configuration,
-`ψ = 0`, the operator is `4 Δ⁺`, whose kernel on a closed connected manifold is the constants
-(`TauCeti.SeibergWitten.apply_eq_of_gaugeAdjoint_gaugeDirection_eq_zero`): the constant gauge
-transformations fix the configuration.
+({forward}`TauCeti.SeibergWitten.gaugeAdjoint_gaugeDirection`), where
+$`\Delta^+ = -\operatorname{div} \operatorname{grad}` is the nonnegative Laplacian, with energy
+$`\int f \cdot d_0^* d_0 f \, dV = 4 \int |\operatorname{grad}(f)|^2 \, dV + \int |\psi|^2 f^2 \, dV`
+({forward}`TauCeti.SeibergWitten.integral_mul_gaugeAdjoint_gaugeDirection`). At a reducible
+configuration, $`\psi = 0`, the operator is $`4 \Delta^+`, whose kernel on a closed connected
+manifold is the constants
+({forward}`TauCeti.SeibergWitten.apply_eq_of_gaugeAdjoint_gaugeDirection_eq_zero`): the constant
+gauge transformations fix the configuration.
 
-**Slices at coupling `t`.** The slice of the gauge action is the orthogonal complement of the
-gauge directions `d₀ f`, and it depends on the metric on configurations. For `t > 0` give the
-spinor part the weight `t`, `⟨(X, φ), (X', φ')⟩_t = ⟨X, X'⟩ + t Re ⟪φ, φ'⟫`. The adjoint of `d₀`
-for this metric is the formal adjoint at the rescaled spinor `t ψ`,
+*Slices at coupling $`t`.* The slice of the gauge action is the orthogonal complement of the gauge
+directions $`d_0 f`, and it depends on the metric on configurations. For $`t > 0` give the spinor
+part the weight $`t`,
+$`\langle (X, \varphi), (X', \varphi') \rangle_t = \langle X, X' \rangle + t \operatorname{Re} \langle\!\langle \varphi, \varphi' \rangle\!\rangle`.
+The adjoint of $`d_0` for this metric is the formal adjoint at the rescaled spinor $`t \psi`,
 
-`d₀*_{t ψ}(X, φ) = d₀*_ψ(X, t φ) = 2 div X + t Re ⟪i ψ, φ⟫`
+$`{d_0^*}_{t \psi}(X, \varphi) = {d_0^*}_{\psi}(X, t \varphi) = 2 \operatorname{div}(X) + t \operatorname{Re} \langle\!\langle i \psi, \varphi \rangle\!\rangle`
 
-(`TauCeti.SeibergWitten.gaugeAdjoint_smul_left`, `TauCeti.SeibergWitten.`
-`integral_inner_gaugeDirection_eq_integral_mul_gaugeAdjoint_smul_left`),
-and on a closed manifold a pair `(X, φ)` is `t`-orthogonal to every gauge direction exactly when
-`d₀*_{t ψ}(X, φ) = 0` (`TauCeti.SeibergWitten.forall_gaugeAdjoint_smul_left_eq_zero_iff`). The rows
-at two couplings differ by `(s - t) Re ⟪i ψ, φ⟫`
-(`TauCeti.SeibergWitten.gaugeAdjoint_smul_left_sub_gaugeAdjoint_smul_left`), and the gauge
-Laplacian at coupling `t` is `d₀*_{t ψ} d₀ f = 4 Δ⁺ f + t |ψ|² f`
-(`TauCeti.SeibergWitten.gaugeAdjoint_smul_left_gaugeDirection`). On a closed connected manifold,
-if `ψ` does not vanish identically and `|ψ|²` is smooth, this is `4` times the Schrödinger operator
-`-Δ + t |ψ|² / 4`, a linear automorphism of the smooth functions
-(`TauCeti.SeibergWitten.gaugeLaplacianEquiv`,
-`TauCeti.SeibergWitten.existsUnique_gaugeAdjoint_smul_left_gaugeDirection_eq`). Hence every
-configuration direction `p` whose vector part is differentiable and whose row `d₀*_{t ψ} p` is
-smooth splits uniquely as a gauge direction `d₀ f` plus a direction in the slice
-`ker d₀*_{t ψ}`, with `f = (d₀*_{t ψ} d₀)⁻¹ d₀*_{t ψ} p`
-(`TauCeti.SeibergWitten.existsUnique_gaugeAdjoint_smul_left_sub_gaugeDirection_eq_zero`). The
-slices at all couplings `t > 0` are complements of the same gauge directions.
+({forward}`TauCeti.SeibergWitten.gaugeAdjoint_smul_left`, see
+{forward (full := TauCeti.SeibergWitten.integral_inner_gaugeDirection_eq_integral_mul_gaugeAdjoint_smul_left)}`integral_inner_gaugeDirection_eq_integral_mul_gaugeAdjoint_smul_left`),
+and on a closed manifold a pair $`(X, \varphi)` is $`t`-orthogonal to every gauge direction exactly
+when $`{d_0^*}_{t \psi}(X, \varphi) = 0`
+({forward}`TauCeti.SeibergWitten.forall_gaugeAdjoint_smul_left_eq_zero_iff`). The rows at two
+couplings differ by $`(s - t) \operatorname{Re} \langle\!\langle i \psi, \varphi \rangle\!\rangle`
+({forward}`TauCeti.SeibergWitten.gaugeAdjoint_smul_left_sub_gaugeAdjoint_smul_left`), and the gauge
+Laplacian at coupling $`t` is $`{d_0^*}_{t \psi} d_0 f = 4 \Delta^+ f + t |\psi|^2 f`
+({forward}`TauCeti.SeibergWitten.gaugeAdjoint_smul_left_gaugeDirection`). On a closed connected
+manifold, if $`\psi` does not vanish identically and $`|\psi|^2` is smooth, this is $`4` times the
+Schrödinger operator $`-\Delta + t |\psi|^2 / 4`, a linear automorphism of the smooth functions
+({forward}`TauCeti.SeibergWitten.gaugeLaplacianEquiv`,
+{forward}`TauCeti.SeibergWitten.existsUnique_gaugeAdjoint_smul_left_gaugeDirection_eq`). Hence every
+configuration direction $`p` whose vector part is differentiable and whose row $`{d_0^*}_{t \psi} p`
+is smooth splits uniquely as a gauge direction $`d_0 f` plus a direction in the slice
+$`\ker {d_0^*}_{t \psi}`, with $`f = ({d_0^*}_{t \psi} d_0)^{-1} {d_0^*}_{t \psi} p`
+({forward}`TauCeti.SeibergWitten.existsUnique_gaugeAdjoint_smul_left_sub_gaugeDirection_eq_zero`).
+The slices at all couplings $`t > 0` are complements of the same gauge directions.
 
-**Taubes's charge-one slice.** In Taubes's large-parameter equations the determinant connection
-is `A = A₀ + 2 a` with `a` a connection on a line `E`, and the spinor is `Ψ = s χ` with `s = √r`
-and `χ` the normalized spinor. An increment `(b, ζ)` of `(a, χ)` is the increment `(2 b, s ζ)` of
-`(A, Ψ)`, the charge-one gauge action `(-grad f, f • i χ)` of the phase `f` is carried to `d₀ f` at
-`Ψ` (`TauCeti.SeibergWitten.gaugeDirection_smul_left`), and Taubes's gauge row
-`div b + λ² Re ⟪i χ, ζ⟫ / 4`, the adjoint for his coefficient metric `|b|² + λ² |ζ|² / 4` with
-`λ² = 2 r = 2 s²`, is a quarter of the row at coupling `2` at `Ψ`
-(`TauCeti.SeibergWitten.gaugeAdjoint_two_smul_smul_prodMk_two_smul_smul`). So in the variables of
-the determinant connection, Taubes's slice is the slice at coupling `2` and the slice of the
-metric `|A'|² + Re ⟪Ψ', Ψ'⟫` is the slice at coupling `1`, which in Taubes's variables is the slice
-at coupling `r = λ² / 2` instead of `λ²`. The two are different subspaces, both complements of
-the gauge directions, joined by the slices at the couplings between `1` and `2`.
+*Taubes's charge-one slice.* In Taubes's large-parameter equations the determinant connection is
+$`A = A_0 + 2 a` with $`a` a connection on a line $`E`, and the spinor is $`\Psi = s \chi` with
+$`s = \sqrt{r}` and $`\chi` the normalized spinor. An increment $`(b, \zeta)` of $`(a, \chi)` is the
+increment $`(2 b, s \zeta)` of $`(A, \Psi)`, the charge-one gauge action
+$`(-\operatorname{grad}(f), f \cdot i(\chi))` of the phase $`f` is carried to $`d_0 f` at $`\Psi`
+({forward}`TauCeti.SeibergWitten.gaugeDirection_smul_left`), and Taubes's gauge row
+$`\operatorname{div}(b) + \lambda^2 \operatorname{Re} \langle\!\langle i \chi, \zeta \rangle\!\rangle / 4`,
+the adjoint for his coefficient metric $`|b|^2 + \lambda^2 |\zeta|^2 / 4` with
+$`\lambda^2 = 2 r = 2 s^2`, is a quarter of the row at coupling $`2` at $`\Psi`
+({forward}`TauCeti.SeibergWitten.gaugeAdjoint_two_smul_smul_prodMk_two_smul_smul`). So in the
+variables of the determinant connection, Taubes's slice is the slice at coupling $`2` and the slice
+of the metric $`|A'|^2 + \operatorname{Re} \langle\!\langle \Psi', \Psi' \rangle\!\rangle` is the
+slice at coupling $`1`, which in Taubes's variables is the slice at coupling $`r = \lambda^2 / 2`
+instead of $`\lambda^2`. The two are different subspaces, both complements of the gauge directions,
+joined by the slices at the couplings between $`1` and $`2`.
 
-**The gauge-fixed operators in two slices.** On the smooth variations `(X, φ)`, those with `X`
-smooth and `Re ⟪i ψ, φ⟫` smooth (`TauCeti.SeibergWitten.smoothVariations`), the gauge row at
-coupling `t` is a linear map to the smooth functions (`TauCeti.SeibergWitten.gaugeRow`), and `d₀` is
-a linear map from the smooth functions (`TauCeti.SeibergWitten.gaugeDirectionLinearMap`). Their
-composite is the gauge-fixing Laplacian at coupling `t`, bijective for `t > 0` at an irreducible
-configuration, and this persists after restricting the gauge row and corestricting `d₀` to any space
-`V` of smooth variations containing the gauge directions
-(`TauCeti.SeibergWitten.bijective_gaugeRow_comp_inclusion_comp_codRestrict`). So for any linear map
-`d₁` on such a `V` vanishing on the gauge directions, the kernel of the gauge-fixed operator
-`(d₀*_{t ψ}, d₁)` is `ker d₁ ⧸ range d₀` and its cokernel is the cokernel of `d₁`, whatever the
-coupling `t > 0`, and the determinant lines of the gauge-fixed operators in two slices are
-canonically isomorphic (`LinearMap.gaugeFixedDetLineEquiv`, in
-`TauCeti.LinearAlgebra.Determinant.GaugeFixed`); they are lines when `ker d₁ ⧸ range d₀` and the
-cokernel of `d₁` are finite-dimensional. On kernels the isomorphism from coupling `s` to coupling
-`t` is `p ↦ p - d₀ f`, where `d₀*_{t ψ} d₀ f = (t - s) Re ⟪i ψ, φ⟫`
-(`TauCeti.SeibergWitten.coe_gaugeFixedKerEquiv_trans_symm_gaugeRow`).
+*The gauge-fixed operators in two slices.* On the smooth variations $`(X, \varphi)`, those with $`X`
+smooth and $`\operatorname{Re} \langle\!\langle i \psi, \varphi \rangle\!\rangle` smooth
+({forward}`TauCeti.SeibergWitten.smoothVariations`), the gauge row at coupling $`t` is a linear map
+to the smooth functions ({forward}`TauCeti.SeibergWitten.gaugeRow`), and $`d_0` is a linear map from
+the smooth functions ({forward}`TauCeti.SeibergWitten.gaugeDirectionLinearMap`). Their composite is
+the gauge-fixing Laplacian at coupling $`t`, bijective for $`t > 0` at an irreducible configuration,
+and this persists after restricting the gauge row and corestricting $`d_0` to any space $`V` of
+smooth variations containing the gauge directions
+({forward}`TauCeti.SeibergWitten.bijective_gaugeRow_comp_inclusion_comp_codRestrict`). So for any
+linear map $`d_1` on such a $`V` vanishing on the gauge directions, the kernel of the gauge-fixed
+operator $`({d_0^*}_{t \psi}, d_1)` is $`\ker d_1 / \operatorname{range} d_0` and its cokernel is
+the cokernel of $`d_1`, whatever the coupling $`t > 0`, and the determinant lines of the gauge-fixed
+operators in two slices are canonically isomorphic ({name}`LinearMap.gaugeFixedDetLineEquiv`, in
+{module}`TauCeti.LinearAlgebra.Determinant.GaugeFixed`); they are lines when
+$`\ker d_1 / \operatorname{range} d_0` and the cokernel of $`d_1` are finite-dimensional. On kernels
+the isomorphism from coupling $`s` to coupling $`t` is $`p \mapsto p - d_0 f`, where
+$`{d_0^*}_{t \psi} d_0 f = (t - s) \operatorname{Re} \langle\!\langle i \psi, \varphi \rangle\!\rangle`
+({forward}`TauCeti.SeibergWitten.coe_gaugeFixedKerEquiv_trans_symm_gaugeRow`).
 
 The linearization of the Seiberg–Witten map at a solution is not a linear map on all the smooth
-variations: they constrain `φ` only through `Re ⟪i ψ, φ⟫`, so the Dirac part of the linearization
-is not defined on them. The results above are stated for any `V ≤ smoothVariations I ψ` containing
-the gauge directions so that a domain on which `φ` is smooth can be used as `V`. Constructing the
-linearization on such a domain, the Sobolev completions with the inverse `H^(s-1) → H^(s+1)`, and
-the nonlinear slice theorem built from it are not treated here.
+variations: they constrain $`\varphi` only through
+$`\operatorname{Re} \langle\!\langle i \psi, \varphi \rangle\!\rangle`, so the Dirac part of the
+linearization is not defined on them. The results above are stated for any
+$`V \le \operatorname{smoothVariations}(I, \psi)` containing the gauge directions so that a domain
+on which $`\varphi` is smooth can be used as $`V`. Constructing the linearization on such a domain,
+the Sobolev completions with the inverse $`H^{s-1} \to H^{s+1}`, and the nonlinear slice theorem
+built from it are not treated here.
 
 ## Main definitions
 
-* `TauCeti.SeibergWitten.gaugeDirection`: the infinitesimal gauge action
-  `d₀ f = (-2 grad f, f • i ψ)`.
-* `TauCeti.SeibergWitten.gaugeAdjoint`: its formal adjoint
-  `d₀*(X, φ) = 2 div X + Re ⟪i ψ, φ⟫`.
-* `TauCeti.SeibergWitten.gaugeLaplacianEquiv`: for `t > 0` and `ψ ≠ 0`, the gauge-fixing Laplacian
-  `d₀*_{t ψ} d₀` at coupling `t` as a linear automorphism of the smooth functions.
-* `TauCeti.SeibergWitten.smoothVariations`: the configuration directions `(X, φ)` with `X` and
-  `Re ⟪i ψ, φ⟫` smooth.
-* `TauCeti.SeibergWitten.gaugeRow`, `TauCeti.SeibergWitten.gaugeDirectionLinearMap`: the gauge
-  row at coupling `t` and the infinitesimal gauge action as linear maps between smooth variations
-  and smooth functions.
+* {forward}`TauCeti.SeibergWitten.gaugeDirection`: the infinitesimal gauge action
+  $`d_0 f = (-2 \operatorname{grad}(f), f \cdot i \psi)`.
+* {forward}`TauCeti.SeibergWitten.gaugeAdjoint`: its formal adjoint
+  $`d_0^*(X, \varphi) = 2 \operatorname{div}(X) + \operatorname{Re} \langle\!\langle i \psi, \varphi \rangle\!\rangle`.
+* {forward}`TauCeti.SeibergWitten.gaugeLaplacianEquiv`: for $`t > 0` and $`\psi \ne 0`, the
+  gauge-fixing Laplacian $`{d_0^*}_{t \psi} d_0` at coupling $`t` as a linear automorphism of the
+  smooth functions.
+* {forward}`TauCeti.SeibergWitten.smoothVariations`: the configuration directions $`(X, \varphi)`
+  with $`X` and $`\operatorname{Re} \langle\!\langle i \psi, \varphi \rangle\!\rangle` smooth.
+* {forward}`TauCeti.SeibergWitten.gaugeRow`,
+  {forward}`TauCeti.SeibergWitten.gaugeDirectionLinearMap`: the gauge row at coupling $`t` and the
+  infinitesimal gauge action as linear maps between smooth variations and smooth functions.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.gaugeAdjoint_gaugeDirection`: `d₀* d₀ f = -4 Δ f + |ψ|² f`.
-* `TauCeti.SeibergWitten.integral_inner_gaugeDirection_eq_integral_mul_gaugeAdjoint`: `d₀*` is
-  the formal adjoint of `d₀`.
-* `TauCeti.SeibergWitten.integral_mul_gaugeAdjoint_gaugeDirection`: the energy identity.
-* `TauCeti.SeibergWitten.apply_eq_of_gaugeAdjoint_gaugeDirection_eq_zero`: for `ψ = 0`, the kernel
-  of `d₀* d₀` consists of constants.
-* `TauCeti.SeibergWitten.forall_gaugeAdjoint_smul_left_eq_zero_iff`: the slice at coupling `t` is
-  the orthogonal complement of the gauge directions for the metric weighted by `t`.
-* `TauCeti.SeibergWitten.existsUnique_gaugeAdjoint_smul_left_gaugeDirection_eq`: for `t > 0` and
-  `ψ ≠ 0`, `d₀*_{t ψ} d₀` is bijective on smooth functions.
-* `TauCeti.SeibergWitten.existsUnique_gaugeAdjoint_smul_left_sub_gaugeDirection_eq_zero`: the
-  splitting of a configuration direction into a gauge direction and a direction in the slice at
-  coupling `t`.
-* `TauCeti.SeibergWitten.gaugeAdjoint_two_smul_smul_prodMk_two_smul_smul`: Taubes's charge-one
-  gauge row is the row at coupling `2` in the determinant-connection variables.
-* `TauCeti.SeibergWitten.bijective_gaugeRow_comp_inclusion_comp_codRestrict`: for `t > 0` and
-  `ψ ≠ 0`, the gauge row at coupling `t` on any space of smooth variations containing the gauge
-  directions is a gauge row in the sense of `LinearMap.gaugeFixedDetLineEquiv`.
-* `TauCeti.SeibergWitten.coe_gaugeFixedKerEquiv_trans_symm_gaugeRow`: the change of slice on the
-  kernels of the gauge-fixed operators.
+* {forward}`TauCeti.SeibergWitten.gaugeAdjoint_gaugeDirection`:
+  $`d_0^* d_0 f = -4 \Delta f + |\psi|^2 f`.
+* {forward}`TauCeti.SeibergWitten.integral_inner_gaugeDirection_eq_integral_mul_gaugeAdjoint`:
+  $`d_0^*` is the formal adjoint of $`d_0`.
+* {forward}`TauCeti.SeibergWitten.integral_mul_gaugeAdjoint_gaugeDirection`: the energy identity.
+* {forward}`TauCeti.SeibergWitten.apply_eq_of_gaugeAdjoint_gaugeDirection_eq_zero`: for $`\psi = 0`,
+  the kernel of $`d_0^* d_0` consists of constants.
+* {forward}`TauCeti.SeibergWitten.forall_gaugeAdjoint_smul_left_eq_zero_iff`: the slice at coupling
+  $`t` is the orthogonal complement of the gauge directions for the metric weighted by $`t`.
+* {forward}`TauCeti.SeibergWitten.existsUnique_gaugeAdjoint_smul_left_gaugeDirection_eq`: for
+  $`t > 0` and $`\psi \ne 0`, $`{d_0^*}_{t \psi} d_0` is bijective on smooth functions.
+* {forward}`TauCeti.SeibergWitten.existsUnique_gaugeAdjoint_smul_left_sub_gaugeDirection_eq_zero`:
+  the splitting of a configuration direction into a gauge direction and a direction in the slice at
+  coupling $`t`.
+* {forward}`TauCeti.SeibergWitten.gaugeAdjoint_two_smul_smul_prodMk_two_smul_smul`: Taubes's
+  charge-one gauge row is the row at coupling $`2` in the determinant-connection variables.
+* {forward}`TauCeti.SeibergWitten.bijective_gaugeRow_comp_inclusion_comp_codRestrict`: for $`t > 0`
+  and $`\psi \ne 0`, the gauge row at coupling $`t` on any space of smooth variations containing the
+  gauge directions is a gauge row in the sense of {name}`LinearMap.gaugeFixedDetLineEquiv`.
+* {forward}`TauCeti.SeibergWitten.coe_gaugeFixedKerEquiv_trans_symm_gaugeRow`: the change of slice
+  on the kernels of the gauge-fixed operators.
 
 ## References
 
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press (1996), Chapter 4 (the
   gauge action and its local slices).
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334 (the charge-one gauge slice of the large-parameter
   equations).
 -/
@@ -178,9 +194,9 @@ variable [IsManifold I 2 M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
 
 variable (I) in
-/-- The **infinitesimal gauge action** `d₀ f = (-2 grad f, f • i ψ)` of the imaginary function
-`i f` at a configuration with spinor `ψ`. Its first component is the variation `-2 df` of the
-connection, written as a vector field through the metric. -/
+/-- The *infinitesimal gauge action* $`d_0 f = (-2 \operatorname{grad}(f), f \cdot i \psi)` of the
+imaginary function $`i f` at a configuration with spinor {lean}`ψ`. Its first component is the
+variation $`-2\, df` of the connection, written as a vector field through the metric. -/
 def gaugeDirection (ψ : (x : M) → W x) (f : M → ℝ) :
     ((x : M) → TangentSpace I x) × ((x : M) → W x) :=
   ((-2 : ℝ) • mgradient I f, fun x ↦ (f x : ℂ) • (Complex.I • ψ x))
@@ -198,9 +214,11 @@ theorem gaugeDirection_snd (ψ : (x : M) → W x) (f : M → ℝ) (x : M) :
   (rfl)
 
 variable (I) in
-/-- The formal adjoint `d₀*(X, φ) = 2 div X + Re ⟪i ψ, φ⟫` of the infinitesimal gauge action at a
-configuration with spinor `ψ` (`TauCeti.SeibergWitten.gaugeDirection`), for the metric on vector
-fields and the real part of the Hermitian metric on spinors. -/
+/-- The formal adjoint
+$`d_0^*(X, \varphi) = 2 \operatorname{div}(X) + \operatorname{Re} \langle\!\langle i \psi, \varphi \rangle\!\rangle`
+of the infinitesimal gauge action at a configuration with spinor {lean}`ψ`
+({name}`TauCeti.SeibergWitten.gaugeDirection`), for the metric on vector fields and the real part of
+the Hermitian metric on spinors. -/
 def gaugeAdjoint (ψ : (x : M) → W x) (p : ((x : M) → TangentSpace I x) × ((x : M) → W x))
     (x : M) : ℝ :=
   2 * divergence I p.1 x + Complex.re ⟪Complex.I • ψ x, p.2 x⟫_ℂ
@@ -233,7 +251,7 @@ omit [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)] in
 theorem gaugeDirection_zero (ψ : (x : M) → W x) : gaugeDirection I ψ 0 = 0 := by
   simpa using gaugeDirection_smul (I := I) ψ 0 0
 
-/-- The formal adjoint `d₀*` is additive at a point where both vector field components are
+/-- The formal adjoint $`d_0^*` is additive at a point where both vector field components are
 differentiable. -/
 theorem gaugeAdjoint_add (ψ : (x : M) → W x)
     {p q : ((x : M) → TangentSpace I x) × ((x : M) → W x)} {x : M}
@@ -244,7 +262,7 @@ theorem gaugeAdjoint_add (ψ : (x : M) → W x)
     divergence_add I p.1 q.1 x hp hq, inner_add_right, Complex.add_re]
   ring
 
-/-- The formal adjoint `d₀*` commutes with multiplication by a real constant at a point where the
+/-- The formal adjoint $`d_0^*` commutes with multiplication by a real constant at a point where the
 vector field component is differentiable. -/
 theorem gaugeAdjoint_smul (ψ : (x : M) → W x) (c : ℝ)
     {p : ((x : M) → TangentSpace I x) × ((x : M) → W x)} {x : M}
@@ -255,7 +273,7 @@ theorem gaugeAdjoint_smul (ψ : (x : M) → W x) (c : ℝ)
     Complex.re_ofReal_mul]
   ring
 
-/-- The formal adjoint `d₀*` is subtractive at a point where both vector field components are
+/-- The formal adjoint $`d_0^*` is subtractive at a point where both vector field components are
 differentiable. -/
 theorem gaugeAdjoint_sub (ψ : (x : M) → W x)
     {p q : ((x : M) → TangentSpace I x) × ((x : M) → W x)} {x : M}
@@ -268,27 +286,29 @@ theorem gaugeAdjoint_sub (ψ : (x : M) → W x)
   linarith
 
 omit [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)] in
-/-- The real pairing of `i ψ` with the spinor component `f • i ψ` of `d₀ f` is `f |ψ|²`. -/
+/-- The real pairing of $`i \psi` with the spinor component $`f \cdot i \psi` of $`d_0 f` is
+$`f |\psi|^2`. -/
 theorem re_inner_I_smul_gaugeDirection_snd (ψ : (x : M) → W x) (f : M → ℝ) (x : M) :
     Complex.re ⟪Complex.I • ψ x, (gaugeDirection I ψ f).2 x⟫_ℂ = ‖ψ x‖ ^ 2 * f x := by
   rw [gaugeDirection_snd, inner_smul_right, inner_self_eq_norm_sq_to_K]
   simp [norm_smul, mul_comm, ← Complex.ofReal_pow]
 
-/-! ### Rescaling the spinor: the rows at coupling `t` -/
+/-! ### Rescaling the spinor: the rows at coupling $`t` -/
 
-/-- **The formal adjoint at a rescaled spinor.** Rescaling the spinor of `d₀*` by a real `t` is
-the same as weighting its spinor input by `t`:
-`d₀*_{t ψ}(X, φ) = d₀*_ψ(X, t φ) = 2 div X + t Re ⟪i ψ, φ⟫`. It is the adjoint of `d₀` for the
-metric `⟨X, X'⟩ + t Re ⟪φ, φ'⟫` (`TauCeti.SeibergWitten.`
-`integral_inner_gaugeDirection_eq_integral_mul_gaugeAdjoint_smul_left`). -/
+/-- *The formal adjoint at a rescaled spinor.* Rescaling the spinor of $`d_0^*` by a real {lean}`t`
+is the same as weighting its spinor input by {lean}`t`:
+$`{d_0^*}_{t \psi}(X, \varphi) = {d_0^*}_{\psi}(X, t \varphi) = 2 \operatorname{div}(X) + t \operatorname{Re} \langle\!\langle i \psi, \varphi \rangle\!\rangle`.
+It is the adjoint of $`d_0` for the metric
+$`\langle X, X' \rangle + t \operatorname{Re} \langle\!\langle \varphi, \varphi' \rangle\!\rangle`
+(see {forward}`integral_inner_gaugeDirection_eq_integral_mul_gaugeAdjoint_smul_left`). -/
 theorem gaugeAdjoint_smul_left (t : ℝ) (ψ : (x : M) → W x)
     (p : ((x : M) → TangentSpace I x) × ((x : M) → W x)) (x : M) :
     gaugeAdjoint I (t • ψ) p x = gaugeAdjoint I ψ (p.1, t • p.2) x := by
   simp only [gaugeAdjoint_apply, Pi.smul_apply, smul_comm Complex.I, inner_smul_left_eq_smul,
     Complex.smul_re, smul_eq_mul, re_inner_real_smul_right]
 
-/-- **Changing the coupling.** The gauge rows at the couplings `s` and `t` differ by
-`(s - t) Re ⟪i ψ, φ⟫`. -/
+/-- *Changing the coupling.* The gauge rows at the couplings {lean}`s` and {lean}`t` differ by
+$`(s - t) \operatorname{Re} \langle\!\langle i \psi, \varphi \rangle\!\rangle`. -/
 theorem gaugeAdjoint_smul_left_sub_gaugeAdjoint_smul_left (s t : ℝ) (ψ : (x : M) → W x)
     (p : ((x : M) → TangentSpace I x) × ((x : M) → W x)) (x : M) :
     gaugeAdjoint I (s • ψ) p x - gaugeAdjoint I (t • ψ) p x =
@@ -297,9 +317,9 @@ theorem gaugeAdjoint_smul_left_sub_gaugeAdjoint_smul_left (s t : ℝ) (ψ : (x :
   simp only [gaugeAdjoint_apply, Pi.smul_apply, re_inner_real_smul_right]
   ring
 
-/-- **The gauge-fixing Laplacian at coupling `t`.** For a `C²` function `f`,
-`d₀*_{t ψ} d₀ f = -4 Δ f + t |ψ|² f`, that is `4 Δ⁺ f + t |ψ|² f` with the nonnegative Laplacian
-`Δ⁺ = -div grad`. -/
+/-- *The gauge-fixing Laplacian at coupling {lean}`t`.* For a $`C^2` function {lean}`f`,
+$`{d_0^*}_{t \psi} d_0 f = -4 \Delta f + t |\psi|^2 f`, that is $`4 \Delta^+ f + t |\psi|^2 f` with
+the nonnegative Laplacian $`\Delta^+ = -\operatorname{div} \operatorname{grad}`. -/
 theorem gaugeAdjoint_smul_left_gaugeDirection (t : ℝ) (ψ : (x : M) → W x) {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ) 2 f) (x : M) :
     gaugeAdjoint I (t • ψ) (gaugeDirection I ψ f) x =
@@ -314,8 +334,9 @@ theorem gaugeAdjoint_smul_left_gaugeDirection (t : ℝ) (ψ : (x : M) → W x) {
     re_inner_I_smul_gaugeDirection_snd, gaugeDirection_fst, hdiv, laplaceBeltrami_def]
   ring
 
-/-- **The gauge-fixing Laplacian.** For a `C²` function `f`, `d₀* d₀ f = -4 Δ f + |ψ|² f`, that is
-`4 Δ⁺ f + |ψ|² f` with the nonnegative Laplacian `Δ⁺ = -div grad`. -/
+/-- *The gauge-fixing Laplacian.* For a $`C^2` function {lean}`f`,
+$`d_0^* d_0 f = -4 \Delta f + |\psi|^2 f`, that is $`4 \Delta^+ f + |\psi|^2 f` with the nonnegative
+Laplacian $`\Delta^+ = -\operatorname{div} \operatorname{grad}`. -/
 theorem gaugeAdjoint_gaugeDirection (ψ : (x : M) → W x) {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ) 2 f) (x : M) :
     gaugeAdjoint I ψ (gaugeDirection I ψ f) x =
@@ -323,22 +344,25 @@ theorem gaugeAdjoint_gaugeDirection (ψ : (x : M) → W x) {f : M → ℝ}
   simpa using gaugeAdjoint_smul_left_gaugeDirection 1 ψ hf x
 
 omit [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)] in
-/-- **The gauge action at a rescaled spinor.** The infinitesimal gauge action at `s ψ` is the one
-at `ψ` with its spinor component multiplied by `s`. For Taubes's spinor `Ψ = s χ` and determinant
-connection `A = A₀ + 2 a`, the charge-one gauge action `(-grad f, f • i χ)` on the pair `(a, χ)` is
-carried by `(b, ζ) ↦ (2 b, s ζ)` to the gauge action `d₀ f` at `Ψ`. -/
+/-- *The gauge action at a rescaled spinor.* The infinitesimal gauge action at $`s \psi` is the one
+at {lean}`ψ` with its spinor component multiplied by {lean}`s`. For Taubes's spinor $`\Psi = s \chi`
+and determinant connection $`A = A_0 + 2 a`, the charge-one gauge action
+$`(-\operatorname{grad}(f), f \cdot i(\chi))` on the pair $`(a, \chi)` is carried by
+$`(b, \zeta) \mapsto (2 b, s \zeta)` to the gauge action $`d_0 f` at $`\Psi`. -/
 theorem gaugeDirection_smul_left (s : ℝ) (ψ : (x : M) → W x) (f : M → ℝ) :
     gaugeDirection I (s • ψ) f = ((gaugeDirection I ψ f).1, s • (gaugeDirection I ψ f).2) := by
   refine Prod.ext rfl (funext fun x ↦ ?_)
   simp only [gaugeDirection_snd, Pi.smul_apply, ← Complex.coe_smul]
   rw [smul_comm Complex.I (s : ℂ), smul_comm (f x : ℂ) (s : ℂ)]
 
-/-- **Taubes's charge-one gauge row.** Let `A = A₀ + 2 a` and `Ψ = s χ`, so that an increment
-`(b, ζ)` of `(a, χ)` is the increment `(2 b, s ζ)` of `(A, Ψ)`. With `λ² = 2 s²`, Taubes's gauge
-row `div b + λ² Re ⟪i χ, ζ⟫ / 4`, the formal adjoint of the charge-one gauge action for his
-coefficient metric `|b|² + λ² |ζ|² / 4`, is a quarter of the gauge row at coupling `2` at `Ψ`,
-`d₀*_{2 Ψ}(2 b, s ζ)`. So Taubes's slice is the slice at coupling `2`, not the slice
-`ker d₀*_Ψ` at coupling `1`. -/
+/-- *Taubes's charge-one gauge row.* Let $`A = A_0 + 2 a` and $`\Psi = s \chi`, so that an increment
+$`(b, \zeta)` of $`(a, \chi)` is the increment $`(2 b, s \zeta)` of $`(A, \Psi)`. With
+$`\lambda^2 = 2 s^2`, Taubes's gauge row
+$`\operatorname{div}(b) + \lambda^2 \operatorname{Re} \langle\!\langle i \chi, \zeta \rangle\!\rangle / 4`,
+the formal adjoint of the charge-one gauge action for his coefficient metric
+$`|b|^2 + \lambda^2 |\zeta|^2 / 4`, is a quarter of the gauge row at coupling $`2` at $`\Psi`,
+$`{d_0^*}_{2 \Psi}(2 b, s \zeta)`. So Taubes's slice is the slice at coupling $`2`, not the slice
+$`\ker {d_0^*}_{\Psi}` at coupling $`1`. -/
 theorem gaugeAdjoint_two_smul_smul_prodMk_two_smul_smul (s : ℝ) (χ : (x : M) → W x)
     (b : (x : M) → TangentSpace I x) (ζ : (x : M) → W x) {x : M}
     (hb : MDifferentiableAt I I.tangent (fun y ↦ (⟨y, b y⟩ : TangentBundle I M)) x) :
@@ -358,9 +382,11 @@ variable [I.Boundaryless] [IsManifold I 2 M] [T2Space M] [CompactSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
   [MeasurableSpace M] [BorelSpace M]
 
-/-- **`d₀*` is the formal adjoint of `d₀`.** On a closed manifold, for a `C¹` function `f`, a `C¹`
-vector field `X` and a spinor field `φ` whose pairing `Re ⟪i ψ, φ⟫` with `i ψ` is continuous,
-`∫ (⟨-2 grad f, X⟩ + Re ⟪f • i ψ, φ⟫) dV = ∫ f · d₀*(X, φ) dV`. -/
+/-- *$`d_0^*` is the formal adjoint of $`d_0`.* On a closed manifold, for a $`C^1` function
+{lean}`f`, a $`C^1` vector field {lean}`X` and a spinor field {lean}`φ` whose pairing
+$`\operatorname{Re} \langle\!\langle i \psi, \varphi \rangle\!\rangle` with $`i \psi` is continuous,
+$`\int (\langle -2 \operatorname{grad}(f), X \rangle + \operatorname{Re} \langle\!\langle f \cdot i \psi, \varphi \rangle\!\rangle) \, dV = \int f \cdot d_0^*(X, \varphi) \, dV`.
+-/
 theorem integral_inner_gaugeDirection_eq_integral_mul_gaugeAdjoint (ψ : (x : M) → W x)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) 1 f) {X : (x : M) → TangentSpace I x}
     (hX : ContMDiff I I.tangent 1 (fun x ↦ (⟨x, X x⟩ : TangentBundle I M)))
@@ -405,9 +431,10 @@ theorem integral_inner_gaugeDirection_eq_integral_mul_gaugeAdjoint (ψ : (x : M)
   rw [integral_add h₁ h₃, integral_add h₂ h₃, integral_const_mul, integral_const_mul, hdiv]
   ring
 
-/-- **The energy of the gauge-fixing Laplacian.** On a closed manifold, for a `C²` function `f` and
-a spinor field `ψ` with `|ψ|²` continuous,
-`∫ f · d₀* d₀ f dV = 4 ∫ |grad f|² dV + ∫ |ψ|² f² dV`. -/
+/-- *The energy of the gauge-fixing Laplacian.* On a closed manifold, for a $`C^2` function
+{lean}`f` and a spinor field {lean}`ψ` with $`|\psi|^2` continuous,
+$`\int f \cdot d_0^* d_0 f \, dV = 4 \int |\operatorname{grad}(f)|^2 \, dV + \int |\psi|^2 f^2 \, dV`.
+-/
 theorem integral_mul_gaugeAdjoint_gaugeDirection {ψ : (x : M) → W x}
     (hψ : Continuous fun x ↦ ‖ψ x‖ ^ 2) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) 2 f) :
     ∫ x, f x * gaugeAdjoint I ψ (gaugeDirection I ψ f) x ∂riemannianVolume I M =
@@ -429,10 +456,12 @@ theorem integral_mul_gaugeAdjoint_gaugeDirection {ψ : (x : M) → W x}
   rw [integral_add (hΔ.const_mul (-4)) hψf, integral_const_mul, hGreen]
   ring
 
-/-- **`d₀*_{t ψ}` is the adjoint of `d₀` for the metric weighted by `t`.** On a closed manifold,
-for a `C¹` function `f`, a `C¹` vector field `X` and a spinor field `φ` whose pairing
-`Re ⟪i ψ, φ⟫` with `i ψ` is continuous,
-`∫ (⟨-2 grad f, X⟩ + t Re ⟪f • i ψ, φ⟫) dV = ∫ f · d₀*_{t ψ}(X, φ) dV`. -/
+/-- *$`{d_0^*}_{t \psi}` is the adjoint of $`d_0` for the metric weighted by {lean}`t`.* On a closed
+manifold, for a $`C^1` function {lean}`f`, a $`C^1` vector field {lean}`X` and a spinor field
+{lean}`φ` whose pairing $`\operatorname{Re} \langle\!\langle i \psi, \varphi \rangle\!\rangle` with
+$`i \psi` is continuous,
+$`\int (\langle -2 \operatorname{grad}(f), X \rangle + t \operatorname{Re} \langle\!\langle f \cdot i \psi, \varphi \rangle\!\rangle) \, dV = \int f \cdot {d_0^*}_{t \psi}(X, \varphi) \, dV`.
+-/
 theorem integral_inner_gaugeDirection_eq_integral_mul_gaugeAdjoint_smul_left (t : ℝ)
     (ψ : (x : M) → W x) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) 1 f)
     {X : (x : M) → TangentSpace I x}
@@ -453,11 +482,14 @@ theorem integral_inner_gaugeDirection_eq_integral_mul_gaugeAdjoint_smul_left (t 
   congr 1 with x
   rw [gaugeAdjoint_smul_left]
 
-/-- **The slice at coupling `t` is the orthogonal complement of the gauge directions.** On a
-closed manifold, let `X` be a `C¹` vector field and `φ` a spinor field with `Re ⟪i ψ, φ⟫`
-continuous, such that `d₀*_{t ψ}(X, φ)` is `C¹`. Then `d₀*_{t ψ}(X, φ)` vanishes identically if
-and only if `(X, φ)` is orthogonal to every gauge direction `d₀ f`, `f` a `C¹` function, for the
-metric `⟨X, X'⟩ + t Re ⟪φ, φ'⟫`. -/
+/-- *The slice at coupling {lean}`t` is the orthogonal complement of the gauge directions.* On a
+closed manifold, let {lean}`X` be a $`C^1` vector field and {lean}`φ` a spinor field with
+$`\operatorname{Re} \langle\!\langle i \psi, \varphi \rangle\!\rangle` continuous, such that
+$`{d_0^*}_{t \psi}(X, \varphi)` is $`C^1`. Then $`{d_0^*}_{t \psi}(X, \varphi)` vanishes identically
+if and only if $`(X, \varphi)` is orthogonal to every gauge direction $`d_0 f`, $`f` a $`C^1`
+function, for the metric
+$`\langle X, X' \rangle + t \operatorname{Re} \langle\!\langle \varphi, \varphi' \rangle\!\rangle`.
+-/
 theorem forall_gaugeAdjoint_smul_left_eq_zero_iff (t : ℝ) (ψ : (x : M) → W x)
     {X : (x : M) → TangentSpace I x}
     (hX : ContMDiff I I.tangent 1 (fun x ↦ (⟨x, X x⟩ : TangentBundle I M)))
@@ -487,8 +519,8 @@ variable [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
   [MeasurableSpace M] [BorelSpace M] [PreconnectedSpace M]
 
-/-- **The kernel at a reducible configuration.** On a closed connected manifold, at the zero spinor
-`d₀* d₀ = 4 Δ⁺`, and a `C²` function `f` with `d₀* d₀ f = 0` is constant. -/
+/-- *The kernel at a reducible configuration.* On a closed connected manifold, at the zero spinor
+$`d_0^* d_0 = 4 \Delta^+`, and a $`C^2` function {lean}`f` with $`d_0^* d_0 f = 0` is constant. -/
 theorem apply_eq_of_gaugeAdjoint_gaugeDirection_eq_zero {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ) 2 f)
     (h : ∀ x, gaugeAdjoint I (0 : (x : M) → W x) (gaugeDirection I 0 f) x = 0) (x y : M) :
@@ -509,10 +541,12 @@ variable [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
   [MeasurableSpace M] [BorelSpace M] [PreconnectedSpace M]
 
 variable (I M) in
-/-- The **gauge-fixing Laplacian at coupling `t`**, `d₀*_{t ψ} d₀`, as a linear automorphism of the
-smooth functions on a closed connected manifold, for `t > 0` and a spinor field `ψ` that does not
-vanish identically and has `|ψ|²` smooth. It is `4` times the Schrödinger operator
-`-Δ + t |ψ|² / 4` (`TauCeti.Manifold.smoothSchrodingerEquiv`). At `t = 1` it is `d₀* d₀`. -/
+/-- The *gauge-fixing Laplacian at coupling {lean}`t`*, $`{d_0^*}_{t \psi} d_0`, as a linear
+automorphism of the smooth functions on a closed connected manifold, for $`t > 0` and a spinor field
+{lean}`ψ` that does not vanish identically and has $`|\psi|^2` smooth. It is $`4` times the
+Schrödinger operator $`-\Delta + t |\psi|^2 / 4` ({name}`TauCeti.Manifold.smoothSchrodingerEquiv`).
+At $`t = 1` it is $`d_0^* d_0`.
+-/
 def gaugeLaplacianEquiv {t : ℝ} (ht : 0 < t) {ψ : (x : M) → W x}
     (hψ : ContMDiff I 𝓘(ℝ) ∞ fun x ↦ ‖ψ x‖ ^ 2) (hψ₀ : ∃ x, ψ x ≠ 0) :
     C^∞⟮I, M; ℝ⟯ ≃ₗ[ℝ] C^∞⟮I, M; ℝ⟯ :=
@@ -522,7 +556,8 @@ def gaugeLaplacianEquiv {t : ℝ} (ht : 0 < t) {ψ : (x : M) → W x}
         (pow_ne_zero 2 (norm_ne_zero_iff.2 hx)))).trans
     (LinearEquiv.smulOfNeZero ℝ _ 4 four_ne_zero)
 
-/-- The automorphism `TauCeti.SeibergWitten.gaugeLaplacianEquiv` is `d₀*_{t ψ} d₀`. -/
+/-- The automorphism {name}`TauCeti.SeibergWitten.gaugeLaplacianEquiv` is $`{d_0^*}_{t \psi} d_0`.
+-/
 @[simp]
 theorem gaugeLaplacianEquiv_apply {t : ℝ} (ht : 0 < t) {ψ : (x : M) → W x}
     (hψ : ContMDiff I 𝓘(ℝ) ∞ fun x ↦ ‖ψ x‖ ^ 2) (hψ₀ : ∃ x, ψ x ≠ 0) (f : C^∞⟮I, M; ℝ⟯)
@@ -539,7 +574,8 @@ theorem gaugeLaplacianEquiv_apply {t : ℝ} (ht : 0 < t) {ψ : (x : M) → W x}
   change 4 * (-laplaceBeltrami I f x + t / 4 * ‖ψ x‖ ^ 2 * f x) = _
   ring
 
-/-- The inverse of the gauge-fixing Laplacian at coupling `t` solves `d₀*_{t ψ} d₀ f = g`. -/
+/-- The inverse of the gauge-fixing Laplacian at coupling {lean}`t` solves
+$`{d_0^*}_{t \psi} d_0 f = g`. -/
 @[simp]
 theorem gaugeAdjoint_smul_left_gaugeDirection_gaugeLaplacianEquiv_symm {t : ℝ} (ht : 0 < t)
     {ψ : (x : M) → W x} (hψ : ContMDiff I 𝓘(ℝ) ∞ fun x ↦ ‖ψ x‖ ^ 2) (hψ₀ : ∃ x, ψ x ≠ 0)
@@ -548,10 +584,10 @@ theorem gaugeAdjoint_smul_left_gaugeDirection_gaugeLaplacianEquiv_symm {t : ℝ}
       g x := by
   rw [← gaugeLaplacianEquiv_apply ht hψ hψ₀, LinearEquiv.apply_symm_apply]
 
-/-- **The gauge-fixing Laplacian at coupling `t` is invertible at an irreducible configuration.**
-On a closed connected manifold, let `t > 0` and let the spinor field `ψ` not vanish identically,
-with `|ψ|²` smooth. Then for every smooth function `g` there is exactly one smooth function `f`
-with `d₀*_{t ψ} d₀ f = g`. -/
+/-- *The gauge-fixing Laplacian at coupling {lean}`t` is invertible at an irreducible
+configuration.* On a closed connected manifold, let $`t > 0` and let the spinor field {lean}`ψ` not
+vanish identically, with $`|\psi|^2` smooth. Then for every smooth function {lean}`g` there is
+exactly one smooth function $`f` with $`{d_0^*}_{t \psi} d_0 f = g`. -/
 theorem existsUnique_gaugeAdjoint_smul_left_gaugeDirection_eq {t : ℝ} (ht : 0 < t)
     {ψ : (x : M) → W x} (hψ : ContMDiff I 𝓘(ℝ) ∞ fun x ↦ ‖ψ x‖ ^ 2) (hψ₀ : ∃ x, ψ x ≠ 0)
     (g : C^∞⟮I, M; ℝ⟯) :
@@ -561,13 +597,14 @@ theorem existsUnique_gaugeAdjoint_smul_left_gaugeDirection_eq {t : ℝ} (ht : 0 
   rw [LinearEquiv.eq_symm_apply]
   exact ContMDiffMap.ext fun x ↦ by rw [gaugeLaplacianEquiv_apply, hf]
 
-/-- **The linear slice at coupling `t`.** On a closed connected manifold, let `t > 0` and let the
-spinor field `ψ` not vanish identically, with `|ψ|²` smooth. Let `p` be a configuration direction
-with differentiable vector part whose gauge row `d₀*_{t ψ} p` is a smooth function `g`. Then
-there is exactly one smooth `f` such that `p - d₀ f` lies in the slice `ker d₀*_{t ψ}`, namely
-`f = (d₀*_{t ψ} d₀)⁻¹ g`. So the slices at all couplings `t > 0`, among them the slice `t = 1` of
-the metric `|A'|² + Re ⟪Ψ', Ψ'⟫` and Taubes's charge-one slice `t = 2`, are complements of the
-gauge directions. -/
+/-- *The linear slice at coupling {lean}`t`.* On a closed connected manifold, let $`t > 0` and let
+the spinor field {lean}`ψ` not vanish identically, with $`|\psi|^2` smooth. Let {lean}`p` be a
+configuration direction with differentiable vector part whose gauge row $`{d_0^*}_{t \psi} p` is a
+smooth function {lean}`g`. Then there is exactly one smooth $`f` such that $`p - d_0 f` lies in the
+slice $`\ker {d_0^*}_{t \psi}`, namely $`f = ({d_0^*}_{t \psi} d_0)^{-1} g`. So the slices at all
+couplings $`t > 0`, among them the slice $`t = 1` of the metric
+$`|A'|^2 + \operatorname{Re} \langle\!\langle \Psi', \Psi' \rangle\!\rangle` and Taubes's charge-one
+slice $`t = 2`, are complements of the gauge directions. -/
 theorem existsUnique_gaugeAdjoint_smul_left_sub_gaugeDirection_eq_zero {t : ℝ} (ht : 0 < t)
     {ψ : (x : M) → W x} (hψ : ContMDiff I 𝓘(ℝ) ∞ fun x ↦ ‖ψ x‖ ^ 2) (hψ₀ : ∃ x, ψ x ≠ 0)
     {p : ((x : M) → TangentSpace I x) × ((x : M) → W x)}
@@ -596,10 +633,12 @@ variable [IsManifold I ∞ M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
 variable (I) in
-/-- The **smooth variations** of a configuration with spinor `ψ`: the configuration directions
-`(X, φ)` with `X` a smooth vector field and `Re ⟪i ψ, φ⟫` a smooth function. On them every gauge
-row `d₀*_{t ψ}(X, φ) = 2 div X + t Re ⟪i ψ, φ⟫` is a smooth function
-(`TauCeti.SeibergWitten.gaugeRow`). -/
+/-- The *smooth variations* of a configuration with spinor {lean}`ψ`: the configuration directions
+$`(X, \varphi)` with $`X` a smooth vector field and
+$`\operatorname{Re} \langle\!\langle i \psi, \varphi \rangle\!\rangle` a smooth function. On them
+every gauge row
+$`{d_0^*}_{t \psi}(X, \varphi) = 2 \operatorname{div}(X) + t \operatorname{Re} \langle\!\langle i \psi, \varphi \rangle\!\rangle`
+is a smooth function ({forward}`TauCeti.SeibergWitten.gaugeRow`). -/
 def smoothVariations (ψ : (x : M) → W x) :
     Submodule ℝ (((x : M) → TangentSpace I x) × ((x : M) → W x)) where
   carrier := {p | ContMDiff I I.tangent ∞ (fun x ↦ (⟨x, p.1 x⟩ : TangentBundle I M)) ∧
@@ -620,7 +659,7 @@ theorem mem_smoothVariations_iff {ψ : (x : M) → W x}
         ContMDiff I 𝓘(ℝ) ∞ fun x ↦ Complex.re ⟪Complex.I • ψ x, p.2 x⟫_ℂ :=
   Iff.rfl
 
-/-- The gauge row at coupling `t` of a smooth variation is a smooth function. -/
+/-- The gauge row at coupling {lean}`t` of a smooth variation is a smooth function. -/
 theorem contMDiff_gaugeAdjoint_smul_left (t : ℝ) {ψ : (x : M) → W x}
     (p : smoothVariations I ψ) : ContMDiff I 𝓘(ℝ) ∞ (gaugeAdjoint I (t • ψ) p.val) := by
   have hdiv : ContMDiff I 𝓘(ℝ) ∞ (divergence I p.val.1) :=
@@ -632,10 +671,12 @@ theorem contMDiff_gaugeAdjoint_smul_left (t : ℝ) {ψ : (x : M) → W x}
   simp [re_inner_real_smul_right]
 
 variable (I) in
-/-- The **gauge row at coupling `t`**, `(X, φ) ↦ d₀*_{t ψ}(X, φ) = 2 div X + t Re ⟪i ψ, φ⟫`, as a
-linear map from the smooth variations to the smooth functions. Its kernel is the slice at coupling
-`t`, the orthogonal complement of the gauge directions for the metric `⟨X, X'⟩ + t Re ⟪φ, φ'⟫`
-(`TauCeti.SeibergWitten.forall_gaugeAdjoint_smul_left_eq_zero_iff`). -/
+/-- The *gauge row at coupling {lean}`t`*,
+$`(X, \varphi) \mapsto {d_0^*}_{t \psi}(X, \varphi) = 2 \operatorname{div}(X) + t \operatorname{Re} \langle\!\langle i \psi, \varphi \rangle\!\rangle`,
+as a linear map from the smooth variations to the smooth functions. Its kernel is the slice at
+coupling {lean}`t`, the orthogonal complement of the gauge directions for the metric
+$`\langle X, X' \rangle + t \operatorname{Re} \langle\!\langle \varphi, \varphi' \rangle\!\rangle`
+({name}`TauCeti.SeibergWitten.forall_gaugeAdjoint_smul_left_eq_zero_iff`). -/
 def gaugeRow (t : ℝ) (ψ : (x : M) → W x) : smoothVariations I ψ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯ where
   toFun p := ⟨gaugeAdjoint I (t • ψ) p.val, contMDiff_gaugeAdjoint_smul_left t p⟩
   map_add' p q := ContMDiffMap.ext fun x ↦ gaugeAdjoint_add (t • ψ)
@@ -649,8 +690,9 @@ theorem gaugeRow_apply (t : ℝ) (ψ : (x : M) → W x) (p : smoothVariations I 
   (rfl)
 
 variable (I) in
-/-- The **infinitesimal gauge action** `f ↦ d₀ f = (-2 grad f, f • i ψ)` as a linear map from the
-smooth functions to the smooth variations, for a spinor field `ψ` with `|ψ|²` smooth. -/
+/-- The *infinitesimal gauge action*
+$`f \mapsto d_0 f = (-2 \operatorname{grad}(f), f \cdot i \psi)` as a linear map from the smooth
+functions to the smooth variations, for a spinor field {lean}`ψ` with $`|\psi|^2` smooth. -/
 def gaugeDirectionLinearMap (ψ : (x : M) → W x) (hψ : ContMDiff I 𝓘(ℝ) ∞ fun x ↦ ‖ψ x‖ ^ 2) :
     C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] smoothVariations I ψ where
   toFun f := ⟨gaugeDirection I ψ f, (contMDiff_mgradient_infty f.contMDiff).const_smul_section,
@@ -665,8 +707,11 @@ theorem coe_gaugeDirectionLinearMap (ψ : (x : M) → W x)
     (gaugeDirectionLinearMap I ψ hψ f).val = gaugeDirection I ψ f :=
   (rfl)
 
-/-- The **spinor pairing** `Re ⟪i ψ, φ⟫` of a smooth variation `(X, φ)`, as a smooth function. The
-gauge rows at two couplings differ by it: `d₀*_{t ψ} - d₀*_{s ψ} = (t - s) Re ⟪i ψ, ·⟫`. -/
+/-- The *spinor pairing* $`\operatorname{Re} \langle\!\langle i \psi, \varphi \rangle\!\rangle` of a
+smooth variation $`(X, \varphi)`, as a smooth function. The gauge rows at two couplings differ by
+it:
+$`{d_0^*}_{t \psi} - {d_0^*}_{s \psi} = (t - s) \operatorname{Re} \langle\!\langle i \psi, \cdot \rangle\!\rangle`.
+-/
 def spinorPairing {ψ : (x : M) → W x} (p : smoothVariations I ψ) : C^∞⟮I, M; ℝ⟯ :=
   ⟨fun x ↦ Complex.re ⟪Complex.I • ψ x, p.val.2 x⟫_ℂ, p.property.2⟩
 
@@ -677,7 +722,8 @@ theorem spinorPairing_apply {ψ : (x : M) → W x} (p : smoothVariations I ψ) (
     spinorPairing p x = Complex.re ⟪Complex.I • ψ x, p.val.2 x⟫_ℂ :=
   (rfl)
 
-/-- The gauge rows at couplings `t` and `s` differ by `t - s` times the spinor pairing. -/
+/-- The gauge rows at couplings {lean}`t` and {lean}`s` differ by $`t - s` times the spinor pairing.
+-/
 theorem gaugeRow_sub_gaugeRow (s t : ℝ) {ψ : (x : M) → W x} (p : smoothVariations I ψ) :
     gaugeRow I t ψ p - gaugeRow I s ψ p = (t - s) • spinorPairing p :=
   ContMDiffMap.ext fun x ↦ by
@@ -692,8 +738,8 @@ variable [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   [MeasurableSpace M] [BorelSpace M] [PreconnectedSpace M]
 
-/-- The gauge row at coupling `t` composed with the gauge action is the gauge-fixing Laplacian
-at coupling `t` (`TauCeti.SeibergWitten.gaugeLaplacianEquiv`). -/
+/-- The gauge row at coupling {lean}`t` composed with the gauge action is the gauge-fixing Laplacian
+at coupling {lean}`t` ({name}`TauCeti.SeibergWitten.gaugeLaplacianEquiv`). -/
 theorem gaugeRow_comp_gaugeDirectionLinearMap {t : ℝ} (ht : 0 < t) {ψ : (x : M) → W x}
     (hψ : ContMDiff I 𝓘(ℝ) ∞ fun x ↦ ‖ψ x‖ ^ 2) (hψ₀ : ∃ x, ψ x ≠ 0) :
     gaugeRow I t ψ ∘ₗ gaugeDirectionLinearMap I ψ hψ =
@@ -702,8 +748,8 @@ theorem gaugeRow_comp_gaugeDirectionLinearMap {t : ℝ} (ht : 0 < t) {ψ : (x : 
 
 omit [I.Boundaryless] [T2Space M] [CompactSpace M] [MeasurableSpace M] [BorelSpace M]
   [PreconnectedSpace M] in
-/-- The gauge action corestricted into a space `V` of smooth variations containing the gauge
-directions, followed by the inclusion of `V` back into the smooth variations, is the gauge
+/-- The gauge action corestricted into a space {lean}`V` of smooth variations containing the gauge
+directions, followed by the inclusion of {lean}`V` back into the smooth variations, is the gauge
 action. -/
 private theorem inclusion_comp_codRestrict_gaugeDirectionLinearMap {ψ : (x : M) → W x}
     (hψ : ContMDiff I 𝓘(ℝ) ∞ fun x ↦ ‖ψ x‖ ^ 2)
@@ -715,9 +761,9 @@ private theorem inclusion_comp_codRestrict_gaugeDirectionLinearMap {ψ : (x : M)
       gaugeDirectionLinearMap I ψ hψ :=
   LinearMap.ext fun f ↦ Subtype.ext (by simp)
 
-/-- The gauge row at coupling `t` on a space `V` of smooth variations containing the gauge
-directions, composed with the gauge action into `V`, is the gauge-fixing Laplacian at coupling
-`t`. -/
+/-- The gauge row at coupling {lean}`t` on a space {lean}`V` of smooth variations containing the
+gauge directions, composed with the gauge action into {lean}`V`, is the gauge-fixing Laplacian at
+coupling {lean}`t`. -/
 private theorem gaugeRow_comp_inclusion_comp_codRestrict {t : ℝ} (ht : 0 < t)
     {ψ : (x : M) → W x} (hψ : ContMDiff I 𝓘(ℝ) ∞ fun x ↦ ‖ψ x‖ ^ 2) (hψ₀ : ∃ x, ψ x ≠ 0)
     {V : Submodule ℝ (((x : M) → TangentSpace I x) × ((x : M) → W x))}
@@ -729,17 +775,19 @@ private theorem gaugeRow_comp_inclusion_comp_codRestrict {t : ℝ} (ht : 0 < t)
   rw [LinearMap.comp_assoc, inclusion_comp_codRestrict_gaugeDirectionLinearMap,
     gaugeRow_comp_gaugeDirectionLinearMap ht hψ hψ₀]
 
-/-- **The gauge rows at positive couplings are gauge rows.** On a closed connected manifold, for
-`t > 0` and a spinor field `ψ` that does not vanish identically with `|ψ|²` smooth, let `V` be a
-space of smooth variations containing the gauge directions (for instance all of them,
-`V = TauCeti.SeibergWitten.smoothVariations I ψ`). Then the gauge row at coupling `t` on `V`
-composed with the gauge action into `V`, `d₀*_{t ψ} d₀`, is bijective on the smooth functions. So
-for every linear map `d₁` on `V` vanishing on the gauge directions, the gauge-fixed operators
-`(d₀*_{s ψ}, d₁)` and `(d₀*_{t ψ}, d₁)` at two positive couplings have canonically isomorphic
-determinant lines (`LinearMap.gaugeFixedDetLineEquiv`), which are lines when `ker d₁ ⧸ range d₀`
-and the cokernel of `d₁` are finite-dimensional. Taubes's charge-one slice is the slice at coupling
-`2` and the slice of the metric `|A'|² + Re ⟪Ψ', Ψ'⟫` on determinant connections and spinors is
-the slice at coupling `1` (`TauCeti.SeibergWitten.gaugeAdjoint_two_smul_smul_prodMk_two_smul_smul`).
+/-- *The gauge rows at positive couplings are gauge rows.* On a closed connected manifold, for
+$`t > 0` and a spinor field {lean}`ψ` that does not vanish identically with $`|\psi|^2` smooth, let
+{lean}`V` be a space of smooth variations containing the gauge directions (for instance all of them,
+{lean}`V = TauCeti.SeibergWitten.smoothVariations I ψ`). Then the gauge row at coupling {lean}`t` on
+{lean}`V` composed with the gauge action into {lean}`V`, $`{d_0^*}_{t \psi} d_0`, is bijective on
+the smooth functions. So for every linear map $`d_1` on {lean}`V` vanishing on the gauge directions,
+the gauge-fixed operators $`({d_0^*}_{s \psi}, d_1)` and $`({d_0^*}_{t \psi}, d_1)` at two positive
+couplings have canonically isomorphic determinant lines ({name}`LinearMap.gaugeFixedDetLineEquiv`),
+which are lines when $`\ker d_1 / \operatorname{range} d_0` and the cokernel of $`d_1` are
+finite-dimensional. Taubes's charge-one slice is the slice at coupling $`2` and the slice of the
+metric $`|A'|^2 + \operatorname{Re} \langle\!\langle \Psi', \Psi' \rangle\!\rangle` on determinant
+connections and spinors is the slice at coupling $`1`
+({name}`TauCeti.SeibergWitten.gaugeAdjoint_two_smul_smul_prodMk_two_smul_smul`).
 -/
 theorem bijective_gaugeRow_comp_inclusion_comp_codRestrict {t : ℝ} (ht : 0 < t)
     {ψ : (x : M) → W x} (hψ : ContMDiff I 𝓘(ℝ) ∞ fun x ↦ ‖ψ x‖ ^ 2) (hψ₀ : ∃ x, ψ x ≠ 0)
@@ -751,12 +799,15 @@ theorem bijective_gaugeRow_comp_inclusion_comp_codRestrict {t : ℝ} (ht : 0 < t
   rw [gaugeRow_comp_inclusion_comp_codRestrict ht hψ hψ₀ hV hd₀]
   exact (gaugeLaplacianEquiv I M ht hψ hψ₀).bijective
 
-/-- **Changing the slice of the gauge-fixed operator.** Let `s, t > 0`, let `ψ` not vanish
-identically with `|ψ|²` smooth, let `V` be a space of smooth variations containing the gauge
-directions, and let `d₁` be a linear map on `V` vanishing on the gauge directions. The isomorphism
-between the kernels of the gauge-fixed operators `(d₀*_{s ψ}, d₁)` and `(d₀*_{t ψ}, d₁)` underlying
-`LinearMap.gaugeFixedDetLineEquiv` sends `p = (X, φ)` to `p - d₀ f`, where `f` solves the
-gauge-fixing equation at coupling `t`, `d₀*_{t ψ} d₀ f = (t - s) Re ⟪i ψ, φ⟫`. -/
+/-- *Changing the slice of the gauge-fixed operator.* Let $`s, t > 0`, let {lean}`ψ` not vanish
+identically with $`|\psi|^2` smooth, let {lean}`V` be a space of smooth variations containing the
+gauge directions, and let {lean}`d₁` be a linear map on {lean}`V` vanishing on the gauge directions.
+The isomorphism between the kernels of the gauge-fixed operators $`({d_0^*}_{s \psi}, d_1)` and
+$`({d_0^*}_{t \psi}, d_1)` underlying {name}`LinearMap.gaugeFixedDetLineEquiv` sends
+$`p = (X, \varphi)` to $`p - d_0 f`, where $`f` solves the gauge-fixing equation at coupling
+{lean}`t`,
+$`{d_0^*}_{t \psi} d_0 f = (t - s) \operatorname{Re} \langle\!\langle i \psi, \varphi \rangle\!\rangle`.
+-/
 theorem coe_gaugeFixedKerEquiv_trans_symm_gaugeRow {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
     {ψ : (x : M) → W x} (hψ : ContMDiff I 𝓘(ℝ) ∞ fun x ↦ ‖ψ x‖ ^ 2) (hψ₀ : ∃ x, ψ x ≠ 0)
     {V : Submodule ℝ (((x : M) → TangentSpace I x) × ((x : M) → W x))}

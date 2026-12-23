@@ -10,57 +10,67 @@ public import TauCeti.Analysis.PDE.SeibergWitten.DiscCharge.Basic
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Normed.Module.Alternating.Bilinear
 import TauCeti.Topology.Discrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stabilization of the disc charges along a submersive family of discs
 
-Let `(bₖ, αₖ)` be a family of abelian Higgs pairs on a finite-dimensional real vector space `E`,
-along a filter `l`, with cutoff currents `Θₖ = i F_{bₖ} + d(χ(|αₖ|²) τₖ)`
-(`TauCeti.SeibergWitten.cutoffCurrent`), and let `σ` be a smooth disc whose boundary circle lies
-in the vacuum region `{χ(|αₖ|²) = 1}`. Its charge `∫_D σ^* Θₖ` is `2π` times an integer
-(`TauCeti.SeibergWitten.exists_int_integral_cutoffCurrent_comp_closedBall`). When the coefficients
-of the `Θₖ` converge as distributions these integers are eventually constant: in a chart this
-follows by averaging over the translated discs `σ + p`
-(`TauCeti.SeibergWitten.exists_int_eventually_integral_cutoffCurrent_comp_closedBall_eq`).
+Let $`(b_k, \alpha_k)` be a family of abelian Higgs pairs on a finite-dimensional real vector space
+$`E`, along a filter $`l`, with cutoff currents
+$`\Theta_k = i F_{b_k} + d(\chi(|\alpha_k|^2) \tau_k)`
+({name}`TauCeti.SeibergWitten.cutoffCurrent`), and let $`\sigma` be a smooth disc whose boundary
+circle lies in the vacuum region $`\{\chi(|\alpha_k|^2) = 1\}`. Its charge
+$`\int_D \sigma^* \Theta_k` is $`2\pi` times an integer
+({name}`TauCeti.SeibergWitten.exists_int_integral_cutoffCurrent_comp_closedBall`). When the
+coefficients of the $`\Theta_k` converge as distributions these integers are eventually constant: in
+a chart this follows by averaging over the translated discs $`\sigma + p`
+({name}`TauCeti.SeibergWitten.exists_int_eventually_integral_cutoffCurrent_comp_closedBall_eq`).
 
-This file proves the stabilization for an arbitrary family of discs `σ_p = F (p, ·)` through `σ`,
-indexed by parameters `p` in a finite-dimensional space `X`, that is smooth and a submersion on an
-open set `Ω ⊆ X × ℂ`: the form in which Taubes moves a disc of a manifold by the flows of finitely
-many vector fields spanning the tangent spaces along it. Outside `Ω` the family need not be smooth,
-so the results apply chart by chart. The hypotheses are:
+This file proves the stabilization for an arbitrary family of discs $`\sigma_p = F (p, \cdot)`
+through $`\sigma`, indexed by parameters $`p` in a finite-dimensional space $`X`, that is smooth and
+a submersion on an open set $`\Omega \subseteq X \times \mathbb{C}`: the form in which Taubes moves
+a disc of a manifold by the flows of finitely many vector fields spanning the tangent spaces along
+it. Outside $`\Omega` the family need not be smooth, so the results apply chart by chart. The
+hypotheses are:
 
-* a weight `ρ` of integral one on parameters and a cutoff `ψ` on the source plane, equal to `1` on
-  the closed disc `D` of the charge, with `supp ρ × supp ψ` inside `Ω`;
-* a preconnected set `S` of parameters containing `supp ρ` and the parameter `p₀` of `σ`, whose
-  discs `σ_p` are `C²` and depend continuously on `p` along the boundary circle;
-* a **vacuum collar**: eventually along `l`, for every `p ∈ S`, every point of `supp ψ` outside the
-  open disc is mapped by `σ_p` into the vacuum region, where `χ = 1` near `|αₖ|²`;
-* convergence of the coefficients `Θₖ(y)(v, w)` as distributions.
+* a weight $`\rho` of integral one on parameters and a cutoff $`\psi` on the source plane, equal to
+  $`1` on the closed disc $`D` of the charge, with
+  $`\operatorname{supp}(\rho) \times \operatorname{supp}(\psi)` inside $`\Omega`;
+* a preconnected set $`S` of parameters containing $`\operatorname{supp}(\rho)` and the parameter
+  $`p_0` of $`\sigma`, whose discs $`\sigma_p` are $`C^2` and depend continuously on $`p` along the
+  boundary circle;
+* a *vacuum collar*: eventually along $`l`, for every $`p \in S`, every point of
+  $`\operatorname{supp}(\psi)` outside the open disc is mapped by $`\sigma_p` into the vacuum
+  region, where $`\chi = 1` near $`|\alpha_k|^2`;
+* convergence of the coefficients $`\Theta_k(y)(v, w)` as distributions.
 
-Then the charges of `σ` are eventually `2π n` for one integer `n` (`TauCeti.SeibergWitten.`
-`exists_int_eventually_integral_cutoffCurrent_comp_closedBall_eq_of_submersion`), and they are
-eventually `0` when the coefficients tend to `0` (`TauCeti.SeibergWitten.`
-`eventually_integral_cutoffCurrent_comp_closedBall_eq_zero_of_submersion`).
+Then the charges of $`\sigma` are eventually $`2\pi n` for one integer $`n` (TauCeti.SeibergWitten.
+{forward (full := TauCeti.SeibergWitten.exists_int_eventually_integral_cutoffCurrent_comp_closedBall_eq_of_submersion)}`exists_int_eventually_integral_cutoffCurrent_comp_closedBall_eq_of_submersion`),
+and they are eventually $`0` when the coefficients tend to $`0` (TauCeti.SeibergWitten.
+{forward (full := TauCeti.SeibergWitten.eventually_integral_cutoffCurrent_comp_closedBall_eq_zero_of_submersion)}`eventually_integral_cutoffCurrent_comp_closedBall_eq_zero_of_submersion`).
 
-The proof combines three facts. The collar puts the boundary circle of every disc `σ_p`, `p ∈ S`,
-in the vacuum, so by homotopy invariance all these discs carry the charge of `σ`
-(`TauCeti.SeibergWitten.integral_cutoffCurrent_comp_closedBall_eq_of_continuousOn`). The cutoff
-current vanishes on the collar (`TauCeti.SeibergWitten.cutoffCurrent_eq_zero`), so the smoothed
-pairing `∫ ψ(z) σ_p^* Θₖ` is the charge of `σ_p` on `D`. And a pairing
-common to the discs of a submersive family over the support of `ρ` is a pairing of `Θₖ` with fixed
-test functions, the mollified disc (`TauCeti.exists_int_eventually_eq_mul_of_discFamily`).
+The proof combines three facts. The collar puts the boundary circle of every disc $`\sigma_p`,
+$`p \in S`, in the vacuum, so by homotopy invariance all these discs carry the charge of $`\sigma`
+({name}`TauCeti.SeibergWitten.integral_cutoffCurrent_comp_closedBall_eq_of_continuousOn`). The
+cutoff current vanishes on the collar ({name}`TauCeti.SeibergWitten.cutoffCurrent_eq_zero`), so the
+smoothed pairing $`\int \psi(z) \, \sigma_p^* \Theta_k` is the charge of $`\sigma_p` on $`D`. And a
+pairing common to the discs of a submersive family over the support of $`\rho` is a pairing of
+$`\Theta_k` with fixed test functions, the mollified disc
+({name}`TauCeti.exists_int_eventually_eq_mul_of_discFamily`).
 
 ## Main results
 
-* `TauCeti.SeibergWitten.`
-  `exists_int_eventually_integral_cutoffCurrent_comp_closedBall_eq_of_submersion`: stabilization of
-  the integer charges along a submersive family.
-* `TauCeti.SeibergWitten.eventually_integral_cutoffCurrent_comp_closedBall_eq_zero_of_submersion`:
-  their vanishing when the coefficients tend to `0`.
+* TauCeti.SeibergWitten.
+  {forward (full := TauCeti.SeibergWitten.exists_int_eventually_integral_cutoffCurrent_comp_closedBall_eq_of_submersion)}`exists_int_eventually_integral_cutoffCurrent_comp_closedBall_eq_of_submersion`:
+  stabilization of the integer charges along a submersive family.
+* {forward}`TauCeti.SeibergWitten.eventually_integral_cutoffCurrent_comp_closedBall_eq_zero_of_submersion`:
+  their vanishing when the coefficients tend to $`0`.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, §5 (Proposition 5.6) and §6 (Lemma 6.2).
 -/
 
@@ -76,11 +86,12 @@ namespace TauCeti.SeibergWitten
 variable {χ : ℝ → ℝ} {X E : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
   [NormedAddCommGroup E] [NormedSpace ℝ E] {F : X × ℂ → E}
 
-/-- **The smoothed pairing of a disc with a vacuum collar is its charge.** Let `ψ` equal `1` on
-the closed disc `D` of radius `r` about `z₀`, and suppose that `σ = F (p, ·)` maps every point of
-`supp ψ` outside the open disc into the vacuum region, where `χ = 1` near `|α|²`. Then the
-pairing `∫ ψ(z) Θ(σ z)(∂ₛσ z, ∂ₜσ z) dz` of the cutoff current `Θ` with `σ` smoothed by `ψ` is the
-charge `∫_D σ^* Θ`. -/
+/-- *The smoothed pairing of a disc with a vacuum collar is its charge.* Let {lean}`ψ` equal $`1` on
+the closed disc $`D` of radius {lean}`r` about {lean}`z₀`, and suppose that $`\sigma = F (p, \cdot)`
+maps every point of $`\operatorname{supp}(\psi)` outside the open disc into the vacuum region, where
+$`\chi = 1` near $`|\alpha|^2`. Then the pairing
+$`\int \psi(z) \, \Theta(\sigma(z))(\partial_s \sigma(z), \partial_t \sigma(z)) \, dz` of the cutoff
+current $`\Theta` with $`\sigma` smoothed by {lean}`ψ` is the charge $`\int_D \sigma^* \Theta`. -/
 private theorem integral_mul_cutoffCurrent_eq_setIntegral {α : E → ℂ}
     {b : E → E [⋀^Fin 1]→L[ℝ] ℝ} {z₀ : ℂ} {r : ℝ} (hα : ContDiff ℝ 2 α) (hχ₀ : χ =ᶠ[𝓝 0] 0)
     {ψ : ℂ → ℝ} (hψ : ∀ z ∈ Metric.closedBall z₀ r, ψ z = 1) {p : X}
@@ -115,8 +126,9 @@ variable [FiniteDimensional ℝ X] [MeasurableSpace X] [BorelSpace X] [FiniteDim
 
 omit [FiniteDimensional ℝ X] [MeasurableSpace X] [BorelSpace X] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] in
-/-- Eventually along `l`, all the discs of the family over the support of `ρ` carry the charge of
-`F (p₀, ·)`, as their smoothed pairings, and this charge is `2π` times an integer. -/
+/-- Eventually along {lean}`l`, all the discs of the family over the support of {lean}`ρ` carry the
+charge of $`F (p_0, \cdot)`, as their smoothed pairings, and this charge is $`2\pi` times an
+integer. -/
 private theorem eventually_forall_integral_mul_cutoffCurrent_eq (hr : 0 ≤ r)
     (hα : ∀ k, ContDiff ℝ 2 (α k)) (hb : ∀ k, ContDiff ℝ 1 (b k)) (hχ : ContDiff ℝ 1 χ)
     (hχ₀ : χ =ᶠ[𝓝 0] 0) (hF : ContDiffOn ℝ ∞ F Ω) (hUO : (U : Set X) ×ˢ (O : Set ℂ) ⊆ Ω)
@@ -157,16 +169,19 @@ private theorem eventually_forall_integral_mul_cutoffCurrent_eq (hr : 0 ≤ r)
       hχ₀ (hσ p₀ hp₀) (hbd p₀ hp₀)
     exact ⟨n, hn⟩
 
-/-- **Stabilization of the disc charges along a submersive family.** Let `F : X × ℂ → E` be a
-family of discs through `σ = F (p₀, ·)`, smooth and submersive on an open set `Ω ⊆ X × ℂ`. Let `ρ`
-be a weight of integral one on an open set `U` of parameters and `ψ` a cutoff on an open set
-`O ⊆ ℂ`, equal to `1` on the closed disc `D` of radius `r` about `z₀`, with `U × O ⊆ Ω`, and let `S`
-be a preconnected set of parameters containing `p₀` and the support of `ρ`, whose discs `F (p, ·)`
-are `C²` and with `F` continuous on `S × ∂D`. Suppose that eventually
-along `l` every disc `F (p, ·)`, `p ∈ S`, maps the points of `supp ψ` outside the open disc into the
-vacuum region, where `χ = 1` near `|αₖ|²`, and that the coefficients of the cutoff currents `Θₖ`
-converge as distributions. Then the integer charges of `σ` are eventually constant: there is an
-integer `n` with `∫_D σ^* Θₖ = 2π n` eventually along `l`. -/
+/-- *Stabilization of the disc charges along a submersive family.* Let
+$`F : X \times \mathbb{C} \to E` be a family of discs through $`\sigma = F (p_0, \cdot)`, smooth and
+submersive on an open set $`\Omega \subseteq X \times \mathbb{C}`. Let {lean}`ρ` be a weight of
+integral one on an open set {lean}`U` of parameters and {lean}`ψ` a cutoff on an open set
+$`O \subseteq \mathbb{C}`, equal to $`1` on the closed disc $`D` of radius {lean}`r` about
+{lean}`z₀`, with $`U \times O \subseteq \Omega`, and let {lean}`S` be a preconnected set of
+parameters containing {lean}`p₀` and the support of {lean}`ρ`, whose discs $`F (p, \cdot)` are
+$`C^2` and with {lean}`F` continuous on $`S \times \partial D`. Suppose that eventually along
+{lean}`l` every disc $`F (p, \cdot)`, $`p \in S`, maps the points of $`\operatorname{supp}(\psi)`
+outside the open disc into the vacuum region, where $`\chi = 1` near $`|\alpha_k|^2`, and that the
+coefficients of the cutoff currents $`\Theta_k` converge as distributions. Then the integer charges
+of $`\sigma` are eventually constant: there is an integer $`n` with
+$`\int_D \sigma^* \Theta_k = 2\pi n` eventually along {lean}`l`. -/
 theorem exists_int_eventually_integral_cutoffCurrent_comp_closedBall_eq_of_submersion
     (hα : ∀ k, ContDiff ℝ 2 (α k)) (hb : ∀ k, ContDiff ℝ 1 (b k))
     (hχ : ContDiff ℝ 1 χ) (hχ₀ : χ =ᶠ[𝓝 0] 0) (hF : ContDiffOn ℝ ∞ F Ω)
@@ -192,11 +207,11 @@ theorem exists_int_eventually_integral_cutoffCurrent_comp_closedBall_eq_of_subme
     (fun φ m ↦ hlim φ φ.contDiff φ.hasCompactSupport m) hUO ρ ψ hρ₁ (h.mono fun _ hk ↦ hk.1)
     (h.mono fun _ hk ↦ hk.2)
 
-/-- **Vanishing of the disc charges along a submersive family.** Under the hypotheses of
-`TauCeti.SeibergWitten.`
-`exists_int_eventually_integral_cutoffCurrent_comp_closedBall_eq_of_submersion`, suppose that
-the coefficients of the cutoff currents `Θₖ` tend to `0` as distributions. Then the integer
-charges of `σ = F (p₀, ·)` are eventually `0`. -/
+/-- *Vanishing of the disc charges along a submersive family.* Under the hypotheses of
+TauCeti.SeibergWitten.
+{name}`exists_int_eventually_integral_cutoffCurrent_comp_closedBall_eq_of_submersion`, suppose that
+the coefficients of the cutoff currents $`\Theta_k` tend to $`0` as distributions. Then the integer
+charges of $`\sigma = F (p_0, \cdot)` are eventually $`0`. -/
 theorem eventually_integral_cutoffCurrent_comp_closedBall_eq_zero_of_submersion
     (hα : ∀ k, ContDiff ℝ 2 (α k)) (hb : ∀ k, ContDiff ℝ 1 (b k))
     (hχ : ContDiff ℝ 1 χ) (hχ₀ : χ =ᶠ[𝓝 0] 0) (hF : ContDiffOn ℝ ∞ F Ω)

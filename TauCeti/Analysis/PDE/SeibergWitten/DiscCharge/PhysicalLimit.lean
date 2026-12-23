@@ -10,51 +10,56 @@ public import TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.Defect.Limit
 import TauCeti.MeasureTheory.Function.VagueCompactness
 import TauCeti.Order.CompleteLattice.Basic
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zero sets, framed charges, cutoff currents and defect measures along one subsequence
 
-Consider solutions of the Seiberg–Witten equations at parameters `r k → ∞`, written in a flat
-chart `E` of dimension four with an additive Haar measure `μ`: a connection `a = i b k`, the
-section `α k` and the off-diagonal component `β k` of the normalized spinor. Taubes's passage
-from these solutions to pseudoholomorphic curves takes, along a single subsequence, the limits of
-four objects attached to them:
+Consider solutions of the Seiberg–Witten equations at parameters $`r k \to \infty`, written in a
+flat chart $`E` of dimension four with an additive Haar measure $`\mu`: a connection $`a = i b k`,
+the section $`\alpha k` and the off-diagonal component $`\beta k` of the normalized spinor. Taubes's
+passage from these solutions to pseudoholomorphic curves takes, along a single subsequence, the
+limits of four objects attached to them:
 
-* the zero sets `(α k)⁻¹(0)`, in the sense of Kuratowski (`TauCeti.IsKuratowskiLimit`), with
-  limit a closed set `Z`;
-* the cutoff currents `Θ k = i F_{b k} + d(χ(|α k|²) τ k)`
-  (`TauCeti.SeibergWitten.cutoffCurrent`), as distributions;
-* the framed charges of discs, which then form a zero-charge limit with support `Z`
-  (`TauCeti.IsZeroChargeLimit`);
-* the defect measures `(r k / 4) |1 - |α k|² - |β k|²| μ`
-  (`TauCeti.SeibergWitten.defectMeasure`), vaguely, with limit `ν`, which has quadratic lower
-  density at the points of `Z`, so that `Z` has locally finite two-dimensional Hausdorff measure.
+* the zero sets $`(\alpha k)^{-1}(0)`, in the sense of Kuratowski
+  ({name}`TauCeti.IsKuratowskiLimit`), with limit a closed set $`Z`;
+* the cutoff currents $`\Theta k = i F_{b k} + d(\chi(|\alpha k|^2) \tau k)`
+  ({name}`TauCeti.SeibergWitten.cutoffCurrent`), as distributions;
+* the framed charges of discs, which then form a zero-charge limit with support $`Z`
+  ({name}`TauCeti.IsZeroChargeLimit`);
+* the defect measures $`(r k / 4) |1 - |\alpha k|^2 - |\beta k|^2| \mu`
+  ({name}`TauCeti.SeibergWitten.defectMeasure`), vaguely, with limit $`\nu`, which has quadratic
+  lower density at the points of $`Z`, so that $`Z` has locally finite two-dimensional Hausdorff
+  measure.
 
 This file extracts that subsequence
-(`TauCeti.SeibergWitten.exists_strictMono_isZeroChargeLimit_and_tendsto_integral_defectMeasure`).
-Unlike `TauCeti.SeibergWitten.exists_strictMono_isKuratowskiLimit_and_isZeroChargeLimit`, which
-assumes that the currents converge along the whole sequence, it derives their convergence along
-the subsequence from a bound on the integrals `∫_K ‖Θ k‖` over compact sets `K`, independent of
-`k`, by vague compactness
-(`TauCeti.exists_subseq_tendsto_integral_smul_of_iSup_lintegral_ne_top`). For
-solutions of the large-parameter equations such a bound is Taubes's `r`-independent mass bound
-for the cutoff current (`TauCeti.SeibergWitten.integral_norm_le_of_inner_ιMulti_eq`). The other
-inputs are those of the two limit theorems combined here: Taubes's off-zero bound on the vacuum
-defect, which puts the complement of `Z` eventually in the vacuum region, and the mass bounds,
-coarse bounds and monotonicity of the defect energy, which give the density of `ν`
-(`TauCeti.SeibergWitten.`
-`exists_strictMono_tendsto_integral_defectMeasure_and_le_measure_closedBall`).
+({forward}`TauCeti.SeibergWitten.exists_strictMono_isZeroChargeLimit_and_tendsto_integral_defectMeasure`).
+Unlike {name}`TauCeti.SeibergWitten.exists_strictMono_isKuratowskiLimit_and_isZeroChargeLimit`,
+which assumes that the currents converge along the whole sequence, it derives their convergence
+along the subsequence from a bound on the integrals $`\int_K \|\Theta k\|` over compact sets $`K`,
+independent of $`k`, by vague compactness
+({name}`TauCeti.exists_subseq_tendsto_integral_smul_of_iSup_lintegral_ne_top`). For solutions of the
+large-parameter equations such a bound is Taubes's $`r`-independent mass bound for the cutoff
+current
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.CurrentMass")}`TauCeti.SeibergWitten.integral_norm_le_of_inner_ιMulti_eq`).
+The other inputs are those of the two limit theorems combined here: Taubes's off-zero bound on the
+vacuum defect, which puts the complement of $`Z` eventually in the vacuum region, and the mass
+bounds, coarse bounds and monotonicity of the defect energy, which give the density of $`\nu`
+(namespace TauCeti.SeibergWitten,
+{name (full := TauCeti.SeibergWitten.exists_strictMono_tendsto_integral_defectMeasure_and_le_measure_closedBall)}`exists_strictMono_tendsto_integral_defectMeasure_and_le_measure_closedBall`).
 
 ## Main results
 
-* `TauCeti.SeibergWitten.exists_strictMono_isZeroChargeLimit_and_tendsto_integral_defectMeasure`:
-  along one subsequence the zero sets converge to `Z`, the framing sections form a zero-charge
-  limit with support `Z`, the cutoff currents converge as distributions, and the defect measures
-  converge vaguely to a locally finite measure with quadratic lower density on `Z`.
+* {forward}`TauCeti.SeibergWitten.exists_strictMono_isZeroChargeLimit_and_tendsto_integral_defectMeasure`:
+  along one subsequence the zero sets converge to $`Z`, the framing sections form a zero-charge
+  limit with support $`Z`, the cutoff currents converge as distributions, and the defect measures
+  converge vaguely to a locally finite measure with quadratic lower density on $`Z`.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Lemma 5.2, Proposition 5.6 and Lemma 6.2.
 -/
 
@@ -68,31 +73,36 @@ namespace TauCeti.SeibergWitten
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] {χ : ℝ → ℝ}
 
-/-- **The physical limits along one subsequence.** Let `E` be a flat chart of dimension four with
-an additive Haar measure `μ`, and let `(b k, α k, β k)` be fields at parameters `r k → ∞`, with
-`α k` of class `C²`, `b k` of class `C¹`, and cutoff currents `Θ k` built with a `C¹` cutoff `χ`
-vanishing near `0` and equal to one above `σ < 1`. Suppose that:
+/-- *The physical limits along one subsequence.* Let {lean}`E` be a flat chart of dimension four
+with an additive Haar measure {lean}`μ`, and let $`(b k, \alpha k, \beta k)` be fields at parameters
+$`r k \to \infty`, with $`\alpha k` of class $`C^2`, $`b k` of class $`C^1`, and cutoff currents
+$`\Theta k` built with a $`C^1` cutoff {lean}`χ` vanishing near $`0` and equal to one above
+$`\sigma < 1`. Suppose that:
 
-* for `h k → 0⁺`, Taubes's off-zero bound
-  `max (1 - |α k|²) 0 ≤ (C / r k) max (1 - |α k|²) 0 + C / r k + C exp (-c R / h k)` eventually
-  holds at every point where `|α k|² ≤ σ`, for every radius `R ≥ c₀ h k` of a ball about that point
-  missing the zeros of `α k`;
-* the integrals `∫_K ‖Θ k‖ dμ` over each compact set `K` are bounded independently of `k`;
-* the defect measures `μ_k = (r k / 4) |1 - |α k|² - |β k|²| μ` of each compact set are bounded
-  independently of `k`;
-* every point has a neighbourhood `U` and constants `C, C', C₁, K ≥ 0`, `c₀, σ₀ > 0` such that
-  eventually, on `U`, the coarse bounds `|α|² ≤ 1 + C / r`, `|β|² ≤ (C / r) w₊ + C / r²` and
-  `|∇_a α|² ≤ C r w₊ + C` hold, with `w₊ = max (1 - |α|²) 0`, and at every zero `y ∈ U` of `α k`
-  the defect energy `E(σ) = μ_k (closedBall y σ)` satisfies Taubes's differential inequality
-  `E(σ) ≤ (σ / 2) (1 + C' σ) (1 + C₁ (r k)^(-1/2)) E'(σ) + K σ⁴` at almost every
-  `σ ∈ (c₀ (r k)^(-1/2), σ₀)`.
+* for $`h k \to 0^+`, Taubes's off-zero bound
+  $`\max(1 - |\alpha k|^2, 0) \le (C / r k) \max(1 - |\alpha k|^2, 0) + C / r k + C \exp(-c R / h k)`
+  eventually holds at every point where $`|\alpha k|^2 \le \sigma`, for every radius
+  $`R \ge c_0 h k` of a ball about that point missing the zeros of $`\alpha k`;
+* the integrals $`\int_K \|\Theta k\| \, d\mu` over each compact set $`K` are bounded independently
+  of $`k`;
+* the defect measures $`\mu_k = (r k / 4) |1 - |\alpha k|^2 - |\beta k|^2| \mu` of each compact set
+  are bounded independently of $`k`;
+* every point has a neighbourhood $`U` and constants $`C, C', C_1, K \ge 0`, $`c_0, \sigma_0 > 0`
+  such that eventually, on $`U`, the coarse bounds $`|\alpha|^2 \le 1 + C / r`,
+  $`|\beta|^2 \le (C / r) w_+ + C / r^2` and $`|\nabla_a \alpha|^2 \le C r w_+ + C` hold, with
+  $`w_+ = \max(1 - |\alpha|^2, 0)`, and at every zero $`y \in U` of $`\alpha k` the defect energy
+  $`E(\sigma) = \mu_k(\operatorname{closedBall}(y, \sigma))` satisfies Taubes's differential
+  inequality
+  $`E(\sigma) \le (\sigma / 2) (1 + C' \sigma) (1 + C_1 (r k)^{-1/2}) E'(\sigma) + K \sigma^4` at
+  almost every $`\sigma \in (c_0 (r k)^{-1/2}, \sigma_0)`.
 
-Then there are a subsequence `φ`, a set `Z` and a locally finite measure `ν` such that along `φ`
-the zero sets of `α k` converge to `Z` in the sense of Kuratowski, the framing sections `α k`
-form a zero-charge limit with support `Z`, the integrals `∫ g • Θ k dμ` converge for every
-continuous compactly supported `g`, and the defect measures converge vaguely to `ν`; every point
-has a neighbourhood `V` and constants `c, ρ₀ > 0` with `ν (closedBall y ρ) ≥ c ρ²` for
-`y ∈ Z ∩ V` and `0 < ρ ≤ ρ₀`; and `Z` has locally finite two-dimensional Hausdorff measure. -/
+Then there are a subsequence $`\varphi`, a set $`Z` and a locally finite measure $`\nu` such that
+along $`\varphi` the zero sets of $`\alpha k` converge to $`Z` in the sense of Kuratowski, the
+framing sections $`\alpha k` form a zero-charge limit with support $`Z`, the integrals
+$`\int g \cdot \Theta k \, d\mu` converge for every continuous compactly supported $`g`, and the
+defect measures converge vaguely to $`\nu`; every point has a neighbourhood $`V` and constants
+$`c, \rho_0 > 0` with $`\nu(\operatorname{closedBall}(y, \rho)) \ge c(\rho^2)` for $`y \in Z \cap V`
+and $`0 < \rho \le \rho_0`; and $`Z` has locally finite two-dimensional Hausdorff measure. -/
 theorem exists_strictMono_isZeroChargeLimit_and_tendsto_integral_defectMeasure
     (hE : finrank ℝ E = 4) {μ : Measure E} [μ.IsAddHaarMeasure] {α : ℕ → C(E, ℂ)}
     {b : ℕ → E → E [⋀^Fin 1]→L[ℝ] ℝ} {β : ℕ → E → F} {r h : ℕ → ℝ}

@@ -10,92 +10,98 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Associated.CovariantDerivat
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Dirac.DifferentialOperator
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Dirac.Prod
 public import TauCeti.Geometry.Manifold.VectorBundle.SpinC.Connection.Translate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `Spinᶜ` Dirac operator of a Riemannian four-manifold
+# The $`\operatorname{Spin}^c` Dirac operator of a Riemannian four-manifold
 
-Let `B` be a Riemannian four-manifold, `s` a `Spinᶜ` structure on its tangent bundle with
-half-spinor bundles `W⁺ = W^1` and `W⁻ = W^{-1}` (`TauCeti.SpinCStructure.halfSpinorBundle`),
-`∇` a metric connection on `TB`, such as the Levi-Civita connection, and `A'` a connection form on
-the determinant circle bundle of `s`. They give the `Spinᶜ` connection `∇_A` on
-`W = W⁺ ⊕ W⁻` (`TauCeti.SpinCStructure.spinorCovariantDerivative`), Clifford compatible with
-Clifford multiplication `c` on `W` (`TauCeti.SpinCStructure.spinorCliffordMul`). This file defines
-the **`Spinᶜ` Dirac operator**
+Let $`B` be a Riemannian four-manifold, $`s` a $`\operatorname{Spin}^c` structure on its tangent
+bundle with half-spinor bundles $`W^+ = W^1` and $`W^- = W^{-1}`
+({name}`TauCeti.SpinCStructure.halfSpinorBundle`), $`\nabla` a metric connection on $`TB`, such as
+the Levi-Civita connection, and $`A'` a connection form on the determinant circle bundle of $`s`.
+They give the $`\operatorname{Spin}^c` connection $`\nabla_A` on $`W = W^+ \oplus W^-`
+({name}`TauCeti.SpinCStructure.spinorCovariantDerivative`), Clifford compatible with Clifford
+multiplication $`c` on $`W` ({name}`TauCeti.SpinCStructure.spinorCliffordMul`). This file defines
+the *$`\operatorname{Spin}^c` Dirac operator*
 
-`D_A ψ = ∑ᵢ c(eᵢ) ∇_(A, eᵢ) ψ`
+$`D_A \psi = \sum_i c(e_i) \nabla_{A, e_i} \psi`
 
-on `W` (`TauCeti.SpinCStructure.spinorDiracOperator`) as the Dirac operator
-`CovariantDerivative.diracOperator` of the Clifford module `(W, c, ∇_A)`, so that the frame
-formula holds in every orthonormal frame of the tangent space
-(`TauCeti.SpinCStructure.spinorDiracOperator_eq_sum`). Clifford multiplication exchanges `W⁺` and
-`W⁻`, so `D_A` has the block form
+on $`W` ({forward}`TauCeti.SpinCStructure.spinorDiracOperator`) as the Dirac operator
+{name}`CovariantDerivative.diracOperator` of the Clifford module $`(W, c, \nabla_A)`, so that the
+frame formula holds in every orthonormal frame of the tangent space
+({forward}`TauCeti.SpinCStructure.spinorDiracOperator_eq_sum`). Clifford multiplication exchanges
+$`W^+` and $`W^-`, so $`D_A` has the block form
 
-`D_A (ψ⁺, ψ⁻) = (D_A⁻ ψ⁻, D_A⁺ ψ⁺)`
+$`D_A (\psi^+, \psi^-) = (D_A^- \psi^-, D_A^+ \psi^+)`
 
-(`TauCeti.SpinCStructure.spinorDiracOperator_apply`), with chiral pieces
-`D_A^ε : Γ(W^ε) → Γ(W^{-ε})` (`TauCeti.SpinCStructure.halfSpinorDiracOperator`). The positive
-piece `D_A⁺ : Γ(W⁺) → Γ(W⁻)` is the Dirac operator of the Seiberg–Witten equations
-`D_A⁺ ψ = 0`, `F_A⁺ = q(ψ)`.
+({forward}`TauCeti.SpinCStructure.spinorDiracOperator_apply`), with chiral pieces
+$`D_A^{\varepsilon} : \Gamma(W^{\varepsilon}) \to \Gamma(W^{-\varepsilon})`
+({forward}`TauCeti.SpinCStructure.halfSpinorDiracOperator`). The positive piece
+$`D_A^+ : \Gamma(W^+) \to \Gamma(W^-)` is the Dirac operator of the Seiberg–Witten equations
+$`D_A^+ \psi = 0`, $`F_A^+ = q(\psi)`.
 
 The chiral pieces have the first-order calculus of the Dirac operator of a Clifford module:
 
-* **smoothness**: `D_A ψ` is smooth for a smooth section `ψ`
-  (`TauCeti.SpinCStructure.contMDiff_halfSpinorDiracOperator`), since the `Spinᶜ` connection and
-  Clifford multiplication are smooth;
-* **the Leibniz rule** `D_A (f ψ) = f D_A ψ + c(grad f) ψ` for real functions `f`
-  (`TauCeti.SpinCStructure.halfSpinorDiracOperator_smul`);
-* **the change of the determinant connection.** For a real one-form `θ`, translating the circle
-  connection by `i θ` changes the connection on the determinant line by `i θ` and the `Spinᶜ`
-  connection on spinors by `i θ / 2`
-  (`covariantDerivative_connectionForm_add_mpullback_proj_mapCoeff_apply_halfSpinorBundle`),
+* *smoothness*: $`D_A \psi` is smooth for a smooth section $`\psi`
+  ({forward}`TauCeti.SpinCStructure.contMDiff_halfSpinorDiracOperator`), since the
+  $`\operatorname{Spin}^c` connection and Clifford multiplication are smooth;
+* *the Leibniz rule* $`D_A (f \psi) = f D_A \psi + c(\operatorname{grad} f) \psi` for real functions
+  $`f` ({forward}`TauCeti.SpinCStructure.halfSpinorDiracOperator_smul`);
+* *the change of the determinant connection.* For a real one-form $`\theta`, translating the circle
+  connection by $`i \theta` changes the connection on the determinant line by $`i \theta` and the
+  $`\operatorname{Spin}^c` connection on spinors by $`i \theta / 2`
+  ({name (full := TauCeti.SpinCStructure.covariantDerivative_connectionForm_add_mpullback_proj_mapCoeff_apply_halfSpinorBundle)}`covariantDerivative_connectionForm_add_mpullback_proj_mapCoeff_apply_halfSpinorBundle`),
   so it changes the Dirac operator by Clifford multiplication by half of the imaginary covector
-  `i θ`:
+  $`i \theta`:
 
-  `D_(A + i θ) ψ = D_A ψ + (i / 2) c(θ♯) ψ`,
+  $`D_{A + i \theta} \psi = D_A \psi + (i / 2) c(\theta^\sharp) \psi`,
 
-  where `θ♯` is the metric dual of `θ`
-  (`TauCeti.SpinCStructure.halfSpinorDiracOperator_add_mpullback_proj_mapCoeff`).
-  This is the law `D_(A + a) = D_A + c(a) / 2` for imaginary one-forms `a = i θ`;
-* **gauge covariance.** For a smooth `u : B → U(1)`, with `u⁻¹ du = i λ_u`, the gauge
-  transformation `A ↦ Aᵘ = A - 2 u⁻¹ du` of the determinant connection intertwines multiplication
-  by `u`,
+  where $`\theta^\sharp` is the metric dual of $`\theta`
+  ({forward}`TauCeti.SpinCStructure.halfSpinorDiracOperator_add_mpullback_proj_mapCoeff`).
+  This is the law $`D_{A + a} = D_A + c(a) / 2` for imaginary one-forms $`a = i \theta`;
+* *gauge covariance.* For a smooth $`u : B \to U(1)`, with $`u^{-1} du = i \lambda_u`, the gauge
+  transformation $`A \mapsto A^u = A - 2 u^{-1} du` of the determinant connection intertwines
+  multiplication by $`u`,
 
-  `D_(Aᵘ) (u ψ) = u D_A ψ`
+  $`D_{A^u} (u \psi) = u D_A \psi`
 
-  (`TauCeti.SpinCStructure.halfSpinorDiracOperator_add_mpullback_proj_circleLogDeriv_smul`), from
-  the gauge covariance of the `Spinᶜ` connection
-  (`SpinCStructure.covariantDerivative_connectionForm_add_mpullback_proj_circleLogDeriv_smul`)
+  ({forward}`TauCeti.SpinCStructure.halfSpinorDiracOperator_add_mpullback_proj_circleLogDeriv_smul`),
+  from the gauge covariance of the $`\operatorname{Spin}^c` connection
+  ({name (full := TauCeti.SpinCStructure.covariantDerivative_connectionForm_add_mpullback_proj_circleLogDeriv_smul)}`SpinCStructure.covariantDerivative_connectionForm_add_mpullback_proj_circleLogDeriv_smul`)
   and the complex linearity of Clifford multiplication.
 
 ## Main definitions
 
-* `TauCeti.SpinCStructure.halfSpinorDiracOperator`: the chiral Dirac operator
-  `D_A^ε : Γ(W^ε) → Γ(W^{-ε})`.
-* `TauCeti.SpinCStructure.spinorDiracOperator`: the `Spinᶜ` Dirac operator `D_A` on
-  `W = W⁺ ⊕ W⁻`.
+* {forward}`TauCeti.SpinCStructure.halfSpinorDiracOperator`: the chiral Dirac operator
+  $`D_A^{\varepsilon} : \Gamma(W^{\varepsilon}) \to \Gamma(W^{-\varepsilon})`.
+* {forward}`TauCeti.SpinCStructure.spinorDiracOperator`: the $`\operatorname{Spin}^c` Dirac operator
+  $`D_A` on $`W = W^+ \oplus W^-`.
 
 ## Main results
 
-* `TauCeti.SpinCStructure.spinorDiracOperator_def`,
-  `TauCeti.SpinCStructure.halfSpinorDiracOperator_def`: the operators as Dirac operators of
+* {forward}`TauCeti.SpinCStructure.spinorDiracOperator_def`,
+  {forward}`TauCeti.SpinCStructure.halfSpinorDiracOperator_def`: the operators as Dirac operators of
   Clifford modules.
-* `TauCeti.SpinCStructure.spinorDiracOperator_apply`: the block form of `D_A`.
-* `TauCeti.SpinCStructure.spinorDiracOperator_eq_sum`,
-  `TauCeti.SpinCStructure.halfSpinorDiracOperator_eq_sum`: the frame formulas.
-* `TauCeti.SpinCStructure.contMDiff_halfSpinorDiracOperator`: `D_A` preserves smooth sections.
-* `TauCeti.SpinCStructure.halfSpinorDiracOperator_smul`: the Leibniz rule.
-* `TauCeti.SpinCStructure.halfSpinorDiracOperator_add_mpullback_proj_mapCoeff`:
-  `D_(A + i θ) = D_A + (i / 2) c(θ♯)`.
-* `TauCeti.SpinCStructure.halfSpinorDiracOperator_add_mpullback_proj_circleLogDeriv_smul`:
-  `D_(Aᵘ) (u ψ) = u D_A ψ`.
+* {forward}`TauCeti.SpinCStructure.spinorDiracOperator_apply`: the block form of $`D_A`.
+* {forward}`TauCeti.SpinCStructure.spinorDiracOperator_eq_sum`,
+  {forward}`TauCeti.SpinCStructure.halfSpinorDiracOperator_eq_sum`: the frame formulas.
+* {forward}`TauCeti.SpinCStructure.contMDiff_halfSpinorDiracOperator`: $`D_A` preserves smooth
+  sections.
+* {forward}`TauCeti.SpinCStructure.halfSpinorDiracOperator_smul`: the Leibniz rule.
+* {forward}`TauCeti.SpinCStructure.halfSpinorDiracOperator_add_mpullback_proj_mapCoeff`:
+  $`D_{A + i \theta} = D_A + (i / 2) c(\theta^\sharp)`.
+* {forward}`TauCeti.SpinCStructure.halfSpinorDiracOperator_add_mpullback_proj_circleLogDeriv_smul`:
+  $`D_{A^u} (u \psi) = u D_A \psi`.
 
 ## References
 
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.1 and §4.1.
-* C. Okonek and A. Teleman, *Seiberg–Witten invariants and the Van de Ven conjecture*, 1995, §1
-  (the gauge group `Map(X, S¹)` and its action on connections and spinors).
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989,
+* C. Okonek and A. Teleman, _Seiberg–Witten invariants and the Van de Ven conjecture_, 1995, §1
+  (the gauge group $`\operatorname{Map}(X, S^1)` and its action on connections and spinors).
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989,
   Chapter II, §5 (Dirac operators of Clifford bundles).
 -/
 
@@ -148,12 +154,16 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimens
 /-! ### The chiral Dirac operators -/
 
 variable (o hQ b ρ hρ) in
-/-- The **chiral `Spinᶜ` Dirac operator** `D_A^ε : Γ(W^ε) → Γ(W^{ε'})`, `ε' = -ε`: the Dirac
-operator `D_A^ε ψ = ∑ᵢ c(eᵢ) ∇_(A, eᵢ) ψ` (`CovariantDerivative.diracOperator`) of the `Spinᶜ`
-connection `∇_A` that a metric connection `∇` on the tangent bundle and a connection form `A'` on
-the determinant circle bundle induce on the half-spinor bundle `W^ε`, and of Clifford
-multiplication `c(v) : W^ε → W^{ε'}` (`TauCeti.SpinCStructure.cliffordMulL`). For `ε = 1` this is
-the Dirac operator `D_A⁺ : Γ(W⁺) → Γ(W⁻)` of the Seiberg–Witten equations. -/
+/-- The *chiral $`\operatorname{Spin}^c` Dirac operator*
+$`D_A^{\varepsilon} : \Gamma(W^{\varepsilon}) \to \Gamma(W^{\varepsilon'})`,
+$`\varepsilon' = -\varepsilon`: the Dirac operator
+$`D_A^{\varepsilon} \psi = \sum_i c(e_i) \nabla_{A, e_i} \psi`
+({name}`CovariantDerivative.diracOperator`) of the $`\operatorname{Spin}^c` connection $`\nabla_A`
+that a metric connection $`\nabla` on the tangent bundle and a connection form {lean}`A'` on the
+determinant circle bundle induce on the half-spinor bundle $`W^{\varepsilon}`, and of Clifford
+multiplication $`c(v) : W^{\varepsilon} \to W^{\varepsilon'}`
+({name}`TauCeti.SpinCStructure.cliffordMulL`). For $`\varepsilon = 1` this is the Dirac operator
+$`D_A^+ : \Gamma(W^+) \to \Gamma(W^-)` of the Seiberg–Witten equations. -/
 def halfSpinorDiracOperator (hε : ε' = -ε)
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : B ↦ TangentSpace IB x) cov)
     (ψ : ∀ y, s.halfSpinorBundle o hQ b ρ hρ ε y) (x : B) : s.halfSpinorBundle o hQ b ρ hρ ε' x :=
@@ -161,9 +171,10 @@ def halfSpinorDiracOperator (hε : ε' = -ε)
       (s.connectionForm hs (cov.orthonormalFrameConnectionForm (EuclideanSpace ℝ (Fin 4)) hcov)
         A')).diracOperator (s.cliffordMulL o hQ b ρ hρ hε) ψ x
 
-/-- The chiral Dirac operator is the Dirac operator `CovariantDerivative.diracOperator` of the
-`Spinᶜ` connection on `W^ε` and of Clifford multiplication `W^ε → W^{ε'}`, so the first-order
-calculus of `CovariantDerivative.diracOperator` applies to it. -/
+/-- The chiral Dirac operator is the Dirac operator {name}`CovariantDerivative.diracOperator` of the
+$`\operatorname{Spin}^c` connection on $`W^{\varepsilon}` and of Clifford multiplication
+$`W^{\varepsilon} \to W^{\varepsilon'}`, so the first-order calculus of
+{name}`CovariantDerivative.diracOperator` applies to it. -/
 theorem halfSpinorDiracOperator_def (hε : ε' = -ε)
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : B ↦ TangentSpace IB x) cov)
     (ψ : ∀ y, s.halfSpinorBundle o hQ b ρ hρ ε y) (x : B) :
@@ -173,8 +184,9 @@ theorem halfSpinorDiracOperator_def (hε : ε' = -ε)
           A')).diracOperator (s.cliffordMulL o hQ b ρ hρ hε) ψ x :=
   (rfl)
 
-/-- **The chiral Dirac operator in an orthonormal frame.** For every orthonormal basis `eᵢ` of the
-tangent space at `x`, `D_A^ε ψ = ∑ᵢ c(eᵢ) ∇_(A, eᵢ) ψ` at `x`. -/
+/-- *The chiral Dirac operator in an orthonormal frame.* For every orthonormal basis $`e_i` of the
+tangent space at {lean}`x`, $`D_A^{\varepsilon} \psi = \sum_i c(e_i) \nabla_{A, e_i} \psi` at
+{lean}`x`. -/
 theorem halfSpinorDiracOperator_eq_sum (hε : ε' = -ε)
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : B ↦ TangentSpace IB x) cov)
     (ψ : ∀ y, s.halfSpinorBundle o hQ b ρ hρ ε y) (x : B) {ι : Type*} [Fintype ι]
@@ -187,10 +199,11 @@ theorem halfSpinorDiracOperator_eq_sum (hε : ε' = -ε)
   simp only [halfSpinorDiracOperator_def, CovariantDerivative.diracOperator_eq_sum _ _ ψ x e,
     cliffordMulL_apply_apply]
 
-/-- **The chiral Dirac operator preserves smooth sections.** For a smooth section `ψ` of `W^ε`,
-the section `D_A^ε ψ` of `W^{ε'}`, `ε' = -ε`, is smooth: the `Spinᶜ` connection of a connection form
-`A'` is a smooth covariant derivative, and Clifford multiplication is a smooth bundle map
-(`TauCeti.SpinCStructure.contMDiff_cliffordMulL`). -/
+/-- *The chiral Dirac operator preserves smooth sections.* For a smooth section {lean}`ψ` of
+$`W^{\varepsilon}`, the section $`D_A^{\varepsilon} \psi` of $`W^{\varepsilon'}`,
+$`\varepsilon' = -\varepsilon`, is smooth: the $`\operatorname{Spin}^c` connection of a connection
+form {lean}`A'` is a smooth covariant derivative, and Clifford multiplication is a smooth bundle map
+({name}`TauCeti.SpinCStructure.contMDiff_cliffordMulL`). -/
 theorem contMDiff_halfSpinorDiracOperator (hε : ε' = -ε)
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : B ↦ TangentSpace IB x) cov)
     (hA' : IsConnectionForm A') {ψ : ∀ y, s.halfSpinorBundle o hQ b ρ hρ ε y}
@@ -209,8 +222,9 @@ theorem contMDiff_halfSpinorDiracOperator (hε : ε' = -ε)
   rw [funext (halfSpinorDiracOperator_def s hs A' cov hε hcov ψ)]
   exact CovariantDerivative.contMDiff_diracOperator _ (s.contMDiff_cliffordMulL hs hε) hψ
 
-/-- **The Leibniz rule for the chiral Dirac operator.** For a real function `f` and a section `ψ`
-of `W^ε`, both differentiable at `x`, `D_A (f ψ) = f D_A ψ + c(grad f) ψ` at `x`. -/
+/-- *The Leibniz rule for the chiral Dirac operator.* For a real function {lean}`f` and a section
+{lean}`ψ` of $`W^{\varepsilon}`, both differentiable at {lean}`x`,
+$`D_A (f \psi) = f D_A \psi + c(\operatorname{grad} f) \psi` at {lean}`x`. -/
 theorem halfSpinorDiracOperator_smul (hε : ε' = -ε)
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : B ↦ TangentSpace IB x) cov)
     {ψ : ∀ y, s.halfSpinorBundle o hQ b ρ hρ ε y} {f : B → ℝ} {x : B}
@@ -223,16 +237,16 @@ theorem halfSpinorDiracOperator_smul (hε : ε' = -ε)
   rw [halfSpinorDiracOperator_def, halfSpinorDiracOperator_def,
     CovariantDerivative.diracOperator_smul _ _ hf hψ, cliffordMulL_apply_apply]
 
-/-- **Changing the determinant connection by an imaginary one-form.** For a real one-form `θ` on
-`B`, translate the circle connection `A'` by the pullback of the `u(1)`-valued one-form
-`i θ = θ ξ`, `ξ` the generator of `t ↦ exp (i t)`; this changes the connection on the determinant
-line by `i θ`. The chiral Dirac operator changes by Clifford multiplication by half
-of the imaginary covector `i θ`:
+/-- *Changing the determinant connection by an imaginary one-form.* For a real one-form {lean}`θ` on
+{lean}`B`, translate the circle connection {lean}`A'` by the pullback of the $`u(1)`-valued one-form
+$`i \theta = \theta \xi`, $`\xi` the generator of $`t \mapsto \exp(i t)`; this changes the
+connection on the determinant line by $`i \theta`. The chiral Dirac operator changes by Clifford
+multiplication by half of the imaginary covector $`i \theta`:
 
-`D_(A + i θ) ψ = D_A ψ + (i / 2) c(θ♯) ψ`,
+$`D_{A + i \theta} \psi = D_A \psi + (i / 2) c(\theta^\sharp) \psi`,
 
-where `θ♯` is the metric dual of `θ`. This is the law `D_(A + a) = D_A + c(a) / 2` for imaginary
-one-forms `a`. -/
+where $`\theta^\sharp` is the metric dual of {lean}`θ`. This is the law
+$`D_{A + a} = D_A + c(a) / 2` for imaginary one-forms $`a`. -/
 theorem halfSpinorDiracOperator_add_mpullback_proj_mapCoeff (hε : ε' = -ε)
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : B ↦ TangentSpace IB x) cov)
     (θ : SmoothForm IB B ℝ 1) (ψ : ∀ y, s.halfSpinorBundle o hQ b ρ hρ ε y) (x : B) :
@@ -265,11 +279,11 @@ theorem halfSpinorDiracOperator_add_mpullback_proj_mapCoeff (hε : ε' = -ε)
     CovariantDerivative.diracOperator_eq_add_of_forall_apply_eq _ _ _ key,
     cliffordMulL_apply_apply, _root_.map_smul]
 
-/-- **Gauge covariance of the chiral Dirac operator.** For a smooth map `u : B → U(1)`, with
-`u⁻¹ du = i λ_u`, translating the circle connection `A'` by the pullback of
-`-2 u⁻¹ du = i (-2 λ_u)`, the gauge transform `Aᵘ = A - 2 u⁻¹ du` of the connection on the
-determinant line, intertwines multiplication by `u`: `D_(Aᵘ) (u ψ) = u(x) D_A ψ` for a section `ψ`
-differentiable at `x`. -/
+/-- *Gauge covariance of the chiral Dirac operator.* For a smooth map $`u : B \to U(1)`, with
+$`u^{-1} du = i \lambda_u`, translating the circle connection {lean}`A'` by the pullback of
+$`-2 u^{-1} du = i (-2 \lambda_u)`, the gauge transform $`A^u = A - 2 u^{-1} du` of the connection
+on the determinant line, intertwines multiplication by {lean}`u`:
+$`D_{A^u} (u \psi) = u(x) D_A \psi` for a section {lean}`ψ` differentiable at {lean}`x`. -/
 theorem halfSpinorDiracOperator_add_mpullback_proj_circleLogDeriv_smul (hε : ε' = -ε)
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : B ↦ TangentSpace IB x) cov)
     (hA' : IsConnectionForm A') (u : C^∞⟮IB, B; 𝓡 1, Circle⟯)
@@ -294,15 +308,16 @@ theorem halfSpinorDiracOperator_add_mpullback_proj_circleLogDeriv_smul (hε : ε
       (by apply CovariantDerivative.isConnectionForm_orthonormalFrameConnectionForm) hA' u hψ w,
       ContinuousLinearMap.comp_apply, _root_.smul_apply, ContinuousLinearMap.id_apply]
 
-/-! ### The Dirac operator on `W = W⁺ ⊕ W⁻` -/
+/-! ### The Dirac operator on $`W = W^+ \oplus W^-` -/
 
 variable (o hQ b ρ hρ) in
-/-- The **`Spinᶜ` Dirac operator** `D_A` on the spinor bundle `W = W⁺ ⊕ W⁻` of a `Spinᶜ`
-structure on a Riemannian four-manifold: the Dirac operator `D_A ψ = ∑ᵢ c(eᵢ) ∇_(A, eᵢ) ψ`
-(`CovariantDerivative.diracOperator`) of the Clifford module `(W, c, ∇_A)`, for Clifford
-multiplication `c` on `W` (`TauCeti.SpinCStructure.spinorCliffordMul`) and the `Spinᶜ` connection
-`∇_A` of a metric connection on the tangent bundle and a connection form `A'` on the determinant
-circle bundle (`TauCeti.SpinCStructure.spinorCovariantDerivative`). -/
+/-- The *$`\operatorname{Spin}^c` Dirac operator* $`D_A` on the spinor bundle $`W = W^+ \oplus W^-`
+of a $`\operatorname{Spin}^c` structure on a Riemannian four-manifold: the Dirac operator
+$`D_A \psi = \sum_i c(e_i) \nabla_{A, e_i} \psi` ({name}`CovariantDerivative.diracOperator`) of the
+Clifford module $`(W, c, \nabla_A)`, for Clifford multiplication $`c` on {lean}`W`
+({name}`TauCeti.SpinCStructure.spinorCliffordMul`) and the $`\operatorname{Spin}^c` connection
+$`\nabla_A` of a metric connection on the tangent bundle and a connection form {lean}`A'` on the
+determinant circle bundle ({name}`TauCeti.SpinCStructure.spinorCovariantDerivative`). -/
 def spinorDiracOperator
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : B ↦ TangentSpace IB x) cov)
     (ψ : ∀ y, s.halfSpinorBundle o hQ b ρ hρ 1 y × s.halfSpinorBundle o hQ b ρ hρ (-(1 : ℂ)) y)
@@ -310,9 +325,10 @@ def spinorDiracOperator
   (s.spinorCovariantDerivative o hQ b ρ hρ hs A' cov hcov).diracOperator
     (s.spinorCliffordMul o hQ b ρ hρ) ψ x
 
-/-- The `Spinᶜ` Dirac operator is the Dirac operator `CovariantDerivative.diracOperator` of the
-`Spinᶜ` connection on `W` and of Clifford multiplication on `W`, so the first-order calculus of
-`CovariantDerivative.diracOperator` applies to it. -/
+/-- The $`\operatorname{Spin}^c` Dirac operator is the Dirac operator
+{name}`CovariantDerivative.diracOperator` of the $`\operatorname{Spin}^c` connection on {lean}`W`
+and of Clifford multiplication on {lean}`W`, so the first-order calculus of
+{name}`CovariantDerivative.diracOperator` applies to it. -/
 theorem spinorDiracOperator_def
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : B ↦ TangentSpace IB x) cov)
     (ψ : ∀ y, s.halfSpinorBundle o hQ b ρ hρ 1 y × s.halfSpinorBundle o hQ b ρ hρ (-(1 : ℂ)) y)
@@ -322,9 +338,9 @@ theorem spinorDiracOperator_def
         (s.spinorCliffordMul o hQ b ρ hρ) ψ x :=
   (rfl)
 
-/-- **The Dirac operator in an orthonormal frame.** For every orthonormal basis `eᵢ` of the
-tangent space at `x`, `D_A ψ = ∑ᵢ c(eᵢ) ∇_(A, eᵢ) ψ` at `x`. In particular the sum does not
-depend on the frame. -/
+/-- *The Dirac operator in an orthonormal frame.* For every orthonormal basis $`e_i` of the tangent
+space at {lean}`x`, $`D_A \psi = \sum_i c(e_i) \nabla_{A, e_i} \psi` at {lean}`x`. In particular the
+sum does not depend on the frame. -/
 theorem spinorDiracOperator_eq_sum
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : B ↦ TangentSpace IB x) cov)
     (ψ : ∀ y, s.halfSpinorBundle o hQ b ρ hρ 1 y × s.halfSpinorBundle o hQ b ρ hρ (-(1 : ℂ)) y)
@@ -334,9 +350,10 @@ theorem spinorDiracOperator_eq_sum
         (s.spinorCovariantDerivative o hQ b ρ hρ hs A' cov hcov ψ x (e i)) :=
   CovariantDerivative.diracOperator_eq_sum _ _ ψ x e
 
-/-- **The block form of the `Spinᶜ` Dirac operator.** Clifford multiplication exchanges `W⁺` and
-`W⁻`, so `D_A (ψ⁺, ψ⁻) = (D_A⁻ ψ⁻, D_A⁺ ψ⁺)`, with the chiral pieces
-`D_A^± : Γ(W^±) → Γ(W^∓)` (`TauCeti.SpinCStructure.halfSpinorDiracOperator`). -/
+/-- *The block form of the $`\operatorname{Spin}^c` Dirac operator.* Clifford multiplication
+exchanges $`W^+` and $`W^-`, so $`D_A (\psi^+, \psi^-) = (D_A^- \psi^-, D_A^+ \psi^+)`, with the
+chiral pieces $`D_A^{\pm} : \Gamma(W^{\pm}) \to \Gamma(W^{\mp})`
+({name}`TauCeti.SpinCStructure.halfSpinorDiracOperator`). -/
 @[simp]
 theorem spinorDiracOperator_apply
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : B ↦ TangentSpace IB x) cov)

@@ -24245,3 +24245,140 @@ TauCeti/Analysis/PDE/SeibergWitten/Bundle/SmoothCliffordAdjoint.lean: {'todo': 1
 TauCeti/Analysis/PDE/SeibergWitten/Bundle/SmoothCliffordMap.lean: {'todo': 27, 'math': 37, 'name': 11, 'forward': 14, 'lean': 6} tables=0 remaining=5 todo=27 long=0
 TauCeti/Analysis/PDE/SeibergWitten/Bundle/SmoothDeterminantLine.lean: {'math': 32, 'todo': 13, 'name': 9, 'forward': 7, 'forward_lean': 1, 'module-unchecked': 1, 'lean': 7} tables=0 remaining=8 todo=13 long=0
 TauCeti/Analysis/PDE/SeibergWitten/Bundle/SmoothCliffordMul.lean: {'todo': 18, 'math': 62, 'name': 13, 'forward': 17, 'lean': 7} tables=0 remaining=10 todo=18 long=0
+TauCeti/Analysis/PDE/SeibergWitten/Bundle/SmoothHalfSpinorSplitting.lean: {'math': 94, 'todo': 10, 'name': 11, 'forward': 12, 'module-unchecked': 1, 'lean': 13} tables=0 remaining=2 todo=10 long=0
+TauCeti/Analysis/PDE/SeibergWitten/Bundle/SmoothQuadraticTwoForm.lean: {'todo': 22, 'math': 96, 'name': 20, 'forward': 28, 'lean': 7} tables=0 remaining=6 todo=22 long=0
+TauCeti/Analysis/PDE/SeibergWitten/Bundle/SpinCConnection.lean: {'todo': 36, 'math': 50, 'name': 7, 'forward': 6, 'lean': 17} tables=0 remaining=10 todo=36 long=0
+TauCeti/Analysis/PDE/SeibergWitten/Bundle/Spinor/Clifford.lean: {'todo': 41, 'math': 56, 'name': 10, 'forward': 15, 'lean': 16} tables=0 remaining=17 todo=41 long=0
+TauCeti/Analysis/PDE/SeibergWitten/Bundle/Spinor/Dirac/Adjoint.lean: {'todo': 18, 'math': 38, 'name': 8, 'forward': 6, 'lean': 16} tables=0 remaining=10 todo=18 long=0
+TauCeti/Analysis/PDE/SeibergWitten/Canonical/Connection.lean: {'math': 31, 'todo': 13, 'name': 1, 'module': 1, 'forward': 4, 'lean': 21} tables=0 remaining=4 todo=13 long=0
+TauCeti/Analysis/PDE/SeibergWitten/Canonical/ExteriorDerivative.lean: {'todo': 8, 'math': 4, 'forward': 1, 'lean': 2, 'name': 1} tables=0 remaining=3 todo=8 long=0
+TauCeti/Analysis/PDE/SeibergWitten/Bundle/Spinor/Dirac/Basic.lean: {'todo': 43, 'math': 72, 'name': 17, 'forward': 19, 'lean': 23} tables=0 remaining=19 todo=43 long=0
+TauCeti/Analysis/PDE/SeibergWitten/Canonical/Dirac.lean: {'math': 94, 'todo': 61, 'name': 9, 'forward': 15, 'lean': 16} tables=0 remaining=22 todo=61 long=0
+TauCeti/Analysis/PDE/SeibergWitten/Canonical/FlatChart.lean: {'math': 54, 'todo': 33, 'module': 1, 'name': 4, 'forward': 8, 'lean': 32} tables=0 remaining=6 todo=33 long=0
+TauCeti/Analysis/PDE/SeibergWitten/Bundle/Twist.lean: {'todo': 35, 'math': 164, 'name': 13, 'forward': 34, 'module-unchecked': 1, 'lean': 32} tables=0 remaining=5 todo=35 long=0
+TauCeti/Analysis/PDE/SeibergWitten/Canonical/Line.lean: {'math': 144, 'todo': 37, 'name': 12, 'forward': 23, 'module': 1, 'lean': 29} tables=0 remaining=7 todo=37 long=0
+TauCeti/Analysis/PDE/SeibergWitten/Canonical/ProjectedDirac.lean: {'todo': 58, 'math': 53, 'forward': 12, 'name': 5, 'module-unchecked': 1, 'module': 1, 'lean': 20} tables=0 remaining=7 todo=58 long=0
+TauCeti/Analysis/PDE/SeibergWitten/ChargeConjugation.lean: {'math': 88, 'todo': 30, 'name': 5, 'module-unchecked': 1, 'forward': 9, 'lean': 11} tables=0 remaining=11 todo=30 long=0
+TauCeti/Analysis/PDE/SeibergWitten/ChargeConjugation/Flat.lean: {'math': 52, 'todo': 32, 'module': 3, 'name': 6, 'forward': 13, 'module-unchecked': 1, 'lean': 4} tables=0 remaining=12 todo=32 long=0
+TauCeti/Analysis/PDE/SeibergWitten/ChernIdentity.lean: {'math': 42, 'todo': 22, 'name': 5, 'forward': 5, 'lean': 19} tables=0 remaining=0 todo=22 long=0
+TauCeti/Analysis/PDE/SeibergWitten/Canonical/Manifold.lean: {'math': 135, 'todo': 107, 'name': 27, 'forward': 16, 'lean': 77} tables=0 remaining=25 todo=107 long=0
+TauCeti/Analysis/PDE/SeibergWitten/CliffordRestriction/Complex.lean: {'math': 46, 'module': 1, 'todo': 26, 'name': 7, 'forward': 9, 'forward_lean': 1} tables=0 remaining=8 todo=26 long=0
+TauCeti/Analysis/PDE/SeibergWitten/CliffordRestriction.lean: {'math': 80, 'todo': 61, 'name': 3, 'forward': 25, 'forward_lean': 3, 'lean': 4} tables=0 remaining=11 todo=61 long=0
+TauCeti/Analysis/PDE/SeibergWitten/CoarseBounds.lean: {'math': 112, 'todo': 92, 'forward': 14, 'lean': 33, 'name': 1} tables=0 remaining=3 todo=92 long=0
+TauCeti/Analysis/PDE/SeibergWitten/ComplexDeformation/Adjoint.lean: {'math': 74, 'todo': 4, 'name': 7, 'forward': 13, 'lean': 3} tables=0 remaining=2 todo=4 long=0
+TauCeti/Analysis/PDE/SeibergWitten/ComplexDeformation/Basic.lean: {'math': 106, 'name': 14, 'todo': 18, 'forward': 24, 'lean': 22} tables=0 remaining=10 todo=18 long=0
+TauCeti/Analysis/PDE/SeibergWitten/ComplexDeformation/CanonicalOrientation.lean: {'math': 132, 'name': 21, 'todo': 15, 'forward': 20, 'lean': 6} tables=0 remaining=4 todo=15 long=0
+TauCeti/Analysis/PDE/SeibergWitten/ComplexDeformation/Index.lean: {'math': 68, 'name': 10, 'todo': 5, 'forward': 14, 'lean': 2} tables=0 remaining=5 todo=5 long=0
+TauCeti/Analysis/PDE/SeibergWitten/ComplexDeformation/HarmonicOrientation.lean: {'math': 53, 'name': 17, 'todo': 5, 'forward': 7} tables=0 remaining=1 todo=5 long=0
+TauCeti/Analysis/PDE/SeibergWitten/ComplexDeformation/Decomposition.lean: {'math': 94, 'name': 9, 'forward': 12, 'todo': 10, 'lean': 10} tables=0 remaining=7 todo=10 long=0
+TauCeti/Analysis/PDE/SeibergWitten/ComplexDeformation/Section.lean: {'math': 55, 'name': 4, 'forward': 10, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Analysis/PDE/SeibergWitten/ComplexDeformation/Orientation.lean: {'math': 106, 'name': 5, 'forward': 5, 'todo': 9, 'module-unchecked': 1, 'lean': 13} tables=0 remaining=6 todo=9 long=0
+TauCeti/Analysis/PDE/SeibergWitten/ComplexDeformation/HomologyOrientation.lean: {'math': 97, 'name': 29, 'todo': 27, 'forward': 21, 'lean': 9} tables=0 remaining=21 todo=27 long=0
+TauCeti/Analysis/PDE/SeibergWitten/ComplexDeformation/Kahler.lean: {'math': 99, 'name': 7, 'todo': 11, 'forward': 22, 'lean': 7} tables=0 remaining=7 todo=11 long=0
+TauCeti/Analysis/PDE/SeibergWitten/ComplexDeformation/Suspension.lean: {'math': 60, 'name': 7, 'todo': 13, 'forward': 3, 'lean': 6} tables=0 remaining=12 todo=13 long=0
+TauCeti/Analysis/PDE/SeibergWitten/ConjugationSign.lean: {'math': 46, 'todo': 7, 'name': 2, 'forward': 4, 'module-unchecked': 1, 'lean': 8} tables=0 remaining=5 todo=7 long=0
+TauCeti/Analysis/PDE/SeibergWitten/ConeDefect.lean: {'math': 86, 'todo': 50, 'name': 15, 'forward': 11, 'module': 1, 'lean': 23} tables=0 remaining=5 todo=50 long=0
+TauCeti/Analysis/PDE/SeibergWitten/ConjugationSign/Transport.lean: {'math': 54, 'todo': 3, 'name': 3, 'forward': 2, 'lean': 14} tables=0 remaining=2 todo=3 long=0
+TauCeti/Analysis/PDE/SeibergWitten/ConfinedLimit.lean: {'math': 117, 'todo': 45, 'module': 1, 'name': 11, 'forward': 11, 'module-unchecked': 1, 'lean': 41} tables=0 remaining=20 todo=45 long=0
+TauCeti/Analysis/PDE/SeibergWitten/CutoffArea.lean: {'math': 51, 'todo': 12, 'name': 9, 'forward': 6, 'module': 1, 'lean': 2} tables=0 remaining=2 todo=12 long=0
+TauCeti/Analysis/PDE/SeibergWitten/CurrentMass.lean: {'math': 122, 'todo': 51, 'name': 8, 'forward': 6, 'module-unchecked': 1, 'lean': 32} tables=0 remaining=4 todo=51 long=0
+TauCeti/Analysis/PDE/SeibergWitten/DiracSymbol.lean: {'math': 9, 'todo': 5, 'name': 1, 'lean': 1} tables=0 remaining=3 todo=5 long=0
+TauCeti/Analysis/PDE/SeibergWitten/DeformationSymbol.lean: {'math': 218, 'todo': 43, 'forward': 38, 'name': 11, 'forward_lean': 1, 'lean': 33} tables=0 remaining=14 todo=43 long=0
+TauCeti/Analysis/PDE/SeibergWitten/DiscCharge/BoundaryWinding.lean: {'math': 77, 'todo': 26, 'name': 6, 'forward': 2, 'lean': 18} tables=0 remaining=16 todo=26 long=0
+TauCeti/Analysis/PDE/SeibergWitten/DiscCharge/Basic.lean: {'math': 173, 'todo': 39, 'name': 11, 'forward': 30, 'lean': 64} tables=0 remaining=2 todo=39 long=0
+TauCeti/Analysis/PDE/SeibergWitten/DiscCharge/Continuous.lean: {'math': 46, 'todo': 9, 'name': 6, 'forward': 5, 'lean': 27} tables=0 remaining=0 todo=9 long=0
+TauCeti/Analysis/PDE/SeibergWitten/CurvatureComparison.lean: {'math': 379, 'todo': 157, 'name': 37, 'forward': 29, 'lean': 76, 'forward_lean': 1} tables=0 remaining=35 todo=157 long=0
+TauCeti/Analysis/PDE/SeibergWitten/CutoffCurrent.lean: {'math': 235, 'todo': 204, 'forward': 42, 'forward_lean': 2, 'module-unchecked': 1, 'name': 10, 'module': 2, 'lean': 131} tables=0 remaining=32 todo=204 long=1
+TauCeti/Analysis/PDE/SeibergWitten/DiscCharge/Density.lean: {'math': 175, 'todo': 29, 'name': 7, 'forward': 14, 'lean': 53} tables=0 remaining=14 todo=29 long=0
+TauCeti/Analysis/PDE/SeibergWitten/DiscCharge/Limit.lean: {'math': 89, 'todo': 17, 'name': 16, 'forward': 12, 'lean': 34} tables=0 remaining=3 todo=17 long=0
+TauCeti/Analysis/PDE/SeibergWitten/DiscCharge/PhysicalLimit.lean: {'math': 60, 'todo': 15, 'name': 7, 'forward': 2, 'lean': 3} tables=0 remaining=3 todo=15 long=0
+TauCeti/Analysis/PDE/SeibergWitten/DiscCharge/NewtonVariance.lean: {'math': 80, 'todo': 14, 'name': 10, 'forward': 8, 'lean': 14} tables=0 remaining=4 todo=14 long=0
+TauCeti/Analysis/PDE/SeibergWitten/DiscCharge/Root/Count.lean: {'todo': 10, 'name': 6, 'math': 118, 'module': 2, 'forward': 7, 'lean': 38} tables=0 remaining=0 todo=10 long=0
+TauCeti/Analysis/PDE/SeibergWitten/DiscCharge/Root/CurveLimit.lean: {'math': 72, 'todo': 28, 'name': 16, 'module': 3, 'forward': 4, 'lean': 29} tables=0 remaining=11 todo=28 long=0
+TauCeti/Analysis/PDE/SeibergWitten/DiscCharge/Root/GraphLimit.lean: {'math': 50, 'todo': 29, 'name': 4, 'forward': 9, 'module-unchecked': 1, 'lean': 40} tables=0 remaining=18 todo=29 long=0
+TauCeti/Analysis/PDE/SeibergWitten/DiscCharge/Root/Support.lean: {'todo': 15, 'name': 9, 'math': 125, 'forward': 7, 'lean': 37} tables=0 remaining=3 todo=15 long=0
+TauCeti/Analysis/PDE/SeibergWitten/DiscCharge/Root/Winding.lean: {'math': 45, 'todo': 8, 'name': 3, 'forward': 2, 'lean': 3} tables=0 remaining=3 todo=8 long=0
+TauCeti/Analysis/PDE/SeibergWitten/DiscCharge/Submersion.lean: {'math': 75, 'todo': 14, 'name': 7, 'forward': 4, 'lean': 17} tables=0 remaining=4 todo=14 long=0
+TauCeti/Analysis/PDE/SeibergWitten/DiscCharge/TransverseFlux.lean: {'math': 112, 'todo': 27, 'name': 4, 'forward': 7, 'lean': 32} tables=0 remaining=4 todo=27 long=0
+TauCeti/Analysis/PDE/SeibergWitten/DiscCharge/SliceMeasure.lean: {'todo': 38, 'math': 139, 'name': 9, 'forward': 30, 'module-unchecked': 1, 'forward_lean': 2, 'lean': 93} tables=0 remaining=2 todo=38 long=0
+TauCeti/Analysis/PDE/SeibergWitten/DiscCharge/TubeSupport.lean: {'math': 134, 'forward_lean': 4, 'todo': 17, 'name': 10, 'forward': 7, 'module': 1, 'lean': 31} tables=0 remaining=12 todo=17 long=0
+TauCeti/Analysis/PDE/SeibergWitten/DiscCharge/VortexSlice/Basic.lean: {'math': 99, 'todo': 12, 'forward': 10, 'name': 6, 'lean': 26} tables=0 remaining=0 todo=12 long=0
+TauCeti/Analysis/PDE/SeibergWitten/DiscCharge/VortexSlice/Convergence.lean: {'todo': 17, 'math': 52, 'name': 12, 'module': 2, 'forward': 4, 'lean': 6} tables=0 remaining=7 todo=17 long=0
+TauCeti/Analysis/PDE/SeibergWitten/DiscCharge/VortexSlice/ConfinedBlowUp.lean: {'todo': 46, 'name': 9, 'math': 98, 'forward_lean': 1, 'forward': 10, 'lean': 13} tables=0 remaining=21 todo=46 long=0
+TauCeti/Analysis/PDE/SeibergWitten/EnergyBound.lean: {'math': 52, 'todo': 49, 'forward': 1, 'name': 9, 'module-unchecked': 1, 'lean': 16} tables=0 remaining=1 todo=49 long=0
+TauCeti/Analysis/PDE/SeibergWitten/DiscCharge/VortexSlice/Cutoff.lean: {'math': 131, 'module': 1, 'forward': 11, 'name': 5, 'module-unchecked': 1, 'todo': 10, 'forward_lean': 1, 'lean': 38} tables=0 remaining=2 todo=10 long=0
+TauCeti/Analysis/PDE/SeibergWitten/FlatWeitzenbock.lean: {'math': 104, 'todo': 92, 'name': 5, 'forward': 27, 'module-unchecked': 1, 'lean': 68} tables=0 remaining=11 todo=92 long=0
+TauCeti/Analysis/PDE/SeibergWitten/FlatLimit.lean: {'todo': 76, 'math': 179, 'name': 16, 'module-unchecked': 3, 'forward': 22, 'forward_lean': 3, 'module': 1, 'lean': 53} tables=0 remaining=25 todo=76 long=0
+TauCeti/Analysis/PDE/SeibergWitten/GradientBound.lean: {'math': 92, 'todo': 122, 'name': 1, 'module-unchecked': 2, 'forward': 6, 'lean': 14} tables=0 remaining=14 todo=122 long=0
+TauCeti/Analysis/PDE/SeibergWitten/GaugeLaplacian.lean: {'math': 162, 'todo': 99, 'forward': 39, 'name': 10, 'module': 1, 'lean': 61} tables=0 remaining=16 todo=99 long=0
+TauCeti/Analysis/PDE/SeibergWitten/HermitianCurvature.lean: {'math': 45, 'todo': 21, 'name': 3, 'forward': 4, 'lean': 15} tables=0 remaining=2 todo=21 long=0
+TauCeti/Analysis/PDE/SeibergWitten/HolomorphicGauge/Winding.lean: {'math': 55, 'todo': 16, 'name': 5, 'forward': 3, 'lean': 7} tables=0 remaining=6 todo=16 long=0
+TauCeti/Analysis/PDE/SeibergWitten/HolomorphicGauge.lean: {'math': 79, 'todo': 38, 'name': 2, 'forward': 11, 'module-unchecked': 1, 'lean': 14} tables=0 remaining=9 todo=38 long=0
+TauCeti/Analysis/PDE/SeibergWitten/IteratedCovariantDeriv.lean: {'math': 38, 'todo': 26, 'name': 3, 'forward': 10, 'module-unchecked': 1, 'lean': 23} tables=0 remaining=7 todo=26 long=0
+TauCeti/Analysis/PDE/SeibergWitten/L2Bounds.lean: {'math': 56, 'todo': 59, 'forward': 7, 'lean': 27, 'name': 3} tables=0 remaining=3 todo=59 long=0
+TauCeti/Analysis/PDE/SeibergWitten/LargeParameter/BarrierGradient.lean: {'math': 41, 'todo': 55, 'name': 4, 'forward': 8, 'module': 1, 'lean': 29} tables=0 remaining=9 todo=55 long=0
+TauCeti/Analysis/PDE/SeibergWitten/LargeParameter/CoupledBarrier.lean: {'todo': 59, 'math': 55, 'name': 4, 'forward': 6, 'module': 1, 'lean': 32} tables=0 remaining=7 todo=59 long=0
+TauCeti/Analysis/PDE/SeibergWitten/LargeParameter/DecayAwayFromZeros.lean: {'todo': 37, 'math': 137, 'name': 12, 'forward': 10, 'lean': 21} tables=0 remaining=17 todo=37 long=0
+TauCeti/Analysis/PDE/SeibergWitten/LargeParameter/DBarBound.lean: {'math': 119, 'todo': 98, 'module': 1, 'name': 20, 'forward': 7, 'lean': 10} tables=0 remaining=16 todo=98 long=0
+TauCeti/Analysis/PDE/SeibergWitten/LargeParameter/DefectBound.lean: {'math': 69, 'todo': 57, 'module': 4, 'name': 11, 'forward': 12, 'lean': 31} tables=0 remaining=19 todo=57 long=0
+TauCeti/Analysis/PDE/SeibergWitten/LargeParameter/Curvature.lean: {'math': 223, 'todo': 150, 'name': 14, 'forward': 24, 'lean': 70} tables=0 remaining=17 todo=150 long=0
+TauCeti/Analysis/PDE/SeibergWitten/LargeParameter/Divergence.lean: {'math': 31, 'name': 4, 'todo': 32, 'module-unchecked': 1, 'forward': 5, 'lean': 11} tables=0 remaining=3 todo=32 long=0
+TauCeti/Analysis/PDE/SeibergWitten/LargeParameter/DifferentiatedWeitzenbock.lean: {'math': 74, 'todo': 46, 'name': 4, 'forward': 4, 'lean': 18} tables=0 remaining=1 todo=46 long=0
+TauCeti/Analysis/PDE/SeibergWitten/LargeParameter/ExponentialDecay.lean: {'todo': 37, 'math': 86, 'module': 1, 'forward': 10, 'name': 7, 'lean': 23} tables=0 remaining=6 todo=37 long=0
+TauCeti/Analysis/PDE/SeibergWitten/LargeParameter/FlatChart.lean: {'math': 46, 'todo': 39, 'name': 8, 'forward': 8, 'module-unchecked': 1, 'lean': 14} tables=0 remaining=6 todo=39 long=0
+TauCeti/Analysis/PDE/SeibergWitten/LargeParameter/EnergyBound.lean: {'math': 103, 'todo': 60, 'module': 1, 'name': 15, 'forward': 12, 'lean': 10} tables=0 remaining=12 todo=60 long=0
+TauCeti/Analysis/PDE/SeibergWitten/LargeParameter/Projected/Magnetic.lean: {'math': 35, 'todo': 25, 'name': 3, 'forward': 2, 'lean': 12} tables=0 remaining=4 todo=25 long=0
+TauCeti/Analysis/PDE/SeibergWitten/LargeParameter/PhaseDecay.lean: {'todo': 60, 'math': 61, 'module': 1, 'name': 8, 'forward': 15, 'lean': 20} tables=0 remaining=10 todo=60 long=0
+TauCeti/Analysis/PDE/SeibergWitten/LargeParameter/Projected/GradientBound.lean: {'math': 63, 'todo': 49, 'name': 7, 'forward': 0, 'lean': 6} tables=0 remaining=6 todo=49 long=0
+TauCeti/Analysis/PDE/SeibergWitten/LargeParameter/Projected/System.lean: {'math': 44, 'todo': 30, 'name': 7, 'forward': 8, 'lean': 13} tables=0 remaining=0 todo=30 long=0
+TauCeti/Analysis/PDE/SeibergWitten/LargeParameter/Projected/Weitzenbock.lean: {'math': 52, 'todo': 24, 'module-unchecked': 2, 'forward': 6, 'name': 8, 'module': 1, 'lean': 10} tables=0 remaining=1 todo=24 long=0
+TauCeti/Analysis/PDE/SeibergWitten/LargeParameter/Projected/RemainderDerivative.lean: {'math': 57, 'todo': 55, 'name': 12, 'forward': 4, 'lean': 39} tables=0 remaining=1 todo=55 long=0
+TauCeti/Analysis/PDE/SeibergWitten/LargeParameter/Weitzenbock.lean: {'todo': 45, 'math': 80, 'name': 6, 'module-unchecked': 2, 'forward': 9, 'lean': 15} tables=0 remaining=3 todo=45 long=0
+TauCeti/Analysis/PDE/SeibergWitten/LargeParameter/VectorEquation.lean: {'math': 57, 'todo': 33, 'name': 6, 'forward': 4, 'lean': 33} tables=0 remaining=7 todo=33 long=0
+TauCeti/Analysis/PDE/SeibergWitten/LargeParameter/HermitianBarrier.lean: {'todo': 149, 'math': 191, 'module': 2, 'name': 20, 'forward': 36, 'lean': 158} tables=0 remaining=22 todo=149 long=0
+TauCeti/Analysis/PDE/SeibergWitten/MassBound.lean: {'math': 52, 'todo': 27, 'forward': 4, 'name': 5, 'lean': 14} tables=0 remaining=6 todo=27 long=0
+TauCeti/Analysis/PDE/SeibergWitten/Naturality.lean: {'math': 44, 'todo': 18, 'name': 9, 'forward': 4, 'lean': 9} tables=0 remaining=4 todo=18 long=0
+TauCeti/Analysis/PDE/SeibergWitten/NormSqGradient.lean: {'todo': 26, 'math': 10, 'name': 4, 'forward': 2, 'module-unchecked': 1, 'lean': 6} tables=0 remaining=1 todo=26 long=0
+TauCeti/Analysis/PDE/SeibergWitten/LogModulusRatio.lean: {'math': 120, 'todo': 58, 'name': 7, 'forward': 15, 'lean': 44} tables=0 remaining=6 todo=58 long=0
+TauCeti/Analysis/PDE/SeibergWitten/LargeParameter/SolutionBounds.lean: {'math': 173, 'todo': 99, 'module': 5, 'name': 23, 'forward': 27, 'module-unchecked': 2, 'lean': 18} tables=0 remaining=12 todo=99 long=0
+TauCeti/Analysis/PDE/SeibergWitten/NewtonDefect.lean: {'math': 78, 'todo': 33, 'name': 7, 'forward': 8, 'lean': 23} tables=0 remaining=3 todo=33 long=0
+TauCeti/Analysis/PDE/SeibergWitten/NormalModel/CompressedInverse.lean: {'todo': 33, 'math': 195, 'name': 8, 'forward': 26, 'lean': 24} tables=0 remaining=4 todo=33 long=0
+TauCeti/Analysis/PDE/SeibergWitten/NormalModel/Basic.lean: {'todo': 78, 'module': 1, 'math': 217, 'name': 19, 'forward': 22, 'forward_lean': 7, 'module-unchecked': 1, 'lean': 50} tables=0 remaining=38 todo=78 long=0
+TauCeti/Analysis/PDE/SeibergWitten/NormalModel/CorrectedResidual.lean: {'todo': 77, 'math': 155, 'name': 34, 'forward': 23, 'forward_lean': 12, 'module': 1, 'lean': 33} tables=0 remaining=49 todo=77 long=0
+TauCeti/Analysis/PDE/SeibergWitten/NormalModel/Expansion.lean: {'math': 72, 'todo': 25, 'name': 14, 'forward': 25, 'module': 1, 'lean': 38} tables=0 remaining=12 todo=25 long=0
+TauCeti/Analysis/PDE/SeibergWitten/NormalModel/Energy.lean: {'todo': 94, 'math': 169, 'forward_lean': 5, 'module': 1, 'name': 17, 'forward': 22, 'module-unchecked': 6, 'lean': 56} tables=0 remaining=26 todo=94 long=0
+TauCeti/Analysis/PDE/SeibergWitten/NormalModel/GraftResidual.lean: {'todo': 10, 'math': 30, 'name': 5, 'forward': 2, 'lean': 3} tables=0 remaining=6 todo=10 long=0
+TauCeti/Analysis/PDE/SeibergWitten/NormalModel/Frame.lean: {'todo': 23, 'math': 87, 'module': 1, 'forward_lean': 2, 'forward': 27, 'lean': 24, 'name': 3} tables=0 remaining=12 todo=23 long=0
+TauCeti/Analysis/PDE/SeibergWitten/NormalModel/Gauge.lean: {'todo': 39, 'module': 1, 'math': 94, 'forward': 25, 'forward_lean': 1, 'name': 4, 'lean': 40} tables=0 remaining=16 todo=39 long=0
+TauCeti/Analysis/PDE/SeibergWitten/NormalModel/LinearEstimate.lean: {'math': 102, 'name': 10, 'module': 1, 'todo': 16, 'forward': 4, 'lean': 12} tables=0 remaining=2 todo=16 long=0
+TauCeti/Analysis/PDE/SeibergWitten/NormalModel/Frequency.lean: {'todo': 48, 'math': 145, 'forward_lean': 3, 'module': 1, 'forward': 30, 'name': 3, 'lean': 58} tables=0 remaining=10 todo=48 long=0
+TauCeti/Analysis/PDE/SeibergWitten/NormalModel/MovingKernel.lean: {'todo': 31, 'math': 111, 'name': 11, 'forward_lean': 7, 'module': 2, 'forward': 11, 'lean': 11} tables=0 remaining=18 todo=31 long=0
+TauCeti/Analysis/PDE/SeibergWitten/NormalModel/PhysicalSection.lean: {'math': 130, 'todo': 39, 'module': 4, 'name': 16, 'module-unchecked': 1, 'forward': 28, 'lean': 40} tables=0 remaining=7 todo=39 long=0
+TauCeti/Analysis/PDE/SeibergWitten/NormalModel/PhysicalScale.lean: {'todo': 55, 'math': 255, 'name': 10, 'forward': 38, 'lean': 103, 'forward_lean': 1} tables=0 remaining=16 todo=55 long=0
+TauCeti/Analysis/PDE/SeibergWitten/NormalModel/Realization.lean: {'math': 102, 'todo': 25, 'name': 9, 'forward': 13, 'lean': 16} tables=0 remaining=2 todo=25 long=0
+TauCeti/Analysis/PDE/SeibergWitten/NormalModel/MovingVortex.lean: {'todo': 98, 'math': 296, 'name': 33, 'forward': 25, 'forward_lean': 12, 'lean': 119} tables=0 remaining=24 todo=98 long=0
+TauCeti/Analysis/PDE/SeibergWitten/NormalModel/ScaledFamilyBound.lean: {'todo': 7, 'math': 75, 'name': 6, 'forward': 6, 'lean': 22} tables=0 remaining=3 todo=7 long=0
+TauCeti/Analysis/PDE/SeibergWitten/NormalModel/QuadraticEstimate.lean: {'math': 303, 'module': 1, 'name': 33, 'todo': 55, 'forward': 23, 'lean': 38} tables=0 remaining=21 todo=55 long=0
+TauCeti/Analysis/PDE/SeibergWitten/NormalModel/Vacuum.lean: {'todo': 21, 'math': 43, 'name': 9, 'forward': 9, 'lean': 3} tables=0 remaining=7 todo=21 long=0
+TauCeti/Analysis/PDE/SeibergWitten/NormalModel/SlowEquation.lean: {'todo': 27, 'math': 44, 'name': 7, 'forward_lean': 1, 'module': 2, 'forward': 4, 'lean': 8} tables=0 remaining=10 todo=27 long=0
+TauCeti/Analysis/PDE/SeibergWitten/NormalModel/Residual.lean: {'todo': 32, 'math': 173, 'name': 10, 'forward': 37, 'lean': 67} tables=0 remaining=16 todo=32 long=0
+TauCeti/Analysis/PDE/SeibergWitten/NormalModel/SlowFamily.lean: {'todo': 34, 'math': 77, 'forward_lean': 5, 'module': 1, 'name': 6, 'forward': 7, 'lean': 27} tables=0 remaining=11 todo=34 long=0
+TauCeti/Analysis/PDE/SeibergWitten/NormalModel/VolumeFactor.lean: {'todo': 10, 'math': 56, 'name': 8, 'forward': 6, 'lean': 13} tables=0 remaining=1 todo=10 long=0
+TauCeti/Analysis/PDE/SeibergWitten/NormalModel/Window.lean: {'todo': 8, 'math': 63, 'name': 9, 'forward': 10, 'module': 1, 'lean': 3} tables=0 remaining=5 todo=8 long=0
+TauCeti/Analysis/PDE/SeibergWitten/Product/Energy.lean: {'math': 23, 'todo': 24, 'name': 3, 'forward': 2, 'lean': 6} tables=0 remaining=3 todo=24 long=0
+TauCeti/Analysis/PDE/SeibergWitten/Product/CurvatureClass.lean: {'todo': 17, 'math': 36, 'forward': 2, 'name': 4, 'lean': 6} tables=0 remaining=8 todo=17 long=0
+TauCeti/Analysis/PDE/SeibergWitten/PointwiseBounds.lean: {'math': 60, 'todo': 78, 'name': 6, 'forward': 12, 'module-unchecked': 1, 'lean': 17} tables=0 remaining=1 todo=78 long=0
+TauCeti/Analysis/PDE/SeibergWitten/Product/MappingTorus.lean: {'todo': 12, 'math': 18, 'name': 2, 'forward': 1, 'lean': 6} tables=0 remaining=7 todo=12 long=0
+TauCeti/Analysis/PDE/SeibergWitten/Product/DiracEnergy.lean: {'math': 62, 'todo': 31, 'name': 5, 'forward': 4, 'lean': 9} tables=0 remaining=12 todo=31 long=1
+TauCeti/Analysis/PDE/SeibergWitten/Product/ThreeManifold.lean: {'todo': 16, 'math': 20, 'forward': 1, 'name': 3, 'lean': 7} tables=0 remaining=6 todo=16 long=0
+TauCeti/Analysis/PDE/SeibergWitten/Product/Label.lean: {'todo': 42, 'math': 83, 'name': 3, 'forward': 7, 'lean': 28} tables=0 remaining=19 todo=42 long=0
+TauCeti/Analysis/PDE/SeibergWitten/QuadraticEnd.lean: {'math': 83, 'todo': 27, 'forward': 17, 'name': 3, 'lean': 7} tables=0 remaining=6 todo=27 long=0
+TauCeti/Analysis/PDE/SeibergWitten/RadialGauge.lean: {'math': 34, 'todo': 24, 'name': 7, 'module': 1, 'forward': 10, 'module-unchecked': 1, 'lean': 10} tables=0 remaining=11 todo=24 long=0
+TauCeti/Analysis/PDE/SeibergWitten/QuadraticTwoForm.lean: {'math': 101, 'todo': 35, 'name': 10, 'forward': 25, 'lean': 10} tables=0 remaining=4 todo=35 long=0
+TauCeti/Analysis/PDE/SeibergWitten/Product/Twist.lean: {'todo': 50, 'math': 58, 'name': 5, 'lean': 24, 'forward': 8} tables=0 remaining=33 todo=50 long=0
+TauCeti/Analysis/PDE/SeibergWitten/RadialGauge/Connection.lean: {'math': 100, 'module-unchecked': 1, 'todo': 42, 'name': 5, 'forward': 15, 'lean': 32} tables=0 remaining=16 todo=42 long=0
+TauCeti/Analysis/PDE/SeibergWitten/Rescaling/BallCompactness.lean: {'name': 5, 'math': 61, 'module-unchecked': 1, 'todo': 39, 'forward': 4, 'lean': 7, 'forward_lean': 1} tables=0 remaining=24 todo=39 long=0
+TauCeti/Analysis/PDE/SeibergWitten/Rescaling.lean: {'math': 91, 'todo': 41, 'name': 4, 'module-unchecked': 2, 'forward': 13, 'lean': 28} tables=0 remaining=13 todo=41 long=0
+TauCeti/Analysis/PDE/SeibergWitten/Rescaling/Compactness.lean: {'math': 50, 'todo': 40, 'module': 3, 'forward': 7, 'name': 3, 'module-unchecked': 1, 'lean': 13} tables=0 remaining=19 todo=40 long=0
+TauCeti/Analysis/PDE/SeibergWitten/TracePairing.lean: {'math': 29, 'todo': 20, 'forward': 8, 'lean': 4} tables=0 remaining=4 todo=20 long=0
+TauCeti/Analysis/PDE/SeibergWitten/SpinorBounds.lean: {'todo': 44, 'math': 57, 'name': 2, 'forward': 4, 'forward_lean': 1, 'lean': 14} tables=0 remaining=6 todo=44 long=0

@@ -17,71 +17,82 @@ import TauCeti.Analysis.Sobolev.W1p.VanishingBoundary
 import TauCeti.Analysis.Sobolev.WeakDeriv.Divergence.Trace
 import TauCeti.Analysis.Sobolev.WeakDeriv.NormRpow
 import TauCeti.MeasureTheory.Integral.NormRpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Poisson's equation with a radial power datum
 
-On a bounded open set `Ω ⊆ ℝᵈ`, `d ≥ 1`, the radial function
+On a bounded open set $`\Omega \subseteq \mathbb{R}^d`, $`d \ge 1`, the radial function
 
-`w(x) = -‖x‖ ^ (2 - γ) / ((2 - γ) (d - γ))`
+$`w(x) = -\|x\|^{2 - \gamma} / ((2 - \gamma) (d - \gamma))`
 
-is a weak solution of Poisson's equation `-Δw = ‖x‖ ^ (-γ)` across the origin, for `γ < 1`, and
-for `γ < 2` when `d ≥ 2`. Its gradient `∇w(x) = -‖x‖ ^ (-γ) x / (d - γ)` has size
-`‖x‖ ^ (1 - γ) / (d - γ)`. These solutions show that the interior Schauder estimate for
-divergence-form equations with a scalar datum,
-`exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm_of_memLp`,
-is sharp in its datum: for `f ∈ Lᵠ` with `q > d` and `q ≥ 2` (automatic from `q > d` when `d ≥ 2`),
-it makes `∇u` Hölder continuous with every exponent `β < 1` with `β ≤ 1 - d / q` (and `β ≤ α`, the
-coefficient exponent, which for the Laplacian is arbitrary).
+is a weak solution of Poisson's equation $`-\Delta w = \|x\|^{-\gamma}` across the origin, for
+$`\gamma < 1`, and for $`\gamma < 2` when $`d \ge 2`. Its gradient
+$`\nabla w(x) = -\|x\|^{-\gamma} x / (d - \gamma)` has size $`\|x\|^{1 - \gamma} / (d - \gamma)`.
+These solutions show that the interior Schauder estimate for divergence-form equations with a scalar
+datum,
+{name (scope := "TauCeti.Analysis.PDE.Regularity.DivergenceFormSchauder.Basic")}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm_of_memLp`,
+is sharp in its datum: for $`f \in L^q` with $`q > d` and $`q \ge 2` (automatic from $`q > d` when
+$`d \ge 2`), it makes $`\nabla u` Hölder continuous with every exponent $`\beta < 1` with
+$`\beta \le 1 - d / q` (and $`\beta \le \alpha`, the coefficient exponent, which for the Laplacian
+is arbitrary).
 
-* **The exponent `1 - d / q` cannot be raised.** The datum `‖x‖ ^ (-γ)` lies in `Lᵠ(Ω)` when
-  `γ q < d`, while `∇w` vanishes at the origin and has length `t ^ (1 - γ) / (d - γ)` at distance
-  `t`, so it is not Hölder at the origin with any exponent larger than `1 - γ`.
-  Letting `γ ↑ d / q` shows that every exponent `β > 1 - d / q` fails for some datum in `Lᵠ`
-  (`TauCeti.PDE.exists_memLp_forall_energyFormH1_eq_and_not_holderOnWith_gradient`).
-* **Integrability below `q = d` does not even give continuity.** For `γ = 1` and `d ≥ 2`, the
-  datum `‖x‖⁻¹` lies in `Lᵠ(Ω)` for every `q < d`
-  (`Bornology.IsBounded.memLp_norm_inv_restrict`), though, when `Ω` contains the origin, not for
-  `q = d` (`TauCeti.not_memLp_norm_inv_closedBall`), and the
-  gradient `-x / ((d - 1) ‖x‖)` of the solution `-‖x‖ / (d - 1)` has no representative continuous
-  at the origin (`TauCeti.PDE.exists_forall_energyFormH1_eq_and_not_continuousAt_gradient`).
+* *The exponent $`1 - d / q` cannot be raised.* The datum $`\|x\|^{-\gamma}` lies in $`L^q(\Omega)`
+  when $`\gamma q < d`, while $`\nabla w` vanishes at the origin and has length
+  $`t^{1 - \gamma} / (d - \gamma)` at distance $`t`, so it is not Hölder at the origin with any
+  exponent larger than $`1 - \gamma`. Letting $`\gamma \uparrow d / q` shows that every exponent
+  $`\beta > 1 - d / q` fails for some datum in $`L^q`
+  ({forward}`TauCeti.PDE.exists_memLp_forall_energyFormH1_eq_and_not_holderOnWith_gradient`).
+* *Integrability below $`q = d` does not even give continuity.* For $`\gamma = 1` and $`d \ge 2`,
+  the datum $`\|x\|^{-1}` lies in $`L^q(\Omega)` for every $`q < d`
+  ({name}`Bornology.IsBounded.memLp_norm_inv_restrict`), though, when $`\Omega` contains the origin,
+  not for $`q = d` ({name}`TauCeti.not_memLp_norm_inv_closedBall`), and the gradient
+  $`-x / ((d - 1) \|x\|)` of the solution $`-\|x\| / (d - 1)` has no representative continuous at
+  the origin ({forward}`TauCeti.PDE.exists_forall_energyFormH1_eq_and_not_continuousAt_gradient`).
 
-The same solutions, with `0 < γ < 2`, show that the global Hölder estimate for the Dirichlet
-problem `-∂ᵢ(aⁱʲ ∂ⱼu) = f`, `u = 0` on `∂Ω`, with `f ∈ Lᵠ` and `q > d / 2`
-(`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_add_divergence`), cannot give a Hölder
-exponent larger than `2 - d / q`, even for the Laplacian on the unit ball `B`.
+The same solutions, with $`0 < \gamma < 2`, show that the global Hölder estimate for the Dirichlet
+problem $`-\partial_i(a^{ij} \partial_j u) = f`, $`u = 0` on $`\partial\Omega`, with $`f \in L^q`
+and $`q > d / 2`
+({name (scope := "TauCeti.Analysis.PDE.Regularity.Boundary.GeneralData")}`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_add_divergence`),
+cannot give a Hölder exponent larger than $`2 - d / q`, even for the Laplacian on the unit ball
+$`B`.
 
-* **The exponent `2 - d / q` cannot be raised.** On `B` the shifted solution
-  `(1 - ‖x‖ ^ (2 - γ)) / ((2 - γ) (d - γ))` vanishes on the unit sphere, so it lies in `H¹₀(B)`,
-  and it differs from its value at the origin by a multiple of `t ^ (2 - γ)` at distance `t`.
-  Letting `γ ↑ min 2 (d / q)` shows that for `d ≥ 2` every exponent `β > 2 - d / q` fails for
-  some datum in `Lᵠ(B)`
-  (`TauCeti.PDE.exists_memLp_and_mem_w1p0Submodule_forall_energyFormH1_eq_and_not_holderOnWith`).
-  The datum need not be square integrable; the weak equation holds against all of `H¹₀(B)`
-  because it is in `Lʳ(B)` for some `r > 2d / (d + 2)`.
+* *The exponent $`2 - d / q` cannot be raised.* On $`B` the shifted solution
+  $`(1 - \|x\|^{2 - \gamma}) / ((2 - \gamma) (d - \gamma))` vanishes on the unit sphere, so it lies
+  in $`H^1_0(B)`, and it differs from its value at the origin by a multiple of $`t^{2 - \gamma}` at
+  distance $`t`. Letting $`\gamma \uparrow \min(2, d / q)` shows that for $`d \ge 2` every exponent
+  $`\beta > 2 - d / q` fails for some datum in $`L^q(B)`
+  ({forward}`TauCeti.PDE.exists_memLp_and_mem_w1p0Submodule_forall_energyFormH1_eq_and_not_holderOnWith`).
+  The datum need not be square integrable; the weak equation holds against all of $`H^1_0(B)`
+  because it is in $`L^r(B)` for some $`r > 2d / (d + 2)`.
 
-A datum in divergence form, `-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` with `F ∈ Lᵠ` and `q > d`, enters De Giorgi's
-theorem (`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_memLp_divergence`) and the
-global Hölder estimate with the Morrey gain `1 - d / q` instead, and this exponent cannot be raised
-either, even for the Laplacian on the unit ball `B`.
+A datum in divergence form, $`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` with $`F \in L^q`
+and $`q > d`, enters De Giorgi's theorem
+({name (scope := "TauCeti.Analysis.PDE.Regularity.Inhomogeneous")}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_memLp_divergence`)
+and the global Hölder estimate with the Morrey gain $`1 - d / q` instead, and this exponent cannot
+be raised either, even for the Laplacian on the unit ball $`B`.
 
-* **The exponent `1 - d / q` of a divergence datum cannot be raised.** On `B` the function
-  `1 - ‖x‖ ^ (1 - γ)`, `γ < 1`, vanishes on the unit sphere and solves `-Δu = ∂ᵢFⁱ` for
-  `F = -∇u`, of length `(1 - γ) ‖x‖ ^ (-γ)`, which lies in `Lᵠ(B)` when `γ q < d`; it differs
-  from its value at the origin by `t ^ (1 - γ)` at distance `t`. Letting
-  `γ ↑ min 1 (min (d / q) (d / 2))` shows that every exponent `β > 0` with `β > 1 - d / q` and
-  `β > 1 - d / 2` fails for some field in `Lᵠ(B)`
-  (`exists_memLp_and_mem_w1p0Submodule_forall_energyFormH1_eq_divergence_and_not_holderOnWith`).
+* *The exponent $`1 - d / q` of a divergence datum cannot be raised.* On $`B` the function
+  $`1 - \|x\|^{1 - \gamma}`, $`\gamma < 1`, vanishes on the unit sphere and solves
+  $`-\Delta u = \partial_i F^i` for $`F = -\nabla u`, of length $`(1 - \gamma) \|x\|^{-\gamma}`,
+  which lies in $`L^q(B)` when $`\gamma q < d`; it differs from its value at the origin by
+  $`t^{1 - \gamma}` at distance $`t`. Letting $`\gamma \uparrow \min(1, \min(d / q, d / 2))` shows
+  that every exponent $`\beta > 0` with $`\beta > 1 - d / q` and $`\beta > 1 - d / 2` fails for some
+  field in $`L^q(B)`
+  ({forward (full := TauCeti.PDE.exists_memLp_and_mem_w1p0Submodule_forall_energyFormH1_eq_divergence_and_not_holderOnWith)}`exists_memLp_and_mem_w1p0Submodule_forall_energyFormH1_eq_divergence_and_not_holderOnWith`).
 
-For the scalar datum, the weak equation is the divergence identity `∫ Δφ w = ∫ φ div ∇w` for the
-radial field `x ↦ ‖x‖ ^ (-γ) • x`, whose weak derivative is its classical one across the origin
-(`TauCeti.hasWeakFDerivOn_norm_rpow_smul_self`) and whose divergence is
-`(d - γ) ‖x‖ ^ (-γ)` (`TauCeti.trace_rpow_smul_id_add_smulRight`).
+For the scalar datum, the weak equation is the divergence identity
+$`\int \Delta\varphi \, w = \int \varphi \operatorname{div} \nabla w` for the radial field
+$`x \mapsto \|x\|^{-\gamma} \cdot x`, whose weak derivative is its classical one across the origin
+({name}`TauCeti.hasWeakFDerivOn_norm_rpow_smul_self`) and whose divergence is
+$`(d - \gamma) \|x\|^{-\gamma}` ({name}`TauCeti.trace_rpow_smul_id_add_smulRight`).
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Theorem 8.32 (the interior `C^{1,α}` estimate in divergence form) and Theorem 8.29 (the global
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_, Theorem
+  8.32 (the interior $`C^{1,\alpha}` estimate in divergence form) and Theorem 8.29 (the global
   Hölder estimate).
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
   Harmonic Maps and Minimal Graphs*, 2nd ed., Chapter 5 (Schauder estimates for equations in
@@ -103,11 +114,13 @@ variable {ι : Type*} [Fintype ι] {γ : ℝ}
 
 /-! ### The radial solutions -/
 
-/-- The radial solution `-‖x‖ ^ (2 - γ) / ((2 - γ) (d - γ))` of `-Δw = ‖x‖ ^ (-γ)`. -/
+/-- The radial solution $`-\|x\|^{2 - \gamma} / ((2 - \gamma) (d - \gamma))` of
+$`-\Delta w = \|x\|^{-\gamma}`.
+-/
 private def radialSolution (γ : ℝ) (x : EuclideanSpace ℝ ι) : ℝ :=
   -(‖x‖ ^ (2 - γ)) / ((2 - γ) * (Fintype.card ι - γ))
 
-/-- The gradient `-‖x‖ ^ (-γ) x / (d - γ)` of the radial solution. -/
+/-- The gradient $`-\|x\|^{-\gamma} x / (d - \gamma)` of the radial solution. -/
 private def radialGradient (γ : ℝ) (x : EuclideanSpace ℝ ι) : EuclideanSpace ℝ ι :=
   (-(Fintype.card ι - γ)⁻¹) • (‖x‖ ^ (-γ) • x)
 
@@ -115,7 +128,7 @@ private theorem radialSolution_continuous (hγ : γ < 2) :
     Continuous (radialSolution (ι := ι) γ) :=
   ((continuous_norm.rpow_const fun _ ↦ Or.inr (by linarith)).neg).div_const _
 
-/-- Away from the origin, the radial gradient has length `‖x‖ ^ (1 - γ) / |d - γ|`. -/
+/-- Away from the origin, the radial gradient has length $`\|x\|^{1 - \gamma} / |d - \gamma|`. -/
 private theorem norm_radialGradient {x : EuclideanSpace ℝ ι} (hx : x ≠ 0) :
     ‖radialGradient γ x‖ = |Fintype.card ι - γ|⁻¹ * ‖x‖ ^ (1 - γ) := by
   have h : ‖x‖ ^ (-γ) * ‖x‖ = ‖x‖ ^ (1 - γ) := by
@@ -150,9 +163,9 @@ private theorem hasWeakFDerivOn_radialSolution [Nonempty ι] (hγ : γ < 2)
     linear_combination (-(Fintype.card ι - γ)⁻¹ * ‖x‖ ^ (-γ) * ⟪x, v⟫) *
       inv_mul_cancel₀ h2
 
-/-- **The weak equation.** If the radial field `‖x‖ ^ (-γ) • x` has its classical derivative as
-weak derivative, then an element of `H¹(Ω)` equal to the radial solution is a weak solution of
-`-Δw = ‖x‖ ^ (-γ)`. -/
+/-- *The weak equation.* If the radial field $`\|x\|^{-\gamma} \cdot x` has its classical derivative
+as weak derivative, then an element of $`H^1(\Omega)` equal to the radial solution is a weak
+solution of $`-\Delta w = \|x\|^{-\gamma}`. -/
 private theorem energyFormH1_eq_of_value_ae_eq [DecidableEq ι] [Nonempty ι] (hγ : γ < 2)
     (hγd : γ ≠ Fintype.card ι) {Ω : Opens (EuclideanSpace ℝ ι)}
     (hD : HasWeakFDerivOn volume Ω (fun x : EuclideanSpace ℝ ι ↦ ‖x‖ ^ (-γ) • x)
@@ -176,8 +189,9 @@ private theorem energyFormH1_eq_of_value_ae_eq [DecidableEq ι] [Nonempty ι] (h
   field_simp
   ring
 
-/-- On a bounded open set, the radial solution lies in `H¹(Ω)` as soon as its gradient, of size
-`‖x‖ ^ (1 - γ)`, is square integrable, that is `2 (1 - γ) > -d`; this holds for every `γ ≤ 1`. -/
+/-- On a bounded open set, the radial solution lies in $`H^1(\Omega)` as soon as its gradient, of
+size $`\|x\|^{1 - \gamma}`, is square integrable, that is $`2 (1 - \gamma) > -d`; this holds for
+every $`\gamma \le 1`. -/
 private theorem exists_w1p_radialSolution [Nonempty ι] (hγ : γ < 2)
     (hγd : -(Fintype.card ι : ℝ) < (1 - γ) * 2) {Ω : Opens (EuclideanSpace ℝ ι)}
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ ι))) :
@@ -211,15 +225,16 @@ private theorem exists_w1p_radialSolution [Nonempty ι] (hγ : γ < 2)
   · rw [W1p.gradient_mk]
     exact hg.coeFn_toLp
 
-/-- For `γ < 1` the radial gradient is continuous, also at the origin. -/
+/-- For $`\gamma < 1` the radial gradient is continuous, also at the origin. -/
 private theorem radialGradient_continuous (hγ : γ < 1) :
     Continuous (radialGradient (ι := ι) γ) := by
   unfold radialGradient
   exact (continuous_norm_rpow_smul_self (E := EuclideanSpace ℝ ι)
     (by linarith : -1 < -γ)).const_smul (-((Fintype.card ι : ℝ) - γ)⁻¹)
 
-/-- For `β > 1 - γ`, the radial gradient is not `β`-Hölder on any ball about the origin: it
-vanishes at the origin and has length `t ^ (1 - γ) / (d - γ)` at distance `t`. -/
+/-- For $`\beta > 1 - \gamma`, the radial gradient is not {lean}`β`-Hölder on any ball about the
+origin: it vanishes at the origin and has length $`t^{1 - \gamma} / (d - \gamma)` at distance $`t`.
+-/
 private theorem not_holderOnWith_radialGradient [Nonempty ι] (hγ : γ < 1) {β : ℝ≥0}
     (hβ : 1 - γ < β) {r : ℝ} (hr : 0 < r) (C : ℝ≥0) :
     ¬ HolderOnWith C β (radialGradient (ι := ι) γ) (ball 0 r) := by
@@ -258,18 +273,21 @@ private theorem not_holderOnWith_radialGradient [Nonempty ι] (hγ : γ < 1) {β
   have hpos : 0 < t ^ (1 - γ) := Real.rpow_pos_of_pos ht0 _
   nlinarith [mul_lt_mul_of_pos_right ht hpos]
 
-/-- **The Morrey gain `1 - d / q` in the divergence-form Schauder estimate is sharp.** Let
-`Ω ⊆ ℝᵈ`, `d ≥ 1`, be a bounded open set, let `0 < q < ∞`, and let `β > 0` with `β > 1 - d / q`.
-Then there are a datum `f ∈ Lᵠ(Ω)` and a weak solution `u ∈ H¹(Ω)` of Poisson's equation
-`-Δu = f`, that is `∫_Ω ∇φ · ∇u = ∫_Ω f φ` for every test function `φ`, such that no
-representative of `∇u` is `β`-Hölder on any ball about the origin contained in `Ω`.
+/-- *The Morrey gain $`1 - d / q` in the divergence-form Schauder estimate is sharp.* Let
+$`\Omega \subseteq \mathbb{R}^d`, $`d \ge 1`, be a bounded open set, let $`0 < q < \infty`, and let
+$`\beta > 0` with $`\beta > 1 - d / q`. Then there are a datum $`f \in L^q(\Omega)` and a weak
+solution $`u \in H^1(\Omega)` of Poisson's equation $`-\Delta u = f`, that is
+$`\int_{\Omega} \nabla\varphi \cdot \nabla u = \int_{\Omega} f \varphi` for every test function
+$`\varphi`, such that no representative of $`\nabla u` is {lean}`β`-Hölder on any ball about the
+origin contained in {lean}`Ω`.
 
-For `q > d` with `q ≥ 2`, the Schauder estimate
-`exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm_of_memLp`
-gives a `β`-Hölder representative of `∇u` for every `β < 1` with `β ≤ 1 - d / q` (the coefficient
-`a = 1` being `α`-Hölder for every `α`); this theorem shows that `1 - d / q` cannot be replaced by
-a larger exponent. The proof takes the datum `‖x‖ ^ (-γ)` and the radial solution
-`-‖x‖ ^ (2 - γ) / ((2 - γ) (d - γ))`, for a `γ < d / q` with `1 - γ < β`. -/
+For $`q > d` with $`q \ge 2`, the Schauder estimate
+{name (scope := "TauCeti.Analysis.PDE.Regularity.DivergenceFormSchauder.Basic")}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm_of_memLp`
+gives a {lean}`β`-Hölder representative of $`\nabla u` for every $`\beta < 1` with
+$`\beta \le 1 - d / q` (the coefficient $`a = 1` being $`\alpha`-Hölder for every $`\alpha`); this
+theorem shows that $`1 - d / q` cannot be replaced by a larger exponent. The proof takes the datum
+$`\|x\|^{-\gamma}` and the radial solution $`-\|x\|^{2 - \gamma} / ((2 - \gamma) (d - \gamma))`, for
+a $`\gamma < d / q` with $`1 - \gamma < \beta`. -/
 theorem exists_memLp_forall_energyFormH1_eq_and_not_holderOnWith_gradient [DecidableEq ι]
     [Nonempty ι] {q : ℝ≥0∞} (hq0 : q ≠ 0) (hq : q ≠ ∞) {β : ℝ≥0} (hβ0 : 0 < β)
     (hβ : 1 - Fintype.card ι / q.toReal < β) {Ω : Opens (EuclideanSpace ℝ ι)}
@@ -314,8 +332,8 @@ theorem exists_memLp_forall_energyFormH1_eq_and_not_holderOnWith_gradient [Decid
     rw [← heq hx, ← heq hy]
     exact hH x hx y hy
 
-/-- A point of the ball `B(σ s e, s / 2)`, for a unit vector `e` and `|σ| = 1`, has norm less than
-`3 s / 2` and component `σ ⟪x, e⟫` greater than `s / 2`. -/
+/-- A point of the ball $`B(\sigma s e, s / 2)`, for a unit vector {lean}`e` and $`|\sigma| = 1`,
+has norm less than $`3 s / 2` and component $`\sigma \langle x, e \rangle` greater than $`s / 2`. -/
 private theorem norm_lt_and_lt_mul_inner_of_mem_ball {e x : EuclideanSpace ℝ ι} (he : ‖e‖ = 1)
     {σ s : ℝ} (hσ : |σ| = 1) (hs : 0 < s) (hx : x ∈ ball (σ • s • e) (s / 2)) :
     ‖x‖ < 3 * s / 2 ∧ s / 2 < σ * ⟪x, e⟫ := by
@@ -338,8 +356,9 @@ private theorem norm_lt_and_lt_mul_inner_of_mem_ball {e x : EuclideanSpace ℝ �
   · rw [hinner]
     linarith [neg_abs_le (σ * ⟪x - σ • s • e, e⟫)]
 
-/-- Where `σ ⟪x, e⟫ > ‖x‖ / 3`, the component `-σ ⟪∇w(x), e⟫ = σ ⟪x, e⟫ / ((d - 1) ‖x‖)` of the
-unit radial gradient exceeds `1 / (3 (d - 1))`. -/
+/-- Where $`\sigma \langle x, e \rangle > \|x\| / 3`, the component
+$`-\sigma \langle \nabla w(x), e \rangle = \sigma \langle x, e \rangle / ((d - 1) \|x\|)` of the
+unit radial gradient exceeds $`1 / (3 (d - 1))`. -/
 private theorem lt_mul_neg_inner_radialGradient_one (hd : 1 < Fintype.card ι)
     {e x : EuclideanSpace ℝ ι} {σ : ℝ} (h : ‖x‖ < 3 * σ * ⟪x, e⟫) :
     ((Fintype.card ι : ℝ) - 1)⁻¹ / 3 < σ * -⟪radialGradient 1 x, e⟫ := by
@@ -361,9 +380,9 @@ private theorem lt_mul_neg_inner_radialGradient_one (hd : 1 < Fintype.card ι)
   rw [heq]
   nlinarith [mul_lt_mul_of_pos_left h3 hc0]
 
-/-- The unit radial gradient `-x / ((d - 1) ‖x‖)` has no representative continuous at the origin:
-on the balls `B(±s e, s / 2)` its component along `e` stays beyond `1 / (3 (d - 1))` in absolute
-value, with opposite signs. -/
+/-- The unit radial gradient $`-x / ((d - 1) \|x\|)` has no representative continuous at the origin:
+on the balls $`B(\pm s e, s / 2)` its component along $`e` stays beyond $`1 / (3 (d - 1))` in
+absolute value, with opposite signs. -/
 private theorem not_continuousAt_of_ae_eq_radialGradient_one [Nonempty ι]
     (hd : 1 < Fintype.card ι) {Ω : Opens (EuclideanSpace ℝ ι)}
     (h0 : (0 : EuclideanSpace ℝ ι) ∈ Ω) {g : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
@@ -411,18 +430,19 @@ private theorem not_continuousAt_of_ae_eq_radialGradient_one [Nonempty ι]
   rw [inner_sub_left] at hinner
   linarith
 
-/-- **Integrability of the datum below `q = d` does not give a continuous gradient.** Let `d ≥ 2`
-and let `Ω ⊆ ℝᵈ` be a bounded open set containing the origin. There is a weak solution
-`u ∈ H¹(Ω)` of `-Δu = ‖x‖⁻¹`, that is `∫_Ω ∇φ · ∇u = ∫_Ω ‖x‖⁻¹ φ` for every test function `φ`,
-whose gradient has no representative continuous at the origin. The proof takes the radial solution
-`-‖x‖ / (d - 1)`, whose gradient is `-x / ((d - 1) ‖x‖)`.
+/-- *Integrability of the datum below $`q = d` does not give a continuous gradient.* Let $`d \ge 2`
+and let $`\Omega \subseteq \mathbb{R}^d` be a bounded open set containing the origin. There is a
+weak solution $`u \in H^1(\Omega)` of $`-\Delta u = \|x\|^{-1}`, that is
+$`\int_\Omega \nabla\varphi \cdot \nabla u = \int_\Omega \|x\|^{-1} \varphi` for every test function
+$`\varphi`, whose gradient has no representative continuous at the origin. The proof takes the
+radial solution $`-\|x\| / (d - 1)`, whose gradient is $`-x / ((d - 1) \|x\|)`.
 
-The datum `‖x‖⁻¹` lies in `Lᵠ(Ω)` for every `q < d`
-(`Bornology.IsBounded.memLp_norm_inv_restrict`), though it just misses `Lᵈ(Ω)`
-(`TauCeti.not_memLp_norm_inv_closedBall`). So a datum in every `Lᵠ` with `q < d` can give a
+The datum $`\|x\|^{-1}` lies in $`L^q(\Omega)` for every $`q < d`
+({name}`Bornology.IsBounded.memLp_norm_inv_restrict`), though it just misses $`L^d(\Omega)`
+({name}`TauCeti.not_memLp_norm_inv_closedBall`). So a datum in every $`L^q` with $`q < d` can give a
 solution whose gradient is not even continuous, let alone Hölder as in the Schauder estimate
-`exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm_of_memLp`
-for `q > d`. -/
+{name (scope := "TauCeti.Analysis.PDE.Regularity.DivergenceFormSchauder.Basic")}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm_of_memLp`
+for $`q > d`. -/
 theorem exists_forall_energyFormH1_eq_and_not_continuousAt_gradient [DecidableEq ι]
     (hd : 1 < Fintype.card ι) {Ω : Opens (EuclideanSpace ℝ ι)}
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ ι)))
@@ -446,9 +466,9 @@ theorem exists_forall_energyFormH1_eq_and_not_continuousAt_gradient [DecidableEq
 
 /-! ### The Hölder exponent of the solution -/
 
-/-- For `d ≥ 2` and `0 < γ < 2` there is an exponent `r > d / 2`, hence `r > 1` and
-`r > 2d / (d + 2)`, with `γ r < d`, so that `‖x‖ ^ (-γ)` is `r`-integrable near the origin and
-acts continuously on `H¹₀`. -/
+/-- For $`d \ge 2` and $`0 < \gamma < 2` there is an exponent $`r > d / 2`, hence $`r > 1` and
+$`r > 2d / (d + 2)`, with $`\gamma r < d`, so that $`\|x\|^{-\gamma}` is $`r`-integrable near the
+origin and acts continuously on $`H^1_0`. -/
 private theorem exists_one_lt_and_mul_two_sub_lt_and_mul_lt {d : ℝ} (hd : 2 ≤ d) (hγ0 : 0 < γ)
     (hγ2 : γ < 2) : ∃ r : ℝ≥0, 1 < r ∧ d * (2 - r) < 2 * r ∧ γ * r < d := by
   obtain ⟨r, hr₁, hr₂⟩ : ∃ r : ℝ, d / 2 < r ∧ r < d / γ :=
@@ -459,9 +479,10 @@ private theorem exists_one_lt_and_mul_two_sub_lt_and_mul_lt {d : ℝ} (hd : 2 �
   rw [lt_div_iff₀ hγ0, mul_comm] at hr₂
   exact ⟨mul_two_sub_lt_two_mul_of_lt_two_mul (by linarith) hr1 (by linarith), hr₂⟩
 
-/-- **The Dirichlet problem on the unit ball with a radial power datum.** For `d ≥ 2` and
-`0 < γ < 2`, the shifted radial solution `(1 - ‖x‖ ^ (2 - γ)) / ((2 - γ) (d - γ))` lies in
-`H¹₀(B)` on the unit ball `B` and solves `-Δu = ‖x‖ ^ (-γ)` weakly against every `v ∈ H¹₀(B)`. -/
+/-- *The Dirichlet problem on the unit ball with a radial power datum.* For $`d \ge 2` and
+$`0 < \gamma < 2`, the shifted radial solution
+$`(1 - \|x\|^{2 - \gamma}) / ((2 - \gamma) (d - \gamma))` lies in $`H^1_0(B)` on the unit ball $`B`
+and solves $`-\Delta u = \|x\|^{-\gamma}` weakly against every $`v \in H^1_0(B)`. -/
 private theorem exists_mem_w1p0Submodule_ball_one_radialSolution_add [DecidableEq ι]
     (hd : 2 ≤ Fintype.card ι) (hγ0 : 0 < γ) (hγ2 : γ < 2) :
     ∃ u : W1p volume (⟨ball 0 1, isOpen_ball⟩ : Opens (EuclideanSpace ℝ ι)) 2,
@@ -505,19 +526,21 @@ private theorem exists_mem_w1p0Submodule_ball_one_radialSolution_add [DecidableE
     (hasWeakFDerivOn_norm_rpow_smul_self
       (by rw [finrank_euclideanSpace]; linarith [le_max_right (1 : ℝ) (Fintype.card ι)]) Ω) hu₀ φ
 
-/-- **The Hölder exponent `2 - d / q` of the global estimate for the Dirichlet problem is sharp.**
-Let `B` be the unit ball of `ℝᵈ`, `d ≥ 2`, let `0 < q < ∞`, and let `β > 0` with `β > 2 - d / q`.
-Then there are a datum `f ∈ Lᵠ(B)` and a weak solution `u ∈ H¹₀(B)` of the Dirichlet problem
-`-Δu = f` in `B`, `u = 0` on `∂B`, that is `∫_B ∇v · ∇u = ∫_B f v` for every `v ∈ H¹₀(B)`, such
-that no function equal to `u` almost everywhere on a ball `B(0, ρ)`, `0 < ρ ≤ 1`, is `β`-Hölder
+/-- *The Hölder exponent $`2 - d / q` of the global estimate for the Dirichlet problem is sharp.*
+Let $`B` be the unit ball of $`\mathbb{R}^d`, $`d \ge 2`, let $`0 < q < \infty`, and let
+$`\beta > 0` with $`\beta > 2 - d / q`. Then there are a datum $`f \in L^q(B)` and a weak solution
+$`u \in H^1_0(B)` of the Dirichlet problem $`-\Delta u = f` in $`B`, $`u = 0` on $`\partial B`, that
+is $`\int_B \nabla v \cdot \nabla u = \int_B f v` for every $`v \in H^1_0(B)`, such that no function
+equal to $`u` almost everywhere on a ball $`B(0, \rho)`, $`0 < \rho \le 1`, is {lean}`β`-Hölder
 there.
 
-For `q > d / 2` the global Hölder estimate on bounded Lipschitz domains
-(`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_add_divergence`) gives weak solutions with
-datum in `Lᵠ` a Hölder continuous representative; this theorem shows that its exponent can never
-exceed `2 - d / q`, even for the Laplacian on a ball and in the interior. The proof takes the datum
-`‖x‖ ^ (-γ)` and the solution `(1 - ‖x‖ ^ (2 - γ)) / ((2 - γ) (d - γ))`, for a `γ < min 2 (d / q)`
-with `2 - γ < β`. -/
+For $`q > d / 2` the global Hölder estimate on bounded Lipschitz domains
+({name (scope := "TauCeti.Analysis.PDE.Regularity.Boundary.GeneralData")}`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_add_divergence`)
+gives weak solutions with datum in $`L^q` a Hölder continuous representative; this theorem shows
+that its exponent can never exceed $`2 - d / q`, even for the Laplacian on a ball and in the
+interior. The proof takes the datum $`\|x\|^{-\gamma}` and the solution
+$`(1 - \|x\|^{2 - \gamma}) / ((2 - \gamma) (d - \gamma))`, for a $`\gamma < \min 2 (d / q)` with
+$`2 - \gamma < \beta`. -/
 theorem exists_memLp_and_mem_w1p0Submodule_forall_energyFormH1_eq_and_not_holderOnWith
     [DecidableEq ι] (hd : 2 ≤ Fintype.card ι) {q : ℝ≥0∞} (hq0 : q ≠ 0) (hq : q ≠ ∞) {β : ℝ≥0}
     (hβ0 : 0 < β) (hβ : 2 - Fintype.card ι / q.toReal < β) :
@@ -566,8 +589,8 @@ theorem exists_memLp_and_mem_w1p0Submodule_forall_energyFormH1_eq_and_not_holder
 
 /-! ### A datum in divergence form -/
 
-/-- On the unit ball `B`, for `s > 0` with `2 (s - 1) > -d`, the function `1 - ‖x‖ ^ s` lies in
-`H¹₀(B)`, with weak gradient `-s ‖x‖ ^ (s - 2) x`. -/
+/-- On the unit ball $`B`, for $`s > 0` with $`2 (s - 1) > -d`, the function $`1 - \|x\|^s` lies in
+$`H^1_0(B)`, with weak gradient $`-s \|x\|^{s - 2} x`. -/
 private theorem exists_mem_w1p0Submodule_ball_one_one_sub_norm_rpow {s : ℝ} (hs : 0 < s)
     (hsd : -(Fintype.card ι : ℝ) < (s - 1) * 2) :
     ∃ u : W1p volume (⟨ball 0 1, isOpen_ball⟩ : Opens (EuclideanSpace ℝ ι)) 2,
@@ -594,26 +617,30 @@ private theorem exists_mem_w1p0Submodule_ball_one_one_sub_norm_rpow {s : ℝ} (h
   filter_upwards [W1p.gradient_neg_ae w, hgw] with x h₁ h₂
   rw [h₁, Pi.neg_apply, h₂]
 
-/-- **The Morrey gain `1 - d / q` of a datum in divergence form is sharp.** Let `B` be the unit
-ball of `ℝᵈ`, `d ≥ 1`, let `0 < q ≤ ∞` (reading `d / ∞` as `0`), and let `β > 0` with
-`β > 1 - d / q` and `β > 1 - d / 2`.
-Then there are a field `F ∈ Lᵠ(B; ℝᵈ)` and a weak solution `u ∈ H¹₀(B)` of the Dirichlet problem
-`-Δu = ∂ᵢFⁱ` in `B`, `u = 0` on `∂B`, that is `∫_B ∇v · ∇u = -∫_B ⟪F, ∇v⟫` for every
-`v ∈ H¹(B)`, such that no function equal to `u` almost everywhere on a ball `B(0, ρ)`,
-`0 < ρ ≤ 1`, is `β`-Hölder there.
+/-- *The Morrey gain $`1 - d / q` of a datum in divergence form is sharp.* Let $`B` be the unit ball
+of $`\mathbb{R}^d`, $`d \ge 1`, let $`0 < q \le \infty` (reading $`d / \infty` as $`0`), and let
+$`\beta > 0` with $`\beta > 1 - d / q` and $`\beta > 1 - d / 2`. Then there are a field
+$`F \in L^q(B; \mathbb{R}^d)` and a weak solution $`u \in H^1_0(B)` of the Dirichlet problem
+$`-\Delta u = \partial_i F^i` in $`B`, $`u = 0` on $`\partial B`, that is
+$`\int_B \nabla v \cdot \nabla u = -\int_B \langle F, \nabla v \rangle` for every $`v \in H^1(B)`,
+such that no function equal to $`u` almost everywhere on a ball $`B(0, \rho)`, $`0 < \rho \le 1`, is
+{lean}`β`-Hölder there.
 
-For `q > 2` with `q > d`, De Giorgi's theorem with a right-hand side in divergence form
-(`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_memLp_divergence`) and the global
-Hölder estimate on bounded Lipschitz domains
-(`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_add_divergence`) give such weak solutions
-a Hölder continuous representative, with exponents at most `1 - d / q`; this theorem shows that
-this Morrey gain cannot be raised, even for the Laplacian on a ball and in the interior. The
-condition `β > 1 - d / 2` follows from the others when `d ≥ 2` or `q ≥ 2`; it is needed for
-`d = 1`, where every element of `H¹(B)` has a `1 / 2`-Hölder representative.
+For $`q > 2` with $`q > d`, De Giorgi's theorem with a right-hand side in divergence form
+({name (scope := "TauCeti.Analysis.PDE.Regularity.Inhomogeneous")}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_memLp_divergence`)
+and the global Hölder estimate on bounded Lipschitz domains
+({name (scope := "TauCeti.Analysis.PDE.Regularity.Boundary.GeneralData")}`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_add_divergence`)
+give such weak solutions a Hölder continuous representative, with exponents at most $`1 - d / q`;
+this theorem shows that this Morrey gain cannot be raised, even for the Laplacian on a ball and in
+the interior. The condition $`\beta > 1 - d / 2` follows from the others when $`d \ge 2` or
+$`q \ge 2`; it is needed for $`d = 1`, where every element of $`H^1(B)` has a $`1 / 2`-Hölder
+representative.
 
-The witnesses are `u = 1 - ‖x‖ ^ (1 - γ)` and `F = -∇u = (1 - γ) ‖x‖ ^ (-γ - 1) x`, for any `γ < 1`
-with `1 - γ < β`, `γ q < d` and `2 γ < d`: the field `F` has length `(1 - γ) ‖x‖ ^ (-γ)`, so it lies
-in `Lᵠ(B)` because `γ q < d`, and `u ∈ H¹(B)` because `2 γ < d`. -/
+The witnesses are $`u = 1 - \|x\|^{1 - \gamma}` and
+$`F = -\nabla u = (1 - \gamma) \|x\|^{-\gamma - 1} x`, for any $`\gamma < 1` with
+$`1 - \gamma < \beta`, $`\gamma q < d` and $`2 \gamma < d`: the field $`F` has length
+$`(1 - \gamma) \|x\|^{-\gamma}`, so it lies in $`L^q(B)` because $`\gamma q < d`, and
+$`u \in H^1(B)` because $`2 \gamma < d`. -/
 theorem
     exists_memLp_and_mem_w1p0Submodule_forall_energyFormH1_eq_divergence_and_not_holderOnWith
     [DecidableEq ι] [Nonempty ι] {q : ℝ≥0∞} {β : ℝ≥0} (hβ0 : 0 < β)

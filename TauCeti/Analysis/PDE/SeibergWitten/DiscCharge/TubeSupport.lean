@@ -7,71 +7,78 @@ module
 
 public import TauCeti.Analysis.PDE.SeibergWitten.DiscCharge.Root.Support
 public import TauCeti.Analysis.Polynomial.ContinuityOfRoots.RootGraph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zero set and the root graph over a tube
 
-In Taubes's analysis of Seiberg–Witten solutions near a pseudoholomorphic curve, the fields are
-read in the coordinates of a tube about the curve: a point is a pair `(x, w)` of a base point `x`
-of the curve, in a chart `X`, and a dilated normal coordinate `w ∈ ℂ`. The normal slice over `x`
-is the disc `w ↦ (x, w)`, that is `Prod.mk x`. Over each base point the cutoff current
-`Θ = i F_a + d(χ(|α|²) τ)` has a slice density `f_x` (`TauCeti.SeibergWitten.sliceDensity`), and
-the moments of its normalized slice on the closed disc of radius `R` define a Newton polynomial
-`P_x` of degree `m`. The **root graph** `{(x, V) | x ∈ s, P_x(V) = 0}` over a set `s` of base
-points (`Polynomial.rootGraph`) is the candidate position of the limiting curve, a finite closed
-multigraph over `s` once the coefficients of `P_x` depend continuously on `x`.
+In Taubes's analysis of Seiberg–Witten solutions near a pseudoholomorphic curve, the fields are read
+in the coordinates of a tube about the curve: a point is a pair $`(x, w)` of a base point $`x` of
+the curve, in a chart $`X`, and a dilated normal coordinate $`w \in \mathbb{C}`. The normal slice
+over $`x` is the disc $`w \mapsto (x, w)`, that is {forward_lean}`Prod.mk x`. Over each base point
+the cutoff current $`\Theta = i F_a + d(\chi(|\alpha|^2) \tau)` has a slice density $`f_x`
+({name}`TauCeti.SeibergWitten.sliceDensity`), and the moments of its normalized slice on the closed
+disc of radius $`R` define a Newton polynomial $`P_x` of degree $`m`. The *root graph*
+$`\{(x, V) \mid x \in s,\ P_x(V) = 0\}` over a set $`s` of base points
+({name}`Polynomial.rootGraph`) is the candidate position of the limiting curve, a finite closed
+multigraph over $`s` once the coefficients of $`P_x` depend continuously on $`x`.
 
-This file compares the root graph with a set `Z ⊆ X × ℂ` playing the role of the zero set of `α`,
-on the whole tube and in both directions, with constants chosen before the fields. Distances are
-those of the product `X × ℂ`, in which the slices are isometric. Base points may move: the point
-of `Z` attached to a root may lie on a neighbouring slice.
+This file compares the root graph with a set $`Z \subseteq X \times \mathbb{C}` playing the role of
+the zero set of $`\alpha`, on the whole tube and in both directions, with constants chosen before
+the fields. Distances are those of the product $`X \times \mathbb{C}`, in which the slices are
+isometric. Base points may move: the point of $`Z` attached to a root may lie on a neighbouring
+slice.
 
-* **No root is missed.** If over every base point of `s` the slice has mass `m`, small negative
-  mass and small Newton variance, and the off-zero bound of `Z` holds on the tube, every point of
-  the root graph lies within `ε + K h` of `Z`
-  (`TauCeti.SeibergWitten.exists_forall_mem_rootGraph_exists_dist_le`).
-* **No ghost core.** A point `(x, w₀)` enclosed by a vacuum circle of radius `ρ₁` in its slice,
-  around which `α` has positive winding number, lies within `ρ₁ + ε` of the root graph
-  (`TauCeti.SeibergWitten.exists_forall_exists_mem_rootGraph_dist_lt_of_windingNumber`).
-* **The two-sided estimate.** If every point of `Z` is enclosed in this way by a circle of radius
-  at most `ρ`, the Hausdorff distance between `Z` and the root graph is at most
-  `max (ε + K h) (ρ + ε)` (`TauCeti.SeibergWitten.exists_hausdorffEDist_rootGraph_le`).
+* *No root is missed.* If over every base point of $`s` the slice has mass $`m`, small negative
+  mass and small Newton variance, and the off-zero bound of $`Z` holds on the tube, every point of
+  the root graph lies within $`\varepsilon + K h` of $`Z`
+  ({forward}`TauCeti.SeibergWitten.exists_forall_mem_rootGraph_exists_dist_le`).
+* *No ghost core.* A point $`(x, w_0)` enclosed by a vacuum circle of radius $`\rho_1` in its slice,
+  around which $`\alpha` has positive winding number, lies within $`\rho_1 + \varepsilon` of the
+  root graph
+  ({forward}`TauCeti.SeibergWitten.exists_forall_exists_mem_rootGraph_dist_lt_of_windingNumber`).
+* *The two-sided estimate.* If every point of $`Z` is enclosed in this way by a circle of radius at
+  most $`\rho`, the Hausdorff distance between $`Z` and the root graph is at most
+  $`\max(\varepsilon + K(h), \rho + \varepsilon)`
+  ({forward}`TauCeti.SeibergWitten.exists_hausdorffEDist_rootGraph_le`).
 
 Along a sequence of fields whose negative masses and Newton variances tend to zero uniformly over
-`s`, with `r → ∞`, `h → 0` and enclosing radii `ρ → 0`, the sets `Z` therefore approach the root
-graphs of their own Newton polynomials
-(`TauCeti.SeibergWitten.tendsto_hausdorffEDist_rootGraph_newtonPolynomial`). If moreover `s` is
-compact and the coefficients converge uniformly on `s` to those of monic polynomials `q x` with
-continuous coefficients, then by the continuity of roots the sets `Z` converge to the root graph
-of `q`, a finite closed multigraph
-(`TauCeti.SeibergWitten.tendsto_hausdorffEDist_rootGraph_of_tendstoUniformlyOn`), and every limit
-of points of the tube at which `|α|² ≤ σ` for a fixed `σ < 1`, such as marked points of small
-`|α|`, lies on it
-(`TauCeti.SeibergWitten.mem_rootGraph_of_tendsto_of_normSq_le`).
+$`s`, with $`r \to \infty`, $`h \to 0` and enclosing radii $`\rho \to 0`, the sets $`Z` therefore
+approach the root graphs of their own Newton polynomials
+({forward}`TauCeti.SeibergWitten.tendsto_hausdorffEDist_rootGraph_newtonPolynomial`). If moreover
+$`s` is compact and the coefficients converge uniformly on $`s` to those of monic polynomials
+$`q(x)` with continuous coefficients, then by the continuity of roots the sets $`Z` converge to the
+root graph of $`q`, a finite closed multigraph
+({forward}`TauCeti.SeibergWitten.tendsto_hausdorffEDist_rootGraph_of_tendstoUniformlyOn`), and every
+limit of points of the tube at which $`|\alpha|^2 \le \sigma` for a fixed $`\sigma < 1`, such as
+marked points of small $`|\alpha|`, lies on it
+({forward}`TauCeti.SeibergWitten.mem_rootGraph_of_tendsto_of_normSq_le`).
 
-The limit also keeps the normal extent of the zero sets. This needs only the Hausdorff
-convergence of the `Z i` to the root graph, which
-`TauCeti.SeibergWitten.tendsto_hausdorffEDist_rootGraph_of_tendstoUniformlyOn` supplies, so it is
-stated for root graphs in general. If
-eventually every point of `Z i` has normal modulus `|w| ≤ a`, so does every point of the limiting
-root graph (`Polynomial.norm_snd_le_of_mem_rootGraph_of_tendsto_hausdorffEDist`). If eventually
-some point of `Z i` has normal modulus exactly `a`, then so does some point of the limiting root
-graph (`Polynomial.exists_mem_rootGraph_norm_snd_eq_of_tendsto_hausdorffEDist`). When the normal
+The limit also keeps the normal extent of the zero sets. This needs only the Hausdorff convergence
+of the $`Z_i` to the root graph, which
+{forward}`TauCeti.SeibergWitten.tendsto_hausdorffEDist_rootGraph_of_tendstoUniformlyOn` supplies, so
+it is stated for root graphs in general. If eventually every point of $`Z_i` has normal modulus
+$`|w| \le a`, so does every point of the limiting root graph
+({name}`Polynomial.norm_snd_le_of_mem_rootGraph_of_tendsto_hausdorffEDist`). If eventually some
+point of $`Z_i` has normal modulus exactly $`a`, then so does some point of the limiting root graph
+({name}`Polynomial.exists_mem_rootGraph_norm_snd_eq_of_tendsto_hausdorffEDist`). When the normal
 coordinate is dilated so that the zeros farthest from the curve have modulus one, a maximal zero
-thus keeps normal modulus one. That point is a nonzero root of some `q x`, so the limiting
-multigraph is not the zero section: some `q x ≠ Vᵐ`
-(`Polynomial.exists_ne_X_pow_of_tendsto_hausdorffEDist`).
+thus keeps normal modulus one. That point is a nonzero root of some $`q(x)`, so the limiting
+multigraph is not the zero section: some $`q x \ne V^m`
+({name}`Polynomial.exists_ne_X_pow_of_tendsto_hausdorffEDist`).
 
 The inputs that the coupled equations have to supply are hypotheses here, as in
-`TauCeti.Analysis.PDE.SeibergWitten.DiscCharge.Root.Support`: the smallness of the Newton variance,
-the off-zero bound, the positivity of the winding number of the field around its zeros, and the
-uniform convergence of the coefficients of the Newton polynomials.
+{module}`TauCeti.Analysis.PDE.SeibergWitten.DiscCharge.Root.Support`: the smallness of the Newton
+variance, the off-zero bound, the positivity of the winding number of the field around its zeros,
+and the uniform convergence of the coefficients of the Newton polynomials.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
-* C. H. Taubes, *GR = SW: counting curves and connections*, J. Differential Geom. 52 (1999),
+* C. H. Taubes, _GR = SW: counting curves and connections_, J. Differential Geom. 52 (1999),
   453–609.
 -/
 
@@ -88,15 +95,16 @@ universe u
 
 /-! ### The two-sided estimate on a tube -/
 
-/-- **No root is missed over the tube.** Fix the constants `C`, `c > 0` and `c₀` of Taubes's
-off-zero bound. For every accuracy `ε > 0` there are a tolerance `δ > 0` and constants `K` and
-`r₀ > 0` with the following property. Let `Θ` be the cutoff current of a pair `(b, α)` on the tube
-`X × ℂ`, with `α` of class `C²` and a cutoff `χ` equal to `1` above `1 / 2`. Suppose that over
-every base point `x ∈ s` the slice density along `Prod.mk x` is integrable on the closed disc of
-radius `R` and its normalized slice has mass `m`, negative mass at most `δ` and Newton variance
-at most `δ`, that `r ≥ r₀` and `h > 0`, and that the off-zero bound relative to `Z` holds on
-`s × closedBall 0 R`. Then every point of the root graph of the Newton polynomials over `s` lies
-within distance `ε + K h` of a point of `Z`. -/
+/-- *No root is missed over the tube.* Fix the constants {name}`C`, $`c > 0` and {lean}`c₀` of
+Taubes's off-zero bound. For every accuracy $`\varepsilon > 0` there are a tolerance $`\delta > 0`
+and constants $`K` and $`r_0 > 0` with the following property. Let $`\Theta` be the cutoff current
+of a pair $`(b, \alpha)` on the tube $`X \times \mathbb{C}`, with $`\alpha` of class $`C^2` and a
+cutoff $`\chi` equal to $`1` above $`1 / 2`. Suppose that over every base point $`x \in s` the slice
+density along {forward_lean}`Prod.mk x` is integrable on the closed disc of radius {lean}`R` and its
+normalized slice has mass {lean}`m`, negative mass at most $`\delta` and Newton variance at most
+$`\delta`, that $`r \ge r_0` and $`h > 0`, and that the off-zero bound relative to $`Z` holds on
+{forward_lean}`s × closedBall 0 R`. Then every point of the root graph of the Newton polynomials
+over $`s` lies within distance $`\varepsilon + K h` of a point of $`Z`. -/
 theorem exists_forall_mem_rootGraph_exists_dist_le (m : ℕ) (R : ℝ) {ε : ℝ} (hε : 0 < ε)
     (C c c₀ : ℝ) (hc : 0 < c) :
     ∃ δ > 0, ∃ K r₀ : ℝ, 0 < r₀ ∧ ∀ {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -130,14 +138,16 @@ theorem exists_forall_mem_rootGraph_exists_dist_le (m : ℕ) (R : ℝ) {ε : ℝ
     ((mem_roots (monic_newtonPolynomial _ _).ne_zero).2 hV)
   exact ⟨z, hz, by simpa using hdist⟩
 
-/-- **No ghost core over the tube.** For every accuracy `ε > 0` there is a tolerance `δ > 0`,
-depending only on `m`, `R` and `ε`, with the following property. Let `Θ` be the cutoff current of
-a `C²` pair `(b, α)` on the tube `X × ℂ`, for a `C¹` cutoff `χ` vanishing near `0`, and suppose
-that over every base point of `s` the normalized slice on the closed disc of radius `R` has mass
-`m`, negative mass at most `δ` and Newton variance at most `δ`. If `x ∈ s` and a closed subdisc
-of radius `ρ₁ ≥ 0` about `w₀` lies in that disc, with boundary circle in the vacuum
-`χ(|α|²) = 1` of the slice over `x` and positive winding number of `α` around it, then `(x, w₀)`
-lies within distance `ρ₁ + ε` of a point of the root graph of the Newton polynomials over `s`. -/
+/-- *No ghost core over the tube.* For every accuracy $`\varepsilon > 0` there is a tolerance
+$`\delta > 0`, depending only on {lean}`m`, {lean}`R` and {lean}`ε`, with the following property.
+Let $`\Theta` be the cutoff current of a $`C^2` pair $`(b, \alpha)` on the tube
+$`X \times \mathbb{C}`, for a $`C^1` cutoff $`\chi` vanishing near $`0`, and suppose that over every
+base point of $`s` the normalized slice on the closed disc of radius {lean}`R` has mass {lean}`m`,
+negative mass at most $`\delta` and Newton variance at most $`\delta`. If $`x \in s` and a closed
+subdisc of radius $`\rho_1 \ge 0` about $`w_0` lies in that disc, with boundary circle in the vacuum
+$`\chi(|\alpha|^2) = 1` of the slice over $`x` and positive winding number of $`\alpha` around it,
+then $`(x, w_0)` lies within distance $`\rho_1 + \varepsilon` of a point of the root graph of the
+Newton polynomials over $`s`. -/
 theorem exists_forall_exists_mem_rootGraph_dist_lt_of_windingNumber (m : ℕ) (R : ℝ) {ε : ℝ}
     (hε : 0 < ε) :
     ∃ δ > 0, ∀ {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X] {χ : ℝ → ℝ}
@@ -165,17 +175,18 @@ theorem exists_forall_exists_mem_rootGraph_dist_lt_of_windingNumber (m : ℕ) (R
   refine ⟨(x, V), mem_rootGraph.2 ⟨hx, (mem_roots (monic_newtonPolynomial _ _).ne_zero).1 hV⟩, ?_⟩
   simpa [Prod.dist_eq, dist_comm] using hdist
 
-/-- **The two-sided support estimate on a tube.** Fix the constants `C`, `c > 0` and `c₀` of
-Taubes's off-zero bound. For every accuracy `ε > 0` there are a tolerance `δ > 0` and constants
-`K` and `r₀ > 0` with the following property. Let `Θ` be the cutoff current of a `C²` pair
-`(b, α)` on the tube `X × ℂ`, for a `C¹` cutoff `χ` vanishing near `0` and equal to `1` above
-`1 / 2`. Suppose that over every base point of `s` the normalized slice on the closed disc of
-radius `R` has mass `m`, negative mass at most `δ` and Newton variance at most `δ`, that `r ≥ r₀`
-and `h > 0`, and that the off-zero bound relative to `Z` holds on `s × closedBall 0 R`. Suppose
-finally that every point `(x, w₀)` of `Z` has `x ∈ s` and is enclosed, inside that disc, by a
-vacuum circle of radius `ρ₁ ∈ [0, ρ]` around which `α` has positive winding number. Then `Z` and
-the root graph of the Newton polynomials over `s` are within Hausdorff distance
-`max (ε + K h) (ρ + ε)`. -/
+/-- *The two-sided support estimate on a tube.* Fix the constants {name}`C`, $`c > 0` and {lean}`c₀`
+of Taubes's off-zero bound. For every accuracy $`\varepsilon > 0` there are a tolerance
+$`\delta > 0` and constants $`K` and $`r_0 > 0` with the following property. Let $`\Theta` be the
+cutoff current of a $`C^2` pair $`(b, \alpha)` on the tube $`X \times \mathbb{C}`, for a $`C^1`
+cutoff $`\chi` vanishing near $`0` and equal to $`1` above $`1 / 2`. Suppose that over every base
+point of $`s` the normalized slice on the closed disc of radius {lean}`R` has mass {lean}`m`,
+negative mass at most $`\delta` and Newton variance at most $`\delta`, that $`r \ge r_0` and
+$`h > 0`, and that the off-zero bound relative to $`Z` holds on {forward_lean}`s × closedBall 0 R`.
+Suppose finally that every point $`(x, w_0)` of $`Z` has $`x \in s` and is enclosed, inside that
+disc, by a vacuum circle of radius $`\rho_1 \in [0, \rho]` around which $`\alpha` has positive
+winding number. Then $`Z` and the root graph of the Newton polynomials over $`s` are within
+Hausdorff distance $`\max(\varepsilon + K(h), \rho + \varepsilon)`. -/
 theorem exists_hausdorffEDist_rootGraph_le (m : ℕ) (R : ℝ) {ε : ℝ} (hε : 0 < ε)
     (C c c₀ : ℝ) (hc : 0 < c) :
     ∃ δ > 0, ∃ K r₀ : ℝ, 0 < r₀ ∧ ∀ {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -227,16 +238,17 @@ theorem exists_hausdorffEDist_rootGraph_le (m : ℕ) (R : ℝ) {ε : ℝ} (hε :
 
 /-! ### Sequences of fields -/
 
-/-- **The support estimate along a sequence.** Along a filter, let `(b i, α i)` be `C²` pairs on
-the tube `X × ℂ`, with a common `C¹` cutoff `χ` vanishing near `0` and equal to `1` above
-`1 / 2`. Suppose that eventually, over every base point of `s`, the normalized slice on the closed
-disc of radius `R` has mass `m`; that the negative masses and the Newton variances tend to zero
-uniformly over `s`; that `r i → ∞` and `h i → 0` with `h i > 0`, and the off-zero bound relative
-to `Z i`, with fixed constants `C`, `c > 0` and `c₀`, eventually holds on `s × closedBall 0 R`;
-and that eventually every point of `Z i` lies over `s` and is enclosed, inside that disc, by a
-vacuum circle of radius at most `ρ i` around which `α i` has positive winding number, where
-`ρ i → 0`. Then the Hausdorff distance between `Z i` and the root graph of the Newton polynomials
-of `(b i, α i)` over `s` tends to zero. -/
+/-- *The support estimate along a sequence.* Along a filter, let $`(b i, \alpha i)` be $`C^2` pairs
+on the tube $`X \times \mathbb{C}`, with a common $`C^1` cutoff {lean}`χ` vanishing near $`0` and
+equal to $`1` above $`1 / 2`. Suppose that eventually, over every base point of {lean}`s`, the
+normalized slice on the closed disc of radius {lean}`R` has mass {lean}`m`; that the negative masses
+and the Newton variances tend to zero uniformly over {lean}`s`; that $`r i \to \infty` and
+$`h i \to 0` with $`h_i > 0`, and the off-zero bound relative to $`Z_i`, with fixed constants
+{name}`C`, $`c > 0` and {lean}`c₀`, eventually holds on {lean}`s × closedBall 0 R`; and that
+eventually every point of $`Z_i` lies over {lean}`s` and is enclosed, inside that disc, by a vacuum
+circle of radius at most $`\rho i` around which $`\alpha i` has positive winding number, where
+$`\rho i \to 0`. Then the Hausdorff distance between $`Z_i` and the root graph of the Newton
+polynomials of $`(b i, \alpha i)` over {lean}`s` tends to zero. -/
 theorem tendsto_hausdorffEDist_rootGraph_newtonPolynomial {ι : Type*} {l : Filter ι}
     {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X] {m : ℕ} {R C c c₀ : ℝ} (hc : 0 < c)
     {χ : ℝ → ℝ} {b : ι → X × ℂ → (X × ℂ) [⋀^Fin 1]→L[ℝ] ℝ} {α : ι → X × ℂ → ℂ} {s : Set X}
@@ -282,12 +294,13 @@ theorem tendsto_hausdorffEDist_rootGraph_newtonPolynomial {ι : Type*} {l : Filt
     hZi).trans (le_trans ?_ htη.le)
   exact ENNReal.ofReal_le_ofReal (max_le (by linarith) (by linarith))
 
-/-- **Two-sided convergence to the limiting root multigraph.** Under the hypotheses of
-`TauCeti.SeibergWitten.tendsto_hausdorffEDist_rootGraph_newtonPolynomial`, let `s` be compact and
-let `q x` be monic polynomials of degree `m` whose lower coefficients are continuous on `s` and
-are the uniform limits on `s` of the coefficients of the Newton polynomials of `(b i, α i)`. Then
-the sets `Z i` converge, in the Hausdorff distance of `X × ℂ`, to the root graph of `q` over `s`,
-a compact multigraph with at most `m` points over each base point. -/
+/-- *Two-sided convergence to the limiting root multigraph.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.tendsto_hausdorffEDist_rootGraph_newtonPolynomial`, let {lean}`s` be
+compact and let $`q(x)` be monic polynomials of degree {lean}`m` whose lower coefficients are
+continuous on {lean}`s` and are the uniform limits on {lean}`s` of the coefficients of the Newton
+polynomials of $`(b i, \alpha i)`. Then the sets $`Z_i` converge, in the Hausdorff distance of
+$`X \times \mathbb{C}`, to the root graph of {lean}`q` over {lean}`s`, a compact multigraph with at
+most {lean}`m` points over each base point. -/
 theorem tendsto_hausdorffEDist_rootGraph_of_tendstoUniformlyOn {ι : Type*} {l : Filter ι}
     {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X] {m : ℕ} {R C c c₀ : ℝ} (hc : 0 < c)
     {χ : ℝ → ℝ} {b : ι → X × ℂ → (X × ℂ) [⋀^Fin 1]→L[ℝ] ℝ} {α : ι → X × ℂ → ℂ} {s : Set X}
@@ -325,11 +338,11 @@ theorem tendsto_hausdorffEDist_rootGraph_of_tendstoUniformlyOn {ι : Type*} {l :
     hqc hpq (tendsto_hausdorffEDist_rootGraph_newtonPolynomial hc hα hb hχ hχ₀ hχ₁ hr hh₀ hh hρ
       hmass hneg hvar hbound hZ)
 
-/-- **Retention of marked points.** Under the hypotheses of
-`TauCeti.SeibergWitten.tendsto_hausdorffEDist_rootGraph_of_tendstoUniformlyOn`, let `y i` be
-points of the tube `s × closedBall 0 R` at which eventually `|α i (y i)|² ≤ σ`, for some
-`σ < 1`, such as marked points at which `α i` is small. If `y i → y₀`, then `y₀` lies on the
-root graph of `q` over `s`. -/
+/-- *Retention of marked points.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.tendsto_hausdorffEDist_rootGraph_of_tendstoUniformlyOn`, let $`y_i` be
+points of the tube {lean}`s × closedBall 0 R` at which eventually $`|\alpha_i(y_i)|^2 \le \sigma`,
+for some $`\sigma < 1`, such as marked points at which $`\alpha i` is small. If $`y i \to y_0`, then
+{lean}`y₀` lies on the root graph of {lean}`q` over {lean}`s`. -/
 theorem mem_rootGraph_of_tendsto_of_normSq_le {ι : Type*} {l : Filter ι} [l.NeBot]
     {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X] {m : ℕ} {R C c c₀ : ℝ} (hc : 0 < c)
     {χ : ℝ → ℝ} {b : ι → X × ℂ → (X × ℂ) [⋀^Fin 1]→L[ℝ] ℝ} {α : ι → X × ℂ → ℂ} {s : Set X}

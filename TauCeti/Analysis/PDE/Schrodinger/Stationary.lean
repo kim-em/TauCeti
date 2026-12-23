@@ -27,112 +27,124 @@ import TauCeti.Analysis.Sobolev.W1p.Density
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stationary Schrödinger equation with a potential positive at infinity
 
-Let `E` be a finite-dimensional real inner product space and `P` a bounded measurable potential on
-`E` which is nonnegative and bounded below by a constant `a > 0` outside a ball. This file solves
+Let $`E` be a finite-dimensional real inner product space and $`P` a bounded measurable potential on
+$`E` which is nonnegative and bounded below by a constant $`a > 0` outside a ball. This file solves
 the stationary Schrödinger equation
 
-`-Δh + P h = g`
+$`-\Delta h + P h = g`
 
-on the whole space, for every `g ∈ L²(E)`, with a solution `h` in the Sobolev space `H²(E)`
-which is unique among weak solutions in `L²(E)`.
+on the whole space, for every $`g \in L^2(E)`, with a solution $`h` in the Sobolev space $`H^2(E)`
+which is unique among weak solutions in $`L^2(E)`.
 
-* **Weak solutions.** By the Poincaré inequality for Schrödinger forms
-  (`TauCeti.exists_pos_mul_integral_norm_sq_le_integral_norm_fderiv_sq_add_integral_mul_norm_sq`)
-  and Green's identity, the quadratic form of `-Δ + P` is bounded below on test functions,
-  `c ∫ φ² ≤ ∫ φ (-Δφ + P φ)`, so `c ‖φ‖₂ ≤ ‖-Δφ + P φ‖₂`. Since `-Δ + P` is formally
+* *Weak solutions.* By the Poincaré inequality for Schrödinger forms
+  ({name}`TauCeti.exists_pos_mul_integral_norm_sq_le_integral_norm_fderiv_sq_add_integral_mul_norm_sq`)
+  and Green's identity, the quadratic form of $`-\Delta + P` is bounded below on test functions,
+  $`c \int \varphi^2 \le \int \varphi (-\Delta\varphi + P \varphi)`, so
+  $`c \|\varphi\|_2 \le \|-\Delta\varphi + P \varphi\|_2`. Since $`-\Delta + P` is formally
   self-adjoint, the abstract weak right inverse
-  (`LinearMap.exists_continuousLinearMap_inner_apply_eq_of_mul_norm_le`) gives a bounded operator
-  `Q` on `L²(E)` of norm at most `c⁻¹` such that `Q g` is a weak solution:
-  `∫ (Q g) (-Δφ + P φ) = ∫ g φ` for every compactly supported `C²` function `φ`
-  (`TauCeti.exists_continuousLinearMap_integral_mul_neg_laplacian_add_mul_eq`).
-* **Regularity.** A weak solution of `-Δh + P h = g` satisfies `-Δh + h = g + h - P h` in the
-  sense of tempered distributions. If `h`, `P h` and `g` lie in `H^s(E)`, elliptic regularity of
-  `-Δ + 1` (`TemperedDistribution.memSobolev_add_two_iff_neg_laplacian_add_smul`) puts `h` in
-  `H^(s+2)(E)`
-  (`TauCeti.mem_realSobolevFunctions_add_two_of_integral_mul_neg_laplacian_add_mul_eq`); this
-  uses no sign or bound on `P`, and iterating it gives higher regularity whenever multiplication
-  by `P` preserves the Sobolev scale. At `s = 0`, boundedness of `P` suffices, so a weak `L²`
-  solution with `g ∈ L²` lies in `H²(E)`
-  (`TauCeti.mem_realSobolevFunctions_two_of_integral_mul_neg_laplacian_add_mul_eq`).
-* **Uniqueness.** The Schrödinger form `TauCeti.schrodingerForm`, `∫ ⟪∇u, ∇v⟫ + ∫ P u v`, is
-  coercive on `H¹(E) = W^{1,2}(E)`
-  (`TauCeti.exists_pos_mul_norm_sq_le_norm_gradient_sq_add_integral_mul_value_sq`). A weak `L²`
-  solution of `-Δh + P h = 0` lies in `H²(E) ⊆ H¹(E)` and, by density of test functions
-  (`TauCeti.W1p.denseRange_ofTestFunctionₗ_top`), is orthogonal to `H¹(E)` for this form, so it
-  vanishes; two weak `L²` solutions for the same `g` thus agree almost everywhere
-  (`TauCeti.ae_eq_of_integral_mul_neg_laplacian_add_mul_eq`). The coercivity bound
-  `c' ‖w‖²_{H¹} ≤ schrodingerForm w w` leaves room for a perturbation: weak `L²` solutions of
-  `-Δh + V h = 0` still vanish when the bounded potential `V` satisfies `|V - P| ≤ c' / 2`, even
-  where `V` is negative
-  (`TauCeti.exists_pos_forall_ae_eq_zero_of_integral_mul_neg_laplacian_add_mul_eq_zero`).
+  ({name}`LinearMap.exists_continuousLinearMap_inner_apply_eq_of_mul_norm_le`) gives a bounded
+  operator $`Q` on $`L^2(E)` of norm at most $`c^{-1}` such that $`Q g` is a weak solution:
+  $`\int (Q g)(-\Delta\varphi + P \varphi) = \int g \varphi` for every compactly supported $`C^2`
+  function $`\varphi`
+  ({forward}`TauCeti.exists_continuousLinearMap_integral_mul_neg_laplacian_add_mul_eq`).
+* *Regularity.* A weak solution of $`-\Delta h + P h = g` satisfies $`-\Delta h + h = g + h - P h`
+  in the sense of tempered distributions. If $`h`, $`P h` and $`g` lie in $`H^s(E)`, elliptic
+  regularity of $`-\Delta + 1`
+  ({name}`TemperedDistribution.memSobolev_add_two_iff_neg_laplacian_add_smul`) puts $`h` in
+  $`H^{s+2}(E)`
+  ({forward}`TauCeti.mem_realSobolevFunctions_add_two_of_integral_mul_neg_laplacian_add_mul_eq`);
+  this uses no sign or bound on $`P`, and iterating it gives higher regularity whenever
+  multiplication by $`P` preserves the Sobolev scale. At $`s = 0`, boundedness of $`P` suffices, so
+  a weak $`L^2` solution with $`g \in L^2` lies in $`H^2(E)`
+  ({forward}`TauCeti.mem_realSobolevFunctions_two_of_integral_mul_neg_laplacian_add_mul_eq`).
+* *Uniqueness.* The Schrödinger form {name}`TauCeti.schrodingerForm`,
+  $`\int \langle \nabla u, \nabla v \rangle + \int P u v`, is coercive on $`H^1(E) = W^{1,2}(E)`
+  ({name}`TauCeti.exists_pos_mul_norm_sq_le_norm_gradient_sq_add_integral_mul_value_sq`). A weak
+  $`L^2` solution of $`-\Delta h + P h = 0` lies in $`H^2(E) \subseteq H^1(E)` and, by density of
+  test functions ({name}`TauCeti.W1p.denseRange_ofTestFunctionₗ_top`), is orthogonal to $`H^1(E)`
+  for this form, so it vanishes; two weak $`L^2` solutions for the same $`g` thus agree almost
+  everywhere ({forward}`TauCeti.ae_eq_of_integral_mul_neg_laplacian_add_mul_eq`). The coercivity
+  bound $`c' \|w\|_{H^1}^2 \le` {name}`TauCeti.schrodingerForm` applied to $`w` and $`w` leaves room
+  for a perturbation: weak $`L^2` solutions of $`-\Delta h + V h = 0` still vanish when the bounded
+  potential $`V` satisfies $`|V - P| \le c' / 2`, even where $`V` is negative
+  ({forward}`TauCeti.exists_pos_forall_ae_eq_zero_of_integral_mul_neg_laplacian_add_mul_eq_zero`).
 
-Together, every `g ∈ L²(E)` has a weak solution `h ∈ H²(E)`
-(`TauCeti.exists_mem_realSobolevFunctions_two_integral_mul_neg_laplacian_add_mul_eq`). Solving
-for the real and imaginary parts of a complex right-hand side separately gives a complex weak
-solution (`TauCeti.integrable_and_integral_mul_neg_laplacian_add_mul_eq_of_re_im`).
+Together, every $`g \in L^2(E)` has a weak solution $`h \in H^2(E)`
+({forward}`TauCeti.exists_mem_realSobolevFunctions_two_integral_mul_neg_laplacian_add_mul_eq`).
+Solving for the real and imaginary parts of a complex right-hand side separately gives a complex
+weak solution ({forward}`TauCeti.integrable_and_integral_mul_neg_laplacian_add_mul_eq_of_re_im`).
 
-In the plane, `H²` embeds in the continuous functions vanishing at infinity, and the planar
-Poisson bootstrap (`TauCeti.contDiffOn_succ_of_forall_integral_laplacian_mul_eq_comp`) makes the
-continuous representative of the weak solution classical: for a `Cᵏ` bounded potential and a
-`Cᵏ` square-integrable source `g`, `k ≥ 1`, the equation `Δu = P u + g` has a `Cᵏ⁺¹` solution
-with `u`, `Du ∈ L²` and `u → 0` at infinity (`TauCeti.exists_contDiff_laplacian_eq_mul_add`).
+In the plane, $`H^2` embeds in the continuous functions vanishing at infinity, and the planar
+Poisson bootstrap ({name}`TauCeti.contDiffOn_succ_of_forall_integral_laplacian_mul_eq_comp`) makes
+the continuous representative of the weak solution classical: for a $`C^k` bounded potential and a
+$`C^k` square-integrable source $`g`, $`k \ge 1`, the equation $`\Delta u = P u + g` has a
+$`C^{k+1}` solution with $`u`, $`Du \in L^2` and $`u \to 0` at infinity
+({forward}`TauCeti.exists_contDiff_laplacian_eq_mul_add`).
 
-In the plane, a smooth potential and a smooth right-hand side give a smooth solution: the
-`H²` solution has a continuous representative by the Sobolev embedding
-(`TemperedDistribution.MemSobolev.exists_contDiff_ae_eq`), interior regularity for the
-semilinear Poisson equation `Δh = P h - g`
-(`TauCeti.contDiffOn_succ_of_forall_integral_laplacian_mul_eq_comp`) makes it smooth, and it then
-solves the equation pointwise (`TauCeti.eqOn_laplacian_of_forall_integral_laplacian_mul_eq_comp`,
-`TauCeti.exists_contDiff_mem_realSobolevFunctions_two_neg_laplacian_add_mul_eq`). Solving for the
-real and imaginary parts separately gives the complex version
-(`TauCeti.exists_contDiff_re_im_mem_realSobolevFunctions_two_neg_laplacian_add_mul_eq`).
+In the plane, a smooth potential and a smooth right-hand side give a smooth solution: the $`H^2`
+solution has a continuous representative by the Sobolev embedding
+({name}`TemperedDistribution.MemSobolev.exists_contDiff_ae_eq`), interior regularity for the
+semilinear Poisson equation $`\Delta h = P h - g`
+({name}`TauCeti.contDiffOn_succ_of_forall_integral_laplacian_mul_eq_comp`) makes it smooth, and it
+then solves the equation pointwise
+({name}`TauCeti.eqOn_laplacian_of_forall_integral_laplacian_mul_eq_comp`,
+{forward}`TauCeti.exists_contDiff_mem_realSobolevFunctions_two_neg_laplacian_add_mul_eq`). Solving
+for the real and imaginary parts separately gives the complex version
+({forward}`TauCeti.exists_contDiff_re_im_mem_realSobolevFunctions_two_neg_laplacian_add_mul_eq`).
 
-The potential may vanish on a large set inside the ball, so `-Δ + P` need not be bounded below
-by a positive constant pointwise. A potential of this kind is `P = |α|² / 4` for the section `α`
-of a plane vortex, which vanishes at the zeros of `α` and tends to `1 / 4` at infinity; the
-equation `Δη = P η` for `η = δα / α` describes the infinitesimal deformations of the vortex.
+The potential may vanish on a large set inside the ball, so $`-\Delta + P` need not be bounded below
+by a positive constant pointwise. A potential of this kind is $`P = |\alpha|^2 / 4` for the section
+$`\alpha` of a plane vortex, which vanishes at the zeros of $`\alpha` and tends to $`1 / 4` at
+infinity; the equation $`\Delta\eta = P \eta` for $`\eta = \delta\alpha / \alpha` describes the
+infinitesimal deformations of the vortex.
 
 ## Main results
 
-* `TauCeti.exists_continuousLinearMap_integral_mul_neg_laplacian_add_mul_eq`: the bounded weak
-  solution operator of `-Δ + P` on `L²(E)`.
-* `TauCeti.neg_laplacian_add_eq_of_integral_mul_neg_laplacian_add_mul_eq`: a weak solution solves
-  `-Δh + h = g + h - P h` as tempered distributions.
-* `TauCeti.mem_realSobolevFunctions_add_two_of_integral_mul_neg_laplacian_add_mul_eq`: a weak
-  solution gains two derivatives over `h`, `P h` and `g`.
-* `TauCeti.mem_realSobolevFunctions_two_of_integral_mul_neg_laplacian_add_mul_eq`: weak `L²`
-  solutions lie in `H²(E)`.
-* `TauCeti.exists_mem_realSobolevFunctions_two_integral_mul_neg_laplacian_add_mul_eq`: existence of
-  an `H²` weak solution for every `L²` right-hand side.
-* `TauCeti.ae_eq_of_integral_mul_neg_laplacian_add_mul_eq`: two weak `L²` solutions agree almost
-  everywhere.
-* `TauCeti.exists_pos_forall_ae_eq_zero_of_integral_mul_neg_laplacian_add_mul_eq_zero`: weak `L²`
-  solutions of `-Δh + V h = 0` vanish for every bounded potential `V` close enough to `P`.
-* `TauCeti.integral_mul_neg_laplacian_add_mul_eq_integral_neg_laplacian_add_mul_mul`: Green's
-  identity `∫ h (-Δφ + V φ) = ∫ (-Δh + V h) φ` for `C²` functions `h`.
-* `TauCeti.integral_mul_neg_laplacian_add_mul_eq_zero_of_laplacian_eq_mul`: a `C²` solution of
-  `Δh = V h` is a weak solution.
-* `TauCeti.integrable_and_integral_mul_neg_laplacian_add_mul_eq_of_re_im`: real weak solutions
-  for the real and imaginary parts combine into a complex weak solution.
-* `TauCeti.memLp_neg_laplacian_add_mul`: the Schrödinger operator with a bounded potential maps
-  compactly supported `C²` functions into `L²`.
-* `TauCeti.exists_contDiff_laplacian_eq_mul_add`: classical solutions of `Δu = P u + g` in the
-  plane, square integrable with square-integrable derivative and vanishing at infinity.
+* {forward}`TauCeti.exists_continuousLinearMap_integral_mul_neg_laplacian_add_mul_eq`: the bounded
+  weak solution operator of $`-\Delta + P` on $`L^2(E)`.
+* {forward}`TauCeti.neg_laplacian_add_eq_of_integral_mul_neg_laplacian_add_mul_eq`: a weak solution
+  solves $`-\Delta h + h = g + h - P h` as tempered distributions.
+* {forward}`TauCeti.mem_realSobolevFunctions_add_two_of_integral_mul_neg_laplacian_add_mul_eq`: a
+  weak solution gains two derivatives over $`h`, $`P h` and $`g`.
+* {forward}`TauCeti.mem_realSobolevFunctions_two_of_integral_mul_neg_laplacian_add_mul_eq`: weak
+  $`L^2` solutions lie in $`H^2(E)`.
+* {forward}`TauCeti.exists_mem_realSobolevFunctions_two_integral_mul_neg_laplacian_add_mul_eq`:
+  existence of an $`H^2` weak solution for every $`L^2` right-hand side.
+* {forward}`TauCeti.ae_eq_of_integral_mul_neg_laplacian_add_mul_eq`: two weak $`L^2` solutions agree
+  almost everywhere.
+* {forward}`TauCeti.exists_pos_forall_ae_eq_zero_of_integral_mul_neg_laplacian_add_mul_eq_zero`:
+  weak $`L^2` solutions of $`-\Delta h + V h = 0` vanish for every bounded potential $`V` close
+  enough to $`P`.
+* {forward}`TauCeti.integral_mul_neg_laplacian_add_mul_eq_integral_neg_laplacian_add_mul_mul`:
+  Green's identity $`\int h (-\Delta\varphi + V \varphi) = \int (-\Delta h + V h) \varphi` for
+  $`C^2` functions $`h`.
+* {forward}`TauCeti.integral_mul_neg_laplacian_add_mul_eq_zero_of_laplacian_eq_mul`: a $`C^2`
+  solution of $`\Delta h = V h` is a weak solution.
+* {forward}`TauCeti.integrable_and_integral_mul_neg_laplacian_add_mul_eq_of_re_im`: real weak
+  solutions for the real and imaginary parts combine into a complex weak solution.
+* {forward}`TauCeti.memLp_neg_laplacian_add_mul`: the Schrödinger operator with a bounded potential
+  maps compactly supported $`C^2` functions into $`L^2`.
+* {forward}`TauCeti.exists_contDiff_laplacian_eq_mul_add`: classical solutions of
+  $`\Delta u = P u + g` in the plane, square integrable with square-integrable derivative and
+  vanishing at infinity.
 
-* `TauCeti.exists_contDiff_mem_realSobolevFunctions_two_neg_laplacian_add_mul_eq`: in the plane,
-  a smooth `H²` solution solving the equation pointwise, for smooth `P` and `g`.
-* `TauCeti.exists_contDiff_re_im_mem_realSobolevFunctions_two_neg_laplacian_add_mul_eq`: the same
-  for a complex right-hand side.
+* {forward}`TauCeti.exists_contDiff_mem_realSobolevFunctions_two_neg_laplacian_add_mul_eq`: in the
+  plane, a smooth $`H^2` solution solving the equation pointwise, for smooth $`P` and $`g`.
+* {forward}`TauCeti.exists_contDiff_re_im_mem_realSobolevFunctions_two_neg_laplacian_add_mul_eq`:
+  the same for a complex right-hand side.
 
 ## References
 
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Chapter 8 (weak solutions, the energy method, and regularity).
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics IV: Analysis of Operators*,
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics IV: Analysis of Operators_,
   Section XIII.1 (Schrödinger operators with potentials bounded below).
 -/
 
@@ -151,12 +163,12 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 section Weak
 
-/-- The compactly supported `C²` real test functions on `E`. -/
+/-- The compactly supported $`C^2` real test functions on {lean}`E`. -/
 private abbrev TestFn (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E] :=
   TestFunction (⊤ : TopologicalSpace.Opens E) ℝ 2
 
-/-- The image `-Δφ + P φ` of a compactly supported `C²` function under the Schrödinger operator
-with a bounded potential `P` is square integrable. -/
+/-- The image $`-\Delta\varphi + P \varphi` of a compactly supported $`C^2` function under the
+Schrödinger operator with a bounded potential {lean}`P` is square integrable. -/
 theorem memLp_neg_laplacian_add_mul {μ : Measure E} [IsFiniteMeasureOnCompacts μ] {P : E → ℝ}
     (hP : MemLp P ⊤ μ) {φ : E → ℝ} (hφ : ContDiff ℝ 2 φ) (hφc : HasCompactSupport φ) :
     MemLp (fun z ↦ -Δ φ z + P z * φ z) 2 μ := by
@@ -165,7 +177,7 @@ theorem memLp_neg_laplacian_add_mul {μ : Measure E} [IsFiniteMeasureOnCompacts 
   · exact (hφ.continuous_laplacian.memLp_of_hasCompactSupport hφc.laplacian).neg
   · exact hP.mul hφ2
 
-/-- The Schrödinger operator `-Δ + P` on test functions, with values in `L²`. -/
+/-- The Schrödinger operator $`-\Delta + P` on test functions, with values in $`L^2`. -/
 private noncomputable def schrodingerToLp {P : E → ℝ} (hP : MemLp P ⊤ volume) :
     TestFn E →ₗ[ℝ] Lp ℝ 2 (volume : Measure E) where
   toFun φ := (memLp_neg_laplacian_add_mul hP φ.contDiff φ.hasCompactSupport).toLp _
@@ -182,11 +194,13 @@ private noncomputable def schrodingerToLp {P : E → ℝ} (hP : MemLp P ⊤ volu
       InnerProductSpace.laplacian_smul t φ.contDiff.contDiffAt, smul_eq_mul]
     ring
 
-/-- **The weak solution operator of the stationary Schrödinger equation.** Let `P` be a bounded
-measurable potential on `E`, almost everywhere nonnegative and almost everywhere at least `a > 0`
-outside the closed ball of radius `R`. Then there are `c > 0` and a bounded operator `Q` on
-`L²(E)` with `‖Q‖ ≤ c⁻¹` such that `Q g` is a weak solution of `-Δh + P h = g` for every
-`g ∈ L²(E)`: `∫ (Q g) (-Δφ + P φ) = ∫ g φ` for every compactly supported `C²` function `φ`. -/
+/-- *The weak solution operator of the stationary Schrödinger equation.* Let {lean}`P` be a bounded
+measurable potential on {lean}`E`, almost everywhere nonnegative and almost everywhere at least
+$`a > 0` outside the closed ball of radius {lean}`R`. Then there are $`c > 0` and a bounded operator
+$`Q` on $`L^2(E)` with $`\|Q\| \le c^{-1}` such that $`Q g` is a weak solution of
+$`-\Delta h + P h = g` for every $`g \in L^2(E)`:
+$`\int (Q g)(-\Delta\varphi + P \varphi) = \int g \varphi` for every compactly supported $`C^2`
+function $`\varphi`. -/
 theorem exists_continuousLinearMap_integral_mul_neg_laplacian_add_mul_eq [Nontrivial E]
     {P : E → ℝ} (hP : MemLp P ⊤ volume) (hP₀ : ∀ᵐ z ∂volume, 0 ≤ P z) {a R : ℝ} (ha : 0 < a)
     (hPa : ∀ᵐ z ∂volume, R < ‖z‖ → a ≤ P z) :
@@ -265,9 +279,9 @@ end Weak
 
 section Regularity
 
-/-- **The distributional form of a weak solution.** If `h` is a weak solution of `-Δh + P h = g`,
-with `h`, `P h` and `g` square integrable, then `-Δh + h = g + h - P h` as tempered
-distributions. -/
+/-- *The distributional form of a weak solution.* If {lean}`h` is a weak solution of
+$`-\Delta h + P h = g`, with {lean}`h`, $`P h` and {lean}`g` square integrable, then
+$`-\Delta h + h = g + h - P h` as tempered distributions. -/
 theorem neg_laplacian_add_eq_of_integral_mul_neg_laplacian_add_mul_eq {P h g : E → ℝ}
     (hh : MemLp h 2 volume) (hPh : MemLp (fun z ↦ P z * h z) 2 volume) (hg : MemLp g 2 volume)
     (hweak : ∀ φ : E → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →
@@ -317,10 +331,10 @@ theorem neg_laplacian_add_eq_of_integral_mul_neg_laplacian_add_mul_eq {P h g : E
   exact_mod_cast (by linarith : -(∫ z, h z * Δ (φ : E → ℝ) z) + ∫ z, φ z * h z =
     (∫ z, φ z * g z) + (∫ z, φ z * h z) - ∫ z, φ z * (P z * h z))
 
-/-- **Weak solutions of the stationary Schrödinger equation gain two derivatives.** If `h`, `P h`
-and `g` lie in `H^s(E)` and `-Δh + P h = g` weakly, that is `∫ h (-Δφ + P φ) = ∫ g φ` for every
-smooth compactly supported function `φ`, then `h ∈ H^(s+2)(E)`. No sign or bound on `P` is
-assumed. -/
+/-- *Weak solutions of the stationary Schrödinger equation gain two derivatives.* If {lean}`h`,
+$`P h` and {lean}`g` lie in $`H^s(E)` and $`-\Delta h + P h = g` weakly, that is
+$`\int h (-\Delta\varphi + P \varphi) = \int g \varphi` for every smooth compactly supported
+function $`\varphi`, then $`h \in H^{s+2}(E)`. No sign or bound on {lean}`P` is assumed. -/
 theorem mem_realSobolevFunctions_add_two_of_integral_mul_neg_laplacian_add_mul_eq {s : ℝ}
     {P h g : E → ℝ} (hh : h ∈ realSobolevFunctions E s 2)
     (hPh : (fun z ↦ P z * h z) ∈ realSobolevFunctions E s 2)
@@ -336,9 +350,10 @@ theorem mem_realSobolevFunctions_add_two_of_integral_mul_neg_laplacian_add_mul_e
   exact mem_realSobolevFunctions.2 ⟨uh, huh,
     (memSobolev_add_two_iff_neg_laplacian_add_smul one_pos).2 (by rw [hT]; exact hRs)⟩
 
-/-- **Weak solutions of the stationary Schrödinger equation lie in `H²`.** Let `P` be a bounded
-measurable potential, and let `h`, `g ∈ L²(E)` satisfy `-Δh + P h = g` weakly:
-`∫ h (-Δφ + P φ) = ∫ g φ` for every smooth compactly supported function `φ`. Then `h ∈ H²(E)`. -/
+/-- *Weak solutions of the stationary Schrödinger equation lie in $`H^2`.* Let {lean}`P` be a
+bounded measurable potential, and let {lean}`h`, $`g \in L^2(E)` satisfy $`-\Delta h + P h = g`
+weakly: $`\int h (-\Delta\varphi + P \varphi) = \int g \varphi` for every smooth compactly supported
+function $`\varphi`. Then $`h \in H^2(E)`. -/
 theorem mem_realSobolevFunctions_two_of_integral_mul_neg_laplacian_add_mul_eq {P : E → ℝ}
     (hP : MemLp P ⊤ volume) {h g : E → ℝ} (hh : MemLp h 2 volume) (hg : MemLp g 2 volume)
     (hweak : ∀ φ : E → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →
@@ -351,11 +366,12 @@ theorem mem_realSobolevFunctions_two_of_integral_mul_neg_laplacian_add_mul_eq {P
 
 end Regularity
 
-/-- **Solvability of the stationary Schrödinger equation in `H²`.** Let `P` be a bounded
-measurable potential on `E`, almost everywhere nonnegative and almost everywhere at least `a > 0`
-outside the closed ball of radius `R`. Then for every `g ∈ L²(E)` there is `h ∈ H²(E)` with
-`-Δh + P h = g` weakly: `∫ h (-Δφ + P φ) = ∫ g φ` for every compactly supported `C²`
-function `φ`. -/
+/-- *Solvability of the stationary Schrödinger equation in $`H^2`.* Let {lean}`P` be a bounded
+measurable potential on {lean}`E`, almost everywhere nonnegative and almost everywhere at least
+$`a > 0` outside the closed ball of radius {lean}`R`. Then for every $`g \in L^2(E)` there is
+$`h \in H^2(E)` with $`-\Delta h + P h = g` weakly:
+$`\int h (-\Delta\varphi + P \varphi) = \int g \varphi` for every compactly supported $`C^2`
+function $`\varphi`. -/
 theorem exists_mem_realSobolevFunctions_two_integral_mul_neg_laplacian_add_mul_eq [Nontrivial E]
     {P : E → ℝ} (hP : MemLp P ⊤ volume) (hP₀ : ∀ᵐ z ∂volume, 0 ≤ P z) {a R : ℝ} (ha : 0 < a)
     (hPa : ∀ᵐ z ∂volume, R < ‖z‖ → a ≤ P z) {g : E → ℝ} (hg : MemLp g 2 volume) :
@@ -383,8 +399,8 @@ open scoped Distributions
 
 variable {P : E → ℝ}
 
-/-- An `H¹` function which is a weak solution of `-Δh + P h = 0` is orthogonal to all of `H¹(E)`
-for the Schrödinger form. -/
+/-- An $`H^1` function which is a weak solution of $`-\Delta h + P h = 0` is orthogonal to all of
+$`H^1(E)` for the Schrödinger form. -/
 private theorem schrodingerForm_eq_zero (hP : MemLp P ⊤ (volume : Measure E))
     {u : W1p (volume : Measure E) ⊤ 2}
     (hweak : ∀ φ : E → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →
@@ -396,10 +412,10 @@ private theorem schrodingerForm_eq_zero (hP : MemLp P ⊤ (volume : Measure E))
   rw [← integral_value_mul_eq_schrodingerForm hP]
   exact hweak φ φ.contDiff φ.hasCompactSupport
 
-/-- **Green's identity for a Schrödinger operator.** If `h` is `C²`, then
-`∫ h (-Δφ + Q φ) = ∫ (-Δh + Q h) φ` for every smooth compactly supported `φ` and every potential
-`Q`. No integrability of `h` and no regularity of `Q` is needed: when `Q h φ` is not integrable,
-neither side is. -/
+/-- *Green's identity for a Schrödinger operator.* If {lean}`h` is $`C^2`, then
+$`\int h (-\Delta\varphi + Q \varphi) = \int (-\Delta h + Q h) \varphi` for every smooth compactly
+supported {lean}`φ` and every potential {lean}`Q`. No integrability of {lean}`h` and no regularity
+of {lean}`Q` is needed: when $`Q h \varphi` is not integrable, neither side is. -/
 theorem integral_mul_neg_laplacian_add_mul_eq_integral_neg_laplacian_add_mul_mul {Q h : E → ℝ}
     (hh : ContDiff ℝ 2 h) (φ : E → ℝ) (hφ : ContDiff ℝ ∞ φ) (hφc : HasCompactSupport φ) :
     ∫ z, h z * (-Δ φ z + Q z * φ z) = ∫ z, (-Δ h z + Q z * h z) * φ z := by
@@ -429,9 +445,9 @@ theorem integral_mul_neg_laplacian_add_mul_eq_integral_neg_laplacian_add_mul_mul
         simp only [Pi.sub_apply]
         ring))]
 
-/-- **Classical solutions are weak solutions.** If `h` is `C²` and `Δh = Q h` at every point,
-then `∫ h (-Δφ + Q φ) = 0` for every smooth compactly supported `φ`. No integrability of `h` and
-no regularity of `Q` is needed. -/
+/-- *Classical solutions are weak solutions.* If {lean}`h` is $`C^2` and $`\Delta h = Q h` at every
+point, then $`\int h (-\Delta\varphi + Q \varphi) = 0` for every smooth compactly supported
+{lean}`φ`. No integrability of {lean}`h` and no regularity of {lean}`Q` is needed. -/
 theorem integral_mul_neg_laplacian_add_mul_eq_zero_of_laplacian_eq_mul {Q h : E → ℝ}
     (hh : ContDiff ℝ 2 h) (hΔ : ∀ z, Δ h z = Q z * h z) (φ : E → ℝ)
     (hφ : ContDiff ℝ ∞ φ) (hφc : HasCompactSupport φ) :
@@ -439,12 +455,13 @@ theorem integral_mul_neg_laplacian_add_mul_eq_zero_of_laplacian_eq_mul {Q h : E 
   simp only [integral_mul_neg_laplacian_add_mul_eq_integral_neg_laplacian_add_mul_mul hh φ hφ hφc,
     hΔ, neg_add_cancel, zero_mul, integral_zero]
 
-/-- **Uniqueness of weak solutions is stable under small perturbations of the potential.** Let `P`
-be essentially bounded, almost everywhere nonnegative, and almost everywhere at least `a > 0`
-outside the closed ball of radius `R`. There is `ε > 0` such that for every essentially bounded
-potential `Q` with `|Q - P| ≤ ε` almost everywhere, a weak `L²` solution `h` of `-Δh + Q h = 0`,
-that is `∫ h (-Δφ + Q φ) = 0` for every smooth compactly supported function `φ`, vanishes almost
-everywhere. The potential `Q` need not be nonnegative: it may be negative where `P` is small. -/
+/-- *Uniqueness of weak solutions is stable under small perturbations of the potential.* Let
+{lean}`P` be essentially bounded, almost everywhere nonnegative, and almost everywhere at least
+$`a > 0` outside the closed ball of radius {lean}`R`. There is $`\varepsilon > 0` such that for
+every essentially bounded potential $`Q` with $`|Q - P| \le \varepsilon` almost everywhere, a weak
+$`L^2` solution $`h` of $`-\Delta h + Q h = 0`, that is $`\int h (-\Delta\varphi + Q \varphi) = 0`
+for every smooth compactly supported function $`\varphi`, vanishes almost everywhere. The potential
+$`Q` need not be nonnegative: it may be negative where {lean}`P` is small. -/
 theorem exists_pos_forall_ae_eq_zero_of_integral_mul_neg_laplacian_add_mul_eq_zero [Nontrivial E]
     (hP : MemLp P ⊤ (volume : Measure E)) (hP₀ : ∀ᵐ z ∂volume, 0 ≤ P z) {a R : ℝ} (ha : 0 < a)
     (hPa : ∀ᵐ z ∂volume, R < ‖z‖ → a ≤ P z) :
@@ -495,11 +512,11 @@ theorem exists_pos_forall_ae_eq_zero_of_integral_mul_neg_laplacian_add_mul_eq_ze
       Lp.coeFn_zero ℝ 2 ((volume : Measure E).restrict (⊤ : Opens E))
   exact hw.symm.trans h0
 
-/-- **Uniqueness of weak solutions of the stationary Schrödinger equation.** Let `P` be
-essentially bounded, almost everywhere nonnegative, and almost everywhere at least `a > 0` outside
-the closed ball of radius `R`. If `h₁, h₂ ∈ L²(E)` both satisfy `-Δh + P h = g` weakly, that is
-`∫ h (-Δφ + P φ) = ∫ g φ` for every smooth compactly supported function `φ`, then `h₁ = h₂`
-almost everywhere. -/
+/-- *Uniqueness of weak solutions of the stationary Schrödinger equation.* Let {lean}`P` be
+essentially bounded, almost everywhere nonnegative, and almost everywhere at least $`a > 0` outside
+the closed ball of radius {lean}`R`. If $`h_1, h_2 \in L^2(E)` both satisfy $`-\Delta h + P h = g`
+weakly, that is $`\int h (-\Delta\varphi + P \varphi) = \int g \varphi` for every smooth compactly
+supported function $`\varphi`, then $`h_1 = h_2` almost everywhere. -/
 theorem ae_eq_of_integral_mul_neg_laplacian_add_mul_eq [Nontrivial E]
     (hP : MemLp P ⊤ (volume : Measure E)) (hP₀ : ∀ᵐ z ∂volume, 0 ≤ P z) {a R : ℝ} (ha : 0 < a)
     (hPa : ∀ᵐ z ∂volume, R < ‖z‖ → a ≤ P z) {h₁ h₂ g : E → ℝ} (hh₁ : MemLp h₁ 2 volume)
@@ -528,10 +545,12 @@ end Uniqueness
 
 /-! ### Complex-valued weak solutions -/
 
-/-- **Complex weak solutions from real ones.** Let `P` be a bounded potential and `g ∈ L²(E; ℂ)`.
-If `h₁`, `h₂ ∈ L²(E)` are weak solutions of `-Δh + P h = Re g` and `-Δh + P h = Im g`, then
-`h = h₁ + i h₂` is a weak solution of `-Δh + P h = g`: for every compactly supported `C²` real
-function `φ`, the integrand `h (-Δφ + P φ)` is integrable and `∫ h (-Δφ + P φ) = ∫ g φ`. -/
+/-- *Complex weak solutions from real ones.* Let {lean}`P` be a bounded potential and
+$`g \in L^2(E; \mathbb{C})`. If {lean}`h₁`, $`h_2 \in L^2(E)` are weak solutions of
+$`-\Delta h + P h = \operatorname{Re} g` and $`-\Delta h + P h = \operatorname{Im} g`, then
+$`h = h_1 + i h_2` is a weak solution of $`-\Delta h + P h = g`: for every compactly supported
+$`C^2` real function {lean}`φ`, the integrand $`h (-\Delta\varphi + P \varphi)` is integrable and
+$`\int h (-\Delta\varphi + P \varphi) = \int g \varphi`. -/
 theorem integrable_and_integral_mul_neg_laplacian_add_mul_eq_of_re_im {P : E → ℝ}
     (hP : MemLp P ⊤ volume) {g : E → ℂ} (hg : MemLp g 2 volume) {h₁ h₂ : E → ℝ}
     (hh₁ : MemLp h₁ 2 volume) (hh₂ : MemLp h₂ 2 volume)
@@ -581,8 +600,8 @@ section Plane
 
 variable {P g : ℂ → ℝ}
 
-/-- The weak equation `∫ Δφ h = ∫ φ (P h + g)` satisfied by an `L²` weak solution of
-`-Δh + P h = -g`. -/
+/-- The weak equation $`\int \Delta\varphi \, h = \int \varphi (P h + g)` satisfied by an $`L^2`
+weak solution of $`-\Delta h + P h = -g`. -/
 private theorem integral_laplacian_mul_eq_of_integral_mul_neg_laplacian_add_mul_eq
     (hP : Continuous P) (hg2 : MemLp g 2 volume) {h : ℂ → ℝ} (hh : MemLp h 2 volume)
     {φ : ℂ → ℝ} (hφ : ContDiff ℝ 2 φ) (hφc : HasCompactSupport φ)
@@ -608,10 +627,10 @@ private theorem integral_laplacian_mul_eq_of_integral_mul_neg_laplacian_add_mul_
   rw [hsplit']
   linear_combination hsplit - hw.trans hgφ
 
-/-- **The stationary Schrödinger equation in the plane.** Let `P` be a `Cᵏ` potential, `k ≥ 1`,
-which is bounded, nonnegative, and at least `a > 0` outside a ball, and let `g` be a `Cᵏ`
-square-integrable source. Then `Δu = P u + g` has a `Cᵏ⁺¹` solution `u` on the plane such that
-`u` and its derivative are square integrable and `u → 0` at infinity. -/
+/-- *The stationary Schrödinger equation in the plane.* Let {lean}`P` be a $`C^k` potential,
+$`k \ge 1`, which is bounded, nonnegative, and at least $`a > 0` outside a ball, and let {lean}`g`
+be a $`C^k` square-integrable source. Then $`\Delta u = P u + g` has a $`C^{k+1}` solution $`u` on
+the plane such that $`u` and its derivative are square integrable and $`u \to 0` at infinity. -/
 theorem exists_contDiff_laplacian_eq_mul_add {k : ℕ∞} (hk : 1 ≤ k) (hP : ContDiff ℝ k P)
     (hP₀ : ∀ z, 0 ≤ P z) {C : ℝ} (hPC : ∀ z, P z ≤ C) {a R : ℝ} (ha : 0 < a)
     (haP : ∀ z, R < ‖z‖ → a ≤ P z) (hg : ContDiff ℝ k g) (hg2 : MemLp g 2) :
@@ -662,8 +681,9 @@ end Plane
 
 /-! ### Smooth solutions in the plane -/
 
-/-- The weak form `∫ h (-f + P φ) = ∫ g φ` of `-Δh + P h = g`, with `f = Δφ`, rearranged into the
-weak form `∫ f h = ∫ φ (P h - g)` of `Δh = P h - g`. -/
+/-- The weak form $`\int h (-f + P \varphi) = \int g \varphi` of $`-\Delta h + P h = g`, with
+$`f = \Delta\varphi`, rearranged into the weak form $`\int f h = \int \varphi (P h - g)` of
+$`\Delta h = P h - g`. -/
 theorem integral_mul_eq_integral_mul_sub_of_integral_mul_neg_add_mul_eq {α : Type*}
     [MeasurableSpace α] {μ : Measure α} {f φ P h g : α → ℝ}
     (i₁ : Integrable (fun z ↦ f z * h z) μ) (i₂ : Integrable (fun z ↦ φ z * (P z * h z)) μ)
@@ -681,10 +701,11 @@ theorem integral_mul_eq_integral_mul_sub_of_integral_mul_neg_add_mul_eq {α : Ty
   rw [e₂, ← e, e₁]
   ring
 
-/-- **Smooth solutions in the plane.** Let `P` be a smooth bounded potential on `ℂ`, almost
-everywhere nonnegative and almost everywhere at least `a > 0` outside the closed ball of radius
-`R`, and let `g` be a smooth function in `L²(ℂ)`. Then `-Δh + P h = g` has a smooth solution
-`h ∈ H²(ℂ)`, which solves the equation at every point. -/
+/-- *Smooth solutions in the plane.* Let {lean}`P` be a smooth bounded potential on $`\mathbb{C}`,
+almost everywhere nonnegative and almost everywhere at least $`a > 0` outside the closed ball of
+radius {lean}`R`, and let {lean}`g` be a smooth function in $`L^2(\mathbb{C})`. Then
+$`-\Delta h + P h = g` has a smooth solution $`h \in H^2(\mathbb{C})`, which solves the equation at
+every point. -/
 theorem exists_contDiff_mem_realSobolevFunctions_two_neg_laplacian_add_mul_eq {P : ℂ → ℝ}
     (hPs : ContDiff ℝ ∞ P) (hP : MemLp P ⊤ volume) (hP₀ : ∀ᵐ z ∂volume, 0 ≤ P z) {a R : ℝ}
     (ha : 0 < a) (hPa : ∀ᵐ z ∂volume, R < ‖z‖ → a ≤ P z) {g : ℂ → ℝ} (hgs : ContDiff ℝ ∞ g)
@@ -733,11 +754,12 @@ theorem exists_contDiff_mem_realSobolevFunctions_two_neg_laplacian_add_mul_eq {P
   simp only at this
   linarith
 
-/-- **Smooth complex solutions in the plane.** Let `P` be a smooth bounded potential on `ℂ`,
-almost everywhere nonnegative and almost everywhere at least `a > 0` outside the closed ball of
-radius `R`, and let `g` be a smooth function in `L²(ℂ; ℂ)`. Then `-Δh + P h = g` has a smooth
-solution `h ∈ H²(ℂ; ℂ)`, which solves the equation at every point: solve for the real and
-imaginary parts separately. -/
+/-- *Smooth complex solutions in the plane.* Let {lean}`P` be a smooth bounded potential on
+$`\mathbb{C}`, almost everywhere nonnegative and almost everywhere at least $`a > 0` outside the
+closed ball of radius {lean}`R`, and let {lean}`g` be a smooth function in
+$`L^2(\mathbb{C}; \mathbb{C})`. Then $`-\Delta h + P h = g` has a smooth solution
+$`h \in H^2(\mathbb{C}; \mathbb{C})`, which solves the equation at every point: solve for the real
+and imaginary parts separately. -/
 theorem exists_contDiff_re_im_mem_realSobolevFunctions_two_neg_laplacian_add_mul_eq
     {P : ℂ → ℝ} (hPs : ContDiff ℝ ∞ P) (hP : MemLp P ⊤ volume) (hP₀ : ∀ᵐ z ∂volume, 0 ≤ P z)
     {a R : ℝ} (ha : 0 < a) (hPa : ∀ᵐ z ∂volume, R < ‖z‖ → a ≤ P z) {g : ℂ → ℂ}

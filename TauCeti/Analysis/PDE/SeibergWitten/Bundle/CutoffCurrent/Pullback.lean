@@ -8,38 +8,41 @@ module
 public import TauCeti.Analysis.PDE.SeibergWitten.Bundle.CutoffCurrent
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.HermitianLine.Pullback
 import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the cutoff current
 
-Let `(V, J, ∇)` be a Hermitian line over a manifold `M`, `α` a smooth section and
-`Θ = d(χ(|α|²) τ) - f` its cutoff current (`CovariantDerivative.cutoffCurrent`). For a smooth map
-`f : N → M`, the cutoff current of the pulled-back Hermitian line `f*V`
-(`CovariantDerivative.IsHermitianLine.pullback`) and the pulled-back section `α ∘ f` is the
-pullback of the cutoff current:
+Let $`(V, J, \nabla)` be a Hermitian line over a manifold $`M`, $`\alpha` a smooth section and
+$`\Theta = d(\chi(|\alpha|^2) \tau) - f` its cutoff current
+({name}`CovariantDerivative.cutoffCurrent`). For a smooth map $`f : N \to M`, the cutoff current of
+the pulled-back Hermitian line $`f\cdot V` ({name}`CovariantDerivative.IsHermitianLine.pullback`)
+and the pulled-back section $`\alpha \circ f` is the pullback of the cutoff current:
 
-`Θ_{f^*∇}(α ∘ f) = f^* Θ_∇(α)`
+$`\Theta_{f^*\nabla}(\alpha \circ f) = f^* \Theta_\nabla(\alpha)`
 
-(`CovariantDerivative.IsHermitianLine.cutoffCurrent_pullback`). The cutoff phase form pulls back
-pointwise (`CovariantDerivative.cutoffPhaseForm_pullback`), since the phase form does
-(`CovariantDerivative.phaseForm_pullback_comp`); pullback commutes with the exterior derivative
-(`TauCeti.mpullback_mextDeriv_at`), and the curvature form pulls back
-(`CovariantDerivative.IsHermitianLine.lineCurvatureForm_pullback`).
+({forward}`CovariantDerivative.IsHermitianLine.cutoffCurrent_pullback`). The cutoff phase form pulls
+back pointwise ({forward}`CovariantDerivative.cutoffPhaseForm_pullback`), since the phase form does
+({name}`CovariantDerivative.phaseForm_pullback_comp`); pullback commutes with the exterior
+derivative ({name}`TauCeti.mpullback_mextDeriv_at`), and the curvature form pulls back
+({name}`CovariantDerivative.IsHermitianLine.lineCurvatureForm_pullback`).
 
-In Taubes's analysis, `f` is a disc mapped into the four-manifold, and this naturality computes
+In Taubes's analysis, $`f` is a disc mapped into the four-manifold, and this naturality computes
 the framed charge of the disc from the cutoff current of the pulled-back line
-(`TauCeti.Analysis.PDE.SeibergWitten.Bundle.DiscCharge.Pullback`).
+({module -checked}`TauCeti.Analysis.PDE.SeibergWitten.Bundle.DiscCharge.Pullback`).
 
 ## Main results
 
-* `CovariantDerivative.cutoffPhaseForm_pullback`: the cutoff phase form is natural under pullback
-  along smooth maps.
-* `CovariantDerivative.IsHermitianLine.cutoffCurrent_pullback`: the cutoff current is natural
-  under pullback along smooth maps.
+* {forward}`CovariantDerivative.cutoffPhaseForm_pullback`: the cutoff phase form is natural under
+  pullback along smooth maps.
+* {forward}`CovariantDerivative.IsHermitianLine.cutoffCurrent_pullback`: the cutoff current is
+  natural under pullback along smooth maps.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, §5–§6.
 -/
 
@@ -67,9 +70,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 omit [FiniteDimensional ℝ E] [T2Space M] [IsManifold I ∞ M] [IsContMDiffRiemannianBundle I ∞ F V]
   [FiniteDimensional ℝ EN] [T2Space N] [IsManifold IN ∞ N] in
-/-- **The cutoff phase form of a pulled-back section is the pulled-back cutoff phase form.** For a
-smooth map `f`, the cutoff phase form of `α ∘ f` for the pullback connection on `f*V` and the
-field `J ∘ f` is `f^*(χ(|α|²) τ)`. -/
+/-- *The cutoff phase form of a pulled-back section is the pulled-back cutoff phase form.* For a
+smooth map {lean}`f`, the cutoff phase form of $`\alpha \circ f` for the pullback connection on
+$`f\cdot V` and the field $`J \circ f` is $`f^*(\chi(|\alpha|^2) \tau)`. -/
 theorem cutoffPhaseForm_pullback {α : Π x : M, V x} (hα : MDiff (T% α))
     (f : C^∞⟮IN, N; I, M⟯) (χ : ℝ → ℝ) :
     (cov.pullback (J := IN) (ContinuousMap.ofClass f)).cutoffPhaseForm (fun y ↦ J (f y)) χ
@@ -89,9 +92,9 @@ namespace IsHermitianLine
 
 variable [ContMDiffCovariantDerivative cov ∞]
 
-/-- **The cutoff current is natural**: for a smooth map `f`, the cutoff current of the pulled-back
-Hermitian line `f*V` and the pulled-back section `α ∘ f` is the pullback `f^*Θ` of the cutoff
-current of `α`. -/
+/-- *The cutoff current is natural*: for a smooth map {lean}`f`, the cutoff current of the
+pulled-back Hermitian line $`f\cdot V` and the pulled-back section $`\alpha \circ f` is the pullback
+$`f^*\Theta` of the cutoff current of {lean}`α`. -/
 theorem cutoffCurrent_pullback (hL : cov.IsHermitianLine J) {α : Π x : M, V x}
     (hα : CMDiff ∞ (T% α)) {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ₀ : χ =ᶠ[𝓝 0] 0)
     (f : C^∞⟮IN, N; I, M⟯) :

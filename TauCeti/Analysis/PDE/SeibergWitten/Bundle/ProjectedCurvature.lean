@@ -7,64 +7,76 @@ module
 
 public import TauCeti.Analysis.PDE.SeibergWitten.Bundle.Twist
 import TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.Curvature
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Taubes's projected curvature equation on the fibres of a `Spinᶜ` structure
+# Taubes's projected curvature equation on the fibres of a $`\mathrm{Spin}^c` structure
 
-On a symplectic four-manifold Taubes perturbs the curvature equation of the Seiberg–Witten
-equations by a large multiple `r` of the symplectic form. For `A = A₀ + 2 a`, with `a` a connection
-on the Hermitian line `L_ℂ = L ×_{U(1)} ℂ` of the label `L`, write `G = i F_a`, so that
-`2 G = i (F_A - F_{A₀})`. With a forcing `η` the curvature equation reads, on real two-forms,
+On a symplectic four-manifold Taubes perturbs the curvature equation of the Seiberg–Witten equations
+by a large multiple $`r` of the symplectic form. For $`A = A_0 + 2 a`, with $`a` a connection on the
+Hermitian line $`L_{\mathbb{C}} = L \times_{U(1)} \mathbb{C}` of the label $`L`, write $`G = i F_a`,
+so that $`2 G = i (F_A - F_{A_0})`. With a forcing $`\eta` the curvature equation reads, on real
+two-forms,
 
-`G + ⋆G = (r / 4) ω - q(√r ψ) - η`,
+$`G + \star G = (r / 4) \omega - q(\sqrt{r} \psi) - \eta`,
 
-where `q` is the quadratic two-form of the positive spinors and `ψ` the normalized spinor. This is
-the equation of `TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.Curvature` in the flat model.
-This file proves its projection onto the line `ℝ ω` on every fibre of a `Spinᶜ` structure, by
-specializing the projection of `G + ⋆G = κ ω - q - η` for any two-form `q`
-(`TauCeti.SeibergWitten.inner_div_two_eq_of_add_hodgeStar_eq_smul_sub_sub`) to `q = q_x(√r ψ)`.
+where $`q` is the quadratic two-form of the positive spinors and $`\psi` the normalized spinor. This
+is the equation of {module}`TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.Curvature` in the flat
+model. This file proves its projection onto the line $`\mathbb{R} \omega` on every fibre of a
+$`\mathrm{Spin}^c` structure, by specializing the projection of
+$`G + \star G = \kappa \omega - q - \eta` for any two-form $`q`
+({name}`TauCeti.SeibergWitten.inner_div_two_eq_of_add_hodgeStar_eq_smul_sub_sub`) to
+$`q = q_x(\sqrt{r} \psi)`.
 
-**Any `Spinᶜ` structure.** Let `ω` be a two-form of the fibre over `x` that is self-dual for the
-Hodge star of some orientation of the fibre and has `‖ω‖² = 2`. If `G` and `η` satisfy the
-equation above, then
+*Any $`\mathrm{Spin}^c` structure.* Let $`\omega` be a two-form of the fibre over $`x` that is
+self-dual for the Hodge star of some orientation of the fibre and has $`\|\omega\|^2 = 2`. If $`G`
+and $`\eta` satisfy the equation above, then
 
-`⟪ω, G⟫ / 2 = (r / 8) (1 - ‖P_x(ω) ψ‖² + ‖P_x(-ω) ψ‖²) - ⟪ω, η⟫ / 4`
+$`\langle \omega, G \rangle / 2 = (r / 8) (1 - \|P_x(\omega) \psi\|^2 + \|P_x(-\omega) \psi\|^2) - \langle \omega, \eta \rangle / 4`
 
-(`TauCeti.SpinCStructure.inner_div_two_eq_of_add_hodgeStar_eq`), where `P_x(±ω)` are the Clifford
-projections (`TauCeti.SpinCStructure.cliffordProjection`). Equivalently, the orthogonal
-projection of `2 G + η` onto `ℝ ω` is `(r / 4) (1 - ‖P_x(ω) ψ‖² + ‖P_x(-ω) ψ‖²) ω`
-(`TauCeti.SpinCStructure.starProjection_two_smul_add_eq_of_add_hodgeStar_eq`), and the
-`ω`-component of `G` differs from `(r / 8) (1 - ‖P_x(ω) ψ‖² + ‖P_x(-ω) ψ‖²)` by at most
-`√2 ‖η‖ / 4` (`TauCeti.SpinCStructure.abs_inner_div_two_sub_le_of_add_hodgeStar_eq`).
+({forward}`TauCeti.SpinCStructure.inner_div_two_eq_of_add_hodgeStar_eq`), where $`P_x(\pm\omega)`
+are the Clifford projections ({name}`TauCeti.SpinCStructure.cliffordProjection`). Equivalently, the
+orthogonal projection of $`2 G + \eta` onto $`\mathbb{R} \omega` is
+$`(r / 4) (1 - \|P_x(\omega) \psi\|^2 + \|P_x(-\omega) \psi\|^2) \omega`
+({forward}`TauCeti.SpinCStructure.starProjection_two_smul_add_eq_of_add_hodgeStar_eq`), and the
+$`\omega`-component of $`G` differs from
+$`(r / 8) (1 - \|P_x(\omega) \psi\|^2 + \|P_x(-\omega) \psi\|^2)` by at most
+$`\sqrt{2} \|\eta\| / 4`
+({forward}`TauCeti.SpinCStructure.abs_inner_div_two_sub_le_of_add_hodgeStar_eq`).
 
-**The canonical `Spinᶜ` structure.** For the canonical `Spinᶜ` structure `s_ω` of a rank-four
-bundle with an orthogonal complex structure `J`, when the Kähler form of the model is self-dual for
-the orientation of the model, the Kähler two-vector `ω` of `J` is self-dual on every fibre for the
-orientation that `s_ω` induces (`TauCeti.OrthonormalFrameBundle.hodgeStar_kahlerForm`): a frame of
-`s_ω` carries `ω` to the Kähler form of the model and intertwines the Hodge stars. Under this
-assumption, with Taubes's splitting `ψ = α u₀ + β`, where `u₀` is the canonical spinor,
-`α = ⟪u₀, ψ⟫` and `β = P_β ψ`, the projected equation reads
+*The canonical $`\mathrm{Spin}^c` structure.* For the canonical $`\mathrm{Spin}^c` structure
+$`s_{\omega}` of a rank-four bundle with an orthogonal complex structure $`J`, when the Kähler form
+of the model is self-dual for the orientation of the model, the Kähler two-vector $`\omega` of $`J`
+is self-dual on every fibre for the orientation that $`s_{\omega}` induces
+({name}`TauCeti.OrthonormalFrameBundle.hodgeStar_kahlerForm`): a frame of $`s_{\omega}` carries
+$`\omega` to the Kähler form of the model and intertwines the Hodge stars. Under this assumption,
+with Taubes's splitting $`\psi = \alpha u_0 + \beta`, where $`u_0` is the canonical spinor,
+$`\alpha = \langle u_0, \psi \rangle` and $`\beta = P_{\beta} \psi`, the projected equation reads
 
-`⟪ω, G⟫ / 2 = (r / 8) (1 - |α|² + ‖β‖²) - ⟪ω, η⟫ / 4`,
-`π_ω (2 G + η) = (r / 4) (1 - |α|² + ‖β‖²) ω`
+$`\langle \omega, G \rangle / 2 = (r / 8) (1 - |\alpha|^2 + \|\beta\|^2) - \langle \omega, \eta \rangle / 4`,
+$`\pi_{\omega} (2 G + \eta) = (r / 4) (1 - |\alpha|^2 + \|\beta\|^2) \omega`
 
-(`TauCeti.OrthonormalFrameBundle.inner_kahlerForm_div_two_eq_of_add_hodgeStar_eq`,
-`TauCeti.OrthonormalFrameBundle.starProjection_two_smul_add_eq_of_add_hodgeStar_eq`). For the
-twisted structure `s_ω ⊗ L_ℂ` of a Hermitian line `L_ℂ = L ×_{U(1)} ℂ`, a positive spinor is
-`ψ = u₀ ⊗ α + β` with `α ∈ (L_ℂ)_x`, and the same identities hold with this `α`
-(`TauCeti.OrthonormalFrameBundle.inner_kahlerForm_div_two_eq_of_add_hodgeStar_eq_twist`,
-`TauCeti.OrthonormalFrameBundle.starProjection_two_smul_add_eq_of_add_hodgeStar_eq_twist`). The
-Hodge star there is the one of the orientation induced by `s_ω`, the orientation of the
+({forward}`TauCeti.OrthonormalFrameBundle.inner_kahlerForm_div_two_eq_of_add_hodgeStar_eq`,
+{forward}`TauCeti.OrthonormalFrameBundle.starProjection_two_smul_add_eq_of_add_hodgeStar_eq`). For
+the twisted structure $`s_{\omega} \otimes L_{\mathbb{C}}` of a Hermitian line
+$`L_{\mathbb{C}} = L \times_{U(1)} \mathbb{C}`, a positive spinor is
+$`\psi = u_0 \otimes \alpha + \beta` with $`\alpha \in (L_{\mathbb{C}})_x`, and the same identities
+hold with this $`\alpha`
+({forward}`TauCeti.OrthonormalFrameBundle.inner_kahlerForm_div_two_eq_of_add_hodgeStar_eq_twist`,
+{forward}`TauCeti.OrthonormalFrameBundle.starProjection_two_smul_add_eq_of_add_hodgeStar_eq_twist`).
+The Hodge star there is the one of the orientation induced by $`s_{\omega}`, the orientation of the
 symplectic manifold.
 
-The `ω`-component `⟪ω, G⟫ / 2` is the quantity `c` of Taubes's Hermitian curvature estimate: the
-smallest eigenvalue of the Hermitian part of `G` is `c - |G⁻| / √2`. Its value
-`(r / 8) (1 - |α|² + ‖β‖²)` up to the forcing is the input through which the curvature controls
-the defect `1 - |α|²`.
+The $`\omega`-component $`\langle \omega, G \rangle / 2` is the quantity $`c` of Taubes's Hermitian
+curvature estimate: the smallest eigenvalue of the Hermitian part of $`G` is
+$`c - |G^-| / \sqrt{2}`. Its value $`(r / 8) (1 - |\alpha|^2 + \|\beta\|^2)` up to the forcing is
+the input through which the curvature controls the defect $`1 - |\alpha|^2`.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, §1(c)–(d) and §3.
 -/
 
@@ -77,7 +89,7 @@ open scoped InnerProductSpace TensorProduct
 
 universe w
 
-/-! ### The projected curvature equation for any `Spinᶜ` structure -/
+/-! ### The projected curvature equation for any $`\mathrm{Spin}^c` structure -/
 
 namespace TauCeti.SpinCStructure
 
@@ -93,7 +105,7 @@ variable {X : Type*} [TopologicalSpace X] {F : Type*} {E : X → Type w}
   {hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v)}
   (s : SpinCStructure F E 4) {x : X} [Fact (finrank ℝ (E x) = 4)]
 
-/-- The dimension `Fact` makes the fibre finite-dimensional. -/
+/-- The dimension {name}`Fact` makes the fibre finite-dimensional. -/
 local instance finiteDimensionalProjectedCurvatureFiber : FiniteDimensional ℝ (E x) :=
   .of_fact_finrank_eq_succ 3
 
@@ -104,9 +116,11 @@ variable {oE : Orientation ℝ (E x) (Fin 4)}
 
 include hω hω₂ hr
 
-/-- **The `ω`-component of the curvature**: if `G + ⋆G = (r / 4) ω - q_x(√r ψ) - η`, the
-large-parameter curvature equation for `G = i F_a`, on a fibre where `ω` is self-dual with
-`‖ω‖² = 2`, then `⟪ω, G⟫ / 2 = (r / 8) (1 - ‖P_x(ω) ψ‖² + ‖P_x(-ω) ψ‖²) - ⟪ω, η⟫ / 4`. -/
+/-- *The {lean}`ω`-component of the curvature*: if
+$`G + \star G = (r / 4) \omega - q_x(\sqrt{r} \psi) - \eta`, the large-parameter curvature equation
+for $`G = i F_a`, on a fibre where {lean}`ω` is self-dual with $`\|\omega\|^2 = 2`, then
+$`\langle \omega, G \rangle / 2 = (r / 8) (1 - \|P_x(\omega) \psi\|^2 + \|P_x(-\omega) \psi\|^2) - \langle \omega, \eta \rangle / 4`.
+-/
 theorem inner_div_two_eq_of_add_hodgeStar_eq
     (hG : G + oE.hodgeStar (Eq.symm (Fact.out : finrank ℝ (E x) = 4)) G =
       (r / 4) • ω - s.quadraticTwoForm o hQ b ρ hρ x (((√r : ℝ) : ℂ) • ψ) - η) :
@@ -116,10 +130,11 @@ theorem inner_div_two_eq_of_add_hodgeStar_eq
     ← real_inner_comm ω, inner_quadraticTwoForm_sqrt_smul s ω hr]
   ring
 
-/-- **The projected curvature equation**: if `G + ⋆G = (r / 4) ω - q_x(√r ψ) - η` on a fibre where
-`ω` is self-dual with `‖ω‖² = 2`, the orthogonal projection of `2 G + η` onto `ℝ ω` is
-`(r / 4) (1 - ‖P_x(ω) ψ‖² + ‖P_x(-ω) ψ‖²) ω`. For `G = i F_a` and `A = A₀ + 2 a`, the form `2 G`
-is `i (F_A - F_{A₀})`. -/
+/-- *The projected curvature equation*: if
+$`G + \star G = (r / 4) \omega - q_x(\sqrt{r} \psi) - \eta` on a fibre where {lean}`ω` is self-dual
+with $`\|\omega\|^2 = 2`, the orthogonal projection of $`2 G + \eta` onto $`\mathbb{R} \omega` is
+$`(r / 4) (1 - \|P_x(\omega) \psi\|^2 + \|P_x(-\omega) \psi\|^2) \omega`. For $`G = i F_a` and
+$`A = A_0 + 2 a`, the form $`2 G` is $`i (F_A - F_{A_0})`. -/
 theorem starProjection_two_smul_add_eq_of_add_hodgeStar_eq
     (hG : G + oE.hodgeStar (Eq.symm (Fact.out : finrank ℝ (E x) = 4)) G =
       (r / 4) • ω - s.quadraticTwoForm o hQ b ρ hρ x (((√r : ℝ) : ℂ) • ψ) - η) :
@@ -131,9 +146,10 @@ theorem starProjection_two_smul_add_eq_of_add_hodgeStar_eq
   congr 1
   ring
 
-/-- **The projected curvature equation, up to the forcing**: if
-`G + ⋆G = (r / 4) ω - q_x(√r ψ) - η` on a fibre where `ω` is self-dual with `‖ω‖² = 2`, the
-`ω`-component `⟪ω, G⟫ / 2` is `(r / 8) (1 - ‖P_x(ω) ψ‖² + ‖P_x(-ω) ψ‖²)` up to `√2 ‖η‖ / 4`. -/
+/-- *The projected curvature equation, up to the forcing*: if
+$`G + \star G = (r / 4) \omega - q_x(\sqrt{r} \psi) - \eta` on a fibre where {lean}`ω` is self-dual
+with $`\|\omega\|^2 = 2`, the {lean}`ω`-component $`\langle \omega, G \rangle / 2` is
+$`(r / 8) (1 - \|P_x(\omega) \psi\|^2 + \|P_x(-\omega) \psi\|^2)` up to $`\sqrt{2} \|\eta\| / 4`. -/
 theorem abs_inner_div_two_sub_le_of_add_hodgeStar_eq
     (hG : G + oE.hodgeStar (Eq.symm (Fact.out : finrank ℝ (E x) = 4)) G =
       (r / 4) • ω - s.quadraticTwoForm o hQ b ρ hρ x (((√r : ℝ) : ℂ) • ψ) - η) :
@@ -146,7 +162,7 @@ theorem abs_inner_div_two_sub_le_of_add_hodgeStar_eq
 
 end TauCeti.SpinCStructure
 
-/-! ### The canonical `Spinᶜ` structure and its twists -/
+/-! ### The canonical $`\mathrm{Spin}^c` structure and its twists -/
 
 namespace TauCeti.OrthonormalFrameBundle
 
@@ -171,7 +187,7 @@ variable {X : Type} [TopologicalSpace X] {F : Type*} [NormedAddCommGroup F] [Nor
   {ρ : CliffordAlgebra Q →ₐ[ℝ] Module.End ℂ W}
   {hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v)}
 
-/-- The dimension `Fact` makes the oriented four-space finite-dimensional. -/
+/-- The dimension {name}`Fact` makes the oriented four-space finite-dimensional. -/
 local instance finiteDimensionalProjectedCurvatureModel : FiniteDimensional ℝ V :=
   .of_fact_finrank_eq_succ 3
 
@@ -187,7 +203,7 @@ variable {JV : AlmostComplexStructure V}
   {x : X} [Fact (finrank ℝ (E x) = 4)] {Jx : AlmostComplexStructure (E x)}
   (hJx : ∀ v, Jx v = J x v)
 
-/-- The dimension `Fact` makes the fibre finite-dimensional. -/
+/-- The dimension {name}`Fact` makes the fibre finite-dimensional. -/
 local instance finiteDimensionalProjectedCurvatureCanonicalFiber : FiniteDimensional ℝ (E x) :=
   .of_fact_finrank_eq_succ 3
 
@@ -207,10 +223,12 @@ local notation "u₀" => canonicalSpinor hJ hJ₂ hJ₀ hF e h₀ h₂ o hQ b ρ
 variable (hrank : finrank ℂ (positiveHalfSpinors o ρ) = 2)
 
 include hJV hu hu₁ hωV hrank hJx in
-/-- **The `ω`-component of the curvature in Taubes's splitting**: if
-`G + ⋆G = (r / 4) ω - q_x(√r ψ) - η` on the fibre of the canonical `Spinᶜ` structure, for the
-Kähler two-vector `ω` of `J`, then `⟪ω, G⟫ / 2 = (r / 8) (1 - |α|² + ‖β‖²) - ⟪ω, η⟫ / 4`, where
-`ψ = α u₀ + β`, `α = ⟪u₀, ψ⟫` and `β = P_β ψ`. -/
+/-- *The $`\omega`-component of the curvature in Taubes's splitting*: if
+$`G + \star G = (r / 4) \omega - q_x(\sqrt{r} \psi) - \eta` on the fibre of the canonical
+$`\mathrm{Spin}^c` structure, for the Kähler two-vector $`\omega` of {lean}`J`, then
+$`\langle \omega, G \rangle / 2 = (r / 8) (1 - |\alpha|^2 + \|\beta\|^2) - \langle \omega, \eta \rangle / 4`,
+where $`\psi = \alpha u_0 + \beta`, $`\alpha = \langle u_0, \psi \rangle` and
+$`\beta = P_{\beta} \psi`. -/
 theorem inner_kahlerForm_div_two_eq_of_add_hodgeStar_eq {r : ℝ} (hr : 0 ≤ r)
     {G η : ⋀[ℝ]^2 (E x)} {ψ : (𝔰).halfSpinorBundle o hQ b ρ hρ 1 x}
     (hG : G + ⋆ₓ G =
@@ -225,10 +243,12 @@ theorem inner_kahlerForm_div_two_eq_of_add_hodgeStar_eq {r : ℝ} (hr : 0 ≤ r)
       hJx]
 
 include hJV hu hu₁ hωV hrank hJx in
-/-- **Taubes's projected curvature equation**: if `G + ⋆G = (r / 4) ω - q_x(√r ψ) - η` on the fibre
-of the canonical `Spinᶜ` structure, for the Kähler two-vector `ω` of `J`, the orthogonal
-projection of `2 G + η` onto `ℝ ω` is `(r / 4) (1 - |α|² + ‖β‖²) ω`, where `ψ = α u₀ + β`,
-`α = ⟪u₀, ψ⟫` and `β = P_β ψ`. -/
+/-- *Taubes's projected curvature equation*: if
+$`G + \star G = (r / 4) \omega - q_x(\sqrt{r} \psi) - \eta` on the fibre of the canonical
+$`\mathrm{Spin}^c` structure, for the Kähler two-vector $`\omega` of {lean}`J`, the orthogonal
+projection of $`2 G + \eta` onto $`\mathbb{R} \omega` is
+$`(r / 4) (1 - |\alpha|^2 + \|\beta\|^2) \omega`, where $`\psi = \alpha u_0 + \beta`,
+$`\alpha = \langle u_0, \psi \rangle` and $`\beta = P_{\beta} \psi`. -/
 theorem starProjection_two_smul_add_eq_of_add_hodgeStar_eq {r : ℝ} (hr : 0 ≤ r)
     {G η : ⋀[ℝ]^2 (E x)} {ψ : (𝔰).halfSpinorBundle o hQ b ρ hρ 1 x}
     (hG : G + ⋆ₓ G =
@@ -258,11 +278,14 @@ local notation "σ'" =>
   canonicalHalfSpinorTwistEquivProd (G := GK) hJ hJ₂ hJ₀ hF e h₀ h₂ hJc hrank' hω hu₀ L x
 
 include hJV hu hu₁ hωV hJx in
-/-- **The `ω`-component of the curvature for the label `L`**: if
-`G + ⋆G = (r / 4) ω - q_x(√r ψ) - η` on the fibre of the twisted canonical `Spinᶜ` structure
-`s_ω ⊗ L_ℂ`, where `L_ℂ = L ×_{U(1)} ℂ`, for the Kähler two-vector `ω` of `J` and the Hodge star of
-the orientation induced by `s_ω`, then `⟪ω, G⟫ / 2 = (r / 8) (1 - ‖α‖² + ‖β‖²) - ⟪ω, η⟫ / 4`,
-where `ψ = u₀ ⊗ α + β`, `α ∈ (L_ℂ)_x` is the `L_ℂ`-component of `ψ` and `β = P_β ψ`. -/
+/-- *The {lean}`ω`-component of the curvature for the label {lean}`L`*: if
+$`G + \star G = (r / 4) \omega - q_x(\sqrt{r} \psi) - \eta` on the fibre of the twisted canonical
+$`\mathrm{Spin}^c` structure $`s_{\omega} \otimes L_{\mathbb{C}}`, where
+$`L_{\mathbb{C}} = L \times_{U(1)} \mathbb{C}`, for the Kähler two-vector {lean}`ω` of {lean}`J` and
+the Hodge star of the orientation induced by $`s_{\omega}`, then
+$`\langle \omega, G \rangle / 2 = (r / 8) (1 - \|\alpha\|^2 + \|\beta\|^2) - \langle \omega, \eta \rangle / 4`,
+where $`\psi = u_0 \otimes \alpha + \beta`, $`\alpha \in (L_{\mathbb{C}})_x` is the
+$`L_{\mathbb{C}}`-component of {lean}`ψ` and $`\beta = P_{\beta} \psi`. -/
 theorem inner_kahlerForm_div_two_eq_of_add_hodgeStar_eq_twist {r : ℝ} (hr : 0 ≤ r)
     {G η : ⋀[ℝ]^2 (E x)} {ψ : ((𝔰).twist L).halfSpinorBundle o hQ b ρ hρ 1 x}
     (hG : G + ⋆ₓ G = (r / 4) • Jx.kahlerForm -
@@ -276,12 +299,14 @@ theorem inner_kahlerForm_div_two_eq_of_add_hodgeStar_eq_twist {r : ℝ} (hr : 0 
     norm_cliffordProjection_twist_kahlerForm_apply (G := GK) hJc hrank' hω hu₀ L hJV hu hu₁ hωV hJx]
 
 include hJV hu hu₁ hωV hJx in
-/-- **Taubes's projected curvature equation for the label `L`**: if
-`G + ⋆G = (r / 4) ω - q_x(√r ψ) - η` on the fibre of the twisted canonical `Spinᶜ` structure
-`s_ω ⊗ L_ℂ`, where `L_ℂ = L ×_{U(1)} ℂ`, for the Kähler two-vector `ω` of `J` and the Hodge star of
-the orientation induced by `s_ω`, the orthogonal projection of `2 G + η` onto `ℝ ω` is
-`(r / 4) (1 - ‖α‖² + ‖β‖²) ω`, where `ψ = u₀ ⊗ α + β`, `α ∈ (L_ℂ)_x` is the `L_ℂ`-component of
-`ψ` and `β = P_β ψ`. -/
+/-- *Taubes's projected curvature equation for the label {lean}`L`*: if
+$`G + \star G = (r / 4) \omega - q_x(\sqrt{r} \psi) - \eta` on the fibre of the twisted canonical
+$`\mathrm{Spin}^c` structure $`s_{\omega} \otimes L_{\mathbb{C}}`, where
+$`L_{\mathbb{C}} = L \times_{U(1)} \mathbb{C}`, for the Kähler two-vector {lean}`ω` of {lean}`J` and
+the Hodge star of the orientation induced by $`s_{\omega}`, the orthogonal projection of
+$`2 G + \eta` onto $`\mathbb{R} \omega` is $`(r / 4) (1 - \|\alpha\|^2 + \|\beta\|^2) \omega`, where
+$`\psi = u_0 \otimes \alpha + \beta`, $`\alpha \in (L_{\mathbb{C}})_x` is the
+$`L_{\mathbb{C}}`-component of {lean}`ψ` and $`\beta = P_{\beta} \psi`. -/
 theorem starProjection_two_smul_add_eq_of_add_hodgeStar_eq_twist {r : ℝ} (hr : 0 ≤ r)
     {G η : ⋀[ℝ]^2 (E x)} {ψ : ((𝔰).twist L).halfSpinorBundle o hQ b ρ hρ 1 x}
     (hG : G + ⋆ₓ G = (r / 4) • Jx.kahlerForm -

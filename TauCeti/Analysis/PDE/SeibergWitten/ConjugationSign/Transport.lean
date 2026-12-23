@@ -8,45 +8,50 @@ module
 public import TauCeti.Analysis.Fredholm.DeterminantLine.Complex
 public import TauCeti.Analysis.Fredholm.DeterminantLine.Naturality
 public import TauCeti.Analysis.PDE.SeibergWitten.ConjugationSign
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The point-pairing sign of charge conjugation along the zero-order homotopy
 
-Let `X` be a closed oriented four-manifold with Betti numbers `b₁` and `b⁺`, and `s` a `Spinᶜ`
-structure. The gauge-fixed linearization `L` of the Seiberg–Witten equations at a configuration is
-joined, by a homotopy through Fredholm operators removing its terms of order zero, to the direct
-sum `T ⊕ D` of the real deformation operator `T` on imaginary one-forms and the complex Dirac
-operator `D`. The determinant line of `L` is oriented by an orientation `x` of `det T`, given by a
-homology orientation, and the complex orientation of `det D`, transported along this homotopy.
-Charge conjugation, `-1` on imaginary forms and a conjugate-linear intertwiner `j` of the Dirac
-operators of `s` and of its conjugate on spinors, intertwines the whole homotopy with the
-corresponding homotopy for the conjugate `Spinᶜ` structure.
+Let $`X` be a closed oriented four-manifold with Betti numbers $`b_1` and $`b^+`, and $`s` a
+$`\operatorname{Spin}^c` structure. The gauge-fixed linearization $`L` of the Seiberg–Witten
+equations at a configuration is joined, by a homotopy through Fredholm operators removing its terms
+of order zero, to the direct sum $`T \oplus D` of the real deformation operator $`T` on imaginary
+one-forms and the complex Dirac operator $`D`. The determinant line of $`L` is oriented by an
+orientation $`x` of $`\det T`, given by a homology orientation, and the complex orientation of
+$`\det D`, transported along this homotopy. Charge conjugation, $`-1` on imaginary forms and a
+conjugate-linear intertwiner $`j` of the Dirac operators of $`s` and of its conjugate on spinors,
+intertwines the whole homotopy with the corresponding homotopy for the conjugate
+$`\operatorname{Spin}^c` structure.
 
-At the split end, transport of determinant lines along `(-1 × j₁, -1 × j₂)`, multiplied by the sign
-`(-1) ^ k` of `k` point insertions when the expected dimension is `2k`, carries `x ⊗ z` to
-`(-1) ^ ((1 - b₁ + b⁺) / 2)` times `x ⊗ z'`, for complex positive `z` and `z'`
-(`TauCeti.SeibergWitten.exists_neg_one_pow_smul_detLineCongr_eq`). This file carries that
-comparison to the other end of the homotopy. Kernels and cokernels jump along it, so the
+At the split end, transport of determinant lines along $`(-1 \times j_1, -1 \times j_2)`, multiplied
+by the sign $`(-1)^k` of $`k` point insertions when the expected dimension is $`2k`, carries
+$`x \otimes z` to $`(-1)^{(1 - b_1 + b^+) / 2}` times $`x \otimes z'`, for complex positive $`z` and
+$`z'` ({name}`TauCeti.SeibergWitten.exists_neg_one_pow_smul_detLineCongr_eq`). This file carries
+that comparison to the other end of the homotopy. Kernels and cokernels jump along it, so the
 comparison of the orientations at the two ends is not a statement about any single pair of
 finite-dimensional spaces: it is the naturality of orientation transport under isomorphisms
 intertwining two paths of Fredholm operators
-(`TauCeti.detLineOrientationTransport_map_detLineCongr`). Hence the conjugation sign of the point
-pairing at `L` is the topological sign `(-1) ^ ((1 - b₁ + b⁺) / 2)`
-(`TauCeti.SeibergWitten.exists_neg_one_pow_smul_map_detLineCongr_detLineOrientationTransport_eq`).
+({name}`TauCeti.detLineOrientationTransport_map_detLineCongr`). Hence the conjugation sign of the
+point pairing at $`L` is the topological sign $`(-1)^{(1 - b_1 + b^+) / 2}`
+({forward}`TauCeti.SeibergWitten.exists_neg_one_pow_smul_map_detLineCongr_detLineOrientationTransport_eq`).
 
-The paths need only be continuous and Fredholm on `[0, 1]`, split at time `0` and intertwined by
+The paths need only be continuous and Fredholm on $`[0, 1]`, split at time $`0` and intertwined by
 charge conjugation at every time; no compactness of the terms of order zero is used.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.exists_neg_one_pow_smul_map_detLineCongr_detLineOrientationTransport_eq`:
-  along paths of Fredholm operators from `T ⊕ D` and from `T ⊕ D'` intertwined by
-  `(-1 × j₁, -1 × j₂)`, the transport of the orientation of `x ⊗ z`, multiplied by `(-1) ^ k`,
-  is carried to `(-1) ^ ((1 - b₁ + b⁺) / 2)` times the transport of the orientation of `x ⊗ z'`.
+* {forward}`TauCeti.SeibergWitten.exists_neg_one_pow_smul_map_detLineCongr_detLineOrientationTransport_eq`:
+  along paths of Fredholm operators from $`T \oplus D` and from $`T \oplus D'` intertwined by
+  $`(-1 \times j_1, -1 \times j_2)`, the transport of the orientation of $`x \otimes z`, multiplied
+  by $`(-1)^k`, is carried to $`(-1)^{(1 - b_1 + b^+) / 2}` times the transport of the orientation
+  of $`x \otimes z'`.
 
 ## References
 
-* C. H. Taubes, *The Seiberg–Witten and Gromov invariants*, Math. Res. Lett. 2 (1995), 221–238.
+* C. H. Taubes, _The Seiberg–Witten and Gromov invariants_, Math. Res. Lett. 2 (1995), 221–238.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996.
 -/
@@ -72,19 +77,21 @@ variable {M N P Q P' Q' : Type*} [NormedAddCommGroup M] [NormedSpace ℝ M] [Com
   [FiniteDimensional ℂ (Q' ⧸ LinearMap.range (D' : P' →ₗ[ℂ] Q'))]
   {L : ℝ → M × P →L[ℝ] N × Q} {L' : ℝ → M × P' →L[ℝ] N × Q'}
 
-/-- **Charge conjugation along the zero-order homotopy.** Let `T` be an operator whose kernel has
-dimension `b₁` and whose cokernel has dimension `1 + b⁺`, and let `D` and `D'` be complex-linear
-operators with finite-dimensional kernels and cokernels, and `j₁` and `j₂` real isomorphisms
-anticommuting with `I`. Suppose `2 ind_ℂ D - (1 - b₁ + b⁺) = 2k`. Let `L` and `L'` be paths of
-Fredholm operators, continuous on `[0, 1]`, starting at `L 0 = T ⊕ D` and `L' 0 = T ⊕ D'`, and
-intertwined by `c₁ = (-1 × j₁)` and `c₂ = (-1 × j₂)` at every time: `L' t ∘ c₁ = c₂ ∘ L t`. At
-time `0` this says that `j₁` and `j₂` intertwine `D` and `D'`: `D' ∘ j₁ = j₂ ∘ D`.
+/-- *Charge conjugation along the zero-order homotopy.* Let {lean}`T` be an operator whose kernel
+has dimension {lean}`b₁` and whose cokernel has dimension $`1 + b^+`, and let {lean}`D` and
+{lean}`D'` be complex-linear operators with finite-dimensional kernels and cokernels, and {lean}`j₁`
+and {lean}`j₂` real isomorphisms anticommuting with {name}`I`. Suppose
+$`2 \operatorname{ind}_{\mathbb{C}} D - (1 - b_1 + b^+) = 2k`. Let {lean}`L` and {lean}`L'` be paths
+of Fredholm operators, continuous on $`[0, 1]`, starting at $`L 0 = T \oplus D` and
+$`L' 0 = T \oplus D'`, and intertwined by $`c_1 = (-1 \times j_1)` and $`c_2 = (-1 \times j_2)` at
+every time: $`L' t \circ c_1 = c_2 \circ L t`. At time $`0` this says that {lean}`j₁` and {lean}`j₂`
+intertwine {lean}`D` and {lean}`D'`: $`D' \circ j_1 = j_2 \circ D`.
 
-Then for every nonzero `x ∈ det T` and every complex positive `z ∈ det D` there is a complex
-positive `z' ∈ det D'` such that the transport along `L' 1 ∘ c₁ = c₂ ∘ L 1` of the orientation of
-`det L 1` transported along `L` from that of `x ⊗ z`, multiplied by `(-1) ^ k`, is
-`(-1) ^ ((1 - b₁ + b⁺) / 2)` times the orientation of `det L' 1` transported along `L'` from that
-of `x ⊗ z'`. -/
+Then for every nonzero $`x \in \det T` and every complex positive $`z \in \det D` there is a complex
+positive $`z' \in \det D'` such that the transport along $`L' 1 \circ c_1 = c_2 \circ L 1` of the
+orientation of $`\det(L, 1)` transported along {lean}`L` from that of $`x \otimes z`, multiplied by
+$`(-1)^k`, is $`(-1)^{(1 - b_1 + b^+) / 2}` times the orientation of $`\det(L', 1)` transported
+along {lean}`L'` from that of $`x \otimes z'`. -/
 theorem exists_neg_one_pow_smul_map_detLineCongr_detLineOrientationTransport_eq
     (j₁ : P ≃L[ℝ] P') (j₂ : Q ≃L[ℝ] Q')
     (hj₁ : ∀ x, j₁ (I • x) = -(I • j₁ x)) (hj₂ : ∀ y, j₂ (I • y) = -(I • j₂ y))

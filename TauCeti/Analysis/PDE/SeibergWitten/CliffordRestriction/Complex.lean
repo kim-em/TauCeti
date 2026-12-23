@@ -9,53 +9,67 @@ public import Mathlib.LinearAlgebra.TensorProduct.Lift
 public import TauCeti.Analysis.PDE.SeibergWitten.CliffordRestriction
 public import TauCeti.LinearAlgebra.BilinearForm.Complexification
 public import TauCeti.LinearAlgebra.Complex.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complex-linear Clifford map on complexified self-dual forms
 
-Let `V` be an oriented Euclidean four-space and `W` a Hermitian Clifford module over it whose
-positive half `W⁺` has complex dimension two, as in
-`TauCeti.Analysis.PDE.SeibergWitten.CliffordRestriction`. The Clifford map
-`C(iα) = i c₂(α)|W⁺` (`TauCeti.SeibergWitten.cliffordRestriction`) is real linear on the self-dual
-forms `Λ⁺`. Its **complex-linear extension**
-`C_ℂ : ℂ ⊗[ℝ] Λ⁺ → End_ℂ W⁺`, `C_ℂ (z ⊗ α) = z C(iα)`
-(`TauCeti.SeibergWitten.cliffordRestrictionComplex`), is the Clifford action of complex-valued
-self-dual forms on `W⁺`.
+Let $`V` be an oriented Euclidean four-space and $`W` a Hermitian Clifford module over it whose
+positive half $`W^+` has complex dimension two, as in
+{module}`TauCeti.Analysis.PDE.SeibergWitten.CliffordRestriction`. The Clifford map
+$`C(i\alpha) = i\, c_2(\alpha)|_{W^+}` ({name}`TauCeti.SeibergWitten.cliffordRestriction`) is real
+linear on the self-dual forms $`\Lambda^+`. Its *complex-linear extension*
+$`C_{\mathbb{C}} : \mathbb{C} \otimes_{\mathbb{R}} \Lambda^+ \to \operatorname{End}_{\mathbb{C}} W^+`,
+$`C_{\mathbb{C}}(z \otimes \alpha) = z\, C(i\alpha)`
+({forward}`TauCeti.SeibergWitten.cliffordRestrictionComplex`), is the Clifford action of
+complex-valued self-dual forms on $`W^+`.
 
-On `ℂ ⊗[ℝ] Λ⁺` we use the Hermitian form `h` induced by the metric, conjugate-linear in the first
-slot (`LinearMap.BilinForm.sesqComplexification` of `innerₗ`), and on `End_ℂ W⁺` the complex
-Hilbert–Schmidt product `tr (T* U)`. The adjoint of `C_ℂ` for these two products is
-`τ_ℂ T = 1 ⊗ τ(T) - i ⊗ τ(i T)` (`TauCeti.SeibergWitten.cliffordRestrictionComplexAdjoint`),
-built from the adjoint `τ` of the real Clifford map for the real pairing `Re tr (T* U)`
-(`TauCeti.SeibergWitten.cliffordRestrictionAdjoint`): `tr (T* C_ℂ x) = h (τ_ℂ T, x)`.
+On $`\mathbb{C} \otimes_{\mathbb{R}} \Lambda^+` we use the Hermitian form $`h` induced by the
+metric, conjugate-linear in the first slot ({name}`LinearMap.BilinForm.sesqComplexification` of
+{name}`innerₗ`), and on $`\operatorname{End}_{\mathbb{C}} W^+` the complex Hilbert–Schmidt product
+$`\operatorname{tr}(T^*(U))`. The adjoint of $`C_{\mathbb{C}}` for these two products is
+$`\tau_{\mathbb{C}} T = 1 \otimes \tau(T) - i \otimes \tau(i T)`
+({forward}`TauCeti.SeibergWitten.cliffordRestrictionComplexAdjoint`), built from the adjoint $`\tau`
+of the real Clifford map for the real pairing $`\operatorname{Re} \operatorname{tr}(T^* U)`
+({name}`TauCeti.SeibergWitten.cliffordRestrictionAdjoint`):
+$`\operatorname{tr}(T^* C_{\mathbb{C}}(x)) = h(\tau_{\mathbb{C}}(T), x)`.
 
-The two composites are the complex counterparts of `C* C = 4` and of `C C* = 4` times the
-projection onto the trace-free self-adjoint endomorphisms: `C_ℂ* C_ℂ = 4` and
-`C_ℂ C_ℂ* = 4 traceFreePart`, four times the projection `T ↦ T - (tr T / 2) Id` onto the
-trace-free endomorphisms (`TauCeti.traceFreePart`), which is orthogonal for the Hilbert–Schmidt
-product (`TauCeti.trace_adjoint_traceFreePart_mul`). In particular `C_ℂ` is, up to the factor
-`2`, an isometry for the Hermitian and Hilbert–Schmidt products, `tr (C_ℂ(x)* C_ℂ(y)) = 4 h (x, y)`.
+The two composites are the complex counterparts of {forward_lean}`C* C = 4` and of $`C C^* = 4`
+times the projection onto the trace-free self-adjoint endomorphisms:
+$`C_{\mathbb{C}}^* C_{\mathbb{C}} = 4` and
+$`C_{\mathbb{C}} C_{\mathbb{C}}^* = 4 \operatorname{traceFreePart}`, four times the projection
+$`T \mapsto T - (\operatorname{tr}(T) / 2) \operatorname{Id}` onto the trace-free endomorphisms
+({name}`TauCeti.traceFreePart`), which is orthogonal for the Hilbert–Schmidt product
+({name}`TauCeti.trace_adjoint_traceFreePart_mul`). In particular $`C_{\mathbb{C}}` is, up to the
+factor $`2`, an isometry for the Hermitian and Hilbert–Schmidt products,
+$`tr (C_{\mathbb{C}}(x)^* C_{\mathbb{C}}(y)) = 4 h (x, y)`.
 
 ## Main definitions
 
-* `TauCeti.SeibergWitten.cliffordRestrictionComplex o ρ hkl`: the complex-linear Clifford map
-  `C_ℂ : ℂ ⊗[ℝ] Λ⁺ →ₗ[ℂ] End_ℂ W⁺`.
-* `TauCeti.SeibergWitten.cliffordRestrictionComplexAdjoint o ρ hkl`: its adjoint
-  `τ_ℂ : End_ℂ W⁺ →ₗ[ℂ] ℂ ⊗[ℝ] Λ⁺`.
+* {forward}`TauCeti.SeibergWitten.cliffordRestrictionComplex` applied to o, ρ and hkl: the
+  complex-linear Clifford map
+  $`C_{\mathbb{C}} : \mathbb{C} \otimes_{\mathbb{R}} \Lambda^+ \to_{\mathbb{C}} \operatorname{End}_{\mathbb{C}} W^+`.
+* {forward}`TauCeti.SeibergWitten.cliffordRestrictionComplexAdjoint` applied to o, ρ and hkl: its
+  adjoint $`\tau_{\mathbb{C}}`, a complex-linear map from $`\operatorname{End}_{\mathbb{C}} W^+` to
+  $`\mathbb{C} \otimes_{\mathbb{R}} \Lambda^+`.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.trace_cliffordRestrictionComplex`: every `C_ℂ x` is trace free.
-* `TauCeti.SeibergWitten.adjoint_cliffordRestrictionComplex`: `C_ℂ (conj x) = C_ℂ(x)*`, so `C_ℂ`
-  maps real forms to self-adjoint endomorphisms.
-* `TauCeti.SeibergWitten.trace_adjoint_mul_cliffordRestrictionComplex`: the adjunction
-  `tr (T* C_ℂ x) = h (τ_ℂ T, x)`.
-* `TauCeti.SeibergWitten.cliffordRestrictionComplexAdjoint_cliffordRestrictionComplex`:
-  `C_ℂ* C_ℂ = 4`.
-* `SeibergWitten.cliffordRestrictionComplex_cliffordRestrictionComplexAdjoint_eq_traceFreePart`:
-  `C_ℂ C_ℂ* = 4 traceFreePart`.
-* `TauCeti.SeibergWitten.trace_adjoint_cliffordRestrictionComplex_mul`: the Hilbert–Schmidt
-  normalization `tr (C_ℂ(x)* C_ℂ(y)) = 4 h (x, y)`.
+* {forward}`TauCeti.SeibergWitten.trace_cliffordRestrictionComplex`: every $`C_{\mathbb{C}} x` is
+  trace free.
+* {forward}`TauCeti.SeibergWitten.adjoint_cliffordRestrictionComplex`:
+  $`C_{\mathbb{C}}(\operatorname{conj}(x)) = C_{\mathbb{C}}(x)^*`, so $`C_{\mathbb{C}}` maps real
+  forms to self-adjoint endomorphisms.
+* {forward}`TauCeti.SeibergWitten.trace_adjoint_mul_cliffordRestrictionComplex`: the adjunction
+  $`\operatorname{tr}(T^* C_{\mathbb{C}}(x)) = h(\tau_{\mathbb{C}}(T), x)`.
+* {forward}`TauCeti.SeibergWitten.cliffordRestrictionComplexAdjoint_cliffordRestrictionComplex`:
+  $`C_{\mathbb{C}}^* C_{\mathbb{C}} = 4`.
+* {forward (full := TauCeti.SeibergWitten.cliffordRestrictionComplex_cliffordRestrictionComplexAdjoint_eq_traceFreePart)}`SeibergWitten.cliffordRestrictionComplex_cliffordRestrictionComplexAdjoint_eq_traceFreePart`:
+  $`C_{\mathbb{C}} C_{\mathbb{C}}^* = 4 \operatorname{traceFreePart}`.
+* {forward}`TauCeti.SeibergWitten.trace_adjoint_cliffordRestrictionComplex_mul`: the Hilbert–Schmidt
+  normalization $`tr (C_{\mathbb{C}}(x)^* C_{\mathbb{C}}(y)) = 4 h (x, y)`.
 
 ## References
 
@@ -79,20 +93,23 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Fact (fin
   (hQ : ∀ v, Q v = -‖v‖ ^ 2) (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v))
   (hkl : 2 + 2 = finrank ℝ V)
 
-/-- The dimension `Fact` makes the oriented four-space finite-dimensional. -/
+/-- The dimension {name}`Fact` makes the oriented four-space finite-dimensional. -/
 local instance finiteDimensionalCliffordRestrictionComplex : FiniteDimensional ℝ V :=
   .of_fact_finrank_eq_succ 3
 
 /-! ### The complex-linear Clifford map -/
 
-/-- **The complex-linear Clifford map** `C_ℂ : ℂ ⊗[ℝ] Λ⁺ → End_ℂ W⁺`: the complex-linear
-extension `C_ℂ (z ⊗ α) = z C(iα)` of the Clifford map on the self-dual two-forms. -/
+/-- *The complex-linear Clifford map*
+$`C_{\mathbb{C}} : \mathbb{C} \otimes_{\mathbb{R}} \Lambda^+ \to \operatorname{End}_{\mathbb{C}} W^+`:
+the complex-linear extension $`C_{\mathbb{C}}(z \otimes \alpha) = z\, C(i\alpha)` of the Clifford
+map on the self-dual two-forms.
+-/
 def cliffordRestrictionComplex :
     ℂ ⊗[ℝ] Module.End.eigenspace (o.hodgeStar hkl : Module.End ℝ (⋀[ℝ]^2 V)) 1 →ₗ[ℂ]
       (positiveHalfSpinors o ρ →L[ℂ] positiveHalfSpinors o ρ) :=
   ((cliffordRestriction o ρ).domRestrict _).liftBaseChange ℂ
 
-/-- `C_ℂ (z ⊗ α) = z C(iα)`. -/
+/-- $`C_{\mathbb{C}}(z \otimes \alpha) = z\, C(i\alpha)`. -/
 @[simp]
 theorem cliffordRestrictionComplex_tmul (z : ℂ)
     (α : Module.End.eigenspace (o.hodgeStar hkl : Module.End ℝ (⋀[ℝ]^2 V)) 1) :
@@ -103,7 +120,7 @@ section Trace
 
 include hQ
 
-/-- `C_ℂ x` is trace free. -/
+/-- $`C_{\mathbb{C}} x` is trace free. -/
 @[simp]
 theorem trace_cliffordRestrictionComplex
     (x : ℂ ⊗[ℝ] Module.End.eigenspace (o.hodgeStar hkl : Module.End ℝ (⋀[ℝ]^2 V)) 1) :
@@ -119,8 +136,9 @@ section Conj
 variable {ρ}
 include hρ
 
-/-- `C_ℂ` intertwines the conjugation of `ℂ ⊗[ℝ] Λ⁺` with the adjoint: `C_ℂ (conj x) = C_ℂ(x)*`.
-In particular `C_ℂ` sends the real forms `1 ⊗ α` to self-adjoint endomorphisms. -/
+/-- $`C_{\mathbb{C}}` intertwines the conjugation of $`\mathbb{C} \otimes_{\mathbb{R}} \Lambda^+`
+with the adjoint: $`C_{\mathbb{C}}(\operatorname{conj}(x)) = C_{\mathbb{C}}(x)^*`. In particular
+$`C_{\mathbb{C}}` sends the real forms $`1 \otimes \alpha` to self-adjoint endomorphisms. -/
 theorem adjoint_cliffordRestrictionComplex
     (x : ℂ ⊗[ℝ] Module.End.eigenspace (o.hodgeStar hkl : Module.End ℝ (⋀[ℝ]^2 V)) 1) :
     ContinuousLinearMap.adjoint (cliffordRestrictionComplex o ρ hkl x) =
@@ -136,7 +154,8 @@ end Conj
 
 /-! ### The adjoint of the complex-linear Clifford map -/
 
-/-- `τ_ℂ` as a real-linear map: `T ↦ 1 ⊗ τ(T) - i ⊗ τ(i T)`. -/
+/-- $`\tau_{\mathbb{C}}` as a real-linear map: $`T \mapsto 1 \otimes \tau(T) - i \otimes \tau(i T)`.
+-/
 private def cliffordRestrictionComplexAdjointReal :
     (positiveHalfSpinors o ρ →L[ℂ] positiveHalfSpinors o ρ) →ₗ[ℝ]
       ℂ ⊗[ℝ] Module.End.eigenspace (o.hodgeStar hkl : Module.End ℝ (⋀[ℝ]^2 V)) 1 :=
@@ -164,17 +183,18 @@ private theorem cliffordRestrictionComplexAdjointReal_I_smul
     smul_tmul', smul_eq_mul, mul_one, Complex.I_mul_I, neg_tmul]
   abel
 
-/-- **The adjoint `τ_ℂ` of the complex-linear Clifford map** for the Hermitian form of
-`ℂ ⊗[ℝ] Λ⁺` and the complex Hilbert–Schmidt product `tr (T* U)` on `End_ℂ W⁺`:
-`τ_ℂ T = 1 ⊗ τ(T) - i ⊗ τ(i T)`, where `τ` is the adjoint of the real Clifford map
-(`trace_adjoint_mul_cliffordRestrictionComplex`). -/
+/-- *The adjoint $`\tau_{\mathbb{C}}` of the complex-linear Clifford map* for the Hermitian form of
+$`\mathbb{C} \otimes_{\mathbb{R}} \Lambda^+` and the complex Hilbert–Schmidt product
+$`\operatorname{tr}(T^*(U))` on $`\operatorname{End}_{\mathbb{C}} W^+`:
+$`\tau_{\mathbb{C}} T = 1 \otimes \tau(T) - i \otimes \tau(i T)`, where $`\tau` is the adjoint of
+the real Clifford map ({forward}`trace_adjoint_mul_cliffordRestrictionComplex`). -/
 def cliffordRestrictionComplexAdjoint :
     (positiveHalfSpinors o ρ →L[ℂ] positiveHalfSpinors o ρ) →ₗ[ℂ]
       ℂ ⊗[ℝ] Module.End.eigenspace (o.hodgeStar hkl : Module.End ℝ (⋀[ℝ]^2 V)) 1 :=
   (cliffordRestrictionComplexAdjointReal o ρ hkl).complexOfMapISmul
     (cliffordRestrictionComplexAdjointReal_I_smul o ρ hkl)
 
-/-- `τ_ℂ T = 1 ⊗ τ(T) - i ⊗ τ(i T)`. -/
+/-- $`\tau_{\mathbb{C}} T = 1 \otimes \tau(T) - i \otimes \tau(i T)`. -/
 theorem cliffordRestrictionComplexAdjoint_apply
     (T : positiveHalfSpinors o ρ →L[ℂ] positiveHalfSpinors o ρ) :
     cliffordRestrictionComplexAdjoint o ρ hkl T =
@@ -187,8 +207,8 @@ section Adjunction
 variable {ρ}
 include hρ
 
-/-- The imaginary part of the Hilbert–Schmidt pairing with `C(iβ)`:
-`⟪τ(i T), β⟫ = Im tr (T* C(iβ))`. -/
+/-- The imaginary part of the Hilbert–Schmidt pairing with $`C(i\beta)`:
+$`\langle \tau(i T), \beta \rangle = \operatorname{Im} \operatorname{tr}(T^* C(i\beta))`. -/
 private theorem inner_cliffordRestrictionAdjoint_I_smul
     (T : positiveHalfSpinors o ρ →L[ℂ] positiveHalfSpinors o ρ)
     (β : Module.End.eigenspace (o.hodgeStar hkl : Module.End ℝ (⋀[ℝ]^2 V)) 1) :
@@ -199,8 +219,10 @@ private theorem inner_cliffordRestrictionAdjoint_I_smul
     ContinuousLinearMap.toLinearMap_smul, smul_mul_assoc, map_smul]
   simp
 
-/-- **`τ_ℂ` is the adjoint of `C_ℂ`**: `tr (T* C_ℂ x) = h (τ_ℂ T, x)`, where `h` is the Hermitian
-form of `ℂ ⊗[ℝ] Λ⁺`, conjugate-linear in the first slot. -/
+/-- *$`\tau_{\mathbb{C}}` is the adjoint of $`C_{\mathbb{C}}`*:
+$`\operatorname{tr}(T^* C_{\mathbb{C}}(x)) = h(\tau_{\mathbb{C}}(T), x)`, where $`h` is the
+Hermitian form of $`\mathbb{C} \otimes_{\mathbb{R}} \Lambda^+`, conjugate-linear in the first slot.
+-/
 theorem trace_adjoint_mul_cliffordRestrictionComplex
     (T : positiveHalfSpinors o ρ →L[ℂ] positiveHalfSpinors o ρ)
     (x : ℂ ⊗[ℝ] Module.End.eigenspace (o.hodgeStar hkl : Module.End ℝ (⋀[ℝ]^2 V)) 1) :
@@ -225,8 +247,8 @@ section Composites
 
 include hQ
 
-/-- `τ` kills `i C(iα)`: the endomorphism `i C(iα)` is skew-adjoint, so it is orthogonal to
-every `C(iβ)` for the real pairing. -/
+/-- $`\tau` kills $`i\, C(i\alpha)`: the endomorphism $`i\, C(i\alpha)` is skew-adjoint, so it is
+orthogonal to every $`C(i\beta)` for the real pairing. -/
 private theorem cliffordRestrictionAdjoint_I_smul_cliffordRestriction
     (α : Module.End.eigenspace (o.hodgeStar hkl : Module.End ℝ (⋀[ℝ]^2 V)) 1) :
     cliffordRestrictionAdjoint o ρ hkl (Complex.I • cliffordRestriction o ρ α) = 0 :=
@@ -235,8 +257,8 @@ private theorem cliffordRestrictionAdjoint_I_smul_cliffordRestriction
       map_smul, trace_cliffordRestriction_mul o ρ hQ hkl]
     simp
 
-/-- **`C_ℂ* C_ℂ = 4`**: on a positive half-spinor space of complex dimension two,
-`τ_ℂ (C_ℂ x) = 4 x`. -/
+/-- *$`C_{\mathbb{C}}^* C_{\mathbb{C}} = 4`*: on a positive half-spinor space of complex dimension
+two, $`\tau_{\mathbb{C}}(C_{\mathbb{C}}(x)) = 4 x`. -/
 theorem cliffordRestrictionComplexAdjoint_cliffordRestrictionComplex
     (h₂ : finrank ℂ (positiveHalfSpinors o ρ) = 2)
     (x : ℂ ⊗[ℝ] Module.End.eigenspace (o.hodgeStar hkl : Module.End ℝ (⋀[ℝ]^2 V)) 1) :
@@ -252,9 +274,11 @@ theorem cliffordRestrictionComplexAdjoint_cliffordRestrictionComplex
 variable {ρ}
 include hρ
 
-/-- **`C_ℂ C_ℂ* = 4 traceFreePart`**: on a positive half-spinor space of complex dimension two,
-`C_ℂ (τ_ℂ T) = 4 (T - (tr T / 2) Id)`, four times the orthogonal projection onto the trace-free
-endomorphisms for the Hilbert–Schmidt product. -/
+/-- *$`C_{\mathbb{C}} C_{\mathbb{C}}^* = 4 \operatorname{traceFreePart}`*: on a positive half-spinor
+space of complex dimension two,
+$`C_{\mathbb{C}}(\tau_{\mathbb{C}}(T)) = 4 (T - (\operatorname{tr}(T) / 2) \operatorname{Id})`, four
+times the orthogonal projection onto the trace-free endomorphisms for the Hilbert–Schmidt product.
+-/
 theorem cliffordRestrictionComplex_cliffordRestrictionComplexAdjoint_eq_traceFreePart
     (h₂ : finrank ℂ (positiveHalfSpinors o ρ) = 2)
     (T : positiveHalfSpinors o ρ →L[ℂ] positiveHalfSpinors o ρ) :
@@ -268,9 +292,9 @@ theorem cliffordRestrictionComplex_cliffordRestrictionComplexAdjoint_eq_traceFre
   · linear_combination (-2 : ℂ) * Complex.I_mul_I
   · linear_combination (2 : ℂ) * Complex.I_mul_I
 
-/-- **The Hilbert–Schmidt normalization of `C_ℂ`**: on a positive half-spinor space of complex
-dimension two, `tr (C_ℂ(x)* C_ℂ(y)) = 4 h (x, y)`, where `h` is the Hermitian form of
-`ℂ ⊗[ℝ] Λ⁺`. -/
+/-- *The Hilbert–Schmidt normalization of $`C_{\mathbb{C}}`*: on a positive half-spinor space of
+complex dimension two, $`tr (C_{\mathbb{C}}(x)^* C_{\mathbb{C}}(y)) = 4 h (x, y)`, where $`h` is the
+Hermitian form of $`\mathbb{C} \otimes_{\mathbb{R}} \Lambda^+`. -/
 theorem trace_adjoint_cliffordRestrictionComplex_mul
     (h₂ : finrank ℂ (positiveHalfSpinors o ρ) = 2)
     (x y : ℂ ⊗[ℝ] Module.End.eigenspace (o.hodgeStar hkl : Module.End ℝ (⋀[ℝ]^2 V)) 1) :

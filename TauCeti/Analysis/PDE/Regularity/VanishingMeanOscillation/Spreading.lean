@@ -12,6 +12,8 @@ import TauCeti.Analysis.PDE.Regularity.ConstantCoefficientDecay
 import TauCeti.MeasureTheory.Integral.Average.Comparison
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 
+set_option doc.verso true
+
 /-!
 # Spreading of the level sets of the gradient's maximal function in the interior
 
@@ -45,29 +47,29 @@ Byun and Wang.
 
 ## The argument
 
-* **Comparison.** On `B(x, 4r)` the solution is compared with a solution `w` of the frozen problem
+* *Comparison.* On `B(x, 4r)` the solution is compared with a solution `w` of the frozen problem
   `-div(A ∇w) = 0` on `B(x, 2r)`
   (`TauCeti.PDE.exists_forall_energyFormH1_eq_zero_setAverage_norm_gradient_sub_sq_le`). The bounds
   `f(y) ≤ t` and `g(y) ≤ δ λ² t` at the point `y` control the averages of `‖∇u‖²` and `‖G‖²` over
   `B(x, 4r)` by `2ᵈ t` and `2ᵈ δ λ² t`, so `⨍_{B(x, 2r)} ‖∇u - ∇w‖² ≤ η t` with `η → 0` as `δ → 0`,
   and `⨍_{B(x, 2r)} ‖∇w‖² ≤ (2 · 2ᵈ + 2) t` (`TauCeti.setAverage_norm_sq_le_of_maximalFunction_le`).
-* **The frozen solution.** On the balls `B(z, ρ)`, `z ∈ B(x, r)`, `ρ < r`, the averages of `‖∇w‖²`
+* *The frozen solution.* On the balls `B(z, ρ)`, `z ∈ B(x, r)`, `ρ < r`, the averages of `‖∇w‖²`
   are at most a constant, depending only on `n` and `K`, times its average over `B(x, 2r)`, by the
   decay estimate for constant coefficients
   (`TauCeti.PDE.setAverage_ball_norm_gradient_sq_le_of_forall_energyFormH1_eq_zero`). Splitting
   `∇u` into `∇u - ∇w` and `∇w` there, and using `f(y) ≤ t` for the balls of radius at least `r`
   (`TauCeti.setOf_lt_maximalFunction_inter_ball_subset`), gives
   `f(z) ≤ 2 h(z) + (N - 2) t`, where `h` is the maximal function of `‖∇u - ∇w‖²` on `B(x, 2r)`.
-* **The maximal inequality.** So `{f > N t} ∩ B(x, r) ⊆ {h > t}`, and the weak type `(1, 1)`
+* *The maximal inequality.* So `{f > N t} ∩ B(x, r) ⊆ {h > t}`, and the weak type `(1, 1)`
   inequality (`TauCeti.measure_lt_maximalFunction_indicator_ball_le`) bounds its measure by
   `4ᵈ η t |B(x, 2r)| / t = 8ᵈ η |B(x, r)|`, which is below `ε |B(x, r)|` for small `δ`.
 
 ## References
 
-* L. A. Caffarelli, I. Peral, *On W^{1,p} estimates for elliptic equations in divergence form*,
-  Comm. Pure Appl. Math. **51** (1998), 1–21.
-* S.-S. Byun, L. Wang, *Elliptic equations with BMO coefficients in Reifenberg domains*, Comm. Pure
-  Appl. Math. **57** (2004), 1283–1310, the proof of Theorem 1.5.
+* L. A. Caffarelli, I. Peral, _On $`W^{1,p}` estimates for elliptic equations in divergence form_,
+  Comm. Pure Appl. Math. *51* (1998), 1–21.
+* S.-S. Byun, L. Wang, _Elliptic equations with BMO coefficients in Reifenberg domains_, Comm. Pure
+  Appl. Math. *57* (2004), 1283–1310, the proof of Theorem 1.5.
 -/
 
 public section
@@ -81,8 +83,8 @@ namespace PDE
 
 variable {n : ℕ}
 
-/-- `‖∇u - ∇w‖²` is integrable on `B(x, 2r)` when `B(x, 2r) ⊆ Ω`, for `u ∈ H¹(Ω)` and
-`w ∈ H¹(B(x, 2r))`. -/
+/-- $`\|\nabla u - \nabla w\|^2` is integrable on $`B(x, 2r)` when $`B(x, 2r) \subseteq \Omega`, for
+$`u \in H^1(\Omega)` and $`w \in H^1(B(x, 2r))`. -/
 private theorem integrableOn_norm_gradient_sub_sq {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     {u : W1p volume Omega 2} {x : EuclideanSpace ℝ (Fin (n + 1))} {r : ℝ}
     {w : W1p volume (⟨ball x (2 * r), isOpen_ball⟩ : Opens (EuclideanSpace ℝ (Fin (n + 1)))) 2}
@@ -91,10 +93,11 @@ private theorem integrableOn_norm_gradient_sub_sq {Omega : Opens (EuclideanSpace
   (((Lp.memLp (W1p.gradient u)).mono_measure (Measure.restrict_mono hball le_rfl)).sub
     (Lp.memLp (W1p.gradient w))).integrable_norm_pow two_ne_zero
 
-/-- **The frozen solution on small balls.** Let `w ∈ H¹(B(x, 2r))` solve `-div(A ∇w) = 0` weakly
-for a constant matrix `A` with `λ ‖ξ‖² ≤ ξᵀ A ξ ≤ Λ ‖ξ‖²` and `Λ ≤ K λ`, and let
-`⨍_{B(x, 2r)} ‖∇w‖² ≤ W t`. For `z ∈ B(x, r)` and `0 < ρ ≤ r`, the integral of `‖∇w‖²` over
-`B(z, ρ)` is at most `4ᵈ K^(d/2) W t |B(z, ρ)|`. -/
+/-- *The frozen solution on small balls.* Let $`w \in H^1(B(x, 2r))` solve
+$`-\operatorname{div}(A \nabla w) = 0` weakly for a constant matrix {lean}`A` with
+$`\lambda \|\xi\|^2 \le \xi^T A \xi \le \Lambda \|\xi\|^2` and $`\Lambda \le K \lambda`, and let
+$`⨍_{B(x, 2r)} \|\nabla w\|^2 \le W t`. For $`z \in B(x, r)` and $`0 < \rho \le r`, the integral of
+$`\|\nabla w\|^2` over $`B(z, \rho)` is at most $`4^d K^{d/2} W t |B(z, \rho)|`. -/
 private theorem setLIntegral_ball_enorm_gradient_sq_le {K lam Lam W : ℝ}
     {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {x z : EuclideanSpace ℝ (Fin (n + 1))} {r ρ : ℝ}
     {t : ℝ≥0∞} (hlam : 0 < lam) (hK : Lam ≤ K * lam)
@@ -135,12 +138,14 @@ private theorem setLIntegral_ball_enorm_gradient_sq_le {K lam Lam W : ℝ}
     (by simpa only [Real.rpow_two] using hdecay)).trans_eq
       (by rw [ENNReal.ofReal_mul' ENNReal.toReal_nonneg, ENNReal.ofReal_toReal ht, ← mul_assoc])
 
-/-- **Off the level set of the comparison error.** Let `y ∈ B(x, r)` with
-`M(‖1_Ω ∇u‖²)(y) ≤ t`, `t` finite, let `B(x, 2r) ⊆ Ω`, and let `w ∈ H¹(B(x, 2r))` solve
-`-div(A ∇w) = 0` weakly for a constant matrix `A`, uniformly elliptic on `B(x, 4r)` with constants
-`0 < λ ≤ Λ ≤ K λ`, with `⨍_{B(x, 2r)} ‖∇w‖² ≤ W t`. Then every `z ∈ B(x, r)` with
-`M(‖1_Ω ∇u‖²)(z) > N t`, for `N = 4ᵈ + 2 (1 + 4ᵈ K^(d/2) W)`, has the maximal function of
-`‖∇u - ∇w‖²` on `B(x, 2r)` above `t` at `z`. -/
+/-- *Off the level set of the comparison error.* Let $`y \in B(x, r)` with
+$`M(\|1_\Omega \nabla u\|^2)(y) \le t`, {lean}`t` finite, let $`B(x, 2r) \subseteq \Omega`, and let
+$`w \in H^1(B(x, 2r))` solve $`-\operatorname{div}(A \nabla w) = 0` weakly for a constant matrix
+{lean}`A`, uniformly elliptic on $`B(x, 4r)` with constants
+$`0 < \lambda \le \Lambda \le K \lambda`, with $`⨍_{B(x, 2r)} \|\nabla w\|^2 \le W t`. Then every
+$`z \in B(x, r)` with $`M(\|1_\Omega \nabla u\|^2)(z) > N t`, for
+$`N = 4^d + 2 (1 + 4^d K^{d/2} W)`, has the maximal function of $`\|\nabla u - \nabla w\|^2` on
+$`B(x, 2r)` above {lean}`t` at $`z`. -/
 private theorem setOf_lt_maximalFunction_inter_ball_subset_of_forall_energyFormH1_eq_zero
     {K lam Lam W : ℝ} {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))} {u : W1p volume Omega 2}
@@ -176,8 +181,9 @@ private theorem setOf_lt_maximalFunction_inter_ball_subset_of_forall_energyFormH
     show 4 ^ (n + 1) * t + 2 * (t + D * t) = (4 ^ (n + 1) + 2 * (1 + D)) * t by ring] at hsub
   exact hsub
 
-/-- The arithmetic of the comparison step: with `T ≤ δ`, `U ≤ 2ᵈ τ` and `G ≤ 2ᵈ δ λ² τ`, the
-right side `C (T^γ U + G / λ²)` of the comparison estimate is at most `C⁺ 2ᵈ (δ^γ + δ) τ`. -/
+/-- The arithmetic of the comparison step: with $`T \le \delta`, $`U \le 2^d \tau` and
+$`G \le 2^d \delta \lambda^2 \tau`, the right side $`C (T^{\gamma} U + G / \lambda^2)` of the
+comparison estimate is at most $`C^+ 2^d (\delta^{\gamma} + \delta) \tau`. -/
 private theorem mul_rpow_mul_add_div_sq_le {C T U Gv δ γ τ lam : ℝ} (hγ : 0 < γ) (hlam : 0 < lam)
     (hT0 : 0 ≤ T) (hT : T ≤ δ) (hU0 : 0 ≤ U) (hU : U ≤ 2 ^ (n + 1) * τ) (hGv0 : 0 ≤ Gv)
     (hGv : Gv ≤ 2 ^ (n + 1) * (δ * lam ^ 2 * τ)) :
@@ -193,11 +199,13 @@ private theorem mul_rpow_mul_add_div_sq_le {C T U Gv δ γ τ lam : ℝ} (hγ : 
           (mul_le_mul hTγ hU hU0 ((Real.rpow_nonneg hT0 γ).trans hTγ)) hGl) (le_max_right _ _)
     _ = max C 0 * 2 ^ (n + 1) * (δ ^ γ + δ) * τ := by ring
 
-/-- **The comparison step.** Let `M(‖1_Ω ∇u‖²) ≤ t` and `M(‖1_Ω G‖²) ≤ δ λ² t` at a point
-`y ∈ B(x, r)`, with `t` finite and `B(x, 4r) ⊆ Ω`, let the mean deviation of `a` from `A` on
-`B(x, 2r)` be at most `δ λ`, and let `w` satisfy the comparison estimate with constants `γ`, `C`.
-Then `⨍_{B(x, 2r)} ‖∇u - ∇w‖² ≤ η t` with `η = C⁺ 2ᵈ (δ^γ + δ)`, and if `η ≤ 1` then
-`⨍_{B(x, 2r)} ‖∇w‖² ≤ (2 · 2ᵈ + 2) t`. -/
+/-- *The comparison step.* Let $`M(\|1_\Omega \nabla u\|^2) \le t` and
+$`M(\|1_\Omega G\|^2) \le \delta \lambda^2 t` at a point $`y \in B(x, r)`, with {lean}`t` finite and
+$`B(x, 4r) \subseteq \Omega`, let the mean deviation of {lean}`a` from {lean}`A` on $`B(x, 2r)` be
+at most $`\delta \lambda`, and let {lean}`w` satisfy the comparison estimate with constants
+{lean}`γ`, {lean}`C`. Then $`⨍_{B(x, 2r)} \|\nabla u - \nabla w\|^2 \le \eta t` with
+$`\eta = C^+ 2^d (\delta^{\gamma} + \delta)`, and if $`\eta \le 1` then
+$`⨍_{B(x, 2r)} \|\nabla w\|^2 \le (2 \cdot 2^d + 2) t`. -/
 private theorem setAverage_norm_gradient_sub_sq_le_and_setAverage_norm_gradient_sq_le
     {C γ δ lam : ℝ} {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -240,22 +248,25 @@ private theorem setAverage_norm_gradient_sub_sq_le_and_setAverage_norm_gradient_
   rw [finrank_euclideanSpace_fin] at hw
   linarith [mul_le_mul_of_nonneg_right hη1 (ENNReal.toReal_nonneg (a := t))]
 
-/-- **Spreading of the level sets of the gradient's maximal function, in the interior.** For a
-bound `K` on the ellipticity ratio there is `N > 1`, depending only on `n` and `K`, such that for
-every `ε > 0` some `δ > 0`, depending only on `n`, `K` and `ε`, has the following property. Let
-`u ∈ H¹(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly on an open set `Ω ⊆ ℝ^{n+1}`, let
-`B(x, 4r) ⊆ Ω`, let `a` be measurable and uniformly elliptic on `B(x, 4r)` with constants
-`0 < λ ≤ Λ ≤ K λ`, and let a constant matrix `A`, uniformly elliptic there with the same constants,
-have mean deviation `⨍_{B(x, 2r)} ‖a - A‖ ≤ δ λ` from `a`. Let `f = M(‖1_Ω ∇u‖²)` and
-`g = M(‖1_Ω G‖²)` be the maximal functions. If some `y ∈ B(x, r)` has `f(y) ≤ t` and
-`g(y) ≤ δ λ² t`, then
+/-- *Spreading of the level sets of the gradient's maximal function, in the interior.* For a bound
+{lean}`K` on the ellipticity ratio there is $`N > 1`, depending only on {lean}`n` and {lean}`K`,
+such that for every $`\varepsilon > 0` some $`\delta > 0`, depending only on {lean}`n`, {lean}`K`
+and $`\varepsilon`, has the following property. Let $`u \in H^1(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly on an open set
+$`\Omega \subseteq \mathbb{R}^{n+1}`, let $`B(x, 4r) \subseteq \Omega`, let $`a` be measurable and
+uniformly elliptic on $`B(x, 4r)` with constants $`0 < \lambda \le \Lambda \le K \lambda`, and let a
+constant matrix $`A`, uniformly elliptic there with the same constants, have mean deviation
+$`⨍_{B(x, 2r)} \|a - A\| \le \delta \lambda` from $`a`. Let $`f = M(\|1_\Omega \nabla u\|^2)` and
+$`g = M(\|1_\Omega G\|^2)` be the maximal functions. If some $`y \in B(x, r)` has $`f(y) \le t` and
+$`g(y) \le \delta \lambda^2 t`, then
 
-`|{f > N t} ∩ B(x, r)| < ε |B(x, r)|`.
+$`|\{f > N t\} \cap B(x, r)| < \varepsilon |B(x, r)|`.
 
-Contrapositively, a ball `B(x, r)` that `{f > N t}` fills to a fraction at least `ε` lies inside
-`{f > t} ∪ {g > δ λ² t}`. This is the spreading of the level sets of `f` that the covering lemma
-`TauCeti.setLIntegral_rpow_le_of_forall_ball` turns into an `Lᵖ` bound for `f`, at the balls
-whose fourfold enlargement lies in `Ω`. -/
+Contrapositively, a ball $`B(x, r)` that $`\{f > N t\}` fills to a fraction at least $`\varepsilon`
+lies inside $`\{f > t\} \cup \{g > \delta \lambda^2 t\}`. This is the spreading of the level sets of
+$`f` that the covering lemma
+{name (scope := "TauCeti.MeasureTheory.Covering.LevelSetDecay")}`TauCeti.setLIntegral_rpow_le_of_forall_ball`
+turns into an $`L^p` bound for $`f`, at the balls whose fourfold enlargement lies in $`\Omega`. -/
 theorem exists_forall_volume_lt_maximalFunction_inter_ball_lt (K : ℝ) :
     ∃ N : ℝ≥0∞, 1 < N ∧ N ≠ ∞ ∧ ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧
       ∀ {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}

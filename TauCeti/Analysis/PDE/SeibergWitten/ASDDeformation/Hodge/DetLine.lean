@@ -6,61 +6,68 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PDE.SeibergWitten.ASDDeformation.Hodge.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant line of the deformation operator in de Rham cohomology
 
-Let `M` be a closed oriented Riemannian four-manifold, modelled on `ℝⁿ`. The determinant line
-`det (ker δ₀) ⊗ (det (coker δ₀))^*` of Taubes's deformation operator
-`δ₀ a = (-d*a, √2 (da)⁺)` (`TauCeti.SeibergWitten.asdDeformationOperator`) is identified here with
+Let $`M` be a closed oriented Riemannian four-manifold, modelled on $`\mathbb{R}^n`. The determinant
+line $`\det(\ker \delta_0) \otimes (\det(\operatorname{coker} \delta_0))^*` of Taubes's deformation
+operator $`\delta_0 a = (-d^* a, \sqrt{2} (da)^+)`
+({name}`TauCeti.SeibergWitten.asdDeformationOperator`) is identified here with
 
-`det H¹(M) ⊗ (det (H⁰(M) × H⁺))^*`,
+$`\det H^1(M) \otimes (\det(H^0(M) \times H^+))^*`,
 
-the line on which a homology orientation is read, in the target order `H¹`, then `H⁰ ⊕ H⁺`
-(`TauCeti.SeibergWitten.asdDeformationDeRhamDetLineEquiv`). Here `H⁰(M)` and `H¹(M)` are the de
-Rham cohomology groups and `H⁺` is the space of harmonic self-dual two-forms.
+the line on which a homology orientation is read, in the target order $`H^1`, then $`H^0 \oplus H^+`
+({forward}`TauCeti.SeibergWitten.asdDeformationDeRhamDetLineEquiv`). Here $`H^0(M)` and $`H^1(M)`
+are the de Rham cohomology groups and $`H^+` is the space of harmonic self-dual two-forms.
 
-* **The kernel.** The kernel of `δ₀` is the space of harmonic one-forms
-  (`TauCeti.SeibergWitten.ker_asdDeformationOperator_eq_harmonicForms`), which the Hodge
-  isomorphism identifies with `H¹(M)` (`TauCeti.SeibergWitten.asdDeformationKerEquiv`).
-* **The cokernel.** The harmonic functions and the harmonic self-dual two-forms complement the
-  range of `δ₀` (`TauCeti.SeibergWitten.isCompl_range_asdDeformationOperator_prod_harmonicForms`),
-  so they identify the cokernel factor (`LinearMap.detLineEquivOfIsCompl`); the Hodge isomorphism
-  in degree zero identifies them with `H⁰(M) × H⁺`
-  (`TauCeti.SeibergWitten.harmonicDeformationTargetEquiv`).
+* *The kernel.* The kernel of $`\delta_0` is the space of harmonic one-forms
+  ({name}`TauCeti.SeibergWitten.ker_asdDeformationOperator_eq_harmonicForms`), which the Hodge
+  isomorphism identifies with $`H^1(M)` ({forward}`TauCeti.SeibergWitten.asdDeformationKerEquiv`).
+* *The cokernel.* The harmonic functions and the harmonic self-dual two-forms complement the range
+  of $`\delta_0`
+  ({name}`TauCeti.SeibergWitten.isCompl_range_asdDeformationOperator_prod_harmonicForms`), so they
+  identify the cokernel factor ({name}`LinearMap.detLineEquivOfIsCompl`); the Hodge isomorphism in
+  degree zero identifies them with $`H^0(M) \times H^+`
+  ({forward}`TauCeti.SeibergWitten.harmonicDeformationTargetEquiv`).
 
-The same identifications apply to the abelian deformation operator `T a = (-2 d*a, (da)⁺)` of the
-Seiberg–Witten equations, whose kernel is that of `δ₀` and whose range has the same harmonic
-complement (`TauCeti.SeibergWitten.abelianDeformationDeRhamDetLineEquiv`). The positive target
-rescaling carrying `δ₀` to `T` (`TauCeti.SeibergWitten.asdDeformationDetLineEquiv`) becomes
-multiplication by `2⁻¹ ^ b₀ * √2 ^ b₂⁺`
-(`TauCeti.SeibergWitten.abelianDeformationDeRhamDetLineEquiv_asdDeformationDetLineEquiv`), so an
-orientation of the determinant line of `δ₀` and its transport to that of `T` give the same
-orientation of `det H¹(M) ⊗ (det (H⁰(M) × H⁺))^*`
-(`TauCeti.SeibergWitten.map_abelianDeformationDeRhamDetLineEquiv_map_asdDeformationDetLineEquiv`).
+The same identifications apply to the abelian deformation operator $`T a = (-2 d^* a, (da)^+)` of
+the Seiberg–Witten equations, whose kernel is that of $`\delta_0` and whose range has the same
+harmonic complement ({forward}`TauCeti.SeibergWitten.abelianDeformationDeRhamDetLineEquiv`). The
+positive target rescaling carrying $`\delta_0` to $`T`
+({name}`TauCeti.SeibergWitten.asdDeformationDetLineEquiv`) becomes multiplication by
+$`(2^{-1})^{b_0} \cdot \sqrt{2}^{\,b_2^+}`
+({forward}`TauCeti.SeibergWitten.abelianDeformationDeRhamDetLineEquiv_asdDeformationDetLineEquiv`),
+so an orientation of the determinant line of $`\delta_0` and its transport to that of $`T` give the
+same orientation of $`\det H^1(M) \otimes (\det(H^0(M) \times H^+))^*`
+({forward}`TauCeti.SeibergWitten.map_abelianDeformationDeRhamDetLineEquiv_map_asdDeformationDetLineEquiv`).
 
 ## Main definitions
 
-* `TauCeti.SeibergWitten.asdDeformationKerEquiv`: `ker δ₀ ≃ H¹(M)`.
-* `TauCeti.SeibergWitten.harmonicDeformationTargetEquiv`: the harmonic complement of the range of
-  `δ₀` is `H⁰(M) × H⁺`.
-* `TauCeti.SeibergWitten.asdDeformationDeRhamDetLineEquiv`,
-  `TauCeti.SeibergWitten.abelianDeformationDeRhamDetLineEquiv`: the determinant lines of `δ₀` and
-  of `T` are `det H¹(M) ⊗ (det (H⁰(M) × H⁺))^*`.
+* {forward}`TauCeti.SeibergWitten.asdDeformationKerEquiv`: $`\ker \delta_0 \simeq H^1(M)`.
+* {forward}`TauCeti.SeibergWitten.harmonicDeformationTargetEquiv`: the harmonic complement of the
+  range of $`\delta_0` is $`H^0(M) \times H^+`.
+* {forward}`TauCeti.SeibergWitten.asdDeformationDeRhamDetLineEquiv`,
+  {forward}`TauCeti.SeibergWitten.abelianDeformationDeRhamDetLineEquiv`: the determinant lines of
+  $`\delta_0` and of $`T` are $`\det H^1(M) \otimes (\det(H^0(M) \times H^+))^*`.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.abelianDeformationDeRhamDetLineEquiv_asdDeformationDetLineEquiv`: in
-  these identifications the rescaling from `δ₀` to `T` is multiplication by `2⁻¹ ^ b₀ * √2 ^ b₂⁺`.
-* `TauCeti.SeibergWitten.map_abelianDeformationDeRhamDetLineEquiv_map_asdDeformationDetLineEquiv`:
+* {forward}`TauCeti.SeibergWitten.abelianDeformationDeRhamDetLineEquiv_asdDeformationDetLineEquiv`:
+  in these identifications the rescaling from $`\delta_0` to $`T` is multiplication by
+  $`(2^{-1})^{b_0} \cdot \sqrt{2}^{\,b_2^+}`.
+* {forward}`TauCeti.SeibergWitten.map_abelianDeformationDeRhamDetLineEquiv_map_asdDeformationDetLineEquiv`:
   it preserves orientations.
 
 ## References
 
-* S. K. Donaldson and P. B. Kronheimer, *The Geometry of Four-Manifolds*, Oxford University Press
+* S. K. Donaldson and P. B. Kronheimer, _The Geometry of Four-Manifolds_, Oxford University Press
   (1990), §4.2.1 and §7.1.6: the cohomology of the abelian deformation complex is
-  `H¹ ⊕ H⁰ ⊕ H⁺`, and orientations of its determinant line through harmonic forms.
-* C. H. Taubes, *GR = SW: Counting curves and connections*, J. Differential Geom. 52 (1999),
+  $`H^1 \oplus H^0 \oplus H^+`, and orientations of its determinant line through harmonic forms.
+* C. H. Taubes, _GR = SW: Counting curves and connections_, J. Differential Geom. 52 (1999),
   453–609: the normalized deformation operator and the canonical homology orientation.
 -/
 
@@ -93,13 +100,13 @@ local notation "H⁰⁺" => Submodule.prod (harmonicForms (k := 0) (l := 2 + 2) 
 -- declared directly, as for the harmonic forms (`TauCeti.instAddCommGroupHarmonicForms`) and the
 -- harmonic self-dual forms (`TauCeti.instAddCommGroupComapSubtypeSelfDualFormsHarmonicForms`).
 omit [T2Space M] [CompactSpace M] in
-/-- The additive group of the kernel of `δ₀`, as a submodule. -/
+/-- The additive group of the kernel of $`\delta_0`, as a submodule. -/
 instance instAddCommGroupKerAsdDeformationOperator :
     AddCommGroup (ker (asdDeformationOperator o)) :=
   Submodule.addCommGroup _
 
 omit [T2Space M] [CompactSpace M] in
-/-- The additive group of the kernel of `T`, as a submodule. -/
+/-- The additive group of the kernel of $`T`, as a submodule. -/
 instance instAddCommGroupKerAbelianDeformationOperator :
     AddCommGroup (ker (abelianDeformationOperator o)) :=
   Submodule.addCommGroup _
@@ -110,15 +117,15 @@ submodule. -/
 instance instAddCommGroupProdHarmonicForms : AddCommGroup H⁰⁺ :=
   Submodule.addCommGroup _
 
-/-- **The kernel of `δ₀` is `H¹(M)`.** On a closed oriented Riemannian four-manifold the kernel of
-`δ₀ = (-d*, √2 d⁺)` is the space of harmonic one-forms, and the Hodge isomorphism sends a harmonic
-one-form to its de Rham class. -/
+/-- *The kernel of $`\delta_0` is $`H^1(M)`.* On a closed oriented Riemannian four-manifold the
+kernel of $`\delta_0 = (-d^*, \sqrt{2} d^+)` is the space of harmonic one-forms, and the Hodge
+isomorphism sends a harmonic one-form to its de Rham class. -/
 def asdDeformationKerEquiv :
     ker (asdDeformationOperator o) ≃ₗ[ℝ] deRhamCohomology 𝓘(ℝ, CoordinateSpace n) M 1 :=
   (LinearEquiv.ofEq _ _ (ker_asdDeformationOperator_eq_harmonicForms o)).trans
     (harmonicFormsEquivDeRhamCohomology o _)
 
-/-- The Hodge isomorphism `ker δ₀ ≃ H¹(M)` sends a one-form to its de Rham class. -/
+/-- The Hodge isomorphism $`\ker \delta_0 \simeq H^1(M)` sends a one-form to its de Rham class. -/
 @[simp]
 theorem asdDeformationKerEquiv_apply (a : ker (asdDeformationOperator o)) :
     asdDeformationKerEquiv o a =
@@ -127,15 +134,16 @@ theorem asdDeformationKerEquiv_apply (a : ker (asdDeformationOperator o)) :
   rw [asdDeformationKerEquiv, LinearEquiv.trans_apply, harmonicFormsEquivDeRhamCohomology_apply]
   exact congrArg _ (Subtype.ext (LinearEquiv.coe_ofEq_apply _ _))
 
-/-- **The harmonic complement of the range of `δ₀` is `H⁰(M) × H⁺`**: the Hodge isomorphism in
-degree zero on the harmonic functions, and the identity on the harmonic self-dual two-forms. -/
+/-- *The harmonic complement of the range of $`\delta_0` is $`H^0(M) \times H^+`*: the Hodge
+isomorphism in degree zero on the harmonic functions, and the identity on the harmonic self-dual
+two-forms. -/
 def harmonicDeformationTargetEquiv :
     H⁰⁺ ≃ₗ[ℝ] deRhamCohomology 𝓘(ℝ, CoordinateSpace n) M 0 × H⁺ :=
   (Submodule.prodEquiv _ _).trans
     ((harmonicFormsEquivDeRhamCohomology o _).prodCongr (LinearEquiv.refl ℝ _))
 
-/-- The identification of the harmonic complement with `H⁰(M) × H⁺` takes the de Rham class of the
-harmonic function and keeps the harmonic self-dual two-form. -/
+/-- The identification of the harmonic complement with $`H^0(M) \times H^+` takes the de Rham class
+of the harmonic function and keeps the harmonic self-dual two-form. -/
 @[simp]
 theorem harmonicDeformationTargetEquiv_apply (p : H⁰⁺) :
     harmonicDeformationTargetEquiv o p =
@@ -145,12 +153,12 @@ theorem harmonicDeformationTargetEquiv_apply (p : H⁰⁺) :
   rw [harmonicDeformationTargetEquiv, LinearEquiv.trans_apply, LinearEquiv.prodCongr_apply,
     harmonicFormsEquivDeRhamCohomology_apply, Submodule.prodEquiv_apply, LinearEquiv.refl_apply]
 
-/-- **The determinant line of `δ₀` in de Rham cohomology**: the identification
-`det (ker δ₀) ⊗ (det (coker δ₀))^* ≃ det H¹(M) ⊗ (det (H⁰(M) × H⁺))^*` of the Hodge decomposition.
-The cokernel is read through its harmonic complement (`LinearMap.detLineEquivOfIsCompl`), and the
-kernel and the complement through the Hodge isomorphisms
-(`TauCeti.SeibergWitten.asdDeformationKerEquiv`,
-`TauCeti.SeibergWitten.harmonicDeformationTargetEquiv`). -/
+/-- *The determinant line of $`\delta_0` in de Rham cohomology*: the identification
+$`\det(\ker \delta_0) \otimes (\det(\operatorname{coker} \delta_0))^* \simeq_{\mathbb{R}} \det H^1(M) \otimes (\det(H^0(M) \times H^+))^*`
+of the Hodge decomposition. The cokernel is read through its harmonic complement
+({name}`LinearMap.detLineEquivOfIsCompl`), and the kernel and the complement through the Hodge
+isomorphisms ({name}`TauCeti.SeibergWitten.asdDeformationKerEquiv`,
+{name}`TauCeti.SeibergWitten.harmonicDeformationTargetEquiv`). -/
 def asdDeformationDeRhamDetLineEquiv :
     (asdDeformationOperator o).detLine ≃ₗ[ℝ]
       TauCeti.detLine ℝ (deRhamCohomology 𝓘(ℝ, CoordinateSpace n) M 1) ⊗[ℝ]
@@ -159,12 +167,12 @@ def asdDeformationDeRhamDetLineEquiv :
     (TensorProduct.congr (LinearEquiv.detLineCongr (asdDeformationKerEquiv o))
       (LinearEquiv.detLineCongr (harmonicDeformationTargetEquiv o)).symm.dualMap)
 
-/-- **The determinant line of `T` in de Rham cohomology**: the identification
-`det (ker T) ⊗ (det (coker T))^* ≃ det H¹(M) ⊗ (det (H⁰(M) × H⁺))^*` for the abelian deformation
-operator `T = (-2 d*, d⁺)`, whose kernel is that of `δ₀`
-(`TauCeti.SeibergWitten.ker_abelianDeformationOperator_eq_ker_asdDeformationOperator`) and whose
-range has the same harmonic complement
-(`TauCeti.SeibergWitten.isCompl_range_abelianDeformationOperator_iff`). -/
+/-- *The determinant line of $`T` in de Rham cohomology*: the identification
+$`\det(\ker T) \otimes (\det(\operatorname{coker} T))^* \simeq_{\mathbb{R}} \det H^1(M) \otimes (\det(H^0(M) \times H^+))^*`
+for the abelian deformation operator $`T = (-2 d^*, d^+)`, whose kernel is that of $`\delta_0`
+({name}`TauCeti.SeibergWitten.ker_abelianDeformationOperator_eq_ker_asdDeformationOperator`) and
+whose range has the same harmonic complement
+({name}`TauCeti.SeibergWitten.isCompl_range_abelianDeformationOperator_iff`). -/
 def abelianDeformationDeRhamDetLineEquiv :
     (abelianDeformationOperator o).detLine ≃ₗ[ℝ]
       TauCeti.detLine ℝ (deRhamCohomology 𝓘(ℝ, CoordinateSpace n) M 1) ⊗[ℝ]
@@ -177,10 +185,11 @@ def abelianDeformationDeRhamDetLineEquiv :
           (asdDeformationKerEquiv o)))
       (LinearEquiv.detLineCongr (harmonicDeformationTargetEquiv o)).symm.dualMap)
 
-/-- **The rescaling from `δ₀` to `T` in de Rham cohomology.** Read on
-`det H¹(M) ⊗ (det (H⁰(M) × H⁺))^*`, the transport of determinant lines along the positive target
-rescaling `(g, η) ↦ (2 g, (√2 / 2) η)` that carries `δ₀` to `T` is multiplication by
-`2⁻¹ ^ b₀ * √2 ^ b₂⁺`, where `b₀ = dim H⁰(M)` and `b₂⁺ = dim H⁺`. -/
+/-- *The rescaling from $`\delta_0` to $`T` in de Rham cohomology.* Read on
+$`\det H^1(M) \otimes (\det(H^0(M) \times H^+))^*`, the transport of determinant lines along the
+positive target rescaling $`(g, \eta) \mapsto (2 g, (\sqrt{2} / 2) \eta)` that carries $`\delta_0`
+to $`T` is multiplication by $`(2^{-1})^{b_0} \cdot \sqrt{2}^{\,b_2^+}`, where $`b_0 = \dim H^0(M)`
+and $`b_2^+ = \dim H^+`. -/
 theorem abelianDeformationDeRhamDetLineEquiv_asdDeformationDetLineEquiv
     (z : (asdDeformationOperator o).detLine) :
     abelianDeformationDeRhamDetLineEquiv o (asdDeformationDetLineEquiv o z) =
@@ -211,10 +220,10 @@ theorem abelianDeformationDeRhamDetLineEquiv_asdDeformationDetLineEquiv
       LinearEquiv.symm_trans_cancel_left]
   | add x y hx hy => rw [LinearEquiv.map_add, LinearEquiv.map_add, hx, hy, LinearEquiv.map_add]
 
-/-- **The rescaling from `δ₀` to `T` preserves orientations read in de Rham cohomology.** An
-orientation of the determinant line of `δ₀`, transported to that of `T` along the positive target
-rescaling, gives the same orientation of `det H¹(M) ⊗ (det (H⁰(M) × H⁺))^*` as the orientation of
-`δ₀` itself. -/
+/-- *The rescaling from $`\delta_0` to $`T` preserves orientations read in de Rham cohomology.* An
+orientation of the determinant line of $`\delta_0`, transported to that of $`T` along the positive
+target rescaling, gives the same orientation of $`\det H^1(M) \otimes (\det(H^0(M) \times H^+))^*`
+as the orientation of $`\delta_0` itself. -/
 theorem map_abelianDeformationDeRhamDetLineEquiv_map_asdDeformationDetLineEquiv
     (r : Module.Ray ℝ (asdDeformationOperator o).detLine) :
     Module.Ray.map (abelianDeformationDeRhamDetLineEquiv o)

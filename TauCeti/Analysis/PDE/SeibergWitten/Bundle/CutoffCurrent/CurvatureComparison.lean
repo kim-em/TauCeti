@@ -14,62 +14,70 @@ import TauCeti.Analysis.InnerProductSpace.SkewSymmetric.Basic
 import TauCeti.Geometry.Manifold.Riemannian.FormMetric
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cutoff current of a Hermitian line against test forms
 
-Let `(V, J, ∇)` be a Hermitian line over a manifold `M` with an almost complex structure `j`, and
-let `α` be a smooth section with `s = |α|²`. Taubes's cutoff current
-`Θ = i F_∇ + d(χ(s) τ) = d(χ(s) τ) - f` (`CovariantDerivative.cutoffCurrent`, where `f` is the real
-curvature form and `τ = ⟪J α, ∇α⟫ / s` the phase form) differs from the curvature current
-`i F_∇ = -f` by the exact form `d(χ(s) τ)`. This file shows that against a fixed test form the two
-currents differ by an amount controlled by `∫ |1 - |α|²|` and by `∂bar_∇ α`. In Taubes's passage
-from Seiberg–Witten solutions on a symplectic four-manifold to pseudoholomorphic curves, these
-are `O(h²)` and `O(h)` for `h = (2r)^(-1/2)`, so `Θ / 2π` and `i F_∇ / 2π` have the same weak
-limits. The same comparison for a trivial line over a vector space is
-`TauCeti.Analysis.PDE.SeibergWitten.CurvatureComparison`.
+Let $`(V, J, \nabla)` be a Hermitian line over a manifold $`M` with an almost complex structure
+$`j`, and let $`\alpha` be a smooth section with $`s = |\alpha|^2`. Taubes's cutoff current
+$`\Theta = i F_\nabla + d(\chi(s) \tau) = d(\chi(s) \tau) - f`
+({name}`CovariantDerivative.cutoffCurrent`, where $`f` is the real curvature form and
+$`\tau = \langle J \alpha, \nabla\alpha \rangle / s` the phase form) differs from the curvature
+current $`i F_\nabla = -f` by the exact form $`d(\chi(s) \tau)`. This file shows that against a
+fixed test form the two currents differ by an amount controlled by $`\int |1 - |\alpha|^2|` and by
+$`\bar\partial_\nabla \alpha`. In Taubes's passage from Seiberg–Witten solutions on a symplectic
+four-manifold to pseudoholomorphic curves, these are $`O(h^2)` and $`O(h)` for $`h = (2r)^{-1/2}`,
+so $`\Theta / 2\pi` and $`i F_\nabla / 2\pi` have the same weak limits. The same comparison for a
+trivial line over a vector space is
+{module -checked}`TauCeti.Analysis.PDE.SeibergWitten.CurvatureComparison`.
 
-* **The modulus-potential decomposition.** With the antilinear part
-  `∂bar_∇ α = (∇α + J ∇α ∘ j) / 2` (`CovariantDerivative.covariantDBar`), `H` a primitive of
-  `χ(s) / s` and the twisted differential `d^c_j g = -(1 / 2) dg ∘ j`
-  (`TauCeti.SmoothAlmostComplexStructure.twistedDifferential`),
+* *The modulus-potential decomposition.* With the antilinear part
+  $`\bar\partial_\nabla \alpha = (\nabla\alpha + J \nabla\alpha \circ j) / 2`
+  ({name}`CovariantDerivative.covariantDBar`), $`H` a primitive of $`\chi(s) / s` and the twisted
+  differential $`d^c_j g = -(1 / 2) dg \circ j`
+  ({name}`TauCeti.SmoothAlmostComplexStructure.twistedDifferential`),
 
-  `χ(s) τ = d^c_j H(s) + E`,  `E = 2 χ(s) ⟪α, ∂bar_∇ α ∘ j⟫ / s`
+  $`\chi(s) \tau = d^c_j H(s) + E`,
+  $`E = 2 \chi(s) \langle \alpha, \bar\partial_\nabla \alpha \circ j \rangle / s`
 
-  (`CovariantDerivative.IsMetricCompatible.cutoffPhaseForm_eq_twistedDifferential_add`,
-  `CovariantDerivative.cutoffDBarForm`). The correction form is also `2 χ(s) ⟪J α, ∂bar_∇ α⟫ / s`
-  (`CovariantDerivative.cutoffDBarForm_apply_eq_inner`), so if `χ` vanishes on `[0, c)` and
-  `|χ| ≤ 1` then `|E| ≤ (2 / √c) |∂bar_∇ α|`
-  (`CovariantDerivative.abs_cutoffDBarForm_apply_le`, `CovariantDerivative.norm_cutoffDBarForm_le`).
-  The decomposition needs only a metric connection and a skew-adjoint `J`, and the estimates only
-  that `J` is a skew-adjoint complex structure: neither uses the rank of `V` or that `J` is
-  parallel.
-* **The comparison identity.** On an oriented boundaryless manifold, for a compactly supported
-  smooth form `ζ`, Stokes's theorem and the integration by parts of the twisted differential
-  (`TauCeti.SmoothAlmostComplexStructure.integralTopForm_twistedDifferential_wedge_eq`) give
+  ({forward}`CovariantDerivative.IsMetricCompatible.cutoffPhaseForm_eq_twistedDifferential_add`,
+  {forward}`CovariantDerivative.cutoffDBarForm`). The correction form is also
+  $`2 \chi(s) \langle J \alpha, \bar\partial_\nabla \alpha \rangle / s`
+  ({forward}`CovariantDerivative.cutoffDBarForm_apply_eq_inner`), so if $`\chi` vanishes on
+  $`[0, c)` and $`|\chi| \le 1` then $`|E| \le (2 / \sqrt{c}) |\bar\partial_\nabla \alpha|`
+  ({forward}`CovariantDerivative.abs_cutoffDBarForm_apply_le`,
+  {forward}`CovariantDerivative.norm_cutoffDBarForm_le`). The decomposition needs only a metric
+  connection and a skew-adjoint $`J`, and the estimates only that $`J` is a skew-adjoint complex
+  structure: neither uses the rank of $`V` or that $`J` is parallel.
+* *The comparison identity.* On an oriented boundaryless manifold, for a compactly supported
+  smooth form $`\zeta`, Stokes's theorem and the integration by parts of the twisted differential
+  ({name}`TauCeti.SmoothAlmostComplexStructure.integralTopForm_twistedDifferential_wedge_eq`) give
 
-  `∫ Θ ∧ ζ + ∫ f ∧ ζ = (1 / 2) ∫ H(s) d((-j)^* dζ) + ∫ E ∧ dζ`
+  $`\int \Theta \wedge \zeta + \int f \wedge \zeta = (1 / 2) \int H(s) \, d((-j)^* d\zeta) + \int E \wedge d\zeta`
 
-  (`CovariantDerivative.IsHermitianLine.integralTopForm_cutoffCurrent_wedge_add_eq`). The
-  derivative of `H(s)`, which is not small, has been moved onto `ζ`.
-* **The bound.** On a closed Riemannian manifold, with the modulus-potential bound
-  `|H(s)| ≤ |s - 1| / c` (`TauCeti.SeibergWitten.abs_modulusPotential_le`),
+  ({forward}`CovariantDerivative.IsHermitianLine.integralTopForm_cutoffCurrent_wedge_add_eq`). The
+  derivative of $`H(s)`, which is not small, has been moved onto $`\zeta`.
+* *The bound.* On a closed Riemannian manifold, with the modulus-potential bound
+  $`|H(s)| \le |s - 1| / c` ({name}`TauCeti.SeibergWitten.abs_modulusPotential_le`),
 
-  `|∫ Θ ∧ ζ + ∫ f ∧ ζ| ≤ A₂ / (2 c) ∫ |1 - |α|²| vol + (2 A₁ / √c) ∫ D vol`
+  $`|\int \Theta \wedge \zeta + \int f \wedge \zeta| \le A_2 / (2 c) \int |1 - |\alpha|^2| \operatorname{vol} + (2 A_1 / \sqrt{c}) \int D \operatorname{vol}`
 
-  when `dζ` has comass at most `A₁`, `d((-j)^* dζ)` comass at most `A₂` and `D` bounds
-  `|∂bar_∇ α|`
-  (`CovariantDerivative.IsHermitianLine.abs_integralTopForm_cutoffCurrent_wedge_add_le`).
-* **Equal limits.** Along a family of connections and sections for which both integrals tend to
-  zero, the pairings of `Θ` with `ζ` converge exactly when those of `-f` do, to the same limit
-  (`CovariantDerivative.IsHermitianLine.tendsto_integralTopForm_cutoffCurrent_wedge_iff`).
+  when $`d\zeta` has comass at most $`A_1`, $`d((-j)^* d\zeta)` comass at most $`A_2` and $`D`
+  bounds $`|\bar\partial_\nabla \alpha|`
+  ({forward}`CovariantDerivative.IsHermitianLine.abs_integralTopForm_cutoffCurrent_wedge_add_le`).
+* *Equal limits.* Along a family of connections and sections for which both integrals tend to zero,
+  the pairings of $`\Theta` with $`\zeta` converge exactly when those of $`-f` do, to the same limit
+  ({forward}`CovariantDerivative.IsHermitianLine.tendsto_integralTopForm_cutoffCurrent_wedge_iff`).
 
 The coarse estimates of the large-parameter solutions, which make the two integrals small, are
 hypotheses here.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, §5.
 -/
 
@@ -93,8 +101,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (cov : CovariantDerivative I F V) (J : Π x : M, V x →L[ℝ] V x)
   (j : SmoothAlmostComplexStructure I M)
 
-/-- The correction one-form `E = 2 χ(|α|²) ⟪α, ∂bar_∇ α ∘ j⟫ / |α|²` of the modulus-potential
-decomposition of the cutoff phase form. -/
+/-- The correction one-form
+$`E = 2 \chi(|\alpha|^2) \langle \alpha, \bar\partial_\nabla \alpha \circ j \rangle / |\alpha|^2` of
+the modulus-potential decomposition of the cutoff phase form. -/
 def cutoffDBarForm (χ : ℝ → ℝ) (α : Π x : M, V x) : RoughForm I M ℝ 1 :=
   fun x ↦ (2 * χ (‖α x‖ ^ 2) / ‖α x‖ ^ 2) •
     ContinuousAlternatingMap.ofSubsingleton ℝ (TangentSpace I x) ℝ (0 : Fin 1)
@@ -108,8 +117,9 @@ theorem cutoffDBarForm_apply (χ : ℝ → ℝ) (α : Π x : M, V x) (x : M)
       2 * χ (‖α x‖ ^ 2) / ‖α x‖ ^ 2 * inner ℝ (α x) (cov.covariantDBar J j α x (j x (v 0))) := by
   simp [cutoffDBarForm]
 
-/-- Since `∂bar_∇ α` is antilinear and `J` is skew-adjoint, the correction form is
-`E = 2 χ(|α|²) ⟪J α, ∂bar_∇ α⟫ / |α|²`. -/
+/-- Since $`\bar\partial_\nabla \alpha` is antilinear and {lean}`J` is skew-adjoint, the correction
+form is $`E = 2 \chi(|\alpha|^2) \langle J \alpha, \bar\partial_\nabla \alpha \rangle / |\alpha|^2`.
+-/
 theorem cutoffDBarForm_apply_eq_inner (χ : ℝ → ℝ) (α : Π x : M, V x) {x : M}
     (hJ : ∀ a, J x (J x a) = -a) (hJs : ∀ a b : V x, inner ℝ (J x a) b = -inner ℝ a (J x b))
     (v : Fin 1 → TangentSpace I x) :
@@ -117,8 +127,9 @@ theorem cutoffDBarForm_apply_eq_inner (χ : ℝ → ℝ) (α : Π x : M, V x) {x
       2 * χ (‖α x‖ ^ 2) / ‖α x‖ ^ 2 * inner ℝ (J x (α x)) (cov.covariantDBar J j α x (v 0)) := by
   rw [cutoffDBarForm_apply, covariantDBar_apply_apply cov J j α hJ, inner_neg_right, hJs]
 
-/-- **Pointwise bound on the correction form.** Where `J` is a skew-adjoint complex structure, if
-`χ` vanishes on `[0, c)` and `|χ| ≤ 1`, then `|E(v)| ≤ (2 / √c) |∂bar_∇ α (v)|`. -/
+/-- *Pointwise bound on the correction form.* Where {lean}`J` is a skew-adjoint complex structure,
+if {lean}`χ` vanishes on $`[0, c)` and $`|\chi| \le 1`, then
+$`|E(v)| \le (2 / \sqrt{c}) |\bar\partial_\nabla \alpha (v)|`. -/
 theorem abs_cutoffDBarForm_apply_le {χ : ℝ → ℝ} {c : ℝ} (hc : 0 < c)
     (hχc : ∀ t, 0 ≤ t → t < c → χ t = 0) (hχ₁ : ∀ t, |χ t| ≤ 1) (α : Π x : M, V x) {x : M}
     (hJ : ∀ a, J x (J x a) = -a) (hJs : ∀ a b : V x, inner ℝ (J x a) b = -inner ℝ a (J x b))
@@ -160,15 +171,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {cov : CovariantDerivative I F V} {J : Π x : M, V x →L[ℝ] V x}
   (j : SmoothAlmostComplexStructure I M)
 
-/-- **The modulus-potential decomposition of the cutoff phase form.** For a metric connection on a
-bundle over an almost complex manifold and a field `J` that is skew-adjoint at `x`, if `H` has
-derivative `χ(s) / s` at `s = |α x|²`, then
+/-- *The modulus-potential decomposition of the cutoff phase form.* For a metric connection on a
+bundle over an almost complex manifold and a field {lean}`J` that is skew-adjoint at {lean}`x`, if
+{lean}`H` has derivative $`\chi(s) / s` at $`s = |\alpha(x)|^2`, then
 
-`χ(|α|²) τ = d^c_j H(|α|²) + 2 χ(|α|²) ⟪α, ∂bar_∇ α ∘ j⟫ / |α|²`
+$`\chi(|\alpha|^2) \tau = d^c_j H(|\alpha|^2) + 2 \chi(|\alpha|^2) \langle \alpha, \bar\partial_\nabla \alpha \circ j \rangle / |\alpha|^2`
 
-at `x`, where `τ = ⟪J α, ∇α⟫ / |α|²` is the phase form of `α`. The modulus potential
-`TauCeti.SeibergWitten.modulusPotential χ` has this derivative at every `s` when `χ` is continuous
-and vanishes near `0` (`TauCeti.SeibergWitten.hasDerivAt_modulusPotential`). -/
+at {lean}`x`, where $`\tau = \langle J \alpha, \nabla\alpha \rangle / |\alpha|^2` is the phase form
+of {lean}`α`. The modulus potential {lean}`TauCeti.SeibergWitten.modulusPotential χ` has this
+derivative at every $`s` when {lean}`χ` is continuous and vanishes near $`0`
+({name}`TauCeti.SeibergWitten.hasDerivAt_modulusPotential`). -/
 theorem IsMetricCompatible.cutoffPhaseForm_eq_twistedDifferential_add
     (hcov : cov.IsMetricCompatible) {χ : ℝ → ℝ} {α : Π x : M, V x} {x : M}
     (hJ : ∀ a b : V x, inner ℝ (J x a) b = -inner ℝ a (J x b)) (hα : MDiffAt (T% α) x) {Hχ : ℝ → ℝ}
@@ -191,10 +203,11 @@ theorem IsMetricCompatible.cutoffPhaseForm_eq_twistedDifferential_add
     inner_neg_right, real_inner_comm (α x)] at hskew ⊢
   linear_combination (χ (‖α x‖ ^ 2) / ‖α x‖ ^ 2) * hskew
 
-/-- **The modulus-potential decomposition with the modulus potential.** For a metric connection on
-a bundle over an almost complex manifold and a skew-adjoint field `J`, for a differentiable section
-`α` and a continuous cutoff `χ` vanishing near `0`, `χ(|α|²) τ = d^c_j H(|α|²) + E` as forms, where
-`H` is the modulus potential of `χ` and `E` the correction form. -/
+/-- *The modulus-potential decomposition with the modulus potential.* For a metric connection on a
+bundle over an almost complex manifold and a skew-adjoint field {lean}`J`, for a differentiable
+section {lean}`α` and a continuous cutoff {lean}`χ` vanishing near $`0`,
+$`\chi(|\alpha|^2) \tau = d^c_j H(|\alpha|^2) + E` as forms, where {lean}`H` is the modulus
+potential of {lean}`χ` and {lean}`E` the correction form. -/
 theorem IsMetricCompatible.cutoffPhaseForm_eq_twistedDifferential_modulusPotential_add
     (hcov : cov.IsMetricCompatible)
     (hJ : ∀ x (a b : V x), inner ℝ (J x a) b = -inner ℝ a (J x b))
@@ -224,8 +237,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [BoundarylessManifold I M] [T2Space M]
   [SigmaCompactSpace M] [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V I]
   [ContMDiffCovariantDerivative cov ∞] in
-/-- The modulus potential `H(|α|²)` of a smooth section, for a continuous cutoff vanishing near
-`0`, is a `C¹` function. -/
+/-- The modulus potential $`H(|\alpha|^2)` of a smooth section, for a continuous cutoff vanishing
+near $`0`, is a $`C^1` function. -/
 private theorem contMDiff_modulusPotential_norm_sq {α : Π x : M, V x} (hα : CMDiff ∞ (T% α))
     {χ : ℝ → ℝ} (hχ : Continuous χ) (hχ₀ : χ =ᶠ[𝓝 0] 0) :
     ContMDiff I 𝓘(ℝ) 1 fun x ↦ SeibergWitten.modulusPotential χ (‖α x‖ ^ 2) := by
@@ -233,9 +246,9 @@ private theorem contMDiff_modulusPotential_norm_sq {α : Π x : M, V x} (hα : C
     (((contMDiff_norm_sq_bundle I ∞ F V).comp hα).of_le (by simp))
 
 omit [FiniteDimensional ℝ E] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-/-- For a metric connection and a smooth skew-adjoint field `J`, the correction form of a smooth
-section, for a smooth cutoff vanishing near `0`, is continuous: it is the difference of the smooth
-cutoff phase form and the twisted differential of the modulus potential. -/
+/-- For a metric connection and a smooth skew-adjoint field {lean}`J`, the correction form of a
+smooth section, for a smooth cutoff vanishing near $`0`, is continuous: it is the difference of the
+smooth cutoff phase form and the twisted differential of the modulus potential. -/
 theorem IsMetricCompatible.isSmoothForm_cutoffDBarForm (hcov : cov.IsMetricCompatible)
     (hJ : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] F)) ∞
       (fun x ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun y ↦ V y →L[ℝ] V y) x (J x)))
@@ -248,11 +261,13 @@ theorem IsMetricCompatible.isSmoothForm_cutoffDBarForm (hcov : cov.IsMetricCompa
     (j.isSmoothForm_twistedDifferential
       (contMDiff_modulusPotential_norm_sq hα hχ.continuous hχ₀)).neg
 
-/-- **The cutoff current minus the curvature current, integrated by parts.** On an oriented
-boundaryless manifold of dimension `2 + l`, the cutoff current `Θ` of a smooth section `α` of a
-Hermitian line with curvature form `f`, for a smooth cutoff `χ` vanishing near `0`, satisfies
-`∫ Θ ∧ ζ + ∫ f ∧ ζ = ∫ χ(|α|²) τ ∧ dζ` for every compactly supported smooth `l`-form `ζ`, since
-`Θ + f = d(χ(|α|²) τ)`. -/
+/-- *The cutoff current minus the curvature current, integrated by parts.* On an oriented
+boundaryless manifold of dimension $`2 + l`, the cutoff current $`\Theta` of a smooth section
+{lean}`α` of a Hermitian line with curvature form $`f`, for a smooth cutoff {lean}`χ` vanishing near
+$`0`, satisfies
+$`\int \Theta \wedge \zeta + \int f \wedge \zeta = \int \chi(|\alpha|^2) \tau \wedge d\zeta` for
+every compactly supported smooth {lean}`l`-form {lean}`ζ`, since
+$`\Theta + f = d(\chi(|\alpha|^2) \tau)`. -/
 theorem IsHermitianLine.integralTopForm_cutoffCurrent_wedge_add_eq_cutoffPhaseForm_wedge
     (hL : cov.IsHermitianLine J) {α : Π x : M, V x} (hα : CMDiff ∞ (T% α)) {χ : ℝ → ℝ}
     (hχ : ContDiff ℝ ∞ χ) (hχ₀ : χ =ᶠ[𝓝 0] 0) {l : ℕ}
@@ -293,18 +308,19 @@ theorem IsHermitianLine.integralTopForm_cutoffCurrent_wedge_add_eq_cutoffPhaseFo
     show (-1 : ℝ) ^ (1 + 1) = 1 by norm_num, one_mul] at hbp
   exact hbp.symm
 
-/-- **The cutoff current and the curvature current against a test form.** On an oriented
-boundaryless manifold of dimension `2 + l` with an almost complex structure `j`, let `Θ` be the
-cutoff current of a smooth section `α` of a Hermitian line with curvature form `f`, for a smooth
-cutoff `χ` vanishing near `0`, so that `Θ + f = d(χ(|α|²) τ)`. For every compactly supported
-smooth `l`-form `ζ`,
+/-- *The cutoff current and the curvature current against a test form.* On an oriented boundaryless
+manifold of dimension $`2 + l` with an almost complex structure {lean}`j`, let $`\Theta` be the
+cutoff current of a smooth section {lean}`α` of a Hermitian line with curvature form $`f`, for a
+smooth cutoff {lean}`χ` vanishing near $`0`, so that $`\Theta + f = d(\chi(|\alpha|^2) \tau)`. For
+every compactly supported smooth {lean}`l`-form {lean}`ζ`,
 
-`∫ Θ ∧ ζ + ∫ f ∧ ζ = (1 / 2) ∫ H(|α|²) d((-j)^* dζ) + ∫ E ∧ dζ`,
+$`\int \Theta \wedge \zeta + \int f \wedge \zeta = (1 / 2) \int H(|\alpha|^2) \, d((-j)^* d\zeta) + \int E \wedge d\zeta`,
 
-where `H` is the modulus potential of `χ` and `E` the correction form
-`2 χ(|α|²) ⟪α, ∂bar_∇ α ∘ j⟫ / |α|²`. The right side involves the derivative of `α` only through
-`∂bar_∇ α`, and `α` itself otherwise only through `H(|α|²)`, which vanishes where `|α| = 1`, and
-the bounded factor `χ(|α|²) α / |α|²`. -/
+where {lean}`H` is the modulus potential of {lean}`χ` and {lean}`E` the correction form
+$`2 \chi(|\alpha|^2) \langle \alpha, \bar\partial_\nabla \alpha \circ j \rangle / |\alpha|^2`. The
+right side involves the derivative of {lean}`α` only through $`\bar\partial_\nabla \alpha`, and
+{lean}`α` itself otherwise only through $`H(|\alpha|^2)`, which vanishes where $`|\alpha| = 1`, and
+the bounded factor $`\chi(|\alpha|^2) \alpha / |\alpha|^2`. -/
 theorem IsHermitianLine.integralTopForm_cutoffCurrent_wedge_add_eq (hL : cov.IsHermitianLine J)
     {α : Π x : M, V x} (hα : CMDiff ∞ (T% α)) {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ)
     (hχ₀ : χ =ᶠ[𝓝 0] 0) {l : ℕ} (o : Manifold.Orientation I M (Fin (2 + l)))
@@ -348,8 +364,9 @@ omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [BoundarylessManifold I M] [
   [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I] [IsContMDiffRiemannianBundle I ∞ F V]
   [ContMDiffCovariantDerivative cov ∞] [CompactSpace M]
   [IsContMDiffRiemannianBundle I 0 E (fun x : M ↦ TangentSpace I x)] in
-/-- The comass of `H(|α|²) β` is at most `(A / c) |1 - |α|²|` where `β` has comass at most `A`,
-for the modulus potential `H` of a cutoff `χ` with `|χ| ≤ 1` vanishing on `[0, c)`. -/
+/-- The comass of $`H(|\alpha|^2) \beta` is at most $`(A / c) |1 - |\alpha|^2|` where {lean}`β` has
+comass at most {lean}`A`, for the modulus potential {lean}`H` of a cutoff {lean}`χ` with
+$`|\chi| \le 1` vanishing on $`[0, c)`. -/
 private theorem norm_modulusPotential_smul_apply_le {χ : ℝ → ℝ} {c : ℝ} (hc : 0 < c)
     (hχc : ∀ t, 0 ≤ t → t < c → χ t = 0) (hχ₁ : ∀ t, |χ t| ≤ 1) (α : Π x : M, V x) {n : ℕ}
     (β : RoughForm I M ℝ n) (x : M) {A : ℝ} (hA : ‖β x‖ ≤ A) :
@@ -367,8 +384,9 @@ omit [FiniteDimensional ℝ E] [BoundarylessManifold I M] [T2Space M] [SigmaComp
   [FiniteDimensional ℝ F] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
   [IsContMDiffRiemannianBundle I ∞ F V] [ContMDiffCovariantDerivative cov ∞] [CompactSpace M]
   [IsContMDiffRiemannianBundle I 0 E (fun x : M ↦ TangentSpace I x)] in
-/-- **Comass bound on the correction form.** Over a Riemannian manifold, where `J` is a skew-adjoint
-complex structure, if `χ` vanishes on `[0, c)` and `|χ| ≤ 1`, then `‖E‖ ≤ (2 / √c) ‖∂bar_∇ α‖`. -/
+/-- *Comass bound on the correction form.* Over a Riemannian manifold, where {lean}`J` is a
+skew-adjoint complex structure, if {lean}`χ` vanishes on $`[0, c)` and $`|\chi| \le 1`, then
+$`\|E\| \le (2 / \sqrt{c}) \|\bar\partial_\nabla \alpha\|`. -/
 theorem norm_cutoffDBarForm_le {χ : ℝ → ℝ} {c : ℝ} (hc : 0 < c)
     (hχc : ∀ t, 0 ≤ t → t < c → χ t = 0) (hχ₁ : ∀ t, |χ t| ≤ 1) (α : Π x : M, V x) {x : M}
     (hJ : ∀ a, J x (J x a) = -a) (hJs : ∀ a b : V x, inner ℝ (J x a) b = -inner ℝ a (J x b)) :
@@ -378,19 +396,20 @@ theorem norm_cutoffDBarForm_le {χ : ℝ → ℝ} {c : ℝ} (hc : 0 < c)
     exact (cov.abs_cutoffDBarForm_apply_le J j hc hχc hχ₁ α hJ hJs v).trans
       (mul_le_mul_of_nonneg_left ((cov.covariantDBar J j α x).le_opNorm (v 0)) (by positivity))
 
-/-- **The cutoff current and the curvature current have nearby pairings.** On a closed oriented
-Riemannian manifold of dimension `2 + l` with an almost complex structure `j`, let `Θ` be the
-cutoff current of a smooth section `α` of a Hermitian line with curvature form `f`, for a smooth
-cutoff `χ` with `|χ| ≤ 1` that vanishes near `0` and on `[0, c)`. Let `ζ` be a smooth `l`-form whose
-derivative `dζ` has comass at most `A₁` and for which `d((-j)^* dζ)` has comass at most `A₂`, and
-let `D` be a continuous function bounding the norm of `∂bar_∇ α`. Then
+/-- *The cutoff current and the curvature current have nearby pairings.* On a closed oriented
+Riemannian manifold of dimension $`2 + l` with an almost complex structure {lean}`j`, let $`\Theta`
+be the cutoff current of a smooth section {lean}`α` of a Hermitian line with curvature form $`f`,
+for a smooth cutoff {lean}`χ` with $`|\chi| \le 1` that vanishes near $`0` and on $`[0, c)`. Let
+{lean}`ζ` be a smooth {lean}`l`-form whose derivative $`d\zeta` has comass at most {lean}`A₁` and
+for which $`d((-j)^* d\zeta)` has comass at most {lean}`A₂`, and let {lean}`D` be a continuous
+function bounding the norm of $`\bar\partial_\nabla \alpha`. Then
 
-`|∫ Θ ∧ ζ + ∫ f ∧ ζ| ≤ A₂ / (2 c) ∫ |1 - |α|²| vol + (2 A₁ / √c) ∫ D vol`.
+$`|\int \Theta \wedge \zeta + \int f \wedge \zeta| \le A_2 / (2 c) \int |1 - |\alpha|^2| \operatorname{vol} + (2 A_1 / \sqrt{c}) \int D \operatorname{vol}`.
 
-Both integrals on the right are small for the large-parameter Seiberg–Witten solutions of
-Taubes, with `h = (2r)^(-1/2)`: the first is `O(h²)` and the second `O(h)`. So `Θ` and `-f`, whose
-`1 / 2π` multiples are the cutoff current and the curvature current `i F_∇ / 2π`, have pairings
-with `ζ` that differ by `O(h)`. -/
+Both integrals on the right are small for the large-parameter Seiberg–Witten solutions of Taubes,
+with $`h = (2r)^{-1/2}`: the first is $`O(h^2)` and the second $`O(h)`. So $`\Theta` and $`-f`,
+whose $`1 / 2\pi` multiples are the cutoff current and the curvature current $`i F_\nabla / 2\pi`,
+have pairings with {lean}`ζ` that differ by $`O(h)`. -/
 theorem IsHermitianLine.abs_integralTopForm_cutoffCurrent_wedge_add_le
     (hL : cov.IsHermitianLine J) {α : Π x : M, V x} (hα : CMDiff ∞ (T% α)) {χ : ℝ → ℝ}
     (hχ : ContDiff ℝ ∞ χ) (hχ₀ : χ =ᶠ[𝓝 0] 0) {c : ℝ} (hc : 0 < c)
@@ -444,13 +463,15 @@ theorem IsHermitianLine.abs_integralTopForm_cutoffCurrent_wedge_add_le
     _ = _ := by ring
 
 omit [ContMDiffCovariantDerivative cov ∞] in
-/-- **The cutoff current and the curvature current have the same limits.** On a closed oriented
-Riemannian manifold with an almost complex structure `j`, take a family of unitary connections
-`∇ n` on a Hermitian line and smooth sections `α n`, and continuous functions `D n` bounding the
-norms of `∂bar_(∇ n) (α n)`. If `∫ |1 - |α n|²| vol → 0` and `∫ D n vol → 0`, then for every smooth
-form `ζ` the pairings `∫ Θ n ∧ ζ` of the cutoff currents converge to `a` exactly when the pairings
-`-∫ f n ∧ ζ` of the curvature currents do. Here `χ` is a fixed smooth cutoff with `|χ| ≤ 1` that
-vanishes near `0` and on `[0, c)`. -/
+/-- *The cutoff current and the curvature current have the same limits.* On a closed oriented
+Riemannian manifold with an almost complex structure {lean}`j`, take a family of unitary connections
+$`\nabla n` on a Hermitian line and smooth sections $`\alpha n`, and continuous functions
+{lean}`fun n ↦ D n` bounding the norms of $`\bar\partial_{\nabla n} (\alpha n)`. If
+$`\int |1 - |\alpha n|^2| \operatorname{vol} \to 0` and $`\int D(n) \operatorname{vol} \to 0`, then
+for every smooth form {lean}`ζ` the pairings $`\int \Theta n \wedge \zeta` of the cutoff currents
+converge to {lean}`a` exactly when the pairings $`-\int f n \wedge \zeta` of the curvature currents
+do. Here {lean}`χ` is a fixed smooth cutoff with $`|\chi| \le 1` that vanishes near $`0` and on
+$`[0, c)`. -/
 theorem IsHermitianLine.tendsto_integralTopForm_cutoffCurrent_wedge_iff {ι : Type*}
     {L : Filter ι} {cov : ι → CovariantDerivative I F V}
     [∀ n, ContMDiffCovariantDerivative (cov n) ∞] (hL : ∀ n, (cov n).IsHermitianLine J)

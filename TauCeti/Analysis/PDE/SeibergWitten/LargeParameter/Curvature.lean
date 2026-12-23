@@ -11,114 +11,146 @@ public import TauCeti.Analysis.PDE.SeibergWitten.SelfDualSplitting
 import TauCeti.Analysis.InnerProductSpace.HodgeStar.Kahler.Mass
 import TauCeti.Analysis.Normed.Module.Basic
 import TauCeti.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise curvature bounds for the large-parameter Seiberg–Witten equations
 
 On a symplectic four-manifold Taubes perturbs the Seiberg–Witten curvature equation by a large
-multiple `r` of the symplectic form `ω`, normalized so that `|ω| = √2`:
+multiple $`r` of the symplectic form $`\omega`, normalized so that $`|\omega| = \sqrt{2}`:
 
-`F_A⁺ = q(Ψ) + F_{A₀}⁺ - i r ω / 4 + η`,  `Ψ = √r (α u₀ + β)`,  `A = A₀ + 2 a`.
+$`F_A^+ = q(\Psi) + F_{A_0}^+ - i r \omega / 4 + \eta`, $`\Psi = \sqrt{r} (\alpha u_0 + \beta)`,
+$`A = A_0 + 2 a`.
 
-Here `u₀` is a unit spinor in the `-2i`-eigenline of Clifford multiplication by `ω`, `β` lies in
-the complementary line, and `η` is a self-dual perturbation. This file draws the pointwise
-consequences of this equation for the curvature `F_a = (F_A - F_{A₀}) / 2` of the connection `a`
-on the line `E`, at one point of the manifold. Everything is phrased in terms of the real two-form
-`F = i F_a`. As in `TauCeti.SeibergWitten.quadraticTwoForm`, an imaginary form `i x` is indexed by
-the real form `x`, so the perturbation is indexed by a real form `η` and the curvature equation
-says exactly
+Here $`u_0` is a unit spinor in the $`-2i`-eigenline of Clifford multiplication by $`\omega`,
+$`\beta` lies in the complementary line, and $`\eta` is a self-dual perturbation. This file draws
+the pointwise consequences of this equation for the curvature $`F_a = (F_A - F_{A_0}) / 2` of the
+connection $`a` on the line $`E`, at one point of the manifold. Everything is phrased in terms of
+the real two-form $`F = i F_a`. As in {name}`TauCeti.SeibergWitten.quadraticTwoForm`, an imaginary
+form $`i x` is indexed by the real form $`x`, so the perturbation is indexed by a real form $`\eta`
+and the curvature equation says exactly
 
-`F + ⋆F = (r / 4) ω - q(Ψ) - η`,
+$`F + \star F = (r / 4) \omega - q(\Psi) - \eta`,
 
-where `q(Ψ)` is the real self-dual form `TauCeti.SeibergWitten.quadraticTwoForm` of `Ψ`. We
-write `φ = α u₀`, so `‖φ‖ = |α|`, and `w₊ = max (1 - |α|²) 0` for the vacuum defect. The results
-are:
+where $`q(\Psi)` is the real self-dual form {name}`TauCeti.SeibergWitten.quadraticTwoForm` of
+$`\Psi`. We write $`\varphi = \alpha u_0`, so $`\|\varphi\| = |\alpha|`, and
+$`w_+ = \max (1 - |\alpha|^2) 0` for the vacuum defect. The results are:
 
-* **The `ω`-component.** `c = ⟪ω, F⟫ / 2 = (r / 8) (1 - |α|² + |β|²) - ⟪ω, η⟫ / 4`
-  (`inner_div_two_eq_of_add_hodgeStar_eq`). This is the coefficient `c` of the metric in the
-  Hermitian part `B(v, w) = (F(v, J w) + F(w, J v)) / 2` of `F`
-  (`TauCeti.AlmostComplexStructure.hermitianForm_apply_eq`). Under Taubes's bounds
-  `|α|² + |β|² ≤ 1 + K / r` and `|β|² ≤ (K / r) w₊ + K / r²` it satisfies
-  `c = r w₊ / 8 + O(1)` (`abs_inner_div_two_sub_le`).
-* **The `ω`-component for any two-form `q`.** Only `⟪ω, q(Ψ)⟫` involves the spinors: for any
-  self-dual `ω` with `‖ω‖² = 2`, any real `κ` and any two-forms `G` and `q`, the equation
-  `G + ⋆G = κ ω - q - η` gives `⟪ω, G⟫ / 2 = κ / 2 - ⟪ω, q⟫ / 4 - ⟪ω, η⟫ / 4`
-  (`inner_div_two_eq_of_add_hodgeStar_eq_smul_sub_sub`), so the projection of `2 G + η` onto
-  `ℝ ω` is `(κ - ⟪ω, q⟫ / 2) ω`
-  (`starProjection_two_smul_add_eq_of_add_hodgeStar_eq_smul_sub_sub`), and
-  `⟪ω, G⟫ / 2` is `κ / 2 - ⟪ω, q⟫ / 4` up to `√2 ‖η‖ / 4`
-  (`abs_inner_div_two_sub_le_of_add_hodgeStar_eq_smul_sub_sub`).
-* **The self-dual part.** `‖2 F⁺ + η‖² ≤ (r² / 8) ((1 - |α|² + |β|²)² + 4 |α|² |β|²)`
-  (`norm_add_hodgeStar_add_sq_le`), because the cross term `q'(α u₀, β)` of `q(Ψ)` is orthogonal
-  to `ω`. Under the same two bounds this gives
-  `|F⁺| ≤ (r / (4 √2)) w₊ + (K + 1) / (2 √2) + |η| / 2` (`norm_smul_add_hodgeStar_le`). The
-  coefficient `r / (4 √2)` of `w₊` cannot be lowered: at `α = β = 0` and `η = 0` the self-dual
-  part is exactly `(r / 8) ω`, of norm `r / (4 √2)`.
-* **The anti-self-dual part.** If the Hermitian part of `F` is bounded below, `B ≥ -C g`, then
-  `|F⁻| ≤ √2 (c + C)` (`TauCeti.AlmostComplexStructure.forall_le_hermitianForm_apply_self_iff`),
-  and the formula for `c` turns this into
-  `|F⁻| ≤ (r / (4 √2)) (1 - |α|² + |β|²) - ⟪ω, η⟫ / (2 √2) + √2 C`
-  (`norm_smul_sub_hodgeStar_le_of_forall_le_hermitianForm`), hence, for every `r ≥ 0`, into
-  `|F⁻| ≤ (r / (4 √2)) (w₊ + |β|²) + |η| / 2 + √2 C` (`norm_smul_sub_hodgeStar_le_mul_max_add`)
+* *The $`\omega`-component.*
+  $`c = \langle \omega, F \rangle / 2 = (r / 8) (1 - |\alpha|^2 + |\beta|^2) - \langle \omega, \eta \rangle / 4`
+  ({forward (full := TauCeti.SeibergWitten.inner_div_two_eq_of_add_hodgeStar_eq)}`inner_div_two_eq_of_add_hodgeStar_eq`).
+  This is the coefficient $`c` of the metric in the Hermitian part
+  $`B(v, w) = (F(v, J w) + F(w, J v)) / 2` of $`F`
+  ({name}`TauCeti.AlmostComplexStructure.hermitianForm_apply_eq`). Under Taubes's bounds
+  $`|\alpha|^2 + |\beta|^2 \le 1 + K / r` and $`|\beta|^2 \le (K / r) w_+ + K / r^2` it satisfies
+  $`c = r w_+ / 8 + O(1)`
+  ({forward (full := TauCeti.SeibergWitten.abs_inner_div_two_sub_le)}`abs_inner_div_two_sub_le`).
+* *The $`\omega`-component for any two-form $`q`.* Only $`\langle \omega, q(\Psi) \rangle` involves
+  the spinors: for any self-dual $`\omega` with $`\|\omega\|^2 = 2`, any real $`\kappa` and any
+  two-forms $`G` and $`q`, the equation $`G + \star G = \kappa \omega - q - \eta` gives
+  $`\langle \omega, G \rangle / 2 = \kappa / 2 - \langle \omega, q \rangle / 4 - \langle \omega, \eta \rangle / 4`
+  ({forward (full := TauCeti.SeibergWitten.inner_div_two_eq_of_add_hodgeStar_eq_smul_sub_sub)}`inner_div_two_eq_of_add_hodgeStar_eq_smul_sub_sub`),
+  so the projection of $`2 G + \eta` onto $`\mathbb{R} \omega` is
+  $`(\kappa - \langle \omega, q \rangle / 2) \omega`
+  ({forward (full := TauCeti.SeibergWitten.starProjection_two_smul_add_eq_of_add_hodgeStar_eq_smul_sub_sub)}`starProjection_two_smul_add_eq_of_add_hodgeStar_eq_smul_sub_sub`),
+  and $`\langle \omega, G \rangle / 2` is $`\kappa / 2 - \langle \omega, q \rangle / 4` up to
+  $`\sqrt{2} \|\eta\| / 4`
+  ({forward (full := TauCeti.SeibergWitten.abs_inner_div_two_sub_le_of_add_hodgeStar_eq_smul_sub_sub)}`abs_inner_div_two_sub_le_of_add_hodgeStar_eq_smul_sub_sub`).
+* *The self-dual part.*
+  $`\|2 F^+ + \eta\|^2 \le (r^2 / 8) ((1 - |\alpha|^2 + |\beta|^2)^2 + 4 |\alpha|^2 |\beta|^2)`
+  ({forward (full := TauCeti.SeibergWitten.norm_add_hodgeStar_add_sq_le)}`norm_add_hodgeStar_add_sq_le`),
+  because the cross term $`q'(\alpha u_0, \beta)` of $`q(\Psi)` is orthogonal to $`\omega`. Under
+  the same two bounds this gives
+  $`|F^+| \le (r / (4 \sqrt{2})) w_+ + (K + 1) / (2 \sqrt{2}) + |\eta| / 2`
+  ({forward (full := TauCeti.SeibergWitten.norm_smul_add_hodgeStar_le)}`norm_smul_add_hodgeStar_le`).
+  The coefficient $`r / (4 \sqrt{2})` of $`w_+` cannot be lowered: at $`\alpha = \beta = 0` and
+  $`\eta = 0` the self-dual part is exactly $`(r / 8) \omega`, of norm $`r / (4 \sqrt{2})`.
+* *The anti-self-dual part.* If the Hermitian part of $`F` is bounded below, $`B \ge -C g`, then
+  $`|F^-| \le \sqrt{2} (c + C)`
+  ({name}`TauCeti.AlmostComplexStructure.forall_le_hermitianForm_apply_self_iff`), and the formula
+  for $`c` turns this into
+  $`|F^-| \le (r / (4 \sqrt{2})) (1 - |\alpha|^2 + |\beta|^2) - \langle \omega, \eta \rangle / (2 \sqrt{2}) + \sqrt{2} C`
+  ({forward (full := TauCeti.SeibergWitten.norm_smul_sub_hodgeStar_le_of_forall_le_hermitianForm)}`norm_smul_sub_hodgeStar_le_of_forall_le_hermitianForm`),
+  hence, for every $`r \ge 0`, into
+  $`|F^-| \le (r / (4 \sqrt{2})) (w_+ + |\beta|^2) + |\eta| / 2 + \sqrt{2} C`
+  ({forward (full := TauCeti.SeibergWitten.norm_smul_sub_hodgeStar_le_mul_max_add)}`norm_smul_sub_hodgeStar_le_mul_max_add`)
   and into the refined bound
-  `|F⁻| ≤ (r / (4 √2)) w₊ + K / (2 √2) + |η| / 2 + √2 C` (`norm_smul_sub_hodgeStar_le`).
-* **The full curvature.** Adding the two bounds, `F = F⁺ + F⁻` satisfies
-  `|F| ≤ (r / (2 √2)) w₊ + (2 K + 1) / (2 √2) + |η| + √2 C` (`norm_le_of_add_hodgeStar_eq`), so
-  `F` is bounded independently of `r` where `w₊ = O(1 / r)`, provided `K`, `C` and `η` are
-  bounded. Under the coarse anti-self-dual bound instead, the curvature is bounded by the defect
-  density `δ = (r / 4) |1 - |α|² - |β|²|`: `|F| ≤ (2 + C) δ + (2 + C) (K + 1) + |η|`
-  (`norm_le_of_add_hodgeStar_eq_of_norm_smul_sub_hodgeStar_le`).
-* **The anti-`J`-invariant part.** The anti-self-dual part of `F` and `ω` are `J`-invariant, so
-  the anti-`J`-invariant part of `F` comes from the cross term `q'(φ, β)` and from `η`:
-  `D_J² F = 2 r q'(φ, β) - D_J² η / 2`, where `-D_J² / 4` is the projection onto the
-  anti-`J`-invariant forms (`lieMap_lieMap_eq_of_add_hodgeStar_eq`), and
-  `‖D_J² F‖ ≤ √2 r |α| |β| + 2 |η|` (`norm_lieMap_lieMap_le_of_add_hodgeStar_eq`). For the form
-  `G = ⟪F, · ∧ ·⟫` of `F` this reads `‖G - J^* G‖ ≤ r |α| |β| / √2 + |η|` in comass
-  (`norm_alternatingFormEquiv_sub_compContinuousLinearMap_le_of_add_hodgeStar_eq`), and under
-  the coarse bounds `|α|² ≤ 1 + K / r` and `|β|² ≤ (K / r) w₊ + K / r²` it is `O(√(r w₊) + 1)`:
-  `‖G - J^* G‖ ≤ √(K r w₊ / 2) + √((K + 2 K²) / 2) + |η|`
-  (`norm_alternatingFormEquiv_sub_compContinuousLinearMap_le_sqrt`). This is the
-  anti-`J`-invariant curvature `‖F_a - J^* F_a‖` through which the Newton defects of the slices of
-  the cutoff current are bounded
-  (`TauCeti.SeibergWitten.norm_cutoffCurrent_sub_compContinuousLinearMap_le_of_norm_sub_le`).
-* **The distance to the positive cone.** Under the coarse anti-self-dual bound
-  `|F⁻| ≤ (r / (4 √2)) (1 + C / √r) w₊ + C`, the Hermitian part of `F` is only bounded below by
-  `-(C √r w₊ / 8 + O(1)) g`, and `F` is at distance at most
-  `r |α| |β| / (2 √2) + C √r w₊ / (4 √2) + C + K / (2 √2) + |η|` from the cone of positive
-  `(1,1)`-forms (`infDist_positiveCone_le_of_add_hodgeStar_eq`).
-* **The defect density.** The density `δ = (r / 4) |1 - |α|² - |β|²|` of Taubes's defect energy
-  is bounded by the `ω`-component, `δ ≤ ⟪ω, F⟫ + K / 2 + √2 |η| / 2`
-  (`div_mul_abs_one_sub_sub_le_inner_add`, from the real inequality
-  `r |1 - s - t| ≤ r (1 - s + t) + 2 K` of `mul_abs_one_sub_sub_le`), and, under the coarse
-  anti-self-dual bound, it bounds the Hermitian part from above,
-  `F(v, J v) ≤ ((1 + C / √r) δ + (1 + C) K + √2 |η| / 2 + C) |v|²`
-  (`hermitianForm_apply_self_le_of_add_hodgeStar_eq`). These are the two pointwise inputs of
-  Taubes's monotonicity inequality for the defect energy, with its factor `1 + C r^(-1/2)`. Of
-  the curvature equation, both use only its projected `ω`-component
-  `|⟪ω, F⟫ / 2 - (r / 8) (1 - |α|² + |β|²)| ≤ √2 |η| / 4`
-  (`abs_inner_div_two_sub_le_of_add_hodgeStar_eq`), and they are the special cases of the same
-  bounds for any two-vector whose `ω`-component satisfies the projected equation up to an error
-  `P`. Besides it, the bound on `δ` by the `ω`-component uses only `|α|² + |β|² ≤ 1 + K / r`
-  (`div_mul_abs_one_sub_sub_le_add_of_abs_sub_le`), while the bound on the Hermitian part uses
-  only the coarse anti-self-dual bound and a bound `r |β|² ≤ B`
-  (`hermitianForm_apply_self_le_of_abs_inner_div_two_sub_le`), here with `B = 2 K`
-  (`mul_le_two_mul_of_le_div_mul_add_div`).
+  $`|F^-| \le (r / (4 \sqrt{2})) w_+ + K / (2 \sqrt{2}) + |\eta| / 2 + \sqrt{2} C`
+  ({forward (full := TauCeti.SeibergWitten.norm_smul_sub_hodgeStar_le)}`norm_smul_sub_hodgeStar_le`).
+* *The full curvature.* Adding the two bounds, $`F = F^+ + F^-` satisfies
+  $`|F| \le (r / (2 \sqrt{2})) w_+ + (2 K + 1) / (2 \sqrt{2}) + |\eta| + \sqrt{2} C`
+  ({forward (full := TauCeti.SeibergWitten.norm_le_of_add_hodgeStar_eq)}`norm_le_of_add_hodgeStar_eq`),
+  so $`F` is bounded independently of $`r` where $`w_+ = O(1 / r)`, provided $`K`, $`C` and $`\eta`
+  are bounded. Under the coarse anti-self-dual bound instead, the curvature is bounded by the defect
+  density $`\delta = (r / 4) |1 - |\alpha|^2 - |\beta|^2|`:
+  $`|F| \le (2 + C) \delta + (2 + C) (K + 1) + |\eta|`
+  ({forward (full := TauCeti.SeibergWitten.norm_le_of_add_hodgeStar_eq_of_norm_smul_sub_hodgeStar_le)}`norm_le_of_add_hodgeStar_eq_of_norm_smul_sub_hodgeStar_le`).
+* *The anti-$`J`-invariant part.* The anti-self-dual part of $`F` and $`\omega` are $`J`-invariant,
+  so the anti-$`J`-invariant part of $`F` comes from the cross term $`q'(\varphi, \beta)` and from
+  $`\eta`: $`D_J^2 F = 2 r q'(\varphi, \beta) - D_J^2 \eta / 2`, where $`-D_J^2 / 4` is the
+  projection onto the anti-$`J`-invariant forms
+  ({forward (full := TauCeti.SeibergWitten.lieMap_lieMap_eq_of_add_hodgeStar_eq)}`lieMap_lieMap_eq_of_add_hodgeStar_eq`),
+  and $`\|D_J^2 F\| \le \sqrt{2} r |\alpha| |\beta| + 2 |\eta|`
+  ({forward (full := TauCeti.SeibergWitten.norm_lieMap_lieMap_le_of_add_hodgeStar_eq)}`norm_lieMap_lieMap_le_of_add_hodgeStar_eq`).
+  For the form $`G = \langle F, \cdot \wedge \cdot \rangle` of $`F` this reads
+  $`\|G - J^* G\| \le r |\alpha| |\beta| / \sqrt{2} + |\eta|` in comass
+  ({forward (full := TauCeti.SeibergWitten.norm_alternatingFormEquiv_sub_compContinuousLinearMap_le_of_add_hodgeStar_eq)}`norm_alternatingFormEquiv_sub_compContinuousLinearMap_le_of_add_hodgeStar_eq`),
+  and under the coarse bounds $`|\alpha|^2 \le 1 + K / r` and $`|\beta|^2 \le (K / r) w_+ + K / r^2`
+  it is $`O(\sqrt{r w_+} + 1)`:
+  $`\|G - J^* G\| \le \sqrt{K r w_+ / 2} + \sqrt{(K + 2 K^2) / 2} + |\eta|`
+  ({forward (full := TauCeti.SeibergWitten.norm_alternatingFormEquiv_sub_compContinuousLinearMap_le_sqrt)}`norm_alternatingFormEquiv_sub_compContinuousLinearMap_le_sqrt`).
+  This is the anti-$`J`-invariant curvature $`\|F_a - J^* F_a\|` through which the Newton defects of
+  the slices of the cutoff current are bounded
+  ({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.NewtonDefect")}`TauCeti.SeibergWitten.norm_cutoffCurrent_sub_compContinuousLinearMap_le_of_norm_sub_le`).
+* *The distance to the positive cone.* Under the coarse anti-self-dual bound
+  $`|F^-| \le (r / (4 \sqrt{2})) (1 + C / \sqrt{r}) w_+ + C`, the Hermitian part of $`F` is only
+  bounded below by $`-(C \sqrt{r} w_+ / 8 + O(1)) g`, and $`F` is at distance at most
+  $`r |\alpha| |\beta| / (2 \sqrt{2}) + C \sqrt{r} w_+ / (4 \sqrt{2}) + C + K / (2 \sqrt{2}) + |\eta|`
+  from the cone of positive $`(1,1)`-forms
+  ({forward (full := TauCeti.SeibergWitten.infDist_positiveCone_le_of_add_hodgeStar_eq)}`infDist_positiveCone_le_of_add_hodgeStar_eq`).
+* *The defect density.* The density $`\delta = (r / 4) |1 - |\alpha|^2 - |\beta|^2|` of Taubes's
+  defect energy is bounded by the $`\omega`-component,
+  $`\delta \le \langle \omega, F \rangle + K / 2 + \sqrt{2} |\eta| / 2`
+  ({forward (full := TauCeti.SeibergWitten.div_mul_abs_one_sub_sub_le_inner_add)}`div_mul_abs_one_sub_sub_le_inner_add`,
+  from the real inequality $`r |1 - s - t| \le r (1 - s + t) + 2 K` of
+  {forward (full := TauCeti.SeibergWitten.mul_abs_one_sub_sub_le)}`mul_abs_one_sub_sub_le`), and,
+  under the coarse anti-self-dual bound, it bounds the Hermitian part from above,
+  $`F(v, J v) \le ((1 + C / \sqrt{r}) \delta + (1 + C) K + \sqrt{2} |\eta| / 2 + C) |v|^2`
+  ({forward (full := TauCeti.SeibergWitten.hermitianForm_apply_self_le_of_add_hodgeStar_eq)}`hermitianForm_apply_self_le_of_add_hodgeStar_eq`).
+  These are the two pointwise inputs of Taubes's monotonicity inequality for the defect energy, with
+  its factor $`1 + C r^{-1/2}`. Of the curvature equation, both use only its projected
+  $`\omega`-component
+  $`|\langle \omega, F \rangle / 2 - (r / 8) (1 - |\alpha|^2 + |\beta|^2)| \le \sqrt{2} |\eta| / 4`
+  ({forward (full := TauCeti.SeibergWitten.abs_inner_div_two_sub_le_of_add_hodgeStar_eq)}`abs_inner_div_two_sub_le_of_add_hodgeStar_eq`),
+  and they are the special cases of the same bounds for any two-vector whose $`\omega`-component
+  satisfies the projected equation up to an error $`P`. Besides it, the bound on $`\delta` by the
+  $`\omega`-component uses only $`|\alpha|^2 + |\beta|^2 \le 1 + K / r`
+  ({forward (full := TauCeti.SeibergWitten.div_mul_abs_one_sub_sub_le_add_of_abs_sub_le)}`div_mul_abs_one_sub_sub_le_add_of_abs_sub_le`),
+  while the bound on the Hermitian part uses only the coarse anti-self-dual bound and a bound
+  $`r |\beta|^2 \le B`
+  ({forward (full := TauCeti.SeibergWitten.hermitianForm_apply_self_le_of_abs_inner_div_two_sub_le)}`hermitianForm_apply_self_le_of_abs_inner_div_two_sub_le`),
+  here with $`B = 2 K`
+  ({forward (full := TauCeti.SeibergWitten.mul_le_two_mul_of_le_div_mul_add_div)}`mul_le_two_mul_of_le_div_mul_add_div`).
 
-The analytic inputs (the bounds on `|α|² + |β|²` and on `|β|²`, and the lower bound on the
-Hermitian part or the coarse anti-self-dual bound) are hypotheses here; they come from the maximum
-principle and the coupled curvature estimates for the large-parameter equations. The constants in
-the conclusions depend only on the constants in these hypotheses and on the perturbation `η`, so
-they are uniform in `r` and in the solution.
+The analytic inputs (the bounds on $`|\alpha|^2 + |\beta|^2` and on $`|\beta|^2`, and the lower
+bound on the Hermitian part or the coarse anti-self-dual bound) are hypotheses here; they come from
+the maximum principle and the coupled curvature estimates for the large-parameter equations. The
+constants in the conclusions depend only on the constants in these hypotheses and on the
+perturbation $`\eta`, so they are uniform in $`r` and in the solution.
 
-The anti-self-dual statements take a positively oriented orthonormal basis `e` with
-`J e₀ = e₁` and `J e₂ = e₃` as a witness that the orientation is the complex orientation of `J`,
-and use the Kähler two-vector `ω = J.kahlerForm`, which is then self-dual of norm `√2`.
+The anti-self-dual statements take a positively oriented orthonormal basis $`e` with $`J e_0 = e_1`
+and $`J e_2 = e_3` as a witness that the orientation is the complex orientation of $`J`, and use the
+Kähler two-vector $`\omega = J.\mathrm{kahlerForm}`
+({name (full := TauCeti.AlmostComplexStructure.kahlerForm)}`kahlerForm`), which is then self-dual
+of norm $`\sqrt{2}`.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 2.
-* C. H. Taubes, *The Seiberg–Witten invariants and symplectic forms*, Math. Res. Lett. 1 (1994),
+* C. H. Taubes, _The Seiberg–Witten invariants and symplectic forms_, Math. Res. Lett. 1 (1994),
   809–822.
 -/
 
@@ -129,8 +161,8 @@ namespace TauCeti.SeibergWitten
 open CliffordAlgebra Module Metric
 open scoped RealInnerProductSpace InnerProductSpace
 
-/-- A bound `b ≤ (K / r) m + K / r²` with `0 ≤ b`, `0 < r` and `0 ≤ m` forces `0 ≤ K`, since the
-right side is `K` times a positive number. -/
+/-- A bound $`b \le (K / r) m + K / r^2` with $`0 \le b`, $`0 < r` and $`0 \le m` forces $`0 \le K`,
+since the right side is {lean}`K` times a positive number. -/
 private theorem nonneg_of_le_div_mul_add_div {b r K m : ℝ} (hb : 0 ≤ b) (hr : 0 < r) (hm : 0 ≤ m)
     (h : b ≤ K / r * m + K / r ^ 2) : 0 ≤ K := by
   have hpos : 0 < m / r + 1 / r ^ 2 := by positivity
@@ -139,8 +171,9 @@ private theorem nonneg_of_le_div_mul_add_div {b r K m : ℝ} (hb : 0 ≤ b) (hr 
     _ ≤ K / r * m + K / r ^ 2 := h
     _ = K * (m / r + 1 / r ^ 2) := by ring
 
-/-- With `s = |φ|²` and `b = |β|²`, the bound `b ≤ (K / r) max (1 - s) 0 + K / r²` with `r ≥ 1`
-gives `r b ≤ 2 K`, since `max (1 - s) 0 ≤ 1` and `K / r ≤ K`. -/
+/-- With $`s = |\varphi|^2` and $`b = |\beta|^2`, the bound
+$`b \le (K / r) \max (1 - s) 0 + K / r^2` with $`r \ge 1` gives $`r b \le 2 K`, since
+{lean}`max (1 - s) 0 ≤ 1` and $`K / r \le K`. -/
 theorem mul_le_two_mul_of_le_div_mul_add_div {s b r K : ℝ} (hs : 0 ≤ s) (hb : 0 ≤ b)
     (hr : 1 ≤ r) (h : b ≤ K / r * max (1 - s) 0 + K / r ^ 2) : r * b ≤ 2 * K := by
   have hr0 : 0 < r := by linarith
@@ -152,8 +185,8 @@ theorem mul_le_two_mul_of_le_div_mul_add_div {s b r K : ℝ} (hs : 0 ≤ s) (hb 
   have h3 : K / r ≤ K := div_le_self hK hr
   nlinarith
 
-/-- The coarse anti-self-dual bound `x ≤ (r / (4 √2)) (1 + C / √r) w + K`, divided by `√2`, reads
-`x / √2 ≤ r w / 8 + C √r w / 8 + K / √2`. -/
+/-- The coarse anti-self-dual bound $`x \le (r / (4 \sqrt{2})) (1 + C / \sqrt{r}) w + K`, divided by
+$`\sqrt{2}`, reads $`x / \sqrt{2} \le r w / 8 + C \sqrt{r} w / 8 + K / \sqrt{2}`. -/
 private theorem div_sqrt_two_le_of_le_mul_add {x r C K w : ℝ} (hr : 0 < r)
     (h : x ≤ r / (4 * √2) * (1 + C / √r) * w + K) :
     x / √2 ≤ r / 8 * w + C * √r * w / 8 + K / √2 := by
@@ -168,8 +201,8 @@ private theorem div_sqrt_two_le_of_le_mul_add {x r C K w : ℝ} (hr : 0 < r)
     grind
   exact hexp ▸ h
 
-/-- With `s = |φ|²` and `t = |β|²`, the vacuum defect is controlled by the spinor defect:
-`(r / 4) max (1 - s) 0 ≤ (r / 4) |1 - s - t| + r t / 4`. -/
+/-- With $`s = |\varphi|^2` and $`t = |\beta|^2`, the vacuum defect is controlled by the spinor
+defect: $`(r / 4) \max (1 - s) 0 \le (r / 4) |1 - s - t| + r t / 4`. -/
 private theorem div_mul_max_le_div_mul_abs_add {s t r : ℝ} (hr : 0 ≤ r) (ht : 0 ≤ t) :
     r / 4 * max (1 - s) 0 ≤ r / 4 * |1 - s - t| + r * t / 4 := by
   have h1 := le_abs_self (1 - s - t)
@@ -180,16 +213,16 @@ private theorem div_mul_max_le_div_mul_abs_add {s t r : ℝ} (hr : 0 ≤ r) (ht 
   · rw [max_eq_left h]
     nlinarith [mul_le_mul_of_nonneg_left h1 hr]
 
-/-- A vector `ω` with `‖ω‖² = 2`, such as a Kähler two-vector, pairs with `η` to at most
-`√2 ‖η‖`: `|⟪ω, η⟫| ≤ √2 ‖η‖`. -/
+/-- A vector {lean}`ω` with $`\|\omega\|^2 = 2`, such as a Kähler two-vector, pairs with {lean}`η`
+to at most $`\sqrt{2} \|\eta\|`: {lean}`|⟪ω, η⟫| ≤ √2 * ‖η‖`. -/
 private theorem abs_inner_le_sqrt_two_mul_norm {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] {ω : E} (hω₂ : ‖ω‖ ^ 2 = 2) (η : E) : |⟪ω, η⟫| ≤ √2 * ‖η‖ := by
   rw [← hω₂, Real.sqrt_sq (norm_nonneg ω)]
   exact abs_real_inner_le_norm ω η
 
-/-- The real inequality behind the self-dual curvature bound. With `s = |α|²`, `b = |β|²` and
-`u = 1 / r`, the bounds `b ≤ K u max (1 - s) 0 + K u²` and `s + b ≤ 1 + K u` give
-`(1 - s + b)² + 4 s b ≤ (max (1 - s) 0 + 2 (K + 1) u)²`. -/
+/-- The real inequality behind the self-dual curvature bound. With $`s = |\alpha|^2`,
+$`b = |\beta|^2` and $`u = 1 / r`, the bounds $`b \le K u \max (1 - s) 0 + K u^2` and
+$`s + b \le 1 + K u` give $`(1 - s + b)^2 + 4 s b \le (\max (1 - s) 0 + 2 (K + 1) u)^2`. -/
 private theorem sq_add_mul_le_sq_max_add {s b r K : ℝ} (hs : 0 ≤ s) (hb : 0 ≤ b) (hr : 1 ≤ r)
     (hbK : b ≤ K / r * max (1 - s) 0 + K / r ^ 2) (hsb : s + b ≤ 1 + K / r) :
     (1 - s + b) ^ 2 + 4 * s * b ≤ (max (1 - s) 0 + 2 * (K + 1) / r) ^ 2 := by
@@ -212,10 +245,10 @@ private theorem sq_add_mul_le_sq_max_add {s b r K : ℝ} (hs : 0 ≤ s) (hb : 0 
     have h1 : (s - 1 + b) ^ 2 ≤ (K * u) ^ 2 := pow_le_pow_left₀ (by linarith) (by linarith) 2
     nlinarith
 
-/-- **The spinor defect is controlled by the `ω`-component.** If `0 ≤ t`, `0 ≤ C` and
-`s + t ≤ 1 + C / r` with `r > 0`, then `r |1 - s - t| ≤ r (1 - s + t) + 2 C`. With `s = |α|²` and
-`t = |β|²`, the right side is the `ω`-component of the large-parameter curvature equation up to
-the constant `2 C`. -/
+/-- *The spinor defect is controlled by the $`\omega`-component.* If $`0 \le t`, $`0 \le C` and
+$`s + t \le 1 + C / r` with $`r > 0`, then $`r |1 - s - t| \le r (1 - s + t) + 2 C`. With
+$`s = |\alpha|^2` and $`t = |\beta|^2`, the right side is the $`\omega`-component of the
+large-parameter curvature equation up to the constant {lean}`2 * C`. -/
 theorem mul_abs_one_sub_sub_le {s t r C : ℝ} (hr : 0 < r) (hC : 0 ≤ C) (ht : 0 ≤ t)
     (hst : s + t ≤ 1 + C / r) :
     r * |1 - s - t| ≤ r * (1 - s + t) + 2 * C := by
@@ -224,10 +257,11 @@ theorem mul_abs_one_sub_sub_le {s t r C : ℝ} (hr : 0 < r) (hC : 0 ≤ C) (ht :
       _ = r + C := by field_simp
   rcases abs_cases (1 - s - t) with ⟨h₁, _⟩ | ⟨h₁, _⟩ <;> rw [h₁] <;> nlinarith
 
-/-- **The spinor defect is controlled by the projected curvature equation.** If `k / 2` is
-`(r / 8) (1 - s + t)` up to `P`, with `r > 0`, `0 ≤ C`, `0 ≤ t` and `s + t ≤ 1 + C / r`, then
-`(r / 4) |1 - s - t| ≤ k + C / 2 + 2 P`. With `s = |α|²`, `t = |β|²` and `k = ⟪ω, F⟫`, this bounds
-the defect density by the `ω`-component of the curvature. -/
+/-- *The spinor defect is controlled by the projected curvature equation.* If $`k / 2` is
+{lean}`r / 8 * (1 - s + t)` up to {lean}`P`, with $`r > 0`, $`0 \le C`, $`0 \le t` and
+$`s + t \le 1 + C / r`, then $`(r / 4) |1 - s - t| \le k + C / 2 + 2 P`. With $`s = |\alpha|^2`,
+$`t = |\beta|^2` and $`k = \langle \omega, F \rangle`, this bounds the defect density by the
+$`\omega`-component of the curvature. -/
 theorem div_mul_abs_one_sub_sub_le_add_of_abs_sub_le {k s t r C P : ℝ} (hr : 0 < r) (hC : 0 ≤ C)
     (ht : 0 ≤ t) (hst : s + t ≤ 1 + C / r) (hk : |k / 2 - r / 8 * (1 - s + t)| ≤ P) :
     r / 4 * |1 - s - t| ≤ k + C / 2 + 2 * P := by
@@ -240,7 +274,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Fact (fin
 
 attribute [local instance] finiteDimensional_of_finrank_four
 
-/-! ### The `ω`-component of a curvature equation `G + ⋆G = κ ω - q - η` -/
+/-! ### The $`\omega`-component of a curvature equation $`G + \star G = \kappa \omega - q - \eta` -/
 
 section Component
 
@@ -249,8 +283,9 @@ variable {ω : ⋀[ℝ]^2 V} (hkl : 2 + 2 = finrank ℝ V) (hω : o.hodgeStar hk
 
 include hω hω₂
 
-/-- **The `ω`-component of a curvature equation**: for a self-dual `ω` with `‖ω‖² = 2`, if
-`G + ⋆G = κ ω - q - η`, then `⟪ω, G⟫ / 2 = κ / 2 - ⟪ω, q⟫ / 4 - ⟪ω, η⟫ / 4`. -/
+/-- *The {lean}`ω`-component of a curvature equation*: for a self-dual {lean}`ω` with
+$`\|\omega\|^2 = 2`, if $`G + \star G = \kappa \omega - q - \eta`, then
+{lean}`⟪ω, G⟫ / 2 = κ / 2 - ⟪ω, q⟫ / 4 - ⟪ω, η⟫ / 4`. -/
 theorem inner_div_two_eq_of_add_hodgeStar_eq_smul_sub_sub
     (hG : G + o.hodgeStar hkl G = κ • ω - q - η) :
     ⟪ω, G⟫ / 2 = κ / 2 - ⟪ω, q⟫ / 4 - ⟪ω, η⟫ / 4 := by
@@ -260,9 +295,10 @@ theorem inner_div_two_eq_of_add_hodgeStar_eq_smul_sub_sub
     hω₂] at h
   linarith
 
-/-- **The projection of a curvature equation onto `ℝ ω`**: for a self-dual `ω` with `‖ω‖² = 2`,
-if `G + ⋆G = κ ω - q - η`, then the orthogonal projection of `2 G + η` onto `ℝ ω` is
-`(κ - ⟪ω, q⟫ / 2) ω`. -/
+/-- *The projection of a curvature equation onto $`\mathbb{R} \omega`*: for a self-dual {lean}`ω`
+with $`\|\omega\|^2 = 2`, if $`G + \star G = \kappa \omega - q - \eta`, then the orthogonal
+projection of $`2 G + \eta` onto $`\mathbb{R} \omega` is
+$`(\kappa - \langle \omega, q \rangle / 2) \omega`. -/
 theorem starProjection_two_smul_add_eq_of_add_hodgeStar_eq_smul_sub_sub
     (hG : G + o.hodgeStar hkl G = κ • ω - q - η) :
     (ℝ ∙ ω).starProjection ((2 : ℝ) • G + η) = (κ - ⟪ω, q⟫ / 2) • ω := by
@@ -272,9 +308,9 @@ theorem starProjection_two_smul_add_eq_of_add_hodgeStar_eq_smul_sub_sub
   simp only [RCLike.ofReal_real_eq_id, id_eq]
   linear_combination 2 * h
 
-/-- **The `ω`-component of a curvature equation, up to the forcing**: for a self-dual `ω` with
-`‖ω‖² = 2`, if `G + ⋆G = κ ω - q - η`, then `⟪ω, G⟫ / 2` is `κ / 2 - ⟪ω, q⟫ / 4` up to
-`√2 ‖η‖ / 4`. -/
+/-- *The {lean}`ω`-component of a curvature equation, up to the forcing*: for a self-dual {lean}`ω`
+with $`\|\omega\|^2 = 2`, if $`G + \star G = \kappa \omega - q - \eta`, then {lean}`⟪ω, G⟫ / 2` is
+{lean}`κ / 2 - ⟪ω, q⟫ / 4` up to $`\sqrt{2} \|\eta\| / 4`. -/
 theorem abs_inner_div_two_sub_le_of_add_hodgeStar_eq_smul_sub_sub
     (hG : G + o.hodgeStar hkl G = κ • ω - q - η) :
     |⟪ω, G⟫ / 2 - (κ / 2 - ⟪ω, q⟫ / 4)| ≤ √2 * ‖η‖ / 4 := by
@@ -284,7 +320,7 @@ theorem abs_inner_div_two_sub_le_of_add_hodgeStar_eq_smul_sub_sub
 
 end Component
 
-/-! ### The `ω`-component and the self-dual part -/
+/-! ### The $`\omega`-component and the self-dual part -/
 
 section SelfDual
 
@@ -295,9 +331,11 @@ variable {ω : ⋀[ℝ]^2 V} (hQ : ∀ v, Q v = -‖v‖ ^ 2) (hkl : 2 + 2 = fin
 
 include hQ hω hω₂ hφ hβ
 
-/-- **The `ω`-component of the curvature**: if `F + ⋆F = (r / 4) ω - q(√r (φ + β)) - η`, the
-large-parameter curvature equation for `F = i F_a`, then
-`⟪ω, F⟫ / 2 = (r / 8) (1 - ‖φ‖² + ‖β‖²) - ⟪ω, η⟫ / 4`. -/
+/-- *The {lean}`ω`-component of the curvature*: if
+$`F + \star F = (r / 4) \omega - q(\sqrt{r} (\varphi + \beta)) - \eta`, the large-parameter
+curvature equation for $`F = i F_a`, then
+$`\langle \omega, F \rangle / 2 = (r / 8) (1 - \|\varphi\|^2 + \|\beta\|^2) - \langle \omega, \eta \rangle / 4`.
+-/
 theorem inner_div_two_eq_of_add_hodgeStar_eq (hr : 0 ≤ r)
     (hF : F + o.hodgeStar hkl F =
       (r / 4) • ω - (quadraticTwoForm o ρ hkl (((√r : ℝ) : ℂ) • (φ + β)) : ⋀[ℝ]^2 V) - η) :
@@ -306,8 +344,10 @@ theorem inner_div_two_eq_of_add_hodgeStar_eq (hr : 0 ≤ r)
     inner_quadraticTwoForm_sqrt_smul_add o hQ hkl hφ hβ hr]
   ring
 
-/-- **The projected curvature equation**: if `F + ⋆F = (r / 4) ω - q(√r (φ + β)) - η`, then the
-`ω`-component `⟪ω, F⟫ / 2` is `(r / 8) (1 - ‖φ‖² + ‖β‖²)` up to `√2 ‖η‖ / 4`. -/
+/-- *The projected curvature equation*: if
+$`F + \star F = (r / 4) \omega - q(\sqrt{r} (\varphi + \beta)) - \eta`, then the {lean}`ω`-component
+{lean}`⟪ω, F⟫ / 2` is $`(r / 8) (1 - \|\varphi\|^2 + \|\beta\|^2)` up to $`\sqrt{2} \|\eta\| / 4`.
+-/
 theorem abs_inner_div_two_sub_le_of_add_hodgeStar_eq (hr : 0 ≤ r)
     (hF : F + o.hodgeStar hkl F =
       (r / 4) • ω - (quadraticTwoForm o ρ hkl (((√r : ℝ) : ℂ) • (φ + β)) : ⋀[ℝ]^2 V) - η) :
@@ -316,9 +356,11 @@ theorem abs_inner_div_two_sub_le_of_add_hodgeStar_eq (hr : 0 ≤ r)
   rw [← real_inner_comm ω, inner_quadraticTwoForm_sqrt_smul_add o hQ hkl hφ hβ hr]
   ring
 
-/-- **The self-dual curvature, squared**: if `F + ⋆F = (r / 4) ω - q(√r (φ + β)) - η`, then
-`‖F + ⋆F + η‖² ≤ (r² / 8) ((1 - ‖φ‖² + ‖β‖²)² + 4 ‖φ‖² ‖β‖²)`. The first term is the square of
-the `ω`-component and the second bounds the cross term `r q'(φ, β)`, which is orthogonal to `ω`. -/
+/-- *The self-dual curvature, squared*: if
+$`F + \star F = (r / 4) \omega - q(\sqrt{r} (\varphi + \beta)) - \eta`, then
+$`\|F + \star F + \eta\|^2 \le (r^2 / 8) ((1 - \|\varphi\|^2 + \|\beta\|^2)^2 + 4 \|\varphi\|^2 \|\beta\|^2)`.
+The first term is the square of the {lean}`ω`-component and the second bounds the cross term
+$`r q'(\varphi, \beta)`, which is orthogonal to {lean}`ω`. -/
 theorem norm_add_hodgeStar_add_sq_le (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v))
     (h₂ : finrank ℂ (positiveHalfSpinors o ρ) = 2) (hr : 0 ≤ r)
     (hF : F + o.hodgeStar hkl F =
@@ -343,10 +385,11 @@ theorem norm_add_hodgeStar_add_sq_le (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v
     mul_pow, hω₂, Real.norm_eq_abs, sq_abs]
   nlinarith
 
-/-- **The self-dual curvature bound**: if `F + ⋆F = (r / 4) ω - q(√r (φ + β)) - η` with `r ≥ 1`,
-`‖φ‖² + ‖β‖² ≤ 1 + K / r` and `‖β‖² ≤ (K / r) w₊ + K / r²`, where `w₊ = max (1 - ‖φ‖²) 0`, then
-the self-dual part `F⁺ = (F + ⋆F) / 2` satisfies
-`‖F⁺‖ ≤ (r / (4 √2)) w₊ + (K + 1) / (2 √2) + ‖η‖ / 2`. -/
+/-- *The self-dual curvature bound*: if
+$`F + \star F = (r / 4) \omega - q(\sqrt{r} (\varphi + \beta)) - \eta` with $`r \ge 1`,
+$`\|\varphi\|^2 + \|\beta\|^2 \le 1 + K / r` and $`\|\beta\|^2 \le (K / r) w_+ + K / r^2`, where
+$`w_+ = \max (1 - \|\varphi\|^2) 0`, then the self-dual part $`F^+ = (F + \star F) / 2` satisfies
+$`\|F^+\| \le (r / (4 \sqrt{2})) w_+ + (K + 1) / (2 \sqrt{2}) + \|\eta\| / 2`. -/
 theorem norm_smul_add_hodgeStar_le (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v))
     (h₂ : finrank ℂ (positiveHalfSpinors o ρ) = 2) (hr : 1 ≤ r) {K : ℝ}
     (hβK : ‖β‖ ^ 2 ≤ K / r * max (1 - ‖φ‖ ^ 2) 0 + K / r ^ 2)
@@ -379,10 +422,11 @@ theorem norm_smul_add_hodgeStar_le (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v))
         linarith
     _ = r / (4 * √2) * m + (K + 1) / (2 * √2) + ‖η‖ / 2 := by ring
 
-/-- **The `ω`-component is `r w₊ / 8` up to a bounded error**: if
-`F + ⋆F = (r / 4) ω - q(√r (φ + β)) - η` with `r ≥ 1`, `‖φ‖² + ‖β‖² ≤ 1 + K / r` and
-`‖β‖² ≤ (K / r) w₊ + K / r²`, where `w₊ = max (1 - ‖φ‖²) 0`, then
-`|⟪ω, F⟫ / 2 - r w₊ / 8| ≤ K / 4 + √2 ‖η‖ / 4`. -/
+/-- *The {lean}`ω`-component is $`r w_+ / 8` up to a bounded error*: if
+$`F + \star F = (r / 4) \omega - q(\sqrt{r} (\varphi + \beta)) - \eta` with $`r \ge 1`,
+$`\|\varphi\|^2 + \|\beta\|^2 \le 1 + K / r` and $`\|\beta\|^2 \le (K / r) w_+ + K / r^2`, where
+$`w_+ = \max (1 - \|\varphi\|^2) 0`, then
+$`|\langle \omega, F \rangle / 2 - r w_+ / 8| \le K / 4 + \sqrt{2} \|\eta\| / 4`. -/
 theorem abs_inner_div_two_sub_le (hr : 1 ≤ r) {K : ℝ}
     (hβK : ‖β‖ ^ 2 ≤ K / r * max (1 - ‖φ‖ ^ 2) 0 + K / r ^ 2)
     (hφβ : ‖φ‖ ^ 2 + ‖β‖ ^ 2 ≤ 1 + K / r)
@@ -416,13 +460,15 @@ theorem abs_inner_div_two_sub_le (hr : 1 ≤ r) {K : ℝ}
         rw [abs_neg, abs_div, abs_of_pos (by norm_num : (0 : ℝ) < 4)]
     _ ≤ K / 4 + √2 * ‖η‖ / 4 := by linarith
 
-/-- **The defect density is bounded by the `ω`-component**: if
-`F + ⋆F = (r / 4) ω - q(√r (φ + β)) - η` with `r > 0`, `K ≥ 0` and `‖φ‖² + ‖β‖² ≤ 1 + K / r`,
-then the defect density `δ = (r / 4) |1 - ‖φ‖² - ‖β‖²|` satisfies
-`δ ≤ ⟪ω, F⟫ + K / 2 + √2 ‖η‖ / 2`. Where `‖φ‖² + ‖β‖² ≤ 1` this is the formula for `⟪ω, F⟫` with
-the nonnegative term `(r / 2) ‖β‖²` dropped; elsewhere `δ ≤ K / 4` and
-`⟪ω, F⟫ ≥ -K / 4 - √2 ‖η‖ / 2`. This bounds the defect density by the Kähler component of `F`, as
-Taubes's monotonicity inequality for the defect energy requires. -/
+/-- *The defect density is bounded by the {lean}`ω`-component*: if
+$`F + \star F = (r / 4) \omega - q(\sqrt{r} (\varphi + \beta)) - \eta` with $`r > 0`, $`K \ge 0` and
+$`\|\varphi\|^2 + \|\beta\|^2 \le 1 + K / r`, then the defect density
+$`\delta = (r / 4) |1 - \|\varphi\|^2 - \|\beta\|^2|` satisfies
+$`\delta \le \langle \omega, F \rangle + K / 2 + \sqrt{2} \|\eta\| / 2`. Where
+$`\|\varphi\|^2 + \|\beta\|^2 \le 1` this is the formula for {lean}`⟪ω, F⟫` with the nonnegative
+term $`(r / 2) \|\beta\|^2` dropped; elsewhere $`\delta \le K / 4` and
+{lean}`⟪ω, F⟫ ≥ -K / 4 - √2 * ‖η‖ / 2`. This bounds the defect density by the Kähler component of
+{lean}`F`, as Taubes's monotonicity inequality for the defect energy requires. -/
 theorem div_mul_abs_one_sub_sub_le_inner_add (hr : 0 < r) {K : ℝ} (hK : 0 ≤ K)
     (hφβ : ‖φ‖ ^ 2 + ‖β‖ ^ 2 ≤ 1 + K / r)
     (hF : F + o.hodgeStar hkl F =
@@ -445,11 +491,12 @@ variable {e : OrthonormalBasis (Fin 4) ℝ V} {J : AlmostComplexStructure V}
 
 include h₀ h₂₃ hQ he hφ hβ
 
-/-- **The refined anti-self-dual curvature bound, exact form**: if
-`F + ⋆F = (r / 4) ω - q(√r (φ + β)) - η` for the Kähler two-vector `ω` of `J`, and the Hermitian
-part `B(v, w) = (F(v, J w) + F(w, J v)) / 2` of `F` satisfies `B ≥ -C g`, then the anti-self-dual
-part `F⁻ = (F - ⋆F) / 2` satisfies
-`‖F⁻‖ ≤ (r / (4 √2)) (1 - ‖φ‖² + ‖β‖²) - ⟪ω, η⟫ / (2 √2) + √2 C`. -/
+/-- *The refined anti-self-dual curvature bound, exact form*: if
+$`F + \star F = (r / 4) \omega - q(\sqrt{r} (\varphi + \beta)) - \eta` for the Kähler two-vector
+$`\omega` of {lean}`J`, and the Hermitian part $`B(v, w) = (F(v, J w) + F(w, J v)) / 2` of {lean}`F`
+satisfies $`B \ge -C g`, then the anti-self-dual part $`F^- = (F - \star F) / 2` satisfies
+$`\|F^-\| \le (r / (4 \sqrt{2})) (1 - \|\varphi\|^2 + \|\beta\|^2) - \langle \omega, \eta \rangle / (2 \sqrt{2}) + \sqrt{2} C`.
+-/
 theorem norm_smul_sub_hodgeStar_le_of_forall_le_hermitianForm (hr : 0 ≤ r)
     (hF : F + o.hodgeStar hkl F = (r / 4) • J.kahlerForm -
       (quadraticTwoForm o ρ hkl (((√r : ℝ) : ℂ) • (φ + β)) : ⋀[ℝ]^2 V) - η)
@@ -469,11 +516,12 @@ theorem norm_smul_sub_hodgeStar_le_of_forall_le_hermitianForm (hr : 0 ≤ r)
         rw [Real.sq_sqrt zero_le_two]
         ring
 
-/-- **The anti-self-dual curvature bound for every nonnegative parameter**: if
-`F + ⋆F = (r / 4) ω - q(√r (φ + β)) - η` for the Kähler two-vector `ω` of `J`, with `r ≥ 0`, and
-the Hermitian part of `F` satisfies `B ≥ -C g`, then the anti-self-dual part
-`F⁻ = (F - ⋆F) / 2` satisfies `‖F⁻‖ ≤ (r / (4 √2)) (w₊ + ‖β‖²) + ‖η‖ / 2 + √2 C`, where
-`w₊ = max (1 - ‖φ‖²) 0`. -/
+/-- *The anti-self-dual curvature bound for every nonnegative parameter*: if
+$`F + \star F = (r / 4) \omega - q(\sqrt{r} (\varphi + \beta)) - \eta` for the Kähler two-vector
+$`\omega` of {lean}`J`, with $`r \ge 0`, and the Hermitian part of {lean}`F` satisfies
+$`B \ge -C g`, then the anti-self-dual part $`F^- = (F - \star F) / 2` satisfies
+$`\|F^-\| \le (r / (4 \sqrt{2})) (w_+ + \|\beta\|^2) + \|\eta\| / 2 + \sqrt{2} C`, where
+$`w_+ = \max (1 - \|\varphi\|^2) 0`. -/
 theorem norm_smul_sub_hodgeStar_le_mul_max_add (hr : 0 ≤ r)
     (hF : F + o.hodgeStar hkl F = (r / 4) • J.kahlerForm -
       (quadraticTwoForm o ρ hkl (((√r : ℝ) : ℂ) • (φ + β)) : ⋀[ℝ]^2 V) - η)
@@ -496,11 +544,12 @@ theorem norm_smul_sub_hodgeStar_le_mul_max_add (hr : 0 ≤ r)
     nlinarith [Real.sq_sqrt (zero_le_two : (0 : ℝ) ≤ 2)]
   linarith [neg_div (2 * √2) ⟪J.kahlerForm, η⟫]
 
-/-- **The refined anti-self-dual curvature bound**: if `F + ⋆F = (r / 4) ω - q(√r (φ + β)) - η`
-for the Kähler two-vector `ω` of `J`, with `r ≥ 1` and `‖β‖² ≤ (K / r) w₊ + K / r²`, where
-`w₊ = max (1 - ‖φ‖²) 0`, and the Hermitian part of `F` satisfies `B ≥ -C g`, then the
-anti-self-dual part `F⁻ = (F - ⋆F) / 2` satisfies
-`‖F⁻‖ ≤ (r / (4 √2)) w₊ + K / (2 √2) + ‖η‖ / 2 + √2 C`. -/
+/-- *The refined anti-self-dual curvature bound*: if
+$`F + \star F = (r / 4) \omega - q(\sqrt{r} (\varphi + \beta)) - \eta` for the Kähler two-vector
+$`\omega` of {lean}`J`, with $`r \ge 1` and $`\|\beta\|^2 \le (K / r) w_+ + K / r^2`, where
+$`w_+ = \max (1 - \|\varphi\|^2) 0`, and the Hermitian part of {lean}`F` satisfies $`B \ge -C g`,
+then the anti-self-dual part $`F^- = (F - \star F) / 2` satisfies
+$`\|F^-\| \le (r / (4 \sqrt{2})) w_+ + K / (2 \sqrt{2}) + \|\eta\| / 2 + \sqrt{2} C`. -/
 theorem norm_smul_sub_hodgeStar_le (hr : 1 ≤ r) {K : ℝ}
     (hβK : ‖β‖ ^ 2 ≤ K / r * max (1 - ‖φ‖ ^ 2) 0 + K / r ^ 2)
     (hF : F + o.hodgeStar hkl F = (r / 4) • J.kahlerForm -
@@ -519,21 +568,22 @@ theorem norm_smul_sub_hodgeStar_le (hr : 1 ≤ r) {K : ℝ}
   linarith
 
 omit hQ hφ hβ in
-/-- **The Hermitian part is bounded above by the defect density, from the projected equation**:
-let `F` be a two-vector whose `ω`-component `c = ⟪ω, F⟫ / 2` is `(r / 8) (1 - a + b)` up to `P`,
-for the Kähler two-vector `ω` of `J`, with `r ≥ 1`, `0 ≤ b` and `r b ≤ B`, and whose
-anti-self-dual part `F⁻ = (F - ⋆F) / 2` satisfies `‖F⁻‖ ≤ (r / (4 √2)) (1 + C / √r) w₊ + K₀` with
-`C ≥ 0`, where `w₊ = max (1 - a) 0`. Then the Hermitian part `h_F(v, v) = F(v, J v)` of `F`
-satisfies
+/-- *The Hermitian part is bounded above by the defect density, from the projected equation*: let
+{lean}`F` be a two-vector whose $`\omega`-component $`c = \langle \omega, F \rangle / 2` is
+{lean}`r / 8 * (1 - a + b)` up to {lean}`P`, for the Kähler two-vector $`\omega` of {lean}`J`, with
+$`r \ge 1`, $`0 \le b` and $`r b \le B`, and whose anti-self-dual part $`F^- = (F - \star F) / 2`
+satisfies $`\|F^-\| \le (r / (4 \sqrt{2})) (1 + C / \sqrt{r}) w_+ + K_0` with $`C \ge 0`, where
+$`w_+ = \max (1 - a) 0`. Then the Hermitian part $`h_F(v, v) = F(v, J v)` of {lean}`F` satisfies
 
-`h_F(v, v) ≤ ((1 + C / √r) δ + (1 + C) B / 4 + B / 8 + P + K₀ / √2) ‖v‖²`,
-`δ = (r / 4) |1 - a - b|`.
+$`h_F(v, v) \le ((1 + C / \sqrt{r}) \delta + (1 + C) B / 4 + B / 8 + P + K_0 / \sqrt{2}) \|v\|^2`,
+$`\delta = (r / 4) |1 - a - b|`.
 
-The largest value of `h_F` on the unit sphere is `c + ‖F⁻‖ / √2`
-(`TauCeti.AlmostComplexStructure.abs_hermitianForm_apply_self_sub_le`), the bound on `‖F⁻‖`
-bounds `‖F⁻‖ / √2` by `(1 + C / √r) r w₊ / 8 + K₀ / √2`, and `r w₊ / 4 ≤ δ + r b / 4`. With
-`a = |α|²` and `b = |β|²` this is the bound on the Hermitian part in Taubes's monotonicity
-inequality for the defect energy; it uses only the `ω`-component of the curvature equation. -/
+The largest value of $`h_F` on the unit sphere is $`c + \|F^-\| / \sqrt{2}`
+({name}`TauCeti.AlmostComplexStructure.abs_hermitianForm_apply_self_sub_le`), the bound on
+$`\|F^-\|` bounds $`\|F^-\| / \sqrt{2}` by $`(1 + C / \sqrt{r}) r w_+ / 8 + K_0 / \sqrt{2}`, and
+$`r w_+ / 4 \le \delta + r b / 4`. With $`a = |\alpha|^2` and $`b = |\beta|^2` this is the bound on
+the Hermitian part in Taubes's monotonicity inequality for the defect energy; it uses only the
+$`\omega`-component of the curvature equation. -/
 theorem hermitianForm_apply_self_le_of_abs_inner_div_two_sub_le {a b B P K₀ C : ℝ} (hr : 1 ≤ r)
     (hb : 0 ≤ b) (hC : 0 ≤ C) (hc : |⟪J.kahlerForm, F⟫ / 2 - r / 8 * (1 - a + b)| ≤ P)
     (hrb : r * b ≤ B)
@@ -572,20 +622,22 @@ theorem hermitianForm_apply_self_le_of_abs_inner_div_two_sub_le {a b B P K₀ C 
   refine hB.trans (mul_le_mul_of_nonneg_right ?_ (sq_nonneg _))
   nlinarith [mul_nonneg hC hB0]
 
-/-- **The Hermitian part is bounded above by the defect density**: if
-`F + ⋆F = (r / 4) ω - q(√r (φ + β)) - η` for the Kähler two-vector `ω` of `J`, with `r ≥ 1`,
-`‖β‖² ≤ (K / r) w₊ + K / r²`, where `w₊ = max (1 - ‖φ‖²) 0`, and Taubes's coarse anti-self-dual
-bound `‖F⁻‖ ≤ (r / (4 √2)) (1 + C / √r) w₊ + C` with `C ≥ 0`, where `F⁻ = (F - ⋆F) / 2`, then the
-Hermitian part `h_F(v, v) = F(v, J v)` of `F` satisfies
+/-- *The Hermitian part is bounded above by the defect density*: if
+$`F + \star F = (r / 4) \omega - q(\sqrt{r} (\varphi + \beta)) - \eta` for the Kähler two-vector
+$`\omega` of {lean}`J`, with $`r \ge 1`, $`\|\beta\|^2 \le (K / r) w_+ + K / r^2`, where
+$`w_+ = \max (1 - \|\varphi\|^2) 0`, and Taubes's coarse anti-self-dual bound
+$`\|F^-\| \le (r / (4 \sqrt{2})) (1 + C / \sqrt{r}) w_+ + C` with $`C \ge 0`, where
+$`F^- = (F - \star F) / 2`, then the Hermitian part $`h_F(v, v) = F(v, J v)` of {lean}`F` satisfies
 
-`h_F(v, v) ≤ ((1 + C / √r) δ + (1 + C) K + √2 ‖η‖ / 2 + C) ‖v‖²`,  `δ = (r / 4) |1 - ‖φ‖² - ‖β‖²|`.
+$`h_F(v, v) \le ((1 + C / \sqrt{r}) \delta + (1 + C) K + \sqrt{2} \|\eta\| / 2 + C) \|v\|^2`,
+$`\delta = (r / 4) |1 - \|\varphi\|^2 - \|\beta\|^2|`.
 
-This is the case `P = √2 ‖η‖ / 4`, `B = 2 K` of
-`TauCeti.SeibergWitten.hermitianForm_apply_self_le_of_abs_inner_div_two_sub_le`: the curvature
-equation gives the projected equation (`abs_inner_div_two_sub_le_of_add_hodgeStar_eq`) and the
-bound on `‖β‖²` gives `r ‖β‖² ≤ 2 K` (`mul_le_two_mul_of_le_div_mul_add_div`). This is the bound on
-the Hermitian part in Taubes's monotonicity inequality for the defect energy, with the factor
-`1 + κ = 1 + C r^(-1/2)`. -/
+This is the case $`P = \sqrt{2} \|\eta\| / 4`, $`B = 2 K` of
+{name}`TauCeti.SeibergWitten.hermitianForm_apply_self_le_of_abs_inner_div_two_sub_le`: the curvature
+equation gives the projected equation ({name}`abs_inner_div_two_sub_le_of_add_hodgeStar_eq`) and the
+bound on $`\|\beta\|^2` gives $`r \|\beta\|^2 \le 2 K`
+({name}`mul_le_two_mul_of_le_div_mul_add_div`). This is the bound on the Hermitian part in Taubes's
+monotonicity inequality for the defect energy, with the factor $`1 + \kappa = 1 + C r^{-1/2}`. -/
 theorem hermitianForm_apply_self_le_of_add_hodgeStar_eq (hr : 1 ≤ r) {K : ℝ}
     (hβK : ‖β‖ ^ 2 ≤ K / r * max (1 - ‖φ‖ ^ 2) 0 + K / r ^ 2)
     (hF : F + o.hodgeStar hkl F = (r / 4) • J.kahlerForm -
@@ -609,14 +661,15 @@ theorem hermitianForm_apply_self_le_of_add_hodgeStar_eq (hr : 1 ≤ r) {K : ℝ}
   have hη : 0 ≤ √2 * ‖η‖ := by positivity
   nlinarith [mul_nonneg hC hK]
 
-/-- **The full curvature bound**: if `F + ⋆F = (r / 4) ω - q(√r (φ + β)) - η` for the Kähler
-two-vector `ω` of `J`, with `r ≥ 1`, `‖φ‖² + ‖β‖² ≤ 1 + K / r` and
-`‖β‖² ≤ (K / r) w₊ + K / r²`, where `w₊ = max (1 - ‖φ‖²) 0`, and the Hermitian part of `F`
-satisfies `B ≥ -C g`, then
-`‖F‖ ≤ (r / (2 √2)) w₊ + (2 K + 1) / (2 √2) + ‖η‖ + √2 C`.
-This is the sum of the self-dual and anti-self-dual bounds, since `F = F⁺ + F⁻`. Thus, for
-bounded `K`, `C` and `η`, `F` is bounded independently of `r` where `w₊ = O(1 / r)`, and is of
-size `r` only where `w₊` is not small. -/
+/-- *The full curvature bound*: if
+$`F + \star F = (r / 4) \omega - q(\sqrt{r} (\varphi + \beta)) - \eta` for the Kähler two-vector
+$`\omega` of {lean}`J`, with $`r \ge 1`, $`\|\varphi\|^2 + \|\beta\|^2 \le 1 + K / r` and
+$`\|\beta\|^2 \le (K / r) w_+ + K / r^2`, where $`w_+ = \max (1 - \|\varphi\|^2) 0`, and the
+Hermitian part of {lean}`F` satisfies $`B \ge -C g`, then
+$`\|F\| \le (r / (2 \sqrt{2})) w_+ + (2 K + 1) / (2 \sqrt{2}) + \|\eta\| + \sqrt{2} C`. This is the
+sum of the self-dual and anti-self-dual bounds, since $`F = F^+ + F^-`. Thus, for bounded {lean}`K`,
+{lean}`C` and {lean}`η`, {lean}`F` is bounded independently of {lean}`r` where $`w_+ = O(1 / r)`,
+and is of size {lean}`r` only where $`w_+` is not small. -/
 theorem norm_le_of_add_hodgeStar_eq (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v))
     (h₂ : finrank ℂ (positiveHalfSpinors o ρ) = 2) (hr : 1 ≤ r) {K : ℝ}
     (hβK : ‖β‖ ^ 2 ≤ K / r * max (1 - ‖φ‖ ^ 2) 0 + K / r ^ 2)
@@ -639,13 +692,15 @@ theorem norm_le_of_add_hodgeStar_eq (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)
         field_simp
         ring
 
-/-- **The full curvature bound by the defect density**: if
-`F + ⋆F = (r / 4) ω - q(√r (φ + β)) - η` for the Kähler two-vector `ω` of `J`, with `r ≥ 1`,
-`‖φ‖² + ‖β‖² ≤ 1 + K / r` and `‖β‖² ≤ (K / r) w₊ + K / r²`, where `w₊ = max (1 - ‖φ‖²) 0`, and
-Taubes's coarse anti-self-dual bound `‖F⁻‖ ≤ (r / (4 √2)) (1 + C / √r) w₊ + C` holds with
-`C ≥ 0`, where `F⁻ = (F - ⋆F) / 2`, then
+/-- *The full curvature bound by the defect density*: if
+$`F + \star F = (r / 4) \omega - q(\sqrt{r} (\varphi + \beta)) - \eta` for the Kähler two-vector
+$`\omega` of {lean}`J`, with $`r \ge 1`, $`\|\varphi\|^2 + \|\beta\|^2 \le 1 + K / r` and
+$`\|\beta\|^2 \le (K / r) w_+ + K / r^2`, where $`w_+ = \max (1 - \|\varphi\|^2) 0`, and Taubes's
+coarse anti-self-dual bound $`\|F^-\| \le (r / (4 \sqrt{2})) (1 + C / \sqrt{r}) w_+ + C` holds with
+$`C \ge 0`, where $`F^- = (F - \star F) / 2`, then
 
-`‖F‖ ≤ (2 + C) δ + (2 + C) (K + 1) + ‖η‖`,  `δ = (r / 4) |1 - ‖φ‖² - ‖β‖²|`.
+$`\|F\| \le (2 + C) \delta + (2 + C) (K + 1) + \|\eta\|`,
+$`\delta = (r / 4) |1 - \|\varphi\|^2 - \|\beta\|^2|`.
 
 So the whole curvature, not only its Hermitian part, is bounded by a fixed multiple of the defect
 density up to a constant. This is the form in which the curvature enters when the almost complex
@@ -692,14 +747,16 @@ theorem norm_le_of_add_hodgeStar_eq_of_norm_smul_sub_hodgeStar_le
   have hδ : 0 ≤ δ := mul_nonneg (by linarith) (abs_nonneg _)
   nlinarith [mul_le_mul_of_nonneg_left hw hC, norm_nonneg η, hδ]
 
-/-- **The anti-`J`-invariant part of the curvature is the cross term.** If
-`F + ⋆F = (r / 4) ω - q(√r (φ + β)) - η` for the Kähler two-vector `ω` of `J`, then
+/-- *The anti-{lean}`J`-invariant part of the curvature is the cross term.* If
+$`F + \star F = (r / 4) \omega - q(\sqrt{r} (\varphi + \beta)) - \eta` for the Kähler two-vector
+$`\omega` of {lean}`J`, then
 
-`D_J² F = 2 r q'(φ, β) - D_J² η / 2`,
+$`D_J^2 F = 2 r q'(\varphi, \beta) - D_J^2 \eta / 2`,
 
-where `-D_J² / 4` is the projection onto the anti-`J`-invariant two-forms. Indeed the
-anti-self-dual part of `F` is `J`-invariant, `q(√r (φ + β))` differs from `r q'(φ, β)` by a multiple
-of `ω`, which is `J`-invariant, and `D_J² = -4` on the self-dual forms orthogonal to `ω`. -/
+where $`-D_J^2 / 4` is the projection onto the anti-{lean}`J`-invariant two-forms. Indeed the
+anti-self-dual part of {lean}`F` is {lean}`J`-invariant, $`q(\sqrt{r} (\varphi + \beta))` differs
+from $`r q'(\varphi, \beta)` by a multiple of $`\omega`, which is {lean}`J`-invariant, and
+$`D_J^2 = -4` on the self-dual forms orthogonal to $`\omega`. -/
 theorem lieMap_lieMap_eq_of_add_hodgeStar_eq
     (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v))
     (h₂ : finrank ℂ (positiveHalfSpinors o ρ) = 2) (hr : 0 ≤ r)
@@ -740,15 +797,17 @@ theorem lieMap_lieMap_eq_of_add_hodgeStar_eq
   simp only [map_sub, map_neg, map_smul, hDω, hX, smul_zero, neg_zero, zero_sub]
   module
 
-/-- **The size of the anti-`J`-invariant part of the curvature.** If
-`F + ⋆F = (r / 4) ω - q(√r (φ + β)) - η` for the Kähler two-vector `ω` of `J`, then
+/-- *The size of the anti-{lean}`J`-invariant part of the curvature.* If
+$`F + \star F = (r / 4) \omega - q(\sqrt{r} (\varphi + \beta)) - \eta` for the Kähler two-vector
+$`\omega` of {lean}`J`, then
 
-`‖D_J² F‖ ≤ √2 r ‖φ‖ ‖β‖ + 2 ‖η‖`,
+$`\|D_J^2 F\| \le \sqrt{2} r \|\varphi\| \|\beta\| + 2 \|\eta\|`,
 
-so the anti-`J`-invariant part `-D_J² F / 4` of `F` is at most `r ‖φ‖ ‖β‖ / (2 √2) + ‖η‖ / 2`:
-it is `-(r / 2) q'(φ, β)`, of norm at most `r ‖φ‖ ‖β‖ / (2 √2)`
-(`TauCeti.SeibergWitten.norm_quadraticTwoFormPolar_le`), minus half the anti-`J`-invariant part
-of `η` (`lieMap_lieMap_eq_of_add_hodgeStar_eq`). -/
+so the anti-{lean}`J`-invariant part $`-D_J^2 F / 4` of {lean}`F` is at most
+$`r \|\varphi\| \|\beta\| / (2 \sqrt{2}) + \|\eta\| / 2`: it is $`-(r / 2) q'(\varphi, \beta)`, of
+norm at most $`r \|\varphi\| \|\beta\| / (2 \sqrt{2})`
+({name}`TauCeti.SeibergWitten.norm_quadraticTwoFormPolar_le`), minus half the
+anti-{lean}`J`-invariant part of {lean}`η` ({name}`lieMap_lieMap_eq_of_add_hodgeStar_eq`). -/
 theorem norm_lieMap_lieMap_le_of_add_hodgeStar_eq
     (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v))
     (h₂ : finrank ℂ (positiveHalfSpinors o ρ) = 2) (hr : 0 ≤ r)
@@ -772,16 +831,17 @@ theorem norm_lieMap_lieMap_le_of_add_hodgeStar_eq
   have := mul_le_mul_of_nonneg_left h1 (by positivity : (0 : ℝ) ≤ 2 * r)
   linarith
 
-/-- **The anti-`J`-invariant part of the curvature form.** If
-`F + ⋆F = (r / 4) ω - q(√r (φ + β)) - η` for the Kähler two-vector `ω` of `J`, then the form
-`G = ⟪F, · ∧ ·⟫` of `F` and its pullback `J^* G = G(J ·, J ·)` satisfy
+/-- *The anti-{lean}`J`-invariant part of the curvature form.* If
+$`F + \star F = (r / 4) \omega - q(\sqrt{r} (\varphi + \beta)) - \eta` for the Kähler two-vector
+$`\omega` of {lean}`J`, then the form $`G = \langle F, \cdot \wedge \cdot \rangle` of {lean}`F` and
+its pullback $`J^* G = G(J \cdot, J \cdot)` satisfy
 
-`‖G - J^* G‖ ≤ r ‖φ‖ ‖β‖ / √2 + ‖η‖`
+$`\|G - J^* G\| \le r \|\varphi\| \|\beta\| / \sqrt{2} + \|\eta\|`
 
-in comass. With `F = i F_a` and `φ = α u₀`, this is the anti-`J`-invariant curvature
-`‖F_a - J^* F_a‖` that bounds the Newton defects of the slices of the cutoff current
-(`TauCeti.SeibergWitten.norm_cutoffCurrent_sub_compContinuousLinearMap_le_of_norm_sub_le`): it is
-of size `r |α| |β|`, small where `β` is. -/
+in comass. With $`F = i F_a` and $`\varphi = \alpha u_0`, this is the anti-{lean}`J`-invariant
+curvature $`\|F_a - J^* F_a\|` that bounds the Newton defects of the slices of the cutoff current
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.NewtonDefect")}`TauCeti.SeibergWitten.norm_cutoffCurrent_sub_compContinuousLinearMap_le_of_norm_sub_le`):
+it is of size $`r |\alpha| |\beta|`, small where {lean}`β` is. -/
 theorem norm_alternatingFormEquiv_sub_compContinuousLinearMap_le_of_add_hodgeStar_eq
     (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v))
     (h₂ : finrank ℂ (positiveHalfSpinors o ρ) = 2) (hr : 0 ≤ r)
@@ -800,16 +860,17 @@ theorem norm_alternatingFormEquiv_sub_compContinuousLinearMap_le_of_add_hodgeSta
     grind
   linarith
 
-/-- **The anti-`J`-invariant part of the curvature form under the coarse bounds.** Let
-`F + ⋆F = (r / 4) ω - q(√r (φ + β)) - η` for the Kähler two-vector `ω` of `J`, with `r ≥ 1`, and
-suppose `‖φ‖² ≤ 1 + K / r`, a consequence of Taubes's coarse bound `‖φ‖² + ‖β‖² ≤ 1 + K / r`, and
-`‖β‖² ≤ (K / r) w₊ + K / r²`, where `w₊ = max (1 - ‖φ‖²) 0`. Then the form `G = ⟪F, · ∧ ·⟫` of `F`
-satisfies
+/-- *The anti-{lean}`J`-invariant part of the curvature form under the coarse bounds.* Let
+$`F + \star F = (r / 4) \omega - q(\sqrt{r} (\varphi + \beta)) - \eta` for the Kähler two-vector
+$`\omega` of {lean}`J`, with $`r \ge 1`, and suppose $`\|\varphi\|^2 \le 1 + K / r`, a consequence
+of Taubes's coarse bound $`\|\varphi\|^2 + \|\beta\|^2 \le 1 + K / r`, and
+$`\|\beta\|^2 \le (K / r) w_+ + K / r^2`, where $`w_+ = \max (1 - \|\varphi\|^2) 0`. Then the form
+$`G = \langle F, \cdot \wedge \cdot \rangle` of {lean}`F` satisfies
 
-`‖G - J^* G‖ ≤ √(K r w₊ / 2) + √((K + 2 K²) / 2) + ‖η‖`.
+$`\|G - J^* G\| \le \sqrt{K r w_+ / 2} + \sqrt{(K + 2 K^2) / 2} + \|\eta\|`.
 
-So the anti-`J`-invariant curvature is `O(√(r w₊) + 1)`: of size `√r` at most, and bounded
-independently of `r` wherever `w₊ = O(1 / r)`. -/
+So the anti-{lean}`J`-invariant curvature is $`O(\sqrt{r w_+} + 1)`: of size $`\sqrt{r}` at most,
+and bounded independently of {lean}`r` wherever $`w_+ = O(1 / r)`. -/
 theorem norm_alternatingFormEquiv_sub_compContinuousLinearMap_le_sqrt
     (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v))
     (h₂ : finrank ℂ (positiveHalfSpinors o ρ) = 2) (hr : 1 ≤ r) {K : ℝ}
@@ -847,18 +908,20 @@ theorem norm_alternatingFormEquiv_sub_compContinuousLinearMap_le_sqrt
     _ ≤ √(K * r * w / 2) + √((K + 2 * K ^ 2) / 2) :=
       Real.sqrt_add_le_add_sqrt _ _
 
-/-- **The coarse lower bound on the Hermitian part of the curvature.** Let
-`F + ⋆F = (r / 4) ω - q(√r (φ + β)) - η` for the Kähler two-vector `ω` of `J`, with `r ≥ 1`, and
-suppose Taubes's coarse bounds `‖φ‖² + ‖β‖² ≤ 1 + K / r`, `‖β‖² ≤ (K / r) w₊ + K / r²` and
-`‖F⁻‖ ≤ (r / (4 √2)) (1 + C / √r) w₊ + C`, where `w₊ = max (1 - ‖φ‖²) 0` and
-`F⁻ = (F - ⋆F) / 2`. Then the Hermitian form `B(v, v) = F(v, J v)` satisfies
+/-- *The coarse lower bound on the Hermitian part of the curvature.* Let
+$`F + \star F = (r / 4) \omega - q(\sqrt{r} (\varphi + \beta)) - \eta` for the Kähler two-vector
+$`\omega` of {lean}`J`, with $`r \ge 1`, and suppose Taubes's coarse bounds
+$`\|\varphi\|^2 + \|\beta\|^2 \le 1 + K / r`, $`\|\beta\|^2 \le (K / r) w_+ + K / r^2` and
+$`\|F^-\| \le (r / (4 \sqrt{2})) (1 + C / \sqrt{r}) w_+ + C`, where
+$`w_+ = \max (1 - \|\varphi\|^2) 0` and $`F^- = (F - \star F) / 2`. Then the Hermitian form
+$`B(v, v) = F(v, J v)` satisfies
 
-`B(v, v) ≥ -(C √r w₊ / 8 + C / √2 + K / 4 + √2 ‖η‖ / 4) ‖v‖²`.
+$`B(v, v) \ge -(C \sqrt{r} w_+ / 8 + C / \sqrt{2} + K / 4 + \sqrt{2} \|\eta\| / 4) \|v\|^2`.
 
-Indeed the smallest eigenvalue of `B` is `⟪ω, F⟫ / 2 - ‖F⁻‖ / √2`
-(`TauCeti.AlmostComplexStructure.abs_hermitianForm_apply_self_sub_le`), and
-`⟪ω, F⟫ / 2 = r w₊ / 8 + O(1)` (`abs_inner_div_two_sub_le`), so the coarse anti-self-dual bound
-only allows a negative part of size `O(√r)`. -/
+Indeed the smallest eigenvalue of $`B` is $`\langle \omega, F \rangle / 2 - \|F^-\| / \sqrt{2}`
+({name}`TauCeti.AlmostComplexStructure.abs_hermitianForm_apply_self_sub_le`), and
+$`\langle \omega, F \rangle / 2 = r w_+ / 8 + O(1)` ({name}`abs_inner_div_two_sub_le`), so the
+coarse anti-self-dual bound only allows a negative part of size $`O(\sqrt{r})`. -/
 theorem neg_mul_norm_sq_le_inner_ιMulti_of_add_hodgeStar_eq (hr : 1 ≤ r) {K : ℝ}
     (hβK : ‖β‖ ^ 2 ≤ K / r * max (1 - ‖φ‖ ^ 2) 0 + K / r ^ 2)
     (hφβ : ‖φ‖ ^ 2 + ‖β‖ ^ 2 ≤ 1 + K / r)
@@ -887,20 +950,21 @@ theorem neg_mul_norm_sq_le_inner_ιMulti_of_add_hodgeStar_eq (hr : 1 ≤ r) {K :
     (abs_le.1 (AlmostComplexStructure.abs_hermitianForm_apply_self_sub_le h₀ h₂₃ hkl he F v)).1
   nlinarith [mul_le_mul_of_nonneg_right hmin (sq_nonneg ‖v‖)]
 
-/-- **The coarse distance of the curvature to the positive cone.** Let
-`F + ⋆F = (r / 4) ω - q(√r (φ + β)) - η` for the Kähler two-vector `ω` of `J`, with `r ≥ 1`, and
-suppose Taubes's coarse bounds `‖φ‖² + ‖β‖² ≤ 1 + K / r`, `‖β‖² ≤ (K / r) w₊ + K / r²` and
-`‖F⁻‖ ≤ (r / (4 √2)) (1 + C / √r) w₊ + C`, where `w₊ = max (1 - ‖φ‖²) 0`,
-`F⁻ = (F - ⋆F) / 2` and `C ≥ 0`. Then the distance from `F` to the cone of positive
-`(1,1)`-forms satisfies
+/-- *The coarse distance of the curvature to the positive cone.* Let
+$`F + \star F = (r / 4) \omega - q(\sqrt{r} (\varphi + \beta)) - \eta` for the Kähler two-vector
+$`\omega` of {lean}`J`, with $`r \ge 1`, and suppose Taubes's coarse bounds
+$`\|\varphi\|^2 + \|\beta\|^2 \le 1 + K / r`, $`\|\beta\|^2 \le (K / r) w_+ + K / r^2` and
+$`\|F^-\| \le (r / (4 \sqrt{2})) (1 + C / \sqrt{r}) w_+ + C`, where
+$`w_+ = \max (1 - \|\varphi\|^2) 0`, $`F^- = (F - \star F) / 2` and $`C \ge 0`. Then the distance
+from {lean}`F` to the cone of positive $`(1,1)`-forms satisfies
 
-`dist(F, positiveCone) ≤ r ‖φ‖ ‖β‖ / (2 √2) + C √r w₊ / (4 √2) + C + K / (2 √2) + ‖η‖`.
+$`\operatorname{dist}(F, \operatorname{positiveCone}) \le r \|\varphi\| \|\beta\| / (2 \sqrt{2}) + C \sqrt{r} w_+ / (4 \sqrt{2}) + C + K / (2 \sqrt{2}) + \|\eta\|`.
 
-The first term bounds the anti-`J`-invariant part, which is `r q'(φ, β)` up to `η`
-(`lieMap_lieMap_eq_of_add_hodgeStar_eq`); the second is the negative part `O(√r)` of the
-Hermitian form `B(v, v) = F(v, J v)` allowed by the coarse anti-self-dual bound
-(`neg_mul_norm_sq_le_inner_ιMulti_of_add_hodgeStar_eq`). Both are large only where `|α|` is
-small. -/
+The first term bounds the anti-{lean}`J`-invariant part, which is $`r q'(\varphi, \beta)` up to
+{lean}`η` ({name}`lieMap_lieMap_eq_of_add_hodgeStar_eq`); the second is the negative part
+$`O(\sqrt{r})` of the Hermitian form $`B(v, v) = F(v, J v)` allowed by the coarse anti-self-dual
+bound ({name}`neg_mul_norm_sq_le_inner_ιMulti_of_add_hodgeStar_eq`). Both are large only where
+$`|\alpha|` is small. -/
 theorem infDist_positiveCone_le_of_add_hodgeStar_eq
     (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v))
     (h₂ : finrank ℂ (positiveHalfSpinors o ρ) = 2) (hr : 1 ≤ r) {K : ℝ}

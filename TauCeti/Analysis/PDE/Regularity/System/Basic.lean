@@ -8,37 +8,46 @@ module
 public import TauCeti.Analysis.PDE.Regularity.HigherOrder
 public import TauCeti.Analysis.Sobolev.Wkp.ContDiffRepresentative
 import TauCeti.MeasureTheory.Function.LocalRepresentative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interior smoothness for weakly coupled elliptic systems
 
-Let `a` be uniformly elliptic on an open set `Ω` of Euclidean space, with entries smooth on `Ω`,
-and let `b_{αβ}` and `c_{αβ}` be smooth on `Ω`, for indices `α, β` in a finite type. A family
-`u_β ∈ H¹(Ω)` is a weak solution of the weakly coupled system
+Let $`a` be uniformly elliptic on an open set $`\Omega` of Euclidean space, with entries smooth on
+$`\Omega`, and let $`b_{\alpha\beta}` and $`c_{\alpha\beta}` be smooth on $`\Omega`, for indices
+$`\alpha, \beta` in a finite type. A family $`u_{\beta} \in H^1(\Omega)` is a weak solution of the
+weakly coupled system
 
-`-∂ᵢ(aⁱʲ ∂ⱼu_β) = ∑_α (⟪b_{αβ}, ∇u_α⟫ + c_{αβ} u_α)` in `Ω`
+$`-\partial_i(a^{ij} \partial_j u_{\beta}) = \sum_{\alpha} (\langle b_{\alpha\beta}, \nabla u_{\alpha}\rangle + c_{\alpha\beta} u_{\alpha})`
+in $`\Omega`
 
-if `∫_Ω ⟨∇v, a ∇u_β⟩ = ∫_Ω ∑_α (⟪b_{αβ}, ∇u_α⟫ + c_{αβ} u_α) v` for every `β` and every
-`v ∈ H¹₀(Ω)`. In using this formulation for a weak PDE solution, integrability of the
-right-hand side against all these tests must be checked. The principal part is the same scalar
-operator for every component, and the components are coupled only through the lower-order terms.
-This file proves that every component agrees almost everywhere on `Ω` with a smooth function
-(`TauCeti.PDE.UniformlyEllipticOn.exists_contDiffOn_ae_eq_of_system`).
+if
+$`\int_{\Omega} \langle \nabla v, a \nabla u_{\beta}\rangle = \int_{\Omega} \sum_{\alpha} (\langle b_{\alpha\beta}, \nabla u_{\alpha}\rangle + c_{\alpha\beta} u_{\alpha}) v`
+for every $`\beta` and every $`v \in H^1_0(\Omega)`. In using this formulation for a weak PDE
+solution, integrability of the right-hand side against all these tests must be checked. The
+principal part is the same scalar operator for every component, and the components are coupled only
+through the lower-order terms. This file proves that every component agrees almost everywhere on
+$`\Omega` with a smooth function
+({forward}`TauCeti.PDE.UniformlyEllipticOn.exists_contDiffOn_ae_eq_of_system`).
 
-The proof is a bootstrap. If every `u_α` lies in `H^{k+1}` near a compact subset of `Ω`, the
-right-hand side of the equation of `u_β` lies in `W^{k,2}` there, since multiplication by the
-smooth coefficients preserves `W^{k,2}`
-(`TauCeti.Wkp.exists_value_ae_eq_mul_of_contDiffOn`), and interior `H^{k+2}` regularity of the
-scalar equation (`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_contDiffOn`)
-puts `u_β` in `H^{k+2}` on a smaller set. So every component lies in every `H^m_loc(Ω)`, and is
-smooth (`TauCeti.exists_contDiffOn_ae_eq_of_forall_wkp`).
+The proof is a bootstrap. If every $`u_{\alpha}` lies in $`H^{k+1}` near a compact subset of
+$`\Omega`, the right-hand side of the equation of $`u_{\beta}` lies in $`W^{k,2}` there, since
+multiplication by the smooth coefficients preserves $`W^{k,2}`
+({name (scope := "TauCeti.Analysis.Sobolev.Wkp.Leibniz")}`TauCeti.Wkp.exists_value_ae_eq_mul_of_contDiffOn`),
+and interior $`H^{k+2}` regularity of the scalar equation
+({name}`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_contDiffOn`) puts
+$`u_{\beta}` in $`H^{k+2}` on a smaller set. So every component lies in every
+$`H^m_{\mathrm{loc}}(\Omega)`, and is smooth
+({name}`TauCeti.exists_contDiffOn_ae_eq_of_forall_wkp`).
 
 ## References
 
 The scalar interior-regularity bootstrap is described in:
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §6.3.1, Theorems 2–3.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §6.3.1, Theorems 2–3.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 8.10 and Corollary 8.11.
 -/
 
@@ -58,8 +67,8 @@ variable {κ : Type*} [Fintype κ] {a : EuclideanSpace ℝ ι → Matrix ι ι �
   {b : κ → κ → EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : κ → κ → EuclideanSpace ℝ ι → ℝ}
   {u : κ → W1p mu Omega 2}
 
-/-- The bootstrap: every component of a weak solution of the system lies in `H^{k+1}` on every
-open set whose closure is compact and contained in `Ω`. -/
+/-- The bootstrap: every component of a weak solution of the system lies in $`H^{k+1}` on every
+open set whose closure is compact and contained in $`\Omega`. -/
 private theorem exists_wkp_value_eq_of_system [DecidableEq ι] {lam Lam : ℝ}
     (ha : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (hsmooth : ∀ i j, ContDiffOn ℝ ∞ (fun x ↦ a x i j) Omega)
@@ -98,15 +107,17 @@ private theorem exists_wkp_value_eq_of_system [DecidableEq ι] {lam Lam : ℝ}
       contDiffOn_const contDiffOn_const huW hV hVW₀
     exact ⟨Z, by rw [hZ, W1p.restrictL_restrictL]⟩
 
-/-- **Interior smoothness for weakly coupled elliptic systems.** Let `a` be uniformly elliptic on
-`Ω`, with entries smooth on `Ω`, let the coefficients `b_{αβ}` and `c_{αβ}` be smooth on `Ω`, and
-let `u_β ∈ H¹(Ω)` solve the system `-∂ᵢ(aⁱʲ ∂ⱼu_β) = ∑_α (⟪b_{αβ}, ∇u_α⟫ + c_{αβ} u_α)` weakly
-in `Ω`. Then every `u_β` agrees almost everywhere on `Ω` with a function smooth on `Ω`.
+/-- *Interior smoothness for weakly coupled elliptic systems.* Let {lean}`a` be uniformly elliptic
+on $`\Omega`, with entries smooth on $`\Omega`, let the coefficients $`b_{\alpha\beta}` and
+$`c_{\alpha\beta}` be smooth on $`\Omega`, and let $`u_{\beta} \in H^1(\Omega)` solve the system
+$`-\partial_i(a^{ij} \partial_j u_{\beta}) = \sum_{\alpha} (\langle b_{\alpha\beta}, \nabla u_{\alpha}\rangle + c_{\alpha\beta} u_{\alpha})`
+weakly in $`\Omega`. Then every $`u_{\beta}` agrees almost everywhere on $`\Omega` with a function
+smooth on $`\Omega`.
 
-No boundary condition is imposed, and nothing is assumed about `∂Ω`. The weak formulation is
-required for every `H¹₀(Ω)` test function. To apply this theorem to a weak PDE solution, the
-right-hand side must be integrable against these tests; smoothness of the lower-order
-coefficients alone does not ensure this on all of `Ω`. -/
+No boundary condition is imposed, and nothing is assumed about $`\partial\Omega`. The weak
+formulation is required for every $`H^1_0(\Omega)` test function. To apply this theorem to a weak
+PDE solution, the right-hand side must be integrable against these tests; smoothness of the
+lower-order coefficients alone does not ensure this on all of $`\Omega`. -/
 theorem UniformlyEllipticOn.exists_contDiffOn_ae_eq_of_system [DecidableEq ι] {lam Lam : ℝ}
     {u : κ → W1p volume Omega 2}
     (ha : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)

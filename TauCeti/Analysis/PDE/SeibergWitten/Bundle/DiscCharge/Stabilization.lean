@@ -15,77 +15,87 @@ import TauCeti.Topology.Compactness.Compact
 import TauCeti.Topology.Discrete
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
 import TauCeti.Topology.Circle.FreeLoop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stabilization of the disc charges of Hermitian lines
 
-Let `(V, J, ∇ₖ)` be a family of Hermitian lines on one bundle `V` over a manifold `M`, along a
-filter `l`, with smooth sections `αₖ` and cutoff currents `Θₖ = d(χ(|αₖ|²) τₖ) - fₖ`
-(`CovariantDerivative.cutoffCurrent`). The *charge* of a smooth disc `σ : ℂ → M` is the pairing
-`∫ ψ(z) Θₖ(σ z)(∂ₛσ, ∂ₜσ) dz` of `Θₖ` with `σ`, against a cutoff `ψ` equal to `1` on the closed
-disc of radius `r` and supported in the disc of radius `b`. When `σ` maps the annulus
-`r ≤ ‖z‖ ≤ b` into the vacuum region, where `αₖ` does not vanish and `χ(|αₖ|²) = 1`, it is the
-framed charge `2π deg dₖ` of the disc, where `dₖ` is the loop of coordinates of `αₖ / |αₖ|` in a
-unit frame along the circle of radius `r`. This file shows that these integers are eventually
+Let $`(V, J, \nabla_k)` be a family of Hermitian lines on one bundle $`V` over a manifold $`M`,
+along a filter $`l`, with smooth sections $`\alpha_k` and cutoff currents
+$`\Theta_k = d(\chi(|\alpha_k|^2) \tau_k) - f_k` ({name}`CovariantDerivative.cutoffCurrent`). The
+_charge_ of a smooth disc $`\sigma : \mathbb{C} \to M` is the pairing
+$`\int \psi(z) \Theta_k(\sigma(z))(\partial_s \sigma, \partial_t \sigma) \, dz` of $`\Theta_k` with
+$`\sigma`, against a cutoff $`\psi` equal to $`1` on the closed disc of radius $`r` and supported in
+the disc of radius $`b`. When $`\sigma` maps the annulus $`r \le \|z\| \le b` into the vacuum
+region, where $`\alpha_k` does not vanish and $`\chi(|\alpha_k|^2) = 1`, it is the framed charge
+$`2\pi \deg d_k` of the disc, where $`d_k` is the loop of coordinates of $`\alpha_k / |\alpha_k|` in
+a unit frame along the circle of radius $`r`. This file shows that these integers are eventually
 constant when the cutoff currents converge as currents.
 
-* **The disc charge in plane coordinates.** The disc charge along a smooth map
-  (`CovariantDerivative.IsHermitianLine.`
-  `integralTopForm_smul_mpullback_cutoffCurrent_eq_two_pi_mul_degree`), read through the
-  identification `ℂ ≃ ℝ²` of `Complex.orthonormalBasisOneI`, is the plane pairing above
-  (`CovariantDerivative.IsHermitianLine.`
-  `integral_mul_cutoffCurrent_apply_mfderiv_eq_two_pi_mul_degree`). The coordinates of
-  `α / |α|` in an orthonormal frame `(e, J e)` lie on the unit circle, so every disc with a unit
-  frame along it has a charge in `2π ℤ`. Every disc has such a frame near its closed disc, which
-  is contractible
-  (`TauCeti.VectorBundle.exists_contMDiff_along_norm_eq_one_of_isCompact_of_contractibleSpace`),
-  so the charge of every disc with its annulus in the vacuum region lies in `2π ℤ`, with no frame
-  given
-  (`CovariantDerivative.IsHermitianLine.exists_int_integral_mul_cutoffCurrent_apply_mfderiv_eq`).
-* **Homotopy invariance.** Along a family of smooth discs `σ_p`, continuous in `p` along the circle
-  of radius `r` over a preconnected set of parameters, with collars in the vacuum and images where
-  one section `e` has length one, the boundary loops of frame coordinates form a continuous family
-  of circle maps, whose degree is locally constant; so all the discs carry the same charge
-  (`CovariantDerivative.IsHermitianLine.`
-  `integral_mul_cutoffCurrent_apply_mfderiv_eq_of_continuousOn`).
-* **The charge on the closed disc.** Since `Θ` vanishes where `χ = 1` near `|α|²`, the plane
-  pairing is the integral `∫_{‖z‖ ≤ r} Θ(σ z)(∂ₛσ, ∂ₜσ) dz` over the closed disc
-  (`CovariantDerivative.IsHermitianLine.integral_mul_cutoffCurrent_apply_mfderiv_eq_setIntegral`).
-* **Stabilization.** Suppose that a fixed open neighbourhood `O` of the image of the annulus lies
-  eventually in every vacuum region, and that the readings of `Θₖ` in the preferred charts converge
-  as distributions. Then the charges of `σ` are eventually `2π n` for one integer `n`
-  (`CovariantDerivative.IsHermitianLine.`
-  `exists_int_eventually_integral_mul_cutoffCurrent_apply_mfderiv_eq`). The same holds for the
-  charges on the closed disc of radius `r` (`CovariantDerivative.IsHermitianLine.`
-  `exists_int_eventually_setIntegral_cutoffCurrent_apply_mfderiv_eq`).
+* *The disc charge in plane coordinates.* The disc charge along a smooth map
+  ({name}`CovariantDerivative.IsHermitianLine`.
+  {name (full := CovariantDerivative.IsHermitianLine.integralTopForm_smul_mpullback_cutoffCurrent_eq_two_pi_mul_degree)}`integralTopForm_smul_mpullback_cutoffCurrent_eq_two_pi_mul_degree`),
+  read through the identification $`\mathbb{C} \simeq \mathbb{R}^2` of
+  {name}`Complex.orthonormalBasisOneI`, is the plane pairing above
+  ({name}`CovariantDerivative.IsHermitianLine`.
+  {forward (full := CovariantDerivative.IsHermitianLine.integral_mul_cutoffCurrent_apply_mfderiv_eq_two_pi_mul_degree)}`integral_mul_cutoffCurrent_apply_mfderiv_eq_two_pi_mul_degree`).
+  The coordinates of $`\alpha / |\alpha|` in an orthonormal frame $`(e, J e)` lie on the unit
+  circle, so every disc with a unit frame along it has a charge in $`2\pi \mathbb{Z}`. Every disc
+  has such a frame near its closed disc, which is contractible
+  ({name}`TauCeti.VectorBundle.exists_contMDiff_along_norm_eq_one_of_isCompact_of_contractibleSpace`),
+  so the charge of every disc with its annulus in the vacuum region lies in $`2\pi \mathbb{Z}`, with
+  no frame given
+  ({forward}`CovariantDerivative.IsHermitianLine.exists_int_integral_mul_cutoffCurrent_apply_mfderiv_eq`).
+* *Homotopy invariance.* Along a family of smooth discs $`\sigma_p`, continuous in $`p` along the
+  circle of radius $`r` over a preconnected set of parameters, with collars in the vacuum and images
+  where one section $`e` has length one, the boundary loops of frame coordinates form a continuous
+  family of circle maps, whose degree is locally constant; so all the discs carry the same charge
+  ({name}`CovariantDerivative.IsHermitianLine`.
+  {forward (full := CovariantDerivative.IsHermitianLine.integral_mul_cutoffCurrent_apply_mfderiv_eq_of_continuousOn)}`integral_mul_cutoffCurrent_apply_mfderiv_eq_of_continuousOn`).
+* *The charge on the closed disc.* Since $`\Theta` vanishes where $`\chi = 1` near $`|\alpha|^2`,
+  the plane pairing is the integral
+  $`\int_{\|z\| \le r} \Theta(\sigma(z))(\partial_s \sigma, \partial_t \sigma) \, dz` over the
+  closed disc
+  ({forward}`CovariantDerivative.IsHermitianLine.integral_mul_cutoffCurrent_apply_mfderiv_eq_setIntegral`).
+* *Stabilization.* Suppose that a fixed open neighbourhood $`O` of the image of the annulus lies
+  eventually in every vacuum region, and that the readings of $`\Theta_k` in the preferred charts
+  converge as distributions. Then the charges of $`\sigma` are eventually $`2\pi n` for one integer
+  $`n` ({name}`CovariantDerivative.IsHermitianLine`.
+  {forward (full := CovariantDerivative.IsHermitianLine.exists_int_eventually_integral_mul_cutoffCurrent_apply_mfderiv_eq)}`exists_int_eventually_integral_mul_cutoffCurrent_apply_mfderiv_eq`).
+  The same holds for the charges on the closed disc of radius $`r`
+  ({name}`CovariantDerivative.IsHermitianLine`.
+  {forward (full := CovariantDerivative.IsHermitianLine.exists_int_eventually_setIntegral_cutoffCurrent_apply_mfderiv_eq)}`exists_int_eventually_setIntegral_cutoffCurrent_apply_mfderiv_eq`).
 
-The proof moves `σ` by the flows `φ^X_t` of finitely many compactly supported vector fields
-spanning the tangent spaces along it
-(`TauCeti.exists_forall_exists_int_eventually_eq_mul_of_orderedFlowOf`).
-For small times `t` the moved discs `φ^X_t ∘ σ` keep the image of the annulus in `O`, so their
-charges lie in `2π ℤ`. The charges depend continuously on `t`, hence they are constant on a ball of
-times. A pairing common to the discs of such a family is a pairing of `Θₖ` with fixed test
-functions, so it converges, and being quantized, it stabilizes.
+The proof moves $`\sigma` by the flows $`\varphi^X_t` of finitely many compactly supported vector
+fields spanning the tangent spaces along it
+({name}`TauCeti.exists_forall_exists_int_eventually_eq_mul_of_orderedFlowOf`). For small times $`t`
+the moved discs $`\varphi^X_t \circ \sigma` keep the image of the annulus in $`O`, so their charges
+lie in $`2\pi \mathbb{Z}`. The charges depend continuously on $`t`, hence they are constant on a
+ball of times. A pairing common to the discs of such a family is a pairing of $`\Theta_k` with fixed
+test functions, so it converges, and being quantized, it stabilizes.
 
 ## Main results
 
-* `CovariantDerivative.IsHermitianLine.`
-  `integral_mul_cutoffCurrent_apply_mfderiv_eq_two_pi_mul_degree`: the plane pairing of a disc is
-  `2π` times its boundary winding number.
-* `CovariantDerivative.IsHermitianLine.exists_int_integral_mul_cutoffCurrent_apply_mfderiv_eq`:
-  the plane pairing of a disc with its annulus in the vacuum region lies in `2π ℤ`.
-* `CovariantDerivative.IsHermitianLine.`
-  `exists_int_eventually_integral_mul_cutoffCurrent_apply_mfderiv_eq`: stabilization of the
-  charges along a family of Hermitian lines whose cutoff currents converge.
-* `CovariantDerivative.IsHermitianLine.`
-  `integral_mul_cutoffCurrent_apply_mfderiv_eq_of_continuousOn`: homotopy invariance of the charge.
-* `CovariantDerivative.IsHermitianLine.`
-  `exists_int_eventually_setIntegral_cutoffCurrent_apply_mfderiv_eq`: stabilization of the charges
-  on the closed disc.
+* {name}`CovariantDerivative.IsHermitianLine`.
+  {forward (full := CovariantDerivative.IsHermitianLine.integral_mul_cutoffCurrent_apply_mfderiv_eq_two_pi_mul_degree)}`integral_mul_cutoffCurrent_apply_mfderiv_eq_two_pi_mul_degree`:
+  the plane pairing of a disc is $`2\pi` times its boundary winding number.
+* {forward}`CovariantDerivative.IsHermitianLine.exists_int_integral_mul_cutoffCurrent_apply_mfderiv_eq`:
+  the plane pairing of a disc with its annulus in the vacuum region lies in $`2\pi \mathbb{Z}`.
+* {name}`CovariantDerivative.IsHermitianLine`.
+  {forward (full := CovariantDerivative.IsHermitianLine.exists_int_eventually_integral_mul_cutoffCurrent_apply_mfderiv_eq)}`exists_int_eventually_integral_mul_cutoffCurrent_apply_mfderiv_eq`:
+  stabilization of the charges along a family of Hermitian lines whose cutoff currents converge.
+* {name}`CovariantDerivative.IsHermitianLine`.
+  {forward (full := CovariantDerivative.IsHermitianLine.integral_mul_cutoffCurrent_apply_mfderiv_eq_of_continuousOn)}`integral_mul_cutoffCurrent_apply_mfderiv_eq_of_continuousOn`:
+  homotopy invariance of the charge.
+* {name}`CovariantDerivative.IsHermitianLine`.
+  {forward (full := CovariantDerivative.IsHermitianLine.exists_int_eventually_setIntegral_cutoffCurrent_apply_mfderiv_eq)}`exists_int_eventually_setIntegral_cutoffCurrent_apply_mfderiv_eq`:
+  stabilization of the charges on the closed disc.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, §5 (Proposition 5.6) and §6 (Lemma 6.2).
 -/
 
@@ -111,9 +121,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 section Disc
 
-/-- If a cutoff equals `1` on the closed disc of radius `r > 0` and is supported in the open disc
-of radius `b`, the points `r ζ` of the circle of radius `r` lie in the closed annulus
-`r ≤ ‖z‖ ≤ b`. -/
+/-- If a cutoff equals $`1` on the closed disc of radius $`r > 0` and is supported in the open disc
+of radius {lean}`b`, the points $`r \zeta` of the circle of radius {lean}`r` lie in the closed
+annulus $`r \le \|z\| \le b`. -/
 private theorem mem_closedBall_and_le_norm {ψ : ℂ → ℝ} {r b : ℝ} (hr : 0 < r)
     (hψr : ∀ z ∈ closedBall (0 : ℂ) r, ψ z = 1) (hψb : tsupport ψ ⊆ ball 0 b) (ζ : Circle) :
     (r : ℂ) * ζ ∈ closedBall (0 : ℂ) b ∧ r ≤ ‖(r : ℂ) * ζ‖ := by
@@ -125,17 +135,20 @@ private theorem mem_closedBall_and_le_norm {ψ : ℂ → ℝ} {r b : ℝ} (hr : 
 
 variable {cov : CovariantDerivative I F V} [ContMDiffCovariantDerivative cov ∞]
 
-/-- **The disc charge in plane coordinates.** Let `u : ℂ → M` be a smooth disc in the base of a
-Hermitian line, `ψ` a `C¹` cutoff on `ℂ` equal to `1` on `closedBall 0 r` and supported in
-`ball 0 b`, and `α` a smooth section, with `χ` a smooth cutoff vanishing near `0`, such that on the
-image of the annulus `r ≤ ‖z‖ ≤ b` the section `α` does not vanish and `χ(|α|²) = 1`. Let `e` be a
-smooth section of `V` along `u`, of length one near `closedBall 0 b`. Then the cutoff current `Θ`
-satisfies
+/-- *The disc charge in plane coordinates.* Let $`u : \mathbb{C} \to M` be a smooth disc in the base
+of a Hermitian line, {lean}`ψ` a $`C^1` cutoff on $`\mathbb{C}` equal to $`1` on
+{lean}`closedBall 0 r` and supported in {lean}`ball 0 b`, and {lean}`α` a smooth section, with
+{lean}`χ` a smooth cutoff vanishing near $`0`, such that on the image of the annulus
+$`r \le \|z\| \le b` the section {lean}`α` does not vanish and $`\chi(|\alpha|^2) = 1`. Let
+{lean}`e` be a smooth section of {lean}`V` along {lean}`u`, of length one near
+{lean}`closedBall 0 b`. Then the cutoff current $`\Theta` satisfies
 
-`∫ ψ(z) Θ(u z)(∂ₛu, ∂ₜu) dz = 2π deg d`,
+$`\int \psi(z) \Theta(u(z))(\partial_s u, \partial_t u) \, dz = 2\pi \deg d`,
 
-where `d` is the loop of coordinates `⟪e, α / |α|⟫ + i ⟪J e, α / |α|⟫` of `α ∘ u / |α ∘ u|` in the
-frame `(e, J e)` along the circle of radius `r`. -/
+where {lean}`d` is the loop of coordinates
+$`\langle e, \alpha / |\alpha| \rangle + i \langle J e, \alpha / |\alpha| \rangle` of
+$`\alpha \circ u / |\alpha \circ u|` in the frame $`(e, J e)` along the circle of radius {lean}`r`.
+-/
 theorem integral_mul_cutoffCurrent_apply_mfderiv_eq_two_pi_mul_degree
     (hL : cov.IsHermitianLine J) {u : ℂ → M} (hu : ContMDiff 𝓘(ℝ, ℂ) I ∞ u) {r b : ℝ}
     (hr : 0 < r) {ψ : ℂ → ℝ} (hψ : ContDiff ℝ 1 ψ) (hψr : ∀ z ∈ closedBall (0 : ℂ) r, ψ z = 1)
@@ -193,12 +206,14 @@ theorem integral_mul_cutoffCurrent_apply_mfderiv_eq_two_pi_mul_degree
     ((hL.isSmoothForm_cutoffCurrent hα hχ hχ₀).of_le (by simp)) (hu.of_le (by simp)) hψ.continuous
     hψc).trans key
 
-/-- **The disc charge is quantized.** Under the hypotheses of
-`CovariantDerivative.IsHermitianLine.integral_mul_cutoffCurrent_apply_mfderiv_eq_two_pi_mul_degree`
-on `u`, `ψ`, `α` and `χ`, the plane pairing `∫ ψ(z) Θ(u z)(∂ₛu, ∂ₜu) dz` of the cutoff current
-with the disc is `2π n` for an integer `n`. No frame along `u` needs to be given: the closed disc
-is contractible, so `V` has a unit section along `u` near it
-(`TauCeti.VectorBundle.exists_contMDiff_along_norm_eq_one_of_isCompact_of_contractibleSpace`). -/
+/-- *The disc charge is quantized.* Under the hypotheses of
+{name}`CovariantDerivative.IsHermitianLine.integral_mul_cutoffCurrent_apply_mfderiv_eq_two_pi_mul_degree`
+on {lean}`u`, {lean}`ψ`, {lean}`α` and {lean}`χ`, the plane pairing
+$`\int \psi(z) \Theta(u(z))(\partial_s u, \partial_t u) \, dz` of the cutoff current with the disc
+is $`2\pi n` for an integer $`n`. No frame along {lean}`u` needs to be given: the closed disc is
+contractible, so {lean}`V` has a unit section along {lean}`u` near it
+({name}`TauCeti.VectorBundle.exists_contMDiff_along_norm_eq_one_of_isCompact_of_contractibleSpace`).
+-/
 theorem exists_int_integral_mul_cutoffCurrent_apply_mfderiv_eq
     (hL : cov.IsHermitianLine J) {u : ℂ → M} (hu : ContMDiff 𝓘(ℝ, ℂ) I ∞ u) {r b : ℝ}
     (hr : 0 < r) {ψ : ℂ → ℝ} (hψ : ContDiff ℝ 1 ψ) (hψr : ∀ z ∈ closedBall (0 : ℂ) r, ψ z = 1)
@@ -226,12 +241,14 @@ theorem exists_int_integral_mul_cutoffCurrent_apply_mfderiv_eq
   exact ⟨_, integral_mul_cutoffCurrent_apply_mfderiv_eq_two_pi_mul_degree hL hu hr hψ hψr hψb hα
     hχ hχ₀ hαr he hW hbW he₁ d hd⟩
 
-/-- **The smoothed charge is the charge on the disc.** Let `ψ` be a cutoff on `ℂ` equal to `1` on
-the closed disc of radius `r` and supported in the open disc of radius `b`, and let `u : ℂ → M`
-map the points `r < ‖z‖ ≤ b` into the vacuum of `α`, where `α ≠ 0` and `χ = 1` near `|α|²`. Since
-the cutoff current vanishes there,
+/-- *The smoothed charge is the charge on the disc.* Let {lean}`ψ` be a cutoff on $`\mathbb{C}`
+equal to $`1` on the closed disc of radius {lean}`r` and supported in the open disc of radius
+{lean}`b`, and let $`u : \mathbb{C} \to M` map the points $`r < \|z\| \le b` into the vacuum of
+{lean}`α`, where $`\alpha \ne 0` and $`\chi = 1` near $`|\alpha|^2`. Since the cutoff current
+vanishes there,
 
-`∫ ψ(z) Θ(u z)(∂ₛu, ∂ₜu) dz = ∫_{‖z‖ ≤ r} Θ(u z)(∂ₛu, ∂ₜu) dz`. -/
+$`\int \psi(z) \Theta(u(z))(\partial_s u, \partial_t u) \, dz = \int_{\|z\| \le r} \Theta(u(z))(\partial_s u, \partial_t u) \, dz`.
+-/
 theorem integral_mul_cutoffCurrent_apply_mfderiv_eq_setIntegral (hL : cov.IsHermitianLine J)
     {u : ℂ → M} {r b : ℝ} {ψ : ℂ → ℝ} (hψr : ∀ z ∈ closedBall (0 : ℂ) r, ψ z = 1)
     (hψb : tsupport ψ ⊆ ball 0 b) {α : Π x : M, V x} (hα : CMDiff ∞ (T% α)) {χ : ℝ → ℝ}
@@ -253,14 +270,17 @@ theorem integral_mul_cutoffCurrent_apply_mfderiv_eq_setIntegral (hL : cov.IsHerm
     simp
   · rw [image_eq_zero_of_notMem_tsupport fun h ↦ hzb (ball_subset_closedBall (hψb h)), zero_mul]
 
-/-- **Homotopy invariance of the disc charge.** Let `σ_p : ℂ → M`, `p ∈ S`, be smooth discs,
-depending continuously on `p` along the circle of radius `r > 0`, over a preconnected set `S` of
-parameters. Suppose that every disc `σ_p` satisfies the hypotheses of
-`CovariantDerivative.IsHermitianLine.integral_mul_cutoffCurrent_apply_mfderiv_eq_two_pi_mul_degree`
-with one cutoff `ψ` and the restriction of one smooth section `e` of length one on an open set `W`:
-on the image of the closed annulus `r ≤ ‖z‖ ≤ b`, `α` does not vanish and `χ(|α|²) = 1`, and `σ_p`
-maps the closed disc of radius `b` into `W`. Then all the discs `σ_p`, `p ∈ S`, have the same
-charge `∫ ψ(z) Θ(σ_p z)(∂ₛσ_p, ∂ₜσ_p) dz`. -/
+/-- *Homotopy invariance of the disc charge.* Let $`\sigma_p : \mathbb{C} \to M`, $`p \in S`, be
+smooth discs, depending continuously on {lean}`p` along the circle of radius $`r > 0`, over a
+preconnected set {lean}`S` of parameters. Suppose that every disc $`\sigma_p` satisfies the
+hypotheses of
+{name}`CovariantDerivative.IsHermitianLine.integral_mul_cutoffCurrent_apply_mfderiv_eq_two_pi_mul_degree`
+with one cutoff {lean}`ψ` and the restriction of one smooth section {lean}`e` of length one on an
+open set {lean}`W`: on the image of the closed annulus $`r \le \|z\| \le b`, {lean}`α` does not
+vanish and $`\chi(|\alpha|^2) = 1`, and $`\sigma_p` maps the closed disc of radius {lean}`b` into
+{lean}`W`. Then all the discs $`\sigma_p`, $`p \in S`, have the same charge
+$`\int \psi(z) \Theta(\sigma_p(z))(\partial_s \sigma_p, \partial_t \sigma_p) \, dz`.
+-/
 theorem integral_mul_cutoffCurrent_apply_mfderiv_eq_of_continuousOn (hL : cov.IsHermitianLine J)
     {P : Type*} [TopologicalSpace P] {S : Set P} (hS : IsPreconnected S) {σ : P → ℂ → M}
     (hσ : ∀ p ∈ S, ContMDiff 𝓘(ℝ, ℂ) I ∞ (σ p)) {r b : ℝ} (hr : 0 < r)
@@ -306,14 +326,16 @@ theorem integral_mul_cutoffCurrent_apply_mfderiv_eq_of_continuousOn (hL : cov.Is
 
 end Disc
 
-/-- **Stabilization of the disc charges of Hermitian lines.** Let `(V, J, ∇ₖ)` be Hermitian lines
-on one bundle over a finite-dimensional boundaryless manifold `M`, along a filter `l`, with smooth
-sections `αₖ` and a smooth cutoff `χ` vanishing near `0`, and suppose that the readings of the
-cutoff currents `Θₖ` in the preferred charts converge as distributions. Let `σ : ℂ → M` be a smooth
-disc and `ψ` a smooth cutoff on `ℂ`, equal to `1` on `closedBall 0 r` and supported in
-`ball 0 b`. Suppose that an open set `O` containing the image of the annulus `r ≤ ‖z‖ ≤ b` lies
-eventually in the vacuum region, where `αₖ` does not vanish and `χ(|αₖ|²) = 1`. Then the
-charges `∫ ψ(z) Θₖ(σ z)(∂ₛσ, ∂ₜσ) dz` are eventually `2π n` for one integer `n`. -/
+/-- *Stabilization of the disc charges of Hermitian lines.* Let $`(V, J, \nabla_k)` be Hermitian
+lines on one bundle over a finite-dimensional boundaryless manifold {lean}`M`, along a filter
+{lean}`l`, with smooth sections $`\alpha_k` and a smooth cutoff {lean}`χ` vanishing near $`0`, and
+suppose that the readings of the cutoff currents $`\Theta_k` in the preferred charts converge as
+distributions. Let $`\sigma : \mathbb{C} \to M` be a smooth disc and {lean}`ψ` a smooth cutoff on
+$`\mathbb{C}`, equal to $`1` on {lean}`closedBall 0 r` and supported in {lean}`ball 0 b`. Suppose
+that an open set {lean}`O` containing the image of the annulus $`r \le \|z\| \le b` lies eventually
+in the vacuum region, where $`\alpha_k` does not vanish and $`\chi(|\alpha_k|^2) = 1`. Then the
+charges $`\int \psi(z) \Theta_k(\sigma(z))(\partial_s \sigma, \partial_t \sigma) \, dz` are
+eventually $`2\pi n` for one integer $`n`. -/
 theorem exists_int_eventually_integral_mul_cutoffCurrent_apply_mfderiv_eq
     [I.Boundaryless] [MeasurableSpace E] [BorelSpace E] {ι : Type*} {l : Filter ι}
     {cov : ι → CovariantDerivative I F V} [∀ k, ContMDiffCovariantDerivative (cov k) ∞]
@@ -387,13 +409,15 @@ theorem exists_int_eventually_integral_mul_cutoffCurrent_apply_mfderiv_eq
 
 variable [I.Boundaryless] [MeasurableSpace E] [BorelSpace E]
 
-/-- **Stabilization of the framed charges of a smooth disc.** Under the hypotheses of
-`CovariantDerivative.IsHermitianLine.exists_int_eventually_integral_mul_cutoffCurrent_apply_mfderiv_eq`
-on the Hermitian lines and the convergence of their cutoff currents, let `σ : ℂ → M` be a smooth
-disc and `0 < r < b`. Suppose that the image of the closed annulus `r ≤ ‖z‖ ≤ b` lies in an open set
-`O` on which, eventually along `l`, `χ = 1` near `|αₖ|²` (the vacuum). Then the charges
-`∫_{‖z‖ ≤ r} Θₖ(σ z)(∂ₛσ, ∂ₜσ) dz` on the closed disc of radius `r` are eventually `2π n` for one
-integer `n`. No frame along `σ` needs to be given. -/
+/-- *Stabilization of the framed charges of a smooth disc.* Under the hypotheses of
+{name}`CovariantDerivative.IsHermitianLine.exists_int_eventually_integral_mul_cutoffCurrent_apply_mfderiv_eq`
+on the Hermitian lines and the convergence of their cutoff currents, let
+$`\sigma : \mathbb{C} \to M` be a smooth disc and $`0 < r < b`. Suppose that the image of the closed
+annulus $`r \le \|z\| \le b` lies in an open set {lean}`O` on which, eventually along {lean}`l`,
+$`\chi = 1` near $`|\alpha_k|^2` (the vacuum). Then the charges
+$`\int_{\|z\| \le r} \Theta_k(\sigma(z))(\partial_s \sigma, \partial_t \sigma) \, dz` on the closed
+disc of radius {lean}`r` are eventually $`2\pi n` for one integer $`n`. No frame along {lean}`σ`
+needs to be given. -/
 theorem exists_int_eventually_setIntegral_cutoffCurrent_apply_mfderiv_eq {ι : Type*}
     {l : Filter ι} {cov : ι → CovariantDerivative I F V}
     [∀ k, ContMDiffCovariantDerivative (cov k) ∞] (hL : ∀ k, (cov k).IsHermitianLine J)

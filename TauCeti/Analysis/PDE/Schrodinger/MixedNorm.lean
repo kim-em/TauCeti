@@ -12,54 +12,61 @@ import TauCeti.Data.ENNReal.Inv
 import TauCeti.MeasureTheory.Function.Lp.Integral.Functional
 import TauCeti.MeasureTheory.Function.Lp.MixedNorm
 import TauCeti.MeasureTheory.Function.Lp.MixedNorm.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strichartz estimates for the Schrödinger equation in mixed norms
 
-On a finite-dimensional real inner product space `E` of dimension `n ≥ 1`, let `S(t) = exp(itΔ)` be
-the Schrödinger propagator. A pair `(q, r)` is admissible when `2 ≤ q ≤ ∞` and
-`2 / q + n / r = n / 2`, with `n ≥ 3` when `q = 2`; then `2 ≤ r ≤ ∞`. For `2 < q < ∞` it is a
-non-endpoint pair, and `r = ∞` occurs only on the line, at `(4, ∞)`; for `q = 2` it is the
-endpoint pair `(2, 2n / (n - 2))` of Keel and Tao; for `q = ∞` it is the energy pair `(∞, 2)`.
-The Schrödinger propagator is unitary and satisfies the dispersive estimate
-`‖S(t) g‖_∞ ≤ (4π|t|)^{-n/2} ‖g‖₁` (`TauCeti.eLpNorm_schrodingerPropagator_adjoint_le_top`), so
-the abstract Strichartz theorems of `TauCeti.Analysis.PDE.Strichartz.Admissible`, with decay rate
-`σ = n / 2`, bound the pairings of `S(t) f` and of the retarded Duhamel integral with `L²`-valued
-test functions at every admissible pair. Duality for mixed norms
-(`MeasureTheory.AEStronglyMeasurable.eLpNorm_eLpNorm_le_of_forall_enorm_integral_inner_le`) turns
-these weak estimates into bounds in the mixed norm
-`‖u‖_{L^q_t L^r_x} = ‖t ↦ ‖u(t)‖_{L^r}‖_{L^q}`. Write `p₁` and `r₁'` for the Hölder conjugates
-of `q₁` and `r₁`, so that `L^{p₁}_t L^{r₁'}_x` is the dual Strichartz space of `(q₁, r₁)`.
+On a finite-dimensional real inner product space $`E` of dimension $`n \ge 1`, let
+$`S(t) = \exp(it\Delta)` be the Schrödinger propagator. A pair $`(q, r)` is admissible when
+$`2 \le q \le \infty` and $`2 / q + n / r = n / 2`, with $`n \ge 3` when $`q = 2`; then
+$`2 \le r \le \infty`. For $`2 < q < \infty` it is a non-endpoint pair, and $`r = \infty` occurs
+only on the line, at $`(4, \infty)`; for $`q = 2` it is the endpoint pair $`(2, 2n / (n - 2))` of
+Keel and Tao; for $`q = \infty` it is the energy pair $`(\infty, 2)`. The Schrödinger propagator is
+unitary and satisfies the dispersive estimate $`\|S(t) g\|_\infty \le (4\pi|t|)^{-n/2} \|g\|_1`
+({name}`TauCeti.eLpNorm_schrodingerPropagator_adjoint_le_top`), so the abstract Strichartz theorems
+of {module}`TauCeti.Analysis.PDE.Strichartz.Admissible`, with decay rate $`\sigma = n / 2`, bound
+the pairings of $`S(t) f` and of the retarded Duhamel integral with $`L^2`-valued test functions at
+every admissible pair. Duality for mixed norms
+({name}`MeasureTheory.AEStronglyMeasurable.eLpNorm_eLpNorm_le_of_forall_enorm_integral_inner_le`)
+turns these weak estimates into bounds in the mixed norm
+$`\|u\|_{L^q_t L^r_x} = \|t \mapsto \|u(t)\|_{L^r}\|_{L^q}`. Write $`p_1` and $`r_1'` for the Hölder
+conjugates of $`q_1` and $`r_1`, so that $`L^{p_1}_t L^{r_1'}_x` is the dual Strichartz space of
+$`(q_1, r_1)`.
 
-* the homogeneous estimate `‖S(t) f‖_{L^q_t L^r_x} ≤ C ‖f‖₂`
-  (`TauCeti.exists_eLpNorm_eLpNorm_schrodingerPropagator_le`), with its case
-  `‖S(t) f‖_{L⁴_t L^∞_x} ≤ C ‖f‖₂` on the line
-  (`TauCeti.exists_eLpNorm_eLpNorm_schrodingerPropagator_le_of_finrank_eq_one`), and its diagonal
-  case `q = r = 2 + 4 / n`, Strichartz's space-time estimate `‖S(t) f‖_{L^{2+4/n}(ℝ × E)} ≤ C ‖f‖₂`
-  (`TauCeti.exists_eLpNorm_eLpNorm_schrodingerPropagator_two_add_four_div_le`);
-* the retarded estimate, for two admissible pairs `(q, r)` and `(q₁, r₁)`,
-  `‖∫_{s < t} S(t - s) F(s) ds‖_{L^q_t L^r_x} ≤ C ‖F‖_{L^{p₁}_t L^{r₁'}_x}` for forcing terms
-  `F : ℝ → L²(E)` integrable in time
-  (`TauCeti.exists_eLpNorm_eLpNorm_setIntegral_Iio_schrodingerPropagator_sub_le`);
-* the Strichartz estimate for the mild solution `u = TauCeti.schrodingerDuhamel f F` of the
-  inhomogeneous equation `i ∂ₜu + Δu = F`, `u(0) = f`, for two admissible pairs, on every interval
-  of times `I ⊆ [0, ∞)` containing `0`, such as `[0, T]` and the half-line `[0, ∞)`:
-  `‖u‖_{L^q(I; L^r)} ≤ C (‖f‖₂ + ‖F‖_{L^{p₁}(I; L^{r₁'})})` with `C` independent of `I`
-  (`TauCeti.exists_eLpNorm_eLpNorm_schrodingerDuhamel_le`).
+* the homogeneous estimate $`\|S(t) f\|_{L^q_t L^r_x} \le C \|f\|_2`
+  ({forward}`TauCeti.exists_eLpNorm_eLpNorm_schrodingerPropagator_le`), with its case
+  $`\|S(t) f\|_{L^4_t L^\infty_x} \le C \|f\|_2` on the line
+  ({forward}`TauCeti.exists_eLpNorm_eLpNorm_schrodingerPropagator_le_of_finrank_eq_one`), and its
+  diagonal case $`q = r = 2 + 4 / n`, Strichartz's space-time estimate
+  $`\|S(t) f\|_{L^{2+4/n}(\mathbb{R} \times E)} \le C \|f\|_2`
+  ({forward}`TauCeti.exists_eLpNorm_eLpNorm_schrodingerPropagator_two_add_four_div_le`);
+* the retarded estimate, for two admissible pairs $`(q, r)` and $`(q_1, r_1)`,
+  $`\left\|\int_{s < t} S(t - s) F(s) \, ds\right\|_{L^q_t L^r_x} \le C \|F\|_{L^{p_1}_t L^{r_1'}_x}`
+  for forcing terms $`F : \mathbb{R} \to L^2(E)` integrable in time
+  ({forward}`TauCeti.exists_eLpNorm_eLpNorm_setIntegral_Iio_schrodingerPropagator_sub_le`);
+* the Strichartz estimate for the mild solution $`u` =
+  {forward_lean}`TauCeti.schrodingerDuhamel f F` of the inhomogeneous equation
+  $`i \partial_t u + \Delta u = F`, $`u(0) = f`, for two admissible pairs, on every interval of
+  times $`I \subseteq [0, \infty)` containing $`0`, such as $`[0, T]` and the half-line
+  $`[0, \infty)`: $`\|u\|_{L^q(I; L^r)} \le C (\|f\|_2 + \|F\|_{L^{p_1}(I; L^{r_1'})})` with $`C`
+  independent of $`I` ({forward}`TauCeti.exists_eLpNorm_eLpNorm_schrodingerDuhamel_le`).
 
-The pairs may coincide, either or both may be the endpoint pair or the energy pair, and on the
-line either may be `(4, ∞)`. With the energy pair on both sides the estimate is the energy
-estimate `TauCeti.norm_schrodingerDuhamel_le`. The forcing term is assumed integrable on `I` with
-values in `L²`, so that Duhamel's formula is a Bochner integral.
+The pairs may coincide, either or both may be the endpoint pair or the energy pair, and on the line
+either may be $`(4, \infty)`. With the energy pair on both sides the estimate is the energy estimate
+{name}`TauCeti.norm_schrodingerDuhamel_le`. The forcing term is assumed integrable on $`I` with
+values in $`L^2`, so that Duhamel's formula is a Bochner integral.
 
-The dimension `n = 0` is excluded: there `2 / q + n / r = n / 2` forces only `q = ∞` and leaves
-every `r` admissible.
+The dimension $`n = 0` is excluded: there $`2 / q + n / r = n / 2` forces only $`q = \infty` and
+leaves every $`r` admissible.
 
 ## References
 
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Theorem 2.3.
-* M. Keel and T. Tao, *Endpoint Strichartz estimates*, Amer. J. Math. 120 (1998), 955–980,
+* M. Keel and T. Tao, _Endpoint Strichartz estimates_, Amer. J. Math. 120 (1998), 955–980,
   Theorem 1.2 and Corollary 1.3.
 -/
 
@@ -75,14 +82,14 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {q q₁ p₁ r r₁ r₁' : ℝ≥0∞}
 
-/-- **The Strichartz estimate for the Schrödinger equation** at every admissible pair, in every
-dimension `n ≥ 1`: `2 ≤ q ≤ ∞` and `2 / q + n / r = n / 2`, with `n ≥ 3` when `q = 2`. There is `C`
-such that for every `f ∈ L²(E)`,
+/-- *The Strichartz estimate for the Schrödinger equation* at every admissible pair, in every
+dimension $`n \ge 1`: $`2 \le q \le \infty` and $`2 / q + n / r = n / 2`, with $`n \ge 3` when
+$`q = 2`. There is $`C` such that for every $`f \in L^2(E)`,
 
-`‖S(t) f‖_{L^q_t L^r_x} ≤ C ‖f‖₂`.
+$`\|S(t) f\|_{L^q_t L^r_x} \le C \|f\|_2`.
 
-For `q = 2` this is the endpoint estimate of Keel and Tao, for `q = ∞` the pair is the energy pair
-`(∞, 2)`, and on the line the pairs include `(4, ∞)`. -/
+For $`q = 2` this is the endpoint estimate of Keel and Tao, for $`q = \infty` the pair is the energy
+pair $`(\infty, 2)`, and on the line the pairs include $`(4, \infty)`. -/
 theorem exists_eLpNorm_eLpNorm_schrodingerPropagator_le (hE : 0 < Module.finrank ℝ E)
     (hq : 2 ≤ q) (hn : q = 2 → 2 < Module.finrank ℝ E)
     (hqr : 2 * (q⁻¹).toReal + Module.finrank ℝ E * (r⁻¹).toReal = Module.finrank ℝ E / 2) :
@@ -105,10 +112,11 @@ theorem exists_eLpNorm_eLpNorm_schrodingerPropagator_le (hE : 0 < Module.finrank
   simp_rw [adjoint_schrodingerPropagator]
   exact integrable_phasePropagator_apply _ continuous_neg.aestronglyMeasurable hG
 
-/-- **The Strichartz estimate for the Schrödinger equation on the line**, at the admissible pair
-`(4, ∞)`. There is `C` such that for every `f ∈ L²(E)` on a one-dimensional space `E`,
+/-- *The Strichartz estimate for the Schrödinger equation on the line*, at the admissible pair
+$`(4, \infty)`. There is $`C` such that for every $`f \in L^2(E)` on a one-dimensional space
+{lean}`E`,
 
-`‖S(t) f‖_{L⁴_t L^∞_x} ≤ C ‖f‖₂`. -/
+$`\|S(t) f\|_{L^4_t L^\infty_x} \le C \|f\|_2`. -/
 theorem exists_eLpNorm_eLpNorm_schrodingerPropagator_le_of_finrank_eq_one
     (hE : Module.finrank ℝ E = 1) :
     ∃ C : ℝ≥0, ∀ f : Lp ℂ 2 (volume : Measure E),
@@ -116,13 +124,13 @@ theorem exists_eLpNorm_eLpNorm_schrodingerPropagator_le_of_finrank_eq_one
   exists_eLpNorm_eLpNorm_schrodingerPropagator_le (E := E) (r := ∞) (by simp [hE])
     (by norm_num) (by norm_num) (by simp [hE]; norm_num)
 
-/-- **Strichartz's estimate**, the diagonal case `q = r` of the Strichartz estimates. In every
-dimension `n ≥ 1` the pair `q = r = 2 + 4 / n` is admissible, `(2 + n) / (2 + 4 / n) = n / 2`, and
-there is `C` such that for every `f ∈ L²(E)`,
+/-- *Strichartz's estimate*, the diagonal case $`q = r` of the Strichartz estimates. In every
+dimension $`n \ge 1` the pair $`q = r = 2 + 4 / n` is admissible, $`(2 + n) / (2 + 4 / n) = n / 2`,
+and there is $`C` such that for every $`f \in L^2(E)`,
 
-`‖S(t) f‖_{L^{2+4/n}_t L^{2+4/n}_x} ≤ C ‖f‖₂`,
+$`\|S(t) f\|_{L^{2+4/n}_t L^{2+4/n}_x} \le C \|f\|_2`,
 
-a bound in the space-time Lebesgue space `L^{2+4/n}(ℝ × E)`. -/
+a bound in the space-time Lebesgue space $`L^{2+4/n}(\mathbb{R} \times E)`. -/
 theorem exists_eLpNorm_eLpNorm_schrodingerPropagator_two_add_four_div_le
     (hE : 0 < Module.finrank ℝ E) :
     ∃ C : ℝ≥0, ∀ f : Lp ℂ 2 (volume : Measure E),
@@ -139,16 +147,16 @@ theorem exists_eLpNorm_eLpNorm_schrodingerPropagator_two_add_four_div_le
   field_simp
   ring
 
-/-- **The retarded Strichartz estimate for the Schrödinger equation** for any two admissible pairs,
-in every dimension `n ≥ 1`: `2 ≤ q, q₁ ≤ ∞` with `2 / q + n / r = n / 2` and
-`2 / q₁ + n / r₁ = n / 2`, and `n ≥ 3` when `q = 2` or `q₁ = 2`, where `p₁` and `r₁'` are the
-Hölder conjugates of `q₁` and `r₁`. There is `C` such that for every forcing term
-`F : ℝ → L²(E)` that is integrable in time,
+/-- *The retarded Strichartz estimate for the Schrödinger equation* for any two admissible pairs, in
+every dimension $`n \ge 1`: $`2 \le q, q_1 \le \infty` with $`2 / q + n / r = n / 2` and
+$`2 / q_1 + n / r_1 = n / 2`, and $`n \ge 3` when $`q = 2` or $`q_1 = 2`, where {lean}`p₁` and
+{lean}`r₁'` are the Hölder conjugates of {lean}`q₁` and {lean}`r₁`. There is $`C` such that for
+every forcing term $`F : \mathbb{R} \to L^2(E)` that is integrable in time,
 
-`‖∫_{s < t} S(t - s) F(s) ds‖_{L^q_t L^r_x} ≤ C ‖F‖_{L^{p₁}_t L^{r₁'}_x}`.
+$`\left\|\int_{s < t} S(t - s) F(s) \, ds\right\|_{L^q_t L^r_x} \le C \|F\|_{L^{p_1}_t L^{r_1'}_x}`.
 
-The two pairs may coincide, either or both may be the endpoint pair or the energy pair `(∞, 2)`,
-and on the line either may be `(4, ∞)`. -/
+The two pairs may coincide, either or both may be the endpoint pair or the energy pair
+$`(\infty, 2)`, and on the line either may be $`(4, \infty)`. -/
 theorem exists_eLpNorm_eLpNorm_setIntegral_Iio_schrodingerPropagator_sub_le
     [p₁.HolderConjugate q₁] [r₁'.HolderConjugate r₁] (hE : 0 < Module.finrank ℝ E)
     (hq : 2 ≤ q) (hn : q = 2 → 2 < Module.finrank ℝ E)
@@ -176,18 +184,20 @@ theorem exists_eLpNorm_eLpNorm_setIntegral_Iio_schrodingerPropagator_sub_le
     (integrable_phasePropagator_apply _ continuous_neg.aestronglyMeasurable hF)
     (integrable_phasePropagator_apply _ continuous_neg.aestronglyMeasurable hG)
 
-/-- **The Strichartz estimate for the inhomogeneous Schrödinger equation** for any two admissible
-pairs, in every dimension `n ≥ 1`: `2 ≤ q, q₁ ≤ ∞` with `2 / q + n / r = n / 2` and
-`2 / q₁ + n / r₁ = n / 2`, and `n ≥ 3` when `q = 2` or `q₁ = 2`, where `p₁` and `r₁'` are the
-Hölder conjugates of `q₁` and `r₁`. There is `C` such that for every interval of times
-`I ⊆ [0, ∞)` containing `0`, such as `[0, T]` or `[0, ∞)`, every initial value `f ∈ L²(E)` and
-every forcing term `F : ℝ → L²(E)` integrable on `I`, the mild solution
-`u = TauCeti.schrodingerDuhamel f F` of `i ∂ₜu + Δu = F`, `u(0) = f`, satisfies
+/-- *The Strichartz estimate for the inhomogeneous Schrödinger equation* for any two admissible
+pairs, in every dimension $`n \ge 1`: $`2 \le q, q_1 \le \infty` with $`2 / q + n / r = n / 2` and
+$`2 / q_1 + n / r_1 = n / 2`, and $`n \ge 3` when $`q = 2` or $`q_1 = 2`, where {lean}`p₁` and
+{lean}`r₁'` are the Hölder conjugates of {lean}`q₁` and {lean}`r₁`. There is $`C` such that for
+every interval of times $`I \subseteq [0, \infty)` containing $`0`, such as $`[0, T]` or
+$`[0, \infty)`, every initial value $`f \in L^2(E)` and every forcing term
+$`F : \mathbb{R} \to L^2(E)` integrable on $`I`, the mild solution $`u` =
+{forward_lean}`TauCeti.schrodingerDuhamel f F` of $`i \partial_t u + \Delta u = F`, $`u(0) = f`,
+satisfies
 
-`‖u‖_{L^q(I; L^r)} ≤ C (‖f‖₂ + ‖F‖_{L^{p₁}(I; L^{r₁'})})`.
+$`\|u\|_{L^q(I; L^r)} \le C (\|f\|_2 + \|F\|_{L^{p_1}(I; L^{r_1'})})`.
 
-The constant does not depend on `I`. The two pairs may coincide, either or both may be the
-endpoint pair or the energy pair `(∞, 2)`, and on the line either may be `(4, ∞)`. -/
+The constant does not depend on $`I`. The two pairs may coincide, either or both may be the
+endpoint pair or the energy pair $`(\infty, 2)`, and on the line either may be $`(4, \infty)`. -/
 theorem exists_eLpNorm_eLpNorm_schrodingerDuhamel_le
     [p₁.HolderConjugate q₁] [r₁'.HolderConjugate r₁] (hE : 0 < Module.finrank ℝ E)
     (hq : 2 ≤ q) (hn : q = 2 → 2 < Module.finrank ℝ E)

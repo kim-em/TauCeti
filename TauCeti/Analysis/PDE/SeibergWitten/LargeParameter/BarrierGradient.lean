@@ -9,75 +9,88 @@ public import TauCeti.Analysis.PDE.SeibergWitten.Canonical.ProjectedDirac
 public import TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.HermitianBarrier
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Multilinear
 import TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.Curvature
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The gradient term of the Hermitian barrier at solutions of the Dirac equation
 
-Let `V` be flat four-space with a constant orthogonal complex structure `J` and Kähler form `ω`,
-let `u₀` be a constant unit spinor in the canonical eigenspace, `P_α u₀ = u₀`, and let the real
-curvature `F = -db` of a connection `d + i b` satisfy Taubes's curvature equation
-`F + ⋆F = (r / 4) ω - q(Ψ) - η` for the spinor `Ψ = √r (α u₀ + β)`, with `β` in the
-complementary eigenspace, `P_α β = 0`. If `Ψ` solves the flat Dirac equation, the Hermitian part
-`B(v, v) = F(v, J v)` of the curvature satisfies the barrier identity
+Let $`V` be flat four-space with a constant orthogonal complex structure $`J` and Kähler form
+$`\omega`, let $`u_0` be a constant unit spinor in the canonical eigenspace,
+$`P_{\alpha} u_0 = u_0`, and let the real curvature $`F = -db` of a connection $`d + i b` satisfy
+Taubes's curvature equation $`F + \star F = (r / 4) \omega - q(\Psi) - \eta` for the spinor
+$`\Psi = \sqrt{r} (\alpha u_0 + \beta)`, with $`\beta` in the complementary eigenspace,
+$`P_{\alpha} \beta = 0`. If $`\Psi` solves the flat Dirac equation, the Hermitian part
+$`B(v, v) = F(v, J v)` of the curvature satisfies the barrier identity
 
-`Δ (B(v, v)) = (|Ψ|² / 2) B(v, v) + Im ⟪∇_{J v} Ψ, ∇_v Ψ⟫ + (d δ η)(v, J v)`
+$`\Delta (B(v, v)) = (|\Psi|^2 / 2) B(v, v) + \operatorname{Im} \langle \nabla_{J v} \Psi, \nabla_v \Psi \rangle + (d \delta \eta)(v, J v)`
 
-(`TauCeti.SeibergWitten.laplacian_hermitianForm_apply_self_eq_of_flatDirac_eq_zero`), and the
-minimum principle bounds `B` from below as soon as the gradient term and the forcing term are
-bounded above (`min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_flatDirac_eq_zero`, in the
-namespace `TauCeti.SeibergWitten`). This file bounds the gradient term by the covariant derivative
-of `β`.
+({name}`TauCeti.SeibergWitten.laplacian_hermitianForm_apply_self_eq_of_flatDirac_eq_zero`), and the
+minimum principle bounds $`B` from below as soon as the gradient term and the forcing term are
+bounded above
+({name (full := TauCeti.SeibergWitten.min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_flatDirac_eq_zero)}`min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_flatDirac_eq_zero`,
+in the namespace TauCeti.SeibergWitten). This file bounds the gradient term by the covariant
+derivative of $`\beta`.
 
-**The splitting.** The covariant derivative of `Ψ` is `√r ((∇_w α) u₀ + ∇_w β)`, and `∇_w β`
-stays in the complementary eigenspace, which is orthogonal to `u₀`. So the cross terms drop out, and
-with `θ = ∂bar_a α (v)` and `∂_a α (v) = ∇_v α - θ`,
+*The splitting.* The covariant derivative of $`\Psi` is
+$`\sqrt{r} ((\nabla_w \alpha) u_0 + \nabla_w \beta)`, and $`\nabla_w \beta` stays in the
+complementary eigenspace, which is orthogonal to $`u_0`. So the cross terms drop out, and with
+$`\theta = \bar\partial_a \alpha (v)` and $`\partial_a \alpha (v) = \nabla_v \alpha - \theta`,
 
-`Im ⟪∇_{J v} Ψ, ∇_v Ψ⟫ = r (|θ|² - |∂_a α (v)|²) + r Im ⟪∇_{J v} β, ∇_v β⟫`
+$`\operatorname{Im} \langle \nabla_{J v} \Psi, \nabla_v \Psi \rangle = r (|\theta|^2 - |\partial_a \alpha (v)|^2) + r \operatorname{Im} \langle \nabla_{J v} \beta, \nabla_v \beta \rangle`
 
-(`TauCeti.SeibergWitten.im_inner_covariantDeriv_sqrt_smul_add_eq`). No Dirac equation is used
-here. On the canonical line, `β = 0` and `θ = 0`, this is the gradient term `-r |∇_v α|²` of the
-barrier identity for flat limits.
+({forward}`TauCeti.SeibergWitten.im_inner_covariantDeriv_sqrt_smul_add_eq`). No Dirac equation is
+used here. On the canonical line, $`\beta = 0` and $`\theta = 0`, this is the gradient term
+$`-r |\nabla_v \alpha|^2` of the barrier identity for flat limits.
 
-**The bound.** The Dirac equation bounds `∂bar_a α` by the covariant derivative of `β`,
-`‖∂bar_a α‖ ≤ |∇β|` with `|∇β|² = ∑ₖ |∇_{eₖ} β|²`
-(`TauCeti.SeibergWitten.norm_mul_norm_le_sqrt_sum_norm_sq_of_sum_ι_apply_eq_zero`). Since `u₀` is
-constant, this estimate applies in any orthonormal basis, with no rank assumption on the positive
-half-spinors. As `J` is an isometry, both `|θ|²` and `Im ⟪∇_{J v} β, ∇_v β⟫` are bounded above by
-`|∇β|² |v|²`. Hence
+*The bound.* The Dirac equation bounds $`\bar\partial_a \alpha` by the covariant derivative of
+$`\beta`, $`\|\bar\partial_a \alpha\| \le |\nabla \beta|` with
+$`|\nabla \beta|^2 = \sum_k |\nabla_{e_k} \beta|^2`
+({name}`TauCeti.SeibergWitten.norm_mul_norm_le_sqrt_sum_norm_sq_of_sum_ι_apply_eq_zero`). Since
+$`u_0` is constant, this estimate applies in any orthonormal basis, with no rank assumption on the
+positive half-spinors. As $`J` is an isometry, both $`|\theta|^2` and
+$`\operatorname{Im} \langle \nabla_{J v} \beta, \nabla_v \beta \rangle` are bounded above by
+$`|\nabla \beta|^2 |v|^2`. Hence
 
-`Im ⟪∇_{J v} Ψ, ∇_v Ψ⟫ ≤ -r |∂_a α (v)|² + 2 r |∇β|² |v|²`
+$`\operatorname{Im} \langle \nabla_{J v} \Psi, \nabla_v \Psi \rangle \le -r |\partial_a \alpha (v)|^2 + 2 r |\nabla \beta|^2 |v|^2`
 
-(`TauCeti.SeibergWitten.im_inner_covariantDeriv_sqrt_smul_add_le_of_flatDirac_eq_zero`): the
-gradient term is negative up to a multiple of `r |∇β|²`, the quantity that Taubes's coarse
-gradient bound `|∇_a α|² + r |∇β|² ≤ C r w₊ + C` controls.
+({forward}`TauCeti.SeibergWitten.im_inner_covariantDeriv_sqrt_smul_add_le_of_flatDirac_eq_zero`):
+the gradient term is negative up to a multiple of $`r |\nabla \beta|^2`, the quantity that Taubes's
+coarse gradient bound $`|\nabla_a \alpha|^2 + r |\nabla \beta|^2 \le C r w_+ + C` controls.
 
-**The lower bound.** Consequently, over a compact set `K` in a ball of radius `R₀`, if
-`2 r |∇β|² + (d δ η)(v, J v) ≤ k` for unit vectors `v` and `B ≥ m` on the frontier of `K`, then
-`B(v, v) ≥ (min m 0 - k R₀² / 8) |v|²` on `K`, the zeros of `α` included
-(`min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_sum_norm_covariantDeriv_sq_le`, in the
-namespace `TauCeti.SeibergWitten`). Through the least eigenvalue `⟪ω, F⟫ / 2 - |F⁻| / √2` of `B`
-this gives Taubes's refined bound on the anti-self-dual curvature,
-`|F⁻| ≤ (r / (4 √2)) (w₊ + |β|²) + |η| / 2 + √2 (k R₀² / 8 - min m 0)`, `w₊ = max (1 - |α|²) 0`
-(`TauCeti.SeibergWitten.norm_smul_sub_hodgeStar_le_of_sum_norm_covariantDeriv_sq_le`).
+*The lower bound.* Consequently, over a compact set $`K` in a ball of radius $`R_0`, if
+$`2 r |\nabla \beta|^2 + (d \delta \eta)(v, J v) \le k` for unit vectors $`v` and $`B \ge m` on the
+frontier of $`K`, then $`B(v, v) \ge (\min(m, 0) - k R_0^2 / 8) |v|^2` on $`K`, the zeros of
+$`\alpha` included
+({forward (full := TauCeti.SeibergWitten.min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_sum_norm_covariantDeriv_sq_le)}`min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_sum_norm_covariantDeriv_sq_le`,
+in the namespace TauCeti.SeibergWitten). Through the least eigenvalue
+$`\langle \omega, F \rangle / 2 - |F^-| / \sqrt{2}` of $`B` this gives Taubes's refined bound on the
+anti-self-dual curvature,
+$`|F^-| \le (r / (4 \sqrt{2})) (w_+ + |\beta|^2) + |\eta| / 2 + \sqrt{2} (k R_0^2 / 8 - \min(m, 0))`,
+$`w_+ = \max(1 - |\alpha|^2, 0)`
+({forward}`TauCeti.SeibergWitten.norm_smul_sub_hodgeStar_le_of_sum_norm_covariantDeriv_sq_le`).
 
-As in `TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.HermitianBarrier`, the model is flat: `J`
-and `u₀` are constant and there is no background curvature.
+As in {module}`TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.HermitianBarrier`, the model is
+flat: $`J` and $`u_0` are constant and there is no background curvature.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.im_inner_covariantDeriv_sqrt_smul_add_eq`: the splitting of the gradient
-  term along the canonical line and its complement.
-* `TauCeti.SeibergWitten.im_inner_covariantDeriv_sqrt_smul_add_le_of_flatDirac_eq_zero`: the bound
-  `Im ⟪∇_{J v} Ψ, ∇_v Ψ⟫ ≤ -r |∂_a α (v)|² + 2 r |∇β|² |v|²` at solutions of the Dirac equation.
-* `min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_sum_norm_covariantDeriv_sq_le`, in
-  `TauCeti.SeibergWitten`: the lower bound on the Hermitian part of the curvature from a bound on
-  `2 r |∇β|²` and the forcing.
-* `TauCeti.SeibergWitten.norm_smul_sub_hodgeStar_le_of_sum_norm_covariantDeriv_sq_le`: the
+* {forward}`TauCeti.SeibergWitten.im_inner_covariantDeriv_sqrt_smul_add_eq`: the splitting of the
+  gradient term along the canonical line and its complement.
+* {forward}`TauCeti.SeibergWitten.im_inner_covariantDeriv_sqrt_smul_add_le_of_flatDirac_eq_zero`:
+  the bound
+  $`\operatorname{Im} \langle \nabla_{J v} \Psi, \nabla_v \Psi \rangle \le -r |\partial_a \alpha (v)|^2 + 2 r |\nabla \beta|^2 |v|^2`
+  at solutions of the Dirac equation.
+* {forward (full := TauCeti.SeibergWitten.min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_sum_norm_covariantDeriv_sq_le)}`min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_sum_norm_covariantDeriv_sq_le`,
+  in TauCeti.SeibergWitten: the lower bound on the Hermitian part of the curvature from a bound on
+  $`2 r |\nabla \beta|^2` and the forcing.
+* {forward}`TauCeti.SeibergWitten.norm_smul_sub_hodgeStar_le_of_sum_norm_covariantDeriv_sq_le`: the
   resulting refined bound on the anti-self-dual curvature.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 3 (Proposition 3.4, the refined curvature
   estimate).
 -/
@@ -101,7 +114,8 @@ variable {Q : QuadraticForm ℝ V} {o : Orientation ℝ V (Fin 4)}
 
 /-! ### The splitting of the gradient term -/
 
-/-- The covariant derivative of `Ψ = √r (α u₀ + β)` is `√r ((∇_w α) u₀ + ∇_w β)`. -/
+/-- The covariant derivative of $`\Psi = \sqrt{r} (\alpha u_0 + \beta)` is
+$`\sqrt{r} ((\nabla_w \alpha) u_0 + \nabla_w \beta)`. -/
 private theorem covariantDeriv_sqrt_smul_add_apply {x : V} (hα : DifferentiableAt ℝ α x)
     (hβ : DifferentiableAt ℝ β x) (w : V) :
     covariantDeriv b (fun y ↦ ((√r : ℝ) : ℂ) • (α y • u₀ + β y)) x w =
@@ -115,14 +129,14 @@ variable [FiniteDimensional ℂ W]
   (hu₀ : cliffordProjection o ρ J.kahlerForm u₀ = u₀) (hu₀₁ : ‖u₀‖ = 1)
 
 include hρ hu₀ hu₀₁ in
-/-- **The gradient term of the Hermitian barrier, split along the canonical line.** Let `u₀` be a
-unit spinor in the canonical eigenspace, `P_α u₀ = u₀`, and suppose `P_α β = 0` near `x`.
-Put `Ψ = √r (α u₀ + β)` with `r ≥ 0`. With `θ = ∂bar_a α (v)` and
-`∂_a α (v) = ∇_v α - θ`,
+/-- *The gradient term of the Hermitian barrier, split along the canonical line.* Let {lean}`u₀` be
+a unit spinor in the canonical eigenspace, $`P_{\alpha} u_0 = u_0`, and suppose
+$`P_{\alpha} \beta = 0` near {lean}`x`. Put $`\Psi = \sqrt{r} (\alpha u_0 + \beta)` with $`r \ge 0`.
+With $`\theta = \bar\partial_a \alpha (v)` and $`\partial_a \alpha (v) = \nabla_v \alpha - \theta`,
 
-`Im ⟪∇_{J v} Ψ, ∇_v Ψ⟫ = r (|θ|² - |∂_a α (v)|²) + r Im ⟪∇_{J v} β, ∇_v β⟫`
+$`\operatorname{Im} \langle \nabla_{J v} \Psi, \nabla_v \Psi \rangle = r (|\theta|^2 - |\partial_a \alpha (v)|^2) + r \operatorname{Im} \langle \nabla_{J v} \beta, \nabla_v \beta \rangle`
 
-at `x`, for every vector `v`. -/
+at {lean}`x`, for every vector {lean}`v`. -/
 theorem im_inner_covariantDeriv_sqrt_smul_add_eq (hr : 0 ≤ r) {x : V}
     (hα : DifferentiableAt ℝ α x) (hβ : DifferentiableAt ℝ β x)
     (hβP : ∀ᶠ y in 𝓝 x, cliffordProjection o ρ J.kahlerForm (β y) = 0) (v : V) :
@@ -165,8 +179,9 @@ variable (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w⟫) {κ : Type*} [Fintype κ]
 
 include hQ hρ hu₀ hu₀₁ hJ
 
-/-- The flat Dirac equation for `α u₀ + β`, with `u₀` constant, bounds `∂bar_a α` on a vector by
-the covariant derivative of `β`: `|∂bar_a α (v)|² ≤ |∇β|² |v|²`. -/
+/-- The flat Dirac equation for $`\alpha u_0 + \beta`, with {lean}`u₀` constant, bounds
+$`\bar\partial_a \alpha` on a vector by the covariant derivative of {lean}`β`:
+$`|\bar\partial_a \alpha (v)|^2 \le |\nabla \beta|^2 |v|^2`. -/
 private theorem norm_covariantDBar_apply_sq_le_of_flatDirac_eq_zero {x : V}
     (hα : DifferentiableAt ℝ α x) (hβ : DifferentiableAt ℝ β x)
     (hD : flatDirac ρ b (fun y ↦ α y • (u₀ : W) + (β y : W)) x = 0) (v : V) :
@@ -188,14 +203,15 @@ private theorem norm_covariantDBar_apply_sq_le_of_flatDirac_eq_zero {x : V}
         gcongr
     _ = (∑ k, ‖covariantDeriv b β x (e k)‖ ^ 2) * ‖v‖ ^ 2 := by rw [Real.sq_sqrt hS]
 
-/-- **The gradient term of the Hermitian barrier at solutions of the Dirac equation.** Let `u₀` be a
-unit spinor in the canonical eigenspace. Suppose `P_α β = 0` near `x` and let
-`Ψ = √r (α u₀ + β)`, `r ≥ 0`, solve the flat Dirac equation at `x`. With `∂_a α = ∇_a α - ∂bar_a α`
-and `|∇β|² = ∑ₖ |∇_{eₖ} β|²`,
+/-- *The gradient term of the Hermitian barrier at solutions of the Dirac equation.* Let {lean}`u₀`
+be a unit spinor in the canonical eigenspace. Suppose $`P_{\alpha} \beta = 0` near {lean}`x` and let
+$`\Psi = \sqrt{r} (\alpha u_0 + \beta)`, $`r \ge 0`, solve the flat Dirac equation at {lean}`x`.
+With $`\partial_a \alpha = \nabla_a \alpha - \bar\partial_a \alpha` and
+$`|\nabla \beta|^2 = \sum_k |\nabla_{e_k} \beta|^2`,
 
-`Im ⟪∇_{J v} Ψ, ∇_v Ψ⟫ ≤ -r |∂_a α (v)|² + 2 r |∇β|² |v|²`
+$`\operatorname{Im} \langle \nabla_{J v} \Psi, \nabla_v \Psi \rangle \le -r |\partial_a \alpha (v)|^2 + 2 r |\nabla \beta|^2 |v|^2`
 
-at `x`, for every vector `v`. -/
+at {lean}`x`, for every vector {lean}`v`. -/
 theorem im_inner_covariantDeriv_sqrt_smul_add_le_of_flatDirac_eq_zero (hr : 0 ≤ r) {x : V}
     (hα : DifferentiableAt ℝ α x) (hβ : DifferentiableAt ℝ β x)
     (hβP : ∀ᶠ y in 𝓝 x, cliffordProjection o ρ J.kahlerForm (β y) = 0)
@@ -237,16 +253,18 @@ theorem im_inner_covariantDeriv_sqrt_smul_add_le_of_flatDirac_eq_zero (hr : 0 �
 
 /-! ### The lower bound on the Hermitian part of the curvature -/
 
-/-- **The lower bound on the Hermitian part of the curvature from a bound on `r |∇β|²`.** Let
-`0 ≤ r`, and on an open set `U` let `Ψ = √r (α u₀ + β)` solve the flat Dirac equation, for a unit
-spinor `u₀` in the canonical eigenspace and a field `β` in its complement. Let the
-real curvature `F = -db` satisfy `F + ⋆F = (r / 4) ω - q(Ψ) - η`, with `b` of class `C³` and `α`,
-`β` of class `C²` on `U`. Let `K ⊆ U` be compact and contained in the closed ball of radius `R₀`
-about `y₀`, and suppose that `2 r |∇β|² + (d δ η)(v, J v) ≤ k` for unit vectors `v` over `K`,
-where `|∇β|² = ∑ₖ |∇_{eₖ} β|²` and `k ≥ 0`. If the Hermitian part `B` of `F` satisfies
-`B(v, v) ≥ m` for unit vectors `v` over the frontier of `K`, then
-`B(v, v) ≥ (min m 0 - k R₀² / 8) ‖v‖²` for every `v` over all of `K`, the zeros of `α`
-included. -/
+/-- *The lower bound on the Hermitian part of the curvature from a bound on $`r |\nabla \beta|^2`.*
+Let $`0 \le r`, and on an open set {lean}`U` let $`\Psi = \sqrt{r} (\alpha u_0 + \beta)` solve the
+flat Dirac equation, for a unit spinor {lean}`u₀` in the canonical eigenspace and a field {lean}`β`
+in its complement. Let the real curvature $`F = -db` satisfy
+$`F + \star F = (r / 4) \omega - q(\Psi) - \eta`, with {lean}`b` of class $`C^3` and {lean}`α`,
+{lean}`β` of class $`C^2` on {lean}`U`. Let $`K \subseteq U` be compact and contained in the closed
+ball of radius {lean}`R₀` about {lean}`y₀`, and suppose that
+$`2 r |\nabla \beta|^2 + (d \delta \eta)(v, J v) \le k` for unit vectors {lean}`v` over {lean}`K`,
+where $`|\nabla \beta|^2 = \sum_k |\nabla_{e_k} \beta|^2` and $`k \ge 0`. If the Hermitian part $`B`
+of $`F` satisfies $`B(v, v) \ge m` for unit vectors {lean}`v` over the frontier of {lean}`K`, then
+$`B(v, v) \ge (\min(m, 0) - k R_0^2 / 8) \|v\|^2` for every {lean}`v` over all of {lean}`K`, the
+zeros of {lean}`α` included. -/
 theorem min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_sum_norm_covariantDeriv_sq_le
     (hr : 0 ≤ r) {U : Set V} (hU : IsOpen U)
     (hb : ContDiffOn ℝ 3 b U) (hα : ContDiffOn ℝ 2 α U) (hβ : ContDiffOn ℝ 2 β U)
@@ -282,13 +300,15 @@ theorem min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_sum_norm_covariantDer
   have : 0 ≤ r * ‖covariantDeriv b α y v - covariantDBar J b α y v‖ ^ 2 := by positivity
   linarith [hRK y hy v hv]
 
-/-- **The refined anti-self-dual curvature bound from a bound on `r |∇β|²`.** Under the hypotheses
-of `min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_sum_norm_covariantDeriv_sq_le`, the
-anti-self-dual part `F⁻ = (F - ⋆F) / 2` of the real curvature `F = -db` satisfies
+/-- *The refined anti-self-dual curvature bound from a bound on $`r |\nabla \beta|^2`.* Under the
+hypotheses of
+{name}`min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_sum_norm_covariantDeriv_sq_le`, the
+anti-self-dual part $`F^- = (F - \star F) / 2` of the real curvature $`F = -db` satisfies
 
-`‖F⁻‖ ≤ (r / (4 √2)) (w₊ + |β|²) + ‖η‖ / 2 + √2 (k R₀² / 8 - min m 0)`,  `w₊ = max (1 - |α|²) 0`,
+$`\|F^-\| \le (r / (4 \sqrt{2})) (w_+ + |\beta|^2) + \|\eta\| / 2 + \sqrt{2} (k R_0^2 / 8 - \min(m, 0))`,
+$`w_+ = \max(1 - |\alpha|^2, 0)`,
 
-at every point of `K`, the zeros of `α` included. -/
+at every point of {lean}`K`, the zeros of {lean}`α` included. -/
 theorem norm_smul_sub_hodgeStar_le_of_sum_norm_covariantDeriv_sq_le
     (hr : 0 ≤ r) {U : Set V} (hU : IsOpen U)
     (hb : ContDiffOn ℝ 3 b U) (hα : ContDiffOn ℝ 2 α U) (hβ : ContDiffOn ℝ 2 β U)

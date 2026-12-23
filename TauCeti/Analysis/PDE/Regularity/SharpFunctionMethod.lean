@@ -11,59 +11,67 @@ import TauCeti.Data.ENNReal.Inv
 import TauCeti.MeasureTheory.Integral.Average
 import TauCeti.MeasureTheory.Integral.MaximalFunction
 import TauCeti.MeasureTheory.Integral.UncenteredMaximalFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Krylov's sharp function method
 
-Let `1 ≤ γ < p < ∞`, and let `g : ℝ^{n+1} → E` and `G : ℝ^{n+1} → F` lie in `Lᵖ`. Suppose that
-the mean oscillation of `g` in `L^γ` on every ball `B_ρ = ball c ρ` is controlled by averages
-over the dilated ball `B_{κρ}`, for every `κ ≥ 1`:
+Let $`1 \le \gamma < p < \infty`, and let $`g : \mathbb{R}^{n+1} \to E` and
+$`G : \mathbb{R}^{n+1} \to F` lie in $`L^p`. Suppose that the mean oscillation of $`g` in
+$`L^{\gamma}` on every ball $`B_{\rho} = \operatorname{ball}(c, \rho)` is controlled by averages
+over the dilated ball $`B_{\kappa\rho}`, for every $`\kappa \ge 1`:
 
-`⨍_{B_ρ} ‖g - g_{B_ρ}‖^γ ≤ c₁ κ^(-γ) ⨍_{B_{κρ}} ‖g‖^γ + c₂ κ^(n + 1) ⨍_{B_{κρ}} ‖G‖^γ`
-`  + c₃ κ^(n + 1) (L^(γq' - 1) δ)^(1/q') (⨍_{B_{κρ}} ‖g‖^(γq))^(1/q)`
+$`⨍_{B_{\rho}} \|g - g_{B_{\rho}}\|^{\gamma} \le c_1 \kappa^{-\gamma} ⨍_{B_{\kappa\rho}} \|g\|^{\gamma} + c_2 \kappa^{n + 1} ⨍_{B_{\kappa\rho}} \|G\|^{\gamma}`
+$`\quad + c_3 \kappa^{n + 1} (L^{\gamma q' - 1} \delta)^{1/q'} \left(⨍_{B_{\kappa\rho}} \|g\|^{\gamma q}\right)^{1/q}`
 
-for every pair of Hölder conjugate exponents `q, q'` with `γq ≤ p`. This is the form of Krylov's
-mean oscillation estimates for the gradient or the Hessian of a solution of an elliptic equation
-whose coefficients are frozen on `B_{κρ}` at a matrix of mean deviation at most `δ` from the
-coefficients, the deviation being bounded by `L`. If `δ` is small enough, depending only on `n`,
-`γ`, `p`, `c₁`, `c₂`, `c₃` and `L`, then
+for every pair of Hölder conjugate exponents $`q, q'` with $`\gamma q \le p`. This is the form of
+Krylov's mean oscillation estimates for the gradient or the Hessian of a solution of an elliptic
+equation whose coefficients are frozen on $`B_{\kappa\rho}` at a matrix of mean deviation at most
+$`\delta` from the coefficients, the deviation being bounded by $`L`. If $`\delta` is small enough,
+depending only on $`n`, $`\gamma`, $`p`, $`c_1`, $`c_2`, $`c_3` and $`L`, then
 
-`‖g‖_{Lᵖ} ≤ C ‖G‖_{Lᵖ}`
+$`\|g\|_{L^p} \le C \|G\|_{L^p}`
 
-with `C` depending on the same quantities
-(`TauCeti.PDE.exists_eLpNorm_le_of_forall_setAverage_norm_sub_rpow_le`).
+with $`C` depending on the same quantities
+({forward}`TauCeti.PDE.exists_eLpNorm_le_of_forall_setAverage_norm_sub_rpow_le`).
 
-The estimate holds for every exponent `p` above the exponent `γ` of the mean oscillation. Mean
-oscillation estimates in `L²` (`γ = 2`), which come from the `L²` theory of the frozen equation,
-give the range `2 < p < ∞`; estimates in `L^γ` for `γ` close to `1` give every `p > γ`, and so
-reach the range `1 < p ≤ 2`.
+The estimate holds for every exponent $`p` above the exponent $`\gamma` of the mean oscillation.
+Mean oscillation estimates in $`L^2` ($`\gamma = 2`), which come from the $`L^2` theory of the
+frozen equation, give the range $`2 < p < \infty`; estimates in $`L^{\gamma}` for $`\gamma` close to
+$`1` give every $`p > \gamma`, and so reach the range $`1 < p \le 2`.
 
 ## The argument
 
-* **The sharp function.** Every average over `B_{κρ} ∋ x` is at most `2^(n + 1)` times the centred
-  maximal function at `x` (`TauCeti.ofReal_setAverage_norm_rpow_le_two_pow_mul_maximalFunction`).
-  With Jensen's inequality and the supremum over the balls containing `x`, the `γ`-th power of the
-  sharp maximal function of `g` is bounded pointwise by
-  `κ^(-γ) M(‖g‖^γ) + κ^(n + 1) M(‖G‖^γ) + κ^(n + 1) δ^(1/q') M(‖g‖^(γq))^(1/q)`, up to constants.
-* **Absorption.** The Fefferman–Stein inequality for Euclidean balls
-  (`TauCeti.exists_lintegral_enorm_rpow_le_mul_lintegral_sharpMaximalFunction_rpow`) and the strong
-  maximal inequality with the exponents `p / γ` and `p / (γq)`, where `1 < q < p / γ`
-  (`TauCeti.lintegral_rpow_le_of_rpow_le_maximalFunction`) turn this into
-  `∫ ‖g‖^p ≤ (c κ^(-p) + c' δ^(p/(γq'))) ∫ ‖g‖^p + c'' ∫ ‖G‖^p`. Choosing first `κ` large and then
-  `δ` small, the first term is absorbed, since `∫ ‖g‖^p` is finite.
+* *The sharp function.* Every average over $`B_{\kappa\rho} \ni x` is at most $`2^{n + 1}` times the
+  centred maximal function at $`x`
+  ({name}`TauCeti.ofReal_setAverage_norm_rpow_le_two_pow_mul_maximalFunction`). With Jensen's
+  inequality and the supremum over the balls containing $`x`, the $`\gamma`-th power of the sharp
+  maximal function of $`g` is bounded pointwise by
+  $`\kappa^{-\gamma} M(\|g\|^{\gamma}) + \kappa^{n + 1} M(\|G\|^{\gamma}) + \kappa^{n + 1} \delta^{1/q'} M(\|g\|^{\gamma q})^{1/q}`,
+  up to constants.
+* *Absorption.* The Fefferman–Stein inequality for Euclidean balls
+  ({name}`TauCeti.exists_lintegral_enorm_rpow_le_mul_lintegral_sharpMaximalFunction_rpow`) and the
+  strong maximal inequality with the exponents $`p / \gamma` and $`p / (\gamma q)`, where
+  $`1 < q < p / \gamma` ({name}`TauCeti.lintegral_rpow_le_of_rpow_le_maximalFunction`) turn this
+  into
+  $`\int \|g\|^p \le (c \kappa^{-p} + c' \delta^{p/(\gamma q')}) \int \|g\|^p + c'' \int \|G\|^p`.
+  Choosing first $`\kappa` large and then $`\delta` small, the first term is absorbed, since
+  $`\int \|g\|^p` is finite.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_eLpNorm_le_of_forall_setAverage_norm_sub_rpow_le`: the `Lᵖ` estimate from
-  mean oscillation estimates on all balls.
+* {forward}`TauCeti.PDE.exists_eLpNorm_le_of_forall_setAverage_norm_sub_rpow_le`: the $`L^p`
+  estimate from mean oscillation estimates on all balls.
 
 ## References
 
-* N. V. Krylov, *Parabolic and elliptic equations with VMO coefficients*, Comm. Partial
-  Differential Equations **32** (2007), 453–475.
-* N. V. Krylov, *Lectures on Elliptic and Parabolic Equations in Sobolev Spaces*, Graduate
-  Studies in Mathematics **96**, AMS, 2008 (the sharp function method).
-* C. Fefferman, E. M. Stein, *`H^p` spaces of several variables*, Acta Math. **129** (1972),
+* N. V. Krylov, _Parabolic and elliptic equations with VMO coefficients_, Comm. Partial
+  Differential Equations *32* (2007), 453–475.
+* N. V. Krylov, _Lectures on Elliptic and Parabolic Equations in Sobolev Spaces_, Graduate
+  Studies in Mathematics *96*, AMS, 2008 (the sharp function method).
+* C. Fefferman, E. M. Stein, _$`H^p` spaces of several variables_, Acta Math. *129* (1972),
   137–193.
 -/
 
@@ -78,23 +86,23 @@ namespace PDE
 
 variable {n : ℕ} {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
 
-/-- The coefficient of the maximal function of `‖g‖^γ` in the pointwise bound for the sharp maximal
-function. -/
+/-- The coefficient of the maximal function of $`\|g\|^{\gamma}` in the pointwise bound for the
+sharp maximal function. -/
 private noncomputable def decayCoeff (n : ℕ) (c₁ γ κ : ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (c₁ / κ ^ γ * 2 ^ (n + 1))
 
-/-- The coefficient of the maximal function of `‖G‖^γ` in the pointwise bound for the sharp maximal
-function. -/
+/-- The coefficient of the maximal function of $`\|G\|^{\gamma}` in the pointwise bound for the
+sharp maximal function. -/
 private noncomputable def forcingCoeff (n : ℕ) (c₂ κ : ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (c₂ * κ ^ (n + 1) * 2 ^ (n + 1))
 
-/-- The coefficient of the `1/q`-th power of the maximal function of `‖g‖^(γq)` in the pointwise
-bound for the sharp maximal function; it carries the coefficient deviation `δ`. -/
+/-- The coefficient of the $`1/q`-th power of the maximal function of $`\|g\|^{\gamma q}` in the
+pointwise bound for the sharp maximal function; it carries the coefficient deviation {lean}`δ`. -/
 private noncomputable def deviationCoeff (n : ℕ) (c₃ L γ κ q q' δ : ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (c₃ * κ ^ (n + 1) * (L ^ (γ * q' - 1) * δ) ^ q'⁻¹ * (2 ^ (n + 1)) ^ q⁻¹)
 
-/-- Every average over a ball containing `x` is at most `2^(n + 1)` times the centred maximal
-function at `x`. -/
+/-- Every average over a ball containing {lean}`x` is at most $`2^{n + 1}` times the centred maximal
+function at {lean}`x`. -/
 private theorem ofReal_setAverage_norm_rpow_le {H : Type*} [NormedAddCommGroup H]
     (h : EuclideanSpace ℝ (Fin (n + 1)) → H) {k : ℝ} (hk : 0 ≤ k)
     {c x : EuclideanSpace ℝ (Fin (n + 1))} {r : ℝ} (hx : x ∈ ball c r) :
@@ -104,10 +112,11 @@ private theorem ofReal_setAverage_norm_rpow_le {H : Type*} [NormedAddCommGroup H
     ENNReal.ofReal_ofNat] using
     ofReal_setAverage_norm_rpow_le_two_pow_mul_maximalFunction volume hk hx
 
-/-- **The mean oscillation estimate on one ball.** If the mean oscillation of `g` in `L^γ` on
-`B_ρ = ball c ρ` is bounded by the averages over `B_{κρ}` of `‖g‖^γ`, of `‖G‖^γ` and of
-`‖g‖^(γq)`, then for `x ∈ B_ρ` the `γ`-th power of the mean oscillation of `g` on `B_ρ` is bounded
-by the maximal functions at `x` of the same quantities. -/
+/-- *The mean oscillation estimate on one ball.* If the mean oscillation of {lean}`g` in
+$`L^{\gamma}` on $`B_{\rho} = \operatorname{ball}(c, \rho)` is bounded by the averages over
+$`B_{\kappa\rho}` of $`\|g\|^{\gamma}`, of $`\|G\|^{\gamma}` and of $`\|g\|^{\gamma q}`, then for
+$`x \in B_{\rho}` the {lean}`γ`-th power of the mean oscillation of {lean}`g` on $`B_{\rho}` is
+bounded by the maximal functions at {lean}`x` of the same quantities. -/
 private theorem rpow_setLAverage_enorm_sub_le {g : EuclideanSpace ℝ (Fin (n + 1)) → E}
     {G : EuclideanSpace ℝ (Fin (n + 1)) → F} {γ : ℝ} (hγ : 1 ≤ γ) {p : ℝ≥0∞}
     (hγp : ENNReal.ofReal γ ≤ p) (hgp : MemLp g p volume) {c₁ c₂ c₃ L q q' : ℝ}
@@ -162,9 +171,10 @@ private theorem rpow_setLAverage_enorm_sub_le {g : EuclideanSpace ℝ (Fin (n + 
         (hmul (average_nonneg fun y => by positivity) hE2)))
       (hmul (Real.rpow_nonneg (average_nonneg fun y => by positivity) _) hE3))))
 
-/-- **The pointwise estimate for the sharp maximal function.** If the mean oscillation estimate
-holds on every ball for a fixed `κ ≥ 1`, then the `γ`-th power of the sharp maximal function of `g`
-is bounded pointwise by the maximal functions of `‖g‖^γ`, of `‖G‖^γ` and of `‖g‖^(γq)`. -/
+/-- *The pointwise estimate for the sharp maximal function.* If the mean oscillation estimate holds
+on every ball for a fixed $`\kappa \ge 1`, then the {lean}`γ`-th power of the sharp maximal function
+of {lean}`g` is bounded pointwise by the maximal functions of $`\|g\|^{\gamma}`, of
+$`\|G\|^{\gamma}` and of $`\|g\|^{\gamma q}`. -/
 private theorem rpow_sharpMaximalFunction_le {g : EuclideanSpace ℝ (Fin (n + 1)) → E}
     {G : EuclideanSpace ℝ (Fin (n + 1)) → F} {γ : ℝ} (hγ : 1 ≤ γ) {p : ℝ≥0∞}
     (hγp : ENNReal.ofReal γ ≤ p) (hgp : MemLp g p volume) {c₁ c₂ c₃ L q q' : ℝ}
@@ -188,9 +198,9 @@ private theorem rpow_sharpMaximalFunction_le {g : EuclideanSpace ℝ (Fin (n + 1
   rw [ENNReal.le_rpow_inv_iff hγ0]
   exact rpow_setLAverage_enorm_sub_le hγ hγp hgp hq hρ hκ hx (hosc c ρ hρ)
 
-/-- The estimate before absorption: `∫ ‖g‖^s` is bounded by the Fefferman–Stein constant times
-the integrated pointwise bound for the sharp maximal function, in which `∫ ‖g‖^s` reappears with
-the factors `κ^(-γ)` and `δ^(1/q')`. -/
+/-- The estimate before absorption: $`\int \|g\|^s` is bounded by the Fefferman–Stein constant times
+the integrated pointwise bound for the sharp maximal function, in which $`\int \|g\|^s` reappears
+with the factors $`\kappa^{-\gamma}` and $`\delta^{1/q'}`. -/
 private theorem lintegral_enorm_rpow_le {g : EuclideanSpace ℝ (Fin (n + 1)) → E}
     {G : EuclideanSpace ℝ (Fin (n + 1)) → F} (hgm : AEStronglyMeasurable g volume)
     (hGm : AEStronglyMeasurable G volume) {c₁ c₂ c₃ L γ q q' s κ δ : ℝ} (hγ : 0 < γ)
@@ -220,8 +230,9 @@ private theorem lintegral_enorm_rpow_le {g : EuclideanSpace ℝ (Fin (n + 1)) �
   simp only [hy1, hy3, finrank_euclideanSpace, Fintype.card_fin] at hbound
   exact hFS.trans (mul_le_mul_right hbound _)
 
-/-- The choice of the parameters: for finite `K₁, K₃`, there are `κ ≥ 1` and `δ > 0` making the
-decaying term and the coefficient term of the estimate before absorption at most `1/4`. -/
+/-- The choice of the parameters: for finite $`K_1, K_3`, there are $`\kappa \ge 1` and
+$`\delta > 0` making the decaying term and the coefficient term of the estimate before absorption at
+most $`1/4`. -/
 private theorem exists_one_le_and_pos_of_ne_top (c₁ c₃ L : ℝ) {γ q q' s : ℝ} (hγ : 0 < γ)
     (hq' : 0 < q') (hs : 0 < s) {K₁ K₃ : ℝ≥0∞} (hK₁ : K₁ ≠ ∞) (hK₃ : K₃ ≠ ∞) :
     ∃ κ : ℝ, 1 ≤ κ ∧
@@ -256,7 +267,7 @@ private theorem exists_one_le_and_pos_of_ne_top (c₁ c₃ L : ℝ) {γ q q' s :
     hc0'').eventually (gt_mem_nhds hquarter)).and self_mem_nhdsWithin).exists
   exact ⟨δ, hδ, hδ1.le⟩
 
-/-- The estimate for fixed parameters `κ` and `δ` small enough for the absorption. -/
+/-- The estimate for fixed parameters {lean}`κ` and {lean}`δ` small enough for the absorption. -/
 private theorem eLpNorm_le_of_le_quarter {g : EuclideanSpace ℝ (Fin (n + 1)) → E}
     {G : EuclideanSpace ℝ (Fin (n + 1)) → F} {p : ℝ≥0∞} (hp0 : p ≠ 0) (hp_top : p ≠ ∞)
     (hgp : MemLp g p volume) (hGp : MemLp G p volume) {c₁ c₂ c₃ L γ q q' s κ δ : ℝ}
@@ -303,16 +314,17 @@ private theorem eLpNorm_le_of_le_quarter {g : EuclideanSpace ℝ (Fin (n + 1)) �
     _ = _ := by
         rw [add_right_comm, ← add_mul, ENNReal.add_halves, add_comm, ENNReal.div_eq_inv_mul]
 
-/-- **Krylov's sharp function method.** Let `1 ≤ γ < p < ∞` and let `c₁, c₂, c₃, L` be real
-constants. There are constants `C` and `δ > 0`, depending only on `n`, `γ`, `p`, `c₁`, `c₂`, `c₃`
-and `L`, with the following property. Let `g : ℝ^{n+1} → E` and `G : ℝ^{n+1} → F` lie in `Lᵖ`, and
-suppose that for every pair of Hölder conjugate exponents `q, q'` with `γq ≤ p`, every ball
-`B_ρ = ball c ρ` and every `κ ≥ 1`
+/-- *Krylov's sharp function method.* Let $`1 \le \gamma < p < \infty` and let $`c_1, c_2, c_3, L`
+be real constants. There are constants $`C` and $`\delta > 0`, depending only on {lean}`n`,
+{lean}`γ`, {lean}`p`, {lean}`c₁`, {lean}`c₂`, {lean}`c₃` and {lean}`L`, with the following property.
+Let $`g : \mathbb{R}^{n+1} \to E` and $`G : \mathbb{R}^{n+1} \to F` lie in $`L^p`, and suppose that
+for every pair of Hölder conjugate exponents $`q, q'` with $`\gamma q \le p`, every ball
+$`B_{\rho} = \operatorname{ball}(c, \rho)` and every $`\kappa \ge 1`
 
-`⨍_{B_ρ} ‖g - g_{B_ρ}‖^γ ≤ c₁ κ^(-γ) ⨍_{B_{κρ}} ‖g‖^γ + c₂ κ^(n + 1) ⨍_{B_{κρ}} ‖G‖^γ`
-`  + c₃ κ^(n + 1) (L^(γq' - 1) δ)^(1/q') (⨍_{B_{κρ}} ‖g‖^(γq))^(1/q)`.
+$`⨍_{B_{\rho}} \|g - g_{B_{\rho}}\|^{\gamma} \le c_1 \kappa^{-\gamma} ⨍_{B_{\kappa\rho}} \|g\|^{\gamma} + c_2 \kappa^{n + 1} ⨍_{B_{\kappa\rho}} \|G\|^{\gamma}`
+$`\quad + c_3 \kappa^{n + 1} (L^{\gamma q' - 1} \delta)^{1/q'} \left(⨍_{B_{\kappa\rho}} \|g\|^{\gamma q}\right)^{1/q}`.
 
-Then `‖g‖_{Lᵖ} ≤ C ‖G‖_{Lᵖ}`. -/
+Then $`\|g\|_{L^p} \le C \|G\|_{L^p}`. -/
 theorem exists_eLpNorm_le_of_forall_setAverage_norm_sub_rpow_le [CompleteSpace E] {γ : ℝ}
     (hγ : 1 ≤ γ) {p : ℝ≥0∞} (hγp : ENNReal.ofReal γ < p) (hp_top : p ≠ ∞) (c₁ c₂ c₃ L : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧

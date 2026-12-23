@@ -11,67 +11,79 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLa
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Multilinear
 import TauCeti.Analysis.InnerProductSpace.Symmetric.Projection
 import TauCeti.Geometry.Manifold.IsManifold.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Taubes's projected Ginzburg–Landau system at large parameter
 
 On a symplectic four-manifold Taubes writes the normalized spinor of a solution of the
-large-parameter Seiberg–Witten equations as `χ = φ + β`, with `φ = P χ` on the canonical line of
-the positive spinors and `β = χ - P χ` on its orthogonal complement, for the field `P` of
-orthogonal projections onto the canonical line. The Dirac and curvature equations give an
-equation of Ginzburg–Landau type for the whole spinor,
+large-parameter Seiberg–Witten equations as $`\chi = \varphi + \beta`, with $`\varphi = P \chi` on
+the canonical line of the positive spinors and $`\beta = \chi - P \chi` on its orthogonal
+complement, for the field $`P` of orthogonal projections onto the canonical line. The Dirac and
+curvature equations give an equation of Ginzburg–Landau type for the whole spinor,
 
-`∇*∇χ + (r / 4) (|χ|² - 1) χ + (r / 2) β + ρ = 0`,   `|ρ| ≤ K |χ|`
+$`\nabla^*\nabla\chi + (r / 4) (|\chi|^2 - 1) \chi + (r / 2) \beta + \rho = 0`,
+$`|\rho| \le K |\chi|`
 
-(`TauCeti.SeibergWitten.norm_roughLaplacian_add_smul_add_smul_le_of_diracOperator_eq_zero`). The
-almost Kähler metric need not be Kähler, so `P` is not parallel. In the projected connection
-`∇ᴾ = ∇ + (∇P)(1 - 2P)` (`CovariantDerivative.projected`), which preserves the canonical line and
-its complement, this file splits the equation into Taubes's coupled system
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.SolutionBounds")}`TauCeti.SeibergWitten.norm_roughLaplacian_add_smul_add_smul_le_of_diracOperator_eq_zero`).
+The almost Kähler metric need not be Kähler, so $`P` is not parallel. In the projected connection
+$`\nabla^P = \nabla + (\nabla P)(1 - 2P)` ({name}`CovariantDerivative.projected`), which preserves
+the canonical line and its complement, this file splits the equation into Taubes's coupled system
 
-`∇ᴾ*∇ᴾφ = (r / 4) (1 - |φ|² - |β|²) φ + 𝔞`,   `∇ᴾ*∇ᴾβ + (r / 4) (1 + |φ|² + |β|²) β = 𝔟`,
+$`(\nabla^P)^*\nabla^P\varphi = (r / 4) (1 - |\varphi|^2 - |\beta|^2) \varphi + \mathfrak{a}`,
+$`(\nabla^P)^*\nabla^P\beta + (r / 4) (1 + |\varphi|^2 + |\beta|^2) \beta = \mathfrak{b}`,
 
-with explicit remainders `𝔞` and `𝔟`, in any orthonormal basis of the tangent space
-(`TauCeti.SeibergWitten.roughLaplacian_projected_sub_smul_eq_canonical`,
-`TauCeti.SeibergWitten.roughLaplacian_projected_add_smul_eq_complement`), which are of lower
-order and controlled by the other component:
+with explicit remainders $`\mathfrak{a}` and $`\mathfrak{b}`, in any orthonormal basis of the
+tangent space ({forward}`TauCeti.SeibergWitten.roughLaplacian_projected_sub_smul_eq_canonical`,
+{forward}`TauCeti.SeibergWitten.roughLaplacian_projected_add_smul_eq_complement`), which are of
+lower order and controlled by the other component:
 
-`|𝔞| ≤ c (|∇ᴾβ| + |φ| + |β|)`,   `|𝔟| ≤ c (|∇ᴾφ| + |φ| + |β|)`
+$`|\mathfrak{a}| \le c (|\nabla^P\beta| + |\varphi| + |\beta|)`,
+$`|\mathfrak{b}| \le c (|\nabla^P\varphi| + |\varphi| + |\beta|)`
 
-(`TauCeti.SeibergWitten.norm_roughLaplacian_projected_sub_smul_le_canonical`,
-`TauCeti.SeibergWitten.norm_roughLaplacian_projected_add_smul_le_complement`). Here `|∇ᴾσ|` is the
-Hilbert–Schmidt norm (`CovariantDerivative.innerCovariantDerivative`), `n` is the dimension of the
-manifold, and `c = 2 n c₁ + 2 n c₁² + c₂ + K` for bounds `|∇P| ≤ c₁` and `|∇*∇P| ≤ c₂`, so `c` does
-not depend on `r` or on the solution. These are the equations and the bounds of order zero of
-the differentiated Weitzenböck inequalities
-(`TauCeti.SeibergWitten.innerCovariantDerivative_self_add_mul_innerCovariantDerivative_self_le`),
-for the projected connection on both components. The equation, the self-adjointness of `P` and
-the bounds are only assumed at the point where the conclusion is stated.
+({forward}`TauCeti.SeibergWitten.norm_roughLaplacian_projected_sub_smul_le_canonical`,
+{forward}`TauCeti.SeibergWitten.norm_roughLaplacian_projected_add_smul_le_complement`). Here
+$`|\nabla^P\sigma|` is the Hilbert–Schmidt norm
+({name}`CovariantDerivative.innerCovariantDerivative`), $`n` is the dimension of the manifold, and
+$`c = 2 n c_1 + 2 n c_1^2 + c_2 + K` for bounds $`|\nabla P| \le c_1` and
+$`|\nabla\cdot\nabla P| \le c_2`, so $`c` does not depend on $`r` or on the solution. These are the
+equations and the bounds of order zero of the differentiated Weitzenböck inequalities
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.DifferentiatedWeitzenbock")}`TauCeti.SeibergWitten.innerCovariantDerivative_self_add_mul_innerCovariantDerivative_self_le`),
+for the projected connection on both components. The equation, the self-adjointness of $`P` and the
+bounds are only assumed at the point where the conclusion is stated.
 
-**The derivation.** On a section of the canonical line `∇ᴾ*∇ᴾφ = P (∇*∇φ) - ∑ᵢ P (∇ᵢP)(∇ᵢP) φ`,
-and on a section of the complement `∇ᴾ*∇ᴾβ = (1 - P)(∇*∇β) - ∑ᵢ (1 - P)(∇ᵢP)(∇ᵢP) β`
-(`CovariantDerivative.roughLaplacian_projected_of_apply_eq_self`,
-`CovariantDerivative.roughLaplacian_projected_of_apply_eq_zero`). Projecting the equation onto the
-canonical line leaves `P (∇*∇β)` beside `P (∇*∇φ)`; since `P β = 0`, the Leibniz rule
-`∇*∇(P β) = (∇*∇P) β - 2 ∑ᵢ (∇ᵢP)(∇ᵢβ) + P (∇*∇β)` (`CovariantDerivative.roughLaplacian_clm_apply`)
-makes it first order in `β`, and `∇ᵢβ = ∇ᴾᵢβ - (∇ᵢP) β` puts it in terms of `∇ᴾβ`. The projection
-onto the complement is symmetric. The two components are orthogonal, so `|χ|² = |φ|² + |β|²`, and
-the term `(r / 2) β` combines with the potential into `(r / 4) (1 + |χ|²) β`.
+*The derivation.* On a section of the canonical line
+$`(\nabla^P)^*\nabla^P\varphi = P (\nabla^*\nabla\varphi) - \sum_i P (\nabla_i P)(\nabla_i P) \varphi`,
+and on a section of the complement
+$`(\nabla^P)^*\nabla^P\beta = (1 - P)(\nabla^*\nabla\beta) - \sum_i (1 - P)(\nabla_i P)(\nabla_i P) \beta`
+({name}`CovariantDerivative.roughLaplacian_projected_of_apply_eq_self`,
+{name}`CovariantDerivative.roughLaplacian_projected_of_apply_eq_zero`). Projecting the equation onto
+the canonical line leaves $`P(\nabla\cdot\nabla\beta)` beside $`P(\nabla\cdot\nabla\varphi)`; since
+$`P \beta = 0`, the Leibniz rule
+$`\nabla^*\nabla(P \beta) = (\nabla^*\nabla P) \beta - 2 \sum_i (\nabla_i P)(\nabla_i \beta) + P (\nabla^*\nabla\beta)`
+({name}`CovariantDerivative.roughLaplacian_clm_apply`) makes it first order in $`\beta`, and
+$`\nabla_i \beta = \nabla^P_i \beta - (\nabla_i P) \beta` puts it in terms of $`\nabla^P\beta`. The
+projection onto the complement is symmetric. The two components are orthogonal, so
+$`|\chi|^2 = |\varphi|^2 + |\beta|^2`, and the term $`(r / 2) \beta` combines with the potential
+into $`(r / 4) (1 + |\chi|^2) \beta`.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.roughLaplacian_projected_sub_smul_eq_canonical`,
-  `TauCeti.SeibergWitten.roughLaplacian_projected_add_smul_eq_complement`: the two equations with
-  explicit remainders.
-* `TauCeti.SeibergWitten.norm_roughLaplacian_projected_sub_smul_le_canonical`: the equation of the
-  canonical component and the bound on `𝔞`.
-* `TauCeti.SeibergWitten.norm_roughLaplacian_projected_add_smul_le_complement`: the equation of the
-  complementary component and the bound on `𝔟`.
+* {forward}`TauCeti.SeibergWitten.roughLaplacian_projected_sub_smul_eq_canonical`,
+  {forward}`TauCeti.SeibergWitten.roughLaplacian_projected_add_smul_eq_complement`: the two
+  equations with explicit remainders.
+* {forward}`TauCeti.SeibergWitten.norm_roughLaplacian_projected_sub_smul_le_canonical`: the equation
+  of the canonical component and the bound on $`\mathfrak{a}`.
+* {forward}`TauCeti.SeibergWitten.norm_roughLaplacian_projected_add_smul_le_complement`: the
+  equation of the complementary component and the bound on $`\mathfrak{b}`.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 2.
-* C. H. Taubes, *The Seiberg–Witten equations and the Weinstein conjecture*, Geom. Topol. 11
+* C. H. Taubes, _The Seiberg–Witten equations and the Weinstein conjecture_, Geom. Topol. 11
   (2007), 2117–2202, Section 2.
 -/
 
@@ -96,8 +108,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   (covT : _root_.CovariantDerivative I E (TangentSpace I : M → Type _))
   {P : Π x : M, V x →L[ℝ] V x} {φ β ρ : Π x : M, V x} {r K c₁ c₂ : ℝ}
 
-/-- The arithmetic shared by the two remainder bounds: five terms bounded through `|∇P| ≤ c₁`,
-`|∇*∇P| ≤ c₂` and `|ρ| ≤ K |χ|` sum to at most `(2 n c₁ + 2 n c₁² + c₂ + K) (S + p + q)`. -/
+/-- The arithmetic shared by the two remainder bounds: five terms bounded through
+$`|\nabla P| \le c_1`, $`|\nabla\cdot\nabla P| \le c_2` and $`|\rho| \le K |\chi|` sum to at most
+$`(2 n c_1 + 2 n c_1^2 + c_2 + K) (S + p + q)`. -/
 private theorem remainder_le {n c₁ c₂ K S p q y₁ y₂ y₃ y₄ y₅ : ℝ} (hn : 0 ≤ n) (hc₁ : 0 ≤ c₁)
     (hc₂ : 0 ≤ c₂) (hK : 0 ≤ K) (hS : 0 ≤ S) (hp : 0 ≤ p) (hq : 0 ≤ q)
     (h₁ : y₁ ≤ c₂ * q) (h₂ : y₂ ≤ n * (c₁ * S)) (h₃ : y₃ ≤ n * (c₁ * (c₁ * q)))
@@ -107,9 +120,9 @@ private theorem remainder_le {n c₁ c₂ K S p q y₁ y₂ y₃ y₄ y₅ : ℝ
     positivity
   linarith
 
-/-- The bounds shared by the two remainders on the terms that involve neither `P` nor `ρ`, for
-`|∇P| ≤ c₁` and `|∇*∇P| ≤ c₂`: `σ` is the component whose projected derivative `∇ᴾσ` enters the
-remainder, and `τ` the other one. -/
+/-- The bounds shared by the two remainders on the terms that involve neither {lean}`P` nor $`\rho`,
+for $`|\nabla P| \le c_1` and $`|\nabla\cdot\nabla P| \le c_2`: {lean}`σ` is the component whose
+projected derivative $`\nabla^P\sigma` enters the remainder, and {lean}`τ` the other one. -/
 private theorem norm_remainder_terms_le (x : M) (σ τ : Π x : M, V x)
     (hP₁ : ‖cov.hom cov P x‖ ≤ c₁) (hP₂ : ‖(cov.hom cov).roughLaplacian covT P x‖ ≤ c₂) :
     letI b := stdOrthonormalBasis ℝ (TangentSpace I x)
@@ -131,7 +144,8 @@ private theorem norm_remainder_terms_le (x : M) (σ τ : Π x : M, V x)
   · exact hh _ i
 
 omit [TopologicalSpace M] [T2Space M] in
-/-- The two components are orthogonal at `x`, so `|φ + β|² = |φ|² + |β|²`. -/
+/-- The two components are orthogonal at {lean}`x`, so
+$`|\varphi + \beta|^2 = |\varphi|^2 + |\beta|^2`. -/
 private theorem norm_add_sq_eq {x : M} (hPadj : ∀ u v : V x, ⟪P x u, v⟫ = ⟪u, P x v⟫)
     (hPφ : P x (φ x) = φ x) (hPβ : P x (β x) = 0) :
     ‖φ x + β x‖ ^ 2 = ‖φ x‖ ^ 2 + ‖β x‖ ^ 2 := by
@@ -149,12 +163,14 @@ variable (hP : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] F)) ∞
     (r / 4 * (‖φ x + β x‖ ^ 2 - 1)) • (φ x + β x) + (r / 2) • β x + ρ x = 0)
 include hP hPadj hPP hφ hβ hPφ hPβ heq
 
-/-- **The equation of the canonical component, with its explicit remainder.** Let `P` be a
-smooth field of projections, self-adjoint at `x`, with `P φ = φ` and `P β = 0`. If `χ = φ + β`
-satisfies `∇*∇χ + (r / 4) (|χ|² - 1) χ + (r / 2) β + ρ = 0` at `x`, then, for the projected
-connection `∇ᴾ` and in every orthonormal basis `eᵢ` of the tangent space at `x`,
-`∇ᴾ*∇ᴾφ - (r / 4) (1 - |φ|² - |β|²) φ = (∇*∇P) β - 2 ∑ᵢ (∇ᵢP)(∇ᴾᵢβ) + 2 ∑ᵢ (∇ᵢP)(∇ᵢP) β - P ρ
-- ∑ᵢ P (∇ᵢP)(∇ᵢP) φ` at `x`. -/
+/-- *The equation of the canonical component, with its explicit remainder.* Let {lean}`P` be a
+smooth field of projections, self-adjoint at {lean}`x`, with $`P \varphi = \varphi` and
+$`P \beta = 0`. If $`\chi = \varphi + \beta` satisfies
+$`\nabla^*\nabla\chi + (r / 4) (|\chi|^2 - 1) \chi + (r / 2) \beta + \rho = 0` at {lean}`x`, then,
+for the projected connection $`\nabla^P` and in every orthonormal basis $`e_i` of the tangent space
+at {lean}`x`,
+$`(\nabla^P)^*\nabla^P\varphi - (r / 4) (1 - |\varphi|^2 - |\beta|^2) \varphi = (\nabla^*\nabla P) \beta - 2 \sum_i (\nabla_i P)(\nabla^P_i \beta) + 2 \sum_i (\nabla_i P)(\nabla_i P) \beta - P \rho - \sum_i P (\nabla_i P)(\nabla_i P) \varphi`
+at {lean}`x`. -/
 theorem roughLaplacian_projected_sub_smul_eq_canonical {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ (TangentSpace I x)) :
     haveI := ContMDiffCovariantDerivative.projected cov hP
@@ -177,11 +193,11 @@ theorem roughLaplacian_projected_sub_smul_eq_canonical {ι : Type*} [Fintype ι]
   rw [cov.roughLaplacian_projected_of_apply_eq_self covT hP hPP hφ hPφ x b]
   linear_combination (norm := module) hPeq + hclm
 
-/-- **The equation of the complementary component, with its explicit remainder.** Under the
-hypotheses of `TauCeti.SeibergWitten.roughLaplacian_projected_sub_smul_eq_canonical`, in every
-orthonormal basis `eᵢ` of the tangent space at `x`,
-`∇ᴾ*∇ᴾβ + (r / 4) (1 + |φ|² + |β|²) β = -(∇*∇P) φ + 2 ∑ᵢ (∇ᵢP)(∇ᴾᵢφ) + 2 ∑ᵢ (∇ᵢP)(∇ᵢP) φ
-- (1 - P) ρ - ∑ᵢ (1 - P)(∇ᵢP)(∇ᵢP) β` at `x`. -/
+/-- *The equation of the complementary component, with its explicit remainder.* Under the hypotheses
+of {name}`TauCeti.SeibergWitten.roughLaplacian_projected_sub_smul_eq_canonical`, in every
+orthonormal basis $`e_i` of the tangent space at {lean}`x`,
+$`(\nabla^P)^*\nabla^P\beta + (r / 4) (1 + |\varphi|^2 + |\beta|^2) \beta = -(\nabla^*\nabla P) \varphi + 2 \sum_i (\nabla_i P)(\nabla^P_i \varphi) + 2 \sum_i (\nabla_i P)(\nabla_i P) \varphi - (1 - P) \rho - \sum_i (1 - P)(\nabla_i P)(\nabla_i P) \beta`
+at {lean}`x`. -/
 theorem roughLaplacian_projected_add_smul_eq_complement {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ (TangentSpace I x)) :
     haveI := ContMDiffCovariantDerivative.projected cov hP
@@ -212,12 +228,15 @@ variable (hP₁ : ‖cov.hom cov P x‖ ≤ c₁)
   (hK : 0 ≤ K) (hρ : ‖ρ x‖ ≤ K * ‖φ x + β x‖)
 include hP₁ hP₂ hK hρ
 
-/-- **The equation of the canonical component.** Let `χ = φ + β` solve
-`∇*∇χ + (r / 4) (|χ|² - 1) χ + (r / 2) β + ρ = 0` with `|ρ| ≤ K |χ|`, where `P φ = φ` and
-`P β = 0` for a smooth field `P` of orthogonal projections with `|∇P| ≤ c₁` and
-`|∇*∇P| ≤ c₂` at `x`. Then, for the projected connection `∇ᴾ`, the remainder
-`𝔞 = ∇ᴾ*∇ᴾφ - (r / 4) (1 - |φ|² - |β|²) φ` satisfies `|𝔞| ≤ c (|∇ᴾβ| + |φ| + |β|)`, with
-`c = 2 n c₁ + 2 n c₁² + c₂ + K`, `n = dim M`, and the Hilbert–Schmidt norm of `∇ᴾβ`. -/
+/-- *The equation of the canonical component.* Let $`\chi = \varphi + \beta` solve
+$`\nabla^*\nabla\chi + (r / 4) (|\chi|^2 - 1) \chi + (r / 2) \beta + \rho = 0` with
+$`|\rho| \le K |\chi|`, where $`P \varphi = \varphi` and $`P \beta = 0` for a smooth field {lean}`P`
+of orthogonal projections with $`|\nabla P| \le c_1` and $`|\nabla\cdot\nabla P| \le c_2` at
+{lean}`x`. Then, for the projected connection $`\nabla^P`, the remainder
+$`\mathfrak{a} = (\nabla^P)^*\nabla^P\varphi - (r / 4) (1 - |\varphi|^2 - |\beta|^2) \varphi`
+satisfies $`|\mathfrak{a}| \le c (|\nabla^P\beta| + |\varphi| + |\beta|)`, with
+$`c = 2 n c_1 + 2 n c_1^2 + c_2 + K`, $`n = \dim M`, and the Hilbert–Schmidt norm of
+$`\nabla^P\beta`. -/
 theorem norm_roughLaplacian_projected_sub_smul_le_canonical :
     haveI := ContMDiffCovariantDerivative.projected cov hP
     ‖(cov.projected P).roughLaplacian covT φ x - (r / 4 * (1 - ‖φ x‖ ^ 2 - ‖β x‖ ^ 2)) • φ x‖ ≤
@@ -244,10 +263,12 @@ theorem norm_roughLaplacian_projected_sub_smul_le_canonical :
   exact remainder_le (Nat.cast_nonneg _) hc₁ hc₂ hK (Real.sqrt_nonneg _) (norm_nonneg _)
     (norm_nonneg _) h₄ h₁ h₂ h₅ h₃'
 
-/-- **The equation of the complementary component.** Under the hypotheses of
-`TauCeti.SeibergWitten.norm_roughLaplacian_projected_sub_smul_le_canonical`, the remainder
-`𝔟 = ∇ᴾ*∇ᴾβ + (r / 4) (1 + |φ|² + |β|²) β` satisfies `|𝔟| ≤ c (|∇ᴾφ| + |φ| + |β|)`, with
-`c = 2 n c₁ + 2 n c₁² + c₂ + K`, `n = dim M`, and the Hilbert–Schmidt norm of `∇ᴾφ`. -/
+/-- *The equation of the complementary component.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.norm_roughLaplacian_projected_sub_smul_le_canonical`, the remainder
+$`\mathfrak{b} = (\nabla^P)^*\nabla^P\beta + (r / 4) (1 + |\varphi|^2 + |\beta|^2) \beta` satisfies
+$`|\mathfrak{b}| \le c (|\nabla^P\varphi| + |\varphi| + |\beta|)`, with
+$`c = 2 n c_1 + 2 n c_1^2 + c_2 + K`, $`n = \dim M`, and the Hilbert–Schmidt norm of
+$`\nabla^P\varphi`. -/
 theorem norm_roughLaplacian_projected_add_smul_le_complement :
     haveI := ContMDiffCovariantDerivative.projected cov hP
     ‖(cov.projected P).roughLaplacian covT β x + (r / 4 * (1 + ‖φ x‖ ^ 2 + ‖β x‖ ^ 2)) • β x‖ ≤

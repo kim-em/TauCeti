@@ -12,6 +12,8 @@ import TauCeti.Analysis.PDE.Regularity.HarmonicReplacement
 import TauCeti.MeasureTheory.Covering.LevelSetDecay.MaximalFunction
 import TauCeti.MeasureTheory.Function.LpSeminorm.SMul
 
+set_option doc.verso true
+
 /-!
 # The global `W^{1,p}` estimate on Reifenberg-flat domains, `p > 2`
 
@@ -67,7 +69,7 @@ both estimates hold with `C` and `δ` depending on `λ` and `Λ` only through a 
 Let `f = M(‖1_Ω ∇u‖²)` and `g = M(‖1_Ω G‖²)` be the centred maximal functions of the squared
 gradient and datum, extended by zero outside `Ω`, and let `q = p / 2 > 1`.
 
-* **Spreading.** On a Reifenberg-flat domain the level sets of `f` spread at every ball centred
+* *Spreading.* On a Reifenberg-flat domain the level sets of `f` spread at every ball centred
   in `Ω` of radius at most `R₀ / 80`
   (`TauCeti.PDE.exists_volume_lt_maximalFunction_inter_ball_lt_of_isReifenbergFlat`): for some
   `N > 1`, if `f(y) ≤ t` and `g(y) ≤ δ λ² t` at a point `y` of the ball, then `{f > N t}` fills
@@ -78,12 +80,12 @@ gradient and datum, extended by zero outside `Ω`, and let `q = p / 2 > 1`.
   (`Set.IsReifenbergFlat.ofReal_mul_measure_ball_le_measure_ball_inter_of_mem_of_le_half`). The
   maximal-function form of this bound is
   `TauCeti.setLIntegral_enorm_rpow_le_of_forall_measure_lt`.
-* **Normalization.** By the maximal inequality of weak type `(1, 1)`, `|{f > N s}|` is at most
+* *Normalization.* By the maximal inequality of weak type `(1, 1)`, `|{f > N s}|` is at most
   `4ⁿ⁺¹ ‖∇u‖²_{L²(Ω)} / (N s)`, which is below `ε |B(0, R₀ / 80)|` for
   `s = c ‖∇u‖²_{L²(Ω)} / |B(0, R₀)|` with `c` depending only on `n` and `ε`. The covering lemma
   then bounds `∫_Ω f^q` by `C (s^q |Ω| + ∫_Ω g^q)`
   (`TauCeti.eLpNorm_le_of_forall_setLIntegral_le` carries out the normalization).
-* **Back to the gradient.** Lebesgue's differentiation theorem gives `‖∇u‖² ≤ f` almost everywhere
+* *Back to the gradient.* Lebesgue's differentiation theorem gives `‖∇u‖² ≤ f` almost everywhere
   on `Ω` (`TauCeti.ae_enorm_le_maximalFunction`), and the strong-type maximal inequality bounds
   `∫ g^q` by a multiple of `‖G‖ᵖ_{Lᵖ(Ω)}` (`TauCeti.lintegral_rpow_maximalFunction_le`). Taking
   `p`-th roots gives the first estimate, and the energy estimate
@@ -91,10 +93,10 @@ gradient and datum, extended by zero outside `Ω`, and let `q = p / 2 > 1`.
 
 ## References
 
-* S.-S. Byun, L. Wang, *Elliptic equations with BMO coefficients in Reifenberg domains*, Comm. Pure
-  Appl. Math. **57** (2004), 1283–1310, Theorem 1.5 and its proof.
-* L. A. Caffarelli, I. Peral, *On W^{1,p} estimates for elliptic equations in divergence form*,
-  Comm. Pure Appl. Math. **51** (1998), 1–21.
+* S.-S. Byun, L. Wang, _Elliptic equations with BMO coefficients in Reifenberg domains_, Comm. Pure
+  Appl. Math. *57* (2004), 1283–1310, Theorem 1.5 and its proof.
+* L. A. Caffarelli, I. Peral, _On $`W^{1,p}` estimates for elliptic equations in divergence form_,
+  Comm. Pure Appl. Math. *51* (1998), 1–21.
 -/
 
 public section
@@ -108,8 +110,8 @@ namespace PDE
 
 variable {n : ℕ}
 
-/-- The choice `ε = 8^{-(n+1)} / (2 · 4ⁿ⁺¹ m)` of the covering fraction gives
-`4ⁿ⁺¹ ε c⁻¹ m = 1/2 < 1` for the density `c = 8^{-(n+1)}`. -/
+/-- The choice $`\varepsilon = 8^{-(n+1)} / (2 \cdot 4^{n+1} m)` of the covering fraction gives
+$`4^{n+1} \varepsilon c^{-1} m = 1/2 < 1` for the density $`c = 8^{-(n+1)}`. -/
 private theorem four_pow_mul_ofReal_div_ofReal_mul_lt_one (n : ℕ) {m : ℝ} (hm : 0 < m) :
     4 ^ (n + 1) * ENNReal.ofReal ((1 / 8) ^ (n + 1) / (2 * 4 ^ (n + 1) * m)) /
       ENNReal.ofReal ((1 / 8) ^ (n + 1)) * ENNReal.ofReal m < 1 := by
@@ -119,9 +121,10 @@ private theorem four_pow_mul_ofReal_div_ofReal_mul_lt_one (n : ℕ) {m : ℝ} (h
   field_simp
   norm_num
 
-/-- **The small mean oscillation hypothesis is monotone in `δ`.** If on every ball of radius at
-most `R₀` some constant matrix `A`, uniformly elliptic on `Ω` with constants `λ, Λ`, has
-`⨍_B 1_Ω ‖a - A‖ ≤ δ λ`, with `0 ≤ λ`, then the same holds with any `δ' ≥ δ` in place of `δ`. -/
+/-- *The small mean oscillation hypothesis is monotone in {lean}`δ`.* If on every ball of radius at
+most {lean}`R₀` some constant matrix $`A`, uniformly elliptic on $`\Omega` with constants
+$`\lambda, \Lambda`, has $`-\!\!\!\!\!\!\int_B 1_\Omega \|a - A\| \le \delta \lambda`, with
+$`0 \le \lambda`, then the same holds with any $`\delta' \ge \delta` in place of {lean}`δ`. -/
 theorem forall_exists_uniformlyEllipticOn_and_setAverage_le_of_le {ι : Type*} [Fintype ι]
     [DecidableEq ι] {Omega : Set (EuclideanSpace ℝ ι)} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {lam Lam R₀ δ δ' : ℝ} (hlam : 0 ≤ lam) (hδ : δ ≤ δ')
@@ -136,10 +139,12 @@ theorem forall_exists_uniformlyEllipticOn_and_setAverage_le_of_le {ι : Type*} [
   fun z ρ hρ hρR => (hosc z ρ hρ hρR).imp fun _ hA =>
     ⟨hA.1, hA.2.trans (mul_le_mul_of_nonneg_right hδ hlam)⟩
 
-/-- **The small mean oscillation hypothesis, normalized by `λ`.** If on every ball of radius at
-most `R₀` some constant matrix `A`, uniformly elliptic on `Ω` with constants `λ ≤ Λ ≤ ratio · λ`,
-has `⨍_B 1_Ω ‖a - A‖ ≤ δ λ`, then on every such ball the matrix `λ⁻¹ A` is uniformly elliptic on
-`Ω` with constants `1, ratio` and has `⨍_B 1_Ω ‖λ⁻¹ a - λ⁻¹ A‖ ≤ δ`. -/
+/-- *The small mean oscillation hypothesis, normalized by $`\lambda`.* If on every ball of radius at
+most {lean}`R₀` some constant matrix $`A`, uniformly elliptic on $`\Omega` with constants
+$`\lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda`, has
+$`-\!\!\!\!\!\!\int_B 1_\Omega \|a - A\| \le \delta \lambda`, then on every such ball the matrix
+$`\lambda^{-1} A` is uniformly elliptic on $`\Omega` with constants $`1, \mathrm{ratio}` and has
+$`-\!\!\!\!\!\!\int_B 1_\Omega \|\lambda^{-1} a - \lambda^{-1} A\| \le \delta`. -/
 theorem forall_exists_uniformlyEllipticOn_and_setAverage_inv_smul_le_of_le_mul {ι : Type*}
     [Fintype ι] [DecidableEq ι] {Omega : Set (EuclideanSpace ℝ ι)}
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam ratio R₀ δ : ℝ} (hratio : Lam ≤ ratio * lam)
@@ -166,11 +171,13 @@ theorem forall_exists_uniformlyEllipticOn_and_setAverage_inv_smul_le_of_le_mul {
   rw [inv_mul_le_iff₀ hlam, mul_comm]
   exact havg
 
-/-- **The coefficient hypotheses, normalized by `λ`.** If `a` is uniformly elliptic on `Ω` with
-constants `λ ≤ Λ ≤ ratio · λ`, `μ`-a.e. strongly measurable, and on every ball of radius at most
-`R₀` has mean oscillation at most `δ λ` relative to some constant matrix uniformly elliptic on `Ω`
-with the same constants, then `λ⁻¹ a` satisfies the same hypotheses with constants `1, ratio` and
-mean oscillation at most `δ · 1`. These are the hypotheses of the global estimates at `λ = 1`. -/
+/-- *The coefficient hypotheses, normalized by $`\lambda`.* If {lean}`a` is uniformly elliptic on
+$`\Omega` with constants $`\lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda`, {lean}`μ`-a.e.
+strongly measurable, and on every ball of radius at most {lean}`R₀` has mean oscillation at most
+$`\delta \lambda` relative to some constant matrix uniformly elliptic on $`\Omega` with the same
+constants, then $`\lambda^{-1} a` satisfies the same hypotheses with constants $`1, \mathrm{ratio}`
+and mean oscillation at most $`\delta \cdot 1`. These are the hypotheses of the global estimates at
+$`\lambda = 1`. -/
 theorem uniformlyEllipticOn_inv_smul_and_aestronglyMeasurable_and_forall_setAverage_le_of_le_mul
     {ι : Type*} [Fintype ι] [DecidableEq ι] {Omega : Set (EuclideanSpace ℝ ι)}
     {μ : Measure (EuclideanSpace ℝ ι)} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
@@ -189,19 +196,22 @@ theorem uniformlyEllipticOn_inv_smul_and_aestronglyMeasurable_and_forall_setAver
     simpa only [mul_one] using
       forall_exists_uniformlyEllipticOn_and_setAverage_inv_smul_le_of_le_mul hratio hosc⟩
 
-/-- **The global `W^{1,p}` estimate on Reifenberg-flat domains, `2 < p < ∞`.** Let `2 < p < ∞` and
-`0 < λ`. There are constants `C` and `δ > 0`, depending only on `n`, `p`, `λ` and `Λ`, with the
-following property. Let `Ω ⊆ ℝ^{n+1}` be open, of finite measure and `(δ, R₀)`-Reifenberg flat for
-some `R₀ > 0`. Let `a` be measurable and uniformly elliptic on `Ω` with constants `λ, Λ`, with mean
-oscillation at most `δ λ` relative to `Ω` on every ball `B` of radius at most `R₀`: some constant
-matrix `A_B`, uniformly elliptic on `Ω` with the same constants, has `⨍_B 1_Ω ‖a - A_B‖ ≤ δ λ`.
-Let `G ∈ Lᵖ(Ω)` and let `u ∈ H¹₀(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly in `Ω`. Then
-`∇u ∈ Lᵖ(Ω)` and
+/-- *The global $`W^{1,p}` estimate on Reifenberg-flat domains, $`2 < p < \infty`.* Let
+$`2 < p < \infty` and $`0 < \lambda`. There are constants $`C` and $`\delta > 0`, depending only on
+{lean}`n`, {lean}`p`, $`\lambda` and $`\Lambda`, with the following property. Let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be open, of finite measure and $`(\delta, R_0)`-Reifenberg flat
+for some $`R_0 > 0`. Let $`a` be measurable and uniformly elliptic on $`\Omega` with constants
+$`\lambda, \Lambda`, with mean oscillation at most $`\delta \lambda` relative to $`\Omega` on every
+ball $`B` of radius at most $`R_0`: some constant matrix $`A_B`, uniformly elliptic on $`\Omega`
+with the same constants, has $`-\!\!\!\!\!\!\int_B 1_\Omega \|a - A_B\| \le \delta \lambda`. Let
+$`G \in L^p(\Omega)` and let $`u \in H^1_0(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly in $`\Omega`. Then
+$`\nabla u \in L^p(\Omega)` and
 
-`‖∇u‖_{Lᵖ(Ω)} ≤ C (‖G‖_{Lᵖ(Ω)} + |Ω|^(1/p) |B(0, R₀)|^(-1/2) ‖∇u‖_{L²(Ω)})`.
+$`\|\nabla u\|_{L^p(\Omega)} \le C (\|G\|_{L^p(\Omega)} + |\Omega|^{1/p} |B(0, R_0)|^{-1/2} \|\nabla u\|_{L^2(\Omega)})`.
 
 The coefficients need not be symmetric or continuous, and nothing is assumed about the
-integrability of `∇u` beyond `L²`. -/
+integrability of $`\nabla u` beyond $`L^2`. -/
 theorem exists_memLp_gradient_and_eLpNorm_le_of_isReifenbergFlat {p : ℝ≥0∞} (hp : 2 < p)
     (hp_top : p ≠ ⊤) {lam Lam : ℝ} (hlam : 0 < lam) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧
@@ -287,15 +297,17 @@ theorem exists_memLp_gradient_and_eLpNorm_le_of_isReifenbergFlat {p : ℝ≥0∞
     (ENNReal.rpow_ne_top_of_nonneg' (measure_ball_pos volume _ hR₀) measure_ball_lt_top.ne).lt_top)
     (Lp.eLpNorm_lt_top _)
 
-/-- **The global `W^{1,p}` estimate on Reifenberg-flat domains by the datum alone.** Under the
-hypotheses of `TauCeti.PDE.exists_memLp_gradient_and_eLpNorm_le_of_isReifenbergFlat`, with
-constants `C` and `δ > 0` depending only on `n`, `p`, `λ` and `Λ`, the gradient of the weak solution
-`u ∈ H¹₀(Ω)` of `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` lies in `Lᵖ(Ω)` and
+/-- *The global $`W^{1,p}` estimate on Reifenberg-flat domains by the datum alone.* Under the
+hypotheses of {name}`TauCeti.PDE.exists_memLp_gradient_and_eLpNorm_le_of_isReifenbergFlat`, with
+constants $`C` and $`\delta > 0` depending only on {lean}`n`, {lean}`p`, $`\lambda` and $`\Lambda`,
+the gradient of the weak solution $`u \in H^1_0(\Omega)` of
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` lies in $`L^p(\Omega)` and
 
-`‖∇u‖_{Lᵖ(Ω)} ≤ C (1 + (|Ω| / |B(0, R₀)|)^(1/2)) ‖G‖_{Lᵖ(Ω)}`.
+$`\|\nabla u\|_{L^p(\Omega)} \le C (1 + (|\Omega| / |B(0, R_0)|)^{1/2}) \|G\|_{L^p(\Omega)}`.
 
-The energy estimate `‖∇u‖_{L²(Ω)} ≤ |Ω|^(1/2 - 1/p) λ⁻¹ ‖G‖_{Lᵖ(Ω)}` removes `‖∇u‖_{L²(Ω)}` from the
-right side of the first estimate. -/
+The energy estimate
+$`\|\nabla u\|_{L^2(\Omega)} \le |\Omega|^{1/2 - 1/p} \lambda^{-1} \|G\|_{L^p(\Omega)}` removes
+$`\|\nabla u\|_{L^2(\Omega)}` from the right side of the first estimate. -/
 theorem exists_memLp_gradient_and_eLpNorm_le_mul_of_isReifenbergFlat {p : ℝ≥0∞} (hp : 2 < p)
     (hp_top : p ≠ ⊤) {lam Lam : ℝ} (hlam : 0 < lam) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧
@@ -356,19 +368,22 @@ theorem exists_memLp_gradient_and_eLpNorm_le_mul_of_isReifenbergFlat {p : ℝ≥
           _ = _ := by ring
     _ = _ := by rw [ENNReal.coe_mul, ENNReal.coe_toNNReal hlam']; ring
 
-/-- **The global `W^{1,p}` estimate on Reifenberg-flat domains, normalized by the ellipticity
-constant.** Let `2 < p < ∞` and fix `ratio`. There are constants `C` and `δ > 0`, depending only on
-`n`, `p` and `ratio`, with the following property. Let `Ω ⊆ ℝ^{n+1}` be open, of finite measure and
-`(δ, R₀)`-Reifenberg flat for some `R₀ > 0`. Let `a` be measurable and uniformly elliptic on `Ω`
-with constants `λ ≤ Λ ≤ ratio · λ`, with mean oscillation at most `δ λ` relative to `Ω` on every
-ball `B` of radius at most `R₀`: some constant matrix `A_B`, uniformly elliptic on `Ω` with the same
-constants, has `⨍_B 1_Ω ‖a - A_B‖ ≤ δ λ`. Let `G ∈ Lᵖ(Ω)` and let `u ∈ H¹₀(Ω)` solve
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly in `Ω`. Then `∇u ∈ Lᵖ(Ω)` and
+/-- *The global $`W^{1,p}` estimate on Reifenberg-flat domains, normalized by the ellipticity
+constant.* Let $`2 < p < \infty` and fix {lean}`ratio`. There are constants $`C` and $`\delta > 0`,
+depending only on {lean}`n`, {lean}`p` and {lean}`ratio`, with the following property. Let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be open, of finite measure and $`(\delta, R_0)`-Reifenberg flat
+for some $`R_0 > 0`. Let $`a` be measurable and uniformly elliptic on $`\Omega` with constants
+$`\lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda`, with mean oscillation at most
+$`\delta \lambda` relative to $`\Omega` on every ball $`B` of radius at most $`R_0`: some constant
+matrix $`A_B`, uniformly elliptic on $`\Omega` with the same constants, has
+$`-\!\!\!\!\!\!\int_B 1_\Omega \|a - A_B\| \le \delta \lambda`. Let $`G \in L^p(\Omega)` and let
+$`u \in H^1_0(\Omega)` solve $`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly in
+$`\Omega`. Then $`\nabla u \in L^p(\Omega)` and
 
-`‖∇u‖_{Lᵖ(Ω)} ≤ C (‖G‖_{Lᵖ(Ω)} / λ + |Ω|^(1/p) |B(0, R₀)|^(-1/2) ‖∇u‖_{L²(Ω)})`.
+$`\|\nabla u\|_{L^p(\Omega)} \le C \left(\|G\|_{L^p(\Omega)} / \lambda + |\Omega|^{1/p} |B(0, R_0)|^{-1/2} \|\nabla u\|_{L^2(\Omega)}\right)`.
 
-Compare `TauCeti.PDE.exists_memLp_gradient_and_eLpNorm_le_of_isReifenbergFlat`, whose constants
-depend on `λ` and `Λ` separately. -/
+Compare {name}`TauCeti.PDE.exists_memLp_gradient_and_eLpNorm_le_of_isReifenbergFlat`, whose
+constants depend on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_memLp_gradient_and_eLpNorm_le_of_isReifenbergFlat_of_le_mul {p : ℝ≥0∞}
     (hp : 2 < p) (hp_top : p ≠ ⊤) (ratio : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧
@@ -410,17 +425,19 @@ theorem exists_memLp_gradient_and_eLpNorm_le_of_isReifenbergFlat_of_le_mul {p : 
   refine h ha' ham' hfin (fun v => ?_) hR₀ hflat hosc' (hGp.const_smul lam⁻¹)
   simpa only [smul_zero] using energyFormH1_smul_coefficients_eq_integral_inner_of_eq lam⁻¹ (hu v)
 
-/-- **The global `W^{1,p}` estimate on Reifenberg-flat domains by the datum alone, normalized by
-the ellipticity constant.** Let `2 < p < ∞` and fix `ratio`. There are constants `C` and `δ > 0`,
-depending only on `n`, `p` and `ratio`, such that under the hypotheses of
-`TauCeti.PDE.exists_memLp_gradient_and_eLpNorm_le_of_isReifenbergFlat_of_le_mul`, with ellipticity
-constants `λ ≤ Λ ≤ ratio · λ`, the gradient of the weak solution `u ∈ H¹₀(Ω)` of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` lies in `Lᵖ(Ω)` and
+/-- *The global $`W^{1,p}` estimate on Reifenberg-flat domains by the datum alone, normalized by the
+ellipticity constant.* Let $`2 < p < \infty` and fix {lean}`ratio`. There are constants $`C` and
+$`\delta > 0`, depending only on {lean}`n`, {lean}`p` and {lean}`ratio`, such that under the
+hypotheses of
+{name}`TauCeti.PDE.exists_memLp_gradient_and_eLpNorm_le_of_isReifenbergFlat_of_le_mul`, with
+ellipticity constants $`\lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda`, the gradient of the
+weak solution $`u \in H^1_0(\Omega)` of $`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G`
+lies in $`L^p(\Omega)` and
 
-`‖∇u‖_{Lᵖ(Ω)} ≤ C (1 + (|Ω| / |B(0, R₀)|)^(1/2)) ‖G‖_{Lᵖ(Ω)} / λ`.
+$`\|\nabla u\|_{L^p(\Omega)} \le C \left(1 + \left(|\Omega| / |B(0, R_0)|\right)^{1/2}\right) \|G\|_{L^p(\Omega)} / \lambda`.
 
-Compare `TauCeti.PDE.exists_memLp_gradient_and_eLpNorm_le_mul_of_isReifenbergFlat`, whose constants
-depend on `λ` and `Λ` separately. -/
+Compare {name}`TauCeti.PDE.exists_memLp_gradient_and_eLpNorm_le_mul_of_isReifenbergFlat`, whose
+constants depend on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_memLp_gradient_and_eLpNorm_le_mul_of_isReifenbergFlat_of_le_mul {p : ℝ≥0∞}
     (hp : 2 < p) (hp_top : p ≠ ⊤) (ratio : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧

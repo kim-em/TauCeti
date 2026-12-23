@@ -9,63 +9,67 @@ public import TauCeti.Analysis.PDE.Schrodinger.Stationary
 public import TauCeti.Analysis.Sobolev.BesselPotential.Inclusion
 import TauCeti.Analysis.Distribution.TestFunction.Lp
 import TauCeti.Analysis.Sobolev.BesselPotential.Operator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Realizations of the stationary Schrödinger operator on `H²` are isomorphisms
+# Realizations of the stationary Schrödinger operator on $`H^2` are isomorphisms
 
-Let `E` be a finite-dimensional real inner product space and `P` an essentially bounded real
-potential on `E`. A map `T : H²(E) → L²(E; ℂ)`, from the complex Bessel-potential space
-`H^{2}(E)` to the complex square-integrable functions, *realizes* the Schrödinger operator
-`-Δ + P` when
+Let $`E` be a finite-dimensional real inner product space and $`P` an essentially bounded real
+potential on $`E`. A map $`T : H^2(E) \to L^2(E; \mathbb{C})`, from the complex Bessel-potential
+space $`H^2(E)` to the complex square-integrable functions, _realizes_ the Schrödinger operator
+$`-\Delta + P` when
 
-`∫ (T u) φ = ∫ u (-Δφ + P φ)`
+$`\int T(u)\,\varphi = \int u\,(-\Delta\varphi + P\varphi)`
 
-for every `u ∈ H²(E)` and every smooth compactly supported real function `φ`. Such a realization
-is determined by its weak equation: `T u = g` exactly when `u` is a weak solution of
-`-Δu + P u = g` (`TauCeti.apply_eq_iff_forall_integral_mul_neg_laplacian_add_mul_eq`). This holds
-for every potential, and needs no linearity or continuity of `T`.
+for every $`u \in H^2(E)` and every smooth compactly supported real function $`\varphi`. Such a
+realization is determined by its weak equation: $`T(u) = g` exactly when $`u` is a weak solution of
+$`-\Delta u + P u = g`
+({forward}`TauCeti.apply_eq_iff_forall_integral_mul_neg_laplacian_add_mul_eq`). This holds for every
+potential, and needs no linearity or continuity of $`T`.
 
-If moreover `P` is almost everywhere nonnegative and almost everywhere at least `a > 0` outside a
+If moreover $`P` is almost everywhere nonnegative and almost everywhere at least $`a > 0` outside a
 ball, then every such realization is a bijection
-(`TauCeti.bijective_of_integral_apply_mul_eq_integral_mul_neg_laplacian_add_mul`).
-For a bounded linear `T` this makes it a continuous linear isomorphism `H²(E) ≃ L²(E; ℂ)`, by
-`ContinuousLinearEquiv.ofBijective`.
+({forward}`TauCeti.bijective_of_integral_apply_mul_eq_integral_mul_neg_laplacian_add_mul`). For a
+bounded linear $`T` this makes it a continuous linear isomorphism
+$`H^2(E) \simeq L^2(E; \mathbb{C})`, by {name}`ContinuousLinearEquiv.ofBijective`.
 
-* It is injective, because the real and imaginary parts of a complex `L²` weak solution of
-  `-Δu + P u = 0` are real weak solutions, which vanish
-  (`TauCeti.ae_eq_zero_of_integral_mul_neg_laplacian_add_mul_eq_zero`, from the uniqueness theorem
-  `TauCeti.ae_eq_of_integral_mul_neg_laplacian_add_mul_eq`).
-* It is onto, because for `g ∈ L²(E; ℂ)` the real equations with right-hand sides `Re g` and
-  `Im g` have weak solutions in `H²(E)`
-  (`TauCeti.exists_mem_realSobolevFunctions_two_integral_mul_neg_laplacian_add_mul_eq`), and these
-  combine into a complex weak solution in `H^{2}(E)`.
+* It is injective, because the real and imaginary parts of a complex $`L^2` weak solution of
+  $`-\Delta u + P u = 0` are real weak solutions, which vanish
+  ({forward}`TauCeti.ae_eq_zero_of_integral_mul_neg_laplacian_add_mul_eq_zero`, from the uniqueness
+  theorem {name}`TauCeti.ae_eq_of_integral_mul_neg_laplacian_add_mul_eq`).
+* It is onto, because for $`g \in L^2(E; \mathbb{C})` the real equations with right-hand sides
+  $`\operatorname{Re} g` and $`\operatorname{Im} g` have weak solutions in $`H^2(E)`
+  ({name}`TauCeti.exists_mem_realSobolevFunctions_two_integral_mul_neg_laplacian_add_mul_eq`), and
+  these combine into a complex weak solution in $`H^2(E)`.
 
-The potential may vanish on a large set inside the ball, so the operator need not be bounded
-below by a positive constant pointwise. The linearization `v ↦ -Δv + h e^{2w} v / 4` of Taubes's
-reduced plane-vortex equation `Δw = (h e^{2w} - 1) / 8 + g` at a real solution `w` has a potential
-of this kind whenever `w` is bounded and tends to zero at infinity, since `h = |p|² / (1 + |p|²)`,
-for the polynomial `p` of the zeros, lies in `[0, 1)` and tends to `1` at infinity. This
-invertibility is the input of the implicit function theorem for the dependence of the reduced
-solution on the zeros. Since the statements only use the weak equation, they apply to any
-construction of the realization, for instance through the distributional Laplacian on
-Bessel-potential spaces.
+The potential may vanish on a large set inside the ball, so the operator need not be bounded below
+by a positive constant pointwise. The linearization $`v \mapsto -\Delta v + h e^{2w} v / 4` of
+Taubes's reduced plane-vortex equation $`\Delta w = (h e^{2w} - 1) / 8 + g` at a real solution $`w`
+has a potential of this kind whenever $`w` is bounded and tends to zero at infinity, since
+$`h = |p|^2 / (1 + |p|^2)`, for the polynomial $`p` of the zeros, lies in $`[0, 1)` and tends to
+$`1` at infinity. This invertibility is the input of the implicit function theorem for the
+dependence of the reduced solution on the zeros. Since the statements only use the weak equation,
+they apply to any construction of the realization, for instance through the distributional Laplacian
+on Bessel-potential spaces.
 
 ## Main results
 
-* `TauCeti.ae_eq_zero_of_integral_mul_neg_laplacian_add_mul_eq_zero`: a complex `L²` weak solution
-  of `-Δu + P u = 0` vanishes almost everywhere.
-* `TauCeti.apply_eq_iff_forall_integral_mul_neg_laplacian_add_mul_eq`: a realization is
+* {forward}`TauCeti.ae_eq_zero_of_integral_mul_neg_laplacian_add_mul_eq_zero`: a complex $`L^2` weak
+  solution of $`-\Delta u + P u = 0` vanishes almost everywhere.
+* {forward}`TauCeti.apply_eq_iff_forall_integral_mul_neg_laplacian_add_mul_eq`: a realization is
   characterized by its weak equation.
-* `TauCeti.injective_of_integral_apply_mul_eq_integral_mul_neg_laplacian_add_mul`,
-  `TauCeti.surjective_of_integral_apply_mul_eq_integral_mul_neg_laplacian_add_mul`,
-  `TauCeti.bijective_of_integral_apply_mul_eq_integral_mul_neg_laplacian_add_mul`: a realization is
-  injective, onto and bijective.
+* {forward}`TauCeti.injective_of_integral_apply_mul_eq_integral_mul_neg_laplacian_add_mul`,
+  {forward}`TauCeti.surjective_of_integral_apply_mul_eq_integral_mul_neg_laplacian_add_mul`,
+  {forward}`TauCeti.bijective_of_integral_apply_mul_eq_integral_mul_neg_laplacian_add_mul`: a
+  realization is injective, onto and bijective.
 
 ## References
 
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Chapter 8.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
 -/
 
@@ -79,11 +83,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace TauCeti
 
-/-- **Complex weak solutions of the homogeneous Schrödinger equation vanish.** Let `P` be
-essentially bounded, almost everywhere nonnegative, and almost everywhere at least `a > 0` outside
-the closed ball of radius `R`. If `v ∈ L²(E; ℂ)` satisfies `-Δv + P v = 0` weakly, that is
-`∫ v (-Δφ + P φ) = 0` for every smooth compactly supported real function `φ`, then `v = 0` almost
-everywhere. -/
+/-- *Complex weak solutions of the homogeneous Schrödinger equation vanish.* Let {lean}`P` be
+essentially bounded, almost everywhere nonnegative, and almost everywhere at least $`a > 0` outside
+the closed ball of radius {lean}`R`. If $`v \in L^2(E; \mathbb{C})` satisfies $`-\Delta v + P v = 0`
+weakly, that is $`\int v\,(-\Delta\varphi + P\varphi) = 0` for every smooth compactly supported real
+function $`\varphi`, then $`v = 0` almost everywhere. -/
 theorem ae_eq_zero_of_integral_mul_neg_laplacian_add_mul_eq_zero [Nontrivial E]
     (hP : MemLp P ⊤ (volume : Measure E)) (hP₀ : ∀ᵐ z ∂volume, 0 ≤ P z) {a R : ℝ} (ha : 0 < a)
     (hPa : ∀ᵐ z ∂volume, R < ‖z‖ → a ≤ P z) {v : E → ℂ} (hv : MemLp v 2 volume)
@@ -113,11 +117,12 @@ theorem ae_eq_zero_of_integral_mul_neg_laplacian_add_mul_eq_zero [Nontrivial E]
 
 variable (T : H^{2}(E) → Lp ℂ 2 (volume : Measure E))
 
-/-- **A realization of the Schrödinger operator is determined by its weak equation.** Let
-`T : H²(E) → L²(E; ℂ)` satisfy `∫ (T u) φ = ∫ u (-Δφ + P φ)` for every
-`u` and every smooth compactly supported real `φ`. Then `T u = g` exactly when
-`∫ u (-Δφ + P φ) = ∫ g φ` for every such `φ`, that is, when `u` is a weak solution of
-`-Δu + P u = g`. -/
+/-- *A realization of the Schrödinger operator is determined by its weak equation.* Let
+$`T : H^2(E) \to L^2(E; \mathbb{C})` satisfy
+$`\int T(u)\,\varphi = \int u\,(-\Delta\varphi + P\varphi)` for every {lean}`u` and every smooth
+compactly supported real $`\varphi`. Then {lean}`T u = g` exactly when
+$`\int u\,(-\Delta\varphi + P\varphi) = \int g\,\varphi` for every such $`\varphi`, that is, when
+{lean}`u` is a weak solution of $`-\Delta u + P u = g`. -/
 theorem apply_eq_iff_forall_integral_mul_neg_laplacian_add_mul_eq
     (hT : ∀ (u : H^{2}(E)) (φ : E → ℝ), ContDiff ℝ ∞ φ → HasCompactSupport φ →
       ∫ z, T u z * (φ z : ℂ) =
@@ -141,10 +146,11 @@ theorem apply_eq_iff_forall_integral_mul_neg_laplacian_add_mul_eq
           ((Lp.memLp _).integrable_mul hφ2) ((Lp.memLp _).integrable_mul hφ2),
           hT u φ φ.contDiff φ.hasCompactSupport, h φ φ.contDiff φ.hasCompactSupport, sub_self]
 
-/-- **A realization of the Schrödinger operator is injective.** Let `P` be essentially bounded,
-almost everywhere nonnegative, and almost everywhere at least `a > 0` outside the closed ball of
-radius `R`. Every `T : H²(E) → L²(E; ℂ)` with `∫ (T u) φ = ∫ u (-Δφ + P φ)` for all `u` and all
-smooth compactly supported real `φ` is injective. -/
+/-- *A realization of the Schrödinger operator is injective.* Let {lean}`P` be essentially bounded,
+almost everywhere nonnegative, and almost everywhere at least $`a > 0` outside the closed ball of
+radius {lean}`R`. Every $`T : H^2(E) \to L^2(E; \mathbb{C})` with
+$`\int T(u)\,\varphi = \int u\,(-\Delta\varphi + P\varphi)` for all $`u` and all smooth compactly
+supported real $`\varphi` is injective. -/
 theorem injective_of_integral_apply_mul_eq_integral_mul_neg_laplacian_add_mul [Nontrivial E]
     (hP : MemLp P ⊤ (volume : Measure E)) (hP₀ : ∀ᵐ z ∂volume, 0 ≤ P z) {a R : ℝ} (ha : 0 < a)
     (hPa : ∀ᵐ z ∂volume, R < ‖z‖ → a ≤ P z)
@@ -176,11 +182,12 @@ theorem injective_of_integral_apply_mul_eq_integral_mul_neg_laplacian_add_mul [N
           (apply_eq_iff_forall_integral_mul_neg_laplacian_add_mul_eq T hT).1 rfl φ hφ hc,
           sub_self]
 
-/-- **A realization of the Schrödinger operator is onto.** Let `P` be essentially bounded, almost
-everywhere nonnegative, and almost everywhere at least `a > 0` outside the closed ball of radius
-`R`. Every `T : H²(E) → L²(E; ℂ)` with `∫ (T u) φ = ∫ u (-Δφ + P φ)` for all `u` and all smooth
-compactly supported real `φ` is onto: every `g ∈ L²(E; ℂ)` is `T u` for the weak solution
-`u ∈ H²(E)` of `-Δu + P u = g`. -/
+/-- *A realization of the Schrödinger operator is onto.* Let {lean}`P` be essentially bounded,
+almost everywhere nonnegative, and almost everywhere at least $`a > 0` outside the closed ball of
+radius {lean}`R`. Every $`T : H^2(E) \to L^2(E; \mathbb{C})` with
+$`\int T(u)\,\varphi = \int u\,(-\Delta\varphi + P\varphi)` for all $`u` and all smooth compactly
+supported real $`\varphi` is onto: every $`g \in L^2(E; \mathbb{C})` is $`T(u)` for the weak
+solution $`u \in H^2(E)` of $`-\Delta u + P u = g`. -/
 theorem surjective_of_integral_apply_mul_eq_integral_mul_neg_laplacian_add_mul [Nontrivial E]
     (hP : MemLp P ⊤ (volume : Measure E)) (hP₀ : ∀ᵐ z ∂volume, 0 ≤ P z) {a R : ℝ} (ha : 0 < a)
     (hPa : ∀ᵐ z ∂volume, R < ‖z‖ → a ≤ P z)
@@ -214,12 +221,13 @@ theorem surjective_of_integral_apply_mul_eq_integral_mul_neg_laplacian_add_mul [
   rw [← h]
   exact integral_congr_ae (hu.mono fun z hz ↦ by simp only [hz])
 
-/-- **A realization of the Schrödinger operator is bijective.** Let `P` be essentially bounded,
-almost everywhere nonnegative, and almost everywhere at least `a > 0` outside the closed ball of
-radius `R`. Every map `T : H²(E) → L²(E; ℂ)` with `∫ (T u) φ = ∫ u (-Δφ + P φ)` for all `u` and
-all smooth compactly supported real `φ` is bijective. When `T` is a bounded linear map, it is
-therefore a continuous linear isomorphism `H²(E) ≃ L²(E; ℂ)` (`ContinuousLinearEquiv.ofBijective`),
-by the open mapping theorem. -/
+/-- *A realization of the Schrödinger operator is bijective.* Let {lean}`P` be essentially bounded,
+almost everywhere nonnegative, and almost everywhere at least $`a > 0` outside the closed ball of
+radius {lean}`R`. Every map $`T : H^2(E) \to L^2(E; \mathbb{C})` with
+$`\int T(u)\,\varphi = \int u\,(-\Delta\varphi + P\varphi)` for all $`u` and all smooth compactly
+supported real $`\varphi` is bijective. When {lean}`T` is a bounded linear map, it is therefore a
+continuous linear isomorphism $`H^2(E) \simeq L^2(E; \mathbb{C})`
+({name}`ContinuousLinearEquiv.ofBijective`), by the open mapping theorem. -/
 theorem bijective_of_integral_apply_mul_eq_integral_mul_neg_laplacian_add_mul [Nontrivial E]
     (hP : MemLp P ⊤ (volume : Measure E)) (hP₀ : ∀ᵐ z ∂volume, 0 ≤ P z) {a R : ℝ} (ha : 0 < a)
     (hPa : ∀ᵐ z ∂volume, R < ‖z‖ → a ≤ P z)

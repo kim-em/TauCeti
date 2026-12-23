@@ -7,59 +7,65 @@ module
 
 public import TauCeti.Analysis.PDE.SeibergWitten.Bundle.SmoothCanonicalSpinor
 public import TauCeti.Geometry.Manifold.VectorBundle.SpinC.Connection.UnitSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Taubes's canonical connection of the canonical spinor
 
-Let `s` be the canonical `Spinᶜ` structure of a rank-four bundle with an orthogonal complex
-structure, whose principal `Spinᶜ(4)`-bundle `P` is smooth, with half-spinor bundles
-`W^ε = P ×_{Spinᶜ(4)} S^ε` (`TauCeti.SpinCStructure.halfSpinorBundle`), and let `A` be a connection
-form on `P`. On an almost Hermitian four-manifold, Taubes's canonical connection `A₀` is the
-connection for which the covariant derivative of the canonical spinor `u₀`
-(`TauCeti.OrthonormalFrameBundle.canonicalSpinor`), the unit section spanning the trivial summand
-of `W⁺ = ℂ ⊕ K⁻¹`, is Hermitian orthogonal to `u₀`:
+Let $`s` be the canonical $`\mathrm{Spin}^c` structure of a rank-four bundle with an orthogonal
+complex structure, whose principal $`\mathrm{Spin}^c(4)`-bundle $`P` is smooth, with half-spinor
+bundles $`W^\varepsilon = P \times_{\mathrm{Spin}^c(4)} S^\varepsilon`
+({name}`TauCeti.SpinCStructure.halfSpinorBundle`), and let $`A` be a connection form on $`P`. On an
+almost Hermitian four-manifold, Taubes's canonical connection $`A_0` is the connection for which the
+covariant derivative of the canonical spinor $`u_0`
+({name}`TauCeti.OrthonormalFrameBundle.canonicalSpinor`), the unit section spanning the trivial
+summand of $`W^+ = \mathbb{C} \oplus K^{-1}`, is Hermitian orthogonal to $`u_0`:
 
-`⟪∇^{A₀}_v u₀, u₀⟫ = 0` for every tangent vector `v`.
+$`\langle \nabla^{A_0}_v u_0, u_0 \rangle = 0` for every tangent vector $`v`.
 
-This file constructs `A₀` as a connection form on the principal bundle of the canonical `Spinᶜ`
-structure, induced by any reference connection form `A` and translated by a central one-form, and
-proves that it has this property
-(`TauCeti.OrthonormalFrameBundle.`
-`exists_isConnectionForm_covariantDerivative_eq_unitSectionConnection_canonicalSpinor`); by the
-uniqueness result recalled below, it is the only central translate of `A` with this property.
+This file constructs $`A_0` as a connection form on the principal bundle of the canonical
+$`\mathrm{Spin}^c` structure, induced by any reference connection form $`A` and translated by a
+central one-form, and proves that it has this property ({name}`TauCeti.OrthonormalFrameBundle`
+{forward (full := TauCeti.OrthonormalFrameBundle.exists_isConnectionForm_covariantDerivative_eq_unitSectionConnection_canonicalSpinor)}`exists_isConnectionForm_covariantDerivative_eq_unitSectionConnection_canonicalSpinor`);
+by the uniqueness result recalled below, it is the only central translate of $`A` with this
+property.
 
-The half-spinor bundles are associated to `P` through the model `Orientation.HalfSpinModel`, on
-which the central circle of `Spinᶜ(4)` acts with weight one
-(`Orientation.HalfSpinModel.ofCircle_smul`). So the results on the connection adapted to a unit
-section of such a bundle apply
-(`TauCeti.Geometry.Manifold.VectorBundle.SpinC.Connection.UnitSection`): for a smooth section `u`,
-the phase form `θ` of `u` for `A` is a smooth one-form, `A₀ = A + π^* (-2 θ)~` is a connection form
-inducing the connection adapted to `u`
-(`TauCeti.AssociatedBundle.exists_isConnectionForm_covariantDerivative_eq_unitSectionConnection`),
-and for a unit section it is the only central translate of `A` making `∇u` Hermitian orthogonal to
-`u` (`TauCeti.AssociatedBundle.`
-`inner_covariantDerivative_add_mpullback_proj_realDetLiftForm_eq_zero_iff`). The canonical spinor
-of a unit model spinor on Taubes's canonical line is a smooth unit section
-(`TauCeti.OrthonormalFrameBundle.contMDiff_canonicalSpinor`,
-`TauCeti.OrthonormalFrameBundle.norm_canonicalSpinor`), which gives `A₀`.
+The half-spinor bundles are associated to $`P` through the model {name}`Orientation.HalfSpinModel`,
+on which the central circle of $`\mathrm{Spin}^c(4)` acts with weight one
+({name}`Orientation.HalfSpinModel.ofCircle_smul`). So the results on the connection adapted to a
+unit section of such a bundle apply
+({module}`TauCeti.Geometry.Manifold.VectorBundle.SpinC.Connection.UnitSection`): for a smooth
+section $`u`, the phase form $`\theta` of $`u` for $`A` is a smooth one-form,
+$`A_0 = A + \pi^* (-2 \theta)^{\sim}` is a connection form inducing the connection adapted to $`u`
+({name}`TauCeti.AssociatedBundle.exists_isConnectionForm_covariantDerivative_eq_unitSectionConnection`),
+and for a unit section it is the only central translate of $`A` making $`\nabla u` Hermitian
+orthogonal to $`u` ({name}`TauCeti.AssociatedBundle`
+{name (full := TauCeti.AssociatedBundle.inner_covariantDerivative_add_mpullback_proj_realDetLiftForm_eq_zero_iff)}`inner_covariantDerivative_add_mpullback_proj_realDetLiftForm_eq_zero_iff`).
+The canonical spinor of a unit model spinor on Taubes's canonical line is a smooth unit section
+({name}`TauCeti.OrthonormalFrameBundle.contMDiff_canonicalSpinor`,
+{name}`TauCeti.OrthonormalFrameBundle.norm_canonicalSpinor`), which gives $`A_0`.
 
-Taubes's identity `D_{A₀} u₀ = 0` where the Kähler form is closed is proved pointwise for the
-connection adapted to `u₀` in
-`TauCeti.SeibergWitten.diracOperator_unitSectionConnection_self_eq_zero`.
-Its instantiation on the spinor bundle `W⁺ ⊕ W⁻`, for `A` the `Spinᶜ` connection form of the
-Levi-Civita connection (`TauCeti.SpinCStructure.connectionForm`), is not made here.
+Taubes's identity $`D_{A_0} u_0 = 0` where the Kähler form is closed is proved pointwise for the
+connection adapted to $`u_0` in
+{name (scope := "TauCeti.Analysis.PDE.SeibergWitten.Canonical.Manifold")}`TauCeti.SeibergWitten.diracOperator_unitSectionConnection_self_eq_zero`.
+Its instantiation on the spinor bundle $`W^+ \oplus W^-`, for $`A` the $`\mathrm{Spin}^c` connection
+form of the Levi-Civita connection
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.SpinC.Connection.Form")}`TauCeti.SpinCStructure.connectionForm`),
+is not made here.
 
 ## Main results
 
-* `TauCeti.OrthonormalFrameBundle.`
-  `exists_isConnectionForm_covariantDerivative_eq_unitSectionConnection_canonicalSpinor`:
-  Taubes's canonical connection `A₀` of the canonical spinor.
+* {name}`TauCeti.OrthonormalFrameBundle`
+  {forward (full := TauCeti.OrthonormalFrameBundle.exists_isConnectionForm_covariantDerivative_eq_unitSectionConnection_canonicalSpinor)}`exists_isConnectionForm_covariantDerivative_eq_unitSectionConnection_canonicalSpinor`:
+  Taubes's canonical connection $`A_0` of the canonical spinor.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
-  J. Amer. Math. Soc. 9 (1996), 845–918, §1(c) (the canonical connection `A₀`).
-* C. H. Taubes, *The Seiberg–Witten invariants and symplectic forms*, Math. Res. Lett. 1 (1994),
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
+  J. Amer. Math. Soc. 9 (1996), 845–918, §1(c) (the canonical connection $`A_0`).
+* C. H. Taubes, _The Seiberg–Witten invariants and symplectic forms_, Math. Res. Lett. 1 (1994),
   809–822.
 -/
 
@@ -75,9 +81,10 @@ local notation "hpos" => QuadraticMap.Nondegenerate.ne_zero (nondegenerate_realC
 local notation "SpinC" => spinCGroup (realCliffordForm 4 0) hpos
 local notation "IC" => ModelWithCorners.prod 𝓘(ℝ, realSpinLieModel 4) (𝓡 1)
 
-/-- The real inner product `Re ⟪·, ·⟫` of the model half-spinors. It is declared on the model only,
-so that the half-spinor fibres inherit it through `TauCeti.AssociatedBundle.instInnerProductSpace`
-together with their own real module structure. -/
+/-- The real inner product $`\operatorname{Re} \langle \cdot, \cdot \rangle` of the model
+half-spinors. It is declared on the model only, so that the half-spinor fibres inherit it through
+{name}`TauCeti.AssociatedBundle.instInnerProductSpace` together with their own real module
+structure. -/
 local instance instInnerProductSpaceRealHalfSpinModel {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] [Fact (finrank ℝ V = 4)] {Q : QuadraticForm ℝ V}
     {o : Orientation ℝ V (Fin 4)} {hQ : ∀ v, Q v = -‖v‖ ^ 2} {b : OrthonormalBasis (Fin 4) ℝ V}
@@ -112,7 +119,7 @@ variable {X : Type*} [TopologicalSpace X] {F : Type*} [NormedAddCommGroup F] [No
   {ρ : CliffordAlgebra Q →ₐ[ℝ] Module.End ℂ W}
   {hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v)}
 
-/-- The dimension `Fact` makes the oriented four-space finite-dimensional. -/
+/-- The dimension {name}`Fact` makes the oriented four-space finite-dimensional. -/
 local instance finiteDimensionalCanonicalConnectionModel : FiniteDimensional ℝ V :=
   .of_fact_finrank_eq_succ 3
 
@@ -133,16 +140,18 @@ variable {JV : AlmostComplexStructure V}
   (hJW : ∀ x ψ, JW x ψ = Complex.I • ψ)
 
 include hJV hu hJW in
-/-- **Taubes's canonical connection.** Let `u₀` be the canonical spinor of the canonical `Spinᶜ`
-structure of a rank-four bundle with an orthogonal complex structure, for a unit model spinor on
-Taubes's canonical line, and let `A` be a connection form on the principal `Spinᶜ(4)`-bundle of
-that structure, assumed smooth (when the unitary frames form a smooth principal bundle,
-`TauCeti.PrincipalBundle.Extend.contMDiffFiberBundle` supplies this). Then the
-phase form of `u₀` for `A` is a smooth one-form `θ`, and `A₀ = A + π^* (-2 θ)~` is a connection
-form whose connection on `W⁺` is the connection adapted to `u₀`, for which `∇u₀` is Hermitian
-orthogonal to `u₀`. By `TauCeti.AssociatedBundle.`
-`inner_covariantDerivative_add_mpullback_proj_realDetLiftForm_eq_zero_iff` it is the only central
-translate of `A` with this property. -/
+/-- *Taubes's canonical connection.* Let $`u_0` be the canonical spinor of the canonical
+$`\mathrm{Spin}^c` structure of a rank-four bundle with an orthogonal complex structure, for a unit
+model spinor on Taubes's canonical line, and let {lean}`A` be a connection form on the principal
+$`\mathrm{Spin}^c(4)`-bundle of that structure, assumed smooth (when the unitary frames form a
+smooth principal bundle,
+{name (scope := "TauCeti.Geometry.Manifold.FiberBundle.Principal.Extension")}`TauCeti.PrincipalBundle.Extend.contMDiffFiberBundle`
+supplies this). Then the phase form of $`u_0` for {lean}`A` is a smooth one-form $`\theta`, and
+$`A_0 = A + \pi^* (-2 \theta)^{\sim}` is a connection form whose connection on $`W^+` is the
+connection adapted to $`u_0`, for which $`\nabla u_0` is Hermitian orthogonal to $`u_0`. By
+{name}`TauCeti.AssociatedBundle`
+{name (full := TauCeti.AssociatedBundle.inner_covariantDerivative_add_mpullback_proj_realDetLiftForm_eq_zero_iff)}`inner_covariantDerivative_add_mpullback_proj_realDetLiftForm_eq_zero_iff`
+it is the only central translate of {lean}`A` with this property. -/
 theorem exists_isConnectionForm_covariantDerivative_eq_unitSectionConnection_canonicalSpinor
     [FiniteDimensional ℝ EB] (hu₁ : ‖u‖ = 1) (hA : PrincipalBundle.IsConnectionForm A) :
     ∃ θ : SmoothForm IB X ℝ 1,

@@ -12,60 +12,75 @@ public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Total
 import TauCeti.Analysis.Real.Sqrt
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.MeasureTheory.Integral.ContinuousMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `L²` bounds on `β` and `∂bar_a α` at large parameter
+# $`L^2` bounds on $`\beta` and $`\bar\partial_a \alpha` at large parameter
 
 In the large-parameter analysis of the Seiberg–Witten equations on a symplectic four-manifold, a
-solution at parameter `r` has normalized spinor `ψ = α u₀ + β`. The component `β` satisfies a
-projected Weitzenböck equation `∇*∇β + (r / 4) (|α|² + |β|² + 1) β = 𝔟`, where the error `𝔟` is
-bounded by `c (|∇_a α| + |α| + |β|)` with a constant `c` independent of `r`. Pairing with `β` and
-writing `Δ = div ∘ grad`, so that `⟪∇*∇β, β⟫ = |∇β|² - Δ|β|² / 2`, gives the scalar inequality
+solution at parameter $`r` has normalized spinor $`\psi = \alpha u_0 + \beta`. The component
+$`\beta` satisfies a projected Weitzenböck equation
+$`\nabla^*\nabla\beta + (r / 4) (|\alpha|^2 + |\beta|^2 + 1) \beta = \mathfrak{b}`, where the error
+$`\mathfrak{b}` is bounded by $`c (|\nabla_a \alpha| + |\alpha| + |\beta|)` with a constant $`c`
+independent of $`r`. Pairing with $`\beta` and writing
+$`\Delta = \operatorname{div} \circ \operatorname{grad}`, so that
+$`\langle \nabla^*\nabla\beta, \beta \rangle = |\nabla\beta|^2 - \Delta|\beta|^2 / 2`, gives the
+scalar inequality
 
-`-Δ|β|² / 2 + |∇β|² + (r / 4) (|α|² + |β|² + 1) |β|² ≤ c |β| (|∇_a α| + |α| + |β|)`.
+$`-\Delta|\beta|^2 / 2 + |\nabla\beta|^2 + (r / 4) (|\alpha|^2 + |\beta|^2 + 1) |\beta|^2 \le c |\beta| (|\nabla_a \alpha| + |\alpha| + |\beta|)`.
 
-On a closed manifold `Δ|β|²` integrates to zero, and integrating this inequality gives Taubes's
-`L²` bound on `β` (`TauCeti.SeibergWitten.integral_norm_sq_add_mul_integral_norm_sq_le`): for
-`0 < r` with `r ≥ 8 c`,
+On a closed manifold $`\Delta|\beta|^2` integrates to zero, and integrating this inequality gives
+Taubes's $`L^2` bound on $`\beta`
+({forward}`TauCeti.SeibergWitten.integral_norm_sq_add_mul_integral_norm_sq_le`): for $`0 < r` with
+$`r \ge 8 c`,
 
-`‖∇β‖₂² + (r / 16) ‖β‖₂² ≤ (8 c² / r) (‖∇_a α‖₂² + ‖α‖₂²)`,
+$`\|\nabla\beta\|_2^2 + (r / 16) \|\beta\|_2^2 \le (8 c^2 / r) (\|\nabla_a \alpha\|_2^2 + \|\alpha\|_2^2)`,
 
-so, for `c ≥ 0`, `‖∇β‖₂ + √r ‖β‖₂ ≤ 16 c r^(-1/2) (‖∇_a α‖₂ + ‖α‖₂)`
-(`TauCeti.SeibergWitten.sqrt_integral_norm_sq_add_sqrt_mul_sqrt_integral_norm_sq_le`).
+so, for $`c \ge 0`,
+$`\|\nabla\beta\|_2 + \sqrt{r} \|\beta\|_2 \le 16 c r^{-1/2} (\|\nabla_a \alpha\|_2 + \|\alpha\|_2)`
+({forward}`TauCeti.SeibergWitten.sqrt_integral_norm_sq_add_sqrt_mul_sqrt_integral_norm_sq_le`).
 
-Taubes's canonical connection `A₀` satisfies `D_{A₀} u₀ = 0`, so the Dirac equation `D_A ψ = 0`
-reads `√2 ∂bar_a α = -D_A β` and bounds `∂bar_a α` pointwise by `c (|∇β| + |β|)`. Since
-`∇_a α = ∂_a α + ∂bar_a α` gives `|∇_a α| ≤ |∂_a α| + |∂bar_a α|`, the `β` bound then gives
-Taubes's `L²` bound on `∂bar_a α` in terms of `∂_a α`
-(`TauCeti.SeibergWitten.integral_norm_sq_le_of_norm_le_mul_add_norm`): for `r ≥ 16` and
-`r ≥ 64 c⁴`,
+Taubes's canonical connection $`A_0` satisfies $`D_{A_0} u_0 = 0`, so the Dirac equation
+$`D_A \psi = 0` reads $`\sqrt{2} \bar\partial_a \alpha = -D_A \beta` and bounds
+$`\bar\partial_a \alpha` pointwise by $`c (|\nabla\beta| + |\beta|)`. Since
+$`\nabla_a \alpha = \partial_a \alpha + \bar\partial_a \alpha` gives
+$`|\nabla_a \alpha| \le |\partial_a \alpha| + |\bar\partial_a \alpha|`, the $`\beta` bound then
+gives Taubes's $`L^2` bound on $`\bar\partial_a \alpha` in terms of $`\partial_a \alpha`
+({forward}`TauCeti.SeibergWitten.integral_norm_sq_le_of_norm_le_mul_add_norm`): for $`r \ge 16` and
+$`r \ge 64 c^4`,
 
-`‖∂bar_a α‖₂² ≤ (64 c⁴ / r) (‖∂_a α‖₂² + ‖α‖₂²)`,
+$`\|\bar\partial_a \alpha\|_2^2 \le (64 c^4 / r) (\|\partial_a \alpha\|_2^2 + \|\alpha\|_2^2)`,
 
-so `‖∂bar_a α‖₂ ≤ 8 c² r^(-1/2) (‖∂_a α‖₂ + ‖α‖₂)`
-(`TauCeti.SeibergWitten.sqrt_integral_norm_sq_le_of_norm_le_mul_add_norm`). When `‖α‖₂ ≤ K`, for
-instance under the pointwise bound `|α|² ≤ 1 + C / r` on a space of finite volume, this is the
-estimate `‖∂bar_a α‖₂ ≤ C' r^(-1/2) (‖∂_a α‖₂ + 1)` with `C' = 8 c² max 1 K`, which
-`TauCeti.SeibergWitten.integral_norm_sq_le_div` takes as a hypothesis.
+so $`\|\bar\partial_a \alpha\|_2 \le 8 c^2 r^{-1/2} (\|\partial_a \alpha\|_2 + \|\alpha\|_2)`
+({forward}`TauCeti.SeibergWitten.sqrt_integral_norm_sq_le_of_norm_le_mul_add_norm`). When
+$`\|\alpha\|_2 \le K`, for instance under the pointwise bound $`|\alpha|^2 \le 1 + C / r` on a space
+of finite volume, this is the estimate
+$`\|\bar\partial_a \alpha\|_2 \le C' r^{-1/2} (\|\partial_a \alpha\|_2 + 1)` with
+$`C' = 8 c^2 \max 1 K`, which
+{name (scope := "TauCeti.Analysis.PDE.SeibergWitten.CoarseBounds")}`TauCeti.SeibergWitten.integral_norm_sq_le_div`
+takes as a hypothesis.
 
 Only the pointwise norms of the fields enter, so every statement takes the fields as sections of
 arbitrary families of seminormed groups, such as the fibres of a vector bundle. The measure-space
-statements work over an arbitrary measure space and take the function `g` standing for `Δ|β|²` as
-an integrable function of integral zero, so they apply on any domain where that integral vanishes.
-On a closed Riemannian manifold this is the divergence theorem, and
-`TauCeti.SeibergWitten.integral_norm_sq_add_mul_integral_norm_sq_le_of_laplaceBeltrami` states the
-`β` bound with the Laplace–Beltrami operator itself, for sections with `|β|²` of class `C²` and
-`|α|²` and `|∇_a α|²` continuous. The norm forms take the integrated `β` bound as a hypothesis,
-so they apply to both.
+statements work over an arbitrary measure space and take the function $`g` standing for
+$`\Delta|\beta|^2` as an integrable function of integral zero, so they apply on any domain where
+that integral vanishes. On a closed Riemannian manifold this is the divergence theorem, and
+{forward}`TauCeti.SeibergWitten.integral_norm_sq_add_mul_integral_norm_sq_le_of_laplaceBeltrami`
+states the $`\beta` bound with the Laplace–Beltrami operator itself, for sections with $`|\beta|^2`
+of class $`C^2` and $`|\alpha|^2` and $`|\nabla_a \alpha|^2` continuous. The norm forms take the
+integrated $`\beta` bound as a hypothesis, so they apply to both.
 
-The component `α` satisfies a projected Weitzenböck inequality of the same shape,
-`-Δ|α|² / 2 + |∇_a α|² - (r / 4) (1 - |α|²) |α|² ≤ K₁`. On a closed manifold the Laplacian again
-integrates to zero, so `∫ |∇_a α|² ≤ K₁ Vol(M) + (r / 4) ∫ (1 - |α|²) |α|²`
-(`TauCeti.SeibergWitten.integral_norm_sq_le_mul_add_mul_integral_of_laplaceBeltrami`).
+The component $`\alpha` satisfies a projected Weitzenböck inequality of the same shape,
+$`-\Delta|\alpha|^2 / 2 + |\nabla_a \alpha|^2 - (r / 4) (1 - |\alpha|^2) |\alpha|^2 \le K_1`. On a
+closed manifold the Laplacian again integrates to zero, so
+$`\int |\nabla_a \alpha|^2 \le K_1 \operatorname{Vol}(M) + (r / 4) \int (1 - |\alpha|^2) |\alpha|^2`
+({forward}`TauCeti.SeibergWitten.integral_norm_sq_le_mul_add_mul_integral_of_laplaceBeltrami`).
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 2.
 * C. H. Taubes, *Seiberg–Witten invariants and pseudo-holomorphic subvarieties for self-dual,
   harmonic 2-forms*, Geom. Topol. 3 (1999), 167–210, Section 2.
@@ -88,9 +103,10 @@ variable {X : Type*} {A B F₁ F₂ F₃ F₄ : X → Type*} [MeasurableSpace X]
   [∀ x, SeminormedAddCommGroup (F₃ x)] [∀ x, SeminormedAddCommGroup (F₄ x)]
   {α : (x : X) → A x} {β : (x : X) → B x} {Dα : (x : X) → F₁ x} {Dβ : (x : X) → F₂ x}
 
-/-- The pointwise form of the `β` bound: the cross term of the projected Weitzenböck inequality
-is split between the potential and the derivative of `α`. Here `a`, `b`, `da`, `db` stand for the
-values of `|α|`, `|β|`, `|∇_a α|`, `|∇β|`, and `g` for that of `Δ|β|²`. -/
+/-- The pointwise form of the $`\beta` bound: the cross term of the projected Weitzenböck inequality
+is split between the potential and the derivative of $`\alpha`. Here {lean}`a`, {lean}`b`,
+{lean}`da`, {lean}`db` stand for the values of $`|\alpha|`, $`|\beta|`, $`|\nabla_a \alpha|`,
+$`|\nabla\beta|`, and {lean}`g` for that of $`\Delta|\beta|^2`. -/
 private theorem neg_div_two_add_sq_add_mul_sq_le {a b da db g : ℝ} (hr : 0 < r)
     (hcr : 8 * c ≤ r)
     (hW : -g / 2 + db ^ 2 + r / 4 * (a ^ 2 + b ^ 2 + 1) * b ^ 2 ≤ c * b * (da + a + b)) :
@@ -115,12 +131,13 @@ private theorem neg_div_two_add_sq_add_mul_sq_le {a b da db g : ℝ} (hr : 0 < r
   have hbb : c * b * b ≤ r / 8 * b ^ 2 := by nlinarith [sq_nonneg b]
   nlinarith
 
-/-- **Taubes's `L²` bound on `β`.** Let `g` be an integrable function of integral zero, standing
-for `Δ|β|²`, and suppose the projected Weitzenböck inequality
-`-g / 2 + |∇β|² + (r / 4) (|α|² + |β|² + 1) |β|² ≤ c |β| (|∇_a α| + |α| + |β|)` holds almost
-everywhere, with `0 < r` and `8 c ≤ r`. Then
-`∫ |∇β|² + (r / 16) ∫ |β|² ≤ (8 c² / r) (∫ |∇_a α|² + ∫ |α|²)`. Here `∇_a α` and `∇β` are any
-functions `Dα` and `Dβ` satisfying these hypotheses. -/
+/-- *Taubes's $`L^2` bound on {lean}`β`.* Let {lean}`g` be an integrable function of integral zero,
+standing for $`\Delta|\beta|^2`, and suppose the projected Weitzenböck inequality
+$`-g / 2 + |\nabla\beta|^2 + (r / 4) (|\alpha|^2 + |\beta|^2 + 1) |\beta|^2 \le c |\beta| (|\nabla_a \alpha| + |\alpha| + |\beta|)`
+holds almost everywhere, with $`0 < r` and $`8 c \le r`. Then
+$`\int |\nabla\beta|^2 + (r / 16) \int |\beta|^2 \le (8 c^2 / r) (\int |\nabla_a \alpha|^2 + \int |\alpha|^2)`.
+Here $`\nabla_a \alpha` and $`\nabla\beta` are any functions {lean}`Dα` and {lean}`Dβ` satisfying
+these hypotheses. -/
 theorem integral_norm_sq_add_mul_integral_norm_sq_le {g : X → ℝ} (hr : 0 < r)
     (hcr : 8 * c ≤ r) (hg : Integrable g μ) (hg0 : ∫ x, g x ∂μ = 0)
     (hα : Integrable (fun x ↦ ‖α x‖ ^ 2) μ) (hDα : Integrable (fun x ↦ ‖Dα x‖ ^ 2) μ)
@@ -162,11 +179,14 @@ theorem integral_norm_sq_add_mul_integral_norm_sq_le {g : X → ℝ} (hr : 0 < r
   · rw [integral_undef hDβ, zero_add]
     exact hβG
 
-/-- **Taubes's `L²` bound on `β`, in norm form.** Let `0 < r` and `0 ≤ c`. If the integrated
-`β` bound `∫ |∇β|² + (r / 16) ∫ |β|² ≤ (8 c² / r) (∫ |∇_a α|² + ∫ |α|²)` holds, as given by
-`TauCeti.SeibergWitten.integral_norm_sq_add_mul_integral_norm_sq_le` or
-`TauCeti.SeibergWitten.integral_norm_sq_add_mul_integral_norm_sq_le_of_laplaceBeltrami`, then
-`‖∇β‖₂ + √r ‖β‖₂ ≤ 16 c r^(-1/2) (‖∇_a α‖₂ + ‖α‖₂)`, with `L²` norms written `√(∫ |f|²)`. -/
+/-- *Taubes's $`L^2` bound on {lean}`β`, in norm form.* Let $`0 < r` and $`0 \le c`. If the
+integrated {lean}`β` bound
+$`\int |\nabla\beta|^2 + (r / 16) \int |\beta|^2 \le (8 c^2 / r) (\int |\nabla_a \alpha|^2 + \int |\alpha|^2)`
+holds, as given by {name}`TauCeti.SeibergWitten.integral_norm_sq_add_mul_integral_norm_sq_le` or
+{forward}`TauCeti.SeibergWitten.integral_norm_sq_add_mul_integral_norm_sq_le_of_laplaceBeltrami`,
+then
+$`\|\nabla\beta\|_2 + \sqrt{r} \|\beta\|_2 \le 16 c r^{-1/2} (\|\nabla_a \alpha\|_2 + \|\alpha\|_2)`,
+with $`L^2` norms written $`\sqrt{\int |f|^2}`. -/
 theorem sqrt_integral_norm_sq_add_sqrt_mul_sqrt_integral_norm_sq_le (hr : 0 < r) (hc : 0 ≤ c)
     (hbound : ∫ x, ‖Dβ x‖ ^ 2 ∂μ + r / 16 * ∫ x, ‖β x‖ ^ 2 ∂μ ≤
       8 * c ^ 2 / r * (∫ x, ‖Dα x‖ ^ 2 ∂μ + ∫ x, ‖α x‖ ^ 2 ∂μ)) :
@@ -193,12 +213,14 @@ theorem sqrt_integral_norm_sq_add_sqrt_mul_sqrt_integral_norm_sq_le (hr : 0 < r)
     _ ≤ 2 * (128 * c ^ 2 / r * (T₁ + T₂)) := by gcongr
     _ = (16 * c) ^ 2 / r * (T₁ + T₂) := by ring
 
-/-- **Taubes's `L²` bound on `∂bar_a α`.** Suppose the `L²` bound on `β` of
-`TauCeti.SeibergWitten.integral_norm_sq_add_mul_integral_norm_sq_le` holds, the covariant
-derivative satisfies `|∇_a α| ≤ |∂_a α| + |∂bar_a α|`, and the Dirac equation gives
-`|∂bar_a α| ≤ c (|∇β| + |β|)`. If `16 ≤ r` and `64 c⁴ ≤ r`, then
-`∫ |∂bar_a α|² ≤ (64 c⁴ / r) (∫ |∂_a α|² + ∫ |α|²)`. Here `∇_a α`, `∇β`, `∂_a α` and `∂bar_a α`
-are any functions `Dα`, `Dβ`, `Dα'` and `Dbar` satisfying these hypotheses. -/
+/-- *Taubes's $`L^2` bound on $`\bar\partial_a \alpha`.* Suppose the $`L^2` bound on {lean}`β` of
+{name}`TauCeti.SeibergWitten.integral_norm_sq_add_mul_integral_norm_sq_le` holds, the covariant
+derivative satisfies $`|\nabla_a \alpha| \le |\partial_a \alpha| + |\bar\partial_a \alpha|`, and the
+Dirac equation gives $`|\bar\partial_a \alpha| \le c (|\nabla\beta| + |\beta|)`. If $`16 \le r` and
+$`64 c^4 \le r`, then
+$`\int |\bar\partial_a \alpha|^2 \le (64 c^4 / r) (\int |\partial_a \alpha|^2 + \int |\alpha|^2)`.
+Here $`\nabla_a \alpha`, $`\nabla\beta`, $`\partial_a \alpha` and $`\bar\partial_a \alpha` are any
+functions {lean}`Dα`, {lean}`Dβ`, {lean}`Dα'` and {lean}`Dbar` satisfying these hypotheses. -/
 theorem integral_norm_sq_le_of_norm_le_mul_add_norm {Dα' : (x : X) → F₃ x} {Dbar : (x : X) → F₄ x}
     (hr16 : 16 ≤ r) (hcr : 64 * c ^ 4 ≤ r) (hβ : Integrable (fun x ↦ ‖β x‖ ^ 2) μ)
     (hDβ : Integrable (fun x ↦ ‖Dβ x‖ ^ 2) μ) (hDα' : Integrable (fun x ↦ ‖Dα' x‖ ^ 2) μ)
@@ -258,9 +280,10 @@ theorem integral_norm_sq_le_of_norm_le_mul_add_norm {Dα' : (x : X) → F₃ x} 
   have : 64 * c ^ 4 / r * (T' + T₂) = 2 * (32 * c ^ 4 / r * (T' + T₂)) := by ring
   linarith
 
-/-- **Taubes's `L²` bound on `∂bar_a α`, in norm form.** Under the hypotheses of
-`TauCeti.SeibergWitten.integral_norm_sq_le_of_norm_le_mul_add_norm`,
-`‖∂bar_a α‖₂ ≤ 8 c² r^(-1/2) (‖∂_a α‖₂ + ‖α‖₂)`, with `L²` norms written `√(∫ |f|²)`. -/
+/-- *Taubes's $`L^2` bound on $`\bar\partial_a \alpha`, in norm form.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.integral_norm_sq_le_of_norm_le_mul_add_norm`,
+$`\|\bar\partial_a \alpha\|_2 \le 8 c^2 r^{-1/2} (\|\partial_a \alpha\|_2 + \|\alpha\|_2)`, with
+$`L^2` norms written $`\sqrt{\int |f|^2}`. -/
 theorem sqrt_integral_norm_sq_le_of_norm_le_mul_add_norm {Dα' : (x : X) → F₃ x}
     {Dbar : (x : X) → F₄ x} (hr16 : 16 ≤ r) (hcr : 64 * c ^ 4 ≤ r)
     (hβ : Integrable (fun x ↦ ‖β x‖ ^ 2) μ) (hDβ : Integrable (fun x ↦ ‖Dβ x‖ ^ 2) μ)
@@ -296,13 +319,16 @@ local instance : IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)
   IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle
     (IB := I) (n := 1) (F := E) (V := fun x : M ↦ TangentSpace I x)
 
-/-- **Taubes's `L²` bound on `β` on a closed manifold.** On a compact Riemannian manifold without
-boundary, with a `C¹` Riemannian metric, let `α`, `β`, `Dα`, `Dβ` be sections of families of
-seminormed groups, standing for `α`, `β`, `∇_a α`, `∇β`, such that `|α|²` and `|∇_a α|²` are
-continuous and `|β|²` is of class `C²`, satisfying the projected Weitzenböck inequality
-`-Δ|β|² / 2 + |∇β|² + (r / 4) (|α|² + |β|² + 1) |β|² ≤ c |β| (|∇_a α| + |α| + |β|)` with the
-Laplace–Beltrami operator `Δ = div ∘ grad`. If `0 < r` and `8 c ≤ r`, then
-`∫ |∇β|² + (r / 16) ∫ |β|² ≤ (8 c² / r) (∫ |∇_a α|² + ∫ |α|²)` for the Riemannian volume. -/
+/-- *Taubes's $`L^2` bound on {lean}`β` on a closed manifold.* On a compact Riemannian manifold
+without boundary, with a $`C^1` Riemannian metric, let {lean}`α`, {lean}`β`, {lean}`Dα`, {lean}`Dβ`
+be sections of families of seminormed groups, standing for {lean}`α`, {lean}`β`, $`\nabla_a \alpha`,
+$`\nabla\beta`, such that $`|\alpha|^2` and $`|\nabla_a \alpha|^2` are continuous and $`|\beta|^2`
+is of class $`C^2`, satisfying the projected Weitzenböck inequality
+$`-\Delta|\beta|^2 / 2 + |\nabla\beta|^2 + (r / 4) (|\alpha|^2 + |\beta|^2 + 1) |\beta|^2 \le c |\beta| (|\nabla_a \alpha| + |\alpha| + |\beta|)`
+with the Laplace–Beltrami operator $`\Delta = \operatorname{div} \circ \operatorname{grad}`. If
+$`0 < r` and $`8 c \le r`, then
+$`\int |\nabla\beta|^2 + (r / 16) \int |\beta|^2 \le (8 c^2 / r) (\int |\nabla_a \alpha|^2 + \int |\alpha|^2)`
+for the Riemannian volume. -/
 theorem integral_norm_sq_add_mul_integral_norm_sq_le_of_laplaceBeltrami
     {α : (x : M) → A x} {β : (x : M) → B x} {Dα : (x : M) → F₁ x} {Dβ : (x : M) → F₂ x}
     (hr : 0 < r) (hcr : 8 * c ≤ r) (hα : Continuous fun x ↦ ‖α x‖ ^ 2)
@@ -320,14 +346,15 @@ theorem integral_norm_sq_add_mul_integral_norm_sq_le_of_laplaceBeltrami
     hα.integrable_of_compactSpace hDα.integrable_of_compactSpace
     (Filter.Eventually.of_forall hW)
 
-/-- **The integrated Weitzenböck inequality for `α`.** On a compact Riemannian manifold without
-boundary, with a `C¹` Riemannian metric, let `α` and `Dα` be sections of families of seminormed
-groups, standing for `α` and `∇_a α`, such that `|α|²` is of class `C²` and `|∇_a α|²` is
-continuous, satisfying the projected Weitzenböck inequality
-`-Δ|α|² / 2 + |∇_a α|² - (r / 4) (1 - |α|²) |α|² ≤ K₁` with the Laplace–Beltrami operator
-`Δ = div ∘ grad`. Then
+/-- *The integrated Weitzenböck inequality for {lean}`α`.* On a compact Riemannian manifold without
+boundary, with a $`C^1` Riemannian metric, let {lean}`α` and {lean}`Dα` be sections of families of
+seminormed groups, standing for {lean}`α` and $`\nabla_a \alpha`, such that $`|\alpha|^2` is of
+class $`C^2` and $`|\nabla_a \alpha|^2` is continuous, satisfying the projected Weitzenböck
+inequality
+$`-\Delta|\alpha|^2 / 2 + |\nabla_a \alpha|^2 - (r / 4) (1 - |\alpha|^2) |\alpha|^2 \le K_1` with
+the Laplace–Beltrami operator $`\Delta = \operatorname{div} \circ \operatorname{grad}`. Then
 
-`∫ |∇_a α|² ≤ K₁ Vol(M) + (r / 4) ∫ (1 - |α|²) |α|²`
+$`\int |\nabla_a \alpha|^2 \le K_1 \operatorname{Vol}(M) + (r / 4) \int (1 - |\alpha|^2) |\alpha|^2`
 
 for the Riemannian volume. -/
 theorem integral_norm_sq_le_mul_add_mul_integral_of_laplaceBeltrami {α : (x : M) → A x}

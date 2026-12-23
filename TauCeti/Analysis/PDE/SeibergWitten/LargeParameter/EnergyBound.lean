@@ -7,98 +7,105 @@ module
 
 public import TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.DefectBound
 import TauCeti.Analysis.InnerProductSpace.Symmetric.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Taubes's scaled `L²` energy bound for solutions of the large-parameter equations
+# Taubes's scaled $`L^2` energy bound for solutions of the large-parameter equations
 
 On a closed symplectic four-manifold Taubes writes a solution of the Seiberg–Witten equations
-perturbed by `r ω` through its normalized spinor `χ = φ + β`, with `φ` on the canonical line and
-`β` on its orthogonal complement. Among his coarse estimates is the **scaled energy bound**
+perturbed by $`r \omega` through its normalized spinor $`\chi = \varphi + \beta`, with $`\varphi` on
+the canonical line and $`\beta` on its orthogonal complement. Among his coarse estimates is the
+*scaled energy bound*
 
-`‖∇φ‖₂² + ‖∇β‖₂² + r ‖β‖₂² + r ‖1 - |χ|²‖₂² ≤ C`,
+$`\|\nabla\varphi\|_2^2 + \|\nabla\beta\|_2^2 + r \|\beta\|_2^2 + r \|1 - |\chi|^2\|_2^2 \le C`,
 
-together with, in frames compatible with the orientation of the manifold, `r⁻¹ ‖F‖₂² ≤ C` for the
-curvature, with `C` independent of `r` and of the solution: the derivatives of the spinor are
-bounded in `L²`, the vacuum defect `1 - |χ|²` has `L²` norm `O(r^(-1/2))` and the curvature has `L²`
-norm `O(√r)`, the sizes these quantities have when a defect of order one and curvature of order `r`
-concentrate in a tube of radius `r^(-1/2)` about a surface.
-This file proves these bounds for the solutions of
-`TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.SolutionBounds`: a Clifford module bundle with a
-reference connection `∇`, twisted by a real one-form `θ` to `∇' = ∇ + θ ⊗ J`, whose curvature
-two-form `dθ` is read in the frames `τ` as `G : M → ⋀² U`, and a field `Ω` of self-dual two-vectors
-of norm `√2` read from a coclosed two-form `ω₀` of `M`. The derivatives are measured in the
-Hilbert–Schmidt norm `|∇'σ|² = ⟪∇'σ, ∇'σ⟫` (`CovariantDerivative.innerCovariantDerivative`). Write
-`L = (2 (C² + 8 C) + 2 √2 K_η) Vol(M)` for the constant of the `L¹` defect bound
-`r ∫ |1 - |χ|²| ≤ L`
-(`TauCeti.SeibergWitten.mul_integral_abs_one_sub_norm_sq_le_of_diracOperator_eq_zero`).
+together with, in frames compatible with the orientation of the manifold, $`r^{-1} \|F\|_2^2 \le C`
+for the curvature, with $`C` independent of $`r` and of the solution: the derivatives of the spinor
+are bounded in $`L^2`, the vacuum defect $`1 - |\chi|^2` has $`L^2` norm $`O(r^{-1/2})` and the
+curvature has $`L^2` norm $`O(\sqrt{r})`, the sizes these quantities have when a defect of order one
+and curvature of order $`r` concentrate in a tube of radius $`r^{-1/2}` about a surface. This file
+proves these bounds for the solutions of
+{module}`TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.SolutionBounds`: a Clifford module bundle
+with a reference connection $`\nabla`, twisted by a real one-form $`\theta` to
+$`\nabla' = \nabla + \theta \otimes J`, whose curvature two-form $`d\theta` is read in the frames
+$`\tau` as $`G : M \to \Lambda^2 U`, and a field $`\Omega` of self-dual two-vectors of norm
+$`\sqrt{2}` read from a coclosed two-form $`\omega_0` of $`M`. The derivatives are measured in the
+Hilbert–Schmidt norm $`|\nabla'\sigma|^2 = \langle \nabla'\sigma, \nabla'\sigma \rangle`
+({name}`CovariantDerivative.innerCovariantDerivative`). Write
+$`L = (2 (C^2 + 8 C) + 2 \sqrt{2} K_{\eta}) \operatorname{Vol}(M)` for the constant of the $`L^1`
+defect bound $`r \int |1 - |\chi|^2| \le L`
+({name}`TauCeti.SeibergWitten.mul_integral_abs_one_sub_norm_sq_le_of_diracOperator_eq_zero`).
 
-**The gradient of `φ`.** The integrated Weitzenböck inequality for `φ`
-(`TauCeti.SeibergWitten.`
-`integral_innerCovariantDerivative_le_mul_integral_add_mul_integral_of_diracOperator_eq_zero`)
-bounds `∫ |∇'φ|²` by `(r / 4) ∫ (1 - |χ|²) |φ|²`, at most `L / 2`, plus the coupling term
-`C ∫ |φ| (|∇'β| + |φ| + |β|)`. The coupling term involves `∇'β`, whose `L²` norm is in turn
-bounded by that of `∇'φ`, with the small factor `8 C² / r`
-(`TauCeti.SeibergWitten.`
-`integral_innerCovariantDerivative_add_mul_integral_norm_sq_le_of_diracOperator_eq_zero`).
-Splitting `C |φ| |∇'β| ≤ 4 (C² + 1) C² |φ|² / r + r |∇'β|² / (16 (C² + 1))`, the two estimates
-close: for `r ≥ max 1 (C² + 8 C)`,
+*The gradient of $`\varphi`.* The integrated Weitzenböck inequality for $`\varphi`
+(TauCeti.SeibergWitten.
+{name (full := TauCeti.SeibergWitten.integral_innerCovariantDerivative_le_mul_integral_add_mul_integral_of_diracOperator_eq_zero)}`integral_innerCovariantDerivative_le_mul_integral_add_mul_integral_of_diracOperator_eq_zero`)
+bounds $`\int |\nabla'\varphi|^2` by $`(r / 4) \int (1 - |\chi|^2) |\varphi|^2`, at most $`L / 2`,
+plus the coupling term $`C \int |\varphi| (|\nabla'\beta| + |\varphi| + |\beta|)`. The coupling term
+involves $`\nabla'\beta`, whose $`L^2` norm is in turn bounded by that of $`\nabla'\varphi`, with
+the small factor $`8 C^2 / r` (TauCeti.SeibergWitten.
+{name (full := TauCeti.SeibergWitten.integral_innerCovariantDerivative_add_mul_integral_norm_sq_le_of_diracOperator_eq_zero)}`integral_innerCovariantDerivative_add_mul_integral_norm_sq_le_of_diracOperator_eq_zero`).
+Splitting
+$`C |\varphi| |\nabla'\beta| \le 4 (C^2 + 1) C^2 |\varphi|^2 / r + r |\nabla'\beta|^2 / (16 (C^2 + 1))`,
+the two estimates close: for $`r \ge \max 1 (C^2 + 8 C)`,
 
-`∫ |∇'φ|² ≤ L + (2 + 6 (C + 1)² + 16 C² (C² + 1)) Vol(M)`
+$`\int |\nabla'\varphi|^2 \le L + (2 + 6 (C + 1)^2 + 16 C^2 (C^2 + 1)) \operatorname{Vol}(M)`
 
-(`TauCeti.SeibergWitten.integral_innerCovariantDerivative_le_of_diracOperator_eq_zero`). The
-abstract bound
-`TauCeti.SeibergWitten.inv_mul_integral_add_integral_add_integral_add_mul_integral_le` does not
-apply to solutions directly: its Weitzenböck inequality for `φ` has a constant right side, which
-for solutions is this coupling term.
+({forward}`TauCeti.SeibergWitten.integral_innerCovariantDerivative_le_of_diracOperator_eq_zero`).
+The abstract bound
+{name (scope := "TauCeti.Analysis.PDE.SeibergWitten.EnergyBound")}`TauCeti.SeibergWitten.inv_mul_integral_add_integral_add_integral_add_mul_integral_le`
+does not apply to solutions directly: its Weitzenböck inequality for $`\varphi` has a constant right
+side, which for solutions is this coupling term.
 
-**The defect.** Since `|χ|² ≤ 1 + (C² + 8 C) / r ≤ 2`, the defect is at most one in absolute
-value, so `r ∫ (1 - |χ|²)² ≤ r ∫ |1 - |χ|²| ≤ L`
-(`TauCeti.SeibergWitten.mul_integral_one_sub_norm_sq_sq_le_of_diracOperator_eq_zero`).
+*The defect.* Since $`|\chi|^2 \le 1 + (C^2 + 8 C) / r \le 2`, the defect is at most one in absolute
+value, so $`r \int (1 - |\chi|^2)^2 \le r \int |1 - |\chi|^2| \le L`
+({forward}`TauCeti.SeibergWitten.mul_integral_one_sub_norm_sq_sq_le_of_diracOperator_eq_zero`).
 
-With the `L²` bound on `β` these give the scaled energy bound, with an explicit constant
-depending only on `C`, `K_η` and `Vol(M)`
-(`TauCeti.SeibergWitten.`
-`integral_add_integral_add_mul_integral_add_mul_integral_le_of_diracOperator_eq_zero`).
+With the $`L^2` bound on $`\beta` these give the scaled energy bound, with an explicit constant
+depending only on $`C`, $`K_{\eta}` and $`\operatorname{Vol}(M)` (TauCeti.SeibergWitten.
+{forward (full := TauCeti.SeibergWitten.integral_add_integral_add_mul_integral_add_mul_integral_le_of_diracOperator_eq_zero)}`integral_add_integral_add_mul_integral_add_mul_integral_le_of_diracOperator_eq_zero`).
 
-**The self-dual curvature.** Squaring the coarse bound `|G⁺| ≤ (r / (4 √2)) w₊ + k`,
-`w₊ = max (1 - |φ|²) 0`
-(`TauCeti.SeibergWitten.norm_smul_add_hodgeStar_le_of_diracOperator_eq_zero`), and using
-`w₊² ≤ w₊ ≤ |1 - |χ|²| + |β|²`, gives `r⁻¹ ∫ |G⁺|² ≤ (L + r ∫ |β|²) / 16 + 2 k² Vol(M)`
-(`TauCeti.SeibergWitten.inv_mul_integral_norm_smul_add_hodgeStar_sq_le_of_diracOperator_eq_zero`),
-bounded independently of `r` by the energy bound.
+*The self-dual curvature.* Squaring the coarse bound $`|G^+| \le (r / (4 \sqrt{2})) w_+ + k`,
+$`w_+ = \max(1 - |\varphi|^2, 0)`
+({name}`TauCeti.SeibergWitten.norm_smul_add_hodgeStar_le_of_diracOperator_eq_zero`), and using
+$`w_+^2 \le w_+ \le |1 - |\chi|^2| + |\beta|^2`, gives
+$`r^{-1} \int |G^+|^2 \le (L + r \int |\beta|^2) / 16 + 2 k^2 \operatorname{Vol}(M)`
+({forward}`TauCeti.SeibergWitten.inv_mul_integral_norm_smul_add_hodgeStar_sq_le_of_diracOperator_eq_zero`),
+bounded independently of $`r` by the energy bound.
 
-**The whole curvature.** The curvature equation prescribes only the self-dual part `G⁺`. But `G`
-represents the exact form `dθ`, and when the frames carry the orientation of `M` to that of the
-model, its two parts have equal energy, `∫ |G⁻|² = ∫ |G⁺|²`, because `∫_M dθ ∧ dθ = 0`
-(`TauCeti.SeibergWitten.`
-`integral_norm_smul_sub_hodgeStar_sq_eq_integral_norm_smul_add_hodgeStar_sq`).
-So `G⁻` obeys the bound of `G⁺`
-(`TauCeti.SeibergWitten.inv_mul_integral_norm_smul_sub_hodgeStar_sq_le_of_diracOperator_eq_zero`),
-and with the energy bound on `r ∫ |β|²` the whole curvature satisfies Taubes's bound
-`r⁻¹ ∫ |G|² ≤ C`, with `C` independent of `r` and of the solution
-(`TauCeti.SeibergWitten.inv_mul_integral_norm_sq_le_of_diracOperator_eq_zero`).
+*The whole curvature.* The curvature equation prescribes only the self-dual part $`G^+`. But $`G`
+represents the exact form $`d\theta`, and when the frames carry the orientation of $`M` to that of
+the model, its two parts have equal energy, $`\int |G^-|^2 = \int |G^+|^2`, because
+$`\int_M d\theta \wedge d\theta = 0` (TauCeti.SeibergWitten.
+{name (full := TauCeti.SeibergWitten.integral_norm_smul_sub_hodgeStar_sq_eq_integral_norm_smul_add_hodgeStar_sq)}`integral_norm_smul_sub_hodgeStar_sq_eq_integral_norm_smul_add_hodgeStar_sq`).
+So $`G^-` obeys the bound of $`G^+`
+({forward}`TauCeti.SeibergWitten.inv_mul_integral_norm_smul_sub_hodgeStar_sq_le_of_diracOperator_eq_zero`),
+and with the energy bound on $`r \int |\beta|^2` the whole curvature satisfies Taubes's bound
+$`r^{-1} \int |G|^2 \le C`, with $`C` independent of $`r` and of the solution
+({forward}`TauCeti.SeibergWitten.inv_mul_integral_norm_sq_le_of_diracOperator_eq_zero`).
 
 ## Main results
 
-* `TauCeti.SeibergWitten.integral_innerCovariantDerivative_le_of_diracOperator_eq_zero`: the `L²`
-  bound on `∇'φ`.
-* `TauCeti.SeibergWitten.mul_integral_one_sub_norm_sq_sq_le_of_diracOperator_eq_zero`: the `L²`
-  bound `r ‖1 - |χ|²‖₂² ≤ L` on the defect.
-* `TauCeti.SeibergWitten.`
-  `integral_add_integral_add_mul_integral_add_mul_integral_le_of_diracOperator_eq_zero`:
+* {forward}`TauCeti.SeibergWitten.integral_innerCovariantDerivative_le_of_diracOperator_eq_zero`:
+  the $`L^2` bound on $`\nabla'\varphi`.
+* {forward}`TauCeti.SeibergWitten.mul_integral_one_sub_norm_sq_sq_le_of_diracOperator_eq_zero`: the
+  $`L^2` bound $`r \|1 - |\chi|^2\|_2^2 \le L` on the defect.
+* TauCeti.SeibergWitten.
+  {forward (full := TauCeti.SeibergWitten.integral_add_integral_add_mul_integral_add_mul_integral_le_of_diracOperator_eq_zero)}`integral_add_integral_add_mul_integral_add_mul_integral_le_of_diracOperator_eq_zero`:
   the scaled energy bound.
-* `TauCeti.SeibergWitten.inv_mul_integral_norm_smul_add_hodgeStar_sq_le_of_diracOperator_eq_zero`:
-  the `L²` bound on the self-dual curvature.
-* `TauCeti.SeibergWitten.inv_mul_integral_norm_smul_sub_hodgeStar_sq_le_of_diracOperator_eq_zero`:
-  the `L²` bound on the anti-self-dual curvature.
-* `TauCeti.SeibergWitten.inv_mul_integral_norm_sq_le_of_diracOperator_eq_zero`: the scaled `L²`
-  bound `r⁻¹ ∫ |G|² ≤ C` on the curvature.
+* {forward}`TauCeti.SeibergWitten.inv_mul_integral_norm_smul_add_hodgeStar_sq_le_of_diracOperator_eq_zero`:
+  the $`L^2` bound on the self-dual curvature.
+* {forward}`TauCeti.SeibergWitten.inv_mul_integral_norm_smul_sub_hodgeStar_sq_le_of_diracOperator_eq_zero`:
+  the $`L^2` bound on the anti-self-dual curvature.
+* {forward}`TauCeti.SeibergWitten.inv_mul_integral_norm_sq_le_of_diracOperator_eq_zero`: the scaled
+  $`L^2` bound $`r^{-1} \int |G|^2 \le C` on the curvature.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 2.
-* C. H. Taubes, *The Seiberg–Witten invariants and symplectic forms*, Math. Res. Lett. 1 (1994),
+* C. H. Taubes, _The Seiberg–Witten invariants and symplectic forms_, Math. Res. Lett. 1 (1994),
   809–822.
 -/
 
@@ -139,9 +146,9 @@ local instance instIsContinuousRiemannianBundleTangentSpaceEnergyBound :
 
 /-! ### Real-variable inequalities -/
 
-/-- The coupling term of the integrated Weitzenböck inequality for `φ` at a point, with `p = |φ|`,
-`q = |β|` and `h = |∇'β|`: if `p² + q² ≤ 2` and `r ≥ 1`, then
-`C p (h + p + q) ≤ 8 C² (C² + 1) + r h² / (16 (C² + 1)) + 3 (C + 1)²`. -/
+/-- The coupling term of the integrated Weitzenböck inequality for $`\varphi` at a point, with
+$`p = |\varphi|`, $`q = |\beta|` and $`h = |\nabla'\beta|`: if $`p^2 + q^2 \le 2` and $`r \ge 1`,
+then $`C p (h + p + q) \le 8 C^2 (C^2 + 1) + r h^2 / (16 (C^2 + 1)) + 3 (C + 1)^2`. -/
 private theorem mul_mul_add_add_le {C p q h r : ℝ} (hr : 1 ≤ r) (hp : 0 ≤ p) (hq : 0 ≤ q)
     (hpq : p ^ 2 + q ^ 2 ≤ 2) :
     C * (p * (h + p + q)) ≤
@@ -171,9 +178,9 @@ variable [CompactSpace M]
 
 omit [T2Space M]
 
-/-- **The first term of the integrated Weitzenböck inequality for `φ`.** For continuous `p ≥ 0` and
-`q ≥ 0` with `p² + q² ≤ 2` and `r ≥ 0`,
-`(r / 4) ∫ (1 - p² - q²) p² ≤ (r / 2) ∫ |1 - (p² + q²)|`. -/
+/-- *The first term of the integrated Weitzenböck inequality for $`\varphi`.* For continuous
+$`p \ge 0` and $`q \ge 0` with $`p^2 + q^2 \le 2` and $`r \ge 0`,
+$`(r / 4) \int (1 - p^2 - q^2) p^2 \le (r / 2) \int |1 - (p^2 + q^2)|`. -/
 private theorem mul_integral_one_sub_sub_mul_le {p q : M → ℝ} {r : ℝ} (hr : 0 ≤ r)
     (hp : Continuous p) (hq : Continuous q) (hpq : ∀ x, p x ^ 2 + q x ^ 2 ≤ 2) :
     r / 4 * ∫ x, (1 - p x ^ 2 - q x ^ 2) * p x ^ 2 ∂riemannianVolume I M ≤
@@ -190,9 +197,10 @@ private theorem mul_integral_one_sub_sub_mul_le {p q : M → ℝ} {r : ℝ} (hr 
   rw [integral_const_mul] at hle
   nlinarith [mul_le_mul_of_nonneg_left hle hr]
 
-/-- **The coupling term of the integrated Weitzenböck inequality for `φ`.** For continuous `p ≥ 0`,
-`q ≥ 0` and `g ≥ 0` with `p² + q² ≤ 2` and `r ≥ 1`,
-`C ∫ p (√g + p + q) ≤ (8 C² (C² + 1) + 3 (C + 1)²) Vol(M) + (r / (16 (C² + 1))) ∫ g`. -/
+/-- *The coupling term of the integrated Weitzenböck inequality for $`\varphi`.* For continuous
+$`p \ge 0`, $`q \ge 0` and $`g \ge 0` with $`p^2 + q^2 \le 2` and $`r \ge 1`,
+$`C \int p (\sqrt{g} + p + q) \le (8 C^2 (C^2 + 1) + 3 (C + 1)^2) \operatorname{Vol}(M) + (r / (16 (C^2 + 1))) \int g`.
+-/
 private theorem mul_integral_mul_add_add_le {p q g : M → ℝ} {C r : ℝ} (hr : 1 ≤ r)
     (hp : Continuous p) (hq : Continuous q) (hg : Continuous g) (hp0 : ∀ x, 0 ≤ p x)
     (hq0 : ∀ x, 0 ≤ q x) (hg0 : ∀ x, 0 ≤ g x) (hpq : ∀ x, p x ^ 2 + q x ^ 2 ≤ 2) :
@@ -208,9 +216,10 @@ private theorem mul_integral_mul_add_add_le {p q g : M → ℝ} {C r : ℝ} (hr 
   rw [Real.sq_sqrt (hg0 x)] at h
   linarith
 
-/-- **Closing the coupled estimates.** If `a, b ≥ 0`, `Vol ≥ 0`, `r ≥ 1`,
-`a ≤ L / 2 + (8 C² (C² + 1) + 3 (C + 1)²) Vol + (r / (16 (C² + 1))) b` and
-`b ≤ (8 C² / r) (a + 2 Vol)`, then `a ≤ L + (2 + 6 (C + 1)² + 16 C² (C² + 1)) Vol`. -/
+/-- *Closing the coupled estimates.* If $`a, b \ge 0`, $`\operatorname{Vol} \ge 0`, $`r \ge 1`,
+$`a \le L / 2 + (8 C^2 (C^2 + 1) + 3 (C + 1)^2) \operatorname{Vol} + (r / (16 (C^2 + 1))) b` and
+$`b \le (8 C^2 / r) (a + 2 \operatorname{Vol})`, then
+$`a \le L + (2 + 6 (C + 1)^2 + 16 C^2 (C^2 + 1)) \operatorname{Vol}`. -/
 private theorem le_add_mul_of_le_add_add_mul {a b vol L C r : ℝ} (hr : 1 ≤ r) (ha : 0 ≤ a)
     (hV : 0 ≤ vol)
     (hab : a ≤ L / 2 + (8 * C ^ 2 * (C ^ 2 + 1) + 3 * (C + 1) ^ 2) * vol +
@@ -230,8 +239,8 @@ private theorem le_add_mul_of_le_add_add_mul {a b vol L C r : ℝ} (hr : 1 ≤ r
 
 end Integrals
 
-/-- A symmetric idempotent `p` splits `‖s‖² = ‖p s‖² + ‖s - p s‖²`; this is the splitting
-`|φ|² + |β|² = |χ|²` of a spinor into its components below. -/
+/-- A symmetric idempotent {lean}`p` splits $`\|s\|^2 = \|p(s)\|^2 + \|s - p(s)\|^2`; this is the
+splitting $`|\varphi|^2 + |\beta|^2 = |\chi|^2` of a spinor into its components below. -/
 private theorem norm_sq_add_norm_sq_sub_eq_norm_sq {G : Type*} [NormedAddCommGroup G]
     [InnerProductSpace ℝ G] {p : G →L[ℝ] G} (hadj : ∀ u v, ⟪p u, v⟫ = ⟪u, p v⟫)
     (hpp : ∀ s, p (p s) = p s) (s : G) : ‖p s‖ ^ 2 + ‖s - p s‖ ^ 2 = ‖s‖ ^ 2 := by
@@ -293,7 +302,8 @@ include hQ hkl hρ h₂ hcov hJs hJp hcl hcd hJc hcomp hκc hκJ hG hσ hχ₀ h
 variable [CompactSpace M] [I.Boundaryless]
 
 omit [MeasurableSpace M] [BorelSpace M] hΩ hΩ₂ hδ hΩω in
-/-- The coarse bound `|φ|² + |β|² = |χ|² ≤ 2` for `r ≥ C² + 8 C`, `r > 0`. -/
+/-- The coarse bound $`|\varphi|^2 + |\beta|^2 = |\chi|^2 \le 2` for $`r \ge C^2 + 8 C`, $`r > 0`.
+-/
 private theorem norm_sq_add_norm_sq_le_two {C : ℝ}
     (hC : 2 * finrank ℝ E * c₁ + c₂ + (K + √2 / 2 * Kη) ≤ C) (hr : 0 < r) (hrK : C ^ 2 + 8 * C ≤ r)
     (x : M) : ‖P x (σ x)‖ ^ 2 + ‖σ x - P x (σ x)‖ ^ 2 ≤ 2 := by
@@ -301,15 +311,15 @@ private theorem norm_sq_add_norm_sq_le_two {C : ℝ}
   exact norm_sq_le_two_of_diracOperator_eq_zero o hQ hkl hρ h₂ hcov θ hJs hJp hcl hcd hJc hcomp τ κ
     hκc hκJ hG hσ hχ₀ hF hP hPadj hPP hPJ hPκ hP₁ hP₂ hR hη hD hC hr hrK x
 
-/-- **The `L²` bound on the derivative of `φ` for solutions.** Under the hypotheses of
-`TauCeti.SeibergWitten.mul_integral_abs_one_sub_norm_sq_le_of_diracOperator_eq_zero`, for
-`r ≥ max 1 (C² + 8 C)` the component `φ = P χ` of a solution satisfies
+/-- *The $`L^2` bound on the derivative of $`\varphi` for solutions.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.mul_integral_abs_one_sub_norm_sq_le_of_diracOperator_eq_zero`, for
+$`r \ge \max 1 (C^2 + 8 C)` the component $`\varphi = P \chi` of a solution satisfies
 
-`∫ |∇'φ|² ≤ (2 (C² + 8 C) + 2 √2 K_η) Vol(M) + (2 + 6 (C + 1)² + 16 C² (C² + 1)) Vol(M)`
+$`\int |\nabla'\varphi|^2 \le (2 (C^2 + 8 C) + 2 \sqrt{2} K_{\eta}) \operatorname{Vol}(M) + (2 + 6 (C + 1)^2 + 16 C^2 (C^2 + 1)) \operatorname{Vol}(M)`
 
-for the Riemannian volume, the twisted connection `∇' = ∇ + b ⊗ J` and the Hilbert–Schmidt norm
-`|∇'φ|² = ⟪∇'φ, ∇'φ⟫`: the bound depends on the geometry and the size of the forcing, not on `r`
-or on the solution. -/
+for the Riemannian volume, the twisted connection $`\nabla' = \nabla + b \otimes J` and the
+Hilbert–Schmidt norm $`|\nabla'\varphi|^2 = \langle \nabla'\varphi, \nabla'\varphi \rangle`: the
+bound depends on the geometry and the size of the forcing, not on {lean}`r` or on the solution. -/
 theorem integral_innerCovariantDerivative_le_of_diracOperator_eq_zero {C : ℝ}
     (hC : 2 * finrank ℝ E * c₁ + c₂ + (K + √2 / 2 * Kη) ≤ C) (hr1 : 1 ≤ r)
     (hrK : C ^ 2 + 8 * C ≤ r) :
@@ -357,11 +367,11 @@ theorem integral_innerCovariantDerivative_le_of_diracOperator_eq_zero {C : ℝ}
     riemannianTotalVolume_nonneg (by linarith) ?_
   exact (le_add_of_nonneg_right (by positivity)).trans (hS₁.trans (by gcongr))
 
-/-- **Taubes's `L²` bound on the defect for solutions.** Under the hypotheses of
-`TauCeti.SeibergWitten.mul_integral_abs_one_sub_norm_sq_le_of_diracOperator_eq_zero`, for
-`r ≥ C² + 8 C` with `r > 0` the spinor `χ` of a solution satisfies
+/-- *Taubes's $`L^2` bound on the defect for solutions.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.mul_integral_abs_one_sub_norm_sq_le_of_diracOperator_eq_zero`, for
+$`r \ge C^2 + 8 C` with $`r > 0` the spinor $`\chi` of a solution satisfies
 
-`r ∫ (1 - |χ|²)² ≤ (2 (C² + 8 C) + 2 √2 K_η) Vol(M)`. -/
+$`r \int (1 - |\chi|^2)^2 \le (2 (C^2 + 8 C) + 2 \sqrt{2} K_{\eta}) \operatorname{Vol}(M)`. -/
 theorem mul_integral_one_sub_norm_sq_sq_le_of_diracOperator_eq_zero {C : ℝ}
     (hC : 2 * finrank ℝ E * c₁ + c₂ + (K + √2 / 2 * Kη) ≤ C) (hr : 0 < r)
     (hrK : C ^ 2 + 8 * C ≤ r) :
@@ -380,15 +390,16 @@ theorem mul_integral_one_sub_norm_sq_sq_le_of_diracOperator_eq_zero {C : ℝ}
   rw [← sq_abs]
   exact sq_le (abs_nonneg _) (abs_le.2 ⟨by linarith, by linarith [sq_nonneg ‖σ y‖]⟩)
 
-/-- **Taubes's `L²` bound on the self-dual curvature for solutions.** Under the hypotheses of
-`TauCeti.SeibergWitten.mul_integral_abs_one_sub_norm_sq_le_of_diracOperator_eq_zero`, for
-`r ≥ max 1 (max (32 C) (C² + 8 C))` the self-dual part `G⁺ = (G + ⋆G) / 2` of the curvature of a
-solution satisfies
+/-- *Taubes's $`L^2` bound on the self-dual curvature for solutions.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.mul_integral_abs_one_sub_norm_sq_le_of_diracOperator_eq_zero`, for
+$`r \ge \max 1 (\max (32 C) (C^2 + 8 C))` the self-dual part $`G^+ = (G + \star G) / 2` of the
+curvature of a solution satisfies
 
-`r⁻¹ ∫ |G⁺|² ≤ ((2 (C² + 8 C) + 2 √2 K_η) Vol(M) + r ∫ |β|²) / 16 + 2 k² Vol(M)`
+$`r^{-1} \int |G^+|^2 \le ((2 (C^2 + 8 C) + 2 \sqrt{2} K_{\eta}) \operatorname{Vol}(M) + r \int |\beta|^2) / 16 + 2 k^2 \operatorname{Vol}(M)`
 
-with `β = χ - P χ` and `k = (C' + 1) / (2 √2) + K_η / 2`, `C' = 64 (C + 1)⁶`, the constant of the
-pointwise bound `TauCeti.SeibergWitten.norm_smul_add_hodgeStar_le_of_diracOperator_eq_zero`. -/
+with $`\beta = \chi - P \chi` and $`k = (C' + 1) / (2 \sqrt{2}) + K_{\eta} / 2`,
+$`C' = 64 (C + 1)^6`, the constant of the pointwise bound
+{name}`TauCeti.SeibergWitten.norm_smul_add_hodgeStar_le_of_diracOperator_eq_zero`. -/
 theorem inv_mul_integral_norm_smul_add_hodgeStar_sq_le_of_diracOperator_eq_zero {C : ℝ}
     (hC : 2 * finrank ℝ E * c₁ + c₂ + (K + √2 / 2 * Kη) ≤ C) (hr1 : 1 ≤ r) (hr32 : 32 * C ≤ r)
     (hrK : C ^ 2 + 8 * C ≤ r) :
@@ -447,16 +458,18 @@ theorem inv_mul_integral_norm_smul_add_hodgeStar_sq_le_of_diracOperator_eq_zero 
     integral_add (hint (by fun_prop)) (hint (by fun_prop)), integral_const_riemannianVolume]
   linarith
 
-/-- **Taubes's scaled `L²` energy bound for solutions.** Under the hypotheses of
-`TauCeti.SeibergWitten.mul_integral_abs_one_sub_norm_sq_le_of_diracOperator_eq_zero`, for
-`r ≥ max 1 (C² + 8 C)` the components `φ = P χ` and `β = χ - P χ` of a solution satisfy
+/-- *Taubes's scaled $`L^2` energy bound for solutions.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.mul_integral_abs_one_sub_norm_sq_le_of_diracOperator_eq_zero`, for
+$`r \ge \max 1 (C^2 + 8 C)` the components $`\varphi = P \chi` and $`\beta = \chi - P \chi` of a
+solution satisfy
 
-`∫ |∇'φ|² + ∫ |∇'β|² + r ∫ |β|² + r ∫ (1 - |χ|²)² ≤ (2 + 128 C²) S`
+$`\int |\nabla'\varphi|^2 + \int |\nabla'\beta|^2 + r \int |\beta|^2 + r \int (1 - |\chi|^2)^2 \le (2 + 128 C^2) S`
 
-with `S = (2 (C² + 8 C) + 2 √2 K_η + 4 + 6 (C + 1)² + 16 C² (C² + 1)) Vol(M)`, for the Riemannian
-volume, the twisted connection `∇' = ∇ + b ⊗ J` and the Hilbert–Schmidt norms
-`|∇'σ|² = ⟪∇'σ, ∇'σ⟫`. The right side depends on the geometry and the size of the forcing, not on
-`r` or on the solution. -/
+with
+$`S = (2 (C^2 + 8 C) + 2 \sqrt{2} K_{\eta} + 4 + 6 (C + 1)^2 + 16 C^2 (C^2 + 1)) \operatorname{Vol}(M)`,
+for the Riemannian volume, the twisted connection $`\nabla' = \nabla + b \otimes J` and the
+Hilbert–Schmidt norms $`|\nabla'\sigma|^2 = \langle \nabla'\sigma, \nabla'\sigma \rangle`. The right
+side depends on the geometry and the size of the forcing, not on {lean}`r` or on the solution. -/
 theorem integral_add_integral_add_mul_integral_add_mul_integral_le_of_diracOperator_eq_zero
     {C : ℝ} (hC : 2 * finrank ℝ E * c₁ + c₂ + (K + √2 / 2 * Kη) ≤ C) (hr1 : 1 ≤ r)
     (hrK : C ^ 2 + 8 * C ≤ r) :
@@ -512,17 +525,19 @@ theorem integral_add_integral_add_mul_integral_add_mul_integral_le_of_diracOpera
   rw [← hS]
   nlinarith [hbt, hAL]
 
-/-- **Taubes's `L²` bound on the anti-self-dual curvature for solutions.** Under the hypotheses of
-`TauCeti.SeibergWitten.inv_mul_integral_norm_smul_add_hodgeStar_sq_le_of_diracOperator_eq_zero`,
-suppose that the frames `τ x` carry the orientation `oM` of `M` to the orientation `o` of `U`. Then
-the anti-self-dual part `G⁻ = (G - ⋆G) / 2` of the curvature obeys the bound of the self-dual part,
+/-- *Taubes's $`L^2` bound on the anti-self-dual curvature for solutions.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.inv_mul_integral_norm_smul_add_hodgeStar_sq_le_of_diracOperator_eq_zero`,
+suppose that the frames $`\tau x` carry the orientation {lean}`oM` of {lean}`M` to the orientation
+{lean}`o` of {lean}`U`. Then the anti-self-dual part $`G^- = (G - \star G) / 2` of the curvature
+obeys the bound of the self-dual part,
 
-`r⁻¹ ∫ |G⁻|² ≤ ((2 (C² + 8 C) + 2 √2 K_η) Vol(M) + r ∫ |β|²) / 16 + 2 k² Vol(M)`
+$`r^{-1} \int |G^-|^2 \le ((2 (C^2 + 8 C) + 2 \sqrt{2} K_{\eta}) \operatorname{Vol}(M) + r \int |\beta|^2) / 16 + 2 k^2 \operatorname{Vol}(M)`
 
-with `β = χ - P χ` and `k = (C' + 1) / (2 √2) + K_η / 2`, `C' = 64 (C + 1)⁶`: the curvature
-equation prescribes only `G⁺`, but the two parts of the two-vectors `G`, which represent the exact
-form `dθ`, have equal energy (`TauCeti.SeibergWitten.`
-`integral_norm_smul_sub_hodgeStar_sq_eq_integral_norm_smul_add_hodgeStar_sq`). -/
+with $`\beta = \chi - P \chi` and $`k = (C' + 1) / (2 \sqrt{2}) + K_{\eta} / 2`,
+$`C' = 64 (C + 1)^6`: the curvature equation prescribes only $`G^+`, but the two parts of the
+two-vectors {lean}`G`, which represent the exact form $`d\theta`, have equal energy
+(TauCeti.SeibergWitten.
+{name}`integral_norm_smul_sub_hodgeStar_sq_eq_integral_norm_smul_add_hodgeStar_sq`). -/
 theorem inv_mul_integral_norm_smul_sub_hodgeStar_sq_le_of_diracOperator_eq_zero {C : ℝ}
     (hτo : ∀ x, Orientation.map (Fin (2 + 2)) (τ x).toLinearEquiv (oM.orientationAt x) = o)
     (hC : 2 * finrank ℝ E * c₁ + c₂ + (K + √2 / 2 * Kη) ≤ C) (hr1 : 1 ≤ r) (hr32 : 32 * C ≤ r)
@@ -537,19 +552,21 @@ theorem inv_mul_integral_norm_smul_sub_hodgeStar_sq_le_of_diracOperator_eq_zero 
     hcov θ hJs hJp hcl hcd hJc hcomp τ κ hκc hκJ hG hσ hχ₀ hF hP hPadj hPP hPJ hPκ hP₁ hP₂ hR hη
     hD hΩ hΩ₂ oM hδ hΩω hC hr1 hr32 hrK
 
-/-- **Taubes's scaled `L²` bound on the curvature for solutions.** Under the hypotheses of
-`TauCeti.SeibergWitten.inv_mul_integral_norm_smul_sub_hodgeStar_sq_le_of_diracOperator_eq_zero`,
+/-- *Taubes's scaled $`L^2` bound on the curvature for solutions.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.inv_mul_integral_norm_smul_sub_hodgeStar_sq_le_of_diracOperator_eq_zero`,
 the whole curvature satisfies
 
-`r⁻¹ ∫ |G|² ≤ (L + (2 + 128 C²) S) / 8 + 4 k² Vol(M)`
+$`r^{-1} \int |G|^2 \le (L + (2 + 128 C^2) S) / 8 + 4 k^2 \operatorname{Vol}(M)`
 
-with `L = (2 (C² + 8 C) + 2 √2 K_η) Vol(M)`, `k = (C' + 1) / (2 √2) + K_η / 2`, `C' = 64 (C + 1)⁶`,
-and `S = (2 (C² + 8 C) + 2 √2 K_η + 4 + 6 (C + 1)² + 16 C² (C² + 1)) Vol(M)` the constant of the
-scaled energy bound. The right side depends on the geometry and the size of the forcing, not on `r`
-or on the solution: the curvature has `L²` norm `O(√r)`. The two-vectors `G`, which represent the
-exact form `dθ`, have `∫ |G|² = 2 ∫ |G⁺|²`
-(`TauCeti.SeibergWitten.integral_norm_sq_eq_two_mul_integral_norm_smul_add_hodgeStar_sq`), and the
-scaled energy bound controls the term `r ∫ |β|²` of the bound on `G⁺`. -/
+with $`L = (2 (C^2 + 8 C) + 2 \sqrt{2} K_{\eta}) \operatorname{Vol}(M)`,
+$`k = (C' + 1) / (2 \sqrt{2}) + K_{\eta} / 2`, $`C' = 64 (C + 1)^6`, and
+$`S = (2 (C^2 + 8 C) + 2 \sqrt{2} K_{\eta} + 4 + 6 (C + 1)^2 + 16 C^2 (C^2 + 1)) \operatorname{Vol}(M)`
+the constant of the scaled energy bound. The right side depends on the geometry and the size of the
+forcing, not on {lean}`r` or on the solution: the curvature has $`L^2` norm $`O(\sqrt{r})`. The
+two-vectors {lean}`G`, which represent the exact form $`d\theta`, have
+$`\int |G|^2 = 2 \int |G^+|^2`
+({name}`TauCeti.SeibergWitten.integral_norm_sq_eq_two_mul_integral_norm_smul_add_hodgeStar_sq`), and
+the scaled energy bound controls the term $`r \int |\beta|^2` of the bound on $`G^+`. -/
 theorem inv_mul_integral_norm_sq_le_of_diracOperator_eq_zero {C : ℝ}
     (hτo : ∀ x, Orientation.map (Fin (2 + 2)) (τ x).toLinearEquiv (oM.orientationAt x) = o)
     (hC : 2 * finrank ℝ E * c₁ + c₂ + (K + √2 / 2 * Kη) ≤ C) (hr1 : 1 ≤ r) (hr32 : 32 * C ≤ r)

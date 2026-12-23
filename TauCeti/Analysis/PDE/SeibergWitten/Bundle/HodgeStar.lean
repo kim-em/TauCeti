@@ -7,73 +7,86 @@ module
 
 public import TauCeti.Analysis.PDE.SeibergWitten.Bundle.CliffordIsomorphism
 public import TauCeti.Geometry.Manifold.VectorBundle.Associated.LinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Hodge star of the bundle of two-vectors of a `Spinᶜ` structure
+# The Hodge star of the bundle of two-vectors of a $`\operatorname{Spin}^c` structure
 
-Let `s` be a `Spinᶜ` structure of rank four on a real vector bundle `E → X` with fibre inner
-products, with bundle of two-vectors `Λ²_s = P ×_{Spinᶜ(4)} ⋀² V`
-(`TauCeti.SpinCStructure.twoFormBundle`), whose fibres are identified with `⋀² (E x)`
-(`TauCeti.SpinCStructure.twoFormEquiv`). The Seiberg–Witten curvature equation `F_A⁺ = q(ψ) + η`
-compares self-dual two-forms, and the quadratic two-form `q_x` takes values in
-`⋀² (E x) ≃ Λ²_s x`. This file
-constructs the Hodge star of `Λ²_s` as a smooth bundle map, with the self-dual part `(α + ⋆α) / 2`.
+Let $`s` be a $`\operatorname{Spin}^c` structure of rank four on a real vector bundle $`E \to X`
+with fibre inner products, with bundle of two-vectors
+$`\Lambda^2_s = P \times_{\operatorname{Spin}^c(4)} \bigwedge^2 V`
+({name}`TauCeti.SpinCStructure.twoFormBundle`), whose fibres are identified with $`\bigwedge^2 E(x)`
+({name}`TauCeti.SpinCStructure.twoFormEquiv`). The Seiberg–Witten curvature equation
+$`F_A^+ = q(\psi) + \eta` compares self-dual two-forms, and the quadratic two-form $`q_x` takes
+values in $`\bigwedge^2 E(x) \simeq \Lambda^2_s x`. This file constructs the Hodge star of
+$`\Lambda^2_s` as a smooth bundle map, with the self-dual part $`(\alpha + \star\alpha) / 2`.
 
-**The model.** `Spinᶜ(4)` acts on `V` by rotations `π(g)`, which preserve the orientation `o`, so
-the Hodge star of `o` on `⋀² V` commutes with `⋀² π(g)`
-(`TauCeti.SpinCStructure.TwoFormModel.hodgeStar_smul`), by the naturality of the Hodge star under
-oriented isometries (`Orientation.hodgeStar_map`).
+*The model.* $`\operatorname{Spin}^c(4)` acts on $`V` by rotations $`\pi(g)`, which preserve the
+orientation $`o`, so the Hodge star of $`o` on $`\bigwedge^2 V` commutes with $`\bigwedge^2 \pi(g)`
+({forward}`TauCeti.SpinCStructure.TwoFormModel.hodgeStar_smul`), by the naturality of the Hodge star
+under oriented isometries ({name}`Orientation.hodgeStar_map`).
 
-**The bundle map.** An equivariant linear map of model fibres descends to the associated bundle
-(`TauCeti.AssociatedBundle.continuousLinearMap`). The descended Hodge star
-`⋆ : Λ²_s x → Λ²_s x` (`TauCeti.SpinCStructure.hodgeStarTwoFormBundle`) is the model Hodge star in
-every frame, `⋆ [p, α] = [p, ⋆α]`, and through `twoFormEquiv` it is the Hodge star of `⋀² (E x)`
-for the orientation of `E x` induced by `s` from `o`
-(`TauCeti.SpinCStructure.hodgeStarTwoFormBundle_twoFormEquiv`). It is an involution, and its
-fixed vectors correspond to the self-dual forms `Λ⁺_x` of the fibre
-(`TauCeti.SpinCStructure.hodgeStarTwoFormBundle_twoFormEquiv_eq_self_iff`). The model fixed vectors
-form `SpinCStructure.TwoFormModel.selfDual`; its associated bundle
-`SpinCStructure.selfDualTwoFormBundle` includes fibrewise into the full two-form bundle.
-The self-dual part
-`P⁺ α = (α + ⋆α) / 2` (`TauCeti.SpinCStructure.selfDualPartTwoFormBundle`) is
-`P⁺ [p, α] = [p, (α + ⋆α) / 2]` in every frame, and through `twoFormEquiv` it is the self-dual part
-of `⋀² (E x)` (`TauCeti.SpinCStructure.selfDualPartTwoFormBundle_twoFormEquiv`), with values in
-`Λ⁺_x`. It is self-dual, and it fixes exactly the self-dual vectors. Since the quadratic two-form
-is self-dual (`TauCeti.SpinCStructure.quadraticTwoForm_mem_selfDualForms`), the Hodge star of
-`Λ²_s` fixes its values read through `twoFormEquiv`.
+*The bundle map.* An equivariant linear map of model fibres descends to the associated bundle
+({name}`TauCeti.AssociatedBundle.continuousLinearMap`). The descended Hodge star
+$`\star : \Lambda^2_s x \to \Lambda^2_s x`
+({forward}`TauCeti.SpinCStructure.hodgeStarTwoFormBundle`) is the model Hodge star in every frame,
+$`\star [p, \alpha] = [p, \star\alpha]`, and through {name}`TauCeti.SpinCStructure.twoFormEquiv` it
+is the Hodge star of $`\bigwedge^2 E(x)` for the orientation of $`E(x)` induced by $`s` from $`o`
+({forward}`TauCeti.SpinCStructure.hodgeStarTwoFormBundle_twoFormEquiv`). It is an involution, and
+its fixed vectors correspond to the self-dual forms $`\Lambda^+_x` of the fibre
+({forward}`TauCeti.SpinCStructure.hodgeStarTwoFormBundle_twoFormEquiv_eq_self_iff`). The model fixed
+vectors form
+{forward (full := TauCeti.SpinCStructure.TwoFormModel.selfDual)}`SpinCStructure.TwoFormModel.selfDual`;
+its associated bundle
+{forward (full := TauCeti.SpinCStructure.selfDualTwoFormBundle)}`SpinCStructure.selfDualTwoFormBundle`
+includes fibrewise into the full two-form bundle. The self-dual part
+$`P^+ \alpha = (\alpha + \star\alpha) / 2`
+({forward}`TauCeti.SpinCStructure.selfDualPartTwoFormBundle`) is
+$`P^+ [p, \alpha] = [p, (\alpha + \star\alpha) / 2]` in every frame, and through
+{name}`TauCeti.SpinCStructure.twoFormEquiv` it is the self-dual part of $`\bigwedge^2 E(x)`
+({forward}`TauCeti.SpinCStructure.selfDualPartTwoFormBundle_twoFormEquiv`), with values in
+$`\Lambda^+_x`. It is self-dual, and it fixes exactly the self-dual vectors. Since the quadratic
+two-form is self-dual ({name}`TauCeti.SpinCStructure.quadraticTwoForm_mem_selfDualForms`), the Hodge
+star of $`\Lambda^2_s` fixes its values read through {name}`TauCeti.SpinCStructure.twoFormEquiv`.
 
-**Smoothness.** In every associated chart both maps are the constant model maps, so they are
-`C^n` sections of the Hom bundle of `Λ²_s` for every `n`
-(`TauCeti.SpinCStructure.contMDiff_hodgeStarTwoFormBundle`,
-`TauCeti.SpinCStructure.contMDiff_selfDualPartTwoFormBundle`), and they send `C^n` sections of
-`Λ²_s` to `C^n` sections (`ContMDiff.hodgeStarTwoFormBundle`,
-`ContMDiff.selfDualPartTwoFormBundle`). As for the Clifford map
-(`TauCeti.SpinCStructure.contMDiff_cliffordRestrictionTwoFormBundle`), smoothness is measured in
-the charts of the associated bundles, which are those of the principal bundle `P`.
+*Smoothness.* In every associated chart both maps are the constant model maps, so they are $`C^n`
+sections of the Hom bundle of $`\Lambda^2_s` for every $`n`
+({forward}`TauCeti.SpinCStructure.contMDiff_hodgeStarTwoFormBundle`,
+{forward}`TauCeti.SpinCStructure.contMDiff_selfDualPartTwoFormBundle`), and they send $`C^n`
+sections of $`\Lambda^2_s` to $`C^n` sections ({forward}`ContMDiff.hodgeStarTwoFormBundle`,
+{forward}`ContMDiff.selfDualPartTwoFormBundle`). As for the Clifford map
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.Bundle.SmoothCliffordMap")}`TauCeti.SpinCStructure.contMDiff_cliffordRestrictionTwoFormBundle`),
+smoothness is measured in the charts of the associated bundles, which are those of the principal
+bundle $`P`.
 
 ## Main definitions
 
-* `TauCeti.SpinCStructure.TwoFormModel.hodgeStar`: the Hodge star of `o` on the model two-vectors.
-* `TauCeti.SpinCStructure.hodgeStarTwoFormBundle`: the Hodge star `Λ²_s x → Λ²_s x`.
-* `TauCeti.SpinCStructure.selfDualPartTwoFormBundle`: the self-dual part `Λ²_s x → Λ²_s x`.
+* {forward}`TauCeti.SpinCStructure.TwoFormModel.hodgeStar`: the Hodge star of $`o` on the model
+  two-vectors.
+* {forward}`TauCeti.SpinCStructure.hodgeStarTwoFormBundle`: the Hodge star
+  $`\Lambda^2_s x \to \Lambda^2_s x`.
+* {forward}`TauCeti.SpinCStructure.selfDualPartTwoFormBundle`: the self-dual part
+  $`\Lambda^2_s x \to \Lambda^2_s x`.
 
 ## Main results
 
-* `TauCeti.SpinCStructure.hodgeStarTwoFormBundle_twoFormEquiv`: the bundle map is the Hodge star
-  of the fibre.
-* `TauCeti.SpinCStructure.hodgeStarTwoFormBundle_twoFormEquiv_eq_self_iff`: its fixed vectors are
-  the self-dual forms of the fibre.
-* `TauCeti.SpinCStructure.selfDualPartTwoFormBundle_twoFormEquiv`,
-  `TauCeti.SpinCStructure.twoFormEquiv_symm_selfDualPartTwoFormBundle_mem_selfDualForms`: the
-  self-dual part is that of the fibre, with values in the self-dual forms.
-* `TauCeti.SpinCStructure.contMDiff_hodgeStarTwoFormBundle`,
-  `ContMDiff.hodgeStarTwoFormBundle`: the Hodge star is a smooth bundle map.
-* `TauCeti.SpinCStructure.contMDiff_selfDualPartTwoFormBundle`,
-  `ContMDiff.selfDualPartTwoFormBundle`: so is the self-dual part.
+* {forward}`TauCeti.SpinCStructure.hodgeStarTwoFormBundle_twoFormEquiv`: the bundle map is the Hodge
+  star of the fibre.
+* {forward}`TauCeti.SpinCStructure.hodgeStarTwoFormBundle_twoFormEquiv_eq_self_iff`: its fixed
+  vectors are the self-dual forms of the fibre.
+* {forward}`TauCeti.SpinCStructure.selfDualPartTwoFormBundle_twoFormEquiv`,
+  {forward}`TauCeti.SpinCStructure.twoFormEquiv_symm_selfDualPartTwoFormBundle_mem_selfDualForms`:
+  the self-dual part is that of the fibre, with values in the self-dual forms.
+* {forward}`TauCeti.SpinCStructure.contMDiff_hodgeStarTwoFormBundle`,
+  {forward}`ContMDiff.hodgeStarTwoFormBundle`: the Hodge star is a smooth bundle map.
+* {forward}`TauCeti.SpinCStructure.contMDiff_selfDualPartTwoFormBundle`,
+  {forward}`ContMDiff.selfDualPartTwoFormBundle`: so is the self-dual part.
 
 ## References
 
-* S. K. Donaldson and P. B. Kronheimer, *The Geometry of Four-Manifolds*, Oxford University Press,
+* S. K. Donaldson and P. B. Kronheimer, _The Geometry of Four-Manifolds_, Oxford University Press,
   1990, §1.1.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.1.
@@ -97,7 +110,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   {o : Orientation ℝ V (Fin 4)} {hQ : ∀ v, Q v = -‖v‖ ^ 2}
   {b : OrthonormalBasis (Fin 4) ℝ V}
 
-/-- The dimension `Fact` makes the model four-space finite-dimensional. -/
+/-- The dimension {name}`Fact` makes the model four-space finite-dimensional. -/
 local instance finiteDimensional_hodgeStarModel : FiniteDimensional ℝ V :=
   .of_fact_finrank_eq_succ 3
 
@@ -109,18 +122,19 @@ local notation "hkl" => (Eq.symm (Fact.out : finrank ℝ V = 4) : 2 + 2 = finran
 namespace TauCeti.SpinCStructure.TwoFormModel
 
 variable (o hQ b) in
-/-- **The model Hodge star**: the Hodge star of the orientation `o` on the model two-vectors,
-read through `toExteriorPower`. -/
+/-- *The model Hodge star*: the Hodge star of the orientation {lean}`o` on the model two-vectors,
+read through {name}`toExteriorPower`. -/
 def hodgeStar : TwoFormModel hQ b ≃ₗᵢ[ℝ] TwoFormModel hQ b :=
   (toExteriorPower.trans (o.hodgeStarIsometry hkl)).trans toExteriorPower.symm
 
-/-- The model Hodge star is the Hodge star of `o`, read through `toExteriorPower`. -/
+/-- The model Hodge star is the Hodge star of {lean}`o`, read through {name}`toExteriorPower`. -/
 @[simp]
 theorem toExteriorPower_hodgeStar (α : TwoFormModel hQ b) :
     toExteriorPower (hodgeStar o hQ b α) = o.hodgeStar hkl (toExteriorPower α) := by
   simp [hodgeStar, Orientation.hodgeStarIsometry_apply]
 
-/-- **The model Hodge star is an involution**: on two-vectors in dimension four, `⋆⋆α = α`. -/
+/-- *The model Hodge star is an involution*: on two-vectors in dimension four,
+$`\star\star\alpha = \alpha`. -/
 @[simp]
 theorem hodgeStar_hodgeStar (α : TwoFormModel hQ b) :
     hodgeStar o hQ b (hodgeStar o hQ b α) = α :=
@@ -128,8 +142,10 @@ theorem hodgeStar_hodgeStar (α : TwoFormModel hQ b) :
     rw [toExteriorPower_hodgeStar, toExteriorPower_hodgeStar,
       o.hodgeStar_hodgeStar_of_even even_two])
 
-/-- **`Spinᶜ` equivariance of the model Hodge star**: `⋆ (⋀² π(g) α) = ⋀² π(g) (⋆α)` for
-`g ∈ Spinᶜ(4)`, since the rotation `π(g)` preserves the orientation `o`. -/
+/-- *$`\operatorname{Spin}^c` equivariance of the model Hodge star*:
+$`\star (\bigwedge^2 \pi(g) \alpha) = \bigwedge^2 \pi(g) (\star\alpha)` for
+$`g \in \operatorname{Spin}^c(4)`, since the rotation $`\pi(g)` preserves the orientation {lean}`o`.
+-/
 theorem hodgeStar_smul (g : SpinC) (α : TwoFormModel hQ b) :
     hodgeStar o hQ b (g • α) = g • hodgeStar o hQ b α := by
   set φ := SpinCStructure.vectorRepresentationIsometryEquiv hQ b g
@@ -142,7 +158,7 @@ theorem hodgeStar_smul (g : SpinC) (α : TwoFormModel hQ b) :
   simpa [toExteriorPower_smul] using h
 
 variable (o hQ b) in
-/-- The `+1` eigenspace of the model Hodge star for `o`. -/
+/-- The $`+1` eigenspace of the model Hodge star for {lean}`o`. -/
 def selfDual : Submodule ℝ (TwoFormModel hQ b) :=
   Module.End.eigenspace (hodgeStar o hQ b).toLinearEquiv.toLinearMap 1
 
@@ -159,7 +175,7 @@ theorem hodgeStar_coe_selfDual (a : selfDual o hQ b) :
     hodgeStar o hQ b (a : TwoFormModel hQ b) = a :=
   mem_selfDual_iff.mp a.property
 
-/-- The `SpinC` action preserves the self-dual submodule and its additive structure. -/
+/-- The {lean}`SpinC` action preserves the self-dual submodule and its additive structure. -/
 instance : DistribMulAction SpinC (selfDual o hQ b) where
   smul g a := ⟨g • a.val, by
     rw [mem_selfDual_iff, hodgeStar_smul, hodgeStar_coe_selfDual]⟩
@@ -168,17 +184,18 @@ instance : DistribMulAction SpinC (selfDual o hQ b) where
   smul_zero g := Subtype.ext (smul_zero g)
   smul_add g a d := Subtype.ext (smul_add g a.val d.val)
 
-/-- The restricted `SpinC` action on `selfDual` agrees with the ambient action on two-forms. -/
+/-- The restricted {lean}`SpinC` action on {name}`selfDual` agrees with the ambient action on
+two-forms. -/
 @[simp]
 theorem coe_smul_selfDual (g : SpinC) (a : selfDual o hQ b) :
     ((g • a : selfDual o hQ b) : TwoFormModel hQ b) = g • (a : TwoFormModel hQ b) :=
   rfl
 
-/-- The restricted `SpinC` action commutes with real scalar multiplication. -/
+/-- The restricted {lean}`SpinC` action commutes with real scalar multiplication. -/
 instance : SMulCommClass SpinC ℝ (selfDual o hQ b) where
   smul_comm g r a := Subtype.ext (smul_comm g r a.val)
 
-/-- The restricted `SpinC` action is continuous in the subspace topology. -/
+/-- The restricted {lean}`SpinC` action is continuous in the subspace topology. -/
 instance : ContinuousSMul SpinC (selfDual o hQ b) where
   continuous_smul := by
     exact (continuous_fst.smul (continuous_subtypeVal.comp continuous_snd)).subtype_mk _
@@ -195,7 +212,8 @@ variable {X : Type*} [TopologicalSpace X] {F : Type*} {E : X → Type w}
   [∀ x, NormedAddCommGroup (E x)] [∀ x, InnerProductSpace ℝ (E x)]
 
 variable (o hQ b) in
-/-- The self-dual two-form bundle associated to the action of `Spinᶜ(4)` on its self-dual model. -/
+/-- The self-dual two-form bundle associated to the action of $`\operatorname{Spin}^c(4)` on its
+self-dual model. -/
 abbrev selfDualTwoFormBundle (s : SpinCStructure F E 4) : X → Type _ :=
   AssociatedBundle SpinC s.P (selfDual o hQ b)
 
@@ -232,17 +250,18 @@ theorem selfDualTwoFormBundleInclusion_injective (s : SpinCStructure F E 4) (x :
   exact AssociatedBundle.map_injective _ Subtype.val_injective x
 
 variable (o hQ b) in
-/-- **The Hodge star on the bundle of two-vectors** `Λ²_s x → Λ²_s x` of a `Spinᶜ` structure of
-rank four: the model Hodge star of `o` descended to the associated bundle, so that
-`⋆ [p, α] = [p, ⋆α]` in every frame `p` (`TauCeti.SpinCStructure.hodgeStarTwoFormBundle_mk`).
-Through `twoFormEquiv` it is the Hodge star of the fibre `E x` for the orientation induced by `s`
-(`TauCeti.SpinCStructure.hodgeStarTwoFormBundle_twoFormEquiv`). -/
+/-- *The Hodge star on the bundle of two-vectors* $`\Lambda^2_s x \to \Lambda^2_s x` of a
+$`\operatorname{Spin}^c` structure of rank four: the model Hodge star of {lean}`o` descended to the
+associated bundle, so that $`\star [p, \alpha] = [p, \star\alpha]` in every frame $`p`
+({forward}`TauCeti.SpinCStructure.hodgeStarTwoFormBundle_mk`). Through {name}`twoFormEquiv` it is
+the Hodge star of the fibre {lean}`E x` for the orientation induced by {lean}`s`
+({forward}`TauCeti.SpinCStructure.hodgeStarTwoFormBundle_twoFormEquiv`). -/
 def hodgeStarTwoFormBundle (s : SpinCStructure F E 4) (x : X) :
     s.twoFormBundle hQ b x →L[ℝ] s.twoFormBundle hQ b x :=
   AssociatedBundle.continuousLinearMap
     (hodgeStar o hQ b).toContinuousLinearEquiv.toContinuousLinearMap hodgeStar_smul x
 
-/-- **The Hodge star in a frame**: `⋆ [p, α] = [p, ⋆α]`. -/
+/-- *The Hodge star in a frame*: $`\star [p, \alpha] = [p, \star\alpha]`. -/
 @[simp]
 theorem hodgeStarTwoFormBundle_mk (s : SpinCStructure F E 4) {x : X} (p : s.P x)
     (α : TwoFormModel hQ b) :
@@ -277,7 +296,7 @@ theorem mem_range_selfDualTwoFormBundleInclusion_iff (s : SpinCStructure F E 4)
     exact ⟨AssociatedBundle.mk SpinC p ⟨v, hv⟩,
       selfDualTwoFormBundleInclusion_mk s p ⟨v, hv⟩⟩
 
-/-- **The Hodge star of `Λ²_s` is an involution.** -/
+/-- *The Hodge star of $`\Lambda^2_s` is an involution.* -/
 @[simp]
 theorem hodgeStarTwoFormBundle_hodgeStarTwoFormBundle (s : SpinCStructure F E 4) {x : X}
     (α : s.twoFormBundle hQ b x) :
@@ -286,9 +305,9 @@ theorem hodgeStarTwoFormBundle_hodgeStarTwoFormBundle (s : SpinCStructure F E 4)
   simp
 
 variable (o hQ b) in
-/-- **The self-dual part on the bundle of two-vectors**, `P⁺ α = (α + ⋆α) / 2`
-(`TauCeti.SpinCStructure.selfDualPartTwoFormBundle_apply`): the model self-dual part descended to
-the associated bundle. -/
+/-- *The self-dual part on the bundle of two-vectors*, $`P^+ \alpha = (\alpha + \star\alpha) / 2`
+({forward}`TauCeti.SpinCStructure.selfDualPartTwoFormBundle_apply`): the model self-dual part
+descended to the associated bundle. -/
 def selfDualPartTwoFormBundle (s : SpinCStructure F E 4) (x : X) :
     s.twoFormBundle hQ b x →L[ℝ] s.twoFormBundle hQ b x :=
   AssociatedBundle.continuousLinearMap
@@ -296,7 +315,7 @@ def selfDualPartTwoFormBundle (s : SpinCStructure F E 4) (x : X) :
       (hodgeStar o hQ b).toContinuousLinearEquiv.toContinuousLinearMap))
     (fun g α ↦ by simp [smul_add, smul_comm g (2⁻¹ : ℝ), hodgeStar_smul]) x
 
-/-- **The self-dual part** is `P⁺ α = (α + ⋆α) / 2`. -/
+/-- *The self-dual part* is $`P^+ \alpha = (\alpha + \star\alpha) / 2`. -/
 theorem selfDualPartTwoFormBundle_apply (s : SpinCStructure F E 4) {x : X}
     (α : s.twoFormBundle hQ b x) :
     s.selfDualPartTwoFormBundle o hQ b x α =
@@ -308,7 +327,7 @@ theorem selfDualPartTwoFormBundle_apply (s : SpinCStructure F E 4) {x : X}
     LinearIsometryEquiv.coe_toContinuousLinearEquiv]
   rw [AssociatedBundle.mk_smul_scalar, AssociatedBundle.mk_add]
 
-/-- **The self-dual part in a frame**: `P⁺ [p, α] = [p, (α + ⋆α) / 2]`. -/
+/-- *The self-dual part in a frame*: $`P^+ [p, \alpha] = [p, (\alpha + \star\alpha) / 2]`. -/
 @[simp]
 theorem selfDualPartTwoFormBundle_mk (s : SpinCStructure F E 4) {x : X} (p : s.P x)
     (α : TwoFormModel hQ b) :
@@ -316,7 +335,7 @@ theorem selfDualPartTwoFormBundle_mk (s : SpinCStructure F E 4) {x : X} (p : s.P
       AssociatedBundle.mk SpinC p ((2⁻¹ : ℝ) • (α + hodgeStar o hQ b α)) :=
   AssociatedBundle.continuousLinearMap_mk _ _ p α
 
-/-- **The self-dual part is self-dual**: `⋆ P⁺ α = P⁺ α`. -/
+/-- *The self-dual part is self-dual*: $`\star P^+ \alpha = P^+ \alpha`. -/
 @[simp]
 theorem hodgeStarTwoFormBundle_selfDualPartTwoFormBundle (s : SpinCStructure F E 4) {x : X}
     (α : s.twoFormBundle hQ b x) :
@@ -326,8 +345,8 @@ theorem hodgeStarTwoFormBundle_selfDualPartTwoFormBundle (s : SpinCStructure F E
     hodgeStarTwoFormBundle_hodgeStarTwoFormBundle]
   exact congrArg ((2⁻¹ : ℝ) • ·) (add_comm _ _)
 
-/-- **The self-dual part fixes exactly the self-dual vectors**: `P⁺ α = α` if and only if
-`⋆α = α`. -/
+/-- *The self-dual part fixes exactly the self-dual vectors*: $`P^+ \alpha = \alpha` if and only if
+$`\star\alpha = \alpha`. -/
 theorem selfDualPartTwoFormBundle_eq_self_iff (s : SpinCStructure F E 4) {x : X}
     {α : s.twoFormBundle hQ b x} :
     s.selfDualPartTwoFormBundle o hQ b x α = α ↔ s.hodgeStarTwoFormBundle o hQ b x α = α := by
@@ -337,7 +356,7 @@ theorem selfDualPartTwoFormBundle_eq_self_iff (s : SpinCStructure F E 4) {x : X}
   · rw [selfDualPartTwoFormBundle_apply, h, ← two_smul ℝ α, smul_smul,
       inv_mul_cancel₀ two_ne_zero, one_smul]
 
-/-- **The self-dual part is a projection**: `P⁺ (P⁺ α) = P⁺ α`. -/
+/-- *The self-dual part is a projection*: $`P^+ (P^+ \alpha) = P^+ \alpha`. -/
 @[simp]
 theorem selfDualPartTwoFormBundle_selfDualPartTwoFormBundle (s : SpinCStructure F E 4) {x : X}
     (α : s.twoFormBundle hQ b x) :
@@ -345,7 +364,7 @@ theorem selfDualPartTwoFormBundle_selfDualPartTwoFormBundle (s : SpinCStructure 
       s.selfDualPartTwoFormBundle o hQ b x α :=
   (selfDualPartTwoFormBundle_eq_self_iff s).2 (hodgeStarTwoFormBundle_selfDualPartTwoFormBundle s α)
 
-/-- **The self-dual part absorbs the Hodge star**: `P⁺ (⋆α) = P⁺ α`. -/
+/-- *The self-dual part absorbs the Hodge star*: $`P^+ (\star\alpha) = P^+ \alpha`. -/
 @[simp]
 theorem selfDualPartTwoFormBundle_hodgeStarTwoFormBundle (s : SpinCStructure F E 4) {x : X}
     (α : s.twoFormBundle hQ b x) :
@@ -355,8 +374,8 @@ theorem selfDualPartTwoFormBundle_hodgeStarTwoFormBundle (s : SpinCStructure F E
     hodgeStarTwoFormBundle_hodgeStarTwoFormBundle (o := o) s α]
   exact congrArg ((2⁻¹ : ℝ) • ·) (add_comm _ _)
 
-/-- **The self-dual part kills exactly the anti-self-dual vectors**: `P⁺ α = 0` if and only if
-`⋆α = -α`. -/
+/-- *The self-dual part kills exactly the anti-self-dual vectors*: $`P^+ \alpha = 0` if and only if
+$`\star\alpha = -\alpha`. -/
 theorem selfDualPartTwoFormBundle_eq_zero_iff (s : SpinCStructure F E 4) {x : X}
     {α : s.twoFormBundle hQ b x} :
     s.selfDualPartTwoFormBundle o hQ b x α = 0 ↔ s.hodgeStarTwoFormBundle o hQ b x α = -α := by
@@ -367,7 +386,7 @@ theorem selfDualPartTwoFormBundle_eq_zero_iff (s : SpinCStructure F E 4) {x : X}
 
 variable [∀ x, Fact (finrank ℝ (E x) = 4)]
 
-/-- The dimension `Fact` makes the fibres finite-dimensional. -/
+/-- The dimension {name}`Fact` makes the fibres finite-dimensional. -/
 local instance (priority := 100) finiteDimensional_hodgeStarFiber (x : X) :
     FiniteDimensional ℝ (E x) := .of_fact_finrank_eq_succ 3
 
@@ -380,8 +399,9 @@ local notation "⋆[" s ", " x "]" =>
   Orientation.hodgeStar (OrthonormalFrameLift.fiberOrientation (s : SpinCStructure F E 4)
     (Orientation.map (Fin 4) b.repr.toLinearEquiv o) x) (hklE x)
 
-/-- **The bundle map is the Hodge star of the fibre**: through `⋀² (E x) ≃ Λ²_s x`, the Hodge star
-of `Λ²_s` is the Hodge star of `⋀² (E x)` for the orientation of `E x` induced by `s` from `o`. -/
+/-- *The bundle map is the Hodge star of the fibre*: through
+$`\bigwedge^2 E(x) \simeq \Lambda^2_s x`, the Hodge star of $`\Lambda^2_s` is the Hodge star of
+$`\bigwedge^2 E(x)` for the orientation of {lean}`E x` induced by {lean}`s` from {lean}`o`. -/
 @[simp]
 theorem hodgeStarTwoFormBundle_twoFormEquiv (s : SpinCStructure F E 4) {x : X}
     (α : ⋀[ℝ]^2 (E x)) :
@@ -394,8 +414,8 @@ theorem hodgeStarTwoFormBundle_twoFormEquiv (s : SpinCStructure F E 4) {x : X}
   rw [toExteriorPower_hodgeStar, LinearIsometryEquiv.apply_symm_apply,
     LinearIsometryEquiv.apply_symm_apply, map_vectorFrame_hodgeStar]
 
-/-- **The self-dual vectors of `Λ²_s` are the self-dual forms of the fibre**: `⋆ [α] = [α]` if and
-only if `α ∈ Λ⁺_x`. -/
+/-- *The self-dual vectors of $`\Lambda^2_s` are the self-dual forms of the fibre*:
+$`\star [\alpha] = [\alpha]` if and only if $`\alpha \in \Lambda^+_x`. -/
 theorem hodgeStarTwoFormBundle_twoFormEquiv_eq_self_iff (s : SpinCStructure F E 4) {x : X}
     {α : ⋀[ℝ]^2 (E x)} :
     s.hodgeStarTwoFormBundle o hQ b x (s.twoFormEquiv hQ b x α) = s.twoFormEquiv hQ b x α ↔
@@ -403,8 +423,9 @@ theorem hodgeStarTwoFormBundle_twoFormEquiv_eq_self_iff (s : SpinCStructure F E 
   rw [hodgeStarTwoFormBundle_twoFormEquiv, (s.twoFormEquiv hQ b x).injective.eq_iff,
     mem_selfDualForms_iff]
 
-/-- **The self-dual part of `Λ²_s` is the self-dual part of the fibre**: through
-`⋀² (E x) ≃ Λ²_s x`, `P⁺` is `α ↦ (α + ⋆α) / 2` for the Hodge star of `⋀² (E x)`. -/
+/-- *The self-dual part of $`\Lambda^2_s` is the self-dual part of the fibre*: through
+$`\bigwedge^2 E(x) \simeq \Lambda^2_s x`, $`P^+` is $`\alpha \mapsto (\alpha + \star\alpha) / 2` for
+the Hodge star of $`\bigwedge^2 E(x)`. -/
 @[simp]
 theorem selfDualPartTwoFormBundle_twoFormEquiv (s : SpinCStructure F E 4) {x : X}
     (α : ⋀[ℝ]^2 (E x)) :
@@ -412,8 +433,8 @@ theorem selfDualPartTwoFormBundle_twoFormEquiv (s : SpinCStructure F E 4) {x : X
       s.twoFormEquiv hQ b x ((2⁻¹ : ℝ) • (α + ⋆[s, x] α)) := by
   rw [selfDualPartTwoFormBundle_apply, hodgeStarTwoFormBundle_twoFormEquiv, map_smul, map_add]
 
-/-- **The self-dual part takes values in the self-dual forms**: read on `⋀² (E x)`, `P⁺ β` lies in
-`Λ⁺_x`. -/
+/-- *The self-dual part takes values in the self-dual forms*: read on $`\bigwedge^2 E(x)`,
+$`P^+ \beta` lies in $`\Lambda^+_x`. -/
 theorem twoFormEquiv_symm_selfDualPartTwoFormBundle_mem_selfDualForms
     (s : SpinCStructure F E 4) {x : X} (β : s.twoFormBundle hQ b x) :
     (s.twoFormEquiv hQ b x).symm (s.selfDualPartTwoFormBundle o hQ b x β) ∈
@@ -436,16 +457,17 @@ variable {X : Type*} [TopologicalSpace X] {F : Type*} {E : X → Type w}
   {n : ℕ∞ω} {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   {HB : Type*} [TopologicalSpace HB] {IB : ModelWithCorners ℝ EB HB} [ChartedSpace HB X]
 
-/-- **The Hodge star is a smooth bundle map**: `x ↦ ⋆` is a `C^n` section of the bundle
-`Hom (Λ²_s, Λ²_s)`, for every `n`, in the charts of the associated bundles. -/
+/-- *The Hodge star is a smooth bundle map*: $`x \mapsto \star` is a $`C^n` section of the bundle
+$`\operatorname{Hom} (\Lambda^2_s, \Lambda^2_s)`, for every {lean}`n`, in the charts of the
+associated bundles. -/
 theorem contMDiff_hodgeStarTwoFormBundle (s : SpinCStructure F E 4) :
     ContMDiff IB (IB.prod 𝓘(ℝ, TwoFormModel hQ b →L[ℝ] TwoFormModel hQ b)) n
       (fun x ↦ TotalSpace.mk' (TwoFormModel hQ b →L[ℝ] TwoFormModel hQ b) x
         (s.hodgeStarTwoFormBundle o hQ b x)) :=
   AssociatedBundle.contMDiff_continuousLinearMap _ _
 
-/-- **The self-dual part is a smooth bundle map**: `x ↦ P⁺` is a `C^n` section of the bundle
-`Hom (Λ²_s, Λ²_s)`, for every `n`. -/
+/-- *The self-dual part is a smooth bundle map*: $`x \mapsto P^+` is a $`C^n` section of the bundle
+$`\operatorname{Hom} (\Lambda^2_s, \Lambda^2_s)`, for every {lean}`n`. -/
 theorem contMDiff_selfDualPartTwoFormBundle (s : SpinCStructure F E 4) :
     ContMDiff IB (IB.prod 𝓘(ℝ, TwoFormModel hQ b →L[ℝ] TwoFormModel hQ b)) n
       (fun x ↦ TotalSpace.mk' (TwoFormModel hQ b →L[ℝ] TwoFormModel hQ b) x
@@ -468,8 +490,8 @@ variable {X : Type*} [TopologicalSpace X] {F : Type*} {E : X → Type w}
   {M : Type*} [TopologicalSpace M] [ChartedSpace HM M]
   {s : SpinCStructure F E 4} {f : M → X} {α : ∀ m, s.twoFormBundle hQ b (f m)}
 
-/-- **The Hodge star preserves smooth sections**: for a `C^n` family `α` of two-vectors over a base
-map, `⋆α` is a `C^n` family of two-vectors. -/
+/-- *The Hodge star preserves smooth sections*: for a $`C^n` family {lean}`α` of two-vectors over a
+base map, $`\star\alpha` is a $`C^n` family of two-vectors. -/
 theorem ContMDiff.hodgeStarTwoFormBundle
     (hα : ContMDiff IM (IB.prod 𝓘(ℝ, TwoFormModel hQ b)) n
       (fun m ↦ (⟨f m, α m⟩ : TotalSpace (TwoFormModel hQ b) (s.twoFormBundle hQ b)))) :
@@ -478,8 +500,8 @@ theorem ContMDiff.hodgeStarTwoFormBundle
         TotalSpace (TwoFormModel hQ b) (s.twoFormBundle hQ b))) :=
   hα.associatedBundleContinuousLinearMap _ _
 
-/-- **The self-dual part preserves smooth sections**: for a `C^n` family `α` of two-vectors over a
-base map, `(α + ⋆α) / 2` is a `C^n` family of two-vectors. -/
+/-- *The self-dual part preserves smooth sections*: for a $`C^n` family {lean}`α` of two-vectors
+over a base map, $`(\alpha + \star\alpha) / 2` is a $`C^n` family of two-vectors. -/
 theorem ContMDiff.selfDualPartTwoFormBundle
     (hα : ContMDiff IM (IB.prod 𝓘(ℝ, TwoFormModel hQ b)) n
       (fun m ↦ (⟨f m, α m⟩ : TotalSpace (TwoFormModel hQ b) (s.twoFormBundle hQ b)))) :

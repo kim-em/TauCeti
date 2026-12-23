@@ -11,14 +11,16 @@ public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import TauCeti.Analysis.PDE.Ellipticity.Basic
 import TauCeti.Analysis.InnerProductSpace.PiL2
 
+set_option doc.verso true
+
 /-!
 # An extra coordinate for equations with a mixed term in the flux
 
-The equation `-div(A ∇u + b u) + ⟪b, ∇u⟫ + c u = f` can be lifted to a
-principal divergence equation with potential `c + 1` by adding a real coordinate
-`t` and multiplying the solution by `exp t`. The mixed terms occupy the two
-off-diagonal blocks of the lifted principal matrix. They cancel in its quadratic
-form. Its lower bound is independent of `b`, and its upper bound uses only the size of `b`.
+The equation $`-\operatorname{div}(A \nabla u + b u) + \langle b, \nabla u \rangle + c u = f` can be
+lifted to a principal divergence equation with potential $`c + 1` by adding a real coordinate $`t`
+and multiplying the solution by $`\exp t`. The mixed terms occupy the two off-diagonal blocks of the
+lifted principal matrix. They cancel in its quadratic form. Its lower bound is independent of $`b`,
+and its upper bound uses only the size of $`b`.
 -/
 
 public noncomputable section
@@ -146,7 +148,7 @@ theorem inner_liftPoint_right (v : E') (x : E) (t : ℝ) :
     ⟪v, liftPoint x t⟫_ℝ = ⟪horizontal v, x⟫_ℝ + vertical v * t := by
   simp [PiLp.inner_apply, Fintype.sum_sum_type, liftPoint, vertical_apply, mul_comm]
 
-/-- The principal matrix `[[a, b], [-bᵀ, 1]]` of the lifted equation, with `b` as the
+/-- The principal matrix $`[[a, b], [-b^T, 1]]` of the lifted equation, with {lean}`b` as the
 top-right column and its negative transpose as the bottom-left row. -/
 def skewBlock (a : Matrix ι ι ℝ) (b : E) : Matrix (ι ⊕ Unit) (ι ⊕ Unit) ℝ :=
   Matrix.fromBlocks a (fun i _ ↦ b i) (fun _ j ↦ -b j) (fun _ _ ↦ 1)
@@ -171,8 +173,8 @@ omit [Fintype ι] in
 theorem skewBlock_apply_inr_inr (a : Matrix ι ι ℝ) (b : E) (t s : Unit) :
     skewBlock a b (Sum.inr t) (Sum.inr s) = 1 := (rfl)
 
-/-- The lifted bilinear form is the horizontal `a` form plus
-`⟪x_h, b⟫ y_t - x_t ⟪b, y_h⟫ + x_t y_t`. -/
+/-- The lifted bilinear form is the horizontal {lean}`a` form plus
+$`\langle x_h, b \rangle y_t - x_t \langle b, y_h \rangle + x_t y_t`. -/
 theorem matrixBilinearForm_skewBlock (a : Matrix ι ι ℝ) (b : E) (x y : E') :
     matrixBilinearForm (skewBlock a b) x y =
       matrixBilinearForm a (horizontal x) (horizontal y) +
@@ -261,7 +263,8 @@ theorem uniformlyEllipticOn_skewBlock [DecidableEq ι] {X : Type*} {s : Set X}
     gcongr
     exact (hb x hx).trans (le_max_left M 0)
 
-/-- The exponential extension `(x, t) ↦ exp t * u x`, whose trace at `t = 0` is `u`. -/
+/-- The exponential extension $`(x, t) \mapsto \exp(t) \cdot u(x)`, whose trace at $`t = 0` is
+{lean}`u`. -/
 def lift (u : E → ℝ) (x : E') : ℝ := rexp (vertical x) * u (horizontal x)
 
 theorem lift_apply (u : E → ℝ) (x : E') :

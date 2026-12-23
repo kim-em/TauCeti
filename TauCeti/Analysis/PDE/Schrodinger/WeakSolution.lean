@@ -11,84 +11,95 @@ import Mathlib.Analysis.Distribution.FourierMultiplier
 import TauCeti.Analysis.Distribution.SchwartzSpace.Deriv
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Analysis.PDE.HeatKernel.Core
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak solutions of the Schrödinger equation
 
-On a finite-dimensional real inner product space `E`, consider the inhomogeneous Schrödinger
-equation `i ∂ₜu + Δu = G`, `u(0) = f`, with `f ∈ L²(E, F)` and a forcing `G : ℝ → L²(E, F)` locally
-integrable on `[0, ∞)`. Pairing the equation with a test function `ψ` and integrating in time gives
-its **weak formulation**: for every `ψ ∈ L²` whose Laplacian `Δψ` lies in `L²` and every `t ≥ 0`,
+On a finite-dimensional real inner product space $`E`, consider the inhomogeneous Schrödinger
+equation $`i \partial_t u + \Delta u = G`, $`u(0) = f`, with $`f \in L^2(E, F)` and a forcing
+$`G : \mathbb{R} \to L^2(E, F)` locally integrable on $`[0, \infty)`. Pairing the equation with a
+test function $`\psi` and integrating in time gives its *weak formulation*: for every
+$`\psi \in L^2` whose Laplacian $`\Delta \psi` lies in $`L^2` and every $`t \ge 0`,
 
-`⟪ψ, u t⟫ = ⟪ψ, f⟫ + i ∫_{(0,t]} (⟪Δψ, u s⟫ - ⟪ψ, G s⟫) ds`,
+$`\langle \psi, u(t) \rangle = \langle \psi, f \rangle + i \int_{(0,t]} (\langle \Delta \psi, u(s) \rangle - \langle \psi, G(s) \rangle) \, ds`,
 
-which is the integrated form of `d/dt ⟪ψ, u t⟫ = i ⟪Δψ, u t⟫ - i ⟪ψ, G t⟫`, that is, of
-`∂ₜu = i Δu - i G`. Here `Δψ ∈ L²` is the `χ ∈ L²` with `𝓕 χ = -4π² ‖ξ‖² 𝓕 ψ`; the Schwartz
-functions are such test functions, with `χ` their classical Laplacian.
+which is the integrated form of
+$`\frac{d}{dt} \langle \psi, u(t) \rangle = i \langle \Delta \psi, u(t) \rangle - i \langle \psi, G(t) \rangle`,
+that is, of $`\partial_t u = i \Delta u - i G`. Here $`\Delta \psi \in L^2` is the $`\chi \in L^2`
+with $`\mathcal{F} \chi = -4\pi^2 \|\xi\|^2 \mathcal{F} \psi`; the Schwartz functions are such test
+functions, with $`\chi` their classical Laplacian.
 
-The main theorem (`TauCeti.eqOn_schrodingerDuhamel_iff`) says that a function continuous on
-`[0, ∞)` with values in `L²` satisfies the weak formulation exactly when it is given by
-Duhamel's formula `u(t) = S(t) f - i ∫_0^t S(t - s) G(s) ds` (`TauCeti.schrodingerDuhamel`). So
-Duhamel's formula solves the equation in the weak sense, in particular in the sense of
-distributions in space (`TauCeti.inner_toLp_schrodingerDuhamel`), and it is the only weak
-solution in `C([0, ∞); L²)`: the Cauchy problem is uniquely solvable in the energy class.
+The main theorem ({forward}`TauCeti.eqOn_schrodingerDuhamel_iff`) says that a function continuous on
+$`[0, \infty)` with values in $`L^2` satisfies the weak formulation exactly when it is given by
+Duhamel's formula $`u(t) = S(t) f - i \int_0^t S(t - s) G(s) ds`
+({name}`TauCeti.schrodingerDuhamel`). So Duhamel's formula solves the equation in the weak sense, in
+particular in the sense of distributions in space
+({forward}`TauCeti.inner_toLp_schrodingerDuhamel`), and it is the only weak solution in
+$`C([0, \infty); L^2)`: the Cauchy problem is uniquely solvable in the energy class.
 
 Uniqueness needs only Schwartz test functions, and holds on every bounded interval: a function
-continuous on `[0, T]` with values in `L²` that solves the free equation with zero initial value
+continuous on $`[0, T]` with values in $`L^2` that solves the free equation with zero initial value
 against Schwartz functions vanishes there
-(`TauCeti.eqOn_zero_of_forall_inner_toLp_eq_I_mul_setIntegral_inner_toLp_laplacian`). This is the
-form used for solutions whose forcing does not take values in `L²`, which can only be paired with
-Schwartz functions.
+({forward}`TauCeti.eqOn_zero_of_forall_inner_toLp_eq_I_mul_setIntegral_inner_toLp_laplacian`). This
+is the form used for solutions whose forcing does not take values in $`L^2`, which can only be
+paired with Schwartz functions.
 
 ## The argument
 
-The Schrödinger group `S(t) = exp(itΔ)` is the unitary group `exp(itω(D))` of the phase
-`ω(ξ) = -4π² ‖ξ‖²`, whose generator `A` is `i ω(D)`: its domain consists of the `ψ ∈ L²` with
-`ω 𝓕 ψ ∈ L²`, and `𝓕 (A ψ) = i ω 𝓕 ψ` (`TauCeti.complexGenerator_phaseGroup_apply_of_ae_eq`,
-`TauCeti.coeFn_fourier_complexGenerator_phaseGroup`). So the test functions above are exactly the
-domain of `A`, with `A ψ = i Δψ`. Duhamel's formula is the mild solution of `∂ₜu = A u - i G`
-(`TauCeti.isForcedMildSolution_schrodingerDuhamel`), and the unique one
-(`TauCeti.Semigroups.IsForcedMildSolution.eq_schrodingerDuhamel`). For the generator of a
-unitary group, mild solutions are exactly the weak solutions tested against the domain of `A`
-(`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.isForcedMildSolution_iff_forall_inner_eq`);
-with `A ψ = i Δψ` that weak formulation is the one above, since `⟪i Δψ, u⟫ = -i ⟪Δψ, u⟫`.
+The Schrödinger group $`S(t) = \exp(it\Delta)` is the unitary group $`\exp(it\omega(D))` of the
+phase $`\omega(\xi) = -4\pi^2 \|\xi\|^2`, whose generator $`A` is $`i \omega(D)`: its domain
+consists of the $`\psi \in L^2` with $`\omega \mathcal{F} \psi \in L^2`, and
+$`\mathcal{F}(A \psi) = i \omega \mathcal{F} \psi`
+({name}`TauCeti.complexGenerator_phaseGroup_apply_of_ae_eq`,
+{name}`TauCeti.coeFn_fourier_complexGenerator_phaseGroup`). So the test functions above are exactly
+the domain of $`A`, with $`A \psi = i \Delta \psi`. Duhamel's formula is the mild solution of
+$`\partial_t u = A u - i G` ({name}`TauCeti.isForcedMildSolution_schrodingerDuhamel`), and the
+unique one ({name}`TauCeti.Semigroups.IsForcedMildSolution.eq_schrodingerDuhamel`). For the
+generator of a unitary group, mild solutions are exactly the weak solutions tested against the
+domain of $`A`
+({name}`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.isForcedMildSolution_iff_forall_inner_eq`);
+with $`A \psi = i \Delta \psi` that weak formulation is the one above, since
+$`\langle i \Delta \psi, u \rangle = -i \langle \Delta \psi, u \rangle`.
 
-For uniqueness against Schwartz functions on `[0, T]`, the Schwartz functions are a core for the
-Laplacian on `L²` (`TauCeti.exists_tendsto_toLp_and_tendsto_toLp_laplacian`), so the weak
-formulation passes to every `ψ` with `Δψ ∈ L²`, that is to the whole domain of the generator.
-At each `t ∈ [0, T]` this puts `∫_{(0,t]} u` in the domain of the generator
-(`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.exists_mem_domain_complexGenerator_eq`),
-so `u` satisfies the integrated equation on `[0, T]`. Duhamel's formula on a bounded interval
-(`StronglyContinuousSemigroup.eqOn_realOperator_sub_add_setIntegral_of_generator_setIntegral_eq`)
-then gives `u t = S(t) u(0) = 0`.
+For uniqueness against Schwartz functions on $`[0, T]`, the Schwartz functions are a core for the
+Laplacian on $`L^2` ({name}`TauCeti.exists_tendsto_toLp_and_tendsto_toLp_laplacian`), so the weak
+formulation passes to every $`\psi` with $`\Delta \psi \in L^2`, that is to the whole domain of the
+generator. At each $`t \in [0, T]` this puts $`\int_{(0,t]} u` in the domain of the generator
+({name}`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.exists_mem_domain_complexGenerator_eq`),
+so $`u` satisfies the integrated equation on $`[0, T]`. Duhamel's formula on a bounded interval
+({name (full := TauCeti.Semigroups.StronglyContinuousSemigroup.eqOn_realOperator_sub_add_setIntegral_of_generator_setIntegral_eq)}`StronglyContinuousSemigroup.eqOn_realOperator_sub_add_setIntegral_of_generator_setIntegral_eq`)
+then gives $`u(t) = S(t) u(0) = 0`.
 
 ## Main declarations
 
-* `TauCeti.exists_complexGenerator_phaseGroup_laplacianSymbol_eq_I_smul`: if
-  `𝓕 χ = -4π² ‖ξ‖² 𝓕 ψ`, then `ψ` lies in the domain of the generator `A` of the Schrödinger group
-  and `A ψ = i χ`.
-* `TauCeti.coeFn_fourier_neg_I_smul_complexGenerator_phaseGroup_laplacianSymbol`: conversely,
-  every `ψ` in the domain of `A` has such a `χ`, namely `-i A ψ`.
-* `TauCeti.eqOn_schrodingerDuhamel_iff`: a continuous `L²`-valued function satisfies the weak
-  formulation of the Schrödinger equation if and only if it is Duhamel's formula.
-* `TauCeti.inner_schrodingerDuhamel`: Duhamel's formula satisfies the weak formulation.
-* `TauCeti.inner_toLp_schrodingerDuhamel`: the weak formulation tested against Schwartz functions,
-  the Schrödinger equation in the sense of distributions in space.
-* `TauCeti.inner_toLp_schrodingerPropagator`: the same for the free evolution `S(t) f`, the case
-  of zero forcing.
-* `TauCeti.toTemperedDistribution_schrodingerDuhamel_apply`: the same in the bilinear pairing
-  `w(φ) = ∫ φ w` of tempered distributions, which differs from the inner product of `L²` by the
-  complex conjugation of the test function, commuting with the Laplacian.
-* `TauCeti.eqOn_zero_of_forall_inner_toLp_eq_I_mul_setIntegral_inner_toLp_laplacian`: on a bounded
-  interval `[0, T]`, a continuous weak solution of the free equation with zero initial value,
-  tested against Schwartz functions only, vanishes.
-* `TauCeti.eqOn_of_forall_inner_toLp_sub_I_mul_setIntegral_inner_toLp_laplacian_eq`:
-  two continuous curves on `[0, T]` with the same weak formulation against Schwartz functions
+* {forward}`TauCeti.exists_complexGenerator_phaseGroup_laplacianSymbol_eq_I_smul`: if
+  $`\mathcal{F} \chi = -4\pi^2 \|\xi\|^2 \mathcal{F} \psi`, then $`\psi` lies in the domain of the
+  generator $`A` of the Schrödinger group and $`A \psi = i \chi`.
+* {forward}`TauCeti.coeFn_fourier_neg_I_smul_complexGenerator_phaseGroup_laplacianSymbol`:
+  conversely, every $`\psi` in the domain of $`A` has such a $`\chi`, namely $`-i A \psi`.
+* {forward}`TauCeti.eqOn_schrodingerDuhamel_iff`: a continuous $`L^2`-valued function satisfies the
+  weak formulation of the Schrödinger equation if and only if it is Duhamel's formula.
+* {forward}`TauCeti.inner_schrodingerDuhamel`: Duhamel's formula satisfies the weak formulation.
+* {forward}`TauCeti.inner_toLp_schrodingerDuhamel`: the weak formulation tested against Schwartz
+  functions, the Schrödinger equation in the sense of distributions in space.
+* {forward}`TauCeti.inner_toLp_schrodingerPropagator`: the same for the free evolution $`S(t) f`,
+  the case of zero forcing.
+* {forward}`TauCeti.toTemperedDistribution_schrodingerDuhamel_apply`: the same in the bilinear
+  pairing $`w(\varphi) = \int \varphi w` of tempered distributions, which differs from the inner
+  product of $`L^2` by the complex conjugation of the test function, commuting with the Laplacian.
+* {forward}`TauCeti.eqOn_zero_of_forall_inner_toLp_eq_I_mul_setIntegral_inner_toLp_laplacian`: on a
+  bounded interval $`[0, T]`, a continuous weak solution of the free equation with zero initial
+  value, tested against Schwartz functions only, vanishes.
+* {forward}`TauCeti.eqOn_of_forall_inner_toLp_sub_I_mul_setIntegral_inner_toLp_laplacian_eq`:
+  two continuous curves on $`[0, T]` with the same weak formulation against Schwartz functions
   coincide.
 
 ## References
 
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Section 2.3.
 * J. M. Ball, *Strongly continuous semigroups, weak solutions, and the variation of constants
   formula*, Proc. Amer. Math. Soc. 63 (1977), 370–373.
@@ -108,9 +119,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
   {f : Lp F 2 (volume : Measure E)} {G : ℝ → Lp F 2 (volume : Measure E)}
 
-/-- **The generator of the Schrödinger group is `i Δ`.** If `χ ∈ L²` is the Laplacian of
-`ψ ∈ L²` in the sense that `𝓕 χ = -4π² ‖ξ‖² 𝓕 ψ`, then `ψ` lies in the domain of the generator
-`A` of `S(t) = exp(itΔ)`, and `A ψ = i χ`. -/
+/-- *The generator of the Schrödinger group is $`i \Delta`.* If $`\chi \in L^2` is the Laplacian of
+$`\psi \in L^2` in the sense that $`\mathcal{F} \chi = -4\pi^2 \|\xi\|^2 \mathcal{F} \psi`, then
+{lean}`ψ` lies in the domain of the generator $`A` of $`S(t) = \exp(it\Delta)`, and
+$`A \psi = i \chi`. -/
 theorem exists_complexGenerator_phaseGroup_laplacianSymbol_eq_I_smul
     {ψ χ : Lp F 2 (volume : Measure E)}
     (h : 𝓕 χ =ᵐ[volume] fun ξ ↦ (laplacianSymbol ξ : ℂ) • 𝓕 ψ ξ) :
@@ -124,8 +136,9 @@ theorem exists_complexGenerator_phaseGroup_laplacianSymbol_eq_I_smul
     rw [h₁, Pi.smul_apply, h₂, smul_smul]
   exact ⟨_, complexGenerator_phaseGroup_apply_of_ae_eq laplacianSymbol hI⟩
 
-/-- Every `ψ` in the domain of the generator `A` of the Schrödinger group has its Laplacian in
-`L²`: `χ = -i A ψ` satisfies `𝓕 χ = -4π² ‖ξ‖² 𝓕 ψ`. -/
+/-- Every {lean}`ψ` in the domain of the generator $`A` of the Schrödinger group has its Laplacian
+in $`L^2`: $`\chi = -i A \psi` satisfies $`\mathcal{F} \chi = -4\pi^2 \|\xi\|^2 \mathcal{F} \psi`.
+-/
 theorem coeFn_fourier_neg_I_smul_complexGenerator_phaseGroup_laplacianSymbol
     (ψ : ((phaseGroup E F laplacianSymbol).complexGenerator
       (isUnitary_phaseGroup laplacianSymbol)).domain) :
@@ -139,8 +152,9 @@ theorem coeFn_fourier_neg_I_smul_complexGenerator_phaseGroup_laplacianSymbol
   rw [h₁, Pi.smul_apply, h₂]
   simp [smul_smul, ← mul_assoc]
 
-/-- A continuous function on `[0, ∞)` is Duhamel's formula there exactly when it is the mild
-solution of `∂ₜu = A u - i G`, `u(0) = f`, for the generator `A` of the Schrödinger group. -/
+/-- A continuous function on $`[0, \infty)` is Duhamel's formula there exactly when it is the mild
+solution of $`\partial_t u = A u - i G`, $`u(0) = f`, for the generator $`A` of the Schrödinger
+group. -/
 private theorem eqOn_schrodingerDuhamel_iff_isForcedMildSolution
     (hG : LocallyIntegrableOn G (Ici 0)) {u : ℝ → Lp F 2 (volume : Measure E)} :
     EqOn u (schrodingerDuhamel f G) (Ici 0) ↔
@@ -150,9 +164,9 @@ private theorem eqOn_schrodingerDuhamel_iff_isForcedMildSolution
     fun h _ ht ↦ h.eq_schrodingerDuhamel ht⟩
 
 omit [CompleteSpace F] in
-/-- The weak formulation against a test vector `ψ` in the domain of the generator, with
-`A ψ = i χ`, rewritten from the abstract form, where the generator and the forcing `-i G` appear,
-to the form where the Laplacian `χ` of `ψ` and `G` appear. -/
+/-- The weak formulation against a test vector {lean}`ψ` in the domain of the generator, with
+$`A \psi = i \chi`, rewritten from the abstract form, where the generator and the forcing $`-i G`
+appear, to the form where the Laplacian {lean}`χ` of {lean}`ψ` and {lean}`G` appear. -/
 private theorem inner_eq_iff_of_eq_I_smul {u : ℝ → Lp F 2 (volume : Measure E)}
     {ψ χ : Lp F 2 (volume : Measure E)} (Aψ : Lp F 2 (volume : Measure E)) (hA : Aψ = I • χ)
     (t : ℝ) :
@@ -167,16 +181,17 @@ private theorem inner_eq_iff_of_eq_I_smul {u : ℝ → Lp F 2 (volume : Measure 
   rw [h₁, h₂]
   constructor <;> intro h <;> rw [h] <;> ring
 
-/-- **The weak formulation of the Schrödinger equation characterizes Duhamel's formula.** Let
-`G` be locally integrable on `[0, ∞)` and let `u` be continuous on `[0, ∞)` with values in
-`L²(E, F)`. Then `u` agrees on `[0, ∞)` with Duhamel's formula
-`u(t) = S(t) f - i ∫_0^t S(t - s) G(s) ds` if and only if `u` is a weak solution of
-`i ∂ₜu + Δu = G`, `u(0) = f`: for all `ψ, χ ∈ L²` with `𝓕 χ = -4π² ‖ξ‖² 𝓕 ψ`, that is `χ = Δψ`,
-and all `t ≥ 0`,
+/-- *The weak formulation of the Schrödinger equation characterizes Duhamel's formula.* Let
+{lean}`G` be locally integrable on $`[0, \infty)` and let {lean}`u` be continuous on $`[0, \infty)`
+with values in $`L^2(E, F)`. Then {lean}`u` agrees on $`[0, \infty)` with Duhamel's formula
+$`u(t) = S(t) f - i \int_0^t S(t - s) G(s) ds` if and only if {lean}`u` is a weak solution of
+$`i \partial_t u + \Delta u = G`, $`u(0) = f`: for all $`\psi, \chi \in L^2` with
+$`\mathcal{F} \chi = -4\pi^2 \|\xi\|^2 \mathcal{F} \psi`, that is $`\chi = \Delta \psi`, and all
+$`t \ge 0`,
 
-`⟪ψ, u t⟫ = ⟪ψ, f⟫ + i (∫_{(0,t]} ⟪χ, u s⟫ ds - ∫_{(0,t]} ⟪ψ, G s⟫ ds)`.
+$`\langle \psi, u(t) \rangle = \langle \psi, f \rangle + i \left(\int_{(0,t]} \langle \chi, u(s) \rangle \, ds - \int_{(0,t]} \langle \psi, G(s) \rangle \, ds\right)`.
 
-In particular the weak solution is unique in `C([0, ∞); L²)`. -/
+In particular the weak solution is unique in $`C([0, \infty); L^2)`. -/
 theorem eqOn_schrodingerDuhamel_iff (hG : LocallyIntegrableOn G (Ici 0))
     {u : ℝ → Lp F 2 (volume : Measure E)} (hu : ContinuousOn u (Ici 0)) :
     EqOn u (schrodingerDuhamel f G) (Ici 0) ↔
@@ -195,9 +210,12 @@ theorem eqOn_schrodingerDuhamel_iff (hG : LocallyIntegrableOn G (Ici 0))
       (h ψ _ (coeFn_fourier_neg_I_smul_complexGenerator_phaseGroup_laplacianSymbol ψ) t ht)
     rw [smul_smul, mul_neg, I_mul_I, neg_neg, one_smul]
 
-/-- **Duhamel's formula is a weak solution** of the Schrödinger equation `i ∂ₜu + Δu = G`,
-`u(0) = f`: for all `ψ, χ ∈ L²` with `𝓕 χ = -4π² ‖ξ‖² 𝓕 ψ`, that is `χ = Δψ`, and all `t ≥ 0`,
-`⟪ψ, u t⟫ = ⟪ψ, f⟫ + i (∫_{(0,t]} ⟪χ, u s⟫ ds - ∫_{(0,t]} ⟪ψ, G s⟫ ds)`. -/
+/-- *Duhamel's formula is a weak solution* of the Schrödinger equation
+$`i \partial_t u + \Delta u = G`, $`u(0) = f`: for all $`\psi, \chi \in L^2` with
+$`\mathcal{F} \chi = -4\pi^2 \|\xi\|^2 \mathcal{F} \psi`, that is $`\chi = \Delta \psi`, and all
+$`t \ge 0`,
+$`\langle \psi, u(t) \rangle = \langle \psi, f \rangle + i \left(\int_{(0,t]} \langle \chi, u(s) \rangle \, ds - \int_{(0,t]} \langle \psi, G(s) \rangle \, ds\right)`.
+-/
 theorem inner_schrodingerDuhamel (hG : LocallyIntegrableOn G (Ici 0))
     {ψ χ : Lp F 2 (volume : Measure E)}
     (hχ : 𝓕 χ =ᵐ[volume] fun ξ ↦ (laplacianSymbol ξ : ℂ) • 𝓕 ψ ξ) {t : ℝ} (ht : 0 ≤ t) :
@@ -206,9 +224,11 @@ theorem inner_schrodingerDuhamel (hG : LocallyIntegrableOn G (Ici 0))
   (eqOn_schrodingerDuhamel_iff hG (continuousOn_schrodingerDuhamel f hG)).1 (fun _ _ ↦ rfl)
     ψ χ hχ t ht
 
-/-- **The Schrödinger equation in the sense of distributions.** Duhamel's formula `u` satisfies
-`i ∂ₜu + Δu = G`, `u(0) = f`, tested against every Schwartz function `φ` in space:
-`⟪φ, u t⟫ = ⟪φ, f⟫ + i (∫_{(0,t]} ⟪Δφ, u s⟫ ds - ∫_{(0,t]} ⟪φ, G s⟫ ds)` for `t ≥ 0`. -/
+/-- *The Schrödinger equation in the sense of distributions.* Duhamel's formula $`u` satisfies
+$`i \partial_t u + \Delta u = G`, $`u(0) = f`, tested against every Schwartz function {lean}`φ` in
+space:
+$`\langle \varphi, u(t) \rangle = \langle \varphi, f \rangle + i \left(\int_{(0,t]} \langle \Delta \varphi, u(s) \rangle \, ds - \int_{(0,t]} \langle \varphi, G(s) \rangle \, ds\right)`
+for $`t \ge 0`. -/
 theorem inner_toLp_schrodingerDuhamel (hG : LocallyIntegrableOn G (Ici 0)) (φ : 𝓢(E, F))
     {t : ℝ} (ht : 0 ≤ t) :
     ⟪φ.toLp 2, schrodingerDuhamel f G t⟫_ℂ = ⟪φ.toLp 2, f⟫_ℂ +
@@ -224,9 +244,11 @@ theorem inner_toLp_schrodingerDuhamel (hG : LocallyIntegrableOn G (Ici 0)) (φ :
   rw [h₂, h₁, SchwartzMap.smulLeftCLM_apply_apply hasTemperateGrowth_laplacianSymbol,
     Complex.coe_smul]
 
-/-- **The free Schrödinger equation in the sense of distributions.** The free evolution `S(t) f`
-satisfies `i ∂ₜu + Δu = 0`, `u(0) = f`, tested against every Schwartz function `φ` in space:
-`⟪φ, S(t) f⟫ = ⟪φ, f⟫ + i ∫_{(0,t]} ⟪Δφ, S(s) f⟫ ds` for `t ≥ 0`. -/
+/-- *The free Schrödinger equation in the sense of distributions.* The free evolution $`S(t) f`
+satisfies $`i \partial_t u + \Delta u = 0`, $`u(0) = f`, tested against every Schwartz function
+{lean}`φ` in space:
+$`\langle \varphi, S(t) f \rangle = \langle \varphi, f \rangle + i \int_{(0,t]} \langle \Delta \varphi, S(s) f \rangle \, ds`
+for $`t \ge 0`. -/
 theorem inner_toLp_schrodingerPropagator (f : Lp F 2 (volume : Measure E)) (φ : 𝓢(E, F))
     {t : ℝ} (ht : 0 ≤ t) :
     ⟪φ.toLp 2, schrodingerPropagator F t f⟫_ℂ = ⟪φ.toLp 2, f⟫_ℂ +
@@ -235,11 +257,12 @@ theorem inner_toLp_schrodingerPropagator (f : Lp F 2 (volume : Measure E)) (φ :
   simpa only [schrodingerDuhamel_zero_right, Pi.zero_apply, inner_zero_right, integral_zero,
     sub_zero] using h
 
-/-- **Duhamel's formula solves the Schrödinger equation in the sense of distributions**, in the
-bilinear pairing of tempered distributions: for `G` locally integrable on `[0, ∞)`, every Schwartz
-function `φ` and every `t ≥ 0`, the solution `u = TauCeti.schrodingerDuhamel f G` satisfies
+/-- *Duhamel's formula solves the Schrödinger equation in the sense of distributions*, in the
+bilinear pairing of tempered distributions: for {lean}`G` locally integrable on $`[0, \infty)`,
+every Schwartz function {lean}`φ` and every $`t \ge 0`, the solution
+$`u` given by {lean}`TauCeti.schrodingerDuhamel f G` satisfies
 
-`u(t)(φ) = f(φ) + i ∫_{(0,t]} (u(s)(Δφ) - G(s)(φ)) ds`. -/
+$`u(t)(\varphi) = f(\varphi) + i \int_{(0,t]} (u(s)(\Delta \varphi) - G(s)(\varphi)) \, ds`. -/
 theorem toTemperedDistribution_schrodingerDuhamel_apply {f : Lp ℂ 2 (volume : Measure E)}
     {G : ℝ → Lp ℂ 2 (volume : Measure E)} (hG : LocallyIntegrableOn G (Ici 0)) (φ : 𝓢(E, ℂ))
     {t : ℝ} (ht : 0 ≤ t) :
@@ -253,8 +276,9 @@ theorem toTemperedDistribution_schrodingerDuhamel_apply {f : Lp ℂ 2 (volume : 
     integral_sub ((integrableOn_schrodingerDuhamel f hGt).const_inner _) (hGt.const_inner _),
     smul_eq_mul]
 
-/-- A weak solution of the free equation with zero initial value against Schwartz functions is
-one against every `ψ` with `Δψ ∈ L²`, since Schwartz functions are a core for the Laplacian. -/
+/-- A weak solution of the free equation with zero initial value against Schwartz functions is one
+against every {lean}`ψ` with $`\Delta \psi \in L^2`, since Schwartz functions are a core for the
+Laplacian. -/
 private theorem inner_eq_of_forall_inner_toLp_eq {T : ℝ} {u : ℝ → Lp F 2 (volume : Measure E)}
     (hu : ContinuousOn u (Icc 0 T))
     (h : ∀ φ : 𝓢(E, F), ∀ t ∈ Icc 0 T,
@@ -270,15 +294,15 @@ private theorem inner_eq_of_forall_inner_toLp_eq {T : ℝ} {u : ℝ → Lp F 2 (
     (((hφχ.inner tendsto_const_nhds).const_mul I).congr fun n ↦ ?_)
   rw [h (φ n) t ht, integral_inner hint]
 
-/-- **Uniqueness of weak solutions on a bounded interval, tested against Schwartz functions.** Let
-`u` be continuous on `[0, T]` with values in `L²(E, F)`, and suppose that `u` solves the free
-Schrödinger equation `i ∂ₜu + Δu = 0` with `u(0) = 0` weakly against Schwartz functions: for every
-`φ ∈ 𝓢(E, F)` and every `t ∈ [0, T]`,
+/-- *Uniqueness of weak solutions on a bounded interval, tested against Schwartz functions.* Let
+{lean}`u` be continuous on $`[0, T]` with values in $`L^2(E, F)`, and suppose that {lean}`u` solves
+the free Schrödinger equation $`i \partial_t u + \Delta u = 0` with $`u(0) = 0` weakly against
+Schwartz functions: for every $`\varphi \in \mathcal{S}(E, F)` and every $`t \in [0, T]`,
 
-`⟪φ, u t⟫ = i ∫_{(0,t]} ⟪Δφ, u s⟫ ds`.
+$`\langle \varphi, u(t) \rangle = i \int_{(0,t]} \langle \Delta \varphi, u(s) \rangle \, ds`.
 
-Then `u = 0` on `[0, T]`. So a solution of the inhomogeneous equation on `[0, T]` that is
-continuous with values in `L²` is determined by its data and its forcing, through its weak
+Then $`u = 0` on $`[0, T]`. So a solution of the inhomogeneous equation on $`[0, T]` that is
+continuous with values in $`L^2` is determined by its data and its forcing, through its weak
 formulation against Schwartz functions alone. -/
 theorem eqOn_zero_of_forall_inner_toLp_eq_I_mul_setIntegral_inner_toLp_laplacian {T : ℝ}
     {u : ℝ → Lp F 2 (volume : Measure E)}
@@ -326,13 +350,13 @@ theorem eqOn_zero_of_forall_inner_toLp_eq_I_mul_setIntegral_inner_toLp_laplacian
     integrableOn_zero hu hmild ht₀, hu0]
   simp
 
-/-- **Weak solutions of the free equation with the same data coincide.** Let `u` and `v` be
-continuous on `[0, T]` with values in `L²(E, F)`, and suppose that for every `φ ∈ 𝓢(E, F)` and
-every `t ∈ [0, T]`,
+/-- *Weak solutions of the free equation with the same data coincide.* Let {lean}`u` and {lean}`v`
+be continuous on $`[0, T]` with values in $`L^2(E, F)`, and suppose that for every
+$`\varphi \in \mathcal{S}(E, F)` and every $`t \in [0, T]`,
 
-`⟪φ, u t⟫ - i ∫_{(0,t]} ⟪Δφ, u s⟫ ds = ⟪φ, v t⟫ - i ∫_{(0,t]} ⟪Δφ, v s⟫ ds`.
+$`\langle \varphi, u(t) \rangle - i \int_{(0,t]} \langle \Delta \varphi, u(s) \rangle \, ds = \langle \varphi, v(t) \rangle - i \int_{(0,t]} \langle \Delta \varphi, v(s) \rangle \, ds`.
 
-Then `u = v` on `[0, T]`. This is the form of uniqueness used for solutions whose weak formulation
+Then $`u = v` on $`[0, T]`. This is the form of uniqueness used for solutions whose weak formulation
 has a prescribed right-hand side, as for a free evolution, with or without forcing. -/
 theorem eqOn_of_forall_inner_toLp_sub_I_mul_setIntegral_inner_toLp_laplacian_eq
     {T : ℝ} {u v : ℝ → Lp F 2 (volume : Measure E)}

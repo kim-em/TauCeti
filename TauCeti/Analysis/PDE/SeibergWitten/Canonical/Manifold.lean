@@ -18,127 +18,149 @@ import TauCeti.Analysis.PDE.SeibergWitten.Canonical.ProjectedDirac
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.ComplexStructure.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.EndomorphismForm
 import TauCeti.LinearAlgebra.CliffordAlgebra.OrthonormalBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Taubes's identity `D_{A₀} u₀ = 0` and the projected Dirac equation on a manifold
+# Taubes's identity $`D_{A_0} u_0 = 0` and the projected Dirac equation on a manifold
 
-Let `X` be a Riemannian four-manifold with an almost complex structure `J` and Kähler form
-`ω(a, b) = ⟪J a, b⟫`, and let `V` be a bundle of Clifford modules with Clifford multiplication `c`,
-multiplication by `i` given by a parallel field `J_V`, and a metric connection `∇` compatible with
-`c` and with a metric connection `∇ᵀ` on `TX`, torsion free at the point considered, such as the
-Levi-Civita connection. Taubes's canonical spinor is a unit section `u₀` of the canonical line of
-`W⁺`, the `-2i`-eigenline of `c₂(ω)`, and the canonical connection `A₀` is the one for which
-`∇_{A₀} u₀` has no component along the complex line `ℂ u₀`, the connection
-`∇' = ∇ - ⟪J_V u₀, ∇ u₀⟫ ⊗ J_V` adapted to `u₀`
-(`CovariantDerivative.unitSectionConnection`). This file proves Taubes's identity
+Let $`X` be a Riemannian four-manifold with an almost complex structure $`J` and Kähler form
+$`\omega(a, b) = \langle J a, b\rangle`, and let $`V` be a bundle of Clifford modules with Clifford
+multiplication $`c`, multiplication by $`i` given by a parallel field $`J_V`, and a metric
+connection $`\nabla` compatible with $`c` and with a metric connection $`\nabla^T` on $`TX`, torsion
+free at the point considered, such as the Levi-Civita connection. Taubes's canonical spinor is a
+unit section $`u_0` of the canonical line of $`W^+`, the $`-2i`-eigenline of $`c_2(\omega)`, and the
+canonical connection $`A_0` is the one for which $`\nabla_{A_0} u_0` has no component along the
+complex line $`\mathbb{C} u_0`, the connection
+$`\nabla' = \nabla - \langle J_V u_0, \nabla u_0\rangle \otimes J_V` adapted to $`u_0`
+({name}`CovariantDerivative.unitSectionConnection`). This file proves Taubes's identity
 
-`D_{A₀} u₀ = 0`  where `dω = 0`
+$`D_{A_0} u_0 = 0`  where $`d\omega = 0`
 
-for the Dirac operator `D_{A₀} = ∑ₖ c(eₖ) ∇'_{eₖ}` (`CovariantDerivative.diracOperator`), as a
-statement about actual covariant derivatives of sections of `V` and of `TX`
-(`TauCeti.SeibergWitten.diracOperator_unitSectionConnection_self_eq_zero`). The pointwise algebra
-is `TauCeti.SeibergWitten.sum_ι_apply_eq_zero_of_twoVectorAlternatingSum_eq_zero`, which takes the
-derivatives of `u₀` and of `ω` as data; here they are produced from the bundle data.
+for the Dirac operator $`D_{A_0} = \sum_k c(e_k) \nabla'_{e_k}`
+({name}`CovariantDerivative.diracOperator`), as a statement about actual covariant derivatives of
+sections of $`V` and of $`TX`
+({forward}`TauCeti.SeibergWitten.diracOperator_unitSectionConnection_self_eq_zero`). The pointwise
+algebra is {name}`TauCeti.SeibergWitten.sum_ι_apply_eq_zero_of_twoVectorAlternatingSum_eq_zero`,
+which takes the derivatives of $`u_0` and of $`\omega` as data; here they are produced from the
+bundle data.
 
-**The canonical line in vector form.** On a positive half-spinor `u`, the eigenvalue equation
-`c₂(ω) u = -2i u` is equivalent to the identity `c(J v) u = i c(v) u` for every tangent vector
-`v` (`TauCeti.AlmostComplexStructure.ι_apply_apply_of_bivectorExterior_apply` and its converse
-`TauCeti.AlmostComplexStructure.bivectorExterior_apply_eq_smul_of_ι_one_apply_of_ι_three_apply`).
+*The canonical line in vector form.* On a positive half-spinor $`u`, the eigenvalue equation
+$`c_2(\omega) u = -2i u` is equivalent to the identity $`c(J v) u = i c(v) u` for every tangent
+vector $`v` ({name}`TauCeti.AlmostComplexStructure.ι_apply_apply_of_bivectorExterior_apply` and its
+converse
+{name}`TauCeti.AlmostComplexStructure.bivectorExterior_apply_eq_smul_of_ι_one_apply_of_ι_three_apply`).
 The vector form involves Clifford multiplication by vectors only, so it is differentiated by the
-Leibniz rule of a Clifford-compatible connection alone: along `w`, with `θ = ∇ᵀ_w J`,
+Leibniz rule of a Clifford-compatible connection alone: along $`w`, with $`\theta = \nabla^T_w J`,
 
-`c(θ a) u + c(J a) ∇_w u = J_V c(a) ∇_w u`.
+$`c(\theta a) u + c(J a) \nabla_w u = J_V c(a) \nabla_w u`.
 
-* **Back to two-forms.** Expanding `c₂` in an orthonormal frame,
-  `2 c₂(x) z = ∑ⱼ c(eⱼ) c(A eⱼ) z` when `x` represents `⟪A ·, ·⟫`
-  (`CliffordAlgebra.two_smul_bivectorExterior_apply_eq_sum`), the differentiated vector
-  identity gives the differentiated eigenvalue equation `c₂(Θ) u + c₂(ω) ψ = -2i ψ`, where `Θ`
-  represents `⟪θ ·, ·⟫` and `ψ = ∇_w u`
-  (`bivectorExterior_apply_add_bivectorExterior_kahlerForm_apply_eq` in
-  `TauCeti.AlmostComplexStructure`).
-* **Chirality.** Since `ω` is self-dual, `c₂(ω)` kills `W⁻`, so a solution `ψ` of that equation
-  is a positive half-spinor
-  (`CliffordAlgebra.mem_positiveHalfSpinors_of_bivectorExterior_apply_add_eq`): no parallel
+* *Back to two-forms.* Expanding $`c_2` in an orthonormal frame,
+  $`2 c_2(x) z = \sum_j c(e_j) c(A e_j) z` when $`x` represents $`\langle A \cdot, \cdot\rangle`
+  ({name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.Bivector.OrthonormalBasis")}`CliffordAlgebra.two_smul_bivectorExterior_apply_eq_sum`),
+  the differentiated vector identity gives the differentiated eigenvalue equation
+  $`c_2(\Theta) u + c_2(\omega) \psi = -2i \psi`, where $`\Theta` represents
+  $`\langle \theta \cdot, \cdot\rangle` and $`\psi = \nabla_w u`
+  ({name (full := TauCeti.AlmostComplexStructure.bivectorExterior_apply_add_bivectorExterior_kahlerForm_apply_eq)}`bivectorExterior_apply_add_bivectorExterior_kahlerForm_apply_eq`
+  in {name}`TauCeti.AlmostComplexStructure`).
+* *Chirality.* Since $`\omega` is self-dual, $`c_2(\omega)` kills $`W^-`, so a solution $`\psi` of
+  that equation is a positive half-spinor
+  ({name}`CliffordAlgebra.mem_positiveHalfSpinors_of_bivectorExterior_apply_add_eq`): no parallel
   chirality element is assumed.
-* **The derivatives of `J` and `ω`.** Since `J² = -1`, `∇ᵀ_w J` anticommutes with `J`
-  (`CovariantDerivative.hom_apply_apply_anticomm`), and for a metric `∇ᵀ` the covariant
-  derivative of `ω` is `(∇ᵀ_w ω)(a, b) = ⟪(∇ᵀ_w J) a, b⟫`
-  (`CovariantDerivative.IsMetricCompatible.continuousAlternatingMap_apply_eq_inner_hom_apply`). At
-  a torsion-free point the alternating sum of `∇ᵀω` is `dω`
-  (`CovariantDerivative.twoVectorAlternatingSum_eq_mextDeriv`).
-* **The adapted connection.** `∇'_w u₀` is orthogonal to `u₀` and to `J_V u₀`
-  (`CovariantDerivative.inner_unitSectionConnection_apply_self_eq_zero`,
-  `CovariantDerivative.inner_unitSectionConnection_apply_self_apply_eq_zero`), and it still
+* *The derivatives of $`J` and $`\omega`.* Since $`J^2 = -1`, $`\nabla^T_w J` anticommutes with $`J`
+  ({name}`CovariantDerivative.hom_apply_apply_anticomm`), and for a metric $`\nabla^T` the covariant
+  derivative of $`\omega` is $`(\nabla^T_w \omega)(a, b) = \langle (\nabla^T_w J) a, b\rangle`
+  ({name}`CovariantDerivative.IsMetricCompatible.continuousAlternatingMap_apply_eq_inner_hom_apply`).
+  At a torsion-free point the alternating sum of $`\nabla^T \omega` is $`d\omega`
+  ({name}`CovariantDerivative.twoVectorAlternatingSum_eq_mextDeriv`).
+* *The adapted connection.* $`\nabla'_w u_0` is orthogonal to $`u_0` and to $`J_V u_0`
+  ({name}`CovariantDerivative.inner_unitSectionConnection_apply_self_eq_zero`,
+  {name}`CovariantDerivative.inner_unitSectionConnection_apply_self_apply_eq_zero`), and it still
   satisfies the differentiated vector identity.
 
-Read at the point in a Clifford frame `(τ, κ)` of a model Clifford module, carrying `c` to the
-model Clifford multiplication, `J_V` to `i` and `J` to a model complex structure with a positively
-oriented unitary frame, these are the hypotheses of the pointwise algebra
-(`TauCeti.SeibergWitten.sum_ι_apply_eq_zero_of_ι_apply_add_ι_apply_eq`). No integrability of `J` is
-used: only the alternation `dω` of the intrinsic torsion `∇ᵀω` enters.
+Read at the point in a Clifford frame $`(\tau, \kappa)` of a model Clifford module, carrying $`c` to
+the model Clifford multiplication, $`J_V` to $`i` and $`J` to a model complex structure with a
+positively oriented unitary frame, these are the hypotheses of the pointwise algebra
+({name}`TauCeti.SeibergWitten.sum_ι_apply_eq_zero_of_ι_apply_add_ι_apply_eq`). No integrability of
+$`J` is used: only the alternation $`d\omega` of the intrinsic torsion $`\nabla^T \omega` enters.
 
-**The projected Dirac equation.** Taubes writes a positive spinor as `α u₀ + β`, with `α` a
-complex function and `β` a section, and the connection on `V` as `∇'' = ∇' + b ⊗ J_V` for a real
-one-form `b`, so that `∇'' (α u₀) = (dα + i b α) u₀ + α ∇' u₀`. With `D_{A₀} u₀ = 0`, the Dirac
-equation `D_{∇''} (α u₀ + β) = 0` reads `∑ₖ c(eₖ) (dα + i b α)(eₖ) u₀ = -D_{∇''} β`, and Clifford
-multiplication on the canonical line sees only the complex-antilinear part `∂bar_b α` of
-`dα + i b α`
-(`TauCeti.SeibergWitten.two_mul_norm_mul_norm_eq_norm_sum_ι_apply_of_sum_ι_apply_eq_zero`).
-Hence `2 ‖∂bar_b α‖ = ‖D_{∇''} β‖` at every point where `D_{A₀} u₀ = 0`
-(`TauCeti.SeibergWitten.two_mul_norm_eq_norm_diracOperator_of_diracOperator_add_eq_zero`), and
-`‖∂bar_b α‖ ≤ |∇'' β|`, with `|∇'' β|² = ∑ₖ ‖∇''_{eₖ} β‖²` in any orthonormal frame
-(`TauCeti.SeibergWitten.norm_le_sqrt_sum_norm_sq_of_diracOperator_add_eq_zero`). These use
-Taubes's identity only through its conclusion, which it supplies at a point where `dω = 0`:
-`TauCeti.SeibergWitten.norm_le_sqrt_sum_norm_sq_of_diracOperator_add_eq_zero_of_mextDeriv_eq_zero`.
-This is the pointwise input `|∂bar_a α| ≤ c (|∇β| + |β|)` of Taubes's `L²` bound on `∂bar_a α`
-(`TauCeti.SeibergWitten.integral_norm_sq_le_of_norm_le_mul_add_norm`), with `c = 1`. For fields on a
-flat chart with the connection `d + i b` the same bound is
-`TauCeti.SeibergWitten.norm_covariantDBar_le_of_flatDirac_eq_zero`; here the covariant derivatives
-are those of an arbitrary metric Clifford connection on a bundle over a manifold.
+*The projected Dirac equation.* Taubes writes a positive spinor as $`\alpha u_0 + \beta`, with
+$`\alpha` a complex function and $`\beta` a section, and the connection on $`V` as
+$`\nabla'' = \nabla' + b \otimes J_V` for a real one-form $`b`, so that
+$`\nabla'' (\alpha u_0) = (d\alpha + i b \alpha) u_0 + \alpha \nabla' u_0`. With $`D_{A_0} u_0 = 0`,
+the Dirac equation $`D_{\nabla''} (\alpha u_0 + \beta) = 0` reads
+$`\sum_k c(e_k) (d\alpha + i b \alpha)(e_k) u_0 = -D_{\nabla''} \beta`, and Clifford multiplication
+on the canonical line sees only the complex-antilinear part $`\bar\partial_b \alpha` of
+$`d\alpha + i b \alpha`
+({name}`TauCeti.SeibergWitten.two_mul_norm_mul_norm_eq_norm_sum_ι_apply_of_sum_ι_apply_eq_zero`).
+Hence $`2 \|\bar\partial_b \alpha\| = \|D_{\nabla''} \beta\|` at every point where
+$`D_{A_0} u_0 = 0`
+({forward}`TauCeti.SeibergWitten.two_mul_norm_eq_norm_diracOperator_of_diracOperator_add_eq_zero`),
+and $`\|\bar\partial_b \alpha\| \le |\nabla'' \beta|`, with
+$`|\nabla'' \beta|^2 = \sum_k \|\nabla''_{e_k} \beta\|^2` in any orthonormal frame
+({forward}`TauCeti.SeibergWitten.norm_le_sqrt_sum_norm_sq_of_diracOperator_add_eq_zero`). These use
+Taubes's identity only through its conclusion, which it supplies at a point where $`d\omega = 0`:
+{forward}`TauCeti.SeibergWitten.norm_le_sqrt_sum_norm_sq_of_diracOperator_add_eq_zero_of_mextDeriv_eq_zero`.
+This is the pointwise input $`|\bar\partial_a \alpha| \le c (|\nabla\beta| + |\beta|)` of Taubes's
+$`L^2` bound on $`\bar\partial_a \alpha`
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.L2Bounds")}`TauCeti.SeibergWitten.integral_norm_sq_le_of_norm_le_mul_add_norm`),
+with $`c = 1`. For fields on a flat chart with the connection $`d + i b` the same bound is
+{name (scope := "TauCeti.Analysis.PDE.SeibergWitten.Canonical.FlatChart")}`TauCeti.SeibergWitten.norm_covariantDBar_le_of_flatDirac_eq_zero`;
+here the covariant derivatives are those of an arbitrary metric Clifford connection on a bundle over
+a manifold.
 
-**The canonical component.** When the reference connection `∇` is itself adapted to `u` at `x`
-and `D_∇ u = 0` there, the canonical component of a spinor `χ` is `P χ = α u` for the projection
-`P s = ⟪u, s⟫ u + ⟪J_V u, s⟫ J_V u` onto `ℂ u`. For `∇' = ∇ + θ ⊗ J_V` its derivative is
-`∇'(P χ) = (dα + i θ α) u + α ∇u`
-(`TauCeti.SeibergWitten.covariantDerivative_clm_apply_eq_of_phaseForm_eq_zero`), whose squared
-Hilbert–Schmidt norm is at most `8 n |dα + i θ α|² + 8 n |∇P|² |χ|²` in dimension `n`
-(`TauCeti.SeibergWitten.innerCovariantDerivative_le_of_phaseForm_eq_zero`), and a solution of
-`D_{∇'} χ = 0` has `|∂bar_θ α|² ≤ ⟪∇'β, ∇'β⟫` for `β = χ - P χ`
-(`TauCeti.SeibergWitten.norm_sq_le_innerCovariantDerivative_of_diracOperator_eq_zero`). For an
-arbitrary reference connection `∇`, with adapted connection `∇'` and `∇'' = ∇' + b ⊗ J_V`, the
-derivative `∇''(α u) = (dα + i b α) u + α ∇'u` has squared Hilbert–Schmidt norm at most
-`2 n |dα + i b α|² + 2 n |∇'u|² |α|²`
-(`TauCeti.SeibergWitten.innerCovariantDerivative_smul_add_smul_le`).
+*The canonical component.* When the reference connection $`\nabla` is itself adapted to $`u` at $`x`
+and $`D_\nabla u = 0` there, the canonical component of a spinor $`\chi` is $`P \chi = \alpha u` for
+the projection $`P s = \langle u, s\rangle u + \langle J_V u, s\rangle J_V u` onto $`\mathbb{C} u`.
+For $`\nabla' = \nabla + \theta \otimes J_V` its derivative is
+$`\nabla'(P \chi) = (d\alpha + i \theta \alpha) u + \alpha \nabla u`
+({forward}`TauCeti.SeibergWitten.covariantDerivative_clm_apply_eq_of_phaseForm_eq_zero`), whose
+squared Hilbert–Schmidt norm is at most
+$`8 n |d\alpha + i \theta \alpha|^2 + 8 n |\nabla P|^2 |\chi|^2` in dimension $`n`
+({forward}`TauCeti.SeibergWitten.innerCovariantDerivative_le_of_phaseForm_eq_zero`), and a solution
+of $`D_{\nabla'} \chi = 0` has
+$`|\bar\partial_\theta \alpha|^2 \le \langle \nabla'\beta, \nabla'\beta\rangle` for
+$`\beta = \chi - P \chi`
+({forward}`TauCeti.SeibergWitten.norm_sq_le_innerCovariantDerivative_of_diracOperator_eq_zero`). For
+an arbitrary reference connection $`\nabla`, with adapted connection $`\nabla'` and
+$`\nabla'' = \nabla' + b \otimes J_V`, the derivative
+$`\nabla''(\alpha u) = (d\alpha + i b \alpha) u + \alpha \nabla'u` has squared Hilbert–Schmidt norm
+at most $`2 n |d\alpha + i b \alpha|^2 + 2 n |\nabla'u|^2 |\alpha|^2`
+({forward}`TauCeti.SeibergWitten.innerCovariantDerivative_smul_add_smul_le`).
 
-The construction of the spinor bundle, of `u₀` and of the spin connection of `A₀` of an actual
-`Spinᶜ` structure is not done here: the statements are for an abstract Clifford module bundle with
-a unit section on its canonical line, as in
-`TauCeti.SeibergWitten.roughLaplacian_add_smul_add_smul_add_eq_zero_of_diracOperator_eq_zero`.
+The construction of the spinor bundle, of $`u_0` and of the spin connection of $`A_0` of an actual
+$`\mathrm{Spin}^c` structure is not done here: the statements are for an abstract Clifford module
+bundle with a unit section on its canonical line, as in
+{name (scope := "TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.VectorEquation")}`TauCeti.SeibergWitten.roughLaplacian_add_smul_add_smul_add_eq_zero_of_diracOperator_eq_zero`.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.diracOperator_unitSectionConnection_self_eq_zero`: `D_{A₀} u₀ = 0` at a
-  point where `dω = 0`, for the connection adapted to a unit section `u₀` of the canonical line.
-* `TauCeti.SeibergWitten.two_mul_norm_eq_norm_diracOperator_of_diracOperator_add_eq_zero`: the
-  projected Dirac equation `2 ‖∂bar_b α‖ = ‖D β‖` for a solution `α u₀ + β` of the Dirac equation,
-  where `D_{A₀} u₀ = 0`.
-* `TauCeti.SeibergWitten.norm_le_sqrt_sum_norm_sq_of_diracOperator_add_eq_zero`: the resulting
-  bound `‖∂bar_b α‖ ≤ |∇β|`, and its Hilbert–Schmidt form `‖∂bar_b α‖² ≤ ⟪∇''β, ∇''β⟫`
-  (`TauCeti.SeibergWitten.norm_sq_le_innerCovariantDerivative_of_diracOperator_add_eq_zero`).
-* The same bound at a point where `dω = 0`, from Taubes's identity, is
-  `TauCeti.SeibergWitten.norm_le_sqrt_sum_norm_sq_of_diracOperator_add_eq_zero_of_mextDeriv_eq_zero`
-* `TauCeti.SeibergWitten.norm_sq_le_innerCovariantDerivative_of_diracOperator_eq_zero`: the
-  same bound `|∂bar_θ α|² ≤ ⟪∇'β, ∇'β⟫` for the canonical decomposition `χ = P χ + β`.
-* `TauCeti.SeibergWitten.innerCovariantDerivative_le_of_phaseForm_eq_zero`: the bound on the
-  derivative of the canonical component `P χ`.
-* `TauCeti.SeibergWitten.innerCovariantDerivative_smul_add_smul_le`: the bound on the derivative
-  of `α u` for the twisted adapted connection `∇''`.
+* {forward}`TauCeti.SeibergWitten.diracOperator_unitSectionConnection_self_eq_zero`:
+  $`D_{A_0} u_0 = 0` at a point where $`d\omega = 0`, for the connection adapted to a unit section
+  $`u_0` of the canonical line.
+* {forward}`TauCeti.SeibergWitten.two_mul_norm_eq_norm_diracOperator_of_diracOperator_add_eq_zero`:
+  the projected Dirac equation $`2 \|\bar\partial_b \alpha\| = \|D \beta\|` for a solution
+  $`\alpha u_0 + \beta` of the Dirac equation, where $`D_{A_0} u_0 = 0`.
+* {forward}`TauCeti.SeibergWitten.norm_le_sqrt_sum_norm_sq_of_diracOperator_add_eq_zero`: the
+  resulting bound $`\|\bar\partial_b \alpha\| \le |\nabla\beta|`, and its Hilbert–Schmidt form
+  $`\|\bar\partial_b \alpha\|^2 \le \langle \nabla''\beta, \nabla''\beta\rangle`
+  ({forward}`TauCeti.SeibergWitten.norm_sq_le_innerCovariantDerivative_of_diracOperator_add_eq_zero`).
+* The same bound at a point where $`d\omega = 0`, from Taubes's identity, is
+  {forward}`TauCeti.SeibergWitten.norm_le_sqrt_sum_norm_sq_of_diracOperator_add_eq_zero_of_mextDeriv_eq_zero`
+* {forward}`TauCeti.SeibergWitten.norm_sq_le_innerCovariantDerivative_of_diracOperator_eq_zero`: the
+  same bound $`|\bar\partial_\theta \alpha|^2 \le \langle \nabla'\beta, \nabla'\beta\rangle` for the
+  canonical decomposition $`\chi = P \chi + \beta`.
+* {forward}`TauCeti.SeibergWitten.innerCovariantDerivative_le_of_phaseForm_eq_zero`: the bound on
+  the derivative of the canonical component $`P \chi`.
+* {forward}`TauCeti.SeibergWitten.innerCovariantDerivative_smul_add_smul_le`: the bound on the
+  derivative of $`\alpha u` for the twisted adapted connection $`\nabla''`.
 
 ## References
 
-* C. H. Taubes, *The Seiberg–Witten invariants and symplectic forms*, Math. Res. Lett. 1 (1994),
+* C. H. Taubes, _The Seiberg–Witten invariants and symplectic forms_, Math. Res. Lett. 1 (1994),
   809–822.
-* C. H. Taubes, *SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, §1(c)–(d) and Section 2.
 -/
 
@@ -180,9 +202,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {cov : _root_.CovariantDerivative I F V}
   {c : Π x : M, TangentSpace I x →L[ℝ] V x →L[ℝ] V x} {J : Π x : M, V x →L[ℝ] V x}
 
-/-- **The derivative of the canonical-line identity.** If `c(J v) u = J c(v) u` near `x`, for a
-connection compatible with `c` and the connection on `TM`, with `J` parallel at `x`, then at `x`
-`c((∇_w J) a) u + c(J a) ∇_w u = J c(a) ∇_w u`. -/
+/-- *The derivative of the canonical-line identity.* If $`c(J v) u = J c(v) u` near {lean}`x`, for a
+connection compatible with {lean}`c` and the connection on $`TM`, with {lean}`J` parallel at
+{lean}`x`, then at {lean}`x` $`c((\nabla_w J) a) u + c(J a) \nabla_w u = J c(a) \nabla_w u`. -/
 private theorem apply_hom_apply_add_apply_eq
     (hcomp : cov.IsCliffordCompatibleAt covT c x)
     (hcd : ∀ {Y : Π y : M, TangentSpace I y} {s : Π y : M, V y}, MDiffAt (T% Y) x →
@@ -214,10 +236,11 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I 1 F V]
 
-/-- **The covariant derivative of a closed Kähler form, read through an isometry.** For a metric
-connection `∇ᵀ` torsion free at `x` and a two-form `φ(a, b) = ⟪J a, b⟫` near `x` closed at `x`,
-the two-vectors `Θ v` reading `∇ᵀ_v φ` through `τ` represent `⟪(∇ᵀ_v J) ·, ·⟫` and have vanishing
-alternating sums. -/
+/-- *The covariant derivative of a closed Kähler form, read through an isometry.* For a metric
+connection $`\nabla^T` torsion free at {lean}`x` and a two-form
+$`\varphi(a, b) = \langle J a, b\rangle` near {lean}`x` closed at {lean}`x`, the two-vectors
+$`\Theta v` reading $`\nabla^T_v \varphi` through {lean}`τ` represent
+$`\langle (\nabla^T_v J) \cdot, \cdot\rangle` and have vanishing alternating sums. -/
 private theorem exists_inner_ιMulti_eq_and_twoVectorAlternatingSum_eq_zero
     (hcovT : CovariantDerivative.IsMetricCompatible (V := fun y : M ↦ TangentSpace I y) covT)
     (htor : covT.torsion x = 0)
@@ -250,17 +273,18 @@ private theorem exists_inner_ιMulti_eq_and_twoVectorAlternatingSum_eq_zero
     simp
 
 include hQ hkl h₀ h₂ he in
-/-- **Taubes's identity `D_{A₀} u₀ = 0` on a manifold.** Let `∇` be a metric connection on a
-bundle `V` with Clifford multiplication `c`, compatible at `x` with `c` and a metric connection
-`∇ᵀ` on `TX` torsion free at `x`, and let `J_V` be multiplication by `i`, parallel at `x`. Let `J`
-be an almost complex structure, with Kähler form `φ(a, b) = ⟪J a, b⟫` near `x` closed at `x`, and
-let `u` be a section of unit length near `x` with `c(J v) u = J_V c(v) u`, the canonical line
-written with vectors. Read `x` in a Clifford frame `(τ, κ)` of a model Clifford module, in which
-`c` is the model Clifford multiplication, `J_V` is `i`, `J` is a model complex structure `J₀` with a
-positively oriented unitary frame `e`, and `u x` is a positive half-spinor. Then the Dirac
-operator of the connection adapted to `u` (`CovariantDerivative.unitSectionConnection`) vanishes
-on `u` at `x`: this is `D_{A₀} u₀ = 0` for Taubes's canonical spinor `u₀` and canonical
-connection `A₀`. -/
+/-- *Taubes's identity $`D_{A_0} u_0 = 0` on a manifold.* Let $`\nabla` be a metric connection on a
+bundle {lean}`V` with Clifford multiplication {lean}`c`, compatible at {lean}`x` with {lean}`c` and
+a metric connection $`\nabla^T` on $`TX` torsion free at {lean}`x`, and let $`J_V` be multiplication
+by $`i`, parallel at {lean}`x`. Let {lean}`J` be an almost complex structure, with Kähler form
+$`\varphi(a, b) = \langle J a, b\rangle` near {lean}`x` closed at {lean}`x`, and let {lean}`u` be a
+section of unit length near {lean}`x` with $`c(J v) u = J_V c(v) u`, the canonical line written with
+vectors. Read {lean}`x` in a Clifford frame $`(\tau, \kappa)` of a model Clifford module, in which
+{lean}`c` is the model Clifford multiplication, $`J_V` is $`i`, {lean}`J` is a model complex
+structure {lean}`J₀` with a positively oriented unitary frame {lean}`e`, and {lean}`u x` is a
+positive half-spinor. Then the Dirac operator of the connection adapted to {lean}`u`
+({name}`CovariantDerivative.unitSectionConnection`) vanishes on {lean}`u` at {lean}`x`: this is
+$`D_{A_0} u_0 = 0` for Taubes's canonical spinor $`u_0` and canonical connection $`A_0`. -/
 theorem diracOperator_unitSectionConnection_self_eq_zero
     (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v))
     (hW : finrank ℂ (positiveHalfSpinors o ρ) = 2)
@@ -333,7 +357,7 @@ theorem diracOperator_unitSectionConnection_self_eq_zero
 
 section ProjectedDirac
 
-/-! The projected Dirac equation uses only first derivatives, so it holds on a `C¹` manifold. -/
+/-! The projected Dirac equation uses only first derivatives, so it holds on a $`C^1` manifold. -/
 
 omit [IsManifold I 2 M]
 variable [IsManifold I 1 M]
@@ -341,10 +365,12 @@ variable [IsManifold I 1 M]
 omit [FiniteDimensional ℝ E] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I 1 F V] in
-/-- **The covariant derivative of `α u₀ + β`.** For the connection `∇'' = ∇' + b ⊗ J_V`, with `∇'`
-adapted to `u` and `J_V` parallel for `∇` at `x` and squaring to `-1` there, the covariant
-derivative of `α u + β`, `α = f + i g`, is `(dα + i b α) u + α ∇' u + ∇'' β` at `x`, where a
-complex number `z` acts by `z s = Re z • s + Im z • J_V s`. -/
+/-- *The covariant derivative of $`\alpha u_0 + \beta`.* For the connection
+$`\nabla'' = \nabla' + b \otimes J_V`, with $`\nabla'` adapted to {lean}`u` and $`J_V` parallel for
+$`\nabla` at {lean}`x` and squaring to $`-1` there, the covariant derivative of $`\alpha u + \beta`,
+$`\alpha = f + i g`, is $`(d\alpha + i b \alpha) u + \alpha \nabla' u + \nabla'' \beta` at
+{lean}`x`, where a complex number $`z` acts by
+$`z s = \operatorname{Re} z \cdot s + \operatorname{Im} z \cdot J_V s`. -/
 theorem covariantDerivative_smul_add_smul_add_apply_eq
     (hJs : MDiffAt (fun y ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun z ↦ V z →L[ℝ] V z) y (J y)) x)
     (hJpar : cov.hom cov J x = 0) (hJJ : ∀ s, J x (J x s) = -s) {u : Π y : M, V y}
@@ -379,16 +405,18 @@ theorem covariantDerivative_smul_add_smul_add_apply_eq
 omit [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I 1 F V] in
 include hQ h₀ h₂ in
-/-- **The projected Dirac equation on a manifold.** Let `u` be a unit vector of the canonical
-line at `x`, `c(J v) u = J_V c(v) u`, read in a Clifford frame `(τ, κ)` as in
-`TauCeti.SeibergWitten.diracOperator_unitSectionConnection_self_eq_zero`, and assume
-`D_{∇'} u = 0` at `x` for the connection `∇'` adapted to `u`, as Taubes's identity
-`D_{A₀} u₀ = 0` gives where `dω = 0`. Let `∇''` be `∇'` twisted at `x` by a real covector `b`,
-`∇''_w σ = ∇'_w σ + b(w) J_V σ`, as for the spin connection of `A₀ + 2 i b`. Write a spinor as
-`α u₀ + β`, with `α = f + i g` and `α u₀ = f u₀ + g J_V u₀`. If it solves the Dirac equation
-`D_{∇''} (α u₀ + β) = 0` at `x`, then the complex-antilinear part `D` of the covariant derivative
-`L = dα + i b α` of `α`, `D w = (L w + i L (J w)) / 2`, satisfies `2 ‖D‖ = ‖D_{∇''} β‖` at `x`:
-this is the norm form of Taubes's identity `√2 ∂bar_b α = -D_{∇''} β`. -/
+/-- *The projected Dirac equation on a manifold.* Let {lean}`u` be a unit vector of the canonical
+line at {lean}`x`, $`c(J v) u = J_V c(v) u`, read in a Clifford frame $`(\tau, \kappa)` as in
+{name}`TauCeti.SeibergWitten.diracOperator_unitSectionConnection_self_eq_zero`, and assume
+$`D_{\nabla'} u = 0` at {lean}`x` for the connection $`\nabla'` adapted to {lean}`u`, as Taubes's
+identity $`D_{A_0} u_0 = 0` gives where $`d\omega = 0`. Let $`\nabla''` be $`\nabla'` twisted at
+{lean}`x` by a real covector {lean}`b`, $`\nabla''_w \sigma = \nabla'_w \sigma + b(w) J_V \sigma`,
+as for the spin connection of $`A_0 + 2 i b`. Write a spinor as $`\alpha u_0 + \beta`, with
+$`\alpha = f + i g` and $`\alpha u_0 = f u_0 + g J_V u_0`. If it solves the Dirac equation
+$`D_{\nabla''} (\alpha u_0 + \beta) = 0` at {lean}`x`, then the complex-antilinear part {lean}`D` of
+the covariant derivative $`L = d\alpha + i b \alpha` of $`\alpha`, $`D(w) = (L(w) + i L(J(w))) / 2`,
+satisfies $`2 \|D\| = \|D_{\nabla''} \beta\|` at {lean}`x`: this is the norm form of Taubes's
+identity $`\sqrt{2}\, \bar\partial_b \alpha = -D_{\nabla''} \beta`. -/
 theorem two_mul_norm_eq_norm_diracOperator_of_diracOperator_add_eq_zero
     (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v))
     (hJs : MDiffAt (fun y ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun z ↦ V z →L[ℝ] V z) y (J y)) x)
@@ -457,11 +485,12 @@ theorem two_mul_norm_eq_norm_diracOperator_of_diracOperator_add_eq_zero
 omit [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I 1 F V] in
 include hQ h₀ h₂ in
-/-- **`|∂bar_b α| ≤ |∇β|` on a manifold.** Under the hypotheses of
-`TauCeti.SeibergWitten.two_mul_norm_eq_norm_diracOperator_of_diracOperator_add_eq_zero`, among
-them `D_{A₀} u₀ = 0` at `x`, the complex-antilinear part `D` of the covariant derivative
-`dα + i b α` of `α` is bounded by the covariant derivative of `β`:
-`‖D‖ ≤ (∑ₖ ‖∇''_{e'ₖ} β‖²)^(1/2)` for every orthonormal frame `e'` of the tangent space at `x`. -/
+/-- *$`|\bar\partial_b \alpha| \le |\nabla\beta|` on a manifold.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.two_mul_norm_eq_norm_diracOperator_of_diracOperator_add_eq_zero`, among
+them $`D_{A_0} u_0 = 0` at {lean}`x`, the complex-antilinear part {lean}`D` of the covariant
+derivative $`d\alpha + i b \alpha` of $`\alpha` is bounded by the covariant derivative of {lean}`β`:
+$`\|D\| \le \left(\sum_k \|\nabla''_{e'_k} \beta\|^2\right)^{1/2}` for every orthonormal frame
+{lean}`e'` of the tangent space at {lean}`x`. -/
 theorem norm_le_sqrt_sum_norm_sq_of_diracOperator_add_eq_zero
     (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v))
     (hJs : MDiffAt (fun y ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun z ↦ V z →L[ℝ] V z) y (J y)) x)
@@ -497,11 +526,12 @@ theorem norm_le_sqrt_sum_norm_sq_of_diracOperator_add_eq_zero
 omit [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I 1 F V] in
 include hQ h₀ h₂ in
-/-- **`|∂bar_b α|² ≤ |∇β|²` on a manifold, with the Hilbert–Schmidt norm.** Under the hypotheses
-of `TauCeti.SeibergWitten.norm_le_sqrt_sum_norm_sq_of_diracOperator_add_eq_zero`, the
-complex-antilinear part `D` of the covariant derivative `dα + i b α` of `α` satisfies
-`‖D‖² ≤ ⟪∇''β, ∇''β⟫` at `x`, the squared Hilbert–Schmidt norm of `∇''β`
-(`CovariantDerivative.innerCovariantDerivative`). -/
+/-- *$`|\bar\partial_b \alpha|^2 \le |\nabla\beta|^2` on a manifold, with the Hilbert–Schmidt norm.*
+Under the hypotheses of
+{name}`TauCeti.SeibergWitten.norm_le_sqrt_sum_norm_sq_of_diracOperator_add_eq_zero`, the
+complex-antilinear part {lean}`D` of the covariant derivative $`d\alpha + i b \alpha` of $`\alpha`
+satisfies $`\|D\|^2 \le \langle \nabla''\beta, \nabla''\beta\rangle` at {lean}`x`, the squared
+Hilbert–Schmidt norm of $`\nabla''\beta` ({name}`CovariantDerivative.innerCovariantDerivative`). -/
 theorem norm_sq_le_innerCovariantDerivative_of_diracOperator_add_eq_zero
     (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v))
     (hJs : MDiffAt (fun y ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun z ↦ V z →L[ℝ] V z) y (J y)) x)
@@ -539,13 +569,14 @@ open CovariantDerivative
 omit [FiniteDimensional ℂ W] [FiniteDimensional ℝ E]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)] in
-/-- **The covariant derivative of the canonical component.** Let `∇` be a connection with `J`
-parallel at `x` and squaring to `-1` there, adapted at `x` to a section `u` (`∇u ⟂ J u`), let `P`
-be the projection
-onto `ℂ u`, and let `∇' = ∇ + θ ⊗ J`. For a section `χ` differentiable at `x`, write
-`P χ = f u + g J u` with `α = f + i g`, `f = ⟪u, χ⟫`, `g = ⟪J u, χ⟫`, and let `L = dα + i θ α`.
-Then `∇'_w (P χ) = L(w) u + α ∇_w u` at `x`, where a complex number `z` acts by
-`z s = Re z • s + Im z • J s`. -/
+/-- *The covariant derivative of the canonical component.* Let $`\nabla` be a connection with
+{lean}`J` parallel at {lean}`x` and squaring to $`-1` there, adapted at {lean}`x` to a section
+{lean}`u` ($`\nabla u \perp J u`), let {lean}`P` be the projection onto $`\mathbb{C} u`, and let
+$`\nabla' = \nabla + \theta \otimes J`. For a section $`\chi` differentiable at {lean}`x`, write
+$`P \chi = f u + g J u` with $`\alpha = f + i g`, $`f = \langle u, \chi\rangle`,
+$`g = \langle J u, \chi\rangle`, and let $`L = d\alpha + i \theta \alpha`. Then
+$`\nabla'_w (P \chi) = L(w) u + \alpha \nabla_w u` at {lean}`x`, where a complex number $`z` acts by
+$`z s = \operatorname{Re} z \cdot s + \operatorname{Im} z \cdot J s`. -/
 theorem covariantDerivative_clm_apply_eq_of_phaseForm_eq_zero
     (hJs : MDiffAt (fun y ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun y ↦ V y →L[ℝ] V y) y (J y)) x)
     (hJpar : cov.hom cov J x = 0) (hJJ : ∀ s, J x (J x s) = -s) {u : Π x : M, V x}
@@ -580,15 +611,16 @@ theorem covariantDerivative_clm_apply_eq_of_phaseForm_eq_zero
 
 omit [FiniteDimensional ℂ W]
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)] in
-/-- **The covariant derivative of the canonical component, in norm.** Under the hypotheses of
-`TauCeti.SeibergWitten.covariantDerivative_clm_apply_eq_of_phaseForm_eq_zero`, for a metric
-connection `∇`, a unit section `u` and a field `J` of skew-adjoint endomorphisms, in squared
-Hilbert–Schmidt norm,
+/-- *The covariant derivative of the canonical component, in norm.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.covariantDerivative_clm_apply_eq_of_phaseForm_eq_zero`, for a metric
+connection $`\nabla`, a unit section {lean}`u` and a field {lean}`J` of skew-adjoint endomorphisms,
+in squared Hilbert–Schmidt norm,
 
-`|∇'(P χ)|² ≤ 8 n |L|² + 8 n |∇P|² |χ|²`
+$`|\nabla'(P \chi)|^2 \le 8 n |L|^2 + 8 n |\nabla P|^2 |\chi|^2`
 
-at `x`, for `n` the dimension of `M`, with `|L|` and `|∇P|` operator norms, since `∇u = (∇P) u`
-(`CovariantDerivative.IsMetricCompatible.norm_le_norm_hom_of_phaseForm_eq_zero`). -/
+at {lean}`x`, for $`n` the dimension of {lean}`M`, with $`|L|` and $`|\nabla P|` operator norms,
+since $`\nabla u = (\nabla P) u`
+({name}`CovariantDerivative.IsMetricCompatible.norm_le_norm_hom_of_phaseForm_eq_zero`). -/
 theorem innerCovariantDerivative_le_of_phaseForm_eq_zero
     (hcov : cov.IsMetricCompatible)
     (hJs : MDiffAt (fun y ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun y ↦ V y →L[ℝ] V y) y (J y)) x)
@@ -638,16 +670,17 @@ theorem innerCovariantDerivative_le_of_phaseForm_eq_zero
 omit [FiniteDimensional ℂ W]
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I 1 F V] in
-/-- **The covariant derivative of `α u`, in norm.** Under the hypotheses of
-`TauCeti.SeibergWitten.covariantDerivative_smul_add_smul_add_apply_eq`, let `u x` be a unit vector
-and `J` skew-adjoint at `x`. For the connection `∇''` equal at `x` to `∇' + b ⊗ J`, with `∇'` the
-connection adapted to `u`, the derivative of `α u = f u + g J u` satisfies, in squared
-Hilbert–Schmidt norm,
+/-- *The covariant derivative of $`\alpha u`, in norm.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.covariantDerivative_smul_add_smul_add_apply_eq`, let {lean}`u x` be a
+unit vector and {lean}`J` skew-adjoint at {lean}`x`. For the connection $`\nabla''` equal at
+{lean}`x` to $`\nabla' + b \otimes J`, with $`\nabla'` the connection adapted to {lean}`u`, the
+derivative of $`\alpha u = f u + g J u` satisfies, in squared Hilbert–Schmidt norm,
 
-`|∇''(α u)|² ≤ 2 n |L|² + 2 n |∇'u|² |α u|²`
+$`|\nabla''(\alpha u)|^2 \le 2 n |L|^2 + 2 n |\nabla'u|^2 |\alpha u|^2`
 
-at `x`, for `n` the dimension of `M` and the operator norms `|L|` and `|∇'u|`: the two summands of
-`∇''_w (α u) = L(w) u + α ∇'_w u` have norms `|L(w)|` and `|α| |∇'_w u|`. -/
+at {lean}`x`, for $`n` the dimension of {lean}`M` and the operator norms $`|L|` and $`|\nabla'u|`:
+the two summands of $`\nabla''_w (\alpha u) = L(w) u + \alpha \nabla'_w u` have norms $`|L(w)|` and
+$`|\alpha| |\nabla'_w u|`. -/
 theorem innerCovariantDerivative_smul_add_smul_le
     (hJs : MDiffAt (fun y ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun y ↦ V y →L[ℝ] V y) y (J y)) x)
     (hJpar : cov.hom cov J x = 0) (hJ : ∀ a b : V x, ⟪J x a, b⟫ = -⟪a, J x b⟫)
@@ -693,14 +726,16 @@ theorem innerCovariantDerivative_smul_add_smul_le
 
 omit [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)] in
 include hQ h₀ h₂ in
-/-- **The projected Dirac equation for the canonical decomposition**: `|∂bar_a α| ≤ |∇'β|` at
-`x`. Under the hypotheses of
-`TauCeti.SeibergWitten.norm_le_sqrt_sum_norm_sq_of_diracOperator_add_eq_zero`, let the reference
-connection `∇` be adapted to `u` at `x` with `D_∇ u = 0` there, let `P` be the projection onto
-`ℂ u`, and let `χ` solve the Dirac equation of `∇' = ∇ + θ ⊗ J` at `x`. Write
-`α = ⟪u, χ⟫ + i ⟪J u, χ⟫`, let `L = dα + i θ α` be its covariant derivative and `D` the
-complex-antilinear part of `L`. Then `|D|² ≤ ⟪∇'β, ∇'β⟫` at `x`, for the Hilbert–Schmidt norm of
-the derivative of `β = χ - P χ`. -/
+/-- *The projected Dirac equation for the canonical decomposition*:
+$`|\bar\partial_a \alpha| \le |\nabla'\beta|` at {lean}`x`. Under the hypotheses of
+{name}`TauCeti.SeibergWitten.norm_le_sqrt_sum_norm_sq_of_diracOperator_add_eq_zero`, let the
+reference connection $`\nabla` be adapted to {lean}`u` at {lean}`x` with $`D_\nabla u = 0` there,
+let {lean}`P` be the projection onto $`\mathbb{C} u`, and let $`\chi` solve the Dirac equation of
+$`\nabla' = \nabla + \theta \otimes J` at {lean}`x`. Write
+$`\alpha = \langle u, \chi\rangle + i \langle J u, \chi\rangle`, let
+$`L = d\alpha + i \theta \alpha` be its covariant derivative and {lean}`D` the complex-antilinear
+part of {lean}`L`. Then $`|D|^2 \le \langle \nabla'\beta, \nabla'\beta\rangle` at {lean}`x`, for the
+Hilbert–Schmidt norm of the derivative of $`\beta = \chi - P \chi`. -/
 theorem norm_sq_le_innerCovariantDerivative_of_diracOperator_eq_zero
     (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v))
     (hJs : MDiffAt (fun y ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun z ↦ V z →L[ℝ] V z) y (J y)) x)
@@ -744,12 +779,14 @@ end CanonicalComponent
 end ProjectedDirac
 
 include hQ hkl h₀ h₂ he in
-/-- **On an almost Kähler manifold `|∂bar_b α| ≤ |∇β|`.** Under the hypotheses of
-`TauCeti.SeibergWitten.diracOperator_unitSectionConnection_self_eq_zero`, at a point where
-`dω = 0`, Taubes's identity `D_{A₀} u₀ = 0` supplies the hypothesis of
-`TauCeti.SeibergWitten.norm_le_sqrt_sum_norm_sq_of_diracOperator_add_eq_zero`: for a solution
-`α u₀ + β` of `D_{∇''} (α u₀ + β) = 0`, the complex-antilinear part `D` of `dα + i b α` satisfies
-`‖D‖ ≤ (∑ₖ ‖∇''_{e'ₖ} β‖²)^(1/2)` for every orthonormal frame `e'` of the tangent space at `x`. -/
+/-- *On an almost Kähler manifold $`|\bar\partial_b \alpha| \le |\nabla\beta|`.* Under the
+hypotheses of {name}`TauCeti.SeibergWitten.diracOperator_unitSectionConnection_self_eq_zero`, at a
+point where $`d\omega = 0`, Taubes's identity $`D_{A_0} u_0 = 0` supplies the hypothesis of
+{name}`TauCeti.SeibergWitten.norm_le_sqrt_sum_norm_sq_of_diracOperator_add_eq_zero`: for a solution
+$`\alpha u_0 + \beta` of $`D_{\nabla''} (\alpha u_0 + \beta) = 0`, the complex-antilinear part
+{lean}`D` of $`d\alpha + i b \alpha` satisfies
+$`\|D\| \le \left(\sum_k \|\nabla''_{e'_k} \beta\|^2\right)^{1/2}` for every orthonormal frame
+{lean}`e'` of the tangent space at {lean}`x`. -/
 theorem norm_le_sqrt_sum_norm_sq_of_diracOperator_add_eq_zero_of_mextDeriv_eq_zero
     (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v))
     (hW : finrank ℂ (positiveHalfSpinors o ρ) = 2)

@@ -10,73 +10,88 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian.Hom
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian.MaximumPrinciple
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Multilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projected Weitzenböck inequalities at large parameter
 
 On a symplectic four-manifold Taubes writes the normalized spinor of a solution of the
-large-parameter Seiberg–Witten equations as `χ = φ + β`, where `φ = α u₀` lies in the canonical
-line of the positive spinors and `β` in its orthogonal complement. Combining the Weitzenböck
-formula for the Dirac equation with the curvature equation gives an equation of Ginzburg–Landau
-type for the whole spinor,
+large-parameter Seiberg–Witten equations as $`\chi = \varphi + \beta`, where $`\varphi = \alpha u_0`
+lies in the canonical line of the positive spinors and $`\beta` in its orthogonal complement.
+Combining the Weitzenböck formula for the Dirac equation with the curvature equation gives an
+equation of Ginzburg–Landau type for the whole spinor,
 
-`∇*∇χ + (r / 4) (|χ|² - 1) χ + (r / 2) β + ρ = 0`,   `|ρ| ≤ K |χ|`,
+$`\nabla^*\nabla\chi + (r / 4) (|\chi|^2 - 1) \chi + (r / 2) \beta + \rho = 0`,
+$`|\rho| \le K |\chi|`,
 
-where `ρ` collects the scalar curvature, the curvature of the canonical connection and the forcing;
-the zeroth-order algebra behind this form is in
-`TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.Weitzenbock`. The canonical line is the image of
-a field of self-adjoint endomorphisms `P` (Clifford multiplication by the symplectic form, suitably
-normalized), with `P φ = φ` and `P β = 0`. When the almost complex structure is not integrable, the
-almost-Kähler metric is not Kähler, the symplectic form is not parallel and neither is `P`, so the
-projections of the equation onto the two summands are coupled through the derivatives of `P`.
+where $`\rho` collects the scalar curvature, the curvature of the canonical connection and the
+forcing; the zeroth-order algebra behind this form is in
+{module -checked}`TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.Weitzenbock`. The canonical line
+is the image of a field of self-adjoint endomorphisms $`P` (Clifford multiplication by the
+symplectic form, suitably normalized), with $`P \varphi = \varphi` and $`P \beta = 0`. When the
+almost complex structure is not integrable, the almost-Kähler metric is not Kähler, the symplectic
+form is not parallel and neither is $`P`, so the projections of the equation onto the two summands
+are coupled through the derivatives of $`P`.
 
 This file derives from the vector equation Taubes's two scalar differential inequalities
-(`TauCeti.SeibergWitten.neg_laplaceBeltrami_norm_sq_div_two_add_le_canonical`,
-`TauCeti.SeibergWitten.neg_laplaceBeltrami_norm_sq_div_two_add_le_complement`):
+({forward}`TauCeti.SeibergWitten.neg_laplaceBeltrami_norm_sq_div_two_add_le_canonical`,
+{forward}`TauCeti.SeibergWitten.neg_laplaceBeltrami_norm_sq_div_two_add_le_complement`):
 
-`-Δ|φ|² / 2 + |∇φ|²_HS + (r / 4) (|φ|² + |β|² - 1) |φ|² ≤ c |φ| (|∇β| + |φ| + |β|)`,
-`-Δ|β|² / 2 + |∇β|²_HS + (r / 4) (|φ|² + |β|² + 1) |β|² ≤ c |β| (|∇φ| + |φ| + |β|)`,
+$`-\Delta|\varphi|^2 / 2 + |\nabla\varphi|^2_{HS} + (r / 4) (|\varphi|^2 + |\beta|^2 - 1) |\varphi|^2 \le c |\varphi| (|\nabla\beta| + |\varphi| + |\beta|)`,
+$`-\Delta|\beta|^2 / 2 + |\nabla\beta|^2_{HS} + (r / 4) (|\varphi|^2 + |\beta|^2 + 1) |\beta|^2 \le c |\beta| (|\nabla\varphi| + |\varphi| + |\beta|)`,
 
-with `Δ = div ∘ grad` (`TauCeti.Manifold.laplaceBeltrami`), the squared Hilbert–Schmidt norm
-`|∇σ|²_HS = ⟪∇σ, ∇σ⟫` (`CovariantDerivative.innerCovariantDerivative`) on the left, operator norms
-of the covariant derivatives on the right, and `c = 2 n c₁ + c₂ + K` for `n = dim M`, where
-`c₁ ≥ sup |∇P|` and `c₂ ≥ sup |∇*∇P|` are uniform bounds, so that `c` is a constant independent
-of `r`. These are exactly the hypotheses of the maximum-principle bounds of
-`TauCeti.Analysis.PDE.SeibergWitten.PointwiseBounds`, since the operator norm is at most the
-Hilbert–Schmidt norm (`CovariantDerivative.norm_sq_le_innerCovariantDerivative`); for instance
-Taubes's bound `|β|² ≤ (4 c² / r) (1 - |φ|²) + O(r⁻²)` on a closed manifold follows
-(`TauCeti.SeibergWitten.norm_sq_le_div_mul_one_sub_add_div_sq_of_roughLaplacian_add_eq_zero`).
+with $`\Delta = \operatorname{div} \circ \operatorname{grad}`
+({name}`TauCeti.Manifold.laplaceBeltrami`), the squared Hilbert–Schmidt norm
+$`|\nabla\sigma|^2_{HS} = \langle \nabla\sigma, \nabla\sigma \rangle`
+({name}`CovariantDerivative.innerCovariantDerivative`) on the left, operator norms of the covariant
+derivatives on the right, and $`c = 2 n c_1 + c_2 + K` for $`n = \dim M`, where
+$`c_1 \ge \sup |\nabla P|` and $`c_2 \ge \sup |\nabla\cdot\nabla P|` are uniform bounds, so that
+$`c` is a constant independent of $`r`. These are exactly the hypotheses of the maximum-principle
+bounds of {module}`TauCeti.Analysis.PDE.SeibergWitten.PointwiseBounds`, since the operator norm is
+at most the Hilbert–Schmidt norm ({name}`CovariantDerivative.norm_sq_le_innerCovariantDerivative`);
+for instance Taubes's bound $`|\beta|^2 \le (4 c^2 / r) (1 - |\varphi|^2) + O(r^{-2})` on a closed
+manifold follows
+({forward}`TauCeti.SeibergWitten.norm_sq_le_div_mul_one_sub_add_div_sq_of_roughLaplacian_add_eq_zero`).
 
-The derivation pairs the equation with `φ` and `β` and uses
-`-Δ|σ|² / 2 + ∑ᵢ |∇_{eᵢ}σ|² = ⟪∇*∇σ, σ⟫` for an orthonormal basis `eᵢ`
-(`CovariantDerivative.IsMetricCompatible.laplaceBeltrami_norm_sq`), where
-`∑ᵢ |∇_{eᵢ}σ|² = |∇σ|²_HS` (`CovariantDerivative.innerCovariantDerivative_eq_sum`). Since
-`⟪φ, β⟫ = 0`, the term `(r / 2) β` drops out of the pairing with `φ`. The cross terms
-`⟪∇*∇β, φ⟫` and `⟪∇*∇φ, β⟫` are of lower order: as `P β = 0`, the Leibniz rule
-`∇*∇(P β) = (∇*∇P) β - 2 ∑ᵢ (∇_{eᵢ} P)(∇_{eᵢ} β) + P (∇*∇β)`
-(`CovariantDerivative.roughLaplacian_clm_apply`) shows that `P (∇*∇β)`, the only part of `∇*∇β`
-seen by `φ = P φ`, is first order in `β` with coefficients the derivatives of `P`. Symmetrically
-`∇*∇φ - P (∇*∇φ)` is first order in `φ`.
+The derivation pairs the equation with $`\varphi` and $`\beta` and uses
+$`-\Delta|\sigma|^2 / 2 + \sum_i |\nabla_{e_i}\sigma|^2 = \langle \nabla^*\nabla\sigma, \sigma \rangle`
+for an orthonormal basis $`e_i`
+({name}`CovariantDerivative.IsMetricCompatible.laplaceBeltrami_norm_sq`), where
+$`\sum_i |\nabla_{e_i}\sigma|^2 = |\nabla\sigma|^2_{HS}`
+({name}`CovariantDerivative.innerCovariantDerivative_eq_sum`). Since
+$`\langle \varphi, \beta \rangle = 0`, the term $`(r / 2) \beta` drops out of the pairing with
+$`\varphi`. The cross terms $`\langle \nabla^*\nabla\beta, \varphi \rangle` and
+$`\langle \nabla^*\nabla\varphi, \beta \rangle` are of lower order: as $`P \beta = 0`, the Leibniz
+rule
+$`\nabla^*\nabla(P \beta) = (\nabla^*\nabla P) \beta - 2 \sum_i (\nabla_{e_i} P)(\nabla_{e_i} \beta) + P (\nabla^*\nabla\beta)`
+({name}`CovariantDerivative.roughLaplacian_clm_apply`) shows that $`P(\nabla\cdot\nabla\beta)`, the
+only part of $`\nabla\cdot\nabla\beta` seen by $`\varphi = P \varphi`, is first order in $`\beta`
+with coefficients the derivatives of $`P`. Symmetrically
+$`\nabla\cdot\nabla\varphi - P(\nabla\cdot\nabla\varphi)` is first order in $`\varphi`.
 
 ## Main results
 
-All in the namespace `TauCeti.SeibergWitten`:
+All in the namespace TauCeti.SeibergWitten:
 
-* `neg_laplaceBeltrami_norm_sq_div_two_add_le_canonical`: the projected inequality for `|φ|²`.
-* `neg_laplaceBeltrami_norm_sq_div_two_add_le_complement`: the projected inequality for `|β|²`.
-* `norm_sq_le_div_mul_one_sub_add_div_sq_of_roughLaplacian_add_eq_zero`: Taubes's bound
-  `|β|² ≤ (4 c² / r) (1 - |φ|²) + O(r⁻²)` for solutions of the vector equation on a closed
-  manifold.
+* {forward (full := TauCeti.SeibergWitten.neg_laplaceBeltrami_norm_sq_div_two_add_le_canonical)}`neg_laplaceBeltrami_norm_sq_div_two_add_le_canonical`:
+  the projected inequality for $`|\varphi|^2`.
+* {forward (full := TauCeti.SeibergWitten.neg_laplaceBeltrami_norm_sq_div_two_add_le_complement)}`neg_laplaceBeltrami_norm_sq_div_two_add_le_complement`:
+  the projected inequality for $`|\beta|^2`.
+* {forward (full := TauCeti.SeibergWitten.norm_sq_le_div_mul_one_sub_add_div_sq_of_roughLaplacian_add_eq_zero)}`norm_sq_le_div_mul_one_sub_add_div_sq_of_roughLaplacian_add_eq_zero`:
+  Taubes's bound $`|\beta|^2 \le (4 c^2 / r) (1 - |\varphi|^2) + O(r^{-2})` for solutions of the
+  vector equation on a closed manifold.
 
 Integrated over a closed manifold, where the Laplacian drops out, the two inequalities give
-Taubes's `L²` bounds on the derivatives of the two components of solutions
-(`TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.EnergyBound`).
+Taubes's $`L^2` bounds on the derivatives of the two components of solutions
+({module -checked}`TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.EnergyBound`).
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 2.
-* C. H. Taubes, *The Seiberg–Witten invariants and symplectic forms*, Math. Res. Lett. 1 (1994),
+* C. H. Taubes, _The Seiberg–Witten invariants and symplectic forms_, Math. Res. Lett. 1 (1994),
   809–822.
 -/
 
@@ -103,9 +118,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {P : Π x : M, V x →L[ℝ] V x} {φ β ρ : Π x : M, V x} {r K c₁ c₂ : ℝ}
 
 omit [IsContMDiffRiemannianBundle I ∞ F V] in
-/-- **The commutator of the rough Laplacian with `P`, paired with a vector.** For a smooth section
-`s` and a vector `w`, the pairing of `∇*∇(P s) - P (∇*∇s)` with `w` is at most
-`|w| (|∇*∇P| |s| + 2 n |∇P| |∇s|)`. -/
+/-- *The commutator of the rough Laplacian with {lean}`P`, paired with a vector.* For a smooth
+section {lean}`s` and a vector {lean}`w`, the pairing of
+$`\nabla\cdot\nabla(P(s)) - P(\nabla\cdot\nabla s)` with {lean}`w` is at most
+$`|w| (|\nabla^*\nabla P| |s| + 2 n |\nabla P| |\nabla s|)`. -/
 private theorem inner_roughLaplacian_clm_apply_sub_le
     (hP : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] F)) ∞
       (fun y ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun z ↦ V z →L[ℝ] V z) y (P y)))
@@ -124,7 +140,8 @@ private theorem inner_roughLaplacian_clm_apply_sub_le
   · exact hP₁ x
 
 omit [IsContMDiffRiemannianBundle I ∞ F V] in
-/-- The bounds `|∇P| ≤ c₁` and `|∇*∇P| ≤ c₂` at a point force `0 ≤ c₁` and `0 ≤ c₂`. -/
+/-- The bounds $`|\nabla P| \le c_1` and $`|\nabla\cdot\nabla P| \le c_2` at a point force
+$`0 \le c_1` and $`0 \le c_2`. -/
 private theorem nonneg_of_norm_hom_le
     (hP₁ : ∀ x, ‖cov.hom cov P x‖ ≤ c₁)
     (hP₂ : ∀ x, ‖(cov.hom cov).roughLaplacian (leviCivitaConnection I M) P x‖ ≤ c₂) (x : M) :
@@ -132,8 +149,8 @@ private theorem nonneg_of_norm_hom_le
   ⟨(ContinuousLinearMap.opNorm_nonneg _).trans (hP₁ x), (norm_nonneg _).trans (hP₂ x)⟩
 
 omit [TopologicalSpace M] [T2Space M] in
-/-- The forcing term `ρ`, with `|ρ| ≤ K |φ + β|`, pairs with a vector `w` to at least
-`-K (|φ| + |β|) |w|`. -/
+/-- The forcing term {lean}`ρ`, with $`|\rho| \le K |\varphi + \beta|`, pairs with a vector
+{lean}`w` to at least $`-K (|\varphi| + |\beta|) |w|`. -/
 private theorem neg_mul_le_inner_of_norm_le (hK : 0 ≤ K)
     (hρ : ∀ x, ‖ρ x‖ ≤ K * ‖φ x + β x‖) (x : M) (w : V x) :
     -(K * (‖φ x‖ + ‖β x‖) * ‖w‖) ≤ ⟪ρ x, w⟫ := by
@@ -156,8 +173,8 @@ include hcov hP hPadj hP₁ hP₂ hφ hβ hPφ hPβ hK hρ heq
 
 omit [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V I] [IsContMDiffRiemannianBundle I ∞ F V]
   hcov hP hPadj hP₁ hP₂ hPφ hPβ hK hρ in
-/-- The pairing of the equation with a vector `w`, with the rough Laplacian of `χ = φ + β` split
-into those of `φ` and `β`. -/
+/-- The pairing of the equation with a vector {lean}`w`, with the rough Laplacian of
+$`\chi = \varphi + \beta` split into those of {lean}`φ` and {lean}`β`. -/
 private theorem inner_roughLaplacian_add (x : M) (w : V x) :
     ⟪cov.roughLaplacian (leviCivitaConnection I M) φ x, w⟫ +
         ⟪cov.roughLaplacian (leviCivitaConnection I M) β x, w⟫ +
@@ -167,13 +184,14 @@ private theorem inner_roughLaplacian_add (x : M) (w : V x) :
   simpa only [roughLaplacian_add _ _ hφ hβ, inner_add_left, inner_smul_left, inner_zero_left,
     RCLike.conj_to_real] using h
 
-/-- **The projected Weitzenböck inequality for the canonical component.** If `χ = φ + β` solves
-`∇*∇χ + (r / 4) (|χ|² - 1) χ + (r / 2) β + ρ = 0` with `|ρ| ≤ K |χ|`, where `P φ = φ` and
-`P β = 0` for a smooth field `P` of self-adjoint endomorphisms with `|∇P| ≤ c₁` and
-`|∇*∇P| ≤ c₂`, then
-`-Δ|φ|² / 2 + |∇φ|²_HS + (r / 4) (|φ|² + |β|² - 1) |φ|² ≤ c |φ| (|∇β| + |φ| + |β|)`
-with `c = 2 n c₁ + c₂ + K`, `n = dim M`, where `|∇φ|²_HS = ⟪∇φ, ∇φ⟫` is the squared
-Hilbert–Schmidt norm and `|∇β|` the operator norm. -/
+/-- *The projected Weitzenböck inequality for the canonical component.* If $`\chi = \varphi + \beta`
+solves $`\nabla^*\nabla\chi + (r / 4) (|\chi|^2 - 1) \chi + (r / 2) \beta + \rho = 0` with
+$`|\rho| \le K |\chi|`, where $`P \varphi = \varphi` and $`P \beta = 0` for a smooth field {lean}`P`
+of self-adjoint endomorphisms with $`|\nabla P| \le c_1` and $`|\nabla\cdot\nabla P| \le c_2`, then
+$`-\Delta|\varphi|^2 / 2 + |\nabla\varphi|^2_{HS} + (r / 4) (|\varphi|^2 + |\beta|^2 - 1) |\varphi|^2 \le c |\varphi| (|\nabla\beta| + |\varphi| + |\beta|)`
+with $`c = 2 n c_1 + c_2 + K`, $`n = \dim M`, where
+$`|\nabla\varphi|^2_{HS} = \langle \nabla\varphi, \nabla\varphi \rangle` is the squared
+Hilbert–Schmidt norm and $`|\nabla\beta|` the operator norm. -/
 theorem neg_laplaceBeltrami_norm_sq_div_two_add_le_canonical (x : M) :
     -laplaceBeltrami I (fun y ↦ ‖φ y‖ ^ 2) x / 2 + cov.innerCovariantDerivative φ φ x +
         r / 4 * (‖φ x‖ ^ 2 + ‖β x‖ ^ 2 - 1) * ‖φ x‖ ^ 2 ≤
@@ -204,11 +222,12 @@ theorem neg_laplaceBeltrami_norm_sq_div_two_add_le_canonical (x : M) :
     mul_nonneg (mul_nonneg hK (norm_nonneg (φ x))) (norm_nonneg (cov β x)),
     (Nat.cast_nonneg (finrank ℝ E) : (0 : ℝ) ≤ finrank ℝ E)]
 
-/-- **The projected Weitzenböck inequality for the complementary component.** Under the hypotheses
-of `TauCeti.SeibergWitten.neg_laplaceBeltrami_norm_sq_div_two_add_le_canonical`,
-`-Δ|β|² / 2 + |∇β|²_HS + (r / 4) (|φ|² + |β|² + 1) |β|² ≤ c |β| (|∇φ| + |φ| + |β|)`
-with `c = 2 n c₁ + c₂ + K`, `n = dim M`, where `|∇β|²_HS = ⟪∇β, ∇β⟫` is the squared
-Hilbert–Schmidt norm and `|∇φ|` the operator norm. -/
+/-- *The projected Weitzenböck inequality for the complementary component.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.neg_laplaceBeltrami_norm_sq_div_two_add_le_canonical`,
+$`-\Delta|\beta|^2 / 2 + |\nabla\beta|^2_{HS} + (r / 4) (|\varphi|^2 + |\beta|^2 + 1) |\beta|^2 \le c |\beta| (|\nabla\varphi| + |\varphi| + |\beta|)`
+with $`c = 2 n c_1 + c_2 + K`, $`n = \dim M`, where
+$`|\nabla\beta|^2_{HS} = \langle \nabla\beta, \nabla\beta \rangle` is the squared Hilbert–Schmidt
+norm and $`|\nabla\varphi|` the operator norm. -/
 theorem neg_laplaceBeltrami_norm_sq_div_two_add_le_complement (x : M) :
     -laplaceBeltrami I (fun y ↦ ‖β y‖ ^ 2) x / 2 + cov.innerCovariantDerivative β β x +
         r / 4 * (‖φ x‖ ^ 2 + ‖β x‖ ^ 2 + 1) * ‖β x‖ ^ 2 ≤
@@ -236,11 +255,12 @@ theorem neg_laplaceBeltrami_norm_sq_div_two_add_le_complement (x : M) :
     mul_nonneg (mul_nonneg hK (norm_nonneg (β x))) (norm_nonneg (cov φ x)),
     (Nat.cast_nonneg (finrank ℝ E) : (0 : ℝ) ≤ finrank ℝ E)]
 
-/-- **Taubes's bound `|β|² ≤ (4 c² / r) (1 - |φ|²) + O(r⁻²)` from the vector equation.** On a closed
-Riemannian manifold, under the hypotheses of
-`TauCeti.SeibergWitten.neg_laplaceBeltrami_norm_sq_div_two_add_le_canonical`, for every
-`c ≥ 2 n c₁ + c₂ + K` and `r ≥ max 1 (max (32 c) (c² + 8 c))`,
-`|β|² ≤ (4 c² / r) (1 - |φ|²) + (128 c² + 128 c³ + 4 c⁴ + 64 c⁶) / r²` everywhere. -/
+/-- *Taubes's bound $`|\beta|^2 \le (4 c^2 / r) (1 - |\varphi|^2) + O(r^{-2})` from the vector
+equation.* On a closed Riemannian manifold, under the hypotheses of
+{name}`TauCeti.SeibergWitten.neg_laplaceBeltrami_norm_sq_div_two_add_le_canonical`, for every
+$`c \ge 2 n c_1 + c_2 + K` and $`r \ge \max 1 (\max (32 c) (c^2 + 8 c))`,
+$`|\beta|^2 \le (4 c^2 / r) (1 - |\varphi|^2) + (128 c^2 + 128 c^3 + 4 c^4 + 64 c^6) / r^2`
+everywhere. -/
 theorem norm_sq_le_div_mul_one_sub_add_div_sq_of_roughLaplacian_add_eq_zero [CompactSpace M]
     [I.Boundaryless] {c : ℝ} (hc : 2 * finrank ℝ E * c₁ + c₂ + K ≤ c) (hr1 : 1 ≤ r)
     (hr32 : 32 * c ≤ r) (hrK : c ^ 2 + 8 * c ≤ r) (x : M) :

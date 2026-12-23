@@ -28,72 +28,81 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.Laplacian
 import TauCeti.Geometry.Symplectic.Complex.InnerProductSpace
 import TauCeti.Topology.Algebra.Module.Alternating.Basic
 import TauCeti.Topology.Algebra.Module.LocalFactorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The argument principle for the cutoff current of a holomorphic pair
 
-Let `(a, α)` be an abelian Higgs pair on the plane: an imaginary connection form `a = i b` and a
-section `α : ℂ → ℂ`, holomorphic for `a`, `∂bar_a α = 0`. Its cutoff current
-`Θ = i F_a + d(χ(|α|²) τ)` (`TauCeti.SeibergWitten.cutoffCurrent`) is the current whose slices
-along the normal discs of a pseudoholomorphic curve locate the branches of the curve in Taubes's
-analysis of large-parameter Seiberg–Witten solutions, and the moments of its slices define the
-Newton polynomial whose roots are the branches. This file shows that, when `α` is in the vacuum
-region `|α|² > c` outside a compact set, the harmonic moments of `Θ` on the frame `(1, i)` are
-exactly those of `2π` times the counting measure of the zeros of `α`:
+Let $`(a, \alpha)` be an abelian Higgs pair on the plane: an imaginary connection form $`a = i b`
+and a section $`\alpha : \mathbb{C} \to \mathbb{C}`, holomorphic for $`a`,
+$`\partial\operatorname{bar}_a(\alpha) = 0`. Its cutoff current
+$`\Theta = i F_a + d(\chi(|\alpha|^2) \tau)` ({name}`TauCeti.SeibergWitten.cutoffCurrent`) is the
+current whose slices along the normal discs of a pseudoholomorphic curve locate the branches of the
+curve in Taubes's analysis of large-parameter Seiberg–Witten solutions, and the moments of its
+slices define the Newton polynomial whose roots are the branches. This file shows that, when
+$`\alpha` is in the vacuum region $`|\alpha|^2 > c` outside a compact set, the harmonic moments of
+$`\Theta` on the frame $`(1, i)` are exactly those of $`2\pi` times the counting measure of the
+zeros of $`\alpha`:
 
-`∫ g Θ(1, i) = 2π ∑_{a ∈ D} g(a)`
+$`\int g \, \Theta(1, i) = 2\pi \sum_{a \in D} g(a)`
 
-for every smooth harmonic `g`, where `D` is the zero divisor of `α`
-(`TauCeti.SeibergWitten.integral_mul_cutoffCurrent_apply_one_I_eq`). So the slice moments of the
-cutoff current of a holomorphic pair are the power sums of its zeros
-(`TauCeti.SeibergWitten.integral_cutoffCurrent_apply_one_I_smul_eval_eq`), and its Newton
-polynomial is `∏_{a ∈ D} (W - a)`. No curvature equation is assumed: the curvature `i F_a` enters
-the current and the Laplacian of `log |α|²` with opposite signs and cancels.
+for every smooth harmonic $`g`, where $`D` is the zero divisor of $`\alpha`
+({forward}`TauCeti.SeibergWitten.integral_mul_cutoffCurrent_apply_one_I_eq`). So the slice moments
+of the cutoff current of a holomorphic pair are the power sums of its zeros
+({forward}`TauCeti.SeibergWitten.integral_cutoffCurrent_apply_one_I_smul_eval_eq`), and its Newton
+polynomial is $`\prod_{a \in D} (W - a)`. No curvature equation is assumed: the curvature $`i F_a`
+enters the current and the Laplacian of $`\log |\alpha|^2` with opposite signs and cancels.
 
-* **The zeros.** Since `∂bar_a α = ∂bar α + c α` with `c` the `(0,1)` part of `a`
-  (`TauCeti.SeibergWitten.covariantDBar_ofComplexModule_apply`), the section solves a scalar
-  equation `∂bar α = -c α`, so by the similarity principle it factors near each point as
-  `(w - z) ^ n * v(w)` with `v` as regular as `b` and `v(z) ≠ 0`
-  (`TauCeti.SeibergWitten.exists_contDiffAt_eq_pow_mul_of_covariantDBar_eq_zero`), and a
-  factorization with a factor only continuous at `z` has a `Cᵏ` factor with the same exponent
-  (`TauCeti.SeibergWitten.exists_contDiffAt_eq_pow_mul_of_covariantDBar_eq_zero_of_continuousAt`).
-  In particular its zeros are isolated, so a section without zeros near infinity has finitely
-  many.
-* **`log |α|²`.** Away from the zeros, `Δ log |α|² = 2 db(1, i)`
-  (`TauCeti.SeibergWitten.laplacian_log_norm_sq_eq_two_mul_extDeriv_apply_one_I`), and across
-  them, as distributions, `Δ log |α|² = 2 db(1, i) + 4π ∑_{a ∈ D} δ_a`
-  (`TauCeti.SeibergWitten.integral_laplacian_mul_log_norm_sq_of_covariantDBar_eq_zero`).
-* **The cutoff current.** Since `∂bar_a α = 0`, the cutoff phase form is `d^c H(|α|²)` for the
-  modulus potential `H` (`TauCeti.SeibergWitten.cutoffPhaseForm_eq_twistedDifferential_add`), so
-  `Θ(1, i) = -db(1, i) + Δ(H ∘ |α|²) / 2`
-  (`TauCeti.SeibergWitten.cutoffCurrent_apply_one_I_eq_neg_add_laplacian`).
-* **The moments.** Against a cutoff `ψ` equal to `1` on a disc outside which `|α|² > c`, Green's
-  identity moves `Δ(H ∘ |α|²) / 2` onto `Δ(ψ g)`, which vanishes where `ψ = 1`; elsewhere
-  `H(s) = log s` (`TauCeti.SeibergWitten.modulusPotential_eq_log`), and the distributional identity
-  for `log |α|²` cancels the curvature term against the zeros.
+* *The zeros.* Since
+  $`\partial\operatorname{bar}_a(\alpha) = \partial\operatorname{bar}(\alpha) + c \alpha` with $`c`
+  the $`(0,1)` part of $`a` ({name}`TauCeti.SeibergWitten.covariantDBar_ofComplexModule_apply`), the
+  section solves a scalar equation $`\partial\operatorname{bar}(\alpha) = -c(\alpha)`, so by the
+  similarity principle it factors near each point as $`(w - z)^n \cdot v(w)` with $`v` as regular as
+  $`b` and $`v(z) \ne 0`
+  ({forward}`TauCeti.SeibergWitten.exists_contDiffAt_eq_pow_mul_of_covariantDBar_eq_zero`), and a
+  factorization with a factor only continuous at $`z` has a $`C^k` factor with the same exponent
+  ({forward}`TauCeti.SeibergWitten.exists_contDiffAt_eq_pow_mul_of_covariantDBar_eq_zero_of_continuousAt`).
+  In particular its zeros are isolated, so a section without zeros near infinity has finitely many.
+* *$`\log |\alpha|^2`.* Away from the zeros, $`\Delta \log |\alpha|^2 = 2 \, db(1, i)`
+  ({forward}`TauCeti.SeibergWitten.laplacian_log_norm_sq_eq_two_mul_extDeriv_apply_one_I`), and
+  across them, as distributions,
+  $`\Delta \log |\alpha|^2 = 2 \, db(1, i) + 4\pi \sum_{a \in D} \delta_a`
+  ({forward}`TauCeti.SeibergWitten.integral_laplacian_mul_log_norm_sq_of_covariantDBar_eq_zero`).
+* *The cutoff current.* Since $`\partial\operatorname{bar}_a(\alpha) = 0`, the cutoff phase form is
+  $`d^c H(|\alpha|^2)` for the modulus potential $`H`
+  ({name}`TauCeti.SeibergWitten.cutoffPhaseForm_eq_twistedDifferential_add`), so
+  $`\Theta(1, i) = -db(1, i) + \Delta(H \circ |\alpha|^2) / 2`
+  ({forward}`TauCeti.SeibergWitten.cutoffCurrent_apply_one_I_eq_neg_add_laplacian`).
+* *The moments.* Against a cutoff $`\psi` equal to $`1` on a disc outside which $`|\alpha|^2 > c`,
+  Green's identity moves $`\Delta(H \circ |\alpha|^2) / 2` onto $`\Delta(\psi g)`, which vanishes
+  where $`\psi = 1`; elsewhere $`H(s) = \log s`
+  ({name}`TauCeti.SeibergWitten.modulusPotential_eq_log`), and the distributional identity for
+  $`\log |\alpha|^2` cancels the curvature term against the zeros.
 
 For a plane vortex this gives the moments of its cutoff current
-(`TauCeti.Vortex.integral_mul_cutoffCurrent_connectionForm_eq`).
+({name (scope := "TauCeti.Analysis.PDE.Vortex.CutoffCurrent")}`TauCeti.Vortex.integral_mul_cutoffCurrent_connectionForm_eq`).
 
 ## Main results
 
-* `TauCeti.SeibergWitten.exists_contDiffAt_eq_pow_mul_of_covariantDBar_eq_zero`: local
+* {forward}`TauCeti.SeibergWitten.exists_contDiffAt_eq_pow_mul_of_covariantDBar_eq_zero`: local
   factorization of a holomorphic section at its zeros.
-* `TauCeti.SeibergWitten.integral_laplacian_mul_log_norm_sq_of_covariantDBar_eq_zero`:
-  `Δ log |α|² = 2 db(1, i) + 4π ∑_{a ∈ D} δ_a`.
-* `TauCeti.SeibergWitten.cutoffCurrent_apply_one_I_eq_neg_add_laplacian`:
-  `Θ(1, i) = -db(1, i) + Δ(H ∘ |α|²) / 2`.
-* `TauCeti.SeibergWitten.integral_mul_cutoffCurrent_apply_one_I_eq`: the harmonic moments of the
-  cutoff current are those of `2π` times the counting measure of the zeros.
-* `TauCeti.SeibergWitten.integral_cutoffCurrent_apply_one_I`: its flux is `2π |D|`.
-* `TauCeti.SeibergWitten.integral_cutoffCurrent_apply_one_I_smul_eval_eq`: its moments against
-  complex polynomials.
+* {forward}`TauCeti.SeibergWitten.integral_laplacian_mul_log_norm_sq_of_covariantDBar_eq_zero`:
+  $`\Delta \log |\alpha|^2 = 2 \, db(1, i) + 4\pi \sum_{a \in D} \delta_a`.
+* {forward}`TauCeti.SeibergWitten.cutoffCurrent_apply_one_I_eq_neg_add_laplacian`:
+  $`\Theta(1, i) = -db(1, i) + \Delta(H \circ |\alpha|^2) / 2`.
+* {forward}`TauCeti.SeibergWitten.integral_mul_cutoffCurrent_apply_one_I_eq`: the harmonic moments
+  of the cutoff current are those of $`2\pi` times the counting measure of the zeros.
+* {forward}`TauCeti.SeibergWitten.integral_cutoffCurrent_apply_one_I`: its flux is $`2\pi |D|`.
+* {forward}`TauCeti.SeibergWitten.integral_cutoffCurrent_apply_one_I_smul_eval_eq`: its moments
+  against complex polynomials.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
 -/
 
@@ -110,8 +119,8 @@ variable {b : ℂ → ℂ [⋀^Fin 1]→L[ℝ] ℝ} {α : ℂ → ℂ} {χ : ℝ
 
 /-! ### The zeros of a holomorphic section -/
 
-/-- A section holomorphic for the connection `i b` solves the scalar equation `∂bar α = -c α`,
-where `c` is the `(0,1)` part of `i b`. -/
+/-- A section holomorphic for the connection $`i b` solves the scalar equation
+$`\partial\operatorname{bar}(\alpha) = -c(\alpha)`, where $`c` is the $`(0,1)` part of $`i b`. -/
 private theorem conjWirtingerDeriv_apply_one_eq_neg_mul {w : ℂ}
     (h : covariantDBar (AlmostComplexStructure.ofComplexModule ℂ) b α w = 0) :
     conjWirtingerDeriv α w 1 = -connectionZeroOneForm b w 1 * α w := by
@@ -119,9 +128,10 @@ private theorem conjWirtingerDeriv_apply_one_eq_neg_mul {w : ℂ}
   rw [h, zero_apply] at this
   linear_combination -this
 
-/-- **Local factorization of a holomorphic section.** Let `α` be differentiable and holomorphic for
-the `Cᵏ` connection `i b`, `k ≥ 1`, and not identically zero. Then near every point `z`,
-`α(w) = (w - z) ^ n * v(w)` for some `n` and some `v` of class `Cᵏ` at `z` with `v(z) ≠ 0`. -/
+/-- *Local factorization of a holomorphic section.* Let {lean}`α` be differentiable and holomorphic
+for the $`C^k` connection $`i b`, $`k \ge 1`, and not identically zero. Then near every point
+{lean}`z`, $`\alpha(w) = (w - z)^n \cdot v(w)` for some $`n` and some $`v` of class $`C^k` at
+{lean}`z` with $`v(z) \ne 0`. -/
 theorem exists_contDiffAt_eq_pow_mul_of_covariantDBar_eq_zero {k : ℕ∞} (hk : 1 ≤ k)
     (hb : ContDiff ℝ k b) (hα : Differentiable ℝ α)
     (hdbar : ∀ w, covariantDBar (AlmostComplexStructure.ofComplexModule ℂ) b α w = 0)
@@ -138,10 +148,10 @@ theorem exists_contDiffAt_eq_pow_mul_of_covariantDBar_eq_zero {k : ℕ∞} (hk :
     (not_eventually_eq_zero_of_conjWirtingerDeriv_apply_one_eq_mul hk isOpen_univ
       isPreconnected_univ ha hα.differentiableOn heq (by simpa using hne) (mem_univ z))
 
-/-- **`Cᵏ` factors with a prescribed exponent.** Let `α` be differentiable and holomorphic for the
-`Cᵏ` connection `i b`, `k ≥ 1`. A local factorization `α(w) = (w - z) ^ n * v(w)` with `v` only
-continuous at `z` and `v(z) ≠ 0` can be replaced by one with the same exponent and a factor of
-class `Cᵏ` at `z`. -/
+/-- *$`C^k` factors with a prescribed exponent.* Let {lean}`α` be differentiable and holomorphic for
+the $`C^k` connection $`i b`, $`k \ge 1`. A local factorization $`\alpha(w) = (w - z)^n \cdot v(w)`
+with $`v` only continuous at {lean}`z` and $`v(z) \ne 0` can be replaced by one with the same
+exponent and a factor of class $`C^k` at {lean}`z`. -/
 theorem exists_contDiffAt_eq_pow_mul_of_covariantDBar_eq_zero_of_continuousAt {k : ℕ∞}
     (hk : 1 ≤ k) (hb : ContDiff ℝ k b) (hα : Differentiable ℝ α)
     (hdbar : ∀ w, covariantDBar (AlmostComplexStructure.ofComplexModule ℂ) b α w = 0) {z : ℂ}
@@ -151,8 +161,8 @@ theorem exists_contDiffAt_eq_pow_mul_of_covariantDBar_eq_zero_of_continuousAt {k
     (contDiffOn_connectionZeroOneForm_apply hb.contDiffOn 1).neg hα.differentiableOn
     (fun w _ ↦ conjWirtingerDeriv_apply_one_eq_neg_mul (hdbar w)) (mem_univ z) hn
 
-/-- A differentiable section holomorphic for a `C²` connection, with a zero multiplicity function,
-is `C²`: near every point it is a power of `w - z` times a `C²` factor. -/
+/-- A differentiable section holomorphic for a $`C^2` connection, with a zero multiplicity function,
+is $`C^2`: near every point it is a power of $`w - z` times a $`C^2` factor. -/
 private theorem contDiff_of_isZeroMultiplicity (hb : ContDiff ℝ 2 b) (hα : Differentiable ℝ α)
     (hdbar : ∀ w, covariantDBar (AlmostComplexStructure.ofComplexModule ℂ) b α w = 0)
     {n : ℂ → ℕ} (hn : IsZeroMultiplicity α n) : ContDiff ℝ 2 α :=
@@ -163,10 +173,11 @@ private theorem contDiff_of_isZeroMultiplicity (hb : ContDiff ℝ 2 b) (hα : Di
       ((contDiffAt_id (𝕜 := ℝ)).sub contDiffAt_const).pow (n z)
     exact (hp.mul hv).congr_of_eventuallyEq hfac
 
-/-! ### The Laplacian of `log |α|²` -/
+/-! ### The Laplacian of $`\log |\alpha|^2` -/
 
-/-- **The Laplacian of `log |α|²` off the zeros.** At a point `z` where `α` is `C²` and nonzero and
-holomorphic nearby for the connection `i b`, `Δ log |α|² = 2 db(1, i)`. -/
+/-- *The Laplacian of $`\log |\alpha|^2` off the zeros.* At a point {lean}`z` where {lean}`α` is
+$`C^2` and nonzero and holomorphic nearby for the connection $`i b`,
+$`\Delta \log |\alpha|^2 = 2 \, db(1, i)`. -/
 theorem laplacian_log_norm_sq_eq_two_mul_extDeriv_apply_one_I {z : ℂ} (hα : ContDiffAt ℝ 2 α z)
     (hz : α z ≠ 0)
     (hdbar : ∀ᶠ w in 𝓝 z, covariantDBar (AlmostComplexStructure.ofComplexModule ℂ) b α w = 0) :
@@ -180,10 +191,12 @@ theorem laplacian_log_norm_sq_eq_two_mul_extDeriv_apply_one_I {z : ℂ} (hα : C
   rw [ContinuousAlternatingMap.apply_vecCons_neg_right, ContinuousAlternatingMap.apply_vecCons_swap]
   ring
 
-/-- **The distributional Laplacian of `log |α|²` for a holomorphic section.** Let `α` be
-differentiable, holomorphic for a `C²` connection `i b`, with finitely many zeros and zero
-multiplicities `n`. Then `Δ log |α|² = 2 db(1, i) + 4π ∑ n_z δ_z` as distributions: for every test
-function `φ`, `∫ Δφ log |α|² = 2 ∫ φ db(1, i) + 4π ∑ᶠ z, n_z φ(z)`. -/
+/-- *The distributional Laplacian of $`\log |\alpha|^2` for a holomorphic section.* Let {lean}`α` be
+differentiable, holomorphic for a $`C^2` connection $`i b`, with finitely many zeros and zero
+multiplicities {lean}`n`. Then $`\Delta \log |\alpha|^2 = 2 \, db(1, i) + 4\pi \sum n_z \delta_z` as
+distributions: for every test function {lean}`φ`,
+$`\int \Delta\varphi \, \log |\alpha|^2 = 2 \int \varphi \, db(1, i) + 4\pi \sum_z n_z \varphi(z)`.
+-/
 theorem integral_laplacian_mul_log_norm_sq_of_covariantDBar_eq_zero (hb : ContDiff ℝ 2 b)
     (hα : Differentiable ℝ α)
     (hdbar : ∀ w, covariantDBar (AlmostComplexStructure.ofComplexModule ℂ) b α w = 0)
@@ -205,8 +218,8 @@ theorem integral_laplacian_mul_log_norm_sq_of_covariantDBar_eq_zero (hb : ContDi
 
 /-! ### The cutoff current of a holomorphic section -/
 
-/-- The modulus potential `H(|α|²)` of a `C²` section is `C²`, for a `C¹` cutoff vanishing near
-`0`. -/
+/-- The modulus potential $`H(|\alpha|^2)` of a $`C^2` section is $`C^2`, for a $`C^1` cutoff
+vanishing near $`0`. -/
 private theorem contDiff_modulusPotential_normSq (hα : ContDiff ℝ 2 α) (hχ : ContDiff ℝ 1 χ)
     (hχ₀ : χ =ᶠ[𝓝 0] 0) : ContDiff ℝ 2 fun w ↦ modulusPotential χ (normSq (α w)) := by
   have hs : ContDiff ℝ 2 fun w ↦ normSq (α w) := by
@@ -214,10 +227,11 @@ private theorem contDiff_modulusPotential_normSq (hα : ContDiff ℝ 2 α) (hχ 
     exact (contDiff_norm_sq ℝ).comp hα
   exact (contDiff_modulusPotential_of_contDiff (n := 1) hχ hχ₀).comp hs
 
-/-- **The cutoff current of a holomorphic section as a Laplacian.** Let `α` be `C²` and
-holomorphic near `z` for the connection `i b`. With the modulus potential
-`H(s) = ∫₁ˢ χ(t) / t dt`, `Θ(1, i) = -db(1, i) + Δ(H ∘ |α|²) / 2` at `z`: since `∂bar_a α = 0`, the
-cutoff phase form is `d^c H(|α|²)`, and `d d^c f (1, i) = Δ f / 2` on the plane. -/
+/-- *The cutoff current of a holomorphic section as a Laplacian.* Let {lean}`α` be $`C^2` and
+holomorphic near {lean}`z` for the connection $`i b`. With the modulus potential
+$`H(s) = \int_1^s \chi(t) / t \, dt`, $`\Theta(1, i) = -db(1, i) + \Delta(H \circ |\alpha|^2) / 2`
+at {lean}`z`: since $`\partial\operatorname{bar}_a(\alpha) = 0`, the cutoff phase form is
+$`d^c H(|\alpha|^2)`, and $`d d^c f (1, i) = \Delta f / 2` on the plane. -/
 theorem cutoffCurrent_apply_one_I_eq_neg_add_laplacian (hα : ContDiff ℝ 2 α) {z : ℂ}
     (hdbar : ∀ᶠ w in 𝓝 z, covariantDBar (AlmostComplexStructure.ofComplexModule ℂ) b α w = 0)
     (hχ : ContDiff ℝ 1 χ) (hχ₀ : χ =ᶠ[𝓝 0] 0) :
@@ -256,9 +270,10 @@ private theorem exists_pos_forall_lt_of_eventually {c : ℝ}
   refine ⟨max ρ 1, by positivity, fun z hz ↦ hKs fun hzK ↦ ?_⟩
   linarith [mem_ball_zero_iff.1 (hρ hzK), le_max_left ρ 1]
 
-/-- **The cutoff current against a test function.** For a holomorphic `C²` section and a smooth
-compactly supported `φ`, `∫ φ Θ(1, i) = -∫ φ db(1, i) + (1 / 2) ∫ Δφ H(|α|²)`, by Green's
-identity. -/
+/-- *The cutoff current against a test function.* For a holomorphic $`C^2` section and a smooth
+compactly supported {lean}`φ`,
+$`\int \varphi \, \Theta(1, i) = -\int \varphi \, db(1, i) + (1 / 2) \int \Delta\varphi \, H(|\alpha|^2)`,
+by Green's identity. -/
 private theorem integral_mul_cutoffCurrent_apply_one_I_eq_add (hα : ContDiff ℝ 2 α)
     (hb : ContDiff ℝ 1 b)
     (hdbar : ∀ w, covariantDBar (AlmostComplexStructure.ofComplexModule ℂ) b α w = 0)
@@ -289,12 +304,13 @@ private theorem integral_mul_cutoffCurrent_apply_one_I_eq_add (hα : ContDiff �
       rw [integral_sub (hint₂.const_mul 2⁻¹) hint₁, integral_const_mul, ← hgreen]
       ring
 
-/-- **The harmonic moments of the cutoff current of a holomorphic section.** Let `α` be a
-differentiable section, holomorphic for a `C²` connection `i b`, with zero divisor `D`, and let
-`χ` be a `C¹` cutoff vanishing near `0` and equal to `1` on `(c, ∞)` with `c < 1`. If `|α|² > c`
-outside a compact set, then for every smooth harmonic weight `g`,
-`∫ g Θ(1, i) = 2π ∑_{a ∈ D} g(a)`: the normalized cutoff current `Θ(1, i) / 2π` has the same
-harmonic moments as the counting measure of the zeros of `α`. -/
+/-- *The harmonic moments of the cutoff current of a holomorphic section.* Let {lean}`α` be a
+differentiable section, holomorphic for a $`C^2` connection $`i b`, with zero divisor {lean}`D`, and
+let {lean}`χ` be a $`C^1` cutoff vanishing near $`0` and equal to $`1` on $`(c, \infty)` with
+$`c < 1`. If $`|\alpha|^2 > c` outside a compact set, then for every smooth harmonic weight
+{lean}`g`, $`\int g \, \Theta(1, i) = 2\pi \sum_{a \in D} g(a)`: the normalized cutoff current
+$`\Theta(1, i) / 2\pi` has the same harmonic moments as the counting measure of the zeros of
+{lean}`α`. -/
 theorem integral_mul_cutoffCurrent_apply_one_I_eq (hb : ContDiff ℝ 2 b) (hα : Differentiable ℝ α)
     (hdbar : ∀ w, covariantDBar (AlmostComplexStructure.ofComplexModule ℂ) b α w = 0)
     {D : Multiset ℂ} (hD : IsZeroMultiplicity α (D.count ·)) (hχ : ContDiff ℝ 1 χ)
@@ -350,9 +366,9 @@ theorem integral_mul_cutoffCurrent_apply_one_I_eq (hb : ContDiff ℝ 2 b) (hα :
     (ψ.contDiff.mul hg) ψ.hasCompactSupport.mul_right, hE, hlog, hsum]
   ring
 
-/-- **The flux of the cutoff current of a holomorphic section** is `2π` times the number of its
-zeros, counted with multiplicity: `∫ Θ(1, i) = 2π |D|`, under the hypotheses of
-`TauCeti.SeibergWitten.integral_mul_cutoffCurrent_apply_one_I_eq`. -/
+/-- *The flux of the cutoff current of a holomorphic section* is $`2\pi` times the number of its
+zeros, counted with multiplicity: $`\int \Theta(1, i) = 2\pi |D|`, under the hypotheses of
+{name}`TauCeti.SeibergWitten.integral_mul_cutoffCurrent_apply_one_I_eq`. -/
 theorem integral_cutoffCurrent_apply_one_I (hb : ContDiff ℝ 2 b) (hα : Differentiable ℝ α)
     (hdbar : ∀ w, covariantDBar (AlmostComplexStructure.ofComplexModule ℂ) b α w = 0)
     {D : Multiset ℂ} (hD : IsZeroMultiplicity α (D.count ·)) (hχ : ContDiff ℝ 1 χ)
@@ -362,9 +378,9 @@ theorem integral_cutoffCurrent_apply_one_I (hb : ContDiff ℝ 2 b) (hα : Differ
   simpa using integral_mul_cutoffCurrent_apply_one_I_eq hb hα hdbar hD hχ hχ₀ hc hχ₁ hvac
     (g := fun _ ↦ 1) contDiff_const (by simp)
 
-/-- **The holomorphic moments of the cutoff current of a holomorphic section.** Under the
-hypotheses of `TauCeti.SeibergWitten.integral_mul_cutoffCurrent_apply_one_I_eq`, for every complex
-polynomial `P`, `∫ Θ(1, i) P = 2π ∑_{a ∈ D} P(a)`. -/
+/-- *The holomorphic moments of the cutoff current of a holomorphic section.* Under the hypotheses
+of {name}`TauCeti.SeibergWitten.integral_mul_cutoffCurrent_apply_one_I_eq`, for every complex
+polynomial {lean}`P`, $`\int \Theta(1, i) P = 2\pi \sum_{a \in D} P(a)`. -/
 theorem integral_cutoffCurrent_apply_one_I_smul_eval_eq (hb : ContDiff ℝ 2 b)
     (hα : Differentiable ℝ α)
     (hdbar : ∀ w, covariantDBar (AlmostComplexStructure.ofComplexModule ℂ) b α w = 0)

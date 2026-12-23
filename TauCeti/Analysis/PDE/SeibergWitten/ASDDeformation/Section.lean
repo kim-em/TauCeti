@@ -12,87 +12,97 @@ public import TauCeti.Geometry.Manifold.Riemannian.SelfDual.Eigenbundle
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Prod
 import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Leibniz
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Atiyah–Hitchin–Singer operator is elliptic
 
-On an oriented Riemannian four-manifold `(M, g, o)`, Taubes's deformation operator
-`δ₀(a) = (-d*a, √2 (da)⁺)` (`TauCeti.SeibergWitten.asdDeformationOperator`) maps smooth one-forms
-to pairs of a smooth function and a smooth self-dual two-form. This file places it, and every
-operator `L` with the same commutator with functions, in the theory of differential operators
-between sections of vector bundles (`TauCeti.differentialOperators`), as a map
+On an oriented Riemannian four-manifold $`(M, g, o)`, Taubes's deformation operator
+$`\delta_0(a) = (-d^*a, \sqrt{2}\,(da)^+)` ({name}`TauCeti.SeibergWitten.asdDeformationOperator`)
+maps smooth one-forms to pairs of a smooth function and a smooth self-dual two-form. This file
+places it, and every operator $`L` with the same commutator with functions, in the theory of
+differential operators between sections of vector bundles ({name}`TauCeti.differentialOperators`),
+as a map
 
-`Γ(Λ¹ T*M) → Γ(Λ⁰ T*M ⊕ Λ⁺)`,
+$`\Gamma(\Lambda^1(T)\cdot M) \to \Gamma(\Lambda^0(T)\cdot M \oplus \Lambda^+)`,
 
-and proves that it is a first-order elliptic operator (`TauCeti.IsSectionElliptic`) differing from
-`δ₀` by a bundle map. The operators `δ_t = (1 - t) δ₀ + t δ_ω` of the linear homotopy to the
-complex-linear part of `δ₀` are of this kind; they are treated in
-`TauCeti.Analysis.PDE.SeibergWitten.ComplexDeformation.Section`.
+and proves that it is a first-order elliptic operator ({name}`TauCeti.IsSectionElliptic`) differing
+from $`\delta_0` by a bundle map. The operators $`\delta_t = (1 - t) \delta_0 + t \delta_{\omega}`
+of the linear homotopy to the complex-linear part of $`\delta_0` are of this kind; they are treated
+in {module -checked}`TauCeti.Analysis.PDE.SeibergWitten.ComplexDeformation.Section`.
 
-**The bundles.** The self-dual two-forms are the sections of the rank-three subbundle `Λ⁺` of
-`Λ² T*M` (`TauCeti.selfDualSubspace`), whose bundle structures `TauCeti.selfDualFiberBundleTwo`,
-`TauCeti.selfDualVectorBundleTwo` and `TauCeti.selfDualContMDiffVectorBundleTwo` are used here as
-local instances. The target bundle is the direct sum
-`Λ⁰ T*M ×ᵇ Λ⁺`, whose smooth sections `TauCeti.SeibergWitten.DeformationTargetSection o` are
-identified with `Ω⁰(M) × Ω⁺(M)` by `TauCeti.SeibergWitten.deformationTargetSectionEquiv`. Its fibre
-at `x` is read in `ℝ × ⋀² T_x M`, the target of `deformationSymbol`, by the injective map
-`TauCeti.SeibergWitten.deformationTargetFiberEval`.
+*The bundles.* The self-dual two-forms are the sections of the rank-three subbundle $`\Lambda^+` of
+$`\Lambda^2(T)\cdot M` ({name}`TauCeti.selfDualSubspace`), whose bundle structures
+{name}`TauCeti.selfDualFiberBundleTwo`, {name}`TauCeti.selfDualVectorBundleTwo` and
+{name}`TauCeti.selfDualContMDiffVectorBundleTwo` are used here as local instances. The target bundle
+is the direct sum $`\Lambda^0 T^*M \times^{b} \Lambda^+`, whose smooth sections
+{forward}`TauCeti.SeibergWitten.DeformationTargetSection` of the orientation $`o` are identified
+with $`\Omega^0(M) \times \Omega^+(M)` by
+{forward}`TauCeti.SeibergWitten.deformationTargetSectionEquiv`. Its fibre at $`x` is read in
+$`\mathbb{R} \times \bigwedge^2 T_x M`, the target of
+{name}`TauCeti.SeibergWitten.deformationSymbol`, by the injective map
+{forward}`TauCeti.SeibergWitten.deformationTargetFiberEval`.
 
-**The operators.** An operator `L : Ω¹(M) → Ω⁰(M) × Ω⁺(M)` on smooth forms is read on sections as
-`TauCeti.SeibergWitten.deformationOperatorSection o L`. Suppose that `L - δ₀` commutes with
-multiplication by smooth functions, that is, `L` has the commutator of `δ₀`
-(`TauCeti.SeibergWitten.HasAsdDeformationCommutator`). Then
+*The operators.* An operator $`L : \Omega^1(M) \to \Omega^0(M) \times \Omega^+(M)` on smooth forms
+is read on sections as {forward}`TauCeti.SeibergWitten.deformationOperatorSection` of $`o` and $`L`.
+Suppose that $`L - \delta_0` commutes with multiplication by smooth functions, that is, $`L` has the
+commutator of $`\delta_0` ({forward}`TauCeti.SeibergWitten.HasAsdDeformationCommutator`). Then
 
-* the commutator `[L, g]` at a point `x` is the pointwise symbol
-  `deformationSymbol (dg_x)♯ (a_x)♯` of `δ₀`
-  (`TauCeti.SeibergWitten.deformationOperatorSection_commutator_eq_deformationSymbol`),
-  computed from `TauCeti.SeibergWitten.asdDeformationOperator_commutator_eq_deformationSymbol`;
-* so `L` is a differential operator of order at most one
-  (`TauCeti.SeibergWitten.deformationOperatorSection_mem_differentialOperators_one`), with
-  principal symbol `ξ ↦ deformationSymbol ξ♯` in the geometric convention
-  (`TauCeti.SeibergWitten.sectionPrincipalSymbol_deformationOperatorSection`);
+* the commutator $`[L, g]` at a point $`x` is the pointwise symbol
+  $`\operatorname{deformationSymbol}((dg_x)^\sharp, (a_x)^\sharp)` of $`\delta_0`
+  ({forward}`TauCeti.SeibergWitten.deformationOperatorSection_commutator_eq_deformationSymbol`),
+  computed from
+  {name}`TauCeti.SeibergWitten.asdDeformationOperator_commutator_eq_deformationSymbol`;
+* so $`L` is a differential operator of order at most one
+  ({forward}`TauCeti.SeibergWitten.deformationOperatorSection_mem_differentialOperators_one`), with
+  principal symbol $`\xi \mapsto \operatorname{deformationSymbol}(\xi^\sharp)` in the geometric
+  convention ({forward}`TauCeti.SeibergWitten.sectionPrincipalSymbol_deformationOperatorSection`);
 * this symbol is injective at every nonzero covector
-  (`TauCeti.SeibergWitten.deformationSymbol_injective`), between fibres of the same rank
-  `4 = 1 + 3`, so `L` is elliptic
-  (`TauCeti.SeibergWitten.isSectionElliptic_deformationOperatorSection`).
+  ({name}`TauCeti.SeibergWitten.deformationSymbol_injective`), between fibres of the same rank
+  $`4 = 1 + 3`, so $`L` is elliptic
+  ({forward}`TauCeti.SeibergWitten.isSectionElliptic_deformationOperatorSection`).
 
-`δ₀` itself qualifies (`TauCeti.SeibergWitten.hasAsdDeformationCommutator_asdDeformationOperator`);
-on sections it is `TauCeti.SeibergWitten.asdDeformationSection`. For every such `L`, `L - δ₀` is an
-operator of order zero
-(`deformationOperatorSection_sub_asdDeformationSection_mem_differentialOperators_zero`).
+$`\delta_0` itself qualifies
+({forward}`TauCeti.SeibergWitten.hasAsdDeformationCommutator_asdDeformationOperator`); on sections
+it is {forward}`TauCeti.SeibergWitten.asdDeformationSection`. For every such $`L`, $`L - \delta_0`
+is an operator of order zero
+({forward (full := TauCeti.SeibergWitten.deformationOperatorSection_sub_asdDeformationSection_mem_differentialOperators_zero)}`deformationOperatorSection_sub_asdDeformationSection_mem_differentialOperators_zero`).
 
 ## Main definitions
 
-* `TauCeti.SeibergWitten.DeformationTargetSection o`: the smooth sections of `Λ⁰ T*M ⊕ Λ⁺`.
-* `TauCeti.SeibergWitten.deformationTargetSectionEquiv`: their identification with
-  `Ω⁰(M) × Ω⁺(M)`.
-* `TauCeti.SeibergWitten.deformationTargetFiberEval`: the fibre of `Λ⁰ ⊕ Λ⁺` at `x`, read in
-  `ℝ × ⋀² T_x M`.
-* `TauCeti.SeibergWitten.HasAsdDeformationCommutator L`: `L - δ₀` commutes with multiplication
-  by functions.
-* `TauCeti.SeibergWitten.deformationOperatorSection o L`: an operator `Ω¹ → Ω⁰ × Ω⁺` on smooth
-  forms, read on sections.
-* `TauCeti.SeibergWitten.asdDeformationSection`: `δ₀` on sections.
+* {forward}`TauCeti.SeibergWitten.DeformationTargetSection` of $`o`: the smooth sections of
+  $`\Lambda^0(T)\cdot M \oplus \Lambda^+`.
+* {forward}`TauCeti.SeibergWitten.deformationTargetSectionEquiv`: their identification with
+  $`\Omega^0(M) \times \Omega^+(M)`.
+* {forward}`TauCeti.SeibergWitten.deformationTargetFiberEval`: the fibre of
+  $`\Lambda^0 \oplus \Lambda^+` at $`x`, read in $`\mathbb{R} \times \bigwedge^2 T_x M`.
+* {forward}`TauCeti.SeibergWitten.HasAsdDeformationCommutator` of $`L`: $`L - \delta_0` commutes
+  with multiplication by functions.
+* {forward}`TauCeti.SeibergWitten.deformationOperatorSection` of $`o` and $`L`: an operator
+  $`\Omega^1 \to \Omega^0 \times \Omega^+` on smooth forms, read on sections.
+* {forward}`TauCeti.SeibergWitten.asdDeformationSection`: $`\delta_0` on sections.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.index_deformationOperatorSection`: an operator `Ω¹ → Ω⁰ × Ω⁺` read on
-  sections has the same index.
-* `TauCeti.SeibergWitten.isSectionElliptic_deformationOperatorSection`: an operator with the
-  commutator of `δ₀` is a first-order elliptic operator.
-* `TauCeti.SeibergWitten.sectionPrincipalSymbol_asdDeformationSection`: the principal symbol of
-  `δ₀` at `ξ` is `deformationSymbol ξ♯`.
-* `TauCeti.SeibergWitten.isSectionElliptic_asdDeformationSection`: `δ₀` is elliptic.
-* `deformationOperatorSection_sub_asdDeformationSection_mem_differentialOperators_zero`:
-  for an operator `L` with the commutator of `δ₀`, `L - δ₀` has order zero.
+* {forward}`TauCeti.SeibergWitten.index_deformationOperatorSection`: an operator
+  $`\Omega^1 \to \Omega^0 \times \Omega^+` read on sections has the same index.
+* {forward}`TauCeti.SeibergWitten.isSectionElliptic_deformationOperatorSection`: an operator with
+  the commutator of $`\delta_0` is a first-order elliptic operator.
+* {forward}`TauCeti.SeibergWitten.sectionPrincipalSymbol_asdDeformationSection`: the principal
+  symbol of $`\delta_0` at $`\xi` is $`\operatorname{deformationSymbol}(\xi^\sharp)`.
+* {forward}`TauCeti.SeibergWitten.isSectionElliptic_asdDeformationSection`: $`\delta_0` is elliptic.
+* {forward (full := TauCeti.SeibergWitten.deformationOperatorSection_sub_asdDeformationSection_mem_differentialOperators_zero)}`deformationOperatorSection_sub_asdDeformationSection_mem_differentialOperators_zero`:
+  for an operator $`L` with the commutator of $`\delta_0`, $`L - \delta_0` has order zero.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves*, J. Amer.
+* C. H. Taubes, _SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves_, J. Amer.
   Math. Soc. 9 (1996), 845–918, §1–2.
 * M. F. Atiyah, N. J. Hitchin and I. M. Singer, *Self-duality in four-dimensional Riemannian
   geometry*, Proc. R. Soc. Lond. A 362 (1978), 425–461, §6.
-* S. K. Donaldson and P. B. Kronheimer, *The Geometry of Four-Manifolds*, Oxford University Press,
+* S. K. Donaldson and P. B. Kronheimer, _The Geometry of Four-Manifolds_, Oxford University Press,
   1990, §4.2.
 -/
 
@@ -117,17 +127,17 @@ attribute [local instance] selfDualFiberBundleTwo selfDualVectorBundleTwo
 
 namespace SeibergWitten
 
-/-! ### The target bundle `Λ⁰ ⊕ Λ⁺` -/
+/-! ### The target bundle $`\Lambda^0 \oplus \Lambda^+` -/
 
-/-- The smooth sections of the target bundle `Λ⁰ T*M ⊕ Λ⁺` of the deformation operator `δ₀` of an
-oriented Riemannian four-manifold. -/
+/-- The smooth sections of the target bundle $`\Lambda^0(T)\cdot M \oplus \Lambda^+` of the
+deformation operator $`\delta_0` of an oriented Riemannian four-manifold. -/
 abbrev DeformationTargetSection :=
   Cₛ^∞⟮I; (E [⋀^Fin 0]→L[ℝ] ℝ) × (Fin 3 → ℝ),
     (fun x : M ↦ TangentSpace I x [⋀^Fin 0]→L[ℝ] Trivial M ℝ x) ×ᵇ
       (fun x ↦ selfDualSubspace o x)⟯
 
-/-- The identification of `Ω⁰(M) × Ω⁺(M)`, the target of `δ₀` on smooth forms, with the smooth
-sections of `Λ⁰ T*M ⊕ Λ⁺`. -/
+/-- The identification of $`\Omega^0(M) \times \Omega^+(M)`, the target of $`\delta_0` on smooth
+forms, with the smooth sections of $`\Lambda^0(T)\cdot M \oplus \Lambda^+`. -/
 def deformationTargetSectionEquiv :
     (SmoothForm I M ℝ 0 × SmoothForm.selfDualForms (I := I) (M := M) o) ≃ₗ[ℝ]
       DeformationTargetSection o :=
@@ -150,22 +160,25 @@ theorem deformationTargetSectionEquiv_apply
     SmoothBundleForm.toContMDiffSection_apply]
   exact Prod.ext rfl (Subtype.ext (selfDualContMDiffSectionEquivTwo_symm_apply_coe o p.2 x))
 
-/-- The `0`-form of a section of `Λ⁰ ⊕ Λ⁺` takes the values of its first component. -/
+/-- The $`0`-form of a section of $`\Lambda^0 \oplus \Lambda^+` takes the values of its first
+component. -/
 @[simp]
 theorem deformationTargetSectionEquiv_symm_apply_fst (s : DeformationTargetSection o) (x : M) :
     ((deformationTargetSectionEquiv o).symm s).1.val x = (s x).1 := by
   obtain ⟨p, rfl⟩ := (deformationTargetSectionEquiv o).surjective s
   simp
 
-/-- The self-dual two-form of a section of `Λ⁰ ⊕ Λ⁺` takes the values of its second component. -/
+/-- The self-dual two-form of a section of $`\Lambda^0 \oplus \Lambda^+` takes the values of its
+second component. -/
 @[simp]
 theorem deformationTargetSectionEquiv_symm_apply_snd (s : DeformationTargetSection o) (x : M) :
     (((deformationTargetSectionEquiv o).symm s).2 : SmoothForm I M ℝ 2).val x = (s x).2 := by
   obtain ⟨p, rfl⟩ := (deformationTargetSectionEquiv o).surjective s
   simp
 
-/-- Right multiplication by the `0`-form of a smooth function `g` on `Ω⁰(M) × Ω⁺(M)`
-(`TauCeti.SeibergWitten.deformationTargetMulRight`) is multiplication by `g` on sections. -/
+/-- Right multiplication by the $`0`-form of a smooth function {lean}`g` on
+$`\Omega^0(M) \times \Omega^+(M)` ({name}`TauCeti.SeibergWitten.deformationTargetMulRight`) is
+multiplication by {lean}`g` on sections. -/
 theorem deformationTargetSectionEquiv_deformationTargetMulRight (g : C^∞⟮I, M; ℝ⟯)
     (p : SmoothForm I M ℝ 0 × SmoothForm.selfDualForms (I := I) (M := M) o) :
     deformationTargetSectionEquiv o (deformationTargetMulRight o (SmoothForm.ofFunction g) p) =
@@ -175,9 +188,10 @@ theorem deformationTargetSectionEquiv_deformationTargetMulRight (g : C^∞⟮I, 
     deformationTargetSectionEquiv_apply]
   refine Prod.ext ?_ (Subtype.ext ?_) <;> simp
 
-/-- The fibre of `Λ⁰ ⊕ Λ⁺` at `x`, read in `ℝ × ⋀² T_x M`, the target of `deformationSymbol`: a
-pair `(f, ω)` goes to the value of the `0`-form `f` and the bivector of the self-dual two-form
-`ω`. -/
+/-- The fibre of $`\Lambda^0 \oplus \Lambda^+` at {lean}`x`, read in
+$`\mathbb{R} \times \bigwedge^2 T_x M`, the target of {name}`deformationSymbol`: a pair
+$`(f, \omega)` goes to the value of the $`0`-form $`f` and the bivector of the self-dual two-form
+$`\omega`. -/
 def deformationTargetFiberEval (x : M) :
     ((fun x : M ↦ TangentSpace I x [⋀^Fin 0]→L[ℝ] Trivial M ℝ x) ×ᵇ
       (fun x ↦ selfDualSubspace o x)) x →ₗ[ℝ] ℝ × ⋀[ℝ]^2 (TangentSpace I x) where
@@ -186,7 +200,7 @@ def deformationTargetFiberEval (x : M) :
   map_smul' c p := by simp
 
 omit [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] in
-/-- The fibre evaluation takes the value of the `0`-form and the bivector of the two-form. -/
+/-- The fibre evaluation takes the value of the $`0`-form and the bivector of the two-form. -/
 @[simp]
 theorem deformationTargetFiberEval_apply (x : M)
     (p : ((fun x : M ↦ TangentSpace I x [⋀^Fin 0]→L[ℝ] Trivial M ℝ x) ×ᵇ
@@ -196,7 +210,7 @@ theorem deformationTargetFiberEval_apply (x : M)
   simp [deformationTargetFiberEval]
 
 omit [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] in
-/-- The fibre evaluation is injective: a `0`-form is determined by its value, and a two-form by
+/-- The fibre evaluation is injective: a $`0`-form is determined by its value, and a two-form by
 its bivector. -/
 theorem deformationTargetFiberEval_injective (x : M) :
     Function.Injective (deformationTargetFiberEval o x) := by
@@ -207,10 +221,12 @@ theorem deformationTargetFiberEval_injective (x : M) :
   rw [Subsingleton.elim v 0]
   exact h.1
 
-/-! ### Operators `Ω¹ → Ω⁰ × Ω⁺` on sections -/
+/-! ### Operators $`\Omega^1 \to \Omega^0 \times \Omega^+` on sections -/
 
-/-- An operator `L : Ω¹(M) → Ω⁰(M) × Ω⁺(M)` on the smooth forms of an oriented Riemannian
-four-manifold, read as an operator `Γ(Λ¹ T*M) → Γ(Λ⁰ T*M ⊕ Λ⁺)` on smooth sections. -/
+/-- An operator $`L : \Omega^1(M) \to \Omega^0(M) \times \Omega^+(M)` on the smooth forms of an
+oriented Riemannian four-manifold, read as an operator
+$`\Gamma(\Lambda^1(T)\cdot M) \to \Gamma(\Lambda^0(T)\cdot M \oplus \Lambda^+)` on smooth sections.
+-/
 def deformationOperatorSection
     (L : SmoothForm I M ℝ 1 →ₗ[ℝ]
       SmoothForm I M ℝ 0 × SmoothForm.selfDualForms (I := I) (M := M) o) :
@@ -219,7 +235,7 @@ def deformationOperatorSection
   (deformationTargetSectionEquiv o).toLinearMap ∘ₗ L ∘ₗ
     (SmoothBundleForm.toContMDiffSectionEquiv I ℝ (Trivial M ℝ) 1).symm.toLinearMap
 
-/-- The operator `L` read on sections applies `L` to the corresponding smooth form. -/
+/-- The operator {lean}`L` read on sections applies {lean}`L` to the corresponding smooth form. -/
 @[simp]
 theorem deformationOperatorSection_apply
     (L : SmoothForm I M ℝ 1 →ₗ[ℝ]
@@ -229,9 +245,9 @@ theorem deformationOperatorSection_apply
       deformationTargetSectionEquiv o (L (SmoothBundleForm.ofContMDiffSection s)) := by
   simp [deformationOperatorSection]
 
-/-- An operator `L : Ω¹(M) → Ω⁰(M) × Ω⁺(M)` read on smooth sections of `Λ¹ T*M` and
-`Λ⁰ T*M ⊕ Λ⁺` has the index of `L`: the two are identified by linear isomorphisms of their domains
-and targets. -/
+/-- An operator $`L : \Omega^1(M) \to \Omega^0(M) \times \Omega^+(M)` read on smooth sections of
+$`\Lambda^1(T)\cdot M` and $`\Lambda^0(T)\cdot M \oplus \Lambda^+` has the index of {lean}`L`: the
+two are identified by linear isomorphisms of their domains and targets. -/
 @[simp]
 theorem index_deformationOperatorSection
     (L : SmoothForm I M ℝ 1 →ₗ[ℝ]
@@ -241,9 +257,10 @@ theorem index_deformationOperatorSection
 
 variable {o}
 
-/-- An operator `L : Ω¹(M) → Ω⁰(M) × Ω⁺(M)` *has the commutator of `δ₀`* when `L - δ₀` commutes
-with right multiplication by `0`-forms: `L(a ∧ f) - L(a) ∧ f = δ₀(a ∧ f) - δ₀(a) ∧ f` for every
-one-form `a` and `0`-form `f`. -/
+/-- An operator $`L : \Omega^1(M) \to \Omega^0(M) \times \Omega^+(M)` _has the commutator of
+$`\delta_0`_ when $`L - \delta_0` commutes with right multiplication by $`0`-forms:
+$`L(a \land f) - L(a) \land f = \delta_0(a \land f) - \delta_0(a) \land f` for every one-form $`a`
+and $`0`-form $`f`. -/
 @[expose] def HasAsdDeformationCommutator
     (L : SmoothForm I M ℝ 1 →ₗ[ℝ]
       SmoothForm I M ℝ 0 × SmoothForm.selfDualForms (I := I) (M := M) o) : Prop :=
@@ -252,7 +269,7 @@ one-form `a` and `0`-form `f`. -/
       deformationTargetMulRight o f (asdDeformationOperator o a)
 
 variable (o) in
-/-- `δ₀` has its own commutator. -/
+/-- $`\delta_0` has its own commutator. -/
 theorem hasAsdDeformationCommutator_asdDeformationOperator :
     HasAsdDeformationCommutator (asdDeformationOperator o) :=
   fun _ _ ↦ rfl
@@ -260,10 +277,11 @@ theorem hasAsdDeformationCommutator_asdDeformationOperator :
 variable {L : SmoothForm I M ℝ 1 →ₗ[ℝ]
   SmoothForm I M ℝ 0 × SmoothForm.selfDualForms (I := I) (M := M) o}
 
-/-- **The commutator of an operator with the commutator of `δ₀` is the symbol of `δ₀`.** If `L - δ₀`
-commutes with multiplication by smooth functions, then for a smooth function `g` and a smooth
-one-form `s`, the commutator `L(g s) - g L(s)` evaluates at `x` to
-`deformationSymbol (dg_x)♯ (s_x)♯`, reading two-forms as bivectors. -/
+/-- *The commutator of an operator with the commutator of $`\delta_0` is the symbol of $`\delta_0`.*
+If $`L - \delta_0` commutes with multiplication by smooth functions, then for a smooth function
+{lean}`g` and a smooth one-form {lean}`s`, the commutator $`L(g s) - g\,L(s)` evaluates at {lean}`x`
+to $`\operatorname{deformationSymbol}((dg_x)^\sharp, (s_x)^\sharp)`, reading two-forms as bivectors.
+-/
 theorem deformationOperatorSection_commutator_eq_deformationSymbol
     (hL : HasAsdDeformationCommutator L)
     (g : C^∞⟮I, M; ℝ⟯)
@@ -297,8 +315,8 @@ theorem deformationOperatorSection_commutator_eq_deformationSymbol
     ContinuousAlternatingMap.ofSubsingletonLIE_symm_apply,
     ContinuousAlternatingMap.ofSubsingleton_symm_apply_apply]
 
-/-- **An operator with the commutator of `δ₀` has order at most one**: its commutator with
-multiplication by a smooth function is the pointwise symbol of `δ₀`, which is linear over the
+/-- *An operator with the commutator of $`\delta_0` has order at most one*: its commutator with
+multiplication by a smooth function is the pointwise symbol of $`\delta_0`, which is linear over the
 smooth functions. -/
 theorem deformationOperatorSection_mem_differentialOperators_one
     (hL : HasAsdDeformationCommutator L) :
@@ -316,9 +334,11 @@ theorem deformationOperatorSection_mem_differentialOperators_one
 
 variable [T2Space M]
 
-/-- **The principal symbol of an operator with the commutator of `δ₀`** at a covector `ξ ∈ T_x*M`
-is the pointwise symbol `deformationSymbol ξ♯` of `δ₀`, in the geometric convention: it sends a
-covector `β` to `(⟨ξ, β⟩, √2 (ξ ∧ β)⁺)`, read in `ℝ × ⋀² T_x M`. -/
+/-- *The principal symbol of an operator with the commutator of $`\delta_0`* at a covector
+$`\xi \in T_x\cdot M` is the pointwise symbol $`\operatorname{deformationSymbol}(\xi^\sharp)` of
+$`\delta_0`, in the geometric convention: it sends a covector {lean}`β` to
+$`(\langle\xi, \beta\rangle, \sqrt{2} (\xi \land \beta)^+)`, read in
+$`\mathbb{R} \times \bigwedge^2 T_x M`. -/
 theorem sectionPrincipalSymbol_deformationOperatorSection
     (hL : HasAsdDeformationCommutator L)
     {x : M} (hx : I.IsInteriorPoint x) (ξ : TangentSpace I x →L[ℝ] ℝ)
@@ -343,9 +363,9 @@ theorem sectionPrincipalSymbol_deformationOperatorSection
   rw [ContMDiffSection.evalLinearMap_apply, sectionPrincipalSymbol_mvfderiv_of_order_one]
   exact h
 
-/-- **An operator with the commutator of `δ₀` is elliptic**: its principal symbol
-`deformationSymbol ξ♯` is injective at every nonzero covector, between the fibres
-`Λ¹_x` and `Λ⁰_x ⊕ Λ⁺_x`, both of dimension four. -/
+/-- *An operator with the commutator of $`\delta_0` is elliptic*: its principal symbol
+$`\operatorname{deformationSymbol}(\xi^\sharp)` is injective at every nonzero covector, between the
+fibres $`\Lambda^1_x` and $`\Lambda^0_x \oplus \Lambda^+_x`, both of dimension four. -/
 theorem isSectionElliptic_deformationOperatorSection
     (hL : HasAsdDeformationCommutator L) :
     IsSectionElliptic
@@ -370,19 +390,20 @@ theorem isSectionElliptic_deformationOperatorSection
       (deformationSymbol_injective _ _
         (fun h ↦ hξ ((LinearIsometryEquiv.map_eq_zero_iff _).1 h)) h))
 
-/-! ### `δ₀` on sections -/
+/-! ### $`\delta_0` on sections -/
 
 variable (o)
 
-/-- **Taubes's Atiyah–Hitchin–Singer operator on sections**,
-`δ₀ : Γ(Λ¹ T*M) → Γ(Λ⁰ T*M ⊕ Λ⁺)`, `δ₀(a) = (-d*a, √2 (da)⁺)`. -/
+/-- *Taubes's Atiyah–Hitchin–Singer operator on sections*,
+$`\delta_0 : \Gamma(\Lambda^1(T)\cdot M) \to \Gamma(\Lambda^0(T)\cdot M \oplus \Lambda^+)`,
+$`\delta_0(a) = (-d^*a, \sqrt{2}\,(da)^+)`. -/
 def asdDeformationSection :
     Cₛ^∞⟮I; E [⋀^Fin 1]→L[ℝ] ℝ, fun x : M ↦ TangentSpace I x [⋀^Fin 1]→L[ℝ] Trivial M ℝ x⟯ →ₗ[ℝ]
       DeformationTargetSection o :=
   deformationOperatorSection o (asdDeformationOperator o)
 
 omit [T2Space M] in
-/-- `δ₀` on sections is `δ₀` of the corresponding smooth forms. -/
+/-- $`\delta_0` on sections is $`\delta_0` of the corresponding smooth forms. -/
 @[simp]
 theorem asdDeformationSection_apply
     (s : Cₛ^∞⟮I; E [⋀^Fin 1]→L[ℝ] ℝ, fun x : M ↦ TangentSpace I x [⋀^Fin 1]→L[ℝ] Trivial M ℝ x⟯) :
@@ -392,7 +413,7 @@ theorem asdDeformationSection_apply
   deformationOperatorSection_apply o _ s
 
 omit [T2Space M] in
-/-- `δ₀` is a differential operator of order at most one. -/
+/-- $`\delta_0` is a differential operator of order at most one. -/
 theorem asdDeformationSection_mem_differentialOperators_one :
     asdDeformationSection o ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯
       Cₛ^∞⟮I; E [⋀^Fin 1]→L[ℝ] ℝ, fun x : M ↦ TangentSpace I x [⋀^Fin 1]→L[ℝ] Trivial M ℝ x⟯
@@ -402,9 +423,9 @@ theorem asdDeformationSection_mem_differentialOperators_one :
 
 variable {o} in
 omit [T2Space M] in
-/-- **An operator with the commutator of `δ₀` differs from `δ₀` by an operator of order zero**:
-`L - δ₀` commutes with multiplication by smooth functions, so `L` is `δ₀` perturbed by a bundle
-map. -/
+/-- *An operator with the commutator of $`\delta_0` differs from $`\delta_0` by an operator of order
+zero*: $`L - \delta_0` commutes with multiplication by smooth functions, so {lean}`L` is $`\delta_0`
+perturbed by a bundle map. -/
 theorem deformationOperatorSection_sub_asdDeformationSection_mem_differentialOperators_zero
     (hL : HasAsdDeformationCommutator L) :
     deformationOperatorSection o L - asdDeformationSection o ∈
@@ -419,8 +440,10 @@ theorem deformationOperatorSection_sub_asdDeformationSection_mem_differentialOpe
     sub_eq_sub_iff_sub_eq_sub.1 (hL _ _), ← map_sub (deformationTargetMulRight o _),
     deformationTargetSectionEquiv_deformationTargetMulRight]
 
-/-- **The principal symbol of `δ₀`** at a covector `ξ ∈ T_x*M` is `deformationSymbol ξ♯`,
-`β ↦ (⟨ξ, β⟩, √2 (ξ ∧ β)⁺)`, read in `ℝ × ⋀² T_x M`. -/
+/-- *The principal symbol of $`\delta_0`* at a covector $`\xi \in T_x\cdot M` is
+$`\operatorname{deformationSymbol}(\xi^\sharp)`,
+$`\beta \mapsto (\langle\xi, \beta\rangle, \sqrt{2} (\xi \land \beta)^+)`, read in
+$`\mathbb{R} \times \bigwedge^2 T_x M`. -/
 theorem sectionPrincipalSymbol_asdDeformationSection {x : M} (hx : I.IsInteriorPoint x)
     (ξ : TangentSpace I x →L[ℝ] ℝ) (β : TangentSpace I x [⋀^Fin 1]→L[ℝ] Trivial M ℝ x) :
     deformationTargetFiberEval o x
@@ -436,7 +459,7 @@ theorem sectionPrincipalSymbol_asdDeformationSection {x : M} (hx : I.IsInteriorP
   sectionPrincipalSymbol_deformationOperatorSection
     (hasAsdDeformationCommutator_asdDeformationOperator o) hx ξ β
 
-/-- **`δ₀` is elliptic.** -/
+/-- *$`\delta_0` is elliptic.* -/
 theorem isSectionElliptic_asdDeformationSection :
     IsSectionElliptic
       ⟨asdDeformationSection o, asdDeformationSection_mem_differentialOperators_one o⟩ :=

@@ -10,70 +10,83 @@ public import TauCeti.Analysis.PDE.SeibergWitten.L2Bounds
 public import TauCeti.Geometry.Manifold.Riemannian.SelfDual.Measure
 import TauCeti.Geometry.Manifold.Riemannian.FormMetric
 import TauCeti.MeasureTheory.Integral.ContinuousMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Taubes's scaled `L²` energy bound at large parameter
+# Taubes's scaled $`L^2` energy bound at large parameter
 
-On a closed symplectic four-manifold `X` Taubes perturbs the Seiberg–Witten equations by a large
-multiple `r` of the symplectic form. A solution has normalized spinor `χ = α u₀ + β` and
-connection `A = A₀ + 2 a`, and, writing the curvature of `a` through the real two-form
-`F = i F_a`, the curvature equation reads `F + ⋆F = (r / 4) ω - q(√r χ) - η`
-(`TauCeti.Analysis.PDE.SeibergWitten.LargeParameterCurvature`). The basic integral estimate of
-the large-parameter analysis is the **scaled energy bound**
+On a closed symplectic four-manifold $`X` Taubes perturbs the Seiberg–Witten equations by a large
+multiple $`r` of the symplectic form. A solution has normalized spinor $`\chi = \alpha u_0 + \beta`
+and connection $`A = A_0 + 2 a`, and, writing the curvature of $`a` through the real two-form
+$`F = i F_a`, the curvature equation reads
+$`F + \star F = \frac{r}{4} \omega - q(\sqrt{r}\,\chi) - \eta`
+({module -checked}`TauCeti.Analysis.PDE.SeibergWitten.LargeParameterCurvature`). The basic integral
+estimate of the large-parameter analysis is the *scaled energy bound*
 
-`r⁻¹ ‖F_a‖₂² + ‖∇_a α‖₂² + ‖∇β‖₂² + r ‖1 - |α|² - |β|²‖₂² ≤ C`,
+$`r^{-1} \|F_a\|_2^2 + \|\nabla_a \alpha\|_2^2 + \|\nabla\beta\|_2^2 + r \|1 - |\alpha|^2 - |\beta|^2\|_2^2 \le C`,
 
-with `C` independent of `r` and of the solution. It says that the curvature has `L²` norm
-`O(√r)` and the vacuum defect `1 - |χ|²` has `L²` norm `O(r^(-1/2))`: the sizes these quantities
-have when curvature of order `r` and a defect of order one concentrate in a tube of radius
-`r^(-1/2)` about a surface. Since `∇χ = (∇_a α) u₀ + α ∇u₀ + ∇β` with `u₀` a fixed unit spinor,
-it also bounds `‖∇χ‖₂²`.
+with $`C` independent of $`r` and of the solution. It says that the curvature has $`L^2` norm
+$`O(\sqrt{r})` and the vacuum defect $`1 - |\chi|^2` has $`L^2` norm $`O(r^{-1/2})`: the sizes these
+quantities have when curvature of order $`r` and a defect of order one concentrate in a tube of
+radius $`r^{-1/2}` about a surface. Since
+$`\nabla\chi = (\nabla_a \alpha) u_0 + \alpha \nabla u_0 + \nabla\beta` with $`u_0` a fixed unit
+spinor, it also bounds $`\|\nabla\chi\|_2^2`.
 
 This file derives the bound
-(`TauCeti.SeibergWitten.inv_mul_integral_add_integral_add_integral_add_mul_integral_le`) on a
-compact boundaryless oriented Riemannian four-manifold from the following inputs, each of which is
+({forward}`TauCeti.SeibergWitten.inv_mul_integral_add_integral_add_integral_add_mul_integral_le`) on
+a compact boundaryless oriented Riemannian four-manifold from the following inputs, each of which is
 stated and used elsewhere in this directory.
 
-* The `ω`-component of the curvature equation,
-  `⟨ω, F⟩ / 2 = (r / 8) (1 - |α|² + |β|²) - ⟨ω, η⟩ / 4`
-  (`TauCeti.SeibergWitten.inner_div_two_eq_of_add_hodgeStar_eq`), which through the Chern
-  identity gives the `L¹` defect bound `r ∫ |1 - |α|² - |β|²| ≤ C`
-  (`TauCeti.SeibergWitten.mul_integralTopForm_abs_one_sub_sub_le`). Its form against the
-  Riemannian measure, which `TauCeti.Analysis.PDE.SeibergWitten.CoarseBounds` takes as a
-  hypothesis, is `TauCeti.SeibergWitten.mul_integral_abs_one_sub_sub_le`.
+* The $`\omega`-component of the curvature equation,
+  $`\langle\omega, F\rangle / 2 = \frac{r}{8} (1 - |\alpha|^2 + |\beta|^2) - \langle\omega, \eta\rangle / 4`
+  ({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.Curvature")}`TauCeti.SeibergWitten.inner_div_two_eq_of_add_hodgeStar_eq`),
+  which through the Chern identity gives the $`L^1` defect bound
+  $`r \int |1 - |\alpha|^2 - |\beta|^2| \le C`
+  ({name}`TauCeti.SeibergWitten.mul_integralTopForm_abs_one_sub_sub_le`). Its form against the
+  Riemannian measure, which {module -checked}`TauCeti.Analysis.PDE.SeibergWitten.CoarseBounds` takes
+  as a hypothesis, is {name}`TauCeti.SeibergWitten.mul_integral_abs_one_sub_sub_le`.
 * The self-dual part of the curvature equation,
-  `|F + ⋆F + η|² ≤ (r² / 8) ((1 - |α|² + |β|²)² + 4 |α|² |β|²)`
-  (`TauCeti.SeibergWitten.norm_add_hodgeStar_add_sq_le`), where `F + ⋆F = 2 F⁺`.
-* The pointwise bound `|α|² + |β|² ≤ 1 + K / r`.
-* The projected Weitzenböck inequalities for `|α|²`, in the form used by
-  `TauCeti.SeibergWitten.norm_sq_le_mul_max_one_sub_add`, and for `|β|²`, in the form used by
-  `TauCeti.SeibergWitten.integral_norm_sq_add_mul_integral_norm_sq_le_of_laplaceBeltrami`.
+  $`|F + \star F + \eta|^2 \le \frac{r^2}{8} \left((1 - |\alpha|^2 + |\beta|^2)^2 + 4 |\alpha|^2 |\beta|^2\right)`
+  ({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.Curvature")}`TauCeti.SeibergWitten.norm_add_hodgeStar_add_sq_le`),
+  where $`F + \star F = 2 F^+`.
+* The pointwise bound $`|\alpha|^2 + |\beta|^2 \le 1 + K / r`.
+* The projected Weitzenböck inequalities for $`|\alpha|^2`, in the form used by
+  {name (scope := "TauCeti.Analysis.PDE.SeibergWitten.GradientBound")}`TauCeti.SeibergWitten.norm_sq_le_mul_max_one_sub_add`,
+  and for $`|\beta|^2`, in the form used by
+  {name}`TauCeti.SeibergWitten.integral_norm_sq_add_mul_integral_norm_sq_le_of_laplaceBeltrami`.
 
-Integrating the `α` inequality, the Laplacian drops out and
-`∫ |∇_a α|² ≤ K₁ Vol(X) + (r / 4) ∫ (1 - |α|²) |α|²`
-(`TauCeti.SeibergWitten.integral_norm_sq_le_mul_add_mul_integral_of_laplaceBeltrami`). The last
-integral is controlled by the `L¹` defect and by `r ∫ |β|²`, which the integrated `β` inequality
-bounds by `∫ |∇_a α|²` again; for `r ≥ 256 c²` the two estimates close. The defect is at most one
-in absolute value, so `r ∫ (1 - |α|² - |β|²)²` is at most the `L¹` defect. Since
-`(1 - |α|² + |β|²)² + 4 |α|² |β|² = (1 - |α|² - |β|²)² + 4 |β|²`, the self-dual part of the
-curvature equation bounds `|2 F⁺ + η|²` by `(r² / 8) (1 - |α|² - |β|²)² + (r² / 2) |β|²`.
-Finally the curvature equation prescribes only `F⁺`, and the anti-self-dual part is recovered by
-Chern–Weil: `∫ |F|² = 2 ∫ |F⁺|² - ∫ F ∧ F`, where `∫ F ∧ F` is the topological
-number `⟨[F], [F]⟩ = 4π² c₁(E)²` (`TauCeti.SmoothForm.integral_inner_self_eq_two_mul_sub`).
+Integrating the $`\alpha` inequality, the Laplacian drops out and
+$`\int |\nabla_a \alpha|^2 \le K_1 \operatorname{Vol}(X) + \frac{r}{4} \int (1 - |\alpha|^2) |\alpha|^2`
+({name}`TauCeti.SeibergWitten.integral_norm_sq_le_mul_add_mul_integral_of_laplaceBeltrami`). The
+last integral is controlled by the $`L^1` defect and by $`r \int |\beta|^2`, which the integrated
+$`\beta` inequality bounds by $`\int |\nabla_a \alpha|^2` again; for $`r \ge 256 c^2` the two
+estimates close. The defect is at most one in absolute value, so
+$`r \int (1 - |\alpha|^2 - |\beta|^2)^2` is at most the $`L^1` defect. Since
+$`(1 - |\alpha|^2 + |\beta|^2)^2 + 4 |\alpha|^2 |\beta|^2 = (1 - |\alpha|^2 - |\beta|^2)^2 + 4 |\beta|^2`,
+the self-dual part of the curvature equation bounds $`|2 F^+ + \eta|^2` by
+$`\frac{r^2}{8} (1 - |\alpha|^2 - |\beta|^2)^2 + \frac{r^2}{2} |\beta|^2`. Finally the curvature
+equation prescribes only $`F^+`, and the anti-self-dual part is recovered by Chern–Weil:
+$`\int |F|^2 = 2 \int |F^+|^2 - \int F \wedge F`, where $`\int F \wedge F` is the topological number
+$`\langle[F], [F]\rangle = 4\pi^2 c_1(E)^2`
+({name}`TauCeti.SmoothForm.integral_inner_self_eq_two_mul_sub`).
 
 All integrals are taken against the Riemannian volume measure; integrals of top forms produced by
 the Chern identity and by Chern–Weil are converted by
-`TauCeti.integralTopForm_smul_riemannianVolumeForm`. The right side of the conclusion is explicit:
-it depends on `K`, `K₁`, the volume, the perturbation `η`, the pairing `⟨[F], [ω]⟩` and the
-characteristic number `∫ F ∧ F`, and not on the solution. It depends on `r` only through the term
-`(∫ |η|² - ∫ F ∧ F) / r`, which is at most `|∫ |η|² - ∫ F ∧ F|` because `r ≥ 1`; so the right
-side is bounded by a constant `C` independent of `r`.
+{name}`TauCeti.integralTopForm_smul_riemannianVolumeForm`. The right side of the conclusion is
+explicit: it depends on $`K`, $`K_1`, the volume, the perturbation $`\eta`, the pairing
+$`\langle[F], [\omega]\rangle` and the characteristic number $`\int F \wedge F`, and not on the
+solution. It depends on $`r` only through the term
+$`\left(\int |\eta|^2 - \int F \wedge F\right) / r`, which is at most
+$`\left|\int |\eta|^2 - \int F \wedge F\right|` because $`r \ge 1`; so the right side is bounded by
+a constant $`C` independent of $`r`.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 2.
-* C. H. Taubes, *The Seiberg–Witten invariants and symplectic forms*, Math. Res. Lett. 1 (1994),
+* C. H. Taubes, _The Seiberg–Witten invariants and symplectic forms_, Math. Res. Lett. 1 (1994),
   809–822.
 -/
 
@@ -86,16 +99,16 @@ open scoped Manifold
 
 namespace TauCeti.SeibergWitten
 
-/-- If `s, t ≥ 0`, `s + t ≤ 1 + K / r` and `K ≤ r`, then the defect `|1 - s - t|` is at most
-one. -/
+/-- If $`s, t \ge 0`, $`s + t \le 1 + K / r` and $`K \le r`, then the defect $`|1 - s - t|` is at
+most one. -/
 private theorem abs_one_sub_sub_le_one {s t r K : ℝ} (hr : 0 < r) (hKr : K ≤ r) (hs : 0 ≤ s)
     (ht : 0 ≤ t) (hst : s + t ≤ 1 + K / r) : |1 - s - t| ≤ 1 := by
   have : K / r ≤ 1 := (div_le_one hr).2 hKr
   rw [abs_le]
   constructor <;> linarith
 
-/-- The term `(1 - s) s` of the `α` Weitzenböck inequality is controlled by the defect
-`|1 - s - t|` and by `t`, for `0 ≤ s ≤ 2` and `0 ≤ t`. -/
+/-- The term {lean}`(1 - s) * s` of the $`\alpha` Weitzenböck inequality is controlled by the defect
+$`|1 - s - t|` and by {lean}`t`, for $`0 \le s \le 2` and $`0 \le t`. -/
 private theorem one_sub_mul_le {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t) (hs₂ : s ≤ 2) :
     (1 - s) * s ≤ 2 * |1 - s - t| + 2 * t := by
   have h₁ : (1 - s - t) * s ≤ |1 - s - t| * 2 :=
@@ -116,15 +129,15 @@ local instance : IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)
   IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle
     (IB := I) (n := 1) (F := E) (V := fun x : M ↦ TangentSpace I x)
 
-/-- `C^(⊤ + 1)` charts, needed by `TauCeti.IsSmoothForm.contMDiff_alternatingFormInner` for the
-continuity of the pointwise inner product of two smooth forms. -/
+/-- $`C^{\top + 1}` charts, needed by {name}`TauCeti.IsSmoothForm.contMDiff_alternatingFormInner`
+for the continuity of the pointwise inner product of two smooth forms. -/
 local instance : IsManifold I (((⊤ : ℕ∞) : WithTop ℕ∞) + 1) M := by
   simpa using (inferInstance : IsManifold I (⊤ : ℕ∞) M)
 
 omit [I.Boundaryless] [T2Space M] in
-/-- Integrated, the term `(1 - |α|²) |α|²` of the `α` Weitzenböck inequality is controlled by the
-`L¹` defect and by `∫ |β|²`: if `|α|² + |β|² ≤ 2`, then
-`∫ (1 - |α|²) |α|² ≤ 2 ∫ |1 - |α|² - |β|²| + 2 ∫ |β|²`. -/
+/-- Integrated, the term $`(1 - |\alpha|^2) |\alpha|^2` of the {lean}`α` Weitzenböck inequality is
+controlled by the $`L^1` defect and by $`\int |\beta|^2`: if $`|\alpha|^2 + |\beta|^2 \le 2`, then
+$`\int (1 - |\alpha|^2) |\alpha|^2 \le 2 \int |1 - |\alpha|^2 - |\beta|^2| + 2 \int |\beta|^2`. -/
 private theorem integral_one_sub_mul_le {α : (x : M) → A x} {β : (x : M) → B x}
     (hs : Continuous fun x ↦ ‖α x‖ ^ 2) (ht : Continuous fun x ↦ ‖β x‖ ^ 2)
     (hst : ∀ x, ‖α x‖ ^ 2 + ‖β x‖ ^ 2 ≤ 2) :
@@ -144,10 +157,12 @@ private theorem integral_one_sub_mul_le {α : (x : M) → A x} {β : (x : M) →
     integral_const_mul] at h
 
 omit [I.Boundaryless] [T2Space M] in
-/-- **The curvature energy from the self-dual part of the curvature equation.** If
-`|2 F⁺ + η|² ≤ (r² / 8) ((1 - |α|² + |β|²)² + 4 |α|² |β|²)`, then
-`r⁻¹ ∫ |F|² ≤ (r / 8) ∫ (1 - |α|² - |β|²)² + (r / 2) ∫ |β|² + (∫ |η|² - ∫ F ∧ F) / r`. The
-anti-self-dual part of `F` enters through Chern–Weil, `∫ |F|² = 2 ∫ |F⁺|² - ∫ F ∧ F`. -/
+/-- *The curvature energy from the self-dual part of the curvature equation.* If
+$`|2 F^+ + \eta|^2 \le \frac{r^2}{8} \left((1 - |\alpha|^2 + |\beta|^2)^2 + 4 |\alpha|^2 |\beta|^2\right)`,
+then
+$`r^{-1} \int |F|^2 \le \frac{r}{8} \int (1 - |\alpha|^2 - |\beta|^2)^2 + \frac{r}{2} \int |\beta|^2 + \left(\int |\eta|^2 - \int F \wedge F\right) / r`.
+The anti-self-dual part of {lean}`F` enters through Chern–Weil,
+$`\int |F|^2 = 2 \int |F^+|^2 - \int F \wedge F`. -/
 private theorem inv_mul_integral_inner_self_le (o : Manifold.Orientation I M (Fin (2 + 2)))
     {F η : SmoothForm I M ℝ 2} {α : (x : M) → A x} {β : (x : M) → B x} (hr : 0 < r)
     (hs : Continuous fun x ↦ ‖α x‖ ^ 2) (ht : Continuous fun x ↦ ‖β x‖ ^ 2)
@@ -206,28 +221,32 @@ private theorem inv_mul_integral_inner_self_le (o : Manifold.Orientation I M (Fi
         mul_le_mul_of_nonneg_left hF2 (inv_nonneg.2 hr.le)
     _ = _ := by field_simp; ring
 
-/-- **Taubes's scaled `L²` energy bound.** On a compact boundaryless Riemannian four-manifold `M`
-with orientation `o`, let `ω` be a closed self-dual two-form, `F` a closed two-form and `η` a
-two-form. Let `α`, `β`, `Dα`, `Dβ` be sections of families of seminormed groups, standing for the
-components `α`, `β` of the normalized spinor and for `∇_a α`, `∇β`, with `|α|²` and `|β|²` of
-class `C²` and `|∇_a α|²` continuous. Suppose that `1 ≤ r`, `0 ≤ K ≤ r` and
-`256 c² ≤ r`, and that at every point
+/-- *Taubes's scaled $`L^2` energy bound.* On a compact boundaryless Riemannian four-manifold
+{lean}`M` with orientation {lean}`o`, let {lean}`ω` be a closed self-dual two-form, {lean}`F` a
+closed two-form and {lean}`η` a two-form. Let {lean}`α`, {lean}`β`, {lean}`Dα`, {lean}`Dβ` be
+sections of families of seminormed groups, standing for the components {lean}`α`, {lean}`β` of the
+normalized spinor and for $`\nabla_a \alpha`, $`\nabla\beta`, with $`|\alpha|^2` and $`|\beta|^2` of
+class $`C^2` and $`|\nabla_a \alpha|^2` continuous. Suppose that $`1 \le r`, $`0 \le K \le r` and
+$`256 c^2 \le r`, and that at every point
 
-* `|α|² + |β|² ≤ 1 + K / r`;
-* `-Δ|α|² / 2 + |∇_a α|² - (r / 4) (1 - |α|²) |α|² ≤ K₁`;
-* `-Δ|β|² / 2 + |∇β|² + (r / 4) (|α|² + |β|² + 1) |β|² ≤ c |β| (|∇_a α| + |α| + |β|)`;
-* `⟨ω, F⟩ / 2 = (r / 8) (1 - |α|² + |β|²) - ⟨ω, η⟩ / 4`;
-* `|2 F⁺ + η|² ≤ (r² / 8) ((1 - |α|² + |β|²)² + 4 |α|² |β|²)`, where `F⁺ = (F + ⋆F) / 2`.
+* $`|\alpha|^2 + |\beta|^2 \le 1 + K / r`;
+* $`-\Delta|\alpha|^2 / 2 + |\nabla_a \alpha|^2 - \frac{r}{4} (1 - |\alpha|^2) |\alpha|^2 \le K_1`;
+* $`-\Delta|\beta|^2 / 2 + |\nabla\beta|^2 + \frac{r}{4} (|\alpha|^2 + |\beta|^2 + 1) |\beta|^2 \le c |\beta| (|\nabla_a \alpha| + |\alpha| + |\beta|)`;
+* $`\langle\omega, F\rangle / 2 = \frac{r}{8} (1 - |\alpha|^2 + |\beta|^2) - \langle\omega, \eta\rangle / 4`;
+* $`|2 F^+ + \eta|^2 \le \frac{r^2}{8} \left((1 - |\alpha|^2 + |\beta|^2)^2 + 4 |\alpha|^2 |\beta|^2\right)`,
+  where $`F^+ = (F + \star F) / 2`.
 
-The last two are consequences of the curvature equation `F + ⋆F = (r / 4) ω - q(√r χ) - η` for
-`F = i F_a`. Then, with all integrals against the Riemannian volume,
+The last two are consequences of the curvature equation
+$`F + \star F = \frac{r}{4} \omega - q(\sqrt{r}\,\chi) - \eta` for $`F = i F_a`. Then, with all
+integrals against the Riemannian volume,
 
-`r⁻¹ ∫ |F|² + ∫ |∇_a α|² + ∫ |∇β|² + r ∫ (1 - |α|² - |β|²)² ≤`
-`2 (4 ⟨[F], [ω]⟩ + 2 ∫ ⟨ω, η⟩ + 2 K Vol(M)) + (5 / 3) K₁ Vol(M) + 2 Vol(M) +`
-`(∫ |η|² - ∫ F ∧ F) / r`.
+$`r^{-1} \int |F|^2 + \int |\nabla_a \alpha|^2 + \int |\nabla\beta|^2 + r \int (1 - |\alpha|^2 - |\beta|^2)^2 \le`
+$`2 \left(4 \langle[F], [\omega]\rangle + 2 \int \langle\omega, \eta\rangle + 2 K \operatorname{Vol}(M)\right) + \frac{5}{3} K_1 \operatorname{Vol}(M) + 2 \operatorname{Vol}(M) +`
+$`\left(\int |\eta|^2 - \int F \wedge F\right) / r`.
 
-The right side does not depend on the solution: `⟨[F], [ω]⟩` and `∫ F ∧ F` depend only on the
-de Rham class of `F`, which is `2π c₁(E)` for the curvature of a connection on the line `E`. -/
+The right side does not depend on the solution: $`\langle[F], [\omega]\rangle` and
+$`\int F \wedge F` depend only on the de Rham class of {lean}`F`, which is $`2\pi c_1(E)` for the
+curvature of a connection on the line {lean}`E`. -/
 theorem inv_mul_integral_add_integral_add_integral_add_mul_integral_le
     (o : Manifold.Orientation I M (Fin (2 + 2))) {ω F η : SmoothForm I M ℝ 2}
     {α : (x : M) → A x} {β : (x : M) → B x} {Dα : (x : M) → F₁ x} {Dβ : (x : M) → F₂ x}

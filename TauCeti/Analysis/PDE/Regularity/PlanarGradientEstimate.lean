@@ -19,62 +19,69 @@ import TauCeti.Analysis.RCLike.OperatorNorm
 import TauCeti.Analysis.InnerProductSpace.Harmonic.Decay
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import TauCeti.Analysis.PDE.FundamentalSolution.Planar.Potential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The interior gradient estimate for Poisson's equation in the plane
 
-Let `u` be a real function on `ℂ` with `|u| ≤ ε` on the disc `B(x, 2ρ)` and `|Δu| ≤ K` on the disc
-`B(x, 3ρ)`. Then
+Let $`u` be a real function on $`\mathbb{C}` with $`|u| \le \varepsilon` on the disc $`B(x, 2\rho)`
+and $`|\Delta u| \le K` on the disc $`B(x, 3\rho)`. Then
 
-`‖Du(x)‖ ≤ 8 ε / ρ + 340 K ρ`
+$`\|Du(x)\| \le 8 \varepsilon / \rho + 340 K \rho`
 
-(`TauCeti.norm_fderiv_le_of_abs_le_of_abs_laplacian_le`). This is the interior gradient estimate
-for Poisson's equation, with explicit constants: the derivative of a solution is controlled at
-interior points by the size of the solution and of its Laplacian. Optimizing over `ρ` gives the
-familiar consequence that a function which is uniformly small, with a uniformly bounded Laplacian,
-has a uniformly small gradient. In particular, if `u i → v` uniformly on `ℂ` and
-`|Δ (u i) - Δ v| ≤ K` everywhere with one constant `K`, then `D (u i) → D v` uniformly
-(`TendstoUniformly.fderiv_of_abs_laplacian_sub_le`). This is how uniform convergence of
-solutions of a semilinear equation `Δu = F(z, u)` with bounded right-hand sides is upgraded to
-uniform convergence of their first derivatives.
+({forward}`TauCeti.norm_fderiv_le_of_abs_le_of_abs_laplacian_le`). This is the interior gradient
+estimate for Poisson's equation, with explicit constants: the derivative of a solution is controlled
+at interior points by the size of the solution and of its Laplacian. Optimizing over $`\rho` gives
+the familiar consequence that a function which is uniformly small, with a uniformly bounded
+Laplacian, has a uniformly small gradient. In particular, if $`u i \to v` uniformly on $`\mathbb{C}`
+and $`|\Delta (u i) - \Delta v| \le K` everywhere with one constant $`K`, then $`D (u i) \to D v`
+uniformly ({forward}`TendstoUniformly.fderiv_of_abs_laplacian_sub_le`). This is how uniform
+convergence of solutions of a semilinear equation $`\Delta u = F(z, u)` with bounded right-hand
+sides is upgraded to uniform convergence of their first derivatives.
 
-Applied to the components `y ↦ Dⁿu(y)(v₁, …, vₙ)`, whose Laplacians are the components of
-`Dⁿ(Δu)` because the Laplacian commutes with iterated derivatives
-(`ContDiff.laplacian_iteratedFDeriv`), the estimate bounds `Dⁿ⁺¹u(x)` by `Dⁿu` and `Dⁿ(Δu)`
-(`TauCeti.norm_iteratedFDeriv_succ_le_of_norm_iteratedFDeriv_laplacian_le`). For a semilinear
-equation `Δu = F(u)` this bounds every derivative of a solution, by induction on the order.
+Applied to the components $`y \mapsto D^nu(y)(v_1, \ldots, v_n)`, whose Laplacians are the
+components of $`D^n(\Delta u)` because the Laplacian commutes with iterated derivatives
+({name}`ContDiff.laplacian_iteratedFDeriv`), the estimate bounds $`D^{n+1}u(x)` by $`D^nu` and
+$`D^n(\Delta u)`
+({forward}`TauCeti.norm_iteratedFDeriv_succ_le_of_norm_iteratedFDeriv_laplacian_le`). For a
+semilinear equation $`\Delta u = F(u)` this bounds every derivative of a solution, by induction on
+the order.
 
-The proof splits `u` into a Newtonian potential and a harmonic function. Choose a smooth cutoff
-`χ`, equal to one on `B(x, 2ρ)` and supported in `B(x, 3ρ)`, and let `p = G ⋆ (χ Δu)` be the
-Newtonian potential of `χ Δu`, with `G = TauCeti.planarNewtonianKernel`. Then `Δp = -χ Δu`
-(`TauCeti.laplacian_planarNewtonianKernel_convolution`), so `h = u + p` is harmonic on
-`B(x, 2ρ)`. The derivative of `p` is bounded on `B(x, 2ρ)` by `20 K ρ`
-(`TauCeti.abs_fderiv_planarNewtonianKernel_convolution_apply_one_le_and_apply_I_le`), hence `p`
-oscillates by at most `40 K ρ²` there, and `|h - p(x)| ≤ ε + 40 K ρ²` on `B(x, 2ρ)`. The gradient
-estimate for harmonic functions
-(`InnerProductSpace.HarmonicOnNhd.norm_fderiv_le_of_norm_le`) bounds `‖Dh(x)‖` by `8 / ρ` times
-this, and `Du(x) = Dh(x) - Dp(x)`.
+The proof splits $`u` into a Newtonian potential and a harmonic function. Choose a smooth cutoff
+$`\chi`, equal to one on $`B(x, 2\rho)` and supported in $`B(x, 3\rho)`, and let
+$`p = G \star (\chi \Delta u)` be the Newtonian potential of $`\chi \Delta u`, with
+{forward_lean}`G = TauCeti.planarNewtonianKernel`. Then $`\Delta p = -\chi \Delta u`
+({name}`TauCeti.laplacian_planarNewtonianKernel_convolution`), so $`h = u + p` is harmonic on
+$`B(x, 2\rho)`. The derivative of $`p` is bounded on $`B(x, 2\rho)` by $`20 K \rho`
+({name}`TauCeti.abs_fderiv_planarNewtonianKernel_convolution_apply_one_le_and_apply_I_le`), hence
+$`p` oscillates by at most $`40 K \rho^2` there, and $`|h - p(x)| \le \varepsilon + 40 K \rho^2` on
+$`B(x, 2\rho)`. The gradient estimate for harmonic functions
+({name}`InnerProductSpace.HarmonicOnNhd.norm_fderiv_le_of_norm_le`) bounds $`\|Dh(x)\|` by
+$`8 / \rho` times this, and $`Du(x) = Dh(x) - Dp(x)`.
 
-The classical Poisson equation for `p` needs `χ Δu` to be `C²`, so `u` is assumed `C⁴` near the
-closed disc of radius `3ρ` about `x`. Since the estimate only sees `u` on that disc, it is first
-proved for globally `C⁴` functions and then applied to a globally `C⁴` function agreeing with `u`
-near the disc (`IsCompact.exists_contDiff_eventuallyEq`). This allows `u` to be singular away
-from the disc, as `log |α|²` is at the zeros of a section `α`.
+The classical Poisson equation for $`p` needs $`\chi \Delta u` to be $`C^2`, so $`u` is assumed
+$`C^4` near the closed disc of radius $`3\rho` about $`x`. Since the estimate only sees $`u` on that
+disc, it is first proved for globally $`C^4` functions and then applied to a globally $`C^4`
+function agreeing with $`u` near the disc ({name}`IsCompact.exists_contDiff_eventuallyEq`). This
+allows $`u` to be singular away from the disc, as $`\log |\alpha|^2` is at the zeros of a section
+$`\alpha`.
 
 ## Main results
 
-* `TauCeti.norm_fderiv_le_of_abs_le_of_abs_laplacian_le`: the interior gradient estimate.
-* `TauCeti.norm_iteratedFDeriv_succ_le_of_norm_iteratedFDeriv_laplacian_le`: the same estimate
-  for the derivatives, `‖Dⁿ⁺¹u(x)‖ ≤ 8 ε / ρ + 340 K ρ` when `‖Dⁿu‖ ≤ ε` on `B(x, 2ρ)` and
-  `‖Dⁿ(Δu)‖ ≤ K` on `B(x, 3ρ)`.
-* `TendstoUniformly.fderiv_of_abs_laplacian_sub_le`: uniform convergence of the derivatives of
-  uniformly converging functions whose Laplacians stay within a fixed distance.
+* {forward}`TauCeti.norm_fderiv_le_of_abs_le_of_abs_laplacian_le`: the interior gradient estimate.
+* {forward}`TauCeti.norm_iteratedFDeriv_succ_le_of_norm_iteratedFDeriv_laplacian_le`: the same
+  estimate for the derivatives, $`\|D^{n+1}u(x)\| \le 8 \varepsilon / \rho + 340 K \rho` when
+  $`\|D^nu\| \le \varepsilon` on $`B(x, 2\rho)` and $`\|D^n(\Delta u)\| \le K` on $`B(x, 3\rho)`.
+* {forward}`TendstoUniformly.fderiv_of_abs_laplacian_sub_le`: uniform convergence of the derivatives
+  of uniformly converging functions whose Laplacians stay within a fixed distance.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 3.4 and Theorem 4.6.
-* L. C. Evans, *Partial Differential Equations*, Section 2.2.3.
+* L. C. Evans, _Partial Differential Equations_, Section 2.2.3.
 -/
 
 public section
@@ -84,9 +91,10 @@ namespace TauCeti
 open Complex Filter InnerProductSpace Laplacian Metric Set Topology
 open scoped Convolution
 
-/-- The Newtonian correction of the interior gradient estimate: if `u` is `C⁴` with `|Δu| ≤ K` on
-`B(x, 3ρ)`, then there is a `C²` function `p`, the Newtonian potential of `Δu` cut off outside
-`B(x, 3ρ)`, such that `u + p` is harmonic on `B(x, 2ρ)` and `‖Dp‖ ≤ 20 K ρ` on its closure. -/
+/-- The Newtonian correction of the interior gradient estimate: if {lean}`u` is $`C^4` with
+$`|\Delta u| \le K` on $`B(x, 3\rho)`, then there is a $`C^2` function $`p`, the Newtonian potential
+of $`\Delta u` cut off outside $`B(x, 3\rho)`, such that $`u + p` is harmonic on $`B(x, 2\rho)` and
+$`\|Dp\| \le 20 K \rho` on its closure. -/
 private theorem exists_harmonicOnNhd_add_and_norm_fderiv_le {u : ℂ → ℝ} (hu : ContDiff ℝ 4 u)
     {x : ℂ} {ρ K : ℝ} (hρ : 0 < ρ) (hK : ∀ y ∈ ball x (3 * ρ), |Δ u y| ≤ K) :
     ∃ p : ℂ → ℝ, ContDiff ℝ 2 p ∧ HarmonicOnNhd (u + p) (ball x (2 * ρ)) ∧
@@ -129,7 +137,7 @@ private theorem exists_harmonicOnNhd_add_and_norm_fderiv_le {u : ℂ → ℝ} (h
     rw [RCLike.I_to_complex, Real.norm_eq_abs, Real.norm_eq_abs] at hL
     linarith
 
-/-- The interior gradient estimate for a globally `C⁴` function. -/
+/-- The interior gradient estimate for a globally $`C^4` function. -/
 private theorem norm_fderiv_le_of_abs_le_of_abs_laplacian_le_of_contDiff {u : ℂ → ℝ}
     (hu : ContDiff ℝ 4 u) {x : ℂ} {ρ ε K : ℝ} (hρ : 0 < ρ)
     (hε : ∀ y ∈ ball x (2 * ρ), |u y| ≤ ε) (hK : ∀ y ∈ ball x (3 * ρ), |Δ u y| ≤ K) :
@@ -163,9 +171,11 @@ private theorem norm_fderiv_le_of_abs_le_of_abs_laplacian_le_of_contDiff {u : �
         add_le_add (by exact_mod_cast hDh) (hDp x (mem_closedBall_self (by positivity)))
     _ = 8 * ε / ρ + 340 * K * ρ := by field_simp; ring
 
-/-- **Interior gradient estimate for Poisson's equation in the plane.** If `u` is `C⁴` near every
-point of the closed disc of radius `3ρ` about `x`, with `|u| ≤ ε` on `B(x, 2ρ)` and `|Δu| ≤ K` on
-`B(x, 3ρ)`, then `‖Du(x)‖ ≤ 8 ε / ρ + 340 K ρ`. Nothing is assumed about `u` outside that disc. -/
+/-- *Interior gradient estimate for Poisson's equation in the plane.* If {lean}`u` is $`C^4` near
+every point of the closed disc of radius $`3\rho` about {lean}`x`, with $`|u| \le \varepsilon` on
+$`B(x, 2\rho)` and $`|\Delta u| \le K` on $`B(x, 3\rho)`, then
+$`\|Du(x)\| \le 8 \varepsilon / \rho + 340 K \rho`. Nothing is assumed about {lean}`u` outside that
+disc. -/
 theorem norm_fderiv_le_of_abs_le_of_abs_laplacian_le {u : ℂ → ℝ} {x : ℂ} {ρ ε K : ℝ}
     (hu : ∀ y ∈ closedBall x (3 * ρ), ContDiffAt ℝ 4 u y) (hρ : 0 < ρ)
     (hε : ∀ y ∈ ball x (2 * ρ), |u y| ≤ ε) (hK : ∀ y ∈ ball x (3 * ρ), |Δ u y| ≤ K) :
@@ -183,11 +193,12 @@ theorem norm_fderiv_le_of_abs_le_of_abs_laplacian_le {u : ℂ → ℝ} {x : ℂ}
   · rw [(laplacian_congr_nhds (hvu' y hy)).self_of_nhds]
     exact hK y hy
 
-/-- **Interior estimate for the derivatives of a solution of Poisson's equation in the plane.** If
-`u` is `C^(n + 4)` near every point of the closed disc of radius `3ρ` about `x`, with `‖Dⁿu‖ ≤ ε`
-on `B(x, 2ρ)` and `‖Dⁿ(Δu)‖ ≤ K` on `B(x, 3ρ)`, then `‖Dⁿ⁺¹u(x)‖ ≤ 8 ε / ρ + 340 K ρ`. For
-`n = 0` this is `TauCeti.norm_fderiv_le_of_abs_le_of_abs_laplacian_le`. Iterated, it bounds every
-derivative of a solution of a semilinear equation `Δu = F(u)` by its lower derivatives. -/
+/-- *Interior estimate for the derivatives of a solution of Poisson's equation in the plane.* If
+{lean}`u` is $`C^{n + 4}` near every point of the closed disc of radius $`3\rho` about {lean}`x`,
+with $`\|D^nu\| \le \varepsilon` on $`B(x, 2\rho)` and $`\|D^n(\Delta u)\| \le K` on $`B(x, 3\rho)`,
+then $`\|D^{n+1}u(x)\| \le 8 \varepsilon / \rho + 340 K \rho`. For $`n = 0` this is
+{name}`TauCeti.norm_fderiv_le_of_abs_le_of_abs_laplacian_le`. Iterated, it bounds every derivative
+of a solution of a semilinear equation $`\Delta u = F(u)` by its lower derivatives. -/
 theorem norm_iteratedFDeriv_succ_le_of_norm_iteratedFDeriv_laplacian_le {u : ℂ → ℝ} {x : ℂ}
     {ρ ε K : ℝ} {n : ℕ} (hu : ∀ y ∈ closedBall x (3 * ρ), ContDiffAt ℝ (n + 4) u y) (hρ : 0 < ρ)
     (hε : ∀ y ∈ ball x (2 * ρ), ‖iteratedFDeriv ℝ n u y‖ ≤ ε)
@@ -240,9 +251,11 @@ theorem norm_iteratedFDeriv_succ_le_of_norm_iteratedFDeriv_laplacian_le {u : ℂ
 end TauCeti
 
 open TauCeti InnerProductSpace Laplacian Metric in
-/-- **Uniform convergence of derivatives.** If `C⁴` functions `u i` converge uniformly on `ℂ` to a
-`C⁴` function `v`, and eventually `|Δ (u i) - Δ v| ≤ K` everywhere with one constant `K`, then
-their derivatives converge uniformly: `D (u i) → D v`. -/
+/-- *Uniform convergence of derivatives.* If $`C^4` functions $`u i` converge uniformly on
+$`\mathbb{C}` to a $`C^4` function {lean}`v`, and eventually $`|\Delta (u i) - \Delta v| \le K`
+everywhere with one constant {lean}`K`, then their derivatives converge uniformly:
+$`D (u i) \to D v`.
+-/
 theorem TendstoUniformly.fderiv_of_abs_laplacian_sub_le {ι : Type*} {l : Filter ι}
     {u : ι → ℂ → ℝ} {v : ℂ → ℝ} {K : ℝ} (h : TendstoUniformly u v l)
     (hu : ∀ᶠ i in l, ContDiff ℝ 4 (u i)) (hv : ContDiff ℝ 4 v)

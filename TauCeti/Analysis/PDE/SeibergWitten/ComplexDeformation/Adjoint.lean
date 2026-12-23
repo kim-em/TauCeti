@@ -11,68 +11,84 @@ import TauCeti.Geometry.Manifold.DeRham.CompactSupport
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Regularity
 import TauCeti.Geometry.Manifold.Riemannian.FormMetric
 import TauCeti.Geometry.Manifold.Riemannian.HodgeStar.Pairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal adjoint of Taubes's complex-linear deformation operator
 
-On an oriented Riemannian four-manifold `(M, g, o)` with a compatible almost complex structure
-`J`, Taubes's complex-linear deformation operator is the complex-linear part
+On an oriented Riemannian four-manifold $`(M, g, o)` with a compatible almost complex structure
+$`J`, Taubes's complex-linear deformation operator is the complex-linear part
 
-`δ_ω = (δ₀ - J′ ∘ δ₀ ∘ J₁) / 2`
+$`\delta_{\omega} = (\delta_0 - J' \circ \delta_0 \circ J_1) / 2`
 
-of `δ₀ a = (-d*a, √2 (da)⁺)` (`TauCeti.SeibergWitten.complexDeformationOperator`), and the
-straight path `δ_t = (1 - t) δ₀ + t δ_ω` (`TauCeti.SeibergWitten.deformationHomotopy`) joins the
-two through operators with the principal symbol of `δ₀`. Orienting `det δ_ω` complexly and
-transporting that orientation along `δ_t` uses the cokernels of these operators, modelled by the
-kernels of their formal adjoints. This file constructs those adjoints.
+of $`\delta_0 a = (-d^* a, \sqrt{2} (da)^+)`
+({name}`TauCeti.SeibergWitten.complexDeformationOperator`), and the straight path
+$`\delta_t = (1 - t) \delta_0 + t \delta_{\omega}`
+({name}`TauCeti.SeibergWitten.deformationHomotopy`) joins the two through operators with the
+principal symbol of $`\delta_0`. Orienting $`\det \delta_{\omega}` complexly and transporting that
+orientation along $`\delta_t` uses the cokernels of these operators, modelled by the kernels of
+their formal adjoints. This file constructs those adjoints.
 
-Both complex structures are orthogonal: `J₁` on one-forms pointwise
-(`TauCeti.SmoothAlmostComplexStructure.alternatingFormInner_covectorComplexStructure`) and `J′`
-on `Ω⁰(M) × Ω⁺(M)` pointwise (`TauCeti.SeibergWitten.inner_deformationTargetComplexStructure`),
-so both are skew-adjoint. The formal adjoint of `J′ ∘ δ₀ ∘ J₁` is therefore `J₁ ∘ δ₀* ∘ J′`, and the
-formal adjoint of `δ_ω` is the complex-linear part of `δ₀*` for the reversed pair `(J′, J₁)`,
+Both complex structures are orthogonal: $`J_1` on one-forms pointwise
+({name}`TauCeti.SmoothAlmostComplexStructure.alternatingFormInner_covectorComplexStructure`) and
+$`J'` on $`\Omega^0(M) \times \Omega^+(M)` pointwise
+({name}`TauCeti.SeibergWitten.inner_deformationTargetComplexStructure`), so both are skew-adjoint.
+The formal adjoint of $`J' \circ \delta_0 \circ J_1` is therefore $`J_1 \circ \delta_0^* \circ J'`,
+and the formal adjoint of $`\delta_{\omega}` is the complex-linear part of $`\delta_0^*` for the
+reversed pair $`(J', J_1)`,
 
-`δ_ω* = (δ₀* - J₁ ∘ δ₀* ∘ J′) / 2`
+$`\delta_{\omega}^* = (\delta_0^* - J_1 \circ \delta_0^* \circ J') / 2`
 
-(`TauCeti.SeibergWitten.complexDeformationFormalAdjoint`). It is complex linear
-(`TauCeti.SeibergWitten.isComplexLinearMap_complexDeformationFormalAdjoint`), so its kernel is
-`J′`-invariant, and the kernel of `δ_ω` is `J₁`-invariant. Along the path, the formal adjoint of
-`δ_t` is `(1 - t) δ₀* + t δ_ω*` (`TauCeti.SeibergWitten.deformationHomotopyFormalAdjoint`).
+({forward}`TauCeti.SeibergWitten.complexDeformationFormalAdjoint`). It is complex linear
+({forward}`TauCeti.SeibergWitten.isComplexLinearMap_complexDeformationFormalAdjoint`), so its kernel
+is $`J'`-invariant, and the kernel of $`\delta_{\omega}` is $`J_1`-invariant. Along the path, the
+formal adjoint of $`\delta_t` is $`(1 - t) \delta_0^* + t \delta_{\omega}^*`
+({forward}`TauCeti.SeibergWitten.deformationHomotopyFormalAdjoint`).
 
-On a closed manifold these are formal adjoints for the `L²` pairings, with the target pairing
-ordered as the scalar pairing followed by the self-dual pairing, as in Green's formula for `δ₀`
-(`integralTopForm_inner_asdDeformationOperator_eq_inner_asdDeformationFormalAdjoint`).
-In particular a smooth target pair is `L²`-orthogonal to the range of `δ_t` exactly when the
-formal adjoint of `δ_t` annihilates it
-(`TauCeti.SeibergWitten.forall_integralTopForm_inner_deformationHomotopy_eq_zero_iff`). These are
-identities on smooth forms: no Sobolev completion, closed range or Fredholm property is asserted.
+On a closed manifold these are formal adjoints for the $`L^2` pairings, with the target pairing
+ordered as the scalar pairing followed by the self-dual pairing, as in Green's formula for
+$`\delta_0`
+({name (full := TauCeti.SeibergWitten.integralTopForm_inner_asdDeformationOperator_eq_inner_asdDeformationFormalAdjoint)}`integralTopForm_inner_asdDeformationOperator_eq_inner_asdDeformationFormalAdjoint`).
+In particular a smooth target pair is $`L^2`-orthogonal to the range of $`\delta_t` exactly when the
+formal adjoint of $`\delta_t` annihilates it
+({forward}`TauCeti.SeibergWitten.forall_integralTopForm_inner_deformationHomotopy_eq_zero_iff`).
+These are identities on smooth forms: no Sobolev completion, closed range or Fredholm property is
+asserted.
 
 ## Main definitions
 
-* `TauCeti.SeibergWitten.complexDeformationFormalAdjoint`: the formal adjoint
-  `δ_ω* = complexLinearPart J′ J₁ δ₀*` of `δ_ω`.
-* `TauCeti.SeibergWitten.deformationHomotopyFormalAdjoint`: the formal adjoint
-  `(1 - t) δ₀* + t δ_ω*` of `δ_t`.
+* {forward}`TauCeti.SeibergWitten.complexDeformationFormalAdjoint`: the formal adjoint
+  $`\delta_{\omega}^* = \operatorname{complexLinearPart}(J', J_1, \delta_0^*)` of
+  $`\delta_{\omega}`.
+* {forward}`TauCeti.SeibergWitten.deformationHomotopyFormalAdjoint`: the formal adjoint
+  $`(1 - t) \delta_0^* + t \delta_{\omega}^*` of $`\delta_t`.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.isComplexLinearMap_complexDeformationFormalAdjoint`: `δ_ω*` is
-  `(J′, J₁)`-complex linear.
-* `integralTopForm_inner_complexDeformationOperator_eq_inner_complexDeformationFormalAdjoint` and
-  `integralTopForm_inner_deformationHomotopy_eq_inner_deformationHomotopyFormalAdjoint`, in
-  `TauCeti.SeibergWitten`: Green's formulas for `δ_ω` and `δ_t` on a closed four-manifold.
-* `TauCeti.SeibergWitten.forall_integralTopForm_inner_complexDeformationOperator_eq_zero_iff` and
-  `TauCeti.SeibergWitten.forall_integralTopForm_inner_deformationHomotopy_eq_zero_iff`: the smooth
-  annihilators of the ranges of `δ_ω` and `δ_t` are the kernels of their formal adjoints.
-* `complexDeformationOperator_covectorComplexStructure_eq_zero_iff` and
-  `complexDeformationFormalAdjoint_deformationTargetComplexStructure_eq_zero_iff`, in
-  `TauCeti.SeibergWitten`: the kernels of `δ_ω` and `δ_ω*` are invariant under `J₁` and `J′`.
+* {forward}`TauCeti.SeibergWitten.isComplexLinearMap_complexDeformationFormalAdjoint`:
+  $`\delta_{\omega}^*` is $`(J', J_1)`-complex linear.
+* {forward (full := TauCeti.SeibergWitten.integralTopForm_inner_complexDeformationOperator_eq_inner_complexDeformationFormalAdjoint)}`integralTopForm_inner_complexDeformationOperator_eq_inner_complexDeformationFormalAdjoint`
+  and
+  {forward (full := TauCeti.SeibergWitten.integralTopForm_inner_deformationHomotopy_eq_inner_deformationHomotopyFormalAdjoint)}`integralTopForm_inner_deformationHomotopy_eq_inner_deformationHomotopyFormalAdjoint`,
+  in TauCeti.SeibergWitten: Green's formulas for $`\delta_{\omega}` and $`\delta_t` on a closed
+  four-manifold.
+* {forward}`TauCeti.SeibergWitten.forall_integralTopForm_inner_complexDeformationOperator_eq_zero_iff`
+  and {forward}`TauCeti.SeibergWitten.forall_integralTopForm_inner_deformationHomotopy_eq_zero_iff`:
+  the smooth annihilators of the ranges of $`\delta_{\omega}` and $`\delta_t` are the kernels of
+  their formal adjoints.
+* {forward (full := TauCeti.SeibergWitten.complexDeformationOperator_covectorComplexStructure_eq_zero_iff)}`complexDeformationOperator_covectorComplexStructure_eq_zero_iff`
+  and
+  {forward (full := TauCeti.SeibergWitten.complexDeformationFormalAdjoint_deformationTargetComplexStructure_eq_zero_iff)}`complexDeformationFormalAdjoint_deformationTargetComplexStructure_eq_zero_iff`,
+  in TauCeti.SeibergWitten: the kernels of $`\delta_{\omega}` and $`\delta_{\omega}^*` are invariant
+  under $`J_1` and $`J'`.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves*, J. Amer.
+* C. H. Taubes, _SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves_, J. Amer.
   Math. Soc. 9 (1996), 845–918, §1–2.
-* C. H. Taubes, *GR = SW: Counting curves and connections*, J. Differential Geom. 52 (1999),
+* C. H. Taubes, _GR = SW: Counting curves and connections_, J. Differential Geom. 52 (1999),
   453–609.
 -/
 
@@ -93,16 +109,17 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   (o : Manifold.Orientation I M (Fin (2 + 2))) (J : SmoothAlmostComplexStructure I M)
   (hJo : J.IsCompatibleOrientation o)
 
-/-- **The formal adjoint of Taubes's complex-linear deformation operator**
-`δ_ω* = complexLinearPart J′ J₁ δ₀* = (δ₀* - J₁ ∘ δ₀* ∘ J′) / 2`, from `Ω⁰(M) × Ω⁺(M)` to smooth
-one-forms. -/
+/-- *The formal adjoint of Taubes's complex-linear deformation operator*
+$`\delta_{\omega}^* = \operatorname{complexLinearPart}(J', J_1, \delta_0^*) = (\delta_0^* - J_1 \circ \delta_0^* \circ J') / 2`,
+from $`\Omega^0(M) \times \Omega^+(M)` to smooth one-forms. -/
 def complexDeformationFormalAdjoint :
     (SmoothForm I M ℝ 0 × SmoothForm.selfDualForms (I := I) (M := M) o) →ₗ[ℝ]
       SmoothForm I M ℝ 1 :=
   TauCeti.complexLinearPart (deformationTargetComplexStructure o J hJo).toLinearMap
     J.covectorComplexStructure.toLinearMap (asdDeformationFormalAdjoint o)
 
-/-- Unfolding `complexDeformationFormalAdjoint` as `(2⁻¹ : ℝ) • (δ₀* p - J₁ (δ₀* (J′ p)))`. -/
+/-- Unfolding {name}`complexDeformationFormalAdjoint` as
+$`(2^{-1} : \mathbb{R}) \cdot (\delta_0^* p - J_1 (\delta_0^* (J' p)))`. -/
 theorem complexDeformationFormalAdjoint_apply
     (p : SmoothForm I M ℝ 0 × SmoothForm.selfDualForms (I := I) (M := M) o) :
     complexDeformationFormalAdjoint o J hJo p =
@@ -111,8 +128,9 @@ theorem complexDeformationFormalAdjoint_apply
           (asdDeformationFormalAdjoint o (deformationTargetComplexStructure o J hJo p))) :=
   TauCeti.complexLinearPart_apply _ _ _ p
 
-/-- **`δ_ω*` is complex linear** with respect to `deformationTargetComplexStructure o J hJo` on
-`Ω⁰(M) × Ω⁺(M)` and `J.covectorComplexStructure` on `Ω¹(M)`. -/
+/-- *$`\delta_{\omega}^*` is complex linear* with respect to
+{lean}`deformationTargetComplexStructure o J hJo` on $`\Omega^0(M) \times \Omega^+(M)` and
+{lean}`J.covectorComplexStructure` on $`\Omega^1(M)`. -/
 theorem isComplexLinearMap_complexDeformationFormalAdjoint :
     IsComplexLinearMap (deformationTargetComplexStructure o J hJo) J.covectorComplexStructure
       (complexDeformationFormalAdjoint o J hJo) :=
@@ -121,14 +139,15 @@ theorem isComplexLinearMap_complexDeformationFormalAdjoint :
       (deformationTargetComplexStructure o J hJo).square_neg J.covectorComplexStructure.square_neg
       (asdDeformationFormalAdjoint o)
 
-/-- **The formal adjoint of the deformation homotopy** `(1 - t) δ₀* + t δ_ω*`, the formal adjoint of
-`δ_t = (1 - t) δ₀ + t δ_ω`. -/
+/-- *The formal adjoint of the deformation homotopy* $`(1 - t) \delta_0^* + t \delta_{\omega}^*`,
+the formal adjoint of $`\delta_t = (1 - t) \delta_0 + t \delta_{\omega}`. -/
 def deformationHomotopyFormalAdjoint (t : ℝ) :
     (SmoothForm I M ℝ 0 × SmoothForm.selfDualForms (I := I) (M := M) o) →ₗ[ℝ]
       SmoothForm I M ℝ 1 :=
   (1 - t) • asdDeformationFormalAdjoint o + t • complexDeformationFormalAdjoint o J hJo
 
-/-- Unfolding `deformationHomotopyFormalAdjoint` as `(1 - t) • δ₀* p + t • δ_ω* p`. -/
+/-- Unfolding {name}`deformationHomotopyFormalAdjoint` as
+$`(1 - t) \cdot \delta_0^* p + t \cdot \delta_{\omega}^* p`. -/
 theorem deformationHomotopyFormalAdjoint_apply (t : ℝ)
     (p : SmoothForm I M ℝ 0 × SmoothForm.selfDualForms (I := I) (M := M) o) :
     deformationHomotopyFormalAdjoint o J hJo t p =
@@ -145,13 +164,15 @@ theorem deformationHomotopyFormalAdjoint_one :
     deformationHomotopyFormalAdjoint o J hJo 1 = complexDeformationFormalAdjoint o J hJo := by
   simp [deformationHomotopyFormalAdjoint]
 
-/-- **The kernel of `δ_ω` is `J₁`-invariant:** `δ_ω (J₁ a) = 0` exactly when `δ_ω a = 0`. -/
+/-- *The kernel of $`\delta_{\omega}` is $`J_1`-invariant:* $`\delta_{\omega} (J_1 a) = 0` exactly
+when $`\delta_{\omega} a = 0`. -/
 theorem complexDeformationOperator_covectorComplexStructure_eq_zero_iff (a : SmoothForm I M ℝ 1) :
     complexDeformationOperator o J hJo (J.covectorComplexStructure a) = 0 ↔
       complexDeformationOperator o J hJo a = 0 :=
   (isComplexLinearMap_complexDeformationOperator o J hJo).apply_apply_eq_zero_iff a
 
-/-- **The kernel of `δ_ω*` is `J′`-invariant:** `δ_ω* (J′ p) = 0` exactly when `δ_ω* p = 0`. -/
+/-- *The kernel of $`\delta_{\omega}^*` is $`J'`-invariant:* $`\delta_{\omega}^* (J' p) = 0` exactly
+when $`\delta_{\omega}^* p = 0`. -/
 theorem complexDeformationFormalAdjoint_deformationTargetComplexStructure_eq_zero_iff
     (p : SmoothForm I M ℝ 0 × SmoothForm.selfDualForms (I := I) (M := M) o) :
     complexDeformationFormalAdjoint o J hJo (deformationTargetComplexStructure o J hJo p) = 0 ↔
@@ -164,7 +185,8 @@ section ClosedManifold
 
 variable [CompactSpace M] [BoundarylessManifold I M] [T2Space M]
 
-/-- The `L²` pairing of `Ω⁰(M) × Ω⁺(M)`: the scalar pairing followed by the self-dual pairing. -/
+/-- The $`L^2` pairing of $`\Omega^0(M) \times \Omega^+(M)`: the scalar pairing followed by the
+self-dual pairing. -/
 private def targetPairing
     (q p : SmoothForm I M ℝ 0 × SmoothForm.selfDualForms (I := I) (M := M) o) : ℝ :=
   integralTopForm o (fun x ↦ alternatingFormInner (TangentSpace I x) 0 (q.1.val x) (p.1.val x) •
@@ -173,12 +195,12 @@ private def targetPairing
       ((q.2 : SmoothForm I M ℝ 2).val x) ((p.2 : SmoothForm I M ℝ 2).val x) •
         riemannianVolumeForm o x)
 
-/-- The `L²` pairing of smooth one-forms. -/
+/-- The $`L^2` pairing of smooth one-forms. -/
 private def oneFormPairing (a b : SmoothForm I M ℝ 1) : ℝ :=
   integralTopForm o (fun x ↦ alternatingFormInner (TangentSpace I x) 1 (a.val x) (b.val x) •
     riemannianVolumeForm o x)
 
-/-- The pointwise inner product of `Ω⁰(M) × Ω⁺(M)` at `x`. -/
+/-- The pointwise inner product of $`\Omega^0(M) \times \Omega^+(M)` at {lean}`x`. -/
 private def targetInnerAt
     (q p : SmoothForm I M ℝ 0 × SmoothForm.selfDualForms (I := I) (M := M) o) (x : M) : ℝ :=
   alternatingFormInner (TangentSpace I x) 0 (q.1.val x) (p.1.val x) +
@@ -229,7 +251,7 @@ private theorem oneFormPairing_add_smul (c₁ c₂ : ℝ) (a b₁ b₂ : SmoothF
     RoughForm.integralTopForm_inner_smul_riemannianVolumeForm_comm o b₂.val a.val]
 
 omit [BoundarylessManifold I M] [T2Space M] in
-/-- `J′` is skew-adjoint for the target pairing. -/
+/-- $`J'` is skew-adjoint for the target pairing. -/
 private theorem targetPairing_deformationTargetComplexStructure_left
     (q p : SmoothForm I M ℝ 0 × SmoothForm.selfDualForms (I := I) (M := M) o) :
     targetPairing o (deformationTargetComplexStructure o J hJo q) p =
@@ -246,7 +268,7 @@ private theorem targetPairing_deformationTargetComplexStructure_left
 omit [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] [CompactSpace M]
   [BoundarylessManifold I M] [T2Space M] in
 include hJo in
-/-- `J₁` is skew-adjoint for the one-form pairing. -/
+/-- $`J_1` is skew-adjoint for the one-form pairing. -/
 private theorem oneFormPairing_covectorComplexStructure_left (a b : SmoothForm I M ℝ 1) :
     oneFormPairing o (J.covectorComplexStructure a) b =
       -oneFormPairing o a (J.covectorComplexStructure b) := by
@@ -256,14 +278,15 @@ private theorem oneFormPairing_covectorComplexStructure_left (a b : SmoothForm I
   rw [SmoothAlmostComplexStructure.alternatingFormInner_covectorComplexStructure_left
     hJo.inner_apply_apply, Pi.smul_apply, smul_smul, neg_one_mul]
 
-/-- Green's formula for `δ₀` in terms of the private pairings. -/
+/-- Green's formula for $`\delta_0` in terms of the private pairings. -/
 private theorem targetPairing_asdDeformationOperator (a : SmoothForm I M ℝ 1)
     (p : SmoothForm I M ℝ 0 × SmoothForm.selfDualForms (I := I) (M := M) o) :
     targetPairing o (asdDeformationOperator o a) p =
       oneFormPairing o a (asdDeformationFormalAdjoint o p) :=
   integralTopForm_inner_asdDeformationOperator_eq_inner_asdDeformationFormalAdjoint o a p
 
-/-- Green's formula for `J′ ∘ δ₀ ∘ J₁`, whose formal adjoint is `J₁ ∘ δ₀* ∘ J′`. -/
+/-- Green's formula for $`J' \circ \delta_0 \circ J_1`, whose formal adjoint is
+$`J_1 \circ \delta_0^* \circ J'`. -/
 private theorem targetPairing_conj_asdDeformationOperator (a : SmoothForm I M ℝ 1)
     (p : SmoothForm I M ℝ 0 × SmoothForm.selfDualForms (I := I) (M := M) o) :
     targetPairing o (deformationTargetComplexStructure o J hJo
@@ -273,7 +296,7 @@ private theorem targetPairing_conj_asdDeformationOperator (a : SmoothForm I M �
   rw [targetPairing_deformationTargetComplexStructure_left, targetPairing_asdDeformationOperator,
     oneFormPairing_covectorComplexStructure_left o J hJo, neg_neg]
 
-/-- Green's formula for `δ_ω` in terms of the private pairings. -/
+/-- Green's formula for $`\delta_{\omega}` in terms of the private pairings. -/
 private theorem targetPairing_complexDeformationOperator (a : SmoothForm I M ℝ 1)
     (p : SmoothForm I M ℝ 0 × SmoothForm.selfDualForms (I := I) (M := M) o) :
     targetPairing o (complexDeformationOperator o J hJo a) p =
@@ -291,8 +314,8 @@ private theorem targetPairing_complexDeformationOperator (a : SmoothForm I M ℝ
   rw [hδ, hδ', targetPairing_add_smul, oneFormPairing_add_smul,
     targetPairing_asdDeformationOperator, targetPairing_conj_asdDeformationOperator]
 
-/-- **Green's formula for `δ_ω` and `δ_ω*`** on a closed four-manifold, with the target pairing
-ordered as the scalar pairing followed by the self-dual pairing. -/
+/-- *Green's formula for $`\delta_{\omega}` and $`\delta_{\omega}^*`* on a closed four-manifold,
+with the target pairing ordered as the scalar pairing followed by the self-dual pairing. -/
 theorem integralTopForm_inner_complexDeformationOperator_eq_inner_complexDeformationFormalAdjoint
     (a : SmoothForm I M ℝ 1)
     (p : SmoothForm I M ℝ 0 × SmoothForm.selfDualForms (I := I) (M := M) o) :
@@ -307,9 +330,9 @@ theorem integralTopForm_inner_complexDeformationOperator_eq_inner_complexDeforma
   -- The two sides are `targetPairing` and `oneFormPairing` unfolded.
   targetPairing_complexDeformationOperator o J hJo a p
 
-/-- **Green's formula for `δ_t` and its formal adjoint** `(1 - t) δ₀* + t δ_ω*` on a closed
-four-manifold, with the target pairing ordered as the scalar pairing followed by the self-dual
-pairing. -/
+/-- *Green's formula for $`\delta_t` and its formal adjoint*
+$`(1 - t) \delta_0^* + t \delta_{\omega}^*` on a closed four-manifold, with the target pairing
+ordered as the scalar pairing followed by the self-dual pairing. -/
 theorem integralTopForm_inner_deformationHomotopy_eq_inner_deformationHomotopyFormalAdjoint
     (t : ℝ) (a : SmoothForm I M ℝ 1)
     (p : SmoothForm I M ℝ 0 × SmoothForm.selfDualForms (I := I) (M := M) o) :
@@ -331,9 +354,9 @@ theorem integralTopForm_inner_deformationHomotopy_eq_inner_deformationHomotopyFo
   rw [h, deformationHomotopyFormalAdjoint_apply, targetPairing_add_smul, oneFormPairing_add_smul,
     targetPairing_asdDeformationOperator, targetPairing_complexDeformationOperator]
 
-/-- **The smooth annihilator of the range of `δ_t`** on a closed four-manifold is the kernel of
-its formal adjoint `(1 - t) δ₀* + t δ_ω*`. This does not assert closed range or regularity of
-distributional annihilators. -/
+/-- *The smooth annihilator of the range of $`\delta_t`* on a closed four-manifold is the kernel of
+its formal adjoint $`(1 - t) \delta_0^* + t \delta_{\omega}^*`. This does not assert closed range or
+regularity of distributional annihilators. -/
 theorem forall_integralTopForm_inner_deformationHomotopy_eq_zero_iff (t : ℝ)
     (p : SmoothForm I M ℝ 0 × SmoothForm.selfDualForms (I := I) (M := M) o) :
     (∀ a : SmoothForm I M ℝ 1,
@@ -351,8 +374,9 @@ theorem forall_integralTopForm_inner_deformationHomotopy_eq_zero_iff (t : ℝ)
   · simp only [h, ZeroMemClass.coe_zero, Pi.zero_apply, LinearMap.map_zero, zero_smul]
     exact integralTopForm_zero o
 
-/-- **The smooth annihilator of the range of `δ_ω`** on a closed four-manifold is the kernel of
-`δ_ω*`. This does not assert closed range or regularity of distributional annihilators. -/
+/-- *The smooth annihilator of the range of $`\delta_{\omega}`* on a closed four-manifold is the
+kernel of $`\delta_{\omega}^*`. This does not assert closed range or regularity of distributional
+annihilators. -/
 theorem forall_integralTopForm_inner_complexDeformationOperator_eq_zero_iff
     (p : SmoothForm I M ℝ 0 × SmoothForm.selfDualForms (I := I) (M := M) o) :
     (∀ a : SmoothForm I M ℝ 1,

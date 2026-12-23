@@ -16,6 +16,9 @@ import TauCeti.MeasureTheory.Integral.Average.Comparison
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.Haar.Slab
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparison with a flat problem at a flat boundary piece
@@ -49,34 +52,34 @@ flatness entering through `δ^γ`.
 
 ## The argument
 
-* **Splitting off the datum.** As for the comparison with a frozen problem up to the boundary
+* *Splitting off the datum.* As for the comparison with a frozen problem up to the boundary
   (`TauCeti.PDE.exists_forall_energyFormH1_eq_zero_setAverage_norm_indicator_gradient_sub_sq_le`),
   `u = u₁ + u₂` with `u₁ ∈ H¹₀(Ω)` carrying the datum `1_{B_R} G` and Meyers' estimate up to the
   boundary bounding `1_Ω ∇u₂` in `L^{2+ε}(B_{R/2})`.
-* **Cutting off across the boundary layer.** Let `ū` be the zero extension of `u₂`, restricted to
+* *Cutting off across the boundary layer.* Let `ū` be the zero extension of `u₂`, restricted to
   `B_{R/4}`, and `ψ = ζ ū` for a smooth cutoff `ζ` of `h` vanishing below `δR` and equal to one
   above `2δR`, with `‖∇ζ‖ ≲ 1/(δR)`. Since `ū` vanishes below the level `-δR`, the Poincaré
   inequality near that hyperplane
   (`TauCeti.W1p.setIntegral_inter_ball_value_sq_le_of_forall_lt_inner_sub`) bounds
   `‖∇(ψ - ū)‖²` by the energy of `u₂` in the layer `S = {-δR < h < 2δR}`.
-* **Two frozen replacements.** On `V = B_{R/4} ∩ H ⊆ Ω` the replacement `w₁` of `u₂` is close to
+* *Two frozen replacements.* On `V = B_{R/4} ∩ H ⊆ Ω` the replacement `w₁` of `u₂` is close to
   `u₂` by the frozen comparison
   (`TauCeti.PDE.UniformlyEllipticOn.setIntegral_norm_gradient_sub_sq_le`, in the form
   `exists_forall_energyFormH1_eq_zero_setIntegral_norm_gradient_sub_sq_le_of_forall_eq_zero`
   in `TauCeti.PDE`), and the replacement `w` of `ψ` has `‖∇(w₁ - w)‖ ≤ (Λ/λ + 1) ‖∇(ψ - ū)‖`
   (`TauCeti.PDE.UniformlyEllipticOn.norm_gradient_sub_le_of_sub_mem_w1p0Submodule`). The function
   `v` is `w` on `V` and zero off `H` (`TauCeti.W1p0.exists_restrictL_eq_and_value_eq_zero`).
-* **Hölder's inequality with Meyers' bound.** The coefficient term is bounded as in the frozen
+* *Hölder's inequality with Meyers' bound.* The coefficient term is bounded as in the frozen
   comparison. The layer term is small because the layer fills a fraction at most `3 · 2^{n+3} δ`
   of `B_{R/2}` (`MeasureTheory.Measure.addHaar_ball_inter_setOf_inner_sub_mem_Ioo_le`).
-* **Thick layers.** For `δ > 1/16` the function `v = 0` will do.
+* *Thick layers.* For `δ > 1/16` the function `v = 0` will do.
 
 ## References
 
-* S.-S. Byun, L. Wang, *Elliptic equations with BMO coefficients in Reifenberg domains*, Comm. Pure
-  Appl. Math. **57** (2004), 1283–1310.
-* L. A. Caffarelli, I. Peral, *On W^{1,p} estimates for elliptic equations in divergence form*,
-  Comm. Pure Appl. Math. **51** (1998), 1–21.
+* S.-S. Byun, L. Wang, _Elliptic equations with BMO coefficients in Reifenberg domains_, Comm. Pure
+  Appl. Math. *57* (2004), 1283–1310.
+* L. A. Caffarelli, I. Peral, _On $`W^{1,p}` estimates for elliptic equations in divergence form_,
+  Comm. Pure Appl. Math. *51* (1998), 1–21.
 -/
 
 public section
@@ -90,8 +93,9 @@ namespace PDE
 
 variable {n : ℕ}
 
-/-- On an open `V ⊆ Ω`, for `u ∈ H¹(Ω)` and `w₁, w ∈ H¹(V)`,
-`∫_V ‖∇u - ∇w‖² ≤ 2 (∫_V ‖∇u - ∇w₁‖² + ‖∇(w₁ - w)‖²_{L²(V)})`. -/
+/-- On an open $`V \subseteq \Omega`, for $`u \in H^1(\Omega)` and $`w_1, w \in H^1(V)`,
+$`\int_V \|\nabla u - \nabla w\|^2 \le 2 \left(\int_V \|\nabla u - \nabla w_1\|^2 + \|\nabla(w_1 - w)\|^2_{L^2(V)}\right)`.
+-/
 private theorem setIntegral_norm_gradient_sub_sq_le_two_mul
     {Omega V : Opens (EuclideanSpace ℝ (Fin (n + 1)))} (hV : V ≤ Omega) (u : W1p volume Omega 2)
     (w₁ w : W1p volume V 2) :
@@ -116,13 +120,14 @@ private theorem setIntegral_norm_gradient_sub_sq_le_two_mul
   exact (pow_le_pow_left₀ (norm_nonneg _) (norm_sub_le_norm_sub_add_norm_sub _ _ _) 2).trans
     add_sq_le
 
-/-- **Two frozen replacements on `V = U ∩ H`.** Let `u ∈ H¹₀(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ`
-on `Ω`, with `F` vanishing on the open set `V = U ∩ H ⊆ Ω`, `U` bounded, and let `ū ∈ H¹(U)` agree
-with `u` on `V`. For every `ψ ∈ H¹(U)` the solution `w` of the frozen problem `-∂ᵢ(Aⁱʲ ∂ⱼw) = 0`
-on `V` with the boundary values of `ψ` satisfies
-`∫_V ‖∇u - ∇w‖² ≤ 4 λ⁻² ∫_V θ² ‖∇u‖² + 2 (Λ/λ + 1)² ‖∇(ψ - ū)‖²_{L²(U)}`, `θ = ‖a - A‖`: it is
-compared with the replacement `w₁` of `u` by the frozen comparison, and `w₁ - w` with
-`ψ - ū` by the energy estimate. -/
+/-- *Two frozen replacements on $`V = U \cap H`.* Let $`u \in H^1_0(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` on $`\Omega`, with {lean}`F` vanishing on the
+open set $`V = U \cap H \subseteq \Omega`, {lean}`U` bounded, and let $`\bar{u} \in H^1(U)` agree
+with {lean}`u` on $`V`. For every $`\psi \in H^1(U)` the solution $`w` of the frozen problem
+$`-\partial_i(A^{ij} \partial_j w) = 0` on $`V` with the boundary values of {lean}`ψ` satisfies
+$`\int_V \|\nabla u - \nabla w\|^2 \le 4 \lambda^{-2} \int_V \theta^2 \|\nabla u\|^2 + 2 (\Lambda/\lambda + 1)^2 \|\nabla(\psi - \bar{u})\|^2_{L^2(U)}`,
+$`\theta = \|a - A\|`: it is compared with the replacement $`w_1` of {lean}`u` by the frozen
+comparison, and $`w_1 - w` with {lean}`ψ - ū` by the energy estimate. -/
 private theorem exists_sub_mem_w1p0Submodule_setIntegral_norm_gradient_sub_sq_le
     {Omega U H : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -191,10 +196,12 @@ private theorem exists_sub_mem_w1p0Submodule_setIntegral_norm_gradient_sub_sq_le
         gcongr
     _ = _ := by ring
 
-/-- **The replacement on `U`.** Under the hypotheses of the two frozen replacements on
-`V = U ∩ H`, let `ψ ∈ H¹(U)` vanish on `U \ H`. Then there is `v ∈ H¹(U)`, vanishing on `U \ H`
-and solving `-∂ᵢ(Aⁱʲ ∂ⱼv) = 0` weakly on `V`, with
-`∫_U ‖1_Ω ∇u - ∇v‖² ≤ 4 λ⁻² ∫_V θ² ‖∇u‖² + 2 (Λ/λ + 1)² ‖∇(ψ - ū)‖² + ∫_{U \ H} ‖1_Ω ∇u‖²`. -/
+/-- *The replacement on {lean}`U`.* Under the hypotheses of the two frozen replacements on
+$`V = U \cap H`, let $`\psi \in H^1(U)` vanish on $`U \setminus H`. Then there is $`v \in H^1(U)`,
+vanishing on $`U \setminus H` and solving $`-\partial_i(A^{ij} \partial_j v) = 0` weakly on $`V`,
+with
+$`\int_U \|1_\Omega \nabla u - \nabla v\|^2 \le 4 \lambda^{-2} \int_V \theta^2 \|\nabla u\|^2 + 2 (\Lambda/\lambda + 1)^2 \|\nabla(\psi - \bar{u})\|^2 + \int_{U \setminus H} \|1_\Omega \nabla u\|^2`.
+-/
 private theorem exists_value_eq_zero_setIntegral_norm_indicator_gradient_sub_sq_le
     {Omega U H : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -268,9 +275,10 @@ private theorem exists_value_eq_zero_setIntegral_norm_indicator_gradient_sub_sq_
   rw [hV, hD]
   linarith
 
-/-- The argument of the smooth transition in the cutoff `ζ = linearCutoff ⟪ν, ·⟫ d⁻¹ (⟪ν, x₀⟫ + d)`
-is `(⟪z - x₀, ν⟫ - d) / d`: the cutoff vanishes where `⟪z - x₀, ν⟫ ≤ d` and is one where
-`⟪z - x₀, ν⟫ ≥ 2d`. -/
+/-- The argument of the smooth transition in the cutoff $`\zeta` =
+{lean}`linearCutoff (innerSL ℝ ν) d⁻¹ (⟪ν, x₀⟫_ℝ + d)` is $`(\langle z - x_0, \nu \rangle - d) / d`:
+the cutoff vanishes where $`\langle z - x_0, \nu \rangle \le d` and is one where
+$`\langle z - x_0, \nu \rangle \ge 2d`. -/
 private theorem inv_mul_innerSL_sub_eq {ν x₀ z : EuclideanSpace ℝ (Fin (n + 1))} {d : ℝ}
     (hd : 0 < d) :
     d⁻¹ * (innerSL ℝ ν z - (⟪ν, x₀⟫_ℝ + d)) = (⟪z - x₀, ν⟫_ℝ - d) / d := by
@@ -278,10 +286,11 @@ private theorem inv_mul_innerSL_sub_eq {ν x₀ z : EuclideanSpace ℝ (Fin (n +
   field_simp
   ring
 
-/-- **The cutoff across a flat layer.** Let `ζ(z) = σ((⟪z - x₀, ν⟫ - d) / d)` for a unit vector
-`ν` and `d > 0`, where `σ` is the smooth transition, with `|σ'| ≤ B`. Then for every vector `p` and
-real `t`, `‖(ζ - 1) p + t ∇ζ‖² ≤ 2 ‖p‖² + 2 (B / d)² t²` where `⟪z - x₀, ν⟫ < 2d`, and the left side
-vanishes elsewhere. -/
+/-- *The cutoff across a flat layer.* Let
+$`\zeta(z) = \sigma((\langle z - x_0, \nu \rangle - d) / d)` for a unit vector {lean}`ν` and
+$`d > 0`, where $`\sigma` is the smooth transition, with $`|\sigma'| \le B`. Then for every vector
+{lean}`p` and real {lean}`t`, $`\|(\zeta - 1) p + t \nabla\zeta\|^2 \le 2 \|p\|^2 + 2 (B / d)^2 t^2`
+where $`\langle z - x_0, \nu \rangle < 2d`, and the left side vanishes elsewhere. -/
 private theorem norm_sub_one_smul_add_smul_gradient_sq_le {B : ℝ}
     (hB : ∀ τ, ‖deriv Real.smoothTransition τ‖ ≤ B) {ν x₀ : EuclideanSpace ℝ (Fin (n + 1))}
     (hν : ‖ν‖ = 1) {d : ℝ} (hd : 0 < d) (z p : EuclideanSpace ℝ (Fin (n + 1))) (t : ℝ) :
@@ -320,10 +329,11 @@ private theorem norm_sub_one_smul_add_smul_gradient_sq_le {B : ℝ}
       rw [← norm_eq_zero, hgrad, Real.smoothTransition.deriv_of_one_le harg, norm_zero, zero_mul]
     simp [hζ1, hdζ]
 
-/-- The integral bound behind the cutoff across the layer: with `d = δR > 0`, `δ ≤ 1/16`, and `Ω`
-above the level `-d` inside `B(x₀, R)`, for `u ∈ H¹₀(Ω)` and `S = {h < 2d}`,
-`∫_{Ω ∩ B(x₀, R/4) ∩ S} (2 ‖∇u‖² + 2 (B/d)² u²) ≤ (2 + 18 B²) ∫_{Ω ∩ B(x₀, R/2) ∩ S} ‖∇u‖²`,
-by the Poincaré inequality near the hyperplane `{h = -d}` across the layer of width `3d`. -/
+/-- The integral bound behind the cutoff across the layer: with $`d = \delta R > 0`,
+$`\delta \le 1/16`, and $`\Omega` above the level $`-d` inside $`B(x_0, R)`, for
+$`u \in H^1_0(\Omega)` and $`S = \{h < 2d\}`,
+$`\int_{\Omega \cap B(x_0, R/4) \cap S} (2 \|\nabla u\|^2 + 2 (B/d)^2 u^2) \le (2 + 18 B^2) \int_{\Omega \cap B(x_0, R/2) \cap S} \|\nabla u\|^2`,
+by the Poincaré inequality near the hyperplane $`\{h = -d\}` across the layer of width $`3d`. -/
 private theorem setIntegral_inter_ball_inter_add_mul_sq_le
     {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))} {u : W1p0 volume Omega 2}
     {x₀ ν : EuclideanSpace ℝ (Fin (n + 1))} {R δ : ℝ} (hν : ‖ν‖ = 1) (hδ : δ ≤ 1 / 16)
@@ -372,10 +382,12 @@ private theorem setIntegral_inter_ball_inter_add_mul_sq_le
   calc _ ≤ 2 * E + 2 * (B / d) ^ 2 * ((3 * d) ^ 2 * E) := by gcongr
     _ = (2 + 18 * B ^ 2) * E := by field_simp; ring
 
-/-- The cutoff estimate across the layer: for `d = δR > 0`, `δ ≤ 1/16`, the cutoff
-`ζ(z) = σ((⟪z - x₀, ν⟫ - d)/d)` with `|σ'| ≤ B`, and the restriction `ū ∈ H¹(B(x₀, R/4))` of the
-zero extension of `u ∈ H¹₀(Ω)`, where `Ω` lies above the level `-d` inside `B(x₀, R)`,
-`‖∇(ζ ū - ū)‖² ≤ (2 + 18 B²) ∫_{Ω ∩ B(x₀, R/2) ∩ {h < 2d}} ‖∇u‖²`. -/
+/-- The cutoff estimate across the layer: for $`d = \delta R > 0`, $`\delta \le 1/16`, the cutoff
+$`\zeta(z) = \sigma((\langle z - x_0, \nu \rangle - d)/d)` with $`|\sigma'| \le B`, and the
+restriction $`\bar{u} \in H^1(B(x_0, R/4))` of the zero extension of $`u \in H^1_0(\Omega)`, where
+$`\Omega` lies above the level $`-d` inside $`B(x_0, R)`,
+$`\|\nabla(\zeta \bar{u} - \bar{u})\|^2 \le (2 + 18 B^2) \int_{\Omega \cap B(x_0, R/2) \cap \{h < 2d\}} \|\nabla u\|^2`.
+-/
 private theorem norm_gradient_contDiffSMul_sub_sq_le {B : ℝ}
     (hB : ∀ τ, ‖deriv Real.smoothTransition τ‖ ≤ B) {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     {u : W1p0 volume Omega 2} {x₀ ν : EuclideanSpace ℝ (Fin (n + 1))} {R δ : ℝ} (hν : ‖ν‖ = 1)
@@ -440,13 +452,16 @@ private theorem norm_gradient_contDiffSMul_sub_sq_le {B : ℝ}
   exact setIntegral_inter_ball_inter_add_mul_sq_le hν hδ hδR hR hout B
 
 
-/-- **Cutting off across the boundary layer.** There is a constant `M ≥ 0` with the following
-property. Let `ν` be a unit vector, `h(z) = ⟪z - x₀, ν⟫`, `0 ≤ δ ≤ 1/16`, let `H = {h > δR}`, and
-let `Ω` lie above the level `-δR` inside `B(x₀, R)`. For `u ∈ H¹₀(Ω)` let `ū ∈ H¹(B(x₀, R/4))` be
-the restriction of its zero extension. Then some `ψ ∈ H¹(B(x₀, R/4))` vanishes on
-`B(x₀, R/4) \ H` and has `‖∇(ψ - ū)‖² ≤ M ∫_{Ω ∩ B(x₀, R/2) ∩ {h < 2δR}} ‖∇u‖²`. For `δR > 0`
-it is `ζ ū` for a cutoff `ζ` across the layer `{δR < h < 2δR}`, and the Poincaré inequality near
-the hyperplane bounds the term `ū ∇ζ`; for `δR ≤ 0` it is `ū` itself. -/
+/-- *Cutting off across the boundary layer.* There is a constant $`M \ge 0` with the following
+property. Let $`\nu` be a unit vector, $`h(z) = \langle z - x_0, \nu \rangle`,
+$`0 \le \delta \le 1/16`, let $`H = \{h > \delta R\}`, and let $`\Omega` lie above the level
+$`-\delta R` inside $`B(x_0, R)`. For $`u \in H^1_0(\Omega)` let $`\bar{u} \in H^1(B(x_0, R/4))` be
+the restriction of its zero extension. Then some $`\psi \in H^1(B(x_0, R/4))` vanishes on
+$`B(x_0, R/4) \setminus H` and has
+$`\|\nabla(\psi - \bar{u})\|^2 \le M \int_{\Omega \cap B(x_0, R/2) \cap \{h < 2\delta R\}} \|\nabla u\|^2`.
+For $`\delta R > 0` it is $`\zeta \bar{u}` for a cutoff $`\zeta` across the layer
+$`\{\delta R < h < 2\delta R\}`, and the Poincaré inequality near the hyperplane bounds the term
+$`\bar{u} \nabla\zeta`; for $`\delta R \le 0` it is {forward_lean}`ū` itself. -/
 private theorem exists_value_eq_zero_norm_gradient_sub_restrictL_sq_le :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ {Omega H : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
       {u : W1p0 volume Omega 2} {x₀ ν : EuclideanSpace ℝ (Fin (n + 1))} {R δ : ℝ},
@@ -494,9 +509,10 @@ private theorem exists_value_eq_zero_norm_gradient_sub_restrictL_sq_le :
     exact div_nonpos_of_nonpos_of_nonneg (by linarith [not_lt.1 (mt (hH x).2 hxH)]) hδR.le
   exact norm_gradient_contDiffSMul_sub_sq_le hB hν hδ hδR hR hout hMζ (fun x _ => hζM x) hgM
 
-/-- Inside `B_R`, where `Ω` lies above the level `-δR` of `h(z) = ⟪z - x₀, ν⟫`, the energy of `u`
-on `Ω ∩ B_{R/2} ∩ {h < 2δR}` is the integral over `B_{R/2}` of `1_S ‖1_Ω ∇u‖²`, for
-`S = {-δR < h < 2δR}`. -/
+/-- Inside $`B_R`, where $`\Omega` lies above the level $`-\delta R` of
+$`h(z) = \langle z - x_0, \nu \rangle`, the energy of {lean}`u` on
+$`\Omega \cap B_{R/2} \cap \{h < 2\delta R\}` is the integral over $`B_{R/2}` of
+$`1_S \|1_\Omega \nabla u\|^2`, for $`S = \{-\delta R < h < 2\delta R\}`. -/
 private theorem setIntegral_inter_ball_inter_eq_setIntegral_indicator
     {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))} {u : W1p0 volume Omega 2}
     {x₀ ν : EuclideanSpace ℝ (Fin (n + 1))} {R δ : ℝ} (hR : 0 < R)
@@ -532,8 +548,8 @@ private theorem setIntegral_inter_ball_inter_eq_setIntegral_indicator
       simp
     · rw [Set.indicator_of_notMem hxS]
 
-/-- The coefficient term on an open `V ⊆ Ω ∩ B(x₀, ρ)` is at most the integral over the ball of
-`(1_Ω θ)² ‖1_Ω ∇u‖²`, `θ = ‖a - A‖`. -/
+/-- The coefficient term on an open $`V \subseteq \Omega \cap B(x_0, \rho)` is at most the integral
+over the ball of $`(1_\Omega \theta)^2 \|1_\Omega \nabla u\|^2`, $`\theta = \|a - A\|`. -/
 private theorem setIntegral_sq_mul_norm_sq_le_setIntegral_ball
     {Omega V : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -561,8 +577,10 @@ private theorem setIntegral_sq_mul_norm_sq_le_setIntegral_ball
       (.of_forall fun x hx => (hV hx).2))
   simp only [Set.indicator_of_mem (hV hx).1]
 
-/-- Off `H = {h > δR}`, inside `B(x₀, R/4)`, the points of `Ω` lie in the layer
-`S = {-δR < h < 2δR}`, so `∫_{B(x₀, R/4) \ H} ‖1_Ω ∇u‖² ≤ ∫_{B(x₀, R/2)} 1_S ‖1_Ω ∇u‖²`. -/
+/-- Off $`H = \{h > \delta R\}`, inside $`B(x_0, R/4)`, the points of $`\Omega` lie in the layer
+$`S = \{-\delta R < h < 2\delta R\}`, so
+$`\int_{B(x_0, R/4) \setminus H} \|1_\Omega \nabla u\|^2 \le \int_{B(x_0, R/2)} 1_S \|1_\Omega \nabla u\|^2`.
+-/
 private theorem setIntegral_ball_sdiff_norm_indicator_sq_le
     {Omega H : Opens (EuclideanSpace ℝ (Fin (n + 1)))} (u : W1p volume Omega 2)
     {x₀ ν : EuclideanSpace ℝ (Fin (n + 1))} {R δ : ℝ} (hR : 0 < R)
@@ -589,15 +607,19 @@ private theorem setIntegral_ball_sdiff_norm_indicator_sq_le
   · rw [Set.indicator_of_notMem hxΩ, norm_zero, zero_pow two_ne_zero]
     exact Set.indicator_nonneg (fun y _ => by positivity) x
 
-/-- **The flat comparison in integral form.** There is a constant `M`, depending only on `K`, with
-the following property. Let `a` be measurable and uniformly elliptic on `Ω` with constants
-`λ ≤ Λ ≤ K λ`, `A` constant and uniformly elliptic on `Ω` with the same constants, and let
-`u ∈ H¹₀(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` with `F` vanishing on `B_R = B(x₀, R)`. Let `ν` be a unit
-vector, `h(z) = ⟪z - x₀, ν⟫`, `0 ≤ δ ≤ 1/16`, `H = {h > δR}`, and let `Ω` be trapped between the
-levels `-δR` and `δR` inside `B_R`. Then some `v ∈ H¹(B_{R/4})`, vanishing off `H` and solving
-`-∂ᵢ(Aⁱʲ ∂ⱼv) = 0` on `B_{R/4} ∩ H`, satisfies, with `g = 1_Ω ∇u` and `S = {-δR < h < 2δR}`,
+/-- *The flat comparison in integral form.* There is a constant $`M`, depending only on {lean}`K`,
+with the following property. Let $`a` be measurable and uniformly elliptic on $`\Omega` with
+constants $`\lambda \le \Lambda \le K \lambda`, $`A` constant and uniformly elliptic on $`\Omega`
+with the same constants, and let $`u \in H^1_0(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` with $`F` vanishing on $`B_R = B(x_0, R)`. Let
+$`\nu` be a unit vector, $`h(z) = \langle z - x_0, \nu \rangle`, $`0 \le \delta \le 1/16`,
+$`H = \{h > \delta R\}`, and let $`\Omega` be trapped between the levels $`-\delta R` and
+$`\delta R` inside $`B_R`. Then some $`v \in H^1(B_{R/4})`, vanishing off $`H` and solving
+$`-\partial_i(A^{ij} \partial_j v) = 0` on $`B_{R/4} \cap H`, satisfies, with
+$`g = 1_{\Omega} \nabla u` and $`S = \{-\delta R < h < 2\delta R\}`,
 
-`∫_{B_{R/4}} ‖g - ∇v‖² ≤ 4 λ⁻² ∫_{B_{R/2}} (1_Ω θ)² ‖g‖² + M ∫_{B_{R/2}} 1_S ‖g‖²`. -/
+$`\int_{B_{R/4}} \|g - \nabla v\|^2 \le 4 \lambda^{-2} \int_{B_{R/2}} (1_\Omega \theta)^2 \|g\|^2 + M \int_{B_{R/2}} 1_S \|g\|^2`.
+-/
 private theorem exists_value_eq_zero_setIntegral_ball_norm_indicator_gradient_sub_sq_le (K : ℝ) :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ {Omega H : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
       {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -673,11 +695,13 @@ private theorem exists_value_eq_zero_setIntegral_ball_norm_indicator_gradient_su
   calc _ ≤ _ := add_le_add (add_le_add h4 h3) h2
     _ = _ := by ring
 
-/-- **Hölder's inequality with Meyers' bound on the boundary layer.** Let
-`g ∈ L^{2+ε}(B(x₀, R/2))` satisfy `⨍_{B(x₀, R/2)} ‖g‖^{2+ε} ≤ C (⨍_{B(x₀, R)} ‖g‖²)^{(2+ε)/2}`.
-For a unit vector `ν`, `δ ≥ 0` and the layer `S = {-δR < ⟪z - x₀, ν⟫ < 2δR}`, with `q = (2+ε)/2`,
-`⨍_{B(x₀, R/2)} 1_S ‖g‖² ≤ (3 · 2^{n+3} δ)^{1/q'} C^{1/q} ⨍_{B(x₀, R)} ‖g‖²`: the layer fills
-a fraction at most `3 · 2^{n+3} δ` of the ball. -/
+/-- *Hölder's inequality with Meyers' bound on the boundary layer.* Let
+$`g \in L^{2+\varepsilon}(B(x_0, R/2))` satisfy
+$`\mathop{-\!\!\!\!\!\!\int}_{B(x_0, R/2)} \|g\|^{2+\varepsilon} \le C \left(\mathop{-\!\!\!\!\!\!\int}_{B(x_0, R)} \|g\|^2\right)^{(2+\varepsilon)/2}`.
+For a unit vector {lean}`ν`, $`\delta \ge 0` and the layer
+$`S = \{-\delta R < \langle z - x_0, \nu \rangle < 2\delta R\}`, with $`q = (2+\varepsilon)/2`,
+$`\mathop{-\!\!\!\!\!\!\int}_{B(x_0, R/2)} 1_S \|g\|^2 \le (3 \cdot 2^{n+3} \delta)^{1/q'} C^{1/q} \mathop{-\!\!\!\!\!\!\int}_{B(x_0, R)} \|g\|^2`:
+the layer fills a fraction at most $`3 \cdot 2^{n+3} \delta` of the ball. -/
 private theorem setAverage_indicator_norm_sq_le_of_setAverage_rpow_le
     {g : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanSpace ℝ (Fin (n + 1))}
     {x₀ ν : EuclideanSpace ℝ (Fin (n + 1))} (hν : ‖ν‖ = 1) {R δ ε C : ℝ} (hR : 0 < R)
@@ -725,11 +749,12 @@ private theorem setAverage_indicator_norm_sq_le_of_setAverage_rpow_le
     by_cases hx : x ∈ S <;> simp [θ, hx]) hθ hγ) ?_)
   exact mul_nonneg (Real.rpow_nonneg hC _) (average_nonneg fun x => by positivity)
 
-/-- **From the integral bound to averages.** If `∫_{B(x₀, R/4)} f ≤ 4 λ⁻² ∫_{B(x₀, R/2)} P +
-M ∫_{B(x₀, R/2)} Q` with `⨍_{B(x₀, R/2)} P ≤ (2K)² λ² T X` and
-`⨍_{B(x₀, R/2)} Q ≤ (c δ)^γ X`, then
-`⨍_{B(x₀, R/4)} f ≤ 2^{n+1} (4 (2K)² + M c^γ) (T + δ^γ) X`, since
-`|B(x₀, R/2)| = 2^{n+1} |B(x₀, R/4)|` in dimension `n + 1`. -/
+/-- *From the integral bound to averages.* If
+$`\int_{B(x_0, R/4)} f \le 4 \lambda^{-2} \int_{B(x_0, R/2)} P + M \int_{B(x_0, R/2)} Q` with
+$`\mathop{-\!\!\!\!\!\!\int}_{B(x_0, R/2)} P \le (2K)^2 \lambda^2 T X` and
+$`\mathop{-\!\!\!\!\!\!\int}_{B(x_0, R/2)} Q \le (c \delta)^{\gamma} X`, then
+$`\mathop{-\!\!\!\!\!\!\int}_{B(x_0, R/4)} f \le 2^{n+1} (4 (2K)^2 + M c^{\gamma}) (T + \delta^{\gamma}) X`,
+since $`|B(x_0, R/2)| = 2^{n+1} |B(x_0, R/4)|` in dimension $`n + 1`. -/
 private theorem setAverage_ball_div_four_le {f P Q : EuclideanSpace ℝ (Fin (n + 1)) → ℝ}
     {x₀ : EuclideanSpace ℝ (Fin (n + 1))} {R lam K M T X c δ γ : ℝ} (hR : 0 < R) (hlam : 0 < lam)
     (hM : 0 ≤ M) (hT : 0 ≤ T) (hX : 0 ≤ X) (hc : 0 ≤ c) (hδ : 0 ≤ δ)
@@ -762,10 +787,12 @@ private theorem setAverage_ball_div_four_le {f P Q : EuclideanSpace ℝ (Fin (n 
           (4 * (2 * K) ^ 2 * δ ^ γ + M * c ^ γ * T) := by positivity
       nlinarith
 
-/-- **Putting back the datum near the ball.** For `u, u₁ ∈ H¹₀(Ω)` and a field `f`, if
-`⨍_{B(x₀, R)} ‖1_Ω ∇u₁‖² ≤ G` and `⨍_{B(x₀, R/4)} ‖1_Ω ∇(u - u₁) - f‖² ≤ Y`, then
-`⨍_{B(x₀, R/4)} ‖1_Ω ∇u - f‖² ≤ 2 (4^{n+1} G + Y)` and
-`⨍_{B(x₀, R)} ‖1_Ω ∇(u - u₁)‖² ≤ 2 (⨍_{B(x₀, R)} ‖1_Ω ∇u‖² + G)`. -/
+/-- *Putting back the datum near the ball.* For $`u, u_1 \in H^1_0(\Omega)` and a field {lean}`f`,
+if $`\mathop{-\!\!\!\!\!\!\int}_{B(x_0, R)} \|1_\Omega \nabla u_1\|^2 \le G` and
+$`\mathop{-\!\!\!\!\!\!\int}_{B(x_0, R/4)} \|1_\Omega \nabla(u - u_1) - f\|^2 \le Y`, then
+$`\mathop{-\!\!\!\!\!\!\int}_{B(x_0, R/4)} \|1_\Omega \nabla u - f\|^2 \le 2 (4^{n+1} G + Y)` and
+$`\mathop{-\!\!\!\!\!\!\int}_{B(x_0, R)} \|1_\Omega \nabla(u - u_1)\|^2 \le 2 \left(\mathop{-\!\!\!\!\!\!\int}_{B(x_0, R)} \|1_\Omega \nabla u\|^2 + G\right)`.
+-/
 private theorem setAverage_norm_indicator_gradient_sub_sq_le_of_sub
     {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))} {u u₁ : W1p0 volume Omega 2}
     {f : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanSpace ℝ (Fin (n + 1))}
@@ -812,8 +839,9 @@ private theorem setAverage_norm_indicator_gradient_sub_sq_le_of_sub
       (hsub.mono fun x hx hxΩ => by simp only [Submodule.coe_sub, hx hxΩ, Pi.sub_apply])
       (W1p.memLp_indicator_gradient _) (W1p.memLp_indicator_gradient _) hG
 
-/-- For a thick layer, `δ > 1/16`, the comparison holds with `v = 0`: by doubling,
-`⨍_{B(x₀, R/4)} ‖1_Ω ∇u‖² ≤ 4^{n+1} ⨍_{B(x₀, R)} ‖1_Ω ∇u‖²`, and `1 ≤ (16 δ)^γ`. -/
+/-- For a thick layer, $`\delta > 1/16`, the comparison holds with $`v = 0`: by doubling,
+$`\mathop{-\!\!\!\!\!\!\int}_{B(x_0, R/4)} \|1_\Omega \nabla u\|^2 \le 4^{n+1} \mathop{-\!\!\!\!\!\!\int}_{B(x_0, R)} \|1_\Omega \nabla u\|^2`,
+and $`1 \le (16 \delta)^{\gamma}`. -/
 private theorem setAverage_ball_div_four_norm_indicator_gradient_sq_le
     {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))} (u : W1p volume Omega 2)
     {x₀ : EuclideanSpace ℝ (Fin (n + 1))} {R δ γ T G : ℝ} (hR : 0 < R) (hδ : 1 / 16 < δ)
@@ -840,9 +868,9 @@ private theorem setAverage_ball_div_four_norm_indicator_gradient_sq_le
   calc 4 ^ (n + 1) * U ≤ 4 ^ (n + 1) * (16 ^ γ * ((T + δ ^ γ) * U + G)) := by gcongr
     _ = _ := by ring
 
-/-- The zero function of `H¹(B(x₀, R/4))` vanishes off `H` and solves every homogeneous
-equation on `B(x₀, R/4) ∩ H`, and comparing a field `f` with its gradient is comparing `f` with
-`0`. -/
+/-- The zero function of $`H^1(B(x_0, R/4))` vanishes off {lean}`H` and solves every homogeneous
+equation on $`B(x_0, R/4) \cap H`, and comparing a field {lean}`f` with its gradient is comparing
+{lean}`f` with $`0`. -/
 private theorem value_zero_ae_and_setAverage_norm_sub_gradient_zero
     {H : Opens (EuclideanSpace ℝ (Fin (n + 1)))} (A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ)
     (x₀ : EuclideanSpace ℝ (Fin (n + 1))) (R : ℝ)
@@ -873,9 +901,9 @@ private theorem value_zero_ae_and_setAverage_norm_sub_gradient_zero
     filter_upwards [hg0] with x hx
     rw [hx, sub_zero]
 
-/-- If, inside a ball `B(x₀, R)`, `R > 0`, a set contains the part above the level `δR` of
-`h(z) = ⟪z - x₀, ν⟫` and lies above the level `-δR`, then `δ ≥ 0`: otherwise the centre would
-lie in the set and below it. -/
+/-- If, inside a ball $`B(x_0, R)`, $`R > 0`, a set contains the part above the level $`\delta R` of
+$`h(z) = \langle z - x_0, \nu \rangle` and lies above the level $`-\delta R`, then $`\delta \ge 0`:
+otherwise the centre would lie in the set and below it. -/
 private theorem nonneg_of_ball_inter_subset {Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))}
     {x₀ ν : EuclideanSpace ℝ (Fin (n + 1))} {R δ : ℝ} (hR : 0 < R)
     (hin : ball x₀ R ∩ {z | δ * R < ⟪z - x₀, ν⟫_ℝ} ⊆ Ω)
@@ -886,12 +914,15 @@ private theorem nonneg_of_ball_inter_subset {Ω : Set (EuclideanSpace ℝ (Fin (
   simp only [Set.mem_ofPred_eq, sub_self, inner_zero_left] at h
   linarith
 
-/-- **The bound for a thin layer from Meyers' estimate.** With `q = (2 + ε)/2`, `γ = 1/q'`,
-`θ = 1_Ω ‖a - A‖`, `T = (⨍_{B(x₀, R/2)} θ / λ)^γ` and `0 ≤ δ ≤ 1/16`, if `u₁` carries the datum
-near `B_R`, `⨍_{B_R} ‖1_Ω ∇u₁‖² ≤ G`, the field `g = 1_Ω ∇(u - u₁)` satisfies Meyers' bound on
-`B_{R/2}`, and `v` satisfies the flat comparison in integral form for `u - u₁`, then
-`⨍_{B_{R/4}} ‖1_Ω ∇u - ∇v‖² ≤ (2 · 4^{n+1} + 4 C₃ (2K + 2)) ((T + δ^γ) ⨍_{B_R} ‖1_Ω ∇u‖² + G)`
-with `C₃ = 2^{n+1} (4 (2K)² + M (3 · 2^{n+3})^γ) C^{1/q}`. -/
+/-- *The bound for a thin layer from Meyers' estimate.* With $`q = (2 + \varepsilon)/2`,
+$`\gamma = 1/q'`, $`\theta = 1_{\Omega} \|a - A\|`,
+$`T = \left(\mathop{-\!\!\!\!\!\!\int}_{B(x_0, R/2)} \theta / \lambda\right)^{\gamma}` and
+$`0 \le \delta \le 1/16`, if {lean}`u₁` carries the datum near $`B_R`,
+$`\mathop{-\!\!\!\!\!\!\int}_{B_R} \|1_\Omega \nabla u_1\|^2 \le G`, the field
+$`g = 1_{\Omega} \nabla(u - u_1)` satisfies Meyers' bound on $`B_{R/2}`, and {lean}`v` satisfies the
+flat comparison in integral form for $`u - u_1`, then
+$`\mathop{-\!\!\!\!\!\!\int}_{B_{R/4}} \|1_\Omega \nabla u - \nabla v\|^2 \le (2 \cdot 4^{n+1} + 4 C_3 (2K + 2)) \left((T + \delta^{\gamma}) \mathop{-\!\!\!\!\!\!\int}_{B_R} \|1_\Omega \nabla u\|^2 + G\right)`
+with $`C_3 = 2^{n+1} (4 (2K)^2 + M (3 \cdot 2^{n+3})^{\gamma}) C^{1/q}`. -/
 private theorem setAverage_norm_indicator_gradient_sub_sq_le_of_setIntegral_le
     {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -960,22 +991,27 @@ private theorem setAverage_norm_indicator_gradient_sub_sq_le_of_setIntegral_le
     (by linarith [Real.rpow_le_one hδ0 (by linarith : δ ≤ 1) hγ0.le])
     (average_nonneg fun x => by positivity) hG (h5.trans_eq (by ring)) h6
 
-/-- **Comparison with a flat problem at a flat boundary piece.** For a bound `K` on the
-ellipticity ratio and an exterior density `κ > 0` there are an exponent `γ > 0` and a constant `C`,
-depending only on `n`, `K` and `κ`, with the following property. Let `Ω ⊆ ℝ^{n+1}` be open, of
-finite measure, with `κ |B(z, r)| ≤ |B(z, r) \ Ω|` for `z ∉ Ω` and `0 < r ≤ r₀`. Let `a` be
-measurable and uniformly elliptic on `Ω` with constants `0 < λ ≤ Λ ≤ K λ`, let `A` be a constant
-matrix, uniformly elliptic on `Ω` with the same constants, and let `u ∈ H¹₀(Ω)` solve
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly in `Ω`. Let `B_R = B(x₀, R)` with `R ≤ r₀`, let `ν` be a unit vector
-and `h(z) = ⟪z - x₀, ν⟫`, and suppose that `Ω` is trapped between two hyperplanes at distance `δR`
-from `x₀` inside `B_R`: `B_R ∩ {h > δR} ⊆ Ω ⊆ {h > -δR}` within `B_R`. Then, for the half-space
-`H = {h > δR}`, there is `v ∈ H¹(B_{R/4})` vanishing on `B_{R/4} \ H` and solving the frozen
-problem `-∂ᵢ(Aⁱʲ ∂ⱼv) = 0` weakly on `B_{R/4} ∩ H`, with
+/-- *Comparison with a flat problem at a flat boundary piece.* For a bound {lean}`K` on the
+ellipticity ratio and an exterior density $`\kappa > 0` there are an exponent $`\gamma > 0` and a
+constant $`C`, depending only on {lean}`n`, {lean}`K` and {lean}`κ`, with the following property.
+Let $`\Omega \subseteq \mathbb{R}^{n+1}` be open, of finite measure, with
+$`\kappa |B(z, r)| \le |B(z, r) \setminus \Omega|` for $`z \notin \Omega` and $`0 < r \le r_0`. Let
+$`a` be measurable and uniformly elliptic on $`\Omega` with constants
+$`0 < \lambda \le \Lambda \le K \lambda`, let $`A` be a constant matrix, uniformly elliptic on
+$`\Omega` with the same constants, and let $`u \in H^1_0(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly in $`\Omega`. Let
+$`B_R = B(x_0, R)` with $`R \le r_0`, let $`\nu` be a unit vector and
+$`h(z) = \langle z - x_0, \nu \rangle`, and suppose that $`\Omega` is trapped between two
+hyperplanes at distance $`\delta R` from $`x_0` inside $`B_R`:
+$`B_R \cap \{h > \delta R\} \subseteq \Omega \subseteq \{h > -\delta R\}` within $`B_R`. Then, for
+the half-space $`H = \{h > \delta R\}`, there is $`v \in H^1(B_{R/4})` vanishing on
+$`B_{R/4} \setminus H` and solving the frozen problem $`-\partial_i(A^{ij} \partial_j v) = 0` weakly
+on $`B_{R/4} \cap H`, with
 
-`⨍_{B_{R/4}} ‖1_Ω ∇u - ∇v‖²`
-`  ≤ C (((⨍_{B_{R/2}} 1_Ω θ / λ)^γ + δ^γ) ⨍_{B_R} ‖1_Ω ∇u‖² + λ⁻² ⨍_{B_R} ‖1_Ω G‖²)`,
+$`\mathop{-\!\!\!\!\!\!\int}_{B_{R/4}} \|1_\Omega \nabla u - \nabla v\|^2`
+$`\le C \left(\left(\left(\mathop{-\!\!\!\!\!\!\int}_{B_{R/2}} 1_\Omega \theta / \lambda\right)^{\gamma} + \delta^{\gamma}\right) \mathop{-\!\!\!\!\!\!\int}_{B_R} \|1_\Omega \nabla u\|^2 + \lambda^{-2} \mathop{-\!\!\!\!\!\!\int}_{B_R} \|1_\Omega G\|^2\right)`,
 
-where `θ(x) = ‖a(x) - A‖` in the operator norm of the attached bilinear forms. -/
+where $`\theta(x) = \|a(x) - A\|` in the operator norm of the attached bilinear forms. -/
 theorem exists_ae_eq_zero_forall_energyFormH1_eq_zero_setAverage_norm_indicator_gradient_sub_sq_le
     (K : ℝ) {κ : ℝ} (hκ : 0 < κ) :
     ∃ γ : ℝ, 0 < γ ∧ ∃ C : ℝ,

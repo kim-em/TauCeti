@@ -12,82 +12,95 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Chirality
 -- inside proofs.
 import Mathlib.LinearAlgebra.PID
 import TauCeti.LinearAlgebra.CliffordAlgebra.OrthonormalBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Clifford map from self-dual two-forms to trace-free endomorphisms of `W⁺`
+# The Clifford map from self-dual two-forms to trace-free endomorphisms of $`W^+`
 
-Let `V` be an oriented real inner product space of dimension four, `Q v = -‖v‖²`, and let `W` be a
-finite-dimensional complex inner product space carrying a real algebra map
-`ρ : CliffordAlgebra Q → End_ℂ W` whose generators act skew-adjointly, `c(v)* = -c(v)`: a
-Hermitian Clifford module, such as the spinors of a `Spinᶜ` structure. The chirality element `Γ`
-(`CliffordAlgebra.chirality`) splits off the positive half-spinors `W⁺ = {ψ | Γ ψ = ψ}`
-(`CliffordAlgebra.positiveHalfSpinors`), and two-forms preserve `W⁺` because they commute
-with `Γ`.
+Let $`V` be an oriented real inner product space of dimension four, $`Q(v) = -\|v\|^2`, and let $`W`
+be a finite-dimensional complex inner product space carrying a real algebra map
+$`\rho : \operatorname{CliffordAlgebra}(Q) \to \operatorname{End}_{\mathbb{C}}(W)` whose generators
+act skew-adjointly, $`c(v)^* = -c(v)`: a Hermitian Clifford module, such as the spinors of a
+$`\mathrm{Spin}^c` structure. The chirality element $`\Gamma` ({name}`CliffordAlgebra.chirality`)
+splits off the positive half-spinors $`W^+ = \{\psi \mid \Gamma \psi = \psi\}`
+({name}`CliffordAlgebra.positiveHalfSpinors`), and two-forms preserve $`W^+` because they commute
+with $`\Gamma`.
 
-The **Clifford map** sends an imaginary two-form `iα`, `α ∈ ⋀² V`, to the endomorphism
-`C(iα) = i c₂(α)` of `W⁺`, where `c₂ = CliffordAlgebra.bivectorExterior Q`. Here it is indexed by
-the real form `α` (`TauCeti.SeibergWitten.cliffordRestriction`). Each `C(iα)` is self-adjoint and
-trace free, anti-self-dual forms act by zero, and the `C(iα)` satisfy the Clifford relation
-`C(iα) C(iβ) + C(iβ) C(iα) = 2 (⟪α, β⟫ + ⟪⋆α, β⟫)`. Taking traces gives the Hilbert–Schmidt
-normalization `tr (C(iα)* C(iβ)) = 4 ⟪α, β⟫` for self-dual `α` when `W⁺` has complex dimension
-two. As both spaces have real dimension three, `C` is then a real isomorphism from the self-dual
-two-forms `Λ⁺` onto the trace-free self-adjoint endomorphisms of `W⁺`
-(`TauCeti.SeibergWitten.cliffordRestrictionEquiv`). This is the identification through which the
-curvature equation `F_A⁺ = q(ψ) + η` of the Seiberg–Witten equations compares a self-dual
-two-form with the quadratic endomorphism `TauCeti.SeibergWitten.quadraticEnd ψ` of a positive
+The *Clifford map* sends an imaginary two-form $`i\alpha`, $`\alpha \in \bigwedge^2 V`, to the
+endomorphism $`C(i\alpha) = i c_2(\alpha)` of $`W^+`, where $`c_2` =
+{name}`CliffordAlgebra.bivectorExterior` applied to $`Q`. Here it is indexed by the real form
+$`\alpha` ({forward}`TauCeti.SeibergWitten.cliffordRestriction`). Each $`C(i\alpha)` is self-adjoint
+and trace free, anti-self-dual forms act by zero, and the $`C(i\alpha)` satisfy the Clifford
+relation
+$`C(i\alpha) C(i\beta) + C(i\beta) C(i\alpha) = 2 (\langle \alpha, \beta \rangle + \langle \star\alpha, \beta \rangle)`.
+Taking traces gives the Hilbert–Schmidt normalization
+$`\operatorname{tr}(C(i\alpha)^* C(i\beta)) = 4 \langle \alpha, \beta \rangle` for self-dual
+$`\alpha` when $`W^+` has complex dimension two. As both spaces have real dimension three, $`C` is
+then a real isomorphism from the self-dual two-forms $`\Lambda^+` onto the trace-free self-adjoint
+endomorphisms of $`W^+` ({forward}`TauCeti.SeibergWitten.cliffordRestrictionEquiv`). This is the
+identification through which the curvature equation $`F_A^+ = q(\psi) + \eta` of the Seiberg–Witten
+equations compares a self-dual two-form with the quadratic endomorphism $`q(\psi)` of a positive
 spinor.
 
-The real Hilbert–Schmidt pairing `Re tr (T* U)` on all complex endomorphisms of `W⁺` gives `C` an
-adjoint `τ = C*` (`TauCeti.SeibergWitten.cliffordRestrictionAdjoint`), defined on every
-endomorphism. In complex dimension two, `C* C = 4` and `C C*` is `4` times the orthogonal
-projection onto the trace-free self-adjoint endomorphisms, so `τ / 4` inverts `C` there. The
-operator norm of `C` is `‖C(iα)‖ = √2 ‖α‖` on self-dual forms.
+The real Hilbert–Schmidt pairing $`\operatorname{Re} \operatorname{tr}(T^* U)` on all complex
+endomorphisms of $`W^+` gives $`C` an adjoint $`\tau = C^*`
+({forward}`TauCeti.SeibergWitten.cliffordRestrictionAdjoint`), defined on every endomorphism. In
+complex dimension two, {forward_lean}`C* C = 4` and $`C C^*` is $`4` times the orthogonal projection
+onto the trace-free self-adjoint endomorphisms, so $`\tau / 4` inverts $`C` there. The operator norm
+of $`C` is $`\|C(i\alpha)\| = \sqrt{2} \|\alpha\|` on self-dual forms.
 
 ## Main definitions
 
-* `TauCeti.SeibergWitten.cliffordRestriction o ρ`: the real-linear map `α ↦ C(iα) = i c₂(α)`
-  from two-forms to endomorphisms of `W⁺`.
-* `TauCeti.SeibergWitten.cliffordRestrictionEquiv`: in complex dimension two, the restriction of
-  `C` to self-dual two-forms, as an isomorphism onto `TauCeti.traceFreeSelfAdjoint W⁺`.
-* `TauCeti.SeibergWitten.cliffordRestrictionAdjoint o ρ hkl`: the adjoint `τ = C*`, a continuous
-  real-linear map from the complex endomorphisms of `W⁺` to the self-dual two-forms.
+* {forward}`TauCeti.SeibergWitten.cliffordRestriction` applied to o and ρ: the real-linear map
+  $`\alpha \mapsto C(i\alpha) = i c_2(\alpha)` from two-forms to endomorphisms of $`W^+`.
+* {forward}`TauCeti.SeibergWitten.cliffordRestrictionEquiv`: in complex dimension two, the
+  restriction of $`C` to self-dual two-forms, as an isomorphism onto
+  {name}`TauCeti.traceFreeSelfAdjoint` of $`W^+`.
+* {forward}`TauCeti.SeibergWitten.cliffordRestrictionAdjoint` applied to o, ρ and hkl: the adjoint
+  $`\tau = C^*`, a continuous real-linear map from the complex endomorphisms of $`W^+` to the
+  self-dual two-forms.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.isSelfAdjoint_cliffordRestriction`,
-  `TauCeti.SeibergWitten.trace_cliffordRestriction`,
-  `TauCeti.SeibergWitten.cliffordRestriction_mem_traceFreeSelfAdjoint`: `C(iα)` is self-adjoint and
-  trace free.
-* `TauCeti.SeibergWitten.cliffordRestriction_hodgeStar`: `C(i ⋆α) = C(iα)`, so anti-self-dual
-  forms act by zero on `W⁺`
-  (`TauCeti.SeibergWitten.cliffordRestriction_eq_zero_of_hodgeStar_eq_neg`).
-* `TauCeti.SeibergWitten.coe_cliffordRestriction_ιMulti_apply_of_inner_eq_zero`:
-  `C(i (a ∧ b)) = i c(a) c(b)` on `W⁺` for orthogonal `a` and `b`.
-* `TauCeti.SeibergWitten.cliffordRestriction_mul_add_swap`: the Clifford relation of `C`.
-* `TauCeti.SeibergWitten.trace_cliffordRestriction_mul`:
-  `tr (C(iα) C(iβ)) = (⟪α, β⟫ + ⟪⋆α, β⟫) dim W⁺`, and
-  `TauCeti.SeibergWitten.trace_adjoint_cliffordRestriction_mul_of_hodgeStar_eq_self`: the
-  Hilbert–Schmidt normalization `tr (C(iα)* C(iβ)) = 4 ⟪α, β⟫`.
-* `TauCeti.SeibergWitten.cliffordRestriction_eq_zero_iff_of_hodgeStar_eq_self`: `C` is faithful on
-  self-dual forms when `W⁺ ≠ 0`.
-* `TauCeti.SeibergWitten.norm_cliffordRestriction_of_hodgeStar_eq_self`,
-  `TauCeti.SeibergWitten.norm_cliffordRestriction_coe`: `‖C(iα)‖ = √2 ‖α‖` for self-dual `α` when
-  `W⁺ ≠ 0`.
-* `TauCeti.SeibergWitten.inner_cliffordRestrictionAdjoint_left`,
-  `TauCeti.SeibergWitten.re_trace_adjoint_mul_cliffordRestriction`: the adjunction
-  `⟪τ T, β⟫ = Re tr (T C(iβ)) = Re tr (T* C(iβ))`.
-* `TauCeti.SeibergWitten.cliffordRestrictionAdjoint_smul_one`,
-  `TauCeti.SeibergWitten.cliffordRestrictionAdjoint_one`: `τ(c Id) = 0`, in particular `τ(Id) = 0`.
-* `TauCeti.SeibergWitten.cliffordRestrictionAdjoint_cliffordRestriction`: `C* C = 4`, and
-  `TauCeti.SeibergWitten.cliffordRestriction_cliffordRestrictionAdjoint_eq_traceFreePart`:
-  `C(i τ(T)) = 2 (T + T*)₀`, so `C C* = 4` on trace-free self-adjoint endomorphisms
-  (`cliffordRestriction_cliffordRestrictionAdjoint_of_mem_traceFreeSelfAdjoint`).
+* {forward}`TauCeti.SeibergWitten.isSelfAdjoint_cliffordRestriction`,
+  {forward}`TauCeti.SeibergWitten.trace_cliffordRestriction`,
+  {forward}`TauCeti.SeibergWitten.cliffordRestriction_mem_traceFreeSelfAdjoint`: $`C(i\alpha)` is
+  self-adjoint and trace free.
+* {forward}`TauCeti.SeibergWitten.cliffordRestriction_hodgeStar`: $`C(i \star\alpha) = C(i\alpha)`,
+  so anti-self-dual forms act by zero on $`W^+`
+  ({forward}`TauCeti.SeibergWitten.cliffordRestriction_eq_zero_of_hodgeStar_eq_neg`).
+* {forward}`TauCeti.SeibergWitten.coe_cliffordRestriction_ιMulti_apply_of_inner_eq_zero`:
+  $`C(i (a \land b)) = i c(a) c(b)` on $`W^+` for orthogonal $`a` and $`b`.
+* {forward}`TauCeti.SeibergWitten.cliffordRestriction_mul_add_swap`: the Clifford relation of $`C`.
+* {forward}`TauCeti.SeibergWitten.trace_cliffordRestriction_mul`:
+  $`\operatorname{tr}(C(i\alpha) C(i\beta)) = (\langle \alpha, \beta \rangle + \langle \star\alpha, \beta \rangle) \dim W^+`,
+  and {forward}`TauCeti.SeibergWitten.trace_adjoint_cliffordRestriction_mul_of_hodgeStar_eq_self`:
+  the Hilbert–Schmidt normalization
+  $`\operatorname{tr}(C(i\alpha)^* C(i\beta)) = 4 \langle \alpha, \beta \rangle`.
+* {forward}`TauCeti.SeibergWitten.cliffordRestriction_eq_zero_iff_of_hodgeStar_eq_self`: $`C` is
+  faithful on self-dual forms when $`W^+ \ne 0`.
+* {forward}`TauCeti.SeibergWitten.norm_cliffordRestriction_of_hodgeStar_eq_self`,
+  {forward}`TauCeti.SeibergWitten.norm_cliffordRestriction_coe`:
+  $`\|C(i\alpha)\| = \sqrt{2} \|\alpha\|` for self-dual $`\alpha` when $`W^+ \ne 0`.
+* {forward}`TauCeti.SeibergWitten.inner_cliffordRestrictionAdjoint_left`,
+  {forward}`TauCeti.SeibergWitten.re_trace_adjoint_mul_cliffordRestriction`: the adjunction
+  $`\langle \tau T, \beta \rangle = \operatorname{Re} \operatorname{tr}(T C(i\beta)) = \operatorname{Re} \operatorname{tr}(T^* C(i\beta))`.
+* {forward}`TauCeti.SeibergWitten.cliffordRestrictionAdjoint_smul_one`,
+  {forward}`TauCeti.SeibergWitten.cliffordRestrictionAdjoint_one`: $`\tau(c \operatorname{Id}) = 0`,
+  in particular $`\tau(\operatorname{Id}) = 0`.
+* {forward}`TauCeti.SeibergWitten.cliffordRestrictionAdjoint_cliffordRestriction`:
+  {forward_lean}`C* C = 4`, and
+  {forward}`TauCeti.SeibergWitten.cliffordRestriction_cliffordRestrictionAdjoint_eq_traceFreePart`:
+  $`C(i \tau(T)) = 2 (T + T^*)_0`, so $`C C^* = 4` on trace-free self-adjoint endomorphisms
+  ({forward (full := TauCeti.SeibergWitten.cliffordRestriction_cliffordRestrictionAdjoint_of_mem_traceFreeSelfAdjoint)}`cliffordRestriction_cliffordRestrictionAdjoint_of_mem_traceFreeSelfAdjoint`).
 
 ## References
 
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.1–§4.1.
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §5 and Chapter IV, §1.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §5 and Chapter IV, §1.
 -/
 
 public section
@@ -106,7 +119,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Fact (fin
   {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℂ W]
   (ρ : CliffordAlgebra Q →ₐ[ℝ] Module.End ℂ W)
 
-/-- The dimension `Fact` makes the oriented four-space finite-dimensional. -/
+/-- The dimension {name}`Fact` makes the oriented four-space finite-dimensional. -/
 local instance : FiniteDimensional ℝ V := .of_fact_finrank_eq_succ 3
 
 /-- The Clifford action of a two-form, restricted to the positive half-spinors. -/
@@ -120,8 +133,8 @@ private theorem coe_restrictBivector_apply (x : ⋀[ℝ]^2 V) (ψ : positiveHalf
 variable [FiniteDimensional ℂ W]
   (hQ : ∀ v, Q v = -‖v‖ ^ 2) (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v))
 
-/-- **The Clifford map** `C` of the positive half-spinors, indexed by real two-forms: it sends `α`
-to `C(i α) = i c₂(α)` restricted to `W⁺`. -/
+/-- *The Clifford map* $`C` of the positive half-spinors, indexed by real two-forms: it sends
+$`\alpha` to $`C(i \alpha) = i c_2(\alpha)` restricted to $`W^+`. -/
 def cliffordRestriction :
     ⋀[ℝ]^2 V →ₗ[ℝ] (positiveHalfSpinors o ρ →L[ℂ] positiveHalfSpinors o ρ) where
   toFun x := Complex.I • LinearMap.toContinuousLinearMap (restrictBivector o ρ x)
@@ -132,7 +145,7 @@ def cliffordRestriction :
     ext ψ
     simp [coe_restrictBivector_apply, smul_comm Complex.I]
 
-/-- `C(iα) ψ = i c₂(α) ψ` for a positive half-spinor `ψ`. -/
+/-- $`C(i\alpha) \psi = i c_2(\alpha) \psi` for a positive half-spinor {lean}`ψ`. -/
 @[simp]
 theorem coe_cliffordRestriction_apply (x : ⋀[ℝ]^2 V) (ψ : positiveHalfSpinors o ρ) :
     (cliffordRestriction o ρ x ψ : W) = Complex.I • ρ (bivectorExterior Q x) ψ :=
@@ -147,7 +160,7 @@ section SelfAdjoint
 variable {ρ}
 include hρ
 
-/-- If the generators act skew-adjointly, `c(v)* = -c(v)`, then `C(iα)` is self-adjoint. -/
+/-- If the generators act skew-adjointly, $`c(v)^* = -c(v)`, then $`C(i\alpha)` is self-adjoint. -/
 theorem isSelfAdjoint_cliffordRestriction (x : ⋀[ℝ]^2 V) :
     IsSelfAdjoint (cliffordRestriction o ρ x) := by
   rw [ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric]
@@ -165,7 +178,7 @@ section Form
 include hQ
 
 /-- On the wedge of two orthogonal vectors the Clifford map is a product of Clifford
-multiplications: `C(i (a ∧ b)) ψ = i c(a) c(b) ψ` when `⟪a, b⟫ = 0`. -/
+multiplications: $`C(i (a \land b)) \psi = i c(a) c(b) \psi` when {lean}`⟪a, b⟫ = 0`. -/
 theorem coe_cliffordRestriction_ιMulti_apply_of_inner_eq_zero {a b : V} (h : ⟪a, b⟫ = 0)
     (ψ : positiveHalfSpinors o ρ) :
     (cliffordRestriction o ρ (exteriorPower.ιMulti ℝ 2 ![a, b]) ψ : W) =
@@ -173,7 +186,9 @@ theorem coe_cliffordRestriction_ιMulti_apply_of_inner_eq_zero {a b : V} (h : �
   rw [coe_cliffordRestriction_apply, bivectorExterior_apply_ιMulti,
     bivector_eq_ι_mul_ι_of_isOrtho Q ((QuadraticMap.isOrtho_iff_inner_eq_zero hQ).2 h)]
 
-/-- **The Clifford relation of `C`**: `C(iα) C(iβ) + C(iβ) C(iα) = 2 (⟪α, β⟫ + ⟪⋆α, β⟫)`. -/
+/-- *The Clifford relation of $`C`*:
+$`C(i\alpha) C(i\beta) + C(i\beta) C(i\alpha) = 2 (\langle \alpha, \beta \rangle + \langle \star\alpha, \beta \rangle)`.
+-/
 theorem cliffordRestriction_mul_add_swap (hkl : 2 + 2 = finrank ℝ V) (x y : ⋀[ℝ]^2 V) :
     cliffordRestriction o ρ x * cliffordRestriction o ρ y +
         cliffordRestriction o ρ y * cliffordRestriction o ρ x =
@@ -213,13 +228,15 @@ private theorem trace_restrictBivector (x : ⋀[ℝ]^2 V) :
   rw [hres, LinearMap.trace_restrict_eq_of_forall_mem _ (ρ a) hmem]
   simp [a, trace_map_bivectorExterior]
 
-/-- **`C(iα)` is trace free** on `W⁺`. -/
+/-- *$`C(i\alpha)` is trace free* on $`W^+`. -/
 @[simp]
 theorem trace_cliffordRestriction (x : ⋀[ℝ]^2 V) :
     LinearMap.trace ℂ (positiveHalfSpinors o ρ) (cliffordRestriction o ρ x) = 0 := by
   rw [coe_cliffordRestriction, map_smul, trace_restrictBivector o ρ hQ, smul_zero]
 
-/-- The trace pairing of the Clifford map: `tr (C(iα) C(iβ)) = (⟪α, β⟫ + ⟪⋆α, β⟫) dim W⁺`. -/
+/-- The trace pairing of the Clifford map:
+$`\operatorname{tr}(C(i\alpha) C(i\beta)) = (\langle \alpha, \beta \rangle + \langle \star\alpha, \beta \rangle) \dim W^+`.
+-/
 theorem trace_cliffordRestriction_mul (hkl : 2 + 2 = finrank ℝ V) (x y : ⋀[ℝ]^2 V) :
     LinearMap.trace ℂ (positiveHalfSpinors o ρ)
         (cliffordRestriction o ρ x * cliffordRestriction o ρ y) =
@@ -235,8 +252,8 @@ theorem trace_cliffordRestriction_mul (hkl : 2 + 2 = finrank ℝ V) (x y : ⋀[�
   push_cast at h ⊢
   linear_combination h / 2
 
-/-- Only the self-dual part of a two-form acts on `W⁺`, so `α` and `⋆α` act alike:
-`C(i ⋆α) = C(iα)`. -/
+/-- Only the self-dual part of a two-form acts on $`W^+`, so $`\alpha` and $`\star\alpha` act alike:
+$`C(i \star\alpha) = C(i\alpha)`. -/
 @[simp]
 theorem cliffordRestriction_hodgeStar (hkl : 2 + 2 = finrank ℝ V) (x : ⋀[ℝ]^2 V) :
     cliffordRestriction o ρ (o.hodgeStar hkl x) = cliffordRestriction o ρ x := by
@@ -247,14 +264,16 @@ theorem cliffordRestriction_hodgeStar (hkl : 2 + 2 = finrank ℝ V) (x : ⋀[ℝ
     bivectorExterior_hodgeStar o hQ hkl, (commute_chirality_bivectorExterior o x).eq, map_mul,
     mul_apply_eq_comp, hψ]
 
-/-- Anti-self-dual two-forms act by zero on `W⁺`: `C(iα) = 0` when `⋆α = -α`. -/
+/-- Anti-self-dual two-forms act by zero on $`W^+`: $`C(i\alpha) = 0` when $`\star\alpha = -\alpha`.
+-/
 theorem cliffordRestriction_eq_zero_of_hodgeStar_eq_neg (hkl : 2 + 2 = finrank ℝ V)
     {x : ⋀[ℝ]^2 V} (hx : o.hodgeStar hkl x = -x) : cliffordRestriction o ρ x = 0 := by
   have h := cliffordRestriction_hodgeStar o ρ hQ hkl x
   rw [hx, map_neg, neg_eq_iff_add_eq_zero, ← two_smul ℂ, smul_eq_zero] at h
   exact h.resolve_left two_ne_zero
 
-/-- A self-dual two-form squares to `2 ‖α‖²` under the Clifford map: `C(iα)² = 2 ‖α‖²`. -/
+/-- A self-dual two-form squares to $`2 \|\alpha\|^2` under the Clifford map:
+$`C(i\alpha)^2 = 2 \|\alpha\|^2`. -/
 theorem cliffordRestriction_mul_self_of_hodgeStar_eq_self (hkl : 2 + 2 = finrank ℝ V)
     {x : ⋀[ℝ]^2 V} (hx : o.hodgeStar hkl x = x) :
     cliffordRestriction o ρ x * cliffordRestriction o ρ x = ((2 * ‖x‖ ^ 2 : ℝ) : ℂ) • 1 := by
@@ -264,8 +283,8 @@ theorem cliffordRestriction_mul_self_of_hodgeStar_eq_self (hkl : 2 + 2 = finrank
   push_cast
   ring_nf
 
-/-- The Clifford map is faithful on self-dual two-forms: if `W⁺ ≠ 0` and `⋆α = α`, then
-`C(iα) = 0` only for `α = 0`. -/
+/-- The Clifford map is faithful on self-dual two-forms: if $`W^+ \ne 0` and
+$`\star\alpha = \alpha`, then $`C(i\alpha) = 0` only for $`\alpha = 0`. -/
 theorem cliffordRestriction_eq_zero_iff_of_hodgeStar_eq_self [Nontrivial (positiveHalfSpinors o ρ)]
     (hkl : 2 + 2 = finrank ℝ V) {x : ⋀[ℝ]^2 V} (hx : o.hodgeStar hkl x = x) :
     cliffordRestriction o ρ x = 0 ↔ x = 0 := by
@@ -280,8 +299,10 @@ theorem cliffordRestriction_eq_zero_iff_of_hodgeStar_eq_self [Nontrivial (positi
 variable {ρ}
 include hρ
 
-/-- **The Hilbert–Schmidt normalization of the Clifford map**: on a positive half-spinor space of
-complex dimension two, `tr (C(iα)* C(iβ)) = 4 ⟪α, β⟫` for self-dual `α`. -/
+/-- *The Hilbert–Schmidt normalization of the Clifford map*: on a positive half-spinor space of
+complex dimension two,
+$`\operatorname{tr}(C(i\alpha)^* C(i\beta)) = 4 \langle \alpha, \beta \rangle` for self-dual
+$`\alpha`. -/
 theorem trace_adjoint_cliffordRestriction_mul_of_hodgeStar_eq_self (hkl : 2 + 2 = finrank ℝ V)
     (h₂ : finrank ℂ (positiveHalfSpinors o ρ) = 2) {x : ⋀[ℝ]^2 V} (hx : o.hodgeStar hkl x = x)
     (y : ⋀[ℝ]^2 V) :
@@ -294,14 +315,14 @@ theorem trace_adjoint_cliffordRestriction_mul_of_hodgeStar_eq_self (hkl : 2 + 2 
   push_cast
   ring
 
-/-- `C(iα)` is a trace-free self-adjoint endomorphism of `W⁺`. -/
+/-- $`C(i\alpha)` is a trace-free self-adjoint endomorphism of $`W^+`. -/
 theorem cliffordRestriction_mem_traceFreeSelfAdjoint (x : ⋀[ℝ]^2 V) :
     cliffordRestriction o ρ x ∈ traceFreeSelfAdjoint (positiveHalfSpinors o ρ) :=
   mem_traceFreeSelfAdjoint.2
     ⟨isSelfAdjoint_cliffordRestriction o hρ x, trace_cliffordRestriction o ρ hQ x⟩
 
 /-- The Clifford map on self-dual two-forms, with values in the trace-free self-adjoint
-endomorphisms of `W⁺`. -/
+endomorphisms of $`W^+`. -/
 private def cliffordSelfDual (hkl : 2 + 2 = finrank ℝ V) :
     Module.End.eigenspace (o.hodgeStar hkl : Module.End ℝ (⋀[ℝ]^2 V)) 1 →ₗ[ℝ]
       traceFreeSelfAdjoint (positiveHalfSpinors o ρ) :=
@@ -324,9 +345,10 @@ private theorem bijective_cliffordSelfDual (hkl : 2 + 2 = finrank ℝ V)
   rw [finrank_traceFreeSelfAdjoint, h₂, o.finrank_eigenspace_hodgeStar_one_of_finrank_eq_four hkl]
   rfl
 
-/-- **The Clifford isomorphism** `C : iΛ⁺ ≃ {T : W⁺ → W⁺ | T* = T, tr T = 0}`, indexed by real
-self-dual two-forms, on a positive half-spinor space of complex dimension two: it sends `α` to
-`C(iα) = i c₂(α)`. -/
+/-- *The Clifford isomorphism*
+$`C : i\Lambda^+ \simeq \{T : W^+ \to W^+ \mid T^* = T, \operatorname{tr} T = 0\}`, indexed by real
+self-dual two-forms, on a positive half-spinor space of complex dimension two: it sends $`\alpha` to
+$`C(i\alpha) = i c_2(\alpha)`. -/
 def cliffordRestrictionEquiv (hkl : 2 + 2 = finrank ℝ V)
     (h₂ : finrank ℂ (positiveHalfSpinors o ρ) = 2) :
     Module.End.eigenspace (o.hodgeStar hkl : Module.End ℝ (⋀[ℝ]^2 V)) 1 ≃ₗ[ℝ]
@@ -334,7 +356,7 @@ def cliffordRestrictionEquiv (hkl : 2 + 2 = finrank ℝ V)
   LinearEquiv.ofBijective (cliffordSelfDual o hQ hρ hkl)
     (bijective_cliffordSelfDual o hQ hρ hkl h₂)
 
-/-- The Clifford isomorphism sends a self-dual `α` to `C(iα)`. -/
+/-- The Clifford isomorphism sends a self-dual $`\alpha` to $`C(i\alpha)`. -/
 @[simp]
 theorem coe_cliffordRestrictionEquiv_apply (hkl : 2 + 2 = finrank ℝ V)
     (h₂ : finrank ℂ (positiveHalfSpinors o ρ) = 2)
@@ -346,7 +368,8 @@ theorem coe_cliffordRestrictionEquiv_apply (hkl : 2 + 2 = finrank ℝ V)
 
 /-! ### The norm of the Clifford map -/
 
-/-- `C(iα)` scales the norm of every positive half-spinor by `√2 ‖α‖` when `α` is self-dual. -/
+/-- $`C(i\alpha)` scales the norm of every positive half-spinor by $`\sqrt{2} \|\alpha\|` when
+$`\alpha` is self-dual. -/
 theorem norm_cliffordRestriction_apply_of_hodgeStar_eq_self (hkl : 2 + 2 = finrank ℝ V)
     {x : ⋀[ℝ]^2 V} (hx : o.hodgeStar hkl x = x) (ψ : positiveHalfSpinors o ρ) :
     ‖cliffordRestriction o ρ x ψ‖ = √2 * ‖x‖ * ‖ψ‖ := by
@@ -362,8 +385,8 @@ theorem norm_cliffordRestriction_apply_of_hodgeStar_eq_self (hkl : 2 + 2 = finra
     simp [inner_smul_right, mul_pow, ← Complex.ofReal_pow]
   exact (sq_eq_sq₀ (norm_nonneg _) (by positivity)).1 h
 
-/-- **The operator norm of the Clifford map**: `‖C(iα)‖ = √2 ‖α‖` for self-dual `α`, when
-`W⁺ ≠ 0`. -/
+/-- *The operator norm of the Clifford map*: $`\|C(i\alpha)\| = \sqrt{2} \|\alpha\|` for self-dual
+$`\alpha`, when $`W^+ \ne 0`. -/
 theorem norm_cliffordRestriction_of_hodgeStar_eq_self [Nontrivial (positiveHalfSpinors o ρ)]
     (hkl : 2 + 2 = finrank ℝ V) {x : ⋀[ℝ]^2 V} (hx : o.hodgeStar hkl x = x) :
     ‖cliffordRestriction o ρ x‖ = √2 * ‖x‖ := by
@@ -376,7 +399,8 @@ theorem norm_cliffordRestriction_of_hodgeStar_eq_self [Nontrivial (positiveHalfS
   rw [happly] at this
   exact le_of_mul_le_mul_right this (norm_pos_iff.2 hψ)
 
-/-- `‖C(iα)‖ = √2 ‖α‖` for every form `α` of the self-dual eigenspace, when `W⁺ ≠ 0`. -/
+/-- $`\|C(i\alpha)\| = \sqrt{2} \|\alpha\|` for every form $`\alpha` of the self-dual eigenspace,
+when $`W^+ \ne 0`. -/
 theorem norm_cliffordRestriction_coe [Nontrivial (positiveHalfSpinors o ρ)]
     (hkl : 2 + 2 = finrank ℝ V)
     (x : Module.End.eigenspace (o.hodgeStar hkl : Module.End ℝ (⋀[ℝ]^2 V)) 1) :
@@ -388,14 +412,14 @@ end Form
 
 /-! ### The adjoint of the Clifford map -/
 
-/-- Instance search does not find this instance for the endomorphisms of the submodule `W⁺`, so it
+/-- Instance search does not find this instance for the endomorphisms of the submodule $`W^+`, so it
 is obtained from the generic one. -/
 private theorem continuousSMul_real_end (E : Type*) [NormedAddCommGroup E]
     [InnerProductSpace ℂ E] : ContinuousSMul ℝ (E →L[ℂ] E) :=
   inferInstance
 
-/-- The real trace pairing `β ↦ Re tr (T C(iβ))` of an endomorphism `T` of `W⁺` with the Clifford
-map on self-dual forms. -/
+/-- The real trace pairing $`\beta \mapsto \operatorname{Re} \operatorname{tr}(T C(i\beta))` of an
+endomorphism {lean}`T` of $`W^+` with the Clifford map on self-dual forms. -/
 private def tracePairing (hkl : 2 + 2 = finrank ℝ V)
     (T : positiveHalfSpinors o ρ →L[ℂ] positiveHalfSpinors o ρ) :
     StrongDual ℝ (Module.End.eigenspace (o.hodgeStar hkl : Module.End ℝ (⋀[ℝ]^2 V)) 1) :=
@@ -413,12 +437,14 @@ private theorem tracePairing_apply (hkl : 2 + 2 = finrank ℝ V)
       (LinearMap.trace ℂ (positiveHalfSpinors o ρ) (T * cliffordRestriction o ρ β)).re :=
   rfl
 
-/-- **The adjoint `τ = C*` of the Clifford map** for the real Hilbert–Schmidt pairing
-`Re tr (T* U)` on the complex endomorphisms of `W⁺`: the self-dual form `τ T` is characterized by
-`⟪τ T, β⟫ = Re tr (T C(iβ))` (`inner_cliffordRestrictionAdjoint_left`), which is
-`Re tr (T* C(iβ))` when the generators act skew-adjointly
-(`re_trace_adjoint_mul_cliffordRestriction`). As for `C`, the imaginary two-form `i τ(T)` is
-indexed by the real form `τ(T)`. -/
+/-- *The adjoint $`\tau = C^*` of the Clifford map* for the real Hilbert–Schmidt pairing
+$`\operatorname{Re} \operatorname{tr}(T^* U)` on the complex endomorphisms of $`W^+`: the self-dual
+form $`\tau T` is characterized by
+$`\langle \tau T, \beta \rangle = \operatorname{Re} \operatorname{tr}(T C(i\beta))`
+({forward}`inner_cliffordRestrictionAdjoint_left`), which is
+$`\operatorname{Re} \operatorname{tr}(T^* C(i\beta))` when the generators act skew-adjointly
+({forward}`re_trace_adjoint_mul_cliffordRestriction`). As for $`C`, the imaginary two-form
+$`i \tau(T)` is indexed by the real form $`\tau(T)`. -/
 def cliffordRestrictionAdjoint (hkl : 2 + 2 = finrank ℝ V) :
     (positiveHalfSpinors o ρ →L[ℂ] positiveHalfSpinors o ρ) →L[ℝ]
       Module.End.eigenspace (o.hodgeStar hkl : Module.End ℝ (⋀[ℝ]^2 V)) 1 :=
@@ -433,7 +459,8 @@ def cliffordRestrictionAdjoint (hkl : 2 + 2 = finrank ℝ V) :
         rw [real_inner_smul_left]
         simp [InnerProductSpace.toDual_symm_apply, tracePairing_apply] }
 
-/-- The defining property of the adjoint of the Clifford map: `⟪τ T, β⟫ = Re tr (T C(iβ))`. -/
+/-- The defining property of the adjoint of the Clifford map:
+$`\langle \tau T, \beta \rangle = \operatorname{Re} \operatorname{tr}(T C(i\beta))`. -/
 theorem inner_cliffordRestrictionAdjoint_left (hkl : 2 + 2 = finrank ℝ V)
     (T : positiveHalfSpinors o ρ →L[ℂ] positiveHalfSpinors o ρ)
     (β : Module.End.eigenspace (o.hodgeStar hkl : Module.End ℝ (⋀[ℝ]^2 V)) 1) :
@@ -446,8 +473,8 @@ section AdjointSelfAdjoint
 variable {ρ}
 include hρ
 
-/-- `τ` is the adjoint of `C` for the real Hilbert–Schmidt pairing:
-`Re tr (T* C(iβ)) = ⟪τ T, β⟫`. -/
+/-- $`\tau` is the adjoint of $`C` for the real Hilbert–Schmidt pairing:
+$`\operatorname{Re} \operatorname{tr}(T^* C(i\beta)) = \langle \tau T, \beta \rangle`. -/
 theorem re_trace_adjoint_mul_cliffordRestriction (hkl : 2 + 2 = finrank ℝ V)
     (T : positiveHalfSpinors o ρ →L[ℂ] positiveHalfSpinors o ρ)
     (β : Module.End.eigenspace (o.hodgeStar hkl : Module.End ℝ (⋀[ℝ]^2 V)) 1) :
@@ -469,7 +496,7 @@ section AdjointForm
 
 include hQ
 
-/-- `τ` kills the complex scalars: `τ(c Id) = 0`. -/
+/-- $`\tau` kills the complex scalars: $`\tau(c \operatorname{Id}) = 0`. -/
 @[simp]
 theorem cliffordRestrictionAdjoint_smul_one (hkl : 2 + 2 = finrank ℝ V) (c : ℂ) :
     cliffordRestrictionAdjoint o ρ hkl (c • 1) = 0 :=
@@ -477,14 +504,14 @@ theorem cliffordRestrictionAdjoint_smul_one (hkl : 2 + 2 = finrank ℝ V) (c : �
     rw [inner_cliffordRestrictionAdjoint_left]
     simp [trace_cliffordRestriction o ρ hQ]
 
-/-- `τ` kills the scalars: `τ(Id) = 0`. -/
+/-- $`\tau` kills the scalars: $`\tau(\operatorname{Id}) = 0`. -/
 @[simp]
 theorem cliffordRestrictionAdjoint_one (hkl : 2 + 2 = finrank ℝ V) :
     cliffordRestrictionAdjoint o ρ hkl 1 = 0 := by
   simpa using cliffordRestrictionAdjoint_smul_one o ρ hQ hkl 1
 
-/-- `C* C = 4`: on a positive half-spinor space of complex dimension two, `τ(C(iα)) = 4 α` for
-self-dual `α`. -/
+/-- {forward_lean}`C* C = 4`: on a positive half-spinor space of complex dimension two,
+$`\tau(C(i\alpha)) = 4 \alpha` for self-dual {lean}`α`. -/
 theorem cliffordRestrictionAdjoint_cliffordRestriction (hkl : 2 + 2 = finrank ℝ V)
     (h₂ : finrank ℂ (positiveHalfSpinors o ρ) = 2)
     (α : Module.End.eigenspace (o.hodgeStar hkl : Module.End ℝ (⋀[ℝ]^2 V)) 1) :
@@ -498,8 +525,8 @@ theorem cliffordRestrictionAdjoint_cliffordRestriction (hkl : 2 + 2 = finrank �
 variable {ρ}
 include hρ
 
-/-- `C C* = 4` on the trace-free self-adjoint endomorphisms: on a positive half-spinor space of
-complex dimension two, `C(i τ(T)) = 4 T` when `T* = T` and `tr T = 0`. -/
+/-- $`C C^* = 4` on the trace-free self-adjoint endomorphisms: on a positive half-spinor space of
+complex dimension two, $`C(i \tau(T)) = 4 T` when $`T^* = T` and $`\operatorname{tr} T = 0`. -/
 theorem cliffordRestriction_cliffordRestrictionAdjoint_of_mem_traceFreeSelfAdjoint
     (hkl : 2 + 2 = finrank ℝ V) (h₂ : finrank ℂ (positiveHalfSpinors o ρ) = 2)
     {T : positiveHalfSpinors o ρ →L[ℂ] positiveHalfSpinors o ρ}
@@ -511,9 +538,10 @@ theorem cliffordRestriction_cliffordRestrictionAdjoint_of_mem_traceFreeSelfAdjoi
   rw [← hT', cliffordRestrictionAdjoint_cliffordRestriction o ρ hQ hkl h₂, Submodule.coe_smul,
     map_smul]
 
-/-- `C C*` is `4` times the orthogonal projection onto the trace-free self-adjoint endomorphisms:
+/-- $`C C^*` is $`4` times the orthogonal projection onto the trace-free self-adjoint endomorphisms:
 on a positive half-spinor space of complex dimension two,
-`C(i τ(T)) = 2 (T + T*)₀ = 4 ((T + T*) / 2)₀`, where `U₀` is the trace-free part of `U`. -/
+$`C(i \tau(T)) = 2 (T + T^*)_0 = 4 ((T + T^*) / 2)_0`, where $`U_0` is the trace-free part of $`U`.
+-/
 theorem cliffordRestriction_cliffordRestrictionAdjoint_eq_traceFreePart
     (hkl : 2 + 2 = finrank ℝ V) (h₂ : finrank ℂ (positiveHalfSpinors o ρ) = 2)
     (T : positiveHalfSpinors o ρ →L[ℂ] positiveHalfSpinors o ρ) :

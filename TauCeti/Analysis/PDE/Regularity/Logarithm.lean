@@ -21,9 +21,10 @@ set_option doc.verso true
 # The logarithm of a positive weak supersolution
 
 Let $`a` be measurable and uniformly elliptic on $`\Omega \subseteq \mathbb{R}^n` with constants
-`0 < λ ≤ Λ`, and let $`u \in H^1(\Omega)` be a weak supersolution of the divergence-form equation
+$`0 < \lambda \le \Lambda`, and let $`u \in H^1(\Omega)` be a weak supersolution of the
+divergence-form equation
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) ≥ 0` in $`\Omega`,
+$`-\partial_i(a^{ij} \partial_j u) \ge 0` in $`\Omega`,
 
 meaning $`a(u, v) \ge 0` for every nonnegative $`v \in H^1_0(\Omega)`, which is bounded below by a
 constant $`\varepsilon > 0`. Then $`\log u` is a Sobolev function with weak gradient $`\nabla u / u`
@@ -33,13 +34,14 @@ is controlled by the ellipticity constants alone:
 * the *logarithmic Caccioppoli inequality*: for every smooth $`\psi` compactly supported in
   $`\Omega`,
 
-  `∫_Ω ψ² ‖∇u‖² / u² ≤ (2Λ/λ)² ∫_Ω ‖∇ψ‖²`.
+  $`\int_\Omega \psi^2 \|\nabla u\|^2 / u^2 \le (2\Lambda/\lambda)^2 \int_\Omega \|\nabla \psi\|^2`.
 
   Unlike the Caccioppoli inequality for $`u` itself, the right side does not involve $`u` at all;
 * on every ball with $`B(x_0, 2r) \subseteq \Omega`, the scale-invariant bound
-  `∫_{B(x₀, r)} ‖∇u‖² / u² ≤ C (Λ/λ)² |B(x₀, r)| / r²`;
+  $`\int_{B(x_0, r)} \|\nabla u\|^2 / u^2 \le C (\Lambda/\lambda)^2 |B(x_0, r)| / r^2`;
 * consequently, by the Poincaré–Wirtinger inequality on balls, *$`\log u` has bounded mean
-  oscillation*: `⨍_{B(x₀, r)} |log u - (log u)_{B(x₀, r)}| ≤ C Λ/λ` on every such ball.
+  oscillation*: $`⨍_{B(x_0, r)} |\log u - (\log u)_{B(x_0, r)}| \le C \Lambda/\lambda` on every such
+  ball.
 
 The constants $`C` depend only on the dimension; nothing depends on $`u` or on the lower bound
 $`\varepsilon`, which serves only to make $`u^{-1}` and $`\log u` Sobolev functions. No regularity
@@ -47,23 +49,25 @@ of the coefficients beyond measurability is used.
 
 The mean oscillation bound is the hypothesis of the John–Nirenberg inequality. In Moser's proof of
 the weak Harnack inequality, John–Nirenberg turns it into the crossover estimate
-`⨍_B u^p · ⨍_B u^{-p} ≤ C` for a small $`p > 0`, which links bounds on negative powers of a
+$`⨍_B u^p \cdot ⨍_B u^{-p} \le C` for a small $`p > 0`, which links bounds on negative powers of a
 supersolution to bounds on positive ones.
 
 The logarithmic Caccioppoli inequality is the case $`p = 0` of the Caccioppoli inequality for powers
 of $`u` ({name}`TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_rpow_mul_norm_gradient_sq_le`),
 which tests the supersolution inequality against $`\psi^2 u^{p-1}`, here $`\psi^2 u^{-1}`.
 
-All three statements extend to supersolutions of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≥ 0` with measurable
+All three statements extend to supersolutions of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \ge 0` with measurable
 $`\|b\| \le \beta` and $`|c| \le \gamma`, with no sign condition on $`c`. The logarithmic
 Caccioppoli inequality becomes
 
-`∫_Ω ψ² ‖∇u‖² / u² ≤ (2/λ)² (2Λ² ∫_Ω ‖∇ψ‖² + (β² + λγ) ∫_Ω ψ²)`,
+$`\int_\Omega \psi^2 \|\nabla u\|^2 / u^2 \le (2/\lambda)^2 (2\Lambda^2 \int_\Omega \|\nabla \psi\|^2 + (\beta^2 + \lambda\gamma) \int_\Omega \psi^2)`,
 
-whose principal constant `2 (2Λ/λ)²` is twice the one above, and on a ball of radius $`r` the
-coefficients enter only through the dimensionless quantities `βr/λ` and `γr²/λ`:
+whose principal constant $`2 (2\Lambda/\lambda)^2` is twice the one above, and on a ball of radius
+$`r` the coefficients enter only through the dimensionless quantities $`\beta r/\lambda` and
+$`\gamma r^2/\lambda`:
 
-`⨍_{B(x₀, r)} |log u - (log u)_{B(x₀, r)}| ≤ C √((Λ/λ)² + (βr/λ)² + γr²/λ)`.
+$`⨍_{B(x_0, r)} |\log u - (\log u)_{B(x_0, r)}| \le C \sqrt{(\Lambda/\lambda)^2 + (\beta r/\lambda)^2 + \gamma r^2/\lambda}`.
 
 So $`\log u` again has bounded mean oscillation on balls of bounded radius. The statements without
 lower-order terms on balls are the case $`b = 0`, $`c = 0`.
@@ -73,7 +77,7 @@ lower-order terms on balls are the case $`b = 0`, $`c = 0`.
 * {forward}`TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_div_value_sq_le`: the
   logarithmic Caccioppoli inequality.
 * {forward}`TauCeti.PDE.exists_setIntegral_ball_norm_gradient_div_value_sq_le`: the bound for
-  `∫ ‖∇ log u‖²` on balls.
+  $`\int \|\nabla \log u\|^2` on balls.
 * {forward}`TauCeti.PDE.exists_setAverage_abs_log_sub_setAverage_le`: $`\log u` has bounded mean
   oscillation.
 * {forward}`TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_div_value_sq_le_lowerOrder`,
@@ -105,15 +109,15 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpac
   {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
 
 /-- *The logarithmic Caccioppoli inequality.* Let {lean}`a` be measurable and uniformly elliptic on
-$`\Omega` with constants `0 < λ ≤ Λ`, and let $`u \in H^1(\Omega)` be a weak supersolution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) ≥ 0`, that is $`a(u, v) \ge 0` for every nonnegative $`v \in H^1_0(\Omega)`, with
-$`u \ge \varepsilon` almost everywhere for some $`\varepsilon > 0`. Then for every smooth {lean}`ψ`
-compactly supported in $`\Omega`,
+$`\Omega` with constants $`0 < \lambda \le \Lambda`, and let $`u \in H^1(\Omega)` be a weak
+supersolution of $`-\partial_i(a^{ij} \partial_j u) \ge 0`, that is $`a(u, v) \ge 0` for every
+nonnegative $`v \in H^1_0(\Omega)`, with $`u \ge \varepsilon` almost everywhere for some
+$`\varepsilon > 0`. Then for every smooth {lean}`ψ` compactly supported in $`\Omega`,
 
-`∫_Ω ψ² (‖∇u‖ / u)² ≤ (2Λ/λ)² ∫_Ω ‖∇ψ‖²`.
+$`\int_\Omega \psi^2 (\|\nabla u\| / u)^2 \le (2\Lambda/\lambda)^2 \int_\Omega \|\nabla \psi\|^2`.
 
-The integrand on the left is `ψ² ‖∇ log u‖²`, and the right side depends on neither {lean}`u` nor
-{lean}`ε`. -/
+The integrand on the left is $`\psi^2 \|\nabla \log u\|^2`, and the right side depends on neither
+{lean}`u` nor {lean}`ε`. -/
 theorem UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_div_value_sq_le
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega)) {u : W1p mu Omega 2}
@@ -136,13 +140,14 @@ theorem UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_div_value_sq_le
   · simp only [Real.rpow_zero, mul_one]
 
 /-- *The logarithmic Caccioppoli inequality with lower-order terms.* Let {lean}`a` be measurable and
-uniformly elliptic on $`\Omega` with constants `0 < λ ≤ Λ`, and let {lean}`b` and {lean}`c` be
-measurable with $`\|b\| \le \beta` and $`|c| \le \gamma` on $`\Omega`. Let $`u \in H^1(\Omega)` be a
-weak supersolution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≥ 0`, that is $`a(u, v) \ge 0` for every
-nonnegative $`v \in H^1_0(\Omega)`, with $`u \ge \varepsilon` almost everywhere for some
+uniformly elliptic on $`\Omega` with constants $`0 < \lambda \le \Lambda`, and let {lean}`b` and
+{lean}`c` be measurable with $`\|b\| \le \beta` and $`|c| \le \gamma` on $`\Omega`. Let
+$`u \in H^1(\Omega)` be a weak supersolution of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \ge 0`, that is $`a(u, v) \ge 0` for
+every nonnegative $`v \in H^1_0(\Omega)`, with $`u \ge \varepsilon` almost everywhere for some
 $`\varepsilon > 0`. Then for every smooth {lean}`ψ` compactly supported in $`\Omega`,
 
-`∫_Ω ψ² (‖∇u‖ / u)² ≤ (2/λ)² (2Λ² ∫_Ω ‖∇ψ‖² + (β² + λγ) ∫_Ω ψ²)`.
+$`\int_\Omega \psi^2 (\|\nabla u\| / u)^2 \le (2/\lambda)^2 (2\Lambda^2 \int_\Omega \|\nabla \psi\|^2 + (\beta^2 + \lambda\gamma) \int_\Omega \psi^2)`.
 
 As without lower-order terms, the right side depends on neither {lean}`u` nor {lean}`ε`. -/
 theorem UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_div_value_sq_le_lowerOrder
@@ -204,15 +209,16 @@ private lemma setIntegral_log_sub_setAverage_sq_le {u w : W1p mu Omega 2} {ε : 
 
 /-- *The gradient of $`\log u` on balls, with lower-order terms.* There is a constant $`C \ge 0`,
 depending only on the dimension, with the following property. Let $`a` be measurable and uniformly
-elliptic on $`\Omega` with constants `0 < λ ≤ Λ`, let $`b` and $`c` be measurable with
-$`\|b\| \le \beta` and $`|c| \le \gamma` on $`\Omega`, and let $`u \in H^1(\Omega)` be a weak
-supersolution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≥ 0` with $`u \ge \varepsilon` almost everywhere for
-some $`\varepsilon > 0`. Then on every ball with $`B(x_0, 2r) \subseteq \Omega`,
+elliptic on $`\Omega` with constants $`0 < \lambda \le \Lambda`, let $`b` and $`c` be measurable
+with $`\|b\| \le \beta` and $`|c| \le \gamma` on $`\Omega`, and let $`u \in H^1(\Omega)` be a weak
+supersolution of $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \ge 0` with
+$`u \ge \varepsilon` almost everywhere for some $`\varepsilon > 0`. Then on every ball with
+$`B(x_0, 2r) \subseteq \Omega`,
 
-`∫_{B(x₀, r)} (‖∇u‖ / u)² ≤ C ((Λ/λ)² + (βr/λ)² + γr²/λ) |B(x₀, r)| / r²`.
+$`\int_{B(x_0, r)} (\|\nabla u\| / u)^2 \le C ((\Lambda/\lambda)^2 + (\beta r/\lambda)^2 + \gamma r^2/\lambda) |B(x_0, r)| / r^2`.
 
-The lower-order terms enter only through the dimensionless quantities `βr/λ` and `γr²/λ`, which
-are small on small balls. -/
+The lower-order terms enter only through the dimensionless quantities $`\beta r/\lambda` and
+$`\gamma r^2/\lambda`, which are small on small balls. -/
 theorem exists_setIntegral_ball_norm_gradient_div_value_sq_le_lowerOrder :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (mu : Measure (EuclideanSpace ℝ ι)) [mu.IsAddHaarMeasure]
       {Omega : Opens (EuclideanSpace ℝ ι)} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
@@ -307,14 +313,14 @@ theorem exists_setIntegral_ball_norm_gradient_div_value_sq_le_lowerOrder :
 
 /-- *The gradient of $`\log u` on balls.* There is a constant $`C \ge 0`, depending only on the
 dimension, with the following property. Let $`a` be measurable and uniformly elliptic on $`\Omega`
-with constants `0 < λ ≤ Λ`, and let $`u \in H^1(\Omega)` be a weak supersolution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) ≥ 0` with $`u \ge \varepsilon` almost everywhere for some $`\varepsilon > 0`. Then on
-every ball with $`B(x_0, 2r) \subseteq \Omega`,
+with constants $`0 < \lambda \le \Lambda`, and let $`u \in H^1(\Omega)` be a weak supersolution of
+$`-\partial_i(a^{ij} \partial_j u) \ge 0` with $`u \ge \varepsilon` almost everywhere for some
+$`\varepsilon > 0`. Then on every ball with $`B(x_0, 2r) \subseteq \Omega`,
 
-`∫_{B(x₀, r)} (‖∇u‖ / u)² ≤ C (Λ/λ)² |B(x₀, r)| / r²`.
+$`\int_{B(x_0, r)} (\|\nabla u\| / u)^2 \le C (\Lambda/\lambda)^2 |B(x_0, r)| / r^2`.
 
-So the average of `‖∇ log u‖²` over $`B(x_0, r)` is at most `C (Λ/λ)² r⁻²`, the power of $`r`
-dictated by scaling. -/
+So the average of $`\|\nabla \log u\|^2` over $`B(x_0, r)` is at most
+$`C (\Lambda/\lambda)^2 r^{-2}`, the power of $`r` dictated by scaling. -/
 theorem exists_setIntegral_ball_norm_gradient_div_value_sq_le :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (mu : Measure (EuclideanSpace ℝ ι)) [mu.IsAddHaarMeasure]
       {Omega : Opens (EuclideanSpace ℝ ι)} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
@@ -337,17 +343,17 @@ theorem exists_setIntegral_ball_norm_gradient_div_value_sq_le :
 
 /-- *The logarithm of a positive supersolution has bounded mean oscillation, with lower-order
 terms.* There is a constant $`C \ge 0`, depending only on the dimension, with the following
-property. Let $`a` be measurable and uniformly elliptic on $`\Omega` with constants `0 < λ ≤ Λ`, let
-$`b` and $`c` be measurable with $`\|b\| \le \beta` and $`|c| \le \gamma` on $`\Omega`, and let
-$`u \in H^1(\Omega)` be a weak supersolution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≥ 0` with
-$`u \ge \varepsilon` almost everywhere for some $`\varepsilon > 0`. Then on every ball with
-$`B(x_0, 2r) \subseteq \Omega`,
+property. Let $`a` be measurable and uniformly elliptic on $`\Omega` with constants
+$`0 < \lambda \le \Lambda`, let $`b` and $`c` be measurable with $`\|b\| \le \beta` and
+$`|c| \le \gamma` on $`\Omega`, and let $`u \in H^1(\Omega)` be a weak supersolution of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \ge 0` with $`u \ge \varepsilon` almost
+everywhere for some $`\varepsilon > 0`. Then on every ball with $`B(x_0, 2r) \subseteq \Omega`,
 
-`⨍_{B(x₀, r)} |log u - ⨍_{B(x₀, r)} log u| ≤ C √((Λ/λ)² + (βr/λ)² + γr²/λ)`.
+$`⨍_{B(x_0, r)} |\log u - ⨍_{B(x_0, r)} \log u| \le C \sqrt{(\Lambda/\lambda)^2 + (\beta r/\lambda)^2 + \gamma r^2/\lambda}`.
 
-On balls of radius at most $`R`, the right side is bounded uniformly in terms of `Λ/λ`, `βR/λ` and
-`γR²/λ`, and independently of $`u` and $`\varepsilon`: this is the hypothesis of the John–Nirenberg
-inequality for $`\log u` on such balls. -/
+On balls of radius at most $`R`, the right side is bounded uniformly in terms of $`\Lambda/\lambda`,
+$`\beta R/\lambda` and $`\gamma R^2/\lambda`, and independently of $`u` and $`\varepsilon`: this is
+the hypothesis of the John–Nirenberg inequality for $`\log u` on such balls. -/
 theorem exists_setAverage_abs_log_sub_setAverage_le_lowerOrder :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (mu : Measure (EuclideanSpace ℝ ι)) [mu.IsAddHaarMeasure]
       {Omega : Opens (EuclideanSpace ℝ ι)} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
@@ -416,11 +422,12 @@ theorem exists_setAverage_abs_log_sub_setAverage_le_lowerOrder :
 
 /-- *The logarithm of a positive supersolution has bounded mean oscillation.* There is a constant
 $`C \ge 0`, depending only on the dimension, with the following property. Let $`a` be measurable and
-uniformly elliptic on $`\Omega` with constants `0 < λ ≤ Λ`, and let $`u \in H^1(\Omega)` be a weak
-supersolution of `-∂ᵢ(aⁱʲ ∂ⱼu) ≥ 0` with $`u \ge \varepsilon` almost everywhere for some
-$`\varepsilon > 0`. Then on every ball with $`B(x_0, 2r) \subseteq \Omega`,
+uniformly elliptic on $`\Omega` with constants $`0 < \lambda \le \Lambda`, and let
+$`u \in H^1(\Omega)` be a weak supersolution of $`-\partial_i(a^{ij} \partial_j u) \ge 0` with
+$`u \ge \varepsilon` almost everywhere for some $`\varepsilon > 0`. Then on every ball with
+$`B(x_0, 2r) \subseteq \Omega`,
 
-`⨍_{B(x₀, r)} |log u - ⨍_{B(x₀, r)} log u| ≤ C Λ/λ`.
+$`⨍_{B(x_0, r)} |\log u - ⨍_{B(x_0, r)} \log u| \le C \Lambda/\lambda`.
 
 The bound is uniform over all such balls, and independent of $`u` and $`\varepsilon`: this is the
 hypothesis of the John–Nirenberg inequality for $`\log u`. -/

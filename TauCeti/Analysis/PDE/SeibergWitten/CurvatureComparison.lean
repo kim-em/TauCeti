@@ -23,170 +23,181 @@ import TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Rescaling
 import TauCeti.LinearAlgebra.Basis.Fin
 import TauCeti.MeasureTheory.Integral.Bochner.Affine
 import TauCeti.Topology.Algebra.Module.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cutoff current and the curvature current against test forms
 
-Let `(a, α)` be an abelian Higgs pair with `a = i b`, on a finite-dimensional real normed space
-`E` of dimension `2 + n` carrying an almost complex structure `J`. Its cutoff current
-`Θ = i F_a + d(χ(|α|²) τ)` (`TauCeti.SeibergWitten.cutoffCurrent`) differs from the curvature
-current `i F_a = -db` by the exact form `d(χ(|α|²) τ)`. In Taubes's passage from Seiberg–Witten
-solutions to pseudoholomorphic curves, `Θ / 2π` is the current that converges to the limiting
-curve, and this file shows that `Θ` and `i F_a` have the same pairings with test forms up to an
-error controlled by two integrals: that of `|1 - |α|²|` and that of `|∂bar_a α|`.
+Let $`(a, \alpha)` be an abelian Higgs pair with $`a = i b`, on a finite-dimensional real normed
+space $`E` of dimension $`2 + n` carrying an almost complex structure $`J`. Its cutoff current
+$`\Theta = i F_a + d(\chi(|\alpha|^2) \tau)` ({name}`TauCeti.SeibergWitten.cutoffCurrent`) differs
+from the curvature current $`i F_a = -db` by the exact form $`d(\chi(|\alpha|^2) \tau)`. In Taubes's
+passage from Seiberg–Witten solutions to pseudoholomorphic curves, $`\Theta / 2\pi` is the current
+that converges to the limiting curve, and this file shows that $`\Theta` and $`i F_a` have the same
+pairings with test forms up to an error controlled by two integrals: that of $`|1 - |\alpha|^2|` and
+that of $`|\bar\partial_a \alpha|`.
 
-For a compactly supported test form `ζ` of degree `n`, integration by parts gives
+For a compactly supported test form $`\zeta` of degree $`n`, integration by parts gives
 
-`∫ (Θ - i F_a) ∧ ζ = ∫ χ(|α|²) τ ∧ dζ`
+$`\int (\Theta - i F_a) \wedge \zeta = \int \chi(|\alpha|^2) \tau \wedge d\zeta`
 
-(`TauCeti.SeibergWitten.integral_cutoffCurrent_add_extDeriv_wedge_eq`). By the
-modulus-potential decomposition `χ(|α|²) τ = d^c_J H(|α|²) + E`
-(`TauCeti.SeibergWitten.cutoffPhaseForm_eq_twistedDifferential_add`), a second integration by
-parts moves the derivative in `d^c_J H(|α|²)` onto `dζ`
-(`TauCeti.AlmostComplexStructure.integral_twistedDifferential_wedge_eq`). The pointwise bounds
-`|H(s)| ≤ |s - 1| / c` and `|E| ≤ (2 / √c) |∂bar_a α|`, for a cutoff `χ` vanishing below `c`,
-then give
+({forward}`TauCeti.SeibergWitten.integral_cutoffCurrent_add_extDeriv_wedge_eq`). By the
+modulus-potential decomposition $`\chi(|\alpha|^2) \tau = d^c_J H(|\alpha|^2) + E`
+({name}`TauCeti.SeibergWitten.cutoffPhaseForm_eq_twistedDifferential_add`), a second integration by
+parts moves the derivative in $`d^c_J H(|\alpha|^2)` onto $`d\zeta`
+({name}`TauCeti.AlmostComplexStructure.integral_twistedDifferential_wedge_eq`). The pointwise bounds
+$`|H(s)| \le |s - 1| / c` and $`|E| \le (2 / \sqrt{c}) |\bar\partial_a \alpha|`, for a cutoff
+$`\chi` vanishing below $`c`, then give
 
-`|∫ (Θ - i F_a) ∧ ζ| ≤ C (A₂ / c ∫_K |1 - |α|²| + A₁ / √c ∫_K |∂bar_a α|)`
+$`|\int (\Theta - i F_a) \wedge \zeta| \le C (A_2 / c \int_K |1 - |\alpha|^2| + A_1 / \sqrt{c} \int_K |\bar\partial_a \alpha|)`
 
-(`TauCeti.SeibergWitten.exists_abs_integral_cutoffCurrent_add_extDeriv_wedge_le`). Here `K` is a
-compact set containing the support of `ζ`, `A₁` bounds `|dζ|` and `A₂` bounds the derivative of
-`dζ`, so `A₁` and `A₂` are controlled by the `C²` norm of `ζ`. The constant `C` depends only on
-`J` and on the basis used to integrate top-degree forms.
+({forward}`TauCeti.SeibergWitten.exists_abs_integral_cutoffCurrent_add_extDeriv_wedge_le`). Here
+$`K` is a compact set containing the support of $`\zeta`, $`A_1` bounds $`|d\zeta|` and $`A_2`
+bounds the derivative of $`d\zeta`, so $`A_1` and $`A_2` are controlled by the $`C^2` norm of
+$`\zeta`. The constant $`C` depends only on $`J` and on the basis used to integrate top-degree
+forms.
 
-For large-parameter Seiberg–Witten solutions, with `h = (2r)^(-1/2)`, Taubes's coarse estimates
-give `∫_K |1 - |α|²| = O(h²)` (`TauCeti.SeibergWitten.mul_setIntegral_abs_one_sub_le`) and,
-through the `L²` bound on `∂bar_a α` and Cauchy–Schwarz on `K`, `∫_K |∂bar_a α| = O(h)`
-(`TauCeti.SeibergWitten.setIntegral_norm_le_div_sqrt`). So the right side is `O(h)`, uniformly
-over all fields satisfying the coarse bounds with a fixed constant
-(`TauCeti.SeibergWitten.exists_abs_integral_cutoffCurrent_add_extDeriv_wedge_le_div_add_div_sqrt`).
-Along a sequence of such fields with `r → ∞`, the pairings of `Θ` and of `i F_a` with each fixed
-`C²` test form therefore differ by a sequence tending to zero
-(`TauCeti.SeibergWitten.tendsto_integral_cutoffCurrent_add_extDeriv_wedge_nhds_zero`), and one
-converges exactly when the other does, to the same limit
-(`TauCeti.SeibergWitten.tendsto_integral_cutoffCurrent_wedge_iff`): `Θ / 2π` and `i F_a / 2π`
-have the same weak limits. The coarse estimates themselves are hypotheses here.
+For large-parameter Seiberg–Witten solutions, with $`h = (2r)^{-1/2}`, Taubes's coarse estimates
+give $`\int_K |1 - |\alpha|^2| = O(h^2)`
+({name}`TauCeti.SeibergWitten.mul_setIntegral_abs_one_sub_le`) and, through the $`L^2` bound on
+$`\bar\partial_a \alpha` and Cauchy–Schwarz on $`K`, $`\int_K |\bar\partial_a \alpha| = O(h)`
+({name}`TauCeti.SeibergWitten.setIntegral_norm_le_div_sqrt`). So the right side is $`O(h)`,
+uniformly over all fields satisfying the coarse bounds with a fixed constant
+({forward}`TauCeti.SeibergWitten.exists_abs_integral_cutoffCurrent_add_extDeriv_wedge_le_div_add_div_sqrt`).
+Along a sequence of such fields with $`r \to \infty`, the pairings of $`\Theta` and of $`i F_a` with
+each fixed $`C^2` test form therefore differ by a sequence tending to zero
+({forward}`TauCeti.SeibergWitten.tendsto_integral_cutoffCurrent_add_extDeriv_wedge_nhds_zero`), and
+one converges exactly when the other does, to the same limit
+({forward}`TauCeti.SeibergWitten.tendsto_integral_cutoffCurrent_wedge_iff`): $`\Theta / 2\pi` and
+$`i F_a / 2\pi` have the same weak limits. The coarse estimates themselves are hypotheses here.
 
-The two terms of the decomposition are themselves small in the norms the comparison uses. On a
-set `S` of finite measure on which the coarse bounds hold, the modulus potential `H(|α|²)`, if
+The two terms of the decomposition are themselves small in the norms the comparison uses. On a set
+$`S` of finite measure on which the coarse bounds hold, the modulus potential $`H(|\alpha|^2)`, if
 almost everywhere strongly measurable, is integrable with
-`∫_S |H(|α|²)| ≤ (2 C + μ(S)) / (c r)`, that is `‖H(|α|²)‖₁ = O(h²)`
-(`TauCeti.SeibergWitten.integrableOn_and_setIntegral_abs_modulusPotential_le_div`), and the
-correction form `E`, if almost everywhere strongly measurable, has `|E|²` integrable with
-`∫_S |E|² ≤ 4 C² (√(2 C (C + μ(S))) + 1)² / (c r)`, that is `‖E‖₂ = O(h)`
-(`TauCeti.SeibergWitten.integrableOn_and_setIntegral_norm_cutoffDBarForm_sq_le_div`).
+$`\int_S |H(|\alpha|^2)| \le (2 C + \mu(S)) / (c r)`, that is $`\|H(|\alpha|^2)\|_1 = O(h^2)`
+({forward}`TauCeti.SeibergWitten.integrableOn_and_setIntegral_abs_modulusPotential_le_div`), and the
+correction form $`E`, if almost everywhere strongly measurable, has $`|E|^2` integrable with
+$`\int_S |E|^2 \le 4 C^2 (\sqrt{2 C (C + \mu(S))} + 1)^2 / (c r)`, that is $`\|E\|_2 = O(h)`
+({forward}`TauCeti.SeibergWitten.integrableOn_and_setIntegral_norm_cutoffDBarForm_sq_le_div`).
 
-**After the normal dilation.** Near a curve, Taubes reads the currents in a chart `F × ℂ` adapted
-to it, through the normal dilation `Φ_a (z, W) = (z, a W)`, `0 < a ≤ 1`, which spreads the vortex
-cores of normal size `h` to size `h / a`; the dilated cutoff current `Φ_a^* Θ / 2π` is Taubes's
-current `T_(h,a)`. The comparison survives the dilation. For any
-invertible linear map `L` commuting with `J`, the pulled-back pair `(L^* b, α ∘ L)` has cutoff
-current `L^* Θ` (`TauCeti.SeibergWitten.cutoffCurrent_comp`) and `∂bar` equal to that of `(b, α)`
-composed with `L` (`TauCeti.SeibergWitten.covariantDBar_comp`), so the comparison applied to it,
-after the change of variables `x ↦ L x`, reads
+*After the normal dilation.* Near a curve, Taubes reads the currents in a chart
+$`F \times \mathbb{C}` adapted to it, through the normal dilation $`\Phi_a (z, W) = (z, a W)`,
+$`0 < a \le 1`, which spreads the vortex cores of normal size $`h` to size $`h / a`; the dilated
+cutoff current $`\Phi_a^* \Theta / 2\pi` is Taubes's current $`T_{h,a}`. The comparison survives the
+dilation. For any invertible linear map $`L` commuting with $`J`, the pulled-back pair
+$`(L^* b, \alpha \circ L)` has cutoff current $`L^* \Theta`
+({name}`TauCeti.SeibergWitten.cutoffCurrent_comp`) and $`\bar\partial` equal to that of
+$`(b, \alpha)` composed with $`L` ({name}`TauCeti.SeibergWitten.covariantDBar_comp`), so the
+comparison applied to it, after the change of variables $`x \mapsto L x`, reads
 
-`|∫ L^* (Θ - i F_a) ∧ ζ|`
-`  ≤ C |det L|⁻¹ (A₂ / c ∫_{L K} |1 - |α|²| + ‖L‖ A₁ / √c ∫_{L K} |∂bar_a α|)`
+$`|\int L^* (\Theta - i F_a) \wedge \zeta|`
+$`\le C |\det L|^{-1} (A_2 / c \int_{L K} |1 - |\alpha|^2| + \|L\| A_1 / \sqrt{c} \int_{L K} |\bar\partial_a \alpha|)`
 
-(`TauCeti.SeibergWitten.`
-`exists_abs_integral_compContinuousLinearMap_cutoffCurrent_add_extDeriv_wedge_le`), with the same
-constant `C`. For `L = Φ_a`, which commutes with `J` when `J` preserves both factors of `F × ℂ`,
-`det Φ_a = a²`, `‖Φ_a‖ ≤ 1`, and the tube `Φ_a K` has
-measure `a²` times that of `K`, so on the coarse bounds the `L¹` integral of the defect and the
-Cauchy–Schwarz bound on `∂bar_a α` give
+(see
+{forward (full := TauCeti.SeibergWitten.exists_abs_integral_compContinuousLinearMap_cutoffCurrent_add_extDeriv_wedge_le)}`exists_abs_integral_compContinuousLinearMap_cutoffCurrent_add_extDeriv_wedge_le`),
+with the same constant $`C`. For $`L = \Phi_a`, which commutes with $`J` when $`J` preserves both
+factors of $`F \times \mathbb{C}`, $`\det \Phi_a = a^2`, $`\|\Phi_a\| \le 1`, and the tube
+$`\Phi_a K` has measure $`a^2` times that of $`K`, so on the coarse bounds the $`L^1` integral of
+the defect and the Cauchy–Schwarz bound on $`\bar\partial_a \alpha` give
 
-`|∫ Φ_a^* (Θ - i F_a) ∧ ζ| ≤ C' ((h / a)² A₂ + (h / a) A₁)`,
+$`|\int \Phi_a^* (\Theta - i F_a) \wedge \zeta| \le C' ((h / a)^2 A_2 + (h / a) A_1)`,
 
-uniformly in `0 < a ≤ 1`
-(`TauCeti.SeibergWitten.exists_abs_integral_prodMap_smul_cutoffCurrent_add_extDeriv_wedge_le`).
-So along any sequence with `h / a → 0`, whether or not `a → 0`, the dilated cutoff currents and the
-dilated curvature currents `Φ_a^* (i F_a) / 2π` have the same limits against each fixed `C²` test
-form (`TauCeti.SeibergWitten.tendsto_integral_prodMap_smul_cutoffCurrent_wedge_iff`). These dilated
-results are for the flat model: a constant `J` on `F × ℂ` preserving both the tangent factor `F`
-and the normal factor `ℂ`, which is what makes `Φ_a` commute with `J`, with the coarse bounds
-taken as hypotheses on the tube `Φ_a K`.
+uniformly in $`0 < a \le 1`
+({forward}`TauCeti.SeibergWitten.exists_abs_integral_prodMap_smul_cutoffCurrent_add_extDeriv_wedge_le`).
+So along any sequence with $`h / a \to 0`, whether or not $`a \to 0`, the dilated cutoff currents
+and the dilated curvature currents $`\Phi_a^* (i F_a) / 2\pi` have the same limits against each
+fixed $`C^2` test form
+({forward}`TauCeti.SeibergWitten.tendsto_integral_prodMap_smul_cutoffCurrent_wedge_iff`). These
+dilated results are for the flat model: a constant $`J` on $`F \times \mathbb{C}` preserving both
+the tangent factor $`F` and the normal factor $`\mathbb{C}`, which is what makes $`\Phi_a` commute
+with $`J`, with the coarse bounds taken as hypotheses on the tube $`\Phi_a K`.
 
-**A varying almost complex structure.** In a chart adapted to a curve, and after pulling back by
-the nonlinear dilation `Φ_a (z, W) = F(z, a W)` of a curved tube, the almost complex structure
-varies from point to point. The decomposition `χ(|α|²) τ = d^c_J H(|α|²) + E` is pointwise, so it
-holds at each point `x` for the structure `J x` there, and the integration by parts of
-`d^c_(J x) H(|α|²)` for a `C¹` family `J`
-(`TauCeti.AlmostComplexStructure.integral_twistedDifferential_wedge_eq_of_contDiff`) moves the
-derivative onto `(-J)^* dζ`, whose derivative now involves that of `J`. With `‖J‖ ≤ M` and
-`‖DJ‖ ≤ M'` on `K`,
+*A varying almost complex structure.* In a chart adapted to a curve, and after pulling back by the
+nonlinear dilation $`\Phi_a (z, W) = F(z, a W)` of a curved tube, the almost complex structure
+varies from point to point. The decomposition $`\chi(|\alpha|^2) \tau = d^c_J H(|\alpha|^2) + E` is
+pointwise, so it holds at each point $`x` for the structure $`J x` there, and the integration by
+parts of $`d^c_{J x} H(|\alpha|^2)` for a $`C^1` family $`J`
+({name}`TauCeti.AlmostComplexStructure.integral_twistedDifferential_wedge_eq_of_contDiff`) moves the
+derivative onto $`(-J)^* d\zeta`, whose derivative now involves that of $`J`. With $`\|J\| \le M`
+and $`\|DJ\| \le M'` on $`K`,
 
-`|∫ (Θ - i F_a) ∧ ζ|`
-`  ≤ C ((M ^ (n + 1) A₂ + (n + 1) M ^ n M' A₁) / c ∫_K |1 - |α|²| + A₁ / √c ∫_K |∂bar_(a, J) α|)`
+$`|\int (\Theta - i F_a) \wedge \zeta|`
+$`\le C ((M^{n + 1} A_2 + (n + 1) M^n M' A_1) / c \int_K |1 - |\alpha|^2| + A_1 / \sqrt{c} \int_K |\bar\partial_{a, J} \alpha|)`
 
-(`TauCeti.SeibergWitten.exists_abs_integral_cutoffCurrent_add_extDeriv_wedge_le_of_contDiff`),
-with `C` depending only on the basis, `∂bar_(a, J) α` the `J(x)`-antilinear part of `∇_a α` at
-each point `x`, and `A₁`, `A₂` as above. The constant `J` is the case `M' = 0`. So under uniform
-`C¹` bounds on a family of almost complex structures the comparison is again controlled by the
-`L¹` norms of the modulus defect and of `∂bar_(a, J) α`. The same holds for a pair pulled back by
-an invertible linear map `L`, with `J` replaced by its pullback `J'`, `L ∘ J'(x) = J(L x) ∘ L`, in
-the derivative bounds
-(`TauCeti.SeibergWitten.`
-`exists_abs_integral_compContinuousLinearMap_cutoffCurrent_add_extDeriv_wedge_le_of_contDiff`).
+({forward}`TauCeti.SeibergWitten.exists_abs_integral_cutoffCurrent_add_extDeriv_wedge_le_of_contDiff`),
+with $`C` depending only on the basis, $`\bar\partial_{a, J} \alpha` the $`J(x)`-antilinear part of
+$`\nabla_a \alpha` at each point $`x`, and $`A_1`, $`A_2` as above. The constant $`J` is the case
+$`M' = 0`. So under uniform $`C^1` bounds on a family of almost complex structures the comparison is
+again controlled by the $`L^1` norms of the modulus defect and of $`\bar\partial_{a, J} \alpha`. The
+same holds for a pair pulled back by an invertible linear map $`L`, with $`J` replaced by its
+pullback $`J'`, $`L \circ J'(x) = J(L x) \circ L`, in the derivative bounds (see
+{forward (full := TauCeti.SeibergWitten.exists_abs_integral_compContinuousLinearMap_cutoffCurrent_add_extDeriv_wedge_le_of_contDiff)}`exists_abs_integral_compContinuousLinearMap_cutoffCurrent_add_extDeriv_wedge_le_of_contDiff`).
 
-**A curved tube.** In a tubular chart `F × ℂ` of a curve, the dilation `Φ_a (z, W) = F(z, a W)`
-of a curved tube is the linear map `(z, W) ↦ (z, a W)`, but the structure `J` read in the chart is a
-family that need not preserve the factors; the curve is the `J`-holomorphic zero section. The
-structure in the dilated coordinates is the pullback `δ_a^* J` (`TauCeti.normalDilation`), whose
-`C¹` norms on a compact set stay bounded as `a → 0`
-(`TauCeti.exists_eventually_forall_norm_iteratedFDeriv_normalDilation_le`). With the comparison
-for a varying structure after the dilation
-(`TauCeti.SeibergWitten.`
-`exists_abs_integral_prodMap_smul_cutoffCurrent_add_extDeriv_wedge_le_of_contDiff`), this gives, for
-a `C²` family `J` and all small `a > 0`, under the coarse bounds on the tube `Φ_a K`,
+*A curved tube.* In a tubular chart $`F \times \mathbb{C}` of a curve, the dilation
+$`\Phi_a (z, W) = F(z, a W)` of a curved tube is the linear map $`(z, W) \mapsto (z, a W)`, but the
+structure $`J` read in the chart is a family that need not preserve the factors; the curve is the
+$`J`-holomorphic zero section. The structure in the dilated coordinates is the pullback
+$`\delta_a^* J` ({name}`TauCeti.normalDilation`), whose $`C^1` norms on a compact set stay bounded
+as $`a \to 0` ({name}`TauCeti.exists_eventually_forall_norm_iteratedFDeriv_normalDilation_le`). With
+the comparison for a varying structure after the dilation (see
+{forward (full := TauCeti.SeibergWitten.exists_abs_integral_prodMap_smul_cutoffCurrent_add_extDeriv_wedge_le_of_contDiff)}`exists_abs_integral_prodMap_smul_cutoffCurrent_add_extDeriv_wedge_le_of_contDiff`),
+this gives, for a $`C^2` family $`J` and all small $`a > 0`, under the coarse bounds on the tube
+$`\Phi_a K`,
 
-`|∫ Φ_a^* (Θ - i F_a) ∧ ζ| ≤ C' ((h / a)² ‖ζ‖_(C²) + (h / a) ‖ζ‖_(C¹))`
+$`|\int \Phi_a^* (\Theta - i F_a) \wedge \zeta| \le C' ((h / a)^2 \|\zeta\|_{C^2} + (h / a) \|\zeta\|_{C^1})`
 
-(`TauCeti.SeibergWitten.`
-`exists_eventually_abs_integral_prodMap_smul_cutoffCurrent_add_extDeriv_wedge_le`), so the dilated
-cutoff and curvature currents have the same weak limits in every regime `a → 0`, `h / a → 0`
-(`TauCeti.SeibergWitten.tendsto_integral_prodMap_smul_cutoffCurrent_wedge_iff_of_contDiff`). The
-coarse bounds are hypotheses in the chart; carrying them from the four-manifold to a fixed tubular
-chart, which changes them by constants depending only on the chart, is not treated here.
+(see
+{forward (full := TauCeti.SeibergWitten.exists_eventually_abs_integral_prodMap_smul_cutoffCurrent_add_extDeriv_wedge_le)}`exists_eventually_abs_integral_prodMap_smul_cutoffCurrent_add_extDeriv_wedge_le`),
+so the dilated cutoff and curvature currents have the same weak limits in every regime $`a \to 0`,
+$`h / a \to 0`
+({forward}`TauCeti.SeibergWitten.tendsto_integral_prodMap_smul_cutoffCurrent_wedge_iff_of_contDiff`).
+The coarse bounds are hypotheses in the chart; carrying them from the four-manifold to a fixed
+tubular chart, which changes them by constants depending only on the chart, is not treated here.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.exists_abs_integral_cutoffCurrent_add_extDeriv_wedge_le`: the comparison
-  for a single field, in terms of `∫_K |1 - |α|²|` and `∫_K |∂bar_a α|`.
-* `TauCeti.SeibergWitten.exists_abs_integral_cutoffCurrent_add_extDeriv_wedge_le_of_contDiff`: the
-  comparison for a `C¹` family of almost complex structures, with a constant depending only on the
-  basis and explicit factors `M ^ (n + 1)` and `(n + 1) M ^ n M'` from the bounds `‖J‖ ≤ M`,
-  `‖DJ‖ ≤ M'` on `K`.
-* `TauCeti.SeibergWitten.integrableOn_and_setIntegral_abs_modulusPotential_le_div`,
-  `TauCeti.SeibergWitten.integrableOn_and_setIntegral_norm_cutoffDBarForm_sq_le_div`: under the
-  coarse bounds, `‖H(|α|²)‖₁ = O(h²)` and `‖E‖₂ = O(h)`.
-* `TauCeti.SeibergWitten.exists_abs_integral_cutoffCurrent_add_extDeriv_wedge_le_div_add_div_sqrt`:
-  the comparison is `O(r^(-1/2))` under the coarse bounds.
-* `TauCeti.SeibergWitten.tendsto_integral_cutoffCurrent_wedge_iff`: the cutoff currents and the
-  curvature currents have the same limits against each fixed test form as `r → ∞`.
-* `TauCeti.SeibergWitten.`
-  `exists_abs_integral_compContinuousLinearMap_cutoffCurrent_add_extDeriv_wedge_le`: the comparison
-  for a pair pulled back by a linear automorphism commuting with `J`.
-* `TauCeti.SeibergWitten.exists_abs_integral_prodMap_smul_cutoffCurrent_add_extDeriv_wedge_le`:
-  after the normal dilation by `a`, the comparison is `O((h / a)² ‖ζ‖_(C²) + (h / a) ‖ζ‖_(C¹))`
-  under the coarse bounds.
-* `TauCeti.SeibergWitten.tendsto_integral_prodMap_smul_cutoffCurrent_wedge_iff`: the dilated
-  cutoff currents and the dilated curvature currents have the same limits when `h / a → 0`.
-* `TauCeti.SeibergWitten.`
-  `exists_abs_integral_compContinuousLinearMap_cutoffCurrent_add_extDeriv_wedge_le_of_contDiff`,
-  `TauCeti.SeibergWitten.`
-  `exists_abs_integral_prodMap_smul_cutoffCurrent_add_extDeriv_wedge_le_of_contDiff`: the
-  comparisons after a linear change of coordinates and after the normal dilation, for a varying
+* {forward}`TauCeti.SeibergWitten.exists_abs_integral_cutoffCurrent_add_extDeriv_wedge_le`: the
+  comparison for a single field, in terms of $`\int_K |1 - |\alpha|^2|` and
+  $`\int_K |\bar\partial_a \alpha|`.
+* {forward}`TauCeti.SeibergWitten.exists_abs_integral_cutoffCurrent_add_extDeriv_wedge_le_of_contDiff`:
+  the comparison for a $`C^1` family of almost complex structures, with a constant depending only on
+  the basis and explicit factors $`M^{n + 1}` and $`(n + 1) M^n M'` from the bounds $`\|J\| \le M`,
+  $`\|DJ\| \le M'` on $`K`.
+* {forward}`TauCeti.SeibergWitten.integrableOn_and_setIntegral_abs_modulusPotential_le_div`,
+  {forward}`TauCeti.SeibergWitten.integrableOn_and_setIntegral_norm_cutoffDBarForm_sq_le_div`: under
+  the coarse bounds, $`\|H(|\alpha|^2)\|_1 = O(h^2)` and $`\|E\|_2 = O(h)`.
+* {forward}`TauCeti.SeibergWitten.exists_abs_integral_cutoffCurrent_add_extDeriv_wedge_le_div_add_div_sqrt`:
+  the comparison is $`O(r^{-1/2})` under the coarse bounds.
+* {forward}`TauCeti.SeibergWitten.tendsto_integral_cutoffCurrent_wedge_iff`: the cutoff currents and
+  the curvature currents have the same limits against each fixed test form as $`r \to \infty`.
+* see
+  {forward (full := TauCeti.SeibergWitten.exists_abs_integral_compContinuousLinearMap_cutoffCurrent_add_extDeriv_wedge_le)}`exists_abs_integral_compContinuousLinearMap_cutoffCurrent_add_extDeriv_wedge_le`:
+  the comparison for a pair pulled back by a linear automorphism commuting with $`J`.
+* {forward}`TauCeti.SeibergWitten.exists_abs_integral_prodMap_smul_cutoffCurrent_add_extDeriv_wedge_le`:
+  after the normal dilation by $`a`, the comparison is
+  $`O((h / a)^2 \|\zeta\|_{C^2} + (h / a) \|\zeta\|_{C^1})` under the coarse bounds.
+* {forward}`TauCeti.SeibergWitten.tendsto_integral_prodMap_smul_cutoffCurrent_wedge_iff`: the
+  dilated cutoff currents and the dilated curvature currents have the same limits when
+  $`h / a \to 0`.
+* see
+  {forward (full := TauCeti.SeibergWitten.exists_abs_integral_compContinuousLinearMap_cutoffCurrent_add_extDeriv_wedge_le_of_contDiff)}`exists_abs_integral_compContinuousLinearMap_cutoffCurrent_add_extDeriv_wedge_le_of_contDiff`,
+  see
+  {forward (full := TauCeti.SeibergWitten.exists_abs_integral_prodMap_smul_cutoffCurrent_add_extDeriv_wedge_le_of_contDiff)}`exists_abs_integral_prodMap_smul_cutoffCurrent_add_extDeriv_wedge_le_of_contDiff`:
+  the comparisons after a linear change of coordinates and after the normal dilation, for a varying
   almost complex structure.
-* `TauCeti.SeibergWitten.`
-  `exists_eventually_abs_integral_prodMap_smul_cutoffCurrent_add_extDeriv_wedge_le`: on a curved
-  tube, the comparison is `O((h / a)² ‖ζ‖_(C²) + (h / a) ‖ζ‖_(C¹))` uniformly in small `a`.
-* `TauCeti.SeibergWitten.tendsto_integral_prodMap_smul_cutoffCurrent_wedge_iff_of_contDiff`: on a
-  curved tube, the dilated cutoff currents and the dilated curvature currents have the same limits
-  when `a → 0` and `h / a → 0`.
+* see
+  {forward (full := TauCeti.SeibergWitten.exists_eventually_abs_integral_prodMap_smul_cutoffCurrent_add_extDeriv_wedge_le)}`exists_eventually_abs_integral_prodMap_smul_cutoffCurrent_add_extDeriv_wedge_le`:
+  on a curved tube, the comparison is $`O((h / a)^2 \|\zeta\|_{C^2} + (h / a) \|\zeta\|_{C^1})`
+  uniformly in small $`a`.
+* {forward}`TauCeti.SeibergWitten.tendsto_integral_prodMap_smul_cutoffCurrent_wedge_iff_of_contDiff`:
+  on a curved tube, the dilated cutoff currents and the dilated curvature currents have the same
+  limits when $`a \to 0` and $`h / a \to 0`.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 * C. H. Taubes, *Seiberg–Witten invariants and pseudo-holomorphic subvarieties for self-dual,
   harmonic 2-forms*, Geom. Topol. 3 (1999), 167–210.
@@ -206,10 +217,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {α : E → ℂ} {b : E → E [⋀^Fin 1]→L[ℝ] ℝ} {χ : ℝ → ℝ} {ζ : E → E [⋀^Fin n]→L[ℝ] ℝ}
 
 omit [FiniteDimensional ℝ E] in
-/-- **The cutoff current against a test form.** For a compactly supported C1 test form `ζ` of
-degree `n` on a space of dimension `2 + n`, the pairing of `Θ - i F_a = Θ + db` with `ζ` is the
-pairing of the cutoff phase form `χ(|α|²) τ` with `dζ`. Top-degree coefficients are taken on a
-basis `e` and integrated against its Haar measure. -/
+/-- *The cutoff current against a test form.* For a compactly supported C1 test form {lean}`ζ` of
+degree {lean}`n` on a space of dimension $`2 + n`, the pairing of $`\Theta - i F_a = \Theta + db`
+with {lean}`ζ` is the pairing of the cutoff phase form $`\chi(|\alpha|^2) \tau` with $`d\zeta`.
+Top-degree coefficients are taken on a basis {lean}`e` and integrated against its Haar measure. -/
 theorem integral_cutoffCurrent_add_extDeriv_wedge_eq (e : Module.Basis (Fin (2 + n)) ℝ E)
     (hα : ContDiff ℝ 2 α) (hb : ContDiff ℝ 1 b) (hχ : ContDiff ℝ 1 χ) (hχ₀ : χ =ᶠ[𝓝 0] 0)
     (hζ : ContDiff ℝ 1 ζ) (hc : HasCompactSupport ζ) :
@@ -222,18 +233,19 @@ theorem integral_cutoffCurrent_add_extDeriv_wedge_eq (e : Module.Basis (Fin (2 +
   rw [e₁, pow_one, neg_neg, one_mul] at h
   simpa only [cutoffCurrent_apply, sub_add_cancel] using h
 
-/-- **Comparison of the cutoff current with the curvature current for a varying almost complex
-structure.** There is a constant `C`, depending only on the basis `e`, with the following property.
-Let `J` be a `C¹` family of almost complex structures, let `χ` vanish below `c > 0` with
-`|χ| ≤ 1`, and let `ζ` be a `C²` test form of degree `n` supported in a compact set `K`, with
-`|dζ| ≤ A₁` and `|D(dζ)| ≤ A₂`, and on `K` let `‖J‖ ≤ M` and `‖DJ‖ ≤ M'`. Then
+/-- *Comparison of the cutoff current with the curvature current for a varying almost complex
+structure.* There is a constant $`C`, depending only on the basis {lean}`e`, with the following
+property. Let $`J` be a $`C^1` family of almost complex structures, let $`\chi` vanish below
+$`c > 0` with $`|\chi| \le 1`, and let $`\zeta` be a $`C^2` test form of degree {lean}`n` supported
+in a compact set $`K`, with $`|d\zeta| \le A_1` and $`|D(d\zeta)| \le A_2`, and on $`K` let
+$`\|J\| \le M` and $`\|DJ\| \le M'`. Then
 
-`|∫ (Θ - i F_a) ∧ ζ| ≤ C ((M ^ (n + 1) A₂ + (n + 1) M ^ n M' A₁) / c ∫_K |1 - |α|²|`
-`  + A₁ / √c ∫_K |∂bar_(a, J) α|)`,
+$`|\int (\Theta - i F_a) \wedge \zeta| \le C ((M^{n + 1} A_2 + (n + 1) M^n M' A_1) / c \int_K |1 - |\alpha|^2|`
+$`+ A_1 / \sqrt{c} \int_K |\bar\partial_{a, J} \alpha|)`,
 
-where `Θ - i F_a = Θ + db` and `∂bar_(a, J) α` is the `J(x)`-antilinear part of `∇_a α` at each
-point `x`. Top-degree coefficients are taken on `e` and integrated against its Haar measure. The
-term with `M'` comes from the derivative of `J`. -/
+where $`\Theta - i F_a = \Theta + db` and $`\bar\partial_{a, J} \alpha` is the $`J(x)`-antilinear
+part of $`\nabla_a \alpha` at each point $`x`. Top-degree coefficients are taken on {lean}`e` and
+integrated against its Haar measure. The term with $`M'` comes from the derivative of $`J`. -/
 theorem exists_abs_integral_cutoffCurrent_add_extDeriv_wedge_le_of_contDiff
     (e : Module.Basis (Fin (2 + n)) ℝ E) :
     ∃ C, 0 ≤ C ∧ ∀ ⦃J : E → AlmostComplexStructure E⦄ ⦃χ : ℝ → ℝ⦄
@@ -355,16 +367,17 @@ theorem exists_abs_integral_cutoffCurrent_add_extDeriv_wedge_le_of_contDiff
 
 variable (J : AlmostComplexStructure E)
 
-/-- **Comparison of the cutoff current with the curvature current.** There is a constant `C`,
-depending only on `J` and the basis `e`, with the following property. Let `χ` vanish below
-`c > 0` with `|χ| ≤ 1`, and let `ζ` be a `C²` test form of degree `n` supported in a compact set
-`K`, with `|dζ| ≤ A₁` and `|D(dζ)| ≤ A₂`. Then
+/-- *Comparison of the cutoff current with the curvature current.* There is a constant $`C`,
+depending only on {lean}`J` and the basis {lean}`e`, with the following property. Let $`\chi` vanish
+below $`c > 0` with $`|\chi| \le 1`, and let $`\zeta` be a $`C^2` test form of degree {lean}`n`
+supported in a compact set $`K`, with $`|d\zeta| \le A_1` and $`|D(d\zeta)| \le A_2`. Then
 
-`|∫ (Θ - i F_a) ∧ ζ| ≤ C (A₂ / c ∫_K |1 - |α|²| + A₁ / √c ∫_K |∂bar_a α|)`,
+$`|\int (\Theta - i F_a) \wedge \zeta| \le C (A_2 / c \int_K |1 - |\alpha|^2| + A_1 / \sqrt{c} \int_K |\bar\partial_a \alpha|)`,
 
-where `Θ - i F_a = Θ + db`. Top-degree coefficients are taken on `e` and integrated against its
-Haar measure. This is the case of a constant family in
-`TauCeti.SeibergWitten.exists_abs_integral_cutoffCurrent_add_extDeriv_wedge_le_of_contDiff`. -/
+where $`\Theta - i F_a = \Theta + db`. Top-degree coefficients are taken on {lean}`e` and integrated
+against its Haar measure. This is the case of a constant family in
+{name}`TauCeti.SeibergWitten.exists_abs_integral_cutoffCurrent_add_extDeriv_wedge_le_of_contDiff`.
+-/
 theorem exists_abs_integral_cutoffCurrent_add_extDeriv_wedge_le
     (e : Module.Basis (Fin (2 + n)) ℝ E) :
     ∃ C, 0 ≤ C ∧ ∀ ⦃χ : ℝ → ℝ⦄ ⦃b : E → E [⋀^Fin 1]→L[ℝ] ℝ⦄ ⦃α : E → ℂ⦄
@@ -398,15 +411,17 @@ section Decomposition
 
 variable {c C r : ℝ}
 
-/-- **The `L¹` bound on the modulus potential.** Let `χ` vanish on `(0, c)` for some `c > 0`, with
-`|χ| ≤ 1`, and let `H = modulusPotential χ`. Let `S` be a set of finite measure on which `H(|α|²)`
-is almost everywhere strongly measurable, the spinor defect `1 - |α|² - |β|²` is integrable with
-`r ∫_S |1 - |α|² - |β|²| ≤ C`, and `|β|² ≤ (C / r) w₊ + C / r²` almost everywhere, with
-`w₊ = max (1 - |α|²) 0`, where `0 < r` and `2 C ≤ r`. Then `H(|α|²)` is integrable on `S` and
+/-- *The $`L^1` bound on the modulus potential.* Let {lean}`χ` vanish on $`(0, c)` for some
+$`c > 0`, with $`|\chi| \le 1`, and let {forward_lean}`H = modulusPotential χ`. Let {lean}`S` be a
+set of finite measure on which $`H(|\alpha|^2)` is almost everywhere strongly measurable, the spinor
+defect $`1 - |\alpha|^2 - |\beta|^2` is integrable with
+$`r \int_S |1 - |\alpha|^2 - |\beta|^2| \le C`, and $`|\beta|^2 \le (C / r) w_+ + C / r^2` almost
+everywhere, with $`w_+ = \max(1 - |\alpha|^2, 0)`, where $`0 < r` and $`2 C \le r`. Then
+$`H(|\alpha|^2)` is integrable on {lean}`S` and
 
-`∫_S |H(|α|²)| ≤ (2 C + μ(S)) / (c r)`,
+$`\int_S |H(|\alpha|^2)| \le (2 C + \mu(S)) / (c r)`,
 
-so `‖H(|α|²)‖₁ = O(h²)` for `h = (2 r)^(-1/2)`. -/
+so $`\|H(|\alpha|^2)\|_1 = O(h^2)` for $`h = (2 r)^{-1/2}`. -/
 theorem integrableOn_and_setIntegral_abs_modulusPotential_le_div {X : Type*} [MeasurableSpace X]
     {μ : Measure X} {S : Set X} {α : X → ℂ} {β : X → B} (hc : 0 < c)
     (hχc : ∀ t, 0 < t → t < c → χ t = 0) (hχ₁ : ∀ t, |χ t| ≤ 1)
@@ -451,18 +466,22 @@ theorem integrableOn_and_setIntegral_abs_modulusPotential_le_div {X : Type*} [Me
         field_simp
 
 omit [BorelSpace E] in
-/-- **The `L²` bound on the correction form.** Let `χ` vanish on `[0, c)` for some `c > 0`, with
-`|χ| ≤ 1`, and let `E = 2 χ(|α|²) Re (α⁻¹ ∂bar_a α) ∘ J` be the correction form of the
-modulus-potential decomposition `χ(|α|²) τ = d^c_J H(|α|²) + E`
-(`TauCeti.SeibergWitten.cutoffDBarForm`). Let `S` be a set of finite measure on which `E` is almost
-everywhere strongly measurable, `r ∫_S |1 - |α|² - |β|²| ≤ C`, and `|β|² ≤ (C / r) w₊ + C / r²`
-and `|∇_a α|² ≤ C r w₊ + C` hold almost everywhere, with `w₊ = max (1 - |α|²) 0`, `0 < r` and
-`2 C ≤ r`. If `|∂bar_a α|²` is integrable on `S` and `‖∂bar_a α‖₂ ≤ C r^(-1/2) (‖∇_a α‖₂ + 1)`,
-with `L²` norms over `S`, then `|E|²` is integrable on `S` and
+/-- *The $`L^2` bound on the correction form.* Let {lean}`χ` vanish on $`[0, c)` for some $`c > 0`,
+with $`|\chi| \le 1`, and let
+$`E = 2 \chi(|\alpha|^2) \operatorname{Re} (\alpha^{-1} \bar\partial_a \alpha) \circ J` be the
+correction form of the modulus-potential decomposition
+$`\chi(|\alpha|^2) \tau = d^c_J H(|\alpha|^2) + E` ({name}`TauCeti.SeibergWitten.cutoffDBarForm`).
+Let {lean}`S` be a set of finite measure on which {lean}`E` is almost everywhere strongly
+measurable, $`r \int_S |1 - |\alpha|^2 - |\beta|^2| \le C`, and
+$`|\beta|^2 \le (C / r) w_+ + C / r^2` and $`|\nabla_a \alpha|^2 \le C r w_+ + C` hold almost
+everywhere, with $`w_+ = \max(1 - |\alpha|^2, 0)`, $`0 < r` and $`2 C \le r`. If
+$`|\bar\partial_a \alpha|^2` is integrable on {lean}`S` and
+$`\|\bar\partial_a \alpha\|_2 \le C r^{-1/2} (\|\nabla_a \alpha\|_2 + 1)`, with $`L^2` norms over
+{lean}`S`, then $`|E|^2` is integrable on {lean}`S` and
 
-`∫_S |E|² ≤ 4 C² (√(2 C (C + μ(S))) + 1)² / (c r)`,
+$`\int_S |E|^2 \le 4 C^2 (\sqrt{2 C (C + \mu(S))} + 1)^2 / (c r)`,
 
-so `‖E‖₂ = O(h)` for `h = (2 r)^(-1/2)`. -/
+so $`\|E\|_2 = O(h)` for $`h = (2 r)^{-1/2}`. -/
 theorem integrableOn_and_setIntegral_norm_cutoffDBarForm_sq_le_div {μ : Measure E} {S : Set E}
     {β : E → B} (hc : 0 < c)
     (hχc : ∀ t, 0 ≤ t → t < c → χ t = 0) (hχ₁ : ∀ t, |χ t| ≤ 1)
@@ -506,12 +525,12 @@ theorem integrableOn_and_setIntegral_norm_cutoffDBarForm_sq_le_div {μ : Measure
 
 end Decomposition
 
-/-- **The two integrals of the comparison at large parameter.** On a compact set `K` of measure
-`V` on which `(a, α, β)`, `a = i b`, satisfies the coarse bounds of a large-parameter solution at
-parameter `r > 0` with constant `C`, `2 C ≤ r`, for a continuous family `J` of almost complex
-structures, the modulus defect and `∂bar_(a, J) α` have the integrals
-`∫_K |1 - |α|²| ≤ (2 C + V) / r` and
-`∫_K |∂bar_a α| ≤ √V C (√(2 C (C + V)) + 1) / √r`. -/
+/-- *The two integrals of the comparison at large parameter.* On a compact set {lean}`K` of measure
+$`V` on which $`(a, \alpha, \beta)`, $`a = i b`, satisfies the coarse bounds of a large-parameter
+solution at parameter $`r > 0` with constant {lean}`C`, $`2 C \le r`, for a continuous family
+{lean}`J` of almost complex structures, the modulus defect and $`\bar\partial_{a, J} \alpha` have
+the integrals $`\int_K |1 - |\alpha|^2| \le (2 C + V) / r` and
+$`\int_K |\bar\partial_a \alpha| \le \sqrt{V} C (\sqrt{2 C (C + V)} + 1) / \sqrt{r}`. -/
 private theorem setIntegral_abs_normSq_sub_one_le_and_setIntegral_norm_covariantDBar_le
     {J : E → AlmostComplexStructure E}
     (hJ : Continuous fun x ↦ LinearMap.toContinuousLinearMap (J x).toLinearMap)
@@ -547,24 +566,27 @@ private theorem setIntegral_abs_normSq_sub_one_le_and_setIntegral_norm_covariant
     exact setIntegral_norm_le_div_sqrt hK.measurableSet hμK hCr hδ hL1 hβ hgrad
       ((hcont.pow 2).continuousOn.integrableOn_compact hK) hDbar
 
-/-- **The cutoff current and the curvature current at large parameter.** There is a constant
-`C₀`, depending only on `J` and the basis `e`, with the following property. Let `χ`, `ζ`, `K`,
-`c`, `A₁` and `A₂` be as in
-`TauCeti.SeibergWitten.exists_abs_integral_cutoffCurrent_add_extDeriv_wedge_le`, and let
-`(a, α, β)`, `a = i b`, satisfy on `K` the coarse bounds of a large-parameter solution at
-parameter `r > 0` with constant `C`, `2 C ≤ r`, where `w₊ = max (1 - |α|²) 0`:
+/-- *The cutoff current and the curvature current at large parameter.* There is a constant $`C_0`,
+depending only on {lean}`J` and the basis {lean}`e`, with the following property. Let $`\chi`,
+$`\zeta`, $`K`, $`c`, $`A_1` and $`A_2` be as in
+{name}`TauCeti.SeibergWitten.exists_abs_integral_cutoffCurrent_add_extDeriv_wedge_le`, and let
+$`(a, \alpha, \beta)`, $`a = i b`, satisfy on $`K` the coarse bounds of a large-parameter solution
+at parameter $`r > 0` with constant $`C`, $`2 C \le r`, where $`w_+ = \max(1 - |\alpha|^2, 0)`:
 
-* the spinor defect `1 - |α|² - |β|²` is integrable on `K` with `r ∫_K |1 - |α|² - |β|²| ≤ C`;
-* `|β|² ≤ (C / r) w₊ + C / r²` and `|∇_a α|² ≤ C r w₊ + C` on `K`;
-* `‖∂bar_a α‖₂ ≤ C r^(-1/2) (‖∇_a α‖₂ + 1)`, with `L²` norms over `K`.
+* the spinor defect $`1 - |\alpha|^2 - |\beta|^2` is integrable on $`K` with
+  $`r \int_K |1 - |\alpha|^2 - |\beta|^2| \le C`;
+* $`|\beta|^2 \le (C / r) w_+ + C / r^2` and $`|\nabla_a \alpha|^2 \le C r w_+ + C` on $`K`;
+* $`\|\bar\partial_a \alpha\|_2 \le C r^{-1/2} (\|\nabla_a \alpha\|_2 + 1)`, with $`L^2` norms over
+  $`K`.
 
-Then, with `V` the measure of `K`,
+Then, with $`V` the measure of $`K`,
 
-`|∫ (Θ - i F_a) ∧ ζ| ≤ C₀ (A₂ / c (2 C + V) / r + A₁ / √c √V C (√(2 C (C + V)) + 1) / √r)`.
+$`|\int (\Theta - i F_a) \wedge \zeta| \le C_0 (A_2 / c (2 C + V) / r + A_1 / \sqrt{c} \sqrt{V} C (\sqrt{2 C (C + V)} + 1) / \sqrt{r})`.
 
-With `h = (2 r)^(-1/2)` this is `O(h)`, uniformly over all fields satisfying the bounds. Taubes's
-estimate is stated with `‖∂_a α‖₂` in place of `‖∇_a α‖₂`; it implies the one used here when `J`
-preserves the norm, by `TauCeti.SeibergWitten.norm_covariantDeriv_sub_covariantDBar_le`. -/
+With $`h = (2 r)^{-1/2}` this is $`O(h)`, uniformly over all fields satisfying the bounds. Taubes's
+estimate is stated with $`\|\partial_a \alpha\|_2` in place of $`\|\nabla_a \alpha\|_2`; it implies
+the one used here when {lean}`J` preserves the norm, by
+{name}`TauCeti.SeibergWitten.norm_covariantDeriv_sub_covariantDBar_le`. -/
 theorem exists_abs_integral_cutoffCurrent_add_extDeriv_wedge_le_div_add_div_sqrt
     (e : Module.Basis (Fin (2 + n)) ℝ E) :
     ∃ C₀, 0 ≤ C₀ ∧ ∀ ⦃χ : ℝ → ℝ⦄ ⦃b : E → E [⋀^Fin 1]→L[ℝ] ℝ⦄ ⦃α : E → ℂ⦄ ⦃β : E → B⦄
@@ -598,12 +620,12 @@ theorem exists_abs_integral_cutoffCurrent_add_extDeriv_wedge_le_div_add_div_sqrt
           A₁ / √c * (√V * (C * (√(2 * C * (C + V)) + 1)) / √r)) := by gcongr
     _ = _ := by ring
 
-/-- **The cutoff current and the curvature current have the same limits: the difference.** Let
-`(a_i, α_i, β_i)`, `a_i = i b_i`, be fields indexed along a filter `l` which eventually satisfy on
-the compact set `K` the coarse bounds of
-`TauCeti.SeibergWitten.exists_abs_integral_cutoffCurrent_add_extDeriv_wedge_le_div_add_div_sqrt`
-at parameters `r_i → ∞`, with a fixed constant `C`. Then for every fixed `C²` test form `ζ`
-supported in `K`, `∫ (Θ_i - i F_(a_i)) ∧ ζ → 0`. -/
+/-- *The cutoff current and the curvature current have the same limits: the difference.* Let
+$`(a_i, \alpha_i, \beta_i)`, $`a_i = i b_i`, be fields indexed along a filter {lean}`l` which
+eventually satisfy on the compact set {lean}`K` the coarse bounds of
+{name}`TauCeti.SeibergWitten.exists_abs_integral_cutoffCurrent_add_extDeriv_wedge_le_div_add_div_sqrt`
+at parameters $`r_i \to \infty`, with a fixed constant {lean}`C`. Then for every fixed $`C^2` test
+form {lean}`ζ` supported in {lean}`K`, $`\int (\Theta_i - i F_{a_i}) \wedge \zeta \to 0`. -/
 theorem tendsto_integral_cutoffCurrent_add_extDeriv_wedge_nhds_zero
     (e : Module.Basis (Fin (2 + n)) ℝ E) {ι : Type*} {l : Filter ι}
     {b : ι → E → E [⋀^Fin 1]→L[ℝ] ℝ} {α : ι → E → ℂ} {β : ι → E → B} {r : ι → ℝ} {K : Set E}
@@ -642,8 +664,10 @@ theorem tendsto_integral_cutoffCurrent_add_extDeriv_wedge_nhds_zero
   exact hbd hc hχc hχ₁ hχ hαi hbi hζ hK hζK hA₁ hA₂ hri hCri hδi hL1i hβi hgradi hDbari
 
 omit [FiniteDimensional ℝ E] in
-/-- Let `φ_i` and `ψ_i` be continuous two-forms with `∫ (φ_i + ψ_i) ∧ ζ → 0` for a continuous,
-compactly supported form `ζ`. Then `∫ φ_i ∧ ζ → T` exactly when `∫ (-ψ_i) ∧ ζ → T`. -/
+/-- Let $`\varphi_i` and $`\psi_i` be continuous two-forms with
+$`\int (\varphi_i + \psi_i) \wedge \zeta \to 0` for a continuous, compactly supported form
+{lean}`ζ`. Then $`\int \varphi_i \wedge \zeta \to T` exactly when
+$`\int (-\psi_i) \wedge \zeta \to T`. -/
 private theorem tendsto_integral_wedge_iff_of_tendsto_integral_add_wedge
     (e : Module.Basis (Fin (2 + n)) ℝ E) {ι : Type*} {l : Filter ι}
     {φ ψ : ι → E → E [⋀^Fin 2]→L[ℝ] ℝ} {T : ℝ} (hζ : Continuous ζ) (hcζ : HasCompactSupport ζ)
@@ -672,11 +696,11 @@ private theorem tendsto_integral_wedge_iff_of_tendsto_integral_add_wedge
   · intro h
     simpa using (h₀.add h).congr' hsplit
 
-/-- **The cutoff currents and the curvature currents have the same limits.** Under the
-hypotheses of `TauCeti.SeibergWitten.tendsto_integral_cutoffCurrent_add_extDeriv_wedge_nhds_zero`,
-for every fixed `C²` test form `ζ` supported in `K`, the pairings `∫ Θ_i ∧ ζ` of the cutoff
-currents converge to `T` exactly when the pairings `∫ i F_(a_i) ∧ ζ = ∫ (-d b_i) ∧ ζ` of the
-curvature currents do. -/
+/-- *The cutoff currents and the curvature currents have the same limits.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.tendsto_integral_cutoffCurrent_add_extDeriv_wedge_nhds_zero`, for every
+fixed $`C^2` test form {lean}`ζ` supported in {lean}`K`, the pairings $`\int \Theta_i \wedge \zeta`
+of the cutoff currents converge to {lean}`T` exactly when the pairings
+$`\int i F_{a_i} \wedge \zeta = \int (-d b_i) \wedge \zeta` of the curvature currents do. -/
 theorem tendsto_integral_cutoffCurrent_wedge_iff (e : Module.Basis (Fin (2 + n)) ℝ E)
     {ι : Type*} {l : Filter ι} {b : ι → E → E [⋀^Fin 1]→L[ℝ] ℝ} {α : ι → E → ℂ}
     {β : ι → E → B} {r : ι → ℝ} {K : Set E} {c C T : ℝ} (hc : 0 < c)
@@ -706,9 +730,9 @@ theorem tendsto_integral_cutoffCurrent_wedge_iff (e : Module.Basis (Fin (2 + n))
 /-! ### The comparison after a linear change of coordinates -/
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- **The pulled-back pair.** For a continuous linear map `L`, the connection `L^* b` of the
-pulled-back pair `(L^* b, α ∘ L)` is `C¹`, and `L^* (Θ + db)` is the sum of its cutoff current and
-the differential of its connection. -/
+/-- *The pulled-back pair.* For a continuous linear map {lean}`L`, the connection $`L^* b` of the
+pulled-back pair $`(L^* b, \alpha \circ L)` is $`C^1`, and $`L^* (\Theta + db)` is the sum of its
+cutoff current and the differential of its connection. -/
 private theorem contDiff_and_compContinuousLinearMap_cutoffCurrent_add_extDeriv (L : E →L[ℝ] E)
     (hα : ContDiff ℝ 2 α) (hb : ContDiff ℝ 1 b) (hχ : ContDiff ℝ 1 χ) (hχ₀ : χ =ᶠ[𝓝 0] 0) :
     ContDiff ℝ 1 (fun x ↦ (b (L x)).compContinuousLinearMap L) ∧ ∀ x,
@@ -725,21 +749,23 @@ private theorem contDiff_and_compContinuousLinearMap_cutoffCurrent_add_extDeriv 
   ext v
   simp
 
-/-- **The comparison for a pulled-back pair and a varying almost complex structure.** There is a
-constant `C`, depending only on the basis `e`, with the following property. Let `L` be an
-invertible linear map of `E`, let `J` be a family of almost complex structures, and let `J'` be a
-`C¹` family with `L ∘ J'(x) = J(L x) ∘ L`, the pullback of `J` along `L`, with `‖J'‖ ≤ M` and
-`‖DJ'‖ ≤ M'` on `K`. Let `χ`, `ζ`, `K`, `c`, `A₁` and `A₂` be as in
-`TauCeti.SeibergWitten.exists_abs_integral_cutoffCurrent_add_extDeriv_wedge_le_of_contDiff`. Then
+/-- *The comparison for a pulled-back pair and a varying almost complex structure.* There is a
+constant $`C`, depending only on the basis {lean}`e`, with the following property. Let $`L` be an
+invertible linear map of {lean}`E`, let $`J` be a family of almost complex structures, and let $`J'`
+be a $`C^1` family with $`L \circ J'(x) = J(L x) \circ L`, the pullback of $`J` along $`L`, with
+$`\|J'\| \le M` and $`\|DJ'\| \le M'` on $`K`. Let $`\chi`, $`\zeta`, $`K`, $`c`, $`A_1` and $`A_2`
+be as in
+{name}`TauCeti.SeibergWitten.exists_abs_integral_cutoffCurrent_add_extDeriv_wedge_le_of_contDiff`.
+Then
 
-`|∫ L^* (Θ - i F_a) ∧ ζ|`
-`  ≤ C |det L|⁻¹ ((M ^ (n + 1) A₂ + (n + 1) M ^ n M' A₁) / c ∫_{L K} |1 - |α|²|`
-`    + ‖L‖ A₁ / √c ∫_{L K} |∂bar_(a, J) α|)`,
+$`|\int L^* (\Theta - i F_a) \wedge \zeta|`
+$`\le C |\det L|^{-1} ((M^{n + 1} A_2 + (n + 1) M^n M' A_1) / c \int_{L K} |1 - |\alpha|^2|`
+$`+ \|L\| A_1 / \sqrt{c} \int_{L K} |\bar\partial_{a, J} \alpha|)`,
 
-where `Θ - i F_a = Θ + db` and `∂bar_(a, J) α` is the `J(y)`-antilinear part of `∇_a α` at each
-point `y`. The integrals on the right are over the image `L K` of the support, where the
-pulled-back current is read; the structure `J` itself only enters through `∂bar_(a, J) α`, and the
-derivative bounds are those of its pullback `J'`. -/
+where $`\Theta - i F_a = \Theta + db` and $`\bar\partial_{a, J} \alpha` is the $`J(y)`-antilinear
+part of $`\nabla_a \alpha` at each point $`y`. The integrals on the right are over the image $`L K`
+of the support, where the pulled-back current is read; the structure $`J` itself only enters through
+$`\bar\partial_{a, J} \alpha`, and the derivative bounds are those of its pullback $`J'`. -/
 theorem exists_abs_integral_compContinuousLinearMap_cutoffCurrent_add_extDeriv_wedge_le_of_contDiff
     (e : Module.Basis (Fin (2 + n)) ℝ E) :
     ∃ C, 0 ≤ C ∧ ∀ ⦃J J' : E → AlmostComplexStructure E⦄ ⦃L : E →L[ℝ] E⦄ ⦃χ : ℝ → ℝ⦄
@@ -803,20 +829,22 @@ theorem exists_abs_integral_compContinuousLinearMap_cutoffCurrent_add_extDeriv_w
         exact h₂
     _ = _ := by ring
 
-/-- **The comparison for a pulled-back pair.** There is a constant `C`, depending only on `J` and
-the basis `e`, with the following property. Let `L` be an invertible linear map of `E` commuting
-with `J`, such as the normal dilation `(z, W) ↦ (z, a W)` of a chart adapted to a curve, and let
-`χ`, `ζ`, `K`, `c`, `A₁` and `A₂` be as in
-`TauCeti.SeibergWitten.exists_abs_integral_cutoffCurrent_add_extDeriv_wedge_le`. Then
+/-- *The comparison for a pulled-back pair.* There is a constant $`C`, depending only on {lean}`J`
+and the basis {lean}`e`, with the following property. Let $`L` be an invertible linear map of
+{lean}`E` commuting with {lean}`J`, such as the normal dilation $`(z, W) \mapsto (z, a W)` of a
+chart adapted to a curve, and let $`\chi`, $`\zeta`, $`K`, $`c`, $`A_1` and $`A_2` be as in
+{name}`TauCeti.SeibergWitten.exists_abs_integral_cutoffCurrent_add_extDeriv_wedge_le`. Then
 
-`|∫ L^* (Θ - i F_a) ∧ ζ|`
-`  ≤ C |det L|⁻¹ (A₂ / c ∫_{L K} |1 - |α|²| + ‖L‖ A₁ / √c ∫_{L K} |∂bar_a α|)`,
+$`|\int L^* (\Theta - i F_a) \wedge \zeta|`
+$`\le C |\det L|^{-1} (A_2 / c \int_{L K} |1 - |\alpha|^2| + \|L\| A_1 / \sqrt{c} \int_{L K} |\bar\partial_a \alpha|)`,
 
-where `Θ - i F_a = Θ + db`. By `TauCeti.SeibergWitten.integral_cutoffCurrent_add_extDeriv_wedge_eq`
-the left side is `|∫ L^* (χ(|α|²) τ) ∧ dζ|`. The integrals on the right are over the image `L K`
-of the support, where the pulled-back current is read, and the change of coordinates costs only
-the Jacobian `|det L|⁻¹` and the norm of `L`. This is the case of a constant family in
-`exists_abs_integral_compContinuousLinearMap_cutoffCurrent_add_extDeriv_wedge_le_of_contDiff`. -/
+where $`\Theta - i F_a = \Theta + db`. By
+{name}`TauCeti.SeibergWitten.integral_cutoffCurrent_add_extDeriv_wedge_eq` the left side is
+$`|\int L^* (\chi(|\alpha|^2) \tau) \wedge d\zeta|`. The integrals on the right are over the image
+$`L K` of the support, where the pulled-back current is read, and the change of coordinates costs
+only the Jacobian $`|\det L|^{-1}` and the norm of $`L`. This is the case of a constant family in
+{name}`exists_abs_integral_compContinuousLinearMap_cutoffCurrent_add_extDeriv_wedge_le_of_contDiff`.
+-/
 theorem exists_abs_integral_compContinuousLinearMap_cutoffCurrent_add_extDeriv_wedge_le
     (e : Module.Basis (Fin (2 + n)) ℝ E) :
     ∃ C, 0 ≤ C ∧ ∀ ⦃L : E →L[ℝ] E⦄ ⦃χ : ℝ → ℝ⦄ ⦃b : E → E [⋀^Fin 1]→L[ℝ] ℝ⦄ ⦃α : E → ℂ⦄
@@ -851,23 +879,26 @@ theorem exists_abs_integral_compContinuousLinearMap_cutoffCurrent_add_extDeriv_w
 
 /-! ### The normal dilation
 
-In a chart `F × ℂ` adapted to a curve, with `F` the tangent directions and `ℂ` the normal line,
-the normal dilation is `Φ_a (z, W) = (z, a W)`, the continuous linear map
-`(ContinuousLinearMap.id ℝ F).prodMap (a • ContinuousLinearMap.id ℝ ℂ)`. It commutes with `J` when
-both factors are `J`-invariant (`ContinuousLinearMap.prodMap_id_smul_id_apply_comm`), it has
-determinant `a²` (`ContinuousLinearMap.det_fst_prod_smul_snd`, after rewriting it with
-`ContinuousLinearMap.prodMap_id_smul_id_eq_fst_prod_smul_snd`) and, for `0 < a ≤ 1`, norm at most
-`1` (`ContinuousLinearMap.norm_prodMap_id_smul_id_le`). -/
+In a chart $`F \times \mathbb{C}` adapted to a curve, with $`F` the tangent directions and
+$`\mathbb{C}` the normal line, the normal dilation is $`\Phi_a (z, W) = (z, a W)`, the continuous
+linear map $`\mathrm{id}_F \times (a \cdot \mathrm{id}_{\mathbb{C}})` (formed with
+{name}`ContinuousLinearMap.prodMap` from {name}`ContinuousLinearMap.id`). It commutes with
+$`J` when both factors are $`J`-invariant
+({name}`ContinuousLinearMap.prodMap_id_smul_id_apply_comm`), it has determinant $`a^2`
+({name}`ContinuousLinearMap.det_fst_prod_smul_snd`, after rewriting it with
+{name}`ContinuousLinearMap.prodMap_id_smul_id_eq_fst_prod_smul_snd`) and, for $`0 < a \le 1`, norm
+at most $`1` ({name}`ContinuousLinearMap.norm_prodMap_id_smul_id_le`). -/
 
 section NormalDilation
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [MeasurableSpace F] [BorelSpace F]
 
-/-- **The two integrals on a dilated tube.** If the coarse bounds hold on the image `L K` of a
-compact set `K` of measure `V` under a linear map `L` with `μ(L K) = a² V` for some `0 < a ≤ 1`,
-such as the normal dilation `Φ_a`, then `∫_{L K} |1 - |α|²| ≤ (2 C + V) / r` and
-`∫_{L K} |∂bar_(a, J) α| ≤ a √V C (√(2 C (C + V)) + 1) / √r`. -/
+/-- *The two integrals on a dilated tube.* If the coarse bounds hold on the image $`L K` of a
+compact set {lean}`K` of measure $`V` under a linear map {lean}`L` with $`\mu(L K) = a^2 V` for some
+$`0 < a \le 1`, such as the normal dilation $`\Phi_a`, then
+$`\int_{L K} |1 - |\alpha|^2| \le (2 C + V) / r` and
+$`\int_{L K} |\bar\partial_{a, J} \alpha| \le a \sqrt{V} C (\sqrt{2 C (C + V)} + 1) / \sqrt{r}`. -/
 private theorem setIntegral_image_le_and_setIntegral_image_le {J : E → AlmostComplexStructure E}
     (hJ : Continuous fun x ↦ LinearMap.toContinuousLinearMap (J x).toLinearMap)
     {μ : Measure E} [IsFiniteMeasureOnCompacts μ] {L : E →L[ℝ] E} {β : E → B} {K : Set E}
@@ -895,24 +926,27 @@ private theorem setIntegral_image_le_and_setIntegral_image_le {J : E → AlmostC
   gcongr
   exact mul_le_of_le_one_left hV ha₂
 
-/-- **The comparison after the normal dilation for a varying almost complex structure, at large
-parameter.** There is a constant `C₀`, depending only on the basis `e`, with the following
-property. Let `0 < a ≤ 1`, let `J` be a family of almost complex structures of `F × ℂ`, and let
-`J'` be its pullback along the normal dilation `Φ_a (z, W) = (z, a W)`, that is
-`Φ_a ∘ J'(x) = J(Φ_a x) ∘ Φ_a`, a `C¹` family with `‖J'‖ ≤ M` and `‖DJ'‖ ≤ M'` on `K`. Let `χ`,
-`ζ`, `K`, `c`, `A₁` and `A₂` be as in
-`TauCeti.SeibergWitten.exists_abs_integral_cutoffCurrent_add_extDeriv_wedge_le_of_contDiff`, and let
-the fields `(α, β)`, with connection `i b`, satisfy on the tube `Φ_a K` the coarse bounds of
-`TauCeti.SeibergWitten.exists_abs_integral_cutoffCurrent_add_extDeriv_wedge_le_div_add_div_sqrt`
-at parameter `r > 0` with constant `C`, `2 C ≤ r`, with `∂bar_(a, J) α` the `J(y)`-antilinear part
-of `∇_a α` at each point `y`. Then, with `V` the measure of `K`,
+/-- *The comparison after the normal dilation for a varying almost complex structure, at large
+parameter.* There is a constant $`C_0`, depending only on the basis {lean}`e`, with the following
+property. Let $`0 < a \le 1`, let $`J` be a family of almost complex structures of
+$`F \times \mathbb{C}`, and let $`J'` be its pullback along the normal dilation
+$`\Phi_a (z, W) = (z, a W)`, that is $`\Phi_a \circ J'(x) = J(\Phi_a x) \circ \Phi_a`, a $`C^1`
+family with $`\|J'\| \le M` and $`\|DJ'\| \le M'` on $`K`. Let $`\chi`, $`\zeta`, $`K`, $`c`, $`A_1`
+and $`A_2` be as in
+{name}`TauCeti.SeibergWitten.exists_abs_integral_cutoffCurrent_add_extDeriv_wedge_le_of_contDiff`,
+and let the fields $`(\alpha, \beta)`, with connection $`i b`, satisfy on the tube $`\Phi_a K` the
+coarse bounds of
+{name}`TauCeti.SeibergWitten.exists_abs_integral_cutoffCurrent_add_extDeriv_wedge_le_div_add_div_sqrt`
+at parameter $`r > 0` with constant $`C`, $`2 C \le r`, with $`\bar\partial_{a, J} \alpha` the
+$`J(y)`-antilinear part of $`\nabla_a \alpha` at each point $`y`. Then, with $`V` the measure of
+$`K`,
 
-`|∫ Φ_a^* (Θ + db) ∧ ζ|`
-`  ≤ C₀ ((M ^ (n + 1) A₂ + (n + 1) M ^ n M' A₁) / c (2 C + V) / (a² r)`
-`    + A₁ / √c √V C (√(2 C (C + V)) + 1) / (a √r))`.
+$`|\int \Phi_a^* (\Theta + db) \wedge \zeta|`
+$`\le C_0 ((M^{n + 1} A_2 + (n + 1) M^n M' A_1) / c (2 C + V) / (a^2 r)`
+$`+ A_1 / \sqrt{c} \sqrt{V} C (\sqrt{2 C (C + V)} + 1) / (a \sqrt{r}))`.
 
-With `h = (2 r)^(-1/2)` this is `O((h / a)² (A₁ + A₂) + (h / a) A₁)` as long as `M` and `M'` stay
-bounded: the derivative of the pulled-back structure only enters through `M'`. -/
+With $`h = (2 r)^{-1/2}` this is $`O((h / a)^2 (A_1 + A_2) + (h / a) A_1)` as long as $`M` and $`M'`
+stay bounded: the derivative of the pulled-back structure only enters through $`M'`. -/
 theorem exists_abs_integral_prodMap_smul_cutoffCurrent_add_extDeriv_wedge_le_of_contDiff
     (e : Module.Basis (Fin (2 + n)) ℝ (F × ℂ)) :
     ∃ C₀, 0 ≤ C₀ ∧ ∀ ⦃J J' : F × ℂ → AlmostComplexStructure (F × ℂ)⦄ ⦃a : ℝ⦄ ⦃χ : ℝ → ℝ⦄
@@ -982,24 +1016,26 @@ theorem exists_abs_integral_prodMap_smul_cutoffCurrent_add_extDeriv_wedge_le_of_
     _ = _ := by
         field_simp
 
-/-- **The comparison after the normal dilation, at large parameter.** Let `J` be an almost
-complex structure of `F × ℂ` preserving both factors. There is a constant `C₀`, depending only on
-`J` and the basis `e`, with the following property. Let `0 < a ≤ 1`, let `χ`, `ζ`, `K`, `c`, `A₁`
-and `A₂` be as in `TauCeti.SeibergWitten.exists_abs_integral_cutoffCurrent_add_extDeriv_wedge_le`,
-and let the fields `(α, β)`, with connection `i b`, satisfy on the tube `Φ_a K` the coarse bounds of
-`TauCeti.SeibergWitten.exists_abs_integral_cutoffCurrent_add_extDeriv_wedge_le_div_add_div_sqrt`
-at parameter `r > 0` with constant `C`, `2 C ≤ r`. Then, with `V` the measure of `K`,
+/-- *The comparison after the normal dilation, at large parameter.* Let {lean}`J` be an almost
+complex structure of $`F \times \mathbb{C}` preserving both factors. There is a constant $`C_0`,
+depending only on {lean}`J` and the basis {lean}`e`, with the following property. Let
+$`0 < a \le 1`, let $`\chi`, $`\zeta`, $`K`, $`c`, $`A_1` and $`A_2` be as in
+{name}`TauCeti.SeibergWitten.exists_abs_integral_cutoffCurrent_add_extDeriv_wedge_le`, and let the
+fields $`(\alpha, \beta)`, with connection $`i b`, satisfy on the tube $`\Phi_a K` the coarse bounds
+of
+{name}`TauCeti.SeibergWitten.exists_abs_integral_cutoffCurrent_add_extDeriv_wedge_le_div_add_div_sqrt`
+at parameter $`r > 0` with constant $`C`, $`2 C \le r`. Then, with $`V` the measure of $`K`,
 
-`|∫ Φ_a^* (Θ + db) ∧ ζ|`
-`  ≤ C₀ (A₂ / c (2 C + V) / (a² r) + A₁ / √c √V C (√(2 C (C + V)) + 1) / (a √r))`.
+$`|\int \Phi_a^* (\Theta + db) \wedge \zeta|`
+$`\le C_0 (A_2 / c (2 C + V) / (a^2 r) + A_1 / \sqrt{c} \sqrt{V} C (\sqrt{2 C (C + V)} + 1) / (a \sqrt{r}))`.
 
-With `h = (2 r)^(-1/2)` this is `O((h / a)² A₂ + (h / a) A₁)`, uniformly over all fields satisfying
-the bounds and all `0 < a ≤ 1`: Taubes's comparison of the dilated cutoff current `Φ_a^* Θ` with the
-dilated curvature current, whose test norms `A₁` and `A₂` are the `C¹` and `C²` norms of `ζ`. The
-tube `Φ_a K` has measure `a² V`, which is what turns the `L¹` and `L²` bounds of the coarse
-estimates into the factors `(h / a)²` and `h / a`. Since `Φ_a` commutes with `J`, this is the case
-of a constant family in the theorem
-`exists_abs_integral_prodMap_smul_cutoffCurrent_add_extDeriv_wedge_le_of_contDiff`. -/
+With $`h = (2 r)^{-1/2}` this is $`O((h / a)^2 A_2 + (h / a) A_1)`, uniformly over all fields
+satisfying the bounds and all $`0 < a \le 1`: Taubes's comparison of the dilated cutoff current
+$`\Phi_a^* \Theta` with the dilated curvature current, whose test norms $`A_1` and $`A_2` are the
+$`C^1` and $`C^2` norms of $`\zeta`. The tube $`\Phi_a K` has measure $`a^2 V`, which is what turns
+the $`L^1` and $`L^2` bounds of the coarse estimates into the factors $`(h / a)^2` and $`h / a`.
+Since $`\Phi_a` commutes with {lean}`J`, this is the case of a constant family in the theorem
+{name}`exists_abs_integral_prodMap_smul_cutoffCurrent_add_extDeriv_wedge_le_of_contDiff`. -/
 theorem exists_abs_integral_prodMap_smul_cutoffCurrent_add_extDeriv_wedge_le
     (J : AlmostComplexStructure (F × ℂ)) (hJF : ∀ z : F, (J (z, 0)).2 = 0)
     (hJN : ∀ w : ℂ, (J (0, w)).1 = 0) (e : Module.Basis (Fin (2 + n)) ℝ (F × ℂ)) :
@@ -1051,10 +1087,11 @@ theorem exists_abs_integral_prodMap_smul_cutoffCurrent_add_extDeriv_wedge_le
     (by ring)
 
 omit [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F] in
-/-- **Dilated pairings with vanishing bounds tend to zero.** Let `0 < a_i ≤ 1` eventually and
-`a_i² r_i → ∞`, and let `ζ` be a `C²` form supported in a compact set. Suppose that for all bounds
-`A₁` of `|dζ|` and `A₂` of `|D(dζ)|` there are constants `X` and `Y` such that eventually, whenever
-`r_i > 0` and `2 C ≤ r_i`, `|f_i| ≤ C₀ (X / (a_i² r_i) + Y / (a_i √r_i))`. Then `f_i → 0`. -/
+/-- *Dilated pairings with vanishing bounds tend to zero.* Let $`0 < a_i \le 1` eventually and
+$`a_i^2 r_i \to \infty`, and let {lean}`ζ` be a $`C^2` form supported in a compact set. Suppose that
+for all bounds $`A_1` of $`|d\zeta|` and $`A_2` of $`|D(d\zeta)|` there are constants $`X` and $`Y`
+such that eventually, whenever $`r_i > 0` and $`2 C \le r_i`,
+$`|f_i| \le C_0 (X / (a_i^2 r_i) + Y / (a_i \sqrt{r}_i))`. Then $`f_i \to 0`. -/
 private theorem tendsto_nhds_zero_of_forall_eventually_abs_le {ι : Type*} {l : Filter ι}
     {a r f : ι → ℝ} {ζ : F × ℂ → (F × ℂ) [⋀^Fin n]→L[ℝ] ℝ} {K : Set (F × ℂ)} {C C₀ : ℝ}
     (hζ : ContDiff ℝ 2 ζ) (hK : IsCompact K) (hζK : tsupport ζ ⊆ K)
@@ -1083,15 +1120,16 @@ private theorem tendsto_nhds_zero_of_forall_eventually_abs_le {ι : Type*} {l : 
   rw [Real.norm_eq_abs, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq hai.le]
   exact hXYi hri hCri
 
-/-- **The dilated cutoff current and the dilated curvature current: the difference.** Let `J` be
-an almost complex structure of `F × ℂ` preserving both factors, and let `(α_i, β_i)`, with
-connections `i b_i`, be fields indexed along a filter `l`, with dilation factors `0 < a_i ≤ 1` and
-parameters `r_i` such that `a_i² r_i → ∞`, that is `h_i / a_i → 0` for `h_i = (2 r_i)^(-1/2)`.
-Suppose they eventually satisfy on the tubes `Φ_(a_i) K` the coarse bounds of
-`TauCeti.SeibergWitten.exists_abs_integral_prodMap_smul_cutoffCurrent_add_extDeriv_wedge_le` with
-a fixed constant `C`. Then for every fixed `C²` test form `ζ` supported in `K`,
-`∫ Φ_(a_i)^* (Θ_i + d b_i) ∧ ζ → 0`. No rate of `a_i` is assumed: `a_i` may stay fixed or
-tend to `0`. -/
+/-- *The dilated cutoff current and the dilated curvature current: the difference.* Let {lean}`J` be
+an almost complex structure of $`F \times \mathbb{C}` preserving both factors, and let
+$`(\alpha_i, \beta_i)`, with connections $`i b_i`, be fields indexed along a filter {lean}`l`, with
+dilation factors $`0 < a_i \le 1` and parameters $`r_i` such that $`a_i^2 r_i \to \infty`, that is
+$`h_i / a_i \to 0` for $`h_i = (2 r_i)^{-1/2}`. Suppose they eventually satisfy on the tubes
+$`\Phi_{a_i} K` the coarse bounds of
+{name}`TauCeti.SeibergWitten.exists_abs_integral_prodMap_smul_cutoffCurrent_add_extDeriv_wedge_le`
+with a fixed constant {lean}`C`. Then for every fixed $`C^2` test form {lean}`ζ` supported in
+{lean}`K`, $`\int \Phi_{a_i}^* (\Theta_i + d b_i) \wedge \zeta \to 0`. No rate of $`a_i` is assumed:
+$`a_i` may stay fixed or tend to $`0`. -/
 theorem tendsto_integral_prodMap_smul_cutoffCurrent_add_extDeriv_wedge_nhds_zero
     (J : AlmostComplexStructure (F × ℂ)) (hJF : ∀ z : F, (J (z, 0)).2 = 0)
     (hJN : ∀ w : ℂ, (J (0, w)).1 = 0) (e : Module.Basis (Fin (2 + n)) ℝ (F × ℂ)) {ι : Type*}
@@ -1128,8 +1166,9 @@ theorem tendsto_integral_prodMap_smul_cutoffCurrent_add_extDeriv_wedge_nhds_zero
   exact hbd hai hai₁ hc hχc hχ₁ hχ hαi hbi hζ hK hζK hA₁ hA₂ hri hCri hδi hL1i hβi hgradi hDbari
 
 omit [FiniteDimensional ℝ F] in
-/-- If the dilated pairings `∫ Φ_(a_i)^* (Θ_i + d b_i) ∧ ζ` tend to zero, then the dilated cutoff
-currents and the dilated curvature currents have the same limits against `ζ`. -/
+/-- If the dilated pairings $`\int \Phi_{a_i}^* (\Theta_i + d b_i) \wedge \zeta` tend to zero, then
+the dilated cutoff currents and the dilated curvature currents have the same limits against
+{lean}`ζ`. -/
 private theorem tendsto_integral_prodMap_smul_cutoffCurrent_wedge_iff_of_tendsto
     (e : Module.Basis (Fin (2 + n)) ℝ (F × ℂ)) {ι : Type*} {l : Filter ι} {a : ι → ℝ}
     {b : ι → F × ℂ → (F × ℂ) [⋀^Fin 1]→L[ℝ] ℝ} {α : ι → F × ℂ → ℂ} {χ : ℝ → ℝ}
@@ -1166,15 +1205,16 @@ private theorem tendsto_integral_prodMap_smul_cutoffCurrent_wedge_iff_of_tendsto
   · filter_upwards [hb] with i hbi
     exact hpull (contDiff_extDeriv hbi (by norm_num)) (a i)
 
-/-- **The dilated cutoff currents and the dilated curvature currents have the same limits.** Under
-the hypotheses of
-`TauCeti.SeibergWitten.tendsto_integral_prodMap_smul_cutoffCurrent_add_extDeriv_wedge_nhds_zero`,
-in particular `0 < a_i ≤ 1` and `a_i² r_i → ∞`, for every fixed `C²` test form `ζ` supported in
-`K`, the pairings `∫ Φ_(a_i)^* Θ_i ∧ ζ` of the dilated cutoff currents converge to `T` exactly when
-the pairings `∫ Φ_(a_i)^* (-d b_i) ∧ ζ` of the dilated curvature
-currents do. So in the flat model, with a constant `J` preserving both factors of `F × ℂ` and the
-coarse bounds taken on the tubes, the weak limits of the dilated cutoff currents agree with those of
-the dilated curvature currents whenever `a_i² r_i → ∞`, that is `h / a → 0`. -/
+/-- *The dilated cutoff currents and the dilated curvature currents have the same limits.* Under the
+hypotheses of
+{name}`TauCeti.SeibergWitten.tendsto_integral_prodMap_smul_cutoffCurrent_add_extDeriv_wedge_nhds_zero`,
+in particular $`0 < a_i \le 1` and $`a_i^2 r_i \to \infty`, for every fixed $`C^2` test form
+{lean}`ζ` supported in {lean}`K`, the pairings $`\int \Phi_{a_i}^* \Theta_i \wedge \zeta` of the
+dilated cutoff currents converge to {lean}`T` exactly when the pairings
+$`\int \Phi_{a_i}^* (-d b_i) \wedge \zeta` of the dilated curvature currents do. So in the flat
+model, with a constant {lean}`J` preserving both factors of $`F \times \mathbb{C}` and the coarse
+bounds taken on the tubes, the weak limits of the dilated cutoff currents agree with those of the
+dilated curvature currents whenever $`a_i^2 r_i \to \infty`, that is $`h / a \to 0`. -/
 theorem tendsto_integral_prodMap_smul_cutoffCurrent_wedge_iff
     (J : AlmostComplexStructure (F × ℂ)) (hJF : ∀ z : F, (J (z, 0)).2 = 0)
     (hJN : ∀ w : ℂ, (J (0, w)).1 = 0) (e : Module.Basis (Fin (2 + n)) ℝ (F × ℂ)) {ι : Type*}
@@ -1211,35 +1251,39 @@ theorem tendsto_integral_prodMap_smul_cutoffCurrent_wedge_iff
 /-! ### The normal dilation of a curved tube
 
 Near an embedded pseudoholomorphic curve, Taubes reads the fields through a tubular chart
-`F × ℂ`, `(z, W) ↦ F(z, W)`, with `F(z, 0) = z` along the curve, and dilates the normal directions:
-`Φ_a (z, W) = F(z, a W)`. In the chart, `Φ_a` is the linear normal dilation `(z, W) ↦ (z, a W)`,
-and the almost complex structure is a family `J` of structures of `F × ℂ` that varies from point to
-point and need not preserve the factors; the curve is the zero section `F × {0}`, which is
-`J`-holomorphic. The structure read in the dilated coordinates is the pullback
-`δ_a^* J = TauCeti.normalDilation J a`, which converges in `C¹` on compact sets to the normal
-linearization of `J` as `a → 0` (`TauCeti.tendstoUniformlyOn_iteratedFDeriv_normalDilation`), so
-its `C¹` norms on a compact set are bounded uniformly in small `a`
-(`TauCeti.exists_eventually_forall_norm_iteratedFDeriv_normalDilation_le`). This is the input that
-the comparison `exists_abs_integral_prodMap_smul_cutoffCurrent_add_extDeriv_wedge_le_of_contDiff`
-needs to be uniform in `a`. -/
+$`F \times \mathbb{C}`, $`(z, W) \mapsto F(z, W)`, with $`F(z, 0) = z` along the curve, and dilates
+the normal directions: $`\Phi_a (z, W) = F(z, a W)`. In the chart, $`\Phi_a` is the linear normal
+dilation $`(z, W) \mapsto (z, a W)`, and the almost complex structure is a family $`J` of structures
+of $`F \times \mathbb{C}` that varies from point to point and need not preserve the factors; the
+curve is the zero section $`F \times \{0\}`, which is $`J`-holomorphic. The structure read in the
+dilated coordinates is the pullback $`\delta_a^* J`, that is {name}`TauCeti.normalDilation` applied
+to $`J` and $`a`, which converges in $`C^1` on compact sets to the normal linearization of $`J` as
+$`a \to 0` ({name}`TauCeti.tendstoUniformlyOn_iteratedFDeriv_normalDilation`), so its $`C^1` norms
+on a compact set are bounded uniformly in small $`a`
+({name}`TauCeti.exists_eventually_forall_norm_iteratedFDeriv_normalDilation_le`). This is the input
+that the comparison
+{forward}`exists_abs_integral_prodMap_smul_cutoffCurrent_add_extDeriv_wedge_le_of_contDiff` needs to
+be uniform in $`a`. -/
 
-/-- **The comparison after the normal dilation of a curved tube, at large parameter.** Let `J` be
-a `C²` family of almost complex structures of `F × ℂ` for which the zero section `F × {0}` is
-`J`-holomorphic, as for the structure of a four-manifold read in a tubular chart of an embedded
-pseudoholomorphic curve, and let `K` be compact. There is a constant `C₀` such that for all small
-`a > 0` the following holds. Let `χ`, `ζ`, `c`, `A₁` and `A₂` be as in
-`TauCeti.SeibergWitten.exists_abs_integral_cutoffCurrent_add_extDeriv_wedge_le_of_contDiff`, with
-`ζ` supported in `K`, and let the fields `(α, β)`, with connection `i b`, satisfy on the tube
-`Φ_a K` the coarse bounds of
-`TauCeti.SeibergWitten.exists_abs_integral_cutoffCurrent_add_extDeriv_wedge_le_div_add_div_sqrt`
-at parameter `r > 0` with constant `C`, `2 C ≤ r`, with `∂bar_(a, J) α` the `J(y)`-antilinear part
-of `∇_a α` at each point `y`. Then, with `V` the measure of `K`,
+/-- *The comparison after the normal dilation of a curved tube, at large parameter.* Let {lean}`J`
+be a $`C^2` family of almost complex structures of $`F \times \mathbb{C}` for which the zero section
+$`F \times \{0\}` is {lean}`J`-holomorphic, as for the structure of a four-manifold read in a
+tubular chart of an embedded pseudoholomorphic curve, and let {lean}`K` be compact. There is a
+constant $`C_0` such that for all small $`a > 0` the following holds. Let $`\chi`, $`\zeta`, $`c`,
+$`A_1` and $`A_2` be as in
+{name}`TauCeti.SeibergWitten.exists_abs_integral_cutoffCurrent_add_extDeriv_wedge_le_of_contDiff`,
+with $`\zeta` supported in {lean}`K`, and let the fields $`(\alpha, \beta)`, with connection $`i b`,
+satisfy on the tube $`\Phi_a K` the coarse bounds of
+{name}`TauCeti.SeibergWitten.exists_abs_integral_cutoffCurrent_add_extDeriv_wedge_le_div_add_div_sqrt`
+at parameter $`r > 0` with constant $`C`, $`2 C \le r`, with $`\bar\partial_{a, J} \alpha` the
+$`J(y)`-antilinear part of $`\nabla_a \alpha` at each point $`y`. Then, with $`V` the measure of
+{lean}`K`,
 
-`|∫ Φ_a^* (Θ + db) ∧ ζ|`
-`  ≤ C₀ ((A₁ + A₂) / c (2 C + V) / (a² r) + A₁ / √c √V C (√(2 C (C + V)) + 1) / (a √r))`.
+$`|\int \Phi_a^* (\Theta + db) \wedge \zeta|`
+$`\le C_0 ((A_1 + A_2) / c (2 C + V) / (a^2 r) + A_1 / \sqrt{c} \sqrt{V} C (\sqrt{2 C (C + V)} + 1) / (a \sqrt{r}))`.
 
-With `h = (2 r)^(-1/2)` this is `O((h / a)² ‖ζ‖_(C²) + (h / a) ‖ζ‖_(C¹))`: Taubes's comparison
-of the dilated cutoff current with the dilated curvature current on a curved tube. -/
+With $`h = (2 r)^{-1/2}` this is $`O((h / a)^2 \|\zeta\|_{C^2} + (h / a) \|\zeta\|_{C^1})`: Taubes's
+comparison of the dilated cutoff current with the dilated curvature current on a curved tube. -/
 theorem exists_eventually_abs_integral_prodMap_smul_cutoffCurrent_add_extDeriv_wedge_le
     {J : F × ℂ → AlmostComplexStructure (F × ℂ)}
     (hJ : ContDiff ℝ 2 fun p ↦ LinearMap.toContinuousLinearMap (J p).toLinearMap)
@@ -1317,14 +1361,15 @@ theorem exists_eventually_abs_integral_prodMap_smul_cutoffCurrent_add_extDeriv_w
         · exact le_mul_of_one_le_left (by positivity) hQ
     _ = _ := by ring
 
-/-- **The dilated currents of a curved tube: the difference.** Let `J` be a `C²` family of almost
-complex structures of `F × ℂ` for which the zero section `F × {0}` is `J`-holomorphic, and let
-`(α_i, β_i)`, with connections `i b_i`, be fields indexed along a filter `l`, with dilation factors
-`a_i → 0`, `a_i > 0`, and parameters `r_i` such that `a_i² r_i → ∞`, that is `h_i / a_i → 0` for
-`h_i = (2 r_i)^(-1/2)`. Suppose they eventually satisfy on the tubes `Φ_(a_i) K` the coarse bounds
-of `exists_eventually_abs_integral_prodMap_smul_cutoffCurrent_add_extDeriv_wedge_le` with a fixed
-constant `C`. Then for every fixed `C²` test form `ζ` supported in `K`,
-`∫ Φ_(a_i)^* (Θ_i + d b_i) ∧ ζ → 0`. -/
+/-- *The dilated currents of a curved tube: the difference.* Let {lean}`J` be a $`C^2` family of
+almost complex structures of $`F \times \mathbb{C}` for which the zero section $`F \times \{0\}` is
+{lean}`J`-holomorphic, and let $`(\alpha_i, \beta_i)`, with connections $`i b_i`, be fields indexed
+along a filter {lean}`l`, with dilation factors $`a_i \to 0`, $`a_i > 0`, and parameters $`r_i` such
+that $`a_i^2 r_i \to \infty`, that is $`h_i / a_i \to 0` for $`h_i = (2 r_i)^{-1/2}`. Suppose they
+eventually satisfy on the tubes $`\Phi_{a_i} K` the coarse bounds of
+{name}`exists_eventually_abs_integral_prodMap_smul_cutoffCurrent_add_extDeriv_wedge_le` with a fixed
+constant {lean}`C`. Then for every fixed $`C^2` test form {lean}`ζ` supported in {lean}`K`,
+$`\int \Phi_{a_i}^* (\Theta_i + d b_i) \wedge \zeta \to 0`. -/
 theorem tendsto_integral_prodMap_smul_cutoffCurrent_add_extDeriv_wedge_nhds_zero_of_contDiff
     {J : F × ℂ → AlmostComplexStructure (F × ℂ)}
     (hJ : ContDiff ℝ 2 fun p ↦ LinearMap.toContinuousLinearMap (J p).toLinearMap)
@@ -1365,14 +1410,15 @@ theorem tendsto_integral_prodMap_smul_cutoffCurrent_add_extDeriv_wedge_nhds_zero
     hL1i hβi hgradi hDbari hri hCri
   exact hbdi hc hχc hχ₁ hχ hαi hbi hζ hζK hA₁ hA₂ hri hCri hδi hL1i hβi hgradi hDbari
 
-/-- **The dilated currents of a curved tube have the same limits.** Under the hypotheses of
-`tendsto_integral_prodMap_smul_cutoffCurrent_add_extDeriv_wedge_nhds_zero_of_contDiff`, in
-particular a `C²` family `J` for which the zero section is `J`-holomorphic, `a_i → 0` and
-`a_i² r_i → ∞`, for every fixed `C²` test form `ζ` supported in `K`, the pairings
-`∫ Φ_(a_i)^* Θ_i ∧ ζ` of the dilated cutoff currents converge to `T` exactly when the pairings
-`∫ Φ_(a_i)^* (-d b_i) ∧ ζ` of the dilated curvature currents do. So on a curved tube the weak limits
-of Taubes's currents `T_(h,a) = (2π)⁻¹ Φ_a^* Θ` agree with those of `(2π)⁻¹ Φ_a^* i F_a` in every
-regime `a → 0`, `h / a → 0`. -/
+/-- *The dilated currents of a curved tube have the same limits.* Under the hypotheses of
+{name}`tendsto_integral_prodMap_smul_cutoffCurrent_add_extDeriv_wedge_nhds_zero_of_contDiff`, in
+particular a $`C^2` family {lean}`J` for which the zero section is {lean}`J`-holomorphic,
+$`a_i \to 0` and $`a_i^2 r_i \to \infty`, for every fixed $`C^2` test form {lean}`ζ` supported in
+{lean}`K`, the pairings $`\int \Phi_{a_i}^* \Theta_i \wedge \zeta` of the dilated cutoff currents
+converge to {lean}`T` exactly when the pairings $`\int \Phi_{a_i}^* (-d b_i) \wedge \zeta` of the
+dilated curvature currents do. So on a curved tube the weak limits of Taubes's currents
+$`T_{h,a} = (2\pi)^{-1} \Phi_a^* \Theta` agree with those of $`(2\pi)^{-1} \Phi_a^* i F_a` in every
+regime $`a \to 0`, $`h / a \to 0`. -/
 theorem tendsto_integral_prodMap_smul_cutoffCurrent_wedge_iff_of_contDiff
     {J : F × ℂ → AlmostComplexStructure (F × ℂ)}
     (hJ : ContDiff ℝ 2 fun p ↦ LinearMap.toContinuousLinearMap (J p).toLinearMap)

@@ -11,84 +11,94 @@ import Mathlib.Analysis.SpecialFunctions.Log.Base
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Oscillation decay for weak solutions (De Giorgi)
 
-Let `a` be measurable and uniformly elliptic on `Ω ⊆ ℝⁿ`, `n ≥ 1`, with constants `0 < λ ≤ Λ`.
-This file proves the two steps of De Giorgi's proof of Hölder continuity that turn the measure
-estimates for level sets into a pointwise gain on a smaller ball.
+Let $`a` be measurable and uniformly elliptic on $`\Omega \subseteq \mathbb{R}^n`, $`n \ge 1`, with
+constants $`0 < \lambda \le \Lambda`. This file proves the two steps of De Giorgi's proof of Hölder
+continuity that turn the measure estimates for level sets into a pointwise gain on a smaller ball.
 
-* **Reduction of the supremum.** Let `u ∈ H¹(Ω)` be a weak subsolution of `-∂ᵢ(aⁱʲ ∂ⱼu) ≤ 0` with
-  `u ≤ M` on `B(x₀, 2R) ⊆ Ω`, and suppose the sublevel set `{u ≤ k}` occupies at least a
-  proportion `θ > 0` of `B(x₀, R)`. Then `u ≤ M - δ (M - k)` on `B(x₀, R/2)`, where `δ ∈ (0, 1)`
-  depends only on `λ`, `Λ`, `θ`, the dimension and the normalization of the Haar measure.
-* **Oscillation decay.** If `u` is a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = 0` with `m ≤ u ≤ M` on
-  `B(x₀, 2R)`, then on `B(x₀, R/2)` either `u ≤ M - δ (M - m)` or `u ≥ m + δ (M - m)`. Either
-  way the oscillation of `u` drops from `M - m` to at most `(1 - δ)(M - m)`.
-* **Power-law decay.** Iterating over the balls `B(x₀, R / 4ʲ)`, the oscillation of a weak
-  solution on `B(x₀, R / 4ʲ)` is at most `(1 - δ)ʲ` times its oscillation on `B(x₀, R)`, hence
-  at most `C (r / R)^α` times it on `B(x₀, r)` for every `0 < r ≤ R`, with `0 < α ≤ 1` and `C`
-  depending only on `λ`, `Λ`, the dimension and the Haar normalization.
-* **Interior oscillation estimate.** Combined with De Giorgi's local boundedness theorem, the
-  oscillation of a weak solution on `B(x₀, r)`, `r ≤ R/2`, is at most
-  `C (r / R)^α R^{-n/2} ‖u‖_{L²(B(x₀, R))}` whenever `B(x₀, R) ⊆ Ω`.
+* *Reduction of the supremum.* Let $`u \in H^1(\Omega)` be a weak subsolution of
+  $`-\partial_i(a^{ij} \partial_j u) \le 0` with $`u \le M` on $`B(x_0, 2R) \subseteq \Omega`, and
+  suppose the sublevel set $`\{u \le k\}` occupies at least a proportion $`\theta > 0` of
+  $`B(x_0, R)`. Then $`u \le M - \delta (M - k)` on $`B(x_0, R/2)`, where $`\delta \in (0, 1)`
+  depends only on $`\lambda`, $`\Lambda`, $`\theta`, the dimension and the normalization of the Haar
+  measure.
+* *Oscillation decay.* If $`u` is a weak solution of $`-\partial_i(a^{ij} \partial_j u) = 0` with
+  $`m \le u \le M` on $`B(x_0, 2R)`, then on $`B(x_0, R/2)` either $`u \le M - \delta (M - m)` or
+  $`u \ge m + \delta (M - m)`. Either way the oscillation of $`u` drops from $`M - m` to at most
+  $`(1 - \delta)(M - m)`.
+* *Power-law decay.* Iterating over the balls $`B(x_0, R / 4^j)`, the oscillation of a weak solution
+  on $`B(x_0, R / 4^j)` is at most $`(1 - \delta)^j` times its oscillation on $`B(x_0, R)`, hence at
+  most $`C (r / R)^{\alpha}` times it on $`B(x_0, r)` for every $`0 < r \le R`, with
+  $`0 < \alpha \le 1` and $`C` depending only on $`\lambda`, $`\Lambda`, the dimension and the Haar
+  normalization.
+* *Interior oscillation estimate.* Combined with De Giorgi's local boundedness theorem, the
+  oscillation of a weak solution on $`B(x_0, r)`, $`r \le R/2`, is at most
+  $`C (r / R)^{\alpha} R^{-n/2} \|u\|_{L^2(B(x_0, R))}` whenever $`B(x_0, R) \subseteq \Omega`.
 
 The reduction of the supremum combines De Giorgi's decay of upper level sets
-(`TauCeti.PDE.exists_sqrt_mul_measureReal_le_mul_measureReal_ball_lowerOrder`) with local
+({name}`TauCeti.PDE.exists_sqrt_mul_measureReal_le_mul_measureReal_ball_lowerOrder`) with local
 boundedness above a level
-(`TauCeti.PDE.exists_ae_value_le_add_mul_pow_mul_rpow_mul_sqrt_setIntegral_lowerOrder`): along
-the levels `kⱼ = M - (M - k)/2ʲ`, the set `{u ≥ kⱼ}` occupies a proportion `O(j^{-1/2})` of
-`B(x₀, R)`, so the `L²` mass of `(u - kⱼ)⁺` there is `O((M - kⱼ)² j^{-1/2} Rⁿ)`, and local
-boundedness gives `u ≤ kⱼ + (M - kⱼ)/2` on `B(x₀, R/2)` once `j` is large. Oscillation decay
-applies this to `u` or to `-u` at the mid level `(m + M)/2`, whichever sublevel set fills at least
-half of `B(x₀, R)`. The power-law decay is the a-priori estimate behind the interior Hölder
-continuity of weak solutions: a function whose essential oscillation on balls decays like a power
-of the radius agrees almost everywhere with a Hölder continuous function.
+({name}`TauCeti.PDE.exists_ae_value_le_add_mul_pow_mul_rpow_mul_sqrt_setIntegral_lowerOrder`): along
+the levels $`k_j = M - (M - k)/2^j`, the set $`\{u \ge k_j\}` occupies a proportion $`O(j^{-1/2})`
+of $`B(x_0, R)`, so the $`L^2` mass of $`(u - k_j)^+` there is $`O((M - k_j)^2 j^{-1/2} R^n)`, and
+local boundedness gives $`u \le k_j + (M - k_j)/2` on $`B(x_0, R/2)` once $`j` is large. Oscillation
+decay applies this to $`u` or to $`-u` at the mid level $`(m + M)/2`, whichever sublevel set fills
+at least half of $`B(x_0, R)`. The power-law decay is the a-priori estimate behind the interior
+Hölder continuity of weak solutions: a function whose essential oscillation on balls decays like a
+power of the radius agrees almost everywhere with a Hölder continuous function.
 
-Oscillation is tracked through explicit a.e. bounds: `u` takes values in an interval `[m', m' + L]`
-almost everywhere on a ball, rather than through an essential oscillation functional.
+Oscillation is tracked through explicit a.e. bounds: $`u` takes values in an interval
+$`[m', m' + L]` almost everywhere on a ball, rather than through an essential oscillation
+functional.
 
 ## Lower-order terms
 
 The reduction of the supremum is proved for weak subsolutions of the full operator
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u` with `‖b‖ ≤ β`, `c ≥ 0`, at levels `0 ≤ k ≤ M`, the setting of the
-two estimates it combines. The drift is not invariant
-under dilations, so `δ` depends on a bound `σ` for `βR/λ`. When there is no mass term, constants
-solve the equation, and shifting `u` by `k` on the ball `B(x₀, 2R)` removes the sign condition on
-the levels. Then `u` and `-u` are both subsolutions, and oscillation decay, its iteration and the
-power law hold for weak solutions of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu = 0`, with constants depending on `σ`.
-The bound `βr ≤ σλ` holds on every ball of radius `r ≤ R` once it holds at the radius `R`, so a
-single `δ` serves all the balls of the iteration. The estimates for `-∂ᵢ(aⁱʲ ∂ⱼu)` are the
-case `b = 0`, `σ = 0`.
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u` with $`\|b\| \le \beta`, $`c \ge 0`, at
+levels $`0 \le k \le M`, the setting of the two estimates it combines. The drift is not invariant
+under dilations, so $`\delta` depends on a bound $`\sigma` for $`\beta R/\lambda`. When there is no
+mass term, constants solve the equation, and shifting $`u` by $`k` on the ball $`B(x_0, 2R)` removes
+the sign condition on the levels. Then $`u` and $`-u` are both subsolutions, and oscillation decay,
+its iteration and the power law hold for weak solutions of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u = 0`, with constants depending on $`\sigma`.
+The bound $`\beta r \le \sigma \lambda` holds on every ball of radius $`r \le R` once it holds at
+the radius $`R`, so a single $`\delta` serves all the balls of the iteration. The estimates for
+$`-\partial_i(a^{ij} \partial_j u)` are the case $`b = 0`, $`\sigma = 0`.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_ae_value_le_sub_mul_sub_lowerOrder`: the reduction of the supremum for
-  subsolutions of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≤ 0` with `c ≥ 0`, at nonnegative levels.
-* `TauCeti.PDE.exists_ae_value_le_sub_mul_sub_drift`: the reduction of the supremum for
-  subsolutions of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu ≤ 0`, at all levels.
-* `TauCeti.PDE.exists_ae_value_le_sub_mul_sub`: the reduction of the supremum.
-* `TauCeti.PDE.exists_ae_value_le_sub_mul_sub_or_add_mul_sub_le_drift`,
-  `TauCeti.PDE.exists_ae_value_le_sub_mul_sub_or_add_mul_sub_le`: oscillation decay.
-* `TauCeti.PDE.exists_ae_value_mem_Icc_add_pow_mul_sub_drift`,
-  `TauCeti.PDE.exists_ae_value_mem_Icc_add_pow_mul_sub`: geometric decay of the oscillation
-  along the balls `B(x₀, R / 4ʲ)`.
-* `TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_sub_drift`,
-  `TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_sub`: the power law
-  `osc(B(x₀, r)) ≤ C (r / R)^α osc(B(x₀, R))`.
-* `TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_rpow_mul_sqrt_setIntegral_drift`,
-  `TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_rpow_mul_sqrt_setIntegral`: the interior
-  oscillation estimate in terms of the `L²` norm.
+* {forward}`TauCeti.PDE.exists_ae_value_le_sub_mul_sub_lowerOrder`: the reduction of the supremum
+  for subsolutions of $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \le 0` with
+  $`c \ge 0`, at nonnegative levels.
+* {forward}`TauCeti.PDE.exists_ae_value_le_sub_mul_sub_drift`: the reduction of the supremum for
+  subsolutions of $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u \le 0`, at all levels.
+* {forward}`TauCeti.PDE.exists_ae_value_le_sub_mul_sub`: the reduction of the supremum.
+* {forward}`TauCeti.PDE.exists_ae_value_le_sub_mul_sub_or_add_mul_sub_le_drift`,
+  {forward}`TauCeti.PDE.exists_ae_value_le_sub_mul_sub_or_add_mul_sub_le`: oscillation decay.
+* {forward}`TauCeti.PDE.exists_ae_value_mem_Icc_add_pow_mul_sub_drift`,
+  {forward}`TauCeti.PDE.exists_ae_value_mem_Icc_add_pow_mul_sub`: geometric decay of the oscillation
+  along the balls $`B(x_0, R / 4^j)`.
+* {forward}`TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_sub_drift`,
+  {forward}`TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_sub`: the power law
+  $`\operatorname{osc}(B(x_0, r)) \le C (r / R)^{\alpha} \operatorname{osc}(B(x_0, R))`.
+* {forward}`TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_rpow_mul_sqrt_setIntegral_drift`,
+  {forward}`TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_rpow_mul_sqrt_setIntegral`: the
+  interior oscillation estimate in terms of the $`L^2` norm.
 
 ## References
 
 * E. De Giorgi, *Sulla differenziabilità e l'analiticità delle estremali degli integrali
   multipli regolari*, Mem. Accad. Sci. Torino (1957).
-* Q. Han, F. Lin, *Elliptic Partial Differential Equations*, Chapter 4.
+* Q. Han, F. Lin, _Elliptic Partial Differential Equations_, Chapter 4.
 * L. Caffarelli, A. Vasseur, *The De Giorgi method for regularity of solutions of elliptic
   equations and its applications to fluid dynamics*, Discrete Contin. Dyn. Syst. Ser. S (2010).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 8.22 (lower-order terms).
 -/
 
@@ -106,22 +116,24 @@ namespace PDE
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpace ℝ ι)}
   [mu.IsAddHaarMeasure] {lam Lam : ℝ}
 
-/-- **Reduction of the supremum with lower-order terms (De Giorgi).** Let `n ≥ 1` be the
-dimension, and fix a proportion `θ > 0` and a bound `σ` for `βR/λ`. There is `δ ∈ (0, 1)`,
-depending only on `λ`, `Λ`, `θ`, `σ`, the dimension and the normalization of the additive Haar
-measure `mu`, such that the following holds. Let `a` be measurable and uniformly elliptic on `Ω`
-with constants `λ, Λ`, let `b` and `c` be measurable with `‖b‖ ≤ β`, `‖c‖ ≤ γ` and `c ≥ 0` on
-`Ω`, and let `u ∈ H¹(Ω)` be a weak subsolution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≤ 0`, that is
-`a(u, v) ≤ 0` for every nonnegative `v ∈ H¹₀(Ω)`, where `a(·, ·)` is the energy form with drift
-`b` and mass coefficient `c`. Let `B(x₀, 2R) ⊆ Ω` with `βR ≤ σλ`, and let `0 ≤ k ≤ M` be levels
-such that `u ≤ M` almost everywhere on `B(x₀, 2R)` and `|{u ≤ k} ∩ B(x₀, R)| ≥ θ |B(x₀, R)|`.
-Then
+/-- *Reduction of the supremum with lower-order terms (De Giorgi).* Let $`n \ge 1` be the dimension,
+and fix a proportion $`\theta > 0` and a bound {lean}`σ` for $`\beta R/\lambda`. There is
+$`\delta \in (0, 1)`, depending only on $`\lambda`, $`\Lambda`, {lean}`θ`, {lean}`σ`, the dimension
+and the normalization of the additive Haar measure {lean}`mu`, such that the following holds. Let
+$`a` be measurable and uniformly elliptic on $`\Omega` with constants $`\lambda, \Lambda`, let $`b`
+and $`c` be measurable with $`\|b\| \le \beta`, $`\|c\| \le \gamma` and $`c \ge 0` on $`\Omega`, and
+let $`u \in H^1(\Omega)` be a weak subsolution of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \le 0`, that is $`a(u, v) \le 0` for
+every nonnegative $`v \in H^1_0(\Omega)`, where $`a(\cdot, \cdot)` is the energy form with drift
+$`b` and mass coefficient $`c`. Let $`B(x_0, 2R) \subseteq \Omega` with
+$`\beta R \le \sigma \lambda`, and let $`0 \le k \le M` be levels such that $`u \le M` almost
+everywhere on $`B(x_0, 2R)` and $`|\{u \le k\} \cap B(x_0, R)| \ge \theta |B(x_0, R)|`. Then
 
-`u ≤ M - δ (M - k)` almost everywhere on `B(x₀, R/2)`.
+$`u \le M - \delta (M - k)` almost everywhere on $`B(x_0, R/2)`.
 
-The constant does not depend on `γ`. The sign conditions `c ≥ 0` and `k ≥ 0` are those of the
-underlying local boundedness and level-set decay estimates: they make the mass term
-`c u (u - l)⁺` nonnegative at every level `l ≥ k`. -/
+The constant does not depend on $`\gamma`. The sign conditions $`c \ge 0` and $`k \ge 0` are those
+of the underlying local boundedness and level-set decay estimates: they make the mass term
+$`c u (u - l)^+` nonnegative at every level $`l \ge k`. -/
 theorem exists_ae_value_le_sub_mul_sub_lowerOrder [Nonempty ι] {θ : ℝ} (hθ : 0 < θ) (σ : ℝ) :
     ∃ δ : ℝ, 0 < δ ∧ δ < 1 ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
       {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
@@ -236,22 +248,25 @@ theorem exists_ae_value_le_sub_mul_sub_lowerOrder [Nonempty ι] {θ : ℝ} (hθ 
         field_simp
         ring
 
-/-- **Reduction of the supremum with a drift (De Giorgi).** Let `n ≥ 1` be the dimension, and fix
-a proportion `θ > 0` and a bound `σ` for `βR/λ`. There is `δ ∈ (0, 1)`, depending only on `λ`,
-`Λ`, `θ`, `σ`, the dimension and the normalization of the additive Haar measure `mu`, such that
-the following holds. Let `a` be measurable and uniformly elliptic on `Ω` with constants `λ, Λ`,
-let `b` be measurable with `‖b‖ ≤ β` on `Ω`, and let `u ∈ H¹(Ω)` be a weak subsolution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu ≤ 0`, that is `a(u, v) ≤ 0` for every nonnegative `v ∈ H¹₀(Ω)`, where
-`a(·, ·)` is the energy form with drift `b` and no mass term. Let `B(x₀, 2R) ⊆ Ω` with
-`βR ≤ σλ`, and let `k ≤ M` be levels such that `u ≤ M` almost everywhere on `B(x₀, 2R)` and
-`|{u ≤ k} ∩ B(x₀, R)| ≥ θ |B(x₀, R)|`. Then
+/-- *Reduction of the supremum with a drift (De Giorgi).* Let $`n \ge 1` be the dimension, and fix a
+proportion $`\theta > 0` and a bound {lean}`σ` for $`\beta R/\lambda`. There is
+$`\delta \in (0, 1)`, depending only on $`\lambda`, $`\Lambda`, {lean}`θ`, {lean}`σ`, the dimension
+and the normalization of the additive Haar measure {lean}`mu`, such that the following holds. Let
+$`a` be measurable and uniformly elliptic on $`\Omega` with constants $`\lambda, \Lambda`, let $`b`
+be measurable with $`\|b\| \le \beta` on $`\Omega`, and let $`u \in H^1(\Omega)` be a weak
+subsolution of $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u \le 0`, that is
+$`a(u, v) \le 0` for every nonnegative $`v \in H^1_0(\Omega)`, where $`a(\cdot, \cdot)` is the
+energy form with drift $`b` and no mass term. Let $`B(x_0, 2R) \subseteq \Omega` with
+$`\beta R \le \sigma \lambda`, and let $`k \le M` be levels such that $`u \le M` almost everywhere
+on $`B(x_0, 2R)` and $`|\{u \le k\} \cap B(x_0, R)| \ge \theta |B(x_0, R)|`. Then
 
-`u ≤ M - δ (M - k)` almost everywhere on `B(x₀, R/2)`.
+$`u \le M - \delta (M - k)` almost everywhere on $`B(x_0, R/2)`.
 
-Without a mass term, constants solve the equation, so no sign condition on the levels is needed:
-on the ball `B(x₀, 2R)`, the shifted function `u - k` is again a weak subsolution
-(`TauCeti.PDE.energyFormH1_restrictL_add_const_nonpos`), to which
-`TauCeti.PDE.exists_ae_value_le_sub_mul_sub_lowerOrder` applies at the levels `0 ≤ M - k`. -/
+Without a mass term, constants solve the equation, so no sign condition on the levels is needed: on
+the ball $`B(x_0, 2R)`, the shifted function $`u - k` is again a weak subsolution
+({name}`TauCeti.PDE.energyFormH1_restrictL_add_const_nonpos`), to which
+{name}`TauCeti.PDE.exists_ae_value_le_sub_mul_sub_lowerOrder` applies at the levels $`0 \le M - k`.
+-/
 theorem exists_ae_value_le_sub_mul_sub_drift [Nonempty ι] {θ : ℝ} (hθ : 0 < θ) (σ : ℝ) :
     ∃ δ : ℝ, 0 < δ ∧ δ < 1 ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
       {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
@@ -296,18 +311,20 @@ theorem exists_ae_value_le_sub_mul_sub_drift [Nonempty ι] {θ : ℝ} (hθ : 0 <
   rw [hwx] at hx
   linarith
 
-/-- **Reduction of the supremum (De Giorgi).** Let `n ≥ 1` be the dimension, and fix a proportion
-`θ > 0`. There is `δ ∈ (0, 1)`, depending only on `λ`, `Λ`, `θ`, the dimension and the
-normalization of the additive Haar measure `mu`, such that the following holds. Let `a` be
-measurable and uniformly elliptic on `Ω` with constants `λ, Λ`, and let `u ∈ H¹(Ω)` be a weak
-subsolution of `-∂ᵢ(aⁱʲ ∂ⱼu) ≤ 0`, that is `a(u, v) ≤ 0` for every nonnegative `v ∈ H¹₀(Ω)`. Let
-`B(x₀, 2R) ⊆ Ω` and levels `k ≤ M` be such that `u ≤ M` almost everywhere on `B(x₀, 2R)` and
-`|{u ≤ k} ∩ B(x₀, R)| ≥ θ |B(x₀, R)|`. Then
+/-- *Reduction of the supremum (De Giorgi).* Let $`n \ge 1` be the dimension, and fix a proportion
+$`\theta > 0`. There is $`\delta \in (0, 1)`, depending only on $`\lambda`, $`\Lambda`, {lean}`θ`,
+the dimension and the normalization of the additive Haar measure {lean}`mu`, such that the following
+holds. Let $`a` be measurable and uniformly elliptic on $`\Omega` with constants
+$`\lambda, \Lambda`, and let $`u \in H^1(\Omega)` be a weak subsolution of
+$`-\partial_i(a^{ij} \partial_j u) \le 0`, that is $`a(u, v) \le 0` for every nonnegative
+$`v \in H^1_0(\Omega)`. Let $`B(x_0, 2R) \subseteq \Omega` and levels $`k \le M` be such that
+$`u \le M` almost everywhere on $`B(x_0, 2R)` and
+$`|\{u \le k\} \cap B(x_0, R)| \ge \theta |B(x_0, R)|`. Then
 
-`u ≤ M - δ (M - k)` almost everywhere on `B(x₀, R/2)`.
+$`u \le M - \delta (M - k)` almost everywhere on $`B(x_0, R/2)`.
 
-No regularity of the coefficients beyond measurability is assumed. This is the case `b = 0` of
-`TauCeti.PDE.exists_ae_value_le_sub_mul_sub_drift`. -/
+No regularity of the coefficients beyond measurability is assumed. This is the case $`b = 0` of
+{name}`TauCeti.PDE.exists_ae_value_le_sub_mul_sub_drift`. -/
 theorem exists_ae_value_le_sub_mul_sub [Nonempty ι] {θ : ℝ} (hθ : 0 < θ) :
     ∃ δ : ℝ, 0 < δ ∧ δ < 1 ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
       {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {u : W1p mu Omega 2}
@@ -327,19 +344,22 @@ theorem exists_ae_value_le_sub_mul_sub [Nonempty ι] {θ : ℝ} (hθ : 0 < θ) :
     hred (beta := 0) h ha aestronglyMeasurable_const (fun _ _ => by simp) hu hR hball (by simp)
       hkM hM hθk⟩
 
-/-- **Oscillation decay for weak solutions with a drift (De Giorgi).** Let `n ≥ 1` be the
-dimension, and fix a bound `σ` for `βR/λ`. There is `δ ∈ (0, 1)`, depending only on `λ`, `Λ`,
-`σ`, the dimension and the normalization of the additive Haar measure `mu`, such that the
-following holds. Let `a` be measurable and uniformly elliptic on `Ω` with constants `λ, Λ`, let
-`b` be measurable with `‖b‖ ≤ β` on `Ω`, and let `u ∈ H¹(Ω)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu = 0`, that is `a(u, v) = 0` for every `v ∈ H¹₀(Ω)`, where `a(·, ·)` is the
-energy form with drift `b` and no mass term. Let `B(x₀, 2R) ⊆ Ω` with `βR ≤ σλ`, and let `m, M`
-be such that `m ≤ u ≤ M` almost everywhere on `B(x₀, 2R)`. Then almost everywhere on
-`B(x₀, R/2)`, either
+/-- *Oscillation decay for weak solutions with a drift (De Giorgi).* Let $`n \ge 1` be the
+dimension, and fix a bound {lean}`σ` for $`\beta R/\lambda`. There is $`\delta \in (0, 1)`,
+depending only on $`\lambda`, $`\Lambda`, {lean}`σ`, the dimension and the normalization of the
+additive Haar measure {lean}`mu`, such that the following holds. Let $`a` be measurable and
+uniformly elliptic on $`\Omega` with constants $`\lambda, \Lambda`, let $`b` be measurable with
+$`\|b\| \le \beta` on $`\Omega`, and let $`u \in H^1(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u = 0`, that is $`a(u, v) = 0` for every
+$`v \in H^1_0(\Omega)`, where $`a(\cdot, \cdot)` is the energy form with drift $`b` and no mass
+term. Let $`B(x_0, 2R) \subseteq \Omega` with $`\beta R \le \sigma \lambda`, and let $`m, M` be such
+that $`m \le u \le M` almost everywhere on $`B(x_0, 2R)`. Then almost everywhere on $`B(x_0, R/2)`,
+either
 
-`u ≤ M - δ (M - m)` throughout, or `m + δ (M - m) ≤ u` throughout.
+$`u \le M - \delta (M - m)` throughout, or $`m + \delta (M - m) \le u` throughout.
 
-In particular the essential oscillation of `u` on `B(x₀, R/2)` is at most `(1 - δ)(M - m)`. -/
+In particular the essential oscillation of $`u` on $`B(x_0, R/2)` is at most $`(1 - \delta)(M - m)`.
+-/
 theorem exists_ae_value_le_sub_mul_sub_or_add_mul_sub_le_drift [Nonempty ι] (σ : ℝ) :
     ∃ δ : ℝ, 0 < δ ∧ δ < 1 ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
       {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
@@ -414,17 +434,19 @@ theorem exists_ae_value_le_sub_mul_sub_or_add_mul_sub_le_drift [Nonempty ι] (σ
     calc m + δ / 2 * (M - m) = m + δ * (k - m) := by simp only [k]; ring
       _ ≤ W1p.value u x := by linarith
 
-/-- **Oscillation decay for weak solutions (De Giorgi).** Let `n ≥ 1` be the dimension. There
-is `δ ∈ (0, 1)`, depending only on `λ`, `Λ`, the dimension and the normalization of the additive
-Haar measure `mu`, such that the following holds. Let `a` be measurable and uniformly elliptic on
-`Ω` with constants `λ, Λ`, and let `u ∈ H¹(Ω)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = 0`, that is
-`a(u, v) = 0` for every `v ∈ H¹₀(Ω)`. Let `B(x₀, 2R) ⊆ Ω` and `m, M` be such that
-`m ≤ u ≤ M` almost everywhere on `B(x₀, 2R)`. Then almost everywhere on `B(x₀, R/2)`, either
+/-- *Oscillation decay for weak solutions (De Giorgi).* Let $`n \ge 1` be the dimension. There is
+$`\delta \in (0, 1)`, depending only on $`\lambda`, $`\Lambda`, the dimension and the normalization
+of the additive Haar measure {lean}`mu`, such that the following holds. Let $`a` be measurable and
+uniformly elliptic on $`\Omega` with constants $`\lambda, \Lambda`, and let $`u \in H^1(\Omega)` be
+a weak solution of $`-\partial_i(a^{ij} \partial_j u) = 0`, that is $`a(u, v) = 0` for every
+$`v \in H^1_0(\Omega)`. Let $`B(x_0, 2R) \subseteq \Omega` and $`m, M` be such that $`m \le u \le M`
+almost everywhere on $`B(x_0, 2R)`. Then almost everywhere on $`B(x_0, R/2)`, either
 
-`u ≤ M - δ (M - m)` throughout, or `m + δ (M - m) ≤ u` throughout.
+$`u \le M - \delta (M - m)` throughout, or $`m + \delta (M - m) \le u` throughout.
 
-In particular the essential oscillation of `u` on `B(x₀, R/2)` is at most `(1 - δ)(M - m)`. This
-is the case `b = 0` of `TauCeti.PDE.exists_ae_value_le_sub_mul_sub_or_add_mul_sub_le_drift`. -/
+In particular the essential oscillation of $`u` on $`B(x_0, R/2)` is at most $`(1 - \delta)(M - m)`.
+This is the case $`b = 0` of
+{name}`TauCeti.PDE.exists_ae_value_le_sub_mul_sub_or_add_mul_sub_le_drift`. -/
 theorem exists_ae_value_le_sub_mul_sub_or_add_mul_sub_le [Nonempty ι] :
     ∃ δ : ℝ, 0 < δ ∧ δ < 1 ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
       {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {u : W1p mu Omega 2}
@@ -442,17 +464,19 @@ theorem exists_ae_value_le_sub_mul_sub_or_add_mul_sub_le [Nonempty ι] :
     hdecay (beta := 0) h ha aestronglyMeasurable_const (fun _ _ => by simp) hu hR hball (by simp)
       hmM⟩
 
-/-- **Iterated oscillation decay with a drift (De Giorgi).** Let `n ≥ 1` be the dimension, and
-fix a bound `σ` for `βR/λ`. There is `δ ∈ (0, 1)`, depending only on `λ`, `Λ`, `σ`, the
-dimension and the normalization of the additive Haar measure `mu`, such that the following holds.
-Let `a` be measurable and uniformly elliptic on `Ω` with constants `λ, Λ`, let `b` be measurable
-with `‖b‖ ≤ β` on `Ω`, and let `u ∈ H¹(Ω)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu = 0`. If
-`B(x₀, R) ⊆ Ω`, `βR ≤ σλ` and `u ∈ [m, M]` almost everywhere on `B(x₀, R)`, then for every `j`,
-almost everywhere on `B(x₀, R / 4ʲ)` the function `u` takes values in an interval of length
-`(1 - δ)ʲ (M - m)`.
+/-- *Iterated oscillation decay with a drift (De Giorgi).* Let $`n \ge 1` be the dimension, and fix
+a bound {lean}`σ` for $`\beta R/\lambda`. There is $`\delta \in (0, 1)`, depending only on
+$`\lambda`, $`\Lambda`, {lean}`σ`, the dimension and the normalization of the additive Haar measure
+{lean}`mu`, such that the following holds. Let $`a` be measurable and uniformly elliptic on
+$`\Omega` with constants $`\lambda, \Lambda`, let $`b` be measurable with $`\|b\| \le \beta` on
+$`\Omega`, and let $`u \in H^1(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u = 0`. If $`B(x_0, R) \subseteq \Omega`,
+$`\beta R \le \sigma \lambda` and $`u \in [m, M]` almost everywhere on $`B(x_0, R)`, then for every
+$`j`, almost everywhere on $`B(x_0, R / 4^j)` the function $`u` takes values in an interval of
+length $`(1 - \delta)^j (M - m)`.
 
-The bound `βr ≤ σλ` needed at each step holds on every ball of radius `r ≤ R`, which is why a
-single `δ` serves all the balls `B(x₀, R / 4ʲ)`. -/
+The bound $`\beta r \le \sigma \lambda` needed at each step holds on every ball of radius
+$`r \le R`, which is why a single $`\delta` serves all the balls $`B(x_0, R / 4^j)`. -/
 theorem exists_ae_value_mem_Icc_add_pow_mul_sub_drift [Nonempty ι] (σ : ℝ) :
     ∃ δ : ℝ, 0 < δ ∧ δ < 1 ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
       {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
@@ -509,14 +533,15 @@ theorem exists_ae_value_mem_Icc_add_pow_mul_sub_drift [Nonempty ι] (σ : ℝ) :
       · simp only [L, pow_succ]
         ring
 
-/-- **Iterated oscillation decay (De Giorgi).** Let `n ≥ 1` be the dimension. There is
-`δ ∈ (0, 1)`, depending only on `λ`, `Λ`, the dimension and the normalization of the additive
-Haar measure `mu`, such that the following holds. Let `a` be measurable and uniformly elliptic on
-`Ω` with constants `λ, Λ`, and let `u ∈ H¹(Ω)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = 0`. If
-`B(x₀, R) ⊆ Ω` and `u ∈ [m, M]` almost everywhere on `B(x₀, R)`, then for every `j`, almost
-everywhere on `B(x₀, R / 4ʲ)` the function `u` takes values in an interval of length
-`(1 - δ)ʲ (M - m)`. This is the case `b = 0` of
-`TauCeti.PDE.exists_ae_value_mem_Icc_add_pow_mul_sub_drift`. -/
+/-- *Iterated oscillation decay (De Giorgi).* Let $`n \ge 1` be the dimension. There is
+$`\delta \in (0, 1)`, depending only on $`\lambda`, $`\Lambda`, the dimension and the normalization
+of the additive Haar measure {lean}`mu`, such that the following holds. Let $`a` be measurable and
+uniformly elliptic on $`\Omega` with constants $`\lambda, \Lambda`, and let $`u \in H^1(\Omega)` be
+a weak solution of $`-\partial_i(a^{ij} \partial_j u) = 0`. If $`B(x_0, R) \subseteq \Omega` and
+$`u \in [m, M]` almost everywhere on $`B(x_0, R)`, then for every $`j`, almost everywhere on
+$`B(x_0, R / 4^j)` the function $`u` takes values in an interval of length
+$`(1 - \delta)^j (M - m)`. This is the case $`b = 0` of
+{name}`TauCeti.PDE.exists_ae_value_mem_Icc_add_pow_mul_sub_drift`. -/
 theorem exists_ae_value_mem_Icc_add_pow_mul_sub [Nonempty ι] :
     ∃ δ : ℝ, 0 < δ ∧ δ < 1 ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
       {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {u : W1p mu Omega 2}
@@ -534,18 +559,20 @@ theorem exists_ae_value_mem_Icc_add_pow_mul_sub [Nonempty ι] :
     hiter (beta := 0) h ha aestronglyMeasurable_const (fun _ _ => by simp) hu hR hball (by simp)
       hmM⟩
 
-/-- **Power-law oscillation decay with a drift (De Giorgi).** Let `n ≥ 1` be the dimension, and
-fix a bound `σ` for `βR/λ`. There are `α ∈ (0, 1]` and `C > 0`, depending only on `λ`, `Λ`, `σ`,
-the dimension and the normalization of the additive Haar measure `mu`, such that the following
-holds. Let `a` be measurable and uniformly elliptic on `Ω` with constants `λ, Λ`, let `b` be
-measurable with `‖b‖ ≤ β` on `Ω`, and let `u ∈ H¹(Ω)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu = 0`. If `B(x₀, R) ⊆ Ω`, `βR ≤ σλ` and `u ∈ [m, M]` almost everywhere on
-`B(x₀, R)`, then for every radius `0 < r ≤ R`, almost everywhere on `B(x₀, r)` the function `u`
-takes values in an interval of length `C (r / R)^α (M - m)`.
+/-- *Power-law oscillation decay with a drift (De Giorgi).* Let $`n \ge 1` be the dimension, and fix
+a bound {lean}`σ` for $`\beta R/\lambda`. There are $`\alpha \in (0, 1]` and $`C > 0`, depending
+only on $`\lambda`, $`\Lambda`, {lean}`σ`, the dimension and the normalization of the additive Haar
+measure {lean}`mu`, such that the following holds. Let $`a` be measurable and uniformly elliptic on
+$`\Omega` with constants $`\lambda, \Lambda`, let $`b` be measurable with $`\|b\| \le \beta` on
+$`\Omega`, and let $`u \in H^1(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u = 0`. If $`B(x_0, R) \subseteq \Omega`,
+$`\beta R \le \sigma \lambda` and $`u \in [m, M]` almost everywhere on $`B(x_0, R)`, then for every
+radius $`0 < r \le R`, almost everywhere on $`B(x_0, r)` the function $`u` takes values in an
+interval of length $`C (r / R)^{\alpha} (M - m)`.
 
-The exponent is `α = min (log(1/(1 - δ)) / log 4) 1`, where `δ` is the constant of
-`TauCeti.PDE.exists_ae_value_mem_Icc_add_pow_mul_sub_drift`, and `C = 4^α`; the cap at `1` is the
-range in which the estimate yields Hölder continuity. -/
+The exponent is $`\alpha = \min (\log(1/(1 - \delta)) / \log 4) 1`, where $`\delta` is the constant
+of {name}`TauCeti.PDE.exists_ae_value_mem_Icc_add_pow_mul_sub_drift`, and $`C = 4^{\alpha}`; the cap
+at $`1` is the range in which the estimate yields Hölder continuity. -/
 theorem exists_ae_value_mem_Icc_add_mul_rpow_mul_sub_drift [Nonempty ι] (σ : ℝ) :
     ∃ α C : ℝ, 0 < α ∧ α ≤ 1 ∧ 0 < C ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
       {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
@@ -608,14 +635,16 @@ theorem exists_ae_value_mem_Icc_add_mul_rpow_mul_sub_drift [Nonempty ι] (σ : �
   refine mem_Icc.2 ⟨(mem_Icc.1 hx).1, (mem_Icc.1 hx).2.trans ?_⟩
   gcongr
 
-/-- **Power-law oscillation decay (De Giorgi).** Let `n ≥ 1` be the dimension. There are
-`α ∈ (0, 1]` and `C > 0`, depending only on `λ`, `Λ`, the dimension and the normalization of the
-additive Haar measure `mu`, such that the following holds. Let `a` be measurable and uniformly
-elliptic on `Ω` with constants `λ, Λ`, and let `u ∈ H¹(Ω)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = 0`. If `B(x₀, R) ⊆ Ω` and `u ∈ [m, M]` almost everywhere on `B(x₀, R)`, then
-for every radius `0 < r ≤ R`, almost everywhere on `B(x₀, r)` the function `u` takes values in
-an interval of length `C (r / R)^α (M - m)`. This is the case `b = 0` of
-`TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_sub_drift`. -/
+/-- *Power-law oscillation decay (De Giorgi).* Let $`n \ge 1` be the dimension. There are
+$`\alpha \in (0, 1]` and $`C > 0`, depending only on $`\lambda`, $`\Lambda`, the dimension and the
+normalization of the additive Haar measure {lean}`mu`, such that the following holds. Let $`a` be
+measurable and uniformly elliptic on $`\Omega` with constants $`\lambda, \Lambda`, and let
+$`u \in H^1(\Omega)` be a weak solution of $`-\partial_i(a^{ij} \partial_j u) = 0`. If
+$`B(x_0, R) \subseteq \Omega` and $`u \in [m, M]` almost everywhere on $`B(x_0, R)`, then for every
+radius $`0 < r \le R`, almost everywhere on $`B(x_0, r)` the function $`u` takes values in an
+interval of length $`C (r / R)^{\alpha} (M - m)`. This is the case $`b = 0` of
+{name}`TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_sub_drift`.
+-/
 theorem exists_ae_value_mem_Icc_add_mul_rpow_mul_sub [Nonempty ι] :
     ∃ α C : ℝ, 0 < α ∧ α ≤ 1 ∧ 0 < C ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
       {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {u : W1p mu Omega 2}
@@ -633,21 +662,23 @@ theorem exists_ae_value_mem_Icc_add_mul_rpow_mul_sub [Nonempty ι] :
     hpow (beta := 0) h ha aestronglyMeasurable_const (fun _ _ => by simp) hu hr hrR hball
       (by simp) hmM⟩
 
-/-- **De Giorgi's interior oscillation estimate with a drift.** Let `n ≥ 1` be the dimension,
-and fix a bound `σ` for `βR/λ`. There are `α ∈ (0, 1]` and `C > 0`, depending only on `λ`, `Λ`,
-`σ`, the dimension and the normalization of the additive Haar measure `mu`, such that the
-following holds. Let `a` be measurable and uniformly elliptic on `Ω` with constants `λ, Λ`, let
-`b` be measurable with `‖b‖ ≤ β` on `Ω`, and let `u ∈ H¹(Ω)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu = 0`. If `B(x₀, R) ⊆ Ω`, `βR ≤ σλ` and `0 < r ≤ R/2`, then almost
-everywhere on `B(x₀, r)` the function `u` takes values in an interval of length
+/-- *De Giorgi's interior oscillation estimate with a drift.* Let $`n \ge 1` be the dimension, and
+fix a bound {lean}`σ` for $`\beta R/\lambda`. There are $`\alpha \in (0, 1]` and $`C > 0`, depending
+only on $`\lambda`, $`\Lambda`, {lean}`σ`, the dimension and the normalization of the additive Haar
+measure {lean}`mu`, such that the following holds. Let $`a` be measurable and uniformly elliptic on
+$`\Omega` with constants $`\lambda, \Lambda`, let $`b` be measurable with $`\|b\| \le \beta` on
+$`\Omega`, and let $`u \in H^1(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u = 0`. If $`B(x_0, R) \subseteq \Omega`,
+$`\beta R \le \sigma \lambda` and $`0 < r \le R/2`, then almost everywhere on $`B(x_0, r)` the
+function $`u` takes values in an interval of length
 
-`C (r / R)^α R^{-n/2} ‖u‖_{L²(B(x₀, R))}`.
+$`C (r / R)^{\alpha} R^{-n/2} \|u\|_{L^2(B(x_0, R))}`.
 
-No bound on `u` is assumed: the oscillation of `u` on `B(x₀, R/2)` is controlled by its `L²`
+No bound on $`u` is assumed: the oscillation of $`u` on $`B(x_0, R/2)` is controlled by its $`L^2`
 norm through De Giorgi's local boundedness theorem
-(`TauCeti.PDE.exists_ae_abs_value_le_mul_pow_mul_rpow_mul_sqrt_setIntegral_lowerOrder_of_nonneg`),
-and the power law `TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_sub_drift` propagates it to
-smaller balls. -/
+({name}`TauCeti.PDE.exists_ae_abs_value_le_mul_pow_mul_rpow_mul_sqrt_setIntegral_lowerOrder_of_nonneg`),
+and the power law {name}`TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_sub_drift` propagates
+it to smaller balls. -/
 theorem exists_ae_value_mem_Icc_add_mul_rpow_mul_rpow_mul_sqrt_setIntegral_drift [Nonempty ι]
     (σ : ℝ) :
     ∃ α C : ℝ, 0 < α ∧ α ≤ 1 ∧ 0 < C ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -698,18 +729,19 @@ theorem exists_ae_value_mem_Icc_add_mul_rpow_mul_rpow_mul_sqrt_setIntegral_drift
     ring
   rwa [heq] at hm'
 
-/-- **De Giorgi's interior oscillation estimate.** Let `n ≥ 1` be the dimension. There are
-`α ∈ (0, 1]` and `C > 0`, depending only on `λ`, `Λ`, the dimension and the normalization of the
-additive Haar measure `mu`, such that the following holds. Let `a` be measurable and uniformly
-elliptic on `Ω` with constants `λ, Λ`, and let `u ∈ H¹(Ω)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = 0`. If `B(x₀, R) ⊆ Ω` and `0 < r ≤ R/2`, then almost everywhere on `B(x₀, r)`
-the function `u` takes values in an interval of length
+/-- *De Giorgi's interior oscillation estimate.* Let $`n \ge 1` be the dimension. There are
+$`\alpha \in (0, 1]` and $`C > 0`, depending only on $`\lambda`, $`\Lambda`, the dimension and the
+normalization of the additive Haar measure {lean}`mu`, such that the following holds. Let $`a` be
+measurable and uniformly elliptic on $`\Omega` with constants $`\lambda, \Lambda`, and let
+$`u \in H^1(\Omega)` be a weak solution of $`-\partial_i(a^{ij} \partial_j u) = 0`. If
+$`B(x_0, R) \subseteq \Omega` and $`0 < r \le R/2`, then almost everywhere on $`B(x_0, r)` the
+function $`u` takes values in an interval of length
 
-`C (r / R)^α R^{-n/2} ‖u‖_{L²(B(x₀, R))}`.
+$`C (r / R)^{\alpha} R^{-n/2} \|u\|_{L^2(B(x_0, R))}`.
 
 This is the a-priori estimate behind the interior Hölder continuity of weak solutions, and the
-case `b = 0` of
-`TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_rpow_mul_sqrt_setIntegral_drift`. -/
+case $`b = 0` of
+{name}`TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_rpow_mul_sqrt_setIntegral_drift`. -/
 theorem exists_ae_value_mem_Icc_add_mul_rpow_mul_rpow_mul_sqrt_setIntegral [Nonempty ι] :
     ∃ α C : ℝ, 0 < α ∧ α ≤ 1 ∧ 0 < C ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
       {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {u : W1p mu Omega 2}

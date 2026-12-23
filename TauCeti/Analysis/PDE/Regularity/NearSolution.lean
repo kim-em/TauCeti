@@ -14,65 +14,74 @@ import TauCeti.MeasureTheory.Function.EssSup.Basic
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder continuity near solutions of the homogeneous equation (De Giorgi)
 
-Let `a` be measurable and uniformly elliptic on an open set `Ω ⊆ ℝⁿ`, `n ≥ 1`, with constants
-`0 < λ ≤ Λ`, and let `b` be a measurable drift with `‖b‖ ≤ β`. De Giorgi's theorem with a
-right-hand side or with lower-order terms is reduced, one ball at a time, to the homogeneous
-equation `-∂ᵢ(aⁱʲ ∂ⱼh) + bⁱ ∂ᵢh = 0`: on every ball `B(x, ρ)` of radius at most `R`, a weak
-solution `u` lies within `ρ^γ A` of a weak solution of the homogeneous equation on that ball, for
-some `γ > 0`. This file proves De Giorgi's estimates under this hypothesis alone, whatever
-supplies it.
+Let $`a` be measurable and uniformly elliptic on an open set $`\Omega \subseteq \mathbb{R}^n`,
+$`n \ge 1`, with constants $`0 < \lambda \le \Lambda`, and let $`b` be a measurable drift with
+$`\|b\| \le \beta`. De Giorgi's theorem with a right-hand side or with lower-order terms is reduced,
+one ball at a time, to the homogeneous equation
+$`-\partial_i(a^{ij} \partial_j h) + b^i \partial_i h = 0`: on every ball $`B(x, \rho)` of radius at
+most $`R`, a weak solution $`u` lies within $`\rho^{\gamma} A` of a weak solution of the homogeneous
+equation on that ball, for some $`\gamma > 0`. This file proves De Giorgi's estimates under this
+hypothesis alone, whatever supplies it.
 
-Comparing the essential oscillation of `u` on concentric balls with that of the homogeneous
+Comparing the essential oscillation of $`u` on concentric balls with that of the homogeneous
 solution gives
 
-`osc_{B(x₀, s)} u ≤ C₀ (s/ρ)^α₀ osc_{B(x₀, ρ)} u + K ρ^γ A`,
+$`\operatorname{osc}_{B(x_0, s)} u \le C_0 (s/\rho)^{\alpha_0} \operatorname{osc}_{B(x_0, \rho)} u + K \rho^{\gamma} A`,
 
-and the iteration lemma `TauCeti.exists_le_mul_div_rpow_mul_add_mul_rpow_of_le_mul_add` turns
-this into a power law with every exponent `α < α₀` with `α ≤ γ`. The precise representative then
-converts the power law into a Hölder bound, as for the homogeneous equation. The error is small on
-small balls exactly because `γ > 0`.
+and the iteration lemma {name}`TauCeti.exists_le_mul_div_rpow_mul_add_mul_rpow_of_le_mul_add` turns
+this into a power law with every exponent $`\alpha < \alpha_0` with $`\alpha \le \gamma`. The
+precise representative then converts the power law into a Hölder bound, as for the homogeneous
+equation. The error is small on small balls exactly because $`\gamma > 0`.
 
-The drift is not invariant under dilations, so the constants depend on a bound `σ` for `βR/λ`,
-through the oscillation decay `TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_sub_drift` and
-local boundedness with lower-order terms
-`TauCeti.PDE.exists_ae_abs_value_le_mul_pow_mul_rpow_mul_sqrt_setIntegral_lowerOrder_of_nonneg`
-of the homogeneous equation. The estimates without a drift are the case `b = 0`, `σ = 0`.
+The drift is not invariant under dilations, so the constants depend on a bound $`\sigma` for
+$`\beta R/\lambda`, through the oscillation decay
+{name}`TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_sub_drift` and local boundedness with
+lower-order terms
+{name}`TauCeti.PDE.exists_ae_abs_value_le_mul_pow_mul_rpow_mul_sqrt_setIntegral_lowerOrder_of_nonneg`
+of the homogeneous equation. The estimates without a drift are the case $`b = 0`, $`\sigma = 0`.
 
 ## Main declarations
 
-All in the namespace `TauCeti.PDE`.
+All in the namespace TauCeti.PDE.
 
-* `ae_abs_le_mul_add_of_ae_abs_sub_le_of_ae_abs_le`: a bound `|g| ≤ D₀ R^(-n/2) ‖g‖_{L²(B_R)}`
-  on `B_{R/2}` passes to every `u` with `|u - g| ≤ W` on `B_R`, as
-  `|u| ≤ D (R^(-n/2) ‖u‖_{L²(B_R)} + W)`.
-* `exists_ae_abs_value_le_mul_add_of_ae_abs_sub_le_lowerOrder`: local boundedness of a function
-  within `W` of a solution of the homogeneous equation, with a drift and a nonnegative mass term,
-  `|u| ≤ D (R^(-n/2) ‖u‖_{L²(B_R)} + W)` on `B_{R/2}`.
-* `exists_ae_abs_value_le_mul_add_of_ae_abs_sub_le_lowerOrder_of_mul_sq_le`: the same for a mass
-  term of either sign, on balls with `βR ≤ σλ` and `γR² ≤ σλ`.
-* `exists_essSup_sub_essInf_le_mul_rpow_mul_add_of_ae_abs_sub_le_drift`: one step of oscillation
-  decay, comparing the essential oscillations of such a function on two concentric balls.
-* `exists_ae_value_mem_Icc_add_mul_rpow_mul_add_of_forall_ae_abs_sub_le_drift`: the interior
-  oscillation estimate for a function within `ρ^γ A` of a homogeneous solution on every ball
-  `B(x₀, ρ)`, `ρ ≤ R`.
-* `exists_holderOnWith_preciseRepresentative_of_forall_ae_abs_sub_le_drift`: the Hölder
-  continuity of the precise representative of such a function, with every exponent `α < α₀` with
-  `α ≤ γ`.
-* `exists_ae_abs_value_le_mul_add_of_ae_abs_sub_le`,
-  `exists_ae_value_mem_Icc_add_mul_rpow_mul_add_of_forall_ae_abs_sub_le` and
-  `exists_holderOnWith_preciseRepresentative_of_forall_ae_abs_sub_le`: the same without a drift.
-  One step of oscillation decay without a drift is
-  `exists_essSup_sub_essInf_le_mul_rpow_mul_add_of_ae_abs_sub_le_drift` at `b = 0`, `σ = 0`.
+* {forward (full := TauCeti.PDE.ae_abs_le_mul_add_of_ae_abs_sub_le_of_ae_abs_le)}`ae_abs_le_mul_add_of_ae_abs_sub_le_of_ae_abs_le`:
+  a bound $`|g| \le D_0 R^{-n/2} \|g\|_{L^2(B_R)}` on $`B_{R/2}` passes to every $`u` with
+  $`|u - g| \le W` on $`B_R`, as $`|u| \le D (R^{-n/2} \|u\|_{L^2(B_R)} + W)`.
+* {forward (full := TauCeti.PDE.exists_ae_abs_value_le_mul_add_of_ae_abs_sub_le_lowerOrder)}`exists_ae_abs_value_le_mul_add_of_ae_abs_sub_le_lowerOrder`:
+  local boundedness of a function within $`W` of a solution of the homogeneous equation, with a
+  drift and a nonnegative mass term, $`|u| \le D (R^{-n/2} \|u\|_{L^2(B_R)} + W)` on $`B_{R/2}`.
+* {forward (full := TauCeti.PDE.exists_ae_abs_value_le_mul_add_of_ae_abs_sub_le_lowerOrder_of_mul_sq_le)}`exists_ae_abs_value_le_mul_add_of_ae_abs_sub_le_lowerOrder_of_mul_sq_le`:
+  the same for a mass term of either sign, on balls with $`\beta R \le \sigma \lambda` and
+  $`\gamma R^2 \le \sigma \lambda`.
+* {forward (full := TauCeti.PDE.exists_essSup_sub_essInf_le_mul_rpow_mul_add_of_ae_abs_sub_le_drift)}`exists_essSup_sub_essInf_le_mul_rpow_mul_add_of_ae_abs_sub_le_drift`:
+  one step of oscillation decay, comparing the essential oscillations of such a function on two
+  concentric balls.
+* {forward (full := TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_add_of_forall_ae_abs_sub_le_drift)}`exists_ae_value_mem_Icc_add_mul_rpow_mul_add_of_forall_ae_abs_sub_le_drift`:
+  the interior oscillation estimate for a function within $`\rho^{\gamma} A` of a homogeneous
+  solution on every ball $`B(x_0, \rho)`, $`\rho \le R`.
+* {forward (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_forall_ae_abs_sub_le_drift)}`exists_holderOnWith_preciseRepresentative_of_forall_ae_abs_sub_le_drift`:
+  the Hölder continuity of the precise representative of such a function, with every exponent
+  $`\alpha < \alpha_0` with $`\alpha \le \gamma`.
+* {forward (full := TauCeti.PDE.exists_ae_abs_value_le_mul_add_of_ae_abs_sub_le)}`exists_ae_abs_value_le_mul_add_of_ae_abs_sub_le`,
+  {forward (full := TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_add_of_forall_ae_abs_sub_le)}`exists_ae_value_mem_Icc_add_mul_rpow_mul_add_of_forall_ae_abs_sub_le`
+  and
+  {forward (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_forall_ae_abs_sub_le)}`exists_holderOnWith_preciseRepresentative_of_forall_ae_abs_sub_le`:
+  the same without a drift. One step of oscillation decay without a drift is
+  {forward (full := TauCeti.PDE.exists_essSup_sub_essInf_le_mul_rpow_mul_add_of_ae_abs_sub_le_drift)}`exists_essSup_sub_essInf_le_mul_rpow_mul_add_of_ae_abs_sub_le_drift`
+  at $`b = 0`, $`\sigma = 0`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorems 8.22 and 8.24, and Lemma 8.23.
-* Q. Han, F. Lin, *Elliptic Partial Differential Equations*, Chapter 4.
+* Q. Han, F. Lin, _Elliptic Partial Differential Equations_, Chapter 4.
 * M. Giaquinta, *Multiple Integrals in the Calculus of Variations and Nonlinear Elliptic
   Systems*, Chapter III, Lemma 2.1.
 -/
@@ -92,11 +101,12 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpac
 namespace PDE
 
 omit [DecidableEq ι] in
-/-- A bound by the scaled `L²` norm passes to a function within `W` of the bounded one: if
-`|g| ≤ D₀ R^(-n/2) ‖g‖_{L²(B(x₀, R))}` almost everywhere on `B(x₀, R/2)` and `|u - g| ≤ W` almost
-everywhere on `B(x₀, R)`, then almost everywhere on `B(x₀, R/2)`
+/-- A bound by the scaled $`L^2` norm passes to a function within {lean}`W` of the bounded one: if
+$`|g| \le D_0 R^{-n/2} \|g\|_{L^2(B(x_0, R))}` almost everywhere on $`B(x_0, R/2)` and
+$`|u - g| \le W` almost everywhere on $`B(x_0, R)`, then almost everywhere on $`B(x_0, R/2)`
 
-`|u| ≤ max (√2 D₀) (√2 D₀ |B(0, 1)|^(1/2) + 1) (R^(-n/2) ‖u‖_{L²(B(x₀, R))} + W)`. -/
+$`|u| \le \max (\sqrt{2} D_0) (\sqrt{2} D_0 |B(0, 1)|^{1/2} + 1) (R^{-n/2} \|u\|_{L^2(B(x_0, R))} + W)`.
+-/
 theorem ae_abs_le_mul_add_of_ae_abs_sub_le_of_ae_abs_le {u g : EuclideanSpace ℝ ι → ℝ}
     {x₀ : EuclideanSpace ℝ ι} {R W D₀ : ℝ} (hD₀ : 0 ≤ D₀) (hR : 0 < R)
     (hu : Integrable (fun x => u x ^ 2) (mu.restrict (ball x₀ R)))
@@ -132,19 +142,22 @@ theorem ae_abs_le_mul_add_of_ae_abs_sub_le_of_ae_abs_le {u g : EuclideanSpace �
         exacts [le_max_left _ _, le_max_right _ _]
     _ = _ := by ring
 
-/-- **Local boundedness near a solution of the homogeneous equation with lower-order terms.** Let
-`n ≥ 1` be the dimension and fix a bound `σ` for `βR/λ`. There is `D > 0`, depending only on `λ`,
-`Λ`, `σ`, `n` and the normalization of `mu`, such that the following holds. Let `a` be measurable
-and uniformly elliptic on `Ω` with constants `λ, Λ`, let `b` be measurable with `‖b‖ ≤ β` on `Ω`,
-let `c` be measurable, bounded and nonnegative on `Ω`, let `B(x₀, R) ⊆ Ω` with `βR ≤ σλ`, and let
-`u ∈ H¹(Ω)` lie within `W` of a weak solution `h ∈ H¹(B)` of the homogeneous equation
-`-∂ᵢ(aⁱʲ ∂ⱼh) + bⁱ ∂ᵢh + c h = 0` on `B = B(x₀, R)`, that is `|u - h| ≤ W` almost everywhere on
-`B`. Then almost everywhere on `B(x₀, R/2)`
+/-- *Local boundedness near a solution of the homogeneous equation with lower-order terms.* Let
+$`n \ge 1` be the dimension and fix a bound {lean}`σ` for $`\beta R/\lambda`. There is $`D > 0`,
+depending only on $`\lambda`, $`\Lambda`, {lean}`σ`, $`n` and the normalization of {lean}`mu`, such
+that the following holds. Let $`a` be measurable and uniformly elliptic on $`\Omega` with constants
+$`\lambda, \Lambda`, let $`b` be measurable with $`\|b\| \le \beta` on $`\Omega`, let $`c` be
+measurable, bounded and nonnegative on $`\Omega`, let $`B(x_0, R) \subseteq \Omega` with
+$`\beta R \le \sigma \lambda`, and let $`u \in H^1(\Omega)` lie within $`W` of a weak solution
+$`h \in H^1(B)` of the homogeneous equation
+$`-\partial_i(a^{ij} \partial_j h) + b^i \partial_i h + c h = 0` on $`B = B(x_0, R)`, that is
+$`|u - h| \le W` almost everywhere on $`B`. Then almost everywhere on $`B(x_0, R/2)`
 
-`|u| ≤ D (R^(-n/2) ‖u‖_{L²(B(x₀, R))} + W)`.
+$`|u| \le D (R^{-n/2} \|u\|_{L^2(B(x_0, R))} + W)`.
 
-The constant does not depend on the bound of `c`. For `W = 0` this is
-`TauCeti.PDE.exists_ae_abs_value_le_mul_pow_mul_rpow_mul_sqrt_setIntegral_lowerOrder_of_nonneg`. -/
+The constant does not depend on the bound of $`c`. For $`W = 0` this is
+{name}`TauCeti.PDE.exists_ae_abs_value_le_mul_pow_mul_rpow_mul_sqrt_setIntegral_lowerOrder_of_nonneg`.
+-/
 theorem exists_ae_abs_value_le_mul_add_of_ae_abs_sub_le_lowerOrder [Nonempty ι] {lam Lam : ℝ}
     (σ : ℝ) :
     ∃ D : ℝ, 0 < D ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -193,20 +206,22 @@ theorem exists_ae_abs_value_le_mul_add_of_ae_abs_sub_le_lowerOrder [Nonempty ι]
     (((Lp.memLp (W1p.value u)).integrable_sq).mono_measure (Measure.restrict_mono hball le_rfl))
     hgbound hug
 
-/-- **Local boundedness near a solution of the homogeneous equation with a mass coefficient of
-either sign.** Let `n ≥ 1` be the dimension and fix a bound `σ` for `βR/λ` and `γR²/λ`. There is
-`D > 0`, depending only on `λ`, `Λ`, `σ`, `n` and the normalization of `mu`, such that the
-following holds. Let `a` be measurable and uniformly elliptic on `Ω` with constants `λ, Λ`, let
-`b` and `c` be measurable with `‖b‖ ≤ β` and `|c| ≤ γ` on `Ω`, `c` of either sign, let
-`B(x₀, R) ⊆ Ω` with `βR ≤ σλ` and `γR² ≤ σλ`, and let `u ∈ H¹(Ω)` lie within `W` of a weak
-solution `h ∈ H¹(B)` of the homogeneous equation `-∂ᵢ(aⁱʲ ∂ⱼh) + bⁱ ∂ᵢh + c h = 0` on
-`B = B(x₀, R)`, that is `|u - h| ≤ W` almost everywhere on `B`. Then almost everywhere on
-`B(x₀, R/2)`
+/-- *Local boundedness near a solution of the homogeneous equation with a mass coefficient of either
+sign.* Let $`n \ge 1` be the dimension and fix a bound {lean}`σ` for $`\beta R/\lambda` and
+$`\gamma R^2/\lambda`. There is $`D > 0`, depending only on $`\lambda`, $`\Lambda`, {lean}`σ`, $`n`
+and the normalization of {lean}`mu`, such that the following holds. Let $`a` be measurable and
+uniformly elliptic on $`\Omega` with constants $`\lambda, \Lambda`, let $`b` and $`c` be measurable
+with $`\|b\| \le \beta` and $`|c| \le \gamma` on $`\Omega`, $`c` of either sign, let
+$`B(x_0, R) \subseteq \Omega` with $`\beta R \le \sigma \lambda` and
+$`\gamma R^2 \le \sigma \lambda`, and let $`u \in H^1(\Omega)` lie within $`W` of a weak solution
+$`h \in H^1(B)` of the homogeneous equation
+$`-\partial_i(a^{ij} \partial_j h) + b^i \partial_i h + c h = 0` on $`B = B(x_0, R)`, that is
+$`|u - h| \le W` almost everywhere on $`B`. Then almost everywhere on $`B(x_0, R/2)`
 
-`|u| ≤ D (R^(-n/2) ‖u‖_{L²(B(x₀, R))} + W)`.
+$`|u| \le D (R^{-n/2} \|u\|_{L^2(B(x_0, R))} + W)`.
 
-For `c ≥ 0` this holds without the condition on `γ`:
-`TauCeti.PDE.exists_ae_abs_value_le_mul_add_of_ae_abs_sub_le_lowerOrder`. -/
+For $`c \ge 0` this holds without the condition on $`\gamma`:
+{name}`TauCeti.PDE.exists_ae_abs_value_le_mul_add_of_ae_abs_sub_le_lowerOrder`. -/
 theorem exists_ae_abs_value_le_mul_add_of_ae_abs_sub_le_lowerOrder_of_mul_sq_le [Nonempty ι]
     {lam Lam : ℝ} (σ : ℝ) :
     ∃ D : ℝ, 0 < D ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -261,18 +276,20 @@ theorem exists_ae_abs_value_le_mul_add_of_ae_abs_sub_le_lowerOrder_of_mul_sq_le 
     (((Lp.memLp (W1p.value u)).integrable_sq).mono_measure (Measure.restrict_mono hball le_rfl))
     hgbound hug
 
-/-- **Local boundedness near a solution of the homogeneous equation.** Let `n ≥ 1` be the
-dimension. There is `D > 0`, depending only on `λ`, `Λ`, `n` and the normalization of `mu`, such
-that the following holds. Let `a` be measurable and uniformly elliptic on `Ω` with constants
-`λ, Λ`, let `B(x₀, R) ⊆ Ω`, and let `u ∈ H¹(Ω)` lie within `W` of a weak solution `h ∈ H¹(B)` of
-the homogeneous equation `-∂ᵢ(aⁱʲ ∂ⱼh) = 0` on `B = B(x₀, R)`, that is `|u - h| ≤ W` almost
-everywhere on `B`. Then almost everywhere on `B(x₀, R/2)`
+/-- *Local boundedness near a solution of the homogeneous equation.* Let $`n \ge 1` be the
+dimension. There is $`D > 0`, depending only on $`\lambda`, $`\Lambda`, $`n` and the normalization
+of {lean}`mu`, such that the following holds. Let $`a` be measurable and uniformly elliptic on
+$`\Omega` with constants $`\lambda, \Lambda`, let $`B(x_0, R) \subseteq \Omega`, and let
+$`u \in H^1(\Omega)` lie within $`W` of a weak solution $`h \in H^1(B)` of the homogeneous equation
+$`-\partial_i(a^{ij} \partial_j h) = 0` on $`B = B(x_0, R)`, that is $`|u - h| \le W` almost
+everywhere on $`B`. Then almost everywhere on $`B(x_0, R/2)`
 
-`|u| ≤ D (R^(-n/2) ‖u‖_{L²(B(x₀, R))} + W)`.
+$`|u| \le D (R^{-n/2} \|u\|_{L^2(B(x_0, R))} + W)`.
 
-This is the case `b = 0`, `c = 0` of
-`TauCeti.PDE.exists_ae_abs_value_le_mul_add_of_ae_abs_sub_le_lowerOrder`; for `W = 0` it is
-`TauCeti.PDE.exists_ae_abs_value_le_mul_rpow_mul_sqrt_setIntegral`. -/
+This is the case $`b = 0`, $`c = 0` of
+{name}`TauCeti.PDE.exists_ae_abs_value_le_mul_add_of_ae_abs_sub_le_lowerOrder`; for $`W = 0` it is
+{name (scope := "TauCeti.Analysis.PDE.Regularity.LocalBoundedness.Basic")}`TauCeti.PDE.exists_ae_abs_value_le_mul_rpow_mul_sqrt_setIntegral`.
+-/
 theorem exists_ae_abs_value_le_mul_add_of_ae_abs_sub_le [Nonempty ι] {lam Lam : ℝ} :
     ∃ D : ℝ, 0 < D ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
       {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {u : W1p mu Omega 2} {x₀ : EuclideanSpace ℝ ι}
@@ -293,19 +310,23 @@ theorem exists_ae_abs_value_le_mul_add_of_ae_abs_sub_le [Nonempty ι] {lam Lam :
     aestronglyMeasurable_const aestronglyMeasurable_const (fun _ _ => by simp) (fun _ _ => by simp)
     (fun _ _ => le_rfl) hg hug hR hball (by simp)⟩
 
-/-- **One step of oscillation decay near a solution of the homogeneous equation with a drift.**
-Let `n ≥ 1` be the dimension and fix a bound `σ` for `βρ/λ`. There are `α ∈ (0, 1]` and
-`C, K > 0`, depending only on `λ`, `Λ`, `σ`, `n` and the normalization of `mu`, such that the
-following holds. Let `a` be measurable and uniformly elliptic on `Ω` with constants `λ, Λ`, let `b`
-be measurable with `‖b‖ ≤ β` on `Ω`, let `B(x₀, ρ) ⊆ Ω` with `βρ ≤ σλ`, and let `u ∈ H¹(Ω)` be
-essentially bounded on `B(x₀, ρ)` and lie within `W` of a weak solution `h ∈ H¹(B(x₀, ρ))` of the
-homogeneous equation `-∂ᵢ(aⁱʲ ∂ⱼh) + bⁱ ∂ᵢh = 0` there. If `0 < s ≤ ρ`, then the essential
-oscillations `osc_s` and `osc_ρ` of `u` on `B(x₀, s)` and `B(x₀, ρ)` satisfy
+/-- *One step of oscillation decay near a solution of the homogeneous equation with a drift.* Let
+$`n \ge 1` be the dimension and fix a bound {lean}`σ` for $`\beta \rho/\lambda`. There are
+$`\alpha \in (0, 1]` and $`C, K > 0`, depending only on $`\lambda`, $`\Lambda`, {lean}`σ`, $`n` and
+the normalization of {lean}`mu`, such that the following holds. Let $`a` be measurable and uniformly
+elliptic on $`\Omega` with constants $`\lambda, \Lambda`, let $`b` be measurable with
+$`\|b\| \le \beta` on $`\Omega`, let $`B(x_0, \rho) \subseteq \Omega` with
+$`\beta \rho \le \sigma \lambda`, and let $`u \in H^1(\Omega)` be essentially bounded on
+$`B(x_0, \rho)` and lie within $`W` of a weak solution $`h \in H^1(B(x_0, \rho))` of the homogeneous
+equation $`-\partial_i(a^{ij} \partial_j h) + b^i \partial_i h = 0` there. If $`0 < s \le \rho`,
+then the essential oscillations $`\operatorname{osc}_s` and $`\operatorname{osc}_\rho` of $`u` on
+$`B(x_0, s)` and $`B(x_0, \rho)` satisfy
 
-`osc_s ≤ C (s/ρ)^α osc_ρ + K W`.
+$`\operatorname{osc}_s \le C (s/\rho)^{\alpha} \operatorname{osc}_\rho + K W`.
 
-For `W = 0` this is the oscillation decay
-`TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_sub_drift` of the homogeneous equation. -/
+For $`W = 0` this is the oscillation decay
+{name}`TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_sub_drift` of the homogeneous equation.
+-/
 theorem exists_essSup_sub_essInf_le_mul_rpow_mul_add_of_ae_abs_sub_le_drift [Nonempty ι]
     {lam Lam : ℝ} (σ : ℝ) :
     ∃ α C K : ℝ, 0 < α ∧ α ≤ 1 ∧ 0 < C ∧ 0 < K ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -364,23 +385,25 @@ theorem exists_essSup_sub_essInf_le_mul_rpow_mul_add_of_ae_abs_sub_le_drift [Non
     _ = C₀ * (s / ρ) ^ α₀ * (m₁ - m) + (2 * (C₀ * (s / ρ) ^ α₀) + 2) * W := by ring
     _ ≤ C₀ * (s / ρ) ^ α₀ * (m₁ - m) + (2 * C₀ + 2) * W := by gcongr
 
-/-- **De Giorgi's interior oscillation estimate near solutions of the homogeneous equation with
-a drift.** Let `n ≥ 1` be the dimension and fix a bound `σ` for `βR/λ`. There is an exponent
-`α₀ ∈ (0, 1]`, depending only on `λ`, `Λ`, `σ`, `n` and the normalization of `mu`, with the
-following property. For every `γ` and every `0 < α < α₀` with `α ≤ γ` there is `C > 0`, depending
-only on these quantities and on `γ` and `α`, such that the following holds. Let `a` be measurable
-and uniformly elliptic on `Ω` with constants `λ, Λ`, let `b` be measurable with `‖b‖ ≤ β` on `Ω`,
-let `B(x₀, R) ⊆ Ω` with `βR ≤ σλ`, and let `u ∈ H¹(Ω)` lie within `ρ^γ A` of a weak solution of the
-homogeneous equation `-∂ᵢ(aⁱʲ ∂ⱼh) + bⁱ ∂ᵢh = 0` on `B(x₀, ρ)`, for every `0 < ρ ≤ R`. If
-`0 < s ≤ R/2`, then almost everywhere on `B(x₀, s)` the function `u` takes values in an interval
-of length
+/-- *De Giorgi's interior oscillation estimate near solutions of the homogeneous equation with a
+drift.* Let $`n \ge 1` be the dimension and fix a bound {lean}`σ` for $`\beta R/\lambda`. There is
+an exponent $`\alpha_0 \in (0, 1]`, depending only on $`\lambda`, $`\Lambda`, {lean}`σ`, $`n` and
+the normalization of {lean}`mu`, with the following property. For every $`\gamma` and every
+$`0 < \alpha < \alpha_0` with $`\alpha \le \gamma` there is $`C > 0`, depending only on these
+quantities and on $`\gamma` and $`\alpha`, such that the following holds. Let $`a` be measurable and
+uniformly elliptic on $`\Omega` with constants $`\lambda, \Lambda`, let $`b` be measurable with
+$`\|b\| \le \beta` on $`\Omega`, let $`B(x_0, R) \subseteq \Omega` with
+$`\beta R \le \sigma \lambda`, and let $`u \in H^1(\Omega)` lie within $`\rho^{\gamma} A` of a weak
+solution of the homogeneous equation $`-\partial_i(a^{ij} \partial_j h) + b^i \partial_i h = 0` on
+$`B(x_0, \rho)`, for every $`0 < \rho \le R`. If $`0 < s \le R/2`, then almost everywhere on
+$`B(x_0, s)` the function $`u` takes values in an interval of length
 
-`C (s / R)^α (R^(-n/2) ‖u‖_{L²(B(x₀, R))} + R^γ A)`.
+$`C (s / R)^{\alpha} (R^{-n/2} \|u\|_{L^2(B(x_0, R))} + R^{\gamma} A)`.
 
-The exponent `α₀` is that of the oscillation decay of the homogeneous equation, so it does not
-depend on `γ`: the comparison costs only an arbitrarily small part of it, and nothing below `γ`.
-For `A = 0` this is the form of
-`TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_rpow_mul_sqrt_setIntegral_drift`. -/
+The exponent $`\alpha_0` is that of the oscillation decay of the homogeneous equation, so it does
+not depend on $`\gamma`: the comparison costs only an arbitrarily small part of it, and nothing
+below $`\gamma`. For $`A = 0` this is the form of
+{name}`TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_rpow_mul_sqrt_setIntegral_drift`. -/
 theorem exists_ae_value_mem_Icc_add_mul_rpow_mul_add_of_forall_ae_abs_sub_le_drift [Nonempty ι]
     {lam Lam : ℝ} (σ : ℝ) :
     ∃ α₀ : ℝ, 0 < α₀ ∧ α₀ ≤ 1 ∧ ∀ {γ α : ℝ}, 0 < α → α < α₀ → α ≤ γ →
@@ -450,19 +473,21 @@ theorem exists_ae_value_mem_Icc_add_mul_rpow_mul_add_of_forall_ae_abs_sub_le_dri
   filter_upwards [ae_le_essSup hb₁, ae_essInf_le hb₂] with x hx₁ hx₂
   exact ⟨hx₂, by linarith only [hφs, hx₁]⟩
 
-/-- **De Giorgi's interior oscillation estimate near solutions of the homogeneous equation.** Let
-`n ≥ 1` be the dimension. There is an exponent `α₀ ∈ (0, 1]`, depending only on `λ`, `Λ`, `n` and
-the normalization of `mu`, with the following property. For every `γ` and every `0 < α < α₀` with
-`α ≤ γ` there is `C > 0`, depending only on these quantities and on `γ` and `α`, such that the
-following holds. Let `a` be measurable and uniformly elliptic on `Ω` with constants `λ, Λ`, let
-`B(x₀, R) ⊆ Ω`, and let `u ∈ H¹(Ω)` lie within `ρ^γ A` of a weak solution of the homogeneous
-equation on `B(x₀, ρ)`, for every `0 < ρ ≤ R`. If `0 < s ≤ R/2`, then almost everywhere on
-`B(x₀, s)` the function `u` takes values in an interval of length
+/-- *De Giorgi's interior oscillation estimate near solutions of the homogeneous equation.* Let
+$`n \ge 1` be the dimension. There is an exponent $`\alpha_0 \in (0, 1]`, depending only on
+$`\lambda`, $`\Lambda`, $`n` and the normalization of {lean}`mu`, with the following property. For
+every $`\gamma` and every $`0 < \alpha < \alpha_0` with $`\alpha \le \gamma` there is $`C > 0`,
+depending only on these quantities and on $`\gamma` and $`\alpha`, such that the following holds.
+Let $`a` be measurable and uniformly elliptic on $`\Omega` with constants $`\lambda, \Lambda`, let
+$`B(x_0, R) \subseteq \Omega`, and let $`u \in H^1(\Omega)` lie within $`\rho^{\gamma} A` of a weak
+solution of the homogeneous equation on $`B(x_0, \rho)`, for every $`0 < \rho \le R`. If
+$`0 < s \le R/2`, then almost everywhere on $`B(x_0, s)` the function $`u` takes values in an
+interval of length
 
-`C (s / R)^α (R^(-n/2) ‖u‖_{L²(B(x₀, R))} + R^γ A)`.
+$`C (s / R)^{\alpha} (R^{-n/2} \|u\|_{L^2(B(x_0, R))} + R^{\gamma} A)`.
 
-This is the case `b = 0` of
-`TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_add_of_forall_ae_abs_sub_le_drift`. -/
+This is the case $`b = 0` of
+{name}`TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_add_of_forall_ae_abs_sub_le_drift`. -/
 theorem exists_ae_value_mem_Icc_add_mul_rpow_mul_add_of_forall_ae_abs_sub_le [Nonempty ι]
     {lam Lam : ℝ} :
     ∃ α₀ : ℝ, 0 < α₀ ∧ α₀ ≤ 1 ∧ ∀ {γ α : ℝ}, 0 < α → α < α₀ → α ≤ γ →
@@ -487,23 +512,26 @@ theorem exists_ae_value_mem_Icc_add_mul_rpow_mul_add_of_forall_ae_abs_sub_le [No
   exact ⟨C, hC, fun h ha happrox hs hsR hball => hmain (beta := 0) h ha
     aestronglyMeasurable_const (fun _ _ => by simp) happrox hs hsR hball (by simp)⟩
 
-/-- **Hölder continuity near solutions of the homogeneous equation with a drift.** Let `n ≥ 1` be
-the dimension and fix a bound `σ` for `βR/λ`. There is an exponent `α₀ ∈ (0, 1]`, depending only on
-`λ`, `Λ`, `σ`, `n` and the normalization of the additive Haar measure `mu`, with the following
-property. For every `γ` and every `0 < α < α₀` with `α ≤ γ` there is `C > 0`, depending only on
-these quantities and on `γ` and `α`, such that the following holds. Let `a` be measurable and
-uniformly elliptic on `Ω` with constants `λ, Λ`, let `b` be measurable with `‖b‖ ≤ β` on `Ω`, let
-the closed `R`-thickening of a set `K` lie in `Ω` with `βR ≤ σλ`, and let `u ∈ H¹(Ω)` lie within
-`ρ^γ A` of a weak solution of the homogeneous equation `-∂ᵢ(aⁱʲ ∂ⱼh) + bⁱ ∂ᵢh = 0` on `B(x, ρ)`,
-for every `x ∈ K` and every `0 < ρ ≤ R`. Then the precise representative of `u` is Hölder
-continuous on `K` with exponent `α` and constant
+/-- *Hölder continuity near solutions of the homogeneous equation with a drift.* Let $`n \ge 1` be
+the dimension and fix a bound {lean}`σ` for $`\beta R/\lambda`. There is an exponent
+$`\alpha_0 \in (0, 1]`, depending only on $`\lambda`, $`\Lambda`, {lean}`σ`, $`n` and the
+normalization of the additive Haar measure {lean}`mu`, with the following property. For every
+$`\gamma` and every $`0 < \alpha < \alpha_0` with $`\alpha \le \gamma` there is $`C > 0`, depending
+only on these quantities and on $`\gamma` and $`\alpha`, such that the following holds. Let $`a` be
+measurable and uniformly elliptic on $`\Omega` with constants $`\lambda, \Lambda`, let $`b` be
+measurable with $`\|b\| \le \beta` on $`\Omega`, let the closed $`R`-thickening of a set $`K` lie in
+$`\Omega` with $`\beta R \le \sigma \lambda`, and let $`u \in H^1(\Omega)` lie within
+$`\rho^{\gamma} A` of a weak solution of the homogeneous equation
+$`-\partial_i(a^{ij} \partial_j h) + b^i \partial_i h = 0` on $`B(x, \rho)`, for every $`x \in K`
+and every $`0 < \rho \le R`. Then the precise representative of $`u` is Hölder continuous on $`K`
+with exponent $`\alpha` and constant
 
-`C R^(-α) (R^(-n/2) ‖u‖_{L²(Ω)} + R^γ A)`.
+$`C R^{-\alpha} (R^{-n/2} \|u\|_{L^2(\Omega)} + R^{\gamma} A)`.
 
-This is the common form of De Giorgi's theorem for equations with lower-order terms and a
-right-hand side: splitting off the right-hand side on each ball supplies the hypothesis, with `γ`
-the Morrey gain of the datum and `A` a multiple of its norm. The exponent `α₀` is that of the
-oscillation decay of the homogeneous equation, so it does not depend on `γ`. -/
+This is the common form of De Giorgi's theorem for equations with lower-order terms and a right-hand
+side: splitting off the right-hand side on each ball supplies the hypothesis, with $`\gamma` the
+Morrey gain of the datum and $`A` a multiple of its norm. The exponent $`\alpha_0` is that of the
+oscillation decay of the homogeneous equation, so it does not depend on $`\gamma`. -/
 theorem exists_holderOnWith_preciseRepresentative_of_forall_ae_abs_sub_le_drift [Nonempty ι]
     {lam Lam : ℝ} (σ : ℝ) :
     ∃ α₀ : ℝ, 0 < α₀ ∧ α₀ ≤ 1 ∧ ∀ {γ : ℝ} {α : ℝ≥0}, 0 < α → (α : ℝ) < α₀ → (α : ℝ) ≤ γ →
@@ -582,21 +610,23 @@ theorem exists_holderOnWith_preciseRepresentative_of_forall_ae_abs_sub_le_drift 
     rw [← hNdef]
     exact NNReal.max_two_mul_le_toNNReal hα1 hR hC₀.le hD.le hN0 hC hM hρ
 
-/-- **Hölder continuity near solutions of the homogeneous equation.** Let `n ≥ 1` be the
-dimension. There is an exponent `α₀ ∈ (0, 1]`, depending only on `λ`, `Λ`, `n` and the
-normalization of the additive Haar measure `mu`, with the following property. For every `γ` and
-every `0 < α < α₀` with `α ≤ γ` there is `C > 0`, depending only on these quantities and on `γ` and
-`α`, such that the following holds. Let `a` be measurable and uniformly elliptic on `Ω` with
-constants `λ, Λ`, let the closed `R`-thickening of a set `K` lie in `Ω`, and let `u ∈ H¹(Ω)` lie
-within `ρ^γ A` of a weak solution of the homogeneous equation `-∂ᵢ(aⁱʲ ∂ⱼh) = 0` on `B(x, ρ)`, for
-every `x ∈ K` and every `0 < ρ ≤ R`. Then the precise representative of `u` is Hölder continuous
-on `K` with exponent `α` and constant
+/-- *Hölder continuity near solutions of the homogeneous equation.* Let $`n \ge 1` be the dimension.
+There is an exponent $`\alpha_0 \in (0, 1]`, depending only on $`\lambda`, $`\Lambda`, $`n` and the
+normalization of the additive Haar measure {lean}`mu`, with the following property. For every
+$`\gamma` and every $`0 < \alpha < \alpha_0` with $`\alpha \le \gamma` there is $`C > 0`, depending
+only on these quantities and on $`\gamma` and $`\alpha`, such that the following holds. Let $`a` be
+measurable and uniformly elliptic on $`\Omega` with constants $`\lambda, \Lambda`, let the closed
+$`R`-thickening of a set $`K` lie in $`\Omega`, and let $`u \in H^1(\Omega)` lie within
+$`\rho^{\gamma} A` of a weak solution of the homogeneous equation
+$`-\partial_i(a^{ij} \partial_j h) = 0` on $`B(x, \rho)`, for every $`x \in K` and every
+$`0 < \rho \le R`. Then the precise representative of $`u` is Hölder continuous on $`K` with
+exponent $`\alpha` and constant
 
-`C R^(-α) (R^(-n/2) ‖u‖_{L²(Ω)} + R^γ A)`.
+$`C R^{-\alpha} (R^{-n/2} \|u\|_{L^2(\Omega)} + R^{\gamma} A)`.
 
-This is the case `b = 0` of
-`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_forall_ae_abs_sub_le_drift`, the common
-form of De Giorgi's theorem for equations with a right-hand side. -/
+This is the case $`b = 0` of
+{name}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_forall_ae_abs_sub_le_drift`, the
+common form of De Giorgi's theorem for equations with a right-hand side. -/
 theorem exists_holderOnWith_preciseRepresentative_of_forall_ae_abs_sub_le [Nonempty ι]
     {lam Lam : ℝ} :
     ∃ α₀ : ℝ, 0 < α₀ ∧ α₀ ≤ 1 ∧ ∀ {γ : ℝ} {α : ℝ≥0}, 0 < α → (α : ℝ) < α₀ → (α : ℝ) ≤ γ →

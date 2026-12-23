@@ -17,190 +17,215 @@ import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.Analysis.InnerProductSpace.HodgeStar.Kahler.Codifferential
 import TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.Curvature
 import TauCeti.LinearAlgebra.CliffordAlgebra.Bivector.OrthonormalBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Laplacian of the Hermitian part of the curvature, and a barrier for flat limits
 
-Let `V = ℂ_base × ℂ_normal` be flat four-space with a constant orthogonal complex structure `J`
-and Kähler form `ω`, and let `(b, α u₀)` solve the flat large-parameter Seiberg–Witten equations
-of `TauCeti.Analysis.PDE.SeibergWitten.FlatLimit` with a forcing `η`, with `u₀` a constant unit
-spinor on the canonical line and real curvature `F = -db`:
+Let $`V = \mathbb{C}_{\mathrm{base}} \times \mathbb{C}_{\mathrm{normal}}` be flat four-space with a
+constant orthogonal complex structure $`J` and Kähler form $`\omega`, and let $`(b, \alpha u_0)`
+solve the flat large-parameter Seiberg–Witten equations of
+{module}`TauCeti.Analysis.PDE.SeibergWitten.FlatLimit` with a forcing $`\eta`, with $`u_0` a
+constant unit spinor on the canonical line and real curvature $`F = -db`:
 
-`∑ₖ c(eₖ) ∇_{eₖ}(α u₀) = 0`,  `F + ⋆F = (r / 4) ω - q(√r α u₀) - η`.
+$`\sum_k c(e_k) \nabla_{e_k}(\alpha u_0) = 0`,
+$`F + \star F = (r / 4) \omega - q(\sqrt{r} \alpha u_0) - \eta`.
 
-The Hermitian part `B(v, v) = F(v, J v)` of `F` (`TauCeti.AlmostComplexStructure.hermitianForm`)
-has least eigenvalue `⟪ω, F⟫ / 2 - |F⁻| / √2`, so a lower bound on `B` bounds the anti-self-dual
-curvature; for solutions at large `r` this is Taubes's refined curvature estimate. The minimum
-principle for the least eigenvalue of `B` (Hamilton's maximum principle for symmetric tensors)
-gives such a bound from a differential inequality for `B` at its eigenvectors. This file proves
-that inequality, as an identity, in the flat model:
+The Hermitian part $`B(v, v) = F(v, J(v))` of $`F`
+({name}`TauCeti.AlmostComplexStructure.hermitianForm`) has least eigenvalue
+$`\langle \omega, F \rangle / 2 - |F^-| / \sqrt{2}`, so a lower bound on $`B` bounds the
+anti-self-dual curvature; for solutions at large $`r` this is Taubes's refined curvature estimate.
+The minimum principle for the least eigenvalue of $`B` (Hamilton's maximum principle for symmetric
+tensors) gives such a bound from a differential inequality for $`B` at its eigenvectors. This file
+proves that inequality, as an identity, in the flat model:
 
-`Δ (B(v, v)) = (r / 2) |α|² B(v, v) - r |∇_v α|² + (d δ η)(v, J v)`
+$`\Delta (B(v, v)) = (r / 2) |\alpha|^2 B(v, v) - r |\nabla_v \alpha|^2 + (d \delta \eta)(v, J(v))`
 
-for every vector `v`, where `δ` is the codifferential
-(`TauCeti.SeibergWitten.laplacian_hermitianForm_apply_self_eq_add_extDeriv_codifferential`). Without
-forcing this is `Δ (B(v, v)) = (r / 2) |α|² B(v, v) - r |∇_v α|²`
-(`TauCeti.SeibergWitten.laplacian_hermitianForm_apply_self_eq`).
+for every vector $`v`, where $`\delta` is the codifferential
+({forward}`TauCeti.SeibergWitten.laplacian_hermitianForm_apply_self_eq_add_extDeriv_codifferential`).
+Without forcing this is $`\Delta (B(v, v)) = (r / 2) |\alpha|^2 B(v, v) - r |\nabla_v \alpha|^2`
+({forward}`TauCeti.SeibergWitten.laplacian_hermitianForm_apply_self_eq`).
 
 The identity combines three facts.
 
-* **The curvature equation.** A closed two-form in dimension four has `ΔF = -d δ (F + ⋆F)`
-  (`Orientation.laplacian_eq_neg_extDeriv_codifferential_of_add_formHodgeStar_eq`), and the
-  constant `(r / 4) ω` has no codifferential, so for every field of spinors `Ψ`
-  `Δ (B(v, v)) = (d δ (q(Ψ) + η))(v, J v)`
-  (`TauCeti.SeibergWitten.laplacian_hermitianForm_apply_self_eq_extDeriv_codifferential`). On the
-  canonical line `q(√r α u₀) = (r |α|² / 4) ω`
-  (`TauCeti.SeibergWitten.coe_quadraticTwoForm_sqrt_smul_of_cliffordProjection_apply_eq_self`),
-  and the flat Kähler identity `(d δ (g ω))(v, J v) = -(D²g(v, v) + D²g(J v, J v))`
-  (`TauCeti.AlmostComplexStructure.extDeriv_codifferential_smul_kahlerForm_apply_self`) turns the
-  part along `ω` into second derivatives of `|α|²`.
-* **The section is holomorphic.** The Dirac equation on the canonical line is `∂bar_a α = 0`
-  (`TauCeti.SeibergWitten.sum_covariantDeriv_smul_ι_apply_eq_zero_iff`), that is
-  `∇_{J w} α = i ∇_w α`. With the curvature of `∇`, `∇_v ∇_w - ∇_w ∇_v = i db(v, w)`
-  (`TauCeti.SeibergWitten.covariantDeriv_sub_swap`), this gives
-  `∇_v ∇_v α + ∇_{J v} ∇_{J v} α = db(v, J v) α` and `|∇_{J v} α| = |∇_v α|`, so
-  `D² |α|² (v, v) + D² |α|² (J v, J v) = 4 |∇_v α|² + 2 db(v, J v) |α|²`
-  (`TauCeti.SeibergWitten.fderiv_fderiv_norm_sq_add_eq_of_covariantDBar_eq_zero`).
-* Since `B(v, v) = -db(v, J v)`, substituting gives the identity.
+* *The curvature equation.* A closed two-form in dimension four has
+  $`\Delta F = -d \delta (F + \star F)`
+  ({name}`Orientation.laplacian_eq_neg_extDeriv_codifferential_of_add_formHodgeStar_eq`), and the
+  constant $`(r / 4) \omega` has no codifferential, so for every field of spinors $`\Psi`
+  $`\Delta (B(v, v)) = (d \delta (q(\Psi) + \eta))(v, J v)`
+  ({forward}`TauCeti.SeibergWitten.laplacian_hermitianForm_apply_self_eq_extDeriv_codifferential`).
+  On the canonical line $`q(\sqrt{r} \alpha u_0) = (r |\alpha|^2 / 4) \omega`
+  ({name}`TauCeti.SeibergWitten.coe_quadraticTwoForm_sqrt_smul_of_cliffordProjection_apply_eq_self`),
+  and the flat Kähler identity
+  $`(d \delta (g \omega))(v, J(v)) = -(D^2 g(v, v) + D^2 g(J(v), J(v)))`
+  ({name}`TauCeti.AlmostComplexStructure.extDeriv_codifferential_smul_kahlerForm_apply_self`) turns
+  the part along $`\omega` into second derivatives of $`|\alpha|^2`.
+* *The section is holomorphic.* The Dirac equation on the canonical line is
+  $`\bar\partial_a \alpha = 0`
+  ({name}`TauCeti.SeibergWitten.sum_covariantDeriv_smul_ι_apply_eq_zero_iff`), that is
+  $`\nabla_{J(w)} \alpha = i \nabla_w \alpha`. With the curvature of $`\nabla`,
+  $`\nabla_v \nabla_w - \nabla_w \nabla_v = i \, db(v, w)`
+  ({name}`TauCeti.SeibergWitten.covariantDeriv_sub_swap`), this gives
+  $`\nabla_v \nabla_v \alpha + \nabla_{J(v)} \nabla_{J(v)} \alpha = db(v, J(v)) \alpha` and
+  $`|\nabla_{J(v)} \alpha| = |\nabla_v \alpha|`, so
+  $`D^2 |\alpha|^2 (v, v) + D^2 |\alpha|^2 (J(v), J(v)) = 4 |\nabla_v \alpha|^2 + 2 \, db(v, J(v)) |\alpha|^2`
+  ({forward}`TauCeti.SeibergWitten.fderiv_fderiv_norm_sq_add_eq_of_covariantDBar_eq_zero`).
+* Since $`B(v, v) = -\operatorname{db}(v, J(v))`, substituting gives the identity.
 
-**Lower bounds.** Since `r |∇_v α|² ≥ 0`, without forcing the function `B(v, v)` is a supersolution
-of `Δ - (r / 2) |α|²`, and the minimum principle for the Hermitian part of a field of two-forms (in
-`TauCeti.Analysis.InnerProductSpace.HodgeStar.Kahler.MinimumPrinciple`) gives, over every compact
-set `K`, `B ≥ min m 0` on unit vectors if `B ≥ m` on unit vectors over the frontier of `K`
-(`TauCeti.SeibergWitten.min_mul_norm_sq_le_hermitianForm_apply_self_of_add_hodgeStar_eq`). At the
-zeros of `α` the coefficient `(r / 2) |α|²` vanishes, so the identity gives no strict inequality
-there; the weak minimum principle for a nonnegative potential (the theorem
-`min_mul_norm_sq_le_hermitianForm_apply_self_of_laplacian_add_fderiv_le_mul` in the namespace
-`TauCeti.AlmostComplexStructure`), proved with an exponential barrier, covers them, so the lower
-bound holds over every compact set, zeros of `α` included. With forcing, if `r > 0`, `k ≥ 0`,
-`(d δ η)(v, J v) ≤ k` for unit vectors and `|α|² ≥ a > 0` on `K`, the potential is at least
-`r a / 2` and absorbs the forcing: `B ≥ min m (-(2 k / (r a)))` on unit vectors over `K`
-(`TauCeti.SeibergWitten.min_mul_norm_sq_le_hermitianForm_apply_self_of_add_hodgeStar_eq_sub`). The
-bound is of order `1 / r` for forcing bounded in `C²`; near the zeros of `α` this argument does not
-absorb the forcing.
+*Lower bounds.* Since $`r |\nabla_v \alpha|^2 \ge 0`, without forcing the function $`B(v, v)` is a
+supersolution of $`\Delta - (r / 2) |\alpha|^2`, and the minimum principle for the Hermitian part of
+a field of two-forms (in
+{module}`TauCeti.Analysis.InnerProductSpace.HodgeStar.Kahler.MinimumPrinciple`) gives, over every
+compact set $`K`, $`B \ge \min m 0` on unit vectors if $`B \ge m` on unit vectors over the frontier
+of $`K`
+({forward}`TauCeti.SeibergWitten.min_mul_norm_sq_le_hermitianForm_apply_self_of_add_hodgeStar_eq`).
+At the zeros of $`\alpha` the coefficient $`(r / 2) |\alpha|^2` vanishes, so the identity gives no
+strict inequality there; the weak minimum principle for a nonnegative potential (the theorem
+{name (full := TauCeti.AlmostComplexStructure.min_mul_norm_sq_le_hermitianForm_apply_self_of_laplacian_add_fderiv_le_mul)}`min_mul_norm_sq_le_hermitianForm_apply_self_of_laplacian_add_fderiv_le_mul`
+in the namespace {name}`TauCeti.AlmostComplexStructure`), proved with an exponential barrier, covers
+them, so the lower bound holds over every compact set, zeros of $`\alpha` included. With forcing, if
+$`r > 0`, $`k \ge 0`, $`(d \delta \eta)(v, J v) \le k` for unit vectors and $`|\alpha|^2 \ge a > 0`
+on $`K`, the potential is at least $`r a / 2` and absorbs the forcing:
+$`B \ge \min m (-(2 k / (r a)))` on unit vectors over $`K`
+({forward}`TauCeti.SeibergWitten.min_mul_norm_sq_le_hermitianForm_apply_self_of_add_hodgeStar_eq_sub`).
+The bound is of order $`1 / r` for forcing bounded in $`C^2`; near the zeros of $`\alpha` this
+argument does not absorb the forcing.
 
-**Lower bounds through the zeros, with forcing.** Where `α` is small the potential cannot absorb the
-forcing, which is instead paid for by a barrier. If `K` lies in a ball of radius `R` about `y₀`,
-the function `B(v, v) + (k / 8) (R² - |y - y₀|²) |v|²` is at least `B(v, v)` on `K` and has
-Laplacian smaller by `k |v|²`, so it is a supersolution of `Δ - (r / 2) |α|²`, whose potential is
-nonnegative, and the weak minimum principle gives `B ≥ min m 0 - k R² / 8` on unit vectors over `K`,
-whatever the size of `α` and of `r`
-(`TauCeti.SeibergWitten.min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_add_hodgeStar_eq_sub`).
-Through the least eigenvalue `⟪ω, F⟫ / 2 - |F⁻| / √2` of `B` and the `ω`-component of the curvature
-equation, this is Taubes's refined bound
-`|F⁻| ≤ (r / (4 √2)) w₊ + ‖η‖ / 2 + √2 (k R² / 8 - min m 0)` on `K`, with
-`w₊ = max (1 - |α|²) 0`
-(`TauCeti.SeibergWitten.norm_smul_sub_hodgeStar_le_of_add_hodgeStar_eq_sub`).
+*Lower bounds through the zeros, with forcing.* Where $`\alpha` is small the potential cannot absorb
+the forcing, which is instead paid for by a barrier. If $`K` lies in a ball of radius $`R` about
+$`y_0`, the function $`B(v, v) + (k / 8) (R^2 - |y - y_0|^2) |v|^2` is at least $`B(v, v)` on $`K`
+and has Laplacian smaller by $`k |v|^2`, so it is a supersolution of $`\Delta - (r / 2) |\alpha|^2`,
+whose potential is nonnegative, and the weak minimum principle gives $`B \ge \min m 0 - k R^2 / 8`
+on unit vectors over $`K`, whatever the size of $`\alpha` and of $`r`
+({forward}`TauCeti.SeibergWitten.min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_add_hodgeStar_eq_sub`).
+Through the least eigenvalue $`\langle \omega, F \rangle / 2 - |F^-| / \sqrt{2}` of $`B` and the
+$`\omega`-component of the curvature equation, this is Taubes's refined bound
+$`|F^-| \le (r / (4 \sqrt{2})) w_+ + \|\eta\| / 2 + \sqrt{2} (k R^2 / 8 - \min m 0)` on $`K`, with
+$`w_+ = \max(1 - |\alpha|^2, 0)`
+({forward}`TauCeti.SeibergWitten.norm_smul_sub_hodgeStar_le_of_add_hodgeStar_eq_sub`).
 
-The model is the leading order of Taubes's equations near a point at large `r`: in the results
-above the spinor has no component `β` off the canonical line, `J` is constant, and there is no
+The model is the leading order of Taubes's equations near a point at large $`r`: in the results
+above the spinor has no component $`\beta` off the canonical line, $`J` is constant, and there is no
 background curvature.
 
-**Off the canonical line.** The results above are the case `β = 0`, `∂bar_a α = 0` of a barrier
-identity that keeps both, and are derived from it. Let the curvature satisfy
-`F + ⋆F = (r / 4) ω - q(√r (α u₀ + β)) - η` with `β` in the complementary line `P_β W⁺`. Then
+*Off the canonical line.* The results above are the case $`\beta = 0`, $`\bar\partial_a \alpha = 0`
+of a barrier identity that keeps both, and are derived from it. Let the curvature satisfy
+$`F + \star F = (r / 4) \omega - q(\sqrt{r} (\alpha u_0 + \beta)) - \eta` with $`\beta` in the
+complementary line $`P_{\beta} W^+`. Then
 
-`Δ (B(v, v)) = (r / 2) |α|² B(v, v) - r |∇_v α|² + R(v)`
+$`\Delta (B(v, v)) = (r / 2) |\alpha|^2 B(v, v) - r |\nabla_v \alpha|^2 + R(v)`
 
-(`TauCeti.SeibergWitten.laplacian_hermitianForm_apply_self_eq_add_hermitianBarrierRemainder`),
-where, with `θ = ∂bar_a α (v)` read as a function of the point and `q'` the polarization of `q`,
-the remainder `R(v)` (`TauCeti.SeibergWitten.hermitianBarrierRemainder`) is
+({forward}`TauCeti.SeibergWitten.laplacian_hermitianForm_apply_self_eq_add_hermitianBarrierRemainder`),
+where, with $`\theta = \bar\partial_a \alpha (v)` read as a function of the point and $`q'` the
+polarization of $`q`, the remainder $`R(v)`
+({forward}`TauCeti.SeibergWitten.hermitianBarrierRemainder`) is
 
-`-r (Re (conj α (∇_v θ - i ∇_{J v} θ)) - 2 Re (conj (∇_v α) θ) + 2 |θ|²)`
-`  + (r / 4) (D² |β|² (v, v) + D² |β|² (J v, J v)) + (d δ (r q'(α u₀, β) + η))(v, J v)`.
+$`-r (\operatorname{Re} (\overline{\alpha} (\nabla_v \theta - i \nabla_{J(v)} \theta)) - 2 \operatorname{Re} (\overline{\nabla_v \alpha} \, \theta) + 2 |\theta|^2)`
+$`\quad + (r / 4) (D^2 |\beta|^2 (v, v) + D^2 |\beta|^2 (J(v), J(v))) + (d \delta (r q'(\alpha u_0, \beta) + \eta))(v, J(v))`.
 
-No Dirac equation is assumed. The proof splits `q(α u₀ + β) = ((|α|² - |β|²) / 4) ω + q'(α u₀, β)`
-(`TauCeti.SeibergWitten.coe_quadraticTwoForm_add_of_cliffordProjection`) and expresses the second
-derivatives of `|α|²` along `v` and `J v` through `∇_v α` and `θ`
-(`TauCeti.SeibergWitten.fderiv_fderiv_norm_sq_add_eq`). When `β = 0` and `∂bar_a α = 0` near the
-point, `R(v)` is the forcing term `(d δ η)(v, J v)`
-(`TauCeti.SeibergWitten.hermitianBarrierRemainder_eq_of_covariantDBar_eq_zero`). From `R(v) ≤ k`
-on unit vectors over a compact set `K` in a ball of radius `R₀`, the barrier argument above gives
-`B(v, v) ≥ (min m 0 - k R₀² / 8) |v|²` on `K`, the zeros of `α` included (the theorem
-`min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_hermitianBarrierRemainder_le`), and with it
-`|F⁻| ≤ (r / (4 √2)) (w₊ + |β|²) + |η| / 2 + √2 (k R₀² / 8 - min m 0)`
-(`TauCeti.SeibergWitten.norm_smul_sub_hodgeStar_le_of_hermitianBarrierRemainder_le`).
+No Dirac equation is assumed. The proof splits
+$`q(\alpha u_0 + \beta) = ((|\alpha|^2 - |\beta|^2) / 4) \omega + q'(\alpha u_0, \beta)`
+({name}`TauCeti.SeibergWitten.coe_quadraticTwoForm_add_of_cliffordProjection`) and expresses the
+second derivatives of $`|\alpha|^2` along $`v` and $`J(v)` through $`\nabla_v \alpha` and $`\theta`
+({forward}`TauCeti.SeibergWitten.fderiv_fderiv_norm_sq_add_eq`). When $`\beta = 0` and
+$`\bar\partial_a \alpha = 0` near the point, $`R(v)` is the forcing term $`(d \delta \eta)(v, J v)`
+({forward}`TauCeti.SeibergWitten.hermitianBarrierRemainder_eq_of_covariantDBar_eq_zero`). From
+$`R(v) \le k` on unit vectors over a compact set $`K` in a ball of radius $`R_0`, the barrier
+argument above gives $`B(v, v) \ge (\min(m, 0) - k R_0^2 / 8) |v|^2` on $`K`, the zeros of $`\alpha`
+included (the theorem
+{forward (full := TauCeti.SeibergWitten.min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_hermitianBarrierRemainder_le)}`min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_hermitianBarrierRemainder_le`),
+and with it
+$`|F^-| \le (r / (4 \sqrt{2})) (w_+ + |\beta|^2) + |\eta| / 2 + \sqrt{2} (k R_0^2 / 8 - \min(m, 0))`
+({forward}`TauCeti.SeibergWitten.norm_smul_sub_hodgeStar_le_of_hermitianBarrierRemainder_le`).
 
-**Actual solutions.** In a flat chart with constant `J`, let the real curvature `F = -db` satisfy
-the curvature equation `F + ⋆F = (r / 4) ω - q(Ψ) - η` for a field `Ψ` of positive spinors, such
-as `√r (α u₀ + β)` with `β` off the canonical line. In an orthonormal basis `(eᵢ)`, with the second
-derivative of `q(Ψ)` written through the covariant derivative
-(`TauCeti.SeibergWitten.fderiv_fderiv_quadraticTwoForm_comp_apply`), the formula
-`Δ (B(v, v)) = (d δ (q(Ψ) + η))(v, J v)` reads
+*Actual solutions.* In a flat chart with constant $`J`, let the real curvature $`F = -db` satisfy
+the curvature equation $`F + \star F = (r / 4) \omega - q(\Psi) - \eta` for a field $`\Psi` of
+positive spinors, such as $`\sqrt{r} (\alpha u_0 + \beta)` with $`\beta` off the canonical line. In
+an orthonormal basis $`(e_i)`, with the second derivative of $`q(\Psi)` written through the
+covariant derivative ({name}`TauCeti.SeibergWitten.fderiv_fderiv_quadraticTwoForm_comp_apply`), the
+formula $`\Delta (B(v, v)) = (d \delta (q(\Psi) + \eta))(v, J v)` reads
 
-`Δ (B(v, v)) = ∑ᵢ (⟪T(J v, eᵢ), eᵢ ∧ v⟫ - ⟪T(v, eᵢ), eᵢ ∧ J v⟫)`,
+$`\Delta (B(v, v)) = \sum_i (\langle T(J(v), e_i), e_i \wedge v \rangle - \langle T(v, e_i), e_i \wedge J(v) \rangle)`,
 
-`T(u, w) = q'(∇_u Ψ, ∇_w Ψ) + q'(Ψ, ∇_u ∇_w Ψ) + D²η(u, w)`
+$`T(u, w) = q'(\nabla_u \Psi, \nabla_w \Psi) + q'(\Psi, \nabla_u \nabla_w \Psi) + D^2 \eta(u, w)`
 
-(`TauCeti.SeibergWitten.laplacian_hermitianForm_apply_self_eq_sum`).
+({forward}`TauCeti.SeibergWitten.laplacian_hermitianForm_apply_self_eq_sum`).
 
-**At solutions of the Dirac equation.** If moreover `Ψ` solves the flat Dirac equation
-`∑ₖ c(eₖ) ∇_{eₖ} Ψ = 0` near the point, the second derivatives of `Ψ` drop out, whatever the
-component of `Ψ` off the canonical line:
+*At solutions of the Dirac equation.* If moreover $`\Psi` solves the flat Dirac equation
+$`\sum_k c(e_k) \nabla_{e_k} \Psi = 0` near the point, the second derivatives of $`\Psi` drop out,
+whatever the component of $`\Psi` off the canonical line:
 
-`Δ (B(v, v)) = (|Ψ|² / 2) B(v, v) + Im ⟪∇_{J v} Ψ, ∇_v Ψ⟫ + (d δ η)(v, J v)`
+$`\Delta (B(v, v)) = (|\Psi|^2 / 2) B(v, v) + \operatorname{Im} \langle \nabla_{J(v)} \Psi, \nabla_v \Psi \rangle + (d \delta \eta)(v, J(v))`
 
-(`TauCeti.SeibergWitten.laplacian_hermitianForm_apply_self_eq_of_flatDirac_eq_zero`). The pairing of
-`q'(A, Bᵢ)` with `eᵢ ∧ v` is `Re ⟪A, C(i (eᵢ ∧ v)) Bᵢ⟫ / 2`, and on Clifford modules
-`∑ᵢ c₂(eᵢ, v) Bᵢ = -c(v) ∑ᵢ c(eᵢ) Bᵢ - ∑ᵢ ⟪eᵢ, v⟫ Bᵢ`
-(`CliffordAlgebra.sum_bivector_apply_eq`). For `Bᵢ = ∇_{eᵢ} Ψ` and for `Bᵢ = ∇_u ∇_{eᵢ} Ψ` the
-inner sum is the Dirac operator and its covariant derivative along `u`, which vanish, so the
-first-order terms give `Im ⟪∇_{J v} Ψ, ∇_v Ψ⟫` and the second-order terms give the commutator
-`∇_v ∇_{J v} Ψ - ∇_{J v} ∇_v Ψ = db(v, J v) i Ψ`, that is `(|Ψ|² / 2) B(v, v)`. For
-`Ψ = √r α u₀` with `∂bar_a α = 0`, the relation `∇_{J v} α = i ∇_v α` makes the gradient term
-`-r |∇_v α|²`, the gradient term of the barrier identity of flat limits above. The potential
-`|Ψ|² / 2` is nonnegative, so the weak minimum principle gives
-`B(v, v) ≥ (min m 0 - k R₀² / 8) |v|²` over a compact set in a ball of radius `R₀`, the zeros of
-`Ψ` included, as soon as `Im ⟪∇_{J v} Ψ, ∇_v Ψ⟫ + (d δ η)(v, J v) ≤ k` there
-(`min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_flatDirac_eq_zero`, in the namespace
-`TauCeti.SeibergWitten`). Bounding that gradient term with the coarse bounds, and the terms from a
-nonconstant `J` and a background connection on a manifold, are not treated here.
+({forward}`TauCeti.SeibergWitten.laplacian_hermitianForm_apply_self_eq_of_flatDirac_eq_zero`). The
+pairing of $`q'(A, B_i)` with $`e_i \land v` is
+$`\operatorname{Re} \langle A, C(i (e_i \wedge v)) B_i \rangle / 2`, and on Clifford modules
+$`\sum_i c_2(e_i, v) B_i = -c(v) \sum_i c(e_i) B_i - \sum_i \langle e_i, v \rangle B_i`
+({name}`CliffordAlgebra.sum_bivector_apply_eq`). For $`B_i = \nabla_{e_i} \Psi` and for
+$`B_i = \nabla_u \nabla_{e_i} \Psi` the inner sum is the Dirac operator and its covariant derivative
+along $`u`, which vanish, so the first-order terms give
+$`\operatorname{Im} \langle \nabla_{J(v)} \Psi, \nabla_v \Psi \rangle` and the second-order terms
+give the commutator
+$`\nabla_v \nabla_{J(v)} \Psi - \nabla_{J(v)} \nabla_v \Psi = db(v, J(v)) \, i \Psi`, that is
+$`(|\Psi|^2 / 2) B(v, v)`. For $`\Psi = \sqrt{r} \alpha u_0` with $`\bar\partial_a \alpha = 0`, the
+relation $`\nabla_{J(v)} \alpha = i \nabla_v \alpha` makes the gradient term
+$`-r |\nabla_v \alpha|^2`, the gradient term of the barrier identity of flat limits above. The
+potential $`|\Psi|^2 / 2` is nonnegative, so the weak minimum principle gives
+$`B(v, v) \ge (\min(m, 0) - k R_0^2 / 8) |v|^2` over a compact set in a ball of radius $`R_0`, the
+zeros of $`\Psi` included, as soon as
+$`\operatorname{Im} \langle \nabla_{J(v)} \Psi, \nabla_v \Psi \rangle + (d \delta \eta)(v, J(v)) \le k`
+there
+({forward (full := TauCeti.SeibergWitten.min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_flatDirac_eq_zero)}`min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_flatDirac_eq_zero`,
+in the namespace TauCeti.SeibergWitten). Bounding that gradient term with the coarse bounds, and the
+terms from a nonconstant $`J` and a background connection on a manifold, are not treated here.
 
 ## Main definitions
 
-* `TauCeti.SeibergWitten.hermitianBarrierRemainder`: the remainder `R(v)` of the barrier identity
-  off the canonical line.
+* {forward}`TauCeti.SeibergWitten.hermitianBarrierRemainder`: the remainder $`R(v)` of the barrier
+  identity off the canonical line.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.fderiv_fderiv_norm_sq_add_eq`: the second derivatives of `|α|²` along
-  `v` and `J v`, through `∇_v α` and `∂bar_a α`.
-* `TauCeti.SeibergWitten.fderiv_fderiv_norm_sq_add_eq_of_covariantDBar_eq_zero`: the same for a
-  section with `∂bar_a α = 0`.
-* `TauCeti.SeibergWitten.laplacian_hermitianForm_apply_self_eq_extDeriv_codifferential`: the
-  Laplacian of the Hermitian part of the curvature from the curvature equation.
-* `TauCeti.SeibergWitten.laplacian_hermitianForm_apply_self_eq_add_hermitianBarrierRemainder`: the
-  barrier identity with the component `β` and the derivative `∂bar_a α` kept.
-* `TauCeti.SeibergWitten.hermitianBarrierRemainder_eq_of_covariantDBar_eq_zero`: the remainder is
-  the forcing term when `β = 0` and `∂bar_a α = 0` near the point.
-* `min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_hermitianBarrierRemainder_le`, in
-  `TauCeti.SeibergWitten`: the lower bound off the canonical line, given `R(v) ≤ k`.
-* `TauCeti.SeibergWitten.norm_smul_sub_hodgeStar_le_of_hermitianBarrierRemainder_le`: the resulting
+* {forward}`TauCeti.SeibergWitten.fderiv_fderiv_norm_sq_add_eq`: the second derivatives of
+  $`|\alpha|^2` along $`v` and $`J(v)`, through $`\nabla_v \alpha` and $`\bar\partial_a \alpha`.
+* {forward}`TauCeti.SeibergWitten.fderiv_fderiv_norm_sq_add_eq_of_covariantDBar_eq_zero`: the same
+  for a section with $`\bar\partial_a \alpha = 0`.
+* {forward}`TauCeti.SeibergWitten.laplacian_hermitianForm_apply_self_eq_extDeriv_codifferential`:
+  the Laplacian of the Hermitian part of the curvature from the curvature equation.
+* {forward}`TauCeti.SeibergWitten.laplacian_hermitianForm_apply_self_eq_add_hermitianBarrierRemainder`:
+  the barrier identity with the component $`\beta` and the derivative $`\bar\partial_a \alpha` kept.
+* {forward}`TauCeti.SeibergWitten.hermitianBarrierRemainder_eq_of_covariantDBar_eq_zero`: the
+  remainder is the forcing term when $`\beta = 0` and $`\bar\partial_a \alpha = 0` near the point.
+* {forward (full := TauCeti.SeibergWitten.min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_hermitianBarrierRemainder_le)}`min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_hermitianBarrierRemainder_le`,
+  in TauCeti.SeibergWitten: the lower bound off the canonical line, given $`R(v) \le k`.
+* {forward}`TauCeti.SeibergWitten.norm_smul_sub_hodgeStar_le_of_hermitianBarrierRemainder_le`: the
+  resulting refined bound on the anti-self-dual curvature.
+* {forward}`TauCeti.SeibergWitten.laplacian_hermitianForm_apply_self_eq_add_extDeriv_codifferential`,
+  {forward}`TauCeti.SeibergWitten.laplacian_hermitianForm_apply_self_eq`: the barrier identity for
+  the Hermitian part of the curvature of a flat limit, with and without forcing.
+* {forward}`TauCeti.SeibergWitten.min_mul_norm_sq_le_hermitianForm_apply_self_of_add_hodgeStar_eq`:
+  the resulting lower bound without forcing over every compact set, zeros of $`\alpha` included.
+* {forward}`TauCeti.SeibergWitten.min_mul_norm_sq_le_hermitianForm_apply_self_of_add_hodgeStar_eq_sub`:
+  the lower bound with forcing over compact sets on which $`|\alpha|^2` is bounded below.
+* {forward}`TauCeti.SeibergWitten.min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_add_hodgeStar_eq_sub`:
+  the lower bound with forcing over compact sets in a ball, zeros of $`\alpha` included.
+* {forward}`TauCeti.SeibergWitten.norm_smul_sub_hodgeStar_le_of_add_hodgeStar_eq_sub`: the resulting
   refined bound on the anti-self-dual curvature.
-* `TauCeti.SeibergWitten.laplacian_hermitianForm_apply_self_eq_add_extDeriv_codifferential`,
-  `TauCeti.SeibergWitten.laplacian_hermitianForm_apply_self_eq`: the barrier identity for the
-  Hermitian part of the curvature of a flat limit, with and without forcing.
-* `TauCeti.SeibergWitten.min_mul_norm_sq_le_hermitianForm_apply_self_of_add_hodgeStar_eq`: the
-  resulting lower bound without forcing over every compact set, zeros of `α` included.
-* `TauCeti.SeibergWitten.min_mul_norm_sq_le_hermitianForm_apply_self_of_add_hodgeStar_eq_sub`: the
-  lower bound with forcing over compact sets on which `|α|²` is bounded below.
-* `TauCeti.SeibergWitten.min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_add_hodgeStar_eq_sub`:
-  the lower bound with forcing over compact sets in a ball, zeros of `α` included.
-* `TauCeti.SeibergWitten.norm_smul_sub_hodgeStar_le_of_add_hodgeStar_eq_sub`: the resulting refined
-  bound on the anti-self-dual curvature.
-* `TauCeti.SeibergWitten.laplacian_hermitianForm_apply_self_eq_sum`: the Laplacian of the
+* {forward}`TauCeti.SeibergWitten.laplacian_hermitianForm_apply_self_eq_sum`: the Laplacian of the
   Hermitian part of the curvature of an actual solution in a flat chart, in covariant form.
-* `TauCeti.SeibergWitten.laplacian_hermitianForm_apply_self_eq_of_flatDirac_eq_zero`: the barrier
-  identity at solutions of the flat Dirac equation, off the canonical line.
-* `min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_flatDirac_eq_zero`, in
-  `TauCeti.SeibergWitten`: the resulting lower bound on the Hermitian part of the curvature.
+* {forward}`TauCeti.SeibergWitten.laplacian_hermitianForm_apply_self_eq_of_flatDirac_eq_zero`: the
+  barrier identity at solutions of the flat Dirac equation, off the canonical line.
+* {forward (full := TauCeti.SeibergWitten.min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_flatDirac_eq_zero)}`min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_flatDirac_eq_zero`,
+  in TauCeti.SeibergWitten: the resulting lower bound on the Hermitian part of the curvature.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 3 (Proposition 3.4, the refined curvature
   estimate).
-* R. S. Hamilton, *Four-manifolds with positive curvature operator*, J. Differential Geom. 24
+* R. S. Hamilton, _Four-manifolds with positive curvature operator_, J. Differential Geom. 24
   (1986), 153–179, §4.
 -/
 
@@ -218,15 +243,18 @@ section Holomorphic
 variable [FiniteDimensional ℝ V] {J : AlmostComplexStructure V}
   {b : V → V [⋀^Fin 1]→L[ℝ] ℝ} {α : V → ℂ} {x : V}
 
-/-- **Second derivatives of `|α|²` along a complex line.** For a section `α` that is `C²` at `x`
-and a connection form `b` differentiable at `x`, write `θ = ∂bar_a α (v)` for the value of
-`∂bar_a α` on a vector `v`, as a function of the point. Then along `v`,
+/-- *Second derivatives of $`|\alpha|^2` along a complex line.* For a section {lean}`α` that is
+$`C^2` at {lean}`x` and a connection form {lean}`b` differentiable at {lean}`x`, write
+$`\theta = \bar\partial_a \alpha (v)` for the value of $`\bar\partial_a \alpha` on a vector
+{lean}`v`, as a function of the point. Then along {lean}`v`,
 
-`D² |α|² (v, v) + D² |α|² (J v, J v) = 4 |∇_v α|² + 2 db(v, J v) |α|²`
-`  + 4 Re (conj α (∇_v θ - i ∇_{J v} θ)) - 8 Re (conj (∇_v α) θ) + 8 |θ|²`.
+$`D^2 |\alpha|^2 (v, v) + D^2 |\alpha|^2 (J(v), J(v)) = 4 |\nabla_v \alpha|^2 + 2 \, db(v, J(v)) |\alpha|^2`
+$`\quad + 4 \operatorname{Re} (\overline{\alpha} (\nabla_v \theta - i \nabla_{J(v)} \theta)) - 8 \operatorname{Re} (\overline{\nabla_v \alpha} \, \theta) + 8 |\theta|^2`.
 
-The relation `∇_{J v} α = i ∇_v α - 2 i θ`, together with the curvature of the covariant
-derivative, gives `∇_{J v} ∇_{J v} α = -∇_v ∇_v α + db(v, J v) α + 2 (∇_v θ - i ∇_{J v} θ)`. -/
+The relation $`\nabla_{J(v)} \alpha = i \nabla_v \alpha - 2 i \theta`, together with the curvature
+of the covariant derivative, gives
+$`\nabla_{J(v)} \nabla_{J(v)} \alpha = -\nabla_v \nabla_v \alpha + db(v, J(v)) \alpha + 2 (\nabla_v \theta - i \nabla_{J(v)} \theta)`.
+-/
 theorem fderiv_fderiv_norm_sq_add_eq (hα : ContDiffAt ℝ 2 α x) (hb : DifferentiableAt ℝ b x)
     (v : V) :
     fderiv ℝ (fderiv ℝ fun y ↦ ‖α y‖ ^ 2) x v v +
@@ -286,13 +314,14 @@ theorem fderiv_fderiv_norm_sq_add_eq (hα : ContDiffAt ℝ 2 α x) (hb : Differe
     Complex.ofReal_re, Complex.ofReal_im, Complex.re_ofNat, Complex.im_ofNat]
   ring
 
-/-- **Second derivatives of `|α|²` for a holomorphic section.** If `∂bar_a α = 0` near `x`, for a
-section `α` that is `C²` at `x` and a connection form `b` differentiable at `x`, then along every
-vector `v`,
+/-- *Second derivatives of $`|\alpha|^2` for a holomorphic section.* If $`\bar\partial_a \alpha = 0`
+near {lean}`x`, for a section {lean}`α` that is $`C^2` at {lean}`x` and a connection form {lean}`b`
+differentiable at {lean}`x`, then along every vector {lean}`v`,
 
-`D² |α|² (v, v) + D² |α|² (J v, J v) = 4 |∇_v α|² + 2 db(v, J v) |α|²`.
+$`D^2 |\alpha|^2 (v, v) + D^2 |\alpha|^2 (J(v), J(v)) = 4 |\nabla_v \alpha|^2 + 2 \, db(v, J(v)) |\alpha|^2`.
 
-This is `TauCeti.SeibergWitten.fderiv_fderiv_norm_sq_add_eq` with `θ = 0` near `x`. -/
+This is {name}`TauCeti.SeibergWitten.fderiv_fderiv_norm_sq_add_eq` with $`\theta = 0` near
+{lean}`x`. -/
 theorem fderiv_fderiv_norm_sq_add_eq_of_covariantDBar_eq_zero (hα : ContDiffAt ℝ 2 α x)
     (hb : DifferentiableAt ℝ b x) (hdbar : ∀ᶠ y in 𝓝 x, covariantDBar J b α y = 0) (v : V) :
     fderiv ℝ (fderiv ℝ fun y ↦ ‖α y‖ ^ 2) x v v +
@@ -325,14 +354,15 @@ variable {Q : QuadraticForm ℝ V} {o : Orientation ℝ V (Fin 4)}
 
 /-! ### The Laplacian of the Hermitian part from the curvature equation -/
 
-/-- **The Laplacian of the Hermitian part of the curvature, from the curvature equation.** Let `b`
-be of class `C³` at `x`, and let the real curvature `F = -db` satisfy Taubes's curvature equation
-`F + ⋆F = (r / 4) ω - q(Ψ) - η` near `x`, for any field of spinors `Ψ` and forcing `η`. Then the
-Hermitian part `B` of `F` satisfies, for every vector `v`,
+/-- *The Laplacian of the Hermitian part of the curvature, from the curvature equation.* Let
+{lean}`b` be of class $`C^3` at {lean}`x`, and let the real curvature $`F = -db` satisfy Taubes's
+curvature equation $`F + \star F = (r / 4) \omega - q(\Psi) - \eta` near {lean}`x`, for any field of
+spinors {lean}`Ψ` and forcing {lean}`η`. Then the Hermitian part $`B` of $`F` satisfies, for every
+vector {lean}`v`,
 
-`Δ (B(v, v)) = (d δ (q(Ψ) + η))(v, J v)`
+$`\Delta (B(v, v)) = (d \delta (q(\Psi) + \eta))(v, J v)`
 
-at `x`, where `δ` is the codifferential of the forms representing `q(Ψ) + η`. -/
+at {lean}`x`, where $`\delta` is the codifferential of the forms representing $`q(\Psi) + \eta`. -/
 theorem laplacian_hermitianForm_apply_self_eq_extDeriv_codifferential
     (hkl' : 1 + 1 + 2 = finrank ℝ V) {x : V} (hb : ContDiffAt ℝ 3 b x)
     {Ψ : V → positiveHalfSpinors o ρ} {η : V → ⋀[ℝ]^2 V}
@@ -379,14 +409,15 @@ section OffCanonicalLine
 variable {β : V → positiveHalfSpinors o ρ} {η : V → ⋀[ℝ]^2 V}
 
 /-- The remainder of the barrier identity for the Hermitian part of the curvature off the
-canonical line: with `θ = ∂bar_a α (v)` read as a function of the point,
+canonical line: with $`\theta = \bar\partial_a \alpha (v)` read as a function of the point,
 
-`R(v) = -r (Re (conj α (∇_v θ - i ∇_{J v} θ)) - 2 Re (conj (∇_v α) θ) + 2 |θ|²)`
-`  + (r / 4) (D² |β|² (v, v) + D² |β|² (J v, J v)) + (d δ (r q'(α u₀, β) + η))(v, J v)`
+$`R(v) = -r (\operatorname{Re} (\overline{\alpha} (\nabla_v \theta - i \nabla_{J(v)} \theta)) - 2 \operatorname{Re} (\overline{\nabla_v \alpha} \, \theta) + 2 |\theta|^2)`
+$`\quad + (r / 4) (D^2 |\beta|^2 (v, v) + D^2 |\beta|^2 (J(v), J(v))) + (d \delta (r q'(\alpha u_0, \beta) + \eta))(v, J(v))`
 
-at `x`, where `q'` is the polarization of `q` and `δ` is the codifferential. It is
-the difference between `Δ (B(v, v))` and `(r / 2) |α|² B(v, v) - r |∇_v α|²`
-(`TauCeti.SeibergWitten.laplacian_hermitianForm_apply_self_eq_add_hermitianBarrierRemainder`). -/
+at {lean}`x`, where $`q'` is the polarization of $`q` and $`\delta` is the codifferential. It is the
+difference between $`\Delta (B(v, v))` and $`(r / 2) |\alpha|^2 B(v, v) - r |\nabla_v \alpha|^2`
+({forward}`TauCeti.SeibergWitten.laplacian_hermitianForm_apply_self_eq_add_hermitianBarrierRemainder`).
+-/
 noncomputable def hermitianBarrierRemainder (hkl : 2 + 2 = finrank ℝ V)
     (hkl' : 1 + 1 + 2 = finrank ℝ V) (J : AlmostComplexStructure V) (r : ℝ)
     (b : V → V [⋀^Fin 1]→L[ℝ] ℝ) (α : V → ℂ) (u₀ : positiveHalfSpinors o ρ)
@@ -400,7 +431,7 @@ noncomputable def hermitianBarrierRemainder (hkl : 2 + 2 = finrank ℝ V)
     extDeriv (o.codifferential hkl' fun y ↦ alternatingFormEquiv V 2
       (r • (quadraticTwoFormPolar o ρ hkl (α y • u₀) (β y) : ⋀[ℝ]^2 V) + η y)) x ![v, J v]
 
-/-- Unfolding lemma for `TauCeti.SeibergWitten.hermitianBarrierRemainder`. -/
+/-- Unfolding lemma for {name}`TauCeti.SeibergWitten.hermitianBarrierRemainder`. -/
 theorem hermitianBarrierRemainder_def (hkl : 2 + 2 = finrank ℝ V)
     (hkl' : 1 + 1 + 2 = finrank ℝ V) (J : AlmostComplexStructure V) (r : ℝ)
     (b : V → V [⋀^Fin 1]→L[ℝ] ℝ) (α : V → ℂ) (u₀ : positiveHalfSpinors o ρ)
@@ -417,8 +448,9 @@ theorem hermitianBarrierRemainder_def (hkl : 2 + 2 = finrank ℝ V)
   (rfl)
 
 
-/-- The forms `q(Ψ) + η` of the curvature equation `F + ⋆F = (r / 4) ω - q(Ψ) - η` are as regular
-as the curvature: of class `C²` at `x` when `b` is of class `C³` there. -/
+/-- The forms $`q(\Psi) + \eta` of the curvature equation
+$`F + \star F = (r / 4) \omega - q(\Psi) - \eta` are as regular as the curvature: of class $`C^2` at
+{lean}`x` when {lean}`b` is of class $`C^3` there. -/
 private theorem contDiffAt_alternatingFormEquiv_quadraticTwoForm_add {x : V}
     (hb : ContDiffAt ℝ 3 b x) {Ψ : V → positiveHalfSpinors o ρ}
     (hF : ∀ᶠ y in 𝓝 x, (alternatingFormEquiv V 2).symm (-extDeriv b y) +
@@ -438,8 +470,11 @@ private theorem contDiffAt_alternatingFormEquiv_quadraticTwoForm_add {x : V}
   abel
 
 include hQ hkl he h₀ h₂₃ h₂ hρ hu₀ hu₀₁ in
-/-- The splitting `q(α u₀ + β) = ((|α|² - |β|²) / 4) ω + q'(α u₀, β)` of the curvature equation,
-read in the forms: `q(√r (α u₀ + β)) + η - (r / 4) (|α|² - |β|²) ω = r q'(α u₀, β) + η`. -/
+/-- The splitting
+$`q(\alpha u_0 + \beta) = ((|\alpha|^2 - |\beta|^2) / 4) \omega + q'(\alpha u_0, \beta)` of the
+curvature equation, read in the forms:
+$`q(\sqrt{r} (\alpha u_0 + \beta)) + \eta - (r / 4) (|\alpha|^2 - |\beta|^2) \omega = r q'(\alpha u_0, \beta) + \eta`.
+-/
 private theorem alternatingFormEquiv_quadraticTwoForm_add_sub_smul (hr : 0 ≤ r) {a : ℂ}
     {c : positiveHalfSpinors o ρ} {η₀ : ⋀[ℝ]^2 V}
     (hc : cliffordProjection o ρ J.kahlerForm c = 0) :
@@ -458,19 +493,19 @@ private theorem alternatingFormEquiv_quadraticTwoForm_add_sub_smul (hr : 0 ≤ r
   module
 
 include hQ hkl he h₀ h₂₃ h₂ hρ hu₀ hu₀₁ in
-/-- **The barrier identity for the Hermitian part of the curvature off the canonical line.** Let
-`0 ≤ r`, and let the real curvature `F = -db` satisfy, near `x`, the curvature equation
+/-- *The barrier identity for the Hermitian part of the curvature off the canonical line.* Let
+$`0 \le r`, and let the real curvature $`F = -db` satisfy, near {lean}`x`, the curvature equation
 
-`F + ⋆F = (r / 4) ω - q(√r (α u₀ + β)) - η`,
+$`F + \star F = (r / 4) \omega - q(\sqrt{r} (\alpha u_0 + \beta)) - \eta`,
 
-for a unit spinor `u₀` of the canonical line and a field `β` of spinors in the complementary line,
-with `b` of class `C³` and `α`, `β` of class `C²` at `x`. Then the Hermitian part `B` of `F`
-satisfies, for every vector `v`,
+for a unit spinor {lean}`u₀` of the canonical line and a field {lean}`β` of spinors in the
+complementary line, with {lean}`b` of class $`C^3` and {lean}`α`, {lean}`β` of class $`C^2` at
+{lean}`x`. Then the Hermitian part $`B` of $`F` satisfies, for every vector {lean}`v`,
 
-`Δ (B(v, v)) = (r / 2) |α|² B(v, v) - r |∇_v α|² + R(v)`
+$`\Delta (B(v, v)) = (r / 2) |\alpha|^2 B(v, v) - r |\nabla_v \alpha|^2 + R(v)`
 
-at `x`, with the remainder `R(v)` of `TauCeti.SeibergWitten.hermitianBarrierRemainder`, which
-collects the terms in `∂bar_a α`, in `β` and in the forcing. -/
+at {lean}`x`, with the remainder $`R(v)` of {name}`TauCeti.SeibergWitten.hermitianBarrierRemainder`,
+which collects the terms in $`\bar\partial_a \alpha`, in {lean}`β` and in the forcing. -/
 theorem laplacian_hermitianForm_apply_self_eq_add_hermitianBarrierRemainder
     (hkl' : 1 + 1 + 2 = finrank ℝ V) (hr : 0 ≤ r) {x : V} (hb : ContDiffAt ℝ 3 b x)
     (hα : ContDiffAt ℝ 2 α x) (hβ : ContDiffAt ℝ 2 β x)
@@ -526,11 +561,13 @@ theorem laplacian_hermitianForm_apply_self_eq_add_hermitianBarrierRemainder
   simp only [_root_.smul_apply, _root_.sub_apply, smul_eq_mul]
   linear_combination (-(r / 4)) * hN
 
-/-- **The remainder on the canonical line.** If `β = 0` and `∂bar_a α = 0` near `x`, the
-remainder of the barrier identity is the forcing term: `R(v) = (d δ η)(v, J v)` at `x`. So
-`TauCeti.SeibergWitten.laplacian_hermitianForm_apply_self_eq_add_hermitianBarrierRemainder`
+/-- *The remainder on the canonical line.* If $`\beta = 0` and $`\bar\partial_a \alpha = 0` near
+{lean}`x`, the remainder of the barrier identity is the forcing term:
+$`R(v) = (d \delta \eta)(v, J v)` at {lean}`x`. So
+{name}`TauCeti.SeibergWitten.laplacian_hermitianForm_apply_self_eq_add_hermitianBarrierRemainder`
 reduces there to the barrier identity of forced flat limits,
-`TauCeti.SeibergWitten.laplacian_hermitianForm_apply_self_eq_add_extDeriv_codifferential`. -/
+{forward}`TauCeti.SeibergWitten.laplacian_hermitianForm_apply_self_eq_add_extDeriv_codifferential`.
+-/
 theorem hermitianBarrierRemainder_eq_of_covariantDBar_eq_zero (hkl' : 1 + 1 + 2 = finrank ℝ V)
     {x : V} (hβ : β =ᶠ[𝓝 x] 0) (hdbar : ∀ᶠ y in 𝓝 x, covariantDBar J b α y = 0) (v : V) :
     hermitianBarrierRemainder hkl hkl' J r b α u₀ β η x v =
@@ -559,10 +596,11 @@ theorem hermitianBarrierRemainder_eq_of_covariantDBar_eq_zero (hkl' : 1 + 1 + 2 
 /-! ### The lower bound off the canonical line -/
 
 include hQ hkl he h₀ h₂₃ h₂ hρ hu₀ hu₀₁ in
-/-- The barrier identity off the canonical line makes `B(v, v)` a supersolution of
-`Δ - (r / 2) |α|²` up to a source `k` bounding the remainder: the gradient term `-r |∇_v α|²` of
-`TauCeti.SeibergWitten.laplacian_hermitianForm_apply_self_eq_add_hermitianBarrierRemainder` has a
-sign. -/
+/-- The barrier identity off the canonical line makes $`B(v, v)` a supersolution of
+$`\Delta - (r / 2) |\alpha|^2` up to a source {lean}`k` bounding the remainder: the gradient term
+$`-r |\nabla_v \alpha|^2` of
+{name}`TauCeti.SeibergWitten.laplacian_hermitianForm_apply_self_eq_add_hermitianBarrierRemainder`
+has a sign. -/
 private theorem laplacian_hermitianForm_apply_self_le_mul_add_of_le
     (hkl' : 1 + 1 + 2 = finrank ℝ V) (hr : 0 ≤ r) {x : V} (hb : ContDiffAt ℝ 3 b x)
     (hα : ContDiffAt ℝ 2 α x) (hβ : ContDiffAt ℝ 2 β x)
@@ -581,15 +619,17 @@ private theorem laplacian_hermitianForm_apply_self_le_mul_add_of_le
   linarith
 
 include hQ hkl he h₀ h₂₃ h₂ hρ hu₀ hu₀₁ in
-/-- **The lower bound on the Hermitian part of the curvature off the canonical line.** Let
-`0 ≤ r`, and let the real curvature `F = -db` satisfy the curvature equation
-`F + ⋆F = (r / 4) ω - q(√r (α u₀ + β)) - η` on an open set `U`, for a unit spinor `u₀` of the
-canonical line and a field `β` of spinors in the complementary line, with `b` of class `C³` and
-`α`, `β` of class `C²` on `U`. Let `K ⊆ U` be compact and contained in the closed ball of radius
-`R₀` about `y₀`, and suppose that the remainder of the barrier identity satisfies `R(v) ≤ k` for
-unit vectors `v` over `K`, where `k ≥ 0`. If the Hermitian part `B` of `F` satisfies `B(v, v) ≥ m`
-for unit vectors `v` over the frontier of `K`, then `B(v, v) ≥ (min m 0 - k R₀² / 8) ‖v‖²` for
-every `v` over all of `K`, the zeros of `α` included. -/
+/-- *The lower bound on the Hermitian part of the curvature off the canonical line.* Let $`0 \le r`,
+and let the real curvature $`F = -db` satisfy the curvature equation
+$`F + \star F = (r / 4) \omega - q(\sqrt{r} (\alpha u_0 + \beta)) - \eta` on an open set {lean}`U`,
+for a unit spinor {lean}`u₀` of the canonical line and a field {lean}`β` of spinors in the
+complementary line, with {lean}`b` of class $`C^3` and {lean}`α`, {lean}`β` of class $`C^2` on
+{lean}`U`. Let $`K \subseteq U` be compact and contained in the closed ball of radius {lean}`R₀`
+about {lean}`y₀`, and suppose that the remainder of the barrier identity satisfies $`R(v) \le k` for
+unit vectors {lean}`v` over {lean}`K`, where $`k \ge 0`. If the Hermitian part $`B` of $`F`
+satisfies $`B(v, v) \ge m` for unit vectors {lean}`v` over the frontier of {lean}`K`, then
+$`B(v, v) \ge (\min(m, 0) - k R_0^2 / 8) \|v\|^2` for every {lean}`v` over all of {lean}`K`, the
+zeros of {lean}`α` included. -/
 theorem min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_hermitianBarrierRemainder_le
     (hkl' : 1 + 1 + 2 = finrank ℝ V) (hr : 0 ≤ r) {U : Set V} (hU : IsOpen U)
     (hb : ContDiffOn ℝ 3 b U) (hα : ContDiffOn ℝ 2 α U) (hβ : ContDiffOn ℝ 2 β U)
@@ -627,13 +667,14 @@ theorem min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_hermitianBarrierRemai
   simpa only [h8] using key hy v
 
 include hQ hkl he h₀ h₂₃ h₂ hρ hu₀ hu₀₁ in
-/-- **The refined anti-self-dual curvature bound off the canonical line.** Under the hypotheses of
-`min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_hermitianBarrierRemainder_le`, the
-anti-self-dual part `F⁻ = (F - ⋆F) / 2` of the real curvature `F = -db` satisfies
+/-- *The refined anti-self-dual curvature bound off the canonical line.* Under the hypotheses of
+{name}`min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_hermitianBarrierRemainder_le`, the
+anti-self-dual part $`F^- = (F - \star F) / 2` of the real curvature $`F = -db` satisfies
 
-`‖F⁻‖ ≤ (r / (4 √2)) (w₊ + |β|²) + ‖η‖ / 2 + √2 (k R₀² / 8 - min m 0)`,  `w₊ = max (1 - |α|²) 0`,
+$`\|F^-\| \le (r / (4 \sqrt{2})) (w_+ + |\beta|^2) + \|\eta\| / 2 + \sqrt{2} (k R_0^2 / 8 - \min(m, 0))`,
+$`w_+ = \max(1 - |\alpha|^2, 0)`,
 
-at every point of `K`, the zeros of `α` included. -/
+at every point of {lean}`K`, the zeros of {lean}`α` included. -/
 theorem norm_smul_sub_hodgeStar_le_of_hermitianBarrierRemainder_le
     (hkl' : 1 + 1 + 2 = finrank ℝ V) (hr : 0 ≤ r) {U : Set V} (hU : IsOpen U)
     (hb : ContDiffOn ℝ 3 b U) (hα : ContDiffOn ℝ 2 α U) (hβ : ContDiffOn ℝ 2 β U)
@@ -667,9 +708,10 @@ end OffCanonicalLine
 /-! ### Flat limits -/
 
 include hQ h₀ h₂₃ hu₀ hu₀₁ in
-/-- On the canonical line, where the flat Dirac equation `∑ₖ c(eₖ) ∇_{eₖ}(α u₀) = 0` holds near
-`x`, the remainder of the barrier identity with `β = 0` is the forcing term `(d δ η)(v, J v)`: the
-Dirac equation there is `∂bar_a α = 0`. -/
+/-- On the canonical line, where the flat Dirac equation
+$`\sum_k c(e_k) \nabla_{e_k}(\alpha u_0) = 0` holds near {lean}`x`, the remainder of the barrier
+identity with $`\beta = 0` is the forcing term $`(d \delta \eta)(v, J v)`: the Dirac equation there
+is $`\bar\partial_a \alpha = 0`. -/
 private theorem hermitianBarrierRemainder_zero_eq_of_sum_covariantDeriv_smul_ι_eq_zero
     (hkl' : 1 + 1 + 2 = finrank ℝ V) {η : V → ⋀[ℝ]^2 V} {x : V}
     (hD : ∀ᶠ y in 𝓝 x, ∑ k, covariantDeriv b α y (e k) • ρ (ι Q (e k)) u₀ = 0) (v : V) :
@@ -685,19 +727,21 @@ private theorem hermitianBarrierRemainder_zero_eq_of_sum_covariantDeriv_smul_ι_
     (hD.mono fun y hy ↦ (sum_covariantDeriv_smul_ι_apply_eq_zero_iff hQ hJ hu₀ hu₀' b α y).1 hy) v
 
 include hQ hkl he h₀ h₂₃ h₂ hρ hu₀ hu₀₁ in
-/-- **The barrier identity for the curvature of forced flat limits.** Let `0 ≤ r` and let
-`(b, α u₀)` solve, near `x`, the flat large-parameter Dirac equation and the curvature equation
-with a forcing `η`,
+/-- *The barrier identity for the curvature of forced flat limits.* Let $`0 \le r` and let
+$`(b, \alpha u_0)` solve, near {lean}`x`, the flat large-parameter Dirac equation and the curvature
+equation with a forcing {lean}`η`,
 
-`∑ₖ c(eₖ) ∇_{eₖ}(α u₀) = 0`,  `F + ⋆F = (r / 4) ω - q(√r α u₀) - η`,
+$`\sum_k c(e_k) \nabla_{e_k}(\alpha u_0) = 0`,
+$`F + \star F = (r / 4) \omega - q(\sqrt{r} \alpha u_0) - \eta`,
 
-for a unit spinor `u₀` of the canonical line, with `b` of class `C³` and `α` of class `C²` at
-`x` (the curvature equation then makes `η` of class `C²` at `x`). Then the Hermitian part `B` of
-the real curvature `F = -db` satisfies, for every vector `v`,
+for a unit spinor {lean}`u₀` of the canonical line, with {lean}`b` of class $`C^3` and {lean}`α` of
+class $`C^2` at {lean}`x` (the curvature equation then makes {lean}`η` of class $`C^2` at
+{lean}`x`). Then the Hermitian part $`B` of the real curvature $`F = -db` satisfies, for every
+vector {lean}`v`,
 
-`Δ (B(v, v)) = (r / 2) |α|² B(v, v) - r |∇_v α|² + (d δ η)(v, J v)`
+$`\Delta (B(v, v)) = (r / 2) |\alpha|^2 B(v, v) - r |\nabla_v \alpha|^2 + (d \delta \eta)(v, J(v))`
 
-at `x`, where `δ` is the codifferential of the forms representing `η`. -/
+at {lean}`x`, where $`\delta` is the codifferential of the forms representing {lean}`η`. -/
 theorem laplacian_hermitianForm_apply_self_eq_add_extDeriv_codifferential
     (hkl' : 1 + 1 + 2 = finrank ℝ V) (hr : 0 ≤ r) {x : V} (hb : ContDiffAt ℝ 3 b x)
     (hα : ContDiffAt ℝ 2 α x) {η : V → ⋀[ℝ]^2 V}
@@ -719,14 +763,15 @@ theorem laplacian_hermitianForm_apply_self_eq_add_extDeriv_codifferential
       hkl' hD v]
 
 include hQ hkl he h₀ h₂₃ h₂ hρ hu₀ hu₀₁ in
-/-- **The barrier identity for the curvature of flat limits.** Let `0 ≤ r` and let `(b, α u₀)`
-solve the flat large-parameter Dirac and curvature equations near `x`, for a unit spinor `u₀` of
-the canonical line, with `b` of class `C³` and `α` of class `C²` at `x`. Then the Hermitian part
-`B` of the real curvature `F = -db` satisfies, for every vector `v`,
+/-- *The barrier identity for the curvature of flat limits.* Let $`0 \le r` and let
+$`(b, \alpha u_0)` solve the flat large-parameter Dirac and curvature equations near {lean}`x`, for
+a unit spinor {lean}`u₀` of the canonical line, with {lean}`b` of class $`C^3` and {lean}`α` of
+class $`C^2` at {lean}`x`. Then the Hermitian part $`B` of the real curvature $`F = -db` satisfies,
+for every vector {lean}`v`,
 
-`Δ (B(v, v)) = (r / 2) |α|² B(v, v) - r |∇_v α|²`
+$`\Delta (B(v, v)) = (r / 2) |\alpha|^2 B(v, v) - r |\nabla_v \alpha|^2`
 
-at `x`. -/
+at {lean}`x`. -/
 theorem laplacian_hermitianForm_apply_self_eq (hr : 0 ≤ r) {x : V} (hb : ContDiffAt ℝ 3 b x)
     (hα : ContDiffAt ℝ 2 α x)
     (hD : ∀ᶠ y in 𝓝 x, ∑ k, covariantDeriv b α y (e k) • ρ (ι Q (e k)) u₀ = 0)
@@ -747,12 +792,13 @@ theorem laplacian_hermitianForm_apply_self_eq (hr : 0 ≤ r) {x : V} (hb : ContD
   simpa [h₀] using h
 
 include hQ hkl he h₀ h₂₃ h₂ hρ hu₀ hu₀₁ in
-/-- **The lower bound on the Hermitian part of the curvature of a flat limit.** Let `0 ≤ r` and let
-`(b, α u₀)` solve the flat large-parameter Dirac and curvature equations on an open set `U`, for a
-unit spinor `u₀` of the canonical line, with `b` of class `C³` and `α` of class `C²` on `U`. Let
-`K ⊆ U` be compact, and suppose that the Hermitian part `B` of the real curvature `F = -db`
-satisfies `B(v, v) ≥ m` for unit vectors `v` over the frontier of `K`. Then
-`B(v, v) ≥ min m 0 ‖v‖²` for every `v` over all of `K`, the zeros of `α` included. -/
+/-- *The lower bound on the Hermitian part of the curvature of a flat limit.* Let $`0 \le r` and let
+$`(b, \alpha u_0)` solve the flat large-parameter Dirac and curvature equations on an open set
+{lean}`U`, for a unit spinor {lean}`u₀` of the canonical line, with {lean}`b` of class $`C^3` and
+{lean}`α` of class $`C^2` on {lean}`U`. Let $`K \subseteq U` be compact, and suppose that the
+Hermitian part $`B` of the real curvature $`F = -db` satisfies $`B(v, v) \ge m` for unit vectors
+{lean}`v` over the frontier of {lean}`K`. Then $`B(v, v) \ge \min(m, 0) \|v\|^2` for every {lean}`v`
+over all of {lean}`K`, the zeros of {lean}`α` included. -/
 theorem min_mul_norm_sq_le_hermitianForm_apply_self_of_add_hodgeStar_eq (hr : 0 ≤ r) {U : Set V}
     (hU : IsOpen U) (hb : ContDiffOn ℝ 3 b U) (hα : ContDiffOn ℝ 2 α U)
     (hD : ∀ y ∈ U, ∑ k, covariantDeriv b α y (e k) • ρ (ι Q (e k)) u₀ = 0)
@@ -782,15 +828,16 @@ theorem min_mul_norm_sq_le_hermitianForm_apply_self_of_add_hodgeStar_eq (hr : 0 
   linarith
 
 include hQ hkl he h₀ h₂₃ h₂ hρ hu₀ hu₀₁ in
-/-- **The lower bound on the Hermitian part of the curvature of a forced flat limit, away from the
-zeros of the section.** Let `0 < r` and let `(b, α u₀)` solve the flat large-parameter Dirac
-equation and the curvature equation `F + ⋆F = (r / 4) ω - q(√r α u₀) - η` with forcing `η` on an
-open set `U`, for a unit spinor `u₀` of the canonical line, with `b` of class `C³` and `α` of
-class `C²` on `U` (the curvature equation then makes `η` of class `C²` on `U`). Let `K ⊆ U` be
-compact, with `|α|² ≥ a > 0` on `K` and `(d δ η)(v, J v) ≤ k` for unit vectors `v` over `K`, where
-`k ≥ 0`. If the Hermitian part `B` of the real curvature `F = -db` satisfies `B(v, v) ≥ m` for
-unit vectors `v` over the frontier of `K`, then `B(v, v) ≥ min m (-(2 k / (r a))) ‖v‖²` for every
-`v` over all of `K`. -/
+/-- *The lower bound on the Hermitian part of the curvature of a forced flat limit, away from the
+zeros of the section.* Let $`0 < r` and let $`(b, \alpha u_0)` solve the flat large-parameter Dirac
+equation and the curvature equation $`F + \star F = (r / 4) \omega - q(\sqrt{r} \alpha u_0) - \eta`
+with forcing {lean}`η` on an open set {lean}`U`, for a unit spinor {lean}`u₀` of the canonical line,
+with {lean}`b` of class $`C^3` and {lean}`α` of class $`C^2` on {lean}`U` (the curvature equation
+then makes {lean}`η` of class $`C^2` on {lean}`U`). Let $`K \subseteq U` be compact, with
+$`|\alpha|^2 \ge a > 0` on {lean}`K` and $`(d \delta \eta)(v, J v) \le k` for unit vectors {lean}`v`
+over {lean}`K`, where $`k \ge 0`. If the Hermitian part $`B` of the real curvature $`F = -db`
+satisfies $`B(v, v) \ge m` for unit vectors {lean}`v` over the frontier of {lean}`K`, then
+$`B(v, v) \ge \min(m, -(2 k / (r a))) \|v\|^2` for every {lean}`v` over all of {lean}`K`. -/
 theorem min_mul_norm_sq_le_hermitianForm_apply_self_of_add_hodgeStar_eq_sub
     (hkl' : 1 + 1 + 2 = finrank ℝ V) (hr : 0 < r) {U : Set V} (hU : IsOpen U)
     (hb : ContDiffOn ℝ 3 b U) (hα : ContDiffOn ℝ 2 α U) {η : V → ⋀[ℝ]^2 V}
@@ -829,15 +876,16 @@ theorem min_mul_norm_sq_le_hermitianForm_apply_self_of_add_hodgeStar_eq_sub
       hu₀₁ hkl' (eventually_of_mem hyU hD) v).trans_le (hηK y (interior_subset hy) v hv))
 
 include hQ hkl he h₀ h₂₃ h₂ hρ hu₀ hu₀₁ in
-/-- **The lower bound on the Hermitian part of the curvature of a forced flat limit, zeros of the
-section included.** Let `0 ≤ r` and let `(b, α u₀)` solve the flat large-parameter Dirac equation
-and the curvature equation `F + ⋆F = (r / 4) ω - q(√r α u₀) - η` with forcing `η` on an open set
-`U`, for a unit spinor `u₀` of the canonical line, with `b` of class `C³` and `α` of class `C²` on
-`U`. Let `K ⊆ U` be compact and contained in the closed ball of radius `R` about `y₀`, with
-`(d δ η)(v, J v) ≤ k` for unit vectors `v` over `K`, where `k ≥ 0`. If the Hermitian part `B` of the
-real curvature `F = -db` satisfies `B(v, v) ≥ m` for unit vectors `v` over the frontier of `K`, then
-`B(v, v) ≥ (min m 0 - k R² / 8) ‖v‖²` for every `v` over all of `K`, whatever the size of `α`
-and of `r`. -/
+/-- *The lower bound on the Hermitian part of the curvature of a forced flat limit, zeros of the
+section included.* Let $`0 \le r` and let $`(b, \alpha u_0)` solve the flat large-parameter Dirac
+equation and the curvature equation $`F + \star F = (r / 4) \omega - q(\sqrt{r} \alpha u_0) - \eta`
+with forcing {lean}`η` on an open set {lean}`U`, for a unit spinor {lean}`u₀` of the canonical line,
+with {lean}`b` of class $`C^3` and {lean}`α` of class $`C^2` on {lean}`U`. Let $`K \subseteq U` be
+compact and contained in the closed ball of radius {lean}`R` about {lean}`y₀`, with
+$`(d \delta \eta)(v, J v) \le k` for unit vectors {lean}`v` over {lean}`K`, where $`k \ge 0`. If the
+Hermitian part $`B` of the real curvature $`F = -db` satisfies $`B(v, v) \ge m` for unit vectors
+{lean}`v` over the frontier of {lean}`K`, then $`B(v, v) \ge (\min(m, 0) - k R^2 / 8) \|v\|^2` for
+every {lean}`v` over all of {lean}`K`, whatever the size of {lean}`α` and of {lean}`r`. -/
 theorem min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_add_hodgeStar_eq_sub
     (hkl' : 1 + 1 + 2 = finrank ℝ V) (hr : 0 ≤ r) {U : Set V} (hU : IsOpen U)
     (hb : ContDiffOn ℝ 3 b U) (hα : ContDiffOn ℝ 2 α U) {η : V → ⋀[ℝ]^2 V}
@@ -862,14 +910,15 @@ theorem min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_add_hodgeStar_eq_sub
         (hηK y hy v hv)) hbdry
 
 include hQ hkl he h₀ h₂₃ h₂ hρ hu₀ hu₀₁ in
-/-- **The refined anti-self-dual curvature bound for a forced flat limit, zeros of the section
-included.** Under the hypotheses of
-`TauCeti.SeibergWitten.min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_add_hodgeStar_eq_sub`,
-the anti-self-dual part `F⁻ = (F - ⋆F) / 2` of the real curvature `F = -db` satisfies
+/-- *The refined anti-self-dual curvature bound for a forced flat limit, zeros of the section
+included.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_add_hodgeStar_eq_sub`,
+the anti-self-dual part $`F^- = (F - \star F) / 2` of the real curvature $`F = -db` satisfies
 
-`‖F⁻‖ ≤ (r / (4 √2)) w₊ + ‖η‖ / 2 + √2 (k R² / 8 - min m 0)`,  `w₊ = max (1 - |α|²) 0`,
+$`\|F^-\| \le (r / (4 \sqrt{2})) w_+ + \|\eta\| / 2 + \sqrt{2} (k R^2 / 8 - \min m 0)`,
+$`w_+ = \max(1 - |\alpha|^2, 0)`,
 
-at every point of `K`, the zeros of `α` included. -/
+at every point of {lean}`K`, the zeros of {lean}`α` included. -/
 theorem norm_smul_sub_hodgeStar_le_of_add_hodgeStar_eq_sub
     (hkl' : 1 + 1 + 2 = finrank ℝ V) (hr : 0 ≤ r) {U : Set V} (hU : IsOpen U)
     (hb : ContDiffOn ℝ 3 b U) (hα : ContDiffOn ℝ 2 α U) {η : V → ⋀[ℝ]^2 V}
@@ -898,16 +947,18 @@ theorem norm_smul_sub_hodgeStar_le_of_add_hodgeStar_eq_sub
 
 /-! ### Actual solutions -/
 
-/-- **The Laplacian of the Hermitian part of the curvature, in covariant form.** Let `b` be of class
-`C³` at `x`, let the field of positive spinors `Ψ` and the forcing `η` be of class `C²` at `x`, and
-let the real curvature `F = -db` satisfy Taubes's curvature equation `F + ⋆F = (r / 4) ω - q(Ψ) - η`
-near `x`. Then the Hermitian part `B` of `F` satisfies, for every orthonormal basis `(eᵢ)` and every
-vector `v`,
+/-- *The Laplacian of the Hermitian part of the curvature, in covariant form.* Let {lean}`b` be of
+class $`C^3` at {lean}`x`, let the field of positive spinors {lean}`Ψ` and the forcing {lean}`η` be
+of class $`C^2` at {lean}`x`, and let the real curvature $`F = -db` satisfy Taubes's curvature
+equation $`F + \star F = (r / 4) \omega - q(\Psi) - \eta` near {lean}`x`. Then the Hermitian part
+$`B` of $`F` satisfies, for every orthonormal basis $`(e_i)` and every vector {lean}`v`,
 
-`Δ (B(v, v)) = ∑ᵢ (⟪T(J v, eᵢ), eᵢ ∧ v⟫ - ⟪T(v, eᵢ), eᵢ ∧ J v⟫)`
+$`\Delta (B(v, v)) = \sum_i (\langle T(J(v), e_i), e_i \wedge v \rangle - \langle T(v, e_i), e_i \wedge J(v) \rangle)`
 
-at `x`, where `T(u, w) = q'(∇_u Ψ, ∇_w Ψ) + q'(Ψ, ∇_u ∇_w Ψ) + D²η(u, w)` is the second derivative
-of `q(Ψ) + η`, written through the covariant derivative `∇ = d + i b`. -/
+at {lean}`x`, where
+$`T(u, w) = q'(\nabla_u \Psi, \nabla_w \Psi) + q'(\Psi, \nabla_u \nabla_w \Psi) + D^2 \eta(u, w)` is
+the second derivative of $`q(\Psi) + \eta`, written through the covariant derivative
+$`\nabla = d + i b`. -/
 theorem laplacian_hermitianForm_apply_self_eq_sum (hkl' : 1 + 1 + 2 = finrank ℝ V) {x : V}
     (hb : ContDiffAt ℝ 3 b x) {Ψ : V → positiveHalfSpinors o ρ} (hΨ : ContDiffAt ℝ 2 Ψ x)
     {η : V → ⋀[ℝ]^2 V} (hη : ContDiffAt ℝ 2 η x)
@@ -951,10 +1002,11 @@ theorem laplacian_hermitianForm_apply_self_eq_sum (hkl' : 1 + 1 + 2 = finrank �
   simp only [hT, alternatingFormEquiv_apply]
 
 include hQ hρ in
-/-- The pairing of the polarization `q'(A, Bₖ)` with the two-vectors `eₖ ∧ v`, summed over an
-orthonormal basis `(eₖ)`: if `∑ₖ c(eₖ) Bₖ = 0` and `∑ₖ ⟪eₖ, v⟫ Bₖ = C`, then
-`∑ₖ ⟪q'(A, Bₖ), eₖ ∧ v⟫ = Im ⟪A, C⟫ / 2`. For `Bₖ = ∇_{eₖ} Ψ` the first condition is the Dirac
-equation and `C = ∇_v Ψ`. -/
+/-- The pairing of the polarization $`q'(A, B_k)` with the two-vectors $`e_k \land v`, summed over
+an orthonormal basis $`(e_k)`: if $`\sum_k c(e_k) B_k = 0` and
+$`\sum_k \langle e_k, v \rangle B_k = C`, then
+$`\sum_k \langle q'(A, B_k), e_k \wedge v \rangle = \operatorname{Im} \langle A, C \rangle / 2`. For
+$`B_k = \nabla_{e_k} \Psi` the first condition is the Dirac equation and $`C = \nabla_v \Psi`. -/
 private theorem sum_inner_quadraticTwoFormPolarL_ιMulti_eq {κ : Type*} [Fintype κ]
     (e : OrthonormalBasis κ ℝ V) (v : V) (A C : positiveHalfSpinors o ρ)
     {B : κ → positiveHalfSpinors o ρ} (hD : ∑ k, ρ (ι Q (e k)) (B k : W) = 0)
@@ -979,9 +1031,9 @@ private theorem sum_inner_quadraticTwoFormPolarL_ιMulti_eq {κ : Type*} [Fintyp
     inner_neg_right, inner_smul_right]
   simp
 
-/-- The forcing `η` of the curvature equation `F + ⋆F = (r / 4) ω - q(Ψ) - η` is as regular as the
-curvature and the spinor: of class `C²` at `x` when `b` is of class `C³` and `Ψ` of class `C²`
-there. -/
+/-- The forcing {lean}`η` of the curvature equation $`F + \star F = (r / 4) \omega - q(\Psi) - \eta`
+is as regular as the curvature and the spinor: of class $`C^2` at {lean}`x` when {lean}`b` is of
+class $`C^3` and {lean}`Ψ` of class $`C^2` there. -/
 private theorem contDiffAt_of_add_hodgeStar_eq {x : V} (hb : ContDiffAt ℝ 3 b x)
     {Ψ : V → positiveHalfSpinors o ρ} (hΨ : ContDiffAt ℝ 2 Ψ x) {η : V → ⋀[ℝ]^2 V}
     (hF : ∀ᶠ y in 𝓝 x, (alternatingFormEquiv V 2).symm (-extDeriv b y) +
@@ -994,10 +1046,13 @@ private theorem contDiffAt_of_add_hodgeStar_eq {x : V} (hb : ContDiffAt ℝ 3 b 
     (Eventually.of_forall fun y ↦ ?_)
   simp
 
-/-- The flat Dirac equation `∑ₖ c(eₖ) ∇_{eₖ} Ψ = 0` near `x`, for a field `Ψ` of positive spinors
-of class `C²` at `x`, holds at `x` (`h.1`) together with its covariant derivative along every `u`,
-`∑ₖ c(eₖ) ∇_u ∇_{eₖ} Ψ = 0` (`h.2`). This reads `flatDirac_eq_sum` and
-`sum_ι_covariantDeriv_covariantDeriv_eq_zero_of_flatDirac_eq_zero` for `Ψ` in `W`. -/
+/-- The flat Dirac equation $`\sum_k c(e_k) \nabla_{e_k} \Psi = 0` near {lean}`x`, for a field
+{lean}`Ψ` of positive spinors of class $`C^2` at {lean}`x`, holds at {lean}`x` (the first component
+of the conclusion) together with its covariant derivative along every $`u`,
+$`\sum_k c(e_k) \nabla_u \nabla_{e_k} \Psi = 0` (the second component of the conclusion). This reads
+{name}`flatDirac_eq_sum` and
+{name}`sum_ι_covariantDeriv_covariantDeriv_eq_zero_of_flatDirac_eq_zero` for {lean}`Ψ` in {lean}`W`.
+-/
 private theorem sum_ι_covariantDeriv_eq_zero_of_flatDirac_eq_zero {x : V}
     (hb : DifferentiableAt ℝ b x) {Ψ : V → positiveHalfSpinors o ρ} (hΨ : ContDiffAt ℝ 2 Ψ x)
     (hD : flatDirac ρ b (fun y ↦ (Ψ y : W)) =ᶠ[𝓝 x] 0) {κ : Type*} [Fintype κ]
@@ -1029,16 +1084,17 @@ private theorem sum_ι_covariantDeriv_eq_zero_of_flatDirac_eq_zero {x : V}
       ((hψ.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)) hb hD e u
 
 include hQ hρ in
-/-- **The barrier identity for solutions of the Dirac equation.** Let the field `Ψ` of positive
-spinors solve the flat Dirac equation `∑ₖ c(eₖ) ∇_{eₖ} Ψ = 0` near `x`, and let the real curvature
-`F = -db` satisfy Taubes's curvature equation `F + ⋆F = (r / 4) ω - q(Ψ) - η` near `x`, with `b`
-of class `C³` and `Ψ` of class `C²` at `x`. Then the Hermitian part `B` of `F` satisfies, for
-every vector `v`,
+/-- *The barrier identity for solutions of the Dirac equation.* Let the field {lean}`Ψ` of positive
+spinors solve the flat Dirac equation $`\sum_k c(e_k) \nabla_{e_k} \Psi = 0` near {lean}`x`, and let
+the real curvature $`F = -db` satisfy Taubes's curvature equation
+$`F + \star F = (r / 4) \omega - q(\Psi) - \eta` near {lean}`x`, with {lean}`b` of class $`C^3` and
+{lean}`Ψ` of class $`C^2` at {lean}`x`. Then the Hermitian part $`B` of $`F` satisfies, for every
+vector {lean}`v`,
 
-`Δ (B(v, v)) = (|Ψ|² / 2) B(v, v) + Im ⟪∇_{J v} Ψ, ∇_v Ψ⟫ + (d δ η)(v, J v)`
+$`\Delta (B(v, v)) = (|\Psi|^2 / 2) B(v, v) + \operatorname{Im} \langle \nabla_{J(v)} \Psi, \nabla_v \Psi \rangle + (d \delta \eta)(v, J(v))`
 
-at `x`, where `δ` is the codifferential of the forms representing `η`. The spinor need not lie on
-the canonical line, and no second derivative of `Ψ` remains. -/
+at {lean}`x`, where $`\delta` is the codifferential of the forms representing {lean}`η`. The spinor
+need not lie on the canonical line, and no second derivative of {lean}`Ψ` remains. -/
 theorem laplacian_hermitianForm_apply_self_eq_of_flatDirac_eq_zero
     (hkl' : 1 + 1 + 2 = finrank ℝ V) {x : V} (hb : ContDiffAt ℝ 3 b x)
     {Ψ : V → positiveHalfSpinors o ρ} (hΨ : ContDiffAt ℝ 2 Ψ x) {η : V → ⋀[ℝ]^2 V}
@@ -1099,15 +1155,17 @@ theorem laplacian_hermitianForm_apply_self_eq_of_flatDirac_eq_zero
   ring
 
 include hQ hρ in
-/-- **The lower bound on the Hermitian part of the curvature at solutions of the Dirac equation.**
-Let the field `Ψ` of positive spinors solve the flat Dirac equation `∑ₖ c(eₖ) ∇_{eₖ} Ψ = 0` on an
-open set `U`, and let the real curvature `F = -db` satisfy `F + ⋆F = (r / 4) ω - q(Ψ) - η` there,
-with `b` of class `C³` and `Ψ` of class `C²` on `U`. Let `K ⊆ U` be compact and contained in
-the closed ball of radius `R₀` about `y₀`, and suppose that
-`Im ⟪∇_{J v} Ψ, ∇_v Ψ⟫ + (d δ η)(v, J v) ≤ k` for unit vectors `v` over `K`, where `k ≥ 0`. If the
-Hermitian part `B` of `F` satisfies `B(v, v) ≥ m` for unit vectors `v` over the frontier of `K`,
-then `B(v, v) ≥ (min m 0 - k R₀² / 8) ‖v‖²` for every `v` over all of `K`, the zeros of `Ψ`
-included. -/
+/-- *The lower bound on the Hermitian part of the curvature at solutions of the Dirac equation.* Let
+the field {lean}`Ψ` of positive spinors solve the flat Dirac equation
+$`\sum_k c(e_k) \nabla_{e_k} \Psi = 0` on an open set {lean}`U`, and let the real curvature
+$`F = -db` satisfy $`F + \star F = (r / 4) \omega - q(\Psi) - \eta` there, with {lean}`b` of class
+$`C^3` and {lean}`Ψ` of class $`C^2` on {lean}`U`. Let $`K \subseteq U` be compact and contained in
+the closed ball of radius {lean}`R₀` about {lean}`y₀`, and suppose that
+$`\operatorname{Im} \langle \nabla_{J(v)} \Psi, \nabla_v \Psi \rangle + (d \delta \eta)(v, J(v)) \le k`
+for unit vectors {lean}`v` over {lean}`K`, where $`k \ge 0`. If the Hermitian part $`B` of $`F`
+satisfies $`B(v, v) \ge m` for unit vectors {lean}`v` over the frontier of {lean}`K`, then
+$`B(v, v) \ge (\min(m, 0) - k R_0^2 / 8) \|v\|^2` for every {lean}`v` over all of {lean}`K`, the
+zeros of {lean}`Ψ` included. -/
 theorem min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_flatDirac_eq_zero
     (hkl' : 1 + 1 + 2 = finrank ℝ V) {U : Set V} (hU : IsOpen U) (hb : ContDiffOn ℝ 3 b U)
     {Ψ : V → positiveHalfSpinors o ρ} (hΨ : ContDiffOn ℝ 2 Ψ U) {η : V → ⋀[ℝ]^2 V}

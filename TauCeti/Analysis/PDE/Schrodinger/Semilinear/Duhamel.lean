@@ -7,33 +7,36 @@ module
 
 public import TauCeti.Analysis.PDE.Schrodinger.Semilinear.Forcing
 public import TauCeti.Analysis.PDE.Schrodinger.DualForcing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duhamel's formula for the nonlinear Schrödinger equation
 
-For the power nonlinearity `g(z) = μ|z|^α z`, Duhamel's formula reads
+For the power nonlinearity $`g(z) = \mu|z|^{\alpha} z`, Duhamel's formula reads
 
-`u(t) = S(t)u(0) - i ∫₀ᵗ S(t-s)g(u(s)) ds`.
+$`u(t) = S(t)u(0) - i \int_0^t S(t-s)g(u(s))\, ds`.
 
-Here `S` is the free Schrödinger group and the integral is `TauCeti.schrodingerRetardedL`.
+Here $`S` is the free Schrödinger group and the integral is {name}`TauCeti.schrodingerRetardedL`.
 The forcing need only belong to a dual Strichartz space. We use a representative on each
-`(0, S]` with `S < T`, so no integrability up to the possible blow-up time `T` is required.
+$`(0, S]` with $`S < T`, so no integrability up to the possible blow-up time $`T` is required.
 
-* `TauCeti.IsNLSSolution.eqOn_schrodingerPropagator_sub_smul_schrodingerRetardedL`
-  identifies the solution on `[0, S]` for any such representative.
-* `TauCeti.isNLSSolution_iff_duhamel` characterizes solutions by the integral equation
+* {forward}`TauCeti.IsNLSSolution.eqOn_schrodingerPropagator_sub_smul_schrodingerRetardedL`
+  identifies the solution on $`[0, S]` for any such representative.
+* {forward}`TauCeti.isNLSSolution_iff_duhamel` characterizes solutions by the integral equation
   in the class with locally finite Strichartz norm.
-* `TauCeti.isNLSSolution_iff_exists_duhamel_of_mul_le_four` needs no separate regularity
-  hypotheses on the curve. For `α > 0`, `d ≥ 1` and `dα ≤ 4`, a solution supplies the forcing
-  by the power estimate. Conversely the integral equation supplies continuity and the mixed norm
-  bound.
+* {forward}`TauCeti.isNLSSolution_iff_exists_duhamel_of_mul_le_four` needs no separate regularity
+  hypotheses on the curve. For $`\alpha > 0`, $`d \ge 1` and $`d\alpha \le 4`, a solution supplies
+  the forcing by the power estimate. Conversely the integral equation supplies continuity and the
+  mixed norm bound.
 
 The equivalence uses the linear weak formulation and uniqueness theorems of
-`TauCeti.Analysis.PDE.Schrodinger.DualForcing`.
+{module}`TauCeti.Analysis.PDE.Schrodinger.DualForcing`.
 
 ## References
 
-* T. Cazenave, *Semilinear Schrödinger Equations*, Courant Lecture Notes in Mathematics 10,
+* T. Cazenave, _Semilinear Schrödinger Equations_, Courant Lecture Notes in Mathematics 10,
   AMS, 2003, Proposition 3.1.3 and Lemma 4.2.8.
 -/
 
@@ -73,9 +76,9 @@ private theorem setIntegral_integral_inner_eq_of_ae_eq_powerNonlinearity
 
 variable {q r : ℝ≥0∞} [Fact (1 ≤ p)] [p.HolderConjugate q] [r'.HolderConjugate r]
 
-/-- **Duhamel's formula for a solution.** If `Φ` represents the nonlinearity in the
-dual of an admissible pair on `(0, S]`, the retarded integral computed from `Φ` gives
-the solution at every time in `[0, S]`. -/
+/-- *Duhamel's formula for a solution.* If {lean}`Φ` represents the nonlinearity in the
+dual of an admissible pair on $`(0, S]`, the retarded integral computed from {lean}`Φ` gives
+the solution at every time in $`[0, S]`. -/
 theorem IsNLSSolution.eqOn_schrodingerPropagator_sub_smul_schrodingerRetardedL
     (hu : IsNLSSolution μ α T u) (hE : 0 < finrank ℝ E) (hq : 2 ≤ q)
     (hn : q = 2 → 2 < finrank ℝ E)
@@ -92,10 +95,10 @@ theorem IsNLSSolution.eqOn_schrodingerPropagator_sub_smul_schrodingerRetardedL
   rw [setIntegral_integral_inner_eq_of_ae_eq_powerNonlinearity hΦ φ ht.2]
   exact hu.inner_toLp_eq φ t (hsub ht)
 
-/-- **From Duhamel to the weak formulation.** A curve of locally finite mixed norm is
+/-- *From Duhamel to the weak formulation.* A curve of locally finite mixed norm is
 a solution if, on every compact initial interval, it is given by Duhamel's formula
 with a dual Strichartz representative of its nonlinearity. In particular continuity
-in `L²` follows from the formula. -/
+in $`L^2` follows from the formula. -/
 theorem isNLSSolution_of_exists_duhamel (hE : 0 < finrank ℝ E) (hq : 2 ≤ q)
     (hn : q = 2 → 2 < finrank ℝ E)
     (hqr : 2 * (q⁻¹).toReal + finrank ℝ E * (r⁻¹).toReal = finrank ℝ E / 2)
@@ -126,8 +129,8 @@ theorem isNLSSolution_of_exists_duhamel (hE : 0 < finrank ℝ E) (hq : 2 ≤ q)
     exact setIntegral_congr_fun measurableSet_Ioc fun s hs ↦ by
       rw [heq (Ioc_subset_Icc_self hs)]
 
-/-- **Duhamel characterization with given forcing.** Fix a representative of `g(u)`
-in the dual of an admissible pair on each `(0, S]` with `S < T`. In the local Strichartz
+/-- *Duhamel characterization with given forcing.* Fix a representative of $`g(u)`
+in the dual of an admissible pair on each $`(0, S]` with $`S < T`. In the local Strichartz
 class the weak equation and the integral equation are equivalent. -/
 theorem isNLSSolution_iff_duhamel (hE : 0 < finrank ℝ E) (hq : 2 ≤ q)
     (hn : q = 2 → 2 < finrank ℝ E)
@@ -149,9 +152,9 @@ end Dual
 
 /-! ### The mass-subcritical and mass-critical cases -/
 
-/-- **Duhamel characterization up to the mass-critical power.** For `dα ≤ 4`, a curve
+/-- *Duhamel characterization up to the mass-critical power.* For $`d\alpha \le 4`, a curve
 is a solution exactly when it satisfies the integral equation on every shorter closed
-interval, with its nonlinearity in the Strichartz space dual to `(q, α + 2)`.
+interval, with its nonlinearity in the Strichartz space dual to $`(q, \alpha + 2)`.
 Both the continuity and the local Strichartz bound on the curve follow from this condition. -/
 theorem isNLSSolution_iff_exists_duhamel_of_mul_le_four
     (hα : 0 < α) (hE : 0 < finrank ℝ E) (hd : finrank ℝ E * α ≤ 4) :

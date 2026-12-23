@@ -11,67 +11,73 @@ import TauCeti.Analysis.Sobolev.Wkp.Classical
 import TauCeti.Analysis.Sobolev.Wkp.Composition
 import TauCeti.Analysis.Sobolev.Wkp.ContDiffRepresentative
 import TauCeti.Analysis.Sobolev.Wkp.Leibniz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of weak solutions of semilinear equations
 
-Let `Ω ⊆ ℝⁿ` be open with `n ≤ 3`, let `a` be a uniformly elliptic coefficient field whose entries
-are smooth on `Ω`, let `A` and `C` be smooth on `Ω` and let `Φ : ℝ → ℝ` be smooth. This file
-proves that a continuous weak solution `u ∈ H¹(Ω)` of the semilinear equation
+Let $`\Omega \subseteq \mathbb{R}^n` be open with $`n \le 3`, let $`a` be a uniformly elliptic
+coefficient field whose entries are smooth on $`\Omega`, let $`A` and $`C` be smooth on $`\Omega`
+and let $`\Phi : \mathbb{R} \to \mathbb{R}` be smooth. This file proves that a continuous weak
+solution $`u \in H^1(\Omega)` of the semilinear equation
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = A(x) Φ(u) + C(x)` in `Ω`
+$`-\partial_i(a^{ij} \partial_j u) = A(x) \Phi(u) + C(x)` in $`\Omega`
 
-is smooth on `Ω` (`TauCeti.PDE.UniformlyEllipticOn.contDiffOn_of_energyFormH1_eq`). The weak form
-is `∫_Ω ⟨∇v, a ∇u⟩ = ∫_Ω (A Φ(u) + C) v` for every `v ∈ H¹₀(Ω)`, with no boundary condition on `u`,
-and continuity means that `u` agrees almost everywhere on `Ω` with a function `w` continuous on
-`Ω`. The conclusion is that `w` itself is smooth on `Ω`.
+is smooth on $`\Omega` ({forward}`TauCeti.PDE.UniformlyEllipticOn.contDiffOn_of_energyFormH1_eq`).
+The weak form is
+$`\int_{\Omega} \langle\nabla v, a \nabla u\rangle = \int_{\Omega} (A \Phi(u) + C) v` for every
+$`v \in H^1_0(\Omega)`, with no boundary condition on $`u`, and continuity means that $`u` agrees
+almost everywhere on $`\Omega` with a function $`w` continuous on $`\Omega`. The conclusion is that
+$`w` itself is smooth on $`\Omega`.
 
-Some a priori control of `u` is needed: for `u ∈ H¹(Ω)` the function `Φ(u)` need not even be
-locally integrable, and the weak form only makes sense once it is. Continuity is the form in which
-the first regularity step, which estimates the nonlinearity for the particular `Φ` at hand,
-provides this control.
-Alternatively, local square integrability of `A Φ(u) + C` gives continuity by De Giorgi's theorem,
-then a smooth representative by
-`UniformlyEllipticOn.exists_contDiffOn_ae_eq_of_forall_energyFormH1_ofTestFunctionₗ_eq`.
-On relatively compact balls, density extends the test-function equation to all `H¹₀` tests,
-so the same bootstrap applies without a global integrability assumption. This is useful for
-exponential nonlinearities once exponential integrability has been established.
-The model case is Taubes's reduced vortex equation
-`Δw = h (exp (2w) - 1) / 8 + k` in the plane, the Euler–Lagrange equation of
-`TauCeti.Vortex.taubesFunctional`, whose weak solutions are continuous because Trudinger's
-inequality controls `exp (2w)`. In the weak form above it reads `a = 1`, `A = -h / 8`,
-`Φ(t) = exp (2t)` and `C = h / 8 - k`.
+Some a priori control of $`u` is needed: for $`u \in H^1(\Omega)` the function $`\Phi(u)` need not
+even be locally integrable, and the weak form only makes sense once it is. Continuity is the form in
+which the first regularity step, which estimates the nonlinearity for the particular $`\Phi` at
+hand, provides this control. Alternatively, local square integrability of $`A \Phi(u) + C` gives
+continuity by De Giorgi's theorem, then a smooth representative by
+{forward (full := TauCeti.PDE.UniformlyEllipticOn.exists_contDiffOn_ae_eq_of_forall_energyFormH1_ofTestFunctionₗ_eq)}`UniformlyEllipticOn.exists_contDiffOn_ae_eq_of_forall_energyFormH1_ofTestFunctionₗ_eq`.
+On relatively compact balls, density extends the test-function equation to all $`H^1_0` tests, so
+the same bootstrap applies without a global integrability assumption. This is useful for exponential
+nonlinearities once exponential integrability has been established. The model case is Taubes's
+reduced vortex equation $`\Delta w = h (\exp(2w) - 1) / 8 + k` in the plane, the Euler–Lagrange
+equation of
+{name (scope := "TauCeti.Analysis.PDE.Vortex.Variational")}`TauCeti.Vortex.taubesFunctional`, whose
+weak solutions are continuous because Trudinger's inequality controls $`\exp (2w)`. In the weak form
+above it reads $`a = 1`, $`A = -h / 8`, $`\Phi(t) = \exp (2t)` and $`C = h / 8 - k`.
 
 ## The bootstrap
 
-By induction on `j`, `w` is `Cʲ` on `Ω` and lies in `W^{j+1,2}(V)` for every open `V` with compact
-closure in `Ω`. For `j = 0` this is the hypothesis. For the step, choose `W` between `V` and `Ω`.
-Composition with `Φ` keeps one Sobolev order above the classical regularity of `w`
-(`TauCeti.Wkp.exists_value_ae_eq_comp_of_contDiffOn`), so the right-hand side lies in
-`W^{j+1,2}(W)`. Interior regularity
-(`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_contDiffOn`) gains two orders
-and puts `w` in `W^{j+3,2}(V)`. Since `n < 4`, the interior Sobolev embedding
-(`TauCeti.Wkp.exists_contDiffOn_ae_eq`) turns `W^{2 + (j+1),2}` into `C^{j+1}`. The dimension
-restriction is what makes the bootstrap gain: two Sobolev orders cost at most two classical ones
-exactly when `W^{2,2} ⊆ C⁰`.
+By induction on $`j`, $`w` is $`C^j` on $`\Omega` and lies in $`W^{j+1,2}(V)` for every open $`V`
+with compact closure in $`\Omega`. For $`j = 0` this is the hypothesis. For the step, choose $`W`
+between $`V` and $`\Omega`. Composition with $`\Phi` keeps one Sobolev order above the classical
+regularity of $`w` ({name}`TauCeti.Wkp.exists_value_ae_eq_comp_of_contDiffOn`), so the right-hand
+side lies in $`W^{j+1,2}(W)`. Interior regularity
+({name}`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_contDiffOn`) gains two
+orders and puts $`w` in $`W^{j+3,2}(V)`. Since $`n < 4`, the interior Sobolev embedding
+({name}`TauCeti.Wkp.exists_contDiffOn_ae_eq`) turns $`W^{2 + (j+1),2}` into $`C^{j+1}`. The
+dimension restriction is what makes the bootstrap gain: two Sobolev orders cost at most two
+classical ones exactly when $`W^{2,2} \subseteq C^0`.
 
 ## Main results
 
-* `TauCeti.PDE.UniformlyEllipticOn.contDiffOn_of_energyFormH1_eq`: a continuous weak solution of
-  `-∂ᵢ(aⁱʲ ∂ⱼu) = A(x) Φ(u) + C(x)` in dimension at most three is smooth.
-* `TauCeti.PDE.UniformlyEllipticOn.contDiffOn_of_forall_energyFormH1_ofTestFunctionₗ_eq`: the
-  same regularity from the equation tested only against compactly supported smooth functions.
-* `UniformlyEllipticOn.exists_contDiffOn_ae_eq_of_forall_energyFormH1_ofTestFunctionₗ_eq`:
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.contDiffOn_of_energyFormH1_eq`: a continuous weak
+  solution of $`-\partial_i(a^{ij} \partial_j u) = A(x) \Phi(u) + C(x)` in dimension at most three
+  is smooth.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.contDiffOn_of_forall_energyFormH1_ofTestFunctionₗ_eq`:
+  the same regularity from the equation tested only against compactly supported smooth functions.
+* {forward (full := TauCeti.PDE.UniformlyEllipticOn.exists_contDiffOn_ae_eq_of_forall_energyFormH1_ofTestFunctionₗ_eq)}`UniformlyEllipticOn.exists_contDiffOn_ae_eq_of_forall_energyFormH1_ofTestFunctionₗ_eq`:
   local square integrability of the forcing gives a smooth representative of a semilinear weak
   solution, without assuming continuity.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §6.3.1 and §9.1.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §6.3.1 and §9.1.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorems 8.22 and 8.24.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Birkhäuser, 1980, Chapter III, §4.
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Birkhäuser, 1980, Chapter III, §4.
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
 -/
 
@@ -86,9 +92,10 @@ namespace PDE
 
 variable {ι : Type*} [Fintype ι] {Omega : Opens (EuclideanSpace ℝ ι)}
 
-/-- **One step of the bootstrap.** If a continuous weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = A(x) Φ(u) + C(x)` is `Cʲ` on `Ω` and lies in `W^{j+1,2}` of every open set with
-compact closure in `Ω`, then it lies in `W^{j+3,2}` of every such set. -/
+/-- *One step of the bootstrap.* If a continuous weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = A(x) \Phi(u) + C(x)` is $`C^j` on $`\Omega` and lies in
+$`W^{j+1,2}` of every open set with compact closure in $`\Omega`, then it lies in $`W^{j+3,2}` of
+every such set. -/
 private theorem UniformlyEllipticOn.exists_value_ae_eq_of_energyFormH1_eq [DecidableEq ι]
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
     (ha : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -143,15 +150,18 @@ private theorem UniformlyEllipticOn.exists_value_ae_eq_of_energyFormH1_eq [Decid
     (subset_closure.trans hVW₀) ((W1p.value_restrictL_ae hWΩ u).trans
       (ae_restrict_of_ae_restrict_of_subset hWΩ' huw)))
 
-/-- **Smoothness of continuous weak solutions of semilinear equations.** Let `Ω ⊆ ℝⁿ` be open,
-with `n ≤ 3`, let `a` be uniformly elliptic on `Ω` with entries smooth on `Ω`, let `A` and `C` be
-smooth on `Ω`, and let `Φ : ℝ → ℝ` be smooth. If `u ∈ H¹(Ω)` agrees almost everywhere on `Ω` with
-a function `w` continuous on `Ω` and is a weak solution of
+/-- *Smoothness of continuous weak solutions of semilinear equations.* Let
+$`\Omega \subseteq \mathbb{R}^n` be open, with $`n \le 3`, let {lean}`a` be uniformly elliptic on
+$`\Omega` with entries smooth on $`\Omega`, let {lean}`A` and {lean}`C` be smooth on $`\Omega`, and
+let $`\Phi : \mathbb{R} \to \mathbb{R}` be smooth. If $`u \in H^1(\Omega)` agrees almost everywhere
+on $`\Omega` with a function {lean}`w` continuous on $`\Omega` and is a weak solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = A(x) Φ(u) + C(x)` in `Ω`,
+$`-\partial_i(a^{ij} \partial_j u) = A(x) \Phi(u) + C(x)` in $`\Omega`,
 
-in the sense that `∫_Ω ⟨∇v, a ∇u⟩ = ∫_Ω (A Φ(w) + C) v` for every `v ∈ H¹₀(Ω)`, then `w` is smooth
-on `Ω`. No boundary condition on `u` and no regularity of `∂Ω` is assumed. -/
+in the sense that
+$`\int_{\Omega} \langle\nabla v, a \nabla u\rangle = \int_{\Omega} (A \Phi(w) + C) v` for every
+$`v \in H^1_0(\Omega)`, then {lean}`w` is smooth on $`\Omega`. No boundary condition on {lean}`u`
+and no regularity of $`\partial\Omega` is assumed. -/
 theorem UniformlyEllipticOn.contDiffOn_of_energyFormH1_eq [DecidableEq ι]
     (hι : Fintype.card ι < 4) {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
     (ha : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -208,11 +218,12 @@ theorem UniformlyEllipticOn.contDiffOn_of_energyFormH1_eq [DecidableEq ι]
         exact ⟨Wkp.lowerOrder (j + 2) U, by rwa [← Wkp.value_succ]⟩
   exact contDiffOn_infty.2 fun j => (key j).1
 
-/-- **Semilinear regularity from test functions.** In dimension at most three, let `a` be
-uniformly elliptic on `Ω` with smooth entries, and let `A`, `C` and `Φ` be smooth. Then a
-continuous representative of a weak solution of `-div(a ∇u) = A Φ(u) + C` is smooth. It
-suffices to test the equation against compactly supported smooth functions; no global
-integrability of the nonlinear forcing is required. -/
+/-- *Semilinear regularity from test functions.* In dimension at most three, let {lean}`a` be
+uniformly elliptic on $`\Omega` with smooth entries, and let {lean}`A`, {lean}`C` and {lean}`Φ` be
+smooth. Then a continuous representative of a weak solution of
+$`-\operatorname{div}(a \nabla u) = A \Phi(u) + C` is smooth. It suffices to test the equation
+against compactly supported smooth functions; no global integrability of the nonlinear forcing is
+required. -/
 theorem UniformlyEllipticOn.contDiffOn_of_forall_energyFormH1_ofTestFunctionₗ_eq [DecidableEq ι]
     (hι : Fintype.card ι < 4) {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
     (ha : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -246,11 +257,12 @@ theorem UniformlyEllipticOn.contDiffOn_of_forall_energyFormH1_ofTestFunctionₗ_
       (ae_restrict_of_ae_restrict_of_subset hBΩ huw)) huB
   exact ⟨B, B.isOpen, mem_ball_self hr, hwB.mono inter_subset_right⟩
 
-/-- **Smooth representatives of semilinear weak solutions.** In dimension at most three,
-let `a` be uniformly elliptic with smooth entries, and let `A`, `C` and `Φ` be smooth. If
-`u ∈ H¹(Ω)` solves `-div(a ∇u) = A Φ(u) + C` against compactly supported smooth functions and
-the nonlinear forcing is square integrable on every compact subset of `Ω`, then `u` has a
-smooth representative on `Ω`. Continuity or boundedness of `u` is not assumed. -/
+/-- *Smooth representatives of semilinear weak solutions.* In dimension at most three, let {lean}`a`
+be uniformly elliptic with smooth entries, and let {lean}`A`, {lean}`C` and {lean}`Φ` be smooth. If
+$`u \in H^1(\Omega)` solves $`-\operatorname{div}(a \nabla u) = A \Phi(u) + C` against compactly
+supported smooth functions and the nonlinear forcing is square integrable on every compact subset of
+$`\Omega`, then {lean}`u` has a smooth representative on $`\Omega`. Continuity or boundedness of
+{lean}`u` is not assumed. -/
 theorem UniformlyEllipticOn.exists_contDiffOn_ae_eq_of_forall_energyFormH1_ofTestFunctionₗ_eq
     [DecidableEq ι] (hι : Fintype.card ι < 4)
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}

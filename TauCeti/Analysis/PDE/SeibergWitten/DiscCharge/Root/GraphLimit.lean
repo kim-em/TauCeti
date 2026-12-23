@@ -8,78 +8,82 @@ module
 public import TauCeti.Analysis.PDE.SeibergWitten.DiscCharge.SliceMeasure
 public import TauCeti.Analysis.Polynomial.ContinuityOfRoots.RootGraph
 import TauCeti.Analysis.Polynomial.ContinuityOfRoots.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The limit of the normalized slices is the root multigraph with its multiplicities
 
 In Taubes's passage from Seiberg–Witten solutions to pseudoholomorphic curves, the fields are read
-in a tube `E × ℂ` about a curve, with base coordinate `z` and dilated normal coordinate `w`. Over
-each base point the normal slice of the cutoff current is a signed measure `F (z, ·) dλ / 2π` on
-the closed disc of radius `R`, where `F (z, ·)` is the slice density of the normal disc over `z`
-(`TauCeti.SeibergWitten.sliceDensity`). Its moments define a Newton polynomial `P_z` of degree
-`m`, and the candidate position of the limiting curve is the root graph of these polynomials.
-This file identifies the limit of the normalized slices integrated over the base, tested against
-functions on the tube: it is the integral over the base of the counting measures of the roots of
-the limiting polynomials, that is, integration over the root multigraph with the multiplicities of
-the roots.
+in a tube $`E \times \mathbb{C}` about a curve, with base coordinate $`z` and dilated normal
+coordinate $`w`. Over each base point the normal slice of the cutoff current is a signed measure
+$`F(z, \cdot) \, d\lambda / 2\pi` on the closed disc of radius $`R`, where $`F (z, \cdot)` is the
+slice density of the normal disc over $`z` ({name}`TauCeti.SeibergWitten.sliceDensity`). Its moments
+define a Newton polynomial $`P_z` of degree $`m`, and the candidate position of the limiting curve
+is the root graph of these polynomials. This file identifies the limit of the normalized slices
+integrated over the base, tested against functions on the tube: it is the integral over the base of
+the counting measures of the roots of the limiting polynomials, that is, integration over the root
+multigraph with the multiplicities of the roots.
 
-**One slice.** The compact moment lemma
-(`TauCeti.SeibergWitten.exists_forall_abs_setIntegral_mul_sub_sum_roots_le`) compares a slice with
-the counting measure of the roots of its Newton polynomial against `1`-Lipschitz functions bounded
-by `1`. A comparison within `ε` against such functions is one within `ε K` against `K`-Lipschitz
-functions bounded by `K`
-(`TauCeti.SeibergWitten.abs_inv_mul_setIntegral_mul_sub_sum_map_le_mul`).
+*One slice.* The compact moment lemma
+({name}`TauCeti.SeibergWitten.exists_forall_abs_setIntegral_mul_sub_sum_roots_le`) compares a slice
+with the counting measure of the roots of its Newton polynomial against $`1`-Lipschitz functions
+bounded by $`1`. A comparison within $`\varepsilon` against such functions is one within
+$`\varepsilon K` against $`K`-Lipschitz functions bounded by $`K`
+({forward}`TauCeti.SeibergWitten.abs_inv_mul_setIntegral_mul_sub_sum_map_le_mul`).
 
-**Uniform convergence of the slices.** Let `F i` be densities along a filter, with slices of mass
-`m` over a compact set `s` of base points, whose negative masses and Newton variances tend to zero
-uniformly over `s`, and whose Newton coefficients converge uniformly on `s` to those of monic
-polynomials `q z` of degree `m` with continuous coefficients. Then the slices converge to the
-counting measures of the roots of `q z`, counted with multiplicity, in the bounded-Lipschitz
-distance and uniformly over `s`
-(`TauCeti.SeibergWitten.eventually_forall_abs_inv_mul_setIntegral_mul_sub_sum_map_roots_le`). The
-slices are close to the counting measures of the roots of their own Newton polynomials by the
-compact moment lemma, and these roots are matched with the roots of `q z` within a uniform
-distance by the continuity of roots (`Polynomial.eventually_forall_rel_roots_norm_sub_lt`).
+*Uniform convergence of the slices.* Let $`F(i)` be densities along a filter, with slices of mass
+$`m` over a compact set $`s` of base points, whose negative masses and Newton variances tend to zero
+uniformly over $`s`, and whose Newton coefficients converge uniformly on $`s` to those of monic
+polynomials $`q(z)` of degree $`m` with continuous coefficients. Then the slices converge to the
+counting measures of the roots of $`q(z)`, counted with multiplicity, in the bounded-Lipschitz
+distance and uniformly over $`s`
+({forward}`TauCeti.SeibergWitten.eventually_forall_abs_inv_mul_setIntegral_mul_sub_sum_map_roots_le`).
+The slices are close to the counting measures of the roots of their own Newton polynomials by the
+compact moment lemma, and these roots are matched with the roots of $`q(z)` within a uniform
+distance by the continuity of roots ({name}`Polynomial.eventually_forall_rel_roots_norm_sub_lt`).
 
-**The normalized current.** Let `ψ` be a test function on the tube which over each base point `z`
-is supported in the closed disc of radius `R`, `K z`-Lipschitz and bounded by `K z`, for an
-integrable weight `K` vanishing off `s`, such as `ψ (z, w) = φ z g w` for a `1`-Lipschitz `g`
-bounded by `1` and supported in the disc. Integrating the slice comparison over the base by
-Fubini's theorem,
+*The normalized current.* Let $`\psi` be a test function on the tube which over each base point $`z`
+is supported in the closed disc of radius $`R`, $`K(z)`-Lipschitz and bounded by $`K(z)`, for an
+integrable weight $`K` vanishing off $`s`, such as $`\psi (z, w) = \varphi z g w` for a
+$`1`-Lipschitz $`g` bounded by $`1` and supported in the disc. Integrating the slice comparison over
+the base by Fubini's theorem,
 
-`(2π)⁻¹ ∫ ψ F i d(μ × λ) → ∫ ∑_{V ∈ roots (q z)} ψ (z, V) dμ(z)`
+$`(2\pi)^{-1} \int \psi F(i) \, d(\mu \times \lambda) \to \int \sum_{V \in \operatorname{roots}(q(z))} \psi(z, V) \, d\mu(z)`
 
-(`TauCeti.SeibergWitten.tendsto_inv_mul_integral_mul_integral_sum_map_roots`), and the limit
-integrand is integrable (`TauCeti.SeibergWitten.integrable_sum_map_roots`). For a product
-`ψ (z, w) = φ z g w` the limit is `∫ φ(z) ∑_{V ∈ roots (q z)} g V dμ(z)`. So, tested against such
-functions, the limit of the normalized slices integrated over the base is integration over the
-root multigraph `{(z, V) | z ∈ s, V a root of q z}`, each branch counted with the multiplicity of
-its root: the limit is determined by the polynomials `q z`, and not only supported on their root
-graph.
+({forward}`TauCeti.SeibergWitten.tendsto_inv_mul_integral_mul_integral_sum_map_roots`), and the
+limit integrand is integrable ({forward}`TauCeti.SeibergWitten.integrable_sum_map_roots`). For a
+product $`\psi (z, w) = \varphi z g w` the limit is
+$`\int \varphi(z) \sum_{V \in \operatorname{roots}(q(z))} g(V) \, d\mu(z)`. So, tested against such
+functions, the limit of the normalized slices integrated over the base is integration over the root
+multigraph $`\{(z, V) \mid z \in s,\ V \text{ a root of } q(z)\}`, each branch counted with the
+multiplicity of its root: the limit is determined by the polynomials $`q(z)`, and not only supported
+on their root graph.
 
 The smallness of the negative mass and of the Newton variance and the uniform convergence of the
 Newton coefficients are inputs that the coupled equations have to supply, as in
-`TauCeti.Analysis.PDE.SeibergWitten.DiscCharge.TubeSupport`, where the same hypotheses, together
-with the off-zero bound and the winding of the field around its zeros, make the zero sets of the
-fields converge to the root graph of `q`.
+{module -checked}`TauCeti.Analysis.PDE.SeibergWitten.DiscCharge.TubeSupport`, where the same
+hypotheses, together with the off-zero bound and the winding of the field around its zeros, make the
+zero sets of the fields converge to the root graph of $`q`.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.abs_inv_mul_setIntegral_mul_sub_sum_map_le_mul`: a bounded-Lipschitz
-  comparison of a slice with a counting measure, tested against a `K`-Lipschitz function bounded
-  by `K`.
-* `TauCeti.SeibergWitten.eventually_forall_abs_inv_mul_setIntegral_mul_sub_sum_map_roots_le`: the
-  slices converge to the counting measures of the roots of the limiting polynomials, uniformly
+* {forward}`TauCeti.SeibergWitten.abs_inv_mul_setIntegral_mul_sub_sum_map_le_mul`: a
+  bounded-Lipschitz comparison of a slice with a counting measure, tested against a $`K`-Lipschitz
+  function bounded by $`K`.
+* {forward}`TauCeti.SeibergWitten.eventually_forall_abs_inv_mul_setIntegral_mul_sub_sum_map_roots_le`:
+  the slices converge to the counting measures of the roots of the limiting polynomials, uniformly
   over the base.
-* `TauCeti.SeibergWitten.tendsto_inv_mul_integral_mul_integral_sum_map_roots`: the normalized
-  current, tested on the tube, converges to integration over the root multigraph.
-* `TauCeti.SeibergWitten.integrable_sum_map_roots`: integrability of the limit integrand.
+* {forward}`TauCeti.SeibergWitten.tendsto_inv_mul_integral_mul_integral_sum_map_roots`: the
+  normalized current, tested on the tube, converges to integration over the root multigraph.
+* {forward}`TauCeti.SeibergWitten.integrable_sum_map_roots`: integrability of the limit integrand.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
-* C. H. Taubes, *GR = SW: counting curves and connections*, J. Differential Geom. 52 (1999),
+* C. H. Taubes, _GR = SW: counting curves and connections_, J. Differential Geom. 52 (1999),
   453–609.
 -/
 
@@ -99,10 +103,10 @@ private theorem eq_zero_of_forall_abs_le {g : ℂ → ℝ} {K : ℝ≥0} (hK : K
     (hgK : ∀ w, |g w| ≤ K) (w : ℂ) : g w = 0 :=
   abs_nonpos_iff.1 (by simpa [hK] using hgK w)
 
-/-- **A bounded-Lipschitz comparison tested with a weight.** Let the normalized slice
-`f dλ / 2π` on the closed disc of radius `R` be within `ε` of the counting measure of a multiset
-`S`, against every `1`-Lipschitz function bounded by `1`. Then against a `K`-Lipschitz function
-`g` bounded by `K` it is within `ε K`. -/
+/-- *A bounded-Lipschitz comparison tested with a weight.* Let the normalized slice
+$`f \, d\lambda / 2\pi` on the closed disc of radius {lean}`R` be within {lean}`ε` of the counting
+measure of a multiset {lean}`S`, against every $`1`-Lipschitz function bounded by $`1`. Then against
+a {lean}`K`-Lipschitz function {lean}`g` bounded by {lean}`K` it is within $`\varepsilon K`. -/
 theorem abs_inv_mul_setIntegral_mul_sub_sum_map_le_mul {f : ℂ → ℝ} {R ε : ℝ} {S : Multiset ℂ}
     (hS : ∀ g : ℂ → ℝ, LipschitzWith 1 g → (∀ w, |g w| ≤ 1) →
       |(2 * π)⁻¹ * (∫ w in closedBall 0 R, f w * g w) - (S.map g).sum| ≤ ε)
@@ -125,14 +129,16 @@ theorem abs_inv_mul_setIntegral_mul_sub_sum_map_le_mul {f : ℂ → ℝ} {R ε :
 
 /-! ### Uniform convergence of the slices -/
 
-/-- **The slices converge to the counting measures of the limiting roots.** Along a filter `l`,
-let `F i z` be densities on `ℂ`, indexed by base points `z` of a compact set `s`, whose normalized
-slices `F i z dλ / 2π` on the closed disc of radius `R` eventually have mass `m` over every point
-of `s`, with negative masses and Newton variances tending to zero uniformly over `s`. Suppose that
-the coefficients of their Newton polynomials of degree `m` converge uniformly on `s` to those of
-monic polynomials `q z` of degree `m` with coefficients continuous on `s`. Then for every `η > 0`,
-eventually over every point `z` of `s` the slice is within `η` of the counting measure of the
-roots of `q z`, counted with multiplicity, against every `1`-Lipschitz function bounded by `1`. -/
+/-- *The slices converge to the counting measures of the limiting roots.* Along a filter {lean}`l`,
+let $`F(i, z)` be densities on $`\mathbb{C}`, indexed by base points $`z` of a compact set
+{lean}`s`, whose normalized slices $`F(i, z) \, d\lambda / 2\pi` on the closed disc of radius
+{lean}`R` eventually have mass {lean}`m` over every point of {lean}`s`, with negative masses and
+Newton variances tending to zero uniformly over {lean}`s`. Suppose that the coefficients of their
+Newton polynomials of degree {lean}`m` converge uniformly on {lean}`s` to those of monic polynomials
+$`q(z)` of degree {lean}`m` with coefficients continuous on {lean}`s`. Then for every $`\eta > 0`,
+eventually over every point $`z` of {lean}`s` the slice is within {lean}`η` of the counting measure
+of the roots of $`q(z)`, counted with multiplicity, against every $`1`-Lipschitz function bounded by
+$`1`. -/
 theorem eventually_forall_abs_inv_mul_setIntegral_mul_sub_sum_map_roots_le {ι X : Type*}
     [TopologicalSpace X] {l : Filter ι} {F : ι → X → ℂ → ℝ} {m : ℕ} {R : ℝ} {s : Set X}
     {q : X → ℂ[X]} (hs : IsCompact s) (hq : ∀ z ∈ s, (q z).Monic ∧ (q z).natDegree = m)
@@ -184,20 +190,22 @@ theorem eventually_forall_abs_inv_mul_setIntegral_mul_sub_sum_map_roots_le {ι X
 
 /-! ### The normalized current on the tube -/
 
-/-- The tested slice over `z` of a density on the tube equals the normalized slice tested on the
-closed disc of radius `R`, when the test function is supported in that disc over `z`. -/
+/-- The tested slice over {lean}`z` of a density on the tube equals the normalized slice tested on
+the closed disc of radius {lean}`R`, when the test function is supported in that disc over
+{lean}`z`. -/
 private theorem integral_mul_eq_setIntegral_mul {E : Type*} {F ψ : E × ℂ → ℝ} {R : ℝ}
     (hψR : ∀ z, ∀ w ∉ closedBall (0 : ℂ) R, ψ (z, w) = 0) (z : E) :
     ∫ w, ψ (z, w) * F (z, w) = ∫ w in closedBall 0 R, F (z, w) * ψ (z, w) := by
   rw [setIntegral_eq_integral_of_forall_compl_eq_zero fun w hw ↦ by simp [hψR z w hw]]
   simp_rw [mul_comm]
 
-/-- **The tested slices converge with a weight.** Under the hypotheses of
-`TauCeti.SeibergWitten.eventually_forall_abs_inv_mul_setIntegral_mul_sub_sum_map_roots_le` for
-the slices `F i (z, ·)`, let `ψ` be a test function on the tube which over each base point `z` is
-supported in the closed disc of radius `R`, `K z`-Lipschitz and bounded by `K z`, with `K`
-vanishing off `s`. Then for every `η > 0`, eventually at every base point `z` the tested slice
-`(2π)⁻¹ ∫ ψ (z, w) F i (z, w) dw` is within `η K z` of `∑_{V ∈ roots (q z)} ψ (z, V)`. -/
+/-- *The tested slices converge with a weight.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.eventually_forall_abs_inv_mul_setIntegral_mul_sub_sum_map_roots_le` for
+the slices $`F i (z, \cdot)`, let {lean}`ψ` be a test function on the tube which over each base
+point $`z` is supported in the closed disc of radius {lean}`R`, $`K(z)`-Lipschitz and bounded by
+$`K(z)`, with {lean}`K` vanishing off {lean}`s`. Then for every $`\eta > 0`, eventually at every
+base point $`z` the tested slice $`(2\pi)^{-1} \int \psi(z, w) F(i)(z, w) \, dw` is within
+$`\eta K z` of $`\sum_{V \in \operatorname{roots}(q(z))} \psi(z, V)`. -/
 private theorem eventually_forall_abs_inv_mul_integral_mul_sub_sum_map_roots_le {ι E : Type*}
     [TopologicalSpace E] {l : Filter ι} {F : ι → E × ℂ → ℝ} {m : ℕ} {R : ℝ} {s : Set E}
     {q : E → ℂ[X]} {ψ : E × ℂ → ℝ} {K : E → ℝ≥0}
@@ -234,11 +242,11 @@ section Tube
 
 variable {E : Type*} [TopologicalSpace E] [MeasurableSpace E] {μ : Measure E}
 
-/-- **Integrability of the root-graph integrand.** Under the hypotheses of
-`TauCeti.SeibergWitten.tendsto_inv_mul_integral_mul_integral_sum_map_roots`, the sum
-`∑_{V ∈ roots (q z)} ψ (z, V)` of the test function over the roots of the limiting polynomials,
-counted with multiplicity, is integrable over the base. It is a limit of the tested slices, which
-are measurable by Fubini's theorem, and it is bounded by `m K z`. -/
+/-- *Integrability of the root-graph integrand.* Under the hypotheses of
+{forward}`TauCeti.SeibergWitten.tendsto_inv_mul_integral_mul_integral_sum_map_roots`, the sum
+$`\sum_{V \in \operatorname{roots}(q(z))} \psi(z, V)` of the test function over the roots of the
+limiting polynomials, counted with multiplicity, is integrable over the base. It is a limit of the
+tested slices, which are measurable by Fubini's theorem, and it is bounded by $`m K(z)`. -/
 theorem integrable_sum_map_roots {ι : Type*} {l : Filter ι} [l.NeBot] {F : ι → E × ℂ → ℝ}
     {m : ℕ} {R : ℝ} {s : Set E} {q : E → ℂ[X]} {ψ : E × ℂ → ℝ} {K : E → ℝ≥0}
     (hs : IsCompact s) (hq : ∀ z ∈ s, (q z).Monic ∧ (q z).natDegree = m)
@@ -291,18 +299,21 @@ theorem integrable_sum_map_roots {ι : Type*} {l : Filter ι} [l.NeBot] {F : ι 
   · have hψ₀ : ∀ w, ψ (z, w) = 0 := eq_zero_of_forall_abs_le (hKs z hz) (hψK z)
     simp [L, hψ₀, hKs z hz]
 
-/-- **The normalized current converges to the root multigraph.** Along a filter `l`, let `F i`
-be densities on the tube `E × ℂ` whose normalized slices `F i (z, ·) dλ / 2π` on the closed disc
-of radius `R` eventually have mass `m` over every base point of a compact set `s`, with negative
-masses and Newton variances tending to zero uniformly over `s`. Suppose that the coefficients of
-their Newton polynomials of degree `m` converge uniformly on `s` to those of monic polynomials
-`q z` of degree `m` with coefficients continuous on `s`. Let `ψ` be a test function on the tube
-which over each base point `z` is supported in the closed disc of radius `R`, `K z`-Lipschitz and
-bounded by `K z`, for an integrable weight `K` vanishing off `s`, and suppose that `ψ F i` is
-eventually integrable. Then the pairings of the normalized currents with `ψ` converge to the
-integral over the base of the sums of `ψ` over the roots of `q z`, counted with multiplicity:
+/-- *The normalized current converges to the root multigraph.* Along a filter {lean}`l`, let $`F(i)`
+be densities on the tube $`E \times \mathbb{C}` whose normalized slices
+$`F(i)(z, \cdot) \, d\lambda / 2\pi` on the closed disc of radius {lean}`R` eventually have mass
+{lean}`m` over every base point of a compact set {lean}`s`, with negative masses and Newton
+variances tending to zero uniformly over {lean}`s`. Suppose that the coefficients of their Newton
+polynomials of degree {lean}`m` converge uniformly on {lean}`s` to those of monic polynomials
+$`q(z)` of degree {lean}`m` with coefficients continuous on {lean}`s`. Let {lean}`ψ` be a test
+function on the tube which over each base point $`z` is supported in the closed disc of radius
+{lean}`R`, $`K(z)`-Lipschitz and bounded by $`K(z)`, for an integrable weight {lean}`K` vanishing
+off {lean}`s`, and suppose that $`\psi F i` is eventually integrable. Then the pairings of the
+normalized currents with {lean}`ψ` converge to the integral over the base of the sums of {lean}`ψ`
+over the roots of $`q(z)`, counted with multiplicity:
 
-`(2π)⁻¹ ∫ ψ F i d(μ × λ) → ∫ ∑_{V ∈ roots (q z)} ψ (z, V) dμ(z)`. -/
+$`(2\pi)^{-1} \int \psi F(i) \, d(\mu \times \lambda) \to \int \sum_{V \in \operatorname{roots}(q(z))} \psi(z, V) \, d\mu(z)`.
+-/
 theorem tendsto_inv_mul_integral_mul_integral_sum_map_roots [SFinite μ] {ι : Type*}
     {l : Filter ι} {F : ι → E × ℂ → ℝ} {m : ℕ} {R : ℝ} {s : Set E} {q : E → ℂ[X]} {ψ : E × ℂ → ℝ}
     {K : E → ℝ≥0}

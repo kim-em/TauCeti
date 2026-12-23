@@ -10,80 +10,90 @@ public import TauCeti.Analysis.PDE.SeibergWitten.LogModulusRatio
 import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import TauCeti.Analysis.Calculus.DifferentialForm.Curl
 import TauCeti.Analysis.InnerProductSpace.Laplacian.ExponentialDecay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential decay of flat limits away from the zeros of the spinor
 
-Let `V = ℂ_base × ℂ_normal` be flat four-space with a constant orthogonal complex structure `J`
-and Kähler form `ω`, and let `(b, α u₀)` solve the flat large-parameter Seiberg–Witten equations
-of `TauCeti.Analysis.PDE.SeibergWitten.FlatLimit` at a parameter `r ≥ 0`, with `u₀` a constant
-unit spinor on the canonical line and real curvature `F = -db`:
+Let $`V = \mathbb{C}_{\mathrm{base}} \times \mathbb{C}_{\mathrm{normal}}` be flat four-space with a
+constant orthogonal complex structure $`J` and Kähler form $`\omega`, and let $`(b, \alpha u_0)`
+solve the flat large-parameter Seiberg–Witten equations of
+{module}`TauCeti.Analysis.PDE.SeibergWitten.FlatLimit` at a parameter $`r \ge 0`, with $`u_0` a
+constant unit spinor on the canonical line and real curvature $`F = -db`:
 
-`∑ₖ c(eₖ) ∇_{eₖ}(α u₀) = 0`,  `F + ⋆F = (r / 4) ω - q(√r α u₀)`.
+$`\sum_k c(e_k) \nabla_{e_k}(\alpha u_0) = 0`,
+$`F + \star F = (r / 4) \omega - q(\sqrt{r} \alpha u_0)`.
 
-These are the equations satisfied by the blown-up limits of Taubes's large-parameter solutions.
-This file proves that such a solution is exponentially close to the vacuum `(0, 1)`, curvature
-included, deep inside a region where `|α|` is bounded below: on a closed ball of radius `R` about
-`z` on which `θ ≤ |α|² ≤ 1`, for every rate `0 ≤ k < c` with `c² ≤ r θ / 2`,
+These are the equations satisfied by the blown-up limits of Taubes's large-parameter solutions. This
+file proves that such a solution is exponentially close to the vacuum $`(0, 1)`, curvature included,
+deep inside a region where $`|\alpha|` is bounded below: on a closed ball of radius $`R` about $`z`
+on which $`\theta \le |\alpha|^2 \le 1`, for every rate $`0 \le k < c` with $`c^2 \le r \theta / 2`,
 
-`1 - |α(z)|² ≤ 2 log θ⁻¹ E`,  `‖F(z)‖ ≤ √2 (r log θ⁻¹ / 2 + 2 M) E`,
+$`1 - |\alpha(z)|^2 \le 2 \log \theta^{-1} E`,
+$`\|F(z)\| \le \sqrt{2} (r \log \theta^{-1} / 2 + 2 M) E`,
 
-where `E = exp (-k (R - 4 c / (c² - k²)))` and `M` bounds `‖F‖` on the boundary sphere
-(`TauCeti.SeibergWitten.one_sub_norm_sq_le_two_mul_mul_exp_of_add_hodgeStar_eq`,
-`TauCeti.SeibergWitten.norm_le_mul_exp_of_add_hodgeStar_eq`). The rate `c` is of order `√r`, so
-these are bounds by `exp (-c' √r R)`, on balls where `|α|²` stays above `θ`: the mechanism of the
-exponential decay of `F_a` and `1 - |α|²` away from `α⁻¹(0)` in Taubes, *SW ⇒ Gr*,
-Proposition 4.4. The vacuum-defect constant `2 log θ⁻¹` depends only on `θ`; the curvature
-constant grows linearly in `r` and in `M`, so the curvature bound has the form
-`C (r + M) exp (-c' √r R)`, with `C` depending only on `θ`.
+where $`E = \exp (-k (R - 4 c / (c^2 - k^2)))` and $`M` bounds $`\|F\|` on the boundary sphere
+({forward}`TauCeti.SeibergWitten.one_sub_norm_sq_le_two_mul_mul_exp_of_add_hodgeStar_eq`,
+{forward}`TauCeti.SeibergWitten.norm_le_mul_exp_of_add_hodgeStar_eq`). The rate $`c` is of order
+$`\sqrt{r}`, so these are bounds by $`\exp(-c'(\sqrt{r}, R))`, on balls where $`|\alpha|^2` stays
+above $`\theta`: the mechanism of the exponential decay of $`F_a` and $`1 - |\alpha|^2` away from
+$`\alpha^{-1}(0)` in Taubes, _SW ⇒ Gr_, Proposition 4.4. The vacuum-defect constant
+$`2 \log \theta^{-1}` depends only on $`\theta`; the curvature constant grows linearly in $`r` and
+in $`M`, so the curvature bound has the form $`C (r + M) \exp(-c' \sqrt{r} R)`, with $`C` depending
+only on $`\theta`.
 
-**The vacuum defect.** For a section with `∂bar_a α = 0`, the function `u = -log |α|²` has
-Laplacian `-∑ᵢ db(eᵢ, J eᵢ)` (`TauCeti.SeibergWitten.laplacian_log_norm_sq_eq_sum_extDeriv`), so
-the flat vortex equations with coupling `κ`, `∑ᵢ db(eᵢ, J eᵢ) = κ (|α|² - 1)`, give
-`Δ u = κ (1 - |α|²)`. Where `θ ≤ |α|² ≤ 1`, the inequality `s log s⁻¹ ≤ 1 - s` turns this into
-`κ θ u ≤ Δ u`, and the interior decay estimate for subsolutions of `-Δ + c²`
-(`TauCeti.le_two_mul_mul_exp_of_mul_le_laplacian`) bounds `u`, hence `1 - |α|² ≤ u`, at the
-centre (`TauCeti.SeibergWitten.neg_log_norm_sq_le_two_mul_mul_exp`,
-`TauCeti.SeibergWitten.one_sub_norm_sq_le_two_mul_mul_exp`). This holds for the flat vortex
-equations on any finite-dimensional space; a flat limit solves them with `κ = r / 2`
-(`TauCeti.SeibergWitten.sum_extDeriv_apply_eq_of_add_hodgeStar_eq_sub_quadraticTwoForm`).
+*The vacuum defect.* For a section with $`\bar\partial_a \alpha = 0`, the function
+$`u = -\log |\alpha|^2` has Laplacian $`-\sum_i db(e_i, J e_i)`
+({name}`TauCeti.SeibergWitten.laplacian_log_norm_sq_eq_sum_extDeriv`), so the flat vortex equations
+with coupling $`\kappa`, $`\sum_i db(e_i, J e_i) = \kappa (|\alpha|^2 - 1)`, give
+$`\Delta u = \kappa (1 - |\alpha|^2)`. Where $`\theta \le |\alpha|^2 \le 1`, the inequality
+$`s \log s^{-1} \le 1 - s` turns this into $`\kappa \theta u \le \Delta u`, and the interior decay
+estimate for subsolutions of $`-\Delta + c^2`
+({name}`TauCeti.le_two_mul_mul_exp_of_mul_le_laplacian`) bounds $`u`, hence $`1 - |\alpha|^2 \le u`,
+at the centre ({forward}`TauCeti.SeibergWitten.neg_log_norm_sq_le_two_mul_mul_exp`,
+{forward}`TauCeti.SeibergWitten.one_sub_norm_sq_le_two_mul_mul_exp`). This holds for the flat vortex
+equations on any finite-dimensional space; a flat limit solves them with $`\kappa = r / 2`
+({name}`TauCeti.SeibergWitten.sum_extDeriv_apply_eq_of_add_hodgeStar_eq_sub_quadraticTwoForm`).
 
-**The curvature.** The curvature equation makes the self-dual part of `F` equal to
-`(r (1 - |α|²) / 8) ω`, so it decays with the vacuum defect, but the anti-self-dual part `F⁻` is
-not determined by `|α|`. It is controlled by the Hermitian part `B(v, v) = F(v, J v)` of `F`: a
-lower bound `B ≥ -C g` gives `‖F‖ ≤ √2 (r (1 - |α|²) / 4 + C)`, by
-`TauCeti.AlmostComplexStructure.`
-`norm_le_of_add_hodgeStar_eq_smul_of_forall_le_hermitianForm_apply_self`.
-By the barrier identity `Δ B(v, v) = (r / 2) |α|² B(v, v) - r |∇_v α|²`
-(`TauCeti.SeibergWitten.laplacian_hermitianForm_apply_self_eq`), for every fixed vector `v` the
-function `-B(v, v)` is a subsolution of `-Δ + (r / 2) |α|²`, a potential at least `c²` on the
-ball, so it decays in the same way
-(`TauCeti.SeibergWitten.neg_two_mul_mul_exp_mul_norm_sq_le_hermitianForm_apply_self`). A bound
-`‖F‖ ≤ M` on the boundary sphere gives `B ≥ -M g` there
-(`TauCeti.AlmostComplexStructure.abs_hermitianForm_apply_self_le`).
+*The curvature.* The curvature equation makes the self-dual part of $`F` equal to
+$`(r (1 - |\alpha|^2) / 8) \omega`, so it decays with the vacuum defect, but the anti-self-dual part
+$`F^-` is not determined by $`|\alpha|`. It is controlled by the Hermitian part
+$`B(v, v) = F(v, J v)` of $`F`: a lower bound $`B \ge -C g` gives
+$`\|F\| \le \sqrt{2} (r (1 - |\alpha|^2) / 4 + C)`, by {name}`TauCeti.AlmostComplexStructure`
+{name (full := TauCeti.AlmostComplexStructure.norm_le_of_add_hodgeStar_eq_smul_of_forall_le_hermitianForm_apply_self)}`norm_le_of_add_hodgeStar_eq_smul_of_forall_le_hermitianForm_apply_self`.
+By the barrier identity $`\Delta B(v, v) = (r / 2) |\alpha|^2 B(v, v) - r |\nabla_v \alpha|^2`
+({name}`TauCeti.SeibergWitten.laplacian_hermitianForm_apply_self_eq`), for every fixed vector $`v`
+the function $`-B(v, v)` is a subsolution of $`-\Delta + (r / 2) |\alpha|^2`, a potential at least
+$`c^2` on the ball, so it decays in the same way
+({forward}`TauCeti.SeibergWitten.neg_two_mul_mul_exp_mul_norm_sq_le_hermitianForm_apply_self`). A
+bound $`\|F\| \le M` on the boundary sphere gives $`B \ge -M g` there
+({name}`TauCeti.AlmostComplexStructure.abs_hermitianForm_apply_self_le`).
 
-The lower bound `θ ≤ |α|²` on the ball is a hypothesis. For limits of large-parameter solutions it
-holds on balls at a fixed multiple of `r^(-1/2)` from `α⁻¹(0)`, which is a separate statement.
+The lower bound $`\theta \le |\alpha|^2` on the ball is a hypothesis. For limits of large-parameter
+solutions it holds on balls at a fixed multiple of $`r^{-1/2}` from $`\alpha^{-1}(0)`, which is a
+separate statement.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.neg_log_norm_sq_le_two_mul_mul_exp`,
-  `TauCeti.SeibergWitten.one_sub_norm_sq_le_two_mul_mul_exp`: exponential decay of the vacuum
-  defect of the flat vortex equations inside a ball where `θ ≤ |α|² ≤ 1`.
-* `TauCeti.SeibergWitten.neg_two_mul_mul_exp_mul_norm_sq_le_hermitianForm_apply_self`: the lower
-  bound on the Hermitian part of the curvature of a flat limit decays into a ball where
-  `θ ≤ |α|²`.
-* `TauCeti.SeibergWitten.one_sub_norm_sq_le_two_mul_mul_exp_of_add_hodgeStar_eq`: exponential
-  decay of the vacuum defect of a flat limit.
-* `TauCeti.SeibergWitten.norm_le_mul_exp_of_add_hodgeStar_eq`: exponential decay of the curvature
-  of a flat limit.
+* {forward}`TauCeti.SeibergWitten.neg_log_norm_sq_le_two_mul_mul_exp`,
+  {forward}`TauCeti.SeibergWitten.one_sub_norm_sq_le_two_mul_mul_exp`: exponential decay of the
+  vacuum defect of the flat vortex equations inside a ball where $`\theta \le |\alpha|^2 \le 1`.
+* {forward}`TauCeti.SeibergWitten.neg_two_mul_mul_exp_mul_norm_sq_le_hermitianForm_apply_self`: the
+  lower bound on the Hermitian part of the curvature of a flat limit decays into a ball where
+  $`\theta \le |\alpha|^2`.
+* {forward}`TauCeti.SeibergWitten.one_sub_norm_sq_le_two_mul_mul_exp_of_add_hodgeStar_eq`:
+  exponential decay of the vacuum defect of a flat limit.
+* {forward}`TauCeti.SeibergWitten.norm_le_mul_exp_of_add_hodgeStar_eq`: exponential decay of the
+  curvature of a flat limit.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 4 (Propositions 4.2 and 4.4).
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
-  Chapter III (exponential decay of vortices through `log |α|²`).
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
+  Chapter III (exponential decay of vortices through $`\log |\alpha|^2`).
 -/
 
 public section
@@ -97,7 +107,8 @@ namespace TauCeti.SeibergWitten
 
 section FlatVortex
 
-/-- Where `θ ≤ s ≤ 1` and `c² ≤ κ θ`, `c² log s⁻¹ ≤ κ (1 - s)`, since `s log s⁻¹ ≤ 1 - s`. -/
+/-- Where $`\theta \le s \le 1` and $`c^2 \le \kappa \theta`, $`c^2 \log s^{-1} \le \kappa (1 - s)`,
+since $`s \log s^{-1} \le 1 - s`. -/
 private theorem sq_mul_neg_log_le_mul_one_sub {s θ κ c : ℝ} (hθ : 0 < θ) (hθs : θ ≤ s)
     (hs1 : s ≤ 1) (hc : c ^ 2 ≤ κ * θ) : c ^ 2 * -Real.log s ≤ κ * (1 - s) := by
   have hs : 0 < s := hθ.trans_le hθs
@@ -115,13 +126,14 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [Nontrivial E] {J : AlmostComplexStructure E} {b : E → E [⋀^Fin 1]→L[ℝ] ℝ} {α : E → ℂ}
   {ι : Type*} [Fintype ι]
 
-/-- **Exponential decay of the logarithmic vacuum defect of the flat vortex equations.** Let `J`
-be orthogonal, `(eᵢ)` an orthonormal basis, and let `(b, α)` solve the flat vortex equations
-`∂bar_a α = 0`, `∑ᵢ db(eᵢ, J eᵢ) = κ (|α|² - 1)` on the open ball of radius `R ≥ 0` about `z`,
-with `α` continuous on the closed ball and `C²` on the open ball. If `θ ≤ |α|² ≤ 1` on the closed
-ball, with `θ > 0`, then for all `0 ≤ k < c` with `c² ≤ κ θ`, at the centre
+/-- *Exponential decay of the logarithmic vacuum defect of the flat vortex equations.* Let {lean}`J`
+be orthogonal, $`(e_i)` an orthonormal basis, and let $`(b, \alpha)` solve the flat vortex equations
+$`\bar\partial_a \alpha = 0`, $`\sum_i db(e_i, J e_i) = \kappa (|\alpha|^2 - 1)` on the open ball of
+radius $`R \ge 0` about {lean}`z`, with {lean}`α` continuous on the closed ball and $`C^2` on the
+open ball. If $`\theta \le |\alpha|^2 \le 1` on the closed ball, with $`\theta > 0`, then for all
+$`0 \le k < c` with $`c^2 \le \kappa \theta`, at the centre
 
-`-log |α(z)|² ≤ 2 log θ⁻¹ exp (-k (R - n c / (c² - k²)))`,  `n = dim E`. -/
+$`-\log |\alpha(z)|^2 \le 2 \log \theta^{-1} \exp(-k (R - n c / (c^2 - k^2)))`,  $`n = \dim E`. -/
 theorem neg_log_norm_sq_le_two_mul_mul_exp (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w⟫)
     (e : OrthonormalBasis ι ℝ E) {κ θ c k R : ℝ} {z : E} (hR : 0 ≤ R) (hθ : 0 < θ)
     (hk : 0 ≤ k) (hkc : k < c) (hcθ : c ^ 2 ≤ κ * θ)
@@ -151,10 +163,10 @@ theorem neg_log_norm_sq_le_two_mul_mul_exp (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v,
   rw [← Pi.neg_def, congrFun laplacian_neg y, Pi.neg_apply, hΔ, hF y hy]
   linarith [sq_mul_neg_log_le_mul_one_sub hθ (hθα y hy') (hs₁ y hy') hcθ]
 
-/-- **Exponential decay of the vacuum defect of the flat vortex equations.** Under the hypotheses
-of `neg_log_norm_sq_le_two_mul_mul_exp`, at the centre
+/-- *Exponential decay of the vacuum defect of the flat vortex equations.* Under the hypotheses
+of {name}`neg_log_norm_sq_le_two_mul_mul_exp`, at the centre
 
-`1 - |α(z)|² ≤ 2 log θ⁻¹ exp (-k (R - n c / (c² - k²)))`,  `n = dim E`. -/
+$`1 - |\alpha(z)|^2 \le 2 \log \theta^{-1} \exp(-k (R - n c / (c^2 - k^2)))`,  $`n = \dim E`. -/
 theorem one_sub_norm_sq_le_two_mul_mul_exp (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w⟫)
     (e : OrthonormalBasis ι ℝ E) {κ θ c k R : ℝ} {z : E} (hR : 0 ≤ R) (hθ : 0 < θ)
     (hk : 0 ≤ k) (hkc : k < c) (hcθ : c ^ 2 ≤ κ * θ)
@@ -191,15 +203,15 @@ variable {Q : QuadraticForm ℝ V} {o : Orientation ℝ V (Fin 4)}
   {b : V → V [⋀^Fin 1]→L[ℝ] ℝ} {α : V → ℂ} {r : ℝ}
 
 include hQ hkl he h₀ h₂₃ h₂ hρ hu₀ hu₀₁ in
-/-- **The lower bound on the Hermitian part of the curvature of a flat limit decays into a
-ball.** Let `0 ≤ r` and let `(b, α u₀)` solve the flat large-parameter Dirac and curvature
-equations on an open set `U`, for a unit spinor `u₀` of the canonical line, with `b` of class
-`C³` and `α` of class `C²` on `U`. Let the closed ball of radius `R ≥ 0` about `z` lie in `U`,
-with `θ ≤ |α|²` on it, and suppose that the Hermitian part `B` of the real curvature `F = -db`
-satisfies `B ≥ -M g` over the boundary sphere, `M ≥ 0`. Then for all `0 ≤ k < c` with
-`c² ≤ r θ / 2`, at the centre
+/-- *The lower bound on the Hermitian part of the curvature of a flat limit decays into a ball.* Let
+$`0 \le r` and let $`(b, \alpha u_0)` solve the flat large-parameter Dirac and curvature equations
+on an open set {lean}`U`, for a unit spinor {lean}`u₀` of the canonical line, with {lean}`b` of
+class $`C^3` and {lean}`α` of class $`C^2` on {lean}`U`. Let the closed ball of radius $`R \ge 0`
+about {lean}`z` lie in {lean}`U`, with $`\theta \le |\alpha|^2` on it, and suppose that the
+Hermitian part $`B` of the real curvature $`F = -db` satisfies $`B \ge -M g` over the boundary
+sphere, $`M \ge 0`. Then for all $`0 \le k < c` with $`c^2 \le r \theta / 2`, at the centre
 
-`B ≥ -2 M exp (-k (R - 4 c / (c² - k²))) g`. -/
+$`B \ge -2 M \exp (-k (R - 4 c / (c^2 - k^2))) g`. -/
 theorem neg_two_mul_mul_exp_mul_norm_sq_le_hermitianForm_apply_self (hr : 0 ≤ r) {U : Set V}
     (hU : IsOpen U) (hb : ContDiffOn ℝ 3 b U) (hα : ContDiffOn ℝ 2 α U)
     (hD : ∀ y ∈ U, ∑ k, covariantDeriv b α y (e k) • ρ (ι Q (e k)) u₀ = 0)
@@ -242,13 +254,14 @@ theorem neg_two_mul_mul_exp_mul_norm_sq_le_hermitianForm_apply_self (hr : 0 ≤ 
   nlinarith [mul_nonneg hr (sq_nonneg ‖covariantDeriv b α y v‖)]
 
 include hQ hkl he h₀ h₂₃ h₂ hρ hu₀ hu₀₁ in
-/-- **Exponential decay of the vacuum defect of a flat limit.** Let `0 ≤ r` and let `(b, α u₀)`
-solve the flat large-parameter Dirac and curvature equations on an open set `U`, for a unit spinor
-`u₀` of the canonical line, with `α` of class `C²` on `U`. If the closed ball of radius `R ≥ 0`
-about `z` lies in `U`, with `θ ≤ |α|² ≤ 1` on it and `θ > 0`, then for all `0 ≤ k < c` with
-`c² ≤ r θ / 2`, at the centre
+/-- *Exponential decay of the vacuum defect of a flat limit.* Let $`0 \le r` and let
+$`(b, \alpha u_0)` solve the flat large-parameter Dirac and curvature equations on an open set
+{lean}`U`, for a unit spinor {lean}`u₀` of the canonical line, with {lean}`α` of class $`C^2` on
+{lean}`U`. If the closed ball of radius $`R \ge 0` about {lean}`z` lies in {lean}`U`, with
+$`\theta \le |\alpha|^2 \le 1` on it and $`\theta > 0`, then for all $`0 \le k < c` with
+$`c^2 \le r \theta / 2`, at the centre
 
-`1 - |α(z)|² ≤ 2 log θ⁻¹ exp (-k (R - 4 c / (c² - k²)))`. -/
+$`1 - |\alpha(z)|^2 \le 2 \log \theta^{-1} \exp(-k (R - 4 c / (c^2 - k^2)))`. -/
 theorem one_sub_norm_sq_le_two_mul_mul_exp_of_add_hodgeStar_eq (hr : 0 ≤ r) {U : Set V}
     (hU : IsOpen U) (hα : ContDiffOn ℝ 2 α U)
     (hD : ∀ y ∈ U, ∑ k, covariantDeriv b α y (e k) • ρ (ι Q (e k)) u₀ = 0)
@@ -278,14 +291,15 @@ theorem one_sub_norm_sq_le_two_mul_mul_exp_of_add_hodgeStar_eq (hr : 0 ≤ r) {U
   exact_mod_cast h
 
 include hQ hkl he h₀ h₂₃ h₂ hρ hu₀ hu₀₁ in
-/-- **Exponential decay of the curvature of a flat limit.** Let `0 ≤ r` and let `(b, α u₀)` solve
-the flat large-parameter Dirac and curvature equations on an open set `U`, for a unit spinor `u₀`
-of the canonical line, with `b` of class `C³` and `α` of class `C²` on `U`. Let the closed ball of
-radius `R ≥ 0` about `z` lie in `U`, with `θ ≤ |α|² ≤ 1` on it and `θ > 0`, and let the real
-curvature `F = -db` satisfy `‖F‖ ≤ M` on the boundary sphere. Then for all `0 ≤ k < c` with
-`c² ≤ r θ / 2`, at the centre
+/-- *Exponential decay of the curvature of a flat limit.* Let $`0 \le r` and let $`(b, \alpha u_0)`
+solve the flat large-parameter Dirac and curvature equations on an open set {lean}`U`, for a unit
+spinor {lean}`u₀` of the canonical line, with {lean}`b` of class $`C^3` and {lean}`α` of class
+$`C^2` on {lean}`U`. Let the closed ball of radius $`R \ge 0` about {lean}`z` lie in {lean}`U`, with
+$`\theta \le |\alpha|^2 \le 1` on it and $`\theta > 0`, and let the real curvature $`F = -db`
+satisfy $`\|F\| \le M` on the boundary sphere. Then for all $`0 \le k < c` with
+$`c^2 \le r \theta / 2`, at the centre
 
-`‖F(z)‖ ≤ √2 (r log θ⁻¹ / 2 + 2 M) exp (-k (R - 4 c / (c² - k²)))`. -/
+$`\|F(z)\| \le \sqrt{2} (r \log \theta^{-1} / 2 + 2 M) \exp (-k (R - 4 c / (c^2 - k^2)))`. -/
 theorem norm_le_mul_exp_of_add_hodgeStar_eq (hr : 0 ≤ r) {U : Set V} (hU : IsOpen U)
     (hb : ContDiffOn ℝ 3 b U) (hα : ContDiffOn ℝ 2 α U)
     (hD : ∀ y ∈ U, ∑ k, covariantDeriv b α y (e k) • ρ (ι Q (e k)) u₀ = 0)

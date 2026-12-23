@@ -11,49 +11,55 @@ import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import TauCeti.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Topology.Algebra.Support.Prod
 import TauCeti.Topology.Discrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The boundary winding of fields whose currents converge to a multiple of a curve
 
-Let `(a_i, α_i)`, `a_i = i b_i`, be abelian Higgs pairs on a flat tube `E × ℂ` around the curve
-`E × {0}`, with `E` two-dimensional, and suppose that outside a fixed tube `{‖w‖ ≤ R}` every
-`α_i` lies in the vacuum region `|α_i|² > c` in which the cutoff `χ` equals one. By
-`TauCeti.SeibergWitten.exists_int_forall_sliceMoment_cutoffCurrent_eq`, each cutoff current
-`Θ_i = i F_(a_i) + d(χ(|α_i|²) τ_i)` then has a constant integer transverse flux `2π n_i`, where
-`n_i` is the winding number of `α_i` around every normal circle `{z} × {‖w‖ = ρ}` with `ρ > R`, a
-boundary enclosing all the zeros of `α_i` over `z`.
+Let $`(a_i, \alpha_i)`, $`a_i = i b_i`, be abelian Higgs pairs on a flat tube $`E \times \mathbb{C}`
+around the curve $`E \times \{0\}`, with $`E` two-dimensional, and suppose that outside a fixed tube
+$`\{\|w\| \le R\}` every $`\alpha_i` lies in the vacuum region $`|\alpha_i|^2 > c` in which the
+cutoff $`\chi` equals one. By
+{name}`TauCeti.SeibergWitten.exists_int_forall_sliceMoment_cutoffCurrent_eq`, each cutoff current
+$`\Theta_i = i F_{a_i} + d(\chi(|\alpha_i|^2) \tau_i)` then has a constant integer transverse flux
+$`2\pi n_i`, where $`n_i` is the winding number of $`\alpha_i` around every normal circle
+$`\{z\} \times \{\|w\| = \rho\}` with $`\rho > R`, a boundary enclosing all the zeros of $`\alpha_i`
+over $`z`.
 
 In Taubes's passage from Seiberg–Witten solutions to pseudoholomorphic curves, the currents
-`Θ_i / 2π` converge to an integral cycle `m [C]`. This file shows that the multiplicity `m` of
-the limit is the boundary winding: if the pairings of `Θ_i` with the smooth test forms supported
-in a product `U × {‖w‖ ≤ ρ}`, for a neighbourhood `U` of a base point and some `ρ > R`, converge
-to `2π m` times their integrals over `E × {0}`, then eventually `n_i = m`: `α_i` winds
-exactly `m` times around every normal circle outside the tube
-(`TauCeti.SeibergWitten.eventually_windingNumber_eq_of_tendsto_integral_cutoffCurrent_wedge`), and
-the flux of `Θ_i` through every normal fibre is `2π m`
-(`TauCeti.SeibergWitten.sliceMoment_cutoffCurrent_eq_of_windingNumber_eq`).
-Only one test form is used: a smooth bump `g` on the base times a cutoff equal to one on the
-tube, times a constant two-form of the base. Its pairing with `Θ_i` is `2π n_i ∫ g`
-(`TauCeti.SeibergWitten.`
-`exists_int_integral_cutoffCurrent_wedge_smul_compContinuousLinearMap_fst`),
-and its integral over the curve is `∫ g > 0`, so the integers `n_i` converge to `m`.
+$`\Theta_i / 2\pi` converge to an integral cycle $`m [C]`. This file shows that the multiplicity
+$`m` of the limit is the boundary winding: if the pairings of $`\Theta_i` with the smooth test forms
+supported in a product $`U \times \{\|w\| \le \rho\}`, for a neighbourhood $`U` of a base point and
+some $`\rho > R`, converge to $`2\pi m` times their integrals over $`E \times \{0\}`, then
+eventually $`n_i = m`: $`\alpha_i` winds exactly $`m` times around every normal circle outside the
+tube
+({forward}`TauCeti.SeibergWitten.eventually_windingNumber_eq_of_tendsto_integral_cutoffCurrent_wedge`),
+and the flux of $`\Theta_i` through every normal fibre is $`2\pi m`
+({name}`TauCeti.SeibergWitten.sliceMoment_cutoffCurrent_eq_of_windingNumber_eq`). Only one test form
+is used: a smooth bump $`g` on the base times a cutoff equal to one on the tube, times a constant
+two-form of the base. Its pairing with $`\Theta_i` is $`2\pi n_i \int g` (namespace
+TauCeti.SeibergWitten:
+{name (full := TauCeti.SeibergWitten.exists_int_integral_cutoffCurrent_wedge_smul_compContinuousLinearMap_fst)}`exists_int_integral_cutoffCurrent_wedge_smul_compContinuousLinearMap_fst`),
+and its integral over the curve is $`\int g > 0`, so the integers $`n_i` converge to $`m`.
 
-The same holds for the curvature currents `i F_(a_i) / 2π = -d b_i / 2π`, which is how the limit
-cycle is first obtained, when the fields satisfy Taubes's coarse bounds at parameters `r_i → ∞`
-on a compact set containing the product: the curvature and cutoff currents then have the same
-limits (`TauCeti.SeibergWitten.tendsto_integral_cutoffCurrent_wedge_iff`), so
-`TauCeti.SeibergWitten.eventually_windingNumber_eq_of_tendsto_integral_neg_extDeriv_wedge`
+The same holds for the curvature currents $`i F_{a_i} / 2\pi = -d b_i / 2\pi`, which is how the
+limit cycle is first obtained, when the fields satisfy Taubes's coarse bounds at parameters
+$`r_i \to \infty` on a compact set containing the product: the curvature and cutoff currents then
+have the same limits ({name}`TauCeti.SeibergWitten.tendsto_integral_cutoffCurrent_wedge_iff`), so
+{forward}`TauCeti.SeibergWitten.eventually_windingNumber_eq_of_tendsto_integral_neg_extDeriv_wedge`
 gives the same conclusion.
 
-Everything here is in the flat model: a product chart `E × ℂ` with the vacuum condition over the
-whole base. It identifies the multiplicity of the limit with the winding number, which is what
-allows `m` to serve as the transverse charge of the fields near the curve.
+Everything here is in the flat model: a product chart $`E \times \mathbb{C}` with the vacuum
+condition over the whole base. It identifies the multiplicity of the limit with the winding number,
+which is what allows $`m` to serve as the transverse charge of the fields near the curve.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
-* C. H. Taubes, *GR = SW: counting curves and connections*, J. Differential Geom. 52 (1999),
+* C. H. Taubes, _GR = SW: counting curves and connections_, J. Differential Geom. 52 (1999),
   453–609.
 -/
 
@@ -70,10 +76,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace
   {χ : ℝ → ℝ} {c R : ℝ}
 
 open ContinuousLinearMap in
-/-- The test form of the boundary winding theorems: for a neighbourhood `U` of a base point and
-`ρ > R`, `ρ > 0`, there are a smooth compactly supported base two-form `β` supported in `U` with
-`∫ β > 0` and a function `φ` equal to one on the closed disc of radius `R` and at `0`, such that
-`φ(w) π^*β` is smooth and supported in `U × {‖w‖ ≤ ρ}`. -/
+/-- The test form of the boundary winding theorems: for a neighbourhood {lean}`U` of a base point
+and $`\rho > R`, $`\rho > 0`, there are a smooth compactly supported base two-form $`\beta`
+supported in {lean}`U` with $`\int \beta > 0` and a function $`\varphi` equal to one on the closed
+disc of radius {lean}`R` and at $`0`, such that $`\varphi(w) \pi^*\beta` is smooth and supported in
+$`U \times \{\|w\| \le \rho\}`. -/
 private theorem exists_cutoff_test_form (e : Module.Basis (Fin 2) ℝ E) {U : Set E} {z₀ : E}
     (hU : U ∈ 𝓝 z₀) {ρ : ℝ} (hρ₀ : 0 < ρ) (hρ : R < ρ) :
     ∃ (β : E → E [⋀^Fin 2]→L[ℝ] ℝ) (φ : ℂ → ℝ), Continuous β ∧ HasCompactSupport β ∧
@@ -115,21 +122,23 @@ private theorem exists_cutoff_test_form (e : Module.Basis (Fin 2) ℝ E) {U : Se
     exact prod_mono hgU subset_rfl
 
 open ContinuousLinearMap in
-/-- **The multiplicity of the limit is the boundary winding.** Let the base `E` be
-two-dimensional with basis `e`, and let `(b_i, α_i)` be pairs on `E × ℂ`, indexed along a filter
-`l`, with `α_i` eventually `C³` and `b_i` eventually `C²`. Let the cutoff `χ` be `C²`, vanish near
-`0` and equal `1` on `(c, ∞)`, and let eventually `|α_i(z, w)|² > c` whenever `‖w‖ > R`. Suppose
-that, for a neighbourhood `U` of a base point and some `ρ > R`, `ρ > 0`, the cutoff currents
-converge to `2π m` times the current of integration over `E × {0}` against the smooth test forms
-supported in `U × {‖w‖ ≤ ρ}`:
+/-- *The multiplicity of the limit is the boundary winding.* Let the base {lean}`E` be
+two-dimensional with basis {lean}`e`, and let $`(b_i, \alpha_i)` be pairs on $`E \times \mathbb{C}`,
+indexed along a filter {lean}`l`, with $`\alpha_i` eventually $`C^3` and $`b_i` eventually $`C^2`.
+Let the cutoff {lean}`χ` be $`C^2`, vanish near $`0` and equal $`1` on $`(c, \infty)`, and let
+eventually $`|\alpha_i(z, w)|^2 > c` whenever $`\|w\| > R`. Suppose that, for a neighbourhood
+{lean}`U` of a base point and some $`\rho > R`, $`\rho > 0`, the cutoff currents converge to
+$`2\pi m` times the current of integration over $`E \times \{0\}` against the smooth test forms
+supported in $`U \times \{\|w\| \le \rho\}`:
 
-`∫ Θ_i ∧ ζ → 2π m ∫_(E × {0}) ζ`.
+$`\int \Theta_i \wedge \zeta \to 2\pi m \int_{E \times \{0\}} \zeta`.
 
-Then eventually `α_i` has winding number `m` around every normal circle `{z} × {‖w‖ = ρ'}` with
-`ρ' > R`, so that the flux of `Θ_i` through every normal fibre is `2π m`
-(`TauCeti.SeibergWitten.sliceMoment_cutoffCurrent_eq_of_windingNumber_eq`). Top-degree
-coefficients are taken on the product frame `(e₀, 0), (e₁, 0), (0, 1), (0, i)`, and `E × {0}` is
-oriented by `e`. -/
+Then eventually $`\alpha_i` has winding number {lean}`m` around every normal circle
+$`\{z\} \times \{\|w\| = \rho'\}` with $`\rho' > R`, so that the flux of $`\Theta_i` through every
+normal fibre is $`2\pi m`
+({name}`TauCeti.SeibergWitten.sliceMoment_cutoffCurrent_eq_of_windingNumber_eq`). Top-degree
+coefficients are taken on the product frame $`(e_0, 0), (e_1, 0), (0, 1), (0, i)`, and
+$`E \times \{0\}` is oriented by {lean}`e`. -/
 theorem eventually_windingNumber_eq_of_tendsto_integral_cutoffCurrent_wedge
     (e : Module.Basis (Fin 2) ℝ E) {ι : Type*} {l : Filter ι}
     {b : ι → E × ℂ → (E × ℂ) [⋀^Fin 1]→L[ℝ] ℝ} {α : ι → E × ℂ → ℂ} {m : ℤ}
@@ -164,22 +173,25 @@ theorem eventually_windingNumber_eq_of_tendsto_integral_cutoffCurrent_wedge
   exact ⟨n, hwind, hint.trans (mul_right_comm _ _ _)⟩
 
 open ContinuousLinearMap in
-/-- **The multiplicity of the limit of the curvature currents is the boundary winding.** Let the
-base `E` be two-dimensional with basis `e`, let `J` be an almost complex structure on `E × ℂ`, and
-let `(b_i, α_i, β_i)`, with `a_i = i b_i`, be fields on `E × ℂ` indexed along a filter `l`, with
-`α_i` eventually `C³` and `b_i` eventually `C²`. Let the cutoff `χ` be `C²`, with `|χ| ≤ 1`,
-vanishing below `c₀ > 0` and equal to `1` on `(c, ∞)`, and let eventually `|α_i(z, w)|² > c`
-whenever `‖w‖ > R`. Let `U` be a neighbourhood of a base point and `ρ > R`, `ρ > 0`, and suppose
-that the fields eventually satisfy on a compact set `K ⊇ U × {‖w‖ ≤ ρ}` Taubes's coarse bounds
-at parameters `r_i → ∞` with a fixed constant `C`, as in
-`TauCeti.SeibergWitten.tendsto_integral_cutoffCurrent_wedge_iff`. If the curvature currents
-converge to `2π m` times the current of integration over `E × {0}` against the smooth test forms
-supported in `U × {‖w‖ ≤ ρ}`,
+/-- *The multiplicity of the limit of the curvature currents is the boundary winding.* Let the base
+{lean}`E` be two-dimensional with basis {lean}`e`, let {lean}`J` be an almost complex structure on
+$`E \times \mathbb{C}`, and let $`(b_i, \alpha_i, \beta_i)`, with $`a_i = i b_i`, be fields on
+$`E \times \mathbb{C}` indexed along a filter {lean}`l`, with $`\alpha_i` eventually $`C^3` and
+$`b_i` eventually $`C^2`. Let the cutoff {lean}`χ` be $`C^2`, with $`|\chi| \le 1`, vanishing below
+$`c_0 > 0` and equal to $`1` on $`(c, \infty)`, and let eventually $`|\alpha_i(z, w)|^2 > c`
+whenever $`\|w\| > R`. Let {lean}`U` be a neighbourhood of a base point and $`\rho > R`,
+$`\rho > 0`, and suppose that the fields eventually satisfy on a compact set
+$`K \supseteq U \times \{\|w\| \le \rho\}` Taubes's coarse bounds at parameters $`r_i \to \infty`
+with a fixed constant {lean}`C`, as in
+{name}`TauCeti.SeibergWitten.tendsto_integral_cutoffCurrent_wedge_iff`. If the curvature currents
+converge to $`2\pi m` times the current of integration over $`E \times \{0\}` against the smooth
+test forms supported in $`U \times \{\|w\| \le \rho\}`,
 
-`∫ i F_(a_i) ∧ ζ = ∫ (-d b_i) ∧ ζ → 2π m ∫_(E × {0}) ζ`,
+$`\int i F_{a_i} \wedge \zeta = \int (-d b_i) \wedge \zeta \to 2\pi m \int_{E \times \{0\}} \zeta`,
 
-then eventually `α_i` has winding number `m` around every normal circle `{z} × {‖w‖ = ρ'}` with
-`ρ' > R`, so that the flux of the cutoff current `Θ_i` through every normal fibre is `2π m`. -/
+then eventually $`\alpha_i` has winding number {lean}`m` around every normal circle
+$`\{z\} \times \{\|w\| = \rho'\}` with $`\rho' > R`, so that the flux of the cutoff current
+$`\Theta_i` through every normal fibre is $`2\pi m`. -/
 theorem eventually_windingNumber_eq_of_tendsto_integral_neg_extDeriv_wedge
     [FiniteDimensional ℝ E] (J : AlmostComplexStructure (E × ℂ)) (e : Module.Basis (Fin 2) ℝ E)
     {ι : Type*} {l : Filter ι} {B : Type*} [NormedAddCommGroup B]

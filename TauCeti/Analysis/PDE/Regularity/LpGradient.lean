@@ -14,58 +14,72 @@ import TauCeti.Analysis.Distribution.TemperedDistribution.TestFunction
 import TauCeti.Analysis.Fourier.HessianMultiplier.Basic
 import TauCeti.Analysis.Fourier.LpSpace
 import TauCeti.MeasureTheory.Function.Lp.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `W^{1,p}` estimate for constant-coefficient divergence-form equations
+# The $`W^{1,p}` estimate for constant-coefficient divergence-form equations
 
-Let `A` be a constant `n × n` matrix, uniformly elliptic with constants `0 < λ ≤ Λ` and not
-necessarily symmetric, and let `u ∈ H¹(ℝⁿ)` be a weak solution of
+Let $`A` be a constant $`n \times n` matrix, uniformly elliptic with constants
+$`0 < \lambda \le \Lambda` and not necessarily symmetric, and let $`u \in H^1(\mathbb{R}^n)` be a
+weak solution of
 
-`-∂ᵢ(Aⁱʲ ∂ⱼu) = -div G`, that is `∫ ⟨A ∇u, ∇φ⟩ = ∫ ⟨G, ∇φ⟩` for every test function `φ`,
+$`-\partial_i(A^{ij} \partial_j u) = -\operatorname{div}(G)`, that is
+$`\int \langle A \nabla u, \nabla \varphi\rangle = \int \langle G, \nabla \varphi\rangle` for every
+test function $`\varphi`,
 
-with `G ∈ L²(ℝⁿ; ℝⁿ)`. This file proves the Calderón–Zygmund estimate
+with $`G \in L^2(\mathbb{R}^n; \mathbb{R}^n)`. This file proves the Calderón–Zygmund estimate
 
-`‖∇u‖_{Lᵖ} ≤ C √(Λ / λ) ^ N / λ ‖G‖_{Lᵖ}`, `1 < p < ∞`, `N = ⌊n / 2⌋ + 1`,
+$`\|\nabla u\|_{L^p} \le C \sqrt{\Lambda / \lambda}^N / \lambda \, \|G\|_{L^p}`, $`1 < p < \infty`,
+$`N = \lfloor n / 2\rfloor + 1`,
 
-with `C` depending only on `n` and `p`
-(`TauCeti.PDE.exists_eLpNorm_gradient_le_of_forall_energyFormH1_eq`). It covers the whole range
-`1 < p < ∞`, on both sides of `p = 2`, and assumes no integrability of `∇u` beyond `L²`. For
-`A = 1` it is the boundedness on `Lᵖ` of the matrix `-(Rᵢ Rⱼ)` of Riesz transforms, which maps `G`
-to `∇u`: `∂ᵢu = -∑ⱼ Rᵢ Rⱼ Gⱼ`. It is the constant-coefficient case of the `W^{1,p}` theory for
-coefficients of small or vanishing mean oscillation, whose a priori estimate for `p > 2` is
-`TauCeti.PDE.exists_eLpNorm_gradient_le_of_forall_energyFormH1_eq_of_setAverage_le`; the frozen
-operators there are of the form treated here.
+with $`C` depending only on $`n` and $`p`
+({forward}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_forall_energyFormH1_eq`). It covers the whole
+range $`1 < p < \infty`, on both sides of $`p = 2`, and assumes no integrability of $`\nabla u`
+beyond $`L^2`. For $`A = 1` it is the boundedness on $`L^p` of the matrix $`-(R_i R_j)` of Riesz
+transforms, which maps $`G` to $`\nabla u`: $`\partial_i u = -\sum_j R_i R_j G_j`. It is the
+constant-coefficient case of the $`W^{1,p}` theory for coefficients of small or vanishing mean
+oscillation, whose a priori estimate for $`p > 2` is
+{name (scope := "TauCeti.Analysis.PDE.Regularity.SmallMeanOscillation")}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_forall_energyFormH1_eq_of_setAverage_le`;
+the frozen operators there are of the form treated here.
 
 ## The argument
 
-* **Fourier side.** The weak equation is an identity of tempered distributions,
-  `∑ⱼ ∂_{cⱼ} ∂ⱼu = ∑ⱼ ∂ⱼ Gⱼ` with `cⱼ` the columns of `A`. On the Fourier side, with
-  `𝓕 (∂ⱼu) = 2πi ξⱼ 𝓕 u` (`MeasureTheory.Lp.fourier_ae_eq_of_lineDerivOp_eq`), it becomes
-  `2πi (ξᵀ A ξ) 𝓕 u = ∑ⱼ ξⱼ 𝓕 Gⱼ` (`MeasureTheory.Lp.sum_smul_coeFn_fourier_of_sum_lineDerivOp_eq`).
-  Hence `𝓕 (∂ᵢu) = ∑ⱼ mᵢⱼ 𝓕 Gⱼ` with the symbols `mᵢⱼ(ξ) = ξᵢ ξⱼ / ξᵀ A ξ`, that is
-  `∂ᵢu = ∑ⱼ T_{mᵢⱼ} Gⱼ` for the `L²` Fourier multipliers `T_{mᵢⱼ}`.
-* **Multiplier bound.** The symbols are smooth away from the origin and homogeneous of degree
-  `0`, so they satisfy Mihlin's condition and the Mihlin–Hörmander theorem
-  (`TauCeti.exists_eLpNorm_fourierMultiplierCLM_le_of_norm_iteratedFDeriv_le`) bounds `T_{mᵢⱼ}` on
-  `Lᵖ`. To make the constant uniform in `A`, write `ξᵀ A ξ = ‖e ξ‖²` for a linear automorphism
-  `e` with `‖e‖ ≤ √Λ` and `‖e⁻¹‖ ≤ 1 / √λ`
-  (`TauCeti.PDE.exists_continuousLinearEquiv_laplacian_comp_eq`). Then
-  `mᵢⱼ(ξ) = ⟪e ξ, a⟫ ⟪e ξ, b⟫ / ‖e ξ‖²`, the Hessian symbol `TauCeti.hessianSymbol a b` at `e ξ`,
-  for vectors with `‖a‖ ‖b‖ ≤ 1 / λ`. The Hessian symbols satisfy Mihlin's condition uniformly in
-  `a`, `b` and `e` (`TauCeti.exists_norm_iteratedFDeriv_hessianSymbol_comp_le`); the change of
-  variables costs the factor `(‖e‖ ‖e⁻¹‖) ^ k ≤ √(Λ / λ) ^ k` in the `k`-th derivative.
+* *Fourier side.* The weak equation is an identity of tempered distributions,
+  $`\sum_j \partial_{c_j} \partial_j u = \sum_j \partial_j G_j` with $`c_j` the columns of $`A`. On
+  the Fourier side, with $`\mathcal{F}(\partial_j u) = 2\pi i \xi_j \mathcal{F}(u)`
+  ({name}`MeasureTheory.Lp.fourier_ae_eq_of_lineDerivOp_eq`), it becomes
+  $`2\pi i (\xi^T A \xi) \mathcal{F}(u) = \sum_j \xi_j \mathcal{F}(G_j)`
+  ({name}`MeasureTheory.Lp.sum_smul_coeFn_fourier_of_sum_lineDerivOp_eq`). Hence
+  $`\mathcal{F}(\partial_i u) = \sum_j m_{ij} \mathcal{F}(G_j)` with the symbols
+  $`m_{ij}(\xi) = \xi_i \xi_j / \xi^T A \xi`, that is $`\partial_i u = \sum_j T_{m_{ij}} G_j` for
+  the $`L^2` Fourier multipliers $`T_{m_{ij}}`.
+* *Multiplier bound.* The symbols are smooth away from the origin and homogeneous of degree $`0`, so
+  they satisfy Mihlin's condition and the Mihlin–Hörmander theorem
+  ({name}`TauCeti.exists_eLpNorm_fourierMultiplierCLM_le_of_norm_iteratedFDeriv_le`) bounds
+  $`T_{m_{ij}}` on $`L^p`. To make the constant uniform in $`A`, write $`\xi^T A \xi = \|e \xi\|^2`
+  for a linear automorphism $`e` with $`\|e\| \le \sqrt{\Lambda}` and
+  $`\|e^{-1}\| \le 1 / \sqrt{\lambda}`
+  ({name}`TauCeti.PDE.exists_continuousLinearEquiv_laplacian_comp_eq`). Then
+  $`m_{ij}(\xi) = \langle e \xi, a\rangle \langle e \xi, b\rangle / \|e \xi\|^2`, the Hessian symbol
+  {name}`TauCeti.hessianSymbol` of $`a` and $`b` at $`e \xi`, for vectors with
+  $`\|a\| \|b\| \le 1 / \lambda`. The Hessian symbols satisfy Mihlin's condition uniformly in $`a`,
+  $`b` and $`e` ({name}`TauCeti.exists_norm_iteratedFDeriv_hessianSymbol_comp_le`); the change of
+  variables costs the factor $`(\|e\| \|e^{-1}\|)^k \le \sqrt{\Lambda / \lambda}^k` in the $`k`-th
+  derivative.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_eLpNorm_gradient_le_of_forall_energyFormH1_eq`: the `W^{1,p}` estimate for
-  constant coefficients, `1 < p < ∞`.
+* {forward}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_forall_energyFormH1_eq`: the $`W^{1,p}`
+  estimate for constant coefficients, $`1 < p < \infty`.
 
 ## References
 
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Princeton
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Princeton
   University Press, 1970, Chapter III, §1 (the Riesz transforms and the a priori estimates they
   give) and Chapter IV, §3 (the Mihlin–Hörmander multiplier theorem).
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., Theorem 6.2.7.
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., Theorem 6.2.7.
 -/
 
 public section
@@ -85,10 +99,11 @@ open Matrix
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 omit [DecidableEq ι] in
-/-- **The weak equation as an identity of tempered distributions.** If `u ∈ H¹(ℝⁿ)` solves
-`-div (A ∇u) = -div G` weakly for a constant matrix `A` and `G ∈ L²`, then, writing `Dⱼ` and `Gⱼ`
-for the components of `∇u` and `G` and `cⱼ` for the `j`-th column of `A`,
-`∑ⱼ ∂_{cⱼ} Dⱼ = ∑ⱼ ∂ⱼ Gⱼ` as complex tempered distributions. -/
+/-- *The weak equation as an identity of tempered distributions.* If $`u \in H^1(\mathbb{R}^n)`
+solves $`-\operatorname{div}(A \nabla u) = -\operatorname{div}(G)` weakly for a constant matrix
+{lean}`A` and $`G \in L^2`, then, writing $`D_j` and $`G_j` for the components of $`\nabla u` and
+{lean}`G` and $`c_j` for the $`j`-th column of {lean}`A`,
+$`\sum_j \partial_{c_j} D_j = \sum_j \partial_j G_j` as complex tempered distributions. -/
 private theorem sum_lineDerivOp_eq_of_forall_energyFormH1_eq {A : Matrix ι ι ℝ}
     {u : W1p volume (⊤ : TopologicalSpace.Opens (EuclideanSpace ℝ ι)) 2}
     {G : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
@@ -135,16 +150,19 @@ private theorem sum_lineDerivOp_eq_of_forall_energyFormH1_eq {A : Matrix ι ι �
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [real_inner_comm (∇ _ _), inner_gradient_left, mul_comm, real_inner_comm (G x)]
 
-/-- The symbol `ξ ↦ ⟪ξ, v⟫ ⟪ξ, w⟫ / ξᵀ A ξ` of the operator `∂_v ∂_w (div A ∇)⁻¹`, homogeneous of
-degree `0` and bounded for elliptic `A`. -/
+/-- The symbol $`\xi \mapsto \langle \xi, v\rangle \langle \xi, w\rangle / \xi^T A \xi` of the
+operator $`\partial_v \partial_w (\operatorname{div} A \nabla)^{-1}`, homogeneous of degree $`0` and
+bounded for elliptic {lean}`A`. -/
 private def divergenceSymbol (A : Matrix ι ι ℝ) (v w : EuclideanSpace ℝ ι)
     (ξ : EuclideanSpace ℝ ι) : ℂ :=
   ((⟪ξ, v⟫_ℝ * ⟪ξ, w⟫_ℝ / PDE.matrixBilinearForm A ξ ξ : ℝ) : ℂ)
 
-/-- **The divergence symbol in normalized coordinates.** For a uniformly elliptic constant
-matrix `A` there is a linear automorphism `e` with `√λ ‖ξ‖ ≤ ‖e ξ‖` and `‖e‖ ≤ √Λ` such that every
-symbol `⟪ξ, v⟫ ⟪ξ, w⟫ / ξᵀ A ξ` is the Hessian symbol `⟪e ξ, a⟫ ⟪e ξ, b⟫ / ‖e ξ‖²` for vectors
-with `‖a‖ ‖b‖ ≤ ‖v‖ ‖w‖ / λ`. -/
+/-- *The divergence symbol in normalized coordinates.* For a uniformly elliptic constant matrix
+{lean}`A` there is a linear automorphism $`e` with $`\sqrt{\lambda} \|\xi\| \le \|e \xi\|` and
+$`\|e\| \le \sqrt{\Lambda}` such that every symbol
+$`\langle \xi, v\rangle \langle \xi, w\rangle / \xi^T A \xi` is the Hessian symbol
+$`\langle e \xi, a\rangle \langle e \xi, b\rangle / \|e \xi\|^2` for vectors with
+$`\|a\| \|b\| \le \|v\| \|w\| / \lambda`. -/
 private theorem exists_divergenceSymbol_eq_hessianSymbol_comp {A : Matrix ι ι ℝ} {lam Lam : ℝ}
     (hA : PDE.UniformlyEllipticOn Set.univ (fun _ : EuclideanSpace ℝ ι => A) lam Lam) :
     ∃ e : EuclideanSpace ℝ ι ≃L[ℝ] EuclideanSpace ℝ ι, (∀ ξ, √lam * ‖ξ‖ ≤ ‖e ξ‖) ∧
@@ -190,10 +208,11 @@ private theorem memLp_divergenceSymbol {A : Matrix ι ι ℝ} {lam Lam : ℝ}
     ((measurable_hessianSymbol a b).comp e.continuous.measurable).aestronglyMeasurable _
     (.of_forall fun ξ => (norm_hessianSymbol_le a b (e ξ)).trans hab)
 
-/-- **Mihlin's condition for the divergence symbol, uniformly in the matrix.** For every order `N`
-there is a constant `A₀` such that for every uniformly elliptic constant matrix `A` the symbol
-`⟪ξ, v⟫ ⟪ξ, w⟫ / ξᵀ A ξ` is smooth away from the origin and satisfies Mihlin's condition of order
-`N` with constant `A₀ √(Λ / λ) ^ N / λ ‖v‖ ‖w‖`. -/
+/-- *Mihlin's condition for the divergence symbol, uniformly in the matrix.* For every order
+{lean}`N` there is a constant $`A_0` such that for every uniformly elliptic constant matrix $`A` the
+symbol $`\langle \xi, v\rangle \langle \xi, w\rangle / \xi^T A \xi` is smooth away from the origin
+and satisfies Mihlin's condition of order {lean}`N` with constant
+$`A_0 \sqrt{\Lambda / \lambda}^N / \lambda \, \|v\| \|w\|`. -/
 private theorem exists_norm_iteratedFDeriv_divergenceSymbol_le (N : ℕ) :
     ∃ A₀ : ℝ≥0, ∀ {A : Matrix ι ι ℝ} {lam Lam : ℝ},
       PDE.UniformlyEllipticOn Set.univ (fun _ : EuclideanSpace ℝ ι => A) lam Lam →
@@ -229,11 +248,12 @@ private theorem exists_norm_iteratedFDeriv_divergenceSymbol_le (N : ℕ) :
     _ ≤ A₀ * (‖v‖ * ‖w‖ / lam) * √(Lam / lam) ^ N := by gcongr
     _ = A₀ * (√(Lam / lam) ^ N / lam * ‖v‖ * ‖w‖) := by ring
 
-/-- **The uniform multiplier estimate for the divergence symbol.** For `1 < p < ∞` there is a
-constant `C`, depending only on the dimension and `p`, such that for every constant matrix `A`
-which is uniformly elliptic with constants `λ, Λ`, the `L²` Fourier multiplier with symbol
-`⟪ξ, v⟫ ⟪ξ, w⟫ / ξᵀ A ξ` satisfies `‖T f‖_p ≤ C √(Λ / λ) ^ N / λ ‖v‖ ‖w‖ ‖f‖_p`, with
-`N = ⌊n / 2⌋ + 1`. -/
+/-- *The uniform multiplier estimate for the divergence symbol.* For $`1 < p < \infty` there is a
+constant $`C`, depending only on the dimension and {lean}`p`, such that for every constant matrix
+$`A` which is uniformly elliptic with constants $`\lambda, \Lambda`, the $`L^2` Fourier multiplier
+with symbol $`\langle \xi, v\rangle \langle \xi, w\rangle / \xi^T A \xi` satisfies
+$`\|T f\|_p \le C \sqrt{\Lambda / \lambda}^N / \lambda \, \|v\| \|w\| \|f\|_p`, with
+$`N = \lfloor n / 2\rfloor + 1`. -/
 private theorem exists_eLpNorm_fourierMultiplierCLM_divergenceSymbol_le [Nonempty ι]
     {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ ⊤) :
     ∃ C : ℝ≥0, ∀ {A : Matrix ι ι ℝ} {lam Lam : ℝ},
@@ -263,11 +283,12 @@ private theorem exists_eLpNorm_fourierMultiplierCLM_divergenceSymbol_le [Nonempt
     ring
 
 omit [DecidableEq ι] in
-/-- **Solving the Fourier-side equation.** At a frequency `ξ` where `ξᵀ A ξ ≠ 0`, if the Fourier
-transforms `Dⱼ` of the components of `∇u` are `Dⱼ = 2πi ξⱼ U`, with `U` the Fourier transform of
-`u`, and satisfy the transformed equation `∑ⱼ ⟪ξ, cⱼ⟫ Dⱼ = ∑ⱼ ξⱼ Hⱼ`, where `Hⱼ` are the Fourier
-transforms of the components of `G` and `cⱼ` the columns of `A`, then
-`Dᵢ = ∑ⱼ ξᵢ ξⱼ / ξᵀ A ξ Hⱼ`. -/
+/-- *Solving the Fourier-side equation.* At a frequency {lean}`ξ` where $`\xi^T A \xi \ne 0`, if the
+Fourier transforms $`D_j` of the components of $`\nabla u` are $`D_j = 2\pi i \xi_j U`, with
+{lean}`U` the Fourier transform of $`u`, and satisfy the transformed equation
+$`\sum_j \langle \xi, c_j\rangle D_j = \sum_j \xi_j H_j`, where $`H_j` are the Fourier transforms of
+the components of $`G` and $`c_j` the columns of {lean}`A`, then
+$`D_i = \sum_j \xi_i \xi_j / \xi^T A \xi \, H_j`. -/
 private theorem eq_sum_divergenceSymbol_mul {A : Matrix ι ι ℝ} {ξ : EuclideanSpace ℝ ι}
     (hq : PDE.matrixBilinearForm A ξ ξ ≠ 0) {U : ℂ} {D H : ι → ℂ}
     (hD : ∀ j, D j = 2 * Real.pi * Complex.I * ⟪ξ, EuclideanSpace.basisFun ι ℝ j⟫_ℝ * U)
@@ -294,10 +315,12 @@ private theorem eq_sum_divergenceSymbol_mul {A : Matrix ι ι ℝ} {ξ : Euclide
         push_cast
         ring
 
-/-- **The gradient on the Fourier side.** Let `u ∈ H¹(ℝⁿ)` solve `-div (A ∇u) = -div G` weakly,
-with `A` a uniformly elliptic constant matrix, and let `U`, `Dᵢ` and `Gᵢ` be real `L²`
-representatives of `u` and of the components of `∇u` and `G`. Then
-`𝓕 Dᵢ (ξ) = ∑ⱼ ξᵢ ξⱼ / ξᵀ A ξ 𝓕 Gⱼ (ξ)` for almost every `ξ`. -/
+/-- *The gradient on the Fourier side.* Let $`u \in H^1(\mathbb{R}^n)` solve
+$`-\operatorname{div}(A \nabla u) = -\operatorname{div}(G)` weakly, with {lean}`A` a uniformly
+elliptic constant matrix, and let {lean}`U`, $`D_i` and $`G_i` be real $`L^2` representatives of
+{lean}`u` and of the components of $`\nabla u` and {lean}`G`. Then
+$`\mathcal{F}(D_i)(\xi) = \sum_j \xi_i \xi_j / \xi^T A \xi \, \mathcal{F}(G_j)(\xi)` for almost
+every $`\xi`. -/
 private theorem coeFn_fourier_gradient_ae_eq [Nonempty ι] {A : Matrix ι ι ℝ} {lam Lam : ℝ}
     (hA : PDE.UniformlyEllipticOn Set.univ (fun _ : EuclideanSpace ℝ ι => A) lam Lam)
     {u : W1p volume (⊤ : TopologicalSpace.Opens (EuclideanSpace ℝ ι)) 2}
@@ -338,9 +361,10 @@ private theorem coeFn_fourier_gradient_ae_eq [Nonempty ι] {A : Matrix ι ι ℝ
   simp only [h1, smul_eq_mul] at h2 ⊢
   exact eq_sum_divergenceSymbol_mul hq (fun j => rfl) h2 i
 
-/-- **From the Fourier identity to the `Lᵖ` bound.** If `𝓕 D = ∑ⱼ mᵢⱼ 𝓕 gⱼ` with the divergence
-symbols `mᵢⱼ(ξ) = ξᵢ ξⱼ / ξᵀ A ξ`, then `D = ∑ⱼ T_{mᵢⱼ} gⱼ`, and any bound on the multipliers
-`T_{mᵢⱼ}` in `Lᵖ` bounds `‖D‖_p` by the sum of the `‖gⱼ‖_p`. -/
+/-- *From the Fourier identity to the $`L^p` bound.* If
+$`\mathcal{F}(D) = \sum_j m_{ij} \mathcal{F}(g_j)` with the divergence symbols
+$`m_{ij}(\xi) = \xi_i \xi_j / \xi^T A \xi`, then $`D = \sum_j T_{m_{ij}} g_j`, and any bound on the
+multipliers $`T_{m_{ij}}` in $`L^p` bounds $`\|D\|_p` by the sum of the $`\|g_j\|_p`. -/
 private theorem eLpNorm_le_sum_of_coeFn_fourier_ae_eq {A : Matrix ι ι ℝ} {lam Lam : ℝ}
     (hA : PDE.UniformlyEllipticOn Set.univ (fun _ : EuclideanSpace ℝ ι => A) lam Lam)
     {p : ℝ≥0∞} (hp : 1 ≤ p) {C₀ : ℝ≥0} {X : ℝ}
@@ -377,8 +401,8 @@ private theorem eLpNorm_le_sum_of_coeFn_fourier_ae_eq {A : Matrix ι ι ℝ} {la
   simp only [OrthonormalBasis.norm_eq_one, mul_one]
 
 omit [DecidableEq ι] in
-/-- The complexification of a real `L²` representative of a component `⟪g, v⟫` has modulus
-`|⟪g, v⟫|` almost everywhere. -/
+/-- The complexification of a real $`L^2` representative of a component $`\langle g, v\rangle` has
+modulus $`|\langle g, v\rangle|` almost everywhere. -/
 private theorem norm_ofRealCLM_compLp_ae_eq {g : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     {v : EuclideanSpace ℝ ι} {f : Lp ℝ 2 (volume : Measure (EuclideanSpace ℝ ι))}
     (hf : (f : EuclideanSpace ℝ ι → ℝ) =ᵐ[volume] fun x => ⟪g x, v⟫_ℝ) :
@@ -387,8 +411,8 @@ private theorem norm_ofRealCLM_compLp_ae_eq {g : EuclideanSpace ℝ ι → Eucli
   rw [h1, Complex.ofRealCLM_apply, Complex.norm_real, h2, Real.norm_eq_abs]
 
 omit [DecidableEq ι] in
-/-- The components `x ↦ ⟪g x, eⱼ⟫` of a vector field `g ∈ L²` in the standard basis have real
-`L²` representatives. -/
+/-- The components $`x \mapsto \langle g(x), e_j\rangle` of a vector field $`g \in L^2` in the
+standard basis have real $`L^2` representatives. -/
 private theorem exists_forall_coeFn_ae_eq_inner_basisFun
     {g : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} (hg : MemLp g 2 volume) :
     ∃ D : ι → Lp ℝ 2 (volume : Measure (EuclideanSpace ℝ ι)), ∀ j,
@@ -404,18 +428,21 @@ open Matrix TopologicalSpace
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **The `W^{1,p}` estimate for constant coefficients.** Let `1 < p < ∞`. There is a constant
-`C`, depending only on the dimension `n` and on `p`, with the following property. Let `A` be a
-constant matrix, uniformly elliptic with constants `0 < λ ≤ Λ` and not necessarily symmetric, and
-let `u ∈ H¹(ℝⁿ)` solve `-div (A ∇u) = -div G` weakly, that is `∫ ⟨A ∇u, ∇φ⟩ = ∫ ⟨G, ∇φ⟩` for every
-test function `φ`, with `G ∈ L²`. Then
+/-- *The $`W^{1,p}` estimate for constant coefficients.* Let $`1 < p < \infty`. There is a constant
+$`C`, depending only on the dimension $`n` and on {lean}`p`, with the following property. Let $`A`
+be a constant matrix, uniformly elliptic with constants $`0 < \lambda \le \Lambda` and not
+necessarily symmetric, and let $`u \in H^1(\mathbb{R}^n)` solve
+$`-\operatorname{div}(A \nabla u) = -\operatorname{div}(G)` weakly, that is
+$`\int \langle A \nabla u, \nabla \varphi\rangle = \int \langle G, \nabla \varphi\rangle` for every
+test function $`\varphi`, with $`G \in L^2`. Then
 
-`‖∇u‖_{Lᵖ} ≤ C √(Λ / λ) ^ N / λ ‖G‖_{Lᵖ}`, `N = ⌊n / 2⌋ + 1`.
+$`\|\nabla u\|_{L^p} \le C \sqrt{\Lambda / \lambda}^N / \lambda \, \|G\|_{L^p}`,
+$`N = \lfloor n / 2\rfloor + 1`.
 
-Here `p` may lie on either side of `2`, and no integrability of `∇u` beyond `L²` is assumed: if
-`G ∉ Lᵖ` the right-hand side is infinite. For `A = 1` the components of `∇u` are given by Riesz
-transforms, `∂ⱼu = -∑ₖ Rⱼ Rₖ Gₖ`, so this is the Calderón–Zygmund estimate for the operator
-`G ↦ ∇ Δ⁻¹ div G`. -/
+Here {lean}`p` may lie on either side of $`2`, and no integrability of $`\nabla u` beyond $`L^2` is
+assumed: if $`G \notin L^p` the right-hand side is infinite. For $`A = 1` the components of
+$`\nabla u` are given by Riesz transforms, $`\partial_j u = -\sum_k R_j R_k G_k`, so this is the
+Calderón–Zygmund estimate for the operator $`G \mapsto \nabla \Delta^{-1} \operatorname{div}(G)`. -/
 theorem exists_eLpNorm_gradient_le_of_forall_energyFormH1_eq {p : ℝ≥0∞}
     (hp : 1 < p) (hp_top : p ≠ ⊤) :
     ∃ C : ℝ≥0, ∀ {A : Matrix ι ι ℝ} {lam Lam : ℝ},

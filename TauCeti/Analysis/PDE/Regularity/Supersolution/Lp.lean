@@ -8,29 +8,32 @@ module
 public import TauCeti.Analysis.PDE.Regularity.Supersolution.Basic
 import TauCeti.Analysis.PDE.Regularity.Supersolution.LowerOrder
 
+set_option doc.verso true
+
 /-!
 # Lower bounds from negative powers of supersolutions
 
-A positive weak supersolution of `-div(a ∇u) ≥ 0` satisfies the local estimate
+A positive weak supersolution of $`-\operatorname{div}(a \nabla u) \ge 0` satisfies the local
+estimate
 
-`u⁻¹ ≤ D R^{-n/p} (∫_{B(x₀, R)} u⁻ᵖ)^{1/p}` on `B(x₀, R/2)`, for every `p > 0`.
+$`u^{-1} \le D R^{-n/p} (\int_{B(x_0, R)} u^{-p})^{1/p}` on $`B(x_0, R/2)`, for every $`p > 0`.
 
-The constant depends on the ellipticity constants, the dimension, the exponent and the
-normalization of Haar measure, but not on the positive lower bound assumed for `u`.
-This is the negative-power input to the weak Harnack inequality: a crossover estimate for
-positive and negative powers can combine this lower bound with reverse Hölder estimates. It is
-the case `b = 0`, `c = 0` of Moser's bound for supersolutions of `-div(a ∇u) + b · ∇u + c u ≥ 0`
-(`TauCeti.PDE.exists_ae_inv_value_le_mul_rpow_mul_setIntegral_rpow_lowerOrder`).
+The constant depends on the ellipticity constants, the dimension, the exponent and the normalization
+of Haar measure, but not on the positive lower bound assumed for $`u`. This is the negative-power
+input to the weak Harnack inequality: a crossover estimate for positive and negative powers can
+combine this lower bound with reverse Hölder estimates. It is the case $`b = 0`, $`c = 0` of Moser's
+bound for supersolutions of $`-\operatorname{div}(a \nabla u) + b \cdot \nabla u + c(u) \ge 0`
+({name}`TauCeti.PDE.exists_ae_inv_value_le_mul_rpow_mul_setIntegral_rpow_lowerOrder`).
 
-A form under a Sobolev inequality on the balls of `Ω` is also provided, for `0 < p ≤ 2`. It uses
-local boundedness of subsolutions and the convex reciprocal approximations from
-`TauCeti.PDE.UniformlyEllipticOn.ae_inv_value_le_mul_setIntegral_rpow`.
+A form under a Sobolev inequality on the balls of $`\Omega` is also provided, for $`0 < p \le 2`. It
+uses local boundedness of subsolutions and the convex reciprocal approximations from
+{name}`TauCeti.PDE.UniformlyEllipticOn.ae_inv_value_le_mul_setIntegral_rpow`.
 
 ## References
 
-* J. Moser, *On Harnack's theorem for elliptic differential equations*, Comm. Pure Appl. Math.
-  **14** (1961), 577–591.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* J. Moser, _On Harnack's theorem for elliptic differential equations_, Comm. Pure Appl. Math.
+  *14* (1961), 577–591.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   §8.6, the proof of Theorem 8.18.
 -/
 
@@ -46,11 +49,12 @@ namespace TauCeti.PDE
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpace ℝ ι)}
   [mu.IsAddHaarMeasure] {lam Lam : ℝ}
 
-/-- **Lower bound from negative powers under a Sobolev inequality.** Suppose every ball in `Ω`
-satisfies `‖v‖_q ≤ S ‖∇v‖₂` for `v ∈ W^{1,2}_0`, where `q > 2`. For `0 < p ≤ 2`, a positive
-weak supersolution satisfies
-`u⁻¹ ≤ D R^{-2/(αp)} (∫_{B(x₀, R)} u⁻ᵖ)^{1/p}` on the half ball, with `α = 1 - 2/q`.
-The constant is independent of the domain, the solution and its positive lower bound. -/
+/-- *Lower bound from negative powers under a Sobolev inequality.* Suppose every ball in $`\Omega`
+satisfies $`\|v\|_q \le S \|\nabla v\|_2` for $`v \in W^{1,2}_0`, where $`q > 2`. For
+$`0 < p \le 2`, a positive weak supersolution satisfies
+$`u^{-1} \le D R^{-2/(\alpha p)} \left(\int_{B(x_0, R)} u^{-p}\right)^{1/p}` on the half ball, with
+$`\alpha = 1 - 2/q`. The constant is independent of the domain, the solution and its positive lower
+bound. -/
 theorem exists_ae_inv_value_le_mul_rpow_mul_setIntegral_rpow_of_forall_eLpNorm_le
     {q : ℝ≥0∞} (hq : 2 < q) (S : ℝ≥0) {p : ℝ} (hp : 0 < p) (hp2 : p ≤ 2) :
     ∃ D : ℝ, 0 < D ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -76,11 +80,11 @@ theorem exists_ae_inv_value_le_mul_rpow_mul_setIntegral_rpow_of_forall_eLpNorm_l
   exact h.ae_inv_value_le_mul_setIntegral_rpow ha hu hm hum hR hball (by positivity) hp
     fun w hw => by simpa only [sub_zero, zero_add] using hbound (u := w) (k := 0) h ha hS hw hball
 
-/-- **Moser's lower bound from negative powers.** For every `p > 0` and every
-positive weak supersolution in any dimension `n ≥ 1`,
-`u⁻¹ ≤ D R^{-n/p} (∫_{B(x₀, R)} u⁻ᵖ)^{1/p}` almost everywhere on `B(x₀, R/2)`.
-The constant depends only on `λ`, `Λ`, `p`, the dimension and Haar normalization, not on the
-positive lower bound for `u`. No boundary regularity is required. -/
+/-- *Moser's lower bound from negative powers.* For every $`p > 0` and every positive weak
+supersolution in any dimension $`n \ge 1`, $`u^{-1} \le D R^{-n/p} (\int_{B(x_0, R)} u^{-p})^{1/p}`
+almost everywhere on $`B(x_0, R/2)`. The constant depends only on $`\lambda`, $`\Lambda`, {lean}`p`,
+the dimension and Haar normalization, not on the positive lower bound for $`u`. No boundary
+regularity is required. -/
 theorem exists_ae_inv_value_le_mul_rpow_mul_setIntegral_rpow [Nonempty ι] {p : ℝ} (hp : 0 < p) :
     ∃ D : ℝ, 0 < D ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
       {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {u : W1p mu Omega 2} {m : ℝ}

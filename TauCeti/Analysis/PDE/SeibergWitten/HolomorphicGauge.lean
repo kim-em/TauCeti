@@ -11,73 +11,86 @@ public import TauCeti.Analysis.PDE.SeibergWitten.CutoffCurrent
 public import TauCeti.Analysis.PDE.Vortex.TransverseRatio
 public import TauCeti.Geometry.Symplectic.Complex.Module.Basic
 import TauCeti.Analysis.Calculus.DifferentialForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The holomorphic gauge of a flat abelian Higgs pair
 
-Let `V` be a finite-dimensional complex normed space, such as `ℂ_base × ℂ_normal`, with the complex
-structure `J v = i • v`, and let `(a, α)` be an abelian Higgs pair on the trivial line over `V`,
-with `a = i b` for a real one-form `b` and a section `α : V → ℂ`. The flat limits of Taubes's
-rescaled large-parameter Seiberg–Witten solutions near a pseudoholomorphic curve are such pairs, and
-they satisfy
+Let $`V` be a finite-dimensional complex normed space, such as
+$`\mathbb{C}_{\mathrm{base}} \times \mathbb{C}_{\mathrm{normal}}`, with the complex structure
+$`J v = i \cdot v`, and let $`(a, \alpha)` be an abelian Higgs pair on the trivial line over $`V`,
+with $`a = i b` for a real one-form $`b` and a section $`\alpha : V \to \mathbb{C}`. The flat limits
+of Taubes's rescaled large-parameter Seiberg–Witten solutions near a pseudoholomorphic curve are
+such pairs, and they satisfy
 
-* `∂bar_a α = 0`, the `J`-antilinear part of `∇_a α = dα + i b α`
-  (`TauCeti.SeibergWitten.covariantDBar`), and
-* `F_a^(0,2) = 0`: the curvature `F = -db` is `J`-invariant,
-  `db(J v, J w) = db(v, w)`.
+* $`\partial\operatorname{bar}_a \alpha = 0`, the $`J`-antilinear part of
+  $`\nabla_a \alpha = d\alpha + i b \alpha` ({name}`TauCeti.SeibergWitten.covariantDBar`), and
+* $`F_a^{0,2} = 0`: the curvature $`F = -\operatorname{db}` is $`J`-invariant,
+  $`\operatorname{db}(J(v), J(w)) = \operatorname{db}(v, w)`.
 
-This file shows that such a pair is holomorphic in a complex gauge. The `(0,1)` part of the
-connection form is the complex-antilinear form `c(v) = (i b(v) - b(J v)) / 2`
-(`TauCeti.SeibergWitten.connectionZeroOneForm`), and `∂bar_a α = ∂bar α + c α`
-(`TauCeti.SeibergWitten.covariantDBar_ofComplexModule_apply`). The `J`-invariance of `db` is exactly
-what makes `c` a `∂bar`-closed `(0,1)`-form, `∂_v (c w) = ∂_w (c v)` for the conjugate Wirtinger
-derivatives (`TauCeti.SeibergWitten.conjWirtingerDeriv_connectionZeroOneForm_apply_comm`): the
-difference of the two sides is a combination of `db(J v, J w) - db(v, w)` and
-`db(J v, w) + db(v, J w)`. By the `∂bar`-Poincaré lemma on `V`, `c = ∂bar g` for a smooth `g`, and
-then `e^g α` is holomorphic (`TauCeti.exists_contDiff_differentiable_exp_smul`). So `α` is a
-holomorphic function times the nowhere vanishing factor `e^(-g)`, and its zeros are those of a
-holomorphic function, with their multiplicities.
+This file shows that such a pair is holomorphic in a complex gauge. The $`(0,1)` part of the
+connection form is the complex-antilinear form $`c(v) = (i b(v) - b(J(v))) / 2`
+({forward}`TauCeti.SeibergWitten.connectionZeroOneForm`), and
+$`\partial\operatorname{bar}_a \alpha = \partial\operatorname{bar} \alpha + c \alpha`
+({forward}`TauCeti.SeibergWitten.covariantDBar_ofComplexModule_apply`). The $`J`-invariance of
+$`\operatorname{db}` is exactly what makes $`c` a $`\partial\operatorname{bar}`-closed
+$`(0,1)`-form, $`\partial_v(c(w)) = \partial_w(c(v))` for the conjugate Wirtinger derivatives
+({forward}`TauCeti.SeibergWitten.conjWirtingerDeriv_connectionZeroOneForm_apply_comm`): the
+difference of the two sides is a combination of
+$`\operatorname{db}(J(v), J(w)) - \operatorname{db}(v, w)` and
+$`\operatorname{db}(J(v), w) + \operatorname{db}(v, J(w))`. By the
+$`\partial\operatorname{bar}`-Poincaré lemma on $`V`, $`c = \partial\operatorname{bar}(g)` for a
+smooth $`g`, and then $`e^g \alpha` is holomorphic
+({name}`TauCeti.exists_contDiff_differentiable_exp_smul`). So $`\alpha` is a holomorphic function
+times the nowhere vanishing factor $`e^{-g}`, and its zeros are those of a holomorphic function,
+with their multiplicities.
 
-On `V = E × ℂ`, a base `E` times the normal line, a pair whose zeros are confined to a bounded
-normal disc is then a smooth nowhere vanishing multiple `α = h α'` of the section `α'` of a plane
-vortex,
-pulled back along the normal projection, whose divisor is the transverse divisor of `α`
-(`TauCeti.SeibergWitten.exists_vortex_contDiff_eq_mul_sectionValue_of_covariantDBar_eq_zero`). This
-is the input of the comparison of log-modulus ratios
-(`TauCeti.SeibergWitten.norm_eq_one_and_eq_sub_phaseForm_of_tendsto`), which identifies the whole
-pair with the pulled-back vortex up to gauge once `log |h|²` is bounded and both sections satisfy
-the transverse vacuum condition. In a unitary frame, that boundedness
-(`TauCeti.SeibergWitten.isBounded_range_log_norm_sq_of_eq_mul_sectionValue_normalCoord`) and the
-resulting classification of the flat limits as gauge transforms of pulled-back plane vortices
-(`TauCeti.SeibergWitten.exists_vortex_norm_eq_one_and_eq_normalConnection_sub_phaseForm`) are in
-`TauCeti.Analysis.PDE.SeibergWitten.ConfinedLimit`.
+On $`V = E \times \mathbb{C}`, a base $`E` times the normal line, a pair whose zeros are confined to
+a bounded normal disc is then a smooth nowhere vanishing multiple $`\alpha = h \alpha'` of the
+section $`\alpha'` of a plane vortex, pulled back along the normal projection, whose divisor is the
+transverse divisor of $`\alpha`
+({forward}`TauCeti.SeibergWitten.exists_vortex_contDiff_eq_mul_sectionValue_of_covariantDBar_eq_zero`).
+This is the input of the comparison of log-modulus ratios
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.LogModulusRatio")}`TauCeti.SeibergWitten.norm_eq_one_and_eq_sub_phaseForm_of_tendsto`),
+which identifies the whole pair with the pulled-back vortex up to gauge once $`\log |h|^2` is
+bounded and both sections satisfy the transverse vacuum condition. In a unitary frame, that
+boundedness
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.ConfinedLimit")}`TauCeti.SeibergWitten.isBounded_range_log_norm_sq_of_eq_mul_sectionValue_normalCoord`)
+and the resulting classification of the flat limits as gauge transforms of pulled-back plane
+vortices
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.ConfinedLimit")}`TauCeti.SeibergWitten.exists_vortex_norm_eq_one_and_eq_normalConnection_sub_phaseForm`)
+are in {module -checked}`TauCeti.Analysis.PDE.SeibergWitten.ConfinedLimit`.
 
-The same splitting, read along a map `f : V → E` into a space with an almost complex structure `J`
-whose derivative is complex linear, is the scalar equation of a section along a pseudoholomorphic
-disc: `∂bar (α ∘ f) = ∂bar_a α ∘ df - c' (α ∘ f)`, with `c'` the `(0,1)` part of the pulled-back
-connection form `f^* b`
-(`TauCeti.SeibergWitten.conjWirtingerDeriv_comp_apply_eq_covariantDBar_sub`), and
-`‖c(v)‖ ≤ ‖b‖ ‖v‖` (`TauCeti.SeibergWitten.norm_connectionZeroOneForm_apply_le`).
+The same splitting, read along a map $`f : V \to E` into a space with an almost complex structure
+$`J` whose derivative is complex linear, is the scalar equation of a section along a
+pseudoholomorphic disc:
+$`\partial\operatorname{bar}(\alpha \circ f) = \partial\operatorname{bar}_a \alpha \circ df - c'(\alpha \circ f)`,
+with $`c'` the $`(0,1)` part of the pulled-back connection form $`f^* b`
+({forward}`TauCeti.SeibergWitten.conjWirtingerDeriv_comp_apply_eq_covariantDBar_sub`), and
+$`\|c(v)\| \le \|b\| \|v\|` ({forward}`TauCeti.SeibergWitten.norm_connectionZeroOneForm_apply_le`).
 
 ## Main results
 
-* `TauCeti.SeibergWitten.covariantDBar_ofComplexModule_apply`: `∂bar_a α = ∂bar α + c α`.
-* `TauCeti.SeibergWitten.conjWirtingerDeriv_comp_apply_eq_covariantDBar_sub`: `∂bar` of a section
-  along a holomorphic map.
-* `TauCeti.SeibergWitten.conjWirtingerDeriv_connectionZeroOneForm_apply_comm`: the `(0,1)` part of
-  a connection with `J`-invariant curvature is `∂bar`-closed.
-* `TauCeti.SeibergWitten.exists_contDiff_differentiable_exp_mul_of_covariantDBar_eq_zero`: a section
-  with `∂bar_a α = 0` for a smooth connection with `J`-invariant curvature is holomorphic in a
-  smooth complex gauge.
-* `TauCeti.SeibergWitten.exists_vortex_contDiff_eq_mul_sectionValue_of_covariantDBar_eq_zero`: on
-  `E × ℂ`, such a section with confined zeros is a smooth nowhere vanishing multiple of the section
-  of a plane vortex with the same divisor.
+* {forward}`TauCeti.SeibergWitten.covariantDBar_ofComplexModule_apply`:
+  $`\partial\operatorname{bar}_a \alpha = \partial\operatorname{bar} \alpha + c \alpha`.
+* {forward}`TauCeti.SeibergWitten.conjWirtingerDeriv_comp_apply_eq_covariantDBar_sub`:
+  $`\partial\operatorname{bar}` of a section along a holomorphic map.
+* {forward}`TauCeti.SeibergWitten.conjWirtingerDeriv_connectionZeroOneForm_apply_comm`: the $`(0,1)`
+  part of a connection with $`J`-invariant curvature is $`\partial\operatorname{bar}`-closed.
+* {forward}`TauCeti.SeibergWitten.exists_contDiff_differentiable_exp_mul_of_covariantDBar_eq_zero`:
+  a section with $`\partial\operatorname{bar}_a \alpha = 0` for a smooth connection with
+  $`J`-invariant curvature is holomorphic in a smooth complex gauge.
+* {forward}`TauCeti.SeibergWitten.exists_vortex_contDiff_eq_mul_sectionValue_of_covariantDBar_eq_zero`:
+  on $`E \times \mathbb{C}`, such a section with confined zeros is a smooth nowhere vanishing
+  multiple of the section of a plane vortex with the same divisor.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 4.
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, 3rd ed.,
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, 3rd ed.,
   North-Holland, 1990, §2.3.
 -/
 
@@ -92,12 +105,12 @@ namespace TauCeti.SeibergWitten
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
 
-/-- The `(0,1)` part `c = (i b)^(0,1)` of the imaginary connection form `a = i b` on a complex
-normed space: the complex-antilinear part `c(v) = (i b(v) - b(i v)) / 2` of `v ↦ i b(v)`. -/
+/-- The $`(0,1)` part $`c = (i b)^{0,1}` of the imaginary connection form $`a = i b` on a complex
+normed space: the complex-antilinear part $`c(v) = (i b(v) - b(i v)) / 2` of $`v \mapsto i b(v)`. -/
 def connectionZeroOneForm (b : V → V [⋀^Fin 1]→L[ℝ] ℝ) (x : V) : V →L⋆[ℂ] ℂ :=
   (I • ofRealCLM.comp ((ofSubsingletonLIE (0 : Fin 1)).symm (b x))).complexAntilinearPart
 
-/-- The `(0,1)` part of the connection form evaluated on a vector. -/
+/-- The $`(0,1)` part of the connection form evaluated on a vector. -/
 @[simp]
 theorem connectionZeroOneForm_apply (b : V → V [⋀^Fin 1]→L[ℝ] ℝ) (x v : V) :
     connectionZeroOneForm b x v = (I * b x (fun _ ↦ v) - b x (fun _ ↦ I • v)) / 2 := by
@@ -105,8 +118,8 @@ theorem connectionZeroOneForm_apply (b : V → V [⋀^Fin 1]→L[ℝ] ℝ) (x v 
     ofSubsingletonLIE_symm_apply]
   linear_combination (b x (fun _ ↦ I • v) : ℂ) / 2 * I_mul_I
 
-/-- The `(0,1)` part of the connection form is bounded by the connection form:
-`‖c(v)‖ ≤ ‖b‖ ‖v‖`. -/
+/-- The $`(0,1)` part of the connection form is bounded by the connection form:
+$`\|c(v)\| \le \|b\| \|v\|`. -/
 theorem norm_connectionZeroOneForm_apply_le (b : V → V [⋀^Fin 1]→L[ℝ] ℝ) (x v : V) :
     ‖connectionZeroOneForm b x v‖ ≤ ‖b x‖ * ‖v‖ := by
   have h (u : V) : ‖(b x (fun _ ↦ u) : ℂ)‖ ≤ ‖b x‖ * ‖u‖ := by
@@ -123,7 +136,7 @@ theorem norm_connectionZeroOneForm_apply_le (b : V → V [⋀^Fin 1]→L[ℝ] �
         rw [norm_smul, norm_I, one_mul]
         ring
 
-/-- The `(0,1)` part of a `C^n` connection form, evaluated on a fixed vector, is `C^n`. -/
+/-- The $`(0,1)` part of a $`C^n` connection form, evaluated on a fixed vector, is $`C^n`. -/
 theorem contDiffOn_connectionZeroOneForm_apply {b : V → V [⋀^Fin 1]→L[ℝ] ℝ} {s : Set V}
     {n : WithTop ℕ∞} (hb : ContDiffOn ℝ n b s) (v : V) :
     ContDiffOn ℝ n (fun z ↦ connectionZeroOneForm b z v) s := by
@@ -133,11 +146,13 @@ theorem contDiffOn_connectionZeroOneForm_apply {b : V → V [⋀^Fin 1]→L[ℝ]
   simp only [connectionZeroOneForm_apply]
   exact ((contDiffOn_const.mul (hp v)).sub (hp (I • v))).div_const 2
 
-/-- **The `(0,1)` part of a connection with `J`-invariant curvature is `∂bar`-closed.** If the
-connection form `b` is differentiable at `z` and its curvature `db` is invariant under the complex
-structure there, `db(i v, i w) = db(v, w)`, so that `F_a` has no `(0,2)` part, then the `(0,1)`
-part `c` of `a = i b` satisfies `∂_v (c w) = ∂_w (c v)` at `z` for the conjugate Wirtinger
-derivatives `∂_v = ∂bar(·)(v)`. -/
+/-- *The $`(0,1)` part of a connection with $`J`-invariant curvature is
+$`\partial\operatorname{bar}`-closed.* If the connection form {lean}`b` is differentiable at
+{lean}`z` and its curvature $`\operatorname{db}` is invariant under the complex structure there,
+$`\operatorname{db}(i(v), i(w)) = \operatorname{db}(v, w)`, so that $`F_a` has no $`(0,2)` part,
+then the $`(0,1)` part $`c` of $`a = i b` satisfies $`\partial_v(c(w)) = \partial_w(c(v))` at
+{lean}`z` for the conjugate Wirtinger derivatives
+$`\partial_v = \partial\operatorname{bar}(\cdot)(v)`. -/
 theorem conjWirtingerDeriv_connectionZeroOneForm_apply_comm {b : V → V [⋀^Fin 1]→L[ℝ] ℝ} {z : V}
     (hb : DifferentiableAt ℝ b z)
     (hJ : ∀ v w, extDeriv b z ![I • v, I • w] = extDeriv b z ![v, w]) (v w : V) :
@@ -182,9 +197,10 @@ theorem conjWirtingerDeriv_connectionZeroOneForm_apply_comm {b : V → V [⋀^Fi
 
 variable [FiniteDimensional ℂ V]
 
-/-- **The covariant `∂bar` operator splits into `∂bar` and the `(0,1)` part of the connection.**
-For the complex structure `J v = i • v` of a complex space, `∂bar_a α = ∂bar α + c α`, where
-`c` is the `(0,1)` part of the connection form `a = i b`. -/
+/-- *The covariant $`\partial\operatorname{bar}` operator splits into $`\partial\operatorname{bar}`
+and the $`(0,1)` part of the connection.* For the complex structure $`J v = i \cdot v` of a complex
+space, $`\partial\operatorname{bar}_a \alpha = \partial\operatorname{bar} \alpha + c \alpha`, where
+$`c` is the $`(0,1)` part of the connection form $`a = i b`. -/
 theorem covariantDBar_ofComplexModule_apply (b : V → V [⋀^Fin 1]→L[ℝ] ℝ) (α : V → ℂ) (x v : V) :
     covariantDBar (AlmostComplexStructure.ofComplexModule V) b α x v =
       conjWirtingerDeriv α x v + connectionZeroOneForm b x v * α x := by
@@ -193,11 +209,13 @@ theorem covariantDBar_ofComplexModule_apply (b : V → V [⋀^Fin 1]→L[ℝ] �
     connectionZeroOneForm_apply, smul_eq_mul, Complex.real_smul]
   linear_combination (b x (fun _ ↦ I • v) : ℂ) * α x / 2 * I_mul_I
 
-/-- **`∂bar` of a section along a holomorphic map.** Let `f : V → E` be differentiable at `y`, with
-derivative intertwining multiplication by `i` on `V` with an almost complex structure `J` on `E`,
-as for a `J`-holomorphic disc `f : ℂ → E`. Then the section `α ∘ f` solves the scalar
-Cauchy–Riemann equation `∂bar (α ∘ f) = ∂bar_a α ∘ df - c' (α ∘ f)` at `y`, where `c'` is the
-`(0,1)` part of the pulled-back connection form `f^* b`. -/
+/-- *$`\partial\operatorname{bar}` of a section along a holomorphic map.* Let $`f : V \to E` be
+differentiable at {lean}`y`, with derivative intertwining multiplication by $`i` on {lean}`V` with
+an almost complex structure {lean}`J` on {lean}`E`, as for a {lean}`J`-holomorphic disc
+$`f : \mathbb{C} \to E`. Then the section $`\alpha \circ f` solves the scalar Cauchy–Riemann
+equation
+$`\partial\operatorname{bar}(\alpha \circ f) = \partial\operatorname{bar}_a \alpha \circ df - c'(\alpha \circ f)`
+at {lean}`y`, where $`c'` is the $`(0,1)` part of the pulled-back connection form $`f^* b`. -/
 theorem conjWirtingerDeriv_comp_apply_eq_covariantDBar_sub {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] (J : AlmostComplexStructure E)
     (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) {α : E → ℂ} {f : V → E} {y : V}
@@ -214,11 +232,12 @@ theorem conjWirtingerDeriv_comp_apply_eq_covariantDBar_sub {E : Type*} [NormedAd
   rw [← h]
   ring
 
-/-- **Holomorphic gauge of a flat pair.** Let `b` be a smooth connection form on a
+/-- *Holomorphic gauge of a flat pair.* Let {lean}`b` be a smooth connection form on a
 finite-dimensional complex space whose curvature is invariant under the complex structure,
-`db(i v, i w) = db(v, w)`, and let `α` be a real-differentiable section with `∂bar_a α = 0` for
-`a = i b`. Then some smooth `g` with `∂bar g = c`, the `(0,1)` part of `a`, makes `e^g α`
-holomorphic. -/
+$`\operatorname{db}(i(v), i(w)) = \operatorname{db}(v, w)`, and let {lean}`α` be a
+real-differentiable section with $`\partial\operatorname{bar}_a \alpha = 0` for $`a = i b`. Then
+some smooth $`g` with $`\partial\operatorname{bar}(g) = c`, the $`(0,1)` part of $`a`, makes
+$`e^g \alpha` holomorphic. -/
 theorem exists_contDiff_differentiable_exp_mul_of_covariantDBar_eq_zero
     {b : V → V [⋀^Fin 1]→L[ℝ] ℝ} (hb : ContDiff ℝ ∞ b)
     (hJ : ∀ x v w, extDeriv b x ![I • v, I • w] = extDeriv b x ![v, w])
@@ -235,13 +254,14 @@ theorem exists_contDiff_differentiable_exp_mul_of_covariantDBar_eq_zero
       rw [smul_eq_mul, ← covariantDBar_ofComplexModule_apply, hdbar, zero_apply])
   exact ⟨g, hg, hgc, by simpa only [smul_eq_mul] using hdiff⟩
 
-/-- **A flat pair with confined zeros is a multiple of a plane vortex.** On `E × ℂ`, a
-finite-dimensional base times the normal line, let `b` be a smooth connection form with curvature
-invariant under the complex structure and `α` a real-differentiable section with `∂bar_a α = 0`,
-and suppose that `α (y, w) ≠ 0` whenever `K ≤ ‖w‖`. Then there are a multiset `s` of points of norm
-less than `K`, a smooth plane vortex `x` with the degree-`card s` end framing whose section vanishes
-exactly at the points of `s`, with their multiplicities, and a smooth `h` with no zeros such that
-`α (y, w) = h (y, w) * α'(w)`, where `α'` is the section of `x`. -/
+/-- *A flat pair with confined zeros is a multiple of a plane vortex.* On $`E \times \mathbb{C}`, a
+finite-dimensional base times the normal line, let {lean}`b` be a smooth connection form with
+curvature invariant under the complex structure and {lean}`α` a real-differentiable section with
+$`\partial\operatorname{bar}_a \alpha = 0`, and suppose that $`\alpha (y, w) \ne 0` whenever
+$`K \le \|w\|`. Then there are a multiset $`s` of points of norm less than {lean}`K`, a smooth plane
+vortex $`x` with the degree-$`\operatorname{card} s` end framing whose section vanishes exactly at
+the points of $`s`, with their multiplicities, and a smooth $`h` with no zeros such that
+$`\alpha(y, w) = h(y, w) \cdot \alpha'(w)`, where $`\alpha'` is the section of $`x`. -/
 theorem exists_vortex_contDiff_eq_mul_sectionValue_of_covariantDBar_eq_zero {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
     {b : E × ℂ → (E × ℂ) [⋀^Fin 1]→L[ℝ] ℝ} (hb : ContDiff ℝ ∞ b)

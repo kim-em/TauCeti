@@ -8,60 +8,71 @@ module
 public import TauCeti.Analysis.PDE.Schrodinger.MixedNorm
 import TauCeti.Analysis.PDE.Schrodinger.Gaussian
 import TauCeti.MeasureTheory.Function.Lp.MixedNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Other normalizations of the Schrödinger equation
 
-The Schrödinger propagator of Tau Ceti is `S(t) = exp(itΔ)` (`TauCeti.schrodingerPropagator`),
-which solves `i ∂ₜu + Δu = 0`. Other texts normalize the equation differently: Tao's
-*Nonlinear Dispersive Equations* uses `i ∂ₜu + Δu / 2 = 0`, solved by `exp(itΔ/2)`. For `c ≠ 0`,
-the equation `i ∂ₜu + c Δu = 0` is solved by the propagator `exp(itcΔ)`, which is the phase
-propagator `TauCeti.phasePropagator` with the rescaled phase `c • TauCeti.laplacianSymbol`, of
-symbol `exp(-4π² i c t ‖ξ‖²)`. Rescaling the phase rescales time,
+The Schrödinger propagator of Tau Ceti is $`S(t) = \exp(it\Delta)`
+({name}`TauCeti.schrodingerPropagator`), which solves $`i \partial_t u + \Delta u = 0`. Other texts
+normalize the equation differently: Tao's _Nonlinear Dispersive Equations_ uses
+$`i \partial_t u + \Delta u / 2 = 0`, solved by $`\exp(it\Delta/2)`. For $`c \ne 0`, the equation
+$`i \partial_t u + c \Delta u = 0` is solved by the propagator $`\exp(itc\Delta)`, which is the
+phase propagator {name}`TauCeti.phasePropagator` with the rescaled phase $`c` times
+{name}`TauCeti.laplacianSymbol`, of symbol $`\exp(-4\pi^2 i c t \|\xi\|^2)`. Rescaling the phase
+rescales time,
 
-`exp(itcΔ) = S(ct)`
+$`\exp(itc\Delta) = S(ct)`
 
-(`TauCeti.phasePropagator_smul`), and this file transfers the dispersive and Strichartz estimates
-along this time rescaling.
+({name}`TauCeti.phasePropagator_smul`), and this file transfers the dispersive and Strichartz
+estimates along this time rescaling.
 
-* **The dispersive estimate.** `‖exp(itcΔ) f‖_∞ ≤ (4π|ct|)^{-n/2} ‖f‖₁` for `ct ≠ 0`
-  (`TauCeti.eLpNorm_phasePropagator_smul_laplacianSymbol_le`). For Tao's `c = 1/2` the constant is
-  `(2π|t|)^{-n/2}` (`TauCeti.eLpNorm_phasePropagator_half_laplacianSymbol_le`), and `exp(itΔ/2)` is
-  convolution with Tao's kernel `(2πit)^{-n/2} exp(i‖x‖²/(2t))`
-  (`TauCeti.phasePropagator_half_laplacianSymbol_ae_eq_integral`). At each time the constant
-  `(4π|ct|)^{-n/2}` cannot be lowered
-  (`TauCeti.ofReal_four_mul_pi_mul_abs_rpow_le_of_eLpNorm_phasePropagator_smul_laplacianSymbol_le`).
-* **The normalization without `4π²`.** The phase `(4π²)⁻¹ Δ` has the symbol `exp(-it‖ξ‖²)`
-  (`TauCeti.phaseSymbol_inv_four_mul_pi_sq_smul_laplacianSymbol`), which is what the Schrödinger
-  symbol becomes if the factor `4π²` of Mathlib's normalization of the Fourier transform is
-  dropped. Its kernel is `(it/π)^{-n/2} exp(iπ²‖x‖²/t)`, not `(4πit)^{-n/2} exp(i‖x‖²/(4t))`
-  (`TauCeti.phasePropagator_inv_four_mul_pi_sq_smul_laplacianSymbol_ae_eq_integral`), and its
-  dispersive constant is `(π/|t|)^{n/2}`: in positive dimension the estimate with the constant
-  `(4π|t|)^{-n/2}` of `S(t)` fails
-  (`TauCeti.not_forall_eLpNorm_phasePropagator_inv_four_mul_pi_sq_smul_laplacianSymbol_le`).
-* **The homogeneous Strichartz estimate.** The mixed norms of `exp(itcΔ) f` are those of
-  `S(t) f` divided by `|c|^{1/q}` (`TauCeti.eLpNorm_eLpNorm_phasePropagator_smul`), so for every
-  admissible pair `(q, r)` there is `C` with `‖exp(itcΔ) f‖_{L^q_t L^r_x} ≤ C ‖f‖₂`
-  (`TauCeti.exists_eLpNorm_eLpNorm_phasePropagator_smul_laplacianSymbol_le`).
-* **Duhamel's formula.** For `c ≠ 0` and every forcing `G`, the Duhamel expression
-  `u(t) = exp(itcΔ) f - i ∫_0^t exp(i(t - s)cΔ) G(s) ds` equals `v(ct)` for the Duhamel expression
-  `v = TauCeti.schrodingerDuhamel f G'` with the rescaled forcing `G'(σ) = c⁻¹ G(c⁻¹ σ)`
-  (`TauCeti.phasePropagator_smul_laplacianSymbol_sub_integral_eq_schrodingerDuhamel`). This is an
-  identity of integral expressions and assumes no regularity of `G`. When `G` is locally
-  integrable, `u` and `v` are the mild solutions of `i ∂ₜu + c Δu = G`, `u(0) = f`, and of
-  `i ∂ₜv + Δv = G'`, `v(0) = f`.
-* **The inhomogeneous Strichartz estimate.** For `c > 0` and two admissible pairs `(q, r)` and
-  `(q₁, r₁)` there is `C` such that on every interval of times `J ⊆ [0, ∞)` containing `0`,
-  `‖u‖_{L^q(J; L^r)} ≤ C (‖f‖₂ + ‖G‖_{L^{p₁}(J; L^{r₁'})})`, with `C` independent of `J`
-  (`TauCeti.exists_eLpNorm_eLpNorm_phasePropagator_smul_laplacianSymbol_sub_integral_le`). The
-  time rescaling multiplies the norm of `u` by `c^{-1/q}` and the norm of the rescaled forcing
-  by `c^{1/p₁ - 1}`, which converts the constant of the estimate for `i ∂ₜv + Δv = G'`,
-  `TauCeti.exists_eLpNorm_eLpNorm_schrodingerDuhamel_le`.
+* *The dispersive estimate.* $`\|\exp(itc\Delta) f\|_\infty \le (4\pi|ct|)^{-n/2} \|f\|_1` for
+  $`ct \ne 0` ({forward}`TauCeti.eLpNorm_phasePropagator_smul_laplacianSymbol_le`). For Tao's
+  $`c = 1/2` the constant is $`(2\pi|t|)^{-n/2}`
+  ({forward}`TauCeti.eLpNorm_phasePropagator_half_laplacianSymbol_le`), and $`\exp(it\Delta/2)` is
+  convolution with Tao's kernel $`(2\pi i t)^{-n/2} \exp(i\|x\|^2/(2t))`
+  ({forward}`TauCeti.phasePropagator_half_laplacianSymbol_ae_eq_integral`). At each time the
+  constant $`(4\pi|ct|)^{-n/2}` cannot be lowered
+  ({forward}`TauCeti.ofReal_four_mul_pi_mul_abs_rpow_le_of_eLpNorm_phasePropagator_smul_laplacianSymbol_le`).
+* *The normalization without $`4\pi^2`.* The phase $`(4\pi^2)^{-1} \Delta` has the symbol
+  $`\exp(-it\|\xi\|^2)` ({forward}`TauCeti.phaseSymbol_inv_four_mul_pi_sq_smul_laplacianSymbol`),
+  which is what the Schrödinger symbol becomes if the factor $`4\pi^2` of Mathlib's normalization of
+  the Fourier transform is dropped. Its kernel is $`(it/\pi)^{-n/2} \exp(i\pi^2\|x\|^2/t)`, not
+  $`(4\pi i t)^{-n/2} \exp(i\|x\|^2/(4t))`
+  ({forward}`TauCeti.phasePropagator_inv_four_mul_pi_sq_smul_laplacianSymbol_ae_eq_integral`), and
+  its dispersive constant is $`(\pi/|t|)^{n/2}`: in positive dimension the estimate with the
+  constant $`(4\pi|t|)^{-n/2}` of $`S(t)` fails
+  ({forward}`TauCeti.not_forall_eLpNorm_phasePropagator_inv_four_mul_pi_sq_smul_laplacianSymbol_le`).
+* *The homogeneous Strichartz estimate.* The mixed norms of $`\exp(itc\Delta) f` are those of
+  $`S(t) f` divided by $`|c|^{1/q}` ({name}`TauCeti.eLpNorm_eLpNorm_phasePropagator_smul`), so for
+  every admissible pair $`(q, r)` there is $`C` with
+  $`\|\exp(itc\Delta) f\|_{L^q_t L^r_x} \le C \|f\|_2`
+  ({forward}`TauCeti.exists_eLpNorm_eLpNorm_phasePropagator_smul_laplacianSymbol_le`).
+* *Duhamel's formula.* For $`c \ne 0` and every forcing $`G`, the Duhamel expression
+  $`u(t) = \exp(itc\Delta) f - i \int_0^t \exp(i(t - s)c\Delta) G(s)\, ds` equals $`v(ct)` for the
+  Duhamel expression $`v =` {name}`TauCeti.schrodingerDuhamel` applied to $`f` and $`G'` with the
+  rescaled forcing $`G'(\sigma) = c^{-1} G(c^{-1} \sigma)`
+  ({forward}`TauCeti.phasePropagator_smul_laplacianSymbol_sub_integral_eq_schrodingerDuhamel`). This
+  is an identity of integral expressions and assumes no regularity of $`G`. When $`G` is locally
+  integrable, $`u` and $`v` are the mild solutions of $`i \partial_t u + c \Delta u = G`,
+  $`u(0) = f`, and of $`i \partial_t v + \Delta v = G'`, $`v(0) = f`.
+* *The inhomogeneous Strichartz estimate.* For $`c > 0` and two admissible pairs $`(q, r)` and
+  $`(q_1, r_1)` there is $`C` such that on every interval of times $`J \subseteq [0, \infty)`
+  containing $`0`, $`\|u\|_{L^q(J; L^r)} \le C (\|f\|_2 + \|G\|_{L^{p_1}(J; L^{r_1'})})`, with $`C`
+  independent of $`J`
+  ({forward}`TauCeti.exists_eLpNorm_eLpNorm_phasePropagator_smul_laplacianSymbol_sub_integral_le`).
+  The time rescaling multiplies the norm of $`u` by $`c^{-1/q}` and the norm of the rescaled forcing
+  by $`c^{1/p_1 - 1}`, which converts the constant of the estimate for
+  $`i \partial_t v + \Delta v = G'`, {name}`TauCeti.exists_eLpNorm_eLpNorm_schrodingerDuhamel_le`.
 
 ## References
 
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
-  Series in Mathematics 106, AMS, 2006, Section 2.2 (the kernel of `exp(itΔ/2)`) and Theorem 2.3.
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
+  Series in Mathematics 106, AMS, 2006, Section 2.2 (the kernel of $`\exp(it\Delta/2)`) and Theorem
+  2.3.
 -/
 
 public section
@@ -79,8 +90,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 /-! ### The dispersive estimate -/
 
-/-- **The dispersive estimate for `exp(itcΔ)`.** For `ct ≠ 0` and integrable `f ∈ L²`,
-`‖exp(itcΔ) f‖_∞ ≤ (4π|ct|)^{-n/2} ‖f‖₁`. -/
+/-- *The dispersive estimate for $`\exp(itc\Delta)`.* For $`ct \ne 0` and integrable $`f \in L^2`,
+$`\|\exp(itc\Delta) f\|_\infty \le (4\pi|ct|)^{-n/2} \|f\|_1`. -/
 theorem eLpNorm_phasePropagator_smul_laplacianSymbol_le {c t : ℝ} (hct : c * t ≠ 0)
     (f : Lp F 2 (volume : Measure E)) (hf : Integrable f) :
     eLpNorm (phasePropagator F (c • laplacianSymbol) t f) ∞ volume ≤
@@ -89,12 +100,14 @@ theorem eLpNorm_phasePropagator_smul_laplacianSymbol_le {c t : ℝ} (hct : c * t
   rw [phasePropagator_smul]
   exact eLpNorm_schrodingerPropagator_le hct f hf
 
-/-- **Tao's kernel of `exp(itΔ/2)`.** For `t ≠ 0` and integrable `f ∈ L²`, the propagator
-`exp(itΔ/2)` of `i ∂ₜu + Δu / 2 = 0` is convolution with `(2πit)^{-n/2} exp(i‖x‖²/(2t))`:
+/-- *Tao's kernel of $`\exp(it\Delta/2)`.* For $`t \ne 0` and integrable $`f \in L^2`, the
+propagator $`\exp(it\Delta/2)` of $`i \partial_t u + \Delta u / 2 = 0` is convolution with
+$`(2\pi i t)^{-n/2} \exp(i\|x\|^2/(2t))`:
 
-`exp(itΔ/2) f (x) = ∫ (2πit)^{-n/2} exp(i‖x - y‖²/(2t)) f(y) dy`
+$`\exp(it\Delta/2) f (x) = \int (2\pi i t)^{-n/2} \exp(i\|x - y\|^2/(2t)) f(y)\, dy`
 
-for almost every `x`. This is `S(t/2)`, convolution with `TauCeti.schrodingerKernel (t / 2)`. -/
+for almost every $`x`. This is $`S(t/2)`, convolution with
+{lean}`TauCeti.schrodingerKernel (E := E) (t / 2)`. -/
 theorem phasePropagator_half_laplacianSymbol_ae_eq_integral {t : ℝ} (ht : t ≠ 0)
     (f : Lp F 2 (volume : Measure E)) (hf : Integrable f) :
     phasePropagator F ((2⁻¹ : ℝ) • laplacianSymbol) t f =ᵐ[volume] fun x ↦
@@ -109,9 +122,9 @@ theorem phasePropagator_half_laplacianSymbol_ae_eq_integral {t : ℝ} (ht : t �
   simp only [schrodingerKernel_apply, Complex.ofReal_mul, Complex.ofReal_inv, Complex.ofReal_ofNat,
     h₁, h₂]
 
-/-- **Tao's dispersive estimate for `exp(itΔ/2)`.** For `t ≠ 0` and integrable `f ∈ L²`,
-`‖exp(itΔ/2) f‖_∞ ≤ (2π|t|)^{-n/2} ‖f‖₁`, the modulus of the kernel
-`(2πit)^{-n/2} exp(i‖x‖²/(2t))`. -/
+/-- *Tao's dispersive estimate for $`\exp(it\Delta/2)`.* For $`t \ne 0` and integrable $`f \in L^2`,
+$`\|\exp(it\Delta/2) f\|_\infty \le (2\pi|t|)^{-n/2} \|f\|_1`, the modulus of the kernel
+$`(2\pi i t)^{-n/2} \exp(i\|x\|^2/(2t))`. -/
 theorem eLpNorm_phasePropagator_half_laplacianSymbol_le {t : ℝ} (ht : t ≠ 0)
     (f : Lp F 2 (volume : Measure E)) (hf : Integrable f) :
     eLpNorm (phasePropagator F ((2⁻¹ : ℝ) • laplacianSymbol) t f) ∞ volume ≤
@@ -123,9 +136,10 @@ theorem eLpNorm_phasePropagator_half_laplacianSymbol_le {t : ℝ} (ht : t ≠ 0)
     eLpNorm_phasePropagator_smul_laplacianSymbol_le (mul_ne_zero (by norm_num : (2⁻¹ : ℝ) ≠ 0) ht)
       f hf
 
-/-- **The dispersive constant of `exp(itcΔ)` is sharp at every time.** If
-`‖exp(itcΔ) f‖_∞ ≤ B ‖f‖₁` for every integrable `f ∈ L²`, then `B ≥ (4π|ct|)^{-n/2}`, the
-constant of `TauCeti.eLpNorm_phasePropagator_smul_laplacianSymbol_le` for `ct ≠ 0`. -/
+/-- *The dispersive constant of $`\exp(itc\Delta)` is sharp at every time.* If
+$`\|\exp(itc\Delta) f\|_\infty \le B \|f\|_1` for every integrable $`f \in L^2`, then
+$`B \ge (4\pi|ct|)^{-n/2}`, the constant of
+{name}`TauCeti.eLpNorm_phasePropagator_smul_laplacianSymbol_le` for $`ct \ne 0`. -/
 theorem ofReal_four_mul_pi_mul_abs_rpow_le_of_eLpNorm_phasePropagator_smul_laplacianSymbol_le
     {c t : ℝ} {B : ℝ≥0∞}
     (h : ∀ f : Lp ℂ 2 (volume : Measure E), Integrable f volume →
@@ -134,27 +148,28 @@ theorem ofReal_four_mul_pi_mul_abs_rpow_le_of_eLpNorm_phasePropagator_smul_lapla
   simp only [phasePropagator_smul] at h
   exact ofReal_four_mul_pi_mul_abs_rpow_le_of_eLpNorm_schrodingerPropagator_le h
 
-/-! ### The normalization without `4π²` -/
+/-! ### The normalization without $`4\pi^2` -/
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The phase `(4π²)⁻¹ Δ` has the symbol `exp(-it‖ξ‖²)`: it is the Schrödinger group written
-without the factor `4π²` that Mathlib's normalization of the Fourier transform puts into the
-symbol of the Laplacian. -/
+/-- The phase $`(4\pi^2)^{-1} \Delta` has the symbol $`\exp(-it\|\xi\|^2)`: it is the Schrödinger
+group written without the factor $`4\pi^2` that Mathlib's normalization of the Fourier transform
+puts into the symbol of the Laplacian. -/
 theorem phaseSymbol_inv_four_mul_pi_sq_smul_laplacianSymbol (t : ℝ) (ξ : E) :
     phaseSymbol ((4 * π ^ 2)⁻¹ • laplacianSymbol) t ξ = cexp (((-(t * ‖ξ‖ ^ 2) : ℝ) : ℂ) * I) := by
   rw [phaseSymbol_apply, smul_apply, laplacianSymbol_apply, smul_eq_mul]
   congr 3
   field_simp
 
-/-- **The kernel of `exp(-it‖ξ‖²)`.** For `t ≠ 0` and integrable `f ∈ L²`, the Fourier multiplier
-with symbol `exp(-it‖ξ‖²)` (`TauCeti.phaseSymbol_inv_four_mul_pi_sq_smul_laplacianSymbol`) is
-convolution with `(it/π)^{-n/2} exp(iπ²‖x‖²/t)`:
+/-- *The kernel of $`\exp(-it\|\xi\|^2)`.* For $`t \ne 0` and integrable $`f \in L^2`, the Fourier
+multiplier with symbol $`\exp(-it\|\xi\|^2)`
+({name}`TauCeti.phaseSymbol_inv_four_mul_pi_sq_smul_laplacianSymbol`) is convolution with
+$`(it/\pi)^{-n/2} \exp(i\pi^2\|x\|^2/t)`:
 
-`exp(it(4π²)⁻¹Δ) f (x) = ∫ (it/π)^{-n/2} exp(iπ²‖x - y‖²/t) f(y) dy`
+$`\exp(it(4\pi^2)^{-1}\Delta) f (x) = \int (it/\pi)^{-n/2} \exp(i\pi^2\|x - y\|^2/t) f(y)\, dy`
 
-for almost every `x`. This is `S(t/(4π²))`, convolution with
-`TauCeti.schrodingerKernel (t/(4π²))`, of modulus `(π/|t|)^{n/2}` rather than the modulus
-`(4π|t|)^{-n/2}` of the kernel of `S(t)`. -/
+for almost every $`x`. This is $`S(t/(4\pi^2))`, convolution with
+{lean}`TauCeti.schrodingerKernel (E := E) (t / (4 * π ^ 2))`, of modulus $`(\pi/|t|)^{n/2}`
+rather than the modulus $`(4\pi|t|)^{-n/2}` of the kernel of $`S(t)`. -/
 theorem phasePropagator_inv_four_mul_pi_sq_smul_laplacianSymbol_ae_eq_integral {t : ℝ}
     (ht : t ≠ 0) (f : Lp F 2 (volume : Measure E)) (hf : Integrable f) :
     phasePropagator F ((4 * π ^ 2)⁻¹ • laplacianSymbol) t f =ᵐ[volume] fun x ↦
@@ -171,14 +186,14 @@ theorem phasePropagator_inv_four_mul_pi_sq_smul_laplacianSymbol_ae_eq_integral {
   simp only [schrodingerKernel_apply, Complex.ofReal_mul, Complex.ofReal_inv, Complex.ofReal_pow,
     Complex.ofReal_ofNat, h₁, h₂]
 
-/-- **The normalization without `4π²` fails the dispersive constant `(4π|t|)^{-n/2}`.** In
-positive dimension, the Fourier multiplier with symbol `exp(-it‖ξ‖²)` does not satisfy
-`‖exp(it(4π²)⁻¹Δ) f‖_∞ ≤ (4π|t|)^{-n/2} ‖f‖₁` for every integrable `f ∈ L²`. For `t ≠ 0` its
-sharp constant is `(π/|t|)^{n/2}`
-(`TauCeti.eLpNorm_phasePropagator_smul_laplacianSymbol_le` and
-`TauCeti.ofReal_four_mul_pi_mul_abs_rpow_le_of_eLpNorm_phasePropagator_smul_laplacianSymbol_le`),
-which exceeds `(4π|t|)^{-n/2}` because `4π² > 1`. At `t = 0` the propagator is the identity and
-the constant `0 ^ (-n/2) = 0` fails too. -/
+/-- *The normalization without $`4\pi^2` fails the dispersive constant $`(4\pi|t|)^{-n/2}`.* In
+positive dimension, the Fourier multiplier with symbol $`\exp(-it\|\xi\|^2)` does not satisfy
+$`\|\exp(it(4\pi^2)^{-1}\Delta) f\|_\infty \le (4\pi|t|)^{-n/2} \|f\|_1` for every integrable
+$`f \in L^2`. For $`t \ne 0` its sharp constant is $`(\pi/|t|)^{n/2}`
+({name}`TauCeti.eLpNorm_phasePropagator_smul_laplacianSymbol_le` and
+{name}`TauCeti.ofReal_four_mul_pi_mul_abs_rpow_le_of_eLpNorm_phasePropagator_smul_laplacianSymbol_le`),
+which exceeds $`(4\pi|t|)^{-n/2}` because $`4\pi^2 > 1`. At $`t = 0` the propagator is the identity
+and the constant $`0^{-n/2} = 0` fails too. -/
 theorem not_forall_eLpNorm_phasePropagator_inv_four_mul_pi_sq_smul_laplacianSymbol_le
     [Nontrivial E] (t : ℝ) :
     ¬ ∀ f : Lp ℂ 2 (volume : Measure E), Integrable f volume →
@@ -212,13 +227,13 @@ theorem not_forall_eLpNorm_phasePropagator_inv_four_mul_pi_sq_smul_laplacianSymb
 
 variable {q q₁ p₁ r r₁ r₁' : ℝ≥0∞}
 
-/-- **The Strichartz estimate for `exp(itcΔ)`** at every admissible pair, for `c ≠ 0`, in every
-dimension `n ≥ 1`: `2 ≤ q ≤ ∞` and `2 / q + n / r = n / 2`, with `n ≥ 3` when `q = 2`. There is
-`C` such that for every `f ∈ L²(E)`,
+/-- *The Strichartz estimate for $`\exp(itc\Delta)`* at every admissible pair, for $`c \ne 0`, in
+every dimension $`n \ge 1`: $`2 \le q \le \infty` and $`2 / q + n / r = n / 2`, with $`n \ge 3` when
+$`q = 2`. There is $`C` such that for every $`f \in L^2(E)`,
 
-`‖exp(itcΔ) f‖_{L^q_t L^r_x} ≤ C ‖f‖₂`.
+$`\|\exp(itc\Delta) f\|_{L^q_t L^r_x} \le C \|f\|_2`.
 
-For `c = 1/2` this is the homogeneous estimate of Tao's Theorem 2.3. -/
+For $`c = 1/2` this is the homogeneous estimate of Tao's Theorem 2.3. -/
 theorem exists_eLpNorm_eLpNorm_phasePropagator_smul_laplacianSymbol_le {c : ℝ} (hc : c ≠ 0)
     (hE : 0 < Module.finrank ℝ E) (hq : 2 ≤ q) (hn : q = 2 → 2 < Module.finrank ℝ E)
     (hqr : 2 * (q⁻¹).toReal + Module.finrank ℝ E * (r⁻¹).toReal = Module.finrank ℝ E / 2) :
@@ -231,15 +246,16 @@ theorem exists_eLpNorm_eLpNorm_phasePropagator_smul_laplacianSymbol_le {c : ℝ}
   rw [ENNReal.coe_mul, mul_assoc]
   exact mul_le_mul_right (hC f) _
 
-/-- **Duhamel's formula for `i ∂ₜu + c Δu = G`.** For `c ≠ 0` and every forcing `G`, the Duhamel
-expression
+/-- *Duhamel's formula for $`i \partial_t u + c \Delta u = G`.* For $`c \ne 0` and every forcing
+{lean}`G`, the Duhamel expression
 
-`u(t) = exp(itcΔ) f - i ∫_0^t exp(i(t - s)cΔ) G(s) ds`
+$`u(t) = \exp(itc\Delta) f - i \int_0^t \exp(i(t - s)c\Delta) G(s)\, ds`
 
-equals `v(ct)` for the Duhamel expression `v = TauCeti.schrodingerDuhamel f G'` with the rescaled
-forcing `G'(σ) = c⁻¹ G(c⁻¹ σ)`. This is an identity of integral expressions and assumes no
-regularity of `G`. When `G` is locally integrable, `u` is the mild solution of
-`i ∂ₜu + c Δu = G`, `u(0) = f`, and `v` that of `i ∂ₜv + Δv = G'`, `v(0) = f`. -/
+equals $`v(ct)` for the Duhamel expression $`v =` {name}`TauCeti.schrodingerDuhamel` applied to $`f`
+and $`G'` with the rescaled forcing $`G'(\sigma) = c^{-1} G(c^{-1} \sigma)`. This is an identity of
+integral expressions and assumes no regularity of {lean}`G`. When {lean}`G` is locally integrable,
+$`u` is the mild solution of $`i \partial_t u + c \Delta u = G`, $`u(0) = f`, and $`v` that of
+$`i \partial_t v + \Delta v = G'`, $`v(0) = f`. -/
 theorem phasePropagator_smul_laplacianSymbol_sub_integral_eq_schrodingerDuhamel {c : ℝ}
     (hc : c ≠ 0) (f : Lp F 2 (volume : Measure E)) (G : ℝ → Lp F 2 (volume : Measure E))
     (t : ℝ) :
@@ -258,21 +274,22 @@ theorem phasePropagator_smul_laplacianSymbol_sub_integral_eq_schrodingerDuhamel 
   rw [hg, intervalIntegral.integral_smul, mul_zero] at h
   exact smul_right_injective _ (inv_ne_zero hc) h
 
-/-- **The Strichartz estimate for `i ∂ₜu + c Δu = G`** for any two admissible pairs, for `c > 0`,
-in every dimension `n ≥ 1`: `2 ≤ q, q₁ ≤ ∞` with `2 / q + n / r = n / 2` and
-`2 / q₁ + n / r₁ = n / 2`, and `n ≥ 3` when `q = 2` or `q₁ = 2`, where `p₁` and `r₁'` are the
-Hölder conjugates of `q₁` and `r₁`. There is `C` such that for every interval of times
-`J ⊆ [0, ∞)` containing `0`, such as `[0, T]` or `[0, ∞)`, every initial value `f ∈ L²(E)` and
-every forcing term `G : ℝ → L²(E)` integrable on `J`, the mild solution
+/-- *The Strichartz estimate for $`i \partial_t u + c \Delta u = G`* for any two admissible pairs,
+for $`c > 0`, in every dimension $`n \ge 1`: $`2 \le q, q_1 \le \infty` with
+$`2 / q + n / r = n / 2` and $`2 / q_1 + n / r_1 = n / 2`, and $`n \ge 3` when $`q = 2` or
+$`q_1 = 2`, where {lean}`p₁` and {lean}`r₁'` are the Hölder conjugates of {lean}`q₁` and {lean}`r₁`.
+There is $`C` such that for every interval of times $`J \subseteq [0, \infty)` containing $`0`, such
+as $`[0, T]` or $`[0, \infty)`, every initial value $`f \in L^2(E)` and every forcing term
+$`G : \mathbb{R} \to L^2(E)` integrable on $`J`, the mild solution
 
-`u(t) = exp(itcΔ) f - i ∫_0^t exp(i(t - s)cΔ) G(s) ds`
+$`u(t) = \exp(itc\Delta) f - i \int_0^t \exp(i(t - s)c\Delta) G(s)\, ds`
 
-of `i ∂ₜu + c Δu = G`, `u(0) = f`, satisfies
+of $`i \partial_t u + c \Delta u = G`, $`u(0) = f`, satisfies
 
-`‖u‖_{L^q(J; L^r)} ≤ C (‖f‖₂ + ‖G‖_{L^{p₁}(J; L^{r₁'})})`.
+$`\|u\|_{L^q(J; L^r)} \le C (\|f\|_2 + \|G\|_{L^{p_1}(J; L^{r_1'})})`.
 
-The constant does not depend on `J`. For `c = 1/2` this is the forward-in-time case
-(`J ⊆ [0, ∞)`, initial time `0`) of Tao's Theorem 2.3. -/
+The constant does not depend on $`J`. For $`c = 1/2` this is the forward-in-time case
+($`J \subseteq [0, \infty)`, initial time $`0`) of Tao's Theorem 2.3. -/
 theorem exists_eLpNorm_eLpNorm_phasePropagator_smul_laplacianSymbol_sub_integral_le {c : ℝ}
     (hc : 0 < c) [p₁.HolderConjugate q₁] [r₁'.HolderConjugate r₁] (hE : 0 < Module.finrank ℝ E)
     (hq : 2 ≤ q) (hn : q = 2 → 2 < Module.finrank ℝ E)

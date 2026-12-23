@@ -9,97 +9,111 @@ public import TauCeti.Analysis.PDE.SeibergWitten.DiscCharge.SliceMeasure
 public import TauCeti.MeasureTheory.Integral.Tent
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import TauCeti.Analysis.Polynomial.SimpleRoots.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lower density of the normalized current from its slices
 
 In Taubes's passage from Seiberg–Witten solutions to pseudoholomorphic curves, the fields are read
-in a tube `E × ℂ` about a curve, with base coordinate `z` and dilated normal coordinate `w`. Over
-each base point the normal slice of the cutoff current is a signed measure `F (z, ·) dλ / 2π` on
-the closed disc of radius `R`, where `F (z, ·)` is the slice density of the normal disc over `z`
-(`TauCeti.SeibergWitten.sliceDensity`). Once its negative mass and Newton variance are small, the
-compact moment lemma makes it close, in the bounded-Lipschitz distance, to the counting measure
-of the roots of its Newton polynomial
-(`TauCeti.SeibergWitten.exists_forall_abs_setIntegral_mul_sub_sum_roots_le`). The limiting curve
-is the root graph, and its locally finite two-dimensional Hausdorff measure comes from a lower
-bound `ν (B_ρ(x)) ≥ c ρ²` on the mass measure `ν` of the limiting normalized current at the points
-`x` of its support (`MeasureTheory.Measure.mul_hausdorffMeasure_le_measure`). This file derives
-lower bounds of this kind from the slices alone.
+in a tube $`E \times \mathbb{C}` about a curve, with base coordinate $`z` and dilated normal
+coordinate $`w`. Over each base point the normal slice of the cutoff current is a signed measure
+$`F(z, \cdot)\, d\lambda / 2\pi` on the closed disc of radius $`R`, where $`F (z, \cdot)` is the
+slice density of the normal disc over $`z` ({name}`TauCeti.SeibergWitten.sliceDensity`). Once its
+negative mass and Newton variance are small, the compact moment lemma makes it close, in the
+bounded-Lipschitz distance, to the counting measure of the roots of its Newton polynomial
+({name}`TauCeti.SeibergWitten.exists_forall_abs_setIntegral_mul_sub_sum_roots_le`). The limiting
+curve is the root graph, and its locally finite two-dimensional Hausdorff measure comes from a lower
+bound $`\nu (B_{\rho}(x)) \ge c \rho^2` on the mass measure $`\nu` of the limiting normalized
+current at the points $`x` of its support
+({name (scope := "TauCeti.MeasureTheory.Covering.HausdorffDensity")}`MeasureTheory.Measure.mul_hausdorffMeasure_le_measure`).
+This file derives lower bounds of this kind from the slices alone.
 
-The test function is the product `ψ (z, w) = max (r - dist z z₀) 0 * max (t - dist w w₀) 0` of
-a base tent of height `r` and a fibre tent of height `t ≤ 1`. For `0 < r ≤ t` it is supported in
-the closed ball of radius `t` about `(z₀, w₀)` and bounded by `r t` there.
+The test function is the product
+$`\psi(z, w) = \max(r - \operatorname{dist}(z, z_0), 0) \cdot \max(t - \operatorname{dist}(w, w_0), 0)`
+of a base tent of height $`r` and a fibre tent of height $`t \le 1`. For $`0 < r \le t` it is
+supported in the closed ball of radius $`t` about $`(z_0, w_0)` and bounded by $`r t` there.
 
-* **One slice.** If a normalized slice is within `ε` of the counting measure of a multiset `S`
-  and some point of `S` lies within `t / 2` of `w₀`, it integrates the tent about `w₀` to at least
-  `t / 2 - ε` (`TauCeti.SeibergWitten.div_two_sub_le_inv_mul_setIntegral_mul_max_sub_dist`).
-  The tent is `1`-Lipschitz, bounded by `1` and nonnegative on `S`.
-* **The tube.** Integrating over the base by Fubini's theorem, a nonnegative weight `φ` on the
+* *One slice.* If a normalized slice is within $`\varepsilon` of the counting measure of a multiset
+  $`S` and some point of $`S` lies within $`t / 2` of $`w_0`, it integrates the tent about $`w_0` to
+  at least $`t / 2 - \varepsilon`
+  ({forward}`TauCeti.SeibergWitten.div_two_sub_le_inv_mul_setIntegral_mul_max_sub_dist`). The tent
+  is $`1`-Lipschitz, bounded by $`1` and nonnegative on $`S`.
+* *The tube.* Integrating over the base by Fubini's theorem, a nonnegative weight $`\varphi` on the
   base, vanishing off the base points where these hypotheses hold, gives
-  `2π (t / 2 - ε) ∫ φ ≤ ∫ φ(z) g(w) F(z, w)` for the tent `g` about `w₀`
-  (`TauCeti.SeibergWitten.mul_integral_le_integral_mul_max_sub_dist_mul`). For `φ` the tent of
-  height `r` about `z₀` and `ε ≤ t / 4`, the pairing of `F` with `ψ` is at least `π t r / 4` times
-  the measure of the base ball of radius `r / 2`
-  (`TauCeti.SeibergWitten.mul_measureReal_closedBall_le_integral_max_sub_dist_mul`).
-* **The limit.** This lower bound concerns one fixed test function, so it survives distributional
-  convergence of the densities. A measure `ν` dominating the limit pairing, `T ≤ ∫ ψ dν`, as the
-  mass measure of a limit current does, then satisfies
-  `ν (closedBall (z₀, w₀) t) ≥ (π / 4) μ (closedBall z₀ (r / 2))`, since `ψ ≤ r t` on that ball
-  (`TauCeti.SeibergWitten.ofReal_mul_measure_closedBall_le_of_tendsto`). With the compact moment
-  lemma, the inputs are the mass, the negative mass and the Newton variance of the slices, and a
-  root of their Newton polynomials within `t / 2` of `w₀` over the base ball of radius `r`; the
-  tolerance `δ` depends only on the degree `m`, the radius `R` and the scale `t`, not on `r`
-  (`TauCeti.SeibergWitten.exists_forall_ofReal_mul_measure_closedBall_le_of_tendsto`).
+  $`2\pi (t / 2 - \varepsilon) \int \varphi \le \int \varphi(z) g(w) F(z, w)` for the tent $`g`
+  about $`w_0` ({forward}`TauCeti.SeibergWitten.mul_integral_le_integral_mul_max_sub_dist_mul`). For
+  $`\varphi` the tent of height $`r` about $`z_0` and $`\varepsilon \le t / 4`, the pairing of $`F`
+  with $`\psi` is at least $`\pi t r / 4` times the measure of the base ball of radius $`r / 2`
+  ({forward}`TauCeti.SeibergWitten.mul_measureReal_closedBall_le_integral_max_sub_dist_mul`).
+* *The limit.* This lower bound concerns one fixed test function, so it survives distributional
+  convergence of the densities. A measure $`\nu` dominating the limit pairing,
+  $`T \le \int \psi \, d\nu`, as the mass measure of a limit current does, then satisfies
+  $`\nu(\operatorname{closedBall}((z_0, w_0), t)) \ge (\pi / 4)(\mu, \operatorname{closedBall}(z_0, r / 2))`,
+  since $`\psi \le r t` on that ball
+  ({forward}`TauCeti.SeibergWitten.ofReal_mul_measure_closedBall_le_of_tendsto`). With the compact
+  moment lemma, the inputs are the mass, the negative mass and the Newton variance of the slices,
+  and a root of their Newton polynomials within $`t / 2` of $`w_0` over the base ball of radius
+  $`r`; the tolerance $`\delta` depends only on the degree $`m`, the radius $`R` and the scale $`t`,
+  not on $`r`
+  ({forward}`TauCeti.SeibergWitten.exists_forall_ofReal_mul_measure_closedBall_le_of_tendsto`).
 
-For Lebesgue measure on a two-dimensional base, `μ (closedBall z₀ (r / 2)) = π r² / 4`, so the
-bound reads `ν (closedBall (z₀, w₀) t) ≥ π² r² / 16`. The root hypothesis is needed over the whole
-base ball `closedBall z₀ r`. At a point `(z₀, w₀)` of the limiting root graph of monic polynomials
-with continuous coefficients, the continuity of roots
-(`Polynomial.eventually_forall_rel_roots_norm_sub_lt`) supplies it only on a base ball whose
-radius `r` depends on `t` in an uncontrolled way. If, for some `L ≥ 1 / 2`, a root lies within
-`L |z - z₀|` of `w₀` over every `z` in `closedBall z₀ (t / (2 L))`, the choice `r = t / (2 L)`
-gives `ν (closedBall (z₀, w₀) t) ≥ c t²` with `c = π² / (64 L²)`; at a branch point, where the
-roots move like `|z - z₀|^(1/2)`, these theorems alone give no quadratic bound.
+For Lebesgue measure on a two-dimensional base,
+$`\mu(\operatorname{closedBall}(z_0, r / 2)) = \pi(r^2) / 4`, so the bound reads
+$`\nu(\operatorname{closedBall}((z_0, w_0), t)) \ge \pi^2(r^2) / 16`. The root hypothesis is needed
+over the whole base ball $`\operatorname{closedBall}(z_0, r)`. At a point $`(z_0, w_0)` of the
+limiting root graph of monic polynomials with continuous coefficients, the continuity of roots
+({name (scope := "TauCeti.Analysis.Polynomial.ContinuityOfRoots.RootGraph")}`Polynomial.eventually_forall_rel_roots_norm_sub_lt`)
+supplies it only on a base ball whose radius $`r` depends on $`t` in an uncontrolled way. If, for
+some $`L \ge 1 / 2`, a root lies within $`L |z - z_0|` of $`w_0` over every $`z` in
+$`\operatorname{closedBall}(z_0, t / (2 L))`, the choice $`r = t / (2 L)` gives
+$`\nu(\operatorname{closedBall}((z_0, w_0), t)) \ge c(t^2)` with $`c = \pi^2 / (64 L^2)`; at a
+branch point, where the roots move like $`|z - z_0|^{1/2}`, these theorems alone give no quadratic
+bound.
 
-**Simple roots.** At a simple root `w₀` of a monic polynomial `f` of degree `m`, the root
-hypothesis holds whenever the Newton coefficients are close to those of `f`: a simple root moves
-linearly with the coefficients (`Polynomial.Monic.exists_forall_exists_mem_roots_norm_sub_le_mul`).
-So there are `C > 0` and `t₀ > 0` such that at every scale `t ≤ t₀` the root hypothesis over
-`closedBall z₀ r` follows from Newton coefficients within `t / C` of those of `f` there
-(`TauCeti.SeibergWitten.exists_forall_ofReal_mul_measure_closedBall_le_of_rootMultiplicity_eq_one`).
-For the base `ℂ` and a base radius `r = κ t` with `0 < κ ≤ 1`, the bound reads
-`ν (closedBall (z₀, w₀) t) ≥ (π² κ² / 16) t²`
-(`TauCeti.SeibergWitten.`
-`exists_forall_ofReal_mul_sq_le_measure_closedBall_of_rootMultiplicity_eq_one`); here `κ` and the
-coefficient condition over `closedBall z₀ (κ t)` are hypotheses. The bound is quadratic in `t`
-whenever that condition holds for one `κ` at every small scale `t`. One expects this when the
-Newton coefficients tend to those of a family that is Lipschitz in the base point and equal to `f`
-at `z₀`, but no theorem here proves that step. The bound is a
-normalized estimate: it uses the slices of the dilated current, not the monotonicity of the
-physical defect measure of the undilated fields, whose lower density is
-`TauCeti.SeibergWitten.exists_forall_ofReal_mul_sq_le_measure_closedBall_of_tendsto`. The
-smallness of the negative mass and of the Newton variance are inputs that the coupled equations
+*Simple roots.* At a simple root $`w_0` of a monic polynomial $`f` of degree $`m`, the root
+hypothesis holds whenever the Newton coefficients are close to those of $`f`: a simple root moves
+linearly with the coefficients
+({name}`Polynomial.Monic.exists_forall_exists_mem_roots_norm_sub_le_mul`). So there are $`C > 0` and
+$`t_0 > 0` such that at every scale $`t \le t_0` the root hypothesis over
+$`\operatorname{closedBall}(z_0, r)` follows from Newton coefficients within $`t / C` of those of
+$`f` there
+({forward}`TauCeti.SeibergWitten.exists_forall_ofReal_mul_measure_closedBall_le_of_rootMultiplicity_eq_one`).
+For the base $`\mathbb{C}` and a base radius $`r = \kappa t` with $`0 < \kappa \le 1`, the bound
+reads $`\nu(\operatorname{closedBall}((z_0, w_0), t)) \ge (\pi^2(\kappa^2) / 16)(t^2)`
+(TauCeti.SeibergWitten.
+{forward (full := TauCeti.SeibergWitten.exists_forall_ofReal_mul_sq_le_measure_closedBall_of_rootMultiplicity_eq_one)}`exists_forall_ofReal_mul_sq_le_measure_closedBall_of_rootMultiplicity_eq_one`);
+here $`\kappa` and the coefficient condition over $`\operatorname{closedBall}(z_0, \kappa(t))` are
+hypotheses. The bound is quadratic in $`t` whenever that condition holds for one $`\kappa` at every
+small scale $`t`. One expects this when the Newton coefficients tend to those of a family that is
+Lipschitz in the base point and equal to $`f` at $`z_0`, but no theorem here proves that step. The
+bound is a normalized estimate: it uses the slices of the dilated current, not the monotonicity of
+the physical defect measure of the undilated fields, whose lower density is
+{name (scope := "TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.Density")}`TauCeti.SeibergWitten.exists_forall_ofReal_mul_sq_le_measure_closedBall_of_tendsto`.
+The smallness of the negative mass and of the Newton variance are inputs that the coupled equations
 have to supply.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.div_two_sub_le_inv_mul_setIntegral_mul_max_sub_dist`: a slice close to
-  a counting measure with a point near `w₀` integrates the tent about `w₀` to almost `t / 2`.
-* `TauCeti.SeibergWitten.mul_measureReal_closedBall_le_integral_max_sub_dist_mul`:
-  the pairing of the density with `ψ` is at least `π t r / 4` times the measure of a base ball.
-* `TauCeti.SeibergWitten.ofReal_mul_measure_closedBall_le_of_tendsto`: the lower bound for a
-  measure dominating a limit of such pairings.
-* `TauCeti.SeibergWitten.exists_forall_ofReal_mul_measure_closedBall_le_of_tendsto`: the same
-  from small negative mass and Newton variance of the slices.
-* `TauCeti.SeibergWitten.exists_forall_ofReal_mul_measure_closedBall_le_of_rootMultiplicity_eq_one`:
+* {forward}`TauCeti.SeibergWitten.div_two_sub_le_inv_mul_setIntegral_mul_max_sub_dist`: a slice
+  close to a counting measure with a point near $`w_0` integrates the tent about $`w_0` to almost
+  $`t / 2`.
+* {forward}`TauCeti.SeibergWitten.mul_measureReal_closedBall_le_integral_max_sub_dist_mul`: the
+  pairing of the density with $`\psi` is at least $`\pi t r / 4` times the measure of a base ball.
+* {forward}`TauCeti.SeibergWitten.ofReal_mul_measure_closedBall_le_of_tendsto`: the lower bound for
+  a measure dominating a limit of such pairings.
+* {forward}`TauCeti.SeibergWitten.exists_forall_ofReal_mul_measure_closedBall_le_of_tendsto`: the
+  same from small negative mass and Newton variance of the slices.
+* {forward}`TauCeti.SeibergWitten.exists_forall_ofReal_mul_measure_closedBall_le_of_rootMultiplicity_eq_one`:
   the same at a simple root of a limit polynomial, from Newton coefficients close to it.
-* `TauCeti.SeibergWitten.`
-  `exists_forall_ofReal_mul_sq_le_measure_closedBall_of_rootMultiplicity_eq_one`: the resulting
-  quadratic lower density over the base `ℂ`.
+* TauCeti.SeibergWitten.
+  {forward (full := TauCeti.SeibergWitten.exists_forall_ofReal_mul_sq_le_measure_closedBall_of_rootMultiplicity_eq_one)}`exists_forall_ofReal_mul_sq_le_measure_closedBall_of_rootMultiplicity_eq_one`:
+  the resulting quadratic lower density over the base $`\mathbb{C}`.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -114,11 +128,12 @@ namespace TauCeti.SeibergWitten
 
 /-! ### One slice -/
 
-/-- **A slice near a counting measure charges the tent about a nearby atom.** Let `f` be a
-density whose normalized slice `f dλ / 2π` on the closed disc of radius `R` is within `ε` of the
-counting measure of a multiset `S`, against every `1`-Lipschitz function bounded by `1`. If a point
-of `S` lies within `t / 2` of `w₀` and `t ≤ 1`, the slice integrates the tent
-`max (t - dist w w₀) 0` of height `t` about `w₀` to at least `t / 2 - ε`. -/
+/-- *A slice near a counting measure charges the tent about a nearby atom.* Let {lean}`f` be a
+density whose normalized slice $`f\, d\lambda / 2\pi` on the closed disc of radius {lean}`R` is
+within {lean}`ε` of the counting measure of a multiset {lean}`S`, against every $`1`-Lipschitz
+function bounded by $`1`. If a point of {lean}`S` lies within $`t / 2` of {lean}`w₀` and $`t \le 1`,
+the slice integrates the tent $`\max(t - \operatorname{dist}(w, w_0), 0)` of height {lean}`t` about
+{lean}`w₀` to at least $`t / 2 - \varepsilon`. -/
 theorem div_two_sub_le_inv_mul_setIntegral_mul_max_sub_dist {f : ℂ → ℝ} {R ε t : ℝ}
     {S : Multiset ℂ}
     (hS : ∀ g : ℂ → ℝ, LipschitzWith 1 g → (∀ w, |g w| ≤ 1) →
@@ -139,12 +154,14 @@ theorem div_two_sub_le_inv_mul_setIntegral_mul_max_sub_dist {f : ℂ → ℝ} {R
 
 variable {E : Type*} [MeasurableSpace E] {μ : Measure E} [SFinite μ]
 
-/-- **Fibrewise lower bound on a tube.** Let `F` be a density on the tube `E × ℂ` whose normalized
-slices `F (z, ·) dλ / 2π` on the closed disc of radius `R` are, over the base points `z ∈ s`, within
-`ε` of the counting measures of multisets `S z` with a point within `t / 2` of `w₀`, where `t ≤ 1`
-and `closedBall w₀ t ⊆ closedBall 0 R`. For a nonnegative integrable weight `φ` on the base
-vanishing off `s`, the pairing of `F` with `φ(z) max (t - dist w w₀) 0` is at least
-`2π (t / 2 - ε) ∫ φ`. -/
+/-- *Fibrewise lower bound on a tube.* Let {lean}`F` be a density on the tube $`E \times \mathbb{C}`
+whose normalized slices $`F(z, \cdot)\, d\lambda / 2\pi` on the closed disc of radius {lean}`R` are,
+over the base points $`z \in s`, within {lean}`ε` of the counting measures of multisets $`S(z)` with
+a point within $`t / 2` of {lean}`w₀`, where $`t \le 1` and
+{lean}`closedBall w₀ t ⊆ closedBall 0 R`. For a nonnegative integrable weight {lean}`φ` on the base
+vanishing off {lean}`s`, the pairing of {lean}`F` with
+$`\varphi(z) \max(t - \operatorname{dist}(w, w_0), 0)` is at least
+$`2\pi (t / 2 - \varepsilon) \int \varphi`. -/
 theorem mul_integral_le_integral_mul_max_sub_dist_mul {F : E × ℂ → ℝ}
     {R ε t : ℝ} {s : Set E} {S : E → Multiset ℂ} {φ : E → ℝ} {w₀ : ℂ}
     (hS : ∀ z ∈ s, ∀ g : ℂ → ℝ, LipschitzWith 1 g → (∀ w, |g w| ≤ 1) →
@@ -180,13 +197,14 @@ theorem mul_integral_le_integral_mul_max_sub_dist_mul {F : E × ℂ → ℝ}
 
 variable [MetricSpace E] [ProperSpace E] [OpensMeasurableSpace E] [IsFiniteMeasureOnCompacts μ]
 
-/-- **The tested current over a ball of the tube.** Let `F` be a density on the tube `E × ℂ`
-whose normalized slices `F (z, ·) dλ / 2π` on the closed disc of radius `R` are, over the base
-ball `closedBall z₀ r`, within `ε ≤ t / 4` of the counting measures of multisets `S z` against
-every `1`-Lipschitz function bounded by `1`, and suppose that each `S z` has a point within
-`t / 2` of `w₀`. Then, for `0 ≤ r`, `0 ≤ t ≤ 1` and `closedBall w₀ t ⊆ closedBall 0 R`, the pairing
-of `F` with the product `ψ` of the tents of height `r` about `z₀` and of height `t` about `w₀` is
-at least `π t r / 4` times the measure of the base ball of radius `r / 2`. -/
+/-- *The tested current over a ball of the tube.* Let {lean}`F` be a density on the tube
+$`E \times \mathbb{C}` whose normalized slices $`F(z, \cdot)\, d\lambda / 2\pi` on the closed disc
+of radius {lean}`R` are, over the base ball {lean}`closedBall z₀ r`, within $`\varepsilon \le t / 4`
+of the counting measures of multisets $`S(z)` against every $`1`-Lipschitz function bounded by $`1`,
+and suppose that each $`S(z)` has a point within $`t / 2` of {lean}`w₀`. Then, for $`0 \le r`,
+$`0 \le t \le 1` and {lean}`closedBall w₀ t ⊆ closedBall 0 R`, the pairing of {lean}`F` with the
+product $`\psi` of the tents of height {lean}`r` about {lean}`z₀` and of height {lean}`t` about
+{lean}`w₀` is at least $`\pi t r / 4` times the measure of the base ball of radius $`r / 2`. -/
 theorem mul_measureReal_closedBall_le_integral_max_sub_dist_mul {F : E × ℂ → ℝ}
     {R ε r t : ℝ} {S : E → Multiset ℂ} {z₀ : E} {w₀ : ℂ}
     (hS : ∀ z ∈ closedBall z₀ r, ∀ g : ℂ → ℝ, LipschitzWith 1 g → (∀ w, |g w| ≤ 1) →
@@ -207,16 +225,18 @@ theorem mul_measureReal_closedBall_le_integral_max_sub_dist_mul {F : E × ℂ �
         mul_le_mul h₃ h₂ (by positivity) (by nlinarith [Real.pi_pos])
     _ ≤ _ := h₁
 
-/-- **Lower density of a limit of tested currents.** Let `F i` be densities on the tube `E × ℂ`,
-along a filter `l`, satisfying eventually the hypotheses of
-`TauCeti.SeibergWitten.mul_measureReal_closedBall_le_integral_max_sub_dist_mul`
-over the base ball `closedBall z₀ r`, with `0 < r ≤ t`: their normalized slices are within
-`ε ≤ t / 4` of counting measures of multisets with a point within `t / 2` of `w₀`. Suppose that
-their pairings with the product `ψ` of the tents of height `r` about `z₀` and of height `t` about
-`w₀` converge to `T`, and that a measure `ν` on the tube dominates this limit pairing,
-`T ≤ ∫ ψ dν`, as the mass measure of a limit current dominates its pairings with nonnegative test
-functions. Then `ν (closedBall (z₀, w₀) t) ≥ (π / 4) μ (closedBall z₀ (r / 2))`. For Lebesgue
-measure on a two-dimensional base this is a lower bound `ν (closedBall (z₀, w₀) t) ≥ π² r² / 16`. -/
+/-- *Lower density of a limit of tested currents.* Let $`F(i)` be densities on the tube
+$`E \times \mathbb{C}`, along a filter {lean}`l`, satisfying eventually the hypotheses of
+{name}`TauCeti.SeibergWitten.mul_measureReal_closedBall_le_integral_max_sub_dist_mul` over the base
+ball {lean}`closedBall z₀ r`, with $`0 < r \le t`: their normalized slices are within
+$`\varepsilon \le t / 4` of counting measures of multisets with a point within $`t / 2` of
+{lean}`w₀`. Suppose that their pairings with the product $`\psi` of the tents of height {lean}`r`
+about {lean}`z₀` and of height {lean}`t` about {lean}`w₀` converge to {lean}`T`, and that a measure
+{lean}`ν` on the tube dominates this limit pairing, $`T \le \int \psi \, d\nu`, as the mass measure
+of a limit current dominates its pairings with nonnegative test functions. Then
+$`\nu(\operatorname{closedBall}((z_0, w_0), t)) \ge (\pi / 4)(\mu, \operatorname{closedBall}(z_0, r / 2))`.
+For Lebesgue measure on a two-dimensional base this is a lower bound
+$`\nu(\operatorname{closedBall}((z_0, w_0), t)) \ge \pi^2(r^2) / 16`. -/
 theorem ofReal_mul_measure_closedBall_le_of_tendsto {ι : Type*} {l : Filter ι} [l.NeBot]
     {F : ι → E × ℂ → ℝ} {S : ι → E → Multiset ℂ} {R ε r t T : ℝ} {z₀ : E} {w₀ : ℂ}
     {ν : Measure (E × ℂ)}
@@ -247,20 +267,21 @@ theorem ofReal_mul_measure_closedBall_le_of_tendsto {ι : Type*} {l : Filter ι}
   rw [← ofReal_measureReal hB, ← ofReal_measureReal hK, ← ENNReal.ofReal_mul (by positivity)]
   exact ENNReal.ofReal_le_ofReal key
 
-/-- **Lower density from small Newton variance.** Given the degree `m`, the radius `R` of the
-normal discs and a scale `0 < t ≤ 1`, there is `δ > 0` with the following property. Let
-`0 < r ≤ t`, and let `F i` be densities on the tube `E × ℂ`, along a filter `l`, such that
-eventually, over every base point `z` of `closedBall z₀ r`, the normalized slice
-`F i (z, ·) dλ / 2π` on the closed disc of radius `R` has mass `m`, negative mass at most `δ` and
-Newton variance at most `δ`, and its Newton polynomial has a root within `t / 2` of `w₀`. If the
-pairings of the `F i` with the product `ψ` of the tents of height `r` about `z₀` and of height `t`
-about `w₀` converge to `T` and a measure `ν` on the tube dominates the limit, `T ≤ ∫ ψ dν`, then
-`ν (closedBall (z₀, w₀) t) ≥ (π / 4) μ (closedBall z₀ (r / 2))`.
+/-- *Lower density from small Newton variance.* Given the degree {lean}`m`, the radius {lean}`R` of
+the normal discs and a scale $`0 < t \le 1`, there is $`\delta > 0` with the following property. Let
+$`0 < r \le t`, and let $`F(i)` be densities on the tube $`E \times \mathbb{C}`, along a filter
+$`l`, such that eventually, over every base point $`z` of $`\operatorname{closedBall}(z_0, r)`, the
+normalized slice $`F(i)(z, \cdot)\, d\lambda / 2\pi` on the closed disc of radius {lean}`R` has mass
+{lean}`m`, negative mass at most $`\delta` and Newton variance at most $`\delta`, and its Newton
+polynomial has a root within $`t / 2` of $`w_0`. If the pairings of the $`F(i)` with the product
+$`\psi` of the tents of height $`r` about $`z_0` and of height {lean}`t` about $`w_0` converge to
+$`T` and a measure $`\nu` on the tube dominates the limit, $`T \le \int \psi \, d\nu`, then
+$`\nu(\operatorname{closedBall}((z_0, w_0), t)) \ge (\pi / 4)(\mu, \operatorname{closedBall}(z_0, r / 2))`.
 
-The constant `δ` depends only on `m`, `R` and `t`, not on the base radius `r`, the densities, the
-base point or the filter. The slices are compared with the counting measures of the roots of their
-Newton polynomials by the compact moment lemma
-(`TauCeti.SeibergWitten.exists_forall_abs_setIntegral_mul_sub_sum_roots_le`). -/
+The constant $`\delta` depends only on {lean}`m`, {lean}`R` and {lean}`t`, not on the base radius
+$`r`, the densities, the base point or the filter. The slices are compared with the counting
+measures of the roots of their Newton polynomials by the compact moment lemma
+({name}`TauCeti.SeibergWitten.exists_forall_abs_setIntegral_mul_sub_sum_roots_le`). -/
 theorem exists_forall_ofReal_mul_measure_closedBall_le_of_tendsto (m : ℕ) {R t : ℝ}
     (ht₀ : 0 < t) (ht : t ≤ 1) :
     ∃ δ > 0, ∀ {ι : Type*} {l : Filter ι} [l.NeBot] {F : ι → E × ℂ → ℝ} {r T : ℝ} {z₀ : E}
@@ -290,22 +311,24 @@ theorem exists_forall_ofReal_mul_measure_closedBall_le_of_tendsto (m : ℕ) {R t
 
 /-! ### Simple roots of the limit -/
 
-/-- **Lower density at a simple root.** Let `f` be a monic polynomial of degree `m` with a simple
-root `w₀`, and let `R` be a radius. There are `C > 0` and `t₀ > 0` such that, for every scale
-`0 < t ≤ t₀`, there is `δ > 0` with the following property. Let `0 < r ≤ t`, and let `F i` be
-densities on the tube `E × ℂ`, along a filter `l`, such that eventually, over every base point `z`
-of `closedBall z₀ r`, the normalized slice `F i (z, ·) dλ / 2π` on the closed disc of radius `R`
-has mass `m`, negative mass at most `δ` and Newton variance at most `δ`, and the coefficients of its
-Newton polynomial below degree `m` are within `t / C` of those of `f`. If the pairings of the `F i`
-with the product `ψ` of the tents of height `r` about `z₀` and of height `t` about `w₀` converge to
-`T` and a measure `ν` on the tube dominates the limit, `T ≤ ∫ ψ dν`, then
-`ν (closedBall (z₀, w₀) t) ≥ (π / 4) μ (closedBall z₀ (r / 2))`.
+/-- *Lower density at a simple root.* Let {lean}`f` be a monic polynomial of degree {lean}`m` with a
+simple root {lean}`w₀`, and let {lean}`R` be a radius. There are $`C > 0` and $`t_0 > 0` such that,
+for every scale $`0 < t \le t_0`, there is $`\delta > 0` with the following property. Let
+$`0 < r \le t`, and let $`F(i)` be densities on the tube $`E \times \mathbb{C}`, along a filter
+$`l`, such that eventually, over every base point $`z` of $`\operatorname{closedBall}(z_0, r)`, the
+normalized slice $`F(i)(z, \cdot)\, d\lambda / 2\pi` on the closed disc of radius {lean}`R` has mass
+{lean}`m`, negative mass at most $`\delta` and Newton variance at most $`\delta`, and the
+coefficients of its Newton polynomial below degree {lean}`m` are within $`t / C` of those of
+{lean}`f`. If the pairings of the $`F(i)` with the product $`\psi` of the tents of height $`r` about
+$`z_0` and of height $`t` about {lean}`w₀` converge to $`T` and a measure $`\nu` on the tube
+dominates the limit, $`T \le \int \psi \, d\nu`, then
+$`\nu(\operatorname{closedBall}((z_0, w_0), t)) \ge (\pi / 4)(\mu, \operatorname{closedBall}(z_0, r / 2))`.
 
 A simple root moves linearly with the coefficients
-(`Polynomial.Monic.exists_forall_exists_mem_roots_norm_sub_le_mul`), so the Newton polynomials
-have a root within `t / 2` of `w₀` over the whole base ball. For a base `ℂ` and `r = κ t`, see
-`TauCeti.SeibergWitten.`
-`exists_forall_ofReal_mul_sq_le_measure_closedBall_of_rootMultiplicity_eq_one`. -/
+({name}`Polynomial.Monic.exists_forall_exists_mem_roots_norm_sub_le_mul`), so the Newton polynomials
+have a root within $`t / 2` of {lean}`w₀` over the whole base ball. For a base $`\mathbb{C}` and
+$`r = \kappa t`, see TauCeti.SeibergWitten.
+{forward}`exists_forall_ofReal_mul_sq_le_measure_closedBall_of_rootMultiplicity_eq_one`. -/
 theorem exists_forall_ofReal_mul_measure_closedBall_le_of_rootMultiplicity_eq_one {m : ℕ}
     {f : Polynomial ℂ} (hf : f.Monic) (hfm : f.natDegree = m) {w₀ : ℂ}
     (hw₀ : f.rootMultiplicity w₀ = 1) (R : ℝ) :
@@ -349,13 +372,15 @@ theorem exists_forall_ofReal_mul_measure_closedBall_le_of_rootMultiplicity_eq_on
     fun j hj ↦ (hi z hz).2.2.2.2 j (hfm ▸ hj)
   exact ⟨V, hV, (dist_eq_norm V w₀).trans_le (hVw.trans hCt)⟩
 
-/-- **Quadratic lower bound at a simple root, over a base `ℂ`.** There are `C`, `t₀` and, at each
-scale `t ≤ t₀`, a tolerance `δ` such that the bound of
-`TauCeti.SeibergWitten.exists_forall_ofReal_mul_measure_closedBall_le_of_rootMultiplicity_eq_one`
-holds for Lebesgue measure on the base `ℂ` and a base radius `r = κ t` with `0 < κ ≤ 1`, where it
-reads `ν (closedBall (z₀, w₀) t) ≥ (π² κ² / 16) t²` at the scale `t`. The hypotheses on `F`, `T`
-and `ν`, and the tolerance `δ`, concern this one scale; the measure `ν` has quadratic lower density
-at `(z₀, w₀)` only when they hold at every small scale `t` with the same `κ`. -/
+/-- *Quadratic lower bound at a simple root, over a base $`\mathbb{C}`.* There are $`C`, $`t_0` and,
+at each scale $`t \le t_0`, a tolerance $`\delta` such that the bound of
+{name}`TauCeti.SeibergWitten.exists_forall_ofReal_mul_measure_closedBall_le_of_rootMultiplicity_eq_one`
+holds for Lebesgue measure on the base $`\mathbb{C}` and a base radius $`r = \kappa t` with
+$`0 < \kappa \le 1`, where it reads
+$`\nu(\operatorname{closedBall}((z_0, w_0), t)) \ge (\pi^2(\kappa^2) / 16)(t^2)` at the scale $`t`.
+The hypotheses on $`F`, $`T` and $`\nu`, and the tolerance $`\delta`, concern this one scale; the
+measure $`\nu` has quadratic lower density at $`(z_0, w_0)` only when they hold at every small scale
+$`t` with the same $`\kappa`. -/
 theorem exists_forall_ofReal_mul_sq_le_measure_closedBall_of_rootMultiplicity_eq_one {m : ℕ}
     {f : Polynomial ℂ} (hf : f.Monic) (hfm : f.natDegree = m) {w₀ : ℂ}
     (hw₀ : f.rootMultiplicity w₀ = 1) (R : ℝ) :

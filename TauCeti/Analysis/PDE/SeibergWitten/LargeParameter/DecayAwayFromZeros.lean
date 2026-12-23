@@ -10,86 +10,91 @@ public import TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.PhaseDecay
 public import TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.ModulusLowerBound
 import TauCeti.Analysis.InnerProductSpace.Comass
 import TauCeti.Analysis.Normed.Module.Ball
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential decay of flat limits away from their zeros
 
-Let `V = ℂ_base × ℂ_normal` be flat four-space with a constant orthogonal complex structure `J`
-and Kähler form `ω`, and let `(b, α u₀)` be a smooth solution of the flat large-parameter
-Seiberg–Witten equations at a parameter `r`, with `u₀` a constant unit spinor on the canonical
-line:
+Let $`V = \mathbb{C}_{\mathrm{base}} \times \mathbb{C}_{\mathrm{normal}}` be flat four-space with a
+constant orthogonal complex structure $`J` and Kähler form $`\omega`, and let $`(b, \alpha u_0)` be
+a smooth solution of the flat large-parameter Seiberg–Witten equations at a parameter $`r`, with
+$`u_0` a constant unit spinor on the canonical line:
 
-`∑ₖ c(eₖ) ∇_{eₖ}(α u₀) = 0`,  `F + ⋆F = (r / 4) ω - q(√r α u₀)`,  `F = -db`.
+$`\sum_k c(e_k) \nabla_{e_k}(\alpha u_0) = 0`,
+$`F + \star F = (r / 4) \omega - q(\sqrt{r} \alpha u_0)`, $`F = -db`.
 
-Its length scale is `h = (2 r)^(-1/2)`. Taubes's Proposition 4.4 says that such a solution is
-exponentially close to the vacuum away from the zeros of `α`, on the scale `h`: the curvature
-`F`, the covariant derivative `∇_a α`, the vacuum defect `1 - |α|²` and the phase form
-`τ = a - a_α`, the difference of the connection and the canonical connection of `α`, decay like
-`exp (-c √r d)` in the distance `d` to `α⁻¹(0)`.
+Its length scale is $`h = (2 r)^{-1/2}`. Taubes's Proposition 4.4 says that such a solution is
+exponentially close to the vacuum away from the zeros of $`\alpha`, on the scale $`h`: the curvature
+$`F`, the covariant derivative $`\nabla_a \alpha`, the vacuum defect $`1 - |\alpha|^2` and the phase
+form $`\tau = a - a_{\alpha}`, the difference of the connection and the canonical connection of
+$`\alpha`, decay like $`\exp(-c(\sqrt{r}, d))` in the distance $`d` to $`\alpha^{-1}(0)`.
 
 The interior estimates
-`TauCeti.SeibergWitten.one_sub_norm_sq_le_two_mul_mul_exp_of_add_hodgeStar_eq`,
-`TauCeti.SeibergWitten.norm_le_mul_exp_of_add_hodgeStar_eq`,
-`TauCeti.SeibergWitten.norm_covariantPhaseForm_le_mul_exp_of_add_hodgeStar_eq` and
-`TauCeti.SeibergWitten.norm_covariantDeriv_le_mul_exp_of_add_hodgeStar_eq` prove this decay on a
-ball on which `|α|²` stays above a constant `θ > 0`, which they take as a hypothesis. This file
-supplies that lower bound at every point at distance at least `ϱ h` from the zeros, with `θ`
-uniform over a class of solutions, and so states the decay in terms of the distance to the
-zeros alone.
+{name}`TauCeti.SeibergWitten.one_sub_norm_sq_le_two_mul_mul_exp_of_add_hodgeStar_eq`,
+{name}`TauCeti.SeibergWitten.norm_le_mul_exp_of_add_hodgeStar_eq`,
+{name}`TauCeti.SeibergWitten.norm_covariantPhaseForm_le_mul_exp_of_add_hodgeStar_eq` and
+{name}`TauCeti.SeibergWitten.norm_covariantDeriv_le_mul_exp_of_add_hodgeStar_eq` prove this decay on
+a ball on which $`|\alpha|^2` stays above a constant $`\theta > 0`, which they take as a hypothesis.
+This file supplies that lower bound at every point at distance at least $`\varrho h` from the zeros,
+with $`\theta` uniform over a class of solutions, and so states the decay in terms of the distance
+to the zeros alone.
 
-**The class.** The constants depend on bounds `A m R` and `B m R` on the derivatives of order `m`
-of the curvature and of the section, blown up by `h` about each point, on the ball of radius `R`,
-and on Taubes's quadratic bound `E_r(B_τ) ≤ C τ²` on the defect energy
-`E_r(B) = (r / 4) ∫_B |1 - |α|²|` (`TauCeti.SeibergWitten.defectMeasure`) at every radius
-`τ ≥ c₀ / √r`. These are the bounds that the blown-up limits of Taubes's large-parameter solutions
-satisfy. For the vacuum defect and the curvature the section is also assumed to satisfy
-`|α| ≤ 1`, as such limits do.
+*The class.* The constants depend on bounds $`A(m, R)` and $`B(m, R)` on the derivatives of order
+$`m` of the curvature and of the section, blown up by $`h` about each point, on the ball of radius
+$`R`, and on Taubes's quadratic bound $`E_r(B_{\tau}) \le C \tau^2` on the defect energy
+$`E_r(B) = (r / 4) \int_B |1 - |\alpha|^2|` ({name}`TauCeti.SeibergWitten.defectMeasure`) at every
+radius $`\tau \ge c_0 / \sqrt{r}`. These are the bounds that the blown-up limits of Taubes's
+large-parameter solutions satisfy. For the vacuum defect and the curvature the section is also
+assumed to satisfy $`|\alpha| \le 1`, as such limits do.
 
-**The lower bound by rescaling.** Pulling `(b, α)` back along `y ↦ s⁻¹ • y` gives a solution at
-the parameter `r' = r / s²`, whose blow-up by its scale `h' = s h` about `s • x` is the blow-up of
-`(b, α)` by `h` about `x`; the quadratic defect bound is invariant. The uniform lower bound for
-large-parameter solutions at parameters `r' ≥ r₀`
-(`TauCeti.SeibergWitten.exists_pos_forall_le_norm_sq_of_forall_mem_ball_ne_zero`, proved by
-Taubes's blow-up argument, Hurwitz's theorem for flat pairs and the classification of zero-free
-flat limits) therefore applies to the rescaled solution with `r'` large, and gives `θ` for
-`(b, α)` at every parameter
-(`exists_pos_forall_le_norm_sq_of_forall_mem_ball_ne_zero_of_add_hodgeStar_eq`).
-Unqualified names below are in the namespace `TauCeti.SeibergWitten`.
+*The lower bound by rescaling.* Pulling $`(b, \alpha)` back along $`y \mapsto s^{-1} \cdot y` gives
+a solution at the parameter $`r' = r / s^2`, whose blow-up by its scale $`h' = s h` about
+$`s \cdot x` is the blow-up of $`(b, \alpha)` by $`h` about $`x`; the quadratic defect bound is
+invariant. The uniform lower bound for large-parameter solutions at parameters $`r' \ge r_0`
+({name}`TauCeti.SeibergWitten.exists_pos_forall_le_norm_sq_of_forall_mem_ball_ne_zero`, proved by
+Taubes's blow-up argument, Hurwitz's theorem for flat pairs and the classification of zero-free flat
+limits) therefore applies to the rescaled solution with $`r'` large, and gives $`\theta` for
+$`(b, \alpha)` at every parameter
+({forward (full := TauCeti.SeibergWitten.exists_pos_forall_le_norm_sq_of_forall_mem_ball_ne_zero_of_add_hodgeStar_eq)}`exists_pos_forall_le_norm_sq_of_forall_mem_ball_ne_zero_of_add_hodgeStar_eq`).
+Unqualified names below are in the namespace TauCeti.SeibergWitten.
 
-**The decay.** If `α` has no zeros within distance `R + ϱ h` of `z`, every point of the closed ball
-of radius `R` about `z` is at distance at least `ϱ h` from the zeros, so `|α|² ≥ θ` there, and the
-interior estimates apply with the rate `c = √(r θ / 2) = √θ / (2 h)`. The derivative bounds at
-order one and zero bound `∇_a α` by `B / h`, and the curvature by `K₀ A / h²`. The resulting
-constants `K` and `κ` depend only on the bounds of the class:
+*The decay.* If $`\alpha` has no zeros within distance $`R + \varrho h` of $`z`, every point of the
+closed ball of radius $`R` about $`z` is at distance at least $`\varrho h` from the zeros, so
+$`|\alpha|^2 \ge \theta` there, and the interior estimates apply with the rate
+$`c = \sqrt{r \theta / 2} = \sqrt{\theta} / (2 h)`. The derivative bounds at order one and zero
+bound $`\nabla_a \alpha` by $`B / h`, and the curvature by $`K_0 A / h^2`. The resulting constants
+$`K` and $`\kappa` depend only on the bounds of the class:
 
-* `‖τ(z)‖ ≤ (K / h) exp (-κ R / h)`
-  (`exists_pos_forall_norm_covariantPhaseForm_le_mul_exp_of_add_hodgeStar_eq`);
-* `‖∇_a α(z)‖ ≤ (K / h) exp (-κ R / h)`
-  (`exists_pos_forall_norm_covariantDeriv_le_mul_exp_of_add_hodgeStar_eq`);
-* `1 - |α(z)|² ≤ K exp (-κ R / h)`
-  (`exists_pos_forall_one_sub_norm_sq_le_mul_exp_of_add_hodgeStar_eq`);
-* `‖F(z)‖ ≤ (K / h²) exp (-κ R / h)`
-  (`exists_pos_forall_norm_le_mul_exp_of_add_hodgeStar_eq`).
+* $`\|\tau(z)\| \le (K / h) \exp (-\kappa R / h)`
+  ({forward (full := TauCeti.SeibergWitten.exists_pos_forall_norm_covariantPhaseForm_le_mul_exp_of_add_hodgeStar_eq)}`exists_pos_forall_norm_covariantPhaseForm_le_mul_exp_of_add_hodgeStar_eq`);
+* $`\|\nabla_a \alpha(z)\| \le (K / h) \exp(-\kappa R / h)`
+  ({forward (full := TauCeti.SeibergWitten.exists_pos_forall_norm_covariantDeriv_le_mul_exp_of_add_hodgeStar_eq)}`exists_pos_forall_norm_covariantDeriv_le_mul_exp_of_add_hodgeStar_eq`);
+* $`1 - |\alpha(z)|^2 \le K \exp(-\kappa R / h)`
+  ({forward (full := TauCeti.SeibergWitten.exists_pos_forall_one_sub_norm_sq_le_mul_exp_of_add_hodgeStar_eq)}`exists_pos_forall_one_sub_norm_sq_le_mul_exp_of_add_hodgeStar_eq`);
+* $`\|F(z)\| \le (K / h^2) \exp (-\kappa R / h)`
+  ({forward (full := TauCeti.SeibergWitten.exists_pos_forall_norm_le_mul_exp_of_add_hodgeStar_eq)}`exists_pos_forall_norm_le_mul_exp_of_add_hodgeStar_eq`).
 
-Since `1 / h = √(2 r)`, these are the bounds `C √r exp (-c √r R)` and `C r exp (-c √r R)` at
-distance `R + ϱ h` from `α⁻¹(0)`.
+Since $`1 / h = \sqrt{2 r}`, these are the bounds $`C \sqrt{r} \exp(-c \sqrt{r} R)` and
+$`C r \exp(-c \sqrt{r} R)` at distance $`R + \varrho h` from $`\alpha^{-1}(0)`.
 
 ## Main results
 
-All in the namespace `TauCeti.SeibergWitten`:
+All in the namespace TauCeti.SeibergWitten:
 
-* `exists_pos_forall_le_norm_sq_of_forall_mem_ball_ne_zero_of_add_hodgeStar_eq`: the uniform
-  lower bound `|α|² ≥ θ` at distance `ϱ h` from the zeros.
-* `exists_pos_forall_norm_covariantPhaseForm_le_mul_exp_of_add_hodgeStar_eq`,
-  `exists_pos_forall_norm_covariantDeriv_le_mul_exp_of_add_hodgeStar_eq`,
-  `exists_pos_forall_one_sub_norm_sq_le_mul_exp_of_add_hodgeStar_eq`,
-  `exists_pos_forall_norm_le_mul_exp_of_add_hodgeStar_eq`: exponential
-  decay of the phase form, the covariant derivative, the vacuum defect and the curvature away from
-  the zeros, with uniform constants.
+* {forward (full := TauCeti.SeibergWitten.exists_pos_forall_le_norm_sq_of_forall_mem_ball_ne_zero_of_add_hodgeStar_eq)}`exists_pos_forall_le_norm_sq_of_forall_mem_ball_ne_zero_of_add_hodgeStar_eq`:
+  the uniform lower bound $`|\alpha|^2 \ge \theta` at distance $`\varrho h` from the zeros.
+* {forward (full := TauCeti.SeibergWitten.exists_pos_forall_norm_covariantPhaseForm_le_mul_exp_of_add_hodgeStar_eq)}`exists_pos_forall_norm_covariantPhaseForm_le_mul_exp_of_add_hodgeStar_eq`,
+  {forward (full := TauCeti.SeibergWitten.exists_pos_forall_norm_covariantDeriv_le_mul_exp_of_add_hodgeStar_eq)}`exists_pos_forall_norm_covariantDeriv_le_mul_exp_of_add_hodgeStar_eq`,
+  {forward (full := TauCeti.SeibergWitten.exists_pos_forall_one_sub_norm_sq_le_mul_exp_of_add_hodgeStar_eq)}`exists_pos_forall_one_sub_norm_sq_le_mul_exp_of_add_hodgeStar_eq`,
+  {forward (full := TauCeti.SeibergWitten.exists_pos_forall_norm_le_mul_exp_of_add_hodgeStar_eq)}`exists_pos_forall_norm_le_mul_exp_of_add_hodgeStar_eq`:
+  exponential decay of the phase form, the covariant derivative, the vacuum defect and the curvature
+  away from the zeros, with uniform constants.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 4 (Propositions 4.2 and 4.4).
 -/
 
@@ -102,15 +107,16 @@ namespace TauCeti.SeibergWitten
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- Pulling back along `y ↦ s⁻¹ • y` turns the blow-up by `h' = s h` about `s • p` into the
-blow-up by `h` about `p`. -/
+/-- Pulling back along $`y \mapsto s^{-1} \cdot y` turns the blow-up by $`h' = s h` about
+$`s \cdot p` into the blow-up by {lean}`h` about {lean}`p`. -/
 private theorem inv_smul_add_smul_eq {s h h' : ℝ} (hs : s ≠ 0) (hsh : h' * s⁻¹ = h) (p z : V) :
     s⁻¹ • (s • p + h' • z) = p + h • z := by
   rw [smul_add, inv_smul_smul₀ hs, smul_smul, mul_comm, hsh]
 
-/-- The decay factor of the interior estimates at a lower bound `θ` on `|α|²`: with
-`c = √(r θ / 2)` and the rate `k = c / 2`, the factor `exp (-k (R - 4 c / (c² - k²)))` is
-`exp (8 / 3) exp (-√θ R / (4 h))` at the scale `h` of `r`. -/
+/-- The decay factor of the interior estimates at a lower bound {lean}`θ` on $`|\alpha|^2`: with
+$`c = \sqrt{r \theta / 2}` and the rate $`k = c / 2`, the factor
+$`\exp (-k (R - 4 c / (c^2 - k^2)))` is $`\exp (8 / 3) \exp (-\sqrt{\theta} R / (4 h))` at the scale
+{lean}`h` of {lean}`r`. -/
 private theorem exp_decayRate_eq {h r θ R : ℝ} (hh : 0 < h) (hr : h ^ 2 * r = 1 / 2)
     (hθ : 0 < θ) :
     Real.exp (-(√(r / 2 * θ) / 2 *
@@ -129,8 +135,8 @@ private theorem exp_decayRate_eq {h r θ R : ℝ} (hh : 0 < h) (hr : h ^ 2 * r =
   field_simp
   ring
 
-/-- Bounds `B m R` on the iterated covariant derivatives of the blow-ups of `(b, α)` by `h > 0`
-bound the covariant derivative of `α` everywhere by `max (B 1 1) 1 / h`. -/
+/-- Bounds $`B(m, R)` on the iterated covariant derivatives of the blow-ups of $`(b, \alpha)` by
+$`h > 0` bound the covariant derivative of {lean}`α` everywhere by {lean}`max (B 1 1) 1 / h`. -/
 private theorem norm_covariantDeriv_le_max_div {b : V → V [⋀^Fin 1]→L[ℝ] ℝ} {α : V → ℂ}
     {B : ℕ → ℝ → ℝ} {h : ℝ} (hh : 0 < h)
     (hB : ∀ x m R, ∀ z ∈ ball (0 : V) R,
@@ -143,11 +149,12 @@ private theorem norm_covariantDeriv_le_max_div {b : V → V [⋀^Fin 1]→L[ℝ]
   rw [le_div_iff₀ hh, mul_comm]
   exact hM.trans (le_max_left _ _)
 
-/-- The hypotheses shared by the decay estimates away from the zeros. Let `h² r = 1 / 2`, and let
-`θ ≤ |α x|²` at every point `x` with no zeros of `α` within distance `d`. If `α` has no zeros
-within distance `R + d` of `z`, then `r > 0`, `θ ≤ |α|²` on the closed ball of radius `R` about
-`z`, and the rate `k = c / 2`, `c = √(r θ / 2)`, satisfies the conditions `0 ≤ k < c` and
-`c² ≤ r θ / 2` of the interior estimates. -/
+/-- The hypotheses shared by the decay estimates away from the zeros. Let $`h^2 r = 1 / 2`, and let
+$`\theta \le |\alpha(x)|^2` at every point $`x` with no zeros of {lean}`α` within distance
+{lean}`d`. If {lean}`α` has no zeros within distance $`R + d` of {lean}`z`, then $`r > 0`,
+$`\theta \le |\alpha|^2` on the closed ball of radius {lean}`R` about {lean}`z`, and the rate
+$`k = c / 2`, $`c = \sqrt{r \theta / 2}`, satisfies the conditions $`0 \le k < c` and
+$`c^2 \le r \theta / 2` of the interior estimates. -/
 private theorem decay_hypotheses_of_forall_mem_ball_add_ne_zero {X : Type*}
     [PseudoMetricSpace X] {α : X → ℂ} {z : X} {h r R d θ : ℝ} (hr : h ^ 2 * r = 1 / 2)
     (hθ : 0 < θ) (hlow : ∀ x, (∀ y ∈ ball x d, α y ≠ 0) → θ ≤ ‖α x‖ ^ 2)
@@ -165,9 +172,9 @@ variable [Fact (finrank ℝ V = 4)]
 -- The dimension `Fact` makes the oriented four-space finite-dimensional.
 attribute [local instance] finiteDimensional_of_finrank_four
 
-/-- A bound `A` at the origin on the blow-up of the curvature by `h > 0` about `y` bounds the
-curvature at `y`, as a two-vector, by `√(4 choose 2) A / h²`
-(through `TauCeti.norm_le_sqrt_choose_mul_norm_alternatingFormEquiv`). -/
+/-- A bound {lean}`A` at the origin on the blow-up of the curvature by $`h > 0` about {lean}`y`
+bounds the curvature at {lean}`y`, as a two-vector, by $`\sqrt{\binom{4}{2}} A / h^2` (through
+{name}`TauCeti.norm_le_sqrt_choose_mul_norm_alternatingFormEquiv`). -/
 private theorem norm_le_div_sq_of_norm_iteratedFDeriv_le {b : V → V [⋀^Fin 1]→L[ℝ] ℝ} {y : V}
     {h A : ℝ} (hh : 0 < h)
     (hA : ‖iteratedFDeriv ℝ 0 (extDeriv fun z ↦ h • b (y + h • z)) 0‖ ≤ A) :
@@ -194,11 +201,12 @@ variable {Q : QuadraticForm ℝ V} {o : Orientation ℝ V (Fin 4)}
 
 /-! ### Rescaling a flat limit
 
-A solution `(b, α u₀)` of the flat equations at the parameter `r`, with scale `h`, pulled back
-along `y ↦ s⁻¹ • y`, is a solution `(b', α' u₀)` at the parameter `r'` with scale `h' = s h`, whose
-blow-up by `h'` about `s • x` is the blow-up of `(b, α)` by `h` about `x`. The section is written as
-the pair of coefficients `(α', 0)` of the two spinors `u₀, u₀`, the form in which the lower bound
-`TauCeti.SeibergWitten.exists_pos_forall_le_norm_sq_of_forall_mem_ball_ne_zero` takes it. -/
+A solution $`(b, \alpha u_0)` of the flat equations at the parameter $`r`, with scale $`h`, pulled
+back along $`y \mapsto s^{-1} \cdot y`, is a solution $`(b', \alpha' u_0)` at the parameter $`r'`
+with scale $`h' = s h`, whose blow-up by $`h'` about $`s \cdot x` is the blow-up of $`(b, \alpha)`
+by $`h` about $`x`. The section is written as the pair of coefficients $`(\alpha', 0)` of the two
+spinors $`u_0, u_0`, the form in which the lower bound
+{name}`TauCeti.SeibergWitten.exists_pos_forall_le_norm_sq_of_forall_mem_ball_ne_zero` takes it. -/
 
 omit [FiniteDimensional ℂ W] in
 /-- The rescaled pair solves the Dirac equation. -/
@@ -219,7 +227,7 @@ private theorem sum_sum_covariantDeriv_rescale_eq_zero {b : V → V [⋀^Fin 1]�
     Complex.real_smul, mul_smul, ← Finset.smul_sum, hD (s⁻¹ • y), smul_zero]
 
 include hkl in
-/-- The rescaled pair solves the curvature equation at the parameter `r'`. -/
+/-- The rescaled pair solves the curvature equation at the parameter {lean}`r'`. -/
 private theorem add_hodgeStar_rescale_eq {b : V → V [⋀^Fin 1]→L[ℝ] ℝ} {α : V → ℂ}
     {h r h' r' s : ℝ} (hr : h ^ 2 * r = 1 / 2) (hr' : h' ^ 2 * r' = 1 / 2) (hsh : h' * s⁻¹ = h)
     (hF : ∀ y, (alternatingFormEquiv V 2).symm (-extDeriv b y) +
@@ -250,8 +258,8 @@ private theorem add_hodgeStar_rescale_eq {b : V → V [⋀^Fin 1]→L[ℝ] ℝ} 
 variable [MeasurableSpace V] [BorelSpace V] (μ : Measure V) [μ.IsAddHaarMeasure]
 
 /-- The quadratic bound on the defect energy passes to the rescaled pair: its defect energy on the
-closed ball of radius `σ` about `s • x` is that of `(b, α)` on the closed ball of radius `σ / s`
-about `x`, times `s²`. -/
+closed ball of radius {lean}`σ` about $`s \cdot x` is that of $`(b, \alpha)` on the closed ball of
+radius $`\sigma / s` about {lean}`x`, times $`s^2`. -/
 private theorem defectMeasure_rescale_le {α : V → ℂ} {x : V} {h r h' r' s C c₀ σ : ℝ}
     (hh : 0 < h) (hr : h ^ 2 * r = 1 / 2) (hh' : 0 < h') (hr' : h' ^ 2 * r' = 1 / 2) (hs : 0 < s)
     (hsh : h' * s⁻¹ = h)
@@ -307,20 +315,20 @@ private theorem defectMeasure_rescale_le {α : V → ℂ} {x : V} {h r h' r' s C
 /-! ### The lower bound away from the zeros -/
 
 include hQ hkl he h₀ h₂₃ h₂ hρ hu₀ hu₀₁ in
-/-- **A uniform lower bound on a flat limit away from its zeros.** Fix bounds `A m R` and `B m R`
-on the derivatives of order `m` of the blown-up curvature and section on the ball of radius `R`,
-a defect constant `C`, a scale `c₀` and a radius `ϱ > 0`. There is `θ > 0` with the following
-property. Let `(b, α u₀)` be a smooth solution of the flat large-parameter Dirac and curvature
-equations at a parameter `r`, with `h > 0` and `h² r = 1 / 2`, and let `x` be a point such that,
-blown up by `h` about `x`,
+/-- *A uniform lower bound on a flat limit away from its zeros.* Fix bounds $`A(m, R)` and
+$`B(m, R)` on the derivatives of order $`m` of the blown-up curvature and section on the ball of
+radius $`R`, a defect constant {lean}`C`, a scale {lean}`c₀` and a radius $`\varrho > 0`. There is
+$`\theta > 0` with the following property. Let $`(b, \alpha u_0)` be a smooth solution of the flat
+large-parameter Dirac and curvature equations at a parameter $`r`, with $`h > 0` and
+$`h^2 r = 1 / 2`, and let $`x` be a point such that, blown up by $`h` about $`x`,
 
-* the curvature and the section have their derivatives of order `m` on the ball of radius `R`
-  bounded by `A m R` and `B m R`;
-* the defect energy satisfies `E_r(B_τ(x)) ≤ C τ²` for every `τ ≥ c₀ / √r`;
-* `α` has no zeros within distance `ϱ h` of `x`.
+* the curvature and the section have their derivatives of order $`m` on the ball of radius $`R`
+  bounded by $`A(m, R)` and $`B(m, R)`;
+* the defect energy satisfies $`E_r(B_{\tau}(x)) \le C \tau^2` for every $`\tau \ge c_0 / \sqrt{r}`;
+* $`\alpha` has no zeros within distance $`\varrho h` of $`x`.
 
-Then `θ ≤ |α x|²`. The constant `θ` depends only on the bounds, not on `r`, the solution or the
-point. -/
+Then $`\theta \le |\alpha(x)|^2`. The constant $`\theta` depends only on the bounds, not on $`r`,
+the solution or the point. -/
 theorem exists_pos_forall_le_norm_sq_of_forall_mem_ball_ne_zero_of_add_hodgeStar_eq
     (A B : ℕ → ℝ → ℝ) {C c₀ ϱ : ℝ} (hϱ : 0 < ϱ) :
     ∃ θ > 0, ∀ {h r : ℝ} {b : V → V [⋀^Fin 1]→L[ℝ] ℝ} {α : V → ℂ} {x : V},
@@ -390,15 +398,15 @@ theorem exists_pos_forall_le_norm_sq_of_forall_mem_ball_ne_zero_of_add_hodgeStar
 /-! ### Exponential decay away from the zeros -/
 
 include hQ hkl he h₀ h₂₃ h₂ hρ hu₀ hu₀₁ in
-/-- **Exponential decay of the phase form of a flat limit away from its zeros.** Under the bounds
-of `exists_pos_forall_le_norm_sq_of_forall_mem_ball_ne_zero_of_add_hodgeStar_eq`, holding about
-every point, there are `K > 0` and `κ > 0` such that the phase form `τ = a - a_α`, the difference of
-the connection and the canonical connection of `α`, satisfies
+/-- *Exponential decay of the phase form of a flat limit away from its zeros.* Under the bounds of
+{name}`exists_pos_forall_le_norm_sq_of_forall_mem_ball_ne_zero_of_add_hodgeStar_eq`, holding about
+every point, there are $`K > 0` and $`\kappa > 0` such that the phase form $`\tau = a - a_{\alpha}`,
+the difference of the connection and the canonical connection of $`\alpha`, satisfies
 
-`‖τ(z)‖ ≤ (K / h) exp (-κ R / h)`
+$`\|\tau(z)\| \le (K / h) \exp (-\kappa R / h)`
 
-at every point `z` such that `α` has no zeros within distance `R + ϱ h` of `z`. Since
-`h = (2 r)^(-1/2)`, this is a bound `C √r exp (-c √r R)`. -/
+at every point $`z` such that $`\alpha` has no zeros within distance $`R + \varrho h` of $`z`. Since
+$`h = (2 r)^{-1/2}`, this is a bound $`C \sqrt{r} \exp(-c \sqrt{r} R)`. -/
 theorem exists_pos_forall_norm_covariantPhaseForm_le_mul_exp_of_add_hodgeStar_eq
     (A B : ℕ → ℝ → ℝ) {C c₀ ϱ : ℝ} (hϱ : 0 < ϱ) :
     ∃ K > 0, ∃ κ > 0, ∀ {h r : ℝ} {b : V → V [⋀^Fin 1]→L[ℝ] ℝ} {α : V → ℂ} {z : V} {R : ℝ},
@@ -436,11 +444,11 @@ theorem exists_pos_forall_norm_covariantPhaseForm_le_mul_exp_of_add_hodgeStar_eq
   field_simp
 
 include hQ hkl he h₀ h₂₃ h₂ hρ hu₀ hu₀₁ in
-/-- **Exponential decay of the covariant derivative of a flat limit away from its zeros.** Under
-the hypotheses of
-`exists_pos_forall_norm_covariantPhaseForm_le_mul_exp_of_add_hodgeStar_eq`, there are `K > 0` and
-`κ > 0` such that `‖∇_a α(z)‖ ≤ (K / h) exp (-κ R / h)` at every point `z` such that `α` has no
-zeros within distance `R + ϱ h` of `z`. -/
+/-- *Exponential decay of the covariant derivative of a flat limit away from its zeros.* Under the
+hypotheses of {name}`exists_pos_forall_norm_covariantPhaseForm_le_mul_exp_of_add_hodgeStar_eq`,
+there are $`K > 0` and $`\kappa > 0` such that
+$`\|\nabla_a \alpha(z)\| \le (K / h) \exp(-\kappa R / h)` at every point $`z` such that $`\alpha`
+has no zeros within distance $`R + \varrho h` of $`z`. -/
 theorem exists_pos_forall_norm_covariantDeriv_le_mul_exp_of_add_hodgeStar_eq
     (A B : ℕ → ℝ → ℝ) {C c₀ ϱ : ℝ} (hϱ : 0 < ϱ) :
     ∃ K > 0, ∃ κ > 0, ∀ {h r : ℝ} {b : V → V [⋀^Fin 1]→L[ℝ] ℝ} {α : V → ℂ} {z : V} {R : ℝ},
@@ -483,10 +491,11 @@ theorem exists_pos_forall_norm_covariantDeriv_le_mul_exp_of_add_hodgeStar_eq
     _ = _ := by field_simp
 
 include hQ hkl he h₀ h₂₃ h₂ hρ hu₀ hu₀₁ in
-/-- **Exponential decay of the vacuum defect of a flat limit away from its zeros.** Under the
-hypotheses of `exists_pos_forall_norm_covariantPhaseForm_le_mul_exp_of_add_hodgeStar_eq`, with
-`|α| ≤ 1`, there are `K > 0` and `κ > 0` such that `1 - |α(z)|² ≤ K exp (-κ R / h)` at every point
-`z` such that `α` has no zeros within distance `R + ϱ h` of `z`. -/
+/-- *Exponential decay of the vacuum defect of a flat limit away from its zeros.* Under the
+hypotheses of {name}`exists_pos_forall_norm_covariantPhaseForm_le_mul_exp_of_add_hodgeStar_eq`, with
+$`|\alpha| \le 1`, there are $`K > 0` and $`\kappa > 0` such that
+$`1 - |\alpha(z)|^2 \le K \exp(-\kappa R / h)` at every point $`z` such that $`\alpha` has no zeros
+within distance $`R + \varrho h` of $`z`. -/
 theorem exists_pos_forall_one_sub_norm_sq_le_mul_exp_of_add_hodgeStar_eq
     (A B : ℕ → ℝ → ℝ) {C c₀ ϱ : ℝ} (hϱ : 0 < ϱ) :
     ∃ K > 0, ∃ κ > 0, ∀ {h r : ℝ} {b : V → V [⋀^Fin 1]→L[ℝ] ℝ} {α : V → ℂ} {z : V} {R : ℝ},
@@ -523,11 +532,12 @@ theorem exists_pos_forall_one_sub_norm_sq_le_mul_exp_of_add_hodgeStar_eq
     _ = _ := by ring
 
 include hQ hkl he h₀ h₂₃ h₂ hρ hu₀ hu₀₁ in
-/-- **Exponential decay of the curvature of a flat limit away from its zeros.** Under the
-hypotheses of `exists_pos_forall_norm_covariantPhaseForm_le_mul_exp_of_add_hodgeStar_eq`, with
-`|α| ≤ 1`, there are `K > 0` and `κ > 0` such that the real curvature `F = -db` satisfies
-`‖F(z)‖ ≤ (K / h²) exp (-κ R / h)` at every point `z` such that `α` has no zeros within distance
-`R + ϱ h` of `z`. Since `h = (2 r)^(-1/2)`, this is a bound `C r exp (-c √r R)`. -/
+/-- *Exponential decay of the curvature of a flat limit away from its zeros.* Under the hypotheses
+of {name}`exists_pos_forall_norm_covariantPhaseForm_le_mul_exp_of_add_hodgeStar_eq`, with
+$`|\alpha| \le 1`, there are $`K > 0` and $`\kappa > 0` such that the real curvature $`F = -db`
+satisfies $`\|F(z)\| \le (K / h^2) \exp (-\kappa R / h)` at every point $`z` such that $`\alpha` has
+no zeros within distance $`R + \varrho h` of $`z`. Since $`h = (2 r)^{-1/2}`, this is a bound
+$`C r \exp(-c \sqrt{r} R)`. -/
 theorem exists_pos_forall_norm_le_mul_exp_of_add_hodgeStar_eq
     (A B : ℕ → ℝ → ℝ) {C c₀ ϱ : ℝ} (hϱ : 0 < ϱ) :
     ∃ K > 0, ∃ κ > 0, ∀ {h r : ℝ} {b : V → V [⋀^Fin 1]→L[ℝ] ℝ} {α : V → ℂ} {z : V} {R : ℝ},

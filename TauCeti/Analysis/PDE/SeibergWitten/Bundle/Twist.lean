@@ -9,111 +9,129 @@ public import TauCeti.Analysis.PDE.SeibergWitten.Bundle.CliffordProjection
 public import TauCeti.Topology.VectorBundle.SpinStructure.Twist.Spinor
 import Mathlib.LinearAlgebra.TensorProduct.Prod
 import TauCeti.Topology.FiberBundle.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The twisted canonical `Spinᶜ` structure `s_ω ⊗ E`
+# The twisted canonical $`\mathrm{Spin}^c` structure $`s_{\omega} \otimes E`
 
-Let `s` be a `Spinᶜ` structure of rank four and let `L` be a principal `U(1)`-bundle over the
-same base, with Hermitian line `E = L ×_{U(1)} ℂ`. The positive half-spinors of the twist
-`s ⊗ E = s.twist L` are `W⁺(s ⊗ E)_x ≃ W⁺(s)_x ⊗ E_x`
-(`TauCeti.SpinCStructure.halfSpinorBundleTwistEquiv`). This file shows that the Seiberg–Witten
-algebra of the twist is that of `s` on the first factor: the Clifford map
-`C_x : ⋀² (E x) → End_ℂ (W⁺_x)` (`TauCeti.SpinCStructure.cliffordRestriction`) and the Clifford
-projection `P_x(ω)` act on `φ ⊗ ε` through `φ`, and the quadratic two-form satisfies
-`q_x(φ ⊗ ε) = |ε|² q_x(φ)`. The key input is that the frame `[(p, q), 1]` of the twist has the
-vector frame of `p` (`TauCeti.SpinCStructure.vectorFrame_twist_inl`), since the central circle
-acts trivially on vectors.
+Let $`s` be a $`\mathrm{Spin}^c` structure of rank four and let $`L` be a principal $`U(1)`-bundle
+over the same base, with Hermitian line $`E = L \times_{U(1)} \mathbb{C}`. The positive half-spinors
+of the twist $`s \otimes E = \operatorname{twist}(s, L)` are
+$`W^+(s \otimes E)_x \simeq W^+(s)_x \otimes E_x`
+({name}`TauCeti.SpinCStructure.halfSpinorBundleTwistEquiv`). This file shows that the Seiberg–Witten
+algebra of the twist is that of $`s` on the first factor: the Clifford map
+$`C_x : \Lambda^2 (E(x)) \to \operatorname{End}_{\mathbb{C}}(W^+_x)`
+({name}`TauCeti.SpinCStructure.cliffordRestriction`) and the Clifford projection $`P_x(\omega)` act
+on $`\varphi \otimes \varepsilon` through $`\varphi`, and the quadratic two-form satisfies
+$`q_x(\varphi \otimes \varepsilon) = |\varepsilon|^2 q_x(\varphi)`. The key input is that the frame
+$`[(p, q), 1]` of the twist has the vector frame of $`p`
+({name}`TauCeti.SpinCStructure.vectorFrame_twist_inl`), since the central circle acts trivially on
+vectors.
 
-For the canonical `Spinᶜ` structure `s_ω` of a rank-four bundle with an orthogonal complex
-structure `J` (`TauCeti.OrthonormalFrameBundle.canonicalSpinCStructure`), with canonical spinor `u₀`
-and fibrewise splitting `W⁺(s_ω)_x ≃ ℂ × K⁻¹_x`
-(`TauCeti.OrthonormalFrameBundle.canonicalHalfSpinorEquivProd`), this gives Taubes's description of
-the twisted canonical structure `s_ω ⊗ E` used for the label `E` of the Seiberg–Witten equations
-on a symplectic four-manifold:
+For the canonical $`\mathrm{Spin}^c` structure $`s_{\omega}` of a rank-four bundle with an
+orthogonal complex structure $`J` ({name}`TauCeti.OrthonormalFrameBundle.canonicalSpinCStructure`),
+with canonical spinor $`u_0` and fibrewise splitting
+$`W^+(s_{\omega})_x \simeq \mathbb{C} \times K^{-1}_x`
+({name}`TauCeti.OrthonormalFrameBundle.canonicalHalfSpinorEquivProd`), this gives Taubes's
+description of the twisted canonical structure $`s_{\omega} \otimes E` used for the label $`E` of
+the Seiberg–Witten equations on a symplectic four-manifold:
 
-* `W⁺(s_ω ⊗ E)_x ≃ E_x × (K⁻¹_x ⊗ E_x)`, `φ ⊗ ε ↦ (⟪u₀(x), φ⟫ ε, ω(u₀(x), φ) ⊗ ε)`
-  (`TauCeti.OrthonormalFrameBundle.canonicalHalfSpinorTwistEquivProd`), so a positive spinor of
-  the twist is `u₀ ⊗ α + β` with `α ∈ E_x` and `β ∈ K⁻¹_x ⊗ E_x`;
-* these splittings form an isomorphism of topological vector bundles `W⁺(s_ω ⊗ E) ≃ E ⊕ K⁻¹E`
-  (`TauCeti.OrthonormalFrameBundle.canonicalHalfSpinorTwistProdHomeomorph`): the forward map is
-  continuous on total spaces, and the inverse is continuous because the fibres are
+* $`W^+(s_{\omega} \otimes E)_x \simeq E_x \times (K^{-1}_x \otimes E_x)`,
+  $`\varphi \otimes \varepsilon \mapsto (\langle u_0(x), \varphi \rangle \varepsilon, \omega(u_0(x), \varphi) \otimes \varepsilon)`
+  ({forward}`TauCeti.OrthonormalFrameBundle.canonicalHalfSpinorTwistEquivProd`), so a positive
+  spinor of the twist is $`u_0 \otimes \alpha + \beta` with $`\alpha \in E_x` and
+  $`\beta \in K^{-1}_x \otimes E_x`;
+* these splittings form an isomorphism of topological vector bundles
+  $`W^+(s_{\omega} \otimes E) \simeq E \oplus K^{-1}E`
+  ({forward}`TauCeti.OrthonormalFrameBundle.canonicalHalfSpinorTwistProdHomeomorph`): the forward
+  map is continuous on total spaces, and the inverse is continuous because the fibres are
   finite-dimensional. So a positive spinor field of the twist is continuous exactly when its
-  components `α` and `β` are continuous sections of `E` and `K⁻¹ ⊗ E`
-  (`TauCeti.OrthonormalFrameBundle.continuous_totalSpaceMk_iff_canonicalHalfSpinorTwistEquivProd`),
-  and continuous sections `α` and `β` give a continuous spinor field
-  (`TauCeti.OrthonormalFrameBundle.continuous_canonicalHalfSpinorTwistEquivProd_symm`). The
-  summand `u₀ ⊗ α` alone is continuous for every continuous section `α` of `E`, by
-  `TauCeti.SpinCStructure.continuous_halfSpinorBundleTwistEquiv_symm_tmul` and the continuity of
-  `u₀` (`TauCeti.OrthonormalFrameBundle.continuous_canonicalSpinor`);
-* `P_α = (1 + C(ω) / 2) / 2` of the twist is the projection onto the summand `E`, so the
-  `-2i`-eigenbundle of `c₂(ω)` on `W⁺(s_ω ⊗ E)` is `u₀ ⊗ E`
-  (`OrthonormalFrameBundle.canonicalHalfSpinorTwistEquivProd_cliffordProjection_kahlerForm`);
-* `q(u₀ ⊗ ε) = |ε|² ω / 4` for a unit model spinor, Taubes's `q(α u₀) = |α|² iω / 4`
-  (`quadraticTwoForm_twist_halfSpinorBundleTwistEquiv_symm_canonicalSpinor_tmul`);
-* for a unit model spinor, write `ψ = u₀ ⊗ α + β` with `α ∈ E_x` the `E`-component of `ψ` and
-  `β = P_β ψ`, so that `P_α ψ = u₀ ⊗ α`
-  (`TauCeti.OrthonormalFrameBundle.cliffordProjection_twist_kahlerForm_apply`). The comparison
-  `W⁺(s ⊗ E)_x ≃ W⁺(s)_x ⊗ E_x` is isometric on pure tensors
-  (`TauCeti.SpinCStructure.norm_halfSpinorBundleTwistEquiv_symm_tmul`), so `‖P_α ψ‖ = ‖α‖`
-  (`TauCeti.OrthonormalFrameBundle.norm_cliffordProjection_twist_kahlerForm_apply`). The splitting
-  is orthogonal, since `P_β` is self-adjoint and kills `u₀ ⊗ E`
-  (`cliffordProjection_twist_neg_kahlerForm_halfSpinorBundleTwistEquiv_symm_canonicalSpinor_tmul`),
-  so `‖ψ‖² = ‖α‖² + ‖β‖²`
-  (`norm_sq_eq_norm_fst_canonicalHalfSpinorTwistEquivProd_sq_add_norm_sq`), and the
-  `ω`-component of the quadratic two-form is `⟪q(ψ), ω⟫ = (‖α‖² - ‖β‖²) / 2`
-  (`TauCeti.OrthonormalFrameBundle.inner_quadraticTwoForm_twist_kahlerForm`). So the projection
-  of `q(√r ψ) - (r / 4) ω` onto `ℝ ω` is `(r / 4) (‖α‖² - ‖β‖² - 1) ω`
-  (`starProjection_quadraticTwoForm_twist_sqrt_smul_sub_smul`), the term of Taubes's projected
-  curvature equation `π_ω (F_A - F_{A₀} - η) = (r / 4) (|α|² - |β|² - 1)` for the label `E`.
+  components $`\alpha` and $`\beta` are continuous sections of $`E` and $`K^{-1} \otimes E`
+  ({forward}`TauCeti.OrthonormalFrameBundle.continuous_totalSpaceMk_iff_canonicalHalfSpinorTwistEquivProd`),
+  and continuous sections $`\alpha` and $`\beta` give a continuous spinor field
+  ({forward}`TauCeti.OrthonormalFrameBundle.continuous_canonicalHalfSpinorTwistEquivProd_symm`). The
+  summand $`u_0 \otimes \alpha` alone is continuous for every continuous section $`\alpha` of $`E`,
+  by {name}`TauCeti.SpinCStructure.continuous_halfSpinorBundleTwistEquiv_symm_tmul` and the
+  continuity of $`u_0` ({name}`TauCeti.OrthonormalFrameBundle.continuous_canonicalSpinor`);
+* $`P_{\alpha} = (1 + C(\omega) / 2) / 2` of the twist is the projection onto the summand $`E`, so
+  the $`-2i`-eigenbundle of $`c_2(\omega)` on $`W^+(s_{\omega} \otimes E)` is $`u_0 \otimes E`
+  ({forward (full := TauCeti.OrthonormalFrameBundle.canonicalHalfSpinorTwistEquivProd_cliffordProjection_kahlerForm)}`OrthonormalFrameBundle.canonicalHalfSpinorTwistEquivProd_cliffordProjection_kahlerForm`);
+* $`q(u_0 \otimes \varepsilon) = |\varepsilon|^2 \omega / 4` for a unit model spinor, Taubes's
+  $`q(\alpha u_0) = |\alpha|^2 i\omega / 4`
+  ({forward (full := TauCeti.OrthonormalFrameBundle.quadraticTwoForm_twist_halfSpinorBundleTwistEquiv_symm_canonicalSpinor_tmul)}`quadraticTwoForm_twist_halfSpinorBundleTwistEquiv_symm_canonicalSpinor_tmul`);
+* for a unit model spinor, write $`\psi = u_0 \otimes \alpha + \beta` with $`\alpha \in E_x` the
+  $`E`-component of $`\psi` and $`\beta = P_{\beta} \psi`, so that
+  $`P_{\alpha} \psi = u_0 \otimes \alpha`
+  ({forward}`TauCeti.OrthonormalFrameBundle.cliffordProjection_twist_kahlerForm_apply`). The
+  comparison $`W^+(s \otimes E)_x \simeq W^+(s)_x \otimes E_x` is isometric on pure tensors
+  ({name}`TauCeti.SpinCStructure.norm_halfSpinorBundleTwistEquiv_symm_tmul`), so
+  $`\|P_{\alpha} \psi\| = \|\alpha\|`
+  ({forward}`TauCeti.OrthonormalFrameBundle.norm_cliffordProjection_twist_kahlerForm_apply`). The
+  splitting is orthogonal, since $`P_{\beta}` is self-adjoint and kills $`u_0 \otimes E`
+  ({forward (full := TauCeti.OrthonormalFrameBundle.cliffordProjection_twist_neg_kahlerForm_halfSpinorBundleTwistEquiv_symm_canonicalSpinor_tmul)}`cliffordProjection_twist_neg_kahlerForm_halfSpinorBundleTwistEquiv_symm_canonicalSpinor_tmul`),
+  so $`\|\psi\|^2 = \|\alpha\|^2 + \|\beta\|^2`
+  ({forward (full := TauCeti.OrthonormalFrameBundle.norm_sq_eq_norm_fst_canonicalHalfSpinorTwistEquivProd_sq_add_norm_sq)}`norm_sq_eq_norm_fst_canonicalHalfSpinorTwistEquivProd_sq_add_norm_sq`),
+  and the $`\omega`-component of the quadratic two-form is
+  $`\langle q(\psi), \omega \rangle = (\|\alpha\|^2 - \|\beta\|^2) / 2`
+  ({forward}`TauCeti.OrthonormalFrameBundle.inner_quadraticTwoForm_twist_kahlerForm`). So the
+  projection of $`q(\sqrt{r} \psi) - (r / 4) \omega` onto $`\mathbb{R} \omega` is
+  $`(r / 4) (\|\alpha\|^2 - \|\beta\|^2 - 1) \omega`
+  ({forward (full := TauCeti.OrthonormalFrameBundle.starProjection_quadraticTwoForm_twist_sqrt_smul_sub_smul)}`starProjection_quadraticTwoForm_twist_sqrt_smul_sub_smul`),
+  the term of Taubes's projected curvature equation
+  $`\pi_{\omega} (F_A - F_{A_0} - \eta) = (r / 4) (|\alpha|^2 - |\beta|^2 - 1)` for the label $`E`.
 
-The twist keeps the line `E` itself, not only its first Chern class: no square root of a
+The twist keeps the line $`E` itself, not only its first Chern class: no square root of a
 determinant line is taken, and two-torsion labels are kept. The determinant line
-`L(s_ω ⊗ E)_x ≃ K⁻¹_x ⊗ (E_x ⊗ E_x)` of the twist
-(`TauCeti.OrthonormalFrameBundle.canonicalDeterminantLineTwistEquiv`) uses no Clifford algebra
-and is in `TauCeti.Topology.VectorBundle.SpinStructure.AlmostComplex.Twist`. The class identities
-`l = -κ + 2e` and `d = e² - κe` are not treated here.
+$`L(s_{\omega} \otimes E)_x \simeq K^{-1}_x \otimes (E_x \otimes E_x)` of the twist
+({name (scope := "TauCeti.Topology.VectorBundle.SpinStructure.AlmostComplex.Twist")}`TauCeti.OrthonormalFrameBundle.canonicalDeterminantLineTwistEquiv`)
+uses no Clifford algebra and is in
+{module -checked}`TauCeti.Topology.VectorBundle.SpinStructure.AlmostComplex.Twist`. The class
+identities $`l = -\kappa + 2e` and $`d = e^2 - \kappa e` are not treated here.
 
 ## Main definitions
 
-* `TauCeti.OrthonormalFrameBundle.canonicalHalfSpinorTwistEquivProd`: the splitting
-  `W⁺(s_ω ⊗ E)_x ≃ E_x × (K⁻¹_x ⊗ E_x)`.
-* `TauCeti.OrthonormalFrameBundle.canonicalHalfSpinorTwistProdHomeomorph`: the bundle
-  isomorphism `W⁺(s_ω ⊗ E) ≃ E ⊕ K⁻¹E`.
+* {forward}`TauCeti.OrthonormalFrameBundle.canonicalHalfSpinorTwistEquivProd`: the splitting
+  $`W^+(s_{\omega} \otimes E)_x \simeq E_x \times (K^{-1}_x \otimes E_x)`.
+* {forward}`TauCeti.OrthonormalFrameBundle.canonicalHalfSpinorTwistProdHomeomorph`: the bundle
+  isomorphism $`W^+(s_{\omega} \otimes E) \simeq E \oplus K^{-1}E`.
 
 ## Main results
 
-* `TauCeti.SpinCStructure.cliffordRestriction_twist_halfSpinorBundleTwistEquiv_symm_tmul`,
-  `TauCeti.SpinCStructure.halfSpinorBundleTwistEquiv_cliffordRestriction`: the Clifford map of
-  the twist is `C_x(α) ⊗ id`.
-* `TauCeti.SpinCStructure.cliffordProjection_twist_halfSpinorBundleTwistEquiv_symm_tmul`,
-  `TauCeti.SpinCStructure.quadraticTwoForm_twist_halfSpinorBundleTwistEquiv_symm_tmul`: the
-  Clifford projection and `q_x(φ ⊗ ε) = |ε|² q_x(φ)`.
-* `OrthonormalFrameBundle.canonicalHalfSpinorTwistEquivProd_halfSpinorBundleTwistEquiv_symm_tmul`,
-  `TauCeti.OrthonormalFrameBundle.canonicalHalfSpinorTwistEquivProd_mk`: the twisted splitting
-  on pure tensors and in frames.
-* `TauCeti.OrthonormalFrameBundle.continuous_fst_canonicalHalfSpinorTwistEquivProd`,
-  `TauCeti.OrthonormalFrameBundle.continuous_snd_canonicalHalfSpinorTwistEquivProd`,
-  `TauCeti.OrthonormalFrameBundle.continuous_totalSpaceMk_canonicalHalfSpinorTwistEquivProd`:
+* {forward}`TauCeti.SpinCStructure.cliffordRestriction_twist_halfSpinorBundleTwistEquiv_symm_tmul`,
+  {forward}`TauCeti.SpinCStructure.halfSpinorBundleTwistEquiv_cliffordRestriction`: the Clifford map
+  of the twist is $`C_x(\alpha) \otimes id`.
+* {forward}`TauCeti.SpinCStructure.cliffordProjection_twist_halfSpinorBundleTwistEquiv_symm_tmul`,
+  {forward}`TauCeti.SpinCStructure.quadraticTwoForm_twist_halfSpinorBundleTwistEquiv_symm_tmul`: the
+  Clifford projection and $`q_x(\varphi \otimes \varepsilon) = |\varepsilon|^2 q_x(\varphi)`.
+* {forward (full := TauCeti.OrthonormalFrameBundle.canonicalHalfSpinorTwistEquivProd_halfSpinorBundleTwistEquiv_symm_tmul)}`OrthonormalFrameBundle.canonicalHalfSpinorTwistEquivProd_halfSpinorBundleTwistEquiv_symm_tmul`,
+  {forward}`TauCeti.OrthonormalFrameBundle.canonicalHalfSpinorTwistEquivProd_mk`: the twisted
+  splitting on pure tensors and in frames.
+* {forward}`TauCeti.OrthonormalFrameBundle.continuous_fst_canonicalHalfSpinorTwistEquivProd`,
+  {forward}`TauCeti.OrthonormalFrameBundle.continuous_snd_canonicalHalfSpinorTwistEquivProd`,
+  {forward}`TauCeti.OrthonormalFrameBundle.continuous_totalSpaceMk_canonicalHalfSpinorTwistEquivProd`:
   continuity on total spaces.
-* `TauCeti.OrthonormalFrameBundle.continuous_totalSpaceMk_iff_canonicalHalfSpinorTwistEquivProd`,
-  `TauCeti.OrthonormalFrameBundle.continuous_canonicalHalfSpinorTwistEquivProd_symm`: continuous
-  positive spinor fields of the twist and their components.
-* `TauCeti.OrthonormalFrameBundle.cliffordProjection_twist_kahlerForm_apply_eq_self_iff`: a
-  positive spinor of the twist lies on its canonical line exactly when its `K⁻¹ ⊗ E`-component
-  vanishes.
-* `TauCeti.OrthonormalFrameBundle.norm_cliffordProjection_twist_kahlerForm_apply`:
-  `‖P_α ψ‖ = ‖α‖` for the twist.
-* `norm_sq_eq_norm_fst_canonicalHalfSpinorTwistEquivProd_sq_add_norm_sq`,
-  `TauCeti.OrthonormalFrameBundle.inner_quadraticTwoForm_twist_kahlerForm`,
-  `starProjection_quadraticTwoForm_twist_sqrt_smul_sub_smul`: the norm, the `ω`-component of `q`
-  and the projected curvature term in the twisted splitting.
+* {forward}`TauCeti.OrthonormalFrameBundle.continuous_totalSpaceMk_iff_canonicalHalfSpinorTwistEquivProd`,
+  {forward}`TauCeti.OrthonormalFrameBundle.continuous_canonicalHalfSpinorTwistEquivProd_symm`:
+  continuous positive spinor fields of the twist and their components.
+* {forward}`TauCeti.OrthonormalFrameBundle.cliffordProjection_twist_kahlerForm_apply_eq_self_iff`: a
+  positive spinor of the twist lies on its canonical line exactly when its
+  $`K^{-1} \otimes E`-component vanishes.
+* {forward}`TauCeti.OrthonormalFrameBundle.norm_cliffordProjection_twist_kahlerForm_apply`:
+  $`\|P_{\alpha} \psi\| = \|\alpha\|` for the twist.
+* {forward (full := TauCeti.OrthonormalFrameBundle.norm_sq_eq_norm_fst_canonicalHalfSpinorTwistEquivProd_sq_add_norm_sq)}`norm_sq_eq_norm_fst_canonicalHalfSpinorTwistEquivProd_sq_add_norm_sq`,
+  {forward}`TauCeti.OrthonormalFrameBundle.inner_quadraticTwoForm_twist_kahlerForm`,
+  {forward (full := TauCeti.OrthonormalFrameBundle.starProjection_quadraticTwoForm_twist_sqrt_smul_sub_smul)}`starProjection_quadraticTwoForm_twist_sqrt_smul_sub_smul`:
+  the norm, the $`\omega`-component of $`q` and the projected curvature term in the twisted
+  splitting.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, §1(c)–(d).
-* C. Okonek and A. Teleman, *Seiberg–Witten invariants and the Van de Ven conjecture*, 1995, §5
-  (`W⁺ = E ⊕ K⁻¹E` for the twisted canonical structure).
+* C. Okonek and A. Teleman, _Seiberg–Witten invariants and the Van de Ven conjecture_, 1995, §5
+  ($`W^+ = E \oplus K^{-1}E` for the twisted canonical structure).
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.1.
 -/
@@ -156,9 +174,10 @@ variable {X : Type*} [TopologicalSpace X] {F : Type*} {E : X → Type}
 local notation "τ" s:max x:max =>
   SpinCStructure.halfSpinorBundleTwistEquiv L o hQ b ρ hρ 1 s x
 
-/-- **The Clifford map of a twist on pure tensors**: under `W⁺(s.twist L)_x ≃ W⁺(s)_x ⊗ E_x`,
-the Clifford map of the twist acts on the first factor,
-`C_x(α) (φ ⊗ ε) = C_x(α) φ ⊗ ε`. -/
+/-- *The Clifford map of a twist on pure tensors*: under
+$`W^+(\operatorname{twist}(s, L))_x \simeq W^+(s)_x \otimes E_x`, the Clifford map of the twist acts
+on the first factor,
+$`C_x(\alpha) (\varphi \otimes \varepsilon) = C_x(\alpha) \varphi \otimes \varepsilon`. -/
 @[simp]
 theorem cliffordRestriction_twist_halfSpinorBundleTwistEquiv_symm_tmul (s : SpinCStructure F E 4)
     {x : X} (α : ⋀[ℝ]^2 (E x)) (φ : s.halfSpinorBundle o hQ b ρ hρ 1 x)
@@ -174,8 +193,8 @@ theorem cliffordRestriction_twist_halfSpinorBundleTwistEquiv_symm_tmul (s : Spin
     (h.trans ((halfSpinorBundleTwistEquiv_symm_tmul L o hQ b ρ hρ 1 s p q _ a).symm.trans
       (congrArg (fun z ↦ (τ s x).symm (z ⊗ₜ[ℂ] _)) (cliffordRestriction_mk s p α φ).symm)))
 
-/-- **The Clifford map of a twist** is that of `s` tensored with the identity of `E_x`, under
-`W⁺(s.twist L)_x ≃ W⁺(s)_x ⊗ E_x`. -/
+/-- *The Clifford map of a twist* is that of {lean}`s` tensored with the identity of $`E_x`, under
+$`W^+(s \otimes E)_x \simeq W^+(s)_x \otimes E_x`, for the twist {lean}`s.twist L`. -/
 theorem halfSpinorBundleTwistEquiv_cliffordRestriction (s : SpinCStructure F E 4) {x : X}
     (α : ⋀[ℝ]^2 (E x)) (ψ : (s.twist L).halfSpinorBundle o hQ b ρ hρ 1 x) :
     (τ s x) ((s.twist L).cliffordRestriction o hQ b ρ hρ x α ψ) =
@@ -187,8 +206,9 @@ theorem halfSpinorBundleTwistEquiv_cliffordRestriction (s : SpinCStructure F E 4
   | tmul φ ε => simp
   | add t₁ t₂ h₁ h₂ => simp only [map_add, h₁, h₂]
 
-/-- **The Clifford projection of a twist on pure tensors**: under
-`W⁺(s.twist L)_x ≃ W⁺(s)_x ⊗ E_x`, `P_x(ω) (φ ⊗ ε) = P_x(ω) φ ⊗ ε`. -/
+/-- *The Clifford projection of a twist on pure tensors*: under
+$`W^+(s \otimes E)_x \simeq W^+(s)_x \otimes E_x`, for the twist {lean}`s.twist L`,
+$`P_x(\omega) (\varphi \otimes \varepsilon) = P_x(\omega) \varphi \otimes \varepsilon`. -/
 @[simp]
 theorem cliffordProjection_twist_halfSpinorBundleTwistEquiv_symm_tmul (s : SpinCStructure F E 4)
     {x : X} (ω : ⋀[ℝ]^2 (E x)) (φ : s.halfSpinorBundle o hQ b ρ hρ 1 x)
@@ -199,8 +219,9 @@ theorem cliffordProjection_twist_halfSpinorBundleTwistEquiv_symm_tmul (s : SpinC
     cliffordRestriction_twist_halfSpinorBundleTwistEquiv_symm_tmul, ← TensorProduct.smul_tmul',
     TensorProduct.add_tmul, map_add, map_smul]
 
-/-- **The quadratic two-form of a twist on pure tensors**: under
-`W⁺(s.twist L)_x ≃ W⁺(s)_x ⊗ E_x`, `q_x(φ ⊗ ε) = |ε|² q_x(φ)`. -/
+/-- *The quadratic two-form of a twist on pure tensors*: under
+$`W^+(s \otimes E)_x \simeq W^+(s)_x \otimes E_x`, for the twist {lean}`s.twist L`,
+$`q_x(\varphi \otimes \varepsilon) = |\varepsilon|^2 q_x(\varphi)`. -/
 @[simp]
 theorem quadraticTwoForm_twist_halfSpinorBundleTwistEquiv_symm_tmul (s : SpinCStructure F E 4)
     {x : X} (φ : s.halfSpinorBundle o hQ b ρ hρ 1 x) (ε : AssociatedBundle Circle L ℂ x) :
@@ -253,7 +274,7 @@ variable {X : Type} [TopologicalSpace X] {F : Type*} [NormedAddCommGroup F] [Nor
   (L : X → Type) [TopologicalSpace (TotalSpace Circle L)] [∀ x, TopologicalSpace (L x)]
   [FiberBundle Circle L] [∀ x, MulAction Circleᵐᵒᵖ (L x)] [PrincipalBundle Circle L]
 
-/-- The dimension `Fact` makes the oriented four-space finite-dimensional. -/
+/-- The dimension {name}`Fact` makes the oriented four-space finite-dimensional. -/
 local instance finiteDimensionalTwistModel : FiniteDimensional ℝ V :=
   .of_fact_finrank_eq_succ 3
 
@@ -268,8 +289,10 @@ local notation "τ" x:max =>
 local notation "σ" x:max =>
   canonicalHalfSpinorEquivProd (G := G) hJ hJ₂ hJ₀ hF e h₀ h₂ hJc hrank hω hu₀ x
 
-/-- The splitting `W⁺(s_ω)_x ≃ ℂ × K⁻¹_x` tensored with `E_x`, followed by distributivity:
-`φ ⊗ ε ↦ (φ₁ ε, φ₂ ⊗ ε)` for `σ φ = (φ₁, φ₂)`. -/
+/-- The splitting $`W^+(s_{\omega})_x \simeq \mathbb{C} \times K^{-1}_x` tensored with $`E_x`,
+followed by distributivity:
+$`\varphi \otimes \varepsilon \mapsto (\varphi_1 \varepsilon, \varphi_2 \otimes \varepsilon)` for
+$`\sigma \varphi = (\varphi_1, \varphi_2)`. -/
 private def canonicalHalfSpinorTensorEquivProd (x : X) :
     (𝔰).halfSpinorBundle o hQ b ρ hρ 1 x ⊗[ℂ] AssociatedBundle Circle L ℂ x ≃ₗ[ℂ]
       AssociatedBundle Circle L ℂ x ×
@@ -285,19 +308,23 @@ private theorem canonicalHalfSpinorTensorEquivProd_tmul (x : X)
   simp [canonicalHalfSpinorTensorEquivProd]
 
 variable (hJ hJ₂ hJ₀ hF e h₀ h₂) in
-/-- **The splitting `W⁺_x ≃ E_x × (K⁻¹_x ⊗ E_x)` of the positive half-spinors of the twisted
-canonical `Spinᶜ` structure** `s_ω ⊗ E`, for a principal `U(1)`-bundle `L` with Hermitian line
-`E = L ×_{U(1)} ℂ`: the comparison `W⁺(s_ω ⊗ E)_x ≃ W⁺(s_ω)_x ⊗ E_x`
-(`TauCeti.SpinCStructure.halfSpinorBundleTwistEquiv`), followed by the canonical splitting
-`W⁺(s_ω)_x ≃ ℂ × K⁻¹_x` (`TauCeti.OrthonormalFrameBundle.canonicalHalfSpinorEquivProd`) tensored
-with `E_x`. It sends `φ ⊗ ε` to `(⟪u₀(x), φ⟫ ε, ω(u₀(x), φ) ⊗ ε)`
-(`OrthonormalFrameBundle.canonicalHalfSpinorTwistEquivProd_halfSpinorBundleTwistEquiv_symm_tmul`),
-and its components are continuous on total spaces when `u` lies on the canonical line
-(`TauCeti.OrthonormalFrameBundle.continuous_fst_canonicalHalfSpinorTwistEquivProd`,
-`TauCeti.OrthonormalFrameBundle.continuous_snd_canonicalHalfSpinorTwistEquivProd`). So a positive
-spinor of the twist is `u₀ ⊗ α + β` with `α` a vector of `E_x` and `β` in
-`K⁻¹_x ⊗ E_x`. The bundle isomorphism `W⁺(s_ω ⊗ E) ≃ E ⊕ K⁻¹E` these splittings assemble into,
-with continuous inverse, is `TauCeti.OrthonormalFrameBundle.canonicalHalfSpinorTwistProdHomeomorph`.
+/-- *The splitting $`W^+_x \simeq E_x \times (K^{-1}_x \otimes E_x)` of the positive half-spinors of
+the twisted canonical $`\mathrm{Spin}^c` structure* $`s_{\omega} \otimes E`, for a principal
+$`U(1)`-bundle {lean}`L` with Hermitian line $`E = L \times_{U(1)} \mathbb{C}`: the comparison
+$`W^+(s_{\omega} \otimes E)_x \simeq W^+(s_{\omega})_x \otimes E_x`
+({name}`TauCeti.SpinCStructure.halfSpinorBundleTwistEquiv`), followed by the canonical splitting
+$`W^+(s_{\omega})_x \simeq \mathbb{C} \times K^{-1}_x`
+({name}`TauCeti.OrthonormalFrameBundle.canonicalHalfSpinorEquivProd`) tensored with $`E_x`. It sends
+$`\varphi \otimes \varepsilon` to
+$`(\langle u_0(x), \varphi \rangle \varepsilon, \omega(u_0(x), \varphi) \otimes \varepsilon)`
+({forward}`OrthonormalFrameBundle.canonicalHalfSpinorTwistEquivProd_halfSpinorBundleTwistEquiv_symm_tmul`),
+and its components are continuous on total spaces when {lean}`u` lies on the canonical line
+({forward}`TauCeti.OrthonormalFrameBundle.continuous_fst_canonicalHalfSpinorTwistEquivProd`,
+{forward}`TauCeti.OrthonormalFrameBundle.continuous_snd_canonicalHalfSpinorTwistEquivProd`). So a
+positive spinor of the twist is $`u_0 \otimes \alpha + \beta` with $`\alpha` a vector of $`E_x` and
+$`\beta` in $`K^{-1}_x \otimes E_x`. The bundle isomorphism
+$`W^+(s_{\omega} \otimes E) \simeq E \oplus K^{-1}E` these splittings assemble into, with continuous
+inverse, is {forward}`TauCeti.OrthonormalFrameBundle.canonicalHalfSpinorTwistProdHomeomorph`.
 -/
 def canonicalHalfSpinorTwistEquivProd (x : X) :
     ((𝔰).twist L).halfSpinorBundle o hQ b ρ hρ 1 x ≃L[ℂ]
@@ -313,26 +340,29 @@ local notation "σ'" x:max =>
 /-- The canonical spinor at `x`, abbreviated in this file. -/
 local notation "u₀" x:max => canonicalSpinor hJ hJ₂ hJ₀ hF e h₀ h₂ o hQ b ρ hρ u x
 
-/-- **The twisted splitting on pure tensors**: `W⁺(s_ω ⊗ E)_x ≃ E_x × (K⁻¹_x ⊗ E_x)` sends
-`φ ⊗ ε` to `(φ₁ ε, φ₂ ⊗ ε)`, where `(φ₁, φ₂)` is the image of `φ` under the canonical splitting
-`W⁺(s_ω)_x ≃ ℂ × K⁻¹_x`, so `φ₁ = ⟪u₀(x), φ⟫`
-(`TauCeti.OrthonormalFrameBundle.canonicalHalfSpinorEquivProd_apply`). -/
+/-- *The twisted splitting on pure tensors*:
+$`W^+(s_{\omega} \otimes E)_x \simeq E_x \times (K^{-1}_x \otimes E_x)` sends
+$`\varphi \otimes \varepsilon` to $`(\varphi_1 \varepsilon, \varphi_2 \otimes \varepsilon)`, where
+$`(\varphi_1, \varphi_2)` is the image of {lean}`φ` under the canonical splitting
+$`W^+(s_{\omega})_x \simeq \mathbb{C} \times K^{-1}_x`, so
+$`\varphi_1 = \langle u_0(x), \varphi \rangle`
+({name}`TauCeti.OrthonormalFrameBundle.canonicalHalfSpinorEquivProd_apply`). -/
 @[simp]
 theorem canonicalHalfSpinorTwistEquivProd_halfSpinorBundleTwistEquiv_symm_tmul (x : X)
     (φ : (𝔰).halfSpinorBundle o hQ b ρ hρ 1 x) (ε : AssociatedBundle Circle L ℂ x) :
     (σ' x) ((τ x).symm (φ ⊗ₜ[ℂ] ε)) = (((σ x) φ).1 • ε, ((σ x) φ).2 ⊗ₜ[ℂ] ε) := by
   simp [canonicalHalfSpinorTwistEquivProd, canonicalHalfSpinorTensorEquivProd_tmul]
 
-/-- **The twisted canonical spinors span the summand `E`**: the twisted splitting sends
-`u₀(x) ⊗ ε` to `(‖u‖² ε, 0)`. -/
+/-- *The twisted canonical spinors span the summand {lean}`E`*: the twisted splitting sends
+$`u_0(x) \otimes \varepsilon` to $`(\|u\|^2 \varepsilon, 0)`. -/
 theorem canonicalHalfSpinorTwistEquivProd_halfSpinorBundleTwistEquiv_symm_canonicalSpinor_tmul
     (x : X) (ε : AssociatedBundle Circle L ℂ x) :
     (σ' x) ((τ x).symm ((u₀ x) ⊗ₜ[ℂ] ε)) = ((‖u‖ : ℂ) ^ 2 • ε, 0) := by
   rw [canonicalHalfSpinorTwistEquivProd_halfSpinorBundleTwistEquiv_symm_tmul,
     canonicalHalfSpinorEquivProd_canonicalSpinor, TensorProduct.zero_tmul]
 
-/-- **The inverse of the twisted splitting on the summand `E`**: `(ε, 0)` comes from
-`u₀(x) ⊗ (ε / ‖u‖²)`. -/
+/-- *The inverse of the twisted splitting on the summand {lean}`E`*: $`(\varepsilon, 0)` comes from
+$`u_0(x) \otimes (\varepsilon / \|u\|^2)`. -/
 @[simp]
 theorem canonicalHalfSpinorTwistEquivProd_symm_mk_zero (x : X)
     (ε : AssociatedBundle Circle L ℂ x) :
@@ -341,8 +371,9 @@ theorem canonicalHalfSpinorTwistEquivProd_symm_mk_zero (x : X)
     canonicalHalfSpinorTwistEquivProd_halfSpinorBundleTwistEquiv_symm_canonicalSpinor_tmul,
     smul_inv_smul₀ (by simpa using hu₀)]
 
-/-- **The inverse of the twisted splitting on the summand `K⁻¹ ⊗ E`**: `(0, k ⊗ ε)` comes from
-`φ ⊗ ε`, where `φ` is the vector of the complement of `u₀(x)` with component `k` in `K⁻¹_x`. -/
+/-- *The inverse of the twisted splitting on the summand $`K^{-1} \otimes E`*:
+$`(0, k \otimes \varepsilon)` comes from $`\varphi \otimes \varepsilon`, where $`\varphi` is the
+vector of the complement of $`u_0(x)` with component {lean}`k` in $`K^{-1}_x`. -/
 @[simp]
 theorem canonicalHalfSpinorTwistEquivProd_symm_zero_tmul (x : X)
     (k : DetBundle ℂ G Jc.Fiber x) (ε : AssociatedBundle Circle L ℂ x) :
@@ -355,8 +386,9 @@ theorem canonicalHalfSpinorTwistEquivProd_symm_zero_tmul (x : X)
 local notation "μ" => spinCGroup.mulCircle (realCliffordForm 4 0) hpos
 local notation "hμ" => spinCGroup.continuous_mulCircle (realCliffordForm 4 0) hpos
 
-/-- **The twisted splitting in a frame**: `[[(p, q), h], φ] ↦ (φ₁ [q, 1], φ₂ ⊗ [q, 1])`, where
-`(φ₁, φ₂)` is the image of `[p, h φ]` under the canonical splitting. -/
+/-- *The twisted splitting in a frame*:
+$`[[(p, q), h], \varphi] \mapsto (\varphi_1 [q, 1], \varphi_2 \otimes [q, 1])`, where
+$`(\varphi_1, \varphi_2)` is the image of $`[p, h \varphi]` under the canonical splitting. -/
 theorem canonicalHalfSpinorTwistEquivProd_mk {x : X} (p : (𝔰).P x) (q : L x) (h : SpinC)
     (φ : o.HalfSpinModel hQ b ρ hρ 1) :
     (σ' x) (AssociatedBundle.mk (P := Extend (FiberProd (𝔰).P L) μ hμ) SpinC
@@ -378,8 +410,9 @@ variable {JV : AlmostComplexStructure V}
     toPositiveHalfSpinors o hQ b ρ hρ u)
 
 include hJV hu in
-/-- **The `E`-component of the twisted splitting is continuous** from the total space of
-`W⁺(s_ω ⊗ E)` to that of `E`, when the model spinor lies on the canonical line. -/
+/-- *The {lean}`E`-component of the twisted splitting is continuous* from the total space of
+$`W^+(s_{\omega} \otimes E)` to that of {lean}`E`, when the model spinor lies on the canonical line.
+-/
 theorem continuous_fst_canonicalHalfSpinorTwistEquivProd :
     Continuous fun z : TotalSpace (o.HalfSpinModel hQ b ρ hρ 1)
         (((𝔰).twist L).halfSpinorBundle o hQ b ρ hρ 1) ↦
@@ -396,8 +429,9 @@ theorem continuous_fst_canonicalHalfSpinorTwistEquivProd :
       (canonicalHalfSpinorTwistEquivProd_mk (G := G) hJc hrank hω hu₀ L ..)).symm)
 
 include hJV hu in
-/-- **The `K⁻¹ ⊗ E`-component of the twisted splitting is continuous** from the total space of
-`W⁺(s_ω ⊗ E)` to that of `K⁻¹ ⊗ E`, when the model spinor lies on the canonical line. -/
+/-- *The $`K^{-1} \otimes E`-component of the twisted splitting is continuous* from the total space
+of $`W^+(s_{\omega} \otimes E)` to that of $`K^{-1} \otimes E`, when the model spinor lies on the
+canonical line. -/
 theorem continuous_snd_canonicalHalfSpinorTwistEquivProd :
     Continuous fun z : TotalSpace (o.HalfSpinModel hQ b ρ hρ 1)
         (((𝔰).twist L).halfSpinorBundle o hQ b ρ hρ 1) ↦
@@ -419,9 +453,10 @@ local notation "𝔼" => AssociatedBundle Circle L ℂ ×ᵇ
   fun x ↦ DetBundle ℂ G Jc.Fiber x ⊗[ℂ] AssociatedBundle Circle L ℂ x
 
 include hJV hu in
-/-- **The twisted splitting `W⁺_x ≃ E_x × (K⁻¹_x ⊗ E_x)` is continuous on total spaces**: the map
-sending `ψ ∈ W⁺(s_ω ⊗ E)_x` to its image under the twisted splitting is continuous from the total
-space of `W⁺(s_ω ⊗ E)` to that of `E ⊕ K⁻¹E`, when the model spinor lies on the canonical line. -/
+/-- *The twisted splitting $`W^+_x \simeq E_x \times (K^{-1}_x \otimes E_x)` is continuous on total
+spaces*: the map sending $`\psi \in W^+(s_{\omega} \otimes E)_x` to its image under the twisted
+splitting is continuous from the total space of $`W^+(s_{\omega} \otimes E)` to that of
+$`E \oplus K^{-1}E`, when the model spinor lies on the canonical line. -/
 theorem continuous_totalSpaceMk_canonicalHalfSpinorTwistEquivProd :
     Continuous fun z : TotalSpace (o.HalfSpinModel hQ b ρ hρ 1)
         (((𝔰).twist L).halfSpinorBundle o hQ b ρ hρ 1) ↦
@@ -432,14 +467,15 @@ theorem continuous_totalSpaceMk_canonicalHalfSpinorTwistEquivProd :
 
 variable (hJ hJ₂ hJ₀ hF e h₀ h₂) in
 include hJV hu in
-/-- **The splitting `W⁺ ≃ E ⊕ K⁻¹E` of the positive half-spinors of the twisted canonical
-`Spinᶜ` structure** `s_ω ⊗ E`, as an isomorphism of topological vector bundles: the homeomorphism
-of total spaces that sends `ψ ∈ W⁺(s_ω ⊗ E)_x` to its image under the twisted splitting
-`W⁺(s_ω ⊗ E)_x ≃ E_x × (K⁻¹_x ⊗ E_x)`
-(`TauCeti.OrthonormalFrameBundle.canonicalHalfSpinorTwistEquivProd`), in the fibre of the sum of
-the line `E` and the line `K⁻¹ ⊗ E`. Here the model spinor lies on the canonical line, so that the
-canonical spinor `u₀` is continuous; the inverse is continuous because the fibres are
-finite-dimensional. -/
+/-- *The splitting $`W^+ \simeq E \oplus K^{-1}E` of the positive half-spinors of the twisted
+canonical $`\mathrm{Spin}^c` structure* $`s_{\omega} \otimes E`, as an isomorphism of topological
+vector bundles: the homeomorphism of total spaces that sends $`\psi \in W^+(s_{\omega} \otimes E)_x`
+to its image under the twisted splitting
+$`W^+(s_{\omega} \otimes E)_x \simeq E_x \times (K^{-1}_x \otimes E_x)`
+({name}`TauCeti.OrthonormalFrameBundle.canonicalHalfSpinorTwistEquivProd`), in the fibre of the sum
+of the line {lean}`E` and the line $`K^{-1} \otimes E`. Here the model spinor lies on the canonical
+line, so that the canonical spinor $`u_0` is continuous; the inverse is continuous because the
+fibres are finite-dimensional. -/
 def canonicalHalfSpinorTwistProdHomeomorph :
     TotalSpace (o.HalfSpinModel hQ b ρ hρ 1) (((𝔰).twist L).halfSpinorBundle o hQ b ρ hρ 1) ≃ₜ
       TotalSpace (ℂ × ProjectiveTensor ℂ ℂ ℂ) 𝔼 :=
@@ -450,8 +486,8 @@ def canonicalHalfSpinorTwistProdHomeomorph :
     (canonicalHalfSpinorTwistEquivProd (G := G) hJ hJ₂ hJ₀ hF e h₀ h₂ hJc hrank hω hu₀ L)
     (continuous_totalSpaceMk_canonicalHalfSpinorTwistEquivProd (G := G) hJc hrank hω hu₀ L hJV hu)
 
-/-- The bundle isomorphism `W⁺ ≃ E ⊕ K⁻¹E` is the twisted splitting
-`W⁺(s_ω ⊗ E)_x ≃ E_x × (K⁻¹_x ⊗ E_x)`. -/
+/-- The bundle isomorphism $`W^+ \simeq E \oplus K^{-1}E` is the twisted splitting
+$`W^+(s_{\omega} \otimes E)_x \simeq E_x \times (K^{-1}_x \otimes E_x)`. -/
 @[simp]
 theorem canonicalHalfSpinorTwistProdHomeomorph_apply
     (z : TotalSpace (o.HalfSpinModel hQ b ρ hρ 1)
@@ -461,8 +497,8 @@ theorem canonicalHalfSpinorTwistProdHomeomorph_apply
   letI : DistribMulAction Circle ℂ := inferInstance
   bundleHomeomorph_apply _ _ z
 
-/-- The inverse of the bundle isomorphism `W⁺ ≃ E ⊕ K⁻¹E` is the inverse of the twisted splitting
-`W⁺(s_ω ⊗ E)_x ≃ E_x × (K⁻¹_x ⊗ E_x)`. -/
+/-- The inverse of the bundle isomorphism $`W^+ \simeq E \oplus K^{-1}E` is the inverse of the
+twisted splitting $`W^+(s_{\omega} \otimes E)_x \simeq E_x \times (K^{-1}_x \otimes E_x)`. -/
 @[simp]
 theorem canonicalHalfSpinorTwistProdHomeomorph_symm_apply
     (z : TotalSpace (ℂ × ProjectiveTensor ℂ ℂ ℂ) 𝔼) :
@@ -472,10 +508,10 @@ theorem canonicalHalfSpinorTwistProdHomeomorph_symm_apply
   bundleHomeomorph_symm_apply _ _ z
 
 include hJV hu in
-/-- **A positive spinor field of the twist is continuous exactly when its components are**: a
-section `ψ` of `W⁺(s_ω ⊗ E)` is continuous if and only if its components in the twisted splitting
-are continuous sections of `E` and of `K⁻¹ ⊗ E`, when the model spinor lies on the canonical
-line. -/
+/-- *A positive spinor field of the twist is continuous exactly when its components are*: a section
+{lean}`ψ` of $`W^+(s_{\omega} \otimes E)` is continuous if and only if its components in the twisted
+splitting are continuous sections of {lean}`E` and of $`K^{-1} \otimes E`, when the model spinor
+lies on the canonical line. -/
 theorem continuous_totalSpaceMk_iff_canonicalHalfSpinorTwistEquivProd
     {ψ : ∀ x, ((𝔰).twist L).halfSpinorBundle o hQ b ρ hρ 1 x} :
     Continuous (fun x ↦ TotalSpace.mk' (o.HalfSpinModel hQ b ρ hρ 1) x (ψ x)) ↔
@@ -490,10 +526,11 @@ theorem continuous_totalSpaceMk_iff_canonicalHalfSpinorTwistEquivProd
       hu)).trans FiberBundle.Prod.continuous_iff
 
 include hJV hu in
-/-- **Continuous components give a continuous positive spinor field of the twist**: a continuous
-section `α` of `E` and a continuous section `β` of `K⁻¹ ⊗ E` give the continuous section of
-`W⁺(s_ω ⊗ E)` with components `(α x, β x)` in the twisted splitting
-`W⁺(s_ω ⊗ E)_x ≃ E_x × (K⁻¹_x ⊗ E_x)`, when the model spinor lies on the canonical line. -/
+/-- *Continuous components give a continuous positive spinor field of the twist*: a continuous
+section {lean}`α` of {lean}`E` and a continuous section {lean}`β` of $`K^{-1} \otimes E` give the
+continuous section of $`W^+(s_{\omega} \otimes E)` with components $`(\alpha x, \beta x)` in the
+twisted splitting $`W^+(s_{\omega} \otimes E)_x \simeq E_x \times (K^{-1}_x \otimes E_x)`, when the
+model spinor lies on the canonical line. -/
 theorem continuous_canonicalHalfSpinorTwistEquivProd_symm
     {α : ∀ x, AssociatedBundle Circle L ℂ x}
     {β : ∀ x, DetBundle ℂ G Jc.Fiber x ⊗[ℂ] AssociatedBundle Circle L ℂ x}
@@ -524,9 +561,10 @@ variable {JV : AlmostComplexStructure V}
   (hJx : ∀ v, Jx v = J x v)
 
 include hJV hu hu₁ hωV hJx in
-/-- **`P_α` of the twist is the projection onto the summand `E`** of the twisted splitting
-`W⁺(s_ω ⊗ E)_x ≃ E_x × (K⁻¹_x ⊗ E_x)`: it keeps the `E`-component and kills the
-`K⁻¹ ⊗ E`-component. So the `-2i`-eigenbundle of `c₂(ω)` on `W⁺(s_ω ⊗ E)` is `u₀ ⊗ E ≃ E`. -/
+/-- *$`P_{\alpha}` of the twist is the projection onto the summand {lean}`E`* of the twisted
+splitting $`W^+(s_{\omega} \otimes E)_x \simeq E_x \times (K^{-1}_x \otimes E_x)`: it keeps the
+{lean}`E`-component and kills the $`K^{-1} \otimes E`-component. So the $`-2i`-eigenbundle of
+$`c_2(\omega)` on $`W^+(s_{\omega} \otimes E)` is $`u_0 \otimes E \simeq E`. -/
 theorem canonicalHalfSpinorTwistEquivProd_cliffordProjection_kahlerForm
     (ψ : ((𝔰).twist L).halfSpinorBundle o hQ b ρ hρ 1 x) :
     (σ' x) (((𝔰).twist L).cliffordProjection o hQ b ρ hρ x Jx.kahlerForm ψ) =
@@ -548,8 +586,9 @@ theorem canonicalHalfSpinorTwistEquivProd_cliffordProjection_kahlerForm
   | add t₁ t₂ h₁ h₂ => simp only [map_add, h₁, h₂, Prod.fst_add, Prod.mk_add_mk, add_zero]
 
 include hJV hu hu₁ hωV hJx in
-/-- **The canonical line of the twist**: a positive spinor of `s_ω ⊗ E` is fixed by `P_α`, that
-is, lies in the `-2i`-eigenbundle of `c₂(ω)`, exactly when its `K⁻¹ ⊗ E`-component vanishes. -/
+/-- *The canonical line of the twist*: a positive spinor of $`s_{\omega} \otimes E` is fixed by
+$`P_{\alpha}`, that is, lies in the $`-2i`-eigenbundle of $`c_2(\omega)`, exactly when its
+$`K^{-1} \otimes E`-component vanishes. -/
 theorem cliffordProjection_twist_kahlerForm_apply_eq_self_iff
     {ψ : ((𝔰).twist L).halfSpinorBundle o hQ b ρ hρ 1 x} :
     ((𝔰).twist L).cliffordProjection o hQ b ρ hρ x Jx.kahlerForm ψ = ψ ↔ ((σ' x) ψ).2 = 0 := by
@@ -559,9 +598,10 @@ theorem cliffordProjection_twist_kahlerForm_apply_eq_self_iff
   simp [eq_comm]
 
 include hJV hu hu₁ hωV hJx in
-/-- **`P_α` of the twist in the twisted splitting**: `P_α ψ = u₀(x) ⊗ α`, where `α ∈ E_x` is the
-`E`-component of `ψ` under `W⁺(s_ω ⊗ E)_x ≃ E_x × (K⁻¹_x ⊗ E_x)`. So `ψ = u₀ ⊗ α + β` with
-`β = P_β ψ`. -/
+/-- *$`P_{\alpha}` of the twist in the twisted splitting*:
+$`P_{\alpha} \psi = u_0(x) \otimes \alpha`, where $`\alpha \in E_x` is the {lean}`E`-component of
+{lean}`ψ` under $`W^+(s_{\omega} \otimes E)_x \simeq E_x \times (K^{-1}_x \otimes E_x)`. So
+$`\psi = u_0 \otimes \alpha + \beta` with $`\beta = P_{\beta} \psi`. -/
 theorem cliffordProjection_twist_kahlerForm_apply
     (ψ : ((𝔰).twist L).halfSpinorBundle o hQ b ρ hρ 1 x) :
     ((𝔰).twist L).cliffordProjection o hQ b ρ hρ x Jx.kahlerForm ψ =
@@ -573,8 +613,9 @@ theorem cliffordProjection_twist_kahlerForm_apply
   simp
 
 include hJV hu hu₁ hωV hJx in
-/-- **The norm of `P_α` of the twist**: `‖P_α ψ‖ = ‖α‖`, where `α ∈ E_x` is the `E`-component of
-`ψ`, since `P_α ψ = u₀ ⊗ α` for a unit model spinor. -/
+/-- *The norm of $`P_{\alpha}` of the twist*: $`\|P_{\alpha} \psi\| = \|\alpha\|`, where
+$`\alpha \in E_x` is the {lean}`E`-component of {lean}`ψ`, since
+$`P_{\alpha} \psi = u_0 \otimes \alpha` for a unit model spinor. -/
 theorem norm_cliffordProjection_twist_kahlerForm_apply
     (ψ : ((𝔰).twist L).halfSpinorBundle o hQ b ρ hρ 1 x) :
     ‖((𝔰).twist L).cliffordProjection o hQ b ρ hρ x Jx.kahlerForm ψ‖ = ‖((σ' x) ψ).1‖ := by
@@ -583,7 +624,8 @@ theorem norm_cliffordProjection_twist_kahlerForm_apply
 
 omit [FiniteDimensional ℝ F] in
 include hJV hu hJx in
-/-- **`P_β` of the twist kills the summand `u₀ ⊗ E`**: `P_β (u₀(x) ⊗ ε) = 0`. -/
+/-- *$`P_{\beta}` of the twist kills the summand $`u_0 \otimes E`*:
+$`P_{\beta} (u_0(x) \otimes \varepsilon) = 0`. -/
 theorem cliffordProjection_twist_neg_kahlerForm_halfSpinorBundleTwistEquiv_symm_canonicalSpinor_tmul
     (ε : AssociatedBundle Circle L ℂ x) :
     ((𝔰).twist L).cliffordProjection o hQ b ρ hρ x (-Jx.kahlerForm)
@@ -597,8 +639,9 @@ theorem cliffordProjection_twist_neg_kahlerForm_halfSpinorBundleTwistEquiv_symm_
     neg_smul]
 
 include hJV hu hu₁ hωV hJx in
-/-- **Pythagoras for the twisted splitting** `ψ = u₀ ⊗ α + β`: `‖ψ‖² = ‖α‖² + ‖β‖²`, with `α` the
-`E`-component of `ψ` and `β = P_β ψ`. -/
+/-- *Pythagoras for the twisted splitting* $`\psi = u_0 \otimes \alpha + \beta`:
+$`\|\psi\|^2 = \|\alpha\|^2 + \|\beta\|^2`, with $`\alpha` the {lean}`E`-component of {lean}`ψ` and
+$`\beta = P_{\beta} \psi`. -/
 theorem norm_sq_eq_norm_fst_canonicalHalfSpinorTwistEquivProd_sq_add_norm_sq
     (ψ : ((𝔰).twist L).halfSpinorBundle o hQ b ρ hρ 1 x) :
     ‖ψ‖ ^ 2 = ‖((σ' x) ψ).1‖ ^ 2 +
@@ -621,8 +664,9 @@ theorem norm_sq_eq_norm_fst_canonicalHalfSpinorTwistEquivProd_sq_add_norm_sq
     norm_cliffordProjection_twist_kahlerForm_apply (G := G) hJc hrank hω hu₀ L hJV hu hu₁ hωV hJx]
 
 include hJV hu hu₁ hωV hJx in
-/-- **The `ω`-component of `q_x` on the twisted splitting**: `⟪q_x(ψ), ω⟫ = (‖α‖² - ‖β‖²) / 2`,
-with `α` the `E`-component of `ψ` and `β = P_β ψ`. -/
+/-- *The {lean}`ω`-component of $`q_x` on the twisted splitting*:
+$`\langle q_x(\psi), \omega \rangle = (\|\alpha\|^2 - \|\beta\|^2) / 2`, with $`\alpha` the
+{lean}`E`-component of {lean}`ψ` and $`\beta = P_{\beta} \psi`. -/
 theorem inner_quadraticTwoForm_twist_kahlerForm
     (ψ : ((𝔰).twist L).halfSpinorBundle o hQ b ρ hρ 1 x) :
     ⟪((𝔰).twist L).quadraticTwoForm o hQ b ρ hρ x ψ, Jx.kahlerForm⟫_ℝ =
@@ -632,12 +676,15 @@ theorem inner_quadraticTwoForm_twist_kahlerForm
     norm_cliffordProjection_twist_kahlerForm_apply (G := G) hJc hrank hω hu₀ L hJV hu hu₁ hωV hJx]
 
 include hJV hu hu₁ hωV hJx in
-/-- **The projected curvature term of Taubes's equations for the label `E`**: for a positive
-spinor `ψ` of `s_ω ⊗ E` and `Ψ = √r ψ`, the orthogonal projection of `q_x(Ψ) - (r / 4) ω` onto
-the line `ℝ ω` is `(r / 4) (‖α‖² - ‖β‖² - 1) ω`, with `α ∈ E_x` the `E`-component of `ψ` and
-`β = P_β ψ`. Under the perturbed curvature equation `F_A⁺ = q(Ψ) + F_{A₀}⁺ - i r ω / 4 + η`, the
-left side indexes `F_A⁺ - F_{A₀}⁺ - η`, so this is the pointwise identity behind Taubes's
-`π_ω (F_A - F_{A₀} - η) = (r / 4) (|α|² - |β|² - 1)`; that equation is not treated here. -/
+/-- *The projected curvature term of Taubes's equations for the label {lean}`E`*: for a positive
+spinor {lean}`ψ` of $`s_{\omega} \otimes E` and $`\Psi = \sqrt{r} \psi`, the orthogonal projection
+of $`q_x(\Psi) - (r / 4) \omega` onto the line $`\mathbb{R} \omega` is
+$`(r / 4) (\|\alpha\|^2 - \|\beta\|^2 - 1) \omega`, with $`\alpha \in E_x` the {lean}`E`-component
+of {lean}`ψ` and $`\beta = P_{\beta} \psi`. Under the perturbed curvature equation
+$`F_A^+ = q(\Psi) + F_{A_0}^+ - i r \omega / 4 + \eta`, the left side indexes
+$`F_A^+ - F_{A_0}^+ - \eta`, so this is the pointwise identity behind Taubes's
+$`\pi_{\omega} (F_A - F_{A_0} - \eta) = (r / 4) (|\alpha|^2 - |\beta|^2 - 1)`; that equation is not
+treated here. -/
 theorem starProjection_quadraticTwoForm_twist_sqrt_smul_sub_smul {r : ℝ} (hr : 0 ≤ r)
     (ψ : ((𝔰).twist L).halfSpinorBundle o hQ b ρ hρ 1 x) :
     (ℝ ∙ Jx.kahlerForm).starProjection
@@ -654,9 +701,10 @@ end Projection
 
 omit [FiniteDimensional ℝ F] in
 include hrank in
-/-- **The quadratic two-form of a twisted canonical spinor**: `q_x(u₀(x) ⊗ ε) = (|ε|² ‖u‖² / 4) ω`
-for the Kähler two-vector `ω` of `J`. For a unit model spinor this is Taubes's
-`q(α u₀) = |α|² iω / 4` for a section `α` of `E`. -/
+/-- *The quadratic two-form of a twisted canonical spinor*:
+$`q_x(u_0(x) \otimes \varepsilon) = (|\varepsilon|^2 \|u\|^2 / 4) \omega` for the Kähler two-vector
+$`\omega` of {lean}`J`. For a unit model spinor this is Taubes's
+$`q(\alpha u_0) = |\alpha|^2 i\omega / 4` for a section $`\alpha` of {lean}`E`. -/
 theorem quadraticTwoForm_twist_halfSpinorBundleTwistEquiv_symm_canonicalSpinor_tmul
     {JV : AlmostComplexStructure V}
     (hJV : ∀ w, JV (b.repr.symm w) =

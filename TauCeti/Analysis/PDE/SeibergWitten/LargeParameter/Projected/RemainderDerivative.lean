@@ -13,72 +13,83 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian.DifferentialOperator
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.SecondCovariantDerivative.Hom
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First-order bounds on the remainders of Taubes's projected system
 
 Taubes's projected Ginzburg–Landau system for a large-parameter Seiberg–Witten solution
-`χ = φ + β`, split by a smooth field `P` of orthogonal projections,
+$`\chi = \varphi + \beta`, split by a smooth field $`P` of orthogonal projections,
 
-`∇ᴾ*∇ᴾφ = (r / 4) (1 - |φ|² - |β|²) φ + 𝔞`,   `∇ᴾ*∇ᴾβ + (r / 4) (1 + |φ|² + |β|²) β = 𝔟`,
+$`\nabla^{P*}\nabla^P\varphi = \frac{r}{4} (1 - |\varphi|^2 - |\beta|^2) \varphi + \mathfrak{a}`,
+$`\nabla^{P*}\nabla^P\beta + \frac{r}{4} (1 + |\varphi|^2 + |\beta|^2) \beta = \mathfrak{b}`,
 
-has remainders `𝔞` and `𝔟` of order zero in the other component
-(`TauCeti.SeibergWitten.norm_roughLaplacian_projected_sub_smul_le_canonical`,
-`TauCeti.SeibergWitten.norm_roughLaplacian_projected_add_smul_le_complement`). Taubes's gradient
-bound
-(`TauCeti.SeibergWitten.innerCovariantDerivative_self_add_mul_innerCovariantDerivative_self_le`)
+has remainders $`\mathfrak{a}` and $`\mathfrak{b}` of order zero in the other component
+({name}`TauCeti.SeibergWitten.norm_roughLaplacian_projected_sub_smul_le_canonical`,
+{name}`TauCeti.SeibergWitten.norm_roughLaplacian_projected_add_smul_le_complement`). Taubes's
+gradient bound
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.DifferentiatedWeitzenbock")}`TauCeti.SeibergWitten.innerCovariantDerivative_self_add_mul_innerCovariantDerivative_self_le`)
 also assumes bounds on their first derivatives, of the form
-`|∇ᴾ𝔞| ≤ c (|∇ᴾ²β| + |∇ᴾφ| + |∇ᴾβ| + 1)` and `|∇ᴾ𝔟| ≤ c (|∇ᴾ²φ| + |∇ᴾφ| + |∇ᴾβ| + 1)`. This
-file proves the bounds
+$`|\nabla^P\mathfrak{a}| \le c (|\nabla^{P2}\beta| + |\nabla^P\varphi| + |\nabla^P\beta| + 1)` and
+$`|\nabla^P\mathfrak{b}| \le c (|\nabla^{P2}\varphi| + |\nabla^P\varphi| + |\nabla^P\beta| + 1)`.
+This file proves the bounds
 
-`|∇ᴾ𝔞| ≤ c (|∇ᴾ²β| + |∇ᴾφ| + |∇ᴾβ| + |φ| + |β|)`,
-`|∇ᴾ𝔟| ≤ c (|∇ᴾ²φ| + |∇ᴾφ| + |∇ᴾβ| + |φ| + |β|)`,
+$`|\nabla^P\mathfrak{a}| \le c (|\nabla^{P2}\beta| + |\nabla^P\varphi| + |\nabla^P\beta| + |\varphi| + |\beta|)`,
+$`|\nabla^P\mathfrak{b}| \le c (|\nabla^{P2}\varphi| + |\nabla^P\varphi| + |\nabla^P\beta| + |\varphi| + |\beta|)`,
 
-with `c` independent of `r` and of the solution, which give the hypotheses of the gradient bound
-once `|φ|` and `|β|` are bounded. They hold when the vector
-equation `∇*∇χ + (r / 4) (|χ|² - 1) χ + (r / 2) β + ρ = 0` holds everywhere
-(`TauCeti.SeibergWitten.norm_projected_roughLaplacian_projected_sub_smul_le_canonical`,
-`TauCeti.SeibergWitten.norm_projected_roughLaplacian_projected_add_smul_le_complement`). The
-constant is `c = 50 (n + 1) (1 + c₁ + c₂ + c₃ + c₄ + K + K₁)³`, where `n` is the dimension of the
-manifold and, at the point considered, `|∇P| ≤ c₁`, `|∇∇P| ≤ c₂`, `|∇*∇P| ≤ c₃`, `|∇(∇*∇P)| ≤ c₄`,
-`|ρ| ≤ K |χ|` and `|∇ρ| ≤ K₁ (|∇ᴾφ| + |∇ᴾβ| + |φ| + |β|)`. Here `|∇ᴾ²β|` is the Hilbert–Schmidt
-norm `(∑ᵢⱼ |∇ᴾ²β(eᵢ, eⱼ)|²)^(1/2)` and `|∇ᴾφ|` that of `∇ᴾφ`, as in the gradient bound, and
-`|∇ᴾ𝔞|` is the operator norm.
+with $`c` independent of $`r` and of the solution, which give the hypotheses of the gradient bound
+once $`|\varphi|` and $`|\beta|` are bounded. They hold when the vector equation
+$`\nabla^*\nabla\chi + \frac{r}{4} (|\chi|^2 - 1) \chi + \frac{r}{2} \beta + \rho = 0` holds
+everywhere
+({forward}`TauCeti.SeibergWitten.norm_projected_roughLaplacian_projected_sub_smul_le_canonical`,
+{forward}`TauCeti.SeibergWitten.norm_projected_roughLaplacian_projected_add_smul_le_complement`).
+The constant is $`c = 50 (n + 1) (1 + c_1 + c_2 + c_3 + c_4 + K + K_1)^3`, where $`n` is the
+dimension of the manifold and, at the point considered, $`|\nabla P| \le c_1`,
+$`|\nabla\nabla P| \le c_2`, $`|\nabla\cdot\nabla P| \le c_3`,
+$`|\nabla(\nabla\cdot\nabla P)| \le c_4`, $`|\rho| \le K |\chi|` and
+$`|\nabla\rho| \le K_1 (|\nabla^P\varphi| + |\nabla^P\beta| + |\varphi| + |\beta|)`. Here
+$`|\nabla^{P2}\beta|` is the Hilbert–Schmidt norm
+$`\left(\sum_{i,j} |\nabla^{P2}\beta(e_i, e_j)|^2\right)^{1/2}` and $`|\nabla^P\varphi|` that of
+$`\nabla^P\varphi`, as in the gradient bound, and $`|\nabla^P\mathfrak{a}|` is the operator norm.
 
-**Why the parameter drops out.** Differentiating the equation of `φ` directly brings in
-`∇((r / 4) (1 - |φ|² - |β|²) φ)`, of size `r`. Instead, the explicit form of the remainder
-(`TauCeti.SeibergWitten.roughLaplacian_projected_sub_smul_eq_canonical`),
+*Why the parameter drops out.* Differentiating the equation of $`\varphi` directly brings in
+$`\nabla\left(\frac{r}{4} (1 - |\varphi|^2 - |\beta|^2) \varphi\right)`, of size $`r`. Instead, the
+explicit form of the remainder
+({name}`TauCeti.SeibergWitten.roughLaplacian_projected_sub_smul_eq_canonical`),
 
-`𝔞 = (∇*∇P) β - 2 ∑ᵢ (∇ᵢP)(∇ᴾᵢβ) + 2 ∑ᵢ (∇ᵢP)(∇ᵢP) β - P ρ - ∑ᵢ P (∇ᵢP)(∇ᵢP) φ`,
+$`\mathfrak{a} = (\nabla^*\nabla P) \beta - 2 \sum_i (\nabla_i P)(\nabla^P_i\beta) + 2 \sum_i (\nabla_i P)(\nabla_i P) \beta - P \rho - \sum_i P (\nabla_i P)(\nabla_i P) \varphi`,
 
-involves `r` nowhere, and it holds at every point. Each term is differentiated by the Leibniz
-rule (`CovariantDerivative.norm_covariantDerivative_clm_apply_le`). The sums over an orthonormal
-basis are metric traces of bilinear maps such as `(u, w) ↦ (∇_u P)(∇ᴾ_w β)`, which covariant
-differentiation commutes with, so their derivatives are the traces of
-`(u, w) ↦ (∇_v∇P)(u)(∇ᴾ_w β) + (∇_u P)(∇_v∇ᴾβ)(w)` and its analogues
-(in the namespace `CovariantDerivative`,
-`IsMetricCompatible.norm_covariantDerivative_metricTrace_compl₂_le` and
-`IsMetricCompatible.norm_covariantDerivative_metricTrace_compl₂_flip_le`).
-The second derivative of `β` enters only through the first of these, and the passage between `∇`
-and `∇ᴾ = ∇ + (∇P)(1 - 2P)` costs `3 |∇P|`
-(`CovariantDerivative.norm_hom_apply_sub_two_smul_le`,
-`CovariantDerivative.norm_apply_le_sqrt_innerCovariantDerivative_projected_add`). The remainder
-of the complementary component is the same expression for the complementary projection `1 - P`,
-with the roles of `φ` and `β` exchanged
-(`TauCeti.SeibergWitten.roughLaplacian_projected_add_smul_eq_complement`).
+involves $`r` nowhere, and it holds at every point. Each term is differentiated by the Leibniz rule
+({name}`CovariantDerivative.norm_covariantDerivative_clm_apply_le`). The sums over an orthonormal
+basis are metric traces of bilinear maps such as $`(u, w) \mapsto (\nabla_u P)(\nabla^P_w \beta)`,
+which covariant differentiation commutes with, so their derivatives are the traces of
+$`(u, w) \mapsto (\nabla_v\nabla P)(u)(\nabla^P_w \beta) + (\nabla_u P)(\nabla_v\nabla^P\beta)(w)`
+and its analogues (in the namespace {name}`CovariantDerivative`,
+{name (full := CovariantDerivative.IsMetricCompatible.norm_covariantDerivative_metricTrace_compl₂_le)}`IsMetricCompatible.norm_covariantDerivative_metricTrace_compl₂_le`
+and
+{name (full := CovariantDerivative.IsMetricCompatible.norm_covariantDerivative_metricTrace_compl₂_flip_le)}`IsMetricCompatible.norm_covariantDerivative_metricTrace_compl₂_flip_le`).
+The second derivative of $`\beta` enters only through the first of these, and the passage between
+$`\nabla` and $`\nabla^P = \nabla + (\nabla P)(1 - 2P)` costs $`3 |\nabla P|`
+({name}`CovariantDerivative.norm_hom_apply_sub_two_smul_le`,
+{name}`CovariantDerivative.norm_apply_le_sqrt_innerCovariantDerivative_projected_add`). The
+remainder of the complementary component is the same expression for the complementary projection
+$`1 - P`, with the roles of $`\varphi` and $`\beta` exchanged
+({name}`TauCeti.SeibergWitten.roughLaplacian_projected_add_smul_eq_complement`).
 
 ## Main results
 
-* `TauCeti.SeibergWitten.norm_projected_roughLaplacian_projected_sub_smul_le_canonical`: the bound
-  on `∇ᴾ𝔞`.
-* `TauCeti.SeibergWitten.norm_projected_roughLaplacian_projected_add_smul_le_complement`: the bound
-  on `∇ᴾ𝔟`.
+* {forward}`TauCeti.SeibergWitten.norm_projected_roughLaplacian_projected_sub_smul_le_canonical`:
+  the bound on $`\nabla^P\mathfrak{a}`.
+* {forward}`TauCeti.SeibergWitten.norm_projected_roughLaplacian_projected_add_smul_le_complement`:
+  the bound on $`\nabla^P\mathfrak{b}`.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 2.
-* C. H. Taubes, *The Seiberg–Witten equations and the Weinstein conjecture*, Geom. Topol. 11
+* C. H. Taubes, _The Seiberg–Witten equations and the Weinstein conjecture_, Geom. Topol. 11
   (2007), 2117–2202, Section 2.
 -/
 
@@ -107,9 +118,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 /-! ### Arithmetic -/
 
 /-- The arithmetic collecting the six contributions to the derivative of a remainder into
-`50 (n + 1) Λ³ S w`, for constants dominated by `Λ ≥ 1 + c₁ + c₂ + c₃ + c₄ + K + K₁` and norms at
-most `S`. The component whose second derivative enters has norm `m₁` and first derivative `d₁`;
-the other has `m₂` and `d₂`. -/
+$`50 (n + 1) \Lambda^3 S w`, for constants dominated by
+$`\Lambda \ge 1 + c_1 + c_2 + c_3 + c_4 + K + K_1` and norms at most {lean}`S`. The component whose
+second derivative enters has norm {lean}`m₁` and first derivative {lean}`d₁`; the other has
+{lean}`m₂` and {lean}`d₂`. -/
 private theorem remainder_derivative_arith
     {n Λ S c₁ c₂ c₃ c₄ K K₁ h d₁ d₂ m₁ m₂ w y₁ y₂ y₃ y₄ y₅ z : ℝ}
     (hn : 0 ≤ n) (hc₁ : 0 ≤ c₁) (hc₂ : 0 ≤ c₂) (hc₃ : 0 ≤ c₃) (hc₄ : 0 ≤ c₄) (hK : 0 ≤ K)
@@ -172,8 +184,8 @@ private theorem remainder_derivative_arith
   rw [r₆] at g₆
   linarith
 
-/-- The triangle inequality for the combination `a - 2 b + 2 c - d - e` in which the remainders
-appear. -/
+/-- The triangle inequality for the combination {lean}`a - (2 : ℝ) • b + (2 : ℝ) • c - d - e` in
+which the remainders appear. -/
 private theorem norm_combination_le {N : Type*} [NormedAddCommGroup N] [NormedSpace ℝ N]
     (a b c d e : N) :
     ‖a - (2 : ℝ) • b + (2 : ℝ) • c - d - e‖ ≤ ‖a‖ + 2 * ‖b‖ + 2 * ‖c‖ + ‖d‖ + ‖e‖ := by
@@ -193,10 +205,12 @@ variable (hP : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] F)) ∞
   {c₁ : ℝ} {x : M} (hP₁ : ‖cov.hom cov P x‖ ≤ c₁)
 
 include hP hP₁ in
-/-- **The traced term `∑ᵢ (∇ᵢP)(∇ᴾᵢs)`.** For a smooth section `s`, the section
-`tr_g ((∇P) ∘ ∇ᴾs)` is differentiable at `x`, and its derivative along `v` is at most
-`n (c₂ |∇ᴾs| + c₁ (|∇ᴾ²s| + 3 c₁ |∇ᴾs|)) ‖v‖`, where `‖(∇_u ∇P)(w)‖ ≤ c₂ ‖u‖ ‖w‖` and `|∇ᴾ²s|` is
-the Hilbert–Schmidt norm of the second covariant derivative for `∇ᴾ`. -/
+/-- *The traced term $`\sum_i (\nabla_i P)(\nabla^P_i s)`.* For a smooth section {lean}`s`, the
+section $`\operatorname{tr}_g ((\nabla P) \circ \nabla^P s)` is differentiable at {lean}`x`, and its
+derivative along {lean}`v` is at most
+$`n (c_2 |\nabla^P s| + c_1 (|\nabla^{P2} s| + 3 c_1 |\nabla^P s|)) \|v\|`, where
+$`\|(\nabla_u \nabla P)(w)\| \le c_2 \|u\| \|w\|` and $`|\nabla^{P2} s|` is the Hilbert–Schmidt norm
+of the second covariant derivative for $`\nabla^P`. -/
 private theorem norm_covariantDerivative_metricTrace_compl₂_projected_le
     (hcovT : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) covT)
     (hPP : ∀ u, P x (P x u) = P x u) (hPadj : ∀ u w : V x, ⟪P x u, w⟫ = ⟪u, P x w⟫)
@@ -258,9 +272,10 @@ private theorem norm_covariantDerivative_metricTrace_compl₂_projected_le
     _ = _ := by ring
 
 include hP₁ in
-/-- **The traced term `∑ᵢ (∇ᵢP)(∇ᵢP) s`.** For a smooth section `s`, the section
-`tr_g ((∇P) ∘ (∇P)) s` is differentiable at `x`, its value has norm at most `n c₁² ‖s‖`, and its
-derivative along `v` is at most `n (2 c₁ c₂ ‖s‖ + c₁² (|∇ᴾs| + 3 c₁ ‖s‖)) ‖v‖`. -/
+/-- *The traced term $`\sum_i (\nabla_i P)(\nabla_i P) s`.* For a smooth section {lean}`s`, the
+section $`tr_g ((\nabla P) \circ (\nabla P)) s` is differentiable at {lean}`x`, its value has norm
+at most $`n c_1^2 \|s\|`, and its derivative along {lean}`v` is at most
+$`n (2 c_1 c_2 \|s\| + c_1^2 (|\nabla^P s| + 3 c_1 \|s\|)) \|v\|`. -/
 private theorem norm_covariantDerivative_metricTrace_compl₂_flip_projected_le
     (hP : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] F)) ∞
       (fun y ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun z ↦ V z →L[ℝ] V z) y (P y)))
@@ -307,7 +322,8 @@ private theorem norm_covariantDerivative_metricTrace_compl₂_flip_projected_le
       _ = _ := by ring
 
 include hP₁ in
-/-- **The term `(∇*∇P) s`**: `‖∇_v ((∇*∇P) s)‖ ≤ (c₄ ‖s‖ + c₃ (|∇ᴾs| + 3 c₁ ‖s‖)) ‖v‖`. -/
+/-- *The term $`(\nabla\cdot\nabla P)(s)`*:
+$`\|\nabla_v ((\nabla^*\nabla P) s)\| \le (c_4 \|s\| + c_3 (|\nabla^P s| + 3 c_1 \|s\|)) \|v\|`. -/
 private theorem norm_covariantDerivative_roughLaplacian_apply_le
     [ContMDiffCovariantDerivative covT ∞] {c₃ c₄ : ℝ} (hPP : ∀ u, P x (P x u) = P x u)
     (hPadj : ∀ u w : V x, ⟪P x u, w⟫ = ⟪u, P x w⟫)
@@ -344,9 +360,10 @@ variable [ContMDiffCovariantDerivative covT ∞] {φ β ρ : Π x : M, V x} {r c
 omit [FiniteDimensional ℝ E] [T2Space M]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   [ContMDiffCovariantDerivative cov ∞] in
-/-- **The projected derivative of a combination of five sections.** If
-`σ = f₁ - 2 f₂ + 2 f₃ - f₄ - f₅` with each `fᵢ` differentiable at `x`, then
-`‖∇ᴾ_v σ‖ ≤ ‖∇_v f₁‖ + 2 ‖∇_v f₂‖ + 2 ‖∇_v f₃‖ + ‖∇_v f₄‖ + ‖∇_v f₅‖ + 3 c₁ ‖v‖ ‖σ‖`. -/
+/-- *The projected derivative of a combination of five sections.* If
+$`\sigma = f_1 - 2 f_2 + 2 f_3 - f_4 - f_5` with each $`f_i` differentiable at {lean}`x`, then
+$`\|\nabla^P_v \sigma\| \le \|\nabla_v f_1\| + 2 \|\nabla_v f_2\| + 2 \|\nabla_v f_3\| + \|\nabla_v f_4\| + \|\nabla_v f_5\| + 3 c_1 \|v\| \|\sigma\|`.
+-/
 private theorem norm_projected_apply_le_of_eq {x : M} (hP₁ : ‖cov.hom cov P x‖ ≤ c₁)
     {σ f₁ f₂ f₃ f₄ f₅ : Π y : M, V y} (hσ : σ = f₁ - (2 : ℝ) • f₂ + (2 : ℝ) • f₃ - f₄ - f₅)
     (h₁ : MDiffAt (T% f₁) x) (h₂ : MDiffAt (T% f₂) x) (h₃ : MDiffAt (T% f₃) x)
@@ -376,25 +393,28 @@ private theorem norm_projected_apply_le_of_eq {x : M} (hP₁ : ‖cov.hom cov P 
     ((cov.norm_hom_apply_sub_two_smul_le hPP hPadj v (σ x)).trans (by gcongr)))
 
 variable (cov P) in
-/-- **The terms shared by the two remainders.** For sections `σ` and `τ`, where `σ` is the
-component whose second derivative enters the remainder, bounds on the derivatives along `v` at `x`
-of `(∇*∇P) σ`, `tr_g ((∇P) ∘ ∇ᴾσ)`, `tr_g ((∇P) ∘ (∇P)) σ`, `tr_g ((∇P) ∘ (∇P)) τ`, its projection
-by `P`, and of the forcing `ρ` and `P ρ`, through the constants and the norms of `σ`, `τ` and their
-projected derivatives, together with the differentiability of the traced terms. -/
+/-- *The terms shared by the two remainders.* For sections {lean}`σ` and {lean}`τ`, where {lean}`σ`
+is the component whose second derivative enters the remainder, bounds on the derivatives along
+{lean}`v` at {lean}`x` of $`(\nabla\cdot\nabla P)(\sigma)`,
+$`\operatorname{tr}_g ((\nabla P) \circ \nabla^P \sigma)`,
+$`tr_g ((\nabla P) \circ (\nabla P)) \sigma`, $`tr_g ((\nabla P) \circ (\nabla P)) \tau`, its
+projection by {lean}`P`, and of the forcing {lean}`ρ` and $`P \rho`, through the constants and the
+norms of {lean}`σ`, {lean}`τ` and their projected derivatives, together with the differentiability
+of the traced terms. -/
 private structure RemainderTermBounds [ContMDiffCovariantDerivative (cov.projected P) ∞]
     (σ τ ρ : Π y : M, V y) (x : M) (v : TangentSpace I x) (c₁ c₂ c₃ c₄ K K₁ : ℝ) : Prop where
-  /-- `(∇*∇P) σ` is differentiable at `x`. -/
+  /-- $`(\nabla\cdot\nabla P)(\sigma)` is differentiable at {lean}`x`. -/
   mdiff_roughLaplacian : MDiffAt (T% fun y ↦ (cov.hom cov).roughLaplacian covT P y (σ y)) x
-  /-- The derivative of `(∇*∇P) σ`. -/
+  /-- The derivative of $`(\nabla\cdot\nabla P)(\sigma)`. -/
   norm_roughLaplacian : ‖cov (fun y ↦ (cov.hom cov).roughLaplacian covT P y (σ y)) x v‖ ≤
     (c₄ * ‖σ x‖ + c₃ * (√((cov.projected P).innerCovariantDerivative σ σ x) +
       3 * c₁ * ‖σ x‖)) * ‖v‖
-  /-- `tr_g ((∇P) ∘ ∇ᴾσ)` is differentiable at `x`. -/
+  /-- $`\operatorname{tr}_g ((\nabla P) \circ \nabla^P \sigma)` is differentiable at {lean}`x`. -/
   mdiff_trace_projected : MDiffAt (T% fun y ↦ LinearMap.BilinMap.metricTrace
     ((ContinuousLinearMap.toLinearMap₁₂ (cov.hom cov P y)).compl₂
       (cov.projected P σ y : TangentSpace I y →ₗ[ℝ] V y))) x
-  /-- The derivative of `tr_g ((∇P) ∘ ∇ᴾσ)`, the only term involving the second derivative of
-  `σ`. -/
+  /-- The derivative of $`\operatorname{tr}_g ((\nabla P) \circ \nabla^P \sigma)`, the only term
+  involving the second derivative of {lean}`σ`. -/
   norm_trace_projected : ‖cov (fun y ↦ LinearMap.BilinMap.metricTrace
       ((ContinuousLinearMap.toLinearMap₁₂ (cov.hom cov P y)).compl₂
         (cov.projected P σ y : TangentSpace I y →ₗ[ℝ] V y))) x v‖ ≤
@@ -403,46 +423,49 @@ private structure RemainderTermBounds [ContMDiffCovariantDerivative (cov.project
           (stdOrthonormalBasis ℝ (TangentSpace I x) i)
           (stdOrthonormalBasis ℝ (TangentSpace I x) j)‖ ^ 2) +
         3 * c₁ * √((cov.projected P).innerCovariantDerivative σ σ x))) * ‖v‖
-  /-- `tr_g ((∇P) ∘ (∇P)) σ` is differentiable at `x`. -/
+  /-- $`tr_g ((\nabla P) \circ (\nabla P)) \sigma` is differentiable at {lean}`x`. -/
   mdiff_trace_self : MDiffAt (T% fun y ↦ LinearMap.BilinMap.metricTrace
     ((ContinuousLinearMap.toLinearMap₁₂ (cov.hom cov P y)).compl₂
       ((cov.hom cov P y).flip (σ y) : TangentSpace I y →ₗ[ℝ] V y))) x
-  /-- The derivative of `tr_g ((∇P) ∘ (∇P)) σ`. -/
+  /-- The derivative of $`tr_g ((\nabla P) \circ (\nabla P)) \sigma`. -/
   norm_trace_self : ‖cov (fun y ↦ LinearMap.BilinMap.metricTrace
       ((ContinuousLinearMap.toLinearMap₁₂ (cov.hom cov P y)).compl₂
         ((cov.hom cov P y).flip (σ y) : TangentSpace I y →ₗ[ℝ] V y))) x v‖ ≤
     finrank ℝ E * (2 * c₁ * c₂ * ‖σ x‖ + c₁ ^ 2 *
       (√((cov.projected P).innerCovariantDerivative σ σ x) + 3 * c₁ * ‖σ x‖)) * ‖v‖
-  /-- `tr_g ((∇P) ∘ (∇P)) τ` is differentiable at `x`. -/
+  /-- $`tr_g ((\nabla P) \circ (\nabla P)) \tau` is differentiable at {lean}`x`. -/
   mdiff_trace_other : MDiffAt (T% fun y ↦ LinearMap.BilinMap.metricTrace
     ((ContinuousLinearMap.toLinearMap₁₂ (cov.hom cov P y)).compl₂
       ((cov.hom cov P y).flip (τ y) : TangentSpace I y →ₗ[ℝ] V y))) x
-  /-- The derivative of `tr_g ((∇P) ∘ (∇P)) τ`. -/
+  /-- The derivative of $`tr_g ((\nabla P) \circ (\nabla P)) \tau`. -/
   norm_trace_other : ‖cov (fun y ↦ LinearMap.BilinMap.metricTrace
       ((ContinuousLinearMap.toLinearMap₁₂ (cov.hom cov P y)).compl₂
         ((cov.hom cov P y).flip (τ y) : TangentSpace I y →ₗ[ℝ] V y))) x v‖ ≤
     finrank ℝ E * (2 * c₁ * c₂ * ‖τ x‖ + c₁ ^ 2 *
       (√((cov.projected P).innerCovariantDerivative τ τ x) + 3 * c₁ * ‖τ x‖)) * ‖v‖
-  /-- The derivative of `P (tr_g ((∇P) ∘ (∇P)) τ)`. -/
+  /-- The derivative of $`P (tr_g ((\nabla P) \circ (\nabla P)) \tau)`. -/
   norm_proj_trace_other : ‖cov (fun y ↦ P y (LinearMap.BilinMap.metricTrace
       ((ContinuousLinearMap.toLinearMap₁₂ (cov.hom cov P y)).compl₂
         ((cov.hom cov P y).flip (τ y) : TangentSpace I y →ₗ[ℝ] V y)))) x v‖ ≤
     c₁ * ‖v‖ * (finrank ℝ E * (c₁ ^ 2 * ‖τ x‖)) +
       finrank ℝ E * (2 * c₁ * c₂ * ‖τ x‖ + c₁ ^ 2 *
         (√((cov.projected P).innerCovariantDerivative τ τ x) + 3 * c₁ * ‖τ x‖)) * ‖v‖
-  /-- The derivative of the forcing `ρ`. -/
+  /-- The derivative of the forcing {lean}`ρ`. -/
   norm_forcing : ‖cov ρ x v‖ ≤ K₁ * (√((cov.projected P).innerCovariantDerivative σ σ x) +
     √((cov.projected P).innerCovariantDerivative τ τ x) + ‖σ x‖ + ‖τ x‖) * ‖v‖
-  /-- The derivative of `P ρ`. -/
+  /-- The derivative of $`P \rho`. -/
   norm_proj_forcing : ‖cov (fun y ↦ P y (ρ y)) x v‖ ≤ c₁ * ‖v‖ * (K * (‖σ x‖ + ‖τ x‖)) +
     K₁ * (√((cov.projected P).innerCovariantDerivative σ σ x) +
       √((cov.projected P).innerCovariantDerivative τ τ x) + ‖σ x‖ + ‖τ x‖) * ‖v‖
 
-/-- **The terms shared by the two remainders.** For smooth sections `σ` and `τ`, where `σ` is the
-component whose second derivative enters the remainder, the derivatives along `v` of
-`(∇*∇P) σ`, `tr_g ((∇P) ∘ ∇ᴾσ)`, `tr_g ((∇P) ∘ (∇P)) σ`, `tr_g ((∇P) ∘ (∇P)) τ`, its projection by
-`P`, and of the forcing `ρ` and `P ρ` are bounded through the constants and the norms of `σ`, `τ`
-and their projected derivatives (the fields of `RemainderTermBounds`). -/
+/-- *The terms shared by the two remainders.* For smooth sections {lean}`σ` and {lean}`τ`, where
+{lean}`σ` is the component whose second derivative enters the remainder, the derivatives along
+{lean}`v` of $`(\nabla\cdot\nabla P)(\sigma)`,
+$`\operatorname{tr}_g ((\nabla P) \circ \nabla^P \sigma)`,
+$`tr_g ((\nabla P) \circ (\nabla P)) \sigma`, $`tr_g ((\nabla P) \circ (\nabla P)) \tau`, its
+projection by {lean}`P`, and of the forcing {lean}`ρ` and $`P \rho` are bounded through the
+constants and the norms of {lean}`σ`, {lean}`τ` and their projected derivatives (the fields of
+{name}`RemainderTermBounds`). -/
 private theorem norm_covariantDerivative_remainder_terms_le
     (hP : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] F)) ∞
       (fun y ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun z ↦ V z →L[ℝ] V z) y (P y)))
@@ -559,18 +582,23 @@ private theorem remainder_eq_complement :
     sub_neg_eq_add]
 
 include hPP hPadj hφ hβ hPφ hPβ heq
-/-- **The derivative of the remainder of the canonical component.** Let `P` be a smooth field of
-orthogonal projections, `P φ = φ` and `P β = 0`, and let `χ = φ + β` solve
-`∇*∇χ + (r / 4) (|χ|² - 1) χ + (r / 2) β + ρ = 0` everywhere, with `∇ᵀ` a smooth metric connection
-on the tangent bundle. At a point where `ρ` is differentiable, `|∇P| ≤ c₁`,
-`|(∇_u∇P)(w)| ≤ c₂ |u| |w|`, `|∇*∇P| ≤ c₃`, `|∇(∇*∇P)| ≤ c₄`, `|ρ| ≤ K |χ|` and
-`|∇ρ| ≤ K₁ (|∇ᴾφ| + |∇ᴾβ| + |φ| + |β|)`, the remainder
-`𝔞 = ∇ᴾ*∇ᴾφ - (r / 4) (1 - |φ|² - |β|²) φ` of the projected connection `∇ᴾ` satisfies
+/-- *The derivative of the remainder of the canonical component.* Let {lean}`P` be a smooth field of
+orthogonal projections, $`P \varphi = \varphi` and $`P \beta = 0`, and let $`\chi = \varphi + \beta`
+solve $`\nabla^*\nabla\chi + \frac{r}{4} (|\chi|^2 - 1) \chi + \frac{r}{2} \beta + \rho = 0`
+everywhere, with $`\nabla^T` a smooth metric connection on the tangent bundle. At a point where
+{lean}`ρ` is differentiable, $`|\nabla P| \le c_1`, $`|(\nabla_u\nabla P)(w)| \le c_2 |u| |w|`,
+$`|\nabla\cdot\nabla P| \le c_3`, $`|\nabla(\nabla\cdot\nabla P)| \le c_4`, $`|\rho| \le K |\chi|`
+and $`|\nabla\rho| \le K_1 (|\nabla^P\varphi| + |\nabla^P\beta| + |\varphi| + |\beta|)`, the
+remainder
+$`\mathfrak{a} = \nabla^{P*}\nabla^P\varphi - \frac{r}{4} (1 - |\varphi|^2 - |\beta|^2) \varphi` of
+the projected connection $`\nabla^P` satisfies
 
-`|∇ᴾ𝔞| ≤ 50 (n + 1) Λ³ (|∇ᴾ²β| + |∇ᴾφ| + |∇ᴾβ| + |φ| + |β|)`,  `Λ = 1 + c₁ + c₂ + c₃ + c₄ + K + K₁`,
+$`|\nabla^P\mathfrak{a}| \le 50 (n + 1) \Lambda^3 (|\nabla^{P2}\beta| + |\nabla^P\varphi| + |\nabla^P\beta| + |\varphi| + |\beta|)`,
+$`\Lambda = 1 + c_1 + c_2 + c_3 + c_4 + K + K_1`,
 
-with `n = dim M`, the operator norm of `∇ᴾ𝔞` and the Hilbert–Schmidt norms of `∇ᴾ²β`, `∇ᴾφ`, `∇ᴾβ`.
-The constant does not depend on `r`. -/
+with $`n = \dim M`, the operator norm of $`\nabla^P\mathfrak{a}` and the Hilbert–Schmidt norms of
+$`\nabla^{P2}\beta`, $`\nabla^P\varphi`, $`\nabla^P\beta`. The constant does not depend on
+{lean}`r`. -/
 theorem norm_projected_roughLaplacian_projected_sub_smul_le_canonical
     (hcovT : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) covT)
     (x : M) (hρ : MDiffAt (T% ρ) x) (hP₁ : ‖cov.hom cov P x‖ ≤ c₁) (hc₂ : 0 ≤ c₂)
@@ -622,14 +650,18 @@ theorem norm_projected_roughLaplacian_projected_sub_smul_le_canonical
     (h₄ := t.norm_proj_forcing.trans (by linarith))
     (h₅ := t.norm_proj_trace_other.trans (by linarith)) (h₆ := z.trans_eq (by ring))
 
-/-- **The derivative of the remainder of the complementary component.** Under the hypotheses of
-`TauCeti.SeibergWitten.norm_projected_roughLaplacian_projected_sub_smul_le_canonical`, the remainder
-`𝔟 = ∇ᴾ*∇ᴾβ + (r / 4) (1 + |φ|² + |β|²) β` of the projected connection `∇ᴾ` satisfies
+/-- *The derivative of the remainder of the complementary component.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.norm_projected_roughLaplacian_projected_sub_smul_le_canonical`, the
+remainder
+$`\mathfrak{b} = \nabla^{P*}\nabla^P\beta + \frac{r}{4} (1 + |\varphi|^2 + |\beta|^2) \beta` of the
+projected connection $`\nabla^P` satisfies
 
-`|∇ᴾ𝔟| ≤ 50 (n + 1) Λ³ (|∇ᴾ²φ| + |∇ᴾφ| + |∇ᴾβ| + |φ| + |β|)`,  `Λ = 1 + c₁ + c₂ + c₃ + c₄ + K + K₁`,
+$`|\nabla^P\mathfrak{b}| \le 50 (n + 1) \Lambda^3 (|\nabla^{P2}\varphi| + |\nabla^P\varphi| + |\nabla^P\beta| + |\varphi| + |\beta|)`,
+$`\Lambda = 1 + c_1 + c_2 + c_3 + c_4 + K + K_1`,
 
-with `n = dim M`, the operator norm of `∇ᴾ𝔟` and the Hilbert–Schmidt norms of `∇ᴾ²φ`, `∇ᴾφ`, `∇ᴾβ`.
-The constant does not depend on `r`. -/
+with $`n = \dim M`, the operator norm of $`\nabla^P\mathfrak{b}` and the Hilbert–Schmidt norms of
+$`\nabla^{P2}\varphi`, $`\nabla^P\varphi`, $`\nabla^P\beta`. The constant does not depend on
+{lean}`r`. -/
 theorem norm_projected_roughLaplacian_projected_add_smul_le_complement
     (hcovT : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) covT)
     (x : M) (hρ : MDiffAt (T% ρ) x) (hP₁ : ‖cov.hom cov P x‖ ≤ c₁) (hc₂ : 0 ≤ c₂)

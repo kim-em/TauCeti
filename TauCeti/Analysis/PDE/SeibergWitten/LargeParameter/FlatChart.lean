@@ -6,73 +6,84 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PDE.SeibergWitten.FlatWeitzenbock
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projected Weitzenböck equations in a flat chart
 
-Let `χ` be the normalized spinor of a solution of Taubes's large-parameter Seiberg–Witten equations
-on a flat chart of an oriented four-space `V`, a `C²` field of positive half-spinors solving the
-Dirac equation `D χ = 0` for the connection `d + i b`, whose real curvature `F = -db` satisfies
+Let $`\chi` be the normalized spinor of a solution of Taubes's large-parameter Seiberg–Witten
+equations on a flat chart of an oriented four-space $`V`, a $`C^2` field of positive half-spinors
+solving the Dirac equation $`D \chi = 0` for the connection $`d + i b`, whose real curvature
+$`F = -db` satisfies
 
-`F + ⋆F = (r / 4) ω - r q(χ) - η`
+$`F + \star F = (r / 4) \omega - r q(\chi) - \eta`
 
-at the point `x`, with `ω` self-dual of norm `√2`. Taubes splits `χ = φ + β` along the two
-eigenlines of the Clifford action of `ω`, `φ = P_α χ` and `β = P_β χ`, where `P_α` is
-`TauCeti.SeibergWitten.cliffordProjection o ρ ω` and `P_β = 1 - P_α` is
-`cliffordProjection o ρ (-ω)`. In the flat chart both projections are constant, so they commute with
-the covariant derivative, and projecting the forced Weitzenböck equation
-`∇*∇χ + (r / 4) (|χ|² - 1) χ + (r / 2) β + C(iη) χ / 2 = 0`
-(`TauCeti.SeibergWitten.sum_covariantDeriv_eq_of_add_hodgeStar_eq`) gives the two projected
-equations, with `∑ₖ ∇_{eₖ} ∇_{eₖ} = -∇*∇` in an orthonormal basis `(eₖ)`:
+at the point $`x`, with $`\omega` self-dual of norm $`\sqrt{2}`. Taubes splits
+$`\chi = \varphi + \beta` along the two eigenlines of the Clifford action of $`\omega`,
+$`\varphi = P_{\alpha} \chi` and $`\beta = P_{\beta} \chi`, where $`P_{\alpha}` is
+$`\operatorname{cliffordProjection}(o, \rho, \omega)` and $`P_{\beta} = 1 - P_{\alpha}` is
+$`\operatorname{cliffordProjection}(o, \rho, -\omega)`. In the flat chart both projections are
+constant, so they commute with the covariant derivative, and projecting the forced Weitzenböck
+equation
+$`\nabla^*\nabla \chi + (r / 4) (|\chi|^2 - 1) \chi + (r / 2) \beta + C(i\eta) \chi / 2 = 0`
+({name}`TauCeti.SeibergWitten.sum_covariantDeriv_eq_of_add_hodgeStar_eq`) gives the two projected
+equations, with $`\sum_k \nabla_{e_k} \nabla_{e_k} = -\nabla^*\nabla` in an orthonormal basis
+$`(e_k)`:
 
-`∑ₖ ∇_{eₖ} ∇_{eₖ} φ = (r / 4) (|χ|² - 1) φ + P_α C(iη) χ / 2`
-(`TauCeti.SeibergWitten.sum_covariantDeriv_cliffordProjection_eq_of_add_hodgeStar_eq`),
-`∑ₖ ∇_{eₖ} ∇_{eₖ} β = (r / 4) (|χ|² + 1) β + P_β C(iη) χ / 2`
-(`TauCeti.SeibergWitten.sum_covariantDeriv_cliffordProjection_neg_eq_of_add_hodgeStar_eq`).
+$`\sum_k \nabla_{e_k} \nabla_{e_k} \varphi = (r / 4) (|\chi|^2 - 1) \varphi + P_{\alpha} C(i\eta) \chi / 2`
+({forward}`TauCeti.SeibergWitten.sum_covariantDeriv_cliffordProjection_eq_of_add_hodgeStar_eq`),
+$`\sum_k \nabla_{e_k} \nabla_{e_k} \beta = (r / 4) (|\chi|^2 + 1) \beta + P_{\beta} C(i\eta) \chi / 2`
+({forward}`TauCeti.SeibergWitten.sum_covariantDeriv_cliffordProjection_neg_eq_of_add_hodgeStar_eq`).
 
-The term `(r / 2) β` drops out of the first equation and doubles the constant of the second: this is
-where the asymmetry between the two lines of `W⁺` enters. Pairing with `φ` and `β`, with
-`Δ |σ|² / 2 = Re ⟪σ, ∑ₖ ∇_{eₖ} ∇_{eₖ} σ⟫ + ∑ₖ |∇_{eₖ} σ|²`
-(`TauCeti.SeibergWitten.laplacian_norm_sq_eq`) for the Euclidean Laplacian `Δ = div ∘ grad`, gives
-the exact identities
+The term $`(r / 2) \beta` drops out of the first equation and doubles the constant of the second:
+this is where the asymmetry between the two lines of $`W^+` enters. Pairing with $`\varphi` and
+$`\beta`, with
+$`\Delta |\sigma|^2 / 2 = \operatorname{Re} \langle \sigma, \sum_k \nabla_{e_k} \nabla_{e_k} \sigma \rangle + \sum_k |\nabla_{e_k} \sigma|^2`
+({name}`TauCeti.SeibergWitten.laplacian_norm_sq_eq`) for the Euclidean Laplacian
+$`\Delta = \operatorname{div} \circ \operatorname{grad}`, gives the exact identities
 
-`Δ |φ|² / 2 = ∑ₖ |∇_{eₖ} φ|² + (r / 4) (|χ|² - 1) |φ|² + Re ⟪φ, C(iη) χ⟫ / 2`,
-`Δ |β|² / 2 = ∑ₖ |∇_{eₖ} β|² + (r / 4) (|χ|² + 1) |β|² + Re ⟪β, C(iη) χ⟫ / 2`,
+$`\Delta |\varphi|^2 / 2 = \sum_k |\nabla_{e_k} \varphi|^2 + (r / 4) (|\chi|^2 - 1) |\varphi|^2 + \operatorname{Re} \langle \varphi, C(i\eta) \chi \rangle / 2`,
+$`\Delta |\beta|^2 / 2 = \sum_k |\nabla_{e_k} \beta|^2 + (r / 4) (|\chi|^2 + 1) |\beta|^2 + \operatorname{Re} \langle \beta, C(i\eta) \chi \rangle / 2`,
 
-and, since `|χ|² = |φ|² + |β|²` and `|Re ⟪σ, C(iη) χ⟫| ≤ √2 |η| |χ| |σ|`
-(`TauCeti.SeibergWitten.abs_re_inner_cliffordRestriction_apply_le`), Taubes's two projected
-inequalities, with a constant `√2 |η| / 2` independent of `r`:
+and, since $`|\chi|^2 = |\varphi|^2 + |\beta|^2` and
+$`|\operatorname{Re} \langle \sigma, C(i\eta) \chi \rangle| \le \sqrt{2} |\eta| |\chi| |\sigma|`
+({name}`TauCeti.SeibergWitten.abs_re_inner_cliffordRestriction_apply_le`), Taubes's two projected
+inequalities, with a constant $`\sqrt{2} |\eta| / 2` independent of $`r`:
 
-`|-Δ |φ|² / 2 + ∑ₖ |∇_{eₖ} φ|² + (r / 4) (|φ|² + |β|² - 1) |φ|²| ≤ (√2 / 2) |η| |φ| (|φ| + |β|)`,
-`|-Δ |β|² / 2 + ∑ₖ |∇_{eₖ} β|² + (r / 4) (|φ|² + |β|² + 1) |β|²| ≤ (√2 / 2) |η| |β| (|φ| + |β|)`.
+$`|-\Delta |\varphi|^2 / 2 + \sum_k |\nabla_{e_k} \varphi|^2 + (r / 4) (|\varphi|^2 + |\beta|^2 - 1) |\varphi|^2| \le (\sqrt{2} / 2) |\eta| |\varphi| (|\varphi| + |\beta|)`,
+$`|-\Delta |\beta|^2 / 2 + \sum_k |\nabla_{e_k} \beta|^2 + (r / 4) (|\varphi|^2 + |\beta|^2 + 1) |\beta|^2| \le (\sqrt{2} / 2) |\eta| |\beta| (|\varphi| + |\beta|)`.
 
 These are the inequalities that the coarse bounds take as hypotheses, here derived from the
 equations in a flat chart. In the Euclidean setting of the vacuum decay estimate
-`TauCeti.SeibergWitten.one_sub_sq_le_div_add_mul_exp`, the inequality for `φ` gives its hypothesis
-`hW` with `a = |φ|`, `b = |β|` and `da² = ∑ₖ |∇_{eₖ} φ|²` (for `φ = α u₀` with `u₀` a constant unit
-spinor, `∑ₖ |∇_{eₖ} φ|² = ∑ₖ |∇_{eₖ} α|²`), any `db ≥ 0` and any constant `C ≥ √2 |η| / 2`.
-On a curved manifold the projections are not parallel and their derivatives couple the two
-equations; that case, starting from the vector equation, is
-`TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.Projected.Weitzenbock`.
+{name (scope := "TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.VacuumDecay")}`TauCeti.SeibergWitten.one_sub_sq_le_div_add_mul_exp`,
+the inequality for $`\varphi` gives its hypothesis hW with $`a = |\varphi|`, $`b = |\beta|` and
+$`da^2 = \sum_k |\nabla_{e_k} \varphi|^2` (for $`\varphi = \alpha u_0` with $`u_0` a constant unit
+spinor, $`\sum_k |\nabla_{e_k} \varphi|^2 = \sum_k |\nabla_{e_k} \alpha|^2`), any $`db \ge 0` and
+any constant $`C \ge \sqrt{2} |\eta| / 2`. On a curved manifold the projections are not parallel and
+their derivatives couple the two equations; that case, starting from the vector equation, is
+{module -checked}`TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.Projected.Weitzenbock`.
 
 ## Main results
 
-All in the namespace `TauCeti.SeibergWitten`:
+All in the namespace TauCeti.SeibergWitten:
 
-* `sum_covariantDeriv_cliffordProjection_eq_of_add_hodgeStar_eq`,
-  `sum_covariantDeriv_cliffordProjection_neg_eq_of_add_hodgeStar_eq`: the projected equations for
-  `φ` and `β`.
-* `laplacian_norm_sq_cliffordProjection_eq_of_add_hodgeStar_eq`,
-  `laplacian_norm_sq_cliffordProjection_neg_eq_of_add_hodgeStar_eq`: the identities for `Δ |φ|²`
-  and `Δ |β|²`.
-* `abs_neg_laplacian_norm_sq_div_two_add_le_canonical`,
-  `abs_neg_laplacian_norm_sq_div_two_add_le_complement`: Taubes's projected inequalities.
+* {forward (full := TauCeti.SeibergWitten.sum_covariantDeriv_cliffordProjection_eq_of_add_hodgeStar_eq)}`sum_covariantDeriv_cliffordProjection_eq_of_add_hodgeStar_eq`,
+  {forward (full := TauCeti.SeibergWitten.sum_covariantDeriv_cliffordProjection_neg_eq_of_add_hodgeStar_eq)}`sum_covariantDeriv_cliffordProjection_neg_eq_of_add_hodgeStar_eq`:
+  the projected equations for $`\varphi` and $`\beta`.
+* {forward (full := TauCeti.SeibergWitten.laplacian_norm_sq_cliffordProjection_eq_of_add_hodgeStar_eq)}`laplacian_norm_sq_cliffordProjection_eq_of_add_hodgeStar_eq`,
+  {forward (full := TauCeti.SeibergWitten.laplacian_norm_sq_cliffordProjection_neg_eq_of_add_hodgeStar_eq)}`laplacian_norm_sq_cliffordProjection_neg_eq_of_add_hodgeStar_eq`:
+  the identities for $`\Delta |\varphi|^2` and $`\Delta |\beta|^2`.
+* {forward (full := TauCeti.SeibergWitten.abs_neg_laplacian_norm_sq_div_two_add_le_canonical)}`abs_neg_laplacian_norm_sq_div_two_add_le_canonical`,
+  {forward (full := TauCeti.SeibergWitten.abs_neg_laplacian_norm_sq_div_two_add_le_complement)}`abs_neg_laplacian_norm_sq_div_two_add_le_complement`:
+  Taubes's projected inequalities.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, §1(d) and Section 2.
-* C. H. Taubes, *The Seiberg–Witten invariants and symplectic forms*, Math. Res. Lett. 1 (1994),
+* C. H. Taubes, _The Seiberg–Witten invariants and symplectic forms_, Math. Res. Lett. 1 (1994),
   809–822.
 -/
 
@@ -102,8 +113,9 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Fact (fin
 /-! ### The rough Laplacian of a field of positive spinors -/
 
 include hQ hρ h₂ in
-/-- The forced Weitzenböck equation for a field of positive half-spinors, as an identity in `W⁺`:
-`∑ₖ ∇_{eₖ} ∇_{eₖ} χ = (r / 4) (|χ|² - 1) χ + (r / 2) P_β χ + C(iη) χ / 2`. -/
+/-- The forced Weitzenböck equation for a field of positive half-spinors, as an identity in $`W^+`:
+$`\sum_k \nabla_{e_k} \nabla_{e_k} \chi = (r / 4) (|\chi|^2 - 1) \chi + (r / 2) P_{\beta} \chi + C(i\eta) \chi / 2`.
+-/
 private theorem sum_covariantDeriv_eq_of_add_hodgeStar_eq_positiveHalfSpinors
     (hχ : ContDiffAt ℝ 2 χ x) (hb : DifferentiableAt ℝ b x)
     (hD : flatDirac ρ b (fun y ↦ (χ y : W)) =ᶠ[𝓝 x] 0) {r : ℝ} {η : ⋀[ℝ]^2 V}
@@ -127,12 +139,14 @@ private theorem sum_covariantDeriv_eq_of_add_hodgeStar_eq_positiveHalfSpinors
 /-! ### The projected equations -/
 
 include hQ hρ h₂ hω hω₂ in
-/-- **The projected Weitzenböck equation for the canonical component.** Let `χ` be a `C²` field of
-positive half-spinors solving the Dirac equation near `x`, whose curvature `F = -db` satisfies
-`F + ⋆F = (r / 4) ω - r q(χ) - η` at `x`, with `ω` self-dual of norm `√2`. Then its component
-`φ = P_α χ` on the canonical line satisfies, at `x`, in any orthonormal basis,
+/-- *The projected Weitzenböck equation for the canonical component.* Let {lean}`χ` be a $`C^2`
+field of positive half-spinors solving the Dirac equation near {lean}`x`, whose curvature $`F = -db`
+satisfies $`F + \star F = (r / 4) \omega - r q(\chi) - \eta` at {lean}`x`, with {lean}`ω` self-dual
+of norm $`\sqrt{2}`. Then its component $`\varphi = P_{\alpha} \chi` on the canonical line
+satisfies, at {lean}`x`, in any orthonormal basis,
 
-`∑ₖ ∇_{eₖ} ∇_{eₖ} φ = (r / 4) (|χ|² - 1) φ + P_α C(iη) χ / 2`. -/
+$`\sum_k \nabla_{e_k} \nabla_{e_k} \varphi = (r / 4) (|\chi|^2 - 1) \varphi + P_{\alpha} C(i\eta) \chi / 2`.
+-/
 theorem sum_covariantDeriv_cliffordProjection_eq_of_add_hodgeStar_eq
     (hχ : ContDiffAt ℝ 2 χ x) (hb : DifferentiableAt ℝ b x)
     (hD : flatDirac ρ b (fun y ↦ (χ y : W)) =ᶠ[𝓝 x] 0) {r : ℝ} {η : ⋀[ℝ]^2 V}
@@ -150,11 +164,13 @@ theorem sum_covariantDeriv_cliffordProjection_eq_of_add_hodgeStar_eq
     cliffordProjection_cliffordProjection_neg_apply o ρ hQ hkl hω hω₂, smul_zero, add_zero]
 
 include hQ hρ h₂ hω hω₂ in
-/-- **The projected Weitzenböck equation for the complementary component.** Under the hypotheses of
-`TauCeti.SeibergWitten.sum_covariantDeriv_cliffordProjection_eq_of_add_hodgeStar_eq`, the component
-`β = P_β χ` of `χ` on the complementary line satisfies, at `x`, in any orthonormal basis,
+/-- *The projected Weitzenböck equation for the complementary component.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.sum_covariantDeriv_cliffordProjection_eq_of_add_hodgeStar_eq`, the
+component $`\beta = P_{\beta} \chi` of {lean}`χ` on the complementary line satisfies, at {lean}`x`,
+in any orthonormal basis,
 
-`∑ₖ ∇_{eₖ} ∇_{eₖ} β = (r / 4) (|χ|² + 1) β + P_β C(iη) χ / 2`. -/
+$`\sum_k \nabla_{e_k} \nabla_{e_k} \beta = (r / 4) (|\chi|^2 + 1) \beta + P_{\beta} C(i\eta) \chi / 2`.
+-/
 theorem sum_covariantDeriv_cliffordProjection_neg_eq_of_add_hodgeStar_eq
     (hχ : ContDiffAt ℝ 2 χ x) (hb : DifferentiableAt ℝ b x)
     (hD : flatDirac ρ b (fun y ↦ (χ y : W)) =ᶠ[𝓝 x] 0) {r : ℝ} {η : ⋀[ℝ]^2 V}
@@ -172,11 +188,13 @@ theorem sum_covariantDeriv_cliffordProjection_neg_eq_of_add_hodgeStar_eq
     cliffordProjection_neg_cliffordProjection_neg_apply o ρ hQ hkl hω hω₂]
   module
 
-/-! ### The Laplacians of `|φ|²` and `|β|²` -/
+/-! ### The Laplacians of $`|\varphi|^2` and $`|\beta|^2` -/
 
 include hρ in
-/-- Pairing the projected equation with its own component: for a projection `P` fixing `σ = P ψ`,
-self-adjoint by `hρ`, `Re ⟪σ, c σ + P z / 2⟫ = c |σ|² + Re ⟪σ, z⟫ / 2`. -/
+/-- Pairing the projected equation with its own component: for a projection $`P` fixing
+$`\sigma = P \psi`, self-adjoint by {lean}`hρ`,
+$`\operatorname{Re} \langle \sigma, c \sigma + P z / 2 \rangle = c |\sigma|^2 + \operatorname{Re} \langle \sigma, z \rangle / 2`.
+-/
 private theorem re_inner_smul_add_smul_cliffordProjection {ω' : ⋀[ℝ]^2 V}
     {σ : positiveHalfSpinors o ρ} (hσ : cliffordProjection o ρ ω' σ = σ) (c : ℝ)
     (z : positiveHalfSpinors o ρ) :
@@ -191,11 +209,12 @@ private theorem re_inner_smul_add_smul_cliffordProjection {ω' : ⋀[ℝ]^2 V}
   ring
 
 include hQ hρ h₂ hω hω₂ in
-/-- **The Laplacian of `|φ|²` for the canonical component.** Under the hypotheses of
-`TauCeti.SeibergWitten.sum_covariantDeriv_cliffordProjection_eq_of_add_hodgeStar_eq`, the component
-`φ = P_α χ` satisfies, at `x`, in any orthonormal basis,
+/-- *The Laplacian of $`|\varphi|^2` for the canonical component.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.sum_covariantDeriv_cliffordProjection_eq_of_add_hodgeStar_eq`, the
+component $`\varphi = P_{\alpha} \chi` satisfies, at {lean}`x`, in any orthonormal basis,
 
-`Δ |φ|² / 2 = ∑ₖ |∇_{eₖ} φ|² + (r / 4) (|χ|² - 1) |φ|² + Re ⟪φ, C(iη) χ⟫ / 2`. -/
+$`\Delta |\varphi|^2 / 2 = \sum_k |\nabla_{e_k} \varphi|^2 + (r / 4) (|\chi|^2 - 1) |\varphi|^2 + \operatorname{Re} \langle \varphi, C(i\eta) \chi \rangle / 2`.
+-/
 theorem laplacian_norm_sq_cliffordProjection_eq_of_add_hodgeStar_eq
     (hχ : ContDiffAt ℝ 2 χ x) (hb : DifferentiableAt ℝ b x)
     (hD : flatDirac ρ b (fun y ↦ (χ y : W)) =ᶠ[𝓝 x] 0) {r : ℝ} {η : ⋀[ℝ]^2 V}
@@ -217,11 +236,12 @@ theorem laplacian_norm_sq_cliffordProjection_eq_of_add_hodgeStar_eq
   ring
 
 include hQ hρ h₂ hω hω₂ in
-/-- **The Laplacian of `|β|²` for the complementary component.** Under the hypotheses of
-`TauCeti.SeibergWitten.sum_covariantDeriv_cliffordProjection_eq_of_add_hodgeStar_eq`, the component
-`β = P_β χ` satisfies, at `x`, in any orthonormal basis,
+/-- *The Laplacian of $`|\beta|^2` for the complementary component.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.sum_covariantDeriv_cliffordProjection_eq_of_add_hodgeStar_eq`, the
+component $`\beta = P_{\beta} \chi` satisfies, at {lean}`x`, in any orthonormal basis,
 
-`Δ |β|² / 2 = ∑ₖ |∇_{eₖ} β|² + (r / 4) (|χ|² + 1) |β|² + Re ⟪β, C(iη) χ⟫ / 2`. -/
+$`\Delta |\beta|^2 / 2 = \sum_k |\nabla_{e_k} \beta|^2 + (r / 4) (|\chi|^2 + 1) |\beta|^2 + \operatorname{Re} \langle \beta, C(i\eta) \chi \rangle / 2`.
+-/
 theorem laplacian_norm_sq_cliffordProjection_neg_eq_of_add_hodgeStar_eq
     (hχ : ContDiffAt ℝ 2 χ x) (hb : DifferentiableAt ℝ b x)
     (hD : flatDirac ρ b (fun y ↦ (χ y : W)) =ᶠ[𝓝 x] 0) {r : ℝ} {η : ⋀[ℝ]^2 V}
@@ -246,8 +266,10 @@ theorem laplacian_norm_sq_cliffordProjection_neg_eq_of_add_hodgeStar_eq
 
 include hQ hρ in
 /-- From a projected identity to a projected inequality: if
-`L / 2 = S + c |σ|² + Re ⟪σ, C(iη) ψ⟫ / 2`, then, since `|ψ| ≤ |P_α ψ| + |P_β ψ|`,
-`|-L / 2 + S + c |σ|²| ≤ (√2 / 2) |η| |σ| (|P_α ψ| + |P_β ψ|)`. -/
+$`L / 2 = S + c |\sigma|^2 + \operatorname{Re} \langle \sigma, C(i\eta) \psi \rangle / 2`, then,
+since $`|\psi| \le |P_{\alpha} \psi| + |P_{\beta} \psi|`,
+$`|-L / 2 + S + c |\sigma|^2| \le (\sqrt{2} / 2) |\eta| |\sigma| (|P_{\alpha} \psi| + |P_{\beta} \psi|)`.
+-/
 private theorem abs_neg_div_two_add_le_of_eq {L S c : ℝ} {η : ⋀[ℝ]^2 V}
     {σ ψ : positiveHalfSpinors o ρ}
     (h : L / 2 = S + c * ‖σ‖ ^ 2 + (⟪σ, cliffordRestriction o ρ η ψ⟫_ℂ).re / 2) :
@@ -267,13 +289,14 @@ private theorem abs_neg_div_two_add_le_of_eq {L S c : ℝ} {η : ⋀[ℝ]^2 V}
   linarith
 
 include hQ hρ h₂ hω hω₂ in
-/-- **Taubes's projected inequality for the canonical component.** Under the hypotheses of
-`TauCeti.SeibergWitten.sum_covariantDeriv_cliffordProjection_eq_of_add_hodgeStar_eq`, the
-components `φ = P_α χ` and `β = P_β χ` satisfy, at `x`, in any orthonormal basis,
+/-- *Taubes's projected inequality for the canonical component.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.sum_covariantDeriv_cliffordProjection_eq_of_add_hodgeStar_eq`, the
+components $`\varphi = P_{\alpha} \chi` and $`\beta = P_{\beta} \chi` satisfy, at {lean}`x`, in any
+orthonormal basis,
 
-`|-Δ |φ|² / 2 + ∑ₖ |∇_{eₖ} φ|² + (r / 4) (|φ|² + |β|² - 1) |φ|²| ≤ (√2 / 2) |η| |φ| (|φ| + |β|)`.
+$`|-\Delta |\varphi|^2 / 2 + \sum_k |\nabla_{e_k} \varphi|^2 + (r / 4) (|\varphi|^2 + |\beta|^2 - 1) |\varphi|^2| \le (\sqrt{2} / 2) |\eta| |\varphi| (|\varphi| + |\beta|)`.
 
-The constant `√2 |η| / 2` does not depend on `r`. -/
+The constant $`\sqrt{2} |\eta| / 2` does not depend on {lean}`r`. -/
 theorem abs_neg_laplacian_norm_sq_div_two_add_le_canonical
     (hχ : ContDiffAt ℝ 2 χ x) (hb : DifferentiableAt ℝ b x)
     (hD : flatDirac ρ b (fun y ↦ (χ y : W)) =ᶠ[𝓝 x] 0) {r : ℝ} {η : ⋀[ℝ]^2 V}
@@ -293,13 +316,14 @@ theorem abs_neg_laplacian_norm_sq_div_two_add_le_canonical
       e)
 
 include hQ hρ h₂ hω hω₂ in
-/-- **Taubes's projected inequality for the complementary component.** Under the hypotheses of
-`TauCeti.SeibergWitten.sum_covariantDeriv_cliffordProjection_eq_of_add_hodgeStar_eq`, the
-components `φ = P_α χ` and `β = P_β χ` satisfy, at `x`, in any orthonormal basis,
+/-- *Taubes's projected inequality for the complementary component.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.sum_covariantDeriv_cliffordProjection_eq_of_add_hodgeStar_eq`, the
+components $`\varphi = P_{\alpha} \chi` and $`\beta = P_{\beta} \chi` satisfy, at {lean}`x`, in any
+orthonormal basis,
 
-`|-Δ |β|² / 2 + ∑ₖ |∇_{eₖ} β|² + (r / 4) (|φ|² + |β|² + 1) |β|²| ≤ (√2 / 2) |η| |β| (|φ| + |β|)`.
+$`|-\Delta |\beta|^2 / 2 + \sum_k |\nabla_{e_k} \beta|^2 + (r / 4) (|\varphi|^2 + |\beta|^2 + 1) |\beta|^2| \le (\sqrt{2} / 2) |\eta| |\beta| (|\varphi| + |\beta|)`.
 
-The constant `√2 |η| / 2` does not depend on `r`. -/
+The constant $`\sqrt{2} |\eta| / 2` does not depend on {lean}`r`. -/
 theorem abs_neg_laplacian_norm_sq_div_two_add_le_complement
     (hχ : ContDiffAt ℝ 2 χ x) (hb : DifferentiableAt ℝ b x)
     (hD : flatDirac ρ b (fun y ↦ (χ y : W)) =ᶠ[𝓝 x] 0) {r : ℝ} {η : ⋀[ℝ]^2 V}

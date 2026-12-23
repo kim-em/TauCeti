@@ -11,55 +11,62 @@ public import TauCeti.Geometry.Manifold.Riemannian.VolumeForm.Measure
 import TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.Curvature
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Regularity
 import TauCeti.Geometry.Manifold.Riemannian.FormMetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Chern identity and the `L¹` defect bound at large parameter
+# The Chern identity and the $`L^1` defect bound at large parameter
 
-On a closed symplectic four-manifold `X` Taubes perturbs the Seiberg–Witten curvature equation by
-a large multiple `r` of the symplectic form `ω`, which is self-dual for a compatible metric. A
-solution has normalized spinor `χ = α u₀ + β` and a connection `a` on the line `E`. At each point,
-the `ω`-component of the curvature equation for the real two-form `F = i F_a` reads
+On a closed symplectic four-manifold $`X` Taubes perturbs the Seiberg–Witten curvature equation by a
+large multiple $`r` of the symplectic form $`\omega`, which is self-dual for a compatible metric. A
+solution has normalized spinor $`\chi = \alpha u_0 + \beta` and a connection $`a` on the line $`E`.
+At each point, the $`\omega`-component of the curvature equation for the real two-form $`F = i F_a`
+reads
 
-`⟨ω, F⟩ / 2 = (r / 8) (1 - |α|² + |β|²) - ⟨ω, η⟩ / 4`,
+$`\langle\omega, F\rangle / 2 = (r / 8) (1 - |\alpha|^2 + |\beta|^2) - \langle\omega, \eta\rangle / 4`,
 
-where `η` is the perturbation (`TauCeti.SeibergWitten.inner_div_two_eq_of_add_hodgeStar_eq`).
-Integrated over `X`, the left side does not depend on the solution: `F` is closed and its de Rham
-class is `2π c₁(E)`, so by Chern–Weil theory `∫_X ⟨F, ω⟩ vol = ∫_X F ∧ ω` is the cohomological
-pairing `⟨[F] ∪ [ω], [X]⟩`
-(`TauCeti.SmoothForm.integralTopForm_inner_smul_riemannianVolumeForm_eq_poincarePairing`). This
-gives the **Chern identity**
+where $`\eta` is the perturbation
+({name}`TauCeti.SeibergWitten.inner_div_two_eq_of_add_hodgeStar_eq`). Integrated over $`X`, the left
+side does not depend on the solution: $`F` is closed and its de Rham class is $`2\pi c_1(E)`, so by
+Chern–Weil theory $`\int_X \langle F, \omega\rangle \operatorname{vol} = \int_X F \land \omega` is
+the cohomological pairing $`\langle[F] \cup [\omega], [X]\rangle`
+({name}`TauCeti.SmoothForm.integralTopForm_inner_smul_riemannianVolumeForm_eq_poincarePairing`).
+This gives the *Chern identity*
 
-`r ∫_X (1 - |α|² + |β|²) vol = 4 ⟨[F] ∪ [ω], [X]⟩ + 2 ∫_X ⟨ω, η⟩ vol`
+$`r \int_X (1 - |\alpha|^2 + |\beta|^2) \operatorname{vol} = 4 \langle[F] \cup [\omega], [X]\rangle + 2 \int_X \langle\omega, \eta\rangle \operatorname{vol}`
 
-(`TauCeti.SeibergWitten.mul_integralTopForm_one_sub_add_eq`). Combined with the pointwise bound
-`|α|² + |β|² ≤ 1 + C / r`, which gives `r |1 - |α|² - |β|²| ≤ r (1 - |α|² + |β|²) + 2 C`
-(`TauCeti.SeibergWitten.mul_abs_one_sub_sub_le`), it yields Taubes's **`L¹` defect bound**
+({forward}`TauCeti.SeibergWitten.mul_integralTopForm_one_sub_add_eq`). Combined with the pointwise
+bound $`|\alpha|^2 + |\beta|^2 \le 1 + C / r`, which gives
+$`r |1 - |\alpha|^2 - |\beta|^2| \le r (1 - |\alpha|^2 + |\beta|^2) + 2 C`
+({name}`TauCeti.SeibergWitten.mul_abs_one_sub_sub_le`), it yields Taubes's *$`L^1` defect bound*
 
-`r ∫_X |1 - |χ|²| vol ≤ 4 ⟨[F] ∪ [ω], [X]⟩ + 2 ∫_X ⟨ω, η⟩ vol + 2 C Vol(X)`
+$`r \int_X |1 - |\chi|^2| \operatorname{vol} \le 4 \langle[F] \cup [\omega], [X]\rangle + 2 \int_X \langle\omega, \eta\rangle \operatorname{vol} + 2 C \operatorname{Vol}(X)`
 
-(`TauCeti.SeibergWitten.mul_integralTopForm_abs_one_sub_sub_le`). The right side depends only on
-the class of `F`, the perturbation and the constant `C`, not on `r` or on the solution. The
-large-parameter estimates take this bound as a hypothesis, stated there for an abstract finite
-measure, for instance in `TauCeti.SeibergWitten.integral_le_of_le_mul_max_one_sub`.
+({forward}`TauCeti.SeibergWitten.mul_integralTopForm_abs_one_sub_sub_le`). The right side depends
+only on the class of $`F`, the perturbation and the constant $`C`, not on $`r` or on the solution.
+The large-parameter estimates take this bound as a hypothesis, stated there for an abstract finite
+measure, for instance in
+{name (scope := "TauCeti.Analysis.PDE.SeibergWitten.CoarseBounds")}`TauCeti.SeibergWitten.integral_le_of_le_mul_max_one_sub`.
 
-The statements take the pointwise squared norms `s = |α|²` and `t = |β|²` as functions on `X`,
-the `ω`-component of the curvature equation as a pointwise hypothesis, and the de Rham class of
-`F` through the Poincaré pairing `TauCeti.poincarePairing`. The symplectic form only enters as a
-compactly supported closed self-dual two-form; its normalization `|ω| = √2` is part of the
-pointwise identity.
+The statements take the pointwise squared norms $`s = |\alpha|^2` and $`t = |\beta|^2` as functions
+on $`X`, the $`\omega`-component of the curvature equation as a pointwise hypothesis, and the de
+Rham class of $`F` through the Poincaré pairing {name}`TauCeti.poincarePairing`. The symplectic form
+only enters as a compactly supported closed self-dual two-form; its normalization
+$`|\omega| = \sqrt{2}` is part of the pointwise identity.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.mul_integralTopForm_one_sub_add_eq`: the Chern identity.
-* `TauCeti.SeibergWitten.mul_integralTopForm_abs_one_sub_sub_le`: the `L¹` defect bound.
-* `TauCeti.SeibergWitten.mul_integral_abs_one_sub_sub_le`: the `L¹` defect bound against the
-  Riemannian volume measure, for `s = |α|²` and `t = |β|²`.
+* {forward}`TauCeti.SeibergWitten.mul_integralTopForm_one_sub_add_eq`: the Chern identity.
+* {forward}`TauCeti.SeibergWitten.mul_integralTopForm_abs_one_sub_sub_le`: the $`L^1` defect bound.
+* {forward}`TauCeti.SeibergWitten.mul_integral_abs_one_sub_sub_le`: the $`L^1` defect bound against
+  the Riemannian volume measure, for $`s = |\alpha|^2` and $`t = |\beta|^2`.
 
 ## References
 
-* C. H. Taubes, *The Seiberg–Witten invariants and symplectic forms*, Math. Res. Lett. 1 (1994),
+* C. H. Taubes, _The Seiberg–Witten invariants and symplectic forms_, Math. Res. Lett. 1 (1994),
   809–822.
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 2.
 -/
 
@@ -80,16 +87,19 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   (o : Manifold.Orientation I M (Fin (2 + 2))) {ω F η : SmoothForm I M ℝ 2} {s t : M → ℝ}
   {r : ℝ}
 
-/-- **The Chern identity for the large-parameter curvature equation.** Let `ω` be a compactly
-supported closed self-dual two-form on an oriented boundaryless Riemannian four-manifold, `F` a
-closed two-form and `η` a two-form, and suppose that the `ω`-component of the large-parameter
-curvature equation `⟨ω, F⟩ / 2 = (r / 8) (1 - s + t) - ⟨ω, η⟩ / 4` holds at every point. Then
+/-- *The Chern identity for the large-parameter curvature equation.* Let {lean}`ω` be a compactly
+supported closed self-dual two-form on an oriented boundaryless Riemannian four-manifold, {lean}`F`
+a closed two-form and {lean}`η` a two-form, and suppose that the {lean}`ω`-component of the
+large-parameter curvature equation
+$`\langle\omega, F\rangle / 2 = (r / 8) (1 - s + t) - \langle\omega, \eta\rangle / 4` holds at every
+point. Then
 
-`r ∫_M (1 - s + t) vol = 4 ⟨[F], [ω]⟩ + 2 ∫_M ⟨ω, η⟩ vol`,
+$`r \int_M (1 - s + t) \operatorname{vol} = 4 \langle[F], [\omega]\rangle + 2 \int_M \langle\omega, \eta\rangle \operatorname{vol}`,
 
-where `⟨[F], [ω]⟩ = ∫_M F ∧ ω` is the Poincaré pairing of the de Rham classes. For a solution
-with normalized spinor `α u₀ + β`, `s = |α|²`, `t = |β|²` and `F = i F_a`, the right side depends
-only on the line bundle, through the class `[F] = 2π c₁(E)`, and on the perturbation. -/
+where $`\langle[F], [\omega]\rangle = \int_M F \land \omega` is the Poincaré pairing of the de Rham
+classes. For a solution with normalized spinor $`\alpha u_0 + \beta`, $`s = |\alpha|^2`,
+$`t = |\beta|^2` and $`F = i F_a`, the right side depends only on the line bundle, through the class
+$`[F] = 2\pi c_1(E)`, and on the perturbation. -/
 theorem mul_integralTopForm_one_sub_add_eq [SigmaCompactSpace M]
     (hω : ω ∈ compactlySupportedClosedForms I M 2)
     (hω' : ω ∈ SmoothForm.selfDualForms o) (hF : F ∈ closedForms I M 2)
@@ -130,17 +140,19 @@ theorem mul_integralTopForm_one_sub_add_eq [SigmaCompactSpace M]
         exact RoughForm.isCompact_tsupport_inner_smul_riemannianVolumeForm o ω.val η.val hc),
     integralTopForm_smul, integralTopForm_smul, hpair]
 
-/-- **Taubes's `L¹` defect bound.** On a closed oriented Riemannian four-manifold, let `ω` be a
-closed self-dual two-form, `F` a closed two-form and `η` a two-form, and let `s` and `t ≥ 0` be
-continuous functions with `s + t ≤ 1 + C / r`, where `r > 0` and `C ≥ 0`. If the `ω`-component of
-the large-parameter curvature equation `⟨ω, F⟩ / 2 = (r / 8) (1 - s + t) - ⟨ω, η⟩ / 4` holds at
-every point, then
+/-- *Taubes's $`L^1` defect bound.* On a closed oriented Riemannian four-manifold, let {lean}`ω` be
+a closed self-dual two-form, {lean}`F` a closed two-form and {lean}`η` a two-form, and let {lean}`s`
+and $`t \ge 0` be continuous functions with $`s + t \le 1 + C / r`, where $`r > 0` and $`C \ge 0`.
+If the {lean}`ω`-component of the large-parameter curvature equation
+$`\langle\omega, F\rangle / 2 = (r / 8) (1 - s + t) - \langle\omega, \eta\rangle / 4` holds at every
+point, then
 
-`r ∫_M |1 - s - t| vol ≤ 4 ⟨[F], [ω]⟩ + 2 ∫_M ⟨ω, η⟩ vol + 2 C Vol(M)`.
+$`r \int_M |1 - s - t| \operatorname{vol} \le 4 \langle[F], [\omega]\rangle + 2 \int_M \langle\omega, \eta\rangle \operatorname{vol} + 2 C \operatorname{Vol}(M)`.
 
-For a solution with normalized spinor `χ = α u₀ + β`, `s = |α|²`, `t = |β|²` and `F = i F_a`,
-this bounds `r ∫_M |1 - |χ|²| vol` independently of `r` and of the solution, given the class of
-`F`, the perturbation `η` and the constant `C` of the pointwise bound `|χ|² ≤ 1 + C / r`. -/
+For a solution with normalized spinor $`\chi = \alpha u_0 + \beta`, $`s = |\alpha|^2`,
+$`t = |\beta|^2` and $`F = i F_a`, this bounds $`r \int_M |1 - |\chi|^2| \operatorname{vol}`
+independently of {lean}`r` and of the solution, given the class of {lean}`F`, the perturbation
+{lean}`η` and the constant {lean}`C` of the pointwise bound $`|\chi|^2 \le 1 + C / r`. -/
 theorem mul_integralTopForm_abs_one_sub_sub_le [CompactSpace M] {C : ℝ} (hr : 0 < r)
     (hC : 0 ≤ C) (hs : Continuous s) (ht : Continuous t) (ht₀ : ∀ x, 0 ≤ t x)
     (hst : ∀ x, s x + t x ≤ 1 + C / r) (hω : ω ∈ compactlySupportedClosedForms I M 2)
@@ -176,17 +188,18 @@ local instance isContinuousRiemannianBundle_tangentSpace :
   IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle
     (IB := I) (n := 1) (F := E) (V := fun x : M ↦ TangentSpace I x)
 
-/-- **Taubes's `L¹` defect bound against the Riemannian measure.** On a closed oriented Riemannian
-four-manifold, let `ω` be a closed self-dual two-form, `F` a closed two-form and `η` a two-form,
-and let `α`, `β` be sections of families of seminormed groups with `|α|²` and `|β|²` continuous
-and `|α|² + |β|² ≤ 1 + K / r`, where `r > 0` and `K ≥ 0`. If the `ω`-component of the
-large-parameter curvature equation `⟨ω, F⟩ / 2 = (r / 8) (1 - |α|² + |β|²) - ⟨ω, η⟩ / 4` holds at
-every point, then
+/-- *Taubes's $`L^1` defect bound against the Riemannian measure.* On a closed oriented Riemannian
+four-manifold, let {lean}`ω` be a closed self-dual two-form, {lean}`F` a closed two-form and
+{lean}`η` a two-form, and let {lean}`α`, {lean}`β` be sections of families of seminormed groups with
+$`|\alpha|^2` and $`|\beta|^2` continuous and $`|\alpha|^2 + |\beta|^2 \le 1 + K / r`, where
+$`r > 0` and $`K \ge 0`. If the {lean}`ω`-component of the large-parameter curvature equation
+$`\langle\omega, F\rangle / 2 = (r / 8) (1 - |\alpha|^2 + |\beta|^2) - \langle\omega, \eta\rangle / 4`
+holds at every point, then
 
-`r ∫ |1 - |α|² - |β|²| ≤ 4 ⟨[F], [ω]⟩ + 2 ∫ ⟨ω, η⟩ + 2 K Vol(M)`.
+$`r \int |1 - |\alpha|^2 - |\beta|^2| \le 4 \langle[F], [\omega]\rangle + 2 \int \langle\omega, \eta\rangle + 2 K \operatorname{Vol}(M)`.
 
-This is `TauCeti.SeibergWitten.mul_integralTopForm_abs_one_sub_sub_le` with its integrals of top
-forms converted to integrals against the Riemannian volume. -/
+This is {name}`TauCeti.SeibergWitten.mul_integralTopForm_abs_one_sub_sub_le` with its integrals of
+top forms converted to integrals against the Riemannian volume. -/
 theorem mul_integral_abs_one_sub_sub_le [CompactSpace M] {A B : M → Type*}
     [∀ x, SeminormedAddCommGroup (A x)] [∀ x, SeminormedAddCommGroup (B x)] {α : (x : M) → A x}
     {β : (x : M) → B x} {K : ℝ} (hr : 0 < r) (hK : 0 ≤ K) (hs : Continuous fun x ↦ ‖α x‖ ^ 2)

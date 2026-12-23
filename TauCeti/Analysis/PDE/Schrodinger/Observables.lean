@@ -9,57 +9,67 @@ public import TauCeti.Analysis.Sobolev.Homogeneous.Basic
 public import TauCeti.Analysis.Fourier.LpSpace.Modulation
 import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The momentum and the variance of an `L²` function
+# The momentum and the variance of an $`L^2` function
 
-For a function `f ∈ L²(E; F)` on a finite-dimensional real inner product space `E`, with values in
-a complex Hilbert space `F`, this file defines two quadratic quantities of the Schrödinger
-equation `i∂ₜu + Δu = g(u)`:
+For a function $`f \in L^2(E; F)` on a finite-dimensional real inner product space $`E`, with values
+in a complex Hilbert space $`F`, this file defines two quadratic quantities of the Schrödinger
+equation $`i\partial_t u + \Delta u = g(u)`:
 
-* the **momentum** `P(f) = Im ∫ ⟪f, ∇f⟫ = ∫ 2π ‖𝓕 f(ξ)‖² ξ dξ ∈ E`, computed on the Fourier side
-  (`MeasureTheory.Lp.momentum`), with Mathlib's normalization
-  `𝓕 f(ξ) = ∫ e^{-2πi⟪x, ξ⟫} f(x) dx`, in which `∂ₘ` has symbol `2πi⟪ξ, m⟫`;
-* the **variance** `V(f) = ∫ ‖x‖² ‖f(x)‖² dx ∈ [0, ∞]`, computed in physical space
-  (`MeasureTheory.Lp.variance`).
+* the *momentum*
+  $`P(f) = \operatorname{Im} \int \langle f, \nabla f\rangle = \int 2\pi \|\mathcal{F} f(\xi)\|^2 \xi \, d\xi \in E`,
+  computed on the Fourier side ({forward}`MeasureTheory.Lp.momentum`), with Mathlib's normalization
+  $`\mathcal{F} f(\xi) = \int e^{-2\pi i\langle x, \xi\rangle} f(x) \, dx`, in which $`\partial_m`
+  has symbol $`2\pi i\langle \xi, m\rangle`;
+* the *variance* $`V(f) = \int \|x\|^2 \|f(x)\|^2 \, dx \in [0, \infty]`, computed in physical space
+  ({forward}`MeasureTheory.Lp.variance`).
 
-Like the mass `‖f‖²` and the energy, whose kinetic part is `‖∇f‖² = |f|²_{\dot H^1}`
-(`MeasureTheory.Lp.eHomogeneousSobolevNorm`), the momentum is conserved by the nonlinear
+Like the mass $`\|f\|^2` and the energy, whose kinetic part is $`\|\nabla f\|^2 = |f|^2_{\dot H^1}`
+({name}`MeasureTheory.Lp.eHomogeneousSobolevNorm`), the momentum is conserved by the nonlinear
 Schrödinger flow, and it transforms with the mass under Galilean boosts; the variance is the
 quantity of the virial identity behind Glassey's blow-up theorem and of the pseudo-conformal
-conservation law. The weighted space `Σ = {f ∈ H¹ : |x| f ∈ L²}` is the set of `f ∈ H¹` of finite
-variance.
+conservation law. The weighted space $`\Sigma = \{f \in H^1 : |x| f \in L^2\}` is the set of
+$`f \in H^1` of finite variance.
 
 ## Main declarations
 
-* `MeasureTheory.Lp.momentum f`: the momentum `∫ 2π ‖𝓕 f(ξ)‖² ξ dξ`. It is the Bochner integral,
-  so it is `0` when the integrand is not integrable, but every `f ∈ H¹` has an integrable
-  integrand (`MeasureTheory.Lp.integrable_two_mul_pi_mul_norm_fourier_sq_smul`).
-* `MeasureTheory.Lp.eNorm_momentum_le`: `‖P(f)‖ ≤ ‖f‖₂ |f|_{\dot H^1}`, for every `f ∈ L²`.
-* `MeasureTheory.Lp.eNorm_momentum_sub_le`:
-  `‖P(f) - P(g)‖ ≤ (‖f‖₂ + ‖g‖₂) |f - g|_{\dot H^1}`, for all `f, g ∈ L²`; so the momentum is
-  continuous for the `H¹` distance (`MeasureTheory.Lp.tendsto_momentum`).
-* `MeasureTheory.Lp.inner_momentum_eq_im_inner`: for `f ∈ H¹` whose distributional derivative
-  `∂ₘ f` is the `L²` function `d`, `⟪P(f), m⟫ = Im ⟪f, d⟫_{L²}`: the Fourier expression of the
-  momentum agrees with `Im ∫ ⟪f, ∂ₘ f⟫` by Plancherel.
-* `MeasureTheory.Lp.momentum_eq_sum_im_inner_smul`: in an orthonormal basis `(bᵢ)` of `E`,
-  `P(f) = ∑ᵢ Im ⟪f, ∂_{bᵢ} f⟫_{L²} bᵢ`.
-* `MeasureTheory.Lp.momentum_eq_add_smul_of_fourier_eq_translateLp`: translating `𝓕 f` by `v`
-  adds `2π ‖f‖₂² v` to the momentum of `f ∈ H¹`, and
-  `MeasureTheory.Lp.momentum_eq_add_smul_of_ae_eq_fourierChar_smul`: so does modulating `f` by
-  the frequency `v`, `g(x) = e^{2πi⟪v, x⟫} f(x)`.
-* `MeasureTheory.Lp.variance f`: the variance `∫ ‖x‖² ‖f(x)‖² dx`, with
-  `MeasureTheory.Lp.variance_eq_eLpNorm_sq`: `V(f) = ‖ ‖x‖ f ‖₂²`, and
-  `MeasureTheory.Lp.variance_ne_top_iff_memLp`: `V(f) < ∞` exactly when `‖x‖ f ∈ L²`.
-* `MeasureTheory.Lp.eHomogeneousSobolevNorm_fourierInv_one_sq`:
-  `|𝓕⁻ f|²_{\dot H^1} = (2π)² V(f)`, so `V(f) < ∞` exactly when `𝓕⁻ f ∈ H¹`
-  (`MeasureTheory.Lp.variance_ne_top_iff_memSobolev_fourierInv`).
+* {forward}`MeasureTheory.Lp.momentum` $`f`: the momentum
+  $`\int 2\pi \|\mathcal{F} f(\xi)\|^2 \xi \, d\xi`. It is the Bochner integral, so it is $`0` when
+  the integrand is not integrable, but every $`f \in H^1` has an integrable integrand
+  ({forward}`MeasureTheory.Lp.integrable_two_mul_pi_mul_norm_fourier_sq_smul`).
+* {forward}`MeasureTheory.Lp.eNorm_momentum_le`: $`\|P(f)\| \le \|f\|_2 |f|_{\dot H^1}`, for every
+  $`f \in L^2`.
+* {forward}`MeasureTheory.Lp.eNorm_momentum_sub_le`:
+  $`\|P(f) - P(g)\| \le (\|f\|_2 + \|g\|_2) |f - g|_{\dot H^1}`, for all $`f, g \in L^2`; so the
+  momentum is continuous for the $`H^1` distance ({forward}`MeasureTheory.Lp.tendsto_momentum`).
+* {forward}`MeasureTheory.Lp.inner_momentum_eq_im_inner`: for $`f \in H^1` whose distributional
+  derivative $`\partial_m f` is the $`L^2` function $`d`,
+  $`\langle P(f), m\rangle = \operatorname{Im} \langle f, d\rangle_{L^2}`: the Fourier expression of
+  the momentum agrees with $`\operatorname{Im} \int \langle f, \partial_m f\rangle` by Plancherel.
+* {forward}`MeasureTheory.Lp.momentum_eq_sum_im_inner_smul`: in an orthonormal basis $`(b_i)` of
+  $`E`, $`P(f) = \sum_i \operatorname{Im} \langle f, \partial_{b_i} f\rangle_{L^2} b_i`.
+* {forward}`MeasureTheory.Lp.momentum_eq_add_smul_of_fourier_eq_translateLp`: translating
+  $`\mathcal{F} f` by $`v` adds $`2\pi \|f\|_2^2 v` to the momentum of $`f \in H^1`, and
+  {forward}`MeasureTheory.Lp.momentum_eq_add_smul_of_ae_eq_fourierChar_smul`: so does modulating
+  $`f` by the frequency $`v`, $`g(x) = e^{2\pi i\langle v, x\rangle} f(x)`.
+* {forward}`MeasureTheory.Lp.variance` $`f`: the variance $`\int \|x\|^2 \|f(x)\|^2 \, dx`, with
+  {forward}`MeasureTheory.Lp.variance_eq_eLpNorm_sq`: $`V(f) = \| \|x\| f \|_2^2`, and
+  {forward}`MeasureTheory.Lp.variance_ne_top_iff_memLp`: $`V(f) < \infty` exactly when
+  $`\|x\| f \in L^2`.
+* {forward}`MeasureTheory.Lp.eHomogeneousSobolevNorm_fourierInv_one_sq`:
+  $`|\mathcal{F}^- f|^2_{\dot H^1} = (2\pi)^2 V(f)`, so $`V(f) < \infty` exactly when
+  $`\mathcal{F}^- f \in H^1`
+  ({forward}`MeasureTheory.Lp.variance_ne_top_iff_memSobolev_fourierInv`).
 
 ## References
 
-* T. Cazenave, *Semilinear Schrödinger Equations*, Courant Lecture Notes in Mathematics 10, AMS,
-  2003: (3.1.5), p. 56 (the momentum `Im ∫ ū∇u` and its conservation law) and Proposition 6.5.1,
-  p. 179 (the variance `∫ |x|²|u|²` and the virial identity).
+* T. Cazenave, _Semilinear Schrödinger Equations_, Courant Lecture Notes in Mathematics 10, AMS,
+  2003: (3.1.5), p. 56 (the momentum $`\operatorname{Im} \int \bar{u} \nabla u` and its conservation
+  law) and Proposition 6.5.1, p. 179 (the variance $`\int |x|^2 |u|^2` and the virial identity).
 -/
 
 public section
@@ -80,22 +90,24 @@ section Momentum
 
 variable [InnerProductSpace ℂ F] [CompleteSpace F]
 
-/-- The **momentum** `P(f) = ∫ 2π ‖𝓕 f(ξ)‖² ξ dξ` of `f ∈ L²(E; F)`. For `f ∈ H¹` it is
-`Im ∫ ⟪f, ∇f⟫`, the expectation of the momentum operator `-i∇`
-(`MeasureTheory.Lp.inner_momentum_eq_im_inner`). It is a Bochner integral, hence `0` when the
-integrand is not integrable; it is integrable for every `f ∈ H¹`. -/
+/-- The *momentum* $`P(f) = \int 2\pi \|\mathcal{F} f(\xi)\|^2 \xi \, d\xi` of $`f \in L^2(E; F)`.
+For $`f \in H^1` it is $`\operatorname{Im} \int \langle f, \nabla f\rangle`, the expectation of the
+momentum operator $`-i\nabla` ({forward}`MeasureTheory.Lp.inner_momentum_eq_im_inner`). It is a
+Bochner integral, hence $`0` when the integrand is not integrable; it is integrable for every
+$`f \in H^1`. -/
 def momentum (f : Lp F 2 (volume : Measure E)) : E :=
   ∫ ξ, (2 * π * ‖(𝓕 f : Lp F 2 (volume : Measure E)) ξ‖ ^ 2) • ξ
 
-/-- The defining formula `P(f) = ∫ 2π ‖𝓕 f(ξ)‖² ξ dξ`. -/
+/-- The defining formula $`P(f) = \int 2\pi \|\mathcal{F} f(\xi)\|^2 \xi \, d\xi`. -/
 theorem momentum_def (f : Lp F 2 (volume : Measure E)) :
     momentum f = ∫ ξ, (2 * π * ‖(𝓕 f : Lp F 2 (volume : Measure E)) ξ‖ ^ 2) • ξ :=
   (rfl)
 
 omit [CompleteSpace F] in
-/-- The pointwise estimate behind the continuity of the momentum: with `a = 𝓕 f(ξ)` and
-`b = 𝓕 g(ξ)`, `‖2π‖a‖² ξ - 2π‖b‖² ξ‖ ≤ (‖a‖ + ‖b‖) ‖2π‖ξ‖ (a - b)‖`, integrated with the
-Cauchy–Schwarz inequality. -/
+/-- The pointwise estimate behind the continuity of the momentum: with $`a = \mathcal{F} f(\xi)` and
+$`b = \mathcal{F} g(\xi)`,
+$`\|2\pi\|a\|^2 \xi - 2\pi\|b\|^2 \xi\| \le (\|a\| + \|b\|) \|2\pi\|\xi\| (a - b)\|`, integrated
+with the Cauchy–Schwarz inequality. -/
 private theorem lintegral_eNorm_smul_sub_smul_le {a b c : E → F} (ha : AEStronglyMeasurable a)
     (hb : AEStronglyMeasurable b) (hc : AEStronglyMeasurable c) (hcab : c =ᵐ[volume] a - b) :
     ∫⁻ ξ, ‖(2 * π * ‖a ξ‖ ^ 2) • ξ - (2 * π * ‖b ξ‖ ^ 2) • ξ‖ₑ ≤
@@ -139,7 +151,8 @@ private theorem aestronglyMeasurable_two_mul_pi_mul_norm_fourier_sq_smul
       (fun ξ : E ↦ (2 * π * ‖(𝓕 f : Lp F 2 (volume : Measure E)) ξ‖ ^ 2) • ξ) :=
   (((Lp.aestronglyMeasurable _).norm.pow 2).const_mul (2 * π)).smul aestronglyMeasurable_id
 
-/-- For `f ∈ H¹` the integrand `ξ ↦ 2π ‖𝓕 f(ξ)‖² ξ` of the momentum is integrable. -/
+/-- For $`f \in H^1` the integrand $`\xi \mapsto 2\pi \|\mathcal{F} f(\xi)\|^2 \xi` of the momentum
+is integrable. -/
 theorem integrable_two_mul_pi_mul_norm_fourier_sq_smul {f : Lp F 2 (volume : Measure E)}
     (hf : eHomogeneousSobolevNorm f 1 ≠ ∞) :
     Integrable (fun ξ : E ↦ (2 * π * ‖(𝓕 f : Lp F 2 (volume : Measure E)) ξ‖ ^ 2) • ξ) := by
@@ -151,7 +164,7 @@ theorem integrable_two_mul_pi_mul_norm_fourier_sq_smul {f : Lp F 2 (volume : Mea
   rw [← eHomogeneousSobolevNorm_one]
   exact hf.lt_top
 
-/-- The momentum is quadratic: `P(c f) = ‖c‖² P(f)`. -/
+/-- The momentum is quadratic: $`P(c f) = \|c\|^2 P(f)`. -/
 @[simp]
 theorem momentum_smul (c : ℂ) (f : Lp F 2 (volume : Measure E)) :
     momentum (c • f) = ‖c‖ ^ 2 • momentum f := by
@@ -167,15 +180,16 @@ theorem momentum_smul (c : ℂ) (f : Lp F 2 (volume : Measure E)) :
 theorem momentum_zero : momentum (0 : Lp F 2 (volume : Measure E)) = 0 := by
   simpa using momentum_smul (0 : ℂ) (0 : Lp F 2 (volume : Measure E))
 
-/-- `P(-f) = P(f)`. -/
+/-- $`P(-f) = P(f)`. -/
 @[simp]
 theorem momentum_neg (f : Lp F 2 (volume : Measure E)) : momentum (-f) = momentum f := by
   simpa using momentum_smul (-1 : ℂ) f
 
-/-- **Translating the Fourier transform shifts the momentum by the mass.** If the Fourier
-transform of `g` is that of `f` translated by `v`, `𝓕 g(ξ) = 𝓕 f(ξ - v)`, then
-`P(g) = P(f) + 2π ‖f‖₂² v`, for `f ∈ H¹`. The modulation `g(x) = e^{2πi⟪v, x⟫} f(x)` is the case
-`MeasureTheory.Lp.momentum_eq_add_smul_of_ae_eq_fourierChar_smul`. -/
+/-- *Translating the Fourier transform shifts the momentum by the mass.* If the Fourier transform of
+{lean}`g` is that of {lean}`f` translated by {lean}`v`,
+$`\mathcal{F} g(\xi) = \mathcal{F} f(\xi - v)`, then $`P(g) = P(f) + 2\pi \|f\|_2^2 v`, for
+$`f \in H^1`. The modulation $`g(x) = e^{2\pi i\langle v, x\rangle} f(x)` is the case
+{forward}`MeasureTheory.Lp.momentum_eq_add_smul_of_ae_eq_fourierChar_smul`. -/
 theorem momentum_eq_add_smul_of_fourier_eq_translateLp {f g : Lp F 2 (volume : Measure E)}
     (hf : eHomogeneousSobolevNorm f 1 ≠ ∞) {v : E}
     (hfg : (𝓕 g : Lp F 2 (volume : Measure E)) = volume.translateLp 2 (-v) (𝓕 f)) :
@@ -195,8 +209,9 @@ theorem momentum_eq_add_smul_of_fourier_eq_translateLp {f g : Lp F 2 (volume : M
   refine integral_congr_ae (.of_forall fun ξ ↦ ?_)
   simp [smul_add]
 
-/-- **Modulation shifts the momentum by the mass.** The modulation `g(x) = e^{2πi⟪v, x⟫} f(x)` of
-`f ∈ H¹` by the frequency `v` has momentum `P(g) = P(f) + 2π ‖f‖₂² v`. -/
+/-- *Modulation shifts the momentum by the mass.* The modulation
+$`g(x) = e^{2\pi i\langle v, x\rangle} f(x)` of $`f \in H^1` by the frequency {lean}`v` has momentum
+$`P(g) = P(f) + 2\pi \|f\|_2^2 v`. -/
 theorem momentum_eq_add_smul_of_ae_eq_fourierChar_smul {f g : Lp F 2 (volume : Measure E)}
     (hf : eHomogeneousSobolevNorm f 1 ≠ ∞) {v : E}
     (hg : g =ᵐ[volume] fun x ↦ (𝐞 (inner ℝ v x) : ℂ) • f x) :
@@ -204,8 +219,8 @@ theorem momentum_eq_add_smul_of_ae_eq_fourierChar_smul {f g : Lp F 2 (volume : M
   momentum_eq_add_smul_of_fourier_eq_translateLp hf
     (fourier_eq_translateLp_of_ae_eq_fourierChar_smul hg)
 
-/-- **The momentum is continuous for the `H¹` distance.** For all `f, g ∈ L²`,
-`‖P(f) - P(g)‖ ≤ (‖f‖₂ + ‖g‖₂) |f - g|_{\dot H^1}`. -/
+/-- *The momentum is continuous for the $`H^1` distance.* For all $`f, g \in L^2`,
+$`\|P(f) - P(g)\| \le (\|f\|_2 + \|g\|_2) |f - g|_{\dot H^1}`. -/
 theorem eNorm_momentum_sub_le (f g : Lp F 2 (volume : Measure E)) :
     ‖momentum f - momentum g‖ₑ ≤ (‖f‖ₑ + ‖g‖ₑ) * eHomogeneousSobolevNorm (f - g) 1 := by
   have hle : ∫⁻ ξ, ‖(2 * π * ‖(𝓕 f : Lp F 2 (volume : Measure E)) ξ‖ ^ 2) • ξ -
@@ -235,14 +250,14 @@ theorem eNorm_momentum_sub_le (f g : Lp F 2 (volume : Measure E)) :
       hf ((hg.add hint).congr (.of_forall fun ξ ↦ add_sub_cancel _ _))
     simp [momentum_def, integral_undef hf, integral_undef hg]
 
-/-- **The momentum is bounded by the mass and the kinetic energy**:
-`‖P(f)‖ ≤ ‖f‖₂ |f|_{\dot H^1} = ‖f‖₂ ‖∇f‖₂`, for every `f ∈ L²`. -/
+/-- *The momentum is bounded by the mass and the kinetic energy*:
+$`\|P(f)\| \le \|f\|_2 |f|_{\dot H^1} = \|f\|_2 \|\nabla f\|_2`, for every $`f \in L^2`. -/
 theorem eNorm_momentum_le (f : Lp F 2 (volume : Measure E)) :
     ‖momentum f‖ₑ ≤ ‖f‖ₑ * eHomogeneousSobolevNorm f 1 := by
   simpa using eNorm_momentum_sub_le f 0
 
-/-- **The momentum is bounded by the mass and the kinetic energy**: for `f ∈ H¹`,
-`‖P(f)‖ ≤ ‖f‖₂ ‖∇f‖₂`. -/
+/-- *The momentum is bounded by the mass and the kinetic energy*: for $`f \in H^1`,
+$`\|P(f)\| \le \|f\|_2 \|\nabla f\|_2`. -/
 theorem norm_momentum_le {f : Lp F 2 (volume : Measure E)}
     (hf : eHomogeneousSobolevNorm f 1 ≠ ∞) :
     ‖momentum f‖ ≤ ‖f‖ * (eHomogeneousSobolevNorm f 1).toReal := by
@@ -251,8 +266,8 @@ theorem norm_momentum_le {f : Lp F 2 (volume : Measure E)}
     ← ENNReal.ofReal_mul (norm_nonneg _)] at h
   exact (ENNReal.ofReal_le_ofReal_iff (by positivity)).1 h
 
-/-- **Continuity of the momentum in `H¹`.** If `uᵢ → f` in `L²` and `|uᵢ - f|_{\dot H^1} → 0`,
-then `P(uᵢ) → P(f)`. -/
+/-- *Continuity of the momentum in $`H^1`.* If $`u_i \to f` in $`L^2` and
+$`|u_i - f|_{\dot H^1} \to 0`, then $`P(u_i) \to P(f)`. -/
 theorem tendsto_momentum {ι : Type*} {l : Filter ι} {u : ι → Lp F 2 (volume : Measure E)}
     {f : Lp F 2 (volume : Measure E)} (hu : Tendsto u l (𝓝 f))
     (hu' : Tendsto (fun i ↦ eHomogeneousSobolevNorm (u i - f) 1) l (𝓝 0)) :
@@ -268,10 +283,11 @@ theorem tendsto_momentum {ι : Type*} {l : Filter ι} {u : ι → Lp F 2 (volume
   rw [eDist_eq_eNorm_sub]
   exact eNorm_momentum_sub_le _ _
 
-/-- **The momentum in physical space.** For `f ∈ H¹` whose distributional derivative `∂ₘ f` in the
-direction `m` is the `L²` function `d`, the component of the momentum along `m` is
-`⟪P(f), m⟫ = Im ⟪f, d⟫_{L²} = Im ∫ ⟪f(x), ∂ₘ f(x)⟫ dx`. This is Plancherel's theorem, with the
-symbol `2πi⟪ξ, m⟫` of `∂ₘ`. -/
+/-- *The momentum in physical space.* For $`f \in H^1` whose distributional derivative
+$`\partial_m f` in the direction {lean}`m` is the $`L^2` function {lean}`d`, the component of the
+momentum along {lean}`m` is
+$`\langle P(f), m\rangle = \operatorname{Im} \langle f, d\rangle_{L^2} = \operatorname{Im} \int \langle f(x), \partial_m f(x)\rangle \, dx`.
+This is Plancherel's theorem, with the symbol $`2\pi i\langle \xi, m\rangle` of $`\partial_m`. -/
 theorem inner_momentum_eq_im_inner {f : Lp F 2 (volume : Measure E)}
     (hf : eHomogeneousSobolevNorm f 1 ≠ ∞) {m : E} {d : Lp F 2 (volume : Measure E)}
     (hd : ∂_{m} (f : 𝓢'(E, F)) = d) :
@@ -290,9 +306,10 @@ theorem inner_momentum_eq_im_inner {f : Lp F 2 (volume : Measure E)}
   simp [hξ, inner_smul_right, real_inner_comm m ξ, ← Complex.ofReal_pow,
     mul_right_comm _ (inner ℝ m ξ)]
 
-/-- **The momentum in physical space, in coordinates.** If `(bᵢ)` is an orthonormal basis of `E`
-and the distributional derivatives `∂_{bᵢ} f` of `f ∈ L²` are the `L²` functions `dᵢ`, then
-`P(f) = ∑ᵢ Im ⟪f, dᵢ⟫_{L²} bᵢ`, that is `P(f) = Im ∫ ⟪f, ∇f⟫`. -/
+/-- *The momentum in physical space, in coordinates.* If $`(b_i)` is an orthonormal basis of
+{lean}`E` and the distributional derivatives $`\partial_{b_i} f` of $`f \in L^2` are the $`L^2`
+functions $`d_i`, then $`P(f) = \sum_i \operatorname{Im} \langle f, d_i\rangle_{L^2} b_i`, that is
+$`P(f) = \operatorname{Im} \int \langle f, \nabla f\rangle`. -/
 theorem momentum_eq_sum_im_inner_smul {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E)
     (f : Lp F 2 (volume : Measure E)) {d : ι → Lp F 2 (volume : Measure E)}
     (hd : ∀ i, ∂_{b i} (f : 𝓢'(E, F)) = d i) :
@@ -312,19 +329,21 @@ end Momentum
 
 section Variance
 
-/-- The **variance** `V(f) = ∫ ‖x‖² ‖f(x)‖² dx ∈ [0, ∞]` of `f ∈ L²(E; F)`, the squared `L²` norm of
-`‖x‖ f` (`MeasureTheory.Lp.variance_eq_eLpNorm_sq`). It is finite exactly when `‖x‖ f ∈ L²`
-(`MeasureTheory.Lp.variance_ne_top_iff_memLp`), equivalently when `𝓕⁻ f ∈ H¹`
-(`MeasureTheory.Lp.variance_ne_top_iff_memSobolev_fourierInv`). -/
+/-- The *variance* $`V(f) = \int \|x\|^2 \|f(x)\|^2 \, dx \in [0, \infty]` of $`f \in L^2(E; F)`,
+the squared $`L^2` norm of $`\|x\| f` ({forward}`MeasureTheory.Lp.variance_eq_eLpNorm_sq`). It is
+finite exactly when $`\|x\| f \in L^2` ({forward}`MeasureTheory.Lp.variance_ne_top_iff_memLp`),
+equivalently when $`\mathcal{F}^- f \in H^1`
+({forward}`MeasureTheory.Lp.variance_ne_top_iff_memSobolev_fourierInv`).
+-/
 def variance (f : Lp F 2 (volume : Measure E)) : ℝ≥0∞ :=
   ∫⁻ x, ‖x‖ₑ ^ 2 * ‖f x‖ₑ ^ 2
 
-/-- The defining formula `V(f) = ∫ ‖x‖² ‖f(x)‖² dx`. -/
+/-- The defining formula $`V(f) = \int \|x\|^2 \|f(x)\|^2 \, dx`. -/
 theorem variance_def (f : Lp F 2 (volume : Measure E)) :
     variance f = ∫⁻ x, ‖x‖ₑ ^ 2 * ‖f x‖ₑ ^ 2 :=
   (rfl)
 
-/-- The variance is the squared `L²` norm of `‖x‖ f`: `V(f) = ‖ ‖x‖ f ‖₂²`. -/
+/-- The variance is the squared $`L^2` norm of $`\|x\| f`: $`V(f) = \| \|x\| f \|_2^2`. -/
 theorem variance_eq_eLpNorm_sq [NormedSpace ℝ F] (f : Lp F 2 (volume : Measure E)) :
     variance f = eLpNorm (fun x ↦ ‖x‖ • f x) 2 volume ^ 2 := by
   have hmeas : AEStronglyMeasurable (fun x : E ↦ ‖x‖ • f x) volume :=
@@ -335,13 +354,13 @@ theorem variance_eq_eLpNorm_sq [NormedSpace ℝ F] (f : Lp F 2 (volume : Measure
   refine lintegral_congr fun x ↦ ?_
   rw [eNorm_smul, eNorm_norm, mul_pow]
 
-/-- The variance is finite exactly when `‖x‖ f ∈ L²`. -/
+/-- The variance is finite exactly when $`\|x\| f \in L^2`. -/
 theorem variance_ne_top_iff_memLp [NormedSpace ℝ F] (f : Lp F 2 (volume : Measure E)) :
     variance f ≠ ∞ ↔ MemLp (fun x ↦ ‖x‖ • f x) 2 volume := by
   rw [variance_eq_eLpNorm_sq, ENNReal.pow_ne_top_iff, or_iff_left two_ne_zero,
     memLp_iff_eLpNorm_of_ne_zero two_ne_zero, lt_top_iff_ne_top]
 
-/-- The variance is quadratic: `V(c f) = ‖c‖² V(f)`. -/
+/-- The variance is quadratic: $`V(c f) = \|c\|^2 V(f)`. -/
 @[simp]
 theorem variance_smul {𝕜 : Type*} [NormedField 𝕜] [NormedSpace 𝕜 F] (c : 𝕜)
     (f : Lp F 2 (volume : Measure E)) :
@@ -361,7 +380,7 @@ theorem variance_zero : variance (0 : Lp F 2 (volume : Measure E)) = 0 := by
   rw [hx]
   simp
 
-/-- `V(-f) = V(f)`. -/
+/-- $`V(-f) = V(f)`. -/
 @[simp]
 theorem variance_neg (f : Lp F 2 (volume : Measure E)) : variance (-f) = variance f := by
   rw [variance_def, variance_def]
@@ -371,9 +390,9 @@ theorem variance_neg (f : Lp F 2 (volume : Measure E)) : variance (-f) = varianc
 
 variable [InnerProductSpace ℂ F] [CompleteSpace F]
 
-/-- **The variance on the Fourier side.** The variance of `f` is the kinetic energy of its inverse
-Fourier transform, up to the factor `(2π)²` of Mathlib's normalization:
-`|𝓕⁻ f|²_{\dot H^1} = (2π)² V(f)`. -/
+/-- *The variance on the Fourier side.* The variance of {lean}`f` is the kinetic energy of its
+inverse Fourier transform, up to the factor $`(2\pi)^2` of Mathlib's normalization:
+$`|\mathcal{F}^- f|^2_{\dot H^1} = (2\pi)^2 V(f)`. -/
 theorem eHomogeneousSobolevNorm_fourierInv_one_sq (f : Lp F 2 (volume : Measure E)) :
     eHomogeneousSobolevNorm (𝓕⁻ f : Lp F 2 (volume : Measure E)) 1 ^ 2 =
       ENNReal.ofReal (2 * π) ^ 2 * variance f := by
@@ -383,7 +402,7 @@ theorem eHomogeneousSobolevNorm_fourierInv_one_sq (f : Lp F 2 (volume : Measure 
   rw [mul_one, ENNReal.rpow_two, ENNReal.ofReal_mul (by positivity), ofReal_norm, mul_pow,
     mul_assoc]
 
-/-- The variance is finite exactly when the inverse Fourier transform lies in `H¹`. -/
+/-- The variance is finite exactly when the inverse Fourier transform lies in $`H^1`. -/
 theorem variance_ne_top_iff_memSobolev_fourierInv (f : Lp F 2 (volume : Measure E)) :
     variance f ≠ ∞ ↔ MemSobolev 1 2 ((𝓕⁻ f : Lp F 2 (volume : Measure E)) : 𝓢'(E, F)) := by
   have h := eHomogeneousSobolevNorm_fourierInv_one_sq f

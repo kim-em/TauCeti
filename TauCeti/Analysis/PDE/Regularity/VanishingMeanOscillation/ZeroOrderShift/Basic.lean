@@ -18,111 +18,128 @@ import TauCeti.Data.ENNReal.Holder
 import TauCeti.MeasureTheory.Function.Lp.Duality.Norming
 import TauCeti.MeasureTheory.Function.LpSeminorm.Ball
 import TauCeti.MeasureTheory.Function.LpSeminorm.TriangleInequality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Krylov's whole-space `W^{1,p}` theorem with a zero-order shift
+# Krylov's whole-space $`W^{1,p}` theorem with a zero-order shift
 
-Let `a` be a measurable coefficient matrix on `ℝ^{n+1}`, uniformly elliptic with constants
-`0 < λ ≤ Λ`, neither symmetric nor continuous in general, whose mean oscillation is small below a
-radius `r₀`: on every ball `B` of radius at most `r₀` some constant elliptic matrix `A` has mean
-deviation `⨍_B ‖a - A‖ ≤ δ` from `a`. Coefficients of vanishing mean oscillation satisfy this for
-every `δ > 0` once `r₀` is small. This file proves, for `2 < p < ∞`, Krylov's whole-space a priori
-estimate for the equation with a zero-order shift `κ > 0`,
+Let $`a` be a measurable coefficient matrix on $`\mathbb{R}^{n+1}`, uniformly elliptic with
+constants $`0 < \lambda \le \Lambda`, neither symmetric nor continuous in general, whose mean
+oscillation is small below a radius $`r_0`: on every ball $`B` of radius at most $`r_0` some
+constant elliptic matrix $`A` has mean deviation $`⨍_B \|a - A\| \le \delta` from $`a`. Coefficients
+of vanishing mean oscillation satisfy this for every $`\delta > 0` once $`r_0` is small. This file
+proves, for $`2 < p < \infty`, Krylov's whole-space a priori estimate for the equation with a
+zero-order shift $`\kappa > 0`,
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + κ u = f - div G` in `ℝ^{n+1}`:
+$`-\partial_i(a^{ij} \partial_j u) + \kappa u = f - \operatorname{div} G` in $`\mathbb{R}^{n+1}`:
 
-if `κ ≥ 16 / r₀²`, then every `u ∈ H¹(ℝ^{n+1})` solving it weakly, with `f, G ∈ L²` and
-`∇u ∈ Lᵖ`, satisfies
+if $`\kappa \ge 16 / r_0^2`, then every $`u \in H^1(\mathbb{R}^{n+1})` solving it weakly, with
+$`f, G \in L^2` and $`\nabla u \in L^p`, satisfies
 
-`‖∇u‖_{Lᵖ} + √κ ‖u‖_{Lᵖ} ≤ C (‖G‖_{Lᵖ} + κ^{-1/2} ‖f‖_{Lᵖ})`
+$`\|\nabla u\|_{L^p} + \sqrt{\kappa} \|u\|_{L^p} \le C (\|G\|_{L^p} + \kappa^{-1/2} \|f\|_{L^p})`
 
-(`TauCeti.PDE.exists_eLpNorm_gradient_add_sqrt_mul_eLpNorm_value_le_of_setAverage_le`), with `C`
-and the oscillation threshold `δ` depending only on `n`, `p`, `λ` and `Λ`. Both sides scale in
-the same way under dilations, which is why the threshold for `κ` is a multiple of `r₀⁻²`. Unlike
-the unshifted estimate `TauCeti.PDE.exists_eLpNorm_gradient_le_eLpNorm_value_of_setAverage_le`,
-the right side does not contain `u`, and it admits a scalar datum `f`.
+({forward}`TauCeti.PDE.exists_eLpNorm_gradient_add_sqrt_mul_eLpNorm_value_le_of_setAverage_le`),
+with $`C` and the oscillation threshold $`\delta` depending only on $`n`, $`p`, $`\lambda` and
+$`\Lambda`. Both sides scale in the same way under dilations, which is why the threshold for
+$`\kappa` is a multiple of $`r_0^{-2}`. Unlike the unshifted estimate
+{name}`TauCeti.PDE.exists_eLpNorm_gradient_le_eLpNorm_value_of_setAverage_le`, the right side does
+not contain $`u`, and it admits a scalar datum $`f`.
 
-On the way it proves the interior estimate with a scalar datum: if `u ∈ H¹(Ω)` solves
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` weakly in `Ω`, `B(x₀, 2R) ⊆ Ω` and `4 R ≤ r₀`, then
+On the way it proves the interior estimate with a scalar datum: if $`u \in H^1(\Omega)` solves
+$`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` weakly in $`\Omega`,
+$`B(x_0, 2R) \subseteq \Omega` and $`4 R \le r_0`, then
 
-`‖∇u‖_{Lᵖ(B_{R/2})} ≤ C (‖G‖_{Lᵖ(B_{2R})} + R ‖f‖_{Lᵖ(B_{2R})} + R⁻¹ ‖u‖_{Lᵖ(B_{2R})})`
+$`\|\nabla u\|_{L^p(B_{R/2})} \le C (\|G\|_{L^p(B_{2R})} + R \|f\|_{L^p(B_{2R})} + R^{-1} \|u\|_{L^p(B_{2R})})`
 
-(`TauCeti.PDE.exists_eLpNorm_gradient_ball_le_of_scalar_forcing_of_setAverage_le`), where
-`∇u ∈ Lᵖ(B_R)` is an a priori hypothesis.
+({forward}`TauCeti.PDE.exists_eLpNorm_gradient_ball_le_of_scalar_forcing_of_setAverage_le`), where
+$`\nabla u \in L^p(B_R)` is an a priori hypothesis.
 
 Both a priori hypotheses can be dropped when the oscillation is measured by the VMO modulus
-(`TauCeti.vmoModulus`):
+({name}`TauCeti.vmoModulus`):
 
-* `TauCeti.PDE.exists_memLp_gradient_ball_of_scalar_forcing_of_vmoModulus_le`: interior
-  regularity with a scalar datum, `∇u ∈ Lᵖ(B_R)` whenever `f, G ∈ Lᵖ(B_{2R})` and `8 R ≤ r₀`.
-* `TauCeti.PDE.exists_memLp_gradient_and_memLp_value_of_vmoModulus_le`: for every `κ > 0`, an
-  `H¹(ℝ^{n+1})` solution of the shifted equation with `f, G ∈ L² ∩ Lᵖ` lies in `W^{1,p}(ℝ^{n+1})`.
-* `TauCeti.PDE.exists_memLp_and_eLpNorm_gradient_add_sqrt_mul_eLpNorm_value_le_of_vmoModulus_le`
+* {forward}`TauCeti.PDE.exists_memLp_gradient_ball_of_scalar_forcing_of_vmoModulus_le`: interior
+  regularity with a scalar datum, $`\nabla u \in L^p(B_R)` whenever $`f, G \in L^p(B_{2R})` and
+  $`8 R \le r_0`.
+* {forward}`TauCeti.PDE.exists_memLp_gradient_and_memLp_value_of_vmoModulus_le`: for every
+  $`\kappa > 0`, an $`H^1(\mathbb{R}^{n+1})` solution of the shifted equation with
+  $`f, G \in L^2 \cap L^p` lies in $`W^{1,p}(\mathbb{R}^{n+1})`.
+* {forward}`TauCeti.PDE.exists_memLp_and_eLpNorm_gradient_add_sqrt_mul_eLpNorm_value_le_of_vmoModulus_le`
   and its form for coefficients of vanishing mean oscillation,
-  `TauCeti.PDE.exists_memLp_and_eLpNorm_gradient_add_sqrt_mul_eLpNorm_value_le_of_memVMO`: the
-  estimate above for every such solution, with no a priori hypothesis, for every `1 < p < ∞`.
+  {forward}`TauCeti.PDE.exists_memLp_and_eLpNorm_gradient_add_sqrt_mul_eLpNorm_value_le_of_memVMO`:
+  the estimate above for every such solution, with no a priori hypothesis, for every
+  $`1 < p < \infty`.
 
-For every `κ > 0` and `f, G ∈ L²` the shifted equation has exactly one solution in
-`H¹(ℝ^{n+1})`, by Lax–Milgram
-(`TauCeti.PDE.UniformlyEllipticOn.existsUnique_forall_energyFormH1_eq_of_pos`, in
-`TauCeti/Analysis/PDE/DirichletProblem/WholeSpace.lean`). Together these are Krylov's theorem for
-`1 < p < ∞` and data in `L² ∩ Lᵖ`: the shifted equation has exactly one solution in
-`H¹(ℝ^{n+1})`, it lies in `W^{1,p}(ℝ^{n+1})`, and it satisfies the estimate. Data in `Lᵖ` alone,
-with existence and uniqueness in `W^{1,p}(ℝ^{n+1})`, are treated in
-`TauCeti.Analysis.PDE.Regularity.VanishingMeanOscillation.ZeroOrderShift.W1p`.
+For every $`\kappa > 0` and $`f, G \in L^2` the shifted equation has exactly one solution in
+$`H^1(\mathbb{R}^{n+1})`, by Lax–Milgram
+({name}`TauCeti.PDE.UniformlyEllipticOn.existsUnique_forall_energyFormH1_eq_of_pos`, in
+{module}`TauCeti.Analysis.PDE.DirichletProblem.WholeSpace`). Together these are Krylov's theorem for
+$`1 < p < \infty` and data in $`L^2 \cap L^p`: the shifted equation has exactly one solution in
+$`H^1(\mathbb{R}^{n+1})`, it lies in $`W^{1,p}(\mathbb{R}^{n+1})`, and it satisfies the estimate.
+Data in $`L^p` alone, with existence and uniqueness in $`W^{1,p}(\mathbb{R}^{n+1})`, are treated in
+{module -checked}`TauCeti.Analysis.PDE.Regularity.VanishingMeanOscillation.ZeroOrderShift.W1p`.
 
 The duality step below the critical exponent is stated for arbitrary value and gradient fields
-(`TauCeti.PDE.eLpNorm_add_sqrt_mul_eLpNorm_le_of_forall_exists_integral_eq`), so that it also
-applies to solutions in `W^{1,p}(ℝ^{n+1})` that are not in `H¹(ℝ^{n+1})`.
+({forward}`TauCeti.PDE.eLpNorm_add_sqrt_mul_eLpNorm_le_of_forall_exists_integral_eq`), so that it
+also applies to solutions in $`W^{1,p}(\mathbb{R}^{n+1})` that are not in $`H^1(\mathbb{R}^{n+1})`.
 
 ## The argument
 
-* **The scalar datum as a divergence.** On `B = B(x₀, 2R)` the datum `f` is minus the divergence
-  of the gradient `H` of the Newtonian potential of `f 1_B`, with `‖H‖_{Lᵖ(B)} ≤ 4 (n + 1) R
-  ‖f‖_{Lᵖ(B)}`
-  (`TauCeti.exists_eLpNorm_restrict_ball_le_and_setIntegral_inner_gradient_eq`). So on `B`
-  the restricted solution solves `-∂ᵢ(aⁱʲ ∂ⱼu) = -div (G + H)`
-  (`TauCeti.PDE.exists_field_forall_energyFormH1_restrictL_eq`), and the interior estimate in
-  divergence form (`TauCeti.PDE.exists_eLpNorm_gradient_ball_le_eLpNorm_value_of_setAverage_le`)
-  applies.
-* **The whole space.** The shifted equation is the unshifted one with the scalar datum `f - κ u`.
-  At the radius `R = κ^{-1/2}`, which satisfies `4 R ≤ r₀` exactly when `κ ≥ 16 / r₀²`, the
-  interior estimates read `‖∇u‖_{Lᵖ(B_{R/2})} ≲ ‖G‖ + κ^{-1/2} ‖f‖ + √κ ‖u‖` on `B_{2R}`, with all
-  three terms of the same scaling, and integrating them over all centres
-  (`TauCeti.eLpNorm_le_of_ae_eLpNorm_restrict_ball_le_add`) gives the same bound on `ℝ^{n+1}`.
-* **The zero-order term.** Testing the equation against a truncation of `|u|^{p-2} u` bounds
-  `√κ ‖u‖_{Lᵖ} ≤ κ^{-1/2} ‖f‖_{Lᵖ} + √((p - 1) / (4 λ)) ‖G‖_{Lᵖ}`
-  (`TauCeti.PDE.UniformlyEllipticOn.eLpNorm_value_le_of_forall_energyFormH1_eq`), which removes
-  `u` from the right side.
-* **Regularity.** The interior regularity theorem in divergence form
-  (`TauCeti.PDE.exists_memLp_gradient_ball_and_eLpNorm_le_of_vmoModulus_le`), applied to
-  `-div (G + H)` on `B(x₀, 2R)`, supplies the a priori hypothesis of the interior estimate on every
-  ball of radius `r₀ / 8`, and integrating those interior estimates over all centres shows
-  `∇u ∈ Lᵖ(ℝ^{n+1})`. The value lies in `Lᵖ` by the zero-order bound.
-* **`p = 2`.** Testing the equation with `u` gives `λ ‖∇u‖² + κ ‖u‖² ≤ ‖f‖ ‖u‖ + ‖G‖ ‖∇u‖` in
-  `L²`, which is the estimate with `C = 2 / min λ 1`, for every `κ > 0`
-  (`TauCeti.PDE.UniformlyEllipticOn.eLpNorm_gradient_add_sqrt_mul_eLpNorm_value_two_le`).
-* **`1 < p < 2`, by duality.** Let `q > 2` be the conjugate exponent. For data `(g, H)` bounded
-  with finite-measure support, the adjoint equation `-∂ᵢ((aᵀ)ⁱʲ ∂ⱼw) + κ w = g - div H` has a
-  solution `w ∈ H¹(ℝ^{n+1})`, and the transposed coefficients have the same ellipticity constants
-  and VMO modulus (`Matrix.vmoModulus_toEuclideanCLM_transpose`), so the case `q > 2` bounds
-  `‖∇w‖_{L^q} + √κ ‖w‖_{L^q}` by `C (‖H‖_{L^q} + κ^{-1/2} ‖g‖_{L^q})`. Testing the two equations
-  with each other (`TauCeti.PDE.integral_mul_add_integral_inner_eq_of_forall_transpose`),
-  `∫ g u + ∫ ⟨H, ∇u⟩ = ∫ f w + ∫ ⟨G, ∇w⟩`, and Hölder's inequality bounds the pairings of `∇u`
-  with `H` and of `√κ u` with `g`. Such data norm `Lᵖ`
-  (`AEStronglyMeasurable.eLpNorm_le_of_forall_enorm_integral_inner_le`); this step is
-  `TauCeti.PDE.eLpNorm_add_sqrt_mul_eLpNorm_le_of_forall_exists_integral_eq`. This follows the
-  duality step of `TauCeti/Analysis/PDE/Regularity/VanishingMeanOscillation/WholeSpace.lean` for
-  the unshifted problem, which is the argument of Di Fazio and of Auscher and Qafsaoui.
+* *The scalar datum as a divergence.* On $`B = B(x_0, 2R)` the datum $`f` is minus the divergence of
+  the gradient $`H` of the Newtonian potential of $`f 1_B`, with
+  $`\|H\|_{L^p(B)} \le 4 (n + 1) R \|f\|_{L^p(B)}`
+  ({name}`TauCeti.exists_eLpNorm_restrict_ball_le_and_setIntegral_inner_gradient_eq`). So on $`B`
+  the restricted solution solves $`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} (G + H)`
+  ({forward}`TauCeti.PDE.exists_field_forall_energyFormH1_restrictL_eq`), and the interior estimate
+  in divergence form
+  ({name}`TauCeti.PDE.exists_eLpNorm_gradient_ball_le_eLpNorm_value_of_setAverage_le`) applies.
+* *The whole space.* The shifted equation is the unshifted one with the scalar datum
+  $`f - \kappa u`. At the radius $`R = \kappa^{-1/2}`, which satisfies $`4 R \le r_0` exactly when
+  $`\kappa \ge 16 / r_0^2`, the interior estimates read
+  $`\|\nabla u\|_{L^p(B_{R/2})} \lesssim \|G\| + \kappa^{-1/2} \|f\| + \sqrt{\kappa} \|u\|` on
+  $`B_{2R}`, with all three terms of the same scaling, and integrating them over all centres
+  ({name}`TauCeti.eLpNorm_le_of_ae_eLpNorm_restrict_ball_le_add`) gives the same bound on
+  $`\mathbb{R}^{n+1}`.
+* *The zero-order term.* Testing the equation against a truncation of $`|u|^{p-2} u` bounds
+  $`\sqrt{\kappa} \|u\|_{L^p} \le \kappa^{-1/2} \|f\|_{L^p} + \sqrt{(p - 1) / (4 \lambda)} \|G\|_{L^p}`
+  ({name}`TauCeti.PDE.UniformlyEllipticOn.eLpNorm_value_le_of_forall_energyFormH1_eq`), which
+  removes $`u` from the right side.
+* *Regularity.* The interior regularity theorem in divergence form
+  ({name}`TauCeti.PDE.exists_memLp_gradient_ball_and_eLpNorm_le_of_vmoModulus_le`), applied to
+  $`-\operatorname{div}(G + H)` on $`B(x_0, 2R)`, supplies the a priori hypothesis of the interior
+  estimate on every ball of radius $`r_0 / 8`, and integrating those interior estimates over all
+  centres shows $`\nabla u \in L^p(\mathbb{R}^{n+1})`. The value lies in $`L^p` by the zero-order
+  bound.
+* *$`p = 2`.* Testing the equation with $`u` gives
+  $`\lambda \|\nabla u\|^2 + \kappa \|u\|^2 \le \|f\| \|u\| + \|G\| \|\nabla u\|` in $`L^2`, which
+  is the estimate with $`C = 2 / \min(\lambda, 1)`, for every $`\kappa > 0`
+  ({name}`TauCeti.PDE.UniformlyEllipticOn.eLpNorm_gradient_add_sqrt_mul_eLpNorm_value_two_le`).
+* *$`1 < p < 2`, by duality.* Let $`q > 2` be the conjugate exponent. For data $`(g, H)` bounded
+  with finite-measure support, the adjoint equation
+  $`-\partial_i((a^T)^{ij} \partial_j w) + \kappa w = g - \operatorname{div} H` has a solution
+  $`w \in H^1(\mathbb{R}^{n+1})`, and the transposed coefficients have the same ellipticity
+  constants and VMO modulus ({name}`Matrix.vmoModulus_toEuclideanCLM_transpose`), so the case
+  $`q > 2` bounds $`\|\nabla w\|_{L^q} + \sqrt{\kappa} \|w\|_{L^q}` by
+  $`C (\|H\|_{L^q} + \kappa^{-1/2} \|g\|_{L^q})`. Testing the two equations with each other
+  ({name}`TauCeti.PDE.integral_mul_add_integral_inner_eq_of_forall_transpose`),
+  $`\int g u + \int \langle H, \nabla u\rangle = \int f w + \int \langle G, \nabla w\rangle`, and
+  Hölder's inequality bounds the pairings of $`\nabla u` with $`H` and of $`\sqrt{\kappa} u` with
+  $`g`. Such data norm $`L^p`
+  ({name (full := MeasureTheory.AEStronglyMeasurable.eLpNorm_le_of_forall_enorm_integral_inner_le)}`AEStronglyMeasurable.eLpNorm_le_of_forall_enorm_integral_inner_le`);
+  this step is {forward}`TauCeti.PDE.eLpNorm_add_sqrt_mul_eLpNorm_le_of_forall_exists_integral_eq`.
+  This follows the duality step of
+  {module -checked}`TauCeti.Analysis.PDE.Regularity.VanishingMeanOscillation.WholeSpace` for the
+  unshifted problem, which is the argument of Di Fazio and of Auscher and Qafsaoui.
 
 ## References
 
 * G. Di Fazio, *Lᵖ estimates for divergence form elliptic equations with discontinuous
-  coefficients*, Boll. Un. Mat. Ital. A (7) **10** (1996), 409–420.
-* P. Auscher, M. Qafsaoui, *Observations on `W^{1,p}` estimates for divergence elliptic equations
-  with VMO coefficients*, Boll. Un. Mat. Ital. B (8) **5** (2002), 487–509.
-* N. V. Krylov, *Parabolic and elliptic equations with VMO coefficients*, Comm. Partial
-  Differential Equations **32** (2007), 453–475, Theorem 2.8.
+  coefficients*, Boll. Un. Mat. Ital. A (7) *10* (1996), 409–420.
+* P. Auscher, M. Qafsaoui, *Observations on $`W^{1,p}` estimates for divergence elliptic equations
+  with VMO coefficients*, Boll. Un. Mat. Ital. B (8) *5* (2002), 487–509.
+* N. V. Krylov, _Parabolic and elliptic equations with VMO coefficients_, Comm. Partial
+  Differential Equations *32* (2007), 453–475, Theorem 2.8.
 -/
 
 public section
@@ -138,14 +155,15 @@ namespace PDE
 
 variable {n : ℕ}
 
-/-- The ball `B(x₀, r)` as an open set. -/
+/-- The ball $`B(x_0, r)` as an open set. -/
 private def ballOpens (x₀ : EuclideanSpace ℝ (Fin (n + 1))) (r : ℝ) :
     Opens (EuclideanSpace ℝ (Fin (n + 1))) :=
   ⟨ball x₀ r, isOpen_ball⟩
 
-/-- On the ball `B(x₀, 2R) ⊆ Ω`, a solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` on `Ω` solves
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div (G + H)` for a field `H` with `‖H‖_{Lᵖ(B(x₀, 2R))} ≤ 4 (n + 1) R
-‖f‖_{Lᵖ(B(x₀, 2R))}` for every `1 ≤ p`. -/
+/-- On the ball $`B(x_0, 2R) \subseteq \Omega`, a solution of
+$`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` on {lean}`Ω` solves
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} (G + H)` for a field $`H` with
+$`\|H\|_{L^p(B(x_0, 2R))} \le 4 (n + 1) R \|f\|_{L^p(B(x_0, 2R))}` for every $`1 \le p`. -/
 theorem exists_field_forall_energyFormH1_restrictL_eq
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     {Ω : Opens (EuclideanSpace ℝ (Fin (n + 1)))} {x₀ : EuclideanSpace ℝ (Fin (n + 1))} {R : ℝ}
@@ -204,20 +222,21 @@ theorem exists_field_forall_energyFormH1_restrictL_eq
   -- The scalar datum is replaced by the pairing with `H`.
   rw [← hHφ φ (φ.contDiff.of_le (by simp)) φ.tsupport_subset]
 
-/-- **The interior `W^{1,p}` estimate with a scalar datum, for coefficients of small mean
-oscillation.** Let `2 < p < ∞` and `0 < λ ≤ Λ`. There are constants `C` and `δ > 0`, depending only
-on `n`, `p`, `λ` and `Λ`, with the following property. Let `a` be a measurable coefficient matrix
-on `ℝ^{n+1}`, bounded by `Λ`, such that on every ball `B` of radius at most `r₀` some constant
-matrix `A`, uniformly elliptic with constants `λ, Λ`, has mean deviation `⨍_B ‖a - A‖ ≤ δ` from
-`a`. Let `u ∈ H¹(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` weakly in `Ω`, let `B(x₀, 2R) ⊆ Ω` with
-`4 R ≤ r₀`, let `a` be uniformly elliptic with constants `λ, Λ` on `B(x₀, 2R)`, let `f` and `G` be
-square integrable on `B(x₀, 2R)`, and let `∇u` lie in `Lᵖ(B(x₀, R))`. Then
+/-- *The interior $`W^{1,p}` estimate with a scalar datum, for coefficients of small mean
+oscillation.* Let $`2 < p < \infty` and $`0 < \lambda \le \Lambda`. There are constants $`C` and
+$`\delta > 0`, depending only on {lean}`n`, {lean}`p`, $`\lambda` and $`\Lambda`, with the following
+property. Let $`a` be a measurable coefficient matrix on $`\mathbb{R}^{n+1}`, bounded by $`\Lambda`,
+such that on every ball $`B` of radius at most $`r_0` some constant matrix $`A`, uniformly elliptic
+with constants $`\lambda, \Lambda`, has mean deviation $`⨍_B \|a - A\| \le \delta` from $`a`. Let
+$`u \in H^1(\Omega)` solve $`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` weakly in
+$`\Omega`, let $`B(x_0, 2R) \subseteq \Omega` with $`4 R \le r_0`, let $`a` be uniformly elliptic
+with constants $`\lambda, \Lambda` on $`B(x_0, 2R)`, let $`f` and $`G` be square integrable on
+$`B(x_0, 2R)`, and let $`\nabla u` lie in $`L^p(B(x_0, R))`. Then
 
-`‖∇u‖_{Lᵖ(B(x₀, R/2))} ≤ C (‖G‖_{Lᵖ(B(x₀, 2R))} + R ‖f‖_{Lᵖ(B(x₀, 2R))} +
-  R⁻¹ ‖u‖_{Lᵖ(B(x₀, 2R))})`.
+$`\|\nabla u\|_{L^p(B(x_0, R/2))} \le C (\|G\|_{L^p(B(x_0, 2R))} + R \|f\|_{L^p(B(x_0, 2R))} + R^{-1} \|u\|_{L^p(B(x_0, 2R))})`.
 
-The membership `∇u ∈ Lᵖ(B(x₀, R))` is an a priori assumption. The scalar datum enters with the
-factor `R`, the scaling of one derivative. -/
+The membership $`\nabla u \in L^p(B(x_0, R))` is an a priori assumption. The scalar datum enters
+with the factor $`R`, the scaling of one derivative. -/
 theorem exists_eLpNorm_gradient_ball_le_of_scalar_forcing_of_setAverage_le {p : ℝ≥0∞}
     (hp : 2 < p) (hp_top : p ≠ ⊤) (lam Lam : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧
@@ -270,7 +289,8 @@ theorem exists_eLpNorm_gradient_ball_le_of_scalar_forcing_of_setAverage_le {p : 
     (one_le_mul_of_one_le_of_one_le (by norm_num) le_add_self)
     ((hHle hp1).trans_eq (by push_cast; ring_nf)))
 
-/-- The radius `κ^{-1/2}` is admissible for the oscillation radius `r₀` once `κ ≥ 16 / r₀²`. -/
+/-- The radius $`\kappa^{-1/2}` is admissible for the oscillation radius {lean}`r₀` once
+$`\kappa \ge 16 / r_0^2`. -/
 private theorem four_mul_inv_sqrt_le {r₀ κ : ℝ} (hr₀ : 0 < r₀) (hκ : 16 / r₀ ^ 2 ≤ κ) :
     4 * (√κ)⁻¹ ≤ r₀ := by
   have hκ0 : 0 < κ := (by positivity : (0 : ℝ) < 16 / r₀ ^ 2).trans_le hκ
@@ -288,8 +308,8 @@ section Shift
 
 variable {α : Type*} {mα : MeasurableSpace α} {μ : Measure α} {p : ℝ≥0∞} {κ : ℝ}
 
-/-- `C (‖G‖ + R ‖g‖ + R⁻¹ ‖v‖) ≤ C ‖G‖ + 2 C ‖R |g| + R⁻¹ |v|‖` for `R > 0`, so the three terms
-of the interior estimate with a scalar datum combine into one function. -/
+/-- $`C (\|G\| + R \|g\| + R^{-1} \|v\|) \le C \|G\| + 2 C \|R |g| + R^{-1} |v|\|` for $`R > 0`, so
+the three terms of the interior estimate with a scalar datum combine into one function. -/
 private theorem mul_add_add_le_of_pos {R : ℝ} (hR : 0 < R) (C : ℝ≥0) {F : Type*}
     [NormedAddCommGroup F] (G : α → F) {g v : α → ℝ} (hg : AEStronglyMeasurable g μ)
     (hv : AEStronglyMeasurable v μ) :
@@ -316,8 +336,9 @@ private theorem mul_add_add_le_of_pos {R : ℝ} (hR : 0 < R) (C : ℝ≥0) {F : 
           ENNReal.ofReal_coe_nnreal]
         ring
 
-/-- `R ‖f - κ v‖ + R⁻¹ ‖v‖ ≤ 2 ‖g‖` for `R = κ^{-1/2}` and `g = R |f| + 2 √κ |v|`, so the three
-terms of the interior estimate with the shifted datum combine into one function. -/
+/-- $`R \|f - \kappa v\| + R^{-1} \|v\| \le 2 \|g\|` for $`R = \kappa^{-1/2}` and
+$`g = R |f| + 2 \sqrt{\kappa} |v|`, so the three terms of the interior estimate with the shifted
+datum combine into one function. -/
 private theorem mul_add_le_of_sub_mul (hκ0 : 0 < κ) (C : ℝ≥0)
     {F : Type*} [NormedAddCommGroup F] (G : α → F) {f v : α → ℝ}
     (hf : AEStronglyMeasurable f μ) (hv : AEStronglyMeasurable v μ) :
@@ -339,8 +360,8 @@ private theorem mul_add_le_of_sub_mul (hκ0 : 0 < κ) (C : ℝ≥0)
   rw [mul_add, ← mul_assoc, hRκ] at h'
   linarith
 
-/-- The final bookkeeping: from `X ≤ A G + 2 A g`, `g ≤ F + 2 U` and `U ≤ F + K G`, the sum
-`X + U` is at most a constant times `G + F`. -/
+/-- The final bookkeeping: from $`X \le A G + 2 A g`, $`g \le F + 2 U` and $`U \le F + K G`, the sum
+$`X + U` is at most a constant times $`G + F`. -/
 private theorem add_le_mul_add_of_le {A K : ℝ≥0} {X U Gn Fn gn : ℝ≥0∞}
     (hX : X ≤ A * Gn + 2 * A * gn) (hg : gn ≤ Fn + 2 * U) (hU : U ≤ Fn + K * Gn) :
     X + U ≤ ((A + (4 * A + 1) * K + (6 * A + 1) : ℝ≥0) : ℝ≥0∞) * (Gn + Fn) := by
@@ -359,8 +380,9 @@ private theorem add_le_mul_add_of_le {A K : ℝ≥0} {X U Gn Fn gn : ℝ≥0∞}
 
 end Shift
 
-/-- **The zero-order bound** for the shifted equation on `ℝ^{n+1}`:
-`√κ ‖u‖_{Lᵖ} ≤ κ^{-1/2} ‖f‖_{Lᵖ} + √((p - 1) / (4 λ)) ‖G‖_{Lᵖ}`. -/
+/-- *The zero-order bound* for the shifted equation on $`\mathbb{R}^{n+1}`:
+$`\sqrt{\kappa} \|u\|_{L^p} \le \kappa^{-1/2} \|f\|_{L^p} + \sqrt{(p - 1) / (4 \lambda)} \|G\|_{L^p}`.
+-/
 private theorem sqrt_mul_eLpNorm_value_le_of_shift {p : ℝ≥0∞} (hp : 2 ≤ p) (hp_top : p ≠ ⊤)
     {lam Lam : ℝ} {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     (ham : AEStronglyMeasurable a volume) (hell : UniformlyEllipticOn univ a lam Lam)
@@ -416,22 +438,24 @@ private theorem sqrt_mul_eLpNorm_value_le_of_shift {p : ℝ≥0∞} (hp : 2 ≤ 
         rw [mul_add, ← mul_assoc, ← mul_assoc, ← ENNReal.ofReal_mul hsκ.le,
           ← ENNReal.ofReal_mul hsκ.le, h1, h2]
 
-/-- **Krylov's whole-space `W^{1,p}` estimate with a zero-order shift.** Let `2 < p < ∞` and
-`0 < λ ≤ Λ`. There are constants `C` and `δ > 0`, depending only on `n`, `p`, `λ` and `Λ`, with the
-following property. Let `a` be a measurable coefficient matrix on `ℝ^{n+1}`, uniformly elliptic
-with constants `λ, Λ`, such that on every ball `B` of radius at most `r₀` some constant matrix `A`,
-uniformly elliptic with the same constants, has mean deviation `⨍_B ‖a - A‖ ≤ δ` from `a`. Let
-`κ ≥ 16 / r₀²` and let `u ∈ H¹(ℝ^{n+1})` solve
+/-- *Krylov's whole-space $`W^{1,p}` estimate with a zero-order shift.* Let $`2 < p < \infty` and
+$`0 < \lambda \le \Lambda`. There are constants $`C` and $`\delta > 0`, depending only on {lean}`n`,
+{lean}`p`, $`\lambda` and $`\Lambda`, with the following property. Let $`a` be a measurable
+coefficient matrix on $`\mathbb{R}^{n+1}`, uniformly elliptic with constants $`\lambda, \Lambda`,
+such that on every ball $`B` of radius at most $`r_0` some constant matrix $`A`, uniformly elliptic
+with the same constants, has mean deviation $`⨍_B \|a - A\| \le \delta` from $`a`. Let
+$`\kappa \ge 16 / r_0^2` and let $`u \in H^1(\mathbb{R}^{n+1})` solve
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + κ u = f - div G`
+$`-\partial_i(a^{ij} \partial_j u) + \kappa u = f - \operatorname{div} G`
 
-weakly, with `f, G ∈ L²` and `∇u ∈ Lᵖ`. Then
+weakly, with $`f, G \in L^2` and $`\nabla u \in L^p`. Then
 
-`‖∇u‖_{Lᵖ} + √κ ‖u‖_{Lᵖ} ≤ C (‖G‖_{Lᵖ} + κ^{-1/2} ‖f‖_{Lᵖ})`.
+$`\|\nabla u\|_{L^p} + \sqrt{\kappa} \|u\|_{L^p} \le C (\|G\|_{L^p} + \kappa^{-1/2} \|f\|_{L^p})`.
 
-The membership `∇u ∈ Lᵖ` is an a priori assumption; `u ∈ Lᵖ` is part of the conclusion when
-`f, G ∈ Lᵖ`. This is N. V. Krylov, *Parabolic and elliptic equations with VMO coefficients*,
-Theorem 2.8, in the a priori form for `2 < p < ∞`, with the threshold `κ₀ = 16 / r₀²` explicit. -/
+The membership $`\nabla u \in L^p` is an a priori assumption; $`u \in L^p` is part of the conclusion
+when $`f, G \in L^p`. This is N. V. Krylov, _Parabolic and elliptic equations with VMO
+coefficients_, Theorem 2.8, in the a priori form for $`2 < p < \infty`, with the threshold
+$`\kappa_0 = 16 / r_0^2` explicit. -/
 theorem exists_eLpNorm_gradient_add_sqrt_mul_eLpNorm_value_le_of_setAverage_le {p : ℝ≥0∞}
     (hp : 2 < p) (hp_top : p ≠ ⊤) (lam Lam : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧
@@ -502,10 +526,10 @@ theorem exists_eLpNorm_gradient_add_sqrt_mul_eLpNorm_value_le_of_setAverage_le {
 
 /-! ### Regularity and solvability -/
 
-/-- If the VMO modulus of a uniformly elliptic field `a` at the scale `r₀` is at most `δ`, then on
-every ball of radius at most `r₀` some constant matrix, uniformly elliptic with the same constants
-(the average of `a` over the ball), has mean deviation at most `δ` from `a`. This is the oscillation
-hypothesis of the a priori estimates above. -/
+/-- If the VMO modulus of a uniformly elliptic field {lean}`a` at the scale {lean}`r₀` is at most
+{lean}`δ`, then on every ball of radius at most {lean}`r₀` some constant matrix, uniformly elliptic
+with the same constants (the average of {lean}`a` over the ball), has mean deviation at most
+{lean}`δ` from {lean}`a`. This is the oscillation hypothesis of the a priori estimates above. -/
 theorem exists_uniformlyEllipticOn_const_and_setAverage_le_of_vmoModulus_le {lam Lam : ℝ}
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     (ham : AEStronglyMeasurable a volume) (hell : UniformlyEllipticOn univ a lam Lam) {r₀ δ : ℝ}
@@ -519,12 +543,14 @@ theorem exists_uniformlyEllipticOn_const_and_setAverage_le_of_vmoModulus_le {lam
     measurableSet_ball ham.restrict (measure_ball_pos volume c hr).ne' measure_ball_lt_top.ne hδ
     ((setLAverage_enorm_sub_setAverage_le_vmoModulus _ volume c hrr).trans hη)
 
-/-- **The VMO modulus controls the mean oscillation relative to a set.** Let `a` be measurable
-and uniformly elliptic with constants `λ, Λ` on `ℝ^{n+1}`, and let the VMO modulus of its operators
-at the scale `r₀` be at most `δ ≥ 0`. Then for every set `S` and every ball `B` of radius at most
-`r₀`, some constant matrix `A_B`, uniformly elliptic on `S` with the constants of `a`, has
-`⨍_B 1_S ‖a - A_B‖ ≤ δ`. This is the oscillation hypothesis of the estimates on Reifenberg-flat
-domains, such as `TauCeti.PDE.exists_memLp_gradient_and_eLpNorm_le_mul_of_isReifenbergFlat`. -/
+/-- *The VMO modulus controls the mean oscillation relative to a set.* Let {lean}`a` be measurable
+and uniformly elliptic with constants $`\lambda, \Lambda` on $`\mathbb{R}^{n+1}`, and let the VMO
+modulus of its operators at the scale {lean}`r₀` be at most $`\delta \ge 0`. Then for every set
+{lean}`S` and every ball $`B` of radius at most {lean}`r₀`, some constant matrix $`A_B`, uniformly
+elliptic on {lean}`S` with the constants of {lean}`a`, has $`⨍_B 1_S \|a - A_B\| \le \delta`. This
+is the oscillation hypothesis of the estimates on Reifenberg-flat domains, such as
+{name (scope := "TauCeti.Analysis.PDE.Regularity.VanishingMeanOscillation.GlobalEstimate")}`TauCeti.PDE.exists_memLp_gradient_and_eLpNorm_le_mul_of_isReifenbergFlat`.
+-/
 theorem forall_exists_uniformlyEllipticOn_and_setAverage_le_of_vmoModulus_le {lam Lam : ℝ}
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     (ham : AEStronglyMeasurable a volume)
@@ -559,10 +585,11 @@ theorem forall_exists_uniformlyEllipticOn_and_setAverage_le_of_vmoModulus_le {la
     (ae_of_all _ fun w => indicator_le_self' (s := S) (fun x _ => hf0 x) w))
     (inv_nonneg.2 ENNReal.toReal_nonneg)
 
-/-- If a uniformly elliptic field `a` has vanishing mean oscillation, then for every `δ > 0` there
-is a radius `r₀ > 0` such that on every ball of radius at most `r₀` some constant matrix, uniformly
-elliptic with the same constants, has mean deviation at most `δ` from `a`. This is the oscillation
-hypothesis of the a priori estimates above, at every threshold `δ`. -/
+/-- If a uniformly elliptic field {lean}`a` has vanishing mean oscillation, then for every
+$`\delta > 0` there is a radius $`r_0 > 0` such that on every ball of radius at most $`r_0` some
+constant matrix, uniformly elliptic with the same constants, has mean deviation at most {lean}`δ`
+from {lean}`a`. This is the oscillation hypothesis of the a priori estimates above, at every
+threshold {lean}`δ`. -/
 theorem exists_pos_forall_exists_uniformlyEllipticOn_const_and_setAverage_le_of_memVMO
     {lam Lam : ℝ} {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     (hvmo : MemVMO (fun x => toEuclideanCLM (𝕜 := ℝ) (a x)) volume)
@@ -576,18 +603,21 @@ theorem exists_pos_forall_exists_uniformlyEllipticOn_const_and_setAverage_le_of_
     (Matrix.aestronglyMeasurable_toEuclideanCLM_iff.1
       hvmo.memBMO.locallyIntegrable.aestronglyMeasurable) hell hδ.le hη⟩
 
-/-- **Interior `W^{1,p}` regularity with a scalar datum, for coefficients of small mean
-oscillation.** Let `2 < p < ∞` and `0 < λ ≤ Λ`. There is a threshold `δ > 0`, depending only on
-`n`, `p`, `λ` and `Λ`, with the following property. Let `a` be a measurable coefficient matrix on
-`ℝ^{n+1}`, uniformly elliptic with constants `λ, Λ`, whose VMO modulus at the scale `r₀` is at
-most `δ`. Let `u ∈ H¹(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` weakly in `Ω`, let `B(x₀, 2R) ⊆ Ω` with
-`8 R ≤ r₀`, and let `f` and `G` lie in `Lᵖ(B(x₀, 2R))`. Then `∇u ∈ Lᵖ(B(x₀, R))`.
+/-- *Interior $`W^{1,p}` regularity with a scalar datum, for coefficients of small mean
+oscillation.* Let $`2 < p < \infty` and $`0 < \lambda \le \Lambda`. There is a threshold
+$`\delta > 0`, depending only on {lean}`n`, {lean}`p`, $`\lambda` and $`\Lambda`, with the following
+property. Let $`a` be a measurable coefficient matrix on $`\mathbb{R}^{n+1}`, uniformly elliptic
+with constants $`\lambda, \Lambda`, whose VMO modulus at the scale $`r_0` is at most $`\delta`. Let
+$`u \in H^1(\Omega)` solve $`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` weakly in
+$`\Omega`, let $`B(x_0, 2R) \subseteq \Omega` with $`8 R \le r_0`, and let $`f` and $`G` lie in
+$`L^p(B(x_0, 2R))`. Then $`\nabla u \in L^p(B(x_0, R))`.
 
-Nothing is assumed about the integrability of `∇u` beyond `L²`. This is the regularity counterpart
-of the a priori estimate
-`TauCeti.PDE.exists_eLpNorm_gradient_ball_le_of_scalar_forcing_of_setAverage_le`, and the case of a
-scalar datum of `TauCeti.PDE.exists_memLp_gradient_ball_and_eLpNorm_le_of_vmoModulus_le`: on
-`B(x₀, 2R)` the datum `f` is `-div H` for a field `H ∈ Lᵖ(B(x₀, 2R))`. -/
+Nothing is assumed about the integrability of $`\nabla u` beyond $`L^2`. This is the regularity
+counterpart of the a priori estimate
+{name}`TauCeti.PDE.exists_eLpNorm_gradient_ball_le_of_scalar_forcing_of_setAverage_le`, and the case
+of a scalar datum of {name}`TauCeti.PDE.exists_memLp_gradient_ball_and_eLpNorm_le_of_vmoModulus_le`:
+on $`B(x_0, 2R)` the datum $`f` is $`-\operatorname{div}(H)` for a field $`H \in L^p(B(x_0, 2R))`.
+-/
 theorem exists_memLp_gradient_ball_of_scalar_forcing_of_vmoModulus_le {p : ℝ≥0∞} (hp : 2 < p)
     (hp_top : p ≠ ⊤) (lam Lam : ℝ) :
     ∃ δ : ℝ, 0 < δ ∧
@@ -631,19 +661,21 @@ theorem exists_memLp_gradient_ball_of_scalar_forcing_of_vmoModulus_le {p : ℝ�
   exact h.ae_eq (ae_restrict_of_ae_restrict_of_subset (ball_subset_ball (by linarith))
     (W1p.gradient_restrictL_ae hΩ u))
 
-/-- **`W^{1,p}` regularity for the whole-space equation with a zero-order shift.** Let
-`2 < p < ∞` and `0 < λ ≤ Λ`. There is a threshold `δ > 0`, depending only on `n`, `p`, `λ` and `Λ`,
-with the following property. Let `a` be a measurable coefficient matrix on `ℝ^{n+1}`, uniformly
-elliptic with constants `λ, Λ`, whose VMO modulus at a scale `r₀ > 0` is at most `δ`, and let
-`κ > 0`. If `u ∈ H¹(ℝ^{n+1})` solves
+/-- *$`W^{1,p}` regularity for the whole-space equation with a zero-order shift.* Let
+$`2 < p < \infty` and $`0 < \lambda \le \Lambda`. There is a threshold $`\delta > 0`, depending only
+on {lean}`n`, {lean}`p`, $`\lambda` and $`\Lambda`, with the following property. Let $`a` be a
+measurable coefficient matrix on $`\mathbb{R}^{n+1}`, uniformly elliptic with constants
+$`\lambda, \Lambda`, whose VMO modulus at a scale $`r_0 > 0` is at most $`\delta`, and let
+$`\kappa > 0`. If $`u \in H^1(\mathbb{R}^{n+1})` solves
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + κ u = f - div G`
+$`-\partial_i(a^{ij} \partial_j u) + \kappa u = f - \operatorname{div} G`
 
-weakly, with `f, G ∈ L² ∩ Lᵖ`, then `∇u ∈ Lᵖ` and `u ∈ Lᵖ`, so `u ∈ W^{1,p}(ℝ^{n+1})`.
+weakly, with $`f, G \in L^2 \cap L^p`, then $`\nabla u \in L^p` and $`u \in L^p`, so
+$`u \in W^{1,p}(\mathbb{R}^{n+1})`.
 
-No relation between `κ` and `r₀` is needed here. The value lies in `Lᵖ` by the zero-order bound,
-and the gradient by the interior regularity and estimates on all balls of radius `r₀ / 8`, which
-are integrated over all centres. -/
+No relation between $`\kappa` and $`r_0` is needed here. The value lies in $`L^p` by the zero-order
+bound, and the gradient by the interior regularity and estimates on all balls of radius $`r_0 / 8`,
+which are integrated over all centres. -/
 theorem exists_memLp_gradient_and_memLp_value_of_vmoModulus_le {p : ℝ≥0∞} (hp : 2 < p)
     (hp_top : p ≠ ⊤) (lam Lam : ℝ) :
     ∃ δ : ℝ, 0 < δ ∧
@@ -714,8 +746,8 @@ theorem exists_memLp_gradient_and_memLp_value_of_vmoModulus_le {p : ℝ≥0∞} 
       (ENNReal.add_lt_top.2 ⟨ENNReal.mul_lt_top ENNReal.ofReal_lt_top hGp.eLpNorm_lt_top,
         ENNReal.mul_lt_top ENNReal.ofReal_lt_top hk.eLpNorm_lt_top⟩)))
 
-/-- **The range `2 < p < ∞`.** The regularity theorem gives `∇u ∈ Lᵖ`, after which the a priori
-estimate applies. -/
+/-- *The range $`2 < p < \infty`.* The regularity theorem gives $`\nabla u \in L^p`, after which the
+a priori estimate applies. -/
 private theorem exists_memLp_and_eLpNorm_gradient_add_sqrt_mul_eLpNorm_value_le_of_two_lt
     {p : ℝ≥0∞} (hp : 2 < p) (hp_top : p ≠ ⊤) (lam Lam : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧
@@ -755,11 +787,13 @@ private theorem exists_memLp_and_eLpNorm_gradient_add_sqrt_mul_eLpNorm_value_le_
     u G f hG hf hu hgrad⟩
 
 
-/-! ### The range `1 < p ≤ 2` -/
+/-! ### The range $`1 < p \le 2` -/
 
-/-- **The duality bound.** Let `p` and `q` be Hölder conjugate, `κ > 0`, and let
-`w : ℝ^{n+1} → ℝ` and `η : ℝ^{n+1} → ℝ^{n+1}` be any fields with
-`‖η‖_{L^q} + √κ ‖w‖_{L^q} ≤ B`. Then `|∫ f w + ∫ ⟨G, η⟩| ≤ (‖G‖_{Lᵖ} + κ^{-1/2} ‖f‖_{Lᵖ}) B`. -/
+/-- *The duality bound.* Let {lean}`p` and {lean}`q` be Hölder conjugate, $`\kappa > 0`, and let
+$`w : \mathbb{R}^{n+1} \to \mathbb{R}` and $`\eta : \mathbb{R}^{n+1} \to \mathbb{R}^{n+1}` be any
+fields with $`\|\eta\|_{L^q} + \sqrt{\kappa} \|w\|_{L^q} \le B`. Then
+$`\left|\int f w + \int \langle G, \eta\rangle\right| \le (\|G\|_{L^p} + \kappa^{-1/2} \|f\|_{L^p}) B`.
+-/
 private theorem enorm_integral_mul_add_integral_inner_le_of_shift {p q : ℝ≥0∞}
     [p.HolderConjugate q] {κ : ℝ} (hκ : 0 < κ) {w f : EuclideanSpace ℝ (Fin (n + 1)) → ℝ}
     {η G : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanSpace ℝ (Fin (n + 1))} {B : ℝ≥0∞}
@@ -781,20 +815,25 @@ private theorem enorm_integral_mul_add_integral_inner_le_of_shift {p q : ℝ≥0
         exact le_self_add.trans hB
     _ = _ := by ring
 
-/-- **The duality step of Krylov's estimate.** Let `p` and `q` be Hölder conjugate, `κ > 0`, let
-`v : ℝ^{n+1} → ℝ` and `γ : ℝ^{n+1} → ℝ^{n+1}` be any almost everywhere strongly measurable fields,
-let `f : ℝ^{n+1} → ℝ` and `G : ℝ^{n+1} → ℝ^{n+1}`, and let `C ≥ 0`. Suppose that for all
-`g, H ∈ L² ∩ L^q` there are fields `w : ℝ^{n+1} → ℝ` and `η : ℝ^{n+1} → ℝ^{n+1}` with
+/-- *The duality step of Krylov's estimate.* Let {lean}`p` and {lean}`q` be Hölder conjugate,
+$`\kappa > 0`, let $`v : \mathbb{R}^{n+1} \to \mathbb{R}` and
+$`\gamma : \mathbb{R}^{n+1} \to \mathbb{R}^{n+1}` be any almost everywhere strongly measurable
+fields, let $`f : \mathbb{R}^{n+1} \to \mathbb{R}` and $`G : \mathbb{R}^{n+1} \to \mathbb{R}^{n+1}`,
+and let $`C \ge 0`. Suppose that for all $`g, H \in L^2 \cap L^q` there are fields
+$`w : \mathbb{R}^{n+1} \to \mathbb{R}` and $`\eta : \mathbb{R}^{n+1} \to \mathbb{R}^{n+1}` with
 
-`∫ g v + ∫ ⟨H, γ⟩ = ∫ f w + ∫ ⟨G, η⟩` and
-`‖η‖_{L^q} + √κ ‖w‖_{L^q} ≤ C (‖H‖_{L^q} + κ^{-1/2} ‖g‖_{L^q})`.
+$`\int g v + \int \langle H, \gamma\rangle = \int f w + \int \langle G, \eta\rangle` and
+$`\|\eta\|_{L^q} + \sqrt{\kappa} \|w\|_{L^q} \le C (\|H\|_{L^q} + \kappa^{-1/2} \|g\|_{L^q})`.
 
-Then `‖γ‖_{Lᵖ} + √κ ‖v‖_{Lᵖ} ≤ 2 C (‖G‖_{Lᵖ} + κ^{-1/2} ‖f‖_{Lᵖ})`.
+Then
+$`\|\gamma\|_{L^p} + \sqrt{\kappa} \|v\|_{L^p} \le 2 C (\|G\|_{L^p} + \kappa^{-1/2} \|f\|_{L^p})`.
 
-The intended application takes `v, γ` to be the value and gradient of a solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) + κ u = f - div G`, and `w, η` those of a solution of the adjoint equation
-`-∂ᵢ((aᵀ)ⁱʲ ∂ⱼw) + κ w = g - div H`; this is then the argument of Di Fazio and of Auscher and
-Qafsaoui, which passes Krylov's estimate at the exponent `q` to the conjugate exponent `p`. -/
+The intended application takes $`v, \gamma` to be the value and gradient of a solution of
+$`-\partial_i(a^{ij} \partial_j u) + \kappa u = f - \operatorname{div} G`, and $`w, \eta` those of a
+solution of the adjoint equation
+$`-\partial_i((a^T)^{ij} \partial_j w) + \kappa w = g - \operatorname{div} H`; this is then the
+argument of Di Fazio and of Auscher and Qafsaoui, which passes Krylov's estimate at the exponent
+{lean}`q` to the conjugate exponent {lean}`p`. -/
 theorem eLpNorm_add_sqrt_mul_eLpNorm_le_of_forall_exists_integral_eq {p q : ℝ≥0∞}
     [p.HolderConjugate q] {κ : ℝ} (hκ : 0 < κ) {v : EuclideanSpace ℝ (Fin (n + 1)) → ℝ}
     {γ G : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanSpace ℝ (Fin (n + 1))}
@@ -850,12 +889,13 @@ theorem eLpNorm_add_sqrt_mul_eLpNorm_le_of_forall_exists_integral_eq {p q : ℝ�
           ENNReal.coe_ofNat]
         ring
 
-/-- **The range `1 < p < 2`, by duality.** For the conjugate exponent `q > 2`, Krylov's estimate
-for the transposed coefficients, whose VMO modulus is that of `a`, bounds in `W^{1,q}` the adjoint
-solution `w` with data `(g, H)` in `L² ∩ L^q`, and the reciprocity of the two equations
-(`TauCeti.PDE.integral_mul_add_integral_inner_eq_of_forall_transpose`) feeds the duality step
-`TauCeti.PDE.eLpNorm_add_sqrt_mul_eLpNorm_le_of_forall_exists_integral_eq`. This follows the
-duality step of `TauCeti/Analysis/PDE/Regularity/VanishingMeanOscillation/WholeSpace.lean`. -/
+/-- *The range $`1 < p < 2`, by duality.* For the conjugate exponent $`q > 2`, Krylov's estimate for
+the transposed coefficients, whose VMO modulus is that of $`a`, bounds in $`W^{1,q}` the adjoint
+solution $`w` with data $`(g, H)` in $`L^2 \cap L^q`, and the reciprocity of the two equations
+({name}`TauCeti.PDE.integral_mul_add_integral_inner_eq_of_forall_transpose`) feeds the duality step
+{name}`TauCeti.PDE.eLpNorm_add_sqrt_mul_eLpNorm_le_of_forall_exists_integral_eq`. This follows the
+duality step of
+{Lean.Doc.module -checked}`TauCeti.Analysis.PDE.Regularity.VanishingMeanOscillation.WholeSpace`. -/
 private theorem exists_eLpNorm_gradient_add_sqrt_mul_eLpNorm_value_le_of_lt_two
     {p : ℝ≥0∞} (hp : 1 < p) (hp2 : p < 2) (lam Lam : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧
@@ -894,25 +934,26 @@ private theorem exists_eLpNorm_gradient_add_sqrt_mul_eLpNorm_value_le_of_lt_two
     ((hell.mono_set (subset_univ _)).memLp_energyIntegrand_zero_zero ham.restrict) hf hG hg2 hH2
     hu hw, (hmain hr₀ hκ haT hell.transpose hηT w H g hH2 hg2 hHq hgq hw).2.2⟩
 
-/-- **Krylov's whole-space `W^{1,p}` theorem with a zero-order shift, for coefficients of small
-mean oscillation.** Let `1 < p < ∞` and `0 < λ ≤ Λ`. There are constants `C` and `δ > 0`,
-depending only on `n`, `p`, `λ` and `Λ`, with the following property. Let `a` be a measurable
-coefficient matrix on `ℝ^{n+1}`, uniformly elliptic with constants `λ, Λ`, not necessarily
-symmetric, whose VMO modulus at a scale `r₀ > 0` is at most `δ`, and let `κ ≥ 16 / r₀²`. If
-`u ∈ H¹(ℝ^{n+1})` solves
+/-- *Krylov's whole-space $`W^{1,p}` theorem with a zero-order shift, for coefficients of small mean
+oscillation.* Let $`1 < p < \infty` and $`0 < \lambda \le \Lambda`. There are constants $`C` and
+$`\delta > 0`, depending only on {lean}`n`, {lean}`p`, $`\lambda` and $`\Lambda`, with the following
+property. Let $`a` be a measurable coefficient matrix on $`\mathbb{R}^{n+1}`, uniformly elliptic
+with constants $`\lambda, \Lambda`, not necessarily symmetric, whose VMO modulus at a scale
+$`r_0 > 0` is at most $`\delta`, and let $`\kappa \ge 16 / r_0^2`. If $`u \in H^1(\mathbb{R}^{n+1})`
+solves
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + κ u = f - div G`
+$`-\partial_i(a^{ij} \partial_j u) + \kappa u = f - \operatorname{div} G`
 
-weakly, with `f, G ∈ L² ∩ Lᵖ`, then `u ∈ W^{1,p}(ℝ^{n+1})` and
+weakly, with $`f, G \in L^2 \cap L^p`, then $`u \in W^{1,p}(\mathbb{R}^{n+1})` and
 
-`‖∇u‖_{Lᵖ} + √κ ‖u‖_{Lᵖ} ≤ C (‖G‖_{Lᵖ} + κ^{-1/2} ‖f‖_{Lᵖ})`.
+$`\|\nabla u\|_{L^p} + \sqrt{\kappa} \|u\|_{L^p} \le C (\|G\|_{L^p} + \kappa^{-1/2} \|f\|_{L^p})`.
 
-Unlike `TauCeti.PDE.exists_eLpNorm_gradient_add_sqrt_mul_eLpNorm_value_le_of_setAverage_le`,
-nothing is assumed about the integrability of `∇u` beyond `L²`. Such a solution exists and is
-unique for every `κ > 0`
-(`TauCeti.PDE.UniformlyEllipticOn.existsUnique_forall_energyFormH1_eq_of_pos`). This is
-N. V. Krylov, *Parabolic and elliptic equations with VMO coefficients*, Theorem 2.8, for data in
-`L² ∩ Lᵖ`. -/
+Unlike {name}`TauCeti.PDE.exists_eLpNorm_gradient_add_sqrt_mul_eLpNorm_value_le_of_setAverage_le`,
+nothing is assumed about the integrability of $`\nabla u` beyond $`L^2`. Such a solution exists and
+is unique for every $`\kappa > 0`
+({name}`TauCeti.PDE.UniformlyEllipticOn.existsUnique_forall_energyFormH1_eq_of_pos`). This is N. V.
+Krylov, _Parabolic and elliptic equations with VMO coefficients_, Theorem 2.8, for data in
+$`L^2 \cap L^p`. -/
 theorem exists_memLp_and_eLpNorm_gradient_add_sqrt_mul_eLpNorm_value_le_of_vmoModulus_le
     {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ ⊤) (lam Lam : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧
@@ -957,18 +998,21 @@ theorem exists_memLp_and_eLpNorm_gradient_add_sqrt_mul_eLpNorm_value_le_of_vmoMo
   · exact exists_memLp_and_eLpNorm_gradient_add_sqrt_mul_eLpNorm_value_le_of_two_lt hp2 hp_top
       lam Lam
 
-/-- **Krylov's whole-space `W^{1,p}` theorem with a zero-order shift, for coefficients of vanishing
-mean oscillation.** Let `1 < p < ∞` and `0 < λ ≤ Λ`. There is a constant `C`, depending only on
-`n`, `p`, `λ` and `Λ`, with the following property. Let `a` be a coefficient matrix on `ℝ^{n+1}`,
-uniformly elliptic with constants `λ, Λ`, not necessarily symmetric, whose operators `a(x)` have
-vanishing mean oscillation. Then there is a threshold `κ₀ > 0` such that for every `κ ≥ κ₀`, every
-`u ∈ H¹(ℝ^{n+1})` solving `-∂ᵢ(aⁱʲ ∂ⱼu) + κ u = f - div G` weakly, with `f, G ∈ L² ∩ Lᵖ`, lies in
-`W^{1,p}(ℝ^{n+1})` and satisfies
+/-- *Krylov's whole-space $`W^{1,p}` theorem with a zero-order shift, for coefficients of vanishing
+mean oscillation.* Let $`1 < p < \infty` and $`0 < \lambda \le \Lambda`. There is a constant $`C`,
+depending only on {lean}`n`, {lean}`p`, $`\lambda` and $`\Lambda`, with the following property. Let
+$`a` be a coefficient matrix on $`\mathbb{R}^{n+1}`, uniformly elliptic with constants
+$`\lambda, \Lambda`, not necessarily symmetric, whose operators $`a(x)` have vanishing mean
+oscillation. Then there is a threshold $`\kappa_0 > 0` such that for every $`\kappa \ge \kappa_0`,
+every $`u \in H^1(\mathbb{R}^{n+1})` solving
+$`-\partial_i(a^{ij} \partial_j u) + \kappa u = f - \operatorname{div} G` weakly, with
+$`f, G \in L^2 \cap L^p`, lies in $`W^{1,p}(\mathbb{R}^{n+1})` and satisfies
 
-`‖∇u‖_{Lᵖ} + √κ ‖u‖_{Lᵖ} ≤ C (‖G‖_{Lᵖ} + κ^{-1/2} ‖f‖_{Lᵖ})`.
+$`\|\nabla u\|_{L^p} + \sqrt{\kappa} \|u\|_{L^p} \le C (\|G\|_{L^p} + \kappa^{-1/2} \|f\|_{L^p})`.
 
-The threshold `κ₀` depends on `a` only through its VMO modulus; see
-`TauCeti.PDE.exists_memLp_and_eLpNorm_gradient_add_sqrt_mul_eLpNorm_value_le_of_vmoModulus_le`. -/
+The threshold $`\kappa_0` depends on $`a` only through its VMO modulus; see
+{name}`TauCeti.PDE.exists_memLp_and_eLpNorm_gradient_add_sqrt_mul_eLpNorm_value_le_of_vmoModulus_le`.
+-/
 theorem exists_memLp_and_eLpNorm_gradient_add_sqrt_mul_eLpNorm_value_le_of_memVMO {p : ℝ≥0∞}
     (hp : 1 < p) (hp_top : p ≠ ⊤) (lam Lam : ℝ) :
     ∃ C : ℝ≥0, ∀ {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ},

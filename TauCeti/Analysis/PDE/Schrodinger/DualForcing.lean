@@ -17,94 +17,103 @@ import TauCeti.MeasureTheory.Function.Lp.Integral.Functional
 import TauCeti.MeasureTheory.Function.Lp.LpValuedRepresentative
 import TauCeti.MeasureTheory.Function.Lp.MixedNorm
 import TauCeti.MeasureTheory.Function.Lp.MixedNorm.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schrödinger equation with forcing in a dual Strichartz space
 
-On a finite-dimensional real inner product space `E` of dimension `n ≥ 1`, let `S(t) = exp(itΔ)` be
-the Schrödinger propagator and let `(q₁, r₁)` be an admissible pair: `2 ≤ q₁ ≤ ∞` and
-`2 / q₁ + n / r₁ = n / 2`, with `n ≥ 3` when `q₁ = 2`. Write `p₁` and `r₁'` for the Hölder
-conjugates of `q₁` and `r₁`, so that `L^{p₁}_t L^{r₁'}_x` is the dual Strichartz space of
-`(q₁, r₁)`; for the energy pair `(∞, 2)` it is `L¹_t L²_x`. Duhamel's formula
-`TauCeti.schrodingerDuhamel` solves `i ∂ₜu + Δu = F`, `u(0) = f`, for forcings `F : ℝ → L²(E)` that
-are integrable in time, so that `∫_0^t S(t - s) F(s) ds` is a Bochner integral in `L²`. The
-Strichartz estimates (`TauCeti.exists_eLpNorm_eLpNorm_schrodingerDuhamel_le`) only see the norm of
-`F` in `L^{p₁}_t L^{r₁'}_x`, and this file extends the solution to every forcing in that space, by
-completion.
+On a finite-dimensional real inner product space $`E` of dimension $`n \ge 1`, let
+$`S(t) = \exp(it\Delta)` be the Schrödinger propagator and let $`(q_1, r_1)` be an admissible pair:
+$`2 \le q_1 \le \infty` and $`2 / q_1 + n / r_1 = n / 2`, with $`n \ge 3` when $`q_1 = 2`. Write
+$`p_1` and $`r_1'` for the Hölder conjugates of $`q_1` and $`r_1`, so that $`L^{p_1}_t L^{r_1'}_x`
+is the dual Strichartz space of $`(q_1, r_1)`; for the energy pair $`(\infty, 2)` it is
+$`L^1_t L^2_x`. Duhamel's formula {name}`TauCeti.schrodingerDuhamel` solves
+$`i \partial_t u + \Delta u = F`, $`u(0) = f`, for forcings $`F : \mathbb{R} \to L^2(E)` that are
+integrable in time, so that $`\int_0^t S(t - s) F(s) ds` is a Bochner integral in $`L^2`. The
+Strichartz estimates ({name}`TauCeti.exists_eLpNorm_eLpNorm_schrodingerDuhamel_le`) only see the
+norm of $`F` in $`L^{p_1}_t L^{r_1'}_x`, and this file extends the solution to every forcing in that
+space, by completion.
 
-The forcing space is the Bochner space `L^{p₁}(I; L^{r₁'}(E))` on a measurable set of times `I`,
-`Lp (Lp ℂ r₁' volume) p₁ (volume.restrict I)`. Its elements need not take values in `L²`. Those
-that have an `L²`-valued representative integrable on `I` are dense, since `p₁ ≤ 2` and `r₁' ≤ 2`
-are finite: the indicators `1_A c` of sets of finite measure span a dense subspace, and every
-`c ∈ L^{r₁'}` is a limit of Schwartz functions (`MeasureTheory.Lp.dense_integrableRepSubmodule`).
-On them the retarded integral
-`t ↦ ∫_{s < t} S(t - s) (1_I F)(s) ds` is a bounded continuous function of time with values in
-`L²`, and its supremum is at most `C ‖F‖_{L^{p₁}(I; L^{r₁'})}`
-(`TauCeti.exists_enorm_setIntegral_schrodingerPropagator_sub_le`). So it extends uniquely to a
+The forcing space is the Bochner space $`L^{p_1}(I; L^{r_1'}(E))` on a measurable set of times $`I`,
+$`\operatorname{Lp}(\operatorname{Lp}(\mathbb{C}, r_1', \operatorname{volume}), p_1, \operatorname{volume}|_I)`.
+Its elements need not take values in $`L^2`. Those that have an $`L^2`-valued representative
+integrable on $`I` are dense, since $`p_1 \le 2` and $`r_1' \le 2` are finite: the indicators
+$`1_A c` of sets of finite measure span a dense subspace, and every $`c \in L^{r_1'}` is a limit of
+Schwartz functions ({name}`MeasureTheory.Lp.dense_integrableRepSubmodule`). On them the retarded
+integral $`t \mapsto \int_{s < t} S(t - s) (1_I F)(s) ds` is a bounded continuous function of time
+with values in $`L^2`, and its supremum is at most $`C \|F\|_{L^{p_1}(I; L^{r_1'})}`
+({name}`TauCeti.exists_enorm_setIntegral_schrodingerPropagator_sub_le`). So it extends uniquely to a
 continuous linear map
 
-`TauCeti.schrodingerRetardedL p₁ r₁' I : L^{p₁}(I; L^{r₁'}) →L[ℂ] (ℝ →ᵇ L²(E))`.
+the map {forward}`TauCeti.schrodingerRetardedL` at $`p_1`, $`r_1'`, $`I`, a continuous
+$`\mathbb{C}`-linear map from $`L^{p_1}(I; L^{r_1'})` to the bounded continuous functions
+$`\mathbb{R} \to L^2(E)`.
 
-For a second admissible pair `(q, r)`, the retarded Strichartz estimate
-`‖schrodingerRetardedL p₁ r₁' I Φ‖_{L^q_t L^r_x} ≤ C ‖Φ‖_{L^{p₁}(I; L^{r₁'})}` passes from the dense
-subspace to every `Φ` by duality: the solution is tested against bounded `L²`-valued functions of
-time, and the pairing is continuous in `Φ`
-(`MeasureTheory.AEStronglyMeasurable.eLpNorm_eLpNorm_le_of_forall_enorm_integral_inner_bounded_le`).
-Either pair may be the energy pair or, in dimension `n ≥ 3`, the endpoint pair.
+For a second admissible pair $`(q, r)`, the retarded Strichartz estimate
+$`\|\operatorname{schrodingerRetardedL}(p_1, r_1', I, \Phi)\|_{L^q_t L^r_x} \le C \|\Phi\|_{L^{p_1}(I; L^{r_1'})}`
+passes from the dense subspace to every $`\Phi` by duality: the solution is tested against bounded
+$`L^2`-valued functions of time, and the pairing is continuous in $`\Phi`
+({name}`MeasureTheory.AEStronglyMeasurable.eLpNorm_eLpNorm_le_of_forall_enorm_integral_inner_bounded_le`).
+Either pair may be the energy pair or, in dimension $`n \ge 3`, the endpoint pair.
 
-For a measurable set of nonnegative times `I ⊆ [0, ∞)`, such as `[0, T]` or the half-line `[0, ∞)`,
-and `f ∈ L²(E)`, the function `u(t) = S(t) f - i schrodingerRetardedL p₁ r₁' I Φ t` is therefore
-continuous in time with values in `L²`, satisfies
-`sup_t ‖u(t)‖₂ ≤ ‖f‖₂ + C ‖Φ‖_{L^{p₁}(I; L^{r₁'})}` and
-`‖u‖_{L^q(ℝ; L^r)} ≤ C (‖f‖₂ + ‖Φ‖_{L^{p₁}(I; L^{r₁'})})` with `C` independent of `I`, and is
-Duhamel's formula, with the forcing cut off to `I`, at every time `t ≥ 0` whenever `Φ` has an
-integrable `L²`-valued representative.
+For a measurable set of nonnegative times $`I \subseteq [0, \infty)`, such as $`[0, T]` or the
+half-line $`[0, \infty)`, and $`f \in L^2(E)`, the function
+$`u(t) = S(t) f - i \operatorname{schrodingerRetardedL}(p_1, r_1', I, \Phi, t)` is therefore
+continuous in time with values in $`L^2`, satisfies
+$`\sup_t \|u(t)\|_2 \le \|f\|_2 + C \|\Phi\|_{L^{p_1}(I; L^{r_1'})}` and
+$`\|u\|_{L^q(\mathbb{R}; L^r)} \le C (\|f\|_2 + \|\Phi\|_{L^{p_1}(I; L^{r_1'})})` with $`C`
+independent of $`I`, and is Duhamel's formula, with the forcing cut off to $`I`, at every time
+$`t \ge 0` whenever $`\Phi` has an integrable $`L^2`-valued representative.
 
-It solves `i ∂ₜu + Δu = Φ`, `u(0) = f`, in the sense of distributions in space: for every Schwartz
-function `φ`, which lies in `L^{r₁}` and so pairs with the values `Φ(s) ∈ L^{r₁'}` of the forcing,
-and every `t ≥ 0`,
+It solves $`i \partial_t u + \Delta u = \Phi`, $`u(0) = f`, in the sense of distributions in space:
+for every Schwartz function $`\varphi`, which lies in $`L^{r_1}` and so pairs with the values
+$`\Phi(s) \in L^{r_1'}` of the forcing, and every $`t \ge 0`,
 
-`⟪φ, u t⟫ = ⟪φ, f⟫ + i (∫_{(0,t]} ⟪Δφ, u s⟫ ds - ∫_{(0,t] ∩ I} ∫ ⟪φ(x), Φ(s)(x)⟫ dx ds)`
+$`\langle \varphi, u(t) \rangle = \langle \varphi, f \rangle + i \left(\int_{(0,t]} \langle \Delta\varphi, u(s) \rangle ds - \int_{(0,t] \cap I} \int \langle \varphi(x), \Phi(s)(x) \rangle dx\, ds\right)`
 
-(`TauCeti.inner_toLp_schrodingerPropagator_sub_smul_schrodingerRetardedL`). Both sides are
-continuous in `Φ`, and on forcings with an integrable `L²`-valued representative this is the weak
-formulation of Duhamel's formula, `TauCeti.inner_toLp_schrodingerDuhamel`. Conversely, a function
-continuous on `[0, T₀]` with values in `L²` that satisfies this identity for `t ∈ [0, T₀]` is `u`
-there
-(`TauCeti.eqOn_schrodingerPropagator_sub_smul_schrodingerRetardedL_of_forall_inner_toLp_eq`), by
-the uniqueness of weak solutions of the free equation tested against Schwartz functions,
-`TauCeti.eqOn_zero_of_forall_inner_toLp_eq_I_mul_setIntegral_inner_toLp_laplacian`. So the Cauchy
-problem with forcing in the dual Strichartz space is uniquely solvable in `C([0, T₀]; L²)` for every
-`T₀`, and with `I = [0, ∞)` its solution on the half-line obeys the Strichartz estimates on
-`[0, ∞)`.
+({forward}`TauCeti.inner_toLp_schrodingerPropagator_sub_smul_schrodingerRetardedL`). Both sides are
+continuous in $`\Phi`, and on forcings with an integrable $`L^2`-valued representative this is the
+weak formulation of Duhamel's formula, {name}`TauCeti.inner_toLp_schrodingerDuhamel`. Conversely, a
+function continuous on $`[0, T_0]` with values in $`L^2` that satisfies this identity for
+$`t \in [0, T_0]` is $`u` there
+({forward}`TauCeti.eqOn_schrodingerPropagator_sub_smul_schrodingerRetardedL_of_forall_inner_toLp_eq`),
+by the uniqueness of weak solutions of the free equation tested against Schwartz functions,
+{name}`TauCeti.eqOn_zero_of_forall_inner_toLp_eq_I_mul_setIntegral_inner_toLp_laplacian`. So the
+Cauchy problem with forcing in the dual Strichartz space is uniquely solvable in $`C([0, T_0]; L^2)`
+for every $`T_0`, and with $`I = [0, \infty)` its solution on the half-line obeys the Strichartz
+estimates on $`[0, \infty)`.
 
 ## Main declarations
 
-* `TauCeti.schrodingerRetardedL`: the retarded integral on `L^p(I; L^{r'})`.
-* `TauCeti.schrodingerRetardedL_apply_of_ae_eq`: it is the Bochner integral
-  `∫_{s < t} S(t - s) (1_I F)(s) ds` when `Φ` has an `L²`-valued representative `F` integrable on
-  `I`.
-* `TauCeti.eq_schrodingerRetardedL`: it is the only continuous linear map with this property.
-* `TauCeti.exists_norm_schrodingerRetardedL_le`: the energy bound
-  `sup_t ‖schrodingerRetardedL p₁ r₁' I Φ t‖₂ ≤ C ‖Φ‖`, uniformly in `I`.
-* `TauCeti.exists_eLpNorm_eLpNorm_schrodingerRetardedL_le`: the retarded Strichartz estimate in
-  `L^q_t L^r_x`, uniformly in `I`.
-* `TauCeti.schrodingerDuhamel_eq_sub_smul_schrodingerRetardedL`: for `t ≥ 0` and `I ⊆ [0, ∞)`,
-  Duhamel's formula with the forcing cut off to `I` is
-  `S(t) f - i schrodingerRetardedL p₁ r₁' I Φ t`.
-* `TauCeti.exists_eLpNorm_eLpNorm_schrodingerPropagator_sub_smul_schrodingerRetardedL_le`: the
-  Strichartz estimate for this solution, uniformly in `I`, so on `[0, T]` uniformly in `T` and on
-  `[0, ∞)`.
-* `TauCeti.inner_toLp_schrodingerPropagator_sub_smul_schrodingerRetardedL`: this solution solves
-  the equation in the sense of distributions in space.
-* `TauCeti.eqOn_schrodingerPropagator_sub_smul_schrodingerRetardedL_of_forall_inner_toLp_eq`: it is
-  the only such solution continuous in time with values in `L²`.
+* {forward}`TauCeti.schrodingerRetardedL`: the retarded integral on $`L^p(I; L^{r'})`.
+* {forward}`TauCeti.schrodingerRetardedL_apply_of_ae_eq`: it is the Bochner integral
+  $`\int_{s < t} S(t - s) (1_I F)(s) ds` when $`\Phi` has an $`L^2`-valued representative $`F`
+  integrable on $`I`.
+* {forward}`TauCeti.eq_schrodingerRetardedL`: it is the only continuous linear map with this
+  property.
+* {forward}`TauCeti.exists_norm_schrodingerRetardedL_le`: the energy bound
+  $`\sup_t \|\operatorname{schrodingerRetardedL}(p_1, r_1', I, \Phi, t)\|_2 \le C \|\Phi\|`,
+  uniformly in $`I`.
+* {forward}`TauCeti.exists_eLpNorm_eLpNorm_schrodingerRetardedL_le`: the retarded Strichartz
+  estimate in $`L^q_t L^r_x`, uniformly in $`I`.
+* {forward}`TauCeti.schrodingerDuhamel_eq_sub_smul_schrodingerRetardedL`: for $`t \ge 0` and
+  $`I \subseteq [0, \infty)`, Duhamel's formula with the forcing cut off to $`I` is
+  $`S(t) f - i \operatorname{schrodingerRetardedL}(p_1, r_1', I, \Phi, t)`.
+* {forward}`TauCeti.exists_eLpNorm_eLpNorm_schrodingerPropagator_sub_smul_schrodingerRetardedL_le`:
+  the Strichartz estimate for this solution, uniformly in $`I`, so on $`[0, T]` uniformly in $`T`
+  and on $`[0, \infty)`.
+* {forward}`TauCeti.inner_toLp_schrodingerPropagator_sub_smul_schrodingerRetardedL`: this solution
+  solves the equation in the sense of distributions in space.
+* {forward}`TauCeti.eqOn_schrodingerPropagator_sub_smul_schrodingerRetardedL_of_forall_inner_toLp_eq`:
+  it is the only such solution continuous in time with values in $`L^2`.
 
 ## References
 
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Theorem 2.3 and Section 2.3.
-* M. Keel and T. Tao, *Endpoint Strichartz estimates*, Amer. J. Math. 120 (1998), 955–980,
+* M. Keel and T. Tao, _Endpoint Strichartz estimates_, Amer. J. Math. 120 (1998), 955–980,
   Theorem 1.2.
 -/
 
@@ -128,8 +137,8 @@ variable {μ : Measure ℝ} {H : ℝ → Lp ℂ 2 (volume : Measure E)}
 
 open scoped Classical in
 variable (μ) in
-/-- The retarded integral `t ↦ ∫_{s < t} S(t - s) H(s) dμ(s)` of an integrable forcing `H`, as a
-bounded continuous function of time; `0` if `H` is not integrable. -/
+/-- The retarded integral $`t \mapsto \int_{s < t} S(t - s) H(s) d\mu(s)` of an integrable forcing
+{lean}`H`, as a bounded continuous function of time; $`0` if {lean}`H` is not integrable. -/
 private def retardedBCF [NullSingletonClass μ] (H : ℝ → Lp ℂ 2 (volume : Measure E)) :
     ℝ →ᵇ Lp ℂ 2 (volume : Measure E) :=
   if hH : Integrable H μ then
@@ -165,8 +174,8 @@ private theorem retardedBCF_smul [NullSingletonClass μ] (hH : Integrable H μ) 
     ← integral_smul]
   simp
 
-/-- On a measurable set of times `I`, the retarded integral against `volume` restricted to `I` is
-the retarded integral of the forcing cut off to `I`. -/
+/-- On a measurable set of times {lean}`I`, the retarded integral against {name}`volume` restricted
+to {lean}`I` is the retarded integral of the forcing cut off to {lean}`I`. -/
 private theorem setIntegral_Iio_restrict_eq_indicator {I : Set ℝ} (hI : MeasurableSet I)
     (F : ℝ → Lp ℂ 2 (volume : Measure E)) (t : ℝ) :
     ∫ s in Iio t, schrodingerPropagator ℂ (t - s) (F s) ∂volume.restrict I =
@@ -179,22 +188,23 @@ private theorem setIntegral_Iio_restrict_eq_indicator {I : Set ℝ} (hI : Measur
 end Integrable
 
 
-/-! ### Forcings with an integrable `L²`-valued representative -/
+/-! ### Forcings with an integrable $`L^2`-valued representative -/
 
 section Lift
 
 variable (p r' : ℝ≥0∞) [Fact (1 ≤ r')] (I : Set ℝ)
 
 variable (E) in
-/-- The forcings `Φ ∈ L^p(I; L^{r'})` with an integrable `L²`-valued representative: some
-`F : ℝ → L²`, integrable on `I`, with `Φ(s) = F(s)` almost everywhere for almost every `s ∈ I`. -/
+/-- The forcings $`\Phi \in L^p(I; L^{r'})` with an integrable $`L^2`-valued representative: some
+$`F : \mathbb{R} \to L^2`, integrable on {lean}`I`, with $`\Phi(s) = F(s)` almost everywhere for
+almost every $`s \in I`. -/
 private abbrev liftSubmodule :
     Submodule ℂ (Lp (Lp ℂ r' (volume : Measure E)) p (volume.restrict I)) :=
   Lp.integrableRepSubmodule ℂ ℂ r' volume p (volume.restrict I) 2
 
 variable {p r' I}
 
-/-- A chosen integrable `L²`-valued representative of a forcing in `liftSubmodule`. -/
+/-- A chosen integrable $`L^2`-valued representative of a forcing in {name}`liftSubmodule`. -/
 private def lift (Φ : liftSubmodule E p r' I) : ℝ → Lp ℂ 2 (volume : Measure E) :=
   (Lp.mem_integrableRepSubmodule_iff.1 Φ.property).choose
 
@@ -207,7 +217,7 @@ private theorem ae_eq_lift (Φ : liftSubmodule E p r' I) :
   (Lp.mem_integrableRepSubmodule_iff.1 Φ.property).choose_spec.2
 
 variable (p r' I) in
-/-- The retarded integral of a forcing in `liftSubmodule`, computed from its `L²`-valued
+/-- The retarded integral of a forcing in {name}`liftSubmodule`, computed from its $`L^2`-valued
 representative. -/
 private def retardedOnLift :
     liftSubmodule E p r' I →ₗ[ℂ] ℝ →ᵇ Lp ℂ 2 (volume : Measure E) where
@@ -245,17 +255,18 @@ private theorem denseRange_subtype_liftSubmodule [Fact (1 ≤ p)] (hp : p ≠ �
 /-! ### The retarded integral on the dual Strichartz space -/
 
 variable (p r' I) in
-/-- **The retarded Duhamel integral with forcing in `L^p(I; L^{r'})`.** For a forcing
-`F : ℝ → L²(E)` integrable on `I`, the retarded integral `t ↦ ∫_{s < t} S(t - s) (1_I F)(s) ds` is
-a bounded continuous function of time with values in `L²`. When `p` and `r'` are the Hölder
-conjugates of an admissible pair `(q, r)`, the energy pair `(∞, 2)` included, its supremum is
-bounded by `C ‖F‖_{L^p(I; L^{r'})}`
-(`TauCeti.exists_enorm_setIntegral_schrodingerPropagator_sub_le`), and such forcings are dense in
-`L^p(I; L^{r'})`; `schrodingerRetardedL p r' I` is then the continuous
-linear extension of the retarded integral to all of `L^p(I; L^{r'})`. It agrees with the Bochner
-integral on forcings with an integrable `L²`-valued representative
-(`TauCeti.schrodingerRetardedL_apply_of_ae_eq`) and is the only continuous linear map that does
-(`TauCeti.eq_schrodingerRetardedL`). For other exponents its value carries no meaning. -/
+/-- *The retarded Duhamel integral with forcing in $`L^p(I; L^{r'})`.* For a forcing
+$`F : \mathbb{R} \to L^2(E)` integrable on {lean}`I`, the retarded integral
+$`t \mapsto \int_{s < t} S(t - s) (1_I F)(s) ds` is a bounded continuous function of time with
+values in $`L^2`. When {lean}`p` and {lean}`r'` are the Hölder conjugates of an admissible pair
+$`(q, r)`, the energy pair $`(\infty, 2)` included, its supremum is bounded by
+$`C \|F\|_{L^p(I; L^{r'})}` ({name}`TauCeti.exists_enorm_setIntegral_schrodingerPropagator_sub_le`),
+and such forcings are dense in $`L^p(I; L^{r'})`; $`\operatorname{schrodingerRetardedL}(p, r', I)`
+is then the continuous linear extension of the retarded integral to all of $`L^p(I; L^{r'})`. It
+agrees with the Bochner integral on forcings with an integrable $`L^2`-valued representative
+({forward}`TauCeti.schrodingerRetardedL_apply_of_ae_eq`) and is the only continuous linear map that
+does ({forward}`TauCeti.eq_schrodingerRetardedL`). For other exponents its value carries no meaning.
+-/
 def schrodingerRetardedL [Fact (1 ≤ p)] :
     Lp (Lp ℂ r' (volume : Measure E)) p (volume.restrict I) →L[ℂ]
       ℝ →ᵇ Lp ℂ 2 (volume : Measure E) :=
@@ -266,9 +277,9 @@ section Estimates
 variable {p₁ q₁ r₁ r₁' : ℝ≥0∞} [Fact (1 ≤ p₁)] [Fact (1 ≤ r₁')] [p₁.HolderConjugate q₁]
   [r₁'.HolderConjugate r₁]
 
-/-- For the Hölder conjugates `p₁` and `r₁'` of an admissible pair `(q₁, r₁)`, the forcings with an
-integrable `L²`-valued representative are dense in `L^{p₁}(I; L^{r₁'})`: both exponents are
-finite, since `2 ≤ q₁` and `2 ≤ r₁`. -/
+/-- For the Hölder conjugates {lean}`p₁` and {lean}`r₁'` of an admissible pair $`(q_1, r_1)`, the
+forcings with an integrable $`L^2`-valued representative are dense in $`L^{p_1}(I; L^{r_1'})`: both
+exponents are finite, since $`2 \le q_1` and $`2 \le r_1`. -/
 private theorem denseRange_subtype_liftSubmodule_of_admissible (hE : 0 < Module.finrank ℝ E)
     (hq₁ : 2 ≤ q₁)
     (hqr₁ : 2 * (q₁⁻¹).toReal + Module.finrank ℝ E * (r₁⁻¹).toReal = Module.finrank ℝ E / 2) :
@@ -278,8 +289,9 @@ private theorem denseRange_subtype_liftSubmodule_of_admissible (hE : 0 < Module.
   rintro rfl
   norm_num at hq₁
 
-/-- The energy bound `sup_t ‖∫_{s < t} S(t - s) (1_I F)(s) ds‖₂ ≤ C ‖F‖_{L^{p₁}(I; L^{r₁'})}` on
-the forcings with an integrable `L²`-valued representative. -/
+/-- The energy bound
+$`\sup_t \left\|\int_{s < t} S(t - s) (1_I F)(s) ds\right\|_2 \le C \|F\|_{L^{p_1}(I; L^{r_1'})}` on
+the forcings with an integrable $`L^2`-valued representative. -/
 private theorem exists_norm_retardedOnLift_le (hE : 0 < Module.finrank ℝ E) (hq₁ : 2 ≤ q₁)
     (hn₁ : q₁ = 2 → 2 < Module.finrank ℝ E)
     (hqr₁ : 2 * (q₁⁻¹).toReal + Module.finrank ℝ E * (r₁⁻¹).toReal = Module.finrank ℝ E / 2) :
@@ -307,13 +319,15 @@ private theorem exists_norm_retardedOnLift_le (hE : 0 < Module.finrank ℝ E) (h
   simpa [ENNReal.toReal_mul] using
     ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.coe_ne_top eNorm_ne_top) h₃
 
-/-- **The retarded integral with forcing in a dual Strichartz space agrees with the Bochner
-integral** on `L²`-valued forcings. Let `p₁` and `r₁'` be the Hölder conjugates of an admissible
-pair `(q₁, r₁)` in dimension `n ≥ 1`, `2 ≤ q₁ ≤ ∞` and `2 / q₁ + n / r₁ = n / 2`, with `n ≥ 3`
-when `q₁ = 2`. If `Φ ∈ L^{p₁}(I; L^{r₁'})` is represented on `I` by an `F : ℝ → L²(E)`
-integrable on `I`, then for every `t`
+/-- *The retarded integral with forcing in a dual Strichartz space agrees with the Bochner integral*
+on $`L^2`-valued forcings. Let {lean}`p₁` and {lean}`r₁'` be the Hölder conjugates of an admissible
+pair $`(q_1, r_1)` in dimension $`n \ge 1`, $`2 \le q_1 \le \infty` and
+$`2 / q_1 + n / r_1 = n / 2`, with $`n \ge 3` when $`q_1 = 2`. If $`\Phi \in L^{p_1}(I; L^{r_1'})`
+is represented on {lean}`I` by an $`F : \mathbb{R} \to L^2(E)` integrable on {lean}`I`, then for
+every {lean}`t`
 
-`schrodingerRetardedL p₁ r₁' I Φ t = ∫_{s < t} S(t - s) (1_I F)(s) ds`. -/
+$`\operatorname{schrodingerRetardedL}(p_1, r_1', I, \Phi, t) = \int_{s < t} S(t - s) (1_I F)(s) ds`.
+-/
 theorem schrodingerRetardedL_apply_of_ae_eq (hE : 0 < Module.finrank ℝ E) (hq₁ : 2 ≤ q₁)
     (hn₁ : q₁ = 2 → 2 < Module.finrank ℝ E)
     (hqr₁ : 2 * (q₁⁻¹).toReal + Module.finrank ℝ E * (r₁⁻¹).toReal = Module.finrank ℝ E / 2)
@@ -331,10 +345,11 @@ theorem schrodingerRetardedL_apply_of_ae_eq (hE : 0 < Module.finrank ℝ E) (hq�
   rw [show Φ = (liftSubmodule E p₁ r₁' I).subtype ⟨Φ, hmem⟩ from rfl, schrodingerRetardedL, h,
     retardedOnLift_apply_of_ae_eq hF hΦF, setIntegral_Iio_restrict_eq_indicator hI]
 
-/-- **`schrodingerRetardedL` is the completion of the retarded integral.** Under the hypotheses of
-`TauCeti.schrodingerRetardedL_apply_of_ae_eq`, a continuous linear map on `L^{p₁}(I; L^{r₁'})` that
-agrees with the retarded integral `t ↦ ∫_{s < t} S(t - s) (1_I F)(s) ds` on every forcing with an
-integrable `L²`-valued representative `F` is `schrodingerRetardedL p₁ r₁' I`. -/
+/-- *{name}`schrodingerRetardedL` is the completion of the retarded integral.* Under the hypotheses
+of {name}`TauCeti.schrodingerRetardedL_apply_of_ae_eq`, a continuous linear map on
+$`L^{p_1}(I; L^{r_1'})` that agrees with the retarded integral
+$`t \mapsto \int_{s < t} S(t - s) (1_I F)(s) ds` on every forcing with an integrable $`L^2`-valued
+representative $`F` is $`\operatorname{schrodingerRetardedL}(p_1, r_1', I)`. -/
 theorem eq_schrodingerRetardedL (hE : 0 < Module.finrank ℝ E) (hq₁ : 2 ≤ q₁)
     (hn₁ : q₁ = 2 → 2 < Module.finrank ℝ E)
     (hqr₁ : 2 * (q₁⁻¹).toReal + Module.finrank ℝ E * (r₁⁻¹).toReal = Module.finrank ℝ E / 2)
@@ -357,9 +372,9 @@ theorem eq_schrodingerRetardedL (hE : 0 < Module.finrank ℝ E) (hq₁ : 2 ≤ q
   rw [LinearMap.comp_apply, ContinuousLinearMap.coe_coe, Submodule.subtype_apply,
     hV _ F hF hΦF, retardedOnLift_apply_of_ae_eq hF hΦF, setIntegral_Iio_restrict_eq_indicator hI]
 
-/-- On a forcing with an integrable `L²`-valued representative, a weak retarded Strichartz
-estimate with constant `C` bounds the pairing of `schrodingerRetardedL p₁ r₁' I Φ` with an
-integrable `G : ℝ → L²` by `C ‖Φ‖ ‖G‖_{L^p_t L^{r'}_x}`. -/
+/-- On a forcing with an integrable $`L^2`-valued representative, a weak retarded Strichartz
+estimate with constant {lean}`C` bounds the pairing of {lean}`schrodingerRetardedL p₁ r₁' I Φ` with
+an integrable $`G : \mathbb{R} \to L^2` by $`C \|\Phi\| \|G\|_{L^p_t L^{r'}_x}`. -/
 private theorem enorm_integral_inner_schrodingerRetardedL_le (hE : 0 < Module.finrank ℝ E)
     (hq₁ : 2 ≤ q₁) (hn₁ : q₁ = 2 → 2 < Module.finrank ℝ E)
     (hqr₁ : 2 * (q₁⁻¹).toReal + Module.finrank ℝ E * (r₁⁻¹).toReal = Module.finrank ℝ E / 2)
@@ -391,18 +406,19 @@ private theorem enorm_integral_inner_schrodingerRetardedL_le (hE : 0 < Module.fi
     (integrable_phasePropagator_apply _ continuous_neg.aestronglyMeasurable hFI)
     (integrable_phasePropagator_apply _ continuous_neg.aestronglyMeasurable hG)
 
-/-- **The retarded Strichartz estimate with forcing in a dual Strichartz space**, in every
-dimension `n ≥ 1`, for any two admissible pairs: `2 ≤ q, q₁ ≤ ∞` with `2 / q + n / r = n / 2` and
-`2 / q₁ + n / r₁ = n / 2`, and `n ≥ 3` when `q = 2` or `q₁ = 2`, where `p₁` and `r₁'` are the
-Hölder conjugates of `q₁` and `r₁`. There is `C` such that for every measurable set of times `I`
-and every forcing `Φ ∈ L^{p₁}(I; L^{r₁'})`,
+/-- *The retarded Strichartz estimate with forcing in a dual Strichartz space*, in every dimension
+$`n \ge 1`, for any two admissible pairs: $`2 \le q, q_1 \le \infty` with $`2 / q + n / r = n / 2`
+and $`2 / q_1 + n / r_1 = n / 2`, and $`n \ge 3` when $`q = 2` or $`q_1 = 2`, where {lean}`p₁` and
+{lean}`r₁'` are the Hölder conjugates of {lean}`q₁` and {lean}`r₁`. There is $`C` such that for
+every measurable set of times $`I` and every forcing $`\Phi \in L^{p_1}(I; L^{r_1'})`,
 
-`‖schrodingerRetardedL p₁ r₁' I Φ‖_{L^q_t L^r_x} ≤ C ‖Φ‖_{L^{p₁}(I; L^{r₁'})}`.
+$`\|\operatorname{schrodingerRetardedL}(p_1, r_1', I, \Phi)\|_{L^q_t L^r_x} \le C \|\Phi\|_{L^{p_1}(I; L^{r_1'})}`.
 
-The constant does not depend on `I`. Either pair may be the energy pair `(∞, 2)`, whose dual space
-is `L¹(I; L²)`. For `Φ` with an integrable `L²`-valued representative this is
-`TauCeti.exists_eLpNorm_eLpNorm_setIntegral_Iio_schrodingerPropagator_sub_le`; the bound extends
-to all of `L^{p₁}(I; L^{r₁'})` by density, tested against bounded `L²`-valued functions of time. -/
+The constant does not depend on $`I`. Either pair may be the energy pair $`(\infty, 2)`, whose dual
+space is $`L^1(I; L^2)`. For $`\Phi` with an integrable $`L^2`-valued representative this is
+{name}`TauCeti.exists_eLpNorm_eLpNorm_setIntegral_Iio_schrodingerPropagator_sub_le`; the bound
+extends to all of $`L^{p_1}(I; L^{r_1'})` by density, tested against bounded $`L^2`-valued functions
+of time. -/
 theorem exists_eLpNorm_eLpNorm_schrodingerRetardedL_le {q r : ℝ≥0∞}
     (hE : 0 < Module.finrank ℝ E) (hq : 2 ≤ q) (hn : q = 2 → 2 < Module.finrank ℝ E)
     (hqr : 2 * (q⁻¹).toReal + Module.finrank ℝ E * (r⁻¹).toReal = Module.finrank ℝ E / 2)
@@ -454,13 +470,13 @@ theorem exists_eLpNorm_eLpNorm_schrodingerRetardedL_le {q r : ℝ≥0∞}
   gcongr
   exact le_self_add
 
-/-- **The energy bound with forcing in a dual Strichartz space.** Under the hypotheses of
-`TauCeti.schrodingerRetardedL_apply_of_ae_eq`, there is `C` such that for every measurable set of
-times `I` and every `Φ ∈ L^{p₁}(I; L^{r₁'})`,
+/-- *The energy bound with forcing in a dual Strichartz space.* Under the hypotheses of
+{name}`TauCeti.schrodingerRetardedL_apply_of_ae_eq`, there is $`C` such that for every measurable
+set of times $`I` and every $`\Phi \in L^{p_1}(I; L^{r_1'})`,
 
-`sup_t ‖schrodingerRetardedL p₁ r₁' I Φ t‖₂ ≤ C ‖Φ‖_{L^{p₁}(I; L^{r₁'})}`.
+$`\sup_t \|\operatorname{schrodingerRetardedL}(p_1, r_1', I, \Phi, t)\|_2 \le C \|\Phi\|_{L^{p_1}(I; L^{r_1'})}`.
 
-The constant does not depend on `I`. -/
+The constant does not depend on $`I`. -/
 theorem exists_norm_schrodingerRetardedL_le (hE : 0 < Module.finrank ℝ E) (hq₁ : 2 ≤ q₁)
     (hn₁ : q₁ = 2 → 2 < Module.finrank ℝ E)
     (hqr₁ : 2 * (q₁⁻¹).toReal + Module.finrank ℝ E * (r₁⁻¹).toReal = Module.finrank ℝ E / 2) :
@@ -474,17 +490,19 @@ theorem exists_norm_schrodingerRetardedL_le (hE : 0 < Module.finrank ℝ E) (hq�
     (e := (liftSubmodule E p₁ r₁' I).subtype)
     (denseRange_subtype_liftSubmodule_of_admissible hE hq₁ hqr₁) C (hC hI) Φ
 
-/-- **Duhamel's formula through the retarded integral on the dual Strichartz space.** Under the
-hypotheses of `TauCeti.schrodingerRetardedL_apply_of_ae_eq`, let `I ⊆ [0, ∞)` be a measurable set
-of nonnegative times, such as `[0, T]` or `[0, ∞)`. If `Φ ∈ L^{p₁}(I; L^{r₁'})` is represented on
-`I` by an `F : ℝ → L²(E)` integrable there, then for every `t ≥ 0` the mild solution
-`u = TauCeti.schrodingerDuhamel f (1_I F)` of `i ∂ₜu + Δu = 1_I F`, `u(0) = f`, is
+/-- *Duhamel's formula through the retarded integral on the dual Strichartz space.* Under the
+hypotheses of {name}`TauCeti.schrodingerRetardedL_apply_of_ae_eq`, let $`I \subseteq [0, \infty)` be
+a measurable set of nonnegative times, such as $`[0, T]` or $`[0, \infty)`. If
+$`\Phi \in L^{p_1}(I; L^{r_1'})` is represented on {lean}`I` by an $`F : \mathbb{R} \to L^2(E)`
+integrable there, then for every $`t \ge 0` the mild solution
+$`u = \operatorname{schrodingerDuhamel}(f, 1_I F)` ({name}`TauCeti.schrodingerDuhamel`) of
+$`i \partial_t u + \Delta u = 1_I F`, $`u(0) = f`, is
 
-`u(t) = S(t) f - i schrodingerRetardedL p₁ r₁' I Φ t`.
+$`u(t) = S(t) f - i \operatorname{schrodingerRetardedL}(p_1, r_1', I, \Phi, t)`.
 
-So `t ↦ S(t) f - i schrodingerRetardedL p₁ r₁' I Φ t`, which is defined and continuous with values
-in `L²` for every `Φ ∈ L^{p₁}(I; L^{r₁'})`, extends Duhamel's formula to forcings in the dual
-Strichartz space. -/
+So $`t \mapsto S(t) f - i \operatorname{schrodingerRetardedL}(p_1, r_1', I, \Phi, t)`, which is
+defined and continuous with values in $`L^2` for every $`\Phi \in L^{p_1}(I; L^{r_1'})`, extends
+Duhamel's formula to forcings in the dual Strichartz space. -/
 theorem schrodingerDuhamel_eq_sub_smul_schrodingerRetardedL (hE : 0 < Module.finrank ℝ E)
     (hq₁ : 2 ≤ q₁) (hn₁ : q₁ = 2 → 2 < Module.finrank ℝ E)
     (hqr₁ : 2 * (q₁⁻¹).toReal + Module.finrank ℝ E * (r₁⁻¹).toReal = Module.finrank ℝ E / 2)
@@ -508,22 +526,24 @@ theorem schrodingerDuhamel_eq_sub_smul_schrodingerRetardedL (hE : 0 < Module.fin
   · rw [indicator_of_mem h, indicator_of_mem (hiff.2 h)]
   · rw [indicator_of_notMem h, indicator_of_notMem (hiff.not.2 h)]
 
-/-- **The Strichartz estimate for the inhomogeneous Schrödinger equation with forcing in a dual
-Strichartz space**, in every dimension `n ≥ 1`, for any two admissible pairs: `2 ≤ q, q₁ ≤ ∞` with
-`2 / q + n / r = n / 2` and `2 / q₁ + n / r₁ = n / 2`, and `n ≥ 3` when `q = 2` or `q₁ = 2`, where
-`p₁` and `r₁'` are the Hölder conjugates of `q₁` and `r₁`. There is `C` such that for every
-measurable set of times `I`, every `f ∈ L²(E)` and every `Φ ∈ L^{p₁}(I; L^{r₁'})`, the function
-`u(t) = S(t) f - i schrodingerRetardedL p₁ r₁' I Φ t` satisfies
+/-- *The Strichartz estimate for the inhomogeneous Schrödinger equation with forcing in a dual
+Strichartz space*, in every dimension $`n \ge 1`, for any two admissible pairs:
+$`2 \le q, q_1 \le \infty` with $`2 / q + n / r = n / 2` and $`2 / q_1 + n / r_1 = n / 2`, and
+$`n \ge 3` when $`q = 2` or $`q_1 = 2`, where {lean}`p₁` and {lean}`r₁'` are the Hölder conjugates
+of {lean}`q₁` and {lean}`r₁`. There is $`C` such that for every measurable set of times $`I`, every
+$`f \in L^2(E)` and every $`\Phi \in L^{p_1}(I; L^{r_1'})`, the function
+$`u(t) = S(t) f - i \operatorname{schrodingerRetardedL}(p_1, r_1', I, \Phi, t)` satisfies
 
-`‖u‖_{L^q(ℝ; L^r)} ≤ C (‖f‖₂ + ‖Φ‖_{L^{p₁}(I; L^{r₁'})})`.
+$`\|u\|_{L^q(\mathbb{R}; L^r)} \le C (\|f\|_2 + \|\Phi\|_{L^{p_1}(I; L^{r_1'})})`.
 
-The constant does not depend on `I`. For `I ⊆ [0, ∞)`, `u` is the solution of `i ∂ₜu + Δu = Φ`,
-`u(0) = f`, on `[0, ∞)`, given by Duhamel's formula for forcings with an integrable `L²`-valued
-representative (`TauCeti.schrodingerDuhamel_eq_sub_smul_schrodingerRetardedL`); so with
-`I = [0, T]` this bounds `‖u‖_{L^q([0, T]; L^r)}` uniformly in `T`, and with `I = [0, ∞)` it bounds
-`‖u‖_{L^q([0, ∞); L^r)}`. With the time norm restricted to an interval `I ⊆ [0, ∞)` containing `0`,
-for forcings with an integrable `L²`-valued representative, it recovers
-`TauCeti.exists_eLpNorm_eLpNorm_schrodingerDuhamel_le`. -/
+The constant does not depend on $`I`. For $`I \subseteq [0, \infty)`, $`u` is the solution of
+$`i \partial_t u + \Delta u = \Phi`, $`u(0) = f`, on $`[0, \infty)`, given by Duhamel's formula for
+forcings with an integrable $`L^2`-valued representative
+({name}`TauCeti.schrodingerDuhamel_eq_sub_smul_schrodingerRetardedL`); so with $`I = [0, T]` this
+bounds $`\|u\|_{L^q([0, T]; L^r)}` uniformly in $`T`, and with $`I = [0, \infty)` it bounds
+$`\|u\|_{L^q([0, \infty); L^r)}`. With the time norm restricted to an interval
+$`I \subseteq [0, \infty)` containing $`0`, for forcings with an integrable $`L^2`-valued
+representative, it recovers {name}`TauCeti.exists_eLpNorm_eLpNorm_schrodingerDuhamel_le`. -/
 theorem exists_eLpNorm_eLpNorm_schrodingerPropagator_sub_smul_schrodingerRetardedL_le
     {q r : ℝ≥0∞} (hE : 0 < Module.finrank ℝ E) (hq : 2 ≤ q)
     (hn : q = 2 → 2 < Module.finrank ℝ E)
@@ -571,8 +591,8 @@ theorem exists_eLpNorm_eLpNorm_schrodingerPropagator_sub_smul_schrodingerRetarde
 
 /-! ### The weak formulation and uniqueness -/
 
-/-- The time integral over `(0, t]` of the pairing of `Δφ` with the solution, split into the free
-part and the retarded part. -/
+/-- The time integral over $`(0, t]` of the pairing of $`\Delta\varphi` with the solution, split
+into the free part and the retarded part. -/
 private theorem setIntegral_inner_sub_smul_eq (W : ℝ →ᵇ Lp ℂ 2 (volume : Measure E))
     (f χ : Lp ℂ 2 (volume : Measure E)) (t : ℝ) :
     ∫ s in Ioc 0 t, ⟪χ, schrodingerPropagator ℂ s f - Complex.I • W s⟫_ℂ =
@@ -586,8 +606,8 @@ private theorem setIntegral_inner_sub_smul_eq (W : ℝ →ᵇ Lp ℂ 2 (volume :
     hS.sub hW
   rw [integral_inner hSW, integral_sub hS hW, integral_smul, inner_sub_right, inner_smul_right]
 
-/-- The time integral over `(0, t]` of the pairing of `χ` with `S(s) f - i h(s)` depends
-continuously on the bounded continuous function of time `h`. -/
+/-- The time integral over $`(0, t]` of the pairing of {lean}`χ` with $`S(s) f - i h(s)` depends
+continuously on the bounded continuous function of time $`h`. -/
 private theorem continuous_setIntegral_inner_sub_smul (f χ : Lp ℂ 2 (volume : Measure E))
     (t : ℝ) :
     Continuous fun h : ℝ →ᵇ Lp ℂ 2 (volume : Measure E) ↦
@@ -601,9 +621,10 @@ private theorem continuous_setIntegral_inner_sub_smul (f χ : Lp ℂ 2 (volume :
   exact continuous_const.sub (continuous_const.mul (continuous_const.inner hint))
 
 include q₁ in
-/-- The forcing term `∫_{(0,t] ∩ I} ∫ ⟪φ(x), Φ(s)(x)⟫ dx ds` of the weak formulation is continuous
-in `Φ ∈ L^{p₁}(I; L^{r₁'})`: it is the pairing of `s ↦ ∫ ⟪φ, Φ(s)⟫ ∈ L^{p₁}(I)` with the indicator
-of `(0, t]`. -/
+/-- The forcing term $`\int_{(0,t] \cap I} \int \langle \varphi(x), \Phi(s)(x) \rangle dx\, ds` of
+the weak formulation is continuous in $`\Phi \in L^{p_1}(I; L^{r_1'})`: it is the pairing of
+$`s \mapsto \int \langle \varphi, \Phi(s) \rangle \in L^{p_1}(I)` with the indicator of $`(0, t]`.
+-/
 private theorem continuous_setIntegral_integral_inner {r : ℝ≥0∞} [r.HolderConjugate r₁']
     (I : Set ℝ) (φ : 𝓢(E, ℂ)) (t : ℝ) :
     Continuous fun Φ : Lp (Lp ℂ r₁' (volume : Measure E)) p₁ (volume.restrict I) ↦
@@ -621,18 +642,20 @@ private theorem continuous_setIntegral_integral_inner {r : ℝ≥0∞} [r.Holder
     with s hs
   rw [hs, MemLp.innerLpCLM_apply]
 
-/-- **The solution with forcing in a dual Strichartz space is a weak solution.** Let `p₁` and `r₁'`
-be the Hölder conjugates of an admissible pair `(q₁, r₁)` in dimension `n ≥ 1`, `2 ≤ q₁ ≤ ∞` and
-`2 / q₁ + n / r₁ = n / 2`, with `n ≥ 3` when `q₁ = 2`. Let `I ⊆ [0, ∞)` be a measurable set of
-nonnegative times, such as `[0, T]` or `[0, ∞)`, let `f ∈ L²(E)`, let `Φ ∈ L^{p₁}(I; L^{r₁'})`
-and let `u(t) = S(t) f - i schrodingerRetardedL p₁ r₁' I Φ t`. Then `u` solves `i ∂ₜu + Δu = Φ`,
-`u(0) = f`, in the sense of distributions in space: for every Schwartz function `φ` and every
-`t ≥ 0`,
+/-- *The solution with forcing in a dual Strichartz space is a weak solution.* Let {lean}`p₁` and
+{lean}`r₁'` be the Hölder conjugates of an admissible pair $`(q_1, r_1)` in dimension $`n \ge 1`,
+$`2 \le q_1 \le \infty` and $`2 / q_1 + n / r_1 = n / 2`, with $`n \ge 3` when $`q_1 = 2`. Let
+$`I \subseteq [0, \infty)` be a measurable set of nonnegative times, such as $`[0, T]` or
+$`[0, \infty)`, let $`f \in L^2(E)`, let $`\Phi \in L^{p_1}(I; L^{r_1'})` and let
+$`u(t) = S(t) f - i \operatorname{schrodingerRetardedL}(p_1, r_1', I, \Phi, t)`. Then $`u` solves
+$`i \partial_t u + \Delta u = \Phi`, $`u(0) = f`, in the sense of distributions in space: for every
+Schwartz function {lean}`φ` and every $`t \ge 0`,
 
-`⟪φ, u t⟫ = ⟪φ, f⟫ + i (∫_{(0,t]} ⟪Δφ, u s⟫ ds - ∫_{(0,t] ∩ I} ∫ ⟪φ(x), Φ(s)(x)⟫ dx ds)`.
+$`\langle \varphi, u(t) \rangle = \langle \varphi, f \rangle + i \left(\int_{(0,t]} \langle \Delta\varphi, u(s) \rangle ds - \int_{(0,t] \cap I} \int \langle \varphi(x), \Phi(s)(x) \rangle dx\, ds\right)`.
 
-The forcing need not take values in `L²`: `Φ(s)` is paired with `φ ∈ L^{r₁}`. For forcings with an
-integrable `L²`-valued representative this is `TauCeti.inner_toLp_schrodingerDuhamel`. -/
+The forcing need not take values in $`L^2`: $`\Phi(s)` is paired with $`\varphi \in L^{r_1}`. For
+forcings with an integrable $`L^2`-valued representative this is
+{name}`TauCeti.inner_toLp_schrodingerDuhamel`. -/
 theorem inner_toLp_schrodingerPropagator_sub_smul_schrodingerRetardedL
     (hE : 0 < Module.finrank ℝ E) (hq₁ : 2 ≤ q₁) (hn₁ : q₁ = 2 → 2 < Module.finrank ℝ E)
     (hqr₁ : 2 * (q₁⁻¹).toReal + Module.finrank ℝ E * (r₁⁻¹).toReal = Module.finrank ℝ E / 2)
@@ -675,18 +698,18 @@ theorem inner_toLp_schrodingerPropagator_sub_smul_schrodingerRetardedL
     filter_upwards [φ.coeFn_toLp two_ne_zero, hs] with x h₁ h₂
     rw [h₁, h₂]
 
-/-- **Uniqueness for the Schrödinger equation with forcing in a dual Strichartz space.** Under the
-hypotheses of `TauCeti.inner_toLp_schrodingerPropagator_sub_smul_schrodingerRetardedL`, let `v`
-be continuous on `[0, T₀]` with values in `L²(E)`. If `v` solves
-`i ∂ₜv + Δv = Φ`, `v(0) = f`, in the sense of distributions in space on `[0, T₀]`: for every
-Schwartz function `φ` and every `t ∈ [0, T₀]`,
+/-- *Uniqueness for the Schrödinger equation with forcing in a dual Strichartz space.* Under the
+hypotheses of {name}`TauCeti.inner_toLp_schrodingerPropagator_sub_smul_schrodingerRetardedL`, let
+{lean}`v` be continuous on $`[0, T_0]` with values in $`L^2(E)`. If {lean}`v` solves
+$`i \partial_t v + \Delta v = \Phi`, $`v(0) = f`, in the sense of distributions in space on
+$`[0, T_0]`: for every Schwartz function $`\varphi` and every $`t \in [0, T_0]`,
 
-`⟪φ, v t⟫ = ⟪φ, f⟫ + i (∫_{(0,t]} ⟪Δφ, v s⟫ ds - ∫_{(0,t] ∩ I} ∫ ⟪φ(x), Φ(s)(x)⟫ dx ds)`,
+$`\langle \varphi, v(t) \rangle = \langle \varphi, f \rangle + i \left(\int_{(0,t]} \langle \Delta\varphi, v(s) \rangle ds - \int_{(0,t] \cap I} \int \langle \varphi(x), \Phi(s)(x) \rangle dx\, ds\right)`,
 
-then `v(t) = S(t) f - i schrodingerRetardedL p₁ r₁' I Φ t` on `[0, T₀]`. So the Cauchy problem is
-uniquely solvable in `C([0, T₀]; L²)` for every `T₀`, and its solution satisfies the Strichartz
-estimates of
-`TauCeti.exists_eLpNorm_eLpNorm_schrodingerPropagator_sub_smul_schrodingerRetardedL_le`. -/
+then $`v(t) = S(t) f - i \operatorname{schrodingerRetardedL}(p_1, r_1', I, \Phi, t)` on $`[0, T_0]`.
+So the Cauchy problem is uniquely solvable in $`C([0, T_0]; L^2)` for every {lean}`T₀`, and its
+solution satisfies the Strichartz estimates of
+{name}`TauCeti.exists_eLpNorm_eLpNorm_schrodingerPropagator_sub_smul_schrodingerRetardedL_le`. -/
 theorem eqOn_schrodingerPropagator_sub_smul_schrodingerRetardedL_of_forall_inner_toLp_eq
     (hE : 0 < Module.finrank ℝ E) (hq₁ : 2 ≤ q₁) (hn₁ : q₁ = 2 → 2 < Module.finrank ℝ E)
     (hqr₁ : 2 * (q₁⁻¹).toReal + Module.finrank ℝ E * (r₁⁻¹).toReal = Module.finrank ℝ E / 2)

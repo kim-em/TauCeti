@@ -11,87 +11,102 @@ import TauCeti.Geometry.Symplectic.Complex.AntilinearPart
 import TauCeti.Geometry.Symplectic.Complex.ZeroOneCovector
 import TauCeti.LinearAlgebra.CliffordAlgebra.Hermitian.Basic
 import TauCeti.LinearAlgebra.CliffordAlgebra.OrthonormalBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The projected Dirac equation bounds `∂bar_a α`
+# The projected Dirac equation bounds $`\partial\operatorname{bar}_a \alpha`
 
-Let `V` be an oriented real inner product space of dimension four with an orthogonal complex
-structure `J`, `W` a Hermitian Clifford module with skew-adjoint generators, `c(v) = ρ (ι Q v)` with
-`Q v = -‖v‖²`, and `u₀` a positive half-spinor on the canonical line, `P_α u₀ = u₀`. Taubes writes a
-positive spinor as `ψ = α u₀ + β` and, with the canonical connection `A₀`, the Dirac equation
-`D_A ψ = 0` as
+Let $`V` be an oriented real inner product space of dimension four with an orthogonal complex
+structure $`J`, $`W` a Hermitian Clifford module with skew-adjoint generators,
+$`c(v) = \rho(\iota(Q, v))` with $`Q(v) = -\|v\|^2`, and $`u_0` a positive half-spinor on the
+canonical line, $`P_{\alpha} u_0 = u_0`. Taubes writes a positive spinor as
+$`\psi = \alpha u_0 + \beta` and, with the canonical connection $`A_0`, the Dirac equation
+$`D_A \psi = 0` as
 
-`D_A (α u₀) = √2 ∂bar_a α + α D_{A₀} u₀ = -D_A β`.
+$`D_A(\alpha u_0) = \sqrt{2}\, \partial\operatorname{bar}_a \alpha + \alpha D_{A_0} u_0 = -D_A \beta`.
 
 This file proves the pointwise algebra of this identity at one point, with the covariant
-derivatives taken as data, and the resulting bound on `∂bar_a α`.
+derivatives taken as data, and the resulting bound on $`\partial\operatorname{bar}_a \alpha`.
 
-**Clifford multiplication sees only `∂bar`.** Let `L : V → ℂ` be real-linear, such as the covariant
-derivative `∇_a α` at a point, and let `g₁` and `p` represent its real and imaginary parts. In every
-orthonormal basis `b`,
+*Clifford multiplication sees only $`\partial\operatorname{bar}`.* Let $`L : V \to \mathbb{C}` be
+real-linear, such as the covariant derivative $`\nabla_a \alpha` at a point, and let $`g_1` and $`p`
+represent its real and imaginary parts. In every orthonormal basis $`b`,
 
-`∑ᵢ L(bᵢ) c(bᵢ) u₀ = c(g₁ + J p) u₀`
+$`\sum_i L(b_i) c(b_i) u_0 = c(g_1 + J p) u_0`
 
-(`TauCeti.SeibergWitten.sum_smul_ι_apply_eq_ι_add_apply_of_cliffordProjection_apply_eq_self`), since
-`c(J v) u₀ = i c(v) u₀` on the canonical eigenspace. The vector `g₁ + J p` represents the real part
-of `2 ∂bar L`, where `∂bar L v = (L v + i L (J v)) / 2` is the complex-antilinear part of `L`, whose
-operator norm is `‖g₁ + J p‖ / 2`
-(`TauCeti.AlmostComplexStructure.norm_eq_norm_add_apply_div_two`). Hence
+({forward}`TauCeti.SeibergWitten.sum_smul_ι_apply_eq_ι_add_apply_of_cliffordProjection_apply_eq_self`),
+since $`c(J v) u_0 = i c(v) u_0` on the canonical eigenspace. The vector $`g_1 + J p` represents the
+real part of $`2 \partial\operatorname{bar}(L)`, where
+$`\partial\operatorname{bar}(L, v) = (L(v) + i(L, J(v))) / 2` is the complex-antilinear part of
+$`L`, whose operator norm is $`\|g_1 + J p\| / 2`
+({name}`TauCeti.AlmostComplexStructure.norm_eq_norm_add_apply_div_two`). Hence
 
-`‖∑ᵢ L(bᵢ) c(bᵢ) u₀‖ = 2 ‖∂bar L‖ ‖u₀‖`
+$`\|\sum_i L(b_i) c(b_i) u_0\| = 2 \|\partial\operatorname{bar}(L)\| \|u_0\|`
 
-(`TauCeti.SeibergWitten.norm_sum_smul_ι_apply_of_cliffordProjection_apply_eq_self`). With the
-Hilbert–Schmidt norm `|∂bar L|² = ∑ᵢ |∂bar L (bᵢ)|² = 2 ‖∂bar L‖²` of
-`TauCeti.AlmostComplexStructure.sum_norm_sq_complexAntilinearPart` this is Taubes's factor `√2`.
+({forward}`TauCeti.SeibergWitten.norm_sum_smul_ι_apply_of_cliffordProjection_apply_eq_self`). With
+the Hilbert–Schmidt norm
+$`|\partial\operatorname{bar}(L)|^2 = \sum_i |\partial\operatorname{bar}(L)(b_i)|^2 = 2 \|\partial\operatorname{bar}(L)\|^2`
+of {name}`TauCeti.AlmostComplexStructure.sum_norm_sq_complexAntilinearPart` this is Taubes's factor
+$`\sqrt{2}`.
 
-**The symbol as a `(0,1)`-covector.** The vector `g₁ + J p` is the one whose `(0,1)`-dual
-`v♭ = ⟪v, ·⟫ - i ⟪J v, ·⟫` (`TauCeti.AlmostComplexStructure.zeroOneFlat`) is `2 ∂bar L`. So for
-every `v` dual to the real part of `2 ∂bar L`, `∑ᵢ L(bᵢ) c(bᵢ) u₀ = c(v) u₀`
-(`TauCeti.SeibergWitten.sum_smul_ι_apply_eq_ι_apply_of_inner_eq_re`). This is a pointwise
-statement on the model space. It is the model of reading the Dirac symbol on `α u₀` as `2 ∂bar_a α`
-through the identification `W⁻ = Λ^(0,1)`, `c(v) u₀ ↦ v♭`, of
-`TauCeti.OrthonormalFrameBundle.canonicalNegativeHalfSpinorZeroOneEquiv`; the corresponding
-statements on the fibres of the canonical `Spinᶜ` structure are in
-`TauCeti.Analysis.PDE.SeibergWitten.Bundle.NegativeHalfSpinor`
-(`TauCeti.OrthonormalFrameBundle.sum_smul_cliffordMul_canonicalSpinor_eq_cliffordMul`).
+*The symbol as a $`(0,1)`-covector.* The vector $`g_1 + J p` is the one whose $`(0,1)`-dual
+$`v^\flat = \langle v, \cdot \rangle - i \langle J v, \cdot \rangle`
+({name}`TauCeti.AlmostComplexStructure.zeroOneFlat`) is $`2 \partial\operatorname{bar}(L)`. So for
+every $`v` dual to the real part of $`2 \partial\operatorname{bar}(L)`,
+$`\sum_i L(b_i) c(b_i) u_0 = c(v) u_0`
+({forward}`TauCeti.SeibergWitten.sum_smul_ι_apply_eq_ι_apply_of_inner_eq_re`). This is a pointwise
+statement on the model space. It is the model of reading the Dirac symbol on $`\alpha u_0` as
+$`2 \partial\operatorname{bar}_a \alpha` through the identification $`W^- = \Lambda^{0,1}`,
+$`c(v) u_0 \mapsto v^\flat`, of
+{name (scope := "TauCeti.Analysis.PDE.SeibergWitten.Bundle.NegativeHalfSpinor")}`TauCeti.OrthonormalFrameBundle.canonicalNegativeHalfSpinorZeroOneEquiv`;
+the corresponding statements on the fibres of the canonical $`\operatorname{Spin}^c` structure are
+in {module -checked}`TauCeti.Analysis.PDE.SeibergWitten.Bundle.NegativeHalfSpinor`
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.Bundle.NegativeHalfSpinor")}`TauCeti.OrthonormalFrameBundle.sum_smul_cliffordMul_canonicalSpinor_eq_cliffordMul`).
 
-**The Dirac equation.** If `∑ᵢ c(bᵢ) (L(bᵢ) u₀ + wᵢ) = 0`, then
-`2 ‖∂bar L‖ ‖u₀‖ = ‖∑ᵢ c(bᵢ) wᵢ‖`
-(`TauCeti.SeibergWitten.two_mul_norm_mul_norm_eq_norm_sum_ι_apply_of_sum_ι_apply_eq_zero`).
-Cauchy–Schwarz gives `‖∂bar L‖ ‖u₀‖ ≤ √(∑ᵢ ‖wᵢ‖²)` in any orthonormal basis
-(`TauCeti.SeibergWitten.norm_mul_norm_le_sqrt_sum_norm_sq_of_sum_ι_apply_eq_zero`).
+*The Dirac equation.* If $`\sum_i c(b_i) (L(b_i) u_0 + w_i) = 0`, then
+$`2 \|\partial\operatorname{bar}(L)\| \|u_0\| = \|\sum_i c(b_i) w_i\|`
+({forward}`TauCeti.SeibergWitten.two_mul_norm_mul_norm_eq_norm_sum_ι_apply_of_sum_ι_apply_eq_zero`).
+Cauchy–Schwarz gives $`\|\partial\operatorname{bar}(L)\| \|u_0\| \le \sqrt{\sum_i \|w_i\|^2}` in any
+orthonormal basis
+({forward}`TauCeti.SeibergWitten.norm_mul_norm_le_sqrt_sum_norm_sq_of_sum_ι_apply_eq_zero`).
 
-For the Dirac equation of `ψ = α u₀ + β` in a unitary frame `(e₀, e₁, e₂, e₃)`, `J e₀ = e₁` and
-`J e₂ = e₃`, one has `wₖ = α ∇_{eₖ} u₀ + ∇_{eₖ} β`, where `∇_{eₖ} u₀` is the derivative of `u₀` for
-the canonical connection, normalized as in `TauCeti.Analysis.PDE.SeibergWitten.Canonical.Dirac`.
-There `‖D_{A₀} u₀‖ = ‖dω‖ ‖u₀‖ / 2`, so for a unit spinor `u₀`
+For the Dirac equation of $`\psi = \alpha u_0 + \beta` in a unitary frame $`(e_0, e_1, e_2, e_3)`,
+$`J e_0 = e_1` and $`J e_2 = e_3`, one has $`w_k = \alpha \nabla_{e_k} u_0 + \nabla_{e_k} \beta`,
+where $`\nabla_{e_k} u_0` is the derivative of $`u_0` for the canonical connection, normalized as in
+{module}`TauCeti.Analysis.PDE.SeibergWitten.Canonical.Dirac`. There
+$`\|D_{A_0} u_0\| = \|d\omega\| \|u_0\| / 2`, so for a unit spinor $`u_0`
 
-`‖∂bar_a α‖ ≤ |α| ‖dω‖ / 4 + |∇β|`,
+$`\|\partial\operatorname{bar}_a \alpha\| \le |\alpha| \|d\omega\| / 4 + |\nabla\beta|`,
 
-with `|∇β|² = ∑ₖ ‖∇_{eₖ} β‖²`
-(`TauCeti.SeibergWitten.norm_le_norm_mul_sqrt_div_four_add_sqrt_of_sum_ι_apply_eq_zero`). On an
-almost Kähler manifold `dω = 0`, and the bound is `‖∂bar_a α‖ ≤ |∇β|`
-(`TauCeti.SeibergWitten.norm_le_sqrt_sum_norm_sq_of_sum_ι_apply_eq_zero`). Together with the bound
-`|∇β| ≤ C` this gives the pointwise bound `|∂bar_a α| ≤ C` that enters the bounds on the
-negative part of the slice measures of the cutoff current.
+with $`|\nabla\beta|^2 = \sum_k \|\nabla_{e_k} \beta\|^2`
+({forward}`TauCeti.SeibergWitten.norm_le_norm_mul_sqrt_div_four_add_sqrt_of_sum_ι_apply_eq_zero`).
+On an almost Kähler manifold $`d\omega = 0`, and the bound is
+$`\|\partial\operatorname{bar}_a \alpha\| \le |\nabla\beta|`
+({forward}`TauCeti.SeibergWitten.norm_le_sqrt_sum_norm_sq_of_sum_ι_apply_eq_zero`). Together with
+the bound $`|\nabla\beta| \le C` this gives the pointwise bound
+$`|\partial\operatorname{bar}_a \alpha| \le C` that enters the bounds on the negative part of the
+slice measures of the cutoff current.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.norm_sum_smul_ι_apply_of_cliffordProjection_apply_eq_self`:
-  `‖∑ᵢ L(bᵢ) c(bᵢ) u₀‖ = 2 ‖∂bar L‖ ‖u₀‖`.
-* `TauCeti.SeibergWitten.sum_smul_ι_apply_eq_ι_apply_of_inner_eq_re`:
-  `∑ᵢ L(bᵢ) c(bᵢ) u₀ = c(v) u₀` when `v` is dual to the real part of `2 ∂bar L`.
-* `TauCeti.SeibergWitten.two_mul_norm_mul_norm_eq_norm_sum_ι_apply_of_sum_ι_apply_eq_zero`: the
-  Dirac equation determines `‖∂bar L‖`.
-* `TauCeti.SeibergWitten.norm_le_norm_mul_sqrt_div_four_add_sqrt_of_sum_ι_apply_eq_zero` and
-  `TauCeti.SeibergWitten.norm_le_sqrt_sum_norm_sq_of_sum_ι_apply_eq_zero`: the pointwise bound on
-  `∂bar_a α` from the projected Dirac equation.
+* {forward}`TauCeti.SeibergWitten.norm_sum_smul_ι_apply_of_cliffordProjection_apply_eq_self`:
+  $`\|\sum_i L(b_i) c(b_i) u_0\| = 2 \|\partial\operatorname{bar}(L)\| \|u_0\|`.
+* {forward}`TauCeti.SeibergWitten.sum_smul_ι_apply_eq_ι_apply_of_inner_eq_re`:
+  $`\sum_i L(b_i) c(b_i) u_0 = c(v) u_0` when $`v` is dual to the real part of
+  $`2 \partial\operatorname{bar}(L)`.
+* {forward}`TauCeti.SeibergWitten.two_mul_norm_mul_norm_eq_norm_sum_ι_apply_of_sum_ι_apply_eq_zero`:
+  the Dirac equation determines $`\|\partial\operatorname{bar}(L)\|`.
+* {forward}`TauCeti.SeibergWitten.norm_le_norm_mul_sqrt_div_four_add_sqrt_of_sum_ι_apply_eq_zero`
+  and {forward}`TauCeti.SeibergWitten.norm_le_sqrt_sum_norm_sq_of_sum_ι_apply_eq_zero`: the
+  pointwise bound on $`\partial\operatorname{bar}_a \alpha` from the projected Dirac equation.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 2.
-* C. H. Taubes, *The Seiberg–Witten invariants and symplectic forms*, Math. Res. Lett. 1 (1994),
+* C. H. Taubes, _The Seiberg–Witten invariants and symplectic forms_, Math. Res. Lett. 1 (1994),
   809–822.
 -/
 
@@ -113,7 +128,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Fact (fin
 -- The dimension `Fact` makes the oriented four-space finite-dimensional.
 attribute [local instance] finiteDimensional_of_finrank_four
 
-/-! ### The Dirac symbol of `α u₀` -/
+/-! ### The Dirac symbol of $`\alpha u_0` -/
 
 section Orthogonal
 
@@ -122,10 +137,11 @@ variable (hQ : ∀ v, Q v = -‖v‖ ^ 2) (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, 
   (h₁ : ∀ v, ⟪g₁, v⟫ = (L v).re) (h₂ : ∀ v, ⟪p, v⟫ = (L v).im)
 
 include hQ hJ h₁ h₂ in
-/-- **On the canonical eigenspace the Dirac symbol is Clifford multiplication by `2 ∂bar`.** If
-`P_α ψ = ψ` and `g₁`, `p` represent the real and imaginary parts of `L : V → ℂ`, then in every
-orthonormal basis `∑ᵢ L(bᵢ) c(bᵢ) ψ = c(g₁ + J p) ψ`. The vector `g₁ + J p` represents the real
-part of twice the complex-antilinear part `v ↦ (L v + i L (J v)) / 2` of `L`. -/
+/-- *On the canonical eigenspace the Dirac symbol is Clifford multiplication by
+$`2 \partial\operatorname{bar}`.* If $`P_{\alpha} \psi = \psi` and {lean}`g₁`, {lean}`p` represent
+the real and imaginary parts of $`L : V \to \mathbb{C}`, then in every orthonormal basis
+$`\sum_i L(b_i) c(b_i) \psi = c(g_1 + J p) \psi`. The vector {lean}`g₁ + J p` represents the real
+part of twice the complex-antilinear part $`v \mapsto (L(v) + i L(J v)) / 2` of {lean}`L`. -/
 theorem sum_smul_ι_apply_eq_ι_add_apply_of_cliffordProjection_apply_eq_self
     {ψ : positiveHalfSpinors o ρ} (hψ : cliffordProjection o ρ J.kahlerForm ψ = ψ) :
     ∑ i, L (b i) • ρ (ι Q (b i)) ψ = ρ (ι Q (g₁ + J p)) ψ := by
@@ -133,9 +149,10 @@ theorem sum_smul_ι_apply_eq_ι_add_apply_of_cliffordProjection_apply_eq_self
     ι_apply_apply_of_cliffordProjection_apply_eq_self hQ hJ hψ]
 
 include hQ hJ h₁ h₂ in
-/-- **The norm of the Dirac symbol on the canonical eigenspace.** If `P_α ψ = ψ`, the generators are
-skew-adjoint and `D v = (L v + i L (J v)) / 2` is the complex-antilinear part of `L`, then in every
-orthonormal basis `‖∑ᵢ L(bᵢ) c(bᵢ) ψ‖ = 2 ‖D‖ ‖ψ‖`, with the operator norm of `D`. -/
+/-- *The norm of the Dirac symbol on the canonical eigenspace.* If $`P_{\alpha} \psi = \psi`, the
+generators are skew-adjoint and $`D(v) = (L(v) + i L(J v)) / 2` is the complex-antilinear part of
+{lean}`L`, then in every orthonormal basis $`\|\sum_i L(b_i) c(b_i) \psi\| = 2 \|D\| \|\psi\|`, with
+the operator norm of {lean}`D`. -/
 theorem norm_sum_smul_ι_apply_of_cliffordProjection_apply_eq_self
     (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v)) {ψ : positiveHalfSpinors o ρ}
     (hψ : cliffordProjection o ρ J.kahlerForm ψ = ψ)
@@ -146,10 +163,10 @@ theorem norm_sum_smul_ι_apply_of_cliffordProjection_apply_eq_self
   ring
 
 include hQ hJ h₁ h₂ in
-/-- **The Dirac equation determines `∂bar`.** If `P_α ψ = ψ`, the generators are skew-adjoint,
-`D v = (L v + i L (J v)) / 2` is the complex-antilinear part of `L`, and the spinors `wᵢ` satisfy
-`∑ᵢ c(bᵢ) (L(bᵢ) ψ + wᵢ) = 0` in an orthonormal basis `b`, then
-`2 ‖D‖ ‖ψ‖ = ‖∑ᵢ c(bᵢ) wᵢ‖`. -/
+/-- *The Dirac equation determines $`\partial\operatorname{bar}`.* If $`P_{\alpha} \psi = \psi`, the
+generators are skew-adjoint, $`D(v) = (L(v) + i L(J v)) / 2` is the complex-antilinear part of
+{lean}`L`, and the spinors $`w_i` satisfy $`\sum_i c(b_i) (L(b_i) \psi + w_i) = 0` in an orthonormal
+basis {lean}`b`, then $`2 \|D\| \|\psi\| = \|\sum_i c(b_i) w_i\|`. -/
 theorem two_mul_norm_mul_norm_eq_norm_sum_ι_apply_of_sum_ι_apply_eq_zero
     (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v)) {ψ : positiveHalfSpinors o ρ}
     (hψ : cliffordProjection o ρ J.kahlerForm ψ = ψ)
@@ -161,10 +178,11 @@ theorem two_mul_norm_mul_norm_eq_norm_sum_ι_apply_of_sum_ι_apply_eq_zero
     eq_neg_of_add_eq_zero_left hdirac, norm_neg]
 
 include hQ hJ in
-/-- **The projected Dirac bound in any orthonormal basis.** If `P_α ψ = ψ` and
-`∑ᵢ c(bᵢ) (L(bᵢ) ψ + wᵢ) = 0`, the complex-antilinear part `D` of `L` satisfies
-`‖D‖ ‖ψ‖ ≤ √(∑ᵢ ‖wᵢ‖²)`. For a constant canonical spinor `ψ`, one can take `L = ∇_a α` and
-`wᵢ = ∇_{bᵢ} β` directly, without differentiating the canonical projection. -/
+/-- *The projected Dirac bound in any orthonormal basis.* If $`P_{\alpha} \psi = \psi` and
+$`\sum_i c(b_i) (L(b_i) \psi + w_i) = 0`, the complex-antilinear part {lean}`D` of {lean}`L`
+satisfies $`\|D\| \|\psi\| \le \sqrt{\sum_i \|w_i\|^2}`. For a constant canonical spinor {lean}`ψ`,
+one can take $`L = \nabla_a \alpha` and $`w_i = \nabla_{b_i} \beta` directly, without
+differentiating the canonical projection. -/
 theorem norm_mul_norm_le_sqrt_sum_norm_sq_of_sum_ι_apply_eq_zero
     (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v)) {ψ : positiveHalfSpinors o ρ}
     (hψ : cliffordProjection o ρ J.kahlerForm ψ = ψ) (L : V →L[ℝ] ℂ)
@@ -180,8 +198,9 @@ theorem norm_mul_norm_le_sqrt_sum_norm_sq_of_sum_ι_apply_eq_zero
   exact h
 
 include hQ hJ in
-/-- If `P_α ψ = ψ` and `v` is dual to the real part of `2 ∂bar L`, then the Dirac symbol
-`∑ᵢ L(bᵢ) c(bᵢ) ψ` is `c(v) ψ` in every orthonormal basis. -/
+/-- If $`P_{\alpha} \psi = \psi` and {lean}`v` is dual to the real part of
+$`2 \partial\operatorname{bar}(L)`, then the Dirac symbol $`\sum_i L(b_i) c(b_i) \psi` is
+$`c(v) \psi` in every orthonormal basis. -/
 theorem sum_smul_ι_apply_eq_ι_apply_of_inner_eq_re {ψ : positiveHalfSpinors o ρ}
     (hψ : cliffordProjection o ρ J.kahlerForm ψ = ψ) (L : V →L[ℝ] ℂ) {v : V}
     (hv : ∀ w, ⟪v, w⟫ = (L w + Complex.I * L (J w)).re) :
@@ -193,7 +212,7 @@ theorem sum_smul_ι_apply_eq_ι_apply_of_inner_eq_re {ψ : positiveHalfSpinors o
 
 end Orthogonal
 
-/-! ### The bound on `∂bar_a α` in a unitary frame -/
+/-! ### The bound on $`\partial\operatorname{bar}_a \alpha` in a unitary frame -/
 
 section Frame
 
@@ -202,18 +221,19 @@ variable {e : OrthonormalBasis (Fin 4) ℝ V} (hQ : ∀ v, Q v = -‖v‖ ^ 2)
   (hg₁ : ∀ v, ⟪g₁, v⟫ = (L v).re) (hp : ∀ v, ⟪p, v⟫ = (L v).im)
 
 include hQ h₀ h₂ hg₁ hp in
-/-- **The projected Dirac equation bounds `∂bar_a α`.** In a unitary frame, `J e₀ = e₁` and
-`J e₂ = e₃`, let `u₀` be a unit spinor on the canonical line, `u (eₖ)` the derivatives of `u₀` for
-the canonical connection, normalized as in
-`TauCeti.SeibergWitten.sum_ι_apply_eq_of_cliffordProjection_apply_eq_zero` through the covariant
-derivative `θ` of the Kähler form, `α ∈ ℂ`, and `L` the covariant derivative of `α`, with
-complex-antilinear part `D v = (L v + i L (J v)) / 2`. If the Dirac equation
-`∑ₖ c(eₖ) (L(eₖ) u₀ + α u(eₖ) + yₖ) = 0` holds, where `yₖ = ∇_{eₖ} β`, then
+/-- *The projected Dirac equation bounds $`\partial\operatorname{bar}_a \alpha`.* In a unitary
+frame, $`J e_0 = e_1` and $`J e_2 = e_3`, let {lean}`u₀` be a unit spinor on the canonical line,
+$`u (e_k)` the derivatives of {lean}`u₀` for the canonical connection, normalized as in
+{name}`TauCeti.SeibergWitten.sum_ι_apply_eq_of_cliffordProjection_apply_eq_zero` through the
+covariant derivative {lean}`θ` of the Kähler form, $`\alpha \in \mathbb{C}`, and {lean}`L` the
+covariant derivative of {lean}`α`, with complex-antilinear part $`D(v) = (L(v) + i L(J v)) / 2`. If
+the Dirac equation $`\sum_k c(e_k) (L(e_k) u_0 + \alpha u(e_k) + y_k) = 0` holds, where
+$`y_k = \nabla_{e_k} \beta`, then
 
-`‖D‖ ≤ |α| √(∑ dω²) / 4 + √(∑ₖ ‖yₖ‖²)`,
+$`\|D\| \le |\alpha| \sqrt{\sum d\omega^2} / 4 + \sqrt{\sum_k \|y_k\|^2}`,
 
-where `∑ dω²` is the sum of the squares of the four frame components `dω_abc`, `a < b < c`, of the
-alternating sum of `θ`. -/
+where $`\sum d\omega^2` is the sum of the squares of the four frame components $`d\omega_{abc}`,
+$`a < b < c`, of the alternating sum of {lean}`θ`. -/
 theorem norm_le_norm_mul_sqrt_div_four_add_sqrt_of_sum_ι_apply_eq_zero
     (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v))
     {u₀ : positiveHalfSpinors o ρ} (hu₀ : cliffordProjection o ρ J.kahlerForm u₀ = u₀)
@@ -250,11 +270,13 @@ theorem norm_le_norm_mul_sqrt_div_four_add_sqrt_of_sum_ι_apply_eq_zero
   linarith
 
 include hQ h₀ h₂ hg₁ hp in
-/-- **On an almost Kähler manifold `|∂bar_a α| ≤ |∇β|`.** Under the hypotheses of
-`TauCeti.SeibergWitten.norm_le_norm_mul_sqrt_div_four_add_sqrt_of_sum_ι_apply_eq_zero`, if every
-alternating sum of `θ` vanishes, as it does for `θ = ∇ω` when `dω = 0`, the Dirac equation
-`∑ₖ c(eₖ) (L(eₖ) u₀ + α u(eₖ) + yₖ) = 0` gives `‖D‖ ≤ √(∑ₖ ‖yₖ‖²)`: the complex-antilinear part
-of the covariant derivative of `α` is bounded by the covariant derivative of `β`. -/
+/-- *On an almost Kähler manifold $`|\partial\operatorname{bar}_a \alpha| \le |\nabla\beta|`.* Under
+the hypotheses of
+{name}`TauCeti.SeibergWitten.norm_le_norm_mul_sqrt_div_four_add_sqrt_of_sum_ι_apply_eq_zero`, if
+every alternating sum of {lean}`θ` vanishes, as it does for $`\theta = \nabla\omega` when
+$`d\omega = 0`, the Dirac equation $`\sum_k c(e_k) (L(e_k) u_0 + \alpha u(e_k) + y_k) = 0` gives
+$`\|D\| \le \sqrt{\sum_k \|y_k\|^2}`: the complex-antilinear part of the covariant derivative of
+{lean}`α` is bounded by the covariant derivative of $`\beta`. -/
 theorem norm_le_sqrt_sum_norm_sq_of_sum_ι_apply_eq_zero
     (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v))
     {u₀ : positiveHalfSpinors o ρ} (hu₀ : cliffordProjection o ρ J.kahlerForm u₀ = u₀)

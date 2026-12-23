@@ -11,60 +11,68 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.BilinearTensor
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.BilinearTensor.Divergence
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Dirac.ScalarOneForm
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Endomorphism.ScalarOneForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The divergence of the curvature at a solution of the large-parameter equations
 
-On a symplectic four-manifold Taubes writes the Seiberg–Witten equations perturbed by `r ω` for
-the normalized spinor `χ` and a connection `A₀ + 2 i θ` on the determinant line, whose spin
-connection is the twisted connection `∇' = ∇ + θ ⊗ J` (`CovariantDerivative.smulRightOneForm`),
-with `∇` the spin connection of the reference connection `A₀` and `J` the multiplication by `i`.
-The equations are the Dirac equation `D' χ = 0` and the curvature equation, which prescribes the
-self-dual part of `dθ`:
+On a symplectic four-manifold Taubes writes the Seiberg–Witten equations perturbed by $`r \omega`
+for the normalized spinor $`\chi` and a connection $`A_0 + 2 i \theta` on the determinant line,
+whose spin connection is the twisted connection $`\nabla' = \nabla + \theta \otimes J`
+({name}`CovariantDerivative.smulRightOneForm`), with $`\nabla` the spin connection of the reference
+connection $`A_0` and $`J` the multiplication by $`i`. The equations are the Dirac equation
+$`D' \chi = 0` and the curvature equation, which prescribes the self-dual part of $`d\theta`:
 
-`dθ + ⋆dθ = (r / 4) σ_χ + ζ`.
+$`d\theta + \star d\theta = (r / 4) \sigma_\chi + \zeta`.
 
-Here `σ_χ(u, w) = ⟪χ, c(u) c(w) J χ⟫` is the Clifford two-form of `χ` (`TauCeti.cliffordTwoForm`),
-which is `4 q(χ)` read on two-forms, and the field `ζ` of bilinear forms collects the terms that do
-not involve `χ`: in Taubes's equation `F_A⁺ = q(Ψ) + F_{A₀}⁺ - i r ω / 4 + η` with `Ψ = √r χ`,
-read on real forms as in `TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.VectorEquation`, it is
-`η - (r / 4) ω`.
+Here $`\sigma_\chi(u, w) = \langle \chi, c(u) c(w) J \chi \rangle` is the Clifford two-form of
+$`\chi` ({name}`TauCeti.cliffordTwoForm`), which is $`4 q(\chi)` read on two-forms, and the field
+$`\zeta` of bilinear forms collects the terms that do not involve $`\chi`: in Taubes's equation
+$`F_A^+ = q(\Psi) + F_{A_0}^+ - i r \omega / 4 + \eta` with $`\Psi = \sqrt{r} \chi`, read on real
+forms as in {module -checked}`TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.VectorEquation`, it
+is $`\eta - (r / 4) \omega`.
 
-Bounds on divergences `∑ᵢ (∇_{eᵢ} R)(·, eᵢ)` of curvatures, there of the projected connections,
-are hypotheses of the differentiated Weitzenböck inequalities behind Taubes's gradient bound
-(`TauCeti.SeibergWitten.innerCovariantDerivative_self_add_mul_innerCovariantDerivative_self_le`).
-This file computes that divergence for the twisted connection `∇'`. The covariant derivative of
-the curvature is not controlled by the equations, but its divergence is. In dimension four the
-divergence of the twisted curvature is that of `∇` plus the contraction
-`∑ᵢ (∇ᵀ_{eᵢ} (dθ + ⋆dθ))(·, eᵢ)` times `J` (`CovariantDerivative.IsMetricCompatible.`
-`sum_derivCurvatureTensor_addOneForm_smulRightOneForm_eq_add_smul`). Since `dθ + ⋆dθ` is
-alternating, this contraction is minus its divergence `∑ᵢ (∇ᵀ_{eᵢ} (dθ + ⋆dθ))(eᵢ, ·)`, and at a
-solution of the Dirac equation the divergence of `σ_χ` is the current `2 ⟪∇' χ, J χ⟫`
-(`CovariantDerivative.divergenceBilinearTensor_cliffordTwoForm_of_diracOperator_eq_zero`), which
-involves only the first derivative of `χ`. So, at a point `x` with an orthonormal basis `(eᵢ)`,
-`∑ᵢ (∇'_{eᵢ} R')(a, eᵢ) s` is
+Bounds on divergences $`\sum_i (\nabla_{e_i} R)(\cdot, e_i)` of curvatures, there of the projected
+connections, are hypotheses of the differentiated Weitzenböck inequalities behind Taubes's gradient
+bound
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.DifferentiatedWeitzenbock")}`TauCeti.SeibergWitten.innerCovariantDerivative_self_add_mul_innerCovariantDerivative_self_le`).
+This file computes that divergence for the twisted connection $`\nabla'`. The covariant derivative
+of the curvature is not controlled by the equations, but its divergence is. In dimension four the
+divergence of the twisted curvature is that of $`\nabla` plus the contraction
+$`\sum_i (\nabla^T_{e_i} (d\theta + \star d\theta))(\cdot, e_i)` times $`J`
+({name}`CovariantDerivative.IsMetricCompatible`
+{forward (full := TauCeti.SeibergWitten.sum_derivCurvatureTensor_addOneForm_smulRightOneForm_eq_add_smul)}`sum_derivCurvatureTensor_addOneForm_smulRightOneForm_eq_add_smul`).
+Since $`d\theta + \star d\theta` is alternating, this contraction is minus its divergence
+$`\sum_i (\nabla^T_{e_i} (d\theta + \star d\theta))(e_i, \cdot)`, and at a solution of the Dirac
+equation the divergence of $`\sigma_{\chi}` is the current $`2 \langle \nabla' \chi, J \chi \rangle`
+({name}`CovariantDerivative.divergenceBilinearTensor_cliffordTwoForm_of_diracOperator_eq_zero`),
+which involves only the first derivative of $`\chi`. So, at a point $`x` with an orthonormal basis
+$`(e_i)`, $`\sum_i (\nabla'_{e_i} R')(a, e_i) s` is
 
-`∑ᵢ (∇_{eᵢ} R)(a, eᵢ) s + (∑ᵢ (∇ᵀ_{eᵢ} ζ)(a, eᵢ) - (r / 2) ⟪∇'_a χ, J χ⟫) J s`
+$`\sum_i (\nabla_{e_i} R)(a, e_i) s + \left(\sum_i (\nabla^T_{e_i} \zeta)(a, e_i) - (r / 2) \langle \nabla'_a \chi, J \chi \rangle\right) J s`
 
-(`TauCeti.SeibergWitten.sum_derivCurvatureTensor_addOneForm_smulRightOneForm_eq_add_smul`), and
-the divergence of the twisted curvature is bounded by that of `∇`, the contraction
-`∑ᵢ (∇ᵀ_{eᵢ} ζ)(a, eᵢ)` and `(|r| / 2) ‖J‖ ‖∇'_a χ‖ ‖χ‖`
-(`TauCeti.SeibergWitten.norm_sum_derivCurvatureTensor_addOneForm_smulRightOneForm_le`). Where
-`|χ|` is bounded, as under Taubes's normalization `|χ|² ≤ 1 + O(1 / r)`, and the divergence of `R`
-and the contraction of `∇ᵀ ζ` are `O(r)`, this is a bound of the shape `O(r (|∇' χ| + 1))` on the
-divergence of the curvature of `∇'`. The field `ζ` is not assumed alternating, so its contraction
-in the second slot need not be minus its divergence.
+({forward}`TauCeti.SeibergWitten.sum_derivCurvatureTensor_addOneForm_smulRightOneForm_eq_add_smul`),
+and the divergence of the twisted curvature is bounded by that of $`\nabla`, the contraction
+$`\sum_i (\nabla^T_{e_i} \zeta)(a, e_i)` and $`(|r| / 2) \|J\| \|\nabla'_a \chi\| \|\chi\|`
+({forward}`TauCeti.SeibergWitten.norm_sum_derivCurvatureTensor_addOneForm_smulRightOneForm_le`).
+Where $`|\chi|` is bounded, as under Taubes's normalization $`|\chi|^2 \le 1 + O(1 / r)`, and the
+divergence of $`R` and the contraction of $`\nabla^T \zeta` are $`O(r)`, this is a bound of the
+shape $`O(r (|\nabla' \chi| + 1))` on the divergence of the curvature of $`\nabla'`. The field
+$`\zeta` is not assumed alternating, so its contraction in the second slot need not be minus its
+divergence.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.sum_derivCurvatureTensor_addOneForm_smulRightOneForm_eq_add_smul`: the
-  divergence of the curvature of the twisted spin connection at a solution.
-* `TauCeti.SeibergWitten.norm_sum_derivCurvatureTensor_addOneForm_smulRightOneForm_le`: its bound
-  by the first derivative of the spinor.
+* {forward}`TauCeti.SeibergWitten.sum_derivCurvatureTensor_addOneForm_smulRightOneForm_eq_add_smul`:
+  the divergence of the curvature of the twisted spin connection at a solution.
+* {forward}`TauCeti.SeibergWitten.norm_sum_derivCurvatureTensor_addOneForm_smulRightOneForm_le`: its
+  bound by the first derivative of the spinor.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 2.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996.
@@ -122,18 +130,20 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
       r / 4 * cliffordTwoForm c J χ y (e i y) (e j y) + ζ y (e i y) (e j y))
 include hT ht hcov hcomp hcd hskew hcl hJskew hJc hJp hχ hD hB hσd hζd he hb hon hBζ
 
-/-- **The divergence of the curvature at a solution of the large-parameter equations.** Let `∇` be
-a smooth metric connection on a bundle of Clifford modules, compatible at `x` with the Clifford
-multiplication `c` and a smooth metric-compatible torsion-free connection `∇ᵀ` on the tangent
-bundle, and let `J` be a smooth parallel field of skew-adjoint endomorphisms commuting with `c` at
-`x`. Let `χ` solve the Dirac equation of `∇' = ∇ + θ ⊗ J` at `x`, and suppose that near `x`, in a
-local frame `(eₖ)` with constant inner products and value an orthonormal basis `(bₖ)` of the
-oriented four-dimensional `T_x M`, the curvature equation `dθ + ⋆dθ = (r / 4) σ_χ + ζ` holds, with
-`σ_χ` the Clifford two-form of `χ`. Then `∑ᵢ (∇'_{bᵢ} R')(a, bᵢ) s` is
+/-- *The divergence of the curvature at a solution of the large-parameter equations.* Let $`\nabla`
+be a smooth metric connection on a bundle of Clifford modules, compatible at {lean}`x` with the
+Clifford multiplication {lean}`c` and a smooth metric-compatible torsion-free connection $`\nabla^T`
+on the tangent bundle, and let {lean}`J` be a smooth parallel field of skew-adjoint endomorphisms
+commuting with {lean}`c` at {lean}`x`. Let {lean}`χ` solve the Dirac equation of
+$`\nabla' = \nabla + \theta \otimes J` at {lean}`x`, and suppose that near {lean}`x`, in a local
+frame $`(e_k)` with constant inner products and value an orthonormal basis $`(b_k)` of the oriented
+four-dimensional $`T_x M`, the curvature equation
+$`d\theta + \star d\theta = (r / 4) \sigma_\chi + \zeta` holds, with $`\sigma_{\chi}` the Clifford
+two-form of {lean}`χ`. Then $`\sum_i (\nabla'_{b_i} R')(a, b_i) s` is
 
-`∑ᵢ (∇_{bᵢ} R)(a, bᵢ) s + (∑ᵢ (∇ᵀ_{bᵢ} ζ)(a, bᵢ) - (r / 2) ⟪∇'_a χ, J χ⟫) J s`.
+$`\sum_i (\nabla_{b_i} R)(a, b_i) s + \left(\sum_i (\nabla^T_{b_i} \zeta)(a, b_i) - (r / 2) \langle \nabla'_a \chi, J \chi \rangle\right) J s`.
 
-The fields `B = dθ`, `σ_χ` and `ζ` are read as fields of bilinear forms. -/
+The fields $`B = d\theta`, $`\sigma_{\chi}` and {lean}`ζ` are read as fields of bilinear forms. -/
 theorem sum_derivCurvatureTensor_addOneForm_smulRightOneForm_eq_add_smul
     (a : TangentSpace I x) (s : V x) :
     haveI := contMDiffCovariantDerivative_addOneForm_smulRightOneForm
@@ -182,14 +192,15 @@ theorem sum_derivCurvatureTensor_addOneForm_smulRightOneForm_eq_add_smul
   simp only [hQ, Finset.sum_add_distrib, ← Finset.mul_sum, hdiv]
   ring
 
-/-- **The bound on the divergence of the curvature at a solution of the large-parameter
-equations.** Under the hypotheses of
-`TauCeti.SeibergWitten.sum_derivCurvatureTensor_addOneForm_smulRightOneForm_eq_add_smul`, the
-divergence of the curvature of the twisted spin connection `∇'` is bounded by that of `∇`, the
-contraction `∑ᵢ (∇ᵀ_{bᵢ} ζ)(a, bᵢ)` and the first derivative of `χ`:
-`‖∑ᵢ (∇'_{bᵢ} R')(a, bᵢ) s‖` is at most
+/-- *The bound on the divergence of the curvature at a solution of the large-parameter equations.*
+Under the hypotheses of
+{name}`TauCeti.SeibergWitten.sum_derivCurvatureTensor_addOneForm_smulRightOneForm_eq_add_smul`, the
+divergence of the curvature of the twisted spin connection $`\nabla'` is bounded by that of
+$`\nabla`, the contraction $`\sum_i (\nabla^T_{b_i} \zeta)(a, b_i)` and the first derivative of
+{lean}`χ`: $`\left\|\sum_i (\nabla'_{b_i} R')(a, b_i) s\right\|` is at most
 
-`‖∑ᵢ (∇_{bᵢ} R)(a, bᵢ) s‖ + (|∑ᵢ (∇ᵀ_{bᵢ} ζ)(a, bᵢ)| + (|r| / 2) ‖J‖ ‖∇'_a χ‖ ‖χ‖) ‖J s‖`. -/
+$`\left\|\sum_i (\nabla_{b_i} R)(a, b_i) s\right\| + \left(\left|\sum_i (\nabla^T_{b_i} \zeta)(a, b_i)\right| + (|r| / 2) \|J\| \|\nabla'_a \chi\| \|\chi\|\right) \|J s\|`.
+-/
 theorem norm_sum_derivCurvatureTensor_addOneForm_smulRightOneForm_le
     (a : TangentSpace I x) (s : V x) :
     haveI := contMDiffCovariantDerivative_addOneForm_smulRightOneForm

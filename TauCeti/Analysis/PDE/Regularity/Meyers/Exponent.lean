@@ -6,58 +6,67 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PDE.Regularity.Meyers.Cylinder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exponent in Meyers' theorem degenerates with the ellipticity ratio
 
-Meyers' theorem (`TauCeti.PDE.exists_memLp_gradient_ball_divergence`) gives, for a bound `K` on
-the ellipticity ratio, an exponent gain `ε₀ > 0` such that every weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` with measurable coefficients, uniformly elliptic with constants
-`λ ≤ Λ ≤ K λ`, has gradient in `L^{2 + ε}` on half balls whenever `F` is, for `0 < ε ≤ ε₀`. The
-gain is explicit through Gehring's lemma, `ε₀ = TauCeti.PDE.meyersGain n (A (1 + K²))` with `A`
-depending only on the dimension `n`, so it is bounded below in terms of `K`. This file shows that
-in every dimension every such gain satisfies
+Meyers' theorem
+({name (scope := "TauCeti.Analysis.PDE.Regularity.HigherIntegrability")}`TauCeti.PDE.exists_memLp_gradient_ball_divergence`)
+gives, for a bound $`K` on the ellipticity ratio, an exponent gain $`\varepsilon_0 > 0` such that
+every weak solution of $`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` with measurable
+coefficients, uniformly elliptic with constants $`\lambda \le \Lambda \le K \lambda`, has gradient
+in $`L^{2 + \varepsilon}` on half balls whenever $`F` is, for $`0 < \varepsilon \le \varepsilon_0`.
+The gain is explicit through Gehring's lemma,
+$`\varepsilon_0 = \operatorname{meyersGain}(n, A(1 + K^2))` with $`A` depending only on the
+dimension $`n`, so it is bounded below in terms of $`K`. This file shows that in every dimension
+every such gain satisfies
 
-`ε (√K - 1) < 2`,
+$`\varepsilon (\sqrt{K} - 1) < 2`,
 
-so the gain tends to `0` as the ellipticity ratio tends to infinity, and no higher integrability
-exponent above `2` works for all measurable uniformly elliptic coefficients at once.
+so the gain tends to $`0` as the ellipticity ratio tends to infinity, and no higher integrability
+exponent above $`2` works for all measurable uniformly elliptic coefficients at once.
 
-Two witnesses bound the exponent. Meyers' example (`TauCeti.Analysis.PDE.Regularity.Meyers.Example`)
-is singular at a point: for `0 < μ ≤ 1` the coefficient field `a = TauCeti.PDE.meyersCoefficient μ`
-on `ℝ^{n+2}` is uniformly elliptic with constants `κ = μ (μ + n) / (n + 1)` and `1`, and
-`u(x) = ‖x‖ ^ (μ - 1) x₀` is a weak solution of `div(a ∇u) = 0` lying in `H¹` of every bounded
-open set, whose gradient is `p`-integrable near the origin only for `p (1 - μ) < n + 2`
-(`TauCeti.PDE.toReal_mul_one_sub_lt_of_memLp_gradient_meyersSolution`). Taking for `μ` the
-positive root of `μ (μ + n) = (n + 1) λ / Λ` and the field `Λ a`, whose constants are `Λ κ = λ` and
-`Λ`, shows that an exponent `p` for which every weak solution has `p`-integrable gradient near the
-origin satisfies `p (1 - μ) < n + 2`. This bound tends to the dimension `n + 2`, not to `2`, as the
-ellipticity ratio tends to infinity.
+Two witnesses bound the exponent. Meyers' example
+({module}`TauCeti.Analysis.PDE.Regularity.Meyers.Example`) is singular at a point: for
+$`0 < \mu \le 1` the coefficient field {forward_lean}`a = TauCeti.PDE.meyersCoefficient μ` on
+$`\mathbb{R}^{n+2}` is uniformly elliptic with constants $`\kappa = \mu (\mu + n) / (n + 1)` and
+$`1`, and $`u(x) = \|x\|^{\mu - 1} x_0` is a weak solution of $`\operatorname{div}(a \nabla u) = 0`
+lying in $`H^1` of every bounded open set, whose gradient is $`p`-integrable near the origin only
+for $`p (1 - \mu) < n + 2`
+({name}`TauCeti.PDE.toReal_mul_one_sub_lt_of_memLp_gradient_meyersSolution`). Taking for $`\mu` the
+positive root of $`\mu (\mu + n) = (n + 1) \lambda / \Lambda` and the field $`\Lambda a`, whose
+constants are $`\Lambda \kappa = \lambda` and $`\Lambda`, shows that an exponent $`p` for which
+every weak solution has $`p`-integrable gradient near the origin satisfies $`p (1 - \mu) < n + 2`.
+This bound tends to the dimension $`n + 2`, not to $`2`, as the ellipticity ratio tends to infinity.
 
-The planar example extended to be constant in the last `n` coordinates
-(`TauCeti.Analysis.PDE.Regularity.Meyers.Cylinder`) is singular along the codimension-two subspace
-`x₀ = x₁ = 0`, and its gradient is `p`-integrable near the origin only for `p (1 - μ) < 2`, where
-now `μ² = λ / Λ`. So in every dimension an admissible exponent satisfies `p (1 - √(λ / Λ)) < 2`, a
-bound tending to `p ≤ 2` as `Λ / λ` tends to infinity. In the plane, `n = 0`, the two witnesses
-coincide.
+The planar example extended to be constant in the last $`n` coordinates
+({module}`TauCeti.Analysis.PDE.Regularity.Meyers.Cylinder`) is singular along the codimension-two
+subspace $`x_0 = x_1 = 0`, and its gradient is $`p`-integrable near the origin only for
+$`p (1 - \mu) < 2`, where now $`\mu^2 = \lambda / \Lambda`. So in every dimension an admissible
+exponent satisfies $`p (1 - \sqrt{\lambda / \Lambda}) < 2`, a bound tending to $`p \le 2` as
+$`\Lambda / \lambda` tends to infinity. In the plane, $`n = 0`, the two witnesses coincide.
 
 ## Main declarations
 
-* `TauCeti.PDE.toReal_mul_one_sub_lt_of_forall_memLp_gradient`: if, on a bounded open set
-  `Ω ⊆ ℝ^{n+2}` containing the origin, every weak solution with measurable coefficients, uniformly
-  elliptic with constants `λ, Λ`, has gradient `p`-integrable on a fixed neighbourhood of the
-  origin, then `p (1 - μ) < n + 2` whenever `μ > 0` and `μ (μ + n) / (n + 1) = λ / Λ`.
-* `TauCeti.PDE.toReal_mul_one_sub_sqrt_lt_two_of_forall_memLp_gradient`: under the same hypothesis,
-  `p (1 - √(λ / Λ)) < 2`, in every dimension.
-* `TauCeti.PDE.mul_sqrt_sub_one_lt_two_of_forall_memLp_gradient_ball`: in every dimension, every
-  gain `ε` with the property stated by Meyers' theorem for the ratio bound `K` satisfies
-  `ε (√K - 1) < 2`.
-* `TauCeti.PDE.tendsto_atTop_nhds_zero_of_forall_memLp_gradient_ball`: in every dimension, any
-  choice of such gains `ε(K) ≥ 0` tends to `0` as `K` tends to infinity.
+* {forward}`TauCeti.PDE.toReal_mul_one_sub_lt_of_forall_memLp_gradient`: if, on a bounded open set
+  $`\Omega \subseteq \mathbb{R}^{n+2}` containing the origin, every weak solution with measurable
+  coefficients, uniformly elliptic with constants $`\lambda, \Lambda`, has gradient $`p`-integrable
+  on a fixed neighbourhood of the origin, then $`p (1 - \mu) < n + 2` whenever $`\mu > 0` and
+  $`\mu (\mu + n) / (n + 1) = \lambda / \Lambda`.
+* {forward}`TauCeti.PDE.toReal_mul_one_sub_sqrt_lt_two_of_forall_memLp_gradient`: under the same
+  hypothesis, $`p (1 - \sqrt{\lambda / \Lambda}) < 2`, in every dimension.
+* {forward}`TauCeti.PDE.mul_sqrt_sub_one_lt_two_of_forall_memLp_gradient_ball`: in every dimension,
+  every gain $`\varepsilon` with the property stated by Meyers' theorem for the ratio bound $`K`
+  satisfies $`\varepsilon (\sqrt{K} - 1) < 2`.
+* {forward}`TauCeti.PDE.tendsto_atTop_nhds_zero_of_forall_memLp_gradient_ball`: in every dimension,
+  any choice of such gains $`\varepsilon(K) \ge 0` tends to $`0` as $`K` tends to infinity.
 
 ## References
 
-* N. G. Meyers, *An `Lᵖ`-estimate for the gradient of solutions of second order elliptic
+* N. G. Meyers, *An $`L^p`-estimate for the gradient of solutions of second order elliptic
   divergence equations*, Ann. Scuola Norm. Sup. Pisa (3) 17 (1963), 189–206, Theorem 2 and §5
   (the coefficient field and the solution in the plane).
 -/
@@ -73,17 +82,21 @@ namespace TauCeti
 
 namespace PDE
 
-/-- **The integrability exponent of the gradient of weak solutions is bounded through Meyers'
-example.** Let `0 < λ`, let `Ω ⊆ ℝ^{n+2}` be a bounded open set containing the origin and let
-`s` be a neighbourhood of the origin. Suppose that for every measurable coefficient field `a`,
-uniformly elliptic on `Ω` with constants `λ, Λ`, every weak solution `u ∈ H¹(Ω)` of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = 0` on `Ω` has `p`-integrable gradient on `s`. Then `p (1 - μ) < n + 2` for the
-positive root `μ` of `μ (μ + n) / (n + 1) = λ / Λ`. If `λ > Λ` no coefficient field qualifies;
-then every such `μ` is at least `1`, and the bound holds trivially.
+/-- *The integrability exponent of the gradient of weak solutions is bounded through Meyers'
+example.* Let $`0 < \lambda`, let $`\Omega \subseteq \mathbb{R}^{n+2}` be a bounded open set
+containing the origin and let {lean}`s` be a neighbourhood of the origin. Suppose that for every
+measurable coefficient field $`a`, uniformly elliptic on {lean}`Ω` with constants
+$`\lambda, \Lambda`, every weak solution $`u \in H^1(\Omega)` of
+$`-\partial_i(a^{ij} \partial_j u) = 0` on {lean}`Ω` has {lean}`p`-integrable gradient on {lean}`s`.
+Then $`p (1 - \mu) < n + 2` for the positive root {lean}`μ` of
+$`\mu (\mu + n) / (n + 1) = \lambda / \Lambda`. If $`\lambda > \Lambda` no coefficient field
+qualifies; then every such {lean}`μ` is at least $`1`, and the bound holds trivially.
 
-The witness is Meyers' solution for the field `Λ a` with `a = TauCeti.PDE.meyersCoefficient μ`. Its
-gradient is `p`-integrable on bounded sets for every `p` with `p (1 - μ) < n + 2`
-(`TauCeti.PDE.exists_w1p_value_ae_eq_meyersSolution`), so this example yields no smaller bound. -/
+The witness is Meyers' solution for the field $`\Lambda a` with
+{forward_lean}`a = TauCeti.PDE.meyersCoefficient μ`. Its gradient is {lean}`p`-integrable on bounded
+sets for every {lean}`p` with $`p (1 - \mu) < n + 2`
+({name}`TauCeti.PDE.exists_w1p_value_ae_eq_meyersSolution`), so this example yields no smaller
+bound. -/
 theorem toReal_mul_one_sub_lt_of_forall_memLp_gradient {n : ℕ} {lam Lam : ℝ} (hlam : 0 < lam)
     {Ω : Opens (EuclideanSpace ℝ (Fin (n + 2)))}
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (n + 2)))))
@@ -119,19 +132,22 @@ theorem toReal_mul_one_sub_lt_of_forall_memLp_gradient {n : ℕ} {lam Lam : ℝ}
     (inter_mem hs (Ω.isOpen.mem_nhds h0))
     ((hmem.mono_measure (Measure.restrict_mono inter_subset_left le_rfl)).ae_eq hg)
 
-/-- **The integrability exponent of the gradient of weak solutions, in every dimension.** Let
-`0 < λ` and `0 < Λ`, let `Ω ⊆ ℝ^{n+2}` be a bounded open set containing the origin and let `s` be
-a neighbourhood of the origin. Suppose that for every measurable coefficient field `a`, uniformly
-elliptic on `Ω` with constants `λ, Λ`, every weak solution `u ∈ H¹(Ω)` of `-∂ᵢ(aⁱʲ ∂ⱼu) = 0` on
-`Ω` has `p`-integrable gradient on `s`. Then `p (1 - √(λ / Λ)) < 2`, that is
-`p < 2 / (1 - √(λ / Λ))` when `p < ∞` and `λ < Λ`; this bound tends to `2` as `Λ / λ` tends to
-infinity, in every dimension. For `p = ∞` the conclusion is trivial, since `p.toReal = 0`. If
-`λ > Λ` no coefficient field qualifies, and the bound holds trivially.
+/-- *The integrability exponent of the gradient of weak solutions, in every dimension.* Let
+$`0 < \lambda` and $`0 < \Lambda`, let $`\Omega \subseteq \mathbb{R}^{n+2}` be a bounded open set
+containing the origin and let {lean}`s` be a neighbourhood of the origin. Suppose that for every
+measurable coefficient field $`a`, uniformly elliptic on {lean}`Ω` with constants
+$`\lambda, \Lambda`, every weak solution $`u \in H^1(\Omega)` of
+$`-\partial_i(a^{ij} \partial_j u) = 0` on {lean}`Ω` has {lean}`p`-integrable gradient on {lean}`s`.
+Then $`p (1 - \sqrt{\lambda / \Lambda}) < 2`, that is $`p < 2 / (1 - \sqrt{\lambda / \Lambda})` when
+$`p < \infty` and $`\lambda < \Lambda`; this bound tends to $`2` as $`\Lambda / \lambda` tends to
+infinity, in every dimension. For $`p = \infty` the conclusion is trivial, since
+{lean}`p.toReal = 0`. If $`\lambda > \Lambda` no coefficient field qualifies, and the bound holds
+trivially.
 
-The witness is Meyers' planar example extended to be constant in the last `n` coordinates
-(`TauCeti.PDE.cylindricalMeyersSolution`), for the field `Λ a` with
-`a = TauCeti.PDE.cylindricalMeyersCoefficient (√(λ / Λ))`. Its singular set `x₀ = x₁ = 0` has
-codimension two, which is why the bound is that of the plane. -/
+The witness is Meyers' planar example extended to be constant in the last {lean}`n` coordinates
+({name}`TauCeti.PDE.cylindricalMeyersSolution`), for the field $`\Lambda a` with $`a` equal to
+{name}`TauCeti.PDE.cylindricalMeyersCoefficient` at $`\sqrt{\lambda / \Lambda}`. Its singular set
+$`x_0 = x_1 = 0` has codimension two, which is why the bound is that of the plane. -/
 theorem toReal_mul_one_sub_sqrt_lt_two_of_forall_memLp_gradient {n : ℕ} {lam Lam : ℝ}
     (hlam : 0 < lam) (hLam : 0 < Lam) {Ω : Opens (EuclideanSpace ℝ (Fin (n + 2)))}
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (n + 2)))))
@@ -162,14 +178,16 @@ theorem toReal_mul_one_sub_sqrt_lt_two_of_forall_memLp_gradient {n : ℕ} {lam L
       (stronglyMeasurable_cylindricalMeyersCoefficient.const_smul Lam).aestronglyMeasurable
       (energyFormH1_smul_cylindricalMeyersCoefficient_eq_zero hμ0 Lam u hu))
 
-/-- **The gain in Meyers' theorem degenerates with the ellipticity ratio.** In `ℝ^{n+2}`, let
-`ε ≥ 0` have the property stated by Meyers' theorem
-(`TauCeti.PDE.exists_memLp_gradient_ball_divergence`) for the bound `K` on the ellipticity ratio:
-for every open `Ω ⊆ ℝ^{n+2}`, every measurable `a`, uniformly elliptic on `Ω` with constants
-`λ ≤ Λ ≤ K λ`, every `F ∈ L²(Ω; ℝ^{n+2})` and every weak solution `u ∈ H¹(Ω)` of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ`, if `B(x₀, R) ⊆ Ω` and `F ∈ L^{2 + ε}(B(x₀, R))` then
-`∇u ∈ L^{2 + ε}(B(x₀, R/2))`. Then `ε (√K - 1) < 2`, that is `ε < 2 / (√K - 1)` for `K > 1`, in
-every dimension. -/
+/-- *The gain in Meyers' theorem degenerates with the ellipticity ratio.* In $`\mathbb{R}^{n+2}`,
+let $`\varepsilon \ge 0` have the property stated by Meyers' theorem
+({name (scope := "TauCeti.Analysis.PDE.Regularity.HigherIntegrability")}`TauCeti.PDE.exists_memLp_gradient_ball_divergence`)
+for the bound {lean}`K` on the ellipticity ratio: for every open
+$`\Omega \subseteq \mathbb{R}^{n+2}`, every measurable $`a`, uniformly elliptic on $`\Omega` with
+constants $`\lambda \le \Lambda \le K \lambda`, every $`F \in L^2(\Omega; \mathbb{R}^{n+2})` and
+every weak solution $`u \in H^1(\Omega)` of $`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i`, if
+$`B(x_0, R) \subseteq \Omega` and $`F \in L^{2 + \varepsilon}(B(x_0, R))` then
+$`\nabla u \in L^{2 + \varepsilon}(B(x_0, R/2))`. Then $`\varepsilon (\sqrt{K} - 1) < 2`, that is
+$`\varepsilon < 2 / (\sqrt{K} - 1)` for $`K > 1`, in every dimension. -/
 theorem mul_sqrt_sub_one_lt_two_of_forall_memLp_gradient_ball {n : ℕ} {K ε : ℝ} (hε : 0 ≤ ε)
     (h : ∀ {Omega : Opens (EuclideanSpace ℝ (Fin (n + 2)))}
       {a : EuclideanSpace ℝ (Fin (n + 2)) → Matrix (Fin (n + 2)) (Fin (n + 2)) ℝ}
@@ -202,11 +220,13 @@ theorem mul_sqrt_sub_one_lt_two_of_forall_memLp_gradient_ball {n : ℕ} {K ε : 
     field_simp
   nlinarith [mul_lt_mul_of_pos_right this ht]
 
-/-- **The gain in Meyers' theorem tends to zero as the ellipticity ratio tends to infinity.** In
-`ℝ^{n+2}`, let `ε(K) ≥ 0` have, for every `K`, the property stated by Meyers' theorem
-(`TauCeti.PDE.exists_memLp_gradient_ball_divergence`) for the bound `K` on the ellipticity ratio,
-as in `TauCeti.PDE.mul_sqrt_sub_one_lt_two_of_forall_memLp_gradient_ball`. Then `ε(K) → 0` as
-`K → ∞`, in every dimension. -/
+/-- *The gain in Meyers' theorem tends to zero as the ellipticity ratio tends to infinity.* In
+$`\mathbb{R}^{n+2}`, let $`\varepsilon(K) \ge 0` have, for every $`K`, the property stated by
+Meyers' theorem
+({name (scope := "TauCeti.Analysis.PDE.Regularity.HigherIntegrability")}`TauCeti.PDE.exists_memLp_gradient_ball_divergence`)
+for the bound $`K` on the ellipticity ratio, as in
+{name}`TauCeti.PDE.mul_sqrt_sub_one_lt_two_of_forall_memLp_gradient_ball`. Then
+$`\varepsilon(K) \to 0` as $`K \to \infty`, in every dimension. -/
 theorem tendsto_atTop_nhds_zero_of_forall_memLp_gradient_ball {n : ℕ} {ε : ℝ → ℝ}
     (hε : ∀ K, 0 ≤ ε K)
     (h : ∀ K, ∀ {Omega : Opens (EuclideanSpace ℝ (Fin (n + 2)))}

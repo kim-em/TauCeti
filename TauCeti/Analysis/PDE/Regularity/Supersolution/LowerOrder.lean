@@ -12,65 +12,71 @@ import TauCeti.Analysis.PDE.EnergyForm.Restriction
 import TauCeti.MeasureTheory.Function.Lp.TendstoExponentTop
 import TauCeti.MeasureTheory.Function.LpSeminorm.CompareExp
 import Mathlib.Analysis.SpecificLimits.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moser's lower bound for positive supersolutions with lower-order terms
 
-Let `a` be measurable and uniformly elliptic on `Ω ⊆ ℝⁿ`, `n ≥ 1`, with constants `0 < λ ≤ Λ`, and
-let `b` and `c` be measurable with `‖b‖ ≤ β` and `|c| ≤ γ`. Let `u ∈ H¹(Ω)` be a weak
-supersolution of the full divergence-form equation
+Let $`a` be measurable and uniformly elliptic on $`\Omega \subseteq \mathbb{R}^n`, $`n \ge 1`, with
+constants $`0 < \lambda \le \Lambda`, and let $`b` and $`c` be measurable with $`\|b\| \le \beta`
+and $`|c| \le \gamma`. Let $`u \in H^1(\Omega)` be a weak supersolution of the full divergence-form
+equation
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≥ 0` in `Ω`,
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \ge 0` in $`\Omega`,
 
-meaning `a(u, v) ≥ 0` for every nonnegative `v ∈ H¹₀(Ω)`, where `a(·, ·)` is the energy form with
-drift `b` and mass coefficient `c`, and suppose `u ≥ m` almost everywhere for a constant `m > 0`.
-This file proves **Moser's lower bound from negative powers**: for every `p > 0` and every
-`σ ≥ 0` there is a constant `D`, depending only on `λ`, `Λ`, `p`, `σ`, the dimension and the
-normalization of the Haar measure, such that on every ball `B(x₀, R) ⊆ Ω` with
-`βR ≤ σλ` and `γR² ≤ σλ`,
+meaning $`a(u, v) \ge 0` for every nonnegative $`v \in H^1_0(\Omega)`, where $`a(\cdot, \cdot)` is
+the energy form with drift $`b` and mass coefficient $`c`, and suppose $`u \ge m` almost everywhere
+for a constant $`m > 0`. This file proves *Moser's lower bound from negative powers*: for every
+$`p > 0` and every $`\sigma \ge 0` there is a constant $`D`, depending only on $`\lambda`,
+$`\Lambda`, $`p`, $`\sigma`, the dimension and the normalization of the Haar measure, such that on
+every ball $`B(x_0, R) \subseteq \Omega` with $`\beta R \le \sigma\lambda` and
+$`\gamma R^2 \le \sigma\lambda`,
 
-`u⁻¹ ≤ D R^{-n/p} (∫_{B(x₀, R)} u⁻ᵖ)^{1/p}` almost everywhere on `B(x₀, R/2)`
+$`u^{-1} \le D R^{-n/p} (\int_{B(x_0, R)} u^{-p})^{1/p}` almost everywhere on $`B(x_0, R/2)`
 
-(`TauCeti.PDE.exists_ae_inv_value_le_mul_rpow_mul_setIntegral_rpow_lowerOrder`). Since
-`|B(x₀, R)|` is proportional to `Rⁿ`, this bounds `ess inf_{B(x₀, R/2)} u` from below by a
-multiple of the mean `(⨍_{B(x₀, R)} u⁻ᵖ)^{-1/p}`. The constant does not depend on `m`, on the
-centre or on `R`, and no sign condition on `c` is needed. The lower-order terms enter only through
-the dimensionless quantities `βR/λ` and `γR²/λ`, which is why they must be bounded. This is the
-negative-power half of Moser's weak Harnack inequality: the crossover estimate passes from it to
-small positive powers.
+({forward}`TauCeti.PDE.exists_ae_inv_value_le_mul_rpow_mul_setIntegral_rpow_lowerOrder`). Since
+$`|B(x_0, R)|` is proportional to $`R^n`, this bounds $`\operatorname{ess\,inf}_{B(x_0, R/2)} u`
+from below by a multiple of the mean $`\left(⨍_{B(x_0, R)} u^{-p}\right)^{-1/p}`. The constant does
+not depend on $`m`, on the centre or on $`R`, and no sign condition on $`c` is needed. The
+lower-order terms enter only through the dimensionless quantities $`\beta R/\lambda` and
+$`\gamma R^2/\lambda`, which is why they must be bounded. This is the negative-power half of Moser's
+weak Harnack inequality: the crossover estimate passes from it to small positive powers.
 
 ## The argument
 
-This is Moser's iteration with negative exponents (Gilbarg–Trudinger, the proof of
-Theorem 8.18). For `P > 0` the power `w = u^{-P/2} = (u⁻¹)^{P/2}` satisfies the Caccioppoli
-inequality for powers with lower-order terms
-(`TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_sq_le_of_ae_eq_rpow_lowerOrder`)
-at the exponent `-P`, whose constants stay bounded as `P` grows except for a factor `P γ / λ` in the
-mass term. The reverse Hölder inequality for powers with lower-order terms
-(`TauCeti.PDE.exists_eLpNorm_rpow_le_mul_eLpNorm_rpow_lowerOrder`) at the exponent `-P`, with the
-Sobolev inequality of `W^{1,2}_0(B(x₀, R))` at an exponent `2χ`, `χ > 1`
-(`TauCeti.W1p.eLpNorm_value_le_mul_rpow_mul_enorm_gradient_of_eq_ball`), gives the step on
-concentric balls `B(x₀, r) ⊂ B(x₀, ρ) ⊆ B(x₀, R)`:
+This is Moser's iteration with negative exponents (Gilbarg–Trudinger, the proof of Theorem 8.18).
+For $`P > 0` the power $`w = u^{-P/2} = (u^{-1})^{P/2}` satisfies the Caccioppoli inequality for
+powers with lower-order terms
+({name}`TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_sq_le_of_ae_eq_rpow_lowerOrder`)
+at the exponent $`-P`, whose constants stay bounded as $`P` grows except for a factor
+$`P \gamma / \lambda` in the mass term. The reverse Hölder inequality for powers with lower-order
+terms ({name}`TauCeti.PDE.exists_eLpNorm_rpow_le_mul_eLpNorm_rpow_lowerOrder`) at the exponent
+$`-P`, with the Sobolev inequality of $`W^{1,2}_0(B(x_0, R))` at an exponent $`2\chi`, $`\chi > 1`
+({name}`TauCeti.W1p.eLpNorm_value_le_mul_rpow_mul_enorm_gradient_of_eq_ball`), gives the step on
+concentric balls $`B(x_0, r) \subset B(x_0, \rho) \subseteq B(x_0, R)`:
 
-`‖u⁻¹‖_{L^{χP}(B(x₀, r))} ≤ (C R^{1 - nδ} A)^{2/P} ‖u⁻¹‖_{L^P(B(x₀, ρ))}`,
-`A = (1 + Λ/λ)/(ρ - r) + β/λ + √(Pγ/λ)`,
+$`\|u^{-1}\|_{L^{\chi P}(B(x_0, r))} \le (C R^{1 - n\delta} A)^{2/P} \|u^{-1}\|_{L^P(B(x_0, \rho))}`,
+$`A = (1 + \Lambda/\lambda)/(\rho - r) + \beta/\lambda + \sqrt{P\gamma/\lambda}`,
 
-with `δ = (χ - 1)/(2χ)`. Along the exponents `Pₖ = P χᵏ` and the radii `R/2 + R/2^{k+1}` the
-factors multiply to a bound `F R^{n/Pₖ - n/P}` with `F` independent of `k`, because the logarithms
-of the step constants grow at most linearly in `k` while the exponents `2/Pₖ` decay geometrically.
-Letting `k → ∞` bounds `u⁻¹` on `B(x₀, R/2)`, since the essential supremum is at most the limit
-inferior of the `Lᵖ` norms (`TauCeti.ae_enorm_le_of_tendsto_of_eLpNorm_le`).
+with $`\delta = (\chi - 1)/(2\chi)`. Along the exponents $`P_k = P \chi^k` and the radii
+$`R/2 + R/2^{k+1}` the factors multiply to a bound $`F R^{n/P_k - n/P}` with $`F` independent of
+$`k`, because the logarithms of the step constants grow at most linearly in $`k` while the exponents
+$`2/P_k` decay geometrically. Letting $`k \to \infty` bounds $`u^{-1}` on $`B(x_0, R/2)`, since the
+essential supremum is at most the limit inferior of the $`L^p` norms
+({name}`TauCeti.ae_enorm_le_of_tendsto_of_eLpNorm_le`).
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_ae_inv_value_le_mul_rpow_mul_setIntegral_rpow_lowerOrder`: Moser's lower
-  bound from negative powers for positive supersolutions with lower-order terms.
+* {forward}`TauCeti.PDE.exists_ae_inv_value_le_mul_rpow_mul_setIntegral_rpow_lowerOrder`: Moser's
+  lower bound from negative powers for positive supersolutions with lower-order terms.
 
 ## References
 
-* J. Moser, *On Harnack's theorem for elliptic differential equations*, Comm. Pure Appl. Math.
-  **14** (1961), 577–591.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* J. Moser, _On Harnack's theorem for elliptic differential equations_, Comm. Pure Appl. Math.
+  *14* (1961), 577–591.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   §8.6, the proof of Theorem 8.18.
 -/
 
@@ -85,9 +91,10 @@ namespace PDE
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- At the exponent `-P`, `P > 0`, the factor
-`(1 + P Λ / ((1 + P) λ)) / d + P / ((1 + P) λ) · √(β² + (1 + P) λ γ)` of the reverse Hölder
-inequality with lower-order terms is at most `(1 + Λ/λ) / d + β/λ + √(Pγ/λ)`. -/
+/-- At the exponent $`-P`, $`P > 0`, the factor
+$`(1 + P \Lambda / ((1 + P) \lambda)) / d + P / ((1 + P) \lambda) \cdot \sqrt{\beta^2 + (1 + P) \lambda \gamma}`
+of the reverse Hölder inequality with lower-order terms is at most
+$`(1 + \Lambda/\lambda) / d + \beta/\lambda + \sqrt{P\gamma/\lambda}`. -/
 private theorem add_div_mul_sqrt_le {P lam Lam beta gamma d : ℝ} (hP : 0 < P) (hlam : 0 < lam)
     (hLam : 0 ≤ Lam) (hβ : 0 ≤ beta) (hγ : 0 ≤ gamma) (hd : 0 < d) :
     (1 + P * Lam / ((1 + P) * lam)) / d +
@@ -126,16 +133,18 @@ private theorem add_div_mul_sqrt_le {P lam Lam beta gamma d : ℝ} (hP : 0 < P) 
         rw [mul_add]
         linarith
 
-/-- **Moser's reverse Hölder step for negative powers, with lower-order terms.** There is a
-constant `C ≥ 0`, depending only on the dimension, with the following property. Suppose that
-`W^{1,2}_0(Ω)` satisfies the Sobolev inequality `‖v‖_q ≤ S ‖∇v‖₂`, and let `u ≥ m > 0` be a weak
-supersolution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≥ 0` with `‖b‖ ≤ β` and `|c| ≤ γ`. Then for every
-`P > 0` and all concentric balls `B(x₀, r) ⊂ B(x₀, ρ) ⊆ Ω`,
+/-- *Moser's reverse Hölder step for negative powers, with lower-order terms.* There is a constant
+$`C \ge 0`, depending only on the dimension, with the following property. Suppose that
+$`W^{1,2}_0(\Omega)` satisfies the Sobolev inequality $`\|v\|_q \le S \|\nabla v\|_2`, and let
+$`u \ge m > 0` be a weak supersolution of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \ge 0` with $`\|b\| \le \beta` and
+$`|c| \le \gamma`. Then for every $`P > 0` and all concentric balls
+$`B(x_0, r) \subset B(x_0, \rho) \subseteq \Omega`,
 
-`‖u^{-P/2}‖_{L^q(B(x₀, r))} ≤ S C ((1 + Λ/λ)/(ρ - r) + β/λ + √(Pγ/λ)) ‖u^{-P/2}‖_{L²(B(x₀, ρ))}`.
+$`\|u^{-P/2}\|_{L^q(B(x_0, r))} \le S C \left((1 + \Lambda/\lambda)/(\rho - r) + \beta/\lambda + \sqrt{P\gamma/\lambda}\right) \|u^{-P/2}\|_{L^2(B(x_0, \rho))}`.
 
-This is `TauCeti.PDE.exists_eLpNorm_rpow_le_mul_eLpNorm_rpow_lowerOrder` at the exponent `-P`, with
-its factor bounded uniformly in `P` except for the mass term. -/
+This is {name}`TauCeti.PDE.exists_eLpNorm_rpow_le_mul_eLpNorm_rpow_lowerOrder` at the exponent
+$`-P`, with its factor bounded uniformly in $`P` except for the mass term. -/
 private theorem exists_eLpNorm_rpow_neg_le_mul_eLpNorm_rpow_neg_lowerOrder :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (mu : Measure (EuclideanSpace ℝ ι)) [mu.IsAddHaarMeasure]
       {Omega : Opens (EuclideanSpace ℝ ι)} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
@@ -172,10 +181,10 @@ private theorem exists_eLpNorm_rpow_neg_le_mul_eLpNorm_rpow_neg_lowerOrder :
   gcongr ENNReal.ofReal S * ENNReal.ofReal (C * ?_) * _
   exact add_div_mul_sqrt_le hP h.pos h.upper_nonneg hβ hγ (sub_pos.2 hrρ)
 
-/-- The step constants of Moser's iteration multiply to a bound independent of the number of
-steps: for `E ≥ 0`, `P > 0` and `χ > 1`, the products `∏_{j < k} (E (2χ)^j)^{2/(P χ^j)}` are
-bounded in `k`, since the exponents `2/(P χ^j)` decay geometrically while the logarithms of the
-bases grow at most linearly in `j`. -/
+/-- The step constants of Moser's iteration multiply to a bound independent of the number of steps:
+for $`E \ge 0`, $`P > 0` and $`\chi > 1`, the products $`\prod_{j < k} (E (2\chi)^j)^{2/(P \chi^j)}`
+are bounded in $`k`, since the exponents $`2/(P \chi^j)` decay geometrically while the logarithms of
+the bases grow at most linearly in $`j`. -/
 private theorem exists_prod_rpow_le {E P χ : ℝ} (hE : 0 ≤ E) (hP : 0 < P) (hχ : 1 < χ) :
     ∃ F : ℝ, 0 < F ∧
       ∀ k : ℕ, ∏ j ∈ Finset.range k, (E * (2 * χ) ^ j) ^ (2 / (P * χ ^ j)) ≤ F := by
@@ -214,10 +223,11 @@ private theorem exists_prod_rpow_le {E P χ : ℝ} (hE : 0 ≤ E) (hP : 0 < P) (
         · exact hs1.sum_le_tsum _ fun j _ => by positivity
         · exact hs2.sum_le_tsum _ fun j _ => by positivity
 
-/-- The step constant of the `k`-th step of the iteration, between the radii `R/2 + R/2^{k+1}`
-and `R/2 + R/2^{k+2}` at the exponent `P χᵏ`: when `βR ≤ σλ` and `γR² ≤ σλ`,
-`C R^{1-e} A ≤ C E₀ (2χ)ᵏ R^{-e}` with `E₀ = 4 (1 + L) + σ + √(Pσ)`, where
-`A = (1 + L)/(R/2^{k+2}) + β/λ + √(Pχᵏγ/λ)`. -/
+/-- The step constant of the {lean}`k`-th step of the iteration, between the radii
+$`R/2 + R/2^{k+1}` and $`R/2 + R/2^{k+2}` at the exponent $`P \chi^k`: when
+$`\beta R \le \sigma\lambda` and $`\gamma R^2 \le \sigma\lambda`,
+$`C R^{1-e} A \le C E_0 (2\chi)^k R^{-e}` with $`E_0 = 4 (1 + L) + \sigma + \sqrt{P\sigma}`, where
+$`A = (1 + L)/(R/2^{k+2}) + \beta/\lambda + \sqrt{P\chi^k\gamma/\lambda}`. -/
 private theorem mul_rpow_sub_mul_le_mul_pow_mul_rpow_neg {C L beta gamma lam σ P χ R e : ℝ}
     (k : ℕ) (hC : 0 ≤ C) (hL : 0 ≤ L) (hlam : 0 < lam) (hR : 0 < R) (hχ : 1 ≤ χ) (hP : 0 < P)
     (hσ : 0 ≤ σ) (hγ : 0 ≤ gamma) (hβR : beta * R ≤ σ * lam) (hγR : gamma * R ^ 2 ≤ σ * lam) :
@@ -252,8 +262,8 @@ section Iteration
 variable {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure] {lam Lam : ℝ}
 
 omit [DecidableEq ι] in
-/-- On a ball `B ⊆ Ω` on which `u ≥ m > 0`, the function `u⁻¹` lies in `L^p(B)`, and its `L^p`
-norm is `(∫_B u⁻ᵖ)^{1/p}`. -/
+/-- On a ball $`B \subseteq \Omega` on which $`u \ge m > 0`, the function $`u^{-1}` lies in
+$`L^p(B)`, and its $`L^p` norm is $`(\int_B u^{-p})^{1/p}`. -/
 private theorem memLp_inv_and_toReal_eLpNorm_inv_eq {Omega : Opens (EuclideanSpace ℝ ι)}
     {u : W1p mu Omega 2} {m p : ℝ} (hm : 0 < m)
     (hmu : ∀ᵐ x ∂mu.restrict Omega, m ≤ W1p.value u x) (hp : 0 < p) {x₀ : EuclideanSpace ℝ ι}
@@ -281,8 +291,8 @@ private theorem memLp_inv_and_toReal_eLpNorm_inv_eq {Omega : Opens (EuclideanSpa
   simp only [Real.norm_eq_abs, abs_inv, abs_of_pos (hm.trans_le hx)]
 
 omit [DecidableEq ι] in
-/-- On a set `s ⊆ Ω` on which `u ≥ m > 0`, the function `u^{-P/2}` agrees almost everywhere with
-`‖u⁻¹‖^{P/2}`, so the two have the same `Lᵗ` norm. -/
+/-- On a set $`s \subseteq \Omega` on which $`u \ge m > 0`, the function $`u^{-P/2}` agrees almost
+everywhere with $`\|u^{-1}\|^{P/2}`, so the two have the same $`L^t` norm. -/
 private theorem eLpNorm_rpow_neg_eq_eLpNorm_norm_inv_rpow {Omega : Opens (EuclideanSpace ℝ ι)}
     {u : W1p mu Omega 2} {m P : ℝ} (hm : 0 < m)
     (hmu : ∀ᵐ x ∂mu.restrict Omega, m ≤ W1p.value u x)
@@ -296,9 +306,9 @@ private theorem eLpNorm_rpow_neg_eq_eLpNorm_norm_inv_rpow {Omega : Opens (Euclid
     neg_div]
 
 omit [DecidableEq ι] in
-/-- The exponents of one step of the iteration. On sets `s, t ⊆ Ω` on which `u ≥ m > 0`, a bound
-`‖u^{-P/2}‖_{L^{2χ}(s)} ≤ B ‖u^{-P/2}‖_{L²(t)}` with `B ≥ 0` is the bound
-`‖u⁻¹‖_{L^{χP}(s)} ≤ B^{2/P} ‖u⁻¹‖_{L^P(t)}`. -/
+/-- The exponents of one step of the iteration. On sets $`s, t \subseteq \Omega` on which
+$`u \ge m > 0`, a bound $`\|u^{-P/2}\|_{L^{2\chi}(s)} \le B \|u^{-P/2}\|_{L^2(t)}` with $`B \ge 0`
+is the bound $`\|u^{-1}\|_{L^{\chi P}(s)} \le B^{2/P} \|u^{-1}\|_{L^P(t)}`. -/
 private theorem eLpNorm_inv_le_ofReal_rpow_mul_of_eLpNorm_rpow_neg_le
     {Omega : Opens (EuclideanSpace ℝ ι)} {u : W1p mu Omega 2} {m P χ B : ℝ} {q : ℝ≥0}
     (hq : (q : ℝ) = 2 * χ) (hm : 0 < m) (hmu : ∀ᵐ x ∂mu.restrict Omega, m ≤ W1p.value u x)
@@ -324,13 +334,15 @@ private theorem eLpNorm_inv_le_ofReal_rpow_mul_of_eLpNorm_rpow_neg_le
     (by positivity) h
   rwa [hq', h2, inv_div, ENNReal.ofReal_rpow_of_nonneg hB (by positivity)] at hpow
 
-/-- One step of Moser's iteration with negative exponents inside a ball `B(x₀, R) ⊆ Ω`, with the
-Sobolev inequality of `W^{1,2}_0(B(x₀, R))`. Let `χ > 1` with `(n - 2) χ < n`, and
-`δ = (χ - 1)/(2χ)`. There is `C ≥ 0`, depending only on `χ`, the dimension and the normalization of
-`mu`, such that for every `P > 0` and all concentric balls `B(x₀, r) ⊂ B(x₀, ρ) ⊆ B(x₀, R) ⊆ Ω`,
+/-- One step of Moser's iteration with negative exponents inside a ball
+$`B(x_0, R) \subseteq \Omega`, with the Sobolev inequality of $`W^{1,2}_0(B(x_0, R))`. Let
+$`\chi > 1` with $`(n - 2) \chi < n`, and $`\delta = (\chi - 1)/(2\chi)`. There is $`C \ge 0`,
+depending only on {lean}`χ`, the dimension and the normalization of {lean}`mu`, such that for every
+$`P > 0` and all concentric balls
+$`B(x_0, r) \subset B(x_0, \rho) \subseteq B(x_0, R) \subseteq \Omega`,
 
-`‖u⁻¹‖_{L^{χP}(B(x₀, r))} ≤ (C R^{1 - nδ} A)^{2/P} ‖u⁻¹‖_{L^P(B(x₀, ρ))}`, where
-`A = (1 + Λ/λ)/(ρ - r) + β/λ + √(Pγ/λ)`. -/
+$`\|u^{-1}\|_{L^{\chi P}(B(x_0, r))} \le (C R^{1 - n\delta} A)^{2/P} \|u^{-1}\|_{L^P(B(x_0, \rho))}`,
+where $`A = (1 + \Lambda/\lambda)/(\rho - r) + \beta/\lambda + \sqrt{P\gamma/\lambda}`. -/
 private theorem exists_eLpNorm_inv_le_ofReal_rpow_mul_eLpNorm_inv_of_ball_subset [Nonempty ι]
     {χ : ℝ} (hχ : 1 < χ) (hχn : ((Fintype.card ι : ℝ) - 2) * χ < Fintype.card ι) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -401,11 +413,12 @@ private theorem exists_eLpNorm_inv_le_ofReal_rpow_mul_eLpNorm_inv_of_ball_subset
   convert hpow using 4
   ring
 
-/-- Iterating `exists_eLpNorm_inv_le_ofReal_rpow_mul_eLpNorm_inv_of_ball_subset` along the
-exponents `P χᵏ` and the radii `R/2 + R/2^{k+1}`, on a ball with `βR ≤ σλ` and `γR² ≤ σλ`, bounds
-the `L^{Pχᵏ}` norm of `u⁻¹` on the `k`-th ball by `∏_{j < k} (E (2χ)ʲ)^{2/(Pχʲ)} R^{n/(Pχᵏ) - n/P}`
-times its `L^P` norm on `B(x₀, R)`, with `E` depending only on `λ`, `Λ`, `χ`, `P`, `σ`, the
-dimension and the normalization of `mu`. The powers of `R` telescope. -/
+/-- Iterating {name}`exists_eLpNorm_inv_le_ofReal_rpow_mul_eLpNorm_inv_of_ball_subset` along the
+exponents $`P \chi^k` and the radii $`R/2 + R/2^{k+1}`, on a ball with $`\beta R \le \sigma\lambda`
+and $`\gamma R^2 \le \sigma\lambda`, bounds the $`L^{P\chi^k}` norm of $`u^{-1}` on the $`k`-th ball
+by $`\prod_{j < k} (E (2\chi)^j)^{2/(P\chi^j)} R^{n/(P\chi^k) - n/P}` times its $`L^P` norm on
+$`B(x_0, R)`, with $`E` depending only on $`\lambda`, $`\Lambda`, {lean}`χ`, {lean}`P`, {lean}`σ`,
+the dimension and the normalization of {lean}`mu`. The powers of $`R` telescope. -/
 private theorem exists_eLpNorm_inv_iterate_le [Nonempty ι] {χ : ℝ} (hχ : 1 < χ)
     (hχn : ((Fintype.card ι : ℝ) - 2) * χ < Fintype.card ι) {P σ : ℝ} (hP : 0 < P)
     (hσ : 0 ≤ σ) :
@@ -474,19 +487,21 @@ private theorem exists_eLpNorm_inv_iterate_le [Nonempty ι] {χ : ℝ} (hχ : 1 
       Finset.prod_range_succ, hexpo, Real.rpow_add hR]
     ring
 
-/-- **Moser's lower bound from negative powers, with lower-order terms.** Let `n ≥ 1` be the
-dimension, `p > 0` and `σ ≥ 0`. There is `D > 0`, depending only on `λ`, `Λ`, `p`, `σ`, the
-dimension and the normalization of the additive Haar measure `mu`, with the following property.
-Let `a` be measurable and uniformly elliptic on `Ω` with constants `λ, Λ`, let `b` and `c` be
-measurable with `‖b‖ ≤ β` and `|c| ≤ γ` on `Ω`, and let `u ∈ H¹(Ω)` be a weak supersolution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≥ 0`, that is `a(u, v) ≥ 0` for every nonnegative `v ∈ H¹₀(Ω)`, with
-`u ≥ m` almost everywhere for some `m > 0`. Then on every ball `B(x₀, R) ⊆ Ω` with `βR ≤ σλ` and
-`γR² ≤ σλ`,
+/-- *Moser's lower bound from negative powers, with lower-order terms.* Let $`n \ge 1` be the
+dimension, $`p > 0` and $`\sigma \ge 0`. There is $`D > 0`, depending only on $`\lambda`,
+$`\Lambda`, {lean}`p`, {lean}`σ`, the dimension and the normalization of the additive Haar measure
+{lean}`mu`, with the following property. Let $`a` be measurable and uniformly elliptic on $`\Omega`
+with constants $`\lambda, \Lambda`, let $`b` and $`c` be measurable with $`\|b\| \le \beta` and
+$`|c| \le \gamma` on $`\Omega`, and let $`u \in H^1(\Omega)` be a weak supersolution of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \ge 0`, that is $`a(u, v) \ge 0` for
+every nonnegative $`v \in H^1_0(\Omega)`, with $`u \ge m` almost everywhere for some $`m > 0`. Then
+on every ball $`B(x_0, R) \subseteq \Omega` with $`\beta R \le \sigma\lambda` and
+$`\gamma R^2 \le \sigma\lambda`,
 
-`u⁻¹ ≤ D R^{-n/p} (∫_{B(x₀, R)} u⁻ᵖ)^{1/p}` almost everywhere on `B(x₀, R/2)`.
+$`u^{-1} \le D R^{-n/p} (\int_{B(x_0, R)} u^{-p})^{1/p}` almost everywhere on $`B(x_0, R/2)`.
 
-The constant does not depend on `u`, `m`, `β`, `γ`, the centre or the radius, and no sign
-condition on `c` is needed. -/
+The constant does not depend on $`u`, $`m`, $`\beta`, $`\gamma`, the centre or the radius, and no
+sign condition on $`c` is needed. -/
 theorem exists_ae_inv_value_le_mul_rpow_mul_setIntegral_rpow_lowerOrder [Nonempty ι] {p σ : ℝ}
     (hp : 0 < p) (hσ : 0 ≤ σ) :
     ∃ D : ℝ, 0 < D ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}

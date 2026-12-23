@@ -11,60 +11,72 @@ public import
     TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian.MaximumPrinciple
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differentiated Weitzenböck inequalities and the gradient bound at large parameter
 
 On a symplectic four-manifold Taubes writes the normalized spinor of a solution of the
-large-parameter Seiberg–Witten equations through two components: a section `α` of the twisting
-line and a section `β` of the complementary line. Projecting the Weitzenböck formula gives a
+large-parameter Seiberg–Witten equations through two components: a section $`\alpha` of the twisting
+line and a section $`\beta` of the complementary line. Projecting the Weitzenböck formula gives a
 coupled system of Ginzburg–Landau type,
 
-`∇*∇α = (r / 4) (1 - |α|² - |β|²) α + 𝔞`,   `∇*∇β + (r / 4) (1 + |α|² + |β|²) β = 𝔟`,
+$`\nabla^*\nabla\alpha = (r / 4) (1 - |\alpha|^2 - |\beta|^2) \alpha + \mathfrak{a}`,
+$`\nabla^*\nabla\beta + (r / 4) (1 + |\alpha|^2 + |\beta|^2) \beta = \mathfrak{b}`,
 
-where `𝔞` and `𝔟` collect the terms of lower order: the coupling through the derivatives of the
-canonical spinor, the curvature of the background connection and the forcing. The gradient bound
-`|∇α|² + r |∇β|² ≤ C' r w₊ + C'`, `w₊ = max (1 - |α|²) 0`, follows from four scalar differential
-inequalities by the maximum principle (`TauCeti.SeibergWitten.norm_sq_add_mul_norm_sq_le`). This
-file derives those four inequalities from the system, for sections `α`, `β` of arbitrary
-Riemannian vector bundles with metric connections over a Riemannian manifold, and concludes the
-gradient bound for solutions of the system on a compact boundaryless manifold.
+where $`\mathfrak{a}` and $`\mathfrak{b}` collect the terms of lower order: the coupling through the
+derivatives of the canonical spinor, the curvature of the background connection and the forcing. The
+gradient bound $`|\nabla\alpha|^2 + r |\nabla\beta|^2 \le C' r w_+ + C'`,
+$`w_+ = \max(1 - |\alpha|^2, 0)`, follows from four scalar differential inequalities by the maximum
+principle ({name}`TauCeti.SeibergWitten.norm_sq_add_mul_norm_sq_le`). This file derives those four
+inequalities from the system, for sections $`\alpha`, $`\beta` of arbitrary Riemannian vector
+bundles with metric connections over a Riemannian manifold, and concludes the gradient bound for
+solutions of the system on a compact boundaryless manifold.
 
-* **First order.** Pairing the equations with `α` and `β` gives the identities
-  `-Δ|α|² / 2 + |∇α|² + (r / 4) (|α|² + |β|² - 1) |α|² = ⟪𝔞, α⟫` and its analogue for `β`
-  (`neg_laplaceBeltrami_norm_sq_div_two_add_eq_inner_of_roughLaplacian_eq`,
-  `neg_laplaceBeltrami_norm_sq_div_two_add_eq_inner_of_roughLaplacian_add_eq`, in the namespace
-  `TauCeti.SeibergWitten`).
-* **Second order.** Differentiating an equation once,
-  `∇_v (∇*∇α) = (r / 4) (1 - |α|² - |β|²) ∇_v α - (r / 2) (⟪∇_v α, α⟫ + ⟪∇_v β, β⟫) α + ∇_v 𝔞`,
-  and pairing with `∇_v α` bounds the first term of the Bochner inequality
-  `IsMetricCompatible.neg_laplaceBeltrami_innerCovariantDerivative_self_div_two_add_le`
-  (in the namespace `CovariantDerivative`).
-  Its curvature terms involve the curvature `R` of the connection, of size `O(r)` in Taubes's
-  setting, the Riemann curvature and the divergence `∑ᵢ (∇_{eᵢ}R)(·, eᵢ)` of `R`, which the
-  curvature equation controls although `∇R` itself is not bounded
-  (`neg_laplaceBeltrami_innerCovariantDerivative_self_div_two_add_le_of_roughLaplacian_eq`
-  and its analogue for `β`). For `β` the potential term `-(r / 4) (1 + |α|² + |β|²) |∇β|²`
-  has a good sign, and the derivative of the potential carries a factor `|β|`.
-* **The gradient bound.** Under the bounds of Taubes's setting, `|𝔞| ≤ c (|∇β| + |α| + |β|)`,
-  `|∇𝔞| ≤ c (|∇²β| + |∇α| + |∇β| + 1)`, the analogues for `𝔟`, `|R| ≤ c r` for both
-  connections, `|Rᵀ| ≤ c`, the divergence bounds `c r (|∇α| + |∇β| + 1)` and
-  `c r |β| (|∇α| + |∇β| + 1)`, and the coarse bounds `|α|² + |β|² ≤ 1 + C / r` and
-  `|β|² ≤ (C / r) w₊ + C / r²`, the four inequalities hold with a constant depending only on `c`,
-  `C` and the dimension, and so
-  `|∇α|² + r |∇β|² ≤ C' r w₊ + C'` with `C'` independent of `r` and of the solution
-  (`TauCeti.SeibergWitten.innerCovariantDerivative_self_add_mul_innerCovariantDerivative_self_le`).
+* *First order.* Pairing the equations with $`\alpha` and $`\beta` gives the identities
+  $`-\Delta|\alpha|^2 / 2 + |\nabla\alpha|^2 + (r / 4) (|\alpha|^2 + |\beta|^2 - 1) |\alpha|^2 = \langle \mathfrak{a}, \alpha \rangle`
+  and its analogue for $`\beta`
+  ({forward (full := TauCeti.SeibergWitten.neg_laplaceBeltrami_norm_sq_div_two_add_eq_inner_of_roughLaplacian_eq)}`neg_laplaceBeltrami_norm_sq_div_two_add_eq_inner_of_roughLaplacian_eq`,
+  {forward (full := TauCeti.SeibergWitten.neg_laplaceBeltrami_norm_sq_div_two_add_eq_inner_of_roughLaplacian_add_eq)}`neg_laplaceBeltrami_norm_sq_div_two_add_eq_inner_of_roughLaplacian_add_eq`,
+  in the namespace TauCeti.SeibergWitten).
+* *Second order.* Differentiating an equation once,
+  $`\nabla_v (\nabla^*\nabla\alpha) = (r / 4) (1 - |\alpha|^2 - |\beta|^2) \nabla_v \alpha - (r / 2) (\langle \nabla_v \alpha, \alpha \rangle + \langle \nabla_v \beta, \beta \rangle) \alpha + \nabla_v \mathfrak{a}`,
+  and pairing with $`\nabla_v \alpha` bounds the first term of the Bochner inequality
+  {name (full := CovariantDerivative.IsMetricCompatible.neg_laplaceBeltrami_innerCovariantDerivative_self_div_two_add_le)}`IsMetricCompatible.neg_laplaceBeltrami_innerCovariantDerivative_self_div_two_add_le`
+  (in the namespace {name}`CovariantDerivative`). Its curvature terms involve the curvature $`R` of
+  the connection, of size $`O(r)` in Taubes's setting, the Riemann curvature and the divergence
+  $`\sum_i (\nabla_{e_i}R)(\cdot, e_i)` of $`R`, which the curvature equation controls although
+  $`\nabla R` itself is not bounded
+  ({forward (full := TauCeti.SeibergWitten.neg_laplaceBeltrami_innerCovariantDerivative_self_div_two_add_le_of_roughLaplacian_eq)}`neg_laplaceBeltrami_innerCovariantDerivative_self_div_two_add_le_of_roughLaplacian_eq`
+  and its analogue for $`\beta`). For $`\beta` the potential term
+  $`-(r / 4) (1 + |\alpha|^2 + |\beta|^2) |\nabla\beta|^2` has a good sign, and the derivative of
+  the potential carries a factor $`|\beta|`.
+* *The gradient bound.* Under the bounds of Taubes's setting,
+  $`|\mathfrak{a}| \le c (|\nabla\beta| + |\alpha| + |\beta|)`,
+  $`|\nabla\mathfrak{a}| \le c (|\nabla^2\beta| + |\nabla\alpha| + |\nabla\beta| + 1)`, the
+  analogues for $`\mathfrak{b}`, $`|R| \le c r` for both connections, $`|R^T| \le c`, the divergence
+  bounds $`c r (|\nabla\alpha| + |\nabla\beta| + 1)` and
+  $`c r |\beta| (|\nabla\alpha| + |\nabla\beta| + 1)`, and the coarse bounds
+  $`|\alpha|^2 + |\beta|^2 \le 1 + C / r` and $`|\beta|^2 \le (C / r) w_+ + C / r^2`, the four
+  inequalities hold with a constant depending only on $`c`, $`C` and the dimension, and so
+  $`|\nabla\alpha|^2 + r |\nabla\beta|^2 \le C' r w_+ + C'` with $`C'` independent of $`r` and of
+  the solution
+  ({forward}`TauCeti.SeibergWitten.innerCovariantDerivative_self_add_mul_innerCovariantDerivative_self_le`).
 
-Here `|∇α|` is the Hilbert–Schmidt norm `√⟪∇α, ∇α⟫` (`CovariantDerivative.innerCovariantDerivative`)
-and `|∇²α|² = ∑ᵢⱼ |∇²α(eᵢ, eⱼ)|²` in an orthonormal basis `eᵢ`. The derivation of the projected
-system and of the bounds on `𝔞`, `𝔟` and on the curvature from the Seiberg–Witten equations on a
-symplectic four-manifold is not done here.
+Here $`|\nabla\alpha|` is the Hilbert–Schmidt norm
+$`\sqrt{\langle \nabla\alpha, \nabla\alpha \rangle}`
+({name}`CovariantDerivative.innerCovariantDerivative`) and
+$`|\nabla^2\alpha|^2 = \sum_{ij} |\nabla^2\alpha(e_i, e_j)|^2` in an orthonormal basis $`e_i`. The
+derivation of the projected system and of the bounds on $`\mathfrak{a}`, $`\mathfrak{b}` and on the
+curvature from the Seiberg–Witten equations on a symplectic four-manifold is not done here.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 2.
-* C. H. Taubes, *The Seiberg–Witten equations and the Weinstein conjecture*, Geom. Topol. 11
+* C. H. Taubes, _The Seiberg–Witten equations and the Weinstein conjecture_, Geom. Topol. 11
   (2007), 2117–2202, Section 2.
 -/
 
@@ -99,9 +111,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 local notation "∇ᵀ" => CovariantDerivative.leviCivitaConnection I M
 
 omit [ContMDiffCovariantDerivative cov₂ ∞] in
-/-- **The differentiated projected equation.** If
-`∇*∇α = (r / 4) (κ - |α|² - |β|²) α + 𝔞`, then
-`∇_v (∇*∇α) = (r / 4) (κ - |α|² - |β|²) ∇_v α - (r / 2) (⟪∇_v α, α⟫ + ⟪∇_v β, β⟫) α + ∇_v 𝔞`. -/
+/-- *The differentiated projected equation.* If
+$`\nabla^*\nabla\alpha = (r / 4) (\kappa - |\alpha|^2 - |\beta|^2) \alpha + \mathfrak{a}`, then
+$`\nabla_v (\nabla^*\nabla\alpha) = (r / 4) (\kappa - |\alpha|^2 - |\beta|^2) \nabla_v \alpha - (r / 2) (\langle \nabla_v \alpha, \alpha \rangle + \langle \nabla_v \beta, \beta \rangle) \alpha + \nabla_v \mathfrak{a}`.
+-/
 private theorem covariantDerivative_roughLaplacian_apply (hcov₁ : cov₁.IsMetricCompatible)
     (hcov₂ : cov₂.IsMetricCompatible) (hα : CMDiff ∞ (T% α)) (hβ : CMDiff ∞ (T% β))
     (h𝔞 : CMDiff ∞ (T% 𝔞))
@@ -141,8 +154,8 @@ private theorem covariantDerivative_roughLaplacian_apply (hcov₁ : cov₁.IsMet
 
 
 omit [ContMDiffCovariantDerivative cov₂ ∞] in
-/-- The pairing of the differentiated projected equation with `∇α`, term by term in an orthonormal
-basis `eⱼ`, bounded by the Cauchy–Schwarz inequality. -/
+/-- The pairing of the differentiated projected equation with $`\nabla\alpha`, term by term in an
+orthonormal basis $`e_j`, bounded by the Cauchy–Schwarz inequality. -/
 private theorem sum_inner_covariantDerivative_roughLaplacian_le (hcov₁ : cov₁.IsMetricCompatible)
     (hcov₂ : cov₂.IsMetricCompatible) (hα : CMDiff ∞ (T% α)) (hβ : CMDiff ∞ (T% β))
     (h𝔞 : CMDiff ∞ (T% 𝔞))
@@ -169,16 +182,18 @@ private theorem sum_inner_covariantDerivative_roughLaplacian_le (hcov₁ : cov�
 
 
 omit [ContMDiffCovariantDerivative cov₂ ∞] in
-/-- **The differentiated Weitzenböck inequality for the first component.** Let `α` and `β` be
-smooth sections of Riemannian bundles with metric connections, with
-`∇*∇α = (r / 4) (1 - |α|² - |β|²) α + 𝔞` and `r ≥ 0`. At a point `x`, with an orthonormal basis
-`eᵢ` of `n` elements, suppose `|α|, |β| ≤ B`, `|R(u, v) s| ≤ c_R |u| |v| |s|` for the curvature
-of the connection on `α`, `|Rᵀ(u, v) w| ≤ c_T |u| |v| |w|` for the Riemann curvature,
-`|∑ᵢ (∇_{eᵢ}R)(eⱼ, eᵢ) α| ≤ D` and `|∇_{eⱼ} 𝔞| ≤ D_𝔞` for every `j`. Then, with the Hilbert–Schmidt
-norms `|∇α|`, `|∇β|`,
+/-- *The differentiated Weitzenböck inequality for the first component.* Let {lean}`α` and {lean}`β`
+be smooth sections of Riemannian bundles with metric connections, with
+$`\nabla^*\nabla\alpha = (r / 4) (1 - |\alpha|^2 - |\beta|^2) \alpha + \mathfrak{a}` and $`r \ge 0`.
+At a point {lean}`x`, with an orthonormal basis $`e_i` of $`n` elements, suppose
+$`|\alpha|, |\beta| \le B`, $`|R(u, v) s| \le c_R |u| |v| |s|` for the curvature of the connection
+on {lean}`α`, $`|R^T(u, v) w| \le c_T |u| |v| |w|` for the Riemann curvature,
+$`|\sum_i (\nabla_{e_i}R)(e_j, e_i) \alpha| \le D` and
+$`|\nabla_{e_j} \mathfrak{a}| \le D_{\mathfrak{a}}` for every $`j`. Then, with the Hilbert–Schmidt
+norms $`|\nabla\alpha|`, $`|\nabla\beta|`,
 
-`-Δ|∇α|² / 2 + ∑ᵢⱼ |∇²α(eᵢ, eⱼ)|² ≤ n (r |∇α|² / 4 + (r / 2) B² (|∇α| + |∇β|) |∇α| +`
-`  D_𝔞 |∇α|) + n (n (2 c_R + c_T) |∇α| + D) |∇α|`. -/
+$`-\Delta|\nabla\alpha|^2 / 2 + \sum_{ij} |\nabla^2\alpha(e_i, e_j)|^2 \le n (r |\nabla\alpha|^2 / 4 + (r / 2) B^2 (|\nabla\alpha| + |\nabla\beta|) |\nabla\alpha| +`
+$`D_{\mathfrak{a}} |\nabla\alpha|) + n (n (2 c_R + c_T) |\nabla\alpha| + D) |\nabla\alpha|`. -/
 theorem neg_laplaceBeltrami_innerCovariantDerivative_self_div_two_add_le_of_roughLaplacian_eq
     (hcov₁ : cov₁.IsMetricCompatible) (hcov₂ : cov₂.IsMetricCompatible) (hα : CMDiff ∞ (T% α))
     (hβ : CMDiff ∞ (T% β)) (h𝔞 : CMDiff ∞ (T% 𝔞))
@@ -224,16 +239,18 @@ theorem neg_laplaceBeltrami_innerCovariantDerivative_self_div_two_add_le_of_roug
 
 
 omit [ContMDiffCovariantDerivative cov₁ ∞] in
-/-- **The differentiated Weitzenböck inequality for the second component.** Let `α` and `β` be
-smooth sections of Riemannian bundles with metric connections, with
-`∇*∇β + (r / 4) (1 + |α|² + |β|²) β = 𝔟` and `r ≥ 0`. At a point `x`, with an orthonormal basis
-`eᵢ` of `n` elements, suppose `|α|, |β| ≤ B`, `|R(u, v) s| ≤ c_R |u| |v| |s|` for the curvature
-of the connection on `β`, `|Rᵀ(u, v) w| ≤ c_T |u| |v| |w|` for the Riemann curvature,
-`|∑ᵢ (∇_{eᵢ}R)(eⱼ, eᵢ) β| ≤ D` and `|∇_{eⱼ} 𝔟| ≤ D_𝔟` for every `j`. Then, with the Hilbert–Schmidt
-norms `|∇α|`, `|∇β|`, the potential term has a good sign and
+/-- *The differentiated Weitzenböck inequality for the second component.* Let {lean}`α` and
+{lean}`β` be smooth sections of Riemannian bundles with metric connections, with
+$`\nabla^*\nabla\beta + (r / 4) (1 + |\alpha|^2 + |\beta|^2) \beta = \mathfrak{b}` and $`r \ge 0`.
+At a point {lean}`x`, with an orthonormal basis $`e_i` of $`n` elements, suppose
+$`|\alpha|, |\beta| \le B`, $`|R(u, v) s| \le c_R |u| |v| |s|` for the curvature of the connection
+on {lean}`β`, $`|R^T(u, v) w| \le c_T |u| |v| |w|` for the Riemann curvature,
+$`|\sum_i (\nabla_{e_i}R)(e_j, e_i) \beta| \le D` and
+$`|\nabla_{e_j} \mathfrak{b}| \le D_{\mathfrak{b}}` for every $`j`. Then, with the Hilbert–Schmidt
+norms $`|\nabla\alpha|`, $`|\nabla\beta|`, the potential term has a good sign and
 
-`-Δ|∇β|² / 2 + ∑ᵢⱼ |∇²β(eᵢ, eⱼ)|² ≤ n ((r / 2) B |β| (|∇α| + |∇β|) |∇β| + D_𝔟 |∇β|) +`
-`  n (n (2 c_R + c_T) |∇β| + D) |∇β|`. -/
+$`-\Delta|\nabla\beta|^2 / 2 + \sum_{ij} |\nabla^2\beta(e_i, e_j)|^2 \le n ((r / 2) B |\beta| (|\nabla\alpha| + |\nabla\beta|) |\nabla\beta| + D_{\mathfrak{b}} |\nabla\beta|) +`
+$`n (n (2 c_R + c_T) |\nabla\beta| + D) |\nabla\beta|`. -/
 theorem neg_laplaceBeltrami_innerCovariantDerivative_self_div_two_add_le_of_roughLaplacian_add_eq
     (hcov₁ : cov₁.IsMetricCompatible) (hcov₂ : cov₂.IsMetricCompatible) (hα : CMDiff ∞ (T% α))
     (hβ : CMDiff ∞ (T% β)) (h𝔟 : CMDiff ∞ (T% 𝔟))
@@ -280,10 +297,10 @@ theorem neg_laplaceBeltrami_innerCovariantDerivative_self_div_two_add_le_of_roug
   nlinarith [mul_le_mul_of_nonneg_left h2 (by positivity : 0 ≤ r / 2)]
 
 omit [∀ x, InnerProductSpace ℝ (V₂ x)] in
-/-- **The Weitzenböck identity for the first component.** If
-`∇*∇α = (r / 4) (1 - |α|² - |β|²) α + 𝔞`, then
-`-Δ|α|² / 2 + |∇α|² + (r / 4) (|α|² + |β|² - 1) |α|² = ⟪𝔞, α⟫`, with the Hilbert–Schmidt norm
-`|∇α|² = ⟪∇α, ∇α⟫`. -/
+/-- *The Weitzenböck identity for the first component.* If
+$`\nabla^*\nabla\alpha = (r / 4) (1 - |\alpha|^2 - |\beta|^2) \alpha + \mathfrak{a}`, then
+$`-\Delta|\alpha|^2 / 2 + |\nabla\alpha|^2 + (r / 4) (|\alpha|^2 + |\beta|^2 - 1) |\alpha|^2 = \langle \mathfrak{a}, \alpha \rangle`,
+with the Hilbert–Schmidt norm $`|\nabla\alpha|^2 = \langle \nabla\alpha, \nabla\alpha \rangle`. -/
 theorem neg_laplaceBeltrami_norm_sq_div_two_add_eq_inner_of_roughLaplacian_eq
     (hcov₁ : cov₁.IsMetricCompatible) (hα : CMDiff ∞ (T% α))
     (heq : ∀ y, cov₁.roughLaplacian (∇ᵀ) α y =
@@ -297,10 +314,10 @@ theorem neg_laplaceBeltrami_norm_sq_div_two_add_eq_inner_of_roughLaplacian_eq
   ring
 
 omit [∀ x, InnerProductSpace ℝ (V₁ x)] in
-/-- **The Weitzenböck identity for the second component.** If
-`∇*∇β + (r / 4) (1 + |α|² + |β|²) β = 𝔟`, then
-`-Δ|β|² / 2 + |∇β|² + (r / 4) (|α|² + |β|² + 1) |β|² = ⟪𝔟, β⟫`, with the Hilbert–Schmidt norm
-`|∇β|² = ⟪∇β, ∇β⟫`. -/
+/-- *The Weitzenböck identity for the second component.* If
+$`\nabla^*\nabla\beta + (r / 4) (1 + |\alpha|^2 + |\beta|^2) \beta = \mathfrak{b}`, then
+$`-\Delta|\beta|^2 / 2 + |\nabla\beta|^2 + (r / 4) (|\alpha|^2 + |\beta|^2 + 1) |\beta|^2 = \langle \mathfrak{b}, \beta \rangle`,
+with the Hilbert–Schmidt norm $`|\nabla\beta|^2 = \langle \nabla\beta, \nabla\beta \rangle`. -/
 theorem neg_laplaceBeltrami_norm_sq_div_two_add_eq_inner_of_roughLaplacian_add_eq
     (hcov₂ : cov₂.IsMetricCompatible) (hβ : CMDiff ∞ (T% β))
     (heq : ∀ y, cov₂.roughLaplacian (∇ᵀ) β y +
@@ -314,8 +331,8 @@ theorem neg_laplaceBeltrami_norm_sq_div_two_add_eq_inner_of_roughLaplacian_add_e
   ring
 
 
-/-- Comparison of coefficients: if `0 ≤ X, Y, Z, W` then
-`(1/4 + B²/2 + 4c) X + (B²/2 + c) Y + c Z + c W ≤ 4 (1 + c) (1 + B²) (X + Y + Z + W)`. -/
+/-- Comparison of coefficients: if $`0 \le X, Y, Z, W` then
+$`(1/4 + B^2/2 + 4c) X + (B^2/2 + c) Y + c Z + c W \le 4 (1 + c) (1 + B^2) (X + Y + Z + W)`. -/
 private theorem coeff_le {c B X Y Z W : ℝ} (hc : 0 ≤ c) (hX : 0 ≤ X) (hY : 0 ≤ Y) (hZ : 0 ≤ Z)
     (hW : 0 ≤ W) :
     (1 / 4 + B ^ 2 / 2 + 4 * c) * X + (B ^ 2 / 2 + c) * Y + c * Z + c * W ≤
@@ -390,7 +407,7 @@ private theorem complement_arith_le {n r c B b A G N : ℝ} (hn0 : 0 ≤ n) (hn 
     mul_le_mul_of_nonneg_right h4 hW]
 
 
-/-- The bound `a² + b² ≤ 1 + C / r` with `C ≥ 0` and `r ≥ 1` gives `a ≤ 1 + C`. -/
+/-- The bound $`a^2 + b^2 \le 1 + C / r` with $`C \ge 0` and $`r \ge 1` gives $`a \le 1 + C`. -/
 private theorem le_one_add_of_sq_add_sq_le {r C a b : ℝ} (hr : 1 ≤ r) (hC : 0 ≤ C) (ha : 0 ≤ a)
     (h : a ^ 2 + b ^ 2 ≤ 1 + C / r) : a ≤ 1 + C := by
   have hCr : C / r ≤ C := div_le_self hC hr
@@ -398,7 +415,7 @@ private theorem le_one_add_of_sq_add_sq_le {r C a b : ℝ} (hr : 1 ≤ r) (hC : 
 
 omit [FiniteDimensional ℝ F₂] [VectorBundle ℝ F₂ V₂] [ContMDiffVectorBundle ∞ F₂ V₂ I]
   [IsContMDiffRiemannianBundle I ∞ F₂ V₂] [ContMDiffCovariantDerivative cov₂ ∞] in
-/-- The first-order inequality for `α`, with the constant of the gradient bound. -/
+/-- The first-order inequality for {lean}`α`, with the constant of the gradient bound. -/
 private theorem firstOrder_canonical_le (hcov₁ : cov₁.IsMetricCompatible) (hα : CMDiff ∞ (T% α))
     (heqα : ∀ y, cov₁.roughLaplacian (∇ᵀ) α y =
       (r / 4 * (1 - ‖α y‖ ^ 2 - ‖β y‖ ^ 2)) • α y + 𝔞 y) {c K : ℝ} (hK : 0 ≤ K) (y : M)
@@ -416,7 +433,7 @@ private theorem firstOrder_canonical_le (hcov₁ : cov₁.IsMetricCompatible) (h
 
 omit [FiniteDimensional ℝ F₁] [VectorBundle ℝ F₁ V₁] [ContMDiffVectorBundle ∞ F₁ V₁ I]
   [IsContMDiffRiemannianBundle I ∞ F₁ V₁] [ContMDiffCovariantDerivative cov₁ ∞] in
-/-- The first-order inequality for `β`, with the constant of the gradient bound. -/
+/-- The first-order inequality for {lean}`β`, with the constant of the gradient bound. -/
 private theorem firstOrder_complement_le (hcov₂ : cov₂.IsMetricCompatible) (hβ : CMDiff ∞ (T% β))
     (heqβ : ∀ y, cov₂.roughLaplacian (∇ᵀ) β y +
       (r / 4 * (1 + ‖α y‖ ^ 2 + ‖β y‖ ^ 2)) • β y = 𝔟 y) {c K : ℝ} (hK : 0 ≤ K) (y : M)
@@ -433,8 +450,9 @@ private theorem firstOrder_complement_le (hcov₂ : cov₂.IsMetricCompatible) (
     positivity
   nlinarith [mul_nonneg hK h2]
 
-/-- The second-order inequality for `α`, with the constant of the gradient bound, in the standard
-orthonormal basis `b` at `y`, for `A = |∇α|`, `G = |∇β|` and `N = |∇²β|`. -/
+/-- The second-order inequality for {lean}`α`, with the constant of the gradient bound, in the
+standard orthonormal basis $`b` at {lean}`y`, for $`A = |\nabla\alpha|`, $`G = |\nabla\beta|` and
+$`N = |\nabla^2\beta|`. -/
 private theorem secondOrder_canonical_le (hcov₁ : cov₁.IsMetricCompatible)
     (hcov₂ : cov₂.IsMetricCompatible) (hα : CMDiff ∞ (T% α)) (hβ : CMDiff ∞ (T% β))
     (h𝔞 : CMDiff ∞ (T% 𝔞))
@@ -476,8 +494,9 @@ private theorem secondOrder_canonical_le (hcov₁ : cov₁.IsMetricCompatible)
     positivity
   nlinarith [mul_nonneg hc hX]
 
-/-- The second-order inequality for `β`, with the constant of the gradient bound, in the standard
-orthonormal basis `b` at `y`, for `A = |∇α|`, `G = |∇β|` and `N = |∇²α|`. -/
+/-- The second-order inequality for {lean}`β`, with the constant of the gradient bound, in the
+standard orthonormal basis $`b` at {lean}`y`, for $`A = |\nabla\alpha|`, $`G = |\nabla\beta|` and
+$`N = |\nabla^2\alpha|`. -/
 private theorem secondOrder_complement_le (hcov₁ : cov₁.IsMetricCompatible)
     (hcov₂ : cov₂.IsMetricCompatible) (hα : CMDiff ∞ (T% α)) (hβ : CMDiff ∞ (T% β))
     (h𝔟 : CMDiff ∞ (T% 𝔟))
@@ -521,26 +540,33 @@ private theorem secondOrder_complement_le (hcov₁ : cov₁.IsMetricCompatible)
     positivity
   nlinarith [mul_nonneg hc hX]
 
-/-- **Taubes's gradient bound for the projected Weitzenböck system.** On a compact boundaryless
-Riemannian manifold of dimension `n`, let `α` and `β` be smooth sections of Riemannian bundles with
-metric connections solving
+/-- *Taubes's gradient bound for the projected Weitzenböck system.* On a compact boundaryless
+Riemannian manifold of dimension $`n`, let {lean}`α` and {lean}`β` be smooth sections of Riemannian
+bundles with metric connections solving
 
-`∇*∇α = (r / 4) (1 - |α|² - |β|²) α + 𝔞`,   `∇*∇β + (r / 4) (1 + |α|² + |β|²) β = 𝔟`,
+$`\nabla^*\nabla\alpha = (r / 4) (1 - |\alpha|^2 - |\beta|^2) \alpha + \mathfrak{a}`,
+$`\nabla^*\nabla\beta + (r / 4) (1 + |\alpha|^2 + |\beta|^2) \beta = \mathfrak{b}`,
 
-with `r ≥ 1`. Suppose that for a constant `c ≥ 0`, with the Hilbert–Schmidt norms `|∇α|`, `|∇β|`
-and `|∇²α|² = ∑ᵢⱼ |∇²α(eᵢ, eⱼ)|²` in the standard orthonormal basis `eᵢ` at each point:
+with $`r \ge 1`. Suppose that for a constant $`c \ge 0`, with the Hilbert–Schmidt norms
+$`|\nabla\alpha|`, $`|\nabla\beta|` and
+$`|\nabla^2\alpha|^2 = \sum_{ij} |\nabla^2\alpha(e_i, e_j)|^2` in the standard orthonormal basis
+$`e_i` at each point:
 
-* `|𝔞| ≤ c (|∇β| + |α| + |β|)`, `|𝔟| ≤ c (|∇α| + |α| + |β|)`, and the operator norms
-  `|∇𝔞| ≤ c (|∇²β| + |∇α| + |∇β| + 1)`, `|∇𝔟| ≤ c (|∇²α| + |∇α| + |∇β| + 1)`;
-* the curvatures of both connections are at most `c r` and the Riemann curvature at most `c`;
+* $`|\mathfrak{a}| \le c (|\nabla\beta| + |\alpha| + |\beta|)`,
+  $`|\mathfrak{b}| \le c (|\nabla\alpha| + |\alpha| + |\beta|)`, and the operator norms
+  $`|\nabla\mathfrak{a}| \le c (|\nabla^2\beta| + |\nabla\alpha| + |\nabla\beta| + 1)`,
+  $`|\nabla\mathfrak{b}| \le c (|\nabla^2\alpha| + |\nabla\alpha| + |\nabla\beta| + 1)`;
+* the curvatures of both connections are at most {lean}`c * r` and the Riemann curvature at most
+  {lean}`c`;
 * the divergences of the curvatures satisfy
-  `|∑ᵢ (∇_{eᵢ}R₁)(eⱼ, eᵢ) α| ≤ c r (|∇α| + |∇β| + 1)` and
-  `|∑ᵢ (∇_{eᵢ}R₂)(eⱼ, eᵢ) β| ≤ c r |β| (|∇α| + |∇β| + 1)`;
-* the coarse bounds `|α|² + |β|² ≤ 1 + C / r` and `|β|² ≤ (C / r) w₊ + C / r²` hold, with
-  `w₊ = max (1 - |α|²) 0`.
+  $`|\sum_i (\nabla_{e_i}R_1)(e_j, e_i) \alpha| \le c r (|\nabla\alpha| + |\nabla\beta| + 1)` and
+  $`|\sum_i (\nabla_{e_i}R_2)(e_j, e_i) \beta| \le c r |\beta| (|\nabla\alpha| + |\nabla\beta| + 1)`;
+* the coarse bounds $`|\alpha|^2 + |\beta|^2 \le 1 + C / r` and
+  $`|\beta|^2 \le (C / r) w_+ + C / r^2` hold, with $`w_+ = \max(1 - |\alpha|^2, 0)`.
 
-Then `|∇α|² + r |∇β|² ≤ C' r w₊ + C'` everywhere, with `C' = 150 (1 + c' + C)⁵` and
-`c' = c + 4 n² (1 + c) (1 + (1 + C)²)`, independent of `r` and of the solution. -/
+Then $`|\nabla\alpha|^2 + r |\nabla\beta|^2 \le C' r w_+ + C'` everywhere, with
+$`C' = 150 (1 + c' + C)^5` and $`c' = c + 4 n^2 (1 + c) (1 + (1 + C)^2)`, independent of {lean}`r`
+and of the solution. -/
 theorem innerCovariantDerivative_self_add_mul_innerCovariantDerivative_self_le [CompactSpace M]
     [I.Boundaryless] (hcov₁ : cov₁.IsMetricCompatible) (hcov₂ : cov₂.IsMetricCompatible)
     (hα : CMDiff ∞ (T% α)) (hβ : CMDiff ∞ (T% β)) (h𝔞 : CMDiff ∞ (T% 𝔞))

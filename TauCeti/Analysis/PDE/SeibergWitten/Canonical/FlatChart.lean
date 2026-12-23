@@ -9,71 +9,83 @@ public import TauCeti.Analysis.PDE.SeibergWitten.Canonical.Connection
 public import TauCeti.Analysis.PDE.SeibergWitten.Canonical.ProjectedDirac
 public import TauCeti.Analysis.PDE.SeibergWitten.FlatWeitzenbock
 import TauCeti.Analysis.Calculus.FDeriv.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projected Dirac equation for fields in a flat chart
 
-Let `ψ = α u₀ + β` be a positive spinor field on a flat chart of an oriented four-space `V`, where
-`u₀` is a unit field of canonical spinors, `P_α(ω) u₀ = u₀` for a field `ω` of self-dual Kähler
-two-vectors, and the spinor bundle carries the connection `d + i b`. Taubes reads the Dirac
-equation `D_b ψ = 0` as `√2 ∂bar_a α = -D_A β`, with `α` differentiated for the sum of `b` and the
-**canonical connection** of `u₀`, the connection of the line `ℂ u₀` for which the covariant
-derivative of `u₀` has no component along `u₀`. The pointwise algebra of this reading, with the
-covariant derivatives taken as data, is
-`TauCeti.Analysis.PDE.SeibergWitten.Canonical.ProjectedDirac`; this file derives it for fields,
-from their derivatives at a point `x`.
+Let $`\psi = \alpha u_0 + \beta` be a positive spinor field on a flat chart of an oriented
+four-space $`V`, where $`u_0` is a unit field of canonical spinors, $`P_{\alpha}(\omega) u_0 = u_0`
+for a field $`\omega` of self-dual Kähler two-vectors, and the spinor bundle carries the connection
+$`d + i b`. Taubes reads the Dirac equation $`D_b \psi = 0` as
+$`\sqrt{2}\, \bar\partial_a \alpha = -D_A \beta`, with $`\alpha` differentiated for the sum of $`b`
+and the *canonical connection* of $`u_0`, the connection of the line $`\mathbb{C} u_0` for which the
+covariant derivative of $`u_0` has no component along $`u_0`. The pointwise algebra of this reading,
+with the covariant derivatives taken as data, is
+{module}`TauCeti.Analysis.PDE.SeibergWitten.Canonical.ProjectedDirac`; this file derives it for
+fields, from their derivatives at a point $`x`.
 
-**The canonical connection.** If `‖u₀‖ = 1` near `x`, then `⟪u₀, dᵥu₀⟫` is purely imaginary, so
-`⟪u₀, dᵥu₀⟫ = i b₀(v)` for the real one-form `b₀ = Im ⟪u₀, du₀⟫`, the canonical connection form. For
-any connection form `c` with `c(x) = b(x) + b₀(x)`, the Leibniz rule
-(`TauCeti.SeibergWitten.covariantDeriv_smul`) splits the covariant derivative of `α u₀` along the
-line `ℂ u₀` and its orthogonal complement:
+*The canonical connection.* If $`\|u_0\| = 1` near $`x`, then $`\langle u_0, d_v u_0 \rangle` is
+purely imaginary, so $`\langle u_0, d_v u_0 \rangle = i\, b_0(v)` for the real one-form
+$`b_0 = \operatorname{Im} \langle u_0, d u_0 \rangle`, the canonical connection form. For any
+connection form $`c` with $`c(x) = b(x) + b_0(x)`, the Leibniz rule
+({name}`TauCeti.SeibergWitten.covariantDeriv_smul`) splits the covariant derivative of $`\alpha u_0`
+along the line $`\mathbb{C} u_0` and its orthogonal complement:
 
-`∇_v (α u₀) = (∇_c α)(v) u₀ + α (dᵥu₀ - ⟪u₀, dᵥu₀⟫ u₀)`
+$`\nabla_v (\alpha u_0) = (\nabla_c \alpha)(v)\, u_0 + \alpha (d_v u_0 - \langle u_0, d_v u_0 \rangle u_0)`
 
-(`TauCeti.SeibergWitten.covariantDeriv_smul_apply_eq_of_eventually_norm_eq`, which needs only `‖u₀‖`
-constant near `x`). The second term is `α` times the covariant derivative of `u₀` for the
-canonical connection.
+({forward}`TauCeti.SeibergWitten.covariantDeriv_smul_apply_eq_of_eventually_norm_eq`, which needs
+only $`\|u_0\|` constant near $`x`). The second term is $`\alpha` times the covariant derivative of
+$`u_0` for the canonical connection.
 
-**The Dirac operator.** When `dω = 0` at `x`, the Clifford trace of that second term vanishes,
-`D_{A₀} u₀ = 0` (`TauCeti.SeibergWitten.sum_ι_apply_sub_inner_smul_eq_zero_of_hasFDerivAt`), and
+*The Dirac operator.* When $`d\omega = 0` at $`x`, the Clifford trace of that second term vanishes,
+$`D_{A_0} u_0 = 0`
+({name}`TauCeti.SeibergWitten.sum_ι_apply_sub_inner_smul_eq_zero_of_hasFDerivAt`), and
 
-`D_b (α u₀ + β) = D_c (α u₀(x)) + D_b β`  at `x`
+$`D_b (\alpha u_0 + \beta) = D_c (\alpha u_0(x)) + D_b \beta`  at $`x`
 
-(`TauCeti.SeibergWitten.flatDirac_smul_add_eq`): the Dirac operator of `α u₀` is that of `α` times
-the frozen spinor `u₀(x)`, for the connection `c`. On the canonical line the Dirac symbol is
-Clifford multiplication by `2 ∂bar`, so a solution of the Dirac equation satisfies
+({forward}`TauCeti.SeibergWitten.flatDirac_smul_add_eq`): the Dirac operator of $`\alpha u_0` is
+that of $`\alpha` times the frozen spinor $`u_0(x)`, for the connection $`c`. On the canonical line
+the Dirac symbol is Clifford multiplication by $`2 \bar\partial`, so a solution of the Dirac
+equation satisfies
 
-`c(v) u₀ = -D_b β`  whenever `v` is dual to the real part of `2 ∂bar_c α`
+$`c(v) u_0 = -D_b \beta`  whenever $`v` is dual to the real part of $`2 \bar\partial_c \alpha`
 
-(`TauCeti.SeibergWitten.ι_apply_eq_neg_flatDirac_of_flatDirac_eq_zero`). This applies in
-particular when `v♭ = 2 ∂bar_c α` for the orthogonal complex structure with Kähler form `ω(x)`.
-Both the equation and the following bound hold for any orthogonal complex structure whose
-canonical line contains `u₀(x)`. Taking norms in Taubes's equation `√2 ∂bar_a α = -D_A β` gives
+({forward}`TauCeti.SeibergWitten.ι_apply_eq_neg_flatDirac_of_flatDirac_eq_zero`). This applies in
+particular when $`v^\flat = 2 \bar\partial_c \alpha` for the orthogonal complex structure with
+Kähler form $`\omega(x)`. Both the equation and the following bound hold for any orthogonal complex
+structure whose canonical line contains $`u_0(x)`. Taking norms in Taubes's equation
+$`\sqrt{2}\, \bar\partial_a \alpha = -D_A \beta` gives
 
-`‖∂bar_c α‖ ≤ |∇_b β|`,  `|∇_b β|² = ∑ₖ ‖∇_{eₖ} β‖²`,
+$`\|\bar\partial_c \alpha\| \le |\nabla_b \beta|`,
+$`|\nabla_b \beta|^2 = \sum_k \|\nabla_{e_k} \beta\|^2`,
 
-in every orthonormal basis `(eₖ)`
-(`TauCeti.SeibergWitten.norm_covariantDBar_le_of_flatDirac_eq_zero`). This is the pointwise bound
-on `∂bar_a α` by the covariant derivative of `β` that the coarse bounds, the `L²` bounds on `β`
-and `∂bar_a α`, and the bounds on the negative part of the slice measures of the cutoff current
-take as a hypothesis.
+in every orthonormal basis $`(e_k)`
+({forward}`TauCeti.SeibergWitten.norm_covariantDBar_le_of_flatDirac_eq_zero`). This is the pointwise
+bound on $`\bar\partial_a \alpha` by the covariant derivative of $`\beta` that the coarse bounds,
+the $`L^2` bounds on $`\beta` and $`\bar\partial_a \alpha`, and the bounds on the negative part of
+the slice measures of the cutoff current take as a hypothesis.
 
 ## Main results
 
-All in the namespace `TauCeti.SeibergWitten`:
+All in the namespace TauCeti.SeibergWitten:
 
-* `covariantDeriv_smul_apply_eq_of_eventually_norm_eq`: the covariant derivative of `α u₀` along a
-  field `u₀` of constant norm.
-* `flatDirac_smul_add_eq`: `D_b (α u₀ + β) = D_c (α u₀(x)) + D_b β` when `dω = 0`.
-* `ι_apply_eq_neg_flatDirac_of_flatDirac_eq_zero`: Taubes's equation `√2 ∂bar_a α = -D_A β`.
-* `norm_covariantDBar_le_of_flatDirac_eq_zero`: `‖∂bar_c α‖ ≤ |∇_b β|`.
+* {forward (full := TauCeti.SeibergWitten.covariantDeriv_smul_apply_eq_of_eventually_norm_eq)}`covariantDeriv_smul_apply_eq_of_eventually_norm_eq`:
+  the covariant derivative of $`\alpha u_0` along a field $`u_0` of constant norm.
+* {forward (full := TauCeti.SeibergWitten.flatDirac_smul_add_eq)}`flatDirac_smul_add_eq`:
+  $`D_b (\alpha u_0 + \beta) = D_c (\alpha u_0(x)) + D_b \beta` when $`d\omega = 0`.
+* {forward (full := TauCeti.SeibergWitten.ι_apply_eq_neg_flatDirac_of_flatDirac_eq_zero)}`ι_apply_eq_neg_flatDirac_of_flatDirac_eq_zero`:
+  Taubes's equation $`\sqrt{2}\, \bar\partial_a \alpha = -D_A \beta`.
+* {forward (full := TauCeti.SeibergWitten.norm_covariantDBar_le_of_flatDirac_eq_zero)}`norm_covariantDBar_le_of_flatDirac_eq_zero`:
+  $`\|\bar\partial_c \alpha\| \le |\nabla_b \beta|`.
 
 ## References
 
-* C. H. Taubes, *The Seiberg–Witten invariants and symplectic forms*, Math. Res. Lett. 1 (1994),
+* C. H. Taubes, _The Seiberg–Witten invariants and symplectic forms_, Math. Res. Lett. 1 (1994),
   809–822.
-* C. H. Taubes, *SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, §1(c)–(d) and Section 2.
 -/
 
@@ -94,15 +106,15 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℂ W]
   {b c : V → V [⋀^Fin 1]→L[ℝ] ℝ} {α : V → ℂ} {u : V → W} {u' : V →L[ℝ] W} {x : V}
 
-/-- **The covariant derivative of `α u` along a field `u` of constant norm.** Let `‖u‖` be
-constant near `x`, and let the connection form `c` of `α` be, at `x`, the sum of `b` and the
-canonical connection form `Im ⟪u, du⟫`. Then
+/-- *The covariant derivative of $`\alpha u` along a field {lean}`u` of constant norm.* Let $`\|u\|`
+be constant near {lean}`x`, and let the connection form {lean}`c` of {lean}`α` be, at {lean}`x`, the
+sum of {lean}`b` and the canonical connection form $`\operatorname{Im} \langle u, du \rangle`. Then
 
-`∇_v (α u) = (∇_c α)(v) u + α (dᵥu - ⟪u, dᵥu⟫ u)`.
+$`\nabla_v (\alpha u) = (\nabla_c \alpha)(v)\, u + \alpha (d_v u - \langle u, d_v u \rangle u)`.
 
-For a unit field `u` this is the splitting of `∇_v (α u)` along the line `ℂ u x` and its orthogonal
-complement, and `dᵥu - ⟪u, dᵥu⟫ u` is the covariant derivative of `u` for the canonical
-connection. -/
+For a unit field {lean}`u` this is the splitting of $`\nabla_v (\alpha u)` along the line
+$`\mathbb{C} u x` and its orthogonal complement, and $`d_v u - \langle u, d_v u \rangle u` is the
+covariant derivative of {lean}`u` for the canonical connection. -/
 theorem covariantDeriv_smul_apply_eq_of_eventually_norm_eq (hα : DifferentiableAt ℝ α x)
     (hu : HasFDerivAt u u' x) (hu₁ : ∀ᶠ y in 𝓝 x, ‖u y‖ = ‖u x‖)
     (hc : ∀ v, c x (fun _ ↦ v) = b x (fun _ ↦ v) + (⟪u x, u' v⟫_ℂ).im) (v : V) :
@@ -129,7 +141,7 @@ theorem covariantDeriv_smul_apply_eq_of_eventually_norm_eq (hα : Differentiable
 
 end UnitField
 
-/-! ### The Dirac operator of `α u₀ + β` -/
+/-! ### The Dirac operator of $`\alpha u_0 + \beta` -/
 
 section Dirac
 
@@ -155,15 +167,17 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Fact (fin
   (hdω : ∑ k, ExteriorAlgebra.wedgeLeft (e k) 2 (ω' (e k)) = 0)
 
 include hQ hρ hW hω hu hsd hP hu₁ hα hβ hc hdω in
-/-- **The Dirac operator of `α u₀ + β`.** Let `ω` be a field of self-dual two-vectors near `x`,
-closed at `x` (`∑ₖ eₖ ∧ ∂_{eₖ} ω = 0` in an orthonormal basis `(eₖ)`), `u` a field of canonical
-spinors, `P_α(ω) u = u`, of unit norm near `x`, and `c` the connection form of `α`, equal at `x`
-to the sum of `b` and the canonical connection form `Im ⟪u, du⟫`. Then at `x`
+/-- *The Dirac operator of $`\alpha u_0 + \beta`.* Let {lean}`ω` be a field of self-dual two-vectors
+near {lean}`x`, closed at {lean}`x` ($`\sum_k e_k \wedge \partial_{e_k} \omega = 0` in an
+orthonormal basis $`(e_k)`), {lean}`u` a field of canonical spinors, $`P_{\alpha}(\omega) u = u`, of
+unit norm near {lean}`x`, and {lean}`c` the connection form of {lean}`α`, equal at {lean}`x` to the
+sum of {lean}`b` and the canonical connection form $`\operatorname{Im} \langle u, du \rangle`. Then
+at {lean}`x`
 
-`D_b (α u + β) = D_c (α u(x)) + D_b β`:
+$`D_b (\alpha u + \beta) = D_c (\alpha u(x)) + D_b \beta`:
 
-the canonical spinor `u` contributes to the Dirac operator of `α u` only through its value at
-`x`, since `D_{A₀} u = 0`. -/
+the canonical spinor {lean}`u` contributes to the Dirac operator of $`\alpha u` only through its
+value at {lean}`x`, since $`D_{A_0} u = 0`. -/
 theorem flatDirac_smul_add_eq :
     flatDirac ρ b (fun y ↦ α y • (u y : W) + β y) x =
       flatDirac ρ c (fun y ↦ α y • (u x : W)) x + flatDirac ρ b β x := by
@@ -196,14 +210,15 @@ variable (J : AlmostComplexStructure V) (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w�
 
 include hQ hρ hW hω hu hsd hP hu₁ hα hβ hc hdω hJ hψ hD
 
-/-- **Taubes's equation `√2 ∂bar_a α = -D_A β`.** Under the hypotheses of
-`TauCeti.SeibergWitten.flatDirac_smul_add_eq`, let `J` be an orthogonal complex structure whose
-canonical line contains `u(x)`, as happens when `J.kahlerForm = ω x`. If `α u + β` solves the
-Dirac equation at `x`, then
+/-- *Taubes's equation $`\sqrt{2}\, \bar\partial_a \alpha = -D_A \beta`.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.flatDirac_smul_add_eq`, let {lean}`J` be an orthogonal complex
+structure whose canonical line contains $`u(x)`, as happens when {lean}`J.kahlerForm = ω x`. If
+$`\alpha u + \beta` solves the Dirac equation at {lean}`x`, then
 
-`c(v) u(x) = -D_b β`  at `x`
+$`c(v) u(x) = -D_b \beta`  at {lean}`x`
 
-for every `v` dual to the real part of `2 ∂bar_c α`, in particular if `v♭ = 2 ∂bar_c α`. -/
+for every {lean}`v` dual to the real part of $`2 \bar\partial_c \alpha`, in particular if
+$`v^\flat = 2 \bar\partial_c \alpha`. -/
 theorem ι_apply_eq_neg_flatDirac_of_flatDirac_eq_zero {v : V}
     (hv : ∀ w, ⟪v, w⟫ = (2 * covariantDBar J c α x w).re) :
     ρ (ι Q v) (u x : W) = -flatDirac ρ b β x := by
@@ -213,13 +228,13 @@ theorem ι_apply_eq_neg_flatDirac_of_flatDirac_eq_zero {v : V}
       (fun w ↦ by rw [hv, covariantDBar_apply, mul_div_cancel₀ _ two_ne_zero])] at hD
   exact eq_neg_of_add_eq_zero_left hD
 
-/-- **The projected Dirac equation bounds `∂bar_a α`.** Under the hypotheses of
-`TauCeti.SeibergWitten.flatDirac_smul_add_eq`, let `J` be an orthogonal complex structure whose
-canonical line contains `u(x)`. If `α u + β` solves the Dirac equation at `x`, then the
-`J`-antilinear part of the covariant derivative of `α` for the connection `c` is bounded by the
-covariant derivative of `β`:
+/-- *The projected Dirac equation bounds $`\bar\partial_a \alpha`.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.flatDirac_smul_add_eq`, let {lean}`J` be an orthogonal complex
+structure whose canonical line contains $`u(x)`. If $`\alpha u + \beta` solves the Dirac equation at
+{lean}`x`, then the {lean}`J`-antilinear part of the covariant derivative of {lean}`α` for the
+connection {lean}`c` is bounded by the covariant derivative of {lean}`β`:
 
-`‖∂bar_c α‖ ≤ √(∑ₖ ‖∇_{eₖ} β‖²)`  at `x`. -/
+$`\|\bar\partial_c \alpha\| \le \sqrt{\sum_k \|\nabla_{e_k} \beta\|^2}`  at {lean}`x`. -/
 theorem norm_covariantDBar_le_of_flatDirac_eq_zero :
     ‖covariantDBar J c α x‖ ≤ √(∑ k, ‖covariantDeriv b β x (e k)‖ ^ 2) := by
   -- The Dirac equation, as a Clifford sum over the basis.

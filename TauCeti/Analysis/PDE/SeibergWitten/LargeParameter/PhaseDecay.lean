@@ -9,79 +9,94 @@ public import TauCeti.Analysis.PDE.SeibergWitten.FlatLimit
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import TauCeti.Analysis.InnerProductSpace.Laplacian.DerivativeDecay.Interior
 import TauCeti.Analysis.PDE.SeibergWitten.LogModulusRatio
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential decay of the covariant derivative and the phase form of flat limits
 
-Let `V = ℂ_base × ℂ_normal` be flat four-space with a constant orthogonal complex structure `J`
-and Kähler form `ω`, and let `(b, α u₀)` solve the flat large-parameter Seiberg–Witten equations
-of `TauCeti.Analysis.PDE.SeibergWitten.FlatLimit` at a parameter `r ≥ 0`, with `u₀` a constant
-unit spinor on the canonical line:
+Let $`V = \mathbb{C}_{\mathrm{base}} \times \mathbb{C}_{\mathrm{normal}}` be flat four-space with a
+constant orthogonal complex structure $`J` and Kähler form $`\omega`, and let $`(b, \alpha u_0)`
+solve the flat large-parameter Seiberg–Witten equations of
+{module}`TauCeti.Analysis.PDE.SeibergWitten.FlatLimit` at a parameter $`r \ge 0`, with $`u_0` a
+constant unit spinor on the canonical line:
 
-`∑ₖ c(eₖ) ∇_{eₖ}(α u₀) = 0`,  `F + ⋆F = (r / 4) ω - q(√r α u₀)`.
+$`\sum_k c(e_k) \nabla_{e_k}(\alpha u_0) = 0`,
+$`F + \star F = (r / 4) \omega - q(\sqrt{r} \alpha u_0)`.
 
-Away from the zeros of `α` the connection `a = i b` is compared with the canonical connection
-`a_α` of `α`, the one for which `α / |α|` is parallel, `a_α = -i Im (α⁻¹ dα)`. Their difference
-`a - a_α = i τ` is the phase form `τ = Im (α⁻¹ dα) + b`
-(`TauCeti.SeibergWitten.covariantPhaseForm`). This file proves that `τ` and the covariant
-derivative `∇_a α` are exponentially small deep inside a ball on which `|α|²` stays above `θ > 0`:
-if `‖∇_a α‖ ≤ M` on the ball of radius `R` about `z`, then for every rate `0 ≤ k < c` with
-`c² ≤ r θ / 2`, at the centre
+Away from the zeros of $`\alpha` the connection $`a = i b` is compared with the canonical connection
+$`a_{\alpha}` of $`\alpha`, the one for which $`\alpha / |\alpha|` is parallel,
+$`a_{\alpha} = -i \operatorname{Im}(\alpha^{-1} d\alpha)`. Their difference
+$`a - a_{\alpha} = i \tau` is the phase form $`\tau = \operatorname{Im}(\alpha^{-1} d\alpha) + b`
+({name}`TauCeti.SeibergWitten.covariantPhaseForm`). This file proves that $`\tau` and the covariant
+derivative $`\nabla_a \alpha` are exponentially small deep inside a ball on which $`|\alpha|^2`
+stays above $`\theta > 0`: if $`\|\nabla_a \alpha\| \le M` on the ball of radius $`R` about $`z`,
+then for every rate $`0 \le k < c` with $`c^2 \le r \theta / 2`, at the centre
 
-`‖τ(z)‖ ≤ (2 M / √θ) E`,  `‖∇_a α(z)‖ ≤ (4 M / √θ) |α(z)| E`,  `E = exp (-k (R - 4 c / (c² - k²)))`
+$`\|\tau(z)\| \le (2 M / \sqrt{\theta}) E`,
+$`\|\nabla_a \alpha(z)\| \le (4 M / \sqrt{\theta}) |\alpha(z)| E`,
+$`E = \exp (-k (R - 4 c / (c^2 - k^2)))`
 
-(`TauCeti.SeibergWitten.norm_covariantPhaseForm_le_mul_exp_of_add_hodgeStar_eq`,
-`TauCeti.SeibergWitten.norm_covariantDeriv_le_mul_exp_of_add_hodgeStar_eq`). The rate `c` is of
-order `√r`, so these are bounds by `exp (-c' √r R)`: the decay of `∇_a α` and of `a - a_α` away
-from `α⁻¹(0)` in Taubes, *SW ⇒ Gr*, Proposition 4.4.
+({forward}`TauCeti.SeibergWitten.norm_covariantPhaseForm_le_mul_exp_of_add_hodgeStar_eq`,
+{forward}`TauCeti.SeibergWitten.norm_covariantDeriv_le_mul_exp_of_add_hodgeStar_eq`). The rate $`c`
+is of order $`\sqrt{r}`, so these are bounds by $`\exp(-c'(\sqrt{r}, R))`: the decay of
+$`\nabla_a \alpha` and of $`a - a_{\alpha}` away from $`\alpha^{-1}(0)` in Taubes, _SW ⇒ Gr_,
+Proposition 4.4.
 
-**The logarithmic modulus.** Where `α ≠ 0` and `∂bar_a α = 0`, everything is read off
-`ℓ = log |α|²`:
+*The logarithmic modulus.* Where $`\alpha \ne 0` and $`\bar\partial_a \alpha = 0`, everything is
+read off $`\ell = \log |\alpha|^2`:
 
-* the phase form is the twisted differential `τ = d^c_J ℓ = -(1 / 2) dℓ ∘ J`
-  (`TauCeti.SeibergWitten.covariantPhaseForm_eq_twistedDifferential_log`), so `‖τ‖ ≤ ‖dℓ‖ / 2`
-  (`TauCeti.SeibergWitten.norm_covariantPhaseForm_le_norm_fderiv_log_norm_sq_div_two`);
-* `conj α ∇_a α = |α|² (dℓ / 2 + i τ)`, since `d |α|² = 2 Re (conj α ∇_a α)` and
-  `τ = Im (conj α ∇_a α) / |α|²`, so `‖∇_a α‖ ≤ |α| ‖dℓ‖`
-  (`TauCeti.SeibergWitten.norm_covariantDeriv_le_norm_mul_norm_fderiv_log_norm_sq`);
-* conversely `‖dℓ‖ ≤ 2 ‖∇_a α‖ / |α|` for any connection
-  (`TauCeti.SeibergWitten.norm_fderiv_log_norm_sq_le_two_mul_norm_covariantDeriv_div`).
+* the phase form is the twisted differential $`\tau = d^c_J \ell = -(1 / 2)\, d\ell \circ J`
+  ({name}`TauCeti.SeibergWitten.covariantPhaseForm_eq_twistedDifferential_log`), so
+  $`\|\tau\| \le \|d\ell\| / 2`
+  ({forward}`TauCeti.SeibergWitten.norm_covariantPhaseForm_le_norm_fderiv_log_norm_sq_div_two`);
+* $`\overline{\alpha} \nabla_a \alpha = |\alpha|^2 (d\ell / 2 + i \tau)`, since
+  $`d |\alpha|^2 = 2 \operatorname{Re}(\overline{\alpha} \nabla_a \alpha)` and
+  $`\tau = \operatorname{Im}(\overline{\alpha} \nabla_a \alpha) / |\alpha|^2`, so
+  $`\|\nabla_a \alpha\| \le |\alpha| \|d\ell\|`
+  ({forward}`TauCeti.SeibergWitten.norm_covariantDeriv_le_norm_mul_norm_fderiv_log_norm_sq`);
+* conversely $`\|d\ell\| \le 2 \|\nabla_a \alpha\| / |\alpha|` for any connection
+  ({forward}`TauCeti.SeibergWitten.norm_fderiv_log_norm_sq_le_two_mul_norm_covariantDeriv_div`).
 
-**The decay.** For the flat vortex equations `∂bar_a α = 0`, `∑ᵢ db(eᵢ, J eᵢ) = κ (|α|² - 1)`,
-the function `ℓ` solves `Δ ℓ = κ (exp ℓ - 1)` where `α ≠ 0`
-(`TauCeti.SeibergWitten.laplacian_log_norm_sq_eq_sum_extDeriv`), with `κ exp ℓ = κ |α|² ≥ κ θ`
-on the ball. The interior gradient estimate for this equation
-(`TauCeti.norm_fderiv_le_two_mul_mul_exp_of_laplacian_eq_exp_sub_one`) bounds `dℓ(z)`
-(`TauCeti.SeibergWitten.norm_fderiv_log_norm_sq_le_two_mul_mul_exp`), and the pointwise relations
-transfer the bound to `τ` and `∇_a α`. A flat limit solves the flat vortex equations with
-`κ = r / 2` (`TauCeti.SeibergWitten.sum_covariantDeriv_smul_ι_apply_eq_zero_iff`,
-`TauCeti.SeibergWitten.sum_extDeriv_apply_eq_of_add_hodgeStar_eq_sub_quadraticTwoForm`).
+*The decay.* For the flat vortex equations $`\bar\partial_a \alpha = 0`,
+$`\sum_i db(e_i, J e_i) = \kappa (|\alpha|^2 - 1)`, the function $`\mathcal{l}` solves
+$`\Delta \ell = \kappa (\exp \ell - 1)` where $`\alpha \ne 0`
+({name}`TauCeti.SeibergWitten.laplacian_log_norm_sq_eq_sum_extDeriv`), with
+$`\kappa \exp \ell = \kappa |\alpha|^2 \ge \kappa \theta` on the ball. The interior gradient
+estimate for this equation
+({name}`TauCeti.norm_fderiv_le_two_mul_mul_exp_of_laplacian_eq_exp_sub_one`) bounds $`d\ell(z)`
+({forward}`TauCeti.SeibergWitten.norm_fderiv_log_norm_sq_le_two_mul_mul_exp`), and the pointwise
+relations transfer the bound to $`\tau` and $`\nabla_a \alpha`. A flat limit solves the flat vortex
+equations with $`\kappa = r / 2`
+({name}`TauCeti.SeibergWitten.sum_covariantDeriv_smul_ι_apply_eq_zero_iff`,
+{name}`TauCeti.SeibergWitten.sum_extDeriv_apply_eq_of_add_hodgeStar_eq_sub_quadraticTwoForm`).
 
-No bound `|α| ≤ 1` is needed. The lower bound `θ ≤ |α|²` and the gradient bound `‖∇_a α‖ ≤ M` on
-the ball are hypotheses; for blown-up limits of Taubes's large-parameter solutions the gradient
-bound comes from the coarse bounds, and the lower bound holds at a fixed multiple of `r^(-1/2)`
-from `α⁻¹(0)`.
+No bound $`|\alpha| \le 1` is needed. The lower bound $`\theta \le |\alpha|^2` and the gradient
+bound $`\|\nabla_a \alpha\| \le M` on the ball are hypotheses; for blown-up limits of Taubes's
+large-parameter solutions the gradient bound comes from the coarse bounds, and the lower bound holds
+at a fixed multiple of $`r^{-1/2}` from $`\alpha^{-1}(0)`.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.norm_covariantPhaseForm_le_norm_fderiv_log_norm_sq_div_two`,
-  `TauCeti.SeibergWitten.norm_covariantDeriv_le_norm_mul_norm_fderiv_log_norm_sq`: the phase form
-  and the covariant derivative of a holomorphic section through its logarithmic modulus.
-* `TauCeti.SeibergWitten.norm_fderiv_log_norm_sq_le_two_mul_mul_exp`: interior decay of the
-  gradient of `log |α|²` for the flat vortex equations.
-* `TauCeti.SeibergWitten.norm_covariantPhaseForm_le_mul_exp`,
-  `TauCeti.SeibergWitten.norm_covariantDeriv_le_mul_exp`: interior decay of the phase form and the
-  covariant derivative for the flat vortex equations.
-* `TauCeti.SeibergWitten.norm_covariantPhaseForm_le_mul_exp_of_add_hodgeStar_eq`,
-  `TauCeti.SeibergWitten.norm_covariantDeriv_le_mul_exp_of_add_hodgeStar_eq`: the same for flat
-  limits of the large-parameter equations.
+* {forward}`TauCeti.SeibergWitten.norm_covariantPhaseForm_le_norm_fderiv_log_norm_sq_div_two`,
+  {forward}`TauCeti.SeibergWitten.norm_covariantDeriv_le_norm_mul_norm_fderiv_log_norm_sq`: the
+  phase form and the covariant derivative of a holomorphic section through its logarithmic modulus.
+* {forward}`TauCeti.SeibergWitten.norm_fderiv_log_norm_sq_le_two_mul_mul_exp`: interior decay of the
+  gradient of $`\log |\alpha|^2` for the flat vortex equations.
+* {forward}`TauCeti.SeibergWitten.norm_covariantPhaseForm_le_mul_exp`,
+  {forward}`TauCeti.SeibergWitten.norm_covariantDeriv_le_mul_exp`: interior decay of the phase form
+  and the covariant derivative for the flat vortex equations.
+* {forward}`TauCeti.SeibergWitten.norm_covariantPhaseForm_le_mul_exp_of_add_hodgeStar_eq`,
+  {forward}`TauCeti.SeibergWitten.norm_covariantDeriv_le_mul_exp_of_add_hodgeStar_eq`: the same for
+  flat limits of the large-parameter equations.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 4 (Proposition 4.4).
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
-  Chapter III (exponential decay of vortices through `log |α|²`).
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
+  Chapter III (exponential decay of vortices through $`\log |\alpha|^2`).
 -/
 
 public section
@@ -98,8 +113,8 @@ section Modulus
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {b : E → E [⋀^Fin 1]→L[ℝ] ℝ}
   {α : E → ℂ} {x : E}
 
-/-- **The gradient of `log |α|²`** is at most `2 |∇_a α| / |α|`, for every connection form, where
-`α` does not vanish. -/
+/-- *The gradient of $`\log |\alpha|^2`* is at most $`2 |\nabla_a \alpha| / |\alpha|`, for every
+connection form, where {lean}`α` does not vanish. -/
 theorem norm_fderiv_log_norm_sq_le_two_mul_norm_covariantDeriv_div
     (hα : DifferentiableAt ℝ α x) (h₀ : α x ≠ 0) :
     ‖fderiv ℝ (fun y ↦ Real.log (‖α y‖ ^ 2)) x‖ ≤ 2 * ‖covariantDeriv b α x‖ / ‖α x‖ := by
@@ -111,7 +126,8 @@ theorem norm_fderiv_log_norm_sq_le_two_mul_norm_covariantDeriv_div
     _ = 2 * ‖covariantDeriv b α x‖ / ‖α x‖ := by
         field_simp
 
-/-- The gradient bound `‖d log |α|²‖ ≤ 2 M / √θ` where `θ ≤ |α|²` and `‖∇_a α‖ ≤ M`. -/
+/-- The gradient bound $`\|d \log |\alpha|^2\| \le 2 M / \sqrt{\theta}` where
+$`\theta \le |\alpha|^2` and $`\|\nabla_a \alpha\| \le M`. -/
 private theorem norm_fderiv_log_norm_sq_le_of_norm_covariantDeriv_le {θ M : ℝ} {y : E}
     (hθ : 0 < θ) (hα : DifferentiableAt ℝ α y) (hθα : θ ≤ ‖α y‖ ^ 2)
     (hM : ‖covariantDeriv b α y‖ ≤ M) :
@@ -128,10 +144,11 @@ private theorem norm_fderiv_log_norm_sq_le_of_norm_covariantDeriv_le {θ M : ℝ
 
 variable [FiniteDimensional ℝ E] {J : AlmostComplexStructure E}
 
-/-- **The phase form of a holomorphic section through its logarithmic modulus.** For a
-norm-preserving `J`, at a point where `α ≠ 0` and `∂bar_a α = 0`, the phase form
-`τ = Im (α⁻¹ dα) + b` is at most half the gradient of `log |α|²`: `‖τ‖ ≤ ‖d log |α|²‖ / 2`, since
-`τ = d^c_J log |α|²`. -/
+/-- *The phase form of a holomorphic section through its logarithmic modulus.* For a norm-preserving
+{lean}`J`, at a point where $`\alpha \ne 0` and $`\bar\partial_a \alpha = 0`, the phase form
+$`\tau = \operatorname{Im}(\alpha^{-1} d\alpha) + b` is at most half the gradient of
+$`\log |\alpha|^2`: $`\|\tau\| \le \|d \log |\alpha|^2\| / 2`, since
+$`\tau = d^c_J \log |\alpha|^2`. -/
 theorem norm_covariantPhaseForm_le_norm_fderiv_log_norm_sq_div_two (hJ : ∀ v, ‖J v‖ = ‖v‖)
     (hα : DifferentiableAt ℝ α x) (h₀ : α x ≠ 0) (hdbar : covariantDBar J b α x = 0) :
     ‖covariantPhaseForm b α x‖ ≤ ‖fderiv ℝ (fun y ↦ Real.log (‖α y‖ ^ 2)) x‖ / 2 := by
@@ -145,10 +162,11 @@ theorem norm_covariantPhaseForm_le_norm_fderiv_log_norm_sq_div_two (hJ : ∀ v, 
         exact ContinuousLinearMap.le_opNorm _ _
     _ = _ := by rw [hJ]; ring
 
-/-- **The covariant derivative of a holomorphic section through its logarithmic modulus.** For a
-norm-preserving `J`, at a point where `α ≠ 0` and `∂bar_a α = 0`,
-`‖∇_a α‖ ≤ |α| ‖d log |α|²‖`. Indeed `conj α ∇_a α = |α|² (d log |α|² / 2 + i τ)` with the phase
-form `τ`, and `‖τ‖ ≤ ‖d log |α|²‖ / 2`. -/
+/-- *The covariant derivative of a holomorphic section through its logarithmic modulus.* For a
+norm-preserving {lean}`J`, at a point where $`\alpha \ne 0` and $`\bar\partial_a \alpha = 0`,
+$`\|\nabla_a \alpha\| \le |\alpha| \|d \log |\alpha|^2\|`. Indeed
+$`\overline{\alpha} \nabla_a \alpha = |\alpha|^2 (d \log |\alpha|^2 / 2 + i \tau)` with the phase
+form $`\tau`, and $`\|\tau\| \le \|d \log |\alpha|^2\| / 2`. -/
 theorem norm_covariantDeriv_le_norm_mul_norm_fderiv_log_norm_sq (hJ : ∀ v, ‖J v‖ = ‖v‖)
     (hα : DifferentiableAt ℝ α x) (h₀ : α x ≠ 0) (hdbar : covariantDBar J b α x = 0) :
     ‖covariantDeriv b α x‖ ≤ ‖α x‖ * ‖fderiv ℝ (fun y ↦ Real.log (‖α y‖ ^ 2)) x‖ := by
@@ -199,13 +217,14 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [Nontrivial E] {J : AlmostComplexStructure E} {b : E → E [⋀^Fin 1]→L[ℝ] ℝ} {α : E → ℂ}
   {ι : Type*} [Fintype ι]
 
-/-- **Interior decay of the gradient of the logarithmic modulus for the flat vortex equations.**
-Let `J` be orthogonal, `(eᵢ)` an orthonormal basis, and let `(b, α)` solve the flat vortex
-equations `∂bar_a α = 0`, `∑ᵢ db(eᵢ, J eᵢ) = κ (|α|² - 1)` on the ball of radius `R > 0` about
-`z`, with `α` of class `C²` there. If `θ ≤ |α|²` and `‖d log |α|²‖ ≤ L` on the ball, with
-`θ > 0`, then for all `0 ≤ k < c` with `c² ≤ κ θ`, at the centre
+/-- *Interior decay of the gradient of the logarithmic modulus for the flat vortex equations.* Let
+{lean}`J` be orthogonal, $`(e_i)` an orthonormal basis, and let $`(b, \alpha)` solve the flat vortex
+equations $`\bar\partial_a \alpha = 0`, $`\sum_i db(e_i, J e_i) = \kappa (|\alpha|^2 - 1)` on the
+ball of radius $`R > 0` about {lean}`z`, with {lean}`α` of class $`C^2` there. If
+$`\theta \le |\alpha|^2` and $`\|d \log |\alpha|^2\| \le L` on the ball, with $`\theta > 0`, then
+for all $`0 \le k < c` with $`c^2 \le \kappa \theta`, at the centre
 
-`‖d log |α|²(z)‖ ≤ 2 L exp (-k (R - n c / (c² - k²)))`,  `n = dim E`. -/
+$`\|d \log |\alpha|^2(z)\| \le 2 L \exp(-k (R - n c / (c^2 - k^2)))`,  $`n = \dim E`. -/
 theorem norm_fderiv_log_norm_sq_le_two_mul_mul_exp (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w⟫)
     (e : OrthonormalBasis ι ℝ E) {κ θ c k R L : ℝ} {z : E} (hR : 0 < R) (hθ : 0 < θ)
     (hk : 0 ≤ k) (hkc : k < c) (hcθ : c ^ 2 ≤ κ * θ) (hα : ∀ y ∈ ball z R, ContDiffAt ℝ 2 α y)
@@ -227,9 +246,10 @@ theorem norm_fderiv_log_norm_sq_le_two_mul_mul_exp (hJ : ∀ v w, ⟪J v, J w⟫
   · rw [Real.exp_log (hpos y hy)]
     exact hcθ.trans (mul_le_mul_of_nonneg_left (hθα y hy) hκ)
 
-/-- The common step of `TauCeti.SeibergWitten.norm_covariantPhaseForm_le_mul_exp` and
-`TauCeti.SeibergWitten.norm_covariantDeriv_le_mul_exp`: `α` is differentiable and nonzero at the
-centre, and `‖d log |α|²(z)‖ ≤ 2 (2 M / √θ) exp (-k (R - n c / (c² - k²)))`. -/
+/-- The common step of {forward}`TauCeti.SeibergWitten.norm_covariantPhaseForm_le_mul_exp` and
+{forward}`TauCeti.SeibergWitten.norm_covariantDeriv_le_mul_exp`: {lean}`α` is differentiable and
+nonzero at the centre, and
+$`\|d \log |\alpha|^2(z)\| \le 2 (2 M / \sqrt{\theta}) \exp(-k (R - n c / (c^2 - k^2)))`. -/
 private theorem norm_fderiv_log_norm_sq_le_mul_exp_of_norm_covariantDeriv_le
     (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w⟫)
     (e : OrthonormalBasis ι ℝ E) {κ θ c k R M : ℝ} {z : E} (hR : 0 < R) (hθ : 0 < θ)
@@ -247,14 +267,15 @@ private theorem norm_fderiv_log_norm_sq_le_mul_exp_of_norm_covariantDeriv_le
       fun y hy ↦ norm_fderiv_log_norm_sq_le_of_norm_covariantDeriv_le hθ (hd y hy) (hθα y hy)
         (hM y hy)⟩
 
-/-- **Interior decay of the phase form for the flat vortex equations.** Let `J` be orthogonal,
-`(eᵢ)` an orthonormal basis, and let `(b, α)` solve the flat vortex equations
-`∂bar_a α = 0`, `∑ᵢ db(eᵢ, J eᵢ) = κ (|α|² - 1)` on the ball of radius `R > 0` about `z`, with
-`α` of class `C²` there. If `θ ≤ |α|²` and `‖∇_a α‖ ≤ M` on the ball, with `θ > 0`, then for all
-`0 ≤ k < c` with `c² ≤ κ θ`, the phase form `τ = Im (α⁻¹ dα) + b`, the difference of the
-connection and the canonical connection of `α`, satisfies at the centre
+/-- *Interior decay of the phase form for the flat vortex equations.* Let {lean}`J` be orthogonal,
+$`(e_i)` an orthonormal basis, and let $`(b, \alpha)` solve the flat vortex equations
+$`\bar\partial_a \alpha = 0`, $`\sum_i db(e_i, J e_i) = \kappa (|\alpha|^2 - 1)` on the ball of
+radius $`R > 0` about {lean}`z`, with {lean}`α` of class $`C^2` there. If $`\theta \le |\alpha|^2`
+and $`\|\nabla_a \alpha\| \le M` on the ball, with $`\theta > 0`, then for all $`0 \le k < c` with
+$`c^2 \le \kappa \theta`, the phase form $`\tau = \operatorname{Im}(\alpha^{-1} d\alpha) + b`, the
+difference of the connection and the canonical connection of {lean}`α`, satisfies at the centre
 
-`‖τ(z)‖ ≤ (2 M / √θ) exp (-k (R - n c / (c² - k²)))`,  `n = dim E`. -/
+$`\|\tau(z)\| \le (2 M / \sqrt{\theta}) \exp (-k (R - n c / (c^2 - k^2)))`,  $`n = \dim E`. -/
 theorem norm_covariantPhaseForm_le_mul_exp (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w⟫)
     (e : OrthonormalBasis ι ℝ E) {κ θ c k R M : ℝ} {z : E} (hR : 0 < R) (hθ : 0 < θ)
     (hk : 0 ≤ k) (hkc : k < c) (hcθ : c ^ 2 ≤ κ * θ) (hα : ∀ y ∈ ball z R, ContDiffAt ℝ 2 α y)
@@ -270,10 +291,11 @@ theorem norm_covariantPhaseForm_le_mul_exp (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v,
           (AlmostComplexStructure.norm_apply hJ) hd hne (hdbar z (mem_ball_self hR))
     _ ≤ _ := by linarith
 
-/-- **Interior decay of the covariant derivative for the flat vortex equations.** Under the
-hypotheses of `TauCeti.SeibergWitten.norm_covariantPhaseForm_le_mul_exp`, at the centre
+/-- *Interior decay of the covariant derivative for the flat vortex equations.* Under the
+hypotheses of {name}`TauCeti.SeibergWitten.norm_covariantPhaseForm_le_mul_exp`, at the centre
 
-`‖∇_a α(z)‖ ≤ (4 M / √θ) |α(z)| exp (-k (R - n c / (c² - k²)))`,  `n = dim E`. -/
+$`\|\nabla_a \alpha(z)\| \le (4 M / \sqrt{\theta}) |\alpha(z)| \exp(-k (R - n c / (c^2 - k^2)))`,
+$`n = \dim E`. -/
 theorem norm_covariantDeriv_le_mul_exp (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w⟫)
     (e : OrthonormalBasis ι ℝ E) {κ θ c k R M : ℝ} {z : E} (hR : 0 < R) (hθ : 0 < θ)
     (hk : 0 ≤ k) (hkc : k < c) (hcθ : c ^ 2 ≤ κ * θ) (hα : ∀ y ∈ ball z R, ContDiffAt ℝ 2 α y)
@@ -313,8 +335,8 @@ variable {Q : QuadraticForm ℝ V} {o : Orientation ℝ V (Fin 4)}
   {b : V → V [⋀^Fin 1]→L[ℝ] ℝ} {α : V → ℂ} {r : ℝ}
 
 include hQ hkl he h₀ h₂₃ h₂ hρ hu₀ hu₀₁ in
-/-- A flat limit solves the flat vortex equations with coupling `r / 2`, for the orthogonal `J`,
-on every ball inside the open set `U` where it is defined. -/
+/-- A flat limit solves the flat vortex equations with coupling $`r / 2`, for the orthogonal
+{lean}`J`, on every ball inside the open set {lean}`U` where it is defined. -/
 private theorem flatVortex_on_ball_of_add_hodgeStar_eq (hr : 0 ≤ r) {U : Set V} (hU : IsOpen U)
     (hα : ContDiffOn ℝ 2 α U)
     (hD : ∀ y ∈ U, ∑ k, covariantDeriv b α y (e k) • ρ (ι Q (e k)) u₀ = 0)
@@ -338,14 +360,15 @@ private theorem flatVortex_on_ball_of_add_hodgeStar_eq (hr : 0 ≤ r) {U : Set V
       h₂ hρ hu₀ hu₀₁ e hr (hF y (hzU hy))⟩
 
 include hQ hkl he h₀ h₂₃ h₂ hρ hu₀ hu₀₁ in
-/-- **Exponential decay of the phase form of a flat limit.** Let `0 ≤ r` and let `(b, α u₀)`
-solve the flat large-parameter Dirac and curvature equations on an open set `U`, for a unit spinor
-`u₀` of the canonical line, with `α` of class `C²` on `U`. Let the ball of radius `R > 0` about
-`z` lie in `U`, with `θ ≤ |α|²` and `‖∇_a α‖ ≤ M` on it, `θ > 0`. Then for all `0 ≤ k < c` with
-`c² ≤ r θ / 2`, the phase form `τ = Im (α⁻¹ dα) + b`, the difference of the connection and the
-canonical connection of `α`, satisfies at the centre
+/-- *Exponential decay of the phase form of a flat limit.* Let $`0 \le r` and let $`(b, \alpha u_0)`
+solve the flat large-parameter Dirac and curvature equations on an open set {lean}`U`, for a unit
+spinor {lean}`u₀` of the canonical line, with {lean}`α` of class $`C^2` on {lean}`U`. Let the ball
+of radius $`R > 0` about {lean}`z` lie in {lean}`U`, with $`\theta \le |\alpha|^2` and
+$`\|\nabla_a \alpha\| \le M` on it, $`\theta > 0`. Then for all $`0 \le k < c` with
+$`c^2 \le r \theta / 2`, the phase form $`\tau = \operatorname{Im}(\alpha^{-1} d\alpha) + b`, the
+difference of the connection and the canonical connection of {lean}`α`, satisfies at the centre
 
-`‖τ(z)‖ ≤ (2 M / √θ) exp (-k (R - 4 c / (c² - k²)))`. -/
+$`\|\tau(z)\| \le (2 M / \sqrt{\theta}) \exp (-k (R - 4 c / (c^2 - k^2)))`. -/
 theorem norm_covariantPhaseForm_le_mul_exp_of_add_hodgeStar_eq (hr : 0 ≤ r) {U : Set V}
     (hU : IsOpen U) (hα : ContDiffOn ℝ 2 α U)
     (hD : ∀ y ∈ U, ∑ k, covariantDeriv b α y (e k) • ρ (ι Q (e k)) u₀ = 0)
@@ -366,10 +389,10 @@ theorem norm_covariantPhaseForm_le_mul_exp_of_add_hodgeStar_eq (hr : 0 ≤ r) {U
   exact_mod_cast h
 
 include hQ hkl he h₀ h₂₃ h₂ hρ hu₀ hu₀₁ in
-/-- **Exponential decay of the covariant derivative of a flat limit.** Under the hypotheses of
-`TauCeti.SeibergWitten.norm_covariantPhaseForm_le_mul_exp_of_add_hodgeStar_eq`, at the centre
+/-- *Exponential decay of the covariant derivative of a flat limit.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.norm_covariantPhaseForm_le_mul_exp_of_add_hodgeStar_eq`, at the centre
 
-`‖∇_a α(z)‖ ≤ (4 M / √θ) |α(z)| exp (-k (R - 4 c / (c² - k²)))`. -/
+$`\|\nabla_a \alpha(z)\| \le (4 M / \sqrt{\theta}) |\alpha(z)| \exp(-k (R - 4 c / (c^2 - k^2)))`. -/
 theorem norm_covariantDeriv_le_mul_exp_of_add_hodgeStar_eq (hr : 0 ≤ r) {U : Set V}
     (hU : IsOpen U) (hα : ContDiffOn ℝ 2 α U)
     (hD : ∀ y ∈ U, ∑ k, covariantDeriv b α y (e k) • ρ (ι Q (e k)) u₀ = 0)

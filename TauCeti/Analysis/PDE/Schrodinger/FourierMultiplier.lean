@@ -12,63 +12,71 @@ import TauCeti.Analysis.Distribution.TemperedDistribution.FourierMultiplier
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Analysis.PDE.Schrodinger.Uniqueness
 import TauCeti.Analysis.PDE.Schrodinger.WeakSolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strichartz estimates for Fourier derivatives of Schrödinger solutions
 
-On a finite-dimensional real inner product space `E` of dimension `n ≥ 1`, let `S(t) = exp(itΔ)` be
-the Schrödinger propagator, and let `g(D)` be the Fourier multiplier on tempered distributions
-with a symbol `g` (`TemperedDistribution.fourierMultiplierCLM`; it is `0` unless `g` has temperate
-growth). Such
-multipliers include the directional derivatives `∂ₘ`, with symbol `2πi ⟪ξ, m⟫`, every constant
-coefficient differential operator, and the Bessel potentials. Since `g(D)` commutes with `S(t)`
-and with the Laplacian, the Strichartz estimates on `L²` transport to `g(D) u` on the **exact
-domain** of `g(D)`: only `g(D) u(0)` and `g(D) G` are assumed square integrable, not the data and
-the forcing themselves. For `g(D) = ∂ₘ` this puts the initial value in a homogeneous Sobolev class,
-`∂ₘ f ∈ L²`, with `f` an arbitrary tempered distribution.
+On a finite-dimensional real inner product space $`E` of dimension $`n \ge 1`, let
+$`S(t) = \exp(it\Delta)` be the Schrödinger propagator, and let $`g(D)` be the Fourier multiplier on
+tempered distributions with a symbol $`g` ({name}`TemperedDistribution.fourierMultiplierCLM`; it is
+$`0` unless $`g` has temperate growth). Such multipliers include the directional derivatives
+$`\partial_m`, with symbol $`2\pi i \langle \xi, m \rangle`, every constant coefficient differential
+operator, and the Bessel potentials. Since $`g(D)` commutes with $`S(t)` and with the Laplacian, the
+Strichartz estimates on $`L^2` transport to $`g(D) u` on the *exact domain* of $`g(D)`: only
+$`g(D) u(0)` and $`g(D) G` are assumed square integrable, not the data and the forcing themselves.
+For $`g(D) = \partial_m` this puts the initial value in a homogeneous Sobolev class,
+$`\partial_m f \in L^2`, with $`f` an arbitrary tempered distribution.
 
-Write `(q, r)` and `(q₁, r₁)` for admissible pairs, `2 ≤ q ≤ ∞` and `2 / q + n / r = n / 2` with
-`n ≥ 3` when `q = 2`, and `p₁`, `r₁'` for the Hölder conjugates of `q₁`, `r₁`.
+Write $`(q, r)` and $`(q_1, r_1)` for admissible pairs, $`2 \le q \le \infty` and
+$`2 / q + n / r = n / 2` with $`n \ge 3` when $`q = 2`, and $`p_1`, $`r_1'` for the Hölder
+conjugates of $`q_1`, $`r_1`.
 
-* **The free evolution.** If `f ∈ 𝓢'(E)` and `g(D) f = h ∈ L²`, then
-  `g(D) (S(t) f) = S(t) h` for every `t`
-  (`TemperedDistribution.fourierMultiplierCLM_schrodingerPropagator_of_eq`, in
-  `TauCeti.Analysis.PDE.Schrodinger.TemperedDistribution`), so
-  `‖g(D) S(t) f‖_{L^q_t L^r_x} ≤ C ‖g(D) f‖₂` on the whole time line
-  (`TauCeti.exists_eLpNorm_eLpNorm_le_of_fourierMultiplierCLM_schrodingerPropagator_eq`).
-* **Distributional solutions.** Let `u, G : ℝ → 𝓢'(E)` satisfy `i ∂ₜu + Δu = G` on `[0, T]` in
-  the sense of distributions in space: for every Schwartz function `φ` and `t ∈ [0, T]`,
+* *The free evolution.* If $`f \in \mathcal{S}'(E)` and $`g(D) f = h \in L^2`, then
+  $`g(D) (S(t) f) = S(t) h` for every $`t`
+  ({name}`TemperedDistribution.fourierMultiplierCLM_schrodingerPropagator_of_eq`, in
+  {module}`TauCeti.Analysis.PDE.Schrodinger.TemperedDistribution`), so
+  $`\|g(D) S(t) f\|_{L^q_t L^r_x} \le C \|g(D) f\|_2` on the whole time line
+  ({forward}`TauCeti.exists_eLpNorm_eLpNorm_le_of_fourierMultiplierCLM_schrodingerPropagator_eq`).
+* *Distributional solutions.* Let $`u, G : \mathbb{R} \to \mathcal{S}'(E)` satisfy
+  $`i \partial_t u + \Delta u = G` on $`[0, T]` in the sense of distributions in space: for every
+  Schwartz function $`\varphi` and $`t \in [0, T]`,
 
-  `u(t)(φ) = u(0)(φ) + i ∫_{(0,t]} (u(s)(Δφ) - G(s)(φ)) ds`.
+  $`u(t)(\varphi) = u(0)(\varphi) + i \int_{(0,t]} (u(s)(\Delta\varphi) - G(s)(\varphi)) \, ds`.
 
-  This weak formulation passes through `g(D)`
-  (`TemperedDistribution.fourierMultiplierCLM_apply_eq_add_I_smul_setIntegral`). If `g(D) u = v`
-  lies in `L¹((0, T); L²)` and `g(D) G = H` in `L¹((0, T); L²)`, then `v` is Duhamel's formula with
-  data `v(0)` and forcing `H` (`TauCeti.eqOn_schrodingerDuhamel_of_fourierMultiplierCLM_eq`), by
-  uniqueness of distributional solutions in `L¹_t L²_x`. Hence
+  This weak formulation passes through $`g(D)`
+  ({forward}`TemperedDistribution.fourierMultiplierCLM_apply_eq_add_I_smul_setIntegral`). If
+  $`g(D) u = v` lies in $`L^1((0, T); L^2)` and $`g(D) G = H` in $`L^1((0, T); L^2)`, then $`v` is
+  Duhamel's formula with data $`v(0)` and forcing $`H`
+  ({forward}`TauCeti.eqOn_schrodingerDuhamel_of_fourierMultiplierCLM_eq`), by uniqueness of
+  distributional solutions in $`L^1_t L^2_x`. Hence
 
-  `‖g(D) u‖_{L^q([0, T]; L^r)} ≤ C (‖g(D) u(0)‖₂ + ‖g(D) G‖_{L^{p₁}((0, T); L^{r₁'})})`
+  $`\|g(D) u\|_{L^q([0, T]; L^r)} \le C (\|g(D) u(0)\|_2 + \|g(D) G\|_{L^{p_1}((0, T); L^{r_1'})})`
 
-  with `C` independent of `g`, `u`, `G` and `T`
-  (`TauCeti.exists_eLpNorm_eLpNorm_le_of_fourierMultiplierCLM_eq`). For `g = 1` this says that
-  every distributional solution in `L¹((0, T); L²)` with forcing in `L¹((0, T); L²)` is Duhamel's
-  formula and obeys the Strichartz estimates.
+  with $`C` independent of $`g`, $`u`, $`G` and $`T`
+  ({forward}`TauCeti.exists_eLpNorm_eLpNorm_le_of_fourierMultiplierCLM_eq`). For $`g = 1` this says
+  that every distributional solution in $`L^1((0, T); L^2)` with forcing in $`L^1((0, T); L^2)` is
+  Duhamel's formula and obeys the Strichartz estimates.
 
-Both estimates are stated for the directional derivatives `∂ₘ` as well
-(`TauCeti.exists_eLpNorm_eLpNorm_le_of_lineDerivOp_schrodingerPropagator_eq`,
-`TauCeti.exists_eLpNorm_eLpNorm_le_of_lineDerivOp_eq`). The Bessel potentials `J^s` are treated
-on their exact domains `H^s` in `TauCeti.Analysis.PDE.Schrodinger.Sobolev`. Solutions continuous in
-time after `g(D)`, with `g(D) G` only in the dual Strichartz space `L^{p₁}_t L^{r₁'}_x`, are treated
-in `TauCeti.Analysis.PDE.Schrodinger.ExactDomain`.
+Both estimates are stated for the directional derivatives $`\partial_m` as well
+({forward}`TauCeti.exists_eLpNorm_eLpNorm_le_of_lineDerivOp_schrodingerPropagator_eq`,
+{forward}`TauCeti.exists_eLpNorm_eLpNorm_le_of_lineDerivOp_eq`). The Bessel potentials $`J^s` are
+treated on their exact domains $`H^s` in
+{module -checked}`TauCeti.Analysis.PDE.Schrodinger.Sobolev`. Solutions continuous in time after
+$`g(D)`, with $`g(D) G` only in the dual Strichartz space $`L^{p_1}_t L^{r_1'}_x`, are treated in
+{module -checked}`TauCeti.Analysis.PDE.Schrodinger.ExactDomain`.
 
-To compare the bilinear pairing `w(φ) = ∫ φ w` of an `L²` function with tempered distributions
-against the inner product of `L²`, the proof uses that Duhamel's formula satisfies the weak
-formulation in this bilinear form (`TauCeti.toTemperedDistribution_schrodingerDuhamel_apply`, in
-`TauCeti.Analysis.PDE.Schrodinger.WeakSolution`).
+To compare the bilinear pairing $`w(\varphi) = \int \varphi w` of an $`L^2` function with tempered
+distributions against the inner product of $`L^2`, the proof uses that Duhamel's formula satisfies
+the weak formulation in this bilinear form
+({name}`TauCeti.toTemperedDistribution_schrodingerDuhamel_apply`, in
+{module}`TauCeti.Analysis.PDE.Schrodinger.WeakSolution`).
 
 ## References
 
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Section 2.3.
 -/
 
@@ -85,13 +93,14 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace TemperedDistribution
 
-/-- **The weak formulation of the Schrödinger equation passes through Fourier multipliers.** If
-`u, G : ℝ → 𝓢'(E, F)` satisfy `i ∂ₜu + Δu = G` on `[0, T]` in the sense of distributions in space,
+/-- *The weak formulation of the Schrödinger equation passes through Fourier multipliers.* If
+$`u, G : \mathbb{R} \to \mathcal{S}'(E, F)` satisfy $`i \partial_t u + \Delta u = G` on $`[0, T]` in
+the sense of distributions in space,
 
-`u(t)(φ) = u(0)(φ) + i ∫_{(0,t]} (u(s)(Δφ) - G(s)(φ)) ds`
+$`u(t)(\varphi) = u(0)(\varphi) + i \int_{(0,t]} (u(s)(\Delta\varphi) - G(s)(\varphi)) \, ds`
 
-for every Schwartz function `φ` and `t ∈ [0, T]`, then so do `g(D) u` and `g(D) G`, for every
-symbol `g`. -/
+for every Schwartz function {lean}`φ` and $`t \in [0, T]`, then so do $`g(D) u` and $`g(D) G`, for
+every symbol {lean}`g`. -/
 theorem fourierMultiplierCLM_apply_eq_add_I_smul_setIntegral {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℂ F] (g : E → ℂ) {u G : ℝ → 𝓢'(E, F)} {T : ℝ}
     (h : ∀ φ : 𝓢(E, ℂ), ∀ t ∈ Icc 0 T,
@@ -113,17 +122,18 @@ open TemperedDistribution
 
 variable {q q₁ p₁ r r₁ r₁' : ℝ≥0∞}
 
-/-! ### Distributional solutions with a Fourier derivative in `L¹_t L²_x` -/
+/-! ### Distributional solutions with a Fourier derivative in $`L^1_t L^2_x` -/
 
-/-- **Distributional solutions are given by Duhamel's formula after a Fourier multiplier.** Let
-`u, G : ℝ → 𝓢'(E)` satisfy `i ∂ₜu + Δu = G` on `[0, T]` in the sense of distributions in space,
+/-- *Distributional solutions are given by Duhamel's formula after a Fourier multiplier.* Let
+$`u, G : \mathbb{R} \to \mathcal{S}'(E)` satisfy $`i \partial_t u + \Delta u = G` on $`[0, T]` in
+the sense of distributions in space,
 
-`u(t)(φ) = u(0)(φ) + i ∫_{(0,t]} (u(s)(Δφ) - G(s)(φ)) ds`,
+$`u(t)(\varphi) = u(0)(\varphi) + i \int_{(0,t]} (u(s)(\Delta\varphi) - G(s)(\varphi)) \, ds`,
 
-and let `g : E → ℂ` be a symbol. If `g(D) u(t)` is an `L²` function `v(t)` for
-`t ∈ [0, T]` and `g(D) G(s)` is an `L²` function `H(s)` for `s ∈ (0, T]`, with `v` and `H`
-integrable on `(0, T]`, then `v` is Duhamel's formula with initial value `v(0)` and forcing `H`
-on `[0, T]`. -/
+and let $`g : E \to \mathbb{C}` be a symbol. If $`g(D) u(t)` is an $`L^2` function $`v(t)` for
+$`t \in [0, T]` and $`g(D) G(s)` is an $`L^2` function $`H(s)` for $`s \in (0, T]`, with {lean}`v`
+and {lean}`H` integrable on $`(0, T]`, then {lean}`v` is Duhamel's formula with initial value
+$`v(0)` and forcing {lean}`H` on $`[0, T]`. -/
 theorem eqOn_schrodingerDuhamel_of_fourierMultiplierCLM_eq (g : E → ℂ) {u G : ℝ → 𝓢'(E, ℂ)}
     {v H : ℝ → Lp ℂ 2 (volume : Measure E)} {T : ℝ}
     (h : ∀ φ : 𝓢(E, ℂ), ∀ t ∈ Icc 0 T,
@@ -171,14 +181,14 @@ theorem eqOn_schrodingerDuhamel_of_fourierMultiplierCLM_eq (g : E → ℂ) {u G 
 
 /-! ### Strichartz estimates -/
 
-/-- **The Strichartz estimate on the exact domain of a Fourier multiplier**, at every admissible
-pair in dimension `n ≥ 1`: `2 ≤ q ≤ ∞` and `2 / q + n / r = n / 2`, with `n ≥ 3` when `q = 2`.
-There is `C` such that for every symbol `g` and every tempered distribution `f` with
-`g(D) f = h ∈ L²`, the `L²` functions `v(t) = g(D) (S(t) f)` satisfy
+/-- *The Strichartz estimate on the exact domain of a Fourier multiplier*, at every admissible pair
+in dimension $`n \ge 1`: $`2 \le q \le \infty` and $`2 / q + n / r = n / 2`, with $`n \ge 3` when
+$`q = 2`. There is $`C` such that for every symbol $`g` and every tempered distribution $`f` with
+$`g(D) f = h \in L^2`, the $`L^2` functions $`v(t) = g(D) (S(t) f)` satisfy
 
-`‖v‖_{L^q_t L^r_x} ≤ C ‖h‖₂`.
+$`\|v\|_{L^q_t L^r_x} \le C \|h\|_2`.
 
-The constant does not depend on `g`. -/
+The constant does not depend on $`g`. -/
 theorem exists_eLpNorm_eLpNorm_le_of_fourierMultiplierCLM_schrodingerPropagator_eq
     (hE : 0 < Module.finrank ℝ E) (hq : 2 ≤ q) (hn : q = 2 → 2 < Module.finrank ℝ E)
     (hqr : 2 * (q⁻¹).toReal + Module.finrank ℝ E * (r⁻¹).toReal = Module.finrank ℝ E / 2) :
@@ -194,21 +204,21 @@ theorem exists_eLpNorm_eLpNorm_le_of_fourierMultiplierCLM_schrodingerPropagator_
       ((hv t).symm.trans (fourierMultiplierCLM_schrodingerPropagator_of_eq hfh t))
   simpa only [hvt] using hC h
 
-/-- **The inhomogeneous Strichartz estimate on the exact domain of a Fourier multiplier**, for any
-two admissible pairs in dimension `n ≥ 1`: `2 ≤ q, q₁ ≤ ∞` with `2 / q + n / r = n / 2` and
-`2 / q₁ + n / r₁ = n / 2`, and `n ≥ 3` when `q = 2` or `q₁ = 2`, where `p₁` and `r₁'` are the
-Hölder conjugates of `q₁` and `r₁`. There is `C` with the following property. Let `g : E → ℂ` be
-a symbol and let `u, G : ℝ → 𝓢'(E)` satisfy `i ∂ₜu + Δu = G` on `[0, T]` in the sense
-of distributions in space,
+/-- *The inhomogeneous Strichartz estimate on the exact domain of a Fourier multiplier*, for any two
+admissible pairs in dimension $`n \ge 1`: $`2 \le q, q_1 \le \infty` with $`2 / q + n / r = n / 2`
+and $`2 / q_1 + n / r_1 = n / 2`, and $`n \ge 3` when $`q = 2` or $`q_1 = 2`, where {lean}`p₁` and
+{lean}`r₁'` are the Hölder conjugates of {lean}`q₁` and {lean}`r₁`. There is $`C` with the following
+property. Let $`g : E \to \mathbb{C}` be a symbol and let $`u, G : \mathbb{R} \to \mathcal{S}'(E)`
+satisfy $`i \partial_t u + \Delta u = G` on $`[0, T]` in the sense of distributions in space,
 
-`u(t)(φ) = u(0)(φ) + i ∫_{(0,t]} (u(s)(Δφ) - G(s)(φ)) ds`.
+$`u(t)(\varphi) = u(0)(\varphi) + i \int_{(0,t]} (u(s)(\Delta\varphi) - G(s)(\varphi)) \, ds`.
 
-If `g(D) u(t)` is an `L²` function `v(t)` for `t ∈ [0, T]` and `g(D) G(s)` is an `L²` function
-`H(s)` for `s ∈ (0, T]`, with `v` and `H` integrable on `(0, T]`, then
+If $`g(D) u(t)` is an $`L^2` function $`v(t)` for $`t \in [0, T]` and $`g(D) G(s)` is an $`L^2`
+function $`H(s)` for $`s \in (0, T]`, with $`v` and $`H` integrable on $`(0, T]`, then
 
-`‖v‖_{L^q([0, T]; L^r)} ≤ C (‖v(0)‖₂ + ‖H‖_{L^{p₁}((0, T); L^{r₁'})})`.
+$`\|v\|_{L^q([0, T]; L^r)} \le C (\|v(0)\|_2 + \|H\|_{L^{p_1}((0, T); L^{r_1'})})`.
 
-The constant depends neither on `g` nor on `T`. -/
+The constant depends neither on $`g` nor on $`T`. -/
 theorem exists_eLpNorm_eLpNorm_le_of_fourierMultiplierCLM_eq
     [p₁.HolderConjugate q₁] [r₁'.HolderConjugate r₁] (hE : 0 < Module.finrank ℝ E)
     (hq : 2 ≤ q) (hn : q = 2 → 2 < Module.finrank ℝ E)
@@ -237,9 +247,10 @@ theorem exists_eLpNorm_eLpNorm_le_of_fourierMultiplierCLM_eq
 
 /-! ### Directional derivatives -/
 
-/-- **The Strichartz estimate for a directional derivative**, at every admissible pair in dimension
-`n ≥ 1`. There is `C` such that for every direction `m` and every tempered distribution `f` with
-`∂ₘ f = h ∈ L²`, the `L²` functions `v(t) = ∂ₘ (S(t) f)` satisfy `‖v‖_{L^q_t L^r_x} ≤ C ‖h‖₂`. -/
+/-- *The Strichartz estimate for a directional derivative*, at every admissible pair in dimension
+$`n \ge 1`. There is $`C` such that for every direction $`m` and every tempered distribution $`f`
+with $`\partial_m f = h \in L^2`, the $`L^2` functions $`v(t) = \partial_m (S(t) f)` satisfy
+$`\|v\|_{L^q_t L^r_x} \le C \|h\|_2`. -/
 theorem exists_eLpNorm_eLpNorm_le_of_lineDerivOp_schrodingerPropagator_eq
     (hE : 0 < Module.finrank ℝ E) (hq : 2 ≤ q) (hn : q = 2 → 2 < Module.finrank ℝ E)
     (hqr : 2 * (q⁻¹).toReal + Module.finrank ℝ E * (r⁻¹).toReal = Module.finrank ℝ E / 2) :
@@ -254,13 +265,13 @@ theorem exists_eLpNorm_eLpNorm_le_of_lineDerivOp_schrodingerPropagator_eq
     hC _ f h v ((fourierMultiplierCLM_two_pi_I_smul_inner m f).trans hfh)
       fun t ↦ (fourierMultiplierCLM_two_pi_I_smul_inner m _).trans (hv t)⟩
 
-/-- **The inhomogeneous Strichartz estimate for a directional derivative**, for any two admissible
-pairs in dimension `n ≥ 1`. There is `C` such that, whenever `u, G : ℝ → 𝓢'(E)` satisfy
-`i ∂ₜu + Δu = G` on `[0, T]` in the sense of distributions in space and, for a direction `m`,
-`∂ₘ u = v` on `[0, T]` and `∂ₘ G = H` on `(0, T]` with `v`, `H` integrable on `(0, T]` with values
-in `L²`,
+/-- *The inhomogeneous Strichartz estimate for a directional derivative*, for any two admissible
+pairs in dimension $`n \ge 1`. There is $`C` such that, whenever
+$`u, G : \mathbb{R} \to \mathcal{S}'(E)` satisfy $`i \partial_t u + \Delta u = G` on $`[0, T]` in
+the sense of distributions in space and, for a direction $`m`, $`\partial_m u = v` on $`[0, T]` and
+$`\partial_m G = H` on $`(0, T]` with $`v`, $`H` integrable on $`(0, T]` with values in $`L^2`,
 
-`‖v‖_{L^q([0, T]; L^r)} ≤ C (‖v(0)‖₂ + ‖H‖_{L^{p₁}((0, T); L^{r₁'})})`. -/
+$`\|v\|_{L^q([0, T]; L^r)} \le C (\|v(0)\|_2 + \|H\|_{L^{p_1}((0, T); L^{r_1'})})`. -/
 theorem exists_eLpNorm_eLpNorm_le_of_lineDerivOp_eq
     [p₁.HolderConjugate q₁] [r₁'.HolderConjugate r₁] (hE : 0 < Module.finrank ℝ E)
     (hq : 2 ≤ q) (hn : q = 2 → 2 < Module.finrank ℝ E)

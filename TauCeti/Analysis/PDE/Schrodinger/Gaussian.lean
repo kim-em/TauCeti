@@ -15,70 +15,80 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.MeasureTheory.Function.Lp.Dilation
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schrödinger evolution of a Gaussian
 
-On a finite-dimensional real inner product space `E` of dimension `n`, the Gaussian
-`g_c(x) = exp(-c ‖x‖²)`, `c > 0`, evolves under the Schrödinger propagator
-`S(t) = exp(itΔ)` (`TauCeti.schrodingerPropagator`) into the complex Gaussian
+On a finite-dimensional real inner product space $`E` of dimension $`n`, the Gaussian
+$`g_c(x) = \exp(-c \|x\|^2)`, $`c > 0`, evolves under the Schrödinger propagator
+$`S(t) = \exp(it\Delta)` ({name}`TauCeti.schrodingerPropagator`) into the complex Gaussian
 
-`S(t) g_c (x) = (1 + 4ict)^(-n/2) exp(-c ‖x‖² / (1 + 4ict))`
+$`S(t) g_c (x) = (1 + 4ict)^{-n/2} \exp(-c \|x\|^2 / (1 + 4ict))`
 
-(`TauCeti.coeFn_schrodingerPropagator_toLp_gaussian`), whose modulus is the real Gaussian
+({forward}`TauCeti.coeFn_schrodingerPropagator_toLp_gaussian`), whose modulus is the real Gaussian
 
-`|S(t) g_c (x)| = (1 + 16c²t²)^(-n/4) exp(-c ‖x‖² / (1 + 16c²t²))`.
+$`|S(t) g_c (x)| = (1 + 16c^2t^2)^{-n/4} \exp(-c \|x\|^2 / (1 + 16c^2t^2))`.
 
-So `‖S(t) g_c‖_∞ = (1 + 16c²t²)^(-n/4)`. For the self-dual Gaussian `g = g_π` all the Lebesgue
-norms are explicit: for `0 < r < ∞`,
+So $`\|S(t) g_c\|_{\infty} = (1 + 16c^2t^2)^{-n/4}`. For the self-dual Gaussian $`g = g_{\pi}` all
+the Lebesgue norms are explicit: for $`0 < r < \infty`,
 
-`‖S(t) g‖_r = r^(-n/(2r)) (1 + 16π²t²)^(-n (1/2 - 1/r) / 2)`.
+$`\|S(t) g\|_r = r^{-n/(2r)} (1 + 16\pi^2t^2)^{-n (1/2 - 1/r) / 2}`.
 
-At `t = 0` this is `‖g‖_r = r^(-n/(2r))` (`SchwartzMap.eLpNorm_gaussian`), in particular
-`‖g‖₁ = 1`. These explicit solutions test the constants and exponents of the dispersive and
+At $`t = 0` this is $`\|g\|_r = r^{-n/(2r)}` ({name}`SchwartzMap.eLpNorm_gaussian`), in particular
+$`\|g\|_1 = 1`. These explicit solutions test the constants and exponents of the dispersive and
 Strichartz estimates.
 
-* **The dispersive estimate is sharp.** The dispersive estimate
-  `‖S(t) f‖_∞ ≤ (4π|t|)^(-n/2) ‖f‖₁` (`TauCeti.eLpNorm_schrodingerPropagator_le`) is attained by
-  `g` as `|t| → ∞`: `(4π|t|)^(n/2) ‖S(t) g‖_∞ → 1 = ‖g‖₁`, so the decay exponent `n/2` cannot be
-  improved. At each fixed time `t ≠ 0` the constant cannot be lowered either: the narrow
-  Gaussians `g_b`, `b → ∞`, have `‖S(t) g_b‖_∞ / ‖g_b‖₁ → (4π|t|)^(-n/2)`, so no estimate
-  `‖S(t) f‖_∞ ≤ B ‖f‖₁` holds with `B < (4π|t|)^(-n/2)`.
-* **The time integrability of the Strichartz norms.** The function `t ↦ ‖S(t) g‖_r` lies in
-  `L^q(ℝ)` exactly when `q n (1/2 - 1/r) > 1`. In particular it does so for every admissible pair
-  `2/q + n/r = n/2` with `q < ∞`, where `q n (1/2 - 1/r) = 2`. On the line the Gaussian evolution
-  lies in `L⁴_t L^∞_x`, at the endpoint `(4, ∞)` of the admissible range, but not in
-  `L²_t L^∞_x`, a non-admissible pair where `q n (1/2 - 1/r) = 1`.
-* **Scaling forces admissibility.** The Gaussians are dilates of one another,
-  `S(t) g_c (x) = S(ct) g_1 (√c x)`, so `‖S(·) g_c‖_{L^q_t L^r_x} = c^(-n/(2r) - 1/q) ‖S(·) g_1‖`
-  while `‖g_c‖₂ = c^(-n/4) ‖g_1‖₂`. A homogeneous Strichartz estimate
-  `‖S(·) f‖_{L^q_t L^r_x} ≤ C ‖f‖₂` on the whole time line, applied to every `g_c`, therefore
-  forces the two powers of `c` to agree: `2/q + n/r = n/2`. No pair of exponents off this line
-  admits such an estimate.
-* **The endpoint `r = ∞`.** On the line `2/q = n/2`, the time integral of `‖S(t) g_c‖_∞^q` is
-  `∫ (1 + 16c²t²)⁻¹ dt = π / (4c)`. In dimension one this is the pair `(4, ∞)`.
+* *The dispersive estimate is sharp.* The dispersive estimate
+  $`\|S(t) f\|_{\infty} \le (4\pi|t|)^{-n/2} \|f\|_1`
+  ({name (scope := "TauCeti.Analysis.PDE.Schrodinger.Dispersive")}`TauCeti.eLpNorm_schrodingerPropagator_le`)
+  is attained by $`g` as $`|t| \to \infty`: $`(4\pi|t|)^{n/2} \|S(t) g\|_{\infty} \to 1 = \|g\|_1`,
+  so the decay exponent $`n/2` cannot be improved. At each fixed time $`t \ne 0` the constant cannot
+  be lowered either: the narrow Gaussians $`g_b`, $`b \to \infty`, have
+  $`\|S(t) g_b\|_{\infty} / \|g_b\|_1 \to (4\pi|t|)^{-n/2}`, so no estimate
+  $`\|S(t) f\|_{\infty} \le B \|f\|_1` holds with $`B < (4\pi|t|)^{-n/2}`.
+* *The time integrability of the Strichartz norms.* The function $`t \mapsto \|S(t) g\|_r` lies in
+  $`L^q(\mathbb{R})` exactly when $`q n (1/2 - 1/r) > 1`. In particular it does so for every
+  admissible pair $`2/q + n/r = n/2` with $`q < \infty`, where $`q n (1/2 - 1/r) = 2`. On the line
+  the Gaussian evolution lies in $`L^4_t L^{\infty}_x`, at the endpoint $`(4, \infty)` of the
+  admissible range, but not in $`L^2_t L^{\infty}_x`, a non-admissible pair where
+  $`q n (1/2 - 1/r) = 1`.
+* *Scaling forces admissibility.* The Gaussians are dilates of one another,
+  $`S(t) g_c (x) = S(ct) g_1 (\sqrt{c} x)`, so
+  $`\|S(\cdot) g_c\|_{L^q_t L^r_x} = c^{-n/(2r) - 1/q} \|S(\cdot) g_1\|` while
+  $`\|g_c\|_2 = c^{-n/4} \|g_1\|_2`. A homogeneous Strichartz estimate
+  $`\|S(\cdot) f\|_{L^q_t L^r_x} \le C \|f\|_2` on the whole time line, applied to every $`g_c`,
+  therefore forces the two powers of $`c` to agree: $`2/q + n/r = n/2`. No pair of exponents off
+  this line admits such an estimate.
+* *The endpoint $`r = \infty`.* On the line $`2/q = n/2`, the time integral of
+  $`\|S(t) g_c\|_{\infty}^q` is $`\int (1 + 16c^2t^2)^{-1} \, dt = \pi / (4c)`. In dimension one
+  this is the pair $`(4, \infty)`.
 
 ## Main declarations
 
-* `TauCeti.coeFn_schrodingerPropagator_toLp_gaussian`: the evolution of `g_c`.
-* `TauCeti.ae_norm_schrodingerPropagator_toLp_gaussian`: its modulus.
-* `TauCeti.eLpNorm_schrodingerPropagator_toLp_gaussian_top`: its supremum norm, and
-  `TauCeti.eLpNorm_schrodingerPropagator_toLp_gaussian`: the `Lʳ` norms of the evolution of `g_π`.
-* `TauCeti.tendsto_rpow_mul_eLpNorm_schrodingerPropagator_toLp_gaussian_top`: the dispersive
-  estimate is attained in rate, and
-  `TauCeti.ofReal_four_mul_pi_mul_abs_rpow_le_of_eLpNorm_schrodingerPropagator_le`: at each
-  time `t ≠ 0` the dispersive constant `(4π|t|)^(-n/2)` cannot be lowered.
-* `TauCeti.memLp_eLpNorm_schrodingerPropagator_toLp_gaussian_iff`: the exact range of time
-  integrability, and `TauCeti.memLp_eLpNorm_schrodingerPropagator_toLp_gaussian_of_admissible` at
-  the admissible pairs.
-* `TauCeti.two_mul_inv_add_finrank_mul_inv_eq_of_eLpNorm_schrodingerPropagator_le`: a
-  homogeneous Strichartz estimate on the whole time line can only hold for `2/q + n/r = n/2`.
-* `TauCeti.eLpNorm_eLpNorm_schrodingerPropagator_toLp_gaussian_top`: the `L^q_t L^∞_x` norm of the
-  evolution of `g_c` on the line `2/q = n/2`.
+* {forward}`TauCeti.coeFn_schrodingerPropagator_toLp_gaussian`: the evolution of $`g_c`.
+* {forward}`TauCeti.ae_norm_schrodingerPropagator_toLp_gaussian`: its modulus.
+* {forward}`TauCeti.eLpNorm_schrodingerPropagator_toLp_gaussian_top`: its supremum norm, and
+  {forward}`TauCeti.eLpNorm_schrodingerPropagator_toLp_gaussian`: the $`L^r` norms of the evolution
+  of $`g_{\pi}`.
+* {forward}`TauCeti.tendsto_rpow_mul_eLpNorm_schrodingerPropagator_toLp_gaussian_top`: the
+  dispersive estimate is attained in rate, and
+  {forward}`TauCeti.ofReal_four_mul_pi_mul_abs_rpow_le_of_eLpNorm_schrodingerPropagator_le`: at each
+  time $`t \ne 0` the dispersive constant $`(4\pi|t|)^{-n/2}` cannot be lowered.
+* {forward}`TauCeti.memLp_eLpNorm_schrodingerPropagator_toLp_gaussian_iff`: the exact range of time
+  integrability, and
+  {forward}`TauCeti.memLp_eLpNorm_schrodingerPropagator_toLp_gaussian_of_admissible` at the
+  admissible pairs.
+* {forward}`TauCeti.two_mul_inv_add_finrank_mul_inv_eq_of_eLpNorm_schrodingerPropagator_le`: a
+  homogeneous Strichartz estimate on the whole time line can only hold for $`2/q + n/r = n/2`.
+* {forward}`TauCeti.eLpNorm_eLpNorm_schrodingerPropagator_toLp_gaussian_top`: the
+  $`L^q_t L^{\infty}_x` norm of the evolution of $`g_c` on the line $`2/q = n/2`.
 
 ## References
 
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Section 2.2 (the dispersive estimate) and Section 2.3
   (the scaling condition on the Strichartz exponents).
 -/
@@ -96,8 +106,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-! ### The evolution of a Gaussian -/
 
-/-- The evolution `S(s) g_1` of the Gaussian `g_1(y) = exp(-‖y‖²)`, as an explicit function of
-`y`. Dilating it by `√c` gives `S(s / c) g_c`. -/
+/-- The evolution $`S(s) g_1` of the Gaussian $`g_1(y) = \exp(-\|y\|^2)`, as an explicit function of
+{lean}`y`. Dilating it by $`\sqrt{c}` gives $`S(s / c) g_c`. -/
 private def profile (s : ℝ) (y : E) : ℂ :=
   (1 + 4 * s * I) ^ (-(finrank ℝ E : ℂ) / 2) * cexp (-‖y‖ ^ 2 / (1 + 4 * s * I))
 
@@ -138,7 +148,7 @@ private theorem continuous_profile (s : ℝ) : Continuous (profile (E := E) s) :
   unfold profile
   fun_prop
 
-/-- At time `0` the profile is the Gaussian `exp(-‖y‖²)`. -/
+/-- At time $`0` the profile is the Gaussian $`\exp(-\|y\|^2)`. -/
 private theorem profile_zero (y : E) :
     profile 0 y = (SchwartzMap.gaussian (b := 1) (by simp) : 𝓢(E, ℂ)) y := by
   simp [profile, SchwartzMap.gaussian_apply]
@@ -150,10 +160,10 @@ private theorem continuous_rpow_mul_rexp_div {u : ℝ} (a : ℝ) :
 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- **The Schrödinger evolution of a Gaussian.** For `c > 0`, the Gaussian `g_c(x) = exp(-c ‖x‖²)`
-evolves into the complex Gaussian
+/-- *The Schrödinger evolution of a Gaussian.* For $`c > 0`, the Gaussian
+$`g_c(x) = \exp(-c \|x\|^2)` evolves into the complex Gaussian
 
-`S(t) g_c (x) = (1 + 4ict)^(-n/2) exp(-c ‖x‖² / (1 + 4ict))`,
+$`S(t) g_c (x) = (1 + 4ict)^{-n/2} \exp(-c \|x\|^2 / (1 + 4ict))`,
 
 with the principal power. -/
 theorem coeFn_schrodingerPropagator_toLp_gaussian {c : ℝ} (hc : 0 < c) (t : ℝ) :
@@ -206,8 +216,8 @@ theorem coeFn_schrodingerPropagator_toLp_gaussian {c : ℝ} (hc : 0 < c) (t : �
     push_cast
     field_simp
 
-/-- **The modulus of the evolved Gaussian:**
-`|S(t) g_c (x)| = (1 + 16c²t²)^(-n/4) exp(-c ‖x‖² / (1 + 16c²t²))` almost everywhere. -/
+/-- *The modulus of the evolved Gaussian:*
+$`|S(t) g_c (x)| = (1 + 16c^2t^2)^{-n/4} \exp(-c \|x\|^2 / (1 + 16c^2t^2))` almost everywhere. -/
 theorem ae_norm_schrodingerPropagator_toLp_gaussian {c : ℝ} (hc : 0 < c) (t : ℝ) :
     ∀ᵐ x ∂volume, ‖schrodingerPropagator ℂ t
         ((SchwartzMap.gaussian (b := c) (by simpa using hc) : 𝓢(E, ℂ)).toLp 2) x‖ =
@@ -219,8 +229,8 @@ theorem ae_norm_schrodingerPropagator_toLp_gaussian {c : ℝ} (hc : 0 < c) (t : 
 
 /-! ### Lebesgue norms of the evolved Gaussian -/
 
-/-- The `Lʳ` norm of the evolution of `g_c` at time `t` is `c^(-n/(2r))` times that of the
-profile at time `ct`. -/
+/-- The $`L^r` norm of the evolution of $`g_c` at time {lean}`t` is $`c^{-n/(2r)}` times that of the
+profile at time $`ct`. -/
 private theorem eLpNorm_schrodingerPropagator_toLp_gaussian_eq_profile {c : ℝ} (hc : 0 < c)
     (t : ℝ) (r : ℝ≥0∞) :
     eLpNorm (schrodingerPropagator ℂ t
@@ -249,7 +259,8 @@ private theorem eLpNorm_profile_top (s : ℝ) :
     rw [← ofReal_norm, norm_profile] at hle
     simpa using hle
 
-/-- **The supremum norm of the evolved Gaussian:** `‖S(t) g_c‖_∞ = (1 + 16c²t²)^(-n/4)`. -/
+/-- *The supremum norm of the evolved Gaussian:* $`\|S(t) g_c\|_{\infty} = (1 + 16c^2t^2)^{-n/4}`.
+-/
 theorem eLpNorm_schrodingerPropagator_toLp_gaussian_top {c : ℝ} (hc : 0 < c) (t : ℝ) :
     eLpNorm (schrodingerPropagator ℂ t
         ((SchwartzMap.gaussian (b := c) (by simpa using hc) : 𝓢(E, ℂ)).toLp 2)) ∞ volume =
@@ -257,8 +268,8 @@ theorem eLpNorm_schrodingerPropagator_toLp_gaussian_top {c : ℝ} (hc : 0 < c) (
   rw [eLpNorm_schrodingerPropagator_toLp_gaussian_eq_profile hc t, eLpNorm_profile_top,
     ENNReal.toReal_top, div_zero, Real.rpow_zero, ENNReal.ofReal_one, one_mul, mul_pow, ← mul_assoc]
 
-/-- The real Gaussian `u^(-n/4) exp(-π ‖x‖² / u)` is `u^(-n/4)` times the Schwartz Gaussian
-`exp(-(π / u) ‖x‖²)`, in every Lebesgue norm. -/
+/-- The real Gaussian $`u^{-n/4} \exp(-\pi \|x\|^2 / u)` is $`u^{-n/4}` times the Schwartz Gaussian
+$`\exp(-(\pi / u) \|x\|^2)`, in every Lebesgue norm. -/
 private theorem eLpNorm_rpow_mul_rexp_div {u : ℝ} (hu : 0 < u) (r : ℝ≥0∞) :
     eLpNorm (fun x : E ↦ u ^ (-(Module.finrank ℝ E : ℝ) / 4) * rexp (-π * ‖x‖ ^ 2 / u)) r
         volume =
@@ -277,7 +288,7 @@ private theorem eLpNorm_rpow_mul_rexp_div {u : ℝ} (hu : 0 < u) (r : ℝ≥0∞
   rw [SchwartzMap.coe_gaussian_ofReal, norm_real]
   ring_nf
 
-/-- The `Lʳ` norms of the evolved Gaussian are those of the real Gaussian giving its modulus. -/
+/-- The $`L^r` norms of the evolved Gaussian are those of the real Gaussian giving its modulus. -/
 private theorem eLpNorm_schrodingerPropagator_toLp_gaussian_eq (t : ℝ) (r : ℝ≥0∞) :
     eLpNorm (schrodingerPropagator ℂ t
         ((SchwartzMap.gaussian (b := π) (by simpa using pi_pos) : 𝓢(E, ℂ)).toLp 2)) r volume =
@@ -288,9 +299,9 @@ private theorem eLpNorm_schrodingerPropagator_toLp_gaussian_eq (t : ℝ) (r : �
   filter_upwards [ae_norm_schrodingerPropagator_toLp_gaussian (E := E) pi_pos t] with x hx
   rw [hx, Real.norm_of_nonneg (by positivity)]
 
-/-- **The Lebesgue norms of the evolved Gaussian.** For `0 < r < ∞`,
-`‖S(t) g‖_r = r^(-n/(2r)) (1 + 16π²t²)^(-n (1/2 - 1/r) / 2)` for the Gaussian
-`g(x) = exp(-π ‖x‖²)`. -/
+/-- *The Lebesgue norms of the evolved Gaussian.* For $`0 < r < \infty`,
+$`\|S(t) g\|_r = r^{-n/(2r)} (1 + 16\pi^2t^2)^{-n (1/2 - 1/r) / 2}` for the Gaussian
+$`g(x) = \exp(-\pi \|x\|^2)`. -/
 theorem eLpNorm_schrodingerPropagator_toLp_gaussian {r : ℝ≥0∞} (hr0 : r ≠ 0) (hr : r ≠ ∞)
     (t : ℝ) :
     eLpNorm (schrodingerPropagator ℂ t
@@ -314,11 +325,12 @@ theorem eLpNorm_schrodingerPropagator_toLp_gaussian {r : ℝ≥0∞} (hr0 : r �
 
 /-! ### Sharpness of the dispersive estimate -/
 
-/-- **The dispersive estimate is attained in rate.** For the Gaussian `g(x) = exp(-π ‖x‖²)`, which
-has `‖g‖₁ = 1` (`SchwartzMap.eLpNorm_gaussian`), `(4π|t|)^(n/2) ‖S(t) g‖_∞ → 1` as `|t| → ∞`. So the
-dispersive estimate `‖S(t) f‖_∞ ≤ (4π|t|)^(-n/2) ‖f‖₁`
-(`TauCeti.eLpNorm_schrodingerPropagator_le`) is sharp, both in the decay exponent `n/2` and in
-the constant. -/
+/-- *The dispersive estimate is attained in rate.* For the Gaussian $`g(x) = \exp(-\pi \|x\|^2)`,
+which has $`\|g\|_1 = 1` ({name}`SchwartzMap.eLpNorm_gaussian`),
+$`(4\pi|t|)^{n/2} \|S(t) g\|_{\infty} \to 1` as $`|t| \to \infty`. So the dispersive estimate
+$`\|S(t) f\|_{\infty} \le (4\pi|t|)^{-n/2} \|f\|_1`
+({name (scope := "TauCeti.Analysis.PDE.Schrodinger.Dispersive")}`TauCeti.eLpNorm_schrodingerPropagator_le`)
+is sharp, both in the decay exponent $`n/2` and in the constant. -/
 theorem tendsto_rpow_mul_eLpNorm_schrodingerPropagator_toLp_gaussian_top :
     Tendsto (fun t : ℝ ↦ (4 * π * |t|) ^ ((Module.finrank ℝ E : ℝ) / 2) *
         (eLpNorm (schrodingerPropagator ℂ t
@@ -355,12 +367,13 @@ theorem tendsto_rpow_mul_eLpNorm_schrodingerPropagator_toLp_gaussian_top :
   rw [eLpNorm_schrodingerPropagator_toLp_gaussian_top pi_pos, ENNReal.toReal_ofReal (by positivity),
     Function.comp_apply, key]
 
-/-- **The dispersive constant is sharp at every time.** If `‖S(t) f‖_∞ ≤ B ‖f‖₁` for every
-integrable `f ∈ L²`, then `B ≥ (4π|t|)^(-n/2)`, the constant of
-`TauCeti.eLpNorm_schrodingerPropagator_le` for `t ≠ 0`. So `(4π|t|)^(-n/2)` is the best constant
-in the dispersive estimate at each fixed time. It is approached by the narrow Gaussians
-`g_b(x) = exp(-b ‖x‖²)` as `b → ∞`: `‖g_b‖₁ = (π / b)^(n/2)` and
-`‖S(t) g_b‖_∞ = (1 + 16b²t²)^(-n/4)`, and the ratio of the two tends to `(4π|t|)^(-n/2)`. -/
+/-- *The dispersive constant is sharp at every time.* If $`\|S(t) f\|_{\infty} \le B \|f\|_1` for
+every integrable $`f \in L^2`, then $`B \ge (4\pi|t|)^{-n/2}`, the constant of
+{name (scope := "TauCeti.Analysis.PDE.Schrodinger.Dispersive")}`TauCeti.eLpNorm_schrodingerPropagator_le`
+for $`t \ne 0`. So $`(4\pi|t|)^{-n/2}` is the best constant in the dispersive estimate at each fixed
+time. It is approached by the narrow Gaussians $`g_b(x) = \exp(-b \|x\|^2)` as $`b \to \infty`:
+$`\|g_b\|_1 = (\pi / b)^{n/2}` and $`\|S(t) g_b\|_{\infty} = (1 + 16b^2t^2)^{-n/4}`, and the ratio
+of the two tends to $`(4\pi|t|)^{-n/2}`. -/
 theorem ofReal_four_mul_pi_mul_abs_rpow_le_of_eLpNorm_schrodingerPropagator_le {t : ℝ} {B : ℝ≥0∞}
     (h : ∀ f : Lp ℂ 2 (volume : Measure E), Integrable f volume →
       eLpNorm (schrodingerPropagator ℂ t f) ∞ volume ≤ B * eLpNorm f 1 volume) :
@@ -421,8 +434,9 @@ theorem ofReal_four_mul_pi_mul_abs_rpow_le_of_eLpNorm_schrodingerPropagator_le {
 
 /-! ### Time integrability -/
 
-/-- `t ↦ c (1 + 16π²t²)^(-a/2)`, `c > 0`, lies in `L^q(ℝ)`, `0 < q < ∞`, exactly when
-`q a > 1`: it is a multiple of the dilated Japanese bracket `(1 + ‖4πt‖²)^(-a/2)`. -/
+/-- $`t \mapsto c (1 + 16\pi^2t^2)^{-a/2}`, $`c > 0`, lies in $`L^q(\mathbb{R})`, $`0 < q < \infty`,
+exactly when $`q a > 1`: it is a multiple of the dilated Japanese bracket
+$`(1 + \|4\pi t\|^2)^{-a/2}`. -/
 private theorem memLp_mul_one_add_rpow_iff {c : ℝ} (hc : 0 < c) (a : ℝ) {q : ℝ≥0∞} (hq0 : q ≠ 0)
     (hq : q ≠ ∞) :
     MemLp (fun t : ℝ ↦ c * (1 + 16 * π ^ 2 * t ^ 2) ^ (-a / 2)) q volume ↔ 1 < q.toReal * a := by
@@ -445,9 +459,10 @@ private theorem memLp_mul_one_add_rpow_iff {c : ℝ} (hc : 0 < c) (a : ℝ) {q :
   exact ⟨fun h ↦ ENNReal.lt_top_of_mul_ne_top_right h.ne hk0,
     ENNReal.mul_lt_top (ENNReal.mul_lt_top eNorm_lt_top ENNReal.ofReal_lt_top)⟩
 
-/-- **The exact time integrability of the Strichartz norms of the evolved Gaussian.** For
-`0 < q < ∞` and `0 < r ≤ ∞`, the function `t ↦ ‖S(t) g‖_r` of the Gaussian `g(x) = exp(-π ‖x‖²)`
-lies in `L^q(ℝ)` exactly when `q n (1/2 - 1/r) > 1`, with `1/∞ = 0`. -/
+/-- *The exact time integrability of the Strichartz norms of the evolved Gaussian.* For
+$`0 < q < \infty` and $`0 < r \le \infty`, the function $`t \mapsto \|S(t) g\|_r` of the Gaussian
+$`g(x) = \exp(-\pi \|x\|^2)` lies in $`L^q(\mathbb{R})` exactly when $`q n (1/2 - 1/r) > 1`, with
+$`1/\infty = 0`. -/
 theorem memLp_eLpNorm_schrodingerPropagator_toLp_gaussian_iff {q r : ℝ≥0∞} (hq0 : q ≠ 0)
     (hq : q ≠ ∞) (hr0 : r ≠ 0) :
     MemLp (fun t : ℝ ↦ (eLpNorm (schrodingerPropagator ℂ t
@@ -469,11 +484,12 @@ theorem memLp_eLpNorm_schrodingerPropagator_toLp_gaussian_iff {q r : ℝ≥0∞}
     rw [ENNReal.toReal_ofReal (by have := ENNReal.toReal_pos hr0 hr; positivity)]
     ring_nf
 
-/-- **The evolved Gaussian at the admissible pairs.** If `2/q + n/r = n/2` with `0 < q < ∞`, then
-`t ↦ ‖S(t) g‖_r` lies in `L^q(ℝ)` for the Gaussian `g(x) = exp(-π ‖x‖²)`. On the line the
-admissible pairs are the `(q, r)` with `4 ≤ q` and `1/r = 1/2 - 2/q`, and `(4, ∞)` is the endpoint
-of this range. The non-admissible pair `(2, ∞)`, where `q n (1/2 - 1/r) = 1`, fails
-(`TauCeti.memLp_eLpNorm_schrodingerPropagator_toLp_gaussian_iff`). -/
+/-- *The evolved Gaussian at the admissible pairs.* If $`2/q + n/r = n/2` with $`0 < q < \infty`,
+then $`t \mapsto \|S(t) g\|_r` lies in $`L^q(\mathbb{R})` for the Gaussian
+$`g(x) = \exp(-\pi \|x\|^2)`. On the line the admissible pairs are the $`(q, r)` with $`4 \le q` and
+$`1/r = 1/2 - 2/q`, and $`(4, \infty)` is the endpoint of this range. The non-admissible pair
+$`(2, \infty)`, where $`q n (1/2 - 1/r) = 1`, fails
+({name}`TauCeti.memLp_eLpNorm_schrodingerPropagator_toLp_gaussian_iff`). -/
 theorem memLp_eLpNorm_schrodingerPropagator_toLp_gaussian_of_admissible {q r : ℝ≥0∞}
     (hq0 : q ≠ 0) (hq : q ≠ ∞) (hr0 : r ≠ 0)
     (hqr : 2 * q.toReal⁻¹ + Module.finrank ℝ E * r.toReal⁻¹ = Module.finrank ℝ E / 2) :
@@ -498,7 +514,7 @@ private theorem eLpNorm_profile_ne_zero (s : ℝ) {r : ℝ≥0∞} (hr : r ≠ 0
   obtain ⟨y, hy⟩ := h0.exists
   exact profile_ne_zero s y hy
 
-/-- The `L^q_t L^r_x` norm of the evolution of `g_c` is `c^(-n/(2r) - 1/q)` times that of the
+/-- The $`L^q_t L^r_x` norm of the evolution of $`g_c` is $`c^{-n/(2r) - 1/q}` times that of the
 profile. -/
 private theorem eLpNorm_eLpNorm_schrodingerPropagator_toLp_gaussian {c : ℝ} (hc : 0 < c)
     {q : ℝ≥0∞} (hq : q ≠ 0) (r : ℝ≥0∞) :
@@ -520,7 +536,7 @@ private theorem eLpNorm_eLpNorm_schrodingerPropagator_toLp_gaussian {c : ℝ} (h
       Real.rpow_neg hc.le]
   rw [htime, ← mul_assoc, ← ENNReal.ofReal_mul (by positivity), hpow]
 
-/-- The `L²` norm of `g_c` is `c^(-n/4)` times that of `g_1`, the profile at time `0`. -/
+/-- The $`L^2` norm of $`g_c` is $`c^{-n/4}` times that of $`g_1`, the profile at time $`0`. -/
 private theorem eNorm_toLp_gaussian {c : ℝ} (hc : 0 < c) :
     ‖(SchwartzMap.gaussian (b := c) (by simpa using hc) : 𝓢(E, ℂ)).toLp 2 (μ := volume)‖ₑ =
       ENNReal.ofReal (c ^ (-((finrank ℝ E : ℝ) / 2) / 2)) *
@@ -536,11 +552,11 @@ private theorem eNorm_toLp_gaussian {c : ℝ} (hc : 0 < c) :
     abs_of_pos (inv_pos.2 (Real.sqrt_pos.2 hc)), Real.inv_sqrt_rpow_eq_rpow hc.le,
     ENNReal.toReal_ofNat]
 
-/-- **Scaling forces admissibility.** If the homogeneous Strichartz estimate
-`‖S(·) f‖_{L^q_t L^r_x} ≤ C ‖f‖₂` holds on the whole time line for every `f ∈ L²`, with
-`q, r ≠ 0`, then `(q, r)` lies on the admissible line `2/q + n/r = n/2`. Testing the estimate on
-the Gaussians `g_c`, the left side scales like `c^(-n/(2r) - 1/q)` and the right side like
-`c^(-n/4)`, and the two powers must agree. -/
+/-- *Scaling forces admissibility.* If the homogeneous Strichartz estimate
+$`\|S(\cdot) f\|_{L^q_t L^r_x} \le C \|f\|_2` holds on the whole time line for every $`f \in L^2`,
+with $`q, r \ne 0`, then $`(q, r)` lies on the admissible line $`2/q + n/r = n/2`. Testing the
+estimate on the Gaussians $`g_c`, the left side scales like $`c^{-n/(2r) - 1/q}` and the right side
+like $`c^{-n/4}`, and the two powers must agree. -/
 theorem two_mul_inv_add_finrank_mul_inv_eq_of_eLpNorm_schrodingerPropagator_le {q r : ℝ≥0∞}
     (hq : q ≠ 0) (hr : r ≠ 0) {C : ℝ≥0}
     (h : ∀ f : Lp ℂ 2 (volume : Measure E),
@@ -573,11 +589,12 @@ theorem two_mul_inv_add_finrank_mul_inv_eq_of_eLpNorm_schrodingerPropagator_le {
   rw [div_eq_mul_inv n r.toReal] at he
   linarith
 
-/-! ### The endpoint `r = ∞` -/
+/-! ### The endpoint $`r = \infty` -/
 
-/-- **The `L^q_t L^∞_x` norm of the evolved Gaussian at the endpoint `r = ∞`.** On the line
-`2/q = n/2`, that is `q n = 4`, the evolution of `g_c` has `∫ ‖S(t) g_c‖_∞^q dt = π / (4c)`.
-In dimension one this is the admissible pair `(4, ∞)`. -/
+/-- *The $`L^q_t L^{\infty}_x` norm of the evolved Gaussian at the endpoint $`r = \infty`.* On the
+line $`2/q = n/2`, that is $`q n = 4`, the evolution of $`g_c` has
+$`\int \|S(t) g_c\|_{\infty}^q \, dt = \pi / (4c)`. In dimension one this is the admissible pair
+$`(4, \infty)`. -/
 theorem eLpNorm_eLpNorm_schrodingerPropagator_toLp_gaussian_top {c : ℝ} (hc : 0 < c)
     {q : ℝ≥0∞} (hq : q.toReal * finrank ℝ E = 4) :
     eLpNorm (fun t ↦ eLpNorm (schrodingerPropagator ℂ t

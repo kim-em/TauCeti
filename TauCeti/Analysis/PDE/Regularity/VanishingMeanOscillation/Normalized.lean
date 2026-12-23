@@ -7,33 +7,40 @@ module
 
 public import TauCeti.Analysis.PDE.Regularity.SmallMeanOscillation.Normalized
 public import TauCeti.Analysis.PDE.Regularity.VanishingMeanOscillation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The VMO `W^{1,p}` estimates for coefficients of small mean oscillation, normalized by `λ`
+# The VMO $`W^{1,p}` estimates for coefficients of small mean oscillation, normalized by $`\lambda`
 
-The estimates of `TauCeti.Analysis.PDE.Regularity.VanishingMeanOscillation.Basic`, for weak
-solutions of `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` whose coefficients have small mean oscillation below a radius
-`r₀`, have constants and thresholds depending on `n`, `p`, `λ` and `Λ`. As in
-`TauCeti.Analysis.PDE.Regularity.SmallMeanOscillation.Normalized`, dividing `a` and `G` by `λ > 0`
-gives forms whose constant `C` and threshold `δ` depend on `λ` and `Λ` only through a bound
-`ratio` for `Λ / λ`, once the mean deviation is measured as `⨍_B ‖a - A‖ ≤ δ λ` and the datum `G`
-enters as `‖G‖_{Lᵖ} / λ`. The theorems of this file are these normalized forms, all in the
-namespace `TauCeti.PDE`:
+The estimates of {module}`TauCeti.Analysis.PDE.Regularity.VanishingMeanOscillation.Basic`, for weak
+solutions of $`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` whose coefficients have
+small mean oscillation below a radius $`r_0`, have constants and thresholds depending on $`n`, $`p`,
+$`\lambda` and $`\Lambda`. As in
+{module}`TauCeti.Analysis.PDE.Regularity.SmallMeanOscillation.Normalized`, dividing $`a` and $`G` by
+$`\lambda > 0` gives forms whose constant $`C` and threshold $`\delta` depend on $`\lambda` and
+$`\Lambda` only through a bound $`\mathrm{ratio}` for $`\Lambda / \lambda`, once the mean deviation
+is measured as $`\frac{1}{|B|}\int_B \|a - A\| \le \delta \lambda` and the datum $`G` enters as
+$`\|G\|_{L^p} / \lambda`. The theorems of this file are these normalized forms, all in the namespace
+TauCeti.PDE:
 
-* `exists_eLpNorm_gradient_ball_le_eLpNorm_two_of_setAverage_le_of_le_mul` and
-  `exists_eLpNorm_gradient_ball_le_eLpNorm_value_of_setAverage_le_of_le_mul`: the interior
-  estimates on a ball `B(x₀, R)` with `4R ≤ r₀`, with `‖G‖_{Lᵖ(B)} / λ` in place of
-  `‖G‖_{Lᵖ(B)}`;
-* `exists_eLpNorm_gradient_le_eLpNorm_value_of_setAverage_le_of_le_mul`: the
-  whole-space estimate `‖∇u‖_{Lᵖ} ≤ C (‖G‖_{Lᵖ} / λ + r₀⁻¹ ‖u‖_{Lᵖ})` for small mean oscillation
-  below `r₀`.
+* {forward (full := TauCeti.PDE.exists_eLpNorm_gradient_ball_le_eLpNorm_two_of_setAverage_le_of_le_mul)}`exists_eLpNorm_gradient_ball_le_eLpNorm_two_of_setAverage_le_of_le_mul`
+  and
+  {forward (full := TauCeti.PDE.exists_eLpNorm_gradient_ball_le_eLpNorm_value_of_setAverage_le_of_le_mul)}`exists_eLpNorm_gradient_ball_le_eLpNorm_value_of_setAverage_le_of_le_mul`:
+  the interior estimates on a ball $`B(x_0, R)` with $`4R \le r_0`, with $`\|G\|_{L^p(B)} / \lambda`
+  in place of $`\|G\|_{L^p(B)}`;
+* {forward (full := TauCeti.PDE.exists_eLpNorm_gradient_le_eLpNorm_value_of_setAverage_le_of_le_mul)}`exists_eLpNorm_gradient_le_eLpNorm_value_of_setAverage_le_of_le_mul`:
+  the whole-space estimate
+  $`\|\nabla u\|_{L^p} \le C \left(\|G\|_{L^p} / \lambda + r_0^{-1} \|u\|_{L^p}\right)` for small
+  mean oscillation below $`r_0`.
 
 ## References
 
-* N. V. Krylov, *Parabolic and elliptic equations with VMO coefficients*, Comm. Partial
-  Differential Equations **32** (2007), 453–475.
+* N. V. Krylov, _Parabolic and elliptic equations with VMO coefficients_, Comm. Partial
+  Differential Equations *32* (2007), 453–475.
 * G. Di Fazio, *Lᵖ estimates for divergence form elliptic equations with discontinuous
-  coefficients*, Boll. Un. Mat. Ital. A (7) **10** (1996), 409–420.
+  coefficients*, Boll. Un. Mat. Ital. A (7) *10* (1996), 409–420.
 -/
 
 public section
@@ -47,18 +54,21 @@ namespace PDE
 
 variable {n : ℕ}
 
-/-- **The interior `W^{1,p}` estimate for coefficients of small mean oscillation, normalized by the
-ellipticity constant.** Let `2 < p < ∞` and fix `ratio`. There are constants `C` and `δ > 0`,
-depending only on `n`, `p` and `ratio`, with the following property. Let `a` be a measurable
-coefficient matrix on `ℝ^{n+1}` bounded by `Λ`, with `Λ ≤ ratio · λ`, such that on every ball `B`
-of radius at most `r₀` some constant matrix `A`, uniformly elliptic with constants `λ, Λ`, has mean
-deviation `⨍_B ‖a - A‖ ≤ δ λ` from `a`. Let `u ∈ H¹(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly in
-`Ω`, let `B(x₀, R) ⊆ Ω` with `4 R ≤ r₀`, and let `u`, `∇u` and `G` lie in `Lᵖ(B(x₀, R))`. Then
+/-- *The interior $`W^{1,p}` estimate for coefficients of small mean oscillation, normalized by the
+ellipticity constant.* Let $`2 < p < \infty` and fix {lean}`ratio`. There are constants $`C` and
+$`\delta > 0`, depending only on {lean}`n`, {lean}`p` and {lean}`ratio`, with the following
+property. Let $`a` be a measurable coefficient matrix on $`\mathbb{R}^{n+1}` bounded by $`\Lambda`,
+with $`\Lambda \le \mathrm{ratio} \cdot \lambda`, such that on every ball $`B` of radius at most
+$`r_0` some constant matrix $`A`, uniformly elliptic with constants $`\lambda, \Lambda`, has mean
+deviation $`\frac{1}{|B|}\int_B \|a - A\| \le \delta \lambda` from $`a`. Let $`u \in H^1(\Omega)`
+solve $`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly in $`\Omega`, let
+$`B(x_0, R) \subseteq \Omega` with $`4 R \le r_0`, and let $`u`, $`\nabla u` and $`G` lie in
+$`L^p(B(x_0, R))`. Then
 
-`‖∇u‖_{Lᵖ(B(x₀, R/2))} ≤ C (‖G‖_{Lᵖ(B(x₀, R))} / λ + |B(x₀, R)|^(1/p - 1/2) ‖∇u‖_{L²(B(x₀, R))})`.
+$`\|\nabla u\|_{L^p(B(x_0, R/2))} \le C \left(\|G\|_{L^p(B(x_0, R))} / \lambda + |B(x_0, R)|^{1/p - 1/2} \|\nabla u\|_{L^2(B(x_0, R))}\right)`.
 
-Compare `TauCeti.PDE.exists_eLpNorm_gradient_ball_le_eLpNorm_two_of_setAverage_le`, whose constant
-and threshold depend on `λ` and `Λ` separately. -/
+Compare {name}`TauCeti.PDE.exists_eLpNorm_gradient_ball_le_eLpNorm_two_of_setAverage_le`, whose
+constant and threshold depend on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_eLpNorm_gradient_ball_le_eLpNorm_two_of_setAverage_le_of_le_mul {p : ℝ≥0∞}
     (hp : 2 < p) (hp_top : p ≠ ⊤) (ratio : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧
@@ -97,20 +107,22 @@ theorem exists_eLpNorm_gradient_ball_le_eLpNorm_two_of_setAverage_le_of_le_mul {
     hval hgrad (hG.const_smul lam⁻¹)
   rwa [eLpNorm_const_smul, Real.eNorm_of_nonneg (inv_nonneg.2 hlam.le)] at this
 
-/-- **The interior `W^{1,p}` estimate for coefficients of small mean oscillation, with the `Lᵖ`
-norm of `u` on the right, normalized by the ellipticity constant.** Let `2 < p < ∞` and fix
-`ratio`. There are constants `C` and `δ > 0`, depending only on `n`, `p` and `ratio`, with the
-following property. Let `a` be a measurable coefficient matrix on `ℝ^{n+1}` bounded by `Λ`, such
-that on every ball `B` of radius at most `r₀` some constant matrix `A`, uniformly elliptic with
-constants `λ, Λ`, has mean deviation `⨍_B ‖a - A‖ ≤ δ λ` from `a`. Let `u ∈ H¹(Ω)` solve
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly in `Ω`, let `B(x₀, 2R) ⊆ Ω` with `4 R ≤ r₀`, let `a` be uniformly
-elliptic with constants `λ ≤ Λ ≤ ratio · λ` on `B(x₀, 2R)`, and let `∇u` lie in `Lᵖ(B(x₀, R))`.
-Then
+/-- *The interior $`W^{1,p}` estimate for coefficients of small mean oscillation, with the $`L^p`
+norm of $`u` on the right, normalized by the ellipticity constant.* Let $`2 < p < \infty` and fix
+{lean}`ratio`. There are constants $`C` and $`\delta > 0`, depending only on {lean}`n`, {lean}`p`
+and {lean}`ratio`, with the following property. Let $`a` be a measurable coefficient matrix on
+$`\mathbb{R}^{n+1}` bounded by $`\Lambda`, such that on every ball $`B` of radius at most $`r_0`
+some constant matrix $`A`, uniformly elliptic with constants $`\lambda, \Lambda`, has mean deviation
+$`\frac{1}{|B|}\int_B \|a - A\| \le \delta \lambda` from $`a`. Let $`u \in H^1(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly in $`\Omega`, let
+$`B(x_0, 2R) \subseteq \Omega` with $`4 R \le r_0`, let $`a` be uniformly elliptic with constants
+$`\lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda` on $`B(x_0, 2R)`, and let $`\nabla u` lie in
+$`L^p(B(x_0, R))`. Then
 
-`‖∇u‖_{Lᵖ(B(x₀, R/2))} ≤ C (‖G‖_{Lᵖ(B(x₀, 2R))} / λ + R⁻¹ ‖u‖_{Lᵖ(B(x₀, 2R))})`.
+$`\|\nabla u\|_{L^p(B(x_0, R/2))} \le C \left(\|G\|_{L^p(B(x_0, 2R))} / \lambda + R^{-1} \|u\|_{L^p(B(x_0, 2R))}\right)`.
 
-Compare `TauCeti.PDE.exists_eLpNorm_gradient_ball_le_eLpNorm_value_of_setAverage_le`, whose
-constant and threshold depend on `λ` and `Λ` separately. -/
+Compare {name}`TauCeti.PDE.exists_eLpNorm_gradient_ball_le_eLpNorm_value_of_setAverage_le`, whose
+constant and threshold depend on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_eLpNorm_gradient_ball_le_eLpNorm_value_of_setAverage_le_of_le_mul {p : ℝ≥0∞}
     (hp : 2 < p) (hp_top : p ≠ ⊤) (ratio : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧
@@ -147,18 +159,21 @@ theorem exists_eLpNorm_gradient_ball_le_eLpNorm_value_of_setAverage_le_of_le_mul
     hgrad
   rwa [eLpNorm_const_smul, Real.eNorm_of_nonneg (inv_nonneg.2 hlam.le)] at this
 
-/-- **The `W^{1,p}` estimate on `ℝ^{n+1}` for coefficients of small mean oscillation below a
-radius, normalized by the ellipticity constant.** Let `2 < p < ∞` and fix `ratio`. There are
-constants `C` and `δ > 0`, depending only on `n`, `p` and `ratio`, with the following property.
-Let `a` be a measurable coefficient matrix on `ℝ^{n+1}`, uniformly elliptic with constants
-`λ ≤ Λ ≤ ratio · λ`, such that on every ball `B` of radius at most `r₀ > 0` some constant matrix
-`A`, uniformly elliptic with the same constants, has mean deviation `⨍_B ‖a - A‖ ≤ δ λ` from `a`.
-Then every `u ∈ H¹(ℝ^{n+1})` solving `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly, with `∇u ∈ Lᵖ`, satisfies
+/-- *The $`W^{1,p}` estimate on $`\mathbb{R}^{n+1}` for coefficients of small mean oscillation below
+a radius, normalized by the ellipticity constant.* Let $`2 < p < \infty` and fix {lean}`ratio`.
+There are constants $`C` and $`\delta > 0`, depending only on {lean}`n`, {lean}`p` and
+{lean}`ratio`, with the following property. Let $`a` be a measurable coefficient matrix on
+$`\mathbb{R}^{n+1}`, uniformly elliptic with constants
+$`\lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda`, such that on every ball $`B` of radius at
+most $`r_0 > 0` some constant matrix $`A`, uniformly elliptic with the same constants, has mean
+deviation $`\frac{1}{|B|}\int_B \|a - A\| \le \delta \lambda` from $`a`. Then every
+$`u \in H^1(\mathbb{R}^{n+1})` solving $`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G`
+weakly, with $`\nabla u \in L^p`, satisfies
 
-`‖∇u‖_{Lᵖ} ≤ C (‖G‖_{Lᵖ} / λ + r₀⁻¹ ‖u‖_{Lᵖ})`.
+$`\|\nabla u\|_{L^p} \le C \left(\|G\|_{L^p} / \lambda + r_0^{-1} \|u\|_{L^p}\right)`.
 
-Compare `TauCeti.PDE.exists_eLpNorm_gradient_le_eLpNorm_value_of_setAverage_le`, whose constant
-and threshold depend on `λ` and `Λ` separately. -/
+Compare {name}`TauCeti.PDE.exists_eLpNorm_gradient_le_eLpNorm_value_of_setAverage_le`, whose
+constant and threshold depend on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_eLpNorm_gradient_le_eLpNorm_value_of_setAverage_le_of_le_mul {p : ℝ≥0∞}
     (hp : 2 < p) (hp_top : p ≠ ⊤) (ratio : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧

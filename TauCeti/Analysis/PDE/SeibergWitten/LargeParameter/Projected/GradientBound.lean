@@ -10,81 +10,83 @@ public import TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.Projected.Remain
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Derivative.Projected
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian.DifferentialOperator
 
+set_option doc.verso true
+
 /-!
 # Taubes's gradient bound for the projected system of the vector equation
 
 On a symplectic four-manifold Taubes writes the normalized spinor of a solution of the
-large-parameter Seiberg–Witten equations as `χ = φ + β`, with `φ = P χ` on the canonical line and
-`β = χ - P χ` on its orthogonal complement, for a smooth field `P` of orthogonal projections. The
-Dirac and curvature equations give the vector equation
+large-parameter Seiberg–Witten equations as $`\chi = \varphi + \beta`, with $`\varphi = P \chi` on
+the canonical line and $`\beta = \chi - P \chi` on its orthogonal complement, for a smooth field
+$`P` of orthogonal projections. The Dirac and curvature equations give the vector equation
 
-`∇*∇χ + (r / 4) (|χ|² - 1) χ + (r / 2) β + ρ = 0`
+$`\nabla^*\nabla\chi + (r / 4) (|\chi|^2 - 1) \chi + (r / 2) \beta + \rho = 0`
 
-(`TauCeti.SeibergWitten.norm_roughLaplacian_add_smul_add_smul_le_of_diracOperator_eq_zero`), and in
-the projected connection `∇ᴾ = ∇ + (∇P)(1 - 2P)` (`CovariantDerivative.projected`) it splits into
-Taubes's coupled Ginzburg–Landau system
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.SolutionBounds")}`TauCeti.SeibergWitten.norm_roughLaplacian_add_smul_add_smul_le_of_diracOperator_eq_zero`),
+and in the projected connection $`\nabla^P = \nabla + (\nabla P)(1 - 2P)`
+({name}`CovariantDerivative.projected`) it splits into Taubes's coupled Ginzburg–Landau system
 
-`∇ᴾ*∇ᴾφ = (r / 4) (1 - |φ|² - |β|²) φ + 𝔞`,   `∇ᴾ*∇ᴾβ + (r / 4) (1 + |φ|² + |β|²) β = 𝔟`.
+$`\nabla^{P*}\nabla^P\varphi = (r / 4) (1 - |\varphi|^2 - |\beta|^2) \varphi + \mathfrak{a}`,
+$`\nabla^{P*}\nabla^P\beta + (r / 4) (1 + |\varphi|^2 + |\beta|^2) \beta = \mathfrak{b}`.
 
 Among Taubes's coarse a priori estimates is the gradient bound
 
-`|∇ᴾφ|² + r |∇ᴾβ|² ≤ C' r w₊ + C'`,   `w₊ = max (1 - |φ|²) 0`,
+$`|\nabla^P\varphi|^2 + r |\nabla^P\beta|^2 \le C' r w_+ + C'`,   $`w_+ = \max(1 - |\varphi|^2, 0)`,
 
-with `C'` independent of `r` and of the solution. The maximum-principle argument
-(`TauCeti.SeibergWitten.innerCovariantDerivative_self_add_mul_innerCovariantDerivative_self_le`)
-takes as hypotheses bounds on the remainders `𝔞`, `𝔟` and their first derivatives, and bounds on
-the curvature of the connections of the two components and on its divergence. This file derives
-all of these for the projected system of the vector equation, so that the gradient bound holds
-for its solutions (`
-innerCovariantDerivative_self_add_mul_innerCovariantDerivative_self_le_of_roughLaplacian_add_eq_zero
-`, in the namespace `TauCeti.SeibergWitten`).
-The hypotheses that remain concern the connection `∇` of the whole spinor bundle, the field `P`
-and the forcing `ρ`, besides Taubes's coarse bounds `|φ|² + |β|² ≤ 1 + C / r` and
-`|β|² ≤ (C / r) w₊ + C / r²`
-(`TauCeti.SeibergWitten.norm_sq_le_one_add_div_of_diracOperator_eq_zero`,
-`TauCeti.SeibergWitten.norm_sub_sq_le_div_mul_one_sub_add_div_sq_of_diracOperator_eq_zero`):
+with $`C'` independent of $`r` and of the solution. The maximum-principle argument
+({name}`TauCeti.SeibergWitten.innerCovariantDerivative_self_add_mul_innerCovariantDerivative_self_le`)
+takes as hypotheses bounds on the remainders $`\mathfrak{a}`, $`\mathfrak{b}` and their first
+derivatives, and bounds on the curvature of the connections of the two components and on its
+divergence. This file derives all of these for the projected system of the vector equation, so that
+the gradient bound holds for its solutions
+({forward}`TauCeti.SeibergWitten.innerCovariantDerivative_self_add_mul_innerCovariantDerivative_self_le_of_roughLaplacian_add_eq_zero`,
+in the namespace TauCeti.SeibergWitten). The hypotheses that remain concern the connection $`\nabla`
+of the whole spinor bundle, the field $`P` and the forcing $`\rho`, besides Taubes's coarse bounds
+$`|\varphi|^2 + |\beta|^2 \le 1 + C / r` and $`|\beta|^2 \le (C / r) w_+ + C / r^2`
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.SolutionBounds")}`TauCeti.SeibergWitten.norm_sq_le_one_add_div_of_diracOperator_eq_zero`,
+{name (scope := "TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.SolutionBounds")}`TauCeti.SeibergWitten.norm_sub_sq_le_div_mul_one_sub_add_div_sq_of_diracOperator_eq_zero`):
 
 * the remainders are bounded by
-  `TauCeti.SeibergWitten.norm_roughLaplacian_projected_sub_smul_le_canonical` and its
+  {name}`TauCeti.SeibergWitten.norm_roughLaplacian_projected_sub_smul_le_canonical` and its
   complementary version, and their projected derivatives by
-  `TauCeti.SeibergWitten.norm_projected_roughLaplacian_projected_sub_smul_le_canonical` and its
-  complementary version, from bounds on `P`, `ρ` and their derivatives;
-* the curvature of `∇ᴾ` is that of `∇` up to the quadratic term `[∇P, ∇P]` of the Gauss equation
-  (`CovariantDerivative.norm_curvatureTensor_projected_le`), so it is `O(r)` when the curvature
-  of `∇` is;
-* the divergence `∑ᵢ (∇ᴾ_{eᵢ} Rᴾ)(·, eᵢ)` of the curvature of `∇ᴾ` on each summand is that of
-  `∇` up to terms of order `|R| |∇P| + |∇P| |∇∇P|`
-  (`CovariantDerivative.norm_sum_derivCurvatureTensor_projected_le_of_apply_eq_self`,
-  `CovariantDerivative.norm_sum_derivCurvatureTensor_projected_le_of_apply_eq_zero`).
+  {name}`TauCeti.SeibergWitten.norm_projected_roughLaplacian_projected_sub_smul_le_canonical` and
+  its complementary version, from bounds on $`P`, $`\rho` and their derivatives;
+* the curvature of $`\nabla^P` is that of $`\nabla` up to the quadratic term $`[\nabla P, \nabla P]`
+  of the Gauss equation ({name}`CovariantDerivative.norm_curvatureTensor_projected_le`), so it is
+  $`O(r)` when the curvature of $`\nabla` is;
+* the divergence $`\sum_i (\nabla^P_{e_i} R^P)(\cdot, e_i)` of the curvature of $`\nabla^P` on each
+  summand is that of $`\nabla` up to terms of order $`|R| |\nabla P| + |\nabla P| |\nabla\nabla P|`
+  ({name}`CovariantDerivative.norm_sum_derivCurvatureTensor_projected_le_of_apply_eq_self`,
+  {name}`CovariantDerivative.norm_sum_derivCurvatureTensor_projected_le_of_apply_eq_zero`).
 
-All background quantities are bounded by one constant `c`: `|∇P|`, the second covariant
-derivative `∇∇P`, `|∇*∇P|`, `|∇(∇*∇P)|`, the Riemann curvature and the ratio `|ρ| / |χ|`, while
-`|∇ρ| ≤ c (|∇ᴾφ| + |∇ᴾβ| + |φ| + |β|)`, the curvature of `∇` is at most `c r` and its divergence
-at most `c r (|∇ᴾφ| + |∇ᴾβ| + 1)`. The gradient bound then holds with the explicit constant
-`C' = 150 (1 + c' + 4 n² (1 + c') (1 + (1 + C)²) + C)⁵`, `c' = 100 (n + 1) (1 + C) (1 + 6 c)³`,
-`n = dim M`, independent of `r` and of the solution.
+All background quantities are bounded by one constant $`c`: $`|\nabla P|`, the second covariant
+derivative $`\nabla\nabla P`, $`|\nabla\cdot\nabla P|`, $`|\nabla(\nabla\cdot\nabla P)|`, the
+Riemann curvature and the ratio $`|\rho| / |\chi|`, while
+$`|\nabla\rho| \le c (|\nabla^P\varphi| + |\nabla^P\beta| + |\varphi| + |\beta|)`, the curvature of
+$`\nabla` is at most $`c r` and its divergence at most
+$`c r (|\nabla^P\varphi| + |\nabla^P\beta| + 1)`. The gradient bound then holds with the explicit
+constant $`C' = 150 (1 + c' + 4 n^2 (1 + c') (1 + (1 + C)^2) + C)^5`,
+$`c' = 100 (n + 1) (1 + C) (1 + 6 c)^3`, $`n = \dim M`, independent of $`r` and of the solution.
 
-On a symplectic four-manifold the connection `∇` is the spin connection of `A = A₀ + 2a`, whose
-curvature is that of the canonical connection plus the curvature of `a` acting by `i`
-(`CovariantDerivative.curvatureTensor_addOneForm_smulRightOneForm_of_hom_eq_zero`). The bounds on
-the curvature of `a` and on its divergence, which the curvature equation controls through
-`d_∇^* F = 2 d_∇^* F⁺`
-(`CovariantDerivative.IsMetricCompatible.sum_derivCurvatureTensor_eq_two_smul_sum_hom_hom`), are
-not derived here.
+On a symplectic four-manifold the connection $`\nabla` is the spin connection of $`A = A_0 + 2a`,
+whose curvature is that of the canonical connection plus the curvature of $`a` acting by $`i`
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.ScalarOneForm")}`CovariantDerivative.curvatureTensor_addOneForm_smulRightOneForm_of_hom_eq_zero`).
+The bounds on the curvature of $`a` and on its divergence, which the curvature equation controls
+through $`d_\nabla^* F = 2 d_\nabla^* F^+`
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Derivative.SelfDual")}`CovariantDerivative.IsMetricCompatible.sum_derivCurvatureTensor_eq_two_smul_sum_hom_hom`),
+are not derived here.
 
 ## Main results
 
-* `
-innerCovariantDerivative_self_add_mul_innerCovariantDerivative_self_le_of_roughLaplacian_add_eq_zero
-`:
-  Taubes's gradient bound `|∇ᴾφ|² + r |∇ᴾβ|² ≤ C' r w₊ + C'` for the components of a solution of
-  the vector equation.
+* {forward}`TauCeti.SeibergWitten.innerCovariantDerivative_self_add_mul_innerCovariantDerivative_self_le_of_roughLaplacian_add_eq_zero`:
+  Taubes's gradient bound $`|\nabla^P\varphi|^2 + r |\nabla^P\beta|^2 \le C' r w_+ + C'` for the
+  components of a solution of the vector equation.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 2.
-* C. H. Taubes, *The Seiberg–Witten equations and the Weinstein conjecture*, Geom. Topol. 11
+* C. H. Taubes, _The Seiberg–Witten equations and the Weinstein conjecture_, Geom. Topol. 11
   (2007), 2117–2202, Section 2.
 -/
 
@@ -114,8 +116,8 @@ local notation "∇ᵀ" => CovariantDerivative.leviCivitaConnection I M
 
 /-! ### Arithmetic -/
 
-/-- The common majorant of the constants: `(n + 1) (1 + 18 c + 108 c²)` is at most
-`c' = 100 (n + 1) S (1 + 6 c)³` for `S ≥ 1`. -/
+/-- The common majorant of the constants: $`(n + 1) (1 + 18 c + 108 c^2)` is at most
+$`c' = 100 (n + 1) S (1 + 6 c)^3` for $`S \ge 1`. -/
 private theorem le_gradientConst {n c S : ℝ} (hn : 0 ≤ n) (hc : 0 ≤ c) (hS : 1 ≤ S) :
     (n + 1) * (1 + 18 * c + 108 * c ^ 2) ≤ 100 * (n + 1) * S * (1 + 6 * c) ^ 3 := by
   have h1 : 1 + 18 * c + 108 * c ^ 2 ≤ (1 + 6 * c) ^ 3 := by nlinarith [pow_nonneg hc 3]
@@ -125,25 +127,25 @@ private theorem le_gradientConst {n c S : ℝ} (hn : 0 ≤ n) (hc : 0 ≤ c) (hS
     _ ≤ (n + 1) * (100 * S * (1 + 6 * c) ^ 3) := by gcongr
     _ = 100 * (n + 1) * S * (1 + 6 * c) ^ 3 := by ring
 
-/-- The constant of the remainder bounds is dominated by `c' = 100 (n + 1) S (1 + 6 c)³`. -/
+/-- The constant of the remainder bounds is dominated by $`c' = 100 (n + 1) S (1 + 6 c)^3`. -/
 private theorem remainder_const_le {n c S : ℝ} (hn : 0 ≤ n) (hc : 0 ≤ c) (hS : 1 ≤ S) :
     2 * n * c + 2 * n * c ^ 2 + c + c ≤ 100 * (n + 1) * S * (1 + 6 * c) ^ 3 := by
   nlinarith [le_gradientConst hn hc hS, mul_nonneg hn hc, mul_nonneg hn (sq_nonneg c)]
 
-/-- The constant `c + 6 n c²` of the curvature and divergence bounds is dominated by `c'`. -/
+/-- The constant $`c + 6 n c^2` of the curvature and divergence bounds is dominated by $`c'`. -/
 private theorem divergence_const_le {n c S : ℝ} (hn : 0 ≤ n) (hc : 0 ≤ c) (hS : 1 ≤ S) :
     c + 6 * n * c ^ 2 ≤ 100 * (n + 1) * S * (1 + 6 * c) ^ 3 := by
   nlinarith [le_gradientConst hn hc hS, mul_nonneg hn hc, mul_nonneg hn (sq_nonneg c)]
 
-/-- The constant of the curvature bound: `c r + 2 c² ≤ c' r` for `r ≥ 1`. -/
+/-- The constant of the curvature bound: $`c r + 2 c^2 \le c' r` for $`r \ge 1`. -/
 private theorem curvature_const_le {n c S r : ℝ} (hn : 0 ≤ n) (hc : 0 ≤ c) (hS : 1 ≤ S)
     (hr : 1 ≤ r) : c * r + 2 * c ^ 2 ≤ 100 * (n + 1) * S * (1 + 6 * c) ^ 3 * r := by
   have h : c + 2 * c ^ 2 ≤ 100 * (n + 1) * S * (1 + 6 * c) ^ 3 := by
     nlinarith [le_gradientConst hn hc hS, mul_nonneg hn hc, mul_nonneg hn (sq_nonneg c)]
   nlinarith [mul_le_mul_of_nonneg_left hr (sq_nonneg c)]
 
-/-- The constant of the divergence bound on a component of norm at most `S`:
-`(c + 6 n c²) a ≤ c'` for `0 ≤ a ≤ S`. -/
+/-- The constant of the divergence bound on a component of norm at most {lean}`S`:
+$`(c + 6 n c^2) a \le c'` for $`0 \le a \le S`. -/
 private theorem divergence_mul_le {n c S a : ℝ} (hn : 0 ≤ n) (hc : 0 ≤ c) (ha : 0 ≤ a)
     (haS : a ≤ S) : (c + 6 * n * c ^ 2) * a ≤ 100 * (n + 1) * S * (1 + 6 * c) ^ 3 := by
   have h₁ : c + 6 * n * c ^ 2 ≤ (n + 1) * (1 + 6 * c) ^ 3 := by
@@ -154,8 +156,8 @@ private theorem divergence_mul_le {n c S a : ℝ} (hn : 0 ≤ n) (hc : 0 ≤ c) 
     positivity
   exact (mul_le_mul h₁ haS ha (by positivity)).trans (by nlinarith)
 
-/-- The derivative bounds of the remainders: with norms of the components at most `S ≥ 1`, the sum
-`h + d₁ + d₂ + |φ| + |β|` is at most `2 S (h + d₁ + d₂ + 1)`. -/
+/-- The derivative bounds of the remainders: with norms of the components at most $`S \ge 1`, the
+sum $`h + d_1 + d_2 + |\varphi| + |\beta|` is at most $`2 S (h + d_1 + d_2 + 1)`. -/
 private theorem remainder_derivative_le {n c S h d₁ d₂ m₁ m₂ T : ℝ} (hn : 0 ≤ n) (hc : 0 ≤ c)
     (hS : 1 ≤ S) (hh : 0 ≤ h) (hd₁ : 0 ≤ d₁) (hd₂ : 0 ≤ d₂) (hm₁ : m₁ ≤ S) (hm₂ : m₂ ≤ S)
     (hT : T ≤ 50 * (n + 1) * (1 + c + c + c + c + c + c) ^ 3 * (h + d₁ + d₂ + m₁ + m₂)) :
@@ -166,7 +168,7 @@ private theorem remainder_derivative_le {n c S h d₁ d₂ m₁ m₂ T : ℝ} (h
     _ = 100 * (n + 1) * S * (1 + 6 * c) ^ 3 * (h + d₁ + d₂ + 1) := by ring
 
 /-- The remainder bounds and their derivative bounds, with constants collected into
-`c' = 100 (n + 1) S (1 + 6 c)³` when both components have norm at most `S ≥ 1`. -/
+$`c' = 100 (n + 1) S (1 + 6 c)^3` when both components have norm at most $`S \ge 1`. -/
 private theorem remainder_le {n c S X A h d₁ d₂ m₁ m₂ B : ℝ} (hn : 0 ≤ n) (hc : 0 ≤ c)
     (hS : 1 ≤ S) (hX : 0 ≤ X) (hh : 0 ≤ h) (hd₁ : 0 ≤ d₁) (hd₂ : 0 ≤ d₂) (hm₁ : m₁ ≤ S)
     (hm₂ : m₂ ≤ S) (hA : A ≤ (2 * n * c + 2 * n * c ^ 2 + c + c) * X)
@@ -176,8 +178,8 @@ private theorem remainder_le {n c S X A h d₁ d₂ m₁ m₂ B : ℝ} (hn : 0 �
   ⟨hA.trans (mul_le_mul_of_nonneg_right (remainder_const_le hn hc hS) hX),
     remainder_derivative_le hn hc hS hh hd₁ hd₂ hm₁ hm₂ hB⟩
 
-/-- The divergence bound for one component: if `T ≤ c r (d + 1) a + n (2 (c r) c + 4 c c) a`
-with `r ≥ 1`, then `T ≤ (c + 6 n c²) a (r (d + 1))`. -/
+/-- The divergence bound for one component: if $`T \le c r (d + 1) a + n (2 (c r) c + 4 c c) a`
+with $`r \ge 1`, then $`T \le (c + 6 n c^2) a (r (d + 1))`. -/
 private theorem divergence_le {n c r d a T : ℝ} (hn : 0 ≤ n) (hr : 1 ≤ r)
     (hd : 0 ≤ d) (ha : 0 ≤ a)
     (hT : T ≤ c * r * (d + 1) * 1 * a + n * (2 * (c * r) * c + 4 * c * c) * 1 * a) :
@@ -194,9 +196,10 @@ private theorem divergence_le {n c r d a T : ℝ} (hn : 0 ≤ n) (hr : 1 ≤ r)
 /-! ### The hypotheses of the gradient bound -/
 
 omit [IsContMDiffRiemannianBundle I ∞ F V] in
-/-- The remainder `𝔞 = ∇ᴾ*∇ᴾφ - (r / 4) (1 - |φ|² - |β|²) φ` of the canonical component and its
-projected derivative, with the constant `c' = 100 (n + 1) (1 + C) (1 + 6 c)³` of the gradient
-bound. -/
+/-- The remainder
+$`\mathfrak{a} = \nabla^{P*}\nabla^P\varphi - (r / 4) (1 - |\varphi|^2 - |\beta|^2) \varphi` of the
+canonical component and its projected derivative, with the constant
+$`c' = 100 (n + 1) (1 + C) (1 + 6 c)^3` of the gradient bound. -/
 private theorem remainder_canonical_le
     (hP : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] F)) ∞
       (fun y ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun z ↦ V z →L[ℝ] V z) y (P y)))
@@ -240,9 +243,10 @@ private theorem remainder_canonical_le
       (hρ₀ y) hc (hρ₁ y))
 
 omit [IsContMDiffRiemannianBundle I ∞ F V] in
-/-- The remainder `𝔟 = ∇ᴾ*∇ᴾβ + (r / 4) (1 + |φ|² + |β|²) β` of the complementary component and
-its projected derivative, with the constant `c' = 100 (n + 1) (1 + C) (1 + 6 c)³` of the gradient
-bound. -/
+/-- The remainder
+$`\mathfrak{b} = \nabla^{P*}\nabla^P\beta + (r / 4) (1 + |\varphi|^2 + |\beta|^2) \beta` of the
+complementary component and its projected derivative, with the constant
+$`c' = 100 (n + 1) (1 + C) (1 + 6 c)^3` of the gradient bound. -/
 private theorem remainder_complement_le
     (hP : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] F)) ∞
       (fun y ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun z ↦ V z →L[ℝ] V z) y (P y)))
@@ -287,9 +291,10 @@ private theorem remainder_complement_le
 
 omit [IsContMDiffRiemannianBundle I ∞ F V] in
 /-- The divergence of the curvature of the projected connection, on either summand: if the
-divergence of the curvature of `∇` is at most `c r (d + 1) |u| |s|`, its curvature at most `c r`,
-and `|∇P| ≤ c`, `|(∇_u ∇P)(w)| ≤ c |u| |w|`, then for `a` in the image or the kernel of `P`,
-`|∑ᵢ (∇ᴾ_{eᵢ} Rᴾ)(eⱼ, eᵢ) a| ≤ (c + 6 n c²) |a| (r (d + 1))` when `r ≥ 1`. -/
+divergence of the curvature of $`\nabla` is at most $`c r (d + 1) |u| |s|`, its curvature at most
+$`c r`, and $`|\nabla P| \le c`, $`|(\nabla_u \nabla P)(w)| \le c |u| |w|`, then for {lean}`a` in
+the image or the kernel of {lean}`P`,
+$`|\sum_i (\nabla^P_{e_i} R^P)(e_j, e_i) a| \le (c + 6 n c^2) |a| (r (d + 1))` when $`r \ge 1`. -/
 private theorem norm_sum_derivCurvatureTensor_projected_le
     (hP : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] F)) ∞
       (fun y ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun z ↦ V z →L[ℝ] V z) y (P y)))
@@ -326,25 +331,29 @@ private theorem norm_sum_derivCurvatureTensor_projected_le
   rw [hb] at hD'
   exact divergence_le (Nat.cast_nonneg _) hr hd (norm_nonneg _) (h.trans (add_le_add_left hD' _))
 
-/-- **Taubes's gradient bound for the projected system of the vector equation.** On a compact
-boundaryless Riemannian manifold, let `∇` be a smooth metric connection on a Riemannian vector
-bundle, `P` a smooth field of orthogonal projections and `χ = φ + β` with `P φ = φ`, `P β = 0`
-a smooth solution of
+/-- *Taubes's gradient bound for the projected system of the vector equation.* On a compact
+boundaryless Riemannian manifold, let $`\nabla` be a smooth metric connection on a Riemannian vector
+bundle, {lean}`P` a smooth field of orthogonal projections and $`\chi = \varphi + \beta` with
+$`P \varphi = \varphi`, $`P \beta = 0` a smooth solution of
 
-`∇*∇χ + (r / 4) (|χ|² - 1) χ + (r / 2) β + ρ = 0`
+$`\nabla^*\nabla\chi + (r / 4) (|\chi|^2 - 1) \chi + (r / 2) \beta + \rho = 0`
 
-for `r ≥ 1`, with the Levi-Civita connection on the tangent bundle. Suppose that everywhere
-`|∇P| ≤ c`, `|(∇_u ∇P)(w)| ≤ c |u| |w|`, `|∇*∇P| ≤ c`, `|∇(∇*∇P)| ≤ c`, the Riemann curvature
-is at most `c`, `|ρ| ≤ c |χ|` and `|∇ρ| ≤ c (|∇ᴾφ| + |∇ᴾβ| + |φ| + |β|)`, that the curvature `R`
-of `∇` is at most `c r` and its divergence satisfies
-`|∑ᵢ (∇_{eᵢ} R)(u, eᵢ) s| ≤ c r (|∇ᴾφ| + |∇ᴾβ| + 1) |u| |s|`, and that Taubes's coarse bounds
-`|φ|² + |β|² ≤ 1 + C / r` and `|β|² ≤ (C / r) w₊ + C / r²` hold, `w₊ = max (1 - |φ|²) 0`. Then,
-for the projected connection `∇ᴾ` and the Hilbert–Schmidt norms,
+for $`r \ge 1`, with the Levi-Civita connection on the tangent bundle. Suppose that everywhere
+$`|\nabla P| \le c`, $`|(\nabla_u \nabla P)(w)| \le c |u| |w|`, $`|\nabla\cdot\nabla P| \le c`,
+$`|\nabla(\nabla\cdot\nabla P)| \le c`, the Riemann curvature is at most {lean}`c`,
+$`|\rho| \le c |\chi|` and
+$`|\nabla\rho| \le c (|\nabla^P\varphi| + |\nabla^P\beta| + |\varphi| + |\beta|)`, that the
+curvature $`R` of $`\nabla` is at most $`c r` and its divergence satisfies
+$`|\sum_i (\nabla_{e_i} R)(u, e_i) s| \le c r (|\nabla^P\varphi| + |\nabla^P\beta| + 1) |u| |s|`,
+and that Taubes's coarse bounds $`|\varphi|^2 + |\beta|^2 \le 1 + C / r` and
+$`|\beta|^2 \le (C / r) w_+ + C / r^2` hold, $`w_+ = \max(1 - |\varphi|^2, 0)`. Then, for the
+projected connection $`\nabla^P` and the Hilbert–Schmidt norms,
 
-`|∇ᴾφ|² + r |∇ᴾβ|² ≤ C' r w₊ + C'`
+$`|\nabla^P\varphi|^2 + r |\nabla^P\beta|^2 \le C' r w_+ + C'`
 
-everywhere, with `C' = 150 (1 + c' + 4 n² (1 + c') (1 + (1 + C)²) + C)⁵`,
-`c' = 100 (n + 1) (1 + C) (1 + 6 c)³` and `n = dim M`, independent of `r` and of the solution. -/
+everywhere, with $`C' = 150 (1 + c' + 4 n^2 (1 + c') (1 + (1 + C)^2) + C)^5`,
+$`c' = 100 (n + 1) (1 + C) (1 + 6 c)^3` and $`n = \dim M`, independent of {lean}`r` and of the
+solution. -/
 theorem
 innerCovariantDerivative_self_add_mul_innerCovariantDerivative_self_le_of_roughLaplacian_add_eq_zero
     [CompactSpace M] [I.Boundaryless] (hcov : cov.IsMetricCompatible)

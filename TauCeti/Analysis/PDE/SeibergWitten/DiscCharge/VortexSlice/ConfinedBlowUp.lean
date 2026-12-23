@@ -9,86 +9,92 @@ public import TauCeti.Analysis.PDE.SeibergWitten.DiscCharge.VortexSlice.Converge
 public import TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.ConfinedBlowUp
 import TauCeti.Analysis.Calculus.Equicontinuity
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Newton variance of the slices of confined blow-ups
 
 In Taubes's analysis of Seiberg–Witten solutions near a pseudoholomorphic curve, the slices of the
-cutoff current `Θ = i F_a + d(χ(|α|²) τ)` on the normal discs of the curve, dilated by the normal
-scale, have Newton polynomials whose roots locate the local branches of the limiting curve. The
-compact moment lemma (`TauCeti.SeibergWitten.exists_forall_abs_setIntegral_mul_sub_sum_roots_le`)
-needs the Newton variance `∫ |P(W)|² dμ⁺` of the slices to be small. This file proves that it tends
-to zero for the solutions whose blow-ups at the vortex scale `h = (2 r)^(-1/2)` are confined: first
-on normal discs where the solutions are eventually in the vacuum `|α|² > c₀` outside a fixed
-blown-up radius, then, deriving that vacuum condition, on every normal disc that is small
-compared with balls about the centres on which localization and confinement hold.
+cutoff current $`\Theta = i F_a + d(\chi(|\alpha|^2) \tau)` on the normal discs of the curve,
+dilated by the normal scale, have Newton polynomials whose roots locate the local branches of the
+limiting curve. The compact moment lemma
+({name}`TauCeti.SeibergWitten.exists_forall_abs_setIntegral_mul_sub_sum_roots_le`) needs the Newton
+variance $`\int |P(W)|^2 \, d\mu^+` of the slices to be small. This file proves that it tends to
+zero for the solutions whose blow-ups at the vortex scale $`h = (2 r)^{-1/2}` are confined: first on
+normal discs where the solutions are eventually in the vacuum $`|\alpha|^2 > c_0` outside a fixed
+blown-up radius, then, deriving that vacuum condition, on every normal disc that is small compared
+with balls about the centres on which localization and confinement hold.
 
-* **The cutoff current of a pulled-back vortex.** On `V = ℂ_base × ℂ_normal`, the pullback
-  `(b_ξ ∘ z, α_ξ ∘ z)` of a plane vortex `ξ` along the normal coordinate `z`
-  (`TauCeti.SeibergWitten.normalConnection`) is the pullback of the plane pair
-  `(TauCeti.Vortex.connectionForm ξ, TauCeti.Vortex.sectionValue ξ)` by the linear map `z`
-  (`TauCeti.SeibergWitten.normalConnection_eq_compContinuousLinearMap`), so its cutoff current is
-  the pullback of the cutoff current of `ξ`
-  (`TauCeti.SeibergWitten.cutoffCurrent_normalConnection`).
-  The cutoff current is gauge invariant, so on an affine disc `w ↦ c + L w` the slice of the gauge
-  transform `(b_ξ ∘ z - Im (g⁻¹ dg), g · (α_ξ ∘ z))` is the cutoff current of `ξ` at `z(c + L w)`
-  on `(z(L 1), z(L i))`
-  (`TauCeti.SeibergWitten.sliceDensity_normalConnection_sub_phaseForm_mul`). On a normal disc, with
-  `z(c) = 0` and `z ∘ L = id`, this is the plane-vortex slice `Θ_w(1, i)`.
-* **Pairs converging to such a limit.** If pairs on `V` converge with their first derivatives,
+* *The cutoff current of a pulled-back vortex.* On
+  $`V = \mathbb{C}_{\mathrm{base}} \times \mathbb{C}_{\mathrm{normal}}`, the pullback
+  $`(b_{\xi} \circ z, \alpha_{\xi} \circ z)` of a plane vortex $`\xi` along the normal coordinate
+  $`z` ({name}`TauCeti.SeibergWitten.normalConnection`) is the pullback of the plane pair
+  {forward_lean}`(TauCeti.Vortex.connectionForm ξ, TauCeti.Vortex.sectionValue ξ)` by the linear map
+  $`z` ({forward}`TauCeti.SeibergWitten.normalConnection_eq_compContinuousLinearMap`), so its cutoff
+  current is the pullback of the cutoff current of $`\xi`
+  ({forward}`TauCeti.SeibergWitten.cutoffCurrent_normalConnection`). The cutoff current is gauge
+  invariant, so on an affine disc $`w \mapsto c + L w` the slice of the gauge transform
+  $`(b_{\xi} \circ z - \operatorname{Im}(g^{-1}(dg)), g \cdot (\alpha_{\xi} \circ z))` is the cutoff
+  current of $`\xi` at $`z(c + L w)` on $`(z(L 1), z(L i))`
+  ({forward}`TauCeti.SeibergWitten.sliceDensity_normalConnection_sub_phaseForm_mul`). On a normal
+  disc, with $`z(c) = 0` and $`z \circ L = id`, this is the plane-vortex slice $`\Theta_w(1, i)`.
+* *Pairs converging to such a limit.* If pairs on $`V` converge with their first derivatives,
   locally uniformly, to a gauge-transformed pulled-back vortex, and their sections stay in the
-  vacuum `|α|² > c₀` on a normal disc outside a fixed radius, as far as the radius `R / ε i`, then
-  the Newton variance of their slices along the normal disc dilated by scales `ε i → 0` tends to
-  zero on the disc `B_R`
-  (`tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_of_normalConnection`, in the
-  namespace `TauCeti.SeibergWitten`). Outside that radius both the slices and the vortex slice
-  vanish, since `χ = 1` on `(c₀, ∞)` and `|α_ξ| → 1` at infinity; this is the support hypothesis
-  of the convergence of dilated slices to dilated vortex slices
-  (`tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_sliceDensity_comp_inv_smul`,
-  in the namespace `TauCeti.SeibergWitten`).
-* **Confined blow-ups.** Under the hypotheses of the classification of confined blow-ups
-  (`TauCeti.SeibergWitten.exists_strictMono_vortex_tendstoLocallyUniformly_radialGauge_rescale`), a
-  subsequence of the solutions has this property for every normal disc: if the normalized spinors
-  are in the vacuum on the normal disc through `x n + h n • c` between the radii `K' h n` and
-  `h n R / ε n`, the Newton variance of the slices of the solutions themselves on the normal discs
-  `W ↦ x n + h n • (c + L (ε n⁻¹ • W))`, of radius `h n / ε n` times that of `B_R`, tends to zero
-  (`exists_strictMono_vortex_tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure`, in
-  the namespace `TauCeti.SeibergWitten`).
-  The blown-up fields in radial gauge have the same slices as the blown-up fields, by gauge
-  invariance, and those are the slices of the solutions along the blown-up discs
-  (`TauCeti.SeibergWitten.sliceDensity_rescale`).
-* **The vacuum condition.** If localization and confinement hold on balls of radii `δ n` about
-  `x n` with `δ n / h n → ∞`, not only on the balls of radius `R h n`, the vacuum condition holds
-  on every normal disc outside the blown-up radius `K₀ + M`, where `M h n` is the localization
-  distance at the threshold `c₀`, as far as any blown-up radius `R n` for which the blown-up disc
-  fits in the ball (`TauCeti.SeibergWitten.eventually_forall_lt_norm_sq_add_smul_add`). The radii
-  `δ n` may shrink: near a curved curve the zeros stay within `O(h n)` of its tangent plane only on
-  balls of radius `δ n` with `δ n ² = O(h n)`. So the Newton variance of the slices of the
-  solutions on the normal discs of radius `h n R / ε n` tends to zero whenever these radii are
-  small compared with `δ n`, with no vacuum hypothesis: see
-  `exists_strictMono_vortex_tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_of_ball`
-  in the namespace `TauCeti.SeibergWitten`.
+  vacuum $`|\alpha|^2 > c_0` on a normal disc outside a fixed radius, as far as the radius
+  $`R / \varepsilon i`, then the Newton variance of their slices along the normal disc dilated by
+  scales $`\varepsilon i \to 0` tends to zero on the disc $`B_R`
+  ({forward (full := TauCeti.SeibergWitten.tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_of_normalConnection)}`tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_of_normalConnection`,
+  in the namespace TauCeti.SeibergWitten). Outside that radius both the slices and the vortex slice
+  vanish, since $`\chi = 1` on $`(c_0, \infty)` and $`|\alpha_{\xi}| \to 1` at infinity; this is the
+  support hypothesis of the convergence of dilated slices to dilated vortex slices
+  ({name (full := TauCeti.SeibergWitten.tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_sliceDensity_comp_inv_smul)}`tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_sliceDensity_comp_inv_smul`,
+  in the namespace TauCeti.SeibergWitten).
+* *Confined blow-ups.* Under the hypotheses of the classification of confined blow-ups
+  ({name}`TauCeti.SeibergWitten.exists_strictMono_vortex_tendstoLocallyUniformly_radialGauge_rescale`),
+  a subsequence of the solutions has this property for every normal disc: if the normalized spinors
+  are in the vacuum on the normal disc through $`x n + h n \cdot c` between the radii $`K' h n` and
+  $`h n R / \varepsilon n`, the Newton variance of the slices of the solutions themselves on the
+  normal discs $`W \mapsto x n + h n \cdot (c + L(\varepsilon n^{-1} \cdot W))`, of radius
+  $`h n / \varepsilon n` times that of $`B_R`, tends to zero
+  ({forward (full := TauCeti.SeibergWitten.exists_strictMono_vortex_tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure)}`exists_strictMono_vortex_tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure`,
+  in the namespace TauCeti.SeibergWitten). The blown-up fields in radial gauge have the same slices
+  as the blown-up fields, by gauge invariance, and those are the slices of the solutions along the
+  blown-up discs ({name}`TauCeti.SeibergWitten.sliceDensity_rescale`).
+* *The vacuum condition.* If localization and confinement hold on balls of radii $`\delta n` about
+  $`x n` with $`\delta n / h n \to \infty`, not only on the balls of radius $`R h n`, the vacuum
+  condition holds on every normal disc outside the blown-up radius $`K_0 + M`, where $`M h n` is the
+  localization distance at the threshold $`c_0`, as far as any blown-up radius $`R n` for which the
+  blown-up disc fits in the ball
+  ({name}`TauCeti.SeibergWitten.eventually_forall_lt_norm_sq_add_smul_add`). The radii $`\delta n`
+  may shrink: near a curved curve the zeros stay within $`O(h n)` of its tangent plane only on balls
+  of radius $`\delta n` with $`\delta n^2 = O(h n)`. So the Newton variance of the slices of the
+  solutions on the normal discs of radius $`h n R / \varepsilon n` tends to zero whenever these
+  radii are small compared with $`\delta n`, with no vacuum hypothesis: see
+  {forward (full := TauCeti.SeibergWitten.exists_strictMono_vortex_tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_of_ball)}`exists_strictMono_vortex_tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_of_ball`
+  in the namespace TauCeti.SeibergWitten.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.sliceDensity_normalConnection_sub_phaseForm_mul`: the slices of a
+* {forward}`TauCeti.SeibergWitten.sliceDensity_normalConnection_sub_phaseForm_mul`: the slices of a
   gauge-transformed pulled-back vortex are the slices of the plane vortex.
-* `tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_of_normalConnection`, in the
-  namespace `TauCeti.SeibergWitten`: the Newton variance of the dilated slices of pairs converging
-  to a gauge-transformed pulled-back vortex tends to zero.
-* `exists_strictMono_vortex_tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure`, in
-  the namespace `TauCeti.SeibergWitten`: the same for the slices of confined large-parameter
+* {forward (full := TauCeti.SeibergWitten.tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_of_normalConnection)}`tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_of_normalConnection`,
+  in the namespace TauCeti.SeibergWitten: the Newton variance of the dilated slices of pairs
+  converging to a gauge-transformed pulled-back vortex tends to zero.
+* {forward (full := TauCeti.SeibergWitten.exists_strictMono_vortex_tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure)}`exists_strictMono_vortex_tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure`,
+  in the namespace TauCeti.SeibergWitten: the same for the slices of confined large-parameter
   solutions on their dilated normal discs, on normal discs where the solutions of the subsequence
-  are eventually in the vacuum between a fixed blown-up radius and `R / ε n`.
-* `exists_strictMono_vortex_tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_of_ball`,
-  in the namespace `TauCeti.SeibergWitten`: the same on every normal disc that is small compared
-  with balls on which localization and confinement hold.
+  are eventually in the vacuum between a fixed blown-up radius and $`R / \varepsilon n`.
+* {forward (full := TauCeti.SeibergWitten.exists_strictMono_vortex_tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_of_ball)}`exists_strictMono_vortex_tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_of_ball`,
+  in the namespace TauCeti.SeibergWitten: the same on every normal disc that is small compared with
+  balls on which localization and confinement hold.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
-* C. H. Taubes, *Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -108,8 +114,8 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 /-! ### The cutoff current of a pulled-back vortex -/
 
 variable (e) in
-/-- The pulled-back connection `b_ξ ∘ z` is the pullback of the plane connection form `b_ξ` by the
-normal coordinate `z`. -/
+/-- The pulled-back connection $`b_{\xi} \circ z` is the pullback of the plane connection form
+$`b_{\xi}` by the normal coordinate $`z`. -/
 theorem normalConnection_eq_compContinuousLinearMap (ξ : ℂ → EuclideanSpace ℝ (Fin 4)) (y : V) :
     normalConnection e ξ y =
       (Vortex.connectionForm ξ (normalCoord e y)).compContinuousLinearMap (normalCoord e) := by
@@ -118,7 +124,7 @@ theorem normalConnection_eq_compContinuousLinearMap (ξ : ℂ → EuclideanSpace
     normalConnection_apply, compContinuousLinearMap_apply]
   exact (Vortex.connectionForm_apply ξ _ _).symm
 
-/-- **The cutoff current of a pulled-back vortex** is the pullback by the normal coordinate `z` of
+/-- *The cutoff current of a pulled-back vortex* is the pullback by the normal coordinate $`z` of
 the cutoff current of the plane field. -/
 theorem cutoffCurrent_normalConnection (hξ : ContDiff ℝ 2 ξ) (hχ : ContDiff ℝ 1 χ)
     (hχ₀ : χ =ᶠ[𝓝 0] 0) (y : V) :
@@ -132,10 +138,10 @@ theorem cutoffCurrent_normalConnection (hξ : ContDiff ℝ 2 ξ) (hχ : ContDiff
   simp only [ContinuousLinearMap.fderiv] at h
   rwa [← funext (normalConnection_eq_compContinuousLinearMap e ξ)] at h
 
-/-- **The slices of a gauge-transformed pulled-back vortex.** Let `g` be a `C²` function of unit
-modulus. On an affine disc `w ↦ c + L w`, the slice density of the gauge transform
-`(b_ξ ∘ z - Im (g⁻¹ dg), g · (α_ξ ∘ z))` of the pulled-back vortex is the cutoff current of `ξ` at
-`z(c + L w)` on `(z(L 1), z(L i))`. -/
+/-- *The slices of a gauge-transformed pulled-back vortex.* Let {lean}`g` be a $`C^2` function of
+unit modulus. On an affine disc $`w \mapsto c + L w`, the slice density of the gauge transform
+$`(b_{\xi} \circ z - \operatorname{Im}(g^{-1}(dg)), g \cdot (\alpha_{\xi} \circ z))` of the
+pulled-back vortex is the cutoff current of {lean}`ξ` at $`z(c + L w)` on $`(z(L 1), z(L i))`. -/
 theorem sliceDensity_normalConnection_sub_phaseForm_mul (hξ : ContDiff ℝ 2 ξ) {g : V → ℂ}
     (hg : ContDiff ℝ 2 g) (hg₁ : ∀ y, ‖g y‖ = 1) (hχ : ContDiff ℝ 1 χ) (hχ₀ : χ =ᶠ[𝓝 0] 0)
     (c : V) (L : ℂ →L[ℝ] V) (w : ℂ) :
@@ -155,16 +161,18 @@ theorem sliceDensity_normalConnection_sub_phaseForm_mul (hξ : ContDiff ℝ 2 ξ
 
 /-! ### Pairs converging to a gauge-transformed pulled-back vortex -/
 
-/-- **The Newton variance of the slices of pairs converging to a pulled-back vortex.** Let `ξ` be a
-smooth framed degree-`m` plane vortex with zero divisor `D`, `g` a `C²` function of unit modulus,
-and let pairs `(b i, α i)` on `V` converge with their first derivatives, locally uniformly, to the
-gauge transform `(b_ξ ∘ z - Im (g⁻¹ dg), g · (α_ξ ∘ z))` of the pullback of `ξ` along the normal
-coordinate `z`. Let `χ` be a nondecreasing `C¹` cutoff vanishing near `0` and equal to `1` on
-`(c₀, ∞)`, `c₀ < 1`, let `w ↦ c + L w` be a normal disc, `z(c) = 0` and `z(L w) = w`, and let
-`ε i → 0` be positive scales and `R > 0`. Suppose that, eventually, `|α i|² > c₀` on that disc
-outside the radius `K`, as far as the radius `R / ε i`. Then the Newton variance `∫ |P|² dμ⁺` of
-the slices along the dilated discs `W ↦ c + L(ε i⁻¹ W)` on the closed disc of radius `R` tends to
-zero. -/
+/-- *The Newton variance of the slices of pairs converging to a pulled-back vortex.* Let {lean}`ξ`
+be a smooth framed degree-{lean}`m` plane vortex with zero divisor {lean}`D`, {lean}`g` a $`C^2`
+function of unit modulus, and let pairs $`(b i, \alpha i)` on {lean}`V` converge with their first
+derivatives, locally uniformly, to the gauge transform
+$`(b_{\xi} \circ z - \operatorname{Im}(g^{-1}(dg)), g \cdot (\alpha_{\xi} \circ z))` of the pullback
+of {lean}`ξ` along the normal coordinate $`z`. Let {lean}`χ` be a nondecreasing $`C^1` cutoff
+vanishing near $`0` and equal to $`1` on $`(c_0, \infty)`, $`c_0 < 1`, let $`w \mapsto c + L w` be a
+normal disc, $`z(c) = 0` and $`z(L w) = w`, and let $`\varepsilon i \to 0` be positive scales and
+$`R > 0`. Suppose that, eventually, $`|\alpha i|^2 > c_0` on that disc outside the radius {lean}`K`,
+as far as the radius $`R / \varepsilon i`. Then the Newton variance $`\int |P|^2 \, d\mu^+` of the
+slices along the dilated discs $`W \mapsto c + L(\varepsilon i^{-1} W)` on the closed disc of radius
+{lean}`R` tends to zero. -/
 theorem tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_of_normalConnection
     {ι : Type*} {l : Filter ι} {b : ι → V → V [⋀^Fin 1]→L[ℝ] ℝ} {α : ι → V → ℂ} (m : ℕ) {R : ℝ}
     (hR : 0 < R) (hα : ∀ i, ContDiff ℝ 2 (α i)) (hb : ∀ i, ContDiff ℝ 1 (b i))
@@ -226,13 +234,14 @@ theorem tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_of_normal
     hR hα hb (hg.mul hs) hb₀ hχ hχ₀ hχm hc₀ hχ₁ hαl hdαl hbl hdbl c L hξ hsol hframe hD hvortex hε
     hε₀ hK
 
-/-- **The Newton variance of the slices of pairs converging to a pulled-back vortex, with spinor
-coefficients.** The form of
-`tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_of_normalConnection` taken by the
-classification of confined blow-ups: the sections are the first coefficients `F i · 0` of maps
-`F i : V → ℂ²`, the coefficients of spinors in a frame `(u₀, v₀)` whose first vector spans the
-canonical line, and the pairs converge with their first iterated derivatives to the connection
-`b_ξ ∘ z - Im (g⁻¹ dg)` and the coefficients `(g · (α_ξ ∘ z), 0)`. -/
+/-- *The Newton variance of the slices of pairs converging to a pulled-back vortex, with spinor
+coefficients.* The form of
+{name}`tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_of_normalConnection` taken by
+the classification of confined blow-ups: the sections are the first coefficients $`F i \cdot 0` of
+maps $`F i : V \to \mathbb{C}^2`, the coefficients of spinors in a frame $`(u_0, v_0)` whose first
+vector spans the canonical line, and the pairs converge with their first iterated derivatives to the
+connection $`b_{\xi} \circ z - \operatorname{Im}(g^{-1}(dg))` and the coefficients
+$`(g \cdot (\alpha_{\xi} \circ z), 0)`. -/
 theorem tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_of_iteratedFDeriv
     {ι : Type*} {l : Filter ι} {b : ι → V → V [⋀^Fin 1]→L[ℝ] ℝ} {F : ι → V → Fin 2 → ℂ} (m : ℕ)
     {R : ℝ} (hR : 0 < R) (hF : ∀ i, ContDiff ℝ 2 (F i)) (hb : ∀ i, ContDiff ℝ 1 (b i))
@@ -309,18 +318,21 @@ variable {J : AlmostComplexStructure V} {Q : QuadraticForm ℝ V} {o : Orientati
   (hu₀ : cliffordProjection o ρ J.kahlerForm u₀ = u₀) (hu₀₁ : ‖u₀‖ = 1)
 
 include hkl he h₀ h₂₃ hQ h₂ hρ hu₀ hu₀₁ in
-/-- **The Newton variance of the slices of confined blow-ups tends to zero.** Let
-`(b n, α n u₀ + β n v₀)` be solutions at parameters `r n → ∞` with scales `h n`, blown up about
-points `x n`, under the hypotheses of the classification of confined blow-ups
-`exists_strictMono_vortex_tendstoLocallyUniformly_radialGauge_rescale`, and let `χ` be a
-nondecreasing `C¹` cutoff vanishing near `0` and equal to `1` on `(c₀, ∞)`, `c₀ < 1`. Then there
-are a subsequence `φ` and a smooth framed plane vortex `ξ` of degree `card s`, vanishing exactly
-at the points of `s` with their multiplicities, such that the following holds for every normal disc
-`w ↦ c + L w` (`z(c) = 0`, `z(L w) = w`) of `V`, positive scales `ε n → 0` and `R > 0`. If,
-eventually, `|α (φ n)|² > c₀` on the blown-up disc `w ↦ x (φ n) + h (φ n) • (c + L w)` outside
-the radius `K'`, as far as the radius `R / ε n`, then the Newton variance of degree `card s` of the
-slices of `(b (φ n), α (φ n))` along the discs `W ↦ x (φ n) + h (φ n) • (c + L (ε n⁻¹ • W))` on
-the closed disc of radius `R` tends to zero. -/
+/-- *The Newton variance of the slices of confined blow-ups tends to zero.* Let
+$`(b n, \alpha n u_0 + \beta n v_0)` be solutions at parameters $`r n \to \infty` with scales
+$`h n`, blown up about points $`x n`, under the hypotheses of the classification of confined
+blow-ups {name}`exists_strictMono_vortex_tendstoLocallyUniformly_radialGauge_rescale`, and let
+{lean}`χ` be a nondecreasing $`C^1` cutoff vanishing near $`0` and equal to $`1` on
+$`(c_0, \infty)`, $`c_0 < 1`. Then there are a subsequence $`\varphi` and a smooth framed plane
+vortex $`\xi` of degree $`\operatorname{card} s`, vanishing exactly at the points of $`s` with their
+multiplicities, such that the following holds for every normal disc $`w \mapsto c + L w`
+($`z(c) = 0`, $`z(L w) = w`) of {lean}`V`, positive scales $`\varepsilon n \to 0` and $`R > 0`. If,
+eventually, $`|\alpha(\varphi n)|^2 > c_0` on the blown-up disc
+$`w \mapsto x(\varphi n) + h(\varphi n) \cdot (c + L w)` outside the radius $`K'`, as far as the
+radius $`R / \varepsilon n`, then the Newton variance of degree $`\operatorname{card} s` of the
+slices of $`(b(\varphi n), \alpha(\varphi n))` along the discs
+$`W \mapsto x(\varphi n) + h(\varphi n) \cdot (c + L(\varepsilon n^{-1} \cdot W))` on the closed
+disc of radius $`R` tends to zero. -/
 theorem exists_strictMono_vortex_tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure
     (v₀ : positiveHalfSpinors o ρ) {h r : ℕ → ℝ} {x : ℕ → V}
     {b : ℕ → V → V [⋀^Fin 1]→L[ℝ] ℝ} {α β : ℕ → V → ℂ} {η : ℕ → V → ⋀[ℝ]^2 V} {K C K₀ : ℝ}
@@ -413,22 +425,24 @@ theorem exists_strictMono_vortex_tendsto_integral_norm_eval_newtonPolynomial_sq_
   simpa only [hslice] using hlim
 
 include hkl he h₀ h₂₃ hQ h₂ hρ hu₀ hu₀₁ in
-/-- **The Newton variance of the slices of confined blow-ups tends to zero, from localization and
-confinement on balls.** Let `(b n, α n u₀ + β n v₀)` be solutions at parameters `r n → ∞` with
-scales `h n`, blown up about points `x n`, satisfying the hypotheses of
-`exists_strictMono_vortex_tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure` except
-localization and confinement, which are required on balls of radii `δ n` about `x n`, large
-compared with the scales: `δ n / h n → ∞`. That is, for every `σ < 1` there is `M` such that, for
-all large `n`, every point of the ball with `|α n|² ≤ σ` lies within distance `M h n` of a zero of
-`α n`, and every zero of `α n` in the ball lies within normal distance `K₀ h n` of `x n`. The radii
-may shrink, so the zeros need only be confined near `x n`. Then there are a subsequence `φ` and a
-smooth framed plane vortex `ξ` of degree `card s`, vanishing exactly at the points of `s` with
-their multiplicities, such that, for every normal disc `w ↦ c + L w` (`z(c) = 0`, `z(L w) = w`),
-every `R > 0` and all positive scales `ε n → 0` with `ε n δ (φ n) / h (φ n) → ∞`, the Newton
-variance of degree `card s` of the slices of `(b (φ n), α (φ n))` along the discs
-`W ↦ x (φ n) + h (φ n) • (c + L (ε n⁻¹ • W))` on the closed disc of radius `R` tends to zero. The
-last condition says that these discs, of radius `h (φ n) R / ε n`, are small compared with the
-balls. -/
+/-- *The Newton variance of the slices of confined blow-ups tends to zero, from localization and
+confinement on balls.* Let $`(b n, \alpha n u_0 + \beta n v_0)` be solutions at parameters
+$`r n \to \infty` with scales $`h n`, blown up about points $`x n`, satisfying the hypotheses of
+{name}`exists_strictMono_vortex_tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure`
+except localization and confinement, which are required on balls of radii $`\delta n` about $`x n`,
+large compared with the scales: $`\delta n / h n \to \infty`. That is, for every $`\sigma < 1` there
+is $`M` such that, for all large $`n`, every point of the ball with $`|\alpha n|^2 \le \sigma` lies
+within distance $`M h n` of a zero of $`\alpha n`, and every zero of $`\alpha n` in the ball lies
+within normal distance $`K_0 h n` of $`x n`. The radii may shrink, so the zeros need only be
+confined near $`x n`. Then there are a subsequence $`\varphi` and a smooth framed plane vortex
+$`\xi` of degree $`\operatorname{card} s`, vanishing exactly at the points of $`s` with their
+multiplicities, such that, for every normal disc $`w \mapsto c + L w` ($`z(c) = 0`, $`z(L w) = w`),
+every $`R > 0` and all positive scales $`\varepsilon n \to 0` with
+$`\varepsilon n \, \delta(\varphi n) / h(\varphi n) \to \infty`, the Newton variance of degree
+$`\operatorname{card} s` of the slices of $`(b(\varphi n), \alpha(\varphi n))` along the discs
+$`W \mapsto x(\varphi n) + h(\varphi n) \cdot (c + L(\varepsilon n^{-1} \cdot W))` on the closed
+disc of radius $`R` tends to zero. The last condition says that these discs, of radius
+$`h(\varphi n) R / \varepsilon n`, are small compared with the balls. -/
 theorem
     exists_strictMono_vortex_tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_of_ball
     (v₀ : positiveHalfSpinors o ρ) {h r : ℕ → ℝ} {x : ℕ → V}

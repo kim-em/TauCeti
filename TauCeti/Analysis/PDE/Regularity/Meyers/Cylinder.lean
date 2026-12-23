@@ -13,74 +13,82 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.LinearSurjection
 import TauCeti.Analysis.Sobolev.WeakDeriv.Symmetry
 import TauCeti.Analysis.Sobolev.WeakDeriv.NormRpow
 import TauCeti.MeasureTheory.Integral.NormRpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Meyers' example along a codimension-two subspace
 
-Meyers' planar example (`TauCeti.Analysis.PDE.Regularity.Meyers.Example`), extended to `ℝ^{n+2}`
-so as to be constant in the last `n` coordinates. For `0 < μ ≤ 1` let
-`a = TauCeti.PDE.cylindricalMeyersCoefficient μ` be the coefficient field on `ℝ^{n+2}`
+Meyers' planar example ({module}`TauCeti.Analysis.PDE.Regularity.Meyers.Example`), extended to
+$`\mathbb{R}^{n+2}` so as to be constant in the last $`n` coordinates. For $`0 < \mu \le 1` let
+{forward_lean}`a = TauCeti.PDE.cylindricalMeyersCoefficient μ` be the coefficient field on
+$`\mathbb{R}^{n+2}`
 
-`a(x) = μ² I + (1 - μ²) y yᵀ / ‖y‖²`, where `y = (x₀, x₁, 0, …, 0)`,
+$`a(x) = \mu^2 I + (1 - \mu^2) \frac{y y^T}{\|y\|^2}`, where $`y = (x_0, x_1, 0, \ldots, 0)`,
 
-whose eigenvalue in the direction `y` is `1` and in every direction orthogonal to it is `μ²`. It is
-uniformly elliptic with constants `μ²` and `1`. The function
-`u(x) = ‖(x₀, x₁)‖ ^ (μ - 1) x₀` (`TauCeti.PDE.cylindricalMeyersSolution μ`) is Meyers' planar
-solution in the first two coordinates. It solves `div(a ∇u) = 0` weakly on every open set, across
-the subspace `x₀ = x₁ = 0` where it is singular, and its gradient has size comparable to
-`‖(x₀, x₁)‖ ^ (μ - 1)`. Since the singular set has codimension two, this is `p`-integrable near
-the origin exactly for `p (1 - μ) < 2`, in every dimension.
+whose eigenvalue in the direction $`y` is $`1` and in every direction orthogonal to it is $`\mu^2`.
+It is uniformly elliptic with constants $`\mu^2` and $`1`. The function
+$`u(x) = \|(x_0, x_1)\|^{\mu - 1} x_0` ({forward_lean}`TauCeti.PDE.cylindricalMeyersSolution μ`) is
+Meyers' planar solution in the first two coordinates. It solves
+$`\operatorname{div}(a \nabla u) = 0` weakly on every open set, across the subspace $`x_0 = x_1 = 0`
+where it is singular, and its gradient has size comparable to $`\|(x_0, x_1)\|^{\mu - 1}`. Since the
+singular set has codimension two, this is $`p`-integrable near the origin exactly for
+$`p (1 - \mu) < 2`, in every dimension.
 
-Meyers' example itself is singular at a point, and in `ℝ^{n+2}` its gradient is `p`-integrable for
-`p (1 - μ) < n + 2`, a range which tends to `p < n + 2`, not to `p ≤ 2`, as the ellipticity ratio
-tends to infinity. The extension along the subspace is what shows, in every dimension, that the
-higher integrability exponent in Meyers' theorem tends to `2` as the ellipticity ratio tends to
-infinity (`TauCeti.Analysis.PDE.Regularity.Meyers.Exponent`).
+Meyers' example itself is singular at a point, and in $`\mathbb{R}^{n+2}` its gradient is
+$`p`-integrable for $`p (1 - \mu) < n + 2`, a range which tends to $`p < n + 2`, not to $`p \le 2`,
+as the ellipticity ratio tends to infinity. The extension along the subspace is what shows, in every
+dimension, that the higher integrability exponent in Meyers' theorem tends to $`2` as the
+ellipticity ratio tends to infinity
+({module -checked}`TauCeti.Analysis.PDE.Regularity.Meyers.Exponent`).
 
 ## Main declarations
 
-* `TauCeti.PDE.cylindricalMeyersCoefficient`, `TauCeti.PDE.cylindricalMeyersSolution`: the
-  coefficient field and the solution.
-* `TauCeti.PDE.uniformlyEllipticOn_cylindricalMeyersCoefficient`: for `0 < μ ≤ 1` the coefficient
-  is uniformly elliptic with constants `μ²` and `1`;
-  `TauCeti.PDE.uniformlyEllipticOn_smul_cylindricalMeyersCoefficient`: for `μ² = λ / Λ`, the field
-  `Λ a` has constants `λ` and `Λ`.
-* `TauCeti.PDE.ae_sq_add_sq_ne_zero`: the singular subspace `x₀ = x₁ = 0` is a null set.
-* `TauCeti.PDE.hasGradientAt_cylindricalMeyersSolution`,
-  `TauCeti.PDE.gradient_cylindricalMeyersSolution`: the classical gradient off the subspace
-  `x₀ = x₁ = 0`;
-  `TauCeti.PDE.norm_gradient_cylindricalMeyersSolution_le` and
-  `TauCeti.PDE.mul_rpow_le_norm_gradient_cylindricalMeyersSolution`: it has size comparable to
-  `‖(x₀, x₁)‖ ^ (μ - 1)`.
-* `TauCeti.PDE.energyFormH1_cylindricalMeyersCoefficient_eq_zero`: an element of `H¹(Ω)` equal to
-  the solution is a weak solution of `div(a ∇u) = 0` on `Ω`.
-* `TauCeti.PDE.gradient_ae_eq_gradient_cylindricalMeyersSolution`: the weak gradient of an element
-  of `W^{1,p}(Ω)` equal to the solution is its classical gradient almost everywhere.
-* `TauCeti.PDE.exists_w1p_value_ae_eq_cylindricalMeyersSolution`: on a bounded open set the
-  solution lies in `W^{1,p}` when `p (1 - μ) < 2`.
-* `TauCeti.PDE.toReal_mul_one_sub_lt_two_of_memLp_gradient_cylindricalMeyersSolution`: if the weak
-  gradient of the solution is `p`-integrable near the origin, then `p (1 - μ) < 2`.
+* {forward}`TauCeti.PDE.cylindricalMeyersCoefficient`,
+  {forward}`TauCeti.PDE.cylindricalMeyersSolution`: the coefficient field and the solution.
+* {forward}`TauCeti.PDE.uniformlyEllipticOn_cylindricalMeyersCoefficient`: for $`0 < \mu \le 1` the
+  coefficient is uniformly elliptic with constants $`\mu^2` and $`1`;
+  {forward}`TauCeti.PDE.uniformlyEllipticOn_smul_cylindricalMeyersCoefficient`: for
+  $`\mu^2 = \lambda / \Lambda`, the field $`\Lambda a` has constants $`\lambda` and $`\Lambda`.
+* {forward}`TauCeti.PDE.ae_sq_add_sq_ne_zero`: the singular subspace $`x_0 = x_1 = 0` is a null set.
+* {forward}`TauCeti.PDE.hasGradientAt_cylindricalMeyersSolution`,
+  {forward}`TauCeti.PDE.gradient_cylindricalMeyersSolution`: the classical gradient off the subspace
+  $`x_0 = x_1 = 0`; {forward}`TauCeti.PDE.norm_gradient_cylindricalMeyersSolution_le` and
+  {forward}`TauCeti.PDE.mul_rpow_le_norm_gradient_cylindricalMeyersSolution`: it has size comparable
+  to $`\|(x_0, x_1)\|^{\mu - 1}`.
+* {forward}`TauCeti.PDE.energyFormH1_cylindricalMeyersCoefficient_eq_zero`: an element of
+  $`H^1(\Omega)` equal to the solution is a weak solution of $`\operatorname{div}(a \nabla u) = 0`
+  on $`\Omega`.
+* {forward}`TauCeti.PDE.gradient_ae_eq_gradient_cylindricalMeyersSolution`: the weak gradient of an
+  element of $`W^{1,p}(\Omega)` equal to the solution is its classical gradient almost everywhere.
+* {forward}`TauCeti.PDE.exists_w1p_value_ae_eq_cylindricalMeyersSolution`: on a bounded open set the
+  solution lies in $`W^{1,p}` when $`p (1 - \mu) < 2`.
+* {forward}`TauCeti.PDE.toReal_mul_one_sub_lt_two_of_memLp_gradient_cylindricalMeyersSolution`: if
+  the weak gradient of the solution is $`p`-integrable near the origin, then $`p (1 - \mu) < 2`.
 
 ## The argument
 
-Write `P x = (x₀, x₁)` and `Rᵥ(x) = ‖P x‖ ^ (μ - 1) ⟪P x, v⟫` for `v` in the plane, so that
-`u = R_{e₀}`. Each `Rᵥ` is a planar function composed with the surjective linear map `P`, so it is
-weakly differentiable with its classical derivative by the weak chain rule along surjective linear
-maps (`TauCeti.HasWeakFDerivOn.comp_surjective`). As for Meyers' planar example, away from the
-singular subspace the pointwise identity
+Write $`P x = (x_0, x_1)` and $`R_v(x) = \|P x\|^{\mu - 1} \langle P x, v \rangle` for $`v` in the
+plane, so that $`u = R_{e_0}`. Each $`R_v` is a planar function composed with the surjective linear
+map $`P`, so it is weakly differentiable with its classical derivative by the weak chain rule along
+surjective linear maps ({name}`TauCeti.HasWeakFDerivOn.comp_surjective`). As for Meyers' planar
+example, away from the singular subspace the pointwise identity
 
-`ηᵀ a ∇u = μ (η₀ ∂₁R_{e₁} - η₁ ∂₀R_{e₁})`
+$`\eta^T a \nabla u = \mu (\eta_0 \partial_1 R_{e_1} - \eta_1 \partial_0 R_{e_1})`
 
-exhibits `a ∇u` as `μ` times the rotated gradient of the stream function `R_{e₁}`, so the weak form
-`∫ ⟨a ∇u, ∇φ⟩` vanishes because the mixed derivatives of the test function `φ` commute.
-Integrability near the singular subspace is transferred to and from the plane along `P`
-(`MeasureTheory.LocallyIntegrableOn.comp_surjective`,
-`MeasureTheory.IntegrableOn.exists_mem_nhds_integrableOn_of_comp_surjective`), where `‖y‖ ^ s` is
-integrable near the origin exactly for `s > -2` (`TauCeti.integrableOn_norm_rpow_ball_iff`).
+exhibits $`a \nabla u` as $`\mu` times the rotated gradient of the stream function $`R_{e_1}`, so
+the weak form $`\int \langle a \nabla u, \nabla \varphi \rangle` vanishes because the mixed
+derivatives of the test function $`\varphi` commute. Integrability near the singular subspace is
+transferred to and from the plane along $`P`
+({name}`MeasureTheory.LocallyIntegrableOn.comp_surjective`,
+{name}`MeasureTheory.IntegrableOn.exists_mem_nhds_integrableOn_of_comp_surjective`), where
+$`\|y\|^s` is integrable near the origin exactly for $`s > -2`
+({name}`TauCeti.integrableOn_norm_rpow_ball_iff`).
 
 ## References
 
-* N. G. Meyers, *An `Lᵖ`-estimate for the gradient of solutions of second order elliptic
+* N. G. Meyers, *An $`L^p`-estimate for the gradient of solutions of second order elliptic
   divergence equations*, Ann. Scuola Norm. Sup. Pisa (3) 17 (1963), 189–206, §5 (the planar
   example).
 -/
@@ -100,7 +108,7 @@ variable {n : ℕ} {μ : ℝ}
 
 /-! ### The first two coordinates -/
 
-/-- The projection `x ↦ (x₀, x₁)` onto the plane of the first two coordinates. -/
+/-- The projection $`x \mapsto (x_0, x_1)` onto the plane of the first two coordinates. -/
 private def proj (n : ℕ) : EuclideanSpace ℝ (Fin (n + 2)) →L[ℝ] EuclideanSpace ℝ (Fin 2) :=
   LinearMap.toContinuousLinearMap
     { toFun := fun x => !₂[x 0, x 1]
@@ -114,7 +122,7 @@ private def proj (n : ℕ) : EuclideanSpace ℝ (Fin (n + 2)) →L[ℝ] Euclidea
 private theorem proj_apply (x : EuclideanSpace ℝ (Fin (n + 2))) : proj n x = !₂[x 0, x 1] :=
   rfl
 
-/-- The map `x ↦ (x₀, x₁, 0, …, 0)`. -/
+/-- The map $`x \mapsto (x_0, x_1, 0, \ldots, 0)`. -/
 private def lift (n : ℕ) : EuclideanSpace ℝ (Fin (n + 2)) →L[ℝ] EuclideanSpace ℝ (Fin (n + 2)) :=
   LinearMap.toContinuousLinearMap
     { toFun := fun x => EuclideanSpace.single 0 (x 0) + EuclideanSpace.single 1 (x 1)
@@ -191,7 +199,7 @@ private theorem norm_proj_le (x : EuclideanSpace ℝ (Fin (n + 2))) : ‖proj n 
 private theorem proj_ne_zero {x : EuclideanSpace ℝ (Fin (n + 2))} (hx : x 0 ^ 2 + x 1 ^ 2 ≠ 0) :
     proj n x ≠ 0 := fun h => hx (by rw [← norm_proj_sq, h, norm_zero, sq, mul_zero])
 
-/-- Almost every point lies off the subspace `x₀ = x₁ = 0`. -/
+/-- Almost every point lies off the subspace $`x_0 = x_1 = 0`. -/
 private theorem ae_proj_ne_zero :
     ∀ᵐ x ∂(volume : Measure (EuclideanSpace ℝ (Fin (n + 2)))), proj n x ≠ 0 := by
   have h := (ae_comp_linearMap_mem_iff
@@ -201,33 +209,34 @@ private theorem ae_proj_ne_zero :
       (compl_mem_ae_iff.2 (measure_singleton _))
   simpa using h
 
-/-- **The subspace `x₀ = x₁ = 0` is a null set**: almost every point of `ℝ^{n+2}` has
-`x₀² + x₁² ≠ 0`. -/
+/-- *The subspace $`x_0 = x_1 = 0` is a null set*: almost every point of $`\mathbb{R}^{n+2}` has
+$`x_0^2 + x_1^2 \ne 0`. -/
 theorem ae_sq_add_sq_ne_zero :
     ∀ᵐ x : EuclideanSpace ℝ (Fin (n + 2)), x 0 ^ 2 + x 1 ^ 2 ≠ 0 :=
   ae_proj_ne_zero.mono fun x hx h => hx (by rwa [← norm_eq_zero, ← sq_eq_zero_iff, norm_proj_sq])
 
 /-! ### The coefficient field -/
 
-/-- **Meyers' coefficient field along a codimension-two subspace** on `ℝ^{n+2}`,
-`a(x) = μ² I + (1 - μ²) y yᵀ / ‖y‖²` with `y = (x₀, x₁, 0, …, 0)`. Its eigenvalue in the direction
-`y` is `1` and in the directions orthogonal to `y` is `μ²`; on the subspace `x₀ = x₁ = 0`, where
-the direction is undefined, it is `μ² I`. It is the radial coefficient field
-`TauCeti.PDE.radialCoefficient (μ ^ 2) (1 - μ ^ 2)` evaluated at `y`, and depends only on
-`(x₀, x₁)`. -/
+/-- *Meyers' coefficient field along a codimension-two subspace* on $`\mathbb{R}^{n+2}`,
+$`a(x) = \mu^2 I + (1 - \mu^2) \frac{y y^T}{\|y\|^2}` with $`y = (x_0, x_1, 0, \ldots, 0)`. Its
+eigenvalue in the direction $`y` is $`1` and in the directions orthogonal to $`y` is $`\mu^2`; on
+the subspace $`x_0 = x_1 = 0`, where the direction is undefined, it is $`\mu^2 I`. It is the radial
+coefficient field {lean}`TauCeti.PDE.radialCoefficient (μ ^ 2) (1 - μ ^ 2)` evaluated at $`y`, and
+depends only on $`(x_0, x_1)`. -/
 def cylindricalMeyersCoefficient (μ : ℝ) (x : EuclideanSpace ℝ (Fin (n + 2))) :
     Matrix (Fin (n + 2)) (Fin (n + 2)) ℝ :=
   radialCoefficient (μ ^ 2) (1 - μ ^ 2)
     (EuclideanSpace.single 0 (x 0) + EuclideanSpace.single 1 (x 1))
 
-/-- Unfolding `TauCeti.PDE.cylindricalMeyersCoefficient`. -/
+/-- Unfolding {name}`TauCeti.PDE.cylindricalMeyersCoefficient`. -/
 theorem cylindricalMeyersCoefficient_apply (x : EuclideanSpace ℝ (Fin (n + 2))) :
     cylindricalMeyersCoefficient μ x = radialCoefficient (μ ^ 2) (1 - μ ^ 2)
       (EuclideanSpace.single 0 (x 0) + EuclideanSpace.single 1 (x 1)) :=
   (rfl)
 
-/-- The bilinear form of the cylindrical Meyers coefficient: with `y = (x₀, x₁, 0, …, 0)`,
-`ηᵀ a(x) ξ = μ² ⟪η, ξ⟫ + (1 - μ²) ⟪η, y⟫ ⟪y, ξ⟫ / ‖y‖²`. -/
+/-- The bilinear form of the cylindrical Meyers coefficient: with $`y = (x_0, x_1, 0, \ldots, 0)`,
+$`\eta^T a(x) \xi = \mu^2 \langle \eta, \xi \rangle + (1 - \mu^2) \langle \eta, y \rangle \langle y, \xi \rangle / \|y\|^2`.
+-/
 theorem dotProduct_cylindricalMeyersCoefficient_mulVec (x η ξ : EuclideanSpace ℝ (Fin (n + 2))) :
     η ⬝ᵥ (cylindricalMeyersCoefficient μ x *ᵥ ξ) = μ ^ 2 * ⟪η, ξ⟫_ℝ +
       (1 - μ ^ 2) / (x 0 ^ 2 + x 1 ^ 2) * ((η 0 * x 0 + η 1 * x 1) * (x 0 * ξ 0 + x 1 * ξ 1)) := by
@@ -236,8 +245,8 @@ theorem dotProduct_cylindricalMeyersCoefficient_mulVec (x η ξ : EuclideanSpace
   rw [norm_lift, norm_proj_sq, real_inner_comm (lift n x) η, inner_lift, inner_lift]
   ring
 
-/-- For `0 < μ ≤ 1` the cylindrical Meyers coefficient is uniformly elliptic with constants `μ²`
-and `1`, so its ellipticity ratio is `1 / μ²`. -/
+/-- For $`0 < \mu \le 1` the cylindrical Meyers coefficient is uniformly elliptic with constants
+$`\mu^2` and $`1`, so its ellipticity ratio is $`1 / \mu^2`. -/
 theorem uniformlyEllipticOn_cylindricalMeyersCoefficient (hμ0 : 0 < μ) (hμ1 : μ ≤ 1)
     (Ω : Set (EuclideanSpace ℝ (Fin (n + 2)))) :
     UniformlyEllipticOn Ω (cylindricalMeyersCoefficient μ) (μ ^ 2) 1 := by
@@ -247,9 +256,10 @@ theorem uniformlyEllipticOn_cylindricalMeyersCoefficient (hμ0 : 0 < μ) (hμ1 :
   rw [uniformlyEllipticOn_iff] at h ⊢
   exact ⟨h.1, h.2.1, fun x _ => h.2.2 (mem_univ _)⟩
 
-/-- **The cylindrical Meyers coefficient at prescribed ellipticity constants.** Let
-`0 < λ ≤ Λ` and let `μ > 0` satisfy `μ² = λ / Λ`. Then `Λ a`, for the cylindrical Meyers
-coefficient `a`, is uniformly elliptic with constants `λ` and `Λ`. -/
+/-- *The cylindrical Meyers coefficient at prescribed ellipticity constants.* Let
+$`0 < \lambda \le \Lambda` and let $`\mu > 0` satisfy $`\mu^2 = \lambda / \Lambda`. Then
+$`\Lambda a`, for the cylindrical Meyers coefficient $`a`, is uniformly elliptic with constants
+$`\lambda` and $`\Lambda`. -/
 theorem uniformlyEllipticOn_smul_cylindricalMeyersCoefficient (hμ0 : 0 < μ) {lam Lam : ℝ}
     (hlam : 0 < lam) (hLam : lam ≤ Lam) (hμ : μ ^ 2 = lam / Lam)
     (Ω : Set (EuclideanSpace ℝ (Fin (n + 2)))) :
@@ -268,13 +278,14 @@ theorem stronglyMeasurable_cylindricalMeyersCoefficient :
 
 /-! ### The solution and its weak derivatives -/
 
-/-- **Meyers' solution along a codimension-two subspace**, `u(x) = ‖(x₀, x₁)‖ ^ (μ - 1) x₀`: Meyers'
-planar solution `TauCeti.PDE.meyersSolution` in the first two coordinates, constant in the others.
-It solves `div(a ∇u) = 0` for `a = TauCeti.PDE.cylindricalMeyersCoefficient μ`. -/
+/-- *Meyers' solution along a codimension-two subspace*, $`u(x) = \|(x_0, x_1)\|^{\mu - 1} x_0`:
+Meyers' planar solution {name}`TauCeti.PDE.meyersSolution` in the first two coordinates, constant in
+the others. It solves $`\operatorname{div}(a \nabla u) = 0` for
+{forward_lean}`a = TauCeti.PDE.cylindricalMeyersCoefficient μ`. -/
 def cylindricalMeyersSolution (μ : ℝ) (x : EuclideanSpace ℝ (Fin (n + 2))) : ℝ :=
   meyersSolution (n := 0) μ !₂[x 0, x 1]
 
-/-- Unfolding `TauCeti.PDE.cylindricalMeyersSolution`. -/
+/-- Unfolding {name}`TauCeti.PDE.cylindricalMeyersSolution`. -/
 theorem cylindricalMeyersSolution_apply (x : EuclideanSpace ℝ (Fin (n + 2))) :
     cylindricalMeyersSolution μ x = meyersSolution (n := 0) μ !₂[x 0, x 1] :=
   (rfl)
@@ -284,18 +295,19 @@ private theorem cylindricalMeyersSolution_eq_comp :
   funext x
   rw [Function.comp_apply, proj_apply, cylindricalMeyersSolution_apply]
 
-/-- The cylindrical Meyers solution is continuous for `μ > 0`. -/
+/-- The cylindrical Meyers solution is continuous for $`\mu > 0`. -/
 theorem continuous_cylindricalMeyersSolution (hμ : 0 < μ) :
     Continuous (cylindricalMeyersSolution (n := n) μ) := by
   rw [cylindricalMeyersSolution_eq_comp]
   exact (continuous_meyersSolution hμ).comp (proj n).continuous
 
-/-- The function `Rᵥ(x) = ‖P x‖ ^ (μ - 1) ⟪P x, v⟫`, with `P x = (x₀, x₁)`. -/
+/-- The function $`R_v(x) = \|P x\|^{\mu - 1} \langle P x, v \rangle`, with $`P x = (x_0, x_1)`. -/
 private def cylCoord (μ : ℝ) (v : EuclideanSpace ℝ (Fin 2)) (x : EuclideanSpace ℝ (Fin (n + 2))) :
     ℝ :=
   ‖proj n x‖ ^ (μ - 1) * ⟪proj n x, v⟫_ℝ
 
-/-- The weak derivative of `TauCeti.PDE.cylCoord`, its classical derivative off `x₀ = x₁ = 0`. -/
+/-- The weak derivative of {name}`TauCeti.PDE.cylCoord`, its classical derivative off
+$`x_0 = x_1 = 0`. -/
 private def cylCoordDeriv (μ : ℝ) (v : EuclideanSpace ℝ (Fin 2))
     (x : EuclideanSpace ℝ (Fin (n + 2))) : EuclideanSpace ℝ (Fin (n + 2)) →L[ℝ] ℝ :=
   (‖proj n x‖ ^ (μ - 1) • innerSL ℝ v +
@@ -309,7 +321,8 @@ private theorem hasWeakFDerivOn_cylCoord (hμ0 : 0 < μ) (v : EuclideanSpace ℝ
     (μ := volume) (proj_surjective (n := n))
   exact h.mono fun x _ => trivial
 
-/-- The candidate gradient `‖P x‖ ^ (μ - 1) e₀ + (μ - 1) ‖P x‖ ^ (μ - 3) x₀ (x₀, x₁, 0, …, 0)`. -/
+/-- The candidate gradient
+$`\|P x\|^{\mu - 1} e_0 + (\mu - 1) \|P x\|^{\mu - 3} x_0 (x_0, x_1, 0, \ldots, 0)`. -/
 private def cylGrad (μ : ℝ) (x : EuclideanSpace ℝ (Fin (n + 2))) : EuclideanSpace ℝ (Fin (n + 2)) :=
   ‖proj n x‖ ^ (μ - 1) • EuclideanSpace.single 0 1 +
     ((μ - 1) * ‖proj n x‖ ^ (μ - 1 - 2) * x 0) • lift n x
@@ -336,7 +349,7 @@ private theorem hasWeakFDerivOn_cylindricalMeyersSolution (hμ0 : 0 < μ)
   rwa [cylCoord_zero, show cylCoordDeriv μ (EuclideanSpace.single 0 1) =
     fun x => innerSL ℝ (cylGrad (n := n) μ x) from funext cylCoordDeriv_zero] at h
 
-/-- Off the subspace `x₀ = x₁ = 0` the candidate gradient is the classical gradient. -/
+/-- Off the subspace $`x_0 = x_1 = 0` the candidate gradient is the classical gradient. -/
 private theorem hasGradientAt_cylGrad {x : EuclideanSpace ℝ (Fin (n + 2))}
     (hx : proj n x ≠ 0) : HasGradientAt (cylindricalMeyersSolution μ) (cylGrad μ x) x := by
   rw [hasGradientAt_iff_hasFDerivAt, cylindricalMeyersSolution_eq_comp]
@@ -355,9 +368,9 @@ private theorem cylGrad_eq (x : EuclideanSpace ℝ (Fin (n + 2))) :
         (EuclideanSpace.single 0 (x 0) + EuclideanSpace.single 1 (x 1)) := by
   rw [cylGrad, proj_apply, lift_apply, show μ - 1 - 2 = μ - 3 by ring]
 
-/-- Off the subspace `x₀ = x₁ = 0`, the cylindrical Meyers solution has gradient
-`‖(x₀, x₁)‖ ^ (μ - 1) e₀ + (μ - 1) ‖(x₀, x₁)‖ ^ (μ - 3) x₀ (x₀, x₁, 0, …, 0)`: the gradient of
-Meyers' planar solution at `(x₀, x₁)`, placed in the first two coordinates. -/
+/-- Off the subspace $`x_0 = x_1 = 0`, the cylindrical Meyers solution has gradient
+$`\|(x_0, x_1)\|^{\mu - 1} e_0 + (\mu - 1) \|(x_0, x_1)\|^{\mu - 3} x_0 (x_0, x_1, 0, \ldots, 0)`:
+the gradient of Meyers' planar solution at $`(x_0, x_1)`, placed in the first two coordinates. -/
 theorem hasGradientAt_cylindricalMeyersSolution {x : EuclideanSpace ℝ (Fin (n + 2))}
     (hx : x 0 ^ 2 + x 1 ^ 2 ≠ 0) :
     HasGradientAt (cylindricalMeyersSolution μ)
@@ -367,7 +380,7 @@ theorem hasGradientAt_cylindricalMeyersSolution {x : EuclideanSpace ℝ (Fin (n 
   rw [← cylGrad_eq]
   exact hasGradientAt_cylGrad (proj_ne_zero hx)
 
-/-- The gradient of the cylindrical Meyers solution off the subspace `x₀ = x₁ = 0`. -/
+/-- The gradient of the cylindrical Meyers solution off the subspace $`x_0 = x_1 = 0`. -/
 theorem gradient_cylindricalMeyersSolution {x : EuclideanSpace ℝ (Fin (n + 2))}
     (hx : x 0 ^ 2 + x 1 ^ 2 ≠ 0) :
     ∇ (cylindricalMeyersSolution μ) x =
@@ -376,8 +389,8 @@ theorem gradient_cylindricalMeyersSolution {x : EuclideanSpace ℝ (Fin (n + 2))
           (EuclideanSpace.single 0 (x 0) + EuclideanSpace.single 1 (x 1)) :=
   (hasGradientAt_cylindricalMeyersSolution hx).gradient
 
-/-- Off the subspace `x₀ = x₁ = 0`, the candidate gradient has the length of the gradient of
-Meyers' planar solution at `(x₀, x₁)`. -/
+/-- Off the subspace $`x_0 = x_1 = 0`, the candidate gradient has the length of the gradient of
+Meyers' planar solution at $`(x_0, x_1)`. -/
 private theorem norm_cylGrad {x : EuclideanSpace ℝ (Fin (n + 2))} (hx : proj n x ≠ 0) :
     ‖cylGrad μ x‖ = ‖∇ (meyersSolution (n := 0) μ) (proj n x)‖ := by
   have hl : ⟪EuclideanSpace.single 0 (1 : ℝ), lift n x⟫_ℝ = x 0 := by
@@ -389,8 +402,8 @@ private theorem norm_cylGrad {x : EuclideanSpace ℝ (Fin (n + 2))} (hx : proj n
     norm_smul, norm_lift, PiLp.norm_single]
   rw [inner_single_zero_proj]
 
-/-- Off the subspace `x₀ = x₁ = 0`, the gradient of the cylindrical Meyers solution has length at
-most `(1 + |μ - 1|) ‖(x₀, x₁)‖ ^ (μ - 1)`. -/
+/-- Off the subspace $`x_0 = x_1 = 0`, the gradient of the cylindrical Meyers solution has length at
+most $`(1 + |\mu - 1|) \|(x_0, x_1)\|^{\mu - 1}`. -/
 theorem norm_gradient_cylindricalMeyersSolution_le {x : EuclideanSpace ℝ (Fin (n + 2))}
     (hx : x 0 ^ 2 + x 1 ^ 2 ≠ 0) :
     ‖∇ (cylindricalMeyersSolution μ) x‖ ≤ (1 + |μ - 1|) * ‖!₂[x 0, x 1]‖ ^ (μ - 1) := by
@@ -398,8 +411,8 @@ theorem norm_gradient_cylindricalMeyersSolution_le {x : EuclideanSpace ℝ (Fin 
     ← proj_apply]
   exact norm_gradient_meyersSolution_le (proj_ne_zero hx)
 
-/-- Off the subspace `x₀ = x₁ = 0`, for `0 < μ ≤ 1`, the gradient of the cylindrical Meyers
-solution has length at least `μ ‖(x₀, x₁)‖ ^ (μ - 1)`. -/
+/-- Off the subspace $`x_0 = x_1 = 0`, for $`0 < \mu \le 1`, the gradient of the cylindrical Meyers
+solution has length at least $`\mu \|(x_0, x_1)\|^{\mu - 1}`. -/
 theorem mul_rpow_le_norm_gradient_cylindricalMeyersSolution (hμ0 : 0 < μ) (hμ1 : μ ≤ 1)
     {x : EuclideanSpace ℝ (Fin (n + 2))} (hx : x 0 ^ 2 + x 1 ^ 2 ≠ 0) :
     μ * ‖!₂[x 0, x 1]‖ ^ (μ - 1) ≤ ‖∇ (cylindricalMeyersSolution μ) x‖ := by
@@ -407,7 +420,7 @@ theorem mul_rpow_le_norm_gradient_cylindricalMeyersSolution (hμ0 : 0 < μ) (hμ
     ← proj_apply]
   exact mul_rpow_le_norm_gradient_meyersSolution hμ0 hμ1 (proj_ne_zero hx)
 
-/-- The weak gradient of an element of `W^{1,p}(Ω)` equal to the cylindrical solution. -/
+/-- The weak gradient of an element of $`W^{1,p}(\Omega)` equal to the cylindrical solution. -/
 private theorem gradient_ae_eq_cylGrad (hμ0 : 0 < μ) {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {Ω : Opens (EuclideanSpace ℝ (Fin (n + 2)))} (u : W1p volume Ω p)
     (hu : W1p.value u =ᵐ[volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin (n + 2))))]
@@ -417,10 +430,10 @@ private theorem gradient_ae_eq_cylGrad (hμ0 : 0 < μ) {p : ℝ≥0∞} [Fact (1
     (hasWeakFDerivOn_cylindricalMeyersSolution hμ0 Ω)] with x hx
   exact innerSL_inj.1 hx
 
-/-- **The weak gradient of the cylindrical Meyers solution.** For `μ > 0`, the weak gradient of an
-element of `W^{1,p}(Ω)` equal to `‖(x₀, x₁)‖ ^ (μ - 1) x₀` almost everywhere on `Ω` is its
-classical gradient almost everywhere on `Ω`; the classical gradient exists off the null subspace
-`x₀ = x₁ = 0`. -/
+/-- *The weak gradient of the cylindrical Meyers solution.* For $`\mu > 0`, the weak gradient of an
+element of $`W^{1,p}(\Omega)` equal to $`\|(x_0, x_1)\|^{\mu - 1} x_0` almost everywhere on
+{lean}`Ω` is its classical gradient almost everywhere on {lean}`Ω`; the classical gradient exists
+off the null subspace $`x_0 = x_1 = 0`. -/
 theorem gradient_ae_eq_gradient_cylindricalMeyersSolution (hμ0 : 0 < μ) {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {Ω : Opens (EuclideanSpace ℝ (Fin (n + 2)))} (u : W1p volume Ω p)
     (hu : W1p.value u =ᵐ[volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin (n + 2))))]
@@ -432,8 +445,9 @@ theorem gradient_ae_eq_gradient_cylindricalMeyersSolution (hμ0 : 0 < μ) {p : �
 
 /-! ### The weak equation -/
 
-/-- Off the subspace `x₀ = x₁ = 0` the coefficient maps the gradient of `u = R_{e₀}` to `μ` times
-the rotated gradient of the stream function `R_{e₁}`: `ηᵀ a ∇u = μ (η₀ ∂₁R_{e₁} - η₁ ∂₀R_{e₁})`. -/
+/-- Off the subspace $`x_0 = x_1 = 0` the coefficient maps the gradient of $`u = R_{e_0}` to
+{lean}`μ` times the rotated gradient of the stream function $`R_{e_1}`:
+$`\eta^T a \nabla u = \mu (\eta_0 \partial_1 R_{e_1} - \eta_1 \partial_0 R_{e_1})`. -/
 private theorem dotProduct_coeff_mulVec_cylGrad {x : EuclideanSpace ℝ (Fin (n + 2))}
     (hx : proj n x ≠ 0) (η : EuclideanSpace ℝ (Fin (n + 2))) :
     η ⬝ᵥ (cylindricalMeyersCoefficient μ x *ᵥ cylGrad μ x) =
@@ -462,8 +476,9 @@ private theorem dotProduct_coeff_mulVec_cylGrad {x : EuclideanSpace ℝ (Fin (n 
   field_simp
   ring
 
-/-- The mixed derivatives of a test function `φ` commute, so, by the weak derivative identities of
-the stream function `R_{e₁}`, `∫ ∂₀φ ∂₁R_{e₁} = ∫ ∂₁φ ∂₀R_{e₁}`. -/
+/-- The mixed derivatives of a test function {lean}`φ` commute, so, by the weak derivative
+identities of the stream function $`R_{e_1}`,
+$`\int \partial_0 \varphi \, \partial_1 R_{e_1} = \int \partial_1 \varphi \, \partial_0 R_{e_1}`. -/
 private theorem integral_lineDeriv_smul_cylCoordDeriv_comm (hμ0 : 0 < μ)
     {Ω : Opens (EuclideanSpace ℝ (Fin (n + 2)))} (φ : 𝓓(Ω, ℝ)) :
     ∫ x, lineDeriv ℝ (φ : EuclideanSpace ℝ (Fin (n + 2)) → ℝ) x (EuclideanSpace.single 0 1) •
@@ -476,8 +491,9 @@ private theorem integral_lineDeriv_smul_cylCoordDeriv_comm (hμ0 : 0 < μ)
       (hψ.hasWeakLineDerivOn (EuclideanSpace.single 0 (1 : ℝ))) φ
 
 /-- The weak equation against a test function: by the pointwise identity
-`a ∇u = μ (∂₁R_{e₁}, -∂₀R_{e₁}, 0, …, 0)`, the energy form is
-`μ ∫ (∂₀φ ∂₁R_{e₁} - ∂₁φ ∂₀R_{e₁}) = 0`. -/
+$`a \nabla u = \mu (\partial_1 R_{e_1}, -\partial_0 R_{e_1}, 0, \ldots, 0)`, the energy form is
+$`\mu \int (\partial_0 \varphi \, \partial_1 R_{e_1} - \partial_1 \varphi \, \partial_0 R_{e_1}) = 0`.
+-/
 private theorem energyFormH1_cylindricalMeyersCoefficient_ofTestFunctionₗ_eq_zero (hμ0 : 0 < μ)
     {Ω : Opens (EuclideanSpace ℝ (Fin (n + 2)))} (u : W1p volume Ω 2)
     (hu : W1p.value u =ᵐ[volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin (n + 2))))]
@@ -520,12 +536,13 @@ private theorem energyFormH1_cylindricalMeyersCoefficient_ofTestFunctionₗ_eq_z
     _ = 0 := by
         rw [hA, hB, integral_lineDeriv_smul_cylCoordDeriv_comm hμ0 φ, sub_self, mul_zero]
 
-/-- **The cylindrical Meyers solution is a weak solution.** For `μ > 0` and every open
-`Ω ⊆ ℝ^{n+2}`, an element `u ∈ H¹(Ω)` equal to `‖(x₀, x₁)‖ ^ (μ - 1) x₀` almost everywhere on `Ω`
-is a weak solution of `div(a ∇u) = 0` for the cylindrical Meyers coefficient `a`:
-`∫_Ω ⟨a ∇u, ∇v⟩ = 0` for every `v ∈ H¹₀(Ω)`. The equation also holds across the subspace
-`x₀ = x₁ = 0`, where, for `μ ≠ 1`, `a` is discontinuous, and for `μ < 1` also `∇u` is
-unbounded. -/
+/-- *The cylindrical Meyers solution is a weak solution.* For $`\mu > 0` and every open
+$`\Omega \subseteq \mathbb{R}^{n+2}`, an element $`u \in H^1(\Omega)` equal to
+$`\|(x_0, x_1)\|^{\mu - 1} x_0` almost everywhere on {lean}`Ω` is a weak solution of
+$`\operatorname{div}(a \nabla u) = 0` for the cylindrical Meyers coefficient $`a`:
+$`\int_{\Omega} \langle a \nabla u, \nabla v\rangle = 0` for every $`v \in H^1_0(\Omega)`. The
+equation also holds across the subspace $`x_0 = x_1 = 0`, where, for $`\mu \ne 1`, $`a` is
+discontinuous, and for $`\mu < 1` also $`\nabla u` is unbounded. -/
 theorem energyFormH1_cylindricalMeyersCoefficient_eq_zero (hμ0 : 0 < μ)
     {Ω : Opens (EuclideanSpace ℝ (Fin (n + 2)))} (u : W1p volume Ω 2)
     (hu : W1p.value u =ᵐ[volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin (n + 2))))]
@@ -543,10 +560,11 @@ theorem energyFormH1_cylindricalMeyersCoefficient_eq_zero (hμ0 : 0 < μ)
   exact forall_energyFormH1_eq_zero_of_forall_testFunction hcoeff
     (energyFormH1_cylindricalMeyersCoefficient_ofTestFunctionₗ_eq_zero hμ0 u hu) v
 
-/-- **The cylindrical Meyers solution solves the equation of every multiple of the coefficient.**
-For `μ > 0`, every `c` and every open `Ω ⊆ ℝ^{n+2}`, an element `u ∈ H¹(Ω)` equal to
-`‖(x₀, x₁)‖ ^ (μ - 1) x₀` almost everywhere on `Ω` satisfies `∫_Ω ⟨c a ∇u, ∇v⟩ = 0` for every
-`v ∈ H¹₀(Ω)`, where `a` is the cylindrical Meyers coefficient. -/
+/-- *The cylindrical Meyers solution solves the equation of every multiple of the coefficient.* For
+$`\mu > 0`, every {lean}`c` and every open $`\Omega \subseteq \mathbb{R}^{n+2}`, an element
+$`u \in H^1(\Omega)` equal to $`\|(x_0, x_1)\|^{\mu - 1} x_0` almost everywhere on {lean}`Ω`
+satisfies $`\int_{\Omega} \langle c a \nabla u, \nabla v\rangle = 0` for every
+$`v \in H^1_0(\Omega)`, where $`a` is the cylindrical Meyers coefficient. -/
 theorem energyFormH1_smul_cylindricalMeyersCoefficient_eq_zero (hμ0 : 0 < μ) (c : ℝ)
     {Ω : Opens (EuclideanSpace ℝ (Fin (n + 2)))} (u : W1p volume Ω 2)
     (hu : W1p.value u =ᵐ[volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin (n + 2))))]
@@ -564,11 +582,11 @@ private theorem measurable_cylGrad : Measurable (cylGrad (n := n) μ) := by
   unfold cylGrad
   fun_prop
 
-/-- **Sobolev integrability of the cylindrical Meyers solution.** Let `0 < μ`, `1 ≤ p < ∞`, and
-let `Ω ⊆ ℝ^{n+2}` be a bounded open set. If `p (1 - μ) < 2`, in particular for every `p` if
-`μ ≥ 1`, then `‖(x₀, x₁)‖ ^ (μ - 1) x₀` lies in `W^{1,p}(Ω)`: its gradient is bounded by a
-multiple of `‖(x₀, x₁)‖ ^ (μ - 1)`, which is `p`-integrable near the subspace `x₀ = x₁ = 0` in
-this range. -/
+/-- *Sobolev integrability of the cylindrical Meyers solution.* Let $`0 < \mu`, $`1 \le p < \infty`,
+and let $`\Omega \subseteq \mathbb{R}^{n+2}` be a bounded open set. If $`p (1 - \mu) < 2`, in
+particular for every {lean}`p` if $`\mu \ge 1`, then $`\|(x_0, x_1)\|^{\mu - 1} x_0` lies in
+$`W^{1,p}(\Omega)`: its gradient is bounded by a multiple of $`\|(x_0, x_1)\|^{\mu - 1}`, which is
+{lean}`p`-integrable near the subspace $`x_0 = x_1 = 0` in this range. -/
 theorem exists_w1p_value_ae_eq_cylindricalMeyersSolution (hμ0 : 0 < μ) {p : ℝ≥0∞}
     [Fact (1 ≤ p)] (hp : p ≠ ∞) {Ω : Opens (EuclideanSpace ℝ (Fin (n + 2)))}
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (n + 2)))))
@@ -620,13 +638,14 @@ theorem exists_w1p_value_ae_eq_cylindricalMeyersSolution (hμ0 : 0 < μ) {p : �
   rw [W1p.value_mk]
   exact hu.coeFn_toLp
 
-/-- **The gradient of the cylindrical Meyers solution is not `p`-integrable near the origin for
-large `p`.** Let `μ > 0` and let `u ∈ W^{1,q}(Ω)` be equal to `‖(x₀, x₁)‖ ^ (μ - 1) x₀` almost
-everywhere on an open set `Ω` containing the origin. If its weak gradient is `p`-integrable on a
-neighbourhood of the origin, then `p (1 - μ) < 2`. For finite `p` and `μ < 1` this says
-`p < 2 / (1 - μ)`: near the subspace `x₀ = x₁ = 0` the gradient is bounded below by
-`μ ‖(x₀, x₁)‖ ^ (μ - 1)`, which is `p`-integrable in the transverse plane only in this range. For
-`p = ∞` the conclusion is trivial, since `p.toReal = 0`. -/
+/-- *The gradient of the cylindrical Meyers solution is not {lean}`p`-integrable near the origin for
+large {lean}`p`.* Let $`\mu > 0` and let $`u \in W^{1,q}(\Omega)` be equal to
+$`\|(x_0, x_1)\|^{\mu - 1} x_0` almost everywhere on an open set {lean}`Ω` containing the origin. If
+its weak gradient is {lean}`p`-integrable on a neighbourhood of the origin, then $`p (1 - \mu) < 2`.
+For finite {lean}`p` and $`\mu < 1` this says $`p < 2 / (1 - \mu)`: near the subspace
+$`x_0 = x_1 = 0` the gradient is bounded below by $`\mu \|(x_0, x_1)\|^{\mu - 1}`, which is
+{lean}`p`-integrable in the transverse plane only in this range. For $`p = \infty` the conclusion is
+trivial, since {lean}`p.toReal = 0`. -/
 theorem toReal_mul_one_sub_lt_two_of_memLp_gradient_cylindricalMeyersSolution (hμ0 : 0 < μ)
     {q : ℝ≥0∞} [Fact (1 ≤ q)] {Ω : Opens (EuclideanSpace ℝ (Fin (n + 2)))} (u : W1p volume Ω q)
     (hu : W1p.value u =ᵐ[volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin (n + 2))))]

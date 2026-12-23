@@ -12,62 +12,72 @@ import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.UnitSection
 import TauCeti.Topology.Algebra.Support
 import TauCeti.Topology.Circle.FreeLoop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The disc charge of the cutoff current of a Hermitian line
 
-Let `(V, J, ∇)` be a Hermitian line over an oriented boundaryless surface `M`, with real curvature
-form `f`, so that `i F_∇ = -f`, and let `α` be a smooth section. For a cutoff `χ` vanishing near
-`0`, the cutoff current `Θ = d(χ(|α|²) τ) - f` (`CovariantDerivative.cutoffCurrent`) is a smooth
-closed two-form, supported near the zeros of `α` when `χ = 1` away from `0`. This file computes
-its integral over a disc whose boundary region lies where `α` does not vanish: the integral is
-`2π` times the winding number of `α` along the boundary, read in a unit frame. This is the framed
-charge of the disc, an integer, whatever the connection, the cutoff and the zeros of `α` inside
-the disc.
+Let $`(V, J, \nabla)` be a Hermitian line over an oriented boundaryless surface $`M`, with real
+curvature form $`f`, so that $`i F_\nabla = -f`, and let $`\alpha` be a smooth section. For a cutoff
+$`\chi` vanishing near $`0`, the cutoff current $`\Theta = d(\chi(|\alpha|^2) \tau) - f`
+({name}`CovariantDerivative.cutoffCurrent`) is a smooth closed two-form, supported near the zeros of
+$`\alpha` when $`\chi = 1` away from $`0`. This file computes its integral over a disc whose
+boundary region lies where $`\alpha` does not vanish: the integral is $`2\pi` times the winding
+number of $`\alpha` along the boundary, read in a unit frame. This is the framed charge of the disc,
+an integer, whatever the connection, the cutoff and the zeros of $`\alpha` inside the disc.
 
-Precisely, let `g` be an oriented parametrization of a neighbourhood of `g (closedBall 0 b)`, let
-`ψ` be a cutoff supported in `g (ball 0 b)` and equal to `1` on `g (closedBall 0 r)`, and suppose
-that on the image `g {x | r ≤ ‖x‖ ≤ b}` of the annulus between the two circles, `α` does not
-vanish and `χ(|α|²) = 1`. For a section `e` of unit length near the disc,
+Precisely, let $`g` be an oriented parametrization of a neighbourhood of
+$`g(\operatorname{closedBall}(0, b))`, let $`\psi` be a cutoff supported in
+$`g(\operatorname{ball}(0, b))` and equal to $`1` on $`g(\operatorname{closedBall}(0, r))`, and
+suppose that on the image $`g(\{x \mid r \le \|x\| \le b\})` of the annulus between the two circles,
+$`\alpha` does not vanish and $`\chi(|\alpha|^2) = 1`. For a section $`e` of unit length near the
+disc,
 
-`∫_M ψ Θ = 2π deg d`,
+$`\int_M \psi \Theta = 2\pi \deg d`,
 
-where `d` is the loop `ζ ↦ ⟪e, α / |α|⟫ + i ⟪J e, α / |α|⟫` of coordinates of `α / |α|` in the frame
-`(e, J e)` along the circle of radius `r`
-(`CovariantDerivative.IsHermitianLine.integralTopForm_smul_cutoffCurrent_eq_two_pi_mul_degree`).
+where $`d` is the loop
+$`\zeta \mapsto \langle e, \alpha / |\alpha| \rangle + i \langle J e, \alpha / |\alpha| \rangle` of
+coordinates of $`\alpha / |\alpha|` in the frame $`(e, J e)` along the circle of radius $`r`
+({forward}`CovariantDerivative.IsHermitianLine.integralTopForm_smul_cutoffCurrent_eq_two_pi_mul_degree`).
 
-The proof is Stokes' theorem twice. Against the cutoff, `∫ ψ d(χ(|α|²) τ) = -∫ dψ ∧ χ(|α|²) τ`
-(`TauCeti.integralTopForm_mextDeriv_ofFunction_wedge_eq_neg`). The form `dψ` lives on the annulus,
-where `χ(|α|²) τ` is the phase form of the unit section `α / |α|`. Chern's computation in the frame
-`e` (`CovariantDerivative.IsHermitianLine.`
-`integralTopForm_mextDeriv_ofFunction_wedge_eq_neg_sub_two_pi_mul_degree`) turns
-`∫ dψ ∧ χ(|α|²) τ` into `-∫ ψ f - 2π deg d`, and the curvature terms cancel.
+The proof is Stokes' theorem twice. Against the cutoff,
+$`\int \psi \, d(\chi(|\alpha|^2) \tau) = -\int d\psi \wedge \chi(|\alpha|^2) \tau`
+({name}`TauCeti.integralTopForm_mextDeriv_ofFunction_wedge_eq_neg`). The form $`d\psi` lives on the
+annulus, where $`\chi(|\alpha|^2) \tau` is the phase form of the unit section $`\alpha / |\alpha|`.
+Chern's computation in the frame $`e` ({name}`CovariantDerivative.IsHermitianLine`,
+{name (full := CovariantDerivative.IsHermitianLine.integralTopForm_mextDeriv_ofFunction_wedge_eq_neg_sub_two_pi_mul_degree)}`integralTopForm_mextDeriv_ofFunction_wedge_eq_neg_sub_two_pi_mul_degree`)
+turns $`\int d\psi \wedge \chi(|\alpha|^2) \tau` into $`-\int \psi f - 2\pi \deg d`, and the
+curvature terms cancel.
 
-If moreover `α` has no zero inside the disc, `α / |α|` is itself a unit frame near the disc, in
-which the loop of coordinates is constant, so the charge vanishes
-(`CovariantDerivative.IsHermitianLine.`
-`integralTopForm_smul_cutoffCurrent_eq_zero_of_forall_ne_zero`). Conversely, a nonzero charge
-forces a zero of `α` inside the circle of radius `r` (`CovariantDerivative.IsHermitianLine.`
-`exists_eq_zero_of_integralTopForm_smul_cutoffCurrent_ne_zero`).
-In Taubes's passage from large-parameter Seiberg–Witten solutions to pseudoholomorphic curves,
-these integers are the charges of discs: they are where the limiting curve is detected, and a disc
-of nonzero charge meets the zero set of `α`. For the trivial line over a vector space the same
-computation is `TauCeti.SeibergWitten.integral_cutoffCurrent_comp_closedBall_eq_two_pi_mul_degree`.
+If moreover $`\alpha` has no zero inside the disc, $`\alpha / |\alpha|` is itself a unit frame near
+the disc, in which the loop of coordinates is constant, so the charge vanishes
+({name}`CovariantDerivative.IsHermitianLine`,
+{forward (full := CovariantDerivative.IsHermitianLine.integralTopForm_smul_cutoffCurrent_eq_zero_of_forall_ne_zero)}`integralTopForm_smul_cutoffCurrent_eq_zero_of_forall_ne_zero`).
+Conversely, a nonzero charge forces a zero of $`\alpha` inside the circle of radius $`r`
+({name}`CovariantDerivative.IsHermitianLine`,
+{forward (full := CovariantDerivative.IsHermitianLine.exists_eq_zero_of_integralTopForm_smul_cutoffCurrent_ne_zero)}`exists_eq_zero_of_integralTopForm_smul_cutoffCurrent_ne_zero`).
+In Taubes's passage from large-parameter Seiberg–Witten solutions to pseudoholomorphic curves, these
+integers are the charges of discs: they are where the limiting curve is detected, and a disc of
+nonzero charge meets the zero set of $`\alpha`. For the trivial line over a vector space the same
+computation is
+{name (scope := "TauCeti.Analysis.PDE.SeibergWitten.DiscCharge.Continuous")}`TauCeti.SeibergWitten.integral_cutoffCurrent_comp_closedBall_eq_two_pi_mul_degree`.
 
 ## Main results
 
-In the namespace `CovariantDerivative.IsHermitianLine`:
+In the namespace {name}`CovariantDerivative.IsHermitianLine`:
 
-* `integralTopForm_smul_cutoffCurrent_eq_two_pi_mul_degree`: the integral of the cutoff current
-  over a disc is `2π` times the boundary winding number.
-* `integralTopForm_smul_cutoffCurrent_eq_zero_of_forall_ne_zero`: the charge of a disc on which `α`
-  does not vanish is zero.
-* `exists_eq_zero_of_integralTopForm_smul_cutoffCurrent_ne_zero`: a disc of nonzero charge contains
-  a zero of `α`.
+* {forward (full := CovariantDerivative.IsHermitianLine.integralTopForm_smul_cutoffCurrent_eq_two_pi_mul_degree)}`integralTopForm_smul_cutoffCurrent_eq_two_pi_mul_degree`:
+  the integral of the cutoff current over a disc is $`2\pi` times the boundary winding number.
+* {forward (full := CovariantDerivative.IsHermitianLine.integralTopForm_smul_cutoffCurrent_eq_zero_of_forall_ne_zero)}`integralTopForm_smul_cutoffCurrent_eq_zero_of_forall_ne_zero`:
+  the charge of a disc on which $`\alpha` does not vanish is zero.
+* {forward (full := CovariantDerivative.IsHermitianLine.exists_eq_zero_of_integralTopForm_smul_cutoffCurrent_ne_zero)}`exists_eq_zero_of_integralTopForm_smul_cutoffCurrent_ne_zero`:
+  a disc of nonzero charge contains a zero of $`\alpha`.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, §5 (Proposition 5.6) and §6 (Lemma 6.2).
 * S.-S. Chern, *A simple intrinsic proof of the Gauss–Bonnet formula for closed Riemannian
   manifolds*, Ann. of Math. 45 (1944), 747–752.
@@ -96,18 +106,21 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 variable [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
   [ContMDiffCovariantDerivative cov ∞]
 
-/-- **The disc charge of the cutoff current.** Let `g` be an oriented parametrization of a
-neighbourhood of `g (closedBall 0 b)` in an oriented boundaryless surface, `C²` on
-`closedBall 0 b`, and let `ψ` be a `C¹` cutoff supported in `g (ball 0 b)` and equal to `1` on
-`g (closedBall 0 r)`. Let `α` be a smooth section of a Hermitian line and `χ` a smooth cutoff
-vanishing near `0`, such that on the image `g {x | r ≤ ‖x‖ ≤ b}` of the annulus `α` does not vanish
-and `χ(|α|²) = 1`. Let `e` be a smooth section of length one near `g (closedBall 0 b)`. Then the
-cutoff current `Θ` satisfies
+/-- *The disc charge of the cutoff current.* Let {lean}`g` be an oriented parametrization of a
+neighbourhood of $`g(\operatorname{closedBall}(0, b))` in an oriented boundaryless surface, $`C^2`
+on {lean}`closedBall 0 b`, and let {lean}`ψ` be a $`C^1` cutoff supported in
+$`g(\operatorname{ball}(0, b))` and equal to $`1` on $`g(\operatorname{closedBall}(0, r))`. Let
+{lean}`α` be a smooth section of a Hermitian line and {lean}`χ` a smooth cutoff vanishing near $`0`,
+such that on the image $`g(\{x \mid r \le \|x\| \le b\})` of the annulus {lean}`α` does not vanish
+and $`\chi(|\alpha|^2) = 1`. Let {lean}`e` be a smooth section of length one near
+$`g(\operatorname{closedBall}(0, b))`. Then the cutoff current $`\Theta` satisfies
 
-`∫ ψ Θ = 2π deg d`,
+$`\int \psi \Theta = 2\pi \deg d`,
 
-where `d` is the loop of coordinates `⟪e, α / |α|⟫ + i ⟪J e, α / |α|⟫` of `α / |α|` in the frame
-`(e, J e)` along the circle of radius `r`. The zeros of `α` inside that circle are arbitrary. -/
+where {lean}`d` is the loop of coordinates
+$`\langle e, \alpha / |\alpha| \rangle + i \langle J e, \alpha / |\alpha| \rangle` of
+$`\alpha / |\alpha|` in the frame $`(e, J e)` along the circle of radius {lean}`r`. The zeros of
+{lean}`α` inside that circle are arbitrary. -/
 theorem integralTopForm_smul_cutoffCurrent_eq_two_pi_mul_degree
     (o : Manifold.Orientation I M (Fin 2)) (hL : cov.IsHermitianLine J)
     {U : Opens (EuclideanSpace ℝ (Fin 2))} {g : EuclideanSpace ℝ (Fin 2) → M}
@@ -167,10 +180,11 @@ theorem integralTopForm_smul_cutoffCurrent_eq_two_pi_mul_degree
   rw [hsplit, integralTopForm_sub_of_integrable o (hi hdτ) (hi hf)]
   linarith
 
-/-- **A disc without zeros has zero charge.** Under the hypotheses of
-`CovariantDerivative.IsHermitianLine.integralTopForm_smul_cutoffCurrent_eq_two_pi_mul_degree` on
-`g`, `ψ`, `α` and `χ`, if `α` also has no zero on `g (ball 0 r)`, then `∫ ψ Θ = 0`: the unit
-section `α / |α|` is then a frame near the disc in which the loop of coordinates is constant. -/
+/-- *A disc without zeros has zero charge.* Under the hypotheses of
+{name}`CovariantDerivative.IsHermitianLine.integralTopForm_smul_cutoffCurrent_eq_two_pi_mul_degree`
+on {lean}`g`, {lean}`ψ`, {lean}`α` and {lean}`χ`, if {lean}`α` also has no zero on
+$`g(\operatorname{ball}(0, r))`, then $`\int \psi \Theta = 0`: the unit section $`\alpha / |\alpha|`
+is then a frame near the disc in which the loop of coordinates is constant. -/
 theorem integralTopForm_smul_cutoffCurrent_eq_zero_of_forall_ne_zero
     (o : Manifold.Orientation I M (Fin 2)) (hL : cov.IsHermitianLine J)
     {U : Opens (EuclideanSpace ℝ (Fin 2))} {g : EuclideanSpace ℝ (Fin 2) → M}
@@ -226,9 +240,10 @@ theorem integralTopForm_smul_cutoffCurrent_eq_zero_of_forall_ne_zero
       TauCeti.inner_apply_self_eq_zero_of_skew (hL.inner_apply_left _)]
     simp
 
-/-- **A disc of nonzero charge contains a zero.** Under the hypotheses of
-`CovariantDerivative.IsHermitianLine.integralTopForm_smul_cutoffCurrent_eq_two_pi_mul_degree` on
-`g`, `ψ`, `α` and `χ`, if `∫ ψ Θ ≠ 0`, then `α` vanishes at some point of `g (ball 0 r)`. -/
+/-- *A disc of nonzero charge contains a zero.* Under the hypotheses of
+{name}`CovariantDerivative.IsHermitianLine.integralTopForm_smul_cutoffCurrent_eq_two_pi_mul_degree`
+on {lean}`g`, {lean}`ψ`, {lean}`α` and {lean}`χ`, if $`\int \psi \Theta \ne 0`, then {lean}`α`
+vanishes at some point of $`g(\operatorname{ball}(0, r))`. -/
 theorem exists_eq_zero_of_integralTopForm_smul_cutoffCurrent_ne_zero
     (o : Manifold.Orientation I M (Fin 2)) (hL : cov.IsHermitianLine J)
     {U : Opens (EuclideanSpace ℝ (Fin 2))} {g : EuclideanSpace ℝ (Fin 2) → M}

@@ -9,57 +9,65 @@ public import TauCeti.Analysis.PDE.SeibergWitten.ComplexDeformation.Orientation
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Metric
 public import TauCeti.Geometry.Symplectic.Manifold.Suspension.SymplecticOrientation
 public import TauCeti.Geometry.Symplectic.Manifold.Suspension.TimeForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The circle and time forms of a symplectic suspension in the kernel of `δ_ω`
+# The circle and time forms of a symplectic suspension in the kernel of $`\delta_{\omega}`
 
-Let `φ` be a symplectomorphism of a symplectic surface `(M, σ)`, let
-`Y_φ = (ℝ × M) / ((t, x) ∼ (t + 1, φ⁻¹ x))` be its smooth mapping torus and let
-`X_φ = (ℝ / ℤ)_s × Y_φ` carry the symplectic form `Ω = ds ∧ dt + σ_v`
-(`TauCeti.SmoothMappingTorus.suspensionForm`) and a block almost complex structure `J`
-(`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure`). Give `X_φ` the metric
-`g(u, w) = Ω(u, J w)` of the compatible pair `(Ω, J)`
-(`TauCeti.SmoothTwoForm.Compatible.metric`).
+Let $`\varphi` be a symplectomorphism of a symplectic surface $`(M, \sigma)`, let
+$`Y_{\varphi} = (\mathbb{R} \times M) / ((t, x) \sim (t + 1, \varphi^{-1} x))` be its smooth mapping
+torus and let $`X_{\varphi} = (\mathbb{R} / \mathbb{Z})_s \times Y_{\varphi}` carry the symplectic
+form $`\Omega = ds \land dt + \sigma_v` ({name}`TauCeti.SmoothMappingTorus.suspensionForm`) and a
+block almost complex structure $`J`
+({name}`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure`). Give $`X_{\varphi}` the
+metric $`g(u, w) = \Omega(u, J w)` of the compatible pair $`(\Omega, J)`
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.CompatibleMetric")}`TauCeti.SmoothTwoForm.Compatible.metric`).
 
-The circle form `ds` and the time form `dt` are closed, and `J₁ ds = dt`, `J₁ dt = -ds` for the
-dual structure `J₁ a = -a ∘ J` on one-forms. Since the Kähler form of `J` for the metric `g` is
-`Ω`, which is closed, the Kähler identity `d*a = -⟨ω, d(J₁ a)⟩` makes both forms coclosed, so they
-lie in the kernel of Taubes's complex-linear deformation operator `δ_ω`
-(`TauCeti.SeibergWitten.complexDeformationOperator`). With the orientation of `X_φ` given by the
-circle followed by the orientation of `Y_φ` (`dt`, then the symplectic orientation of `σ`), which
-is the symplectic orientation of `Ω`, the structure `J` is compatible with the metric and the
-orientation, as `δ_ω` requires
-(`TauCeti.SmoothMappingTorus.isCompatibleOrientation_suspensionAlmostComplexStructure`). Both
+The circle form $`ds` and the time form $`dt` are closed, and $`J_1 ds = dt`, $`J_1 dt = -ds` for
+the dual structure $`J_1 a = -a \circ J` on one-forms. Since the Kähler form of $`J` for the metric
+$`g` is $`\Omega`, which is closed, the Kähler identity
+$`d\cdot a = -\langle\omega, d(J_1(a))\rangle` makes both forms coclosed, so they lie in the kernel
+of Taubes's complex-linear deformation operator $`\delta_{\omega}`
+({name}`TauCeti.SeibergWitten.complexDeformationOperator`). With the orientation of $`X_{\varphi}`
+given by the circle followed by the orientation of $`Y_{\varphi}` ($`dt`, then the symplectic
+orientation of $`\sigma`), which is the symplectic orientation of $`\Omega`, the structure $`J` is
+compatible with the metric and the orientation, as $`\delta_{\omega}` requires
+({name}`TauCeti.SmoothMappingTorus.isCompatibleOrientation_suspensionAlmostComplexStructure`). Both
 vanishing statements come from the general criterion
-`TauCeti.SeibergWitten.complexDeformationOperator_eq_zero_of_inner_eq_eval₂`.
+{name}`TauCeti.SeibergWitten.complexDeformationOperator_eq_zero_of_inner_eq_eval₂`.
 
-Taubes's canonical homology orientation is the complex orientation of `det δ_ω`, and it is read
-off through complex frames of `ker δ_ω` and of a complement of its range
-(`TauCeti.SeibergWitten.`
-`isComplexPositiveDetLine_complexDeformationOperator_detLineEquivOfIsCompl_symm_tmul`). When
-`ker δ_ω` is two-dimensional, as when `b₁(Y_φ) = 1`, the frame `(ds, dt)` of `ker δ_ω`, with `ds`
-first, is complex positive. This is the `H¹` half of the comparison of the canonical homology
-orientation of `S¹ × Y_φ` with its product orientation; the `H⁰ ⊕ H⁺` half is the frame
-`(1, ω_u)` (`TauCeti.SeibergWitten.deformationTargetComplexStructure_mk_zero_eq`).
+Taubes's canonical homology orientation is the complex orientation of $`\det \delta_{\omega}`, and
+it is read off through complex frames of $`\ker \delta_{\omega}` and of a complement of its range
+(TauCeti.SeibergWitten.
+{name (full := TauCeti.SeibergWitten.isComplexPositiveDetLine_complexDeformationOperator_detLineEquivOfIsCompl_symm_tmul)}`isComplexPositiveDetLine_complexDeformationOperator_detLineEquivOfIsCompl_symm_tmul`).
+When $`\ker \delta_{\omega}` is two-dimensional, as when $`b_1(Y_{\varphi}) = 1`, the frame
+$`(ds, dt)` of $`\ker \delta_{\omega}`, with $`ds` first, is complex positive. This is the $`H^1`
+half of the comparison of the canonical homology orientation of $`S^1 \times Y_{\varphi}` with its
+product orientation; the $`H^0 \oplus H^+` half is the frame $`(1, \omega_u)`
+({name}`TauCeti.SeibergWitten.deformationTargetComplexStructure_mk_zero_eq`).
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.`
-  `complexDeformationOperator_suspensionAlmostComplexStructure_mpullback_fst_timeForm_eq_zero` and
-  `TauCeti.SmoothMappingTorus.`
-  `complexDeformationOperator_suspensionAlmostComplexStructure_mpullback_snd_timeForm_eq_zero`:
-  `δ_ω ds = 0` and `δ_ω dt = 0`.
-* `TauCeti.SmoothMappingTorus.`
-  `isComplexPositiveDetLine_complexDeformationOperator_detLineEquivOfIsCompl_symm_tmul_timeForm`:
-  when `ker δ_ω` has dimension two, the frame `(ds, dt)` of `ker δ_ω` is complex positive.
+* TauCeti.SmoothMappingTorus.
+  {forward (full := TauCeti.SmoothMappingTorus.complexDeformationOperator_suspensionAlmostComplexStructure_mpullback_fst_timeForm_eq_zero)}`complexDeformationOperator_suspensionAlmostComplexStructure_mpullback_fst_timeForm_eq_zero`
+  and TauCeti.SmoothMappingTorus.
+  {forward (full := TauCeti.SmoothMappingTorus.complexDeformationOperator_suspensionAlmostComplexStructure_mpullback_snd_timeForm_eq_zero)}`complexDeformationOperator_suspensionAlmostComplexStructure_mpullback_snd_timeForm_eq_zero`:
+  $`\delta_{\omega} ds = 0` and $`\delta_{\omega} dt = 0`.
+* TauCeti.SmoothMappingTorus.
+  {forward (full := TauCeti.SmoothMappingTorus.isComplexPositiveDetLine_complexDeformationOperator_detLineEquivOfIsCompl_symm_tmul_timeForm)}`isComplexPositiveDetLine_complexDeformationOperator_detLineEquivOfIsCompl_symm_tmul_timeForm`:
+  when $`\ker \delta_{\omega}` has dimension two, the frame $`(ds, dt)` of $`\ker \delta_{\omega}`
+  is complex positive.
 
 ## References
 
-* C. H. Taubes, *GR = SW: Counting curves and connections*, J. Differential Geom. 52 (1999),
+* C. H. Taubes, _GR = SW: Counting curves and connections_, J. Differential Geom. 52 (1999),
   453–609: the complex-linear deformation operator and the canonical homology orientation.
-* E.-N. Ionel and T. H. Parker, *Gromov invariants and symplectic maps*, Math. Ann. 314 (1999),
-  127–158: the symplectic suspension `S¹ × Y_φ` and its block almost complex structures.
-* D. Huybrechts, *Complex Geometry: An Introduction*, Universitext, Springer, 2005, §3.1 (the
+* E.-N. Ionel and T. H. Parker, _Gromov invariants and symplectic maps_, Math. Ann. 314 (1999),
+  127–158: the symplectic suspension $`S^1 \times Y_{\varphi}` and its block almost complex
+  structures.
+* D. Huybrechts, _Complex Geometry: An Introduction_, Universitext, Springer, 2005, §3.1 (the
   Kähler identities).
 -/
 
@@ -91,8 +99,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {o : Manifold.Orientation (𝓘(ℝ).prod (𝓘(ℝ).prod I)) (UnitAddCircle × SmoothMappingTorus φ)
     (Fin (2 + 2))}
 
-/-- **The circle form lies in the kernel of `δ_ω`.** For the metric `g(u, w) = Ω(u, J w)` of a
-block structure `J` on `(ℝ / ℤ) × Y_φ`, the circle form `ds` satisfies `δ_ω ds = 0`. -/
+/-- *The circle form lies in the kernel of $`\delta_{\omega}`.* For the metric
+$`g(u, w) = \Omega(u, J w)` of a block structure $`J` on
+$`(\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}`, the circle form $`ds` satisfies
+$`\delta_{\omega} ds = 0`. -/
 theorem complexDeformationOperator_suspensionAlmostComplexStructure_mpullback_fst_timeForm_eq_zero
     (hg : ∀ q u w, ⟪u, w⟫ =
       (suspensionForm φ σ hσ).eval₂ q u (suspensionAlmostComplexStructure φ hK hs ht q w))
@@ -111,8 +121,10 @@ theorem complexDeformationOperator_suspensionAlmostComplexStructure_mpullback_fs
   rw [covectorComplexStructure_suspensionAlmostComplexStructure_mpullback_fst_timeForm]
   exact (SmoothForm.isClosed_iff_mextDerivₗ_eq_zero _).1 ((isClosed_timeForm φ).mpullback _ _)
 
-/-- **The time form lies in the kernel of `δ_ω`.** For the metric `g(u, w) = Ω(u, J w)` of a
-block structure `J` on `(ℝ / ℤ) × Y_φ`, the time form `dt` satisfies `δ_ω dt = 0`. -/
+/-- *The time form lies in the kernel of $`\delta_{\omega}`.* For the metric
+$`g(u, w) = \Omega(u, J w)` of a block structure $`J` on
+$`(\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}`, the time form $`dt` satisfies
+$`\delta_{\omega} dt = 0`. -/
 theorem complexDeformationOperator_suspensionAlmostComplexStructure_mpullback_snd_timeForm_eq_zero
     (hg : ∀ q u w, ⟪u, w⟫ =
       (suspensionForm φ σ hσ).eval₂ q u (suspensionAlmostComplexStructure φ hK hs ht q w))
@@ -126,13 +138,14 @@ theorem complexDeformationOperator_suspensionAlmostComplexStructure_mpullback_sn
         hg hJo)
 
 open SeibergWitten in
-/-- **The frame `(ds, dt)` of `ker δ_ω` is complex positive.** Let the metric of
-`X_φ = (ℝ / ℤ) × Y_φ` be `g(u, w) = Ω(u, J w)` for a block structure `J`, and suppose that
-`ker δ_ω` has dimension two. Let `C` be a `J′`-stable complement of the range of `δ_ω` containing
-`(f, 0)`, framed by `(f, 0), (0, η), u₀, J′ u₀, …` with `η = (√2 / 2) f Ω`, and let `ψ` be positive
-on that frame. Then the circle and time forms `(ds, dt)`, as elements of `ker δ_ω`
-with `ds` first, together with `ψ` give a complex-positive orientation of the determinant line of
-`δ_ω`. -/
+/-- *The frame {lean}`(ds, dt)` of $`\ker \delta_{\omega}` is complex positive.* Let the metric of
+$`X_{\varphi} = (\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}` be $`g(u, w) = \Omega(u, J w)` for a
+block structure $`J`, and suppose that $`\ker \delta_{\omega}` has dimension two. Let {lean}`C` be a
+$`J'`-stable complement of the range of $`\delta_{\omega}` containing $`(f, 0)`, framed by
+$`(f, 0), (0, \eta), u_0, J' u_0, \ldots` with $`\eta = (\sqrt{2} / 2) f \Omega`, and let {lean}`ψ`
+be positive on that frame. Then the circle and time forms {lean}`(ds, dt)`, as elements of
+$`\ker \delta_{\omega}` with {lean}`ds` first, together with {lean}`ψ` give a complex-positive
+orientation of the determinant line of $`\delta_{\omega}`. -/
 theorem isComplexPositiveDetLine_complexDeformationOperator_detLineEquivOfIsCompl_symm_tmul_timeForm
     (hg : ∀ q u w, ⟪u, w⟫ =
       (suspensionForm φ σ hσ).eval₂ q u (suspensionAlmostComplexStructure φ hK hs ht q w))

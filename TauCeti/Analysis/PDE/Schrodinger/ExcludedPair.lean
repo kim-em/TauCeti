@@ -14,49 +14,55 @@ import TauCeti.Analysis.SpecialFunctions.Integrals.OneDivAbsSubAdd
 import TauCeti.Analysis.Fourier.ChangeOfVariables
 import TauCeti.Analysis.Fourier.LpSpace
 import TauCeti.MeasureTheory.Integral.Kernel.Pairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Schrödinger Strichartz estimate fails at `(2, ∞)` in dimension two
+# The Schrödinger Strichartz estimate fails at $`(2, \infty)` in dimension two
 
-In dimension `n`, a pair `(q, r)` is admissible for the Schrödinger equation when `2 ≤ q, r ≤ ∞`
-and `2 / q + n / r = n / 2`, and the Strichartz estimates `‖S(t) f‖_{L^q_t L^r_x} ≤ C ‖f‖₂` for the
-propagator `S(t) = exp(itΔ)` hold at every admissible pair except one: in dimension two the pair
-`(2, ∞)` satisfies the scaling relation but is excluded. This file proves, following
-Montgomery-Smith, that the estimate genuinely fails there: on a two-dimensional space `E` there is
-no constant `C` with
+In dimension $`n`, a pair $`(q, r)` is admissible for the Schrödinger equation when
+$`2 \le q, r \le \infty` and $`2 / q + n / r = n / 2`, and the Strichartz estimates
+$`\|S(t) f\|_{L^q_t L^r_x} \le C \|f\|_2` for the propagator $`S(t) = \exp(it\Delta)` hold at every
+admissible pair except one: in dimension two the pair $`(2, \infty)` satisfies the scaling relation
+but is excluded. This file proves, following Montgomery-Smith, that the estimate genuinely fails
+there: on a two-dimensional space $`E` there is no constant $`C` with
 
-`‖∫ S(-s) F(s) ds‖₂ ≤ C ‖F‖_{L²_t L¹_x}`
+$`\left\|\int S(-s) F(s)\, ds\right\|_2 \le C \|F\|_{L^2_t L^1_x}`
 
-for all forcing terms `F : ℝ → L²(E)`
-(`TauCeti.not_exists_enorm_integral_schrodingerPropagator_neg_le_of_finrank_eq_two`). This is the
-dual form of the estimate. The estimate `‖S(t) f‖_{L²_t L^∞_x} ≤ C ‖f‖₂` itself fails as well,
-already in the weak form tested against `G ∈ L²_t L¹_x` in which the Strichartz estimates of
-`TauCeti.Analysis.PDE.Schrodinger.Strichartz` are stated
-(`TauCeti.not_exists_enorm_integral_inner_schrodingerPropagator_le_of_finrank_eq_two`). In every
-other dimension `(2, ∞)` violates the scaling relation, which already rules the estimate out;
-dimension two is the one case that scaling leaves open.
+for all forcing terms $`F : \mathbb{R} \to L^2(E)`
+({forward}`TauCeti.not_exists_enorm_integral_schrodingerPropagator_neg_le_of_finrank_eq_two`). This
+is the dual form of the estimate. The estimate $`\|S(t) f\|_{L^2_t L^\infty_x} \le C \|f\|_2` itself
+fails as well, already in the weak form tested against $`G \in L^2_t L^1_x` in which the Strichartz
+estimates of {module -checked}`TauCeti.Analysis.PDE.Schrodinger.Strichartz` are stated
+({forward}`TauCeti.not_exists_enorm_integral_inner_schrodingerPropagator_le_of_finrank_eq_two`). In
+every other dimension $`(2, \infty)` violates the scaling relation, which already rules the estimate
+out; dimension two is the one case that scaling leaves open.
 
 ## The argument
 
-The forcing is a unit Gaussian mass `g_a(x) = exp(-π ‖x - a‖²)`, with `‖g_a‖₁ = 1`, whose centre
-`a` performs a random walk: during `[0, N)` it sits at `x(s) = y₀ + ⋯ + y_{⌊s⌋ - 1}`, where the
-steps `yⱼ` are independent standard Gaussian vectors of `E`. Then `‖F‖_{L²_t L¹_x} = √N` for every
-choice of the steps, while the mean of `‖∫ S(-s) F(s) ds‖₂²` over the steps grows like `N log N`.
-So for large `N` some walk violates any proposed bound. The randomness is what produces the
+The forcing is a unit Gaussian mass $`g_a(x) = \exp(-\pi \|x - a\|^2)`, with $`\|g_a\|_1 = 1`, whose
+centre $`a` performs a random walk: during $`[0, N)` it sits at
+$`x(s) = y_0 + \cdots + y_{\lfloor s\rfloor - 1}`, where the steps $`y_j` are independent standard
+Gaussian vectors of $`E`. Then $`\|F\|_{L^2_t L^1_x} = \sqrt{N}` for every choice of the steps,
+while the mean of $`\left\|\int S(-s) F(s)\, ds\right\|_2^2` over the steps grows like $`N \log N`.
+So for large $`N` some walk violates any proposed bound. The randomness is what produces the
 logarithm: averaged over the walk, the oscillating kernel
-`(4πi(t - s))⁻¹ exp(i ‖x‖² / (4 (t - s)))` of `S(t - s)` acquires a real part of size
-`|t - s|⁻¹`, which is not integrable over `[0, N)²` uniformly in `N`.
+$`(4\pi i(t - s))^{-1} \exp(i \|x\|^2 / (4 (t - s)))` of $`S(t - s)` acquires a real part of size
+$`|t - s|^{-1}`, which is not integrable over $`[0, N)^2` uniformly in $`N`.
 
-* On the Fourier side, `⟪S(τ) g_a, g_b⟫ = ∫ exp(-π (2 - 4πiτ) ‖ξ‖² + 2πi ⟪a - b, ξ⟫) dξ`, since
-  `𝓕 g_a (ξ) = exp(-2πi⟪a, ξ⟫) exp(-π ‖ξ‖²)` and `S(τ)` multiplies by `exp(-4π²iτ ‖ξ‖²)`.
-* The norm `‖∫ S(-s) F(s) ds‖₂²` is the double integral of these pairings over
-  `(s, t) ∈ [0, N)²`, with `τ = t - s` and `a - b = x(s) - x(t)`.
-* The displacement `x(s) - x(t)` is a sum of `σ` independent steps, `σ` within one of `|t - s|`.
-  The characteristic function of the standard Gaussian, `exp(-‖ζ‖² / 2)`, turns the mean of
-  `exp(2πi ⟪x(s) - x(t), ξ⟫)` into `exp(-2π² σ ‖ξ‖²)`, so in dimension two the mean pairing is
-  the Gaussian integral `(2 + 2πσ - 4πiτ)⁻¹`. Its real part is at least
-  `(40π² (|t - s| + 2))⁻¹`.
-* Integrating `(|t - s| + 2)⁻¹` over `[0, N)²` gives at least `(N / 2) log (N / 4 + 1)`.
+* On the Fourier side,
+  $`\langle S(\tau) g_a, g_b\rangle = \int \exp(-\pi (2 - 4\pi i\tau) \|\xi\|^2 + 2\pi i \langle a - b, \xi\rangle)\, d\xi`,
+  since $`\mathcal{F} g_a (\xi) = \exp(-2\pi i\langle a, \xi\rangle) \exp(-\pi \|\xi\|^2)` and
+  $`S(\tau)` multiplies by $`\exp(-4\pi^2 i\tau \|\xi\|^2)`.
+* The norm $`\left\|\int S(-s) F(s)\, ds\right\|_2^2` is the double integral of these pairings over
+  $`(s, t) \in [0, N)^2`, with $`\tau = t - s` and $`a - b = x(s) - x(t)`.
+* The displacement $`x(s) - x(t)` is a sum of $`\sigma` independent steps, $`\sigma` within one of
+  $`|t - s|`. The characteristic function of the standard Gaussian, $`\exp(-\|\zeta\|^2 / 2)`, turns
+  the mean of $`\exp(2\pi i \langle x(s) - x(t), \xi\rangle)` into
+  $`\exp(-2\pi^2 \sigma \|\xi\|^2)`, so in dimension two the mean pairing is the Gaussian integral
+  $`(2 + 2\pi\sigma - 4\pi i\tau)^{-1}`. Its real part is at least $`(40\pi^2 (|t - s| + 2))^{-1}`.
+* Integrating $`(|t - s| + 2)^{-1}` over $`[0, N)^2` gives at least $`(N / 2) \log (N / 4 + 1)`.
 
 Montgomery-Smith's proof uses a Brownian path; the Gaussian random walk replaces it, and the
 Gaussian data make every mean an explicit Gaussian integral.
@@ -64,10 +70,10 @@ Gaussian data make every mean an explicit Gaussian integral.
 ## References
 
 * S. J. Montgomery-Smith, *Time decay for the bounded mean oscillation of solutions of the
-  Schrödinger and wave equations*, Duke Math. J. **91** (1998), 393–408.
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+  Schrödinger and wave equations*, Duke Math. J. *91* (1998), 393–408.
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Section 2.3.
-* M. Keel and T. Tao, *Endpoint Strichartz estimates*, Amer. J. Math. **120** (1998), 955–980.
+* M. Keel and T. Tao, _Endpoint Strichartz estimates_, Amer. J. Math. *120* (1998), 955–980.
 -/
 
 public section
@@ -87,7 +93,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 private theorem pi_re_pos : 0 < (π : ℂ).re := by simpa using pi_pos
 
-/-- The Gaussian `exp(-π ‖x - a‖²)` centred at `a`. -/
+/-- The Gaussian $`\exp(-\pi \|x - a\|^2)` centred at {lean}`a`. -/
 private def gaussianAt (a x : E) : ℂ :=
   cexp (-π * ‖x - a‖ ^ 2)
 
@@ -106,7 +112,8 @@ private theorem memLp_gaussianAt (a : E) : MemLp (gaussianAt a) 2 := by
   exact (SchwartzMap.memLp _ 2 two_ne_zero (μ := volume)).comp_measurePreserving
     (measurePreserving_sub_right volume a)
 
-/-- The Fourier transform of `exp(-π ‖x - a‖²)` is `exp(-2πi⟪a, ξ⟫) exp(-π ‖ξ‖²)`. -/
+/-- The Fourier transform of $`\exp(-\pi \|x - a\|^2)` is
+$`\exp(-2\pi i\langle a, \xi\rangle) \exp(-\pi \|\xi\|^2)`. -/
 private theorem fourier_gaussianAt (a ξ : E) :
     𝓕 (gaussianAt a) ξ = cexp (-(2 * π * I * ⟪a, ξ⟫)) * cexp (-π * ‖ξ‖ ^ 2) := by
   rw [gaussianAt_eq, fourier_comp_sub_const, ← SchwartzMap.fourier_coe,
@@ -116,7 +123,7 @@ private theorem fourier_gaussianAt (a ξ : E) :
   push_cast
   ring
 
-/-- The class in `L²` of the Gaussian centred at `a`. -/
+/-- The class in $`L^2` of the Gaussian centred at {lean}`a`. -/
 private def gaussianLp (a : E) : Lp ℂ 2 (volume : Measure E) :=
   (memLp_gaussianAt a).toLp _
 
@@ -128,10 +135,12 @@ private theorem coeFn_fourier_gaussianLp (a : E) :
 
 /-! ### The pairing kernel -/
 
-/-- The Gaussian integral `∫ exp(-π (2 + σ - 4πiτ) ‖ξ‖² + 2πi⟪z, ξ⟫) dξ`. For `σ = 0` it is the
-pairing `⟪S(τ) g_a, g_b⟫` of two translated Gaussians with `z = a - b`
-(`inner_schrodingerPropagator_gaussianLp`), and averaging over a Gaussian displacement `z` raises
-`σ` (`integral_pairingKernel_sum_smul`). -/
+/-- The Gaussian integral
+$`\int \exp(-\pi (2 + \sigma - 4\pi i\tau) \|\xi\|^2 + 2\pi i\langle z, \xi\rangle)\, d\xi`. For
+$`\sigma = 0` it is the pairing $`\langle S(\tau) g_a, g_b\rangle` of two translated Gaussians with
+$`z = a - b` ({forward}`TauCeti.inner_schrodingerPropagator_gaussianLp`), and averaging over a
+Gaussian displacement {lean}`z` raises {lean}`σ`
+({forward}`TauCeti.integral_pairingKernel_sum_smul`). -/
 private def pairingKernel (σ τ : ℝ) (z : E) : ℂ :=
   ∫ ξ : E, cexp (-(π * ((2 + σ : ℝ) - 4 * π * τ * I)) * ‖ξ‖ ^ 2 + 2 * π * I * ⟪z, ξ⟫)
 
@@ -151,7 +160,7 @@ private theorem norm_cexp_pairingKernel (σ τ : ℝ) (z ξ : E) :
     I_re, I_im, mul_im]
   norm_num
 
-/-- At `z = 0` in dimension two the kernel is `(2 + σ - 4πiτ)⁻¹`. -/
+/-- At $`z = 0` in dimension two the kernel is $`(2 + \sigma - 4\pi i\tau)^{-1}`. -/
 private theorem pairingKernel_zero (hE : finrank ℝ E = 2) {σ : ℝ} (hσ : 0 ≤ σ) (τ : ℝ) :
     pairingKernel σ τ (0 : E) = ((2 + σ : ℝ) - 4 * π * τ * I)⁻¹ := by
   have h := GaussianFourier.integral_cexp_neg_mul_sq_norm (V := E) (re_pi_mul_pos hσ τ)
@@ -182,8 +191,8 @@ private theorem integrable_cexp_pairingKernel (τ : ℝ) (z : E) :
       cexp (-(π * ((2 + 0 : ℝ) - 4 * π * τ * I)) * ‖ξ‖ ^ 2 + 2 * π * I * ⟪z, ξ⟫) :=
   GaussianFourier.integrable_cexp_neg_mul_sq_norm_add (re_pi_mul_pos le_rfl τ) _ z
 
-/-- Averaging the pairing kernel over the displacement `∑ⱼ cⱼ yⱼ` of independent standard Gaussian
-steps `yⱼ` replaces `σ = 0` by `σ = 2π ∑ⱼ cⱼ²`. -/
+/-- Averaging the pairing kernel over the displacement $`\sum_j c_j y_j` of independent standard
+Gaussian steps $`y_j` replaces $`\sigma = 0` by $`\sigma = 2\pi \sum_j c_j^2`. -/
 private theorem integral_pairingKernel_sum_smul {N : ℕ} (τ : ℝ) (c : Fin N → ℝ) :
     ∫ y, pairingKernel 0 τ (∑ j, c j • y j) ∂(Measure.pi fun _ : Fin N ↦ stdGaussian E) =
       pairingKernel (2 * π * ∑ j, c j ^ 2) τ (0 : E) := by
@@ -249,7 +258,7 @@ private theorem norm_pairingKernel_le (τ : ℝ) (z : E) : ‖pairingKernel 0 τ
   rw [div_le_one (by positivity)]
   nlinarith [pi_pos]
 
-/-- The Gaussian centred at `a` is the translate of the one centred at `0`. -/
+/-- The Gaussian centred at {lean}`a` is the translate of the one centred at $`0`. -/
 private theorem gaussianLp_eq_vadd (a : E) :
     gaussianLp a = DomAddAct.mk (-a) +ᵥ gaussianLp (0 : E) := by
   rw [gaussianLp, gaussianLp, DomAddAct.mk_vadd_toLp]
@@ -265,15 +274,18 @@ private theorem continuous_gaussianLp :
 
 /-! ### The random walk and its forcing -/
 
-/-- `1` once the `j`-th step of the walk has been taken by time `s`, and `0` before. -/
+/-- $`1` once the {lean}`j`-th step of the walk has been taken by time {lean}`s`, and $`0` before.
+-/
 private def stepTaken {N : ℕ} (j : Fin N) (s : ℝ) : ℝ :=
   if (j : ℝ) + 1 ≤ s then 1 else 0
 
-/-- The position at time `s` of the walk with steps `y`: `∑ⱼ yⱼ` over the steps taken. -/
+/-- The position at time {lean}`s` of the walk with steps {lean}`y`: $`\sum_j y_j` over the steps
+taken.
+-/
 private def walk {N : ℕ} (y : Fin N → E) (s : ℝ) : E :=
   ∑ j, stepTaken j s • y j
 
-/-- The forcing term: the Gaussian centred on the walk during `[0, N)`, and `0` afterwards. -/
+/-- The forcing term: the Gaussian centred on the walk during $`[0, N)`, and $`0` afterwards. -/
 private def walkForcing {N : ℕ} (y : Fin N → E) (s : ℝ) : Lp ℂ 2 (volume : Measure E) :=
   (Set.Ico (0 : ℝ) N).indicator (fun s ↦ gaussianLp (walk y s)) s
 
@@ -318,8 +330,8 @@ private theorem integrable_schrodingerPropagator_walkForcing {N : ℕ} (y : Fin 
   exact (integrableOn_schrodingerPropagator_gaussianLp_walk y).integrable_indicator
     measurableSet_Ico
 
-/-- The square of the norm of the dual integral `∫ S(-s) F(s) ds` of the walk forcing, as a double
-integral of the pairing kernel. -/
+/-- The square of the norm of the dual integral $`\int S(-s) F(s)\, ds` of the walk forcing, as a
+double integral of the pairing kernel. -/
 private theorem norm_integral_schrodingerPropagator_walkForcing_sq {N : ℕ} (y : Fin N → E) :
     ‖∫ s, schrodingerPropagator ℂ (-s) (walkForcing y s)‖ ^ 2 =
       re (∫ p, pairingKernel 0 (p.2 - p.1) (walk y p.1 - walk y p.2) ∂
@@ -333,7 +345,7 @@ private theorem norm_integral_schrodingerPropagator_walkForcing_sq {N : ℕ} (y 
 
 /-! ### The number of steps between two times -/
 
-/-- During `[0, N)` the number of steps taken by time `s` is `⌊s⌋₊`. -/
+/-- During $`[0, N)` the number of steps taken by time {lean}`s` is $`\lfloor s\rfloor_+`. -/
 private theorem sum_stepTaken {N : ℕ} {s : ℝ} (hs : 0 ≤ s) (hsN : s < N) :
     ∑ j : Fin N, stepTaken j s = ⌊s⌋₊ := by
   simp only [stepTaken]
@@ -362,8 +374,8 @@ private theorem sq_stepTaken_sub {N : ℕ} (j : Fin N) {s t : ℝ} (hst : s ≤ 
   · norm_num
   · norm_num
 
-/-- The squared length `∑ⱼ (cⱼ(s) - cⱼ(t))²` of the displacement between two times of `[0, N)`
-differs from `|t - s|` by less than one. -/
+/-- The squared length $`\sum_j (c_j(s) - c_j(t))^2` of the displacement between two times of
+$`[0, N)` differs from $`|t - s|` by less than one. -/
 private theorem abs_sum_sq_stepTaken_sub_sub_le {N : ℕ} {s t : ℝ} (hs : s ∈ Set.Ico (0 : ℝ) N)
     (ht : t ∈ Set.Ico (0 : ℝ) N) :
     |(∑ j : Fin N, (stepTaken j s - stepTaken j t) ^ 2 - |t - s|)| ≤ 1 := by
@@ -384,8 +396,8 @@ private theorem abs_sum_sq_stepTaken_sub_sub_le {N : ℕ} {s t : ℝ} (hs : s �
   rw [abs_le]
   constructor <;> linarith
 
-/-- The averaged kernel has real part at least `1 / (40π² (|τ| + 2))` when the variance `σ` of the
-displacement is within one of `|τ|`. -/
+/-- The averaged kernel has real part at least $`1 / (40\pi^2 (|\tau| + 2))` when the variance
+{lean}`σ` of the displacement is within one of $`|\tau|`. -/
 private theorem one_div_le_re_inv {σ τ : ℝ} (hσ : 0 ≤ σ) (h : |(σ - |τ|)| ≤ 1) :
     1 / (40 * π ^ 2 * (|τ| + 2)) ≤ (((2 + 2 * π * σ : ℝ) : ℂ) - 4 * π * τ * I)⁻¹.re := by
   rw [abs_le] at h
@@ -412,7 +424,7 @@ private theorem one_div_le_re_inv {σ τ : ℝ} (hσ : 0 ≤ σ) (h : |(σ - |τ
 
 /-! ### The expected energy -/
 
-/-- The squared length of the displacement of the walk between the times of `p`. -/
+/-- The squared length of the displacement of the walk between the times of {lean}`p`. -/
 private def displacementVariance {N : ℕ} (p : ℝ × ℝ) : ℝ :=
   ∑ j : Fin N, (stepTaken j p.1 - stepTaken j p.2) ^ 2
 
@@ -461,7 +473,7 @@ private theorem integral_re_integral_pairingKernel_walk {N : ℕ} {μ : Measure 
 
 /-! ### Assembly -/
 
-/-- The mean over the walk of `‖∫ S(-s) F(s) ds‖²` grows like `N log N`. -/
+/-- The mean over the walk of $`\left\|\int S(-s) F(s)\, ds\right\|^2` grows like $`N \log N`. -/
 private theorem le_integral_norm_integral_schrodingerPropagator_walkForcing_sq
     (hE : finrank ℝ E = 2) (N : ℕ) :
     N / 2 * Real.log (N / 4 + 1) / (40 * π ^ 2) ≤
@@ -482,7 +494,7 @@ private theorem le_integral_norm_integral_schrodingerPropagator_walkForcing_sq
   exact one_div_le_re_inv (by unfold displacementVariance; positivity)
     (abs_sum_sq_stepTaken_sub_sub_le hp.1 hp.2)
 
-/-- For every `C` some walk forcing has `‖∫ S(-s) F(s) ds‖² > C N`. -/
+/-- For every {lean}`C` some walk forcing has $`\left\|\int S(-s) F(s)\, ds\right\|^2 > C N`. -/
 private theorem exists_lt_norm_integral_schrodingerPropagator_walkForcing_sq
     (hE : finrank ℝ E = 2) (C : ℝ) :
     ∃ (N : ℕ) (y : Fin N → E),
@@ -501,7 +513,8 @@ private theorem exists_lt_norm_integral_schrodingerPropagator_walkForcing_sq
   rw [integral_const, probReal_univ, one_smul, div_le_iff₀ (by positivity)] at hle
   nlinarith [pi_pos]
 
-/-- For every `C` some walk forcing has `‖∫ S(-s) F(s) ds‖ₑ > C √N`. -/
+/-- For every {lean}`C` some walk forcing has $`\left\|\int S(-s) F(s)\, ds\right\|_e > C \sqrt{N}`.
+-/
 private theorem exists_lt_enorm_integral_schrodingerPropagator_walkForcing
     (hE : finrank ℝ E = 2) (C : ℝ≥0) :
     ∃ (N : ℕ) (y : Fin N → E),
@@ -514,7 +527,7 @@ private theorem exists_lt_enorm_integral_schrodingerPropagator_walkForcing
   refine lt_of_pow_lt_pow_left₀ 2 (norm_nonneg _) ?_
   rwa [mul_pow, Real.sq_sqrt (Nat.cast_nonneg _)]
 
-/-- The Gaussian forcing has mixed norm `‖F‖_{L²_t L¹_x} = √N`. -/
+/-- The Gaussian forcing has mixed norm $`\|F\|_{L^2_t L^1_x} = \sqrt{N}`. -/
 private theorem eLpNorm_walkForcing {N : ℕ} (y : Fin N → E) :
     eLpNorm (fun s ↦ eLpNorm (walkForcing y s) 1 volume) 2 volume = ENNReal.ofReal √N := by
   have h1 : ∀ a : E, eLpNorm (gaussianLp a) 1 volume = 1 := fun a ↦ by
@@ -538,11 +551,11 @@ private theorem eLpNorm_walkForcing {N : ℕ} (y : Fin N → E) :
 
 /-! ### The failure of the estimates -/
 
-/-- **The dual Strichartz estimate fails at the excluded pair `(2, ∞)` in dimension two.** On a
-two-dimensional space there is no constant `C` such that for every almost everywhere strongly
-measurable `F : ℝ → L²(E)`,
+/-- *The dual Strichartz estimate fails at the excluded pair $`(2, \infty)` in dimension two.* On a
+two-dimensional space there is no constant $`C` such that for every almost everywhere strongly
+measurable $`F : \mathbb{R} \to L^2(E)`,
 
-`‖∫ S(-s) F(s) ds‖₂ ≤ C ‖F‖_{L²_t L¹_x}`. -/
+$`\left\|\int S(-s) F(s)\, ds\right\|_2 \le C \|F\|_{L^2_t L^1_x}`. -/
 theorem not_exists_enorm_integral_schrodingerPropagator_neg_le_of_finrank_eq_two
     (hE : finrank ℝ E = 2) :
     ¬∃ C : ℝ≥0, ∀ F : ℝ → Lp ℂ 2 (volume : Measure E), AEStronglyMeasurable F →
@@ -554,14 +567,14 @@ theorem not_exists_enorm_integral_schrodingerPropagator_neg_le_of_finrank_eq_two
   rw [eLpNorm_walkForcing] at h
   exact not_le.2 hlt h
 
-/-- **The Strichartz estimate fails at the excluded pair `(2, ∞)` in dimension two**, in weak
-form. On a two-dimensional space there is no constant `C` such that for every `f ∈ L²(E)` and
-every almost everywhere strongly measurable `G : ℝ → L²(E)` for which `t ↦ S(-t) G(t)` is
-integrable,
+/-- *The Strichartz estimate fails at the excluded pair $`(2, \infty)` in dimension two*, in weak
+form. On a two-dimensional space there is no constant $`C` such that for every $`f \in L^2(E)` and
+every almost everywhere strongly measurable $`G : \mathbb{R} \to L^2(E)` for which
+$`t \mapsto S(-t) G(t)` is integrable,
 
-`|∫ ⟪S(t) f, G(t)⟫ dt| ≤ C ‖f‖₂ ‖G‖_{L²_t L¹_x}`.
+$`\left|\int \langle S(t) f, G(t)\rangle\, dt\right| \le C \|f\|_2 \|G\|_{L^2_t L^1_x}`.
 
-That is, `‖S(t) f‖_{L²_t L^∞_x} ≤ C ‖f‖₂` fails even when tested against such `G`. -/
+That is, $`\|S(t) f\|_{L^2_t L^\infty_x} \le C \|f\|_2` fails even when tested against such $`G`. -/
 theorem not_exists_enorm_integral_inner_schrodingerPropagator_le_of_finrank_eq_two
     (hE : finrank ℝ E = 2) :
     ¬∃ C : ℝ≥0, ∀ (f : Lp ℂ 2 (volume : Measure E)) (G : ℝ → Lp ℂ 2 (volume : Measure E)),

@@ -13,28 +13,31 @@ import TauCeti.Data.ENNReal.Inv
 import TauCeti.MeasureTheory.Function.Lp.Basic
 import TauCeti.MeasureTheory.Function.Lp.Curry
 
+set_option doc.verso true
+
 /-!
 # The nonlinear forcing in the dual Strichartz space
 
-For `α > 0` in dimension `d ≥ 1`, put `r = α + 2` and `q = 4r/(dα)`.
-For `dα ≤ 4` we have `r ≤ q`. On a finite time interval
+For $`\alpha > 0` in dimension $`d \ge 1`, put $`r = \alpha + 2` and $`q = 4r/(d\alpha)`.
+For $`d\alpha \le 4` we have $`r \le q`. On a finite time interval
 the nonlinear term therefore factors through ordinary space-time Lebesgue spaces,
 
-`L^q L^r ⊆ L^r → L^{r'} ⊆ L^{q'} L^{r'}`,
+$`L^q L^r \subseteq L^r \to L^{r'} \subseteq L^{q'} L^{r'}`,
 
-where the middle arrow is `g(z) = μ|z|^α z`. On an interval of length `T`, each inclusion
-contributes a factor `T^δ` with `δ = 1/r - 1/q`. Since `g` is homogeneous of degree `α + 1`,
-the input factor is raised to that power, giving a total factor `T^((α + 2)δ) = T^(1 - dα/4)`.
-At the mass-critical power both inclusions are isometries.
+where the middle arrow is $`g(z) = \mu|z|^{\alpha} z`. On an interval of length $`T`, each inclusion
+contributes a factor $`T^{\delta}` with $`\delta = 1/r - 1/q`. Since $`g` is homogeneous of degree
+$`\alpha + 1`, the input factor is raised to that power, giving a total factor
+$`T^{(\alpha + 2)\delta} = T^{1 - d\alpha/4}`. At the mass-critical power both inclusions are
+isometries.
 
-We obtain a jointly measurable representative of the `L²` curve from
-`MeasureTheory.AEStronglyMeasurable.exists_stronglyMeasurable_prod_ae_ae_eq` and use
-`MeasureTheory.curryLp` to return to the iterated space required by the retarded integral.
+We obtain a jointly measurable representative of the $`L^2` curve from
+{name}`MeasureTheory.AEStronglyMeasurable.exists_stronglyMeasurable_prod_ae_ae_eq` and use
+{name}`MeasureTheory.curryLp` to return to the iterated space required by the retarded integral.
 The estimates apply to arbitrary representatives of that forcing.
 
 ## References
 
-* T. Cazenave, *Semilinear Schrödinger Equations*, Courant Lecture Notes in Mathematics 10,
+* T. Cazenave, _Semilinear Schrödinger Equations_, Courant Lecture Notes in Mathematics 10,
   AMS, 2003, Theorem 4.6.1, estimates (4.6.6)–(4.6.7).
 -/
 
@@ -55,9 +58,9 @@ local notation "Q" => ENNReal.ofReal (strichartzExponent E α)
 
 variable {ρ : Measure ℝ} {u v : ℝ → Lp ℂ 2 (volume : Measure E)}
 
-/-- **Dual Strichartz forcing.** An a.e. strongly measurable `L²` curve with finite
-`L^q L^{α+2}` norm has a power nonlinearity represented in `L^{q'} L^{(α+2)'}` whenever
-`dα ≤ 4`. Only the subcritical case requires a finite time measure. The representative
+/-- *Dual Strichartz forcing.* An a.e. strongly measurable $`L^2` curve with finite
+$`L^q L^{\alpha+2}` norm has a power nonlinearity represented in $`L^{q'} L^{(\alpha+2)'}` whenever
+$`d\alpha \le 4`. Only the subcritical case requires a finite time measure. The representative
 agrees with the pointwise nonlinearity for almost every space point at almost every time. -/
 theorem exists_ae_eq_powerNonlinearity [SFinite ρ] (μ : ℝ) (hα : 0 < α)
     (hE : 0 < finrank ℝ E) (hd : finrank ℝ E * α ≤ 4)
@@ -96,7 +99,7 @@ theorem exists_ae_eq_powerNonlinearity [SFinite ρ] (μ : ℝ) (hα : 0 < α)
   simp only [hx, g, hux]
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The gain from the two time inclusions, with the input inclusion counted `α + 1` times. -/
+/-- The gain from the two time inclusions, with the input inclusion counted $`\alpha + 1` times. -/
 private theorem mul_rpow_time_factor_eq (hα : 0 < α) (hrq : R ≤ Q)
     (A B C T : ℝ≥0∞) :
     let δ := 1 / (R).toReal - 1 / (Q).toReal
@@ -121,9 +124,9 @@ private theorem mul_rpow_time_factor_eq (hα : 0 < α) (hrq : R ≤ Q)
     ENNReal.mul_rpow_of_nonneg _ _ hα.le]
   ac_rfl
 
-/-- **Nonlinear Strichartz estimate.** The difference of two forcings in the dual space
+/-- *Nonlinear Strichartz estimate.* The difference of two forcings in the dual space
 is bounded by the mixed norm of the difference of the curves. The factor involving the
-length of the time interval becomes `1` at the mass-critical power. -/
+length of the time interval becomes $`1` at the mass-critical power. -/
 theorem eNorm_sub_le_of_ae_eq_powerNonlinearity [SFinite ρ] (hα : 0 < α)
     (hE : 0 < finrank ℝ E) (hd : finrank ℝ E * α ≤ 4)
     (hu : AEStronglyMeasurable u ρ) (hv : AEStronglyMeasurable v ρ)

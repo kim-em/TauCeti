@@ -12,57 +12,63 @@ import TauCeti.Analysis.Distribution.TemperedDistribution.FourierMultiplier
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Analysis.PDE.Schrodinger.FourierMultiplier
 import TauCeti.MeasureTheory.Function.Lp.Duality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity-shifted Strichartz estimates with forcing in a dual Strichartz space
 
-On a finite-dimensional real inner product space `E` of dimension `n ≥ 1`, let `S(t) = exp(itΔ)` be
-the Schrödinger propagator, let `(q, r)` and `(q₁, r₁)` be admissible pairs, `2 ≤ q ≤ ∞` and
-`2 / q + n / r = n / 2` with `n ≥ 3` when `q = 2`, and let `p₁`, `r₁'` be the Hölder conjugates of
-`q₁`, `r₁`. The Strichartz estimate for `i ∂ₜu + Δu = G` bounds the solution in `L^q_t L^r_x` by
-the initial value in `L²` and the forcing in the dual Strichartz space `L^{p₁}_t L^{r₁'}_x`
-(`TauCeti.exists_eLpNorm_eLpNorm_schrodingerPropagator_sub_smul_schrodingerRetardedL_le`). For
-`r₁ > 2` this space is not contained in `L¹_t L²_x`: at the endpoint pair `(2, 2n / (n - 2))` it is
-`L²_t L^{2n / (n + 2)}_x`.
+On a finite-dimensional real inner product space $`E` of dimension $`n \ge 1`, let
+$`S(t) = \exp(it\Delta)` be the Schrödinger propagator, let $`(q, r)` and $`(q_1, r_1)` be
+admissible pairs, $`2 \le q \le \infty` and $`2 / q + n / r = n / 2` with $`n \ge 3` when $`q = 2`,
+and let $`p_1`, $`r_1'` be the Hölder conjugates of $`q_1`, $`r_1`. The Strichartz estimate for
+$`i \partial_t u + \Delta u = G` bounds the solution in $`L^q_t L^r_x` by the initial value in
+$`L^2` and the forcing in the dual Strichartz space $`L^{p_1}_t L^{r_1'}_x`
+({name}`TauCeti.exists_eLpNorm_eLpNorm_schrodingerPropagator_sub_smul_schrodingerRetardedL_le`). For
+$`r_1 > 2` this space is not contained in $`L^1_t L^2_x`: at the endpoint pair $`(2, 2n / (n - 2))`
+it is $`L^2_t L^{2n / (n + 2)}_x`.
 
-Let `g(D)` be the Fourier multiplier on tempered distributions with a symbol `g`
-(`TemperedDistribution.fourierMultiplierCLM`), such as a directional derivative `∂ₘ` or a Bessel
-potential `J^s`. Since `g(D)` commutes with `S(t)` and with the Laplacian, a distributional solution
-`u, G : ℝ → 𝓢'(E)` of `i ∂ₜu + Δu = G` on `[0, T]`,
+Let $`g(D)` be the Fourier multiplier on tempered distributions with a symbol $`g`
+({name}`TemperedDistribution.fourierMultiplierCLM`), such as a directional derivative $`\partial_m`
+or a Bessel potential $`J^s`. Since $`g(D)` commutes with $`S(t)` and with the Laplacian, a
+distributional solution $`u, G : \mathbb{R} \to \mathcal{S}'(E)` of $`i \partial_t u + \Delta u = G`
+on $`[0, T]`,
 
-`u(t)(φ) = u(0)(φ) + i ∫_{(0,t]} (u(s)(Δφ) - G(s)(φ)) ds`,
+$`u(t)(\varphi) = u(0)(\varphi) + i \int_{(0,t]} (u(s)(\Delta\varphi) - G(s)(\varphi)) \, ds`,
 
-obeys the Strichartz estimate after `g(D)` on the exact domain of `g(D)`, with the forcing in the
-dual Strichartz space. Suppose that `g(D) u(t)` is an `L²` function `v(t)`, continuous in
-`t ∈ [0, T]`, and that `g(D) G(s)` is, for almost every `s ∈ (0, T]`, the tempered distribution of
-`Φ(s)`, for some `Φ ∈ L^{p₁}((0, T]; L^{r₁'})`. Neither `u` and `G` nor `g(D) G` need take values in
-`L²`. Then:
+obeys the Strichartz estimate after $`g(D)` on the exact domain of $`g(D)`, with the forcing in the
+dual Strichartz space. Suppose that $`g(D) u(t)` is an $`L^2` function $`v(t)`, continuous in
+$`t \in [0, T]`, and that $`g(D) G(s)` is, for almost every $`s \in (0, T]`, the tempered
+distribution of $`\Phi(s)`, for some $`\Phi \in L^{p_1}((0, T]; L^{r_1'})`. Neither $`u` and $`G`
+nor $`g(D) G` need take values in $`L^2`. Then:
 
-* `v` is the solution `v(t) = S(t) v(0) - i ∫_{(0,t)} S(t - s) Φ(s) ds` with data `v(0)` and
-  forcing `Φ`, the retarded integral being `TauCeti.schrodingerRetardedL`
-  (`TauCeti.eqOn_schrodingerPropagator_sub_smul_schrodingerRetardedL_of_fourierMultiplierCLM_eq`);
-* hence `‖g(D) u‖_{L^q([0, T]; L^r)} ≤ C (‖g(D) u(0)‖₂ + ‖g(D) G‖_{L^{p₁}((0, T]; L^{r₁'})})`
-  with `C` depending neither on `g`, `u`, `G` nor `T`
-  (`TauCeti.exists_eLpNorm_eLpNorm_le_of_fourierMultiplierCLM_eq_of_continuousOn`).
+* $`v` is the solution $`v(t) = S(t) v(0) - i \int_{(0,t)} S(t - s) \Phi(s) ds` with data $`v(0)`
+  and forcing $`\Phi`, the retarded integral being {name}`TauCeti.schrodingerRetardedL`
+  ({forward}`TauCeti.eqOn_schrodingerPropagator_sub_smul_schrodingerRetardedL_of_fourierMultiplierCLM_eq`);
+* hence
+  $`\|g(D) u\|_{L^q([0, T]; L^r)} \le C (\|g(D) u(0)\|_2 + \|g(D) G\|_{L^{p_1}((0, T]; L^{r_1'})})`
+  with $`C` depending neither on $`g`, $`u`, $`G` nor $`T`
+  ({forward}`TauCeti.exists_eLpNorm_eLpNorm_le_of_fourierMultiplierCLM_eq_of_continuousOn`).
 
 For a directional derivative this is
-`TauCeti.exists_eLpNorm_eLpNorm_le_of_lineDerivOp_eq_of_continuousOn`. For the Bessel potential
-`J^s` (`TemperedDistribution.besselPotential`) it is
-`TauCeti.exists_eLpNorm_eLpNorm_le_of_besselPotential_eq_of_continuousOn`: the `Lʳ` norm of `J^s w`
-is the norm of `w` in the Bessel-potential space `H^{s,r}`, so this bounds the solution in
-`L^q_t H^{s,r}_x` by the data in `H^s = H^{s,2}` and the forcing in `L^{p₁}_t H^{s,r₁'}_x`, for
-every real order `s`.
+{forward}`TauCeti.exists_eLpNorm_eLpNorm_le_of_lineDerivOp_eq_of_continuousOn`. For the Bessel
+potential $`J^s` ({name}`TemperedDistribution.besselPotential`) it is
+{forward}`TauCeti.exists_eLpNorm_eLpNorm_le_of_besselPotential_eq_of_continuousOn`: the $`L^r` norm
+of $`J^s w` is the norm of $`w` in the Bessel-potential space $`H^{s,r}`, so this bounds the
+solution in $`L^q_t H^{s,r}_x` by the data in $`H^s = H^{s,2}` and the forcing in
+$`L^{p_1}_t H^{s,r_1'}_x`, for every real order $`s`.
 
-These complement `TauCeti.exists_eLpNorm_eLpNorm_le_of_fourierMultiplierCLM_eq`, which assumes
-`g(D) u` and `g(D) G` integrable in time with values in `L²`, and the estimates for data in `H^s`
-and forcing integrable in time with values in `H^s`
-(`BesselPotentialSpace.exists_eLpNorm_eLpNorm_toLp_schrodingerDuhamel_le`).
+These complement {name}`TauCeti.exists_eLpNorm_eLpNorm_le_of_fourierMultiplierCLM_eq`, which assumes
+$`g(D) u` and $`g(D) G` integrable in time with values in $`L^2`, and the estimates for data in
+$`H^s` and forcing integrable in time with values in $`H^s`
+({name (scope := "TauCeti.Analysis.PDE.Schrodinger.Sobolev")}`TauCeti.BesselPotentialSpace.exists_eLpNorm_eLpNorm_toLp_schrodingerDuhamel_le`).
 
 ## References
 
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Theorem 2.3 and Section 2.3.
-* M. Keel and T. Tao, *Endpoint Strichartz estimates*, Amer. J. Math. 120 (1998), 955–980,
+* M. Keel and T. Tao, _Endpoint Strichartz estimates_, Amer. J. Math. 120 (1998), 955–980,
   Theorem 1.2.
 -/
 
@@ -82,9 +88,9 @@ variable {q q₁ p₁ r r₁ r₁' : ℝ≥0∞} [Fact (1 ≤ p₁)] [Fact (1 �
   [r₁'.HolderConjugate r₁]
 
 include r₁ in
-/-- The pairing `s ↦ ∫ ⟪ψ(x), Φ(s)(x)⟫ dx` of a Schwartz function with a forcing
-`Φ ∈ L^{p₁}((0, T]; L^{r₁'})` is integrable on every `(0, t]`: it lies in `L^{p₁}((0, T])`, and
-`(0, T]` has finite measure. -/
+/-- The pairing $`s \mapsto \int \langle \psi(x), \Phi(s)(x) \rangle \, dx` of a Schwartz function
+with a forcing $`\Phi \in L^{p_1}((0, T]; L^{r_1'})` is integrable on every $`(0, t]`: it lies in
+$`L^{p_1}((0, T])`, and $`(0, T]` has finite measure. -/
 private theorem integrableOn_integral_inner (ψ : 𝓢(E, ℂ)) {T : ℝ}
     (Φ : Lp (Lp ℂ r₁' (volume : Measure E)) p₁ (volume.restrict (Ioc 0 T))) (t : ℝ) :
     IntegrableOn (fun s ↦ ∫ x, ⟪ψ x, (Φ s : E → ℂ) x⟫_ℂ) (Ioc 0 t)
@@ -98,19 +104,20 @@ private theorem integrableOn_integral_inner (ψ : 𝓢(E, ℂ)) {T : ℝ}
   filter_upwards [ContinuousLinearMap.coeFn_compLpL (p := p₁) L Φ] with s hs
   rw [hs, MemLp.innerLpCLM_apply]
 
-/-- **Distributional solutions are given by the retarded integral after a Fourier multiplier**,
-with forcing in a dual Strichartz space. Let `p₁` and `r₁'` be the Hölder conjugates of an
-admissible pair `(q₁, r₁)` in dimension `n ≥ 1`, `2 ≤ q₁ ≤ ∞` and `2 / q₁ + n / r₁ = n / 2`, with
-`n ≥ 3` when `q₁ = 2`. Let `u, G : ℝ → 𝓢'(E)` satisfy `i ∂ₜu + Δu = G` on `[0, T]` in the sense of
-distributions in space,
+/-- *Distributional solutions are given by the retarded integral after a Fourier multiplier*, with
+forcing in a dual Strichartz space. Let {lean}`p₁` and {lean}`r₁'` be the Hölder conjugates of an
+admissible pair $`(q_1, r_1)` in dimension $`n \ge 1`, $`2 \le q_1 \le \infty` and
+$`2 / q_1 + n / r_1 = n / 2`, with $`n \ge 3` when $`q_1 = 2`. Let
+$`u, G : \mathbb{R} \to \mathcal{S}'(E)` satisfy $`i \partial_t u + \Delta u = G` on $`[0, T]` in
+the sense of distributions in space,
 
-`u(t)(φ) = u(0)(φ) + i ∫_{(0,t]} (u(s)(Δφ) - G(s)(φ)) ds`,
+$`u(t)(\varphi) = u(0)(\varphi) + i \int_{(0,t]} (u(s)(\Delta\varphi) - G(s)(\varphi)) \, ds`,
 
-and let `g : E → ℂ` be a symbol. If `g(D) u(t)` is an `L²` function `v(t)` for `t ∈ [0, T]`,
-continuous in `t`, and `g(D) G(s)` is the tempered distribution of `Φ(s)` for almost every
-`s ∈ (0, T]`, where `Φ ∈ L^{p₁}((0, T]; L^{r₁'})`, then on `[0, T]`
+and let $`g : E \to \mathbb{C}` be a symbol. If $`g(D) u(t)` is an $`L^2` function $`v(t)` for
+$`t \in [0, T]`, continuous in $`t`, and $`g(D) G(s)` is the tempered distribution of $`\Phi(s)` for
+almost every $`s \in (0, T]`, where $`\Phi \in L^{p_1}((0, T]; L^{r_1'})`, then on $`[0, T]`
 
-`v(t) = S(t) v(0) - i schrodingerRetardedL p₁ r₁' (Ioc 0 T) Φ t`. -/
+$`v(t) = S(t) v(0) - i R(t)`, where $`R` is {lean}`schrodingerRetardedL p₁ r₁' (Ioc 0 T) Φ`. -/
 theorem eqOn_schrodingerPropagator_sub_smul_schrodingerRetardedL_of_fourierMultiplierCLM_eq
     (hE : 0 < Module.finrank ℝ E) (hq₁ : 2 ≤ q₁) (hn₁ : q₁ = 2 → 2 < Module.finrank ℝ E)
     (hqr₁ : 2 * (q₁⁻¹).toReal + Module.finrank ℝ E * (r₁⁻¹).toReal = Module.finrank ℝ E / 2)
@@ -152,22 +159,23 @@ theorem eqOn_schrodingerPropagator_sub_smul_schrodingerRetardedL_of_fourierMulti
   rw [hw, integral_sub hvi (hFi.congr hGF.symm), integral_congr_ae hGF,
     Measure.restrict_restrict measurableSet_Ioc, inter_eq_left.2 hsub, smul_eq_mul]
 
-/-- **The Strichartz estimate on the exact domain of a Fourier multiplier, with forcing in a dual
-Strichartz space**, for any two admissible pairs in dimension `n ≥ 1`: `2 ≤ q, q₁ ≤ ∞` with
-`2 / q + n / r = n / 2` and `2 / q₁ + n / r₁ = n / 2`, and `n ≥ 3` when `q = 2` or `q₁ = 2`, where
-`p₁` and `r₁'` are the Hölder conjugates of `q₁` and `r₁`. There is `C` with the following property.
-Let `g : E → ℂ` be a symbol and let `u, G : ℝ → 𝓢'(E)` satisfy `i ∂ₜu + Δu = G` on `[0, T]` in the
-sense of distributions in space,
+/-- *The Strichartz estimate on the exact domain of a Fourier multiplier, with forcing in a dual
+Strichartz space*, for any two admissible pairs in dimension $`n \ge 1`: $`2 \le q, q_1 \le \infty`
+with $`2 / q + n / r = n / 2` and $`2 / q_1 + n / r_1 = n / 2`, and $`n \ge 3` when $`q = 2` or
+$`q_1 = 2`, where {lean}`p₁` and {lean}`r₁'` are the Hölder conjugates of {lean}`q₁` and {lean}`r₁`.
+There is $`C` with the following property. Let $`g : E \to \mathbb{C}` be a symbol and let
+$`u, G : \mathbb{R} \to \mathcal{S}'(E)` satisfy $`i \partial_t u + \Delta u = G` on $`[0, T]` in
+the sense of distributions in space,
 
-`u(t)(φ) = u(0)(φ) + i ∫_{(0,t]} (u(s)(Δφ) - G(s)(φ)) ds`.
+$`u(t)(\varphi) = u(0)(\varphi) + i \int_{(0,t]} (u(s)(\Delta\varphi) - G(s)(\varphi)) \, ds`.
 
-If `g(D) u(t)` is an `L²` function `v(t)` for `t ∈ [0, T]`, continuous in `t`, and `g(D) G(s)` is
-the tempered distribution of `Φ(s)` for almost every `s ∈ (0, T]`, where
-`Φ ∈ L^{p₁}((0, T]; L^{r₁'})`, then
+If $`g(D) u(t)` is an $`L^2` function $`v(t)` for $`t \in [0, T]`, continuous in $`t`, and
+$`g(D) G(s)` is the tempered distribution of $`\Phi(s)` for almost every $`s \in (0, T]`, where
+$`\Phi \in L^{p_1}((0, T]; L^{r_1'})`, then
 
-`‖v‖_{L^q([0, T]; L^r)} ≤ C (‖v(0)‖₂ + ‖Φ‖_{L^{p₁}((0, T]; L^{r₁'})})`.
+$`\|v\|_{L^q([0, T]; L^r)} \le C (\|v(0)\|_2 + \|\Phi\|_{L^{p_1}((0, T]; L^{r_1'})})`.
 
-The constant depends neither on `g` nor on `T`. -/
+The constant depends neither on $`g` nor on $`T`. -/
 theorem exists_eLpNorm_eLpNorm_le_of_fourierMultiplierCLM_eq_of_continuousOn
     (hE : 0 < Module.finrank ℝ E) (hq : 2 ≤ q) (hn : q = 2 → 2 < Module.finrank ℝ E)
     (hqr : 2 * (q⁻¹).toReal + Module.finrank ℝ E * (r⁻¹).toReal = Module.finrank ℝ E / 2)
@@ -191,13 +199,14 @@ theorem exists_eLpNorm_eLpNorm_le_of_fourierMultiplierCLM_eq_of_continuousOn
   exact (eLpNorm_mono_measure _ Measure.restrict_le_self).trans
     (hC (v 0) measurableSet_Ioc Φ)
 
-/-- **The Strichartz estimate for a directional derivative, with forcing in a dual Strichartz
-space**, for any two admissible pairs in dimension `n ≥ 1`. There is `C` such that, whenever
-`u, G : ℝ → 𝓢'(E)` satisfy `i ∂ₜu + Δu = G` on `[0, T]` in the sense of distributions in space and,
-for a direction `m`, `∂ₘ u = v` on `[0, T]` with `v` continuous with values in `L²` and
-`∂ₘ G(s) = Φ(s)` for almost every `s ∈ (0, T]` with `Φ ∈ L^{p₁}((0, T]; L^{r₁'})`,
+/-- *The Strichartz estimate for a directional derivative, with forcing in a dual Strichartz space*,
+for any two admissible pairs in dimension $`n \ge 1`. There is $`C` such that, whenever
+$`u, G : \mathbb{R} \to \mathcal{S}'(E)` satisfy $`i \partial_t u + \Delta u = G` on $`[0, T]` in
+the sense of distributions in space and, for a direction $`m`, $`\partial_m u = v` on $`[0, T]` with
+$`v` continuous with values in $`L^2` and $`\partial_m G(s) = \Phi(s)` for almost every
+$`s \in (0, T]` with $`\Phi \in L^{p_1}((0, T]; L^{r_1'})`,
 
-`‖v‖_{L^q([0, T]; L^r)} ≤ C (‖v(0)‖₂ + ‖Φ‖_{L^{p₁}((0, T]; L^{r₁'})})`. -/
+$`\|v\|_{L^q([0, T]; L^r)} \le C (\|v(0)\|_2 + \|\Phi\|_{L^{p_1}((0, T]; L^{r_1'})})`. -/
 theorem exists_eLpNorm_eLpNorm_le_of_lineDerivOp_eq_of_continuousOn
     (hE : 0 < Module.finrank ℝ E) (hq : 2 ≤ q) (hn : q = 2 → 2 < Module.finrank ℝ E)
     (hqr : 2 * (q⁻¹).toReal + Module.finrank ℝ E * (r⁻¹).toReal = Module.finrank ℝ E / 2)
@@ -218,17 +227,18 @@ theorem exists_eLpNorm_eLpNorm_le_of_lineDerivOp_eq_of_continuousOn
     (fun t ht ↦ (fourierMultiplierCLM_two_pi_I_smul_inner m _).trans (hv t ht)) hvc
     (hG.mono fun s hs ↦ (fourierMultiplierCLM_two_pi_I_smul_inner m _).trans hs)⟩
 
-/-- **The regularity-shifted Strichartz estimate, with forcing in a dual Strichartz space**, for
-any two admissible pairs in dimension `n ≥ 1` and every real order `s`. Let `J^s` be the Bessel
-potential (`TemperedDistribution.besselPotential`). There is `C`, independent of `s`, such that,
-whenever `u, G : ℝ → 𝓢'(E)` satisfy `i ∂ₜu + Δu = G` on `[0, T]` in the sense of distributions in
-space, `J^s u = v` on `[0, T]` with `v` continuous with values in `L²`, and `J^s G(τ) = Φ(τ)` for
-almost every `τ ∈ (0, T]` with `Φ ∈ L^{p₁}((0, T]; L^{r₁'})`,
+/-- *The regularity-shifted Strichartz estimate, with forcing in a dual Strichartz space*, for any
+two admissible pairs in dimension $`n \ge 1` and every real order $`s`. Let $`J^s` be the Bessel
+potential ({name}`TemperedDistribution.besselPotential`). There is $`C`, independent of $`s`, such
+that, whenever $`u, G : \mathbb{R} \to \mathcal{S}'(E)` satisfy $`i \partial_t u + \Delta u = G` on
+$`[0, T]` in the sense of distributions in space, $`J^s u = v` on $`[0, T]` with $`v` continuous
+with values in $`L^2`, and $`J^s G(\tau) = \Phi(\tau)` for almost every $`\tau \in (0, T]` with
+$`\Phi \in L^{p_1}((0, T]; L^{r_1'})`,
 
-`‖J^s u‖_{L^q([0, T]; L^r)} ≤ C (‖J^s u(0)‖₂ + ‖J^s G‖_{L^{p₁}((0, T]; L^{r₁'})})`.
+$`\|J^s u\|_{L^q([0, T]; L^r)} \le C (\|J^s u(0)\|_2 + \|J^s G\|_{L^{p_1}((0, T]; L^{r_1'})})`.
 
-The norms are those of `u` in `L^q([0, T]; H^{s,r})`, of `u(0)` in `H^s` and of `G` in
-`L^{p₁}((0, T]; H^{s,r₁'})`. -/
+The norms are those of $`u` in $`L^q([0, T]; H^{s,r})`, of $`u(0)` in $`H^s` and of $`G` in
+$`L^{p_1}((0, T]; H^{s,r_1'})`. -/
 theorem exists_eLpNorm_eLpNorm_le_of_besselPotential_eq_of_continuousOn
     (hE : 0 < Module.finrank ℝ E) (hq : 2 ≤ q) (hn : q = 2 → 2 < Module.finrank ℝ E)
     (hqr : 2 * (q⁻¹).toReal + Module.finrank ℝ E * (r⁻¹).toReal = Module.finrank ℝ E / 2)

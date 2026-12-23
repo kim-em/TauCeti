@@ -29,147 +29,203 @@ import TauCeti.Analysis.Calculus.FDeriv.Comp
 import TauCeti.LinearAlgebra.Complex.Module
 import TauCeti.Topology.Algebra.GroupWithZero.DivId
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cutoff current of an abelian Higgs pair
 
-Let `(a, α)` be a pair consisting of an imaginary connection form `a = i b` on a trivial
-Hermitian line and a section `α`, so that the covariant derivative is `∇_a α = dα + i b α`.
-Write `s = |α|²`. Away from the zeros of `α` the pair has the gauge-invariant phase form
+Let $`(a, \alpha)` be a pair consisting of an imaginary connection form $`a = i b` on a trivial
+Hermitian line and a section $`\alpha`, so that the covariant derivative is
+$`\nabla_a \alpha = d\alpha + i b \alpha`. Write $`s = |\alpha|^2`. Away from the zeros of $`\alpha`
+the pair has the gauge-invariant phase form
 
-`τ = Im (conj α ∇_a α) / s = Im (α⁻¹ dα) + b`,
+$`\tau = \operatorname{Im}(\overline{\alpha} \nabla_a \alpha) / s = \operatorname{Im}(\alpha^{-1} d\alpha) + b`,
 
-whose first summand is the differential of a local branch of `arg α`. So `b - τ` is the connection
-form of the canonical connection of `α`, for which `α / |α|` is parallel; it is flat
-(`extDeriv_sub_covariantPhaseForm`), and `|τ| ≤ |∇_a α| / |α|`
-(`norm_covariantPhaseForm_le_norm_covariantDeriv_div`). The modulus is governed by
-the real part instead: `ds = 2 Re (conj α ∇_a α)`, so `|ds| ≤ 2 |α| |∇_a α|`
-(`fderiv_norm_sq_apply_eq_re_conj_mul_covariantDeriv`,
-`norm_fderiv_norm_sq_le_mul_norm_covariantDeriv`), while `|dα| ≤ |∇_a α| + |b| |α|`
-(`norm_fderiv_le_norm_covariantDeriv_add`). A gauge transformation
-`(b, α) ↦ (b - dθ, exp (i θ) α)` by a phase `θ : E → ℝ` multiplies `∇_a α` by `exp (i θ)`
-(`covariantDeriv_exp_mul`, `norm_covariantDeriv_exp_mul`). In Taubes's passage from
-Seiberg–Witten solutions to pseudoholomorphic curves, `α` is the component of the rescaled
-spinor along the canonical unit spinor, its zero set concentrates along the limiting curve, and
-the curvature `i F_a = -db` is compared with the current of that curve through the **cutoff
-current**
+whose first summand is the differential of a local branch of $`\arg \alpha`. So $`b - \tau` is the
+connection form of the canonical connection of $`\alpha`, for which $`\alpha / |\alpha|` is
+parallel; it is flat
+({forward (full := TauCeti.SeibergWitten.extDeriv_sub_covariantPhaseForm)}`extDeriv_sub_covariantPhaseForm`),
+and $`|\tau| \le |\nabla_a \alpha| / |\alpha|`
+({forward (full := TauCeti.SeibergWitten.norm_covariantPhaseForm_le_norm_covariantDeriv_div)}`norm_covariantPhaseForm_le_norm_covariantDeriv_div`).
+The modulus is governed by the real part instead:
+$`ds = 2 \operatorname{Re}(\overline{\alpha} \nabla_a \alpha)`, so
+$`|ds| \le 2 |\alpha| |\nabla_a \alpha|`
+({forward (full := TauCeti.SeibergWitten.fderiv_norm_sq_apply_eq_re_conj_mul_covariantDeriv)}`fderiv_norm_sq_apply_eq_re_conj_mul_covariantDeriv`,
+{forward (full := TauCeti.SeibergWitten.norm_fderiv_norm_sq_le_mul_norm_covariantDeriv)}`norm_fderiv_norm_sq_le_mul_norm_covariantDeriv`),
+while $`|d\alpha| \le |\nabla_a \alpha| + |b| |\alpha|`
+({forward (full := TauCeti.SeibergWitten.norm_fderiv_le_norm_covariantDeriv_add)}`norm_fderiv_le_norm_covariantDeriv_add`).
+A gauge transformation $`(b, \alpha) \mapsto (b - d\theta, \exp(i \theta) \alpha)` by a phase
+$`\theta : E \to \mathbb{R}` multiplies $`\nabla_a \alpha` by $`\exp(i(\theta))`
+({forward (full := TauCeti.SeibergWitten.covariantDeriv_exp_mul)}`covariantDeriv_exp_mul`,
+{forward (full := TauCeti.SeibergWitten.norm_covariantDeriv_exp_mul)}`norm_covariantDeriv_exp_mul`).
+In Taubes's passage from Seiberg–Witten solutions to pseudoholomorphic curves, $`\alpha` is the
+component of the rescaled spinor along the canonical unit spinor, its zero set concentrates along
+the limiting curve, and the curvature $`i F_a = -db` is compared with the current of that curve
+through the *cutoff current*
 
-`Θ = i F_a + d(χ(s) τ)`,
+$`\Theta = i F_a + d(\chi(s) \tau)`,
 
-where `χ` is a cutoff function vanishing near `0` and equal to `1` above a threshold `c`, and
-`χ(s) τ` is extended by zero across the zeros of `α`. This file constructs `Θ` and proves:
+where $`\chi` is a cutoff function vanishing near $`0` and equal to $`1` above a threshold $`c`, and
+$`\chi(s) \tau` is extended by zero across the zeros of $`\alpha`. This file constructs $`\Theta`
+and proves:
 
-* `χ(s) τ` and `Θ` are smooth (`contDiff_cutoffPhaseForm`, `contDiff_cutoffCurrent`);
-* `Θ` is closed (`extDeriv_cutoffCurrent`);
-* `Θ` vanishes where `s > c`, because there `dτ = db`; hence its support lies in `{s ≤ c}`
-  (`tsupport_cutoffCurrent_subset`), and it has compact support when `s > c` outside a compact
-  set (`hasCompactSupport_cutoffCurrent`);
-* `Θ` and `χ(s) τ` are invariant under gauge transformations
-  `(b, α) ↦ (b - Im (u⁻¹ du), u α)` by unit-modulus functions `u`, which is how they are defined
-  on a nontrivial line from local trivializations (`cutoffCurrent_sub_phaseForm_mul`);
-* `Θ` and `χ(s) τ` are natural under pullback: for a map `f` that is `C²` at a point, the cutoff
-  current of the pair `(f^* b, α ∘ f)` there is `f^* Θ` (`cutoffCurrent_comp`), so the integral
-  of `Θ` over a smooth disc is the flux of the cutoff current of the pulled-back pair through a
-  disc in the plane;
-* on a disc in the plane on whose boundary circle `χ(s) = 1`, the integral of `Θ` is the winding
-  integral `∮ Im (α⁻¹ dα)` of `α`, with no contribution from `b`
-  (`integral_cutoffCurrent_closedBall`). The flux of `i F_a` instead retains the boundary term
-  `∮ b`.
+* $`\chi(s) \tau` and $`\Theta` are smooth
+  ({forward (full := TauCeti.SeibergWitten.contDiff_cutoffPhaseForm)}`contDiff_cutoffPhaseForm`,
+  {forward (full := TauCeti.SeibergWitten.contDiff_cutoffCurrent)}`contDiff_cutoffCurrent`);
+* $`\Theta` is closed
+  ({forward (full := TauCeti.SeibergWitten.extDeriv_cutoffCurrent)}`extDeriv_cutoffCurrent`);
+* $`\Theta` vanishes where $`s > c`, because there $`d\tau = db`; hence its support lies in
+  $`\{s \le c\}`
+  ({forward (full := TauCeti.SeibergWitten.tsupport_cutoffCurrent_subset)}`tsupport_cutoffCurrent_subset`),
+  and it has compact support when $`s > c` outside a compact set
+  ({forward (full := TauCeti.SeibergWitten.hasCompactSupport_cutoffCurrent)}`hasCompactSupport_cutoffCurrent`);
+* $`\Theta` and $`\chi(s) \tau` are invariant under gauge transformations
+  $`(b, \alpha) \mapsto (b - \operatorname{Im}(u^{-1} du), u \alpha)` by unit-modulus functions
+  $`u`, which is how they are defined on a nontrivial line from local trivializations
+  ({forward (full := TauCeti.SeibergWitten.cutoffCurrent_sub_phaseForm_mul)}`cutoffCurrent_sub_phaseForm_mul`);
+* $`\Theta` and $`\chi(s) \tau` are natural under pullback: for a map $`f` that is $`C^2` at a
+  point, the cutoff current of the pair $`(f^* b, \alpha \circ f)` there is $`f^* \Theta`
+  ({forward (full := TauCeti.SeibergWitten.cutoffCurrent_comp)}`cutoffCurrent_comp`), so the
+  integral of $`\Theta` over a smooth disc is the flux of the cutoff current of the pulled-back pair
+  through a disc in the plane;
+* on a disc in the plane on whose boundary circle $`\chi(s) = 1`, the integral of $`\Theta` is the
+  winding integral $`\oint \operatorname{Im}(\alpha^{-1} d\alpha)` of $`\alpha`, with no
+  contribution from $`b`
+  ({forward (full := TauCeti.SeibergWitten.integral_cutoffCurrent_closedBall)}`integral_cutoffCurrent_closedBall`).
+  The flux of $`i F_a` instead retains the boundary term $`\oint b`.
 
-Given an almost complex structure `J`, the cutoff phase form also has a modulus potential: with
-`d^c_J f = -(1/2) df ∘ J`, `∂bar_a α = (∇_a α + i ∇_a α ∘ J) / 2` and `H` a primitive of
-`χ(s) / s`,
+Given an almost complex structure $`J`, the cutoff phase form also has a modulus potential: with
+$`d^c_J f = -(1/2) df \circ J`,
+$`\bar\partial_a \alpha = (\nabla_a \alpha + i \nabla_a \alpha \circ J) / 2` and $`H` a primitive of
+$`\chi(s) / s`,
 
-`χ(s) τ = d^c_J H(s) + E`,  `E = 2 χ(s) Re (α⁻¹ ∂bar_a α) ∘ J`
+$`\chi(s) \tau = d^c_J H(s) + E`,
+$`E = 2 \chi(s) \operatorname{Re}(\alpha^{-1} \bar\partial_a \alpha) \circ J`
 
-(`cutoffPhaseForm_eq_twistedDifferential_add`). The primitive with `H(1) = 0` is
-`TauCeti.SeibergWitten.modulusPotential χ` when `χ` is continuous and vanishes near `0`
-(`hasDerivAt_modulusPotential`); it is `Cⁿ⁺¹` for a `Cⁿ` cutoff
-(`contDiff_modulusPotential_of_contDiff`), and it is `log s` above a threshold `c < 1` beyond which
-`χ = 1` (`modulusPotential_eq_log`). If `χ` vanishes on `[0, c)` and `|χ| ≤ 1`, then
-`|H(s)| ≤ |s - 1| / c` and `‖E‖ ≤ (2 / √c) ‖∂bar_a α‖` pointwise
-(`abs_modulusPotential_le`, `norm_cutoffDBarForm_le`). Since `Θ - i F_a = d(χ(s) τ)`, its pairing
-with a test form `ζ` is the pairing of `χ(s) τ = d^c_J H(s) + E` with `dζ`; after an integration
-by parts in the first term, these pointwise bounds reduce that pairing to integral bounds on
-`1 - |α|²` and on `∂bar_a α`. This reduction is carried out in
-`TauCeti.Analysis.PDE.SeibergWitten.CurvatureComparison`. For a holomorphic section,
-`∂bar_a α = 0`, the correction vanishes and `τ = d^c_J log |α|²` away from the zeros of `α`
-(`covariantPhaseForm_eq_twistedDifferential_log`). The operator `∂bar_a` satisfies the product
-rule `∂bar_a (h α) = α ∂bar_(a - a') h + h ∂bar_(a') α` for a second connection form `a' = i b'`
-(`covariantDBar_mul`), so the quotient of two holomorphic sections is holomorphic for the
-difference of their connections where the denominator does not vanish
-(`covariantDBar_sub_eq_zero_of_mul`), and everywhere if the zeros of the denominator have dense
-complement (`covariantDBar_sub_eq_zero_of_dense`). The failure of `∇_a α` to intertwine `J` with
-`i` is `∇_a α ∘ J - i ∇_a α = -2 i ∂bar_a α` (`covariantDeriv_comp_sub_I_smul_eq`), so for a
-real-linear map `L` near `J`, `‖∇_a α ∘ L - i ∇_a α‖ ≤ 2 ‖∂bar_a α‖ + ‖∇_a α‖ ‖L - J‖`
-(`norm_covariantDeriv_comp_sub_I_smul_le`).
+({forward (full := TauCeti.SeibergWitten.cutoffPhaseForm_eq_twistedDifferential_add)}`cutoffPhaseForm_eq_twistedDifferential_add`).
+The primitive with $`H(1) = 0` is {forward_lean}`TauCeti.SeibergWitten.modulusPotential χ` when
+$`\chi` is continuous and vanishes near $`0`
+({forward (full := TauCeti.SeibergWitten.hasDerivAt_modulusPotential)}`hasDerivAt_modulusPotential`);
+it is $`C^{n+1}` for a $`C^n` cutoff
+({forward (full := TauCeti.SeibergWitten.contDiff_modulusPotential_of_contDiff)}`contDiff_modulusPotential_of_contDiff`),
+and it is $`\log s` above a threshold $`c < 1` beyond which $`\chi = 1`
+({forward (full := TauCeti.SeibergWitten.modulusPotential_eq_log)}`modulusPotential_eq_log`). If
+$`\chi` vanishes on $`[0, c)` and $`|\chi| \le 1`, then $`|H(s)| \le |s - 1| / c` and
+$`\|E\| \le (2 / \sqrt{c}) \|\bar\partial_a \alpha\|` pointwise
+({forward (full := TauCeti.SeibergWitten.abs_modulusPotential_le)}`abs_modulusPotential_le`,
+{forward (full := TauCeti.SeibergWitten.norm_cutoffDBarForm_le)}`norm_cutoffDBarForm_le`). Since
+$`\Theta - i F_a = d(\chi(s) \tau)`, its pairing with a test form $`\zeta` is the pairing of
+$`\chi(s) \tau = d^c_J H(s) + E` with $`d\zeta`; after an integration by parts in the first term,
+these pointwise bounds reduce that pairing to integral bounds on $`1 - |\alpha|^2` and on
+$`\bar\partial_a \alpha`. This reduction is carried out in
+{module -checked}`TauCeti.Analysis.PDE.SeibergWitten.CurvatureComparison`. For a holomorphic
+section, $`\bar\partial_a \alpha = 0`, the correction vanishes and $`\tau = d^c_J \log |\alpha|^2`
+away from the zeros of $`\alpha`
+({forward (full := TauCeti.SeibergWitten.covariantPhaseForm_eq_twistedDifferential_log)}`covariantPhaseForm_eq_twistedDifferential_log`).
+The operator $`\bar\partial_a` satisfies the product rule
+$`\bar\partial_a (h \alpha) = \alpha \bar\partial_{a - a'} h + h \bar\partial_{a'} \alpha` for a
+second connection form $`a' = i b'`
+({forward (full := TauCeti.SeibergWitten.covariantDBar_mul)}`covariantDBar_mul`), so the quotient of
+two holomorphic sections is holomorphic for the difference of their connections where the
+denominator does not vanish
+({forward (full := TauCeti.SeibergWitten.covariantDBar_sub_eq_zero_of_mul)}`covariantDBar_sub_eq_zero_of_mul`),
+and everywhere if the zeros of the denominator have dense complement
+({forward (full := TauCeti.SeibergWitten.covariantDBar_sub_eq_zero_of_dense)}`covariantDBar_sub_eq_zero_of_dense`).
+The failure of $`\nabla_a \alpha` to intertwine $`J` with $`i` is
+$`\nabla_a \alpha \circ J - i \nabla_a \alpha = -2 i \bar\partial_a \alpha`
+({forward (full := TauCeti.SeibergWitten.covariantDeriv_comp_sub_I_smul_eq)}`covariantDeriv_comp_sub_I_smul_eq`),
+so for a real-linear map $`L` near $`J`,
+$`\|\nabla_a \alpha \circ L - i \nabla_a \alpha\| \le 2 \|\bar\partial_a \alpha\| + \|\nabla_a \alpha\| \|L - J\|`
+({forward (full := TauCeti.SeibergWitten.norm_covariantDeriv_comp_sub_I_smul_le)}`norm_covariantDeriv_comp_sub_I_smul_le`).
 
 On a pair of vectors the cutoff current is an explicit combination of the curvature and of the
-covariant derivative: with `s = |α|²` and `χ'` the derivative of `χ`,
+covariant derivative: with $`s = |\alpha|^2` and $`\chi'` the derivative of $`\chi`,
 
-`Θ(v, w) = (1 - χ(s)) i F_a(v, w) + 2 χ'(s) Im (conj (∇_v α) ∇_w α)`
+$`\Theta(v, w) = (1 - \chi(s)) i F_a(v, w) + 2 \chi'(s) \operatorname{Im}(\overline{\nabla_v \alpha} \nabla_w \alpha)`
 
-(`cutoffCurrent_apply_pair`), at every point, including the zeros of `α`. So `Θ(v, w)` is a
-continuous function of the one-jet `(α, dα, b, db)`, and pairs converging locally uniformly with
-these derivatives have cutoff currents converging locally uniformly on `(v, w)`
-(`tendstoLocallyUniformly_cutoffCurrent_apply`). For `χ = id`, which
-does not vanish near `0`, the one-form `s τ = Im (conj α ∇_a α)` is still smooth across the zeros
-of `α` (`cutoffPhaseForm_id_apply_eq_im`, `contDiff_cutoffPhaseForm_id`), with
+({forward (full := TauCeti.SeibergWitten.cutoffCurrent_apply_pair)}`cutoffCurrent_apply_pair`), at
+every point, including the zeros of $`\alpha`. So $`\Theta(v, w)` is a continuous function of the
+one-jet $`(\alpha, d\alpha, b, db)`, and pairs converging locally uniformly with these derivatives
+have cutoff currents converging locally uniformly on $`(v, w)`
+({forward (full := TauCeti.SeibergWitten.tendstoLocallyUniformly_cutoffCurrent_apply)}`tendstoLocallyUniformly_cutoffCurrent_apply`).
+For $`\chi = id`, which does not vanish near $`0`, the one-form
+$`s \tau = \operatorname{Im}(\overline{\alpha} \nabla_a \alpha)` is still smooth across the zeros of
+$`\alpha`
+({forward (full := TauCeti.SeibergWitten.cutoffPhaseForm_id_apply_eq_im)}`cutoffPhaseForm_id_apply_eq_im`,
+{forward (full := TauCeti.SeibergWitten.contDiff_cutoffPhaseForm_id)}`contDiff_cutoffPhaseForm_id`),
+with
 
-`d(s τ)(v, w) = 2 Im (conj (∇_v α) ∇_w α) + s db(v, w)`
+$`d(s \tau)(v, w) = 2 \operatorname{Im}(\overline{\nabla_v \alpha} \nabla_w \alpha) + s \, db(v, w)`
 
-(`extDeriv_cutoffPhaseForm_id_apply_pair`). Half of it, `(|α|² / 2) (dθ + b)`, is the primitive
-of the coupling form of the connection on the normal line of a pseudoholomorphic curve
-(`TauCeti.normalCouplingForm`). Write
-`∂_a α = ∇_a α - ∂bar_a α` for the `J`-linear part of `∇_a α`. On a complex line the second term
-is `2 χ'(s) (|∂_v α|² - |∂bar_v α|²)` (`cutoffCurrent_apply_pair_apply`), so for a nondecreasing
-cutoff
+({forward (full := TauCeti.SeibergWitten.extDeriv_cutoffPhaseForm_id_apply_pair)}`extDeriv_cutoffPhaseForm_id_apply_pair`).
+Half of it, $`(|\alpha|^2 / 2) (d\theta + b)`, is the primitive of the coupling form of the
+connection on the normal line of a pseudoholomorphic curve
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Normal.CouplingForm")}`TauCeti.normalCouplingForm`).
+Write $`\partial_a \alpha = \nabla_a \alpha - \bar\partial_a \alpha` for the $`J`-linear part of
+$`\nabla_a \alpha`. On a complex line the second term is
+$`2 \chi'(s) (|\partial_v \alpha|^2 - |\bar\partial_v \alpha|^2)`
+({forward (full := TauCeti.SeibergWitten.cutoffCurrent_apply_pair_apply)}`cutoffCurrent_apply_pair_apply`),
+so for a nondecreasing cutoff
 
-`Θ(v, J v) ≥ (1 - χ(s)) i F_a(v, J v) - 2 χ'(s) |∂bar_v α|²`
+$`\Theta(v, J v) \ge (1 - \chi(s)) i F_a(v, J v) - 2 \chi'(s) |\bar\partial_v \alpha|^2`
 
-(`le_cutoffCurrent_apply_pair_apply`). Hence a lower bound `i F_a(v, J v) ≥ -K |v|²` on the
-Hermitian part of the curvature, with `K ≥ 0`, and a bound `|∂bar_a α| ≤ D` give
-`Θ(v, J v) ≥ -(K + 2 M D²) |v|²` when `0 ≤ χ ≤ 1` and `0 ≤ χ' ≤ M`
-(`neg_mul_le_cutoffCurrent_apply_pair_apply`). On a `J`-holomorphic disc this bounds the negative
-part of the slice density of `Θ` by a multiple of `∫ |dσ (1)|²`, which is the area of the disc
-when the norm comes from an inner product for which `J` is orthogonal
-(`integral_negPart_cutoffCurrent_compContinuousLinearMap_le`). The anti-`J`-invariant part of `Θ`
-is that of `(1 - χ(s)) i F_a` up to the mixed products of `∂_a α` with `∂bar_a α`
-(`cutoffCurrent_apply_pair_apply_sub`, `abs_cutoffCurrent_apply_pair_apply_sub_add_le`). In
-Taubes's analysis these bound the negative mass of the slices of the cutoff current on the normal
+({forward (full := TauCeti.SeibergWitten.le_cutoffCurrent_apply_pair_apply)}`le_cutoffCurrent_apply_pair_apply`).
+Hence a lower bound $`i F_a(v, J v) \ge -K |v|^2` on the Hermitian part of the curvature, with
+$`K \ge 0`, and a bound $`|\bar\partial_a \alpha| \le D` give
+$`\Theta(v, J v) \ge -(K + 2 M D^2) |v|^2` when $`0 \le \chi \le 1` and $`0 \le \chi' \le M`
+({forward (full := TauCeti.SeibergWitten.neg_mul_le_cutoffCurrent_apply_pair_apply)}`neg_mul_le_cutoffCurrent_apply_pair_apply`).
+On a $`J`-holomorphic disc this bounds the negative part of the slice density of $`\Theta` by a
+multiple of $`\int |d\sigma(1)|^2`, which is the area of the disc when the norm comes from an inner
+product for which $`J` is orthogonal
+({forward (full := TauCeti.SeibergWitten.integral_negPart_cutoffCurrent_compContinuousLinearMap_le)}`integral_negPart_cutoffCurrent_compContinuousLinearMap_le`).
+The anti-$`J`-invariant part of $`\Theta` is that of $`(1 - \chi(s)) i F_a` up to the mixed products
+of $`\partial_a \alpha` with $`\bar\partial_a \alpha`
+({forward (full := TauCeti.SeibergWitten.cutoffCurrent_apply_pair_apply_sub)}`cutoffCurrent_apply_pair_apply_sub`,
+{forward (full := TauCeti.SeibergWitten.abs_cutoffCurrent_apply_pair_apply_sub_add_le)}`abs_cutoffCurrent_apply_pair_apply_sub_add_le`).
+In Taubes's analysis these bound the negative mass of the slices of the cutoff current on the normal
 discs of a pseudoholomorphic curve, and the distance of the cutoff current to the cone of positive
-`(1,1)`-forms.
+$`(1,1)`-forms.
 
-A circle-valued gauge `u` acts by `(b, α) ↦ (b - Im (u⁻¹ du), u α)`, and the covariant derivative
-is covariant, `∇_{b - Im (u⁻¹ du)} (u α) = u ∇_b α` (`covariantDeriv_sub_phaseForm_mul`).
+A circle-valued gauge $`u` acts by
+$`(b, \alpha) \mapsto (b - \operatorname{Im}(u^{-1} du), u \alpha)`, and the covariant derivative is
+covariant, $`\nabla_{b - \operatorname{Im}(u^{-1} du)} (u \alpha) = u \nabla_b \alpha`
+({forward (full := TauCeti.SeibergWitten.covariantDeriv_sub_phaseForm_mul)}`covariantDeriv_sub_phaseForm_mul`).
 
-The cutoff phase form, the cutoff current, their regularity, support and gauge invariance are
-stated on an arbitrary real normed space, which plays the role of a coordinate chart; the gauge
-invariance makes the constructions independent of the trivialization. The flux identity is
-stated on the plane `ℂ`, and the modulus-potential decomposition, the bound on the correction
-form and the statements on complex lines on a finite-dimensional real normed space carrying an
-almost complex structure.
+The cutoff phase form, the cutoff current, their regularity, support and gauge invariance are stated
+on an arbitrary real normed space, which plays the role of a coordinate chart; the gauge invariance
+makes the constructions independent of the trivialization. The flux identity is stated on the plane
+$`\mathbb{C}`, and the modulus-potential decomposition, the bound on the correction form and the
+statements on complex lines on a finite-dimensional real normed space carrying an almost complex
+structure.
 
-The phase form `Im (α⁻¹ dα)` (`TauCeti.phaseForm`) and the twisted differential `d^c_J`
-(`TauCeti.AlmostComplexStructure.twistedDifferential`) are general constructions defined in
-`TauCeti.Analysis.Calculus.DifferentialForm.PhaseForm` and
-`TauCeti.Analysis.Calculus.DifferentialForm.TwistedDifferential`.
+The phase form $`\operatorname{Im}(\alpha^{-1} d\alpha)` ({name}`TauCeti.phaseForm`) and the twisted
+differential $`d^c_J` ({name}`TauCeti.AlmostComplexStructure.twistedDifferential`) are general
+constructions defined in {module}`TauCeti.Analysis.Calculus.DifferentialForm.PhaseForm` and
+{module}`TauCeti.Analysis.Calculus.DifferentialForm.TwistedDifferential`.
 
 ## Main definitions
 
-* `TauCeti.SeibergWitten.covariantDeriv b α`: the covariant derivative `dα + i b α`, for `α`
-  valued in any complex normed space.
-* `TauCeti.SeibergWitten.covariantPhaseForm b α`: the phase form `τ = Im (α⁻¹ dα) + b`.
-* `TauCeti.SeibergWitten.cutoffPhaseForm χ b α`: the one-form `χ(|α|²) τ`.
-* `TauCeti.SeibergWitten.cutoffCurrent χ b α`: the two-form `Θ = -db + d(χ(|α|²) τ)`.
-* `TauCeti.SeibergWitten.covariantDBar J b α`: the `J`-antilinear part `∂bar_a α`.
-* `TauCeti.SeibergWitten.cutoffDBarForm J χ b α`: the one-form `2 χ(|α|²) Re (α⁻¹ ∂bar_a α) ∘ J`.
-* `TauCeti.SeibergWitten.modulusPotential χ`: the integral `H(s) = ∫₁ˢ χ(t) / t dt`, a primitive of
-  `χ(s) / s` when `χ` is continuous and vanishes near `0`.
+* {forward}`TauCeti.SeibergWitten.covariantDeriv` applied to b and α: the covariant derivative
+  $`d\alpha + i b \alpha`, for $`\alpha` valued in any complex normed space.
+* {forward}`TauCeti.SeibergWitten.covariantPhaseForm` applied to b and α: the phase form
+  $`\tau = \operatorname{Im}(\alpha^{-1} d\alpha) + b`.
+* {forward}`TauCeti.SeibergWitten.cutoffPhaseForm` applied to χ, b and α: the one-form
+  $`\chi(|\alpha|^2) \tau`.
+* {forward}`TauCeti.SeibergWitten.cutoffCurrent` applied to χ, b and α: the two-form
+  $`\Theta = -db + d(\chi(|\alpha|^2) \tau)`.
+* {forward}`TauCeti.SeibergWitten.covariantDBar` applied to J, b and α: the $`J`-antilinear part
+  $`\bar\partial_a \alpha`.
+* {forward}`TauCeti.SeibergWitten.cutoffDBarForm` applied to J, χ, b and α: the one-form
+  $`2 \chi(|\alpha|^2) \operatorname{Re}(\alpha^{-1} \bar\partial_a \alpha) \circ J`.
+* {forward_lean}`TauCeti.SeibergWitten.modulusPotential χ`: the integral
+  $`H(s) = \int_1^s \chi(t) / t \, dt`, a primitive of $`\chi(s) / s` when $`\chi` is continuous and
+  vanishes near $`0`.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 * C. H. Taubes, *Seiberg–Witten invariants and pseudo-holomorphic subvarieties for self-dual,
   harmonic 2-forms*, Geom. Topol. 3 (1999), 167–210.
@@ -189,30 +245,33 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-! ### The covariant derivative and the covariant phase form -/
 
-/-- The covariant derivative `∇_a α = dα + i b α` of a section `α` of the trivial bundle with
-fibre a complex normed space `W`, such as the trivial line `W = ℂ` or a spinor bundle, for the
-imaginary connection form `a = i b`. -/
+/-- The covariant derivative $`\nabla_a \alpha = d\alpha + i b \alpha` of a section {lean}`α` of the
+trivial bundle with fibre a complex normed space {lean}`W`, such as the trivial line
+$`W = \mathbb{C}` or a spinor bundle, for the imaginary connection form $`a = i b`. -/
 def covariantDeriv {W : Type*} [NormedAddCommGroup W] [NormedSpace ℂ W]
     (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) (α : E → W) (x : E) : E →L[ℝ] W :=
   fderiv ℝ α x + ((ofSubsingletonLIE (0 : Fin 1)).symm (b x)).smulRight (I • α x)
 
-/-- The covariant derivative evaluated on a vector: `∇_v α = dα(v) + b(v) i α`. -/
+/-- The covariant derivative evaluated on a vector: $`\nabla_v \alpha = d\alpha(v) + b(v) i \alpha`.
+-/
 @[simp]
 theorem covariantDeriv_apply {W : Type*} [NormedAddCommGroup W] [NormedSpace ℂ W]
     (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) (α : E → W) (x v : E) :
     covariantDeriv b α x v = fderiv ℝ α x v + b x (fun _ ↦ v) • I • α x := by
   simp [covariantDeriv, ofSubsingletonLIE_symm_apply]
 
-/-- The covariant derivative of a `C¹` section for a continuous connection form is
+/-- The covariant derivative of a $`C^1` section for a continuous connection form is
 continuous. -/
 theorem continuous_covariantDeriv (hα : ContDiff ℝ 1 α) (hb : Continuous b) :
     Continuous (covariantDeriv b α) := by
   unfold covariantDeriv
   fun_prop
 
-/-- The covariant derivative at a point depends continuously on the `1`-jet of the section and on
-the value of the connection form there: if `α i y`, `fderiv ℝ (α i) y` and `b i y` tend to the
-corresponding data of `(b₀, α₀)`, then `∇_{b i} (α i)` at `y` tends to `∇_{b₀} α₀` at `y`. -/
+/-- The covariant derivative at a point depends continuously on the $`1`-jet of the section and on
+the value of the connection form there: if $`\alpha i y`,
+$`\operatorname{fderiv}(\mathbb{R}, \alpha(i), y)` and $`b(i, y)` tend to the corresponding data of
+$`(b_0, \alpha_0)`, then $`\nabla_{b(i)} \alpha(i)` at {lean}`y` tends to $`\nabla_{b_0} \alpha_0`
+at {lean}`y`. -/
 theorem tendsto_covariantDeriv {ι : Type*} {l : Filter ι} {b : ι → E → E [⋀^Fin 1]→L[ℝ] ℝ}
     {α : ι → E → ℂ} {b₀ : E → E [⋀^Fin 1]→L[ℝ] ℝ} {α₀ : E → ℂ} {y : E}
     (hb : Tendsto (fun i ↦ b i y) l (𝓝 (b₀ y))) (hα : Tendsto (fun i ↦ α i y) l (𝓝 (α₀ y)))
@@ -223,10 +282,11 @@ theorem tendsto_covariantDeriv {ι : Type*} {l : Filter ι} {b : ι → E → E 
     fun_prop
   exact (hg.tendsto _).comp (hdα.prodMk_nhds (hb.prodMk_nhds hα))
 
-/-- The derivative of `|α|²` is `2 Re (conj α ∇_a α)`, for every connection form `a = i b`: the
-connection term contributes `Re (conj α · i b α) = Re (i b |α|²) = 0`. This is the modulus
-counterpart of `covariantPhaseForm_apply_eq_div`, which reads the phase form off the imaginary
-part. -/
+/-- The derivative of $`|\alpha|^2` is $`2 \operatorname{Re}(\overline{\alpha} \nabla_a \alpha)`,
+for every connection form $`a = i b`: the connection term contributes
+$`\operatorname{Re}(\overline{\alpha} \cdot i b \alpha) = \operatorname{Re}(i b |\alpha|^2) = 0`.
+This is the modulus counterpart of {forward}`covariantPhaseForm_apply_eq_div`, which reads the phase
+form off the imaginary part. -/
 theorem fderiv_norm_sq_apply_eq_re_conj_mul_covariantDeriv (hα : DifferentiableAt ℝ α x)
     (v : E) :
     fderiv ℝ (fun y ↦ ‖α y‖ ^ 2) x v = 2 * (conj (α x) * covariantDeriv b α x v).re := by
@@ -236,7 +296,8 @@ theorem fderiv_norm_sq_apply_eq_re_conj_mul_covariantDeriv (hα : Differentiable
     conj_re, conj_im, I_re, I_im, ofReal_re, ofReal_im]
   ring
 
-/-- The derivative of `|α|²` is bounded by `2 |α| |∇_a α|`, for every connection form. -/
+/-- The derivative of $`|\alpha|^2` is bounded by $`2 |\alpha| |\nabla_a \alpha|`, for every
+connection form. -/
 theorem norm_fderiv_norm_sq_le_mul_norm_covariantDeriv (hα : DifferentiableAt ℝ α x) :
     ‖fderiv ℝ (fun y ↦ ‖α y‖ ^ 2) x‖ ≤ 2 * ‖α x‖ * ‖covariantDeriv b α x‖ := by
   refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v ↦ ?_
@@ -250,8 +311,9 @@ theorem norm_fderiv_norm_sq_le_mul_norm_covariantDeriv (hα : DifferentiableAt �
       gcongr
       exact ContinuousLinearMap.le_opNorm _ _
 
-/-- **Gauge covariance of the covariant derivative.** If `b' = b - dθ` at `x`, then the covariant
-derivative of `exp (i θ) α` for `b'` is `exp (i θ)` times that of `α` for `b`. -/
+/-- *Gauge covariance of the covariant derivative.* If $`b' = b - d\theta` at {lean}`x`, then the
+covariant derivative of $`\exp(i(\theta), \alpha)` for {lean}`b'` is $`\exp(i(\theta))` times that
+of {lean}`α` for {lean}`b`. -/
 theorem covariantDeriv_exp_mul {θ : E → ℝ} {b' : E → E [⋀^Fin 1]→L[ℝ] ℝ}
     (hθ : DifferentiableAt ℝ θ x) (hα : DifferentiableAt ℝ α x)
     (hb' : b' x = b x - .ofSubsingleton ℝ E ℝ (0 : Fin 1) (fderiv ℝ θ x)) :
@@ -271,7 +333,7 @@ theorem norm_covariantDeriv_exp_mul {θ : E → ℝ} {b' : E → E [⋀^Fin 1]�
   rw [covariantDeriv_exp_mul hθ hα hb', norm_smul, norm_exp_ofReal_mul_I, one_mul]
 
 /-- The derivative of a section is bounded by its covariant derivative and the connection form:
-`|dα| ≤ |∇_a α| + |b| |α|`. -/
+$`|d\alpha| \le |\nabla_a \alpha| + |b| |\alpha|`. -/
 theorem norm_fderiv_le_norm_covariantDeriv_add (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) (α : E → ℂ)
     (x : E) : ‖fderiv ℝ α x‖ ≤ ‖covariantDeriv b α x‖ + ‖b x‖ * ‖α x‖ := by
   have h : fderiv ℝ α x = covariantDeriv b α x -
@@ -283,17 +345,20 @@ theorem norm_fderiv_le_norm_covariantDeriv_add (b : E → E [⋀^Fin 1]→L[ℝ]
   rw [ContinuousLinearMap.norm_smulRight_apply, LinearIsometryEquiv.norm_map, norm_mul, norm_I,
     one_mul]
 
-/-- The phase form `τ = Im (α⁻¹ dα) + b` of a pair `(a, α)` with `a = i b`. Away from the zeros
-of `α` it is `Im (conj α ∇_a α) / |α|²` (`covariantPhaseForm_apply_eq_div`). -/
+/-- The phase form $`\tau = \operatorname{Im}(\alpha^{-1} d\alpha) + b` of a pair $`(a, \alpha)`
+with $`a = i b`. Away from the zeros of {lean}`α` it is
+$`\operatorname{Im}(\overline{\alpha} \nabla_a \alpha) / |\alpha|^2`
+({forward}`covariantPhaseForm_apply_eq_div`). -/
 def covariantPhaseForm (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) (α : E → ℂ) : E → E [⋀^Fin 1]→L[ℝ] ℝ :=
   phaseForm α + b
 
-/-- The covariant phase form at a point is `Im (α⁻¹ dα) + b`. -/
+/-- The covariant phase form at a point is $`\operatorname{Im}(\alpha^{-1} d\alpha) + b`. -/
 @[simp]
 theorem covariantPhaseForm_apply (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) (α : E → ℂ) (x : E) :
     covariantPhaseForm b α x = phaseForm α x + b x := (rfl)
 
-/-- Away from the zeros of `α`, the covariant phase form is `Im (conj α ∇_a α) / |α|²`. -/
+/-- Away from the zeros of {lean}`α`, the covariant phase form is
+$`\operatorname{Im}(\overline{\alpha} \nabla_a \alpha) / |\alpha|^2`. -/
 theorem covariantPhaseForm_apply_eq_div (h : α x ≠ 0) (v : E) :
     covariantPhaseForm b α x (fun _ ↦ v) =
       (conj (α x) * covariantDeriv b α x v).im / normSq (α x) := by
@@ -306,10 +371,11 @@ theorem covariantPhaseForm_apply_eq_div (h : α x ≠ 0) (v : E) :
   rw [normSq_apply]
   ring
 
-/-- **The covariant phase form is bounded by the covariant derivative**: away from the zeros of
-`α`, `‖τ‖ ≤ ‖∇_a α‖ / |α|`, since `τ(v) = Im (conj α ∇_v α) / |α|²`. The covariant phase form is
-the difference `b - (b - τ)` of the connection form and that of the canonical connection of `α`,
-which makes `α / |α|` parallel. -/
+/-- *The covariant phase form is bounded by the covariant derivative*: away from the zeros of
+{lean}`α`, $`\|\tau\| \le \|\nabla_a \alpha\| / |\alpha|`, since
+$`\tau(v) = \operatorname{Im}(\overline{\alpha} \nabla_v \alpha) / |\alpha|^2`. The covariant phase
+form is the difference $`b - (b - \tau)` of the connection form and that of the canonical connection
+of {lean}`α`, which makes $`\alpha / |\alpha|` parallel. -/
 theorem norm_covariantPhaseForm_le_norm_covariantDeriv_div (h : α x ≠ 0) :
     ‖covariantPhaseForm b α x‖ ≤ ‖covariantDeriv b α x‖ / ‖α x‖ := by
   have : 0 < ‖α x‖ := norm_pos_iff.2 h
@@ -327,9 +393,10 @@ theorem norm_covariantPhaseForm_le_norm_covariantDeriv_div (h : α x ≠ 0) :
     _ = ‖covariantDeriv b α x‖ / ‖α x‖ * ‖v 0‖ := by
         field_simp
 
-/-- **The canonical connection of a section is flat away from its zeros**: the connection form
-`b - τ = -Im (α⁻¹ dα)` of the canonical connection of `α`, for which `α / |α|` is parallel, is
-closed at every point where `α` is `C²` and nonzero, whatever `b`. -/
+/-- *The canonical connection of a section is flat away from its zeros*: the connection form
+$`b - \tau = -\operatorname{Im}(\alpha^{-1} d\alpha)` of the canonical connection of {lean}`α`, for
+which $`\alpha / |\alpha|` is parallel, is closed at every point where {lean}`α` is $`C^2` and
+nonzero, whatever {lean}`b`. -/
 theorem extDeriv_sub_covariantPhaseForm (hα : ContDiffAt ℝ 2 α x) (h : α x ≠ 0) :
     extDeriv (b - covariantPhaseForm b α) x = 0 := by
   have hb : b - covariantPhaseForm b α = -phaseForm α := by
@@ -339,7 +406,8 @@ theorem extDeriv_sub_covariantPhaseForm (hα : ContDiffAt ℝ 2 α x) (h : α x 
   rw [hb, extDeriv_neg, extDeriv_phaseForm hα h, neg_zero]
 
 /-- The covariant phase form is invariant under gauge transformations
-`(b, α) ↦ (b - Im (u⁻¹ du), u α)` at points where `α` does not vanish. -/
+$`(b, \alpha) \mapsto (b - \operatorname{Im}(u^{-1} du), u \alpha)` at points where {lean}`α` does
+not vanish. -/
 theorem covariantPhaseForm_sub_phaseForm_mul (hu : DifferentiableAt ℝ u x)
     (hα : DifferentiableAt ℝ α x) (hu₀ : u x ≠ 0) (hα₀ : α x ≠ 0) :
     covariantPhaseForm (b - phaseForm u) (u * α) x = covariantPhaseForm b α x := by
@@ -348,9 +416,10 @@ theorem covariantPhaseForm_sub_phaseForm_mul (hu : DifferentiableAt ℝ u x)
   abel
 
 /-- The covariant derivative is covariant under gauge transformations
-`(b, α) ↦ (b - Im (u⁻¹ du), u α)` by a `u` that is circle-valued near `x`:
-`∇_{b - Im (u⁻¹ du)} (u α) = u ∇_b α` at `x`.
-Unlike `covariantPhaseForm_sub_phaseForm_mul`, no condition on the zeros of `α` is needed. -/
+$`(b, \alpha) \mapsto (b - \operatorname{Im}(u^{-1} du), u \alpha)` by a {lean}`u` that is
+circle-valued near {lean}`x`:
+$`\nabla_{b - \operatorname{Im}(u^{-1} du)} (u \alpha) = u \nabla_b \alpha` at {lean}`x`. Unlike
+{name}`covariantPhaseForm_sub_phaseForm_mul`, no condition on the zeros of {lean}`α` is needed. -/
 theorem covariantDeriv_sub_phaseForm_mul (hu : ∀ᶠ y in 𝓝 x, ‖u y‖ = 1)
     (hud : DifferentiableAt ℝ u x) (hα : DifferentiableAt ℝ α x) :
     covariantDeriv (b - phaseForm u) (u * α) x = u x • covariantDeriv b α x := by
@@ -362,44 +431,46 @@ theorem covariantDeriv_sub_phaseForm_mul (hu : ∀ᶠ y in 𝓝 x, ‖u y‖ = 1
 
 /-! ### The cutoff phase form and the cutoff current -/
 
-/-- The cutoff phase form `χ(|α|²) τ`. When `χ` vanishes near `0` this is the extension by zero
-of `χ(|α|²) τ` across the zeros of `α`. -/
+/-- The cutoff phase form $`\chi(|\alpha|^2) \tau`. When {lean}`χ` vanishes near $`0` this is the
+extension by zero of $`\chi(|\alpha|^2) \tau` across the zeros of {lean}`α`. -/
 def cutoffPhaseForm (χ : ℝ → ℝ) (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) (α : E → ℂ) (x : E) :
     E [⋀^Fin 1]→L[ℝ] ℝ :=
   χ (normSq (α x)) • covariantPhaseForm b α x
 
-/-- The cutoff phase form at a point is `χ(|α|²) τ`. -/
+/-- The cutoff phase form at a point is $`\chi(|\alpha|^2) \tau`. -/
 @[simp]
 theorem cutoffPhaseForm_apply (χ : ℝ → ℝ) (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) (α : E → ℂ) (x : E) :
     cutoffPhaseForm χ b α x = χ (normSq (α x)) • covariantPhaseForm b α x := (rfl)
 
-/-- The cutoff current `Θ = i F_a + d(χ(|α|²) τ)`, where `i F_a = -db` is `i` times the curvature
-of `a = i b`. -/
+/-- The cutoff current $`\Theta = i F_a + d(\chi(|\alpha|^2) \tau)`, where $`i F_a = -db` is $`i`
+times the curvature of $`a = i b`. -/
 def cutoffCurrent (χ : ℝ → ℝ) (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) (α : E → ℂ) :
     E → E [⋀^Fin 2]→L[ℝ] ℝ :=
   extDeriv (cutoffPhaseForm χ b α) - extDeriv b
 
-/-- The cutoff current at a point is `d(χ(|α|²) τ) - db`. -/
+/-- The cutoff current at a point is $`d(\chi(|\alpha|^2) \tau) - db`. -/
 theorem cutoffCurrent_apply (χ : ℝ → ℝ) (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) (α : E → ℂ) (x : E) :
     cutoffCurrent χ b α x = extDeriv (cutoffPhaseForm χ b α) x - extDeriv b x := (rfl)
 
-/-- Near a point where `χ` vanishes near `|α|²`, the cutoff phase form vanishes identically. -/
+/-- Near a point where {lean}`χ` vanishes near $`|\alpha|^2`, the cutoff phase form vanishes
+identically.
+-/
 theorem cutoffPhaseForm_eventuallyEq_zero (hα : ContinuousAt α x)
     (hχ : χ =ᶠ[𝓝 (normSq (α x))] 0) : cutoffPhaseForm χ b α =ᶠ[𝓝 x] 0 := by
   filter_upwards [(continuous_normSq.continuousAt.comp hα).tendsto.eventually hχ] with y hy
   rw [Pi.zero_apply, Function.comp_apply] at hy
   simp [hy]
 
-/-- Near a point where `χ` is `1` near `|α|²`, the cutoff phase form is the covariant phase
-form. -/
+/-- Near a point where {lean}`χ` is $`1` near $`|\alpha|^2`, the cutoff phase form is the covariant
+phase form. -/
 theorem cutoffPhaseForm_eventuallyEq_covariantPhaseForm (hα : ContinuousAt α x)
     (hχ : χ =ᶠ[𝓝 (normSq (α x))] 1) : cutoffPhaseForm χ b α =ᶠ[𝓝 x] covariantPhaseForm b α := by
   filter_upwards [(continuous_normSq.continuousAt.comp hα).tendsto.eventually hχ] with y hy
   rw [Pi.one_apply, Function.comp_apply] at hy
   simp [hy]
 
-/-- The cutoff phase form of a `C^(n+1)` section and a `C^n` connection form is `C^n`, for a
-`C^n` cutoff vanishing near `0`. -/
+/-- The cutoff phase form of a $`C^{n+1}` section and a $`C^n` connection form is $`C^n`, for a
+$`C^n` cutoff vanishing near $`0`. -/
 theorem contDiffAt_cutoffPhaseForm {n : WithTop ℕ∞} (hα : ContDiffAt ℝ (n + 1) α x)
     (hb : ContDiffAt ℝ n b x) (hχ : ContDiff ℝ n χ) (hχ₀ : χ =ᶠ[𝓝 0] 0) :
     ContDiffAt ℝ n (cutoffPhaseForm χ b α) x := by
@@ -411,23 +482,23 @@ theorem contDiffAt_cutoffPhaseForm {n : WithTop ℕ∞} (hα : ContDiffAt ℝ (n
       exact (contDiff_norm_sq ℝ).contDiffAt.comp x (hα.of_le le_self_add)
     exact (hχ.contDiffAt.comp x hs).fun_smul ((contDiffAt_phaseForm hα h le_rfl).add hb)
 
-/-- The cutoff phase form of a `C^(n+1)` section and a `C^n` connection form is `C^n`, for a
-`C^n` cutoff vanishing near `0`. -/
+/-- The cutoff phase form of a $`C^{n+1}` section and a $`C^n` connection form is $`C^n`, for a
+$`C^n` cutoff vanishing near $`0`. -/
 theorem contDiff_cutoffPhaseForm {n : WithTop ℕ∞} (hα : ContDiff ℝ (n + 1) α)
     (hb : ContDiff ℝ n b) (hχ : ContDiff ℝ n χ) (hχ₀ : χ =ᶠ[𝓝 0] 0) :
     ContDiff ℝ n (cutoffPhaseForm χ b α) :=
   contDiff_iff_contDiffAt.2 fun _ ↦
     contDiffAt_cutoffPhaseForm hα.contDiffAt hb.contDiffAt hχ hχ₀
 
-/-- The cutoff current of a `C^(n+1)` section and a `C^n` connection form is `C^m` for
-`m + 1 ≤ n`, for a `C^n` cutoff vanishing near `0`. -/
+/-- The cutoff current of a $`C^{n+1}` section and a $`C^n` connection form is $`C^m` for
+$`m + 1 \le n`, for a $`C^n` cutoff vanishing near $`0`. -/
 theorem contDiff_cutoffCurrent {m n : WithTop ℕ∞} (hα : ContDiff ℝ (n + 1) α)
     (hb : ContDiff ℝ n b) (hχ : ContDiff ℝ n χ) (hχ₀ : χ =ᶠ[𝓝 0] 0) (hmn : m + 1 ≤ n) :
     ContDiff ℝ m (cutoffCurrent χ b α) :=
   (contDiff_extDeriv (contDiff_cutoffPhaseForm hα hb hχ hχ₀) hmn).sub (contDiff_extDeriv hb hmn)
 
-/-- The cutoff current of a `C²` section and a `C¹` connection form is continuous, for a `C¹`
-cutoff vanishing near `0`. -/
+/-- The cutoff current of a $`C^2` section and a $`C^1` connection form is continuous, for a $`C^1`
+cutoff vanishing near $`0`. -/
 theorem continuous_cutoffCurrent (hα : ContDiff ℝ 2 α) (hb : ContDiff ℝ 1 b)
     (hχ : ContDiff ℝ 1 χ) (hχ₀ : χ =ᶠ[𝓝 0] 0) : Continuous (cutoffCurrent χ b α) :=
   (contDiff_cutoffCurrent (m := 0) (n := 1) hα hb hχ hχ₀ (by norm_num)).continuous
@@ -443,8 +514,8 @@ theorem extDeriv_cutoffCurrent (hα : ContDiff ℝ 3 α) (hb : ContDiff ℝ 2 b)
     extDeriv_extDeriv_apply hτ.contDiffAt (by simp),
     extDeriv_extDeriv_apply hb.contDiffAt (by simp), sub_zero, Pi.zero_apply]
 
-/-- The cutoff current vanishes at a point `x` with `α x ≠ 0` where `χ` is `1` near `|α x|²`:
-there `d(χ(|α|²) τ) = dτ = db`. -/
+/-- The cutoff current vanishes at a point {lean}`x` with {lean}`α x ≠ 0` where {lean}`χ` is $`1`
+near $`|\alpha(x)|^2`: there $`d(\chi(|\alpha|^2) \tau) = d\tau = db`. -/
 theorem cutoffCurrent_eq_zero (hα : ContDiffAt ℝ 2 α x) (h : α x ≠ 0)
     (hχ : χ =ᶠ[𝓝 (normSq (α x))] 1) : cutoffCurrent χ b α x = 0 := by
   have hτ := (contDiffAt_phaseForm hα h le_rfl).differentiableAt one_ne_zero
@@ -457,8 +528,8 @@ theorem cutoffCurrent_eq_zero (hα : ContDiffAt ℝ 2 α x) (h : α x ≠ 0)
     rw [extDeriv_zero_of_not_differentiableAt hb, extDeriv_zero_of_not_differentiableAt hs,
       sub_zero]
 
-/-- **Support of the cutoff current.** If `χ = 1` on `(c, ∞)` with `c ≥ 0`, the cutoff current is
-supported in `{|α|² ≤ c}`. -/
+/-- *Support of the cutoff current.* If $`\chi = 1` on $`(c, \infty)` with $`c \ge 0`, the cutoff
+current is supported in $`\{|\alpha|^2 \le c\}`. -/
 theorem tsupport_cutoffCurrent_subset {c : ℝ} (hc : 0 ≤ c) (hα : ContDiff ℝ 2 α)
     (hχ : EqOn χ 1 (Ioi c)) :
     tsupport (cutoffCurrent χ b α) ⊆ {x | normSq (α x) ≤ c} := by
@@ -473,16 +544,17 @@ theorem tsupport_cutoffCurrent_subset {c : ℝ} (hc : 0 ≤ c) (hα : ContDiff �
   exact hx (cutoffCurrent_eq_zero hα.contDiffAt h₀
     (eventuallyEq_of_mem (Ioi_mem_nhds hlt) hχ))
 
-/-- The cutoff current vanishes where `|α|² > c`, if `χ` vanishes near `0` and `χ = 1` on
-`(c, ∞)`. -/
+/-- The cutoff current vanishes where $`|\alpha|^2 > c`, if {lean}`χ` vanishes near $`0` and
+$`\chi = 1` on $`(c, \infty)`. -/
 theorem cutoffCurrent_eq_zero_of_lt (hα : ContDiffAt ℝ 2 α x) (hχ₀ : χ =ᶠ[𝓝 0] 0) {c : ℝ}
     (hχ₁ : EqOn χ 1 (Ioi c)) (hx : c < normSq (α x)) : cutoffCurrent χ b α x = 0 := by
   refine cutoffCurrent_eq_zero hα (fun h ↦ ?_) (eventuallyEq_of_mem (Ioi_mem_nhds hx) hχ₁)
   rw [h, normSq_zero] at hx
   exact (nonneg_of_cutoff_eventuallyEq_zero_of_eqOn_one hχ₀ hχ₁).not_gt hx
 
-/-- **Compact support of the cutoff current.** If `χ` vanishes near `0`, `χ = 1` on `(c, ∞)` and
-`|α|² > c` outside a compact set, the cutoff current has compact support. -/
+/-- *Compact support of the cutoff current.* If {lean}`χ` vanishes near $`0`, $`\chi = 1` on
+$`(c, \infty)` and $`|\alpha|^2 > c` outside a compact set, the cutoff current has compact support.
+-/
 theorem hasCompactSupport_cutoffCurrent (hα : ContDiff ℝ 2 α) (hχ₀ : χ =ᶠ[𝓝 0] 0) {c : ℝ}
     (hχ₁ : EqOn χ 1 (Ioi c)) (hvac : ∀ᶠ x in cocompact E, c < normSq (α x)) :
     HasCompactSupport (cutoffCurrent χ b α) := by
@@ -492,8 +564,9 @@ theorem hasCompactSupport_cutoffCurrent (hα : ContDiff ℝ 2 α) (hχ₀ : χ =
 
 /-! ### Gauge invariance -/
 
-/-- **Gauge invariance of the cutoff phase form** under `(b, α) ↦ (b - Im (u⁻¹ du), u α)` for a
-differentiable `u` of unit modulus. -/
+/-- *Gauge invariance of the cutoff phase form* under
+$`(b, \alpha) \mapsto (b - \operatorname{Im}(u^{-1} du), u \alpha)` for a differentiable {lean}`u`
+of unit modulus. -/
 theorem cutoffPhaseForm_sub_phaseForm_mul (hu : ∀ y, ‖u y‖ = 1) (hud : Differentiable ℝ u)
     (hα : Differentiable ℝ α) (hχ : χ 0 = 0) :
     cutoffPhaseForm χ (b - phaseForm u) (u * α) = cutoffPhaseForm χ b α := by
@@ -505,8 +578,9 @@ theorem cutoffPhaseForm_sub_phaseForm_mul (hu : ∀ y, ‖u y‖ = 1) (hud : Dif
   · simp [h, hχ]
   · rw [covariantPhaseForm_sub_phaseForm_mul (hud y) (hα y) (norm_ne_zero_iff.1 (by simp [hu y])) h]
 
-/-- **Gauge invariance of the cutoff current** under `(b, α) ↦ (b - Im (u⁻¹ du), u α)` for a `C²`
-function `u` of unit modulus. -/
+/-- *Gauge invariance of the cutoff current* under
+$`(b, \alpha) \mapsto (b - \operatorname{Im}(u^{-1} du), u \alpha)` for a $`C^2` function {lean}`u`
+of unit modulus. -/
 theorem cutoffCurrent_sub_phaseForm_mul (hu : ∀ y, ‖u y‖ = 1) (hu₂ : ContDiff ℝ 2 u)
     (hα : Differentiable ℝ α) (hb : Differentiable ℝ b) (hχ : χ 0 = 0) :
     cutoffCurrent χ (b - phaseForm u) (u * α) = cutoffCurrent χ b α := by
@@ -524,8 +598,9 @@ section Pullback
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {f : F → E}
 
-/-- **Naturality of the cutoff phase form.** The cutoff phase form of the pulled-back pair
-`(f^* b, α ∘ f)` is the pullback by `f` of the cutoff phase form of `(b, α)`. -/
+/-- *Naturality of the cutoff phase form.* The cutoff phase form of the pulled-back pair
+$`(f^* b, \alpha \circ f)` is the pullback by {lean}`f` of the cutoff phase form of $`(b, \alpha)`.
+-/
 theorem cutoffPhaseForm_comp {y : F} (hα : DifferentiableAt ℝ α (f y))
     (hf : DifferentiableAt ℝ f y) :
     cutoffPhaseForm χ (fun z ↦ (b (f z)).compContinuousLinearMap (fderiv ℝ f z)) (α ∘ f) y =
@@ -533,9 +608,9 @@ theorem cutoffPhaseForm_comp {y : F} (hα : DifferentiableAt ℝ α (f y))
   ext v
   simp [phaseForm_comp hα hf]
 
-/-- **Naturality of the cutoff current.** For a map `f` that is `C²` at `y`, the cutoff current of
-the pulled-back pair `(f^* b, α ∘ f)` at `y` is the pullback by `f` of the cutoff current of
-`(b, α)` at `f y`. -/
+/-- *Naturality of the cutoff current.* For a map {lean}`f` that is $`C^2` at {lean}`y`, the cutoff
+current of the pulled-back pair $`(f^* b, \alpha \circ f)` at {lean}`y` is the pullback by {lean}`f`
+of the cutoff current of $`(b, \alpha)` at {lean}`f y`. -/
 theorem cutoffCurrent_comp {y : F} (hα : ContDiffAt ℝ 2 α (f y)) (hb : ContDiffAt ℝ 1 b (f y))
     (hχ : ContDiff ℝ 1 χ) (hχ₀ : χ =ᶠ[𝓝 0] 0) (hf : ContDiffAt ℝ 2 f y) :
     cutoffCurrent χ (fun z ↦ (b (f z)).compContinuousLinearMap (fderiv ℝ f z)) (α ∘ f) y =
@@ -556,9 +631,9 @@ theorem cutoffCurrent_comp {y : F} (hα : ContDiffAt ℝ 2 α (f y)) (hb : ContD
   ext v
   simp
 
-/-- **Naturality of the covariant derivative.** The covariant derivative of the pulled-back pair
-`(f^* b, α ∘ f)` at `y` is the covariant derivative of `(b, α)` at `f y` composed with the
-derivative of `f`. -/
+/-- *Naturality of the covariant derivative.* The covariant derivative of the pulled-back pair
+$`(f^* b, \alpha \circ f)` at {lean}`y` is the covariant derivative of $`(b, \alpha)` at {lean}`f y`
+composed with the derivative of {lean}`f`. -/
 theorem covariantDeriv_comp {y : F} (hα : DifferentiableAt ℝ α (f y))
     (hf : DifferentiableAt ℝ f y) :
     covariantDeriv (fun z ↦ (b (f z)).compContinuousLinearMap (fderiv ℝ f z)) (α ∘ f) y =
@@ -567,10 +642,11 @@ theorem covariantDeriv_comp {y : F} (hα : DifferentiableAt ℝ α (f y))
   rw [covariantDeriv_apply, fderiv_comp y hα hf]
   simp [Function.comp_def]
 
-/-- **The covariant derivative under an affine dilation.** Pulling a pair `(b, α)` back along
-`z ↦ x₀ + c • z`, which turns the connection form into `z ↦ c • b (x₀ + c • z)`, multiplies the
-covariant derivative by `c`. The section may take values in any complex normed space, such as a
-spinor module. No differentiability is needed. -/
+/-- *The covariant derivative under an affine dilation.* Pulling a pair $`(b, \alpha)` back along
+$`z \mapsto x_0 + c \cdot z`, which turns the connection form into
+$`z \mapsto c \cdot b (x_0 + c \cdot z)`, multiplies the covariant derivative by {lean}`c`. The
+section may take values in any complex normed space, such as a spinor module. No differentiability
+is needed. -/
 theorem covariantDeriv_comp_add_smul {W : Type*} [NormedAddCommGroup W] [NormedSpace ℂ W]
     (x₀ : E) (c : ℝ) (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) (α : E → W) (y : E) :
     covariantDeriv (fun z ↦ c • b (x₀ + c • z)) (fun z ↦ α (x₀ + c • z)) y =
@@ -583,10 +659,10 @@ end Pullback
 
 /-! ### The flux through a disc -/
 
-/-- **The flux of the cutoff current through a disc.** For fields on the plane such that
-`χ(|α|²) = 1` on the boundary circle of a closed disc, the integral of the cutoff current over
-the disc is the winding integral `∮ Im (α⁻¹ dα)` of `α` around the circle; the connection form
-does not contribute. -/
+/-- *The flux of the cutoff current through a disc.* For fields on the plane such that
+$`\chi(|\alpha|^2) = 1` on the boundary circle of a closed disc, the integral of the cutoff current
+over the disc is the winding integral $`\oint \operatorname{Im}(\alpha^{-1} d\alpha)` of {lean}`α`
+around the circle; the connection form does not contribute. -/
 theorem integral_cutoffCurrent_closedBall {α : ℂ → ℂ} {b : ℂ → ℂ [⋀^Fin 1]→L[ℝ] ℝ} {z₀ : ℂ}
     {r : ℝ} (hr : 0 ≤ r) (hα : ContDiff ℝ 2 α) (hb : ContDiff ℝ 1 b) (hχ : ContDiff ℝ 1 χ)
     (hχ₀ : χ =ᶠ[𝓝 0] 0) (hbd : ∀ θ, χ (normSq (α (circleMap z₀ r θ))) = 1) :
@@ -615,14 +691,16 @@ theorem integral_cutoffCurrent_closedBall {α : ℂ → ℂ} {b : ℂ → ℂ [�
 
 /-! ### The cutoff current on a pair of vectors -/
 
-/-- **The cutoff current on a pair of vectors.** For a cutoff `χ` vanishing near `0` and
-differentiable at `s = |α(x)|²`,
+/-- *The cutoff current on a pair of vectors.* For a cutoff {lean}`χ` vanishing near $`0` and
+differentiable at $`s = |\alpha(x)|^2`,
 
-`Θ(v, w) = (1 - χ(s)) i F_a(v, w) + 2 χ'(s) Im (conj (∇_v α) ∇_w α)`,
+$`\Theta(v, w) = (1 - \chi(s)) i F_a(v, w) + 2 \chi'(s) \operatorname{Im}(\overline{\nabla_v \alpha} \nabla_w \alpha)`,
 
-where `i F_a = -db`. Away from the zeros of `α` the second term is `χ'(s) ds ∧ τ`, with
-`ds = 2 Re (conj α ∇_a α)` and `τ = Im (conj α ∇_a α) / s`; near the zeros of `α` it vanishes and
-`Θ = i F_a`. The identity holds at every point, including the zeros of `α`. -/
+where $`i F_a = -db`. Away from the zeros of {lean}`α` the second term is $`\chi'(s) ds \land \tau`,
+with $`ds = 2 \operatorname{Re}(\overline{\alpha} \nabla_a \alpha)` and
+$`\tau = \operatorname{Im}(\overline{\alpha} \nabla_a \alpha) / s`; near the zeros of {lean}`α` it
+vanishes and $`\Theta = i F_a`. The identity holds at every point, including the zeros of {lean}`α`.
+-/
 theorem cutoffCurrent_apply_pair (hα : ContDiffAt ℝ 2 α x) (hb : DifferentiableAt ℝ b x)
     (hχ : DifferentiableAt ℝ χ (normSq (α x))) (hχ₀ : χ =ᶠ[𝓝 0] 0) (v w : E) :
     cutoffCurrent χ b α x ![v, w] =
@@ -666,10 +744,10 @@ theorem cutoffCurrent_apply_pair (hα : ContDiffAt ℝ 2 α x) (hb : Differentia
     rw [normSq_apply]
     ring
 
-/-- **Convergence of cutoff currents.** If `C²` sections `α i` and differentiable connection forms
-`b i` converge locally uniformly to `α₀` and `b₀`, together with the derivatives `dα i` and the
-exterior derivatives `db i`, then their cutoff currents on a fixed pair of vectors converge
-locally uniformly, for a `C¹` cutoff vanishing near `0`. -/
+/-- *Convergence of cutoff currents.* If $`C^2` sections $`\alpha i` and differentiable connection
+forms $`b(i)` converge locally uniformly to {lean}`α₀` and {lean}`b₀`, together with the derivatives
+$`d(\alpha(i))` and the exterior derivatives $`\operatorname{db}(i)`, then their cutoff currents on
+a fixed pair of vectors converge locally uniformly, for a $`C^1` cutoff vanishing near $`0`. -/
 theorem tendstoLocallyUniformly_cutoffCurrent_apply {ι : Type*} {l : Filter ι}
     {b : ι → E → E [⋀^Fin 1]→L[ℝ] ℝ} {α : ι → E → ℂ} {b₀ : E → E [⋀^Fin 1]→L[ℝ] ℝ}
     {α₀ : E → ℂ} (hα : ∀ i, ContDiff ℝ 2 (α i))
@@ -716,10 +794,11 @@ theorem tendstoLocallyUniformly_cutoffCurrent_apply {ι : Type*} {l : Filter ι}
     fun p ↦ ?_
   exact (hform (hα p.1) (hb p.1) p.2).symm
 
-/-! ### The phase form weighted by `|α|²` -/
+/-! ### The phase form weighted by $`|\alpha|^2` -/
 
-/-- **The cutoff phase form for `χ = id`** is `|α|² τ = Im (conj α ∇_a α)`, at every point,
-including the zeros of `α`, where both sides vanish. -/
+/-- *The cutoff phase form for $`\chi = id`* is
+$`|\alpha|^2 \tau = \operatorname{Im}(\overline{\alpha} \nabla_a \alpha)`, at every point, including
+the zeros of {lean}`α`, where both sides vanish. -/
 theorem cutoffPhaseForm_id_apply_eq_im (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) (α : E → ℂ) (x v : E) :
     cutoffPhaseForm id b α x (fun _ ↦ v) = (conj (α x) * covariantDeriv b α x v).im := by
   by_cases h : α x = 0
@@ -728,8 +807,8 @@ theorem cutoffPhaseForm_id_apply_eq_im (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) (�
       covariantPhaseForm_apply_eq_div h, id, smul_eq_mul]
     field_simp [(normSq_pos.2 h).ne']
 
-/-- `|α|² τ = Im (conj α dα) + |α|² b`: the two summands are as regular as `dα` and `b`, also
-across the zeros of `α`. -/
+/-- $`|\alpha|^2 \tau = \operatorname{Im}(\overline{\alpha} d\alpha) + |\alpha|^2 b`: the two
+summands are as regular as $`d\alpha` and {lean}`b`, also across the zeros of {lean}`α`. -/
 private theorem cutoffPhaseForm_id_eq (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) (α : E → ℂ) :
     cutoffPhaseForm id b α =
       (fun y ↦ imOneForm (conj (α y) • fderiv ℝ α y)) + (fun y ↦ normSq (α y)) • b := by
@@ -743,8 +822,8 @@ private theorem cutoffPhaseForm_id_eq (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) (α
     ofReal_re, ofReal_im]
   ring
 
-/-- The phase form weighted by `|α|²` is `C^n` at `x` when `α` is `C^(n + 1)` and `b` is `C^n`
-at `x`, also at the zeros of `α`. -/
+/-- The phase form weighted by $`|\alpha|^2` is $`C^n` at {lean}`x` when {lean}`α` is $`C^{n + 1}`
+and {lean}`b` is $`C^n` at {lean}`x`, also at the zeros of {lean}`α`. -/
 theorem contDiffAt_cutoffPhaseForm_id {n : WithTop ℕ∞} (hα : ContDiffAt ℝ (n + 1) α x)
     (hb : ContDiffAt ℝ n b x) : ContDiffAt ℝ n (cutoffPhaseForm id b α) x := by
   rw [cutoffPhaseForm_id_eq]
@@ -756,18 +835,19 @@ theorem contDiffAt_cutoffPhaseForm_id {n : WithTop ℕ∞} (hα : ContDiffAt ℝ
     exact (contDiff_norm_sq ℝ).contDiffAt.comp x hα'
   exact (imOneForm.contDiff.contDiffAt.comp x (hc.smul (hα.fderiv_right le_rfl))).add (hs.smul hb)
 
-/-- The phase form weighted by `|α|²` is `C^n` when `α` is `C^(n + 1)` and `b` is `C^n`. -/
+/-- The phase form weighted by $`|\alpha|^2` is $`C^n` when {lean}`α` is $`C^{n + 1}` and {lean}`b`
+is $`C^n`. -/
 theorem contDiff_cutoffPhaseForm_id {n : WithTop ℕ∞} (hα : ContDiff ℝ (n + 1) α)
     (hb : ContDiff ℝ n b) : ContDiff ℝ n (cutoffPhaseForm id b α) :=
   contDiff_iff_contDiffAt.2 fun _ ↦ contDiffAt_cutoffPhaseForm_id hα.contDiffAt hb.contDiffAt
 
-/-- **The differential of the phase form weighted by `|α|²`.** For `α` that is `C²` and `b`
-differentiable at `x`,
+/-- *The differential of the phase form weighted by $`|\alpha|^2`.* For {lean}`α` that is $`C^2` and
+{lean}`b` differentiable at {lean}`x`,
 
-`d(|α|² τ)(v, w) = 2 Im (conj (∇_v α) ∇_w α) + |α|² db(v, w)`,
+$`d(|\alpha|^2 \tau)(v, w) = 2 \operatorname{Im}(\overline{\nabla_v \alpha} \nabla_w \alpha) + |\alpha|^2 db(v, w)`,
 
-at every point, including the zeros of `α`. This is the formula of `cutoffCurrent_apply_pair`
-for `χ = id`, which does not vanish near `0`. -/
+at every point, including the zeros of {lean}`α`. This is the formula of
+{name}`cutoffCurrent_apply_pair` for $`\chi = id`, which does not vanish near $`0`. -/
 theorem extDeriv_cutoffPhaseForm_id_apply_pair (hα : ContDiffAt ℝ 2 α x)
     (hb : DifferentiableAt ℝ b x) (v w : E) :
     extDeriv (cutoffPhaseForm id b α) x ![v, w] =
@@ -804,27 +884,27 @@ theorem extDeriv_cutoffPhaseForm_id_apply_pair (hα : ContDiffAt ℝ 2 α x)
 
 /-! ### The modulus potential -/
 
-/-- The modulus potential `H(s) = ∫₁ˢ χ(t) / t dt`, normalized by `H(1) = 0`. When `χ` is
-continuous and vanishes near `0` it is a primitive of `χ(s) / s`
-(`hasDerivAt_modulusPotential`). -/
+/-- The modulus potential $`H(s) = \int_1^s \chi(t) / t \, dt`, normalized by $`H(1) = 0`. When
+{lean}`χ` is continuous and vanishes near $`0` it is a primitive of $`\chi(s) / s`
+({forward}`hasDerivAt_modulusPotential`). -/
 def modulusPotential (χ : ℝ → ℝ) (s : ℝ) : ℝ :=
   ∫ t in (1 : ℝ)..s, χ t / t
 
-/-- The modulus potential vanishes at `1`. -/
+/-- The modulus potential vanishes at $`1`. -/
 @[simp]
 theorem modulusPotential_one (χ : ℝ → ℝ) : modulusPotential χ 1 = 0 :=
   intervalIntegral.integral_same
 
-/-- The modulus potential is a primitive of `χ(s) / s` on all of `ℝ`, for a continuous cutoff
-vanishing near `0`. At `s = 0` the derivative is `0`, which is `χ(0) / 0` in Lean. -/
+/-- The modulus potential is a primitive of $`\chi(s) / s` on all of $`\mathbb{R}`, for a continuous
+cutoff vanishing near $`0`. At $`s = 0` the derivative is $`0`, which is $`\chi(0) / 0` in Lean. -/
 theorem hasDerivAt_modulusPotential (hχ : Continuous χ) (hχ₀ : χ =ᶠ[𝓝 0] 0) (s : ℝ) :
     HasDerivAt (modulusPotential χ) (χ s / s) s :=
   let hcont := hχ.div_id_of_eventuallyEq_zero hχ₀
   intervalIntegral.integral_hasDerivAt_right (hcont.intervalIntegrable _ _)
     hcont.aestronglyMeasurable.stronglyMeasurableAtFilter hcont.continuousAt
 
-/-- The modulus potential of a `Cⁿ` cutoff vanishing near `0` is `Cⁿ⁺¹`, since its derivative
-`χ(s) / s` is `Cⁿ`. -/
+/-- The modulus potential of a $`C^n` cutoff vanishing near $`0` is $`C^{n+1}`, since its derivative
+$`\chi(s) / s` is $`C^n`. -/
 theorem contDiff_modulusPotential_of_contDiff {n : ℕ∞} (hχ : ContDiff ℝ n χ)
     (hχ₀ : χ =ᶠ[𝓝 0] 0) : ContDiff ℝ (n + 1) (modulusPotential χ) := by
   have hH := hasDerivAt_modulusPotential hχ.continuous hχ₀
@@ -838,13 +918,13 @@ theorem contDiff_modulusPotential_of_contDiff {n : ℕ∞} (hχ : ContDiff ℝ n
   refine contDiff_succ_iff_deriv.2 ⟨fun t ↦ (hH t).differentiableAt, by simp, ?_⟩
   rwa [show deriv (modulusPotential χ) = fun t ↦ χ t / t from funext fun t ↦ (hH t).deriv]
 
-/-- The modulus potential of a continuous cutoff vanishing near `0` is `C¹`. -/
+/-- The modulus potential of a continuous cutoff vanishing near $`0` is $`C^1`. -/
 theorem contDiff_modulusPotential (hχ : Continuous χ) (hχ₀ : χ =ᶠ[𝓝 0] 0) :
     ContDiff ℝ 1 (modulusPotential χ) := by
   simpa using contDiff_modulusPotential_of_contDiff (n := 0) (contDiff_zero.2 hχ) hχ₀
 
-/-- **The modulus potential above the threshold.** If `c < 1` and `χ = 1` on `(c, ∞)`, then
-`H(s) = log s` for every `s > max c 0`. -/
+/-- *The modulus potential above the threshold.* If $`c < 1` and $`\chi = 1` on $`(c, \infty)`, then
+$`H(s) = \log s` for every {lean}`s > max c 0`. -/
 theorem modulusPotential_eq_log {c s : ℝ} (hc : c < 1) (hχ : EqOn χ 1 (Ioi c)) (hs : c < s)
     (hs₀ : 0 < s) : modulusPotential χ s = Real.log s := by
   -- Every point between `1` and `s` lies above `c`, where `χ = 1`.
@@ -852,7 +932,7 @@ theorem modulusPotential_eq_log {c s : ℝ} (hc : c < 1) (hχ : EqOn χ 1 (Ioi c
   rw [modulusPotential, intervalIntegral.integral_congr (g := fun t ↦ t⁻¹) fun t ht ↦ by
     simp [hχ (h₁ t ht)], _root_.integral_inv_of_pos one_pos hs₀, div_one]
 
-/-- The modulus potential is constant near `0`, for a cutoff vanishing near `0`. -/
+/-- The modulus potential is constant near $`0`, for a cutoff vanishing near $`0`. -/
 theorem modulusPotential_eventuallyEq (hχ₀ : χ =ᶠ[𝓝 0] 0) :
     modulusPotential χ =ᶠ[𝓝 0] fun _ ↦ modulusPotential χ 0 := by
   obtain ⟨ε, hε, hzero⟩ := (nhds_basis_Ioo_pos (0 : ℝ)).eventually_iff.1 hχ₀
@@ -873,8 +953,8 @@ theorem modulusPotential_eventuallyEq (hχ₀ : χ =ᶠ[𝓝 0] 0) :
     rw [modulusPotential, modulusPotential, intervalIntegral.integral_undef h,
       intervalIntegral.integral_undef h']
 
-/-- **Pointwise bound on the modulus potential.** If `χ` vanishes on `(0, c)` and `|χ| ≤ 1`, then
-`|H(s)| ≤ |s - 1| / c` for `s ≥ 0`. -/
+/-- *Pointwise bound on the modulus potential.* If {lean}`χ` vanishes on $`(0, c)` and
+$`|\chi| \le 1`, then $`|H(s)| \le |s - 1| / c` for $`s \ge 0`. -/
 theorem abs_modulusPotential_le {c : ℝ} (hc : 0 < c) (hχc : ∀ t, 0 < t → t < c → χ t = 0)
     (hχ₁ : ∀ t, |χ t| ≤ 1) {s : ℝ} (hs : 0 ≤ s) :
     |modulusPotential χ s| ≤ |s - 1| / c := by
@@ -895,19 +975,22 @@ section AlmostComplex
 
 variable [FiniteDimensional ℝ E] (J : AlmostComplexStructure E)
 
-/-- The `J`-antilinear part `∂bar_a α = (∇_a α + i ∇_a α ∘ J) / 2` of the covariant derivative. -/
+/-- The {lean}`J`-antilinear part
+$`\bar\partial_a \alpha = (\nabla_a \alpha + i \nabla_a \alpha \circ J) / 2` of the covariant
+derivative. -/
 def covariantDBar (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) (α : E → ℂ) (x : E) : E →L[ℝ] ℂ :=
   (2⁻¹ : ℂ) • (covariantDeriv b α x +
     I • (covariantDeriv b α x).comp (LinearMap.toContinuousLinearMap J.toLinearMap))
 
-/-- `∂bar_a α` evaluated on a vector. -/
+/-- $`\bar\partial_a \alpha` evaluated on a vector. -/
 @[simp]
 theorem covariantDBar_apply (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) (α : E → ℂ) (x v : E) :
     covariantDBar J b α x v = (covariantDeriv b α x v + I * covariantDeriv b α x (J v)) / 2 := by
   simp [covariantDBar, div_eq_inv_mul, mul_add]
 
-/-- `∂bar_a α` is the complex-antilinear part `TauCeti.complexAntilinearPart` of `∇_a α`, for the
-structure `J` on `E` and multiplication by `I` on `ℂ`. -/
+/-- $`\bar\partial_a \alpha` is the complex-antilinear part {name}`TauCeti.complexAntilinearPart` of
+$`\nabla_a \alpha`, for the structure {lean}`J` on {lean}`E` and multiplication by {name}`I` on
+$`\mathbb{C}`. -/
 theorem coe_covariantDBar_eq_complexAntilinearPart (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) (α : E → ℂ)
     (x : E) :
     ⇑(covariantDBar J b α x) =
@@ -918,7 +1001,8 @@ theorem coe_covariantDBar_eq_complexAntilinearPart (b : E → E [⋀^Fin 1]→L[
     DistribSMul.toLinearMap_apply, smul_eq_mul, real_smul, ofReal_inv, ofReal_ofNat]
   ring
 
-/-- `∂bar_a α` is `J`-antilinear: `∂bar_a α (J v) = -i ∂bar_a α v`. -/
+/-- $`\bar\partial_a \alpha` is {lean}`J`-antilinear:
+$`\bar\partial_a \alpha(J v) = -i \, \bar\partial_a \alpha(v)`. -/
 theorem covariantDBar_apply_apply (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) (α : E → ℂ) (x v : E) :
     covariantDBar J b α x (J v) = -I * covariantDBar J b α x v := by
   have hI : DistribSMul.toLinearMap ℝ ℂ I ∘ₗ DistribSMul.toLinearMap ℝ ℂ I = -LinearMap.id := by
@@ -929,8 +1013,10 @@ theorem covariantDBar_apply_apply (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) (α : E
   rw [← coe_covariantDBar_eq_complexAntilinearPart, DistribSMul.toLinearMap_apply] at h
   rw [h, smul_eq_mul, neg_mul]
 
-/-- `∂_a α = ∇_a α - ∂bar_a α` is the complex-linear part `TauCeti.complexLinearPart` of
-`∇_a α`, for the structure `J` on `E` and multiplication by `I` on `ℂ`. -/
+/-- $`\partial_a \alpha = \nabla_a \alpha - \bar\partial_a \alpha` is the complex-linear part
+{name}`TauCeti.complexLinearPart` of $`\nabla_a \alpha`, for the structure {lean}`J` on {lean}`E`
+and multiplication by {name}`I` on $`\mathbb{C}`.
+-/
 theorem coe_covariantDeriv_sub_covariantDBar_eq_complexLinearPart (b : E → E [⋀^Fin 1]→L[ℝ] ℝ)
     (α : E → ℂ) (x : E) :
     ((covariantDeriv b α x - covariantDBar J b α x : E →L[ℝ] ℂ) : E →ₗ[ℝ] ℂ) =
@@ -942,8 +1028,8 @@ theorem coe_covariantDeriv_sub_covariantDBar_eq_complexLinearPart (b : E → E [
     ofReal_ofNat]
   ring
 
-/-- The `J`-linear part `∂_a α = ∇_a α - ∂bar_a α` of the covariant derivative is `J`-linear:
-`∂_a α (J v) = i ∂_a α v`. -/
+/-- The {lean}`J`-linear part $`\partial_a \alpha = \nabla_a \alpha - \bar\partial_a \alpha` of the
+covariant derivative is {lean}`J`-linear: $`\partial_a \alpha(J v) = i \, \partial_a \alpha(v)`. -/
 theorem covariantDeriv_sub_covariantDBar_isComplexLinear (b : E → E [⋀^Fin 1]→L[ℝ] ℝ)
     (α : E → ℂ) (x : E) :
     IsComplexLinear J.toLinearMap (DistribSMul.toLinearMap ℝ ℂ I)
@@ -951,8 +1037,8 @@ theorem covariantDeriv_sub_covariantDBar_isComplexLinear (b : E → E [⋀^Fin 1
   rw [coe_covariantDeriv_sub_covariantDBar_eq_complexLinearPart]
   exact isComplexLinear_complexLinearPart J.square_neg Complex.toLinearMap_I_comp_toLinearMap_I _
 
-/-- `∂bar_a α` vanishes at `x` exactly when the covariant derivative `∇_a α` is complex linear
-there, `∇_a α (J v) = i ∇_a α v`. -/
+/-- $`\bar\partial_a \alpha` vanishes at {lean}`x` exactly when the covariant derivative
+$`\nabla_a \alpha` is complex linear there, $`\nabla_a \alpha(J v) = i \, \nabla_a \alpha(v)`. -/
 theorem covariantDBar_eq_zero_iff (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) (α : E → ℂ) (x : E) :
     covariantDBar J b α x = 0 ↔ ∀ v, covariantDeriv b α x (J v) = I * covariantDeriv b α x v := by
   refine ⟨fun h v ↦ ?_, fun h ↦ ContinuousLinearMap.ext fun v ↦ ?_⟩
@@ -962,8 +1048,9 @@ theorem covariantDBar_eq_zero_iff (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) (α : E
   · simp only [covariantDBar_apply, h v, zero_apply]
     linear_combination covariantDeriv b α x v * I_sq / 2
 
-/-- For an almost complex structure `J`, the failure `∇_a α ∘ J - i ∇_a α` of `∇_a α` to intertwine
-`J` with `i` is `-2 i ∂bar_a α`. -/
+/-- For an almost complex structure {lean}`J`, the failure
+$`\nabla_a \alpha \circ J - i \nabla_a \alpha` of $`\nabla_a \alpha` to intertwine {lean}`J` with
+$`i` is $`-2 i \bar\partial_a \alpha`. -/
 theorem covariantDeriv_comp_sub_I_smul_eq (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) (α : E → ℂ) (x : E) :
     (covariantDeriv b α x).comp (LinearMap.toContinuousLinearMap J.toLinearMap) -
         I • covariantDeriv b α x = (-2 * I) • covariantDBar J b α x := by
@@ -972,10 +1059,11 @@ theorem covariantDeriv_comp_sub_I_smul_eq (b : E → E [⋀^Fin 1]→L[ℝ] ℝ)
     LinearMap.coe_toContinuousLinearMap', _root_.smul_apply, smul_eq_mul, covariantDBar_apply]
   linear_combination covariantDeriv b α x (J v) * I_sq
 
-/-- **The defect of `∇_a α` for a structure near `J`.** For a continuous real-linear map `L` and an
-almost complex structure `J`,
+/-- *The defect of $`\nabla_a \alpha` for a structure near {lean}`J`.* For a continuous real-linear
+map {lean}`L` and an almost complex structure {lean}`J`,
 
-`‖∇_a α ∘ L - i ∇_a α‖ ≤ 2 ‖∂bar_a α‖ + ‖∇_a α‖ ‖L - J‖`. -/
+$`\|\nabla_a \alpha \circ L - i \nabla_a \alpha\| \le 2 \|\bar\partial_a \alpha\| + \|\nabla_a \alpha\| \|L - J\|`.
+-/
 theorem norm_covariantDeriv_comp_sub_I_smul_le (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) (α : E → ℂ) (x : E)
     (L : E →L[ℝ] E) :
     ‖(covariantDeriv b α x).comp L - I • covariantDeriv b α x‖ ≤
@@ -991,9 +1079,11 @@ theorem norm_covariantDeriv_comp_sub_I_smul_le (b : E → E [⋀^Fin 1]→L[ℝ]
   refine (norm_add_le _ _).trans (add_le_add ?_ (ContinuousLinearMap.opNorm_comp_le _ _))
   rw [norm_smul, norm_mul, norm_neg, Complex.norm_two, norm_I, mul_one]
 
-/-- **Naturality of `∂bar_a α`.** If the derivative of `f` at `y` intertwines a structure `J'` on
-`F` with `J`, then `∂bar_a α` of the pulled-back pair `(f^* b, α ∘ f)` at `y` is `∂bar_a α` of
-`(b, α)` at `f y` composed with the derivative of `f`. -/
+/-- *Naturality of $`\bar\partial_a \alpha`.* If the derivative of {lean}`f` at {lean}`y`
+intertwines a structure {lean}`J'` on {lean}`F` with {lean}`J`, then $`\bar\partial_a \alpha` of the
+pulled-back pair $`(f^* b, \alpha \circ f)` at {lean}`y` is $`\bar\partial_a \alpha` of
+$`(b, \alpha)` at {lean}`f y` composed with the derivative of {lean}`f`.
+-/
 theorem covariantDBar_comp {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [FiniteDimensional ℝ F] (J' : AlmostComplexStructure F) {f : F → E} {y : F}
     (hα : DifferentiableAt ℝ α (f y)) (hf : DifferentiableAt ℝ f y)
@@ -1003,8 +1093,8 @@ theorem covariantDBar_comp {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F
   ext v
   simp [covariantDeriv_comp hα hf, hJ]
 
-/-- If `J` preserves the norm, then `‖∂_a α‖ ≤ ‖∇_a α‖`, since
-`∂_v α = (∇_v α - i ∇_{J v} α) / 2`. -/
+/-- If {lean}`J` preserves the norm, then $`\|\partial_a \alpha\| \le \|\nabla_a \alpha\|`, since
+$`\partial_v \alpha = (\nabla_v \alpha - i \nabla_{J v} \alpha) / 2`. -/
 theorem norm_covariantDeriv_sub_covariantDBar_le (hJ : ∀ v, ‖J v‖ = ‖v‖)
     (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) (α : E → ℂ) (x : E) :
     ‖covariantDeriv b α x - covariantDBar J b α x‖ ≤ ‖covariantDeriv b α x‖ := by
@@ -1026,8 +1116,9 @@ theorem norm_covariantDeriv_sub_covariantDBar_le (hJ : ∀ v, ‖J v‖ = ‖v�
     _ = ‖covariantDeriv b α x‖ * ‖v‖ := by ring
 
 omit J in
-/-- `∂bar_a α` of a `C¹` section for a continuous connection form, taken at each point `x` for the
-structure `J x` of a continuous family of almost complex structures, is continuous. -/
+/-- $`\bar\partial_a \alpha` of a $`C^1` section for a continuous connection form, taken at each
+point $`x` for the structure $`J(x)` of a continuous family of almost complex structures, is
+continuous. -/
 theorem continuous_covariantDBar_of_continuous {J : E → AlmostComplexStructure E}
     (hJ : Continuous fun x ↦ LinearMap.toContinuousLinearMap (J x).toLinearMap)
     {b : E → E [⋀^Fin 1]→L[ℝ] ℝ} (hα : ContDiff ℝ 1 α) (hb : Continuous b) :
@@ -1036,12 +1127,13 @@ theorem continuous_covariantDBar_of_continuous {J : E → AlmostComplexStructure
   unfold covariantDBar
   fun_prop
 
-/-- `∂bar_a α` of a `C¹` section for a continuous connection form is continuous. -/
+/-- $`\bar\partial_a \alpha` of a $`C^1` section for a continuous connection form is continuous. -/
 theorem continuous_covariantDBar {b : E → E [⋀^Fin 1]→L[ℝ] ℝ} (hα : ContDiff ℝ 1 α)
     (hb : Continuous b) : Continuous (covariantDBar J b α) :=
   continuous_covariantDBar_of_continuous (J := fun _ ↦ J) continuous_const hα hb
 
-/-- The correction one-form `E = 2 χ(|α|²) Re (α⁻¹ ∂bar_a α) ∘ J`. -/
+/-- The correction one-form
+$`E = 2 \chi(|\alpha|^2) \operatorname{Re}(\alpha^{-1} \bar\partial_a \alpha) \circ J`. -/
 def cutoffDBarForm (χ : ℝ → ℝ) (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) (α : E → ℂ) (x : E) :
     E [⋀^Fin 1]→L[ℝ] ℝ :=
   ofSubsingletonLIE (0 : Fin 1) ((2 * χ (normSq (α x))) •
@@ -1056,7 +1148,8 @@ theorem cutoffDBarForm_apply (χ : ℝ → ℝ) (b : E → E [⋀^Fin 1]→L[ℝ
       2 * χ (normSq (α x)) * ((α x)⁻¹ * covariantDBar J b α x (J (v 0))).re := by
   simp [cutoffDBarForm]
 
-/-- Since `∂bar_a α` is `J`-antilinear, `E = 2 χ(|α|²) Im (α⁻¹ ∂bar_a α)`. -/
+/-- Since $`\bar\partial_a \alpha` is {lean}`J`-antilinear,
+$`E = 2 \chi(|\alpha|^2) \operatorname{Im}(\alpha^{-1} \bar\partial_a \alpha)`. -/
 theorem cutoffDBarForm_apply_eq_im (χ : ℝ → ℝ) (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) (α : E → ℂ)
     (x : E) (v : Fin 1 → E) :
     cutoffDBarForm J χ b α x v =
@@ -1066,10 +1159,12 @@ theorem cutoffDBarForm_apply_eq_im (χ : ℝ → ℝ) (b : E → E [⋀^Fin 1]�
   simp only [mul_re, mul_im, neg_re, neg_im, I_re, I_im]
   ring
 
-/-- **The modulus-potential decomposition.** If `χ(0) = 0` and `H` has derivative `χ(s) / s` at
-`s = |α x|²`, then `χ(|α|²) τ = d^c_J H(|α|²) + 2 χ(|α|²) Re (α⁻¹ ∂bar_a α) ∘ J` at `x`. The modulus
-potential `TauCeti.SeibergWitten.modulusPotential χ` has this derivative at every `s` when `χ` is
-continuous and vanishes near `0` (`TauCeti.SeibergWitten.hasDerivAt_modulusPotential`). -/
+/-- *The modulus-potential decomposition.* If $`\chi(0) = 0` and {lean}`H` has derivative
+$`\chi(s) / s` at $`s = |\alpha(x)|^2`, then
+$`\chi(|\alpha|^2) \tau = d^c_J H(|\alpha|^2) + 2 \chi(|\alpha|^2) \operatorname{Re}(\alpha^{-1} \bar\partial_a \alpha) \circ J`
+at {lean}`x`. The modulus potential {lean}`TauCeti.SeibergWitten.modulusPotential χ` has this
+derivative at every $`s` when {lean}`χ` is continuous and vanishes near $`0`
+({name}`TauCeti.SeibergWitten.hasDerivAt_modulusPotential`). -/
 theorem cutoffPhaseForm_eq_twistedDifferential_add {H : ℝ → ℝ}
     (hH : HasDerivAt H (χ (normSq (α x)) / normSq (α x)) (normSq (α x))) (hχ : χ 0 = 0)
     (hα : DifferentiableAt ℝ α x) :
@@ -1099,9 +1194,9 @@ theorem cutoffPhaseForm_eq_twistedDifferential_add {H : ℝ → ℝ}
     rw [normSq_apply]
     ring
 
-/-- **The phase form of a holomorphic section.** At a point where `α` does not vanish and
-`∂bar_a α = 0`, the phase form `τ = Im (α⁻¹ dα) + b` is the twisted differential of `log |α|²`:
-`τ = d^c_J log |α|²`. -/
+/-- *The phase form of a holomorphic section.* At a point where {lean}`α` does not vanish and
+$`\bar\partial_a \alpha = 0`, the phase form $`\tau = \operatorname{Im}(\alpha^{-1} d\alpha) + b` is
+the twisted differential of $`\log |\alpha|^2`: $`\tau = d^c_J \log |\alpha|^2`. -/
 theorem covariantPhaseForm_eq_twistedDifferential_log (hα : DifferentiableAt ℝ α x)
     (h₀ : α x ≠ 0) (hdbar : covariantDBar J b α x = 0) :
     covariantPhaseForm b α x = J.twistedDifferential (fun y ↦ Real.log (‖α y‖ ^ 2)) x := by
@@ -1119,8 +1214,8 @@ theorem covariantPhaseForm_eq_twistedDifferential_log (hα : DifferentiableAt �
   rw [h, hE, add_zero]
   simp_rw [normSq_eq_norm_sq]
 
-/-- **Product rule for `∂bar_a`.** For a second connection form `a' = i b'`,
-`∂bar_a (h α) = α ∂bar_(a - a') h + h ∂bar_(a') α`. -/
+/-- *Product rule for $`\bar\partial_a`.* For a second connection form $`a' = i b'`,
+$`\bar\partial_a (h \alpha) = \alpha \bar\partial_{a - a'} h + h \bar\partial_{a'} \alpha`. -/
 theorem covariantDBar_mul {h : E → ℂ} (b' : E → E [⋀^Fin 1]→L[ℝ] ℝ)
     (hh : DifferentiableAt ℝ h x) (hα : DifferentiableAt ℝ α x) :
     covariantDBar J b (h * α) x =
@@ -1131,8 +1226,9 @@ theorem covariantDBar_mul {h : E → ℂ} (b' : E → E [⋀^Fin 1]→L[ℝ] ℝ
     sub_apply, ofReal_sub]
   ring
 
-/-- **The quotient of two holomorphic sections is holomorphic.** If `∂bar_a (h α') = 0`,
-`∂bar_(a') α' = 0` and `α'` does not vanish at `x`, then `∂bar_(a - a') h = 0` at `x`. -/
+/-- *The quotient of two holomorphic sections is holomorphic.* If $`\bar\partial_a (h \alpha') = 0`,
+$`\bar\partial_{a'} \alpha' = 0` and {lean}`α'` does not vanish at {lean}`x`, then
+$`\bar\partial_{a - a'} h = 0` at {lean}`x`. -/
 theorem covariantDBar_sub_eq_zero_of_mul {h α' : E → ℂ} {b' : E → E [⋀^Fin 1]→L[ℝ] ℝ}
     (hh : DifferentiableAt ℝ h x) (hα' : DifferentiableAt ℝ α' x) (hx : α' x ≠ 0)
     (hdbar : covariantDBar J b (h * α') x = 0) (hdbar' : covariantDBar J b' α' x = 0) :
@@ -1143,9 +1239,10 @@ theorem covariantDBar_sub_eq_zero_of_mul {h α' : E → ℂ} {b' : E → E [⋀^
     zero_apply, smul_eq_mul, mul_zero, add_zero] at hv
   exact (mul_eq_zero.1 hv).resolve_left hx
 
-/-- **The quotient of two holomorphic sections is holomorphic everywhere.** If `α = h α'` with
-`h` of class `C¹`, `∂bar_a α = 0` and `∂bar_(a') α' = 0` everywhere, and `α'` is differentiable
-and nonzero on a dense set, then `∂bar_(a - a') h = 0` everywhere, including at the zeros of `α'`.
+/-- *The quotient of two holomorphic sections is holomorphic everywhere.* If $`\alpha = h \alpha'`
+with {lean}`h` of class $`C^1`, $`\bar\partial_a \alpha = 0` and $`\bar\partial_{a'} \alpha' = 0`
+everywhere, and {lean}`α'` is differentiable and nonzero on a dense set, then
+$`\bar\partial_{a - a'} h = 0` everywhere, including at the zeros of {lean}`α'`.
 -/
 theorem covariantDBar_sub_eq_zero_of_dense {h α' : E → ℂ} {b' : E → E [⋀^Fin 1]→L[ℝ] ℝ}
     (hb : Continuous b) (hb' : Continuous b') (hh : ContDiff ℝ 1 h) (hα' : Differentiable ℝ α')
@@ -1155,8 +1252,10 @@ theorem covariantDBar_sub_eq_zero_of_dense {h α' : E → ℂ} {b' : E → E [�
     covariantDBar_sub_eq_zero_of_mul J (hh.differentiable one_ne_zero y) (hα' y) hy
       (hα ▸ hdbar y) (hdbar' y)
 
-/-- **Pointwise bound on the correction form.** If `χ` vanishes on `[0, c)` and `|χ| ≤ 1`, then
-`‖2 χ(|α|²) Re (α⁻¹ ∂bar_a α) ∘ J‖ ≤ (2 / √c) ‖∂bar_a α‖`. -/
+/-- *Pointwise bound on the correction form.* If {lean}`χ` vanishes on $`[0, c)` and
+$`|\chi| \le 1`, then
+$`\|2 \chi(|\alpha|^2) \operatorname{Re}(\alpha^{-1} \bar\partial_a \alpha) \circ J\| \le (2 / \sqrt{c}) \|\bar\partial_a \alpha\|`.
+-/
 theorem norm_cutoffDBarForm_le {c : ℝ} (hc : 0 < c) (hχc : ∀ t, 0 ≤ t → t < c → χ t = 0)
     (hχ₁ : ∀ t, |χ t| ≤ 1) (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) (α : E → ℂ) (x : E) :
     ‖cutoffDBarForm J χ b α x‖ ≤ 2 / √c * ‖covariantDBar J b α x‖ := by
@@ -1189,8 +1288,10 @@ theorem norm_cutoffDBarForm_le {c : ℝ} (hc : 0 < c) (hχc : ∀ t, 0 ≤ t →
 
 /-! ### The cutoff current on complex lines -/
 
-/-- On a complex line `(v, J v)`, `Im (conj (∇_v α) ∇_{J v} α) = |∂_v α|² - |∂bar_v α|²`, where
-`∂_a α = ∇_a α - ∂bar_a α` is the `J`-linear part of the covariant derivative. -/
+/-- On a complex line {lean}`(v, J v)`,
+$`\operatorname{Im}(\overline{\nabla_v \alpha} \nabla_{J v} \alpha) = |\partial_v \alpha|^2 - |\bar\partial_v \alpha|^2`,
+where $`\partial_a \alpha = \nabla_a \alpha - \bar\partial_a \alpha` is the {lean}`J`-linear part of
+the covariant derivative. -/
 theorem im_conj_covariantDeriv_mul_covariantDeriv_apply (b : E → E [⋀^Fin 1]→L[ℝ] ℝ)
     (α : E → ℂ) (x v : E) :
     (conj (covariantDeriv b α x v) * covariantDeriv b α x (J v)).im =
@@ -1200,14 +1301,15 @@ theorem im_conj_covariantDeriv_mul_covariantDeriv_apply (b : E → E [⋀^Fin 1]
     sub_im, add_re, add_im, div_ofNat_re, div_ofNat_im, conj_re, conj_im, I_re, I_im]
   ring
 
-/-- **The cutoff current on a complex line.** For a cutoff `χ` vanishing near `0` and
-differentiable at `s = |α(x)|²`,
+/-- *The cutoff current on a complex line.* For a cutoff {lean}`χ` vanishing near $`0` and
+differentiable at $`s = |\alpha(x)|^2`,
 
-`Θ(v, J v) = (1 - χ(s)) i F_a(v, J v) + 2 χ'(s) (|∂_v α|² - |∂bar_v α|²)`,
+$`\Theta(v, J v) = (1 - \chi(s)) i F_a(v, J v) + 2 \chi'(s) (|\partial_v \alpha|^2 - |\bar\partial_v \alpha|^2)`,
 
-where `i F_a = -db` and `∂_a α = ∇_a α - ∂bar_a α`. In particular, where `α` is covariantly
-`J`-holomorphic, `∂bar_a α = 0`, and `χ` is nondecreasing, the cutoff current is at least
-`(1 - χ(s))` times the curvature on every complex line. -/
+where $`i F_a = -db` and $`\partial_a \alpha = \nabla_a \alpha - \bar\partial_a \alpha`. In
+particular, where {lean}`α` is covariantly {lean}`J`-holomorphic, $`\bar\partial_a \alpha = 0`, and
+{lean}`χ` is nondecreasing, the cutoff current is at least $`(1 - \chi(s))` times the curvature on
+every complex line. -/
 theorem cutoffCurrent_apply_pair_apply (hα : ContDiffAt ℝ 2 α x) (hb : DifferentiableAt ℝ b x)
     (hχ : DifferentiableAt ℝ χ (normSq (α x))) (hχ₀ : χ =ᶠ[𝓝 0] 0) (v : E) :
     cutoffCurrent χ b α x ![v, J v] =
@@ -1217,12 +1319,12 @@ theorem cutoffCurrent_apply_pair_apply (hα : ContDiffAt ℝ 2 α x) (hb : Diffe
             ‖covariantDBar J b α x v‖ ^ 2) := by
   rw [cutoffCurrent_apply_pair hα hb hχ hχ₀, im_conj_covariantDeriv_mul_covariantDeriv_apply]
 
-/-- **Lower bound for the cutoff current on a complex line.** For a cutoff `χ` vanishing near `0`
-with `χ'(s) ≥ 0` at `s = |α(x)|²`,
+/-- *Lower bound for the cutoff current on a complex line.* For a cutoff {lean}`χ` vanishing near
+$`0` with $`\chi'(s) \ge 0` at $`s = |\alpha(x)|^2`,
 
-`Θ(v, J v) ≥ (1 - χ(s)) i F_a(v, J v) - 2 χ'(s) |∂bar_v α|²`,
+$`\Theta(v, J v) \ge (1 - \chi(s)) i F_a(v, J v) - 2 \chi'(s) |\bar\partial_v \alpha|^2`,
 
-where `i F_a = -db`. -/
+where $`i F_a = -db`. -/
 theorem le_cutoffCurrent_apply_pair_apply (hα : ContDiffAt ℝ 2 α x) (hb : DifferentiableAt ℝ b x)
     (hχ : DifferentiableAt ℝ χ (normSq (α x))) (hχ₀ : χ =ᶠ[𝓝 0] 0)
     (hχ' : 0 ≤ deriv χ (normSq (α x))) (v : E) :
@@ -1233,15 +1335,16 @@ theorem le_cutoffCurrent_apply_pair_apply (hα : ContDiffAt ℝ 2 α x) (hb : Di
   have := sq_nonneg ‖covariantDeriv b α x v - covariantDBar J b α x v‖
   nlinarith
 
-/-- **Uniform lower bound for the cutoff current on a complex line.** Suppose that
-`0 ≤ χ(s) ≤ 1` and `0 ≤ χ'(s) ≤ M` at `s = |α(x)|²`, that the curvature satisfies
-`i F_a(v, J v) ≥ -K |v|²` with `K ≥ 0`, where `i F_a = -db`, and that `|∂bar_a α| ≤ D` at `x`. Then
+/-- *Uniform lower bound for the cutoff current on a complex line.* Suppose that
+$`0 \le \chi(s) \le 1` and $`0 \le \chi'(s) \le M` at $`s = |\alpha(x)|^2`, that the curvature
+satisfies $`i F_a(v, J v) \ge -K |v|^2` with $`K \ge 0`, where $`i F_a = -db`, and that
+$`|\bar\partial_a \alpha| \le D` at {lean}`x`. Then
 
-`Θ(v, J v) ≥ -(K + 2 M D²) |v|²`.
+$`\Theta(v, J v) \ge -(K + 2 M D^2) |v|^2`.
 
 In the large-parameter analysis of the Seiberg–Witten equations the curvature bound is the lower
-bound on the Hermitian part of `i F_a` and `D` comes from the Dirac equation, so this bounds the
-negative part of the slices of the cutoff current on `J`-holomorphic discs. -/
+bound on the Hermitian part of $`i F_a` and {lean}`D` comes from the Dirac equation, so this bounds
+the negative part of the slices of the cutoff current on {lean}`J`-holomorphic discs. -/
 theorem neg_mul_le_cutoffCurrent_apply_pair_apply (hα : ContDiffAt ℝ 2 α x)
     (hb : DifferentiableAt ℝ b x) (hχ : DifferentiableAt ℝ χ (normSq (α x)))
     (hχ₀ : χ =ᶠ[𝓝 0] 0) {K M D : ℝ} (hχ₁ : χ (normSq (α x)) ∈ Icc 0 1)
@@ -1264,10 +1367,11 @@ theorem neg_mul_le_cutoffCurrent_apply_pair_apply (hα : ContDiffAt ℝ 2 α x)
     linarith
   linarith
 
-/-- **Lower bound for the slices of the cutoff current on a `J`-holomorphic disc.** If
-`σ : ℂ → E` is `J`-holomorphic at `z`, `dσ (i) = J dσ (1)`, then under the bounds of
-`TauCeti.SeibergWitten.neg_mul_le_cutoffCurrent_apply_pair_apply` at `σ z` the density of the
-pulled-back cutoff current `σ^* Θ` satisfies `(σ^* Θ)(1, i) ≥ -(K + 2 M D²) |dσ (1)|²`. -/
+/-- *Lower bound for the slices of the cutoff current on a {lean}`J`-holomorphic disc.* If
+$`\sigma : \mathbb{C} \to E` is {lean}`J`-holomorphic at {lean}`z`, $`d\sigma(i) = J \, d\sigma(1)`,
+then under the bounds of {name}`TauCeti.SeibergWitten.neg_mul_le_cutoffCurrent_apply_pair_apply` at
+{lean}`σ z` the density of the pulled-back cutoff current $`\sigma^* \Theta` satisfies
+$`(\sigma^* \Theta)(1, i) \ge -(K + 2 M D^2) |d\sigma(1)|^2`. -/
 theorem neg_mul_le_cutoffCurrent_compContinuousLinearMap {σ : ℂ → E} {z : ℂ}
     (hσ : fderiv ℝ σ z I = J (fderiv ℝ σ z 1)) (hα : ContDiffAt ℝ 2 α (σ z))
     (hb : DifferentiableAt ℝ b (σ z)) (hχ : DifferentiableAt ℝ χ (normSq (α (σ z))))
@@ -1285,14 +1389,16 @@ theorem neg_mul_le_cutoffCurrent_compContinuousLinearMap {σ : ℂ → E} {z : �
   rw [compContinuousLinearMap_apply, hv]
   exact neg_mul_le_cutoffCurrent_apply_pair_apply J hα hb hχ hχ₀ hχ₁ hχ' hK hF hD
 
-/-- **Negative mass of the slices of the cutoff current on a `J`-holomorphic disc.** Let
-`σ : ℂ → E` be `J`-holomorphic on a measurable set `s`, and let `χ` be a cutoff vanishing near `0`.
-Suppose that at each `z ∈ s`, with `t = |α(σ z)|²` and `v = dσ (1)`, the cutoff is
-differentiable at `t` with `0 ≤ χ(t) ≤ 1` and `0 ≤ χ'(t) ≤ M`, the curvature satisfies
-`i F_a(v, J v) ≥ -K |v|²` with `K ≥ 0`, where `i F_a = -db`, and `|∂bar_a α| ≤ D` at `σ z`. Then
-the negative part of the density `(σ^* Θ)(1, i)` has integral over `s` at most `K + 2 M D²` times
-the directional energy `∫_s |dσ (1)|²`. This is the area of `σ` on `s` when the norm comes from an
-inner product for which `J` is orthogonal. -/
+/-- *Negative mass of the slices of the cutoff current on a {lean}`J`-holomorphic disc.* Let
+$`\sigma : \mathbb{C} \to E` be {lean}`J`-holomorphic on a measurable set {lean}`s`, and let
+{lean}`χ` be a cutoff vanishing near $`0`. Suppose that at each $`z \in s`, with
+$`t = |\alpha(\sigma(z))|^2` and $`v = d\sigma(1)`, the cutoff is differentiable at $`t` with
+$`0 \le \chi(t) \le 1` and $`0 \le \chi'(t) \le M`, the curvature satisfies
+$`i F_a(v, J v) \ge -K |v|^2` with $`K \ge 0`, where $`i F_a = -db`, and
+$`|\bar\partial_a \alpha| \le D` at $`\sigma z`. Then the negative part of the density
+$`(\sigma^* \Theta)(1, i)` has integral over {lean}`s` at most $`K + 2 M D^2` times the directional
+energy $`\int_s |d\sigma(1)|^2`. This is the area of {lean}`σ` on {lean}`s` when the norm comes from
+an inner product for which {lean}`J` is orthogonal. -/
 theorem integral_negPart_cutoffCurrent_compContinuousLinearMap_le {σ : ℂ → E} {s : Set ℂ}
     (hs : MeasurableSet s) (hα : ∀ z ∈ s, ContDiffAt ℝ 2 α (σ z))
     (hb : ∀ z ∈ s, DifferentiableAt ℝ b (σ z))
@@ -1315,10 +1421,13 @@ theorem integral_negPart_cutoffCurrent_compContinuousLinearMap_le {σ : ℂ → 
   simp only [negPart_def]
   exact sup_le (by linarith) (by positivity)
 
-/-- `Im (conj (∇_{J v} α) ∇_{J w} α) - Im (conj (∇_v α) ∇_w α)
-= -2 Im (conj (∂_v α) ∂bar_w α + conj (∂bar_v α) ∂_w α)`, where `∂_a α = ∇_a α - ∂bar_a α`. The
-anti-`J`-invariant part of `Im (conj (∇_a α) ∇_a α)` only involves the mixed products of `∂_a α`
-with `∂bar_a α`. -/
+/-- The difference
+$`\operatorname{Im}(\overline{\nabla_{J v} \alpha} \nabla_{J w} \alpha) - \operatorname{Im}(\overline{\nabla_v \alpha} \nabla_w \alpha)`
+equals
+$`-2 \operatorname{Im}(\overline{\partial_v \alpha} \bar\partial_w \alpha + \overline{\bar\partial_v \alpha} \partial_w \alpha)`,
+where $`\partial_a \alpha = \nabla_a \alpha - \bar\partial_a \alpha`. The anti-{lean}`J`-invariant
+part of $`\operatorname{Im}(\overline{\nabla_a \alpha} \nabla_a \alpha)` only involves the mixed
+products of $`\partial_a \alpha` with $`\bar\partial_a \alpha`. -/
 theorem im_conj_covariantDeriv_mul_covariantDeriv_apply_sub (b : E → E [⋀^Fin 1]→L[ℝ] ℝ)
     (α : E → ℂ) (x v w : E) :
     (conj (covariantDeriv b α x (J v)) * covariantDeriv b α x (J w)).im -
@@ -1330,12 +1439,13 @@ theorem im_conj_covariantDeriv_mul_covariantDeriv_apply_sub (b : E → E [⋀^Fi
     div_ofNat_im, conj_re, conj_im, I_re, I_im, map_sub]
   ring
 
-/-- **The anti-`J`-invariant part of the cutoff current.** For a cutoff `χ` vanishing near `0` and
-differentiable at `s = |α(x)|²`, the defect of `J`-invariance of `Θ` is that of `(1 - χ(s)) i F_a`,
-where `i F_a = -db`, up to the mixed products of `∂_a α = ∇_a α - ∂bar_a α` with `∂bar_a α`:
+/-- *The anti-{lean}`J`-invariant part of the cutoff current.* For a cutoff {lean}`χ` vanishing near
+$`0` and differentiable at $`s = |\alpha(x)|^2`, the defect of {lean}`J`-invariance of $`\Theta` is
+that of $`(1 - \chi(s)) i F_a`, where $`i F_a = -db`, up to the mixed products of
+$`\partial_a \alpha = \nabla_a \alpha - \bar\partial_a \alpha` with $`\bar\partial_a \alpha`:
 
-`Θ(J v, J w) - Θ(v, w) = (1 - χ(s)) (i F_a(J v, J w) - i F_a(v, w))
-  - 4 χ'(s) Im (conj (∂_v α) ∂bar_w α + conj (∂bar_v α) ∂_w α)`. -/
+$`\Theta(J v, J w) - \Theta(v, w) = (1 - \chi(s)) (i F_a(J v, J w) - i F_a(v, w)) - 4 \chi'(s) \operatorname{Im}(\overline{\partial_v \alpha} \bar\partial_w \alpha + \overline{\bar\partial_v \alpha} \partial_w \alpha)`.
+-/
 theorem cutoffCurrent_apply_pair_apply_sub (hα : ContDiffAt ℝ 2 α x)
     (hb : DifferentiableAt ℝ b x) (hχ : DifferentiableAt ℝ χ (normSq (α x)))
     (hχ₀ : χ =ᶠ[𝓝 0] 0) (v w : E) :
@@ -1349,14 +1459,15 @@ theorem cutoffCurrent_apply_pair_apply_sub (hα : ContDiffAt ℝ 2 α x)
   rw [cutoffCurrent_apply_pair hα hb hχ hχ₀, cutoffCurrent_apply_pair hα hb hχ hχ₀]
   linear_combination 2 * deriv χ (normSq (α x)) * h
 
-/-- **Bound on the anti-`J`-invariant part of the cutoff current.** For a cutoff `χ` vanishing
-near `0` and differentiable at `s = |α(x)|²`, with `i F_a = -db` and `∂_a α = ∇_a α - ∂bar_a α`,
+/-- *Bound on the anti-{lean}`J`-invariant part of the cutoff current.* For a cutoff {lean}`χ`
+vanishing near $`0` and differentiable at $`s = |\alpha(x)|^2`, with $`i F_a = -db` and
+$`\partial_a \alpha = \nabla_a \alpha - \bar\partial_a \alpha`,
 
-`|Θ(J v, J w) - Θ(v, w) - (1 - χ(s)) (i F_a(J v, J w) - i F_a(v, w))|
-  ≤ 8 |χ'(s)| |∂_a α| |∂bar_a α| |v| |w|`.
+$`|\Theta(J v, J w) - \Theta(v, w) - (1 - \chi(s)) (i F_a(J v, J w) - i F_a(v, w))| \le 8 |\chi'(s)| |\partial_a \alpha| |\bar\partial_a \alpha| |v| |w|`.
 
-Where the curvature is nearly `J`-invariant and `|χ'(s)| |∂_a α| |∂bar_a α|` is small, so is the
-anti-`J`-invariant part of `Θ`. -/
+Where the curvature is nearly {lean}`J`-invariant and
+$`|\chi'(s)| |\partial_a \alpha| |\bar\partial_a \alpha|` is small, so is the
+anti-{lean}`J`-invariant part of $`\Theta`. -/
 theorem abs_cutoffCurrent_apply_pair_apply_sub_add_le (hα : ContDiffAt ℝ 2 α x)
     (hb : DifferentiableAt ℝ b x) (hχ : DifferentiableAt ℝ χ (normSq (α x)))
     (hχ₀ : χ =ᶠ[𝓝 0] 0) (v w : E) :

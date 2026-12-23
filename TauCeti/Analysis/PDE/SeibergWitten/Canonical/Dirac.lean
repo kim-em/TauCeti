@@ -9,101 +9,111 @@ public import TauCeti.Analysis.InnerProductSpace.HodgeStar.Contraction
 public import TauCeti.Analysis.PDE.SeibergWitten.Canonical.Line
 import TauCeti.LinearAlgebra.CliffordAlgebra.HalfSpinor
 import TauCeti.LinearAlgebra.CliffordAlgebra.OrthonormalBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dirac operator of the canonical spinor of an almost Hermitian four-manifold
 
-Let `X` be an oriented Riemannian four-manifold with an orthogonal almost complex structure `J`
-inducing the orientation and Kähler form `ω`, and let `u₀` be a unit section of the canonical line
-of `W⁺`, the `-2i`-eigenline of the Clifford action `c₂(ω)`. Taubes's analysis of the
-large-parameter Seiberg–Witten equations uses the canonical connection `A₀` on the determinant
-line, characterized by the property that `∇_{A₀} u₀` has no component along `u₀`, and the identity
+Let $`X` be an oriented Riemannian four-manifold with an orthogonal almost complex structure $`J`
+inducing the orientation and Kähler form $`\omega`, and let $`u_0` be a unit section of the
+canonical line of $`W^+`, the $`-2i`-eigenline of the Clifford action $`c_2(\omega)`. Taubes's
+analysis of the large-parameter Seiberg–Witten equations uses the canonical connection $`A_0` on the
+determinant line, characterized by the property that $`\nabla_{A_0} u_0` has no component along
+$`u_0`, and the identity
 
-`D_{A₀} u₀ = 0`  when `dω = 0`,
+$`D_{A_0} u_0 = 0`  when $`d\omega = 0`,
 
-which makes the Dirac equation `D_A (α u₀ + β) = 0` read `√2 ∂bar_a α = -D_A β`. This file proves
-the pointwise algebra behind that identity, at one point of `X`, with the covariant derivatives
-taken as data. Fix a positively oriented unitary frame `(e₀, e₁, e₂, e₃)`, `J e₀ = e₁` and
-`J e₂ = e₃`, and write `c(v) = ρ (ι Q v)`.
+which makes the Dirac equation $`D_A (\alpha u_0 + \beta) = 0` read
+$`\sqrt{2}\, \bar\partial_a \alpha = -D_A \beta`. This file proves the pointwise algebra behind that
+identity, at one point of $`X`, with the covariant derivatives taken as data. Fix a positively
+oriented unitary frame $`(e_0, e_1, e_2, e_3)`, $`J e_0 = e_1` and $`J e_2 = e_3`, and write
+$`c(v) = \rho(\iota_Q(v))`.
 
-* `θ v = ∇_v ω` is the covariant derivative of the Kähler form for a metric connection. Since `J`
-  is orthogonal and squares to `-1`, `∇_v J` anticommutes with `J`, so each `θ v` is
-  anti-`J`-invariant: `θ v (J a, J b) = -θ v (a, b)`.
-* `u v = ∇_v u₀` is a positive half-spinor. Differentiating `c₂(ω) u₀ = -2i u₀` with a connection
-  compatible with Clifford multiplication gives the Leibniz relation
-  `c₂(θ v) u₀ + c₂(ω) (u v) = -2i u v`. The defining property of `A₀` is `P_α (u v) = 0`.
+* $`\theta v = \nabla_v \omega` is the covariant derivative of the Kähler form for a metric
+  connection. Since $`J` is orthogonal and squares to $`-1`, $`\nabla_v J` anticommutes with $`J`,
+  so each $`\theta v` is anti-$`J`-invariant: $`\theta v (J a, J b) = -\theta v (a, b)`.
+* $`u v = \nabla_v u_0` is a positive half-spinor. Differentiating $`c_2(\omega) u_0 = -2i u_0` with
+  a connection compatible with Clifford multiplication gives the Leibniz relation
+  $`c_2(\theta v) u_0 + c_2(\omega) (u v) = -2i u v`. The defining property of $`A_0` is
+  $`P_{\alpha} (u v) = 0`.
 
-The Leibniz relation determines the `P_β`-component of the derivative, `P_β (u v) = C(iθ v) u₀ / 4`
-(`TauCeti.SeibergWitten.cliffordProjection_neg_apply_eq_smul_cliffordRestriction_apply`), so
-`P_α (u v) = 0` gives `u v = (i / 4) c₂(θ v) u₀`. On the canonical eigenspace, `c₂` of a
-two-form `x` is computed in the frame by
-`c₂(x) u₀ = -i (x₀₁ + x₂₃) u₀ + (x₀₂ - x₁₃ + i (x₀₃ + x₁₂)) c(e₀) c(e₂) u₀`, with
-`xᵢⱼ = x(eᵢ, eⱼ)`
-(`TauCeti.SeibergWitten.bivectorExterior_apply_eq_of_cliffordProjection_apply_eq_self`).
-For anti-`J`-invariant `x` the first coefficient vanishes. Summing `c(e_k) (u e_k)` and
-collecting terms, the Dirac operator `D_{A₀} u₀ = ∑ₖ c(e_k) ∇_{e_k} u₀` is
+The Leibniz relation determines the $`P_{\beta}`-component of the derivative,
+$`P_{\beta} (u v) = C(i\theta v) u_0 / 4`
+({name}`TauCeti.SeibergWitten.cliffordProjection_neg_apply_eq_smul_cliffordRestriction_apply`), so
+$`P_{\alpha} (u v) = 0` gives $`u v = (i / 4) c_2(\theta v) u_0`. On the canonical eigenspace,
+$`c_2` of a two-form $`x` is computed in the frame by
+$`c_2(x) u_0 = -i (x_{01} + x_{23}) u_0 + (x_{02} - x_{13} + i (x_{03} + x_{12})) c(e_0) c(e_2) u_0`,
+with $`x_{ij} = x(e_i, e_j)`
+({forward}`TauCeti.SeibergWitten.bivectorExterior_apply_eq_of_cliffordProjection_apply_eq_self`).
+For anti-$`J`-invariant $`x` the first coefficient vanishes. Summing $`c(e_k) (u e_k)` and
+collecting terms, the Dirac operator $`D_{A_0} u_0 = \sum_k c(e_k) \nabla_{e_k} u_0` is
 
-`D_{A₀} u₀ = (i / 2) ((dω₁₂₃ - i dω₀₂₃) c(e₀) u₀ + (dω₀₁₃ - i dω₀₁₂) c(e₂) u₀)`
+$`D_{A_0} u_0 = (i / 2) ((d\omega_{123} - i\, d\omega_{023}) c(e_0) u_0 + (d\omega_{013} - i\, d\omega_{012}) c(e_2) u_0)`
 
-(`TauCeti.SeibergWitten.sum_ι_apply_eq_of_cliffordProjection_apply_eq_zero`), where
-`dω_abc = θ(e_a)(e_b, e_c) - θ(e_b)(e_a, e_c) + θ(e_c)(e_a, e_b)` is the alternating sum
-`TauCeti.twoVectorAlternatingSum`. For the Levi-Civita connection, which is torsion free, this
-alternating sum is the exterior derivative `dω(e_a, e_b, e_c)`. Since `c(e₀) u₀` and `c(e₂) u₀` are
-orthogonal of norm `‖u₀‖`, this gives `‖D_{A₀} u₀‖ = ‖dω‖ ‖u₀‖ / 2`
-(`TauCeti.SeibergWitten.norm_sum_ι_apply_sq_of_cliffordProjection_apply_eq_zero`). Hence:
+({forward}`TauCeti.SeibergWitten.sum_ι_apply_eq_of_cliffordProjection_apply_eq_zero`), where
+$`d\omega_{abc} = \theta(e_a)(e_b, e_c) - \theta(e_b)(e_a, e_c) + \theta(e_c)(e_a, e_b)` is the
+alternating sum {name}`TauCeti.twoVectorAlternatingSum`. For the Levi-Civita connection, which is
+torsion free, this alternating sum is the exterior derivative $`d\omega(e_a, e_b, e_c)`. Since
+$`c(e_0) u_0` and $`c(e_2) u_0` are orthogonal of norm $`\|u_0\|`, this gives
+$`\|D_{A_0} u_0\| = \|d\omega\| \|u_0\| / 2`
+({forward}`TauCeti.SeibergWitten.norm_sum_ι_apply_sq_of_cliffordProjection_apply_eq_zero`). Hence:
 
-* if `dω = 0`, as on an almost Kähler manifold, then `D_{A₀} u₀ = 0`
-  (`TauCeti.SeibergWitten.sum_ι_apply_eq_zero_of_twoVectorAlternatingSum_eq_zero`);
-* conversely, for `u₀ ≠ 0`, `D_{A₀} u₀` vanishes only where `dω` does
-  (`TauCeti.SeibergWitten.sum_ι_apply_eq_zero_iff_of_cliffordProjection_apply_eq_zero`).
+* if $`d\omega = 0`, as on an almost Kähler manifold, then $`D_{A_0} u_0 = 0`
+  ({forward}`TauCeti.SeibergWitten.sum_ι_apply_eq_zero_of_twoVectorAlternatingSum_eq_zero`);
+* conversely, for $`u_0 \ne 0`, $`D_{A_0} u_0` vanishes only where $`d\omega` does
+  ({forward}`TauCeti.SeibergWitten.sum_ι_apply_eq_zero_iff_of_cliffordProjection_apply_eq_zero`).
 
-No integrability of `J` is used: the intrinsic torsion `∇ω` of a non-Kähler almost Kähler
-structure is nonzero, and only its alternation `dω` enters `D_{A₀} u₀`.
+No integrability of $`J` is used: the intrinsic torsion $`\nabla\omega` of a non-Kähler almost
+Kähler structure is nonzero, and only its alternation $`d\omega` enters $`D_{A_0} u_0`.
 
-The bundle-level construction of `A₀` and `u₀`, and the identification of `θ` and `u` with
-covariant derivatives on an actual manifold, are not done here.
+The bundle-level construction of $`A_0` and $`u_0`, and the identification of $`\theta` and $`u`
+with covariant derivatives on an actual manifold, are not done here.
 
-The last part proves the same vanishing without a frame, for an arbitrary Hermitian Clifford
-module. Let `ψ'ₖ` be positive half-spinors satisfying the differentiated eigenvalue equations
-`C(iω'ₖ) ψ + C(iω) ψ'ₖ = 2 ψ'ₖ` for self-dual two-vectors `ω'ₖ`, and `P_β = 1 - P_α`. For a
-positive spinor `ψ`, a vector `v` and a self-dual `β`, Clifford multiplication satisfies
-`c(v) c₂(β) ψ = -2 c(v ⌟ β) ψ`
-(`Orientation.ι_apply_bivectorExterior_apply_of_hodgeStar_eq_self`), so
+The last part proves the same vanishing without a frame, for an arbitrary Hermitian Clifford module.
+Let $`\psi'_k` be positive half-spinors satisfying the differentiated eigenvalue equations
+$`C(i\omega'_k) \psi + C(i\omega) \psi'_k = 2 \psi'_k` for self-dual two-vectors $`\omega'_k`, and
+$`P_{\beta} = 1 - P_{\alpha}`. For a positive spinor $`\psi`, a vector $`v` and a self-dual
+$`\beta`, Clifford multiplication satisfies $`c(v) c_2(\beta) \psi = -2 c(v \lrcorner \beta) \psi`
+({name}`Orientation.ι_apply_bivectorExterior_apply_of_hodgeStar_eq_self`), so
 
-`∑ₖ c(vₖ) P_β ψ'ₖ = -(i / 2) c(∑ₖ vₖ ⌟ ω'ₖ) ψ`
+$`\sum_k c(v_k) P_{\beta} \psi'_k = -(i / 2) c(\sum_k v_k \lrcorner \omega'_k) \psi`
 
-(`TauCeti.SeibergWitten.sum_ι_apply_cliffordProjection_neg_apply`). In dimension four, if
-`∑ₖ vₖ ∧ ω'ₖ` vanishes then so does `∑ₖ vₖ ⌟ ω'ₖ`
-(`Orientation.sum_twoVectorContraction_eq_zero_of_hodgeStar_eq_self`), and then the sum vanishes
-(`TauCeti.SeibergWitten.sum_ι_apply_cliffordProjection_neg_apply_eq_zero`). When `ω` is self-dual,
-`W⁺` has complex dimension two and `u₀` is a unit spinor with `P_α u₀ = u₀`, `P_α` and `P_β` are
-the orthogonal projections onto the canonical line `ℂ u₀` and its complement:
-`P_β ψ' = ψ' - ⟪u₀, ψ'⟫ u₀`. For an orthonormal frame `vₖ = eₖ`, `ψ'ₖ = ∇_{eₖ} u₀` and
-`ω'ₖ = ∇_{eₖ} ω`, the sum is then `D_{A₀} u₀`, the vector `∑ₖ eₖ ⌟ ∇_{eₖ} ω` is `-d*ω`, and the
-hypothesis is `dω = 0` (`TauCeti.SeibergWitten.sum_ι_apply_sub_inner_smul_eq_zero`).
+({forward}`TauCeti.SeibergWitten.sum_ι_apply_cliffordProjection_neg_apply`). In dimension four, if
+$`\sum_k v_k \wedge \omega'_k` vanishes then so does $`\sum_k v_k \lrcorner \omega'_k`
+({name}`Orientation.sum_twoVectorContraction_eq_zero_of_hodgeStar_eq_self`), and then the sum
+vanishes ({forward}`TauCeti.SeibergWitten.sum_ι_apply_cliffordProjection_neg_apply_eq_zero`). When
+$`\omega` is self-dual, $`W^+` has complex dimension two and $`u_0` is a unit spinor with
+$`P_{\alpha} u_0 = u_0`, $`P_{\alpha}` and $`P_{\beta}` are the orthogonal projections onto the
+canonical line $`\mathbb{C} u_0` and its complement:
+$`P_{\beta} \psi' = \psi' - \langle u_0, \psi' \rangle u_0`. For an orthonormal frame $`v_k = e_k`,
+$`\psi'_k = \nabla_{e_k} u_0` and $`\omega'_k = \nabla_{e_k} \omega`, the sum is then
+$`D_{A_0} u_0`, the vector $`\sum_k e_k \lrcorner \nabla_{e_k} \omega` is $`-d\cdot\omega`, and the
+hypothesis is $`d\omega = 0` ({forward}`TauCeti.SeibergWitten.sum_ι_apply_sub_inner_smul_eq_zero`).
 
 ## Main results
 
-* `TauCeti.SeibergWitten.bivectorExterior_apply_eq_of_cliffordProjection_apply_eq_self`: the frame
-  formula for `c₂(x) u₀`.
-* `TauCeti.SeibergWitten.sum_ι_apply_eq_of_cliffordProjection_apply_eq_zero`: `D_{A₀} u₀` in terms
-  of `dω`.
-* `TauCeti.SeibergWitten.sum_ι_apply_eq_zero_of_twoVectorAlternatingSum_eq_zero`:
-  `D_{A₀} u₀ = 0` when `dω = 0`.
-* `TauCeti.SeibergWitten.sum_ι_apply_eq_zero_of_ι_apply_add_ι_apply_eq`: the same in terms of the
-  vector form `c(J v) u₀ = i c(v) u₀` of the canonical line and of its derivative, the form in
-  which the bundle-level identity produces its data.
-* `TauCeti.SeibergWitten.sum_ι_apply_cliffordProjection_neg_apply`: without a frame,
-  `∑ₖ c(vₖ) P_β ψ'ₖ = -(i / 2) c(∑ₖ vₖ ⌟ ω'ₖ) ψ`.
-* `TauCeti.SeibergWitten.sum_ι_apply_cliffordProjection_neg_apply_eq_zero` and, on a spin module,
-  `TauCeti.SeibergWitten.sum_ι_apply_sub_inner_smul_eq_zero`: it vanishes when
-  `∑ₖ vₖ ∧ ω'ₖ = 0`.
+* {forward}`TauCeti.SeibergWitten.bivectorExterior_apply_eq_of_cliffordProjection_apply_eq_self`:
+  the frame formula for $`c_2(x) u_0`.
+* {forward}`TauCeti.SeibergWitten.sum_ι_apply_eq_of_cliffordProjection_apply_eq_zero`:
+  $`D_{A_0} u_0` in terms of $`d\omega`.
+* {forward}`TauCeti.SeibergWitten.sum_ι_apply_eq_zero_of_twoVectorAlternatingSum_eq_zero`:
+  $`D_{A_0} u_0 = 0` when $`d\omega = 0`.
+* {forward}`TauCeti.SeibergWitten.sum_ι_apply_eq_zero_of_ι_apply_add_ι_apply_eq`: the same in terms
+  of the vector form $`c(J v) u_0 = i c(v) u_0` of the canonical line and of its derivative, the
+  form in which the bundle-level identity produces its data.
+* {forward}`TauCeti.SeibergWitten.sum_ι_apply_cliffordProjection_neg_apply`: without a frame,
+  $`\sum_k c(v_k) P_{\beta} \psi'_k = -(i / 2) c(\sum_k v_k \lrcorner \omega'_k) \psi`.
+* {forward}`TauCeti.SeibergWitten.sum_ι_apply_cliffordProjection_neg_apply_eq_zero` and, on a spin
+  module, {forward}`TauCeti.SeibergWitten.sum_ι_apply_sub_inner_smul_eq_zero`: it vanishes when
+  $`\sum_k v_k \wedge \omega'_k = 0`.
 
 ## References
 
-* C. H. Taubes, *The Seiberg–Witten invariants and symplectic forms*, Math. Res. Lett. 1 (1994),
+* C. H. Taubes, _The Seiberg–Witten invariants and symplectic forms_, Math. Res. Lett. 1 (1994),
   809–822.
-* C. H. Taubes, *SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 2.
 -/
 
@@ -130,11 +140,12 @@ attribute [local instance] finiteDimensional_of_finrank_four
 /-! ### The Clifford action of two-forms on the canonical line -/
 
 include hQ h₀ h₂ in
-/-- **The Clifford action of a two-form on the canonical eigenspace, in a unitary frame.** If
-`P_α u₀ = u₀`, then with `xᵢⱼ = ⟪x, eᵢ ∧ eⱼ⟫`,
-`c₂(x) u₀ = -i (x₀₁ + x₂₃) u₀ + (x₀₂ - x₁₃ + i (x₀₃ + x₁₂)) c(e₀) c(e₂) u₀`. The first term is the
-component of `x` along the Kähler form `ω = e₀ ∧ e₁ + e₂ ∧ e₃`, and the vector `c(e₀) c(e₂) u₀`
-spans the image of the anti-`J`-invariant forms. -/
+/-- *The Clifford action of a two-form on the canonical eigenspace, in a unitary frame.* If
+$`P_{\alpha} u_0 = u_0`, then with $`x_{ij} = \langle x, e_i \wedge e_j \rangle`,
+$`c_2(x) u_0 = -i (x_{01} + x_{23}) u_0 + (x_{02} - x_{13} + i (x_{03} + x_{12})) c(e_0) c(e_2) u_0`.
+The first term is the component of {lean}`x` along the Kähler form
+$`\omega = e_0 \land e_1 + e_2 \land e_3`, and the vector $`c(e_0) c(e_2) u_0` spans the image of
+the anti-{lean}`J`-invariant forms. -/
 theorem bivectorExterior_apply_eq_of_cliffordProjection_apply_eq_self
     {u₀ : positiveHalfSpinors o ρ} (hu₀ : cliffordProjection o ρ J.kahlerForm u₀ = u₀)
     (x : ⋀[ℝ]^2 V) :
@@ -180,13 +191,14 @@ theorem bivectorExterior_apply_eq_of_cliffordProjection_apply_eq_self
 /-! ### The Dirac operator of the canonical spinor in a unitary frame -/
 
 include hQ h₀ h₂ in
-/-- **Taubes's Dirac operator of the canonical spinor, at a point.** Let `u₀` lie in the
-canonical eigenspace, let `θ v = ∇_v ω` be anti-`J`-invariant, and let `u v = ∇_v u₀` be positive
-half-spinors with `P_α (u v) = 0`, the defining property of the canonical connection `A₀`,
-satisfying the Leibniz relation `c₂(θ v) u₀ + c₂(ω) (u v) = -2i u v`. Then
-`D_{A₀} u₀ = ∑ₖ c(e_k) (u e_k)` is
-`(i / 2) ((dω₁₂₃ - i dω₀₂₃) c(e₀) u₀ + (dω₀₁₃ - i dω₀₁₂) c(e₂) u₀)`, where
-`dω_abc = twoVectorAlternatingSum θ (e a) (e b) (e c)`. -/
+/-- *Taubes's Dirac operator of the canonical spinor, at a point.* Let {lean}`u₀` lie in the
+canonical eigenspace, let $`\theta v = \nabla_v \omega` be anti-{lean}`J`-invariant, and let
+$`u v = \nabla_v u_0` be positive half-spinors with $`P_{\alpha} (u v) = 0`, the defining property
+of the canonical connection $`A_0`, satisfying the Leibniz relation
+$`c_2(\theta v) u_0 + c_2(\omega) (u v) = -2i u v`. Then $`D_{A_0} u_0 = \sum_k c(e_k) (u e_k)` is
+$`(i / 2) ((d\omega_{123} - i\, d\omega_{023}) c(e_0) u_0 + (d\omega_{013} - i\, d\omega_{012}) c(e_2) u_0)`,
+where $`d\omega_{abc}` given by {name}`TauCeti.twoVectorAlternatingSum` applied to $`\theta`,
+$`e(a)`, $`e(b)`, $`e(c)`. -/
 theorem sum_ι_apply_eq_of_cliffordProjection_apply_eq_zero
     {u₀ : positiveHalfSpinors o ρ} (hu₀ : cliffordProjection o ρ J.kahlerForm u₀ = u₀)
     {θ : V → ⋀[ℝ]^2 V}
@@ -256,10 +268,10 @@ theorem sum_ι_apply_eq_of_cliffordProjection_apply_eq_zero
       (-Complex.I / 2 * (⟪θ (e 3), ιMulti ℝ 2 ![e 0, e 3]⟫ : ℂ)) * Complex.I_sq
 
 include hQ h₀ h₂ in
-/-- **`D_{A₀} u₀ = 0` when `dω = 0`.** Under the hypotheses of
-`TauCeti.SeibergWitten.sum_ι_apply_eq_of_cliffordProjection_apply_eq_zero`, if every alternating
-sum of `θ` vanishes, as it does for `θ = ∇ω` on an almost Kähler manifold, the Dirac operator of the
-canonical spinor vanishes: `∑ₖ c(e_k) (u e_k) = 0`. -/
+/-- *$`D_{A_0} u_0 = 0` when $`d\omega = 0`.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.sum_ι_apply_eq_of_cliffordProjection_apply_eq_zero`, if every
+alternating sum of {lean}`θ` vanishes, as it does for $`\theta = \nabla\omega` on an almost Kähler
+manifold, the Dirac operator of the canonical spinor vanishes: $`\sum_k c(e_k) (u e_k) = 0`. -/
 theorem sum_ι_apply_eq_zero_of_twoVectorAlternatingSum_eq_zero
     {u₀ : positiveHalfSpinors o ρ} (hu₀ : cliffordProjection o ρ J.kahlerForm u₀ = u₀)
     {θ : V → ⋀[ℝ]^2 V}
@@ -273,15 +285,17 @@ theorem sum_ι_apply_eq_zero_of_twoVectorAlternatingSum_eq_zero
   simp [hdθ]
 
 include hQ hkl h₀ h₂ in
-/-- **`D_{A₀} u₀ = 0` from the vector form of the canonical line, at a point.** In a positively
-oriented unitary frame `e` of an oriented Euclidean four-space with complex structure `J`, let `u₀`
-be a unit positive half-spinor with `c(J v) u₀ = i c(v) u₀` for every `v`, which places it on the
-canonical line. For each direction `v` let `θ v` be an endomorphism anticommuting with `J`, the
-derivative of `J`, whose bilinear form `⟪θ v ·, ·⟫` is represented by the two-vector `Θ v`, the
-derivative of the Kähler form, and let `ψ v` be orthogonal to the complex line `ℂ u₀` and satisfy
-the derivative `c(θ v a) u₀ + c(J a) (ψ v) = i c(a) (ψ v)` of the canonical-line identity, as do
-the derivatives of `u₀` for the connection adapted to it. If every alternating sum of `Θ`
-vanishes, as it does when the Kähler form is closed, then `∑ₖ c(eₖ) (ψ eₖ) = 0`. -/
+/-- *$`D_{A_0} u_0 = 0` from the vector form of the canonical line, at a point.* In a positively
+oriented unitary frame {lean}`e` of an oriented Euclidean four-space with complex structure
+{lean}`J`, let {lean}`u₀` be a unit positive half-spinor with $`c(J v) u_0 = i c(v) u_0` for every
+$`v`, which places it on the canonical line. For each direction $`v` let $`\theta v` be an
+endomorphism anticommuting with {lean}`J`, the derivative of {lean}`J`, whose bilinear form
+$`\langle \theta v \cdot, \cdot \rangle` is represented by the two-vector $`\Theta v`, the
+derivative of the Kähler form, and let $`\psi v` be orthogonal to the complex line $`\mathbb{C} u_0`
+and satisfy the derivative $`c(\theta v a) u_0 + c(J a) (\psi v) = i c(a) (\psi v)` of the
+canonical-line identity, as do the derivatives of {lean}`u₀` for the connection adapted to it. If
+every alternating sum of {lean}`Θ` vanishes, as it does when the Kähler form is closed, then
+$`\sum_k c(e_k) (\psi e_k) = 0`. -/
 theorem sum_ι_apply_eq_zero_of_ι_apply_add_ι_apply_eq (he : e.toBasis.orientation = o)
     (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v))
     (hW : finrank ℂ (positiveHalfSpinors o ρ) = 2) {u₀ : W}
@@ -314,10 +328,11 @@ theorem sum_ι_apply_eq_zero_of_ι_apply_add_ι_apply_eq (he : e.toBasis.orienta
     simp [u₀', hψu₀]
 
 include hQ h₀ h₂ in
-/-- **The norm of `D_{A₀} u₀`.** Under the hypotheses of
-`TauCeti.SeibergWitten.sum_ι_apply_eq_of_cliffordProjection_apply_eq_zero`, and for
-skew-adjoint generators, `‖D_{A₀} u₀‖² = (‖dω‖² / 4) ‖u₀‖²`, where `‖dω‖²` is the sum of the
-squares of the four frame components `dω_abc`, `a < b < c`. -/
+/-- *The norm of $`D_{A_0} u_0`.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.sum_ι_apply_eq_of_cliffordProjection_apply_eq_zero`, and for
+skew-adjoint generators, $`\|D_{A_0} u_0\|^2 = (\|d\omega\|^2 / 4) \|u_0\|^2`, where
+$`\|d\omega\|^2` is the sum of the squares of the four frame components $`d\omega_{abc}`,
+$`a < b < c`. -/
 theorem norm_sum_ι_apply_sq_of_cliffordProjection_apply_eq_zero
     (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v))
     {u₀ : positiveHalfSpinors o ρ} (hu₀ : cliffordProjection o ρ J.kahlerForm u₀ = u₀)
@@ -347,10 +362,10 @@ theorem norm_sum_ι_apply_sq_of_cliffordProjection_apply_eq_zero
   ring
 
 include hQ h₀ h₂ in
-/-- **`D_{A₀} u₀` vanishes exactly where `dω` does.** Under the hypotheses of
-`TauCeti.SeibergWitten.sum_ι_apply_eq_of_cliffordProjection_apply_eq_zero`, and for
-skew-adjoint generators, `∑ₖ c(e_k) (u e_k) = 0` if and only if `u₀ = 0` or the four frame
-components of `dω` vanish. -/
+/-- *$`D_{A_0} u_0` vanishes exactly where $`d\omega` does.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.sum_ι_apply_eq_of_cliffordProjection_apply_eq_zero`, and for
+skew-adjoint generators, $`\sum_k c(e_k) (u e_k) = 0` if and only if $`u_0 = 0` or the four frame
+components of $`d\omega` vanish. -/
 theorem sum_ι_apply_eq_zero_iff_of_cliffordProjection_apply_eq_zero
     (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v))
     {u₀ : positiveHalfSpinors o ρ} (hu₀ : cliffordProjection o ρ J.kahlerForm u₀ = u₀)
@@ -387,14 +402,16 @@ theorem sum_ι_apply_eq_zero_iff_of_cliffordProjection_apply_eq_zero
 /-! ### The Dirac operator of the canonical connection without a frame -/
 
 include hQ hkl in
-/-- **The Dirac operator of the canonical connection on the canonical spinor**: if `ψ'ₖ` satisfy
-the differentiated eigenvalue equations `C(iω'ₖ) ψ + C(iω) ψ'ₖ = 2 ψ'ₖ` with self-dual `ω'ₖ`, then
+/-- *The Dirac operator of the canonical connection on the canonical spinor*: if $`\psi'_k` satisfy
+the differentiated eigenvalue equations $`C(i\omega'_k) \psi + C(i\omega) \psi'_k = 2 \psi'_k` with
+self-dual $`\omega'_k`, then
 
-`∑ₖ c(vₖ) P_β ψ'ₖ = -(i / 2) c(∑ₖ vₖ ⌟ ω'ₖ) ψ`.
+$`\sum_k c(v_k) P_{\beta} \psi'_k = -(i / 2) c(\sum_k v_k \lrcorner \omega'_k) \psi`.
 
-For an orthonormal frame `vₖ = eₖ`, `ψ = u₀`, `ψ'ₖ = ∇_{eₖ} u₀` and `ω'ₖ = ∇_{eₖ} ω`, on a spin
-module and for a unit `u₀` on the canonical line of `ω`, the left side is `D_{A₀} u₀` and
-`∑ₖ eₖ ⌟ ∇_{eₖ} ω = -d*ω`. -/
+For an orthonormal frame $`v_k = e_k`, $`\psi = u_0`, $`\psi'_k = \nabla_{e_k} u_0` and
+$`\omega'_k = \nabla_{e_k} \omega`, on a spin module and for a unit $`u_0` on the canonical line of
+{lean}`ω`, the left side is $`D_{A_0} u_0` and
+$`\sum_k e_k \lrcorner \nabla_{e_k} \omega = -d^*\omega`. -/
 theorem sum_ι_apply_cliffordProjection_neg_apply {κ : Type*} {s : Finset κ} {ω : ⋀[ℝ]^2 V}
     {ψ : positiveHalfSpinors o ρ} (v : κ → V) {ω' : κ → ⋀[ℝ]^2 V}
     {ψ' : κ → positiveHalfSpinors o ρ} (hω' : ∀ k ∈ s, o.hodgeStar hkl (ω' k) = ω' k)
@@ -412,9 +429,10 @@ theorem sum_ι_apply_cliffordProjection_neg_apply {κ : Type*} {s : Finset κ} {
   ring
 
 include hQ hkl in
-/-- **Taubes's identity `D_{A₀} u₀ = 0`**: under the hypotheses of
-`sum_ι_apply_cliffordProjection_neg_apply`, if moreover `∑ₖ vₖ ∧ ω'ₖ = 0`, then
-`∑ₖ c(vₖ) P_β ψ'ₖ = 0`. For an orthonormal frame the hypothesis is `dω = 0`. -/
+/-- *Taubes's identity $`D_{A_0} u_0 = 0`*: under the hypotheses of
+{name}`sum_ι_apply_cliffordProjection_neg_apply`, if moreover $`\sum_k v_k \wedge \omega'_k = 0`,
+then $`\sum_k c(v_k) P_{\beta} \psi'_k = 0`. For an orthonormal frame the hypothesis is
+$`d\omega = 0`. -/
 theorem sum_ι_apply_cliffordProjection_neg_apply_eq_zero {κ : Type*} {s : Finset κ}
     {ω : ⋀[ℝ]^2 V} {ψ : positiveHalfSpinors o ρ} (v : κ → V) {ω' : κ → ⋀[ℝ]^2 V}
     {ψ' : κ → positiveHalfSpinors o ρ} (hω' : ∀ k ∈ s, o.hodgeStar hkl (ω' k) = ω' k)
@@ -427,12 +445,12 @@ theorem sum_ι_apply_cliffordProjection_neg_apply_eq_zero {κ : Type*} {s : Fins
   simp
 
 include hQ hkl in
-/-- **Taubes's identity `D_{A₀} u₀ = 0` on a spin module**: when `W⁺` has complex dimension two
-and `u₀` is a unit spinor on the canonical line of a self-dual `ω`, the canonical covariant
-derivative of `u₀` is `ψ' - ⟪u₀, ψ'⟫ u₀`, and under the hypotheses of
-`sum_ι_apply_cliffordProjection_neg_apply_eq_zero`,
+/-- *Taubes's identity $`D_{A_0} u_0 = 0` on a spin module*: when $`W^+` has complex dimension two
+and {lean}`u₀` is a unit spinor on the canonical line of a self-dual {lean}`ω`, the canonical
+covariant derivative of {lean}`u₀` is $`\psi' - \langle u_0, \psi' \rangle u_0`, and under the
+hypotheses of {name}`sum_ι_apply_cliffordProjection_neg_apply_eq_zero`,
 
-`∑ₖ c(vₖ) (ψ'ₖ - ⟪u₀, ψ'ₖ⟫ u₀) = 0`. -/
+$`\sum_k c(v_k) (\psi'_k - \langle u_0, \psi'_k \rangle u_0) = 0`. -/
 theorem sum_ι_apply_sub_inner_smul_eq_zero (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v))
     (hW : finrank ℂ (positiveHalfSpinors o ρ) = 2) {κ : Type*} {s : Finset κ} {ω : ⋀[ℝ]^2 V}
     (hω : o.hodgeStar hkl ω = ω) {u₀ : positiveHalfSpinors o ρ}

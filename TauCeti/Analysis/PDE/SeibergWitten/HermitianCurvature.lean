@@ -8,59 +8,65 @@ module
 public import TauCeti.Analysis.InnerProductSpace.HodgeStar.Kahler.Hermitian
 public import TauCeti.Geometry.Manifold.Riemannian.MaximumPrinciple
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The maximum principle for the Hermitian part of a family of two-forms
 
-Let `V` be a finite-dimensional real inner product space with an orthogonal almost complex
-structure `J`, and let `F` be a `C²` family of two-forms `F y ∈ ⋀² V` parametrized by a compact
-boundaryless Riemannian manifold `M`. The Hermitian part of `F y` is the symmetric bilinear form
-`B_y(v, w) = (F y (v, J w) + F y (w, J v)) / 2`
-(`TauCeti.AlmostComplexStructure.hermitianForm`), with `B_y(v, v) = F y (v, J v)`. Its least
-eigenvalue `λ(y)`, the least value of `B_y(v, v)` on the unit sphere, is continuous in `y` but not
-differentiable where eigenvalues cross.
+Let $`V` be a finite-dimensional real inner product space with an orthogonal almost complex
+structure $`J`, and let $`F` be a $`C^2` family of two-forms $`F(y) \in \textstyle\bigwedge^2 V`
+parametrized by a compact boundaryless Riemannian manifold $`M`. The Hermitian part of $`F(y)` is
+the symmetric bilinear form $`B_y(v, w) = (F(y)(v, J w) + F(y)(w, J v)) / 2`
+({name}`TauCeti.AlmostComplexStructure.hermitianForm`), with $`B_y(v, v) = F(y)(v, J v)`. Its least
+eigenvalue $`\lambda(y)`, the least value of $`B_y(v, v)` on the unit sphere, is continuous in $`y`
+but not differentiable where eigenvalues cross.
 
-Hamilton's maximum principle for symmetric tensors bounds `λ` from below without differentiating
-it. At a point `y` and a unit vector `v` attaining `λ(y)`, the smooth function `z ↦ B_z(v, v)` lies
-above `λ` and touches it at `y`, so at a minimum of `λ` it has a local minimum and nonnegative
-Laplacian (`TauCeti.Manifold.forall_le_apply_self_of_laplaceBeltrami_neg`). Hence, if
-`Δ (z ↦ B_z(v, v)) < 0` at every such `(y, v)` with `λ(y) < -C`, then `B_y ≥ -C g` for every `y`
-(`TauCeti.SeibergWitten.forall_le_hermitianForm_apply_self_of_laplaceBeltrami_neg`).
+Hamilton's maximum principle for symmetric tensors bounds $`\lambda` from below without
+differentiating it. At a point $`y` and a unit vector $`v` attaining $`\lambda(y)`, the smooth
+function $`z \mapsto B_z(v, v)` lies above $`\lambda` and touches it at $`y`, so at a minimum of
+$`\lambda` it has a local minimum and nonnegative Laplacian
+({name}`TauCeti.Manifold.forall_le_apply_self_of_laplaceBeltrami_neg`). Hence, if
+$`\Delta (z \mapsto B_z(v, v)) < 0` at every such $`(y, v)` with $`\lambda(y) < -C`, then
+$`B_y \ge -C g` for every $`y`
+({forward}`TauCeti.SeibergWitten.forall_le_hermitianForm_apply_self_of_laplaceBeltrami_neg`).
 
-In dimension four, for the complex orientation, `λ = c - ‖F⁻‖ / √2` with `c = ⟪ω, F⟫ / 2` and
-`F⁻ = (F - ⋆F) / 2` (`TauCeti.AlmostComplexStructure.isLeast_hermitianForm_apply_self`), and a lower
-bound `B ≥ -C g` is the bound `‖F⁻‖ ≤ √2 (c + C)` on the anti-self-dual part. Combining the two
-gives that bound from a differential inequality at the unit eigenvectors of `λ`
-(`TauCeti.SeibergWitten.norm_smul_sub_hodgeStar_le_of_laplaceBeltrami_neg`).
+In dimension four, for the complex orientation, $`\lambda = c - \|F^-\| / \sqrt{2}` with
+$`c = \langle \omega, F \rangle / 2` and $`F^- = (F - \star F) / 2`
+({name}`TauCeti.AlmostComplexStructure.isLeast_hermitianForm_apply_self`), and a lower bound
+$`B \ge -C g` is the bound $`\|F^-\| \le \sqrt{2} (c + C)` on the anti-self-dual part. Combining the
+two gives that bound from a differential inequality at the unit eigenvectors of $`\lambda`
+({forward}`TauCeti.SeibergWitten.norm_smul_sub_hodgeStar_le_of_laplaceBeltrami_neg`).
 
 Taubes's estimate for the anti-self-dual curvature of solutions of the large-parameter
-Seiberg–Witten equations on a symplectic four-manifold has this shape, with `F` the real curvature
-form `i F_a` of the connection on the twisting line, and there the lower bound `B ≥ -C g` turns
-the formula for `c` into the refined bound `|F_a⁻| ≤ (r / (4 √2)) w₊ + O(1)`
-(`TauCeti.SeibergWitten.norm_smul_sub_hodgeStar_le`). The results here only cover a family of
-forms on one fixed inner product space `V` with a constant `J`, that is, the case of a global
-unitary frame in which `J` is constant. A general symplectic four-manifold has no such frame, and
-in a frame the Laplacian of the components of `F` differs from the rough Laplacian of the bundle
-by connection terms; applying the estimate there needs the intrinsic version with the rough
-Laplacian. For a field of symmetric endomorphisms of the tangent bundle, such as `B` read through
-the metric, that version is
-`TauCeti.Manifold.forall_le_inner_apply_self_of_inner_roughLaplacian_pos`. The differential
-inequality at the eigenvectors of `λ`, which comes from the curvature, Dirac and Weitzenböck
-equations, is a hypothesis.
+Seiberg–Witten equations on a symplectic four-manifold has this shape, with $`F` the real curvature
+form $`i F_a` of the connection on the twisting line, and there the lower bound $`B \ge -C g` turns
+the formula for $`c` into the refined bound $`|F_a^-| \le (r / (4 \sqrt{2})) w_+ + O(1)`
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.Curvature")}`TauCeti.SeibergWitten.norm_smul_sub_hodgeStar_le`).
+The results here only cover a family of forms on one fixed inner product space $`V` with a constant
+$`J`, that is, the case of a global unitary frame in which $`J` is constant. A general symplectic
+four-manifold has no such frame, and in a frame the Laplacian of the components of $`F` differs from
+the rough Laplacian of the bundle by connection terms; applying the estimate there needs the
+intrinsic version with the rough Laplacian. For a field of symmetric endomorphisms of the tangent
+bundle, such as $`B` read through the metric, that version is
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian.Hom")}`TauCeti.Manifold.forall_le_inner_apply_self_of_inner_roughLaplacian_pos`.
+The differential inequality at the eigenvectors of $`\lambda`, which comes from the curvature, Dirac
+and Weitzenböck equations, is a hypothesis.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.forall_le_hermitianForm_apply_self_of_laplaceBeltrami_neg`: the lower
-  bound `B ≥ -C g` from the sign of `Δ (z ↦ B_z(v, v))` at the unit eigenvectors `v` of the least
-  eigenvalue, in any dimension.
-* `TauCeti.SeibergWitten.norm_smul_sub_hodgeStar_le_of_laplaceBeltrami_neg`: in dimension four,
-  the resulting bound `‖F⁻‖ ≤ √2 (c + C)` on the anti-self-dual part.
+* {forward}`TauCeti.SeibergWitten.forall_le_hermitianForm_apply_self_of_laplaceBeltrami_neg`: the
+  lower bound $`B \ge -C g` from the sign of $`\Delta (z \mapsto B_z(v, v))` at the unit
+  eigenvectors $`v` of the least eigenvalue, in any dimension.
+* {forward}`TauCeti.SeibergWitten.norm_smul_sub_hodgeStar_le_of_laplaceBeltrami_neg`: in dimension
+  four, the resulting bound $`\|F^-\| \le \sqrt{2} (c + C)` on the anti-self-dual part.
 
 ## References
 
-* R. S. Hamilton, *Four-manifolds with positive curvature operator*, J. Differential Geom. 24
+* R. S. Hamilton, _Four-manifolds with positive curvature operator_, J. Differential Geom. 24
   (1986), 153–179, Section 4.
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -83,13 +89,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {J : AlmostComplexStructure V} {F : M → ⋀[ℝ]^2 V}
 
-/-- **Hamilton's maximum principle for the Hermitian part of a family of two-forms.** On a compact
-boundaryless Riemannian manifold `M`, let `F` be a `C²` family of two-forms on `V` and `B_y` the
-Hermitian part of `F y`. Suppose that for every point `y` and every unit vector `v` minimizing
-`B_y(w, w)` over the unit vectors `w`, with `B_y(v, v) < -C`, the function `z ↦ B_z(v, v)` has
-negative Laplace–Beltrami operator at `y`. Then `B_y ≥ -C g` for every `y`, which is the form
-`∀ v, -C ‖v‖² ≤ B_y(v, v)` in which the anti-self-dual bounds of
-`TauCeti.Analysis.PDE.SeibergWitten.LargeParameterCurvature` take it. -/
+/-- *Hamilton's maximum principle for the Hermitian part of a family of two-forms.* On a compact
+boundaryless Riemannian manifold {lean}`M`, let {lean}`F` be a $`C^2` family of two-forms on
+{lean}`V` and $`B_y` the Hermitian part of {lean}`F y`. Suppose that for every point {lean}`y` and
+every unit vector {lean}`v` minimizing $`B_y(w, w)` over the unit vectors $`w`, with
+$`B_y(v, v) < -C`, the function $`z \mapsto B_z(v, v)` has negative Laplace–Beltrami operator at
+{lean}`y`. Then $`B_y \ge -C g` for every {lean}`y`, which is the form
+$`\forall v,\ -C \|v\|^2 \le B_y(v, v)` in which the anti-self-dual bounds of the large-parameter
+curvature module take it. -/
 theorem forall_le_hermitianForm_apply_self_of_laplaceBeltrami_neg [CompactSpace M]
     (hF : ContMDiff I 𝓘(ℝ, ⋀[ℝ]^2 V) 2 F) {C : ℝ}
     (hΔ : ∀ y, ∀ v : V, ‖v‖ = 1 →
@@ -123,12 +130,14 @@ variable {e : OrthonormalBasis (Fin 4) ℝ V} (h₀ : J (e 0) = e 1) (h₂ : J (
   (he : e.toBasis.orientation = o)
 include h₀ h₂ he
 
-/-- **The anti-self-dual bound from the maximum principle.** On a compact boundaryless Riemannian
-manifold `M`, let `F` be a `C²` family of two-forms on an oriented four-dimensional `V` whose
-orthogonal almost complex structure `J` induces the orientation. Write `c = ⟪ω, F⟫ / 2` and
-`F⁻ = (F - ⋆F) / 2`, so that the least eigenvalue of the Hermitian part `B_y` of `F y` is
-`c y - ‖F⁻ y‖ / √2`. Suppose that wherever this eigenvalue is below `-C`, every unit eigenvector `v`
-of it gives `Δ (z ↦ B_z(v, v)) < 0` at `y`. Then `‖F⁻ y‖ ≤ √2 (c y + C)` for every `y`. -/
+/-- *The anti-self-dual bound from the maximum principle.* On a compact boundaryless Riemannian
+manifold {lean}`M`, let {lean}`F` be a $`C^2` family of two-forms on an oriented four-dimensional
+{lean}`V` whose orthogonal almost complex structure {lean}`J` induces the orientation. Write
+$`c = \langle \omega, F \rangle / 2` and $`F^- = (F - \star F) / 2`, so that the least eigenvalue of
+the Hermitian part $`B_y` of {lean}`F y` is $`c y - \|F^- y\| / \sqrt{2}`. Suppose that wherever
+this eigenvalue is below $`-C`, every unit eigenvector $`v` of it gives
+$`\Delta (z \mapsto B_z(v, v)) < 0` at {lean}`y`. Then $`\|F^- y\| \le \sqrt{2} (c y + C)` for every
+{lean}`y`. -/
 theorem norm_smul_sub_hodgeStar_le_of_laplaceBeltrami_neg [CompactSpace M]
     (hF : ContMDiff I 𝓘(ℝ, ⋀[ℝ]^2 V) 2 F) {C : ℝ}
     (hΔ : ∀ y, ∀ v : V, ‖v‖ = 1 →

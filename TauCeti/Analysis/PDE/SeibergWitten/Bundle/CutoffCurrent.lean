@@ -16,68 +16,77 @@ import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.Norm
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.UnitSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cutoff current of a Hermitian line
 
-Let `(V, J, ∇)` be a Hermitian line (`CovariantDerivative.IsHermitianLine`), with real curvature
-form `f` (`CovariantDerivative.lineCurvatureForm`), so that `i F_∇ = -f`. For a section `α` put
-`s = |α|²` and `τ = ⟪J α, ∇α⟫ / s`, the connection form of `∇` in the unitary frame `α / |α|` away
-from the zeros of `α`. For a smooth cutoff `χ` vanishing near `0`, `χ(s) τ` extends by zero to a
-smooth one-form across the zeros of `α` (`CovariantDerivative.cutoffPhaseForm`,
-`CovariantDerivative.isSmoothForm_cutoffPhaseForm`). The **cutoff current** of Taubes is
+Let $`(V, J, \nabla)` be a Hermitian line ({name}`CovariantDerivative.IsHermitianLine`), with real
+curvature form $`f` ({name}`CovariantDerivative.lineCurvatureForm`), so that $`i F_\nabla = -f`. For
+a section $`\alpha` put $`s = |\alpha|^2` and $`\tau = \langle J \alpha, \nabla\alpha \rangle / s`,
+the connection form of $`\nabla` in the unitary frame $`\alpha / |\alpha|` away from the zeros of
+$`\alpha`. For a smooth cutoff $`\chi` vanishing near $`0`, $`\chi(s) \tau` extends by zero to a
+smooth one-form across the zeros of $`\alpha` ({forward}`CovariantDerivative.cutoffPhaseForm`,
+{forward}`CovariantDerivative.isSmoothForm_cutoffPhaseForm`). The *cutoff current* of Taubes is
 
-`Θ = i F_∇ + d(χ(s) τ) = d(χ(s) τ) - f`
+$`\Theta = i F_\nabla + d(\chi(s) \tau) = d(\chi(s) \tau) - f`
 
-(`CovariantDerivative.cutoffCurrent`). It is a smooth closed two-form
-(`CovariantDerivative.IsHermitianLine.isSmoothForm_cutoffCurrent`,
-`CovariantDerivative.IsHermitianLine.mextDeriv_cutoffCurrent`) differing from `i F_∇ = -f` by an
-exact form (`CovariantDerivative.IsHermitianLine.`
-`cutoffCurrent_add_lineCurvatureForm_mem_exactForms`). Where `χ = 1` near `s` and `α ≠ 0`,
-`χ(s) τ` is the phase form of the unit section `α / |α|`, whose exterior derivative is `f`, so `Θ`
-vanishes there
-(`CovariantDerivative.IsHermitianLine.cutoffCurrent_eq_zero`). For a smooth section `α`, if
-`χ = 1` on `(c, ∞)` with `c ≥ 0`, `Θ` is therefore supported in `{s ≤ c}`
-(`CovariantDerivative.IsHermitianLine.tsupport_cutoffCurrent_subset`). A cutoff vanishing near `0`
-and equal to `1` on `(c, ∞)` already forces `c ≥ 0`, so for such a cutoff `Θ` is supported in
-`{s ≤ c}` with no separate assumption on `c`
-(`CovariantDerivative.IsHermitianLine.tsupport_cutoffCurrent_subset_of_eventuallyEq_zero`), and
-for a continuous map `Φ` with compact preimage `Φ⁻¹{s ≤ c}` the preimage of the support of `Θ` is
-compact (`CovariantDerivative.IsHermitianLine.isCompact_preimage_tsupport_cutoffCurrent`).
+({forward}`CovariantDerivative.cutoffCurrent`). It is a smooth closed two-form
+({forward}`CovariantDerivative.IsHermitianLine.isSmoothForm_cutoffCurrent`,
+{forward}`CovariantDerivative.IsHermitianLine.mextDeriv_cutoffCurrent`) differing from
+$`i F_\nabla = -f` by an exact form (namespace {name}`CovariantDerivative.IsHermitianLine`,
+{forward (full := CovariantDerivative.IsHermitianLine.cutoffCurrent_add_lineCurvatureForm_mem_exactForms)}`cutoffCurrent_add_lineCurvatureForm_mem_exactForms`).
+Where $`\chi = 1` near $`s` and $`\alpha \ne 0`, $`\chi(s) \tau` is the phase form of the unit
+section $`\alpha / |\alpha|`, whose exterior derivative is $`f`, so $`\Theta` vanishes there
+({forward}`CovariantDerivative.IsHermitianLine.cutoffCurrent_eq_zero`). For a smooth section
+$`\alpha`, if $`\chi = 1` on $`(c, \infty)` with $`c \ge 0`, $`\Theta` is therefore supported in
+$`\{s \le c\}` ({forward}`CovariantDerivative.IsHermitianLine.tsupport_cutoffCurrent_subset`). A
+cutoff vanishing near $`0` and equal to $`1` on $`(c, \infty)` already forces $`c \ge 0`, so for
+such a cutoff $`\Theta` is supported in $`\{s \le c\}` with no separate assumption on $`c`
+({forward}`CovariantDerivative.IsHermitianLine.tsupport_cutoffCurrent_subset_of_eventuallyEq_zero`),
+and for a continuous map $`\Phi` with compact preimage $`\Phi^{-1}\{s \le c\}` the preimage of the
+support of $`\Theta` is compact
+({forward}`CovariantDerivative.IsHermitianLine.isCompact_preimage_tsupport_cutoffCurrent`).
 
-At every point, including the zeros of `α`, the cutoff current is
-`Θ(v, w) = -(1 - χ(s)) f(v, w) + 2 χ'(s) ⟪J ∇_v α, ∇_w α⟫`
-(`CovariantDerivative.IsHermitianLine.cutoffCurrent_apply_pair`): away from the zeros,
-`d(χ(s) τ) = χ'(s) ds ∧ τ + χ(s) f`, and in the orthogonal frame `(α, J α)` of the fibre
-`(ds ∧ τ)(v, w) = 2 ⟪J ∇_v α, ∇_w α⟫`
-(`TauCeti.norm_sq_mul_inner_apply_of_skew`). This splits `Θ` into a multiple of the
-curvature and a two-form in `∇α` alone. For the trivial line over a vector space the same
-splitting (`TauCeti.SeibergWitten.cutoffCurrent_apply_pair`) is the form in which the distance of
-`Θ` to the cone of positive `(1,1)`-forms is estimated
-(`TauCeti.SeibergWitten.infDist_positiveCone_cutoffCurrent_le`).
+At every point, including the zeros of $`\alpha`, the cutoff current is
+$`\Theta(v, w) = -(1 - \chi(s)) f(v, w) + 2 \chi'(s) \langle J \nabla_v \alpha, \nabla_w \alpha \rangle`
+({forward}`CovariantDerivative.IsHermitianLine.cutoffCurrent_apply_pair`): away from the zeros,
+$`d(\chi(s) \tau) = \chi'(s) ds \land \tau + \chi(s) f`, and in the orthogonal frame
+$`(\alpha, J \alpha)` of the fibre
+$`(ds \land \tau)(v, w) = 2 \langle J \nabla_v \alpha, \nabla_w \alpha \rangle`
+({name}`TauCeti.norm_sq_mul_inner_apply_of_skew`). This splits $`\Theta` into a multiple of the
+curvature and a two-form in $`\nabla\alpha` alone. For the trivial line over a vector space the same
+splitting
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.CutoffCurrent")}`TauCeti.SeibergWitten.cutoffCurrent_apply_pair`)
+is the form in which the distance of $`\Theta` to the cone of positive $`(1,1)`-forms is estimated
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.ConeDefect")}`TauCeti.SeibergWitten.infDist_positiveCone_cutoffCurrent_le`).
 
-In Taubes's passage from solutions of the Seiberg–Witten equations on a symplectic four-manifold
-to pseudoholomorphic curves, `V` is the twisting line `E`, `α` is the component of the rescaled
-spinor along the canonical unit spinor, and `Θ` is the closed form, supported near the zeros of
-`α`, through which `i F_∇ / (2 π)` is compared with the current of the limiting curve. The same
-construction for a connection form on a trivial line over a vector space, with its estimates, is
-`TauCeti.SeibergWitten.cutoffCurrent`.
+In Taubes's passage from solutions of the Seiberg–Witten equations on a symplectic four-manifold to
+pseudoholomorphic curves, $`V` is the twisting line $`E`, $`\alpha` is the component of the rescaled
+spinor along the canonical unit spinor, and $`\Theta` is the closed form, supported near the zeros
+of $`\alpha`, through which $`i F_\nabla / (2 \pi)` is compared with the current of the limiting
+curve. The same construction for a connection form on a trivial line over a vector space, with its
+estimates, is
+{name (scope := "TauCeti.Analysis.PDE.SeibergWitten.CutoffCurrent")}`TauCeti.SeibergWitten.cutoffCurrent`.
 
 ## Main definitions
 
-* `CovariantDerivative.cutoffPhaseForm`: the one-form `χ(|α|²) τ`.
-* `CovariantDerivative.cutoffCurrent`: the cutoff current `Θ = d(χ(|α|²) τ) - f`.
+* {forward}`CovariantDerivative.cutoffPhaseForm`: the one-form $`\chi(|\alpha|^2) \tau`.
+* {forward}`CovariantDerivative.cutoffCurrent`: the cutoff current
+  $`\Theta = d(\chi(|\alpha|^2) \tau) - f`.
 
 ## Main results
 
-* `CovariantDerivative.cutoffPhaseForm_apply_eq_phaseForm`: where `χ(|α|²) = 1`, the cutoff phase
-  form is the phase form of `α / |α|`.
-* `CovariantDerivative.IsHermitianLine.cutoffCurrent_apply_pair`: the cutoff current on a pair of
-  tangent vectors.
+* {forward}`CovariantDerivative.cutoffPhaseForm_apply_eq_phaseForm`: where $`\chi(|\alpha|^2) = 1`,
+  the cutoff phase form is the phase form of $`\alpha / |\alpha|`.
+* {forward}`CovariantDerivative.IsHermitianLine.cutoffCurrent_apply_pair`: the cutoff current on a
+  pair of tangent vectors.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, §5.
 -/
 
@@ -99,16 +108,19 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {V : M → Type*} [TopologicalSpace (TotalSpace F V)]
   [∀ x, NormedAddCommGroup (V x)] [∀ x, InnerProductSpace ℝ (V x)] [FiberBundle F V]
 
-/-- The **cutoff phase form** `χ(|α|²) τ` of a section `α`, where `τ = ⟪J α, ∇α⟫ / |α|²` is the
-connection form of `∇` in the unitary frame `α / |α|` away from the zeros of `α`. When `χ`
-vanishes near `0` this is the extension by zero of `χ(|α|²) τ` across the zeros of `α`. -/
+/-- The *cutoff phase form* $`\chi(|\alpha|^2) \tau` of a section {lean}`α`, where
+$`\tau = \langle J \alpha, \nabla\alpha \rangle / |\alpha|^2` is the connection form of $`\nabla` in
+the unitary frame $`\alpha / |\alpha|` away from the zeros of {lean}`α`. When {lean}`χ` vanishes
+near $`0` this is the extension by zero of $`\chi(|\alpha|^2) \tau` across the zeros of {lean}`α`.
+-/
 def cutoffPhaseForm (cov : CovariantDerivative I F V) (J : Π x : M, V x →L[ℝ] V x)
     (χ : ℝ → ℝ) (α : Π x : M, V x) : RoughForm I M ℝ 1 :=
   fun x ↦ (χ (‖α x‖ ^ 2) / ‖α x‖ ^ 2) •
     ContinuousAlternatingMap.ofSubsingleton ℝ (TangentSpace I x) ℝ (0 : Fin 1)
       (cov.phaseForm J α x)
 
-/-- The cutoff phase form evaluates as `χ(|α|²) ⟪J α, ∇_v α⟫ / |α|²`. -/
+/-- The cutoff phase form evaluates as
+$`\chi(|\alpha|^2) \langle J \alpha, \nabla_v \alpha \rangle / |\alpha|^2`. -/
 @[simp]
 theorem cutoffPhaseForm_apply (cov : CovariantDerivative I F V) (J : Π x : M, V x →L[ℝ] V x)
     (χ : ℝ → ℝ) (α : Π x : M, V x) (x : M) (v : Fin 1 → TangentSpace I x) :
@@ -135,8 +147,8 @@ variable {cov : CovariantDerivative I F V} [ContMDiffCovariantDerivative cov ∞
 
 omit [FiniteDimensional ℝ E] [T2Space M] [FiniteDimensional ℝ F]
   [ContMDiffVectorBundle ∞ F V I] in
-/-- **The cutoff phase form is smooth**, for a smooth section and a smooth cutoff vanishing near
-`0`. -/
+/-- *The cutoff phase form is smooth*, for a smooth section and a smooth cutoff vanishing near
+$`0`. -/
 theorem isSmoothForm_cutoffPhaseForm
     (hJ : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] F)) ∞
       (fun x ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun y ↦ V y →L[ℝ] V y) x (J x)))
@@ -159,9 +171,10 @@ theorem isSmoothForm_cutoffPhaseForm
 
 omit [FiniteDimensional ℝ E] [T2Space M] [IsManifold I ∞ M] [FiniteDimensional ℝ F]
   [ContMDiffVectorBundle ∞ F V I] [ContMDiffCovariantDerivative cov ∞] in
-/-- **The cutoff phase form where `χ = 1`.** At a point `x` with `α x ≠ 0` and `χ(|α x|²) = 1`,
-for a smooth section `α` and a skew-adjoint `J x`, the cutoff phase form is the phase form
-`⟪J u, ∇u⟫` of the unit section `u = α / |α|`. -/
+/-- *The cutoff phase form where $`\chi = 1`.* At a point {lean}`x` with {lean}`α x ≠ 0` and
+$`\chi(|\alpha(x)|^2) = 1`, for a smooth section {lean}`α` and a skew-adjoint {lean}`J x`, the
+cutoff phase form is the phase form $`\langle J u, \nabla u \rangle` of the unit section
+$`u = \alpha / |\alpha|`. -/
 theorem cutoffPhaseForm_apply_eq_phaseForm {x : M}
     (hJ : ∀ a b : V x, inner ℝ (J x a) b = -inner ℝ a (J x b)) {α : Π x : M, V x}
     (hα : CMDiff ∞ (T% α)) {χ : ℝ → ℝ} (hx : α x ≠ 0) (hχ : χ (‖α x‖ ^ 2) = 1)
@@ -179,17 +192,18 @@ theorem cutoffPhaseForm_apply_eq_phaseForm {x : M}
   rw [hps, cutoffPhaseForm_apply, hχ]
   simp [div_eq_inv_mul, inv_pow]
 
-/-- The **cutoff current** `Θ = i F_∇ + d(χ(|α|²) τ)` of a section `α` of a Hermitian line, where
-`i F_∇ = -f` for the curvature form `f` (`CovariantDerivative.lineCurvatureForm`). It differs from
-`-f` by an exact form, and for a smooth section `α` and a cutoff `χ` equal to `1` above `c ≥ 0`
-it is supported where `|α|² ≤ c`
-(`CovariantDerivative.IsHermitianLine.tsupport_cutoffCurrent_subset`). -/
+/-- The *cutoff current* $`\Theta = i F_\nabla + d(\chi(|\alpha|^2) \tau)` of a section {lean}`α` of
+a Hermitian line, where $`i F_\nabla = -f` for the curvature form $`f`
+({name}`CovariantDerivative.lineCurvatureForm`). It differs from $`-f` by an exact form, and for a
+smooth section {lean}`α` and a cutoff {lean}`χ` equal to $`1` above $`c \ge 0` it is supported where
+$`|\alpha|^2 \le c` ({forward}`CovariantDerivative.IsHermitianLine.tsupport_cutoffCurrent_subset`).
+-/
 def cutoffCurrent (cov : CovariantDerivative I F V) [ContMDiffCovariantDerivative cov ∞]
     (J : Π x : M, V x →L[ℝ] V x) (χ : ℝ → ℝ) (α : Π x : M, V x) : RoughForm I M ℝ 2 :=
   mextDeriv (cov.cutoffPhaseForm J χ α) - cov.lineCurvatureForm J
 
 omit [IsContMDiffRiemannianBundle I ∞ F V] in
-/-- The cutoff current is `d(χ(|α|²) τ) - f`. -/
+/-- The cutoff current is $`d(\chi(|\alpha|^2) \tau) - f`. -/
 theorem cutoffCurrent_apply (χ : ℝ → ℝ) (α : Π x : M, V x) (x : M) :
     cov.cutoffCurrent J χ α x =
       mextDeriv (cov.cutoffPhaseForm J χ α) x - cov.lineCurvatureForm J x :=
@@ -197,7 +211,7 @@ theorem cutoffCurrent_apply (χ : ℝ → ℝ) (α : Π x : M, V x) (x : M) :
 
 namespace IsHermitianLine
 
-/-- **The cutoff current is smooth.** -/
+/-- *The cutoff current is smooth.* -/
 theorem isSmoothForm_cutoffCurrent (hL : cov.IsHermitianLine J) {α : Π x : M, V x}
     (hα : CMDiff ∞ (T% α)) {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ₀ : χ =ᶠ[𝓝 0] 0) :
     IsSmoothForm I ∞ (cov.cutoffCurrent J χ α) := by
@@ -205,7 +219,7 @@ theorem isSmoothForm_cutoffCurrent (hL : cov.IsHermitianLine J) {α : Π x : M, 
   exact (isSmoothForm_mextDeriv (isSmoothForm_cutoffPhaseForm hL.contMDiff hα hχ hχ₀)
     (by simp)).add hL.isSmoothForm_lineCurvatureForm.neg
 
-/-- **The cutoff current is closed.** -/
+/-- *The cutoff current is closed.* -/
 theorem mextDeriv_cutoffCurrent (hL : cov.IsHermitianLine J) {α : Π x : M, V x}
     (hα : CMDiff ∞ (T% α)) {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ₀ : χ =ᶠ[𝓝 0] 0) :
     mextDeriv (cov.cutoffCurrent J χ α) = 0 := by
@@ -219,10 +233,10 @@ theorem mextDeriv_cutoffCurrent (hL : cov.IsHermitianLine J) {α : Π x : M, V x
       ((isSmoothBundleForm_def _ _).mpr (hτ.of_le (m := 2) (by simp)).contMDiff)]
   simp
 
-/-- **The cutoff current plus the curvature form is exact.** For a smooth section `α` of a
-Hermitian line and a smooth cutoff `χ` vanishing near `0`, the smooth two-forms `Θ` and `f`
-underlying the cutoff current and the curvature form satisfy `Θ + f = d(χ(|α|²) τ)`, so
-`Θ + f` is exact. -/
+/-- *The cutoff current plus the curvature form is exact.* For a smooth section {lean}`α` of a
+Hermitian line and a smooth cutoff {lean}`χ` vanishing near $`0`, the smooth two-forms {lean}`Θ` and
+{lean}`f` underlying the cutoff current and the curvature form satisfy
+$`\Theta + f = d(\chi(|\alpha|^2) \tau)`, so $`\Theta + f` is exact. -/
 theorem cutoffCurrent_add_lineCurvatureForm_mem_exactForms (hL : cov.IsHermitianLine J)
     {α : Π x : M, V x} (hα : CMDiff ∞ (T% α)) {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ)
     (hχ₀ : χ =ᶠ[𝓝 0] 0) {Θ f : SmoothForm I M ℝ 2}
@@ -236,9 +250,10 @@ theorem cutoffCurrent_add_lineCurvatureForm_mem_exactForms (hL : cov.IsHermitian
   funext x
   rw [Pi.add_apply, cutoffCurrent_apply, sub_add_cancel]
 
-/-- Near a point `x` where `α x ≠ 0`, the cutoff phase form is `χ(|α|²) θ` for a smooth one-form
-`θ`, the phase form of the unit section `α / |α|`, which is `⟪J α, ∇α⟫ / |α|²` at `x` and whose
-exterior derivative at `x` is the curvature form. -/
+/-- Near a point {lean}`x` where {lean}`α x ≠ 0`, the cutoff phase form is
+$`\chi(|\alpha|^2) \theta` for a smooth one-form $`\theta`, the phase form of the unit section
+$`\alpha / |\alpha|`, which is $`\langle J \alpha, \nabla\alpha \rangle / |\alpha|^2` at {lean}`x`
+and whose exterior derivative at {lean}`x` is the curvature form. -/
 private theorem exists_cutoffPhaseForm_eventuallyEq_smul (hL : cov.IsHermitianLine J)
     {α : Π x : M, V x} (hα : CMDiff ∞ (T% α)) {x : M} (hx : α x ≠ 0) :
     ∃ θ : SmoothForm I M ℝ 1, cov.lineCurvatureForm J x = mextDeriv θ.val x ∧
@@ -272,8 +287,9 @@ private theorem exists_cutoffPhaseForm_eventuallyEq_smul (hL : cov.IsHermitianLi
   rw [cutoffPhaseForm_apply, smul_apply, smul_eq_mul, hθv]
   ring
 
-/-- **The cutoff current vanishes where `χ = 1`**: for a smooth section `α` of a Hermitian line, the
-cutoff current vanishes at a point `x` with `α x ≠ 0` where `χ` is `1` near `|α x|²`. -/
+/-- *The cutoff current vanishes where $`\chi = 1`*: for a smooth section {lean}`α` of a Hermitian
+line, the cutoff current vanishes at a point {lean}`x` with {lean}`α x ≠ 0` where {lean}`χ` is $`1`
+near $`|\alpha(x)|^2`. -/
 theorem cutoffCurrent_eq_zero (hL : cov.IsHermitianLine J) {α : Π x : M, V x}
     (hα : CMDiff ∞ (T% α)) {χ : ℝ → ℝ} {x : M} (hx : α x ≠ 0) (hχ : χ =ᶠ[𝓝 (‖α x‖ ^ 2)] 1) :
     cov.cutoffCurrent J χ α x = 0 := by
@@ -286,14 +302,15 @@ theorem cutoffCurrent_eq_zero (hL : cov.IsHermitianLine J) {α : Π x : M, V x}
     rw [hy, hχy, Pi.one_apply, one_smul]
   rw [cutoffCurrent_apply, mextDeriv_congr_of_eventuallyEq hτ', hf, sub_self]
 
-/-- **The cutoff current on a pair of tangent vectors.** For a smooth section `α` of a Hermitian
-line and a cutoff `χ` vanishing near `0` and differentiable at `s = |α(x)|²`,
+/-- *The cutoff current on a pair of tangent vectors.* For a smooth section {lean}`α` of a Hermitian
+line and a cutoff {lean}`χ` vanishing near $`0` and differentiable at $`s = |\alpha(x)|^2`,
 
-`Θ(v, w) = -(1 - χ(s)) f(v, w) + 2 χ'(s) ⟪J ∇_v α, ∇_w α⟫`,
+$`\Theta(v, w) = -(1 - \chi(s)) f(v, w) + 2 \chi'(s) \langle J \nabla_v \alpha, \nabla_w \alpha \rangle`,
 
-where `-f = i F_∇`. Away from the zeros of `α` the second term is `χ'(s) (ds ∧ τ)(v, w)`, with
-`ds = 2 ⟪α, ∇α⟫` and `τ = ⟪J α, ∇α⟫ / s`; near the zeros of `α` it vanishes and `Θ = -f`. The
-identity holds at every point, including the zeros of `α`. -/
+where $`-f = i F_\nabla`. Away from the zeros of {lean}`α` the second term is
+$`\chi'(s) (ds \land \tau)(v, w)`, with $`ds = 2 \langle \alpha, \nabla\alpha \rangle` and
+$`\tau = \langle J \alpha, \nabla\alpha \rangle / s`; near the zeros of {lean}`α` it vanishes and
+$`\Theta = -f`. The identity holds at every point, including the zeros of {lean}`α`. -/
 theorem cutoffCurrent_apply_pair (hL : cov.IsHermitianLine J) {α : Π x : M, V x}
     (hα : CMDiff ∞ (T% α)) {χ : ℝ → ℝ} {x : M} (hχ : DifferentiableAt ℝ χ (‖α x‖ ^ 2))
     (hχ₀ : χ =ᶠ[𝓝 0] 0) (v w : TangentSpace I x) :
@@ -335,8 +352,8 @@ theorem cutoffCurrent_apply_pair (hL : cov.IsHermitianLine J) {α : Π x : M, V 
     field_simp
     linear_combination -2 * deriv χ (‖α x‖ ^ 2) * key
 
-/-- **Support of the cutoff current.** If `χ = 1` on `(c, ∞)` with `c ≥ 0`, the cutoff current is
-supported in `{|α|² ≤ c}`. -/
+/-- *Support of the cutoff current.* If $`\chi = 1` on $`(c, \infty)` with $`c \ge 0`, the cutoff
+current is supported in $`\{|\alpha|^2 \le c\}`. -/
 theorem tsupport_cutoffCurrent_subset (hL : cov.IsHermitianLine J) {α : Π x : M, V x}
     (hα : CMDiff ∞ (T% α)) {χ : ℝ → ℝ} {c : ℝ} (hc : 0 ≤ c) (hχ : EqOn χ 1 (Ioi c)) :
     tsupport (α := E [⋀^Fin 2]→L[ℝ] ℝ) (cov.cutoffCurrent J χ α) ⊆ {x | ‖α x‖ ^ 2 ≤ c} := by
@@ -347,10 +364,10 @@ theorem tsupport_cutoffCurrent_subset (hL : cov.IsHermitianLine J) {α : Π x : 
   have h₀ : α x ≠ 0 := norm_ne_zero_iff.mp (sq_pos_iff.mp (hc.trans_lt hlt))
   exact hx (hL.cutoffCurrent_eq_zero hα h₀ (eventuallyEq_of_mem (Ioi_mem_nhds hlt) hχ))
 
-/-- **Support of the cutoff current, for a cutoff vanishing near `0`.** If `χ` vanishes near `0`
-and `χ = 1` on `(c, ∞)`, the cutoff current is supported in `{|α|² ≤ c}`. This is
-`CovariantDerivative.IsHermitianLine.tsupport_cutoffCurrent_subset`, since such a cutoff forces
-`c ≥ 0` (`TauCeti.nonneg_of_cutoff_eventuallyEq_zero_of_eqOn_one`). -/
+/-- *Support of the cutoff current, for a cutoff vanishing near $`0`.* If {lean}`χ` vanishes near
+$`0` and $`\chi = 1` on $`(c, \infty)`, the cutoff current is supported in $`\{|\alpha|^2 \le c\}`.
+This is {name}`CovariantDerivative.IsHermitianLine.tsupport_cutoffCurrent_subset`, since such a
+cutoff forces $`c \ge 0` ({name}`TauCeti.nonneg_of_cutoff_eventuallyEq_zero_of_eqOn_one`). -/
 theorem tsupport_cutoffCurrent_subset_of_eventuallyEq_zero (hL : cov.IsHermitianLine J)
     {α : Π x : M, V x} (hα : CMDiff ∞ (T% α)) {χ : ℝ → ℝ} {c : ℝ} (hχ₀ : χ =ᶠ[𝓝 0] 0)
     (hχ₁ : EqOn χ 1 (Ioi c)) :
@@ -358,9 +375,9 @@ theorem tsupport_cutoffCurrent_subset_of_eventuallyEq_zero (hL : cov.IsHermitian
   hL.tsupport_cutoffCurrent_subset hα
     (TauCeti.nonneg_of_cutoff_eventuallyEq_zero_of_eqOn_one hχ₀ hχ₁) hχ₁
 
-/-- If `χ` vanishes near `0` and `χ = 1` on `(c, ∞)`, and `Φ : N → M` is a continuous map such
-that the preimage `Φ⁻¹{|α|² ≤ c}` is compact, then the preimage under `Φ` of the support of the
-cutoff current is compact. -/
+/-- If {lean}`χ` vanishes near $`0` and $`\chi = 1` on $`(c, \infty)`, and $`\Phi : N \to M` is a
+continuous map such that the preimage $`\Phi^{-1}\{|\alpha|^2 \le c\}` is compact, then the preimage
+under {lean}`Φ` of the support of the cutoff current is compact. -/
 theorem isCompact_preimage_tsupport_cutoffCurrent {N : Type*} [TopologicalSpace N]
     (hL : cov.IsHermitianLine J) {α : Π x : M, V x} (hα : CMDiff ∞ (T% α)) {χ : ℝ → ℝ} {c : ℝ}
     (hχ₀ : χ =ᶠ[𝓝 0] 0) (hχ₁ : EqOn χ 1 (Ioi c)) {Φ : N → M} (hΦ : Continuous Φ)

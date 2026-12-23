@@ -9,89 +9,98 @@ public import TauCeti.Analysis.InnerProductSpace.AlternatingForm
 public import TauCeti.Analysis.PDE.SeibergWitten.CoarseBounds
 public import TauCeti.Analysis.PDE.SeibergWitten.CutoffCurrent
 public import TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.Curvature
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The distance of the cutoff current to the cone of positive `(1,1)`-forms
+# The distance of the cutoff current to the cone of positive $`(1,1)`-forms
 
 In Taubes's passage from solutions of the large-parameter Seiberg–Witten equations on a symplectic
-four-manifold to pseudoholomorphic curves, the curvature `i F_a` of the connection on the line `E`
-is replaced by the **cutoff current** `Θ = i F_a + d(χ(|α|²) τ)`
-(`TauCeti.SeibergWitten.cutoffCurrent`), whose weak limits are the currents of the limiting
-curves. Such a limit is a positive `(1,1)`-current because the integrated distance of `Θ` to the
-cone of positive `(1,1)`-forms (`TauCeti.AlmostComplexStructure.positiveCone`) tends to zero. This
-file proves the coarse form of that estimate: with `h = (2 r)^(-1/2)`,
+four-manifold to pseudoholomorphic curves, the curvature $`i F_a` of the connection on the line $`E`
+is replaced by the *cutoff current* $`\Theta = i F_a + d(\chi(|\alpha|^2) \tau)`
+({name}`TauCeti.SeibergWitten.cutoffCurrent`), whose weak limits are the currents of the limiting
+curves. Such a limit is a positive $`(1,1)`-current because the integrated distance of $`\Theta` to
+the cone of positive $`(1,1)`-forms ({name}`TauCeti.AlmostComplexStructure.positiveCone`) tends to
+zero. This file proves the coarse form of that estimate: with $`h = (2 r)^{-1/2}`,
 
-`∫ dist(Θ, positiveCone) = O(r^(-1/2)) = O(h)`,
+$`\int \operatorname{dist}(\Theta, \operatorname{positiveCone}) = O(r^{-1/2}) = O(h)`,
 
 using only Taubes's coarse a priori bounds, before any refined estimate of the anti-self-dual
 curvature.
 
-At a point where `s = |α|²`, the cutoff current is
-`Θ(v, w) = (1 - χ(s)) i F_a(v, w) + 2 χ'(s) Im (conj (∇_v α) ∇_w α)`
-(`TauCeti.SeibergWitten.cutoffCurrent_apply_pair`). The distance to a pointed cone is subadditive
-and positively homogeneous (`AddSubmonoidClass.infDist_add_le`, `PointedCone.infDist_smul`), so
-the two terms are estimated separately:
+At a point where $`s = |\alpha|^2`, the cutoff current is
+$`\Theta(v, w) = (1 - \chi(s)) i F_a(v, w) + 2 \chi'(s) \operatorname{Im}(\operatorname{conj}(\nabla_v \alpha) \nabla_w \alpha)`
+({name}`TauCeti.SeibergWitten.cutoffCurrent_apply_pair`). The distance to a pointed cone is
+subadditive and positively homogeneous
+({name (scope := "TauCeti.Analysis.Convex.Cone.InfDist")}`AddSubmonoidClass.infDist_add_le`,
+{name (scope := "TauCeti.Analysis.Convex.Cone.InfDist")}`PointedCone.infDist_smul`), so the two
+terms are estimated separately:
 
-* the two-form `Im (conj (∇_v α) ∇_w α)` is at distance at most
-  `‖∂bar_a α‖ (‖∇_a α‖ + ‖∂_a α‖)` from the cone, since its `J`-linear part is positive
-  (`TauCeti.AlmostComplexStructure.infDist_positiveCone_le_of_inner_ιMulti_eq_im`);
-* the curvature `i F_a` is at distance `O(r |α| |β| + √r + 1)` from the cone
-  (`TauCeti.SeibergWitten.infDist_positiveCone_le_of_add_hodgeStar_eq`): its anti-`J`-invariant
-  part is `r q'(φ, β)`, and the negative part of its Hermitian form is `O(√r)` under the coarse
-  anti-self-dual bound `|F_a⁻| ≤ (r / (4 √2)) (1 + C r^(-1/2)) w₊ + C`.
+* the two-form $`\operatorname{Im}(\operatorname{conj}(\nabla_v \alpha) \nabla_w \alpha)` is at
+  distance at most $`\|\bar\partial_a \alpha\| (\|\nabla_a \alpha\| + \|\partial_a \alpha\|)` from
+  the cone, since its $`J`-linear part is positive
+  ({name}`TauCeti.AlmostComplexStructure.infDist_positiveCone_le_of_inner_ιMulti_eq_im`);
+* the curvature $`i F_a` is at distance $`O(r |\alpha| |\beta| + \sqrt{r} + 1)` from the cone
+  ({name}`TauCeti.SeibergWitten.infDist_positiveCone_le_of_add_hodgeStar_eq`): its
+  anti-$`J`-invariant part is $`r q'(\varphi, \beta)`, and the negative part of its Hermitian form
+  is $`O(\sqrt{r})` under the coarse anti-self-dual bound
+  $`|F_a^-| \le (r / (4 \sqrt{2})) (1 + C r^{-1/2}) w_+ + C`.
 
 The pointwise splitting is
-`TauCeti.AlmostComplexStructure.infDist_positiveCone_le_of_inner_ιMulti_eq`, and
-`TauCeti.SeibergWitten.infDist_positiveCone_cutoffCurrent_le` is its form for the cutoff current
-of a pair on a finite-dimensional inner product space with an orthogonal `J`:
+{name}`TauCeti.AlmostComplexStructure.infDist_positiveCone_le_of_inner_ιMulti_eq`, and
+{forward}`TauCeti.SeibergWitten.infDist_positiveCone_cutoffCurrent_le` is its form for the cutoff
+current of a pair on a finite-dimensional inner product space with an orthogonal $`J`:
 
-`dist(Θ, positiveCone) ≤ (1 - χ(s)) dist(i F_a, positiveCone) + 4 χ'(s) |∂bar_a α| |∇_a α|`.
+$`\operatorname{dist}(\Theta, \operatorname{positiveCone}) \le (1 - \chi(s)) \operatorname{dist}(i F_a, \operatorname{positiveCone}) + 4 \chi'(s) |\bar\partial_a \alpha| |\nabla_a \alpha|`.
 
-The curvature term only contributes where `χ(s) < 1`, that is on `{|α|² ≤ 1 / 2}`, a region of
-volume `O(1 / r)`, where `|1 - |α|² - |β|²| ≥ 1 / 4`. There
-`r |β| / 2 ≤ √r |1 - |α|² - |β|²| + r^(3/2) |β|² / 4`, so `∫ r |β| = O(r^(-1/2))` by
-`∫ |1 - |α|² - |β|²| = O(1 / r)` and `‖β‖₂² = O(1 / r²)`, and the `O(√r)` negative Hermitian
-density integrates to `O(r^(-1/2))`. The derivative term is `O(r^(-1/2))`
-by `‖∂bar_a α‖₂ = O(r^(-1/2))` and `‖∇_a α‖₂ = O(1)`. These coarse bounds are those of
-`TauCeti.Analysis.PDE.SeibergWitten.CoarseBounds`, and the integrated estimate is
-`TauCeti.SeibergWitten.integral_infDist_positiveCone_le`. As there, the fields are functions on
-an arbitrary finite measure space, written at each point in a unitary frame of the tangent space,
-and Taubes's coarse estimates are hypotheses; the constant depends only on their constants, the
-volume, the bound on the forcing term and the bound on `χ'`, so it is uniform in `r` and in the
-solution.
+The curvature term only contributes where $`\chi(s) < 1`, that is on $`\{|\alpha|^2 \le 1 / 2\}`, a
+region of volume $`O(1 / r)`, where $`|1 - |\alpha|^2 - |\beta|^2| \ge 1 / 4`. There
+$`r |\beta| / 2 \le \sqrt{r} |1 - |\alpha|^2 - |\beta|^2| + r^{3/2} |\beta|^2 / 4`, so
+$`\int r |\beta| = O(r^{-1/2})` by $`\int |1 - |\alpha|^2 - |\beta|^2| = O(1 / r)` and
+$`\|\beta\|_2^2 = O(1 / r^2)`, and the $`O(\sqrt{r})` negative Hermitian density integrates to
+$`O(r^{-1/2})`. The derivative term is $`O(r^{-1/2})` by
+$`\|\bar\partial_a \alpha\|_2 = O(r^{-1/2})` and $`\|\nabla_a \alpha\|_2 = O(1)`. These coarse
+bounds are those of {module}`TauCeti.Analysis.PDE.SeibergWitten.CoarseBounds`, and the integrated
+estimate is {forward}`TauCeti.SeibergWitten.integral_infDist_positiveCone_le`. As there, the fields
+are functions on an arbitrary finite measure space, written at each point in a unitary frame of the
+tangent space, and Taubes's coarse estimates are hypotheses; the constant depends only on their
+constants, the volume, the bound on the forcing term and the bound on $`\chi'`, so it is uniform in
+$`r` and in the solution.
 
-**The anti-`J`-invariant and negative Hermitian parts.** The same bound holds for every function
+*The anti-$`J`-invariant and negative Hermitian parts.* The same bound holds for every function
 dominated almost everywhere by the distance to the cone
-(`TauCeti.SeibergWitten.integral_le_of_ae_le_infDist_positiveCone`). Conversely to the pointwise
-splitting, the distance controls the anti-`J`-invariant part `-D_J² Θ / 4`,
-`‖D_J² Θ‖ / 4 ≤ dist(Θ, positiveCone)`, and the negative part of the Hermitian density,
-`Θ(v, J v) ≥ -dist(Θ, positiveCone) ‖v‖²`
-(`TauCeti.AlmostComplexStructure.norm_lieMap_lieMap_le_four_mul_infDist`,
-`TauCeti.AlmostComplexStructure.neg_infDist_mul_le_inner_ιMulti`). Hence both have integral
-`O(h)`: `∫ ‖D_J² Θ‖ / 4 = O(h)`
-(`TauCeti.SeibergWitten.integral_norm_lieMap_lieMap_div_four_le`), and
-`∫ Θ(v, J v)⁻ = O(h)` for every field `v` of vectors of norm at most one
-(`TauCeti.SeibergWitten.integral_negPart_inner_ιMulti_le`), although the negative Hermitian
-density may be of size `r^(1/2)` on the region `{|α|² ≤ 1 / 2}`. These are bounds on Bochner
-integrals, which are `0` for functions that are not integrable. They are `L¹` bounds once `Θ` (and
-`v`) are a.e.-strongly measurable: the integrands are then dominated by an integrable majorant of
-the coarse fields, hence integrable.
+({forward}`TauCeti.SeibergWitten.integral_le_of_ae_le_infDist_positiveCone`). Conversely to the
+pointwise splitting, the distance controls the anti-$`J`-invariant part $`-D_J^2 \Theta / 4`,
+$`\|D_J^2 \Theta\| / 4 \le \operatorname{dist}(\Theta, \operatorname{positiveCone})`, and the
+negative part of the Hermitian density,
+$`\Theta(v, J v) \ge -\operatorname{dist}(\Theta, \operatorname{positiveCone}) \|v\|^2`
+({name}`TauCeti.AlmostComplexStructure.norm_lieMap_lieMap_le_four_mul_infDist`,
+{name}`TauCeti.AlmostComplexStructure.neg_infDist_mul_le_inner_ιMulti`). Hence both have integral
+$`O(h)`: $`\int \|D_J^2 \Theta\| / 4 = O(h)`
+({forward}`TauCeti.SeibergWitten.integral_norm_lieMap_lieMap_div_four_le`), and
+$`\int \Theta(v, J v)^- = O(h)` for every field $`v` of vectors of norm at most one
+({forward}`TauCeti.SeibergWitten.integral_negPart_inner_ιMulti_le`), although the negative Hermitian
+density may be of size $`r^{1/2}` on the region $`\{|\alpha|^2 \le 1 / 2\}`. These are bounds on
+Bochner integrals, which are $`0` for functions that are not integrable. They are $`L^1` bounds once
+$`\Theta` (and $`v`) are a.e.-strongly measurable: the integrands are then dominated by an
+integrable majorant of the coarse fields, hence integrable.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.infDist_positiveCone_cutoffCurrent_le`: the pointwise bound for the cutoff
-  current.
-* `TauCeti.SeibergWitten.integral_infDist_positiveCone_le`: the integrated distance of the cutoff
-  current to the positive cone is `O(r^(-1/2))`.
-* `TauCeti.SeibergWitten.integral_le_of_ae_le_infDist_positiveCone`: the same bound for every
-  function dominated by that distance.
-* `TauCeti.SeibergWitten.integral_norm_lieMap_lieMap_div_four_le`,
-  `TauCeti.SeibergWitten.integral_negPart_inner_ιMulti_le`: the anti-`J`-invariant part and the
-  negative Hermitian part of the cutoff current have integral `O(r^(-1/2))`.
+* {forward}`TauCeti.SeibergWitten.infDist_positiveCone_cutoffCurrent_le`: the pointwise bound for
+  the cutoff current.
+* {forward}`TauCeti.SeibergWitten.integral_infDist_positiveCone_le`: the integrated distance of the
+  cutoff current to the positive cone is $`O(r^{-1/2})`.
+* {forward}`TauCeti.SeibergWitten.integral_le_of_ae_le_infDist_positiveCone`: the same bound for
+  every function dominated by that distance.
+* {forward}`TauCeti.SeibergWitten.integral_norm_lieMap_lieMap_div_four_le`,
+  {forward}`TauCeti.SeibergWitten.integral_negPart_inner_ιMulti_le`: the anti-$`J`-invariant part
+  and the negative Hermitian part of the cutoff current have integral $`O(r^{-1/2})`.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 * C. H. Taubes, *Seiberg–Witten invariants and pseudo-holomorphic subvarieties for self-dual,
   harmonic 2-forms*, Geom. Topol. 3 (1999), 167–210.
@@ -111,15 +120,16 @@ section Pointwise
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {J : AlmostComplexStructure V}
 
-/-- **The distance of the cutoff current to the positive cone.** Let `J` be an orthogonal almost
-complex structure on a finite-dimensional inner product space, `(b, α)` an abelian Higgs pair with
-curvature `i F_a = -db`, and `χ` a cutoff vanishing near `0` with `χ(s) ≤ 1` and `χ'(s) ≥ 0` at
-`s = |α(x)|²`. Then, at `x`, the cutoff current `Θ = i F_a + d(χ(|α|²) τ)` satisfies
+/-- *The distance of the cutoff current to the positive cone.* Let {lean}`J` be an orthogonal almost
+complex structure on a finite-dimensional inner product space, $`(b, \alpha)` an abelian Higgs pair
+with curvature $`i F_a = -db`, and {lean}`χ` a cutoff vanishing near $`0` with $`\chi(s) \le 1` and
+$`\chi'(s) \ge 0` at $`s = |\alpha(x)|^2`. Then, at {lean}`x`, the cutoff current
+$`\Theta = i F_a + d(\chi(|\alpha|^2) \tau)` satisfies
 
-`dist(Θ, positiveCone) ≤ (1 - χ(s)) dist(i F_a, positiveCone) + 4 χ'(s) ‖∂bar_a α‖ ‖∇_a α‖`.
+$`\operatorname{dist}(\Theta, \operatorname{positiveCone}) \le (1 - \chi(s)) \operatorname{dist}(i F_a, \operatorname{positiveCone}) + 4 \chi'(s) \|\bar\partial_a \alpha\| \|\nabla_a \alpha\|`.
 
 Two-forms are identified with two-vectors through the inner product
-(`TauCeti.alternatingFormEquiv`). -/
+({name}`TauCeti.alternatingFormEquiv`). -/
 theorem infDist_positiveCone_cutoffCurrent_le (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w⟫)
     {χ : ℝ → ℝ} {b : V → V [⋀^Fin 1]→L[ℝ] ℝ} {α : V → ℂ} {x : V} (hα : ContDiffAt ℝ 2 α x)
     (hb : DifferentiableAt ℝ b x) (hχ : DifferentiableAt ℝ χ (Complex.normSq (α x)))
@@ -153,8 +163,8 @@ end Pointwise
 
 section Arithmetic
 
-/-- The derivative term of the cutoff current, by the arithmetic-geometric mean inequality:
-if `0 ≤ c ≤ 2 M` and `a' ≤ a`, then `c b (a + a') ≤ 2 M (q b² + a² / q)` for `q > 0`. -/
+/-- The derivative term of the cutoff current, by the arithmetic-geometric mean inequality: if
+$`0 \le c \le 2 M` and $`a' \le a`, then $`c b (a + a') \le 2 M (q b^2 + a^2 / q)` for $`q > 0`. -/
 private theorem mul_mul_add_le {a a' b c q M : ℝ} (hq : 0 < q) (ha : 0 ≤ a) (hb : 0 ≤ b)
     (ha' : a' ≤ a) (hc : 0 ≤ c) (hcM : c ≤ 2 * M) :
     c * (b * (a + a')) ≤ 2 * M * (q * b ^ 2 + a ^ 2 / q) := by
@@ -170,10 +180,11 @@ private theorem mul_mul_add_le {a a' b c q M : ℝ} (hq : 0 < q) (ha : 0 ≤ a) 
         gcongr
         linarith
 
-/-- The curvature term of the cutoff current, by crude bounds. Here `d` stands for the distance
-of the curvature to the positive cone, `p = |φ| ≤ 1`, `t = |β|`, `w = w₊ ≤ 1`, `n = |η| ≤ N`,
-`q = √r` and `δ = 1 - |φ|² - |β|²`, with `|δ| ≥ 1 / 4`. The term `r t / 2` is split as
-`q / 4 + r q t² / 4` by `2 q t ≤ 1 + r t²`. -/
+/-- The curvature term of the cutoff current, by crude bounds. Here {lean}`d` stands for the
+distance of the curvature to the positive cone, $`p = |\varphi| \le 1`, $`t = |\beta|`,
+$`w = w_+ \le 1`, $`n = |\eta| \le N`, $`q = \sqrt{r}` and $`\delta = 1 - |\varphi|^2 - |\beta|^2`,
+with $`|\delta| \ge 1 / 4`. The term {lean}`r * t / 2` is split as $`q / 4 + r q t^2 / 4` by
+$`2 q t \le 1 + r t^2`. -/
 private theorem mul_le_of_quarter_le_abs {a d p t w n δ r q C N : ℝ} (ha1 : a ≤ 1)
     (hqq : q * q = r) (hq : 0 < q) (hC : 0 ≤ C) (hp1 : p ≤ 1) (ht : 0 ≤ t) (hw1 : w ≤ 1)
     (hn0 : 0 ≤ n) (hn : n ≤ N) (hδ : 1 / 4 ≤ |δ|) (hd0 : 0 ≤ d)
@@ -215,9 +226,10 @@ private theorem mul_le_of_quarter_le_abs {a d p t w n δ r q C N : ℝ} (ha1 : a
   calc a * d ≤ d := mul_le_of_le_one_left hd0 ha1
     _ ≤ (q + 4 * (C * q + 2 * C + N)) * |δ| + r * q / 4 * t ^ 2 := by nlinarith
 
-/-- The final arithmetic: with `q = √r ≥ 1`, the integrals `I₁ = ∫ |δ| ≤ C / r`,
-`I₂ = ∫ |β|² ≤ A / r²`, `I₃ = ∫ |Dbar|² ≤ B / r` and `I₄ = ∫ |Dα|² ≤ A` give the bound
-`(C + A / 4 + 12 C² + 4 C N + 2 M (A + B)) / q` on the integral of the dominating function. -/
+/-- The final arithmetic: with $`q = \sqrt{r} \ge 1`, the integrals
+$`I_1 = \int |\delta| \le C / r`, $`I_2 = \int |\beta|^2 \le A / r^2`,
+$`I_3 = \int |\operatorname{Dbar}|^2 \le B / r` and $`I_4 = \int |D\alpha|^2 \le A` give the bound
+$`(C + A / 4 + 12 C^2 + 4 C N + 2 M (A + B)) / q` on the integral of the dominating function. -/
 private theorem add_add_le_div {q r C N M A B I₁ I₂ I₃ I₄ : ℝ} (hq1 : 1 ≤ q) (hqq : q * q = r)
     (hC : 0 ≤ C) (hN : 0 ≤ N) (hM : 0 ≤ M) (hI₁ : I₁ ≤ C / r) (hI₂ : I₂ ≤ A / r ^ 2)
     (hI₃ : I₃ ≤ B / r) (hI₄ : I₄ ≤ A) :
@@ -332,13 +344,14 @@ private theorem infDist_positiveCone_le_add_add {Θ F η : ⋀[ℝ]^2 V}
 
 variable {X Fβ : Type*} [MeasurableSpace X] {μ : Measure X} [NormedAddCommGroup Fβ]
 
-/-- **Quantities dominated by the distance of the cutoff current to the positive cone.** Under
-the hypotheses of `TauCeti.SeibergWitten.integral_infDist_positiveCone_le`, every function `f` with
-`0 ≤ f ≤ dist(Θ, positiveCone)` almost everywhere has integral at most the same bound
-`(C + A / 4 + 12 C² + 4 C N + 2 M (A + B)) / √r`, with `A = 2 C (C + Vol X)` and
-`B = C² (√A + 1)²`. This bounds the Bochner integral, so it has content only when `f` is
-a.e.-strongly measurable; then `f` is integrable, being dominated by an integrable function of the
-coarse fields. -/
+/-- *Quantities dominated by the distance of the cutoff current to the positive cone.* Under the
+hypotheses of {forward}`TauCeti.SeibergWitten.integral_infDist_positiveCone_le`, every function
+{lean}`f` with $`0 \le f \le \operatorname{dist}(\Theta, \operatorname{positiveCone})` almost
+everywhere has integral at most the same bound
+$`(C + A / 4 + 12 C^2 + 4 C N + 2 M (A + B)) / \sqrt{r}`, with $`A = 2 C (C + \operatorname{Vol} X)`
+and $`B = C^2 (\sqrt{A} + 1)^2`. This bounds the Bochner integral, so it has content only when
+{lean}`f` is a.e.-strongly measurable; then {lean}`f` is integrable, being dominated by an
+integrable function of the coarse fields. -/
 theorem integral_le_of_ae_le_infDist_positiveCone [IsFiniteMeasure μ] {F η Θ : X → ⋀[ℝ]^2 V}
     {f : X → ℝ} {φ β : X → positiveHalfSpinors o ρ} {Dα Dbar : X → V →L[ℝ] ℂ} {Dβ : X → Fβ}
     (hr : 1 ≤ r) (hC : 0 ≤ C) (hCr : 8 * C ≤ r) (hN : 0 ≤ N)
@@ -410,27 +423,31 @@ theorem integral_le_of_ae_le_infDist_positiveCone [IsFiniteMeasure μ] {F η Θ 
           hgrad hDα' hDbar)
         (integral_norm_sq_le_of_add_mul_norm_sq_le hr0 hC (by linarith) hδ hL1 hβK hgrad)
 
-/-- **The coarse distance of the cutoff current to the positive cone is `O(r^(-1/2))`.** On a
-finite measure space `X`, consider at each point, written in a unitary frame `e` with
-`J e₀ = e₁`, `J e₂ = e₃`, the fields of a solution of the large-parameter Seiberg–Witten equations:
-the spinor components `φ = α u₀` and `β`, the curvature `F = i F_a`, the forcing `η`, the
-covariant derivatives `Dα = ∇_a α` and `Dβ = ∇β`, the antilinear part `Dbar = ∂bar_a α`, and the
-cutoff current `Θ`, so that
+/-- *The coarse distance of the cutoff current to the positive cone is $`O(r^{-1/2})`.* On a finite
+measure space {lean}`X`, consider at each point, written in a unitary frame {lean}`e` with
+$`J e_0 = e_1`, $`J e_2 = e_3`, the fields of a solution of the large-parameter Seiberg–Witten
+equations: the spinor components $`\varphi = \alpha u_0` and {lean}`β`, the curvature $`F = i F_a`,
+the forcing {lean}`η`, the covariant derivatives $`D\alpha = \nabla_a \alpha` and
+$`D\beta = \nabla\beta`, the antilinear part $`\operatorname{Dbar} = \bar\partial_a \alpha`, and the
+cutoff current {lean}`Θ`, so that
 
-* `F + ⋆F = (r / 4) ω - q(√r (φ + β)) - η` with `‖η‖ ≤ N`,
-* `Θ(u, w) = (1 - χ(|φ|²)) F(u, w) + 2 χ'(|φ|²) Im (conj (Dα u) Dα w)`, for a cutoff `χ` with
-  values in `[0, 1]`, equal to `1` on `(1 / 2, ∞)` and with `0 ≤ χ' ≤ M`,
-* `Dα - Dbar` is `J`-linear and no longer than `Dα`.
+* $`F + \star F = (r / 4) \omega - q(\sqrt{r} (\varphi + \beta)) - \eta` with $`\|\eta\| \le N`,
+* $`\Theta(u, w) = (1 - \chi(|\varphi|^2)) F(u, w) + 2 \chi'(|\varphi|^2) \operatorname{Im}(\operatorname{conj}(D\alpha(u)) D\alpha(w))`,
+  for a cutoff {lean}`χ` with values in $`[0, 1]`, equal to $`1` on $`(1 / 2, \infty)` and with
+  $`0 \le \chi' \le M`,
+* {lean}`Dα - Dbar` is {lean}`J`-linear and no longer than {lean}`Dα`.
 
-Assume Taubes's coarse bounds with constant `C ≥ 0`, where `w₊ = max (1 - |φ|²) 0`:
-`r ∫ |1 - |φ|² - |β|²| ≤ C`, `|φ|² + |β|² ≤ 1 + C / r`, `|β|² ≤ (C / r) w₊ + C / r²`,
-`|Dα|² + r |Dβ|² ≤ C r w₊ + C`, `‖Dbar‖₂ ≤ C r^(-1/2) (‖Dα - Dbar‖₂ + 1)` and the coarse
-anti-self-dual bound `|F⁻| ≤ (r / (4 √2)) (1 + C / √r) w₊ + C`. If `r ≥ 1` and `r ≥ 8 C`, then
+Assume Taubes's coarse bounds with constant $`C \ge 0`, where $`w_+ = \max(1 - |\varphi|^2, 0)`:
+$`r \int |1 - |\varphi|^2 - |\beta|^2| \le C`, $`|\varphi|^2 + |\beta|^2 \le 1 + C / r`,
+$`|\beta|^2 \le (C / r) w_+ + C / r^2`, $`|D\alpha|^2 + r |D\beta|^2 \le C r w_+ + C`,
+$`\|\operatorname{Dbar}\|_2 \le C r^{-1/2} (\|D\alpha - \operatorname{Dbar}\|_2 + 1)` and the coarse
+anti-self-dual bound $`|F^-| \le (r / (4 \sqrt{2})) (1 + C / \sqrt{r}) w_+ + C`. If $`r \ge 1` and
+$`r \ge 8 C`, then
 
-`∫ dist(Θ, positiveCone) ≤ (C + A / 4 + 12 C² + 4 C N + 2 M (A + B)) / √r`,
+$`\int \operatorname{dist}(\Theta, \operatorname{positiveCone}) \le (C + A / 4 + 12 C^2 + 4 C N + 2 M (A + B)) / \sqrt{r}`,
 
-where `A = 2 C (C + Vol X)` and `B = C² (√A + 1)²`. With `h = (2 r)^(-1/2)` the right side is
-`O(h)`, uniformly in the solution. -/
+where $`A = 2 C (C + \operatorname{Vol} X)` and $`B = C^2 (\sqrt{A} + 1)^2`. With
+$`h = (2 r)^{-1/2}` the right side is $`O(h)`, uniformly in the solution. -/
 theorem integral_infDist_positiveCone_le [IsFiniteMeasure μ] {F η Θ : X → ⋀[ℝ]^2 V}
     {φ β : X → positiveHalfSpinors o ρ} {Dα Dbar : X → V →L[ℝ] ℂ} {Dβ : X → Fβ}
     (hr : 1 ≤ r) (hC : 0 ≤ C) (hCr : 8 * C ≤ r) (hN : 0 ≤ N)
@@ -464,17 +481,17 @@ theorem integral_infDist_positiveCone_le [IsFiniteMeasure μ] {F η Θ : X → �
     hF hη hFm hΘ hJlin hDα' hδ hβ2 hDα2 hDbar2 hL1 hφβ hβK hgrad hDbar
     (.of_forall fun _ ↦ ⟨infDist_nonneg, le_rfl⟩)
 
-/-- **The anti-`J`-invariant part of the cutoff current has integral `O(h)`.** Under the hypotheses
-of `TauCeti.SeibergWitten.integral_infDist_positiveCone_le`, the anti-`J`-invariant part
-`-D_J² Θ / 4` of the cutoff current satisfies
+/-- *The anti-{lean}`J`-invariant part of the cutoff current has integral $`O(h)`.* Under the
+hypotheses of {name}`TauCeti.SeibergWitten.integral_infDist_positiveCone_le`, the
+anti-{lean}`J`-invariant part $`-D_J^2 \Theta / 4` of the cutoff current satisfies
 
-`∫ ‖D_J² Θ‖ / 4 ≤ (C + A / 4 + 12 C² + 4 C N + 2 M (A + B)) / √r`,
+$`\int \|D_J^2 \Theta\| / 4 \le (C + A / 4 + 12 C^2 + 4 C N + 2 M (A + B)) / \sqrt{r}`,
 
-with `A = 2 C (C + Vol X)` and `B = C² (√A + 1)²`, since it is pointwise no longer than the
-distance of `Θ` to the positive cone
-(`TauCeti.AlmostComplexStructure.norm_lieMap_lieMap_le_four_mul_infDist`). With
-`h = (2 r)^(-1/2)` the right side is `O(h)`. This is an `L¹` bound once `Θ` is a.e.-strongly
-measurable, since the integrand is then integrable. -/
+with $`A = 2 C (C + \operatorname{Vol} X)` and $`B = C^2 (\sqrt{A} + 1)^2`, since it is pointwise no
+longer than the distance of {lean}`Θ` to the positive cone
+({name}`TauCeti.AlmostComplexStructure.norm_lieMap_lieMap_le_four_mul_infDist`). With
+$`h = (2 r)^{-1/2}` the right side is $`O(h)`. This is an $`L^1` bound once {lean}`Θ` is
+a.e.-strongly measurable, since the integrand is then integrable. -/
 theorem integral_norm_lieMap_lieMap_div_four_le [IsFiniteMeasure μ] {F η Θ : X → ⋀[ℝ]^2 V}
     {φ β : X → positiveHalfSpinors o ρ} {Dα Dbar : X → V →L[ℝ] ℂ} {Dβ : X → Fβ}
     (hr : 1 ≤ r) (hC : 0 ≤ C) (hCr : 8 * C ≤ r) (hN : 0 ≤ N)
@@ -510,17 +527,18 @@ theorem integral_norm_lieMap_lieMap_div_four_le [IsFiniteMeasure μ] {F η Θ : 
       linarith [AlmostComplexStructure.norm_lieMap_lieMap_le_four_mul_infDist
         (AlmostComplexStructure.inner_apply_apply_of_orthonormalBasis h₀ h₂₃) (Θ x)]⟩)
 
-/-- **The negative Hermitian part of the cutoff current has integral `O(h)`.** Under the hypotheses
-of `TauCeti.SeibergWitten.integral_infDist_positiveCone_le`, for every field `v` of vectors of norm
-at most one, the negative part of the Hermitian density `Θ(v, J v)` satisfies
+/-- *The negative Hermitian part of the cutoff current has integral $`O(h)`.* Under the hypotheses
+of {name}`TauCeti.SeibergWitten.integral_infDist_positiveCone_le`, for every field {lean}`v` of
+vectors of norm at most one, the negative part of the Hermitian density $`\Theta(v, J v)` satisfies
 
-`∫ Θ(v, J v)⁻ ≤ (C + A / 4 + 12 C² + 4 C N + 2 M (A + B)) / √r`,
+$`\int \Theta(v, J v)^- \le (C + A / 4 + 12 C^2 + 4 C N + 2 M (A + B)) / \sqrt{r}`,
 
-with `A = 2 C (C + Vol X)` and `B = C² (√A + 1)²`, since `Θ(v, J v) ≥ -dist(Θ, positiveCone) ‖v‖²`
-(`TauCeti.AlmostComplexStructure.neg_infDist_mul_le_inner_ιMulti`). The density itself can be of
-size `r^(1/2)` where `|α|` is small, but its integral is `O(h)` with `h = (2 r)^(-1/2)`. This is an
-`L¹` bound once `Θ` and `v` are a.e.-strongly measurable, since the integrand is then
-integrable. -/
+with $`A = 2 C (C + \operatorname{Vol} X)` and $`B = C^2 (\sqrt{A} + 1)^2`, since
+$`\Theta(v, J v) \ge -\operatorname{dist}(\Theta, \operatorname{positiveCone}) \|v\|^2`
+({name}`TauCeti.AlmostComplexStructure.neg_infDist_mul_le_inner_ιMulti`). The density itself can be
+of size $`r^{1/2}` where $`|\alpha|` is small, but its integral is $`O(h)` with $`h = (2 r)^{-1/2}`.
+This is an $`L^1` bound once {lean}`Θ` and {lean}`v` are a.e.-strongly measurable, since the
+integrand is then integrable. -/
 theorem integral_negPart_inner_ιMulti_le [IsFiniteMeasure μ] {F η Θ : X → ⋀[ℝ]^2 V}
     {v : X → V} {φ β : X → positiveHalfSpinors o ρ} {Dα Dbar : X → V →L[ℝ] ℂ} {Dβ : X → Fβ}
     (hr : 1 ≤ r) (hC : 0 ≤ C) (hCr : 8 * C ≤ r) (hN : 0 ≤ N)

@@ -9,87 +9,99 @@ public import TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.BarrierGradient
 import TauCeti.Analysis.Calculus.DifferentialForm.Curl
 import TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.Curvature
 import TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.FlatChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Hermitian barrier coupled with `r |β|²`
+# The Hermitian barrier coupled with $`r |\beta|^2`
 
-Let `V` be flat four-space with a constant orthogonal complex structure `J` and Kähler form `ω`,
-let `u₀` be a constant unit spinor on the canonical line, `P_α u₀ = u₀`, and let the real
-curvature `F = -db` of a connection `d + i b` satisfy Taubes's curvature equation
-`F + ⋆F = (r / 4) ω - q(√r χ) - η` for the normalized spinor `χ = α u₀ + β`, with `β` in the
-complementary line, `P_α β = 0`, and `√r χ` a solution of the flat Dirac equation. The Hermitian
-part `B(v, v) = F(v, J v)` of the curvature satisfies the barrier identity
+Let $`V` be flat four-space with a constant orthogonal complex structure $`J` and Kähler form
+$`\omega`, let $`u_0` be a constant unit spinor on the canonical line, $`P_{\alpha} u_0 = u_0`, and
+let the real curvature $`F = -db` of a connection $`d + i b` satisfy Taubes's curvature equation
+$`F + \star F = (r / 4) \omega - q(\sqrt{r} \chi) - \eta` for the normalized spinor
+$`\chi = \alpha u_0 + \beta`, with $`\beta` in the complementary line, $`P_{\alpha} \beta = 0`, and
+$`\sqrt{r} \chi` a solution of the flat Dirac equation. The Hermitian part $`B(v, v) = F(v, J v)` of
+the curvature satisfies the barrier identity
 
-`Δ (B(v, v)) = (r |χ|² / 2) B(v, v) + Im ⟪∇_{J v} Ψ, ∇_v Ψ⟫ + (d δ η)(v, J v)`,  `Ψ = √r χ`,
+$`\Delta (B(v, v)) = (r |\chi|^2 / 2) B(v, v) + \operatorname{Im} \langle \nabla_{J v} \Psi, \nabla_v \Psi \rangle + (d \delta \eta)(v, J v)`,
+$`\Psi = \sqrt{r} \chi`,
 
-whose gradient term is at most `2 r |∇β|² |v|²`
-(`TauCeti.SeibergWitten.im_inner_covariantDeriv_sqrt_smul_add_le_of_flatDirac_eq_zero`). Taubes's
-coarse bounds only give `r |∇β|² ≤ C r w₊ + C`, so this source is not bounded independently of
-`r`, and the minimum principle applied to `B` alone does not give a lower bound uniform in `r`.
-This file absorbs the gradient term into a coupled tensor.
+whose gradient term is at most $`2 r |\nabla\beta|^2 |v|^2`
+({name}`TauCeti.SeibergWitten.im_inner_covariantDeriv_sqrt_smul_add_le_of_flatDirac_eq_zero`).
+Taubes's coarse bounds only give $`r |\nabla\beta|^2 \le C r w_+ + C`, so this source is not bounded
+independently of $`r`, and the minimum principle applied to $`B` alone does not give a lower bound
+uniform in $`r`. This file absorbs the gradient term into a coupled tensor.
 
-**The component `β`.** Projecting the forced Weitzenböck equation
-`∇*∇χ + (r / 4) (|χ|² - 1) χ + (r / 2) β + C(iη) χ / 2 = 0`
-(`TauCeti.SeibergWitten.sum_covariantDeriv_eq_of_add_hodgeStar_eq`) onto the complementary line
-gives `∇*∇β + (r / 4) (|χ|² + 1) β + P_β C(iη) χ / 2 = 0`, and so
+*The component $`\beta`.* Projecting the forced Weitzenböck equation
+$`\nabla^*\nabla\chi + (r / 4) (|\chi|^2 - 1) \chi + (r / 2) \beta + C(i\eta) \chi / 2 = 0`
+({name}`TauCeti.SeibergWitten.sum_covariantDeriv_eq_of_add_hodgeStar_eq`) onto the complementary
+line gives $`\nabla^*\nabla\beta + (r / 4) (|\chi|^2 + 1) \beta + P_{\beta} C(i\eta) \chi / 2 = 0`,
+and so
 
-`Δ |β|² = 2 |∇β|² + (r / 2) (|χ|² + 1) |β|² + Re ⟪β, C(iη) χ⟫`
+$`\Delta |\beta|^2 = 2 |\nabla\beta|^2 + (r / 2) (|\chi|^2 + 1) |\beta|^2 + \operatorname{Re} \langle \beta, C(i\eta) \chi \rangle`
 
-(`TauCeti.SeibergWitten.laplacian_norm_sq_cliffordProjection_neg_eq_of_add_hodgeStar_eq`), with
-`|∇β|² = ∑ₖ |∇_{eₖ} β|²`.
+({name}`TauCeti.SeibergWitten.laplacian_norm_sq_cliffordProjection_neg_eq_of_add_hodgeStar_eq`),
+with $`|\nabla\beta|^2 = \sum_k |\nabla_{e_k} \beta|^2`.
 
-**The coupled tensor.** The Hermitian part of `ω` is the metric, so the Hermitian part of
-`F - r |β|² ω` is `B(v, v) - r |β|² |v|²`. In its Laplacian the term `2 r |∇β|² |v|²` of
-`r |v|² Δ |β|²` cancels the bound on the gradient term exactly, and the potential term
-`(r² / 2) (|χ|² + 1) |β|² |v|²` exceeds the matching part `(r² |χ|² / 2) |β|² |v|²` of the potential
-of the barrier identity by `(r² / 2) |β|² |v|²`, which absorbs the forcing term
-`r Re ⟪β, C(iη) χ⟫ |v|²` up to `|η|² |χ|² |v|²`. So
+*The coupled tensor.* The Hermitian part of $`\omega` is the metric, so the Hermitian part of
+$`F - r |\beta|^2 \omega` is $`B(v, v) - r |\beta|^2 |v|^2`. In its Laplacian the term
+$`2 r |\nabla\beta|^2 |v|^2` of $`r |v|^2 \Delta |\beta|^2` cancels the bound on the gradient term
+exactly, and the potential term $`(r^2 / 2) (|\chi|^2 + 1) |\beta|^2 |v|^2` exceeds the matching
+part $`(r^2 |\chi|^2 / 2) |\beta|^2 |v|^2` of the potential of the barrier identity by
+$`(r^2 / 2) |\beta|^2 |v|^2`, which absorbs the forcing term
+$`r \operatorname{Re} \langle \beta, C(i\eta) \chi \rangle |v|^2` up to $`|\eta|^2 |\chi|^2 |v|^2`.
+So
 
-`Δ (B(v, v) - r |β|² |v|²) ≤ (r |χ|² / 2) (B(v, v) - r |β|² |v|²) + (d δ η)(v, J v)
-  + |η|² |χ|² |v|²`
+$`\Delta (B(v, v) - r |\beta|^2 |v|^2) \le (r |\chi|^2 / 2) (B(v, v) - r |\beta|^2 |v|^2) + (d \delta \eta)(v, J v) + |\eta|^2 |\chi|^2 |v|^2`
 
-(`TauCeti.SeibergWitten.laplacian_hermitianForm_sub_smul_kahlerForm_apply_self_le`): the coupled
-tensor is a supersolution of `Δ - r |χ|² / 2` up to a source bounded by the forcing alone, with no
-derivative of `β` left.
+({forward}`TauCeti.SeibergWitten.laplacian_hermitianForm_sub_smul_kahlerForm_apply_self_le`): the
+coupled tensor is a supersolution of $`\Delta - r |\chi|^2 / 2` up to a source bounded by the
+forcing alone, with no derivative of $`\beta` left.
 
-**The lower bound.** The minimum principle for the Hermitian part of a field of two-forms
-(Hamilton's maximum principle for symmetric tensors, with a barrier through the zeros of `α`)
-then gives, over a compact set `K` in a ball of radius `R₀`, if `(d δ η)(v, J v) + |η|² |χ|² ≤ k`
-for unit vectors and `B(v, v) - r |β|² ≥ m` on unit vectors over the frontier of `K`,
+*The lower bound.* The minimum principle for the Hermitian part of a field of two-forms (Hamilton's
+maximum principle for symmetric tensors, with a barrier through the zeros of $`\alpha`) then gives,
+over a compact set $`K` in a ball of radius $`R_0`, if
+$`(d \delta \eta)(v, J v) + |\eta|^2 |\chi|^2 \le k` for unit vectors and
+$`B(v, v) - r |\beta|^2 \ge m` on unit vectors over the frontier of $`K`,
 
-`B(v, v) ≥ (r |β|² + min m 0 - k R₀² / 8) |v|²`  on `K`
+$`B(v, v) \ge (r |\beta|^2 + \min(m, 0) - k R_0^2 / 8) |v|^2`  on $`K`
 
-(`mul_norm_sq_add_min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_flatDirac_eq_zero`,
-in the namespace `TauCeti.SeibergWitten`). Through the least eigenvalue `⟪ω, F⟫ / 2 - |F⁻| / √2`
-of `B` and the `ω`-component `⟪ω, F⟫ / 2 = (r / 8) (1 - |α|² + |β|²) - ⟪ω, η⟫ / 4` of the curvature
-equation, this is Taubes's refined bound on the anti-self-dual curvature, with no hypothesis on
-the derivatives of `β`:
+({forward (full := TauCeti.SeibergWitten.mul_norm_sq_add_min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_flatDirac_eq_zero)}`mul_norm_sq_add_min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_flatDirac_eq_zero`,
+in the namespace TauCeti.SeibergWitten). Through the least eigenvalue
+$`\langle \omega, F \rangle / 2 - |F^-| / \sqrt{2}` of $`B` and the $`\omega`-component
+$`\langle \omega, F \rangle / 2 = (r / 8) (1 - |\alpha|^2 + |\beta|^2) - \langle \omega, \eta \rangle / 4`
+of the curvature equation, this is Taubes's refined bound on the anti-self-dual curvature, with no
+hypothesis on the derivatives of $`\beta`:
 
-`|F⁻| ≤ (r / (4 √2)) w₊ + |η| / 2 + √2 (k R₀² / 8 - min m 0)`,  `w₊ = max (1 - |α|²) 0`
+$`|F^-| \le (r / (4 \sqrt{2})) w_+ + |\eta| / 2 + \sqrt{2} (k R_0^2 / 8 - \min m 0)`,
+$`w_+ = \max(1 - |\alpha|^2, 0)`
 
-(`TauCeti.SeibergWitten.norm_smul_sub_hodgeStar_le_of_flatDirac_eq_zero`). The term `r |β|²` in the
-lower bound on `B` more than pays for the contribution `(r / 8) |β|²` of `β` to `⟪ω, F⟫ / 2`. With
-Taubes's coarse bounds `|χ|² ≤ 1 + C / r` and `r |β|² ≤ C`, the constants `k` and `m` are bounded
-independently of `r` whenever the forcing and the curvature on the frontier of `K` are.
+({forward}`TauCeti.SeibergWitten.norm_smul_sub_hodgeStar_le_of_flatDirac_eq_zero`). The term
+$`r |\beta|^2` in the lower bound on $`B` more than pays for the contribution $`(r / 8) |\beta|^2`
+of $`\beta` to $`\langle \omega, F \rangle / 2`. With Taubes's coarse bounds
+$`|\chi|^2 \le 1 + C / r` and $`r |\beta|^2 \le C`, the constants $`k` and $`m` are bounded
+independently of $`r` whenever the forcing and the curvature on the frontier of $`K` are.
 
-As in `TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.HermitianBarrier`, the model is flat: `J`
-and `u₀` are constant and there is no background curvature.
+As in {module}`TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.HermitianBarrier`, the model is
+flat: $`J` and $`u_0` are constant and there is no background curvature.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.laplacian_hermitianForm_sub_smul_kahlerForm_apply_self_le`: the coupled
-  tensor `B - r |β|² g` is a supersolution up to the forcing.
-* `mul_norm_sq_add_min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_flatDirac_eq_zero`: the lower
-  bound `B ≥ (r |β|² + min m 0 - k R₀² / 8) g` on `K`, the zeros of `α` included.
-* `TauCeti.SeibergWitten.norm_smul_sub_hodgeStar_le_of_flatDirac_eq_zero`: Taubes's refined
+* {forward}`TauCeti.SeibergWitten.laplacian_hermitianForm_sub_smul_kahlerForm_apply_self_le`: the
+  coupled tensor $`B - r |\beta|^2 g` is a supersolution up to the forcing.
+* {forward (full := TauCeti.SeibergWitten.mul_norm_sq_add_min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_flatDirac_eq_zero)}`mul_norm_sq_add_min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_flatDirac_eq_zero`:
+  the lower bound $`B \ge (r |\beta|^2 + \min(m, 0) - k R_0^2 / 8) g` on $`K`, the zeros of
+  $`\alpha` included.
+* {forward}`TauCeti.SeibergWitten.norm_smul_sub_hodgeStar_le_of_flatDirac_eq_zero`: Taubes's refined
   anti-self-dual curvature bound in the flat model.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 3 (Proposition 3.4, the refined curvature
   estimate) and Section 2 (the projected Weitzenböck equations).
-* R. S. Hamilton, *Four-manifolds with positive curvature operator*, J. Differential Geom. 24
+* R. S. Hamilton, _Four-manifolds with positive curvature operator_, J. Differential Geom. 24
   (1986), 153–179, §4.
 -/
 
@@ -118,8 +130,9 @@ variable {Q : QuadraticForm ℝ V} {o : Orientation ℝ V (Fin 4)}
 /-! ### The coupled tensor -/
 
 include hQ hρ in
-/-- The forcing term of the equation for `|β|²` is absorbed by its potential:
-`-r Re ⟪β, C(iη) χ⟫ ≤ (r² / 2) |β|² + |η|² |χ|²` for `r ≥ 0`, since `|C(iη) χ| ≤ √2 |η| |χ|`. -/
+/-- The forcing term of the equation for $`|\beta|^2` is absorbed by its potential:
+$`-r \operatorname{Re} \langle \beta, C(i\eta) \chi \rangle \le (r^2 / 2) |\beta|^2 + |\eta|^2 |\chi|^2`
+for $`r \ge 0`, since $`|C(i\eta) \chi| \le \sqrt{2} |\eta| |\chi|`. -/
 private theorem neg_mul_re_inner_cliffordRestriction_le (hr : 0 ≤ r)
     (β : positiveHalfSpinors o ρ) (η : ⋀[ℝ]^2 V) (χ : positiveHalfSpinors o ρ) :
     -(r * (⟪β, cliffordRestriction o ρ η χ⟫_ℂ).re) ≤ r ^ 2 / 2 * ‖β‖ ^ 2 + ‖η‖ ^ 2 * ‖χ‖ ^ 2 := by
@@ -130,10 +143,12 @@ private theorem neg_mul_re_inner_cliffordRestriction_le (hr : 0 ≤ r)
   nlinarith [mul_le_mul_of_nonneg_left hre hr, sq_nonneg (r * ‖β‖ - √2 * ‖η‖ * ‖χ‖)]
 
 include hQ hkl he h₀ h₂₃ h₂ hρ hu₀ in
-/-- The identity for `|β|²` that enters the Laplacian of the coupled tensor, multiplied by `r`:
-`r Δ |β|² = r (2 |∇β|² + (r / 2) (|χ|² + 1) |β|² + Re ⟪β, C(iη) χ⟫)` at `x`, for `χ = α u₀ + β`
-with `√r χ` a solution of the flat Dirac and curvature equations. For `r > 0` this is the projected
-Weitzenböck identity for `β = P_β χ`; for `r = 0` both sides vanish. -/
+/-- The identity for $`|\beta|^2` that enters the Laplacian of the coupled tensor, multiplied by
+{lean}`r`:
+$`r \Delta |\beta|^2 = r (2 |\nabla\beta|^2 + (r / 2) (|\chi|^2 + 1) |\beta|^2 + \operatorname{Re} \langle \beta, C(i\eta) \chi \rangle)`
+at {lean}`x`, for $`\chi = \alpha u_0 + \beta` with $`\sqrt{r} \chi` a solution of the flat Dirac
+and curvature equations. For $`r > 0` this is the projected Weitzenböck identity for
+$`\beta = P_{\beta} \chi`; for $`r = 0` both sides vanish. -/
 private theorem mul_laplacian_norm_sq_eq_of_flatDirac_eq_zero (hr : 0 ≤ r) {x : V}
     (hb : DifferentiableAt ℝ b x) (hα : ContDiffAt ℝ 2 α x) (hβ : ContDiffAt ℝ 2 β x)
     (hβP : ∀ᶠ y in 𝓝 x, cliffordProjection o ρ J.kahlerForm (β y) = 0) {η : ⋀[ℝ]^2 V}
@@ -181,16 +196,18 @@ private theorem mul_laplacian_norm_sq_eq_of_flatDirac_eq_zero (hr : 0 ≤ r) {x 
   linear_combination 2 * r * h
 
 include hQ hkl he h₀ h₂₃ h₂ hρ hu₀ hu₀₁ in
-/-- **The coupled tensor `B - r |β|² g` is a supersolution up to the forcing.** Let `r ≥ 0`, let
-`u₀` be a unit spinor of the canonical line, let `β` lie in the complementary line near `x`, and
-let `Ψ = √r (α u₀ + β)` solve the flat Dirac equation near `x`, with the real curvature
-`F = -db` satisfying `F + ⋆F = (r / 4) ω - q(Ψ) - η` near `x`, `b` of class `C³` and `α`, `β`
-of class `C²` at `x`. With `χ = α u₀ + β`, for every vector `v`, at `x`,
+/-- *The coupled tensor $`B - r |\beta|^2 g` is a supersolution up to the forcing.* Let $`r \ge 0`,
+let {lean}`u₀` be a unit spinor of the canonical line, let {lean}`β` lie in the complementary line
+near {lean}`x`, and let $`\Psi = \sqrt{r} (\alpha u_0 + \beta)` solve the flat Dirac equation near
+{lean}`x`, with the real curvature $`F = -db` satisfying
+$`F + \star F = (r / 4) \omega - q(\Psi) - \eta` near {lean}`x`, {lean}`b` of class $`C^3` and
+{lean}`α`, {lean}`β` of class $`C^2` at {lean}`x`. With $`\chi = \alpha u_0 + \beta`, for every
+vector {lean}`v`, at {lean}`x`,
 
-`Δ (B(v, v) - r |β|² |v|²) ≤ (r |χ|² / 2) (B(v, v) - r |β|² |v|²) + (d δ η)(v, J v)`
-`  + |η|² |χ|² |v|²`,
+$`\Delta (B(v, v) - r |\beta|^2 |v|^2) \le (r |\chi|^2 / 2) (B(v, v) - r |\beta|^2 |v|^2) + (d \delta \eta)(v, J v)`
+$`+ |\eta|^2 |\chi|^2 |v|^2`,
 
-where `B(v, v) - r |β|² |v|²` is the Hermitian part of `F - r |β|² ω`. -/
+where $`B(v, v) - r |\beta|^2 |v|^2` is the Hermitian part of $`F - r |\beta|^2 \omega`. -/
 theorem laplacian_hermitianForm_sub_smul_kahlerForm_apply_self_le
     (hkl' : 1 + 1 + 2 = finrank ℝ V) (hr : 0 ≤ r) {x : V} (hb : ContDiffAt ℝ 3 b x)
     (hα : ContDiffAt ℝ 2 α x) (hβ : ContDiffAt ℝ 2 β x)
@@ -258,18 +275,20 @@ theorem laplacian_hermitianForm_sub_smul_kahlerForm_apply_self_le
 /-! ### Taubes's lower bound on the Hermitian part of the curvature -/
 
 include hQ hkl he h₀ h₂₃ h₂ hρ hu₀ hu₀₁ in
-/-- **The lower bound on the Hermitian part of the curvature, with no bound on `∇β`.** Let
-`0 ≤ r`, and on an open set `U` let `Ψ = √r (α u₀ + β)` solve the flat Dirac equation, for a unit
-spinor `u₀` of the canonical line and a field `β` of spinors in the complementary line, and let the
-real curvature `F = -db` satisfy `F + ⋆F = (r / 4) ω - q(Ψ) - η`, with `b` of class `C³` and `α`,
-`β` of class `C²` on `U`. Let `K ⊆ U` be compact and contained in the closed ball of radius `R₀`
-about `y₀`, and suppose that `(d δ η)(v, J v) + |η|² |χ|² ≤ k` for unit vectors `v` over `K`, where
-`χ = α u₀ + β` and `k ≥ 0`. If the Hermitian part `B` of `F` satisfies `B(v, v) - r |β|² ≥ m` for
-unit vectors `v` over the frontier of `K`, then
+/-- *The lower bound on the Hermitian part of the curvature, with no bound on $`\nabla\beta`.* Let
+$`0 \le r`, and on an open set {lean}`U` let $`\Psi = \sqrt{r} (\alpha u_0 + \beta)` solve the flat
+Dirac equation, for a unit spinor {lean}`u₀` of the canonical line and a field {lean}`β` of spinors
+in the complementary line, and let the real curvature $`F = -db` satisfy
+$`F + \star F = (r / 4) \omega - q(\Psi) - \eta`, with {lean}`b` of class $`C^3` and {lean}`α`,
+{lean}`β` of class $`C^2` on {lean}`U`. Let $`K \subseteq U` be compact and contained in the closed
+ball of radius {lean}`R₀` about {lean}`y₀`, and suppose that
+$`(d \delta \eta)(v, J v) + |\eta|^2 |\chi|^2 \le k` for unit vectors {lean}`v` over {lean}`K`,
+where $`\chi = \alpha u_0 + \beta` and $`k \ge 0`. If the Hermitian part $`B` of $`F` satisfies
+$`B(v, v) - r |\beta|^2 \ge m` for unit vectors {lean}`v` over the frontier of {lean}`K`, then
 
-`B(v, v) ≥ (r |β|² + min m 0 - k R₀² / 8) |v|²`
+$`B(v, v) \ge (r |\beta|^2 + \min(m, 0) - k R_0^2 / 8) |v|^2`
 
-for every `v` over all of `K`, the zeros of `α` included. -/
+for every {lean}`v` over all of {lean}`K`, the zeros of {lean}`α` included. -/
 theorem mul_norm_sq_add_min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_flatDirac_eq_zero
     (hkl' : 1 + 1 + 2 = finrank ℝ V) (hr : 0 ≤ r) {U : Set V} (hU : IsOpen U)
     (hb : ContDiffOn ℝ 3 b U) (hα : ContDiffOn ℝ 2 α U) (hβ : ContDiffOn ℝ 2 β U)
@@ -325,13 +344,15 @@ theorem mul_norm_sq_add_min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_flatD
   linarith
 
 include hQ hkl he h₀ h₂₃ h₂ hρ hu₀ hu₀₁ in
-/-- **Taubes's refined anti-self-dual curvature bound in the flat model.** Under the hypotheses of
-`mul_norm_sq_add_min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_flatDirac_eq_zero`, the
-anti-self-dual part `F⁻ = (F - ⋆F) / 2` of the real curvature `F = -db` satisfies
+/-- *Taubes's refined anti-self-dual curvature bound in the flat model.* Under the hypotheses of
+{name}`mul_norm_sq_add_min_sub_mul_norm_sq_le_hermitianForm_apply_self_of_flatDirac_eq_zero`, the
+anti-self-dual part $`F^- = (F - \star F) / 2` of the real curvature $`F = -db` satisfies
 
-`‖F⁻‖ ≤ (r / (4 √2)) w₊ + ‖η‖ / 2 + √2 (k R₀² / 8 - min m 0)`,  `w₊ = max (1 - |α|²) 0`,
+$`\|F^-\| \le (r / (4 \sqrt{2})) w_+ + \|\eta\| / 2 + \sqrt{2} (k R_0^2 / 8 - \min m 0)`,
+$`w_+ = \max(1 - |\alpha|^2, 0)`,
 
-at every point of `K`, the zeros of `α` included. No bound on the derivatives of `β` enters. -/
+at every point of {lean}`K`, the zeros of {lean}`α` included. No bound on the derivatives of
+{lean}`β` enters. -/
 theorem norm_smul_sub_hodgeStar_le_of_flatDirac_eq_zero
     (hkl' : 1 + 1 + 2 = finrank ℝ V) (hr : 0 ≤ r) {U : Set V} (hU : IsOpen U)
     (hb : ContDiffOn ℝ 3 b U) (hα : ContDiffOn ℝ 2 α U) (hβ : ContDiffOn ℝ 2 β U)

@@ -3561,3 +3561,31 @@
 2026-12-23 20:02:19 chunk 22: 299 files from TauCeti/Analysis/PDE/MaximumPrinciple/DivergenceFormHopf.lean to TauCeti/Analysis/PDE/Regularity/Hessian/Interval.lean
 2026-12-23 20:32:36 chunk 22 done in 1816s: 299 files, chunk cost $32.59, escalated 48, errors 0; total 23906 files, $1567.23
 2026-12-23 20:32:36 chunk 23: 137 files from TauCeti/Analysis/PDE/Regularity/Hessian/HalfSpace/VanishingMeanOscillation.lean to TauCeti/Analysis/PDE/Schrodinger/Dispersive.lean
+2026-12-23 20:44:18 pause: avail 28 GB, swap free 28 GB, load 313
+2026-12-23 20:44:21 pause: avail 27 GB, swap free 29 GB, load 313
+2026-12-23 20:44:22 pause: avail 28 GB, swap free 29 GB, load 313
+2026-12-23 20:44:27 pause: avail 29 GB, swap free 29 GB, load 314
+2026-12-23 20:44:55 pause: avail 29 GB, swap free 30 GB, load 309
+2026-12-23 20:47:02 pause: avail 29 GB, swap free 26 GB, load 313
+2026-12-23 20:49:52 chunk 23 done in 1035s: 137 files, chunk cost $18.02, escalated 25, errors 0; total 24043 files, $1585.25
+2026-12-23 20:49:53 chunk 24: 96 files from TauCeti/Analysis/PDE/Regularity/VanishingMeanOscillation/ZeroOrderShift/Basic.lean to TauCeti/Analysis/PDE/SeibergWitten/ConjugationSign/Transport.lean
+2026-12-23 20:59:07 chunk 24 done in 554s: 96 files, chunk cost $9.46, escalated 12, errors 0; total 24139 files, $1594.71
+2026-12-23 20:59:08 chunk 25: 39 files from TauCeti/Analysis/PDE/SeibergWitten/CurrentMass.lean to TauCeti/Analysis/PDE/SeibergWitten/LargeParameter/DecayAwayFromZeros.lean
+2026-12-23 21:03:50 chunk 25 done in 283s: 39 files, chunk cost $5.26, escalated 5, errors 0; total 24178 files, $1599.96
+2026-12-23 21:03:51 chunk 26: 23 files from TauCeti/Analysis/PDE/SeibergWitten/LargeParameter/Curvature.lean to TauCeti/Analysis/PDE/SeibergWitten/NormSqGradient.lean
+2026-12-23 21:05:18 pause: avail 40 GB, swap free 19 GB, load 290
+2026-12-23 21:05:23 pause: avail 39 GB, swap free 18 GB, load 299
+2026-12-23 21:05:35 pause: avail 39 GB, swap free 16 GB, load 314
+2026-12-23 21:05:35 pause: avail 39 GB, swap free 16 GB, load 314
+2026-12-23 21:05:52 pause: avail 39 GB, swap free 12 GB, load 319
+2026-12-23 21:05:59 pause: avail 38 GB, swap free 10 GB, load 319
+2026-12-23 21:06:10 pause: avail 37 GB, swap free 8 GB, load 329
+2026-12-23 21:06:11 pause: avail 38 GB, swap free 8 GB, load 329
+2026-12-23 21:10:18 pause: avail 27 GB, swap free 0 GB, load 305
+2026-12-23 21:10:23 pause: avail 27 GB, swap free 0 GB, load 299
+2026-12-23 21:10:35 pause: avail 26 GB, swap free 0 GB, load 305
+2026-12-23 21:10:35 pause: avail 26 GB, swap free 0 GB, load 305
+2026-12-23 21:10:52 pause: avail 32 GB, swap free 0 GB, load 305
+2026-12-23 21:10:59 pause: avail 31 GB, swap free 0 GB, load 314
+2026-12-23 21:11:10 pause: avail 28 GB, swap free 0 GB, load 305
+2026-12-23 21:11:11 pause: avail 28 GB, swap free 0 GB, load 305

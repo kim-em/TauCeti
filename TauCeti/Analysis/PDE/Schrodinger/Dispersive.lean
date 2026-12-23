@@ -9,68 +9,79 @@ public import TauCeti.Analysis.Distribution.SchwartzSpace.Gaussian
 public import TauCeti.Analysis.PDE.Schrodinger.Basic
 import TauCeti.MeasureTheory.Integral.RieszThorin
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel of the Schrödinger propagator and the dispersive estimate
 
-On a finite-dimensional real inner product space `E` of dimension `n`, the Schrödinger propagator
-`S(t) = exp(itΔ)` (`TauCeti.schrodingerPropagator`) is, for `t ≠ 0`, convolution with the kernel
+On a finite-dimensional real inner product space $`E` of dimension $`n`, the Schrödinger propagator
+$`S(t) = \exp(it\Delta)` ({name}`TauCeti.schrodingerPropagator`) is, for $`t \ne 0`, convolution
+with the kernel
 
-`K_t(x) = (4πit)^(-n/2) exp(i ‖x‖² / (4t))`,
+$`K_t(x) = (4\pi i t)^{-n/2} \exp(i \|x\|^2 / (4t))`,
 
-where the power is the principal one. This file proves that for every `f ∈ L²` which is also
-integrable, `S(t) f = K_t ⋆ f` almost everywhere
-(`TauCeti.schrodingerPropagator_ae_eq_integral`). Since `|K_t| = (4π|t|)^(-n/2)`, this gives the
-**dispersive estimate**
+where the power is the principal one. This file proves that for every $`f \in L^2` which is also
+integrable, $`S(t) f = K_t \star f` almost everywhere
+({forward}`TauCeti.schrodingerPropagator_ae_eq_integral`). Since $`|K_t| = (4\pi|t|)^{-n/2}`, this
+gives the *dispersive estimate*
 
-`‖S(t) f‖_∞ ≤ (4π|t|)^(-n/2) ‖f‖₁`
+$`\|S(t) f\|_\infty \le (4\pi|t|)^{-n/2} \|f\|_1`
 
-(`TauCeti.eLpNorm_schrodingerPropagator_le`), the decay in time with exponent `n/2` that drives the
-Strichartz estimates. Interpolating it with conservation of the `L²` norm by the Riesz–Thorin
-theorem gives `‖S(t) f‖_q ≤ (4π|t|)^(-n (1/2 - 1/q)) ‖f‖_p` for conjugate exponents `p, q` with
-`2 ≤ q ≤ ∞` (`TauCeti.eLpNorm_schrodingerPropagator_le_of_two_le`), the form in which the decay
-enters the `TT*` proof of the Strichartz estimates. The extension of the dispersive estimate to
-all of `L¹`, as a bounded operator from `L¹` to `L^∞`, is `TauCeti.schrodingerPropagatorL1` in
-`TauCeti.Analysis.PDE.Schrodinger.L1`.
+({forward}`TauCeti.eLpNorm_schrodingerPropagator_le`), the decay in time with exponent $`n/2` that
+drives the Strichartz estimates. Interpolating it with conservation of the $`L^2` norm by the
+Riesz–Thorin theorem gives $`\|S(t) f\|_q \le (4\pi|t|)^{-n (1/2 - 1/q)} \|f\|_p` for conjugate
+exponents $`p, q` with $`2 \le q \le \infty`
+({forward}`TauCeti.eLpNorm_schrodingerPropagator_le_of_two_le`), the form in which the decay enters
+the $`TT^*` proof of the Strichartz estimates. The extension of the dispersive estimate to all of
+$`L^1`, as a bounded operator from $`L^1` to $`L^{\infty}`, is
+{name (scope := "TauCeti.Analysis.PDE.Schrodinger.L1")}`TauCeti.schrodingerPropagatorL1` in
+{module -checked}`TauCeti.Analysis.PDE.Schrodinger.L1`.
 
 ## The argument
 
-The symbol `exp(-4π² i t ‖ξ‖²)` of `S(t)` is the Gaussian `exp(-b ‖ξ‖²)` at the boundary value
-`b₀ = 4π² i t` of the half-plane `0 < Re b`, where it is not integrable. For `b = ε + 4π² i t`
-with `ε > 0` the Gaussian is a Schwartz function (`SchwartzMap.gaussian`), so the multiplier with
-this symbol is convolution with its inverse Fourier transform
-(`SchwartzMap.coeFn_fourierMultiplierCLM_toLp`), the complex Gaussian
+The symbol $`\exp(-4\pi^2 i t \|\xi\|^2)` of $`S(t)` is the Gaussian $`\exp(-b \|\xi\|^2)` at the
+boundary value $`b_0 = 4\pi^2 i t` of the half-plane $`0 < \operatorname{Re} b`, where it is not
+integrable. For $`b = \varepsilon + 4\pi^2 i t` with $`\varepsilon > 0` the Gaussian is a Schwartz
+function ({name}`SchwartzMap.gaussian`), so the multiplier with this symbol is convolution with its
+inverse Fourier transform ({name}`SchwartzMap.coeFn_fourierMultiplierCLM_toLp`), the complex
+Gaussian
 
-`(π / b)^(n/2) exp(-π² ‖x‖² / b)`
+$`(\pi / b)^{n/2} \exp(-\pi^2 \|x\|^2 / b)`
 
-(`SchwartzMap.fourierInv_gaussian`). These kernels are bounded by `(4π|t|)^(-n/2)` uniformly in
-`ε`, because `|b| ≥ 4π²|t|` and `Re (1 / b) > 0`, and they converge pointwise to `K_t` as `ε → 0`.
-As `ε → 0` the multipliers converge strongly to `S(t)` on `L²`
-(`MeasureTheory.Lp.tendsto_fourierMultiplierCLM_apply`), hence almost everywhere along a
-subsequence, while for integrable `f` the convolution integrals converge at every point by
+({name}`SchwartzMap.fourierInv_gaussian`). These kernels are bounded by $`(4\pi|t|)^{-n/2}`
+uniformly in $`\varepsilon`, because $`|b| \ge 4\pi^2|t|` and $`\operatorname{Re} (1 / b) > 0`, and
+they converge pointwise to $`K_t` as $`\varepsilon \to 0`. As $`\varepsilon \to 0` the multipliers
+converge strongly to $`S(t)` on $`L^2`
+({name}`MeasureTheory.Lp.tendsto_fourierMultiplierCLM_apply`), hence almost everywhere along a
+subsequence, while for integrable $`f` the convolution integrals converge at every point by
 dominated convergence.
 
 ## Main declarations
 
-* `TauCeti.schrodingerKernel`: the kernel `K_t`.
-* `TauCeti.norm_schrodingerKernel`: `|K_t(x)| = (4π|t|)^(-n/2)`.
-* `TauCeti.continuous_schrodingerKernel`: `K_t` is continuous.
-* `TauCeti.schrodingerPropagator_ae_eq_integral`: `S(t) f = K_t ⋆ f` for integrable `f ∈ L²`.
-* `TauCeti.norm_integral_schrodingerKernel_smul_le`: `|K_t ⋆ f| ≤ (4π|t|)^(-n/2) ‖f‖₁` at every
-  point, for every integrable `f`.
-* `TauCeti.norm_schrodingerPropagator_apply_le`, `TauCeti.eLpNorm_schrodingerPropagator_le`: the
-  dispersive estimate.
-* `TauCeti.eLpNorm_schrodingerPropagator_le_of_two_le`: the dispersive estimate from `Lᵖ` to `L^q`,
-  `‖S(t) f‖_q ≤ (4π|t|)^(-n (1/2 - 1/q)) ‖f‖_p` for conjugate exponents with `2 ≤ q ≤ ∞`.
-* `TauCeti.norm_fourierInv_phaseSymbol_laplacianSymbol_smul_fourier_le`: for a Schwartz
-  function `f`, the dispersive estimate holds at every point for the Schwartz representative
-  `𝓕⁻ (exp(-4π² i t ‖·‖²) 𝓕 f)` of `S(t) f`.
-* `SchwartzMap.norm_integral_cexp_quadratic_smul_le`: the same estimate as a bound for the
-  oscillatory integral `∫ exp(2πi (⟪ξ, x⟫ + s ‖ξ‖²)) ψ(ξ) dξ` of a Schwartz function `ψ`.
+* {forward}`TauCeti.schrodingerKernel`: the kernel $`K_t`.
+* {forward}`TauCeti.norm_schrodingerKernel`: $`|K_t(x)| = (4\pi|t|)^{-n/2}`.
+* {forward}`TauCeti.continuous_schrodingerKernel`: $`K_t` is continuous.
+* {forward}`TauCeti.schrodingerPropagator_ae_eq_integral`: $`S(t) f = K_t \star f` for integrable
+  $`f \in L^2`.
+* {forward}`TauCeti.norm_integral_schrodingerKernel_smul_le`:
+  $`|K_t \star f| \le (4\pi|t|)^{-n/2} \|f\|_1` at every point, for every integrable $`f`.
+* {forward}`TauCeti.norm_schrodingerPropagator_apply_le`,
+  {forward}`TauCeti.eLpNorm_schrodingerPropagator_le`: the dispersive estimate.
+* {forward}`TauCeti.eLpNorm_schrodingerPropagator_le_of_two_le`: the dispersive estimate from $`L^p`
+  to $`L^q`, $`\|S(t) f\|_q \le (4\pi|t|)^{-n (1/2 - 1/q)} \|f\|_p` for conjugate exponents with
+  $`2 \le q \le \infty`.
+* {forward}`TauCeti.norm_fourierInv_phaseSymbol_laplacianSymbol_smul_fourier_le`: for a Schwartz
+  function $`f`, the dispersive estimate holds at every point for the Schwartz representative
+  $`\mathcal{F}^{-1}(\exp(-4\pi^2 i t \|\cdot\|^2) \mathcal{F} f)` of $`S(t) f`.
+* {forward}`SchwartzMap.norm_integral_cexp_quadratic_smul_le`: the same estimate as a bound for the
+  oscillatory integral $`\int \exp(2\pi i (\langle \xi, x\rangle + s \|\xi\|^2)) \psi(\xi) \, d\xi`
+  of a Schwartz function $`\psi`.
 
 ## References
 
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Section 2.2.
 -/
 
@@ -86,9 +97,9 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The **kernel of the Schrödinger propagator** `exp(itΔ)` on a space of dimension `n`:
-`K_t(x) = (4πit)^(-n/2) exp(i ‖x‖² / (4t))`, with the principal power. It is meaningful only for
-`t ≠ 0`. -/
+/-- The *kernel of the Schrödinger propagator* $`\exp(it\Delta)` on a space of dimension $`n`:
+$`K_t(x) = (4\pi i t)^{-n/2} \exp(i \|x\|^2 / (4t))`, with the principal power. It is meaningful
+only for $`t \ne 0`. -/
 def schrodingerKernel (t : ℝ) (x : E) : ℂ :=
   ((4 * π * t * I) ^ ((Module.finrank ℝ E : ℂ) / 2))⁻¹ * cexp (((‖x‖ ^ 2 / (4 * t) : ℝ) : ℂ) * I)
 
@@ -98,7 +109,7 @@ theorem schrodingerKernel_apply (t : ℝ) (x : E) :
         cexp (((‖x‖ ^ 2 / (4 * t) : ℝ) : ℂ) * I) :=
   (rfl)
 
-/-- The Schrödinger kernel has constant modulus `(4π|t|)^(-n/2)`. -/
+/-- The Schrödinger kernel has constant modulus $`(4\pi|t|)^{-n/2}`. -/
 theorem norm_schrodingerKernel (t : ℝ) (x : E) :
     ‖schrodingerKernel t x‖ = (4 * π * |t|) ^ (-(Module.finrank ℝ E : ℝ) / 2) := by
   have hs : (Module.finrank ℝ E : ℂ) / 2 = (((Module.finrank ℝ E : ℝ) / 2 : ℝ) : ℂ) := by
@@ -109,18 +120,20 @@ theorem norm_schrodingerKernel (t : ℝ) (x : E) :
   rw [schrodingerKernel_apply, norm_mul, norm_inv, hs, norm_cpow_real, norm_exp_ofReal_mul_I,
     mul_one, hn, neg_div, rpow_neg (by positivity)]
 
-/-- The Schrödinger kernel `K_t` is continuous. -/
+/-- The Schrödinger kernel $`K_t` is continuous. -/
 theorem continuous_schrodingerKernel (t : ℝ) : Continuous (schrodingerKernel (E := E) t) := by
   rw [show schrodingerKernel (E := E) t = _ from funext (schrodingerKernel_apply t)]
   fun_prop
 
 /-! ### The regularized kernels -/
 
-/-- The inverse Fourier transform of the Gaussian `exp(-b ‖ξ‖²)`, `0 < Re b`. -/
+/-- The inverse Fourier transform of the Gaussian $`\exp(-b \|\xi\|^2)`, $`0 < \operatorname{Re} b`.
+-/
 private def gaussianKernel (b : ℂ) (x : E) : ℂ :=
   (π / b) ^ ((Module.finrank ℝ E : ℂ) / 2) * cexp (-π ^ 2 * ‖x‖ ^ 2 / b)
 
-/-- The regularized kernels at `b = ε + 4π² i t`, `ε > 0`, are bounded by `(4π|t|)^(-n/2)`. -/
+/-- The regularized kernels at $`b = \varepsilon + 4\pi^2 i t`, $`\varepsilon > 0`, are bounded by
+$`(4\pi|t|)^{-n/2}`. -/
 private theorem norm_gaussianKernel_le {t : ℝ} (ht : t ≠ 0) {b : ℂ} (hb : 0 ≤ b.re)
     (hbt : b.im = 4 * π ^ 2 * t) (x : E) :
     ‖gaussianKernel b x‖ ≤ (4 * π * |t|) ^ (-(Module.finrank ℝ E : ℝ) / 2) := by
@@ -151,8 +164,8 @@ private theorem norm_gaussianKernel_le {t : ℝ} (ht : t ≠ 0) {b : ℂ} (hb : 
   rw [gaussianKernel, norm_mul]
   exact (mul_le_mul hpow hexp (norm_nonneg _) (by positivity)).trans_eq (mul_one _)
 
-/-- At the boundary value `b₀ = 4π² i t` the regularized kernel is continuous in `b` and equals
-the Schrödinger kernel. -/
+/-- At the boundary value $`b_0 = 4\pi^2 i t` the regularized kernel is continuous in $`b` and
+equals the Schrödinger kernel. -/
 private theorem tendsto_gaussianKernel {t : ℝ} (ht : t ≠ 0) (x : E) :
     Tendsto (fun b ↦ gaussianKernel b x) (𝓝 (((4 * π ^ 2 * t : ℝ) : ℂ) * I))
       (𝓝 (schrodingerKernel t x)) := by
@@ -191,8 +204,8 @@ variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
 /-! ### The kernel representation and the dispersive estimate -/
 
-/-- **The dispersive bound for the kernel convolution**: for every integrable `f`,
-`|∫ K_t(x - y) f(y) dy| ≤ (4π|t|)^(-n/2) ‖f‖₁` at every point `x`. -/
+/-- *The dispersive bound for the kernel convolution*: for every integrable {lean}`f`,
+$`\left|\int K_t(x - y) f(y) \, dy\right| \le (4\pi|t|)^{-n/2} \|f\|_1` at every point {lean}`x`. -/
 theorem norm_integral_schrodingerKernel_smul_le {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℂ F] (t : ℝ) {f : E → F} (hf : Integrable f) (x : E) :
     ‖∫ y, schrodingerKernel t (x - y) • f y‖ ≤
@@ -203,8 +216,8 @@ theorem norm_integral_schrodingerKernel_smul_le {F : Type*} [NormedAddCommGroup 
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
 
-/-- The regularized Gaussian Fourier multipliers `exp(-b_k ‖ξ‖²)` converge strongly to the
-Schrödinger propagator `S(t)` when `b_k → 4π² t i` with `0 < Re b_k`. -/
+/-- The regularized Gaussian Fourier multipliers $`\exp(-b_k \|\xi\|^2)` converge strongly to the
+Schrödinger propagator $`S(t)` when $`b_k \to 4\pi^2 t i` with $`0 < \operatorname{Re} b_k`. -/
 private theorem tendsto_fourierMultiplierCLM_gaussian_schrodingerPropagator {t : ℝ}
     {b : ℕ → ℂ} (hbre : ∀ k, 0 < (b k).re)
     (hb : Tendsto b atTop (𝓝 (((4 * π ^ 2 * t : ℝ) : ℂ) * I)))
@@ -234,8 +247,9 @@ private theorem tendsto_fourierMultiplierCLM_gaussian_schrodingerPropagator {t :
     exact ((Complex.continuous_exp.comp (continuous_neg.mul continuous_const)).tendsto
       b₀).comp hb
 
-/-- For integrable `f`, the regularized convolution integrals `∫ G_{b_k}(x - y) f(y) dy` converge
-at every point `x` to `∫ K_t(x - y) f(y) dy`. -/
+/-- For integrable {lean}`f`, the regularized convolution integrals
+$`\int G_{b_k}(x - y) f(y) \, dy` converge at every point {lean}`x` to
+$`\int K_t(x - y) f(y) \, dy`. -/
 private theorem tendsto_integral_gaussianKernel_smul {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℂ G] {t : ℝ} (ht : t ≠ 0)
     {b : ℕ → ℂ} (hbre : ∀ k, 0 ≤ (b k).re) (hbim : ∀ k, (b k).im = 4 * π ^ 2 * t)
@@ -256,8 +270,8 @@ private theorem tendsto_integral_gaussianKernel_smul {G : Type*} [NormedAddCommG
       (norm_gaussianKernel_le ht (hbre k) (hbim k) (x - y)) (norm_nonneg _)
   · exact ((tendsto_gaussianKernel ht (x - y)).comp hb).smul_const _
 
-/-- **The kernel of the Schrödinger propagator.** For `t ≠ 0` and `f ∈ L²` integrable,
-`S(t) f(x) = ∫ K_t(x - y) f(y) dy` for almost every `x`. -/
+/-- *The kernel of the Schrödinger propagator.* For $`t \ne 0` and $`f \in L^2` integrable,
+$`S(t) f(x) = \int K_t(x - y) f(y) \, dy` for almost every $`x`. -/
 theorem schrodingerPropagator_ae_eq_integral {t : ℝ} (ht : t ≠ 0)
     (f : Lp F 2 (volume : Measure E)) (hf : Integrable f) :
     schrodingerPropagator F t f =ᵐ[volume] fun x ↦ ∫ y, schrodingerKernel t (x - y) • f y := by
@@ -287,8 +301,8 @@ theorem schrodingerPropagator_ae_eq_integral {t : ℝ} (ht : t ≠ 0)
   simp only [hxc]
   exact (hlim x).comp hns.tendsto_atTop
 
-/-- **The dispersive estimate**, pointwise: for `t ≠ 0` and integrable `f ∈ L²`,
-`|S(t) f(x)| ≤ (4π|t|)^(-n/2) ‖f‖₁` for almost every `x`. -/
+/-- *The dispersive estimate*, pointwise: for $`t \ne 0` and integrable $`f \in L^2`,
+$`|S(t) f(x)| \le (4\pi|t|)^{-n/2} \|f\|_1` for almost every $`x`. -/
 theorem norm_schrodingerPropagator_apply_le {t : ℝ} (ht : t ≠ 0)
     (f : Lp F 2 (volume : Measure E)) (hf : Integrable f) :
     ∀ᵐ x ∂volume, ‖schrodingerPropagator F t f x‖ ≤
@@ -297,8 +311,8 @@ theorem norm_schrodingerPropagator_apply_le {t : ℝ} (ht : t ≠ 0)
   rw [hx]
   exact norm_integral_schrodingerKernel_smul_le t hf x
 
-/-- **The dispersive estimate** `‖S(t) f‖_∞ ≤ (4π|t|)^(-n/2) ‖f‖₁` for `t ≠ 0` and integrable
-`f ∈ L²`. -/
+/-- *The dispersive estimate* $`\|S(t) f\|_\infty \le (4\pi|t|)^{-n/2} \|f\|_1` for $`t \ne 0` and
+integrable $`f \in L^2`. -/
 theorem eLpNorm_schrodingerPropagator_le {t : ℝ} (ht : t ≠ 0)
     (f : Lp F 2 (volume : Measure E)) (hf : Integrable f) :
     eLpNorm (schrodingerPropagator F t f) ∞ volume ≤
@@ -308,14 +322,15 @@ theorem eLpNorm_schrodingerPropagator_le {t : ℝ} (ht : t ≠ 0)
   · exact eLpNormEssSup_le_of_ae_bound (norm_schrodingerPropagator_apply_le ht f hf)
   all_goals exact Lp.aestronglyMeasurable _
 
-/-- **The dispersive estimate in `L^q`.** For `t ≠ 0` and conjugate exponents `p` and `q` with
-`2 ≤ q ≤ ∞`,
+/-- *The dispersive estimate in $`L^q`.* For $`t \ne 0` and conjugate exponents {lean}`p` and
+{lean}`q` with $`2 \le q \le \infty`,
 
-`‖S(t) f‖_q ≤ (4π|t|)^(-n (1/2 - 1/q)) ‖f‖_p`
+$`\|S(t) f\|_q \le (4\pi|t|)^{-n (1/2 - 1/q)} \|f\|_p`
 
-for every `f ∈ L²`; the right-hand side is infinite unless `f ∈ Lᵖ`. This interpolates, by the
-Riesz–Thorin theorem, between the dispersive estimate `‖S(t) f‖_∞ ≤ (4π|t|)^(-n/2) ‖f‖₁` at
-`q = ∞` and conservation of the `L²` norm at `q = 2`. -/
+for every $`f \in L^2`; the right-hand side is infinite unless $`f \in L^p`. This interpolates, by
+the Riesz–Thorin theorem, between the dispersive estimate
+$`\|S(t) f\|_\infty \le (4\pi|t|)^{-n/2} \|f\|_1` at $`q = \infty` and conservation of the $`L^2`
+norm at $`q = 2`. -/
 theorem eLpNorm_schrodingerPropagator_le_of_two_le {t : ℝ} (ht : t ≠ 0) {p q : ℝ≥0∞}
     [p.HolderConjugate q] (hq : 2 ≤ q) (f : Lp ℂ 2 (volume : Measure E)) :
     eLpNorm (schrodingerPropagator ℂ t f) q volume ≤
@@ -332,9 +347,12 @@ theorem eLpNorm_schrodingerPropagator_le_of_two_le {t : ℝ} (ht : t ≠ 0) {p q
 
 /-! ### The dispersive estimate at every point -/
 
-/-- **The dispersive estimate for Schwartz functions, at every point.** For `t ≠ 0` and a Schwartz
-function `f`, the Schwartz function `𝓕⁻ (exp(-4π² i t ‖·‖²) 𝓕 f)`, which represents `S(t) f`,
-satisfies `|S(t) f (x)| ≤ (4π|t|)^(-n/2) ‖f‖₁` at every point `x`, not only almost everywhere. -/
+/-- *The dispersive estimate for Schwartz functions, at every point.* For $`t \ne 0` and a Schwartz
+function {lean}`f`, the Schwartz function
+$`\mathcal{F}^{-1}(\exp(-4\pi^2 i t \|\cdot\|^2) \mathcal{F} f)`, which represents $`S(t) f`,
+satisfies $`|S(t) f (x)| \le (4\pi|t|)^{-n/2} \|f\|_1` at every point {lean}`x`, not only almost
+everywhere.
+-/
 theorem norm_fourierInv_phaseSymbol_laplacianSymbol_smul_fourier_le {t : ℝ} (ht : t ≠ 0)
     (f : 𝓢(E, F)) (x : E) :
     ‖𝓕⁻ (fun ξ ↦ phaseSymbol laplacianSymbol t ξ • 𝓕 (f : E → F) ξ) x‖ ≤
@@ -365,8 +383,10 @@ theorem norm_fourierInv_phaseSymbol_laplacianSymbol_smul_fourier_le {t : ℝ} (h
     continuous_const).1 hae' x
 
 open scoped RealInnerProductSpace in
-/-- **The dispersive estimate as an oscillatory integral bound.** For a Schwartz function `ψ` and
-`s ≠ 0`, `‖∫ exp(2πi (⟪ξ, x⟫ + s ‖ξ‖²)) ψ(ξ) dξ‖ ≤ (2|s|)^(-n/2) ‖𝓕⁻ ψ‖₁` at every point `x`. -/
+/-- *The dispersive estimate as an oscillatory integral bound.* For a Schwartz function {lean}`ψ`
+and $`s \ne 0`,
+$`\left\|\int \exp(2\pi i (\langle \xi, x\rangle + s \|\xi\|^2)) \psi(\xi) \, d\xi\right\| \le (2|s|)^{-n/2} \|\mathcal{F}^{-1} \psi\|_1`
+at every point {lean}`x`. -/
 theorem _root_.SchwartzMap.norm_integral_cexp_quadratic_smul_le (ψ : 𝓢(E, F)) {s : ℝ}
     (hs : s ≠ 0) (x : E) :
     ‖∫ ξ, cexp (((2 * π * (⟪ξ, x⟫ + s * ‖ξ‖ ^ 2) : ℝ) : ℂ) * I) • ψ ξ‖ ≤

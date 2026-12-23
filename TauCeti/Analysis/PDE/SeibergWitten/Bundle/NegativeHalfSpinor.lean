@@ -11,56 +11,64 @@ public import TauCeti.Geometry.Symplectic.Complex.ZeroOneCovector
 public import TauCeti.Topology.VectorBundle.Complex.Structure
 import TauCeti.Geometry.Symplectic.Complex.AntilinearPart
 import TauCeti.Topology.VectorBundle.Complex.Hermitian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The negative half-spinors of the canonical `Spinᶜ` structure
+# The negative half-spinors of the canonical $`\operatorname{Spin}^c` structure
 
-Let `E → X` be a rank-four real vector bundle with fibre inner products and a continuous fibrewise
-orthogonal complex structure `J`, such as the tangent bundle of an almost Hermitian four-manifold,
-and let `𝔰` be its canonical `Spinᶜ` structure
-(`TauCeti.OrthonormalFrameBundle.canonicalSpinCStructure`), with canonical spinor `u₀`
-(`TauCeti.OrthonormalFrameBundle.canonicalSpinor`), a section of the positive half-spinor bundle
-`W⁺` on the `-2i`-eigenline of `c₂(ω)`. This file identifies the negative half-spinor bundle
-`W⁻ = 𝔰.halfSpinorBundle o hQ b ρ hρ (-1)` with `E`, regarded as a complex vector bundle through
-`J`, via the map `v ↦ c(v) u₀` under the rank and nonvanishing assumptions below.
+Let $`E \to X` be a rank-four real vector bundle with fibre inner products and a continuous
+fibrewise orthogonal complex structure $`J`, such as the tangent bundle of an almost Hermitian
+four-manifold, and let $`\mathfrak{s}` be its canonical $`\operatorname{Spin}^c` structure
+({name}`TauCeti.OrthonormalFrameBundle.canonicalSpinCStructure`), with canonical spinor $`u_0`
+({name}`TauCeti.OrthonormalFrameBundle.canonicalSpinor`), a section of the positive half-spinor
+bundle $`W^+` on the $`-2i`-eigenline of $`c_2(\omega)`. This file identifies the negative
+half-spinor bundle
+$`W^- = \operatorname{halfSpinorBundle}_{\mathfrak{s}}(o, hQ, b, \rho, h\rho, -1)` with $`E`,
+regarded as a complex vector bundle through $`J`, via the map $`v \mapsto c(v) u_0` under the rank
+and nonvanishing assumptions below.
 
 ## From frames to covectors
 
-A unitary frame carries `J` to the model complex structure `JV`. On the canonical line Clifford
-multiplication turns `JV` into `i`. Consequently `c(J v) u₀ = i c(v) u₀` on each fibre. The map
-`v ↦ c(v) u₀` is continuous on total spaces and scales Hermitian inner products by `‖u‖²`,
-where `u` is the model spinor.
+A unitary frame carries $`J` to the model complex structure $`J_V`. On the canonical line Clifford
+multiplication turns $`J_V` into $`i`. Consequently $`c(J v) u_0 = i c(v) u_0` on each fibre. The
+map $`v \mapsto c(v) u_0` is continuous on total spaces and scales Hermitian inner products by
+$`\|u\|^2`, where $`u` is the model spinor.
 
-When the positive half-spinors have complex dimension two and `u ≠ 0`, the model isomorphism
-`CliffordAlgebra.cliffordMulEquiv` gives the first of two fibrewise identifications.
+When the positive half-spinors have complex dimension two and $`u \ne 0`, the model isomorphism
+{name}`CliffordAlgebra.cliffordMulEquiv` gives the first of two fibrewise identifications.
 
-* `TauCeti.OrthonormalFrameBundle.canonicalNegativeHalfSpinorEquiv` sends `v` to `c(v) u₀`.
-* `TauCeti.OrthonormalFrameBundle.canonicalNegativeHalfSpinorZeroOneEquiv` sends `c(v) u₀` to
-  `v♭ = ⟪v, ·⟫ - i ⟪J v, ·⟫` by composing the inverse with the metric duality
-  `TauCeti.AlmostComplexStructure.zeroOneFlatEquiv`.
+* {forward}`TauCeti.OrthonormalFrameBundle.canonicalNegativeHalfSpinorEquiv` sends $`v` to
+  $`c(v) u_0`.
+* {forward}`TauCeti.OrthonormalFrameBundle.canonicalNegativeHalfSpinorZeroOneEquiv` sends
+  $`c(v) u_0` to $`v^\flat = \langle v, \cdot\rangle - i \langle J v, \cdot\rangle` by composing the
+  inverse with the metric duality {name}`TauCeti.AlmostComplexStructure.zeroOneFlatEquiv`.
 
 ## The Dirac symbol
 
-For a real-linear `L : E x → ℂ`, the symbol `∑ᵢ L(fᵢ) c(fᵢ) u₀` in any orthonormal basis `f`
-corresponds to `2 ∂bar L : w ↦ L w + i L (J w)`. For a unit spinor, the second identification
-scales norms by `√2` in the Hilbert–Schmidt metric, so its isometric normalization gives
-Taubes's `√2 ∂bar L`.
+For a real-linear $`L : E x \to \mathbb{C}`, the symbol $`\sum_i L(f_i) c(f_i) u_0` in any
+orthonormal basis $`f` corresponds to
+$`2 \partial\operatorname{bar}(L) : w \mapsto L(w) + i L(J w)`. For a unit spinor, the second
+identification scales norms by $`\sqrt{2}` in the Hilbert–Schmidt metric, so its isometric
+normalization gives Taubes's $`\sqrt{2} \partial\operatorname{bar}(L)`.
 
 The norm and vanishing formulas need no rank assumption on spinors. The symbol has norm
-`2 ‖∂bar L‖ ‖u‖` for the operator norm of `∂bar L`
-(`TauCeti.OrthonormalFrameBundle.norm_sum_smul_cliffordMul_canonicalSpinor`). For `u ≠ 0` it
-vanishes exactly when `L` is complex linear. Applying the norm formula to the Dirac equation
-on `α u₀ + β` determines `‖∂bar_a α‖` from the remaining terms, with the derivatives supplied
-as data at a single point.
+$`2 \|\partial\operatorname{bar}(L)\| \|u\|` for the operator norm of
+$`\partial\operatorname{bar}(L)`
+({forward}`TauCeti.OrthonormalFrameBundle.norm_sum_smul_cliffordMul_canonicalSpinor`). For
+$`u \ne 0` it vanishes exactly when $`L` is complex linear. Applying the norm formula to the Dirac
+equation on $`\alpha u_0 + \beta` determines $`\|\partial\operatorname{bar}_a(\alpha)\|` from the
+remaining terms, with the derivatives supplied as data at a single point.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989,
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989,
   Appendix D.
-* C. Okonek and A. Teleman, *Seiberg–Witten invariants and the Van de Ven conjecture*, 1995, §5.
+* C. Okonek and A. Teleman, _Seiberg–Witten invariants and the Van de Ven conjecture_, 1995, §5.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.4.
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, §1(c)–(d).
 -/
 
@@ -105,13 +113,13 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Fact (fin
 
 omit [Fact (finrank ℝ V = 4)] in
 include hJV in
-/-- The model complex structure `JV` is orthogonal, since it corresponds under `b` to the unitary
-`J₀`. -/
+/-- The model complex structure {lean}`JV` is orthogonal, since it corresponds under {lean}`b` to
+the unitary {lean}`J₀`. -/
 private theorem inner_apply_apply_of_repr_symm (v w : V) : ⟪JV v, JV w⟫ = ⟪v, w⟫ := by
   rw [← b.repr.symm_apply_apply v, ← b.repr.symm_apply_apply w, hJV, hJV,
     LinearIsometryEquiv.inner_map_map, LinearIsometryEquiv.inner_map_map, Unitary.inner_map_map]
 
-/-- The dimension `Fact` makes the oriented four-space finite-dimensional. -/
+/-- The dimension {name}`Fact` makes the oriented four-space finite-dimensional. -/
 local instance finiteDimensionalNegativeHalfSpinorModel : FiniteDimensional ℝ V :=
   .of_fact_finrank_eq_succ 3
 
@@ -127,7 +135,7 @@ variable (hortho : ∀ v w, ⟪JV v, JV w⟫ = ⟪v, w⟫)
 
 include hortho
 
-/-- On the canonical line of the model, Clifford multiplication turns `JV` into `i`. -/
+/-- On the canonical line of the model, Clifford multiplication turns {lean}`JV` into $`i`. -/
 private theorem cliffordMul_apply_of_cliffordProjection (w : V) :
     Orientation.HalfSpinModel.cliffordMul (ε' := -1) rfl (JV w) u =
       Complex.I • Orientation.HalfSpinModel.cliffordMul (ε' := -1) rfl w u := by
@@ -138,8 +146,9 @@ private theorem cliffordMul_apply_of_cliffordProjection (w : V) :
   rw [coe_toEigenspace_cliffordMul, h, _root_.map_smul, Submodule.coe_smul,
     coe_toEigenspace_cliffordMul]
 
-/-- On the canonical line of the model, Clifford multiplication by `u` is Hermitian up to the factor
-`‖u‖²`: `⟪c(w) u, c(w') u⟫ = (⟪w, w'⟫ - i ⟪w, JV w'⟫) ‖u‖²`. -/
+/-- On the canonical line of the model, Clifford multiplication by {lean}`u` is Hermitian up to the
+factor $`\|u\|^2`:
+$`\langle c(w) u, c(w') u\rangle = (\langle w, w'\rangle - i \langle w, J_V w'\rangle) \|u\|^2`. -/
 private theorem inner_cliffordMul_of_cliffordProjection (w w' : V) :
     ⟪Orientation.HalfSpinModel.cliffordMul (ε' := -1) rfl w u,
       Orientation.HalfSpinModel.cliffordMul (ε' := -1) rfl w' u⟫_ℂ =
@@ -156,9 +165,9 @@ end Model
 
 include hJV
 
-/-- **Clifford multiplication on the canonical spinor in every unitary frame**:
-`c(v) u₀(x) = [[p, 1], c(κ_p v) u]` for every unitary frame `p` over `x`, where `κ_p` is the vector
-frame of `[p, 1]`. -/
+/-- *Clifford multiplication on the canonical spinor in every unitary frame*:
+$`c(v) u_0(x) = [[p, 1], c(\kappa_p v) u]` for every unitary frame {lean}`p` over {lean}`x`, where
+$`\kappa_p` is the vector frame of $`[p, 1]`. -/
 theorem cliffordMul_canonicalSpinor_eq_mk {x : X} (p : (unitaryFrameLift hJ hJ₂ hJ₀ hF).P x)
     (v : E x) :
     (canonicalSpinCStructure hJ hJ₂ hJ₀ hF e h₀ h₂).cliffordMul o hQ b ρ hρ (ε' := -1) rfl x v
@@ -170,8 +179,9 @@ theorem cliffordMul_canonicalSpinor_eq_mk {x : X} (p : (unitaryFrameLift hJ hJ�
   rw [canonicalSpinor_eq_mk hJ hJ₂ hJ₀ hF e h₀ h₂ o hQ b ρ hρ hJV hu p,
     SpinCStructure.cliffordMul_mk]
 
-/-- **Clifford multiplication turns `J` into `i` on the canonical spinor**: `c(J v) u₀ = i c(v) u₀`
-on every fibre. Equivalently, `v ↦ c(v) u₀` is complex linear from `(E x, J x)` to `W⁻_x`. -/
+/-- *Clifford multiplication turns {lean}`J` into $`i` on the canonical spinor*:
+$`c(J v) u_0 = i c(v) u_0` on every fibre. Equivalently, $`v \mapsto c(v) u_0` is complex linear
+from {lean}`(E x, J x)` to $`W^-_x`. -/
 theorem cliffordMul_apply_apply_canonicalSpinor {x : X} (v : E x) :
     (canonicalSpinCStructure hJ hJ₂ hJ₀ hF e h₀ h₂).cliffordMul o hQ b ρ hρ (ε' := -1) rfl x
         (J x v) (canonicalSpinor hJ hJ₂ hJ₀ hF e h₀ h₂ o hQ b ρ hρ u x) =
@@ -184,10 +194,11 @@ theorem cliffordMul_apply_apply_canonicalSpinor {x : X} (v : E x) :
     cliffordMul_apply_of_cliffordProjection o hQ b ρ hρ hu (inner_apply_apply_of_repr_symm b hJV),
     AssociatedBundle.mk_smul_scalar]
 
-/-- **`v ↦ c(v) u₀` is Hermitian up to the factor `‖u‖²`**:
-`⟪c(v) u₀, c(w) u₀⟫ = (⟪v, w⟫ - i ⟪v, J w⟫) ‖u‖²`. Its real part is `⟪v, w⟫ ‖u‖²`, and the
-Hermitian form `⟪v, w⟫ - i ⟪v, J w⟫` is the one of `(E x, J x)` for which `J` is
-multiplication by `i`. -/
+/-- *$`v \mapsto c(v) u_0` is Hermitian up to the factor $`\|u\|^2`*:
+$`\langle c(v) u_0, c(w) u_0\rangle = (\langle v, w\rangle - i \langle v, J w\rangle) \|u\|^2`. Its
+real part is $`\langle v, w\rangle \|u\|^2`, and the Hermitian form
+$`\langle v, w\rangle - i \langle v, J w\rangle` is the one of {lean}`(E x, J x)` for which
+{lean}`J` is multiplication by $`i`. -/
 theorem inner_cliffordMul_canonicalSpinor {x : X} (v w : E x) :
     ⟪(canonicalSpinCStructure hJ hJ₂ hJ₀ hF e h₀ h₂).cliffordMul o hQ b ρ hρ (ε' := -1) rfl x v
         (canonicalSpinor hJ hJ₂ hJ₀ hF e h₀ h₂ o hQ b ρ hρ u x),
@@ -202,8 +213,8 @@ theorem inner_cliffordMul_canonicalSpinor {x : X} (v w : E x) :
     ← vectorFrame_canonicalSpinCStructureInl_apply_apply hJ hJ₂ hJ₀ hF e h₀ h₂ b hJV p,
     LinearIsometryEquiv.inner_map_map, LinearIsometryEquiv.inner_map_map]
 
-/-- **Clifford multiplication on the canonical spinor is continuous** on total spaces: the map
-`v ↦ c(v) u₀` from the total space of `E` to that of `W⁻`. -/
+/-- *Clifford multiplication on the canonical spinor is continuous* on total spaces: the map
+$`v \mapsto c(v) u_0` from the total space of {lean}`E` to that of $`W^-`. -/
 theorem continuous_cliffordMul_canonicalSpinor :
     Continuous fun v : TotalSpace F E ↦
       TotalSpace.mk' (o.HalfSpinModel hQ b ρ hρ (-1)) v.proj
@@ -243,7 +254,7 @@ theorem continuous_cliffordMul_canonicalSpinor :
     SpinCStructure.vectorFrame_apply_eq_repr_symm, frameAt_canonicalSpinCStructureInl,
     LinearMap.flip_apply]
 
-/-! ### The complex linear isomorphism with `(E x, J x)` -/
+/-! ### The complex linear isomorphism with $`(E_x, J_x)` -/
 
 variable {Jc : Bundle.ContinuousComplexStructure F E}
 
@@ -252,8 +263,8 @@ section Equivalences
 variable (hrank : finrank ℂ (positiveHalfSpinors o ρ) = 2) (hu₀ : u ≠ 0)
   (x : X) (hJc : ∀ v, Jc x v = J x v)
 
-/-- Clifford multiplication on the canonical spinor, as a complex linear map from `E x` with the
-complex structure `J x`: `v ↦ c(v) u₀`. -/
+/-- Clifford multiplication on the canonical spinor, as a complex linear map from {lean}`E x` with
+the complex structure {lean}`J x`: $`v \mapsto c(v) u_0`. -/
 private def cliffordMulCanonicalSpinorLinearMap :
     Jc.Fiber x →ₗ[ℂ] (canonicalSpinCStructure hJ hJ₂ hJ₀ hF e h₀ h₂).halfSpinorBundle o hQ b ρ hρ
       (-1) x :=
@@ -265,8 +276,8 @@ private def cliffordMulCanonicalSpinorLinearMap :
     exact cliffordMul_apply_apply_canonicalSpinor hJ hJ₂ hJ₀ hF e h₀ h₂ o hQ b ρ hρ hJV hu _
 
 include hrank hu₀ in
-/-- Clifford multiplication on the canonical spinor is bijective from `E x` onto `W⁻_x`, when the
-model positive half-spinors have complex dimension two and `u ≠ 0`. -/
+/-- Clifford multiplication on the canonical spinor is bijective from {lean}`E x` onto $`W^-_x`,
+when the model positive half-spinors have complex dimension two and $`u \ne 0`. -/
 private theorem bijective_cliffordMulCanonicalSpinorLinearMap :
     Function.Bijective
       (cliffordMulCanonicalSpinorLinearMap hJ hJ₂ hJ₀ hF e h₀ h₂ o hQ b ρ hρ hJV hu x hJc) := by
@@ -294,13 +305,14 @@ private theorem bijective_cliffordMulCanonicalSpinorLinearMap :
   rw [LinearIsometryEquiv.apply_symm_apply, coe_toEigenspace_cliffordMul]
   exact (coe_cliffordMulEquiv_apply o hQ (toEigenspace u).property hψ₀ hr _).symm
 
-/-- **The negative half-spinors of the canonical `Spinᶜ` structure are `(E, J)`**: Clifford
-multiplication on the canonical spinor, `v ↦ c(v) u₀(x)`, is a complex linear isomorphism from `E x`
-with the complex structure `J x` onto `W⁻_x`, when the model positive half-spinors have complex
-dimension two and the model spinor `u` is nonzero. It is Hermitian up to the factor `‖u‖²`
-(`TauCeti.OrthonormalFrameBundle.inner_cliffordMul_canonicalSpinor`), and it is continuous on
-total spaces when `Jc` agrees with `J` on every fibre
-(`TauCeti.OrthonormalFrameBundle.continuous_canonicalNegativeHalfSpinorEquiv`). -/
+/-- *The negative half-spinors of the canonical $`\operatorname{Spin}^c` structure are $`(E, J)`*:
+Clifford multiplication on the canonical spinor, $`v \mapsto c(v) u_0(x)`, is a complex linear
+isomorphism from {lean}`E x` with the complex structure {lean}`J x` onto $`W^-_x`, when the model
+positive half-spinors have complex dimension two and the model spinor {lean}`u` is nonzero. It is
+Hermitian up to the factor $`\|u\|^2`
+({name}`TauCeti.OrthonormalFrameBundle.inner_cliffordMul_canonicalSpinor`), and it is continuous on
+total spaces when {lean}`Jc` agrees with {lean}`J` on every fibre
+({forward}`TauCeti.OrthonormalFrameBundle.continuous_canonicalNegativeHalfSpinorEquiv`). -/
 def canonicalNegativeHalfSpinorEquiv :
     Jc.Fiber x ≃ₗ[ℂ] (canonicalSpinCStructure hJ hJ₂ hJ₀ hF e h₀ h₂).halfSpinorBundle o hQ b ρ hρ
       (-1) x :=
@@ -309,8 +321,8 @@ def canonicalNegativeHalfSpinorEquiv :
       hrank hu₀ x hJc)
 
 variable {x} in
-/-- The isomorphism `(E x, J x) ≃ W⁻_x` is Clifford multiplication on the canonical spinor:
-`v ↦ c(v) u₀(x)`. -/
+/-- The isomorphism $`(E x, J x) \simeq W^-_x` is Clifford multiplication on the canonical spinor:
+$`v \mapsto c(v) u_0(x)`. -/
 @[simp]
 theorem canonicalNegativeHalfSpinorEquiv_apply (v : Jc.Fiber x) :
     canonicalNegativeHalfSpinorEquiv hJ hJ₂ hJ₀ hF e h₀ h₂ o hQ b ρ hρ hJV hu hrank hu₀ x hJc v =
@@ -320,7 +332,7 @@ theorem canonicalNegativeHalfSpinorEquiv_apply (v : Jc.Fiber x) :
 
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℂ G] [FiniteDimensional ℂ G]
   [Fact (finrank ℝ F = 2 * finrank ℂ G)] [FiniteDimensional ℝ F] in
-/-- **The isomorphism `(E, J) ≃ W⁻` is continuous** on total spaces. -/
+/-- *The isomorphism $`(E, J) \simeq W^-` is continuous* on total spaces. -/
 theorem continuous_canonicalNegativeHalfSpinorEquiv (hJc : ∀ x v, Jc x v = J x v) :
     Continuous fun v : TotalSpace G Jc.Fiber ↦
       TotalSpace.mk' (o.HalfSpinModel hQ b ρ hρ (-1)) v.proj
@@ -331,15 +343,16 @@ theorem continuous_canonicalNegativeHalfSpinorEquiv (hJc : ∀ x v, Jc x v = J x
       rw [Function.comp_apply, Bundle.ContinuousComplexStructure.totalSpaceHomeomorph_apply,
         canonicalNegativeHalfSpinorEquiv_apply]
 
-/-! ### The `(0,1)`-covectors -/
+/-! ### The $`(0,1)`-covectors -/
 
-/-- **The negative half-spinors of the canonical `Spinᶜ` structure are the `(0,1)`-covectors**:
-the complex linear isomorphism `W⁻_x ≃ Λ^(0,1)_x` sending `c(v) u₀(x)` to
-`v♭ = ⟪v, ·⟫ - i ⟪J v, ·⟫`, when the model positive half-spinors have complex dimension two and the
-model spinor `u` is nonzero. It is the inverse of Clifford multiplication on the canonical spinor
-(`TauCeti.OrthonormalFrameBundle.canonicalNegativeHalfSpinorEquiv`) followed by the metric
-isomorphism of `(E x, J x)` with its `(0,1)`-covectors
-(`TauCeti.AlmostComplexStructure.zeroOneFlatEquiv`). -/
+/-- *The negative half-spinors of the canonical $`\operatorname{Spin}^c` structure are the
+$`(0,1)`-covectors*: the complex linear isomorphism $`W^-_x \simeq \Lambda^{0,1}_x` sending
+$`c(v) u_0(x)` to $`v^\flat = \langle v, \cdot\rangle - i \langle J v, \cdot\rangle`, when the model
+positive half-spinors have complex dimension two and the model spinor {lean}`u` is nonzero. It is
+the inverse of Clifford multiplication on the canonical spinor
+({name}`TauCeti.OrthonormalFrameBundle.canonicalNegativeHalfSpinorEquiv`) followed by the metric
+isomorphism of {lean}`(E x, J x)` with its $`(0,1)`-covectors
+({name}`TauCeti.AlmostComplexStructure.zeroOneFlatEquiv`). -/
 def canonicalNegativeHalfSpinorZeroOneEquiv :
     (canonicalSpinCStructure hJ hJ₂ hJ₀ hF e h₀ h₂).halfSpinorBundle o hQ b ρ hρ (-1) x ≃ₗ[ℂ]
       AlmostComplexStructure.zeroOneCovectors (Jc.almostComplexStructureAt x) :=
@@ -351,7 +364,8 @@ def canonicalNegativeHalfSpinorZeroOneEquiv :
       (Jc.inner_almostComplexStructureAt_apply hJc))
 
 variable {x} in
-/-- The isomorphism `W⁻_x ≃ Λ^(0,1)_x` sends `c(v) u₀(x)` to `v♭ = ⟪v, ·⟫ - i ⟪J v, ·⟫`. -/
+/-- The isomorphism $`W^-_x \simeq \Lambda^{0,1}_x` sends $`c(v) u_0(x)` to
+$`v^\flat = \langle v, \cdot\rangle - i \langle J v, \cdot\rangle`. -/
 @[simp]
 theorem coe_canonicalNegativeHalfSpinorZeroOneEquiv_cliffordMul (v : E x) :
     (canonicalNegativeHalfSpinorZeroOneEquiv hJ hJ₂ hJ₀ hF e h₀ h₂ o hQ b ρ hρ hJV hu hrank
@@ -370,10 +384,11 @@ theorem coe_canonicalNegativeHalfSpinorZeroOneEquiv_cliffordMul (v : E x) :
     (h.trans (Jc.fiberEquiv_symm_apply x v))
 
 variable {x} in
-/-- **The Dirac symbol on the canonical spinor is `2 ∂bar L`** under the identification
-`W⁻ = Λ^(0,1)` (`TauCeti.OrthonormalFrameBundle.canonicalNegativeHalfSpinorZeroOneEquiv`): for a
-real-linear `L : E x → ℂ` and every orthonormal basis `f` of `E x`, the `(0,1)`-covector of
-`∑ᵢ L(fᵢ) c(fᵢ) u₀` is `w ↦ L w + i L (J w)`. -/
+/-- *The Dirac symbol on the canonical spinor is $`2 \partial\operatorname{bar}(L)`* under the
+identification $`W^- = \Lambda^{0,1}`
+({name}`TauCeti.OrthonormalFrameBundle.canonicalNegativeHalfSpinorZeroOneEquiv`): for a real-linear
+{lean}`L : E x → ℂ` and every orthonormal basis {lean}`f` of {lean}`E x`, the $`(0,1)`-covector of
+$`\sum_i L(f_i) c(f_i) u_0` is $`w \mapsto L(w) + i L(J w)`. -/
 theorem coe_canonicalNegativeHalfSpinorZeroOneEquiv_sum_smul_cliffordMul_apply {ι : Type*}
     [Fintype ι] (f : OrthonormalBasis ι ℝ (E x)) (L : E x →L[ℝ] ℂ) (w : E x) :
     (canonicalNegativeHalfSpinorZeroOneEquiv hJ hJ₂ hJ₀ hF e h₀ h₂ o hQ b ρ hρ hJV hu hrank
@@ -389,10 +404,11 @@ theorem coe_canonicalNegativeHalfSpinorZeroOneEquiv_sum_smul_cliffordMul_apply {
 
 end Equivalences
 
-/-- **The Clifford pairing is `‖u‖² / 2` times the covector pairing**. In every
-orthonormal basis `f` of `E x`, `2 ⟪c(v) u₀, c(w) u₀⟫ = (∑ᵢ conj (v♭ fᵢ) w♭ fᵢ) ‖u‖²`, the
-Hilbert–Schmidt pairing of the `(0,1)`-covectors `v♭` and `w♭`. One can take
-`K = TauCeti.AlmostComplexStructure.ofLinearMap (J x) (hJ₂ x)`. -/
+/-- *The Clifford pairing is $`\|u\|^2 / 2` times the covector pairing*. In every orthonormal basis
+{lean}`f` of {lean}`E x`,
+$`2 \langle c(v) u_0, c(w) u_0\rangle = \left(\sum_i \overline{v^\flat(f_i)}\, w^\flat(f_i)\right) \|u\|^2`,
+the Hilbert–Schmidt pairing of the $`(0,1)`-covectors $`v^\flat` and $`w^\flat`. One can take
+{lean}`K = TauCeti.AlmostComplexStructure.ofLinearMap (J x) (hJ₂ x)`. -/
 theorem two_mul_inner_cliffordMul_canonicalSpinor {x : X} {ι : Type*} [Fintype ι]
     {K : AlmostComplexStructure (E x)} (hK : ∀ v, K v = J x v)
     (f : OrthonormalBasis ι ℝ (E x)) (v w : E x) :
@@ -413,8 +429,9 @@ section DiracSymbol
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The Dirac symbol equals `c(v) u₀` if `v` is metrically dual to the real part of `2 ∂bar L`.
-In particular, this holds when `v♭ w = L w + i L (J w)` for all `w`. -/
+/-- The Dirac symbol equals $`c(v) u_0` if {lean}`v` is metrically dual to the real part of
+$`2 \partial\operatorname{bar}(L)`. In particular, this holds when $`v^\flat(w) = L(w) + i L(J w)`
+for all $`w`. -/
 theorem sum_smul_cliffordMul_canonicalSpinor_eq_cliffordMul {x : X}
     (f : OrthonormalBasis ι ℝ (E x)) (L : E x →L[ℝ] ℂ) {v : E x}
     (hv : ∀ w, ⟪v, w⟫ = (L w + Complex.I * L (J x w)).re) :
@@ -434,9 +451,10 @@ theorem sum_smul_cliffordMul_canonicalSpinor_eq_cliffordMul {x : X}
   · intro w
     rw [AlmostComplexStructure.ofLinearMap_apply, hv]
 
-/-- **The norm of the Dirac symbol on the canonical spinor**: if `D v = (L v + i L (J v)) / 2` is
-the complex-antilinear part of a real-linear `L : E x → ℂ`, then in every orthonormal basis `f` of
-`E x`, `‖∑ᵢ L(fᵢ) c(fᵢ) u₀‖ = 2 ‖D‖ ‖u‖`, with the operator norm of `D`. -/
+/-- *The norm of the Dirac symbol on the canonical spinor*: if $`D(v) = (L(v) + i L(J v)) / 2` is
+the complex-antilinear part of a real-linear {lean}`L : E x → ℂ`, then in every orthonormal basis
+{lean}`f` of {lean}`E x`, $`\left\|\sum_i L(f_i) c(f_i) u_0\right\| = 2 \|D\| \|u\|`, with the
+operator norm of {lean}`D`. -/
 theorem norm_sum_smul_cliffordMul_canonicalSpinor {x : X} (f : OrthonormalBasis ι ℝ (E x))
     (L : E x →L[ℝ] ℂ) {D : E x →L[ℝ] ℂ} (hD : ∀ v, D v = (L v + Complex.I * L (J x v)) / 2) :
     ‖∑ i, L (f i) • (canonicalSpinCStructure hJ hJ₂ hJ₀ hF e h₀ h₂).cliffordMul o hQ b ρ hρ
@@ -457,12 +475,13 @@ theorem norm_sum_smul_cliffordMul_canonicalSpinor {x : X} (f : OrthonormalBasis 
       (fun w ↦ by rw [hKJ, hD])]
   ring
 
-/-- **The Dirac equation on `α u₀ + β` computes `2 ‖∂bar α‖ ‖u‖`**: if
-`D v = (L v + i L (J v)) / 2` is the complex-antilinear part of a real-linear `L : E x → ℂ` and
-the positive spinors `wᵢ` satisfy `∑ᵢ c(fᵢ) (L(fᵢ) u₀ + wᵢ) = 0` in an orthonormal basis `f` of
-`E x`, then `2 ‖D‖ ‖u‖ = ‖∑ᵢ c(fᵢ) wᵢ‖`, so for `u ≠ 0` the remaining terms determine `‖D‖`. For
-the Dirac equation `D_A (α u₀ + β) = 0` at `x`, `L` is the covariant derivative of `α` and
-`wᵢ = α ∇_{fᵢ} u₀ + ∇_{fᵢ} β`. -/
+/-- *The Dirac equation on $`\alpha u_0 + \beta` computes
+$`2 \|\partial\operatorname{bar}(\alpha)\| \|u\|`*: if $`D(v) = (L(v) + i L(J v)) / 2` is the
+complex-antilinear part of a real-linear {lean}`L : E x → ℂ` and the positive spinors $`w_i` satisfy
+$`\sum_i c(f_i) (L(f_i) u_0 + w_i) = 0` in an orthonormal basis {lean}`f` of {lean}`E x`, then
+$`2 \|D\| \|u\| = \left\|\sum_i c(f_i) w_i\right\|`, so for $`u \ne 0` the remaining terms determine
+$`\|D\|`. For the Dirac equation $`D_A(\alpha u_0 + \beta) = 0` at {lean}`x`, {lean}`L` is the
+covariant derivative of $`\alpha` and $`w_i = \alpha \nabla_{f_i} u_0 + \nabla_{f_i} \beta`. -/
 theorem two_mul_norm_mul_norm_eq_norm_sum_cliffordMul_of_sum_cliffordMul_eq_zero {x : X}
     (f : OrthonormalBasis ι ℝ (E x)) (L : E x →L[ℝ] ℂ) {D : E x →L[ℝ] ℂ}
     (hD : ∀ v, D v = (L v + Complex.I * L (J x v)) / 2)
@@ -476,9 +495,10 @@ theorem two_mul_norm_mul_norm_eq_norm_sum_cliffordMul_of_sum_cliffordMul_eq_zero
   rw [← norm_sum_smul_cliffordMul_canonicalSpinor hJ hJ₂ hJ₀ hF e h₀ h₂ o hQ b ρ hρ hJV hu f L
     hD, eq_neg_of_add_eq_zero_left hdirac, norm_neg]
 
-/-- **The Dirac symbol on the canonical spinor sees only `∂bar`**: for a nonzero model spinor `u`
-and a real-linear `L : E x → ℂ`, in every orthonormal basis `f` of `E x`, `∑ᵢ L(fᵢ) c(fᵢ) u₀`
-vanishes exactly when `L` is complex linear, `L (J w) = i L w`. -/
+/-- *The Dirac symbol on the canonical spinor sees only $`\partial\operatorname{bar}`*: for a
+nonzero model spinor {lean}`u` and a real-linear {lean}`L : E x → ℂ`, in every orthonormal basis
+{lean}`f` of {lean}`E x`, $`\sum_i L(f_i) c(f_i) u_0` vanishes exactly when {lean}`L` is complex
+linear, $`L(J w) = i L(w)`. -/
 theorem sum_smul_cliffordMul_canonicalSpinor_eq_zero_iff (hu₀ : u ≠ 0) {x : X}
     (f : OrthonormalBasis ι ℝ (E x)) (L : E x →L[ℝ] ℂ) :
     ∑ i, L (f i) • (canonicalSpinCStructure hJ hJ₂ hJ₀ hF e h₀ h₂).cliffordMul o hQ b ρ hρ

@@ -10,6 +10,8 @@ public import TauCeti.MeasureTheory.Integral.MaximalFunction
 import TauCeti.MeasureTheory.Integral.Average.Comparison
 import TauCeti.MeasureTheory.Integral.MaximalFunction.Localization
 
+set_option doc.verso true
+
 /-!
 # Spreading of the level sets of a maximal function near a flat-boundary solution
 
@@ -38,25 +40,25 @@ argument `TauCeti.setLIntegral_rpow_le_of_forall_ball`.
 
 ## The argument
 
-* **The frozen solution.** For `z ∈ B(x, r)` and `ρ < r`, the ball `B(z, ρ)` has its centre in
+* *The frozen solution.* For `z ∈ B(x, r)` and `ρ < r`, the ball `B(z, ρ)` has its centre in
   `B(x₀, R / 4)` and radius at most `R / 4`, so the decay estimate at a flat boundary
   (`TauCeti.PDE.exists_setAverage_ball_norm_gradient_sq_le_of_forall_energyFormH1_inf_eq_zero`)
   bounds `⨍_{B(z, ρ)} ‖∇v‖²` by a constant times `⨍_{B(x₀, R)} ‖∇v‖²`. Since `y ∈ B(x₀, R)`, the
   average of `‖F‖²` over `B(x₀, R)` is at most `2ᵈ t`, and so that of `‖∇v‖²` is at most
   `2 (2ᵈ + η) t ≤ 2 (2ᵈ + 1) t` (`TauCeti.setAverage_norm_sq_le_of_maximalFunction_le`).
-* **Small and large balls.** Splitting `F = (F - ∇v) + ∇v` on the small balls and using `f(y) ≤ t`
+* *Small and large balls.* Splitting `F = (F - ∇v) + ∇v` on the small balls and using `f(y) ≤ t`
   on the large ones (`TauCeti.setOf_lt_maximalFunction_inter_ball_subset`), every point of
   `{f > N t} ∩ B(x, r)` has `M(1_{B(x₀, R)} ‖F - ∇v‖²) > t`.
-* **The maximal inequality.** The weak type `(1, 1)` inequality
+* *The maximal inequality.* The weak type `(1, 1)` inequality
   (`TauCeti.measure_lt_maximalFunction_indicator_ball_le`) bounds the measure of that set by
   `8ᵈ η |B(x₀, R / 2)|`.
 
 ## References
 
-* L. A. Caffarelli, I. Peral, *On W^{1,p} estimates for elliptic equations in divergence form*,
-  Comm. Pure Appl. Math. **51** (1998), 1–21.
-* S.-S. Byun, L. Wang, *Elliptic equations with BMO coefficients in Reifenberg domains*, Comm. Pure
-  Appl. Math. **57** (2004), 1283–1310, the proof of Theorem 1.5.
+* L. A. Caffarelli, I. Peral, _On $`W^{1,p}` estimates for elliptic equations in divergence form_,
+  Comm. Pure Appl. Math. *51* (1998), 1–21.
+* S.-S. Byun, L. Wang, _Elliptic equations with BMO coefficients in Reifenberg domains_, Comm. Pure
+  Appl. Math. *57* (2004), 1283–1310, the proof of Theorem 1.5.
 -/
 
 public section
@@ -70,16 +72,18 @@ namespace PDE
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **Spreading of the level sets of a maximal function near a flat-boundary solution.** For
-`λ > 0` and `Λ` there is `N > 1` with the following property. Let `H = {z | c₀ < ⟪z, ν⟫}`, `ν ≠ 0`,
-let `A` be a constant matrix with `λ ‖ξ‖² ≤ ξᵀ A ξ` and `|ζᵀ A ξ| ≤ Λ ‖ζ‖ ‖ξ‖`, and let
-`v ∈ H¹(B(x₀, R))` vanish outside `H` and solve `-div(A ∇v) = 0` weakly on `B(x₀, R) ∩ H`. Let
-`F ∈ L²(B(x₀, R))` satisfy `⨍_{B(x₀, R)} ‖F - ∇v‖² ≤ η t` with `η ≤ 1`, let `f = M(‖F‖²)`, and let
-`dist x x₀ + r ≤ R / 4`. If some `y ∈ B(x, r)` has `f(y) ≤ t`, then
+/-- *Spreading of the level sets of a maximal function near a flat-boundary solution.* For
+$`\lambda > 0` and $`\Lambda` there is $`N > 1` with the following property. Let
+$`H = \{z \mid c_0 < \langle z, \nu \rangle\}`, $`\nu \ne 0`, let $`A` be a constant matrix with
+$`\lambda \|\xi\|^2 \le \xi^T A \xi` and $`|\zeta^T A \xi| \le \Lambda \|\zeta\| \|\xi\|`, and let
+$`v \in H^1(B(x_0, R))` vanish outside $`H` and solve $`-\operatorname{div}(A \nabla v) = 0` weakly
+on $`B(x_0, R) \cap H`. Let $`F \in L^2(B(x_0, R))` satisfy
+$`⨍_{B(x_0, R)} \|F - \nabla v\|^2 \le \eta t` with $`\eta \le 1`, let $`f = M(\|F\|^2)`, and let
+$`\operatorname{dist} x x_0 + r \le R / 4`. If some $`y \in B(x, r)` has $`f(y) \le t`, then
 
-`|{f > N t} ∩ B(x, r)| ≤ 8ᵈ η |B(x₀, R / 2)|`
+$`|\{f > N t\} \cap B(x, r)| \le 8^d \eta |B(x_0, R / 2)|`
 
-in dimension `d`. -/
+in dimension $`d`. -/
 theorem exists_volume_lt_maximalFunction_inter_ball_le_of_forall_energyFormH1_inf_eq_zero
     [DecidableEq ι] {lam Lam : ℝ} (hlam : 0 < lam) :
     ∃ N : ℝ≥0∞, 1 < N ∧ N ≠ ∞ ∧ ∀ {H : Opens (EuclideanSpace ℝ ι)} {A : Matrix ι ι ℝ}

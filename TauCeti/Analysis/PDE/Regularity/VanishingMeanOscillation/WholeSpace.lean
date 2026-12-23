@@ -13,67 +13,75 @@ import TauCeti.Analysis.Sobolev.D1p0.Restriction
 import TauCeti.Data.ENNReal.Holder
 import TauCeti.MeasureTheory.Function.Lp.Duality.Norming
 import TauCeti.MeasureTheory.Function.LpSeminorm.Ball
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The whole-space `W^{1,p}` estimate for coefficients of small BMO seminorm, `1 < p < ∞`
+# The whole-space $`W^{1,p}` estimate for coefficients of small BMO seminorm, $`1 < p < \infty`
 
-Let `a` be a measurable coefficient matrix on `ℝ^{n+1}`, uniformly elliptic with constants
-`0 < λ ≤ Λ`, neither symmetric nor continuous in general, whose field of operators
-`x ↦ a(x)` has BMO seminorm (`TauCeti.bmoSeminorm`) at most a threshold `δ`: its mean oscillation
-is small on balls of every radius. Let `u` be a finite-energy weak solution of
+Let $`a` be a measurable coefficient matrix on $`\mathbb{R}^{n+1}`, uniformly elliptic with
+constants $`0 < \lambda \le \Lambda`, neither symmetric nor continuous in general, whose field of
+operators $`x \mapsto a(x)` has BMO seminorm ({name}`TauCeti.bmoSeminorm`) at most a threshold
+$`\delta`: its mean oscillation is small on balls of every radius. Let $`u` be a finite-energy weak
+solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` in `ℝ^{n+1}`,
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` in $`\mathbb{R}^{n+1}`,
 
-that is an element of the homogeneous Sobolev space `D^{1,2}(ℝ^{n+1})` (`TauCeti.D1p0`), recorded
-by its gradient field, with `∫ ⟨a ∇u, ∇φ⟩ = ∫ ⟨G, ∇φ⟩` for every test function `φ`, where
-`G ∈ L²`. This file proves, for every `1 < p < ∞`, that `G ∈ Lᵖ` implies `∇u ∈ Lᵖ` with
+that is an element of the homogeneous Sobolev space $`D^{1,2}(\mathbb{R}^{n+1})`
+({name}`TauCeti.D1p0`), recorded by its gradient field, with
+$`\int \langle a \nabla u, \nabla \varphi \rangle = \int \langle G, \nabla \varphi \rangle` for
+every test function $`\varphi`, where $`G \in L^2`. This file proves, for every $`1 < p < \infty`,
+that $`G \in L^p` implies $`\nabla u \in L^p` with
 
-`‖∇u‖_{Lᵖ} ≤ C ‖G‖_{Lᵖ}`,
+$`\|\nabla u\|_{L^p} \le C \|G\|_{L^p}`,
 
-where `C` and `δ > 0` depend only on `n`, `p`, `λ` and `Λ`
-(`exists_memLp_and_eLpNorm_le_of_forall_integral_matrixBilinearForm_eq_of_bmoSeminorm_le`, in the
-namespace `TauCeti.PDE`).
-Nothing is assumed about the integrability of `∇u` beyond `L²`: membership in `Lᵖ` is part of the
-conclusion. This is the small-BMO whole-space form of Di Fazio's and Auscher–Qafsaoui's `W^{1,p}`
-estimate, on both sides of `p = 2`; coefficients of vanishing mean oscillation, whose oscillation
-is small only below some radius, are not covered. The a priori estimate
-`TauCeti.PDE.exists_eLpNorm_le_of_forall_integral_matrixBilinearForm_eq_of_setAverage_le` covers
-`2 < p < ∞` only, and only for solutions already known to have `∇u ∈ Lᵖ`.
+where $`C` and $`\delta > 0` depend only on $`n`, $`p`, $`\lambda` and $`\Lambda`
+({forward (full := TauCeti.PDE.exists_memLp_and_eLpNorm_le_of_forall_integral_matrixBilinearForm_eq_of_bmoSeminorm_le)}`exists_memLp_and_eLpNorm_le_of_forall_integral_matrixBilinearForm_eq_of_bmoSeminorm_le`,
+in the namespace TauCeti.PDE). Nothing is assumed about the integrability of $`\nabla u` beyond
+$`L^2`: membership in $`L^p` is part of the conclusion. This is the small-BMO whole-space form of Di
+Fazio's and Auscher–Qafsaoui's $`W^{1,p}` estimate, on both sides of $`p = 2`; coefficients of
+vanishing mean oscillation, whose oscillation is small only below some radius, are not covered. The
+a priori estimate
+{name}`TauCeti.PDE.exists_eLpNorm_le_of_forall_integral_matrixBilinearForm_eq_of_setAverage_le`
+covers $`2 < p < \infty` only, and only for solutions already known to have $`\nabla u \in L^p`.
 
 ## The argument
 
-* **`2 < p < ∞`.** On every ball `B(0, R)` the solution is the gradient of a function in `H¹` of
-  the ball (`TauCeti.D1p0.exists_w1p_gradient_ae_eq`) that solves the same equation there. The
-  interior regularity theorem for coefficients of small mean oscillation below the radius `4R`
-  (`TauCeti.PDE.exists_memLp_gradient_ball_and_eLpNorm_le_of_vmoModulus_le`) applies at every
-  radius, since the VMO modulus of `a` is at most its BMO seminorm, and gives
-  `‖∇u‖_{Lᵖ(B(0, R/2))} ≤ C (‖G‖_{Lᵖ} + |B(0, R)|^(1/p - 1/2) ‖∇u‖_{L²})`.
-  The exponent `1/p - 1/2` is negative, so the last term vanishes as `R → ∞`, and Fatou's lemma
-  gives the global estimate (`TauCeti.eLpNorm_le_of_forall_eLpNorm_restrict_ball_le`).
-* **`p = 2`.** This is the energy estimate `λ ‖∇u‖_{L²} ≤ ‖G‖_{L²}`
-  (`TauCeti.PDE.mul_norm_le_of_forall_integral_matrixBilinearForm_eq_integral_inner`).
-* **`1 < p < 2`, by duality.** Let `p'` be the Hölder conjugate exponent, so `p' > 2`. A bounded
-  field `H` vanishing off a set of finite measure lies in `L² ∩ L^{p'}`, and the adjoint problem
-  `-∂ᵢ((aᵀ)ⁱʲ ∂ⱼw) = -div H` has a solution `w ∈ D^{1,2}(ℝ^{n+1})`
-  (`TauCeti.PDE.existsUnique_forall_integral_matrixBilinearForm_eq_integral_inner`). The
+* *$`2 < p < \infty`.* On every ball $`B(0, R)` the solution is the gradient of a function in $`H^1`
+  of the ball ({name}`TauCeti.D1p0.exists_w1p_gradient_ae_eq`) that solves the same equation there.
+  The interior regularity theorem for coefficients of small mean oscillation below the radius $`4R`
+  ({name}`TauCeti.PDE.exists_memLp_gradient_ball_and_eLpNorm_le_of_vmoModulus_le`) applies at every
+  radius, since the VMO modulus of $`a` is at most its BMO seminorm, and gives
+  $`\|\nabla u\|_{L^p(B(0, R/2))} \le C (\|G\|_{L^p} + |B(0, R)|^{1/p - 1/2} \|\nabla u\|_{L^2})`.
+  The exponent $`1/p - 1/2` is negative, so the last term vanishes as $`R \to \infty`, and Fatou's
+  lemma gives the global estimate ({name}`TauCeti.eLpNorm_le_of_forall_eLpNorm_restrict_ball_le`).
+* *$`p = 2`.* This is the energy estimate $`\lambda \|\nabla u\|_{L^2} \le \|G\|_{L^2}`
+  ({name}`TauCeti.PDE.mul_norm_le_of_forall_integral_matrixBilinearForm_eq_integral_inner`).
+* *$`1 < p < 2`, by duality.* Let $`p'` be the Hölder conjugate exponent, so $`p' > 2`. A bounded
+  field $`H` vanishing off a set of finite measure lies in $`L^2 \cap L^{p'}`, and the adjoint
+  problem $`-\partial_i((a^T)^{ij} \partial_j w) = -\operatorname{div} H` has a solution
+  $`w \in D^{1,2}(\mathbb{R}^{n+1})`
+  ({name}`TauCeti.PDE.existsUnique_forall_integral_matrixBilinearForm_eq_integral_inner`). The
   transposed coefficients are uniformly elliptic with the same constants, and their BMO seminorm is
-  that of `a`, since the operator of `Aᵀ` is the adjoint of that of `A`
-  (`Matrix.bmoSeminorm_toEuclideanCLM_transpose`). So the case
-  `p' > 2` gives `‖∇w‖_{L^{p'}} ≤ C ‖H‖_{L^{p'}}`. Testing the two equations with each other
-  (`TauCeti.PDE.integral_inner_eq_integral_inner_of_forall_transpose`),
-  `∫ ⟨∇u, H⟩ = ∫ ⟨aᵀ ∇w, ∇u⟩ = ∫ ⟨a ∇u, ∇w⟩ = ∫ ⟨G, ∇w⟩`,
-  which is at most `‖G‖_{Lᵖ} C ‖H‖_{L^{p'}}` by Hölder's inequality. Since such fields `H` norm
-  `Lᵖ` (`AEStronglyMeasurable.eLpNorm_le_of_forall_enorm_integral_inner_le`), this bounds
-  `‖∇u‖_{Lᵖ}`.
+  that of $`a`, since the operator of $`A^T` is the adjoint of that of $`A`
+  ({name}`Matrix.bmoSeminorm_toEuclideanCLM_transpose`). So the case $`p' > 2` gives
+  $`\|\nabla w\|_{L^{p'}} \le C \|H\|_{L^{p'}}`. Testing the two equations with each other
+  ({name}`TauCeti.PDE.integral_inner_eq_integral_inner_of_forall_transpose`),
+  $`\int \langle \nabla u, H \rangle = \int \langle a^T \nabla w, \nabla u \rangle = \int \langle a \nabla u, \nabla w \rangle = \int \langle G, \nabla w \rangle`,
+  which is at most $`\|G\|_{L^p} C \|H\|_{L^{p'}}` by Hölder's inequality. Since such fields $`H`
+  norm $`L^p`
+  ({name (full := MeasureTheory.AEStronglyMeasurable.eLpNorm_le_of_forall_enorm_integral_inner_le)}`AEStronglyMeasurable.eLpNorm_le_of_forall_enorm_integral_inner_le`),
+  this bounds $`\|\nabla u\|_{L^p}`.
 
 ## References
 
 * G. Di Fazio, *Lᵖ estimates for divergence form elliptic equations with discontinuous
-  coefficients*, Boll. Un. Mat. Ital. A (7) **10** (1996), 409–420, Theorem 2.1.
-* P. Auscher, M. Qafsaoui, *Observations on `W^{1,p}` estimates for divergence elliptic equations
-  with VMO coefficients*, Boll. Un. Mat. Ital. B (8) **5** (2002), 487–509, Theorem 1.1.
-* N. V. Krylov, *Parabolic and elliptic equations with VMO coefficients*, Comm. Partial
-  Differential Equations **32** (2007), 453–475.
+  coefficients*, Boll. Un. Mat. Ital. A (7) *10* (1996), 409–420, Theorem 2.1.
+* P. Auscher, M. Qafsaoui, *Observations on $`W^{1,p}` estimates for divergence elliptic equations
+  with VMO coefficients*, Boll. Un. Mat. Ital. B (8) *5* (2002), 487–509, Theorem 1.1.
+* N. V. Krylov, _Parabolic and elliptic equations with VMO coefficients_, Comm. Partial
+  Differential Equations *32* (2007), 453–475.
 -/
 
 public section
@@ -89,8 +97,8 @@ namespace PDE
 
 variable {n : ℕ}
 
-/-- The gradient field of an element of `D^{1,2}(ℝ^{n+1})` is a.e. strongly measurable, and has
-finite `L²` norm, for Lebesgue measure. -/
+/-- The gradient field of an element of $`D^{1,2}(\mathbb{R}^{n+1})` is a.e. strongly measurable,
+and has finite $`L^2` norm, for Lebesgue measure. -/
 private theorem aestronglyMeasurable_and_eLpNorm_ne_top_coe_d1p0
     (u : D1p0 volume (⊤ : Opens (EuclideanSpace ℝ (Fin (n + 1)))) 2) :
     AEStronglyMeasurable (u : Lp (EuclideanSpace ℝ (Fin (n + 1))) 2
@@ -108,7 +116,8 @@ private theorem aestronglyMeasurable_and_eLpNorm_ne_top_coe_d1p0
   simpa only [Opens.coe_top, Measure.restrict_univ] using h
 
 /-- A weak formulation over the whole space, stated for Lebesgue measure, is the same as its form
-over the open set `⊤`, in which the Dirichlet-problem API on `D^{1,2}` states it. -/
+over the open set {lean}`(⊤ : Opens (EuclideanSpace ℝ (Fin (n + 1))))`, in which the
+Dirichlet-problem API on $`D^{1,2}` states it. -/
 private theorem forall_setIntegral_top_iff {ι : Type*}
     {f g : ι → EuclideanSpace ℝ (Fin (n + 1)) → ℝ} :
     (∀ i, ∫ x in (⊤ : Opens (EuclideanSpace ℝ (Fin (n + 1)))), f i x =
@@ -116,10 +125,11 @@ private theorem forall_setIntegral_top_iff {ι : Type*}
       ∀ i, ∫ x, f i x = ∫ x, g i x := by
   simp only [Opens.coe_top, Measure.restrict_univ]
 
-/-- **Whole-space `W^{1,p}` regularity, `2 < p < ∞`.** For coefficients of small BMO seminorm, a
-finite-energy weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` with `G ∈ Lᵖ` has `∇u ∈ Lᵖ`, with
-`‖∇u‖_{Lᵖ} ≤ C ‖G‖_{Lᵖ}`. The interior regularity theorem bounds `∇u` on `B(0, R/2)` by `‖G‖_{Lᵖ}`
-and `|B(0, R)|^(1/p - 1/2) ‖∇u‖_{L²}`, and the second term vanishes as `R → ∞`. -/
+/-- *Whole-space $`W^{1,p}` regularity, $`2 < p < \infty`.* For coefficients of small BMO seminorm,
+a finite-energy weak solution of $`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` with
+$`G \in L^p` has $`\nabla u \in L^p`, with $`\|\nabla u\|_{L^p} \le C \|G\|_{L^p}`. The interior
+regularity theorem bounds $`\nabla u` on $`B(0, R/2)` by $`\|G\|_{L^p}` and
+$`|B(0, R)|^{1/p - 1/2} \|\nabla u\|_{L^2}`, and the second term vanishes as $`R \to \infty`. -/
 private theorem exists_memLp_and_eLpNorm_le_of_two_lt {p : ℝ≥0∞} (hp : 2 < p) (hp_top : p ≠ ∞)
     (lam Lam : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧
@@ -174,9 +184,10 @@ private theorem exists_memLp_and_eLpNorm_le_of_two_lt {p : ℝ≥0∞} (hp : 2 <
   gcongr
   all_goals exact Measure.restrict_le_self
 
-/-- **The estimate for `1 < p < 2`, by duality.** The case of the conjugate exponent `q > 2`,
-applied to the transposed coefficients and a bounded datum `H` of finite-measure support, bounds
-`∫ ⟨∇u, H⟩ = ∫ ⟨G, ∇w⟩` by `C ‖G‖_{Lᵖ} ‖H‖_{L^q}`, and such `H` norm `Lᵖ`. -/
+/-- *The estimate for $`1 < p < 2`, by duality.* The case of the conjugate exponent $`q > 2`,
+applied to the transposed coefficients and a bounded datum $`H` of finite-measure support, bounds
+$`\int \langle \nabla u, H \rangle = \int \langle G, \nabla w \rangle` by
+$`C \|G\|_{L^p} \|H\|_{L^q}`, and such $`H` norm $`L^p`. -/
 private theorem exists_memLp_and_eLpNorm_le_of_lt_two {p : ℝ≥0∞} (hp : 1 < p) (hp2 : p < 2)
     (lam Lam : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧
@@ -230,7 +241,8 @@ private theorem exists_memLp_and_eLpNorm_le_of_lt_two {p : ℝ≥0∞} (hp : 1 <
           (hH.mono_exponent_of_measure_support_ne_top hsupp hs le_top)).2
     _ = C * eLpNorm G p volume * eLpNorm H q volume := by ring
 
-/-- **The estimate for `p = 2`** is the energy estimate `λ ‖∇u‖_{L²} ≤ ‖G‖_{L²}`. -/
+/-- *The estimate for $`p = 2`* is the energy estimate
+$`\lambda \|\nabla u\|_{L^2} \le \|G\|_{L^2}`. -/
 private theorem eLpNorm_coe_d1p0_le_of_uniformlyEllipticOn {lam Lam : ℝ}
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     (ha : AEStronglyMeasurable a volume) (hell : UniformlyEllipticOn univ a lam Lam)
@@ -268,20 +280,23 @@ private theorem eLpNorm_coe_d1p0_le_of_uniformlyEllipticOn {lam Lam : ℝ}
         gcongr
         exact ENNReal.ofReal_toReal_le
 
-/-- **The whole-space `W^{1,p}` estimate for coefficients of small BMO seminorm, `1 < p < ∞`.** Let
-`1 < p < ∞` and `0 < λ ≤ Λ`. There are constants `C` and `δ > 0`, depending only on `n`, `p`, `λ`
-and `Λ`, with the following property. Let `a` be a measurable coefficient matrix on `ℝ^{n+1}`,
-uniformly elliptic with constants `λ, Λ`, whose field of operators has BMO seminorm at most `δ`.
-Let `u` be an element of the homogeneous Sobolev space `D^{1,2}_0(ℝ^{n+1})` (`TauCeti.D1p0`),
-recorded by its gradient field, which solves `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly, that is
-`∫ ⟨a ∇u, ∇φ⟩ = ∫ ⟨G, ∇φ⟩` for every test function `φ`, with `G ∈ L² ∩ Lᵖ`. Then `∇u ∈ Lᵖ` and
+/-- *The whole-space $`W^{1,p}` estimate for coefficients of small BMO seminorm, $`1 < p < \infty`.*
+Let $`1 < p < \infty` and $`0 < \lambda \le \Lambda`. There are constants $`C` and $`\delta > 0`,
+depending only on {lean}`n`, {lean}`p`, $`\lambda` and $`\Lambda`, with the following property. Let
+$`a` be a measurable coefficient matrix on $`\mathbb{R}^{n+1}`, uniformly elliptic with constants
+$`\lambda, \Lambda`, whose field of operators has BMO seminorm at most $`\delta`. Let $`u` be an
+element of the homogeneous Sobolev space $`D^{1,2}_0(\mathbb{R}^{n+1})` ({name}`TauCeti.D1p0`),
+recorded by its gradient field, which solves
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly, that is
+$`\int \langle a \nabla u, \nabla \varphi \rangle = \int \langle G, \nabla \varphi \rangle` for
+every test function $`\varphi`, with $`G \in L^2 \cap L^p`. Then $`\nabla u \in L^p` and
 
-`‖∇u‖_{Lᵖ} ≤ C ‖G‖_{Lᵖ}`.
+$`\|\nabla u\|_{L^p} \le C \|G\|_{L^p}`.
 
-Neither continuity nor symmetry of `a` is assumed, and nothing is assumed about the integrability
-of `∇u` beyond `L²`. For `p > 2` the estimate comes from interior regularity on large balls, for
-`p = 2` it is the energy estimate, and for `p < 2` it follows by duality from the case of the
-conjugate exponent, applied to the transposed coefficients. -/
+Neither continuity nor symmetry of $`a` is assumed, and nothing is assumed about the integrability
+of $`\nabla u` beyond $`L^2`. For $`p > 2` the estimate comes from interior regularity on large
+balls, for $`p = 2` it is the energy estimate, and for $`p < 2` it follows by duality from the case
+of the conjugate exponent, applied to the transposed coefficients. -/
 theorem exists_memLp_and_eLpNorm_le_of_forall_integral_matrixBilinearForm_eq_of_bmoSeminorm_le
     {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ ∞) (lam Lam : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧

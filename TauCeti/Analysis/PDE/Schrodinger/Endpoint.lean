@@ -9,66 +9,71 @@ public import TauCeti.Analysis.PDE.Schrodinger.Strichartz
 public import TauCeti.Analysis.PDE.Strichartz.Admissible
 import TauCeti.MeasureTheory.Integral.Kernel.Pairing
 import TauCeti.MeasureTheory.Integral.Prod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The endpoint Strichartz estimate for the Schrödinger equation
 
-On a real inner product space `E` of dimension `n ≥ 3`, let `S(t) = exp(itΔ)` be the Schrödinger
-propagator and let `r = 2n / (n - 2)` be the endpoint exponent, the spatial exponent of the
-admissible pair `(2, r)`: `2 / 2 + n / r = n / 2`. Let `r'` be its Hölder conjugate. This file
-proves the **endpoint Strichartz estimate** of Keel and Tao in weak form,
+On a real inner product space $`E` of dimension $`n \ge 3`, let $`S(t) = \exp(it\Delta)` be the
+Schrödinger propagator and let $`r = 2n / (n - 2)` be the endpoint exponent, the spatial exponent of
+the admissible pair $`(2, r)`: $`2 / 2 + n / r = n / 2`. Let $`r'` be its Hölder conjugate. This
+file proves the *endpoint Strichartz estimate* of Keel and Tao in weak form,
 
-`|∫ ⟪S(t) f, G(t)⟫ dt| ≤ C ‖f‖₂ ‖G‖_{L²_t L^{r'}_x}`
+$`\left|\int \langle S(t) f, G(t)\rangle \, dt\right| \le C \|f\|_2 \|G\|_{L^2_t L^{r'}_x}`
 
-(`TauCeti.exists_enorm_integral_inner_schrodingerPropagator_le_of_endpoint`), together with its dual
-form `‖∫ S(-s) F(s) ds‖₂ ≤ C ‖F‖_{L²_t L^{r'}_x}`
-(`TauCeti.exists_enorm_integral_schrodingerPropagator_neg_le_of_endpoint`), and the **retarded
-endpoint estimate** for the Duhamel integral, with the endpoint pair on both sides, in weak form,
+({forward}`TauCeti.exists_enorm_integral_inner_schrodingerPropagator_le_of_endpoint`), together with
+its dual form $`\left\|\int S(-s) F(s) \, ds\right\|_2 \le C \|F\|_{L^2_t L^{r'}_x}`
+({forward}`TauCeti.exists_enorm_integral_schrodingerPropagator_neg_le_of_endpoint`), and the
+*retarded endpoint estimate* for the Duhamel integral, with the endpoint pair on both sides, in weak
+form,
 
-`|∫ ∫_{s < t} ⟪S(t - s) F(s), G(t)⟫ ds dt| ≤ C ‖F‖_{L²_t L^{r'}_x} ‖G‖_{L²_t L^{r'}_x}`
+$`\left|\int \int_{s < t} \langle S(t - s) F(s), G(t)\rangle \, ds \, dt\right| \le C \|F\|_{L^2_t L^{r'}_x} \|G\|_{L^2_t L^{r'}_x}`
 
-(`TauCeti.exists_enorm_integral_setIntegral_Iio_inner_schrodingerPropagator_sub_le_of_endpoint`).
+({forward}`TauCeti.exists_enorm_integral_setIntegral_Iio_inner_schrodingerPropagator_sub_le_of_endpoint`).
 The retarded estimate comes from the bound
-`|∫∫_R ⟪S(t - s) F(s), G(t)⟫ ds dt| ≤ C ‖F‖_{L²_t L^{r'}_x} ‖G‖_{L²_t L^{r'}_x}` on every
-measurable region `R` of pairs of times
-(`TauCeti.exists_enorm_setIntegral_inner_schrodingerPropagator_sub_le_of_endpoint`) for the half
-plane `R = {s < t}`; the dual estimate, and with it the weak homogeneous estimate, come from the
-same bound for `R = Set.univ` and `G = F`.
+$`\left|\iint_R \langle S(t - s) F(s), G(t)\rangle \, ds \, dt\right| \le C \|F\|_{L^2_t L^{r'}_x} \|G\|_{L^2_t L^{r'}_x}`
+on every measurable region $`R` of pairs of times
+({forward}`TauCeti.exists_enorm_setIntegral_inner_schrodingerPropagator_sub_le_of_endpoint`) for the
+half plane $`R = \{s < t\}`; the dual estimate, and with it the weak homogeneous estimate, come from
+the same bound for {forward_lean}`R = Set.univ` and $`G = F`.
 
 The endpoint bilinear estimate of a dispersive family,
-`TauCeti.exists_enorm_setIntegral_inner_adjoint_le_of_dispersive`, applies with the decay rate
-`σ = n / 2 > 1`: the propagator is unitary and it satisfies the dispersive estimate
-`‖S(s) S(t)* g‖_∞ ≤ (4π|s - t|)^{-n/2} ‖g‖₁`
-(`TauCeti.eLpNorm_schrodingerPropagator_le_of_two_le`). In dimension `n = 2` the endpoint
-`(2, ∞)` is excluded, and in dimension `1` the admissible pair with `q = 2` does not exist.
+{name}`TauCeti.exists_enorm_setIntegral_inner_adjoint_le_of_dispersive`, applies with the decay rate
+$`\sigma = n / 2 > 1`: the propagator is unitary and it satisfies the dispersive estimate
+$`\|S(s) S(t)^* g\|_\infty \le (4\pi|s - t|)^{-n/2} \|g\|_1`
+({name}`TauCeti.eLpNorm_schrodingerPropagator_le_of_two_le`). In dimension $`n = 2` the endpoint
+$`(2, \infty)` is excluded, and in dimension $`1` the admissible pair with $`q = 2` does not exist.
 
 ## Every admissible pair
 
-An admissible pair `(q, r)`, `2 / q + n / r = n / 2` with `2 ≤ q ≤ ∞`, is a non-endpoint pair,
-`2 < q < ∞`, the endpoint pair, `q = 2` and `n ≥ 3`, or the energy pair `(∞, 2)`. For all of them,
-in dimension `n ≥ 1`, this file states the dual estimate
-`‖∫ S(-s) F(s) ds‖₂ ≤ C ‖F‖_{L^{q'}_t L^{r'}_x}`
-(`TauCeti.exists_enorm_integral_schrodingerPropagator_neg_le_of_two_le`), and for any two of them,
-`(q, r)` and `(q₁, r₁)`, the retarded estimate in weak form,
+An admissible pair $`(q, r)`, $`2 / q + n / r = n / 2` with $`2 \le q \le \infty`, is a non-endpoint
+pair, $`2 < q < \infty`, the endpoint pair, $`q = 2` and $`n \ge 3`, or the energy pair
+$`(\infty, 2)`. For all of them, in dimension $`n \ge 1`, this file states the dual estimate
+$`\left\|\int S(-s) F(s) \, ds\right\|_2 \le C \|F\|_{L^{q'}_t L^{r'}_x}`
+({forward}`TauCeti.exists_enorm_integral_schrodingerPropagator_neg_le_of_two_le`), and for any two
+of them, $`(q, r)` and $`(q_1, r_1)`, the retarded estimate in weak form,
 
-`|∫ ∫_{s < t} ⟪S(t - s) F(s), G(t)⟫ ds dt| ≤ C ‖F‖_{L^{q₁'}_t L^{r₁'}_x} ‖G‖_{L^{q'}_t L^{r'}_x}`
+$`\left|\int \int_{s < t} \langle S(t - s) F(s), G(t)\rangle \, ds \, dt\right| \le C \|F\|_{L^{q_1'}_t L^{r_1'}_x} \|G\|_{L^{q'}_t L^{r'}_x}`
 
-(`TauCeti.exists_enorm_integral_setIntegral_Iio_inner_schrodingerPropagator_sub_le_of_integrable`),
-which is `‖∫_{s < t} S(t - s) F(s) ds‖_{L^q_t L^r_x} ≤ C ‖F‖_{L^{q₁'}_t L^{r₁'}_x}` tested against
-`G`. It is the retarded estimate of a dispersive family,
-`TauCeti.exists_enorm_integral_setIntegral_Iio_inner_adjoint_le_of_dispersive`: when both pairs are
-at the endpoint this is the Keel–Tao estimate above, and otherwise `q₁' < q` and the Christ–Kiselev
-lemma passes the bound on the untruncated pairing, which the two dual estimates give, to the region
-`s < t`. In particular the endpoint pair may be combined with any other admissible pair, in either
-order.
+({forward}`TauCeti.exists_enorm_integral_setIntegral_Iio_inner_schrodingerPropagator_sub_le_of_integrable`),
+which is
+$`\left\|\int_{s < t} S(t - s) F(s) \, ds\right\|_{L^q_t L^r_x} \le C \|F\|_{L^{q_1'}_t L^{r_1'}_x}`
+tested against $`G`. It is the retarded estimate of a dispersive family,
+{name}`TauCeti.exists_enorm_integral_setIntegral_Iio_inner_adjoint_le_of_dispersive`: when both
+pairs are at the endpoint this is the Keel–Tao estimate above, and otherwise $`q_1' < q` and the
+Christ–Kiselev lemma passes the bound on the untruncated pairing, which the two dual estimates give,
+to the region $`s < t`. In particular the endpoint pair may be combined with any other admissible
+pair, in either order.
 
 ## References
 
-* M. Keel and T. Tao, *Endpoint Strichartz estimates*, Amer. J. Math. 120 (1998), 955–980,
+* M. Keel and T. Tao, _Endpoint Strichartz estimates_, Amer. J. Math. 120 (1998), 955–980,
   Theorem 1.2 and Corollary 1.3.
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Theorem 2.3.
-* M. Christ and A. Kiselev, *Maximal functions associated to filtrations*, J. Funct. Anal. 179
+* M. Christ and A. Kiselev, _Maximal functions associated to filtrations_, J. Funct. Anal. 179
   (2001), 409–425.
 -/
 
@@ -84,9 +89,10 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {r : ℝ≥0∞}
 
-/-- **The dispersive estimate for the Schrödinger propagator**, in the form of the hypothesis of
-the abstract Strichartz theorems of `TauCeti.Analysis.PDE.Strichartz.Admissible`: the time
-pairings `S(s) S(t)* = S(s - t)` decay from `L¹` to `L^∞` like `(4π|s - t|)^{-n/2}`. -/
+/-- *The dispersive estimate for the Schrödinger propagator*, in the form of the hypothesis of the
+abstract Strichartz theorems of {module}`TauCeti.Analysis.PDE.Strichartz.Admissible`: the time
+pairings $`S(s) S(t)^* = S(s - t)` decay from $`L^1` to $`L^{\infty}` like $`(4\pi|s - t|)^{-n/2}`.
+-/
 theorem eLpNorm_schrodingerPropagator_adjoint_le_top {s t : ℝ} (hst : s ≠ t)
     (g : Lp ℂ 2 (volume : Measure E)) :
     eLpNorm (schrodingerPropagator ℂ s (((schrodingerPropagator ℂ t)†) g)) ∞ volume ≤
@@ -105,8 +111,8 @@ theorem eLpNorm_schrodingerPropagator_adjoint_le_top {s t : ℝ} (hst : s ≠ t)
   exact eLpNorm_schrodingerPropagator_le_of_two_le hst' le_top g
 
 /-- The Schrödinger propagator satisfies the hypotheses of the abstract Strichartz theorems of
-`TauCeti.Analysis.PDE.Strichartz.Admissible` with decay rate `n / 2`: it is a contraction, it
-satisfies the dispersive estimate, and it depends measurably on time. -/
+{module}`TauCeti.Analysis.PDE.Strichartz.Admissible` with decay rate $`n / 2`: it is a contraction,
+it satisfies the dispersive estimate, and it depends measurably on time. -/
 theorem schrodingerPropagator_dispersive :
     (∀ t, ‖schrodingerPropagator (E := E) ℂ t‖ₑ ≤ (1 : ℝ≥0)) ∧
     (∀ s t, s ≠ t → ∀ g : Lp ℂ 2 (volume : Measure E),
@@ -123,12 +129,13 @@ theorem schrodingerPropagator_dispersive :
     exact aestronglyMeasurable_phasePropagator_apply laplacianSymbol
       continuous_neg.aestronglyMeasurable hG
 
-/-- **The endpoint Strichartz estimate for the Schrödinger equation on a region of times.** In
-dimension `n ≥ 3`, let `r` be the endpoint exponent, `1 + n / r = n / 2`, with Hölder conjugate
-`r'`. There is `C` such that for every measurable set `R` of pairs of times and all integrable
-`F, G : ℝ → L²(E)`,
+/-- *The endpoint Strichartz estimate for the Schrödinger equation on a region of times.* In
+dimension $`n \ge 3`, let {lean}`r` be the endpoint exponent, $`1 + n / r = n / 2`, with Hölder
+conjugate {lean}`r'`. There is $`C` such that for every measurable set $`R` of pairs of times and
+all integrable $`F, G : \mathbb{R} \to L^2(E)`,
 
-`|∫∫_R ⟪S(t - s) F(s), G(t)⟫ ds dt| ≤ C ‖F‖_{L²_t L^{r'}_x} ‖G‖_{L²_t L^{r'}_x}`. -/
+$`\left|\iint_R \langle S(t - s) F(s), G(t)\rangle \, ds \, dt\right| \le C \|F\|_{L^2_t L^{r'}_x} \|G\|_{L^2_t L^{r'}_x}`.
+-/
 theorem exists_enorm_setIntegral_inner_schrodingerPropagator_sub_le_of_endpoint {r' : ℝ≥0∞}
     [r'.HolderConjugate r] (hn : 2 < Module.finrank ℝ E)
     (hr : 1 + Module.finrank ℝ E * (r⁻¹).toReal = Module.finrank ℝ E / 2) :
@@ -149,13 +156,14 @@ theorem exists_enorm_setIntegral_inner_schrodingerPropagator_sub_le_of_endpoint 
   obtain ⟨hM, hD, hUm⟩ := schrodingerPropagator_dispersive (E := E)
   exact hC _ hM hD hUm R hR F G hF hG
 
-/-- **The endpoint dual Strichartz estimate for the Schrödinger equation.** In dimension
-`n ≥ 3`, let `r` be the endpoint exponent, `1 + n / r = n / 2`, with Hölder conjugate `r'`. There is
-`C` such that for every almost everywhere strongly measurable `F : ℝ → L²(E)`,
+/-- *The endpoint dual Strichartz estimate for the Schrödinger equation.* In dimension $`n \ge 3`,
+let {lean}`r` be the endpoint exponent, $`1 + n / r = n / 2`, with Hölder conjugate {lean}`r'`.
+There is $`C` such that for every almost everywhere strongly measurable
+$`F : \mathbb{R} \to L^2(E)`,
 
-`‖∫ S(-s) F(s) ds‖₂ ≤ C ‖F‖_{L²_t L^{r'}_x}`.
+$`\left\|\int S(-s) F(s) \, ds\right\|_2 \le C \|F\|_{L^2_t L^{r'}_x}`.
 
-No integrability of `s ↦ S(-s) F(s)` is assumed: without it the Bochner integral is `0`. -/
+No integrability of $`s \mapsto S(-s) F(s)` is assumed: without it the Bochner integral is $`0`. -/
 theorem exists_enorm_integral_schrodingerPropagator_neg_le_of_endpoint {r' : ℝ≥0∞}
     [r'.HolderConjugate r] (hn : 2 < Module.finrank ℝ E)
     (hr : 1 + Module.finrank ℝ E * (r⁻¹).toReal = Module.finrank ℝ E / 2) :
@@ -175,11 +183,12 @@ theorem exists_enorm_integral_schrodingerPropagator_neg_le_of_endpoint {r' : ℝ
     exact h
   · simp [integral_undef hSF]
 
-/-- **The endpoint Strichartz estimate for the Schrödinger equation, in weak form.** In dimension
-`n ≥ 3`, let `r` be the endpoint exponent, `1 + n / r = n / 2`, with Hölder conjugate `r'`. There is
-`C` such that for every `f ∈ L²(E)` and every integrable `G : ℝ → L²(E)`,
+/-- *The endpoint Strichartz estimate for the Schrödinger equation, in weak form.* In dimension
+$`n \ge 3`, let {lean}`r` be the endpoint exponent, $`1 + n / r = n / 2`, with Hölder conjugate
+{lean}`r'`. There is $`C` such that for every $`f \in L^2(E)` and every integrable
+$`G : \mathbb{R} \to L^2(E)`,
 
-`|∫ ⟪S(t) f, G(t)⟫ dt| ≤ C ‖f‖₂ ‖G‖_{L²_t L^{r'}_x}`. -/
+$`\left|\int \langle S(t) f, G(t)\rangle \, dt\right| \le C \|f\|_2 \|G\|_{L^2_t L^{r'}_x}`. -/
 theorem exists_enorm_integral_inner_schrodingerPropagator_le_of_endpoint {r' : ℝ≥0∞}
     [r'.HolderConjugate r] (hn : 2 < Module.finrank ℝ E)
     (hr : 1 + Module.finrank ℝ E * (r⁻¹).toReal = Module.finrank ℝ E / 2) :
@@ -197,14 +206,15 @@ theorem exists_enorm_integral_inner_schrodingerPropagator_le_of_endpoint {r' : �
         gcongr; exact hC G hG.aestronglyMeasurable
     _ = _ := by ring
 
-/-- **The retarded endpoint Strichartz estimate for the Schrödinger equation, in weak form.** In
-dimension `n ≥ 3`, let `r` be the endpoint exponent, `1 + n / r = n / 2`, with Hölder conjugate
-`r'`. There is `C` such that for all integrable `F, G : ℝ → L²(E)`,
+/-- *The retarded endpoint Strichartz estimate for the Schrödinger equation, in weak form.* In
+dimension $`n \ge 3`, let {lean}`r` be the endpoint exponent, $`1 + n / r = n / 2`, with Hölder
+conjugate {lean}`r'`. There is $`C` such that for all integrable $`F, G : \mathbb{R} \to L^2(E)`,
 
-`|∫ ∫_{s < t} ⟪S(t - s) F(s), G(t)⟫ ds dt| ≤ C ‖F‖_{L²_t L^{r'}_x} ‖G‖_{L²_t L^{r'}_x}`.
+$`\left|\int \int_{s < t} \langle S(t - s) F(s), G(t)\rangle \, ds \, dt\right| \le C \|F\|_{L^2_t L^{r'}_x} \|G\|_{L^2_t L^{r'}_x}`.
 
-This is the Duhamel estimate `‖∫_{s < t} S(t - s) F(s) ds‖_{L²_t L^r_x} ≤ C ‖F‖_{L²_t L^{r'}_x}`
-tested against `G`. -/
+This is the Duhamel estimate
+$`\left\|\int_{s < t} S(t - s) F(s) \, ds\right\|_{L^2_t L^r_x} \le C \|F\|_{L^2_t L^{r'}_x}` tested
+against $`G`. -/
 theorem exists_enorm_integral_setIntegral_Iio_inner_schrodingerPropagator_sub_le_of_endpoint
     {r' : ℝ≥0∞} [r'.HolderConjugate r] (hn : 2 < Module.finrank ℝ E)
     (hr : 1 + Module.finrank ℝ E * (r⁻¹).toReal = Module.finrank ℝ E / 2) :
@@ -227,17 +237,18 @@ theorem exists_enorm_integral_setIntegral_Iio_inner_schrodingerPropagator_sub_le
 
 /-! ### Every admissible pair -/
 
-/-- **The dual Strichartz estimate for the Schrödinger equation at every admissible pair**, in every
-dimension `n ≥ 1`: `2 ≤ q ≤ ∞` and `2 / q + n / r = n / 2`, with `n ≥ 3` when `q = 2`, where `p`
-and `r'` are the Hölder conjugates of `q` and `r`. There is `C` such that for every almost
-everywhere strongly measurable `F : ℝ → L²(E)`,
+/-- *The dual Strichartz estimate for the Schrödinger equation at every admissible pair*, in every
+dimension $`n \ge 1`: $`2 \le q \le \infty` and $`2 / q + n / r = n / 2`, with $`n \ge 3` when
+$`q = 2`, where {lean}`p` and {lean}`r'` are the Hölder conjugates of {lean}`q` and {lean}`r`. There
+is $`C` such that for every almost everywhere strongly measurable $`F : \mathbb{R} \to L^2(E)`,
 
-`‖∫ S(-s) F(s) ds‖₂ ≤ C ‖F‖_{L^p_t L^{r'}_x}`.
+$`\left\|\int S(-s) F(s) \, ds\right\|_2 \le C \|F\|_{L^p_t L^{r'}_x}`.
 
 It is the dual estimate of a dispersive family,
-`TauCeti.exists_enorm_integral_adjoint_le_of_dispersive`, with decay rate `n / 2`. For `q = 2` it is
-the endpoint estimate `TauCeti.exists_enorm_integral_schrodingerPropagator_neg_le_of_endpoint`, and
-for the energy pair `(∞, 2)` the right side is `C ‖F‖_{L¹_t L²_x}`. -/
+{name}`TauCeti.exists_enorm_integral_adjoint_le_of_dispersive`, with decay rate $`n / 2`. For
+$`q = 2` it is the endpoint estimate
+{name}`TauCeti.exists_enorm_integral_schrodingerPropagator_neg_le_of_endpoint`, and for the energy
+pair $`(\infty, 2)` the right side is $`C \|F\|_{L^1_t L^2_x}`. -/
 theorem exists_enorm_integral_schrodingerPropagator_neg_le_of_two_le {p q r' : ℝ≥0∞}
     [p.HolderConjugate q] [r'.HolderConjugate r] (hE : 0 < Module.finrank ℝ E) (hq : 2 ≤ q)
     (hn : q = 2 → 2 < Module.finrank ℝ E)
@@ -253,21 +264,23 @@ theorem exists_enorm_integral_schrodingerPropagator_neg_le_of_two_le {p q r' : �
   refine ⟨C, fun F hF ↦ ?_⟩
   simpa only [adjoint_schrodingerPropagator] using hC _ hM hD hUm F hF
 
-/-- **The inhomogeneous Strichartz estimate for the Schrödinger equation** in every dimension
-`n ≥ 1`, in weak form, for any two admissible pairs: `2 ≤ q, q₁ ≤ ∞` with `2 / q + n / r = n / 2`
-and `2 / q₁ + n / r₁ = n / 2`, and `n ≥ 3` when `q = 2` or `q₁ = 2`, where `p`, `p₁`, `r'` and `r₁'`
-are the Hölder conjugates of `q`, `q₁`, `r` and `r₁`. There is `C` such that for all almost
-everywhere strongly measurable `F, G : ℝ → L²(E)` for which `s ↦ S(-s) F(s)` and `t ↦ S(-t) G(t)`
-are integrable,
+/-- *The inhomogeneous Strichartz estimate for the Schrödinger equation* in every dimension
+$`n \ge 1`, in weak form, for any two admissible pairs: $`2 \le q, q_1 \le \infty` with
+$`2 / q + n / r = n / 2` and $`2 / q_1 + n / r_1 = n / 2`, and $`n \ge 3` when $`q = 2` or
+$`q_1 = 2`, where {lean}`p`, {lean}`p₁`, {lean}`r'` and {lean}`r₁'` are the Hölder conjugates of
+{lean}`q`, {lean}`q₁`, {lean}`r` and {lean}`r₁`. There is $`C` such that for all almost everywhere
+strongly measurable $`F, G : \mathbb{R} \to L^2(E)` for which $`s \mapsto S(-s) F(s)` and
+$`t \mapsto S(-t) G(t)` are integrable,
 
-`|∫ ∫_{s < t} ⟪S(t - s) F(s), G(t)⟫ ds dt| ≤ C ‖F‖_{L^{p₁}_t L^{r₁'}_x} ‖G‖_{L^p_t L^{r'}_x}`.
+$`\left|\int \int_{s < t} \langle S(t - s) F(s), G(t)\rangle \, ds \, dt\right| \le C \|F\|_{L^{p_1}_t L^{r_1'}_x} \|G\|_{L^p_t L^{r'}_x}`.
 
 This is the Duhamel estimate
-`‖∫_{s < t} S(t - s) F(s) ds‖_{L^q_t L^r_x} ≤ C ‖F‖_{L^{p₁}_t L^{r₁'}_x}` tested against `G`; for
-`F` vanishing on negative times the inner integral runs over `(0, t)`. Either pair, or both, may
-be the endpoint pair or the energy pair `(∞, 2)`, and on the line either may be `(4, ∞)`. The
-integrability hypotheses are qualitative: `C` does not depend on them. For a single non-endpoint
-pair, `TauCeti.exists_enorm_integral_setIntegral_Iio_inner_schrodingerPropagator_sub_le` gives the
+$`\left\|\int_{s < t} S(t - s) F(s) \, ds\right\|_{L^q_t L^r_x} \le C \|F\|_{L^{p_1}_t L^{r_1'}_x}`
+tested against $`G`; for $`F` vanishing on negative times the inner integral runs over $`(0, t)`.
+Either pair, or both, may be the endpoint pair or the energy pair $`(\infty, 2)`, and on the line
+either may be $`(4, \infty)`. The integrability hypotheses are qualitative: $`C` does not depend on
+them. For a single non-endpoint pair,
+{name}`TauCeti.exists_enorm_integral_setIntegral_Iio_inner_schrodingerPropagator_sub_le` gives the
 bound without them. -/
 theorem exists_enorm_integral_setIntegral_Iio_inner_schrodingerPropagator_sub_le_of_integrable
     {p q p₁ q₁ r' r₁ r₁' : ℝ≥0∞} [p.HolderConjugate q] [p₁.HolderConjugate q₁]

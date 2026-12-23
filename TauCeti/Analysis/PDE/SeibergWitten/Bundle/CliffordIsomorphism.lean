@@ -11,78 +11,93 @@ public import TauCeti.Topology.VectorBundle.OrthonormalFrame.Lift.Orientation
 
 import TauCeti.Analysis.InnerProductSpace.Adjoint
 import TauCeti.LinearAlgebra.ExteriorPower.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Clifford isomorphism on the self-dual two-forms of a `Spinᶜ` structure
+# The Clifford isomorphism on the self-dual two-forms of a $`\operatorname{Spin}^c` structure
 
-Let `s` be a `Spinᶜ` structure on a real vector bundle `E → X` of rank four with fibre inner
-products, `W⁺ = s.halfSpinorBundle o hQ b ρ hρ 1` its positive half-spinor bundle, and
-`C_x : ⋀² (E x) → End_ℂ (W⁺_x)` the Clifford map `α ↦ C(iα) = i c₂(α)` on its fibres
-(`TauCeti.SpinCStructure.cliffordRestriction`). On a model Hermitian Clifford module, `C` is a real
-isomorphism from the self-dual two-forms onto the trace-free self-adjoint endomorphisms of the
-positive half-spinors (`TauCeti.SeibergWitten.cliffordRestrictionEquiv`), with adjoint
-`τ = C*` for the real Hilbert–Schmidt pairing (`TauCeti.SeibergWitten.cliffordRestrictionAdjoint`).
-This file carries both to the fibres of `s`.
+Let $`s` be a $`\operatorname{Spin}^c` structure on a real vector bundle $`E \to X` of rank four
+with fibre inner products, $`W^+` = {name}`TauCeti.SpinCStructure.halfSpinorBundle` applied to
+$`s, o, hQ, b, \rho, h\rho, 1` its positive half-spinor bundle, and
+$`C_x : \bigwedge^2 (E x) \to \operatorname{End}_{\mathbb{C}} (W^+_x)` the Clifford map
+$`\alpha \mapsto C(i\alpha) = i\, c_2(\alpha)` on its fibres
+({name}`TauCeti.SpinCStructure.cliffordRestriction`). On a model Hermitian Clifford module, $`C` is
+a real isomorphism from the self-dual two-forms onto the trace-free self-adjoint endomorphisms of
+the positive half-spinors ({name}`TauCeti.SeibergWitten.cliffordRestrictionEquiv`), with adjoint
+$`\tau = C^*` for the real Hilbert–Schmidt pairing
+({name}`TauCeti.SeibergWitten.cliffordRestrictionAdjoint`). This file carries both to the fibres of
+$`s`.
 
-**The self-dual forms of a fibre.** A point `p` of the principal bundle over `x` gives the linear
-isometry `κ_p : E x ≃ V` (`TauCeti.SpinCStructure.vectorFrame`). All of them pull the model
-orientation `o` of `V` back to one orientation of `E x`, the fibre orientation of `s` for the
-model orientation `o` read through `b`
-(`TauCeti.SpinCStructure.fiberOrientation_map_repr`), and `⋀² κ_p` intertwines the Hodge star of
-this orientation with that of `o` (`TauCeti.SpinCStructure.map_vectorFrame_hodgeStar`). The
-self-dual forms `Λ⁺_x` are the `1`-eigenspace of this Hodge star on `⋀² (E x)`
-(`TauCeti.SpinCStructure.selfDualForms`). Hence, on the fibres, `C_x(⋆α) = C_x(α)`, anti-self-dual
-forms act by zero, and the trace pairing is
-`tr (C_x(α) C_x(β)) = (⟪α, β⟫ + ⟪⋆α, β⟫) dim W⁺_x`. Separately, the quadratic two-form takes values
-in the self-dual forms (`TauCeti.SpinCStructure.quadraticTwoForm_mem_selfDualForms`).
+*The self-dual forms of a fibre.* A point $`p` of the principal bundle over $`x` gives the linear
+isometry $`\kappa_p : E x \simeq V` ({name}`TauCeti.SpinCStructure.vectorFrame`). All of them pull
+the model orientation $`o` of $`V` back to one orientation of $`E x`, the fibre orientation of $`s`
+for the model orientation $`o` read through $`b`
+({forward}`TauCeti.SpinCStructure.fiberOrientation_map_repr`), and $`\bigwedge^2 \kappa_p`
+intertwines the Hodge star of this orientation with that of $`o`
+({forward}`TauCeti.SpinCStructure.map_vectorFrame_hodgeStar`). The self-dual forms $`\Lambda^+_x`
+are the $`1`-eigenspace of this Hodge star on $`\bigwedge^2 (E x)`
+({forward}`TauCeti.SpinCStructure.selfDualForms`). Hence, on the fibres,
+$`C_x(\star\alpha) = C_x(\alpha)`, anti-self-dual forms act by zero, and the trace pairing is
+$`\operatorname{tr} (C_x(\alpha) C_x(\beta)) = (\langle \alpha, \beta \rangle + \langle \star\alpha, \beta \rangle) \dim W^+_x`.
+Separately, the quadratic two-form takes values in the self-dual forms
+({forward}`TauCeti.SpinCStructure.quadraticTwoForm_mem_selfDualForms`).
 
-**The adjoint and the isomorphism.** The adjoint `τ_x : End_ℂ (W⁺_x) → Λ⁺_x` is the model `τ` in a
-frame, `τ_x(T) = ⋀² κ_p⁻¹ τ([p, -]⁻¹ T [p, -])`
-(`TauCeti.SpinCStructure.coe_cliffordRestrictionAdjoint_eq`). It does not depend on `p`, because it
-is characterized by `⟪τ_x(T), β⟫ = Re tr (T C_x(β))` for every self-dual `β`
-(`TauCeti.SpinCStructure.inner_cliffordRestrictionAdjoint_left`). In complex rank two,
-`τ_x(C_x(α)) = 4 α` for self-dual `α` and `C_x(τ_x(T)) = 2 (T + T*)₀`, four times the real
-orthogonal projection of `T` onto the trace-free self-adjoint endomorphisms. So `C_x` restricts to
-a real isomorphism `Λ⁺_x ≃ {T | T* = T, tr T = 0}` with inverse `τ_x / 4`
-(`TauCeti.SpinCStructure.cliffordRestrictionEquiv`). This is the fibrewise form of the
-identification of the curvature term `F_A⁺` of the Seiberg–Witten equations with a trace-free
-endomorphism of `W⁺`.
+*The adjoint and the isomorphism.* The adjoint
+$`\tau_x : \operatorname{End}_{\mathbb{C}} (W^+_x) \to \Lambda^+_x` is the model $`\tau` in a frame,
+$`\tau_x(T) = \bigwedge^2 \kappa_p^{-1}\, \tau([p, -]^{-1} T [p, -])`
+({forward}`TauCeti.SpinCStructure.coe_cliffordRestrictionAdjoint_eq`). It does not depend on $`p`,
+because it is characterized by
+$`\langle \tau_x(T), \beta \rangle = \operatorname{Re} \operatorname{tr} (T C_x(\beta))` for every
+self-dual $`\beta` ({forward}`TauCeti.SpinCStructure.inner_cliffordRestrictionAdjoint_left`). In
+complex rank two, $`\tau_x(C_x(\alpha)) = 4 \alpha` for self-dual $`\alpha` and
+$`C_x(\tau_x(T)) = 2 (T + T^*)_0`, four times the real orthogonal projection of $`T` onto the
+trace-free self-adjoint endomorphisms. So $`C_x` restricts to a real isomorphism
+$`\Lambda^+_x \simeq \{T \mid T^* = T, \operatorname{tr} T = 0\}` with inverse $`\tau_x / 4`
+({forward}`TauCeti.SpinCStructure.cliffordRestrictionEquiv`). This is the fibrewise form of the
+identification of the curvature term $`F_A^+` of the Seiberg–Witten equations with a trace-free
+endomorphism of $`W^+`.
 
-The fibre maps `C_x` and `τ_x` are smooth bundle maps
-(`TauCeti.Analysis.PDE.SeibergWitten.Bundle.SmoothCliffordMap`,
-`TauCeti.Analysis.PDE.SeibergWitten.Bundle.SmoothCliffordAdjoint`).
+The fibre maps $`C_x` and $`\tau_x` are smooth bundle maps
+({module -checked}`TauCeti.Analysis.PDE.SeibergWitten.Bundle.SmoothCliffordMap`,
+{module -checked}`TauCeti.Analysis.PDE.SeibergWitten.Bundle.SmoothCliffordAdjoint`).
 
 ## Main definitions
 
-* `TauCeti.SpinCStructure.selfDualForms`: the self-dual two-forms `Λ⁺_x` of a fibre.
-* `TauCeti.SpinCStructure.cliffordRestrictionAdjoint`: the adjoint `τ_x` of the Clifford map.
-* `TauCeti.SpinCStructure.cliffordRestrictionEquiv`: the Clifford isomorphism
-  `Λ⁺_x ≃ {T | T* = T, tr T = 0}` on a fibre.
+* {forward}`TauCeti.SpinCStructure.selfDualForms`: the self-dual two-forms $`\Lambda^+_x` of a
+  fibre.
+* {forward}`TauCeti.SpinCStructure.cliffordRestrictionAdjoint`: the adjoint $`\tau_x` of the
+  Clifford map.
+* {forward}`TauCeti.SpinCStructure.cliffordRestrictionEquiv`: the Clifford isomorphism
+  $`\Lambda^+_x \simeq \{T \mid T^* = T, \operatorname{tr} T = 0\}` on a fibre.
 
 ## Main results
 
-* `TauCeti.SpinCStructure.fiberOrientation_map_repr`,
-  `TauCeti.SpinCStructure.map_vectorFrame_hodgeStar`: the fibre orientation in a frame, and the
-  Hodge stars in a frame.
-* `TauCeti.SpinCStructure.quadraticTwoForm_mem_selfDualForms`: the quadratic two-form is
+* {forward}`TauCeti.SpinCStructure.fiberOrientation_map_repr`,
+  {forward}`TauCeti.SpinCStructure.map_vectorFrame_hodgeStar`: the fibre orientation in a frame, and
+  the Hodge stars in a frame.
+* {forward}`TauCeti.SpinCStructure.quadraticTwoForm_mem_selfDualForms`: the quadratic two-form is
   self-dual.
-* `TauCeti.SpinCStructure.cliffordRestriction_hodgeStar`,
-  `TauCeti.SpinCStructure.cliffordRestriction_eq_zero_of_hodgeStar_eq_neg`: only the self-dual
-  part of a two-form acts on `W⁺_x`.
-* `TauCeti.SpinCStructure.trace_cliffordRestriction_mul`,
-  `TauCeti.SpinCStructure.trace_adjoint_cliffordRestriction_mul_of_hodgeStar_eq_self`: the trace
-  pairing and the Hilbert–Schmidt normalization `tr (C_x(α)* C_x(β)) = 4 ⟪α, β⟫`.
-* `TauCeti.SpinCStructure.inner_cliffordRestrictionAdjoint_left`,
-  `TauCeti.SpinCStructure.re_trace_adjoint_mul_cliffordRestriction`: the adjunction.
-* `TauCeti.SpinCStructure.cliffordRestrictionAdjoint_cliffordRestriction`: `C_x* C_x = 4`.
-* `TauCeti.SpinCStructure.cliffordRestriction_cliffordRestrictionAdjoint_eq_traceFreePart`:
-  `C_x C_x* = 4` times the projection onto the trace-free self-adjoint endomorphisms.
+* {forward}`TauCeti.SpinCStructure.cliffordRestriction_hodgeStar`,
+  {forward}`TauCeti.SpinCStructure.cliffordRestriction_eq_zero_of_hodgeStar_eq_neg`: only the
+  self-dual part of a two-form acts on $`W^+_x`.
+* {forward}`TauCeti.SpinCStructure.trace_cliffordRestriction_mul`,
+  {forward}`TauCeti.SpinCStructure.trace_adjoint_cliffordRestriction_mul_of_hodgeStar_eq_self`: the
+  trace pairing and the Hilbert–Schmidt normalization
+  $`\operatorname{tr} (C_x(\alpha)^* C_x(\beta)) = 4 \langle \alpha, \beta \rangle`.
+* {forward}`TauCeti.SpinCStructure.inner_cliffordRestrictionAdjoint_left`,
+  {forward}`TauCeti.SpinCStructure.re_trace_adjoint_mul_cliffordRestriction`: the adjunction.
+* {forward}`TauCeti.SpinCStructure.cliffordRestrictionAdjoint_cliffordRestriction`:
+  $`C_x^* C_x = 4`.
+* {forward}`TauCeti.SpinCStructure.cliffordRestriction_cliffordRestrictionAdjoint_eq_traceFreePart`:
+  $`C_x C_x^* = 4` times the projection onto the trace-free self-adjoint endomorphisms.
 
 ## References
 
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.1–§4.1.
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989,
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989,
   Chapter IV, §1 and Appendix D.
 -/
 
@@ -114,7 +129,7 @@ variable {X : Type*} [TopologicalSpace X] {F : Type*} {E : X → Type w}
   {ρ : CliffordAlgebra Q →ₐ[ℝ] Module.End ℂ W}
   {hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v)}
 
-/-- The dimension `Fact` makes the oriented four-space finite-dimensional. -/
+/-- The dimension {name}`Fact` makes the oriented four-space finite-dimensional. -/
 local instance finiteDimensional_cliffordModel : FiniteDimensional ℝ V := .of_fact_finrank_eq_succ 3
 
 /-- The dimension of `V`, in the form taken by the Hodge star of two-forms. -/
@@ -123,9 +138,9 @@ local notation "hkl" => (Eq.symm (Fact.out : finrank ℝ V = 4) : 2 + 2 = finran
 /-! ### The fibre orientation and the Hodge star in a frame -/
 
 omit [Fact (finrank ℝ V = 4)] in
-/-- **The fibre orientation in a frame**: the orientation of `E x` induced by `s` from the model
-orientation `o` of `V`, read through `b`, is `o` pulled back along `κ_p` for every point `p` over
-`x`. -/
+/-- *The fibre orientation in a frame*: the orientation of {lean}`E x` induced by {lean}`s` from the
+model orientation {lean}`o` of {lean}`V`, read through {lean}`b`, is {lean}`o` pulled back along
+$`\kappa_p` for every point {lean}`p` over {lean}`x`. -/
 theorem fiberOrientation_map_repr (s : SpinCStructure F E 4) {x : X} (p : s.P x) :
     s.fiberOrientation (Orientation.map (Fin 4) b.repr.toLinearEquiv o) x =
       Orientation.map (Fin 4) (s.vectorFrame b p).symm.toLinearEquiv o := by
@@ -137,7 +152,7 @@ theorem fiberOrientation_map_repr (s : SpinCStructure F E 4) {x : X} (p : s.P x)
 
 variable [∀ x, Fact (finrank ℝ (E x) = 4)]
 
-/-- The dimension `Fact` makes the fibres finite-dimensional. -/
+/-- The dimension {name}`Fact` makes the fibres finite-dimensional. -/
 local instance (priority := 100) finiteDimensional_cliffordFiber (x : X) :
     FiniteDimensional ℝ (E x) := .of_fact_finrank_eq_succ 3
 
@@ -152,15 +167,16 @@ local notation "⋆[" s ", " x "]" =>
 
 omit [Fact (finrank ℝ V = 4)] in
 variable (o b) in
-/-- The self-dual two-forms `Λ⁺_x` on the fibre `E x`: the `1`-eigenspace of the Hodge star of the
-fibre orientation induced by `s` from the model orientation `o` of `V`, read through `b`. They are
-characterized by `⋆α = α` (`TauCeti.SpinCStructure.mem_selfDualForms_iff`). -/
+/-- The self-dual two-forms $`\Lambda^+_x` on the fibre {lean}`E x`: the $`1`-eigenspace of the
+Hodge star of the fibre orientation induced by {lean}`s` from the model orientation {lean}`o` of
+{lean}`V`, read through {lean}`b`. They are characterized by $`\star\alpha = \alpha`
+({forward}`TauCeti.SpinCStructure.mem_selfDualForms_iff`). -/
 def selfDualForms (s : SpinCStructure F E 4) (x : X) : Submodule ℝ (⋀[ℝ]^2 (E x)) :=
   Module.End.eigenspace ((⋆[s, x] : ⋀[ℝ]^2 (E x) ≃ₗ[ℝ] ⋀[ℝ]^2 (E x)) :
     Module.End ℝ (⋀[ℝ]^2 (E x))) 1
 
 omit [Fact (finrank ℝ V = 4)] in
-/-- A two-form on `E x` is self-dual if and only if `⋆α = α`. -/
+/-- A two-form on {lean}`E x` is self-dual if and only if $`\star\alpha = \alpha`. -/
 @[simp]
 theorem mem_selfDualForms_iff (s : SpinCStructure F E 4) {x : X} {α : ⋀[ℝ]^2 (E x)} :
     α ∈ s.selfDualForms o b x ↔ ⋆[s, x] α = α := by
@@ -173,8 +189,9 @@ local notation "Λ⁺[" s ", " x "]" => SpinCStructure.selfDualForms o b s x
 local notation "Λ⁺V" =>
   Module.End.eigenspace (Orientation.hodgeStar o hkl : Module.End ℝ (⋀[ℝ]^2 V)) 1
 
-/-- **The Hodge stars in a frame**: `⋀² κ_p (⋆α) = ⋆ (⋀² κ_p α)` for the Hodge star of the fibre
-orientation on `E x` and that of `o` on `V`. -/
+/-- *The Hodge stars in a frame*:
+$`\bigwedge^2 \kappa_p (\star\alpha) = \star (\bigwedge^2 \kappa_p\, \alpha)` for the Hodge star of
+the fibre orientation on {lean}`E x` and that of {lean}`o` on {lean}`V`. -/
 theorem map_vectorFrame_hodgeStar (s : SpinCStructure F E 4) {x : X} (p : s.P x)
     (α : ⋀[ℝ]^2 (E x)) :
     exteriorPower.map 2 (s.vectorFrame b p).toLinearMap (⋆[s, x] α) =
@@ -186,21 +203,22 @@ theorem map_vectorFrame_hodgeStar (s : SpinCStructure F E 4) {x : X} (p : s.P x)
   rw [h]
   simp
 
-/-- `⋀² κ_p` preserves the inner product of two-forms, as `κ_p` is a linear isometry. -/
+/-- $`\bigwedge^2 \kappa_p` preserves the inner product of two-forms, as $`\kappa_p` is a linear
+isometry. -/
 theorem inner_map_vectorFrame_map_vectorFrame (s : SpinCStructure F E 4) {x : X} (p : s.P x)
     (y z : ⋀[ℝ]^2 (E x)) :
     ⟪exteriorPower.map 2 (s.vectorFrame b p).toLinearMap y,
       exteriorPower.map 2 (s.vectorFrame b p).toLinearMap z⟫_ℝ = ⟪y, z⟫_ℝ :=
   exteriorPower.inner_map_map (s.vectorFrame b p).toLinearIsometry y z
 
-/-- `⋀² κ_p` maps the self-dual forms of `E x` to those of `V`. -/
+/-- $`\bigwedge^2 \kappa_p` maps the self-dual forms of {lean}`E x` to those of {lean}`V`. -/
 theorem map_vectorFrame_mem_eigenspace_hodgeStar (s : SpinCStructure F E 4) {x : X}
     (p : s.P x) {α : ⋀[ℝ]^2 (E x)} (hα : α ∈ Λ⁺[s, x]) :
     exteriorPower.map 2 (s.vectorFrame b p).toLinearMap α ∈ Λ⁺V := by
   rw [mem_selfDualForms_iff] at hα
   rw [mem_eigenspace_iff, one_smul, LinearEquiv.coe_toLinearMap, ← map_vectorFrame_hodgeStar, hα]
 
-/-- `⋀² κ_p⁻¹` maps the self-dual forms of `V` to those of `E x`. -/
+/-- $`\bigwedge^2 \kappa_p^{-1}` maps the self-dual forms of {lean}`V` to those of {lean}`E x`. -/
 theorem map_vectorFrame_symm_mem_selfDualForms (s : SpinCStructure F E 4) {x : X}
     (p : s.P x) {α : ⋀[ℝ]^2 V} (hα : α ∈ Λ⁺V) :
     exteriorPower.map 2 (s.vectorFrame b p).symm.toLinearMap α ∈ Λ⁺[s, x] := by
@@ -211,7 +229,7 @@ theorem map_vectorFrame_symm_mem_selfDualForms (s : SpinCStructure F E 4) {x : X
   rw [map_vectorFrame_hodgeStar, LinearIsometryEquiv.toLinearEquiv_symm, exteriorPower.map_map_symm,
     hα]
 
-/-- **The quadratic two-form is self-dual**: `q_x(ψ)` lies in `Λ⁺_x`. -/
+/-- *The quadratic two-form is self-dual*: $`q_x(\psi)` lies in $`\Lambda^+_x`. -/
 theorem quadraticTwoForm_mem_selfDualForms (s : SpinCStructure F E 4) {x : X}
     (ψ : s.halfSpinorBundle o hQ b ρ hρ 1 x) :
     s.quadraticTwoForm o hQ b ρ hρ x ψ ∈ Λ⁺[s, x] := by
@@ -228,8 +246,8 @@ local notation "frm" p => LinearIsometryEquiv.trans
   (LinearIsometryEquiv.symm (toPositiveHalfSpinors o hQ b ρ hρ))
   (AssociatedBundle.mkLinearIsometryEquiv ℂ SpinC p)
 
-/-- **Only the self-dual part of a two-form acts on `W⁺_x`**: `C_x(⋆α) = C_x(α)` for the Hodge star
-of the fibre orientation. -/
+/-- *Only the self-dual part of a two-form acts on $`W^+_x`*: $`C_x(\star\alpha) = C_x(\alpha)` for
+the Hodge star of the fibre orientation. -/
 @[simp]
 theorem cliffordRestriction_hodgeStar (s : SpinCStructure F E 4) {x : X} (α : ⋀[ℝ]^2 (E x)) :
     s.cliffordRestriction o hQ b ρ hρ x (⋆[s, x] α) = s.cliffordRestriction o hQ b ρ hρ x α := by
@@ -237,15 +255,17 @@ theorem cliffordRestriction_hodgeStar (s : SpinCStructure F E 4) {x : X} (α : �
   rw [cliffordRestriction_eq_conj s p, cliffordRestriction_eq_conj s p, map_vectorFrame_hodgeStar,
     SeibergWitten.cliffordRestriction_hodgeStar o ρ hQ hkl]
 
-/-- **Anti-self-dual two-forms act by zero on `W⁺_x`**: `C_x(α) = 0` when `⋆α = -α`. -/
+/-- *Anti-self-dual two-forms act by zero on $`W^+_x`*: $`C_x(\alpha) = 0` when
+$`\star\alpha = -\alpha`. -/
 theorem cliffordRestriction_eq_zero_of_hodgeStar_eq_neg (s : SpinCStructure F E 4) {x : X}
     {α : ⋀[ℝ]^2 (E x)} (hα : ⋆[s, x] α = -α) : s.cliffordRestriction o hQ b ρ hρ x α = 0 := by
   have h := s.cliffordRestriction_hodgeStar (o := o) (hQ := hQ) (b := b) (ρ := ρ) (hρ := hρ) α
   rw [hα, map_neg, neg_eq_iff_add_eq_zero, ← two_smul ℝ, smul_eq_zero] at h
   exact h.resolve_left two_ne_zero
 
-/-- **The trace pairing of the Clifford map on a fibre**:
-`tr (C_x(α) C_x(β)) = (⟪α, β⟫ + ⟪⋆α, β⟫) dim W⁺`. -/
+/-- *The trace pairing of the Clifford map on a fibre*:
+$`\operatorname{tr} (C_x(\alpha) C_x(\beta)) = (\langle \alpha, \beta \rangle + \langle \star\alpha, \beta \rangle) \dim W^+`.
+-/
 theorem trace_cliffordRestriction_mul (s : SpinCStructure F E 4) {x : X}
     (α β : ⋀[ℝ]^2 (E x)) :
     LinearMap.trace ℂ (s.halfSpinorBundle o hQ b ρ hρ 1 x)
@@ -257,8 +277,9 @@ theorem trace_cliffordRestriction_mul (s : SpinCStructure F E 4) {x : X}
     SeibergWitten.trace_cliffordRestriction_mul o ρ hQ hkl, ← map_vectorFrame_hodgeStar,
     inner_map_vectorFrame_map_vectorFrame, inner_map_vectorFrame_map_vectorFrame]
 
-/-- **The Hilbert–Schmidt normalization of the Clifford map on a fibre**: in complex rank two,
-`tr (C_x(α)* C_x(β)) = 4 ⟪α, β⟫` for self-dual `α`. -/
+/-- *The Hilbert–Schmidt normalization of the Clifford map on a fibre*: in complex rank two,
+$`\operatorname{tr} (C_x(\alpha)^* C_x(\beta)) = 4 \langle \alpha, \beta \rangle` for self-dual
+{lean}`α`. -/
 theorem trace_adjoint_cliffordRestriction_mul_of_hodgeStar_eq_self
     (h₂ : finrank ℂ (positiveHalfSpinors o ρ) = 2) (s : SpinCStructure F E 4) {x : X}
     {α : ⋀[ℝ]^2 (E x)} (hα : ⋆[s, x] α = α) (β : ⋀[ℝ]^2 (E x)) :
@@ -271,8 +292,8 @@ theorem trace_adjoint_cliffordRestriction_mul_of_hodgeStar_eq_self
   push_cast
   ring
 
-/-- **The Clifford map is faithful on the self-dual forms of a fibre**: if `W⁺ ≠ 0` and `⋆α = α`,
-then `C_x(α) = 0` only for `α = 0`. -/
+/-- *The Clifford map is faithful on the self-dual forms of a fibre*: if $`W^+ \ne 0` and
+$`\star\alpha = \alpha`, then $`C_x(\alpha) = 0` only for $`\alpha = 0`. -/
 theorem cliffordRestriction_eq_zero_iff_of_hodgeStar_eq_self
     [Nontrivial (positiveHalfSpinors o ρ)] (s : SpinCStructure F E 4) {x : X}
     {α : ⋀[ℝ]^2 (E x)} (hα : ⋆[s, x] α = α) :
@@ -287,8 +308,9 @@ theorem cliffordRestriction_eq_zero_iff_of_hodgeStar_eq_self
 
 /-! ### The adjoint of the Clifford map on a fibre -/
 
-/-- The adjoint `τ` of the model Clifford map, in the frame `p` and carried to the fibre over `x`:
-`⋀² κ_p⁻¹ τ([p, -]⁻¹ T [p, -])` is a self-dual form of `E x`. -/
+/-- The adjoint $`\tau` of the model Clifford map, in the frame {lean}`p` and carried to the fibre
+over {lean}`x`: $`\bigwedge^2 \kappa_p^{-1}\, \tau([p, -]^{-1} T [p, -])` is a self-dual form of
+{lean}`E x`. -/
 private theorem map_vectorFrame_symm_cliffordRestrictionAdjoint_mem (s : SpinCStructure F E 4)
     {x : X} (p : s.P x)
     (T : s.halfSpinorBundle o hQ b ρ hρ 1 x →L[ℂ] s.halfSpinorBundle o hQ b ρ hρ 1 x) :
@@ -299,7 +321,7 @@ private theorem map_vectorFrame_symm_cliffordRestrictionAdjoint_mem (s : SpinCSt
   map_vectorFrame_symm_mem_selfDualForms s p (Submodule.coe_mem _)
 
 /-- The frame formula for the adjoint satisfies the defining property of the adjoint, in every
-frame `p`. -/
+frame {lean}`p`. -/
 private theorem inner_map_vectorFrame_symm_cliffordRestrictionAdjoint (s : SpinCStructure F E 4)
     {x : X} (p : s.P x)
     (T : s.halfSpinorBundle o hQ b ρ hρ 1 x →L[ℂ] s.halfSpinorBundle o hQ b ρ hρ 1 x)
@@ -322,13 +344,15 @@ private theorem inner_map_vectorFrame_symm_cliffordRestrictionAdjoint (s : SpinC
     Submodule.coe_inner]
 
 variable (o hQ b ρ hρ) in
-/-- **The adjoint `τ_x = C_x*` of the Clifford map on a fibre**, for the real Hilbert–Schmidt
-pairing `Re tr (T* U)` on the complex endomorphisms of `W⁺_x`: the self-dual form `τ_x(T)` of `E x`
-is characterized by `⟪τ_x(T), β⟫ = Re tr (T C_x(β))`
-(`TauCeti.SpinCStructure.inner_cliffordRestrictionAdjoint_left`). In a frame `p` it is the model
-adjoint `TauCeti.SeibergWitten.cliffordRestrictionAdjoint` carried by `⋀² κ_p⁻¹` and the unitary
-frame `[p, -]` (`TauCeti.SpinCStructure.coe_cliffordRestrictionAdjoint_eq`); it is defined in a
-chosen frame. -/
+/-- *The adjoint $`\tau_x = C_x^*` of the Clifford map on a fibre*, for the real Hilbert–Schmidt
+pairing $`\operatorname{Re} \operatorname{tr} (T^* U)` on the complex endomorphisms of $`W^+_x`: the
+self-dual form $`\tau_x(T)` of {lean}`E x` is characterized by
+$`\langle \tau_x(T), \beta \rangle = \operatorname{Re} \operatorname{tr} (T C_x(\beta))`
+({forward}`TauCeti.SpinCStructure.inner_cliffordRestrictionAdjoint_left`). In a frame $`p` it is the
+model adjoint {name}`TauCeti.SeibergWitten.cliffordRestrictionAdjoint` carried by
+$`\bigwedge^2 \kappa_p^{-1}` and the unitary frame $`[p, -]`
+({forward}`TauCeti.SpinCStructure.coe_cliffordRestrictionAdjoint_eq`); it is defined in a chosen
+frame. -/
 def cliffordRestrictionAdjoint (s : SpinCStructure F E 4) (x : X) :
     (s.halfSpinorBundle o hQ b ρ hρ 1 x →L[ℂ] s.halfSpinorBundle o hQ b ρ hρ 1 x) →L[ℝ]
       Λ⁺[s, x] :=
@@ -355,8 +379,9 @@ def cliffordRestrictionAdjoint (s : SpinCStructure F E 4) (x : X) :
         simp only [this]
         simp }
 
-/-- **The defining property of the adjoint**: `⟪τ_x(T), β⟫ = Re tr (T C_x(β))` for every
-self-dual `β`. -/
+/-- *The defining property of the adjoint*:
+$`\langle \tau_x(T), \beta \rangle = \operatorname{Re} \operatorname{tr} (T C_x(\beta))` for every
+self-dual {lean}`β`. -/
 theorem inner_cliffordRestrictionAdjoint_left (s : SpinCStructure F E 4) {x : X}
     (T : s.halfSpinorBundle o hQ b ρ hρ 1 x →L[ℂ] s.halfSpinorBundle o hQ b ρ hρ 1 x)
     (β : Λ⁺[s, x]) :
@@ -365,8 +390,8 @@ theorem inner_cliffordRestrictionAdjoint_left (s : SpinCStructure F E 4) {x : X}
         (T * s.cliffordRestriction o hQ b ρ hρ x β)).re :=
   inner_map_vectorFrame_symm_cliffordRestrictionAdjoint s _ T β
 
-/-- **The adjoint in a frame**: for every point `p` over `x`,
-`τ_x(T) = ⋀² κ_p⁻¹ τ([p, -]⁻¹ T [p, -])`. -/
+/-- *The adjoint in a frame*: for every point {lean}`p` over {lean}`x`,
+$`\tau_x(T) = \bigwedge^2 \kappa_p^{-1}\, \tau([p, -]^{-1} T [p, -])`. -/
 theorem coe_cliffordRestrictionAdjoint_eq (s : SpinCStructure F E 4) {x : X} (p : s.P x)
     (T : s.halfSpinorBundle o hQ b ρ hρ 1 x →L[ℂ] s.halfSpinorBundle o hQ b ρ hρ 1 x) :
     (s.cliffordRestrictionAdjoint o hQ b ρ hρ x T : ⋀[ℝ]^2 (E x)) =
@@ -381,8 +406,8 @@ theorem coe_cliffordRestrictionAdjoint_eq (s : SpinCStructure F E 4) {x : X} (p 
   rw [inner_cliffordRestrictionAdjoint_left, Submodule.coe_inner,
     inner_map_vectorFrame_symm_cliffordRestrictionAdjoint]
 
-/-- `τ_x` is the adjoint of `C_x` for the real Hilbert–Schmidt pairing:
-`Re tr (T* C_x(β)) = ⟪τ_x(T), β⟫`. -/
+/-- $`\tau_x` is the adjoint of $`C_x` for the real Hilbert–Schmidt pairing:
+$`\operatorname{Re} \operatorname{tr} (T^* C_x(\beta)) = \langle \tau_x(T), \beta \rangle`. -/
 theorem re_trace_adjoint_mul_cliffordRestriction (s : SpinCStructure F E 4) {x : X}
     (T : s.halfSpinorBundle o hQ b ρ hρ 1 x →L[ℂ] s.halfSpinorBundle o hQ b ρ hρ 1 x)
     (β : Λ⁺[s, x]) :
@@ -402,7 +427,7 @@ theorem re_trace_adjoint_mul_cliffordRestriction (s : SpinCStructure F E 4) {x :
   exact (SeibergWitten.re_trace_adjoint_mul_cliffordRestriction o hρ hkl T₀ ⟨_, hβ⟩).trans
     (SeibergWitten.inner_cliffordRestrictionAdjoint_left o ρ hkl T₀ ⟨_, hβ⟩)
 
-/-- `τ_x` kills the complex scalars: `τ_x(c Id) = 0`. -/
+/-- $`\tau_x` kills the complex scalars: $`\tau_x(c \operatorname{Id}) = 0`. -/
 @[simp]
 theorem cliffordRestrictionAdjoint_smul_one (s : SpinCStructure F E 4) {x : X} (c : ℂ) :
     s.cliffordRestrictionAdjoint o hQ b ρ hρ x (c • 1) = 0 := by
@@ -412,14 +437,15 @@ theorem cliffordRestrictionAdjoint_smul_one (s : SpinCStructure F E 4) {x : X} (
     SeibergWitten.cliffordRestrictionAdjoint_smul_one o ρ hQ hkl, ZeroMemClass.coe_zero, map_zero,
     ZeroMemClass.coe_zero]
 
-/-- `τ_x` kills the scalars: `τ_x(Id) = 0`. -/
+/-- $`\tau_x` kills the scalars: $`\tau_x(\operatorname{Id}) = 0`. -/
 @[simp]
 theorem cliffordRestrictionAdjoint_one (s : SpinCStructure F E 4) {x : X} :
     s.cliffordRestrictionAdjoint o hQ b ρ hρ x 1 = 0 := by
   simpa using s.cliffordRestrictionAdjoint_smul_one (o := o) (hQ := hQ) (b := b) (ρ := ρ)
     (hρ := hρ) (x := x) 1
 
-/-- **`C_x* C_x = 4`**: in complex rank two, `τ_x(C_x(α)) = 4 α` for self-dual `α`. -/
+/-- *$`C_x^* C_x = 4`*: in complex rank two, $`\tau_x(C_x(\alpha)) = 4 \alpha` for self-dual
+{lean}`α`. -/
 theorem cliffordRestrictionAdjoint_cliffordRestriction
     (h₂ : finrank ℂ (positiveHalfSpinors o ρ) = 2) (s : SpinCStructure F E 4) {x : X}
     (α : Λ⁺[s, x]) :
@@ -438,7 +464,7 @@ theorem cliffordRestrictionAdjoint_cliffordRestriction
 /-! ### The Clifford isomorphism on a fibre -/
 
 omit [∀ x, Fact (finrank ℝ (E x) = 4)] in
-/-- `C_x(α)` is a trace-free self-adjoint endomorphism of `W⁺_x`. -/
+/-- $`C_x(\alpha)` is a trace-free self-adjoint endomorphism of $`W^+_x`. -/
 theorem cliffordRestriction_mem_traceFreeSelfAdjoint (s : SpinCStructure F E 4) {x : X}
     (α : ⋀[ℝ]^2 (E x)) :
     s.cliffordRestriction o hQ b ρ hρ x α ∈
@@ -447,7 +473,7 @@ theorem cliffordRestriction_mem_traceFreeSelfAdjoint (s : SpinCStructure F E 4) 
     ⟨s.isSelfAdjoint_cliffordRestriction α, s.trace_cliffordRestriction α⟩
 
 /-- The Clifford map on the self-dual forms of a fibre, with values in the trace-free self-adjoint
-endomorphisms of `W⁺_x`. -/
+endomorphisms of $`W^+_x`. -/
 private def cliffordSelfDual (s : SpinCStructure F E 4) (x : X) :
     Λ⁺[s, x] →ₗ[ℝ] traceFreeSelfAdjoint (s.halfSpinorBundle o hQ b ρ hρ 1 x) :=
   ((s.cliffordRestriction o hQ b ρ hρ x).domRestrict _).codRestrict _ fun α ↦
@@ -478,17 +504,17 @@ private theorem bijective_cliffordSelfDual (h₂ : finrank ℂ (positiveHalfSpin
   rfl
 
 variable (o hQ b ρ hρ) in
-/-- **The Clifford isomorphism on a fibre**
-`C_x : iΛ⁺_x ≃ {T : W⁺_x → W⁺_x | T* = T, tr T = 0}`, indexed by real self-dual two-forms of
-`E x`, when the positive half-spinors have complex dimension two: it sends `α` to
-`C_x(α) = C(iα)`. Its inverse is `τ_x / 4`
-(`TauCeti.SpinCStructure.cliffordRestrictionEquiv_symm_apply`). -/
+/-- *The Clifford isomorphism on a fibre*
+$`C_x : i\Lambda^+_x \simeq \{T : W^+_x \to W^+_x \mid T^* = T, \operatorname{tr} T = 0\}`, indexed
+by real self-dual two-forms of {lean}`E x`, when the positive half-spinors have complex dimension
+two: it sends $`\alpha` to $`C_x(\alpha) = C(i\alpha)`. Its inverse is $`\tau_x / 4`
+({forward}`TauCeti.SpinCStructure.cliffordRestrictionEquiv_symm_apply`). -/
 def cliffordRestrictionEquiv (h₂ : finrank ℂ (positiveHalfSpinors o ρ) = 2)
     (s : SpinCStructure F E 4) (x : X) :
     Λ⁺[s, x] ≃ₗ[ℝ] traceFreeSelfAdjoint (s.halfSpinorBundle o hQ b ρ hρ 1 x) :=
   LinearEquiv.ofBijective (s.cliffordSelfDual x) (bijective_cliffordSelfDual h₂ s x)
 
-/-- The Clifford isomorphism sends a self-dual `α` to `C_x(α)`. -/
+/-- The Clifford isomorphism sends a self-dual {lean}`α` to $`C_x(\alpha)`. -/
 @[simp]
 theorem coe_cliffordRestrictionEquiv_apply (h₂ : finrank ℂ (positiveHalfSpinors o ρ) = 2)
     (s : SpinCStructure F E 4) {x : X} (α : Λ⁺[s, x]) :
@@ -497,9 +523,9 @@ theorem coe_cliffordRestrictionEquiv_apply (h₂ : finrank ℂ (positiveHalfSpin
       s.cliffordRestriction o hQ b ρ hρ x α :=
   coe_cliffordSelfDual_apply s α
 
-/-- **`C_x C_x*` is `4` times the orthogonal projection onto the trace-free self-adjoint
-endomorphisms**: in complex rank two, `C_x(τ_x(T)) = 2 (T + T*)₀ = 4 ((T + T*) / 2)₀`, where `U₀`
-is the trace-free part of `U`. -/
+/-- *$`C_x C_x^*` is $`4` times the orthogonal projection onto the trace-free self-adjoint
+endomorphisms*: in complex rank two, $`C_x(\tau_x(T)) = 2 (T + T^*)_0 = 4 ((T + T^*) / 2)_0`, where
+$`U_0` is the trace-free part of $`U`. -/
 theorem cliffordRestriction_cliffordRestrictionAdjoint_eq_traceFreePart
     (h₂ : finrank ℂ (positiveHalfSpinors o ρ) = 2) (s : SpinCStructure F E 4) {x : X}
     (T : s.halfSpinorBundle o hQ b ρ hρ 1 x →L[ℂ] s.halfSpinorBundle o hQ b ρ hρ 1 x) :
@@ -519,8 +545,8 @@ theorem cliffordRestriction_cliffordRestrictionAdjoint_eq_traceFreePart
     ← SeibergWitten.cliffordRestriction_cliffordRestrictionAdjoint_eq_traceFreePart o hQ hρ hkl h₂]
   simp [e]
 
-/-- **`C_x C_x* = 4` on the trace-free self-adjoint endomorphisms**: in complex rank two,
-`C_x(τ_x(T)) = 4 T` when `T* = T` and `tr T = 0`. -/
+/-- *$`C_x C_x^* = 4` on the trace-free self-adjoint endomorphisms*: in complex rank two,
+$`C_x(\tau_x(T)) = 4 T` when $`T^* = T` and $`\operatorname{tr} T = 0`. -/
 theorem cliffordRestriction_cliffordRestrictionAdjoint_of_mem_traceFreeSelfAdjoint
     (h₂ : finrank ℂ (positiveHalfSpinors o ρ) = 2) (s : SpinCStructure F E 4) {x : X}
     {T : s.halfSpinorBundle o hQ b ρ hρ 1 x →L[ℂ] s.halfSpinorBundle o hQ b ρ hρ 1 x}
@@ -533,7 +559,7 @@ theorem cliffordRestriction_cliffordRestrictionAdjoint_of_mem_traceFreeSelfAdjoi
     traceFreePart_of_trace_eq_zero (mem_traceFreeSelfAdjoint.1 hT).2]
   module
 
-/-- The inverse of the Clifford isomorphism is `τ_x / 4`. -/
+/-- The inverse of the Clifford isomorphism is $`\tau_x / 4`. -/
 @[simp]
 theorem cliffordRestrictionEquiv_symm_apply (h₂ : finrank ℂ (positiveHalfSpinors o ρ) = 2)
     (s : SpinCStructure F E 4) {x : X}

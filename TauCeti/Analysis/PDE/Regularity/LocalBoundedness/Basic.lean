@@ -32,9 +32,12 @@ additive Haar measure used for the $`L^2` norm. No regularity of the coefficient
 measurability is used. This is the first half of the De Giorgi–Nash–Moser theorem; Hölder continuity
 is the second.
 
-The `_of_local_subsolution` and `_of_local_solution` forms allow an ambient Sobolev function
-while requiring the coefficient hypotheses and the weak equation only on the selected ball,
-with no assumptions on the coefficients or equation outside that ball.
+The local forms
+{forward}`TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_setIntegral_rpow_of_local_subsolution`
+and {forward}`TauCeti.PDE.exists_ae_abs_value_le_mul_rpow_mul_sqrt_setIntegral_of_local_solution`
+allow an ambient Sobolev function while requiring the coefficient hypotheses and the weak
+equation only on the selected ball, with no assumptions on the coefficients or equation outside
+that ball.
 
 Weak subsolutions belong to De Giorgi's class {name}`TauCeti.PDE.CaccioppoliAbove` at every level
 with $`A = (2\Lambda/\lambda)^2` and $`B = 0`

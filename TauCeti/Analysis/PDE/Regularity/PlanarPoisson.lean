@@ -12,39 +12,44 @@ import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
 import TauCeti.Analysis.PDE.FundamentalSolution.Planar.Gain
 import TauCeti.Analysis.Sobolev.WeakDeriv.Laplacian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interior regularity for semilinear Poisson equations in the plane
 
-Let `U ⊆ ℂ` be open and let `w` be continuous on `U`. Say that `w` solves `Δw = f` on `U` in the
-sense of distributions if `∫ Δφ · w = ∫ φ f` for every test function `φ ∈ 𝓓(U)`.
+Let $`U \subseteq \mathbb{C}` be open and let $`w` be continuous on $`U`. Say that $`w` solves
+$`\Delta w = f` on $`U` in the sense of distributions if
+$`\int \Delta\varphi \cdot w = \int \varphi f` for every test function
+$`\varphi \in \mathcal{D}(U)`.
 
-* **Linear gain.** If `f` is `C^k` on `U`, then `w` is `C^(k+1)` on `U`
-  (`TauCeti.contDiffOn_succ_of_forall_integral_laplacian_mul_eq`). Near a point, write
-  `w = (w + G ⋆ (χ f)) - G ⋆ (χ f)` for a cutoff `χ` equal to one near the point, with `G` the
-  planar Newtonian kernel. The potential `G ⋆ (χ f)` is `C^(k+1)` and solves `-Δu = χ f` weakly
-  (`TauCeti.contDiff_succ_planarNewtonianKernel_convolution`,
-  `TauCeti.integral_laplacian_mul_planarNewtonianKernel_convolution`), so the first summand is
-  weakly harmonic near the point. By Weyl's lemma (`TauCeti.harmonicOnNhd_iff_weaklyHarmonicOn`) it
-  is harmonic, hence real analytic.
-* **Semilinear bootstrap.** If `Δw = F(x, w)` on `U` in the sense of distributions, with `F` of
-  class `C^k` on `U × ℝ`, then `w` is `C^(k+1)` on `U`
-  (`TauCeti.contDiffOn_succ_of_forall_integral_laplacian_mul_eq_comp`). Indeed, if `w` is `C^n`
-  with `n ≤ k`, the right side `F(x, w(x))` is `C^n`, and the linear gain makes `w` of class
-  `C^(n+1)`; starting from continuity, induction reaches every finite order up to `k + 1`. For
-  `k ≥ 1` the solution is `C²` and solves the equation pointwise
-  (`TauCeti.eqOn_laplacian_of_forall_integral_laplacian_mul_eq_comp`). In particular a continuous
-  distributional solution with smooth `F` is smooth.
+* *Linear gain.* If $`f` is $`C^k` on $`U`, then $`w` is $`C^{k+1}` on $`U`
+  ({forward}`TauCeti.contDiffOn_succ_of_forall_integral_laplacian_mul_eq`). Near a point, write
+  $`w = (w + G \star (\chi f)) - G \star (\chi f)` for a cutoff $`\chi` equal to one near the point,
+  with $`G` the planar Newtonian kernel. The potential $`G \star (\chi f)` is $`C^{k+1}` and solves
+  $`-\Delta u = \chi f` weakly ({name}`TauCeti.contDiff_succ_planarNewtonianKernel_convolution`,
+  {name}`TauCeti.integral_laplacian_mul_planarNewtonianKernel_convolution`), so the first summand is
+  weakly harmonic near the point. By Weyl's lemma
+  ({name}`TauCeti.harmonicOnNhd_iff_weaklyHarmonicOn`) it is harmonic, hence real analytic.
+* *Semilinear bootstrap.* If $`\Delta w = F(x, w)` on $`U` in the sense of distributions, with $`F`
+  of class $`C^k` on $`U \times \mathbb{R}`, then $`w` is $`C^{k+1}` on $`U`
+  ({forward}`TauCeti.contDiffOn_succ_of_forall_integral_laplacian_mul_eq_comp`). Indeed, if $`w` is
+  $`C^n` with $`n \le k`, the right side $`F(x, w(x))` is $`C^n`, and the linear gain makes $`w` of
+  class $`C^{n+1}`; starting from continuity, induction reaches every finite order up to $`k + 1`.
+  For $`k \ge 1` the solution is $`C^2` and solves the equation pointwise
+  ({forward}`TauCeti.eqOn_laplacian_of_forall_integral_laplacian_mul_eq_comp`). In particular a
+  continuous distributional solution with smooth $`F` is smooth.
 
-No growth condition on `F` is needed, because continuity of `w` makes `F(x, w(x))` locally bounded.
-This is the step from a continuous weak solution of a nonlinear elliptic equation, such as the
-reduced vortex equation of Taubes, to a smooth classical one.
+No growth condition on $`F` is needed, because continuity of $`w` makes $`F(x, w(x))` locally
+bounded. This is the step from a continuous weak solution of a nonlinear elliptic equation, such as
+the reduced vortex equation of Taubes, to a smooth classical one.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemma 4.1 and Section 6.4.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Birkhäuser, 1980, Chapter III, §4.
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Birkhäuser, 1980, Chapter III, §4.
 -/
 
 public section
@@ -56,9 +61,10 @@ open scoped Convolution ContDiff Distributions
 
 variable {U : Opens ℂ} {w : ℂ → ℝ}
 
-/-- **Interior regularity for Poisson's equation in the plane.** Let `w` be continuous on the open
-set `U ⊆ ℂ` and solve `Δw = f` on `U` in the sense of distributions: `∫ Δφ · w = ∫ φ f` for every
-test function `φ` on `U`. If `f` is `C^k` on `U`, then `w` is `C^(k+1)` on `U`. -/
+/-- *Interior regularity for Poisson's equation in the plane.* Let {lean}`w` be continuous on the
+open set $`U \subseteq \mathbb{C}` and solve $`\Delta w = f` on {lean}`U` in the sense of
+distributions: $`\int \Delta\varphi \cdot w = \int \varphi f` for every test function $`\varphi` on
+{lean}`U`. If {lean}`f` is $`C^k` on {lean}`U`, then {lean}`w` is $`C^{k+1}` on {lean}`U`. -/
 theorem contDiffOn_succ_of_forall_integral_laplacian_mul_eq {f : ℂ → ℝ} {k : ℕ∞}
     (hw : ContinuousOn w U) (hf : ContDiffOn ℝ k f U)
     (h : ∀ φ : 𝓓(U, ℝ), ∫ x, Δ (φ : ℂ → ℝ) x * w x = ∫ x, φ x * f x) :
@@ -105,10 +111,11 @@ theorem contDiffOn_succ_of_forall_integral_laplacian_mul_eq {f : ℂ → ℝ} {k
     (_root_.HarmonicAt.analyticAt (hharm x (mem_ball_self (half_pos hr)))).contDiffAt
   simpa using hwN.sub hN.contDiffAt
 
-/-- **Interior regularity for semilinear Poisson equations in the plane.** Let `w` be continuous on
-the open set `U ⊆ ℂ` and solve `Δw = F(x, w)` on `U` in the sense of distributions:
-`∫ Δφ · w = ∫ φ(x) F(x, w(x)) dx` for every test function `φ` on `U`. If `F` is `C^k` on `U × ℝ`,
-then `w` is `C^(k+1)` on `U`; in particular `w` is smooth when `F` is. -/
+/-- *Interior regularity for semilinear Poisson equations in the plane.* Let {lean}`w` be continuous
+on the open set $`U \subseteq \mathbb{C}` and solve $`\Delta w = F(x, w)` on {lean}`U` in the sense
+of distributions: $`\int \Delta\varphi \cdot w = \int \varphi(x) F(x, w(x)) \, dx` for every test
+function $`\varphi` on {lean}`U`. If {lean}`F` is $`C^k` on $`U \times \mathbb{R}`, then {lean}`w`
+is $`C^{k+1}` on {lean}`U`; in particular {lean}`w` is smooth when {lean}`F` is. -/
 theorem contDiffOn_succ_of_forall_integral_laplacian_mul_eq_comp {F : ℂ × ℝ → ℝ} {k : ℕ∞}
     (hF : ContDiffOn ℝ k F (U ×ˢ univ)) (hw : ContinuousOn w U)
     (h : ∀ φ : 𝓓(U, ℝ), ∫ x, Δ (φ : ℂ → ℝ) x * w x = ∫ x, φ x * F (x, w x)) :
@@ -133,10 +140,10 @@ theorem contDiffOn_succ_of_forall_integral_laplacian_mul_eq_comp {F : ℂ × ℝ
   have h' : ContDiffOn ℝ ((k + 1 : ℕ∞) : ℕ∞ω) w U := contDiffOn_iff_forall_nat_le.2 hnat
   exact_mod_cast h'
 
-/-- **A continuous distributional solution of a semilinear Poisson equation is classical.** Let `w`
-be continuous on the open set `U ⊆ ℂ` and solve `Δw = F(x, w)` on `U` in the sense of
-distributions, with `F` of class `C¹` on `U × ℝ`. Then `w` is `C²` on `U` and `Δw = F(x, w)` at
-every point of `U`. -/
+/-- *A continuous distributional solution of a semilinear Poisson equation is classical.* Let
+{lean}`w` be continuous on the open set $`U \subseteq \mathbb{C}` and solve $`\Delta w = F(x, w)` on
+{lean}`U` in the sense of distributions, with {lean}`F` of class $`C^1` on $`U \times \mathbb{R}`.
+Then {lean}`w` is $`C^2` on {lean}`U` and $`\Delta w = F(x, w)` at every point of {lean}`U`. -/
 theorem eqOn_laplacian_of_forall_integral_laplacian_mul_eq_comp {F : ℂ × ℝ → ℝ}
     (hF : ContDiffOn ℝ 1 F (U ×ˢ univ)) (hw : ContinuousOn w U)
     (h : ∀ φ : 𝓓(U, ℝ), ∫ x, Δ (φ : ℂ → ℝ) x * w x = ∫ x, φ x * F (x, w x)) :

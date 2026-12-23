@@ -10,62 +10,72 @@ public import TauCeti.Analysis.PDE.Regularity.FrozenCoefficient
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Integral.MeanInequalities
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mean oscillation of the gradient for divergence-form equations
 
-Let `u ∈ H¹(Ω)` be a weak solution of the divergence-form equation
+Let $`u \in H^1(\Omega)` be a weak solution of the divergence-form equation
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` in an open set `Ω ⊆ ℝ^{n+1}`,
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` in an open set
+$`\Omega \subseteq \mathbb{R}^{n+1}`,
 
-that is `∫_Ω ⟨a ∇u, ∇φ⟩ = ∫_Ω ⟨G, ∇φ⟩` for every test function `φ`, with a bounded measurable
-coefficient matrix `a` that need be neither continuous nor symmetric. This file proves Krylov's
-estimate for the mean oscillation of `∇u` on concentric balls `B_ρ ⊆ B_r ⊆ Ω`. Fix any constant
-matrix `A`, uniformly elliptic with constants `0 < λ ≤ Λ`, and write
-`θ(x) = ‖a(x) - A‖` for the deviation of the coefficients from `A`, measured in the operator norm
-of the attached bilinear forms `TauCeti.PDE.matrixBilinearForm`, and
-`ψ(t) = ∫_{B_t} ‖∇u - (∇u)_{B_t}‖²`. Then for `0 < ρ ≤ r` and every constant vector `c`
+that is
+$`\int_{\Omega} \langle a \nabla u, \nabla\varphi\rangle = \int_{\Omega} \langle G, \nabla\varphi\rangle`
+for every test function $`\varphi`, with a bounded measurable coefficient matrix $`a` that need be
+neither continuous nor symmetric. This file proves Krylov's estimate for the mean oscillation of
+$`\nabla u` on concentric balls $`B_{\rho} \subseteq B_r \subseteq \Omega`. Fix any constant matrix
+$`A`, uniformly elliptic with constants $`0 < \lambda \le \Lambda`, and write
+$`\theta(x) = \|a(x) - A\|` for the deviation of the coefficients from $`A`, measured in the
+operator norm of the attached bilinear forms {name}`TauCeti.PDE.matrixBilinearForm`, and
+$`\psi(t) = \int_{B_t} \|\nabla u - (\nabla u)_{B_t}\|^2`. Then for $`0 < \rho \le r` and every
+constant vector $`c`
 
-`ψ(ρ) ≤ 4 D (ρ / r)^(n + 3) ψ(r) + (2 (4 D + 2) / λ²) (∫_{B_r} θ² ‖∇u‖² + ∫_{B_r} ‖G - c‖²)`
+$`\psi(\rho) \le 4 D (\rho / r)^{n + 3} \psi(r) + (2 (4 D + 2) / \lambda^2) \left(\int_{B_r} \theta^2 \|\nabla u\|^2 + \int_{B_r} \|G - c\|^2\right)`
 
-with `D = 2^(3n + 13) (n + 2)² (Λ / λ)^((n + 3) / 2)`
-(`setIntegral_ball_norm_gradient_sub_setAverage_sq_le_add_of_norm_matrixBilinearForm_sub_le`).
-If `θ ≤ K` on `B_r` and `∇u ∈ L^{2q}(B_r)` for a pair of Hölder conjugate exponents `q, q'`,
-Hölder's inequality turns the coefficient term into the mean deviation `⨍_{B_r} θ`, and dividing
-by the volumes gives the scale-invariant form
+with $`D = 2^{3n + 13} (n + 2)^2 (\Lambda / \lambda)^{(n + 3) / 2}`
+({forward (full := TauCeti.PDE.setIntegral_ball_norm_gradient_sub_setAverage_sq_le_add_of_norm_matrixBilinearForm_sub_le)}`setIntegral_ball_norm_gradient_sub_setAverage_sq_le_add_of_norm_matrixBilinearForm_sub_le`).
+If $`\theta \le K` on $`B_r` and $`\nabla u \in L^{2q}(B_r)` for a pair of Hölder conjugate
+exponents $`q, q'`, Hölder's inequality turns the coefficient term into the mean deviation
+$`⨍_{B_r} \theta`, and dividing by the volumes gives the scale-invariant form
 
-`⨍_{B_ρ} ‖∇u - (∇u)_{B_ρ}‖² ≤ 4 D (ρ / r)² ⨍_{B_r} ‖∇u - (∇u)_{B_r}‖²`
-`  + (2 (4 D + 2) / λ²) (r / ρ)^(n + 1) (⨍_{B_r} ‖G - c‖² + E)`
+$`⨍_{B_\rho} \|\nabla u - (\nabla u)_{B_\rho}\|^2 \le 4 D (\rho / r)^2 ⨍_{B_r} \|\nabla u - (\nabla u)_{B_r}\|^2`
+$`\quad + (2 (4 D + 2) / \lambda^2) (r / \rho)^{n + 1} \left(⨍_{B_r} \|G - c\|^2 + E\right)`
 
-with `E = (K^(2q' - 1) ⨍_{B_r} θ)^(1/q') (⨍_{B_r} ‖∇u‖^(2q))^(1/q)`
-(`setAverage_ball_norm_gradient_sub_setAverage_sq_le_of_norm_matrixBilinearForm_sub_le`; both
-theorems are in the `TauCeti.PDE` namespace). The coefficients enter only through `⨍_{B_r} θ`,
-which for `A` the average of `a` over `B_r` is a mean oscillation of `a`. So when `a` has small
-mean oscillation the gradient oscillates on `B_ρ` like that of a solution of a constant-coefficient
-equation, up to the data `G` and a small multiple of a higher average of `‖∇u‖`. Combined with
-the Fefferman–Stein inequality for the sharp maximal function and the Hardy–Littlewood maximal
-inequality, this is the estimate behind the `W^{1,p}` theory of divergence-form equations whose
-coefficients have vanishing mean oscillation.
+with
+$`E = \left(K^{2q' - 1} ⨍_{B_r} \theta\right)^{1/q'} \left(⨍_{B_r} \|\nabla u\|^{2q}\right)^{1/q}`
+({forward (full := TauCeti.PDE.setAverage_ball_norm_gradient_sub_setAverage_sq_le_of_norm_matrixBilinearForm_sub_le)}`setAverage_ball_norm_gradient_sub_setAverage_sq_le_of_norm_matrixBilinearForm_sub_le`;
+both theorems are in the TauCeti.PDE namespace). The coefficients enter only through
+$`⨍_{B_r} \theta`, which for $`A` the average of $`a` over $`B_r` is a mean oscillation of $`a`. So
+when $`a` has small mean oscillation the gradient oscillates on $`B_{\rho}` like that of a solution
+of a constant-coefficient equation, up to the data $`G` and a small multiple of a higher average of
+$`\|\nabla u\|`. Combined with the Fefferman–Stein inequality for the sharp maximal function and the
+Hardy–Littlewood maximal inequality, this is the estimate behind the $`W^{1,p}` theory of
+divergence-form equations whose coefficients have vanishing mean oscillation.
 
 ## The argument
 
-On `B_r` let `w` solve the frozen problem `-∂ᵢ(Aⁱʲ ∂ⱼw) = 0` with the boundary values of `u`. The
-mean oscillation of `∇w` decays from `B_r` to `B_ρ` with exponent `n + 3`, and this transfers to
-`u` up to the energy distance `∫_{B_r} ‖∇u - ∇w‖²`
-(`TauCeti.PDE.setIntegral_norm_gradient_sub_setAverage_sq_le_add_of_frozen`). Since `u` solves the
-frozen equation with the field `G - c + (A - a) ∇u`, that distance is at most
-`(2 / λ²) (∫_{B_r} θ² ‖∇u‖² + ∫_{B_r} ‖G - c‖²)`
-(`TauCeti.PDE.UniformlyEllipticOn.setIntegral_norm_gradient_sub_sq_le`). For the averaged form,
-Hölder's inequality with exponents `q'` and `q` bounds `∫ θ² ‖∇u‖²` by
-`(∫ θ^(2q'))^(1/q') (∫ ‖∇u‖^(2q))^(1/q)`, and `θ^(2q') ≤ K^(2q' - 1) θ` because `0 ≤ θ ≤ K`
-(`TauCeti.integral_sq_mul_norm_sq_le_of_ae_le`).
+On $`B_r` let $`w` solve the frozen problem $`-\partial_i(A^{ij} \partial_j w) = 0` with the
+boundary values of $`u`. The mean oscillation of $`\nabla w` decays from $`B_r` to $`B_{\rho}` with
+exponent $`n + 3`, and this transfers to $`u` up to the energy distance
+$`\int_{B_r} \|\nabla u - \nabla w\|^2`
+({name}`TauCeti.PDE.setIntegral_norm_gradient_sub_setAverage_sq_le_add_of_frozen`). Since $`u`
+solves the frozen equation with the field $`G - c + (A - a) \nabla u`, that distance is at most
+$`(2 / \lambda^2) \left(\int_{B_r} \theta^2 \|\nabla u\|^2 + \int_{B_r} \|G - c\|^2\right)`
+({name}`TauCeti.PDE.UniformlyEllipticOn.setIntegral_norm_gradient_sub_sq_le`). For the averaged
+form, Hölder's inequality with exponents $`q'` and $`q` bounds $`\int \theta^2 \|\nabla u\|^2` by
+$`\left(\int \theta^{2q'}\right)^{1/q'} \left(\int \|\nabla u\|^{2q}\right)^{1/q}`, and
+$`\theta^{2q'} \le K^{2q' - 1} \theta` because $`0 \le \theta \le K`
+({name}`TauCeti.integral_sq_mul_norm_sq_le_of_ae_le`).
 
 ## References
 
-* N. V. Krylov, *Parabolic and elliptic equations with VMO coefficients*, Comm. Partial
-  Differential Equations **32** (2007), 453–475 (mean oscillation estimates for divergence-form
+* N. V. Krylov, _Parabolic and elliptic equations with VMO coefficients_, Comm. Partial
+  Differential Equations *32* (2007), 453–475 (mean oscillation estimates for divergence-form
   equations with coefficients of vanishing mean oscillation).
-* N. V. Krylov, *Lectures on Elliptic and Parabolic Equations in Sobolev Spaces*, AMS, 2008.
+* N. V. Krylov, _Lectures on Elliptic and Parabolic Equations in Sobolev Spaces_, AMS, 2008.
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
   Harmonic Maps and Minimal Graphs*, 2nd ed., Section 5.3 (comparison with the frozen problem).
 -/
@@ -85,19 +95,22 @@ variable {n : ℕ} {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
   {G : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanSpace ℝ (Fin (n + 1))}
   {x₀ c : EuclideanSpace ℝ (Fin (n + 1))} {ρ r lam Lam K : ℝ}
 
-/-- **Krylov's mean oscillation estimate for the gradient.** Let `u ∈ H¹(Ω)` solve
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly on an open set `Ω ⊆ ℝ^{n+1}`, that is
-`∫_Ω ⟨a ∇u, ∇φ⟩ = ∫_Ω ⟨G, ∇φ⟩` for every test function `φ`, let `ball x₀ r ⊆ Ω`, and let `A` be a
-constant matrix, uniformly elliptic with constants `0 < λ ≤ Λ`. Suppose that `a` is measurable on
-`B_r = ball x₀ r` and that the deviation `θ(x) = ‖a(x) - A‖`, in the operator norm of the attached
-bilinear forms, is bounded there. Then for `0 < ρ ≤ r` and every constant vector `c` with
-`G - c ∈ L²(B_r)`, the square mean oscillation `ψ(t) = ∫_{B_t} ‖∇u - (∇u)_{B_t}‖²` satisfies
+/-- *Krylov's mean oscillation estimate for the gradient.* Let $`u \in H^1(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly on an open set
+$`\Omega \subseteq \mathbb{R}^{n+1}`, that is
+$`\int_{\Omega} \langle a \nabla u, \nabla\varphi\rangle = \int_{\Omega} \langle G, \nabla\varphi\rangle`
+for every test function $`\varphi`, let $`\operatorname{ball}(x_0, r) \subseteq \Omega`, and let
+{lean}`A` be a constant matrix, uniformly elliptic with constants $`0 < \lambda \le \Lambda`.
+Suppose that {lean}`a` is measurable on $`B_r = \operatorname{ball}(x_0, r)` and that the deviation
+$`\theta(x) = \|a(x) - A\|`, in the operator norm of the attached bilinear forms, is bounded there.
+Then for $`0 < \rho \le r` and every constant vector {lean}`c` with $`G - c \in L^2(B_r)`, the
+square mean oscillation $`\psi(t) = \int_{B_t} \|\nabla u - (\nabla u)_{B_t}\|^2` satisfies
 
-`ψ(ρ) ≤ 4 D (ρ / r)^(n + 3) ψ(r) + (2 (4 D + 2) / λ²) (∫_{B_r} θ² ‖∇u‖² + ∫_{B_r} ‖G - c‖²)`,
+$`\psi(\rho) \le 4 D (\rho / r)^{n + 3} \psi(r) + (2 (4 D + 2) / \lambda^2) \left(\int_{B_r} \theta^2 \|\nabla u\|^2 + \int_{B_r} \|G - c\|^2\right)`,
 
-with `D = 2^(3n + 13) (n + 2)² (Λ / λ)^((n + 3) / 2)`. For `a = A` this is
-`TauCeti.PDE.setIntegral_ball_norm_gradient_sub_setAverage_sq_le_add_of_forall_energyFormH1_eq`,
-up to the factor `2`. -/
+with $`D = 2^{3n + 13} (n + 2)^2 (\Lambda / \lambda)^{(n + 3) / 2}`. For $`a = A` this is
+{name}`TauCeti.PDE.setIntegral_ball_norm_gradient_sub_setAverage_sq_le_add_of_forall_energyFormH1_eq`,
+up to the factor $`2`. -/
 theorem setIntegral_ball_norm_gradient_sub_setAverage_sq_le_add_of_norm_matrixBilinearForm_sub_le
     (hA : UniformlyEllipticOn (ball x₀ r) (fun _ => A) lam Lam)
     (ha : AEStronglyMeasurable a (volume.restrict (ball x₀ r)))
@@ -140,19 +153,22 @@ theorem setIntegral_ball_norm_gradient_sub_setAverage_sq_le_add_of_norm_matrixBi
     (mul_le_mul_of_nonneg_left hcomp (by positivity))) ?_)
   ring
 
-/-- **Krylov's mean oscillation estimate for the gradient, averaged form.** Let `u ∈ H¹(Ω)` solve
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly on an open set `Ω ⊆ ℝ^{n+1}`, let `ball x₀ r ⊆ Ω`, and let `A` be a
-constant matrix, uniformly elliptic with constants `0 < λ ≤ Λ`. Suppose that `a` is measurable on
-`B_r = ball x₀ r` with `θ(x) = ‖a(x) - A‖ ≤ K` there, in the operator norm of the attached bilinear
-forms, and that `∇u ∈ L^{2q}(B_r)` for a pair of Hölder conjugate exponents `q, q'`. Then for
-`0 < ρ ≤ r` and every constant vector `c` with `G - c ∈ L²(B_r)`
+/-- *Krylov's mean oscillation estimate for the gradient, averaged form.* Let $`u \in H^1(\Omega)`
+solve $`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly on an open set
+$`\Omega \subseteq \mathbb{R}^{n+1}`, let $`\operatorname{ball}(x_0, r) \subseteq \Omega`, and let
+{lean}`A` be a constant matrix, uniformly elliptic with constants $`0 < \lambda \le \Lambda`.
+Suppose that {lean}`a` is measurable on $`B_r = \operatorname{ball}(x_0, r)` with
+$`\theta(x) = \|a(x) - A\| \le K` there, in the operator norm of the attached bilinear forms, and
+that $`\nabla u \in L^{2q}(B_r)` for a pair of Hölder conjugate exponents $`q, q'`. Then for
+$`0 < \rho \le r` and every constant vector {lean}`c` with $`G - c \in L^2(B_r)`
 
-`⨍_{B_ρ} ‖∇u - (∇u)_{B_ρ}‖² ≤ 4 D (ρ / r)² ⨍_{B_r} ‖∇u - (∇u)_{B_r}‖²`
-`  + (2 (4 D + 2) / λ²) (r / ρ)^(n + 1) (⨍_{B_r} ‖G - c‖² + E)`
+$`⨍_{B_\rho} \|\nabla u - (\nabla u)_{B_\rho}\|^2 \le 4 D (\rho / r)^2 ⨍_{B_r} \|\nabla u - (\nabla u)_{B_r}\|^2`
+$`\quad + (2 (4 D + 2) / \lambda^2) (r / \rho)^{n + 1} \left(⨍_{B_r} \|G - c\|^2 + E\right)`
 
-with `E = (K^(2q' - 1) ⨍_{B_r} θ)^(1/q') (⨍_{B_r} ‖∇u‖^(2q))^(1/q)` and
-`D = 2^(3n + 13) (n + 2)² (Λ / λ)^((n + 3) / 2)`. Every average is invariant under dilations, and
-the coefficients enter only through the mean deviation `⨍_{B_r} θ`. -/
+with
+$`E = \left(K^{2q' - 1} ⨍_{B_r} \theta\right)^{1/q'} \left(⨍_{B_r} \|\nabla u\|^{2q}\right)^{1/q}`
+and $`D = 2^{3n + 13} (n + 2)^2 (\Lambda / \lambda)^{(n + 3) / 2}`. Every average is invariant under
+dilations, and the coefficients enter only through the mean deviation $`⨍_{B_r} \theta`. -/
 theorem setAverage_ball_norm_gradient_sub_setAverage_sq_le_of_norm_matrixBilinearForm_sub_le
     (hA : UniformlyEllipticOn (ball x₀ r) (fun _ => A) lam Lam)
     (ha : AEStronglyMeasurable a (volume.restrict (ball x₀ r)))

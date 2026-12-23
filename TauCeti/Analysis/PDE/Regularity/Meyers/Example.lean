@@ -14,104 +14,124 @@ import TauCeti.Analysis.InnerProductSpace.PiL2
 import TauCeti.Analysis.InnerProductSpace.NormPow
 import TauCeti.Analysis.Sobolev.WeakDeriv.Removable
 import TauCeti.MeasureTheory.Integral.NormRpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Meyers' example
 
-Let `n` be a natural number, so that `ℝ^{n+2}` is a Euclidean space of dimension at least two. For
-`0 < μ ≤ 1` let `a = TauCeti.PDE.meyersCoefficient μ` be the coefficient field
+Let $`n` be a natural number, so that $`\mathbb{R}^{n+2}` is a Euclidean space of dimension at least
+two. For $`0 < \mu \le 1` let {forward_lean}`a = TauCeti.PDE.meyersCoefficient μ` be the coefficient
+field
 
-`a(x) = κ I + (1 - κ) x̂ x̂ᵀ`, where `x̂ = x / ‖x‖` and `κ = μ (μ + n) / (n + 1)`,
+$`a(x) = \kappa I + (1 - \kappa) \hat{x} \hat{x}^T`, where $`\hat{x} = x / \|x\|` and
+$`\kappa = \mu (\mu + n) / (n + 1)`,
 
-whose eigenvalue in the radial direction `x̂` is `1` and in the tangential directions is `κ`; in the
-plane, `n = 0`, it is `μ²`. It is measurable and uniformly elliptic with constants `κ` and `1`, so
-its ellipticity ratio `1 / κ` tends to infinity as `μ → 0`. The function `u(x) = ‖x‖ ^ (μ - 1) x₀`
-(`TauCeti.PDE.meyersSolution μ`), homogeneous of degree `μ`, solves `div(a ∇u) = 0` weakly on every
-open set, across the origin, while its gradient has size comparable to `‖x‖ ^ (μ - 1)`. On a
-bounded open set containing the origin it therefore lies in `W^{1,p}` exactly for
-`p (1 - μ) < n + 2`.
+whose eigenvalue in the radial direction $`\hat{x}` is $`1` and in the tangential directions is
+$`\kappa`; in the plane, $`n = 0`, it is $`\mu^2`. It is measurable and uniformly elliptic with
+constants $`\kappa` and $`1`, so its ellipticity ratio $`1 / \kappa` tends to infinity as
+$`\mu \to 0`. The function $`u(x) = \|x\|^{\mu - 1} x_0`
+({forward_lean}`TauCeti.PDE.meyersSolution μ`), homogeneous of degree $`\mu`, solves
+$`\operatorname{div}(a \nabla u) = 0` weakly on every open set, across the origin, while its
+gradient has size comparable to $`\|x\|^{\mu - 1}`. On a bounded open set containing the origin it
+therefore lies in $`W^{1,p}` exactly for $`p (1 - \mu) < n + 2`.
 
-The same field and solution make sense for every `μ > 0`. For `μ ≥ 1` the field is uniformly
-elliptic with constants `1` and `κ`, the solution lies in `W^{1,p}` of every bounded open set for
-every `p`, and it is still a weak solution. In that range `u(t e₀) = t ^ μ` vanishes to order
-`μ > 1` at the origin while `u > 0` on the half-space `0 < x₀`, which in the plane is the
-counterexample to Hopf's lemma for measurable divergence-form coefficients
-(`TauCeti.PDE.exists_uniformlyEllipticOn_energyFormH1_eq_zero_tendsto_div`).
+The same field and solution make sense for every $`\mu > 0`. For $`\mu \ge 1` the field is uniformly
+elliptic with constants $`1` and $`\kappa`, the solution lies in $`W^{1,p}` of every bounded open
+set for every $`p`, and it is still a weak solution. In that range $`u(t e_0) = t^{\mu}` vanishes to
+order $`\mu > 1` at the origin while $`u > 0` on the half-space $`0 < x_0`, which in the plane is
+the counterexample to Hopf's lemma for measurable divergence-form coefficients
+({name (scope := "TauCeti.Analysis.PDE.MaximumPrinciple.HalfDisk")}`TauCeti.PDE.exists_uniformlyEllipticOn_energyFormH1_eq_zero_tendsto_div`).
 
 In the plane this is Meyers' example showing that his higher integrability theorem is sharp in its
-dependence on the ellipticity: weak solutions of `div(a ∇u) = 0` with bounded measurable, uniformly
-elliptic coefficients have gradients in `L^p_loc` for some `p > 2`, but `p` cannot be chosen
-independently of the ellipticity ratio, and tends to `2` as the ratio tends to infinity.
+dependence on the ellipticity: weak solutions of $`\operatorname{div}(a \nabla u) = 0` with bounded
+measurable, uniformly elliptic coefficients have gradients in $`L^p_{\mathrm{loc}}` for some
+$`p > 2`, but $`p` cannot be chosen independently of the ellipticity ratio, and tends to $`2` as the
+ratio tends to infinity.
 
-For `0 < μ ≤ 1` the solution is `μ`-Hölder on `ℝ^{n+2}` and, being `t ^ μ` along the ray through
-`e₀`, no better at the origin. So in every dimension the Hölder exponent of De Giorgi's theorem
-cannot be chosen independently of the ellipticity ratio either; this is drawn out in
-`TauCeti.Analysis.PDE.Regularity.DeGiorgiExponent`.
+For $`0 < \mu \le 1` the solution is $`\mu`-Hölder on $`\mathbb{R}^{n+2}` and, being $`t^{\mu}`
+along the ray through $`e_0`, no better at the origin. So in every dimension the Hölder exponent of
+De Giorgi's theorem cannot be chosen independently of the ellipticity ratio either; this is drawn
+out in {module -checked}`TauCeti.Analysis.PDE.Regularity.DeGiorgiExponent`.
 
 ## Main declarations
 
-* `TauCeti.PDE.meyersEigenvalue`: the tangential eigenvalue `μ (μ + n) / (n + 1)` of Meyers'
-  coefficient, characterized by `TauCeti.PDE.meyersEigenvalue_eq_iff`;
-  `TauCeti.PDE.meyersEigenvalue_pos`, `TauCeti.PDE.meyersEigenvalue_le_one` and
-  `TauCeti.PDE.one_le_meyersEigenvalue`: it is positive for `μ > 0`, at most `1` for `0 ≤ μ ≤ 1`
-  and at least `1` for `μ ≥ 1`; `TauCeti.PDE.exists_meyersEigenvalue_eq`: it takes every value in
-  `(0, 1]` at some `μ ∈ (0, 1]`.
-* `TauCeti.PDE.uniformlyEllipticOn_meyersCoefficient`: for `μ ≤ 1`, Meyers' coefficient is
-  uniformly elliptic with constants `μ (μ + n) / (n + 1)` and `1`;
-  `TauCeti.PDE.uniformlyEllipticOn_meyersCoefficient_of_one_le`: for `μ ≥ 1`, with constants `1`
-  and `μ (μ + n) / (n + 1)`; `TauCeti.PDE.uniformlyEllipticOn_smul_meyersCoefficient`: for
-  `μ (μ + n) / (n + 1) = λ / Λ` with `0 < λ ≤ Λ`, the field `Λ a` has constants `λ` and `Λ`.
-* `TauCeti.PDE.continuous_meyersSolution`, `TauCeti.PDE.meyersSolution_pos`,
-  `TauCeti.PDE.meyersSolution_smul_single_zero`: Meyers' solution is continuous, positive on the
-  half-space `0 < x₀`, and equal to `t ^ μ` at `t e₀`.
-* `TauCeti.PDE.not_exists_tendsto_meyersCoefficient`: unless its tangential eigenvalue is `1`,
-  Meyers' coefficient has no limit at the origin within the half-space `0 < x₀`.
-* `TauCeti.PDE.gradient_meyersSolution`, `TauCeti.PDE.norm_gradient_meyersSolution_le`,
-  `TauCeti.PDE.mul_rpow_le_norm_gradient_meyersSolution`: away from the origin, the gradient of
-  Meyers' solution, the upper bound `‖∇u(x)‖ ≤ (1 + |μ - 1|) ‖x‖ ^ (μ - 1)` for every `μ`, and the
-  lower bound `μ ‖x‖ ^ (μ - 1) ≤ ‖∇u(x)‖` for `0 < μ ≤ 1`.
-* `TauCeti.PDE.gradient_ae_eq_gradient_meyersSolution`: the weak gradient of an element of
-  `W^{1,p}(Ω)` equal to Meyers' solution is its classical gradient.
-* `TauCeti.PDE.abs_meyersSolution_le`, `TauCeti.PDE.holderWith_meyersSolution`,
-  `TauCeti.PDE.not_holderOnWith_meyersSolution`: Meyers' solution is bounded by `‖x‖ ^ μ`, and for
-  `0 ≤ μ ≤ 1` it is `μ`-Hölder on `ℝ^{n+2}` but not `α`-Hölder near the origin for any `α > μ`.
-* `TauCeti.PDE.energyFormH1_meyersCoefficient_eq_zero`: an element of `H¹(Ω)` equal to Meyers'
-  solution is a weak solution of `div(a ∇u) = 0` on `Ω`, and
-  `TauCeti.PDE.energyFormH1_smul_meyersCoefficient_eq_zero`: also of `div(c a ∇u) = 0`.
-* `TauCeti.PDE.exists_w1p_value_ae_eq_meyersSolution`: on a bounded open set, Meyers' solution
-  lies in `W^{1,p}` when `p (1 - μ) < n + 2`, and
-  `TauCeti.PDE.exists_w1p_value_ae_eq_meyersSolution_iff`: on a bounded open set containing the
-  origin, exactly then.
-* `TauCeti.PDE.toReal_mul_one_sub_lt_of_memLp_gradient_meyersSolution`: if the gradient of Meyers'
-  solution is `p`-integrable on some neighbourhood of the origin, then `p (1 - μ) < n + 2`.
-* `TauCeti.PDE.exists_meyersSolution_not_exists_w1p`: for every `p > n + 2` some `μ ∈ (0, 1)`
-  gives a weak solution in `H¹(Ω)` that is not in `W^{1,p}(Ω)`.
+* {forward}`TauCeti.PDE.meyersEigenvalue`: the tangential eigenvalue $`\mu (\mu + n) / (n + 1)` of
+  Meyers' coefficient, characterized by {forward}`TauCeti.PDE.meyersEigenvalue_eq_iff`;
+  {forward}`TauCeti.PDE.meyersEigenvalue_pos`, {forward}`TauCeti.PDE.meyersEigenvalue_le_one` and
+  {forward}`TauCeti.PDE.one_le_meyersEigenvalue`: it is positive for $`\mu > 0`, at most $`1` for
+  $`0 \le \mu \le 1` and at least $`1` for $`\mu \ge 1`;
+  {forward}`TauCeti.PDE.exists_meyersEigenvalue_eq`: it takes every value in $`(0, 1]` at some
+  $`\mu \in (0, 1]`.
+* {forward}`TauCeti.PDE.uniformlyEllipticOn_meyersCoefficient`: for $`\mu \le 1`, Meyers'
+  coefficient is uniformly elliptic with constants $`\mu (\mu + n) / (n + 1)` and $`1`;
+  {forward}`TauCeti.PDE.uniformlyEllipticOn_meyersCoefficient_of_one_le`: for $`\mu \ge 1`, with
+  constants $`1` and $`\mu (\mu + n) / (n + 1)`;
+  {forward}`TauCeti.PDE.uniformlyEllipticOn_smul_meyersCoefficient`: for
+  $`\mu (\mu + n) / (n + 1) = \lambda / \Lambda` with $`0 < \lambda \le \Lambda`, the field
+  $`\Lambda a` has constants $`\lambda` and $`\Lambda`.
+* {forward}`TauCeti.PDE.continuous_meyersSolution`, {forward}`TauCeti.PDE.meyersSolution_pos`,
+  {forward}`TauCeti.PDE.meyersSolution_smul_single_zero`: Meyers' solution is continuous, positive
+  on the half-space $`0 < x_0`, and equal to $`t^{\mu}` at $`t e_0`.
+* {forward}`TauCeti.PDE.not_exists_tendsto_meyersCoefficient`: unless its tangential eigenvalue is
+  $`1`, Meyers' coefficient has no limit at the origin within the half-space $`0 < x_0`.
+* {forward}`TauCeti.PDE.gradient_meyersSolution`,
+  {forward}`TauCeti.PDE.norm_gradient_meyersSolution_le`,
+  {forward}`TauCeti.PDE.mul_rpow_le_norm_gradient_meyersSolution`: away from the origin, the
+  gradient of Meyers' solution, the upper bound
+  $`\|\nabla u(x)\| \le (1 + |\mu - 1|) \|x\|^{\mu - 1}` for every $`\mu`, and the lower bound
+  $`\mu \|x\|^{\mu - 1} \le \|\nabla u(x)\|` for $`0 < \mu \le 1`.
+* {forward}`TauCeti.PDE.gradient_ae_eq_gradient_meyersSolution`: the weak gradient of an element of
+  $`W^{1,p}(\Omega)` equal to Meyers' solution is its classical gradient.
+* {forward}`TauCeti.PDE.abs_meyersSolution_le`, {forward}`TauCeti.PDE.holderWith_meyersSolution`,
+  {forward}`TauCeti.PDE.not_holderOnWith_meyersSolution`: Meyers' solution is bounded by
+  $`\|x\|^{\mu}`, and for $`0 \le \mu \le 1` it is $`\mu`-Hölder on $`\mathbb{R}^{n+2}` but not
+  $`\alpha`-Hölder near the origin for any $`\alpha > \mu`.
+* {forward}`TauCeti.PDE.energyFormH1_meyersCoefficient_eq_zero`: an element of $`H^1(\Omega)` equal
+  to Meyers' solution is a weak solution of $`\operatorname{div}(a \nabla u) = 0` on $`\Omega`, and
+  {forward}`TauCeti.PDE.energyFormH1_smul_meyersCoefficient_eq_zero`: also of
+  $`\operatorname{div}(c(a) \nabla u) = 0`.
+* {forward}`TauCeti.PDE.exists_w1p_value_ae_eq_meyersSolution`: on a bounded open set, Meyers'
+  solution lies in $`W^{1,p}` when $`p (1 - \mu) < n + 2`, and
+  {forward}`TauCeti.PDE.exists_w1p_value_ae_eq_meyersSolution_iff`: on a bounded open set containing
+  the origin, exactly then.
+* {forward}`TauCeti.PDE.toReal_mul_one_sub_lt_of_memLp_gradient_meyersSolution`: if the gradient of
+  Meyers' solution is $`p`-integrable on some neighbourhood of the origin, then
+  $`p (1 - \mu) < n + 2`.
+* {forward}`TauCeti.PDE.exists_meyersSolution_not_exists_w1p`: for every $`p > n + 2` some
+  $`\mu \in (0, 1)` gives a weak solution in $`H^1(\Omega)` that is not in $`W^{1,p}(\Omega)`.
 
 ## The argument
 
-Write `Rᵢ(x) = ‖x‖ ^ (μ - 1) xᵢ`, so that `u = R₀`. Away from the origin there is the pointwise
-identity of homogeneous functions
+Write $`R_i(x) = \|x\|^{\mu - 1} x_i`, so that $`u = R_0`. Away from the origin there is the
+pointwise identity of homogeneous functions
 
-`a ∇R₀ = μ / (n + 1) div W`, `Wᵢⱼ = Rⱼ δᵢ₀ - Rᵢ δⱼ₀`,
+$`a \nabla R_0 = \frac{\mu}{n + 1} \operatorname{div} W`,
+$`W_{ij} = R_j \delta_{i0} - R_i \delta_{j0}`,
 
-for the antisymmetric matrix field `W`, whose divergence has components
-`(div W)ᵢ = ∑ⱼ ∂ⱼWᵢⱼ = δᵢ₀ ∑ⱼ ∂ⱼRⱼ - ∂₀Rᵢ`. The value `κ = μ (μ + n) / (n + 1)` of the tangential
-eigenvalue is exactly the one that makes this identity hold. In the plane `W` is given by the
-stream function `R₁`. All `Rᵢ` are continuous, since `μ > 0`, and differentiable away from the
-origin with gradients bounded by `(1 + |μ - 1|) ‖x‖ ^ (μ - 1)`, which is locally integrable in
-`ℝ^{n+2}`; so their classical gradients are weak gradients across the origin
-(`TauCeti.hasWeakFDerivOn_of_hasFDerivAt_off_countable`). For a test function `φ`, the weak form is
-then `μ / (n + 1) ∑ᵢ ∫ (∂₀φ ∂ᵢRᵢ - ∂ᵢφ ∂₀Rᵢ)`, which vanishes term by term after moving the
-derivatives of `Rᵢ` onto `φ`, because the mixed derivatives of `φ` commute. The weak form is
-continuous on `H¹(Ω)`, so it vanishes on the closure `H¹₀(Ω)` of the test functions.
+for the antisymmetric matrix field $`W`, whose divergence has components
+$`(\operatorname{div} W)_i = \sum_j \partial_j W_{ij} = \delta_{i0} \sum_j \partial_j R_j - \partial_0 R_i`.
+The value $`\kappa = \mu (\mu + n) / (n + 1)` of the tangential eigenvalue is exactly the one that
+makes this identity hold. In the plane $`W` is given by the stream function $`R_1`. All $`R_i` are
+continuous, since $`\mu > 0`, and differentiable away from the origin with gradients bounded by
+$`(1 + |\mu - 1|) \|x\|^{\mu - 1}`, which is locally integrable in $`\mathbb{R}^{n+2}`; so their
+classical gradients are weak gradients across the origin
+({name}`TauCeti.hasWeakFDerivOn_of_hasFDerivAt_off_countable`). For a test function $`\varphi`, the
+weak form is then
+$`\frac{\mu}{n + 1} \sum_i \int (\partial_0 \varphi \, \partial_i R_i - \partial_i \varphi \, \partial_0 R_i)`,
+which vanishes term by term after moving the derivatives of $`R_i` onto $`\varphi`, because the
+mixed derivatives of $`\varphi` commute. The weak form is continuous on $`H^1(\Omega)`, so it
+vanishes on the closure $`H^1_0(\Omega)` of the test functions.
 
-For integrability, `‖∇u(x)‖ ≤ (1 + |μ - 1|) ‖x‖ ^ (μ - 1)`, with the lower bound
-`μ ‖x‖ ^ (μ - 1) ≤ ‖∇u(x)‖` for `μ ≤ 1`, and `‖x‖ ^ s` is integrable on a ball about the origin of
-`ℝ^{n+2}` exactly when `s > -(n + 2)` (`TauCeti.integrableOn_norm_rpow_ball_iff`).
+For integrability, $`\|\nabla u(x)\| \le (1 + |\mu - 1|) \|x\|^{\mu - 1}`, with the lower bound
+$`\mu \|x\|^{\mu - 1} \le \|\nabla u(x)\|` for $`\mu \le 1`, and $`\|x\|^s` is integrable on a ball
+about the origin of $`\mathbb{R}^{n+2}` exactly when $`s > -(n + 2)`
+({name}`TauCeti.integrableOn_norm_rpow_ball_iff`).
 
 ## References
 
-* N. G. Meyers, *An `Lᵖ`-estimate for the gradient of solutions of second order elliptic
+* N. G. Meyers, *An $`L^p`-estimate for the gradient of solutions of second order elliptic
   divergence equations*, Ann. Scuola Norm. Sup. Pisa (3) 17 (1963), 189–206, §5.
 -/
 
@@ -128,45 +148,47 @@ namespace PDE
 
 variable {n : ℕ} {μ : ℝ}
 
-/-- The tangential eigenvalue `μ (μ + n) / (n + 1)` of Meyers' coefficient field on `ℝ^{n+2}`
-(`TauCeti.PDE.meyersCoefficient`); in the plane, `n = 0`, it is `μ²`. It is the value for which
-`‖x‖ ^ (μ - 1) x₀` solves `div(a ∇u) = 0`. -/
+/-- The tangential eigenvalue $`\mu (\mu + n) / (n + 1)` of Meyers' coefficient field on
+$`\mathbb{R}^{n+2}` ({forward}`TauCeti.PDE.meyersCoefficient`); in the plane, $`n = 0`, it is
+$`\mu^2`. It is the value for which $`\|x\|^{\mu - 1} x_0` solves
+$`\operatorname{div}(a \nabla u) = 0`. -/
 def meyersEigenvalue (n : ℕ) (μ : ℝ) : ℝ :=
   μ * (μ + n) / (n + 1)
 
-/-- Unfolding `TauCeti.PDE.meyersEigenvalue`. -/
+/-- Unfolding {name}`TauCeti.PDE.meyersEigenvalue`. -/
 theorem meyersEigenvalue_apply (n : ℕ) (μ : ℝ) : meyersEigenvalue n μ = μ * (μ + n) / (n + 1) :=
   (rfl)
 
-/-- In the plane, the tangential eigenvalue of Meyers' coefficient is `μ²`. -/
+/-- In the plane, the tangential eigenvalue of Meyers' coefficient is $`\mu^2`. -/
 @[simp]
 theorem meyersEigenvalue_zero (μ : ℝ) : meyersEigenvalue 0 μ = μ ^ 2 := by
   simp [meyersEigenvalue_apply, sq]
 
-/-- The tangential eigenvalue of Meyers' coefficient is `κ` exactly when `μ (μ + n) = (n + 1) κ`. -/
+/-- The tangential eigenvalue of Meyers' coefficient is {lean}`κ` exactly when
+$`\mu (\mu + n) = (n + 1) \kappa`. -/
 theorem meyersEigenvalue_eq_iff {κ : ℝ} :
     meyersEigenvalue n μ = κ ↔ μ * (μ + n) = (n + 1) * κ := by
   rw [meyersEigenvalue_apply, div_eq_iff (by positivity), mul_comm κ]
 
-/-- **Meyers' coefficient field** on `ℝ^{n+2}`,
-`a(x) = κ I + (1 - κ) x xᵀ / ‖x‖²` with `κ = μ (μ + n) / (n + 1)`
-(`TauCeti.PDE.meyersEigenvalue`). Its eigenvalue in the radial direction `x` is `1` and in the
-tangential directions is `κ`; in the plane, `n = 0`, it is `μ²`. At the origin, where the direction
-is undefined, it is `κ I`. The tangential eigenvalue `κ` is the one for which `‖x‖ ^ (μ - 1) x₀`
-solves `div(a ∇u) = 0`. It is the radial coefficient field
-`TauCeti.PDE.radialCoefficient κ (1 - κ)`. -/
+/-- *Meyers' coefficient field* on $`\mathbb{R}^{n+2}`,
+$`a(x) = \kappa I + (1 - \kappa) x x^T / \|x\|^2` with $`\kappa = \mu (\mu + n) / (n + 1)`
+({name}`TauCeti.PDE.meyersEigenvalue`). Its eigenvalue in the radial direction {lean}`x` is $`1` and
+in the tangential directions is $`\kappa`; in the plane, $`n = 0`, it is $`\mu^2`. At the origin,
+where the direction is undefined, it is $`\kappa I`. The tangential eigenvalue $`\kappa` is the one
+for which $`\|x\|^{\mu - 1} x_0` solves $`\operatorname{div}(a \nabla u) = 0`. It is the radial
+coefficient field {forward_lean}`TauCeti.PDE.radialCoefficient κ (1 - κ)`. -/
 def meyersCoefficient (μ : ℝ) (x : EuclideanSpace ℝ (Fin (n + 2))) :
     Matrix (Fin (n + 2)) (Fin (n + 2)) ℝ :=
   radialCoefficient (meyersEigenvalue n μ) (1 - meyersEigenvalue n μ) x
 
-/-- Unfolding `TauCeti.PDE.meyersCoefficient`. -/
+/-- Unfolding {name}`TauCeti.PDE.meyersCoefficient`. -/
 theorem meyersCoefficient_apply (x : EuclideanSpace ℝ (Fin (n + 2))) :
     meyersCoefficient μ x = meyersEigenvalue n μ • 1 +
       ((1 - meyersEigenvalue n μ) / ‖x‖ ^ 2) • Matrix.vecMulVec x x :=
   radialCoefficient_apply x
 
-/-- Meyers' coefficient is the radial coefficient field `α I + β x̂ x̂ᵀ` with
-`α = κ = μ (μ + n) / (n + 1)` and `β = 1 - κ`. -/
+/-- Meyers' coefficient is the radial coefficient field $`\alpha I + \beta \hat{x} \hat{x}^T` with
+$`\alpha = \kappa = \mu (\mu + n) / (n + 1)` and $`\beta = 1 - \kappa`. -/
 theorem meyersCoefficient_eq_radialCoefficient :
     meyersCoefficient (n := n) μ =
       radialCoefficient (meyersEigenvalue n μ) (1 - meyersEigenvalue n μ) :=
@@ -177,38 +199,40 @@ theorem isSymm_meyersCoefficient (x : EuclideanSpace ℝ (Fin (n + 2))) :
     (meyersCoefficient μ x).IsSymm :=
   isSymm_radialCoefficient x
 
-/-- The bilinear form of Meyers' coefficient: with `κ = μ (μ + n) / (n + 1)`,
-`ηᵀ a(x) ξ = κ ⟪η, ξ⟫ + (1 - κ) ⟪η, x⟫ ⟪x, ξ⟫ / ‖x‖²`. -/
+/-- The bilinear form of Meyers' coefficient: with $`\kappa = \mu (\mu + n) / (n + 1)`,
+$`\eta^T a(x) \xi = \kappa \langle \eta, \xi \rangle + (1 - \kappa) \langle \eta, x \rangle \langle x, \xi \rangle / \|x\|^2`.
+-/
 theorem dotProduct_meyersCoefficient_mulVec (x η ξ : EuclideanSpace ℝ (Fin (n + 2))) :
     η ⬝ᵥ (meyersCoefficient μ x *ᵥ ξ) = meyersEigenvalue n μ * ⟪η, ξ⟫_ℝ +
       (1 - meyersEigenvalue n μ) / ‖x‖ ^ 2 * (⟪η, x⟫_ℝ * ⟪x, ξ⟫_ℝ) :=
   dotProduct_radialCoefficient_mulVec x η ξ
 
-/-- With `κ = μ (μ + n) / (n + 1)`, the bilinear form of Meyers' coefficient is bounded by
-`|κ| + |1 - κ|`. -/
+/-- With $`\kappa = \mu (\mu + n) / (n + 1)`, the bilinear form of Meyers' coefficient is bounded by
+$`|\kappa| + |1 - \kappa|`. -/
 theorem abs_dotProduct_meyersCoefficient_mulVec_le (x η ξ : EuclideanSpace ℝ (Fin (n + 2))) :
     |η ⬝ᵥ (meyersCoefficient μ x *ᵥ ξ)| ≤
       (|meyersEigenvalue n μ| + |1 - meyersEigenvalue n μ|) * ‖η‖ * ‖ξ‖ :=
   abs_dotProduct_radialCoefficient_mulVec_le x η ξ
 
-/-- The tangential eigenvalue of Meyers' coefficient is positive for `μ > 0`. -/
+/-- The tangential eigenvalue of Meyers' coefficient is positive for $`\mu > 0`. -/
 theorem meyersEigenvalue_pos (hμ : 0 < μ) : 0 < meyersEigenvalue n μ := by
   rw [meyersEigenvalue_apply]
   positivity
 
-/-- The tangential eigenvalue of Meyers' coefficient is at most `1` for `0 ≤ μ ≤ 1`. -/
+/-- The tangential eigenvalue of Meyers' coefficient is at most $`1` for $`0 \le \mu \le 1`. -/
 theorem meyersEigenvalue_le_one (hμ0 : 0 ≤ μ) (hμ1 : μ ≤ 1) :
     meyersEigenvalue n μ ≤ 1 := by
   rw [meyersEigenvalue_apply, div_le_one (by positivity)]
   nlinarith
 
-/-- The tangential eigenvalue of Meyers' coefficient is at least `1` for `μ ≥ 1`. -/
+/-- The tangential eigenvalue of Meyers' coefficient is at least $`1` for $`\mu \ge 1`. -/
 theorem one_le_meyersEigenvalue (hμ : 1 ≤ μ) : 1 ≤ meyersEigenvalue n μ := by
   rw [meyersEigenvalue_apply, one_le_div (by positivity)]
   nlinarith
 
-/-- Every `κ ∈ (0, 1]` is the tangential eigenvalue of Meyers' coefficient for some `μ ∈ (0, 1]`,
-namely the positive root `μ = (√(n² + 4 (n + 1) κ) - n) / 2` of `μ (μ + n) = (n + 1) κ`. -/
+/-- Every $`\kappa \in (0, 1]` is the tangential eigenvalue of Meyers' coefficient for some
+$`\mu \in (0, 1]`, namely the positive root $`\mu = (\sqrt{n^2 + 4 (n + 1) \kappa} - n) / 2` of
+$`\mu (\mu + n) = (n + 1) \kappa`. -/
 theorem exists_meyersEigenvalue_eq {κ : ℝ} (hκ0 : 0 < κ) (hκ1 : κ ≤ 1) :
     ∃ μ : ℝ, 0 < μ ∧ μ ≤ 1 ∧ meyersEigenvalue n μ = κ := by
   set s := √((n : ℝ) ^ 2 + 4 * (n + 1) * κ)
@@ -225,8 +249,8 @@ theorem exists_meyersEigenvalue_eq {κ : ℝ} (hκ0 : 0 < κ) (hκ1 : κ ≤ 1) 
     linarith
   · linear_combination hs2 / 4
 
-/-- For `0 < μ ≤ 1`, Meyers' coefficient is uniformly elliptic with constants
-`μ (μ + n) / (n + 1)` and `1`, so its ellipticity ratio is `(n + 1) / (μ (μ + n))`. -/
+/-- For $`0 < \mu \le 1`, Meyers' coefficient is uniformly elliptic with constants
+$`\mu (\mu + n) / (n + 1)` and $`1`, so its ellipticity ratio is $`(n + 1) / (\mu (\mu + n))`. -/
 theorem uniformlyEllipticOn_meyersCoefficient (hμ0 : 0 < μ) (hμ1 : μ ≤ 1)
     (Ω : Set (EuclideanSpace ℝ (Fin (n + 2)))) :
     UniformlyEllipticOn Ω (meyersCoefficient μ) (meyersEigenvalue n μ) 1 := by
@@ -234,8 +258,8 @@ theorem uniformlyEllipticOn_meyersCoefficient (hμ0 : 0 < μ) (hμ1 : μ ≤ 1)
     (sub_nonneg.2 (meyersEigenvalue_le_one (n := n) hμ0.le hμ1)) Ω
   rwa [add_sub_cancel, ← meyersCoefficient_eq_radialCoefficient] at h
 
-/-- For `μ ≥ 1`, Meyers' coefficient is uniformly elliptic with constants `1` and
-`μ (μ + n) / (n + 1)`, which is its ellipticity ratio. -/
+/-- For $`\mu \ge 1`, Meyers' coefficient is uniformly elliptic with constants $`1` and
+$`\mu (\mu + n) / (n + 1)`, which is its ellipticity ratio. -/
 theorem uniformlyEllipticOn_meyersCoefficient_of_one_le (hμ : 1 ≤ μ)
     (Ω : Set (EuclideanSpace ℝ (Fin (n + 2)))) :
     UniformlyEllipticOn Ω (meyersCoefficient μ) 1 (meyersEigenvalue n μ) := by
@@ -243,10 +267,11 @@ theorem uniformlyEllipticOn_meyersCoefficient_of_one_le (hμ : 1 ≤ μ)
     (β := 1 - meyersEigenvalue n μ) (by simp) (sub_nonpos.2 (one_le_meyersEigenvalue hμ)) Ω
   rwa [add_sub_cancel, ← meyersCoefficient_eq_radialCoefficient] at h
 
-/-- **Meyers' coefficient at prescribed ellipticity constants.** Let `0 < λ ≤ Λ` and let `μ > 0`
-satisfy `μ (μ + n) / (n + 1) = λ / Λ`. Then `Λ a`, for Meyers' coefficient `a`, is uniformly
-elliptic with constants `λ` and `Λ`. Every `λ / Λ ∈ (0, 1]` is attained by some `μ ∈ (0, 1]`
-(`TauCeti.PDE.exists_meyersEigenvalue_eq`). -/
+/-- *Meyers' coefficient at prescribed ellipticity constants.* Let $`0 < \lambda \le \Lambda` and
+let $`\mu > 0` satisfy $`\mu (\mu + n) / (n + 1) = \lambda / \Lambda`. Then $`\Lambda a`, for
+Meyers' coefficient $`a`, is uniformly elliptic with constants $`\lambda` and $`\Lambda`. Every
+$`\lambda / \Lambda \in (0, 1]` is attained by some $`\mu \in (0, 1]`
+({name}`TauCeti.PDE.exists_meyersEigenvalue_eq`). -/
 theorem uniformlyEllipticOn_smul_meyersCoefficient (hμ0 : 0 < μ) {lam Lam : ℝ} (hlam : 0 < lam)
     (hLam : lam ≤ Lam) (hμ : meyersEigenvalue n μ = lam / Lam)
     (Ω : Set (EuclideanSpace ℝ (Fin (n + 2)))) :
@@ -266,10 +291,10 @@ theorem stronglyMeasurable_meyersCoefficient :
   stronglyMeasurable_radialCoefficient
 
 open Filter in
-/-- **Meyers' coefficient is discontinuous at the origin.** If its tangential eigenvalue
-`μ (μ + n) / (n + 1)` is not `1`, it has no limit at the origin within the half-space `0 < x₀`:
-along the ray through `e₀` its entry `a₀₀` is `1`, and along the ray through `e₀ + e₁` it is the
-average of `1` and the tangential eigenvalue. -/
+/-- *Meyers' coefficient is discontinuous at the origin.* If its tangential eigenvalue
+$`\mu (\mu + n) / (n + 1)` is not $`1`, it has no limit at the origin within the half-space
+$`0 < x_0`: along the ray through $`e_0` its entry $`a_{00}` is $`1`, and along the ray through
+$`e_0 + e_1` it is the average of $`1` and the tangential eigenvalue. -/
 theorem not_exists_tendsto_meyersCoefficient (hμ : meyersEigenvalue n μ ≠ 1) :
     ¬ ∃ L, Tendsto (meyersCoefficient μ) (𝓝[{x : EuclideanSpace ℝ (Fin (n + 2)) | 0 < x 0}] 0)
       (𝓝 L) := by
@@ -287,11 +312,11 @@ theorem not_exists_tendsto_meyersCoefficient (hμ : meyersEigenvalue n μ ≠ 1)
 
 /-! ### The radial coordinate functions -/
 
-/-- The function `x ↦ ‖x‖ ^ (μ - 1) xᵢ`, homogeneous of degree `μ`. -/
+/-- The function $`x \mapsto \|x\|^{\mu - 1} x_i`, homogeneous of degree {lean}`μ`. -/
 private def radialCoord (μ : ℝ) (i : Fin (n + 2)) (x : EuclideanSpace ℝ (Fin (n + 2))) : ℝ :=
   ‖x‖ ^ (μ - 1) * x i
 
-/-- The classical gradient of `TauCeti.PDE.radialCoord` away from the origin. -/
+/-- The classical gradient of {name}`TauCeti.PDE.radialCoord` away from the origin. -/
 private def radialCoordGradient (μ : ℝ) (i : Fin (n + 2)) (x : EuclideanSpace ℝ (Fin (n + 2))) :
     EuclideanSpace ℝ (Fin (n + 2)) :=
   ‖x‖ ^ (μ - 1) • EuclideanSpace.single i 1 + ((μ - 1) * ‖x‖ ^ (μ - 3) * x i) • x
@@ -377,12 +402,12 @@ private theorem hasWeakFDerivOn_radialCoord (hμ0 : 0 < μ) (i : Fin (n + 2))
 
 /-! ### Meyers' solution -/
 
-/-- Meyers' solution `u(x) = |x|^(μ - 1) x₀` of `div(a ∇u) = 0` for
-`a = TauCeti.PDE.meyersCoefficient μ`, homogeneous of degree `μ`. -/
+/-- Meyers' solution $`u(x) = |x|^{\mu - 1} x_0` of $`\operatorname{div}(a \nabla u) = 0` for
+{forward_lean}`a = TauCeti.PDE.meyersCoefficient μ`, homogeneous of degree {lean}`μ`. -/
 def meyersSolution (μ : ℝ) (x : EuclideanSpace ℝ (Fin (n + 2))) : ℝ :=
   ‖x‖ ^ (μ - 1) * x 0
 
-/-- Unfolding `TauCeti.PDE.meyersSolution`. -/
+/-- Unfolding {name}`TauCeti.PDE.meyersSolution`. -/
 theorem meyersSolution_apply (x : EuclideanSpace ℝ (Fin (n + 2))) :
     meyersSolution μ x = ‖x‖ ^ (μ - 1) * x 0 :=
   (rfl)
@@ -395,18 +420,18 @@ private theorem meyersSolution_eq_radialCoord : meyersSolution (n := n) μ = rad
 theorem meyersSolution_zero : meyersSolution μ (0 : EuclideanSpace ℝ (Fin (n + 2))) = 0 := by
   simp [meyersSolution]
 
-/-- For `μ > 0`, Meyers' solution is continuous, also at the origin. -/
+/-- For $`\mu > 0`, Meyers' solution is continuous, also at the origin. -/
 theorem continuous_meyersSolution (hμ : 0 < μ) : Continuous (meyersSolution (n := n) μ) :=
   continuous_radialCoord hμ 0
 
-/-- Meyers' solution is positive on the open half-space `0 < x₀`. -/
+/-- Meyers' solution is positive on the open half-space $`0 < x_0`. -/
 theorem meyersSolution_pos {x : EuclideanSpace ℝ (Fin (n + 2))} (hx : 0 < x 0) :
     0 < meyersSolution μ x := by
   have : x ≠ 0 := fun h => by simp [h] at hx
   rw [meyersSolution_apply]
   exact mul_pos (Real.rpow_pos_of_pos (norm_pos_iff.2 this) _) hx
 
-/-- On the ray through `e₀`, Meyers' solution is `t ↦ t ^ μ`. -/
+/-- On the ray through $`e_0`, Meyers' solution is $`t \mapsto t^{\mu}`. -/
 theorem meyersSolution_smul_single_zero {t : ℝ} (ht : 0 < t) :
     meyersSolution μ (t • EuclideanSpace.single (0 : Fin (n + 2)) 1) = t ^ μ := by
   rw [meyersSolution_apply, norm_smul, PiLp.norm_single, norm_one, mul_one,
@@ -415,7 +440,7 @@ theorem meyersSolution_smul_single_zero {t : ℝ} (ht : 0 < t) :
   rw [← Real.rpow_add_one ht.ne', sub_add_cancel]
 
 /-- Away from the origin, Meyers' solution has gradient
-`‖x‖ ^ (μ - 1) e₀ + (μ - 1) ‖x‖ ^ (μ - 3) x₀ x`. -/
+$`\|x\|^{\mu - 1} e_0 + (\mu - 1) \|x\|^{\mu - 3} x_0 x`. -/
 theorem hasGradientAt_meyersSolution {x : EuclideanSpace ℝ (Fin (n + 2))} (hx : x ≠ 0) :
     HasGradientAt (meyersSolution μ)
       (‖x‖ ^ (μ - 1) • EuclideanSpace.single 0 1 + ((μ - 1) * ‖x‖ ^ (μ - 3) * x 0) • x) x := by
@@ -432,7 +457,7 @@ private theorem gradient_meyersSolution_eq_radialCoordGradient {x : EuclideanSpa
     (hx : x ≠ 0) : ∇ (meyersSolution μ) x = radialCoordGradient μ 0 x :=
   gradient_meyersSolution hx
 
-/-- The coordinates of the gradient of `TauCeti.PDE.radialCoord` away from the origin. -/
+/-- The coordinates of the gradient of {name}`TauCeti.PDE.radialCoord` away from the origin. -/
 private theorem radialCoordGradient_apply {x : EuclideanSpace ℝ (Fin (n + 2))} (hx : x ≠ 0)
     (i j : Fin (n + 2)) : radialCoordGradient μ i x j =
       ‖x‖ ^ (μ - 3) * (‖x‖ ^ 2 * (if j = i then 1 else 0) + (μ - 1) * x i * x j) := by
@@ -440,14 +465,15 @@ private theorem radialCoordGradient_apply {x : EuclideanSpace ℝ (Fin (n + 2))}
     PiLp.single_apply, norm_rpow_sub_one hx]
   split_ifs <;> ring
 
-/-- Away from the origin, Meyers' coefficient maps the gradient of `R₀ = ‖x‖ ^ (μ - 1) x₀` to the
-divergence of an antisymmetric matrix field: with `Rᵢ = ‖x‖ ^ (μ - 1) xᵢ`,
+/-- Away from the origin, Meyers' coefficient maps the gradient of $`R_0 = \|x\|^{\mu - 1} x_0` to
+the divergence of an antisymmetric matrix field: with $`R_i = \|x\|^{\mu - 1} x_i`,
 
-`ηᵀ a(x) ∇R₀ = μ / (n + 1) ∑ᵢ (η₀ ∂ᵢRᵢ - ηᵢ ∂₀Rᵢ)`,
+$`\eta^T a(x) \nabla R_0 = \frac{\mu}{n + 1} \sum_i (\eta_0 \, \partial_i R_i - \eta_i \, \partial_0 R_i)`,
 
-which is `η · div W` for `Wᵢⱼ = μ / (n + 1) (Rⱼ δᵢ₀ - Rᵢ δⱼ₀)`. In the plane this is the stream
-function `μ R₁`. The tangential eigenvalue `μ (μ + n) / (n + 1)` is exactly the one for which the
-identity holds. -/
+which is $`\eta \cdot \operatorname{div}(W)` for
+$`W_{ij} = \mu / (n + 1) (R_j \delta_{i0} - R_i \delta_{j0})`. In the plane this is the stream
+function $`\mu R_1`. The tangential eigenvalue $`\mu (\mu + n) / (n + 1)` is exactly the one for
+which the identity holds. -/
 private theorem dotProduct_meyersCoefficient_mulVec_radialCoordGradient
     {x : EuclideanSpace ℝ (Fin (n + 2))} (hx : x ≠ 0) (η : EuclideanSpace ℝ (Fin (n + 2))) :
     η ⬝ᵥ (meyersCoefficient μ x *ᵥ radialCoordGradient μ 0 x) = μ / (n + 1) *
@@ -490,7 +516,7 @@ private theorem dotProduct_meyersCoefficient_mulVec_radialCoordGradient
   field_simp
   ring
 
-/-- The weak gradient of an element of `W^{1,p}(Ω)` equal to Meyers' solution is its classical
+/-- The weak gradient of an element of $`W^{1,p}(\Omega)` equal to Meyers' solution is its classical
 gradient. -/
 private theorem gradient_ae_eq_radialCoordGradient (hμ0 : 0 < μ)
     {p : ℝ≥0∞} [Fact (1 ≤ p)] {Ω : Opens (EuclideanSpace ℝ (Fin (n + 2)))} (u : W1p volume Ω p)
@@ -502,8 +528,9 @@ private theorem gradient_ae_eq_radialCoordGradient (hμ0 : 0 < μ)
     (hasWeakFDerivOn_radialCoord hμ0 0 Ω)] with x hx
   exact innerSL_inj.1 hx
 
-/-- The mixed derivatives of a test function `φ` commute, so, by the weak derivative identities of
-`Rᵢ = ‖x‖ ^ (μ - 1) xᵢ`, `∫ ∂₀φ ∂ᵢRᵢ = ∫ ∂ᵢφ ∂₀Rᵢ`. -/
+/-- The mixed derivatives of a test function {lean}`φ` commute, so, by the weak derivative
+identities of $`R_i = \|x\|^{\mu - 1} x_i`,
+$`\int \partial_0 \varphi \, \partial_i R_i = \int \partial_i \varphi \, \partial_0 R_i`. -/
 private theorem integral_lineDeriv_smul_radialCoordGradient_comm (hμ0 : 0 < μ)
     {Ω : Opens (EuclideanSpace ℝ (Fin (n + 2)))} (φ : 𝓓(Ω, ℝ)) (i : Fin (n + 2)) :
     ∫ x, lineDeriv ℝ (φ : EuclideanSpace ℝ (Fin (n + 2)) → ℝ) x
@@ -523,8 +550,10 @@ private theorem integral_lineDeriv_smul_radialCoordGradient_comm (hμ0 : 0 < μ)
   simpa [TestFunction.lineDerivOp_apply, EuclideanSpace.inner_single_right] using h1.symm
 
 /-- The weak equation for Meyers' solution against a test function: by the pointwise identity
-`a ∇R₀ = μ / (n + 1) div W` for an antisymmetric `W`, the energy form is
-`μ / (n + 1) ∑ᵢ ∫ (∂₀φ ∂ᵢRᵢ - ∂ᵢφ ∂₀Rᵢ) = 0`. -/
+$`a \nabla R_0 = \frac{\mu}{n + 1} \operatorname{div} W` for an antisymmetric $`W`, the energy form
+is
+$`\frac{\mu}{n + 1} \sum_i \int (\partial_0 \varphi \, \partial_i R_i - \partial_i \varphi \, \partial_0 R_i) = 0`.
+-/
 private theorem energyFormH1_meyersCoefficient_ofTestFunctionₗ_eq_zero (hμ0 : 0 < μ)
     {Ω : Opens (EuclideanSpace ℝ (Fin (n + 2)))} (u : W1p volume Ω 2)
     (hu : W1p.value u =ᵐ[volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin (n + 2))))]
@@ -575,11 +604,13 @@ private theorem energyFormH1_meyersCoefficient_ofTestFunctionₗ_eq_zero (hμ0 :
     _ = 0 := Finset.sum_eq_zero fun i _ => by
         rw [hA, hB, integral_lineDeriv_smul_radialCoordGradient_comm hμ0 φ i, sub_self, mul_zero]
 
-/-- **Meyers' solution is a weak solution.** For `μ > 0` and every open `Ω ⊆ ℝ^{n+2}`, an element
-`u ∈ H¹(Ω)` equal to `‖x‖ ^ (μ - 1) x₀` almost everywhere on `Ω` is a weak solution of
-`div(a ∇u) = 0` for Meyers' coefficient `a`: `∫_Ω ⟨a ∇u, ∇v⟩ = 0` for every `v ∈ H¹₀(Ω)`. The
-equation also holds across the origin, where, for `μ ≠ 1`, `a` is discontinuous, and for `μ < 1`
-also `∇u` is unbounded. -/
+/-- *Meyers' solution is a weak solution.* For $`\mu > 0` and every open
+$`\Omega \subseteq \mathbb{R}^{n+2}`, an element $`u \in H^1(\Omega)` equal to
+$`\|x\|^{\mu - 1} x_0` almost everywhere on {lean}`Ω` is a weak solution of
+$`\operatorname{div}(a \nabla u) = 0` for Meyers' coefficient $`a`:
+$`\int_{\Omega} \langle a \nabla u, \nabla v\rangle = 0` for every $`v \in H^1_0(\Omega)`. The
+equation also holds across the origin, where, for $`\mu \ne 1`, $`a` is discontinuous, and for
+$`\mu < 1` also $`\nabla u` is unbounded. -/
 theorem energyFormH1_meyersCoefficient_eq_zero (hμ0 : 0 < μ)
     {Ω : Opens (EuclideanSpace ℝ (Fin (n + 2)))} (u : W1p volume Ω 2)
     (hu : W1p.value u =ᵐ[volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin (n + 2))))]
@@ -599,10 +630,11 @@ theorem energyFormH1_meyersCoefficient_eq_zero (hμ0 : 0 < μ)
   rw [Set.mem_ofPred_eq, energyFormH1L_apply]
   exact energyFormH1_meyersCoefficient_ofTestFunctionₗ_eq_zero hμ0 u hu φ
 
-/-- **Meyers' solution solves the equation of every multiple of Meyers' coefficient.** For `μ > 0`,
-every `c` and every open `Ω ⊆ ℝ^{n+2}`, an element `u ∈ H¹(Ω)` equal to `‖x‖ ^ (μ - 1) x₀`
-almost everywhere on `Ω` satisfies `∫_Ω ⟨c a ∇u, ∇v⟩ = 0` for every `v ∈ H¹₀(Ω)`, where `a` is
-Meyers' coefficient. -/
+/-- *Meyers' solution solves the equation of every multiple of Meyers' coefficient.* For $`\mu > 0`,
+every {lean}`c` and every open $`\Omega \subseteq \mathbb{R}^{n+2}`, an element $`u \in H^1(\Omega)`
+equal to $`\|x\|^{\mu - 1} x_0` almost everywhere on {lean}`Ω` satisfies
+$`\int_{\Omega} \langle c a \nabla u, \nabla v\rangle = 0` for every $`v \in H^1_0(\Omega)`, where
+$`a` is Meyers' coefficient. -/
 theorem energyFormH1_smul_meyersCoefficient_eq_zero (hμ0 : 0 < μ) (c : ℝ)
     {Ω : Opens (EuclideanSpace ℝ (Fin (n + 2)))} (u : W1p volume Ω 2)
     (hu : W1p.value u =ᵐ[volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin (n + 2))))]
@@ -614,7 +646,7 @@ theorem energyFormH1_smul_meyersCoefficient_eq_zero (hμ0 : 0 < μ) (c : ℝ)
   rw [this, energyFormH1_meyersCoefficient_eq_zero hμ0 u hu v, mul_zero]
 
 /-- Away from the origin, the gradient of Meyers' solution has length at least
-`μ ‖x‖ ^ (μ - 1)`. -/
+$`\mu \|x\|^{\mu - 1}`. -/
 private theorem mul_rpow_le_norm_radialCoordGradient (hμ0 : 0 < μ) (hμ1 : μ ≤ 1)
     {x : EuclideanSpace ℝ (Fin (n + 2))} (hx : x ≠ 0) :
     μ * ‖x‖ ^ (μ - 1) ≤ ‖radialCoordGradient μ 0 x‖ := by
@@ -635,21 +667,21 @@ private theorem mul_rpow_le_norm_radialCoordGradient (hμ0 : 0 < μ) (hμ1 : μ 
   nlinarith [mul_nonneg (mul_nonneg (sq_nonneg (t * ‖x‖)) hc) (sub_nonneg.2 hx0)]
 
 /-- Away from the origin, the gradient of Meyers' solution has length at most
-`(1 + |μ - 1|) ‖x‖ ^ (μ - 1)`. -/
+$`(1 + |\mu - 1|) \|x\|^{\mu - 1}`. -/
 theorem norm_gradient_meyersSolution_le {x : EuclideanSpace ℝ (Fin (n + 2))} (hx : x ≠ 0) :
     ‖∇ (meyersSolution μ) x‖ ≤ (1 + |μ - 1|) * ‖x‖ ^ (μ - 1) := by
   rw [gradient_meyersSolution_eq_radialCoordGradient hx]
   exact norm_radialCoordGradient_le 0 hx
 
 /-- Away from the origin, the gradient of Meyers' solution has length at least
-`μ ‖x‖ ^ (μ - 1)`. -/
+$`\mu \|x\|^{\mu - 1}`. -/
 theorem mul_rpow_le_norm_gradient_meyersSolution (hμ0 : 0 < μ) (hμ1 : μ ≤ 1)
     {x : EuclideanSpace ℝ (Fin (n + 2))} (hx : x ≠ 0) :
     μ * ‖x‖ ^ (μ - 1) ≤ ‖∇ (meyersSolution μ) x‖ := by
   rw [gradient_meyersSolution_eq_radialCoordGradient hx]
   exact mul_rpow_le_norm_radialCoordGradient hμ0 hμ1 hx
 
-/-- The weak gradient of an element of `W^{1,p}(Ω)` equal to Meyers' solution is its classical
+/-- The weak gradient of an element of $`W^{1,p}(\Omega)` equal to Meyers' solution is its classical
 gradient. -/
 theorem gradient_ae_eq_gradient_meyersSolution (hμ0 : 0 < μ)
     {p : ℝ≥0∞} [Fact (1 ≤ p)] {Ω : Opens (EuclideanSpace ℝ (Fin (n + 2)))} (u : W1p volume Ω p)
@@ -663,13 +695,13 @@ theorem gradient_ae_eq_gradient_meyersSolution (hμ0 : 0 < μ)
 
 /-! ### Hölder continuity -/
 
-/-- Meyers' solution is bounded by `‖x‖ ^ μ`. -/
+/-- Meyers' solution is bounded by $`\|x\|^{\mu}`. -/
 theorem abs_meyersSolution_le (x : EuclideanSpace ℝ (Fin (n + 2))) :
     |meyersSolution μ x| ≤ ‖x‖ ^ μ :=
   abs_radialCoord_le 0 x
 
-/-- For `0 ≤ μ ≤ 1`, on the ball of radius `‖x‖ / 2` about a point `x`, which avoids the origin,
-Meyers' solution is Lipschitz with constant `2 (‖x‖ / 2) ^ (μ - 1)`. -/
+/-- For $`0 \le \mu \le 1`, on the ball of radius $`\|x\| / 2` about a point {lean}`x`, which avoids
+the origin, Meyers' solution is Lipschitz with constant $`2 (\|x\| / 2)^{\mu - 1}`. -/
 private theorem abs_meyersSolution_sub_le_of_dist_lt (hμ0 : 0 ≤ μ) (hμ1 : μ ≤ 1)
     {x y : EuclideanSpace ℝ (Fin (n + 2))} (hxy : dist y x < ‖x‖ / 2) :
     |meyersSolution μ y - meyersSolution μ x| ≤ 2 * (‖x‖ / 2) ^ (μ - 1) * ‖y - x‖ := by
@@ -697,10 +729,10 @@ private theorem abs_meyersSolution_sub_le_of_dist_lt (hμ0 : 0 ≤ μ) (hμ1 : �
           linarith
         · exact Real.rpow_le_rpow_of_nonpos hx (hball z hz).le (by linarith)
 
-/-- **Meyers' solution is `μ`-Hölder.** For `0 ≤ μ ≤ 1` the function `‖x‖ ^ (μ - 1) x₀`,
-homogeneous of degree `μ`, is Hölder continuous on all of `ℝ^{n+2}` with exponent `μ` and
-constant `4`. By `TauCeti.PDE.not_holderOnWith_meyersSolution` no larger exponent works near the
-origin. -/
+/-- *Meyers' solution is {lean}`μ`-Hölder.* For $`0 \le \mu \le 1` the function
+$`\|x\|^{\mu - 1} x_0`, homogeneous of degree {lean}`μ`, is Hölder continuous on all of
+$`\mathbb{R}^{n+2}` with exponent {lean}`μ` and constant $`4`. By
+{forward}`TauCeti.PDE.not_holderOnWith_meyersSolution` no larger exponent works near the origin. -/
 theorem holderWith_meyersSolution (hμ0 : 0 ≤ μ) (hμ1 : μ ≤ 1) :
     HolderWith 4 μ.toNNReal (meyersSolution (n := n) μ) := by
   -- It suffices to bound `|u y - u x|` for `‖y‖ ≤ ‖x‖`.
@@ -745,10 +777,10 @@ theorem holderWith_meyersSolution (hμ0 : 0 ≤ μ) (hμ1 : μ ≤ 1) :
             simpa using Real.rpow_le_rpow_of_exponent_le one_le_two hμ1
           nlinarith [Real.rpow_nonneg (dist_nonneg : 0 ≤ dist y x) μ]
 
-/-- **Meyers' solution is no better than `μ`-Hölder at the origin.** For every exponent `α > μ`,
-the function `‖x‖ ^ (μ - 1) x₀` is not `α`-Hölder on any neighbourhood of the origin, with any
-constant: along the ray through `e₀` it equals `t ^ μ`, and `t ^ μ ≤ C t ^ α` fails for small
-`t > 0`. -/
+/-- *Meyers' solution is no better than {lean}`μ`-Hölder at the origin.* For every exponent
+$`\alpha > \mu`, the function $`\|x\|^{\mu - 1} x_0` is not {lean}`α`-Hölder on any neighbourhood of
+the origin, with any constant: along the ray through $`e_0` it equals $`t^{\mu}`, and
+$`t^{\mu} \le C t^{\alpha}` fails for small $`t > 0`. -/
 theorem not_holderOnWith_meyersSolution {α : ℝ≥0} (hα : μ < α) (C : ℝ≥0)
     {s : Set (EuclideanSpace ℝ (Fin (n + 2)))} (hs : s ∈ 𝓝 0) :
     ¬ HolderOnWith C α (meyersSolution μ) s := by
@@ -774,11 +806,12 @@ theorem not_holderOnWith_meyersSolution {α : ℝ≥0} (hα : μ < α) (C : ℝ�
   rw [this] at hd
   nlinarith [Real.rpow_pos_of_pos ht0 μ]
 
-/-- **The gradient of Meyers' solution is not `p`-integrable near the origin for large `p`.** For
-`μ > 0`, if the gradient of `‖x‖ ^ (μ - 1) x₀` is `p`-integrable on a neighbourhood of the origin
-of `ℝ^{n+2}`, then `p (1 - μ) < n + 2`. For finite `p` and `μ < 1` this says
-`p < (n + 2) / (1 - μ)`: near the origin the gradient is bounded below by `μ ‖x‖ ^ (μ - 1)`. For
-`p = ∞` the conclusion is trivial, since `p.toReal = 0`. -/
+/-- *The gradient of Meyers' solution is not {lean}`p`-integrable near the origin for large
+{lean}`p`.* For $`\mu > 0`, if the gradient of $`\|x\|^{\mu - 1} x_0` is {lean}`p`-integrable on a
+neighbourhood of the origin of $`\mathbb{R}^{n+2}`, then $`p (1 - \mu) < n + 2`. For finite
+{lean}`p` and $`\mu < 1` this says $`p < (n + 2) / (1 - \mu)`: near the origin the gradient is
+bounded below by $`\mu \|x\|^{\mu - 1}`. For $`p = \infty` the conclusion is trivial, since
+{lean}`p.toReal = 0`. -/
 theorem toReal_mul_one_sub_lt_of_memLp_gradient_meyersSolution (hμ0 : 0 < μ) {p : ℝ≥0∞}
     {s : Set (EuclideanSpace ℝ (Fin (n + 2)))} (hs : s ∈ 𝓝 0)
     (hmem : MemLp (∇ (meyersSolution μ)) p (volume.restrict s)) :
@@ -810,8 +843,8 @@ theorem toReal_mul_one_sub_lt_of_memLp_gradient_meyersSolution (hμ0 : 0 < μ) {
   push_cast at this
   nlinarith
 
-/-- On a bounded open set, the gradient of Meyers' solution is `p`-integrable when
-`p (1 - μ) < n + 2`: it is bounded by `(1 + |μ - 1|) ‖x‖ ^ (μ - 1)`. -/
+/-- On a bounded open set, the gradient of Meyers' solution is {lean}`p`-integrable when
+$`p (1 - \mu) < n + 2`: it is bounded by $`(1 + |\mu - 1|) \|x\|^{\mu - 1}`. -/
 private theorem memLp_radialCoordGradient {p : ℝ≥0∞}
     (hp0 : p ≠ 0) (hp : p ≠ ∞) {Ω : Opens (EuclideanSpace ℝ (Fin (n + 2)))}
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (n + 2)))))
@@ -835,7 +868,7 @@ private theorem memLp_radialCoordGradient {p : ℝ≥0∞}
     ← Real.mul_rpow (by positivity) (by positivity)]
   exact Real.rpow_le_rpow (norm_nonneg _) (norm_radialCoordGradient_le 0 hx) hpr.le
 
-/-- On a bounded open set, Meyers' solution is bounded, hence `p`-integrable. -/
+/-- On a bounded open set, Meyers' solution is bounded, hence {lean}`p`-integrable. -/
 private theorem memLp_meyersSolution (hμ0 : 0 < μ) {p : ℝ≥0∞}
     {Ω : Opens (EuclideanSpace ℝ (Fin (n + 2)))}
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (n + 2))))) :
@@ -849,10 +882,11 @@ private theorem memLp_meyersSolution (hμ0 : 0 < μ) {p : ℝ≥0∞}
   refine (abs_radialCoord_le 0 x).trans (Real.rpow_le_rpow (norm_nonneg x) ?_ hμ0.le)
   exact (mem_ball_zero_iff.1 (hR hx)).le
 
-/-- **Sobolev integrability of Meyers' solution.** Let `0 < μ`, `1 ≤ p < ∞`, and let
-`Ω ⊆ ℝ^{n+2}` be a bounded open set. If `p (1 - μ) < n + 2`, in particular for every `p` if
-`μ ≥ 1`, then `‖x‖ ^ (μ - 1) x₀` lies in `W^{1,p}(Ω)`: its gradient is bounded by a multiple of
-`‖x‖ ^ (μ - 1)`, which is `p`-integrable near the origin of `ℝ^{n+2}` in this range. -/
+/-- *Sobolev integrability of Meyers' solution.* Let $`0 < \mu`, $`1 \le p < \infty`, and let
+$`\Omega \subseteq \mathbb{R}^{n+2}` be a bounded open set. If $`p (1 - \mu) < n + 2`, in particular
+for every {lean}`p` if $`\mu \ge 1`, then $`\|x\|^{\mu - 1} x_0` lies in $`W^{1,p}(\Omega)`: its
+gradient is bounded by a multiple of $`\|x\|^{\mu - 1}`, which is {lean}`p`-integrable near the
+origin of $`\mathbb{R}^{n+2}` in this range. -/
 theorem exists_w1p_value_ae_eq_meyersSolution (hμ0 : 0 < μ) {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : p ≠ ∞) {Ω : Opens (EuclideanSpace ℝ (Fin (n + 2)))}
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (n + 2)))))
@@ -869,11 +903,12 @@ theorem exists_w1p_value_ae_eq_meyersSolution (hμ0 : 0 < μ) {p : ℝ≥0∞} [
   rw [W1p.value_mk]
   exact hu.coeFn_toLp
 
-/-- **Sobolev integrability of Meyers' solution near the origin.** Let `0 < μ`, `1 ≤ p < ∞`, and
-let `Ω ⊆ ℝ^{n+2}` be a bounded open set containing the origin. Then `‖x‖ ^ (μ - 1) x₀` lies in
-`W^{1,p}(Ω)` exactly when `p (1 - μ) < n + 2`, that is `p < (n + 2) / (1 - μ)` for `μ < 1`, and
-always for `μ ≥ 1`. Its gradient has size comparable to `‖x‖ ^ (μ - 1)`, which is `p`-integrable
-near the origin of `ℝ^{n+2}` exactly in this range. -/
+/-- *Sobolev integrability of Meyers' solution near the origin.* Let $`0 < \mu`,
+$`1 \le p < \infty`, and let $`\Omega \subseteq \mathbb{R}^{n+2}` be a bounded open set containing
+the origin. Then $`\|x\|^{\mu - 1} x_0` lies in $`W^{1,p}(\Omega)` exactly when
+$`p (1 - \mu) < n + 2`, that is $`p < (n + 2) / (1 - \mu)` for $`\mu < 1`, and always for
+$`\mu \ge 1`. Its gradient has size comparable to $`\|x\|^{\mu - 1}`, which is {lean}`p`-integrable
+near the origin of $`\mathbb{R}^{n+2}` exactly in this range. -/
 theorem exists_w1p_value_ae_eq_meyersSolution_iff (hμ0 : 0 < μ) {p : ℝ≥0∞}
     [Fact (1 ≤ p)] (hp : p ≠ ∞) {Ω : Opens (EuclideanSpace ℝ (Fin (n + 2)))}
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (n + 2)))))
@@ -885,14 +920,16 @@ theorem exists_w1p_value_ae_eq_meyersSolution_iff (hμ0 : 0 < μ) {p : ℝ≥0�
   exact toReal_mul_one_sub_lt_of_memLp_gradient_meyersSolution hμ0 (Ω.isOpen.mem_nhds h0)
     ((Lp.memLp (W1p.gradient u)).ae_eq (gradient_ae_eq_gradient_meyersSolution hμ0 u hu))
 
-/-- **Meyers' example: no higher integrability exponent works for all coefficients.** For every
-`p > n + 2` there is `0 < μ < 1` with the following property. For the coefficient
-`a = TauCeti.PDE.meyersCoefficient μ` on `ℝ^{n+2}`, uniformly elliptic with constants
-`μ (μ + n) / (n + 1)` and `1` (`TauCeti.PDE.uniformlyEllipticOn_meyersCoefficient`), and every
-bounded open `Ω ⊆ ℝ^{n+2}` containing the origin, the function `‖x‖ ^ (μ - 1) x₀` lies in `H¹(Ω)`
-and is a weak solution of `div(a ∇u) = 0` there, but does not lie in `W^{1,p}(Ω)`. So in the plane,
-where the range is `p > 2`, the exponent in Meyers' higher integrability theorem for measurable
-coefficients cannot be chosen independently of the ellipticity ratio. -/
+/-- *Meyers' example: no higher integrability exponent works for all coefficients.* For every
+$`p > n + 2` there is $`0 < \mu < 1` with the following property. For the coefficient
+{forward_lean}`a = TauCeti.PDE.meyersCoefficient μ` on $`\mathbb{R}^{n+2}`, uniformly elliptic with
+constants $`\mu (\mu + n) / (n + 1)` and $`1`
+({name}`TauCeti.PDE.uniformlyEllipticOn_meyersCoefficient`), and every bounded open
+$`\Omega \subseteq \mathbb{R}^{n+2}` containing the origin, the function $`\|x\|^{\mu - 1} x_0` lies
+in $`H^1(\Omega)` and is a weak solution of $`\operatorname{div}(a \nabla u) = 0` there, but does
+not lie in $`W^{1,p}(\Omega)`. So in the plane, where the range is $`p > 2`, the exponent in Meyers'
+higher integrability theorem for measurable coefficients cannot be chosen independently of the
+ellipticity ratio. -/
 theorem exists_meyersSolution_not_exists_w1p {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : (n + 2 : ℝ≥0∞) < p) :
     ∃ μ : ℝ, 0 < μ ∧ μ < 1 ∧ ∀ {Ω : Opens (EuclideanSpace ℝ (Fin (n + 2)))},
       Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (n + 2)))) →

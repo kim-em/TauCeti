@@ -8,55 +8,67 @@ module
 public import TauCeti.Analysis.PDE.SeibergWitten.CutoffCurrent
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import Mathlib.Analysis.Calculus.FDeriv.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated covariant derivatives of a section of the trivial line
 
-Let `(a, α)` be an abelian Higgs pair on a real normed space `E`: an imaginary connection form
-`a = i b` on the trivial Hermitian line, with `b` a real one-form, and a section `α : E → ℂ`, with
-covariant derivative `∇_a α = dα + i b α` (`TauCeti.SeibergWitten.covariantDeriv`). The same
-formula `∇_a T = dT + i b ⊗ T` differentiates sections `T` with values in complex multilinear
-maps, and iterating it gives the **iterated covariant derivatives**
+Let $`(a, \alpha)` be an abelian Higgs pair on a real normed space $`E`: an imaginary connection
+form $`a = i b` on the trivial Hermitian line, with $`b` a real one-form, and a section
+$`\alpha : E \to \mathbb{C}`, with covariant derivative $`\nabla_a \alpha = d\alpha + i b \alpha`
+({name}`TauCeti.SeibergWitten.covariantDeriv`). The same formula $`\nabla_a T = dT + i b \otimes T`
+differentiates sections $`T` with values in complex multilinear maps, and iterating it gives the
+*iterated covariant derivatives*
 
-`∇⁰ α = α`,  `∇ⁿ⁺¹ α (v₀, v₁, …, vₙ) = (∇_{v₀} ∇ⁿ α)(v₁, …, vₙ)`
+$`\nabla^0 \alpha = \alpha`,
+$`\nabla^{n+1} \alpha (v_0, v_1, \ldots, v_n) = (\nabla_{v_0} \nabla^n \alpha)(v_1, \ldots, v_n)`
 
-(`TauCeti.SeibergWitten.iteratedCovariantDeriv b α n`), with values in the real multilinear maps
-`E [×n]→L[ℝ] ℂ`, in the convention of Mathlib's `iteratedFDeriv`
-(`iteratedCovariantDeriv_succ_apply`). The first one is the covariant derivative
-(`iteratedCovariantDeriv_one_apply`).
+({forward}`TauCeti.SeibergWitten.iteratedCovariantDeriv`, applied to $`b`, $`\alpha` and $`n`),
+with values in the real multilinear maps from $`E^n` to $`\mathbb{C}` (continuous ones),
+in the convention of Mathlib's {name}`iteratedFDeriv`
+({forward (full := TauCeti.SeibergWitten.iteratedCovariantDeriv_succ_apply)}`iteratedCovariantDeriv_succ_apply`).
+The first one is the covariant derivative
+({forward (full := TauCeti.SeibergWitten.iteratedCovariantDeriv_one_apply)}`iteratedCovariantDeriv_one_apply`).
 
 They are the gauge covariant counterparts of the iterated derivatives: a gauge transformation
-`(b, α) ↦ (b - Im (u⁻¹ du), u α)` by a smooth circle-valued `u` multiplies all of them by `u`
-(`iteratedCovariantDeriv_sub_phaseForm_mul`), so their norms are gauge invariant. Estimates on
-solutions of gauge-invariant equations, such as Taubes's derivative bounds for Seiberg–Witten
-solutions at large parameter, are stated for them.
+$`(b, \alpha) \mapsto (b - \operatorname{Im}(u^{-1}\, du), u \alpha)` by a smooth circle-valued $`u`
+multiplies all of them by $`u`
+({forward (full := TauCeti.SeibergWitten.iteratedCovariantDeriv_sub_phaseForm_mul)}`iteratedCovariantDeriv_sub_phaseForm_mul`),
+so their norms are gauge invariant. Estimates on solutions of gauge-invariant equations, such as
+Taubes's derivative bounds for Seiberg–Witten solutions at large parameter, are stated for them.
 
-Conversely, the iterated derivatives of `α` are controlled by its iterated covariant derivatives
-and the derivatives of the connection form: if `|∇ʲ α| ≤ C` for `j ≤ m` and `|Dⁱ b| ≤ M` for
-`i < m` on a set `s`, then `|Dᵐ α| ≤ K` on `s`, with `K` depending only on `m`, `C` and `M`
-(`exists_norm_iteratedFDeriv_le_of_norm_iteratedCovariantDeriv_le`). The proof differentiates
-`d ∇ʲ α = ∇ʲ⁺¹ α - i b ⊗ ∇ʲ α` and bounds the derivatives of the product by the Leibniz rule.
-In a gauge where the connection form is controlled, such as the radial gauge of
-`TauCeti.Analysis.PDE.SeibergWitten.RadialGauge.Connection`, this turns gauge invariant bounds into
-bounds on the derivatives of the section itself.
+Conversely, the iterated derivatives of $`\alpha` are controlled by its iterated covariant
+derivatives and the derivatives of the connection form: if $`|\nabla^j \alpha| \le C` for $`j \le m`
+and $`|D^i b| \le M` for $`i < m` on a set $`s`, then $`|D^m \alpha| \le K` on $`s`, with $`K`
+depending only on $`m`, $`C` and $`M`
+({forward (full := TauCeti.SeibergWitten.exists_norm_iteratedFDeriv_le_of_norm_iteratedCovariantDeriv_le)}`exists_norm_iteratedFDeriv_le_of_norm_iteratedCovariantDeriv_le`).
+The proof differentiates $`d \nabla^j \alpha = \nabla^{j+1} \alpha - i b \otimes \nabla^j \alpha`
+and bounds the derivatives of the product by the Leibniz rule. In a gauge where the connection form
+is controlled, such as the radial gauge of
+{module -checked}`TauCeti.Analysis.PDE.SeibergWitten.RadialGauge.Connection`, this turns gauge
+invariant bounds into bounds on the derivatives of the section itself.
 
 ## Main definitions
 
-* `TauCeti.SeibergWitten.iteratedCovariantDeriv b α n`: the `n`-th covariant derivative of `α`.
+* {forward}`TauCeti.SeibergWitten.iteratedCovariantDeriv` (applied to $`b`, $`\alpha` and $`n`): the
+  $`n`-th covariant derivative of $`\alpha`.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.iteratedCovariantDeriv_succ_apply`: the recursion
-  `∇ⁿ⁺¹ α (v) = D(∇ⁿ α)(v₀)(tail v) + i b(v₀) ∇ⁿ α (tail v)`.
-* `TauCeti.SeibergWitten.iteratedCovariantDeriv_one_apply`: `∇¹ α (v) = ∇_a α (v₀)`.
-* `TauCeti.SeibergWitten.contDiff_iteratedCovariantDeriv`: regularity.
-* `TauCeti.SeibergWitten.iteratedCovariantDeriv_sub_phaseForm_mul`: gauge covariance.
-* `TauCeti.SeibergWitten.exists_norm_iteratedFDeriv_le_of_norm_iteratedCovariantDeriv_le`:
+* {forward}`TauCeti.SeibergWitten.iteratedCovariantDeriv_succ_apply`: the recursion
+  $`\nabla^{n+1} \alpha (v) = D(\nabla^n \alpha)(v_0)(\operatorname{tail}(v)) + i\, b(v_0)\, \nabla^n \alpha (\operatorname{tail}(v))`.
+* {forward}`TauCeti.SeibergWitten.iteratedCovariantDeriv_one_apply`:
+  $`\nabla^1 \alpha (v) = \nabla_a \alpha (v_0)`.
+* {forward}`TauCeti.SeibergWitten.contDiff_iteratedCovariantDeriv`: regularity.
+* {forward}`TauCeti.SeibergWitten.iteratedCovariantDeriv_sub_phaseForm_mul`: gauge covariance.
+* {forward}`TauCeti.SeibergWitten.exists_norm_iteratedFDeriv_le_of_norm_iteratedCovariantDeriv_le`:
   derivative bounds from covariant derivative bounds.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -72,9 +84,10 @@ namespace TauCeti.SeibergWitten
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {b : E → E [⋀^Fin 1]→L[ℝ] ℝ} {α u : E → ℂ} {x : E}
 
-/-- The iterated covariant derivatives `∇ⁿ α` of a section `α` of the trivial line for the
-imaginary connection form `a = i b`: `∇⁰ α = α` and `∇ⁿ⁺¹ α (v₀, …, vₙ) = (∇_{v₀} ∇ⁿ α)(v₁, …, vₙ)`,
-where `∇_v T = dT(v) + i b(v) T` (`iteratedCovariantDeriv_succ_apply`). -/
+/-- The iterated covariant derivatives $`\nabla^n \alpha` of a section {lean}`α` of the trivial line
+for the imaginary connection form $`a = i b`: $`\nabla^0 \alpha = \alpha` and
+$`\nabla^{n+1} \alpha (v_0, \ldots, v_n) = (\nabla_{v_0} \nabla^n \alpha)(v_1, \ldots, v_n)`, where
+$`\nabla_v T = dT(v) + i\, b(v)\, T` ({forward}`iteratedCovariantDeriv_succ_apply`). -/
 def iteratedCovariantDeriv (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) (α : E → ℂ) :
     (n : ℕ) → E → (E [×n]→L[ℝ] ℂ)
   | 0 => fun x ↦ (continuousMultilinearCurryFin0 ℝ E ℂ).symm (α x)
@@ -87,7 +100,7 @@ theorem iteratedCovariantDeriv_zero_apply (m : Fin 0 → E) :
     iteratedCovariantDeriv b α 0 x m = α x :=
   (rfl)
 
-/-- The zeroth iterated covariant derivative is the section, read as a `0`-multilinear map. -/
+/-- The zeroth iterated covariant derivative is the section, read as a $`0`-multilinear map. -/
 theorem iteratedCovariantDeriv_zero :
     iteratedCovariantDeriv b α 0 = (continuousMultilinearCurryFin0 ℝ E ℂ).symm ∘ α :=
   (rfl)
@@ -97,7 +110,8 @@ theorem norm_iteratedCovariantDeriv_zero : ‖iteratedCovariantDeriv b α 0 x‖
   LinearIsometryEquiv.norm_map _ _
 
 /-- The recursion for the iterated covariant derivatives:
-`∇ⁿ⁺¹ α (v) = D(∇ⁿ α)(v₀)(tail v) + i b(v₀) ∇ⁿ α (tail v)`. -/
+$`\nabla^{n+1} \alpha (v) = D(\nabla^n \alpha)(v_0)(\operatorname{tail}(v)) + i\, b(v_0)\, \nabla^n \alpha (\operatorname{tail}(v))`.
+-/
 theorem iteratedCovariantDeriv_succ_apply {n : ℕ} (m : Fin (n + 1) → E) :
     iteratedCovariantDeriv b α (n + 1) x m =
       fderiv ℝ (iteratedCovariantDeriv b α n) x (m 0) (Fin.tail m) +
@@ -135,8 +149,8 @@ theorem iteratedCovariantDeriv_zero_fun (n : ℕ) :
     ext x m
     simp [iteratedCovariantDeriv_succ_apply, ih]
 
-/-- The iterated covariant derivatives near `x` only depend on the germs at `x` of the connection
-form and of the section. -/
+/-- The iterated covariant derivatives near {lean}`x` only depend on the germs at {lean}`x` of the
+connection form and of the section. -/
 theorem _root_.Filter.EventuallyEq.iteratedCovariantDeriv {b₁ b₂ : E → E [⋀^Fin 1]→L[ℝ] ℝ}
     {α₁ α₂ : E → ℂ} (hb : b₁ =ᶠ[𝓝 x] b₂) (hα : α₁ =ᶠ[𝓝 x] α₂) (n : ℕ) :
     iteratedCovariantDeriv b₁ α₁ n =ᶠ[𝓝 x] iteratedCovariantDeriv b₂ α₂ n := by
@@ -152,7 +166,7 @@ theorem _root_.Filter.EventuallyEq.iteratedCovariantDeriv {b₁ b₂ : E → E [
 
 /-! ### Regularity -/
 
-/-- The operator norm group structure on `E [×n]→L[ℝ] ℂ →L[ℝ] E [×(n + 1)]→L[ℝ] ℂ`, the
+/-- The operator norm group structure on {lean}`E [×n]→L[ℝ] ℂ →L[ℝ] E [×(n + 1)]→L[ℝ] ℂ`, the
 codomain of the bilinear connection term below. Instance synthesis does not find it at the default
 pending depth when it occurs as the codomain of a further continuous linear map, so it is provided
 here as a local instance. -/
@@ -161,14 +175,15 @@ private local instance normedAddCommGroupConnectionTermCodomain (n : ℕ) :
   ContinuousLinearMap.toNormedAddCommGroup
 
 /-- The real normed space structure on the codomain of the connection term, provided locally for
-the same reason as `normedAddCommGroupConnectionTermCodomain`. -/
+the same reason as {name}`normedAddCommGroupConnectionTermCodomain`. -/
 private local instance normedSpaceConnectionTermCodomain (n : ℕ) :
     NormedSpace ℝ ((E [×n]→L[ℝ] ℂ) →L[ℝ] (E [×(n + 1)]→L[ℝ] ℂ)) :=
   ContinuousLinearMap.toNormedSpace
 
 variable (E) in
-/-- The connection term `(ω, S) ↦ i ω ⊗ S` of the covariant derivative, as a bounded bilinear map
-with values in multilinear maps of one more variable: `(ω, S)(v) = i ω(v₀) S(tail v)`. -/
+/-- The connection term $`(\omega, S) \mapsto i \omega \otimes S` of the covariant derivative, as a
+bounded bilinear map with values in multilinear maps of one more variable:
+$`(\omega, S)(v) = i\, \omega(v_0)\, S(\operatorname{tail}(v))`. -/
 private def connectionTerm (n : ℕ) :
     (E [⋀^Fin 1]→L[ℝ] ℝ) →L[ℝ] (E [×n]→L[ℝ] ℂ) →L[ℝ] (E [×(n + 1)]→L[ℝ] ℂ) :=
   LinearMap.mkContinuous₂
@@ -190,8 +205,8 @@ private theorem connectionTerm_apply (n : ℕ) (ω : E [⋀^Fin 1]→L[ℝ] ℝ)
   simp [connectionTerm, ofSubsingletonLIE_symm_apply]
   ring
 
-/-- The `(n + 1)`-th iterated covariant derivative is the derivative of the `n`-th one, uncurried,
-plus the connection term. -/
+/-- The $`(n + 1)`-th iterated covariant derivative is the derivative of the {lean}`n`-th one,
+uncurried, plus the connection term. -/
 private theorem iteratedCovariantDeriv_succ_eq (n : ℕ) :
     iteratedCovariantDeriv b α (n + 1) =
       (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (n + 1) ↦ E) ℂ).symm ∘
@@ -202,8 +217,9 @@ private theorem iteratedCovariantDeriv_succ_eq (n : ℕ) :
   rw [iteratedCovariantDeriv_succ_apply, Pi.add_apply, _root_.add_apply, connectionTerm_apply,
     Function.comp_apply, continuousMultilinearCurryLeftEquiv_symm_apply]
 
-/-- The derivative of the `n`-th iterated covariant derivative is the `(n + 1)`-th one minus the
-connection term, curried in the first variable: `d ∇ⁿ α = ∇ⁿ⁺¹ α - i b ⊗ ∇ⁿ α`. -/
+/-- The derivative of the {lean}`n`-th iterated covariant derivative is the $`(n + 1)`-th one minus
+the connection term, curried in the first variable:
+$`d \nabla^n \alpha = \nabla^{n+1} \alpha - i b \otimes \nabla^n \alpha`. -/
 private theorem fderiv_iteratedCovariantDeriv (n : ℕ) :
     fderiv ℝ (iteratedCovariantDeriv b α n) =
       (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (n + 1) ↦ E) ℂ) ∘
@@ -213,8 +229,8 @@ private theorem fderiv_iteratedCovariantDeriv (n : ℕ) :
   funext y
   simp
 
-/-- The `n`-th iterated covariant derivative of a `C^(n + m)` section for a `C^(n + m - 1)`
-connection form is `Cᵐ`. -/
+/-- The {lean}`n`-th iterated covariant derivative of a $`C^{n + m}` section for a $`C^{n + m - 1}`
+connection form is $`C^m`. -/
 theorem contDiff_iteratedCovariantDeriv {n m : ℕ} (hα : ContDiff ℝ (n + m : ℕ) α)
     (hb : ContDiff ℝ (n + m - 1 : ℕ) b) :
     ContDiff ℝ m (iteratedCovariantDeriv b α n) := by
@@ -238,9 +254,10 @@ theorem contDiff_iteratedCovariantDeriv {n m : ℕ} (hα : ContDiff ℝ (n + m :
 
 /-! ### Gauge covariance -/
 
-/-- **Gauge covariance of the iterated covariant derivatives.** A gauge transformation
-`(b, α) ↦ (b - Im (u⁻¹ du), u α)` by a differentiable circle-valued function `u` multiplies every
-iterated covariant derivative by `u`: `∇ⁿ_{b - Im (u⁻¹ du)} (u α) = u ∇ⁿ_b α`. -/
+/-- *Gauge covariance of the iterated covariant derivatives.* A gauge transformation
+$`(b, \alpha) \mapsto (b - \operatorname{Im}(u^{-1}\, du), u \alpha)` by a differentiable
+circle-valued function {lean}`u` multiplies every iterated covariant derivative by {lean}`u`:
+$`\nabla^n_{b - \operatorname{Im}(u^{-1}\, du)} (u \alpha) = u \nabla^n_b \alpha`. -/
 theorem iteratedCovariantDeriv_sub_phaseForm_mul (hu : ∀ y, ‖u y‖ = 1) (hud : Differentiable ℝ u)
     {n : ℕ} (hα : ContDiff ℝ n α) (hb : ContDiff ℝ (n - 1 : ℕ) b) :
     iteratedCovariantDeriv (b - phaseForm u) (u * α) n =
@@ -266,9 +283,9 @@ theorem iteratedCovariantDeriv_sub_phaseForm_mul (hu : ∀ y, ‖u y‖ = 1) (hu
 
 /-! ### Derivative bounds from covariant derivative bounds -/
 
-/-- Bounds on the iterated covariant derivatives of order at most `m + j` and on the derivatives of
-order less than `m` of the connection form bound the derivatives of order `m` of `∇ʲ α`, with a
-constant depending only on `m`, `j` and the two bounds. -/
+/-- Bounds on the iterated covariant derivatives of order at most $`m + j` and on the derivatives of
+order less than {lean}`m` of the connection form bound the derivatives of order {lean}`m` of
+$`\nabla^j \alpha`, with a constant depending only on {lean}`m`, {lean}`j` and the two bounds. -/
 private theorem exists_norm_iteratedFDeriv_iteratedCovariantDeriv_le (C M : ℝ) (m : ℕ) :
     ∀ j : ℕ, ∃ K, ∀ {s : Set E} {b : E → E [⋀^Fin 1]→L[ℝ] ℝ} {α : E → ℂ},
       ContDiff ℝ (m + j : ℕ) α → ContDiff ℝ (m + j - 1 : ℕ) b →
@@ -315,10 +332,11 @@ private theorem exists_norm_iteratedFDeriv_iteratedCovariantDeriv_le (C M : ℝ)
   · exact hK (m - i) hmi (hα.of_le (by norm_cast; omega)) (hb.of_le (by norm_cast; omega))
       (fun i' hi' ↦ hcov i' (by omega)) (fun i' hi' ↦ hconn i' (by omega)) x hx
 
-/-- **Derivative bounds from covariant derivative bounds.** If on a set `s` the iterated covariant
-derivatives of a `Cᵐ` section `α` of order at most `m` are bounded by `C` and the derivatives of
-order less than `m` of a `C^(m - 1)` connection form `b` are bounded by `M`, then the derivatives
-of order `m` of `α` are bounded on `s` by a constant depending only on `m`, `C` and `M`. -/
+/-- *Derivative bounds from covariant derivative bounds.* If on a set $`s` the iterated covariant
+derivatives of a $`C^m` section $`\alpha` of order at most {lean}`m` are bounded by {lean}`C` and
+the derivatives of order less than {lean}`m` of a $`C^{m - 1}` connection form $`b` are bounded by
+{lean}`M`, then the derivatives of order {lean}`m` of $`\alpha` are bounded on $`s` by a constant
+depending only on {lean}`m`, {lean}`C` and {lean}`M`. -/
 theorem exists_norm_iteratedFDeriv_le_of_norm_iteratedCovariantDeriv_le (C M : ℝ) (m : ℕ) :
     ∃ K, ∀ {s : Set E} {b : E → E [⋀^Fin 1]→L[ℝ] ℝ} {α : E → ℂ},
       ContDiff ℝ m α → ContDiff ℝ (m - 1 : ℕ) b →
@@ -331,11 +349,11 @@ theorem exists_norm_iteratedFDeriv_le_of_norm_iteratedCovariantDeriv_le (C M : �
   rwa [iteratedCovariantDeriv_zero, LinearIsometryEquiv.norm_iteratedFDeriv_comp_left] at this
 
 
-/-- **Bounds for a pair of sections.** Uniform bounds on a set `s` for the iterated covariant
-derivatives of order `m` of two families of sections `f i ∘ y i` and `g i ∘ y i` give one uniform
-bound for the components `![f i, g i] j ∘ y i` of the pair. The pullbacks `y i`, such as the
-blow-up maps `z ↦ x + h • z`, are kept separate so that the conclusion matches families of
-pairs pulled back by them. -/
+/-- *Bounds for a pair of sections.* Uniform bounds on a set {lean}`s` for the iterated covariant
+derivatives of order {lean}`m` of two families of sections $`f i \circ y i` and $`g i \circ y i`
+give one uniform bound for the components {lean}`fun (i : ι) (j : Fin 2) ↦ ![f i, g i] j ∘ y i` of
+the pair. The pullbacks $`y(i)`, such as the blow-up maps $`z \mapsto x + h \cdot z`, are kept
+separate so that the conclusion matches families of pairs pulled back by them. -/
 theorem exists_forall_norm_iteratedCovariantDeriv_vecCons_comp_le {ι : Type*}
     {B : ι → E → E [⋀^Fin 1]→L[ℝ] ℝ} {f g : ι → E → ℂ} {y : ι → E → E} {s : Set E} {m : ℕ}
     (hf : ∃ A, ∀ i, ∀ z ∈ s, ‖iteratedCovariantDeriv (B i) (fun z ↦ f i (y i z)) m z‖ ≤ A)

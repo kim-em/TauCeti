@@ -8,54 +8,62 @@ module
 public import TauCeti.Analysis.PDE.Regularity.HigherOrder
 public import TauCeti.Analysis.Sobolev.Wkp.ContDiffRepresentative
 import TauCeti.MeasureTheory.Function.LocalRepresentative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of weak solutions for smooth coefficients
 
-Let `a` be a uniformly elliptic coefficient field on `Ω` whose entries are smooth on `Ω`, let the
-drift `b` and the mass `c` be smooth on `Ω`, and let `u ∈ H¹(Ω)` be a weak solution of the
-divergence-form equation
+Let $`a` be a uniformly elliptic coefficient field on $`\Omega` whose entries are smooth on
+$`\Omega`, let the drift $`b` and the mass $`c` be smooth on $`\Omega`, and let $`u \in H^1(\Omega)`
+be a weak solution of the divergence-form equation
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟪b, ∇u⟫ + c u = f` in `Ω`,
+$`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u \rangle + c u = f` in $`\Omega`,
 
-meaning `∫_Ω (⟨∇v, a ∇u⟩ + ⟪b, ∇u⟫ v + c u v) = ∫_Ω f v` for every `v ∈ H¹₀(Ω)`, with no
-boundary condition on `u`.
-If, near every point of `Ω`, `f` lies in `W^{k,2}` for every `k` (as it does when `f` is smooth
-on `Ω`), then `u` agrees almost everywhere on `Ω` with a function that is smooth on `Ω`. So a weak
-solution with smooth coefficients and data is, after modification on a null set, a classical
-solution in the interior. No regularity of `∂Ω`, no sign of `c`, no global bound on the derivatives
-of the coefficients, and no global integrability of the derivatives of `f` is assumed.
+meaning
+$`\int_\Omega (\langle \nabla v, a \nabla u \rangle + \langle b, \nabla u \rangle v + c u v) = \int_\Omega f v`
+for every $`v \in H^1_0(\Omega)`, with no boundary condition on $`u`. If, near every point of
+$`\Omega`, $`f` lies in $`W^{k,2}` for every $`k` (as it does when $`f` is smooth on $`\Omega`),
+then $`u` agrees almost everywhere on $`\Omega` with a function that is smooth on $`\Omega`. So a
+weak solution with smooth coefficients and data is, after modification on a null set, a classical
+solution in the interior. No regularity of $`\partial\Omega`, no sign of $`c`, no global bound on
+the derivatives of the coefficients, and no global integrability of the derivatives of $`f` is
+assumed.
 
-The proof is local. Near a point of `Ω`, the restriction of `u` to a small ball `W` solves the
-equation on `W` (`TauCeti.PDE.energyFormH1_restrictL_eq_setIntegral`), with data in every
-`W^{k,2}(W)`. Interior `H^{k+2}` regularity
-(`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_contDiffOn`) then puts `u` in
-every `W^{m,2}(B)` for the concentric ball `B` of half the radius, and the interior Sobolev
-embedding (`TauCeti.exists_contDiffOn_ae_eq_of_forall_wkp`) makes `u` smooth on `B`. The smooth
-representatives on these balls glue to one on `Ω` (`TauCeti.exists_contDiffOn_ae_eq_of_locally`).
+The proof is local. Near a point of $`\Omega`, the restriction of $`u` to a small ball $`W` solves
+the equation on $`W` ({name}`TauCeti.PDE.energyFormH1_restrictL_eq_setIntegral`), with data in every
+$`W^{k,2}(W)`. Interior $`H^{k+2}` regularity
+({name}`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_contDiffOn`) then puts
+$`u` in every $`W^{m,2}(B)` for the concentric ball $`B` of half the radius, and the interior
+Sobolev embedding ({name}`TauCeti.exists_contDiffOn_ae_eq_of_forall_wkp`) makes $`u` smooth on $`B`.
+The smooth representatives on these balls glue to one on $`\Omega`
+({name}`TauCeti.exists_contDiffOn_ae_eq_of_locally`).
 
-A weak solution of the Dirichlet problem (`TauCeti.PDE.IsWeakSolutionDirichlet`) satisfies the
-hypothesis by `TauCeti.PDE.isWeakSolutionDirichlet_iff`. With `a = 1` this covers the Poisson
-problem `-Δu = f`, whose weak solution on a domain contained in a ball exists and is unique by
-`TauCeti.PDE.existsUnique_isWeakSolutionDirichlet_laplacian_of_subset_ball`.
+A weak solution of the Dirichlet problem ({name}`TauCeti.PDE.IsWeakSolutionDirichlet`) satisfies the
+hypothesis by {name}`TauCeti.PDE.isWeakSolutionDirichlet_iff`. With $`a = 1` this covers the Poisson
+problem $`-\Delta u = f`, whose weak solution on a domain contained in a ball exists and is unique
+by
+{name (scope := "TauCeti.Analysis.PDE.DirichletProblem.Poincare")}`TauCeti.PDE.existsUnique_isWeakSolutionDirichlet_laplacian_of_subset_ball`.
 
-The statements are for Lebesgue measure `volume`, the measure of the Sobolev embedding.
+The statements are for Lebesgue measure {name (full := MeasureTheory.MeasureSpace.volume)}`volume`,
+the measure of the Sobolev embedding.
 
 ## Main results
 
-* `TauCeti.PDE.UniformlyEllipticOn.exists_contDiffOn_ae_eq_of_contDiffOn`: for smooth
-  coefficients, a weak solution whose data lies locally in every `W^{k,2}` has a representative
-  smooth on `Ω`.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_contDiffOn_ae_eq_of_energyFormH1_eq_mul_inner`: for
-  smooth coefficients, eigenfunctions, such as those of the Dirichlet spectrum, are smooth inside
-  `Ω`.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_contDiffOn_ae_eq`: the constant-coefficient case.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_contDiffOn_ae_eq_of_contDiffOn`: for smooth
+  coefficients, a weak solution whose data lies locally in every $`W^{k,2}` has a representative
+  smooth on $`\Omega`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_contDiffOn_ae_eq_of_energyFormH1_eq_mul_inner`:
+  for smooth coefficients, eigenfunctions, such as those of the Dirichlet spectrum, are smooth
+  inside $`\Omega`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_contDiffOn_ae_eq`: the constant-coefficient case.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §6.3.1, Theorem 3 (infinite
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §6.3.1, Theorem 3 (infinite
   differentiability in the interior).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Corollary 8.11.
 -/
 
@@ -70,18 +78,19 @@ namespace PDE
 
 variable {ι : Type*} [Fintype ι] {Omega : Opens (EuclideanSpace ℝ ι)} {A : Matrix ι ι ℝ}
 
-/-- **Interior smoothness for smooth coefficients.** Let `a` be uniformly elliptic on `Ω`, with
-entries smooth on `Ω`, let the drift `b` and the mass `c` be smooth on `Ω`, let `f` lie in
-`W^{k,2}` of a neighbourhood of each point of `Ω` for every `k`, and let `u ∈ H¹(Ω)` be a weak
-solution of
+/-- *Interior smoothness for smooth coefficients.* Let {lean}`a` be uniformly elliptic on $`\Omega`,
+with entries smooth on $`\Omega`, let the drift {lean}`b` and the mass {lean}`c` be smooth on
+$`\Omega`, let {lean}`f` lie in $`W^{k,2}` of a neighbourhood of each point of $`\Omega` for every
+$`k`, and let $`u \in H^1(\Omega)` be a weak solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟪b, ∇u⟫ + c u = f` in `Ω`,
+$`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u \rangle + c u = f` in $`\Omega`,
 
-in the sense that `∫_Ω (⟨∇v, a ∇u⟩ + ⟪b, ∇u⟫ v + c u v) = ∫_Ω f v` for every `v ∈ H¹₀(Ω)`,
-with no boundary condition on `u`. Then `u` agrees almost everywhere on `Ω` with a function
-smooth on `Ω`.
+in the sense that
+$`\int_\Omega (\langle \nabla v, a \nabla u \rangle + \langle b, \nabla u \rangle v + c u v) = \int_\Omega f v`
+for every $`v \in H^1_0(\Omega)`, with no boundary condition on {lean}`u`. Then {lean}`u` agrees
+almost everywhere on $`\Omega` with a function smooth on $`\Omega`.
 
-No regularity of `∂Ω` and no sign of `c` is assumed. -/
+No regularity of $`\partial\Omega` and no sign of {lean}`c` is assumed. -/
 theorem UniformlyEllipticOn.exists_contDiffOn_ae_eq_of_contDiffOn [DecidableEq ι]
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
     (ha : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -138,16 +147,19 @@ theorem UniformlyEllipticOn.exists_contDiffOn_ae_eq_of_contDiffOn [DecidableEq �
   exact ⟨B, isOpen_ball.mem_nhds (mem_ball_self (half_pos hR)), g, hg, hug⟩
 
 open scoped InnerProductSpace in
-/-- **Eigenfunctions are smooth in the interior.** Let `a` be uniformly elliptic on `Ω`, with
-entries smooth on `Ω`, let the drift `b` and the mass `c` be smooth on `Ω`, with the energy density
-of `(a, b, c)` essentially bounded on `Ω`, and let `u ∈ H¹(Ω)` satisfy
-`a(u, v) = κ ⟪u, v⟫_{L²(Ω)}` for every `v ∈ H¹₀(Ω)`, that is,
+/-- *Eigenfunctions are smooth in the interior.* Let {lean}`a` be uniformly elliptic on $`\Omega`,
+with entries smooth on $`\Omega`, let the drift {lean}`b` and the mass {lean}`c` be smooth on
+$`\Omega`, with the energy density of $`(a, b, c)` essentially bounded on $`\Omega`, and let
+$`u \in H^1(\Omega)` satisfy $`a(u, v) = \kappa \langle u, v \rangle_{L^2(\Omega)}` for every
+$`v \in H^1_0(\Omega)`, that is,
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟪b, ∇u⟫ + c u = κ u` weakly in `Ω`.
+$`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u \rangle + c u = \kappa u` weakly in
+$`\Omega`.
 
-Then `u` agrees almost everywhere on `Ω` with a function smooth on `Ω`. No boundary condition is
-used, so in particular every eigenfunction of a Dirichlet eigenvalue
-(`TauCeti.PDE.IsDirichletEigenvalue`) is smooth inside `Ω`. -/
+Then {lean}`u` agrees almost everywhere on $`\Omega` with a function smooth on $`\Omega`. No
+boundary condition is used, so in particular every eigenfunction of a Dirichlet eigenvalue
+({name (scope := "TauCeti.Analysis.PDE.Spectrum.Basic")}`TauCeti.PDE.IsDirichletEigenvalue`) is
+smooth inside $`\Omega`. -/
 theorem UniformlyEllipticOn.exists_contDiffOn_ae_eq_of_energyFormH1_eq_mul_inner [DecidableEq ι]
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
     (ha : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -170,16 +182,18 @@ theorem UniformlyEllipticOn.exists_contDiffOn_ae_eq_of_energyFormH1_eq_mul_inner
   · rw [energyFormH1_mass_sub_const hcoeff, hu, sub_self]
     simp
 
-/-- **Interior smoothness for a constant principal coefficient.** Let `A` be a constant, uniformly
-elliptic matrix, let the drift `b` and the mass `c` be smooth on `Ω`, let `f` lie in `W^{k,2}`
-of a neighbourhood of each point of `Ω` for every `k`, and let `u ∈ H¹(Ω)` be a weak solution of
+/-- *Interior smoothness for a constant principal coefficient.* Let {lean}`A` be a constant,
+uniformly elliptic matrix, let the drift {lean}`b` and the mass {lean}`c` be smooth on $`\Omega`,
+let {lean}`f` lie in $`W^{k,2}` of a neighbourhood of each point of $`\Omega` for every $`k`, and
+let $`u \in H^1(\Omega)` be a weak solution of
 
-`-∂ᵢ(Aⁱʲ ∂ⱼu) + ⟪b, ∇u⟫ + c u = f` in `Ω`,
+$`-\partial_i(A^{ij} \partial_j u) + \langle b, \nabla u \rangle + c u = f` in $`\Omega`,
 
-in the sense that `∫_Ω (⟨∇v, A ∇u⟩ + ⟪b, ∇u⟫ v + c u v) = ∫_Ω f v` for every `v ∈ H¹₀(Ω)`,
-with no boundary condition on `u`. Then `u` agrees almost everywhere on `Ω` with a function
-smooth on `Ω`. This is the constant case of
-`TauCeti.PDE.UniformlyEllipticOn.exists_contDiffOn_ae_eq_of_contDiffOn`. -/
+in the sense that
+$`\int_\Omega (\langle \nabla v, A \nabla u \rangle + \langle b, \nabla u \rangle v + c u v) = \int_\Omega f v`
+for every $`v \in H^1_0(\Omega)`, with no boundary condition on {lean}`u`. Then {lean}`u` agrees
+almost everywhere on $`\Omega` with a function smooth on $`\Omega`. This is the constant case of
+{name}`TauCeti.PDE.UniformlyEllipticOn.exists_contDiffOn_ae_eq_of_contDiffOn`. -/
 theorem UniformlyEllipticOn.exists_contDiffOn_ae_eq {lam : ℝ} (hlam : 0 < lam)
     (hA : ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ dotProduct ξ (Matrix.mulVec A ξ))
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : EuclideanSpace ℝ ι → ℝ}

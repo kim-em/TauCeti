@@ -12,60 +12,74 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Riesz
 public import TauCeti.LinearAlgebra.Determinant.Line
 import TauCeti.Geometry.Manifold.Riemannian.Codifferential.Symbol
 import TauCeti.Geometry.Manifold.Riemannian.DegreeOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Atiyah–Hitchin–Singer deformation operator and symbol commutator
 
-On an oriented Riemannian four-manifold `(M, g, o)`, the gauge-fixed linearization of the
+On an oriented Riemannian four-manifold $`(M, g, o)`, the gauge-fixed linearization of the
 anti-self-dual equations is the first-order Atiyah–Hitchin–Singer operator
 
-`δ₀ : Ω¹(M) → Ω⁰(M) ⊕ Ω⁺(M)`,   `δ₀(a) = (-d*a, √2 (da)⁺)`.
+$`\delta_0 : \Omega^1(M) \to \Omega^0(M) \oplus \Omega^+(M)`,
+$`\delta_0(a) = (-d^{*} a, \sqrt{2}\,(da)^{+})`.
 
-With the `√2` normalization on the self-dual two-forms `Ω⁺(M)`, the principal symbol of `δ₀` at a
-covector `ξ` is `‖ξ‖` times a linear isometry `T_x M → ℝ ⊕ Λ⁺_x`
-(`TauCeti.SeibergWitten.deformationSymbol_fst_sq_add_norm_snd_sq`) and becomes `(J, J′)`-complex
-linear whenever `J` is an orthogonal almost complex structure inducing `o`.
+With the $`\sqrt{2}` normalization on the self-dual two-forms $`\Omega^+(M)`, the principal symbol
+of $`\delta_0` at a covector $`\xi` is $`\|\xi\|` times a linear isometry
+$`T_x M \to \mathbb{R} \oplus \Lambda^+_x`
+({name}`TauCeti.SeibergWitten.deformationSymbol_fst_sq_add_norm_snd_sq`) and becomes
+$`(J, J')`-complex linear whenever $`J` is an orthogonal almost complex structure inducing $`o`.
 
-This file defines `δ₀` on smooth differential forms and proves two foundational bridges:
+This file defines $`\delta_0` on smooth differential forms and proves two foundational bridges:
 
-1. **Determinant line equivalence with `abelianDeformationOperator`:** the diagonal target rescaling
-   `(g, η) ↦ (2 g, (√2 / 2) η)` (`TauCeti.SeibergWitten.deformationTargetRescale`) intertwines `δ₀`
-   with the Seiberg–Witten abelian deformation operator `T(a) = (-2 d*a, (da)⁺)`, inducing a
-   canonical linear equivalence of determinant lines
-   `asdDeformationDetLineEquiv : δ₀.detLine ≃ₗ[ℝ] T.detLine`.
-2. **Principal symbol via the `C^∞(M)`-commutator:** for any smooth function `f ∈ Ω⁰(M)` and smooth
-   one-form `a ∈ Ω¹(M)`, the commutator `δ₀(a ∧ f) - δ₀(a) ∧ f` evaluates at `x : M` to the
-   pointwise algebraic symbol `deformationSymbol (o.orientationAt x) _ (df_x)♯ (a_x)♯`
-   (`TauCeti.SeibergWitten.asdDeformationOperator_commutator_eq_deformationSymbol`).
+1. *Determinant line equivalence with {name}`TauCeti.SeibergWitten.abelianDeformationOperator`:* the
+   diagonal target rescaling $`(g, \eta) \mapsto (2 g, (\sqrt{2} / 2) \eta)`
+   ({forward}`TauCeti.SeibergWitten.deformationTargetRescale`) intertwines $`\delta_0` with the
+   Seiberg–Witten abelian deformation operator $`T(a) = (-2\, d^{*} a, (da)^{+})`, inducing a
+   canonical $`\mathbb{R}`-linear equivalence of determinant lines
+   {forward}`TauCeti.SeibergWitten.asdDeformationDetLineEquiv`, from
+   $`\operatorname{detLine}(\delta_0)` to $`\operatorname{detLine}(T)`.
+2. *Principal symbol via the $`C^{\infty}(M)`-commutator:* for any smooth function
+   $`f \in \Omega^0(M)` and smooth one-form $`a \in \Omega^1(M)`, the commutator
+   $`\delta_0(a \land f) - \delta_0(a) \land f` evaluates at $`x : M` to the pointwise algebraic
+   symbol {name}`TauCeti.SeibergWitten.deformationSymbol` for the orientation
+   {name}`TauCeti.Manifold.Orientation.orientationAt` of $`T_x M`, applied to $`(df_x)^{\sharp}` and
+   $`(a_x)^{\sharp}`
+   ({forward}`TauCeti.SeibergWitten.asdDeformationOperator_commutator_eq_deformationSymbol`).
 
 ## Main definitions
 
-* `TauCeti.SeibergWitten.asdDeformationOperator`: the operator `δ₀(a) = (-d*a, √2 (da)⁺)`.
-* `TauCeti.SeibergWitten.deformationTargetRescale`,
-  `TauCeti.SeibergWitten.asdDeformationDetLineEquiv`: target rescaling intertwining `δ₀` with
-  `abelianDeformationOperator` and the induced isomorphism of determinant lines.
-* `TauCeti.SeibergWitten.deformationTargetMulRight`: right multiplication by `f ∈ Ω⁰(M)` on
-  `Ω⁰(M) × Ω⁺(M)`.
+* {forward}`TauCeti.SeibergWitten.asdDeformationOperator`: the operator
+  $`\delta_0(a) = (-d^{*} a, \sqrt{2}\,(da)^{+})`.
+* {forward}`TauCeti.SeibergWitten.deformationTargetRescale`,
+  {forward}`TauCeti.SeibergWitten.asdDeformationDetLineEquiv`: target rescaling intertwining
+  $`\delta_0` with {name}`TauCeti.SeibergWitten.abelianDeformationOperator` and the induced
+  isomorphism of determinant lines.
+* {forward}`TauCeti.SeibergWitten.deformationTargetMulRight`: right multiplication by
+  $`f \in \Omega^0(M)` on $`\Omega^0(M) \times \Omega^+(M)`.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.deformationTargetRescale_comp_asdDeformationOperator`,
-  `TauCeti.SeibergWitten.asdDeformationDetLineEquiv_def`:
-  `deformationTargetRescale ∘ δ₀ = abelianDeformationOperator` and the induced determinant-line
-  transport.
-* `TauCeti.SeibergWitten.ker_asdDeformationOperator`: on a closed oriented four-manifold,
-  `ker δ₀ = ker d ⊓ ker d*`.
-* `TauCeti.SeibergWitten.asdDeformationOperator_commutator_eq_deformationSymbol`: the commutator of
-  `δ₀` with `· ∧ f` computes `deformationSymbol` fibrewise.
-* `TauCeti.SeibergWitten.abelianDeformationOperator_commutator_eq_abelianDeformationSymbol`:
-  the commutator with `· ∧ f` at `x` equals `Orientation.abelianDeformationSymbol` at `(df)ₓ`
-  applied to `aₓ`, using the Riesz and `alternatingFormEquiv` identifications.
+* {forward}`TauCeti.SeibergWitten.deformationTargetRescale_comp_asdDeformationOperator`,
+  {forward}`TauCeti.SeibergWitten.asdDeformationDetLineEquiv_def`:
+  $`\operatorname{deformationTargetRescale} \circ \delta_0 = \operatorname{abelianDeformationOperator}`
+  and the induced determinant-line transport.
+* {forward}`TauCeti.SeibergWitten.ker_asdDeformationOperator`: on a closed oriented four-manifold,
+  $`\ker \delta_0 = \ker d \sqcap \ker d^*`.
+* {forward}`TauCeti.SeibergWitten.asdDeformationOperator_commutator_eq_deformationSymbol`: the
+  commutator of $`\delta_0` with $`\cdot \land f` computes
+  {name}`TauCeti.SeibergWitten.deformationSymbol` fibrewise.
+* {forward}`TauCeti.SeibergWitten.abelianDeformationOperator_commutator_eq_abelianDeformationSymbol`:
+  the commutator with $`\cdot \land f` at $`x` equals {name}`Orientation.abelianDeformationSymbol`
+  at $`(df)_x` applied to $`a_x`, using the Riesz and
+  {forward_lean (ns := TauCeti.SeibergWitten)}`alternatingFormEquiv` identifications.
 
 ## References
 
-* S. K. Donaldson and P. B. Kronheimer, *The Geometry of Four-Manifolds*, Oxford University Press,
+* S. K. Donaldson and P. B. Kronheimer, _The Geometry of Four-Manifolds_, Oxford University Press,
   1990.
-* C. H. Taubes, *SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves*, J. Amer.
+* C. H. Taubes, _SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves_, J. Amer.
   Math. Soc. 9 (1996), 845–918, §1–2.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996.
@@ -80,7 +94,7 @@ open scoped Manifold ContDiff RealInnerProductSpace
 
 namespace TauCeti.SeibergWitten
 
-/-! ### The Atiyah–Hitchin–Singer operator `δ₀` and its determinant line -/
+/-! ### The Atiyah–Hitchin–Singer operator $`\delta_0` and its determinant line -/
 
 section ASDDeformation
 
@@ -94,11 +108,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   (o : Manifold.Orientation I M (Fin (2 + 2)))
 
-/-- **Taubes's Atiyah–Hitchin–Singer deformation operator** `δ₀(a) = (-d*a, √2 (da)⁺)` on an
-oriented Riemannian four-manifold, mapping smooth one-forms to pairs of a smooth zero-form and a
-smooth self-dual two-form. With the `√2` normalization on `Ω⁺`, its principal symbol is an isometry
-up to `‖ξ‖` and intertwines the domain and target almost complex structures of a compatible
-almost-Kähler metric. -/
+/-- *Taubes's Atiyah–Hitchin–Singer deformation operator*
+$`\delta_0(a) = (-d^{*} a, \sqrt{2}\,(da)^{+})` on an oriented Riemannian four-manifold, mapping
+smooth one-forms to pairs of a smooth zero-form and a smooth self-dual two-form. With the
+$`\sqrt{2}` normalization on $`\Omega^+`, its principal symbol is an isometry up to $`\|\xi\|` and
+intertwines the domain and target almost complex structures of a compatible almost-Kähler metric. -/
 def asdDeformationOperator :
     SmoothForm I M ℝ 1 →ₗ[ℝ] SmoothForm I M ℝ 0 × SmoothForm.selfDualForms (I := I) (M := M) o :=
   (-SmoothForm.codifferential o (show 0 + 1 + 3 = 2 + 2 from rfl)).prod
@@ -106,22 +120,23 @@ def asdDeformationOperator :
       rw [LinearMap.smul_apply, LinearMap.comp_apply]
       exact Submodule.smul_mem _ _ (SmoothForm.selfDualPart_mem_selfDualForms o even_two _))
 
-/-- The function component of `δ₀(a)` is `-d*a`. -/
+/-- The function component of $`\delta_0(a)` is $`-d\cdot a`. -/
 @[simp]
 theorem asdDeformationOperator_apply_fst (a : SmoothForm I M ℝ 1) :
     (asdDeformationOperator o a).1 =
       -SmoothForm.codifferential o (show 0 + 1 + 3 = 2 + 2 from rfl) a :=
   (rfl)
 
-/-- The self-dual two-form component of `δ₀(a)` is `√2 (da)⁺`. -/
+/-- The self-dual two-form component of $`\delta_0(a)` is $`\sqrt{2} (da)^+`. -/
 @[simp]
 theorem coe_asdDeformationOperator_apply_snd (a : SmoothForm I M ℝ 1) :
     ((asdDeformationOperator o a).2 : SmoothForm I M ℝ 2) =
       √2 • SmoothForm.selfDualPart o (mextDerivₗ I 1 a) :=
   (rfl)
 
-/-- The diagonal target rescaling `(g, η) ↦ (2 g, (√2 / 2) η)` intertwining `δ₀` with the
-Seiberg–Witten `abelianDeformationOperator` `T(a) = (-2 d*a, (da)⁺)`. -/
+/-- The diagonal target rescaling $`(g, \eta) \mapsto (2 g, (\sqrt{2} / 2) \eta)` intertwining
+$`\delta_0` with the Seiberg–Witten {name}`abelianDeformationOperator`
+$`T(a) = (-2\, d^{*} a, (da)^{+})`. -/
 def deformationTargetRescale :
     (SmoothForm I M ℝ 0 × SmoothForm.selfDualForms (I := I) (M := M) o) ≃ₗ[ℝ]
       (SmoothForm I M ℝ 0 × SmoothForm.selfDualForms (I := I) (M := M) o) :=
@@ -155,8 +170,8 @@ theorem coe_deformationTargetRescale_symm_apply_snd
       √2 • (p.2 : SmoothForm I M ℝ 2) :=
   (rfl)
 
-/-- **Target rescaling intertwines `δ₀` with `abelianDeformationOperator`:**
-`deformationTargetRescale ∘ δ₀ = T`. -/
+/-- *Target rescaling intertwines $`\delta_0` with {name}`abelianDeformationOperator`:*
+$`\operatorname{deformationTargetRescale} \circ \delta_0 = T`. -/
 theorem deformationTargetRescale_comp_asdDeformationOperator :
     (deformationTargetRescale o).toLinearMap ∘ₗ asdDeformationOperator o =
       abelianDeformationOperator o := by
@@ -171,8 +186,9 @@ theorem deformationTargetRescale_comp_asdDeformationOperator :
       coe_asdDeformationOperator_apply_snd, coe_abelianDeformationOperator_apply_snd, smul_smul,
       sqrt_two_div_two_mul_sqrt_two, one_smul]
 
-/-- **Canonical isomorphism of determinant lines** between `δ₀` and `abelianDeformationOperator`,
-induced by the identity on `Ω¹(M)` and `deformationTargetRescale` on `Ω⁰(M) × Ω⁺(M)`. -/
+/-- *Canonical isomorphism of determinant lines* between $`\delta_0` and
+{name}`abelianDeformationOperator`, induced by the identity on $`\Omega^1(M)` and
+{name}`deformationTargetRescale` on $`\Omega^0(M) \times \Omega^+(M)`. -/
 def asdDeformationDetLineEquiv :
     (asdDeformationOperator o).detLine ≃ₗ[ℝ] (abelianDeformationOperator o).detLine :=
   LinearMap.detLineCongr (asdDeformationOperator o) (LinearEquiv.refl ℝ _)
@@ -180,8 +196,8 @@ def asdDeformationDetLineEquiv :
     (by rw [LinearEquiv.refl_toLinearMap, LinearMap.comp_id,
       deformationTargetRescale_comp_asdDeformationOperator])
 
-/-- Unfolding `asdDeformationDetLineEquiv` as determinant-line transport along the identity on
-`Ω¹(M)` and `deformationTargetRescale` on `Ω⁰(M) × Ω⁺(M)`. -/
+/-- Unfolding {name}`asdDeformationDetLineEquiv` as determinant-line transport along the identity on
+$`\Omega^1(M)` and {name}`deformationTargetRescale` on $`\Omega^0(M) \times \Omega^+(M)`. -/
 theorem asdDeformationDetLineEquiv_def :
     asdDeformationDetLineEquiv o =
       LinearMap.detLineCongr (asdDeformationOperator o) (LinearEquiv.refl ℝ _)
@@ -194,8 +210,8 @@ section ClosedManifold
 
 variable [CompactSpace M] [BoundarylessManifold I M] [T2Space M]
 
-/-- On a closed oriented Riemannian four-manifold, `δ₀(a) = (-d*a, √2 (da)⁺)` vanishes if and only
-if `a` is closed and coclosed. -/
+/-- On a closed oriented Riemannian four-manifold, $`\delta_0(a) = (-d^{*} a, \sqrt{2}\,(da)^{+})`
+vanishes if and only if {lean}`a` is closed and coclosed. -/
 theorem asdDeformationOperator_eq_zero_iff (a : SmoothForm I M ℝ 1) :
     asdDeformationOperator o a = 0 ↔
       mextDerivₗ I 1 a = 0 ∧
@@ -204,7 +220,8 @@ theorem asdDeformationOperator_eq_zero_iff (a : SmoothForm I M ℝ 1) :
     ← deformationTargetRescale_comp_asdDeformationOperator o, LinearMap.comp_apply,
     LinearEquiv.coe_toLinearMap, LinearEquiv.map_eq_zero_iff]
 
-/-- On a closed oriented Riemannian four-manifold, `ker δ₀ = ker T = ker d ⊓ ker d*`. -/
+/-- On a closed oriented Riemannian four-manifold,
+$`\ker \delta_0 = \ker T = \ker d \sqcap \ker d^*`. -/
 theorem ker_asdDeformationOperator :
     LinearMap.ker (asdDeformationOperator o) =
       LinearMap.ker (mextDerivₗ I (F := ℝ) 1) ⊓
@@ -216,7 +233,7 @@ end ClosedManifold
 
 end ASDDeformation
 
-/-! ### `C^∞(M)`-commutator and identification with `deformationSymbol` -/
+/-! ### $`C^{\infty}(M)`-commutator and identification with {name}`deformationSymbol` -/
 
 section SymbolCommutator
 
@@ -227,8 +244,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   (o : Manifold.Orientation I M (Fin (2 + 2)))
 
-/-- Right multiplication `(g, η) ↦ (g ∧ f, η ∧ f)` by a smooth function `f ∈ Ω⁰(M)` on the target
-`Ω⁰(M) × Ω⁺(M)` of the deformation operator. -/
+/-- Right multiplication $`(g, \eta) \mapsto (g \land f, \eta \land f)` by a smooth function
+$`f \in \Omega^0(M)` on the target $`\Omega^0(M) \times \Omega^+(M)` of the deformation operator. -/
 def deformationTargetMulRight (f : SmoothForm I M ℝ 0) :
     Module.End ℝ (SmoothForm I M ℝ 0 × SmoothForm.selfDualForms (I := I) (M := M) o) :=
   (SmoothForm.wedge.flip f).prodMap <|
@@ -260,7 +277,8 @@ theorem deformationTargetMulRight_rescale (f : SmoothForm I M ℝ 0)
   · simp only [coe_deformationTargetMulRight_apply_snd, coe_deformationTargetRescale_apply_snd,
       SmoothForm.wedge.map_smul, LinearMap.smul_apply]
 
-/-- **Function component of `[δ₀, · ∧ f]`:** `-d*(a ∧ f) - (-d*a) ∧ f = ⟨df, a⟩` at every point. -/
+/-- *Function component of $`[\delta_0, \cdot \land f]`:*
+$`-d\cdot(a \land f) - (-d\cdot a) \land f = \langle df, a\rangle` at every point. -/
 theorem asdDeformationOperator_wedge_sub_fst_apply (a : SmoothForm I M ℝ 1)
     (f : SmoothForm I M ℝ 0) (x : M) (u : Fin 0 → TangentSpace I x) :
     ((asdDeformationOperator o (SmoothForm.wedge a f) -
@@ -298,8 +316,8 @@ theorem asdDeformationOperator_wedge_sub_fst_apply (a : SmoothForm I M ℝ 1)
   simp only [g, ContMDiffMap.coeFn_mk]
   ring
 
-/-- **Self-dual two-form component of `[δ₀, · ∧ f]`:**
-`√2 (d(a ∧ f))⁺ - √2 (da)⁺ ∧ f = √2 (df ∧ a)⁺`. -/
+/-- *Self-dual two-form component of $`[\delta_0, \cdot \land f]`:*
+$`\sqrt{2} (d(a \land f))^+ - \sqrt{2} (da)^+ \land f = \sqrt{2} (df \land a)^+`. -/
 theorem coe_asdDeformationOperator_wedge_sub_snd (a : SmoothForm I M ℝ 1)
     (f : SmoothForm I M ℝ 0) :
     ((asdDeformationOperator o (SmoothForm.wedge a f) -
@@ -321,10 +339,12 @@ theorem coe_asdDeformationOperator_wedge_sub_snd (a : SmoothForm I M ℝ 1)
     SmoothForm.selfDualPart_wedge_zero_right, SmoothForm.wedge.map_smul, LinearMap.smul_apply,
     add_sub_cancel_left]
 
-/-- **The `C^∞(M)`-commutator of `δ₀` computes `deformationSymbol` fibrewise:** at every `x : M`,
-reading `(df)_x` and `a_x` as tangent vectors via `Riemannian.Tensor.rieszDual` and two-forms as
-bivectors via `(alternatingFormEquiv (TangentSpace I x) 2).symm`, the commutator
-`δ₀(a ∧ f) - δ₀(a) ∧ f` equals `deformationSymbol (o.orientationAt x) _ (df_x)♯ (a_x)♯`. -/
+/-- *The $`C^{\infty}(M)`-commutator of $`\delta_0` computes {name}`deformationSymbol` fibrewise:*
+at every $`x : M`, reading $`(df)_x` and $`a_x` as tangent vectors via
+{name}`Riemannian.Tensor.rieszDual` and two-forms as bivectors via
+{lean}`(alternatingFormEquiv (TangentSpace I x) 2).symm`, the commutator
+$`\delta_0(a \land f) - \delta_0(a) \land f` equals {name}`deformationSymbol` for the
+orientation {lean}`o.orientationAt x`, applied to $`(df_x)^{\sharp}` and $`(a_x)^{\sharp}`. -/
 theorem asdDeformationOperator_commutator_eq_deformationSymbol (a : SmoothForm I M ℝ 1)
     (f : SmoothForm I M ℝ 0) (x : M) :
     (letI := o.fact_finrank_tangentSpace x
@@ -362,9 +382,9 @@ theorem asdDeformationOperator_commutator_eq_deformationSymbol (a : SmoothForm I
       SmoothForm.alternatingFormEquiv_symm_selfDualPart, hzv, smul_smul, ← div_eq_mul_inv,
       deformationSymbol_apply_snd]
 
-/-- The commutator of `abelianDeformationOperator` with multiplication by `f` computes
-`abelianDeformationSymbol` at `(df)ₓ` applied to `aₓ`, using the Riesz identification for
-one-forms and `alternatingFormEquiv` for two-forms. -/
+/-- The commutator of {name}`abelianDeformationOperator` with multiplication by {lean}`f` computes
+{name}`Orientation.abelianDeformationSymbol` at $`(df)_x` applied to $`a_x`, using the Riesz
+identification for one-forms and {name}`alternatingFormEquiv` for two-forms. -/
 theorem abelianDeformationOperator_commutator_eq_abelianDeformationSymbol
     (a : SmoothForm I M ℝ 1)
     (f : SmoothForm I M ℝ 0) (x : M) :

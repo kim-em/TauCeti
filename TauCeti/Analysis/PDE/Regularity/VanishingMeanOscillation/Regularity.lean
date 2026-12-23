@@ -21,78 +21,89 @@ import TauCeti.Analysis.Sobolev.W1p.Convex
 import TauCeti.MeasureTheory.Function.Lp.ApproximateIdentity.Basic
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Interior `W^{1,p}` regularity for coefficients of vanishing mean oscillation
+# Interior $`W^{1,p}` regularity for coefficients of vanishing mean oscillation
 
-Let `a` be a measurable coefficient matrix on `ℝ^{n+1}`, uniformly elliptic with constants
-`0 < λ ≤ Λ`, neither symmetric nor continuous in general, whose operators `a(x)` have small mean
-oscillation below a radius `r₀`: its VMO modulus `η_a(r₀)` (`TauCeti.vmoModulus`) is at most a
-threshold `δ`. Let `u ∈ H¹(Ω)` be a local weak solution of
+Let $`a` be a measurable coefficient matrix on $`\mathbb{R}^{n+1}`, uniformly elliptic with
+constants $`0 < \lambda \le \Lambda`, neither symmetric nor continuous in general, whose operators
+$`a(x)` have small mean oscillation below a radius $`r_0`: its VMO modulus $`\eta_a(r_0)`
+({name}`TauCeti.vmoModulus`) is at most a threshold $`\delta`. Let $`u \in H^1(\Omega)` be a local
+weak solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` in `Ω`,
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` in $`\Omega`,
 
-and let `G ∈ Lᵖ(B(x₀, R))`, `2 < p < ∞`, on a ball `B(x₀, R) ⊆ Ω` with `4 R ≤ r₀`. This file
-proves that `∇u ∈ Lᵖ(B(x₀, R/2))`, with
+and let $`G \in L^p(B(x_0, R))`, $`2 < p < \infty`, on a ball $`B(x_0, R) \subseteq \Omega` with
+$`4 R \le r_0`. This file proves that $`\nabla u \in L^p(B(x_0, R/2))`, with
 
-`‖∇u‖_{Lᵖ(B(x₀, R/2))} ≤ C (‖G‖_{Lᵖ(B(x₀, R))} + |B(x₀, R)|^(1/p - 1/2) ‖∇u‖_{L²(B(x₀, R))})`,
+$`\|\nabla u\|_{L^p(B(x_0, R/2))} \le C (\|G\|_{L^p(B(x_0, R))} + |B(x_0, R)|^{1/p - 1/2} \|\nabla u\|_{L^2(B(x_0, R))})`,
 
-where `C` and `δ` depend only on `n`, `p`, `λ` and `Λ`
-(`TauCeti.PDE.exists_memLp_gradient_ball_and_eLpNorm_le_of_vmoModulus_le`). For coefficients of
-vanishing mean oscillation the threshold is reached below some radius, so `∇u ∈ Lᵖ_loc(Ω)` whenever
-`G ∈ Lᵖ_loc(Ω)` (`TauCeti.PDE.exists_memLp_gradient_ball_and_eLpNorm_le_of_memVMO`).
+where $`C` and $`\delta` depend only on $`n`, $`p`, $`\lambda` and $`\Lambda`
+({forward}`TauCeti.PDE.exists_memLp_gradient_ball_and_eLpNorm_le_of_vmoModulus_le`). For
+coefficients of vanishing mean oscillation the threshold is reached below some radius, so
+$`\nabla u \in L^p_{\mathrm{loc}}(\Omega)` whenever $`G \in L^p_{\mathrm{loc}}(\Omega)`
+({forward}`TauCeti.PDE.exists_memLp_gradient_ball_and_eLpNorm_le_of_memVMO`).
 
-The interior estimate `TauCeti.PDE.exists_eLpNorm_gradient_ball_le_eLpNorm_two_of_setAverage_le`
-is an a priori estimate: it assumes `u, ∇u ∈ Lᵖ(B(x₀, R))` and bounds the norm. Here only
-`u ∈ H¹(Ω)` is assumed, and the integrability of `∇u` is a conclusion. This regularity statement is
-what a duality argument for exponents `1 < p < 2` needs: there the adjoint problem is solved in
-`H¹` and its solution must be shown to have a gradient in the dual exponent.
+The interior estimate
+{name}`TauCeti.PDE.exists_eLpNorm_gradient_ball_le_eLpNorm_two_of_setAverage_le` is an a priori
+estimate: it assumes $`u, \nabla u \in L^p(B(x_0, R))` and bounds the norm. Here only
+$`u \in H^1(\Omega)` is assumed, and the integrability of $`\nabla u` is a conclusion. This
+regularity statement is what a duality argument for exponents $`1 < p < 2` needs: there the adjoint
+problem is solved in $`H^1` and its solution must be shown to have a gradient in the dual exponent.
 
 ## The argument
 
-* **Mollified coefficients.** The mollifications `aₖ = ψₖ ⋆ a` at scales `r₀ / (k + 1)`, taken in
-  the operators on `ℝ^{n+1}` (`TauCeti.PDE.mollifiedCoeff`), are smooth and uniformly elliptic
-  with the same constants, since the elliptic operators form a closed convex set
-  (`ContDiffBump.normed_convolution_mem_of_convex`). Their VMO modulus at the scale `r₀` is at most
-  `(4 + 4ⁿ⁺² 2ⁿ⁺¹) η_a(r₀)`, by Sarason's estimate of the BMO distance from `a` to its
-  mollification (`TauCeti.bmoSeminorm_sub_normed_convolution_le`), so the a priori estimate applies
-  to them with the same constants. They converge to `a` almost everywhere.
-* **Approximate solutions.** With the data `Gₖ`, mollifications of `G` cut off outside the ball,
-  let `uₖ` solve `-∂ᵢ(aₖⁱʲ ∂ⱼuₖ) = -div Gₖ` in `B(x₀, R)` with the boundary values of `u`. By
-  continuous dependence on the coefficients
-  (`TauCeti.PDE.tendsto_of_forall_energyFormH1_eq_of_tendsto_ae`) and on the data, `uₖ → u` in
-  `H¹(B(x₀, R))` (`TauCeti.PDE.exists_sub_mem_w1p0Submodule_forall_energyFormH1_eq_and_tendsto`).
-* **A priori integrability.** The coefficients and data of the approximate problems are Hölder, so
-  the interior Schauder estimate for divergence-form equations of
-  `TauCeti.Analysis.PDE.Regularity.DivergenceFormSchauder.Basic` bounds `∇uₖ` on every smaller
-  ball, and `uₖ` is Lipschitz there. Hence the a priori estimate
-  applies to `uₖ` on the balls `B(x₀, ρ)`, `ρ < R`, with constants independent of `k`.
-* **Passing to the limit.** Along a subsequence `∇uₖ → ∇u` almost everywhere, and Fatou's lemma
-  carries the estimates to `u` on `B(x₀, ρ / 2)`; letting `ρ → R` gives the estimate on
-  `B(x₀, R / 2)`.
+* *Mollified coefficients.* The mollifications $`a_k = \psi_k \star a` at scales $`r_0 / (k + 1)`,
+  taken in the operators on $`\mathbb{R}^{n+1}` ({name}`TauCeti.PDE.mollifiedCoeff`), are smooth and
+  uniformly elliptic with the same constants, since the elliptic operators form a closed convex set
+  ({name}`ContDiffBump.normed_convolution_mem_of_convex`). Their VMO modulus at the scale $`r_0` is
+  at most $`(4 + 4^{n+2} 2^{n+1}) \eta_a(r_0)`, by Sarason's estimate of the BMO distance from $`a`
+  to its mollification
+  ({name (scope := "TauCeti.MeasureTheory.Function.BoundedMeanOscillation.Sarason")}`TauCeti.bmoSeminorm_sub_normed_convolution_le`),
+  so the a priori estimate applies to them with the same constants. They converge to $`a` almost
+  everywhere.
+* *Approximate solutions.* With the data $`G_k`, mollifications of $`G` cut off outside the ball,
+  let $`u_k` solve $`-\partial_i(a_k^{ij} \partial_j u_k) = -\operatorname{div} G_k` in $`B(x_0, R)`
+  with the boundary values of $`u`. By continuous dependence on the coefficients
+  ({name (scope := "TauCeti.Analysis.PDE.DirichletProblem.ContinuousDependence")}`TauCeti.PDE.tendsto_of_forall_energyFormH1_eq_of_tendsto_ae`)
+  and on the data, $`u_k \to u` in $`H^1(B(x_0, R))`
+  ({name}`TauCeti.PDE.exists_sub_mem_w1p0Submodule_forall_energyFormH1_eq_and_tendsto`).
+* *A priori integrability.* The coefficients and data of the approximate problems are Hölder, so the
+  interior Schauder estimate for divergence-form equations of
+  {module}`TauCeti.Analysis.PDE.Regularity.DivergenceFormSchauder.Basic` bounds $`\nabla u_k` on
+  every smaller ball, and $`u_k` is Lipschitz there. Hence the a priori estimate applies to $`u_k`
+  on the balls $`B(x_0, \rho)`, $`\rho < R`, with constants independent of $`k`.
+* *Passing to the limit.* Along a subsequence $`\nabla u_k \to \nabla u` almost everywhere, and
+  Fatou's lemma carries the estimates to $`u` on $`B(x_0, \rho / 2)`; letting $`\rho \to R` gives
+  the estimate on $`B(x_0, R / 2)`.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_memLp_gradient_ball_and_eLpNorm_le_of_vmoModulus_le`: interior `W^{1,p}`
-  regularity, `2 < p < ∞`, for coefficients of small mean oscillation below a radius.
-* `TauCeti.PDE.exists_memLp_gradient_ball_and_eLpNorm_le_of_memVMO`: the same for coefficients of
-  vanishing mean oscillation, below a radius depending on the coefficients.
-* `TauCeti.PDE.exists_memLp_gradient_ball_and_eLpNorm_le_of_norm_sub_le`: the same on a ball where
-  the coefficients are uniformly close to a constant elliptic matrix, as they are near a point of
-  continuity.
-* `TauCeti.PDE.exists_memLp_gradient_ball_and_eLpNorm_le_of_vmoModulus_le_of_le_mul`,
-  `TauCeti.PDE.exists_memLp_gradient_ball_and_eLpNorm_le_of_memVMO_of_le_mul` and
-  `TauCeti.PDE.exists_memLp_gradient_ball_and_eLpNorm_le_of_norm_sub_le_of_le_mul`: the same three
-  statements with constants depending on `λ` and `Λ` only through a bound for `Λ / λ`, for
-  oscillation of `a` measured relative to `λ` and with `‖G‖_{Lᵖ}` divided by `λ`.
+* {forward}`TauCeti.PDE.exists_memLp_gradient_ball_and_eLpNorm_le_of_vmoModulus_le`: interior
+  $`W^{1,p}` regularity, $`2 < p < \infty`, for coefficients of small mean oscillation below a
+  radius.
+* {forward}`TauCeti.PDE.exists_memLp_gradient_ball_and_eLpNorm_le_of_memVMO`: the same for
+  coefficients of vanishing mean oscillation, below a radius depending on the coefficients.
+* {forward}`TauCeti.PDE.exists_memLp_gradient_ball_and_eLpNorm_le_of_norm_sub_le`: the same on a
+  ball where the coefficients are uniformly close to a constant elliptic matrix, as they are near a
+  point of continuity.
+* {forward}`TauCeti.PDE.exists_memLp_gradient_ball_and_eLpNorm_le_of_vmoModulus_le_of_le_mul`,
+  {forward}`TauCeti.PDE.exists_memLp_gradient_ball_and_eLpNorm_le_of_memVMO_of_le_mul` and
+  {forward}`TauCeti.PDE.exists_memLp_gradient_ball_and_eLpNorm_le_of_norm_sub_le_of_le_mul`: the
+  same three statements with constants depending on $`\lambda` and $`\Lambda` only through a bound
+  for $`\Lambda / \lambda`, for oscillation of $`a` measured relative to $`\lambda` and with
+  $`\|G\|_{L^p}` divided by $`\lambda`.
 
 ## References
 
-* N. V. Krylov, *Parabolic and elliptic equations with VMO coefficients*, Comm. Partial
-  Differential Equations **32** (2007), 453–475.
+* N. V. Krylov, _Parabolic and elliptic equations with VMO coefficients_, Comm. Partial
+  Differential Equations *32* (2007), 453–475.
 * G. Di Fazio, *Lᵖ estimates for divergence form elliptic equations with discontinuous
-  coefficients*, Boll. Un. Mat. Ital. A (7) **10** (1996), 409–420, Theorem 2.1.
-* D. Sarason, *Functions of vanishing mean oscillation*, Trans. Amer. Math. Soc. **207** (1975),
+  coefficients*, Boll. Un. Mat. Ital. A (7) *10* (1996), 409–420, Theorem 2.1.
+* D. Sarason, _Functions of vanishing mean oscillation_, Trans. Amer. Math. Soc. *207* (1975),
   391–405 (mollification in BMO).
 -/
 
@@ -117,9 +128,10 @@ attribute [local instance] W1p0.instNormedAddCommGroup W1p0.instInnerProductSpac
 
 variable {lam Lam : ℝ} {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
 
-/-- **Hölder coefficients and data give a bounded gradient.** On a ball `B(x₀, R)`, let `w` solve
-`-∂ᵢ(bⁱʲ ∂ⱼw) = -div H` with `b` uniformly elliptic and `b`, `H` Hölder. Then `∇w` is essentially
-bounded on every smaller concentric ball, by the interior Schauder estimate. -/
+/-- *Hölder coefficients and data give a bounded gradient.* On a ball $`B(x_0, R)`, let {lean}`w`
+solve $`-\partial_i(b^{ij} \partial_j w) = -\operatorname{div} H` with {lean}`b` uniformly elliptic
+and {lean}`b`, {lean}`H` Hölder. Then $`\nabla w` is essentially bounded on every smaller concentric
+ball, by the interior Schauder estimate. -/
 private theorem exists_ae_norm_gradient_le_of_holderOnWith {x₀ : EuclideanSpace ℝ (Fin (n + 1))}
     {R r : ℝ} (hr : 0 < r) (hrR : r < R)
     {b : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -151,10 +163,10 @@ private theorem exists_ae_norm_gradient_le_of_holderOnWith {x₀ : EuclideanSpac
   rw [hx]
   exact hM _ (mem_image_of_mem _ hxB)
 
-/-- **Hölder coefficients and data give bounded solutions.** In the setting of
-`exists_ae_norm_gradient_le_of_holderOnWith`, the value and the gradient of `w` are essentially
-bounded on every smaller concentric ball, hence lie in every `Lᵖ` there: with a bounded gradient,
-`w` is Lipschitz. -/
+/-- *Hölder coefficients and data give bounded solutions.* In the setting of
+{name}`exists_ae_norm_gradient_le_of_holderOnWith`, the value and the gradient of {lean}`w` are
+essentially bounded on every smaller concentric ball, hence lie in every $`L^p` there: with a
+bounded gradient, {lean}`w` is Lipschitz. -/
 private theorem memLp_value_and_memLp_gradient_ball_of_holderOnWith
     {x₀ : EuclideanSpace ℝ (Fin (n + 1))} {R ρ : ℝ} (hρ : 0 < ρ) (hρR : ρ < R)
     {b : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -181,11 +193,12 @@ private theorem memLp_value_and_memLp_gradient_ball_of_holderOnWith
     isBounded_ball ht (hthickρ ▸ ball_subset_ball (by simp only [t]; linarith)) (M := M.toNNReal)
     (hthickρ ▸ hgrad.mono fun x hx => hx.trans (Real.le_coe_toNNReal M)) p
 
-/-- **The approximating problems.** Let `u ∈ H¹(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly, let
-`B = B(x₀, R) ⊆ Ω`, let `aₖ → a` almost everywhere be uniformly elliptic with the constants of `a`,
-and let `Gₖ → G` in `L²(B)`. Then there are solutions `uₖ ∈ H¹(B)` of
-`-∂ᵢ(aₖⁱʲ ∂ⱼuₖ) = -div Gₖ` in `B` with `uₖ → u|_B` in `H¹(B)`: those with the boundary values
-of `u`. -/
+/-- *The approximating problems.* Let $`u \in H^1(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly, let
+$`B = B(x_0, R) \subseteq \Omega`, let $`a_k \to a` almost everywhere be uniformly elliptic with the
+constants of {lean}`a`, and let $`G_k \to G` in $`L^2(B)`. Then there are solutions
+$`u_k \in H^1(B)` of $`-\partial_i(a_k^{ij} \partial_j u_k) = -\operatorname{div} G_k` in $`B` with
+$`u_k \to u|_B` in $`H^1(B)`: those with the boundary values of {lean}`u`. -/
 private theorem exists_forall_energyFormH1_eq_and_tendsto (ha : AEStronglyMeasurable a volume)
     (hell : UniformlyEllipticOn univ a lam Lam)
     {ak : ℕ → EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -231,9 +244,10 @@ end Approximation
 
 section Limit
 
-/-- **Passing to the limit on growing balls.** Let `fₖ → g` almost everywhere on `B(x₀, R)`, and let
-the `Lᵖ` norms of `fₖ` on the balls `B(x₀, ρₖ / 2)` be bounded by `bₖ → c`, where `ρₖ ≤ R` and
-`ρₖ → R`. Then the `Lᵖ` norm of `g` on `B(x₀, R / 2)` is at most `c`, by Fatou's lemma. -/
+/-- *Passing to the limit on growing balls.* Let $`f_k \to g` almost everywhere on $`B(x_0, R)`, and
+let the $`L^p` norms of $`f_k` on the balls $`B(x_0, \rho_k / 2)` be bounded by $`b_k \to c`, where
+$`\rho_k \le R` and $`\rho_k \to R`. Then the $`L^p` norm of {lean}`g` on $`B(x_0, R / 2)` is at
+most {lean}`c`, by Fatou's lemma. -/
 private theorem eLpNorm_ball_half_le_of_tendsto {F : Type*} [NormedAddCommGroup F] {p : ℝ≥0∞}
     {x₀ : EuclideanSpace ℝ (Fin (n + 1))} {R : ℝ} (hR : 0 ≤ R) {ρ : ℕ → ℝ} (hρR : ∀ k, ρ k ≤ R)
     (hρ : Tendsto ρ atTop (𝓝 R)) {f : ℕ → EuclideanSpace ℝ (Fin (n + 1)) → F}
@@ -271,10 +285,11 @@ private theorem eLpNorm_ball_half_le_of_tendsto {F : Type*} [NormedAddCommGroup 
   rw [hind (hhalf (hρR k))]
   exact hb k
 
-/-- **The limit of the approximating estimates.** Let `uₖ → u|_B` in `H¹(B)`, `B = B(x₀, R)`,
-and suppose that on balls `B(x₀, ρₖ / 2)` with `ρₖ ≤ R`, `ρₖ → R`, the gradients satisfy
-`‖∇uₖ‖_{Lᵖ(B(x₀, ρₖ/2))} ≤ C (Γ + 2^d V ‖∇uₖ‖_{L²(B)})` with finite `Γ` and `V`. Then
-`∇u ∈ Lᵖ(B(x₀, R/2))` and `‖∇u‖_{Lᵖ(B(x₀, R/2))} ≤ C 2^d (Γ + V ‖∇u‖_{L²(B)})`. -/
+/-- *The limit of the approximating estimates.* Let $`u_k \to u|_B` in $`H^1(B)`, $`B = B(x_0, R)`,
+and suppose that on balls $`B(x_0, \rho_k / 2)` with $`\rho_k \le R`, $`\rho_k \to R`, the gradients
+satisfy $`\|\nabla u_k\|_{L^p(B(x_0, \rho_k/2))} \le C (\Gamma + 2^d V \|\nabla u_k\|_{L^2(B)})`
+with finite {lean}`Γ` and {lean}`V`. Then $`\nabla u \in L^p(B(x_0, R/2))` and
+$`\|\nabla u\|_{L^p(B(x_0, R/2))} \le C 2^d (\Gamma + V \|\nabla u\|_{L^2(B)})`. -/
 private theorem memLp_gradient_and_eLpNorm_le_of_tendsto {p : ℝ≥0∞}
     {x₀ : EuclideanSpace ℝ (Fin (n + 1))} {R : ℝ} (hR : 0 ≤ R)
     {Ω : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
@@ -332,19 +347,23 @@ section Main
 
 variable {lam Lam : ℝ}
 
-/-- **Interior `W^{1,p}` regularity for coefficients of small mean oscillation.** Let `2 < p < ∞`
-and `0 < λ ≤ Λ`. There are constants `C` and `δ > 0`, depending only on `n`, `p`, `λ` and `Λ`, with
-the following property. Let `a` be a measurable coefficient matrix on `ℝ^{n+1}`, uniformly elliptic
-with constants `λ, Λ`, whose VMO modulus at the scale `r₀`, as a field of operators on `ℝ^{n+1}`, is
-at most `δ`. Let `u ∈ H¹(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly in `Ω`, let `B(x₀, R) ⊆ Ω`
-with `4 R ≤ r₀`, and let `G ∈ Lᵖ(B(x₀, R))`. Then `∇u ∈ Lᵖ(B(x₀, R/2))` and
+/-- *Interior $`W^{1,p}` regularity for coefficients of small mean oscillation.* Let
+$`2 < p < \infty` and $`0 < \lambda \le \Lambda`. There are constants $`C` and $`\delta > 0`,
+depending only on {lean}`n`, {lean}`p`, $`\lambda` and $`\Lambda`, with the following property. Let
+$`a` be a measurable coefficient matrix on $`\mathbb{R}^{n+1}`, uniformly elliptic with constants
+$`\lambda, \Lambda`, whose VMO modulus at the scale $`r_0`, as a field of operators on
+$`\mathbb{R}^{n+1}`, is at most $`\delta`. Let $`u \in H^1(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly in $`\Omega`, let
+$`B(x_0, R) \subseteq \Omega` with $`4 R \le r_0`, and let $`G \in L^p(B(x_0, R))`. Then
+$`\nabla u \in L^p(B(x_0, R/2))` and
 
-`‖∇u‖_{Lᵖ(B(x₀, R/2))} ≤ C (‖G‖_{Lᵖ(B(x₀, R))} + |B(x₀, R)|^(1/p - 1/2) ‖∇u‖_{L²(B(x₀, R))})`.
+$`\|\nabla u\|_{L^p(B(x_0, R/2))} \le C (\|G\|_{L^p(B(x_0, R))} + |B(x_0, R)|^{1/p - 1/2} \|\nabla u\|_{L^2(B(x_0, R))})`.
 
 Unlike the a priori estimate
-`TauCeti.PDE.exists_eLpNorm_gradient_ball_le_eLpNorm_two_of_setAverage_le`, nothing is assumed about
-the integrability of `u` or `∇u` beyond `u ∈ H¹(Ω)`: the membership `∇u ∈ Lᵖ` is part of the
-conclusion. The coefficients need not be symmetric or continuous. -/
+{name}`TauCeti.PDE.exists_eLpNorm_gradient_ball_le_eLpNorm_two_of_setAverage_le`, nothing is assumed
+about the integrability of $`u` or $`\nabla u` beyond $`u \in H^1(\Omega)`: the membership
+$`\nabla u \in L^p` is part of the conclusion. The coefficients need not be symmetric or continuous.
+-/
 theorem exists_memLp_gradient_ball_and_eLpNorm_le_of_vmoModulus_le {p : ℝ≥0∞} (hp : 2 < p)
     (hp_top : p ≠ ⊤) (lam Lam : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧
@@ -415,17 +434,22 @@ theorem exists_memLp_gradient_ball_and_eLpNorm_le_of_vmoModulus_le {p : ℝ≥0�
     hρlim C₀ d hG.eLpNorm_ne_top (ENNReal.rpow_ne_top_of_ne_zero (measure_ball_pos volume x₀ hR).ne'
       measure_ball_lt_top.ne) hbound
 
-/-- **Interior `W^{1,p}` regularity for coefficients of vanishing mean oscillation.** Let
-`2 < p < ∞` and `0 < λ ≤ Λ`. There is a constant `C`, depending only on `n`, `p`, `λ` and `Λ`, with
-the following property. Let `a` be a coefficient matrix on `ℝ^{n+1}`, uniformly elliptic with
-constants `λ, Λ`, whose operators `a(x)` have vanishing mean oscillation. Then there is a radius
-`r₀ > 0` such that, whenever `u ∈ H¹(Ω)` solves `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly in `Ω`,
-`B(x₀, R) ⊆ Ω` with `R ≤ r₀` and `G ∈ Lᵖ(B(x₀, R))`, the gradient `∇u` lies in `Lᵖ(B(x₀, R/2))` and
+/-- *Interior $`W^{1,p}` regularity for coefficients of vanishing mean oscillation.* Let
+$`2 < p < \infty` and $`0 < \lambda \le \Lambda`. There is a constant $`C`, depending only on
+{lean}`n`, {lean}`p`, $`\lambda` and $`\Lambda`, with the following property. Let $`a` be a
+coefficient matrix on $`\mathbb{R}^{n+1}`, uniformly elliptic with constants $`\lambda, \Lambda`,
+whose operators $`a(x)` have vanishing mean oscillation. Then there is a radius $`r_0 > 0` such
+that, whenever $`u \in H^1(\Omega)` solves
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly in $`\Omega`,
+$`B(x_0, R) \subseteq \Omega` with $`R \le r_0` and $`G \in L^p(B(x_0, R))`, the gradient
+$`\nabla u` lies in $`L^p(B(x_0, R/2))` and
 
-`‖∇u‖_{Lᵖ(B(x₀, R/2))} ≤ C (‖G‖_{Lᵖ(B(x₀, R))} + |B(x₀, R)|^(1/p - 1/2) ‖∇u‖_{L²(B(x₀, R))})`.
+$`\|\nabla u\|_{L^p(B(x_0, R/2))} \le C (\|G\|_{L^p(B(x_0, R))} + |B(x_0, R)|^{1/p - 1/2} \|\nabla u\|_{L^2(B(x_0, R))})`.
 
-In particular `∇u ∈ Lᵖ_loc(Ω)` whenever `G ∈ Lᵖ_loc(Ω)`. For the dependence of `r₀` on the VMO
-modulus of `a`, see `TauCeti.PDE.exists_memLp_gradient_ball_and_eLpNorm_le_of_vmoModulus_le`. -/
+In particular $`\nabla u \in L^p_{\mathrm{loc}}(\Omega)` whenever
+$`G \in L^p_{\mathrm{loc}}(\Omega)`. For the dependence of $`r_0` on the VMO modulus of $`a`, see
+{name}`TauCeti.PDE.exists_memLp_gradient_ball_and_eLpNorm_le_of_vmoModulus_le`.
+-/
 theorem exists_memLp_gradient_ball_and_eLpNorm_le_of_memVMO {p : ℝ≥0∞} (hp : 2 < p)
     (hp_top : p ≠ ⊤) (lam Lam : ℝ) :
     ∃ C : ℝ≥0, ∀ {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ},
@@ -458,9 +482,9 @@ theorem exists_memLp_gradient_ball_and_eLpNorm_le_of_memVMO {p : ℝ≥0∞} (hp
   exact hmain (Matrix.aestronglyMeasurable_toEuclideanCLM_iff.1
     hbmo.locallyIntegrable.aestronglyMeasurable) hell hη hR le_rfl hball u G hu hG
 
-/-- A coefficient field within `δ ≤ λ / 2` of a matrix `A`, uniformly elliptic with constants
-`λ, Λ`, is uniformly elliptic with constants `λ / 2, Λ + λ / 2`, and its VMO modulus is at most
-`4 δ` at every scale. -/
+/-- A coefficient field within $`\delta \le \lambda / 2` of a matrix {lean}`A`, uniformly elliptic
+with constants $`\lambda, \Lambda`, is uniformly elliptic with constants
+$`\lambda / 2, \Lambda + \lambda / 2`, and its VMO modulus is at most $`4 \delta` at every scale. -/
 private theorem uniformlyEllipticOn_and_vmoModulus_le_of_norm_sub_le
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {δ : ℝ}
@@ -485,20 +509,22 @@ private theorem uniformlyEllipticOn_and_vmoModulus_le_of_norm_sub_le
     · rw [← ENNReal.ofReal_ofNat 2, ← ENNReal.ofReal_mul zero_le_two]
       ring_nf
 
-/-- **Interior `W^{1,p}` regularity near an elliptic matrix.** Let `2 < p < ∞` and `0 < λ ≤ Λ`.
-There are constants `C` and `δ > 0`, depending only on `n`, `p`, `λ` and `Λ`, with the following
-property. Let `B(x₀, ρ) ⊆ Ω`, let `A` be a constant matrix, uniformly elliptic with constants
-`λ, Λ` and not necessarily symmetric, and let `a` be measurable on `B(x₀, ρ)` with bilinear form
-within `δ` of that of `A`, in operator norm, there. If `u ∈ H¹(Ω)` solves `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G`
-weakly in `Ω` and `G ∈ Lᵖ(B(x₀, ρ))`, then `∇u ∈ Lᵖ(B(x₀, ρ/2))` and
+/-- *Interior $`W^{1,p}` regularity near an elliptic matrix.* Let $`2 < p < \infty` and
+$`0 < \lambda \le \Lambda`. There are constants $`C` and $`\delta > 0`, depending only on {lean}`n`,
+{lean}`p`, $`\lambda` and $`\Lambda`, with the following property. Let
+$`B(x_0, \rho) \subseteq \Omega`, let $`A` be a constant matrix, uniformly elliptic with constants
+$`\lambda, \Lambda` and not necessarily symmetric, and let $`a` be measurable on $`B(x_0, \rho)`
+with bilinear form within $`\delta` of that of $`A`, in operator norm, there. If
+$`u \in H^1(\Omega)` solves $`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly in
+$`\Omega` and $`G \in L^p(B(x_0, \rho))`, then $`\nabla u \in L^p(B(x_0, \rho/2))` and
 
-`‖∇u‖_{Lᵖ(B(x₀, ρ/2))} ≤ C (‖G‖_{Lᵖ(B(x₀, ρ))} + |B(x₀, ρ)|^(1/p - 1/2) ‖∇u‖_{L²(B(x₀, ρ))})`.
+$`\|\nabla u\|_{L^p(B(x_0, \rho/2))} \le C (\|G\|_{L^p(B(x_0, \rho))} + |B(x_0, \rho)|^{1/p - 1/2} \|\nabla u\|_{L^2(B(x_0, \rho))})`.
 
-Nothing is assumed about `a` off the ball. For coefficients continuous at `x₀`, `A` can be
-`a(x₀)` and `ρ` small. The coefficient equal to `a` on the ball and to `A` elsewhere is within `δ`
-of `A` everywhere, so it is uniformly elliptic and its mean oscillation is small at every scale,
-and `TauCeti.PDE.exists_memLp_gradient_ball_and_eLpNorm_le_of_vmoModulus_le` applies to the
-restriction of `u` to the ball. -/
+Nothing is assumed about $`a` off the ball. For coefficients continuous at $`x_0`, $`A` can be
+$`a(x_0)` and $`\rho` small. The coefficient equal to $`a` on the ball and to $`A` elsewhere is
+within $`\delta` of $`A` everywhere, so it is uniformly elliptic and its mean oscillation is small
+at every scale, and {name}`TauCeti.PDE.exists_memLp_gradient_ball_and_eLpNorm_le_of_vmoModulus_le`
+applies to the restriction of $`u` to the ball. -/
 theorem exists_memLp_gradient_ball_and_eLpNorm_le_of_norm_sub_le {p : ℝ≥0∞} (hp : 2 < p)
     (hp_top : p ≠ ⊤) (lam Lam : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧
@@ -566,27 +592,32 @@ section Normalized
 
 /-! ### Normalizing the ellipticity constants
 
-Dividing the coefficients `a` and the datum `G` of `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` by `λ > 0` does not
-change the weak solutions. It turns the ellipticity constants `λ`, `Λ` into `1`, `Λ / λ`, the VMO
-modulus `η_a` into `η_a / λ` and the distance of `a` from a constant matrix into that distance
-divided by `λ`. So the regularity theorems hold with constants and thresholds depending on `λ` and
-`Λ` only through a bound for `Λ / λ`, once the datum and the oscillation of `a` are measured
-relative to `λ`. -/
+Dividing the coefficients $`a` and the datum $`G` of
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` by $`\lambda > 0` does not change the
+weak solutions. It turns the ellipticity constants $`\lambda`, $`\Lambda` into $`1`,
+$`\Lambda / \lambda`, the VMO modulus $`\eta_a` into $`\eta_a / \lambda` and the distance of $`a`
+from a constant matrix into that distance divided by $`\lambda`. So the regularity theorems hold
+with constants and thresholds depending on $`\lambda` and $`\Lambda` only through a bound for
+$`\Lambda / \lambda`, once the datum and the oscillation of $`a` are measured relative to
+$`\lambda`. -/
 
-/-- **Interior `W^{1,p}` regularity for coefficients of small mean oscillation, normalized by the
-ellipticity constant.** Let `2 < p < ∞`. There are constants `C` and `δ > 0`, depending only on
-`n`, `p` and a bound `ratio` for the ellipticity ratio `Λ / λ`, with the following property. Let
-`a` be a measurable coefficient matrix on `ℝ^{n+1}`, uniformly elliptic with constants
-`λ ≤ Λ ≤ ratio · λ`, whose VMO modulus at the scale `r₀`, as a field of operators on `ℝ^{n+1}`, is
-at most `λ δ`. Let `u ∈ H¹(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly in `Ω`, let `B(x₀, R) ⊆ Ω`
-with `4 R ≤ r₀`, and let `G ∈ Lᵖ(B(x₀, R))`. Then `∇u ∈ Lᵖ(B(x₀, R/2))` and
+/-- *Interior $`W^{1,p}` regularity for coefficients of small mean oscillation, normalized by the
+ellipticity constant.* Let $`2 < p < \infty`. There are constants $`C` and $`\delta > 0`, depending
+only on {lean}`n`, {lean}`p` and a bound {lean}`ratio` for the ellipticity ratio
+$`\Lambda / \lambda`, with the following property. Let $`a` be a measurable coefficient matrix on
+$`\mathbb{R}^{n+1}`, uniformly elliptic with constants
+$`\lambda \le \Lambda \le \operatorname{ratio} \cdot \lambda`, whose VMO modulus at the scale
+$`r_0`, as a field of operators on $`\mathbb{R}^{n+1}`, is at most $`\lambda \delta`. Let
+$`u \in H^1(\Omega)` solve $`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly in
+$`\Omega`, let $`B(x_0, R) \subseteq \Omega` with $`4 R \le r_0`, and let $`G \in L^p(B(x_0, R))`.
+Then $`\nabla u \in L^p(B(x_0, R/2))` and
 
-`‖∇u‖_{Lᵖ(B(x₀, R/2))} ≤ C (‖G‖_{Lᵖ(B(x₀, R))} / λ + |B(x₀, R)|^(1/p - 1/2) ‖∇u‖_{L²(B(x₀, R))})`.
+$`\|\nabla u\|_{L^p(B(x_0, R/2))} \le C \left(\|G\|_{L^p(B(x_0, R))} / \lambda + |B(x_0, R)|^{1/p - 1/2} \|\nabla u\|_{L^2(B(x_0, R))}\right)`.
 
-Dividing `a` and `G` by `λ` changes neither the weak solutions nor the two sides of the estimate,
-and normalizes the ellipticity constants to `1` and `Λ / λ`; compare
-`TauCeti.PDE.exists_memLp_gradient_ball_and_eLpNorm_le_of_vmoModulus_le`, whose constants depend on
-`λ` and `Λ` separately. -/
+Dividing $`a` and $`G` by $`\lambda` changes neither the weak solutions nor the two sides of the
+estimate, and normalizes the ellipticity constants to $`1` and $`\Lambda / \lambda`; compare
+{name}`TauCeti.PDE.exists_memLp_gradient_ball_and_eLpNorm_le_of_vmoModulus_le`, whose constants
+depend on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_memLp_gradient_ball_and_eLpNorm_le_of_vmoModulus_le_of_le_mul {p : ℝ≥0∞}
     (hp : 2 < p) (hp_top : p ≠ ⊤) (ratio : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧
@@ -623,18 +654,20 @@ theorem exists_memLp_gradient_ball_and_eLpNorm_le_of_vmoModulus_le_of_le_mul {p 
     (hG.const_smul lam⁻¹)
   rwa [eLpNorm_const_smul, Real.eNorm_of_nonneg (inv_pos.2 hlam).le] at key
 
-/-- **Interior `W^{1,p}` regularity for coefficients of vanishing mean oscillation, normalized by
-the ellipticity constant.** Let `2 < p < ∞`. There is a constant `C`, depending only on `n`, `p`
-and a bound `ratio` for the ellipticity ratio `Λ / λ`, with the following property. Let `a` be a
-coefficient matrix on `ℝ^{n+1}`, uniformly elliptic with constants `λ ≤ Λ ≤ ratio · λ`, whose
-operators `a(x)` have vanishing mean oscillation. Then there is a radius `r₀ > 0` such that,
-whenever `u ∈ H¹(Ω)` solves `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly in `Ω`, `B(x₀, R) ⊆ Ω` with `R ≤ r₀`
-and `G ∈ Lᵖ(B(x₀, R))`, the gradient `∇u` lies in `Lᵖ(B(x₀, R/2))` and
+/-- *Interior $`W^{1,p}` regularity for coefficients of vanishing mean oscillation, normalized by
+the ellipticity constant.* Let $`2 < p < \infty`. There is a constant $`C`, depending only on
+{lean}`n`, {lean}`p` and a bound {lean}`ratio` for the ellipticity ratio $`\Lambda / \lambda`, with
+the following property. Let $`a` be a coefficient matrix on $`\mathbb{R}^{n+1}`, uniformly elliptic
+with constants $`\lambda \le \Lambda \le \operatorname{ratio} \cdot \lambda`, whose operators
+$`a(x)` have vanishing mean oscillation. Then there is a radius $`r_0 > 0` such that, whenever
+$`u \in H^1(\Omega)` solves $`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly in
+$`\Omega`, $`B(x_0, R) \subseteq \Omega` with $`R \le r_0` and $`G \in L^p(B(x_0, R))`, the gradient
+$`\nabla u` lies in $`L^p(B(x_0, R/2))` and
 
-`‖∇u‖_{Lᵖ(B(x₀, R/2))} ≤ C (‖G‖_{Lᵖ(B(x₀, R))} / λ + |B(x₀, R)|^(1/p - 1/2) ‖∇u‖_{L²(B(x₀, R))})`.
+$`\|\nabla u\|_{L^p(B(x_0, R/2))} \le C \left(\|G\|_{L^p(B(x_0, R))} / \lambda + |B(x_0, R)|^{1/p - 1/2} \|\nabla u\|_{L^2(B(x_0, R))}\right)`.
 
-The radius depends on `a` only through `λ` and its VMO modulus; see
-`TauCeti.PDE.exists_memLp_gradient_ball_and_eLpNorm_le_of_vmoModulus_le_of_le_mul`. -/
+The radius depends on $`a` only through $`\lambda` and its VMO modulus; see
+{name}`TauCeti.PDE.exists_memLp_gradient_ball_and_eLpNorm_le_of_vmoModulus_le_of_le_mul`. -/
 theorem exists_memLp_gradient_ball_and_eLpNorm_le_of_memVMO_of_le_mul {p : ℝ≥0∞} (hp : 2 < p)
     (hp_top : p ≠ ⊤) (ratio : ℝ) :
     ∃ C : ℝ≥0, ∀ {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -663,19 +696,21 @@ theorem exists_memLp_gradient_ball_and_eLpNorm_le_of_memVMO_of_le_mul {p : ℝ�
     hvmo.memBMO.locallyIntegrable.aestronglyMeasurable) hell hratio hη hR (by linarith) hball u G
     hu hG
 
-/-- **Interior `W^{1,p}` regularity near an elliptic matrix, normalized by the ellipticity
-constant.** Let `2 < p < ∞`. There are constants `C` and `δ > 0`, depending only on `n`, `p` and a
-bound `ratio` for the ellipticity ratio `Λ / λ`, with the following property. Let `B(x₀, ρ) ⊆ Ω`,
-let `A` be a constant matrix, uniformly elliptic with constants `λ ≤ Λ ≤ ratio · λ` and not
-necessarily symmetric, and let `a` be measurable on `B(x₀, ρ)` with bilinear form within `λ δ` of
-that of `A`, in operator norm, there. If `u ∈ H¹(Ω)` solves `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly in `Ω`
-and `G ∈ Lᵖ(B(x₀, ρ))`, then `∇u ∈ Lᵖ(B(x₀, ρ/2))` and
+/-- *Interior $`W^{1,p}` regularity near an elliptic matrix, normalized by the ellipticity
+constant.* Let $`2 < p < \infty`. There are constants $`C` and $`\delta > 0`, depending only on
+{lean}`n`, {lean}`p` and a bound {lean}`ratio` for the ellipticity ratio $`\Lambda / \lambda`, with
+the following property. Let $`B(x_0, \rho) \subseteq \Omega`, let $`A` be a constant matrix,
+uniformly elliptic with constants $`\lambda \le \Lambda \le \operatorname{ratio} \cdot \lambda` and
+not necessarily symmetric, and let $`a` be measurable on $`B(x_0, \rho)` with bilinear form within
+$`\lambda \delta` of that of $`A`, in operator norm, there. If $`u \in H^1(\Omega)` solves
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly in $`\Omega` and
+$`G \in L^p(B(x_0, \rho))`, then $`\nabla u \in L^p(B(x_0, \rho/2))` and
 
-`‖∇u‖_{Lᵖ(B(x₀, ρ/2))} ≤ C (‖G‖_{Lᵖ(B(x₀, ρ))} / λ + |B(x₀, ρ)|^(1/p - 1/2) ‖∇u‖_{L²(B(x₀, ρ))})`.
+$`\|\nabla u\|_{L^p(B(x_0, \rho/2))} \le C \left(\|G\|_{L^p(B(x_0, \rho))} / \lambda + |B(x_0, \rho)|^{1/p - 1/2} \|\nabla u\|_{L^2(B(x_0, \rho))}\right)`.
 
-Dividing `a`, `A` and `G` by `λ` changes neither the weak solutions nor the two sides of the
-estimate; compare `TauCeti.PDE.exists_memLp_gradient_ball_and_eLpNorm_le_of_norm_sub_le`, whose
-constants depend on `λ` and `Λ` separately. -/
+Dividing $`a`, $`A` and $`G` by $`\lambda` changes neither the weak solutions nor the two sides of
+the estimate; compare {name}`TauCeti.PDE.exists_memLp_gradient_ball_and_eLpNorm_le_of_norm_sub_le`,
+whose constants depend on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_memLp_gradient_ball_and_eLpNorm_le_of_norm_sub_le_of_le_mul {p : ℝ≥0∞}
     (hp : 2 < p) (hp_top : p ≠ ⊤) (ratio : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧

@@ -8,23 +8,25 @@ module
 public import TauCeti.LinearAlgebra.CliffordAlgebra.HalfSpinor
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
+set_option doc.verso true
+
 /-!
 # Comparing the chiral Dirac symbol conventions
 
 For finite-dimensional complex Clifford modules we construct the operator-valued homotopy
-`exp(π t i / 2) c(v)`. At `t = 0` this is the differential-symbol convention `c(v)`, and at
-`t = 1` it is the Fourier-symbol convention `i c(v)`. For `Q(v) = -‖v‖²`, every intermediate map
-is invertible off the zero section, with an explicit inverse between opposite chirality spaces.
-This is the pointwise input for showing that the scalar convention does not change the chiral
-symbol class, not a construction of a differential operator or its analytic index.
+$`\exp(\pi t i / 2) c(v)`. At $`t = 0` this is the differential-symbol convention $`c(v)`, and at
+$`t = 1` it is the Fourier-symbol convention $`i c(v)`. For $`Q(v) = -\|v\|^2`, every intermediate
+map is invertible off the zero section, with an explicit inverse between opposite chirality spaces.
+This is the pointwise input for showing that the scalar convention does not change the chiral symbol
+class, not a construction of a differential operator or its analytic index.
 
-The inverse uses `CliffordAlgebra.halfSpinCliffordMulEquiv`: Clifford multiplication by a
-nonisotropic vector has inverse `c(v) / Q(v)`, or `-c(v) / ‖v‖²` for the negative metric
+The inverse uses {name}`CliffordAlgebra.halfSpinCliffordMulEquiv`: Clifford multiplication by a
+nonisotropic vector has inverse $`c(v) / Q(v)`, or $`-c(v) / \|v\|^2` for the negative metric
 convention. No irreducibility or rank-two assumption is needed.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter II, §5.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter II, §5.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds* (1996), §3.1.
 -/
@@ -46,7 +48,7 @@ section Topology
 variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℂ W]
   [FiniteDimensional ℂ W] (ρ : CliffordAlgebra Q →ₐ[ℝ] Module.End ℂ W) (ε : ℂ)
 
-/-- The chiral symbol homotopy from `c(v)` to `i c(v)`, in the operator-norm topology. -/
+/-- The chiral symbol homotopy from $`c(v)` to $`i c(v)`, in the operator-norm topology. -/
 def halfSpinSymbolHomotopy (t : ℝ) (v : V) :
     eigenspace (ρ (chirality Q o)) ε →L[ℂ] eigenspace (ρ (chirality Q o)) (-ε) :=
   Complex.exp (((Real.pi / 2 * t : ℝ) : ℂ) * Complex.I) •
@@ -67,7 +69,7 @@ theorem halfSpinSymbolHomotopy_zero (v : V) :
       (halfSpinCliffordMul o ρ ε v).toContinuousLinearMap := by
   simp [halfSpinSymbolHomotopy]
 
-/-- The final endpoint is `i c(v)`, the Fourier-symbol convention. -/
+/-- The final endpoint is $`i c(v)`, the Fourier-symbol convention. -/
 @[simp]
 theorem halfSpinSymbolHomotopy_one (v : V) :
     halfSpinSymbolHomotopy o ρ ε 1 v =
@@ -119,8 +121,8 @@ theorem halfSpinSymbolHomotopy_bijective (t : ℝ) {v : V} (hv : Q v ≠ 0) :
   rw [← halfSpinSymbolHomotopyEquiv_toContinuousLinearMap o ρ ε t hv]
   exact (halfSpinSymbolHomotopyEquiv o ρ ε t hv).bijective
 
-/-- The inverse homotopy symbol is `exp(-π t i / 2) c(v) / Q(v)`, acting from the
-`-ε`-chirality space back to the `ε`-chirality space. -/
+/-- The inverse homotopy symbol is $`\exp(-\pi t i / 2) c(v) / Q(v)`, acting from the
+$`-\varepsilon`-chirality space back to the {lean}`ε`-chirality space. -/
 @[simp]
 theorem coe_halfSpinSymbolHomotopyEquiv_symm_apply (t : ℝ) {v : V} (hv : Q v ≠ 0)
     (χ : eigenspace (ρ (chirality Q o)) (-ε)) :
@@ -137,7 +139,7 @@ section Hermitian
 variable {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℂ W]
   [FiniteDimensional ℂ W] {ρ : CliffordAlgebra Q →ₐ[ℝ] Module.End ℂ W} (ε : ℂ)
 
-/-- On a Hermitian Clifford module, every map in the homotopy scales norms by `‖v‖`. -/
+/-- On a Hermitian Clifford module, every map in the homotopy scales norms by $`\|v\|`. -/
 theorem norm_halfSpinSymbolHomotopy_apply (hQ : ∀ v, Q v = -‖v‖ ^ 2)
     (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v)) (t : ℝ) (v : V)
     (ψ : eigenspace (ρ (chirality Q o)) ε) :

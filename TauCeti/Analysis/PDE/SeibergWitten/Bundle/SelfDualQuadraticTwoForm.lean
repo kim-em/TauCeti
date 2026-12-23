@@ -7,24 +7,30 @@ module
 
 public import TauCeti.Analysis.PDE.SeibergWitten.Bundle.HodgeStar
 public import TauCeti.Analysis.PDE.SeibergWitten.Bundle.SmoothQuadraticTwoForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quadratic map into the self-dual two-form bundle
 
-The Hodge star from `Bundle.HodgeStar` gives the self-dual model for
-`SpinCStructure.selfDualTwoFormBundle`. The equivariant quadratic map underlying
-`Bundle.SmoothQuadraticTwoForm` descends to `SpinCStructure.quadraticTwoFormSelfDual`
-with this smaller codomain. The model map `Orientation.HalfSpinModel.quadraticTwoFormSelfDualHom`
-is `C^n`, and the descent sends `C^n` families of positive half-spinors to `C^n` families of
-self-dual two-forms.
-Real self-dual forms represent imaginary forms via multiplication by
-`i`, as in the pointwise `SeibergWitten.quadraticTwoForm`.
+The Hodge star from {module}`TauCeti.Analysis.PDE.SeibergWitten.Bundle.HodgeStar` gives the
+self-dual model for
+{name (full := TauCeti.SpinCStructure.selfDualTwoFormBundle)}`SpinCStructure.selfDualTwoFormBundle`.
+The equivariant quadratic map underlying
+{module}`TauCeti.Analysis.PDE.SeibergWitten.Bundle.SmoothQuadraticTwoForm` descends to
+{forward (full := TauCeti.SpinCStructure.quadraticTwoFormSelfDual)}`SpinCStructure.quadraticTwoFormSelfDual`
+with this smaller codomain. The model map
+{forward}`Orientation.HalfSpinModel.quadraticTwoFormSelfDualHom` is $`C^n`, and the descent sends
+$`C^n` families of positive half-spinors to $`C^n` families of self-dual two-forms. Real self-dual
+forms represent imaginary forms via multiplication by $`i`, as in the pointwise
+{name (full := TauCeti.SeibergWitten.quadraticTwoForm)}`SeibergWitten.quadraticTwoForm`.
 
 ## References
 
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §4.1.
-* S. K. Donaldson and P. B. Kronheimer, *The Geometry of Four-Manifolds*, Oxford University Press,
+* S. K. Donaldson and P. B. Kronheimer, _The Geometry of Four-Manifolds_, Oxford University Press,
   1990, §1.1.
 -/
 
@@ -80,7 +86,7 @@ theorem quadraticTwoFormSelfDualHom_coe (ψ : o.HalfSpinModel hQ b ρ hρ 1) :
       quadraticTwoFormHom o hQ b ρ hρ ψ :=
   by rfl
 
-/-- The equivariant quadratic map into the self-dual model is `C^n` for every `n`. -/
+/-- The equivariant quadratic map into the self-dual model is $`C^n` for every {lean}`n`. -/
 theorem contDiff_quadraticTwoFormSelfDualHom {n : ℕ∞ω} :
     ContDiff ℝ n (quadraticTwoFormSelfDualHom o hQ b ρ hρ) := by
   let q := quadraticTwoFormSelfDualHom o hQ b ρ hρ
@@ -144,7 +150,7 @@ variable {EB HB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [Topologic
 local notation "S⁺" => o.HalfSpinModel hQ b ρ hρ 1
 local notation "Λ⁺" => selfDual o hQ b
 
-/-- The self-dual quadratic map preserves `C^n` families within a set at a point. -/
+/-- The self-dual quadratic map preserves $`C^n` families within a set at a point. -/
 theorem ContMDiffWithinAt.quadraticTwoFormSelfDual
     (hψ : ContMDiffWithinAt IM (IB.prod 𝓘(ℝ, S⁺)) n
       (fun m ↦ TotalSpace.mk' S⁺ (f m) (ψ m)) t m₀) :
@@ -153,7 +159,7 @@ theorem ContMDiffWithinAt.quadraticTwoFormSelfDual
   exact hψ.associatedBundleMap (quadraticTwoFormSelfDualHom o hQ b ρ hρ)
     contDiff_quadraticTwoFormSelfDualHom.contMDiff.contMDiffAt
 
-/-- The self-dual quadratic map preserves `C^n` families at a point. -/
+/-- The self-dual quadratic map preserves $`C^n` families at a point. -/
 theorem ContMDiffAt.quadraticTwoFormSelfDual
     (hψ : ContMDiffAt IM (IB.prod 𝓘(ℝ, S⁺)) n (fun m ↦ TotalSpace.mk' S⁺ (f m) (ψ m)) m₀) :
     ContMDiffAt IM (IB.prod 𝓘(ℝ, Λ⁺)) n
@@ -161,7 +167,7 @@ theorem ContMDiffAt.quadraticTwoFormSelfDual
   ContMDiffAt.associatedBundleMap (quadraticTwoFormSelfDualHom o hQ b ρ hρ)
     contDiff_quadraticTwoFormSelfDualHom.contMDiff.contMDiffAt hψ
 
-/-- The self-dual quadratic map preserves `C^n` families on a set. -/
+/-- The self-dual quadratic map preserves $`C^n` families on a set. -/
 theorem ContMDiffOn.quadraticTwoFormSelfDual
     (hψ : ContMDiffOn IM (IB.prod 𝓘(ℝ, S⁺)) n (fun m ↦ TotalSpace.mk' S⁺ (f m) (ψ m)) t) :
     ContMDiffOn IM (IB.prod 𝓘(ℝ, Λ⁺)) n
@@ -169,7 +175,7 @@ theorem ContMDiffOn.quadraticTwoFormSelfDual
   hψ.associatedBundleMap (quadraticTwoFormSelfDualHom o hQ b ρ hρ)
     contDiff_quadraticTwoFormSelfDualHom.contMDiff
 
-/-- The self-dual quadratic map preserves `C^n` families, in particular `C^n` sections. -/
+/-- The self-dual quadratic map preserves $`C^n` families, in particular $`C^n` sections. -/
 theorem ContMDiff.quadraticTwoFormSelfDual
     (hψ : ContMDiff IM (IB.prod 𝓘(ℝ, S⁺)) n (fun m ↦ TotalSpace.mk' S⁺ (f m) (ψ m))) :
     ContMDiff IM (IB.prod 𝓘(ℝ, Λ⁺)) n
@@ -177,7 +183,7 @@ theorem ContMDiff.quadraticTwoFormSelfDual
   ContMDiff.associatedBundleMap (quadraticTwoFormSelfDualHom o hQ b ρ hρ)
     contDiff_quadraticTwoFormSelfDualHom.contMDiff hψ
 
-/-- The self-dual quadratic map on total spaces is `C^n` for every `n`. -/
+/-- The self-dual quadratic map on total spaces is $`C^n` for every {lean}`n`. -/
 theorem TauCeti.SpinCStructure.contMDiff_quadraticTwoFormSelfDual (s : SpinCStructure F E 4) :
     ContMDiff (IB.prod 𝓘(ℝ, S⁺)) (IB.prod 𝓘(ℝ, Λ⁺)) n
       (fun p : TotalSpace S⁺ (s.halfSpinorBundle o hQ b ρ hρ 1) ↦

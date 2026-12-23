@@ -8,42 +8,48 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 public import TauCeti.Analysis.PDE.SeibergWitten.Canonical.Dirac
 import TauCeti.Analysis.Calculus.FDeriv.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical connection on a field of canonical spinors
 
-On a symplectic four-manifold with compatible almost complex structure `J` and Kähler form `ω`,
-Taubes writes a positive spinor of the canonical `Spinᶜ` structure as `α u₀ + β`, where `u₀` is a
-unit section of the canonical line, the range of `P_α = (1 + C(iω) / 2) / 2`
-(`TauCeti.SeibergWitten.cliffordProjection`). The **canonical connection** `A₀` is the connection
-on the determinant line for which the covariant derivative of `u₀` has no component along `u₀`.
-Its Dirac operator on `u₀` vanishes when `dω = 0`; the pointwise algebra behind this is in
-`TauCeti.Analysis.PDE.SeibergWitten.Canonical.Dirac`, with the derivatives taken as data.
+On a symplectic four-manifold with compatible almost complex structure $`J` and Kähler form
+$`\omega`, Taubes writes a positive spinor of the canonical $`\mathrm{Spin}^c` structure as
+$`\alpha u_0 + \beta`, where $`u_0` is a unit section of the canonical line, the range of
+$`P_{\alpha} = (1 + C(i\omega) / 2) / 2` ({name}`TauCeti.SeibergWitten.cliffordProjection`). The
+*canonical connection* $`A_0` is the connection on the determinant line for which the covariant
+derivative of $`u_0` has no component along $`u_0`. Its Dirac operator on $`u_0` vanishes when
+$`d\omega = 0`; the pointwise algebra behind this is in
+{module}`TauCeti.Analysis.PDE.SeibergWitten.Canonical.Dirac`, with the derivatives taken as data.
 
 This file supplies those derivatives for fields on a normed space, with the trivial connection on
-`W`. If `ω` is a field of two-vectors and `u` a field of positive spinors with `P_α(ω y) u y = u y`
-near `x`, then differentiating `C(iω) u = 2 u` gives the differentiated eigenvalue equation
-`C(iω'(v)) u + C(iω) u'(v) = 2 u'(v)` at `x`
-(`cliffordRestriction_apply_add_cliffordRestriction_apply_of_hasFDerivAt`), the input of the
-pointwise projected-connection and Dirac identities. For a field `ω` of self-dual two-vectors on the
-oriented four-space `V`, such as the Kähler two-vectors of a varying orthogonal complex structure,
-and a field `u` with `‖u x‖ = 1`, if `dω = 0` at `x` then
-`∑ₖ c(eₖ) (∂_{eₖ} u - ⟪u, ∂_{eₖ} u⟫ u) = 0` at `x`
-(`sum_ι_apply_sub_inner_smul_eq_zero_of_hasFDerivAt`). When moreover `u` has unit norm near `x`,
-the left side is the Dirac operator of the canonical connection applied to `u`.
+$`W`. If $`\omega` is a field of two-vectors and $`u` a field of positive spinors with
+$`P_{\alpha}(\omega y) u y = u y` near $`x`, then differentiating $`C(i\omega) u = 2 u` gives the
+differentiated eigenvalue equation $`C(i\omega'(v)) u + C(i\omega) u'(v) = 2 u'(v)` at $`x`
+({forward (full := TauCeti.SeibergWitten.cliffordRestriction_apply_add_cliffordRestriction_apply_of_hasFDerivAt)}`cliffordRestriction_apply_add_cliffordRestriction_apply_of_hasFDerivAt`),
+the input of the pointwise projected-connection and Dirac identities. For a field $`\omega` of
+self-dual two-vectors on the oriented four-space $`V`, such as the Kähler two-vectors of a varying
+orthogonal complex structure, and a field $`u` with $`\|u x\| = 1`, if $`d\omega = 0` at $`x` then
+$`\sum_k c(e_k) (\partial_{e_k} u - \langle u, \partial_{e_k} u\rangle u) = 0` at $`x`
+({forward (full := TauCeti.SeibergWitten.sum_ι_apply_sub_inner_smul_eq_zero_of_hasFDerivAt)}`sum_ι_apply_sub_inner_smul_eq_zero_of_hasFDerivAt`).
+When moreover $`u` has unit norm near $`x`, the left side is the Dirac operator of the canonical
+connection applied to $`u`.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.cliffordRestriction_apply_add_cliffordRestriction_apply_of_hasFDerivAt`:
+* {forward}`TauCeti.SeibergWitten.cliffordRestriction_apply_add_cliffordRestriction_apply_of_hasFDerivAt`:
   the differentiated eigenvalue equation of a field of canonical spinors.
-* `TauCeti.SeibergWitten.sum_ι_apply_sub_inner_smul_eq_zero_of_hasFDerivAt`: Taubes's identity
-  `D_{A₀} u₀ = 0` for a field of canonical spinors on `V`, from the derivatives of the fields.
+* {forward}`TauCeti.SeibergWitten.sum_ι_apply_sub_inner_smul_eq_zero_of_hasFDerivAt`: Taubes's
+  identity $`D_{A_0} u_0 = 0` for a field of canonical spinors on $`V`, from the derivatives of the
+  fields.
 
 ## References
 
-* C. H. Taubes, *The Seiberg–Witten invariants and symplectic forms*, Math. Res. Lett. 1 (1994),
+* C. H. Taubes, _The Seiberg–Witten invariants and symplectic forms_, Math. Res. Lett. 1 (1994),
   809–822.
-* C. H. Taubes, *SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 2.
 -/
 
@@ -64,10 +70,10 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Fact (fin
 -- The dimension `Fact` makes the oriented four-space finite-dimensional.
 attribute [local instance] finiteDimensional_of_finrank_four
 
-/-- **The differentiated eigenvalue equation**: if `ω` is a field of two-vectors and `u` a field
-of positive spinors on a real normed space with `P_α(ω y) u y = u y` near `x`, so that
-`C(iω) u = 2 u` near `x`, then their derivatives `ω'` and `u'` at `x` satisfy
-`C(iω'(v)) u + C(iω) u'(v) = 2 u'(v)`. -/
+/-- *The differentiated eigenvalue equation*: if {lean}`ω` is a field of two-vectors and {lean}`u` a
+field of positive spinors on a real normed space with $`P_{\alpha}(\omega y) u y = u y` near
+{lean}`x`, so that $`C(i\omega) u = 2 u` near {lean}`x`, then their derivatives {lean}`ω'` and
+{lean}`u'` at {lean}`x` satisfy $`C(i\omega'(v)) u + C(i\omega) u'(v) = 2 u'(v)`. -/
 theorem cliffordRestriction_apply_add_cliffordRestriction_apply_of_hasFDerivAt {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] {ω : E → ⋀[ℝ]^2 V} {ω' : E →L[ℝ] ⋀[ℝ]^2 V}
     {u : E → positiveHalfSpinors o ρ} {u' : E →L[ℝ] positiveHalfSpinors o ρ} {x : E}
@@ -92,16 +98,17 @@ theorem cliffordRestriction_apply_add_cliffordRestriction_apply_of_hasFDerivAt {
     ContinuousLinearMap.flip_apply, hL, smul_apply] at h
   rw [add_comm, h, ← Complex.coe_smul, Complex.ofReal_ofNat]
 
-/-- **Taubes's identity `D_{A₀} u₀ = 0` for a field of canonical spinors**: let `ω` be a field of
-self-dual two-vectors on `V` near `x`, and `u` a field of spinors on the canonical lines,
-`P_α(ω y) u y = u y` near `x`, with `‖u x‖ = 1` and `W⁺` of complex dimension two. If
-`∑ₖ vₖ ∧ ∂_{vₖ} ω = 0` at `x`, then
+/-- *Taubes's identity $`D_{A_0} u_0 = 0` for a field of canonical spinors*: let {lean}`ω` be a
+field of self-dual two-vectors on {lean}`V` near {lean}`x`, and {lean}`u` a field of spinors on the
+canonical lines, $`P_{\alpha}(\omega y) u y = u y` near {lean}`x`, with {lean}`‖u x‖ = 1` and $`W^+`
+of complex dimension two. If $`\sum_k v_k \wedge \partial_{v_k} \omega = 0` at {lean}`x`, then
 
-`∑ₖ c(vₖ) (∂_{vₖ} u - ⟪u, ∂_{vₖ} u⟫ u) = 0` at `x`.
+$`\sum_k c(v_k) (\partial_{v_k} u - \langle u, \partial_{v_k} u\rangle u) = 0` at {lean}`x`.
 
-For an orthonormal frame `vₖ = eₖ` the hypothesis is `dω = 0` at `x`. If moreover `‖u y‖ = 1` near
-`x`, then `∂u - ⟪u, ∂u⟫ u` is the covariant derivative of `u` for the canonical connection, for the
-trivial connection on `W`, and the left side is its Dirac operator applied to `u` at `x`. -/
+For an orthonormal frame $`v_k = e_k` the hypothesis is $`d\omega = 0` at {lean}`x`. If moreover
+$`\|u y\| = 1` near {lean}`x`, then $`\partial u - \langle u, \partial u\rangle u` is the covariant
+derivative of {lean}`u` for the canonical connection, for the trivial connection on {lean}`W`, and
+the left side is its Dirac operator applied to {lean}`u` at {lean}`x`. -/
 theorem sum_ι_apply_sub_inner_smul_eq_zero_of_hasFDerivAt (hQ : ∀ v, Q v = -‖v‖ ^ 2)
     (hkl : 2 + 2 = finrank ℝ V) (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v))
     (hW : finrank ℂ (positiveHalfSpinors o ρ) = 2) {ω : V → ⋀[ℝ]^2 V}

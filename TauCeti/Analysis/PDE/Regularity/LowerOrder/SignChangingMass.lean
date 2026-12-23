@@ -17,37 +17,37 @@ set_option doc.verso true
 # De Giorgi's theorems with a right-hand side and a mass coefficient of either sign
 
 Let $`a` be measurable and uniformly elliptic on an open set $`\Omega \subseteq \mathbb{R}^n` with
-constants `0 < λ ≤ Λ`, let $`b` and $`c` be measurable with $`\|b\| \le \beta` and $`|c| \le \gamma`
-on $`\Omega`, with no condition on the sign of $`c`, and let $`u \in H^1(\Omega)` be a weak solution
-of
+constants $`0 < \lambda \le \Lambda`, let $`b` and $`c` be measurable with $`\|b\| \le \beta` and
+$`|c| \le \gamma` on $`\Omega`, with no condition on the sign of $`c`, and let $`u \in H^1(\Omega)`
+be a weak solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = f + ∂ᵢFⁱ` in $`\Omega`,
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u = f + \partial_i F^i` in $`\Omega`,
 
 with $`f \in L^r`, $`r > \max(1, n/2)`, and $`F \in L^q`, $`q > \max(2, n)`. This file proves De
 Giorgi's local boundedness and Hölder continuity for $`u` without the sign condition $`c \ge 0`, as
-in Gilbarg–Trudinger, Theorems 8.17 and 8.24, on balls with `βR ≤ σλ` and `γR² ≤ σλ` for a fixed
-$`\sigma`; the constants depend on $`\sigma`. All declarations named below are in the `TauCeti.PDE`
-namespace.
+in Gilbarg–Trudinger, Theorems 8.17 and 8.24, on balls with $`\beta R \le \sigma \lambda` and
+$`\gamma R^2 \le \sigma \lambda` for a fixed $`\sigma`; the constants depend on $`\sigma`. All
+declarations named below are in the namespace TauCeti.PDE.
 
 * *Local boundedness*: if $`B(x_0, R) \subseteq \Omega`, then almost everywhere on $`B(x_0, R/2)`
 
   $`|u| \le D (R^{-n/2} \|u\|_{L^2(B(x_0, R))} + (R^{2 - n/r} \|f\|_{L^r(B(x_0, R))} +`
-  `  R^(1 - n/q) ‖F‖_{L^q(B(x₀, R))}) / λ)`
+  $`R^{1 - n/q} \|F\|_{L^q(B(x_0, R))}) / \lambda)`
 
   ({forward (full := TauCeti.PDE.exists_ae_abs_value_le_mul_add_lowerOrder_of_memLp_add_divergence_of_mul_sq_le)}`exists_ae_abs_value_le_mul_add_lowerOrder_of_memLp_add_divergence_of_mul_sq_le`).
 * *Hölder continuity*: if the closed $`R`-thickening of $`K` lies in $`\Omega`, the precise
   representative of $`u` is $`\alpha`-Hölder on $`K` with constant
-  `C R^(-α) (R^(-n/2) ‖u‖_{L²(Ω)} + (R^(2 - n/r) ‖f‖_{Lʳ(Ω)} + R^(1 - n/q) ‖F‖_{L^q(Ω)}) / λ)`
+  $`C R^{-\alpha} (R^{-n/2} \|u\|_{L^2(\Omega)} + (R^{2 - n/r} \|f\|_{L^r(\Omega)} + R^{1 - n/q} \|F\|_{L^q(\Omega)}) / \lambda)`
   ({forward (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_lowerOrder_of_memLp_add_divergence_of_mul_sq_le)}`exists_holderOnWith_preciseRepresentative_lowerOrder_of_memLp_add_divergence_of_mul_sq_le`);
   for $`f = 0` and $`F = 0` this is
   {forward}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_lowerOrder_of_mul_sq_le`.
 * *Continuity*: for $`f = 0` and $`F = 0`, the precise representative of $`u` is continuous on
   $`\Omega` ({forward}`TauCeti.PDE.continuousOn_preciseRepresentative_lowerOrder`).
 
-Under $`c \ge 0` neither estimate needs the condition `γR² ≤ σλ`. Local boundedness then holds with
-a constant that does not depend on $`\gamma`
+Under $`c \ge 0` neither estimate needs the condition $`\gamma R^2 \le \sigma \lambda`. Local
+boundedness then holds with a constant that does not depend on $`\gamma`
 ({name}`TauCeti.PDE.exists_ae_abs_value_le_mul_add_lowerOrder_of_memLp_add_divergence`), and the
-Hölder constant gains the factor `1 + γR²/λ`
+Hölder constant gains the factor $`1 + \gamma R^2/\lambda`
 ({name}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_lowerOrder_of_memLp_add_divergence`).
 For solutions already known to be bounded, Hölder continuity needs no sign condition
 ({name (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_lowerOrder_of_memLp_add_divergence_of_ae_abs_le)}`exists_holderOnWith_preciseRepresentative_lowerOrder_of_memLp_add_divergence_of_ae_abs_le`);
@@ -55,18 +55,20 @@ the results here supply the bound.
 
 ## The argument
 
-On a ball $`B(x_0, \rho)` with `βρ ≤ ηλ` and `γρ² ≤ ηλ`, the Dirichlet problem with the datum
-`f + ∂ᵢFⁱ` and the mass term has a solution $`w \in H^1_0(B)` bounded by the data
+On a ball $`B(x_0, \rho)` with $`\beta \rho \le \eta \lambda` and $`\gamma \rho^2 \le \eta \lambda`,
+the Dirichlet problem with the datum $`f + \partial_i F^i` and the mass term has a solution
+$`w \in H^1_0(B)` bounded by the data
 ({name (full := TauCeti.PDE.exists_forall_energyFormH1_eq_setIntegral_sub_setIntegral_inner_ae_abs_le_of_mul_sq_le)}`exists_forall_energyFormH1_eq_setIntegral_sub_setIntegral_inner_ae_abs_le_of_mul_sq_le`).
 Then $`g = u - w` solves the homogeneous equation on $`B`, which De Giorgi's local boundedness with
 a mass coefficient of either sign
 ({name}`TauCeti.PDE.exists_ae_abs_value_le_mul_pow_mul_rpow_mul_sqrt_setIntegral_lowerOrder`) bounds
 by its $`L^2` norm, and $`|u - g| = |w|`
 ({name}`TauCeti.PDE.exists_ae_abs_value_le_mul_add_of_ae_abs_sub_le_lowerOrder_of_mul_sq_le`). On a
-ball $`B(x_0, R)` with `βR ≤ σλ` and `γR² ≤ σλ`, the balls of radius $`R / (2N)`,
-$`N = 1 + \max \sigma 0 / \eta`, centred in $`B(x_0, R/2)` are small in this sense, and those of
-half that radius cover $`B(x_0, R/2)`. The Hölder estimate is the one for bounded solutions, with
-the bound given by local boundedness on the balls of radius $`R` centred in $`K`.
+ball $`B(x_0, R)` with $`\beta R \le \sigma \lambda` and $`\gamma R^2 \le \sigma \lambda`, the balls
+of radius $`R / (2N)`, $`N = 1 + \max \sigma 0 / \eta`, centred in $`B(x_0, R/2)` are small in this
+sense, and those of half that radius cover $`B(x_0, R/2)`. The Hölder estimate is the one for
+bounded solutions, with the bound given by local boundedness on the balls of radius $`R` centred in
+$`K`.
 
 ## References
 
@@ -87,13 +89,13 @@ namespace TauCeti.PDE
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpace ℝ ι)}
   [mu.IsAddHaarMeasure] {lam Lam : ℝ}
 
-/-- Local boundedness with a right-hand side `f + ∂ᵢFⁱ` and a mass coefficient of either sign on a
-small ball: there are $`\eta > 0` and $`D > 0` such that on every ball
-$`B(x_0, \rho) \subseteq \Omega` with `βρ ≤ ηλ` and `γρ² ≤ ηλ`, almost everywhere on
-$`B(x_0, \rho/2)`,
+/-- Local boundedness with a right-hand side $`f + \partial_i F^i` and a mass coefficient of either
+sign on a small ball: there are $`\eta > 0` and $`D > 0` such that on every ball
+$`B(x_0, \rho) \subseteq \Omega` with $`\beta \rho \le \eta \lambda` and
+$`\gamma \rho^2 \le \eta \lambda`, almost everywhere on $`B(x_0, \rho/2)`,
 
 $`|u| \le D (\rho^{-n/2} \|u\|_{L^2(B(x_0, \rho))} + (\rho^{2 - n/r} \|f\|_{L^r(B(x_0, \rho))} +`
-`  ρ^(1 - n/q) ‖F‖_{L^q(B(x₀, ρ))}) / λ)`.
+$`\rho^{1 - n/q} \|F\|_{L^q(B(x_0, \rho))}) / \lambda)`.
 
 The datum is split off by the bounded solution of the Dirichlet problem on the ball, and the rest
 is bounded by local boundedness near a solution of the homogeneous equation. -/
@@ -173,18 +175,20 @@ private theorem exists_ae_abs_value_le_mul_add_lowerOrder_add_divergence_of_mul_
     _ ≤ D * (max 1 K * (Q + P)) := by gcongr; exact add_mul_le_max_one_mul_add hQ hP
     _ = _ := by ring
 
-/-- *Local boundedness of weak solutions with a right-hand side `f + ∂ᵢFⁱ` and a mass coefficient of
-either sign* (Gilbarg–Trudinger, Theorem 8.17). Let $`n \ge 1` be the dimension, let $`r > 1` with
-$`r > n/2`, let $`q > 2` with $`q > n`, and fix a bound {lean}`σ` for `βR/λ` and `γR²/λ`. There is
-$`D > 0`, depending only on `λ`, $`\Lambda`, $`n`, {lean}`r`, {lean}`q`, {lean}`σ` and the
-normalization of {lean}`mu`, such that the following holds. Let $`a` be measurable and uniformly
-elliptic on $`\Omega` with constants `λ, Λ`, let $`b` and $`c` be measurable with $`\|b\| \le \beta`
-and $`|c| \le \gamma` on $`\Omega`, $`c` of either sign, and let $`u \in H^1(\Omega)` be a weak
-solution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = f + ∂ᵢFⁱ` with $`f \in L^r(B(x_0, R))` and
-`F ∈ L^q(B(x₀, R); ℝⁿ)`. If $`B(x_0, R) \subseteq \Omega`, `βR ≤ σλ` and `γR² ≤ σλ`, then almost
-everywhere on $`B(x_0, R/2)`
+/-- *Local boundedness of weak solutions with a right-hand side $`f + \partial_i F^i` and a mass
+coefficient of either sign* (Gilbarg–Trudinger, Theorem 8.17). Let $`n \ge 1` be the dimension, let
+$`r > 1` with $`r > n/2`, let $`q > 2` with $`q > n`, and fix a bound {lean}`σ` for
+$`\beta R/\lambda` and $`\gamma R^2/\lambda`. There is $`D > 0`, depending only on $`\lambda`,
+$`\Lambda`, $`n`, {lean}`r`, {lean}`q`, {lean}`σ` and the normalization of {lean}`mu`, such that the
+following holds. Let $`a` be measurable and uniformly elliptic on $`\Omega` with constants
+$`\lambda, \Lambda`, let $`b` and $`c` be measurable with $`\|b\| \le \beta` and $`|c| \le \gamma`
+on $`\Omega`, $`c` of either sign, and let $`u \in H^1(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u = f + \partial_i F^i` with
+$`f \in L^r(B(x_0, R))` and $`F \in L^q(B(x_0, R); \mathbb{R}^n)`. If $`B(x_0, R) \subseteq \Omega`,
+$`\beta R \le \sigma \lambda` and $`\gamma R^2 \le \sigma \lambda`, then almost everywhere on
+$`B(x_0, R/2)`
 
-`|u| ≤ D (R^(-n/2) ‖u‖_{L²(B(x₀, R))} + (R^(2 - n/r) ‖f‖_{Lʳ(B(x₀, R))} + R^(1 - n/q) ‖F‖_{L^q(B(x₀, R))}) / λ)`.
+$`|u| \le D (R^{-n/2} \|u\|_{L^2(B(x_0, R))} + (R^{2 - n/r} \|f\|_{L^r(B(x_0, R))} + R^{1 - n/q} \|F\|_{L^q(B(x_0, R))}) / \lambda)`.
 
 For $`c \ge 0` the condition on $`\gamma` is not needed and $`D` does not depend on it:
 {name}`TauCeti.PDE.exists_ae_abs_value_le_mul_add_lowerOrder_of_memLp_add_divergence`. -/
@@ -265,28 +269,30 @@ theorem exists_ae_abs_value_le_mul_add_lowerOrder_of_memLp_add_divergence_of_mul
   exact hy.trans (mul_rpow_mul_sqrt_add_div_le_mul hR (by linarith) hlam hD.le he₁.le he₂.le hsub
     hball hf hF)
 
-/-- *De Giorgi's theorem with a right-hand side `f + ∂ᵢFⁱ` and a mass coefficient of either sign*
-(Gilbarg–Trudinger, Theorem 8.24). Let $`n \ge 1` be the dimension. There is an exponent
-$`\alpha_0 \in (0, 1]`, depending only on `λ`, $`\Lambda`, $`n` and the normalization of the
-additive Haar measure {lean}`mu`, with the following property. Let $`r > 1` with $`r > n/2`, let
-$`q > 2` with $`q > n`, fix a bound $`\sigma` for `βR/λ` and `γR²/λ`, and let
-$`0 < \alpha < \alpha_0` with $`\alpha \le 2 - n/r` and $`\alpha \le 1 - n/q`. There is $`C > 0`,
-depending only on these quantities, such that the following holds. Let $`a` be measurable and
-uniformly elliptic on $`\Omega` with constants `λ, Λ`, let $`b` and $`c` be measurable with
-$`\|b\| \le \beta` and $`|c| \le \gamma` on $`\Omega`, $`c` of either sign, let $`f \in L^r(\Omega)`
-and `F ∈ L^q(Ω; ℝⁿ)`, and let $`u \in H^1(\Omega)` be a weak solution of
+/-- *De Giorgi's theorem with a right-hand side $`f + \partial_i F^i` and a mass coefficient of
+either sign* (Gilbarg–Trudinger, Theorem 8.24). Let $`n \ge 1` be the dimension. There is an
+exponent $`\alpha_0 \in (0, 1]`, depending only on $`\lambda`, $`\Lambda`, $`n` and the
+normalization of the additive Haar measure {lean}`mu`, with the following property. Let $`r > 1`
+with $`r > n/2`, let $`q > 2` with $`q > n`, fix a bound $`\sigma` for $`\beta R/\lambda` and
+$`\gamma R^2/\lambda`, and let $`0 < \alpha < \alpha_0` with $`\alpha \le 2 - n/r` and
+$`\alpha \le 1 - n/q`. There is $`C > 0`, depending only on these quantities, such that the
+following holds. Let $`a` be measurable and uniformly elliptic on $`\Omega` with constants
+$`\lambda, \Lambda`, let $`b` and $`c` be measurable with $`\|b\| \le \beta` and $`|c| \le \gamma`
+on $`\Omega`, $`c` of either sign, let $`f \in L^r(\Omega)` and $`F \in L^q(\Omega; \mathbb{R}^n)`,
+and let $`u \in H^1(\Omega)` be a weak solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = f + ∂ᵢFⁱ`,
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u = f + \partial_i F^i`,
 
-that is `a(u, v) = ∫_Ω f v - ∫_Ω ⟪F, ∇v⟫` for every $`v \in H^1_0(\Omega)`. If the closed
-$`R`-thickening of a set $`K` lies in $`\Omega`, `βR ≤ σλ` and `γR² ≤ σλ`, then the precise
-representative of $`u` is Hölder continuous on $`K` with exponent $`\alpha` and constant
+that is $`a(u, v) = \int_\Omega f v - \int_\Omega \langle F, \nabla v \rangle` for every
+$`v \in H^1_0(\Omega)`. If the closed $`R`-thickening of a set $`K` lies in $`\Omega`,
+$`\beta R \le \sigma \lambda` and $`\gamma R^2 \le \sigma \lambda`, then the precise representative
+of $`u` is Hölder continuous on $`K` with exponent $`\alpha` and constant
 
-`C R^(-α) (R^(-n/2) ‖u‖_{L²(Ω)} + (R^(2 - n/r) ‖f‖_{Lʳ(Ω)} + R^(1 - n/q) ‖F‖_{L^q(Ω)}) / λ)`.
+$`C R^{-\alpha} (R^{-n/2} \|u\|_{L^2(\Omega)} + (R^{2 - n/r} \|f\|_{L^r(\Omega)} + R^{1 - n/q} \|F\|_{L^q(\Omega)}) / \lambda)`.
 
 The precise representative agrees with $`u` almost everywhere on $`\Omega`
 ({name}`TauCeti.W1p.ae_eq_preciseRepresentative`). For $`c \ge 0` the condition on $`\gamma` is not
-needed, at the cost of the factor `1 + γR²/λ` in the constant:
+needed, at the cost of the factor $`1 + \gamma R^2/\lambda` in the constant:
 {name}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_lowerOrder_of_memLp_add_divergence`. -/
 theorem exists_holderOnWith_preciseRepresentative_lowerOrder_of_memLp_add_divergence_of_mul_sq_le
     [Nonempty ι] :
@@ -368,14 +374,15 @@ theorem exists_holderOnWith_preciseRepresentative_lowerOrder_of_memLp_add_diverg
   gcongr
 
 /-- *De Giorgi's theorem with lower-order terms and a mass coefficient of either sign.* Let $`n` be
-the dimension, and fix a bound {lean}`σ` for `βR/λ` and `γR²/λ`. There are $`\alpha \in (0, 1]` and
-$`C > 0`, depending only on `λ`, $`\Lambda`, {lean}`σ`, the dimension and the normalization of the
-additive Haar measure {lean}`mu`, such that the following holds. Let $`a` be measurable and
-uniformly elliptic on $`\Omega` with constants `λ, Λ`, let $`b` and $`c` be measurable with
-$`\|b\| \le \beta` and $`|c| \le \gamma` on $`\Omega`, $`c` of either sign, and let
-$`u \in H^1(\Omega)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = 0`. If the closed
-$`R`-thickening of a set $`K` lies in $`\Omega`, `βR ≤ σλ` and `γR² ≤ σλ`, then the precise
-representative of $`u` is Hölder continuous on $`K` with exponent $`\alpha` and constant
+the dimension, and fix a bound {lean}`σ` for $`\beta R/\lambda` and $`\gamma R^2/\lambda`. There are
+$`\alpha \in (0, 1]` and $`C > 0`, depending only on $`\lambda`, $`\Lambda`, {lean}`σ`, the
+dimension and the normalization of the additive Haar measure {lean}`mu`, such that the following
+holds. Let $`a` be measurable and uniformly elliptic on $`\Omega` with constants
+$`\lambda, \Lambda`, let $`b` and $`c` be measurable with $`\|b\| \le \beta` and $`|c| \le \gamma`
+on $`\Omega`, $`c` of either sign, and let $`u \in H^1(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u = 0`. If the closed $`R`-thickening of a
+set $`K` lies in $`\Omega`, $`\beta R \le \sigma \lambda` and $`\gamma R^2 \le \sigma \lambda`, then
+the precise representative of $`u` is Hölder continuous on $`K` with exponent $`\alpha` and constant
 $`C R^{-\alpha} R^{-n/2} \|u\|_{L^2(\Omega)}`.
 
 This is the case $`f = 0`, $`F = 0` of
@@ -423,8 +430,9 @@ theorem exists_holderOnWith_preciseRepresentative_lowerOrder_of_mul_sq_le (σ : 
 /-- *Continuity of weak solutions with lower-order terms.* Let {lean}`a` be measurable and uniformly
 elliptic on $`\Omega`, let {lean}`b` and {lean}`c` be measurable and bounded on $`\Omega`, {lean}`c`
 of either sign, and let $`u \in H^1(\Omega)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = 0`. Then the precise representative of {lean}`u`, which agrees with
-{lean}`u` almost everywhere on $`\Omega`, is continuous on $`\Omega`. -/
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u = 0`. Then the precise representative of
+{lean}`u`, which agrees with {lean}`u` almost everywhere on $`\Omega`, is continuous on $`\Omega`.
+-/
 theorem continuousOn_preciseRepresentative_lowerOrder
     {Omega : Opens (EuclideanSpace ℝ ι)} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : EuclideanSpace ℝ ι → ℝ} {beta gamma : ℝ}

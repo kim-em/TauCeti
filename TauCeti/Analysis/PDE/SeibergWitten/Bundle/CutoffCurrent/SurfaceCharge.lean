@@ -9,56 +9,59 @@ public import TauCeti.Analysis.PDE.SeibergWitten.Bundle.CutoffCurrent
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.HermitianLine.SurfaceIntegral
 import TauCeti.Geometry.Manifold.DeRham.Integration.Exact
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The charge of the cutoff current on a closed surface
 
-Let `(V, J, ∇)` be a Hermitian line over a manifold `M`, `α` a smooth section and
-`Θ = i F_∇ + d(χ(|α|²) τ) = d(χ(|α|²) τ) - f` its cutoff current
-(`CovariantDerivative.cutoffCurrent`). For a smooth map `g : N → M` from a closed surface oriented
-by `oN`, this file computes the charge `(2π)⁻¹ ∫_N g^* Θ`:
+Let $`(V, J, \nabla)` be a Hermitian line over a manifold $`M`, $`\alpha` a smooth section and
+$`\Theta = i F_\nabla + d(\chi(|\alpha|^2) \tau) = d(\chi(|\alpha|^2) \tau) - f` its cutoff current
+({name}`CovariantDerivative.cutoffCurrent`). For a smooth map $`g : N \to M` from a closed surface
+oriented by $`\mathit{oN}`, this file computes the charge $`(2\pi)^{-1} \int_N g^* \Theta`:
 
-`∫_N g^* Θ = 2π ⟨e(V), g_*[N]⟩`
+$`\int_N g^* \Theta = 2\pi \langle e(V), g_*[N] \rangle`
 
-(`CovariantDerivative.IsHermitianLine.`
-`integralTopForm_mpullback_cutoffCurrent_eq_two_pi_mul_evalFundamentalClass_eulerClass`), where
-`e(V)` is the Euler class of `V` oriented as a complex line, its first Chern class, and
-`⟨e(V), g_*[N]⟩` its Kronecker pairing with the image of the fundamental class of `N`. The
-cutoff current differs from minus the curvature form `f` by the exact form `d(χ(|α|²) τ)`, whose
-pullback integrates to zero on the closed surface `N`, so `∫_N g^* Θ = -∫_N g^* f`
-(`CovariantDerivative.IsHermitianLine.integralTopForm_mpullback_cutoffCurrent_eq_neg`). The
-curvature integral is the Chern–Weil integral
-`∫_N g^* f = -2π ⟨e(V), g_*[N]⟩`
-(`CovariantDerivative.IsHermitianLine.`
-`integralTopForm_mpullback_lineCurvatureForm_eq_neg_two_pi_mul_evalFundamentalClass_eulerClass`).
+({name}`CovariantDerivative.IsHermitianLine`.
+{forward (full := CovariantDerivative.IsHermitianLine.integralTopForm_mpullback_cutoffCurrent_eq_two_pi_mul_evalFundamentalClass_eulerClass)}`integralTopForm_mpullback_cutoffCurrent_eq_two_pi_mul_evalFundamentalClass_eulerClass`),
+where $`e(V)` is the Euler class of $`V` oriented as a complex line, its first Chern class, and
+$`\langle e(V), g_*[N] \rangle` its Kronecker pairing with the image of the fundamental class of
+$`N`. The cutoff current differs from minus the curvature form $`f` by the exact form
+$`d(\chi(|\alpha|^2) \tau)`, whose pullback integrates to zero on the closed surface $`N`, so
+$`\int_N g^* \Theta = -\int_N g^* f`
+({forward}`CovariantDerivative.IsHermitianLine.integralTopForm_mpullback_cutoffCurrent_eq_neg`). The
+curvature integral is the Chern–Weil integral $`\int_N g^* f = -2\pi \langle e(V), g_*[N] \rangle`
+({name}`CovariantDerivative.IsHermitianLine`.
+{name (full := CovariantDerivative.IsHermitianLine.integralTopForm_mpullback_lineCurvatureForm_eq_neg_two_pi_mul_evalFundamentalClass_eulerClass)}`integralTopForm_mpullback_lineCurvatureForm_eq_neg_two_pi_mul_evalFundamentalClass_eulerClass`).
 
-So the charge of the cutoff current on a closed surface is an integer, the degree of `V` along
-`g`, and it does not depend on the section `α`, the cutoff `χ` or the unitary connection, and is
-unchanged when `g` moves through a continuous homotopy
-(`CovariantDerivative.IsHermitianLine.integralTopForm_mpullback_cutoffCurrent_eq_of_homotopic`).
+So the charge of the cutoff current on a closed surface is an integer, the degree of $`V` along
+$`g`, and it does not depend on the section $`\alpha`, the cutoff $`\chi` or the unitary connection,
+and is unchanged when $`g` moves through a continuous homotopy
+({forward}`CovariantDerivative.IsHermitianLine.integralTopForm_mpullback_cutoffCurrent_eq_of_homotopic`).
 
-In Taubes's passage from solutions of the Seiberg–Witten equations to pseudoholomorphic curves,
-`V` is the twisting line `E` over the four-manifold, and the connection, the section `α` and the
-cutoff current vary with the large parameter `r`. The charge of every closed surface is then the
-same integer `⟨c₁(E), g_*[N]⟩` for every `r` and every solution. This is the closed counterpart
-of the framed charge of a disc with boundary where `α` does not vanish
-(`CovariantDerivative.IsHermitianLine.`
-`integralTopForm_smul_mpullback_cutoffCurrent_eq_two_pi_mul_degree`).
+In Taubes's passage from solutions of the Seiberg–Witten equations to pseudoholomorphic curves, $`V`
+is the twisting line $`E` over the four-manifold, and the connection, the section $`\alpha` and the
+cutoff current vary with the large parameter $`r`. The charge of every closed surface is then the
+same integer $`\langle c_1(E), g_*[N] \rangle` for every $`r` and every solution. This is the closed
+counterpart of the framed charge of a disc with boundary where $`\alpha` does not vanish
+({name}`CovariantDerivative.IsHermitianLine`.
+{name (scope := "TauCeti.Analysis.PDE.SeibergWitten.Bundle.DiscCharge.Pullback") (full := CovariantDerivative.IsHermitianLine.integralTopForm_smul_mpullback_cutoffCurrent_eq_two_pi_mul_degree)}`integralTopForm_smul_mpullback_cutoffCurrent_eq_two_pi_mul_degree`).
 
 ## Main results
 
-* `CovariantDerivative.IsHermitianLine.integralTopForm_mpullback_cutoffCurrent_eq_neg`:
-  `∫_N g^* Θ = -∫_N g^* f` for a smooth map `g` from a closed oriented surface.
-* `CovariantDerivative.IsHermitianLine.`
-  `integralTopForm_mpullback_cutoffCurrent_eq_two_pi_mul_evalFundamentalClass_eulerClass`:
-  `∫_N g^* Θ = 2π ⟨e(V), g_*[N]⟩`.
-* `CovariantDerivative.IsHermitianLine.integralTopForm_mpullback_cutoffCurrent_eq_of_homotopic`:
+* {forward}`CovariantDerivative.IsHermitianLine.integralTopForm_mpullback_cutoffCurrent_eq_neg`:
+  $`\int_N g^* \Theta = -\int_N g^* f` for a smooth map $`g` from a closed oriented surface.
+* {name}`CovariantDerivative.IsHermitianLine`.
+  {forward (full := CovariantDerivative.IsHermitianLine.integralTopForm_mpullback_cutoffCurrent_eq_two_pi_mul_evalFundamentalClass_eulerClass)}`integralTopForm_mpullback_cutoffCurrent_eq_two_pi_mul_evalFundamentalClass_eulerClass`:
+  $`\int_N g^* \Theta = 2\pi \langle e(V), g_*[N] \rangle`.
+* {forward}`CovariantDerivative.IsHermitianLine.integralTopForm_mpullback_cutoffCurrent_eq_of_homotopic`:
   the charge does not depend on the section, the cutoff, the unitary connection or the homotopy
-  class of `g`.
+  class of $`g`.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, §5–§6.
 -/
 
@@ -85,11 +88,13 @@ variable {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDime
   {cov : CovariantDerivative I F V} [ContMDiffCovariantDerivative cov ∞]
   {J : Π x : M, V x →L[ℝ] V x}
 
-/-- **The cutoff current and the curvature form have opposite integrals on a closed surface.**
-Let `(V, J, ∇)` be a Hermitian line over `M` with curvature form `f`, `α` a smooth section, `χ` a
-smooth cutoff vanishing near `0` and `Θ` the cutoff current. For a smooth map `g` from a closed
-surface oriented by `oN`, `∫_N g^* Θ = -∫_N g^* f`: the form `Θ + f = d(χ(|α|²) τ)` is exact on
-`M`, so its pullback integrates to zero on `N`. -/
+/-- *The cutoff current and the curvature form have opposite integrals on a closed surface.* Let
+$`(V, J, \nabla)` be a Hermitian line over {lean}`M` with curvature form $`f`, {lean}`α` a smooth
+section, {lean}`χ` a smooth cutoff vanishing near $`0` and $`\Theta` the cutoff current. For a
+smooth map {lean}`g` from a closed surface oriented by {lean}`oN`,
+$`\int_N g^* \Theta = -\int_N g^* f`: the form $`\Theta + f = d(\chi(|\alpha|^2) \tau)` is exact on
+{lean}`M`, so its pullback integrates to zero on {lean}`N`.
+-/
 theorem integralTopForm_mpullback_cutoffCurrent_eq_neg
     (oN : Manifold.Orientation 𝓘(ℝ, X) N (Fin 2)) (hL : cov.IsHermitianLine J)
     {α : Π x : M, V x} (hα : CMDiff ∞ (T% α)) {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ)
@@ -108,10 +113,11 @@ theorem integralTopForm_mpullback_cutoffCurrent_eq_neg
   rw [Submodule.coe_add, map_add, integralTopForm_add_of_compactSpace oN hΘ hf] at h
   exact eq_neg_of_add_eq_zero_left h
 
-/-- **The charge of the cutoff current on a closed surface is the degree of the line.** Let
-`(V, J, ∇)` be a Hermitian line over `M`, oriented by `o` as a complex line, `α` a smooth section,
-`χ` a smooth cutoff vanishing near `0` and `Θ` the cutoff current. For a smooth map `g` from a
-closed surface oriented by `oN`, `∫_N g^* Θ = 2π ⟨e(V), g_*[N]⟩`. -/
+/-- *The charge of the cutoff current on a closed surface is the degree of the line.* Let
+$`(V, J, \nabla)` be a Hermitian line over {lean}`M`, oriented by {lean}`o` as a complex line,
+{lean}`α` a smooth section, {lean}`χ` a smooth cutoff vanishing near $`0` and $`\Theta` the cutoff
+current. For a smooth map {lean}`g` from a closed surface oriented by {lean}`oN`,
+$`\int_N g^* \Theta = 2\pi \langle e(V), g_*[N] \rangle`. -/
 theorem integralTopForm_mpullback_cutoffCurrent_eq_two_pi_mul_evalFundamentalClass_eulerClass
     (hX : finrank ℝ X = 2) (oN : Manifold.Orientation 𝓘(ℝ, X) N (Fin 2))
     (hL : cov.IsHermitianLine J) (o : VectorBundleOrientation F V (Fin 2))
@@ -127,10 +133,12 @@ theorem integralTopForm_mpullback_cutoffCurrent_eq_two_pi_mul_evalFundamentalCla
     integralTopForm_mpullback_lineCurvatureForm_eq_neg_two_pi_mul_evalFundamentalClass_eulerClass
       hX oN hL o hJo g, neg_neg]
 
-/-- **The charge of the cutoff current on a closed surface is topological.** For two unitary
-connections on the same line `(V, J)`, two smooth sections, two smooth cutoffs vanishing near `0`,
-and two smooth maps `g₀` and `g₁` from a closed oriented surface that are homotopic through
-continuous maps, the two cutoff currents have the same integral: `∫_N g₀^* Θ' = ∫_N g₁^* Θ`. -/
+/-- *The charge of the cutoff current on a closed surface is topological.* For two unitary
+connections on the same line $`(V, J)`, two smooth sections, two smooth cutoffs vanishing near $`0`,
+and two smooth maps {lean}`g₀` and {lean}`g₁` from a closed oriented surface that are homotopic
+through continuous maps, the two cutoff currents have the same integral:
+$`\int_N g_0^* \Theta' = \int_N g_1^* \Theta`.
+-/
 theorem integralTopForm_mpullback_cutoffCurrent_eq_of_homotopic
     {cov' : CovariantDerivative I F V} [ContMDiffCovariantDerivative cov' ∞]
     (hX : finrank ℝ X = 2) (oN : Manifold.Orientation 𝓘(ℝ, X) N (Fin 2))

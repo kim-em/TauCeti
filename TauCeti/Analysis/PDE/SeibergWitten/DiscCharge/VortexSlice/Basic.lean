@@ -11,67 +11,74 @@ import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.Analysis.Polynomial.Monic.RootBound
 import TauCeti.Analysis.Polynomial.PrescribedPowerSums
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dilated plane vortices as model slices
 
-Let `x` be a smooth framed degree-`m` plane vortex with zero divisor `D`, and write
-`u = 1 - |α|²` for its modulus defect. Its normalized flux density `u / 16π` has mass `m`, and
-dilated by `ε > 0` it is the density
+Let $`x` be a smooth framed degree-$`m` plane vortex with zero divisor $`D`, and write
+$`u = 1 - |\alpha|^2` for its modulus defect. Its normalized flux density $`u / 16\pi` has mass
+$`m`, and dilated by $`\varepsilon > 0` it is the density
 
-`g_ε(W) = u(W / ε) / (8 ε²)`  (`TauCeti.SeibergWitten.vortexSliceDensity`)
+$`g_{\varepsilon}(W) = u(W / \varepsilon) / (8 \varepsilon^2)`
+({forward}`TauCeti.SeibergWitten.vortexSliceDensity`)
 
-for the normalized slice `g_ε dλ / 2π` on a closed disc `B_R`, the form in which slices of the
-curvature current are compared with each other
-(`TauCeti.SeibergWitten.posSliceMeasure`, `TauCeti.SeibergWitten.negSliceMeasure`). In Taubes's
-analysis of Seiberg–Witten solutions near a pseudoholomorphic curve these are the model slices:
-`ε` is the ratio of the vortex scale to the size of the zero set in the normal direction, and the
-zeros `ε D` lie in a disc of fixed radius `R₀ < R`.
+for the normalized slice $`g_\varepsilon \, d\lambda / 2\pi` on a closed disc $`B_R`, the form in
+which slices of the curvature current are compared with each other
+({name}`TauCeti.SeibergWitten.posSliceMeasure`, {name}`TauCeti.SeibergWitten.negSliceMeasure`). In
+Taubes's analysis of Seiberg–Witten solutions near a pseudoholomorphic curve these are the model
+slices: $`\varepsilon` is the ratio of the vortex scale to the size of the zero set in the normal
+direction, and the zeros $`\varepsilon D` lie in a disc of fixed radius $`R_0 < R`.
 
-This file proves that, cut off to the disc `B_R`, the dilated vortex is a model slice with the
+This file proves that, cut off to the disc $`B_R`, the dilated vortex is a model slice with the
 properties that the stability of the Newton variance
-(`TauCeti.SeibergWitten.exists_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_le`) asks of
-a model. The density is nonnegative, so the negative slice measure vanishes
-(`TauCeti.SeibergWitten.negSliceMeasure_vortexSliceDensity`), and its total variation is at most
-`m` (`TauCeti.SeibergWitten.inv_two_pi_mul_setIntegral_abs_vortexSliceDensity_le`). Integrals
-against the slice are integrals against the undilated flux density, restricted to the points `w`
-with `ε w ∈ B_R` (`TauCeti.SeibergWitten.integral_posSliceMeasure_vortexSliceDensity`).
+({name}`TauCeti.SeibergWitten.exists_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_le`)
+asks of a model. The density is nonnegative, so the negative slice measure vanishes
+({forward}`TauCeti.SeibergWitten.negSliceMeasure_vortexSliceDensity`), and its total variation is at
+most $`m` ({forward}`TauCeti.SeibergWitten.inv_two_pi_mul_setIntegral_abs_vortexSliceDensity_le`).
+Integrals against the slice are integrals against the undilated flux density, restricted to the
+points $`w` with $`\varepsilon w \in B_R`
+({forward}`TauCeti.SeibergWitten.integral_posSliceMeasure_vortexSliceDensity`).
 
-**The Newton variance.** The moments of the whole dilated flux density are the power sums of `ε D`,
-so its Newton polynomial is `∏_{a ∈ D} (W - ε a)`, of variance `O(ε²)`
-(`TauCeti.Vortex.exists_integral_norm_prod_sq_mul_one_sub_normSq_le`). The moments of the slice
-differ from these by the tails outside `B_R`. A point `w` with `|ε w| > R` lies at distance at least
-`(1 - R₀ / R) |w|` from every zero, so the modulus defect there is at most
-`K exp (-(1 - R₀ / R) |w| / 4)` uniformly over the vortices
-(`TauCeti.Vortex.exists_one_sub_normSq_le_mul_exp_of_forall_le_norm_sub`), and since `|w| > R / ε`
-the tails of the moments of order at most `m` are `O(exp (-c / ε)) = O(ε)`
-(`TauCeti.Vortex.integrable_and_integral_norm_smul_indicator_compl_pow_le`). The Newton coefficients
-are Lipschitz in the moments, so the Newton polynomial of the slice is within `O(ε)` of
-`∏ (W - ε a)` on the disc, and the Newton variance of the slice is at most `C ε²`, with `C`
-depending only on `m`, `R₀` and `R`
-(`exists_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_vortexSliceDensity_le`).
+*The Newton variance.* The moments of the whole dilated flux density are the power sums of
+$`\varepsilon D`, so its Newton polynomial is $`\prod_{a \in D} (W - \varepsilon a)`, of variance
+$`O(\varepsilon^2)` ({name}`TauCeti.Vortex.exists_integral_norm_prod_sq_mul_one_sub_normSq_le`). The
+moments of the slice differ from these by the tails outside $`B_R`. A point $`w` with
+$`|\varepsilon w| > R` lies at distance at least $`(1 - R_0 / R) |w|` from every zero, so the
+modulus defect there is at most $`K \exp (-(1 - R_0 / R) |w| / 4)` uniformly over the vortices
+({name}`TauCeti.Vortex.exists_one_sub_normSq_le_mul_exp_of_forall_le_norm_sub`), and since
+$`|w| > R / \varepsilon` the tails of the moments of order at most $`m` are
+$`O(\exp (-c / \varepsilon)) = O(\varepsilon)`
+({name}`TauCeti.Vortex.integrable_and_integral_norm_smul_indicator_compl_pow_le`). The Newton
+coefficients are Lipschitz in the moments, so the Newton polynomial of the slice is within
+$`O(\varepsilon)` of $`\prod (W - \varepsilon a)` on the disc, and the Newton variance of the slice
+is at most $`C \varepsilon^2`, with $`C` depending only on $`m`, $`R_0` and $`R`
+({forward (full := TauCeti.SeibergWitten.exists_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_vortexSliceDensity_le)}`exists_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_vortexSliceDensity_le`).
 Collisions and every separation scale of the zeros are included.
 
-Consequently the compact moment lemma applies to every slice of mass `m` and small negative mass
-that is close in `L¹` to a dilated vortex at a small scale `ε`: it is close to the counting measure
-of the roots of the Newton polynomial of its own moments
-(`exists_forall_abs_setIntegral_mul_sub_sum_roots_le_of_integral_abs_sub_vortexSliceDensity_le`).
+Consequently the compact moment lemma applies to every slice of mass $`m` and small negative mass
+that is close in $`L^1` to a dilated vortex at a small scale $`\varepsilon`: it is close to the
+counting measure of the roots of the Newton polynomial of its own moments
+({forward (full := TauCeti.SeibergWitten.exists_forall_abs_setIntegral_mul_sub_sum_roots_le_of_integral_abs_sub_vortexSliceDensity_le)}`exists_forall_abs_setIntegral_mul_sub_sum_roots_le_of_integral_abs_sub_vortexSliceDensity_le`).
 
 ## Main results
 
-* `TauCeti.SeibergWitten.vortexSliceDensity`: the flux density of a plane vortex dilated by `ε`.
-* `TauCeti.SeibergWitten.integral_posSliceMeasure_vortexSliceDensity`: integrals against its
-  slice on `B_R` as integrals against the undilated flux density.
-* `exists_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_vortexSliceDensity_le`:
-  its slice has Newton variance at most `C ε²`.
-* `exists_forall_abs_setIntegral_mul_sub_sum_roots_le_of_integral_abs_sub_vortexSliceDensity_le`:
-  the compact moment lemma for slices `L¹`-close to dilated vortices.
+* {forward}`TauCeti.SeibergWitten.vortexSliceDensity`: the flux density of a plane vortex dilated by
+  $`\varepsilon`.
+* {forward}`TauCeti.SeibergWitten.integral_posSliceMeasure_vortexSliceDensity`: integrals against
+  its slice on $`B_R` as integrals against the undilated flux density.
+* {forward (full := TauCeti.SeibergWitten.exists_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_vortexSliceDensity_le)}`exists_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_vortexSliceDensity_le`:
+  its slice has Newton variance at most $`C \varepsilon^2`.
+* {forward (full := TauCeti.SeibergWitten.exists_forall_abs_setIntegral_mul_sub_sum_roots_le_of_integral_abs_sub_vortexSliceDensity_le)}`exists_forall_abs_setIntegral_mul_sub_sum_roots_le_of_integral_abs_sub_vortexSliceDensity_le`:
+  the compact moment lemma for slices $`L^1`-close to dilated vortices.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
-* C. H. Taubes, *Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -88,9 +95,10 @@ variable {x : ℂ → EuclideanSpace ℝ (Fin 4)} {ε R : ℝ}
 
 /-! ### The dilated flux density -/
 
-/-- The flux density of the plane-vortex field `x` dilated by `ε`, as a slice density:
-`g_ε(W) = (1 - |α(W / ε)|²) / (8 ε²)`. The normalized slice `g_ε dλ / 2π` is the image of the
-normalized flux density `(1 - |α|²) / 16π dw` under `w ↦ ε w`. -/
+/-- The flux density of the plane-vortex field {lean}`x` dilated by {lean}`ε`, as a slice density:
+$`g_\varepsilon(W) = (1 - |\alpha(W / \varepsilon)|^2) / (8 \varepsilon^2)`. The normalized slice
+$`g_\varepsilon \, d\lambda / 2\pi` is the image of the normalized flux density
+$`(1 - |\alpha|^2) / 16\pi \, dw` under $`w \mapsto \varepsilon w`. -/
 def vortexSliceDensity (x : ℂ → EuclideanSpace ℝ (Fin 4)) (ε : ℝ) (W : ℂ) : ℝ :=
   (1 - 4 * (x ((ε : ℂ)⁻¹ * W) 2 ^ 2 + x ((ε : ℂ)⁻¹ * W) 3 ^ 2)) / (8 * ε ^ 2)
 
@@ -99,7 +107,8 @@ theorem vortexSliceDensity_def (x : ℂ → EuclideanSpace ℝ (Fin 4)) (ε : �
       (1 - 4 * (x ((ε : ℂ)⁻¹ * W) 2 ^ 2 + x ((ε : ℂ)⁻¹ * W) 3 ^ 2)) / (8 * ε ^ 2) :=
   (rfl)
 
-/-- At the dilated point `ε w`, the density is the modulus defect at `w` divided by `8 ε²`. -/
+/-- At the dilated point $`\varepsilon w`, the density is the modulus defect at {lean}`w` divided by
+$`8 \varepsilon^2`. -/
 theorem vortexSliceDensity_mul (hε : ε ≠ 0) (w : ℂ) :
     vortexSliceDensity x ε ((ε : ℂ) * w) = (1 - 4 * (x w 2 ^ 2 + x w 3 ^ 2)) / (8 * ε ^ 2) := by
   rw [vortexSliceDensity_def, inv_mul_cancel_left₀ (Complex.ofReal_ne_zero.2 hε)]
@@ -110,15 +119,16 @@ theorem continuous_vortexSliceDensity (hp : Continuous fun w ↦ x w 2)
   exact (continuous_const.sub (continuous_const.mul (((hp.comp hε).pow 2).add
     ((hq.comp hε).pow 2)))).div_const _
 
-/-- The modulus defect `1 - |α|²` of a vortex with `|α| → 1` at infinity is nonnegative. -/
+/-- The modulus defect $`1 - |\alpha|^2` of a vortex with $`|\alpha| \to 1` at infinity is
+nonnegative. -/
 private theorem one_sub_normSq_nonneg (hp : ContDiff ℝ 2 fun w ↦ x w 2)
     (hq : ContDiff ℝ 2 fun w ↦ x w 3) (hsol : ∀ z, Vortex.equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1)) (w : ℂ) :
     0 ≤ 1 - 4 * (x w 2 ^ 2 + x w 3 ^ 2) :=
   sub_nonneg.2 (Vortex.normSq_le_one_of_tendsto hp hq hsol hlim w)
 
-/-- The dilated flux density of a vortex with `|α| → 1` at infinity is nonnegative, since
-`|α| ≤ 1`. -/
+/-- The dilated flux density of a vortex with $`|\alpha| \to 1` at infinity is nonnegative, since
+$`|\alpha| \le 1`. -/
 theorem vortexSliceDensity_nonneg (hp : ContDiff ℝ 2 fun w ↦ x w 2)
     (hq : ContDiff ℝ 2 fun w ↦ x w 3) (hsol : ∀ z, Vortex.equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1)) (ε : ℝ) (W : ℂ) :
@@ -133,8 +143,8 @@ theorem integrableOn_vortexSliceDensity (hp : Continuous fun w ↦ x w 2)
   (continuous_vortexSliceDensity hp hq ε).continuousOn.integrableOn_compact
     (isCompact_closedBall _ _)
 
-/-- The negative slice measure of the dilated flux density of a vortex with `|α| → 1` at infinity
-vanishes. -/
+/-- The negative slice measure of the dilated flux density of a vortex with $`|\alpha| \to 1` at
+infinity vanishes. -/
 theorem negSliceMeasure_vortexSliceDensity (hp : ContDiff ℝ 2 fun w ↦ x w 2)
     (hq : ContDiff ℝ 2 fun w ↦ x w 3) (hsol : ∀ z, Vortex.equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1)) (ε R : ℝ) :
@@ -145,10 +155,11 @@ theorem negSliceMeasure_vortexSliceDensity (hp : ContDiff ℝ 2 fun w ↦ x w 2)
 
 /-! ### Integrals against the dilated slice -/
 
-/-- **Integrals against the dilated slice.** For `ε > 0`, integrating `h` against the positive
-slice measure of the dilated flux density on the closed disc of radius `R` is integrating
-`h(ε w)`, cut off to `ε w ∈ B_R`, against the undilated flux density `(1 - |α(w)|²) / 16π dw`.
-Only continuity of the section and `|α| ≤ 1` are used. -/
+/-- *Integrals against the dilated slice.* For $`\varepsilon > 0`, integrating {lean}`h` against the
+positive slice measure of the dilated flux density on the closed disc of radius {lean}`R` is
+integrating $`h(\varepsilon w)`, cut off to $`\varepsilon w \in B_R`, against the undilated flux
+density $`(1 - |\alpha(w)|^2) / 16\pi \, dw`. Only continuity of the section and $`|\alpha| \le 1`
+are used. -/
 theorem integral_posSliceMeasure_vortexSliceDensity {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (hp : Continuous fun w ↦ x w 2) (hq : Continuous fun w ↦ x w 3)
     (hu₀ : ∀ w, 0 ≤ 1 - 4 * (x w 2 ^ 2 + x w 3 ^ 2)) (hε : 0 < ε) (R : ℝ) (h : ℂ → E) :
@@ -178,8 +189,8 @@ theorem integral_posSliceMeasure_vortexSliceDensity {E : Type*} [NormedAddCommGr
         field_simp
         ring
 
-/-- **The total variation of the dilated slice.** The normalized slice of the dilated flux density
-of a smooth framed degree-`m` vortex on any closed disc has total variation at most `m`. -/
+/-- *The total variation of the dilated slice.* The normalized slice of the dilated flux density of
+a smooth framed degree-{lean}`m` vortex on any closed disc has total variation at most {lean}`m`. -/
 theorem inv_two_pi_mul_setIntegral_abs_vortexSliceDensity_le (hx : ContDiff ℝ 2 x)
     (hsol : ∀ z, Vortex.equation x z = 0) {m : ℕ}
     (hframe : Tendsto (fun z ↦ Vortex.sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹)
@@ -221,8 +232,10 @@ variable (hx : ContDiff ℝ 2 x) (hsol : ∀ z, Vortex.equation x z = 0) {m : �
 include hx hsol hframe hD
 
 omit hD in
-/-- The polynomial `∏_{a ∈ D} (W - ε a)` has variance at most `C₁ ε² / 16π` against the dilated
-slice on any disc, if `∫ |∏_{a ∈ D} (ε w - ε a)|² (1 - |α(w)|²) dw ≤ C₁ ε²`. -/
+/-- The polynomial $`\prod_{a \in D} (W - \varepsilon a)` has variance at most
+$`C_1 \varepsilon^2 / 16\pi` against the dilated slice on any disc, if
+$`\int |\prod_{a \in D} (\varepsilon w - \varepsilon a)|^2 (1 - |\alpha(w)|^2) \, dw \le C_1 \varepsilon^2`.
+-/
 private theorem integral_norm_eval_prod_sq_posSliceMeasure_le (hε : 0 < ε) {C₁ : ℝ}
     (hint : Integrable fun w ↦ ‖(D.map fun a ↦ (ε : ℂ) * w - ε * a).prod‖ ^ 2 *
       (1 - 4 * (x w 2 ^ 2 + x w 3 ^ 2)))
@@ -236,11 +249,12 @@ private theorem integral_norm_eval_prod_sq_posSliceMeasure_le (hε : 0 < ε) {C�
   rw [integral_posSliceMeasure_vortexSliceDensity (hxi 2).continuous (hxi 3).continuous hu hε]
   exact Vortex.integral_smul_indicator_norm_eval_sq_le hu hint (hvar.trans_eq (by field_simp))
 
-/-- **The moments of the dilated slice.** Let `0 ≤ R₀ < R`, `0 < b` with `8 b R ≤ R - R₀`, and
-`1 - |α|² ≤ K exp (-ρ / 4)` at distance at least `ρ` from the zeros. If `0 < ε ≤ 1` and
-`ε |a| ≤ R₀` for every zero `a`, then for `k ≤ m` the `k`-th moment of the dilated slice on the
-disc of radius `R` differs from the power sum `∑_{a ∈ D} (ε a)ᵏ` by at most `A ε`, with the
-constant `A` of the tail estimate. -/
+/-- *The moments of the dilated slice.* Let $`0 \le R_0 < R`, $`0 < b` with $`8 b R \le R - R_0`,
+and $`1 - |\alpha|^2 \le K \exp(-\rho / 4)` at distance at least $`\rho` from the zeros. If
+$`0 < \varepsilon \le 1` and $`\varepsilon |a| \le R_0` for every zero $`a`, then for $`k \le m` the
+{lean}`k`-th moment of the dilated slice on the disc of radius {lean}`R` differs from the power sum
+$`\sum_{a \in D} (\varepsilon a)^k` by at most $`A \varepsilon`, with the constant $`A` of the tail
+estimate. -/
 private theorem norm_moment_sub_sum_map_pow_le {R₀ b K : ℝ} (hR₀ : 0 ≤ R₀) (hR : R₀ < R)
     (hb : 0 < b) (hbR : 8 * b * R ≤ R - R₀)
     (hK : ∀ w ρ, (∀ a ∈ D, ρ ≤ ‖w - a‖) →
@@ -294,10 +308,11 @@ private theorem norm_moment_sub_sum_map_pow_le {R₀ b K : ℝ} (hR₀ : 0 ≤ R
 
 end Vortex
 
-/-- The Newton variance of the dilated slice of one vortex, once the dilated zeros `ε D` lie in
-the closed disc of radius `R`, the moments of the slice are within `A ε` of the power sums of
-`ε D`, and `∫ |∏_{a ∈ D} (ε w - ε a)|² (1 - |α(w)|²) dw ≤ C₁ ε²`. Here
-`E = (m + 1) ((2m + 3) R)ᵐ`, `B = (m + 1) ((m + 1) R)ᵐ` and `ι = min 1 R ^ m`. -/
+/-- The Newton variance of the dilated slice of one vortex, once the dilated zeros $`\varepsilon D`
+lie in the closed disc of radius {lean}`R`, the moments of the slice are within $`A \varepsilon` of
+the power sums of $`\varepsilon D`, and
+$`\int |\prod_{a \in D} (\varepsilon w - \varepsilon a)|^2 (1 - |\alpha(w)|^2) \, dw \le C_1 \varepsilon^2`.
+Here $`E = (m + 1) ((2m + 3) R)^m`, $`B = (m + 1) ((m + 1) R)^m` and $`\iota = \min 1 R^m`. -/
 private theorem integral_norm_eval_newtonPolynomial_sq_le_of_norm_sub_le
     {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     {m : ℕ} {D : Multiset ℂ} (hx : ContDiff ℝ 2 x) (hsol : ∀ z, Vortex.equation x z = 0)
@@ -370,13 +385,14 @@ private theorem integral_norm_eval_newtonPolynomial_sq_le_of_norm_sub_le
           nlinarith [(by positivity :
             0 ≤ (2 * (C₁ / (16 * π)) + 2 * m * (E * (A / ι)) ^ 2) * ε ^ 2)]
 
-/-- **The Newton variance of a dilated plane vortex as a slice.** For every degree `m` and radii
-`0 ≤ R₀ < R` there is a constant `C ≥ 0` with the following property. Let `x` be a smooth plane
-vortex with the degree-`m` end framing and zero divisor `D`, and let `0 < ε ≤ 1` with
-`ε |a| ≤ R₀` for every zero `a`. Then the normalized slice of the dilated flux density on the
-closed disc of radius `R` has Newton variance `∫ |P|² dμ⁺ ≤ C ε²`, where `P` is the Newton
-polynomial of degree `m` of the moments of the slice. The constant depends only on `m`, `R₀` and
-`R`, not on the vortex or on the configuration of its zeros. -/
+/-- *The Newton variance of a dilated plane vortex as a slice.* For every degree {lean}`m` and radii
+$`0 \le R_0 < R` there is a constant $`C \ge 0` with the following property. Let $`x` be a smooth
+plane vortex with the degree-{lean}`m` end framing and zero divisor $`D`, and let
+$`0 < \varepsilon \le 1` with $`\varepsilon |a| \le R_0` for every zero $`a`. Then the normalized
+slice of the dilated flux density on the closed disc of radius {lean}`R` has Newton variance
+$`\int |P|^2 \, d\mu^+ \le C \varepsilon^2`, where $`P` is the Newton polynomial of degree {lean}`m`
+of the moments of the slice. The constant depends only on {lean}`m`, {lean}`R₀` and {lean}`R`, not
+on the vortex or on the configuration of its zeros. -/
 theorem exists_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_vortexSliceDensity_le
     (m : ℕ) {R₀ : ℝ} (hR₀ : 0 ≤ R₀) (hR : R₀ < R) :
     ∃ C, 0 ≤ C ∧ ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
@@ -408,15 +424,17 @@ theorem exists_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_vortexSlic
       fun k hk ↦ norm_moment_sub_sum_map_pow_le (hx.of_le (by simp)) hsol hframe hD hR₀ hR hb hbR
         (hK x D hx hsol hframe hD) hε₀ hε₁ hRD hk⟩
 
-/-- **The compact moment lemma for slices close to dilated plane vortices.** Given `m`, radii
-`0 ≤ R₀ < R` and an accuracy `η > 0`, there are thresholds `ε₀ > 0` and `δ > 0` with the
-following property. Let `x` be a smooth plane vortex with the degree-`m` end framing and zero
-divisor `D`, let `0 < ε ≤ ε₀` with `ε |a| ≤ R₀` for every zero `a`, and let `f` be a density
-integrable on the closed disc of radius `R` whose normalized slice has total mass `m` and negative
-mass at most `δ`, within `δ` in `L¹` (normalized by `2π`) of the dilated flux density `g_ε` of
-`x`. Then for every `1`-Lipschitz `φ : ℂ → ℝ` bounded by `1`, the integral of `φ` against the
-normalized slice of `f` is within `η` of the sum of `φ` over the roots of the Newton polynomial of
-its moments. The thresholds depend only on `m`, `R₀`, `R` and `η`. -/
+/-- *The compact moment lemma for slices close to dilated plane vortices.* Given {lean}`m`, radii
+$`0 \le R_0 < R` and an accuracy $`\eta > 0`, there are thresholds $`\varepsilon_0 > 0` and
+$`\delta > 0` with the following property. Let $`x` be a smooth plane vortex with the
+degree-{lean}`m` end framing and zero divisor $`D`, let $`0 < \varepsilon \le \varepsilon_0` with
+$`\varepsilon |a| \le R_0` for every zero $`a`, and let $`f` be a density integrable on the closed
+disc of radius {lean}`R` whose normalized slice has total mass {lean}`m` and negative mass at most
+$`\delta`, within $`\delta` in $`L^1` (normalized by $`2\pi`) of the dilated flux density
+$`g_{\varepsilon}` of $`x`. Then for every $`1`-Lipschitz $`\varphi : \mathbb{C} \to \mathbb{R}`
+bounded by $`1`, the integral of $`\varphi` against the normalized slice of $`f` is within {lean}`η`
+of the sum of $`\varphi` over the roots of the Newton polynomial of its moments. The thresholds
+depend only on {lean}`m`, {lean}`R₀`, {lean}`R` and {lean}`η`. -/
 theorem exists_forall_abs_setIntegral_mul_sub_sum_roots_le_of_integral_abs_sub_vortexSliceDensity_le
     (m : ℕ) {R₀ : ℝ} (hR₀ : 0 ≤ R₀) (hR : R₀ < R) {η : ℝ} (hη : 0 < η) :
     ∃ ε₀ > 0, ∃ δ > 0, ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →

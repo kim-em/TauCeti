@@ -16,6 +16,8 @@ import TauCeti.MeasureTheory.Integral.Average.Comparison
 import TauCeti.MeasureTheory.Integral.MeanInequalities
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 
+set_option doc.verso true
+
 /-!
 # Comparison with a frozen problem for coefficients of small mean oscillation
 
@@ -51,20 +53,20 @@ Meyers' theorem for an intermediate solution of the homogeneous equation.
 
 ## The argument
 
-* **Removing the datum.** On `B_R` let `h` solve `-∂ᵢ(aⁱʲ ∂ⱼh) = 0` with the boundary values of
+* *Removing the datum.* On `B_R` let `h` solve `-∂ᵢ(aⁱʲ ∂ⱼh) = 0` with the boundary values of
   `u`. Then `∫_{B_R} ‖∇u - ∇h‖² ≤ λ⁻² ∫_{B_R} ‖G - c‖²`
   (`UniformlyEllipticOn.exists_forall_energyFormH1_eq_zero_setIntegral_norm_gradient_sub_sq_le`,
   in the `TauCeti.PDE` namespace).
-* **Higher integrability.** Meyers' theorem for the homogeneous equation
+* *Higher integrability.* Meyers' theorem for the homogeneous equation
   (`TauCeti.PDE.exists_setLAverage_enorm_gradient_rpow_le_divergence`) gives `ε > 0` with
   `⨍_{B_{R/2}} ‖∇h‖^{2+ε} ≤ C (⨍_{B_R} ‖∇h‖²)^{(2+ε)/2}`.
-* **Freezing the coefficients.** On `B_{R/2}` let `w` solve `-∂ᵢ(Aⁱʲ ∂ⱼw) = 0` with the boundary
+* *Freezing the coefficients.* On `B_{R/2}` let `w` solve `-∂ᵢ(Aⁱʲ ∂ⱼw) = 0` with the boundary
   values of `h`. Then `∫_{B_{R/2}} ‖∇h - ∇w‖² ≤ (2 / λ²) ∫_{B_{R/2}} θ² ‖∇h‖²`
   (`TauCeti.PDE.UniformlyEllipticOn.setIntegral_norm_gradient_sub_sq_le`), and Hölder's
   inequality with the exponents `q = (2 + ε)/2` and `q'`, together with `0 ≤ θ ≤ 2Λ`, bounds the
   average of `θ² ‖∇h‖²` by `(2Λ)^{2 - 1/q'} (⨍ θ)^{1/q'} (⨍ ‖∇h‖^{2+ε})^{1/q}`
   (`TauCeti.setAverage_rpow_mul_norm_rpow_le_of_ae_le`). This is where `γ = 1/q'` comes from.
-* **Assembly.** The triangle inequality joins the two comparisons, and
+* *Assembly.* The triangle inequality joins the two comparisons, and
   `⨍_{B_R} ‖∇h‖² ≤ 2 ⨍_{B_R} ‖∇u‖² + 2 ⨍_{B_R} ‖∇u - ∇h‖²`.
 
 ## Up to the boundary
@@ -97,12 +99,12 @@ gradient `1_Ω ∇u₂` in Hölder's inequality.
 
 ## References
 
-* L. A. Caffarelli, I. Peral, *On W^{1,p} estimates for elliptic equations in divergence form*,
-  Comm. Pure Appl. Math. **51** (1998), 1–21.
-* S.-S. Byun, L. Wang, *Elliptic equations with BMO coefficients in Reifenberg domains*, Comm. Pure
-  Appl. Math. **57** (2004), 1283–1310.
-* N. G. Meyers, *An Lᵖ-estimate for the gradient of solutions of second order elliptic divergence
-  equations*, Ann. Scuola Norm. Sup. Pisa **17** (1963), 189–206.
+* L. A. Caffarelli, I. Peral, _On $`W^{1,p}` estimates for elliptic equations in divergence form_,
+  Comm. Pure Appl. Math. *51* (1998), 1–21.
+* S.-S. Byun, L. Wang, _Elliptic equations with BMO coefficients in Reifenberg domains_, Comm. Pure
+  Appl. Math. *57* (2004), 1283–1310.
+* N. G. Meyers, _An Lᵖ-estimate for the gradient of solutions of second order elliptic divergence
+  equations_, Ann. Scuola Norm. Sup. Pisa *17* (1963), 189–206.
 -/
 
 public section
@@ -116,8 +118,10 @@ namespace PDE
 
 variable {n : ℕ}
 
-/-- A Meyers-type bound `⨍⁻_s ‖g‖ₑ^{2+ε} ≤ C (⨍⁻_t ‖g‖ₑ²)^{(2+ε)/2}` in lower averages, for
-`g ∈ L^{2+ε}(s)` and `g ∈ L²(t)`, is the same bound in Bochner averages. -/
+/-- A Meyers-type bound
+$`\mathop{⨍}^{-}_s \|g\|_e^{2+\varepsilon} \le C \left(\mathop{⨍}^{-}_t \|g\|_e^2\right)^{(2+\varepsilon)/2}`
+in lower averages, for $`g \in L^{2+\varepsilon}(s)` and $`g \in L^2(t)`, is the same bound in
+Bochner averages. -/
 private theorem setAverage_norm_rpow_le_of_setLAverage_le {X F : Type*} [MeasurableSpace X]
     {μ : Measure X} [NormedAddCommGroup F] {s t : Set X} {g : X → F} {ε : ℝ} {C : ℝ≥0}
     (hε : 0 < ε) (hs : MemLp g (ENNReal.ofReal (2 + ε)) (μ.restrict s))
@@ -140,11 +144,13 @@ private theorem setAverage_norm_rpow_le_of_setLAverage_le {X F : Type*} [Measura
     ← ENNReal.ofReal_rpow_of_nonneg hA0 (by positivity), hl, hr, ENNReal.ofReal_coe_nnreal]
   exact h
 
-/-- **Meyers' estimate for the homogeneous equation, in Bochner averages.** For a bound `K` on the
-ellipticity ratio there are `ε > 0` and `C ≥ 0` such that every solution `h ∈ H¹(B_R)` of
-`-∂ᵢ(aⁱʲ ∂ⱼh) = 0`, for `a` measurable and uniformly elliptic on `B_R = B(x₀, R)` with constants
-`λ ≤ Λ ≤ K λ`, has `∇h ∈ L^{2+ε}(B_{R/2})` with
-`⨍_{B_{R/2}} ‖∇h‖^{2+ε} ≤ C (⨍_{B_R} ‖∇h‖²)^{(2+ε)/2}`. -/
+/-- *Meyers' estimate for the homogeneous equation, in Bochner averages.* For a bound {lean}`K` on
+the ellipticity ratio there are $`\varepsilon > 0` and $`C \ge 0` such that every solution
+$`h \in H^1(B_R)` of $`-\partial_i(a^{ij} \partial_j h) = 0`, for $`a` measurable and uniformly
+elliptic on $`B_R = B(x_0, R)` with constants $`\lambda \le \Lambda \le K \lambda`, has
+$`\nabla h \in L^{2+\varepsilon}(B_{R/2})` with
+$`\mathop{⨍}_{B_{R/2}} \|\nabla h\|^{2+\varepsilon} \le C \left(\mathop{⨍}_{B_R} \|\nabla h\|^2\right)^{(2+\varepsilon)/2}`.
+-/
 private theorem exists_memLp_and_setAverage_norm_gradient_rpow_le (K : ℝ) :
     ∃ ε : ℝ, 0 < ε ∧ ∃ C : ℝ, 0 ≤ C ∧
       ∀ {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -187,10 +193,11 @@ private theorem exists_memLp_and_setAverage_norm_gradient_rpow_le (K : ℝ) :
     laverage_zero, add_zero] at hbound
   exact setAverage_norm_rpow_le_of_setLAverage_le hε hmem (Lp.memLp _) hbound
 
-/-- The deviation `θ = ‖a - A‖` of `a` from a constant matrix `A`, on a measurable set `s` inside
-a set `U` where both are uniformly elliptic with constants `λ ≤ Λ`: it is at most `2Λ` on `s`,
-lies between `0` and `2Λ` almost everywhere on `s`, and is a.e.-strongly measurable there when `a`
-is a.e.-strongly measurable on `U`. -/
+/-- The deviation $`\theta = \|a - A\|` of {lean}`a` from a constant matrix {lean}`A`, on a
+measurable set {lean}`s` inside a set {lean}`U` where both are uniformly elliptic with constants
+$`\lambda \le \Lambda`: it is at most $`2\Lambda` on {lean}`s`, lies between $`0` and $`2\Lambda`
+almost everywhere on {lean}`s`, and is a.e.-strongly measurable there when {lean}`a` is
+a.e.-strongly measurable on {lean}`U`. -/
 private theorem norm_matrixBilinearForm_sub_le_two_mul_and_aestronglyMeasurable
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {lam Lam : ℝ}
@@ -210,9 +217,10 @@ private theorem norm_matrixBilinearForm_sub_le_two_mul_and_aestronglyMeasurable
     aestronglyMeasurable_norm_matrixBilinearForm_sub
       (ham.mono_measure (Measure.restrict_mono hsU le_rfl)) A⟩
 
-/-- The deviation `θ = ‖a - A‖` extended by zero off a measurable set `U` where `a` and the
-constant matrix `A` are uniformly elliptic with constants `λ ≤ Λ`: `1_U θ` lies between `0` and
-`2Λ` everywhere, and it is a.e.-strongly measurable when `a` is a.e.-strongly measurable on `U`. -/
+/-- The deviation $`\theta = \|a - A\|` extended by zero off a measurable set {lean}`U` where
+{lean}`a` and the constant matrix {lean}`A` are uniformly elliptic with constants
+$`\lambda \le \Lambda`: $`1_U \theta` lies between $`0` and $`2\Lambda` everywhere, and it is
+a.e.-strongly measurable when {lean}`a` is a.e.-strongly measurable on {lean}`U`. -/
 theorem indicator_norm_matrixBilinearForm_sub_le_two_mul_and_aestronglyMeasurable
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {lam Lam : ℝ}
@@ -231,13 +239,14 @@ theorem indicator_norm_matrixBilinearForm_sub_le_two_mul_and_aestronglyMeasurabl
     exact ⟨norm_nonneg (matrixBilinearForm (a x) - matrixBilinearForm A), hθA x hx⟩
   · simp [Set.indicator_of_notMem hx, ha.upper_nonneg]
 
-/-- **The frozen comparison for the homogeneous equation.** For a bound `K` on the ellipticity
-ratio there are `0 < γ ≤ 1` and `C ≥ 0` such that the following holds. Let `a` be measurable and
-uniformly elliptic on `B_R = B(x₀, R)` with constants `λ ≤ Λ ≤ K λ`, let `A` be a constant matrix,
-uniformly elliptic there with the same constants, and let `h ∈ H¹(B_R)` solve
-`-∂ᵢ(aⁱʲ ∂ⱼh) = 0`. Then there is `w ∈ H¹(B_{R/2})` solving `-∂ᵢ(Aⁱʲ ∂ⱼw) = 0` with
-`⨍_{B_{R/2}} ‖∇h - ∇w‖² ≤ C ((⨍_{B_{R/2}} ‖a - A‖) / λ)^γ ⨍_{B_R} ‖∇h‖²`; the proof takes for `w`
-the solution with the boundary values of `h`. -/
+/-- *The frozen comparison for the homogeneous equation.* For a bound {lean}`K` on the ellipticity
+ratio there are $`0 < \gamma \le 1` and $`C \ge 0` such that the following holds. Let $`a` be
+measurable and uniformly elliptic on $`B_R = B(x_0, R)` with constants
+$`\lambda \le \Lambda \le K \lambda`, let $`A` be a constant matrix, uniformly elliptic there with
+the same constants, and let $`h \in H^1(B_R)` solve $`-\partial_i(a^{ij} \partial_j h) = 0`. Then
+there is $`w \in H^1(B_{R/2})` solving $`-\partial_i(A^{ij} \partial_j w) = 0` with
+$`\mathop{⨍}_{B_{R/2}} \|\nabla h - \nabla w\|^2 \le C \left(\left(\mathop{⨍}_{B_{R/2}} \|a - A\|\right) / \lambda\right)^{\gamma} \mathop{⨍}_{B_R} \|\nabla h\|^2`;
+the proof takes for $`w` the solution with the boundary values of $`h`. -/
 private theorem exists_setAverage_norm_gradient_sub_sq_le_of_forall_energyFormH1_eq_zero (K : ℝ) :
     ∃ γ : ℝ, 0 < γ ∧ γ ≤ 1 ∧ ∃ C : ℝ, 0 ≤ C ∧
       ∀ {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -299,9 +308,10 @@ private theorem exists_setAverage_norm_gradient_sub_sq_le_of_forall_energyFormH1
         have := ha.pos
         field_simp
 
-/-- The factor `((⨍_{B(x₀, r)} θ) / λ)^γ` of the comparisons is at most `2K` when
-`0 ≤ θ ≤ 2Λ` almost everywhere on `B(x₀, r)`, `r > 0`, with `0 < λ ≤ Λ ≤ K λ` and `0 ≤ γ ≤ 1`:
-then `2Λ ≤ 2Kλ` and `2K ≥ 1`. -/
+/-- The factor $`\left(\left(\mathop{⨍}_{B(x_0, r)} \theta\right) / \lambda\right)^{\gamma}` of the
+comparisons is at most $`2K` when $`0 \le \theta \le 2\Lambda` almost everywhere on $`B(x_0, r)`,
+$`r > 0`, with $`0 < \lambda \le \Lambda \le K \lambda` and $`0 \le \gamma \le 1`: then
+$`2\Lambda \le 2K\lambda` and $`2K \ge 1`. -/
 theorem rpow_setAverage_div_le_two_mul {θ : EuclideanSpace ℝ (Fin (n + 1)) → ℝ}
     {lam Lam K γ r : ℝ} {x₀ : EuclideanSpace ℝ (Fin (n + 1))} (hlam : 0 < lam) (hlL : lam ≤ Lam)
     (hK : Lam ≤ K * lam) (hr : 0 < r) (hγ0 : 0 ≤ γ) (hγ1 : γ ≤ 1)
@@ -323,11 +333,15 @@ theorem rpow_setAverage_div_le_two_mul {θ : EuclideanSpace ℝ (Fin (n + 1)) �
     _ ≤ (2 * K) ^ (1 : ℝ) := Real.rpow_le_rpow_of_exponent_le (by linarith) hγ1
     _ = 2 * K := Real.rpow_one _
 
-/-- **Removing the datum, in averages.** Let `a` be measurable and uniformly elliptic on
-`B_R = B(x₀, R) ⊆ Ω`, and let `u ∈ H¹(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly on `Ω`. For `c` with
-`G - c ∈ L²(B_R)`, there is `h ∈ H¹(B_R)` solving `-∂ᵢ(aⁱʲ ∂ⱼh) = 0` (in the proof, the solution
-with the boundary values of `u`) with `⨍_{B_R} ‖∇u - ∇h‖² ≤ λ⁻² ⨍_{B_R} ‖G - c‖²`, and hence
-`⨍_{B_R} ‖∇h‖² ≤ 2 (⨍_{B_R} ‖∇u‖² + λ⁻² ⨍_{B_R} ‖G - c‖²)`. -/
+/-- *Removing the datum, in averages.* Let {lean}`a` be measurable and uniformly elliptic on
+$`B_R = B(x_0, R) \subseteq \Omega`, and let $`u \in H^1(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly on $`\Omega`. For {lean}`c` with
+$`G - c \in L^2(B_R)`, there is $`h \in H^1(B_R)` solving $`-\partial_i(a^{ij} \partial_j h) = 0`
+(in the proof, the solution with the boundary values of {lean}`u`) with
+$`\mathop{⨍}_{B_R} \|\nabla u - \nabla h\|^2 \le \lambda^{-2} \mathop{⨍}_{B_R} \|G - c\|^2`, and
+hence
+$`\mathop{⨍}_{B_R} \|\nabla h\|^2 \le 2 \left(\mathop{⨍}_{B_R} \|\nabla u\|^2 + \lambda^{-2} \mathop{⨍}_{B_R} \|G - c\|^2\right)`.
+-/
 private theorem exists_forall_energyFormH1_eq_zero_setAverage_norm_gradient_sub_sq_le_div
     {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {lam Lam : ℝ}
@@ -359,10 +373,10 @@ private theorem exists_forall_energyFormH1_eq_zero_setAverage_norm_gradient_sub_
     (by gcongr)⟩
 
 /-- The bookkeeping of the constants in the comparisons with a frozen or a flat problem: if
-`Y ≤ 2 (N G + C S D)` and `D ≤ 2 (U + G)`, with `N, C, S, U, G ≥ 0` and `S ≤ 2K`, then
-`Y ≤ (2N + 4 C (1 + 2K)) (S U + G)`. Here `S` is the power of the mean deviation of the
-coefficients, `U` and `G` are the averages of the squared gradient and datum, and `D` is the
-average of the squared gradient of the solution with the datum split off. -/
+$`Y \le 2 (N G + C S D)` and $`D \le 2 (U + G)`, with $`N, C, S, U, G \ge 0` and $`S \le 2K`, then
+$`Y \le (2N + 4 C (1 + 2K)) (S U + G)`. Here {lean}`S` is the power of the mean deviation of the
+coefficients, {lean}`U` and {lean}`G` are the averages of the squared gradient and datum, and
+{lean}`D` is the average of the squared gradient of the solution with the datum split off. -/
 theorem le_mul_add_of_le_two_mul_add {Y N C S D U G K : ℝ} (hN : 0 ≤ N) (hC : 0 ≤ C)
     (hS0 : 0 ≤ S) (hS : S ≤ 2 * K) (hU : 0 ≤ U) (hG : 0 ≤ G)
     (hY : Y ≤ 2 * (N * G + C * (S * D))) (hD : D ≤ 2 * (U + G)) :
@@ -375,9 +389,10 @@ theorem le_mul_add_of_le_two_mul_add {Y N C S D U G K : ℝ} (hN : 0 ≤ N) (hC 
         mul_nonneg (mul_nonneg hC (by linarith : 0 ≤ 1 + 2 * K - S)) hG]
 
 open Filter Topology in
-/-- The choice of the smallness threshold in the spreading statements: for `γ > 0` there is
-`0 < δ < b` making the comparison error `η = c (δ ^ γ + δ)` at most `1` and `D η` below any given
-`ε > 0`, for `D > 0`, since `η → 0` as `δ → 0`. -/
+/-- The choice of the smallness threshold in the spreading statements: for $`\gamma > 0` there is
+$`0 < \delta < b` making the comparison error $`\eta = c (\delta^{\gamma} + \delta)` at most $`1`
+and $`D \eta` below any given $`\varepsilon > 0`, for $`D > 0`, since $`\eta \to 0` as
+$`\delta \to 0`. -/
 theorem exists_pos_lt_and_mul_rpow_add_le_one_and_mul_lt {D b γ c ε : ℝ} (hD : 0 < D)
     (hb : 0 < b) (hγ : 0 < γ) (hε : 0 < ε) :
     ∃ δ : ℝ, 0 < δ ∧ δ < b ∧ c * (δ ^ γ + δ) ≤ 1 ∧ D * (c * (δ ^ γ + δ)) < ε := by
@@ -391,18 +406,21 @@ theorem exists_pos_lt_and_mul_rpow_add_le_one_and_mul_lt {D b γ c ε : ℝ} (hD
   have := hδε.trans_le (min_le_right _ _)
   rwa [lt_div_iff₀ hD, mul_comm] at this
 
-/-- **Comparison with a frozen problem for coefficients of small mean oscillation.** For a bound
-`K` on the ellipticity ratio there are an exponent `γ > 0` and a constant `C`, depending only on
-`n` and `K`, with the following property. Let `u ∈ H¹(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly on
-an open set `Ω ⊆ ℝ^{n+1}`, that is `∫_Ω ⟨a ∇u, ∇φ⟩ = ∫_Ω ⟨G, ∇φ⟩` for every test function `φ`.
-Let `B_R = B(x₀, R) ⊆ Ω`, let `a` be measurable and uniformly elliptic on `B_R` with constants
-`0 < λ ≤ Λ ≤ K λ`, and let `A` be a constant matrix, uniformly elliptic on `B_R` with the same
-constants. Then for every constant vector `c` with `G - c ∈ L²(B_R)` there is `w ∈ H¹(B_{R/2})`
-solving `-∂ᵢ(Aⁱʲ ∂ⱼw) = 0` weakly on `B_{R/2}` with
+/-- *Comparison with a frozen problem for coefficients of small mean oscillation.* For a bound
+{lean}`K` on the ellipticity ratio there are an exponent $`\gamma > 0` and a constant $`C`,
+depending only on {lean}`n` and {lean}`K`, with the following property. Let $`u \in H^1(\Omega)`
+solve $`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly on an open set
+$`\Omega \subseteq \mathbb{R}^{n+1}`, that is
+$`\int_{\Omega} \langle a \nabla u, \nabla\varphi\rangle = \int_{\Omega} \langle G, \nabla\varphi\rangle`
+for every test function $`\varphi`. Let $`B_R = B(x_0, R) \subseteq \Omega`, let $`a` be measurable
+and uniformly elliptic on $`B_R` with constants $`0 < \lambda \le \Lambda \le K \lambda`, and let
+$`A` be a constant matrix, uniformly elliptic on $`B_R` with the same constants. Then for every
+constant vector $`c` with $`G - c \in L^2(B_R)` there is $`w \in H^1(B_{R/2})` solving
+$`-\partial_i(A^{ij} \partial_j w) = 0` weakly on $`B_{R/2}` with
 
-`⨍_{B_{R/2}} ‖∇u - ∇w‖² ≤ C ((⨍_{B_{R/2}} θ / λ)^γ ⨍_{B_R} ‖∇u‖² + λ⁻² ⨍_{B_R} ‖G - c‖²)`,
+$`\mathop{⨍}_{B_{R/2}} \|\nabla u - \nabla w\|^2 \le C \left(\left(\mathop{⨍}_{B_{R/2}} \theta / \lambda\right)^{\gamma} \mathop{⨍}_{B_R} \|\nabla u\|^2 + \lambda^{-2} \mathop{⨍}_{B_R} \|G - c\|^2\right)`,
 
-where `θ(x) = ‖a(x) - A‖` in the operator norm of the attached bilinear forms. -/
+where $`\theta(x) = \|a(x) - A\|` in the operator norm of the attached bilinear forms. -/
 theorem exists_forall_energyFormH1_eq_zero_setAverage_norm_gradient_sub_sq_le (K : ℝ) :
     ∃ γ : ℝ, 0 < γ ∧ ∃ C : ℝ,
       ∀ {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
@@ -471,15 +489,18 @@ theorem exists_forall_energyFormH1_eq_zero_setAverage_norm_gradient_sub_sq_le (K
         (average_nonneg fun x => by positivity)
         (div_nonneg (average_nonneg fun x => by positivity) (by positivity)) le_rfl le_rfl
 
-/-! ### At the boundary -/
+/-! # At the boundary -/
 
-/-- **Meyers' estimate up to the boundary for a solution without datum in a ball, in Bochner
-averages.** For a bound `K` on the ellipticity ratio and an exterior density `κ > 0` there are
-`ε > 0` and `C ≥ 0` with the following property. Let `u ∈ H¹₀(Ω)` solve
-`-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` on `Ω`, with `a` measurable and uniformly elliptic on `Ω` with constants
-`λ ≤ Λ ≤ K λ`, let the complement of `Ω` have density at least `κ` at its points up to the scale
-`r₀ ≥ R`, and let `F` vanish on `B_R = B(x₀, R)`. Then `1_Ω ∇u ∈ L^{2+ε}(B_{R/2})` with
-`⨍_{B_{R/2}} ‖1_Ω ∇u‖^{2+ε} ≤ C (⨍_{B_R} ‖1_Ω ∇u‖²)^{(2+ε)/2}`. -/
+/-- *Meyers' estimate up to the boundary for a solution without datum in a ball, in Bochner
+averages.* For a bound {lean}`K` on the ellipticity ratio and an exterior density $`\kappa > 0`
+there are $`\varepsilon > 0` and $`C \ge 0` with the following property. Let $`u \in H^1_0(\Omega)`
+solve $`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` on $`\Omega`, with $`a` measurable and
+uniformly elliptic on $`\Omega` with constants $`\lambda \le \Lambda \le K \lambda`, let the
+complement of $`\Omega` have density at least {lean}`κ` at its points up to the scale $`r_0 \ge R`,
+and let $`F` vanish on $`B_R = B(x_0, R)`. Then
+$`1_{\Omega} \nabla u \in L^{2+\varepsilon}(B_{R/2})` with
+$`\mathop{⨍}_{B_{R/2}} \|1_{\Omega} \nabla u\|^{2+\varepsilon} \le C \left(\mathop{⨍}_{B_R} \|1_{\Omega} \nabla u\|^2\right)^{(2+\varepsilon)/2}`.
+-/
 theorem exists_memLp_and_setAverage_norm_indicator_gradient_rpow_le (K : ℝ) {κ : ℝ}
     (hκ : 0 < κ) :
     ∃ ε : ℝ, 0 < ε ∧ ∃ C : ℝ, 0 ≤ C ∧
@@ -544,10 +565,12 @@ theorem exists_memLp_and_setAverage_norm_indicator_gradient_rpow_le (K : ℝ) {�
     rw [htop, ENNReal.top_div_of_ne_top measure_ball_lt_top.ne]
   exact ⟨hmem, setAverage_norm_rpow_le_of_setLAverage_le hε hmem (hg2.restrict _) hbound⟩
 
-/-- **The energy of the solution for a datum localized to a ball.** Let `a` be measurable and
-uniformly elliptic on `Ω` with constants `0 < λ ≤ Λ`, and let `u ∈ H¹₀(Ω)` solve
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div (1_{B_R} G)` weakly in `Ω`, for `B_R = B(x₀, R)`. Then
-`⨍_{B_R} ‖1_Ω ∇u‖² ≤ λ⁻² ⨍_{B_R} ‖1_Ω G‖²`. -/
+/-- *The energy of the solution for a datum localized to a ball.* Let {lean}`a` be measurable and
+uniformly elliptic on $`\Omega` with constants $`0 < \lambda \le \Lambda`, and let
+$`u \in H^1_0(\Omega)` solve $`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} (1_{B_R} G)`
+weakly in $`\Omega`, for $`B_R = B(x_0, R)`. Then
+$`\mathop{⨍}_{B_R} \|1_{\Omega} \nabla u\|^2 \le \lambda^{-2} \mathop{⨍}_{B_R} \|1_{\Omega} G\|^2`.
+-/
 private theorem setAverage_norm_indicator_gradient_sq_le_of_indicator_ball
     {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {lam Lam : ℝ}
@@ -595,13 +618,14 @@ private theorem setAverage_norm_indicator_gradient_sq_le_of_indicator_ball
   rw [le_div_iff₀ (by positivity), ← h2]
   nlinarith
 
-/-- **The assembly of the comparison up to the boundary.** Let `B_R = B(x₀, R)` with
-`R > 0`, and let `f, f₁, f₂, f_w` be fields with `f₂ = f - f₁` almost
-everywhere on `Ω`, where `1_Ω f`, `1_Ω f₁` and `1_{Ω ∩ B_{R/2}} (f₂ - f_w)` are square integrable.
-If `⨍_{B_R} ‖1_Ω f₁‖² ≤ G` and
-`⨍_{B_{R/2}} ‖1_{Ω ∩ B_{R/2}} (f₂ - f_w)‖² ≤ C₁ T ⨍_{B_R} ‖1_Ω f₂‖²` with `C₁ ≥ 0` and
-`0 ≤ T ≤ 2K`, then, with `U = ⨍_{B_R} ‖1_Ω f‖²`,
-`⨍_{B_{R/2}} ‖1_Ω f - 1_{Ω ∩ B_{R/2}} f_w‖² ≤ (2 · 2^{n+1} + 4 C₁ (1 + 2K)) (T U + G)`. -/
+/-- *The assembly of the comparison up to the boundary.* Let $`B_R = B(x_0, R)` with $`R > 0`, and
+let $`f, f_1, f_2, f_w` be fields with $`f_2 = f - f_1` almost everywhere on $`\Omega`, where
+$`1_{\Omega} f`, $`1_{\Omega} f_1` and $`1_{\Omega \cap B_{R/2}} (f_2 - f_w)` are square integrable.
+If $`\mathop{⨍}_{B_R} \|1_{\Omega} f_1\|^2 \le G` and
+$`\mathop{⨍}_{B_{R/2}} \|1_{\Omega \cap B_{R/2}} (f_2 - f_w)\|^2 \le C_1 T \mathop{⨍}_{B_R} \|1_{\Omega} f_2\|^2`
+with $`C_1 \ge 0` and $`0 \le T \le 2K`, then, with $`U = \mathop{⨍}_{B_R} \|1_{\Omega} f\|^2`,
+$`\mathop{⨍}_{B_{R/2}} \|1_{\Omega} f - 1_{\Omega \cap B_{R/2}} f_w\|^2 \le (2 \cdot 2^{n+1} + 4 C_1 (1 + 2K)) (T U + G)`.
+-/
 private theorem setAverage_norm_indicator_sub_indicator_sq_le
     {S : Set (EuclideanSpace ℝ (Fin (n + 1)))} {x₀ : EuclideanSpace ℝ (Fin (n + 1))}
     {R C₁ T K Gv : ℝ} (hR : 0 < R) (hT0 : 0 ≤ T)
@@ -645,12 +669,14 @@ private theorem setAverage_norm_indicator_sub_indicator_sq_le
     _ ≤ _ := le_mul_add_of_le_two_mul_add (by positivity) hC₁ hT0 hT
         (average_nonneg fun x => by positivity) hGv le_rfl le_rfl
 
-/-- **Splitting off the datum near a ball.** Let `Ω` have finite measure, let `a` be measurable
-and uniformly elliptic on `Ω` with constants `0 < λ ≤ Λ`, and let `u ∈ H¹₀(Ω)` solve
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly in `Ω`. For every ball `B_R = B(x₀, R)` there is `u₁ ∈ H¹₀(Ω)`
-(in the proof, the solution for the datum `1_{B_R} G`) with
-`⨍_{B_R} ‖1_Ω ∇u₁‖² ≤ λ⁻² ⨍_{B_R} ‖1_Ω G‖²`, such that `u - u₁` solves
-`-∂ᵢ(aⁱʲ ∂ⱼ(u - u₁)) = ∂ᵢFⁱ` for `F = 1_{B_R} G - G`, a datum vanishing on `B_R`. -/
+/-- *Splitting off the datum near a ball.* Let $`\Omega` have finite measure, let {lean}`a` be
+measurable and uniformly elliptic on $`\Omega` with constants $`0 < \lambda \le \Lambda`, and let
+$`u \in H^1_0(\Omega)` solve $`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly in
+$`\Omega`. For every ball $`B_R = B(x_0, R)` there is $`u_1 \in H^1_0(\Omega)` (in the proof, the
+solution for the datum $`1_{B_R} G`) with
+$`\mathop{⨍}_{B_R} \|1_{\Omega} \nabla u_1\|^2 \le \lambda^{-2} \mathop{⨍}_{B_R} \|1_{\Omega} G\|^2`,
+such that $`u - u_1` solves $`-\partial_i(a^{ij} \partial_j(u - u_1)) = \partial_i F^i` for
+$`F = 1_{B_R} G - G`, a datum vanishing on $`B_R`. -/
 theorem exists_setAverage_le_and_forall_energyFormH1_sub_eq
     {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {lam Lam : ℝ}
@@ -695,12 +721,16 @@ theorem exists_setAverage_le_and_forall_energyFormH1_sub_eq
     (hi _ hGB), ← integral_neg]
   exact integral_congr_ae (.of_forall fun x => by simp [inner_sub_left])
 
-/-- **The frozen comparison where the datum vanishes.** Let `a` be measurable and uniformly
-elliptic on `Ω` with constants `0 < λ ≤ Λ`, let `A` be a constant matrix, uniformly elliptic on `Ω`
-with the same constants, and let `u ∈ H¹₀(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` weakly in `Ω`, with `F`
-vanishing on an open set `V ⊆ Ω` contained in a ball. Then there is a solution `w` of the frozen
-problem `-∂ᵢ(Aⁱʲ ∂ⱼw) = 0` on `V` with the boundary values of `u` (in the proof, the replacement of
-`u` on `V`), and `∫_V ‖∇u - ∇w‖² ≤ (2 / λ²) ∫_V θ² ‖∇u‖²` for `θ = ‖a - A‖`. -/
+/-- *The frozen comparison where the datum vanishes.* Let {lean}`a` be measurable and uniformly
+elliptic on $`\Omega` with constants $`0 < \lambda \le \Lambda`, let {lean}`A` be a constant matrix,
+uniformly elliptic on $`\Omega` with the same constants, and let $`u \in H^1_0(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` weakly in $`\Omega`, with {lean}`F` vanishing
+on an open set $`V \subseteq \Omega` contained in a ball. Then there is a solution $`w` of the
+frozen problem $`-\partial_i(A^{ij} \partial_j w) = 0` on {lean}`V` with the boundary values of
+{lean}`u` (in the proof, the replacement of {lean}`u` on {lean}`V`), and
+$`\int_V \|\nabla u - \nabla w\|^2 \le (2 / \lambda^2) \int_V \theta^2 \|\nabla u\|^2` for
+$`\theta = \|a - A\|`.
+-/
 theorem exists_forall_energyFormH1_eq_zero_setIntegral_norm_gradient_sub_sq_le_of_forall_eq_zero
     {Omega V : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -747,15 +777,17 @@ theorem exists_forall_energyFormH1_eq_zero_setIntegral_norm_gradient_sub_sq_le_o
     setIntegral_eq_zero_of_forall_eq_zero fun x hx => by simp [hF0 x hx]
   rwa [hFV, add_zero] at hcomp
 
-/-- **Freezing the coefficients up to the boundary.** Let `a` be measurable and uniformly elliptic
-on `Ω` with constants `0 < λ ≤ Λ ≤ K λ`, let `A` be a constant matrix, uniformly elliptic on `Ω`
-with the same constants, and let `u ∈ H¹₀(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` weakly in `Ω`, with `F`
-vanishing on `B_R = B(x₀, R)`, `R > 0`. Suppose that Meyers' bound
-`⨍_{B_{R/2}} ‖1_Ω ∇u‖^{2+ε} ≤ C (⨍_{B_R} ‖1_Ω ∇u‖²)^{(2+ε)/2}` holds. Then there is a solution `w`
-of the frozen problem `-∂ᵢ(Aⁱʲ ∂ⱼw) = 0` on `D = Ω ∩ B_{R/2}` with the boundary values of `u`, and
-with `q = (2+ε)/2` and `θ = ‖a - A‖`,
+/-- *Freezing the coefficients up to the boundary.* Let {lean}`a` be measurable and uniformly
+elliptic on $`\Omega` with constants $`0 < \lambda \le \Lambda \le K \lambda`, let {lean}`A` be a
+constant matrix, uniformly elliptic on $`\Omega` with the same constants, and let
+$`u \in H^1_0(\Omega)` solve $`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` weakly in
+$`\Omega`, with {lean}`F` vanishing on $`B_R = B(x_0, R)`, $`R > 0`. Suppose that Meyers' bound
+$`\mathop{⨍}_{B_{R/2}} \|1_{\Omega} \nabla u\|^{2+\varepsilon} \le C \left(\mathop{⨍}_{B_R} \|1_{\Omega} \nabla u\|^2\right)^{(2+\varepsilon)/2}`
+holds. Then there is a solution $`w` of the frozen problem $`-\partial_i(A^{ij} \partial_j w) = 0`
+on $`D = \Omega \cap B_{R/2}` with the boundary values of {lean}`u`, and with
+$`q = (2+\varepsilon)/2` and $`\theta = \|a - A\|`,
 
-`⨍_{B_{R/2}} ‖1_D (∇u - ∇w)‖² ≤ 2 (2K)² C^{1/q} ((⨍_{B_{R/2}} 1_Ω θ) / λ)^{1/q'} ⨍_{B_R} ‖1_Ω ∇u‖²`.
+$`\mathop{⨍}_{B_{R/2}} \|1_D (\nabla u - \nabla w)\|^2 \le 2 (2K)^2 C^{1/q} \left(\left(\mathop{⨍}_{B_{R/2}} 1_{\Omega} \theta\right) / \lambda\right)^{1/q'} \mathop{⨍}_{B_R} \|1_{\Omega} \nabla u\|^2`.
 -/
 private theorem exists_forall_energyFormH1_eq_zero_setAverage_norm_indicator_sub_sq_le
     {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
@@ -838,23 +870,28 @@ private theorem exists_forall_energyFormH1_eq_zero_setAverage_norm_indicator_sub
         have := ha.pos
         field_simp
 
-/-- **Comparison with a frozen problem up to the boundary.** For a bound `K` on the ellipticity
-ratio and an exterior density `κ > 0` there are an exponent `γ > 0` and a constant `C`, depending
-only on `n`, `K` and `κ`, with the following property. Let `Ω ⊆ ℝ^{n+1}` be open, of finite
-measure, and let its complement have density at least `κ` at its points up to the scale `r₀`:
-`κ |B(z, r)| ≤ |B(z, r) \ Ω|` for `z ∉ Ω` and `0 < r ≤ r₀`. Let `a` be measurable and uniformly
-elliptic on `Ω` with constants `0 < λ ≤ Λ ≤ K λ`, let `A` be a constant matrix, uniformly elliptic
-on `Ω` with the same constants, and let `u ∈ H¹₀(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly in `Ω`
-for `G ∈ L²(Ω; ℝ^{n+1})`, that is `∫_Ω ⟨a ∇u, ∇v⟩ = ∫_Ω ⟨G, ∇v⟩` for every `v ∈ H¹₀(Ω)`. Then for
-every ball `B_R = B(x₀, R)` with `R ≤ r₀`, centred anywhere, there is `w ∈ H¹(Ω ∩ B_{R/2})`
-solving the frozen problem `-∂ᵢ(Aⁱʲ ∂ⱼw) = 0` weakly in `Ω ∩ B_{R/2}`, vanishing on
-`∂Ω ∩ B_{R/2}` in the sense that it differs from the restriction of an element of `H¹₀(Ω)` by an
-element of `H¹₀(Ω ∩ B_{R/2})`, with
+/-- *Comparison with a frozen problem up to the boundary.* For a bound {lean}`K` on the ellipticity
+ratio and an exterior density $`\kappa > 0` there are an exponent $`\gamma > 0` and a constant $`C`,
+depending only on {lean}`n`, {lean}`K` and {lean}`κ`, with the following property. Let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be open, of finite measure, and let its complement have density
+at least {lean}`κ` at its points up to the scale $`r_0`:
+$`\kappa |B(z, r)| \le |B(z, r) \setminus \Omega|` for $`z \notin \Omega` and $`0 < r \le r_0`. Let
+$`a` be measurable and uniformly elliptic on $`\Omega` with constants
+$`0 < \lambda \le \Lambda \le K \lambda`, let $`A` be a constant matrix, uniformly elliptic on
+$`\Omega` with the same constants, and let $`u \in H^1_0(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly in $`\Omega` for
+$`G \in L^2(\Omega; \mathbb{R}^{n+1})`, that is
+$`\int_{\Omega} \langle a \nabla u, \nabla v\rangle = \int_{\Omega} \langle G, \nabla v\rangle` for
+every $`v \in H^1_0(\Omega)`. Then for every ball $`B_R = B(x_0, R)` with $`R \le r_0`, centred
+anywhere, there is $`w \in H^1(\Omega \cap B_{R/2})` solving the frozen problem
+$`-\partial_i(A^{ij} \partial_j w) = 0` weakly in $`\Omega \cap B_{R/2}`, vanishing on
+$`\partial\Omega \cap B_{R/2}` in the sense that it differs from the restriction of an element of
+$`H^1_0(\Omega)` by an element of $`H^1_0(\Omega \cap B_{R/2})`, with
 
-`⨍_{B_{R/2}} ‖1_Ω ∇u - 1_{Ω ∩ B_{R/2}} ∇w‖²`
-`  ≤ C ((⨍_{B_{R/2}} 1_Ω θ / λ)^γ ⨍_{B_R} ‖1_Ω ∇u‖² + λ⁻² ⨍_{B_R} ‖1_Ω G‖²)`,
+$`\mathop{⨍}_{B_{R/2}} \|1_{\Omega} \nabla u - 1_{\Omega \cap B_{R/2}} \nabla w\|^2`
+$`\le C \left(\left(\mathop{⨍}_{B_{R/2}} 1_{\Omega} \theta / \lambda\right)^{\gamma} \mathop{⨍}_{B_R} \|1_{\Omega} \nabla u\|^2 + \lambda^{-2} \mathop{⨍}_{B_R} \|1_{\Omega} G\|^2\right)`,
 
-where `θ(x) = ‖a(x) - A‖` in the operator norm of the attached bilinear forms. -/
+where $`\theta(x) = \|a(x) - A\|` in the operator norm of the attached bilinear forms. -/
 theorem exists_forall_energyFormH1_eq_zero_setAverage_norm_indicator_gradient_sub_sq_le (K : ℝ)
     {κ : ℝ} (hκ : 0 < κ) :
     ∃ γ : ℝ, 0 < γ ∧ ∃ C : ℝ,

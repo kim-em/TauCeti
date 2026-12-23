@@ -17,47 +17,54 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import TauCeti.Analysis.Contour.Winding.Number.Degree
 import TauCeti.Topology.Circle.Degree.Disc
 import TauCeti.Topology.Circle.Normalize
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Framed charges of continuous discs
 
-Let `(a, α)` be an abelian Higgs pair with cutoff current `Θ = i F_a + d(χ(|α|²) τ)`
-(`TauCeti.SeibergWitten.cutoffCurrent`). For a `C²` disc `σ` whose boundary circle lies in the
-vacuum region `{χ(|α|²) = 1}`, the charge `(2π)⁻¹ ∫_D σ^* Θ` is an integer
-(`TauCeti.SeibergWitten.exists_int_integral_cutoffCurrent_comp_closedBall`). This file identifies
-that integer with a topological invariant of the boundary values alone, which makes sense for
-discs that are merely continuous.
+Let $`(a, \alpha)` be an abelian Higgs pair with cutoff current
+$`\Theta = i F_a + d(\chi(|\alpha|^2) \tau)` ({name}`TauCeti.SeibergWitten.cutoffCurrent`). For a
+$`C^2` disc $`\sigma` whose boundary circle lies in the vacuum region $`\{\chi(|\alpha|^2) = 1\}`,
+the charge $`(2\pi)^{-1} \int_D \sigma^* \Theta` is an integer
+({name}`TauCeti.SeibergWitten.exists_int_integral_cutoffCurrent_comp_closedBall`). This file
+identifies that integer with a topological invariant of the boundary values alone, which makes sense
+for discs that are merely continuous.
 
-The *framed charge* of a disc `σ` with boundary circle of radius `r` about `z₀` is the degree of
-its boundary direction map `u : S¹ → S¹`, `u ζ = α(σ(z₀ + r ζ)) / |α(σ(z₀ + r ζ))|`, the number of
-times the framing section `α` winds along the boundary circle. It is defined whenever `α ∘ σ` has
-no zero on that circle, for instance when the circle lies in the vacuum region.
+The _framed charge_ of a disc $`\sigma` with boundary circle of radius $`r` about $`z_0` is the
+degree of its boundary direction map $`u : S^1 \to S^1`,
+$`u \zeta = \alpha(\sigma(z_0 + r \zeta)) / |\alpha(\sigma(z_0 + r \zeta))|`, the number of times
+the framing section $`\alpha` winds along the boundary circle. It is defined whenever
+$`\alpha \circ \sigma` has no zero on that circle, for instance when the circle lies in the vacuum
+region.
 
-* For `C²` discs it is the charge of the cutoff current:
-  `∫_D σ^* Θ = 2π deg u` (`integral_cutoffCurrent_comp_closedBall_eq_two_pi_mul_degree`).
-* **Relative approximation.** The charge of a continuous disc is the cutoff-current charge of every
-  `C²` disc whose boundary values are `δ`-close to it, as soon as the `δ`-neighbourhood of the
-  boundary image lies in the vacuum region
-  (`integral_cutoffCurrent_comp_closedBall_eq_two_pi_mul_degree_of_dist_lt`): the straight-line
-  homotopy between their boundary values stays in that neighbourhood, where `α` has no zero.
-* **Stabilization.** For a family of pairs `(bₖ, αₖ)` whose cutoff currents converge as
+* For $`C^2` discs it is the charge of the cutoff current: $`\int_D \sigma^* \Theta = 2\pi \deg u`
+  ({forward (full := TauCeti.SeibergWitten.integral_cutoffCurrent_comp_closedBall_eq_two_pi_mul_degree)}`integral_cutoffCurrent_comp_closedBall_eq_two_pi_mul_degree`).
+* *Relative approximation.* The charge of a continuous disc is the cutoff-current charge of every
+  $`C^2` disc whose boundary values are $`\delta`-close to it, as soon as the
+  $`\delta`-neighbourhood of the boundary image lies in the vacuum region
+  ({forward (full := TauCeti.SeibergWitten.integral_cutoffCurrent_comp_closedBall_eq_two_pi_mul_degree_of_dist_lt)}`integral_cutoffCurrent_comp_closedBall_eq_two_pi_mul_degree_of_dist_lt`):
+  the straight-line homotopy between their boundary values stays in that neighbourhood, where
+  $`\alpha` has no zero.
+* *Stabilization.* For a family of pairs $`(b_k, \alpha_k)` whose cutoff currents converge as
   distributions, and a continuous disc whose boundary image has a fixed open neighbourhood lying
   eventually in every vacuum region, the framed charges are eventually constant
-  (`exists_int_eventually_degree_toBasedLoop_eq`). This follows from the stabilization of the
-  charges of a `C²` approximation of the disc
-  (`exists_contDiff_eventually_integral_cutoffCurrent_comp_closedBall_eq_two_pi_mul_degree`,
-  `TauCeti.SeibergWitten.exists_int_eventually_integral_cutoffCurrent_comp_closedBall_eq`). When
-  the cutoff currents tend to `0` as distributions, the framed charges are eventually `0`
-  (`eventually_degree_toBasedLoop_eq_zero`).
+  ({forward (full := TauCeti.SeibergWitten.exists_int_eventually_degree_toBasedLoop_eq)}`exists_int_eventually_degree_toBasedLoop_eq`).
+  This follows from the stabilization of the charges of a $`C^2` approximation of the disc
+  ({forward (full := TauCeti.SeibergWitten.exists_contDiff_eventually_integral_cutoffCurrent_comp_closedBall_eq_two_pi_mul_degree)}`exists_contDiff_eventually_integral_cutoffCurrent_comp_closedBall_eq_two_pi_mul_degree`,
+  {name}`TauCeti.SeibergWitten.exists_int_eventually_integral_cutoffCurrent_comp_closedBall_eq`).
+  When the cutoff currents tend to $`0` as distributions, the framed charges are eventually $`0`
+  ({forward (full := TauCeti.SeibergWitten.eventually_degree_toBasedLoop_eq_zero)}`eventually_degree_toBasedLoop_eq_zero`).
 
-The homotopy invariance of the framed charge and its vanishing for discs on which `α ∘ σ` has no
-zero hold for continuous maps in general, and are
-`Circle.degree_toBasedLoop_eq_of_homotopy_div_norm` and
-`Circle.degree_toBasedLoop_eq_zero_of_forall_ne_zero` applied to `α ∘ σ`.
+The homotopy invariance of the framed charge and its vanishing for discs on which
+$`\alpha \circ \sigma` has no zero hold for continuous maps in general, and are
+{name}`Circle.degree_toBasedLoop_eq_of_homotopy_div_norm` and
+{name}`Circle.degree_toBasedLoop_eq_zero_of_forall_ne_zero` applied to $`\alpha \circ \sigma`.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -72,10 +79,12 @@ namespace TauCeti.SeibergWitten
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {χ : ℝ → ℝ}
 
-/-- **The charge of a `C²` disc is its framed charge.** Let `σ` be a `C²` disc such that
-`χ(|α|²) = 1` along `σ` of the boundary circle of the closed disc of radius `r` about `z₀`, and let
-`u ζ = α(σ(z₀ + r ζ)) / |α(σ(z₀ + r ζ))|` be its boundary direction map. Then the integral of
-the pullback of the cutoff current over the disc is `2π` times the degree of `u`. -/
+/-- *The charge of a $`C^2` disc is its framed charge.* Let {lean}`σ` be a $`C^2` disc such that
+$`\chi(|\alpha|^2) = 1` along {lean}`σ` of the boundary circle of the closed disc of radius
+{lean}`r` about {lean}`z₀`, and let
+$`u \zeta = \alpha(\sigma(z_0 + r \zeta)) / |\alpha(\sigma(z_0 + r \zeta))|` be its boundary
+direction map. Then the integral of the pullback of the cutoff current over the disc is $`2\pi`
+times the degree of {lean}`u`. -/
 theorem integral_cutoffCurrent_comp_closedBall_eq_two_pi_mul_degree {α : E → ℂ}
     {b : E → E [⋀^Fin 1]→L[ℝ] ℝ} {σ : ℂ → E} {z₀ : ℂ} {r : ℝ} (hr : 0 ≤ r)
     (hα : ContDiff ℝ 2 α) (hb : ContDiff ℝ 1 b) (hχ : ContDiff ℝ 1 χ) (hχ₀ : χ =ᶠ[𝓝 0] 0)
@@ -91,11 +100,12 @@ theorem integral_cutoffCurrent_comp_closedBall_eq_two_pi_mul_degree {α : E → 
   have hn' : (n : ℂ) = Circle.degree u.toBasedLoop := hn.symm.trans hdeg
   rw [hI, Int.cast_inj.1 hn']
 
-/-- **Relative approximation of the framed charge.** Let `σ` be a disc, continuous on the boundary
-circle of radius `r` about `z₀`, with boundary direction map
-`u ζ = α(σ(z₀ + r ζ)) / |α(σ(z₀ + r ζ))|`, and suppose that `χ(|α|²) = 1` on the
-`δ`-neighbourhood of the image of that circle. Then every `C²` disc `σ'` whose values on the
-circle are `δ`-close to those of `σ` has cutoff-current charge `2π` times the degree of `u`. -/
+/-- *Relative approximation of the framed charge.* Let {lean}`σ` be a disc, continuous on the
+boundary circle of radius {lean}`r` about {lean}`z₀`, with boundary direction map
+$`u \zeta = \alpha(\sigma(z_0 + r \zeta)) / |\alpha(\sigma(z_0 + r \zeta))|`, and suppose that
+$`\chi(|\alpha|^2) = 1` on the {lean}`δ`-neighbourhood of the image of that circle. Then every
+$`C^2` disc {lean}`σ'` whose values on the circle are {lean}`δ`-close to those of {lean}`σ` has
+cutoff-current charge $`2\pi` times the degree of {lean}`u`. -/
 theorem integral_cutoffCurrent_comp_closedBall_eq_two_pi_mul_degree_of_dist_lt {α : E → ℂ}
     {b : E → E [⋀^Fin 1]→L[ℝ] ℝ} {σ σ' : ℂ → E} {z₀ : ℂ} {r δ : ℝ} (hr : 0 ≤ r)
     (hα : ContDiff ℝ 2 α) (hb : ContDiff ℝ 1 b) (hχ : ContDiff ℝ 1 χ) (hχ₀ : χ =ᶠ[𝓝 0] 0)
@@ -141,13 +151,15 @@ theorem integral_cutoffCurrent_comp_closedBall_eq_two_pi_mul_degree_of_dist_lt {
   rw [integral_cutoffCurrent_comp_closedBall_eq_two_pi_mul_degree hr hα hb hχ hχ₀ hσ'
     (fun θ ↦ hδ _ (hσ'U (circleMap_mem_sphere z₀ hr θ))) hu', hdeg]
 
-/-- **A smooth disc carrying the framed charges of a continuous disc.** Let `(bₖ, αₖ)` be a family
-of abelian Higgs pairs along a filter `l`, and let `σ` be a disc continuous on the boundary circle
-of radius `r` about `z₀`. Suppose an open set `U` contains the image of that circle and eventually
-lies in the vacuum region `{χ(|αₖ|²) = 1}`. Then there are a `C²` disc `σ'` and a radius `δ > 0`
-such that eventually along `l` the boundary circles of the translated discs `σ' + p`, `‖p‖ ≤ δ`,
-lie in the vacuum region, and the charge `∫_D σ'^* Θₖ` is `2π` times the degree of every boundary
-direction map `u ζ = αₖ(σ(z₀ + r ζ)) / |αₖ(σ(z₀ + r ζ))|` of `σ`. -/
+/-- *A smooth disc carrying the framed charges of a continuous disc.* Let $`(b_k, \alpha_k)` be a
+family of abelian Higgs pairs along a filter {lean}`l`, and let {lean}`σ` be a disc continuous on
+the boundary circle of radius {lean}`r` about {lean}`z₀`. Suppose an open set {lean}`U` contains the
+image of that circle and eventually lies in the vacuum region $`\{\chi(|\alpha_k|^2) = 1\}`. Then
+there are a $`C^2` disc $`\sigma'` and a radius $`\delta > 0` such that eventually along {lean}`l`
+the boundary circles of the translated discs $`\sigma' + p`, $`\|p\| \le \delta`, lie in the vacuum
+region, and the charge $`\int_D \sigma'^* \Theta_k` is $`2\pi` times the degree of every boundary
+direction map $`u \zeta = \alpha_k(\sigma(z_0 + r \zeta)) / |\alpha_k(\sigma(z_0 + r \zeta))|` of
+{lean}`σ`. -/
 theorem exists_contDiff_eventually_integral_cutoffCurrent_comp_closedBall_eq_two_pi_mul_degree
     {ι E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {l : Filter ι} {α : ι → E → ℂ} {b : ι → E → E [⋀^Fin 1]→L[ℝ] ℝ} {σ : ℂ → E} {z₀ : ℂ} {r : ℝ}
@@ -193,13 +205,14 @@ theorem exists_contDiff_eventually_integral_cutoffCurrent_comp_closedBall_eq_two
       hχ hχ₀ hσ (fun y hy ↦ hk y (hδU hy)) hσ' (fun z hz ↦ (hclose z hz).trans (half_lt_self hδ))
       hu
 
-/-- **Stabilization of the framed charges of a continuous disc.** Let `(bₖ, αₖ)` be a family of
-abelian Higgs pairs along a filter `l` whose cutoff currents `Θₖ` have coefficients converging as
-distributions, and let `σ` be a disc continuous on the boundary circle of radius `r` about `z₀`.
-Suppose an open set `U` contains the image of that circle and eventually lies in the vacuum region
-`{χ(|αₖ|²) = 1}`. Then the framed charges are eventually constant: there is an integer `n` such
-that, eventually along `l`, every boundary direction map
-`u ζ = αₖ(σ(z₀ + r ζ)) / |αₖ(σ(z₀ + r ζ))|` has degree `n`. -/
+/-- *Stabilization of the framed charges of a continuous disc.* Let $`(b_k, \alpha_k)` be a family
+of abelian Higgs pairs along a filter {lean}`l` whose cutoff currents $`\Theta_k` have coefficients
+converging as distributions, and let {lean}`σ` be a disc continuous on the boundary circle of radius
+{lean}`r` about {lean}`z₀`. Suppose an open set {lean}`U` contains the image of that circle and
+eventually lies in the vacuum region $`\{\chi(|\alpha_k|^2) = 1\}`. Then the framed charges are
+eventually constant: there is an integer $`n` such that, eventually along {lean}`l`, every boundary
+direction map $`u \zeta = \alpha_k(\sigma(z_0 + r \zeta)) / |\alpha_k(\sigma(z_0 + r \zeta))|` has
+degree $`n`. -/
 theorem exists_int_eventually_degree_toBasedLoop_eq {ι E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
     {μ : Measure E} [μ.IsAddHaarMeasure] {l : Filter ι} {α : ι → E → ℂ}
@@ -224,10 +237,11 @@ theorem exists_int_eventually_degree_toBasedLoop_eq {ι E : Type*} [NormedAddCom
   rw [hnk, mul_right_inj' (by positivity : (2 * π : ℝ) ≠ 0)] at h
   exact_mod_cast h.symm
 
-/-- **Vanishing of the framed charges along a vanishing family.** Under the hypotheses of
-`exists_int_eventually_degree_toBasedLoop_eq`, suppose that the coefficients of the cutoff currents
-`Θₖ` tend to `0` as distributions. Then the framed charges are eventually `0`: eventually along
-`l`, every boundary direction map `u ζ = αₖ(σ(z₀ + r ζ)) / |αₖ(σ(z₀ + r ζ))|` has degree `0`. -/
+/-- *Vanishing of the framed charges along a vanishing family.* Under the hypotheses of
+{name}`exists_int_eventually_degree_toBasedLoop_eq`, suppose that the coefficients of the cutoff
+currents $`\Theta_k` tend to $`0` as distributions. Then the framed charges are eventually $`0`:
+eventually along {lean}`l`, every boundary direction map
+$`u \zeta = \alpha_k(\sigma(z_0 + r \zeta)) / |\alpha_k(\sigma(z_0 + r \zeta))|` has degree $`0`. -/
 theorem eventually_degree_toBasedLoop_eq_zero {ι E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
     {μ : Measure E} [μ.IsAddHaarMeasure] {l : Filter ι} {α : ι → E → ℂ}

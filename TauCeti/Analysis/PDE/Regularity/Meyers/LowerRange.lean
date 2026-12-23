@@ -11,54 +11,64 @@ import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.PDE.DirichletProblem.Cutoff
 import TauCeti.Analysis.PDE.DirichletProblem.Duality
 import TauCeti.Analysis.Sobolev.W1p.CompactSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lower range of Meyers' theorem degenerates with the ellipticity ratio
 
-Meyers' theorem has two ranges. Above `2`, weak solutions of `-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` with
-measurable, uniformly elliptic coefficients have gradients in `L^{2+ε}`
-(`TauCeti.PDE.exists_memLp_gradient_ball_divergence`). Below `2`, on a bounded domain such as a
-Lipschitz domain, the Dirichlet problem is well posed in `W^{1,p}_0` with
-`‖∇u‖_{Lᵖ} ≤ C ‖F‖_{Lᵖ}` for `2 - ε < p < 2`
-(`TauCeti.PDE.exists_eLpNorm_gradient_conjExponent_le_divergence`). The upper range degenerates as
-the ellipticity ratio `Λ / λ` tends to infinity
-(`TauCeti.PDE.mul_sqrt_sub_one_lt_two_of_forall_memLp_gradient_ball`). This file shows that the
-lower range degenerates too, in every dimension: if the `Lᵖ` estimate holds on a bounded open set
-`Ω ⊆ ℝ^{n+2}` containing the origin for every coefficient field with constants `λ, Λ`, then
+Meyers' theorem has two ranges. Above $`2`, weak solutions of
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` with measurable, uniformly elliptic
+coefficients have gradients in $`L^{2+\varepsilon}`
+({name (scope := "TauCeti.Analysis.PDE.Regularity.HigherIntegrability")}`TauCeti.PDE.exists_memLp_gradient_ball_divergence`).
+Below $`2`, on a bounded domain such as a Lipschitz domain, the Dirichlet problem is well posed in
+$`W^{1,p}_0` with $`\|\nabla u\|_{L^p} \le C \|F\|_{L^p}` for $`2 - \varepsilon < p < 2`
+({name (scope := "TauCeti.Analysis.PDE.Regularity.Boundary.Meyers")}`TauCeti.PDE.exists_eLpNorm_gradient_conjExponent_le_divergence`).
+The upper range degenerates as the ellipticity ratio $`\Lambda / \lambda` tends to infinity
+({name (scope := "TauCeti.Analysis.PDE.Regularity.Meyers.Exponent")}`TauCeti.PDE.mul_sqrt_sub_one_lt_two_of_forall_memLp_gradient_ball`).
+This file shows that the lower range degenerates too, in every dimension: if the $`L^p` estimate
+holds on a bounded open set $`\Omega \subseteq \mathbb{R}^{n+2}` containing the origin for every
+coefficient field with constants $`\lambda, \Lambda`, then
 
-`2 < p (1 + √(λ / Λ))`,
+$`2 < p (1 + \sqrt{\lambda / \Lambda})`,
 
-so `p > 2 / (1 + √(λ / Λ))`, a bound tending to `2` as `Λ / λ → ∞`. In terms of the gain, an
-estimate at the exponent `2 - ε` for every field with ratio at most `K` forces
-`ε (√K + 1) < 2`.
+so $`p > 2 / (1 + \sqrt{\lambda / \Lambda})`, a bound tending to $`2` as
+$`\Lambda / \lambda \to \infty`. In terms of the gain, an estimate at the exponent
+$`2 - \varepsilon` for every field with ratio at most $`K` forces $`\varepsilon (\sqrt{K} + 1) < 2`.
 
 ## Main declarations
 
-* `TauCeti.PDE.two_lt_toReal_mul_one_add_sqrt_of_forall_eLpNorm_gradient_le`: the bound
-  `2 < p (1 + √(λ / Λ))`.
-* `TauCeti.PDE.mul_sqrt_add_one_lt_two_of_forall_eLpNorm_gradient_le`: the gain `ε` of an
-  estimate at `2 - ε` for the ratio bound `K` satisfies `ε (√K + 1) < 2`.
-* `TauCeti.PDE.tendsto_atTop_nhds_zero_of_forall_eLpNorm_gradient_le`: such gains tend to `0` as
-  `K → ∞`.
+* {forward}`TauCeti.PDE.two_lt_toReal_mul_one_add_sqrt_of_forall_eLpNorm_gradient_le`: the bound
+  $`2 < p (1 + \sqrt{\lambda / \Lambda})`.
+* {forward}`TauCeti.PDE.mul_sqrt_add_one_lt_two_of_forall_eLpNorm_gradient_le`: the gain
+  $`\varepsilon` of an estimate at $`2 - \varepsilon` for the ratio bound $`K` satisfies
+  $`\varepsilon (\sqrt{K} + 1) < 2`.
+* {forward}`TauCeti.PDE.tendsto_atTop_nhds_zero_of_forall_eLpNorm_gradient_le`: such gains tend to
+  $`0` as $`K \to \infty`.
 
 ## The argument
 
-By duality, an estimate below `2` for `aᵀ` is an estimate above `2` for `a`, at the conjugate
-exponent `q` (`TauCeti.PDE.exists_eLpNorm_gradient_le_of_forall_eLpNorm_gradient_le_transpose`).
+By duality, an estimate below $`2` for $`a^T` is an estimate above $`2` for $`a`, at the conjugate
+exponent $`q`
+({name}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_forall_eLpNorm_gradient_le_transpose`).
 
-The witness is the cylindrical Meyers solution `u` (`TauCeti.PDE.cylindricalMeyersSolution`), a
-solution for the field `Λ a₀` with `a₀ = TauCeti.PDE.cylindricalMeyersCoefficient (√(λ / Λ))`,
-singular along the subspace `x₀ = x₁ = 0`, whose gradient is `q`-integrable near the origin only for
-`q (1 - √(λ / Λ)) < 2`. Its product with a cutoff `η` solves the equation with data
-`f = -⟪∇η, a ∇u⟫` and `G = u a ∇η` (`TauCeti.PDE.energyFormH1_contDiffSMul_eq_add`). The
-cutoff is chosen so that `f` is bounded: it is a product of a cutoff in `x₀² + x₁²` and a cutoff
-in `‖x‖² - x₀² - x₁²`, so near the singular subspace its gradient is orthogonal to the plane of the
-first two coordinates, which contains `∇u` and `a ∇u`. Duality then puts `∇(η u)` in `L^q(Ω)`,
-and `η = 1` near the origin. The bound `q (1 - √(λ / Λ)) < 2` is `2 < p (1 + √(λ / Λ))`.
+The witness is the cylindrical Meyers solution $`u` ({name}`TauCeti.PDE.cylindricalMeyersSolution`),
+a solution for the field $`\Lambda a_0` with $`a_0` equal to
+{name}`TauCeti.PDE.cylindricalMeyersCoefficient` at $`\sqrt{\lambda / \Lambda}`, singular along the
+subspace $`x_0 = x_1 = 0`, whose gradient is $`q`-integrable near the origin only for
+$`q (1 - \sqrt{\lambda / \Lambda}) < 2`. Its product with a cutoff $`\eta` solves the equation with
+data $`f = -\langle \nabla\eta, a \nabla u \rangle` and $`G = u a \nabla\eta`
+({name}`TauCeti.PDE.energyFormH1_contDiffSMul_eq_add`). The cutoff is chosen so that $`f` is
+bounded: it is a product of a cutoff in $`x_0^2 + x_1^2` and a cutoff in $`\|x\|^2 - x_0^2 - x_1^2`,
+so near the singular subspace its gradient is orthogonal to the plane of the first two coordinates,
+which contains $`\nabla u` and $`a \nabla u`. Duality then puts $`\nabla(\eta u)` in $`L^q(\Omega)`,
+and $`\eta = 1` near the origin. The bound $`q (1 - \sqrt{\lambda / \Lambda}) < 2` is
+$`2 < p (1 + \sqrt{\lambda / \Lambda})`.
 
 ## References
 
-* N. G. Meyers, *An `Lᵖ`-estimate for the gradient of solutions of second order elliptic
+* N. G. Meyers, *An $`L^p`-estimate for the gradient of solutions of second order elliptic
   divergence equations*, Ann. Scuola Norm. Sup. Pisa (3) 17 (1963), 189–206, Theorem 1 and §5.
 -/
 
@@ -77,10 +87,10 @@ section Cutoff
 
 variable {n : ℕ}
 
-/-- A smooth cutoff adapted to the subspace `x₀ = x₁ = 0`: the product of a cutoff in
-`x₀² + x₁²` and a cutoff in the squared length `‖x‖² - x₀² - x₁²` of the other coordinates. It
-equals `1` where both are at most `ρ`, vanishes where either is at least `2ρ`, and near the
-subspace it does not depend on `(x₀, x₁)`. -/
+/-- A smooth cutoff adapted to the subspace $`x_0 = x_1 = 0`: the product of a cutoff in
+$`x_0^2 + x_1^2` and a cutoff in the squared length $`\|x\|^2 - x_0^2 - x_1^2` of the other
+coordinates. It equals $`1` where both are at most {lean}`ρ`, vanishes where either is at least
+$`2\rho`, and near the subspace it does not depend on $`(x_0, x_1)`. -/
 private def cylCutoff (ρ : ℝ) (x : EuclideanSpace ℝ (Fin (n + 2))) : ℝ :=
   Real.smoothTransition (2 - (x 0 ^ 2 + x 1 ^ 2) / ρ) *
     Real.smoothTransition (2 - (‖x‖ ^ 2 - x 0 ^ 2 - x 1 ^ 2) / ρ)
@@ -101,13 +111,13 @@ private theorem smoothTransition_two_sub_div_eq_one {ρ s : ℝ} (hρ : 0 < ρ) 
     Real.smoothTransition (2 - s / ρ) = 1 :=
   Real.smoothTransition.one_of_one_le (by rw [le_sub_comm, div_le_iff₀ hρ]; linarith)
 
-/-- The cutoff equals `1` near the origin. -/
+/-- The cutoff equals $`1` near the origin. -/
 private theorem cylCutoff_eq_one {ρ : ℝ} (hρ : 0 < ρ) {x : EuclideanSpace ℝ (Fin (n + 2))}
     (h1 : x 0 ^ 2 + x 1 ^ 2 ≤ ρ) (h2 : ‖x‖ ^ 2 - x 0 ^ 2 - x 1 ^ 2 ≤ ρ) : cylCutoff ρ x = 1 := by
   rw [cylCutoff, smoothTransition_two_sub_div_eq_one hρ h1,
     smoothTransition_two_sub_div_eq_one hρ h2, mul_one]
 
-/-- The cutoff vanishes outside the closed ball of radius `2 √ρ`. -/
+/-- The cutoff vanishes outside the closed ball of radius $`2 \sqrt{\rho}`. -/
 private theorem cylCutoff_eq_zero {ρ : ℝ} (hρ : 0 < ρ) {x : EuclideanSpace ℝ (Fin (n + 2))}
     (hx : x ∉ closedBall 0 (2 * √ρ)) : cylCutoff ρ x = 0 := by
   rw [mem_closedBall_zero_iff, not_le] at hx
@@ -130,13 +140,13 @@ private theorem hasCompactSupport_cylCutoff {ρ : ℝ} (hρ : 0 < ρ) :
     HasCompactSupport (cylCutoff (n := n) ρ) :=
   HasCompactSupport.intro (isCompact_closedBall 0 (2 * √ρ)) fun _ hx => cylCutoff_eq_zero hρ hx
 
-/-- The region `x₀² + x₁² < ρ` around the subspace `x₀ = x₁ = 0` is open. -/
+/-- The region $`x_0^2 + x_1^2 < \rho` around the subspace $`x_0 = x_1 = 0` is open. -/
 private theorem isOpen_sq_add_sq_lt (ρ : ℝ) :
     IsOpen {y : EuclideanSpace ℝ (Fin (n + 2)) | y 0 ^ 2 + y 1 ^ 2 < ρ} :=
   isOpen_lt (by fun_prop) continuous_const
 
-/-- Near the subspace `x₀ = x₁ = 0` the cutoff does not depend on `x₀` and `x₁`: the first two
-coordinates of its gradient vanish. -/
+/-- Near the subspace $`x_0 = x_1 = 0` the cutoff does not depend on $`x_0` and $`x_1`: the first
+two coordinates of its gradient vanish. -/
 private theorem gradient_cylCutoff_apply_eq_zero {ρ : ℝ} (hρ : 0 < ρ)
     {x : EuclideanSpace ℝ (Fin (n + 2))} (hx : x 0 ^ 2 + x 1 ^ 2 < ρ) {i : Fin (n + 2)}
     (hi : i = 0 ∨ i = 1) : ∇ (cylCutoff ρ) x i = 0 := by
@@ -161,11 +171,12 @@ private theorem gradient_cylCutoff_apply_eq_zero {ρ : ℝ} (hρ : 0 < ρ)
   rcases hi with rfl | rfl <;>
     simp [EuclideanSpace.inner_single_right, π₀, π₁]
 
-/-- **The cutoff does not see the singularity of Meyers' solution.** Off the subspace
-`x₀ = x₁ = 0`, the flux `⟪∇η, a ∇u⟫` of the cylindrical Meyers solution `u` across the cutoff `η`
-is bounded: where `x₀² + x₁² < ρ` it vanishes, since there `∇η` is orthogonal to the plane of the
-first two coordinates, which contains `∇u` and `a ∇u`; elsewhere `‖∇u‖` is bounded by a multiple of
-`ρ ^ ((μ - 1) / 2)`. -/
+/-- *The cutoff does not see the singularity of Meyers' solution.* Off the subspace
+$`x_0 = x_1 = 0`, the flux $`\langle \nabla\eta, a \nabla u \rangle` of the cylindrical Meyers
+solution $`u` across the cutoff $`\eta` is bounded: where $`x_0^2 + x_1^2 < \rho` it vanishes, since
+there $`\nabla\eta` is orthogonal to the plane of the first two coordinates, which contains
+$`\nabla u` and $`a \nabla u`; elsewhere $`\|\nabla u\|` is bounded by a multiple of
+$`\rho^{(\mu - 1) / 2}`. -/
 private theorem abs_matrixBilinearForm_gradient_cylCutoff_le {μ ρ Lam N : ℝ} (hμ0 : 0 < μ)
     (hμ1 : μ ≤ 1) (hρ : 0 < ρ) (hLam : 0 ≤ Lam)
     (hN : ∀ x : EuclideanSpace ℝ (Fin (n + 2)), ‖∇ (cylCutoff ρ) x‖ ≤ N)
@@ -205,14 +216,14 @@ private theorem abs_matrixBilinearForm_gradient_cylCutoff_le {μ ρ Lam N : ℝ}
           refine mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left ?_ (by positivity)) hN0
           exact Real.rpow_le_rpow_of_nonpos (Real.sqrt_pos.2 hρ) hnorm (by linarith)
 
-/-- The region near the origin where the cutoff equals `1` is open. -/
+/-- The region near the origin where the cutoff equals $`1` is open. -/
 private theorem isOpen_cylCutoff_core (ρ : ℝ) : IsOpen {y : EuclideanSpace ℝ (Fin (n + 2)) |
     y 0 ^ 2 + y 1 ^ 2 < ρ ∧ ‖y‖ ^ 2 - y 0 ^ 2 - y 1 ^ 2 < ρ} :=
   (isOpen_sq_add_sq_lt ρ).inter (isOpen_lt
     (f := fun y : EuclideanSpace ℝ (Fin (n + 2)) => ‖y‖ ^ 2 - y 0 ^ 2 - y 1 ^ 2) (by fun_prop)
     continuous_const)
 
-/-- Near the origin the cutoff is `1` and its gradient vanishes. -/
+/-- Near the origin the cutoff is $`1` and its gradient vanishes. -/
 private theorem cylCutoff_eq_one_and_gradient_eq_zero {ρ : ℝ} (hρ : 0 < ρ)
     {x : EuclideanSpace ℝ (Fin (n + 2))}
     (hx : x ∈ {y : EuclideanSpace ℝ (Fin (n + 2)) |
@@ -231,11 +242,13 @@ section Witness
 
 variable {n : ℕ}
 
-/-- **The cutoff of Meyers' solution solves an equation with bounded data.** Let `Ω ⊆ ℝ^{n+2}` be
-bounded and open, let `u ∈ H¹(Ω)` be equal to the cylindrical Meyers solution, and let `η` be the
-cutoff of radius parameter `ρ` adapted to the subspace `x₀ = x₁ = 0`. For the field `a = Λ a₀`,
-`a₀` the cylindrical Meyers coefficient, the product `η u` solves
-`-∂ᵢ(aⁱʲ ∂ⱼ(η u)) = f - div G` against `H¹₀(Ω)`, with `f` and `G` essentially bounded on `Ω`. -/
+/-- *The cutoff of Meyers' solution solves an equation with bounded data.* Let
+$`\Omega \subseteq \mathbb{R}^{n+2}` be bounded and open, let $`u \in H^1(\Omega)` be equal to the
+cylindrical Meyers solution, and let $`\eta` be the cutoff of radius parameter {lean}`ρ` adapted to
+the subspace $`x_0 = x_1 = 0`. For the field $`a = \Lambda a_0`, $`a_0` the cylindrical Meyers
+coefficient, the product $`\eta u` solves
+$`-\partial_i(a^{ij} \partial_j(\eta u)) = f - \operatorname{div} G` against $`H^1_0(\Omega)`, with
+$`f` and $`G` essentially bounded on {lean}`Ω`. -/
 private theorem exists_forall_energyFormH1_contDiffSMul_cylCutoff_eq {μ Lam ρ N : ℝ}
     (hμ0 : 0 < μ) (hμ1 : μ ≤ 1) (hLam : 0 < Lam) (hρ : 0 < ρ)
     {Ω : Opens (EuclideanSpace ℝ (Fin (n + 2)))}
@@ -290,18 +303,20 @@ private theorem exists_forall_energyFormH1_contDiffSMul_cylCutoff_eq {μ Lam ρ 
     (energyFormH1_smul_cylindricalMeyersCoefficient_eq_zero hμ0 Lam w hw) hη hN hηN
     (fun x _ => hgradN x)⟩
 
-/-- The arithmetic of conjugate exponents behind the lower range: if `1/p + 1/q = 1` and
-`q (1 - μ) < 2`, then `2 < p (1 + μ)`. -/
+/-- The arithmetic of conjugate exponents behind the lower range: if $`1/p + 1/q = 1` and
+$`q (1 - \mu) < 2`, then $`2 < p (1 + \mu)`. -/
 private theorem two_lt_mul_one_add_of_mul_one_sub_lt_two {p q μ : ℝ} (hpq : p.HolderConjugate q)
     (h : q * (1 - μ) < 2) : 2 < p * (1 + μ) := by
   have hp : 1 < p := hpq.lt
   rw [hpq.conjugate_eq, div_mul_eq_mul_div, div_lt_iff₀ (by linarith)] at h
   linarith
 
-/-- **The witness for the lower range.** Let `0 < μ ≤ 1`, `Λ > 0`, let `Ω ⊆ ℝ^{n+2}` be bounded and
-open with `0 ∈ Ω`, and let `p ≤ 2` and `q` be conjugate exponents. If the `H¹₀(Ω)` solutions of the
-Dirichlet problem for the transpose of `Λ a₀`, `a₀` the cylindrical Meyers coefficient, satisfy
-`‖∇u‖_{Lᵖ(Ω)} ≤ C ‖F‖_{Lᵖ(Ω)}` with `C < ∞`, then `q (1 - μ) < 2`. -/
+/-- *The witness for the lower range.* Let $`0 < \mu \le 1`, $`\Lambda > 0`, let
+$`\Omega \subseteq \mathbb{R}^{n+2}` be bounded and open with $`0 \in \Omega`, and let $`p \le 2`
+and {lean}`q` be conjugate exponents. If the $`H^1_0(\Omega)` solutions of the Dirichlet problem for
+the transpose of $`\Lambda a_0`, $`a_0` the cylindrical Meyers coefficient, satisfy
+$`\|\nabla u\|_{L^p(\Omega)} \le C \|F\|_{L^p(\Omega)}` with $`C < \infty`, then $`q (1 - \mu) < 2`.
+-/
 private theorem toReal_mul_one_sub_lt_two_of_forall_eLpNorm_gradient_le {μ Lam : ℝ}
     (hμ0 : 0 < μ) (hμ1 : μ ≤ 1) (hLam : 0 < Lam) {Ω : Opens (EuclideanSpace ℝ (Fin (n + 2)))}
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (n + 2)))))
@@ -366,18 +381,21 @@ private theorem toReal_mul_one_sub_lt_two_of_forall_eLpNorm_gradient_le {μ Lam 
     (inter_mem ((isOpen_cylCutoff_core _).mem_nhds hU0) (Ω.isOpen.mem_nhds h0))
     ((hvq.mono_measure (Measure.restrict_mono inter_subset_right le_rfl)).ae_eq hgrad)
 
-/-- **The lower range of Meyers' theorem degenerates with the ellipticity ratio.** Let
-`0 < λ`, `0 < Λ`, let `Ω ⊆ ℝ^{n+2}` be a bounded open set containing the origin, and let
-`1 < p < ∞`. Suppose that for every measurable coefficient field `a`, uniformly elliptic on `Ω`
-with constants `λ, Λ`, there is `C` such that the `H¹₀(Ω)` solutions of the Dirichlet problem
-`-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` with `F ∈ L²(Ω)` satisfy `‖∇u‖_{Lᵖ(Ω)} ≤ C ‖F‖_{Lᵖ(Ω)}`; by Meyers'
-Theorem 1 this holds for `p` near `2` on Lipschitz domains
-(`TauCeti.PDE.exists_eLpNorm_gradient_conjExponent_le_divergence`). Then
+/-- *The lower range of Meyers' theorem degenerates with the ellipticity ratio.* Let $`0 < \lambda`,
+$`0 < \Lambda`, let $`\Omega \subseteq \mathbb{R}^{n+2}` be a bounded open set containing the
+origin, and let $`1 < p < \infty`. Suppose that for every measurable coefficient field $`a`,
+uniformly elliptic on {lean}`Ω` with constants $`\lambda, \Lambda`, there is $`C` such that the
+$`H^1_0(\Omega)` solutions of the Dirichlet problem
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` with $`F \in L^2(\Omega)` satisfy
+$`\|\nabla u\|_{L^p(\Omega)} \le C \|F\|_{L^p(\Omega)}`; by Meyers' Theorem 1 this holds for
+{lean}`p` near $`2` on Lipschitz domains
+({name (scope := "TauCeti.Analysis.PDE.Regularity.Boundary.Meyers")}`TauCeti.PDE.exists_eLpNorm_gradient_conjExponent_le_divergence`).
+Then
 
-`2 < p (1 + √(λ / Λ))`,
+$`2 < p (1 + \sqrt{\lambda / \Lambda})`,
 
-that is `p > 2 / (1 + √(λ / Λ))`, a bound tending to `2` as `Λ / λ` tends to infinity, in every
-dimension. For `p ≥ 2` the conclusion is automatic. -/
+that is $`p > 2 / (1 + \sqrt{\lambda / \Lambda})`, a bound tending to $`2` as $`\Lambda / \lambda`
+tends to infinity, in every dimension. For $`p \ge 2` the conclusion is automatic. -/
 theorem two_lt_toReal_mul_one_add_sqrt_of_forall_eLpNorm_gradient_le {lam Lam : ℝ}
     (hlam : 0 < lam) (hLam : 0 < Lam) {Ω : Opens (EuclideanSpace ℝ (Fin (n + 2)))}
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (n + 2)))))
@@ -426,13 +444,16 @@ theorem two_lt_toReal_mul_one_add_sqrt_of_forall_eLpNorm_gradient_le {lam Lam : 
     (stronglyMeasurable_cylindricalMeyersCoefficient.const_smul Lam).aestronglyMeasurable)
   exact toReal_mul_one_sub_lt_two_of_forall_eLpNorm_gradient_le hμ0 hμ1.le hLam hb h0 hp2 hC
 
-/-- **The gain of the lower range degenerates with the ellipticity ratio.** Let `Ω ⊆ ℝ^{n+2}` be
-a bounded open set containing the origin and let `ε < 1`. Suppose that for every measurable
-coefficient field `a`, uniformly elliptic on `Ω` with constants `λ ≤ Λ ≤ K λ`, the `H¹₀(Ω)`
-solutions of `-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` satisfy `‖∇u‖_{L^{2-ε}(Ω)} ≤ C ‖F‖_{L^{2-ε}(Ω)}` for some `C`.
-Then `ε (√K + 1) < 2`, that is `ε < 2 / (√K + 1)`, in every dimension. This mirrors the bound
-`ε (√K - 1) < 2` for the upper range
-(`TauCeti.PDE.mul_sqrt_sub_one_lt_two_of_forall_memLp_gradient_ball`). -/
+/-- *The gain of the lower range degenerates with the ellipticity ratio.* Let
+$`\Omega \subseteq \mathbb{R}^{n+2}` be a bounded open set containing the origin and let
+$`\varepsilon < 1`. Suppose that for every measurable coefficient field $`a`, uniformly elliptic on
+{lean}`Ω` with constants $`\lambda \le \Lambda \le K \lambda`, the $`H^1_0(\Omega)` solutions of
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` satisfy
+$`\|\nabla u\|_{L^{2-\varepsilon}(\Omega)} \le C \|F\|_{L^{2-\varepsilon}(\Omega)}` for some $`C`.
+Then $`\varepsilon (\sqrt{K} + 1) < 2`, that is $`\varepsilon < 2 / (\sqrt{K} + 1)`, in every
+dimension. This mirrors the bound $`\varepsilon (\sqrt{K} - 1) < 2` for the upper range
+({name (scope := "TauCeti.Analysis.PDE.Regularity.Meyers.Exponent")}`TauCeti.PDE.mul_sqrt_sub_one_lt_two_of_forall_memLp_gradient_ball`).
+-/
 theorem mul_sqrt_add_one_lt_two_of_forall_eLpNorm_gradient_le {K ε : ℝ} (hε : ε < 1)
     {Ω : Opens (EuclideanSpace ℝ (Fin (n + 2)))}
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (n + 2)))))
@@ -467,11 +488,12 @@ theorem mul_sqrt_add_one_lt_two_of_forall_eLpNorm_gradient_le {K ε : ℝ} (hε 
     field_simp
   nlinarith [mul_lt_mul_of_pos_right this ht]
 
-/-- **The gain of the lower range tends to zero as the ellipticity ratio tends to infinity.** Let
-`Ω ⊆ ℝ^{n+2}` be a bounded open set containing the origin, and let `0 ≤ ε(K) < 1` have, for every
-`K`, the property of `TauCeti.PDE.mul_sqrt_add_one_lt_two_of_forall_eLpNorm_gradient_le`: the
-`H¹₀(Ω)` solutions for every field with ellipticity ratio at most `K` satisfy an estimate in
-`L^{2-ε(K)}`. Then `ε(K) → 0` as `K → ∞`, in every dimension. -/
+/-- *The gain of the lower range tends to zero as the ellipticity ratio tends to infinity.* Let
+$`\Omega \subseteq \mathbb{R}^{n+2}` be a bounded open set containing the origin, and let
+$`0 \le \varepsilon(K) < 1` have, for every $`K`, the property of
+{name}`TauCeti.PDE.mul_sqrt_add_one_lt_two_of_forall_eLpNorm_gradient_le`: the $`H^1_0(\Omega)`
+solutions for every field with ellipticity ratio at most $`K` satisfy an estimate in
+$`L^{2-\varepsilon(K)}`. Then $`\varepsilon(K) \to 0` as $`K \to \infty`, in every dimension. -/
 theorem tendsto_atTop_nhds_zero_of_forall_eLpNorm_gradient_le {ε : ℝ → ℝ}
     (hε0 : ∀ K, 0 ≤ ε K) (hε1 : ∀ K, ε K < 1) {Ω : Opens (EuclideanSpace ℝ (Fin (n + 2)))}
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (n + 2)))))

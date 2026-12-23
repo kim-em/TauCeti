@@ -9,82 +9,92 @@ public import TauCeti.Analysis.PDE.Regularity.Boundary.LowerRange
 public import TauCeti.Analysis.PDE.Regularity.VanishingMeanOscillation.GlobalEstimate
 import TauCeti.Data.ENNReal.Holder
 import TauCeti.MeasureTheory.Function.LpSeminorm.SMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The global `W^{1,p}` estimate on Reifenberg-flat domains, `1 < p ≤ 2`
+# The global $`W^{1,p}` estimate on Reifenberg-flat domains, $`1 < p \le 2`
 
-Let `Ω ⊆ ℝ^{n+1}` be open, of finite measure and `(δ, R₀)`-Reifenberg flat
-(`Set.IsReifenbergFlat`), and let `a` be measurable and uniformly elliptic on `Ω` with constants
-`0 < λ ≤ Λ`, neither symmetric nor continuous in general, with mean oscillation at most `δ λ`
-relative to `Ω` on every ball of radius at most `R₀`. Let `1 < p ≤ 2`, and let `q ≥ 2` be the
-conjugate exponent. This file proves Byun and Wang's global gradient estimate for the Dirichlet
-problem
+Let $`\Omega \subseteq \mathbb{R}^{n+1}` be open, of finite measure and $`(\delta, R_0)`-Reifenberg
+flat ({name}`Set.IsReifenbergFlat`), and let $`a` be measurable and uniformly elliptic on $`\Omega`
+with constants $`0 < \lambda \le \Lambda`, neither symmetric nor continuous in general, with mean
+oscillation at most $`\delta \lambda` relative to $`\Omega` on every ball of radius at most $`R_0`.
+Let $`1 < p \le 2`, and let $`q \ge 2` be the conjugate exponent. This file proves Byun and Wang's
+global gradient estimate for the Dirichlet problem
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` in `Ω`, `u = 0` on `∂Ω`,
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in $`\Omega`, $`u = 0` on $`\partial\Omega`,
 
-with `F ∈ Lᵖ(Ω; ℝ^{n+1})`, which need not be square integrable, together with existence and
-uniqueness of its solutions in `W^{1,p}_0(Ω)`. In each statement `δ > 0` depends only on `n`, `p`,
-`λ` and `Λ`, and so does the constant `C` where one appears; the domain enters only through the
-dimensionless factor `(1 + (|Ω| / |B(0, R₀)|)^(1/2))`.
+with $`F \in L^p(\Omega; \mathbb{R}^{n+1})`, which need not be square integrable, together with
+existence and uniqueness of its solutions in $`W^{1,p}_0(\Omega)`. In each statement $`\delta > 0`
+depends only on $`n`, $`p`, $`\lambda` and $`\Lambda`, and so does the constant $`C` where one
+appears; the domain enters only through the dimensionless factor
+$`(1 + (|\Omega| / |B(0, R_0)|)^{1/2})`.
 
-* **The estimate.** Every `u ∈ W^{1,p}_0(Ω)` with `∫_Ω ⟪∇v, a ∇u⟫ = -∫_Ω ⟪F, ∇v⟫` for every
-  `v ∈ H¹₀(Ω)` with `∇v ∈ L^q(Ω)` satisfies
+* *The estimate.* Every $`u \in W^{1,p}_0(\Omega)` with
+  $`\int_\Omega \langle \nabla v, a \nabla u \rangle = -\int_\Omega \langle F, \nabla v \rangle` for
+  every $`v \in H^1_0(\Omega)` with $`\nabla v \in L^q(\Omega)` satisfies
 
-  `‖∇u‖_{Lᵖ(Ω)} ≤ C (1 + (|Ω| / |B(0, R₀)|)^(1/2)) ‖F‖_{Lᵖ(Ω)}`
+  $`\|\nabla u\|_{L^p(\Omega)} \le C (1 + (|\Omega| / |B(0, R_0)|)^{1/2}) \|F\|_{L^p(\Omega)}`
 
-  (`TauCeti.PDE.exists_eLpNorm_gradient_le_of_isReifenbergFlat_of_le_two`).
-* **Existence.** For every `F ∈ Lᵖ(Ω; ℝ^{n+1})` there is `u ∈ W^{1,p}_0(Ω)` with
-  `a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ W^{1,q}_0(Ω)`, obeying the same estimate
-  (`exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_le_of_isReifenbergFlat`, in the
-  `TauCeti.PDE` namespace).
-* **Well-posedness on bounded domains.** If `Ω` is bounded, every solution tested against
-  `W^{1,q}_0(Ω)` obeys the estimate
-  (`exists_eLpNorm_gradient_le_of_forall_energyFormIntegral_eq_of_isReifenbergFlat`, in the
-  `TauCeti.PDE` namespace), two such solutions with the same datum are equal
-  (`TauCeti.PDE.eq_of_forall_energyFormIntegral_eq_divergence_of_isReifenbergFlat`), and the
-  problem has exactly one solution in `W^{1,p}_0(Ω)`
-  (`TauCeti.PDE.existsUnique_forall_energyFormIntegral_eq_divergence_of_isReifenbergFlat`).
+  ({forward}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_isReifenbergFlat_of_le_two`).
+* *Existence.* For every $`F \in L^p(\Omega; \mathbb{R}^{n+1})` there is $`u \in W^{1,p}_0(\Omega)`
+  with $`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every $`v \in W^{1,q}_0(\Omega)`,
+  obeying the same estimate
+  ({forward (full := TauCeti.PDE.exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_le_of_isReifenbergFlat)}`exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_le_of_isReifenbergFlat`,
+  in the TauCeti.PDE namespace).
+* *Well-posedness on bounded domains.* If $`\Omega` is bounded, every solution tested against
+  $`W^{1,q}_0(\Omega)` obeys the estimate
+  ({forward (full := TauCeti.PDE.exists_eLpNorm_gradient_le_of_forall_energyFormIntegral_eq_of_isReifenbergFlat)}`exists_eLpNorm_gradient_le_of_forall_energyFormIntegral_eq_of_isReifenbergFlat`,
+  in the TauCeti.PDE namespace), two such solutions with the same datum are equal
+  ({forward}`TauCeti.PDE.eq_of_forall_energyFormIntegral_eq_divergence_of_isReifenbergFlat`), and
+  the problem has exactly one solution in $`W^{1,p}_0(\Omega)`
+  ({forward}`TauCeti.PDE.existsUnique_forall_energyFormIntegral_eq_divergence_of_isReifenbergFlat`).
 
-Each of these statements also holds with `C` and `δ` depending on `λ` and `Λ` only through a
-bound `ratio` for `Λ / λ`, once the datum enters as `‖F‖_{Lᵖ(Ω)} / λ`: dividing `a` and `F` by `λ`
-does not change the solutions, and turns the ellipticity constants into `1, Λ / λ` and the mean
-oscillation bound `δ λ` into `δ`. These are the theorems with the suffix `_of_le_mul`, such as
-`TauCeti.PDE.exists_eLpNorm_gradient_le_of_isReifenbergFlat_of_le_two_of_le_mul`, giving
+Each of these statements also holds with $`C` and $`\delta` depending on $`\lambda` and $`\Lambda`
+only through a bound $`\operatorname{ratio}` for $`\Lambda / \lambda`, once the datum enters as
+$`\|F\|_{L^p(\Omega)} / \lambda`: dividing $`a` and $`F` by $`\lambda` does not change the
+solutions, and turns the ellipticity constants into $`1, \Lambda / \lambda` and the mean oscillation
+bound $`\delta \lambda` into $`\delta`. These are the theorems with the suffix
+{lit}`_of_le_mul`, such as
+{forward}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_isReifenbergFlat_of_le_two_of_le_mul`, giving
 
-`‖∇u‖_{Lᵖ(Ω)} ≤ C (1 + (|Ω| / |B(0, R₀)|)^(1/2)) ‖F‖_{Lᵖ(Ω)} / λ`.
+$`\|\nabla u\|_{L^p(\Omega)} \le C (1 + (|\Omega| / |B(0, R_0)|)^{1/2}) \|F\|_{L^p(\Omega)} / \lambda`.
 
-Together with the estimate for `2 < p < ∞`
-(`TauCeti.PDE.exists_memLp_gradient_and_eLpNorm_le_mul_of_isReifenbergFlat`), this gives the global
-gradient estimate on Reifenberg-flat domains for coefficients of small mean oscillation at every
-exponent `1 < p < ∞`. A domain with `C¹` graph boundary and compact frontier is `(δ, R)`-Reifenberg
-flat for every `δ > 0` and some `R > 0` (`Set.HasC1GraphBoundary.exists_isReifenbergFlat`).
+Together with the estimate for $`2 < p < \infty`
+({name}`TauCeti.PDE.exists_memLp_gradient_and_eLpNorm_le_mul_of_isReifenbergFlat`), this gives the
+global gradient estimate on Reifenberg-flat domains for coefficients of small mean oscillation at
+every exponent $`1 < p < \infty`. A domain with $`C^1` graph boundary and compact frontier is
+$`(\delta, R)`-Reifenberg flat for every $`\delta > 0` and some $`R > 0`
+({name}`Set.HasC1GraphBoundary.exists_isReifenbergFlat`).
 
 ## The argument
 
-The estimate is the dual of the estimate above `2` for the adjoint problem
-(`TauCeti.PDE.eLpNorm_gradient_le_of_forall_eLpNorm_gradient_le_transpose`). For a bounded field `g`
-vanishing off a set of finite measure, the solution `v ∈ H¹₀(Ω)` of `-∂ⱼ(aⁱʲ ∂ᵢv) = ∂ᵢgⁱ` has
-`‖∇v‖_{L^q} ≤ C (1 + (|Ω| / |B(0, R₀)|)^(1/2)) ‖g‖_{L^q}`: for `q = 2` this is the energy estimate,
-and for `q > 2` it is the estimate above `2` for the coefficient `aᵀ`, the two cases being combined
-by `TauCeti.PDE.memLp_gradient_and_eLpNorm_le_transpose_of_two_le`. That coefficient is
-uniformly elliptic with the constants of `a`, and its mean oscillation is that of `a`, since the
-bilinear form of a transposed matrix is the flip of the original one
-(`TauCeti.PDE.norm_matrixBilinearForm_transpose`). Existence follows by density
-(`TauCeti.PDE.exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_gradient_le`), and
-uniqueness from the estimate with datum `0`
-(`TauCeti.PDE.eq_of_forall_energyFormIntegral_eq_divergence_of_eLpNorm_gradient_le`). On a bounded
-domain the two classes of test functions agree
-(`TauCeti.PDE.forall_energyFormIntegral_eq_iff_of_measureReal_ball_diff`), because the complement of
-a Reifenberg-flat set has positive density at its points
-(`Set.IsReifenbergFlat.mul_measureReal_ball_le_measureReal_ball_diff_of_notMem`).
+The estimate is the dual of the estimate above $`2` for the adjoint problem
+({name}`TauCeti.PDE.eLpNorm_gradient_le_of_forall_eLpNorm_gradient_le_transpose`). For a bounded
+field $`g` vanishing off a set of finite measure, the solution $`v \in H^1_0(\Omega)` of
+$`-\partial_j(a^{ij} \partial_i v) = \partial_i g^i` has
+$`\|\nabla v\|_{L^q} \le C (1 + (|\Omega| / |B(0, R_0)|)^{1/2}) \|g\|_{L^q}`: for $`q = 2` this is
+the energy estimate, and for $`q > 2` it is the estimate above $`2` for the coefficient $`a^T`, the
+two cases being combined by {name}`TauCeti.PDE.memLp_gradient_and_eLpNorm_le_transpose_of_two_le`.
+That coefficient is uniformly elliptic with the constants of $`a`, and its mean oscillation is that
+of $`a`, since the bilinear form of a transposed matrix is the flip of the original one
+({name}`TauCeti.PDE.norm_matrixBilinearForm_transpose`). Existence follows by density
+({name}`TauCeti.PDE.exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_gradient_le`), and
+uniqueness from the estimate with datum $`0`
+({name}`TauCeti.PDE.eq_of_forall_energyFormIntegral_eq_divergence_of_eLpNorm_gradient_le`). On a
+bounded domain the two classes of test functions agree
+({name}`TauCeti.PDE.forall_energyFormIntegral_eq_iff_of_measureReal_ball_diff`), because the
+complement of a Reifenberg-flat set has positive density at its points
+({name}`Set.IsReifenbergFlat.mul_measureReal_ball_le_measureReal_ball_diff_of_notMem`).
 
 ## References
 
-* S.-S. Byun, L. Wang, *Elliptic equations with BMO coefficients in Reifenberg domains*, Comm. Pure
-  Appl. Math. **57** (2004), 1283–1310, Theorem 1.5 (the range `1 < p < 2` by duality).
-* N. G. Meyers, *An `Lᵖ`-estimate for the gradient of solutions of second order elliptic
-  divergence equations*, Ann. Scuola Norm. Sup. Pisa **17** (1963), 189–206, Theorem 1 (the
-  duality argument below `2`).
+* S.-S. Byun, L. Wang, _Elliptic equations with BMO coefficients in Reifenberg domains_, Comm. Pure
+  Appl. Math. *57* (2004), 1283–1310, Theorem 1.5 (the range $`1 < p < 2` by duality).
+* N. G. Meyers, *An $`L^p`-estimate for the gradient of solutions of second order elliptic
+  divergence equations*, Ann. Scuola Norm. Sup. Pisa *17* (1963), 189–206, Theorem 1 (the
+  duality argument below $`2`).
 -/
 
 public section
@@ -100,12 +110,14 @@ variable {n : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
-/-- **The adjoint estimate on Reifenberg-flat domains, `2 ≤ q < ∞`.** There are `C` and
-`0 < δ < 1`, depending only on `n`, `q`, `λ` and `Λ`, such that under the hypotheses of
-`TauCeti.PDE.exists_memLp_gradient_and_eLpNorm_le_mul_of_isReifenbergFlat` the solution
-`v ∈ H¹₀(Ω)` of the adjoint problem `-∂ⱼ(aⁱʲ ∂ᵢv) = ∂ᵢgⁱ` with `g ∈ L² ∩ L^q` has `∇v ∈ L^q(Ω)` and
-`‖∇v‖_{L^q} ≤ C (1 + (|Ω| / |B(0, R₀)|)^(1/2)) ‖g‖_{L^q}`. For `q = 2` this is the energy
-estimate; for `q > 2` it is the estimate above `2` for `aᵀ`. -/
+/-- *The adjoint estimate on Reifenberg-flat domains, $`2 \le q < \infty`.* There are $`C` and
+$`0 < \delta < 1`, depending only on {lean}`n`, {lean}`q`, $`\lambda` and $`\Lambda`, such that
+under the hypotheses of
+{name}`TauCeti.PDE.exists_memLp_gradient_and_eLpNorm_le_mul_of_isReifenbergFlat` the solution
+$`v \in H^1_0(\Omega)` of the adjoint problem $`-\partial_j(a^{ij} \partial_i v) = \partial_i g^i`
+with $`g \in L^2 \cap L^q` has $`\nabla v \in L^q(\Omega)` and
+$`\|\nabla v\|_{L^q} \le C (1 + (|\Omega| / |B(0, R_0)|)^{1/2}) \|g\|_{L^q}`. For $`q = 2` this is
+the energy estimate; for $`q > 2` it is the estimate above $`2` for $`a^T`. -/
 private theorem exists_memLp_gradient_and_eLpNorm_le_transpose {q : ℝ≥0∞} (hq : 2 ≤ q)
     (hq_top : q ≠ ⊤) {lam Lam : ℝ} (hlam : 0 < lam) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧ δ < 1 ∧
@@ -165,19 +177,22 @@ private theorem exists_memLp_gradient_and_eLpNorm_le_transpose {q : ℝ≥0∞} 
     exact max_le ((le_max_left _ _).trans (le_mul_of_one_le_right' le_self_add))
       (by gcongr; exact le_max_right _ _)
 
-/-- **The global `W^{1,p}` estimate on Reifenberg-flat domains, `1 < p ≤ 2`.** Let `1 < p ≤ 2`
-with conjugate exponent `q`, and let `0 < λ`. There are constants `C` and `δ > 0`, depending only
-on `n`, `p`, `λ` and `Λ`, with the following property. Let `Ω ⊆ ℝ^{n+1}` be open, of finite
-measure and `(δ, R₀)`-Reifenberg flat for some `R₀ > 0`. Let `a` be measurable and uniformly
-elliptic on `Ω` with constants `λ, Λ`, with mean oscillation at most `δ λ` relative to `Ω` on every
-ball `B` of radius at most `R₀`: some constant matrix `A_B`, uniformly elliptic on `Ω` with the
-same constants, has `⨍_B 1_Ω ‖a - A_B‖ ≤ δ λ`. Then every `u ∈ W^{1,p}_0(Ω)` solving
-`-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` in the sense that `∫_Ω ⟪∇v, a ∇u⟫ = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)`
-with `∇v ∈ L^q(Ω)` satisfies
+/-- *The global $`W^{1,p}` estimate on Reifenberg-flat domains, $`1 < p \le 2`.* Let $`1 < p \le 2`
+with conjugate exponent {lean}`q`, and let $`0 < \lambda`. There are constants $`C` and
+$`\delta > 0`, depending only on {lean}`n`, {lean}`p`, $`\lambda` and $`\Lambda`, with the following
+property. Let $`\Omega \subseteq \mathbb{R}^{n+1}` be open, of finite measure and
+$`(\delta, R_0)`-Reifenberg flat for some $`R_0 > 0`. Let $`a` be measurable and uniformly elliptic
+on $`\Omega` with constants $`\lambda, \Lambda`, with mean oscillation at most $`\delta \lambda`
+relative to $`\Omega` on every ball $`B` of radius at most $`R_0`: some constant matrix $`A_B`,
+uniformly elliptic on $`\Omega` with the same constants, has
+$`\frac{1}{|B|}\int_B 1_\Omega \|a - A_B\| \le \delta \lambda`. Then every
+$`u \in W^{1,p}_0(\Omega)` solving $`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in the sense
+that $`\int_\Omega \langle \nabla v, a \nabla u \rangle = -\int_\Omega \langle F, \nabla v \rangle`
+for every $`v \in H^1_0(\Omega)` with $`\nabla v \in L^q(\Omega)` satisfies
 
-`‖∇u‖_{Lᵖ(Ω)} ≤ C (1 + (|Ω| / |B(0, R₀)|)^(1/2)) ‖F‖_{Lᵖ(Ω)}`.
+$`\|\nabla u\|_{L^p(\Omega)} \le C (1 + (|\Omega| / |B(0, R_0)|)^{1/2}) \|F\|_{L^p(\Omega)}`.
 
-The coefficients need not be symmetric or continuous, and the datum `F` need not be square
+The coefficients need not be symmetric or continuous, and the datum $`F` need not be square
 integrable. -/
 theorem exists_eLpNorm_gradient_le_of_isReifenbergFlat_of_le_two {p q : ℝ≥0∞} [Fact (1 ≤ p)]
     [p.HolderConjugate q] (hp : 1 < p) (hp2 : p ≤ 2) {lam Lam : ℝ} (hlam : 0 < lam) :
@@ -207,15 +222,17 @@ theorem exists_eLpNorm_gradient_le_of_isReifenbergFlat_of_le_two {p q : ℝ≥0�
     eLpNorm_gradient_le_of_forall_eLpNorm_gradient_le_transpose ha ham hfin
       (hadj ha ham hfin hR₀ hflat hosc) hu⟩
 
-/-- **Existence for the Dirichlet problem on Reifenberg-flat domains, `1 < p ≤ 2`.** Let
-`1 < p ≤ 2` with conjugate exponent `q`, and let `0 < λ`. There are constants `C` and `δ > 0`,
-depending only on `n`, `p`, `λ` and `Λ`, with the following property. Let `Ω ⊆ ℝ^{n+1}` and `a` be
-as in `TauCeti.PDE.exists_eLpNorm_gradient_le_of_isReifenbergFlat_of_le_two`. For every
-`F ∈ Lᵖ(Ω; ℝ^{n+1})`, which need not be square integrable, the problem `-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` in
-`Ω`, `u = 0` on `∂Ω`, has a solution `u ∈ W^{1,p}_0(Ω)` in the sense that
-`a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ W^{1,q}_0(Ω)`, with
+/-- *Existence for the Dirichlet problem on Reifenberg-flat domains, $`1 < p \le 2`.* Let
+$`1 < p \le 2` with conjugate exponent {lean}`q`, and let $`0 < \lambda`. There are constants $`C`
+and $`\delta > 0`, depending only on {lean}`n`, {lean}`p`, $`\lambda` and $`\Lambda`, with the
+following property. Let $`\Omega \subseteq \mathbb{R}^{n+1}` and $`a` be as in
+{name}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_isReifenbergFlat_of_le_two`. For every
+$`F \in L^p(\Omega; \mathbb{R}^{n+1})`, which need not be square integrable, the problem
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in $`\Omega`, $`u = 0` on $`\partial\Omega`,
+has a solution $`u \in W^{1,p}_0(\Omega)` in the sense that
+$`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every $`v \in W^{1,q}_0(\Omega)`, with
 
-`‖∇u‖_{Lᵖ(Ω)} ≤ C (1 + (|Ω| / |B(0, R₀)|)^(1/2)) ‖F‖_{Lᵖ(Ω)}`. -/
+$`\|\nabla u\|_{L^p(\Omega)} \le C (1 + (|\Omega| / |B(0, R_0)|)^{1/2}) \|F\|_{L^p(\Omega)}`. -/
 theorem exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_le_of_isReifenbergFlat
     {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] [p.HolderConjugate q] (hp : 1 < p) (hp2 : p ≤ 2)
     {lam Lam : ℝ} (hlam : 0 < lam) :
@@ -244,19 +261,21 @@ theorem exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_le_of_isReife
   exact exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_gradient_le hp2 hfin ha ham
     (by finiteness) (fun _ _ hu => hest ha ham hfin hR₀ hflat hosc hu) hF
 
-/-- **The global `W^{1,p}` estimate on bounded Reifenberg-flat domains, `1 < p ≤ 2`, against
-`W^{1,q}_0` test functions.** Let `1 < p ≤ 2` with conjugate exponent `q`, and let `0 < λ`. There
-are constants `C` and `δ > 0`, depending only on `n`, `p`, `λ` and `Λ`, with the following
-property. Let `Ω ⊆ ℝ^{n+1}` be open, bounded and `(δ, R₀)`-Reifenberg flat for some `R₀ > 0`, and
-let `a` be as in `TauCeti.PDE.exists_eLpNorm_gradient_le_of_isReifenbergFlat_of_le_two`. Then every
-`u ∈ W^{1,p}_0(Ω)` solving `-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` in the sense that `a(u, v) = -∫_Ω ⟪F, ∇v⟫` for
-every `v ∈ W^{1,q}_0(Ω)` satisfies
+/-- *The global $`W^{1,p}` estimate on bounded Reifenberg-flat domains, $`1 < p \le 2`, against
+$`W^{1,q}_0` test functions.* Let $`1 < p \le 2` with conjugate exponent {lean}`q`, and let
+$`0 < \lambda`. There are constants $`C` and $`\delta > 0`, depending only on {lean}`n`, {lean}`p`,
+$`\lambda` and $`\Lambda`, with the following property. Let $`\Omega \subseteq \mathbb{R}^{n+1}` be
+open, bounded and $`(\delta, R_0)`-Reifenberg flat for some $`R_0 > 0`, and let $`a` be as in
+{name}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_isReifenbergFlat_of_le_two`. Then every
+$`u \in W^{1,p}_0(\Omega)` solving $`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in the sense
+that $`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every $`v \in W^{1,q}_0(\Omega)`
+satisfies
 
-`‖∇u‖_{Lᵖ(Ω)} ≤ C (1 + (|Ω| / |B(0, R₀)|)^(1/2)) ‖F‖_{Lᵖ(Ω)}`.
+$`\|\nabla u\|_{L^p(\Omega)} \le C (1 + (|\Omega| / |B(0, R_0)|)^{1/2}) \|F\|_{L^p(\Omega)}`.
 
 This is the solution class in which
-`exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_le_of_isReifenbergFlat` (in the
-`TauCeti.PDE` namespace) constructs its solutions. -/
+{name}`exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_le_of_isReifenbergFlat` (in the
+TauCeti.PDE namespace) constructs its solutions. -/
 theorem exists_eLpNorm_gradient_le_of_forall_energyFormIntegral_eq_of_isReifenbergFlat
     {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] [p.HolderConjugate q] (hp : 1 < p) (hp2 : p ≤ 2)
     {lam Lam : ℝ} (hlam : 0 < lam) :
@@ -293,13 +312,15 @@ theorem exists_eLpNorm_gradient_le_of_forall_energyFormIntegral_eq_of_isReifenbe
   exact eLpNorm_gradient_le_of_forall_eLpNorm_gradient_le_transpose ha ham hfin
     (hadj ha ham hfin hR₀ hflat hosc) hu'
 
-/-- **Uniqueness for the Dirichlet problem on bounded Reifenberg-flat domains, `1 < p ≤ 2`.** Let
-`1 < p ≤ 2` with conjugate exponent `q`, and let `0 < λ`. There is `δ > 0`, depending only on `n`,
-`p`, `λ` and `Λ`, with the following property. Let `Ω ⊆ ℝ^{n+1}` be open, bounded and
-`(δ, R₀)`-Reifenberg flat for some `R₀ > 0`, and let `a` be as in
-`TauCeti.PDE.exists_eLpNorm_gradient_le_of_isReifenbergFlat_of_le_two`. If `u₁, u₂ ∈ W^{1,p}_0(Ω)`
-both solve `-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` in the sense that `a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every
-`v ∈ W^{1,q}_0(Ω)`, then `u₁ = u₂`. -/
+/-- *Uniqueness for the Dirichlet problem on bounded Reifenberg-flat domains, $`1 < p \le 2`.* Let
+$`1 < p \le 2` with conjugate exponent {lean}`q`, and let $`0 < \lambda`. There is $`\delta > 0`,
+depending only on {lean}`n`, {lean}`p`, $`\lambda` and $`\Lambda`, with the following property. Let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be open, bounded and $`(\delta, R_0)`-Reifenberg flat for some
+$`R_0 > 0`, and let $`a` be as in
+{name}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_isReifenbergFlat_of_le_two`. If
+$`u_1, u_2 \in W^{1,p}_0(\Omega)` both solve $`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in
+the sense that $`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every
+$`v \in W^{1,q}_0(\Omega)`, then $`u_1 = u_2`. -/
 theorem eq_of_forall_energyFormIntegral_eq_divergence_of_isReifenbergFlat
     {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] [p.HolderConjugate q] (hp : 1 < p) (hp2 : p ≤ 2)
     {lam Lam : ℝ} (hlam : 0 < lam) :
@@ -334,16 +355,18 @@ theorem eq_of_forall_energyFormIntegral_eq_divergence_of_isReifenbergFlat
       rw [ENNReal.coe_toNNReal hD]
       exact hest hb ha ham hR₀ hflat hosc hu) hu₁ hu₂
 
-/-- **Well-posedness of the Dirichlet problem on bounded Reifenberg-flat domains, `1 < p ≤ 2`.**
-Let `1 < p ≤ 2` with conjugate exponent `q`, and let `0 < λ`. There is `δ > 0`, depending only on
-`n`, `p`, `λ` and `Λ`, with the following property. Let `Ω ⊆ ℝ^{n+1}` be open, bounded and
-`(δ, R₀)`-Reifenberg flat for some `R₀ > 0`, and let `a` be as in
-`TauCeti.PDE.exists_eLpNorm_gradient_le_of_isReifenbergFlat_of_le_two`. For every
-`F ∈ Lᵖ(Ω; ℝ^{n+1})`, which need not be square integrable, the problem `-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` in
-`Ω`, `u = 0` on `∂Ω`, has exactly one solution `u ∈ W^{1,p}_0(Ω)` in the sense that
-`a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ W^{1,q}_0(Ω)`. It obeys the estimate
-`exists_eLpNorm_gradient_le_of_forall_energyFormIntegral_eq_of_isReifenbergFlat`, in the
-`TauCeti.PDE` namespace. -/
+/-- *Well-posedness of the Dirichlet problem on bounded Reifenberg-flat domains, $`1 < p \le 2`.*
+Let $`1 < p \le 2` with conjugate exponent {lean}`q`, and let $`0 < \lambda`. There is
+$`\delta > 0`, depending only on {lean}`n`, {lean}`p`, $`\lambda` and $`\Lambda`, with the following
+property. Let $`\Omega \subseteq \mathbb{R}^{n+1}` be open, bounded and $`(\delta, R_0)`-Reifenberg
+flat for some $`R_0 > 0`, and let $`a` be as in
+{name}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_isReifenbergFlat_of_le_two`. For every
+$`F \in L^p(\Omega; \mathbb{R}^{n+1})`, which need not be square integrable, the problem
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in $`\Omega`, $`u = 0` on $`\partial\Omega`,
+has exactly one solution $`u \in W^{1,p}_0(\Omega)` in the sense that
+$`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every $`v \in W^{1,q}_0(\Omega)`. It obeys
+the estimate {name}`exists_eLpNorm_gradient_le_of_forall_energyFormIntegral_eq_of_isReifenbergFlat`,
+in the TauCeti.PDE namespace. -/
 theorem existsUnique_forall_energyFormIntegral_eq_divergence_of_isReifenbergFlat
     {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] [p.HolderConjugate q] (hp : 1 < p) (hp2 : p ≤ 2)
     {lam Lam : ℝ} (hlam : 0 < lam) :
@@ -377,20 +400,24 @@ theorem existsUnique_forall_energyFormIntegral_eq_divergence_of_isReifenbergFlat
 
 /-! ### The estimates normalized by the ellipticity constant -/
 
-/-- **The global `W^{1,p}` estimate on Reifenberg-flat domains, `1 < p ≤ 2`, normalized by the
-ellipticity constant.** Let `1 < p ≤ 2` with conjugate exponent `q`, and fix `ratio`. There are
-constants `C` and `δ > 0`, depending only on `n`, `p` and `ratio`, with the following property. Let
-`Ω ⊆ ℝ^{n+1}` be open, of finite measure and `(δ, R₀)`-Reifenberg flat for some `R₀ > 0`. Let `a`
-be measurable and uniformly elliptic on `Ω` with constants `λ ≤ Λ ≤ ratio · λ`, with mean
-oscillation at most `δ λ` relative to `Ω` on every ball `B` of radius at most `R₀`: some constant
-matrix `A_B`, uniformly elliptic on `Ω` with the same constants, has `⨍_B 1_Ω ‖a - A_B‖ ≤ δ λ`.
-Then every `u ∈ W^{1,p}_0(Ω)` solving `-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` in the sense that
-`∫_Ω ⟪∇v, a ∇u⟫ = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)` with `∇v ∈ L^q(Ω)` satisfies
+/-- *The global $`W^{1,p}` estimate on Reifenberg-flat domains, $`1 < p \le 2`, normalized by the
+ellipticity constant.* Let $`1 < p \le 2` with conjugate exponent {lean}`q`, and fix {lean}`ratio`.
+There are constants $`C` and $`\delta > 0`, depending only on {lean}`n`, {lean}`p` and
+{lean}`ratio`, with the following property. Let $`\Omega \subseteq \mathbb{R}^{n+1}` be open, of
+finite measure and $`(\delta, R_0)`-Reifenberg flat for some $`R_0 > 0`. Let $`a` be measurable and
+uniformly elliptic on $`\Omega` with constants
+$`\lambda \le \Lambda \le \operatorname{ratio} \cdot \lambda`, with mean oscillation at most
+$`\delta \lambda` relative to $`\Omega` on every ball $`B` of radius at most $`R_0`: some constant
+matrix $`A_B`, uniformly elliptic on $`\Omega` with the same constants, has
+$`\frac{1}{|B|}\int_B 1_\Omega \|a - A_B\| \le \delta \lambda`. Then every
+$`u \in W^{1,p}_0(\Omega)` solving $`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in the sense
+that $`\int_\Omega \langle \nabla v, a \nabla u \rangle = -\int_\Omega \langle F, \nabla v \rangle`
+for every $`v \in H^1_0(\Omega)` with $`\nabla v \in L^q(\Omega)` satisfies
 
-`‖∇u‖_{Lᵖ(Ω)} ≤ C (1 + (|Ω| / |B(0, R₀)|)^(1/2)) ‖F‖_{Lᵖ(Ω)} / λ`.
+$`\|\nabla u\|_{L^p(\Omega)} \le C (1 + (|\Omega| / |B(0, R_0)|)^{1/2}) \|F\|_{L^p(\Omega)} / \lambda`.
 
-Compare `TauCeti.PDE.exists_eLpNorm_gradient_le_of_isReifenbergFlat_of_le_two`, whose constants
-depend on `λ` and `Λ` separately. -/
+Compare {name}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_isReifenbergFlat_of_le_two`, whose
+constants depend on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_eLpNorm_gradient_le_of_isReifenbergFlat_of_le_two_of_le_mul {p q : ℝ≥0∞}
     [Fact (1 ≤ p)] [p.HolderConjugate q] (hp : 1 < p) (hp2 : p ≤ 2) (ratio : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧
@@ -422,16 +449,19 @@ theorem exists_eLpNorm_gradient_le_of_isReifenbergFlat_of_le_two_of_le_mul {p q 
   exact h ha' ham' hfin hR₀ hflat hosc' fun v hv =>
     (integral_matrixBilinearForm_smul_eq_neg_iff _ a (inv_ne_zero ha.pos.ne') F _ _ _).2 (hu v hv)
 
-/-- **Existence for the Dirichlet problem on Reifenberg-flat domains, `1 < p ≤ 2`, normalized by
-the ellipticity constant.** Let `1 < p ≤ 2` with conjugate exponent `q`, and fix `ratio`. There are
-constants `C` and `δ > 0`, depending only on `n`, `p` and `ratio`, with the following property. Let
-`Ω ⊆ ℝ^{n+1}` and `a` be as in
-`TauCeti.PDE.exists_eLpNorm_gradient_le_of_isReifenbergFlat_of_le_two_of_le_mul`, with ellipticity
-constants `λ ≤ Λ ≤ ratio · λ`. For every `F ∈ Lᵖ(Ω; ℝ^{n+1})` the problem `-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ`
-in `Ω`, `u = 0` on `∂Ω`, has a solution `u ∈ W^{1,p}_0(Ω)` in the sense that
-`a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ W^{1,q}_0(Ω)`, with
+/-- *Existence for the Dirichlet problem on Reifenberg-flat domains, $`1 < p \le 2`, normalized by
+the ellipticity constant.* Let $`1 < p \le 2` with conjugate exponent {lean}`q`, and fix
+{lean}`ratio`. There are constants $`C` and $`\delta > 0`, depending only on {lean}`n`, {lean}`p`
+and {lean}`ratio`, with the following property. Let $`\Omega \subseteq \mathbb{R}^{n+1}` and $`a` be
+as in {name}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_isReifenbergFlat_of_le_two_of_le_mul`, with
+ellipticity constants $`\lambda \le \Lambda \le \operatorname{ratio} \cdot \lambda`. For every
+$`F \in L^p(\Omega; \mathbb{R}^{n+1})` the problem
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in $`\Omega`, $`u = 0` on $`\partial\Omega`,
+has a solution $`u \in W^{1,p}_0(\Omega)` in the sense that
+$`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every $`v \in W^{1,q}_0(\Omega)`, with
 
-`‖∇u‖_{Lᵖ(Ω)} ≤ C (1 + (|Ω| / |B(0, R₀)|)^(1/2)) ‖F‖_{Lᵖ(Ω)} / λ`. -/
+$`\|\nabla u\|_{L^p(\Omega)} \le C (1 + (|\Omega| / |B(0, R_0)|)^{1/2}) \|F\|_{L^p(\Omega)} / \lambda`.
+-/
 theorem exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_le_of_isReifenbergFlat_of_le_mul
     {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] [p.HolderConjugate q] (hp : 1 < p) (hp2 : p ≤ 2)
     (ratio : ℝ) :
@@ -464,16 +494,20 @@ theorem exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_le_of_isReife
     (inv_ne_zero ha.pos.ne') F _).1 (hu v), ?_⟩
   rwa [mul_div_assoc, ← eLpNorm_inv_smul_of_pos ha.pos]
 
-/-- **The global `W^{1,p}` estimate on bounded Reifenberg-flat domains, `1 < p ≤ 2`, against
-`W^{1,q}_0` test functions, normalized by the ellipticity constant.** Let `1 < p ≤ 2` with
-conjugate exponent `q`, and fix `ratio`. There are constants `C` and `δ > 0`, depending only on
-`n`, `p` and `ratio`, with the following property. Let `Ω ⊆ ℝ^{n+1}` be open, bounded and
-`(δ, R₀)`-Reifenberg flat for some `R₀ > 0`, and let `a` be as in
-`TauCeti.PDE.exists_eLpNorm_gradient_le_of_isReifenbergFlat_of_le_two_of_le_mul`, with ellipticity
-constants `λ ≤ Λ ≤ ratio · λ`. Then every `u ∈ W^{1,p}_0(Ω)` solving `-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` in the
-sense that `a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ W^{1,q}_0(Ω)` satisfies
+/-- *The global $`W^{1,p}` estimate on bounded Reifenberg-flat domains, $`1 < p \le 2`, against
+$`W^{1,q}_0` test functions, normalized by the ellipticity constant.* Let $`1 < p \le 2` with
+conjugate exponent {lean}`q`, and fix {lean}`ratio`. There are constants $`C` and $`\delta > 0`,
+depending only on {lean}`n`, {lean}`p` and {lean}`ratio`, with the following property. Let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be open, bounded and $`(\delta, R_0)`-Reifenberg flat for some
+$`R_0 > 0`, and let $`a` be as in
+{name}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_isReifenbergFlat_of_le_two_of_le_mul`, with
+ellipticity constants $`\lambda \le \Lambda \le \operatorname{ratio} \cdot \lambda`. Then every
+$`u \in W^{1,p}_0(\Omega)` solving $`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in the sense
+that $`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every $`v \in W^{1,q}_0(\Omega)`
+satisfies
 
-`‖∇u‖_{Lᵖ(Ω)} ≤ C (1 + (|Ω| / |B(0, R₀)|)^(1/2)) ‖F‖_{Lᵖ(Ω)} / λ`. -/
+$`\|\nabla u\|_{L^p(\Omega)} \le C (1 + (|\Omega| / |B(0, R_0)|)^{1/2}) \|F\|_{L^p(\Omega)} / \lambda`.
+-/
 theorem exists_eLpNorm_gradient_le_of_forall_energyFormIntegral_eq_of_isReifenbergFlat_of_le_mul
     {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] [p.HolderConjugate q] (hp : 1 < p) (hp2 : p ≤ 2)
     (ratio : ℝ) :
@@ -504,14 +538,16 @@ theorem exists_eLpNorm_gradient_le_of_forall_energyFormIntegral_eq_of_isReifenbe
   exact h hb ha' ham' hR₀ hflat hosc' fun v =>
     (energyFormIntegral_smul_zero_zero_eq_neg_iff _ a _ _ (inv_ne_zero ha.pos.ne') F _).2 (hu v)
 
-/-- **Uniqueness for the Dirichlet problem on bounded Reifenberg-flat domains, `1 < p ≤ 2`, with a
-threshold depending on the ellipticity ratio.** Let `1 < p ≤ 2` with conjugate exponent `q`, and
-fix `ratio`. There is `δ > 0`, depending only on `n`, `p` and `ratio`, with the following property.
-Let `Ω ⊆ ℝ^{n+1}` be open, bounded and `(δ, R₀)`-Reifenberg flat for some `R₀ > 0`, and let `a` be
-as in `TauCeti.PDE.exists_eLpNorm_gradient_le_of_isReifenbergFlat_of_le_two_of_le_mul`, with
-ellipticity constants `λ ≤ Λ ≤ ratio · λ`. If `u₁, u₂ ∈ W^{1,p}_0(Ω)` both solve
-`-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` in the sense that `a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ W^{1,q}_0(Ω)`,
-then `u₁ = u₂`. -/
+/-- *Uniqueness for the Dirichlet problem on bounded Reifenberg-flat domains, $`1 < p \le 2`, with a
+threshold depending on the ellipticity ratio.* Let $`1 < p \le 2` with conjugate exponent {lean}`q`,
+and fix {lean}`ratio`. There is $`\delta > 0`, depending only on {lean}`n`, {lean}`p` and
+{lean}`ratio`, with the following property. Let $`\Omega \subseteq \mathbb{R}^{n+1}` be open,
+bounded and $`(\delta, R_0)`-Reifenberg flat for some $`R_0 > 0`, and let $`a` be as in
+{name}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_isReifenbergFlat_of_le_two_of_le_mul`, with
+ellipticity constants $`\lambda \le \Lambda \le \operatorname{ratio} \cdot \lambda`. If
+$`u_1, u_2 \in W^{1,p}_0(\Omega)` both solve $`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in
+the sense that $`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every
+$`v \in W^{1,q}_0(\Omega)`, then $`u_1 = u_2`. -/
 theorem eq_of_forall_energyFormIntegral_eq_divergence_of_isReifenbergFlat_of_le_mul
     {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] [p.HolderConjugate q] (hp : 1 < p) (hp2 : p ≤ 2)
     (ratio : ℝ) :
@@ -545,16 +581,20 @@ theorem eq_of_forall_energyFormIntegral_eq_divergence_of_isReifenbergFlat_of_le_
     (fun v =>
       (energyFormIntegral_smul_zero_zero_eq_neg_iff _ a _ _ (inv_ne_zero ha.pos.ne') F _).2 (hu₂ v))
 
-/-- **Well-posedness of the Dirichlet problem on bounded Reifenberg-flat domains, `1 < p ≤ 2`, with
-a threshold depending on the ellipticity ratio.** Let `1 < p ≤ 2` with conjugate exponent `q`, and
-fix `ratio`. There is `δ > 0`, depending only on `n`, `p` and `ratio`, with the following property.
-Let `Ω ⊆ ℝ^{n+1}` be open, bounded and `(δ, R₀)`-Reifenberg flat for some `R₀ > 0`, and let `a` be
-as in `TauCeti.PDE.exists_eLpNorm_gradient_le_of_isReifenbergFlat_of_le_two_of_le_mul`, with
-ellipticity constants `λ ≤ Λ ≤ ratio · λ`. For every `F ∈ Lᵖ(Ω; ℝ^{n+1})` the problem
-`-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` in `Ω`, `u = 0` on `∂Ω`, has exactly one solution `u ∈ W^{1,p}_0(Ω)` in the
-sense that `a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ W^{1,q}_0(Ω)`. It obeys the estimate
-`exists_eLpNorm_gradient_le_of_forall_energyFormIntegral_eq_of_isReifenbergFlat_of_le_mul`, in the
-`TauCeti.PDE` namespace. -/
+/-- *Well-posedness of the Dirichlet problem on bounded Reifenberg-flat domains, $`1 < p \le 2`,
+with a threshold depending on the ellipticity ratio.* Let $`1 < p \le 2` with conjugate exponent
+{lean}`q`, and fix {lean}`ratio`. There is $`\delta > 0`, depending only on {lean}`n`, {lean}`p` and
+{lean}`ratio`, with the following property. Let $`\Omega \subseteq \mathbb{R}^{n+1}` be open,
+bounded and $`(\delta, R_0)`-Reifenberg flat for some $`R_0 > 0`, and let $`a` be as in
+{name}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_isReifenbergFlat_of_le_two_of_le_mul`, with
+ellipticity constants $`\lambda \le \Lambda \le \operatorname{ratio} \cdot \lambda`. For every
+$`F \in L^p(\Omega; \mathbb{R}^{n+1})` the problem
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in $`\Omega`, $`u = 0` on $`\partial\Omega`,
+has exactly one solution $`u \in W^{1,p}_0(\Omega)` in the sense that
+$`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every $`v \in W^{1,q}_0(\Omega)`. It obeys
+the estimate
+{name}`exists_eLpNorm_gradient_le_of_forall_energyFormIntegral_eq_of_isReifenbergFlat_of_le_mul`, in
+the TauCeti.PDE namespace. -/
 theorem existsUnique_forall_energyFormIntegral_eq_divergence_of_isReifenbergFlat_of_le_mul
     {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] [p.HolderConjugate q] (hp : 1 < p) (hp2 : p ≤ 2)
     (ratio : ℝ) :

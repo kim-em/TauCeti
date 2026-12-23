@@ -8,18 +8,20 @@ module
 public import TauCeti.Analysis.PDE.Regularity.System.Basic
 import TauCeti.MeasureTheory.Function.LocalRepresentative
 
+set_option doc.verso true
+
 /-!
 # Interior smoothness for elliptic systems with smooth forcing
 
 A finite weakly coupled elliptic system on an arbitrary open Euclidean domain has smooth
-representatives for all of its `W¹,²` solution components when the shared scalar principal
+representatives for all of its $`W^{1,2}` solution components when the shared scalar principal
 part is uniformly elliptic with smooth coefficients, the lower-order couplings are smooth,
-and the forcing is smooth. The weak formulation uses every `W¹,²₀` test function. Each
+and the forcing is smooth. The weak formulation uses every $`W^{1,2}_0` test function. Each
 representative agrees almost everywhere with its solution component and is smooth throughout
 the domain, which may be unbounded and need not have a regular boundary. This supplies
 interior regularity in local trivializations of elliptic equations on vector bundles.
 
-For the proof, on a ball of finite measure, adjoining the constant Sobolev function `1` puts
+For the proof, on a ball of finite measure, adjoining the constant Sobolev function $`1` puts
 each forcing term into the smooth zeroth-order couplings. Interior smoothness for homogeneous
 systems then gives a smooth representative on that ball. The local representatives agree on
 overlaps.

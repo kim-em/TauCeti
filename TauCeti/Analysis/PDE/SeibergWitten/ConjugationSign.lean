@@ -7,50 +7,55 @@ module
 
 public import Mathlib.Algebra.Ring.NegOnePow
 public import TauCeti.LinearAlgebra.Determinant.Complex.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The point-pairing sign of charge conjugation
 
-Let `X` be a closed oriented four-manifold with Betti numbers `b₁` and `b⁺`, and `s` a `Spinᶜ`
-structure. After a homotopy through operators of order zero, the gauge-fixed linearization of the
-Seiberg–Witten equations splits as the direct sum of the real deformation operator `T` on
-imaginary one-forms, with kernel of dimension `b₁` and cokernel of dimension `1 + b⁺`, and the
-complex Dirac operator `D`. Charge conjugation negates imaginary forms and acts on spinors by a
-conjugate-linear intertwiner `j` of the Dirac operators of `s` and of its conjugate. On the
-determinant line `det T ⊗ det D` the transport along `(-1 × j, -1 × j)` is multiplication by the
-determinant sign
+Let $`X` be a closed oriented four-manifold with Betti numbers $`b_1` and $`b^+`, and $`s` a
+$`\operatorname{Spin}^c` structure. After a homotopy through operators of order zero, the
+gauge-fixed linearization of the Seiberg–Witten equations splits as the direct sum of the real
+deformation operator $`T` on imaginary one-forms, with kernel of dimension $`b_1` and cokernel of
+dimension $`1 + b^+`, and the complex Dirac operator $`D`. Charge conjugation negates imaginary
+forms and acts on spinors by a conjugate-linear intertwiner $`j` of the Dirac operators of $`s` and
+of its conjugate. On the determinant line $`\det T \otimes \det D` the transport along
+$`(-1 \times j, -1 \times j)` is multiplication by the determinant sign
 
-`ε_det = (-1) ^ (1 + b₁ + b⁺ + ind_ℂ D)`,
+$`\varepsilon_{\det} = (-1)^{1 + b_1 + b^+ + \operatorname{ind}_{\mathbb{C}} D}`,
 
-relative to a fixed orientation of `det T` and the complex orientations of the two Dirac
-determinant lines (`LinearMap.IsComplexPositiveDetLine.exists_detLineCongr_neg_prodCongr`).
+relative to a fixed orientation of $`\det T` and the complex orientations of the two Dirac
+determinant lines ({name}`LinearMap.IsComplexPositiveDetLine.exists_detLineCongr_neg_prodCongr`).
 
-The expected dimension of the moduli space is `d = 2 ind_ℂ D - (1 - b₁ + b⁺)`. When `d = 2k`,
-the `k` point insertions pull the charge-one point class `μ` back to `-μ` and contribute
-`(-1) ^ k`, so the point pairings of `s` and of its conjugate differ by `ε_det (-1) ^ k`. This file
-proves that this total sign depends only on the topology of `X`:
+The expected dimension of the moduli space is
+$`d = 2 \operatorname{ind}_{\mathbb{C}} D - (1 - b_1 + b^+)`. When $`d = 2k`, the $`k` point
+insertions pull the charge-one point class $`\mu` back to $`-\mu` and contribute $`(-1)^k`, so the
+point pairings of $`s` and of its conjugate differ by $`\varepsilon_{\det} (-1)^k`. This file proves
+that this total sign depends only on the topology of $`X`:
 
-`ε_det (-1) ^ k = (-1) ^ ((1 - b₁ + b⁺) / 2)`
+$`\varepsilon_{\det} (-1)^k = (-1)^{(1 - b_1 + b^+) / 2}`
 
-(`TauCeti.SeibergWitten.neg_one_pow_mul_neg_one_pow_eq_negOnePow`), and states the resulting
-comparison of determinant lines (`TauCeti.SeibergWitten.exists_neg_one_pow_smul_detLineCongr_eq`).
-The parity identity alone does not transport determinant lines along the homotopy from the
-linearization to `T ⊕ D`; that comparison is
-`TauCeti.SeibergWitten.exists_neg_one_pow_smul_map_detLineCongr_detLineOrientationTransport_eq`, in
-`TauCeti.Analysis.PDE.SeibergWitten.ConjugationSign.Transport`.
+({forward}`TauCeti.SeibergWitten.neg_one_pow_mul_neg_one_pow_eq_negOnePow`), and states the
+resulting comparison of determinant lines
+({forward}`TauCeti.SeibergWitten.exists_neg_one_pow_smul_detLineCongr_eq`). The parity identity
+alone does not transport determinant lines along the homotopy from the linearization to
+$`T \oplus D`; that comparison is
+{name (scope := "TauCeti.Analysis.PDE.SeibergWitten.ConjugationSign.Transport")}`TauCeti.SeibergWitten.exists_neg_one_pow_smul_map_detLineCongr_detLineOrientationTransport_eq`,
+in {module -checked}`TauCeti.Analysis.PDE.SeibergWitten.ConjugationSign.Transport`.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.neg_one_pow_mul_neg_one_pow_eq_negOnePow`: if
-  `2 (k_D - c_D) - (1 - b₁ + b⁺) = 2k`, then
-  `(-1) ^ (b₁ + (1 + b⁺) + (k_D + c_D)) (-1) ^ k = (-1) ^ ((1 - b₁ + b⁺) / 2)`.
-* `TauCeti.SeibergWitten.exists_neg_one_pow_smul_detLineCongr_eq`: the transport of
-  `det (T ⊕ D)` along `(-1 × j₁, -1 × j₂)`, multiplied by `(-1) ^ k`, carries `x ⊗ z` to
-  `(-1) ^ ((1 - b₁ + b⁺) / 2) x ⊗ z'`, for complex positive `z` and `z'`.
+* {forward}`TauCeti.SeibergWitten.neg_one_pow_mul_neg_one_pow_eq_negOnePow`: if
+  $`2 (k_D - c_D) - (1 - b_1 + b^+) = 2k`, then
+  $`(-1)^{b_1 + (1 + b^+) + (k_D + c_D)} (-1)^k = (-1)^{(1 - b_1 + b^+) / 2}`.
+* {forward}`TauCeti.SeibergWitten.exists_neg_one_pow_smul_detLineCongr_eq`: the transport of
+  $`\det (T \oplus D)` along $`(-1 \times j_1, -1 \times j_2)`, multiplied by $`(-1)^k`, carries
+  $`x \otimes z` to $`(-1)^{(1 - b_1 + b^+) / 2} x \otimes z'`, for complex positive $`z` and $`z'`.
 
 ## References
 
-* C. H. Taubes, *The Seiberg–Witten and Gromov invariants*, Math. Res. Lett. 2 (1995), 221–238.
+* C. H. Taubes, _The Seiberg–Witten and Gromov invariants_, Math. Res. Lett. 2 (1995), 221–238.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996.
 -/
@@ -61,11 +66,11 @@ open Module TensorProduct Complex LinearMap
 
 namespace TauCeti.SeibergWitten
 
-/-- **The point-pairing sign of charge conjugation.** Let `k_D` and `c_D` be the complex dimensions
+/-- *The point-pairing sign of charge conjugation.* Let $`k_D` and $`c_D` be the complex dimensions
 of the kernel and cokernel of the Dirac operator, and suppose the expected dimension
-`2 (k_D - c_D) - (1 - b₁ + b⁺)` is `2k`. Then the determinant sign
-`(-1) ^ (b₁ + (1 + b⁺) + (k_D + c_D))` of charge conjugation times the sign `(-1) ^ k` of `k` point
-insertions is `(-1) ^ ((1 - b₁ + b⁺) / 2)`. -/
+$`2 (k_D - c_D) - (1 - b_1 + b^+)` is $`2k`. Then the determinant sign
+$`(-1)^{b_1 + (1 + b^+) + (k_D + c_D)}` of charge conjugation times the sign $`(-1)^k` of {lean}`k`
+point insertions is $`(-1)^{(1 - b_1 + b^+) / 2}`. -/
 theorem neg_one_pow_mul_neg_one_pow_eq_negOnePow {b₁ bp kD cD k : ℕ}
     (hd : 2 * ((kD : ℤ) - cD) - (1 - b₁ + bp) = 2 * k) :
     (-1 : ℝ) ^ (b₁ + (1 + bp) + (kD + cD)) * (-1) ^ k =
@@ -85,12 +90,13 @@ variable {M N P Q P' Q' : Type*} [AddCommGroup M] [Module ℝ M] [AddCommGroup N
   {D : P →ₗ[ℂ] Q} [FiniteDimensional ℂ (ker D)] [FiniteDimensional ℂ (Q ⧸ range D)]
   {D' : P' →ₗ[ℂ] Q'} [FiniteDimensional ℂ (ker D')] [FiniteDimensional ℂ (Q' ⧸ range D')]
 
-/-- **Charge conjugation on the split deformation operator.** Let `T` have kernel of dimension
-`b₁` and cokernel of dimension `1 + b⁺`, let `j₁` and `j₂` be real isomorphisms anticommuting
-with `I` and intertwining the complex-linear maps `D` and `D'`, and suppose
-`2 ind_ℂ D - (1 - b₁ + b⁺) = 2k`. Then the transport of `det (T ⊕ D)` to `det (T ⊕ D')` along
-`(-1 × j₁, -1 × j₂)`, multiplied by `(-1) ^ k`, carries `x ⊗ z`, for `z` complex positive, to
-`(-1) ^ ((1 - b₁ + b⁺) / 2)` times `x ⊗ z'` for a complex positive `z'`. -/
+/-- *Charge conjugation on the split deformation operator.* Let {lean}`T` have kernel of dimension
+{lean}`b₁` and cokernel of dimension $`1 + b^+`, let {lean}`j₁` and {lean}`j₂` be real isomorphisms
+anticommuting with {name}`I` and intertwining the complex-linear maps {lean}`D` and {lean}`D'`, and
+suppose $`2 \operatorname{ind}_{\mathbb{C}} D - (1 - b_1 + b^+) = 2k`. Then the transport of
+$`\det (T \oplus D)` to $`\det (T \oplus D')` along $`(-1 \times j_1, -1 \times j_2)`, multiplied by
+$`(-1)^k`, carries $`x \otimes z`, for {lean}`z` complex positive, to $`(-1)^{(1 - b_1 + b^+) / 2}`
+times $`x \otimes z'` for a complex positive $`z'`. -/
 theorem exists_neg_one_pow_smul_detLineCongr_eq (j₁ : P ≃ₗ[ℝ] P') (j₂ : Q ≃ₗ[ℝ] Q')
     (hj : D'.restrictScalars ℝ ∘ₗ j₁.toLinearMap = j₂.toLinearMap ∘ₗ D.restrictScalars ℝ)
     (hj₁ : ∀ x, j₁ (I • x) = -(I • j₁ x)) (hj₂ : ∀ y, j₂ (I • y) = -(I • j₂ y))

@@ -15,91 +15,98 @@ import TauCeti.Geometry.Manifold.DeRham.Harmonic
 import TauCeti.Geometry.Manifold.Riemannian.FormMetric
 import TauCeti.Geometry.Manifold.Riemannian.SelfDual.Measure
 import TauCeti.Geometry.Manifold.Riemannian.VolumeForm.Measure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Taubes's `L¹` defect bound for solutions of the large-parameter equations
+# Taubes's $`L^1` defect bound for solutions of the large-parameter equations
 
 On a closed symplectic four-manifold Taubes writes a solution of the Seiberg–Witten equations
-perturbed by `r ω` through its normalized spinor `χ = φ + β`, with `φ` on the canonical line and
-`β` on its orthogonal complement. Among his coarse estimates is the `L¹` bound on the defect
+perturbed by $`r \omega` through its normalized spinor $`\chi = \varphi + \beta`, with $`\varphi` on
+the canonical line and $`\beta` on its orthogonal complement. Among his coarse estimates is the
+$`L^1` bound on the defect
 
-`r ∫ |1 - |χ|²| ≤ C`,
+$`r \int |1 - |\chi|^2| \le C`,
 
-with `C` independent of `r` and of the solution. This file derives it for the solutions of
-`TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.SolutionBounds`: a Clifford module bundle with
-a reference connection `∇`, twisted by a real one-form `θ` to `∇' = ∇ + θ ⊗ J`, whose curvature
-two-form `dθ` is read in the frames `τ` as `G : M → ⋀² U`, and a field `Ω` of self-dual
-two-vectors of norm `√2`, read in the same frames.
+with $`C` independent of $`r` and of the solution. This file derives it for the solutions of
+{module}`TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.SolutionBounds`: a Clifford module bundle
+with a reference connection $`\nabla`, twisted by a real one-form $`\theta` to
+$`\nabla' = \nabla + \theta \otimes J`, whose curvature two-form $`d\theta` is read in the frames
+$`\tau` as $`G : M \to \bigwedge^2 U`, and a field $`\Omega` of self-dual two-vectors of norm
+$`\sqrt{2}`, read in the same frames.
 
-**The pointwise bound.** At every point the density of the defect is controlled by the
-`Ω`-component of the curvature,
-`(r / 4) |1 - |χ|²| ≤ -⟪Ω, G⟫ + (C² + 8 C) / 2 + √2 K_η / 2`
-(`TauCeti.SeibergWitten.div_mul_abs_one_sub_norm_sq_le_of_diracOperator_eq_zero`).
+*The pointwise bound.* At every point the density of the defect is controlled by the
+$`\Omega`-component of the curvature,
+$`(r / 4) |1 - |\chi|^2| \le -\langle\!\langle \Omega, G \rangle\!\rangle + (C^2 + 8 C) / 2 + \sqrt{2} K_\eta / 2`
+({name}`TauCeti.SeibergWitten.div_mul_abs_one_sub_norm_sq_le_of_diracOperator_eq_zero`).
 
-**The Chern identity.** Suppose that `Ω` is read in the frames from a coclosed two-form `ω₀` of
-`M`; a closed self-dual form is coclosed
-(`TauCeti.SmoothForm.codifferential_eq_zero_iff_mextDeriv_eq_zero_of_mem_selfDualForms`), so this
-covers the symplectic form of a compatible metric. The frames are isometries, so `⟪Ω, G⟫` is the
-pointwise inner product `⟨dθ, ω₀⟩` of the two-forms of `M`
-(`LinearIsometryEquiv.alternatingFormInner_compContinuousLinearMap`). Coclosed forms are
-`L²`-orthogonal to exact forms
-(`TauCeti.SmoothForm.integralTopForm_inner_mextDeriv_eq_zero_of_codifferential_eq_zero`), so
-`∫_M ⟪Ω, G⟫ = 0` (`TauCeti.SeibergWitten.integral_inner_eq_zero_of_codifferential_eq_zero`).
-The curvature of the reference connection, which carries the topology of the twisting line, enters
-only through the bound `K` on its Clifford contraction.
+*The Chern identity.* Suppose that $`\Omega` is read in the frames from a coclosed two-form
+$`\omega_0` of $`M`; a closed self-dual form is coclosed
+({name}`TauCeti.SmoothForm.codifferential_eq_zero_iff_mextDeriv_eq_zero_of_mem_selfDualForms`), so
+this covers the symplectic form of a compatible metric. The frames are isometries, so
+$`\langle\!\langle \Omega, G \rangle\!\rangle` is the pointwise inner product
+$`\langle d\theta, \omega_0 \rangle` of the two-forms of $`M`
+({name}`LinearIsometryEquiv.alternatingFormInner_compContinuousLinearMap`). Coclosed forms are
+$`L^2`-orthogonal to exact forms
+({name}`TauCeti.SmoothForm.integralTopForm_inner_mextDeriv_eq_zero_of_codifferential_eq_zero`), so
+$`\int_M \langle\!\langle \Omega, G \rangle\!\rangle = 0`
+({forward}`TauCeti.SeibergWitten.integral_inner_eq_zero_of_codifferential_eq_zero`). The curvature
+of the reference connection, which carries the topology of the twisting line, enters only through
+the bound $`K` on its Clifford contraction.
 
 Integrating the pointwise bound therefore gives
 
-`r ∫ |1 - |χ|²| ≤ (2 (C² + 8 C) + 2 √2 K_η) Vol(M)`
+$`r \int |1 - |\chi|^2| \le (2 (C^2 + 8 C) + 2 \sqrt{2} K_\eta) \operatorname{Vol}(M)`
 
-for every `r > 0`
-(`TauCeti.SeibergWitten.mul_integral_abs_one_sub_norm_sq_le_of_diracOperator_eq_zero`).
+for every $`r > 0`
+({forward}`TauCeti.SeibergWitten.mul_integral_abs_one_sub_norm_sq_le_of_diracOperator_eq_zero`).
 
-**The energy of the curvature.** The same argument, with the exact form `dθ` against itself,
-compares the parts `G± = (G ± ⋆G) / 2` of the curvature. When the frames carry the orientation of
-`M` to the orientation `o` of the model, they carry the Hodge star of `M` to that of `o`
-(`Orientation.formHodgeStar_compContinuousLinearMap`), so `G±` represent the self-dual and
-anti-self-dual parts of `dθ`. These have equal energy, since `∫_M dθ ∧ dθ = 0`
-(`TauCeti.SmoothForm.integral_inner_selfDualPart_eq_inner_antiSelfDualPart`); hence
-`∫_M |G⁻|² = ∫_M |G⁺|²`
-(`TauCeti.SeibergWitten.`
-`integral_norm_smul_sub_hodgeStar_sq_eq_integral_norm_smul_add_hodgeStar_sq`) and
-`∫_M |G|² = 2 ∫_M |G⁺|²`
-(`TauCeti.SeibergWitten.integral_norm_sq_eq_two_mul_integral_norm_smul_add_hodgeStar_sq`). The
-curvature equation prescribes `G⁺` alone, and these identities pass its bounds to the whole
+*The energy of the curvature.* The same argument, with the exact form $`d\theta` against itself,
+compares the parts $`G^\pm = (G \pm \star G) / 2` of the curvature. When the frames carry the
+orientation of $`M` to the orientation $`o` of the model, they carry the Hodge star of $`M` to that
+of $`o` ({name}`Orientation.formHodgeStar_compContinuousLinearMap`), so $`G\pm` represent the
+self-dual and anti-self-dual parts of $`d\theta`. These have equal energy, since
+$`\int_M d\theta \wedge d\theta = 0`
+({name}`TauCeti.SmoothForm.integral_inner_selfDualPart_eq_inner_antiSelfDualPart`); hence
+$`\int_M |G^-|^2 = \int_M |G^+|^2` (TauCeti.SeibergWitten.
+{forward (full := TauCeti.SeibergWitten.integral_norm_smul_sub_hodgeStar_sq_eq_integral_norm_smul_add_hodgeStar_sq)}`integral_norm_smul_sub_hodgeStar_sq_eq_integral_norm_smul_add_hodgeStar_sq`)
+and $`\int_M |G|^2 = 2 \int_M |G^+|^2`
+({forward}`TauCeti.SeibergWitten.integral_norm_sq_eq_two_mul_integral_norm_smul_add_hodgeStar_sq`).
+The curvature equation prescribes $`G^+` alone, and these identities pass its bounds to the whole
 curvature.
 
-**Consequences.** Together with the pointwise bound `|β|² ≤ (C' / r) w₊ + C' / r²`,
-`w₊ = max (1 - |φ|²) 0`, the `L¹` bound is the input of the coarse bounds of
-`TauCeti.Analysis.PDE.SeibergWitten.CoarseBounds`. For a constant `C₀` dominating both constants
-and `r ≥ max 1 (8 C₀)`, the solutions satisfy
+*Consequences.* Together with the pointwise bound $`|\beta|^2 \le (C' / r) w_+ + C' / r^2`,
+$`w_+ = \max(1 - |\varphi|^2, 0)`, the $`L^1` bound is the input of the coarse bounds of
+{module}`TauCeti.Analysis.PDE.SeibergWitten.CoarseBounds`. For a constant $`C_0` dominating both
+constants and $`r \ge \max 1 (8 C_0)`, the solutions satisfy
 
-* `Vol {|φ|² ≤ 1 / 2} ≤ 4 C₀ / r`
-  (`TauCeti.SeibergWitten.measureReal_setOf_norm_sq_le_le_of_diracOperator_eq_zero`), the region
-  that contains the support of Taubes's cutoff current;
-* `∫ |β|² ≤ 2 C₀ (C₀ + Vol(M)) / r²`, so `‖β‖₂ = O(r⁻¹)`
-  (`TauCeti.SeibergWitten.integral_norm_sub_sq_le_div_sq_of_diracOperator_eq_zero`).
+* $`\operatorname{Vol}\{|\varphi|^2 \le 1 / 2\} \le 4 C_0 / r`
+  ({forward}`TauCeti.SeibergWitten.measureReal_setOf_norm_sq_le_le_of_diracOperator_eq_zero`), the
+  region that contains the support of Taubes's cutoff current;
+* $`\int |\beta|^2 \le 2 C_0 (C_0 + \operatorname{Vol}(M)) / r^2`, so $`\|\beta\|_2 = O(r^{-1})`
+  ({forward}`TauCeti.SeibergWitten.integral_norm_sub_sq_le_div_sq_of_diracOperator_eq_zero`).
 
 ## Main results
 
-* `TauCeti.SeibergWitten.integral_inner_eq_zero_of_codifferential_eq_zero`: the `Ω`-component of
-  the curvature of the twist integrates to zero.
-* `TauCeti.SeibergWitten.`
-  `integral_norm_smul_sub_hodgeStar_sq_eq_integral_norm_smul_add_hodgeStar_sq`,
-  `TauCeti.SeibergWitten.integral_norm_sq_eq_two_mul_integral_norm_smul_add_hodgeStar_sq`: the
-  anti-self-dual part of the curvature of the twist has the energy of its self-dual part.
-* `TauCeti.SeibergWitten.mul_integral_abs_one_sub_norm_sq_le_of_diracOperator_eq_zero`: the `L¹`
-  defect bound for solutions.
-* `TauCeti.SeibergWitten.measureReal_setOf_norm_sq_le_le_of_diracOperator_eq_zero`: the volume of
-  the region `|φ|² ≤ 1 / 2`.
-* `TauCeti.SeibergWitten.integral_norm_sub_sq_le_div_sq_of_diracOperator_eq_zero`: the `L²` bound
-  `‖β‖₂² = O(r⁻²)`.
+* {forward}`TauCeti.SeibergWitten.integral_inner_eq_zero_of_codifferential_eq_zero`: the
+  $`\Omega`-component of the curvature of the twist integrates to zero.
+* TauCeti.SeibergWitten.
+  {forward (full := TauCeti.SeibergWitten.integral_norm_smul_sub_hodgeStar_sq_eq_integral_norm_smul_add_hodgeStar_sq)}`integral_norm_smul_sub_hodgeStar_sq_eq_integral_norm_smul_add_hodgeStar_sq`,
+  {forward}`TauCeti.SeibergWitten.integral_norm_sq_eq_two_mul_integral_norm_smul_add_hodgeStar_sq`:
+  the anti-self-dual part of the curvature of the twist has the energy of its self-dual part.
+* {forward}`TauCeti.SeibergWitten.mul_integral_abs_one_sub_norm_sq_le_of_diracOperator_eq_zero`: the
+  $`L^1` defect bound for solutions.
+* {forward}`TauCeti.SeibergWitten.measureReal_setOf_norm_sq_le_le_of_diracOperator_eq_zero`: the
+  volume of the region $`|\varphi|^2 \le 1 / 2`.
+* {forward}`TauCeti.SeibergWitten.integral_norm_sub_sq_le_div_sq_of_diracOperator_eq_zero`: the
+  $`L^2` bound $`\|\beta\|_2^2 = O(r^{-2})`.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 2 (Lemma 2.6).
-* C. H. Taubes, *The Seiberg–Witten invariants and symplectic forms*, Math. Res. Lett. 1 (1994),
+* C. H. Taubes, _The Seiberg–Witten invariants and symplectic forms_, Math. Res. Lett. 1 (1994),
   809–822.
 -/
 
@@ -138,7 +145,7 @@ local instance instIsContinuousRiemannianBundleTangentSpaceDefectBound :
   IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle
     (IB := I) (n := 1) (F := E) (V := fun x : M ↦ TangentSpace I x)
 
-/-! ### The `Ω`-component of the curvature integrates to zero -/
+/-! ### The $`\Omega`-component of the curvature integrates to zero -/
 
 section Chern
 
@@ -147,8 +154,9 @@ variable (τ : Π x : M, TangentSpace I x ≃ₗᵢ[ℝ] U) (θ : SmoothForm I M
 
 omit [T2Space M] [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   [MeasurableSpace M] [BorelSpace M] in
-/-- In the frames `τ`, the inner product of the two-vectors `Ω` and `G` representing `ω₀` and `dθ`
-is the pointwise inner product `⟨dθ, ω₀⟩` of the two-forms. -/
+/-- In the frames {lean}`τ`, the inner product of the two-vectors {lean}`Ω` and {lean}`G`
+representing {lean}`ω₀` and $`d\theta` is the pointwise inner product
+$`\langle d\theta, \omega_0 \rangle` of the two-forms. -/
 private theorem inner_eq_alternatingFormInner
     (hG : ∀ x u v, ⟪G x, exteriorPower.ιMulti ℝ 2 ![τ x u, τ x v]⟫ = mextDeriv θ.val x ![u, v])
     (hΩω : ∀ x u v, ⟪Ω x, exteriorPower.ιMulti ℝ 2 ![τ x u, τ x v]⟫ = ω₀.val x ![u, v]) (x : M) :
@@ -161,19 +169,22 @@ private theorem inner_eq_alternatingFormInner
     alternatingFormInner_alternatingFormEquiv, real_inner_comm]
 
 omit [T2Space M] [MeasurableSpace M] [BorelSpace M] in
-/-- The pointwise inner product `⟨dθ, ω₀⟩` of the two-forms is continuous. -/
+/-- The pointwise inner product $`\langle d\theta, \omega_0 \rangle` of the two-forms is continuous.
+-/
 private theorem continuous_alternatingFormInner_mextDerivₗ (ω₀ : SmoothForm I M ℝ 2) :
     Continuous fun x ↦ alternatingFormInner (TangentSpace I x) 2
       ((mextDerivₗ I (F := ℝ) 1 θ).val x) (ω₀.val x) :=
   ((mextDerivₗ I (F := ℝ) 1 θ).isSmoothForm.of_le bot_le).continuous_alternatingFormInner
     (ω₀.isSmoothForm.of_le bot_le)
 
-/-- **The `Ω`-component of the curvature of a twist integrates to zero.** On a closed oriented
-Riemannian four-manifold, let `θ` be a real one-form and `ω₀` a coclosed two-form, and let the
-two-vectors `G x` and `Ω x` represent `dθ` and `ω₀` in isometric frames `τ x : T_x M ≃ U`. Then
-`∫_M ⟪Ω, G⟫ vol = 0`: the exact form `dθ` is orthogonal to the coclosed form `ω₀`. A self-dual
-two-form is coclosed exactly when it is closed
-(`TauCeti.SmoothForm.codifferential_eq_zero_iff_mextDeriv_eq_zero_of_mem_selfDualForms`). -/
+/-- *The {lean}`Ω`-component of the curvature of a twist integrates to zero.* On a closed oriented
+Riemannian four-manifold, let {lean}`θ` be a real one-form and {lean}`ω₀` a coclosed two-form, and
+let the two-vectors $`G(x)` and $`\Omega x` represent $`d\theta` and {lean}`ω₀` in isometric frames
+$`\tau x : T_x M \simeq U`. Then
+$`\int_M \langle\!\langle \Omega, G \rangle\!\rangle \operatorname{vol} = 0`: the exact form
+$`d\theta` is orthogonal to the coclosed form {lean}`ω₀`. A self-dual two-form is coclosed exactly
+when it is closed
+({name}`TauCeti.SmoothForm.codifferential_eq_zero_iff_mextDeriv_eq_zero_of_mem_selfDualForms`). -/
 theorem integral_inner_eq_zero_of_codifferential_eq_zero [CompactSpace M]
     [BoundarylessManifold I M] (oM : Manifold.Orientation I M (Fin (2 + 2)))
     (hδ : SmoothForm.codifferential oM (show 1 + 1 + 2 = 2 + 2 from rfl) ω₀ = 0)
@@ -188,8 +199,9 @@ theorem integral_inner_eq_zero_of_codifferential_eq_zero [CompactSpace M]
 
 omit [T2Space M] [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   [MeasurableSpace M] [BorelSpace M] in
-/-- In frames `τ x` carrying the orientation of `T_x M` to `o`, the two-vector `⋆G x` represents
-`⋆dθ`, so the two-form `a dθ + b ⋆dθ` has pointwise norm `|a G + b ⋆G|`. -/
+/-- In frames {lean}`τ x` carrying the orientation of $`T_x M` to {lean}`o`, the two-vector
+$`\star G(x)` represents $`\star d\theta`, so the two-form $`a\, d\theta + b \star d\theta` has
+pointwise norm $`|a G + b \star G|`. -/
 private theorem alternatingFormInner_smul_add_smul_hodgeStar (hkl : 2 + 2 = finrank ℝ U)
     (oM : Manifold.Orientation I M (Fin (2 + 2)))
     (hτo : ∀ x, Orientation.map (Fin (2 + 2)) (τ x).toLinearEquiv (oM.orientationAt x) = o)
@@ -231,8 +243,8 @@ variable (hkl : 2 + 2 = finrank ℝ U) (oM : Manifold.Orientation I M (Fin (2 + 
 include hkl hτo hG
 
 omit [T2Space M] [MeasurableSpace M] [BorelSpace M] in
-/-- In frames `τ x` carrying the orientation of `T_x M` to `o`, the self-dual part of `dθ` has
-pointwise norm `|G⁺|` for `G⁺ = (G + ⋆G) / 2`. -/
+/-- In frames {lean}`τ x` carrying the orientation of $`T_x M` to {lean}`o`, the self-dual part of
+$`d\theta` has pointwise norm $`|G^+|` for $`G^+ = (G + \star G) / 2`. -/
 private theorem alternatingFormInner_selfDualPart_mextDerivₗ (x : M) :
     alternatingFormInner (TangentSpace I x) 2
         ((SmoothForm.selfDualPart oM (mextDerivₗ I (F := ℝ) 1 θ)).val x)
@@ -244,8 +256,8 @@ private theorem alternatingFormInner_selfDualPart_mextDerivₗ (x : M) :
     Pi.smul_apply, Pi.add_apply] using h
 
 omit [T2Space M] [MeasurableSpace M] [BorelSpace M] in
-/-- In frames `τ x` carrying the orientation of `T_x M` to `o`, the anti-self-dual part of `dθ` has
-pointwise norm `|G⁻|` for `G⁻ = (G - ⋆G) / 2`. -/
+/-- In frames {lean}`τ x` carrying the orientation of $`T_x M` to {lean}`o`, the anti-self-dual part
+of $`d\theta` has pointwise norm $`|G^-|` for $`G^- = (G - \star G) / 2`. -/
 private theorem alternatingFormInner_antiSelfDualPart_mextDerivₗ (x : M) :
     alternatingFormInner (TangentSpace I x) 2
         ((SmoothForm.antiSelfDualPart oM (mextDerivₗ I (F := ℝ) 1 θ)).val x)
@@ -259,19 +271,22 @@ private theorem alternatingFormInner_antiSelfDualPart_mextDerivₗ (x : M) :
 
 omit [T2Space M] [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   [MeasurableSpace M] [BorelSpace M] in
-/-- In frames `τ x` carrying the orientation of `T_x M` to `o`, the two-form `dθ` has pointwise
-norm `|G|`. -/
+/-- In frames {lean}`τ x` carrying the orientation of $`T_x M` to {lean}`o`, the two-form $`d\theta`
+has pointwise norm $`|G|`. -/
 private theorem alternatingFormInner_mextDerivₗ (x : M) :
     alternatingFormInner (TangentSpace I x) 2 ((mextDerivₗ I (F := ℝ) 1 θ).val x)
       ((mextDerivₗ I (F := ℝ) 1 θ).val x) = ‖G x‖ ^ 2 := by
   simpa only [one_smul, zero_smul, add_zero, mextDerivₗ_apply] using
     alternatingFormInner_smul_add_smul_hodgeStar o τ θ hkl oM hτo hG 1 0 x
 
-/-- **The self-dual and anti-self-dual parts of the curvature of a twist have equal energy.** On a
-closed oriented Riemannian four-manifold, let `θ` be a real one-form, and let the two-vectors `G x`
-represent `dθ` in isometric frames `τ x : T_x M ≃ U` carrying the orientation `oM` of `M` to the
-orientation `o` of `U`. Then the parts `G± = (G ± ⋆G) / 2` satisfy `∫_M |G⁻|² vol = ∫_M |G⁺|² vol`:
-the integrand `|G⁺|² - |G⁻|² = ⟪G, ⋆G⟫` is the density of `dθ ∧ dθ = d (θ ∧ dθ)`. -/
+/-- *The self-dual and anti-self-dual parts of the curvature of a twist have equal energy.* On a
+closed oriented Riemannian four-manifold, let {lean}`θ` be a real one-form, and let the two-vectors
+$`G(x)` represent $`d\theta` in isometric frames $`\tau x : T_x M \simeq U` carrying the orientation
+{lean}`oM` of {lean}`M` to the orientation {lean}`o` of {lean}`U`. Then the parts
+$`G^\pm = (G \pm \star G) / 2` satisfy
+$`\int_M |G^-|^2 \operatorname{vol} = \int_M |G^+|^2 \operatorname{vol}`: the integrand
+$`|G^+|^2 - |G^-|^2 = \langle\!\langle G, \star G \rangle\!\rangle` is the density of
+$`d\theta \wedge d\theta = d(\theta \wedge d\theta)`. -/
 theorem integral_norm_smul_sub_hodgeStar_sq_eq_integral_norm_smul_add_hodgeStar_sq
     [CompactSpace M] [BoundarylessManifold I M] :
     ∫ x, ‖(2⁻¹ : ℝ) • (G x - o.hodgeStar hkl (G x))‖ ^ 2 ∂riemannianVolume I M =
@@ -283,11 +298,12 @@ theorem integral_norm_smul_sub_hodgeStar_sq_eq_integral_norm_smul_add_hodgeStar_
     alternatingFormInner_antiSelfDualPart_mextDerivₗ o τ θ hkl oM hτo hG] at h
   exact h.symm
 
-/-- **The energy of the curvature of a twist is twice its self-dual energy.** Under the hypotheses
-of `TauCeti.SeibergWitten.`
-`integral_norm_smul_sub_hodgeStar_sq_eq_integral_norm_smul_add_hodgeStar_sq`,
-`∫_M |G|² vol = 2 ∫_M |G⁺|² vol` for `G⁺ = (G + ⋆G) / 2`. So a bound on the self-dual part of the
-curvature, which the curvature equation prescribes, bounds its whole `L²` norm. -/
+/-- *The energy of the curvature of a twist is twice its self-dual energy.* Under the hypotheses of
+TauCeti.SeibergWitten.
+{name}`integral_norm_smul_sub_hodgeStar_sq_eq_integral_norm_smul_add_hodgeStar_sq`,
+$`\int_M |G|^2 \operatorname{vol} = 2 \int_M |G^+|^2 \operatorname{vol}` for
+$`G^+ = (G + \star G) / 2`. So a bound on the self-dual part of the curvature, which the curvature
+equation prescribes, bounds its whole $`L^2` norm. -/
 theorem integral_norm_sq_eq_two_mul_integral_norm_smul_add_hodgeStar_sq [CompactSpace M]
     [BoundarylessManifold I M] :
     ∫ x, ‖G x‖ ^ 2 ∂riemannianVolume I M =
@@ -303,11 +319,11 @@ end Energy
 
 end Chern
 
-/-! ### The `L¹` defect bound for solutions and its consequences -/
+/-! ### The $`L^1` defect bound for solutions and its consequences -/
 
-/-- The thresholds `32 C ≤ r` and `C² + 8 C ≤ r` of the pointwise bounds of
-`TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.SolutionBounds` hold once `r ≥ 1` and
-`r ≥ 64 (C + 1)⁶`. -/
+/-- The thresholds $`32 C \le r` and $`C^2 + 8 C \le r` of the pointwise bounds of
+{module}`TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.SolutionBounds` hold once $`r \ge 1` and
+$`r \ge 64 (C + 1)^6`. -/
 private theorem le_of_mul_pow_six_le {C r : ℝ} (hr1 : 1 ≤ r) (h : 64 * (C + 1) ^ 6 ≤ r) :
     32 * C ≤ r ∧ C ^ 2 + 8 * C ≤ r := by
   -- Where `|C + 1| ≥ 1`, `(C + 1)² ≤ (C + 1)⁶`; otherwise `-2 < C < 0` and both sides are small.
@@ -380,15 +396,16 @@ variable [IsContMDiffRiemannianBundle I ∞ F V]
 include hQ hkl hρ h₂ hcov hJs hJp hcl hcd hJc hcomp hκc hκJ hG hσ hχ₀ hF hP hPadj hPP hPJ hPκ hP₁
   hP₂ hR hη hD hΩ hΩ₂ hδ hΩω
 
-/-- **Taubes's `L¹` defect bound for solutions.** In the setting of
-`TauCeti.SeibergWitten.div_mul_abs_one_sub_norm_sq_le_of_diracOperator_eq_zero`, on a closed
-manifold with orientation `oM`, suppose that the frames read `Ω` from a coclosed two-form `ω₀` of
-`M`, such as a closed self-dual form. Then for every `r > 0` the spinor `χ` of a solution satisfies
+/-- *Taubes's $`L^1` defect bound for solutions.* In the setting of
+{name}`TauCeti.SeibergWitten.div_mul_abs_one_sub_norm_sq_le_of_diracOperator_eq_zero`, on a closed
+manifold with orientation {lean}`oM`, suppose that the frames read {lean}`Ω` from a coclosed
+two-form {lean}`ω₀` of {lean}`M`, such as a closed self-dual form. Then for every $`r > 0` the
+spinor $`\chi` of a solution satisfies
 
-`r ∫ |1 - |χ|²| ≤ (2 (C² + 8 C) + 2 √2 K_η) Vol(M)`,
+$`r \int |1 - |\chi|^2| \le (2 (C^2 + 8 C) + 2 \sqrt{2} K_\eta) \operatorname{Vol}(M)`,
 
-with `C ≥ 2 n c₁ + c₂ + K + (√2 / 2) K_η`: the bound depends on the geometry and the size of the
-forcing, not on `r` or on the solution. -/
+with $`C \ge 2 n c_1 + c_2 + K + (\sqrt{2} / 2) K_{\eta}`: the bound depends on the geometry and the
+size of the forcing, not on {lean}`r` or on the solution. -/
 theorem mul_integral_abs_one_sub_norm_sq_le_of_diracOperator_eq_zero [CompactSpace M]
     [I.Boundaryless] {C : ℝ} (hC : 2 * finrank ℝ E * c₁ + c₂ + (K + √2 / 2 * Kη) ≤ C)
     (hr : 0 < r) :
@@ -419,10 +436,11 @@ theorem mul_integral_abs_one_sub_norm_sq_le_of_diracOperator_eq_zero [CompactSpa
           integral_const_riemannianVolume]
         ring
 
-/-- The coarse bounds of `TauCeti.Analysis.PDE.SeibergWitten.CoarseBounds` at a solution, with
-`α = |φ|`, `β = |χ - φ|` and one constant `C₀` dominating the `L¹` defect constant and the constant
-`64 (C + 1)⁶` of the pointwise bound on `β`: the defect `1 - |φ|² - |β|²` is integrable, its `L¹`
-norm times `r` is at most `C₀`, and `|β|² ≤ (C₀ / r) max (1 - |φ|²) 0 + C₀ / r²`. -/
+/-- The coarse bounds of {module}`TauCeti.Analysis.PDE.SeibergWitten.CoarseBounds` at a solution,
+with $`\alpha = |\varphi|`, $`\beta = |\chi - \varphi|` and one constant {lean}`C₀` dominating the
+$`L^1` defect constant and the constant $`64 (C + 1)^6` of the pointwise bound on $`\beta`: the
+defect $`1 - |\varphi|^2 - |\beta|^2` is integrable, its $`L^1` norm times {lean}`r` is at most
+{lean}`C₀`, and $`|\beta|^2 \le (C_0 / r) \max(1 - |\varphi|^2, 0) + C_0 / r^2`. -/
 private theorem coarse_inputs [CompactSpace M] [I.Boundaryless] {C C₀ : ℝ}
     (hC : 2 * finrank ℝ E * c₁ + c₂ + (K + √2 / 2 * Kη) ≤ C)
     (hL : (2 * (C ^ 2 + 8 * C) + 2 * √2 * Kη) * riemannianTotalVolume I M ≤ C₀)
@@ -456,11 +474,13 @@ private theorem coarse_inputs [CompactSpace M] [I.Boundaryless] {C C₀ : ℝ}
       hr1 hr32 hrK x).trans ?_
     gcongr
 
-/-- **The region `|φ|² ≤ 1 / 2` of a solution has volume `O(r⁻¹)`.** Under the hypotheses of
-`TauCeti.SeibergWitten.mul_integral_abs_one_sub_norm_sq_le_of_diracOperator_eq_zero`, let `C₀`
-dominate both the `L¹` defect constant `(2 (C² + 8 C) + 2 √2 K_η) Vol(M)` and the constant
-`64 (C + 1)⁶` of the pointwise bound on `β`. Then for `r ≥ max 1 (8 C₀)` the component `φ = P χ`
-of a solution satisfies `Vol {|φ|² ≤ 1 / 2} ≤ 4 C₀ / r`. -/
+/-- *The region $`|\varphi|^2 \le 1 / 2` of a solution has volume $`O(r^{-1})`.* Under the
+hypotheses of
+{name}`TauCeti.SeibergWitten.mul_integral_abs_one_sub_norm_sq_le_of_diracOperator_eq_zero`, let
+{lean}`C₀` dominate both the $`L^1` defect constant
+$`(2 (C^2 + 8 C) + 2 \sqrt{2} K_\eta) \operatorname{Vol}(M)` and the constant $`64 (C + 1)^6` of the
+pointwise bound on $`\beta`. Then for $`r \ge \max 1 (8 C_0)` the component $`\varphi = P \chi` of a
+solution satisfies $`\operatorname{Vol}\{|\varphi|^2 \le 1 / 2\} \le 4 C_0 / r`. -/
 theorem measureReal_setOf_norm_sq_le_le_of_diracOperator_eq_zero [CompactSpace M]
     [I.Boundaryless] {C C₀ : ℝ} (hC : 2 * finrank ℝ E * c₁ + c₂ + (K + √2 / 2 * Kη) ≤ C)
     (hL : (2 * (C ^ 2 + 8 * C) + 2 * √2 * Kη) * riemannianTotalVolume I M ≤ C₀)
@@ -474,10 +494,10 @@ theorem measureReal_setOf_norm_sq_le_le_of_diracOperator_eq_zero [CompactSpace M
     (β := fun x ↦ ‖σ x - P x (σ x)‖) hr1 hC₀0 hr (by simpa only [norm_norm] using hint)
     (by simpa only [norm_norm] using hL1) (.of_forall fun x ↦ by simpa only [norm_norm] using hβ x)
 
-/-- **Taubes's `L²` bound `‖β‖₂ = O(r⁻¹)` for solutions.** Under the hypotheses of
-`TauCeti.SeibergWitten.measureReal_setOf_norm_sq_le_le_of_diracOperator_eq_zero`, for
-`r ≥ max 1 (2 C₀)` the component `β = χ - P χ` of a solution satisfies
-`∫ |β|² ≤ 2 C₀ (C₀ + Vol(M)) / r²`. -/
+/-- *Taubes's $`L^2` bound $`\|\beta\|_2 = O(r^{-1})` for solutions.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.measureReal_setOf_norm_sq_le_le_of_diracOperator_eq_zero`, for
+$`r \ge \max 1 (2 C_0)` the component $`\beta = \chi - P \chi` of a solution satisfies
+$`\int |\beta|^2 \le 2 C_0 (C_0 + \operatorname{Vol}(M)) / r^2`. -/
 theorem integral_norm_sub_sq_le_div_sq_of_diracOperator_eq_zero [CompactSpace M]
     [I.Boundaryless] {C C₀ : ℝ} (hC : 2 * finrank ℝ E * c₁ + c₂ + (K + √2 / 2 * Kη) ≤ C)
     (hL : (2 * (C ^ 2 + 8 * C) + 2 * √2 * Kη) * riemannianTotalVolume I M ≤ C₀)

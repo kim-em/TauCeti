@@ -7,35 +7,43 @@ module
 
 public import TauCeti.Analysis.Fourier.Laplacian.Symbol
 public import TauCeti.Analysis.Fourier.PhaseGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Schrödinger propagator on `L²`
+# The Schrödinger propagator on $`L^2`
 
-On a finite-dimensional real inner product space `E`, the free Schrödinger equation
-`i ∂ₜu + Δu = 0` is solved by the **Schrödinger propagator** `S(t) = exp(itΔ)`. In Mathlib's
-normalization of the Fourier transform, `𝓕 f(ξ) = ∫ e^{-2πi⟪x, ξ⟫} f(x) dx`, the Laplacian is the
-Fourier multiplier with the real symbol `TauCeti.laplacianSymbol`, `ξ ↦ -4π² ‖ξ‖²`, so `S(t)` is
-the unitary operator `exp(itω(D))` of `TauCeti.phasePropagator` with this phase: the Fourier
-multiplier on `L²(E, F)` with the unimodular symbol
+On a finite-dimensional real inner product space $`E`, the free Schrödinger equation
+$`i \partial_t u + \Delta u = 0` is solved by the *Schrödinger propagator* $`S(t) = \exp(it\Delta)`.
+In Mathlib's normalization of the Fourier transform,
+$`\mathcal{F} f(\xi) = \int e^{-2\pi i\langle x, \xi\rangle} f(x)\, dx`, the Laplacian is the
+Fourier multiplier with the real symbol {name}`TauCeti.laplacianSymbol`,
+$`\xi \mapsto -4\pi^2 \|\xi\|^2`, so $`S(t)` is the unitary operator $`\exp(it\omega(D))` of
+{name}`TauCeti.phasePropagator` with this phase: the Fourier multiplier on $`L^2(E, F)` with the
+unimodular symbol
 
-`ξ ↦ exp(-4π² i t ‖ξ‖²)`.
+$`\xi \mapsto \exp(-4\pi^2 i t \|\xi\|^2)`.
 
-Its group law, unitarity, strong continuity and commutation with Fourier multipliers are the
-general laws of `TauCeti.phasePropagator`, and `TauCeti.phaseGroup E F TauCeti.laplacianSymbol`
-is the strongly continuous unitary Schrödinger group. The dispersive estimate
-`‖S(t) f‖_∞ ≤ (4π|t|)^{-n/2} ‖f‖₁` is proved in `TauCeti.Analysis.PDE.Schrodinger.Dispersive`.
+Its group law, unitarity, strong continuity and commutation with Fourier multipliers are the general
+laws of {name}`TauCeti.phasePropagator`, and {name}`TauCeti.phaseGroup` with the phase
+{name}`TauCeti.laplacianSymbol`, on $`L^2(E, F)`, is the strongly continuous unitary Schrödinger
+group. The dispersive estimate
+$`\|S(t) f\|_\infty \le (4\pi|t|)^{-n/2} \|f\|_1` is proved in
+{module -checked}`TauCeti.Analysis.PDE.Schrodinger.Dispersive`.
 
 ## Main declarations
 
-* `TauCeti.schrodingerPropagator`: the propagator `S(t)` on `L²(E, F)`.
-* `TauCeti.adjoint_schrodingerPropagator`: the adjoint of `S(t)` is `S(-t)`.
-* `TauCeti.inner_schrodingerPropagator_sub_apply`: the Duhamel pairing `⟪S(t - s) f, g⟫` is
-  `⟪S(-s) f, S(-t) g⟫`.
-* `TauCeti.hasTemperateGrowth_phaseSymbol_laplacianSymbol`: its symbol has temperate growth.
+* {forward}`TauCeti.schrodingerPropagator`: the propagator $`S(t)` on $`L^2(E, F)`.
+* {forward}`TauCeti.adjoint_schrodingerPropagator`: the adjoint of $`S(t)` is $`S(-t)`.
+* {forward}`TauCeti.inner_schrodingerPropagator_sub_apply`: the Duhamel pairing
+  $`\langle S(t - s) f, g \rangle` is $`\langle S(-s) f, S(-t) g \rangle`.
+* {forward}`TauCeti.hasTemperateGrowth_phaseSymbol_laplacianSymbol`: its symbol has temperate
+  growth.
 
 ## References
 
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Section 2.2.
 -/
 
@@ -53,8 +61,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
 
 variable (F) in
-/-- The **Schrödinger propagator** `S(t) = exp(itΔ)` on `L²(E, F)`: the Fourier multiplier with
-symbol `exp(-4π² i t ‖ξ‖²)`. -/
+/-- The *Schrödinger propagator* $`S(t) = \exp(it\Delta)` on $`L^2(E, F)`: the Fourier multiplier
+with symbol $`\exp(-4\pi^2 i t \|\xi\|^2)`. -/
 abbrev schrodingerPropagator (t : ℝ) :
     Lp F 2 (volume : Measure E) →L[ℂ] Lp F 2 (volume : Measure E) :=
   phasePropagator F laplacianSymbol t
@@ -63,14 +71,14 @@ theorem schrodingerPropagator_def (t : ℝ) :
     schrodingerPropagator F t = phasePropagator (E := E) F laplacianSymbol t :=
   (rfl)
 
-/-- The adjoint of `S(t)` is `S(-t)`. -/
+/-- The adjoint of $`S(t)` is $`S(-t)`. -/
 theorem adjoint_schrodingerPropagator (t : ℝ) :
     ContinuousLinearMap.adjoint (schrodingerPropagator (E := E) F t) =
       schrodingerPropagator F (-t) := by
   rw [schrodingerPropagator_def, schrodingerPropagator_def, adjoint_phasePropagator]
 
-/-- The pairing `⟪S(t - s) f, g⟫` of a Duhamel integrand is the pairing `⟪S(-s) f, S(-t) g⟫` of the
-data pulled back to time zero. -/
+/-- The pairing $`\langle S(t - s) f, g \rangle` of a Duhamel integrand is the pairing
+$`\langle S(-s) f, S(-t) g \rangle` of the data pulled back to time zero. -/
 theorem inner_schrodingerPropagator_sub_apply (s t : ℝ) (f g : Lp F 2 (volume : Measure E)) :
     ⟪schrodingerPropagator F (t - s) f, g⟫_ℂ =
       ⟪schrodingerPropagator F (-s) f, schrodingerPropagator F (-t) g⟫_ℂ := by
@@ -78,7 +86,7 @@ theorem inner_schrodingerPropagator_sub_apply (s t : ℝ) (f g : Lp F 2 (volume 
   exact inner_phasePropagator_sub_apply laplacianSymbol s t f g
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The Schrödinger symbol `exp(-4π² i t ‖ξ‖²)` has temperate growth. -/
+/-- The Schrödinger symbol $`\exp(-4\pi^2 i t \|\xi\|^2)` has temperate growth. -/
 theorem hasTemperateGrowth_phaseSymbol_laplacianSymbol (t : ℝ) :
     (phaseSymbol (laplacianSymbol (E := E)) t).HasTemperateGrowth := by
   have h : phaseSymbol (laplacianSymbol (E := E)) t =

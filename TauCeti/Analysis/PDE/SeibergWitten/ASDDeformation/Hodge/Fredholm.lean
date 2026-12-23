@@ -20,87 +20,98 @@ import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.SmoothDensity
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Support
 import TauCeti.Geometry.Manifold.Riemannian.VolumeForm.Measure
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Inner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fredholm alternative for operators with the symbol of the Atiyah–Hitchin–Singer operator
 
-On a closed oriented Riemannian four-manifold `(M, g, o)`, let `L : Ω¹(M) → Ω⁰(M) × Ω⁺(M)` be an
-operator such that `L - δ₀` commutes with multiplication by functions, where
-`δ₀ = (-d*, √2 d⁺)` (`TauCeti.SeibergWitten.HasAsdDeformationCommutator`), and let
-`L' : Ω⁰(M) × Ω⁺(M) → Ω¹(M)` be a formal adjoint of `L` for the Gram inner products of forms,
-given by Green's formula
+On a closed oriented Riemannian four-manifold $`(M, g, o)`, let
+$`L : \Omega^1(M) \to \Omega^0(M) \times \Omega^+(M)` be an operator such that $`L - \delta_0`
+commutes with multiplication by functions, where $`\delta_0 = (-d^*, \sqrt{2} d^+)`
+({name}`TauCeti.SeibergWitten.HasAsdDeformationCommutator`), and let
+$`L' : \Omega^0(M) \times \Omega^+(M) \to \Omega^1(M)` be a formal adjoint of $`L` for the Gram
+inner products of forms, given by Green's formula
 
-`∫ ⟨(L a)₀, f⟩ vol + ∫ ⟨(L a)₊, γ⟩ vol = ∫ ⟨a, L' (f, γ)⟩ vol`
+$`\int \langle L(a)_0, f \rangle \, \mathrm{vol} + \int \langle L(a)_+, \gamma \rangle \, \mathrm{vol} = \int \langle a, L'(f, \gamma) \rangle \, \mathrm{vol}`
 
-(`TauCeti.SeibergWitten.IsGramFormalAdjoint`). Examples are `δ₀` with its formal adjoint
-`δ₀*(f, γ) = -df + √2 d*γ` and the operators `δ_t` of the homotopy from `δ₀` to Taubes's
-complex-linear operator `δ_ω`. This file proves the Hodge decomposition
+({forward}`TauCeti.SeibergWitten.IsGramFormalAdjoint`). Examples are $`\delta_0` with its formal
+adjoint $`\delta_0\cdot(f, \gamma) = -df + \sqrt{2}(d)\cdot\gamma` and the operators $`\delta_t` of
+the homotopy from $`\delta_0` to Taubes's complex-linear operator $`\delta_{\omega}`. This file
+proves the Hodge decomposition
 
-`Ω⁰(M) × Ω⁺(M) = L Ω¹(M) ⊕ ker L'`
+$`\Omega^0(M) \times \Omega^+(M) = L \Omega^1(M) \oplus \ker L'`
 
-(`TauCeti.SeibergWitten.HasAsdDeformationCommutator.isCompl_range_ker_of_isGramFormalAdjoint`),
-with `ker L` and `ker L'` finite-dimensional, by reading `L` and `L'` on sections of Riemannian
-bundles and applying the Fredholm alternative for real elliptic operators
-(`TauCeti.IsSectionElliptic.isCompl_range_ker_of_isFormalAdjoint`). That reading is public: it is
-the form of `L` and `L'` to which the theory of elliptic operators on sections of Riemannian bundles
-applies.
+({forward}`TauCeti.SeibergWitten.HasAsdDeformationCommutator.isCompl_range_ker_of_isGramFormalAdjoint`),
+with $`\ker L` and $`\ker L'` finite-dimensional, by reading $`L` and $`L'` on sections of
+Riemannian bundles and applying the Fredholm alternative for real elliptic operators
+({name}`TauCeti.IsSectionElliptic.isCompl_range_ker_of_isFormalAdjoint`). That reading is public: it
+is the form of $`L` and $`L'` to which the theory of elliptic operators on sections of Riemannian
+bundles applies.
 
-* **The Gram metrics.** The bundles of forms carry their Gram inner products: `Λ¹` the metric
-  `TauCeti.SeibergWitten.oneFormGramMetric`, and the target bundle `Λ⁰ ⊕ Λ⁺` the orthogonal sum
-  `TauCeti.SeibergWitten.deformationTargetGramMetric` of the Gram metrics of `Λ⁰` and `Λ⁺`
-  (`Bundle.ContMDiffRiemannianMetric.prod`). They are installed on copies of the bundles
-  (`TauCeti.WithFiberMetric`), whose smooth sections are identified with the smooth forms by
-  `TauCeti.SeibergWitten.oneFormGramSectionEquiv` and
-  `TauCeti.SeibergWitten.deformationTargetGramSectionEquiv`.
-* **The operators.** `L` read on these copies,
-  `TauCeti.SeibergWitten.deformationOperatorGramSection o L`, is a first-order differential
-  operator (`TauCeti.SeibergWitten.deformationOperatorGramSection_mem_differentialOperators_one`)
-  and elliptic (`TauCeti.SeibergWitten.isSectionElliptic_deformationOperatorGramSection`): it is
-  the elliptic operator `TauCeti.SeibergWitten.deformationOperatorSection o L` composed with the
-  identifications of sections with the copies, which are operators of order zero acting through
-  bijections of the fibres (`TauCeti.isSectionEllipticAt_of_apply_eq`).
-* **The formal adjoint.** Green's formula makes `L'` read on the copies,
-  `TauCeti.SeibergWitten.deformationAdjointGramSection o L'`, a formal adjoint of
-  `deformationOperatorGramSection o L` for the Riemannian volume measure
-  (`TauCeti.SeibergWitten.isFormalAdjoint_deformationOperatorGramSection`), since on a closed
-  manifold the integrals of top forms in Green's formula are integrals against that measure
-  (`TauCeti.integralTopForm_smul_riemannianVolumeForm`). Formal adjoints for that measure are
-  unique, so `L` has at most one Gram formal adjoint
-  (`TauCeti.SeibergWitten.IsGramFormalAdjoint.unique`).
+* *The Gram metrics.* The bundles of forms carry their Gram inner products: $`\Lambda^1` the metric
+  {forward}`TauCeti.SeibergWitten.oneFormGramMetric`, and the target bundle
+  $`\Lambda^0 \oplus \Lambda^+` the orthogonal sum
+  {forward}`TauCeti.SeibergWitten.deformationTargetGramMetric` of the Gram metrics of $`\Lambda^0`
+  and $`\Lambda^+` ({name}`Bundle.ContMDiffRiemannianMetric.prod`). They are installed on copies of
+  the bundles ({name}`TauCeti.WithFiberMetric`), whose smooth sections are identified with the
+  smooth forms by {forward}`TauCeti.SeibergWitten.oneFormGramSectionEquiv` and
+  {forward}`TauCeti.SeibergWitten.deformationTargetGramSectionEquiv`.
+* *The operators.* $`L` read on these copies,
+  {forward}`TauCeti.SeibergWitten.deformationOperatorGramSection` applied to $`o` and $`L`, is a
+  first-order differential operator
+  ({forward}`TauCeti.SeibergWitten.deformationOperatorGramSection_mem_differentialOperators_one`)
+  and elliptic ({forward}`TauCeti.SeibergWitten.isSectionElliptic_deformationOperatorGramSection`):
+  it is the elliptic operator {name}`TauCeti.SeibergWitten.deformationOperatorSection` applied to
+  $`o` and $`L` composed with the identifications of sections with the copies, which are operators
+  of order zero acting through bijections of the fibres
+  ({name}`TauCeti.isSectionEllipticAt_of_apply_eq`).
+* *The formal adjoint.* Green's formula makes $`L'` read on the copies,
+  {forward}`TauCeti.SeibergWitten.deformationAdjointGramSection` applied to $`o` and $`L'`, a formal
+  adjoint of {forward}`TauCeti.SeibergWitten.deformationOperatorGramSection` applied to $`o` and
+  $`L` for the Riemannian volume measure
+  ({forward}`TauCeti.SeibergWitten.isFormalAdjoint_deformationOperatorGramSection`), since on a
+  closed manifold the integrals of top forms in Green's formula are integrals against that measure
+  ({name}`TauCeti.integralTopForm_smul_riemannianVolumeForm`). Formal adjoints for that measure are
+  unique, so $`L` has at most one Gram formal adjoint
+  ({forward}`TauCeti.SeibergWitten.IsGramFormalAdjoint.unique`).
 
 ## Main definitions
 
-* `TauCeti.SeibergWitten.oneFormGramMetric`, `TauCeti.SeibergWitten.deformationTargetGramMetric`:
-  the Gram metrics of `Λ¹` and `Λ⁰ ⊕ Λ⁺`.
-* `TauCeti.SeibergWitten.oneFormGramSectionEquiv`,
-  `TauCeti.SeibergWitten.deformationTargetGramSectionEquiv`: the smooth forms as the smooth
+* {forward}`TauCeti.SeibergWitten.oneFormGramMetric`,
+  {forward}`TauCeti.SeibergWitten.deformationTargetGramMetric`: the Gram metrics of $`\Lambda^1` and
+  $`\Lambda^0 \oplus \Lambda^+`.
+* {forward}`TauCeti.SeibergWitten.oneFormGramSectionEquiv`,
+  {forward}`TauCeti.SeibergWitten.deformationTargetGramSectionEquiv`: the smooth forms as the smooth
   sections of the copies of the bundles carrying these metrics.
-* `TauCeti.SeibergWitten.deformationOperatorGramSection`,
-  `TauCeti.SeibergWitten.deformationAdjointGramSection`: an operator `Ω¹ → Ω⁰ × Ω⁺` and an
-  operator `Ω⁰ × Ω⁺ → Ω¹` read on these sections.
-* `TauCeti.SeibergWitten.IsGramFormalAdjoint`: Green's formula, which makes `L'` a formal adjoint
-  of `L` for the Gram inner products of forms.
+* {forward}`TauCeti.SeibergWitten.deformationOperatorGramSection`,
+  {forward}`TauCeti.SeibergWitten.deformationAdjointGramSection`: an operator
+  $`\Omega^1 \to \Omega^0 \times \Omega^+` and an operator $`\Omega^0 \times \Omega^+ \to \Omega^1`
+  read on these sections.
+* {forward}`TauCeti.SeibergWitten.IsGramFormalAdjoint`: Green's formula, which makes $`L'` a formal
+  adjoint of $`L` for the Gram inner products of forms.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.isSectionElliptic_deformationOperatorGramSection`: for `L` with the
-  commutator of `δ₀`, `L` read on the copies is elliptic.
-* `TauCeti.SeibergWitten.isFormalAdjoint_deformationOperatorGramSection`: Green's formula makes
-  `L'` read on the copies a formal adjoint of `L` read on the copies.
-* `TauCeti.SeibergWitten.IsGramFormalAdjoint.unique`: the Gram formal adjoint is unique.
-* `TauCeti.SeibergWitten.HasAsdDeformationCommutator.isCompl_range_ker_of_isGramFormalAdjoint`:
-  `Ω⁰ × Ω⁺ = L Ω¹ ⊕ ker L'`.
-* `TauCeti.SeibergWitten.HasAsdDeformationCommutator.finiteDimensional_ker`,
-  `HasAsdDeformationCommutator.finiteDimensional_ker_of_isGramFormalAdjoint`, in
-  `TauCeti.SeibergWitten`: `ker L` and `ker L'` are finite-dimensional.
+* {forward}`TauCeti.SeibergWitten.isSectionElliptic_deformationOperatorGramSection`: for $`L` with
+  the commutator of $`\delta_0`, $`L` read on the copies is elliptic.
+* {forward}`TauCeti.SeibergWitten.isFormalAdjoint_deformationOperatorGramSection`: Green's formula
+  makes $`L'` read on the copies a formal adjoint of $`L` read on the copies.
+* {forward}`TauCeti.SeibergWitten.IsGramFormalAdjoint.unique`: the Gram formal adjoint is unique.
+* {forward}`TauCeti.SeibergWitten.HasAsdDeformationCommutator.isCompl_range_ker_of_isGramFormalAdjoint`:
+  $`\Omega^0 \times \Omega^+ = L \Omega^1 \oplus \ker L'`.
+* {forward}`TauCeti.SeibergWitten.HasAsdDeformationCommutator.finiteDimensional_ker`,
+  {forward (full := TauCeti.SeibergWitten.HasAsdDeformationCommutator.finiteDimensional_ker_of_isGramFormalAdjoint)}`HasAsdDeformationCommutator.finiteDimensional_ker_of_isGramFormalAdjoint`,
+  in the namespace TauCeti.SeibergWitten: $`\ker L` and $`\ker L'` are finite-dimensional.
 
 ## References
 
 * M. F. Atiyah, N. J. Hitchin and I. M. Singer, *Self-duality in four-dimensional Riemannian
   geometry*, Proc. R. Soc. Lond. A 362 (1978), 425–461, §6.
-* S. K. Donaldson and P. B. Kronheimer, *The Geometry of Four-Manifolds*, Oxford University Press,
+* S. K. Donaldson and P. B. Kronheimer, _The Geometry of Four-Manifolds_, Oxford University Press,
   1990, §4.2 and §7.1.6.
-* C. H. Taubes, *GR = SW: Counting curves and connections*, J. Differential Geom. 52 (1999),
+* C. H. Taubes, _GR = SW: Counting curves and connections_, J. Differential Geom. 52 (1999),
   453–609: the normalized deformation operator and its canonical orientation.
 -/
 
@@ -138,7 +149,7 @@ local instance instIsContinuousRiemannianBundleTangentSpaceGramSection :
 -- bundles carrying them would otherwise unfold them.
 variable (n M) in
 /-- The Gram metric on one-forms, the smooth Riemannian metric
-`TauCeti.alternatingFormRiemannianMetric` of `Λ¹ T*M`. -/
+{name}`TauCeti.alternatingFormRiemannianMetric` of $`\Lambda^1(T)\cdot M`. -/
 def oneFormGramMetric :
     ContMDiffRiemannianMetric I₀ ∞ (CoordinateSpace n [⋀^Fin 1]→L[ℝ] ℝ)
       (fun x : M ↦ TangentSpace I₀ x [⋀^Fin 1]→L[ℝ] Trivial M ℝ x) :=
@@ -150,8 +161,8 @@ theorem oneFormGramMetric_inner (x : M) (v w : TangentSpace I₀ x [⋀^Fin 1]�
     (oneFormGramMetric n M).inner x v w = alternatingFormInner (TangentSpace I₀ x) 1 v w :=
   alternatingFormRiemannianMetric_inner x v w
 
-/-- The Gram metric on the target bundle `Λ⁰ ⊕ Λ⁺` of `δ₀`: the orthogonal sum of the Gram
-metrics of functions and of self-dual two-forms. -/
+/-- The Gram metric on the target bundle $`\Lambda^0 \oplus \Lambda^+` of $`\delta_0`: the
+orthogonal sum of the Gram metrics of functions and of self-dual two-forms. -/
 def deformationTargetGramMetric :
     ContMDiffRiemannianMetric I₀ ∞ ((CoordinateSpace n [⋀^Fin 0]→L[ℝ] ℝ) × (Fin 3 → ℝ))
       ((fun x : M ↦ TangentSpace I₀ x [⋀^Fin 0]→L[ℝ] Trivial M ℝ x) ×ᵇ
@@ -171,8 +182,8 @@ theorem deformationTargetGramMetric_inner (x : M)
     alternatingFormRiemannianMetric_inner, alternatingFormSubbundleRiemannianMetric_inner]
 
 variable (n M) in
-/-- The smooth one-forms, identified with the smooth sections of the copy of `Λ¹` carrying its Gram
-metric. -/
+/-- The smooth one-forms, identified with the smooth sections of the copy of $`\Lambda^1` carrying
+its Gram metric. -/
 def oneFormGramSectionEquiv :
     SmoothForm I₀ M ℝ 1 ≃ₗ[ℝ] Cₛ^∞⟮I₀; CoordinateSpace n [⋀^Fin 1]→L[ℝ] ℝ,
       WithFiberMetric (oneFormGramMetric n M).toContinuousRiemannianMetric⟯ :=
@@ -180,7 +191,7 @@ def oneFormGramSectionEquiv :
     (WithFiberMetric.contMDiffSectionEquiv _)
 
 /-- The pairs of a smooth function and a smooth self-dual form, identified with the smooth sections
-of the copy of `Λ⁰ ⊕ Λ⁺` carrying the orthogonal sum of the Gram metrics. -/
+of the copy of $`\Lambda^0 \oplus \Lambda^+` carrying the orthogonal sum of the Gram metrics. -/
 def deformationTargetGramSectionEquiv :
     (SmoothForm I₀ M ℝ 0 × SmoothForm.selfDualForms (I := I₀) (M := M) o) ≃ₗ[ℝ]
       Cₛ^∞⟮I₀; (CoordinateSpace n [⋀^Fin 0]→L[ℝ] ℝ) × (Fin 3 → ℝ),
@@ -188,7 +199,7 @@ def deformationTargetGramSectionEquiv :
   (deformationTargetSectionEquiv o).trans (WithFiberMetric.contMDiffSectionEquiv _)
 
 omit [T2Space M] in
-/-- The section of the copy of `Λ¹` given by a one-form takes the values of the form. -/
+/-- The section of the copy of $`\Lambda^1` given by a one-form takes the values of the form. -/
 @[simp]
 theorem oneFormGramSectionEquiv_apply (a : SmoothForm I₀ M ℝ 1) (x : M) :
     oneFormGramSectionEquiv n M a x =
@@ -198,7 +209,7 @@ theorem oneFormGramSectionEquiv_apply (a : SmoothForm I₀ M ℝ 1) (x : M) :
     SmoothForm.toContMDiffSectionEquiv_apply, SmoothForm.toContMDiffSection_apply]
 
 omit [T2Space M] in
-/-- The one-form of a section of the copy of `Λ¹` takes the values of the section. -/
+/-- The one-form of a section of the copy of $`\Lambda^1` takes the values of the section. -/
 @[simp]
 theorem oneFormGramSectionEquiv_symm_apply
     (s : Cₛ^∞⟮I₀; CoordinateSpace n [⋀^Fin 1]→L[ℝ] ℝ,
@@ -210,8 +221,8 @@ theorem oneFormGramSectionEquiv_symm_apply
   rw [LinearEquiv.symm_apply_apply, oneFormGramSectionEquiv_apply,
     ContinuousLinearEquiv.symm_apply_apply]
 
-/-- The section of the copy of `Λ⁰ ⊕ Λ⁺` given by a pair of forms takes the values of the two
-forms. -/
+/-- The section of the copy of $`\Lambda^0 \oplus \Lambda^+` given by a pair of forms takes the
+values of the two forms. -/
 @[simp]
 theorem deformationTargetGramSectionEquiv_apply
     (p : SmoothForm I₀ M ℝ 0 × SmoothForm.selfDualForms (I := I₀) (M := M) o) (x : M) :
@@ -221,7 +232,8 @@ theorem deformationTargetGramSectionEquiv_apply
   rw [deformationTargetGramSectionEquiv, LinearEquiv.trans_apply,
     WithFiberMetric.contMDiffSectionEquiv_apply]
 
-/-- The function of a section of the copy of `Λ⁰ ⊕ Λ⁺` takes the values of its first component. -/
+/-- The function of a section of the copy of $`\Lambda^0 \oplus \Lambda^+` takes the values of its
+first component. -/
 @[simp]
 theorem deformationTargetGramSectionEquiv_symm_apply_fst
     (s : Cₛ^∞⟮I₀; (CoordinateSpace n [⋀^Fin 0]→L[ℝ] ℝ) × (Fin 3 → ℝ),
@@ -233,8 +245,8 @@ theorem deformationTargetGramSectionEquiv_symm_apply_fst
   rw [LinearEquiv.symm_apply_apply, deformationTargetGramSectionEquiv_apply,
     ContinuousLinearEquiv.symm_apply_apply, deformationTargetSectionEquiv_apply]
 
-/-- The self-dual two-form of a section of the copy of `Λ⁰ ⊕ Λ⁺` takes the values of its second
-component. -/
+/-- The self-dual two-form of a section of the copy of $`\Lambda^0 \oplus \Lambda^+` takes the
+values of its second component. -/
 @[simp]
 theorem deformationTargetGramSectionEquiv_symm_apply_snd
     (s : Cₛ^∞⟮I₀; (CoordinateSpace n [⋀^Fin 0]→L[ℝ] ℝ) × (Fin 3 → ℝ),
@@ -247,14 +259,14 @@ theorem deformationTargetGramSectionEquiv_symm_apply_snd
     ContinuousLinearEquiv.symm_apply_apply, deformationTargetSectionEquiv_apply]
 
 omit [T2Space M] in
-/-- The fibre inner product of the copy of `Λ¹` is the Gram inner product of one-forms. -/
+/-- The fibre inner product of the copy of $`\Lambda^1` is the Gram inner product of one-forms. -/
 theorem inner_oneFormGramSectionEquiv_apply (a b : SmoothForm I₀ M ℝ 1) (x : M) :
     ⟪oneFormGramSectionEquiv n M a x, oneFormGramSectionEquiv n M b x⟫ =
       alternatingFormInner (TangentSpace I₀ x) 1 (a.val x) (b.val x) := by
   simp
 
-/-- The fibre inner product of the copy of `Λ⁰ ⊕ Λ⁺` is the sum of the Gram inner products of the
-functions and of the self-dual forms. -/
+/-- The fibre inner product of the copy of $`\Lambda^0 \oplus \Lambda^+` is the sum of the Gram
+inner products of the functions and of the self-dual forms. -/
 theorem inner_deformationTargetGramSectionEquiv_apply
     (p q : SmoothForm I₀ M ℝ 0 × SmoothForm.selfDualForms (I := I₀) (M := M) o) (x : M) :
     ⟪deformationTargetGramSectionEquiv o p x, deformationTargetGramSectionEquiv o q x⟫ =
@@ -263,10 +275,11 @@ theorem inner_deformationTargetGramSectionEquiv_apply
           ((q.2 : SmoothForm I₀ M ℝ 2).val x) := by
   simp
 
-/-! ### Operators `Ω¹ → Ω⁰ × Ω⁺` read on the copies -/
+/-! ### Operators $`\Omega^1 \to \Omega^0 \times \Omega^+` read on the copies -/
 
-/-- An operator `L : Ω¹ → Ω⁰ × Ω⁺` on smooth forms, read on the smooth sections of the copies of
-`Λ¹` and `Λ⁰ ⊕ Λ⁺` carrying the Gram metrics. -/
+/-- An operator $`L : \Omega^1 \to \Omega^0 \times \Omega^+` on smooth forms, read on the smooth
+sections of the copies of $`\Lambda^1` and $`\Lambda^0 \oplus \Lambda^+` carrying the Gram metrics.
+-/
 def deformationOperatorGramSection
     (L : SmoothForm I₀ M ℝ 1 →ₗ[ℝ]
       SmoothForm I₀ M ℝ 0 × SmoothForm.selfDualForms (I := I₀) (M := M) o) :
@@ -277,8 +290,9 @@ def deformationOperatorGramSection
   (deformationTargetGramSectionEquiv o).toLinearMap ∘ₗ L ∘ₗ
     (oneFormGramSectionEquiv n M).symm.toLinearMap
 
-/-- An operator `L' : Ω⁰ × Ω⁺ → Ω¹` on smooth forms, read on the smooth sections of the copies of
-`Λ⁰ ⊕ Λ⁺` and `Λ¹` carrying the Gram metrics. -/
+/-- An operator $`L' : \Omega^0 \times \Omega^+ \to \Omega^1` on smooth forms, read on the smooth
+sections of the copies of $`\Lambda^0 \oplus \Lambda^+` and $`\Lambda^1` carrying the Gram metrics.
+-/
 def deformationAdjointGramSection
     (L' : (SmoothForm I₀ M ℝ 0 × SmoothForm.selfDualForms (I := I₀) (M := M) o) →ₗ[ℝ]
       SmoothForm I₀ M ℝ 1) :
@@ -309,8 +323,8 @@ theorem deformationAdjointGramSection_deformationTargetGramSectionEquiv
       oneFormGramSectionEquiv n M (L' p) := by
   simp [deformationAdjointGramSection]
 
-/-- `L` read on the copies is the operator `deformationOperatorSection o L` on sections composed
-with the transports to and from the copies. -/
+/-- {lean}`L` read on the copies is the operator {lean}`deformationOperatorSection o L` on sections
+composed with the transports to and from the copies. -/
 theorem deformationOperatorGramSection_eq
     (L : SmoothForm I₀ M ℝ 1 →ₗ[ℝ]
       SmoothForm I₀ M ℝ 0 × SmoothForm.selfDualForms (I := I₀) (M := M) o) :
@@ -324,8 +338,8 @@ theorem deformationOperatorGramSection_eq
   simp [deformationOperatorGramSection, deformationTargetGramSectionEquiv, oneFormGramSectionEquiv,
     deformationOperatorSection_apply]
 
-/-- For `L` with the commutator of `δ₀`, `L` read on the copies is a differential operator of order
-at most one. -/
+/-- For {lean}`L` with the commutator of $`\delta_0`, {lean}`L` read on the copies is a differential
+operator of order at most one. -/
 theorem deformationOperatorGramSection_mem_differentialOperators_one
     {L : SmoothForm I₀ M ℝ 1 →ₗ[ℝ]
       SmoothForm I₀ M ℝ 0 × SmoothForm.selfDualForms (I := I₀) (M := M) o}
@@ -341,8 +355,9 @@ theorem deformationOperatorGramSection_mem_differentialOperators_one
     (comp_mem_differentialOperators (deformationOperatorSection_mem_differentialOperators_one hL)
       (WithFiberMetric.contMDiffSectionEquiv_symm_mem_differentialOperators _))
 
-/-- **Ellipticity on the copies.** For `L` with the commutator of `δ₀`, `L` read on the copies of
-`Λ¹` and `Λ⁰ ⊕ Λ⁺` carrying the Gram metrics is elliptic. -/
+/-- *Ellipticity on the copies.* For {lean}`L` with the commutator of $`\delta_0`, {lean}`L` read on
+the copies of $`\Lambda^1` and $`\Lambda^0 \oplus \Lambda^+` carrying the Gram metrics is elliptic.
+-/
 theorem isSectionElliptic_deformationOperatorGramSection
     {L : SmoothForm I₀ M ℝ 1 →ₗ[ℝ]
       SmoothForm I₀ M ℝ 0 × SmoothForm.selfDualForms (I := I₀) (M := M) o}
@@ -357,10 +372,11 @@ theorem isSectionElliptic_deformationOperatorGramSection
   convert h using 2
   exact deformationOperatorGramSection_eq L
 
-/-- **Green's formula for an operator `Ω¹ → Ω⁰ × Ω⁺`.** `L'` is a formal adjoint of `L` for the
-Gram inner products of forms and the Riemannian volume form:
-`∫ ⟨(L a)₀, f⟩ vol + ∫ ⟨(L a)₊, γ⟩ vol = ∫ ⟨a, L' (f, γ)⟩ vol` for every smooth one-form `a` and
-every pair `(f, γ)` of a smooth function and a smooth self-dual form. -/
+/-- *Green's formula for an operator $`\Omega^1 \to \Omega^0 \times \Omega^+`.* {lean}`L'` is a
+formal adjoint of {lean}`L` for the Gram inner products of forms and the Riemannian volume form:
+$`\int \langle L(a)_0, f \rangle \, \mathrm{vol} + \int \langle L(a)_+, \gamma \rangle \, \mathrm{vol} = \int \langle a, L'(f, \gamma) \rangle \, \mathrm{vol}`
+for every smooth one-form $`a` and every pair $`(f, \gamma)` of a smooth function and a smooth
+self-dual form. -/
 def IsGramFormalAdjoint
     (L : SmoothForm I₀ M ℝ 1 →ₗ[ℝ]
       SmoothForm I₀ M ℝ 0 × SmoothForm.selfDualForms (I := I₀) (M := M) o)
@@ -377,7 +393,7 @@ def IsGramFormalAdjoint
       (a.val x) ((L' p).val x) • riemannianVolumeForm o x)
 
 omit [T2Space M] in
-/-- Unfolds `TauCeti.SeibergWitten.IsGramFormalAdjoint` to Green's formula. -/
+/-- Unfolds {name}`TauCeti.SeibergWitten.IsGramFormalAdjoint` to Green's formula. -/
 theorem isGramFormalAdjoint_iff
     {L : SmoothForm I₀ M ℝ 1 →ₗ[ℝ]
       SmoothForm I₀ M ℝ 0 × SmoothForm.selfDualForms (I := I₀) (M := M) o}
@@ -395,8 +411,8 @@ theorem isGramFormalAdjoint_iff
           (a.val x) ((L' p).val x) • riemannianVolumeForm o x) :=
   Iff.rfl
 
-/-- **Green's formula makes `L'` a formal adjoint of `L`** read on the copies carrying the Gram
-metrics, for the Riemannian volume measure. -/
+/-- *Green's formula makes {lean}`L'` a formal adjoint of {lean}`L`* read on the copies carrying the
+Gram metrics, for the Riemannian volume measure. -/
 theorem isFormalAdjoint_deformationOperatorGramSection [CompactSpace M] [MeasurableSpace M]
     [BorelSpace M]
     {L : SmoothForm I₀ M ℝ 1 →ₗ[ℝ]
@@ -424,9 +440,9 @@ theorem isFormalAdjoint_deformationOperatorGramSection [CompactSpace M] [Measura
     ← integralTopForm_smul_riemannianVolumeForm o (hG _ _) (hc _),
     ← integralTopForm_smul_riemannianVolumeForm o (hG _ _) (hc _), isGramFormalAdjoint_iff.1 hLL']
 
-/-- **Uniqueness of the Gram formal adjoint.** On a closed oriented Riemannian four-manifold, an
-operator `L : Ω¹ → Ω⁰ × Ω⁺` on smooth forms has at most one formal adjoint for the Gram inner
-products of forms: Green's formula determines `L'`. -/
+/-- *Uniqueness of the Gram formal adjoint.* On a closed oriented Riemannian four-manifold, an
+operator $`L : \Omega^1 \to \Omega^0 \times \Omega^+` on smooth forms has at most one formal adjoint
+for the Gram inner products of forms: Green's formula determines $`L'`. -/
 theorem IsGramFormalAdjoint.unique [CompactSpace M]
     {L : SmoothForm I₀ M ℝ 1 →ₗ[ℝ]
       SmoothForm I₀ M ℝ 0 × SmoothForm.selfDualForms (I := I₀) (M := M) o}
@@ -443,7 +459,7 @@ theorem IsGramFormalAdjoint.unique [CompactSpace M]
   refine LinearMap.ext fun p ↦ (oneFormGramSectionEquiv n M).injective ?_
   simpa using LinearMap.congr_fun h (deformationTargetGramSectionEquiv o p)
 
-/-- The range of `L` read on the copies is the image of the range of `L`. -/
+/-- The range of {lean}`L` read on the copies is the image of the range of {lean}`L`. -/
 theorem range_deformationOperatorGramSection
     (L : SmoothForm I₀ M ℝ 1 →ₗ[ℝ]
       SmoothForm I₀ M ℝ 0 × SmoothForm.selfDualForms (I := I₀) (M := M) o) :
@@ -452,7 +468,7 @@ theorem range_deformationOperatorGramSection
   rw [deformationOperatorGramSection, range_comp, range_comp, LinearEquiv.range,
     Submodule.map_top]
 
-/-- The kernel of `L` read on the copies is the image of the kernel of `L`. -/
+/-- The kernel of {lean}`L` read on the copies is the image of the kernel of {lean}`L`. -/
 theorem ker_deformationOperatorGramSection
     (L : SmoothForm I₀ M ℝ 1 →ₗ[ℝ]
       SmoothForm I₀ M ℝ 0 × SmoothForm.selfDualForms (I := I₀) (M := M) o) :
@@ -461,7 +477,7 @@ theorem ker_deformationOperatorGramSection
   rw [deformationOperatorGramSection, LinearEquiv.ker_comp, ker_comp,
     Submodule.comap_equiv_eq_map_symm, LinearEquiv.symm_symm]
 
-/-- The kernel of `L'` read on the copies is the image of the kernel of `L'`. -/
+/-- The kernel of {lean}`L'` read on the copies is the image of the kernel of {lean}`L'`. -/
 theorem ker_deformationAdjointGramSection
     (L' : (SmoothForm I₀ M ℝ 0 × SmoothForm.selfDualForms (I := I₀) (M := M) o) →ₗ[ℝ]
       SmoothForm I₀ M ℝ 1) :
@@ -474,9 +490,10 @@ theorem ker_deformationAdjointGramSection
 
 variable [CompactSpace M]
 
-/-- **The kernel of an operator with the commutator of `δ₀` is finite-dimensional.** On a closed
-oriented Riemannian four-manifold, an operator `L : Ω¹ → Ω⁰ × Ω⁺` such that `L - δ₀` commutes with
-multiplication by functions is elliptic, so its smooth kernel is finite-dimensional. -/
+/-- *The kernel of an operator with the commutator of $`\delta_0` is finite-dimensional.* On a
+closed oriented Riemannian four-manifold, an operator $`L : \Omega^1 \to \Omega^0 \times \Omega^+`
+such that $`L - \delta_0` commutes with multiplication by functions is elliptic, so its smooth
+kernel is finite-dimensional. -/
 theorem HasAsdDeformationCommutator.finiteDimensional_ker
     {L : SmoothForm I₀ M ℝ 1 →ₗ[ℝ]
       SmoothForm I₀ M ℝ 0 × SmoothForm.selfDualForms (I := I₀) (M := M) o}
@@ -488,9 +505,9 @@ theorem HasAsdDeformationCommutator.finiteDimensional_ker
   exact LinearEquiv.finiteDimensional
     ((ker L).equivMapOfInjective _ (oneFormGramSectionEquiv n M).injective).symm
 
-/-- **The Fredholm alternative on the copies.** For `L` with the commutator of `δ₀` and a formal
-adjoint `L'`, read on the copies of the bundles, the range of `L` and the kernel of `L'` are
-complementary, and the kernel of `L'` is finite-dimensional. -/
+/-- *The Fredholm alternative on the copies.* For {lean}`L` with the commutator of $`\delta_0` and a
+formal adjoint {lean}`L'`, read on the copies of the bundles, the range of {lean}`L` and the kernel
+of {lean}`L'` are complementary, and the kernel of {lean}`L'` is finite-dimensional. -/
 private theorem isCompl_range_deformationOperatorGramSection_ker_deformationAdjointGramSection
     {L : SmoothForm I₀ M ℝ 1 →ₗ[ℝ]
       SmoothForm I₀ M ℝ 0 × SmoothForm.selfDualForms (I := I₀) (M := M) o}
@@ -514,12 +531,13 @@ private theorem isCompl_range_deformationOperatorGramSection_ker_deformationAdjo
       (isSectionElliptic_deformationOperatorGramSection hL)
       (isFormalAdjoint_deformationOperatorGramSection hLL')⟩
 
-/-- **The Hodge decomposition for an operator with the commutator of `δ₀`.** On a closed oriented
-Riemannian four-manifold, let `L : Ω¹ → Ω⁰ × Ω⁺` be an operator such that `L - δ₀` commutes with
-multiplication by functions, and `L'` a formal adjoint of `L` for the Gram inner products of forms:
-`∫ ⟨(L a)₀, f⟩ vol + ∫ ⟨(L a)₊, γ⟩ vol = ∫ ⟨a, L' (f, γ)⟩ vol` for all smooth `a` and `(f, γ)`.
-Then the range of `L` and the kernel of `L'` are complementary:
-`Ω⁰ × Ω⁺ = L Ω¹ ⊕ ker L'`. -/
+/-- *The Hodge decomposition for an operator with the commutator of $`\delta_0`.* On a closed
+oriented Riemannian four-manifold, let $`L : \Omega^1 \to \Omega^0 \times \Omega^+` be an operator
+such that $`L - \delta_0` commutes with multiplication by functions, and {lean}`L'` a formal adjoint
+of {lean}`L` for the Gram inner products of forms:
+$`\int \langle L(a)_0, f \rangle \, \mathrm{vol} + \int \langle L(a)_+, \gamma \rangle \, \mathrm{vol} = \int \langle a, L'(f, \gamma) \rangle \, \mathrm{vol}`
+for all smooth $`a` and $`(f, \gamma)`. Then the range of {lean}`L` and the kernel of {lean}`L'` are
+complementary: $`\Omega^0 \times \Omega^+ = L \Omega^1 \oplus \ker L'`. -/
 theorem HasAsdDeformationCommutator.isCompl_range_ker_of_isGramFormalAdjoint
     {L : SmoothForm I₀ M ℝ 1 →ₗ[ℝ]
       SmoothForm I₀ M ℝ 0 × SmoothForm.selfDualForms (I := I₀) (M := M) o}
@@ -532,10 +550,10 @@ theorem HasAsdDeformationCommutator.isCompl_range_ker_of_isGramFormalAdjoint
   rw [range_deformationOperatorGramSection, ker_deformationAdjointGramSection] at h
   exact (Submodule.orderIsoMapComap (deformationTargetGramSectionEquiv o)).isCompl_iff.2 h
 
-/-- **The kernel of the formal adjoint is finite-dimensional.** Under the hypotheses of
-`TauCeti.SeibergWitten.HasAsdDeformationCommutator.isCompl_range_ker_of_isGramFormalAdjoint`,
-the smooth solutions of `L' p = 0` form a finite-dimensional space, which represents the cokernel
-of `L`. -/
+/-- *The kernel of the formal adjoint is finite-dimensional.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.HasAsdDeformationCommutator.isCompl_range_ker_of_isGramFormalAdjoint`,
+the smooth solutions of $`L'(p) = 0` form a finite-dimensional space, which represents the cokernel
+of {lean}`L`. -/
 theorem HasAsdDeformationCommutator.finiteDimensional_ker_of_isGramFormalAdjoint
     {L : SmoothForm I₀ M ℝ 1 →ₗ[ℝ]
       SmoothForm I₀ M ℝ 0 × SmoothForm.selfDualForms (I := I₀) (M := M) o}

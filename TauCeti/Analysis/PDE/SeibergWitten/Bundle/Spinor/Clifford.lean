@@ -8,68 +8,84 @@ module
 public import Mathlib.Analysis.Normed.Operator.Prod
 public import TauCeti.Analysis.PDE.SeibergWitten.Bundle.SpinCConnection
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Clifford multiplication and the `Spinᶜ` connection on the spinor bundle `W = W⁺ ⊕ W⁻`
+# Clifford multiplication and the $`\mathrm{Spin}^c` connection on the spinor bundle
+$`W = W^+ \oplus W^-`
 
-Let `s` be a `Spinᶜ` structure of rank four on a real vector bundle `E → X` with fibre inner
-products, with half-spinor bundles `W⁺ = W^1` and `W⁻ = W^{-1}`
-(`TauCeti.SpinCStructure.halfSpinorBundle`, for an orthonormal basis `b` positively oriented for
-`o`). Clifford multiplication by a vector `v ∈ E x` exchanges them,
-`c(v) : W^ε_x → W^{-ε}_x` (`TauCeti.SpinCStructure.cliffordMul`). This file assembles the two
-pieces into **Clifford multiplication on the spinor bundle** `W = W⁺ ⊕ W⁻ = W^1 ×ᵇ W^{-1}`,
+Let $`s` be a $`\mathrm{Spin}^c` structure of rank four on a real vector bundle $`E \to X` with
+fibre inner products, with half-spinor bundles $`W^+ = W^1` and $`W^- = W^{-1}`
+({name}`TauCeti.SpinCStructure.halfSpinorBundle`, for an orthonormal basis $`b` positively oriented
+for $`o`). Clifford multiplication by a vector $`v \in E x` exchanges them,
+$`c(v) : W^{\varepsilon}_x \to W^{-\varepsilon}_x` ({name}`TauCeti.SpinCStructure.cliffordMul`).
+This file assembles the two pieces into *Clifford multiplication on the spinor bundle*
+$`W = W^+ \oplus W^- = W^1 \times^{\mathrm{b}} W^{-1}`,
 
-`c(v) (ψ⁺, ψ⁻) = (c(v) ψ⁻, c(v) ψ⁺)`
+$`c(v) (\psi^+, \psi^-) = (c(v) \psi^-, c(v) \psi^+)`
 
-(`TauCeti.SpinCStructure.spinorCliffordMul`), a continuous real-bilinear map on each fibre that is
-complex linear in the spinor (`TauCeti.SpinCStructure.spinorCliffordMul_smul`), and proves the
-algebraic laws that make `W` a bundle of Clifford modules over `E`:
+({forward}`TauCeti.SpinCStructure.spinorCliffordMul`), a continuous real-bilinear map on each fibre
+that is complex linear in the spinor ({forward}`TauCeti.SpinCStructure.spinorCliffordMul_smul`), and
+proves the algebraic laws that make $`W` a bundle of Clifford modules over $`E`:
 
-* **the Clifford relation** `c(v) c(v) = -⟪v, v⟫`
-  (`TauCeti.SpinCStructure.spinorCliffordMul_spinorCliffordMul`), the form in which the Dirac
-  operator `CovariantDerivative.diracOperator` of `(∇, c)` is elliptic;
-* **skew-adjointness** for the orthogonal sum `⟪ψ, φ⟫ = ⟪ψ⁺, φ⁺⟫ + ⟪ψ⁻, φ⁻⟫` of the Hermitian
-  metrics of the half-spinor bundles
-  (`TauCeti.SpinCStructure.inner_fst_add_inner_snd_spinorCliffordMul_left`);
-* `c(v)` scales norms by `‖v‖` (`TauCeti.SpinCStructure.norm_spinorCliffordMul`);
-* `c(v)` **anticommutes with the chirality** `Γ (ψ⁺, ψ⁻) = (ψ⁺, -ψ⁻)`
-  (`TauCeti.SpinCStructure.spinorCliffordMul_apply_neg_snd`).
+* *the Clifford relation* $`c(v) c(v) = -\langle v, v \rangle`
+  ({forward}`TauCeti.SpinCStructure.spinorCliffordMul_spinorCliffordMul`), the form in which the
+  Dirac operator
+  {name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Dirac.Basic")}`CovariantDerivative.diracOperator`
+  of $`(\nabla, c)` is elliptic;
+* *skew-adjointness* for the orthogonal sum
+  $`\langle \psi, \varphi \rangle = \langle \psi^+, \varphi^+ \rangle + \langle \psi^-, \varphi^- \rangle`
+  of the Hermitian metrics of the half-spinor bundles
+  ({forward}`TauCeti.SpinCStructure.inner_fst_add_inner_snd_spinorCliffordMul_left`);
+* $`c(v)` scales norms by $`\|v\|` ({forward}`TauCeti.SpinCStructure.norm_spinorCliffordMul`);
+* $`c(v)` *anticommutes with the chirality* $`\Gamma (\psi^+, \psi^-) = (\psi^+, -\psi^-)`
+  ({forward}`TauCeti.SpinCStructure.spinorCliffordMul_apply_neg_snd`).
 
-**The `Spinᶜ` connection on `W`.** A metric connection `∇` on `E`, such as the Levi-Civita
-connection of a Riemannian four-manifold with `E = TX`, and a connection form `A'` on the
-determinant circle bundle give the `Spinᶜ` connection form `ω` on the principal bundle of `s`
-(`TauCeti.SpinCStructure.connectionForm`). It induces a covariant derivative `∇^ω` on each
-half-spinor bundle (`TauCeti.AssociatedBundle.covariantDerivative`), and their direct sum
-`∇^ω ⊕ ∇^ω` is the `Spinᶜ` connection on `W` (`TauCeti.SpinCStructure.spinorCovariantDerivative`).
-It is **Clifford compatible** with `c` and `∇`:
+*The $`\mathrm{Spin}^c` connection on $`W`.* A metric connection $`\nabla` on $`E`, such as the
+Levi-Civita connection of a Riemannian four-manifold with $`E = TX`, and a connection form $`A'` on
+the determinant circle bundle give the $`\mathrm{Spin}^c` connection form $`\omega` on the principal
+bundle of $`s` ({name}`TauCeti.SpinCStructure.connectionForm`). It induces a covariant derivative
+$`\nabla^{\omega}` on each half-spinor bundle
+({name}`TauCeti.AssociatedBundle.covariantDerivative`), and their direct sum
+$`\nabla^{\omega} \oplus \nabla^{\omega}` is the $`\mathrm{Spin}^c` connection on $`W`
+({forward}`TauCeti.SpinCStructure.spinorCovariantDerivative`). It is *Clifford compatible* with $`c`
+and $`\nabla`:
 
-`∇^ω_X (c(Y) ψ) = c(∇_X Y) ψ + c(Y) ∇^ω_X ψ`
+$`\nabla^{\omega}_X (c(Y) \psi) = c(\nabla_X Y) \psi + c(Y) \nabla^{\omega}_X \psi`
 
-for all sections `Y` of `E` and `ψ` of `W` differentiable at the base point
-(`TauCeti.SpinCStructure.isCliffordCompatible_spinorCovariantDerivative`). For
-`E = TX` with its Levi-Civita connection, `(W, c, ∇^ω)` is thus the input of the Dirac operator
-`CovariantDerivative.diracOperator`, `D ψ = ∑ᵢ c(eᵢ) ∇^ω_{eᵢ} ψ`, of a Clifford module with a
-Clifford compatible connection. The direct-sum connection preserves the summands, so it commutes
-with `Γ` (`CovariantDerivative.prod_apply_neg_snd`), and each of its summands is compatible with
-the Hermitian metric of its half-spinor bundle (`TauCeti.AssociatedBundle.mvfderiv_inner_eq`).
+for all sections $`Y` of $`E` and $`\psi` of $`W` differentiable at the base point
+({forward}`TauCeti.SpinCStructure.isCliffordCompatible_spinorCovariantDerivative`). For $`E = TX`
+with its Levi-Civita connection, $`(W, c, \nabla^{\omega})` is thus the input of the Dirac operator
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Dirac.Basic")}`CovariantDerivative.diracOperator`,
+$`D \psi = \sum_i c(e_i) \nabla^{\omega}_{e_i} \psi`, of a Clifford module with a Clifford
+compatible connection. The direct-sum connection preserves the summands, so it commutes with
+$`\Gamma` ({name}`CovariantDerivative.prod_apply_neg_snd`), and each of its summands is compatible
+with the Hermitian metric of its half-spinor bundle
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Associated.CovariantDerivative.Metric")}`TauCeti.AssociatedBundle.mvfderiv_inner_eq`).
 
 ## Main definitions
 
-* `TauCeti.SpinCStructure.spinorCliffordMul`: Clifford multiplication
-  `E x → End_ℝ (W⁺_x × W⁻_x)` on the spinor bundle, exchanging the half-spinor bundles.
-* `TauCeti.SpinCStructure.spinorCovariantDerivative`: the `Spinᶜ` connection `∇^ω ⊕ ∇^ω` on `W`.
+* {forward}`TauCeti.SpinCStructure.spinorCliffordMul`: Clifford multiplication
+  $`E x \to \operatorname{End}_{\mathbb{R}} (W^+_x \times W^-_x)` on the spinor bundle, exchanging
+  the half-spinor bundles.
+* {forward}`TauCeti.SpinCStructure.spinorCovariantDerivative`: the $`\mathrm{Spin}^c` connection
+  $`\nabla^{\omega} \oplus \nabla^{\omega}` on $`W`.
 
 ## Main results
 
-* `TauCeti.SpinCStructure.spinorCliffordMul_spinorCliffordMul`: the Clifford relation.
-* `TauCeti.SpinCStructure.inner_fst_add_inner_snd_spinorCliffordMul_left`: skew-adjointness.
-* `TauCeti.SpinCStructure.spinorCliffordMul_apply_neg_snd`: anticommutation with the chirality.
-* `TauCeti.SpinCStructure.isCliffordCompatible_spinorCovariantDerivative`: the `Spinᶜ`
-  connection on `W` is Clifford compatible.
+* {forward}`TauCeti.SpinCStructure.spinorCliffordMul_spinorCliffordMul`: the Clifford relation.
+* {forward}`TauCeti.SpinCStructure.inner_fst_add_inner_snd_spinorCliffordMul_left`:
+  skew-adjointness.
+* {forward}`TauCeti.SpinCStructure.spinorCliffordMul_apply_neg_snd`: anticommutation with the
+  chirality.
+* {forward}`TauCeti.SpinCStructure.isCliffordCompatible_spinorCovariantDerivative`: the
+  $`\mathrm{Spin}^c` connection on $`W` is Clifford compatible.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989,
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989,
   Chapter II, §5 (Dirac bundles) and Appendix D.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.1 and §4.1.
@@ -99,7 +115,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Fact (fin
   {ρ : CliffordAlgebra Q →ₐ[ℝ] Module.End ℂ W}
   {hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v)}
 
-/-! ### Clifford multiplication on `W = W⁺ ⊕ W⁻` -/
+/-! ### Clifford multiplication on $`W = W^+ \oplus W^-` -/
 
 section CliffordMul
 
@@ -108,12 +124,13 @@ variable {X : Type*} [TopologicalSpace X] {F : Type*} {E : X → Type w}
   [∀ x, NormedAddCommGroup (E x)] [∀ x, InnerProductSpace ℝ (E x)]
 
 variable (o hQ b ρ hρ) in
-/-- **Clifford multiplication on the spinor bundle** `W = W⁺ ⊕ W⁻` of a `Spinᶜ` structure of rank
-four: a vector `v ∈ E x` acts on `W_x = W⁺_x × W⁻_x` by exchanging the half-spinors,
-`c(v) (ψ⁺, ψ⁻) = (c(v) ψ⁻, c(v) ψ⁺)` (`TauCeti.SpinCStructure.spinorCliffordMul_apply`), where
-`c(v) : W^ε_x → W^{-ε}_x` is Clifford multiplication between the half-spinor bundles
-(`TauCeti.SpinCStructure.cliffordMul`). It is a continuous real-bilinear map, assembled from the
-two pieces `TauCeti.SpinCStructure.cliffordMulL`. -/
+/-- *Clifford multiplication on the spinor bundle* $`W = W^+ \oplus W^-` of a $`\mathrm{Spin}^c`
+structure of rank four: a vector $`v \in E x` acts on $`W_x = W^+_x \times W^-_x` by exchanging the
+half-spinors, $`c(v) (\psi^+, \psi^-) = (c(v) \psi^-, c(v) \psi^+)`
+({forward}`TauCeti.SpinCStructure.spinorCliffordMul_apply`), where
+$`c(v) : W^{\varepsilon}_x \to W^{-\varepsilon}_x` is Clifford multiplication between the
+half-spinor bundles ({name}`TauCeti.SpinCStructure.cliffordMul`). It is a continuous real-bilinear
+map, assembled from the two pieces {name}`TauCeti.SpinCStructure.cliffordMulL`. -/
 def spinorCliffordMul (s : SpinCStructure F E 4) (x : X) :
     E x →L[ℝ] (s.halfSpinorBundle o hQ b ρ hρ 1 x × s.halfSpinorBundle o hQ b ρ hρ (-(1 : ℂ)) x)
       →L[ℝ] (s.halfSpinorBundle o hQ b ρ hρ 1 x × s.halfSpinorBundle o hQ b ρ hρ (-(1 : ℂ)) x) :=
@@ -124,8 +141,8 @@ def spinorCliffordMul (s : SpinCStructure F E 4) (x : X) :
       ((s.cliffordMulL o hQ b ρ hρ (neg_neg (1 : ℂ)).symm x).prod
         (s.cliffordMulL o hQ b ρ hρ (ε := 1) rfl x))
 
-/-- **Clifford multiplication on `W` exchanges the half-spinors**:
-`c(v) (ψ⁺, ψ⁻) = (c(v) ψ⁻, c(v) ψ⁺)`. -/
+/-- *Clifford multiplication on {lean}`W` exchanges the half-spinors*:
+$`c(v) (\psi^+, \psi^-) = (c(v) \psi^-, c(v) \psi^+)`. -/
 @[simp]
 theorem spinorCliffordMul_apply (s : SpinCStructure F E 4) {x : X} (v : E x)
     (ψ : s.halfSpinorBundle o hQ b ρ hρ 1 x × s.halfSpinorBundle o hQ b ρ hρ (-(1 : ℂ)) x) :
@@ -141,7 +158,8 @@ theorem spinorCliffordMul_apply (s : SpinCStructure F E 4) {x : X} (v : E x)
     ContinuousLinearEquiv.prodComm_apply, Prod.swap_prod_mk, Prod.map_apply,
     cliffordMulL_apply_apply]
 
-/-- **The Clifford relation on `W`**: `c(v) c(v) = -⟪v, v⟫` for every vector `v ∈ E x`. -/
+/-- *The Clifford relation on {lean}`W`*: $`c(v) c(v) = -\langle v, v \rangle` for every vector
+$`v \in E x`. -/
 theorem spinorCliffordMul_spinorCliffordMul (s : SpinCStructure F E 4) {x : X} (v : E x)
     (ψ : s.halfSpinorBundle o hQ b ρ hρ 1 x × s.halfSpinorBundle o hQ b ρ hρ (-(1 : ℂ)) x) :
     s.spinorCliffordMul o hQ b ρ hρ x v (s.spinorCliffordMul o hQ b ρ hρ x v ψ) =
@@ -151,16 +169,17 @@ theorem spinorCliffordMul_spinorCliffordMul (s : SpinCStructure F E 4) {x : X} (
       Prod.smul_fst, Prod.smul_snd, RCLike.real_smul_eq_coe_smul (K := ℂ),
       RCLike.ofReal_eq_complex_ofReal]
 
-/-- **Clifford multiplication on `W` is complex linear**: `c(v) (z • ψ) = z • c(v) ψ` for
-`z : ℂ`. -/
+/-- *Clifford multiplication on {lean}`W` is complex linear*:
+$`c(v) (z \cdot \psi) = z \cdot c(v) \psi` for $`z : \mathbb{C}`. -/
 theorem spinorCliffordMul_smul (s : SpinCStructure F E 4) {x : X} (v : E x) (z : ℂ)
     (ψ : s.halfSpinorBundle o hQ b ρ hρ 1 x × s.halfSpinorBundle o hQ b ρ hρ (-(1 : ℂ)) x) :
     s.spinorCliffordMul o hQ b ρ hρ x v (z • ψ) = z • s.spinorCliffordMul o hQ b ρ hρ x v ψ := by
   simp only [spinorCliffordMul_apply, Prod.smul_fst, Prod.smul_snd, _root_.map_smul, Prod.smul_mk]
 
-/-- **Clifford multiplication on `W` is skew-adjoint** for the orthogonal sum
-`⟪ψ, φ⟫ = ⟪ψ⁺, φ⁺⟫ + ⟪ψ⁻, φ⁻⟫` of the Hermitian metrics of the half-spinor bundles:
-`⟪c(v) ψ, φ⟫ = -⟪ψ, c(v) φ⟫`. -/
+/-- *Clifford multiplication on {lean}`W` is skew-adjoint* for the orthogonal sum
+$`\langle \psi, \varphi \rangle = \langle \psi^+, \varphi^+ \rangle + \langle \psi^-, \varphi^- \rangle`
+of the Hermitian metrics of the half-spinor bundles:
+$`\langle c(v) \psi, \varphi \rangle = -\langle \psi, c(v) \varphi \rangle`. -/
 theorem inner_fst_add_inner_snd_spinorCliffordMul_left (s : SpinCStructure F E 4) {x : X}
     (v : E x)
     (ψ φ : s.halfSpinorBundle o hQ b ρ hρ 1 x × s.halfSpinorBundle o hQ b ρ hρ (-(1 : ℂ)) x) :
@@ -171,15 +190,16 @@ theorem inner_fst_add_inner_snd_spinorCliffordMul_left (s : SpinCStructure F E 4
   simp only [spinorCliffordMul_apply, inner_cliffordMul_left]
   ring
 
-/-- Clifford multiplication on `W` scales norms by `‖v‖`: `‖c(v) ψ‖ = ‖v‖ ‖ψ‖`, for the sup norm
-of `W⁺_x × W⁻_x`. -/
+/-- Clifford multiplication on {lean}`W` scales norms by $`\|v\|`:
+$`\|c(v) \psi\| = \|v\| \|\psi\|`, for the sup norm of $`W^+_x \times W^-_x`. -/
 theorem norm_spinorCliffordMul (s : SpinCStructure F E 4) {x : X} (v : E x)
     (ψ : s.halfSpinorBundle o hQ b ρ hρ 1 x × s.halfSpinorBundle o hQ b ρ hρ (-(1 : ℂ)) x) :
     ‖s.spinorCliffordMul o hQ b ρ hρ x v ψ‖ = ‖v‖ * ‖ψ‖ := by
   simp [Prod.norm_def, norm_cliffordMul, mul_max_of_nonneg _ _ (norm_nonneg v), max_comm]
 
-/-- **Clifford multiplication anticommutes with the chirality** `Γ (ψ⁺, ψ⁻) = (ψ⁺, -ψ⁻)` of `W`:
-`c(v) (Γ ψ) = -Γ (c(v) ψ)`. -/
+/-- *Clifford multiplication anticommutes with the chirality*
+$`\Gamma (\psi^+, \psi^-) = (\psi^+, -\psi^-)` of {lean}`W`:
+$`c(v) (\Gamma \psi) = -\Gamma (c(v) \psi)`. -/
 theorem spinorCliffordMul_apply_neg_snd (s : SpinCStructure F E 4) {x : X} (v : E x)
     (ψ : s.halfSpinorBundle o hQ b ρ hρ 1 x × s.halfSpinorBundle o hQ b ρ hρ (-(1 : ℂ)) x) :
     s.spinorCliffordMul o hQ b ρ hρ x v (ψ.1, -ψ.2) =
@@ -188,7 +208,7 @@ theorem spinorCliffordMul_apply_neg_snd (s : SpinCStructure F E 4) {x : X} (v : 
 
 end CliffordMul
 
-/-! ### The `Spinᶜ` connection on `W` is Clifford compatible -/
+/-! ### The $`\mathrm{Spin}^c` connection on $`W` is Clifford compatible -/
 
 section Connection
 
@@ -217,11 +237,13 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimens
   (cov : CovariantDerivative IB F E) [CovariantDerivative.ContMDiffCovariantDerivative cov ∞]
 
 variable (o hQ b ρ hρ) in
-/-- The **`Spinᶜ` connection** `∇^ω` on the spinor bundle `W = W⁺ ⊕ W⁻` of `s`, for a metric
-connection `∇` on `E` and a connection form `A'` on the determinant circle bundle: the direct sum
-`∇^ω ⊕ ∇^ω` of the covariant derivatives (`TauCeti.AssociatedBundle.covariantDerivative`) that the
-`Spinᶜ` connection form `ω` (`TauCeti.SpinCStructure.connectionForm`) induces on the half-spinor
-bundles `W⁺ = W^1` and `W⁻ = W^{-1}`. -/
+/-- The *$`\mathrm{Spin}^c` connection* $`\nabla^{\omega}` on the spinor bundle
+$`W = W^+ \oplus W^-` of {lean}`s`, for a metric connection $`\nabla` on {lean}`E` and a connection
+form {lean}`A'` on the determinant circle bundle: the direct sum
+$`\nabla^{\omega} \oplus \nabla^{\omega}` of the covariant derivatives
+({name}`TauCeti.AssociatedBundle.covariantDerivative`) that the $`\mathrm{Spin}^c` connection form
+$`\omega` ({name}`TauCeti.SpinCStructure.connectionForm`) induces on the half-spinor bundles
+$`W^+ = W^1` and $`W^- = W^{-1}`. -/
 def spinorCovariantDerivative (hcov : cov.IsMetricCompatible) :
     CovariantDerivative IB (o.HalfSpinModel hQ b ρ hρ 1 × o.HalfSpinModel hQ b ρ hρ (-(1 : ℂ)))
       (s.halfSpinorBundle o hQ b ρ hρ 1 ×ᵇ s.halfSpinorBundle o hQ b ρ hρ (-(1 : ℂ))) :=
@@ -232,7 +254,8 @@ def spinorCovariantDerivative (hcov : cov.IsMetricCompatible) :
       (s.connectionForm hs (cov.orthonormalFrameConnectionForm (EuclideanSpace ℝ (Fin 4)) hcov)
         A'))
 
-/-- The `Spinᶜ` connection on `W = W⁺ ⊕ W⁻` is `∇^ω (ψ⁺, ψ⁻) = (∇^ω ψ⁺, ∇^ω ψ⁻)`. -/
+/-- The $`\mathrm{Spin}^c` connection on $`W = W^+ \oplus W^-` is
+$`\nabla^{\omega} (\psi^+, \psi^-) = (\nabla^{\omega} \psi^+, \nabla^{\omega} \psi^-)`. -/
 @[simp]
 theorem spinorCovariantDerivative_apply (hcov : cov.IsMetricCompatible)
     (ψ : ∀ y, s.halfSpinorBundle o hQ b ρ hρ 1 y × s.halfSpinorBundle o hQ b ρ hρ (-(1 : ℂ)) y)
@@ -246,14 +269,15 @@ theorem spinorCovariantDerivative_apply (hcov : cov.IsMetricCompatible)
             A') (fun y ↦ (ψ y).2) x v) :=
   CovariantDerivative.prod_apply _ _ ψ x v
 
-/-- **The `Spinᶜ` connection on `W = W⁺ ⊕ W⁻` is Clifford compatible.** Let `∇` be a metric
-connection on the rank-four Riemannian bundle `E`, such as the Levi-Civita connection of a
-Riemannian four-manifold, and `A'` a connection form on the determinant circle bundle. The
-`Spinᶜ` connection `∇^ω` on `W` (`TauCeti.SpinCStructure.spinorCovariantDerivative`) is Clifford
-compatible with Clifford multiplication `c` on `W` and with `∇`: for sections `Y` of `E` and `ψ`
-of `W` differentiable at the base point,
+/-- *The $`\mathrm{Spin}^c` connection on $`W = W^+ \oplus W^-` is Clifford compatible.* Let
+$`\nabla` be a metric connection on the rank-four Riemannian bundle {lean}`E`, such as the
+Levi-Civita connection of a Riemannian four-manifold, and {lean}`A'` a connection form on the
+determinant circle bundle. The $`\mathrm{Spin}^c` connection $`\nabla^{\omega}` on {lean}`W`
+({name}`TauCeti.SpinCStructure.spinorCovariantDerivative`) is Clifford compatible with Clifford
+multiplication $`c` on {lean}`W` and with $`\nabla`: for sections {lean}`Y` of {lean}`E` and $`\psi`
+of {lean}`W` differentiable at the base point,
 
-`∇^ω_X (c(Y) ψ) = c(∇_X Y) ψ + c(Y) ∇^ω_X ψ`. -/
+$`\nabla^{\omega}_X (c(Y) \psi) = c(\nabla_X Y) \psi + c(Y) \nabla^{\omega}_X \psi`. -/
 theorem isCliffordCompatible_spinorCovariantDerivative
     (hcov : cov.IsMetricCompatible) (hA' : IsConnectionForm A') :
     (s.spinorCovariantDerivative o hQ b ρ hρ hs A' cov hcov).IsCliffordCompatible cov

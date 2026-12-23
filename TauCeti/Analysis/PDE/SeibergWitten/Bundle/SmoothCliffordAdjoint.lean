@@ -8,55 +8,67 @@ module
 public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import TauCeti.Analysis.PDE.SeibergWitten.Bundle.CliffordIsomorphism
 public import TauCeti.Topology.VectorBundle.Associated.LinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The adjoint of the Clifford map of a `Spinᶜ` structure as a smooth bundle map
+# The adjoint of the Clifford map of a $`\operatorname{Spin}^c` structure as a smooth bundle map
 
-Let `s` be a `Spinᶜ` structure of rank four on a real vector bundle `E → X` with fibre inner
-products, with positive half-spinor bundle `W⁺ = s.halfSpinorBundle o hQ b ρ hρ 1` and bundle of
-two-vectors `Λ²_s = P ×_{Spinᶜ(4)} ⋀² V` (`TauCeti.SpinCStructure.twoFormBundle`), whose fibres are
-identified with `⋀² (E x)` (`TauCeti.SpinCStructure.twoFormEquiv`). On every fibre the adjoint
-`τ_x : End_ℂ (W⁺_x) → Λ⁺_x` of the Clifford map `C_x(α) = C(iα)` for the real Hilbert–Schmidt
-pairing `Re tr (T* U)` (`TauCeti.SpinCStructure.cliffordRestrictionAdjoint`) is the model adjoint
-`τ` read in a frame. The Clifford map itself is a smooth bundle map
-(`TauCeti.SpinCStructure.contMDiff_cliffordRestrictionTwoFormBundle`); this file proves that `τ`
-is one too: it sends `C^n` families of complex endomorphisms of `W⁺` to `C^n` families of
-two-vectors (`ContMDiff.cliffordRestrictionAdjoint`). On the trace-free self-adjoint
-endomorphisms, `τ_x / 4` is the inverse of the Clifford isomorphism
-`Λ⁺_x ≃ {T | T* = T, tr T = 0}` (`TauCeti.SpinCStructure.cliffordRestrictionEquiv_symm_apply`), so
-this is the smoothness of the inverse of the Clifford isomorphism, up to the factor `1 / 4`.
+Let $`s` be a $`\operatorname{Spin}^c` structure of rank four on a real vector bundle $`E \to X`
+with fibre inner products, with positive half-spinor bundle
+$`W^+ = \operatorname{halfSpinorBundle}(s, o, hQ, b, \rho, h\rho, 1)` and bundle of two-vectors
+$`\Lambda^2_s = P \times_{\operatorname{Spin}^c(4)} \textstyle\bigwedge^2 V`
+({name}`TauCeti.SpinCStructure.twoFormBundle`), whose fibres are identified with
+$`\textstyle\bigwedge^2 (E_x)` ({name}`TauCeti.SpinCStructure.twoFormEquiv`). On every fibre the
+adjoint $`\tau_x : \operatorname{End}_{\mathbb{C}} (W^+_x) \to \Lambda^+_x` of the Clifford map
+$`C_x(\alpha) = C(i\alpha)` for the real Hilbert–Schmidt pairing
+$`\operatorname{Re} \operatorname{tr} (T^* U)`
+({name}`TauCeti.SpinCStructure.cliffordRestrictionAdjoint`) is the model adjoint $`\tau` read in a
+frame. The Clifford map itself is a smooth bundle map
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.Bundle.SmoothCliffordMap")}`TauCeti.SpinCStructure.contMDiff_cliffordRestrictionTwoFormBundle`);
+this file proves that $`\tau` is one too: it sends $`C^n` families of complex endomorphisms of
+$`W^+` to $`C^n` families of two-vectors ({forward}`ContMDiff.cliffordRestrictionAdjoint`). On the
+trace-free self-adjoint endomorphisms, $`\tau_x / 4` is the inverse of the Clifford isomorphism
+$`\Lambda^+_x \simeq \{T \mid T^* = T, \operatorname{tr} T = 0\}`
+({name}`TauCeti.SpinCStructure.cliffordRestrictionEquiv_symm_apply`), so this is the smoothness of
+the inverse of the Clifford isomorphism, up to the factor $`1 / 4`.
 
-Smoothness is measured, as for the Clifford map and the quadratic two-form of `s`
-(`TauCeti.Analysis.PDE.SeibergWitten.Bundle.SmoothCliffordMap`), in the charts of the associated
-bundles `W⁺` and `Λ²_s`, which are those of the principal bundle of `s`; no smoothness of the
-principal bundle itself is used.
+Smoothness is measured, as for the Clifford map and the quadratic two-form of $`s`
+({module -checked}`TauCeti.Analysis.PDE.SeibergWitten.Bundle.SmoothCliffordMap`), in the charts of
+the associated bundles $`W^+` and $`\Lambda^2_s`, which are those of the principal bundle of $`s`;
+no smoothness of the principal bundle itself is used.
 
-**Smoothness of endomorphisms.** The complex endomorphisms of `W⁺_x` are real endomorphisms, and a
-family `T` of them is measured in the real Hom bundle `Hom (W⁺, W⁺)`, the bundle in which the
-Clifford map takes its values: `T` is `C^n` when `x ↦ T x`, viewed as a real-linear map, is a
-`C^n` family in `Hom (W⁺, W⁺)`.
+*Smoothness of endomorphisms.* The complex endomorphisms of $`W^+_x` are real endomorphisms, and a
+family $`T` of them is measured in the real Hom bundle $`\operatorname{Hom} (W^+, W^+)`, the bundle
+in which the Clifford map takes its values: $`T` is $`C^n` when $`x \mapsto T x`, viewed as a
+real-linear map, is a $`C^n` family in $`\operatorname{Hom} (W^+, W^+)`.
 
-**The proof.** Fix a base point `x₀` and let `p(x)` be the point of the principal bundle over `x`
-with coordinate `1` in the preferred chart at `x₀`. In the preferred charts at `x₀`, a fibre map
-`T` reads `[p(x), -]⁻¹ T [p(x), -]` (`TauCeti.AssociatedBundle.inCoordinates_apply_eq`), and the
-class `[p(x), α]` of a model two-vector reads `α`. Evaluating `τ_x` in the frame `p(x)`
-(`TauCeti.SpinCStructure.coe_cliffordRestrictionAdjoint_eq`), the coordinate of `τ_x (T x)` is the
-model adjoint applied to the coordinate of `T x`. The model adjoint is a real-linear map on the
-complex endomorphisms of the model; composed with a real-linear left inverse of the inclusion of
-complex endomorphisms into real ones, which the finite dimension makes continuous, it becomes a
-continuous linear map of the coordinates of `T`, which are `C^n` by assumption.
+*The proof.* Fix a base point $`x_0` and let $`p(x)` be the point of the principal bundle over $`x`
+with coordinate $`1` in the preferred chart at $`x_0`. In the preferred charts at $`x_0`, a fibre
+map $`T` reads $`[p(x), -]^{-1} T [p(x), -]`
+({name}`TauCeti.AssociatedBundle.inCoordinates_apply_eq`), and the class $`[p(x), \alpha]` of a
+model two-vector reads $`\alpha`. Evaluating $`\tau_x` in the frame $`p(x)`
+({name}`TauCeti.SpinCStructure.coe_cliffordRestrictionAdjoint_eq`), the coordinate of
+$`\tau_x(T(x))` is the model adjoint applied to the coordinate of $`T(x)`. The model adjoint is a
+real-linear map on the complex endomorphisms of the model; composed with a real-linear left inverse
+of the inclusion of complex endomorphisms into real ones, which the finite dimension makes
+continuous, it becomes a continuous linear map of the coordinates of $`T`, which are $`C^n` by
+assumption.
 
 ## Main results
 
-* `ContMDiffWithinAt.cliffordRestrictionAdjoint`, `ContMDiffAt.cliffordRestrictionAdjoint`,
-  `ContMDiffOn.cliffordRestrictionAdjoint`, `ContMDiff.cliffordRestrictionAdjoint`: the adjoint `τ`
-  of the Clifford map preserves `C^n` families of complex endomorphisms of `W⁺`.
+* {forward}`ContMDiffWithinAt.cliffordRestrictionAdjoint`,
+  {forward}`ContMDiffAt.cliffordRestrictionAdjoint`,
+  {forward}`ContMDiffOn.cliffordRestrictionAdjoint`,
+  {forward}`ContMDiff.cliffordRestrictionAdjoint`: the adjoint $`\tau` of the Clifford map preserves
+  $`C^n` families of complex endomorphisms of $`W^+`.
 
 ## References
 
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §4.1.
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, §10.7.
 -/
 
@@ -88,16 +100,16 @@ variable {X : Type*} [TopologicalSpace X] {F : Type*} {E : X → Type w}
   {ρ : CliffordAlgebra Q →ₐ[ℝ] Module.End ℂ W}
   {hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v)}
 
-/-- The dimension `Fact` makes the oriented four-space finite-dimensional. -/
+/-- The dimension {name}`Fact` makes the oriented four-space finite-dimensional. -/
 local instance finiteDimensional_smoothCliffordAdjoint : FiniteDimensional ℝ V :=
   .of_fact_finrank_eq_succ 3
 
 /-- The dimension of `V`, in the form taken by the Hodge star of two-forms. -/
 local notation "hkl" => (Eq.symm (Fact.out : finrank ℝ V = 4) : 2 + 2 = finrank ℝ V)
 
-/-- The model adjoint `τ`, read on the complex endomorphisms of the model positive half-spinors
-`S⁺` through `toPositiveHalfSpinors`, factors through a continuous real-linear map of the real
-endomorphisms of `S⁺`. -/
+/-- The model adjoint $`\tau`, read on the complex endomorphisms of the model positive half-spinors
+$`S^+` through {name}`toPositiveHalfSpinors`, factors through a continuous real-linear map of the
+real endomorphisms of $`S^+`. -/
 private theorem exists_cliffordRestrictionAdjoint_restrictScalars :
     ∃ M : (o.HalfSpinModel hQ b ρ hρ 1 →L[ℝ] o.HalfSpinModel hQ b ρ hρ 1) →L[ℝ]
         TwoFormModel hQ b,
@@ -131,9 +143,10 @@ private theorem exists_cliffordRestrictionAdjoint_restrictScalars :
   -- What remains is the definition of `τ₀`.
   rfl
 
-/-- **The adjoint of the Clifford map in preferred charts.** Over a point `x` of the base set of the
-preferred chart of `P` at `x₀`, the coordinate of `τ_x(T)` in the preferred chart of `Λ²_s` at
-`x₀` is the image under `M` of the coordinate of `T` in the preferred charts of `W⁺` at `x₀`. -/
+/-- *The adjoint of the Clifford map in preferred charts.* Over a point {lean}`x` of the base set of
+the preferred chart of $`P` at {lean}`x₀`, the coordinate of $`\tau_x(T)` in the preferred chart of
+$`\Lambda^2_s` at {lean}`x₀` is the image under {lean}`M` of the coordinate of {lean}`T` in the
+preferred charts of $`W^+` at {lean}`x₀`. -/
 private theorem trivializationAt_twoFormEquiv_cliffordRestrictionAdjoint_snd
     (s : SpinCStructure F E 4)
     {M : (o.HalfSpinModel hQ b ρ hρ 1 →L[ℝ] o.HalfSpinModel hQ b ρ hρ 1) →L[ℝ] TwoFormModel hQ b}
@@ -206,9 +219,10 @@ variable {X : Type*} [TopologicalSpace X] {F : Type*} {E : X → Type w}
   {T : ∀ m, s.halfSpinorBundle o hQ b ρ hρ 1 (f m) →L[ℂ] s.halfSpinorBundle o hQ b ρ hρ 1 (f m)}
   {t : Set M} {m₀ : M}
 
-/-- **The adjoint of the Clifford map preserves families `C^n` within a set at a point**: if a
-family `T` of complex endomorphisms of `W⁺` over a base map is `C^n` within `t` at `m₀`, as a family
-in the real Hom bundle `Hom (W⁺, W⁺)`, so is the family `τ(T)` of two-vectors. -/
+/-- *The adjoint of the Clifford map preserves families $`C^n` within a set at a point*: if a family
+{lean}`T` of complex endomorphisms of $`W^+` over a base map is $`C^n` within {lean}`t` at
+{lean}`m₀`, as a family in the real Hom bundle $`\operatorname{Hom} (W^+, W^+)`, so is the family
+$`\tau(T)` of two-vectors. -/
 theorem ContMDiffWithinAt.cliffordRestrictionAdjoint
     (hT : ContMDiffWithinAt IM (IB.prod 𝓘(ℝ, o.HalfSpinModel hQ b ρ hρ 1 →L[ℝ]
         o.HalfSpinModel hQ b ρ hρ 1)) n
@@ -236,7 +250,7 @@ theorem ContMDiffWithinAt.cliffordRestrictionAdjoint
   filter_upwards [hnhds] with m hm
   exact trivializationAt_twoFormEquiv_cliffordRestrictionAdjoint_snd s hL hm (T m)
 
-/-- **The adjoint of the Clifford map preserves families `C^n` at a point.** -/
+/-- *The adjoint of the Clifford map preserves families $`C^n` at a point.* -/
 theorem ContMDiffAt.cliffordRestrictionAdjoint
     (hT : ContMDiffAt IM (IB.prod 𝓘(ℝ, o.HalfSpinModel hQ b ρ hρ 1 →L[ℝ]
         o.HalfSpinModel hQ b ρ hρ 1)) n
@@ -249,7 +263,7 @@ theorem ContMDiffAt.cliffordRestrictionAdjoint
         TotalSpace (TwoFormModel hQ b) (s.twoFormBundle hQ b))) m₀ :=
   ContMDiffWithinAt.cliffordRestrictionAdjoint hT
 
-/-- **The adjoint of the Clifford map preserves families `C^n` on a set.** -/
+/-- *The adjoint of the Clifford map preserves families $`C^n` on a set.* -/
 theorem ContMDiffOn.cliffordRestrictionAdjoint
     (hT : ContMDiffOn IM (IB.prod 𝓘(ℝ, o.HalfSpinModel hQ b ρ hρ 1 →L[ℝ]
         o.HalfSpinModel hQ b ρ hρ 1)) n
@@ -262,10 +276,11 @@ theorem ContMDiffOn.cliffordRestrictionAdjoint
         TotalSpace (TwoFormModel hQ b) (s.twoFormBundle hQ b))) t :=
   fun m hm ↦ (hT m hm).cliffordRestrictionAdjoint
 
-/-- **The adjoint of the Clifford map preserves smooth families**: for a `C^n` family `T` of
-complex endomorphisms of `W⁺` over a base map, measured in the real Hom bundle `Hom (W⁺, W⁺)`,
-`τ(T)` is a `C^n` family of two-vectors. In particular `τ` sends `C^n` sections of the complex
-endomorphisms of `W⁺` to `C^n` sections of `Λ²_s`. -/
+/-- *The adjoint of the Clifford map preserves smooth families*: for a $`C^n` family {lean}`T` of
+complex endomorphisms of $`W^+` over a base map, measured in the real Hom bundle
+$`\operatorname{Hom} (W^+, W^+)`, $`\tau(T)` is a $`C^n` family of two-vectors. In particular
+$`\tau` sends $`C^n` sections of the complex endomorphisms of $`W^+` to $`C^n` sections of
+$`\Lambda^2_s`. -/
 theorem ContMDiff.cliffordRestrictionAdjoint
     (hT : ContMDiff IM (IB.prod 𝓘(ℝ, o.HalfSpinModel hQ b ρ hρ 1 →L[ℝ]
         o.HalfSpinModel hQ b ρ hρ 1)) n

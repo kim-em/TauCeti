@@ -8,70 +8,77 @@ module
 public import TauCeti.Analysis.PDE.SeibergWitten.DiscCharge.SliceMeasure
 import TauCeti.Analysis.Normed.Ring.Basic
 import TauCeti.Analysis.Polynomial.PrescribedPowerSums
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stability of the Newton variance of slices
 
-For a density `f` integrable on the closed disc `B_R` of radius `R`, the normalized slice
-`f dλ / 2π` on `B_R` is the difference `μ_f⁺ - μ_f⁻` of the positive and negative slice measures
-(`TauCeti.SeibergWitten.posSliceMeasure`, `TauCeti.SeibergWitten.negSliceMeasure`). Its moments
-`M_f(k) = ∫ wᵏ dμ_f⁺ - ∫ wᵏ dμ_f⁻` define the Newton polynomial `P_f` of degree `m`, and its
-*Newton variance* is `∫ |P_f(w)|² dμ_f⁺(w)`. Once the mass is `m` and the negative mass and the
-Newton variance are small, the compact moment lemma places the slice close to the counting
-measure of the roots of `P_f`
-(`TauCeti.SeibergWitten.exists_forall_abs_setIntegral_mul_sub_sum_roots_le`).
+For a density $`f` integrable on the closed disc $`B_R` of radius $`R`, the normalized slice
+$`f \, d\lambda / 2\pi` on $`B_R` is the difference $`\mu_f^+ - \mu_f^-` of the positive and
+negative slice measures ({name}`TauCeti.SeibergWitten.posSliceMeasure`,
+{name}`TauCeti.SeibergWitten.negSliceMeasure`). Its moments
+$`M_f(k) = \int w^k \, d\mu_f^+ - \int w^k \, d\mu_f^-` define the Newton polynomial $`P_f` of
+degree $`m`, and its _Newton variance_ is $`\int |P_f(w)|^2 \, d\mu_f^+(w)`. Once the mass is $`m`
+and the negative mass and the Newton variance are small, the compact moment lemma places the slice
+close to the counting measure of the roots of $`P_f`
+({name}`TauCeti.SeibergWitten.exists_forall_abs_setIntegral_mul_sub_sum_roots_le`).
 
-In Taubes's analysis of the Seiberg–Witten equations near a pseudoholomorphic curve, the slices
-of the cutoff current over the base points are compared with model slices, the dilated densities
-of plane vortices, whose Newton variance is `O(ε²)` at core scale `ε`. This file shows that the
-Newton variance passes from a model slice to every slice close to it in `L¹`, with a loss linear
-in the distance: the Newton variance is stable under `L¹` perturbation of the density.
+In Taubes's analysis of the Seiberg–Witten equations near a pseudoholomorphic curve, the slices of
+the cutoff current over the base points are compared with model slices, the dilated densities of
+plane vortices, whose Newton variance is $`O(\varepsilon^2)` at core scale $`\varepsilon`. This file
+shows that the Newton variance passes from a model slice to every slice close to it in $`L^1`, with
+a loss linear in the distance: the Newton variance is stable under $`L^1` perturbation of the
+density.
 
-**Moments.** Integrals against slices are linear in the density
-(`TauCeti.SeibergWitten.integral_posSliceMeasure_sub_integral_negSliceMeasure_sub`) and bounded by
-the total variation: a weight bounded by `C` on `B_R` integrates against the slice of `h` to at
-most `C (2π)⁻¹ ∫_{B_R} |h|`
-(`TauCeti.SeibergWitten.norm_integral_posSliceMeasure_sub_integral_negSliceMeasure_le`). So if
-`(2π)⁻¹ ∫_{B_R} |f - g| ≤ δ`, the moments of `f` and `g` differ by at most `δ Rᵏ`.
+*Moments.* Integrals against slices are linear in the density
+({name}`TauCeti.SeibergWitten.integral_posSliceMeasure_sub_integral_negSliceMeasure_sub`) and
+bounded by the total variation: a weight bounded by $`C` on $`B_R` integrates against the slice of
+$`h` to at most $`C (2\pi)^{-1} \int_{B_R} |h|`
+({name}`TauCeti.SeibergWitten.norm_integral_posSliceMeasure_sub_integral_negSliceMeasure_le`). So if
+$`(2\pi)^{-1} \int_{B_R} |f - g| \le \delta`, the moments of $`f` and $`g` differ by at most
+$`\delta R^k`.
 
-**The comparison.** On `B_R` the Newton polynomials of nearby moment sequences are uniformly
-close (`TauCeti.norm_eval_newtonPolynomial_sub_eval_newtonPolynomial_le`), so
-`∫ |P_f|² dμ_f⁺ ≤ 2 ∫ |P_g|² dμ_f⁺ + O(δ²)`
-(`TauCeti.integral_norm_eval_newtonPolynomial_sq_le`). The positive slice measure of `f` is
-dominated by that of `g` plus that of `|f - g|`
-(`TauCeti.SeibergWitten.posSliceMeasure_le_add_posSliceMeasure_abs_sub`), on which `|P_g|²` is
-bounded by `((m + 1) ((V + 1) R)ᵐ)²` (`TauCeti.norm_eval_newtonPolynomial_le`). Altogether, for
-`(2π)⁻¹ ∫_{B_R} |g| ≤ V` and `(2π)⁻¹ ∫_{B_R} |f - g| ≤ δ ≤ 1`,
+*The comparison.* On $`B_R` the Newton polynomials of nearby moment sequences are uniformly close
+({name}`TauCeti.norm_eval_newtonPolynomial_sub_eval_newtonPolynomial_le`), so
+$`\int |P_f|^2 \, d\mu_f^+ \le 2 \int |P_g|^2 \, d\mu_f^+ + O(\delta^2)`
+({name}`TauCeti.integral_norm_eval_newtonPolynomial_sq_le`). The positive slice measure of $`f` is
+dominated by that of $`g` plus that of $`|f - g|`
+({name}`TauCeti.SeibergWitten.posSliceMeasure_le_add_posSliceMeasure_abs_sub`), on which $`|P_g|^2`
+is bounded by $`((m + 1) ((V + 1) R)^m)^2` ({name}`TauCeti.norm_eval_newtonPolynomial_le`).
+Altogether, for $`(2\pi)^{-1} \int_{B_R} |g| \le V` and
+$`(2\pi)^{-1} \int_{B_R} |f - g| \le \delta \le 1`,
 
-`∫ |P_f|² dμ_f⁺ ≤ 2 ∫ |P_g|² dμ_g⁺ + K δ`,
+$`\int |P_f|^2 \, d\mu_f^+ \le 2 \int |P_g|^2 \, d\mu_g^+ + K \delta`,
 
-with `K` depending only on `m`, `R` and `V`
-(`TauCeti.SeibergWitten.exists_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_le`).
-Along a family, the Newton variance tends to zero whenever the `L¹` distance to model slices of
+with $`K` depending only on $`m`, $`R` and $`V`
+({forward}`TauCeti.SeibergWitten.exists_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_le`).
+Along a family, the Newton variance tends to zero whenever the $`L^1` distance to model slices of
 bounded variation and vanishing Newton variance does
-(`TauCeti.SeibergWitten.tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure`), and the
-compact moment lemma applies to every slice of mass `m` and small negative mass that is `L¹`-close
-to such a model
-(`TauCeti.SeibergWitten.exists_forall_abs_setIntegral_mul_sub_sum_roots_le_of_integral_abs_sub_le`).
+({forward}`TauCeti.SeibergWitten.tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure`),
+and the compact moment lemma applies to every slice of mass $`m` and small negative mass that is
+$`L^1`-close to such a model
+({forward}`TauCeti.SeibergWitten.exists_forall_abs_setIntegral_mul_sub_sum_roots_le_of_integral_abs_sub_le`).
 
 ## Main results
 
-* `TauCeti.SeibergWitten.exists_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_le`: the
-  Newton variance of a slice is at most twice that of an `L¹`-close slice, plus a multiple of the
-  `L¹` distance.
-* `TauCeti.SeibergWitten.tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure`: the
-  same along a family, as a limit statement.
-* `TauCeti.SeibergWitten.integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_le_mul`: the
-  Newton variance of a slice of bounded total variation is bounded by its mass.
-* `TauCeti.SeibergWitten.exists_forall_abs_setIntegral_mul_sub_sum_roots_le_of_integral_abs_sub_le`:
-  the compact moment lemma for slices `L¹`-close to model slices of small Newton variance.
-* `TauCeti.SeibergWitten.integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_sliceDensity_prodMk`
+* {forward}`TauCeti.SeibergWitten.exists_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_le`:
+  the Newton variance of a slice is at most twice that of an $`L^1`-close slice, plus a multiple of
+  the $`L^1` distance.
+* {forward}`TauCeti.SeibergWitten.tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure`:
+  the same along a family, as a limit statement.
+* {forward}`TauCeti.SeibergWitten.integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_le_mul`:
+  the Newton variance of a slice of bounded total variation is bounded by its mass.
+* {forward}`TauCeti.SeibergWitten.exists_forall_abs_setIntegral_mul_sub_sum_roots_le_of_integral_abs_sub_le`:
+  the compact moment lemma for slices $`L^1`-close to model slices of small Newton variance.
+* {forward}`TauCeti.SeibergWitten.integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_sliceDensity_prodMk`
   states that, on a tube, the Newton variance of the normal slice is that of the slice of
-  `Θ / 2π`.
+  $`\Theta / 2\pi`.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -87,11 +94,12 @@ variable {f g : ℂ → ℝ} {R : ℝ}
 
 /-! ### Stability of the Newton variance -/
 
-/-- **Stability of the Newton variance of slices.** Given `m`, `R ≥ 0` and `V`, there is a
-constant `K ≥ 0` with the following property. Let `f` and `g` be densities integrable on the
-closed disc of radius `R`, with `(2π)⁻¹ ∫_{B_R} |g| ≤ V` and `(2π)⁻¹ ∫_{B_R} |f - g| ≤ δ ≤ 1`.
-Then the Newton variance `∫ |P_f|² dμ_f⁺` of the normalized slice of `f`, for the Newton
-polynomial `P_f` of degree `m` of its moments, is at most twice that of `g` plus `K δ`. -/
+/-- *Stability of the Newton variance of slices.* Given {lean}`m`, $`R \ge 0` and {lean}`V`, there
+is a constant $`K \ge 0` with the following property. Let $`f` and $`g` be densities integrable on
+the closed disc of radius {lean}`R`, with $`(2\pi)^{-1} \int_{B_R} |g| \le V` and
+$`(2\pi)^{-1} \int_{B_R} |f - g| \le \delta \le 1`. Then the Newton variance
+$`\int |P_f|^2 \, d\mu_f^+` of the normalized slice of $`f`, for the Newton polynomial $`P_f` of
+degree {lean}`m` of its moments, is at most twice that of $`g` plus $`K \delta`. -/
 theorem exists_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_le (m : ℕ) (hR : 0 ≤ R)
     (V : ℝ) :
     ∃ K, 0 ≤ K ∧ ∀ (f g : ℂ → ℝ) (δ : ℝ), IntegrableOn f (closedBall 0 R) →
@@ -151,10 +159,10 @@ theorem exists_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_le (m : �
         2 * (max V 0 + 1) * (E ^ 2 * δ) := by gcongr; exact hcross.trans (by gcongr)
     _ = _ := by ring
 
-/-- **A uniform bound on the Newton variance.** If the normalized slice of `f` on the closed disc
-of radius `R ≥ 0` has total variation `(2π)⁻¹ ∫_{B_R} |f| ≤ V`, then its Newton variance
-`∫ |P_f|² dμ_f⁺` is at most `μ_f⁺(ℂ) ((m + 1) ((V + 1) R)ᵐ)²`: the moments of order `k` are at
-most `V Rᵏ`, which bounds `P_f` on the disc. -/
+/-- *A uniform bound on the Newton variance.* If the normalized slice of {lean}`f` on the closed
+disc of radius $`R \ge 0` has total variation $`(2\pi)^{-1} \int_{B_R} |f| \le V`, then its Newton
+variance $`\int |P_f|^2 \, d\mu_f^+` is at most $`\mu_f^+(\mathbb{C}) ((m + 1) ((V + 1) R)^m)^2`:
+the moments of order $`k` are at most $`V R^k`, which bounds $`P_f` on the disc. -/
 theorem integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_le_mul (m : ℕ) (hR : 0 ≤ R)
     {V : ℝ} (hf : IntegrableOn f (closedBall 0 R))
     (hV : (2 * π)⁻¹ * ∫ w in closedBall 0 R, |f w| ≤ V) :
@@ -177,10 +185,11 @@ theorem integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_le_mul (m : ℕ) 
       hV₀ hM (mem_closedBall_zero_iff.1 hw)) 2)).trans_eq ?_
   rw [integral_const, smul_eq_mul]
 
-/-- **The Newton variance along a family of slices.** Let `f i` and `g i` be densities integrable
-on the closed disc of radius `R ≥ 0`, along a filter `l`, with `(2π)⁻¹ ∫_{B_R} |g i| ≤ V`
-eventually. If the `L¹` distances `∫_{B_R} |f i - g i|` and the Newton variances of the slices
-of `g i` tend to zero, then so do the Newton variances of the slices of `f i`. -/
+/-- *The Newton variance along a family of slices.* Let $`f(i)` and $`g(i)` be densities integrable
+on the closed disc of radius $`R \ge 0`, along a filter {lean}`l`, with
+$`(2\pi)^{-1} \int_{B_R} |g i| \le V` eventually. If the $`L^1` distances $`\int_{B_R} |f i - g i|`
+and the Newton variances of the slices of $`g(i)` tend to zero, then so do the Newton variances of
+the slices of $`f(i)`. -/
 theorem tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure {ι : Type*}
     {l : Filter ι} {f g : ι → ℂ → ℝ} (m : ℕ) (hR : 0 ≤ R) {V : ℝ}
     (hf : ∀ i, IntegrableOn (f i) (closedBall 0 R)) (hg : ∀ i, IntegrableOn (g i) (closedBall 0 R))
@@ -200,13 +209,15 @@ theorem tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure {ι : Typ
   filter_upwards [hV, hδ.eventually (eventually_le_nhds one_pos)] with i hVi hδi
   exact hK (f i) (g i) _ (hf i) (hg i) hVi le_rfl hδi
 
-/-- **The compact moment lemma for slices close to a model.** Given `m`, `R ≥ 0`, `V` and an
-accuracy `ε > 0`, there is a tolerance `δ > 0` with the following property. Let `f` be a density
-integrable on the closed disc of radius `R` whose normalized slice has total mass `m` and negative
-mass at most `δ`, and suppose that `f` is within `δ` in `L¹` (normalized by `2π`) of a model
-density `g` whose slice has total variation at most `V` and Newton variance at most `δ`. Then for
-every `1`-Lipschitz `φ : ℂ → ℝ` bounded by `1`, the integral of `φ` against the normalized slice
-of `f` is within `ε` of the sum of `φ` over the roots of the Newton polynomial of its moments. -/
+/-- *The compact moment lemma for slices close to a model.* Given {lean}`m`, $`R \ge 0`, {lean}`V`
+and an accuracy $`\varepsilon > 0`, there is a tolerance $`\delta > 0` with the following property.
+Let $`f` be a density integrable on the closed disc of radius {lean}`R` whose normalized slice has
+total mass {lean}`m` and negative mass at most $`\delta`, and suppose that $`f` is within $`\delta`
+in $`L^1` (normalized by $`2\pi`) of a model density $`g` whose slice has total variation at most
+{lean}`V` and Newton variance at most $`\delta`. Then for every $`1`-Lipschitz
+$`\varphi : \mathbb{C} \to \mathbb{R}` bounded by $`1`, the integral of $`\varphi` against the
+normalized slice of $`f` is within {lean}`ε` of the sum of $`\varphi` over the roots of the Newton
+polynomial of its moments. -/
 theorem exists_forall_abs_setIntegral_mul_sub_sum_roots_le_of_integral_abs_sub_le
     (m : ℕ) (hR : 0 ≤ R) (V : ℝ) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, ∀ f g : ℂ → ℝ, IntegrableOn f (closedBall 0 R) → IntegrableOn g (closedBall 0 R) →
@@ -239,12 +250,12 @@ section Tube
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] {χ : ℝ → ℝ}
   {b : X × ℂ → (X × ℂ) [⋀^Fin 1]→L[ℝ] ℝ} {α : X × ℂ → ℂ}
 
-/-- **The Newton variance of a normalized slice.** Under the hypotheses of
-`TauCeti.SeibergWitten.integral_posSliceMeasure_sub_integral_negSliceMeasure_sliceDensity_prodMk`,
-the Newton variance of the normalized slice over `z`, the integral of `‖P(w)‖²` against the
-positive slice measure for the Newton polynomial `P` of degree `m` of its moments, is the
-integral of `‖P(w)‖²` against the positive part of the slice of `Θ / 2π`, with `P` the Newton
-polynomial of the slice moments of `Θ / 2π`. -/
+/-- *The Newton variance of a normalized slice.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.integral_posSliceMeasure_sub_integral_negSliceMeasure_sliceDensity_prodMk`,
+the Newton variance of the normalized slice over {lean}`z`, the integral of $`\|P(w)\|^2` against
+the positive slice measure for the Newton polynomial $`P` of degree {lean}`m` of its moments, is the
+integral of $`\|P(w)\|^2` against the positive part of the slice of $`\Theta / 2\pi`, with $`P` the
+Newton polynomial of the slice moments of $`\Theta / 2\pi`. -/
 theorem integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_sliceDensity_prodMk
     (hα : ContDiff ℝ 2 α) (hb : ContDiff ℝ 1 b) (hχ : ContDiff ℝ 1 χ) (hχ₀ : χ =ᶠ[𝓝 0] 0)
     (hΘ : ∀ z, ∀ w ∉ closedBall (0 : ℂ) R, cutoffCurrent χ b α (z, w) = 0) (z : X) (m : ℕ) :

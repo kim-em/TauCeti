@@ -6,123 +6,134 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Riemannian.MaximumPrinciple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Taubes's gradient bounds for large-parameter Seiberg–Witten solutions
 
-In the large-parameter analysis of the Seiberg–Witten equations on a symplectic four-manifold,
-a solution at parameter `r` has normalized spinor `χ = α u₀ + β`, with `α` a section of the
-twisting line `E` and `β` the component orthogonal to the canonical spinor `u₀`. Write
-`w₊ = max (1 - |α|²) 0` for the vacuum defect and `Δ = div ∘ grad`
-(`TauCeti.Manifold.laplaceBeltrami`). Among Taubes's coarse a priori estimates is the pointwise
-gradient bound
+In the large-parameter analysis of the Seiberg–Witten equations on a symplectic four-manifold, a
+solution at parameter $`r` has normalized spinor $`\chi = \alpha u_0 + \beta`, with $`\alpha` a
+section of the twisting line $`E` and $`\beta` the component orthogonal to the canonical spinor
+$`u_0`. Write $`w_+ = \max(1 - |\alpha|^2, 0)` for the vacuum defect and
+$`\Delta = \operatorname{div} \circ \operatorname{grad}` ({name}`TauCeti.Manifold.laplaceBeltrami`).
+Among Taubes's coarse a priori estimates is the pointwise gradient bound
 
-`|∇_a α|² + r |∇β|² ≤ C' r w₊ + C'`,
+$`|\nabla_a \alpha|^2 + r |\nabla\beta|^2 \le C' r w_+ + C'`,
 
-with `C'` independent of `r` and of the solution. Thus `|∇_a α| = O(r^(1/2))` everywhere, the
-inverse of the length scale of the vortex cores, and where `|α| ≥ 1` the gradients are small:
-`|∇_a α|² ≤ C'` and `|∇β|² ≤ C' / r`. The coarse bounds of
-`TauCeti.Analysis.PDE.SeibergWitten.CoarseBounds` and
-`TauCeti.Analysis.PDE.SeibergWitten.ConeDefect` take it as a hypothesis. This file derives it,
-and separately the bound on `∇_a α` alone from weaker inputs, by the maximum principle on a
-compact boundaryless Riemannian manifold.
+with $`C'` independent of $`r` and of the solution. Thus $`|\nabla_a \alpha| = O(r^{1/2})`
+everywhere, the inverse of the length scale of the vortex cores, and where $`|\alpha| \ge 1` the
+gradients are small: $`|\nabla_a \alpha|^2 \le C'` and $`|\nabla\beta|^2 \le C' / r`. The coarse
+bounds of {module -checked}`TauCeti.Analysis.PDE.SeibergWitten.CoarseBounds` and
+{module -checked}`TauCeti.Analysis.PDE.SeibergWitten.ConeDefect` take it as a hypothesis. This file
+derives it, and separately the bound on $`\nabla_a \alpha` alone from weaker inputs, by the maximum
+principle on a compact boundaryless Riemannian manifold.
 
-## The bound on `∇_a α`
+## The bound on $`\nabla_a \alpha`
 
-The bound `|∇_a α|² ≤ C r w₊ + C` follows from two differential inequalities.
+The bound $`|\nabla_a \alpha|^2 \le C r w_+ + C` follows from two differential inequalities.
 
-* The projected Weitzenböck inequality for `|α|²`, obtained by pairing the projected equation
-  `∇*∇α + (r / 4)(|χ|² - 1) α = 𝔞` with `α`, namely
-  `-Δ|α|² / 2 + |∇_a α|² + (r / 4)(|α|² + |β|² - 1)|α|² = Re ⟨𝔞, α⟩`. Dropping the nonnegative
-  term `(r / 4)|β|²|α|²` and bounding `Re ⟨𝔞, α⟩` by a constant `K₁`, as is possible once `|α|`,
-  `|β|` and `|∇β|` are bounded, it reads
+* The projected Weitzenböck inequality for $`|\alpha|^2`, obtained by pairing the projected equation
+  $`\nabla^*\nabla\alpha + (r / 4)(|\chi|^2 - 1) \alpha = \mathfrak{a}` with $`\alpha`, namely
+  $`-\Delta|\alpha|^2 / 2 + |\nabla_a \alpha|^2 + (r / 4)(|\alpha|^2 + |\beta|^2 - 1)|\alpha|^2 = \operatorname{Re} \langle\mathfrak{a}, \alpha\rangle`.
+  Dropping the nonnegative term $`(r / 4)|\beta|^2|\alpha|^2` and bounding
+  $`\operatorname{Re} \langle\mathfrak{a}, \alpha\rangle` by a constant $`K_1`, as is possible once
+  $`|\alpha|`, $`|\beta|` and $`|\nabla\beta|` are bounded, it reads
 
-  `-Δ|α|² / 2 + |∇_a α|² - (r / 4)(1 - |α|²)|α|² ≤ K₁`.
-* A lower bound on the Laplacian of `x = |∇_a α|²`,
+  $`-\Delta|\alpha|^2 / 2 + |\nabla_a \alpha|^2 - (r / 4)(1 - |\alpha|^2)|\alpha|^2 \le K_1`.
+* A lower bound on the Laplacian of $`x = |\nabla_a \alpha|^2`,
 
-  `-K₂ r (|∇_a α|² + 1) ≤ Δ|∇_a α|² / 2`.
+  $`-K_2 r (|\nabla_a \alpha|^2 + 1) \le \Delta|\nabla_a \alpha|^2 / 2`.
 
-  This is what the Bochner formula for `∇_a α` gives after dropping `|∇∇_a α|² ≥ 0`, under
-  Taubes's a priori bounds at the length scale `r^(-1/2)`, `|χ| ≤ C`, `|∇β| ≤ C` and
-  `|F_a| ≤ C r`: the potential `(r / 4)(|χ|² - 1)`, the curvature `F_a`, the divergence
-  `d* F_a`, which the curvature equation bounds by `C r (|∇_a α| + |∇β| + 1)`, and the
-  derivatives of `|χ|²` and of the forcing then contribute at most `C r (|∇_a α|² + 1)`.
+  This is what the Bochner formula for $`\nabla_a \alpha` gives after dropping
+  $`|\nabla\nabla_a \alpha|^2 \ge 0`, under Taubes's a priori bounds at the length scale
+  $`r^{-1/2}`, $`|\chi| \le C`, $`|\nabla\beta| \le C` and $`|F_a| \le C r`: the potential
+  $`(r / 4)(|\chi|^2 - 1)`, the curvature $`F_a`, the divergence $`d^* F_a`, which the curvature
+  equation bounds by $`C r (|\nabla_a \alpha| + |\nabla\beta| + 1)`, and the derivatives of
+  $`|\chi|^2` and of the forcing then contribute at most $`C r (|\nabla_a \alpha|^2 + 1)`.
 
-The second inequality alone allows `|∇_a α|²` to be of order `r` everywhere. The first one
-improves this where `α` is near the vacuum: there `r (1 - |α|²)` is a supersolution whose
-Laplacian is bounded above by `-2 r |∇_a α|²` up to lower-order terms. At a maximum of
-`f = |∇_a α|² - (K₂ + 1) r (1 - |α|²)` the term `2 (K₂ + 1) r |∇_a α|²` coming from the first
-inequality dominates the loss `2 K₂ r |∇_a α|²` allowed by the second, while the cross term
-`(K₂ + 1) r² (1 - |α|²) |α|² / 2` is at most `r |∇_a α|² / 2` wherever `f ≥ 0`. This gives
-`|∇_a α|² ≤ 4 (K₁ + K₂ + K₁ K₂) / 3` at such a maximum
-(`TauCeti.SeibergWitten.norm_sq_le_of_isLocalMax`). Bounding `f` by its maximum, with the
-coarse bound `|α|² ≤ 1 + K₃ / r` controlling `f` where `|α| > 1`, gives everywhere
+The second inequality alone allows $`|\nabla_a \alpha|^2` to be of order $`r` everywhere. The first
+one improves this where $`\alpha` is near the vacuum: there $`r (1 - |\alpha|^2)` is a supersolution
+whose Laplacian is bounded above by $`-2 r |\nabla_a \alpha|^2` up to lower-order terms. At a
+maximum of $`f = |\nabla_a \alpha|^2 - (K_2 + 1) r (1 - |\alpha|^2)` the term
+$`2 (K_2 + 1) r |\nabla_a \alpha|^2` coming from the first inequality dominates the loss
+$`2 K_2 r |\nabla_a \alpha|^2` allowed by the second, while the cross term
+$`(K_2 + 1) r^2 (1 - |\alpha|^2) |\alpha|^2 / 2` is at most $`r |\nabla_a \alpha|^2 / 2` wherever
+$`f \ge 0`. This gives $`|\nabla_a \alpha|^2 \le 4 (K_1 + K_2 + K_1 K_2) / 3` at such a maximum
+({forward}`TauCeti.SeibergWitten.norm_sq_le_of_isLocalMax`). Bounding $`f` by its maximum, with the
+coarse bound $`|\alpha|^2 \le 1 + K_3 / r` controlling $`f` where $`|\alpha| > 1`, gives everywhere
 
-`|∇_a α|² ≤ (K₂ + 1) r w₊ + 4 (K₁ + K₂ + K₁ K₂) / 3 + (K₂ + 1) K₃`
+$`|\nabla_a \alpha|^2 \le (K_2 + 1) r w_+ + 4 (K_1 + K_2 + K_1 K_2) / 3 + (K_2 + 1) K_3`
 
-(`TauCeti.SeibergWitten.norm_sq_le_mul_max_one_sub_add`). The first inequality alone gives the
-coarse bound with `K₃ = 4 K₁` (`TauCeti.SeibergWitten.norm_sq_le_one_add_mul_div`). The
-constants depend only on `K₁`, `K₂` and `K₃`, not on `r`, the manifold or the solution.
+({forward}`TauCeti.SeibergWitten.norm_sq_le_mul_max_one_sub_add`). The first inequality alone gives
+the coarse bound with $`K_3 = 4 K_1`
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.PointwiseBounds")}`TauCeti.SeibergWitten.norm_sq_le_one_add_mul_div`).
+The constants depend only on $`K_1`, $`K_2` and $`K_3`, not on $`r`, the manifold or the solution.
 
 ## The joint bound
 
-The joint bound follows from two pairs of scalar differential inequalities with a constant `c`.
-The first pair are the projected Weitzenböck inequalities, obtained by pairing the projected
-equations `∇*∇α = (r / 4) (1 - |α|² - |β|²) α + 𝔞` and
-`∇*∇β + (r / 4) (1 + |α|² + |β|²) β = 𝔟` with `α` and `β`:
+The joint bound follows from two pairs of scalar differential inequalities with a constant $`c`. The
+first pair are the projected Weitzenböck inequalities, obtained by pairing the projected equations
+$`\nabla^*\nabla\alpha = (r / 4) (1 - |\alpha|^2 - |\beta|^2) \alpha + \mathfrak{a}` and
+$`\nabla^*\nabla\beta + (r / 4) (1 + |\alpha|^2 + |\beta|^2) \beta = \mathfrak{b}` with $`\alpha`
+and $`\beta`:
 
-`-Δ|α|² / 2 + |∇_a α|² + (r / 4) (|α|² + |β|² - 1) |α|² ≤ c |α| (|∇β| + |α| + |β|)`,
-`-Δ|β|² / 2 + |∇β|² + (r / 4) (|α|² + |β|² + 1) |β|² ≤ c |β| (|∇_a α| + |α| + |β|)`.
+$`-\Delta|\alpha|^2 / 2 + |\nabla_a \alpha|^2 + (r / 4) (|\alpha|^2 + |\beta|^2 - 1) |\alpha|^2 \le c |\alpha| (|\nabla\beta| + |\alpha| + |\beta|)`,
+$`-\Delta|\beta|^2 / 2 + |\nabla\beta|^2 + (r / 4) (|\alpha|^2 + |\beta|^2 + 1) |\beta|^2 \le c |\beta| (|\nabla_a \alpha| + |\alpha| + |\beta|)`.
 
-The second pair come from differentiating the projected equations once and pairing with `∇_a α`
-and `∇β`:
+The second pair come from differentiating the projected equations once and pairing with
+$`\nabla_a \alpha` and $`\nabla\beta`:
 
-`-Δ|∇_a α|² / 2 + |∇²α|² ≤ c (r (|∇_a α|² + |∇_a α| |∇β| + |∇_a α|) +`
-`  (|∇²β| + |∇_a α| + |∇β| + 1) |∇_a α|)`,
-`-Δ|∇β|² / 2 + |∇²β|² ≤ c (r (|∇β|² + |β| (|∇_a α| + |∇β| + 1) |∇β|) +`
-`  (|∇²α| + |∇_a α| + |∇β| + 1) |∇β|)`.
+$`-\Delta|\nabla_a \alpha|^2 / 2 + |\nabla^2\alpha|^2 \le c (r (|\nabla_a \alpha|^2 + |\nabla_a \alpha| |\nabla\beta| + |\nabla_a \alpha|) +`
+$`(|\nabla^2\beta| + |\nabla_a \alpha| + |\nabla\beta| + 1) |\nabla_a \alpha|)`,
+$`-\Delta|\nabla\beta|^2 / 2 + |\nabla^2\beta|^2 \le c (r (|\nabla\beta|^2 + |\beta| (|\nabla_a \alpha| + |\nabla\beta| + 1) |\nabla\beta|) +`
+$`(|\nabla^2\alpha| + |\nabla_a \alpha| + |\nabla\beta| + 1) |\nabla\beta|)`.
 
-Here the factor `r` collects the derivative of the potential `(r / 4) (|α|² + |β|² ∓ 1)` and the
-commutator of `∇` with `∇*∇`, which involves the curvature `F_a` and its divergence; the constant
-`c` absorbs a bound `|F_a| ≤ c r`, the curvature equation for `d*F_a`, the bounds on `|α|` and
-`|β|`, and the derivatives of the coefficients of `𝔞` and `𝔟`. The second derivatives of the other
-component enter through the derivatives of the cross terms of `𝔞` and `𝔟`. The remaining inputs are
-Taubes's first two coarse bounds, `|α|² + |β|² ≤ 1 + C / r` and `|β|² ≤ (C / r) w₊ + C / r²`.
+Here the factor $`r` collects the derivative of the potential
+$`(r / 4) (|\alpha|^2 + |\beta|^2 \mp 1)` and the commutator of $`\nabla` with $`\nabla^*\nabla`,
+which involves the curvature $`F_a` and its divergence; the constant $`c` absorbs a bound
+$`|F_a| \le c r`, the curvature equation for $`d\cdot F_a`, the bounds on $`|\alpha|` and
+$`|\beta|`, and the derivatives of the coefficients of $`\mathfrak{a}` and $`\mathfrak{b}`. The
+second derivatives of the other component enter through the derivatives of the cross terms of
+$`\mathfrak{a}` and $`\mathfrak{b}`. The remaining inputs are Taubes's first two coarse bounds,
+$`|\alpha|^2 + |\beta|^2 \le 1 + C / r` and $`|\beta|^2 \le (C / r) w_+ + C / r^2`.
 
-The proof is a comparison argument by the maximum principle. With `m = 1 + 2 C`, the function
-`G = m |∇_a α|² + r |∇β|²` is a subsolution, `-Δ G / 2 ≤ A r G + B r`, once the second
-derivatives are absorbed by Young's inequality. The function `V = m (1 - |α|²) - r |β|²` is a
-supersolution with source `G`, `(3 / 4) G ≤ -Δ V / 2 + K₁ r w₊ + O(1)`, because the Weitzenböck
-inequality for `|α|²` contains `|∇_a α|²` with a good sign. At a maximum of `G - K r V` with
-`K ≥ max (4 A) (2 K₁)`, the two inequalities give `G ≤ 2 K₁ r w₊ + O(1)`. Since
-`r (1 - |α|²) ≥ r w₊ - C` and `r² |β|² ≤ C r w₊ + C`, the potential satisfies
-`r V ≥ (m - C) r w₊ - O(1) = (1 + C) r w₊ - O(1)`; the coefficient `K (1 + C)` dominates the
-defect coefficient `2 K₁`, so the maximum of `G - K r V` is `O(1)`. Hence `G ≤ K r V + O(1)`
-everywhere, which is the bound. The constant is `C' = 150 (1 + c + C)⁵`
-(`TauCeti.SeibergWitten.norm_sq_add_mul_norm_sq_le`).
+The proof is a comparison argument by the maximum principle. With $`m = 1 + 2 C`, the function
+$`G = m |\nabla_a \alpha|^2 + r |\nabla\beta|^2` is a subsolution, $`-\Delta G / 2 \le A r G + B r`,
+once the second derivatives are absorbed by Young's inequality. The function
+$`V = m (1 - |\alpha|^2) - r |\beta|^2` is a supersolution with source $`G`,
+$`(3 / 4) G \le -\Delta V / 2 + K_1 r w_+ + O(1)`, because the Weitzenböck inequality for
+$`|\alpha|^2` contains $`|\nabla_a \alpha|^2` with a good sign. At a maximum of $`G - K r V` with
+$`K \ge \max (4 A) (2 K_1)`, the two inequalities give $`G \le 2 K_1 r w_+ + O(1)`. Since
+$`r (1 - |\alpha|^2) \ge r w_+ - C` and $`r^2 |\beta|^2 \le C r w_+ + C`, the potential satisfies
+$`r V \ge (m - C) r w_+ - O(1) = (1 + C) r w_+ - O(1)`; the coefficient $`K(1 + C)` dominates the
+defect coefficient $`2 K_1`, so the maximum of $`G - K r V` is $`O(1)`. Hence $`G \le K r V + O(1)`
+everywhere, which is the bound. The constant is $`C' = 150 (1 + c + C)^5`
+({forward}`TauCeti.SeibergWitten.norm_sq_add_mul_norm_sq_le`).
 
 The sections, their covariant derivatives and second covariant derivatives are arbitrary
 functions or families with values in normed groups satisfying the displayed inequalities; only
-the squared norms that are differentiated need to be `C²`. Deriving the scalar inequalities from
+the squared norms that are differentiated need to be $`C^2`. Deriving the scalar inequalities from
 the Seiberg–Witten equations is not done here.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.norm_sq_le_of_isLocalMax`: the bound on `|∇_a α|²` at a local maximum of
-  `|∇_a α|² + (K₂ + 1) r |α|²` where `|∇_a α|² ≥ (K₂ + 1) r (1 - |α|²)`, on any boundaryless
-  Riemannian manifold.
-* `TauCeti.SeibergWitten.norm_sq_le_mul_max_one_sub_add`: the gradient bound
-  `|∇_a α|² ≤ (K₂ + 1) r w₊ + C` on a compact boundaryless Riemannian manifold.
-* `TauCeti.SeibergWitten.norm_sq_add_mul_norm_sq_le`: the joint gradient bound
-  `|∇_a α|² + r |∇β|² ≤ C' r w₊ + C'` with `C' = 150 (1 + c + C)⁵`.
+* {forward}`TauCeti.SeibergWitten.norm_sq_le_of_isLocalMax`: the bound on $`|\nabla_a \alpha|^2` at
+  a local maximum of $`|\nabla_a \alpha|^2 + (K_2 + 1) r |\alpha|^2` where
+  $`|\nabla_a \alpha|^2 \ge (K_2 + 1) r (1 - |\alpha|^2)`, on any boundaryless Riemannian manifold.
+* {forward}`TauCeti.SeibergWitten.norm_sq_le_mul_max_one_sub_add`: the gradient bound
+  $`|\nabla_a \alpha|^2 \le (K_2 + 1) r w_+ + C` on a compact boundaryless Riemannian manifold.
+* {forward}`TauCeti.SeibergWitten.norm_sq_add_mul_norm_sq_le`: the joint gradient bound
+  $`|\nabla_a \alpha|^2 + r |\nabla\beta|^2 \le C' r w_+ + C'` with $`C' = 150 (1 + c + C)^5`.
 
 ## References
 
-* C. H. Taubes, *The Seiberg–Witten invariants and symplectic forms*, Math. Res. Lett. 1 (1994),
+* C. H. Taubes, _The Seiberg–Witten invariants and symplectic forms_, Math. Res. Lett. 1 (1994),
   809–822.
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 2.
-* C. H. Taubes, *The Seiberg–Witten equations and the Weinstein conjecture*, Geom. Topol. 11
+* C. H. Taubes, _The Seiberg–Witten equations and the Weinstein conjecture_, Geom. Topol. 11
   (2007), 2117–2202, Section 2.
 -/
 
@@ -133,13 +144,14 @@ open scoped ContDiff Manifold
 
 namespace TauCeti.SeibergWitten
 
-/-! ### The bound on `∇_a α` -/
+/-! ### The bound on $`\nabla_a \alpha` -/
 
 section Alpha
 
-/-- The algebra at a maximum point. Here `u = |α|²`, `x = |∇_a α|²`, and `Lu`, `Lx`
-are the Laplacians of `u` and `x` at a point where the Laplacian `Lx + (K₂ + 1) r Lu` of
-`x + (K₂ + 1) r u` is nonpositive and `(K₂ + 1) r (1 - u) ≤ x`. -/
+/-- The algebra at a maximum point. Here $`u = |\alpha|^2`, $`x = |\nabla_a \alpha|^2`, and
+{lean}`Lu`, {lean}`Lx` are the Laplacians of {lean}`u` and {lean}`x` at a point where the Laplacian
+{lean}`Lx + (K₂ + 1) * r * Lu` of $`x + (K_2 + 1) r u` is nonpositive and
+$`(K_2 + 1) r (1 - u) \le x`. -/
 private theorem le_of_add_mul_nonpos {u x r K₁ K₂ Lu Lx : ℝ} (hu₀ : 0 ≤ u) (hx₀ : 0 ≤ x)
     (hr : 0 < r) (hK₂ : 0 ≤ K₂)
     (hu : -(Lu / 2) + x - r / 4 * (1 - u) * u ≤ K₁) (hx : -(K₂ * r * (x + 1)) ≤ Lx / 2)
@@ -171,12 +183,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {A F : Type*} [NormedAddCommGroup A] [NormedAddCommGroup F]
   {α : M → A} {Dα : M → F} {r K₁ K₂ : ℝ}
 
-/-- **Taubes's gradient bound at a maximum point.** Suppose that at a point `x₀` the functions
-`|α|²` and `x = |∇_a α|²` are `C²` and satisfy the projected Weitzenböck inequality
-`-Δ|α|² / 2 + |∇_a α|² - (r / 4)(1 - |α|²)|α|² ≤ K₁` and the bound
-`-K₂ r (|∇_a α|² + 1) ≤ Δ|∇_a α|² / 2`. If `x₀` is a local maximum of
-`|∇_a α|² + (K₂ + 1) r |α|²` where `(K₂ + 1) r (1 - |α|²) ≤ |∇_a α|²`, the gradient is bounded
-independently of `r`: `|∇_a α(x₀)|² ≤ 4 (K₁ + K₂ + K₁ K₂) / 3`. -/
+/-- *Taubes's gradient bound at a maximum point.* Suppose that at a point {lean}`x₀` the functions
+$`|\alpha|^2` and $`x = |\nabla_a \alpha|^2` are $`C^2` and satisfy the projected Weitzenböck
+inequality
+$`-\Delta|\alpha|^2 / 2 + |\nabla_a \alpha|^2 - (r / 4)(1 - |\alpha|^2)|\alpha|^2 \le K_1` and the
+bound $`-K_2 r (|\nabla_a \alpha|^2 + 1) \le \Delta|\nabla_a \alpha|^2 / 2`. If {lean}`x₀` is a
+local maximum of $`|\nabla_a \alpha|^2 + (K_2 + 1) r |\alpha|^2` where
+$`(K_2 + 1) r (1 - |\alpha|^2) \le |\nabla_a \alpha|^2`, the gradient is bounded independently of
+{lean}`r`: $`|\nabla_a \alpha(x_0)|^2 \le 4 (K_1 + K_2 + K_1 K_2) / 3`. -/
 theorem norm_sq_le_of_isLocalMax (hr : 0 < r) (hK₂ : 0 ≤ K₂) {x₀ : M}
     (hα : ContMDiffAt I 𝓘(ℝ) 2 (fun y ↦ ‖α y‖ ^ 2) x₀)
     (hDα : ContMDiffAt I 𝓘(ℝ) 2 (fun y ↦ ‖Dα y‖ ^ 2) x₀)
@@ -191,13 +205,14 @@ theorem norm_sq_le_of_isLocalMax (hr : 0 < r) (hK₂ : 0 ≤ K₂) {x₀ : M}
     (Manifold.laplaceBeltrami_add_mul_nonpos_of_isLocalMax hDα hα
       BoundarylessManifold.isInteriorPoint hmax) hf
 
-/-- **Taubes's pointwise gradient bound** `|∇_a α|² ≤ C r w₊ + C`, with `w₊ = max (1 - |α|²) 0`.
-On a compact boundaryless Riemannian manifold, suppose `|α|²` and `|∇_a α|²` are `C²` and satisfy
-the projected Weitzenböck inequality
-`-Δ|α|² / 2 + |∇_a α|² - (r / 4)(1 - |α|²)|α|² ≤ K₁`, the bound
-`-K₂ r (|∇_a α|² + 1) ≤ Δ|∇_a α|² / 2` and the coarse bound `|α|² ≤ 1 + K₃ / r`. Then everywhere
+/-- *Taubes's pointwise gradient bound* $`|\nabla_a \alpha|^2 \le C r w_+ + C`, with
+$`w_+ = \max(1 - |\alpha|^2, 0)`. On a compact boundaryless Riemannian manifold, suppose
+$`|\alpha|^2` and $`|\nabla_a \alpha|^2` are $`C^2` and satisfy the projected Weitzenböck inequality
+$`-\Delta|\alpha|^2 / 2 + |\nabla_a \alpha|^2 - (r / 4)(1 - |\alpha|^2)|\alpha|^2 \le K_1`, the
+bound $`-K_2 r (|\nabla_a \alpha|^2 + 1) \le \Delta|\nabla_a \alpha|^2 / 2` and the coarse bound
+$`|\alpha|^2 \le 1 + K_3 / r`. Then everywhere
 
-`|∇_a α|² ≤ (K₂ + 1) r w₊ + 4 (K₁ + K₂ + K₁ K₂) / 3 + (K₂ + 1) K₃`. -/
+$`|\nabla_a \alpha|^2 \le (K_2 + 1) r w_+ + 4 (K_1 + K_2 + K_1 K_2) / 3 + (K_2 + 1) K_3`. -/
 theorem norm_sq_le_mul_max_one_sub_add [CompactSpace M] {K₃ : ℝ} (hr : 0 < r) (hK₁ : 0 ≤ K₁)
     (hK₂ : 0 ≤ K₂) (hK₃ : 0 ≤ K₃)
     (hα : ContMDiff I 𝓘(ℝ) 2 fun y ↦ ‖α y‖ ^ 2) (hDα : ContMDiff I 𝓘(ℝ) 2 fun y ↦ ‖Dα y‖ ^ 2)
@@ -238,7 +253,8 @@ section Defect
 
 variable {a b p q c C r : ℝ}
 
-/-- The bound `|β|² ≤ (C / r) w₊ + C / r²` in the form `r² |β|² ≤ C r w₊ + C`. -/
+/-- The bound $`|\beta|^2 \le (C / r) w_+ + C / r^2` in the form $`r^2 |\beta|^2 \le C r w_+ + C`.
+-/
 private theorem sq_mul_sq_le (hr : 1 ≤ r)
     (ht : b ^ 2 ≤ C / r * max (1 - a ^ 2) 0 + C / r ^ 2) :
     r ^ 2 * b ^ 2 ≤ C * r * max (1 - a ^ 2) 0 + C := by
@@ -248,8 +264,9 @@ private theorem sq_mul_sq_le (hr : 1 ≤ r)
     field_simp
   linarith
 
-/-- The potential term of the `α` inequality is controlled by the defect `w₊ = max (1 - |α|²) 0`:
-where `1 - |α|² - |β|² > 0` the factor `|α|²` is below one. -/
+/-- The potential term of the $`\alpha` inequality is controlled by the defect
+$`w_+ = \max(1 - |\alpha|^2, 0)`: where $`1 - |\alpha|^2 - |\beta|^2 > 0` the factor $`|\alpha|^2`
+is below one. -/
 private theorem potential_le (hr : 0 ≤ r) :
     r / 4 * (1 - a ^ 2 - b ^ 2) * a ^ 2 ≤ r / 4 * max (1 - a ^ 2) 0 := by
   have hw0 : 0 ≤ max (1 - a ^ 2) 0 := le_max_right _ _
@@ -267,12 +284,15 @@ private theorem potential_le (hr : 0 ≤ r) :
       _ ≤ r / 4 * (max (1 - a ^ 2) 0 * 1) := by gcongr
       _ = r / 4 * max (1 - a ^ 2) 0 := by ring
 
-/-- **The supersolution inequality for the defect.** Write `m = 1 + 2 C`, `w₊ = max (1 - |α|²) 0`
-and `V = m (1 - |α|²) - r |β|²`. Adding `m` times the `α` inequality to `r` times the `β`
-inequality bounds `(3 / 4) (m |∇_a α|² + r |∇β|²)` by `-Δ V / 2 = (m Δ|α|² + r Δ|β|²) / 2` up to
-`O(r w₊ + 1)`; the cross terms are absorbed using the bounds `|α|² + |β|² ≤ 1 + C / r` and
-`|β|² ≤ (C / r) w₊ + C / r²`. Here `a, b, p, q` stand for `|α|, |β|, |∇_a α|, |∇β|` and
-`ga, gb` for `Δ|α|², Δ|β|²`. -/
+/-- *The supersolution inequality for the defect.* Write $`m = 1 + 2 C`,
+$`w_+ = \max(1 - |\alpha|^2, 0)` and $`V = m (1 - |\alpha|^2) - r |\beta|^2`. Adding $`m` times the
+$`\alpha` inequality to {lean}`r` times the $`\beta` inequality bounds
+$`(3 / 4) (m |\nabla_a \alpha|^2 + r |\nabla\beta|^2)` by
+$`-\Delta V / 2 = (m \Delta|\alpha|^2 + r \Delta|\beta|^2) / 2` up to $`O(r w_+ + 1)`; the cross
+terms are absorbed using the bounds $`|\alpha|^2 + |\beta|^2 \le 1 + C / r` and
+$`|\beta|^2 \le (C / r) w_+ + C / r^2`. Here $`a, b, p, q` stand for
+$`|\alpha|, |\beta|, |\nabla_a \alpha|, |\nabla\beta|` and {lean}`ga`, {lean}`gb` for
+$`\Delta|\alpha|^2, \Delta|\beta|^2`. -/
 private theorem defect_le_of_weitzenbock {ga gb : ℝ} (hc : 0 ≤ c) (hC : 0 ≤ C) (hr : 1 ≤ r)
     (hWα : -ga / 2 + p ^ 2 + r / 4 * (a ^ 2 + b ^ 2 - 1) * a ^ 2 ≤ c * a * (q + a + b))
     (hWβ : -gb / 2 + q ^ 2 + r / 4 * (a ^ 2 + b ^ 2 + 1) * b ^ 2 ≤ c * b * (p + a + b))
@@ -340,7 +360,8 @@ section Gradient
 
 variable {b p q P Q c C r : ℝ}
 
-/-- The `α`-side terms of the differentiated inequalities, with `G = m |∇_a α|² + r |∇β|²`. -/
+/-- The $`\alpha`-side terms of the differentiated inequalities, with
+$`G = m |\nabla_a \alpha|^2 + r |\nabla\beta|^2`. -/
 private theorem alpha_terms_le {m : ℝ} (hc : 0 ≤ c) (hr : 1 ≤ r) (hm : 1 ≤ m) :
     m * (c * (r * (p ^ 2 + p * q + p) + (Q + p + q + 1) * p)) ≤
       r * Q ^ 2 / 2 + (c * (6 + m) + m * c ^ 2 / 2) * r * (m * p ^ 2 + r * q ^ 2) +
@@ -388,8 +409,8 @@ private theorem alpha_terms_le {m : ℝ} (hc : 0 ≤ c) (hr : 1 ≤ r) (hm : 1 �
   have hcr := mul_le_mul_of_nonneg_left hrest hc
   nlinarith
 
-/-- The `β`-side terms of the differentiated inequalities, with `G = m |∇_a α|² + r |∇β|²`, given
-`r² |β|² ≤ 2 C r`. -/
+/-- The $`\beta`-side terms of the differentiated inequalities, with
+$`G = m |\nabla_a \alpha|^2 + r |\nabla\beta|^2`, given $`r^2 |\beta|^2 \le 2 C r`. -/
 private theorem beta_terms_le {m : ℝ} (hc : 0 ≤ c) (hC : 0 ≤ C) (hr : 1 ≤ r) (hm : 1 ≤ m)
     (hb : r ^ 2 * b ^ 2 ≤ 2 * C * r) :
     r * (c * (r * (q ^ 2 + b * (p + q + 1) * q) + (P + p + q + 1) * q)) ≤
@@ -449,10 +470,12 @@ private theorem beta_terms_le {m : ℝ} (hc : 0 ≤ c) (hC : 0 ≤ C) (hr : 1 �
   have := mul_le_mul_of_nonneg_left t5 hc
   nlinarith
 
-/-- **The subsolution inequality for the gradient.** Adding `m = 1 + 2 C` times the differentiated
-`α` inequality to `r` times the differentiated `β` inequality bounds `-Δ G / 2` by `O(r G + r)`
-for `G = m |∇_a α|² + r |∇β|²`, after the second derivatives are absorbed. Here `p, q, P, Q`
-stand for `|∇_a α|, |∇β|, |∇²α|, |∇²β|` and `gp, gq` for `Δ|∇_a α|², Δ|∇β|²`. -/
+/-- *The subsolution inequality for the gradient.* Adding $`m = 1 + 2 C` times the differentiated
+$`\alpha` inequality to {lean}`r` times the differentiated $`\beta` inequality bounds
+$`-\Delta G / 2` by $`O(r G + r)` for $`G = m |\nabla_a \alpha|^2 + r |\nabla\beta|^2`, after the
+second derivatives are absorbed. Here $`p, q, P, Q` stand for
+$`|\nabla_a \alpha|, |\nabla\beta|, |\nabla^2\alpha|, |\nabla^2\beta|` and {lean}`gp`, {lean}`gq`
+for $`\Delta|\nabla_a \alpha|^2, \Delta|\nabla\beta|^2`. -/
 private theorem gradient_le_of_weitzenbock {gp gq : ℝ} (hc : 0 ≤ c) (hC : 0 ≤ C) (hr : 1 ≤ r)
     (hDα : -gp / 2 + P ^ 2 ≤ c * (r * (p ^ 2 + p * q + p) + (Q + p + q + 1) * p))
     (hDβ : -gq / 2 + Q ^ 2 ≤ c * (r * (q ^ 2 + b * (p + q + 1) * q) + (P + p + q + 1) * q))
@@ -477,9 +500,10 @@ section Comparison
 
 variable {a b G w gG gV c C r K A B K₁ K₂ : ℝ}
 
-/-- At a maximum of `G - K r V`, the subsolution inequality `-Δ G / 2 ≤ A r G + B r` and the
-supersolution inequality `(3 / 4) G ≤ -Δ V / 2 + K₁ r w + K₂` give `G ≤ 2 K₁ r w + 2 B + 2 K₂`
-once `K ≥ max 1 (4 A)`. Here `gG` and `gV` stand for `Δ G` and `Δ V`. -/
+/-- At a maximum of $`G - K r V`, the subsolution inequality $`-\Delta G / 2 \le A r G + B r` and
+the supersolution inequality $`(3 / 4) G \le -\Delta V / 2 + K_1 r w + K_2` give
+$`G \le 2 K_1 r w + 2 B + 2 K_2` once $`K \ge \max 1 (4 A)`. Here {lean}`gG` and {lean}`gV` stand
+for $`\Delta G` and $`\Delta V`. -/
 private theorem le_of_laplacian_sub_nonpos (hr : 1 ≤ r) (hG : 0 ≤ G) (hK : 1 ≤ K)
     (hKA : 4 * A ≤ K) (hB : 0 ≤ B) (hsub : -gG / 2 ≤ A * r * G + B * r)
     (hsup : 3 / 4 * G ≤ -gV / 2 + K₁ * r * w + K₂) (hmax : gG - K * r * gV ≤ 0) :
@@ -495,9 +519,9 @@ private theorem le_of_laplacian_sub_nonpos (hr : 1 ≤ r) (hG : 0 ≤ G) (hK : 1
   have h5 : K * G ≤ K * (2 * K₁ * r * w + 2 * B + 2 * K₂) := by nlinarith
   exact le_of_mul_le_mul_left h5 (by linarith)
 
-/-- The defect side of the comparison function: with `m = 1 + 2 C`,
-`-K r (m (1 - |α|²) - r |β|²) ≤ -K (1 + C) r w₊ + K C (m + 1)`, from `|α|² ≤ 1 + C / r` and
-`r² |β|² ≤ C r w₊ + C`. -/
+/-- The defect side of the comparison function: with $`m = 1 + 2 C`,
+$`-K r (m (1 - |\alpha|^2) - r |\beta|^2) \le -K (1 + C) r w_+ + K C (m + 1)`, from
+$`|\alpha|^2 \le 1 + C / r` and $`r^2 |\beta|^2 \le C r w_+ + C`. -/
 private theorem neg_mul_defect_le (hr : 1 ≤ r) (hK : 0 ≤ K) (hC : 0 ≤ C)
     (hs : a ^ 2 + b ^ 2 ≤ 1 + C / r) (hR2 : r ^ 2 * b ^ 2 ≤ C * r * max (1 - a ^ 2) 0 + C) :
     -(K * r * ((1 + 2 * C) * (1 - a ^ 2) - r * b ^ 2)) ≤
@@ -525,15 +549,15 @@ section Constants
 
 variable {c C : ℝ}
 
-/-- The comparison constant `K = 60 (1 + c + C)³` dominates `4 A` for the subsolution constant
-`A = c (12 + 5 C) + (1 + C) c²`. -/
+/-- The comparison constant $`K = 60 (1 + c + C)^3` dominates $`4 A` for the subsolution constant
+$`A = c (12 + 5 C) + (1 + C) c^2`. -/
 private theorem four_mul_le_comparisonConst (hc : 0 ≤ c) (hC : 0 ≤ C) :
     4 * (c * (12 + 5 * C) + (1 + C) * c ^ 2) ≤ 60 * (1 + c + C) ^ 3 := by
   have : 0 ≤ 60 * (1 + c + C) ^ 3 - 4 * (c * (12 + 5 * C) + (1 + C) * c ^ 2) := by
     ring_nf; positivity
   linarith
 
-/-- The comparison constant `K = 60 (1 + c + C)³` dominates twice the defect coefficient of the
+/-- The comparison constant $`K = 60 (1 + c + C)^3` dominates twice the defect coefficient of the
 supersolution inequality. -/
 private theorem two_mul_le_comparisonConst (hc : 0 ≤ c) (hC : 0 ≤ C) :
     2 * ((1 + 2 * C) / 4 + c ^ 2 * C + 3 / 2 * c * C) ≤ 60 * (1 + c + C) ^ 3 := by
@@ -541,14 +565,14 @@ private theorem two_mul_le_comparisonConst (hc : 0 ≤ c) (hC : 0 ≤ C) :
     ring_nf; positivity
   linarith
 
-/-- The final defect coefficient `K (1 + 2 C)` is at most `150 (1 + c + C)⁵`. -/
+/-- The final defect coefficient $`K (1 + 2 C)` is at most $`150 (1 + c + C)^5`. -/
 private theorem comparisonConst_mul_le (hc : 0 ≤ c) (hC : 0 ≤ C) :
     60 * (1 + c + C) ^ 3 * (1 + 2 * C) ≤ 150 * (1 + c + C) ^ 5 := by
   have : 0 ≤ 150 * (1 + c + C) ^ 5 - 60 * (1 + c + C) ^ 3 * (1 + 2 * C) := by
     ring_nf; positivity
   linarith
 
-/-- The final additive constant is at most `150 (1 + c + C)⁵`. -/
+/-- The final additive constant is at most $`150 (1 + c + C)^5`. -/
 private theorem additiveConst_le (hc : 0 ≤ c) (hC : 0 ≤ C) :
     2 * (c * (2 + 2 * C)) + 2 * ((1 + 2 * C) ^ 2 * c ^ 2 * (1 + C) +
       3 / 2 * (1 + 2 * C) * c * (1 + C) + c ^ 2 * C + c * (1 + 5 * C) / 2) +
@@ -559,7 +583,7 @@ private theorem additiveConst_le (hc : 0 ≤ c) (hC : 0 ≤ C) :
     ring_nf; positivity
   linarith
 
-/-- The bound `|β|² ≤ (C / r) w₊ + C / r²` with `r > 0` forces `C ≥ 0`. -/
+/-- The bound $`|\beta|^2 \le (C / r) w_+ + C / r^2` with $`r > 0` forces $`C \ge 0`. -/
 theorem nonneg_of_sq_le_div_mul_max_add_div {r C b w : ℝ} (hr : 0 < r)
     (h : b ^ 2 ≤ C / r * max w 0 + C / r ^ 2) : 0 ≤ C := by
   by_contra! hC
@@ -586,15 +610,17 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {α : (x : M) → A x} {β : (x : M) → B x} {Dα : (x : M) → F₁ x} {Dβ : (x : M) → F₂ x}
   {D2α : (x : M) → S₁ x} {D2β : (x : M) → S₂ x} {c C r : ℝ}
 
-/-- **Taubes's gradient bound `|∇_a α|² + r |∇β|² ≤ C' r w₊ + C'`.** On a closed Riemannian
-manifold, suppose that for `r ≥ 1` the projected Weitzenböck inequalities for `|α|²` and `|β|²`
-and their once differentiated versions for `|∇_a α|²` and `|∇β|²` hold everywhere with constant
-`c ≥ 0`, and that `|α|² + |β|² ≤ 1 + C / r` and `|β|² ≤ (C / r) w₊ + C / r²`, where
-`w₊ = max (1 - |α|²) 0`. Then everywhere
+/-- *Taubes's gradient bound $`|\nabla_a \alpha|^2 + r |\nabla\beta|^2 \le C' r w_+ + C'`.* On a
+closed Riemannian manifold, suppose that for $`r \ge 1` the projected Weitzenböck inequalities for
+$`|\alpha|^2` and $`|\beta|^2` and their once differentiated versions for $`|\nabla_a \alpha|^2` and
+$`|\nabla\beta|^2` hold everywhere with constant $`c \ge 0`, and that
+$`|\alpha|^2 + |\beta|^2 \le 1 + C / r` and $`|\beta|^2 \le (C / r) w_+ + C / r^2`, where
+$`w_+ = \max(1 - |\alpha|^2, 0)`. Then everywhere
 
-`|∇_a α|² + r |∇β|² ≤ C' r w₊ + C'`,  `C' = 150 (1 + c + C)⁵`.
+$`|\nabla_a \alpha|^2 + r |\nabla\beta|^2 \le C' r w_+ + C'`,  $`C' = 150 (1 + c + C)^5`.
 
-The constant depends only on `c` and `C`, not on `r`, the manifold or the solution. -/
+The constant depends only on {lean}`c` and {lean}`C`, not on {lean}`r`, the manifold or the
+solution. -/
 theorem norm_sq_add_mul_norm_sq_le (hc : 0 ≤ c) (hr : 1 ≤ r)
     (hα₂ : ContMDiff I 𝓘(ℝ) 2 fun x ↦ ‖α x‖ ^ 2) (hβ₂ : ContMDiff I 𝓘(ℝ) 2 fun x ↦ ‖β x‖ ^ 2)
     (hDα₂ : ContMDiff I 𝓘(ℝ) 2 fun x ↦ ‖Dα x‖ ^ 2)

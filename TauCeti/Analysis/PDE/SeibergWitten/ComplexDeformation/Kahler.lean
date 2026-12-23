@@ -12,90 +12,99 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Nijenhuis
 import TauCeti.Geometry.Manifold.Riemannian.Codifferential.AlmostKahler
 import TauCeti.Geometry.Symplectic.Finrank
 import TauCeti.LinearAlgebra.ExteriorPower.Square
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Taubes's complex-linear deformation operator on a Kähler surface
 
-On an oriented Riemannian four-manifold with a compatible almost complex structure `J`, Taubes's
-complex-linear operator `δ_ω = (δ₀ - J′ δ₀ J₁) / 2`
-(`TauCeti.SeibergWitten.complexDeformationOperator`) is the complex-linear part of the
-Atiyah–Hitchin–Singer operator `δ₀ a = (-d*a, √2 (da)⁺)`
-(`TauCeti.SeibergWitten.asdDeformationOperator`), for `J₁` on one-forms and `J′` on `Ω⁰ × Ω⁺`.
-This file shows that on a Kähler surface nothing is lost: `δ₀` is already complex
-linear, so `δ_ω = δ₀`, and the complex orientation of `δ_ω` is read on the harmonic forms.
+On an oriented Riemannian four-manifold with a compatible almost complex structure $`J`, Taubes's
+complex-linear operator $`\delta_{\omega} = (\delta_0 - J' \delta_0 J_1) / 2`
+({name}`TauCeti.SeibergWitten.complexDeformationOperator`) is the complex-linear part of the
+Atiyah–Hitchin–Singer operator $`\delta_0 a = (-d^* a, \sqrt{2} (da)^+)`
+({name}`TauCeti.SeibergWitten.asdDeformationOperator`), for $`J_1` on one-forms and $`J'` on
+$`\Omega^0 \times \Omega^+`. This file shows that on a Kähler surface nothing is lost: $`\delta_0`
+is already complex linear, so $`\delta_{\omega} = \delta_0`, and the complex orientation of
+$`\delta_{\omega}` is read on the harmonic forms.
 
-**`δ₀` is complex linear.** Let the Kähler form `ω` be closed and the Nijenhuis tensor `N_J`
-vanish. At a point, put `β = da` and `γ = d(J₁ a)` for a one-form `a`.
+*$`\delta_0` is complex linear.* Let the Kähler form $`\omega` be closed and the Nijenhuis tensor
+$`N_J` vanish. At a point, put $`\beta = da` and $`\gamma = d(J_1 a)` for a one-form $`a`.
 
-* The codifferential is `d*a = -⟨ω, d(J₁ a)⟩` when `ω` is closed
-  (`TauCeti.SmoothAlmostComplexStructure.IsCompatibleOrientation.`
-  `codifferential_eq_neg_innerZeroForm`),
-  so `δ₀ a = (⟨ω, γ⟩, √2 β⁺)` and `δ₀ (J₁ a) = (-⟨ω, β⟩, √2 γ⁺)`.
-* The `J`-anti-invariant part of `γ` is `-β(J ·, ·)`, up to the Nijenhuis tensor
-  (`TauCeti.SmoothAlmostComplexStructure.mextDeriv_covectorComplexStructure_sub_add_eq_nijenhuis`):
-  `γ(u, w) - γ(J u, J w) + β(J u, w) + β(u, J w) = (J₁ a)(N_J(u, w))`. When `N_J = 0` this says
-  `D_J (2 β + D_J γ) = 0` for the derivation `D_J` of `J` on two-vectors
-  (`TauCeti.SeibergWitten.lieMap_two_smul_add_lieMap_mextDeriv_covectorComplexStructure_eq_zero`).
-* Under that condition `J′ (⟨ω, γ⟩, √2 β⁺) = (-⟨ω, β⟩, √2 γ⁺)`
-  (`TauCeti.SeibergWitten.deformationComplexStructure_inner_kahlerForm_of_lieMap_eq_zero`).
+* The codifferential is $`d\cdot a = -\langle\omega, d(J_1(a))\rangle` when $`\omega` is closed
+  ({name}`TauCeti.SmoothAlmostComplexStructure.IsCompatibleOrientation`.
+  {name (full := TauCeti.SmoothAlmostComplexStructure.IsCompatibleOrientation.codifferential_eq_neg_innerZeroForm)}`codifferential_eq_neg_innerZeroForm`),
+  so $`\delta_0 a = (\langle\omega, \gamma\rangle, \sqrt{2} \beta^+)` and
+  $`\delta_0 (J_1 a) = (-\langle\omega, \beta\rangle, \sqrt{2} \gamma^+)`.
+* The $`J`-anti-invariant part of $`\gamma` is $`-\beta(J \cdot, \cdot)`, up to the Nijenhuis tensor
+  ({name}`TauCeti.SmoothAlmostComplexStructure.mextDeriv_covectorComplexStructure_sub_add_eq_nijenhuis`):
+  $`\gamma(u, w) - \gamma(J u, J w) + \beta(J u, w) + \beta(u, J w) = (J_1 a)(N_J(u, w))`. When
+  $`N_J = 0` this says $`D_J (2 \beta + D_J \gamma) = 0` for the derivation $`D_J` of $`J` on
+  two-vectors
+  ({forward}`TauCeti.SeibergWitten.lieMap_two_smul_add_lieMap_mextDeriv_covectorComplexStructure_eq_zero`).
+* Under that condition
+  $`J' (\langle\omega, \gamma\rangle, \sqrt{2} \beta^+) = (-\langle\omega, \beta\rangle, \sqrt{2} \gamma^+)`
+  ({name}`TauCeti.SeibergWitten.deformationComplexStructure_inner_kahlerForm_of_lieMap_eq_zero`).
 
-Hence `δ₀ (J₁ a) = J′ (δ₀ a)`
-(`TauCeti.SeibergWitten.asdDeformationOperator_covectorComplexStructure`), `δ_ω = δ₀`
-(`TauCeti.SeibergWitten.complexDeformationOperator_eq_asdDeformationOperator`) and the homotopy
-`δ_t` from `δ₀` to `δ_ω` is constant
-(`TauCeti.SeibergWitten.deformationHomotopy_eq_asdDeformationOperator`).
+Hence $`\delta_0 (J_1 a) = J' (\delta_0 a)`
+({forward}`TauCeti.SeibergWitten.asdDeformationOperator_covectorComplexStructure`),
+$`\delta_{\omega} = \delta_0`
+({forward}`TauCeti.SeibergWitten.complexDeformationOperator_eq_asdDeformationOperator`) and the
+homotopy $`\delta_t` from $`\delta_0` to $`\delta_{\omega}` is constant
+({forward}`TauCeti.SeibergWitten.deformationHomotopy_eq_asdDeformationOperator`).
 
-**The harmonic model.** On a closed manifold the formal adjoint of `δ₀` for the Gram inner products
-is unique (`TauCeti.SeibergWitten.IsGramFormalAdjoint.unique`), so also `δ_ω* = δ₀*`
-(`TauCeti.SeibergWitten.complexDeformationFormalAdjoint_eq_asdDeformationFormalAdjoint`). The kernel
-of `δ_ω` is then the space `H¹` of harmonic one-forms and the kernel of `δ_ω*` the space
-`H⁰ × H⁺` of harmonic functions and harmonic self-dual two-forms
-(`TauCeti.SeibergWitten.ker_complexDeformationOperator_eq_harmonicForms`,
-`TauCeti.SeibergWitten.ker_complexDeformationFormalAdjoint_eq_prod_harmonicForms`). These are the
-spaces in which the Kähler calibration of the complex orientation of `δ_ω`
-(`isComplexPositiveDetLine_complexDeformationOperator_detLineEquivOfIsCompl_ker_symm_tmul`, in
-`TauCeti.SeibergWitten`) reads its frames.
+*The harmonic model.* On a closed manifold the formal adjoint of $`\delta_0` for the Gram inner
+products is unique ({name}`TauCeti.SeibergWitten.IsGramFormalAdjoint.unique`), so also
+$`\delta_{\omega}^* = \delta_0^*`
+({forward}`TauCeti.SeibergWitten.complexDeformationFormalAdjoint_eq_asdDeformationFormalAdjoint`).
+The kernel of $`\delta_{\omega}` is then the space $`H^1` of harmonic one-forms and the kernel of
+$`\delta_{\omega}^*` the space $`H^0 \times H^+` of harmonic functions and harmonic self-dual
+two-forms ({forward}`TauCeti.SeibergWitten.ker_complexDeformationOperator_eq_harmonicForms`,
+{forward}`TauCeti.SeibergWitten.ker_complexDeformationFormalAdjoint_eq_prod_harmonicForms`). These
+are the spaces in which the Kähler calibration of the complex orientation of $`\delta_{\omega}`
+({name (full := TauCeti.SeibergWitten.isComplexPositiveDetLine_complexDeformationOperator_detLineEquivOfIsCompl_ker_symm_tmul)}`isComplexPositiveDetLine_complexDeformationOperator_detLineEquivOfIsCompl_ker_symm_tmul`,
+in the namespace TauCeti.SeibergWitten) reads its frames.
 
-**Parity.** For every compatible `J`, the kernels of `δ_ω` and `δ_ω*` are stable under the complex
-structures `J₁` and `J′`, so they have even dimension
-(`TauCeti.SeibergWitten.even_finrank_ker_complexDeformationOperator`,
-`TauCeti.SeibergWitten.even_finrank_ker_complexDeformationFormalAdjoint`), as the calibration's
-rank hypotheses require. On a closed Kähler surface this gives the classical parities of its Betti
-numbers: `b₁` is even
-(`TauCeti.SeibergWitten.even_finrank_deRhamCohomology_one_of_nijenhuis_eq_zero`) and, on a
-connected one, `b₂⁺` is odd
-(`TauCeti.SeibergWitten.`
-`odd_finrank_comap_subtype_selfDualForms_harmonicForms_of_nijenhuis_eq_zero`).
+*Parity.* For every compatible $`J`, the kernels of $`\delta_{\omega}` and $`\delta_{\omega}^*` are
+stable under the complex structures $`J_1` and $`J'`, so they have even dimension
+({forward}`TauCeti.SeibergWitten.even_finrank_ker_complexDeformationOperator`,
+{forward}`TauCeti.SeibergWitten.even_finrank_ker_complexDeformationFormalAdjoint`), as the
+calibration's rank hypotheses require. On a closed Kähler surface this gives the classical parities
+of its Betti numbers: $`b_1` is even
+({forward}`TauCeti.SeibergWitten.even_finrank_deRhamCohomology_one_of_nijenhuis_eq_zero`) and, on a
+connected one, $`b_2^+` is odd (in the namespace TauCeti.SeibergWitten:
+{forward (full := TauCeti.SeibergWitten.odd_finrank_comap_subtype_selfDualForms_harmonicForms_of_nijenhuis_eq_zero)}`odd_finrank_comap_subtype_selfDualForms_harmonicForms_of_nijenhuis_eq_zero`).
 
 ## Main results
 
-* `TauCeti.SeibergWitten.asdDeformationOperator_covectorComplexStructure`,
-  `TauCeti.SeibergWitten.isComplexLinearMap_asdDeformationOperator`: `δ₀` is complex linear on a
-  Kähler surface.
-* `TauCeti.SeibergWitten.complexDeformationOperator_eq_asdDeformationOperator`: `δ_ω = δ₀`.
-* `TauCeti.SeibergWitten.complexDeformationFormalAdjoint_eq_asdDeformationFormalAdjoint`:
-  `δ_ω* = δ₀*` on a closed Kähler surface.
-* `TauCeti.SeibergWitten.ker_complexDeformationOperator_eq_harmonicForms`,
-  `TauCeti.SeibergWitten.finrank_ker_complexDeformationOperator`,
-  `TauCeti.SeibergWitten.ker_complexDeformationFormalAdjoint_eq_prod_harmonicForms`: the kernels of
-  `δ_ω` and `δ_ω*` are `H¹` and `H⁰ × H⁺`.
-* `TauCeti.SeibergWitten.even_finrank_ker_complexDeformationOperator`,
-  `TauCeti.SeibergWitten.even_finrank_ker_complexDeformationFormalAdjoint`: the kernels of `δ_ω` and
-  `δ_ω*` have even dimension.
-* `TauCeti.SeibergWitten.even_finrank_deRhamCohomology_one_of_nijenhuis_eq_zero`,
-  `TauCeti.SeibergWitten.`
-  `odd_finrank_comap_subtype_selfDualForms_harmonicForms_of_nijenhuis_eq_zero`: on a closed Kähler
-  surface `b₁` is even and, if it is connected, `b₂⁺` is odd.
+* {forward}`TauCeti.SeibergWitten.asdDeformationOperator_covectorComplexStructure`,
+  {forward}`TauCeti.SeibergWitten.isComplexLinearMap_asdDeformationOperator`: $`\delta_0` is complex
+  linear on a Kähler surface.
+* {forward}`TauCeti.SeibergWitten.complexDeformationOperator_eq_asdDeformationOperator`:
+  $`\delta_{\omega} = \delta_0`.
+* {forward}`TauCeti.SeibergWitten.complexDeformationFormalAdjoint_eq_asdDeformationFormalAdjoint`:
+  $`\delta_{\omega}^* = \delta_0^*` on a closed Kähler surface.
+* {forward}`TauCeti.SeibergWitten.ker_complexDeformationOperator_eq_harmonicForms`,
+  {forward}`TauCeti.SeibergWitten.finrank_ker_complexDeformationOperator`,
+  {forward}`TauCeti.SeibergWitten.ker_complexDeformationFormalAdjoint_eq_prod_harmonicForms`: the
+  kernels of $`\delta_{\omega}` and $`\delta_{\omega}^*` are $`H^1` and $`H^0 \times H^+`.
+* {forward}`TauCeti.SeibergWitten.even_finrank_ker_complexDeformationOperator`,
+  {forward}`TauCeti.SeibergWitten.even_finrank_ker_complexDeformationFormalAdjoint`: the kernels of
+  $`\delta_{\omega}` and $`\delta_{\omega}^*` have even dimension.
+* {forward}`TauCeti.SeibergWitten.even_finrank_deRhamCohomology_one_of_nijenhuis_eq_zero`, in the
+  namespace TauCeti.SeibergWitten:
+  {forward (full := TauCeti.SeibergWitten.odd_finrank_comap_subtype_selfDualForms_harmonicForms_of_nijenhuis_eq_zero)}`odd_finrank_comap_subtype_selfDualForms_harmonicForms_of_nijenhuis_eq_zero`:
+  on a closed Kähler surface $`b_1` is even and, if it is connected, $`b_2^+` is odd.
 
 ## References
 
-* C. H. Taubes, *GR = SW: Counting curves and connections*, J. Differential Geom. 52 (1999),
+* C. H. Taubes, _GR = SW: Counting curves and connections_, J. Differential Geom. 52 (1999),
   453–609: the complex-linear deformation operator and the canonical homology orientation.
-* S. K. Donaldson and P. B. Kronheimer, *The Geometry of Four-Manifolds*, Oxford University Press,
+* S. K. Donaldson and P. B. Kronheimer, _The Geometry of Four-Manifolds_, Oxford University Press,
   1990, §7.1.6: on a Kähler surface the deformation complex is the Dolbeault complex, and the
   orientation of its determinant line.
-* W. Barth, K. Hulek, C. Peters and A. Van de Ven, *Compact Complex Surfaces*, 2nd ed., Springer,
-  2004, Theorem IV.2.7: `b₁` is even and `b₂⁺ = 2 p_g + 1` on a compact Kähler surface.
+* W. Barth, K. Hulek, C. Peters and A. Van de Ven, _Compact Complex Surfaces_, 2nd ed., Springer,
+  2004, Theorem IV.2.7: $`b_1` is even and $`b_2^+ = 2 p_g + 1` on a compact Kähler surface.
 -/
 
 public section
@@ -105,7 +114,7 @@ open scoped Manifold ContDiff RealInnerProductSpace
 
 namespace TauCeti.SeibergWitten
 
-/-! ### `δ₀` is complex linear on a Kähler surface -/
+/-! ### $`\delta_0` is complex linear on a Kähler surface -/
 
 section Operator
 
@@ -117,11 +126,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {o : Manifold.Orientation I M (Fin (2 + 2))} {J : SmoothAlmostComplexStructure I M}
 
 omit [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] in
-/-- **The first jets of `a` and `J₁ a` at an integrable point.** If the Nijenhuis tensor of a
-fibrewise orthogonal `J` vanishes, then at every point the two-vectors `β = da` and
-`γ = d(J₁ a)` of a smooth one-form `a` satisfy `D_J (2 β + D_J γ) = 0`, where `D_J` is the
-derivation of `J` on two-vectors: this is
-`γ(u, w) - γ(J u, J w) + β(J u, w) + β(u, J w) = 0`. -/
+/-- *The first jets of {lean}`a` and $`J_1 a` at an integrable point.* If the Nijenhuis tensor of a
+fibrewise orthogonal {lean}`J` vanishes, then at every point the two-vectors $`\beta = da` and
+$`\gamma = d(J_1 a)` of a smooth one-form {lean}`a` satisfy $`D_J (2 \beta + D_J \gamma) = 0`, where
+$`D_J` is the derivation of {lean}`J` on two-vectors: this is
+$`\gamma(u, w) - \gamma(J u, J w) + \beta(J u, w) + \beta(u, J w) = 0`. -/
 theorem lieMap_two_smul_add_lieMap_mextDeriv_covectorComplexStructure_eq_zero
     (hJ : ∀ (x : M) (u w : TangentSpace I x), ⟪J x u, J x w⟫ = ⟪u, w⟫) (hN : J.nijenhuis = 0)
     (a : SmoothForm I M ℝ 1) (x : M) :
@@ -157,8 +166,9 @@ variable (hJo : J.IsCompatibleOrientation o)
   (hω : mextDerivₗ I 2 (J.kahlerTwoForm hJo.inner_apply_apply) = 0)
 include hω
 
-/-- **The values of `δ₀ a` at a point**, when the Kähler form is closed: `δ₀ a` is
-`(⟨ω, γ⟩, √2 β⁺)` with `β = da` and `γ = d(J₁ a)` read as two-vectors and `β⁺ = (β + ⋆β) / 2`. -/
+/-- *The values of $`\delta_0 a` at a point*, when the Kähler form is closed: $`\delta_0 a` is
+$`(\langle\omega, \gamma\rangle, \sqrt{2} \beta^+)` with $`\beta = da` and $`\gamma = d(J_1 a)` read
+as two-vectors and $`\beta^+ = (\beta + \star\beta) / 2`. -/
 private theorem asdDeformationOperator_apply_eq (a : SmoothForm I M ℝ 1) (x : M) :
     (letI := o.fact_finrank_tangentSpace x
      ((asdDeformationOperator o a).1.val x 0,
@@ -180,9 +190,9 @@ private theorem asdDeformationOperator_apply_eq (a : SmoothForm I M ℝ 1) (x : 
   · rw [coe_asdDeformationOperator_apply_snd, Submodule.coe_smul, Pi.smul_apply, map_smul,
       SmoothForm.alternatingFormEquiv_symm_selfDualPart]
 
-/-- **`δ₀` is complex linear on a Kähler surface.** On an oriented Riemannian four-manifold with a
-compatible almost complex structure `J` whose Kähler form is closed and whose Nijenhuis tensor
-vanishes, `δ₀ (J₁ a) = J′ (δ₀ a)` for every smooth one-form `a`. -/
+/-- *$`\delta_0` is complex linear on a Kähler surface.* On an oriented Riemannian four-manifold
+with a compatible almost complex structure {lean}`J` whose Kähler form is closed and whose Nijenhuis
+tensor vanishes, $`\delta_0 (J_1 a) = J' (\delta_0 a)` for every smooth one-form {lean}`a`. -/
 theorem asdDeformationOperator_covectorComplexStructure (hN : J.nijenhuis = 0)
     (a : SmoothForm I M ℝ 1) :
     asdDeformationOperator o (J.covectorComplexStructure a) =
@@ -202,16 +212,16 @@ theorem asdDeformationOperator_covectorComplexStructure (hN : J.nijenhuis = 0)
     (lieMap_two_smul_add_lieMap_mextDeriv_covectorComplexStructure_eq_zero
       hJo.inner_apply_apply hN a x)).symm
 
-/-- **`δ₀` is complex linear on a Kähler surface**, for `J₁` on one-forms and `J′` on
-`Ω⁰ × Ω⁺`. -/
+/-- *$`\delta_0` is complex linear on a Kähler surface*, for $`J_1` on one-forms and $`J'` on
+$`\Omega^0 \times \Omega^+`. -/
 theorem isComplexLinearMap_asdDeformationOperator (hN : J.nijenhuis = 0) :
     IsComplexLinearMap J.covectorComplexStructure (deformationTargetComplexStructure o J hJo)
       (asdDeformationOperator o) :=
   (isComplexLinearMap_iff_apply _ _ _).2 (asdDeformationOperator_covectorComplexStructure hJo hω hN)
 
-/-- **Taubes's operator is the Atiyah–Hitchin–Singer operator on a Kähler surface**: `δ_ω = δ₀`
-when the Kähler form is closed and the Nijenhuis tensor vanishes, since `δ₀` is its own
-complex-linear part. -/
+/-- *Taubes's operator is the Atiyah–Hitchin–Singer operator on a Kähler surface*:
+$`\delta_{\omega} = \delta_0` when the Kähler form is closed and the Nijenhuis tensor vanishes,
+since $`\delta_0` is its own complex-linear part. -/
 theorem complexDeformationOperator_eq_asdDeformationOperator (hN : J.nijenhuis = 0) :
     complexDeformationOperator o J hJo = asdDeformationOperator o := by
   refine LinearMap.ext fun a ↦ ?_
@@ -219,8 +229,8 @@ theorem complexDeformationOperator_eq_asdDeformationOperator (hN : J.nijenhuis =
     AlmostComplexStructure.apply_apply]
   module
 
-/-- **The homotopy from `δ₀` to `δ_ω` is constant on a Kähler surface**: `δ_t = δ₀` for every
-`t`. -/
+/-- *The homotopy from $`\delta_0` to $`\delta_{\omega}` is constant on a Kähler surface*:
+$`\delta_t = \delta_0` for every {lean}`t`. -/
 theorem deformationHomotopy_eq_asdDeformationOperator (hN : J.nijenhuis = 0) (t : ℝ) :
     deformationHomotopy o J hJo t = asdDeformationOperator o := by
   refine LinearMap.ext fun a ↦ ?_
@@ -229,7 +239,7 @@ theorem deformationHomotopy_eq_asdDeformationOperator (hN : J.nijenhuis = 0) (t 
 
 end Operator
 
-/-! ### The kernels of `δ_ω` and `δ_ω*` have even dimension -/
+/-! ### The kernels of $`\delta_{\omega}` and $`\delta_{\omega}^*` have even dimension -/
 
 section Parity
 
@@ -241,16 +251,16 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   (o : Manifold.Orientation I M (Fin (2 + 2))) (J : SmoothAlmostComplexStructure I M)
   (hJo : J.IsCompatibleOrientation o)
 
-/-- **The kernel of `δ_ω` has even dimension**: it is stable under the complex structure `J₁`
-of one-forms, since `δ_ω` is complex linear. -/
+/-- *The kernel of $`\delta_{\omega}` has even dimension*: it is stable under the complex structure
+$`J_1` of one-forms, since $`\delta_{\omega}` is complex linear. -/
 theorem even_finrank_ker_complexDeformationOperator :
     Even (finrank ℝ (ker (complexDeformationOperator o J hJo))) :=
   (J.covectorComplexStructure.restrict _ fun _ hx ↦
     (isComplexLinearMap_complexDeformationOperator o J hJo).apply_apply_eq_zero_of_apply_eq_zero
       hx).even_finrank_real
 
-/-- **The kernel of `δ_ω*` has even dimension**: it is stable under the complex structure `J′`
-of `Ω⁰ × Ω⁺`, since `δ_ω*` is complex linear. -/
+/-- *The kernel of $`\delta_{\omega}^*` has even dimension*: it is stable under the complex
+structure $`J'` of $`\Omega^0 \times \Omega^+`, since $`\delta_{\omega}^*` is complex linear. -/
 theorem even_finrank_ker_complexDeformationFormalAdjoint :
     Even (finrank ℝ (ker (complexDeformationFormalAdjoint o J hJo))) :=
   ((deformationTargetComplexStructure o J hJo).restrict _ fun _ hp ↦
@@ -275,8 +285,9 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   (hN : J.nijenhuis = 0)
 include hω hN
 
-/-- **`δ_ω* = δ₀*` on a closed Kähler surface.** Both are formal adjoints of `δ_ω = δ₀` for the
-Gram inner products of forms, and such an adjoint is unique. -/
+/-- *$`\delta_{\omega}^* = \delta_0^*` on a closed Kähler surface.* Both are formal adjoints of
+$`\delta_{\omega} = \delta_0` for the Gram inner products of forms, and such an adjoint is unique.
+-/
 theorem complexDeformationFormalAdjoint_eq_asdDeformationFormalAdjoint :
     complexDeformationFormalAdjoint o J hJo = asdDeformationFormalAdjoint o := by
   have h := isGramFormalAdjoint_deformationHomotopyFormalAdjoint o J hJo 1
@@ -285,7 +296,7 @@ theorem complexDeformationFormalAdjoint_eq_asdDeformationFormalAdjoint :
   exact h.unique (isGramFormalAdjoint_iff.2
     (integralTopForm_inner_asdDeformationOperator_eq_inner_asdDeformationFormalAdjoint o))
 
-/-- **The kernel of `δ_ω` is `H¹` on a closed Kähler surface**: the closed and coclosed
+/-- *The kernel of $`\delta_{\omega}` is $`H^1` on a closed Kähler surface*: the closed and coclosed
 one-forms. -/
 theorem ker_complexDeformationOperator_eq_harmonicForms :
     ker (complexDeformationOperator o J hJo) =
@@ -293,15 +304,15 @@ theorem ker_complexDeformationOperator_eq_harmonicForms :
   rw [complexDeformationOperator_eq_asdDeformationOperator hJo hω hN,
     ker_asdDeformationOperator_eq_harmonicForms]
 
-/-- **The kernel of `δ_ω` has dimension `b₁` on a closed Kähler surface.** -/
+/-- *The kernel of $`\delta_{\omega}` has dimension $`b_1` on a closed Kähler surface.* -/
 theorem finrank_ker_complexDeformationOperator :
     finrank ℝ (ker (complexDeformationOperator o J hJo)) =
       finrank ℝ (deRhamCohomology 𝓘(ℝ, CoordinateSpace n) M 1) := by
   rw [complexDeformationOperator_eq_asdDeformationOperator hJo hω hN,
     finrank_ker_asdDeformationOperator]
 
-/-- **The kernel of `δ_ω*` is `H⁰ × H⁺` on a closed Kähler surface**: the pairs of a harmonic
-function and a harmonic self-dual two-form. -/
+/-- *The kernel of $`\delta_{\omega}^*` is $`H^0 \times H^+` on a closed Kähler surface*: the pairs
+of a harmonic function and a harmonic self-dual two-form. -/
 theorem ker_complexDeformationFormalAdjoint_eq_prod_harmonicForms :
     ker (complexDeformationFormalAdjoint o J hJo) =
       (harmonicForms o (show 0 + (2 + 2) = 2 + 2 from rfl)).prod
@@ -310,15 +321,15 @@ theorem ker_complexDeformationFormalAdjoint_eq_prod_harmonicForms :
   rw [complexDeformationFormalAdjoint_eq_asdDeformationFormalAdjoint hJo hω hN,
     ker_asdDeformationFormalAdjoint_eq_prod_harmonicForms]
 
-/-- **The first Betti number of a closed Kähler surface is even.** -/
+/-- *The first Betti number of a closed Kähler surface is even.* -/
 theorem even_finrank_deRhamCohomology_one_of_nijenhuis_eq_zero :
     Even (finrank ℝ (deRhamCohomology 𝓘(ℝ, CoordinateSpace n) M 1)) := by
   rw [← finrank_ker_complexDeformationOperator hJo hω hN]
   exact even_finrank_ker_complexDeformationOperator o J hJo
 
-/-- **`b₂⁺` is odd on a connected closed Kähler surface**: the harmonic self-dual two-forms have
-odd dimension. Indeed `H⁰ × H⁺` is the kernel of `δ_ω*`, which is complex, so `b₀ + b₂⁺` is even,
-and `b₀ = 1`. -/
+/-- *$`b_2^+` is odd on a connected closed Kähler surface*: the harmonic self-dual two-forms have
+odd dimension. Indeed $`H^0 \times H^+` is the kernel of $`\delta_{\omega}^*`, which is complex, so
+$`b_0 + b_2^+` is even, and $`b_0 = 1`. -/
 theorem odd_finrank_comap_subtype_selfDualForms_harmonicForms_of_nijenhuis_eq_zero
     [ConnectedSpace M] :
     Odd (finrank ℝ ((harmonicForms o (show 2 + 2 = 2 + 2 from rfl)).comap

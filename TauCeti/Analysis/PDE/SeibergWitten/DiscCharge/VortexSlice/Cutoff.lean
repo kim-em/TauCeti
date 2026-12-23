@@ -14,63 +14,73 @@ import TauCeti.Analysis.Complex.Polynomial.ProdSub
 import TauCeti.Analysis.PDE.Vortex.ModulusBound
 import TauCeti.MeasureTheory.Integral.Dilation
 import TauCeti.RingTheory.Polynomial.PrescribedPowerSums
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dilated plane vortices as model slices of the cutoff current
 
-Let `x` be a smooth framed degree-`m` plane vortex with zero divisor `D`, and `Θ` its cutoff current
-(`TauCeti.Analysis.PDE.Vortex.CutoffCurrent`). In Taubes's analysis of Seiberg–Witten solutions near
-a pseudoholomorphic curve, the slices of the cutoff current along the dilated normal discs of the
-curve are compared with plane vortices dilated by the ratio `ε` of the vortex scale to the normal
-size of the zero set. This file shows that the dilated cutoff-current slice of a vortex is an exact
-model slice: its slice density (`TauCeti.SeibergWitten.vortexCutoffSliceDensity`, the slice density
-`TauCeti.SeibergWitten.sliceDensity` of `Θ` along `W ↦ ε⁻¹ W`), equal to `Θ_{W / ε}(1, i) / ε²`
-(`TauCeti.SeibergWitten.vortexCutoffSliceDensity_smul`), has no negative part, and on a disc `B_R`
-containing the dilated zeros with room to spare its moments are exactly the power sums of `ε D`.
-Its Newton polynomial is therefore `∏_{a ∈ D} (W - ε a)` and its Newton variance is `O(ε²)`,
-uniformly over all vortices of degree `m` and all cutoffs with a given threshold.
+Let $`x` be a smooth framed degree-$`m` plane vortex with zero divisor $`D`, and $`\Theta` its
+cutoff current ({module}`TauCeti.Analysis.PDE.Vortex.CutoffCurrent`). In Taubes's analysis of
+Seiberg–Witten solutions near a pseudoholomorphic curve, the slices of the cutoff current along the
+dilated normal discs of the curve are compared with plane vortices dilated by the ratio
+$`\varepsilon` of the vortex scale to the normal size of the zero set. This file shows that the
+dilated cutoff-current slice of a vortex is an exact model slice: its slice density
+({forward}`TauCeti.SeibergWitten.vortexCutoffSliceDensity`, the slice density
+{name}`TauCeti.SeibergWitten.sliceDensity` of $`\Theta` along $`W \mapsto \varepsilon^{-1} W`),
+equal to $`\Theta_{W / \varepsilon}(1, i) / \varepsilon^2`
+({forward}`TauCeti.SeibergWitten.vortexCutoffSliceDensity_smul`), has no negative part, and on a
+disc $`B_R` containing the dilated zeros with room to spare its moments are exactly the power sums
+of $`\varepsilon D`. Its Newton polynomial is therefore $`\prod_{a \in D} (W - \varepsilon a)` and
+its Newton variance is $`O(\varepsilon^2)`, uniformly over all vortices of degree $`m` and all
+cutoffs with a given threshold.
 
-The flux model of `TauCeti.Analysis.PDE.SeibergWitten.DiscCharge.VortexSlice.Basic` serves slices
-of the curvature current `i F_a`; the slices of `Θ` differ from those by the exact form
-`d(χ(|α|²) τ)`, whose `L¹` norm does not shrink as `ε → 0`, so they need this model.
+The flux model of {module -checked}`TauCeti.Analysis.PDE.SeibergWitten.DiscCharge.VortexSlice.Basic`
+serves slices of the curvature current $`i F_a`; the slices of $`\Theta` differ from those by the
+exact form $`d(\chi(|\alpha|^2) \tau)`, whose $`L^1` norm does not shrink as $`\varepsilon \to 0`,
+so they need this model.
 
-* **Nonnegativity.** The density is nonnegative because `Θ(1, i)` is
-  (`TauCeti.SeibergWitten.vortexCutoffSliceDensity_nonneg`), so the negative slice measure vanishes
-  (`TauCeti.SeibergWitten.negSliceMeasure_vortexCutoffSliceDensity`).
-* **Support.** A point where `Θ ≠ 0` has `|α|² ≤ c`, hence lies within a distance `ρ`, depending
-  only on `m` and the threshold `c`, of a zero
-  (`TauCeti.Vortex.exists_mem_norm_sub_lt_of_cutoffCurrent_ne_zero`).
-  So once `ε |a| ≤ R₀` for the zeros and `R₀ + ε ρ ≤ R`, the dilated slice lies in `B_R`.
-* **Moments.** Its moments are then the power sums of `ε D`, by the moments of the cutoff current
-  of a vortex (`TauCeti.Vortex.integral_cutoffCurrent_connectionForm_smul_eval_eq`) and a change of
-  variables (`TauCeti.SeibergWitten.exists_moment_vortexCutoffSliceDensity_eq`). In particular
-  its total mass is the number of zeros
-  (`TauCeti.SeibergWitten.measureReal_posSliceMeasure_vortexCutoffSliceDensity`).
-* **Newton variance.** On the support one factor of `∏_{a ∈ D} (W - ε a)` is at most `ε ρ` and the
-  others are bounded, which bounds the Newton variance by `C ε²`
-  (`exists_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_vortexCutoffSliceDensity_le`).
-  Collisions and every separation scale of the zeros are included. As `ε → 0` it therefore tends
-  to zero
-  (`tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_vortexCutoffSliceDensity`).
-* **Total variation.** On every set the normalized total variation of the dilated slice is at
+* *Nonnegativity.* The density is nonnegative because $`\Theta(1, i)` is
+  ({forward}`TauCeti.SeibergWitten.vortexCutoffSliceDensity_nonneg`), so the negative slice measure
+  vanishes ({forward}`TauCeti.SeibergWitten.negSliceMeasure_vortexCutoffSliceDensity`).
+* *Support.* A point where $`\Theta \ne 0` has $`|\alpha|^2 \le c`, hence lies within a distance
+  $`\rho`, depending only on $`m` and the threshold $`c`, of a zero
+  ({name}`TauCeti.Vortex.exists_mem_norm_sub_lt_of_cutoffCurrent_ne_zero`). So once
+  $`\varepsilon |a| \le R_0` for the zeros and $`R_0 + \varepsilon \rho \le R`, the dilated slice
+  lies in $`B_R`.
+* *Moments.* Its moments are then the power sums of $`\varepsilon D`, by the moments of the cutoff
+  current of a vortex ({name}`TauCeti.Vortex.integral_cutoffCurrent_connectionForm_smul_eval_eq`)
+  and a change of variables
+  ({forward}`TauCeti.SeibergWitten.exists_moment_vortexCutoffSliceDensity_eq`). In particular its
+  total mass is the number of zeros
+  ({forward}`TauCeti.SeibergWitten.measureReal_posSliceMeasure_vortexCutoffSliceDensity`).
+* *Newton variance.* On the support one factor of $`\prod_{a \in D} (W - \varepsilon a)` is at most
+  $`\varepsilon \rho` and the others are bounded, which bounds the Newton variance by
+  $`C \varepsilon^2`
+  ({forward (full := TauCeti.SeibergWitten.exists_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_vortexCutoffSliceDensity_le)}`exists_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_vortexCutoffSliceDensity_le`).
+  Collisions and every separation scale of the zeros are included. As $`\varepsilon \to 0` it
+  therefore tends to zero
+  ({forward (full := TauCeti.SeibergWitten.tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_vortexCutoffSliceDensity)}`tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_vortexCutoffSliceDensity`).
+* *Total variation.* On every set the normalized total variation of the dilated slice is at
   most the number of zeros
-  (`TauCeti.SeibergWitten.inv_mul_setIntegral_abs_vortexCutoffSliceDensity_le`).
+  ({forward}`TauCeti.SeibergWitten.inv_mul_setIntegral_abs_vortexCutoffSliceDensity_le`).
 
 Consequently the compact moment lemma
-`exists_forall_abs_setIntegral_mul_sub_sum_roots_le_of_integral_abs_sub_vortexCutoffSliceDensity_le`
-holds for every slice of mass `m` and small negative mass that is close in `L¹` to a dilated
-cutoff-current slice of a vortex at a small scale `ε`.
+{forward (full := TauCeti.SeibergWitten.exists_forall_abs_setIntegral_mul_sub_sum_roots_le_of_integral_abs_sub_vortexCutoffSliceDensity_le)}`exists_forall_abs_setIntegral_mul_sub_sum_roots_le_of_integral_abs_sub_vortexCutoffSliceDensity_le`
+holds for every slice of mass $`m` and small negative mass that is close in $`L^1` to a dilated
+cutoff-current slice of a vortex at a small scale $`\varepsilon`.
 
 ## Main definitions
 
-* `TauCeti.SeibergWitten.vortexCutoffSliceDensity χ x ε`: the cutoff-current slice density of the
-  plane vortex `x` dilated by `ε`.
+* {forward_lean}`TauCeti.SeibergWitten.vortexCutoffSliceDensity χ x ε`: the cutoff-current slice
+  density of the plane vortex $`x` dilated by $`\varepsilon`.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
-* C. H. Taubes, *Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -89,9 +99,10 @@ variable {χ : ℝ → ℝ} {x : ℂ → EuclideanSpace ℝ (Fin 4)} {ε R : ℝ
 
 /-! ### The dilated cutoff-current slice -/
 
-/-- The **cutoff-current slice density of the plane vortex `x` dilated by `ε`**: the slice density
-`TauCeti.SeibergWitten.sliceDensity` of the cutoff current of `x` along the disc `W ↦ ε⁻¹ W`. At
-`W = ε w` it is `Θ_w(1, i) / ε²` (`TauCeti.SeibergWitten.vortexCutoffSliceDensity_smul`). -/
+/-- The *cutoff-current slice density of the plane vortex {lean}`x` dilated by {lean}`ε`*: the slice
+density {name}`TauCeti.SeibergWitten.sliceDensity` of the cutoff current of {lean}`x` along the disc
+$`W \mapsto \varepsilon^{-1} W`. At $`W = \varepsilon w` it is $`\Theta_w(1, i) / \varepsilon^2`
+({forward}`TauCeti.SeibergWitten.vortexCutoffSliceDensity_smul`). -/
 def vortexCutoffSliceDensity (χ : ℝ → ℝ) (x : ℂ → EuclideanSpace ℝ (Fin 4)) (ε : ℝ) : ℂ → ℝ :=
   sliceDensity χ (connectionForm x) (sectionValue x) fun W ↦ ε⁻¹ • W
 
@@ -100,7 +111,8 @@ theorem vortexCutoffSliceDensity_def (χ : ℝ → ℝ) (x : ℂ → EuclideanSp
       sliceDensity χ (connectionForm x) (sectionValue x) fun W ↦ ε⁻¹ • W :=
   (rfl)
 
-/-- At `W`, the density is the cutoff current on `(1, i)` at `ε⁻¹ W` divided by `ε²`. -/
+/-- At {lean}`W`, the density is the cutoff current on $`(1, i)` at $`\varepsilon^{-1} W` divided by
+$`\varepsilon^2`. -/
 theorem vortexCutoffSliceDensity_apply (ε : ℝ) (W : ℂ) :
     vortexCutoffSliceDensity χ x ε W =
       cutoffCurrent χ (connectionForm x) (sectionValue x) (ε⁻¹ • W) ![1, I] / ε ^ 2 := by
@@ -109,8 +121,8 @@ theorem vortexCutoffSliceDensity_apply (ε : ℝ) (W : ℂ) :
     fderiv_fun_id, ContinuousAlternatingMap.compContinuousLinearMap_apply,
     ContinuousLinearMap.coe_id', Function.id_comp]
 
-/-- At the dilated point `ε w`, the density is the cutoff current on `(1, i)` at `w` divided by
-`ε²`. -/
+/-- At the dilated point $`\varepsilon w`, the density is the cutoff current on $`(1, i)` at
+{lean}`w` divided by $`\varepsilon^2`. -/
 theorem vortexCutoffSliceDensity_smul (hε : ε ≠ 0) (w : ℂ) :
     vortexCutoffSliceDensity χ x ε (ε • w) =
       cutoffCurrent χ (connectionForm x) (sectionValue x) w ![1, I] / ε ^ 2 := by
@@ -122,9 +134,9 @@ theorem continuous_vortexCutoffSliceDensity (hx : ContDiff ℝ 2 x) (hχ : ContD
   continuous_sliceDensity (contDiff_sectionValue_of_contDiff hx)
     (contDiff_connectionForm (hx.of_le one_le_two)) hχ hχ₀ (contDiff_id.const_smul ε⁻¹)
 
-/-- The dilated cutoff-current slice density of a vortex with `|α| → 1` at infinity is
-nonnegative, for a nondecreasing differentiable cutoff vanishing near `0` and equal to `1` on
-`(c, ∞)`. -/
+/-- The dilated cutoff-current slice density of a vortex with $`|\alpha| \to 1` at infinity is
+nonnegative, for a nondecreasing differentiable cutoff vanishing near $`0` and equal to $`1` on
+$`(c, \infty)`. -/
 theorem vortexCutoffSliceDensity_nonneg (hx : ContDiff ℝ 2 x) (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1))
     (hχ : Differentiable ℝ χ) (hχ₀ : χ =ᶠ[𝓝 0] 0) (hχm : Monotone χ) {c : ℝ}
@@ -145,8 +157,9 @@ theorem negSliceMeasure_vortexCutoffSliceDensity (hx : ContDiff ℝ 2 x)
     negPart_eq_zero.2 (vortexCutoffSliceDensity_nonneg hx hsol hlim hχ hχ₀ hχm hχ₁ hε W)
   simp [negSliceMeasure_def, h]
 
-/-- Integrals against the dilated density on a disc containing its support are integrals against
-the undilated cutoff current: `∫_{B_R} g_ε(W) h(W) dW = ∫ Θ_w(1, i) h(ε w) dw`. -/
+/-- Integrals against the dilated density on a disc containing its support are integrals against the
+undilated cutoff current:
+$`\int_{B_R} g_\varepsilon(W) h(W) \, dW = \int \Theta_w(1, i) h(\varepsilon w) \, dw`. -/
 private theorem setIntegral_vortexCutoffSliceDensity_smul_eq {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (hε : 0 < ε)
     (hsupp : ∀ w, cutoffCurrent χ (connectionForm x) (sectionValue x) w ![1, I] ≠ 0 →
@@ -174,7 +187,7 @@ private theorem setIntegral_vortexCutoffSliceDensity_smul_eq {E : Type*} [Normed
     simp only [smul_smul, ← hdens w, mul_comm])
 
 /-- Integrals against the positive slice measure of the dilated density, when its support lies in
-`B_R`: `∫ h dμ⁺ = (2π)⁻¹ ∫ Θ_w(1, i) h(ε w) dw`. -/
+$`B_R`: $`\int h \, d\mu^+ = (2\pi)^{-1} \int \Theta_w(1, i) h(\varepsilon w) \, dw`. -/
 private theorem integral_posSliceMeasure_vortexCutoffSliceDensity {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] (hx : ContDiff ℝ 2 x) (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1))
@@ -193,9 +206,9 @@ private theorem integral_posSliceMeasure_vortexCutoffSliceDensity {E : Type*}
     integral_congr_ae (.of_forall hpos), integral_smul,
     setIntegral_vortexCutoffSliceDensity_smul_eq hε hsupp]
 
-/-- **The total mass of a dilated cutoff-current slice.** If the dilated support of the cutoff
-current of a vortex with zero divisor `D` lies in `B_R`, the positive slice measure of its dilated
-density has total mass `|D|`: it is `(2π)⁻¹ ∫ Θ(1, i) = |D|`. -/
+/-- *The total mass of a dilated cutoff-current slice.* If the dilated support of the cutoff current
+of a vortex with zero divisor {lean}`D` lies in $`B_R`, the positive slice measure of its dilated
+density has total mass $`|D|`: it is $`(2\pi)^{-1} \int \Theta(1, i) = |D|`. -/
 theorem measureReal_posSliceMeasure_vortexCutoffSliceDensity (hx : ContDiff ℝ 2 x)
     (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1)) {D : Multiset ℂ}
@@ -211,8 +224,9 @@ theorem measureReal_posSliceMeasure_vortexCutoffSliceDensity (hx : ContDiff ℝ 
   rw [h, integral_cutoffCurrent_connectionForm_apply_one_I hx hsol hlim hD hχ hχ₀ hc hχ₁]
   field_simp
 
-/-- With `ρ = √(m (16 m + 1) / (1 - c))`, for dilations `0 ≤ ε ≤ (R - R₀) / (ρ + 1)` the
-dilated cutoff-current slice of a vortex whose dilated zeros lie in `B_{R₀}` lies in `B_R`. -/
+/-- With $`\rho = \sqrt{m (16 m + 1) / (1 - c)}`, for dilations
+$`0 \le \varepsilon \le (R - R_0) / (\rho + 1)` the dilated cutoff-current slice of a vortex whose
+dilated zeros lie in $`B_{R_0}` lies in $`B_R`. -/
 private theorem smul_mem_closedBall_of_cutoffCurrent_ne_zero (hx : ContDiff ℝ ∞ x)
     (hsol : ∀ z, equation x z = 0) {m : ℕ}
     (hframe : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1))
@@ -229,7 +243,7 @@ private theorem smul_mem_closedBall_of_cutoffCurrent_ne_zero (hx : ContDiff ℝ 
   nlinarith [hRD a ha, mul_le_mul_of_nonneg_left hwa.le hε]
 
 /-- The moments of the dilated cutoff-current slice of a vortex whose dilated support lies in
-`B_R` are the power sums of `ε D`. -/
+$`B_R` are the power sums of $`\varepsilon D`. -/
 private theorem moment_vortexCutoffSliceDensity_eq (hx : ContDiff ℝ ∞ x)
     (hsol : ∀ z, equation x z = 0) {m : ℕ}
     (hframe : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1))
@@ -256,13 +270,16 @@ private theorem moment_vortexCutoffSliceDensity_eq (hx : ContDiff ℝ ∞ x)
   rw [inv_mul_cancel₀ (mul_ne_zero two_ne_zero (Complex.ofReal_ne_zero.2 Real.pi_ne_zero)),
     one_mul]
 
-/-- **The moments of a dilated cutoff-current slice.** For every degree `m`, radii `R₀ < R` and
-threshold `c < 1` there is `ε₀ > 0` with the following property. Let `x` be a smooth plane vortex
-with the degree-`m` end framing and zero divisor `D`, let `χ` be a `C¹` cutoff vanishing near `0`
-and equal to `1` on `(c, ∞)`, and let `0 < ε ≤ ε₀` with `ε |a| ≤ R₀` for every zero `a`. Then the
-moments of the dilated cutoff-current slice on the closed disc of radius `R` are the power sums of
-the dilated zeros: `∫ Wᵏ dμ⁺ - ∫ Wᵏ dμ⁻ = ∑_{a ∈ D} (ε a)ᵏ` for every `k`. In particular its
-total mass is `m`. The threshold `ε₀` depends only on `m`, `R₀`, `R` and `c`. -/
+/-- *The moments of a dilated cutoff-current slice.* For every degree {lean}`m`, radii $`R_0 < R`
+and threshold $`c < 1` there is $`\varepsilon_0 > 0` with the following property. Let $`x` be a
+smooth plane vortex with the degree-{lean}`m` end framing and zero divisor $`D`, let $`\chi` be a
+$`C^1` cutoff vanishing near $`0` and equal to $`1` on $`(c, \infty)`, and let
+$`0 < \varepsilon \le \varepsilon_0` with $`\varepsilon |a| \le R_0` for every zero $`a`. Then the
+moments of the dilated cutoff-current slice on the closed disc of radius {lean}`R` are the power
+sums of the dilated zeros:
+$`\int W^k \, d\mu^+ - \int W^k \, d\mu^- = \sum_{a \in D} (\varepsilon a)^k` for every $`k`. In
+particular its total mass is {lean}`m`. The threshold $`\varepsilon_0` depends only on {lean}`m`,
+{lean}`R₀`, {lean}`R` and {lean}`c`. -/
 theorem exists_moment_vortexCutoffSliceDensity_eq (m : ℕ) {R₀ c : ℝ} (hR : R₀ < R) (hc : c < 1) :
     ∃ ε₀ > 0, ∀ (χ : ℝ → ℝ), ContDiff ℝ 1 χ → χ =ᶠ[𝓝 0] 0 → EqOn χ 1 (Ioi c) →
       ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
@@ -280,9 +297,10 @@ theorem exists_moment_vortexCutoffSliceDensity_eq (m : ℕ) {R₀ c : ℝ} (hR :
     (fun w hw ↦ smul_mem_closedBall_of_cutoffCurrent_ne_zero hx hsol hframe hD hχ₀ hc hχ₁ hε.le
       hRD hεR hw) k
 
-/-- On the support of the cutoff current the polynomial of the dilated zeros is `O(ε)` at the
-dilated point: with `ρ = √(m (16 m + 1) / (1 - c))`, if `0 ≤ ε ≤ 1` and `ε |a| ≤ R₀` for every zero,
-then `|∏_{a ∈ D} (ε w - ε a)| ≤ ε ρ (ρ + 2 R₀ + 1) ^ m`. -/
+/-- On the support of the cutoff current the polynomial of the dilated zeros is $`O(\varepsilon)` at
+the dilated point: with $`\rho = \sqrt{m (16 m + 1) / (1 - c)}`, if $`0 \le \varepsilon \le 1` and
+$`\varepsilon |a| \le R_0` for every zero, then
+$`|\prod_{a \in D} (\varepsilon w - \varepsilon a)| \le \varepsilon \rho (\rho + 2 R_0 + 1)^m`. -/
 private theorem norm_eval_prod_le_of_cutoffCurrent_ne_zero (hx : ContDiff ℝ ∞ x)
     (hsol : ∀ z, equation x z = 0) {m : ℕ}
     (hframe : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1))
@@ -317,14 +335,15 @@ private theorem norm_eval_prod_le_of_cutoffCurrent_ne_zero (hx : ContDiff ℝ �
   rw [hnorm]
   exact mul_le_mul_of_nonneg_left hwa.le hε₀
 
-/-- **The Newton variance of a dilated cutoff-current slice.** For every degree `m`, radii
-`R₀ < R` and threshold `c < 1` there are `ε₀ > 0` and `C ≥ 0` with the following property. Let `x`
-be a smooth plane vortex with the degree-`m` end framing and zero divisor `D`, let `χ` be a
-nondecreasing `C¹` cutoff vanishing near `0` and equal to `1` on `(c, ∞)`, and let `0 < ε ≤ ε₀`
-with `ε |a| ≤ R₀` for every zero `a`. Then the dilated cutoff-current slice on the closed disc of
-radius `R` has Newton variance `∫ |P|² dμ⁺ ≤ C ε²`, where `P` is the Newton polynomial of degree
-`m` of its moments. The constants depend only on `m`, `R₀`, `R` and `c`, not on the vortex, on the
-configuration of its zeros or on the cutoff. -/
+/-- *The Newton variance of a dilated cutoff-current slice.* For every degree {lean}`m`, radii
+$`R_0 < R` and threshold $`c < 1` there are $`\varepsilon_0 > 0` and $`C \ge 0` with the following
+property. Let $`x` be a smooth plane vortex with the degree-{lean}`m` end framing and zero divisor
+$`D`, let $`\chi` be a nondecreasing $`C^1` cutoff vanishing near $`0` and equal to $`1` on
+$`(c, \infty)`, and let $`0 < \varepsilon \le \varepsilon_0` with $`\varepsilon |a| \le R_0` for
+every zero $`a`. Then the dilated cutoff-current slice on the closed disc of radius {lean}`R` has
+Newton variance $`\int |P|^2 \, d\mu^+ \le C \varepsilon^2`, where $`P` is the Newton polynomial of
+degree {lean}`m` of its moments. The constants depend only on {lean}`m`, {lean}`R₀`, {lean}`R` and
+{lean}`c`, not on the vortex, on the configuration of its zeros or on the cutoff. -/
 theorem exists_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_vortexCutoffSliceDensity_le
     (m : ℕ) {R₀ c : ℝ} (hR : R₀ < R) (hc : c < 1) :
     ∃ ε₀ > 0, ∃ C, 0 ≤ C ∧ ∀ (χ : ℝ → ℝ), ContDiff ℝ 1 χ → χ =ᶠ[𝓝 0] 0 → Monotone χ →
@@ -381,10 +400,10 @@ theorem exists_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_vortexCuto
           hχ hχ₀ hc hχ₁, hm, smul_eq_mul]
         field_simp
 
-/-- **The total variation of a dilated vortex slice.** For a framed plane vortex `x` with zero
-divisor `D`, a nondecreasing `C¹` cutoff vanishing near `0` and equal to `1` on `(c₀, ∞)` with
-`c₀ < 1`, and `ε > 0`, the normalized total variation of the dilated cutoff-current slice on any
-set `S` is at most `|D|`. -/
+/-- *The total variation of a dilated vortex slice.* For a framed plane vortex {lean}`x` with zero
+divisor {lean}`D`, a nondecreasing $`C^1` cutoff vanishing near $`0` and equal to $`1` on
+$`(c_0, \infty)` with $`c_0 < 1`, and $`\varepsilon > 0`, the normalized total variation of the
+dilated cutoff-current slice on any set {lean}`S` is at most $`|D|`. -/
 theorem inv_mul_setIntegral_abs_vortexCutoffSliceDensity_le (hx : ContDiff ℝ 2 x)
     (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1)) {D : Multiset ℂ}
@@ -410,12 +429,13 @@ theorem inv_mul_setIntegral_abs_vortexCutoffSliceDensity_le (hx : ContDiff ℝ 2
     _ = 2 * π * Multiset.card D :=
       integral_cutoffCurrent_connectionForm_apply_one_I hx hsol hlim hD hχ hχ₀ hc₀ hχ₁
 
-/-- **The Newton variance of dilated vortex slices tends to zero.** For a smooth framed degree-`m`
-plane vortex `x` with zero divisor `D`, a nondecreasing `C¹` cutoff vanishing near `0` and equal
-to `1` on `(c₀, ∞)` with `c₀ < 1`, and positive scales `ε i → 0`, the Newton variance
-`∫ |P|² dμ⁺` of the dilated cutoff-current slices on the closed disc of radius `R > 0` tends to
-zero. This is the limit form of
-`exists_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_vortexCutoffSliceDensity_le`. -/
+/-- *The Newton variance of dilated vortex slices tends to zero.* For a smooth framed
+degree-{lean}`m` plane vortex {lean}`x` with zero divisor {lean}`D`, a nondecreasing $`C^1` cutoff
+vanishing near $`0` and equal to $`1` on $`(c_0, \infty)` with $`c_0 < 1`, and positive scales
+$`\varepsilon i \to 0`, the Newton variance $`\int |P|^2 \, d\mu^+` of the dilated cutoff-current
+slices on the closed disc of radius $`R > 0` tends to zero. This is the limit form of
+{name}`exists_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_vortexCutoffSliceDensity_le`.
+-/
 theorem tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_vortexCutoffSliceDensity
     {ι : Type*} {l : Filter ι} (m : ℕ) (hR : 0 < R) (hx : ContDiff ℝ ∞ x)
     (hsol : ∀ z, equation x z = 0)
@@ -444,16 +464,19 @@ theorem tendsto_integral_norm_eval_newtonPolynomial_sq_posSliceMeasure_vortexCut
   exact hC χ hχ hχ₀ hχm hχ₁ x D hx hsol hframe hD (ε i) (hε i) hi₀ fun a ha ↦
     (mul_le_mul_of_nonneg_left (hM a ha) (hε i).le).trans hiM
 
-/-- **The compact moment lemma for slices close to dilated cutoff-current slices.** Given `m`,
-radii `0 ≤ R₀ < R`, a threshold `c < 1` and an accuracy `η > 0`, there are thresholds `ε₀ > 0` and
-`δ > 0` with the following property. Let `x` be a smooth plane vortex with the degree-`m` end
-framing and zero divisor `D`, let `χ` be a nondecreasing `C¹` cutoff vanishing near `0` and equal
-to `1` on `(c, ∞)`, let `0 < ε ≤ ε₀` with `ε |a| ≤ R₀` for every zero `a`, and let `f` be a density
-integrable on the closed disc of radius `R` whose normalized slice has total mass `m` and negative
-mass at most `δ`, within `δ` in `L¹` (normalized by `2π`) of the dilated cutoff-current slice
-density of `x`. Then for every `1`-Lipschitz `φ : ℂ → ℝ` bounded by `1`, the integral of `φ`
-against the normalized slice of `f` is within `η` of the sum of `φ` over the roots of the Newton
-polynomial of its moments. The thresholds depend only on `m`, `R₀`, `R`, `c` and `η`. -/
+/-- *The compact moment lemma for slices close to dilated cutoff-current slices.* Given {lean}`m`,
+radii $`0 \le R_0 < R`, a threshold $`c < 1` and an accuracy $`\eta > 0`, there are thresholds
+$`\varepsilon_0 > 0` and $`\delta > 0` with the following property. Let $`x` be a smooth plane
+vortex with the degree-{lean}`m` end framing and zero divisor $`D`, let $`\chi` be a nondecreasing
+$`C^1` cutoff vanishing near $`0` and equal to $`1` on $`(c, \infty)`, let
+$`0 < \varepsilon \le \varepsilon_0` with $`\varepsilon |a| \le R_0` for every zero $`a`, and let
+$`f` be a density integrable on the closed disc of radius {lean}`R` whose normalized slice has total
+mass {lean}`m` and negative mass at most $`\delta`, within $`\delta` in $`L^1` (normalized by
+$`2\pi`) of the dilated cutoff-current slice density of $`x`. Then for every $`1`-Lipschitz
+$`\varphi : \mathbb{C} \to \mathbb{R}` bounded by $`1`, the integral of $`\varphi` against the
+normalized slice of $`f` is within {lean}`η` of the sum of $`\varphi` over the roots of the Newton
+polynomial of its moments. The thresholds depend only on {lean}`m`, {lean}`R₀`, {lean}`R`, {lean}`c`
+and {lean}`η`. -/
 theorem
 exists_forall_abs_setIntegral_mul_sub_sum_roots_le_of_integral_abs_sub_vortexCutoffSliceDensity_le
     (m : ℕ) {R₀ c : ℝ} (hR₀ : 0 ≤ R₀) (hR : R₀ < R) (hc : c < 1) {η : ℝ} (hη : 0 < η) :

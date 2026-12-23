@@ -12,29 +12,36 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 public import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 public import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Analysis.Normed.Operator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A point is removable for bounded weakly divergence-free fields
 
-Let `Ω` be an open subset of a real inner product space `E` of dimension `n ≥ 2`, let `p` be a
-point and let `V` be an a.e. strongly measurable vector field on `Ω` with `|V| ≤ C` almost
-everywhere. If `∫_Ω ⟨V, ∇ψ⟩ = 0` for every test function `ψ` whose support avoids `p`, then the
-same holds for every test function on `Ω`.
+Let $`\Omega` be an open subset of a real inner product space $`E` of dimension $`n \ge 2`, let $`p`
+be a point and let $`V` be an a.e. strongly measurable vector field on $`\Omega` with $`|V| \le C`
+almost everywhere. If $`\int_{\Omega} \langle V, \nabla\psi\rangle = 0` for every test function
+$`\psi` whose support avoids $`p`, then the same holds for every test function on $`\Omega`.
 
-The proof cuts off near `p`. For a smooth `η_ε` equal to `1` on `B_ε(p)`, supported in
-`B_{2ε}(p)`, with `|∇η_ε| ≤ K/ε`, the test function `φ (1 - η_ε)` avoids `p`, so
-`∫_Ω ⟨V, ∇φ⟩ = ∫_Ω ⟨V, ∇(η_ε φ)⟩`, whose absolute value is at most
-`C (sup |∇φ| + sup |φ| · K/ε) |B_{2ε}| = O(ε^(n-1))`, which tends to `0` as `ε → 0`.
+The proof cuts off near $`p`. For a smooth $`\eta_{\varepsilon}` equal to $`1` on
+$`B_{\varepsilon}(p)`, supported in $`B_{2\varepsilon}(p)`, with
+$`|\nabla\eta_{\varepsilon}| \le K/\varepsilon`, the test function
+$`\varphi (1 - \eta_{\varepsilon})` avoids $`p`, so
+$`\int_{\Omega} \langle V, \nabla\varphi\rangle = \int_{\Omega} \langle V, \nabla(\eta_{\varepsilon} \varphi)\rangle`,
+whose absolute value is at most
+$`C (\sup |\nabla\varphi| + \sup |\varphi| \cdot K/\varepsilon) |B_{2\varepsilon}| = O(\varepsilon^{n-1})`,
+which tends to $`0` as $`\varepsilon \to 0`.
 
 ## Main results
 
-* `TauCeti.setIntegral_inner_gradient_eq_zero_of_forall_notMem_tsupport`: the removability.
+* {forward}`TauCeti.setIntegral_inner_gradient_eq_zero_of_forall_notMem_tsupport`: the removability.
 
 ## References
 
-Adapted from Giada Franz's formalization in the `ForTauCeti` module.
+Adapted from Giada Franz's formalization in the ForTauCeti module.
 
-* O. Chodosh, *Introduction to minimal surfaces*, proof of Theorem 32.5.
+* O. Chodosh, _Introduction to minimal surfaces_, proof of Theorem 32.5.
 -/
 
 public section
@@ -128,9 +135,11 @@ private theorem norm_setIntegral_inner_gradient_le_of_cutoff
     rw [hη0 x hxdist, hηderiv0 x hxdist]
     simp
 
-/-- **A point is removable for bounded weakly divergence-free fields** in dimension at least
-`2`: if `V` is bounded almost everywhere on `Ω` and `∫_Ω ⟨V, ∇ψ⟩ = 0` for every test function `ψ`
-whose support avoids `p`, then `∫_Ω ⟨V, ∇φ⟩ = 0` for every test function `φ` on `Ω`. -/
+/-- *A point is removable for bounded weakly divergence-free fields* in dimension at least $`2`: if
+{lean}`V` is bounded almost everywhere on {lean}`Ω` and
+$`\int_{\Omega} \langle V, \nabla\psi\rangle = 0` for every test function $`\psi` whose support
+avoids {lean}`p`, then $`\int_{\Omega} \langle V, \nabla\varphi\rangle = 0` for every test function
+{lean}`φ` on {lean}`Ω`. -/
 theorem setIntegral_inner_gradient_eq_zero_of_forall_notMem_tsupport
     (hE : 2 ≤ Module.finrank ℝ E) (p : E) (hV : AEStronglyMeasurable V (μ.restrict Ω))
     (hC : ∀ᵐ x ∂μ.restrict Ω, ‖V x‖ ≤ C)

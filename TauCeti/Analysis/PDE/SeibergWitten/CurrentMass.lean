@@ -12,76 +12,90 @@ public import TauCeti.Analysis.InnerProductSpace.AlternatingForm
 public import TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.Curvature
 import TauCeti.Analysis.InnerProductSpace.Comass
 import TauCeti.Analysis.Normed.Module.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `r`-independent mass bounds for the curvature and cutoff currents
+# $`r`-independent mass bounds for the curvature and cutoff currents
 
-Let `(a, α, β)` be a solution of Taubes's large-parameter Seiberg–Witten equations at parameter
-`r`, with curvature `F_a` on the twisting line and vacuum defect `w₊ = max (1 - |α|²) 0`. Its
-curvature current is
+Let $`(a, \alpha, \beta)` be a solution of Taubes's large-parameter Seiberg–Witten equations at
+parameter $`r`, with curvature $`F_a` on the twisting line and vacuum defect
+$`w_+ = \max(1 - |\alpha|^2, 0)`. Its curvature current is
 
-`T_r(ζ) = (2π)⁻¹ ∫ i F_a ∧ ζ`,
+$`T_r(\zeta) = (2\pi)^{-1} \int i F_a \wedge \zeta`,
 
-a current of degree `n` in dimension `2 + n`, with `n = 2` for a four-manifold. The scaled `L²`
-bound `r⁻¹ ‖F_a‖₂² ≤ C` only gives `‖F_a‖₂ = O(√r)`, which does not bound the mass of `T_r`
-uniformly in `r`. The pointwise curvature bounds do: the self-dual and anti-self-dual bounds add
-up to
+a current of degree $`n` in dimension $`2 + n`, with $`n = 2` for a four-manifold. The scaled $`L^2`
+bound $`r^{-1} \|F_a\|_2^2 \le C` only gives $`\|F_a\|_2 = O(\sqrt{r})`, which does not bound the
+mass of $`T_r` uniformly in $`r`. The pointwise curvature bounds do: the self-dual and
+anti-self-dual bounds add up to
 
-`|F_a| ≤ (r / (2 √2)) w₊ + O(1)`
+$`|F_a| \le (r / (2 \sqrt{2})) w_+ + O(1)`
 
-(`TauCeti.SeibergWitten.norm_le_of_add_hodgeStar_eq`), so `F_a` is of size `r` only on the
-region where `|α|` is small. The `L¹` defect bound `r ∫ |1 - |α|² - |β|²| ≤ C` and the bound
-`|β|² ≤ (C / r) w₊ + C / r²` make the integral of `r w₊` bounded
-(`TauCeti.SeibergWitten.integral_le_of_le_mul_max_one_sub`). Hence `∫ |F_a|` is bounded
-independently of `r` and of the solution, and so is the mass of `T_r`:
+({name}`TauCeti.SeibergWitten.norm_le_of_add_hodgeStar_eq`), so $`F_a` is of size $`r` only on the
+region where $`|\alpha|` is small. The $`L^1` defect bound
+$`r \int |1 - |\alpha|^2 - |\beta|^2| \le C` and the bound $`|\beta|^2 \le (C / r) w_+ + C / r^2`
+make the integral of $`r w_+` bounded
+({name}`TauCeti.SeibergWitten.integral_le_of_le_mul_max_one_sub`). Hence $`\int |F_a|` is bounded
+independently of $`r` and of the solution, and so is the mass of $`T_r`:
 
-* `Module.Basis.exists_abs_integral_wedge_le_of_le_mul_max_one_sub`: if `‖ω‖ ≤ C r w₊ + C` on a
-  set `K` of finite volume carrying the two defect bounds, then
-  `|∫ ω ∧ ζ| ≤ M sup ‖ζ‖ C (C + Vol K)` for every form `ζ` vanishing outside `K`, with `M`
-  depending only on the basis used to integrate;
-* `Module.Basis.exists_mass_integral_wedge_le_of_le_mul_max_one_sub`: the same bound for the mass
-  (`Distribution.mass`) of the current `ζ ↦ ∫ ω ∧ ζ` on test forms on an open set of finite
-  volume;
-* `exists_mass_integral_wedge_le_of_add_hodgeStar_eq`: for solutions of the large-parameter
-  curvature equation in a constant unitary frame, the mass of `ζ ↦ ∫ i F_a ∧ ζ` on test forms on
-  an open set `Ω` of finite volume is bounded by a constant depending only on `Ω`, the basis used
-  to integrate, the constants in the coarse bounds, the forcing bound and the lower bound on the
-  Hermitian part of `i F_a`, once `r` is large.
+* {forward}`Module.Basis.exists_abs_integral_wedge_le_of_le_mul_max_one_sub`: if
+  $`\|\omega\| \le C r w_+ + C` on a set $`K` of finite volume carrying the two defect bounds, then
+  $`|\int \omega \wedge \zeta| \le M \sup \|\zeta\| C (C + \operatorname{Vol} K)` for every form
+  $`\zeta` vanishing outside $`K`, with $`M` depending only on the basis used to integrate;
+* {forward}`Module.Basis.exists_mass_integral_wedge_le_of_le_mul_max_one_sub`: the same bound for
+  the mass ({name}`Distribution.mass`) of the current $`\zeta \mapsto \int \omega \wedge \zeta` on
+  test forms on an open set of finite volume;
+* {forward (full := TauCeti.SeibergWitten.exists_mass_integral_wedge_le_of_add_hodgeStar_eq)}`exists_mass_integral_wedge_le_of_add_hodgeStar_eq`:
+  for solutions of the large-parameter curvature equation in a constant unitary frame, the mass of
+  $`\zeta \mapsto \int i F_a \wedge \zeta` on test forms on an open set $`\Omega` of finite volume
+  is bounded by a constant depending only on $`\Omega`, the basis used to integrate, the constants
+  in the coarse bounds, the forcing bound and the lower bound on the Hermitian part of $`i F_a`,
+  once $`r` is large.
 
-A uniform mass bound is the input for extracting weak limits of the currents `T_{r_n}` as
-`r_n → ∞` (`Distribution.isCompact_image_coe_mass_le`). The two general bounds are stated for a
-form `ω` of any degree `k` in dimension `k + n`; for the curvature current `k = 2` and `ω` is the
-real form `i F_a`, with the operator norm, which is the comass on an inner product space. When `ω`
-is the form `⟪F, · ∧ ·⟫` of a two-vector `F`, its comass is at most the inner product norm of `F`
-(`TauCeti.norm_alternatingFormEquiv_le`), so the pointwise bound of
-`TauCeti.SeibergWitten.norm_le_of_add_hodgeStar_eq`, computed in a unitary frame, supplies the
-hypothesis `‖ω‖ ≤ C r w₊ + C` once `C` dominates its constants. As in
-`TauCeti.Analysis.PDE.SeibergWitten.CurvatureComparison`, top-degree coefficients are taken on a
-basis `e` and integrated against its Haar measure.
+A uniform mass bound is the input for extracting weak limits of the currents $`T_{r_n}` as
+$`r_n \to \infty`
+({name (scope := "TauCeti.Analysis.Distribution.Mass.Compactness")}`Distribution.isCompact_image_coe_mass_le`).
+The two general bounds are stated for a form $`\omega` of any degree $`k` in dimension $`k + n`; for
+the curvature current $`k = 2` and $`\omega` is the real form $`i F_a`, with the operator norm,
+which is the comass on an inner product space. When $`\omega` is the form
+$`\langle F, \cdot \wedge \cdot \rangle` of a two-vector $`F`, its comass is at most the inner
+product norm of $`F` ({name}`TauCeti.norm_alternatingFormEquiv_le`), so the pointwise bound of
+{name}`TauCeti.SeibergWitten.norm_le_of_add_hodgeStar_eq`, computed in a unitary frame, supplies the
+hypothesis $`\|\omega\| \le C r w_+ + C` once $`C` dominates its constants. As in
+{module -checked}`TauCeti.Analysis.PDE.SeibergWitten.CurvatureComparison`, top-degree coefficients
+are taken on a basis $`e` and integrated against its Haar measure.
 
-The same bounds control the **cutoff current** `Θ = i F_a + d(χ(|α|²) τ)`
-(`TauCeti.SeibergWitten.cutoffCurrent`), whose weak limits are the currents of the limiting
-pseudoholomorphic curves. Pointwise it is
-`Θ(u, w) = (1 - χ(|α|²)) i F_a(u, w) + 2 χ'(|α|²) Im (conj (∇_u α) ∇_w α)`
-(`TauCeti.SeibergWitten.cutoffCurrent_apply_pair`), so `‖Θ‖ ≤ ‖F_a‖ + 2 sup χ' |∇_a α|²`. Here
-only the coarse anti-self-dual bound `|F_a⁻| ≤ (r / (4 √2)) (1 + C r^(-1/2)) w₊ + C` is used,
-together with the coarse gradient bound `|∇_a α|² ≤ C r w₊ + C`; no lower bound on the Hermitian
-part of `i F_a` enters. Both terms are then at most `C' r w₊ + C'`, and the cutoff current has
-`r`-independent mass:
+The same bounds control the *cutoff current* $`\Theta = i F_a + d(\chi(|\alpha|^2) \tau)`
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.CutoffCurrent")}`TauCeti.SeibergWitten.cutoffCurrent`),
+whose weak limits are the currents of the limiting pseudoholomorphic curves. Pointwise it is
+$`\Theta(u, w) = (1 - \chi(|\alpha|^2)) i F_a(u, w) + 2 \chi'(|\alpha|^2) \operatorname{Im}(\operatorname{conj}(\nabla_u \alpha) \nabla_w \alpha)`
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.CutoffCurrent")}`TauCeti.SeibergWitten.cutoffCurrent_apply_pair`),
+so $`\|\Theta\| \le \|F_a\| + 2 \sup \chi' |\nabla_a \alpha|^2`. Here only the coarse anti-self-dual
+bound $`|F_a^-| \le (r / (4 \sqrt{2})) (1 + C r^{-1/2}) w_+ + C` is used, together with the coarse
+gradient bound $`|\nabla_a \alpha|^2 \le C r w_+ + C`; no lower bound on the Hermitian part of
+$`i F_a` enters. Both terms are then at most $`C' r w_+ + C'`, and the cutoff current has
+$`r`-independent mass:
 
-* `norm_le_mul_max_one_sub_add_of_inner_ιMulti_eq`: the pointwise bound `‖Θ‖ ≤ C' r w₊ + C'`
-  with `C' = 2 + 2 C + N + 2 M C`, where `N` bounds the forcing and `M` bounds `χ'`;
-* `integral_norm_le_of_inner_ιMulti_eq`: on a finite measure space, `∫ ‖Θ‖ ≤ 2 C' (C' + Vol X)`;
-* `exists_mass_integral_wedge_le_of_inner_ιMulti_eq`: on an open set `Ω` of finite volume in a
-  chart, the current `ζ ↦ ∫ Θ ∧ ζ` has mass bounded independently of `r` and of the solution.
+* {forward (full := TauCeti.SeibergWitten.norm_le_mul_max_one_sub_add_of_inner_ιMulti_eq)}`norm_le_mul_max_one_sub_add_of_inner_ιMulti_eq`:
+  the pointwise bound $`\|\Theta\| \le C' r w_+ + C'` with $`C' = 2 + 2 C + N + 2 M C`, where $`N`
+  bounds the forcing and $`M` bounds $`\chi'`;
+* {forward (full := TauCeti.SeibergWitten.integral_norm_le_of_inner_ιMulti_eq)}`integral_norm_le_of_inner_ιMulti_eq`:
+  on a finite measure space, $`\int \|\Theta\| \le 2 C' (C' + \operatorname{Vol} X)`;
+* {forward (full := TauCeti.SeibergWitten.exists_mass_integral_wedge_le_of_inner_ιMulti_eq)}`exists_mass_integral_wedge_le_of_inner_ιMulti_eq`:
+  on an open set $`\Omega` of finite volume in a chart, the current
+  $`\zeta \mapsto \int \Theta \wedge \zeta` has mass bounded independently of $`r` and of the
+  solution.
 
-Together with the `O(r^(-1/2))` bound on the integrated distance of `Θ` to the cone of positive
-`(1,1)`-forms (`TauCeti.SeibergWitten.integral_infDist_positiveCone_le`), this is the coarse
-estimate from which weak limits of `Θ / 2π` are positive `(1,1)`-currents of bounded mass.
+Together with the $`O(r^{-1/2})` bound on the integrated distance of $`\Theta` to the cone of
+positive $`(1,1)`-forms
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.ConeDefect")}`TauCeti.SeibergWitten.integral_infDist_positiveCone_le`),
+this is the coarse estimate from which weak limits of $`\Theta / 2\pi` are positive
+$`(1,1)`-currents of bounded mass.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -99,17 +113,17 @@ section Wedge
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
   {A B : Type*} [NormedAddCommGroup A] [NormedAddCommGroup B] {k n : ℕ}
 
-/-- **The `r`-independent bound on the curvature current against a form.** There is a constant
-`M`, depending only on the basis `e`, with the following property. Let `K` be a measurable set of
-finite volume on which `r ∫_K |1 - |α|² - |β|²| ≤ C` and, almost everywhere,
-`|β|² ≤ (C / r) w₊ + C / r²`, where `w₊ = max (1 - |α|²) 0` and `2 C ≤ r`. If a `k`-form `ω`
-satisfies `‖ω‖ ≤ C r w₊ + C` on `K`, then for every form `ζ` of degree `n` vanishing outside `K`
-with `‖ζ‖ ≤ Z`,
+/-- *The $`r`-independent bound on the curvature current against a form.* There is a constant $`M`,
+depending only on the basis {lean}`e`, with the following property. Let $`K` be a measurable set of
+finite volume on which $`r \int_K |1 - |\alpha|^2 - |\beta|^2| \le C` and, almost everywhere,
+$`|\beta|^2 \le (C / r) w_+ + C / r^2`, where $`w_+ = \max(1 - |\alpha|^2, 0)` and $`2 C \le r`. If
+a {lean}`k`-form $`\omega` satisfies $`\|\omega\| \le C r w_+ + C` on $`K`, then for every form
+$`\zeta` of degree {lean}`n` vanishing outside $`K` with $`\|\zeta\| \le Z`,
 
-`|∫ ω ∧ ζ| ≤ M Z C (C + Vol K)`.
+$`|\int \omega \wedge \zeta| \le M Z C (C + \operatorname{Vol} K)`.
 
-The right side does not depend on `r`. Top-degree coefficients are taken on `e` and integrated
-against its Haar measure. -/
+The right side does not depend on $`r`. Top-degree coefficients are taken on {lean}`e` and
+integrated against its Haar measure. -/
 theorem _root_.Module.Basis.exists_abs_integral_wedge_le_of_le_mul_max_one_sub
     (e : Module.Basis (Fin (k + n)) ℝ E) :
     ∃ M, 0 ≤ M ∧ ∀ ⦃ω : E → E [⋀^Fin k]→L[ℝ] ℝ⦄ ⦃ζ : E → E [⋀^Fin n]→L[ℝ] ℝ⦄
@@ -148,12 +162,13 @@ theorem _root_.Module.Basis.exists_abs_integral_wedge_le_of_le_mul_max_one_sub
     _ ≤ M * (Z * (2 * C * (C + e.addHaar.real K))) := by gcongr
     _ = 2 * M * (Z * (C * (C + e.addHaar.real K))) := by ring
 
-/-- **The `r`-independent mass bound for the curvature current.** There is a constant `M`,
-depending only on the basis `e`, with the following property. Let `Ω` be an open set of finite
-volume on which `r ∫_Ω |1 - |α|² - |β|²| ≤ C` and, almost everywhere,
-`|β|² ≤ (C / r) w₊ + C / r²`, where `w₊ = max (1 - |α|²) 0` and `2 C ≤ r`. If a `k`-form `ω`
-satisfies `‖ω‖ ≤ C r w₊ + C` on `Ω`, then the current `ζ ↦ ∫ ω ∧ ζ` on test forms of degree `n`
-on `Ω` has mass at most `M C (C + Vol Ω)`, independently of `r`. -/
+/-- *The $`r`-independent mass bound for the curvature current.* There is a constant $`M`, depending
+only on the basis {lean}`e`, with the following property. Let $`\Omega` be an open set of finite
+volume on which $`r \int_\Omega |1 - |\alpha|^2 - |\beta|^2| \le C` and, almost everywhere,
+$`|\beta|^2 \le (C / r) w_+ + C / r^2`, where $`w_+ = \max(1 - |\alpha|^2, 0)` and $`2 C \le r`. If
+a {lean}`k`-form $`\omega` satisfies $`\|\omega\| \le C r w_+ + C` on $`\Omega`, then the current
+$`\zeta \mapsto \int \omega \wedge \zeta` on test forms of degree {lean}`n` on $`\Omega` has mass at
+most $`M C (C + \operatorname{Vol} \Omega)`, independently of $`r`. -/
 theorem _root_.Module.Basis.exists_mass_integral_wedge_le_of_le_mul_max_one_sub
     (e : Module.Basis (Fin (k + n)) ℝ E) :
     ∃ M, 0 ≤ M ∧ ∀ ⦃Ω : Opens E⦄ ⦃ω : E → E [⋀^Fin k]→L[ℝ] ℝ⦄ ⦃α : E → A⦄ ⦃β : E → B⦄
@@ -194,20 +209,22 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Fact (fin
 
 attribute [local instance] finiteDimensional_of_finrank_four
 
-/-- **The curvature current of large-parameter solutions has `r`-independent mass.** Work on an
-open set `Ω` of finite volume in an oriented four-dimensional inner product space with a constant
-unitary frame `e`, `J e₀ = e₁`, `J e₂ = e₃`, and Kähler two-vector `ω`. Fix constants `K`, `C`
-and `N`. There are `M` and `r₀` such that for every `r ≥ r₀` and every solution of the
-large-parameter curvature equation
+/-- *The curvature current of large-parameter solutions has $`r`-independent mass.* Work on an open
+set {lean}`Ω` of finite volume in an oriented four-dimensional inner product space with a constant
+unitary frame {lean}`e`, $`J e_0 = e_1`, $`J e_2 = e_3`, and Kähler two-vector $`\omega`. Fix
+constants {lean}`K`, {lean}`C` and {lean}`N`. There are $`M` and $`r_0` such that for every
+$`r \ge r_0` and every solution of the large-parameter curvature equation
 
-`F + ⋆F = (r / 4) ω - q(√r (φ + β)) - η`
+$`F + \star F = (r / 4) \omega - q(\sqrt{r} (\varphi + \beta)) - \eta`
 
-on `Ω`, with `φ` in the canonical line and `β` in its complement, the coarse bounds
-`|φ|² + |β|² ≤ 1 + K / r`, `|β|² ≤ (K / r) w₊ + K / r²` and `r ∫_Ω |1 - |φ|² - |β|²| ≤ K`, the
-bound `|η| ≤ N` on the forcing and the lower bound `B ≥ -C g` on the Hermitian part of `F`, the
-current `ζ ↦ ∫ F ∧ ζ` on test two-forms on `Ω` has mass at most `M`. Here `F` is the real form
-`i F_a`, acting on test forms through `⟪F, · ∧ ·⟫`, and the top-degree coefficients are taken on
-a basis `b` and integrated against its Haar measure. -/
+on {lean}`Ω`, with $`\varphi` in the canonical line and $`\beta` in its complement, the coarse
+bounds $`|\varphi|^2 + |\beta|^2 \le 1 + K / r`, $`|\beta|^2 \le (K / r) w_+ + K / r^2` and
+$`r \int_\Omega |1 - |\varphi|^2 - |\beta|^2| \le K`, the bound $`|\eta| \le N` on the forcing and
+the lower bound $`B \ge -C g` on the Hermitian part of $`F`, the current
+$`\zeta \mapsto \int F \wedge \zeta` on test two-forms on {lean}`Ω` has mass at most $`M`. Here $`F`
+is the real form $`i F_a`, acting on test forms through $`\langle F, \cdot \wedge \cdot \rangle`,
+and the top-degree coefficients are taken on a basis {lean}`b` and integrated against its Haar
+measure. -/
 theorem exists_mass_integral_wedge_le_of_add_hodgeStar_eq (h₀ : J (e 0) = e 1)
     (h₂₃ : J (e 2) = e 3) (hQ : ∀ v, Q v = -‖v‖ ^ 2) (hkl : 2 + 2 = finrank ℝ V)
     (he : e.toBasis.orientation = o) (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v))
@@ -286,19 +303,21 @@ attribute [local instance] finiteDimensional_of_finrank_four
 
 include h₀ h₂₃ hQ he hρ h₂
 
-/-- **The cutoff current is of size `r` only where `|α|` is small.** Work at one point, in a
-unitary frame `e` with `J e₀ = e₁`, `J e₂ = e₃`. Let `F = i F_a` solve the large-parameter
-curvature equation `F + ⋆F = (r / 4) ω - q(√r (φ + β)) - η` with `‖η‖ ≤ N`, and let `Θ` be the
-cutoff current,
-`Θ(u, w) = (1 - χ(|φ|²)) F(u, w) + 2 χ'(|φ|²) Im (conj (Dα u) Dα w)`, for a cutoff `χ` with values
-in `[0, 1]` and `0 ≤ χ' ≤ M`, where `Dα = ∇_a α`. Assume the coarse bounds, with `C ≥ 0` and
-`w₊ = max (1 - |φ|²) 0`: `|φ|² + |β|² ≤ 1 + C / r`, `|β|² ≤ (C / r) w₊ + C / r²`,
-`|Dα|² ≤ C r w₊ + C`, and the coarse anti-self-dual bound
-`|F⁻| ≤ (r / (4 √2)) (1 + C / √r) w₊ + C`. Then for `r ≥ 1`
+/-- *The cutoff current is of size {lean}`r` only where $`|\alpha|` is small.* Work at one point, in
+a unitary frame {lean}`e` with $`J e_0 = e_1`, $`J e_2 = e_3`. Let $`F = i F_a` solve the
+large-parameter curvature equation
+$`F + \star F = (r / 4) \omega - q(\sqrt{r} (\varphi + \beta)) - \eta` with $`\|\eta\| \le N`, and
+let {lean}`Θ` be the cutoff current,
+$`\Theta(u, w) = (1 - \chi(|\varphi|^2)) F(u, w) + 2 \chi'(|\varphi|^2) \operatorname{Im}(\operatorname{conj}(D\alpha(u)) D\alpha(w))`,
+for a cutoff {lean}`χ` with values in $`[0, 1]` and $`0 \le \chi' \le M`, where
+$`D\alpha = \nabla_a \alpha`. Assume the coarse bounds, with $`C \ge 0` and
+$`w_+ = \max(1 - |\varphi|^2, 0)`: $`|\varphi|^2 + |\beta|^2 \le 1 + C / r`,
+$`|\beta|^2 \le (C / r) w_+ + C / r^2`, $`|D\alpha|^2 \le C r w_+ + C`, and the coarse
+anti-self-dual bound $`|F^-| \le (r / (4 \sqrt{2})) (1 + C / \sqrt{r}) w_+ + C`. Then for $`r \ge 1`
 
-`‖Θ‖ ≤ C' r w₊ + C'`,  `C' = 2 + 2 C + N + 2 M C`.
+$`\|\Theta\| \le C' r w_+ + C'`,  $`C' = 2 + 2 C + N + 2 M C`.
 
-No lower bound on the Hermitian part of `F` is needed. -/
+No lower bound on the Hermitian part of {lean}`F` is needed. -/
 theorem norm_le_mul_max_one_sub_add_of_inner_ιMulti_eq {Θ F η : ⋀[ℝ]^2 V}
     {φ β : positiveHalfSpinors o ρ} {Dα : V →L[ℝ] ℂ} (hr : 1 ≤ r) (hC : 0 ≤ C)
     (hχ : ∀ s, χ s ∈ Icc 0 1) (hχ' : ∀ s, deriv χ s ∈ Icc 0 M)
@@ -376,18 +395,18 @@ section
 
 variable {X : Type*} [MeasurableSpace X] {μ : Measure X}
 
-/-- **The cutoff current has `r`-independent `L¹` norm.** On a finite measure space `X`,
-consider at each point, written in a unitary frame `e` with `J e₀ = e₁`, `J e₂ = e₃`, the fields
-of a solution of the large-parameter Seiberg–Witten equations as in
-`TauCeti.SeibergWitten.norm_le_mul_max_one_sub_add_of_inner_ιMulti_eq`: the curvature equation
-for `F = i F_a` with forcing `‖η‖ ≤ N`, the cutoff current `Θ` of a cutoff `χ` with values in
-`[0, 1]` and `0 ≤ χ' ≤ M`, and Taubes's coarse bounds with constant `C ≥ 0`, including
-`r ∫ |1 - |φ|² - |β|²| ≤ C` and the coarse anti-self-dual bound. Put
-`C' = 2 + 2 C + N + 2 M C`. If `r ≥ 2 C'`, then
+/-- *The cutoff current has {lean}`r`-independent $`L^1` norm.* On a finite measure space {lean}`X`,
+consider at each point, written in a unitary frame {lean}`e` with $`J e_0 = e_1`, $`J e_2 = e_3`,
+the fields of a solution of the large-parameter Seiberg–Witten equations as in
+{name}`TauCeti.SeibergWitten.norm_le_mul_max_one_sub_add_of_inner_ιMulti_eq`: the curvature equation
+for $`F = i F_a` with forcing $`\|\eta\| \le N`, the cutoff current {lean}`Θ` of a cutoff {lean}`χ`
+with values in $`[0, 1]` and $`0 \le \chi' \le M`, and Taubes's coarse bounds with constant
+$`C \ge 0`, including $`r \int |1 - |\varphi|^2 - |\beta|^2| \le C` and the coarse anti-self-dual
+bound. Put $`C' = 2 + 2 C + N + 2 M C`. If $`r \ge 2 C'`, then
 
-`∫ ‖Θ‖ ≤ 2 C' (C' + Vol X)`,
+$`\int \|\Theta\| \le 2 C' (C' + \operatorname{Vol} X)`,
 
-independently of `r` and of the solution. -/
+independently of {lean}`r` and of the solution. -/
 theorem integral_norm_le_of_inner_ιMulti_eq [IsFiniteMeasure μ] {F η Θ : X → ⋀[ℝ]^2 V}
     {φ β : X → positiveHalfSpinors o ρ} {Dα : X → V →L[ℝ] ℂ}
     (hC : 0 ≤ C) (hN : 0 ≤ N) (hCr : 2 * (2 + 2 * C + N + 2 * M * C) ≤ r)
@@ -426,17 +445,18 @@ theorem integral_norm_le_of_inner_ιMulti_eq [IsFiniteMeasure μ] {F η Θ : X �
 
 end
 
-/-- **The cutoff current of large-parameter solutions has `r`-independent mass.** Work on an
-open set `Ω` of finite volume in an oriented four-dimensional inner product space with a constant
-unitary frame `e`, `J e₀ = e₁`, `J e₂ = e₃`. Fix constants `C, N ≥ 0` and a cutoff `χ` with
-values in `[0, 1]` and `0 ≤ χ' ≤ M`. There are `A` and `r₀` such that for every `r ≥ r₀` and
-every solution of the large-parameter curvature equation
-`F + ⋆F = (r / 4) ω - q(√r (φ + β)) - η` on `Ω` satisfying the coarse bounds of
-`TauCeti.SeibergWitten.norm_le_mul_max_one_sub_add_of_inner_ιMulti_eq` and
-`r ∫_Ω |1 - |φ|² - |β|²| ≤ C`, the current `ζ ↦ ∫ Θ ∧ ζ` of the cutoff current `Θ` on test
-two-forms on `Ω` has mass at most `A`. The top-degree coefficients are taken on a basis `b` and
+/-- *The cutoff current of large-parameter solutions has $`r`-independent mass.* Work on an open set
+{lean}`Ω` of finite volume in an oriented four-dimensional inner product space with a constant
+unitary frame {lean}`e`, $`J e_0 = e_1`, $`J e_2 = e_3`. Fix constants $`C, N \ge 0` and a cutoff
+{lean}`χ` with values in $`[0, 1]` and $`0 \le \chi' \le M`. There are $`A` and $`r_0` such that for
+every $`r \ge r_0` and every solution of the large-parameter curvature equation
+$`F + \star F = (r / 4) \omega - q(\sqrt{r} (\varphi + \beta)) - \eta` on {lean}`Ω` satisfying the
+coarse bounds of {name}`TauCeti.SeibergWitten.norm_le_mul_max_one_sub_add_of_inner_ιMulti_eq` and
+$`r \int_\Omega |1 - |\varphi|^2 - |\beta|^2| \le C`, the current
+$`\zeta \mapsto \int \Theta \wedge \zeta` of the cutoff current $`\Theta` on test two-forms on
+{lean}`Ω` has mass at most $`A`. The top-degree coefficients are taken on a basis {lean}`b` and
 integrated against its Haar measure. Unlike
-`TauCeti.SeibergWitten.exists_mass_integral_wedge_le_of_add_hodgeStar_eq`, only the coarse
+{name}`TauCeti.SeibergWitten.exists_mass_integral_wedge_le_of_add_hodgeStar_eq`, only the coarse
 anti-self-dual bound is assumed. -/
 theorem exists_mass_integral_wedge_le_of_inner_ιMulti_eq [MeasurableSpace V] [BorelSpace V]
     (b : Module.Basis (Fin (2 + 2)) ℝ V) {Ω : Opens V} (hΩ : b.addHaar Ω ≠ ⊤) (hC : 0 ≤ C)

@@ -12,66 +12,76 @@ import TauCeti.Geometry.Manifold.VectorBundle.Associated.Metric
 import TauCeti.Geometry.Manifold.VectorBundle.Prod
 import TauCeti.Geometry.Manifold.VectorBundle.Trivial
 import TauCeti.Topology.Algebra.Module.Equiv.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The splitting of a half-spinor bundle by a smooth nonvanishing section
 
-Let `s` be a `Spinᶜ` structure of rank four over a manifold `X`, whose half-spinor bundle `W^ε`
-(`TauCeti.SpinCStructure.halfSpinorBundle`) has complex rank two, with determinant line `L`
-(`TauCeti.SpinCStructure.determinantLine`), and let `ω` be a nonzero alternating form on the model
-half-spinors. A nonzero vector `v ∈ W^ε_x` splits the fibre as `W^ε_x ≃ ℂ × L_x`,
-`ψ ↦ (⟪v, ψ⟫, ω(v, ψ))` (`TauCeti.SpinCStructure.halfSpinorEquivProd`), and the splittings by the
-values of a continuous nowhere-vanishing section `u` form an isomorphism of topological vector
-bundles `W^ε ≃ 1 ⊕ L` (`TauCeti.SpinCStructure.halfSpinorProdHomeomorph`). This file shows that
-when `u` is a `C^n` section, these splittings form a `C^n` isomorphism of vector bundles
-(`TauCeti.SpinCStructure.halfSpinorProdDiffeomorph`). For the canonical `Spinᶜ` structure of an
-almost Hermitian four-manifold and its canonical spinor `u₀`, which is smooth
-(`TauCeti.OrthonormalFrameBundle.contMDiff_canonicalSpinor`), this is the splitting in which
-Taubes writes a positive spinor as `α u₀ + β`; it lets the large-parameter Seiberg–Witten
-equations for a smooth spinor be read as equations for the smooth pair `(α, β)`.
+Let $`s` be a $`\operatorname{Spin}^c` structure of rank four over a manifold $`X`, whose
+half-spinor bundle $`W^{\varepsilon}` ({name}`TauCeti.SpinCStructure.halfSpinorBundle`) has complex
+rank two, with determinant line $`L` ({name}`TauCeti.SpinCStructure.determinantLine`), and let
+$`\omega` be a nonzero alternating form on the model half-spinors. A nonzero vector
+$`v \in W^{\varepsilon}_x` splits the fibre as $`W^{\varepsilon}_x \simeq \mathbb{C} \times L_x`,
+$`\psi \mapsto (\langle v, \psi \rangle, \omega(v, \psi))`
+({name}`TauCeti.SpinCStructure.halfSpinorEquivProd`), and the splittings by the values of a
+continuous nowhere-vanishing section $`u` form an isomorphism of topological vector bundles
+$`W^{\varepsilon} \simeq 1 \oplus L` ({name}`TauCeti.SpinCStructure.halfSpinorProdHomeomorph`). This
+file shows that when $`u` is a $`C^n` section, these splittings form a $`C^n` isomorphism of vector
+bundles ({forward}`TauCeti.SpinCStructure.halfSpinorProdDiffeomorph`). For the canonical
+$`\operatorname{Spin}^c` structure of an almost Hermitian four-manifold and its canonical spinor
+$`u_0`, which is smooth
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.Bundle.SmoothCanonicalSpinor")}`TauCeti.OrthonormalFrameBundle.contMDiff_canonicalSpinor`),
+this is the splitting in which Taubes writes a positive spinor as $`\alpha u_0 + \beta`; it lets the
+large-parameter Seiberg–Witten equations for a smooth spinor be read as equations for the smooth
+pair $`(\alpha, \beta)`.
 
-Smoothness is measured, as for the Clifford map and the quadratic two-form of `s`
-(`TauCeti.Analysis.PDE.SeibergWitten.Bundle.SmoothCliffordMap`), in the charts of the associated
-bundles `W^ε` and `L`, which are those of the principal bundle of `s`; no smoothness of the
-principal bundle itself is used. The complex vector bundles are read as real vector bundles over
-the real base.
+Smoothness is measured, as for the Clifford map and the quadratic two-form of $`s`
+({module -checked}`TauCeti.Analysis.PDE.SeibergWitten.Bundle.SmoothCliffordMap`), in the charts of
+the associated bundles $`W^{\varepsilon}` and $`L`, which are those of the principal bundle of $`s`;
+no smoothness of the principal bundle itself is used. The complex vector bundles are read as real
+vector bundles over the real base.
 
-* **The forward map.** The trivial component `⟪u x, ψ⟫` is a Hermitian pairing of smooth maps
-  into an associated bundle, hence smooth (`ContMDiff.inner_associatedBundle`); the component
-  `ω(u x, ψ)` is the descent of the equivariant model pairing of `ω`, hence smooth
-  (`ContMDiff.associatedBundleBilinearMap`). So the splitting is `C^n` from the total space of
-  `W^ε` to that of `1 ⊕ L` (`TauCeti.SpinCStructure.contMDiff_totalSpaceMk_halfSpinorEquivProd`).
-* **The inverse.** The fibres have finite rank, so the inverses of a `C^n` family of fibrewise
-  linear isomorphisms form a `C^n` family (`TauCeti.bundleDiffeomorph`). On sections, a section
-  `ψ` of `W^ε` is `C^n` exactly when its components `⟪u, ψ⟫` and `ω(u, ψ)` are
-  (`TauCeti.SpinCStructure.contMDiff_totalSpaceMk_iff_halfSpinorEquivProd`), and a `C^n` function
-  `a` and a `C^n` section `l` of `L` give the `C^n` section of `W^ε` with components `(a, l)`
-  (`TauCeti.SpinCStructure.contMDiff_halfSpinorEquivProd_symm`).
+* *The forward map.* The trivial component $`\langle u(x), \psi \rangle` is a Hermitian pairing of
+  smooth maps into an associated bundle, hence smooth ({name}`ContMDiff.inner_associatedBundle`);
+  the component $`\omega(u x, \psi)` is the descent of the equivariant model pairing of $`\omega`,
+  hence smooth ({name}`ContMDiff.associatedBundleBilinearMap`). So the splitting is $`C^n` from the
+  total space of $`W^{\varepsilon}` to that of $`1 \oplus L`
+  ({forward}`TauCeti.SpinCStructure.contMDiff_totalSpaceMk_halfSpinorEquivProd`).
+* *The inverse.* The fibres have finite rank, so the inverses of a $`C^n` family of fibrewise linear
+  isomorphisms form a $`C^n` family ({name}`TauCeti.bundleDiffeomorph`). On sections, a section
+  $`\psi` of $`W^{\varepsilon}` is $`C^n` exactly when its components $`\langle u, \psi \rangle` and
+  $`\omega(u, \psi)` are
+  ({forward}`TauCeti.SpinCStructure.contMDiff_totalSpaceMk_iff_halfSpinorEquivProd`), and a $`C^n`
+  function $`a` and a $`C^n` section $`l` of $`L` give the $`C^n` section of $`W^{\varepsilon}` with
+  components $`(a, l)` ({forward}`TauCeti.SpinCStructure.contMDiff_halfSpinorEquivProd_symm`).
 
 ## Main definitions
 
-* `TauCeti.SpinCStructure.halfSpinorProdDiffeomorph`: the `C^n` bundle isomorphism `W^ε ≃ 1 ⊕ L`
-  given by a `C^n` nowhere-vanishing section.
+* {forward}`TauCeti.SpinCStructure.halfSpinorProdDiffeomorph`: the $`C^n` bundle isomorphism
+  $`W^{\varepsilon} \simeq 1 \oplus L` given by a $`C^n` nowhere-vanishing section.
 
 ## Main results
 
-* `TauCeti.SpinCStructure.contMDiff_fst_halfSpinorEquivProd`,
-  `TauCeti.SpinCStructure.contMDiff_snd_halfSpinorEquivProd`: for a `C^n` nowhere-vanishing
-  section, the two components of the splitting are `C^n` on total spaces.
-* `TauCeti.SpinCStructure.contMDiff_totalSpaceMk_halfSpinorEquivProd`: the splitting is `C^n`
-  from the total space of `W^ε` to that of `1 ⊕ L`.
-* `TauCeti.SpinCStructure.toHomeomorph_halfSpinorProdDiffeomorph`: the underlying homeomorphism is
-  the topological splitting `TauCeti.SpinCStructure.halfSpinorProdHomeomorph`.
-* `TauCeti.SpinCStructure.contMDiff_totalSpaceMk_iff_halfSpinorEquivProd`,
-  `TauCeti.SpinCStructure.contMDiff_halfSpinorEquivProd_symm`: a section is `C^n` exactly when its
-  two components are, and `C^n` components give a `C^n` section.
+* {forward}`TauCeti.SpinCStructure.contMDiff_fst_halfSpinorEquivProd`,
+  {forward}`TauCeti.SpinCStructure.contMDiff_snd_halfSpinorEquivProd`: for a $`C^n`
+  nowhere-vanishing section, the two components of the splitting are $`C^n` on total spaces.
+* {forward}`TauCeti.SpinCStructure.contMDiff_totalSpaceMk_halfSpinorEquivProd`: the splitting is
+  $`C^n` from the total space of $`W^{\varepsilon}` to that of $`1 \oplus L`.
+* {forward}`TauCeti.SpinCStructure.toHomeomorph_halfSpinorProdDiffeomorph`: the underlying
+  homeomorphism is the topological splitting
+  {name}`TauCeti.SpinCStructure.halfSpinorProdHomeomorph`.
+* {forward}`TauCeti.SpinCStructure.contMDiff_totalSpaceMk_iff_halfSpinorEquivProd`,
+  {forward}`TauCeti.SpinCStructure.contMDiff_halfSpinorEquivProd_symm`: a section is $`C^n` exactly
+  when its two components are, and $`C^n` components give a $`C^n` section.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, §1(c)–(d).
-* C. Okonek and A. Teleman, *Seiberg–Witten invariants and the Van de Ven conjecture*, 1995, §5.
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* C. Okonek and A. Teleman, _Seiberg–Witten invariants and the Van de Ven conjecture_, 1995, §5.
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, §10.7.
 -/
 
@@ -105,8 +115,8 @@ variable {X : Type*} [TopologicalSpace X] {F : Type*} {E : X → Type w}
 local notation "hpos" => QuadraticMap.Nondegenerate.ne_zero (nondegenerate_realCliffordForm 4 0)
 local notation "SpinC" => spinCGroup (realCliffordForm 4 0) hpos
 
-/-- The model determinant pairing of `ω` as a real-bilinear map, the form in which its descent to
-the associated bundles is measured over the real base. -/
+/-- The model determinant pairing of {lean}`ω` as a real-bilinear map, the form in which its descent
+to the associated bundles is measured over the real base. -/
 private def halfSpinorDetPairingReal (ω : o.HalfSpinModel hQ b ρ hρ ε [⋀^Fin 2]→ₗ[ℂ] ℂ) :
     o.HalfSpinModel hQ b ρ hρ ε →L[ℝ] o.HalfSpinModel hQ b ρ hρ ε →L[ℝ] DeterminantModel 4 :=
   (ContinuousLinearMap.restrictScalarsL ℂ _ _ ℝ ℝ).comp
@@ -122,7 +132,8 @@ private theorem halfSpinorDetPairingReal_smul_smul (g : SpinC)
     halfSpinorDetPairingReal ω (g • ψ) (g • φ) = g • halfSpinorDetPairingReal ω ψ φ := by
   simp only [halfSpinorDetPairingReal_apply, halfSpinorDetPairing_smul_smul h₂]
 
-/-- The real descent of the model determinant pairing is the determinant pairing `ω(v, ψ)`. -/
+/-- The real descent of the model determinant pairing is the determinant pairing $`\omega(v, \psi)`.
+-/
 private theorem bilinearMap_halfSpinorDetPairingReal_apply {x : X}
     (v ψ : s.halfSpinorBundle o hQ b ρ hρ ε x) :
     AssociatedBundle.bilinearMap (P := s.P) (halfSpinorDetPairingReal ω)
@@ -134,8 +145,8 @@ private theorem bilinearMap_halfSpinorDetPairingReal_apply {x : X}
   rw [AssociatedBundle.bilinearMap_mk, halfSpinorDetAlternatingMap_mk_mk,
     halfSpinorDetPairingReal_apply, halfSpinorDetPairing_apply]
 
-/-- **The trivial component of the splitting is `C^n`** on the total space of `W^ε`, for the
-splittings by the values of a `C^n` nowhere-vanishing section `u`. -/
+/-- *The trivial component of the splitting is $`C^n`* on the total space of $`W^{\varepsilon}`, for
+the splittings by the values of a $`C^n` nowhere-vanishing section {lean}`u`. -/
 theorem contMDiff_fst_halfSpinorEquivProd (hω : ω ≠ 0) (hu : ∀ x, u x ≠ 0)
     (hc : ContMDiff IB (IB.prod 𝓘(ℝ, o.HalfSpinModel hQ b ρ hρ ε)) n
       fun x ↦ TotalSpace.mk' (o.HalfSpinModel hQ b ρ hρ ε) x (u x)) :
@@ -145,8 +156,9 @@ theorem contMDiff_fst_halfSpinorEquivProd (hω : ω ≠ 0) (hu : ∀ x, u x ≠ 
   simp only [halfSpinorEquivProd_apply]
   exact (hc.comp (contMDiff_proj _)).inner_associatedBundle contMDiff_id
 
-/-- **The determinant-line component of the splitting is `C^n`** from the total space of `W^ε` to
-that of `L`, for the splittings by the values of a `C^n` nowhere-vanishing section `u`. -/
+/-- *The determinant-line component of the splitting is $`C^n`* from the total space of
+$`W^{\varepsilon}` to that of $`L`, for the splittings by the values of a $`C^n` nowhere-vanishing
+section {lean}`u`. -/
 theorem contMDiff_snd_halfSpinorEquivProd (hω : ω ≠ 0) (hu : ∀ x, u x ≠ 0)
     (hc : ContMDiff IB (IB.prod 𝓘(ℝ, o.HalfSpinModel hQ b ρ hρ ε)) n
       fun x ↦ TotalSpace.mk' (o.HalfSpinModel hQ b ρ hρ ε) x (u x)) :
@@ -159,10 +171,11 @@ theorem contMDiff_snd_halfSpinorEquivProd (hω : ω ≠ 0) (hu : ∀ x, u x ≠ 
     (w := fun z ↦ z.snd) contMDiff_id).congr fun z ↦ ?_
   rw [halfSpinorEquivProd_apply, bilinearMap_halfSpinorDetPairingReal_apply]
 
-/-- **The splitting is `C^n` on total spaces**: for the splittings by the values of a `C^n`
-nowhere-vanishing section `u`, the map sending `ψ ∈ W^ε_x` to `(⟪u x, ψ⟫, ω(u x, ψ))` in the fibre
-`ℂ × L_x` of the sum of the trivial line bundle and the determinant line is `C^n` from the total
-space of `W^ε` to that of `1 ⊕ L`. -/
+/-- *The splitting is $`C^n` on total spaces*: for the splittings by the values of a $`C^n`
+nowhere-vanishing section {lean}`u`, the map sending $`\psi \in W^{\varepsilon}_x` to
+$`(\langle u(x), \psi \rangle, \omega(u(x), \psi))` in the fibre $`\mathbb{C} \times L_x` of the sum
+of the trivial line bundle and the determinant line is $`C^n` from the total space of
+$`W^{\varepsilon}` to that of $`1 \oplus L`. -/
 theorem contMDiff_totalSpaceMk_halfSpinorEquivProd (hω : ω ≠ 0) (hu : ∀ x, u x ≠ 0)
     (hc : ContMDiff IB (IB.prod 𝓘(ℝ, o.HalfSpinModel hQ b ρ hρ ε)) n
       fun x ↦ TotalSpace.mk' (o.HalfSpinModel hQ b ρ hρ ε) x (u x)) :
@@ -177,13 +190,14 @@ theorem contMDiff_totalSpaceMk_halfSpinorEquivProd (hω : ω ≠ 0) (hu : ∀ x,
       contMDiff_snd_halfSpinorEquivProd (h₂ := h₂) hω hu hc z⟩
 
 variable (h₂ s) in
-/-- **The splitting `W^ε ≃ 1 ⊕ L` of a half-spinor bundle by a `C^n` nowhere-vanishing section**,
-as a `C^n` isomorphism of vector bundles: the `C^n` diffeomorphism of total spaces that sends
-`ψ ∈ W^ε_x` to `(⟪u x, ψ⟫, ω(u x, ψ))` in the fibre `ℂ × L_x` of the sum of the trivial line
-bundle and the determinant line (`TauCeti.SpinCStructure.halfSpinorProdDiffeomorph_apply`). Its
-underlying homeomorphism is the topological splitting
-`TauCeti.SpinCStructure.halfSpinorProdHomeomorph`; the inverse is `C^n` because the fibres are
-finite-dimensional. -/
+/-- *The splitting $`W^{\varepsilon} \simeq 1 \oplus L` of a half-spinor bundle by a $`C^n`
+nowhere-vanishing section*, as a $`C^n` isomorphism of vector bundles: the $`C^n` diffeomorphism of
+total spaces that sends $`\psi \in W^{\varepsilon}_x` to
+$`(\langle u(x), \psi \rangle, \omega(u(x), \psi))` in the fibre $`\mathbb{C} \times L_x` of the sum
+of the trivial line bundle and the determinant line
+({forward}`TauCeti.SpinCStructure.halfSpinorProdDiffeomorph_apply`). Its underlying homeomorphism is
+the topological splitting {name}`TauCeti.SpinCStructure.halfSpinorProdHomeomorph`; the inverse is
+$`C^n` because the fibres are finite-dimensional. -/
 def halfSpinorProdDiffeomorph (hω : ω ≠ 0) (hu : ∀ x, u x ≠ 0)
     (hc : ContMDiff IB (IB.prod 𝓘(ℝ, o.HalfSpinModel hQ b ρ hρ ε)) n
       fun x ↦ TotalSpace.mk' (o.HalfSpinModel hQ b ρ hρ ε) x (u x)) :
@@ -196,7 +210,8 @@ def halfSpinorProdDiffeomorph (hω : ω ≠ 0) (hu : ∀ x, u x ≠ 0)
     (by simpa only [ContinuousLinearEquiv.coe_restrictScalars'] using
       contMDiff_totalSpaceMk_halfSpinorEquivProd (h₂ := h₂) hω hu hc)
 
-/-- The `C^n` bundle isomorphism `W^ε ≃ 1 ⊕ L` is the fibrewise splitting by the values of `u`. -/
+/-- The $`C^n` bundle isomorphism $`W^{\varepsilon} \simeq 1 \oplus L` is the fibrewise splitting by
+the values of {lean}`u`. -/
 @[simp]
 theorem halfSpinorProdDiffeomorph_apply (hω : ω ≠ 0) (hu : ∀ x, u x ≠ 0)
     (hc : ContMDiff IB (IB.prod 𝓘(ℝ, o.HalfSpinModel hQ b ρ hρ ε)) n
@@ -207,8 +222,8 @@ theorem halfSpinorProdDiffeomorph_apply (hω : ω ≠ 0) (hu : ∀ x, u x ≠ 0)
   rw [halfSpinorProdDiffeomorph, bundleDiffeomorph_apply,
     ContinuousLinearEquiv.coe_restrictScalars']
 
-/-- The inverse of the `C^n` bundle isomorphism `W^ε ≃ 1 ⊕ L` is the inverse of the fibrewise
-splitting by the values of `u`. -/
+/-- The inverse of the $`C^n` bundle isomorphism $`W^{\varepsilon} \simeq 1 \oplus L` is the inverse
+of the fibrewise splitting by the values of {lean}`u`. -/
 @[simp]
 theorem halfSpinorProdDiffeomorph_symm_apply (hω : ω ≠ 0) (hu : ∀ x, u x ≠ 0)
     (hc : ContMDiff IB (IB.prod 𝓘(ℝ, o.HalfSpinModel hQ b ρ hρ ε)) n
@@ -219,8 +234,9 @@ theorem halfSpinorProdDiffeomorph_symm_apply (hω : ω ≠ 0) (hu : ∀ x, u x �
   rw [halfSpinorProdDiffeomorph, bundleDiffeomorph_symm_apply,
     ContinuousLinearEquiv.coe_restrictScalars'_symm]
 
-/-- The underlying homeomorphism of the `C^n` bundle isomorphism `W^ε ≃ 1 ⊕ L` is the
-topological splitting `TauCeti.SpinCStructure.halfSpinorProdHomeomorph`. -/
+/-- The underlying homeomorphism of the $`C^n` bundle isomorphism
+$`W^{\varepsilon} \simeq 1 \oplus L` is the topological splitting
+{name}`TauCeti.SpinCStructure.halfSpinorProdHomeomorph`. -/
 @[simp]
 theorem toHomeomorph_halfSpinorProdDiffeomorph (hω : ω ≠ 0) (hu : ∀ x, u x ≠ 0)
     (hc : ContMDiff IB (IB.prod 𝓘(ℝ, o.HalfSpinModel hQ b ρ hρ ε)) n
@@ -231,11 +247,12 @@ theorem toHomeomorph_halfSpinorProdDiffeomorph (hω : ω ≠ 0) (hu : ∀ x, u x
     rw [Diffeomorph.coe_toHomeomorph, halfSpinorProdDiffeomorph_apply,
       halfSpinorProdHomeomorph_apply]
 
-/-- **`C^n` components give a `C^n` section of `W^ε`**: for the splitting by a `C^n`
-nowhere-vanishing section `u`, a `C^n` function `a` and a `C^n` section `l` of the determinant
-line give the `C^n` section of `W^ε` with components `(a x, l x)`, that is,
-`(a x / ‖u x‖²) u x + β x` with `β x` the vector of the complementary summand of component `l x`
-(`TauCeti.SpinCStructure.smul_add_halfSpinorEquivProd_symm_zero`). -/
+/-- *$`C^n` components give a $`C^n` section of $`W^{\varepsilon}`*: for the splitting by a $`C^n`
+nowhere-vanishing section {lean}`u`, a $`C^n` function {lean}`a` and a $`C^n` section {lean}`l` of
+the determinant line give the $`C^n` section of $`W^{\varepsilon}` with components
+{lean}`(a x, l x)`, that is, $`(a(x) / \|u(x)\|^2)\, u(x) + \beta(x)` with $`\beta x` the vector of
+the complementary summand of component {lean}`l x`
+({name}`TauCeti.SpinCStructure.smul_add_halfSpinorEquivProd_symm_zero`). -/
 theorem contMDiff_halfSpinorEquivProd_symm (hω : ω ≠ 0) (hu : ∀ x, u x ≠ 0)
     (hc : ContMDiff IB (IB.prod 𝓘(ℝ, o.HalfSpinModel hQ b ρ hρ ε)) n
       fun x ↦ TotalSpace.mk' (o.HalfSpinModel hQ b ρ hρ ε) x (u x))
@@ -252,10 +269,10 @@ theorem contMDiff_halfSpinorEquivProd_symm (hω : ω ≠ 0) (hu : ∀ x, u x ≠
   exact ((s.halfSpinorProdDiffeomorph h₂ hω hu hc).symm.contMDiff.comp h).congr fun x ↦ by
     rw [Function.comp_apply, halfSpinorProdDiffeomorph_symm_apply]
 
-/-- **A section of `W^ε` is `C^n` exactly when its two components are**: for the splitting by a
-`C^n` nowhere-vanishing section `u`, a section `ψ` of `W^ε` is `C^n` if and only if its trivial
-component `x ↦ ⟪u x, ψ x⟫` is `C^n` and its component `x ↦ ω(u x, ψ x)` is a `C^n` section of the
-determinant line. -/
+/-- *A section of $`W^{\varepsilon}` is $`C^n` exactly when its two components are*: for the
+splitting by a $`C^n` nowhere-vanishing section {lean}`u`, a section {lean}`ψ` of $`W^{\varepsilon}`
+is $`C^n` if and only if its trivial component {lean}`fun x ↦ ⟪u x, ψ x⟫_ℂ` is $`C^n` and its
+component $`x \mapsto \omega(u x, \psi x)` is a $`C^n` section of the determinant line. -/
 theorem contMDiff_totalSpaceMk_iff_halfSpinorEquivProd (hω : ω ≠ 0) (hu : ∀ x, u x ≠ 0)
     (hc : ContMDiff IB (IB.prod 𝓘(ℝ, o.HalfSpinModel hQ b ρ hρ ε)) n
       fun x ↦ TotalSpace.mk' (o.HalfSpinModel hQ b ρ hρ ε) x (u x))

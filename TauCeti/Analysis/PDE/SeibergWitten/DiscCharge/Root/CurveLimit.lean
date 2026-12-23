@@ -10,67 +10,71 @@ public import TauCeti.Analysis.PDE.SeibergWitten.DiscCharge.TransverseFlux
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Normal.SliceLimit
 import TauCeti.Analysis.PDE.SeibergWitten.DiscCharge.NewtonVariance
 import TauCeti.Analysis.Polynomial.PrescribedPowerSums
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The zero sets converge to a `J_N`-holomorphic root multigraph
+# The zero sets converge to a $`J_N`-holomorphic root multigraph
 
 In Taubes's passage from Seiberg–Witten solutions to pseudoholomorphic curves, the fields
-`(b, α)` are read in a tube `X × ℂ` about a curve, with base coordinate `z` and dilated normal
-coordinate `w`, and their cutoff current `Θ = i F_a + d(χ(|α|²) τ)`
-(`TauCeti.SeibergWitten.cutoffCurrent`) is cut into normal slices. Two descriptions of these
-slices are in use:
+$`(b, \alpha)` are read in a tube $`X \times \mathbb{C}` about a curve, with base coordinate $`z`
+and dilated normal coordinate $`w`, and their cutoff current
+$`\Theta = i F_a + d(\chi(|\alpha|^2) \tau)` ({name}`TauCeti.SeibergWitten.cutoffCurrent`) is cut
+into normal slices. Two descriptions of these slices are in use:
 
-* the normalized slice `F_z dλ / 2π` on the closed disc of radius `R`, split into its positive
-  and negative parts (`TauCeti.SeibergWitten.posSliceMeasure`,
-  `TauCeti.SeibergWitten.negSliceMeasure`), where `F_z` is the slice density of the normal disc
-  `w ↦ (z, w)`; it is the form of the hypotheses of the support estimate
-  (`TauCeti.SeibergWitten.tendsto_hausdorffEDist_rootGraph_of_tendstoUniformlyOn`);
-* the slice moments `∫ g dμ_z` of the normalized current `T = Θ / 2π`
-  (`TauCeti.sliceMoment`); it is the form of the hypotheses of the compactness theorem for the
-  Newton coefficients and of the normalization of their root multigraph by `J_N`-holomorphic
-  discs (`TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_sliceMoment_isJHolomorphicOn`).
+* the normalized slice $`F_z \, d\lambda / 2\pi` on the closed disc of radius $`R`, split into its
+  positive and negative parts ({name}`TauCeti.SeibergWitten.posSliceMeasure`,
+  {name}`TauCeti.SeibergWitten.negSliceMeasure`), where $`F_z` is the slice density of the normal
+  disc $`w \mapsto (z, w)`; it is the form of the hypotheses of the support estimate
+  ({name}`TauCeti.SeibergWitten.tendsto_hausdorffEDist_rootGraph_of_tendstoUniformlyOn`);
+* the slice moments $`\int g \, d\mu_z` of the normalized current $`T = \Theta / 2\pi`
+  ({name}`TauCeti.sliceMoment`); it is the form of the hypotheses of the compactness theorem for the
+  Newton coefficients and of the normalization of their root multigraph by $`J_N`-holomorphic
+  discs ({name}`TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_sliceMoment_isJHolomorphicOn`).
 
-When the fields are close to the vacuum outside the disc of radius `R`, `|α|² > 1 / 2` there,
-the current vanishes outside the tube `X × closedBall 0 R`, and the two descriptions agree
-(`TauCeti.Analysis.PDE.SeibergWitten.DiscCharge.SliceMeasure`): the positive and negative
-slice measures are the measures with densities the positive and negative parts of the slice of
-`T` (`TauCeti.SeibergWitten.posSliceMeasure_sliceDensity_prodMk`,
-`TauCeti.SeibergWitten.negSliceMeasure_sliceDensity_prodMk`), so their moments differ by the
-slice moments of `T`
-(`TauCeti.SeibergWitten.integral_posSliceMeasure_sub_integral_negSliceMeasure_sliceDensity_prodMk`).
+When the fields are close to the vacuum outside the disc of radius $`R`, $`|\alpha|^2 > 1 / 2`
+there, the current vanishes outside the tube $`X \times \operatorname{closedBall}(0, R)`, and the
+two descriptions agree ({module}`TauCeti.Analysis.PDE.SeibergWitten.DiscCharge.SliceMeasure`): the
+positive and negative slice measures are the measures with densities the positive and negative parts
+of the slice of $`T` ({name}`TauCeti.SeibergWitten.posSliceMeasure_sliceDensity_prodMk`,
+{name}`TauCeti.SeibergWitten.negSliceMeasure_sliceDensity_prodMk`), so their moments differ by the
+slice moments of $`T`
+({name}`TauCeti.SeibergWitten.integral_posSliceMeasure_sub_integral_negSliceMeasure_sliceDensity_prodMk`).
 
-This file joins the two results. First, for any sequence of fields along a filter, if over a
-compact set `s` of base points the moments of the normalized slices converge uniformly to the
-power sums of multisets `R₀ z` of `m` points, then the zero sets `Z i` converge in the Hausdorff
-distance of the tube to the multigraph `{(z, w) | z ∈ s, w ∈ R₀ z}`
-(`TauCeti.SeibergWitten.tendsto_hausdorffEDist_setOf_mem_of_tendstoUniformlyOn`); limits of
-marked points at which `|α|` is small lie on it
-(`TauCeti.SeibergWitten.mem_of_tendsto_of_normSq_le_of_tendstoUniformlyOn`), and a zero of
-normal modulus `a` in every `Z i` leaves a point of normal modulus `a` on it
-(`TauCeti.SeibergWitten.exists_mem_norm_eq_of_tendstoUniformlyOn`). The limiting polynomials are
-the Newton polynomials of the limiting power sums; their coefficients are uniform limits of
-those of the fields (`TauCeti.tendstoUniformlyOn_coeff_newtonPolynomial`).
+This file joins the two results. First, for any sequence of fields along a filter, if over a compact
+set $`s` of base points the moments of the normalized slices converge uniformly to the power sums of
+multisets $`R_0 z` of $`m` points, then the zero sets $`Z i` converge in the Hausdorff distance of
+the tube to the multigraph $`\{(z, w) \mid z \in s, w \in R_0 z\}`
+({forward}`TauCeti.SeibergWitten.tendsto_hausdorffEDist_setOf_mem_of_tendstoUniformlyOn`); limits of
+marked points at which $`|\alpha|` is small lie on it
+({forward}`TauCeti.SeibergWitten.mem_of_tendsto_of_normSq_le_of_tendstoUniformlyOn`), and a zero of
+normal modulus $`a` in every $`Z i` leaves a point of normal modulus $`a` on it
+({forward}`TauCeti.SeibergWitten.exists_mem_norm_eq_of_tendstoUniformlyOn`). The limiting
+polynomials are the Newton polynomials of the limiting power sums; their coefficients are uniform
+limits of those of the fields ({name}`TauCeti.tendstoUniformlyOn_coeff_newtonPolynomial`).
 
-Second, for a sequence of smooth fields on `ℂ × ℂ` satisfying the hypotheses of both results,
-there are a subsequence and multisets `R₀ z` of `m` points such that the root multigraph of the
-`R₀ z` is normalized by `J_N`-holomorphic discs, for the almost complex structure `J_N` of the
-limiting operator `\bar∂ + ν₀ W + μ₀ \bar W`, and the zero sets of the subsequence, lying over a
-compact set `s` of base points, converge to its part over `s` in the Hausdorff distance, keeping
-marked points of small `|α|` and the zeros of largest normal modulus
-(`TauCeti.SeibergWitten.exists_strictMono_isJHolomorphicOn_tendsto_hausdorffEDist`).
+Second, for a sequence of smooth fields on $`\mathbb{C} \times \mathbb{C}` satisfying the hypotheses
+of both results, there are a subsequence and multisets $`R_0 z` of $`m` points such that the root
+multigraph of the $`R_0 z` is normalized by $`J_N`-holomorphic discs, for the almost complex
+structure $`J_N` of the limiting operator $`\bar\partial + \nu_0 W + \mu_0 \bar W`, and the zero
+sets of the subsequence, lying over a compact set $`s` of base points, converge to its part over
+$`s` in the Hausdorff distance, keeping marked points of small $`|\alpha|` and the zeros of largest
+normal modulus
+({forward}`TauCeti.SeibergWitten.exists_strictMono_isJHolomorphicOn_tendsto_hausdorffEDist`).
 
 The inputs that the coupled equations have to supply are hypotheses, as in
-`TauCeti.Analysis.PDE.SeibergWitten.DiscCharge.TubeSupport` and
-`TauCeti.Geometry.Symplectic.JHolomorphic.Normal.SliceLimit`: the smallness of the negative mass
-and of the Newton variance, the `Lᵖ` smallness of the part of the current anti-invariant under
-the model complex structures, the off-zero bound and the winding of the fields around their
+{module}`TauCeti.Analysis.PDE.SeibergWitten.DiscCharge.TubeSupport` and
+{module}`TauCeti.Geometry.Symplectic.JHolomorphic.Normal.SliceLimit`: the smallness of the negative
+mass and of the Newton variance, the $`L^p` smallness of the part of the current anti-invariant
+under the model complex structures, the off-zero bound and the winding of the fields around their
 zeros.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, §6.
-* C. H. Taubes, *GR = SW: counting curves and connections*, J. Differential Geom. 52 (1999),
+* C. H. Taubes, _GR = SW: counting curves and connections_, J. Differential Geom. 52 (1999),
   453–609.
 -/
 
@@ -93,11 +97,12 @@ variable {ι : Type*} {l : Filter ι} {X : Type u} [NormedAddCommGroup X] [Norme
   {m : ℕ} {R C c c₀ : ℝ} {χ : ℝ → ℝ} {b : ι → X × ℂ → (X × ℂ) [⋀^Fin 1]→L[ℝ] ℝ}
   {α : ι → X × ℂ → ℂ} {s : Set X} {R₀ : X → Multiset ℂ} {Z : ι → Set (X × ℂ)} {r h ρ : ι → ℝ}
 
-/-- **The limiting polynomials.** If the moments of the normalized slices of the fields over `s`
-converge uniformly to the power sums of multisets `R₀ x` of `m` points, then the Newton
-polynomials of the fields converge coefficientwise, uniformly on `s`, to the polynomials
-`q x = ∏_{w ∈ R₀ x} (X - w)`, which are monic of degree `m`, have continuous coefficients on `s`,
-and whose root graph over `s` is `{(x, w) | x ∈ s, w ∈ R₀ x}`. -/
+/-- *The limiting polynomials.* If the moments of the normalized slices of the fields over {lean}`s`
+converge uniformly to the power sums of multisets $`R_0 x` of {lean}`m` points, then the Newton
+polynomials of the fields converge coefficientwise, uniformly on {lean}`s`, to the polynomials
+$`q x = \prod_{w \in R_0 x} (X - w)`, which are monic of degree {lean}`m`, have continuous
+coefficients on {lean}`s`, and whose root graph over {lean}`s` is
+$`\{(x, w) \mid x \in s, w \in R_0 x\}`. -/
 private theorem exists_newtonPolynomial_tendstoUniformlyOn [l.NeBot]
     (hα : ∀ i, ContDiff ℝ 2 (α i)) (hb : ∀ i, ContDiff ℝ 1 (b i)) (hχ : ContDiff ℝ 1 χ)
     (hχ₀ : χ =ᶠ[𝓝 0] 0) (hχ₁ : EqOn χ 1 (Ioi (1 / 2)))
@@ -205,16 +210,17 @@ private theorem tendsto_hausdorffEDist_setOf_mem_and_retention [l.NeBot]
     rw [hqR₀] at hy
     exact ⟨y.1, hy.1, y.2, hy.2, hya⟩
 
-/-- **Two-sided convergence to the multigraph of the limiting roots.** Along a filter, let
-`(b i, α i)` be `C²` pairs on the tube `X × ℂ` whose sections satisfy `|α i|² > 1 / 2` outside
-the closed disc of radius `R` in every normal fibre, with a common `C¹` cutoff `χ` vanishing near
-`0` and equal to `1` above `1 / 2`. Assume the hypotheses of
-`TauCeti.SeibergWitten.tendsto_hausdorffEDist_rootGraph_newtonPolynomial` over a compact set `s`
-of base points (eventually mass `m`, negative masses and Newton variances tending to zero, the
-off-zero bound and the winding of `α i` around the points of `Z i`), and that the moments
-`∫ wᵏ dμ⁺ - ∫ wᵏ dμ⁻` of the normalized slices converge uniformly on `s`, for `1 ≤ k ≤ m`, to the
-power sums of multisets `R₀ x` of `m` points. Then the sets `Z i` converge in the Hausdorff
-distance of `X × ℂ` to the multigraph `{(x, w) | x ∈ s, w ∈ R₀ x}`. -/
+/-- *Two-sided convergence to the multigraph of the limiting roots.* Along a filter, let
+$`(b i, \alpha i)` be $`C^2` pairs on the tube $`X \times \mathbb{C}` whose sections satisfy
+$`|\alpha i|^2 > 1 / 2` outside the closed disc of radius {lean}`R` in every normal fibre, with a
+common $`C^1` cutoff {lean}`χ` vanishing near $`0` and equal to $`1` above $`1 / 2`. Assume the
+hypotheses of {name}`TauCeti.SeibergWitten.tendsto_hausdorffEDist_rootGraph_newtonPolynomial` over a
+compact set {lean}`s` of base points (eventually mass {lean}`m`, negative masses and Newton
+variances tending to zero, the off-zero bound and the winding of $`\alpha i` around the points of
+$`Z i`), and that the moments $`\int w^k \, d\mu^+ - \int w^k \, d\mu^-` of the normalized slices
+converge uniformly on {lean}`s`, for $`1 \le k \le m`, to the power sums of multisets $`R_0 x` of
+{lean}`m` points. Then the sets $`Z i` converge in the Hausdorff distance of $`X \times \mathbb{C}`
+to the multigraph $`\{(x, w) \mid x \in s, w \in R_0 x\}`. -/
 theorem tendsto_hausdorffEDist_setOf_mem_of_tendstoUniformlyOn
     (hc : 0 < c) (hα : ∀ i, ContDiff ℝ 2 (α i)) (hb : ∀ i, ContDiff ℝ 1 (b i))
     (hχ : ContDiff ℝ 1 χ) (hχ₀ : χ =ᶠ[𝓝 0] 0) (hχ₁ : EqOn χ 1 (Ioi (1 / 2)))
@@ -249,12 +255,12 @@ theorem tendsto_hausdorffEDist_setOf_mem_of_tendstoUniformlyOn
   · exact (tendsto_hausdorffEDist_setOf_mem_and_retention hc hα hb hχ hχ₀ hχ₁ hR hr hh₀ hh hρ hmass
       hneg hvar hbound hZ hs hR₀ hmom).1
 
-/-- **Retention of marked points.** Under the hypotheses of
-`TauCeti.SeibergWitten.tendsto_hausdorffEDist_setOf_mem_of_tendstoUniformlyOn`, let `y i` be
-points of the tube `s × closedBall 0 R` at which eventually `|α i (y i)|² ≤ σ`, for some
-`σ < 1`, such as marked points at which `α i` is small. If `y i → y₀`, then `y₀` lies on the
-multigraph of the limiting roots: its base point lies in `s` and its normal coordinate is a point
-of `R₀` over it. -/
+/-- *Retention of marked points.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.tendsto_hausdorffEDist_setOf_mem_of_tendstoUniformlyOn`, let $`y i` be
+points of the tube {lean}`s × closedBall 0 R` at which eventually $`|\alpha i (y i)|^2 \le \sigma`,
+for some $`\sigma < 1`, such as marked points at which $`\alpha i` is small. If $`y i \to y_0`, then
+{lean}`y₀` lies on the multigraph of the limiting roots: its base point lies in {lean}`s` and its
+normal coordinate is a point of {lean}`R₀` over it. -/
 theorem mem_of_tendsto_of_normSq_le_of_tendstoUniformlyOn [l.NeBot]
     (hc : 0 < c) (hα : ∀ i, ContDiff ℝ 2 (α i)) (hb : ∀ i, ContDiff ℝ 1 (b i))
     (hχ : ContDiff ℝ 1 χ) (hχ₀ : χ =ᶠ[𝓝 0] 0) (hχ₁ : EqOn χ 1 (Ioi (1 / 2)))
@@ -290,11 +296,11 @@ theorem mem_of_tendsto_of_normSq_le_of_tendstoUniformlyOn [l.NeBot]
   (tendsto_hausdorffEDist_setOf_mem_and_retention hc hα hb hχ hχ₀ hχ₁ hR hr hh₀ hh hρ hmass hneg
     hvar hbound hZ hs hR₀ hmom).2.1 σ hσ y hy y₀ hy₀
 
-/-- **Retention of a zero of given normal modulus.** Under the hypotheses of
-`TauCeti.SeibergWitten.tendsto_hausdorffEDist_setOf_mem_of_tendstoUniformlyOn`, if eventually
-some point of `Z i` has normal modulus `a`, then some point of the limiting roots has modulus `a`.
-With the normal coordinate dilated so that the zeros of largest normal modulus have modulus one,
-a maximal zero keeps normal modulus one in the limit. -/
+/-- *Retention of a zero of given normal modulus.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.tendsto_hausdorffEDist_setOf_mem_of_tendstoUniformlyOn`, if eventually
+some point of $`Z i` has normal modulus {lean}`a`, then some point of the limiting roots has modulus
+{lean}`a`. With the normal coordinate dilated so that the zeros of largest normal modulus have
+modulus one, a maximal zero keeps normal modulus one in the limit. -/
 theorem exists_mem_norm_eq_of_tendstoUniformlyOn [l.NeBot]
     (hc : 0 < c) (hα : ∀ i, ContDiff ℝ 2 (α i)) (hb : ∀ i, ContDiff ℝ 1 (b i))
     (hχ : ContDiff ℝ 1 χ) (hχ₀ : χ =ᶠ[𝓝 0] 0) (hχ₁ : EqOn χ 1 (Ioi (1 / 2)))
@@ -330,37 +336,38 @@ theorem exists_mem_norm_eq_of_tendstoUniformlyOn [l.NeBot]
 
 end Sequence
 
-/-! ### The limiting `J_N`-holomorphic curve -/
+/-! ### The limiting $`J_N`-holomorphic curve -/
 
-/-- **The zero sets converge to a `J_N`-holomorphic root multigraph.** Let `(b n, α n)` be smooth
-pairs on the tube `ℂ × ℂ`, with base coordinate `z` and normal coordinate `w`, whose sections
-satisfy `|α n|² > 1 / 2` outside the closed disc of radius `R` in every normal fibre, with a
-common smooth cutoff `χ` vanishing near `0` and equal to `1` above `1 / 2`. Over a connected open
-set `U` of base points assume:
+/-- *The zero sets converge to a $`J_N`-holomorphic root multigraph.* Let $`(b n, \alpha n)` be
+smooth pairs on the tube $`\mathbb{C} \times \mathbb{C}`, with base coordinate $`z` and normal
+coordinate $`w`, whose sections satisfy $`|\alpha n|^2 > 1 / 2` outside the closed disc of radius
+{lean}`R` in every normal fibre, with a common smooth cutoff {lean}`χ` vanishing near $`0` and equal
+to $`1` above $`1 / 2`. Over a connected open set {lean}`U` of base points assume:
 
 * the hypotheses of
-  `TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_sliceMoment_isJHolomorphicOn` for the
-  normalized cutoff currents `Θ n / 2π`, written for the normalized slices: their mass is `m`,
-  their negative masses tend to zero uniformly on `U`, their Newton variances uniformly on
-  compact subsets of `U`, and the parts of `Θ n` anti-invariant under the complex structures
-  `L n` of `\bar∂ + ν n W + μ n \bar W` tend to zero in `Lᵖ`, `p > 2`, on compact subsets, with
-  `ν n → ν₀` and `μ n → μ₀` Hölder;
-* over a compact set `s ⊆ U`, the hypotheses of
-  `TauCeti.SeibergWitten.tendsto_hausdorffEDist_rootGraph_newtonPolynomial`: the off-zero bound
-  relative to sets `Z n` lying over `s`, with `r n → ∞` and `h n → 0`, and the positive winding
-  of `α n` around every point of `Z n` on circles of radii at most `ρ n → 0`.
+  {name}`TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_sliceMoment_isJHolomorphicOn` for the
+  normalized cutoff currents $`\Theta n / 2\pi`, written for the normalized slices: their mass is
+  {lean}`m`, their negative masses tend to zero uniformly on {lean}`U`, their Newton variances
+  uniformly on compact subsets of {lean}`U`, and the parts of $`\Theta n` anti-invariant under the
+  complex structures $`L n` of $`\bar\partial + \nu n W + \mu n \bar W` tend to zero in $`L^p`,
+  $`p > 2`, on compact subsets, with $`\nu n \to \nu_0` and $`\mu n \to \mu_0` Hölder;
+* over a compact set $`s \subseteq U`, the hypotheses of
+  {name}`TauCeti.SeibergWitten.tendsto_hausdorffEDist_rootGraph_newtonPolynomial`: the off-zero
+  bound relative to sets $`Z n` lying over {lean}`s`, with $`r n \to \infty` and $`h n \to 0`, and
+  the positive winding of $`\alpha n` around every point of $`Z n` on circles of radii at most
+  $`\rho n \to 0`.
 
-Then there are a subsequence `φ` and multisets `R₀ z` of `m` points such that:
+Then there are a subsequence $`\varphi` and multisets $`R_0 z` of {lean}`m` points such that:
 
-* the root multigraph `{(y, w) | y ∈ U, w ∈ R₀ y}` is normalized at every point of `U` by
-  finitely many injective `C¹` discs, holomorphic for the almost complex structure `J_N` of the
-  limiting operator `\bar∂ + ν₀ W + μ₀ \bar W`, as in
-  `TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_sliceMoment_isJHolomorphicOn`;
-* the sets `Z (φ n)` converge to its part `{(z, w) | z ∈ s, w ∈ R₀ z}` over `s` in the Hausdorff
-  distance;
-* every limit of points of the tube over `s` at which `|α (φ n)|² ≤ σ < 1`, such as marked points
-  of small `|α|`, lies on it;
-* if eventually some point of `Z n` has normal modulus `a`, so does some point of it. -/
+* the root multigraph $`\{(y, w) \mid y \in U, w \in R_0 y\}` is normalized at every point of
+  {lean}`U` by finitely many injective $`C^1` discs, holomorphic for the almost complex structure
+  $`J_N` of the limiting operator $`\bar\partial + \nu_0 W + \mu_0 \bar W`, as in
+  {name}`TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_sliceMoment_isJHolomorphicOn`;
+* the sets $`Z (\varphi n)` converge to its part $`\{(z, w) \mid z \in s, w \in R_0 z\}` over
+  {lean}`s` in the Hausdorff distance;
+* every limit of points of the tube over {lean}`s` at which
+  $`|\alpha (\varphi n)|^2 \le \sigma < 1`, such as marked points of small $`|\alpha|`, lies on it;
+* if eventually some point of $`Z n` has normal modulus $`a`, so does some point of it. -/
 theorem exists_strictMono_isJHolomorphicOn_tendsto_hausdorffEDist {R C c c₀ : ℝ} {m : ℕ}
     {p : ℝ≥0} (hp : 2 < p) {U s : Set ℂ} (hU : IsOpen U) (hUc : IsPreconnected U)
     (hs : IsCompact s) (hsU : s ⊆ U) (hc : 0 < c) {Λ : ℝ≥0} {χ : ℝ → ℝ}

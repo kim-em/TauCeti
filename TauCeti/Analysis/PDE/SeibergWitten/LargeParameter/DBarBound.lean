@@ -10,95 +10,108 @@ public import TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.SolutionBounds
 import TauCeti.Analysis.InnerProductSpace.Complex.Basic
 import TauCeti.Analysis.InnerProductSpace.SkewSymmetric.Basic
 import TauCeti.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Taubes's `L²` bound on `∂bar_a α` for solutions of the large-parameter equations
+# Taubes's $`L^2` bound on $`\bar\partial_a \alpha` for solutions of the large-parameter equations
 
 On a closed symplectic four-manifold Taubes writes a solution of the Seiberg–Witten equations
-perturbed by `r ω` through its normalized spinor `χ = α u₀ + β`, with `u₀` a unit section of the
-canonical line and `β` orthogonal to `ℂ u₀`. The Dirac equation, together with `D_{A₀} u₀ = 0`,
-says that the complex-antilinear part `∂bar_a α` of the covariant derivative `∇_a α` of `α` is
-controlled by the derivative of `β`. Combined with the `L²` bound on `β` this gives Taubes's
-estimate
+perturbed by $`r \omega` through its normalized spinor $`\chi = \alpha u_0 + \beta`, with $`u_0` a
+unit section of the canonical line and $`\beta` orthogonal to $`\mathbb{C} u_0`. The Dirac equation,
+together with $`D_{A_0} u_0 = 0`, says that the complex-antilinear part $`\bar\partial_a \alpha` of
+the covariant derivative $`\nabla_a \alpha` of $`\alpha` is controlled by the derivative of
+$`\beta`. Combined with the $`L^2` bound on $`\beta` this gives Taubes's estimate
 
-`‖∂bar_a α‖₂ ≤ C' r^(-1/2) (‖∂_a α‖₂ + 1)`,
+$`\|\bar\partial_a \alpha\|_2 \le C' r^{-1/2} (\|\partial_a \alpha\|_2 + 1)`,
 
-with `C'` independent of `r` and of the solution: the antiholomorphic part of the derivative of `α`
-is of order `r^(-1/2)` relative to `‖∂_a α‖₂ + 1` in `L²`. It is of absolute order `r^(-1/2)` only
-for solutions whose `‖∂_a α‖₂` is bounded independently of `r`. This file proves it for the
-solutions of
-`TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.SolutionBounds`, in the following setting.
+with $`C'` independent of $`r` and of the solution: the antiholomorphic part of the derivative of
+$`\alpha` is of order $`r^{-1/2}` relative to $`\|\partial_a \alpha\|_2 + 1` in $`L^2`. It is of
+absolute order $`r^{-1/2}` only for solutions whose $`\|\partial_a \alpha\|_2` is bounded
+independently of $`r`. This file proves it for the solutions of
+{module}`TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.SolutionBounds`, in the following
+setting.
 
-* The reference connection `∇` is adapted to a smooth unit section `u` of the canonical line:
-  `∇u` is orthogonal to `J u` (`CovariantDerivative.phaseForm`), so that `∇` is its own adapted
-  connection (`CovariantDerivative.unitSectionConnection_eq_self_iff`), and `D_∇ u = 0`. These are
-  the properties of Taubes's canonical connection `A₀` and spinor `u₀`; on an almost Kähler
-  manifold the second holds where `dω = 0`
-  (`TauCeti.SeibergWitten.diracOperator_unitSectionConnection_self_eq_zero`).
-* The projection `P` onto the canonical line is the orthogonal projection onto `ℂ u`,
-  `P s = ⟪u, s⟫ u + ⟪J u, s⟫ J u`. Then `φ = P χ = f u + g J u` with `α = f + i g`,
-  `f = ⟪u, χ⟫`, `g = ⟪J u, χ⟫`.
-* The solution's connection is `∇' = ∇ + θ ⊗ J`, the covariant derivative of `α` is
-  `L = dα + i θ α`, and `∂bar_a α` is its complex-antilinear part
-  `D w = (L w + i L (J_M w)) / 2` for the almost complex structure `J_M` of `M`, which the frames
-  carry to a model complex structure.
+* The reference connection $`\nabla` is adapted to a smooth unit section $`u` of the canonical line:
+  $`\nabla u` is orthogonal to $`J u` ({name}`CovariantDerivative.phaseForm`), so that $`\nabla` is
+  its own adapted connection ({name}`CovariantDerivative.unitSectionConnection_eq_self_iff`), and
+  $`D_\nabla u = 0`. These are the properties of Taubes's canonical connection $`A_0` and spinor
+  $`u_0`; on an almost Kähler manifold the second holds where $`d\omega = 0`
+  ({name}`TauCeti.SeibergWitten.diracOperator_unitSectionConnection_self_eq_zero`).
+* The projection $`P` onto the canonical line is the orthogonal projection onto $`\mathbb{C} u`,
+  $`P s = \langle u, s \rangle u + \langle J u, s \rangle J u`. Then
+  $`\varphi = P \chi = f u + g J u` with $`\alpha = f + i g`, $`f = \langle u, \chi \rangle`,
+  $`g = \langle J u, \chi \rangle`.
+* The solution's connection is $`\nabla' = \nabla + \theta \otimes J`, the covariant derivative of
+  $`\alpha` is $`L = d\alpha + i \theta \alpha`, and $`\bar\partial_a \alpha` is its
+  complex-antilinear part $`D w = (L w + i L(J_M w)) / 2` for the almost complex structure $`J_M` of
+  $`M`, which the frames carry to a model complex structure.
 
-**Pointwise steps.** At every point the projected Dirac equation bounds `|D| ≤ |∇'β|`, with the
-Hilbert–Schmidt norm `|∇'β|² = ⟪∇'β, ∇'β⟫`
-(`TauCeti.SeibergWitten.norm_sq_le_innerCovariantDerivative_of_diracOperator_eq_zero`). Since
-`∇'φ = L u + α ∇u` (`TauCeti.SeibergWitten.covariantDerivative_clm_apply_eq_of_phaseForm_eq_zero`)
-and `∇u = (∇P) u`, the Hilbert–Schmidt norm of `∇'φ` is controlled by `L`, the bound `|∇P| ≤ c₁`
-and `|χ|`: `|∇'φ|² ≤ 8 n |L|² + 8 n c₁² |χ|² = 32 |L|² + 32 c₁² |χ|²` in dimension `n = 4`
-(`TauCeti.SeibergWitten.innerCovariantDerivative_le_of_phaseForm_eq_zero`).
+*Pointwise steps.* At every point the projected Dirac equation bounds $`|D| \le |\nabla'\beta|`,
+with the Hilbert–Schmidt norm $`|\nabla'\beta|^2 = \langle \nabla'\beta, \nabla'\beta \rangle`
+({name}`TauCeti.SeibergWitten.norm_sq_le_innerCovariantDerivative_of_diracOperator_eq_zero`). Since
+$`\nabla'\varphi = L u + \alpha \nabla u`
+({name}`TauCeti.SeibergWitten.covariantDerivative_clm_apply_eq_of_phaseForm_eq_zero`) and
+$`\nabla u = (\nabla P) u`, the Hilbert–Schmidt norm of $`\nabla'\varphi` is controlled by $`L`, the
+bound $`|\nabla P| \le c_1` and $`|\chi|`:
+$`|\nabla'\varphi|^2 \le 8 n |L|^2 + 8 n c_1^2 |\chi|^2 = 32 |L|^2 + 32 c_1^2 |\chi|^2` in dimension
+$`n = 4` ({name}`TauCeti.SeibergWitten.innerCovariantDerivative_le_of_phaseForm_eq_zero`).
 
-**Integration.** The `L²` bound on `β`
-(`TauCeti.SeibergWitten.`
-`integral_innerCovariantDerivative_add_mul_integral_norm_sq_le_of_diracOperator_eq_zero`)
-gives `∫ |D|² ≤ (8 C² / r) (∫ |∇'φ|² + ∫ |φ|²)`. Writing `L = (L - D) + D` and absorbing the
-resulting multiple of `∫ |D|²` once `r ≥ 1024 C² + 8 C`, with `|χ|² ≤ 2` from the coarse bound
-(`TauCeti.SeibergWitten.norm_sq_le_two_of_diracOperator_eq_zero`), gives
+*Integration.* The $`L^2` bound on $`\beta` (TauCeti.SeibergWitten.
+{name (full := TauCeti.SeibergWitten.integral_innerCovariantDerivative_add_mul_integral_norm_sq_le_of_diracOperator_eq_zero)}`integral_innerCovariantDerivative_add_mul_integral_norm_sq_le_of_diracOperator_eq_zero`)
+gives $`\int |D|^2 \le (8 C^2 / r) \left(\int |\nabla'\varphi|^2 + \int |\varphi|^2\right)`. Writing
+$`L = (L - D) + D` and absorbing the resulting multiple of $`\int |D|^2` once
+$`r \ge 1024 C^2 + 8 C`, with $`|\chi|^2 \le 2` from the coarse bound
+({name}`TauCeti.SeibergWitten.norm_sq_le_two_of_diracOperator_eq_zero`), gives
 
-`∫ |∂bar_a α|² ≤ (1024 C² / r) (∫ |∂_a α|² + (c₁² + 1) Vol(M))`,
+$`\int |\bar\partial_a \alpha|^2 \le (1024 C^2 / r) \left(\int |\partial_a \alpha|^2 + (c_1^2 + 1) \operatorname{Vol}(M)\right)`,
 
-where `∂_a α = L - D` is the complex-linear part of `L`. The norms of `D`, `L` and `L - D` are
-operator norms, and the square integrability of `∂_a α` is a hypothesis.
+where $`\partial_a \alpha = L - D` is the complex-linear part of $`L`. The norms of $`D`, $`L` and
+$`L - D` are operator norms, and the square integrability of $`\partial_a \alpha` is a hypothesis.
 
-**The adapted connection of another reference connection.** When instead the solution's
-connection is `∇'' = ∇' + b ⊗ J`, for the connection `∇'` adapted to `u₀` of an arbitrary
-reference connection, and `P` is any symmetric projection commuting with `J` with
-`P χ = α u₀`, the same argument bounds `∫ |∂bar_b α|²` by `(8 C² / r) (∫ |∇''φ|² + ∫ |φ|²)`.
-Here `∇''φ = L u₀ + α ∇'u₀`, so `|∇''φ|² ≤ 8 |L|² + 8 |∇'u₀|² |φ|²`
-(`TauCeti.SeibergWitten.innerCovariantDerivative_smul_add_smul_le`), and a bound `|∇'u₀| ≤ c₀`
-takes the place of the bound `c₁` on `∇P`: the same absorption gives
-`∫ |∂bar_b α|² ≤ (1024 C² / r) (∫ |∂_b α|² + (c₀² + 1) Vol(M))`.
+*The adapted connection of another reference connection.* When instead the solution's connection is
+$`\nabla'' = \nabla' + b \otimes J`, for the connection $`\nabla'` adapted to $`u_0` of an arbitrary
+reference connection, and $`P` is any symmetric projection commuting with $`J` with
+$`P \chi = \alpha u_0`, the same argument bounds $`\int |\bar\partial_b \alpha|^2` by
+$`(8 C^2 / r) \left(\int |\nabla''\varphi|^2 + \int |\varphi|^2\right)`. Here
+$`\nabla''\varphi = L u_0 + \alpha \nabla'u_0`, so
+$`|\nabla''\varphi|^2 \le 8 |L|^2 + 8 |\nabla'u_0|^2 |\varphi|^2`
+({name}`TauCeti.SeibergWitten.innerCovariantDerivative_smul_add_smul_le`), and a bound
+$`|\nabla'u_0| \le c_0` takes the place of the bound $`c_1` on $`\nabla P`: the same absorption
+gives
+$`\int |\bar\partial_b \alpha|^2 \le (1024 C^2 / r) \left(\int |\partial_b \alpha|^2 + (c_0^2 + 1) \operatorname{Vol}(M)\right)`.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.`
-  `integral_norm_sq_le_div_mul_integral_norm_sub_sq_add_of_diracOperator_eq_zero`:
-  Taubes's `L²` bound on `∂bar_a α` for solutions.
-* `TauCeti.SeibergWitten.`
-  `sqrt_integral_norm_sq_le_div_mul_sqrt_add_sqrt_of_diracOperator_eq_zero`:
-  its norm form `‖∂bar_a α‖₂ ≤ (32 C / √r) (‖∂_a α‖₂ + √((c₁² + 1) Vol M))`.
-* `TauCeti.SeibergWitten.integral_norm_sq_add_mul_integral_norm_sq_le_of_unitSectionConnection`:
-  when the solution's connection is the connection adapted to `u₀`
-  (`CovariantDerivative.unitSectionConnection`) of another reference connection, twisted by a real
-  one-form `b`, and `P χ = f u₀ + g J u₀` for an arbitrary projection `P`,
-  `∫ |∂bar_b α|² + (r / 16) ∫ |β|² ≤ (8 C² / r) (∫ |∇''φ|² + ∫ |φ|²)` for `8 C ≤ r`, with the
-  Hilbert–Schmidt norm of `∇''φ` on the right.
-* `TauCeti.SeibergWitten.sqrt_integral_norm_sq_le_of_unitSectionConnection`: its norm form
-  `‖∂bar_b α‖₂ ≤ (2 √2 C / √r) (‖∇''φ‖₂ + √(2 Vol M))`.
-* `TauCeti.SeibergWitten.`
-  `integral_norm_sq_le_div_mul_integral_norm_sub_sq_add_of_unitSectionConnection`: Taubes's
-  bound in this setting, `∫ |∂bar_b α|² ≤ (1024 C² / r) (∫ |∂_b α|² + (c₀² + 1) Vol(M))`, when
-  `|∇'u₀| ≤ c₀` for the connection `∇'` adapted to `u₀`.
-* `TauCeti.SeibergWitten.`
-  `sqrt_integral_norm_sq_le_div_mul_sqrt_add_sqrt_of_unitSectionConnection`: its norm form
-  `‖∂bar_b α‖₂ ≤ (32 C / √r) (‖∂_b α‖₂ + √((c₀² + 1) Vol M))`.
+* TauCeti.SeibergWitten.
+  {forward (full := TauCeti.SeibergWitten.integral_norm_sq_le_div_mul_integral_norm_sub_sq_add_of_diracOperator_eq_zero)}`integral_norm_sq_le_div_mul_integral_norm_sub_sq_add_of_diracOperator_eq_zero`:
+  Taubes's $`L^2` bound on $`\bar\partial_a \alpha` for solutions.
+* TauCeti.SeibergWitten.
+  {forward (full := TauCeti.SeibergWitten.sqrt_integral_norm_sq_le_div_mul_sqrt_add_sqrt_of_diracOperator_eq_zero)}`sqrt_integral_norm_sq_le_div_mul_sqrt_add_sqrt_of_diracOperator_eq_zero`:
+  its norm form
+  $`\|\bar\partial_a \alpha\|_2 \le (32 C / \sqrt{r}) \left(\|\partial_a \alpha\|_2 + \sqrt{(c_1^2 + 1) \operatorname{Vol}(M)}\right)`.
+* {forward}`TauCeti.SeibergWitten.integral_norm_sq_add_mul_integral_norm_sq_le_of_unitSectionConnection`:
+  when the solution's connection is the connection adapted to $`u_0`
+  ({name}`CovariantDerivative.unitSectionConnection`) of another reference connection, twisted by a
+  real one-form $`b`, and $`P \chi = f u_0 + g J u_0` for an arbitrary projection $`P`,
+  $`\int |\bar\partial_b \alpha|^2 + (r / 16) \int |\beta|^2 \le (8 C^2 / r) \left(\int |\nabla''\varphi|^2 + \int |\varphi|^2\right)`
+  for $`8 C \le r`, with the Hilbert–Schmidt norm of $`\nabla''\varphi` on the right.
+* {forward}`TauCeti.SeibergWitten.sqrt_integral_norm_sq_le_of_unitSectionConnection`: its norm form
+  $`\|\bar\partial_b \alpha\|_2 \le (2 \sqrt{2} C / \sqrt{r}) \left(\|\nabla''\varphi\|_2 + \sqrt{2 \operatorname{Vol}(M)}\right)`.
+* TauCeti.SeibergWitten.
+  {forward (full := TauCeti.SeibergWitten.integral_norm_sq_le_div_mul_integral_norm_sub_sq_add_of_unitSectionConnection)}`integral_norm_sq_le_div_mul_integral_norm_sub_sq_add_of_unitSectionConnection`:
+  Taubes's bound in this setting,
+  $`\int |\bar\partial_b \alpha|^2 \le (1024 C^2 / r) \left(\int |\partial_b \alpha|^2 + (c_0^2 + 1) \operatorname{Vol}(M)\right)`,
+  when $`|\nabla'u_0| \le c_0` for the connection $`\nabla'` adapted to $`u_0`.
+* TauCeti.SeibergWitten.
+  {forward (full := TauCeti.SeibergWitten.sqrt_integral_norm_sq_le_div_mul_sqrt_add_sqrt_of_unitSectionConnection)}`sqrt_integral_norm_sq_le_div_mul_sqrt_add_sqrt_of_unitSectionConnection`:
+  its norm form
+  $`\|\bar\partial_b \alpha\|_2 \le (32 C / \sqrt{r}) \left(\|\partial_b \alpha\|_2 + \sqrt{(c_0^2 + 1) \operatorname{Vol}(M)}\right)`.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, §1(c)–(d) and Section 2.
 -/
 
@@ -130,7 +143,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsManifold I ∞ M] [T2Space M] [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V I]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-! ### The `L²` bound for solutions -/
+/-! ### The $`L^2` bound for solutions -/
 
 section Global
 
@@ -195,8 +208,8 @@ local instance instIsContinuousRiemannianBundleDBarBound :
     (IB := I) (n := ∞) (F := E) (V := fun x : M ↦ TangentSpace I x)
 
 omit [CompactSpace M] [I.Boundaryless] [MeasurableSpace M] [BorelSpace M] in
-/-- **Absorption.** If `Z ≥ 0` satisfies `Z ≤ (8 C² / r) (64 T + 64 Z + (64 c₁² + 2) V)` with
-`V ≥ 0` and `1024 C² ≤ r`, then `Z ≤ (1024 C² / r) (T + (c₁² + 1) V)`. -/
+/-- *Absorption.* If $`Z \ge 0` satisfies $`Z \le (8 C^2 / r) (64 T + 64 Z + (64 c_1^2 + 2) V)` with
+$`V \ge 0` and $`1024 C^2 \le r`, then $`Z \le (1024 C^2 / r) (T + (c_1^2 + 1) V)`. -/
 private theorem le_div_mul_add_of_le_div_mul {Z T V c₁ C : ℝ} (hr : 0 < r)
     (hCr : 1024 * C ^ 2 ≤ r) (hZ0 : 0 ≤ Z) (hV : 0 ≤ V)
     (hZ : Z ≤ 8 * C ^ 2 / r * (64 * T + 64 * Z + (64 * c₁ ^ 2 + 2) * V)) :
@@ -218,11 +231,11 @@ private theorem le_div_mul_add_of_le_div_mul {Z T V c₁ C : ℝ} (hr : 0 < r)
 include hQ hkl hρ h₂ hcov hJs hJp hcl hcd hJc hcomp hκc hκJ hG hσ hχ₀ hF hP hPκ hP₁ hP₂ hR hη hD
   hu₁ hPu hu hphase hL
 
-/-- **The integrated bound on `∇'φ`.** For solutions, with `C² + 8 C ≤ r`, if `|∂_a α|²` and
-`|∂bar_a α|²` are integrable, then
-`∫ |∇'φ|² ≤ 64 ∫ |∂_a α|² + 64 ∫ |∂bar_a α|² + 64 c₁² Vol(M)`, for the squared
-Hilbert–Schmidt norm `|∇'φ|²` of the derivative of `φ = P χ`, given that `P` is a symmetric
-projection commuting with `J`. -/
+/-- *The integrated bound on $`\nabla'\varphi`.* For solutions, with $`C^2 + 8 C \le r`, if
+$`|\partial_a \alpha|^2` and $`|\bar\partial_a \alpha|^2` are integrable, then
+$`\int |\nabla'\varphi|^2 \le 64 \int |\partial_a \alpha|^2 + 64 \int |\bar\partial_a \alpha|^2 + 64 c_1^2 \operatorname{Vol}(M)`,
+for the squared Hilbert–Schmidt norm $`|\nabla'\varphi|^2` of the derivative of $`\varphi = P \chi`,
+given that {lean}`P` is a symmetric projection commuting with {lean}`J`. -/
 private theorem
     integral_innerCovariantDerivative_le_mul_integral_norm_sub_sq_add_of_diracOperator_eq_zero
     (hPadj : ∀ x (a b : V x), ⟪P x a, b⟫ = ⟪a, P x b⟫) (hPP : ∀ x s, P x (P x s) = P x s)
@@ -284,10 +297,12 @@ private theorem
 
 include he₀ he₂ hτJ hcan hu₀ hD₀ hDL
 
-/-- **The `L²` bound on `β` controls `∂bar_a α`.** For solutions, with `8 C ≤ r`, if `P` is a
-symmetric projection commuting with `J` and `|∂bar_a α|²` is integrable, then
-`∫ |∂bar_a α|² ≤ (8 C² / r) (∫ |∇'φ|² + ∫ |φ|²)` for `φ = P χ`, from the pointwise bound
-`|∂bar_a α|² ≤ |∇'β|²` and the `L²` bound on `β = χ - P χ`. -/
+/-- *The $`L^2` bound on $`\beta` controls $`\bar\partial_a \alpha`.* For solutions, with
+$`8 C \le r`, if {lean}`P` is a symmetric projection commuting with {lean}`J` and
+$`|\bar\partial_a \alpha|^2` is integrable, then
+$`\int |\bar\partial_a \alpha|^2 \le (8 C^2 / r) \left(\int |\nabla'\varphi|^2 + \int |\varphi|^2\right)`
+for $`\varphi = P \chi`, from the pointwise bound $`|\bar\partial_a \alpha|^2 \le |\nabla'\beta|^2`
+and the $`L^2` bound on $`\beta = \chi - P \chi`. -/
 private theorem integral_norm_sq_le_div_mul_of_diracOperator_eq_zero
     (hPadj : ∀ x (a b : V x), ⟪P x a, b⟫ = ⟪a, P x b⟫) (hPP : ∀ x s, P x (P x s) = P x s)
     (hPJ : ∀ x, (P x).comp (J x) = (J x).comp (P x)) {C : ℝ}
@@ -318,16 +333,19 @@ private theorem integral_norm_sq_le_div_mul_of_diracOperator_eq_zero
     positivity
   linarith
 
-/-- **Taubes's `L²` bound on `∂bar_a α` for solutions.** On a compact manifold without boundary,
-let `χ` solve the Dirac equation of `∇' = ∇ + θ ⊗ J` and the large-parameter curvature equation,
-as in `TauCeti.SeibergWitten.norm_sq_le_one_add_div_of_diracOperator_eq_zero`, where the reference
-connection `∇` is adapted to a smooth unit section `u` of the canonical line, `D_∇ u = 0`, and `P`
-is the projection onto `ℂ u`. Write `α = ⟪u, χ⟫ + i ⟪J u, χ⟫`, let `L = dα + i θ α` be its
-covariant derivative and `D` the complex-antilinear part of `L`, so that `D = ∂bar_a α` and
-`L - D = ∂_a α`. If `∂_a α` is square integrable, `C ≥ 2 n c₁ + c₂ + K + (√2 / 2) K_η`, `0 < r` and
-`1024 C² + 8 C ≤ r`, then
+/-- *Taubes's $`L^2` bound on $`\bar\partial_a \alpha` for solutions.* On a compact manifold without
+boundary, let $`\chi` solve the Dirac equation of $`\nabla' = \nabla + \theta \otimes J` and the
+large-parameter curvature equation, as in
+{name}`TauCeti.SeibergWitten.norm_sq_le_one_add_div_of_diracOperator_eq_zero`, where the reference
+connection $`\nabla` is adapted to a smooth unit section {lean}`u` of the canonical line,
+$`D_\nabla u = 0`, and {lean}`P` is the projection onto $`\mathbb{C} u`. Write
+$`\alpha = \langle u, \chi \rangle + i \langle J u, \chi \rangle`, let
+$`L = d\alpha + i \theta \alpha` be its covariant derivative and {lean}`D` the complex-antilinear
+part of {lean}`L`, so that $`D = \bar\partial_a \alpha` and $`L - D = \partial_a \alpha`. If
+$`\partial_a \alpha` is square integrable, $`C \ge 2 n c_1 + c_2 + K + (\sqrt{2} / 2) K_{\eta}`,
+$`0 < r` and $`1024 C^2 + 8 C \le r`, then
 
-`∫ |∂bar_a α|² ≤ (1024 C² / r) (∫ |∂_a α|² + (c₁² + 1) Vol(M))`
+$`\int |\bar\partial_a \alpha|^2 \le (1024 C^2 / r) \left(\int |\partial_a \alpha|^2 + (c_1^2 + 1) \operatorname{Vol}(M)\right)`
 
 for the Riemannian volume, with operator norms. -/
 theorem integral_norm_sq_le_div_mul_integral_norm_sub_sq_add_of_diracOperator_eq_zero {C : ℝ}
@@ -372,14 +390,15 @@ theorem integral_norm_sq_le_div_mul_integral_norm_sub_sq_add_of_diracOperator_eq
     riemannianTotalVolume_nonneg (hZ.trans ?_)
   exact mul_le_mul_of_nonneg_left (by linarith) (by positivity)
 
-/-- **Taubes's `L²` bound on `∂bar_a α` for solutions, in norm form.** Under the hypotheses of
-`TauCeti.SeibergWitten.`
-`integral_norm_sq_le_div_mul_integral_norm_sub_sq_add_of_diracOperator_eq_zero`,
+/-- *Taubes's $`L^2` bound on $`\bar\partial_a \alpha` for solutions, in norm form.* Under the
+hypotheses of TauCeti.SeibergWitten.
+{name}`integral_norm_sq_le_div_mul_integral_norm_sub_sq_add_of_diracOperator_eq_zero`,
 
-`‖∂bar_a α‖₂ ≤ (32 C / √r) (‖∂_a α‖₂ + √((c₁² + 1) Vol M))`,
+$`\|\bar\partial_a \alpha\|_2 \le (32 C / \sqrt{r}) \left(\|\partial_a \alpha\|_2 + \sqrt{(c_1^2 + 1) \operatorname{Vol}(M)}\right)`,
 
-with `L²` norms written `√(∫ |f|²)`. This is Taubes's estimate
-`‖∂bar_a α‖₂ ≤ C' r^(-1/2) (‖∂_a α‖₂ + 1)` with `C' = 32 C max 1 √((c₁² + 1) Vol M)`. -/
+with $`L^2` norms written $`\sqrt{\int |f|^2}`. This is Taubes's estimate
+$`\|\bar\partial_a \alpha\|_2 \le C' r^{-1/2} (\|\partial_a \alpha\|_2 + 1)` with
+$`C' = 32 C \max\left(1, \sqrt{(c_1^2 + 1) \operatorname{Vol}(M)}\right)`. -/
 theorem sqrt_integral_norm_sq_le_div_mul_sqrt_add_sqrt_of_diracOperator_eq_zero {C : ℝ}
     (hC : 2 * finrank ℝ E * c₁ + c₂ + (K + √2 / 2 * Kη) ≤ C) (hr : 0 < r)
     (hCr : 1024 * C ^ 2 + 8 * C ≤ r)
@@ -397,7 +416,8 @@ theorem sqrt_integral_norm_sq_le_div_mul_sqrt_add_sqrt_of_diracOperator_eq_zero 
 
 end Global
 
-/-! ### The bound in terms of `∇''φ`, for the adapted connection twisted by a one-form -/
+/-! ### The bound in terms of $`\nabla''\varphi`, for the adapted connection twisted by a one-form
+-/
 
 section UnitSectionConnection
 
@@ -468,18 +488,20 @@ variable (hQ : ∀ v, Q v = -‖v‖ ^ 2) (hkl : 2 + 2 = finrank ℝ U)
 include hQ hkl hρ h₂ hcov hJs hJp hcl hcd hJc hcomp hκc hκJ hG hσ hχ₀ hF hP hPadj hPP hPJ hPκ hP₁
   hP₂ hR hη hD he₀ he₂ hJ₀ hu hu₁ hcan hτJ hu₀ hDu hb hf hg hPσ hL hDbar
 
-/-- **Taubes's `L²` bound on `∂bar_a α` for solutions, with `∇''φ`.** Under the hypotheses of
-`TauCeti.SeibergWitten.norm_sq_le_one_add_div_of_diracOperator_eq_zero`, on a compact manifold
-without boundary, suppose that the twisted connection `∇'' = ∇ + b' ⊗ J` of the solution is the
-connection adapted to a unit section `u₀` of the canonical line, twisted by a real one-form `b`,
-that `D_{A₀} u₀ = 0` everywhere for the adapted connection, and that `φ = P χ = f u₀ + g J u₀`.
-Then the complex-antilinear part `D` of the covariant derivative `dα + i b α` of `α = f + i g`
-and the component `β = χ - P χ` satisfy, for `0 < r` and `8 C ≤ r`,
+/-- *Taubes's $`L^2` bound on $`\bar\partial_a \alpha` for solutions, with $`\nabla''\varphi`.*
+Under the hypotheses of
+{name}`TauCeti.SeibergWitten.norm_sq_le_one_add_div_of_diracOperator_eq_zero`, on a compact manifold
+without boundary, suppose that the twisted connection $`\nabla'' = \nabla + b' \otimes J` of the
+solution is the connection adapted to a unit section $`u_0` of the canonical line, twisted by a real
+one-form {lean}`b`, that $`D_{A_0} u_0 = 0` everywhere for the adapted connection, and that
+$`\varphi = P \chi = f u_0 + g J u_0`. Then the complex-antilinear part $`D` of the covariant
+derivative $`d\alpha + i b \alpha` of $`\alpha = f + i g` and the component $`\beta = \chi - P \chi`
+satisfy, for $`0 < r` and $`8 C \le r`,
 
-`∫ |D|² + (r / 16) ∫ |β|² ≤ (8 C² / r) (∫ |∇''φ|² + ∫ |φ|²)`
+$`\int |D|^2 + (r / 16) \int |\beta|^2 \le (8 C^2 / r) \left(\int |\nabla''\varphi|^2 + \int |\varphi|^2\right)`
 
-for the Riemannian volume, with `|∇''φ|²` the squared Hilbert–Schmidt norm
-(`CovariantDerivative.innerCovariantDerivative`). -/
+for the Riemannian volume, with $`|\nabla''\varphi|^2` the squared Hilbert–Schmidt norm
+({name}`CovariantDerivative.innerCovariantDerivative`). -/
 theorem integral_norm_sq_add_mul_integral_norm_sq_le_of_unitSectionConnection {C : ℝ}
     (hC : 2 * finrank ℝ E * c₁ + c₂ + (K + √2 / 2 * Kη) ≤ C) (hr : 0 < r) (hCr : 8 * C ≤ r) :
     ∫ x, ‖Dbar x‖ ^ 2 ∂riemannianVolume I M +
@@ -513,19 +535,20 @@ theorem integral_norm_sq_add_mul_integral_norm_sq_le_of_unitSectionConnection {C
     hP₂ hR hη hD hC hr hCr
   linarith
 
-/-- **Taubes's `L²` bound on `∂bar_a α` for solutions, with `∇''φ`, in norms.** Under the
-hypotheses of
-`TauCeti.SeibergWitten.integral_norm_sq_add_mul_integral_norm_sq_le_of_unitSectionConnection`,
-with `0 < r` and `C² + 8 C ≤ r`,
+/-- *Taubes's $`L^2` bound on $`\bar\partial_a \alpha` for solutions, with $`\nabla''\varphi`, in
+norms.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.integral_norm_sq_add_mul_integral_norm_sq_le_of_unitSectionConnection`,
+with $`0 < r` and $`C^2 + 8 C \le r`,
 
-`‖D‖₂ ≤ (2 √2 C / √r) (‖∇''φ‖₂ + √(2 Vol M))`,
+$`\|D\|_2 \le (2 \sqrt{2} C / \sqrt{r}) \left(\|\nabla''\varphi\|_2 + \sqrt{2 \operatorname{Vol}(M)}\right)`,
 
-with `‖∇''φ‖₂` the `L²` norm of the Hilbert–Schmidt norm of `∇''φ`: the coarse bound
-`|χ|² ≤ 1 + (C² + 8 C) / r ≤ 2` bounds `‖φ‖₂²` by `2 Vol M`. This is Taubes's estimate
-`‖∂bar_a α‖₂ ≤ C' r^(-1/2) (‖∂_a α‖₂ + 1)` with `‖∇''φ‖₂` in place of `‖∂_a α‖₂`; the
-comparison of the two, through a bound on the derivative of `u₀`, is
-`TauCeti.SeibergWitten.`
-`sqrt_integral_norm_sq_le_div_mul_sqrt_add_sqrt_of_unitSectionConnection`. -/
+with $`\|\nabla''\varphi\|_2` the $`L^2` norm of the Hilbert–Schmidt norm of $`\nabla''\varphi`: the
+coarse bound $`|\chi|^2 \le 1 + (C^2 + 8 C) / r \le 2` bounds $`\|\varphi\|_2^2` by
+$`2 \operatorname{Vol}(M)`. This is Taubes's estimate
+$`\|\bar\partial_a \alpha\|_2 \le C' r^{-1/2} (\|\partial_a \alpha\|_2 + 1)` with
+$`\|\nabla''\varphi\|_2` in place of $`\|\partial_a \alpha\|_2`; the comparison of the two, through
+a bound on the derivative of $`u_0`, is TauCeti.SeibergWitten.
+{forward}`sqrt_integral_norm_sq_le_div_mul_sqrt_add_sqrt_of_unitSectionConnection`. -/
 theorem sqrt_integral_norm_sq_le_of_unitSectionConnection {C : ℝ}
     (hC : 2 * finrank ℝ E * c₁ + c₂ + (K + √2 / 2 * Kη) ≤ C) (hr : 0 < r)
     (hrK : C ^ 2 + 8 * C ≤ r) :
@@ -557,12 +580,14 @@ theorem sqrt_integral_norm_sq_le_of_unitSectionConnection {C : ℝ}
       gcongr
 
 omit he₀ he₂ hcan hτJ hu₀ hDu hDbar in
-/-- **The integrated bound on `∇''φ`.** Under the hypotheses of
-`TauCeti.SeibergWitten.integral_norm_sq_add_mul_integral_norm_sq_le_of_unitSectionConnection`, let
-`|∇'u₀| ≤ c₀` everywhere, in operator norm, for the connection `∇'` adapted to `u₀`. For
-`C² + 8 C ≤ r`, if `|∂_b α|²` and `|∂bar_b α|²` are integrable, then
-`∫ |∇''φ|² ≤ 16 ∫ |∂_b α|² + 16 ∫ |∂bar_b α|² + 16 c₀² Vol(M)`, from the pointwise bound
-`|∇''φ|² ≤ 8 |L|² + 8 c₀² |φ|²` and the coarse bound `|φ|² ≤ 2`. -/
+/-- *The integrated bound on $`\nabla''\varphi`.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.integral_norm_sq_add_mul_integral_norm_sq_le_of_unitSectionConnection`,
+let $`|\nabla'u_0| \le c_0` everywhere, in operator norm, for the connection $`\nabla'` adapted to
+$`u_0`. For $`C^2 + 8 C \le r`, if $`|\partial_b \alpha|^2` and $`|\bar\partial_b \alpha|^2` are
+integrable, then
+$`\int |\nabla''\varphi|^2 \le 16 \int |\partial_b \alpha|^2 + 16 \int |\bar\partial_b \alpha|^2 + 16 c_0^2 \operatorname{Vol}(M)`,
+from the pointwise bound $`|\nabla''\varphi|^2 \le 8 |L|^2 + 8 c_0^2 |\varphi|^2` and the coarse
+bound $`|\varphi|^2 \le 2`. -/
 private theorem integral_innerCovariantDerivative_le_of_unitSectionConnection {C c₀ : ℝ}
     (hdu : ∀ x, ‖cov₀.unitSectionConnection J u u x‖ ≤ c₀)
     (hC : 2 * finrank ℝ E * c₁ + c₂ + (K + √2 / 2 * Kη) ≤ C) (hr : 0 < r)
@@ -613,19 +638,22 @@ private theorem integral_innerCovariantDerivative_le_of_unitSectionConnection {C
     _ = _ := by
       rw [h₁, h₂, integral_const_mul, integral_const_mul, integral_const_riemannianVolume]
 
-/-- **Taubes's `L²` bound on `∂bar_b α` for the adapted connection twisted by a one-form.** Under
-the hypotheses of
-`TauCeti.SeibergWitten.integral_norm_sq_add_mul_integral_norm_sq_le_of_unitSectionConnection`,
-let `|∇'u₀| ≤ c₀` everywhere, in operator norm, for the connection `∇'` adapted to `u₀`. If
-`∂_b α = L - D` is square integrable, `0 < r` and `1024 C² + 8 C ≤ r`, then
+/-- *Taubes's $`L^2` bound on $`\bar\partial_b \alpha` for the adapted connection twisted by a
+one-form.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.integral_norm_sq_add_mul_integral_norm_sq_le_of_unitSectionConnection`,
+let $`|\nabla'u_0| \le c_0` everywhere, in operator norm, for the connection $`\nabla'` adapted to
+$`u_0`. If $`\partial_b \alpha = L - D` is square integrable, $`0 < r` and $`1024 C^2 + 8 C \le r`,
+then
 
-`∫ |∂bar_b α|² ≤ (1024 C² / r) (∫ |∂_b α|² + (c₀² + 1) Vol(M))`
+$`\int |\bar\partial_b \alpha|^2 \le (1024 C^2 / r) \left(\int |\partial_b \alpha|^2 + (c_0^2 + 1) \operatorname{Vol}(M)\right)`
 
 for the Riemannian volume, with operator norms. The comparison with
-`TauCeti.SeibergWitten.integral_norm_sq_add_mul_integral_norm_sq_le_of_unitSectionConnection` is
-`|∇''φ|² ≤ 8 |L|² + 8 c₀² |φ|²`, since `∇''φ = L u₀ + α ∇'u₀`
-(`TauCeti.SeibergWitten.innerCovariantDerivative_smul_add_smul_le`), and the multiple of
-`∫ |∂bar_b α|²` that `L = ∂_b α + ∂bar_b α` brings to the right is absorbed for large `r`. -/
+{name}`TauCeti.SeibergWitten.integral_norm_sq_add_mul_integral_norm_sq_le_of_unitSectionConnection`
+is $`|\nabla''\varphi|^2 \le 8 |L|^2 + 8 c_0^2 |\varphi|^2`, since
+$`\nabla''\varphi = L u_0 + \alpha \nabla'u_0`
+({name}`TauCeti.SeibergWitten.innerCovariantDerivative_smul_add_smul_le`), and the multiple of
+$`\int |\bar\partial_b \alpha|^2` that $`L = \partial_b \alpha + \bar\partial_b \alpha` brings to
+the right is absorbed for large {lean}`r`. -/
 theorem integral_norm_sq_le_div_mul_integral_norm_sub_sq_add_of_unitSectionConnection {C c₀ : ℝ}
     (hdu : ∀ x, ‖cov₀.unitSectionConnection J u u x‖ ≤ c₀)
     (hC : 2 * finrank ℝ E * c₁ + c₂ + (K + √2 / 2 * Kη) ≤ C) (hr : 0 < r)
@@ -664,14 +692,15 @@ theorem integral_norm_sq_le_div_mul_integral_norm_sub_sq_add_of_unitSectionConne
     hZ hβ0).trans (mul_le_mul_of_nonneg_left ?_ (by positivity)))
   nlinarith [mul_nonneg (sq_nonneg c₀) hV]
 
-/-- **Taubes's `L²` bound on `∂bar_b α` for the adapted connection twisted by a one-form, in norm
-form.** Under the hypotheses of `TauCeti.SeibergWitten.`
-`integral_norm_sq_le_div_mul_integral_norm_sub_sq_add_of_unitSectionConnection`,
+/-- *Taubes's $`L^2` bound on $`\bar\partial_b \alpha` for the adapted connection twisted by a
+one-form, in norm form.* Under the hypotheses of TauCeti.SeibergWitten.
+{name}`integral_norm_sq_le_div_mul_integral_norm_sub_sq_add_of_unitSectionConnection`,
 
-`‖∂bar_b α‖₂ ≤ (32 C / √r) (‖∂_b α‖₂ + √((c₀² + 1) Vol M))`,
+$`\|\bar\partial_b \alpha\|_2 \le (32 C / \sqrt{r}) \left(\|\partial_b \alpha\|_2 + \sqrt{(c_0^2 + 1) \operatorname{Vol}(M)}\right)`,
 
-with `L²` norms written `√(∫ |f|²)`. This is Taubes's estimate
-`‖∂bar_a α‖₂ ≤ C' r^(-1/2) (‖∂_a α‖₂ + 1)` with `C' = 32 C max 1 √((c₀² + 1) Vol M)`. -/
+with $`L^2` norms written $`\sqrt{\int |f|^2}`. This is Taubes's estimate
+$`\|\bar\partial_a \alpha\|_2 \le C' r^{-1/2} (\|\partial_a \alpha\|_2 + 1)` with
+$`C' = 32 C \max\left(1, \sqrt{(c_0^2 + 1) \operatorname{Vol}(M)}\right)`. -/
 theorem sqrt_integral_norm_sq_le_div_mul_sqrt_add_sqrt_of_unitSectionConnection {C c₀ : ℝ}
     (hdu : ∀ x, ‖cov₀.unitSectionConnection J u u x‖ ≤ c₀)
     (hC : 2 * finrank ℝ E * c₁ + c₂ + (K + √2 / 2 * Kη) ≤ C) (hr : 0 < r)

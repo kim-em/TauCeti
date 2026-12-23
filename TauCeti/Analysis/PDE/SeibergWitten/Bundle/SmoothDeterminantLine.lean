@@ -7,54 +7,62 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Associated.Determinant
 public import TauCeti.Topology.VectorBundle.SpinStructure.Spinor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant line of a half-spinor bundle as a smooth line bundle
 
-Let `s` be a `Spinᶜ` structure of rank four on a real vector bundle `E → X` over a manifold, with
-half-spinor bundle `W^ε = s.halfSpinorBundle o hQ b ρ hρ ε` of complex rank two and determinant
-line `L = s.determinantLine`. A nonzero alternating form `ω` on the model half-spinors identifies
-`⋀² W^ε_x` with `L_x` on every fibre, by `[p, ψ₁] ∧ [p, ψ₂] ↦ [p, ω(ψ₁, ψ₂)]` in every frame `p`
-(`TauCeti.SpinCStructure.exteriorPowerHalfSpinorEquiv`). This file shows that these fibre
-isomorphisms form a `C^k` diffeomorphism `det W^ε ≃ L` of total spaces, for every `k`
-(`TauCeti.SpinCStructure.halfSpinorDetDiffeomorph`): the identifications `det W⁺ ≃ L ≃ det W⁻` of
-the determinant lines of the half-spinor bundles with the determinant line of the `Spinᶜ`
-structure are isomorphisms of smooth complex line bundles.
+Let $`s` be a $`\operatorname{Spin}^c` structure of rank four on a real vector bundle $`E \to X`
+over a manifold, with half-spinor bundle
+$`W^{\varepsilon} = \operatorname{halfSpinorBundle}(s, o, hQ, b, \rho, h\rho, \varepsilon)` of
+complex rank two and determinant line $`L` = {name}`TauCeti.SpinCStructure.determinantLine` of $`s`.
+A nonzero alternating form $`\omega` on the model half-spinors identifies
+$`\Lambda^2 W^{\varepsilon}_x` with $`L_x` on every fibre, by
+$`[p, \psi_1] \land [p, \psi_2] \mapsto [p, \omega(\psi_1, \psi_2)]` in every frame $`p`
+({name}`TauCeti.SpinCStructure.exteriorPowerHalfSpinorEquiv`). This file shows that these fibre
+isomorphisms form a $`C^k` diffeomorphism $`\det W^{\varepsilon} \simeq L` of total spaces, for
+every $`k` ({forward}`TauCeti.SpinCStructure.halfSpinorDetDiffeomorph`): the identifications
+$`\det W^+ \simeq L \simeq \det W^-` of the determinant lines of the half-spinor bundles with the
+determinant line of the $`\operatorname{Spin}^c` structure are isomorphisms of smooth complex line
+bundles.
 
-The form `ω`, read in the model `DeterminantModel 4` of `L`, is an equivariant alternating map,
-since `Spinᶜ(4)` scales `ω` by its determinant character
-(`Orientation.HalfSpinModel.alternatingMap_smul`). Its descent to the fibres is the determinant
-pairing `TauCeti.SpinCStructure.halfSpinorDetAlternatingMap`, so the determinant line isomorphism
-of the associated bundles (`TauCeti.AssociatedBundle.detDiffeomorph`) is
-`exteriorPowerHalfSpinorEquiv` on every fibre
-(`TauCeti.SpinCStructure.halfSpinorDetDiffeomorph_apply`).
+The form $`\omega`, read in the model
+{forward_lean (ns := TauCeti.SpinCStructure)}`DeterminantModel 4` of $`L`, is an equivariant
+alternating map, since $`\operatorname{Spin}^c(4)` scales $`\omega` by its determinant character
+({name}`Orientation.HalfSpinModel.alternatingMap_smul`). Its descent to the fibres is the
+determinant pairing {name}`TauCeti.SpinCStructure.halfSpinorDetAlternatingMap`, so the determinant
+line isomorphism of the associated bundles ({name}`TauCeti.AssociatedBundle.detDiffeomorph`) is
+{name}`TauCeti.SpinCStructure.exteriorPowerHalfSpinorEquiv` on every fibre
+({forward}`TauCeti.SpinCStructure.halfSpinorDetDiffeomorph_apply`).
 
-Smoothness is measured, as for the Clifford map and the canonical spinor of `s`
-(`TauCeti.Analysis.PDE.SeibergWitten.Bundle.SmoothCliffordMap`), in the charts of the associated
-bundles, which are those of the principal bundle of `s`; no smoothness of the principal bundle
-itself is used. When it is a smooth principal bundle, these charts form the smooth vector bundle
-structures of `W^ε`, of its complex determinant line and of `L`.
+Smoothness is measured, as for the Clifford map and the canonical spinor of $`s`
+({module -checked}`TauCeti.Analysis.PDE.SeibergWitten.Bundle.SmoothCliffordMap`), in the charts of
+the associated bundles, which are those of the principal bundle of $`s`; no smoothness of the
+principal bundle itself is used. When it is a smooth principal bundle, these charts form the smooth
+vector bundle structures of $`W^{\varepsilon}`, of its complex determinant line and of $`L`.
 
 ## Main definitions
 
-* `TauCeti.SpinCStructure.halfSpinorDetDiffeomorph`: the isomorphism `det W^ε ≃ L` as a `C^k`
-  diffeomorphism of total spaces.
+* {forward}`TauCeti.SpinCStructure.halfSpinorDetDiffeomorph`: the isomorphism
+  $`\det W^{\varepsilon} \simeq L` as a $`C^k` diffeomorphism of total spaces.
 
 ## Main results
 
-* `TauCeti.SpinCStructure.halfSpinorDetDiffeomorph_apply`: on each fibre it is
-  `exteriorPowerHalfSpinorEquiv`.
-* `TauCeti.SpinCStructure.halfSpinorDetDiffeomorph_symm_apply`: on each fibre its inverse is the
-  inverse of `exteriorPowerHalfSpinorEquiv`.
-* `TauCeti.SpinCStructure.halfSpinorDetDiffeomorph_mk`: in a frame `p` it sends
-  `[p, ψ₀] ∧ [p, ψ₁]` to `[p, ω(ψ₀, ψ₁)]`.
+* {forward}`TauCeti.SpinCStructure.halfSpinorDetDiffeomorph_apply`: on each fibre it is
+  {name}`TauCeti.SpinCStructure.exteriorPowerHalfSpinorEquiv`.
+* {forward}`TauCeti.SpinCStructure.halfSpinorDetDiffeomorph_symm_apply`: on each fibre its inverse
+  is the inverse of {name}`TauCeti.SpinCStructure.exteriorPowerHalfSpinorEquiv`.
+* {forward}`TauCeti.SpinCStructure.halfSpinorDetDiffeomorph_mk`: in a frame $`p` it sends
+  $`[p, \psi_0] \land [p, \psi_1]` to $`[p, \omega(\psi_0, \psi_1)]`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Appendix D.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Appendix D.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.1–§3.2.
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, §10.7.
 -/
 
@@ -87,7 +95,7 @@ variable {X : Type*} [TopologicalSpace X] {F : Type*} {E : X → Type w}
 local notation "hpos" => QuadraticMap.Nondegenerate.ne_zero (nondegenerate_realCliffordForm 4 0)
 local notation "SpinC" => spinCGroup (realCliffordForm 4 0) hpos
 
-/-- The model alternating form `ω`, read in the model of the determinant line. -/
+/-- The model alternating form {lean}`ω`, read in the model of the determinant line. -/
 private def detForm (ω : o.HalfSpinModel hQ b ρ hρ ε [⋀^Fin 2]→ₗ[ℂ] ℂ) :
     o.HalfSpinModel hQ b ρ hρ ε [⋀^Fin 2]→ₗ[ℂ] DeterminantModel 4 :=
   DeterminantModel.toComplex.symm.toLinearEquiv.toLinearMap.compAlternatingMap ω
@@ -97,7 +105,9 @@ private theorem detForm_apply (ω : o.HalfSpinModel hQ b ρ hρ ε [⋀^Fin 2]�
     detForm ω ψ = DeterminantModel.toComplex.symm (ω ψ) :=
   (rfl)
 
-/-- The model form is equivariant, since `Spinᶜ(4)` scales `ω` by its determinant character. -/
+/-- The model form is equivariant, since $`\operatorname{Spin}^c(4)` scales {lean}`ω` by its
+determinant character.
+-/
 private theorem detForm_smul (h₂ : finrank ℂ (eigenspace (ρ (chirality Q o)) ε) = 2)
     (ω : o.HalfSpinModel hQ b ρ hρ ε [⋀^Fin 2]→ₗ[ℂ] ℂ) (g : SpinC)
     (ψ : Fin 2 → o.HalfSpinModel hQ b ρ hρ ε) :
@@ -111,7 +121,7 @@ private theorem detForm_ne_zero {ω : o.HalfSpinModel hQ b ρ hρ ε [⋀^Fin 2]
   have := congr($h ψ)
   rwa [detForm_apply, zero_apply, LinearIsometryEquiv.map_eq_zero_iff] at this
 
-/-- The descent of the model form to the fibres is the determinant pairing of `W^ε`. -/
+/-- The descent of the model form to the fibres is the determinant pairing of $`W^{\varepsilon}`. -/
 private theorem alternatingMap_detForm
     (h₂ : finrank ℂ (eigenspace (ρ (chirality Q o)) ε) = 2) (s : SpinCStructure F E 4)
     (ω : o.HalfSpinModel hQ b ρ hρ ε [⋀^Fin 2]→ₗ[ℂ] ℂ) (x : X) :
@@ -126,14 +136,15 @@ private theorem alternatingMap_detForm
     detForm_apply]
 
 variable (k : WithTop ℕ∞) in
-/-- **The determinant line of a half-spinor bundle as a smooth line bundle.** If the model
-half-spinors have complex dimension two, a nonzero alternating form `ω` on them induces a `C^k`
-diffeomorphism `det W^ε ≃ L` from the total space of the complex determinant line of the
-half-spinor bundle `W^ε` to that of the determinant line `L` of the `Spinᶜ` structure, for every
-`k`, over the identity of the base and given on each fibre by
-`TauCeti.SpinCStructure.exteriorPowerHalfSpinorEquiv`
-(`TauCeti.SpinCStructure.halfSpinorDetDiffeomorph_apply`). Smoothness is measured in the charts
-of the associated bundles, which come from the trivializations of the principal bundle of `s`. -/
+/-- *The determinant line of a half-spinor bundle as a smooth line bundle.* If the model
+half-spinors have complex dimension two, a nonzero alternating form {lean}`ω` on them induces a
+$`C^k` diffeomorphism $`\det W^{\varepsilon} \simeq L` from the total space of the complex
+determinant line of the half-spinor bundle $`W^{\varepsilon}` to that of the determinant line $`L`
+of the $`\operatorname{Spin}^c` structure, for every {lean}`k`, over the identity of the base and
+given on each fibre by {name}`TauCeti.SpinCStructure.exteriorPowerHalfSpinorEquiv`
+({forward}`TauCeti.SpinCStructure.halfSpinorDetDiffeomorph_apply`). Smoothness is measured in the
+charts of the associated bundles, which come from the trivializations of the principal bundle of
+{lean}`s`. -/
 def halfSpinorDetDiffeomorph (h₂ : finrank ℂ (eigenspace (ρ (chirality Q o)) ε) = 2)
     (s : SpinCStructure F E 4) {ω : o.HalfSpinModel hQ b ρ hρ ε [⋀^Fin 2]→ₗ[ℂ] ℂ}
     (hω : ω ≠ 0) :
@@ -144,8 +155,9 @@ def halfSpinorDetDiffeomorph (h₂ : finrank ℂ (eigenspace (ρ (chirality Q o)
     (Orientation.HalfSpinModel.toEigenspace.finrank_eq.trans h₂)
     (DeterminantModel.finrank_eq_one 4) (detForm_smul h₂ ω) (detForm_ne_zero hω)
 
-/-- **The smooth isomorphism `det W^ε ≃ L` is `exteriorPowerHalfSpinorEquiv` on each fibre**,
-after identifying the fibre of the determinant line `TauCeti.DetBundle` with `⋀² W^ε_x`. -/
+/-- *The smooth isomorphism $`\det W^{\varepsilon} \simeq L` is {name}`exteriorPowerHalfSpinorEquiv`
+on each fibre*, after identifying the fibre of the determinant line {name}`TauCeti.DetBundle` with
+$`\Lambda^2 W^{\varepsilon}_x`. -/
 theorem halfSpinorDetDiffeomorph_apply
     (h₂ : finrank ℂ (eigenspace (ρ (chirality Q o)) ε) = 2) (s : SpinCStructure F E 4)
     {ω : o.HalfSpinModel hQ b ρ hρ ε [⋀^Fin 2]→ₗ[ℂ] ℂ} (hω : ω ≠ 0) (k : WithTop ℕ∞)
@@ -166,9 +178,9 @@ theorem halfSpinorDetDiffeomorph_apply
         exteriorPower.alternatingMapLinearEquiv_apply_ιMulti, exteriorPowerHalfSpinorEquiv_ιMulti])
   exact congr(⟨w.proj, $h _⟩)
 
-/-- **The inverse of the smooth isomorphism `det W^ε ≃ L` is the inverse of
-`exteriorPowerHalfSpinorEquiv` on each fibre**, followed by the identification of `⋀² W^ε_x` with
-the fibre of the determinant line `TauCeti.DetBundle`. -/
+/-- *The inverse of the smooth isomorphism $`\det W^{\varepsilon} \simeq L` is the inverse of
+{name}`exteriorPowerHalfSpinorEquiv` on each fibre*, followed by the identification of
+$`\Lambda^2 W^{\varepsilon}_x` with the fibre of the determinant line {name}`TauCeti.DetBundle`. -/
 @[simp]
 theorem halfSpinorDetDiffeomorph_symm_apply
     (h₂ : finrank ℂ (eigenspace (ρ (chirality Q o)) ε) = 2) (s : SpinCStructure F E 4)
@@ -183,8 +195,9 @@ theorem halfSpinorDetDiffeomorph_symm_apply
   rw [Diffeomorph.coe_toEquiv, Diffeomorph.apply_symm_apply, halfSpinorDetDiffeomorph_apply]
   simp only [LinearEquiv.apply_symm_apply]
 
-/-- **The smooth isomorphism `det W^ε ≃ L` in a frame**: in every frame `p` of the principal bundle
-over `x`, it sends `[p, ψ₀] ∧ [p, ψ₁]` to `[p, ω(ψ₀, ψ₁)]`. -/
+/-- *The smooth isomorphism $`\det W^{\varepsilon} \simeq L` in a frame*: in every frame {lean}`p`
+of the principal bundle over {lean}`x`, it sends $`[p, \psi_0] \land [p, \psi_1]` to
+$`[p, \omega(\psi_0, \psi_1)]`. -/
 @[simp]
 theorem halfSpinorDetDiffeomorph_mk
     (h₂ : finrank ℂ (eigenspace (ρ (chirality Q o)) ε) = 2) (s : SpinCStructure F E 4)

@@ -8,72 +8,79 @@ module
 public import TauCeti.Analysis.PDE.Regularity.LocalBoundedness.Basic
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import TauCeti.Analysis.Sobolev.W1p.Truncation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convex functions of supersolutions and the lower bound for positive supersolutions
 
-Let `a` be measurable and uniformly elliptic on `Ω ⊆ ℝⁿ` with constants `0 < λ ≤ Λ`, and let
-`u ∈ H¹(Ω)` be a weak supersolution of the divergence-form equation
+Let $`a` be measurable and uniformly elliptic on $`\Omega \subseteq \mathbb{R}^n` with constants
+$`0 < \lambda \le \Lambda`, and let $`u \in H^1(\Omega)` be a weak supersolution of the
+divergence-form equation
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) ≥ 0` in `Ω`,
+$`-\partial_i(a^{ij} \partial_j u) \ge 0` in $`\Omega`,
 
-meaning `a(u, v) ≥ 0` for every nonnegative `v ∈ H¹₀(Ω)`. If `u ≥ m` almost everywhere and `F` is
-convex and nonincreasing on `[m, ∞)`, then `F(u)` is a weak **sub**solution:
-`a(F(u), v) ≤ 0` for every nonnegative `v ∈ H¹₀(Ω)`. The weak gradient of `F(u)` is
-`F'(u) ∇u`, and the formal computation is
+meaning $`a(u, v) \ge 0` for every nonnegative $`v \in H^1_0(\Omega)`. If $`u \ge m` almost
+everywhere and $`F` is convex and nonincreasing on $`[m, \infty)`, then $`F(u)` is a weak
+*sub*solution: $`a(F(u), v) \le 0` for every nonnegative $`v \in H^1_0(\Omega)`. The weak gradient
+of $`F(u)` is $`F'(u) \nabla u`, and the formal computation is
 
-`a(F(u), v) = ∫ F'(u) ⟨a ∇u, ∇v⟩ = -a(u, -F'(u) v) - ∫ F''(u) v ⟨a ∇u, ∇u⟩ ≤ 0`,
+$`a(F(u), v) = \int F'(u) \langle a \nabla u, \nabla v \rangle = -a(u, -F'(u) v) - \int F''(u) v \langle a \nabla u, \nabla u \rangle \le 0`,
 
-using `-F'(u) v ≥ 0` as a test function for the supersolution `u`, and `F'' ≥ 0`. This is only
-formal because `-F'(u) v` need not lie in `H¹₀(Ω)` for a general `v`; the proof carries it out
-for `v` a test function and extends the inequality by density (see the implementation notes).
+using $`-F'(u) v \ge 0` as a test function for the supersolution $`u`, and $`F'' \ge 0`. This is
+only formal because $`-F'(u) v` need not lie in $`H^1_0(\Omega)` for a general $`v`; the proof
+carries it out for $`v` a test function and extends the inequality by density (see the
+implementation notes).
 
-The main application is to the reciprocal `t ↦ 1/t` of a supersolution bounded below by a
-positive constant. The reciprocal itself is not `C²` and does not vanish at `0`, so it is
-approached by the functions `t ↦ t / (t² + c²)`: these are convex and nonincreasing on
-`[2c, ∞)`, so each `u / (u² + c²)` is a subsolution once `2c ≤ m`, and De Giorgi's local
-boundedness theorem for subsolutions bounds them from above, uniformly in `c`. Letting `c → 0`
-bounds `u⁻¹`. More generally, a local `Lᵖ` upper bound for subsolutions transfers to a bound
-for `u⁻¹` in terms of its `Lᵖ` norm, for every `p > 0`, without dependence on the lower bound `m`.
-This supplies the negative-power estimates in Moser's weak Harnack argument.
+The main application is to the reciprocal $`t \mapsto 1/t` of a supersolution bounded below by a
+positive constant. The reciprocal itself is not $`C^2` and does not vanish at $`0`, so it is
+approached by the functions $`t \mapsto t / (t^2 + c^2)`: these are convex and nonincreasing on
+$`[2c, \infty)`, so each $`u / (u^2 + c^2)` is a subsolution once $`2c \le m`, and De Giorgi's local
+boundedness theorem for subsolutions bounds them from above, uniformly in $`c`. Letting $`c \to 0`
+bounds $`u^{-1}`. More generally, a local $`L^p` upper bound for subsolutions transfers to a bound
+for $`u^{-1}` in terms of its $`L^p` norm, for every $`p > 0`, without dependence on the lower bound
+$`m`. This supplies the negative-power estimates in Moser's weak Harnack argument.
 
-Under a Sobolev inequality `‖v‖_q ≤ S ‖∇v‖₂`, with `α = 1 - 2/q > 0`, the `L²` form is
+Under a Sobolev inequality $`\|v\|_q \le S \|\nabla v\|_2`, with $`\alpha = 1 - 2/q > 0`, the $`L^2`
+form is
 
-`u⁻¹ ≤ D S^{1/α} R^{-1/α} ‖u⁻¹‖_{L²(B(x₀, R))}` on `B(x₀, R/2)`.
+$`u^{-1} \le D S^{1/\alpha} R^{-1/\alpha} \|u^{-1}\|_{L^2(B(x_0, R))}` on $`B(x_0, R/2)`.
 
 The scale-invariant estimates from negative powers are in
-`TauCeti.Analysis.PDE.Regularity.Supersolution.Lp`.
+{module -checked}`TauCeti.Analysis.PDE.Regularity.Supersolution.Lp`.
 
 ## Main declarations
 
-* `TauCeti.PDE.UniformlyEllipticOn.energyFormH1_contDiffComp_nonpos`: a convex nonincreasing
-  function of a supersolution is a subsolution.
-* `TauCeti.PDE.exists_ae_inv_value_le_mul_rpow_mul_rpow_mul_sqrt_setIntegral_of_forall_eLpNorm_le`:
-  the lower bound `u⁻¹ ≤ D S^{1/α} R^{-1/α} ‖u⁻¹‖_{L²(B(x₀, R))}` for positive supersolutions,
-  under a Sobolev inequality `‖v‖_q ≤ S ‖∇v‖₂` on `W^{1,2}_0(B(x₀, R))` with `q > 2` and
-  `α = 1 - 2/q`.
-* `TauCeti.PDE.UniformlyEllipticOn.ae_inv_value_le_mul_setIntegral_rpow`: transfer of a local
-  subsolution upper bound to a reciprocal supersolution bound at every positive exponent.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.energyFormH1_contDiffComp_nonpos`: a convex
+  nonincreasing function of a supersolution is a subsolution.
+* {forward}`TauCeti.PDE.exists_ae_inv_value_le_mul_rpow_mul_rpow_mul_sqrt_setIntegral_of_forall_eLpNorm_le`:
+  the lower bound $`u^{-1} \le D S^{1/\alpha} R^{-1/\alpha} \|u^{-1}\|_{L^2(B(x_0, R))}` for
+  positive supersolutions, under a Sobolev inequality $`\|v\|_q \le S \|\nabla v\|_2` on
+  $`W^{1,2}_0(B(x_0, R))` with $`q > 2` and $`\alpha = 1 - 2/q`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.ae_inv_value_le_mul_setIntegral_rpow`: transfer of a
+  local subsolution upper bound to a reciprocal supersolution bound at every positive exponent.
 
 ## Implementation notes
 
-The test function `-F'(u) v` is a product of two Sobolev functions, which need not lie in
-`H¹₀(Ω)` for a general `v`. It is first formed for a test function `φ ∈ C_c^∞(Ω)` as the positive
-part of `-φ F'(u)`, and the inequality `a(F(u), φ⁺) ≤ 0` obtained for it passes to every
-`v ∈ H¹₀(Ω)` in the form `a(F(u), v⁺) ≤ 0`, by density of the test functions and continuity of
-`v ↦ v⁺` on `H¹(Ω)`.
+The test function $`-F'(u) v` is a product of two Sobolev functions, which need not lie in
+$`H^1_0(\Omega)` for a general $`v`. It is first formed for a test function
+$`\varphi \in C_c^{\infty}(\Omega)` as the positive part of $`-\varphi F'(u)`, and the inequality
+$`a(F(u), \varphi^+) \le 0` obtained for it passes to every $`v \in H^1_0(\Omega)` in the form
+$`a(F(u), v^+) \le 0`, by density of the test functions and continuity of $`v \mapsto v^+` on
+$`H^1(\Omega)`.
 
-The reciprocal is approached through the smooth functions `t ↦ t / (t² + c²)`, which vanish at
-`0`, have bounded first and second derivatives, are convex and decreasing on `[√3 c, ∞)`, and
-increase to `1/t` as `c → 0`.
+The reciprocal is approached through the smooth functions $`t \mapsto t / (t^2 + c^2)`, which vanish
+at $`0`, have bounded first and second derivatives, are convex and decreasing on
+$`[\sqrt{3} c, \infty)`, and increase to $`1/t` as $`c \to 0`.
 
 ## References
 
-* J. Moser, *On Harnack's theorem for elliptic differential equations*, Comm. Pure Appl. Math.
+* J. Moser, _On Harnack's theorem for elliptic differential equations_, Comm. Pure Appl. Math.
   14 (1961).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Chapter 8.
-* Q. Han, F. Lin, *Elliptic Partial Differential Equations*, Chapter 4.
+* Q. Han, F. Lin, _Elliptic Partial Differential Equations_, Chapter 4.
 -/
 
 public section
@@ -93,10 +100,11 @@ variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)}
 
 /-! ### Convex nonincreasing functions of supersolutions -/
 
-/-- The pointwise form of `a(F(u), φ⁺) ≤ -a(u, (-φ F'(u))⁺)`. At a point where `φ = z`,
-`F'(u) = d₁ ≤ 0`, `F''(u) = d₂ ≥ 0`, `∇u = g` and `∇φ = q`, the gradient of `φ⁺` is `q` or `0`,
-and that of `(-φ F'(u))⁺` is `-z d₂ g - d₁ q` or `0`, according to the sign of `φ`, respectively
-of `-φ F'(u)`. -/
+/-- The pointwise form of $`a(F(u), \varphi^+) \le -a(u, (-\varphi F'(u))^+)`. At a point where
+$`\varphi = z`, $`F'(u) = d_1 \le 0`, $`F''(u) = d_2 \ge 0`, $`\nabla u = g` and
+$`\nabla\varphi = q`, the gradient of $`\varphi^+` is {lean}`q` or $`0`, and that of
+$`(-\varphi F'(u))^+` is $`-z d_2 g - d_1 q` or $`0`, according to the sign of $`\varphi`,
+respectively of $`-\varphi F'(u)`. -/
 private theorem matrixBilinearForm_ite_smul_le {A : Matrix ι ι ℝ}
     (hA : ∀ ξ, 0 ≤ matrixBilinearForm A ξ ξ) {z d₁ d₂ : ℝ} (hd₁ : d₁ ≤ 0) (hd₂ : 0 ≤ d₂)
     (g q : EuclideanSpace ℝ ι) :
@@ -118,9 +126,9 @@ private theorem matrixBilinearForm_ite_smul_le {A : Matrix ι ι ℝ}
 variable [DecidableEq ι]
 
 omit [DecidableEq ι] in
-/-- The test function `T = (-φ F'(u))⁺` of the supersolution inequality is a nonnegative element of
-`H¹₀(Ω)`, and its weak gradient is `-φ F''(u) ∇u - F'(u) ∇φ` where `-φ F'(u) > 0` and `0`
-elsewhere. -/
+/-- The test function $`T = (-\varphi F'(u))^+` of the supersolution inequality is a nonnegative
+element of $`H^1_0(\Omega)`, and its weak gradient is
+$`-\varphi F''(u) \nabla u - F'(u) \nabla\varphi` where $`-\varphi F'(u) > 0` and $`0` elsewhere. -/
 private theorem exists_nonneg_mem_w1p0Submodule_gradient_posPart_neg_smul_deriv
     (u : W1p mu Omega 2) {F : ℝ → ℝ} (hF : ContDiff ℝ 2 F) {M' : ℝ≥0}
     (hM' : ∀ t, ‖deriv (deriv F) t‖₊ ≤ M') (φ : 𝓓(Omega, ℝ)) :
@@ -153,10 +161,11 @@ private theorem exists_nonneg_mem_w1p0Submodule_gradient_posPart_neg_smul_deriv
     rw [hgT, indicator_apply]
     simp only [mem_ofPred_eq, hT₀, hgT₀]
 
-/-- The test-function case of `TauCeti.PDE.UniformlyEllipticOn.energyFormH1_contDiffComp_nonpos`:
-`a(F(u), φ⁺) ≤ 0` for every `φ ∈ C_c^∞(Ω)`. The supersolution inequality is tested against
-`T = (-φ F'(u))⁺`, and the energy densities of `a(F(u), φ⁺)` and `-a(u, T)` are compared
-pointwise. -/
+/-- The test-function case of
+{forward}`TauCeti.PDE.UniformlyEllipticOn.energyFormH1_contDiffComp_nonpos`:
+$`a(F(u), \varphi^+) \le 0` for every $`\varphi \in C_c^{\infty}(\Omega)`. The supersolution
+inequality is tested against $`T = (-\varphi F'(u))^+`, and the energy densities of
+$`a(F(u), \varphi^+)` and $`-a(u, T)` are compared pointwise. -/
 private theorem energyFormH1_contDiffComp_posPart_ofTestFunction_nonpos
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega)) {u : W1p mu Omega 2}
@@ -201,17 +210,18 @@ private theorem energyFormH1_contDiffComp_posPart_ofTestFunction_nonpos
   rw [hgw, hP, hT]
   exact key
 
-/-- **A convex nonincreasing function of a supersolution is a subsolution.** Let `a` be measurable
-and uniformly elliptic on `Ω`, and let `u ∈ H¹(Ω)` be a weak supersolution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) ≥ 0`, that is `a(u, v) ≥ 0` for every nonnegative `v ∈ H¹₀(Ω)`, with `u ≥ m`
-almost everywhere on `Ω`. Let `F` be `C²` with bounded first and second derivatives and
-`F(0) = 0`, so that `F(u) ∈ H¹(Ω)` (`TauCeti.W1p.contDiffComp`), and suppose that `F' ≤ 0` and
-`F'' ≥ 0` on `[m, ∞)`. Then `F(u)` is a weak subsolution: `a(F(u), v) ≤ 0` for every
-nonnegative `v ∈ H¹₀(Ω)`.
+/-- *A convex nonincreasing function of a supersolution is a subsolution.* Let {lean}`a` be
+measurable and uniformly elliptic on $`\Omega`, and let $`u \in H^1(\Omega)` be a weak supersolution
+of $`-\partial_i(a^{ij} \partial_j u) \ge 0`, that is $`a(u, v) \ge 0` for every nonnegative
+$`v \in H^1_0(\Omega)`, with $`u \ge m` almost everywhere on $`\Omega`. Let {lean}`F` be $`C^2` with
+bounded first and second derivatives and $`F(0) = 0`, so that $`F(u) \in H^1(\Omega)`
+({name}`TauCeti.W1p.contDiffComp`), and suppose that $`F' \le 0` and $`F'' \ge 0` on $`[m, \infty)`.
+Then $`F(u)` is a weak subsolution: $`a(F(u), v) \le 0` for every nonnegative
+$`v \in H^1_0(\Omega)`.
 
-The condition at `0` and the global bounds on `F'` and `F''` only make `F(u)` and the localized
-products `φ F'(u)`, for test functions `φ ∈ C_c^∞(Ω)`, Sobolev functions; the sign conditions are
-used on `[m, ∞)` alone. -/
+The condition at $`0` and the global bounds on $`F'` and $`F''` only make $`F(u)` and the localized
+products $`\varphi F'(u)`, for test functions $`\varphi \in C_c^{\infty}(\Omega)`, Sobolev
+functions; the sign conditions are used on $`[m, \infty)` alone. -/
 theorem UniformlyEllipticOn.energyFormH1_contDiffComp_nonpos
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega)) {u : W1p mu Omega 2}
@@ -244,7 +254,7 @@ theorem UniformlyEllipticOn.energyFormH1_contDiffComp_nonpos
 
 /-! ### The lower bound for positive supersolutions -/
 
-/-- The smooth approximation `t / (t² + c²)` of the reciprocal `1/t`. -/
+/-- The smooth approximation $`t / (t^2 + c^2)` of the reciprocal $`1/t`. -/
 private def invApprox (c t : ℝ) : ℝ := t / (t ^ 2 + c ^ 2)
 
 private theorem hasDerivAt_invApprox {c : ℝ} (hc : 0 < c) (t : ℝ) :
@@ -299,26 +309,26 @@ private theorem abs_deriv_deriv_invApprox_le {c : ℝ} (hc : 0 < c) (t : ℝ) :
         nlinarith [sq_nonneg t]
     _ = 3 * (t ^ 2 + c ^ 2) ^ 3 := by ring
 
-/-- `t / (t² + c²)` is nonincreasing on `[2c, ∞)`. -/
+/-- $`t / (t^2 + c^2)` is nonincreasing on $`[2c, \infty)`. -/
 private theorem deriv_invApprox_nonpos {c : ℝ} (hc : 0 < c) {t : ℝ} (ht : 2 * c ≤ t) :
     deriv (invApprox c) t ≤ 0 := by
   rw [deriv_invApprox hc]
   exact div_nonpos_of_nonpos_of_nonneg (by nlinarith) (by positivity)
 
-/-- `t / (t² + c²)` is convex on `[2c, ∞)`. -/
+/-- $`t / (t^2 + c^2)` is convex on $`[2c, \infty)`. -/
 private theorem deriv_deriv_invApprox_nonneg {c : ℝ} (hc : 0 < c) {t : ℝ} (ht : 2 * c ≤ t) :
     0 ≤ deriv (deriv (invApprox c)) t := by
   rw [deriv_deriv_invApprox hc]
   exact div_nonneg (mul_nonneg (by linarith) (by nlinarith)) (by positivity)
 
-/-- `0 ≤ t / (t² + c²) ≤ 1/t` for `t > 0`. -/
+/-- $`0 \le t / (t^2 + c^2) \le 1/t` for $`t > 0`. -/
 private theorem invApprox_mem_Icc {c t : ℝ} (ht : 0 < t) : invApprox c t ∈ Icc 0 t⁻¹ := by
   unfold invApprox
   refine ⟨by positivity, ?_⟩
   rw [div_le_iff₀ (by positivity), inv_mul_eq_div, le_div_iff₀ ht]
   nlinarith [sq_nonneg c]
 
-/-- `t / (t² + c²) → 1/t` as `c → 0`. -/
+/-- $`t / (t^2 + c^2) \to 1/t` as $`c \to 0`. -/
 private theorem tendsto_invApprox {c : ℕ → ℝ} (hc : Tendsto c atTop (𝓝 0)) {t : ℝ} (ht : 0 < t) :
     Tendsto (fun k => invApprox (c k) t) atTop (𝓝 t⁻¹) := by
   unfold invApprox
@@ -326,11 +336,11 @@ private theorem tendsto_invApprox {c : ℕ → ℝ} (hc : Tendsto c atTop (𝓝 
     tendsto_const_nhds.div (tendsto_const_nhds.add (hc.pow 2)) (by positivity)
   rwa [show t / (t ^ 2 + 0 ^ 2) = t⁻¹ by rw [zero_pow two_ne_zero, add_zero]; field_simp] at hlim
 
-/-- A step of `UniformlyEllipticOn.ae_inv_value_le_mul_setIntegral_rpow`. If `u ≥ m > 0` is a weak
-supersolution and every subsolution `w` satisfies the bound `hsub`, then for `0 < c` with `2c ≤ m`,
-almost everywhere on `ball x₀ (R / 2)` we have
-`u / (u² + c²) ≤ K * (∫_{ball x₀ R} u⁻ᵖ)^{1/p}`. The method is that `u / (u² + c²)` is a
-subsolution, so `hsub` applies, and it is dominated by `u⁻¹` pointwise. -/
+/-- A step of {forward}`UniformlyEllipticOn.ae_inv_value_le_mul_setIntegral_rpow`. If $`u \ge m > 0`
+is a weak supersolution and every subsolution $`w` satisfies the bound {lean}`hsub`, then for
+$`0 < c` with $`2c \le m`, almost everywhere on {lean}`ball x₀ (R / 2)` we have
+$`u / (u^2 + c^2) \le K (\int_{B(x_0, R)} u^{-p})^{1/p}`. The method is that $`u / (u^2 + c^2)` is a
+subsolution, so {lean}`hsub` applies, and it is dominated by $`u^{-1}` pointwise. -/
 private theorem UniformlyEllipticOn.ae_invApprox_value_le_mul_setIntegral_rpow
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega)) {u : W1p mu Omega 2}
@@ -382,11 +392,11 @@ private theorem UniformlyEllipticOn.ae_invApprox_value_le_mul_setIntegral_rpow
     (Real.rpow_le_rpow (integral_nonneg fun x => Real.rpow_nonneg (le_max_right _ _) p)
       hle (inv_nonneg.2 hp.le)) hK
 
-/-- Transfer a local `Lᵖ` upper bound for weak subsolutions to a lower bound for positive
-weak supersolutions. If every subsolution `w` satisfies
-`w ≤ K (∫ ((w)⁺)ᵖ)^{1/p}` on the half ball, then
-`u⁻¹ ≤ K (∫ u⁻ᵖ)^{1/p}` there, for every `p > 0`.
-The constant is unchanged and does not depend on the positive lower bound for `u`. -/
+/-- Transfer a local $`L^p` upper bound for weak subsolutions to a lower bound for positive
+weak supersolutions. If every subsolution $`w` satisfies
+$`w \le K (\int ((w)^+)^p)^{1/p}` on the half ball, then
+$`u^{-1} \le K (\int u^{-p})^{1/p}` there, for every $`p > 0`.
+The constant is unchanged and does not depend on the positive lower bound for {lean}`u`. -/
 theorem UniformlyEllipticOn.ae_inv_value_le_mul_setIntegral_rpow
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega)) {u : W1p mu Omega 2}
@@ -440,17 +450,19 @@ theorem UniformlyEllipticOn.ae_inv_value_le_mul_setIntegral_rpow
     tendsto_const_nhds.div_atTop (tendsto_natCast_atTop_atTop.atTop_add tendsto_const_nhds)
   exact le_of_tendsto' (tendsto_invApprox hlim (hm.trans_le hux)) hx
 
-/-- **The lower bound for positive supersolutions under a Sobolev inequality.** Fix ellipticity
-constants `λ, Λ` and an exponent `q > 2`, and let `α = 1 - 2/q`. There is `D > 0`, depending only
-on these (and the dimension), such that the following holds. Let `a` be measurable and uniformly
-elliptic on `Ω` with constants `λ, Λ`, and let `u ∈ H¹(Ω)` be a weak supersolution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) ≥ 0`, that is `a(u, v) ≥ 0` for every nonnegative `v ∈ H¹₀(Ω)`, with `u ≥ m > 0`
-almost everywhere on `Ω`. If `B(x₀, R) ⊆ Ω` and `‖v‖_q ≤ S ‖∇v‖₂` for every
-`v ∈ W^{1,2}_0(B(x₀, R))`, then
+/-- *The lower bound for positive supersolutions under a Sobolev inequality.* Fix ellipticity
+constants $`\lambda, \Lambda` and an exponent $`q > 2`, and let $`\alpha = 1 - 2/q`. There is
+$`D > 0`, depending only on these (and the dimension), such that the following holds. Let $`a` be
+measurable and uniformly elliptic on $`\Omega` with constants $`\lambda, \Lambda`, and let
+$`u \in H^1(\Omega)` be a weak supersolution of $`-\partial_i(a^{ij} \partial_j u) \ge 0`, that is
+$`a(u, v) \ge 0` for every nonnegative $`v \in H^1_0(\Omega)`, with $`u \ge m > 0` almost everywhere
+on $`\Omega`. If $`B(x_0, R) \subseteq \Omega` and $`\|v\|_q \le S \|\nabla v\|_2` for every
+$`v \in W^{1,2}_0(B(x_0, R))`, then
 
-`u⁻¹ ≤ D S^{1/α} R^{-1/α} (∫_{B(x₀, R)} u⁻²)^{1/2}` almost everywhere on `B(x₀, R/2)`.
+$`u^{-1} \le D S^{1/\alpha} R^{-1/\alpha} (\int_{B(x_0, R)} u^{-2})^{1/2}` almost everywhere on
+$`B(x_0, R/2)`.
 
-The constant does not depend on `m` or on `S`. -/
+The constant does not depend on $`m` or on $`S`. -/
 theorem exists_ae_inv_value_le_mul_rpow_mul_rpow_mul_sqrt_setIntegral_of_forall_eLpNorm_le
     {q : ℝ≥0∞} (hq : 2 < q) :
     ∃ D : ℝ, 0 < D ∧ ∀ {S : ℝ≥0} {Omega : Opens (EuclideanSpace ℝ ι)}

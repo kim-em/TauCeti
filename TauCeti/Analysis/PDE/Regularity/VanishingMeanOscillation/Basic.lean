@@ -17,124 +17,146 @@ import TauCeti.MeasureTheory.Function.LpSeminorm.Absorption
 import TauCeti.MeasureTheory.Function.LpSeminorm.Ball
 import TauCeti.MeasureTheory.Function.LpSeminorm.CompareExp
 import TauCeti.MeasureTheory.Integral.Average
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Interior and whole-space `W^{1,p}` estimates for coefficients of vanishing mean oscillation
+# Interior and whole-space $`W^{1,p}` estimates for coefficients of vanishing mean oscillation
 
-Let `a` be a measurable coefficient matrix on `ℝ^{n+1}`, neither symmetric nor continuous in
-general, bounded by `Λ`, and of small mean oscillation below a radius `r₀`: on every ball `B` of
-radius at most `r₀` some constant matrix `A`, uniformly elliptic with constants `0 < λ ≤ Λ`, has
-mean deviation `⨍_B ‖a - A‖ ≤ δ` from `a`. Coefficients of vanishing mean oscillation, uniformly
-elliptic, satisfy this for every `δ > 0` once `r₀` is small, with `A` the average of `a` over `B`;
-`r₀` is then governed by the VMO modulus of `a`. Let `u ∈ H¹(Ω)` be a local weak solution of
+Let $`a` be a measurable coefficient matrix on $`\mathbb{R}^{n+1}`, neither symmetric nor continuous
+in general, bounded by $`\Lambda`, and of small mean oscillation below a radius $`r_0`: on every
+ball $`B` of radius at most $`r_0` some constant matrix $`A`, uniformly elliptic with constants
+$`0 < \lambda \le \Lambda`, has mean deviation $`⨍_B \|a - A\| \le \delta` from $`a`. Coefficients
+of vanishing mean oscillation, uniformly elliptic, satisfy this for every $`\delta > 0` once $`r_0`
+is small, with $`A` the average of $`a` over $`B`; $`r_0` is then governed by the VMO modulus of
+$`a`. Let $`u \in H^1(\Omega)` be a local weak solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` in `Ω`,
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` in $`\Omega`,
 
-that is `∫_Ω ⟨a ∇u, ∇φ⟩ = ∫_Ω ⟨G, ∇φ⟩` for every test function `φ` on `Ω`, with no boundary
-condition. This file proves the interior `W^{1,p}` estimate, `2 < p < ∞`: if `B_R = B(x₀, R) ⊆ Ω`,
-`4 R ≤ r₀`, and `u`, `∇u`, `G ∈ Lᵖ(B_R)`, then
+that is
+$`\int_{\Omega} \langle a \nabla u, \nabla\varphi\rangle = \int_{\Omega} \langle G, \nabla\varphi\rangle`
+for every test function $`\varphi` on $`\Omega`, with no boundary condition. This file proves the
+interior $`W^{1,p}` estimate, $`2 < p < \infty`: if $`B_R = B(x_0, R) \subseteq \Omega`,
+$`4 R \le r_0`, and $`u`, $`\nabla u`, $`G \in L^p(B_R)`, then
 
-`‖∇u‖_{Lᵖ(B_{R/2})} ≤ C (‖G‖_{Lᵖ(B_R)} + |B_R|^(1/p - 1/2) ‖∇u‖_{L²(B_R)})`
+$`\|\nabla u\|_{L^p(B_{R/2})} \le C (\|G\|_{L^p(B_R)} + |B_R|^{1/p - 1/2} \|\nabla u\|_{L^2(B_R)})`
 
-(`TauCeti.PDE.exists_eLpNorm_gradient_ball_le_eLpNorm_two_of_setAverage_le`), with `C` and the
-threshold `δ` depending only on `n`, `p`, `λ` and `Λ`, and not on `R`, `r₀`, `u` or `G`. Unlike the
-interior estimate `TauCeti.PDE.exists_eLpNorm_gradient_ball_le_of_setAverage_le`, which needs
-dimension at least two and bounds `∇u` by `u - m` in `Lᵖ` and `∇u` in a Sobolev exponent below `p`,
-this one holds in every dimension and needs only the `L²` norm of `∇u`. The estimate is
-invariant under dilations, and the factor `|B_R|^(1/p - 1/2)` turns the `L²` norm of `∇u` into its
-`Lᵖ` scale. It is quantitative in `u`, as it must be: `u ↦ M u` scales both sides. The membership
-`∇u ∈ Lᵖ(B_R)` is an a priori assumption: the estimate bounds the norm, it does not prove that it
-is finite. For uniformly elliptic coefficients the assumption is removed, by approximation, in
-`TauCeti.Analysis.PDE.Regularity.VanishingMeanOscillation.Regularity`.
+({forward}`TauCeti.PDE.exists_eLpNorm_gradient_ball_le_eLpNorm_two_of_setAverage_le`), with $`C` and
+the threshold $`\delta` depending only on $`n`, $`p`, $`\lambda` and $`\Lambda`, and not on $`R`,
+$`r_0`, $`u` or $`G`. Unlike the interior estimate
+{name}`TauCeti.PDE.exists_eLpNorm_gradient_ball_le_of_setAverage_le`, which needs dimension at least
+two and bounds $`\nabla u` by $`u - m` in $`L^p` and $`\nabla u` in a Sobolev exponent below $`p`,
+this one holds in every dimension and needs only the $`L^2` norm of $`\nabla u`. The estimate is
+invariant under dilations, and the factor $`|B_R|^{1/p - 1/2}` turns the $`L^2` norm of $`\nabla u`
+into its $`L^p` scale. It is quantitative in $`u`, as it must be: $`u \mapsto M u` scales both
+sides. The membership $`\nabla u \in L^p(B_R)` is an a priori assumption: the estimate bounds the
+norm, it does not prove that it is finite. For uniformly elliptic coefficients the assumption is
+removed, by approximation, in
+{module -checked}`TauCeti.Analysis.PDE.Regularity.VanishingMeanOscillation.Regularity`.
 
-If `a` is also uniformly elliptic on `B(x₀, 2R)`, Caccioppoli's inequality
-(`TauCeti.PDE.exists_eLpNorm_gradient_ball_le_of_forall_testFunction`) and Hölder's inequality
-(`TauCeti.measure_ball_rpow_mul_eLpNorm_restrict_ball_le`) turn the `L²` norm of `∇u` into the
-`Lᵖ` norm of `u` on a larger ball: if `B(x₀, 2R) ⊆ Ω`, `4 R ≤ r₀` and `∇u ∈ Lᵖ(B_R)`, then
+If $`a` is also uniformly elliptic on $`B(x_0, 2R)`, Caccioppoli's inequality
+({name}`TauCeti.PDE.exists_eLpNorm_gradient_ball_le_of_forall_testFunction`) and Hölder's inequality
+({name}`TauCeti.measure_ball_rpow_mul_eLpNorm_restrict_ball_le`) turn the $`L^2` norm of $`\nabla u`
+into the $`L^p` norm of $`u` on a larger ball: if $`B(x_0, 2R) \subseteq \Omega`, $`4 R \le r_0` and
+$`\nabla u \in L^p(B_R)`, then
 
-`‖∇u‖_{Lᵖ(B_{R/2})} ≤ C (‖G‖_{Lᵖ(B_{2R})} + R⁻¹ ‖u‖_{Lᵖ(B_{2R})})`
+$`\|\nabla u\|_{L^p(B_{R/2})} \le C (\|G\|_{L^p(B_{2R})} + R^{-1} \|u\|_{L^p(B_{2R})})`
 
-(`TauCeti.PDE.exists_eLpNorm_gradient_ball_le_eLpNorm_value_of_setAverage_le`). Averaging the
-`p`-th powers of these interior estimates over all centres
-(`TauCeti.eLpNorm_le_of_ae_eLpNorm_restrict_ball_le_add`) gives the estimate on the whole space:
-for `a` uniformly elliptic on `ℝ^{n+1}` and of small mean oscillation below `r₀ > 0`, every
-`u ∈ H¹(ℝ^{n+1})` solving `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` with `∇u ∈ Lᵖ` satisfies
+({forward}`TauCeti.PDE.exists_eLpNorm_gradient_ball_le_eLpNorm_value_of_setAverage_le`). Averaging
+the $`p`-th powers of these interior estimates over all centres
+({name}`TauCeti.eLpNorm_le_of_ae_eLpNorm_restrict_ball_le_add`) gives the estimate on the whole
+space: for $`a` uniformly elliptic on $`\mathbb{R}^{n+1}` and of small mean oscillation below
+$`r_0 > 0`, every $`u \in H^1(\mathbb{R}^{n+1})` solving
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` with $`\nabla u \in L^p` satisfies
 
-`‖∇u‖_{Lᵖ} ≤ C (‖G‖_{Lᵖ} + r₀⁻¹ ‖u‖_{Lᵖ})`
+$`\|\nabla u\|_{L^p} \le C (\|G\|_{L^p} + r_0^{-1} \|u\|_{L^p})`
 
-(`TauCeti.PDE.exists_eLpNorm_gradient_le_eLpNorm_value_of_setAverage_le`), with `C` and `δ`
-depending only on `n`, `p`, `λ` and `Λ`. This is the divergence-form counterpart of the
-whole-space `W^{2,p}` estimate
-`TauCeti.PDE.exists_norm_iteratedGradient_le_of_sum_mul_inner_eq_of_memVMO`. When the mean
-oscillation is small at every scale the term `r₀⁻¹ ‖u‖_{Lᵖ}` is absent
-(`TauCeti.PDE.exists_eLpNorm_gradient_le_of_forall_energyFormH1_eq_of_setAverage_le`); for
+({forward}`TauCeti.PDE.exists_eLpNorm_gradient_le_eLpNorm_value_of_setAverage_le`), with $`C` and
+$`\delta` depending only on $`n`, $`p`, $`\lambda` and $`\Lambda`. This is the divergence-form
+counterpart of the whole-space $`W^{2,p}` estimate
+{name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.VanishingMeanOscillation.Basic")}`TauCeti.PDE.exists_norm_iteratedGradient_le_of_sum_mul_inner_eq_of_memVMO`.
+When the mean oscillation is small at every scale the term $`r_0^{-1} \|u\|_{L^p}` is absent
+({name}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_forall_energyFormH1_eq_of_setAverage_le`); for
 coefficients of vanishing mean oscillation it records the radius below which the oscillation is
-small. In Krylov's whole-space theorem this term is removed by a zero-order term `λ u` with `λ`
-large.
+small. In Krylov's whole-space theorem this term is removed by a zero-order term $`\lambda u` with
+$`\lambda` large.
 
 ## The argument
 
 The whole-space estimate for coefficients of small mean oscillation below a radius
-(`TauCeti.PDE.exists_eLpNorm_gradient_le_of_setAverage_le_of_gradient_eq_zero`) applies to
+({name}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_setAverage_le_of_gradient_eq_zero`) applies to
 functions whose gradient vanishes outside a small ball, so the work is the localization.
 
-* **Cutoff.** For `R/2 ≤ s < t ≤ R`, a cutoff `ζ`, equal to one on `B_s` and supported in `B_t`
-  with `‖∇ζ‖ ≲ (t - s)⁻¹`, gives `w = ζ (u - u_{B_t})`, extended by zero. It solves on the whole
-  space `-div(a ∇w) = -div (ζ G + (u - u_{B_t}) a ∇ζ) + h`, with the scalar forcing
-  `h = ⟪G, ∇ζ⟫ - ⟪∇ζ, a ∇u⟫` supported in `B_t`. Testing the equation of `u` with `ζ` shows that
-  `h` has mean zero.
-* **The scalar term.** A mean-zero function on `B_t` is a divergence
-  (`TauCeti.exists_memLp_forall_integral_mul_eq_integral_inner_gradient_of_integral_eq_zero`):
-  `h = -div H` with `‖H‖_{Lᵖ} ≲ t |B_t|^(-ε) ‖h‖_{L^q}` for an exponent `q < p`, where
-  `ε = 1/q - 1/p`. So `w` solves a pure divergence-form equation, and the whole-space estimate
-  bounds `‖∇u‖_{Lᵖ(B_s)}` by `‖G‖_{Lᵖ(B_R)}`, `‖H‖_{Lᵖ}` and the Sobolev–Poincaré bound
-  `‖u - u_{B_t}‖_{Lᵖ(B_t)} ≲ t |B_t|^(-ε) ‖∇u‖_{L^q(B_t)}`. Both carry the gain from `q` to `p`.
-* **Absorption.** The `L^q` norm of `∇u` lies between its `L²` and `Lᵖ` norms,
-  `‖∇u‖_q ≤ ‖∇u‖₂^θ ‖∇u‖_p^(1-θ)`. Young's inequality (`Real.mul_rpow_mul_rpow_le_half_add`)
-  then gives `f(s) ≤ f(t) / 2 + A (t - s)^(-1/θ) + B` for `f(σ) = ‖∇u‖_{Lᵖ(B_σ)}`, and the
-  absorption lemma `TauCeti.exists_le_mul_add_rpow_mul_of_le` bounds `f(R/2)`; both steps are
-  packaged in the absorption between concentric balls
-  `TauCeti.exists_eLpNorm_ball_half_le_of_forall_eLpNorm_ball_le`. The exponent `q` is chosen with
-  `ε < 1/(n + 1)`, as the Sobolev–Poincaré inequality requires.
+* *Cutoff.* For $`R/2 \le s < t \le R`, a cutoff $`\zeta`, equal to one on $`B_s` and supported in
+  $`B_t` with $`\|\nabla\zeta\| \lesssim (t - s)^{-1}`, gives $`w = \zeta (u - u_{B_t})`, extended
+  by zero. It solves on the whole space
+  $`-\operatorname{div}(a \nabla w) = -\operatorname{div}(\zeta(G) + (u - u_{B_t})(a) \nabla\zeta) + h`,
+  with the scalar forcing
+  $`h = \langle G, \nabla\zeta \rangle - \langle \nabla\zeta, a \nabla u \rangle` supported in
+  $`B_t`. Testing the equation of $`u` with $`\zeta` shows that $`h` has mean zero.
+* *The scalar term.* A mean-zero function on $`B_t` is a divergence
+  ({name}`TauCeti.exists_memLp_forall_integral_mul_eq_integral_inner_gradient_of_integral_eq_zero`):
+  $`h = -\operatorname{div}(H)` with $`\|H\|_{L^p} \lesssim t |B_t|^{-\varepsilon} \|h\|_{L^q}` for
+  an exponent $`q < p`, where $`\varepsilon = 1/q - 1/p`. So $`w` solves a pure divergence-form
+  equation, and the whole-space estimate bounds $`\|\nabla u\|_{L^p(B_s)}` by $`\|G\|_{L^p(B_R)}`,
+  $`\|H\|_{L^p}` and the Sobolev–Poincaré bound
+  $`\|u - u_{B_t}\|_{L^p(B_t)} \lesssim t |B_t|^{-\varepsilon} \|\nabla u\|_{L^q(B_t)}`. Both carry
+  the gain from $`q` to $`p`.
+* *Absorption.* The $`L^q` norm of $`\nabla u` lies between its $`L^2` and $`L^p` norms,
+  $`\|\nabla u\|_q \le \|\nabla u\|_2^{\theta} \|\nabla u\|_p^{1-\theta}`. Young's inequality
+  ({name (scope := "TauCeti.Analysis.MeanInequalities")}`Real.mul_rpow_mul_rpow_le_half_add`) then
+  gives $`f(s) \le f(t) / 2 + A (t - s)^{-1/\theta} + B` for
+  $`f(\sigma) = \|\nabla u\|_{L^p(B_{\sigma})}`, and the absorption lemma
+  {name (scope := "TauCeti.Analysis.SpecificLimits.Absorption")}`TauCeti.exists_le_mul_add_rpow_mul_of_le`
+  bounds $`f(R/2)`; both steps are packaged in the absorption between concentric balls
+  {name}`TauCeti.exists_eLpNorm_ball_half_le_of_forall_eLpNorm_ball_le`. The exponent $`q` is chosen
+  with $`\varepsilon < 1/(n + 1)`, as the Sobolev–Poincaré inequality requires.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_eLpNorm_gradient_ball_le_eLpNorm_two_of_setAverage_le`: the interior
-  `W^{1,p}` estimate, `2 < p < ∞`, for coefficients of small mean oscillation below a radius, with
-  the `L²` norm of `∇u` on the right.
-* `TauCeti.PDE.exists_eLpNorm_gradient_ball_le_eLpNorm_value_of_setAverage_le`: the same estimate
-  for uniformly elliptic coefficients, with the `Lᵖ` norm of `u` on the right.
-* `TauCeti.PDE.exists_eLpNorm_gradient_le_eLpNorm_value_of_setAverage_le`: the `W^{1,p}` estimate
-  on `ℝ^{n+1}` for coefficients of small mean oscillation below a radius `r₀`.
-* `TauCeti.PDE.exists_extendByZero_cutoff`, `TauCeti.PDE.energyFormH1_extendByZero_cutoff_eq` and
-  `TauCeti.PDE.setIntegral_cutoff_forcing_eq_zero`: the localization of a local weak solution for
-  bounded measurable coefficients. A cutoff of the solution, extended by zero, solves a
+* {forward}`TauCeti.PDE.exists_eLpNorm_gradient_ball_le_eLpNorm_two_of_setAverage_le`: the interior
+  $`W^{1,p}` estimate, $`2 < p < \infty`, for coefficients of small mean oscillation below a radius,
+  with the $`L^2` norm of $`\nabla u` on the right.
+* {forward}`TauCeti.PDE.exists_eLpNorm_gradient_ball_le_eLpNorm_value_of_setAverage_le`: the same
+  estimate for uniformly elliptic coefficients, with the $`L^p` norm of $`u` on the right.
+* {forward}`TauCeti.PDE.exists_eLpNorm_gradient_le_eLpNorm_value_of_setAverage_le`: the $`W^{1,p}`
+  estimate on $`\mathbb{R}^{n+1}` for coefficients of small mean oscillation below a radius $`r_0`.
+* {forward}`TauCeti.PDE.exists_extendByZero_cutoff`,
+  {forward}`TauCeti.PDE.energyFormH1_extendByZero_cutoff_eq` and
+  {forward}`TauCeti.PDE.setIntegral_cutoff_forcing_eq_zero`: the localization of a local weak
+  solution for bounded measurable coefficients. A cutoff of the solution, extended by zero, solves a
   whole-space equation whose scalar forcing has mean zero.
-* `TauCeti.PDE.setIntegral_matrixBilinearForm_eq_of_tsupport_subset`: the weak equation of a local
-  weak solution, tested against a test function supported in `U ⊆ Ω`, as integrals over `U`.
-* `TauCeti.PDE.setIntegral_matrixBilinearForm_cutoff_eq`: the weak equation of a cutoff of a local
-  weak solution as integrals over the support of the cutoff, for test functions on any open set.
-* `TauCeti.PDE.integral_matrixBilinearForm_add_mul_cutoff_eq`: for a local weak solution
-  `u ∈ W^{1,p}(Ω)` with a scalar datum, the extension by zero of a cutoff `ζ (u - c)` solves a
-  whole-space equation with any zero-order shift `κ`.
-* `TauCeti.PDE.eLpNorm_indicator_cutoff_scalar_datum_le`: the `Lᵖ` bound for the scalar datum of
-  that whole-space equation.
-* `TauCeti.PDE.memLp_of_ae_eq_indicator_cutoff`: the gradient `ζ ∇u + (u - c) ∇ζ` of a cutoff,
-  extended by zero off a set of finite measure, lies in `Lᵖ` when `u` and `∇u` do.
-* `TauCeti.PDE.eLpNorm_indicator_le_of_ae_eq_indicator_cutoff`: where the cutoff is `1`, that
-  extended gradient is the gradient of `u`, so it bounds the `Lᵖ` norm of `∇u` on the inner ball.
-* `TauCeti.PDE.exists_wholeSpace_cutoff`: given a divergence representation of mean-zero functions
-  on a ball, that whole-space equation in pure divergence form, with an `Lᵖ` bound on its datum.
-* `TauCeti.PDE.mul_ofReal_mul_ofReal_div_sub_add_le`: the arithmetic of the cutoff factors in the
-  divergence term of the step between concentric balls.
+* {forward}`TauCeti.PDE.setIntegral_matrixBilinearForm_eq_of_tsupport_subset`: the weak equation of
+  a local weak solution, tested against a test function supported in $`U \subseteq \Omega`, as
+  integrals over $`U`.
+* {forward}`TauCeti.PDE.setIntegral_matrixBilinearForm_cutoff_eq`: the weak equation of a cutoff of
+  a local weak solution as integrals over the support of the cutoff, for test functions on any open
+  set.
+* {forward}`TauCeti.PDE.integral_matrixBilinearForm_add_mul_cutoff_eq`: for a local weak solution
+  $`u \in W^{1,p}(\Omega)` with a scalar datum, the extension by zero of a cutoff $`\zeta (u - c)`
+  solves a whole-space equation with any zero-order shift $`\kappa`.
+* {forward}`TauCeti.PDE.eLpNorm_indicator_cutoff_scalar_datum_le`: the $`L^p` bound for the scalar
+  datum of that whole-space equation.
+* {forward}`TauCeti.PDE.memLp_of_ae_eq_indicator_cutoff`: the gradient
+  $`\zeta \nabla u + (u - c) \nabla\zeta` of a cutoff, extended by zero off a set of finite measure,
+  lies in $`L^p` when $`u` and $`\nabla u` do.
+* {forward}`TauCeti.PDE.eLpNorm_indicator_le_of_ae_eq_indicator_cutoff`: where the cutoff is $`1`,
+  that extended gradient is the gradient of $`u`, so it bounds the $`L^p` norm of $`\nabla u` on the
+  inner ball.
+* {forward}`TauCeti.PDE.exists_wholeSpace_cutoff`: given a divergence representation of mean-zero
+  functions on a ball, that whole-space equation in pure divergence form, with an $`L^p` bound on
+  its datum.
+* {forward}`TauCeti.PDE.mul_ofReal_mul_ofReal_div_sub_add_le`: the arithmetic of the cutoff factors
+  in the divergence term of the step between concentric balls.
 
 ## References
 
-* N. V. Krylov, *Parabolic and elliptic equations with VMO coefficients*, Comm. Partial
-  Differential Equations **32** (2007), 453–475.
-* S.-S. Byun, L. Wang, *Elliptic equations with BMO coefficients in Reifenberg domains*, Comm.
-  Pure Appl. Math. **57** (2004), 1283–1310.
-* M. Giaquinta, *Multiple Integrals in the Calculus of Variations and Nonlinear Elliptic Systems*,
+* N. V. Krylov, _Parabolic and elliptic equations with VMO coefficients_, Comm. Partial
+  Differential Equations *32* (2007), 453–475.
+* S.-S. Byun, L. Wang, _Elliptic equations with BMO coefficients in Reifenberg domains_, Comm.
+  Pure Appl. Math. *57* (2004), 1283–1310.
+* M. Giaquinta, _Multiple Integrals in the Calculus of Variations and Nonlinear Elliptic Systems_,
   Princeton University Press, 1983, Chapter V, Lemma 3.1 (the absorption lemma).
 -/
 
@@ -156,9 +178,11 @@ section Localization
 variable {Ω U : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
   {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
 
-/-- **The extension by zero of a cutoff.** For `u ∈ H¹(Ω)`, a constant `c`, and a smooth compactly
-supported `ζ` with `tsupport ζ ⊆ U ⊆ Ω`, the function `ζ (u - c)`, extended by zero, lies in
-`H¹(ℝ^{n+1})`, with weak gradient `ζ ∇u + (u - c) ∇ζ` on `U` and zero outside. -/
+/-- *The extension by zero of a cutoff.* For $`u \in H^1(\Omega)`, a constant {lean}`c`, and a
+smooth compactly supported {lean}`ζ` with
+$`\operatorname{tsupport}(\zeta) \subseteq U \subseteq \Omega`, the function $`\zeta (u - c)`,
+extended by zero, lies in $`H^1(\mathbb{R}^{n+1})`, with weak gradient
+$`\zeta \nabla u + (u - c) \nabla\zeta` on {lean}`U` and zero outside. -/
 theorem exists_extendByZero_cutoff (hUΩ : U ≤ Ω)
     [IsFiniteMeasure (volume.restrict (U : Set (EuclideanSpace ℝ (Fin (n + 1)))))]
     (u : W1p volume Ω 2) {ζ : EuclideanSpace ℝ (Fin (n + 1)) → ℝ} (hζ : ContDiff ℝ ∞ ζ)
@@ -187,8 +211,9 @@ theorem exists_extendByZero_cutoff (hUΩ : U ≤ Ω)
   · rw [indicator_of_mem hxU, indicator_of_mem hxU, h1 hxU, h2 hxU]
   · rw [indicator_of_notMem hxU, indicator_of_notMem hxU]
 
-/-- Pairings with a bounded continuous field `V` that are integrable on a set `U ⊆ Ω` of finite
-measure: `⟪G, V⟫` and `⟪V, a ∇u⟫`, for `u ∈ W^{1,q}(Ω)` and `G ∈ L^q(U)`. -/
+/-- Pairings with a bounded continuous field {lean}`V` that are integrable on a set
+$`U \subseteq \Omega` of finite measure: $`\langle G, V \rangle` and
+$`\langle V, a \nabla u \rangle`, for $`u \in W^{1,q}(\Omega)` and $`G \in L^q(U)`. -/
 private theorem integrable_inner_and_matrixBilinearForm (ha : AEStronglyMeasurable a volume)
     {Lam : ℝ} (hbd : ∀ x, ‖matrixBilinearForm (a x)‖ ≤ Lam)
     {U : Set (EuclideanSpace ℝ (Fin (n + 1)))} (hUΩ : U ⊆ Ω) [IsFiniteMeasure (volume.restrict U)]
@@ -217,9 +242,9 @@ private theorem integrable_inner_and_matrixBilinearForm (ha : AEStronglyMeasurab
       (ae_of_all _ fun x => ((matrixBilinearForm (a x)).le_opNorm₂ _ _).trans
         (by gcongr; exacts [hbd x, hVM x]))⟩
 
-/-- The four terms of the weak equation of a cutoff `ζ (u - c)`, tested against a test function `φ`
-on any open set, are integrable on a set `U ⊆ Ω` of finite measure, for `u ∈ W^{1,q}(Ω)` and
-`G ∈ L^q(U)`. -/
+/-- The four terms of the weak equation of a cutoff $`\zeta (u - c)`, tested against a test function
+{lean}`φ` on any open set, are integrable on a set $`U \subseteq \Omega` of finite measure, for
+$`u \in W^{1,q}(\Omega)` and $`G \in L^q(U)`. -/
 private theorem integrable_cutoff_terms (ha : AEStronglyMeasurable a volume)
     {Lam : ℝ} (hbd : ∀ x, ‖matrixBilinearForm (a x)‖ ≤ Lam)
     {U : Set (EuclideanSpace ℝ (Fin (n + 1)))} (hUΩ : U ⊆ Ω) [IsFiniteMeasure (volume.restrict U)]
@@ -276,8 +301,11 @@ private theorem integrable_cutoff_terms (ha : AEStronglyMeasurable a volume)
       (norm_nonneg _)
   exact ⟨hT1, hT2, hT3, hT4⟩
 
-/-- The weak equation `∫_Ω ⟨∇ψ, a ∇u⟩ = ∫_Ω f ψ + ∫_Ω ⟪G, ∇ψ⟫` of `u ∈ W^{1,q}(Ω)`, tested
-against a test function `ψ` supported in `U ⊆ Ω`, as integrals over `U`. -/
+/-- The weak equation
+$`\int_\Omega \langle \nabla\psi, a \nabla u \rangle = \int_\Omega f \psi + \int_\Omega \langle G, \nabla\psi \rangle`
+of $`u \in W^{1,q}(\Omega)`, tested against a test function {lean}`ψ` supported in
+$`U \subseteq \Omega`, as integrals over {lean}`U`.
+-/
 theorem setIntegral_matrixBilinearForm_eq_of_tsupport_subset
     {U : Set (EuclideanSpace ℝ (Fin (n + 1)))} (hUΩ : U ⊆ Ω)
     {q : ℝ≥0∞} [Fact (1 ≤ q)] {u : W1p volume Ω q}
@@ -301,8 +329,8 @@ theorem setIntegral_matrixBilinearForm_eq_of_tsupport_subset
       (fun x hx => by simp [(h0 x hx).2])]
   exact hu ψ
 
-/-- The weak equation of `u ∈ W^{1,q}(Ω)` tested against `ζ φ`, for a test function `φ` on any open
-set, when `ζ φ` is supported in `U ⊆ Ω`. -/
+/-- The weak equation of $`u \in W^{1,q}(\Omega)` tested against $`\zeta \varphi`, for a test
+function {lean}`φ` on any open set, when $`\zeta \varphi` is supported in $`U \subseteq \Omega`. -/
 private theorem setIntegral_cutoff_test_eq {U : Set (EuclideanSpace ℝ (Fin (n + 1)))}
     (hUΩ : U ⊆ Ω) {q : ℝ≥0∞} [Fact (1 ≤ q)] {u : W1p volume Ω q}
     {G : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanSpace ℝ (Fin (n + 1))}
@@ -322,11 +350,14 @@ private theorem setIntegral_cutoff_test_eq {U : Set (EuclideanSpace ℝ (Fin (n 
   simp only [TestFunction.coe_mk, hgradψ] at h
   simpa only [hψ] using h
 
-/-- **The weak equation of a cutoff, as integrals over `U`.** Let `a` be measurable and bounded by
-`Lam`, and let `u` solve `-div(a ∇u) = -div G` weakly in `Ω`. For a cutoff `ζ`, a constant `c` and
-a test function `φ` on any open set such that `ζ φ` is supported in `U ⊆ Ω`,
+/-- *The weak equation of a cutoff, as integrals over {lean}`U`.* Let {lean}`a` be measurable and
+bounded by {lean}`Lam`, and let {lean}`u` solve
+$`-\operatorname{div}(a \nabla u) = -\operatorname{div}(G)` weakly in {lean}`Ω`. For a cutoff
+{lean}`ζ`, a constant {lean}`c` and a test function {lean}`φ` on any open set such that
+$`\zeta \varphi` is supported in $`U \subseteq \Omega`,
 
-`∫_U a(∇φ, ζ ∇u + (u - c) ∇ζ) = ∫_U (⟪ζ G + (u - c) a ∇ζ, ∇φ⟫ + (⟪G, ∇ζ⟫ - ⟪∇ζ, a ∇u⟫) φ)`. -/
+$`\int_U a(\nabla\varphi, \zeta \nabla u + (u - c) \nabla\zeta) = \int_U (\langle \zeta G + (u - c) a \nabla\zeta, \nabla\varphi \rangle + (\langle G, \nabla\zeta \rangle - \langle \nabla\zeta, a \nabla u \rangle) \varphi)`.
+-/
 theorem setIntegral_matrixBilinearForm_cutoff_eq (ha : AEStronglyMeasurable a volume)
     {Lam : ℝ} (hbd : ∀ x, ‖matrixBilinearForm (a x)‖ ≤ Lam) (hUΩ : U ≤ Ω)
     [IsFiniteMeasure (volume.restrict (U : Set (EuclideanSpace ℝ (Fin (n + 1)))))]
@@ -371,14 +402,15 @@ theorem setIntegral_matrixBilinearForm_cutoff_eq (ha : AEStronglyMeasurable a vo
           ← matrixBilinearForm_apply, real_inner_comm (∇ φ x)]
         ring
 
-/-- **The weak equation of a cutoff of a local weak solution.** Let `a` be measurable and bounded
-by `Lam`, with no ellipticity or continuity assumed. If `u` solves `-div(a ∇u) = -div G` weakly in
-`Ω`, and `w` is the extension by zero of `ζ (u - c)` for a cutoff `ζ` supported in `U ⊆ Ω`, then
-`w` solves on the whole space
+/-- *The weak equation of a cutoff of a local weak solution.* Let {lean}`a` be measurable and
+bounded by {lean}`Lam`, with no ellipticity or continuity assumed. If {lean}`u` solves
+$`-\operatorname{div}(a \nabla u) = -\operatorname{div}(G)` weakly in {lean}`Ω`, and {lean}`w` is
+the extension by zero of $`\zeta (u - c)` for a cutoff {lean}`ζ` supported in $`U \subseteq \Omega`,
+then {lean}`w` solves on the whole space
 
-`-div(a ∇w) = -div (ζ G + (u - c) a ∇ζ) + ⟪G, ∇ζ⟫ - ⟪∇ζ, a ∇u⟫`,
+$`-\operatorname{div}(a \nabla w) = -\operatorname{div}(\zeta G + (u - c) a \nabla\zeta) + \langle G, \nabla\zeta \rangle - \langle \nabla\zeta, a \nabla u \rangle`,
 
-both data being supported in `U`. -/
+both data being supported in {lean}`U`. -/
 theorem energyFormH1_extendByZero_cutoff_eq (ha : AEStronglyMeasurable a volume)
     {Lam : ℝ} (hbd : ∀ x, ‖matrixBilinearForm (a x)‖ ≤ Lam) (hUΩ : U ≤ Ω)
     [IsFiniteMeasure (volume.restrict (U : Set (EuclideanSpace ℝ (Fin (n + 1)))))]
@@ -418,9 +450,9 @@ theorem energyFormH1_extendByZero_cutoff_eq (ha : AEStronglyMeasurable a volume)
   exact setIntegral_matrixBilinearForm_cutoff_eq ha hbd hUΩ hG hu hζ hζc c φ
     (tsupport_mul_subset_left.trans hts)
 
-/-- **The cutoff forcing has mean zero.** For measurable coefficients `a` bounded by `Lam`, testing
-the equation of a local weak solution with the cutoff `ζ` itself gives
-`∫_U (⟪G, ∇ζ⟫ - ⟪∇ζ, a ∇u⟫) = 0`. -/
+/-- *The cutoff forcing has mean zero.* For measurable coefficients {lean}`a` bounded by
+{lean}`Lam`, testing the equation of a local weak solution with the cutoff {lean}`ζ` itself gives
+$`\int_U (\langle G, \nabla\zeta \rangle - \langle \nabla\zeta, a \nabla u \rangle) = 0`. -/
 theorem setIntegral_cutoff_forcing_eq_zero (ha : AEStronglyMeasurable a volume)
     {Lam : ℝ} (hbd : ∀ x, ‖matrixBilinearForm (a x)‖ ≤ Lam) (hUΩ : U ≤ Ω)
     [IsFiniteMeasure (volume.restrict (U : Set (EuclideanSpace ℝ (Fin (n + 1)))))]
@@ -449,10 +481,11 @@ section Step
 
 variable {Ω : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
 
-/-- On a measurable set `V`, the divergence datum `ζ G + v (a ∇ζ)` cut off to `V` satisfies
-`‖1_V (ζ G + v (a ∇ζ))‖_{Lᵖ} ≤ ‖G‖_{Lᵖ(V)} + Λ L ‖v‖_{Lᵖ(V)}`, for a cutoff `ζ` with
-`|ζ| ≤ 1` and `‖∇ζ‖ ≤ L`, and a coefficient field `a` whose bilinear forms have norm at most
-`Λ`. -/
+/-- On a measurable set {lean}`V`, the divergence datum $`\zeta G + v (a \nabla\zeta)` cut off to
+{lean}`V` satisfies
+$`\|1_V (\zeta G + v (a \nabla\zeta))\|_{L^p} \le \|G\|_{L^p(V)} + \Lambda L \|v\|_{L^p(V)}`, for a
+cutoff {lean}`ζ` with $`|\zeta| \le 1` and $`\|\nabla\zeta\| \le L`, and a coefficient field
+{lean}`a` whose bilinear forms have norm at most $`\Lambda`. -/
 theorem eLpNorm_indicator_smul_add_smul_toEuclideanCLM_le
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     (ha : AEStronglyMeasurable a volume) {Lam : ℝ}
@@ -484,10 +517,11 @@ theorem eLpNorm_indicator_smul_add_smul_toEuclideanCLM_le
     gcongr
     exact (norm_toEuclideanCLM_apply_le _ _).trans (by gcongr; exacts [hbd y, hgradL y])
 
-/-- On a measurable set `V`, the scalar forcing `⟪G, ∇ζ⟫ - ⟪∇ζ, a g⟫` cut off to `V` satisfies
-`‖1_V (⟪G, ∇ζ⟫ - ⟪∇ζ, a g⟫)‖_{L^q} ≤ L ‖G‖_{L^q(V)} + Λ L ‖g‖_{L^q(V)}`, for any vector
-fields `G` and `g`, a function `ζ` with `‖∇ζ‖ ≤ L`, and a coefficient field `a` whose bilinear
-forms have norm at most `Λ`. -/
+/-- On a measurable set {lean}`V`, the scalar forcing
+$`\langle G, \nabla\zeta \rangle - \langle \nabla\zeta, a g \rangle` cut off to {lean}`V` satisfies
+$`\|1_V (\langle G, \nabla\zeta \rangle - \langle \nabla\zeta, a g \rangle)\|_{L^q} \le L \|G\|_{L^q(V)} + \Lambda L \|g\|_{L^q(V)}`,
+for any vector fields {lean}`G` and {lean}`g`, a function {lean}`ζ` with $`\|\nabla\zeta\| \le L`,
+and a coefficient field {lean}`a` whose bilinear forms have norm at most $`\Lambda`. -/
 theorem eLpNorm_indicator_inner_sub_matrixBilinearForm_le
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     (ha : AEStronglyMeasurable a volume) {Lam : ℝ}
@@ -515,11 +549,12 @@ theorem eLpNorm_indicator_inner_sub_matrixBilinearForm_le
       (ae_of_all _ fun y => ?_) q
     exact ((matrixBilinearForm (a y)).le_opNorm₂ _ _).trans (by gcongr; exacts [hbd y, hgradL y])
 
-/-- The scalar datum `ζ f + κ ζ v + ⟪G, ∇ζ⟫ - ⟨∇ζ, a g⟩` of the equation of a cutoff, cut off to
-a measurable set `V`, has `Lᵖ` norm at most
-`‖f‖_{Lᵖ(V)} + κ ‖v‖_{Lᵖ(V)} + L ‖G‖_{Lᵖ(V)} + Λ L ‖g‖_{Lᵖ(V)}`, for a cutoff `ζ` with `|ζ| ≤ 1`
-and `‖∇ζ‖ ≤ L`, `κ ≥ 0`, and a coefficient field `a` whose bilinear forms have norm at most
-`Λ`. -/
+/-- The scalar datum
+$`\zeta f + \kappa \zeta v + \langle G, \nabla\zeta \rangle - \langle \nabla\zeta, a g \rangle` of
+the equation of a cutoff, cut off to a measurable set {lean}`V`, has $`L^p` norm at most
+$`\|f\|_{L^p(V)} + \kappa \|v\|_{L^p(V)} + L \|G\|_{L^p(V)} + \Lambda L \|g\|_{L^p(V)}`, for a
+cutoff {lean}`ζ` with $`|\zeta| \le 1` and $`\|\nabla\zeta\| \le L`, $`\kappa \ge 0`, and a
+coefficient field {lean}`a` whose bilinear forms have norm at most $`\Lambda`. -/
 theorem eLpNorm_indicator_cutoff_scalar_datum_le
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     (ha : AEStronglyMeasurable a volume) {Lam : ℝ}
@@ -564,9 +599,10 @@ theorem eLpNorm_indicator_cutoff_scalar_datum_le
     (add_le_add h1 h2)) (eLpNorm_indicator_inner_sub_matrixBilinearForm_le ha hbd hV
       (ContDiff.continuous_gradient hζ (by simp)) hgrad hG hg))
 
-/-- On a measurable set `V`, the divergence datum `ζ G + v (a ∇ζ)` cut off to `V` lies in `Lᵖ` when
-`G` and `v` lie in `Lᵖ(V)`, for a cutoff `ζ` with `|ζ| ≤ 1` and `‖∇ζ‖ ≤ L`, and a coefficient field
-`a` whose bilinear forms have norm at most `Λ`. -/
+/-- On a measurable set {lean}`V`, the divergence datum $`\zeta G + v (a \nabla\zeta)` cut off to
+{lean}`V` lies in $`L^p` when {lean}`G` and {lean}`v` lie in $`L^p(V)`, for a cutoff {lean}`ζ` with
+$`|\zeta| \le 1` and $`\|\nabla\zeta\| \le L`, and a coefficient field {lean}`a` whose bilinear
+forms have norm at most $`\Lambda`. -/
 theorem memLp_indicator_smul_add_smul_toEuclideanCLM
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     (ha : AEStronglyMeasurable a volume) {Lam : ℝ}
@@ -585,9 +621,11 @@ theorem memLp_indicator_smul_add_smul_toEuclideanCLM
         (ENNReal.add_lt_top.2 ⟨hG.eLpNorm_lt_top,
           ENNReal.mul_lt_top ENNReal.ofReal_lt_top hv.eLpNorm_lt_top⟩)
 
-/-- On a measurable set `V`, the scalar forcing `⟪G, ∇ζ⟫ - ⟪∇ζ, a g⟫` cut off to `V` lies in `L^q`
-when `G` and `g` lie in `L^q(V)`, for a function `ζ` with `‖∇ζ‖ ≤ L` and a coefficient field `a`
-whose bilinear forms have norm at most `Λ`. -/
+/-- On a measurable set {lean}`V`, the scalar forcing
+$`\langle G, \nabla\zeta \rangle - \langle \nabla\zeta, a g \rangle` cut off to {lean}`V` lies in
+$`L^q` when {lean}`G` and {lean}`g` lie in $`L^q(V)`, for a function {lean}`ζ` with
+$`\|\nabla\zeta\| \le L` and a coefficient field {lean}`a` whose bilinear forms have norm at most
+$`\Lambda`. -/
 theorem memLp_indicator_inner_sub_matrixBilinearForm
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     (ha : AEStronglyMeasurable a volume) {Lam : ℝ}
@@ -605,9 +643,11 @@ theorem memLp_indicator_inner_sub_matrixBilinearForm
         (ENNReal.add_lt_top.2 ⟨ENNReal.mul_lt_top ENNReal.ofReal_lt_top hG.eLpNorm_lt_top,
           ENNReal.mul_lt_top ENNReal.ofReal_lt_top hg.eLpNorm_lt_top⟩)
 
-/-- Moving the scalar part of a weak equation on `V` into the divergence datum: if `-div H` is the
-scalar `1_V k` against a test function `φ`, on any open set, then
-`∫_V (⟪F, ∇φ⟫ + k φ) = ∫ ⟪1_V F + H, ∇φ⟫`. -/
+/-- Moving the scalar part of a weak equation on {lean}`V` into the divergence datum: if
+$`-\operatorname{div}(H)` is the scalar $`1_V k` against a test function {lean}`φ`, on any open set,
+then
+$`\int_V (\langle F, \nabla\varphi \rangle + k \varphi) = \int \langle 1_V F + H, \nabla\varphi \rangle`.
+-/
 theorem setIntegral_inner_add_mul_eq {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
     {V : Set (EuclideanSpace ℝ (Fin (n + 1)))} (hV : MeasurableSet V)
     {F H : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanSpace ℝ (Fin (n + 1))}
@@ -635,12 +675,15 @@ theorem setIntegral_inner_add_mul_eq {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (
     ← integral_add h1 (integrable_inner_gradient_testFunction hH φ)]
   simp only [Pi.add_apply, inner_add_left]
 
-/-- **A cutoff of a local solution solves a problem on the whole space.** Let `u` solve
-`-div(a ∇u) = -div G` weakly in `Ω ⊇ B = B(x₀, t)`, with `u`, `∇u`, `G` in `Lᵖ(B)`, and let `ζ` be a
-cutoff supported in `B` with `|ζ| ≤ 1` and `‖∇ζ‖ ≤ L`. Given the divergence representation `hD` of
-mean-zero functions on `B`, with norm bound `K`, the extension by zero of `ζ (u - c)` solves
-`-div(a ∇w) = -div F` on the whole space, for an explicit field `F ∈ Lᵖ`: the divergence datum of
-the cutoff plus a field `H` with `-div H` the scalar forcing of the cutoff. -/
+/-- *A cutoff of a local solution solves a problem on the whole space.* Let {lean}`u` solve
+$`-\operatorname{div}(a \nabla u) = -\operatorname{div}(G)` weakly in
+$`\Omega \supseteq B = B(x_0, t)`, with {lean}`u`, $`\nabla u`, {lean}`G` in $`L^p(B)`, and let
+{lean}`ζ` be a cutoff supported in $`B` with $`|\zeta| \le 1` and $`\|\nabla\zeta\| \le L`. Given
+the divergence representation {lean}`hD` of mean-zero functions on $`B`, with norm bound {lean}`K`,
+the extension by zero of $`\zeta (u - c)` solves
+$`-\operatorname{div}(a \nabla w) = -\operatorname{div}(F)` on the whole space, for an explicit
+field $`F \in L^p`: the divergence datum of the cutoff plus a field $`H` with
+$`-\operatorname{div}(H)` the scalar forcing of the cutoff. -/
 theorem exists_wholeSpace_cutoff
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     (ha : AEStronglyMeasurable a volume) {Lam : ℝ}
@@ -708,18 +751,21 @@ theorem exists_wholeSpace_cutoff
           eLpNorm_add_le Fact.out
       _ ≤ _ := add_le_add hG₁le (hHle.trans (by gcongr; exact hhle))
 
-/-- **A cutoff of a local `W^{1,p}` solution solves a shifted problem on the whole space.** Let `a`
-be measurable and bounded by `Λ`, and let `u ∈ W^{1,p}(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` weakly
-in `Ω`, with `f, G ∈ Lᵖ(V)` on a measurable set `V ⊆ Ω` of finite measure. If
-`w ∈ W^{1,p}(ℝ^{n+1})` is `ζ (u - c)` on `V` and zero outside, for a cutoff `ζ` supported in `V`
-and a constant `c`, then for every `κ` it solves on the whole space
+/-- *A cutoff of a local $`W^{1,p}` solution solves a shifted problem on the whole space.* Let
+{lean}`a` be measurable and bounded by $`\Lambda`, and let $`u \in W^{1,p}(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` weakly in {lean}`Ω`, with
+$`f, G \in L^p(V)` on a measurable set $`V \subseteq \Omega` of finite measure. If
+$`w \in W^{1,p}(\mathbb{R}^{n+1})` is $`\zeta (u - c)` on {lean}`V` and zero outside, for a cutoff
+{lean}`ζ` supported in {lean}`V` and a constant {lean}`c`, then for every {lean}`κ` it solves on the
+whole space
 
-`-∂ᵢ(aⁱʲ ∂ⱼw) + κ w = F - div H`, `F = ζ f + κ ζ (u - c) + ⟪G, ∇ζ⟫ - ⟨∇ζ, a ∇u⟩`,
-`H = ζ G + (u - c) a ∇ζ`,
+$`-\partial_i(a^{ij} \partial_j w) + \kappa w = F - \operatorname{div} H`,
+$`F = \zeta f + \kappa \zeta (u - c) + \langle G, \nabla\zeta \rangle - \langle \nabla\zeta, a \nabla u \rangle`,
+$`H = \zeta G + (u - c) a \nabla\zeta`,
 
-both data being cut off to `V` and assumed to lie in `Lᵖ` (see
-`TauCeti.PDE.eLpNorm_indicator_cutoff_scalar_datum_le` and
-`TauCeti.PDE.memLp_indicator_smul_add_smul_toEuclideanCLM`). -/
+both data being cut off to {lean}`V` and assumed to lie in $`L^p` (see
+{name}`TauCeti.PDE.eLpNorm_indicator_cutoff_scalar_datum_le` and
+{name}`TauCeti.PDE.memLp_indicator_smul_add_smul_toEuclideanCLM`). -/
 theorem integral_matrixBilinearForm_add_mul_cutoff_eq
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     (ha : AEStronglyMeasurable a volume) {Lam : ℝ} (hbd : ∀ x, ‖matrixBilinearForm (a x)‖ ≤ Lam)
@@ -795,8 +841,9 @@ theorem integral_matrixBilinearForm_add_mul_cutoff_eq
     refine integral_congr_ae (ae_of_all _ fun x => ?_) <;> by_cases hx : x ∈ V <;> simp [hx]
 
 /-- The cutoff factors of the divergence term in the step between concentric balls: with
-`L = c / (t - s)` the gradient bound of a cutoff, `τ = t / (t - s)` and `ε ε' = 1`, a bound
-`G_q ≤ A ε'` turns `C t ε (L G_q + Λ L X)` into `C (c τ A + c Λ τ ε X)`. -/
+$`L = c / (t - s)` the gradient bound of a cutoff, $`\tau = t / (t - s)` and
+$`\varepsilon \varepsilon' = 1`, a bound $`G_q \le A \varepsilon'` turns
+$`C t \varepsilon (L G_q + \Lambda L X)` into $`C (c \tau A + c \Lambda \tau \varepsilon X)`. -/
 theorem mul_ofReal_mul_ofReal_div_sub_add_le {C A Gq X ε ε' : ℝ≥0∞} {c Lam s t : ℝ} (hc : 0 ≤ c)
     (hLam : 0 ≤ Lam) (ht : 0 ≤ t) (hst : s < t) (hεε' : ε * ε' = 1) (hGq : Gq ≤ A * ε') :
     C * ENNReal.ofReal t * ε * (ENNReal.ofReal (c / (t - s)) * Gq +
@@ -822,9 +869,9 @@ theorem mul_ofReal_mul_ofReal_div_sub_add_le {C A Gq X ε ε' : ℝ≥0∞} {c L
 
 namespace Internal
 
-/-- The arithmetic of the step between concentric balls: with `L = c₀ / (t - s)` the gradient
+/-- The arithmetic of the step between concentric balls: with $`L = c_0 / (t - s)` the gradient
 bound of the cutoff, the bound produced by the whole-space estimate is at most
-`C ((1 + t / (t - s)) A + t / (t - s) ε X)`. The same arithmetic serves the step between
+$`C ((1 + t / (t - s)) A + t / (t - s) \varepsilon X)`. The same arithmetic serves the step between
 concentric half-balls at a flat boundary portion. -/
 theorem mul_add_add_le_mul_one_add_ofReal_div_sub_mul_add_ofReal_div_sub_mul {CW CD : ℝ≥0}
     {A At X Y Gq ε ε' : ℝ≥0∞} {c₀ Lam K s t : ℝ}
@@ -878,9 +925,10 @@ theorem mul_add_add_le_mul_one_add_ofReal_div_sub_mul_add_ofReal_div_sub_mul {CW
 
 end Internal
 
-/-- The gradient of the extended cutoff `ζ (u - c)` lies in `Lᵖ`: if `g` is a.e. the indicator of
-a measurable set `V` of finite measure of the product-rule combination `ζ ∇u + (u - c) ∇ζ`, with
-`|ζ| ≤ 1`, `∇ζ` bounded and `u`, `∇u ∈ Lᵖ(V)`, then `g ∈ Lᵖ`. -/
+/-- The gradient of the extended cutoff $`\zeta (u - c)` lies in $`L^p`: if {lean}`g` is a.e. the
+indicator of a measurable set {lean}`V` of finite measure of the product-rule combination
+$`\zeta \nabla u + (u - c) \nabla\zeta`, with $`|\zeta| \le 1`, $`\nabla\zeta` bounded and
+{lean}`u`, $`\nabla u \in L^p(V)`, then $`g \in L^p`. -/
 theorem memLp_of_ae_eq_indicator_cutoff {p : ℝ≥0∞}
     {V : Set (EuclideanSpace ℝ (Fin (n + 1)))} (hV : MeasurableSet V)
     [IsFiniteMeasure (volume.restrict V)] (u : W1p volume Ω 2)
@@ -901,11 +949,12 @@ theorem memLp_of_ae_eq_indicator_cutoff {p : ℝ≥0∞}
   exact ((memLp_indicator_iff_restrict hV.nullMeasurableSet).2 hfp).ae_eq
     (Filter.EventuallyEq.symm hw)
 
-/-- Where the cutoff is `1`, the extended cutoff of `u` has the gradient of `u`: if `g` is a.e. the
-indicator of `V` of `ζ ∇u + (u - c) ∇ζ`, `ζ = 1` on the closed ball of radius `s` about `x₀` and
-`V` agrees with `S` on `B(x₀, s)`, then `‖1_S ∇u‖_{Lᵖ(B(x₀, s))} ≤ ‖g‖_{Lᵖ}`. In the interior `S`
-is the whole space and `V` a ball; at a boundary `S` is the domain and `V` its intersection with a
-ball. -/
+/-- Where the cutoff is $`1`, the extended cutoff of {lean}`u` has the gradient of {lean}`u`: if
+{lean}`g` is a.e. the indicator of {lean}`V` of $`\zeta \nabla u + (u - c) \nabla\zeta`,
+$`\zeta = 1` on the closed ball of radius {lean}`s` about {lean}`x₀` and {lean}`V` agrees with
+{lean}`S` on $`B(x_0, s)`, then $`\|1_S \nabla u\|_{L^p(B(x_0, s))} \le \|g\|_{L^p}`. In the
+interior {lean}`S` is the whole space and {lean}`V` a ball; at a boundary {lean}`S` is the domain
+and {lean}`V` its intersection with a ball. -/
 theorem eLpNorm_indicator_le_of_ae_eq_indicator_cutoff {p : ℝ≥0∞}
     {x₀ : EuclideanSpace ℝ (Fin (n + 1))} {s : ℝ} {S V : Set (EuclideanSpace ℝ (Fin (n + 1)))}
     (hV : V ∩ ball x₀ s = S ∩ ball x₀ s) {q : ℝ≥0∞} [Fact (1 ≤ q)] (u : W1p volume Ω q)
@@ -927,12 +976,14 @@ theorem eLpNorm_indicator_le_of_ae_eq_indicator_cutoff {p : ℝ≥0∞}
     simp
   · rw [indicator_of_notMem hxS, indicator_of_notMem (mt hVS.1 hxS)]
 
-/-- **The step between concentric balls.** Let `2 < p < ∞` and `1 < q ≤ p` with
-`δ = 1/q - 1/p < 1/(n + 1)`. There are `C` and `δ₀ > 0` such that, for coefficients of mean
-oscillation at most `δ₀` below the radius `r₀`, every local weak solution `u` of
-`-div(a ∇u) = -div G` with `u`, `∇u`, `G ∈ Lᵖ(B_R)`, `4 R ≤ r₀`, satisfies for `0 < s < t ≤ R`
+/-- *The step between concentric balls.* Let $`2 < p < \infty` and $`1 < q \le p` with
+$`\delta = 1/q - 1/p < 1/(n + 1)`. There are $`C` and $`\delta_0 > 0` such that, for coefficients of
+mean oscillation at most $`\delta_0` below the radius $`r_0`, every local weak solution $`u` of
+$`-\operatorname{div}(a \nabla u) = -\operatorname{div}(G)` with $`u`, $`\nabla u`,
+$`G \in L^p(B_R)`, $`4 R \le r_0`, satisfies for $`0 < s < t \le R`
 
-`‖∇u‖_{Lᵖ(B_s)} ≤ C ((1 + t/(t - s)) ‖G‖_{Lᵖ(B_R)} + t/(t - s) |B_t|^(-δ) ‖∇u‖_{L^q(B_t)})`. -/
+$`\|\nabla u\|_{L^p(B_s)} \le C ((1 + t/(t - s)) \|G\|_{L^p(B_R)} + t/(t - s) |B_t|^{-\delta} \|\nabla u\|_{L^q(B_t)})`.
+-/
 private theorem exists_eLpNorm_gradient_ball_le_step {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
     (hp : 2 < p) (hp_top : p ≠ ⊤) (hq : 1 < q) (hqp : q ≤ p) {δ : ℝ}
     (hδ : q.toReal⁻¹ - p.toReal⁻¹ = δ)
@@ -1011,17 +1062,20 @@ private theorem exists_eLpNorm_gradient_ball_le_step {p q : ℝ≥0∞} [Fact (1
 
 end Step
 
-/-- **The interior `W^{1,p}` estimate for coefficients of small mean oscillation.** Let
-`2 < p < ∞` and `0 < λ ≤ Λ`. There are constants `C` and `δ > 0`, depending only on `n`, `p`, `λ`
-and `Λ`, with the following property. Let `a` be a measurable coefficient matrix on `ℝ^{n+1}`,
-bounded by `Λ`, such that on every ball `B` of radius at most `r₀` some constant matrix `A`,
-uniformly elliptic with constants `λ, Λ`, has mean deviation `⨍_B ‖a - A‖ ≤ δ` from `a`. Let
-`u ∈ H¹(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly in `Ω`, let `B(x₀, R) ⊆ Ω` with `4 R ≤ r₀`, and
-let `u`, `∇u` and `G` lie in `Lᵖ(B(x₀, R))`. Then
+/-- *The interior $`W^{1,p}` estimate for coefficients of small mean oscillation.* Let
+$`2 < p < \infty` and $`0 < \lambda \le \Lambda`. There are constants $`C` and $`\delta > 0`,
+depending only on {lean}`n`, {lean}`p`, $`\lambda` and $`\Lambda`, with the following property. Let
+$`a` be a measurable coefficient matrix on $`\mathbb{R}^{n+1}`, bounded by $`\Lambda`, such that on
+every ball $`B` of radius at most $`r_0` some constant matrix $`A`, uniformly elliptic with
+constants $`\lambda, \Lambda`, has mean deviation $`⨍_B \|a - A\| \le \delta` from $`a`. Let
+$`u \in H^1(\Omega)` solve $`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly in
+$`\Omega`, let $`B(x_0, R) \subseteq \Omega` with $`4 R \le r_0`, and let $`u`, $`\nabla u` and $`G`
+lie in $`L^p(B(x_0, R))`. Then
 
-`‖∇u‖_{Lᵖ(B(x₀, R/2))} ≤ C (‖G‖_{Lᵖ(B(x₀, R))} + |B(x₀, R)|^(1/p - 1/2) ‖∇u‖_{L²(B(x₀, R))})`.
+$`\|\nabla u\|_{L^p(B(x_0, R/2))} \le C (\|G\|_{L^p(B(x_0, R))} + |B(x_0, R)|^{1/p - 1/2} \|\nabla u\|_{L^2(B(x_0, R))})`.
 
-The coefficients need not be symmetric or continuous, and nothing is assumed about `∂Ω`. -/
+The coefficients need not be symmetric or continuous, and nothing is assumed about
+$`\partial\Omega`. -/
 theorem exists_eLpNorm_gradient_ball_le_eLpNorm_two_of_setAverage_le {p : ℝ≥0∞} (hp : 2 < p)
     (hp_top : p ≠ ⊤) (lam Lam : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧
@@ -1066,13 +1120,13 @@ theorem exists_eLpNorm_gradient_ball_le_eLpNorm_two_of_setAverage_le {p : ℝ≥
   exact habs hR hg hG.eLpNorm_ne_top (fun hs hst htR =>
     hstep ha hbd hosc hRr₀ hball u G hu hv hg hG (by linarith) hst htR)
 
-/-! ### The lower-order term in `Lᵖ`, and the estimate on the whole space -/
+/-! ### The lower-order term in $`L^p`, and the estimate on the whole space -/
 
 section WholeSpace
 
-/-- The bookkeeping of the interior estimate: the `Lᵖ` norm of `G` on `B(x₀, R)`, together with
-the bounds of `TauCeti.measure_ball_rpow_mul_eLpNorm_restrict_ball_le` on the two `L²` terms of
-Caccioppoli's inequality, is at most `(1 + 2^(n+1) (β + α)) (Z + r Y)`. -/
+/-- The bookkeeping of the interior estimate: the $`L^p` norm of $`G` on $`B(x_0, R)`, together with
+the bounds of {name}`TauCeti.measure_ball_rpow_mul_eLpNorm_restrict_ball_le` on the two $`L^2` terms
+of Caccioppoli's inequality, is at most $`(1 + 2^{n+1} (\beta + \alpha)) (Z + r Y)`. -/
 private theorem add_mul_add_le {α β r Y Z : ℝ≥0∞} :
     Z + α * r * (2 ^ (n + 1) * Y) + β * (2 ^ (n + 1) * Z) ≤
       (1 + 2 ^ (n + 1) * (β + α)) * (Z + r * Y) := by
@@ -1082,10 +1136,10 @@ private theorem add_mul_add_le {α β r Y Z : ℝ≥0∞} :
   rw [e]
   exact le_self_add
 
-/-- The three estimates of the interior bound, combined: the local estimate by `Z'` and `V g₂`,
-Caccioppoli's inequality `g₂ ≤ α r u₂ + β G₂` in `L²` norms, and Hölder's inequalities
-`V u₂ ≤ 2^(n+1) Y`, `V G₂ ≤ 2^(n+1) Z`, give `X ≤ C (Z + r Y)` with
-`C = (C₁ + 1) (1 + 2^(n+1) (β + α))`. -/
+/-- The three estimates of the interior bound, combined: the local estimate by {lean}`Z'` and
+$`V g_2`, Caccioppoli's inequality $`g_2 \le \alpha r u_2 + \beta G_2` in $`L^2` norms, and Hölder's
+inequalities $`V u_2 \le 2^{n+1} Y`, $`V G_2 \le 2^{n+1} Z`, give $`X \le C (Z + r Y)` with
+$`C = (C_1 + 1) (1 + 2^{n+1} (\beta + \alpha))`. -/
 private theorem le_mul_add_of_le_mul_add_mul {C₁ : ℝ≥0} {α β : ℝ}
     {X Y Z Z' V g₂ u₂ G₂ r : ℝ≥0∞} (hloc : X ≤ C₁ * (Z' + V * g₂)) (hZ : Z' ≤ Z)
     (hL2 : g₂ ≤ ENNReal.ofReal α * r * u₂ + ENNReal.ofReal β * G₂)
@@ -1106,8 +1160,8 @@ private theorem le_mul_add_of_le_mul_add_mul {C₁ : ℝ≥0} {α β : ℝ}
         push_cast [ENNReal.ofNNReal_toNNReal]
         ring
 
-/-- A right side of the form `C (Z + R⁻¹ Y)` with `C ≠ 0`, `R > 0` and `Y` or `Z` infinite bounds
-everything. -/
+/-- A right side of the form $`C (Z + R^{-1} Y)` with $`C \ne 0`, $`R > 0` and {lean}`Y` or
+{lean}`Z` infinite bounds everything. -/
 private theorem le_mul_add_ofReal_inv_mul_of_eq_top {C : ℝ≥0∞} (hC : C ≠ 0) {R : ℝ} (hR : 0 < R)
     {X Y Z : ℝ≥0∞} (h : Y = ⊤ ∨ Z = ⊤) : X ≤ C * (Z + ENNReal.ofReal R⁻¹ * Y) := by
   rcases h with rfl | rfl
@@ -1116,19 +1170,22 @@ private theorem le_mul_add_ofReal_inv_mul_of_eq_top {C : ℝ≥0∞} (hC : C ≠
   · rw [top_add, ENNReal.mul_top hC]
     exact le_top
 
-/-- **The interior `W^{1,p}` estimate for coefficients of small mean oscillation, with the
-`Lᵖ` norm of `u` on the right.** Let `2 < p < ∞` and `0 < λ ≤ Λ`. There are constants `C` and
-`δ > 0`, depending only on `n`, `p`, `λ` and `Λ`, with the following property. Let `a` be a
-measurable coefficient matrix on `ℝ^{n+1}`, bounded by `Λ`, such that on every ball `B` of radius
-at most `r₀` some constant matrix `A`, uniformly elliptic with constants `λ, Λ`, has mean
-deviation `⨍_B ‖a - A‖ ≤ δ` from `a`. Let `u ∈ H¹(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly in
-`Ω`, let `B(x₀, 2R) ⊆ Ω` with `4 R ≤ r₀`, let `a` be uniformly elliptic with constants `λ, Λ` on
-`B(x₀, 2R)`, and let `∇u` lie in `Lᵖ(B(x₀, R))`. Then
+/-- *The interior $`W^{1,p}` estimate for coefficients of small mean oscillation, with the $`L^p`
+norm of $`u` on the right.* Let $`2 < p < \infty` and $`0 < \lambda \le \Lambda`. There are
+constants $`C` and $`\delta > 0`, depending only on {lean}`n`, {lean}`p`, $`\lambda` and $`\Lambda`,
+with the following property. Let $`a` be a measurable coefficient matrix on $`\mathbb{R}^{n+1}`,
+bounded by $`\Lambda`, such that on every ball $`B` of radius at most $`r_0` some constant matrix
+$`A`, uniformly elliptic with constants $`\lambda, \Lambda`, has mean deviation
+$`⨍_B \|a - A\| \le \delta` from $`a`. Let $`u \in H^1(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly in $`\Omega`, let
+$`B(x_0, 2R) \subseteq \Omega` with $`4 R \le r_0`, let $`a` be uniformly elliptic with constants
+$`\lambda, \Lambda` on $`B(x_0, 2R)`, and let $`\nabla u` lie in $`L^p(B(x_0, R))`. Then
 
-`‖∇u‖_{Lᵖ(B(x₀, R/2))} ≤ C (‖G‖_{Lᵖ(B(x₀, 2R))} + R⁻¹ ‖u‖_{Lᵖ(B(x₀, 2R))})`.
+$`\|\nabla u\|_{L^p(B(x_0, R/2))} \le C (\|G\|_{L^p(B(x_0, 2R))} + R^{-1} \|u\|_{L^p(B(x_0, 2R))})`.
 
-The membership `∇u ∈ Lᵖ(B(x₀, R))` is an a priori assumption; nothing is assumed of `u` and `G`
-beyond the equation, since the right side is infinite unless they lie in `Lᵖ(B(x₀, 2R))`. -/
+The membership $`\nabla u \in L^p(B(x_0, R))` is an a priori assumption; nothing is assumed of $`u`
+and $`G` beyond the equation, since the right side is infinite unless they lie in
+$`L^p(B(x_0, 2R))`. -/
 theorem exists_eLpNorm_gradient_ball_le_eLpNorm_value_of_setAverage_le {p : ℝ≥0∞} (hp : 2 < p)
     (hp_top : p ≠ ⊤) (lam Lam : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧
@@ -1188,21 +1245,23 @@ theorem exists_eLpNorm_gradient_ball_le_eLpNorm_value_of_setAverage_le {p : ℝ�
   exact le_mul_add_of_le_mul_add_mul hloc
     (eLpNorm_mono_measure _ (Measure.restrict_mono hsub le_rfl)) hL2 hHu hHG
 
-/-- **The `W^{1,p}` estimate on `ℝ^{n+1}` for coefficients of small mean oscillation below a
-radius.** Let `2 < p < ∞` and `0 < λ ≤ Λ`. There are constants `C` and `δ > 0`, depending only on
-`n`, `p`, `λ` and `Λ`, with the following property. Let `a` be a measurable coefficient matrix on
-`ℝ^{n+1}`, uniformly elliptic with constants `λ, Λ`, such that on every ball `B` of radius at most
-`r₀ > 0` some constant matrix `A`, uniformly elliptic with the same constants, has mean deviation
-`⨍_B ‖a - A‖ ≤ δ` from `a`. Then every `u ∈ H¹(ℝ^{n+1})` solving `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly,
-with `∇u ∈ Lᵖ`, satisfies
+/-- *The $`W^{1,p}` estimate on $`\mathbb{R}^{n+1}` for coefficients of small mean oscillation below
+a radius.* Let $`2 < p < \infty` and $`0 < \lambda \le \Lambda`. There are constants $`C` and
+$`\delta > 0`, depending only on {lean}`n`, {lean}`p`, $`\lambda` and $`\Lambda`, with the following
+property. Let $`a` be a measurable coefficient matrix on $`\mathbb{R}^{n+1}`, uniformly elliptic
+with constants $`\lambda, \Lambda`, such that on every ball $`B` of radius at most $`r_0 > 0` some
+constant matrix $`A`, uniformly elliptic with the same constants, has mean deviation
+$`⨍_B \|a - A\| \le \delta` from $`a`. Then every $`u \in H^1(\mathbb{R}^{n+1})` solving
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly, with $`\nabla u \in L^p`,
+satisfies
 
-`‖∇u‖_{Lᵖ} ≤ C (‖G‖_{Lᵖ} + r₀⁻¹ ‖u‖_{Lᵖ})`.
+$`\|\nabla u\|_{L^p} \le C (\|G\|_{L^p} + r_0^{-1} \|u\|_{L^p})`.
 
-Coefficients of vanishing mean oscillation satisfy the hypothesis for every `δ > 0` with some
-radius `r₀`, and the term `r₀⁻¹ ‖u‖_{Lᵖ}` records that radius; when the hypothesis holds at every
-scale it can be dropped, as in
-`TauCeti.PDE.exists_eLpNorm_gradient_le_of_forall_energyFormH1_eq_of_setAverage_le`. The
-membership `∇u ∈ Lᵖ` is an a priori assumption. -/
+Coefficients of vanishing mean oscillation satisfy the hypothesis for every $`\delta > 0` with some
+radius $`r_0`, and the term $`r_0^{-1} \|u\|_{L^p}` records that radius; when the hypothesis holds
+at every scale it can be dropped, as in
+{name}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_forall_energyFormH1_eq_of_setAverage_le`. The
+membership $`\nabla u \in L^p` is an a priori assumption. -/
 theorem exists_eLpNorm_gradient_le_eLpNorm_value_of_setAverage_le {p : ℝ≥0∞} (hp : 2 < p)
     (hp_top : p ≠ ⊤) (lam Lam : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧
